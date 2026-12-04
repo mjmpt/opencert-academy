@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"opencertacademy.com/oca/internal/content"
+	"opencertacademy.com/oca/internal/i18n"
 	"opencertacademy.com/oca/internal/store"
 )
 
@@ -71,6 +72,30 @@ func TestServerModeUnchanged(t *testing.T) {
 	}
 	if resp, _ := c.get("/en/progress/"); resp.StatusCode != 404 {
 		t.Errorf("/en/progress/ in server mode: status %d, want 404", resp.StatusCode)
+	}
+}
+
+// TestBrowserPrivacy checks that the static site shows the browser-edition
+// notice in every interface language, and the hosted site keeps its own.
+func TestBrowserPrivacy(t *testing.T) {
+	e := staticEnv(t)
+	c := e.client()
+	for _, l := range i18n.Supported {
+		if _, err := legalFS.ReadFile("legal/" + l + "/privacy-browser.md"); err != nil {
+			t.Errorf("%s: no privacy-browser.md", l)
+			continue
+		}
+		_, body := c.get("/" + l + "/privacy/")
+		if !strings.Contains(body, "oca:progress") || !strings.Contains(body, "GitHub Pages") {
+			t.Errorf("/%s/privacy/: not the browser-edition notice", l)
+		}
+		if strings.Contains(body, "Argon2id") {
+			t.Errorf("/%s/privacy/: shows the hosted-service notice", l)
+		}
+	}
+	_, body := newEnv(t, false).client().get("/en/privacy/")
+	if strings.Contains(body, "GitHub Pages") || !strings.Contains(body, "Argon2id") {
+		t.Error("hosted /en/privacy/ lost its own notice")
 	}
 }
 

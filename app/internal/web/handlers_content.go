@@ -147,7 +147,11 @@ func (s *Server) textPage(name string) http.HandlerFunc {
 		if s.cfg.Local && (name == "privacy" || name == "terms") {
 			p.Flash = i18n.T(p.Lang, "profiles.legal_note")
 		}
-		if doc, ok := s.legalDoc(name, p.Lang); ok {
+		doc := name
+		if s.cfg.Static && name == "privacy" {
+			doc = "privacy-browser"
+		}
+		if doc, ok := s.legalDoc(doc, p.Lang); ok {
 			p.D["doc"] = doc
 			s.render(w, http.StatusOK, "legal", p)
 			return
