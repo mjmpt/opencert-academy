@@ -34,6 +34,37 @@ Your browser opens the site at `http://127.0.0.1:8642/`. Create a profile (just 
 - Progress lives in one SQLite file in your user folder (`%APPDATA%\OpenCertAcademy`, `~/Library/Application Support/OpenCertAcademy` or `~/.config/OpenCertAcademy`). Copy that folder to back up or move your progress. `-data <folder>` keeps it somewhere else, for example on a USB stick.
 - The packages are not code-signed yet, so Windows SmartScreen and macOS Gatekeeper warn on first start. `README.txt` in each package explains the steps. Each release lists SHA-256 checksums.
 
+### Run it from the source code
+
+No package needed: with the full code and Go you get the same offline app. You need [Go 1.27.4 or newer](https://go.dev/dl/) and about 300 MB of disk space. Get the code with `git clone https://github.com/mjmpt/opencert-academy.git`, or use **Code > Download ZIP** on this page and unpack it.
+
+**Windows.** Install Go with the `.msi` from go.dev. Open PowerShell in the project folder and run:
+
+```
+cd app
+go run ./cmd/oca local
+```
+
+If Windows blocks the program it just built ("An Application Control policy has blocked this file", which Smart App Control does to unsigned programs), run the same commands inside WSL (`wsl --install`, then install Go for Linux there).
+
+**macOS.** Install Go with the `.pkg` from go.dev, or `brew install go`. In Terminal:
+
+```
+cd opencert-academy/app
+go run ./cmd/oca local
+```
+
+**Linux.** Install Go from go.dev (distribution packages are often older than 1.27). In a terminal:
+
+```
+cd opencert-academy/app
+go run ./cmd/oca local
+```
+
+The first run downloads the Go dependencies and builds the program, which takes a minute. Then your default browser opens `http://127.0.0.1:8642/`. Keep the terminal open while you study and press Ctrl+C to stop. Your progress is saved in the same user folder as the packaged app, so it survives updates of the code (`git pull`).
+
+To build a program you can keep and start without Go: `go build -o oca ./cmd/oca` (on Windows `-o oca.exe`), then run `./oca` from the `app` folder.
+
 ## What is in the repository today
 
 | | |
