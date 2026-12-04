@@ -17,23 +17,25 @@
           {{if .D.pool}}<li>{{template "icon" "check"}}{{.T "home.questions" .D.pool}}</li>{{end}}
           {{if $e.DurationMinutes.Int}}<li>{{template "icon" "timer"}}{{.T "course.exam_time" $e.DurationMinutes.Int}}</li>{{end}}
           <li>{{template "icon" "globe"}}{{.T "home.exam_langs" (len $e.ExamLanguages)}}</li>
-          {{if and $total .D.courseLangs}}<li class="clangs">{{template "icon" "feather"}}{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="/setlang?to={{$l}}&amp;next={{$.Path}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</li>{{end}}
+          {{if and $total .D.courseLangs}}<li class="clangs">{{template "icon" "feather"}}{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="{{$.SetLang $l}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</li>{{end}}
         </ul>
       </div>
-      <div class="course-card">
+      <div class="course-card"{{if .Static}} data-course="{{$e.ID}}"{{end}}>
         {{if $total}}
           <div class="prog">
             <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="val" cx="18" cy="18" r="15.9155" stroke-dasharray="{{$pct}} 100"/></svg><span>{{$pct}}%</span></div>
             <div><b>{{.T "course.progress"}}</b><p class="muted small">{{.T "course.done_of" .D.doneCount $total}}</p></div>
           </div>
           {{with .D.continue}}
-            <p class="next">{{if $.D.doneCount}}{{$.T "course.continue_with"}}{{else}}{{$.T "course.start_with"}}{{end}}<b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></p>
-            <a class="btn" href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "icon" "play"}}{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</a>
+            <p class="next" data-next-p>{{if $.D.doneCount}}{{$.T "course.continue_with"}}{{else}}{{$.T "course.start_with"}}{{end}}<b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></p>
+            <a class="btn" data-next-a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "icon" "play"}}<span>{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</span></a>
           {{else}}
             <p class="next" id="done"><b>{{.T "course.all_done"}}</b>{{.T "course.all_done_p"}}</p>
             {{if .User}}{{template "studyaid" .}}{{end}}
           {{end}}
-          {{if not .User}}<p class="muted small">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
+          {{if .Static}}<p class="muted small">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
+          <p class="offline-save"><button type="button" class="btn ghost small" data-offline="{{$e.ID}}" hidden>{{.T "static.offline_save"}}</button> <span class="muted small" data-offline-out aria-live="polite"></span></p>
+          {{else if not .User}}<p class="muted small">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
         {{else}}
           <p class="next"><b>{{.T "home.soon"}}</b>{{.T "course.soon_p"}}</p>
         {{end}}
@@ -77,7 +79,7 @@
         {{if .Lessons}}
         <ol class="lrows">
           {{range .Lessons}}
-          <li class="lrow{{if index $done .ID}} done{{end}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
+          <li class="lrow{{if index $done .ID}} done{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
             <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{else}}{{template "icon" "play"}}{{end}}</span>
             <span class="lt"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if .Summary}}<small>{{.Summary}}</small>{{end}}</span>
             <span class="lm">{{if $c.HasCheckpoint .ID}}<em class="cp">{{$.T "lesson.kc_title"}}</em> · {{end}}{{$.T "course.min" .Minutes}}</span>
@@ -108,9 +110,10 @@
         {{if $sf.Estimated}}<p class="muted small">{{.T "exam.sim_estimate_note"}}</p>{{end}}
         {{if .D.short}}<p class="muted small">{{.T "exam.short_pool"}}</p>{{end}}
         {{template "studyaid" .}}
-        {{if .User}}
-        <form method="post" action="{{.L (print "/exams/" $e.ID "/simulations/")}}" class="modes">
-          <input type="hidden" name="csrf" value="{{.CSRF}}">
+        {{if or .User .Static}}
+        {{if .Static}}<form method="get" action="{{.L (print "/exams/" $e.ID "/practice/")}}" class="modes">
+        {{else}}<form method="post" action="{{.L (print "/exams/" $e.ID "/simulations/")}}" class="modes">
+          <input type="hidden" name="csrf" value="{{.CSRF}}">{{end}}
           <div class="mode">
             <button class="btn" name="mode" value="exam">{{template "icon" "timer"}}{{.T "sim.start_exam"}}</button>
             <p class="muted small">{{.T "sim.mode_exam_p"}}</p>
@@ -134,7 +137,7 @@
       <h2>{{$.T "paths.next_h"}}</h2>
       {{with $.D.pathNext}}<p class="muted small">{{$.T "paths.next_p"}}</p>
       <ol class="nextsteps">{{range .}}<li><span class="lvl">{{$.T (print "level." .C.Level)}}</span><a href="{{.Href}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>{{.C.Name}}</a>{{if .Course}} <span class="tag ok">{{$.T "paths.course"}}</span>{{end}}</li>{{end}}</ol>{{end}}
-      <p><a class="textlink" href="{{$.L "/paths/"}}?vendor={{.Vendor}}">{{$.T "paths.see_all"}} {{template "icon" "arrow"}}</a></p>
+      <p><a class="textlink" href="{{$.PathsHref "" .Vendor}}">{{$.T "paths.see_all"}} {{template "icon" "arrow"}}</a></p>
     </section>
     {{end}}
 

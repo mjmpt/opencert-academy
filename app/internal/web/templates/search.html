@@ -1,7 +1,7 @@
 {{define "content"}}
 <div class="wide-ish">
 <header class="simhead"><h1>{{.T "search.title"}}</h1></header>
-<form class="searchbar big" method="get" action="{{.L "/search/"}}" role="search">
+<form class="searchbar big" method="get" action="{{.L "/search/"}}" role="search"{{if .Static}} data-static-search{{end}}>
   <label for="sq" class="sr-only">{{.T "nav.search"}}</label>
   <input id="sq" type="search" name="q" value="{{.D.q}}" maxlength="80" placeholder="{{.T "search.placeholder"}}" autocomplete="off" autofocus>
   <button class="btn">{{template "icon" "search"}}{{.T "nav.search"}}</button>
@@ -17,8 +17,9 @@
   {{end}}
 {{end}}
 
+{{if .Static}}<p class="notice" data-search-none hidden></p>{{end}}
 <h2 class="hits-h">{{.T "search.all"}}</h2>
-<ol class="index">{{range .D.all}}{{template "hit" (dict2 $ .)}}{{end}}</ol>
+<ol class="index"{{if .Static}} data-search-list{{end}}>{{range .D.all}}{{template "hit" (dict2 $ .)}}{{end}}</ol>
 </div>
 {{end}}
 

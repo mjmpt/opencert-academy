@@ -1,6 +1,23 @@
 {{define "content"}}
 <header class="simhead"><h1>{{.T "my.title"}}</h1></header>
-{{if .D.courses}}
+{{if .Static}}
+{{/* Filled by static.js from the progress kept in this browser. */}}
+<div data-my data-src="/data/c/{{.Lang}}.json" data-i18n="{{.JSONT "course.done_of" "course.continue" "course.all_done" "sim.mode_learn" "sim.mode_exam" "my.open"}}">
+  <ul class="mycourses" data-my-list></ul>
+  <div data-my-empty hidden>
+    <p>{{.T "my.empty"}}</p>
+    <p><a class="btn" href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a></p>
+  </div>
+  <div data-my-sims hidden>
+    <h2>{{.T "my.sims"}}</h2>
+    <table class="sims">
+      <thead><tr><th scope="col">{{.T "my.when"}}</th><th scope="col">{{.T "my.course"}}</th><th scope="col">{{.T "my.mode"}}</th><th scope="col">{{.T "my.score"}}</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="muted small">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
+</div>
+{{else if .D.courses}}
 <ul class="mycourses">
 {{range .D.courses}}{{$pct := pct .Done .Total}}
   <li>
@@ -19,7 +36,7 @@
 <p><a class="btn" href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a></p>
 {{end}}
 
-{{if .D.attempts}}
+{{if and .D.attempts (not .Static)}}
 <h2>{{.T "my.sims"}}</h2>
 <table class="sims">
   <thead><tr><th scope="col">{{.T "my.when"}}</th><th scope="col">{{.T "my.course"}}</th><th scope="col">{{.T "my.mode"}}</th><th scope="col">{{.T "my.score"}}</th></tr></thead>

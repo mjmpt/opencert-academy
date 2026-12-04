@@ -1,0 +1,13 @@
+{{define "content"}}{{$e := .D.exam}}
+{{/* A practice exam on the static site. static.js reads ?mode= (a new
+     attempt) or ?a= (an attempt kept in this browser), loads the exam's
+     question file, and builds the simulation and later its result here. */}}
+<div class="practice" data-practice="{{$e.ID}}" data-src="/data/q/{{.D.qlang}}/{{$e.ID}}.json" data-href="{{.L (print "/exams/" $e.ID "/")}}" data-repo="{{.Repo}}" data-i18n="{{.D.i18n}}">
+  <p class="crumb"><a href="{{.L (print "/exams/" $e.ID "/")}}">{{.T "lesson.back" $e.Name}}</a></p>
+  <div data-practice-body><p class="muted" data-practice-msg>{{.T "static.loading"}}</p></div>
+  <noscript><p class="notice">{{.T "static.noscript"}}</p></noscript>
+</div>
+<template id="tpl-quizctl-exam">{{template "quizctl" (dict2 .D.pexam "sim")}}</template>
+<template id="tpl-quizctl-learn">{{template "quizctl" (dict2 .D.plearn "sim")}}</template>
+<template id="tpl-studyaid">{{template "studyaid" .}}</template>
+{{end}}

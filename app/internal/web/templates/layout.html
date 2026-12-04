@@ -1,18 +1,22 @@
 {{define "layout"}}<!doctype html>
-<html lang="{{.HTMLLang}}" dir="{{.Dir}}"{{if ne .Theme "system"}} data-theme="{{.Theme}}"{{end}}>
+<html lang="{{.HTMLLang}}" dir="{{.Dir}}"{{if ne .Theme "system"}} data-theme="{{.Theme}}"{{end}}{{if .Static}} data-base="{{.Base}}"{{end}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{if .Title}}{{.Title}} · {{.T "site.name"}}{{else}}{{.T "site.name"}} · {{.T "site.title_tail"}}{{end}}</title>
 <meta name="description" content="{{.T "site.tagline"}}">
 {{if eq .Theme "light"}}<meta name="color-scheme" content="light"><meta name="theme-color" content="#F5F3EE">{{else if eq .Theme "dark"}}<meta name="color-scheme" content="dark"><meta name="theme-color" content="#121416">{{else}}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">{{end}}
-<link rel="preload" href="{{asset "inter-var.woff2"}}" as="font" type="font/woff2" crossorigin>
+{{if .Static}}<meta http-equiv="Content-Security-Policy" content="{{.StaticCSP}}">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="{{asset "boot.js"}}"></script>
+{{end}}<link rel="preload" href="{{asset "inter-var.woff2"}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{asset "style.css"}}">
 <link rel="icon" href="{{asset "icon.svg"}}" type="image/svg+xml">
 {{range .Langs}}<link rel="alternate" hreflang="{{htmllang .}}" href="/{{.}}{{$.Path}}">
 {{end}}<script src="{{asset "app.js"}}" defer></script>
-</head>
-<body>
+{{if .Static}}<script src="{{asset "static.js"}}" defer></script>
+{{end}}</head>
+<body{{if .Static}} data-i18n="{{.StaticI18n}}"{{end}}>
 <a class="skip" href="#main">{{.T "site.skip"}}</a>
 {{if .Private}}<div class="preview">{{template "icon" "lock"}}<span>{{.T "site.private"}}</span></div>{{end}}
 <header class="top">
@@ -23,11 +27,13 @@
     <nav class="nav" aria-label="main">
       <a href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a>
       <a href="{{.L "/paths/"}}">{{.T "nav.paths"}}</a>
-      {{if .User}}<a href="{{.L "/my/"}}">{{.T "nav.my"}}</a>{{else}}<a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>{{end}}
+      {{if or .User .Static}}<a href="{{.L "/my/"}}">{{.T "nav.my"}}</a>{{else}}<a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>{{end}}
       <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}" title="{{.T "nav.search"}}">{{template "icon" "search"}}<span class="nav-search-l">{{.T "nav.search"}}</span></a>
-      {{if not .Local}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
+      {{if not (or .Local .Static)}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
       <span class="nav-sep"></span>
-      {{if .Local}}
+      {{if .Static}}
+        <a class="btn ghost small" href="{{.L "/progress/"}}">{{template "icon" "user"}}{{.T "static.progress"}}</a>
+      {{else if .Local}}
         {{if .User}}
         <a class="btn ghost small" href="{{.L "/account/"}}">{{template "icon" "user"}}{{.User.Name}}</a>
         <a href="{{.L "/profiles/"}}">{{.T "nav.profile_switch"}}</a>
@@ -47,14 +53,14 @@
       <summary aria-label="{{.T "theme.label"}}: {{.T (print "theme." .Theme)}}" title="{{.T "theme.label"}}">{{if eq .Theme "light"}}{{template "icon" "sun"}}{{else if eq .Theme "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}</summary>
       <div class="langlist" role="menu">
         <p class="langlist-h">{{.T "theme.label"}}</p>
-        {{range $t := themes}}<a role="menuitem" href="/settheme?to={{$t}}&amp;next={{$.L $.Path}}" {{if eq $t $.Theme}}aria-current="true"{{end}}>{{if eq $t "light"}}{{template "icon" "sun"}}{{else if eq $t "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}<span>{{$.T (print "theme." $t)}}</span>{{if eq $t $.Theme}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
+        {{range $t := themes}}<a role="menuitem" href="{{$.SetTheme $t}}"{{if $.Static}} data-theme-set="{{$t}}"{{end}} {{if eq $t $.Theme}}aria-current="true"{{end}}>{{if eq $t "light"}}{{template "icon" "sun"}}{{else if eq $t "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}<span>{{$.T (print "theme." $t)}}</span>{{if eq $t $.Theme}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
       </div>
     </details>
     <details class="langmenu">
       <summary aria-label="{{.T "nav.language"}}: {{langname .Lang}}">{{template "flag" .Lang}}<span class="lcode">{{langshort .Lang}}</span><svg class="i chev-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="langlist" role="menu">
         <p class="langlist-h">{{.T "nav.language"}}</p>
-        {{range .Langs}}<a role="menuitem" href="/setlang?to={{.}}&amp;next={{$.Path}}" {{if eq . $.Lang}}aria-current="true"{{end}} lang="{{htmllang .}}" dir="{{langdir .}}">{{template "flag" .}}<span>{{langname .}}</span>{{if eq . $.Lang}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
+        {{range .Langs}}<a role="menuitem" href="{{$.SetLang .}}" {{if eq . $.Lang}}aria-current="true"{{end}} lang="{{htmllang .}}" dir="{{langdir .}}">{{template "flag" .}}<span>{{langname .}}</span>{{if eq . $.Lang}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
       </div>
     </details>
   </div>
@@ -85,7 +91,8 @@
         <a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>
         <a href="{{.L "/privacy/"}}">{{.T "footer.privacy"}}</a>
         <a href="{{.L "/terms/"}}">{{.T "footer.terms"}}</a>
-        {{if not .Local}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
+        {{if not (or .Local .Static)}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
+        {{if and .Static .Repo}}<a href="{{.Repo}}/issues" rel="noopener noreferrer" target="_blank">{{.T "static.report_go"}}</a>{{end}}
         {{if .Support}}<a class="foot-support" href="{{.Support}}" rel="noopener noreferrer" target="_blank">{{template "icon" "heart"}}{{.T "support.link"}}</a>{{end}}
       </nav>
     </div>
@@ -106,6 +113,7 @@
   </div>
 </aside>
 {{end}}
+{{if .Static}}<template id="tpl-icons"><span data-i="check">{{template "icon" "check"}}</span><span data-i="play">{{template "icon" "play"}}</span><span data-i="timer">{{template "icon" "timer"}}</span><span data-i="target">{{template "icon" "target"}}</span><span data-i="back">{{template "icon" "back"}}</span><span data-i="arrow">{{template "icon" "arrow"}}</span></template>{{end}}
 </body>
 </html>{{end}}
 

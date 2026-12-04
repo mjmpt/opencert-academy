@@ -2,6 +2,7 @@
 //
 //	oca local            offline desktop app on 127.0.0.1 with local profiles (default)
 //	oca serve            run the web server for a hosted site
+//	oca static           build the browser edition: a static site, progress kept in the browser
 //	oca check [-links]   validate content against the registry and publishing rules
 //	oca lint [path ...]  style lint (same rules as tools/style/lint.ps1)
 //	oca consent-verify [-db path]  walk the consent hash chain and report breaks
@@ -47,6 +48,8 @@ func main() {
 		err = runLocal(args)
 	case "serve":
 		err = serve(args)
+	case "static":
+		err = runStatic(args)
 	case "check":
 		err = check(args)
 	case "lint":
@@ -56,7 +59,7 @@ func main() {
 	case "freshness":
 		err = freshness(args)
 	default:
-		err = fmt.Errorf("unknown command %q (local, serve, check, lint, consent-verify, freshness)", cmd)
+		err = fmt.Errorf("unknown command %q (local, serve, static, check, lint, consent-verify, freshness)", cmd)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)

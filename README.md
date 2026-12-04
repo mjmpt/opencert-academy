@@ -1,6 +1,8 @@
 # OpenCert Academy
 
-Free training for real IT certifications, in the languages people actually take the exams in. Download it, run it on your own computer, keep it forever.
+Free training for real IT certifications, in the languages people actually take the exams in. Open it in your browser, install it if you like, and keep studying offline.
+
+**Start here: https://mjmpt.github.io/opencert-academy/**
 
 OpenCert Academy teaches 24 industry certifications from Microsoft, AWS, Google Cloud, Cisco, CompTIA, ISC2, Juniper and HPE Aruba Networking. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
@@ -13,13 +15,23 @@ Certification prep is expensive, and most of it is English only. A help desk tec
 OpenCert Academy aims to be the honest, free option:
 
 - **Free to learn.** Lessons, checkpoint quizzes and timed practice exams cost nothing.
-- **Offline and private.** The offline edition runs on Windows, macOS and Linux. Progress is kept in a local profile on your computer. No account, no email, no cloud.
+- **Private, no account.** Progress stays on your own device: in your browser, or in a local profile of the desktop app. No sign-in, no email, no cloud, no tracking.
+- **Works offline.** Save a course in the browser and study it with no connection, or use the desktop app.
 - **Vendor languages.** Each course is offered in the languages the vendor offers that exam in, so a learner studies in the same language they will sit the test in.
 - **Traceable content.** Every item names an exam objective ID and at least one official documentation URL. A link checker fetches those URLs and confirms the expected phrases are still there.
 
-## Use it offline
+## Use it in your browser
 
-Download the package for your system from the [releases page](https://github.com/mjmpt/opencert-academy/releases), unpack it anywhere and start it:
+Open **https://mjmpt.github.io/opencert-academy/** in any current browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. Nothing to install and nothing to pay. The site is a set of plain files served by GitHub Pages; it has no server code and no database.
+
+- **Your progress stays in your browser.** Lessons you mark as done and your practice results are stored on your device (browser storage), never sent anywhere. The site asks the browser to keep this storage permanently.
+- **Keep a backup file.** On **My progress**, save your progress to a small file and load it back on another browser or computer. The site reminds you every week if you have not saved, and warns you when the browser may not keep your data (private windows, storage turned off, low space). Clearing your browser data removes the progress, so keep the file.
+- **Study offline.** On a course page, choose **Save this course for offline use**. The lessons and practice exam of that course then open with no connection. Browsers that support it can also install the site as an app (Install in the address bar, or Add to Home Screen on a phone).
+- **Practice exams run in the browser**, with the same question selection and scoring as the desktop app.
+
+## Desktop app
+
+Prefer a program on your computer, with progress in a file you control? Download the package for your system from the [releases page](https://github.com/mjmpt/opencert-academy/releases), unpack it anywhere and start it:
 
 | System | Start |
 |---|---|
@@ -83,7 +95,7 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 
 - **Practice exams** weighted by the vendor's published domain percentages, with a learning mode (check each answer, read why the others are wrong) and an exam mode (timer, flags, question map). Questions the learner saw recently go to the back of the queue.
 - **One question per screen** with keyboard controls, and answers kept if the tab closes.
-- **Progress tracking** per profile: lessons done, a "pick up where you left off" link, simulation history with domain scores, data export.
+- **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a backup file (browser) or data export (desktop app).
 - **Certification paths** by level and role, with adjacent skills.
 - **Light and dark themes**, mobile layout, full right-to-left support.
 
@@ -105,6 +117,7 @@ Reviewers and native speakers are very welcome: see [CONTRIBUTING.md](CONTRIBUTI
 ## How it is built
 
 - **Go**, one binary, server-rendered HTML, no client framework. SQLite (pure Go driver, no cgo), so one build script produces every desktop package.
+- **Browser edition**: `oca static` renders every page through the same templates into plain files, with the question banks as JSON, a service worker for offline use and a small script (`static.js`) that keeps progress in the browser. The `pages` workflow builds it and publishes it to GitHub Pages; it is started by hand.
 - Strict security headers (CSP without `unsafe-inline`), CSRF tokens, rate limits, parameterized SQL only.
 - `app/scan.sh` runs gofmt, vet, all tests, the style lint, the content rules, govulncheck and gosec. CI runs the same script.
 - Content lives as Markdown and YAML under `content/<vendor>/<exam>/<lang>/`, exam facts under `data/`. Exam facts (languages, question counts, time limits, passing scores) are recorded only after they are checked on the vendor's own page, with the URL and the date.
@@ -115,6 +128,7 @@ Run it from source (Linux, macOS or WSL, Go 1.27):
 ```
 cd app
 go run ./cmd/oca local          # offline edition, opens http://127.0.0.1:8642/
+go run ./cmd/oca static -out ../_site -base /opencert-academy   # browser edition
 go run ./cmd/oca check          # content rules
 sh scan.sh                      # full check, same as CI
 sh deploy/desktop.sh            # build the six desktop packages into app/dist/desktop/
@@ -122,7 +136,7 @@ sh deploy/desktop.sh            # build the six desktop packages into app/dist/d
 
 ## Status
 
-Preview. The application, the content and the offline packages work; expert review of the content is in progress. Contributions from certified professionals, especially reviewers and native speakers, are welcome.
+Preview. The application, the content, the browser edition and the offline packages work; expert review of the content is in progress. Contributions from certified professionals, especially reviewers and native speakers, are welcome.
 
 ## Rules the content follows
 

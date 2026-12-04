@@ -3,7 +3,7 @@
 <div class="player-bar">
   <div class="wrap">
     <a class="course" href="{{.L (print "/exams/" $e.ID "/")}}">{{template "icon" "back"}}<span>{{$e.Name}}</span></a>
-    <span class="pb"><span>{{.T "course.done_of" .D.doneCount $total}}</span><progress value="{{.D.doneCount}}" max="{{$total}}">{{pct .D.doneCount $total}}%</progress></span>
+    <span class="pb"{{if .Static}} data-pb="{{$e.ID}}"{{end}}><span>{{.T "course.done_of" .D.doneCount $total}}</span><progress value="{{.D.doneCount}}" max="{{$total}}">{{pct .D.doneCount $total}}%</progress></span>
   </div>
   <progress class="readbar" data-readbar value="0" max="1000" hidden aria-hidden="true"></progress>
 </div>
@@ -19,7 +19,7 @@
         <p><span>{{.Number}}</span>{{.Name}}</p>
         <ol>
           {{range .Lessons}}
-          <li class="{{if index $done .ID}}done{{end}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}" {{if eq .ID $l.ID}}aria-current="page"{{end}}>
+          <li class="{{if index $done .ID}}done{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}" {{if eq .ID $l.ID}}aria-current="page"{{end}}>
             <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{end}}</span>
             <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if $c.HasCheckpoint .ID}} <em class="cp" title="{{$.T "lesson.kc_title"}}">{{template "icon" "check"}}</em>{{end}}</span>
             <small>{{$.T "course.min" .Minutes}}</small>
@@ -41,6 +41,7 @@
         <span>{{template "icon" "clock"}}{{.T "lesson.read" $l.Minutes}}</span>
         {{if .D.checks}}<span>{{template "icon" "check"}}{{.T "lesson.kc_count" (len .D.checks)}}</span>{{end}}
         {{if index $done $l.ID}}<span class="tag ok">{{template "icon" "check"}}{{.T "lesson.completed"}}</span>{{end}}
+        {{if .Static}}<span class="tag ok" data-done-tag hidden>{{template "icon" "check"}}{{.T "lesson.completed"}}</span>{{end}}
       </div>
       {{if $l.Summary}}<p class="lsum"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Summary}}</p>{{end}}
     </header>
@@ -88,6 +89,19 @@
       <ul>{{range $l.Sources}}<li>{{template "icon" "link"}}<span><a href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{.Title}}</a> <span class="muted">({{$.T "lesson.checked" .Checked}})</span></span></li>{{end}}</ul>
     </section>
 
+    {{if .Static}}
+    {{/* static.js marks the lesson in the browser and shows one of the two
+         states; without JavaScript nothing is saved, so both stay hidden. */}}
+    <div class="complete" data-complete="{{$e.ID}}" data-lesson="{{$l.ID}}" data-title="{{$l.Title}}" data-href="{{with .D.next}}{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}{{else}}{{.L (print "/exams/" $e.ID "/")}}{{end}}" hidden>
+      <div data-when="todo"><b>{{.T "lesson.finish_h"}}</b><p>{{if .D.next}}{{.T "lesson.finish_p"}}{{else}}{{.T "lesson.finish_last"}}{{end}}</p></div>
+      <div data-when="todo"><button type="button" class="btn" data-mark>{{template "icon" "check"}}{{if .D.next}}{{.T "lesson.complete_next"}}{{else}}{{.T "lesson.complete"}}{{end}}</button></div>
+      <div data-when="done"><span class="done-mark">{{template "icon" "check"}}{{.T "lesson.completed"}}</span><p>{{.T "lesson.done_p"}}</p></div>
+      <div data-when="done">
+        {{with .D.next}}<a class="btn" href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{$.T "lesson.next"}} {{template "icon" "arrow"}}</a>{{end}}
+        <button type="button" class="undo" data-unmark>{{.T "lesson.undo"}}</button>
+      </div>
+    </div>
+    {{else}}
     <div class="complete">
       {{if .User}}
         {{if index $done $l.ID}}
@@ -105,6 +119,7 @@
         <a class="btn" href="{{.L "/signup/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.signup"}}{{end}}</a>
       {{end}}
     </div>
+    {{end}}
     {{if and .User (index $done $l.ID)}}
       {{if eq .D.doneCount $total}}<p class="notice ok">{{.T "course.all_done"}} {{.T "course.all_done_p"}}</p>{{end}}
       {{template "studyaid" .}}

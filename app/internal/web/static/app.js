@@ -103,7 +103,10 @@
   };
   var pagers = [];
 
-  document.querySelectorAll("[data-pager]").forEach(function (root) {
+  // initPager turns one [data-pager] element into the pager. The static site
+  // builds its practice exams in the browser and calls it (window.OCA.pager)
+  // once the questions are on the page.
+  var initPager = function (root) {
     var items = Array.prototype.slice.call(root.querySelectorAll("[data-qitem]"));
     if (!items.length) return;
     var q = function (sel) { return root.querySelector(sel); };
@@ -301,19 +304,19 @@
         return false;
       }
     });
-  });
+  };
+  document.querySelectorAll("[data-pager]").forEach(initPager);
 
-  if (pagers.length) {
-    document.addEventListener("keydown", function (ev) {
-      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
-      var t = ev.target, tag = t && t.tagName;
-      if (tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
-      if (tag === "INPUT" && t.type !== "radio" && t.type !== "checkbox") return;
-      for (var i = 0; i < pagers.length; i++) {
-        if (pagers[i].onScreen() && pagers[i].key(ev)) { ev.preventDefault(); return; }
-      }
-    });
-  }
+  document.addEventListener("keydown", function (ev) {
+    if (!pagers.length) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
+    var t = ev.target, tag = t && t.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    if (tag === "INPUT" && t.type !== "radio" && t.type !== "checkbox") return;
+    for (var i = 0; i < pagers.length; i++) {
+      if (pagers[i].onScreen() && pagers[i].key(ev)) { ev.preventDefault(); return; }
+    }
+  });
 
   // ---------- lesson: section list and reading progress ----------
   var prose = document.querySelector(".lesson .prose");
@@ -361,11 +364,11 @@
   }
 
   // ---------- simulation: confirm, countdown ----------
-  var form = document.getElementById("simform");
-  var timer = document.getElementById("timer");
-  var submitted = false;
-
-  if (form) {
+  // initSim adds both to the simulation form. On the static site the form
+  // is built in the browser, which calls it (window.OCA.sim) afterwards.
+  var initSim = function (form) {
+    var timer = document.getElementById("timer");
+    var submitted = false;
     form.addEventListener("submit", function (ev) {
       if (submitted) return;
       var msg = form.getAttribute("data-confirm");
@@ -381,9 +384,7 @@
       submitted = true;
       clearStore(form);
     });
-  }
-
-  if (timer && form) {
+    if (!timer) return;
     var deadline = parseInt(timer.getAttribute("data-deadline"), 10);
     var out = timer.querySelector("strong");
     var tick = function () {
@@ -394,13 +395,18 @@
       if (left === 0 && !submitted) {
         submitted = true;
         clearStore(form);
-        form.submit();
+        // requestSubmit fires the submit event (the static site scores the
+        // attempt there); the handler above skips its confirm step.
+        if (form.requestSubmit) form.requestSubmit(); else form.submit();
         return;
       }
       window.setTimeout(tick, 1000);
     };
     tick();
-  }
+  };
+  var simForm = document.getElementById("simform");
+  if (simForm) initSim(simForm);
+  window.OCA = { pager: initPager, sim: initSim };
 
   // ---------- support reminder ----------
   // A small card in the corner, never a blocking dialog. It counts only time

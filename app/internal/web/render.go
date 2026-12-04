@@ -33,6 +33,9 @@ type Page struct {
 	Support    string
 	SupportPop bool
 	Local      bool // offline desktop app: profiles instead of accounts (Config.Local)
+	Static     bool // browser edition: progress kept by static.js (Config.Static)
+	Base       string
+	Repo       string
 	D          map[string]any
 }
 
@@ -93,7 +96,8 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 	csrf, _ := r.Context().Value(keyCSRF).(string)
 	p := &Page{
 		Lang: l, User: userFrom(r), CSRF: csrf, Path: stripLang(r.URL.Path),
-		Private: s.cfg.Private, Support: s.cfg.SupportURL, Local: s.cfg.Local, D: map[string]any{},
+		Private: s.cfg.Private, Support: s.cfg.SupportURL, Local: s.cfg.Local,
+		Static: s.cfg.Static, Base: s.cfg.Base, Repo: s.cfg.Repo, D: map[string]any{},
 	}
 	p.Admin = s.isAdmin(p.User)
 	p.Theme = s.themeFor(r)

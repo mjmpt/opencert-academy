@@ -12,6 +12,7 @@
           <a class="textlink" href="#how">{{.T "nav.how"}}</a>
         </div>
         {{with .D.resume}}<p class="resume"><span class="resume-h">{{$.T "home.resume"}}</span><a class="textlink" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Lesson.ID "/")}}">{{template "icon" "play"}}<span><b>{{.Exam.Name}}</b> · <span{{if ne .Lesson.Lang $.Lang}} lang="{{htmllang .Lesson.Lang}}" dir="{{langdir .Lesson.Lang}}"{{end}}>{{.Lesson.Title}}</span></span></a></p>{{end}}
+        {{if .Static}}<p class="resume" data-resume hidden><span class="resume-h">{{.T "home.resume"}}</span><a class="textlink" href="#">{{template "icon" "play"}}<span><b data-resume-exam></b> · <span data-resume-lesson></span></span></a></p>{{end}}
         <ul class="fine"><li>{{template "icon" "check"}}{{.T "home.fine1"}}</li><li>{{template "icon" "check"}}{{.T "home.fine2"}}</li><li>{{template "icon" "check"}}{{.T "home.fine3"}}</li></ul>
       </div>
       {{/* The vendor rack: one 1U panel per vendor, linking to its group in the
@@ -120,8 +121,9 @@
     <h2>{{.T "home.final_h"}}</h2>
     <p>{{.T "home.final_p"}}</p>
     <div class="cta">
-      {{if .User}}
+      {{if or .User .Static}}
       <a class="btn big" href="{{.L "/my/"}}">{{.T "home.final_continue"}} {{template "icon" "arrow"}}</a>
+      {{if .Static}}<a class="textlink" href="#catalog">{{.T "home.cta_explore"}}</a>{{end}}
       {{else}}
       <a class="btn big" href="{{.L "/signup/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.signup"}}{{end}}</a>
       <a class="textlink" href="#catalog">{{.T "home.cta_explore"}}</a>
@@ -140,7 +142,7 @@
     <span>{{$p.TN "home.lessons" $x.Lessons}}</span>
     {{if $x.Questions}}<span>{{$p.T "home.questions" $x.Questions}}</span>{{end}}
     {{if $x.Exam.DurationMinutes.Int}}<span>{{$p.T "exam.minutes" $x.Exam.DurationMinutes.Int}}</span>{{end}}
-    {{if $x.Langs}}<span class="clangs">{{range $i, $l := $x.Langs}}{{if $i}}, {{end}}<a class="clang" href="/setlang?to={{$l}}&amp;next={{$p.Path}}"{{if eq $l $p.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</span>{{end}}
+    {{if $x.Langs}}<span class="clangs">{{range $i, $l := $x.Langs}}{{if $i}}, {{end}}<a class="clang" href="{{$p.SetLang $l}}"{{if eq $l $p.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</span>{{end}}
   </span>
   <span class="ix-go" aria-hidden="true">{{template "icon" "arrow"}}</span>
 </div>{{end}}

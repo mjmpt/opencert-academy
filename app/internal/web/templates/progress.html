@@ -1,0 +1,35 @@
+{{define "content"}}
+<header class="simhead"><div><h1>{{.T "static.progress"}}</h1><p class="muted">{{.T "static.progress_p"}}</p></div></header>
+<div class="progress-page" data-progress-page data-i18n="{{.JSONT "static.st_lessons" "static.st_sims" "static.st_kept" "static.st_notkept" "static.st_saved" "static.st_never" "static.loaded" "static.load_bad" "static.cleared" "static.clear_confirm" "static.saved"}}">
+  <section class="box">
+    <h2>{{.T "static.where_h"}}</h2>
+    <ul class="pstatus">
+      <li data-st-count></li>
+      <li data-st-keep></li>
+      <li data-st-saved></li>
+    </ul>
+  </section>
+  <section class="box">
+    <h2>{{.T "static.backup_h"}}</h2>
+    <p>{{.T "static.backup_p"}}</p>
+    <p class="pactions">
+      <button type="button" class="btn" data-save>{{.T "static.save"}}</button>
+      <input type="file" id="pfile" class="sr-only" accept="application/json,.json" data-load>
+      <label class="btn ghost" for="pfile">{{.T "static.load"}}</label>
+    </p>
+    <p data-load-out aria-live="polite"></p>
+  </section>
+  {{if .Repo}}<section class="box">
+    <h2>{{.T "static.app_h"}}</h2>
+    <p>{{.T "static.app_p"}}</p>
+    <p><a class="textlink" href="{{.Repo}}#desktop-app" rel="noopener noreferrer" target="_blank">{{.T "static.app_link"}} {{template "icon" "arrow"}}</a></p>
+  </section>{{end}}
+  <section class="box">
+    <h2>{{.T "static.clear_h"}}</h2>
+    <p>{{.T "static.clear_p"}}</p>
+    <p><button type="button" class="btn ghost" data-clear>{{template "icon" "trash"}}{{.T "static.clear"}}</button></p>
+    <p data-clear-out aria-live="polite"></p>
+  </section>
+  <noscript><p class="notice">{{.T "static.noscript"}}</p></noscript>
+</div>
+{{end}}

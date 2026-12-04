@@ -54,6 +54,16 @@ type Config struct {
 	// DataDir is shown on the profiles page in local mode: the folder that
 	// holds the database with every profile's progress.
 	DataDir string
+	// Static builds the browser edition (`oca static`): pages are rendered
+	// once into files, progress lives in the learner's browser (static.js),
+	// and there are no forms that post to a server.
+	Static bool
+	// Base is the path the static site is served under, e.g.
+	// "/opencert-academy" on GitHub Pages ("" at the root of a domain).
+	Base string
+	// Repo is the public source repository; the static site links to its
+	// issue tracker for problem reports.
+	Repo string
 }
 
 type Server struct {
@@ -145,6 +155,16 @@ func (s *Server) routes() {
 	pub("GET /{lang}/terms/{$}", s.textPage("terms"))
 	pub("GET /{lang}/search/{$}", s.search) // public like the catalog on the landing page
 	pub("GET /{lang}/paths/{$}", s.paths)   // public certification path graph (goal 11)
+	if s.cfg.Static {
+		// Browser edition: read-only pages; static.js keeps the progress.
+		pub("GET /{lang}/paths/{sel}/{$}", s.pathsStatic)
+		pub("GET /{lang}/my/{$}", s.myStatic)
+		pub("GET /{lang}/progress/{$}", s.progressStatic)
+		pub("GET /{lang}/exams/{exam}/{$}", s.examPage)
+		pub("GET /{lang}/exams/{exam}/lessons/{lesson}/{$}", s.lessonPage)
+		pub("GET /{lang}/exams/{exam}/practice/{$}", s.practiceStatic)
+		return
+	}
 	user("GET /{lang}/my/{$}", s.myCourses)
 	member("GET /{lang}/exams/{exam}/{$}", s.examPage)
 	member("GET /{lang}/exams/{exam}/lessons/{lesson}/{$}", s.lessonPage)

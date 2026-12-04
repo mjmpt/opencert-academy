@@ -2,6 +2,18 @@
 <header class="simhead"><div><p class="eyebrow">{{.T "paths.eyebrow"}}</p><h1>{{.T "paths.h"}}</h1></div></header>
 <p class="paths-lead">{{.T "paths.lead"}}</p>
 
+{{if .Static}}
+{{/* The static site has one page per role and per vendor: static.js opens
+     the page of the option picked. */}}
+<form class="pathform" data-static-paths>
+  <label><span>{{.T "paths.role"}}</span>
+    <select name="role"><option value="" data-href="{{.L "/paths/"}}">{{.T "paths.role_any"}}</option>{{range .D.roles}}<option value="{{.ID}}" data-href="{{$.PathsHref .ID ""}}"{{if $role}}{{if eq $role.ID .ID}} selected{{end}}{{end}}>{{$.T (print "role." .ID)}}</option>{{end}}</select>
+  </label>
+  <label><span>{{.T "paths.vendor"}}</span>
+    <select name="vendor"><option value="" data-href="{{.L "/paths/"}}">{{.T "paths.vendor_all"}}</option>{{range .D.vendors}}<option value="{{.}}" data-href="{{$.PathsHref "" .}}"{{if eq $.D.vendor .}} selected{{end}}>{{.}}</option>{{end}}</select>
+  </label>
+</form>
+{{else}}
 <form class="pathform" method="get" action="{{.L "/paths/"}}" data-autosubmit>
   <label><span>{{.T "paths.role"}}</span>
     <select name="role"><option value="">{{.T "paths.role_any"}}</option>{{range .D.roles}}<option value="{{.ID}}"{{if $role}}{{if eq $role.ID .ID}} selected{{end}}{{end}}>{{$.T (print "role." .ID)}}</option>{{end}}</select>
@@ -14,6 +26,7 @@
   </label>
   <button class="btn">{{.T "paths.show"}}</button>
 </form>
+{{end}}
 {{with $role}}<p class="roleblurb">{{$.T (print "role." .ID "_p")}}</p>{{end}}
 
 <figure class="pathgraph" dir="ltr">
