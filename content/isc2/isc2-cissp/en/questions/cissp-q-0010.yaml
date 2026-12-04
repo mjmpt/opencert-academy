@@ -1,0 +1,31 @@
+id: cissp-q-0010
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company is suing a supplier for breach of contract after a data leak."
+question: "What standard of proof usually applies?"
+options:
+  - { id: a, text: "Preponderance of the evidence" }
+  - { id: b, text: "Beyond a reasonable doubt" }
+  - { id: c, text: "Absolute certainty" }
+  - { id: d, text: "No evidence is needed" }
+answer: [a]
+explanation:
+  correct: "Civil cases are decided on the preponderance of evidence: more likely than not. Criminal cases need proof beyond a reasonable doubt."
+  wrong:
+    b: "That is the criminal standard."
+    c: "No legal standard requires it."
+    d: "Civil cases need evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0158
+exam: isc2-cissp
+lang: de
+scenario: "Mitarbeitende melden sich mit ihrem Unternehmenskonto bei einer SaaS-Anwendung an. Der Identity Provider des Unternehmens sendet eine signierte Assertion an die Anwendung."
+question: "Was ist die SaaS-Anwendung in der SAML-Terminologie?"
+options:
+  - { id: a, text: "Der Service Provider (Relying Party)" }
+  - { id: b, text: "Der Identity Provider" }
+  - { id: c, text: "Der Principal" }
+  - { id: d, text: "Die Zertifizierungsstelle (Certificate Authority)" }
+explanation:
+  correct: "Der Identity Provider authentifiziert den Benutzer und stellt die Assertion aus; der Service Provider vertraut ihr und gewährt Zugriff."
+  wrong:
+    b: "Das ist das Unternehmenssystem."
+    c: "Der Principal ist der Benutzer."
+    d: "Keine SAML-Rolle."

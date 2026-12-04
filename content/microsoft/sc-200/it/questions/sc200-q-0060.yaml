@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: it
+scenario: "Un analista vuole usare librerie Python per raggruppare dati di accesso e arricchire gli IP, oltre a ciò che KQL da solo può fare."
+question: "Quale funzione di Sentinel è adatta?"
+options:
+  - { id: a, text: "Workbook" }
+  - { id: b, text: "Regole di automazione" }
+  - { id: c, text: "Watchlist" }
+  - { id: d, text: "Notebook Jupyter" }
+explanation:
+  correct: "I notebook di Sentinel eseguono Python con librerie come MSTICPy sui dati di Sentinel, per l'hunting avanzato e l'analisi."
+  wrong:
+    a: "Visualizzazione con KQL."
+    b: "Gestione degli incidenti."
+    c: "Dati di riferimento."

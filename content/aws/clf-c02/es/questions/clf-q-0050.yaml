@@ -1,0 +1,21 @@
+id: clf-q-0050
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa tiene 12 cuentas de AWS con 12 facturas separadas. Finanzas quiere una sola factura
+  y aprovechar el uso combinado en los tramos de precio por volumen.
+question: >
+  ¿Qué debe configurar la empresa?
+options:
+  - { id: a, text: "AWS Organizations con facturación unificada" }
+  - { id: b, text: "Cost allocation tags en cada cuenta" }
+  - { id: c, text: "Un AWS Budget por cuenta" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: >
+    La facturación unificada de AWS Organizations da una factura para todas las cuentas miembro y
+    combina su uso para los tramos de precio por volumen.
+  wrong:
+    b: "Las etiquetas ayudan a repartir costos pero no unen facturas."
+    c: "Budgets avisa sobre el gasto; no une facturas."
+    d: "Identity Center administra el inicio de sesión, no la facturación."

@@ -1,0 +1,16 @@
+id: netp-q-0005
+exam: netplus
+lang: es
+scenario: "Los datos bajan por la pila desde la aplicación hasta la capa física."
+question: "¿Cuál es el orden correcto de las unidades de datos de protocolo desde la capa 4 hasta la capa 2?"
+options:
+  - { id: a, text: "Paquete, segmento, trama" }
+  - { id: b, text: "Trama, paquete, segmento" }
+  - { id: c, text: "Segmento, paquete, trama" }
+  - { id: d, text: "Bit, trama, paquete" }
+explanation:
+  correct: "La capa 4 crea segmentos (o datagramas), la capa 3 paquetes y la capa 2 tramas."
+  wrong:
+    a: "Paquete es de la capa 3."
+    b: "Está al revés."
+    d: "Los bits son de la capa 1."

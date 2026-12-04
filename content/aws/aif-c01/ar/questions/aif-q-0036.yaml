@@ -1,0 +1,17 @@
+id: aif-q-0036
+exam: aif-c01
+lang: ar
+scenario: "يطلب مدقق حسابات من بنك تقارير الامتثال الخاصة بـ AWS والمتعلقة بـ SOC و ISO."
+question: "أين يمكن للبنوك تنزيلها؟"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Artifact" }
+answer: [d]
+explanation:
+  correct: "يوفر AWS Artifact وصولاً عند الطلب إلى تقارير الامتثال والاتفاقيات الخاصة بـ AWS."
+  wrong:
+    a: "يسجل CloudTrail مكالمات واجهة برمجة التطبيقات في حساب البنك."
+    b: "يسجل Config تكوينات الموارد."
+    c: "يبحث Inspector عن الثغرات الأمنية."

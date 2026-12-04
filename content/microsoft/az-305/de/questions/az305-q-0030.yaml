@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: de
+scenario: "Ein Data-Science-Team möchte Spark-Notebooks über dem Data Lake, um Abwanderungsmodelle zu trainieren."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "Ein Spark-basierter Analysedienst wie Azure Databricks oder Fabric-Notebooks" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Spark-Notebooks führen die großskalige Datenvorbereitung und das maschinelle Lernen auf Lake-Daten aus."
+  wrong:
+    a: "Integrationsworkflows."
+    c: "DNS-Routing."
+    d: "Administrativer Zugriff."

@@ -1,0 +1,16 @@
+id: cissp-q-0147
+exam: isc2-cissp
+lang: ja
+scenario: "出荷日の一覧と倉庫の住所の一覧は、それぞれ単独では機密ではありません。しかし両者を組み合わせると、軍の展開計画が明らかになります。"
+question: "これはどの問題を説明していますか。"
+options:
+  - { id: a, text: "隠れチャネル (Covert channel)" }
+  - { id: b, text: "ポリインスタンシエーション (Polyinstantiation)" }
+  - { id: c, text: "集約 (Aggregation)" }
+  - { id: d, text: "競合状態 (Race condition)" }
+explanation:
+  correct: "集約とは、機密性の低い複数の情報を組み合わせて、より機密性の高い情報を生み出すことです。推論は、秘密を推測する関連する攻撃です。"
+  wrong:
+    a: "通信を隠すための経路です。"
+    b: "複数のバージョンを保存する防御策です。"
+    d: "タイミングの不具合です。"

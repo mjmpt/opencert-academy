@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: fr
+scenario: "Les utilisateurs d'un partage de fichiers Azure souhaitent restaurer la version de la veille d'un document via « Versions précédentes » sous Windows."
+question: "Que faut-il avoir mis en place ?"
+options:
+  - { id: a, text: "Le contrôle de version des blobs" }
+  - { id: b, text: "La gestion du cycle de vie" }
+  - { id: c, text: "Des jetons SAS" }
+  - { id: d, text: "Des instantanés de partage pour le partage de fichiers Azure" }
+explanation:
+  correct: "Les instantanés de partage fournissent des copies en lecture seule à un instant T que les utilisateurs peuvent parcourir avec Versions précédentes."
+  wrong:
+    a: "S'applique aux blobs."
+    b: "Déplace ou supprime des données."
+    c: "Contrôle d'accès."

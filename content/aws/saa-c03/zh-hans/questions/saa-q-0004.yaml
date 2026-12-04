@@ -1,0 +1,16 @@
+id: saa-q-0004
+exam: saa-c03
+lang: zh-hans
+scenario: "用户的基于身份的策略允许对某存储桶执行 s3:GetObject。该存储桶策略包含针对该用户的显式拒绝。"
+question: "GetObject 请求的结果是什么？"
+options:
+  - { id: a, text: "允许，因为身份策略优先" }
+  - { id: b, text: "允许，因为请求发生在同一账户内" }
+  - { id: c, text: "取决于哪条策略最后创建" }
+  - { id: d, text: "拒绝，因为显式拒绝始终优先" }
+explanation:
+  correct: "在 IAM 策略评估中，任何适用策略中的显式拒绝都会覆盖任何允许。"
+  wrong:
+    a: "没有任何策略类型可以覆盖显式拒绝。"
+    b: "同一账户不会覆盖拒绝规则。"
+    c: "创建顺序没有影响。"

@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: fr
+scenario: "Un assureur souhaite extraire les numéros de sinistre, les dates et les montants à partir de formulaires numérisés, de photos de dégâts, de messageries vocales et de vidéos de caméras embarquées, pour les réunir dans un format structuré unique."
+question: "Quel service est conçu pour cela, sur tous ces types de contenus ?"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "OCR d'Azure Vision" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "Un modèle de plongement" }
+explanation:
+  correct: "Content Understanding extrait des champs structurés de documents, d'images, de sons et de vidéos à l'aide de schémas."
+  wrong:
+    a: "Il ne traite que l'audio."
+    b: "Il lit le texte des images, mais ne fait pas correspondre des champs entre l'audio et la vidéo."
+    d: "Les plongements servent à la recherche, et non à l'extraction de champs."

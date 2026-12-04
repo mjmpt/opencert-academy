@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: ko
+scenario: "위협 인텔리전스 피드의 지표가 Microsoft Sentinel에 있으며, 팀은 방화벽이나 DNS 로그에 해당 지표가 나타날 때 경고를 받고 싶어합니다."
+question: "어떤 규칙 유형이 적합합니까?"
+options:
+  - { id: a, text: "로그 데이터와 지표를 대조하는 위협 인텔리전스 분석 규칙" }
+  - { id: b, text: "하드 코딩된 IP가 포함된 NRT 규칙" }
+  - { id: c, text: "자동화 규칙" }
+  - { id: d, text: "요약 규칙(summary rule)" }
+explanation:
+  correct: "위협 인텔리전스 규칙은 수집된 지표를 이벤트 데이터와 일치시키고 일치 시 경고를 발생시킵니다."
+  wrong:
+    b: "유지 관리가 어렵고 지표 저장소를 무시합니다."
+    c: "탐지하지 않습니다."
+    d: "데이터를 집계합니다."

@@ -1,0 +1,16 @@
+id: aplus-q-0036
+exam: aplus
+lang: de
+scenario: "Eine Netzwerkverbindung verhandelt 100 Mbps anstelle von 1 Gbps. Das Kabelmessgerät zeigt eine Unterbrechung an den Pins 7 und 8."
+question: "Warum funktioniert die Verbindung trotzdem mit 100 Mbps?"
+options:
+  - { id: a, text: "100 Mbps verwendet Glasfaser" }
+  - { id: b, text: "Der Switch ist ein Hub" }
+  - { id: c, text: "Die NIC ist defekt" }
+  - { id: d, text: "100BASE-TX benötigt nur zwei Paare, während 1000BASE-T alle vier benötigt" }
+explanation:
+  correct: "Ein beschädigtes Paar reduziert eine Verbindung oft auf Fast Ethernet; terminieren Sie das Kabel neu."
+  wrong:
+    a: "Es verwendet Kupfer."
+    b: "Unerheblich."
+    c: "Das Messgerät hat einen Kabelfehler gefunden."

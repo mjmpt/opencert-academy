@@ -1,0 +1,31 @@
+id: cissp-q-0135
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manufacturer receives network switches from a new distributor at a price well below the market."
+question: "Which supply chain risk is most relevant?"
+options:
+  - { id: a, text: "Counterfeit or tampered hardware" }
+  - { id: b, text: "Data remanence" }
+  - { id: c, text: "Shadow IT" }
+  - { id: d, text: "Licence compliance only" }
+answer: [a]
+explanation:
+  correct: "Unauthorized distributors are a common source of counterfeit parts. Buying through authorized channels and checking authenticity reduce this risk."
+  wrong:
+    b: "Not about new devices."
+    c: "Not the concern here."
+    d: "Hardware integrity is the bigger issue."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-26
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

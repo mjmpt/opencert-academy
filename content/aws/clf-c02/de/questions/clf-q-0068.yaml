@@ -1,0 +1,16 @@
+id: clf-q-0068
+exam: clf-c02
+lang: de
+scenario: "Ein Administrator an einem geliehenen Laptop muss sofort einige AWS CLI-Befehle ausführen und kann keine Software installieren."
+question: "Welche Option passt dazu?"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "AWS CloudFormation Change Sets" }
+  - { id: d, text: "Ein AWS SDK" }
+explanation:
+  correct: "AWS CloudShell ist eine browserbasierte Shell, in der die AWS CLI bereits verfügbar und als Konsolenbenutzer angemeldet ist."
+  wrong:
+    a: "Eine Netzwerkverbindung, keine Befehlszeile."
+    c: "Change Sets zeigen eine Vorschau auf Stack-Aktualisierungen."
+    d: "SDKs sind Bibliotheken für Anwendungscode."

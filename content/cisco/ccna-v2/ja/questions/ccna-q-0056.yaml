@@ -1,0 +1,16 @@
+id: ccna-q-0056
+exam: ccna-v2
+lang: ja
+scenario: "承認されていない外部の AI サービスへのプロンプトに、決して含めてはならないデータはどれですか。"
+question: "1 つ選んでください。"
+options:
+  - { id: a, text: "Enable のシークレットと SNMP のコミュニティ文字列" }
+  - { id: b, text: "OSPF の hello 間隔" }
+  - { id: c, text: "匿名化されたインターフェイス名" }
+  - { id: d, text: "VLAN に関する一般的な質問" }
+explanation:
+  correct: "認証情報とシークレットは決して共有してはいけません。機器へのアクセスを許してしまうからです。"
+  wrong:
+    b: "機密ではありません。"
+    c: "機密ではありません。"
+    d: "機密ではありません。"

@@ -1,0 +1,31 @@
+id: ccna-q-0114
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team compares a chat assistant with a new AI tool for the NOC."
+question: "Which feature makes the new tool agentic?"
+options:
+  - { id: a, text: "It writes answers in full sentences" }
+  - { id: b, text: "It plans steps and calls tools, such as device queries and ticketing, toward a goal" }
+  - { id: c, text: "It runs only on a laptop" }
+  - { id: d, text: "It never makes mistakes" }
+answer: [b]
+explanation:
+  correct: "An agent works toward a goal by planning, using tools, observing results and deciding next steps."
+  wrong:
+    a: "Chat assistants do that too."
+    c: "Location does not define agents."
+    d: "No AI system has that property."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns
+    title: "AI agent orchestration patterns (Microsoft Learn)"
+    checked: 2026-11-25
+    expect: ["agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

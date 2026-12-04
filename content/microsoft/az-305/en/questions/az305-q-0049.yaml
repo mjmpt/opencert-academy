@@ -1,0 +1,31 @@
+id: az305-q-0049
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app reads the same product data thousands of times per second from SQL Database, causing high DTU use."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Larger SQL tier only" }
+  - { id: b, text: "Azure Cache for Redis with the cache-aside pattern" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "Archive tier storage" }
+answer: [b]
+explanation:
+  correct: "Cache-aside with Redis serves repeated reads from memory and reduces database load."
+  wrong:
+    a: "Raises cost without reducing repeated reads."
+    c: "Not a cache."
+    d: "Slow retrieval."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview
+    title: "About Azure Cache for Redis (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["redis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

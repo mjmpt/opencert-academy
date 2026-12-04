@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: zh-hans
+scenario: "团队添加了网络安全组以限制子网之间的流量。"
+question: "这属于哪个纵深防御层？"
+options:
+  - { id: a, text: "网络" }
+  - { id: b, text: "物理安全" }
+  - { id: c, text: "数据" }
+  - { id: d, text: "应用" }
+explanation:
+  correct: "网络层限制了资源之间的通信。"
+  wrong:
+    b: "指数据中心建筑物。"
+    c: "保护数据本身。"
+    d: "指安全代码。"

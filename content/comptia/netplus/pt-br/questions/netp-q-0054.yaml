@@ -1,0 +1,16 @@
+id: netp-q-0054
+exam: netplus
+lang: pt-br
+scenario: "Visitantes precisam de acesso à internet, mas não podem alcançar os sistemas internos."
+question: "O que a rede Wi-Fi de visitantes deve usar?"
+options:
+  - { id: a, text: "A VLAN da equipe com um SSID separado" }
+  - { id: b, text: "Uma VLAN separada com acesso somente à internet, isolamento de clientes e portal cativo" }
+  - { id: c, text: "WPS para facilitar a conexão" }
+  - { id: d, text: "O mesmo SSID da equipe com outra senha" }
+explanation:
+  correct: "Redes de visitantes devem ficar em uma VLAN própria, com isolamento e regras de acesso somente à internet."
+  wrong:
+    a: "Os visitantes poderiam alcançar hosts internos."
+    c: "Inseguro."
+    d: "Não serve para separação."

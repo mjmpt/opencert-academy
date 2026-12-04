@@ -1,0 +1,16 @@
+id: cissp-q-0143
+exam: isc2-cissp
+lang: zh-hans
+scenario: "门禁控制器失去电源。设计团队必须决定门禁是保持锁定还是释放。这些门位于应急出口路线上。"
+question: "这里应优先遵循哪项原则？"
+options:
+  - { id: a, text: "失效安全（fail secure），因为安全是第一位的" }
+  - { id: b, text: "纵深防御" }
+  - { id: c, text: "失效保护（fail safe），让人员能够离开" }
+  - { id: d, text: "最小权限" }
+explanation:
+  correct: "人身安全始终优先。出口路线应采用失效保护（fail safe，开启）；如果不是出口路线，服务器机房的门则可以采用失效安全（fail secure）。"
+  wrong:
+    a: "在出口路线上，生命安全优先。"
+    b: "这不是决定性的原则。"
+    d: "与门的故障方式无关。"

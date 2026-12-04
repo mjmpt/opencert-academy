@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: zh-hans
+scenario: "Standard 负载均衡器后面的三台 VM 中，有一台没有收到任何流量，其他两台工作正常。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "负载均衡器是 Basic SKU" }
+  - { id: b, text: "该 VM 设置了 CanNotDelete 锁" }
+  - { id: c, text: "前端 IP 是专用 IP" }
+  - { id: d, text: "该 VM 未通过健康探测" }
+explanation:
+  correct: "未通过健康探测的实例会被移出轮询。应检查探测端口或路径以及 NSG 规则。"
+  wrong:
+    a: "该负载均衡器使用的是 Standard SKU。"
+    b: "锁不会影响流量。"
+    c: "这会影响所有 VM。"

@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: pt-br
+scenario: "Um líder de segurança quer um registro contínuo de se cada volume EBS está criptografado, com um histórico mostrando quando um volume mudou de estado."
+question: "Qual serviço se aplica?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "O AWS Config registra o histórico de configuração dos recursos e avalia os recursos em relação a regras, como exigir volumes criptografados."
+  wrong:
+    a: "O CloudTrail registra chamadas de API, não o estado de configuração resultante nem a conformidade com regras."
+    b: "O CloudWatch cuida de métricas, logs e alarmes."
+    c: "O Artifact fornece relatórios de conformidade da AWS."

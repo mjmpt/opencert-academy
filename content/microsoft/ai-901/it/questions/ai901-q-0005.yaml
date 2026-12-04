@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: it
+scenario: "Un assistente del servizio clienti formula ogni volta la risposta con parole leggermente diverse e a volte aggiunge dettagli creativi che l'azienda non vuole."
+question: "Quale modifica dei parametri aiuta di più?"
+options:
+  - { id: a, text: "Aumentare il numero massimo di token" }
+  - { id: b, text: "Abbassare la temperatura" }
+  - { id: c, text: "Aumentare solo la penalità di frequenza" }
+  - { id: d, text: "Rimuovere il messaggio di sistema" }
+explanation:
+  correct: "Una temperatura più bassa rende gli output più mirati e coerenti."
+  wrong:
+    a: "Questo permette risposte più lunghe."
+    c: "Questo riduce la ripetizione, non la creatività."
+    d: "Questo elimina le regole che il modello deve seguire."

@@ -1,0 +1,16 @@
+id: aif-q-0055
+exam: aif-c01
+lang: fr
+scenario: "Un assureur doit résumer un arriéré ponctuel de 200 000 anciens dossiers de sinistres. Les résultats sont attendus sous quelques jours, et non en quelques secondes."
+question: "Quelle option d'Amazon Bedrock est la plus rentable ?"
+options:
+  - { id: a, text: "Des appels à la demande en temps réel pour chaque dossier" }
+  - { id: b, text: "L'inférence par lots (batch inference)" }
+  - { id: c, text: "Provisioned Throughput avec un engagement de 6 mois" }
+  - { id: d, text: "La mise en cache de prompts (prompt caching) uniquement" }
+explanation:
+  correct: "L'inférence par lots de Bedrock traite de grands ensembles de prompts de manière asynchrone à un tarif inférieur à celui de la demande en temps réel, ce qui convient à un arriéré pouvant attendre."
+  wrong:
+    a: "Le mode à la demande fonctionne mais coûte plus cher par token que le traitement par lots pour un travail hors ligne."
+    c: "Un engagement long pour une tâche ponctuelle entraîne des dépenses inutiles une fois l'arriéré traité."
+    d: "La mise en cache aide pour les préfixes répétés mais ne rend pas ce travail hors ligne aussi économique que la tarification par lots."

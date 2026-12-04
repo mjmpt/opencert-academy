@@ -1,0 +1,16 @@
+id: sc200-q-0054
+exam: sc-200
+lang: it
+scenario: "Dopo la compromissione di un dispositivo, l'analista vuole vedere quali altri dispositivi, account e risorse un attaccante potrebbe raggiungere a partire da esso."
+question: "Quale funzione lo mostra?"
+options:
+  - { id: a, text: "Una watchlist di Sentinel" }
+  - { id: b, text: "Timeline del dispositivo" }
+  - { id: c, text: "Un hunting graph che mostra il blast radius" }
+  - { id: d, text: "Cronologia del Secure Score" }
+explanation:
+  correct: "Gli hunting graph visualizzano relazioni e percorsi tra entità, incluso il blast radius da un asset compromesso."
+  wrong:
+    a: "Dati di riferimento."
+    b: "Eventi su un solo dispositivo."
+    d: "Andamento della postura."

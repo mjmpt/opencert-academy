@@ -1,0 +1,16 @@
+id: cissp-q-0158
+exam: isc2-cissp
+lang: ja
+scenario: "社員は会社のアカウントを使って SaaS アプリにサインインします。会社のIDプロバイダーは、署名付きのアサーションをそのアプリに送ります。"
+question: "SAMLの用語で言うと、この SaaS アプリは何ですか。"
+options:
+  - { id: a, text: "サービスプロバイダー (依拠当事者、relying party)" }
+  - { id: b, text: "IDプロバイダー" }
+  - { id: c, text: "プリンシパル" }
+  - { id: d, text: "認証局" }
+explanation:
+  correct: "IDプロバイダーはユーザーを認証してアサーションを発行します。サービスプロバイダーはそれを信頼して、アクセスを許可します。"
+  wrong:
+    b: "それは会社のシステムです。"
+    c: "プリンシパルはユーザーです。"
+    d: "SAMLの役割ではありません。"

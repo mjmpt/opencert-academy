@@ -1,0 +1,16 @@
+id: ccsp-q-0137
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "云工作负载的漏洞扫描每年仅运行一次，而每天都会创建新的实例。"
+question: "SOC 应当作出什么调整？"
+options:
+  - { id: a, text: "实施持续或高频扫描，并在新资产创建时将其纳入扫描范围" }
+  - { id: b, text: "降低扫描频率以节省成本" }
+  - { id: c, text: "仅扫描本地部署系统" }
+  - { id: d, text: "依赖云服务提供商来扫描客户 VM" }
+explanation:
+  correct: "动态环境需要持续的资产发现与漏洞评估。"
+  wrong:
+    b: "会增加风险暴露面。"
+    c: "会遗漏云端资产。"
+    d: "在 IaaS 模式下，客户机操作系统扫描属于客户的职责。"

@@ -1,0 +1,45 @@
+id: az900-q-0053
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A video company uploads 5 TB of raw footage to Azure each month and lets
+  customers download 40 TB of finished videos from Azure each month. The CFO
+  asks which part of this traffic is likely to appear on the bill.
+question: >
+  Which statement is correct?
+options:
+  - { id: a, text: "Data going out of Azure is billed, while data coming into Azure is generally free" }
+  - { id: b, text: "Data coming into Azure is billed, while data going out is free" }
+  - { id: c, text: "All network traffic is included in the price of the storage account" }
+  - { id: d, text: "Traffic is billed only when it crosses an availability zone" }
+answer: [a]
+explanation:
+  correct: >
+    Network traffic is one of the factors that affect cost. Inbound data transfer
+    is generally free, while outbound data transfer out of Azure is billed. Here the
+    40 TB of downloads drive the bandwidth cost.
+  wrong:
+    b: It is the other way round. Ingress is generally free and egress is billed.
+    c: Storage capacity and data transfer are billed separately.
+    d: Some traffic between zones and regions is billed, but outbound internet traffic is the main charge here.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure
+    title: "Describe cost management in Azure (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["network traffic"]
+  - url: https://azure.microsoft.com/en-us/pricing/details/bandwidth/
+    title: Bandwidth pricing (Microsoft Azure)
+    checked: 2026-11-21
+    expect: ["data transfer"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

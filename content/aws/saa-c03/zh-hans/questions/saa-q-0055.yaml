@@ -1,0 +1,16 @@
+id: saa-q-0055
+exam: saa-c03
+lang: zh-hans
+scenario: "一条事件必须同时送达三个独立的服务：电子邮件、分析和库存。"
+question: "哪种模式适用？"
+options:
+  - { id: a, text: "由三个服务共同读取的单个 SQS 队列" }
+  - { id: b, text: "一个 SNS 主题，并为每个服务订阅一个 SQS 队列" }
+  - { id: c, text: "EC2 上的定时任务（cron）" }
+  - { id: d, text: "直接轮询数据库" }
+explanation:
+  correct: "SNS 扇出模式会将每条消息投递给所有订阅者。"
+  wrong:
+    a: "每条消息只会交给一个消费者处理。"
+    c: "并非事件驱动架构。"
+    d: "效率低下。"

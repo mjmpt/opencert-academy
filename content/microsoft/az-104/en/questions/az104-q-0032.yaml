@@ -1,0 +1,31 @@
+id: az104-q-0032
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A report job runs in a container for 20 minutes each night and needs no orchestration or autoscaling."
+question: "Which service is simplest?"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure App Service plan" }
+  - { id: d, text: "Azure Container Instances" }
+answer: [d]
+explanation:
+  correct: "Container Instances runs containers on demand without managing servers, billed per second."
+  wrong:
+    a: "Requires managing a cluster."
+    b: "VMs to manage."
+    c: "For web apps."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
+    title: "What is Azure Container Instances? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["container instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

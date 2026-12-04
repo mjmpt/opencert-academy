@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: de
+scenario: "Ein Hunter startet eine Hunting-Sitzung in Sentinel und möchte die Hypothese, die Abfragen und die Befunde an einem Ort verfolgen."
+question: "Welche Funktion hilft dabei?"
+options:
+  - { id: a, text: "Hunts in der Hunting-Oberfläche von Sentinel" }
+  - { id: b, text: "Vorlagen für Analyseregeln" }
+  - { id: c, text: "Datenconnectors" }
+  - { id: d, text: "Playbooks" }
+explanation:
+  correct: "Mit Hunts können Analysten einen Hunt mit einer Hypothese anlegen, Abfragen und Lesezeichen hinzufügen und Befunde festhalten."
+  wrong:
+    b: "Erkennungen, keine Verfolgung von Hunts."
+    c: "Daten einlesen."
+    d: "Aktionen ausführen."

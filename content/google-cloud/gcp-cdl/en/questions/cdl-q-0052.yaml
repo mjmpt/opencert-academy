@@ -1,0 +1,31 @@
+id: cdl-q-0052
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A law firm keeps closed case files for seven years. Files older than three years are almost never read."
+question: "Which Cloud Storage class has the lowest storage price for these old files?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Coldline" }
+  - { id: d, text: "Archive" }
+answer: [d]
+explanation:
+  correct: "Archive has the lowest storage price and a 365-day minimum storage duration, for data read less than once a year."
+  wrong:
+    a: "Highest storage price, for frequent access."
+    b: "For data read about monthly."
+    c: "For data read about quarterly; still costs more to store than Archive."
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Cloud Storage documentation)"
+    checked: 2026-11-24
+    expect: ["Archive", "365-day"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

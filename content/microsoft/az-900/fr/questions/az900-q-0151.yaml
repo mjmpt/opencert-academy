@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: fr
+scenario: "Un nouveau administrateur souhaite un moyen graphique basé sur un navigateur pour créer des ressources et créer des tableaux de bord."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Le portail Azure" }
+  - { id: c, text: "JSON de modèle ARM" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "Le portail Azure est une console graphique basée sur le web avec des tableaux de bord."
+  wrong:
+    a: "Ligne de commande."
+    c: "Code."
+    d: "Copie de données."

@@ -1,0 +1,16 @@
+id: cissp-q-0050
+exam: isc2-cissp
+lang: es
+scenario: "Un atacante mide el consumo eléctrico de una tarjeta inteligente mientras firma datos y recupera la clave privada."
+question: "¿Qué tipo de ataque es este?"
+options:
+  - { id: a, text: "Fuerza bruta" }
+  - { id: b, text: "Texto plano conocido" }
+  - { id: c, text: "Ataque de canal lateral" }
+  - { id: d, text: "Ataque de cumpleaños" }
+explanation:
+  correct: "Los ataques de canal lateral usan fugas físicas, como el consumo eléctrico, el tiempo o las emisiones de la implementación."
+  wrong:
+    a: "No se adivinan claves."
+    b: "No se usan pares de texto plano."
+    d: "Eso se dirige a las colisiones de hash."

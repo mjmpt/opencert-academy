@@ -1,0 +1,31 @@
+id: netp-q-0051
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff Wi-Fi must give each user individual credentials checked against a directory, with no shared password."
+question: "Which security mode fits?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Open with captive portal" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3-Enterprise (802.1X with RADIUS)" }
+answer: [d]
+explanation:
+  correct: "Enterprise mode uses 802.1X so each user or device authenticates individually."
+  wrong:
+    a: "Shared key."
+    b: "No encryption by itself."
+    c: "Broken."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: es
+scenario: "Finanzas quiere recibir un correo cuando el gasto mensual de una suscripción alcance el 80 % del importe previsto."
+question: "¿Qué se debe crear?"
+options:
+  - { id: a, text: "Un presupuesto con un umbral de alerta en Cost Management" }
+  - { id: b, text: "Una directiva de Azure Policy" }
+  - { id: c, text: "Un bloqueo de recurso" }
+  - { id: d, text: "Una regla de NSG" }
+explanation:
+  correct: "Los presupuestos de Cost Management envían alertas cuando se alcanzan umbrales de coste real o previsto."
+  wrong:
+    b: "Las directivas controlan la configuración de los recursos."
+    c: "Impide los cambios."
+    d: "Filtra el tráfico de red."

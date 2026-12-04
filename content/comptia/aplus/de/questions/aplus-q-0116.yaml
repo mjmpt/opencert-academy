@@ -1,0 +1,16 @@
+id: aplus-q-0116
+exam: aplus
+lang: de
+scenario: "Ein Linux-Administrator muss ein Paket unter Ubuntu installieren."
+question: "Welche Befehlsreihenfolge ist korrekt?"
+options:
+  - { id: a, text: "dnf install package" }
+  - { id: b, text: "sudo apt update, dann sudo apt install package" }
+  - { id: c, text: "chmod 777 package" }
+  - { id: d, text: "systemctl install package" }
+explanation:
+  correct: "apt installiert Pakete unter Debian und Ubuntu; update aktualisiert die Paketliste."
+  wrong:
+    a: "Red-Hat-Familie."
+    c: "Berechtigungen, keine Installation."
+    d: "Ungültig."

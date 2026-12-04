@@ -1,0 +1,31 @@
+id: cissp-q-0171
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company is returning leased laptops with self-encrypting drives. It wants a fast, verifiable way to make the data unrecoverable."
+question: "Which method fits?"
+options:
+  - { id: a, text: "Deleting the files and emptying the recycle bin" }
+  - { id: b, text: "Formatting the drive once" }
+  - { id: c, text: "Cryptographic erase of the media encryption key" }
+  - { id: d, text: "Degaussing the SSDs" }
+answer: [c]
+explanation:
+  correct: "Cryptographic erase destroys the key so the encrypted data cannot be read. SP 800-88 lists it as a purge method for supported media."
+  wrong:
+    a: "Data remains recoverable."
+    b: "Not sanitization."
+    d: "Does not work on flash media."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cryptographic_erase
+    title: "Cryptographic erase (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["cryptographic erase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

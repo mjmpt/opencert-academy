@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: ko
+scenario: "조사에서 공격자가 읽은 내용의 범위를 파악하기 위해 사서함 액세스 이벤트(MailItemsAccessed)와 1년 동안의 로그가 필요합니다."
+question: "이를 제공하는 감사 솔루션은 무엇입니까?"
+options:
+  - { id: a, text: "기본 보존 기간이 적용된 Audit (Standard)" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "eDiscovery 보존" }
+explanation:
+  correct: "Audit (Premium)은 더 긴 보존 기간과 포렌식 조사를 위한 MailItemsAccessed 같은 중요 이벤트를 추가합니다."
+  wrong:
+    a: "기본 보존 기간이 더 짧고 일부 지능형 이벤트가 부족합니다."
+    b: "온프레미스 AD용입니다."
+    d: "감사 이벤트가 아니라 콘텐츠를 보존합니다."

@@ -1,0 +1,16 @@
+id: ai901-q-0023
+exam: ai-901
+lang: de
+scenario: "Über eine Telefonhotline sollen Anrufer Fragen laut stellen und natürliche gesprochene Antworten hören können, wobei das Modell die Audiodaten direkt versteht."
+question: "Was passt am besten?"
+options:
+  - { id: a, text: "Ein bereitgestelltes multimodales Modell, das Audioeingaben akzeptiert und Audioausgaben zurückgibt" }
+  - { id: b, text: "Schlüsselbegriffsextraktion" }
+  - { id: c, text: "Ein Bildgenerierungsmodell" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "Audiofähige multimodale Modelle können gesprochene Prompts verarbeiten und für natürliche Gespräche mit Sprache antworten."
+  wrong:
+    b: "Nur für Text."
+    c: "Erzeugt Bilder."
+    d: "Liest Text aus Bildern."

@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: ko
+scenario: "앱 인스턴스 12개가 재배포 없이 바뀔 수 있는 공유 설정과 기능 플래그를 필요로 하며, 비밀은 Key Vault에 있어야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "Key Vault 참조가 있는 Azure App Configuration" }
+  - { id: b, text: "배포마다 있는 appsettings.json" }
+  - { id: c, text: "환경 변수만 사용" }
+  - { id: d, text: "스토리지 계정 테이블" }
+explanation:
+  correct: "App Configuration은 설정과 기능 플래그를 중앙에서 관리하며, Key Vault 비밀을 참조할 수 있습니다."
+  wrong:
+    b: "변경할 때마다 재배포가 필요합니다."
+    c: "공유되거나 중앙에서 관리되지 않습니다."
+    d: "기능 플래그를 지원하지 않습니다."

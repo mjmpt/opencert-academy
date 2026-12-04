@@ -1,0 +1,19 @@
+id: aif-q-0077
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个 RAG 助手有时会在回答中编造检索文档中并未出现的用药剂量数字。团队希望拦截所有缺乏来源片段支持的回答。
+question: >
+  哪项控制措施能最直接地解决这一问题？
+options:
+  - { id: a, text: "使用 Amazon Macie 扫描 S3 存储桶" }
+  - { id: b, text: "调高 Temperature 参数" }
+  - { id: c, text: "运行 AWS Trusted Advisor 检查" }
+  - { id: d, text: "在 Amazon Bedrock Guardrails 中启用上下文依据检查（Contextual grounding check）并配置依据阈值" }
+explanation:
+  correct: >
+    上下文依据检查会评估回答是否以检索到的来源内容为依据以及是否与用户查询相关，并自动拦截低于所设阈值的回答。
+  wrong:
+    a: "Amazon Macie 用于发现敏感数据，无法识别缺乏来源支持的回答。"
+    b: "调高 Temperature 会增加输出的随机性和错误风险。"
+    c: "AWS Trusted Advisor 用于检查 AWS 账户的最佳实践。"

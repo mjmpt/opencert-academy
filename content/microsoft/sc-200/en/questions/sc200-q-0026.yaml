@@ -1,0 +1,31 @@
+id: sc200-q-0026
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scheduled analytics rule creates one incident per alert, and analysts get 200 near-identical incidents for one attack."
+question: "Which setting reduces this?"
+options:
+  - { id: a, text: "Lower the rule severity" }
+  - { id: b, text: "Delete the rule" }
+  - { id: c, text: "Alert grouping in the rule's incident settings" }
+  - { id: d, text: "Increase the query lookback" }
+answer: [c]
+explanation:
+  correct: "Alert grouping combines related alerts into one incident, for example by matching entities within a time window."
+  wrong:
+    a: "Same number of incidents."
+    b: "Loses the detection."
+    d: "Can create more matches."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-custom
+    title: "Create a scheduled analytics rule (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["alert grouping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

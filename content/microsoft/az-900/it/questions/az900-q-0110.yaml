@@ -1,0 +1,16 @@
+id: az900-q-0110
+exam: az-900
+lang: it
+scenario: "Un account di archiviazione deve essere raggiungibile solo da una rete virtuale aziendale, senza alcun percorso pubblico su internet."
+question: "Cosa dovrebbe essere utilizzato?"
+options:
+  - { id: a, text: "Un endpoint pubblico con una chiave forte" }
+  - { id: b, text: "Un livello di archiviazione più capiente" }
+  - { id: c, text: "Una zona pubblica di Azure DNS" }
+  - { id: d, text: "Un endpoint privato" }
+explanation:
+  correct: "Un endpoint privato assegna a un servizio un indirizzo IP privato all'interno della rete virtuale."
+  wrong:
+    a: "Rimane esposto su internet."
+    b: "Non correlato."
+    c: "Solo risoluzione dei nomi."

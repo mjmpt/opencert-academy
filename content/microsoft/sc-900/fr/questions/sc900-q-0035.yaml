@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: fr
+scenario: "Un délégué à la protection des données demande si Microsoft utilise le contenu des courriels de l'entreprise pour cibler la publicité."
+question: "Quel principe de confidentialité de Microsoft répond à cette question ?"
+options:
+  - { id: a, text: "Transparence" }
+  - { id: b, text: "Avantages pour vous" }
+  - { id: c, text: "Absence de ciblage fondé sur le contenu" }
+  - { id: d, text: "Protections juridiques solides" }
+explanation:
+  correct: "Le principe d'absence de ciblage fondé sur le contenu indique que Microsoft n'utilise pas le contenu des clients, comme les courriels ou les messages, à des fins publicitaires."
+  wrong:
+    a: "Concerne la clarté sur l'utilisation des données."
+    b: "Concerne le fait que l'utilisation des données profite au client."
+    d: "Concerne le respect des lois sur la vie privée."

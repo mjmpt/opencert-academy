@@ -1,0 +1,16 @@
+id: az900-q-0054
+exam: az-900
+lang: zh-hans
+scenario: "某非营利组织拥有董事会设定的每月 Azure 限额。财务主管希望在实际支出达到该限额的 80% 时收到一封电子邮件，并在预测显示本月将超支时再收到一封。"
+question: "管理员应当配置什么？"
+options:
+  - { id: a, text: "Microsoft Cost Management 中带有警报条件的预算" }
+  - { id: b, text: "订阅上的 ReadOnly 锁" }
+  - { id: c, text: "拒绝昂贵虚拟机大小的 Azure Policy" }
+  - { id: d, text: "定价计算器中的估算" }
+explanation:
+  correct: "Cost Management 中的预算跟踪特定范围内的支出，并在实际或预测成本超过您设置的阈值（例如 80% 和 100%）时发送警报。"
+  wrong:
+    b: "ReadOnly lock 阻止对资源的更改。它不监控支出。"
+    c: "策略可以限制创建的内容，但它不发送支出警报。"
+    d: "Pricing calculator 在部署前估算成本。它不跟踪实际支出。"

@@ -1,0 +1,31 @@
+id: aif-q-0019
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legal assistant should give consistent, focused answers with little variation between runs."
+question: "Which inference parameter change helps most?"
+options:
+  - { id: a, text: "Increase temperature" }
+  - { id: b, text: "Increase maximum output length" }
+  - { id: c, text: "Lower temperature" }
+  - { id: d, text: "Remove stop sequences" }
+answer: [c]
+explanation:
+  correct: "Lower temperature makes the model choose more likely tokens, giving more focused and repeatable answers."
+  wrong:
+    a: "That increases variety."
+    b: "That changes length, not consistency."
+    d: "Stop sequences control where output ends."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+    title: "Inference request parameters (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["temperature"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

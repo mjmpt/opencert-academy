@@ -1,0 +1,16 @@
+id: dva-q-0023
+exam: dva-c02
+lang: pt-br
+scenario: "Centenas de ambientes Lambda simultâneos se conectam a um cluster Aurora PostgreSQL e esgotam o limite de conexões dele."
+question: "O que o desenvolvedor deve usar?"
+options:
+  - { id: a, text: "Uma configuração de memória maior no Lambda" }
+  - { id: b, text: "Amazon RDS Proxy" }
+  - { id: c, text: "Somente réplicas de leitura do Aurora" }
+  - { id: d, text: "DynamoDB Streams" }
+explanation:
+  correct: "O RDS Proxy agrupa e compartilha conexões com o banco entre muitos clientes, protegendo o banco de picos de conexões."
+  wrong:
+    a: "Não reduz o número de conexões."
+    c: "Ajuda nas leituras, mas cada ambiente ainda abre as próprias conexões."
+    d: "Não tem relação com conexões de banco relacional."

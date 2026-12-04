@@ -1,0 +1,31 @@
+id: aplus-q-0089
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new drive mapping policy has not appeared on a user's PC."
+question: "Which command applies policy immediately?"
+options:
+  - { id: a, text: "gpresult /r" }
+  - { id: b, text: "ipconfig /renew" }
+  - { id: c, text: "gpupdate /force" }
+  - { id: d, text: "net user" }
+answer: [c]
+explanation:
+  correct: "gpupdate /force reapplies all policies."
+  wrong:
+    a: "Shows results only."
+    b: "Renews DHCP."
+    d: "Manages accounts."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpupdate
+    title: "gpupdate (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["gpupdate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

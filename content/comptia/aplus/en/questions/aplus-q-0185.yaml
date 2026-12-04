@@ -1,0 +1,31 @@
+id: aplus-q-0185
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The help desk needs to see a remote user's screen with the user present and approving."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "SSH" }
+  - { id: b, text: "SFTP" }
+  - { id: c, text: "VPN only" }
+  - { id: d, text: "A remote assistance tool such as Quick Assist" }
+answer: [d]
+explanation:
+  correct: "Remote assistance tools share the screen with user consent."
+  wrong:
+    a: "Command line."
+    b: "File transfer."
+    c: "Network access, not screen sharing."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist
+    title: "Quick Assist (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["quick assist"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

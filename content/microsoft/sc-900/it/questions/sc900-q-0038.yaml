@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: it
+scenario: "I documenti con etichetta Highly Confidential devono restare cifrati e mostrare una filigrana, anche quando vengono inviati via email all'esterno dell'azienda."
+question: "Quale funzione applica questa protezione?"
+options:
+  - { id: a, text: "Etichette di riservatezza" }
+  - { id: b, text: "Etichette di conservazione" }
+  - { id: c, text: "Revisioni dell'accesso" }
+  - { id: d, text: "Gruppi di sicurezza di rete" }
+explanation:
+  correct: "Le etichette di riservatezza classificano i contenuti e possono applicare cifratura e contrassegni che viaggiano con il file."
+  wrong:
+    b: "Controllano la conservazione e l'eliminazione."
+    c: "Sono governance dell'identità."
+    d: "Sono filtri di rete."

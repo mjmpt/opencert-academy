@@ -1,0 +1,16 @@
+id: az900-q-0096
+exam: az-900
+lang: zh-hans
+scenario: "测试环境的虚拟机、磁盘和网络应在项目结束时一起删除。"
+question: "它们应该如何组织？"
+options:
+  - { id: a, text: "放在一个可以同时删除的资源组中" }
+  - { id: b, text: "放在三个订阅中" }
+  - { id: c, text: "放在管理组中" }
+  - { id: d, text: "使用只读锁" }
+explanation:
+  correct: "具有相同生命周期的资源放在一个资源组中；删除该资源组即可同时删除它们。"
+  wrong:
+    b: "过于复杂。"
+    c: "包含订阅，而不是资源。"
+    d: "防止删除。"

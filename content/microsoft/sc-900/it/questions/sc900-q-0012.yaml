@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: it
+scenario: "Un'azienda vuole richiedere l'MFA solo quando gli utenti accedono dall'esterno della rete dell'ufficio, e bloccare l'accesso a un'app delle buste paga dai dispositivi non conformi."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Valori predefiniti di sicurezza" }
+  - { id: b, text: "Microsoft Entra Accesso condizionale" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+explanation:
+  correct: "I criteri di Accesso condizionale usano segnali come posizione, conformità del dispositivo e applicazione per decidere se concedere o bloccare, con requisiti come l'MFA."
+  wrong:
+    a: "Applicano una base uguale per tutti; non possono colpire posizioni e app in questo modo."
+    c: "Filtra il traffico di rete."
+    d: "Controlla la robustezza delle password."

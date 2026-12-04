@@ -1,0 +1,16 @@
+id: dva-q-0061
+exam: dva-c02
+lang: zh-hans
+scenario: "工具账号中的流水线需部署到生产账号。部署操作失败，因为它无法读取构件桶（artifact bucket）中的构件。"
+question: "最可能的修复方法是什么？"
+options:
+  - { id: a, text: "将构件桶设为公开" }
+  - { id: b, text: "使用客户托管的 KMS 密钥加密构件，其策略允许生产账号角色访问，并在桶策略中允许该角色" }
+  - { id: c, text: "使用 AWS 托管的 S3 密钥" }
+  - { id: d, text: "禁用构件加密" }
+explanation:
+  correct: "跨账号流水线需要客户托管密钥以及目标账号中代入角色的桶权限。"
+  wrong:
+    a: "会泄露构建构件。"
+    c: "它无法跨账号共享。"
+    d: "流水线构件存储不允许这样做且不安全。"

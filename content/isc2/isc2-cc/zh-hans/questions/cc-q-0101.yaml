@@ -1,0 +1,16 @@
+id: cc-q-0101
+exam: isc2-cc
+lang: zh-hans
+scenario: "数千台受感染的设备同时向一家商店的网站发送大量流量，导致网站停止响应。"
+question: "这属于哪种攻击？"
+options:
+  - { id: a, text: "分布式拒绝服务（DDoS）" }
+  - { id: b, text: "中间人攻击" }
+  - { id: c, text: "网络钓鱼" }
+  - { id: d, text: "权限提升" }
+explanation:
+  correct: "DDoS 利用大量攻击源发送流量，从而耗尽目标资源并破坏可用性。"
+  wrong:
+    b: "中间人攻击用于窃听或篡改通信流量。"
+    c: "网络钓鱼通过欺骗用户获取敏感信息。"
+    d: "权限提升旨在获取更高的系统权限。"

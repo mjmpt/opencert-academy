@@ -1,0 +1,16 @@
+id: aif-q-0075
+exam: aif-c01
+lang: es
+scenario: "La política dice que las llamadas desde una aplicación en una VPC a Amazon Bedrock no deben atravesar internet público."
+question: "¿Qué debe usar el equipo?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "Endpoints de VPC de tipo interfaz con AWS PrivateLink" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "Los endpoints de interfaz de AWS PrivateLink ofrecen conectividad privada desde una VPC a Amazon Bedrock sin usar internet público."
+  wrong:
+    a: "Inspector encuentra vulnerabilidades de software."
+    c: "Artifact proporciona informes de cumplimiento."
+    d: "Polly es texto a voz."

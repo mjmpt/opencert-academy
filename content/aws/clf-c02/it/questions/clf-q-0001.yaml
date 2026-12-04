@@ -1,0 +1,16 @@
+id: clf-q-0001
+exam: clf-c02
+lang: it
+scenario: "Un rivenditore compra server ogni quattro anni per il picco delle festività. Per gran parte dell'anno lavorano al 15 percento."
+question: "Quale vantaggio del cloud affronta più direttamente questo spreco?"
+options:
+  - { id: a, text: "Essere globali in pochi minuti" }
+  - { id: b, text: "Beneficiare delle economie di scala" }
+  - { id: c, text: "Smettere di prevedere la capacità" }
+  - { id: d, text: "Smettere di spendere per gestire e mantenere i data center" }
+explanation:
+  correct: "Acquistare per il picco e lasciare la capacità inattiva è il problema descritto da \"smettere di prevedere la capacità\". Su AWS il rivenditore aggiunge capacità per le festività e la rimuove dopo."
+  wrong:
+    a: "La portata globale riguarda il distribuire il servizio in più luoghi, non la capacità inattiva."
+    b: "Le economie di scala abbassano i prezzi unitari di AWS. Non impediscono al rivenditore di acquistare in eccesso."
+    d: "Questo vantaggio riguarda il lavoro di manutenzione dei data center, non il dimensionamento per un picco."

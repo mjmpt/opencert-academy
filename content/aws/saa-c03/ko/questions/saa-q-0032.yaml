@@ -1,0 +1,16 @@
+id: saa-q-0032
+exam: saa-c03
+lang: ko
+scenario: "멀티플레이어 게임이 UDP를 사용하며 두 개의 리전에서 실행됩니다. 플레이어에게는 고정 IP 주소와 정상 리전으로의 자동 장애 조치가 필요합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 단순 라우팅" }
+  - { id: d, text: "VPC 피어링" }
+explanation:
+  correct: "Global Accelerator는 정적 애니캐스트 IP를 제공하고 AWS 네트워크를 통해 정상 엔드포인트로 TCP 및 UDP 트래픽을 라우팅합니다."
+  wrong:
+    a: "CloudFront는 HTTP 콘텐츠 전송 및 캐싱용입니다."
+    c: "상태 기반 장애 조치와 정적 애니캐스트 IP가 없습니다."
+    d: "피어링은 사용자가 아니라 VPC를 연결합니다."

@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: de
+scenario: "Ein Angreifer hat ein gestohlenes App-Token genutzt, um Microsoft Graph aufzurufen und die E-Mails vieler Benutzer zu lesen. Der Analyst benötigt eine Aufzeichnung jeder Graph-API-Anfrage."
+question: "Was sollte aktiviert und abgefragt werden?"
+options:
+  - { id: a, text: "Sentinel-Arbeitsmappen" }
+  - { id: b, text: "Microsoft-Graph-Aktivitätsprotokolle, die über Diagnoseeinstellungen an einen Log-Analytics-Arbeitsbereich gesendet werden" }
+  - { id: c, text: "Windows-Ereignisweiterleitung" }
+  - { id: d, text: "Nur Audit (Standard)" }
+explanation:
+  correct: "Graph-Aktivitätsprotokolle zeichnen HTTP-Anfragen an Microsoft Graph auf und werden über Entra-Diagnoseeinstellungen exportiert."
+  wrong:
+    a: "Zeichnen keine Anfragen auf."
+    c: "Sammelt Windows-Ereignisse."
+    d: "Zeichnet nicht jede Graph-API-Anfrage auf."

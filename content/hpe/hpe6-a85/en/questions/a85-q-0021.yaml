@@ -1,0 +1,31 @@
+id: a85-q-0021
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ticket says \"Wi-Fi is broken in the library\"."
+question: "What is the first step of the troubleshooting methodology?"
+options:
+  - { id: a, text: "Reboot all APs in the library" }
+  - { id: b, text: "Define the problem precisely: who, where, what fails, since when, what changed" }
+  - { id: c, text: "Replace the controller" }
+  - { id: d, text: "Update firmware" }
+answer: [b]
+explanation:
+  correct: "A precise problem definition directs the rest of the process."
+  wrong:
+    a: "Acting without understanding."
+    c: "Premature."
+    d: "Premature."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792 (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

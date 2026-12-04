@@ -1,0 +1,31 @@
+id: dva-q-0060
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before a production stack update, reviewers must see whether any resource will be replaced."
+question: "Which CloudFormation feature fits?"
+options:
+  - { id: a, text: "Stack outputs" }
+  - { id: b, text: "Drift detection" }
+  - { id: c, text: "Stack policies only" }
+  - { id: d, text: "Change sets" }
+answer: [d]
+explanation:
+  correct: "A change set lists the additions, modifications and replacements a template update will make before it runs."
+  wrong:
+    a: "Show values after deployment."
+    b: "Compares live resources with the template, not planned changes."
+    c: "Protect resources but do not show changes."
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+    title: "Update stacks using change sets"
+    checked: 2026-11-24
+    expect: ["change set"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

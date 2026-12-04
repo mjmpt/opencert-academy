@@ -1,0 +1,16 @@
+id: dva-q-0016
+exam: dva-c02
+lang: ko
+scenario: "함수에는 여러 함수가 읽고 매주 바뀌는 3 GB 공유 기계 학습 모델이 필요합니다."
+question: "어떤 스토리지 옵션이 가장 적합합니까?"
+options:
+  - { id: a, text: "환경 변수" }
+  - { id: b, text: "배포 패키지" }
+  - { id: c, text: "/tmp 디렉터리만 사용하기" }
+  - { id: d, text: "함수가 마운트하는 Amazon EFS 파일 시스템" }
+explanation:
+  correct: "Lambda는 여러 함수가 읽고, 코드를 다시 배포하지 않고도 바뀌는 대용량 공유 파일을 위해 Amazon EFS를 마운트할 수 있습니다."
+  wrong:
+    a: "작은 문자열로만 제한됩니다."
+    b: "너무 크고, 함수마다 복제됩니다."
+    c: "실행 환경마다 임시이며, 콜드 스타트 때마다 내려받아야 합니다."

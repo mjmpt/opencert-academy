@@ -1,0 +1,20 @@
+id: az900-q-0030
+exam: az-900
+lang: zh-hans
+scenario: >
+  在签署合同之前，项目经理需要 West Europe 中两个虚拟机、一个存储帐户和出站流量的每月成本估算。
+  目前尚未部署任何内容。
+question: >
+  项目经理应使用哪个工具？
+options:
+  - { id: a, text: "Azure 定价计算器" }
+  - { id: b, text: "Microsoft Cost Management 中的成本分析" }
+  - { id: c, text: "带有警报的预算" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: >
+    定价计算器在部署资源之前估算其成本，使用的是您输入的服务区域、层级和使用量。
+  wrong:
+    b: 成本分析显示已有资源的支出。在未部署任何内容时，没有什么可分析的。
+    c: 预算针对已部署资源的实际或预测支出发出警报；它们不估算设计方案。
+    d: Advisor 提供关于您已经运行的资源的建议。

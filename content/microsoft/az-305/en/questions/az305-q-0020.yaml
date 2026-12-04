@@ -1,0 +1,31 @@
+id: az305-q-0020
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Card numbers in a SQL database must stay encrypted even from DBAs, and the app decrypts them."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "Transparent data encryption" }
+  - { id: b, text: "Dynamic data masking" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "Read scale-out" }
+answer: [c]
+explanation:
+  correct: "Always Encrypted keeps data encrypted in the database and in transit, with keys held by the client."
+  wrong:
+    a: "Encrypts at rest; DBAs still see plaintext in queries."
+    b: "Masks output but data is not encrypted."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine
+    title: "Always Encrypted (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["always encrypted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

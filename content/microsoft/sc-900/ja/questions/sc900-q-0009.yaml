@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: ja
+scenario: "ある銀行は、フィッシングに耐性があり、従業員のパスワードをなくすサインイン方法を求めています。"
+question: "最も適したオプションはどれですか？"
+options:
+  - { id: a, text: "SMSコード" }
+  - { id: b, text: "パスキー（FIDO2）またはWindows Hello for Business" }
+  - { id: c, text: "セキュリティの質問" }
+  - { id: d, text: "より長いパスワード" }
+explanation:
+  correct: "パスキーとWindows Hello for Businessはパスワードレスであり、フィッシング耐性があります。"
+  wrong:
+    a: "SIMスワッピングやフィッシングの危険にさらされます。"
+    c: "知識ベースであり、フィッシング可能です。"
+    d: "依然としてフィッシング可能です。"

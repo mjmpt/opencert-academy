@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: it
+scenario: "200 operatori di call center necessitano di desktop Windows a cui accedere da casa, con più utenti che condividono una singola VM."
+question: "Quale servizio risulta idoneo?"
+options:
+  - { id: a, text: "Virtual Machine Scale Sets" }
+  - { id: b, text: "Set di disponibilità (availability sets)" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Virtual Desktop con sessione multipla Windows" }
+explanation:
+  correct: "Azure Virtual Desktop offre desktop e applicazioni virtuali, inclusa la funzionalità di sessione multipla Windows."
+  wrong:
+    a: "Carichi di lavoro server."
+    b: "Resilienza per le VM."
+    c: "Codice serverless."

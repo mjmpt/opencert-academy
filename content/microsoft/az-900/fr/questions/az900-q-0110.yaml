@@ -1,0 +1,16 @@
+id: az900-q-0110
+exam: az-900
+lang: fr
+scenario: "Un compte de stockage doit être accessible uniquement depuis un réseau virtuel d'entreprise, sans chemin Internet public."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Un point de terminaison public avec une clé forte" }
+  - { id: b, text: "Un niveau de stockage plus important" }
+  - { id: c, text: "Une zone publique Azure DNS" }
+  - { id: d, text: "Un point de terminaison privé" }
+explanation:
+  correct: "Un point de terminaison privé attribue à un service une adresse IP privée dans votre réseau virtuel."
+  wrong:
+    a: "Toujours sur Internet."
+    b: "Sans rapport."
+    c: "Résolution de noms uniquement."

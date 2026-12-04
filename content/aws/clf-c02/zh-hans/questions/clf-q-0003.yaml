@@ -1,0 +1,16 @@
+id: clf-q-0003
+exam: clf-c02
+lang: zh-hans
+scenario: "当一篇文章爆火时，某新闻网站会自动增加 Web 服务器；一小时后流量回落时，又会自动移除这些服务器。"
+question: "这描述了哪个云概念？"
+options:
+  - { id: a, text: "高可用性（High availability）" }
+  - { id: b, text: "弹性（Elasticity）" }
+  - { id: c, text: "故障隔离（Fault isolation）" }
+  - { id: d, text: "数据主权（Data sovereignty）" }
+explanation:
+  correct: "弹性（Elasticity）意味着容量会随需求自动扩展和收缩。在 AWS 上，这通常通过 EC2 Auto Scaling 实现。"
+  wrong:
+    a: "高可用性是指在组件发生故障时保持系统运行，而不是跟随流量需求变化。"
+    c: "故障隔离限制了故障的影响范围，不会因为流量增加而添加服务器。"
+    d: "数据主权涉及法律规定数据必须存储在何处。"

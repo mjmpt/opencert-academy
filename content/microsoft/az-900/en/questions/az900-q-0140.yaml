@@ -1,0 +1,31 @@
+id: az900-q-0140
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs workloads in Azure, AWS and its own datacenter and wants one security posture view."
+question: "What is true about Defender for Cloud?"
+options:
+  - { id: a, text: "It works only in Azure" }
+  - { id: b, text: "It can cover Azure, AWS, Google Cloud and on-premises machines" }
+  - { id: c, text: "It requires moving all workloads to Azure" }
+  - { id: d, text: "It only monitors costs" }
+answer: [b]
+explanation:
+  correct: "Defender for Cloud supports multicloud and hybrid resources, including through Azure Arc."
+  wrong:
+    a: "It also connects to other clouds."
+    c: "No."
+    d: "It is a security service."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    title: "What is Microsoft Defender for Cloud? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Defender for Cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

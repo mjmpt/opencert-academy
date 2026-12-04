@@ -1,0 +1,16 @@
+id: az900-q-0023
+exam: az-900
+lang: de
+scenario: "Ein Administrator listet die Möglichkeiten auf, wie das Team mit Azure arbeitet: das Webportal, Azure CLI-Skripte, Azure PowerShell und Aufrufe der REST-API."
+question: "Welchen Cloud-Vorteil veranschaulichen diese Tools?"
+options:
+  - { id: a, text: "Verwaltung in der Cloud (Management in the cloud)" }
+  - { id: b, text: "Verwaltung der Cloud (Management of the cloud)" }
+  - { id: c, text: "Elastizität" }
+  - { id: d, text: "Geoverteilung" }
+explanation:
+  correct: "Verwaltung in der Cloud (Management in the cloud) bezieht sich darauf, wie Sie mit Ihren Cloud-Ressourcen arbeiten: das Webportal, die Befehlszeile, APIs und PowerShell."
+  wrong:
+    b: Verwaltung der Cloud (Management of the cloud) betrifft die Verwaltung der Ressourcen selbst, wie etwa Autoscaling, Vorlagen und Integritätsüberwachung.
+    c: Elastizität ist die automatische Skalierung bei Nachfrage, kein Satz von Verwaltungstools.
+    d: Geoverteilung betrifft die Bereitstellung in mehreren Regionen, nicht die verwendeten Tools.

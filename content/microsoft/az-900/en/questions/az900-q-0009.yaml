@@ -1,0 +1,42 @@
+id: az900-q-0009
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.6, az900-2.1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A manufacturing group has 40 Azure subscriptions, one per factory. Security
+  wants the same access rules and policies on every subscription, including ones
+  created next year, without assigning them 40 times.
+question: >
+  Where should the rules be assigned?
+options:
+  - { id: a, text: "On each resource group in every subscription" }
+  - { id: b, text: "On a management group that contains all factory subscriptions" }
+  - { id: c, text: "On the storage accounts of each factory" }
+  - { id: d, text: "On a single subscription, which then applies them to the other 39" }
+answer: [b]
+explanation:
+  correct: >
+    Management groups sit above subscriptions. Access and policy assigned to a
+    management group are inherited by every subscription in it, including
+    subscriptions added later.
+  wrong:
+    a: Assigning on every resource group is the repeated work security wants to avoid.
+    c: Storage accounts are individual resources. Rules there do not reach anything else.
+    d: Subscriptions do not pass assignments to other subscriptions. Inheritance only flows downward.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+    title: What are Azure management groups? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["management group"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

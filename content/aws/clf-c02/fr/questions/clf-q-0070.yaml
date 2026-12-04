@@ -1,0 +1,16 @@
+id: clf-q-0070
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise de médias de Los Angeles a besoin d'une latence de quelques millisecondes pour ses postes de montage vidéo, qui utilisent du calcul AWS proche de ses bureaux."
+question: "Quelle option d'infrastructure convient ?"
+options:
+  - { id: a, text: "AWS Local Zones" }
+  - { id: b, text: "AWS Outposts" }
+  - { id: c, text: "Une zone de disponibilité supplémentaire dans une Région éloignée" }
+  - { id: d, text: "La seule mise en cache du réseau de diffusion Amazon CloudFront" }
+explanation:
+  correct: "Les Local Zones placent le calcul et le stockage AWS dans de grandes zones urbaines proches des utilisateurs, pour une latence très faible."
+  wrong:
+    b: "Outposts installe du matériel AWS dans votre propre centre de données."
+    c: "Une Région éloignée ajoute de la latence."
+    d: "CloudFront met en cache le contenu ; il n'exécute pas le calcul de montage."

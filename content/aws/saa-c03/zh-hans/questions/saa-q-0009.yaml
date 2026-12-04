@@ -1,0 +1,16 @@
+id: saa-q-0009
+exam: saa-c03
+lang: zh-hans
+scenario: "一个移动应用程序需要支持带 MFA 的用户注册和登录，以及使用社交身份提供商登录。"
+question: "哪项服务最合适？"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito 用户池" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "仅使用 AWS STS" }
+explanation:
+  correct: "Cognito 用户池提供客户身份管理，包括注册、登录、MFA 以及与社交和企业身份提供商的联合认证。"
+  wrong:
+    a: "Identity Center 用于员工访问 AWS 账户和企业应用程序。"
+    c: "它提供的是 Active Directory。"
+    d: "STS 仅颁发凭证，不提供用户目录。"

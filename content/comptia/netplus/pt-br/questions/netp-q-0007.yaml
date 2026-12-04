@@ -1,0 +1,16 @@
+id: netp-q-0007
+exam: netplus
+lang: pt-br
+scenario: "Uma farm web com seis servidores precisa dividir as requisições HTTPS recebidas e retirar automaticamente os servidores com falha."
+question: "Qual equipamento atende a essa necessidade?"
+options:
+  - { id: a, text: "Servidor proxy para navegação de saída" }
+  - { id: b, text: "IDS" }
+  - { id: c, text: "Roteador" }
+  - { id: d, text: "Balanceador de carga com verificações de integridade" }
+explanation:
+  correct: "Balanceadores de carga distribuem as requisições entre os servidores e deixam de enviar para os que falham nas verificações de integridade."
+  wrong:
+    a: "Atende requisições de clientes para fora da rede."
+    b: "Detecta, mas não distribui tráfego."
+    c: "Encaminha pacotes entre redes."

@@ -1,0 +1,31 @@
+id: jn-q-0024
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer looks for IPv4 unicast routes in the main routing table."
+question: "Which table holds them?"
+options:
+  - { id: a, text: "inet6.0" }
+  - { id: b, text: "mpls.0" }
+  - { id: c, text: "inet.0" }
+  - { id: d, text: "inet.3" }
+answer: [c]
+explanation:
+  correct: "The main IPv4 unicast routing table in Junos is inet.0."
+  wrong:
+    a: "That holds IPv6 routes."
+    b: "That holds MPLS label routes."
+    d: "That is used for MPLS next-hop resolution."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-protocols-routing-databases-overview.html
+    title: "Routing databases overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["inet.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

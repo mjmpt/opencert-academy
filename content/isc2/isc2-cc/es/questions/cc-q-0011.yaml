@@ -1,0 +1,16 @@
+id: cc-q-0011
+exam: isc2-cc
+lang: es
+scenario: "Una organización exige capacitación anual de seguridad para todo el personal."
+question: "¿A qué categoría de control pertenece la capacitación de seguridad?"
+options:
+  - { id: a, text: "Administrativo" }
+  - { id: b, text: "Técnico" }
+  - { id: c, text: "Físico" }
+  - { id: d, text: "Correctivo" }
+explanation:
+  correct: "La capacitación es un control de personas y procesos, por eso es administrativo (de gestión)."
+  wrong:
+    b: "Los controles técnicos los hace cumplir la tecnología."
+    c: "Los controles físicos protegen lugares y objetos."
+    d: "La capacitación es sobre todo preventiva; la categoría es administrativa."

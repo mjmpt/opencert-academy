@@ -1,0 +1,16 @@
+id: aif-q-0012
+exam: aif-c01
+lang: fr
+scenario: "Un architecte souhaite que des agents de différentes équipes se connectent aux mêmes outils de CRM et de billetterie via une seule intégration standard."
+question: "Quel concept répond à ce besoin ?"
+options:
+  - { id: a, text: "Le prompting par chaîne de pensée (chain-of-thought)" }
+  - { id: b, text: "Le pré-entraînement continu" }
+  - { id: c, text: "La mise en cache de prompts (prompt caching)" }
+  - { id: d, text: "Le protocole Model Context Protocol (MCP)" }
+explanation:
+  correct: "MCP est un protocole ouvert qui standardise la manière dont les agents se connectent aux outils et aux sources de données externes."
+  wrong:
+    a: "Il s'agit d'une technique de raisonnement."
+    b: "Cela entraîne un modèle sur des données de domaine."
+    c: "Cela réutilise des préfixes de prompt répétés."

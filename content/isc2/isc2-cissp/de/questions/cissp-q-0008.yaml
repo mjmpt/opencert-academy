@@ -1,0 +1,16 @@
+id: cissp-q-0008
+exam: isc2-cissp
+lang: de
+scenario: "Der Quellcode eines Softwareunternehmens wird von einem ehemaligen Mitarbeitenden kopiert und an einen Wettbewerber verkauft. Das Unternehmen hat nie ein Patent angemeldet und den Code durch Geheimhaltungsvereinbarungen (NDAs) vertraulich gehalten."
+question: "Welcher Schutz für geistiges Eigentum greift am ehesten?"
+options:
+  - { id: a, text: "Markenrecht (Trademark)" }
+  - { id: b, text: "Patent" }
+  - { id: c, text: "Nur das Urheberrecht, das jede Nutzung von Ideen verhindert" }
+  - { id: d, text: "Geschäftsgeheimnis (Trade Secret)" }
+explanation:
+  correct: "Informationen, die mit angemessenen Maßnahmen wie NDAs geheim gehalten werden, können als Geschäftsgeheimnis geschützt sein."
+  wrong:
+    a: "Dieses schützt Markennamen und Logos."
+    b: "Es wurde kein Patent angemeldet."
+    c: "Das Urheberrecht schützt die konkrete Ausdrucksform, nicht Ideen."

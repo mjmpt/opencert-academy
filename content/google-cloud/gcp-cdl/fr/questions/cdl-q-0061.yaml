@@ -1,0 +1,16 @@
+id: cdl-q-0061
+exam: gcp-cdl
+lang: fr
+scenario: "Une tâche de rendu nocturne peut redémarrer si elle est interrompue. L'équipe veut le prix de calcul le plus bas."
+question: "Quelle option de calcul convient ?"
+options:
+  - { id: a, text: "Une VM unique à la demande qui tourne tout le mois" }
+  - { id: b, text: "Une VM avec un engagement de 3 ans" }
+  - { id: c, text: "Spot VM" }
+  - { id: d, text: "Une VM à la demande plus grande" }
+explanation:
+  correct: "Les Spot VM sont très fortement remisées mais peuvent être préemptées à tout moment, ce qui convient aux travaux par lots tolérants aux pannes."
+  wrong:
+    a: "Payer plein tarif pour du temps d'inactivité n'est pas le coût le plus bas."
+    b: "Les engagements conviennent à un usage stable et permanent."
+    d: "La taille ne réduit pas le prix à l'heure."

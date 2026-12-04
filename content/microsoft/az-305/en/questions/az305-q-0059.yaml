@@ -1,0 +1,31 @@
+id: az305-q-0059
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A website runs in two regions and must fail over in seconds, with WAF and caching at the edge."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "Application Gateway in one region" }
+answer: [c]
+explanation:
+  correct: "Front Door is a global layer 7 service with anycast, fast failover, caching and WAF."
+  wrong:
+    a: "DNS based; failover depends on TTL and it has no WAF."
+    b: "Regional layer 4."
+    d: "Regional only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+    title: "What is Azure Front Door? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["front door"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

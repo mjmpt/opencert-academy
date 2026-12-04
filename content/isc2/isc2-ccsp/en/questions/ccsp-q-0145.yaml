@@ -1,0 +1,31 @@
+id: ccsp-q-0145
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer wants evidence that a provider's controls worked effectively over the past twelve months, not only that they were designed well."
+question: "Which report fits?"
+options:
+  - { id: a, text: "A SOC 2 Type 1 report" }
+  - { id: b, text: "A SOC 3 marketing seal" }
+  - { id: c, text: "A self-assessment questionnaire" }
+  - { id: d, text: "A SOC 2 Type 2 report" }
+answer: [d]
+explanation:
+  correct: "Type 2 reports cover the operating effectiveness of controls over a period of time."
+  wrong:
+    a: "Point-in-time design only."
+    b: "General use summary without test details."
+    c: "Not independent."
+sources:
+  - url: https://cloudsecurityalliance.org/star
+    title: "CSA STAR"
+    checked: 2026-11-24
+    expect: ["star"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

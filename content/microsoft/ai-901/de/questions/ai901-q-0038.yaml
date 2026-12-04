@@ -1,0 +1,16 @@
+id: ai901-q-0038
+exam: ai-901
+lang: de
+scenario: "Ein Unternehmen benötigt eine semantische Suche über 50.000 interne Dokumente, um einen Chat-Assistenten mit Informationen zu versorgen."
+question: "Welcher Modelltyp wird für die Indizierung der Dokumente benötigt?"
+options:
+  - { id: a, text: "Bildgenerierungsmodell" }
+  - { id: b, text: "Sprachmodell für Audio (Speech Model)" }
+  - { id: c, text: "Embedding-Modell" }
+  - { id: d, text: "Nur ein Reasoning-Modell" }
+explanation:
+  correct: "Embedding-Modelle erzeugen Vektoren für die semantische Suche und den Datenabruf."
+  wrong:
+    a: "Erstellt Bilder."
+    b: "Verarbeitet Audio."
+    d: "Generiert Antworten, keine Vektoren."

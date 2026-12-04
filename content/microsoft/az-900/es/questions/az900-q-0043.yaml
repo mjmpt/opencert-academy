@@ -1,0 +1,24 @@
+id: az900-q-0043
+exam: az-900
+lang: es
+scenario: >
+  La división de investigación y la división de ventas de una empresa usan Azure.
+  Cada división tiene su propio presupuesto y debe recibir su propia factura. Cada
+  una quiere también sus propios administradores, sin acceso a los recursos de la
+  otra división.
+question: >
+  ¿Cuál es la forma más sencilla de separar facturación y acceso entre las divisiones?
+options:
+  - { id: a, text: "Crear una suscripción distinta para cada división" }
+  - { id: b, text: "Crear un grupo de recursos por división en una suscripción compartida" }
+  - { id: c, text: "Desplegar cada división en una región distinta" }
+  - { id: d, text: "Aplicar una etiqueta distinta a los recursos de cada división" }
+explanation:
+  correct: >
+    Una suscripción es a la vez un límite de facturación y un límite de control de
+    acceso. Suscripciones separadas dan a cada división su propia factura y sus
+    propios administradores.
+  wrong:
+    b: "Los grupos de recursos ayudan con el acceso, pero los costes siguen llegando a la factura de una sola suscripción."
+    c: "Las regiones son ubicaciones físicas. No crean facturas ni límites de acceso separados."
+    d: "Las etiquetas pueden repartir los informes de costes, pero no crean facturas separadas ni bloquean el acceso."

@@ -1,0 +1,31 @@
+id: cbr-q-0019
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst must match an IPS alert to firewall and NAT logs."
+question: "Which five fields identify one connection?"
+options:
+  - { id: a, text: "Source IP, source port, destination IP, destination port, protocol" }
+  - { id: b, text: "Source MAC, destination MAC, VLAN, TTL, protocol" }
+  - { id: c, text: "User name, host name, source IP, destination IP, time" }
+  - { id: d, text: "Source IP, destination IP, TCP flags, window size, checksum" }
+answer: [a]
+explanation:
+  correct: "The 5-tuple is source and destination address, source and destination port, and transport protocol."
+  wrong:
+    b: "These are layer 2 and IP header fields, not the 5-tuple."
+    c: "These help, but they are not the 5-tuple."
+    d: "These are header fields, not the connection key."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

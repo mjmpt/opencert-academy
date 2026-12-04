@@ -1,0 +1,31 @@
+id: sp8-q-0036
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Old drives that held donor data will be sent to an outside recycler."
+question: "What is the appropriate handling?"
+options:
+  - { id: a, text: "Delete the files and reformat" }
+  - { id: b, text: "Purge or destroy the media and obtain a certificate of destruction" }
+  - { id: c, text: "Keep a list of serial numbers only" }
+  - { id: d, text: "Encrypt the drives after removing them" }
+answer: [b]
+explanation:
+  correct: "Sensitive media leaving the organization should be purged or physically destroyed per media sanitization guidance, with proof."
+  wrong:
+    a: "Simple deletion can be recovered."
+    c: "Tracking alone does not protect data."
+    d: "Encryption should have been in place earlier; now the data must be sanitized."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-22
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

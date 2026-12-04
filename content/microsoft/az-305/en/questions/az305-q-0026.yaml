@@ -1,0 +1,31 @@
+id: az305-q-0026
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Nightly, data from on-premises SQL Server, a SaaS CRM and CSV files must be copied and transformed into a data lake."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory (or Fabric pipelines)" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+answer: [b]
+explanation:
+  correct: "Data Factory pipelines copy and transform data on schedules with many connectors and a self-hosted integration runtime for on-premises sources."
+  wrong:
+    a: "Event routing."
+    c: "Messaging."
+    d: "Admin access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+    title: "What is Azure Data Factory? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["data factory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

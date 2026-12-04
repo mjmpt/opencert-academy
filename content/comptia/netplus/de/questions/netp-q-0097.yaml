@@ -1,0 +1,16 @@
+id: netp-q-0097
+exam: netplus
+lang: de
+scenario: "Ein Techniker beginnt mit einem Ping zu einem entfernten Server; funktioniert dies, prüft er höhere Schichten, andernfalls niedrigere Schichten."
+question: "Um welchen Ansatz handelt es sich?"
+options:
+  - { id: a, text: "Top-to-Bottom" }
+  - { id: b, text: "Bottom-to-Top" }
+  - { id: c, text: "Divide and Conquer" }
+  - { id: d, text: "Eskalation" }
+explanation:
+  correct: "Divide and Conquer beginnt in der Mitte des Schichtenmodells und bewegt sich je nach Ergebnis nach oben oder unten."
+  wrong:
+    a: "Beginnt auf Schicht 7."
+    b: "Beginnt auf Schicht 1."
+    d: "Übergabe an ein anderes Team."

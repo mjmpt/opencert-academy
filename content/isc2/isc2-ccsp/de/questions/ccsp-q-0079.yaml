@@ -1,0 +1,16 @@
+id: ccsp-q-0079
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Steuergesetz schreibt vor, Rechnungen sieben Jahre lang aufzubewahren. Das Datenschutzrecht verlangt, personenbezogene Daten zu löschen, wenn sie nicht mehr benötigt werden."
+question: "Welcher Aufbewahrungsansatz erfüllt beides?"
+options:
+  - { id: a, text: "Zur Sicherheit alles für immer aufbewahren" }
+  - { id: b, text: "Rechnungen für die vorgeschriebenen sieben Jahre aufbewahren und sie anschließend in einem dokumentierten Prozess löschen" }
+  - { id: c, text: "Rechnungen nach einem Jahr löschen, um Daten zu minimieren" }
+  - { id: d, text: "Jede Mitarbeiterin und jeden Mitarbeiter selbst entscheiden lassen" }
+explanation:
+  correct: "Aufbewahrungsrichtlinien legen Fristen anhand gesetzlicher Vorgaben fest und enden mit einer definierten Löschung, was beide Regeln erfüllt."
+  wrong:
+    a: "Verstößt gegen die Datenschutzvorgabe."
+    c: "Verstößt gegen die steuerrechtliche Vorgabe."
+    d: "Inkonsistent und nicht prüfbar."

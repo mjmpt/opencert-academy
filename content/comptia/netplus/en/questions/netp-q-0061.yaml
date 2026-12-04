@@ -1,0 +1,31 @@
+id: netp-q-0061
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring graph shows 60 percent link utilization and the team wonders if that is unusual."
+question: "What do they need to compare against?"
+options:
+  - { id: a, text: "The SLA document" }
+  - { id: b, text: "The AUP" }
+  - { id: c, text: "The vendor datasheet" }
+  - { id: d, text: "A performance baseline" }
+answer: [d]
+explanation:
+  correct: "A baseline records normal performance, so deviations can be recognized."
+  wrong:
+    a: "Defines commitments, not normal behavior."
+    b: "User rules."
+    c: "Shows maximum capacity."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

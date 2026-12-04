@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: ko
+scenario: "개발팀은 웹 애플리케이션 코드를 업로드하고, AWS가 인스턴스, 로드 밸런서, 확장을 프로비저닝해 주기를 원합니다. 동시에 그 리소스를 직접 볼 수 있어야 합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk는 업로드된 코드를 위해 플랫폼을 배포하고 관리합니다. 여기에는 용량, 로드 밸런싱, 확장이 포함됩니다."
+  wrong:
+    a: "CloudTrail은 API 활동을 기록합니다."
+    c: "EKS는 Kubernetes를 실행하므로, 팀이 클러스터 워크로드를 직접 관리해야 합니다."
+    d: "Batch는 일괄 컴퓨팅 작업을 실행합니다."

@@ -1,0 +1,31 @@
+id: cc-q-0121
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Disk images collected in an incident may be used in court."
+question: "What must be maintained?"
+options:
+  - { id: a, text: "A risk register" }
+  - { id: b, text: "A chain of custody record" }
+  - { id: c, text: "A change ticket" }
+  - { id: d, text: "A phishing simulation" }
+answer: [b]
+explanation:
+  correct: "Chain of custody documents who handled evidence and when."
+  wrong:
+    a: "Not evidence handling."
+    c: "Not for evidence."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/incident
+    title: "Incident (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["incident"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

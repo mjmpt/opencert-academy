@@ -1,0 +1,16 @@
+id: az900-q-0101
+exam: az-900
+lang: id
+scenario: "Seorang arsitek merancang hierarki grup manajemen yang dalam."
+question: "Berapa tingkat kedalaman yang didukung, tidak termasuk tingkat akar (root) dan langganan?"
+options:
+  - { id: a, text: "Dua" }
+  - { id: b, text: "Tidak terbatas" }
+  - { id: c, text: "Enam" }
+  - { id: d, text: "Dua belas" }
+explanation:
+  correct: "Pohon grup manajemen mendukung hingga enam tingkat kedalaman, tidak termasuk tingkat akar dan langganan."
+  wrong:
+    a: "Terlalu rendah."
+    b: "Ada batasnya."
+    d: "Terlalu tinggi."

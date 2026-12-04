@@ -1,0 +1,16 @@
+id: cdl-q-0026
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um grupo de pesquisa roda simulações noturnas que podem reiniciar se forem interrompidas e quer o menor custo de computação."
+question: "Qual opção atende?"
+options:
+  - { id: a, text: "VMs sob demanda padrão" }
+  - { id: b, text: "Nós de locatário único" }
+  - { id: c, text: "Uma única VM maior" }
+  - { id: d, text: "Spot VMs" }
+explanation:
+  correct: "Spot VMs usam capacidade ociosa com grande desconto e podem ser retomadas, o que combina com trabalho em lote tolerante a falhas."
+  wrong:
+    a: "Custam mais que Spot para trabalho interrompível."
+    b: "Acrescentam isolamento e custam mais."
+    c: "O tamanho não reduz o custo."

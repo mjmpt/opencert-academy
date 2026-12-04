@@ -1,0 +1,154 @@
+---
+id: dva-l-3.1
+exam: dva-c02
+lang: ja
+title: "デプロイ成果物の準備: パッケージング、AWS SAM、CloudFormation テンプレート"
+summary: "Lambda の zip パッケージとコンテナイメージを作成し、AWS SAM と CloudFormation でインフラストラクチャを記述し、パラメーター、出力、組み込み関数を使い、依存関係と環境ごとの設定を管理する方法を説明します。"
+---
+
+## シナリオ
+
+あるチームは、注文サービスを 3 つの Lambda 関数、1 つの API Gateway API、1 つの DynamoDB テーブルとしてリリースしています。現在、開発者はノートパソコン上でコードを zip に圧縮し、コンソールからアップロードしています。先週は、ノートパソコンにあるライブラリの新しいバージョンが、テストされたものと異なっていたため、本番のデプロイが失敗しました。誰も、どのコードが実行されているかを説明できませんでした。変更チケットは、再現可能な成果物を求めています。同じパッケージを 1 回だけビルドして、バージョン付きで保存し、テンプレートを使って開発、テスト、本番へデプロイします。異なるのは設定だけです。このレッスンでは、その成果物を準備する方法と、それをデプロイするテンプレートについて扱います。
+
+## 押さえておくべきこと
+
+### 成果物とは何か
+
+**成果物** は、デプロイが使用するビルドの出力です。Lambda の `.zip` ファイル、Amazon ECR のコンテナイメージ、Elastic Beanstalk 用の JAR、静的サイトのバンドルなどに加えて、インフラストラクチャを記述するテンプレートも含まれます。優れた成果物は、**不変**（次の環境のために再ビルドされない）、**バージョン管理されている**（名前またはタグにコミットハッシュやビルド番号を含む）、**自己完結している**（依存関係が含まれ、実行時にダウンロードされない）という特徴を持ちます。
+
+### Lambda のデプロイパッケージ
+
+Lambda は 2 種類のパッケージを受け付けます。
+
+- **.zip ファイルアーカイブ**: コードと依存関係です。直接アップロードするか、大きなパッケージの場合は Amazon S3 を経由してアップロードできます。共有の依存関係は **Lambda レイヤー** に入れられます。これは、バージョン付きの zip アーカイブで、`/opt` にマウントされ、複数の関数で再利用されます。依存関係は、Lambda ランタイムのオペレーティングシステムとアーキテクチャ（`x86_64` または `arm64`）向けにビルドしてください。Mac でコンパイルされたネイティブライブラリは、Lambda では動作しません。
+- **コンテナイメージ**: zip パッケージよりはるかに大きなサイズまで対応し、Amazon ECR に保存されます。AWS のベースイメージ、または Lambda Runtime API を実装した任意のイメージからビルドされます。すでにコンテナをビルドしている場合、大きな依存関係が必要な場合、または会社の他の部分と同じイメージのツールを使いたい場合に使います。コンテナイメージの関数ではレイヤーを使えません。代わりに、内容をイメージに追加してください。
+
+### Amazon ECR
+
+Amazon ECR は、マネージド型のコンテナレジストリです。リポジトリは、タグとダイジェストによってイメージを保持します。便利な設定は次のとおりです。**タグの不変性**（`1.4.2` のようなタグを上書きできない）、既知の脆弱性を対象とした **イメージスキャン**、古いタグなしイメージを削除する **ライフサイクルポリシー**、そしてアカウントをまたぐプルのためのリポジトリポリシーです。何が実行されているかを正確に把握するため、ダイジェストまたは不変のタグでデプロイし、`latest` ではデプロイしないでください。
+
+### AWS CloudFormation の基本
+
+CloudFormation の **テンプレート**（JSON または YAML）はリソースを宣言し、**スタック** は、そのテンプレートを 1 回デプロイしたインスタンスです。開発者として使うテンプレートのセクションは次のとおりです。
+
+- `Parameters`: `Stage` や `MemorySize` などの入力です。型、許可される値、既定値を指定できます。
+- `Mappings`: 参照用のテーブルです。たとえば、リージョンごとの AMI ID などです。
+- `Conditions`: たとえば、本番環境でだけリソースを作成します。
+- `Resources`: 唯一の必須セクションです。
+- `Outputs`: API の URL など、表示またはエクスポートする値です。`Export` を指定すると、その出力を `Fn::ImportValue` を使って他のスタックから取り込めるようになります。
+
+**組み込み関数** は、リソースを接続します。`Ref` はパラメーターの値またはリソースの主な識別子を返し、`Fn::GetAtt` は属性（テーブルのストリーム ARN など）を返し、`Fn::Sub` は変数を使って文字列を組み立て、`Fn::Join` は文字列を結合し、`Fn::If` は条件分岐を行い、`Fn::FindInMap` はマッピングを参照します。
+
+### AWS SAM
+
+**AWS Serverless Application Model** は、サーバーレスアプリケーション向けに CloudFormation を拡張したものです。`Transform: AWS::Serverless-2016-10-31` を指定したテンプレートでは、`AWS::Serverless::Function`、`AWS::Serverless::Api`、`AWS::Serverless::SimpleTable` などの短いリソースタイプを使えます。SAM はこれらを、完全な CloudFormation のリソース（関数、ロール、権限、イベントソースマッピング）に展開します。**SAM CLI** は、ビルド、ローカルでのテスト、デプロイを行います。
+
+- `sam build` は、各関数の依存関係（`requirements.txt`、`package.json` などから）を、適切なランタイムで解決します。必要に応じて、Lambda と同じ環境のコンテナ内で行えます（`--use-container`）。
+- `sam package`（または、自動でパッケージ化する `sam deploy`）は、成果物を S3 または ECR にアップロードし、テンプレートをそれらを指すように書き換えます。
+- `sam deploy` は変更セットを作成し、スタックをデプロイします。`samconfig.toml` は環境ごとの設定を保存します。
+
+### 環境ごとの設定
+
+同じ成果物がすべての環境を移動するため、環境によって異なるものは、すべてパッケージの外から与えなければなりません。テンプレートのパラメーター、テンプレートが設定する環境変数、Parameter Store や AppConfig の値、Lambda のエイリアス（`dev`、`prod`）、API Gateway のステージなどです。コードに `prod` の URL を埋め込んだビルドは、再利用できません。
+
+### パッケージングの選択肢の比較
+
+| 選択肢 | 適した用途 | 注意点 |
+|---|---|---|
+| Lambda の .zip | ほとんどの関数。小さなパッケージでは、コールドスタートが速い | パッケージサイズの上限。正しいアーキテクチャ向けにビルドすること |
+| Lambda レイヤー | 関数間で共有するライブラリ | バージョンの固定。コンテナイメージの関数では使えない |
+| ECR のコンテナイメージ | 大きな依存関係、既存の Docker のツール | イメージサイズがプルに影響する。AWS のベースイメージまたは Runtime API を使う |
+| Elastic Beanstalk のソースバンドル | マネージド EC2 プラットフォーム上の Web アプリ | プラットフォームのバージョンを一致させる必要がある |
+| ECR のイメージを使う ECS タスク | 長時間実行されるコンテナ | リリースごとのタスク定義のリビジョン |
+
+## 実際の仕組み
+
+チームは、SAM テンプレートをリポジトリに追加します。
+
+```yaml
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues: [dev, test, prod]
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    Timeout: 10
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref OrdersTable
+        STAGE: !Ref Stage
+Resources:
+  OrdersTable:
+    Type: AWS::Serverless::SimpleTable
+  CreateOrderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/create_order/
+      Handler: app.handler
+      AutoPublishAlias: live
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref OrdersTable
+      Events:
+        Create:
+          Type: Api
+          Properties:
+            Path: /orders
+            Method: post
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/orders"
+```
+
+ビルドとデプロイの手順は、ノートパソコンではなく、パイプラインが実行します。
+
+```bash
+sam build --use-container          # dependencies built in a Lambda-like container
+sam deploy --stack-name orders-dev \
+  --parameter-overrides Stage=dev \
+  --resolve-s3 --capabilities CAPABILITY_IAM --no-confirm-changeset
+```
+
+`sam build` は、ビルドされた関数を `.aws-sam/build` に書き出します。`sam deploy` は、各関数の zip を、キーにコンテンツのハッシュを含めて S3 バケットにアップロードし、`CodeUri` をその S3 の場所を指すように書き換え、スタックをデプロイします。`Stage=test` と `Stage=prod` を指定すると、同じビルド結果がテストと本番にデプロイされます。`AutoPublishAlias: live` は、変更のたびに新しい Lambda のバージョンを公開し、`live` エイリアスをそれに向けます。このエイリアスは、後のレッスンでトラフィックの切り替えに使います。
+
+大きなデータライブラリが必要なレポート関数には、代わりにコンテナイメージを使います。
+
+```bash
+aws ecr create-repository --repository-name orders-report \
+  --image-tag-mutability IMMUTABLE --image-scanning-configuration scanOnPush=true
+docker build -t orders-report:1.4.2 .
+docker tag orders-report:1.4.2 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
+docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
+```
+
+SAM テンプレートでは、その関数は `PackageType: Image` を使い、不変のタグを指す `ImageUri` を設定します。
+
+## よくある落とし穴
+
+- **環境ごとに成果物を再ビルドすること。** テストするビルドと、出荷するビルドが別になります。1 回だけビルドし、同じ成果物を昇格させてください。
+- **間違ったプラットフォーム向けにビルドされたネイティブ依存関係。** `sam build --use-container` を使うか、関数と同じアーキテクチャ（`arm64` または `x86_64`）でビルドしてください。
+- **コード内にハードコードされた環境の値。** パラメーター、テンプレートからの環境変数、または Parameter Store を使ってください。
+- **`latest` のイメージをデプロイすること。** 何が実行されているかを把握できなくなり、ロールバックは推測になります。不変のタグまたはダイジェストを使ってください。
+- **`CAPABILITY_IAM` または `CAPABILITY_NAMED_IAM` を忘れること。** IAM ロールを作成するテンプレートは、この承認がなければデプロイに失敗します。
+- **コンテナイメージの関数でレイヤーを使うこと。** これはサポートされていません。ファイルはイメージの中に入れてください。
+
+## 試験のポイント
+
+- Lambda 関数について、zip パッケージ、レイヤー、コンテナイメージを選べるようにしてください。
+- SAM と CloudFormation のテンプレートを読み書きできるようにしてください。パラメーター、出力、`Ref`、`Fn::GetAtt`、`Fn::Sub`、エクスポートを含みます。
+- `sam build`、`sam package`、`sam deploy` が何をするのか、また成果物がどこに保存されるのかを知っておいてください。
+- 環境固有の設定は、成果物の外に置いてください。
+- コンテナ成果物を管理するために、ECR の設定（不変のタグ、スキャン、ライフサイクル）を使えるようにしてください。
+
+## まとめ
+
+- 成果物は 1 回だけビルドされ、バージョン管理され、不変であり、環境をまたいで昇格されます。
+- Lambda は、zip パッケージ（任意でレイヤーを含む）か、ECR のコンテナイメージを受け付けます。
+- CloudFormation のテンプレートはリソースを宣言します。パラメーター、条件、出力によって、テンプレートを再利用できるようになります。
+- SAM はサーバーレスのテンプレートを簡潔にし、SAM CLI がそれらのビルド、パッケージング、デプロイを行います。
+- 環境の設定は、コードからではなく、パラメーター、変数、Parameter Store、エイリアス、ステージから与えます。
+- ECR の不変のタグとスキャンによって、コンテナ成果物は追跡可能になり、より安全になります。

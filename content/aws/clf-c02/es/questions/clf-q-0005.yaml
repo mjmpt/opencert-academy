@@ -1,0 +1,21 @@
+id: clf-q-0005
+exam: clf-c02
+lang: es
+scenario: >
+  Un sistema de pedidos se ejecuta en una sola instancia de base de datos. Cuando falló el
+  mes pasado, la tienda estuvo caída cuatro horas hasta que alguien restauró una copia.
+question: >
+  ¿Qué pilar del Well-Architected es la principal preocupación y qué cambio sugiere?
+options:
+  - { id: a, text: "Seguridad: cifrar la base de datos en reposo" }
+  - { id: b, text: "Fiabilidad: ejecutar un standby en una segunda Availability Zone con conmutación por error automática" }
+  - { id: c, text: "Eficiencia del rendimiento: pasar a un tipo de instancia más grande" }
+  - { id: d, text: "Optimización de costos: comprar un Savings Plan para la base de datos" }
+explanation:
+  correct: >
+    Recuperarse automáticamente de los fallos es el pilar de fiabilidad. Un standby Multi-AZ
+    elimina el punto único de fallo.
+  wrong:
+    a: "El cifrado protege los datos, pero no mantiene la tienda en marcha cuando falla la instancia."
+    c: "Una instancia más grande sigue siendo una sola instancia y sigue fallando."
+    d: "Un Savings Plan baja el precio, no el tiempo de caída."

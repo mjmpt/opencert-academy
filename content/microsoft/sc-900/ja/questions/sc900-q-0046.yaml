@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: ja
+scenario: "Azure App Service上のWebアプリは、資格情報を保存せずにKey Vaultからシークレットを読み取る必要があります。"
+question: "どのIDの種類を使用する必要がありますか？"
+options:
+  - { id: a, text: "ゲストユーザーアカウント" }
+  - { id: b, text: "共有管理者アカウント" }
+  - { id: c, text: "B2B直接接続ID" }
+  - { id: d, text: "マネージドID" }
+explanation:
+  correct: "マネージドIDにより、Azureリソースはコード内にシークレットを含めずに認証できます。"
+  wrong:
+    a: "外部の人物向けです。"
+    b: "最小特権に反します。"
+    c: "テナント間のコラボレーション向けです。"

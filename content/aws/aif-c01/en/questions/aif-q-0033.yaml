@@ -1,0 +1,31 @@
+id: aif-q-0033
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants its application in a VPC to reach Amazon Bedrock without traffic crossing the public internet."
+question: "What should it use?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink (VPC interface endpoints)" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "A higher Provisioned Throughput" }
+answer: [b]
+explanation:
+  correct: "PrivateLink provides private connectivity from a VPC to supported AWS services such as Bedrock."
+  wrong:
+    a: "Macie discovers sensitive data."
+    c: "Artifact provides compliance reports."
+    d: "Capacity does not change network paths."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
+    title: "Protect jobs using a VPC and AWS PrivateLink (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["privatelink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

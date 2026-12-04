@@ -1,0 +1,16 @@
+id: dva-q-0025
+exam: dva-c02
+lang: es
+scenario: "Una aplicación en EC2 necesita leer objetos de un bucket de S3. Un desarrollador propone poner las claves de acceso de un usuario de IAM en el archivo de configuración de la aplicación."
+question: "¿Cuál es el enfoque recomendado?"
+options:
+  - { id: a, text: "Guardar las claves en una variable de entorno" }
+  - { id: b, text: "Asociar a la instancia un rol de IAM mediante un perfil de instancia con acceso de lectura a ese bucket" }
+  - { id: c, text: "Usar las claves del usuario raíz por simplicidad" }
+  - { id: d, text: "Hacer público el bucket" }
+explanation:
+  correct: "Un perfil de instancia da a la aplicación credenciales temporales que se rotan automáticamente, y el SDK las encuentra mediante la cadena de proveedores de credenciales por defecto."
+  wrong:
+    a: "Siguen siendo claves de larga duración que pueden filtrarse."
+    c: "Nunca use credenciales del usuario raíz en aplicaciones."
+    d: "Expone los datos a cualquiera."

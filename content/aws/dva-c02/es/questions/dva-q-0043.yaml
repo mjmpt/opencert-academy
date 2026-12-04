@@ -1,0 +1,16 @@
+id: dva-q-0043
+exam: dva-c02
+lang: es
+scenario: "Una plantilla de CloudFormation necesita la contraseña de la base de datos al crear una instancia de RDS, pero la contraseña no debe aparecer en la plantilla ni en los parámetros de la pila."
+question: "¿Qué debe usar la plantilla?"
+options:
+  - { id: a, text: "Un parámetro NoEcho con un valor por defecto" }
+  - { id: b, text: "Una sección Mappings" }
+  - { id: c, text: "Una referencia dinámica a un secreto de Secrets Manager" }
+  - { id: d, text: "Un valor de Outputs" }
+explanation:
+  correct: "Las referencias dinámicas como {{resolve:secretsmanager:...}} hacen que CloudFormation obtenga el valor durante el despliegue sin guardarlo en la plantilla."
+  wrong:
+    a: "El valor por defecto sigue estando en la plantilla."
+    b: "Los valores se escriben en la plantilla."
+    d: "Outputs expone valores."

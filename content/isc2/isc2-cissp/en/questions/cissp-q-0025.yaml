@@ -1,0 +1,31 @@
+id: cissp-q-0025
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new data set of customer contracts is created."
+question: "Who should decide its classification?"
+options:
+  - { id: a, text: "The data owner" }
+  - { id: b, text: "The data custodian" }
+  - { id: c, text: "The help desk" }
+  - { id: d, text: "Any user who accesses it" }
+answer: [a]
+explanation:
+  correct: "The data owner, a business role accountable for the data, sets its classification."
+  wrong:
+    b: "Custodians implement controls."
+    c: "Not their role."
+    d: "Users follow the classification."
+sources:
+  - url: https://csrc.nist.gov/pubs/fips/199/final
+    title: "FIPS 199, Standards for Security Categorization (NIST)"
+    checked: 2026-11-23
+    expect: ["security categorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

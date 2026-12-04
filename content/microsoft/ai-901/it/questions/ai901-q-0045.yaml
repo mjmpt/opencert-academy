@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: it
+scenario: "Una compagnia assicurativa vuole che i totali delle fatture, i numeri dei sinistri e le date vengano estratti dai PDF caricati e inseriti nel proprio sistema."
+question: "Di quale carico di lavoro si tratta?"
+options:
+  - { id: a, text: "Estrazione di informazioni" }
+  - { id: b, text: "Generazione di immagini" }
+  - { id: c, text: "Sintesi vocale" }
+  - { id: d, text: "Solo IA agentica" }
+explanation:
+  correct: "L'estrazione trasforma i documenti non strutturati in campi strutturati."
+  wrong:
+    b: "Crea immagini."
+    c: "Genera audio."
+    d: "Non è richiesta per l'estrazione."

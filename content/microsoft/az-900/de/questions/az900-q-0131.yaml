@@ -1,0 +1,16 @@
+id: az900-q-0131
+exam: az-900
+lang: de
+scenario: "Anmeldungen von ausserhalb des Bueronetzwerks muessen MFA erfordern, Anmeldungen von innerhalb jedoch nicht."
+question: "Welches Feature trefit diese Entscheidung?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Bedingter Zugriff (Conditional Access)" }
+  - { id: d, text: "Speicher-Firewall" }
+explanation:
+  correct: "Bedingter Zugriff nutzt Signale wie den Standort, um MFA zu erfordern oder den Zugriff zu blockieren."
+  wrong:
+    a: "Regelt Ressourcen."
+    b: "Ressourcenstatus."
+    d: "Schuetzt Speicher."

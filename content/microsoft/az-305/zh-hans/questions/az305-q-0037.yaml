@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: zh-hans
+scenario: "一个 Azure SQL Database 必须故障转移到另一个区域，并且连接字符串保持不变。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "仅使用区域冗余" }
+  - { id: b, text: "手动导出 BACPAC" }
+  - { id: c, text: "带侦听器终结点的故障转移组" }
+  - { id: d, text: "只读横向扩展" }
+explanation:
+  correct: "故障转移组会复制到另一个区域，并提供侦听器终结点，故障转移后该终结点会指向新的主节点。"
+  wrong:
+    a: "仅在区域内提供保护。"
+    b: "速度慢，且需要手动操作。"
+    d: "适用于同一区域内的读取工作负载。"

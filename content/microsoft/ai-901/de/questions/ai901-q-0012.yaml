@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: de
+scenario: "Ein Callcenter benötigt schriftliche Transkripte aufgezeichneter Anrufe, bei denen jeder Sprecher identifiziert wird."
+question: "Welche Funktion passt dazu?"
+options:
+  - { id: a, text: "Text to Speech" }
+  - { id: b, text: "Bildanalyse" }
+  - { id: c, text: "Schlüsselbegriffsextraktion" }
+  - { id: d, text: "Speech to Text mit Diarisierung" }
+explanation:
+  correct: "Die Spracherkennung (Speech to Text) transkribiert Audio, und die Diarisierung unterscheidet die einzelnen Sprecher."
+  wrong:
+    a: "Wandelt Text in Audio um."
+    b: "Arbeitet mit Bildern."
+    c: "Arbeitet mit bereits vorhandenem Text."

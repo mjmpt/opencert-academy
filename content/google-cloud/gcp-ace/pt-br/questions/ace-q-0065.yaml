@@ -1,0 +1,16 @@
+id: ace-q-0065
+exam: gcp-ace
+lang: pt-br
+scenario: "Um desenvolvedor precisa fazer implantações no Cloud Run em um projeto, mas não deve gerenciar o IAM nem o faturamento."
+question: "Qual escolha de papel segue o menor privilégio?"
+options:
+  - { id: a, text: "Um papel predefinido do Cloud Run, como Cloud Run Developer, nesse projeto" }
+  - { id: b, text: "Owner na organização" }
+  - { id: c, text: "Editor em todos os projetos" }
+  - { id: d, text: "Billing Account Administrator" }
+explanation:
+  correct: "Os papéis predefinidos concedem permissões específicas de serviço no nível certo."
+  wrong:
+    b: "Muito amplo."
+    c: "Amplo demais."
+    d: "Não tem relação com o caso."

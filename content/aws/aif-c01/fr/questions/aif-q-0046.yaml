@@ -1,0 +1,16 @@
+id: aif-q-0046
+exam: aif-c01
+lang: fr
+scenario: "Un modèle de détection d'absences signale 2 000 patients ; 540 d'entre eux manquent réellement leur rendez-vous. Au total, 1 200 patients ont manqué leur rendez-vous."
+question: "Quelles sont la précision et le rappel du modèle ?"
+options:
+  - { id: a, text: "Précision 0,45, rappel 0,27" }
+  - { id: b, text: "Précision 0,82, rappel 0,45" }
+  - { id: c, text: "Précision 0,27, rappel 0,45" }
+  - { id: d, text: "Précision 0,27, rappel 0,27" }
+explanation:
+  correct: "Précision = TP / signalés = 540 / 2 000 = 0,27. Rappel = TP / positifs réels = 540 / 1 200 = 0,45."
+  wrong:
+    a: "Ces valeurs sont inversées : la précision utilise les patients signalés, le rappel utilise les absences réelles."
+    b: "0,82 ne provient pas de ces comptages en tant que précision."
+    d: "Le rappel divise les vrais positifs par l'ensemble des positifs réels (1 200), ce qui donne 0,45."

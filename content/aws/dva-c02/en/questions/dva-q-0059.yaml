@@ -1,0 +1,31 @@
+id: dva-q-0059
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Production releases must wait for a product owner's sign-off, with a recorded approver and comment."
+question: "What should be added to the pipeline?"
+options:
+  - { id: a, text: "A manual approval action with an SNS notification" }
+  - { id: b, text: "A CodeBuild action that sleeps" }
+  - { id: c, text: "An S3 source action" }
+  - { id: d, text: "A second pipeline" }
+answer: [a]
+explanation:
+  correct: "Approval actions pause the stage until an authorized user approves or rejects, and they record the user and comment."
+  wrong:
+    b: "Does not record approvals."
+    c: "Starts pipelines, does not gate them."
+    d: "Adds work without an approval record."
+sources:
+  - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html
+    title: "Add a manual approval action"
+    checked: 2026-11-24
+    expect: ["manual approval"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

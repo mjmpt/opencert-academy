@@ -1,0 +1,16 @@
+id: az900-q-0112
+exam: az-900
+lang: zh-hant
+scenario: "工程部門的電腦必須使用 SMB 在 Azure 中對應網路磁碟機。"
+question: "哪一項儲存體服務最符合需求？"
+options:
+  - { id: a, text: "Azure Blobs" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Azure Tables" }
+explanation:
+  correct: "Azure Files 透過 SMB 和 NFS 提供受管理的檔案共用。"
+  wrong:
+    a: "透過 HTTPS 的物件儲存體。"
+    c: "用於訊息佇列。"
+    d: "用於 NoSQL 記錄。"

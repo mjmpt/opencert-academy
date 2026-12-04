@@ -1,0 +1,16 @@
+id: dva-q-0056
+exam: dva-c02
+lang: ja
+scenario: "CodeDeploy による Lambda のデプロイが約 1 時間停止したあと、失敗します。フック関数のログによると、トラフィック前のフック関数は正常に実行されています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "エイリアスの重みが低すぎた" }
+  - { id: b, text: "関数のメモリが少なすぎた" }
+  - { id: c, text: "デプロイグループにアラームがない" }
+  - { id: d, text: "フックが PutLifecycleEventHookExecutionStatus を呼び出さなかった" }
+explanation:
+  correct: "CodeDeploy は、フックのステータスの報告を待ちます。報告がなければ、ライフサイクルイベントはタイムアウトし、デプロイは失敗します。"
+  wrong:
+    a: "重みがフックの完了を妨げることはありません。"
+    b: "フックは正常に実行されました。"
+    c: "アラームは任意です。"

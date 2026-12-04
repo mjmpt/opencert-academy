@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: zh-hant
+scenario: "某個角色被指派在一個管理群組上，該管理群組包含三個訂用帳戶。"
+question: "此指派會套用到哪裡？"
+options:
+  - { id: a, text: "只套用到該管理群組物件" }
+  - { id: b, text: "只套用到第一個訂用帳戶" }
+  - { id: c, text: "套用到該管理群組之下的所有訂用帳戶、資源群組與資源" }
+  - { id: d, text: "只套用到指派之後建立的資源" }
+explanation:
+  correct: "Azure RBAC 指派會被所有子範圍繼承。"
+  wrong:
+    a: "指派會向下繼承。"
+    b: "這不是繼承的運作方式。"
+    d: "同時適用於既有資源與新資源。"

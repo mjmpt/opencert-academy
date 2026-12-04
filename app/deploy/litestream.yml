@@ -1,0 +1,19 @@
+# Litestream continuous backup of the SQLite database (launch checklist D1).
+# Install Litestream from its signed release package, copy this file to
+# /etc/litestream.yml and put the credentials in /etc/oca/litestream.env
+# (mode 0600, root), loaded by a systemd drop-in:
+#   [Service]
+#   EnvironmentFile=/etc/oca/litestream.env
+# The bucket must have server-side encryption on and a lifecycle rule that
+# deletes objects after 35 days (the retention stated in the Privacy Notice).
+dbs:
+  - path: /var/lib/oca/oca.db
+    replicas:
+      - type: s3
+        bucket: ${LITESTREAM_BUCKET}
+        path: oca
+        endpoint: ${LITESTREAM_ENDPOINT}
+        region: ${LITESTREAM_REGION}
+        retention: 720h        # keep 30 days of snapshots and WAL in Litestream
+        snapshot-interval: 24h
+        sync-interval: 10s

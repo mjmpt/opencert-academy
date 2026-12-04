@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: it
+scenario: "Un agente deve rispondere a domande su un manuale di assistenza di 40 pagine caricato dal negozio."
+question: "Quale strumento va aggiunto all'agente?"
+options:
+  - { id: a, text: "Code interpreter" }
+  - { id: b, text: "Generazione di immagini" }
+  - { id: c, text: "Speech to text" }
+  - { id: d, text: "File search" }
+explanation:
+  correct: "File search ancora le risposte dell'agente ai documenti caricati."
+  wrong:
+    a: "Esegue codice."
+    b: "Crea immagini."
+    c: "Riguarda l'audio."

@@ -1,0 +1,31 @@
+id: aplus-q-0181
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician writes a script to automate tasks on Linux servers."
+question: "Which file extension is typical?"
+options:
+  - { id: a, text: ".bat" }
+  - { id: b, text: ".ps1" }
+  - { id: c, text: ".vbs" }
+  - { id: d, text: ".sh" }
+answer: [d]
+explanation:
+  correct: "Shell scripts for Bash usually use .sh."
+  wrong:
+    a: "Windows batch."
+    b: "PowerShell."
+    c: "VBScript."
+sources:
+  - url: https://www.man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["bash"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

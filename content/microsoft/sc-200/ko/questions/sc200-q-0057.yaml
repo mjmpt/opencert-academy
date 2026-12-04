@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: ko
+scenario: "한 헌터가 규칙을 만들지 않고도 진행 중인 조사 중에 헌팅 쿼리와 일치하는 새 이벤트가 발생하자마자 알림을 받고자 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "라이브스트림(Livestream)" }
+  - { id: b, text: "요약 규칙(summary rule)" }
+  - { id: c, text: "통합 문서(workbook)" }
+  - { id: d, text: "데이터 레이크 KQL 작업" }
+explanation:
+  correct: "라이브스트림은 헌팅 쿼리를 지속적으로 실행하며 조사 중에 새 일치 항목이 발견되면 알림을 보냅니다."
+  wrong:
+    b: "일정에 따라 데이터를 집계합니다."
+    c: "데이터를 시각화합니다."
+    d: "데이터 레이크에 대한 일괄 작업입니다."

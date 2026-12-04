@@ -1,0 +1,31 @@
+id: ccna-q-0022
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "LLDP shows no neighbors on a Cisco IOS switch even though connected devices support it."
+question: "What is a likely fix?"
+options:
+  - { id: a, text: "Enable LLDP globally with lldp run" }
+  - { id: b, text: "Enable cdp run" }
+  - { id: c, text: "Configure switchport nonegotiate" }
+  - { id: d, text: "Shut down and re-enable STP" }
+answer: [a]
+explanation:
+  correct: "LLDP is often disabled by default on IOS; lldp run enables it globally."
+  wrong:
+    b: "CDP does not show LLDP neighbors."
+    c: "Unrelated to LLDP."
+    d: "Unrelated."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/concept/layer-2-services-lldp-overview.html
+    title: "LLDP overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["LLDP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

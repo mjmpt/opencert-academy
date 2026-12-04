@@ -1,0 +1,31 @@
+id: ai901-q-0030
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An extraction app sends results straight to the claims system. Some claim amounts are wrong on blurry scans."
+question: "What should the app add?"
+options:
+  - { id: a, text: "A higher temperature" }
+  - { id: b, text: "Removal of the schema descriptions" }
+  - { id: c, text: "Validation rules and human review for low-confidence results" }
+  - { id: d, text: "Text to speech for each result" }
+answer: [c]
+explanation:
+  correct: "Extraction can be wrong; validation and routing low-confidence results to people keep bad data out of business systems."
+  wrong:
+    a: "Not relevant to extraction accuracy."
+    b: "Descriptions improve extraction."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
+    title: "What is Azure Document Intelligence? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["document intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

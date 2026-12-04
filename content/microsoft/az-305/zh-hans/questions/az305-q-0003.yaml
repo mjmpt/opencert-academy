@@ -1,0 +1,16 @@
+id: az305-q-0003
+exam: az-305
+lang: zh-hans
+scenario: "开发人员希望获取某个 Web 应用的请求速率、失败情况、依赖项调用以及端到端事务。"
+question: "哪种监控解决方案最合适？"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+explanation:
+  correct: "Application Insights 是 Azure Monitor 的一部分，可收集请求、依赖项和异常等应用程序遥测数据。"
+  wrong:
+    b: "提供建议，而不是应用程序遥测数据。"
+    c: "用于管理资源。"
+    d: "用于网络诊断。"

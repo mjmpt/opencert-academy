@@ -1,0 +1,16 @@
+id: cissp-q-0124
+exam: isc2-cissp
+lang: zh-hans
+scenario: "任何 API 调用方都可以修改 URL 中的客户 ID，从而读取其他客户的订单。"
+question: "这属于哪一类弱点？"
+options:
+  - { id: a, text: "跨站脚本" }
+  - { id: b, text: "缓冲区溢出" }
+  - { id: c, text: "对象级授权失效" }
+  - { id: d, text: "TLS 配置不当" }
+explanation:
+  correct: "API 必须检查调用方是否有权访问所请求的每一个对象（OWASP API Security Top 10）。"
+  wrong:
+    a: "浏览器脚本注入。"
+    b: "内存破坏。"
+    d: "传输层问题。"

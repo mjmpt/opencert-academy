@@ -1,0 +1,16 @@
+id: aplus-q-0002
+exam: aplus
+lang: ja
+scenario: "技術者がビジネス用ノート PC にメモリを増設する必要があります。サービスマニュアルには空きスロットが 1 つあると記載されています。"
+question: "どのモジュールフォームファクタが必要ですか。"
+options:
+  - { id: a, text: "DIMM" }
+  - { id: b, text: "M.2 2280" }
+  - { id: c, text: "mSATA" }
+  - { id: d, text: "搭載されている DDR 世代に一致する SODIMM" }
+explanation:
+  correct: "ノート PC は小型の SODIMM (Small Outline DIMM) を使用し、DDR の世代はスロットと一致させる必要があります。"
+  wrong:
+    a: "デスクトップ用のフォームファクタです。"
+    b: "ストレージ用のフォームファクタです。"
+    c: "旧型の SSD 用フォームファクタです。"

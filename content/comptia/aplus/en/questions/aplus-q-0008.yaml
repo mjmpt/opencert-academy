@@ -1,0 +1,31 @@
+id: aplus-q-0008
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Bluetooth headset keeps disconnecting after months of working fine."
+question: "What is a good first step?"
+options:
+  - { id: a, text: "Replace the laptop" }
+  - { id: b, text: "Disable Wi-Fi permanently" }
+  - { id: c, text: "Charge the headset, remove the pairing and pair again" }
+  - { id: d, text: "Use NFC instead" }
+answer: [c]
+explanation:
+  correct: "Stale pairings and low battery are common Bluetooth problems."
+  wrong:
+    a: "Too drastic."
+    b: "Unnecessary."
+    d: "Not for audio streaming."
+sources:
+  - url: https://www.bluetooth.com/learn-about-bluetooth/tech-overview/
+    title: "Bluetooth technology overview (Bluetooth SIG)"
+    checked: 2026-11-24
+    expect: ["bluetooth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

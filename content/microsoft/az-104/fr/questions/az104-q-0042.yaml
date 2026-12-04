@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: fr
+scenario: "Une application doit atteindre une base de données Azure SQL via une IP privée dans son VNet, et le point de terminaison public de la base de données doit être désactivé."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Un point de terminaison de service" }
+  - { id: b, text: "Un peering VNet" }
+  - { id: c, text: "Un point de terminaison privé avec une zone DNS privée" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Les points de terminaison privés attribuent au service une IP privée dans le VNet ; le DNS privé permet de résoudre le nom vers cette IP."
+  wrong:
+    a: "Le trafic passe par le réseau dorsal, mais le service conserve un point de terminaison public."
+    b: "Connecte des VNets, pas des services PaaS."
+    d: "Sert à l'accès distant aux VM."

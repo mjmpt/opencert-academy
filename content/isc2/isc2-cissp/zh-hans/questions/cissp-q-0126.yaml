@@ -1,0 +1,16 @@
+id: cissp-q-0126
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个支付平台使用发送方的私钥对每一笔转账指令进行签名，使发送方日后无法声称自己从未发出过该指令。"
+question: "这主要提供了哪一项安全属性？"
+options:
+  - { id: a, text: "机密性" }
+  - { id: b, text: "不可否认性" }
+  - { id: c, text: "可用性" }
+  - { id: d, text: "匿名性" }
+explanation:
+  correct: "由发送方独自持有的私钥所产生的数字签名，可以提供来源证明，发送方无法令人信服地否认。"
+  wrong:
+    a: "签名并不会隐藏内容。"
+    c: "与签名无关。"
+    d: "恰恰相反：发送方与该消息绑定。"

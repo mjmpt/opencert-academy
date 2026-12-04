@@ -1,0 +1,16 @@
+id: cissp-q-0182
+exam: isc2-cissp
+lang: ja
+scenario: "ある組織は、ソフトウェアセキュリティの取り組みがどの程度成熟しているかを測定し、事業機能ごとに改善を計画したいと考えています。"
+question: "このために設計されたモデルはどれですか？"
+options:
+  - { id: a, text: "OWASP SAMM" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "CVSS" }
+  - { id: d, text: "OSIモデル" }
+explanation:
+  correct: "SAMMはソフトウェア保証のための成熟度モデルです。実践項目を事業機能ごとにまとめ、それぞれに成熟度レベルを定めています。"
+  wrong:
+    b: "脅威の分類方法です。"
+    c: "脆弱性に点数を付けます。"
+    d: "ネットワークの階層モデルです。"

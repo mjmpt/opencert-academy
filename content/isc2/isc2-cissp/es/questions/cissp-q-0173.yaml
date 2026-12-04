@@ -1,0 +1,16 @@
+id: cissp-q-0173
+exam: isc2-cissp
+lang: es
+scenario: "El equipo despliega un servidor de base de datos falso, sin datos reales, para ver quién intenta conectarse a él."
+question: "¿Qué sistema es este?"
+options:
+  - { id: a, text: "Un bastión (bastion host)" }
+  - { id: b, text: "Un servidor de salto (jump box)" }
+  - { id: c, text: "Un sandbox" }
+  - { id: d, text: "Un honeypot" }
+explanation:
+  correct: "Un honeypot es un señuelo que atrae a los atacantes para poder detectar y estudiar su actividad. Cualquier conexión a él es sospechosa."
+  wrong:
+    a: "Es un punto de acceso reforzado."
+    b: "Es un punto de entrada de administración."
+    c: "Ejecuta código sospechoso de forma segura."

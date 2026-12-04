@@ -1,0 +1,31 @@
+id: cissp-q-0170
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A treasury team requires that one person creates a supplier payment and a different person approves it."
+question: "Which principle is applied?"
+options:
+  - { id: a, text: "Separation of duties" }
+  - { id: b, text: "Need to know" }
+  - { id: c, text: "Job rotation" }
+  - { id: d, text: "Least privilege only" }
+answer: [a]
+explanation:
+  correct: "Separation of duties splits a sensitive task so no single person can complete fraud alone."
+  wrong:
+    b: "About information access."
+    c: "Moving people between roles."
+    d: "Related, but the split of tasks is the key."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["separation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

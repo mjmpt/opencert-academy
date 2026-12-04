@@ -1,0 +1,17 @@
+id: sc900-q-0020
+exam: sc-900
+lang: ar
+scenario: "تم العثور على سلسلة اتصال قاعدة بيانات (database connection string) في مستودع تعليمات برمجية عام."
+question: "أين يجب تخزين الأسرار مثل هذه؟"
+options:
+  - { id: a, text: "في ملفات إعدادات التطبيق" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "مجموعات أمان الشبكة (Network security groups)" }
+answer: [b]
+explanation:
+  correct: "يخزن Key Vault الأسرار والمفاتيح والشهادات مع التحكم في الوصول والتسجيل."
+  wrong:
+    a: "سهلة التسريب."
+    c: "خدمة وصول عن بعد."
+    d: "تصفية الشبكة."

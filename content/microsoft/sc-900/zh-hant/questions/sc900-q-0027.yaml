@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: zh-hant
+scenario: "在 Microsoft Sentinel 中，分析師希望每當建立一個高嚴重性的網路釣魚事件時，就自動通知網路團隊並封鎖某位使用者的工作流程。"
+question: "應該建立什麼？"
+options:
+  - { id: a, text: "以 Azure Logic Apps 為基礎的 Playbook，由自動化規則觸發" }
+  - { id: b, text: "活頁簿" }
+  - { id: c, text: "資料連接器" }
+  - { id: d, text: "敏感度標籤" }
+explanation:
+  correct: "Sentinel 的 Playbook 是 Logic Apps 工作流程，而自動化規則可以在建立事件時執行它們。"
+  wrong:
+    b: "活頁簿是儀表板。"
+    c: "連接器負責擷取資料。"
+    d: "這是 Purview 的分類功能。"

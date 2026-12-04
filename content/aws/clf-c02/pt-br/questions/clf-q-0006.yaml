@@ -1,0 +1,22 @@
+id: clf-q-0006
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa quer reduzir a energia que suas cargas de trabalho consomem. Ela leva os
+  processamentos em lote para serviços gerenciados e aumenta a utilização média dos
+  servidores de 20% para 60%.
+question: >
+  Qual pilar do Well-Architected tem esse objetivo como foco?
+options:
+  - { id: a, text: "Sustentabilidade" }
+  - { id: b, text: "Confiabilidade" }
+  - { id: c, text: "Excelência operacional" }
+  - { id: d, text: "Segurança" }
+explanation:
+  correct: >
+    O pilar de sustentabilidade trata de reduzir o impacto ambiental das cargas de trabalho,
+    por exemplo aumentando a utilização e usando serviços gerenciados.
+  wrong:
+    b: "Confiabilidade trata de recuperar-se de falhas e atender à demanda."
+    c: "Excelência operacional trata de operar e melhorar as operações."
+    d: "Segurança trata de proteger dados e sistemas."

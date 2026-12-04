@@ -1,0 +1,16 @@
+id: ccsp-q-0046
+exam: isc2-ccsp
+lang: ja
+scenario: "開発者がマネージドランタイムにアプリケーションコードをアップロードします。プロバイダーはOS、スケーリング、ランタイムのパッチ適用を管理します。"
+question: "これはどのサービスカテゴリに該当しますか。"
+options:
+  - { id: a, text: "Platform as a Service（PaaS）" }
+  - { id: b, text: "Infrastructure as a Service（IaaS）" }
+  - { id: c, text: "Software as a Service（SaaS）" }
+  - { id: d, text: "Desktop as a Service（DaaS）" }
+explanation:
+  correct: "PaaSでは顧客がデプロイしたアプリケーションと一部の設定を制御し、プロバイダーがその基盤となるプラットフォームを管理します。"
+  wrong:
+    b: "IaaSでは顧客がOSを管理します。"
+    c: "SaaSでは顧客は完成したアプリケーションを利用し、コードをデプロイしません。"
+    d: "仮想デスクトップを提供するサービスです。"

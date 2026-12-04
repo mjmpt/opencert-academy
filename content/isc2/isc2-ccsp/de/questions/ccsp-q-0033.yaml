@@ -1,0 +1,16 @@
+id: ccsp-q-0033
+exam: isc2-ccsp
+lang: de
+scenario: "Eine kompromittierte VM gehört zu einer Autoscaling-Gruppe, die Instanzen alle paar Stunden ersetzt."
+question: "Was sollte der Vorfallsbearbeiter zuerst tun?"
+options:
+  - { id: a, text: "Die Instanz beenden" }
+  - { id: b, text: "Sie neu starten" }
+  - { id: c, text: "Auf das nächste Herunterskalieren warten" }
+  - { id: d, text: "Die Instanz isolieren, die Skalierung für die Gruppe aussetzen und anschließend Arbeitsspeicher und Datenträger sichern" }
+explanation:
+  correct: "Sichern Sie Beweismittel, bevor Automatisierung oder ein Herunterfahren sie zerstört."
+  wrong:
+    a: "Zerstört flüchtige Beweismittel."
+    b: "Führt zum Verlust des Arbeitsspeichers."
+    c: "Beweismittel verschwinden."

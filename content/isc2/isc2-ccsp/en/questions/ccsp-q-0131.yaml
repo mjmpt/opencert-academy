@@ -1,0 +1,31 @@
+id: ccsp-q-0131
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SaaS customer needs forensic data about a suspected account takeover. It cannot access the provider's servers."
+question: "What is the realistic approach?"
+options:
+  - { id: a, text: "Seize the provider's hardware" }
+  - { id: b, text: "Use available tenant logs and exports, and rely on provider cooperation defined in the contract" }
+  - { id: c, text: "Give up on the investigation" }
+  - { id: d, text: "Ask other tenants for their logs" }
+answer: [b]
+explanation:
+  correct: "Cloud forensics depends on customer-accessible evidence and contractual support from the provider."
+  wrong:
+    a: "Not possible in multi-tenant clouds."
+    c: "Evidence is still available."
+    d: "Not possible or allowed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86"
+    checked: 2026-11-24
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

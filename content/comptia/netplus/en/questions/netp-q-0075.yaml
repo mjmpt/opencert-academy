@@ -1,0 +1,31 @@
+id: netp-q-0075
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "IPv6 hosts must build their own addresses from the router's prefix and get DNS servers from a server."
+question: "Which method is this?"
+options:
+  - { id: a, text: "Stateful DHCPv6 only" }
+  - { id: b, text: "SLAAC with stateless DHCPv6" }
+  - { id: c, text: "APIPA" }
+  - { id: d, text: "Static addressing" }
+answer: [b]
+explanation:
+  correct: "SLAAC builds the address from Router Advertisements; stateless DHCPv6 provides options such as DNS."
+  wrong:
+    a: "Server assigns addresses."
+    c: "IPv4 link-local."
+    d: "Manual."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4862
+    title: "RFC 4862, IPv6 Stateless Address Autoconfiguration"
+    checked: 2026-11-24
+    expect: ["stateless address autoconfiguration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

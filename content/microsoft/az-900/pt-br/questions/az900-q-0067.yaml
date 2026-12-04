@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: pt-br
+scenario: "Uma organização usa o Azure para algumas cargas e a AWS para outras, gerenciadas separadamente por duas equipes."
+question: "Qual termo descreve isso?"
+options:
+  - { id: a, text: "Nuvem privada" }
+  - { id: b, text: "Nuvem híbrida" }
+  - { id: c, text: "Multicloud" }
+  - { id: d, text: "Computação de borda" }
+explanation:
+  correct: "Multicloud significa usar mais de um provedor de nuvem pública."
+  wrong:
+    a: "Nenhuma das duas é infraestrutura própria da organização."
+    b: "Híbrida significa pública mais privada."
+    d: "Trata do local de processamento, não dos provedores."

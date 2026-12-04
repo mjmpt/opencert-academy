@@ -1,0 +1,16 @@
+id: pca-q-0029
+exam: gcp-pca
+lang: ja
+scenario: "グローバルなWebアプリには、世界中で1つのIP、エッジでのTLS、CDNのキャッシュ、WAFの保護が必要です。"
+question: "どのロードバランサが適していますか。"
+options:
+  - { id: a, text: "内部パススルーのNetwork Load Balancer" }
+  - { id: b, text: "リージョナル内部Application Load Balancer" }
+  - { id: c, text: "外部パススルーのNetwork Load Balancer" }
+  - { id: d, text: "Cloud CDNとCloud Armorを備えたグローバル外部Application Load Balancer" }
+explanation:
+  correct: "グローバル外部Application Load Balancerは、anycastのIP、エッジでのTLS、CDN、Cloud Armorを提供します。"
+  wrong:
+    a: "内部のレイヤー4です。"
+    b: "内部のみです。"
+    c: "レイヤー4で、CDNもURLによる振り分けもありません。"

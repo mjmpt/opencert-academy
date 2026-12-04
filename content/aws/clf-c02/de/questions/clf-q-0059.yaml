@@ -1,0 +1,16 @@
+id: clf-q-0059
+exam: clf-c02
+lang: de
+scenario: "Ein CFO vergleicht ein Rechenzentrumsbudget mit einer AWS-Schätzung. Die AWS-Schätzung weist für eine verwaltete Datenbank einen höheren Stundenpreis auf als für den Betrieb derselben Engine auf EC2."
+question: "Welche Kosten senkt die verwaltete Datenbank voraussichtlich, die der Stundenpreis nicht abbildet?"
+options:
+  - { id: a, text: "Personalzeit für Patchen, Backups und Failover" }
+  - { id: b, text: "Gebühren für ausgehende Datenübertragungen" }
+  - { id: c, text: "Den Bedarf an IAM-Berechtigungen" }
+  - { id: d, text: "Die Kosten für die Datenspeicherung" }
+explanation:
+  correct: "Verwaltete Services verlagern routinemäßige Betriebsaufgaben wie Patchen und Backups auf AWS. Die Berücksichtigung der Personalzeit gehört zu einem Vergleich der Gesamtbetriebskosten."
+  wrong:
+    b: "Die Datenübertragung wird bei beiden Optionen gleich berechnet."
+    c: "Zugriffskontrolle ist weiterhin erforderlich."
+    d: "Speicher wird weiterhin abgerechnet."

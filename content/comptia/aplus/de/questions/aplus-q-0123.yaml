@@ -1,0 +1,16 @@
+id: aplus-q-0123
+exam: aplus
+lang: de
+scenario: "Domänenbenutzer können sich auf mehreren PCs nicht anmelden, deren Systemzeit um 15 Minuten abweicht."
+question: "Welches Protokoll ist hiervon betroffen?"
+options:
+  - { id: a, text: "SMTP" }
+  - { id: b, text: "DHCP" }
+  - { id: c, text: "SNMP" }
+  - { id: d, text: "Kerberos" }
+explanation:
+  correct: "Kerberos-Tickets setzen synchronisierte Uhren voraus."
+  wrong:
+    a: "E-Mail."
+    b: "Adressvergabe."
+    c: "Überwachung."

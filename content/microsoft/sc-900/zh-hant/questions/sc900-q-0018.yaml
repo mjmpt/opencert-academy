@@ -1,0 +1,16 @@
+id: sc900-q-0018
+exam: sc-900
+lang: zh-hant
+scenario: "一個部署在 Azure Application Gateway 後方的網頁應用程式，收到 SQL 資料隱碼攻擊的嘗試。"
+question: "哪一項服務可以防護此攻擊？"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "網路安全性群組" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "WAF 會檢查 HTTP 流量，並封鎖 SQL 資料隱碼攻擊與跨網站指令碼等常見的攻擊手法。"
+  wrong:
+    b: "只依據 IP、連接埠與通訊協定進行篩選。"
+    c: "用於管理員存取虛擬機器。"
+    d: "用於儲存機密。"

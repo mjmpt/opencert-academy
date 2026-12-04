@@ -1,0 +1,16 @@
+id: cc-q-0122
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名审计员询问有多少台笔记本电脑存有项目数据以及这些设备的位置。"
+question: "哪项控制措施能够回答这一问题？"
+options:
+  - { id: a, text: "防火墙" }
+  - { id: b, text: "指南" }
+  - { id: c, text: "包含责任人和位置信息的准确资产清单" }
+  - { id: d, text: "桌面演练" }
+explanation:
+  correct: "资产清单是实施资产保护的基础。"
+  wrong:
+    a: "防火墙属于网络控制措施。"
+    b: "指南仅提供建议性说明。"
+    d: "桌面演练属于事件响应演练活动。"

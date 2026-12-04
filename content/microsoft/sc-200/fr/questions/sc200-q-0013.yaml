@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: fr
+scenario: "Un administrateur Sentinel souhaite des recommandations pour réduire le coût d'ingestion et combler les lacunes de détection, à partir des données réelles et des règles de l'espace de travail."
+question: "Quelle fonctionnalité fournit cela ?"
+options:
+  - { id: a, text: "Le hub de contenu" }
+  - { id: b, text: "SOC optimization" }
+  - { id: c, text: "Le seul volet MITRE ATT&CK" }
+  - { id: d, text: "Les listes de surveillance (watchlists)" }
+explanation:
+  correct: "SOC optimization fournit des recommandations sur la valeur des données et sur la couverture fondée sur les menaces, adaptées à votre environnement."
+  wrong:
+    a: "Installe des solutions ; n'analyse pas votre usage."
+    c: "Affiche la couverture, sans conseil sur les coûts."
+    d: "Stockent des données de référence."

@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: ja
+scenario: "VNet 内の VM はカスタム DNS サーバーなしでゾーン internal.contoso 内の互いの名前を解決する必要があり、新しい VM も自動的に登録される必要があります。"
+question: "何を構成する必要がありますか。"
+options:
+  - { id: a, text: "A レコードを含むパブリック DNS ゾーン" }
+  - { id: b, text: "各 VM 上の hosts ファイル" }
+  - { id: c, text: "ゾーン頂点 (apex) の CNAME" }
+  - { id: d, text: "自動登録を有効にして VNet にリンクされたプライベート DNS ゾーン" }
+explanation:
+  correct: "プライベート DNS ゾーンはリンクされた VNet 内の名前を解決し、自動登録によって VM レコードが追加されます。"
+  wrong:
+    a: "パブリックゾーンです。"
+    b: "手動での管理になります。"
+    c: "許可されておらず、無関係です。"

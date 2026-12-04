@@ -1,0 +1,16 @@
+id: az900-q-0162
+exam: az-900
+lang: id
+scenario: "Tim ops ingin menerima peringatan (alert) ketika Microsoft mengumumkan pemeliharaan terencana untuk layanan yang mereka gunakan di region mereka."
+question: "Apa yang harus mereka konfigurasikan?"
+options:
+  - { id: a, text: "Sebuah rekomendasi Advisor" }
+  - { id: b, text: "Sebuah tag" }
+  - { id: c, text: "Sebuah kueri Log Analytics pada log aplikasi" }
+  - { id: d, text: "Sebuah Service Health alert" }
+explanation:
+  correct: "Service Health mencakup masalah layanan, pemeliharaan terencana, dan advisori, lengkap dengan alert."
+  wrong:
+    a: "Bukan alert untuk pemeliharaan."
+    b: "Hanya label."
+    c: "Telemetri aplikasi, bukan pengumuman Azure."

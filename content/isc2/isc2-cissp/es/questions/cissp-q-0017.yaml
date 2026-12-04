@@ -1,0 +1,16 @@
+id: cissp-q-0017
+exam: isc2-cissp
+lang: es
+scenario: "Un servidor valorado en 100.000 sufre un 40 por ciento de daños en cada inundación, y las inundaciones se producen una vez cada cuatro años."
+question: "¿Cuál es la expectativa de pérdida anualizada (ALE)?"
+options:
+  - { id: a, text: "40.000" }
+  - { id: b, text: "10.000" }
+  - { id: c, text: "25.000" }
+  - { id: d, text: "160.000" }
+explanation:
+  correct: "SLE = 100.000 × 0,4 = 40.000. ARO = 0,25. ALE = 40.000 × 0,25 = 10.000."
+  wrong:
+    a: "Esa es la expectativa de pérdida única (SLE)."
+    c: "Eso usa valores incorrectos."
+    d: "Eso multiplica en lugar de dividir entre cuatro años."

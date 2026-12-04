@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: fr
+scenario: "Les administrateurs ne doivent activer le rôle Administrateur global que lorsque c'est nécessaire, avec une approbation et pour une durée limitée."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "La réinitialisation de mot de passe en libre-service" }
+  - { id: c, text: "Uniquement les packages d'accès" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIM fournit une activation de rôle à la demande, soumise à approbation et limitée dans le temps."
+  wrong:
+    b: "Elle gère les réinitialisations de mot de passe."
+    c: "Elles regroupent des ressources."
+    d: "Elle mesure la posture de sécurité."

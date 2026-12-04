@@ -1,0 +1,31 @@
+id: cc-q-0080
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team switches off production and runs the business from the recovery site for a day."
+question: "Which test type is this?"
+options:
+  - { id: a, text: "Tabletop exercise" }
+  - { id: b, text: "Checklist review" }
+  - { id: c, text: "Parallel test" }
+  - { id: d, text: "Full interruption test" }
+answer: [d]
+explanation:
+  correct: "A full interruption test shuts down the primary site."
+  wrong:
+    a: "Discussion only."
+    b: "Paper review."
+    c: "Production stays on."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/business_continuity_plan
+    title: "Business continuity plan (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["business continuity plan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

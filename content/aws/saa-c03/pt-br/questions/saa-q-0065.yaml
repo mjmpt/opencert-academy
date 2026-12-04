@@ -1,0 +1,16 @@
+id: saa-q-0065
+exam: saa-c03
+lang: pt-br
+scenario: "Uma aplicação apoiada pelo DynamoDB precisa de latência de leitura de microssegundos para itens muito acessados."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "Réplicas do Aurora" }
+  - { id: c, text: "S3 Select" }
+  - { id: d, text: "Athena" }
+explanation:
+  correct: "O DAX é um cache em memória para o DynamoDB."
+  wrong:
+    b: "É relacional."
+    c: "Consulta objetos."
+    d: "É voltado a análises."

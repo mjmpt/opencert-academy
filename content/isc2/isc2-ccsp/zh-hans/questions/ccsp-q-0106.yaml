@@ -1,0 +1,16 @@
+id: ccsp-q-0106
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一个团队每天向生产环境部署二十次，而安全评审每季度才开展一次。"
+question: "安全工作应如何匹配这种发布节奏？"
+options:
+  - { id: a, text: "在 CI/CD 流水线中自动化运行安全测试，并将人工评审保留给高风险变更" }
+  - { id: b, text: "将发布频率放慢至每季度一次" }
+  - { id: c, text: "对小型变更跳过安全检查" }
+  - { id: d, text: "仅对首次发布进行评审" }
+explanation:
+  correct: "DevSecOps 将自动化检查内建到每一次流水线运行之中。"
+  wrong:
+    b: "丧失了敏捷交付的业务价值。"
+    c: "小型变更同样可能引入严重缺陷。"
+    d: "后续变更将得不到检查。"

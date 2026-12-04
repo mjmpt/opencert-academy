@@ -1,0 +1,16 @@
+id: cc-q-0048
+exam: isc2-cc
+lang: de
+scenario: "Ein Ermittler erstellt eine Kopie der Festplatte eines verdächtigen Laptops und dokumentiert bei jedem Schritt, wer die Kopie wann und wie gehandhabt hat."
+question: "Wie wird diese Aufzeichnung genannt?"
+options:
+  - { id: a, text: "Risikoregister" }
+  - { id: b, text: "Änderungsprotokoll" }
+  - { id: c, text: "Business Impact Analysis" }
+  - { id: d, text: "Beweismittelkette (Chain of Custody)" }
+explanation:
+  correct: "Die Beweismittelkette dokumentiert den Umgang mit Beweismitteln, damit deren Integrität später nachvollziehbar bleibt, auch vor Gericht."
+  wrong:
+    a: "Ein Risikoregister erfasst Risiken."
+    b: "Ein Änderungsprotokoll dokumentiert Systemänderungen."
+    c: "Eine Business Impact Analysis priorisiert kritische Geschäftsprozesse."

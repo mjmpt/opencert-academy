@@ -1,0 +1,16 @@
+id: az305-q-0003
+exam: az-305
+lang: ko
+scenario: "개발자는 웹 앱의 요청 비율, 실패, 종속 호출, 엔드 투 엔드 트랜잭션을 확인하고 싶어 합니다."
+question: "어떤 모니터링 솔루션이 적합합니까?"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+explanation:
+  correct: "Azure Monitor의 일부인 Application Insights는 요청, 종속 호출, 예외 같은 애플리케이션 텔레메트리를 수집합니다."
+  wrong:
+    b: "권장 사항을 제공할 뿐, 애플리케이션 텔레메트리를 제공하지 않습니다."
+    c: "리소스를 관리(거버넌스)합니다."
+    d: "네트워크 진단을 담당합니다."

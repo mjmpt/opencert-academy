@@ -1,0 +1,16 @@
+id: aplus-q-0143
+exam: aplus
+lang: de
+scenario: "Der Scan eines Versicherers markiert die Admin-Seite eines SOHO-Routers als aus dem Internet erreichbar."
+question: "Welche Einstellung sollte geändert werden?"
+options:
+  - { id: a, text: "Die DHCP-Lease-Zeit" }
+  - { id: b, text: "Den WLAN-Kanal" }
+  - { id: c, text: "Die Fernverwaltung (WAN-Management) deaktivieren" }
+  - { id: d, text: "WPS aktivieren" }
+explanation:
+  correct: "Fernverwaltung setzt die Admin-Schnittstelle frei."
+  wrong:
+    a: "Unzusammenhängend."
+    b: "Unzusammenhängend."
+    d: "Unzusammenhängend und schwach."

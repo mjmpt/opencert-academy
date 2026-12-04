@@ -1,0 +1,31 @@
+id: saa-q-0023
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Fifty Linux render nodes across two AZs must read and write the same project files at the same time."
+question: "Which storage fits?"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "One EBS gp3 volume attached to all nodes" }
+  - { id: c, text: "Instance store volumes" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+answer: [a]
+explanation:
+  correct: "EFS is a managed NFS file system that many Linux instances across AZs can mount at once."
+  wrong:
+    b: "EBS volumes attach to instances in one AZ; multi-attach is limited."
+    c: "Local and temporary."
+    d: "That is SMB for Windows clients."
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+    title: "What is Amazon Elastic File System?"
+    checked: 2026-11-22
+    expect: ["elastic file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

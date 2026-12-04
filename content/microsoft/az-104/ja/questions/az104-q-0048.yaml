@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: ja
+scenario: "チームは、Web 層とオンプレミスの決済サービス間の待機時間とパケット損失を経時的に追跡し、アラートを受け取りたいと考えています。"
+question: "どの機能が適していますか。"
+options:
+  - { id: a, text: "アクティビティ ログ" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP フローの確認" }
+  - { id: d, text: "Network Watcher の接続モニター" }
+explanation:
+  correct: "接続モニターはエンドポイント間の接続性、待機時間、パケット損失を継続的にテストし、アラートを発行できます。"
+  wrong:
+    a: "コントロール プレーンのイベント用です。"
+    b: "推奨事項用です。"
+    c: "1 回限りの NSG チェックです。"

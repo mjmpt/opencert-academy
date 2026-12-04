@@ -1,0 +1,16 @@
+id: aif-q-0034
+exam: aif-c01
+lang: ja
+scenario: "数千件のAmazon S3ドキュメントからナレッジベースを構築する前に、チームは個人データを含むファイルを特定したいと考えています。"
+question: "役立つサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+explanation:
+  correct: "Amazon Macieは、Amazon S3内の個人情報などの機密データを検出します。"
+  wrong:
+    a: "Amazon Lexはチャットボットを構築します。"
+    b: "AWS Trusted Advisorはベストプラクティスをチェックします。"
+    d: "Amazon Rekognitionは画像を分析します。"

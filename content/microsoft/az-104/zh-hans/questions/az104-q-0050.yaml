@@ -1,0 +1,16 @@
+id: az104-q-0050
+exam: az-104
+lang: zh-hans
+scenario: "一家公司希望在不影响生产环境的情况下，演练其已复制 VM 的区域故障转移。"
+question: "应该运行什么？"
+options:
+  - { id: a, text: "完整故障转移" }
+  - { id: b, text: "备份作业" }
+  - { id: c, text: "在 Site Recovery 中对隔离网络执行测试故障转移" }
+  - { id: d, text: "调整 VM 大小" }
+explanation:
+  correct: "Site Recovery 中的测试故障转移会在隔离网络中启动副本，而不影响生产环境的复制。"
+  wrong:
+    a: "会影响生产环境。"
+    b: "这不是故障转移演练。"
+    d: "与此无关。"

@@ -1,0 +1,31 @@
+id: ccsp-q-0118
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Microservices in a cluster call each other over plain HTTP. An attacker on one node could read service traffic."
+question: "Which approach secures service-to-service traffic?"
+options:
+  - { id: a, text: "Mutual TLS between services, for example through a service mesh" }
+  - { id: b, text: "Longer service names" }
+  - { id: c, text: "An external CDN" }
+  - { id: d, text: "Turning off logging" }
+answer: [a]
+explanation:
+  correct: "Mutual TLS encrypts traffic and authenticates both services."
+  wrong:
+    b: "Unrelated."
+    c: "For public content."
+    d: "Unrelated."
+sources:
+  - url: https://owasp.org/API-Security/
+    title: "OWASP API Security Project"
+    checked: 2026-11-24
+    expect: ["api security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

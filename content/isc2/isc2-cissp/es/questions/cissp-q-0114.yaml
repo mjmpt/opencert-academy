@@ -1,0 +1,16 @@
+id: cissp-q-0114
+exam: isc2-cissp
+lang: es
+scenario: "Los directivos viajan a un país de alto riesgo para negociar."
+question: "¿Cuál es la MEJOR práctica con los dispositivos?"
+options:
+  - { id: a, text: "Llevar sus portátiles habituales con todos los archivos" }
+  - { id: b, text: "Usar los ordenadores del centro de negocios del hotel" }
+  - { id: c, text: "Desactivar el cifrado para los controles fronterizos" }
+  - { id: d, text: "Entregar dispositivos de préstamo limpios con solo los datos necesarios, y revisarlos o borrarlos al volver" }
+explanation:
+  correct: "Los dispositivos de préstamo limitan lo que puede perderse o verse comprometido en el extranjero."
+  wrong:
+    a: "Máxima exposición."
+    b: "No son de confianza."
+    c: "Debilita la protección."

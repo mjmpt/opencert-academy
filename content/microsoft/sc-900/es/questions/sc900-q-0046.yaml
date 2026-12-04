@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: es
+scenario: "Una aplicación web en Azure App Service debe leer secretos de Key Vault sin ninguna credencial guardada."
+question: "¿Qué tipo de identidad debe usar?"
+options:
+  - { id: a, text: "Una cuenta de usuario invitado" }
+  - { id: b, text: "Una cuenta de administrador compartida" }
+  - { id: c, text: "Una identidad de B2B direct connect" }
+  - { id: d, text: "Una managed identity" }
+explanation:
+  correct: "Las managed identities permiten que los recursos de Azure se autentiquen sin secretos en el código."
+  wrong:
+    a: "Para personas externas."
+    b: "Rompe el privilegio mínimo."
+    c: "Para la colaboración entre tenants."

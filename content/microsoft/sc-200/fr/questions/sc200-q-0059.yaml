@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: fr
+scenario: "Des détections ont besoin de comptages horaires de journaux réseau très volumineux, mais interroger chaque fois la table brute et verbeuse est lent et coûteux."
+question: "Que doit utiliser l'équipe ?"
+options:
+  - { id: a, text: "Un espace de travail plus grand" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "Des règles récapitulatives qui agrègent les données dans une table de synthèse selon un calendrier" }
+  - { id: d, text: "Signets" }
+explanation:
+  correct: "Les règles récapitulatives agrègent les données selon un calendrier dans des tables personnalisées _CL que les requêtes et les règles peuvent utiliser à moindre coût."
+  wrong:
+    a: "Les espaces de travail n'ont pas de taille adaptée à cet usage."
+    b: "Pour les notifications pendant les chasses."
+    d: "Enregistrer des résultats individuels."

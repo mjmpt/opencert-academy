@@ -1,0 +1,31 @@
+id: sc900-q-0030
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Attackers are performing reconnaissance and lateral movement against on-premises domain controllers."
+question: "Which product is designed to detect this?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+answer: [d]
+explanation:
+  correct: "Defender for Identity uses signals from on-premises Active Directory to detect reconnaissance, compromised credentials and lateral movement."
+  wrong:
+    a: "Focuses on SaaS apps."
+    b: "Focuses on cloud sign-in risk."
+    c: "Legal evidence collection."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-for-identity/what-is
+    title: "What is Microsoft Defender for Identity? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["defender for identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

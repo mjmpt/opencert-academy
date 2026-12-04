@@ -1,0 +1,16 @@
+id: a85-q-0073
+exam: hpe6-a85
+lang: es
+scenario: "El Wi-Fi va lento en una zona densa donde todos los AP usan canales de 80 MHz a potencia máxima."
+question: "¿Qué cambio suele mejorar la capacidad total?"
+options:
+  - { id: a, text: "Subir aún más la potencia" }
+  - { id: b, text: "Usar canales más estrechos y potencia moderada" }
+  - { id: c, text: "Añadir más SSID" }
+  - { id: d, text: "Activar las velocidades de datos de 1 Mbps" }
+explanation:
+  correct: "Los canales más estrechos y una potencia menor reducen la interferencia entre canales iguales."
+  wrong:
+    a: "Genera más interferencia."
+    c: "Genera más sobrecarga."
+    d: "Desperdicia tiempo de transmisión."

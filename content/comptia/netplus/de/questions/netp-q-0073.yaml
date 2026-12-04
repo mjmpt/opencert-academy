@@ -1,0 +1,16 @@
+id: netp-q-0073
+exam: netplus
+lang: de
+scenario: "Ein Drucker muss per DHCP immer dieselbe IP-Adresse erhalten."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Ein Ausschlussbereich (Exclusion)" }
+  - { id: b, text: "Eine kürzere Lease-Dauer" }
+  - { id: c, text: "Eine Reservierung anhand der MAC-Adresse des Druckers" }
+  - { id: d, text: "Ein zweiter Scope" }
+explanation:
+  correct: "Eine Reservierung bindet eine Adresse an eine Client-Kennung wie die MAC-Adresse."
+  wrong:
+    a: "Entfernt Adressen aus dem Pool."
+    b: "Legt die Adresse nicht dauerhaft fest."
+    d: "Nicht erforderlich."

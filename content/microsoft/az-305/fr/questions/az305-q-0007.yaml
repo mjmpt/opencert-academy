@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: fr
+scenario: "Une application sur des machines virtuelles Azure doit lire des secrets dans Key Vault sans stocker aucun identifiant."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Un secret de principal de service dans un paramètre d'application" }
+  - { id: b, text: "Une signature d'accès partagé" }
+  - { id: c, text: "Une identité managée avec un rôle RBAC sur le coffre" }
+  - { id: d, text: "Le compte de l'administrateur" }
+explanation:
+  correct: "Les identités managées donnent aux ressources Azure une identité dans Entra ID, sans identifiant à stocker ; on leur accorde des rôles tels que Utilisateur des secrets de coffre de clés."
+  wrong:
+    a: "Il s'agit d'un identifiant stocké."
+    b: "Elle n'est pas utilisée pour Key Vault."
+    d: "Les comptes personnels ne doivent jamais être utilisés pour des applications."

@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: it
+scenario: "I backup di Azure SQL Database devono essere conservati per 10 anni per un audit."
+question: "Cosa si dovrebbe raccomandare?"
+options:
+  - { id: a, text: "Una retention del ripristino point-in-time di 10 anni" }
+  - { id: b, text: "Una policy di conservazione a lungo termine (LTR)" }
+  - { id: c, text: "Geo-replica" }
+  - { id: d, text: "Esportare manualmente un BACPAC ogni settimana" }
+explanation:
+  correct: "LTR conserva backup settimanali, mensili o annuali per un massimo di 10 anni."
+  wrong:
+    a: "La retention del PITR è limitata a una finestra breve."
+    c: "La replica non è una retention dei backup."
+    d: "È manuale e soggetto a errori."

@@ -1,0 +1,31 @@
+id: cissp-q-0104
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A business needs to be running again within minutes after a site loss."
+question: "Which recovery site fits?"
+options:
+  - { id: a, text: "Cold site" }
+  - { id: b, text: "Warm site" }
+  - { id: c, text: "Hot site" }
+  - { id: d, text: "Reciprocal agreement" }
+answer: [c]
+explanation:
+  correct: "A hot site is fully equipped with current data, allowing very short recovery."
+  wrong:
+    a: "Takes days or weeks."
+    b: "Takes hours to days."
+    d: "Hard to enforce and rarely immediate."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hot_site
+    title: "Hot site (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["hot site"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0029
+exam: clf-c02
+lang: fr
+scenario: "Chaque fois qu'un utilisateur envoie une photo de profil dans S3, une miniature doit être créée. Les envois ont lieu quelques centaines de fois par jour, à des moments aléatoires."
+question: "Quelle option de calcul demande le moins de gestion et ne coûte rien lorsqu'elle est inactive ?"
+options:
+  - { id: a, text: "Une instance EC2 qui vérifie le bucket toutes les minutes" }
+  - { id: b, text: "Un cluster Amazon EKS" }
+  - { id: c, text: "AWS Lambda déclenché par l'événement d'envoi S3" }
+  - { id: d, text: "Un Dedicated Host" }
+explanation:
+  correct: "Lambda exécute du code sur événement, sans serveurs à gérer, et vous ne payez que pendant l'exécution du code."
+  wrong:
+    a: "Une instance EC2 qui interroge le bucket tourne et coûte de l'argent toute la journée."
+    b: "Un cluster EKS dépasse de loin ce dont une petite fonction a besoin."
+    d: "Un Dedicated Host est un serveur physique entier."

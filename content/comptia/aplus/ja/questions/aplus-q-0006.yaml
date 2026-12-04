@@ -1,0 +1,16 @@
+id: aplus-q-0006
+exam: aplus
+lang: ja
+scenario: "現場チームが、厚手の作業用手袋を着けたまま操作できるタッチスクリーンを必要としています。"
+question: "どのタッチ方式が適していますか。"
+options:
+  - { id: a, text: "静電容量式 (Capacitive)" }
+  - { id: b, text: "赤外線カメラ" }
+  - { id: c, text: "環境光センサー" }
+  - { id: d, text: "抵抗膜方式 (Resistive)" }
+explanation:
+  correct: "抵抗膜方式の画面はあらゆる物体からの圧力に反応します。"
+  wrong:
+    a: "導電性のある接触が必要です。"
+    b: "顔認証サインインに使用されます。"
+    c: "画面の明るさを調整します。"

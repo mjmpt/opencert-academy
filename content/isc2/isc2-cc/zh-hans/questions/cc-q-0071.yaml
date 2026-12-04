@@ -1,0 +1,16 @@
+id: cc-q-0071
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名学员正在列举 ISC2 道德准则。"
+question: "哪一项准则排在第一位？"
+options:
+  - { id: a, text: "推动并保护本专业的发展" }
+  - { id: b, text: "向委托人提供勤勉和胜任的服务" }
+  - { id: c, text: "保护社会、公共利益、必要的公众信任与信心以及基础设施" }
+  - { id: d, text: "光荣、诚实、公正、负责且合法地行事" }
+explanation:
+  correct: "保护社会是第一条准则。"
+  wrong:
+    a: "这是最后一条准则（第四条）。"
+    b: "这是第三条准则。"
+    d: "这是第二条准则。"

@@ -1,0 +1,31 @@
+id: ccna-q-0097
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A wireless team uses RADIUS for 802.1X. The firewall between the switches and the RADIUS server must allow the traffic."
+question: "Which ports are standard for RADIUS authentication and accounting?"
+options:
+  - { id: a, text: "TCP 49" }
+  - { id: b, text: "UDP 1812 and UDP 1813" }
+  - { id: c, text: "TCP 22" }
+  - { id: d, text: "UDP 161 and 162" }
+answer: [b]
+explanation:
+  correct: "RADIUS uses UDP 1812 for authentication and 1813 for accounting; some older systems use 1645 and 1646."
+  wrong:
+    a: "That is TACACS+."
+    c: "SSH."
+    d: "SNMP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2865
+    title: "RFC 2865, Remote Authentication Dial In User Service (RADIUS)"
+    checked: 2026-11-25
+    expect: ["RADIUS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0022
+exam: clf-c02
+lang: zh-hans
+scenario: "安全团队希望使用一项服务来分析 CloudTrail 事件、VPC 流日志和 DNS 日志，并在实例与已知恶意 IP 地址通信时发出告警。"
+question: "应该启用哪项服务？"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon GuardDuty" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Firewall Manager" }
+explanation:
+  correct: "GuardDuty 是一项威胁检测服务，可分析这些日志来源并针对可疑活动生成发现结果。"
+  wrong:
+    a: "Config 跟踪配置变更和规则合规性。"
+    c: "Artifact 提供合规性文档。"
+    d: "Firewall Manager 跨账户管理防火墙规则，不会分析日志以检测威胁。"

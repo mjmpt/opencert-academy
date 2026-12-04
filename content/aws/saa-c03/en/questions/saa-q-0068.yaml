@@ -1,0 +1,31 @@
+id: saa-q-0068
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts want to run SQL directly on CSV and Parquet files in S3 without loading a database."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "DynamoDB" }
+  - { id: c, text: "EFS" }
+  - { id: d, text: "Amazon Athena" }
+answer: [d]
+explanation:
+  correct: "Athena queries data in S3 with SQL and charges per data scanned."
+  wrong:
+    a: "Requires loading data."
+    b: "NoSQL."
+    c: "File system."
+sources:
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena?"
+    checked: 2026-11-24
+    expect: ["athena"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

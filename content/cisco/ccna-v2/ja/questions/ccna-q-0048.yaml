@@ -1,0 +1,16 @@
+id: ccna-q-0048
+exam: ccna-v2
+lang: ja
+scenario: "学生用 VLAN の受信方向に拡張 ACL が適用されており、その内容は deny ip 192.168.20.0 0.0.0.255 host 10.1.1.10 だけです。"
+question: "学生のインターネット向けの Web トラフィックはどうなりますか。"
+options:
+  - { id: a, text: "ACL の末尾にある暗黙の deny によって拒否される" }
+  - { id: b, text: "deny に一致しないため許可される" }
+  - { id: c, text: "ACL は既定で許可するため許可される" }
+  - { id: d, text: "10.1.1.10 にリダイレクトされる" }
+explanation:
+  correct: "すべての ACL は暗黙の deny any で終わるため、通過させるべきトラフィックには permit のエントリが必要です。"
+  wrong:
+    b: "一致しないトラフィックは、暗黙の deny に当たります。"
+    c: "暗黙の deny があります。"
+    d: "ACL はリダイレクトしません。"

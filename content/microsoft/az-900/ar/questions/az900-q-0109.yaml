@@ -1,0 +1,16 @@
+id: az900-q-0109
+exam: az-900
+lang: ar
+scenario: "تريز شركة استضافة تطبيق ويب .NET مع ميزة القياس التلقائي المدمجة، وشرائح نشر، وإدارة التصحيحات."
+question: "ما هو خيار الاستضافة المناسب؟"
+options:
+  - { id: a, text: "جهاز ظاهري (VM) مع خدمة IIS" }
+  - { id: b, text: "خدمة Azure App Service" }
+  - { id: c, text: "خدمة Azure Virtual Desktop" }
+  - { id: d, text: "خدمة Azure Data Box" }
+explanation:
+  correct: "تُعد App Service منصة PaaS مُدارة لتطبيقات الويب وواجهات برمجة التطبيقات."
+  wrong:
+    a: "يقوم العميل بتصحيح نظام التشغيل بنفسه."
+    c: "مخصص لسطح المكتب."
+    d: "مخصص لنقل البيانات."

@@ -1,0 +1,16 @@
+id: sc200-q-0056
+exam: sc-200
+lang: pt-br
+scenario: "Um caçador de ameaças encontra três eventos de logon suspeitos no Sentinel e quer guardá-los como evidência, com as entidades, para um incidente posterior."
+question: "O que o caçador deve fazer?"
+options:
+  - { id: a, text: "Tirar capturas de tela" }
+  - { id: b, text: "Criar uma regra de análise imediatamente" }
+  - { id: c, text: "Exportar os resultados apenas para CSV" }
+  - { id: d, text: "Adicionar os resultados como bookmarks, mapeando as entidades" }
+explanation:
+  correct: "Os bookmarks salvam resultados de consultas com entidades e notas, e podem ser adicionados a incidentes."
+  wrong:
+    a: "Não fica vinculado aos dados."
+    b: "A lógica de detecção ainda não está pronta."
+    c: "Perde o vínculo com o Sentinel."

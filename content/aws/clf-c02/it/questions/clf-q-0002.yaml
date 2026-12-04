@@ -1,0 +1,16 @@
+id: clf-q-0002
+exam: clf-c02
+lang: it
+scenario: "Un CFO chiede perché AWS possa far pagare meno per ora di server rispetto a quanto l'azienda spende per gestire i propri server."
+question: "Quale vantaggio del cloud computing lo spiega?"
+options:
+  - { id: a, text: "Beneficiare delle economie di scala" }
+  - { id: b, text: "Aumentare rapidità e agilità" }
+  - { id: c, text: "Sostituire le spese fisse con spese variabili" }
+  - { id: d, text: "Essere globali in pochi minuti" }
+explanation:
+  correct: "AWS aggrega l'uso di un numero molto grande di clienti, quindi raggiunge economie di scala e prezzi variabili più bassi di quanto un'azienda possa ottenere da sola."
+  wrong:
+    b: "Rapidità e agilità riguardano la velocità con cui si può sperimentare, non il prezzo unitario."
+    c: "La spesa variabile cambia il momento in cui si paga, non il motivo per cui il prezzo orario è più basso."
+    d: "La portata globale riguarda le sedi, non il prezzo."

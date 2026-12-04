@@ -1,0 +1,31 @@
+id: cc-q-0111
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Resources scale out automatically on busy days and scale back afterwards."
+question: "Which NIST cloud characteristic is this?"
+options:
+  - { id: a, text: "Measured service" }
+  - { id: b, text: "Broad network access" }
+  - { id: c, text: "Rapid elasticity" }
+  - { id: d, text: "Resource pooling" }
+answer: [c]
+explanation:
+  correct: "Rapid elasticity lets capacity grow and shrink quickly."
+  wrong:
+    a: "About metering."
+    b: "About reachability."
+    d: "About multi-tenancy."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "SP 800-145, The NIST Definition of Cloud Computing (NIST)"
+    checked: 2026-11-24
+    expect: ["essential characteristics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

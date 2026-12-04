@@ -1,0 +1,17 @@
+id: sc900-q-0011
+exam: sc-900
+lang: ar
+scenario: "يقضي مكتب المساعدة (Help desk) ساعات في إعادة تعيين كلمات المرور المنسية."
+question: "ما هي الميزة التي تتيح للمستخدمين إعادة تعيين كلمات المرور الخاصة بهم بأنفسهم بعد التحقق من هويتهم؟"
+options:
+  - { id: a, text: "إعادة تعيين كلمة المرور الذاتية (SSPR: Self-service password reset)" }
+  - { id: b, text: "إدارة الهويات المميزة (Privileged Identity Management)" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "مدير الامتثال (Compliance Manager)" }
+answer: [a]
+explanation:
+  correct: "تتيح ميزة SSPR للمستخدمين إعادة تعيين كلمة المرور الخاصة بهم أو إلغاء قفل الحساب باستخدام طرق التحقق المسجلة."
+  wrong:
+    b: "تدير الأدوار المميزة."
+    c: "نظام SIEM."
+    d: "يتتبع الامتثال."

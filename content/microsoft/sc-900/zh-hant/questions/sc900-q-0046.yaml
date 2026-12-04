@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: zh-hant
+scenario: "部署於 Azure App Service 的網頁應用程式必須在不儲存任何認證的情況下，讀取 Key Vault 中的機密。"
+question: "它應該使用哪一種身分類型？"
+options:
+  - { id: a, text: "來賓使用者帳戶" }
+  - { id: b, text: "共用管理員帳戶" }
+  - { id: c, text: "B2B 直接連線身分" }
+  - { id: d, text: "受控識別" }
+explanation:
+  correct: "受控識別讓 Azure 資源可以在程式碼中不含機密的情況下完成驗證。"
+  wrong:
+    a: "適用於外部人員。"
+    b: "違反最低權限原則。"
+    c: "適用於跨租用戶協作。"

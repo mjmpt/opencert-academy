@@ -1,0 +1,16 @@
+id: az900-q-0076
+exam: az-900
+lang: pt-br
+scenario: "Uma seguradora quer que seu app de sinistros se recupere automaticamente se um datacenter falhar, usando uma segunda região."
+question: "Qual benefício da nuvem isso descreve?"
+options:
+  - { id: a, text: "Elasticidade" }
+  - { id: b, text: "Confiabilidade" }
+  - { id: c, text: "Preço baseado em consumo" }
+  - { id: d, text: "Capacidade de gerenciamento" }
+explanation:
+  correct: "A confiabilidade é a capacidade de um sistema se recuperar de falhas e continuar funcionando."
+  wrong:
+    a: "Trata de ajustar-se à carga."
+    c: "É um modelo de custo."
+    d: "Trata das ferramentas de gerenciamento."

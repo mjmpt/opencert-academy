@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: de
+scenario: "Eine Sentinel-Erkennung für eine risikoreiche Administratoraktion muss etwa eine Minute nach dem Ereignis auslösen."
+question: "Welcher Typ von Analyseregel passt am besten?"
+options:
+  - { id: a, text: "Regel für nahezu Echtzeit (NRT)" }
+  - { id: b, text: "Geplante Regel, die täglich läuft" }
+  - { id: c, text: "Nur Fusion" }
+  - { id: d, text: "Microsoft-Sicherheitsregel zur Erstellung von Vorfällen" }
+explanation:
+  correct: "NRT-Regeln laufen jede Minute über die neuesten Daten und liefern so die schnellsten benutzerdefinierten Erkennungen."
+  wrong:
+    b: "Zu langsam."
+    c: "Korreliert mehrstufige Angriffe, ist aber keine eigene Regel mit Minutentakt."
+    d: "Erstellt Vorfälle aus Warnungen anderer Microsoft-Produkte."

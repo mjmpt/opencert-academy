@@ -1,0 +1,16 @@
+id: cc-q-0018
+exam: isc2-cc
+lang: es
+scenario: "Una empresa necesita un sitio de recuperación que pueda tomar el relevo en cuestión de minutos, con los datos ya replicados."
+question: "¿Qué tipo de sitio corresponde?"
+options:
+  - { id: a, text: "Sitio caliente" }
+  - { id: b, text: "Sitio tibio" }
+  - { id: c, text: "Sitio frío" }
+  - { id: d, text: "Sitio móvil" }
+explanation:
+  correct: "Un sitio caliente tiene los sistemas en funcionamiento y los datos replicados, así que puede tomar el relevo rápidamente, con el costo más alto."
+  wrong:
+    b: "Un sitio tibio necesita horas o días."
+    c: "Un sitio frío solo ofrece espacio y energía."
+    d: "Los sitios móviles deben trasladarse y montarse."

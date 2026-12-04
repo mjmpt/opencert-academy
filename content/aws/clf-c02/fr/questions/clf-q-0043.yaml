@@ -1,0 +1,16 @@
+id: clf-q-0043
+exam: clf-c02
+lang: fr
+scenario: "Une équipe data science veut un service managé pour construire, entraîner et déployer ses propres modèles d'apprentissage automatique sur les données de l'entreprise."
+question: "Quel service doit-elle utiliser ?"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "Amazon SageMaker AI" }
+  - { id: c, text: "Amazon Quick" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "SageMaker AI est un service entièrement managé pour construire, entraîner et déployer des modèles d'apprentissage automatique sur mesure."
+  wrong:
+    a: "Comprehend est un service de langage naturel prêt à l'emploi, et non une plateforme pour vos propres modèles."
+    c: "Amazon Quick sert aux tableaux de bord et à l'analyse de business intelligence."
+    d: "Glue prépare et catalogue les données."

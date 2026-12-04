@@ -1,0 +1,16 @@
+id: ai901-q-0041
+exam: ai-901
+lang: ko
+scenario: "호텔은 레스토랑의 API를 호출해서 테이블 예약 가능 여부를 확인하고 예약까지 하는 도우미를 원합니다."
+question: "이것은 어떤 AI 워크로드입니까?"
+options:
+  - { id: a, text: "에이전트형 AI" }
+  - { id: b, text: "텍스트 분석" }
+  - { id: c, text: "음성 합성" }
+  - { id: d, text: "이미지 생성" }
+explanation:
+  correct: "에이전트는 도구와 함께 모델을 사용해 작업을 수행합니다."
+  wrong:
+    b: "의미를 추출할 뿐 작업은 하지 않습니다."
+    c: "오디오를 생성합니다."
+    d: "이미지를 만듭니다."

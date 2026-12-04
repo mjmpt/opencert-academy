@@ -1,0 +1,16 @@
+id: netp-q-0095
+exam: netplus
+lang: de
+scenario: "Ein Techniker hat die Ursache eines Ausfalls bestätigt."
+question: "Was ist der nächste Schritt in der Methodik zur Fehlerbehebung?"
+options:
+  - { id: a, text: "Ergebnisse dokumentieren" }
+  - { id: b, text: "Einen Aktionsplan aufstellen und mögliche Auswirkungen ermitteln" }
+  - { id: c, text: "Die Benutzer erneut befragen" }
+  - { id: d, text: "Vollständige Systemfunktionalität überprüfen" }
+explanation:
+  correct: "Nach dem Überprüfen der Theorie planen Sie die Behebung und berücksichtigen deren Auswirkungen."
+  wrong:
+    a: "Das ist der letzte Schritt."
+    c: "Das war Teil des ersten Schritts."
+    d: "Erfolgt nach der Umsetzung."

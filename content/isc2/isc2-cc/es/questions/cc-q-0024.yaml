@@ -1,0 +1,16 @@
+id: cc-q-0024
+exam: isc2-cc
+lang: es
+scenario: "Un líder de seguridad quiere una métrica que muestre qué tan rápido el equipo contiene las amenazas una vez detectadas."
+question: "¿Qué métrica corresponde?"
+options:
+  - { id: a, text: "Tiempo medio entre fallos" }
+  - { id: b, text: "Objetivo de punto de recuperación" }
+  - { id: c, text: "Porcentaje de personal capacitado" }
+  - { id: d, text: "Tiempo medio de respuesta (MTTR)" }
+explanation:
+  correct: "El tiempo medio de respuesta mide cuánto tarda desde la detección hasta la contención o la resolución."
+  wrong:
+    a: "Es una medida de confiabilidad del hardware."
+    b: "El RPO se refiere a la pérdida aceptable de datos."
+    c: "Eso mide la cobertura de concienciación."

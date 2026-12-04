@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: ar
+scenario: "يريد مسؤول جديد طريقة رسومية تعتمد على المتصفح لإنشاء الموارد وبناء لوحات المؤشرات."
+question: "ما هي الأداة المناسبة؟"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "مدخل Azure (The Azure portal)" }
+  - { id: c, text: "ملف قالب ARM بصيغة JSON" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "مدخل Azure هو وحدة تحكم رسومية تعتمد على الويب وتتضمن لوحات مؤشرات."
+  wrong:
+    a: "سطر أوامر."
+    c: "تعليمات برمجية."
+    d: "نسخ البيانات."

@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: es
+scenario: "Un contenedor de Cosmos DB con userId como clave de partición presenta particiones saturadas, porque unos pocos usuarios empresariales generan la mayoría de las escrituras."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Usar consistencia fuerte" }
+  - { id: b, text: "Añadir solo más regiones" }
+  - { id: c, text: "Cambiar a Queue Storage" }
+  - { id: d, text: "Elegir una clave de partición con mayor cardinalidad, como una clave jerárquica o sintética" }
+explanation:
+  correct: "Una distribución uniforme requiere una clave de partición con muchos valores distintos y un acceso equilibrado."
+  wrong:
+    a: "No reparte la carga."
+    b: "No corrige la clave saturada."
+    c: "Es un servicio distinto."

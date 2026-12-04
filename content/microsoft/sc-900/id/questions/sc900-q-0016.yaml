@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: id
+scenario: "Mantan kontraktor tetap menjadi anggota grup proyek beberapa bulan setelah pekerjaan mereka selesai."
+question: "Fitur manakah yang membantu pemilik mengonfirmasi dan menghapus akses yang tidak lagi diperlukan secara teratur?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Access reviews" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Sensitivity labels" }
+explanation:
+  correct: "Access reviews memungkinkan peninjau mensertifikasi ulang keanggotaan dan secara otomatis menghapus akses yang ditolak atau tidak ditinjau."
+  wrong:
+    a: "Mendeteksi proses masuk yang berisiko."
+    c: "Perlindungan jaringan."
+    d: "Mengklasifikasikan konten."

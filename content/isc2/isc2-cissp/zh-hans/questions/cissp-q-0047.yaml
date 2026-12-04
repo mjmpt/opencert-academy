@@ -1,0 +1,16 @@
+id: cissp-q-0047
+exam: isc2-cissp
+lang: zh-hans
+scenario: "Alice 想给 Bob 发送一条只有 Bob 能够阅读的消息。"
+question: "Alice 应使用哪一个密钥进行加密？"
+options:
+  - { id: a, text: "Alice 的私钥" }
+  - { id: b, text: "Bob 的公钥" }
+  - { id: c, text: "Bob 的私钥" }
+  - { id: d, text: "Alice 的公钥" }
+explanation:
+  correct: "使用接收方的公钥加密，只有与之匹配、由 Bob 持有的私钥才能解密。"
+  wrong:
+    a: "这样做会生成签名，任何人都可以读取。"
+    c: "Alice 并不持有这个密钥。"
+    d: "这样只有 Alice 本人才能解密。"

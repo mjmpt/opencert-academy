@@ -1,0 +1,31 @@
+id: jn-q-0038
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During heavy BGP churn the Routing Engine CPU is at 90 percent, yet customer transit traffic shows no loss."
+question: "Why is transit traffic unaffected?"
+options:
+  - { id: a, text: "The Routing Engine forwards transit packets with priority over routing updates" }
+  - { id: b, text: "The Packet Forwarding Engine forwards transit traffic using its own copy of the forwarding table" }
+  - { id: c, text: "BGP updates are processed by the Packet Forwarding Engine" }
+  - { id: d, text: "Junos pauses routing protocols when CPU is high" }
+answer: [b]
+explanation:
+  correct: "Junos separates the control plane (Routing Engine) from the forwarding plane (PFE), so a busy RE slows management but not transit forwarding."
+  wrong:
+    a: "The Routing Engine does not forward transit packets on hardware platforms."
+    c: "Routing protocols run on the Routing Engine."
+    d: "There is no such general behavior; the protocols keep running."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-architecture.html
+    title: "Junos OS architecture overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["routing engine", "packet forwarding engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

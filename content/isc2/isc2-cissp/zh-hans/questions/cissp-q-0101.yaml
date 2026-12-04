@@ -1,0 +1,16 @@
+id: cissp-q-0101
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名工程师为某供应商开放了防火墙端口，但没有告知任何人，而且该端口一直保持开放。"
+question: "哪个流程本可以防止这种情况？"
+options:
+  - { id: a, text: "事件响应" }
+  - { id: b, text: "变更管理" }
+  - { id: c, text: "业务影响分析" }
+  - { id: d, text: "数据分类" }
+explanation:
+  correct: "变更管理要求对每一项变更进行申请、审批、记录并具备回滚方案。"
+  wrong:
+    a: "它是在事件发生之后才做出反应。"
+    c: "它用于确定恢复优先级。"
+    d: "它用于为数据加上标签。"

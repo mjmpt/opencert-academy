@@ -1,0 +1,31 @@
+id: cysa-q-0090
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Executives discuss a simulated ransomware attack around a table, making decisions without touching systems."
+question: "Which exercise type is this?"
+options:
+  - { id: a, text: "Full-scale exercise" }
+  - { id: b, text: "Tabletop exercise" }
+  - { id: c, text: "Penetration test" }
+  - { id: d, text: "Parallel test" }
+answer: [b]
+explanation:
+  correct: "Tabletops test decisions and communication without system impact."
+  wrong:
+    a: "Involves real actions."
+    c: "Technical testing."
+    d: "Runs systems in parallel."
+sources:
+  - url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+    title: "CSIRT Services Framework v2.1 (FIRST)"
+    checked: 2026-11-24
+    expect: ["csirt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

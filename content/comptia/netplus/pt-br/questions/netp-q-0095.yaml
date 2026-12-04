@@ -1,0 +1,16 @@
+id: netp-q-0095
+exam: netplus
+lang: pt-br
+scenario: "Um técnico já confirmou a causa de uma interrupção."
+question: "Qual é o próximo passo na metodologia de solução de problemas?"
+options:
+  - { id: a, text: "Documentar as conclusões" }
+  - { id: b, text: "Estabelecer um plano de ação e identificar os efeitos potenciais" }
+  - { id: c, text: "Questionar os usuários novamente" }
+  - { id: d, text: "Verificar o funcionamento completo do sistema" }
+explanation:
+  correct: "Depois de testar a teoria, planeje a correção e considere os efeitos dela."
+  wrong:
+    a: "Esse é o último passo."
+    c: "Isso foi o primeiro passo."
+    d: "Vem depois da implementação."

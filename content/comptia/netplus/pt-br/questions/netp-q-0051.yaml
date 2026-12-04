@@ -1,0 +1,16 @@
+id: netp-q-0051
+exam: netplus
+lang: pt-br
+scenario: "O Wi-Fi da equipe precisa dar a cada usuário credenciais individuais, verificadas em um diretório, sem senha compartilhada."
+question: "Qual modo de segurança atende a essa necessidade?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Aberto com portal cativo" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3-Enterprise (802.1X com RADIUS)" }
+explanation:
+  correct: "O modo Enterprise usa 802.1X, então cada usuário ou dispositivo se autentica individualmente."
+  wrong:
+    a: "Chave compartilhada."
+    b: "Sem criptografia por si só."
+    c: "Quebrado."

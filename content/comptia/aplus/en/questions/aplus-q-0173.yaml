@@ -1,0 +1,31 @@
+id: aplus-q-0173
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An office has old monitors, batteries and empty toner cartridges to dispose of."
+question: "What is the correct approach?"
+options:
+  - { id: a, text: "General waste bins" }
+  - { id: b, text: "Burn them" }
+  - { id: c, text: "Leave them in storage indefinitely" }
+  - { id: d, text: "Use certified e-waste recyclers and vendor take-back programs" }
+answer: [d]
+explanation:
+  correct: "Electronics, batteries and consumables need approved recycling."
+  wrong:
+    a: "Not allowed for e-waste."
+    b: "Hazardous."
+    c: "Fire and clutter risk."
+sources:
+  - url: https://environment.ec.europa.eu/topics/waste-and-recycling/waste-electrical-and-electronic-equipment-weee_en
+    title: "Waste from electrical and electronic equipment (European Commission)"
+    checked: 2026-11-24
+    expect: ["weee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

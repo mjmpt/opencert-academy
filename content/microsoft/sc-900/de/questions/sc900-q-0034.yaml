@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: de
+scenario: "Eine prüfende Person bittet um den SOC 2-Bericht von Microsoft für Microsoft 365."
+question: "Wo kann das Compliance-Team diesen Bericht herunterladen?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Das Service Trust Portal veröffentlicht Microsofts Prüfberichte, Zertifizierungen und Compliance-Dokumente."
+  wrong:
+    b: "Verfolgt Ihre eigenen Compliance-Aktionen."
+    c: "Ein SIEM."
+    d: "Remotezugriff."

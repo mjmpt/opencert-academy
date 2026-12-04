@@ -1,0 +1,16 @@
+id: cissp-q-0095
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在多台文件服务器上检测到勒索软件。"
+question: "确认事件后，响应团队应首先做什么？"
+options:
+  - { id: a, text: "隔离受影响的系统，遏制扩散" }
+  - { id: b, text: "立即从备份恢复所有服务器" }
+  - { id: c, text: "召开经验教训会议" }
+  - { id: d, text: "支付赎金" }
+explanation:
+  correct: "遏制可以阻止进一步的损害，并且必须先于恢复进行。"
+  wrong:
+    b: "在遏制之前进行恢复，可能导致再次感染。"
+    c: "这是最后一步。"
+    d: "这不是第一步，也不建议采取此措施。"

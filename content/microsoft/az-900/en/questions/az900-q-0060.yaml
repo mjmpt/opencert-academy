@@ -1,0 +1,40 @@
+id: az900-q-0060
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  The on-call team of an online shop wants a text message and an email whenever
+  the average CPU of the checkout VMs stays above 90 percent for 10 minutes.
+question: >
+  What should the team configure in Azure Monitor?
+options:
+  - { id: a, text: "A metric alert rule that uses an action group" }
+  - { id: b, text: "A resource lock on the checkout VMs" }
+  - { id: c, text: "An Azure Advisor recommendation" }
+  - { id: d, text: "A tag named alert=cpu on the VMs" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Monitor alerts evaluate rules on metrics or logs. When the rule fires,
+    an action group sends the notifications, such as SMS and email, or starts an
+    automated action.
+  wrong:
+    b: A lock prevents deletion or changes. It does not watch CPU.
+    c: Advisor gives periodic recommendations, not real-time notifications.
+    d: A tag is a label. It does not trigger notifications by itself.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview
+    title: What are Azure Monitor alerts? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["action group"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,31 @@
+id: cysa-q-0092
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compromised server is still running. The team plans to capture evidence."
+question: "What should be collected first?"
+options:
+  - { id: a, text: "Memory" }
+  - { id: b, text: "Backups from last month" }
+  - { id: c, text: "Disk image" }
+  - { id: d, text: "Printed configuration" }
+answer: [a]
+explanation:
+  correct: "Follow the order of volatility: memory before disk."
+  wrong:
+    b: "Least volatile."
+    c: "Less volatile than memory."
+    d: "Not volatile."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86 Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-24
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

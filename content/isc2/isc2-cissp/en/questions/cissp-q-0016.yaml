@@ -1,0 +1,31 @@
+id: cissp-q-0016
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants to detect fraud by staff who handle payments."
+question: "Which personnel control helps detect fraud?"
+options:
+  - { id: a, text: "Mandatory vacations" }
+  - { id: b, text: "Non-disclosure agreements" }
+  - { id: c, text: "Background checks only" }
+  - { id: d, text: "Longer working hours" }
+answer: [a]
+explanation:
+  correct: "Mandatory vacations force someone else to do the work, which can reveal hidden fraud."
+  wrong:
+    b: "NDAs protect information, not fraud detection."
+    c: "Checks happen before hiring."
+    d: "That has no detective value."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["separation of duty"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

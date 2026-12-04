@@ -1,0 +1,16 @@
+id: ccsp-q-0131
+exam: isc2-ccsp
+lang: de
+scenario: "Ein SaaS-Kunde benötigt forensische Daten zu einer mutmaßlichen Kontoübernahme. Er hat keinen Zugriff auf die Server des Anbieters."
+question: "Welcher Ansatz ist realistisch?"
+options:
+  - { id: a, text: "Die Hardware des Anbieters beschlagnahmen" }
+  - { id: b, text: "Verfügbare Mandantenprotokolle und Exporte nutzen und auf die vertraglich geregelte Zusammenarbeit mit dem Anbieter zurückgreifen" }
+  - { id: c, text: "Die Untersuchung aufgeben" }
+  - { id: d, text: "Andere Mandanten um deren Protokolle bitten" }
+explanation:
+  correct: "Cloud-Forensik stützt sich auf für den Kunden zugängliche Nachweise und vertragliche Unterstützung durch den Anbieter."
+  wrong:
+    a: "In mandantenfähigen Clouds nicht möglich."
+    c: "Beweismittel sind weiterhin verfügbar."
+    d: "Weder möglich noch zulässig."

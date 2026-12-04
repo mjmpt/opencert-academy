@@ -1,0 +1,16 @@
+id: aif-q-0076
+exam: aif-c01
+lang: ja
+scenario: "AIエージェントは患者の連絡先を返すツールを呼び出すことができます。チームはエージェントのコード外で、呼び出し元自身のスケジュールに含まれる患者に対してのみ呼び出しを許可する決定論的なルールを必要としています。"
+question: "どのAWS機能が適していますか。"
+options:
+  - { id: a, text: "AgentCore Gatewayと組み合わせたAmazon Bedrock AgentCoreのPolicy" }
+  - { id: b, text: "より強力なシステムプロンプト" }
+  - { id: c, text: "Amazon Bedrockのバッチ推論" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "AgentCoreのPolicyはAgentCore Gatewayを通じてエージェントのツール呼び出しをインターセプトし、アクセスを許可する前にCedarポリシーに照らして評価します。"
+  wrong:
+    b: "プロンプトはモデルを誘導しますが、決定論的な強制力はありません。"
+    c: "バッチ推論は処理モードです。"
+    d: "Model Monitorはデータ品質とモデル品質を監視します。"

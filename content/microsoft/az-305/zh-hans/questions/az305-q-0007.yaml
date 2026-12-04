@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: zh-hans
+scenario: "运行在 Azure VM 上的应用必须从 Key Vault 读取机密，并且不能存储任何凭据。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "应用设置中的服务主体机密" }
+  - { id: b, text: "共享访问签名" }
+  - { id: c, text: "对保管库具有 RBAC 角色的托管标识" }
+  - { id: d, text: "管理员账户" }
+explanation:
+  correct: "托管标识会在 Entra ID 中为 Azure 资源提供一个身份，无需存储任何凭据；为其授予 Key Vault 机密用户等角色即可。"
+  wrong:
+    a: "这是一个存储的凭据。"
+    b: "不用于 Key Vault。"
+    d: "切勿将个人账户用于应用。"

@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: ko
+scenario: "여러 사용자가 Microsoft 365를 통과한 피싱 이메일의 링크를 클릭했습니다. 분석가는 모든 수신자를 찾고 사서함에서 해당 메시지를 제거해야 합니다."
+question: "분석가는 Defender for Office 365에서 어떤 도구를 사용해야 합니까?"
+options:
+  - { id: a, text: "Defender for Endpoint 라이브 응답" }
+  - { id: b, text: "Purview 내부자 위험 관리" }
+  - { id: c, text: "일시 삭제 수정 작업이 포함된 Threat Explorer(또는 실시간 탐지)" }
+  - { id: d, text: "Microsoft Sentinel 통합 문서" }
+explanation:
+  correct: "Threat Explorer는 보낸 사람, URL 또는 제목으로 메시지를 찾고 여러 사서함에 걸쳐 일시 삭제 같은 수정 작업을 수행할 수 있습니다."
+  wrong:
+    a: "사서함이 아니라 디바이스에서 작동합니다."
+    b: "내부자 위험 사례용입니다."
+    d: "데이터를 시각화하기만 합니다."

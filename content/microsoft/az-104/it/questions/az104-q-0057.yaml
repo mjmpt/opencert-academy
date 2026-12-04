@@ -1,0 +1,16 @@
+id: az104-q-0057
+exam: az-104
+lang: it
+scenario: "Gli amministratori devono connettersi via RDP alle VM senza indirizzi IP pubblici sulle VM."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "NAT in ingresso di Azure Load Balancer" }
+  - { id: b, text: "Service endpoint" }
+  - { id: c, text: "Peering di VNet" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Bastion fornisce accesso RDP e SSH tramite TLS senza IP pubblici sulle VM."
+  wrong:
+    a: "Espone comunque RDP pubblicamente."
+    b: "Serve per l'accesso ai servizi PaaS."
+    c: "Collega le reti."

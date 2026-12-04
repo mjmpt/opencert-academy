@@ -1,0 +1,16 @@
+id: clf-q-0054
+exam: clf-c02
+lang: ko
+scenario: "한 회사는 다른 고객 계정에 있는 EC2 인스턴스가 자사 메일 서버로 스팸을 보내고 있다는 사실을 발견합니다."
+question: "회사는 이를 누구에게 신고해야 합니까?"
+options:
+  - { id: a, text: "AWS Trust and Safety 팀" }
+  - { id: b, text: "자사의 기술 계정 관리자" }
+  - { id: c, text: "AWS Marketplace 판매자" }
+  - { id: d, text: "AWS Partner Network" }
+explanation:
+  correct: "AWS Trust and Safety 팀은 스팸이나 공격 같은 악용에 쓰인 AWS 리소스에 대한 신고를 처리합니다."
+  wrong:
+    b: "TAM은 자사 계정을 지원하며, 악용 신고는 Trust and Safety에 전달됩니다."
+    c: "Marketplace 판매자는 소프트웨어를 제공하며, 악용 사례를 처리하지 않습니다."
+    d: "APN은 파트너 프로그램이며, 악용 신고 창구가 아닙니다."

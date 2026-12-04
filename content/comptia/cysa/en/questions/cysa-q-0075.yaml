@@ -1,0 +1,31 @@
+id: cysa-q-0075
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud posture tool reports a storage bucket with public read access containing backups."
+question: "What should the analyst do first?"
+options:
+  - { id: a, text: "Ignore it as informational" }
+  - { id: b, text: "Delete the bucket" }
+  - { id: c, text: "Wait for the next scan" }
+  - { id: d, text: "Confirm the exposure, restrict access and check access logs for downloads" }
+answer: [d]
+explanation:
+  correct: "Remove public access quickly and assess whether data was accessed."
+  wrong:
+    a: "Data exposure risk."
+    b: "Destroys data and evidence."
+    c: "Delays response."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10"
+    checked: 2026-11-24
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

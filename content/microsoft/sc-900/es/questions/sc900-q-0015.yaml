@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: es
+scenario: "Cinco personas tienen derechos permanentes de administrador global. Seguridad quiere que activen el rol solo cuando lo necesiten, con aprobación y límite de tiempo."
+question: "¿Qué capacidad encaja?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Solo revisiones de acceso" }
+  - { id: c, text: "Autoservicio de restablecimiento de contraseña" }
+  - { id: d, text: "Explorador de contenido" }
+explanation:
+  correct: "PIM ofrece activación de roles con privilegios just-in-time, con límite de tiempo y aprobación."
+  wrong:
+    b: "Las revisiones comprueban el acceso periódicamente; no ofrecen activación just-in-time."
+    c: "No tiene relación."
+    d: "Es una herramienta de Purview."

@@ -1,0 +1,16 @@
+id: cdl-q-0029
+exam: gcp-cdl
+lang: fr
+scenario: "Le groupe mère d'une entreprise stocke des données chez un autre fournisseur de cloud. Les analystes veulent les interroger avec BigQuery sans les copier sur Google Cloud."
+question: "Quel produit convient ?"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "Database Migration Service" }
+  - { id: c, text: "BigQuery Omni" }
+  - { id: d, text: "Cloud Storage Autoclass" }
+explanation:
+  correct: "BigQuery Omni permet d'interroger avec BigQuery les données stockées dans d'autres clouds, sans les déplacer."
+  wrong:
+    a: "AlloyDB Omni est un moteur de base de données à exécuter n'importe où, et non une couche de requête pour d'autres clouds."
+    b: "Ce service déplace des bases de données."
+    d: "Cela gère les classes de stockage."

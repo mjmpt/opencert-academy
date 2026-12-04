@@ -1,0 +1,16 @@
+id: cc-q-0059
+exam: isc2-cc
+lang: es
+scenario: "Una empresa contrata un seguro cibernético para cubrir las pérdidas derivadas de una filtración de datos."
+question: "¿Qué tratamiento del riesgo es este?"
+options:
+  - { id: a, text: "Evitación" }
+  - { id: b, text: "Aceptación" }
+  - { id: c, text: "Transferencia" }
+  - { id: d, text: "Mitigación" }
+explanation:
+  correct: "El seguro transfiere parte del impacto financiero a otra parte."
+  wrong:
+    a: "La actividad continúa."
+    b: "Se toma una acción."
+    d: "La probabilidad y el impacto no cambian."

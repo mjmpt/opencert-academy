@@ -1,0 +1,16 @@
+id: cissp-q-0119
+exam: isc2-cissp
+lang: de
+scenario: "Ein Entwickler hat eine Autorisierungsprüfung deaktiviert, um einen Fehler zu beheben, und niemand hat es monatelang bemerkt."
+question: "Was hätte dies am ehesten abgefangen?"
+options:
+  - { id: a, text: "Protokollierte, begutachtete Codeänderungen mit Sicherheitstests in der Pipeline" }
+  - { id: b, text: "Nur ein jährlicher Penetrationstest" }
+  - { id: c, text: "Mehr Netzwerkbandbreite" }
+  - { id: d, text: "Längere Passwörter" }
+explanation:
+  correct: "Kontinuierliche Überprüfung von Änderungen und automatisierte Sicherheitstests erkennen Regressionen schnell."
+  wrong:
+    b: "Zu selten."
+    c: "Steht in keinem Zusammenhang."
+    d: "Steht in keinem Zusammenhang."

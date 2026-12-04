@@ -1,0 +1,16 @@
+id: aplus-q-0138
+exam: aplus
+lang: de
+scenario: "Auf einem Smartphone ist keine Sperre (Passcode) eingerichtet."
+question: "Warum ist dies ein Problem, das über das bloße Öffnen durch andere hinausgeht?"
+options:
+  - { id: a, text: "Speicherverschlüsselungsschlüssel sind ohne Passcode nicht ausreichend geschützt" }
+  - { id: b, text: "Das Telefon kann keine Anrufe tätigen" }
+  - { id: c, text: "Apps können nicht aktualisiert werden" }
+  - { id: d, text: "Der Akku entlädt sich schneller" }
+explanation:
+  correct: "Die mobile Verschlüsselung ist auf den Passcode angewiesen, um die Schlüssel zu schützen."
+  wrong:
+    b: "Das kann es doch."
+    c: "Das können sie."
+    d: "Unzusammenhängend."

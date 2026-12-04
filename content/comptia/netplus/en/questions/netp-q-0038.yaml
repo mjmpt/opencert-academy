@@ -1,0 +1,31 @@
+id: netp-q-0038
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A factory adds thousands of low-power sensors that report temperature over the network."
+question: "Which concern is most important when planning them?"
+options:
+  - { id: a, text: "Desktop screen resolution" }
+  - { id: b, text: "Email retention" }
+  - { id: c, text: "Segmenting IoT devices and limiting their access" }
+  - { id: d, text: "Disabling DHCP for all devices" }
+answer: [c]
+explanation:
+  correct: "IoT devices often have weak security, so they belong in their own segment with restricted access."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Not a general answer."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

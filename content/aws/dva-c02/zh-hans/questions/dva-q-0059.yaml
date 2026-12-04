@@ -1,0 +1,16 @@
+id: dva-q-0059
+exam: dva-c02
+lang: zh-hans
+scenario: "生产发布必须等待产品负责人的批准，并记录审批人和审批意见。"
+question: "应当向流水线添加什么？"
+options:
+  - { id: a, text: "带有 SNS 通知的人工审批操作" }
+  - { id: b, text: "处于休眠等待状态的 CodeBuild 操作" }
+  - { id: c, text: "S3 源操作" }
+  - { id: d, text: "第二条流水线" }
+explanation:
+  correct: "审批操作会暂停阶段，直到获得授权的用户批准或拒绝，并记录该用户及意见。"
+  wrong:
+    b: "不会记录审批信息。"
+    c: "用于启动流水线，而不是充当发布关卡。"
+    d: "会增加工作量，且没有审批记录。"

@@ -1,0 +1,16 @@
+id: aif-q-0029
+exam: aif-c01
+lang: es
+scenario: "Un modelo de contratación clasifica más abajo a las mujeres en puestos de ingeniería. Los datos de entrenamiento eran diez años de decisiones de contratación pasadas."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "La temperatura del modelo es demasiado alta" }
+  - { id: b, text: "Los datos de entrenamiento reflejan un sesgo histórico" }
+  - { id: c, text: "El modelo usa muy pocos tokens" }
+  - { id: d, text: "El endpoint no es serverless" }
+explanation:
+  correct: "Los modelos aprenden los patrones de sus datos. Decisiones históricas sesgadas producen predicciones sesgadas, salvo que los datos y los resultados se revisen y corrijan."
+  wrong:
+    a: "La temperatura se aplica a la generación, no a este modelo de clasificación."
+    c: "Los tokens corresponden a modelos de lenguaje."
+    d: "El tipo de alojamiento no causa sesgo."

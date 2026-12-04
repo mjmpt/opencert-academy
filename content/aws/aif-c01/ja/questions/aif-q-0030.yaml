@@ -1,0 +1,16 @@
+id: aif-q-0030
+exam: aif-c01
+lang: ja
+scenario: "ある企業は、自社の生成AIアシスタントがヘイトコンテンツをブロックし、競合他社に関する質問を拒否し、顧客の電話番号を墨消し (リダクション) するようにしたいと考えています。"
+question: "これらの制御を提供するAWS機能はどれですか。"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "Amazon Bedrock Guardrailsは、コンテンツフィルター、拒否トピック、および墨消し機能付きの機密情報フィルターを提供します。"
+  wrong:
+    a: "AWS Configはリソースの設定を追跡します。"
+    b: "Amazon Inspectorはソフトウェアの脆弱性をスキャンします。"
+    d: "SageMaker JumpStartはデプロイ可能なモデルを提供します。"

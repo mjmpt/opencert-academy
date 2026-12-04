@@ -1,0 +1,31 @@
+id: cbr-q-0043
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The SOC wants a passive IDS to decrypt TLS 1.3 traffic to the company's web server by loading the server's private key on the sensor."
+question: "Why will this not work?"
+options:
+  - { id: a, text: "TLS 1.3 uses no encryption for web traffic" }
+  - { id: b, text: "TLS 1.3 uses ephemeral key exchange, so the private key does not reveal session keys" }
+  - { id: c, text: "The private key travels in the handshake and is replaced" }
+  - { id: d, text: "IDS sensors cannot store keys" }
+answer: [b]
+explanation:
+  correct: "With ephemeral (EC)DHE exchange, session keys cannot be derived from the server's private key. Decryption needs TLS termination or key logging."
+  wrong:
+    a: "TLS 1.3 encrypts all application data."
+    c: "The private key never crosses the network."
+    d: "Storage is not the problem."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc8446
+    title: "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3 (IETF)"
+    checked: 2026-11-23
+    expect: ["handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

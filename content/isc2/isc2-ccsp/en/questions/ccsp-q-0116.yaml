@@ -1,0 +1,31 @@
+id: ccsp-q-0116
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A public web application faces constant injection and cross-site scripting attempts."
+question: "Which supplemental control filters these attacks at the HTTP layer?"
+options:
+  - { id: a, text: "A network layer firewall only" }
+  - { id: b, text: "A web application firewall" }
+  - { id: c, text: "A VPN concentrator" }
+  - { id: d, text: "A file integrity monitor" }
+answer: [b]
+explanation:
+  correct: "A WAF inspects HTTP requests and blocks common attack patterns; it supplements secure code and does not replace it."
+  wrong:
+    a: "Does not inspect HTTP content."
+    c: "For remote access."
+    d: "Detects changed files."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10"
+    checked: 2026-11-24
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

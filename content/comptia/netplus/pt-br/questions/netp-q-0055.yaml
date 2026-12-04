@@ -1,0 +1,16 @@
+id: netp-q-0055
+exam: netplus
+lang: pt-br
+scenario: "Um rack tem 42U e um técnico precisa instalar um switch de 2U."
+question: "Qual é a altura do switch?"
+options:
+  - { id: a, text: "3,5 polegadas (88,9 mm)" }
+  - { id: b, text: "1,75 polegada" }
+  - { id: c, text: "7 polegadas" }
+  - { id: d, text: "19 polegadas" }
+explanation:
+  correct: "Uma unidade de rack tem 1,75 polegada, então 2U têm 3,5 polegadas."
+  wrong:
+    b: "Isso é 1U."
+    c: "4U."
+    d: "Largura do rack, não altura."

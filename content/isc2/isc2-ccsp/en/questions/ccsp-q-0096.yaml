@@ -1,0 +1,31 @@
+id: ccsp-q-0096
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "New cloud accounts are created weekly. Some were found with audit logging switched off."
+question: "Which control fixes this at scale?"
+options:
+  - { id: a, text: "Ask account owners to enable logging" }
+  - { id: b, text: "Enable audit logging automatically for every account through an organization-level trail and policy" }
+  - { id: c, text: "Disable new account creation" }
+  - { id: d, text: "Review logs only after incidents" }
+answer: [b]
+explanation:
+  correct: "Organization-wide logging that new accounts inherit makes audit coverage consistent."
+  wrong:
+    a: "Relies on memory."
+    c: "Blocks the business."
+    d: "There may be none."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

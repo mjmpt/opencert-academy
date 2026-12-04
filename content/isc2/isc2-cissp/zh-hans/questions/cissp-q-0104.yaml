@@ -1,0 +1,16 @@
+id: cissp-q-0104
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某站点丢失后，业务需要在几分钟内重新运行。"
+question: "哪种灾备站点符合这一要求？"
+options:
+  - { id: a, text: "冷站点" }
+  - { id: b, text: "温站点" }
+  - { id: c, text: "热站点" }
+  - { id: d, text: "互惠协议" }
+explanation:
+  correct: "热站点配备完整的设备并持有最新数据，可以实现极短的恢复时间。"
+  wrong:
+    a: "恢复需要数天或数周。"
+    b: "恢复需要数小时到数天。"
+    d: "难以执行，且很少能够立即启用。"

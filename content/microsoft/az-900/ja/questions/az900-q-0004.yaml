@@ -1,0 +1,16 @@
+id: az900-q-0004
+exam: az-900
+lang: ja
+scenario: "あるマーケティングエージェンシーの開発者が、.NETで記述されたカスタマーポータルを公開したいと考えています。彼らは、オペレーティングシステムのインストール、パッチ適用、バックアップを行いたくありません。"
+question: "この要件に適合するサービスの種類はどれですか。"
+options:
+  - { id: a, text: "Windows仮想マシンを使用したInfrastructure as a Service" }
+  - { id: b, text: "Azure App Serviceを使用したPlatform as a Service" }
+  - { id: c, text: "エージェンシーのオフィス内にあるサーバーでのオンプレミスホスティング" }
+  - { id: d, text: "Azure Virtual Desktopを使用したInfrastructure as a Service" }
+explanation:
+  correct: "Platform as a Serviceは、オペレーティングシステムとランタイムをユーザーの代わりに実行します。Azure App Serviceは、基礎となるOSを顧客が管理することなくWebアプリをホストします。"
+  wrong:
+    a: "仮想マシンはIaaSであるため、開発者がオペレーティングシステムのインストールとパッチ適用を行う必要があります。"
+    c: "オンプレミスホスティングでは、OSを含むすべてのレイヤーがエージェンシーの管理下になります。"
+    d: "Azure Virtual Desktopはユーザーにデスクトップを提供するものであり、Webアプリをホストする方法ではありません。"

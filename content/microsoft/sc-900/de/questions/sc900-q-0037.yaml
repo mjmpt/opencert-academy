@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: de
+scenario: "Ein Vorstand sieht im Compliance Manager eine Compliance-Bewertung von 78 %."
+question: "Was bedeutet diese Bewertung?"
+options:
+  - { id: a, text: "Die Organisation ist als konform mit der Vorschrift zertifiziert" }
+  - { id: b, text: "Sie misst den Fortschritt bei der Umsetzung von Verbesserungsaktionen" }
+  - { id: c, text: "78 % der Benutzenden haben Schulungen abgeschlossen" }
+  - { id: d, text: "78 % der Geräte sind fehlerfrei" }
+explanation:
+  correct: "Die Compliance-Bewertung spiegelt den Fortschritt bei Verbesserungsaktionen wider, gewichtet nach Typ; sie garantiert keine rechtliche Konformität."
+  wrong:
+    a: "Die Bewertung ist keine Zertifizierung."
+    c: "Nicht das, was sie misst."
+    d: "Das wäre eine Gerätekennzahl."

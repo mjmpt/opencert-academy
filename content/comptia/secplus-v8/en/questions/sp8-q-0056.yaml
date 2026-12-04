@@ -1,0 +1,31 @@
+id: sp8-q-0056
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital wants the contractual ability to inspect a cloud vendor's security controls or have an independent party do so."
+question: "Which clause provides this?"
+options:
+  - { id: a, text: "Right to audit" }
+  - { id: b, text: "Non-disclosure agreement" }
+  - { id: c, text: "Statement of work" }
+  - { id: d, text: "Memorandum of understanding" }
+answer: [a]
+explanation:
+  correct: "A right-to-audit clause allows the customer or its auditor to assess the vendor's controls."
+  wrong:
+    b: "An NDA protects confidential information."
+    c: "An SOW defines deliverables."
+    d: "An MOU states intent and is usually not binding."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-22
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: pt-br
+scenario: "Uma função processa uploads de blobs, precisa acessar uma conta de armazenamento por meio de um endpoint privado e deve escalar até zero."
+question: "Qual plano de hospedagem atende?"
+options:
+  - { id: a, text: "Plano Consumption" }
+  - { id: b, text: "Plano Flex Consumption" }
+  - { id: c, text: "Um plano dedicado do App Service no tamanho mínimo" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "O Flex Consumption oferece suporte à integração com VNet e à escala orientada a eventos, inclusive até zero."
+  wrong:
+    a: "Não tem integração com VNet."
+    c: "Não escala até zero."
+    d: "Não é um plano de hospedagem do Functions."

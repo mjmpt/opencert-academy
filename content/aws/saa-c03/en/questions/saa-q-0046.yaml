@@ -1,0 +1,31 @@
+id: saa-q-0046
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customers worldwide download reports directly from an S3 bucket, and data transfer out charges are high and downloads are slow far from the Region."
+question: "What should the architect add?"
+options:
+  - { id: a, text: "S3 Cross-Region Replication to every Region" }
+  - { id: b, text: "A larger NAT gateway" }
+  - { id: c, text: "VPC peering with customer networks" }
+  - { id: d, text: "Amazon CloudFront in front of the bucket" }
+answer: [d]
+explanation:
+  correct: "CloudFront caches content at edge locations; transfer from S3 to CloudFront is free and delivery is faster for distant users."
+  wrong:
+    a: "Multiplies storage cost."
+    b: "Unrelated to public downloads."
+    c: "Not practical or relevant."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront?"
+    checked: 2026-11-22
+    expect: ["cloudfront"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

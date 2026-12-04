@@ -1,0 +1,17 @@
+id: clf-q-0083
+exam: clf-c02
+lang: ar
+scenario: "تحتاج شركة ناشئة إلى دعم تقني على مدار الساعة من مهندسي AWS لعبء العمل الإنتاجي الخاص بها، لكنها لا تحتاج إلى مدير حساب تقني (TAM). وتريد أقل خطة حالية تناسب ذلك."
+question: "أي خطة دعم يجب أن تختارها؟"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+answer: [b]
+explanation:
+  correct: "Business Support+ هي الخطة الحالية التي تضيف دعما تقنيا على مدار الساعة مع إمكانية الوصول إلى مهندسي AWS. أما مدير الحساب التقني المخصص فيبدأ مع خطة Enterprise Support."
+  wrong:
+    a: "لا تشمل خطة Basic حالات الدعم التقني."
+    c: "تشمل مدير حساب تقني، وهو أكثر مما تحتاجه الشركة."
+    d: "هي أعلى مستوى دعم وتتجاوز بكثير ما تحتاجه الشركة."

@@ -1,0 +1,16 @@
+id: az305-q-0001
+exam: az-305
+lang: it
+scenario: "Un'azienda ha 30 subscription. La sicurezza vuole raccogliere in un unico punto tutti i log di accesso di VM, firewall e Entra ID, per query KQL e avvisi, con conservazione di un anno."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Un account di archiviazione per ogni subscription" }
+  - { id: b, text: "Un Log Analytics workspace centrale, con impostazioni di diagnostica e data collection rule che inviano i dati a questo workspace" }
+  - { id: c, text: "Un event hub per ogni risorsa" }
+  - { id: d, text: "Solo le metriche di Azure Monitor" }
+explanation:
+  correct: "Un Log Analytics workspace centrale offre un unico punto per interrogare e creare avvisi con KQL, e la retention si può impostare per singola tabella."
+  wrong:
+    a: "Lo storage costa poco, ma non permette di interrogare i dati con KQL né di creare avvisi KQL."
+    c: "Gli Event Hubs trasmettono dati; non li conservano per le query."
+    d: "Le metriche non contengono record di log."

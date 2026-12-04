@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: id
+scenario: "Pusat panggilan memerlukan transkrip tertulis dari panggilan yang direkam, dengan setiap pembicara teridentifikasi."
+question: "Kemampuan manakah yang sesuai?"
+options:
+  - { id: a, text: "Teks ke suara" }
+  - { id: b, text: "Analisis gambar" }
+  - { id: c, text: "Ekstraksi frasa kunci" }
+  - { id: d, text: "Suara ke teks dengan diarisasi" }
+explanation:
+  correct: "Pengenalan suara mentranskripsikan audio, dan diarisasi memisahkan pembicara."
+  wrong:
+    a: "Mengubah teks menjadi audio."
+    b: "Bekerja dengan gambar."
+    c: "Bekerja pada teks yang sudah ada."

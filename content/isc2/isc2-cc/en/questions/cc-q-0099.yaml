@@ -1,0 +1,31 @@
+id: cc-q-0099
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Which address is a private IPv4 address not routed on the internet?"
+question: "Select the correct one."
+options:
+  - { id: a, text: "8.8.8.8" }
+  - { id: b, text: "172.20.5.10" }
+  - { id: c, text: "203.0.113.50" }
+  - { id: d, text: "151.101.1.69" }
+answer: [b]
+explanation:
+  correct: "172.16.0.0/12 is a private range, which includes 172.20.x.x."
+  wrong:
+    a: "Public."
+    c: "Documentation range, not RFC 1918 private."
+    d: "Public."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0110
+exam: az-900
+lang: zh-hans
+scenario: "必须只能从公司的虚拟网络访问存储账户，且不允许通过公共互联网路径访问。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "带有强密钥的公共端点" }
+  - { id: b, text: "更大的存储层" }
+  - { id: c, text: "Azure DNS 公共区域" }
+  - { id: d, text: "专用端点 (Private Endpoint)" }
+explanation:
+  correct: "专用端点为服务在您的虚拟网络中提供了一个专用 IP 地址。"
+  wrong:
+    a: "仍然暴露在互联网上。"
+    b: "与此无关。"
+    c: "仅用于名称解析。"

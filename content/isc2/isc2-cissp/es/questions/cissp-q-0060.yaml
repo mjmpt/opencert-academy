@@ -1,0 +1,16 @@
+id: cissp-q-0060
+exam: isc2-cissp
+lang: es
+scenario: "Un enlace entre dos edificios discurre cerca de maquinaria pesada y debe resistir la intercepción."
+question: "¿Qué medio es el MEJOR?"
+options:
+  - { id: a, text: "Par trenzado sin apantallar" }
+  - { id: b, text: "Cable coaxial" }
+  - { id: c, text: "Wi-Fi" }
+  - { id: d, text: "Cable de fibra óptica" }
+explanation:
+  correct: "La fibra es inmune a las interferencias electromagnéticas y difícil de interceptar."
+  wrong:
+    a: "Es vulnerable a interferencias y a la intercepción."
+    b: "También es eléctrico."
+    c: "Es de difusión y fácil de interceptar."

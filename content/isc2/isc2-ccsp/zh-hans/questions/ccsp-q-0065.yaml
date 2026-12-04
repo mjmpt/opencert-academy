@@ -1,0 +1,16 @@
+id: ccsp-q-0065
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家商户希望缩减处于 PCI DSS 范围内的系统数量。只有支付服务才需要银行卡号。"
+question: "哪项技术最适合其余系统？"
+options:
+  - { id: a, text: "令牌化（Tokenization），仅在安全令牌保管库中保留银行卡号" }
+  - { id: b, text: "Base64 编码" }
+  - { id: c, text: "在每个系统中使用不加盐的哈希处理银行卡号" }
+  - { id: d, text: "将银行卡号存储在隐藏的数据库列中" }
+explanation:
+  correct: "如果其他系统仅看到令牌且无法取回真实卡号，它们便可排除在持卡人数据环境范围之外。"
+  wrong:
+    b: "编码可被任何人逆向还原。"
+    c: "较短的银行卡号很容易遭到暴力破解。"
+    d: "依然属于范围内的已存储数据。"

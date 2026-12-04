@@ -1,0 +1,31 @@
+id: cdl-q-0011
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Analysts want to run SQL over several petabytes of sales history without managing servers."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Cloud Storage" }
+  - { id: b, text: "Firestore" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Cloud SQL" }
+answer: [c]
+explanation:
+  correct: "BigQuery is a serverless data warehouse built for SQL analytics on very large data sets."
+  wrong:
+    a: "Cloud Storage holds objects; it does not run SQL analytics by itself."
+    b: "Firestore is an app database, not an analytics warehouse."
+    d: "Cloud SQL is for operational databases, not petabyte analytics."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["data warehouse"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dva-q-0064
+exam: dva-c02
+lang: ko
+scenario: "Application Load Balancer 뒤에 있는 ECS 서비스는 몇 초 안에 되돌릴 수 있는 릴리스가 필요합니다."
+question: "어떤 배포 방식이 가장 잘 맞습니까?"
+options:
+  - { id: a, text: "추가 태스크 없이 인플레이스 롤링 업데이트" }
+  - { id: b, text: "대상 그룹 두 개를 사용하는 CodeDeploy 블루/그린" }
+  - { id: c, text: "EC2에서 한 번에 전체 교체" }
+  - { id: d, text: "수동 태스크 교체" }
+explanation:
+  correct: "ECS 블루/그린은 원래 태스크 세트를 대상 그룹 뒤에 그대로 둔 채 유지하므로, 롤백은 트래픽 전환으로 끝납니다."
+  wrong:
+    a: "롤백하려면 또 다른 롤링 업데이트가 필요합니다."
+    c: "ECS 전략이 아니며 다운타임을 일으킵니다."
+    d: "느리고 실수하기 쉽습니다."

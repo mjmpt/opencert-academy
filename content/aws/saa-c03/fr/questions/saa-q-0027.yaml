@@ -1,0 +1,16 @@
+id: saa-q-0027
+exam: saa-c03
+lang: fr
+scenario: "Une application web doit maintenir automatiquement l'utilisation moyenne du CPU de son groupe Auto Scaling autour de 50 %."
+question: "Quelle politique de mise à l'échelle est la plus simple ?"
+options:
+  - { id: a, text: "Mise à l'échelle par suivi de cible (Target tracking)" }
+  - { id: b, text: "Mise à l'échelle planifiée" }
+  - { id: c, text: "Mise à l'échelle manuelle" }
+  - { id: d, text: "Mise à l'échelle simple avec une alarme" }
+explanation:
+  correct: "Le suivi de cible ajuste la capacité pour maintenir une métrique à la valeur cible."
+  wrong:
+    b: "La mise à l'échelle planifiée agit à heures fixes, pas selon le CPU."
+    c: "Ce n'est pas automatique."
+    d: "Fonctionne, mais demande plus de réglages que le suivi de cible."

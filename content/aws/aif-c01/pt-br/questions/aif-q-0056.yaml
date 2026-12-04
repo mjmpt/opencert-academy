@@ -1,0 +1,16 @@
+id: aif-q-0056
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe de ciência de dados quer implantar e ajustar um modelo de pesos abertos dentro do seu próprio ambiente do SageMaker AI, com controle sobre as instâncias do endpoint."
+question: "Qual recurso da AWS se encaixa?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "O SageMaker JumpStart oferece modelos pré-treinados e abertos que você pode implantar e ajustar em endpoints do SageMaker AI sob o seu controle."
+  wrong:
+    a: "O Polly converte texto em fala."
+    b: "O Artifact fornece relatórios de conformidade."
+    c: "Os guardrails filtram conteúdo; eles não implantam modelos."

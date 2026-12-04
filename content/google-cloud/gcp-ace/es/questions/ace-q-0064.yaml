@@ -1,0 +1,16 @@
+id: ace-q-0064
+exam: gcp-ace
+lang: es
+scenario: "Seguridad quiere que todos los registros de auditoría de todos los proyectos se copien a un conjunto de datos central de BigQuery."
+question: "¿Qué se debe crear?"
+options:
+  - { id: a, text: "Un panel" }
+  - { id: b, text: "Una comprobación de disponibilidad" }
+  - { id: c, text: "Una exportación de facturación" }
+  - { id: d, text: "Un receptor de registros agregado a nivel de organización o de carpeta" }
+explanation:
+  correct: "Los receptores agregados envían los registros de muchos proyectos a un único destino."
+  wrong:
+    a: "Visualiza, pero no enruta."
+    b: "Es para disponibilidad."
+    c: "Es para costes."

@@ -1,0 +1,16 @@
+id: sc900-q-0019
+exam: sc-900
+lang: zh-hant
+scenario: "管理員使用公用 IP 位址，以 RDP 連線到 Azure VM。"
+question: "哪一項服務能讓他們透過 Azure 入口網站以 TLS 連線，且 VM 不需要公用 IP？"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+explanation:
+  correct: "Azure Bastion 讓您能從入口網站使用 RDP 與 SSH 存取 VM，而不必公開 VM。"
+  wrong:
+    a: "用於過濾流量，並不是遠端存取閘道。"
+    b: "用於緩解攻擊。"
+    d: "這是 SIEM。"

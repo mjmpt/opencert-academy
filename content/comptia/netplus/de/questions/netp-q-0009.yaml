@@ -1,0 +1,16 @@
+id: netp-q-0009
+exam: netplus
+lang: de
+scenario: "Benutzer surfen über einen Server, der Webinhalte zwischenspeichert und Filterregeln durchsetzt."
+question: "Um welchen Server handelt es sich?"
+options:
+  - { id: a, text: "Reverse Proxy" }
+  - { id: b, text: "DNS-Server" }
+  - { id: c, text: "Forward Proxy" }
+  - { id: d, text: "NAS" }
+explanation:
+  correct: "Ein Forward Proxy stellt Anfragen im Auftrag von Clients und kann Inhalte zwischenspeichern sowie filtern."
+  wrong:
+    a: "Steht vor Servern für eingehende Anfragen."
+    b: "Löst Namen auf."
+    d: "Speichert Dateien."

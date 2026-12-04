@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: it
+scenario: "I partner chiamano 40 API. L'azienda ha bisogno di un unico gateway con limiti di frequenza, validazione dei JWT, versioni e un portale per sviluppatori."
+question: "Che cosa consigliare?"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "Solo Application Gateway" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management fornisce un gateway API con policy, prodotti, sottoscrizioni, versioni e un portale per sviluppatori."
+  wrong:
+    a: "Solo livello 4."
+    b: "Instradamento di livello 7 e WAF, ma senza prodotti API e portali."
+    c: "Instradamento DNS."

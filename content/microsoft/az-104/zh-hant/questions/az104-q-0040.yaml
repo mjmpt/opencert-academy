@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: zh-hant
+scenario: "一台 VM 無法透過連接埠 443 連到另一台 VM，管理員想知道是哪一條 NSG 規則阻擋了它。"
+question: "哪個工具可以直接回答這個問題？"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "成本分析" }
+  - { id: c, text: "活動記錄" }
+  - { id: d, text: "Network Watcher IP 流量驗證" }
+explanation:
+  correct: "IP 流量驗證會檢查封包是被允許還是被拒絕，並指出負責的規則。"
+  wrong:
+    a: "這是建議項目。"
+    b: "這是費用。"
+    c: "這是控制平面事件。"

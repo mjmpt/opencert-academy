@@ -1,0 +1,31 @@
+id: ccsp-q-0001
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company calls its colocation contract, where it buys racks and runs its own servers, a \"private cloud\"."
+question: "Which missing characteristic shows this is hosting rather than cloud computing?"
+options:
+  - { id: a, text: "Broad network access" }
+  - { id: b, text: "On-demand self-service with pooled, metered resources" }
+  - { id: c, text: "Encryption at rest" }
+  - { id: d, text: "Use of virtualization" }
+answer: [b]
+explanation:
+  correct: "NIST SP 800-145 requires on-demand self-service, resource pooling, rapid elasticity and measured service."
+  wrong:
+    a: "Colocated servers can be reachable over the network."
+    c: "Not a defining cloud characteristic."
+    d: "Virtualization alone does not make a cloud."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

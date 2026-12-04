@@ -1,0 +1,31 @@
+id: a85-q-0029
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Why record a baseline before optimizing a network?"
+question: "Choose the best reason."
+options:
+  - { id: a, text: "To replace documentation" }
+  - { id: b, text: "To compare later results and know whether changes helped" }
+  - { id: c, text: "To avoid monitoring" }
+  - { id: d, text: "To speed up firmware upgrades" }
+answer: [b]
+explanation:
+  correct: "A baseline defines normal so improvements or regressions can be measured."
+  wrong:
+    a: "It complements documentation."
+    c: "Baselines use monitoring data."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011 (IETF)"
+    checked: 2026-11-22
+    expect: ["IP Flow Information Export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

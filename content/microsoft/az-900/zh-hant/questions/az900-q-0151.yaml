@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: zh-hant
+scenario: "新管理員想要一個以圖形化、網頁為基礎的方式來建立資源與建置儀表板。"
+question: "哪一項工具符合需求？"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Azure 入口網站 (Azure portal)" }
+  - { id: c, text: "ARM 範本 JSON" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "Azure 入口網站是具備儀表板的網頁式圖形主控台。"
+  wrong:
+    a: "命令列。"
+    c: "程式碼。"
+    d: "資料複製。"

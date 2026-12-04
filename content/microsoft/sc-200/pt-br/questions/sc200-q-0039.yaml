@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: pt-br
+scenario: "Um alerta de dispositivo mostra um comando suspeito do PowerShell. O analista precisa ver o que aconteceu no dispositivo nos 30 minutos anteriores."
+question: "Qual visão o analista deve abrir?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Threat analytics" }
+  - { id: c, text: "A linha do tempo do dispositivo no Defender for Endpoint" }
+  - { id: d, text: "A página de otimização do SOC" }
+explanation:
+  correct: "A linha do tempo do dispositivo lista eventos de processo, arquivo, rede e registro em ordem, com filtros por tempo e tipo."
+  wrong:
+    a: "Mostra postura de segurança."
+    b: "Relatórios de campanhas."
+    d: "Recomendações do workspace."

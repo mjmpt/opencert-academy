@@ -1,0 +1,31 @@
+id: ccsp-q-0111
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company plans a penetration test of its own workloads hosted on a public IaaS platform."
+question: "What should it check first?"
+options:
+  - { id: a, text: "Nothing; the workloads belong to the company" }
+  - { id: b, text: "The provider's stock price" }
+  - { id: c, text: "The provider's penetration testing policy and the agreed rules of engagement" }
+  - { id: d, text: "Whether other tenants agree" }
+answer: [c]
+explanation:
+  correct: "Providers publish what testing is allowed; staying within it avoids breaking terms or affecting shared infrastructure."
+  wrong:
+    a: "The provider's terms still apply."
+    b: "Unrelated."
+    d: "Tests must not touch other tenants at all."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

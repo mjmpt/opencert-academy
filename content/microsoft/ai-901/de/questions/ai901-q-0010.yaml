@@ -1,0 +1,16 @@
+id: ai901-q-0010
+exam: ai-901
+lang: de
+scenario: "Ein Hotel möchte wissen, ob Online-Bewertungen positiv, negativ oder gemischt sind."
+question: "Welche Textanalysetechnik passt dazu?"
+options:
+  - { id: a, text: "Entitätserkennung" }
+  - { id: b, text: "Schlüsselbegriffsextraktion" }
+  - { id: c, text: "Stimmungsanalyse (Sentiment Analysis)" }
+  - { id: d, text: "Spracherkennung" }
+explanation:
+  correct: "Die Stimmungsanalyse klassifiziert Text als positiv, negativ, neutral oder gemischt."
+  wrong:
+    a: "Findet Namen, Orte und Daten."
+    b: "Findet die Hauptthemen."
+    d: "Identifiziert die Sprache."

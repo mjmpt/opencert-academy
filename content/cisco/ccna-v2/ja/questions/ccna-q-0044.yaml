@@ -1,0 +1,16 @@
+id: ccna-q-0044
+exam: ccna-v2
+lang: ja
+scenario: "ファイアウォールのログには IP アドレスしか表示されません。チームは、ログツールで社内のサーバのホスト名を表示させたいと考えています。"
+question: "どのレコードが必要ですか。"
+options:
+  - { id: a, text: "逆引きゾーンの PTR レコード" }
+  - { id: b, text: "MX レコード" }
+  - { id: c, text: "NS レコード" }
+  - { id: d, text: "CNAME レコード" }
+explanation:
+  correct: "PTR レコードは、逆引きのために IP アドレスを名前に対応付けます。"
+  wrong:
+    b: "これはメール用です。"
+    c: "これはゾーンを委任します。"
+    d: "これはエイリアスを作ります。"

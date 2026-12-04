@@ -1,0 +1,16 @@
+id: clf-q-0009
+exam: clf-c02
+lang: it
+scenario: "Un team vuole una replica continua dei server locali su AWS, così da testarli su EC2 prima del weekend di cutover finale."
+question: "Quale servizio AWS è adatto a questa esigenza?"
+options:
+  - { id: a, text: "AWS Transform MGN (in precedenza AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS Transform MGN replica i server di origine in modo continuo, permette di avviare istanze di test, poi esegue il cutover. È lo strumento principale per il rehost."
+  wrong:
+    b: "AWS DMS sposta database, non interi server."
+    c: "S3 File Gateway dà accesso locale a S3 come condivisione di file."
+    d: "AWS Backup protegge le risorse AWS. Non migra server."

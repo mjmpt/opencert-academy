@@ -1,0 +1,16 @@
+id: saa-q-0016
+exam: saa-c03
+lang: ja
+scenario: "各口座の銀行取引は、送信された順序どおりに、かつ 1 回だけ厳密に処理される必要があります。"
+question: "どのキュータイプを使用すべきですか？"
+options:
+  - { id: a, text: "SQS 標準キュー" }
+  - { id: b, text: "SNS 標準トピック" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "メッセージグループ ID として口座 ID を指定した SQS FIFO キュー" }
+explanation:
+  correct: "FIFO キューは、各メッセージグループ内で 1 回限りの処理と厳密な順序保証を提供します。"
+  wrong:
+    a: "標準キューは少なくとも 1 回の配信であり、順序はベストエフォートです。"
+    b: "標準トピックは順序を保証しません。"
+    c: "Firehose は宛先へデータを配信するサービスであり、順序付きワークキューではありません。"

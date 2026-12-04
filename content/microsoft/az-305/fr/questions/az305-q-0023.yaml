@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: fr
+scenario: "Les journaux sont écrits une seule fois, rarement lus après 30 jours et supprimés après 7 ans."
+question: "Quelle conception équilibre le coût ?"
+options:
+  - { id: a, text: "Niveau Hot pour toujours" }
+  - { id: b, text: "Gestion du cycle de vie de Blob, qui déplace les données vers Cool, puis vers Cold ou Archive, et les supprime après 7 ans" }
+  - { id: c, text: "Blobs en blocs Premium" }
+  - { id: d, text: "Azure Files Premium" }
+explanation:
+  correct: "Les règles de cycle de vie déplacent les blobs vers des niveaux moins chers à mesure qu'ils vieillissent, et les suppriment à la fin de la rétention."
+  wrong:
+    a: "Le plus coûteux."
+    c: "Coût plus élevé."
+    d: "Tarification des partages de fichiers."

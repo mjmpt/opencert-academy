@@ -1,0 +1,16 @@
+id: saa-q-0058
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise a besoin d'une reprise dans une autre Région en quelques minutes avec une copie réduite de la production fonctionnant en permanence."
+question: "De quelle stratégie de reprise après sinistre s'agit-il ?"
+options:
+  - { id: a, text: "Sauvegarde et restauration (Backup and restore)" }
+  - { id: b, text: "Veilleuse (Pilot light)" }
+  - { id: c, text: "Secours tiède (Warm standby)" }
+  - { id: d, text: "Multi-site actif/actif" }
+explanation:
+  correct: "Le secours tiède exécute une copie fonctionnelle plus petite qui monte en charge lors du basculement."
+  wrong:
+    a: "La récupération prend des heures."
+    b: "Données principales uniquement ; davantage de configuration lors du basculement."
+    d: "Capacité complète dans les deux Régions."

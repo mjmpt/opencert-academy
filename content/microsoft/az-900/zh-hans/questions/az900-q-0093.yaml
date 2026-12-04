@@ -1,0 +1,16 @@
+id: az900-q-0093
+exam: az-900
+lang: zh-hans
+scenario: "客户询问他们是否可以选择虚拟机在其哪个 Azure 数据中心大楼中运行。"
+question: "以下哪项是正确的？"
+options:
+  - { id: a, text: "可以，通过门户中的数据中心名称选择" }
+  - { id: b, text: "可以，通过致电 Microsoft 支持人员" }
+  - { id: c, text: "不可以，客户选择区域（以及可选的区域），而不是特定的数据中心" }
+  - { id: d, text: "不可以，Azure 也会挑选区域" }
+explanation:
+  correct: "不能直接选择数据中心；它们被分组到区域和可用性区域中。"
+  wrong:
+    a: "未公开。"
+    b: "未提供。"
+    d: "客户选择区域。"

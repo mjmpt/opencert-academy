@@ -1,0 +1,31 @@
+id: ccsp-q-0003
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer offboards a tenant whose data sits on shared provider storage the customer cannot physically access."
+question: "What is the most practical sanitization method?"
+options:
+  - { id: a, text: "Cryptographic erase by destroying the tenant's encryption keys" }
+  - { id: b, text: "Degaussing the provider's disks" }
+  - { id: c, text: "Overwriting files once" }
+  - { id: d, text: "Deleting the user accounts" }
+answer: [a]
+explanation:
+  correct: "Destroying the keys renders all encrypted copies unreadable, as described for purge methods in NIST SP 800-88."
+  wrong:
+    b: "The customer has no physical access."
+    c: "Copies and replicas may remain."
+    d: "Data remains."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "NIST SP 800-88 Rev. 1"
+    checked: 2026-11-24
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

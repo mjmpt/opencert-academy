@@ -1,0 +1,31 @@
+id: ccsp-q-0079
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tax law requires invoices to be kept for seven years. Privacy law requires personal data to be deleted when no longer needed."
+question: "Which retention approach satisfies both?"
+options:
+  - { id: a, text: "Keep everything forever to be safe" }
+  - { id: b, text: "Keep invoices for the required seven years, then delete them through a documented process" }
+  - { id: c, text: "Delete invoices after one year to minimize data" }
+  - { id: d, text: "Let each employee decide" }
+answer: [b]
+explanation:
+  correct: "Retention policies set periods from legal requirements and end with defined deletion, which meets both rules."
+  wrong:
+    a: "Breaks the privacy requirement."
+    c: "Breaks the tax requirement."
+    d: "Inconsistent and unauditable."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

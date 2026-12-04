@@ -1,0 +1,16 @@
+id: clf-q-0034
+exam: clf-c02
+lang: de
+scenario: "Eine Produktkatalogseite führt dieselbe langsame Datenbankabfrage tausendfach pro Minute aus."
+question: "Welcher Service kann die Ergebnisse im Arbeitsspeicher vorhalten, um die Last auf der Datenbank zu reduzieren?"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "ElastiCache ist ein In-Memory-Cache. Das Speichern häufiger Abfrageergebnisse dort verkürzt die Antwortzeit und senkt die Datenbanklast."
+  wrong:
+    b: "EBS ist Blockspeicher für EC2, keine Cache-Schicht für Abfrageergebnisse."
+    c: "DMS migriert Datenbanken."
+    d: "Athena führt SQL auf Dateien in S3 aus."

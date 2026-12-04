@@ -1,0 +1,31 @@
+id: jn-q-0042
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to make sure no one else can commit changes while they edit a sensitive routing configuration."
+question: "Which command should they use to enter configuration mode?"
+options:
+  - { id: a, text: "configure private" }
+  - { id: b, text: "configure exclusive" }
+  - { id: c, text: "configure terminal" }
+  - { id: d, text: "edit private" }
+answer: [b]
+explanation:
+  correct: "configure exclusive locks the candidate configuration so other users cannot commit while the lock is held."
+  wrong:
+    a: "Private mode gives each user their own candidate but does not stop others from committing."
+    c: "This is not a Junos command."
+    d: "This is not how to lock the configuration."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/cli-overview.html
+    title: "CLI overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["configuration mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

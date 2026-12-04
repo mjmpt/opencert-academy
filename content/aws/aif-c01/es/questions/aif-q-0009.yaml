@@ -1,0 +1,16 @@
+id: aif-q-0009
+exam: aif-c01
+lang: es
+scenario: "Las predicciones de un modelo empeoraron en seis meses porque el comportamiento de los clientes cambió tras el lanzamiento de un producto nuevo."
+question: "¿Qué práctica de MLOps aborda esto?"
+options:
+  - { id: a, text: "Aumentar el tamaño del modelo" }
+  - { id: b, text: "Reducir el costo de inferencia" }
+  - { id: c, text: "Monitorear la deriva de datos y reentrenar cuando aparezca" }
+  - { id: d, text: "Borrar los datos de entrenamiento antiguos" }
+explanation:
+  correct: "MLOps incluye el monitoreo en producción (por ejemplo, SageMaker Model Monitor) y el reentrenamiento cuando los datos o la calidad se desvían."
+  wrong:
+    a: "El tamaño no sigue a datos que cambian."
+    b: "El costo no es el problema."
+    d: "Eso por sí solo no detecta ni corrige la deriva."

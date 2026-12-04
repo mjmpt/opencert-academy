@@ -1,0 +1,16 @@
+id: az900-q-0141
+exam: az-900
+lang: it
+scenario: "Due VM identiche vengono eseguite in regioni di Azure diverse e presentano costi differenti."
+question: "Quale fattore di costo spiega questa differenza?"
+options:
+  - { id: a, text: "Geografia (regione)" }
+  - { id: b, text: "Tag" }
+  - { id: c, text: "Blocchi delle risorse" }
+  - { id: d, text: "Gruppi di gestione" }
+explanation:
+  correct: "I prezzi variano in base alla regione a causa dei costi locali e di altri fattori."
+  wrong:
+    b: "Le etichette non modificano i prezzi."
+    c: "Nessun effetto sui costi."
+    d: "Solo organizzazione."

@@ -1,0 +1,16 @@
+id: sc900-q-0032
+exam: sc-900
+lang: it
+scenario: "Un laptop infetto deve essere isolato dalla rete, mentre gli investigatori mantengono l'accesso remoto al dispositivo."
+question: "Quale prodotto fornisce l'isolamento del dispositivo e l'endpoint detection and response?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "Defender for Endpoint fornisce EDR e azioni di risposta come l'isolamento di un dispositivo."
+  wrong:
+    a: "Posta elettronica e collaborazione."
+    b: "Log delle attività."
+    d: "Archiviazione dei segreti."

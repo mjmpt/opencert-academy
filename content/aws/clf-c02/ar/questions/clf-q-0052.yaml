@@ -1,0 +1,17 @@
+id: clf-q-0052
+exam: clf-c02
+lang: ar
+scenario: "يريد أحد البنوك مدير حساب تقني مخصص (TAM) يعرف بيئته ويشارك في مراجعات البنية المعمارية."
+question: "أي خطة من خطط AWS Support تشمل مدير حساب تقني مخصص (TAM)؟"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+answer: [c]
+explanation:
+  correct: "تشمل خطة AWS Enterprise Support مدير حساب تقني مخصص، وكذلك المستوى الأعلى AWS Unified Operations."
+  wrong:
+    a: "تغطي خطة Basic المساعدة في الحساب والفوترة والوثائق فقط."
+    b: "توفر Business Support+ دعما تقنيا على مدار الساعة لكن دون مدير حساب تقني مخصص."
+    d: "re:Post هو موقع أسئلة وأجوبة مجتمعي وليس خطة دعم."

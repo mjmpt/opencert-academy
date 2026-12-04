@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: ja
+scenario: "財務部門は、サブスクリプションの月間支出が予定額の 80% に達したときにメールを受け取りたいと考えています。"
+question: "何を作成する必要がありますか。"
+options:
+  - { id: a, text: "Cost Management でアラートしきい値を持つ予算" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "リソース ロック" }
+  - { id: d, text: "NSG ルール" }
+explanation:
+  correct: "Cost Management の予算は、実績コストまたは予測コストのしきい値に達するとアラートを送信します。"
+  wrong:
+    b: "ポリシーはリソースの構成を制御します。"
+    c: "変更を防ぐ機能です。"
+    d: "ネットワークのフィルタリング機能です。"

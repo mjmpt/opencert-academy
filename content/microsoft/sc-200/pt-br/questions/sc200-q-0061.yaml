@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: pt-br
+scenario: "Um caçador de ameaças inicia uma sessão de hunting no Sentinel e quer acompanhar a hipótese, as consultas e os achados em um só lugar."
+question: "Qual recurso ajuda?"
+options:
+  - { id: a, text: "Hunts na experiência de hunting do Sentinel" }
+  - { id: b, text: "Modelos de regras de análise" }
+  - { id: c, text: "Conectores de dados" }
+  - { id: d, text: "Playbooks" }
+explanation:
+  correct: "A experiência Hunts permite criar um hunt com uma hipótese, anexar consultas e bookmarks e registrar os achados."
+  wrong:
+    b: "São detecções, não acompanhamento de hunts."
+    c: "Ingerem dados."
+    d: "Executam ações."

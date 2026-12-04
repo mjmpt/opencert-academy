@@ -1,0 +1,16 @@
+id: ai901-q-0010
+exam: ai-901
+lang: it
+scenario: "Un hotel vuole sapere se le recensioni online sono positive, negative o miste."
+question: "Quale tecnica di analisi del testo è adatta?"
+options:
+  - { id: a, text: "Rilevamento di entità" }
+  - { id: b, text: "Estrazione di frasi chiave" }
+  - { id: c, text: "Analisi del sentiment" }
+  - { id: d, text: "Rilevamento della lingua" }
+explanation:
+  correct: "L'analisi del sentiment classifica il testo come positivo, negativo, neutro o misto."
+  wrong:
+    a: "Individua nomi, luoghi e date."
+    b: "Individua i principali argomenti."
+    d: "Identifica la lingua."

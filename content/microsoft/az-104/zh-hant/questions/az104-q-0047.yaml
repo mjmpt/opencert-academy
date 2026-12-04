@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: zh-hant
+scenario: "金鑰保存庫的資源記錄無法在 Log Analytics 中看到。"
+question: "缺少了什麼？"
+options:
+  - { id: a, text: "將記錄傳送到工作區的診斷設定" }
+  - { id: b, text: "動作群組" }
+  - { id: c, text: "預算" }
+  - { id: d, text: "部署位置" }
+explanation:
+  correct: "資源記錄只有在診斷設定將其路由到目的地之後才會被收集。"
+  wrong:
+    b: "僅負責通知。"
+    c: "成本警示。"
+    d: "屬於 App Service 的功能。"

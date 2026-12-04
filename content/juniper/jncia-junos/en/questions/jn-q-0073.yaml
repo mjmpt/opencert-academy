@@ -1,0 +1,31 @@
+id: jn-q-0073
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer configures static routes and expects OSPF to advertise them to neighbors, but no neighbor learns them."
+question: "Why?"
+options:
+  - { id: a, text: "OSPF's default export policy does not advertise non-OSPF routes; an export policy is needed" }
+  - { id: b, text: "Static routes cannot be advertised by any protocol" }
+  - { id: c, text: "OSPF import policy blocks them" }
+  - { id: d, text: "The static routes need preference 10" }
+answer: [a]
+explanation:
+  correct: "OSPF's default export rejects routes from other sources, so static routes need an export policy applied under protocols ospf."
+  wrong:
+    b: "They can, with an export policy."
+    c: "Import policy acts on incoming routes."
+    d: "Preference does not control export."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/policy-routing-policies-overview.html
+    title: "Routing policies overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["default routing policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

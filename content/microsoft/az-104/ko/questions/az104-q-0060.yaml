@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: ko
+scenario: "관리자가 프로덕션에 영향을 주지 않고 보조 지역에서 VM을 실행할 수 있음을 증명해야 합니다."
+question: "어떤 Site Recovery 작업이 적합합니까?"
+options:
+  - { id: a, text: "계획된 장애 조치" }
+  - { id: b, text: "격리된 가상 네트워크로 테스트 장애 조치" }
+  - { id: c, text: "재보호" }
+  - { id: d, text: "커밋" }
+explanation:
+  correct: "테스트 장애 조치는 격리된 네트워크에서 복구 지점으로부터 VM을 생성합니다."
+  wrong:
+    a: "프로덕션을 이동시킵니다."
+    c: "역방향 복제를 시작합니다."
+    d: "장애 조치를 확정합니다."

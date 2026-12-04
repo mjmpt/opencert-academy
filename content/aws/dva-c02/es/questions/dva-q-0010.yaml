@@ -1,0 +1,16 @@
+id: dva-q-0010
+exam: dva-c02
+lang: es
+scenario: "Una función se invoca de forma asíncrona mediante eventos de S3. Los eventos fallidos, con sus detalles de error, deben enviarse a una cola de SQS para analizarlos más tarde."
+question: "¿Qué debe configurar el desarrollador?"
+options:
+  - { id: a, text: "Una cola de mensajes fallidos (dead-letter queue) en el bucket de S3" }
+  - { id: b, text: "Invocación síncrona con reintentos en el cliente" }
+  - { id: c, text: "Un destino en caso de fallo para la invocación asíncrona que apunte a la cola de SQS" }
+  - { id: d, text: "Concurrencia reservada igual a cero" }
+explanation:
+  correct: "Los destinos de Lambda para invocaciones asíncronas envían los registros de los eventos fallidos, con los detalles del error, a SQS, SNS, Lambda o EventBridge."
+  wrong:
+    a: "Los buckets de S3 no tienen un ajuste de cola de mensajes fallidos."
+    b: "S3 siempre invoca Lambda de forma asíncrona."
+    d: "Detiene todas las invocaciones."

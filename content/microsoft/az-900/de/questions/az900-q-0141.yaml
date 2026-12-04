@@ -1,0 +1,16 @@
+id: az900-q-0141
+exam: az-900
+lang: de
+scenario: "Zwei identische VMs laufen in verschiedenen Azure-Regionen und verursachen unterschiedliche Kosten."
+question: "Welcher Kostenfaktor erklaert dies?"
+options:
+  - { id: a, text: "Geografie (Region)" }
+  - { id: b, text: "Tags" }
+  - { id: c, text: "Ressourcensperren (Resource Locks)" }
+  - { id: d, text: "Verwaltungsgruppen" }
+explanation:
+  correct: "Die Preise variieren je nach Region aufgrund länderspezifischer Kosten und anderer Faktoren."
+  wrong:
+    b: "Labels ändern keine Preise."
+    c: "Keine Auswirkungen auf die Kosten."
+    d: "Nur Organisation."

@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: zh-hans
+scenario: "内部应用程序通过 Logs Ingestion API 发送 JSON 事件，数据需要在工作区中拥有自己的表。"
+question: "表名的格式是什么？"
+options:
+  - { id: a, text: "名称必须以 Microsoft 开头" }
+  - { id: b, text: "不带后缀的任意名称" }
+  - { id: c, text: "名称必须以 _LOG 结尾" }
+  - { id: d, text: "名称以 _CL 结尾的自定义表" }
+explanation:
+  correct: "Log Analytics 工作区中的自定义日志表使用 _CL 后缀。"
+  wrong:
+    a: "该前缀保留给内置表。"
+    b: "自定义表需要后缀。"
+    c: "不符合命名约定。"

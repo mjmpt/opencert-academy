@@ -1,0 +1,31 @@
+id: aplus-q-0004
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A designer complains that colors shift when she looks at her laptop screen from the side."
+question: "Which panel type is most likely installed?"
+options:
+  - { id: a, text: "IPS" }
+  - { id: b, text: "OLED" }
+  - { id: c, text: "TN" }
+  - { id: d, text: "Mini-LED IPS" }
+answer: [c]
+explanation:
+  correct: "Twisted nematic panels are fast and cheap but shift color at angles."
+  wrong:
+    a: "IPS has wide viewing angles."
+    b: "OLED has wide viewing angles."
+    d: "Also wide angles."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

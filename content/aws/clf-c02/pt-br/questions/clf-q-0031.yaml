@@ -1,0 +1,20 @@
+id: clf-q-0031
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma codificação de vídeo roda por várias horas toda noite e é limitada pela velocidade da CPU.
+question: >
+  Qual família de instâncias do EC2 serve melhor?
+options:
+  - { id: a, text: "Memory optimized" }
+  - { id: b, text: "Storage optimized" }
+  - { id: c, text: "General purpose" }
+  - { id: d, text: "Compute optimized" }
+explanation:
+  correct: >
+    Instâncias compute optimized têm processadores de alto desempenho para trabalho limitado
+    por CPU, como processamento em lote e codificação de mídia.
+  wrong:
+    a: "Memory optimized serve para grandes volumes de dados em memória."
+    b: "Storage optimized serve para muito I/O de disco local."
+    c: "General purpose equilibra recursos e não é a melhor opção para um trabalho limitado por CPU."

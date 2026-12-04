@@ -1,0 +1,16 @@
+id: dva-q-0044
+exam: dva-c02
+lang: ko
+scenario: "Python 함수가 네이티브 코드가 포함된 라이브러리에 종속되어 있습니다. 개발자의 Mac에서는 작동하지만 Lambda에서는 가져오기(import) 오류로 실패합니다."
+question: "가장 좋은 해결책은 무엇입니까?"
+options:
+  - { id: a, text: "함수 메모리를 늘립니다." }
+  - { id: b, text: "sam build --use-container 등을 사용하여 Lambda와 유사한 환경에서 종속성을 빌드합니다." }
+  - { id: c, text: "비동기 호출로 전환합니다." }
+  - { id: d, text: "라이브러리를 환경 변수에 저장합니다." }
+explanation:
+  correct: "네이티브 라이브러리는 Lambda 런타임의 운영 체제 및 아키텍처에 맞게 컴파일되어야 하며, Lambda와 일치하는 컨테이너에서 빌드하면 이를 해결할 수 있습니다."
+  wrong:
+    a: "메모리는 다른 플랫폼용으로 빌드된 바이너리를 수정하지 못합니다."
+    c: "호출 유형과는 무관합니다."
+    d: "바이너리에는 적합하지 않습니다."

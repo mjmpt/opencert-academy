@@ -1,0 +1,31 @@
+id: dva-q-0071
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer adds userId as a metric dimension for a high-traffic service with millions of users."
+question: "What is the main problem?"
+options:
+  - { id: a, text: "Dimensions cannot hold strings" }
+  - { id: b, text: "The metric becomes high resolution" }
+  - { id: c, text: "Each user creates a separate metric, raising cost and making dashboards unusable" }
+  - { id: d, text: "CloudWatch rejects more than one dimension" }
+answer: [c]
+explanation:
+  correct: "Each unique dimension combination is its own metric. Keep high-cardinality values in logs or trace annotations."
+  wrong:
+    a: "They can."
+    b: "Resolution is a separate setting."
+    d: "Up to 30 dimensions are allowed."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html
+    title: "Amazon CloudWatch concepts"
+    checked: 2026-11-24
+    expect: ["namespace", "dimension"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

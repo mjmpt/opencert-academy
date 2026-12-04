@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: it
+scenario: "Uno script ha sovrascritto centinaia di foto in un contenitore blob."
+question: "Quale funzionalità, se abilitata in precedenza, consente di ripristinare il contenuto precedente?"
+options:
+  - { id: a, text: "Controllo delle versioni dei blob" }
+  - { id: b, text: "Livello Archive" }
+  - { id: c, text: "Firewall di archiviazione" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "Il controllo delle versioni dei blob conserva automaticamente le versioni precedenti quando i blob vengono sovrascritti."
+  wrong:
+    b: "Un livello tariffario."
+    c: "Controllo di rete."
+    d: "Per condivisioni file."

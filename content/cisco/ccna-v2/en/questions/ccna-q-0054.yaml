@@ -1,0 +1,31 @@
+id: ccna-q-0054
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team pilots an AI agent with access to its network devices."
+question: "Which control should apply first?"
+options:
+  - { id: a, text: "Full write access to all devices" }
+  - { id: b, text: "Read-only access, with human approval for any change" }
+  - { id: c, text: "Sharing the enable secret in the prompt" }
+  - { id: d, text: "Disabling device logging" }
+answer: [b]
+explanation:
+  correct: "Least privilege and human approval keep an agent's mistakes from becoming outages."
+  wrong:
+    a: "Too risky for a pilot."
+    c: "Secrets must never be shared."
+    d: "Logs are needed for audit."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns
+    title: "AI agent orchestration patterns (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

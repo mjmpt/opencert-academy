@@ -1,0 +1,19 @@
+id: aif-q-0067
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一家公司希望使用第二个大语言模型（LLM）对 2,000 条模型回答的正确性和实用性进行打分，并为每个分数提供解释说明，同时避免为全部样本雇佣人工评审员。
+question: >
+  哪项 Amazon Bedrock 评估方式最合适？
+options:
+  - { id: a, text: "对全部 2,000 条回答发起人工评估作业" }
+  - { id: b, text: "使用评判模型（Judge model）的模型评估作业" }
+  - { id: c, text: "使用 BLEU 评分" }
+  - { id: d, text: "使用 AWS Config 规则" }
+explanation:
+  correct: >
+    Bedrock 的评判模型评估使用另一个 LLM 对模型响应打分并生成评分理由，无需全面人工审核即可规模化完成评估。
+  wrong:
+    a: "人工评估需要审核人员逐条检查全部回答，不符合公司避免全面人工评审的要求。"
+    c: "BLEU 仅统计与参考文本的重叠词元，无法给出评分解释。"
+    d: "AWS Config 用于评估 AWS 资源配置合规性。"

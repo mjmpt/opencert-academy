@@ -1,0 +1,16 @@
+id: cissp-q-0169
+exam: isc2-cissp
+lang: de
+scenario: "Mehrere Webserver, die mit demselben Image gestartet wurden, weisen nach Monaten manueller Korrekturen unterschiedliche Einstellungen auf."
+question: "Was ist die beste langfristige Lösung?"
+options:
+  - { id: a, text: "Jeden Unterschied in einer Tabelle dokumentieren" }
+  - { id: b, text: "Nur bei einem Sicherheitsvorfall neu aufsetzen" }
+  - { id: c, text: "Mehr Administratoren Schreibzugriff geben" }
+  - { id: d, text: "Die Konfiguration anhand einer genehmigten Baseline automatisieren und auf Drift überwachen" }
+explanation:
+  correct: "Konfigurationsmanagement hält Systeme auf der genehmigten Baseline, erkennt Drift und leitet Änderungen durch einen Kontrollprozess."
+  wrong:
+    a: "Zeichnet Drift nur auf, behebt ihn aber nicht."
+    b: "Zu spät."
+    c: "Verschlimmert Drift."

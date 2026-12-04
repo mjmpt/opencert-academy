@@ -1,0 +1,31 @@
+id: az305-q-0044
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A licensing rule requires that a VM runs on physical servers not shared with other customers."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Spot VMs" }
+  - { id: b, text: "A proximity placement group" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "An availability set" }
+answer: [c]
+explanation:
+  correct: "Dedicated Host provides physical servers dedicated to one organization."
+  wrong:
+    a: "Shared capacity."
+    b: "Placement, not isolation."
+    d: "Spread, not isolation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts
+    title: "Azure Dedicated Hosts (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["dedicated host"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

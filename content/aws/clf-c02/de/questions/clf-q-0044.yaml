@@ -1,0 +1,16 @@
+id: clf-q-0044
+exam: clf-c02
+lang: de
+scenario: "Ein Bestellservice sendet jede Bestellung an einen Abrechnungsservice. Wenn die Abrechnung langsam ist, gehen Bestellungen verloren. Das Team möchte, dass Bestellungen sicher warten, bis die Abrechnung sie verarbeiten kann."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: "SQS ist eine Nachrichtenwarteschlange. Bestellungen warten in der Warteschlange, bis der Abrechnungsservice sie abruft, wodurch beide Services entkoppelt werden."
+  wrong:
+    a: "SNS sendet Nachrichten sofort an Abonnenten und puffert sie nicht für einen langsamen Empfänger."
+    b: "SES versendet E-Mails."
+    c: "X-Ray verfolgt Anfragen, um langsame Komponenten zu finden; es speichert keine Nachrichten."

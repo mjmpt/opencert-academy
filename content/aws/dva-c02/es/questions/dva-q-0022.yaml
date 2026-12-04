@@ -1,0 +1,16 @@
+id: dva-q-0022
+exam: dva-c02
+lang: es
+scenario: "Los usuarios suben desde el navegador archivos de hasta 2 GB. Las subidas a través de API Gateway y Lambda fallan por los límites de tamaño de la carga."
+question: "¿Cuál es el diseño recomendado?"
+options:
+  - { id: a, text: "Aumentar el límite de tamaño de carga de API Gateway" }
+  - { id: b, text: "Codificar el archivo en Base64 dentro de la solicitud" }
+  - { id: c, text: "Devolver una URL prefirmada de S3 y dejar que el navegador suba directamente a S3" }
+  - { id: d, text: "Guardar los archivos en DynamoDB" }
+explanation:
+  correct: "Una URL prefirmada permite que un cliente suba un objeto directamente a S3 durante un tiempo limitado, sin credenciales de AWS."
+  wrong:
+    a: "El límite no puede subirse hasta ese tamaño."
+    b: "Hace que la carga sea aún más grande."
+    d: "El tamaño máximo de un elemento está muy por debajo de 2 GB."

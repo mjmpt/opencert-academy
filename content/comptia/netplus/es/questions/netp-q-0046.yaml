@@ -1,0 +1,16 @@
+id: netp-q-0046
+exam: netplus
+lang: es
+scenario: "Alguien conectó dos puertos de pared con un cable y la red del piso colapsó por una tormenta de broadcast."
+question: "¿Qué función debió haberlo evitado?"
+options:
+  - { id: a, text: "DHCP snooping" }
+  - { id: b, text: "Espejo de puertos" }
+  - { id: c, text: "Tramas jumbo" }
+  - { id: d, text: "Spanning tree, con BPDU guard en los puertos de borde" }
+explanation:
+  correct: "STP bloquea las rutas redundantes, y BPDU guard apaga los puertos que reciben mensajes de conmutadores."
+  wrong:
+    a: "Detiene los servidores DHCP no autorizados."
+    b: "Copia el tráfico."
+    c: "Es una MTU más grande."

@@ -1,0 +1,16 @@
+id: clf-q-0076
+exam: clf-c02
+lang: de
+scenario: "Eine EC2-Instanz nutzt Instance Store für einen Cache und ein EBS-Volume für ihre Datenbank. Die Instanz wird für Wartungsarbeiten gestoppt und wieder gestartet."
+question: "Was geschieht mit den Daten?"
+options:
+  - { id: a, text: "Beide behalten ihre Daten" }
+  - { id: b, text: "Beide verlieren ihre Daten" }
+  - { id: c, text: "Die EBS-Daten bleiben erhalten; die Instance-Store-Daten gehen verloren" }
+  - { id: d, text: "Die Instance-Store-Daten werden automatisch nach S3 kopiert" }
+explanation:
+  correct: "Instance Store ist temporärer Speicher auf dem Host. EBS-Volumes behalten ihre Daten, wenn die Instanz gestoppt wird."
+  wrong:
+    a: "Instance-Store-Daten gehen verloren, wenn die Instanz gestoppt wird."
+    b: "EBS-Volumes bleiben unabhängig von der Instanz erhalten."
+    d: "Es erfolgt kein automatisches Kopieren."

@@ -1,0 +1,16 @@
+id: az900-q-0075
+exam: az-900
+lang: de
+scenario: "Der Datenverkehr einer Ticket-Website wächst am Tag des Vorverkaufs von Konzertkarten auf das Zehnfache an."
+question: "Welcher Cloud-Vorteil fängt dies ab?"
+options:
+  - { id: a, text: "Kostenvorhersehbarkeit" }
+  - { id: b, text: "Governance" }
+  - { id: c, text: "Verwaltbarkeit" }
+  - { id: d, text: "Skalierbarkeit" }
+explanation:
+  correct: "Skalierbarkeit fügt Ressourcen hinzu oder entfernt sie passend zur Nachfrage."
+  wrong:
+    a: "Betrifft nicht die Bewältigung von Last."
+    b: "Betrifft Regeln und Compliance."
+    c: "Betrifft die Verwaltung von Ressourcen."

@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: ja
+scenario: "リソースには `department=marketing` や `department=sales` のタグが付いていますが、AWS Cost Explorerで部署別にコストをグループ化できません。"
+question: "抜けている可能性が最も高い手順はどれですか。"
+options:
+  - { id: a, text: "タグを大文字で記述する必要がある" }
+  - { id: b, text: "Billingコンソールでタグキーをコスト配分タグとして有効化する必要がある" }
+  - { id: c, text: "部署ごとに個別のAWSリージョンを用意する必要がある" }
+  - { id: d, text: "先にSavings Plansを購入する必要がある" }
+explanation:
+  correct: "ユーザー定義タグは、Billing and Cost Managementコンソールでコスト配分タグとして有効化した後に初めてコストレポートに表示されます。"
+  wrong:
+    a: "タグの大文字・小文字は請求データに表示されるかどうかを制御しません。"
+    c: "部署別にコストを分類するためにリージョンを分ける必要はありません。"
+    d: "Savings Plansはタグによるレポート機能とは無関係です。"

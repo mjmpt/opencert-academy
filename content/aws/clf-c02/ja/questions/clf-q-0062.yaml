@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: ja
+scenario: "セキュリティ責任者が、すべてのAmazon EBSボリュームが暗号化されているかを継続的に記録し、ボリュームの状態がいつ変更されたかの履歴も確認したいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Configはリソースの設定履歴を記録し、ボリュームの暗号化を必須とするなどのルールに対してリソースを評価します。"
+  wrong:
+    a: "AWS CloudTrailはAPI呼び出しを記録するサービスであり、結果としての設定状態やルール準拠の評価は行いません。"
+    b: "Amazon CloudWatchはメトリクス、ログ、アラームを扱うサービスです。"
+    c: "AWS ArtifactはAWSのコンプライアンスレポートを提供するサービスです。"

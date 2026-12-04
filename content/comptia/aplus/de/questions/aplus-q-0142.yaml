@@ -1,0 +1,16 @@
+id: aplus-q-0142
+exam: aplus
+lang: de
+scenario: "Ein SOHO-Router leitet einen Port zu einer alten Webcam weiter und UPnP ist aktiviert."
+question: "Was sollte getan werden?"
+options:
+  - { id: a, text: "Die Portweiterleitung entfernen, UPnP deaktivieren und die Webcam isolieren oder ersetzen" }
+  - { id: b, text: "Weitere Portweiterleitungen für andere Geräte einrichten" }
+  - { id: c, text: "Die Webcam in die DMZ stellen" }
+  - { id: d, text: "Die SSID verbergen" }
+explanation:
+  correct: "Portweiterleitungen und UPnP machen interne Geräte von außen zugänglich."
+  wrong:
+    b: "Mehr Exposition."
+    c: "Vollständige Exposition."
+    d: "Unzusammenhängend."

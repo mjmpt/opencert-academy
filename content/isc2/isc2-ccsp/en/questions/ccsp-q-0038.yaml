@@ -1,0 +1,31 @@
+id: ccsp-q-0038
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial statement auditor needs assurance over a provider's controls relevant to financial reporting."
+question: "Which report fits?"
+options:
+  - { id: a, text: "SOC 1 Type II" }
+  - { id: b, text: "SOC 3" }
+  - { id: c, text: "ISO/IEC 27018 certificate" }
+  - { id: d, text: "CSA STAR self-assessment" }
+answer: [a]
+explanation:
+  correct: "SOC 1 reports cover controls relevant to financial reporting; Type II tests them over time."
+  wrong:
+    b: "Short public summary."
+    c: "Privacy in public cloud."
+    d: "Self-reported."
+sources:
+  - url: https://cloudsecurityalliance.org/star
+    title: "CSA STAR"
+    checked: 2026-11-24
+    expect: ["star"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0060
+exam: aif-c01
+lang: ko
+scenario: "프롬프트는 모델에 이메일을 분류하도록 요청하면서, 올바른 분류가 달린 예시 이메일 다섯 개를 함께 넣습니다."
+question: "이것은 어떤 기법입니까?"
+options:
+  - { id: a, text: "제로샷 프롬프팅(Zero-shot prompting)" }
+  - { id: b, text: "원샷 프롬프팅(Single-shot prompting)" }
+  - { id: c, text: "사고 연쇄 프롬프팅(Chain-of-thought prompting)" }
+  - { id: d, text: "퓨샷 프롬프팅(Few-shot prompting)" }
+explanation:
+  correct: "프롬프트에 입력과 출력의 예시를 여러 개 넣는 방식이 퓨샷 프롬프팅입니다."
+  wrong:
+    a: "제로샷은 예시를 전혀 주지 않습니다."
+    b: "원샷은 예시를 정확히 하나만 줍니다."
+    c: "사고 연쇄는 단계별 추론을 요구합니다."

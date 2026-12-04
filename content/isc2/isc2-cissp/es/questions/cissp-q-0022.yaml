@@ -1,0 +1,16 @@
+id: cissp-q-0022
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa quiere tener garantías de que un proveedor de nómina en la nube protege sus datos."
+question: "¿Qué evidencia es la MEJOR para solicitar?"
+options:
+  - { id: a, text: "Un folleto de marketing" }
+  - { id: b, text: "La lista de personal interno del proveedor" }
+  - { id: c, text: "Un informe reciente de auditoría independiente, como SOC 2 Tipo II, más las cláusulas de seguridad del contrato" }
+  - { id: d, text: "Una promesa por correo electrónico" }
+explanation:
+  correct: "Las certificaciones independientes sobre un periodo y los requisitos contractuales dan garantías reales sobre un proveedor."
+  wrong:
+    a: "No es una evidencia independiente."
+    b: "No es relevante para la eficacia de los controles."
+    d: "No es exigible ni verificable."

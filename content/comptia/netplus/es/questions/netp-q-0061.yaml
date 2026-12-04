@@ -1,0 +1,16 @@
+id: netp-q-0061
+exam: netplus
+lang: es
+scenario: "Una gráfica de monitoreo muestra 60 por ciento de utilización del enlace y el equipo se pregunta si eso es inusual."
+question: "¿Contra qué deben compararlo?"
+options:
+  - { id: a, text: "El documento de SLA" }
+  - { id: b, text: "La política de uso aceptable (AUP)" }
+  - { id: c, text: "La hoja de datos del fabricante" }
+  - { id: d, text: "Una línea base de rendimiento" }
+explanation:
+  correct: "Una línea base registra el rendimiento normal, para que se puedan reconocer las desviaciones."
+  wrong:
+    a: "Define compromisos, no el comportamiento normal."
+    b: "Son reglas para los usuarios."
+    c: "Muestra la capacidad máxima."

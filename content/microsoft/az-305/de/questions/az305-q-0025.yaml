@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: de
+scenario: "Finanzunterlagen in Blob Storage dürfen 7 Jahre lang nicht geändert oder gelöscht werden, auch nicht von Administratoren."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Unveränderbarer Speicher mit einer gesperrten zeitbasierten Aufbewahrungsrichtlinie" }
+  - { id: b, text: "Vorläufiges Löschen für 7 Tage" }
+  - { id: c, text: "Eine Ressourcensperre" }
+  - { id: d, text: "RBAC-Rolle Reader für alle" }
+explanation:
+  correct: "Eine gesperrte zeitbasierte Aufbewahrungsrichtlinie macht Blobs für den Zeitraum zu einmal schreibbar und vielfach lesbar."
+  wrong:
+    b: "Kurz, und Administratoren können weiterhin löschen."
+    c: "Schützt die Kontoressource, nicht den Inhalt der Blobs."
+    d: "Administratoren können die Daten weiterhin ändern."

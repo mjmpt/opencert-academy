@@ -1,0 +1,19 @@
+id: az900-q-0006
+exam: az-900
+lang: id
+scenario: >
+  Situs penjualan tiket berjalan di atas empat server web identik. Saat tiket konser mulai dijual, lalu lintas melonjak sepuluh kali lipat selama dua jam. Tim menginginkan lebih banyak server selama puncak beban dan lebih sedikit sesudahnya.
+question: >
+  Apakah nama dari penskalaan semacam ini?
+options:
+  - { id: a, text: "Scaling up, dengan memberikan lebih banyak CPU dan memori pada setiap server" }
+  - { id: b, text: "Scaling out, dengan menambahkan lebih banyak instans server" }
+  - { id: c, text: "Geo-replication, dengan menyalin situs ke region lain" }
+  - { id: d, text: "High availability, dengan menempatkan server di availability zones" }
+explanation:
+  correct: >
+    Menambah atau menghapus instans agar sesuai dengan permintaan adalah penskalaan horizontal, yang juga disebut scaling out dan in. Ini adalah salah satu manfaat skalabilitas dari cloud.
+  wrong:
+    a: Scaling up (penskalaan vertikal) mengubah ukuran setiap server, bukan jumlah server.
+    c: Menyalin ke region lain berkaitan dengan ketahanan dan latensi, bukan untuk menangani lonjakan dua jam.
+    d: Availability zones melindungi dari kegagalan pusat data. Zona tersebut tidak menambah kapasitas selama lonjakan beban.

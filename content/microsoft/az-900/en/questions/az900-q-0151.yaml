@@ -1,0 +1,31 @@
+id: az900-q-0151
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new admin wants a graphical, browser-based way to create resources and build dashboards."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "The Azure portal" }
+  - { id: c, text: "ARM template JSON" }
+  - { id: d, text: "AzCopy" }
+answer: [b]
+explanation:
+  correct: "The Azure portal is a web-based graphical console with dashboards."
+  wrong:
+    a: "Command line."
+    c: "Code."
+    d: "Data copy."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: "What is Azure Resource Manager? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["resource group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

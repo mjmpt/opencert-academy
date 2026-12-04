@@ -1,0 +1,16 @@
+id: cdl-q-0054
+exam: gcp-cdl
+lang: fr
+scenario: "Une application de VTC doit compter chaque minute les demandes de course par quartier, à partir d'événements envoyés par des millions de téléphones."
+question: "Quelle paire de produits forme le cœur de ce pipeline de streaming ?"
+options:
+  - { id: a, text: "Cloud Storage Archive et Looker" }
+  - { id: b, text: "Pub/Sub pour ingérer les événements et Dataflow pour les traiter" }
+  - { id: c, text: "Cloud SQL et Certificate Manager" }
+  - { id: d, text: "Instantanés Compute Engine et BigQuery Omni" }
+explanation:
+  correct: "Pub/Sub reçoit les messages d'événements à grande échelle, et Dataflow les traite en mode streaming avant d'écrire les résultats dans un stockage comme BigQuery."
+  wrong:
+    a: "Archive sert aux données rarement lues, et non aux événements en direct."
+    c: "Aucun de ces deux produits n'ingère ni ne traite de flux."
+    d: "Les instantanés sauvegardent des disques ; Omni interroge d'autres clouds."

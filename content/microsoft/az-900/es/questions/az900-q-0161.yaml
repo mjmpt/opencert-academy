@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: es
+scenario: "Advisor recomienda apagar una VM que tuvo un uso promedio de CPU del 2% durante dos semanas."
+question: "¿Qué categoría de Advisor es esta?"
+options:
+  - { id: a, text: "Costo" }
+  - { id: b, text: "Confiabilidad" }
+  - { id: c, text: "Seguridad" }
+  - { id: d, text: "Excelencia operativa" }
+explanation:
+  correct: "Cambiar el tamaño o apagar los recursos poco usados es una recomendación de costo."
+  wrong:
+    b: "Trata de la continuidad."
+    c: "Trata de las amenazas."
+    d: "Trata de la eficiencia de los procesos."

@@ -1,0 +1,31 @@
+id: ccna-q-0020
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A standalone (autonomous) access point bridges three SSIDs to three different VLANs."
+question: "How should its switch port be configured?"
+options:
+  - { id: a, text: "As an access port in the management VLAN" }
+  - { id: b, text: "As a trunk carrying the client VLANs and the management VLAN" }
+  - { id: c, text: "As a routed port" }
+  - { id: d, text: "With port security maximum 1" }
+answer: [b]
+explanation:
+  correct: "A standalone AP bridges each SSID to a VLAN locally, so it needs an 802.1Q trunk with those VLANs."
+  wrong:
+    a: "A standalone AP needs all client VLANs."
+    c: "The AP bridges at Layer 2."
+    d: "Many client MACs appear behind the AP."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/concept/interfaces-802-1q-vlans-overview.html
+    title: "802.1Q VLANs overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["802.1Q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

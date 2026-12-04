@@ -1,0 +1,148 @@
+---
+id: aplus-l-2-4.8
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.8]
+lang: en
+title: "Scripting basics for support technicians"
+summary: "What scripts are used for in IT support, how the common script types (batch, PowerShell, Bash, Python, JavaScript, VBScript) differ, basic scripting concepts such as variables, loops and conditions, and the risks of running scripts."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/scripting/overview
+    title: "What is PowerShell (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["powershell"]
+  - url: https://www.man7.org/linux/man-pages/man1/bash.1.html
+    title: "bash(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["bash"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy
+    title: "robocopy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["robocopy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
+
+## Scenario
+
+Every Monday, a help desk technician spends an hour checking free disk space on 40 PCs, restarting a stuck print service on two print servers and copying a log folder to the file server. A senior colleague suggests "just script it". The technician has never written a script and worries about breaking something. This lesson covers what scripts can do, the main script types and how to use them safely.
+
+## What you need to know
+
+### Why script
+
+Scripts automate repeated tasks so they run the same way every time, faster and with fewer mistakes. Common uses:
+
+- **Basic automation**: routine maintenance and cleanup.
+- **Restarting machines or services** on a schedule or after a check.
+- **Remapping network drives** and installing printers at sign-in.
+- **Installing applications** silently.
+- **Automated backups** and file copies.
+- **Gathering information and data**: inventory, disk space, installed software.
+- **Initiating updates**.
+
+### Script file types
+
+| Extension | Language | Runs on | Typical use |
+|---|---|---|---|
+| `.bat` / `.cmd` | Windows batch | Windows Command Prompt | Simple sequences of commands |
+| `.ps1` | PowerShell | Windows (and PowerShell 7 on macOS, Linux) | Windows administration, objects, remoting |
+| `.sh` | Bash or other shells | Linux, macOS | Linux and macOS administration |
+| `.py` | Python | Any OS with Python installed | Cross-platform automation, data processing |
+| `.js` | JavaScript | Browsers, Node.js, Windows Script Host | Web pages, automation |
+| `.vbs` | VBScript | Windows (legacy) | Older login scripts; being phased out |
+
+### Basic concepts
+
+- **Variables** store values: `$freeGB = 12` (PowerShell), `FREE=12` (Bash).
+- **Data types**: strings (text), integers, floating-point numbers, booleans (true/false), arrays or lists.
+- **Conditions** make decisions: `if ($freeGB -lt 10) { ... }`.
+- **Loops** repeat actions: `foreach ($pc in $computers) { ... }`, `for i in 1 2 3; do ...; done`.
+- **Comments** explain the code: `#` in PowerShell, Bash and Python; `REM` or `::` in batch; `//` in JavaScript; `'` in VBScript.
+- **Environment variables** hold system values: `%USERNAME%` (batch), `$env:USERNAME` (PowerShell), `$HOME` (Bash).
+
+### Risks and safe practice
+
+- **Unintended changes**: a script can delete or change many files or settings in seconds.
+- **Browser or system crashes** from scripts that use too many resources.
+- **Malware**: scripts from unknown sources can contain malicious code. Do not run scripts you do not understand.
+- **Mishandled credentials**: never store passwords in plain text inside scripts; use secure credential stores or managed identities.
+- **Execution policy**: PowerShell's execution policy controls which scripts can run; organizations often allow only signed scripts.
+
+Safe practice: test in a lab or on one device first, use `-WhatIf` where available, add logging, keep scripts in version control or a shared library with comments, and have scripts reviewed before wide use.
+
+### Scripts and security tools
+
+Security tools watch scripts closely because attackers use them too. Endpoint protection may block a legitimate script that downloads files, changes many registry keys or runs encoded commands. If a script you wrote is blocked, do not disable protection: sign the script, ask the security team to review it, and use an approved exception if they agree. PowerShell logging (script block and transcription logs) records what scripts ran, which helps both troubleshooting and investigations. Keep scripts readable: avoid encoded or compressed commands in your own work, because they look exactly like malware to reviewers and tools.
+
+### Where scripts live
+
+Store team scripts in a shared repository with version history, a short description at the top of each file (purpose, author, date, required rights), and a change note for every update. Version control shows who changed what and lets you roll back a broken change quickly.
+
+## How it works in practice
+
+A PowerShell script for the Monday checks:
+
+```text
+# Monday-Checks.ps1  - checks disk space, restarts print spooler, copies logs
+$computers = Get-Content "C:\Scripts\pcs.txt"
+foreach ($pc in $computers) {
+    $disk = Get-CimInstance Win32_LogicalDisk -ComputerName $pc -Filter "DeviceID='C:'"
+    $freeGB = [math]::Round($disk.FreeSpace / 1GB, 1)
+    if ($freeGB -lt 10) {
+        Write-Output "$pc low disk: $freeGB GB free"
+    }
+}
+foreach ($srv in "PRINT01", "PRINT02") {
+    Invoke-Command -ComputerName $srv -ScriptBlock { Restart-Service Spooler }
+}
+robocopy "D:\AppLogs" "\\fs01\logs\$(Get-Date -Format yyyy-MM-dd)" /e /r:2 /w:5
+```
+
+Test it against two PCs first, then schedule it with **Task Scheduler** under a service account with only the rights it needs. Review the output each Monday instead of doing the checks by hand.
+
+The same disk check on Linux in Bash:
+
+```text
+#!/bin/bash
+# warn when root file system use is above 90 percent
+use=$(df / --output=pcent | tail -1 | tr -dc '0-9')
+if [ "$use" -gt 90 ]; then
+  echo "$(hostname): root file system ${use}% full"
+fi
+```
+
+### Reading scripts you find
+
+You will often meet scripts written by others: login scripts, scheduled maintenance jobs, vendor install scripts. Before running or changing one, read it top to bottom, identify what it changes (files, registry, services, accounts), check where it gets input from, and look for hard-coded passwords or paths. Ask the owner if anything is unclear. This habit also helps during incidents, because attackers often use scripts, and recognizing suspicious commands is part of a technician's job.
+
+Start small: automate one repeated task, run it alongside the manual process for a few weeks, and compare the results. When the script proves reliable, retire the manual step and record in the team's documentation that the task is now automated and where its logs are.
+
+Share the script with the team and explain it in a short demo, so others can run, review and maintain it with confidence.
+
+## Common pitfalls
+
+- **Running scripts from the internet** without reading them.
+- **Testing on production first.**
+- **Hard-coding passwords** in scripts.
+- **No logging**, so failures go unnoticed.
+- **Using broad admin accounts** to run scheduled scripts.
+- **Disabling execution policy entirely** instead of signing scripts.
+
+## Exam focus
+
+- Identify script file types: .bat, .ps1, .vbs, .sh, .js, .py.
+- Explain use cases: automation, restarts, drive mapping, installs, backups, data gathering, updates.
+- Know basic concepts: variables, data types, conditions, loops, comments, environment variables.
+- Recognize risks: unintended changes, crashes, malware, credential handling, execution policy.
+
+## Summary
+
+- Scripts make repeated tasks fast and consistent.
+- Choose the language for the platform: batch or PowerShell on Windows, Bash on Linux and macOS, Python across platforms.
+- Variables, conditions and loops are the core building blocks.
+- Test on one device, log results, and never store passwords in scripts.
+- Read and understand scripts before running them.

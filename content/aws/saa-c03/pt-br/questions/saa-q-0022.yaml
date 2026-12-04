@@ -1,0 +1,16 @@
+id: saa-q-0022
+exam: saa-c03
+lang: pt-br
+scenario: "Uma camada web roda em duas instâncias EC2 em uma única AZ, sem load balancer. A falha de uma instância corta a capacidade pela metade até alguém consertar."
+question: "O que melhora mais a disponibilidade?"
+options:
+  - { id: a, text: "Instâncias maiores" }
+  - { id: b, text: "Mais instâncias na mesma AZ" }
+  - { id: c, text: "Um grupo de Auto Scaling em várias AZs atrás de um load balancer com health checks" }
+  - { id: d, text: "Endereços Elastic IP em cada instância" }
+explanation:
+  correct: "Um grupo de Auto Scaling entre AZs substitui instâncias com problema automaticamente, e o load balancer só envia tráfego para destinos saudáveis."
+  wrong:
+    a: "Continua em uma AZ e com recuperação manual."
+    b: "Continua vulnerável à falha da AZ."
+    d: "IPs estáticos não acrescentam redundância."

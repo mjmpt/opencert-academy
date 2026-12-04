@@ -1,0 +1,16 @@
+id: netp-q-0065
+exam: netplus
+lang: pt-br
+scenario: "Um analista precisa capturar todo o tráfego de uma porta de servidor para solucionar um problema."
+question: "Qual recurso do switch permite que um notebook de captura veja esse tráfego?"
+options:
+  - { id: a, text: "Segurança de porta" }
+  - { id: b, text: "Spanning tree" }
+  - { id: c, text: "Agregação de links" }
+  - { id: d, text: "Espelhamento de porta (SPAN)" }
+explanation:
+  correct: "O espelhamento de porta copia o tráfego de uma porta ou VLAN para uma porta de monitoramento."
+  wrong:
+    a: "Limita os MACs."
+    b: "Prevenção de laços."
+    c: "Agrupa links."

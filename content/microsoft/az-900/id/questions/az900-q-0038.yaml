@@ -1,0 +1,19 @@
+id: az900-q-0038
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan distribusi harus meninggalkan ruang servernya dalam enam minggu. Perusahaan memiliki 25 server yang menjalankan campuran aplikasi lini bisnis (line-of-business apps) lama. Tidak ada waktu untuk menulis ulang apa pun, sehingga server harus dipindahkan ke Azure dengan sesedikit mungkin perubahan.
+question: >
+  Jenis layanan cloud manakah yang sesuai dengan migrasi ini?
+options:
+  - { id: a, text: "Infrastructure as a service (IaaS)" }
+  - { id: b, text: "Platform as a service (PaaS)" }
+  - { id: c, text: "Software as a service (SaaS)" }
+  - { id: d, text: "Serverless functions" }
+explanation:
+  correct: >
+    Memindahkan server yang ada ke virtual machine cloud dengan sedikit atau tanpa perubahan adalah migrasi lift-and-shift, kasus penggunaan IaaS klasik. Perusahaan mempertahankan kendali atas sistem operasi dan aplikasi, seperti yang mereka miliki on-premises.
+  wrong:
+    b: PaaS akan mengharuskan penyesuaian aplikasi ke platform terkelola, yang mana tidak ada waktu untuk melakukannya.
+    c: SaaS menggantikan aplikasi dengan produk jadi. Ini adalah aplikasi milik perusahaan itu sendiri.
+    d: Serverless functions menjalankan potongan kecil kode yang digerakkan oleh peristiwa (event-driven), bukan seluruh server yang sudah ada.

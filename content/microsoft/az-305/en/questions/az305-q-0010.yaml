@@ -1,0 +1,31 @@
+id: az305-q-0010
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "TLS certificates for 40 web apps expire at different times and outages happened when renewals were missed."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Store certificates in Azure Key Vault with automatic renewal from an integrated CA and reference them from the apps" }
+  - { id: b, text: "Email reminders to the admins" }
+  - { id: c, text: "Store certificates in a file share" }
+  - { id: d, text: "Use self-signed certificates" }
+answer: [a]
+explanation:
+  correct: "Key Vault manages certificate lifecycle, including auto-renewal with integrated certificate authorities, and services such as App Service can use them."
+  wrong:
+    b: "Manual and error-prone."
+    c: "No lifecycle management."
+    d: "Not trusted by browsers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates
+    title: "About Azure Key Vault certificates (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

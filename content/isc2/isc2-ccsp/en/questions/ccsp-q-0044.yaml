@@ -1,0 +1,31 @@
+id: ccsp-q-0044
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company negotiates contracts with three cloud providers and offers its customers one integrated catalog. It does not run any infrastructure itself."
+question: "In the ISO/IEC 22123-1 (formerly 17788) role model, what is this company?"
+options:
+  - { id: a, text: "A cloud service customer" }
+  - { id: b, text: "A cloud service partner acting as a broker" }
+  - { id: c, text: "A cloud service user" }
+  - { id: d, text: "A cloud auditor only" }
+answer: [b]
+explanation:
+  correct: "ISO/IEC 22123-1 (formerly 17788) places brokers and auditors under the cloud service partner role, which supports providers or customers."
+  wrong:
+    a: "The customer consumes services."
+    c: "A user is a person or entity acting for a customer."
+    d: "Auditors assess services; they do not resell them."
+sources:
+  - url: https://www.iso.org/standard/82758.html
+    title: "ISO/IEC 22123-1:2023, Cloud computing: Vocabulary (replaces ISO/IEC 17788:2014)"
+    checked: 2026-11-27
+    expect: ["22123"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

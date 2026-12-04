@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: de
+scenario: "Eine Datenbank-Verbindungszeichenfolge wurde in einem öffentlichen Code-Repository gefunden."
+question: "Wo sollten solche Geheimnisse gespeichert werden?"
+options:
+  - { id: a, text: "In Anwendungseinstellungsdateien" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Netzwerksicherheitsgruppen" }
+explanation:
+  correct: "Key Vault speichert Geheimnisse, Schlüssel und Zertifikate mit Zugriffssteuerung und Protokollierung."
+  wrong:
+    a: "Leicht offenzulegen."
+    c: "Dienst für Remotezugriff."
+    d: "Netzwerkfilterung."

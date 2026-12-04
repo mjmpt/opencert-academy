@@ -1,0 +1,16 @@
+id: saa-q-0048
+exam: saa-c03
+lang: ko
+scenario: "IAM 정책은 s3:DeleteObject를 허용하지만, 계정에 적용된 SCP는 이를 거부합니다."
+question: "해당 계정의 사용자에게 적용되는 결과는 무엇입니까?"
+options:
+  - { id: a, text: "IAM 정책이 허용하므로 허용됩니다" }
+  - { id: b, text: "루트 사용자에게만 허용됩니다" }
+  - { id: c, text: "버킷 리전에 따라 다릅니다" }
+  - { id: d, text: "거부됩니다" }
+explanation:
+  correct: "SCP에 포함된 명시적 거부를 포함한 모든 명시적 거부는 허용 규칙보다 우선합니다."
+  wrong:
+    a: "SCP는 최대 허용 권한을 설정합니다."
+    b: "SCP는 멤버 계정의 루트 사용자도 제한합니다."
+    c: "관련이 없습니다."

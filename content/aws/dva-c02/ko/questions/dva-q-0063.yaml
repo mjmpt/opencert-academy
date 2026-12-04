@@ -1,0 +1,16 @@
+id: dva-q-0063
+exam: dva-c02
+lang: ko
+scenario: "인스턴스 4개로 구성된 Elastic Beanstalk 환경은 다운타임 없이, 용량을 줄이지 않고, 추가 비용을 가장 적게 들이며 배포해야 합니다."
+question: "어떤 배포 정책이 맞습니까?"
+options:
+  - { id: a, text: "Rolling with additional batch" }
+  - { id: b, text: "All at once" }
+  - { id: c, text: "Rolling" }
+  - { id: d, text: "Immutable" }
+explanation:
+  correct: "추가 배치를 사용한 롤링은 인스턴스 배치를 하나 더 먼저 시작하므로, 롤링 업데이트 중에도 전체 용량이 유지됩니다."
+  wrong:
+    b: "다운타임이 발생합니다."
+    c: "배포 중 용량이 줄어듭니다."
+    d: "용량은 유지되지만 새 인스턴스 세트 전체를 시작하므로 비용이 더 듭니다."

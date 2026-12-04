@@ -1,0 +1,16 @@
+id: cc-q-0033
+exam: isc2-cc
+lang: de
+scenario: "Die Website eines Unternehmens ist jeden Abend nicht mehr erreichbar. Die Protokolle zeigen gewaltige Mengen an Anfragen von tausenden verschiedenen IP-Adressen weltweit."
+question: "Um welchen Angriff handelt es sich am wahrscheinlichsten?"
+options:
+  - { id: a, text: "Man-in-the-Middle" }
+  - { id: b, text: "Phishing" }
+  - { id: c, text: "Distributed Denial of Service (DDoS)" }
+  - { id: d, text: "SQL-Injection" }
+explanation:
+  correct: "Ein DDoS-Angriff überflutet einen Dienst aus vielen Quellen, häufig über ein Botnetz, um ihn nicht mehr verfügbar zu machen."
+  wrong:
+    a: "Dabei wird Datenverkehr abgefangen, nicht der Server überflutet."
+    b: "Phishing zielt über Nachrichten auf Menschen ab."
+    d: "Dabei wird die Datenbank über manipulierte Eingaben angegriffen, nicht über das Anfragevolumen."

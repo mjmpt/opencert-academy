@@ -1,0 +1,16 @@
+id: ccsp-q-0145
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Kunde möchte Nachweise dafür, dass die Kontrollen eines Anbieters in den letzten zwölf Monaten wirksam funktioniert haben, und nicht nur dafür, dass sie gut konzipiert wurden."
+question: "Welcher Bericht passt?"
+options:
+  - { id: a, text: "Ein SOC 2 Type 1-Bericht" }
+  - { id: b, text: "Ein SOC 3-Marketingsiegel" }
+  - { id: c, text: "Ein Selbstauskunftsfragebogen" }
+  - { id: d, text: "Ein SOC 2 Type 2-Bericht" }
+explanation:
+  correct: "Type 2-Berichte decken die Wirksamkeit der Kontrollen im Betrieb über einen bestimmten Zeitraum ab."
+  wrong:
+    a: "Nur Konzeption zu einem Stichtag."
+    b: "Allgemeine Zusammenfassung ohne Testdetails."
+    c: "Nicht unabhängig."

@@ -1,0 +1,23 @@
+id: az900-q-0031
+exam: az-900
+lang: pt-br
+scenario: >
+  Um encarregado de proteção de dados pede uma lista de todos os lugares que
+  guardam o CPF dos clientes: bancos Azure SQL, uma conta de armazenamento, um SQL
+  Server local e um bucket do Amazon S3.
+question: >
+  Qual serviço consegue verificar e classificar os dados em todas essas fontes?
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Bloqueios de recursos" }
+  - { id: d, text: "Azure Monitor" }
+explanation:
+  correct: >
+    O Microsoft Purview monta um mapa de dados verificando fontes no Azure, no
+    ambiente local e em outras nuvens, e classifica dados sensíveis como documentos
+    de identidade.
+  wrong:
+    b: "O Azure Policy verifica configurações de recursos, como regiões ou SKUs permitidos. Ele não olha dentro dos dados."
+    c: "Bloqueios de recursos impedem exclusão ou alteração de recursos. Eles não descobrem dados."
+    d: "O Azure Monitor coleta métricas e logs de desempenho e integridade, não classificação de dados."

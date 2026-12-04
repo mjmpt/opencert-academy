@@ -1,0 +1,16 @@
+id: cissp-q-0031
+exam: isc2-cissp
+lang: es
+scenario: "Un minorista decide por qué y cómo se tratan los datos de sus clientes; un proveedor de correo en la nube envía boletines siguiendo sus instrucciones."
+question: "Según los términos del RGPD, ¿qué es el proveedor de correo en la nube?"
+options:
+  - { id: a, text: "Responsable del tratamiento (controlador)" }
+  - { id: b, text: "Encargado del tratamiento (procesador)" }
+  - { id: c, text: "Interesado" }
+  - { id: d, text: "Propietario de los datos" }
+explanation:
+  correct: "Un encargado trata los datos personales por cuenta del responsable y siguiendo sus instrucciones."
+  wrong:
+    a: "El minorista decide la finalidad y los medios."
+    c: "Ese es el cliente."
+    d: "Es un rol de negocio dentro del minorista."

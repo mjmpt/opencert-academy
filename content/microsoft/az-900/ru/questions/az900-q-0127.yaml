@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: ru
+scenario: "Старое приложение, перенесенное на виртуальную машину Azure, требует присоединения к домену, LDAP и Kerberos, но команда не хочет запускать контроллеры домена."
+question: "Что им следует использовать?"
+options:
+  - { id: a, text: "Условный доступ" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra Domain Services предоставляет управляемый домен с классическими функциями Active Directory."
+  wrong:
+    a: "Политики входа."
+    b: "Внешние пользователи."
+    d: "Разрешения для ресурсов."

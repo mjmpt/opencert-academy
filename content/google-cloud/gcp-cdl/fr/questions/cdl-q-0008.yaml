@@ -1,0 +1,16 @@
+id: cdl-q-0008
+exam: gcp-cdl
+lang: fr
+scenario: "Un supermarché utilise les données d'achat collectées grâce à son propre programme de carte de fidélité."
+question: "De quel type de données s'agit-il ?"
+options:
+  - { id: a, text: "Données de troisième partie" }
+  - { id: b, text: "Données de deuxième partie" }
+  - { id: c, text: "Données de première partie" }
+  - { id: d, text: "Données non structurées" }
+explanation:
+  correct: "Les données de première partie sont collectées directement par l'organisation auprès de ses propres clients."
+  wrong:
+    a: "Les données de troisième partie proviennent de sources externes sans lien direct avec le client."
+    b: "Les données de deuxième partie sont les données de première partie d'une autre entreprise, partagées avec vous."
+    d: "Des registres d'achat sous forme de tables sont structurés."

@@ -1,0 +1,16 @@
+id: clf-q-0068
+exam: clf-c02
+lang: ko
+scenario: "빌린 노트북을 쓰는 관리자가 소프트웨어를 설치할 수 없는 상태에서 AWS CLI 명령 몇 개를 바로 실행해야 합니다."
+question: "어떤 옵션이 맞습니까?"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "AWS CloudFormation 변경 세트" }
+  - { id: d, text: "AWS SDK" }
+explanation:
+  correct: "AWS CloudShell은 AWS CLI가 이미 준비되어 있고 콘솔 사용자로 로그인된 상태로 제공되는 브라우저 기반 셸입니다."
+  wrong:
+    a: "이것은 네트워크 연결이며, 명령줄이 아닙니다."
+    c: "변경 세트는 스택 업데이트를 미리 보여 줍니다."
+    d: "SDK는 애플리케이션 코드를 위한 라이브러리입니다."

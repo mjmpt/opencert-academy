@@ -1,0 +1,17 @@
+id: aif-q-0056
+exam: aif-c01
+lang: ar
+scenario: "تريد فريق علوم بيانات نشر نموذج ذو أوزان مفتوحة وضبطه دقيقاً داخل بيئة SageMaker AI الخاصة به، مع التحكم في مثيلات نقاط النهاية."
+question: "ما هي ميزة AWS التي تتطابق مع هذا المتطلب؟"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+answer: [d]
+explanation:
+  correct: "يقدم SageMaker JumpStart نماذج مدربة مسبقاً ونماذج مفتوحة يمكنك نشرها وضبطها بدقة على نقاط نهاية SageMaker AI التي تتحكم فيها."
+  wrong:
+    a: "Polly مخصص لتحويل النص إلى كلام."
+    b: "يوفر Artifact تقارير الامتثال."
+    c: "تقوم حواجز الحماية (Guardrails) بتصفية المحتوى؛ وهي لا تنشر النماذج."

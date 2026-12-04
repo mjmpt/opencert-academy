@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: zh-hant
+scenario: "資安主管希望持續記錄每個 EBS 磁碟區是否已加密，並保留歷史紀錄，顯示磁碟區狀態何時發生變化。"
+question: "哪一項服務符合這項需求？"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Config 會記錄資源的組態歷史，並依規則評估資源，例如要求磁碟區必須加密。"
+  wrong:
+    a: "CloudTrail 記錄 API 呼叫，而不是最終的組態狀態與規則合規情況。"
+    b: "CloudWatch 負責指標、日誌與警示。"
+    c: "Artifact 提供 AWS 的合規報告。"

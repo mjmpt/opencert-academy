@@ -1,0 +1,31 @@
+id: aif-q-0048
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support assistant must find manual passages that mean the same as a user's question, even when they share no keywords."
+question: "Which concept makes this possible?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "Tokenization" }
+  - { id: c, text: "Stop sequences" }
+  - { id: d, text: "Embeddings stored as vectors and searched by similarity" }
+answer: [d]
+explanation:
+  correct: "Embeddings represent meaning as vectors; similar meanings produce nearby vectors, so a similarity search finds related passages without shared keywords."
+  wrong:
+    a: "Temperature controls randomness of generated text, not search."
+    b: "Tokens are text units; they do not capture meaning similarity by themselves."
+    c: "Stop sequences end generation."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-24
+    expect: ["embeddings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

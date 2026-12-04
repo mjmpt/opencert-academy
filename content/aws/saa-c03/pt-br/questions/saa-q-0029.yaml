@@ -1,0 +1,16 @@
+id: saa-q-0029
+exam: saa-c03
+lang: pt-br
+scenario: "Centenas de funções Lambda simultâneas abrem conexões com um banco RDS PostgreSQL nos picos e esgotam o limite de conexões."
+question: "O que deve ser acrescentado?"
+options:
+  - { id: a, text: "Mais memória para o Lambda" }
+  - { id: b, text: "DynamoDB Accelerator (DAX)" }
+  - { id: c, text: "Apenas uma read replica" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "O RDS Proxy agrupa e compartilha conexões com o banco, protegendo-o das avalanches de conexões."
+  wrong:
+    a: "Memória não reduz conexões."
+    b: "O DAX é para o DynamoDB."
+    c: "Réplicas ajudam nas leituras, mas as conexões de muitas funções continuam se acumulando."

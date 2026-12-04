@@ -1,0 +1,16 @@
+id: aplus-q-0036
+exam: aplus
+lang: ja
+scenario: "リンクが 1 Gbps ではなく 100 Mbps でネゴシエートされています。ケーブルテスターでは 7 番と 8 番ピンで断線が示されました。"
+question: "それでも 100 Mbps で動作しているのはなぜですか。"
+options:
+  - { id: a, text: "100 Mbps は光ファイバを使用するため" }
+  - { id: b, text: "スイッチがハブであるため" }
+  - { id: c, text: "NIC が故障しているため" }
+  - { id: d, text: "100BASE-TX は 2 ペアのみを使用するのに対し、1000BASE-T は 4 ペアすべてを必要とするため" }
+explanation:
+  correct: "1 ペアが損傷するとリンク速度が Fast Ethernet に低下することがよくあります。ケーブルを再成端してください。"
+  wrong:
+    a: "銅線を使用します。"
+    b: "無関係です。"
+    c: "テスターがケーブルの障害を検出しています。"

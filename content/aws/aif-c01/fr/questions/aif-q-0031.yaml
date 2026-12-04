@@ -1,0 +1,16 @@
+id: aif-q-0031
+exam: aif-c01
+lang: fr
+scenario: "Un auditeur demande un seul document décrivant l'usage prévu d'un modèle de crédit, ses données d'entraînement, ses résultats d'évaluation et sa notation de risque."
+question: "Quelle fonctionnalité AWS convient ?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "SageMaker Model Cards documentent au même endroit la finalité, les données, l'évaluation et le risque d'un modèle, pour la gouvernance."
+  wrong:
+    b: "CloudTrail journalise l'activité des API."
+    c: "Knowledge Bases alimente le RAG."
+    d: "Polly est un service de synthèse vocale."

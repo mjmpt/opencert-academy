@@ -1,0 +1,31 @@
+id: ccsp-q-0070
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A discovery scan covered all production databases and found no unprotected personal data in unexpected places."
+question: "Which location is most often missed by such scans?"
+options:
+  - { id: a, text: "The production tables already scanned" }
+  - { id: b, text: "The application source code repository" }
+  - { id: c, text: "Database snapshots, backups and exported copies" }
+  - { id: d, text: "The load balancer configuration" }
+answer: [c]
+explanation:
+  correct: "Snapshots, backups and exports hold the same data and are easy to forget in discovery scope."
+  wrong:
+    a: "These were covered."
+    b: "Possible, but a smaller risk for bulk data."
+    d: "Holds no customer data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "NIST SP 800-122"
+    checked: 2026-11-24
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

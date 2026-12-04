@@ -1,0 +1,31 @@
+id: cissp-q-0147
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Individually, a list of shipping dates and a list of warehouse addresses are not sensitive. Together they reveal military deployment plans."
+question: "Which issue does this describe?"
+options:
+  - { id: a, text: "Covert channel" }
+  - { id: b, text: "Polyinstantiation" }
+  - { id: c, text: "Aggregation" }
+  - { id: d, text: "Race condition" }
+answer: [c]
+explanation:
+  correct: "Aggregation is combining lower-sensitivity items to produce information of higher sensitivity. Inference is a related attack that deduces the secret."
+  wrong:
+    a: "A hidden communication path."
+    b: "A defense that stores several versions."
+    d: "A timing flaw."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/aggregation
+    title: "Aggregation (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

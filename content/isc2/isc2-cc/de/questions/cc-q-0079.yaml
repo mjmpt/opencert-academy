@@ -1,0 +1,16 @@
+id: cc-q-0079
+exam: isc2-cc
+lang: de
+scenario: "Ein Server verwendet RAID 1-Spiegelung. Ransomware verschlüsselt seine Dateien."
+question: "Warum hilft RAID in diesem Fall nicht?"
+options:
+  - { id: a, text: "Die Spiegelung kopiert die verschlüsselten Dateien sofort auf beide Datenträger; RAID bietet Redundanz, kein Backup" }
+  - { id: b, text: "RAID fällt bei Ransomware immer aus" }
+  - { id: c, text: "RAID schützt nur den Netzwerkverkehr" }
+  - { id: d, text: "RAID 1 bietet keine Redundanz" }
+explanation:
+  correct: "Redundanz schützt vor dem Ausfall von Hardwarekomponenten; Backups schützen vor Datenbeschädigung und Datenverlust."
+  wrong:
+    b: "RAID funktioniert dabei genau wie vorgesehen."
+    c: "RAID schützt vor dem Ausfall von Festplatten, nicht vor Netzwerkangriffen."
+    d: "RAID 1 spiegelt Daten und bietet Redundanz."

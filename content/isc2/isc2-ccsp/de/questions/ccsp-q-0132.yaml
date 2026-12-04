@@ -1,0 +1,16 @@
+id: ccsp-q-0132
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Analyst kopiert einen Datenträger-Snapshot für eine Untersuchung, die vor Gericht enden könnte."
+question: "Was sollte bei der Sicherung (Acquisition) durchgeführt werden?"
+options:
+  - { id: a, text: "Das Image zur Platzersparnis komprimieren, ohne etwas zu protokollieren" }
+  - { id: b, text: "Das Original öffnen, um nach Beweisen zu suchen" }
+  - { id: c, text: "Es auf einem persönlichen Laptop speichern" }
+  - { id: d, text: "Hash-Werte berechnen und dokumentieren sowie eine Beweismittelkette (Chain of Custody) beginnen" }
+explanation:
+  correct: "Hash-Werte belegen die Unverändertheit der Beweismittel; die Beweismittelkette dokumentiert, wer sie wann gehandhabt hat."
+  wrong:
+    a: "Kein Integritätsnachweis."
+    b: "Kann das Original verändern."
+    c: "Unterbricht die Beweismittelkette."

@@ -1,0 +1,16 @@
+id: az305-q-0056
+exam: az-305
+lang: ja
+scenario: "本社には、パブリックなインターネットを経由せず、プライベートで予測可能な 1 Gbps の Azure への接続が必要です。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "ExpressRoute" }
+  - { id: b, text: "ポイント対サイト VPN" }
+  - { id: c, text: "サイト間 VPN" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "ExpressRoute は、接続プロバイダーを通じて、予測可能な帯域幅を持つプライベートな接続を提供します。"
+  wrong:
+    b: "デバイスごとに、インターネット経由で接続します。"
+    c: "インターネット経由で接続します。"
+    d: "VM への管理アクセスのためのサービスです。"

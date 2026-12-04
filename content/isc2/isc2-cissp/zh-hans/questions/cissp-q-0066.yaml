@@ -1,0 +1,16 @@
+id: cissp-q-0066
+exam: isc2-cissp
+lang: zh-hans
+scenario: "登录时需要输入密码和一个安全问题。"
+question: "这是多因素认证吗？"
+options:
+  - { id: a, text: "是，因为有两个步骤" }
+  - { id: b, text: "是，如果答案很长" }
+  - { id: c, text: "否，两者都属于您所知道的内容" }
+  - { id: d, text: "否，因为安全问题属于生物特征" }
+explanation:
+  correct: "多因素认证需要来自不同类别的因素：所知、所有和所是。"
+  wrong:
+    a: "步骤不等于因素。"
+    b: "长度不会改变因素的类型。"
+    d: "安全问题属于所知类因素。"

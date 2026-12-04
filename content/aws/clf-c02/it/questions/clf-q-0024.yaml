@@ -1,0 +1,16 @@
+id: clf-q-0024
+exam: clf-c02
+lang: it
+scenario: "Un team ricostruisce la stessa rete, lo stesso load balancer e lo stesso database per ogni nuovo cliente e vuole che ogni build sia identica e verificabile come codice."
+question: "Quale approccio è il più adatto?"
+options:
+  - { id: a, text: "Creare le risorse a mano nella AWS Management Console ogni volta" }
+  - { id: b, text: "Descrivere le risorse in un modello AWS CloudFormation e distribuire uno stack per cliente" }
+  - { id: c, text: "Copiare screenshot delle impostazioni della console in un runbook" }
+  - { id: d, text: "Creare un'AMI di un'istanza EC2 e condividerla" }
+explanation:
+  correct: "CloudFormation è infrastruttura come codice. Un solo modello costruisce stack identici, e il modello può essere verificato e versionato come qualsiasi codice."
+  wrong:
+    a: "Il lavoro manuale dalla console è lento e produce differenze tra una build e l'altra."
+    c: "Un runbook si basa ancora su passaggi manuali."
+    d: "Un'AMI cattura un solo server, non la rete, il load balancer e il database."

@@ -1,0 +1,16 @@
+id: az900-q-0027
+exam: az-900
+lang: de
+scenario: "Ein externer Wirtschaftsprüfer benötigt drei Monate lang Zugriff auf eine SharePoint-Site. Die Auditoren möchten sich mit ihren eigenen Firmenkonten anmelden, anstatt dass für sie neue Konten erstellt werden."
+question: "Welche Funktion unterstützt dies?"
+options:
+  - { id: a, text: "Microsoft Entra B2B-Zusammenarbeit (External ID)" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Rollenbasierte Zugriffssteuerung in Azure für das Abonnement" }
+  - { id: d, text: "Ein Site-to-Site-VPN" }
+explanation:
+  correct: "Die B2B-Zusammenarbeit ermöglicht es externen Benutzern, sich mit ihren eigenen Identitäten anzumelden und als Gäste in Ihrem Verzeichnis zu erscheinen, mit Zugriff, den Sie steuern und widerrufen können."
+  wrong:
+    b: Domain Services bietet verwalteten Domänenbeitritt, LDAP und Kerberos. Es dient nicht dem Einladen externer Benutzer.
+    c: RBAC für ein Abonnement steuert die Verwaltung von Azure-Ressourcen, nicht den Zugriff auf eine SharePoint-Site, und löst keine Anmeldung mit externen Konten.
+    d: Ein VPN verbindet Netzwerke. Es bewirkt nichts hinsichtlich der Identitäten der Auditoren.

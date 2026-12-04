@@ -1,0 +1,31 @@
+id: cysa-q-0010
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sector report says an attacker group gets into hospitals through a VPN flaw and then installs a legitimate remote support tool. No alerts have fired at your hospital, which runs the same VPN."
+question: "What is the best next step?"
+options:
+  - { id: a, text: "Block every remote support tool at the firewall immediately" }
+  - { id: b, text: "Wait for the EDR vendor to publish signatures" }
+  - { id: c, text: "Run a threat hunt based on the hypothesis that the group's techniques were used here" }
+  - { id: d, text: "Add the report's IP addresses to a watch list and close the case" }
+answer: [c]
+explanation:
+  correct: "A hypothesis-driven hunt searches VPN logs, software inventory and network data for the group's techniques. Findings start incident response; no findings still produce new detections."
+  wrong:
+    a: "That may break support without evidence of compromise."
+    b: "Waiting leaves a likely gap open."
+    d: "IP indicators change fast; this misses the techniques."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-23
+    expect: ["tactics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

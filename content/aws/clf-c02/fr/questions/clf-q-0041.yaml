@@ -1,0 +1,16 @@
+id: clf-q-0041
+exam: clf-c02
+lang: fr
+scenario: "Un cabinet comptable reçoit des milliers de factures numérisées et veut extraire automatiquement le nom du fournisseur, les totaux et les tableaux de lignes."
+question: "Quel service AWS est conçu pour cela ?"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: "Textract extrait le texte, les formulaires et les tableaux des documents numérisés."
+  wrong:
+    b: "Polly convertit le texte en parole."
+    c: "Rekognition analyse les images et les vidéos pour repérer objets, visages et scènes, et non la structure des documents."
+    d: "Lex construit des chatbots."

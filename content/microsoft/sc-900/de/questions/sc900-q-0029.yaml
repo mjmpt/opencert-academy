@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: de
+scenario: "Ein Unternehmen möchte, dass schädliche Links in E-Mails umgeschrieben und genau in dem Moment überprüft werden, in dem Benutzende darauf klicken."
+question: "Welches Produkt bietet dies?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Safe Links in Defender for Office 365 überprüft URLs zum Zeitpunkt des Klicks."
+  wrong:
+    a: "Überwacht Active Directory."
+    c: "Findet Softwareschwachstellen."
+    d: "Netzwerkfilterung."

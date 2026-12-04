@@ -1,0 +1,16 @@
+id: a85-q-0049
+exam: hpe6-a85
+lang: es
+scenario: "Un LAG de switch de acceso hacia el core sigue caído. Ambos lados están configurados con LACP passive."
+question: "¿Qué lo soluciona?"
+options:
+  - { id: a, text: "Cambiar la VLAN nativa" }
+  - { id: b, text: "Desactivar spanning tree" }
+  - { id: c, text: "Configurar al menos un lado en LACP active" }
+  - { id: d, text: "Agregar más VLANs" }
+explanation:
+  correct: "Los puertos passive solo responden; un lado debe iniciar la negociación LACP."
+  wrong:
+    a: "No tiene relación con la negociación."
+    b: "Peligroso y no tiene relación."
+    d: "No tiene relación."

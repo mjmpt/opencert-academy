@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: zh-hant
+scenario: "團隊主管必須建立並管理某個資源群組中的所有資源，但不能把存取權授予任何其他人。"
+question: "哪一個內建角色最適合？"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Contributor" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Contributor 可以管理所有資源，但不能指派角色。"
+  wrong:
+    a: "Owner 也可以指派角色。"
+    c: "只能唯讀。"
+    d: "只管理存取權。"

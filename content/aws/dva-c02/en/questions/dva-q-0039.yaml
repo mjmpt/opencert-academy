@@ -1,0 +1,31 @@
+id: dva-q-0039
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app reads a SecureString parameter but receives ciphertext instead of the plain value."
+question: "What is missing?"
+options:
+  - { id: a, text: "The parameter must be in the Advanced tier" }
+  - { id: b, text: "The app must use Secrets Manager instead" }
+  - { id: c, text: "The WithDecryption option on GetParameter, plus kms:Decrypt permission" }
+  - { id: d, text: "A resource policy on the parameter" }
+answer: [c]
+explanation:
+  correct: "SecureString values are returned decrypted only when the request sets WithDecryption and the caller may decrypt with the KMS key."
+  wrong:
+    a: "Tier does not control decryption."
+    b: "Parameter Store can return decrypted values."
+    d: "Parameters use IAM permissions."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+    title: "AWS Systems Manager Parameter Store"
+    checked: 2026-11-24
+    expect: ["securestring", "parameter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

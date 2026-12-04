@@ -1,0 +1,31 @@
+id: sc900-q-0010
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users keep choosing passwords that include the company's name."
+question: "Which feature can block these passwords?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Access reviews" }
+  - { id: c, text: "Microsoft Entra Password Protection with a custom banned password list" }
+  - { id: d, text: "Azure Bastion" }
+answer: [c]
+explanation:
+  correct: "Password Protection blocks weak passwords using a global list plus a custom list of terms."
+  wrong:
+    a: "Controls access decisions, not password choices."
+    b: "Review access, not passwords."
+    d: "Remote access to VMs."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad
+    title: "Eliminate bad passwords with Microsoft Entra Password Protection (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["password protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

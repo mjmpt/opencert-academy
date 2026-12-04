@@ -1,0 +1,16 @@
+id: ccsp-q-0019
+exam: isc2-ccsp
+lang: ja
+scenario: "エクスポージャーは 1 回あたり約 400,000 EUR の損失となり、年間 0.3 回の発生が見込まれています。"
+question: "年間予想損失額（ALE）はいくらですか。"
+options:
+  - { id: a, text: "120,000 EUR" }
+  - { id: b, text: "400,000 EUR" }
+  - { id: c, text: "1,333,333 EUR" }
+  - { id: d, text: "40,000 EUR" }
+explanation:
+  correct: "ALE = SLE x ARO = 400,000 x 0.3 です。"
+  wrong:
+    b: "それは SLE（単一損失予想額）です。"
+    c: "乗算ではなく除算をしています。"
+    d: "計算が誤っています。"

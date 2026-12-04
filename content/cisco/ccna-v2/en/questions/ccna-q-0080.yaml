@@ -1,0 +1,31 @@
+id: ccna-q-0080
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multilayer switch port must connect to a router as a point-to-point Layer 3 link with address 10.255.0.1/30."
+question: "Which commands are needed on the switch port?"
+options:
+  - { id: a, text: "no switchport, then ip address 10.255.0.1 255.255.255.252" }
+  - { id: b, text: "switchport mode trunk, then ip address" }
+  - { id: c, text: "switchport access vlan 1, then ip address" }
+  - { id: d, text: "spanning-tree portfast, then ip address" }
+answer: [a]
+explanation:
+  correct: "no switchport turns the interface into a routed port that can have its own IP address."
+  wrong:
+    b: "A trunk port cannot take an IP address."
+    c: "Access ports do not hold IP addresses."
+    d: "PortFast does not make a routed port."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1812
+    title: "RFC 1812, Requirements for IP Version 4 Routers"
+    checked: 2026-11-25
+    expect: ["Requirements for IP Version 4 Routers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

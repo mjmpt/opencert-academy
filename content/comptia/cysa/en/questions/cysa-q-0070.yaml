@@ -1,0 +1,31 @@
+id: cysa-q-0070
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Cloud workloads appear and disappear within hours; weekly network scans miss many of them."
+question: "What improves coverage?"
+options:
+  - { id: a, text: "Monthly scans" }
+  - { id: b, text: "Agent-based scanning or cloud-native assessment tied to asset inventory" }
+  - { id: c, text: "Scanning only the on-premises network" }
+  - { id: d, text: "Manual review of a few instances" }
+answer: [b]
+explanation:
+  correct: "Agents and cloud integrations assess short-lived assets as they appear."
+  wrong:
+    a: "Worse."
+    c: "Misses cloud."
+    d: "Not scalable."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115 Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-24
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

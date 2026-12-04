@@ -1,0 +1,16 @@
+id: saa-q-0039
+exam: saa-c03
+lang: zh-hant
+scenario: "一個資料湖中的物件具有無法預測的存取模式。團隊不希望自行分析存取模式，也不想支付擷取費用。"
+question: "哪一種儲存類別符合需求？"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 Glacier Deep Archive" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "Intelligent-Tiering 會自動在不同存取層級之間移動物件，不收取擷取費用，僅收取少額的監控費用。"
+  wrong:
+    a: "需要擷取費用，且適用於已知的不常存取模式。"
+    c: "擷取資料需要數小時。"
+    d: "僅存於單一可用區域且需要擷取費用。"

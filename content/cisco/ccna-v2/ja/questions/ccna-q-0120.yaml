@@ -1,0 +1,16 @@
+id: ccna-q-0120
+exam: ccna-v2
+lang: ja
+scenario: "監視チームは、監視サーバーが確認応答しなかった場合にデバイスが再送する、リンク ダウンの通知を求めています。"
+question: "何を設定すべきですか？"
+options:
+  - { id: a, text: "SNMP インフォーム" }
+  - { id: b, text: "SNMP トラップ" }
+  - { id: c, text: "1 時間ごとの SNMP Get ポーリング" }
+  - { id: d, text: "SNMP Set" }
+explanation:
+  correct: "インフォームはマネージャーによって確認応答されます。確認応答が届かなければ、再送されます。"
+  wrong:
+    b: "トラップは確認応答されません。"
+    c: "遅すぎるうえ、通知の仕組みではありません。"
+    d: "デバイス上の値を変更します。"

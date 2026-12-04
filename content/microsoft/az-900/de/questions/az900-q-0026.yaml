@@ -1,0 +1,16 @@
+id: az900-q-0026
+exam: az-900
+lang: de
+scenario: "Eine Anwaltskanzlei muss 120 TB an gescannten Dateien in Azure Blob Storage verschieben. Ihre Internetverbindung hat eine Bandbreite von 100 Mbit/s und wird für die tägliche Arbeit benötigt."
+question: "Welche Option verschiebt die Daten in kürzester Zeit, ohne die Verbindung zu beanspruchen?"
+options:
+  - { id: a, text: "AzCopy über die Internetverbindung" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: "Azure Data Box ist ein physisches Gerät, das Ihnen zugesandt wird. Sie kopieren die Daten lokal und senden das Gerät zurück. Microsoft lädt die Daten dann in Ihr Speicherkonto hoch. Es ist für große Datensätze gedacht, wenn das Netzwerk zu langsam ist."
+  wrong:
+    a: AzCopy ist ein gutes Tool, aber über eine 100-Mbit/s-Leitung würden 120 TB Monate dauern und die Leitung blockieren.
+    c: Azure File Sync hält einen Dateiserver mit Azure Files synchron; dabei werden weiterhin Daten über das Netzwerk gesendet.
+    d: Storage Explorer ist ein grafisches Tool, das ebenfalls das Netzwerk für Übertragungen nutzt.

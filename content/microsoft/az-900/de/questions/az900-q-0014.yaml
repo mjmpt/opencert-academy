@@ -1,0 +1,16 @@
+id: az900-q-0014
+exam: az-900
+lang: de
+scenario: "Ein Auftragnehmer tritt einem Einzelhandelsunternehmen bei, um die VMs seines Lagerhaltungssystems zu optimieren. Alle diese VMs befinden sich in der Ressourcengruppe rg-warehouse. Der Auftragnehmer darf nichts anderes im Abonnement sehen oder ändern."
+question: "Was sollte der Administrator tun?"
+options:
+  - { id: a, text: "Dem Auftragnehmer im Abonnementbereich die Rolle \"Besitzer\" zuweisen" }
+  - { id: b, text: "Dem Auftragnehmer im Bereich der Ressourcengruppe rg-warehouse die Rolle \"Mitwirkender für virtuelle Computer\" zuweisen" }
+  - { id: c, text: "Eine Azure Policy erstellen, die es dem Auftragnehmer ermöglicht, VMs zu ändern" }
+  - { id: d, text: "Eine schreibgeschützte Sperre für jede andere Ressourcengruppe anbringen" }
+explanation:
+  correct: "Die rollenbasierte Zugriffssteuerung von Azure gewährt eine Rolle in einem bestimmten Bereich. Eine Rolle, die auf eine Ressourcengruppe angewendet wird, gilt nur für diese Gruppe und ihre Ressourcen. Mit \"Mitwirkender für virtuelle Computer\" kann der Auftragnehmer VMs ohne vollständige Kontrolle verwalten."
+  wrong:
+    a: \"Besitzer\" auf Abonnementebene gewährt die vollständige Kontrolle über alles darin, was das Gegenteil des Prinzips der geringsten Privilegien ist.
+    c: Azure Policy bewertet Ressourceneigenschaften. Sie gewährt Personen keinen Zugriff.
+    d: Sperren schränken alle ein, einschließlich der eigenen Administratoren des Unternehmens, und gewähren dem Auftragnehmer nichts.

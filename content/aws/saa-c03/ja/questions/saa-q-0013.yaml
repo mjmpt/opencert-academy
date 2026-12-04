@@ -1,0 +1,16 @@
+id: saa-q-0013
+exam: saa-c03
+lang: ja
+scenario: "ある企業は、EC2、EBS、RDS、DynamoDB、EFS のバックアップスケジュールと保持期間を 1 か所で定義し、別リージョンへのコピーも行う必要があります。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "Amazon S3 クロスリージョンレプリケーション" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "Amazon Data Lifecycle Manager のみ" }
+  - { id: d, text: "AWS DataSync" }
+explanation:
+  correct: "AWS Backup はクロスリージョンおよびクロスアカウントのコピーや保持期間を含め、多くのサービスにまたがるバックアッププランを一元管理します。"
+  wrong:
+    a: "これは S3 オブジェクトのみを対象とします。"
+    c: "DLM は EBS スナップショットと AMI のみを対象としており、すべてのサービスをカバーしません。"
+    d: "DataSync はデータを転送するサービスであり、バックアップポリシーマネージャーではありません。"

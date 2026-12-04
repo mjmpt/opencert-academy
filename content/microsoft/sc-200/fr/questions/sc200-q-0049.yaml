@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: fr
+scenario: "La recherche d'audit ne renvoie aucun résultat pour une activité survenue il y a 15 minutes."
+question: "Quelle est la raison la plus probable ?"
+options:
+  - { id: a, text: "Les événements d'audit peuvent mettre du temps avant d'être consultables après l'activité" }
+  - { id: b, text: "L'audit est désactivé par défaut pour tous les locataires" }
+  - { id: c, text: "L'utilisateur a été supprimé" }
+  - { id: d, text: "L'audit ne couvre que les ressources Azure" }
+explanation:
+  correct: "Les enregistrements d'audit ne sont pas instantanés : laissez aux événements le temps d'apparaître avant de conclure qu'ils manquent."
+  wrong:
+    b: "L'audit est activé par défaut pour la plupart des organisations."
+    c: "Les événements restent enregistrés."
+    d: "Il couvre Microsoft 365."

@@ -1,0 +1,16 @@
+id: ai901-q-0023
+exam: ai-901
+lang: id
+scenario: "Saluran telepon harus memungkinkan penelepon mengajukan pertanyaan secara lisan dan mendengarkan jawaban lisan yang alami, dengan model yang memahami audio secara langsung."
+question: "Apa yang paling sesuai?"
+options:
+  - { id: a, text: "Model multimodal yang disebarkan yang menerima masukan audio dan mengembalikan keluaran audio" }
+  - { id: b, text: "Ekstraksi frasa kunci" }
+  - { id: c, text: "Model pembuatan gambar" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "Model multimodal yang mendukung audio dapat menerima prompt lisan dan merespons dengan ucapan untuk percakapan alami."
+  wrong:
+    b: "Khusus teks."
+    c: "Menghasilkan gambar."
+    d: "Membaca teks dari gambar."

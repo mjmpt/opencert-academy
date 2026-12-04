@@ -1,0 +1,31 @@
+id: ccna-q-0023
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pings from a branch router to a data center server succeed, but pings from PCs in VLAN 20 fail. An extended ping sourced from interface Vlan20 also fails."
+question: "What should be investigated?"
+options:
+  - { id: a, text: "The PCs' Wi-Fi drivers" }
+  - { id: b, text: "The router's console speed" }
+  - { id: c, text: "A missing return route or an ACL for the VLAN 20 subnet on the path" }
+  - { id: d, text: "The server's CPU load" }
+answer: [c]
+explanation:
+  correct: "Sourcing from VLAN 20 fails while the default source works, so return routing or filtering for that subnet is the issue."
+  wrong:
+    a: "The router test fails too."
+    b: "Unrelated."
+    d: "Pings from the router's WAN address work."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0106
+exam: aplus
+lang: de
+scenario: "Eine Schule benötigt wartungsarme, gemeinsam genutzte Laptops mit Cloud-Anmeldung und automatischen Updates."
+question: "Welches Betriebssystem passt am besten?"
+options:
+  - { id: a, text: "ChromeOS" }
+  - { id: b, text: "Windows Server" }
+  - { id: c, text: "Eine Linux-Server-Distribution" }
+  - { id: d, text: "iPadOS auf Desktops" }
+explanation:
+  correct: "ChromeOS ist einfach, auf die Cloud ausgerichtet und aktualisiert sich automatisch."
+  wrong:
+    b: "Server-Betriebssystem."
+    c: "Nicht für Desktops optimiert."
+    d: "Kein Laptop-Betriebssystem."

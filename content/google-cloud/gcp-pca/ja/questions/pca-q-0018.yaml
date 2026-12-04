@@ -1,0 +1,16 @@
+id: pca-q-0018
+exam: gcp-pca
+lang: ja
+scenario: "データセンターは12か月後に閉鎖されます。120台のベンダーのアプライアンスは、VMwareでのみ認定されており、変更できません。"
+question: "どの移行の経路が適していますか。"
+options:
+  - { id: a, text: "Google Cloud VMware Engine" }
+  - { id: b, text: "Cloud Runへのリファクタリング" }
+  - { id: c, text: "マイクロサービスとしての書き直し" }
+  - { id: d, text: "廃止する" }
+explanation:
+  correct: "VMware Engineは、変換なしでVMwareのワークロードを動かし、期限に間に合わせます。"
+  wrong:
+    b: "ベンダーのアプライアンスには不可能です。"
+    c: "不可能です。"
+    d: "それらはまだ必要です。"

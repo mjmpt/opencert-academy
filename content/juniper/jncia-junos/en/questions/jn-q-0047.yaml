@@ -1,0 +1,31 @@
+id: jn-q-0047
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new branch device must be erased completely, including configuration and log files, before it is returned to the vendor."
+question: "Which command does this?"
+options:
+  - { id: a, text: "load factory-default" }
+  - { id: b, text: "rollback 49" }
+  - { id: c, text: "request system zeroize" }
+  - { id: d, text: "request system halt" }
+answer: [c]
+explanation:
+  correct: "request system zeroize erases configuration and log files and returns the device to its factory state."
+  wrong:
+    a: "This only loads the factory-default configuration into the candidate."
+    b: "This loads an older configuration."
+    d: "This only shuts the system down."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-factory-default.html
+    title: "Factory default configuration (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["load factory-default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

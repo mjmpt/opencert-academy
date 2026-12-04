@@ -1,0 +1,31 @@
+id: aplus-q-0131
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A file is copied from one NTFS folder to another folder on a different volume."
+question: "Which permissions does the copy have?"
+options:
+  - { id: a, text: "The original file's explicit permissions" }
+  - { id: b, text: "Everyone Full Control" }
+  - { id: c, text: "The permissions inherited from the destination folder" }
+  - { id: d, text: "No permissions" }
+answer: [c]
+explanation:
+  correct: "Copies, and moves across volumes, inherit from the destination."
+  wrong:
+    a: "Not for copies."
+    b: "Not a default."
+    d: "Files always have an ACL."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights
+    title: "File security and access rights (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["access rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

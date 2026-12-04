@@ -1,0 +1,31 @@
+id: jn-q-0002
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A router has routes for 10.20.0.0/16, 10.20.30.0/24 and 10.20.30.0/26. A packet arrives for 10.20.30.10."
+question: "Which route is used?"
+options:
+  - { id: a, text: "10.20.0.0/16" }
+  - { id: b, text: "10.20.30.0/24" }
+  - { id: c, text: "A default route" }
+  - { id: d, text: "10.20.30.0/26" }
+answer: [d]
+explanation:
+  correct: "With longest match routing, the most specific matching prefix wins: /26."
+  wrong:
+    a: "It matches but is less specific."
+    b: "It matches but is less specific than the /26."
+    c: "A default route is used only when nothing more specific matches."
+sources:
+  - url: https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=14354
+    title: "Junos, Associate (JNCIA-Junos) certification overview (Juniper)"
+    checked: 2026-11-22
+    expect: ["longest match routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

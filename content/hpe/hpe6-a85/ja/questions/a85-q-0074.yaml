@@ -1,0 +1,16 @@
+id: a85-q-0074
+exam: hpe6-a85
+lang: ja
+scenario: "IoTセンサーは802.1Xを使えず、チームは機器グループごとに鍵を取り消したいと考えています。"
+question: "どの選択肢が適していますか。"
+options:
+  - { id: a, text: "1つの共有のWPA2パスワード" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "MPSK（複数の事前共有鍵）" }
+  - { id: d, text: "オープンネットワーク" }
+explanation:
+  correct: "MPSKは、1つのSSIDの中で機器グループごとに独自の鍵を与えます。"
+  wrong:
+    a: "グループごとに取り消せません。"
+    b: "安全ではありません。"
+    d: "保護がありません。"

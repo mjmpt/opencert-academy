@@ -1,0 +1,16 @@
+id: clf-q-0048
+exam: clf-c02
+lang: fr
+scenario: "Une équipe examine ses coûts de transfert de données sur AWS."
+question: "Quelle affirmation est vraie dans la plupart des cas ?"
+options:
+  - { id: a, text: "Les données qui arrivent depuis internet sont gratuites, les données envoyées vers internet sont facturées" }
+  - { id: b, text: "Les données envoyées vers internet sont gratuites, les données qui arrivent sont facturées" }
+  - { id: c, text: "Tous les transferts de données sont gratuits, à l'intérieur comme à l'extérieur d'AWS" }
+  - { id: d, text: "Le transfert de données est facturé au même prix dans les deux sens" }
+explanation:
+  correct: "AWS ne facture en général pas le transfert de données entrant. Le transfert sortant vers internet est facturé au Go et constitue l'un des principaux postes de coût."
+  wrong:
+    b: "Les sens sont inversés."
+    c: "Le transfert sortant et le transfert entre Régions sont facturés."
+    d: "Le transfert entrant est normalement gratuit, donc les deux sens ne sont pas tarifés de la même façon."

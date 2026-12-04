@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: ko
+scenario: "모든 구독에서 리소스가 West Europe 및 North Europe에만 생성되어야 합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "리소스 잠금" }
+  - { id: b, text: "태그" }
+  - { id: c, text: "RBAC 역할" }
+  - { id: d, text: "관리 그룹에 Deny 효과가 적용된 허용된 위치(Allowed locations) Azure Policy 할당" }
+explanation:
+  correct: "Deny 효과가 있는 Azure Policy는 할당된 범위 전체에서 비준수 리소스 생성을 차단합니다."
+  wrong:
+    a: "변경이나 삭제를 방지하며 위치 규칙에는 사용되지 않습니다."
+    b: "레이블일 뿐이며 생성을 차단하지 않습니다."
+    c: "누가 작업을 수행하는지 제어할 뿐 어디에 생성하는지는 제어하지 않습니다."

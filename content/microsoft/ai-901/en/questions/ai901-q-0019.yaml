@@ -1,0 +1,31 @@
+id: ai901-q-0019
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An assistant must look up repair status in the shop's system before answering customers."
+question: "What should the developer build in Foundry?"
+options:
+  - { id: a, text: "A prompt agent in Foundry Agent Service with a tool that calls the repair-status API" }
+  - { id: b, text: "A chat deployment with a longer system message" }
+  - { id: c, text: "An embedding model" }
+  - { id: d, text: "A batch deployment" }
+answer: [a]
+explanation:
+  correct: "Agents use tools such as custom functions, OpenAPI or MCP tools to take actions and fetch data."
+  wrong:
+    b: "Text alone cannot query the system."
+    c: "Embeddings do not call APIs."
+    d: "Batch is for offline jobs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+    title: "What is Microsoft Foundry Agent Service? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

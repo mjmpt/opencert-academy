@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: es
+scenario: "Un administrador quiere ver el efecto de una nueva directiva de acceso condicional en los inicios de sesión reales antes de aplicarla."
+question: "¿Qué debe usar?"
+options:
+  - { id: a, text: "Deshabilitar la directiva y esperar" }
+  - { id: b, text: "Aplicarla a todos los usuarios de inmediato" }
+  - { id: c, text: "Usar Azure Bastion" }
+  - { id: d, text: "El modo de solo informe" }
+explanation:
+  correct: "El modo de solo informe evalúa las directivas y registra los resultados sin aplicarlas."
+  wrong:
+    a: "No da ninguna información."
+    b: "Arriesgado."
+    c: "No tiene relación."

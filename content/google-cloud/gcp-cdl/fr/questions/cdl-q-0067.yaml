@@ -1,0 +1,16 @@
+id: cdl-q-0067
+exam: gcp-cdl
+lang: fr
+scenario: "Une tâche d'analyse doit traiter des données de santé de façon que les données restent chiffrées même lorsqu'elles sont en mémoire."
+question: "Quelle capacité de Google Cloud convient ?"
+options:
+  - { id: a, text: "Chiffrement par défaut au repos" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Cloud CDN" }
+explanation:
+  correct: "Confidential Computing protège les données en cours d'utilisation en les gardant chiffrées pendant leur traitement."
+  wrong:
+    a: "Protège les données stockées, et non les données en cours de traitement."
+    c: "Protège les données en transit entre réseaux."
+    d: "Met en cache du contenu ; ce n'est pas un contrôle de chiffrement."

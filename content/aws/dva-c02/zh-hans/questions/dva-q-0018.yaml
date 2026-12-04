@@ -1,0 +1,16 @@
+id: dva-q-0018
+exam: dva-c02
+lang: zh-hans
+scenario: "表的分区键是 orderId。现在应用程序需要按状态查找订单，例如所有 PENDING（挂起）的订单。"
+question: "开发人员应该添加什么？"
+options:
+  - { id: a, text: "基于 status 的局部二级索引 (LSI)" }
+  - { id: b, text: "更大的读取容量" }
+  - { id: c, text: "以 status 作为分区键的全局二级索引 (GSI)" }
+  - { id: d, text: "GetItem 上的筛选表达式" }
+explanation:
+  correct: "GSI 可以使用不同的分区键，因此应用程序可以按所有订单中的 status 进行查询。"
+  wrong:
+    a: "LSI 共享基本分区键，因此无法跨 orderId 按 status 进行查询。"
+    b: "容量不会创建新的访问模式。"
+    d: "GetItem 按键返回单个项目。"

@@ -1,0 +1,16 @@
+id: az900-q-0132
+exam: az-900
+lang: pt-br
+scenario: "Um instrutor descreve como funciona o Acesso Condicional."
+question: "Qual descrição está certa?"
+options:
+  - { id: a, text: "Ele varre o armazenamento em busca de dados sensíveis" }
+  - { id: b, text: "Ele avalia sinais como usuário, localização, dispositivo e app, e então permite, exige mais ou bloqueia" }
+  - { id: c, text: "Ele define os preços dos recursos" }
+  - { id: d, text: "Ele substitui as senhas por tags" }
+explanation:
+  correct: "As políticas de Acesso Condicional são regras \"se, então\" sobre os sinais do login."
+  wrong:
+    a: "Isso é o Purview."
+    c: "Não tem relação."
+    d: "Não faz sentido."

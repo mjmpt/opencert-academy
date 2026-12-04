@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: fr
+scenario: "Des locataires téléversent des photos de compteurs. L'entreprise a besoin du relevé et du numéro de série du compteur dans son système."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Génération d'images" }
+  - { id: b, text: "Synthèse vocale" }
+  - { id: c, text: "Un analyseur Content Understanding pour les images, avec des champs d'extraction pour le relevé et le numéro de série" }
+  - { id: d, text: "Analyse de sentiment" }
+explanation:
+  correct: "Content Understanding extrait des champs structurés à partir d'images."
+  wrong:
+    a: "Crée des images."
+    b: "Génère de l'audio."
+    d: "Ton du texte."

@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: zh-hant
+scenario: "VNet A 與 VNet B 對等互連，且 VNet B 與 VNet C 對等互連。A 中的 VM 無法連到 C 中的 VM。"
+question: "原因為何？"
+options:
+  - { id: a, text: "對等互連只能在同一個訂用帳戶內運作" }
+  - { id: b, text: "NSG 一律會阻擋對等互連的流量" }
+  - { id: c, text: "對等互連不具傳遞性" }
+  - { id: d, text: "必須使用全域對等互連" }
+explanation:
+  correct: "對等互連只連接所涉及的兩個 VNet；A 與 C 需要各自的對等互連，或透過裝置進行路由。"
+  wrong:
+    a: "它可以跨訂用帳戶運作。"
+    b: "預設規則允許 VNet 內的流量。"
+    d: "區域不是問題所在。"

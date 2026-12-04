@@ -1,0 +1,17 @@
+id: az900-q-0114
+exam: az-900
+lang: de
+scenario: "Daten muessen den Ausfall eines Rechenzentrums in der Primaerregion ueberstehen, ohne Kopie in einer anderen Region."
+question: "Welche Redundanzoption ist das Minimum, das dies erfuellt?"
+options:
+  - { id: a, text: "Zonenredundanter Speicher (ZRS)" }
+  - { id: b, text: "Lokal redundanter Speicher (LRS)" }
+  - { id: c, text: "Georedundanter Speicher (GRS)" }
+  - { id: d, text: "Keine Redundanz" }
+answer: [a]
+explanation:
+  correct: "ZRS speichert drei Kopien verteilt auf Verfuegbarkeitszonen in einer Region."
+  wrong:
+    b: "Alle Kopien in einem Rechenzentrum."
+    c: " Fuegt eine zweite Region hinzu, mehr als erforderlich."
+    d: "Wird nicht angeboten."

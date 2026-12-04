@@ -1,0 +1,31 @@
+id: pca-q-0026
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Internal VMs without external IPs must download OS updates from the internet."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Cloud NAT" }
+  - { id: b, text: "External IPs on each VM" }
+  - { id: c, text: "Private Service Connect" }
+  - { id: d, text: "Cloud CDN" }
+answer: [a]
+explanation:
+  correct: "Cloud NAT provides outbound internet access without inbound exposure."
+  wrong:
+    b: "Increases exposure."
+    c: "For services, not general internet access."
+    d: "Content delivery."
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks"
+    checked: 2026-11-24
+    expect: ["vpc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

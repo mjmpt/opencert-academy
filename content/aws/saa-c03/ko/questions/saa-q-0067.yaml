@@ -1,0 +1,16 @@
+id: saa-q-0067
+exam: saa-c03
+lang: ko
+scenario: "TCP 게임 서버의 글로벌 사용자들이 더 낮은 지연 시간과 고정 진입 IP를 필요로 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 가중치 기반 라우팅만 사용" }
+  - { id: d, text: "Direct Connect" }
+explanation:
+  correct: "Global Accelerator는 고정 애니캐스트 IP를 제공하며 AWS 네트워크를 사용합니다."
+  wrong:
+    a: "HTTP 콘텐츠 캐싱용입니다."
+    c: "DNS 기능으로 네트워크 경로 최적화를 제공하지 않습니다."
+    d: "프라이빗 온프레미스 연결용입니다."

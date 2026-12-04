@@ -1,0 +1,31 @@
+id: sp8-q-0099
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Mail receivers accept messages that spoof a company's exact domain. The company publishes SPF and DKIM records already."
+question: "What should it add so receivers reject such messages?"
+options:
+  - { id: a, text: "A longer DKIM key only" }
+  - { id: b, text: "An MX record for a backup server" }
+  - { id: c, text: "A DMARC record, moving to p=reject after monitoring" }
+  - { id: d, text: "A reverse DNS record for the web server" }
+answer: [c]
+explanation:
+  correct: "DMARC tells receivers what to do with mail that fails aligned SPF and DKIM checks; reject blocks spoofing of the exact domain."
+  wrong:
+    a: "A key alone sets no policy for failures."
+    b: "MX records route mail, they do not authenticate it."
+    d: "Unrelated to mail policy."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7489
+    title: "RFC 7489, DMARC (IETF)"
+    checked: 2026-11-25
+    expect: ["DMARC"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

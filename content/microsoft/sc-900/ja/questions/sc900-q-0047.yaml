@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: ja
+scenario: "調達チームは、Microsoft 365をサプライヤーとして承認するためにMicrosoftの最新のSOC 2レポートを必要としています。"
+question: "どこを確認する必要がありますか？"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust PortalはMicrosoftの監査レポートと認定を公開しています。"
+  wrong:
+    b: "SIEMです。"
+    c: "CASBです。"
+    d: "安全なVMアクセスです。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0059
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Speicherdienst teilt jede Datei in Fragmente mit Paritätsdaten auf und verteilt sie über mehrere Standorte, sodass kein einzelner Standort eine vollständige lesbare Kopie hält."
+question: "Welches Konzept ist das?"
+options:
+  - { id: a, text: "Tokenisierung" }
+  - { id: b, text: "Datenmaskierung" }
+  - { id: c, text: "Datenverteilung (Data Dispersion)" }
+  - { id: d, text: "Datendeduplizierung" }
+explanation:
+  correct: "Data Dispersion, auch als Bit Splitting mit Erasure Coding bezeichnet, verbessert die Ausfallsicherheit und macht ein einzelnes gestohlenes Fragment unbrauchbar."
+  wrong:
+    a: "Ersetzt Werte durch Tokens."
+    b: "Verbirgt Werte vor Betrachtern."
+    d: "Entfernt doppelte Blöcke zur Platzersparnis."

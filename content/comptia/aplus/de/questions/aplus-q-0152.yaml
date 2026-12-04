@@ -1,0 +1,16 @@
+id: aplus-q-0152
+exam: aplus
+lang: de
+scenario: "Ein PC zeigt eine Lösegeldforderung (Ransom Note) an und Dateien auf einer verbundenen Freigabe werden umbenannt."
+question: "Was sollte der Benutzer sofort tun?"
+options:
+  - { id: a, text: "Den PC neu starten" }
+  - { id: b, text: "Den PC vom Netzwerk trennen und den Helpdesk anrufen" }
+  - { id: c, text: "Das Lösegeld bezahlen" }
+  - { id: d, text: "Die Lösegeldforderung löschen" }
+explanation:
+  correct: "Eindämmung geht vor: Trennen Sie die Verbindung, um eine weitere Verschlüsselung zu stoppen."
+  wrong:
+    a: "Kann Beweise vernichten und den Schaden vergrößern."
+    c: "Nicht empfohlen."
+    d: "Vernichtet Beweise."

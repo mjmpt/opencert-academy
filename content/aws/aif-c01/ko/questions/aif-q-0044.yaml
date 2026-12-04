@@ -1,0 +1,16 @@
+id: aif-q-0044
+exam: aif-c01
+lang: ko
+scenario: "보험사가 인쇄된 글자와 손글씨 필드, 표가 함께 있는 스캔된 보험금 청구서를 받고, 필드 값을 데이터베이스에 저장하려고 합니다."
+question: "어떤 AWS 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract는 스캔된 문서에서 인쇄된 텍스트와 손글씨, 양식, 표를 추출합니다."
+  wrong:
+    a: "Rekognition은 이미지와 영상에서 객체, 얼굴, 장면을 분석하며, 양식 필드를 읽지 않습니다."
+    b: "Comprehend는 이미 존재하는 텍스트를 분석합니다. 스캔된 문서를 읽지는 않습니다."
+    c: "Polly는 텍스트를 음성으로 바꾸는 서비스입니다."

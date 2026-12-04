@@ -1,0 +1,16 @@
+id: cdl-q-0016
+exam: gcp-cdl
+lang: fr
+scenario: "Une équipe data dispose de nombreuses tâches Apache Spark existantes et veut les exécuter sur Google Cloud sans gérer les clusters à la main."
+question: "Quel produit convient ?"
+options:
+  - { id: a, text: "Firestore" }
+  - { id: b, text: "Managed Service for Apache Spark" }
+  - { id: c, text: "Cloud Run functions" }
+  - { id: d, text: "Apigee" }
+explanation:
+  correct: "Managed Service for Apache Spark (anciennement Dataproc) exécute les charges Spark sur des clusters gérés ou en mode serverless."
+  wrong:
+    a: "Firestore est une base orientée document."
+    c: "Les fonctions exécutent du petit code déclenché par des événements, et non des tâches Spark."
+    d: "Apigee gère les API."

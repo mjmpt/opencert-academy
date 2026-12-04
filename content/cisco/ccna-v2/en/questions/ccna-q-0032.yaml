@@ -1,0 +1,31 @@
+id: ccna-q-0032
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two routers on the same subnet do not form an OSPF adjacency. One uses hello 10 and dead 40; the other uses hello 5 and dead 20."
+question: "What is the cause?"
+options:
+  - { id: a, text: "Hello and dead timers must match" }
+  - { id: b, text: "Router IDs must match" }
+  - { id: c, text: "Process IDs must match" }
+  - { id: d, text: "Interface priorities must match" }
+answer: [a]
+explanation:
+  correct: "OSPF neighbors must agree on hello and dead intervals, area and subnet."
+  wrong:
+    b: "Router IDs must be unique, not equal."
+    c: "OSPF process IDs are locally significant."
+    d: "Priorities only affect DR election."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-22
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: ja
+scenario: "ある企業は、支社にある物理サーバーに対してAzure PolicyとAzure Monitorを適用したいと考えています。"
+question: "これを可能にするサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Azure Arcは、Azure外部にあるサーバーをAzureに投影して管理できるようにします。"
+  wrong:
+    a: "サーバーをAzureに移行します。"
+    c: "デスクトップ仮想化です。"
+    d: "データ転送です。"

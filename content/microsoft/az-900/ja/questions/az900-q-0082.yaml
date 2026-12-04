@@ -1,0 +1,16 @@
+id: az900-q-0082
+exam: az-900
+lang: ja
+scenario: "企業が古いアプリケーションとWindows Server VMをそのままAzureにリフトし、OS自体のパッチ適用を自分たちで継続します。"
+question: "このサービスの種類はどれですか。"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "サーバーレス" }
+explanation:
+  correct: "IaaSは最大の制御を提供します。顧客は仮想インフラストラクチャ上でOS、ランタイム、およびアプリを管理します。"
+  wrong:
+    a: "プロバイダーがアプリを実行することになります。"
+    c: "プロバイダーがOSを管理することになります。"
+    d: "管理すべきVMはありません。"

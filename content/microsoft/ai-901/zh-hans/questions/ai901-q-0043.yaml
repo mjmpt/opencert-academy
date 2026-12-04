@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: zh-hans
+scenario: "电话语音菜单必须清晰地读出产品代码，并在各选项之间停顿。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "带说话人分离的语音转文本" }
+  - { id: b, text: "使用 SSML 的文本转语音" }
+  - { id: c, text: "关键短语提取" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML 控制发音、停顿和说话风格。"
+  wrong:
+    a: "这是转录。"
+    c: "这是文本分析。"
+    d: "读取图像。"

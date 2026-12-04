@@ -1,0 +1,16 @@
+id: saa-q-0021
+exam: saa-c03
+lang: zh-hans
+scenario: "一个应用程序需要在两个区域中部署具有亚秒级复制能力的关系数据库，并能在发生区域性中断时提升辅助区域。"
+question: "哪种解决方案符合要求？"
+options:
+  - { id: a, text: "RDS 多可用区" }
+  - { id: b, text: "Amazon Aurora Global Database" }
+  - { id: c, text: "DynamoDB 全局表" }
+  - { id: d, text: "将每晚快照复制到另一个区域" }
+explanation:
+  correct: "Aurora Global Database 跨区域复制的延迟通常低于一秒，并支持提升辅助区域。"
+  wrong:
+    a: "多可用区部署在同一区域内。"
+    c: "这是 NoSQL 数据库，而非关系数据库。"
+    d: "RPO 将长达一天。"

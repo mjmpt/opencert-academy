@@ -1,0 +1,16 @@
+id: aif-q-0066
+exam: aif-c01
+lang: fr
+scenario: "Une équipe doit évaluer des résumés générés par l'IA par rapport à des résumés de référence rédigés par des éditeurs, à l'aide d'une métrique standard fondée sur le chevauchement des mots."
+question: "Quelle métrique convient ?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "Score F1 pour la classification" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "Coût par interaction" }
+explanation:
+  correct: "ROUGE mesure le chevauchement des mots et des séquences de mots entre un résumé généré et une référence. Elle est couramment utilisée pour la synthèse de texte."
+  wrong:
+    a: "BLEU est conçue pour la traduction automatique."
+    b: "Le score F1 mesure les résultats de classification, et non le chevauchement avec un résumé."
+    d: "Il s'agit d'une métrique métier."

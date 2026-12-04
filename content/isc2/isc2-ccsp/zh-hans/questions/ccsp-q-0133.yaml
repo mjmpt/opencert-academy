@@ -1,0 +1,16 @@
+id: ccsp-q-0133
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家欧盟公司确认发生了一起可能危及个人权利的个人数据泄露事件。"
+question: "根据 GDPR，该公司必须在何时通知监管机构？"
+options:
+  - { id: a, text: "毫无不当延误，且在可行的情况下于知悉后 72 小时内" }
+  - { id: b, text: "30 天内" }
+  - { id: c, text: "仅当媒体获悉该事件时" }
+  - { id: d, text: "如果数据存储在云中则无需通知" }
+explanation:
+  correct: "GDPR 为可能对个人构成风险的数据泄露设定了 72 小时的通知窗口。"
+  wrong:
+    b: "时间过晚。"
+    c: "通知属于法定义务。"
+    d: "使用云服务并不会改变这项义务。"

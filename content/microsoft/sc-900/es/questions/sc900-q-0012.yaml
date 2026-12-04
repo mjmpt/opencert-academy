@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: es
+scenario: "Una empresa quiere exigir MFA solo cuando los usuarios entran desde fuera de la red de la oficina y bloquear el acceso a la aplicación de nóminas desde dispositivos no conformes."
+question: "¿Qué función encaja?"
+options:
+  - { id: a, text: "Valores predeterminados de seguridad" }
+  - { id: b, text: "Acceso condicional de Microsoft Entra" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+explanation:
+  correct: "Las directivas de acceso condicional usan señales como la ubicación, el cumplimiento del dispositivo y la aplicación para conceder o bloquear, con requisitos como MFA."
+  wrong:
+    a: "Aplican una única base; no pueden dirigirse así a ubicaciones y aplicaciones."
+    c: "Filtra el tráfico de red."
+    d: "Controla la fortaleza de las contraseñas."

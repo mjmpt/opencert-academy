@@ -1,0 +1,16 @@
+id: sc900-q-0040
+exam: sc-900
+lang: it
+scenario: "I contratti devono essere conservati per sette anni dalla creazione e poi eliminati, mentre i moduli di consenso firmati non devono essere modificati."
+question: "Quale approccio è adatto?"
+options:
+  - { id: a, text: "Etichette di riservatezza per entrambi" }
+  - { id: b, text: "Criteri DLP per entrambi" }
+  - { id: c, text: "Eliminare manualmente i contratti ogni anno" }
+  - { id: d, text: "Etichette di conservazione con impostazioni di sette anni per i contratti, e un'etichetta che dichiara i moduli di consenso come record" }
+explanation:
+  correct: "Le etichette di conservazione controllano la conservazione e l'eliminazione per ogni elemento; dichiarare gli elementi come record ne limita modifica ed eliminazione."
+  wrong:
+    a: "Le etichette proteggono i contenuti; non gestiscono la conservazione."
+    b: "La DLP impedisce la condivisione."
+    c: "Soggetto a errori e non applicato."

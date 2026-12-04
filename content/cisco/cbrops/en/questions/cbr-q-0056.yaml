@@ -1,0 +1,31 @@
+id: cbr-q-0056
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The SHA-256 hash of a disk image taken last week no longer matches the hash recorded at acquisition."
+question: "What does this mean?"
+options:
+  - { id: a, text: "The image is now best evidence" }
+  - { id: b, text: "The hash algorithm is broken" }
+  - { id: c, text: "The original disk was patched" }
+  - { id: d, text: "The image was altered and is no longer an exact copy" }
+answer: [d]
+explanation:
+  correct: "Matching hashes prove an image is untampered. A mismatch shows the image changed after acquisition."
+  wrong:
+    a: "A changed image is no longer reliable."
+    b: "A changed hash means the data changed."
+    c: "The comparison is with the image itself."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hash_function
+    title: "Hash function (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["hash"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

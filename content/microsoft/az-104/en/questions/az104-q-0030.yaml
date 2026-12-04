@@ -1,0 +1,31 @@
+id: az104-q-0030
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VM must be moved from one resource group to another in the same subscription and region."
+question: "What is true about this move?"
+options:
+  - { id: a, text: "The VM must be rebuilt from scratch" }
+  - { id: b, text: "The VM moves to a new region automatically" }
+  - { id: c, text: "Dependent resources such as disks and NICs move with it and resource IDs change" }
+  - { id: d, text: "Moves between resource groups are not supported for VMs" }
+answer: [c]
+explanation:
+  correct: "Moving resources between groups or subscriptions keeps the region; the resource IDs change and dependencies must move together."
+  wrong:
+    a: "Resources can be moved."
+    b: "The region does not change."
+    d: "They are supported."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription
+    title: "Move Azure resources to a new resource group or subscription (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["move"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

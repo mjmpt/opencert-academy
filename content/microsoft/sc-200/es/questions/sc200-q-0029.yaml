@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: es
+scenario: "Los indicadores de los feeds de inteligencia de amenazas están en Sentinel, y el equipo quiere recibir alertas cuando cualquier indicador aparezca en los registros del cortafuegos o de DNS."
+question: "¿Qué tipo de regla encaja?"
+options:
+  - { id: a, text: "Una regla de análisis de inteligencia de amenazas que compara los indicadores con los datos de registro" }
+  - { id: b, text: "Una regla NRT con IP fijadas en el código" }
+  - { id: c, text: "Una regla de automatización" }
+  - { id: d, text: "Una regla de resumen" }
+explanation:
+  correct: "Las reglas de inteligencia de amenazas comparan los indicadores ingeridos con los datos de eventos y generan alertas cuando hay coincidencias."
+  wrong:
+    b: "Es difícil de mantener y no usa el almacén de indicadores."
+    c: "No detecta nada."
+    d: "Agrega datos."

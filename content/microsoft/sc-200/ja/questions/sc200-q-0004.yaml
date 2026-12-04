@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: ja
+scenario: "アナリストがデバイス上でライブ 応答 (live response) セッションを実行できる必要がありますが、デバイス ページにそのオプションが表示されません。"
+question: "何を有効にする必要がありますか？"
+options:
+  - { id: a, text: "改ざん防止" }
+  - { id: b, text: "ASR ルール" }
+  - { id: c, text: "Sentinel プレイブック" }
+  - { id: d, text: "Defender for Endpoint の高度な機能でのライブ 応答 (Live response)" }
+explanation:
+  correct: "ライブ 応答は Settings > Endpoints > Advanced features で有効にします。署名されていないスクリプトの実行は別の設定です。"
+  wrong:
+    a: "設定を保護しますが、ライブ 応答を有効にするものではありません。"
+    b: "無関係です。"
+    c: "デバイス上ではなく、Sentinel で実行されます。"

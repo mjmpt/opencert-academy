@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: zh-hant
+scenario: "一項調查橫跨了同屬於同一次入侵的多筆事件，SOC 希望在單一紀錄中統一追蹤工作、擁有者與證據。"
+question: "分析師應該使用什麼？"
+options:
+  - { id: a, text: "監視清單 (Watchlist)" }
+  - { id: b, text: "摘要規則 (Summary rule)" }
+  - { id: c, text: "分析規則 (Analytics rule)" }
+  - { id: d, text: "案件管理 (Case management)，將這些事件分組為同一個案件" }
+explanation:
+  correct: "案件管理可讓分析師將相關事件連結至同一個案件，並追蹤工作、擁有者與證據。"
+  wrong:
+    a: "用於參考資料。"
+    b: "用於資料彙總。"
+    c: "用於威脅偵測。"

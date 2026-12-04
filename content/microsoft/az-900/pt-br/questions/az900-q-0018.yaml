@@ -1,0 +1,22 @@
+id: az900-q-0018
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma empresa de mídia tem recursos dos departamentos de vendas, redação e RH. Os
+  recursos de cada departamento estão espalhados por vários grupos de recursos. O
+  financeiro quer um relatório mensal de custos separado por departamento.
+question: >
+  Qual é a forma mais simples de tornar isso possível?
+options:
+  - { id: a, text: "Aplicar uma marca como department=sales a cada recurso" }
+  - { id: b, text: "Mover todos os recursos para um único grupo de recursos" }
+  - { id: c, text: "Criar uma região do Azure separada para cada departamento" }
+  - { id: d, text: "Aplicar um bloqueio ReadOnly por departamento" }
+explanation:
+  correct: >
+    Marcas são pares de nome e valor nos recursos. O Cost Management agrupa e filtra
+    custos por marca, entre grupos de recursos e assinaturas.
+  wrong:
+    b: "Um único grupo de recursos mistura todos os departamentos, o que dificulta a separação."
+    c: "Clientes não podem criar regiões do Azure."
+    d: "Bloqueios impedem alterações. Eles não participam dos relatórios de custo."

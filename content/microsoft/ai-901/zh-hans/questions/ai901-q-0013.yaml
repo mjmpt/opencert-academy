@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: zh-hans
+scenario: "一个仓库应用必须找出照片中的每个箱子，并在每个箱子周围画一个矩形。"
+question: "哪种计算机视觉技术合适？"
+options:
+  - { id: a, text: "图像分类" }
+  - { id: b, text: "对象检测" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "图像生成" }
+explanation:
+  correct: "对象检测通过边界框识别对象及其位置。"
+  wrong:
+    a: "对整张图像分类，不提供位置。"
+    c: "读取文本。"
+    d: "创建新图像。"

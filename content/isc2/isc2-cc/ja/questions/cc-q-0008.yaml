@@ -1,0 +1,16 @@
+id: cc-q-0008
+exam: isc2-cc
+lang: ja
+scenario: "あるセキュリティマネージャーが、プログラムを整理するためのフレームワークを選定しています。経営層は、説明責任と監督体制を明確にすることを求めています。"
+question: "これに最も直接対応する NIST Cybersecurity Framework 2.0 の機能はどれですか。"
+options:
+  - { id: a, text: "特定 (Identify)" }
+  - { id: b, text: "防御 (Protect)" }
+  - { id: c, text: "対応 (Respond)" }
+  - { id: d, text: "統治 (Govern)" }
+explanation:
+  correct: "CSF 2.0 では「統治 (Govern)」機能が追加され、戦略、役割、ポリシー、および監督体制を扱います。"
+  wrong:
+    a: "「特定」は資産とリスクの把握を扱います。"
+    b: "「防御」は保護対策を扱います。"
+    c: "「対応」はインシデント時の行動を扱います。"

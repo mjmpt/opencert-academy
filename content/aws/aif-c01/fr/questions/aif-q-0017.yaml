@@ -1,0 +1,16 @@
+id: aif-q-0017
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise envoie chaque jour un volume élevé et régulier de requêtes à un modèle et a besoin de performances prévisibles."
+question: "Quelle option Amazon Bedrock convient ?"
+options:
+  - { id: a, text: "Uniquement la tarification à la demande" }
+  - { id: b, text: "Inférence par lots" }
+  - { id: c, text: "Une fenêtre de contexte plus petite" }
+  - { id: d, text: "Provisioned Throughput" }
+explanation:
+  correct: "Provisioned Throughput réserve une capacité de modèle pour une durée donnée, ce qui garantit des performances prévisibles pour un volume élevé et régulier."
+  wrong:
+    a: "La tarification à la demande convient à un volume variable ou faible, sans engagement."
+    b: "Le traitement par lots convient aux tâches hors ligne, pas aux requêtes en temps réel."
+    c: "Cette option ne réserve aucune capacité."

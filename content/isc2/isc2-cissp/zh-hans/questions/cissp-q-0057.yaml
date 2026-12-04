@@ -1,0 +1,16 @@
+id: cissp-q-0057
+exam: isc2-cissp
+lang: zh-hans
+scenario: "物联网摄像头、楼宇控制设备和财务电脑共用同一个扁平网络。"
+question: "最佳的第一步架构措施是什么？"
+options:
+  - { id: a, text: "按功能和信任级别对网络进行分段" }
+  - { id: b, text: "购买速度更快的交换机" }
+  - { id: c, text: "关闭日志记录以减少干扰信息" }
+  - { id: d, text: "为所有设备分配公网 IP 地址" }
+explanation:
+  correct: "分段可以限制横向移动，并使每个区域都能采用合适的控制措施。"
+  wrong:
+    b: "速度提升并不会增加安全性。"
+    c: "这会削弱可见性。"
+    d: "这会增加暴露面。"

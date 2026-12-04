@@ -1,0 +1,16 @@
+id: aif-q-0038
+exam: aif-c01
+lang: fr
+scenario: "Une équipe de sécurité a besoin d'un historique de qui a appelé quel modèle et de qui a modifié la configuration d'un garde-fou (guardrail)."
+question: "Quel service enregistre ces appels d'API ?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "AWS CloudTrail journalise l'activité des API dans le compte, y compris les appels d'API Bedrock."
+  wrong:
+    a: "Macie repère les données sensibles."
+    b: "Polly est un service de synthèse vocale."
+    d: "JumpStart fournit des modèles."

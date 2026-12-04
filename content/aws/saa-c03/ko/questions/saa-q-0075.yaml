@@ -1,0 +1,16 @@
+id: saa-q-0075
+exam: saa-c03
+lang: ko
+scenario: "DynamoDB 테이블이 24시간 내내 안정적이고 예측 가능한 트래픽을 처리합니다."
+question: "일반적으로 가장 저렴한 용량 선택은 무엇입니까?"
+options:
+  - { id: a, text: "온디맨드 모드" }
+  - { id: b, text: "Auto Scaling이 적용된 프로비저닝 용량 및 예약 용량" }
+  - { id: c, text: "더 큰 테이블 클래스" }
+  - { id: d, text: "DAX만 사용" }
+explanation:
+  correct: "프로비저닝 용량은 예측 가능한 부하에 더 저렴합니다."
+  wrong:
+    a: "예측 불가능한 트래픽에 더 적합합니다."
+    c: "용량 모드가 아닙니다."
+    d: "용량 모드가 아니라 캐시입니다."

@@ -1,0 +1,19 @@
+id: az900-q-0034
+exam: az-900
+lang: ko
+scenario: >
+  개발자들은 고객 웹 앱의 응답 시간, 실패율, 느린 데이터베이스 호출을 확인하고 가장 자주 실패하는 페이지를 추적하려고 합니다.
+question: >
+  Azure Monitor의 어떤 기능이 가장 적합합니까?
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: >
+    Application Insights는 요청 비율, 응답 시간, 실패율, 데이터베이스 호출 같은 종속성 및 예외 등 애플리케이션 성능을 모니터링합니다.
+  wrong:
+    b: Service Health는 앱의 동작이 아니라 Azure 플랫폼 인시던트 및 유지 관리를 보고합니다.
+    c: Advisor는 요청 수준 원격 분석이 아닌 구성 권장 사항을 제공합니다.
+    d: Resource Health는 앱의 어떤 페이지가 실패하는지가 아니라 Azure 리소스 사용 가능 여부를 보여줍니다.

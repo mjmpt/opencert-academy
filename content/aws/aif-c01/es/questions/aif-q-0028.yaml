@@ -1,0 +1,16 @@
+id: aif-q-0028
+exam: aif-c01
+lang: es
+scenario: "Un equipo quiere calificar rápido la utilidad de miles de respuestas de chatbot usando un modelo potente como evaluador, y luego revisar una muestra con personas."
+question: "¿Cómo se llama este enfoque?"
+options:
+  - { id: a, text: "Solo benchmarking" }
+  - { id: b, text: "Caché de prompts" }
+  - { id: c, text: "LLM como juez" }
+  - { id: d, text: "Linaje de datos" }
+explanation:
+  correct: "LLM como juez usa un modelo para evaluar salidas según criterios; las evaluaciones de Amazon Bedrock lo admiten junto con la evaluación humana."
+  wrong:
+    a: "Los benchmarks son conjuntos estándar, no un método de calificación."
+    b: "Reutiliza prefijos de prompt."
+    d: "Rastrea el origen de los datos."

@@ -1,0 +1,16 @@
+id: cissp-q-0155
+exam: isc2-cissp
+lang: zh-hans
+scenario: "两个办公室需要通过互联网建立加密连接，以保护两个网络之间的所有 IP 流量。"
+question: "哪个选项符合要求？"
+options:
+  - { id: a, text: "在一台 Web 服务器上使用 TLS" }
+  - { id: b, text: "通过 SSH 连接一台路由器" }
+  - { id: c, text: "采用隧道模式的 IPsec 站点到站点 VPN" }
+  - { id: d, text: "SNMPv1" }
+explanation:
+  correct: "IPsec 隧道模式在网关之间加密完整的 IP 数据包，因此两个站点之间的所有应用都会受到保护。"
+  wrong:
+    a: "它只保护一个应用。"
+    b: "它用于管理访问，而不是站点之间的流量。"
+    d: "它用于监控，而不是加密。"

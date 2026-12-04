@@ -1,0 +1,31 @@
+id: cissp-q-0064
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Every user action on a financial system must be traceable to one person."
+question: "What is required for accountability?"
+options:
+  - { id: a, text: "Shared admin accounts" }
+  - { id: b, text: "Anonymous logins" }
+  - { id: c, text: "Longer passwords only" }
+  - { id: d, text: "Unique identities plus audit logging" }
+answer: [d]
+explanation:
+  correct: "Accountability needs unique identification and logs that record actions."
+  wrong:
+    a: "They prevent attribution."
+    b: "Opposite of accountability."
+    c: "Strength does not give attribution."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/access_control
+    title: "Access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

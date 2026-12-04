@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: id
+scenario: "Sebuah aplikasi harus membaca teks cetak pada tanda toko yang difoto."
+question: "Kemampuan mana yang sesuai?"
+options:
+  - { id: a, text: "Pembuatan gambar" }
+  - { id: b, text: "Terjemahan ucapan" }
+  - { id: c, text: "Analisis sentimen" }
+  - { id: d, text: "Optical character recognition (OCR)" }
+explanation:
+  correct: "OCR membaca teks cetak dan tulisan tangan dalam gambar."
+  wrong:
+    a: "Membuat gambar."
+    b: "Audio."
+    c: "Nada teks."

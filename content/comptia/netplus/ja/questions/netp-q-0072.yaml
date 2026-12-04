@@ -1,0 +1,16 @@
+id: netp-q-0072
+exam: netplus
+lang: ja
+scenario: "新しい VLAN 内のクライアントが 169.254.x.x のアドレスを取得しています。DHCP サーバーは別のサブネットにあり、その VLAN 用のスコープを備えています。"
+question: "何が不足していますか。"
+options:
+  - { id: a, text: "VLAN のゲートウェイインターフェース上の DHCP リレー (IP ヘルパー)" }
+  - { id: b, text: "DNS A レコード" }
+  - { id: c, text: "NTP サーバー" }
+  - { id: d, text: "より長いリース時間" }
+explanation:
+  correct: "DHCP ブロードキャストはルーターを越えないため、リレーがそれをサーバーへ転送します。"
+  wrong:
+    b: "アドレス割り当てとは無関係です。"
+    c: "関係ありません。"
+    d: "クライアントはリースをまったく取得できていません。"

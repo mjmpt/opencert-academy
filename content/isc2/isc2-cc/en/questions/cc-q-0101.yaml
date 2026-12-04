@@ -1,0 +1,31 @@
+id: cc-q-0101
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Thousands of infected devices send traffic to a shop's website until it stops responding."
+question: "What is this attack?"
+options:
+  - { id: a, text: "Distributed denial of service (DDoS)" }
+  - { id: b, text: "Man-in-the-middle" }
+  - { id: c, text: "Phishing" }
+  - { id: d, text: "Privilege escalation" }
+answer: [a]
+explanation:
+  correct: "DDoS uses many sources to overwhelm availability."
+  wrong:
+    b: "Intercepts traffic."
+    c: "Tricks users."
+    d: "Gains higher rights."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+    title: "Intrusion detection system (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["intrusion detection system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

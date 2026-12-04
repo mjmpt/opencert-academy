@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: de
+scenario: "Kunden erhalten Briefe, die von einer KI entworfen und von Mitarbeitenden geprüft wurden."
+question: "Welche Praxis unterstützt Transparenz?"
+options:
+  - { id: a, text: "Jeden Hinweis auf KI entfernen" }
+  - { id: b, text: "Kunden mitteilen, dass eine KI unterstützt und eine Person den Brief geprüft hat" }
+  - { id: c, text: "Ein größeres Modell verwenden" }
+  - { id: d, text: "Die Protokollierung deaktivieren" }
+explanation:
+  correct: "Offenlegung hilft Menschen zu verstehen, wie KI eingesetzt wird."
+  wrong:
+    a: "Verborgen gehaltener KI-Einsatz."
+    c: "Nicht relevant."
+    d: "Verringert die Verantwortlichkeit."

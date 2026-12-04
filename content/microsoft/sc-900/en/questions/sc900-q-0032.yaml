@@ -1,0 +1,31 @@
+id: sc900-q-0032
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An infected laptop must be isolated from the network while investigators keep remote access to it."
+question: "Which product provides device isolation and endpoint detection and response?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+answer: [c]
+explanation:
+  correct: "Defender for Endpoint provides EDR and response actions such as isolating a device."
+  wrong:
+    a: "Email and collaboration."
+    b: "Activity logs."
+    d: "Secret storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint
+    title: "Microsoft Defender for Endpoint (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["defender for endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

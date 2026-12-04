@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: es
+scenario: "Un trabajo nocturno envía 3.000 comentarios a Azure Language. Algunos resultados vuelven como error."
+question: "¿Cómo debe gestionarlo el código?"
+options:
+  - { id: a, text: "Comprobar si hay error en el resultado de cada documento y registrar o reintentar esos documentos" }
+  - { id: b, text: "Suponer que el lote falló y descartar todos los resultados" }
+  - { id: c, text: "Ignorar los errores" }
+  - { id: d, text: "Enviar cada comentario diez veces" }
+explanation:
+  correct: "Las llamadas por lotes devuelven resultados por documento que hay que comprobar."
+  wrong:
+    b: "Desperdicia los resultados buenos."
+    c: "Pierde datos sin avisar."
+    d: "Desperdicio."

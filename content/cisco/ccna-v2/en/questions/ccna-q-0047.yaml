@@ -1,0 +1,31 @@
+id: ccna-q-0047
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A standard ACL must block one subnet from reaching one server, while allowing it elsewhere."
+question: "Where should the standard ACL be placed?"
+options:
+  - { id: a, text: "Close to the source" }
+  - { id: b, text: "On every interface" }
+  - { id: c, text: "On the VTY lines" }
+  - { id: d, text: "As close to the destination as possible" }
+answer: [d]
+explanation:
+  correct: "Standard ACLs filter only by source, so they go near the destination to avoid blocking other traffic."
+  wrong:
+    a: "Standard ACLs match only source, so near the source they block too much."
+    b: "Unnecessary and error-prone."
+    c: "That controls management access only."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

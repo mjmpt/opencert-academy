@@ -1,0 +1,16 @@
+id: saa-q-0069
+exam: saa-c03
+lang: ko
+scenario: "클릭스트림 이벤트를 실시간으로 수집하고 키별 순서를 유지하여 여러 소비자가 처리해야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "S3 배치 업로드" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon SES" }
+explanation:
+  correct: "Kinesis Data Streams는 여러 소비자를 위해 샤드별로 순서가 지정된 레코드를 수집합니다."
+  wrong:
+    b: "실시간 처리가 아닙니다."
+    c: "대량 파일 전송 서비스입니다."
+    d: "이메일 서비스입니다."

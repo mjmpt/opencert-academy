@@ -1,0 +1,16 @@
+id: ccna-q-0076
+exam: ccna-v2
+lang: ja
+scenario: "Windows ユーザーが名前でサーバーに到達できません。技術者は、DNS サーバー、デフォルト ゲートウェイ、DHCP がアドレスを割り当てたかどうかを確認する必要があります。"
+question: "これらすべてを表示するコマンドはどれですか？"
+options:
+  - { id: a, text: "ipconfig /all" }
+  - { id: b, text: "ipconfig /flushdns" }
+  - { id: c, text: "ping 127.0.0.1" }
+  - { id: d, text: "arp -d" }
+explanation:
+  correct: "ipconfig /all は、各アダプターのアドレス、ゲートウェイ、DNS サーバー、DHCP の状態、リースの詳細を表示します。"
+  wrong:
+    b: "DNS キャッシュだけを消去します。"
+    c: "ローカルの IP スタックをテストします。"
+    d: "ARP キャッシュを消去します。"

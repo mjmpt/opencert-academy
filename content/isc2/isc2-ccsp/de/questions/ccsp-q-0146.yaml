@@ -1,0 +1,16 @@
+id: ccsp-q-0146
+exam: isc2-ccsp
+lang: de
+scenario: "Ein großer Public-Cloud-Anbieter lehnt Vor-Ort-Audits durch einzelne Kunden ab."
+question: "Wie kann der Kunde dennoch Prüfsicherheit erhalten?"
+options:
+  - { id: a, text: "Jegliche Cloud-Nutzung beenden" }
+  - { id: b, text: "Unabhängige Testate und Zertifizierungen Dritter prüfen und mit den eigenen Anforderungen abgleichen" }
+  - { id: c, text: "Dem Anbieter ohne Nachweise vertrauen" }
+  - { id: d, text: "Zur Überprüfung in das Rechenzentrum einbrechen" }
+explanation:
+  correct: "Gemeinsam genutzte Audits Dritter wie STAR, ISO-Zertifizierungen und SOC-Berichte ersetzen Einzel-Audits bei großen Anbietern."
+  wrong:
+    a: "Überreaktion."
+    c: "Keine Prüfsicherheit."
+    d: "Illegal."

@@ -1,0 +1,31 @@
+id: ai901-q-0024
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A navigation app must read directions aloud with a natural voice and control pauses and pronunciation of street names."
+question: "Which capability fits?"
+options:
+  - { id: a, text: "Speech to text" }
+  - { id: b, text: "Sentiment analysis" }
+  - { id: c, text: "Object detection" }
+  - { id: d, text: "Text to speech with SSML" }
+answer: [d]
+explanation:
+  correct: "Azure Speech text to speech produces neural voices, and SSML controls pauses, rate and pronunciation."
+  wrong:
+    a: "Converts audio to text."
+    b: "Analyzes opinions."
+    c: "Finds objects in images."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech
+    title: "Text to speech overview (Azure Speech)"
+    checked: 2026-11-22
+    expect: ["text to speech"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

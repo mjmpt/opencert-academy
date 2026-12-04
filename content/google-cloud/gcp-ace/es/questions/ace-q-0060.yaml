@@ -1,0 +1,16 @@
+id: ace-q-0060
+exam: gcp-ace
+lang: es
+scenario: "Una analista quiere saber cuántos datos va a recorrer una consulta de BigQuery antes de ejecutarla."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "Cloud Monitoring" }
+  - { id: b, text: "Un presupuesto" }
+  - { id: c, text: "La exportación de facturación" }
+  - { id: d, text: "Una ejecución en seco (dry run)" }
+explanation:
+  correct: "Una ejecución en seco estima los bytes procesados sin ejecutar la consulta."
+  wrong:
+    a: "Son métricas a posteriori."
+    b: "Son alertas de gasto."
+    c: "Son costes históricos."

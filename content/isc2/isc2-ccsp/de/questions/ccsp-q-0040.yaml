@@ -1,0 +1,16 @@
+id: ccsp-q-0040
+exam: isc2-ccsp
+lang: de
+scenario: "Ein SaaS-Vertrag besagt, dass Daten \"auf Anfrage\" zurückgegeben werden, ohne Angabe eines Formats oder einer Frist."
+question: "Was sollte verhandelt werden?"
+options:
+  - { id: a, text: "Eine höhere Service-Gutschrift" }
+  - { id: b, text: "Export in vereinbarten Formaten innerhalb einer festgelegten Frist, Übergangsunterstützung und zertifizierte Löschung" }
+  - { id: c, text: "Eine längere Vertragslaufzeit" }
+  - { id: d, text: "Streichung des SLA" }
+explanation:
+  correct: "Ausstiegsklauseln mit Formaten, Fristen und Löschung schützen vor Lock-in."
+  wrong:
+    a: "Löst das Ausstiegsproblem nicht."
+    c: "Verstärkt den Lock-in."
+    d: "Schwächt den Schutz."

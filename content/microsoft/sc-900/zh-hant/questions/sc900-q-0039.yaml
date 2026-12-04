@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: zh-hant
+scenario: "員工試圖將一份信用卡號碼試算表以電子郵件寄到個人信箱。"
+question: "哪一項功能可以封鎖此行為，並向使用者顯示原則提示？"
+options:
+  - { id: a, text: "保留原則" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "資料外洩防護（DLP）原則" }
+  - { id: d, text: "內容總管" }
+explanation:
+  correct: "DLP 原則會偵測敏感資訊，並可封鎖、以原則提示發出警告，或允許使用者提供理由後覆寫。"
+  wrong:
+    a: "控制生命週期。"
+    b: "事後偵測威脅。"
+    d: "顯示資料的位置。"

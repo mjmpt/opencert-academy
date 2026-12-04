@@ -1,0 +1,16 @@
+id: ai901-q-0053
+exam: ai-901
+lang: de
+scenario: "Ein Reisebüro veröffentlicht KI-generierte Illustrationen in seinem Newsletter."
+question: "Welche Vorgehensweise ist verantwortungsvoll?"
+options:
+  - { id: a, text: "Jedes Bild prüfen, Herkunftsmetadaten beibehalten und es als KI-generiert kennzeichnen" }
+  - { id: b, text: "Die Bilder als echte Fotos präsentieren" }
+  - { id: c, text: "Nach bekannten Zeichentrickfiguren fragen" }
+  - { id: d, text: "Content Credentials aus den Dateien entfernen" }
+explanation:
+  correct: "Prüfung, Herkunftsnachweise und Kennzeichnung unterstützen den verantwortungsvollen Einsatz von Bildern."
+  wrong:
+    b: "Irreführend."
+    c: "Urheberrechtsrisiko."
+    d: "Entfernt den Herkunftsnachweis."

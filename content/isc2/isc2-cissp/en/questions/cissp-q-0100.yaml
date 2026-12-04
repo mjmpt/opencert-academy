@@ -1,0 +1,31 @@
+id: cissp-q-0100
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Patches were deployed last week."
+question: "How do you confirm the vulnerabilities are fixed?"
+options:
+  - { id: a, text: "Trust the deployment tool's success message" }
+  - { id: b, text: "Ask users" }
+  - { id: c, text: "Rescan the systems" }
+  - { id: d, text: "Wait for an incident" }
+answer: [c]
+explanation:
+  correct: "Verification by rescanning confirms remediation."
+  wrong:
+    a: "Installs can fail or not apply."
+    b: "Users cannot tell."
+    d: "Too late."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability_management
+    title: "Vulnerability management (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0043
+exam: az-104
+lang: zh-hant
+scenario: "管理員必須透過 RDP 與 SSH 管理 VM，而且 VM 上不能有公用 IP 位址。"
+question: "應該部署什麼？"
+options:
+  - { id: a, text: "位於 AzureBastionSubnet 中的 Azure Bastion" }
+  - { id: b, text: "NAT 閘道" }
+  - { id: c, text: "帶有 NAT 規則的公用負載平衡器" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Azure Bastion 可從入口網站或原生用戶端，透過 TLS 提供 RDP 與 SSH，且 VM 不需要公用 IP。"
+  wrong:
+    b: "用於傳出網際網路流量。"
+    c: "仍會將 RDP 公開到外部。"
+    d: "用於名稱解析。"

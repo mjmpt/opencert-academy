@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: es
+scenario: "Una capa web debe agregar instancias cuando la CPU está alta, quitarlas cuando baja la carga y reemplazar cualquier instancia que falle una comprobación de estado."
+question: "¿Qué servicio lo proporciona?"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Un grupo de Auto Scaling mantiene un número fijo de instancias sanas y las escala con políticas."
+  wrong:
+    a: "ELB reparte el tráfico; no agrega ni reemplaza instancias."
+    b: "Lambda ejecuta funciones, no flotas de EC2."
+    c: "Lightsail ofrece paquetes sencillos de precio fijo."

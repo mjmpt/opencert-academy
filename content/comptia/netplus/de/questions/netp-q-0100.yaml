@@ -1,0 +1,16 @@
+id: netp-q-0100
+exam: netplus
+lang: de
+scenario: "Eine neue Glasfaserverbindung kommt nicht zustande. Beide SFP-Module zeigen Licht auf der Sendeseite, aber an keinem Ende Empfangslicht."
+question: "Was sollte der Techniker zuerst prüfen?"
+options:
+  - { id: a, text: "Den DHCP-Server" }
+  - { id: b, text: "Die DNS-Einträge" }
+  - { id: c, text: "Die VLAN-Datenbank" }
+  - { id: d, text: "Dass die TX- und RX-Fasern nicht falsch gekreuzt sind und die Stecker sauber sind" }
+explanation:
+  correct: "Vertauschte Fasern und verschmutzte Stecker sind häufige Ursachen für eine inaktive Glasfaserverbindung."
+  wrong:
+    a: "Für den Verbindungsaufbau auf Bitübertragungsebene nicht relevant."
+    b: "Nicht relevant."
+    c: "Nicht relevant."

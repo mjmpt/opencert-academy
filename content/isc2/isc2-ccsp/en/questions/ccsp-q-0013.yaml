@@ -1,0 +1,31 @@
+id: ccsp-q-0013
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engineering drawings shared with subcontractors must stay protected after download and become unreadable when contracts end."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "Repository access control only" }
+  - { id: b, text: "Information Rights Management" }
+  - { id: c, text: "Full disk encryption" }
+  - { id: d, text: "Data loss prevention alone" }
+answer: [b]
+explanation:
+  correct: "IRM protects content persistently and allows revocation and expiry."
+  wrong:
+    a: "Ends at download."
+    c: "Protects devices, not shared files."
+    d: "Watches exits but cannot revoke opened files."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/digital_rights_management
+    title: "Digital rights management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

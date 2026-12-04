@@ -1,0 +1,31 @@
+id: aif-q-0014
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company is choosing between two FMs for a customer-facing chat. One is more capable but slow; the other is faster and cheaper."
+question: "What is the best way to decide?"
+options:
+  - { id: a, text: "Test both on representative examples against agreed quality, latency and cost targets" }
+  - { id: b, text: "Always pick the largest model" }
+  - { id: c, text: "Always pick the cheapest model per token" }
+  - { id: d, text: "Pick the model with the longest context window" }
+answer: [a]
+explanation:
+  correct: "Model selection weighs capability, latency, cost and constraints, judged on your own test set."
+  wrong:
+    b: "Size does not guarantee fit for latency and cost."
+    c: "Cheapest per token may cost more per resolved case."
+    d: "Context length is one factor among many."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-22
+    expect: ["token-based pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0031
+exam: saa-c03
+lang: zh-hant
+scenario: "RDS MySQL 上的產品目錄因讀取查詢而過載，而寫入流量則很少。"
+question: "最直接的解決方式為何？"
+options:
+  - { id: a, text: "啟用 Multi-AZ" }
+  - { id: b, text: "增加儲存空間大小" }
+  - { id: c, text: "新增讀取複本並將讀取流量導向它們" }
+  - { id: d, text: "切換至 Glacier 儲存" }
+explanation:
+  correct: "讀取複本可從主要執行個體卸載讀取流量。"
+  wrong:
+    a: "單一執行個體的 Multi-AZ 待命執行個體不提供讀取服務。"
+    b: "儲存空間大小並不會增加讀取容量。"
+    d: "這不是資料庫選項。"

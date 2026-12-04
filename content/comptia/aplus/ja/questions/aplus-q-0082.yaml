@@ -1,0 +1,16 @@
+id: aplus-q-0082
+exam: aplus
+lang: ja
+scenario: "Wi-Fiの電波が強いノートPCが 169.254.x.x のアドレスを取得しています。同じSSID上の他のノートPCは正常に動作しています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "ワイヤレスチャンネルの誤り" }
+  - { id: b, text: "Wi-Fiアンテナの故障" }
+  - { id: c, text: "DNSサーバーの停止" }
+  - { id: d, text: "DHCPスコープが枯渇しているか、リース取得に失敗している" }
+explanation:
+  correct: "APIPAアドレスはDHCPの失敗を意味するため、スコープとリースを確認します。"
+  wrong:
+    a: "信号は強い状態です。"
+    b: "信号は強い状態です。"
+    c: "APIPAの原因にはなりません。"

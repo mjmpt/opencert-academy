@@ -1,0 +1,31 @@
+id: netp-q-0006
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company needs a device that filters traffic between its internal network and the internet by rules on addresses, ports and applications."
+question: "Which device fits?"
+options:
+  - { id: a, text: "Firewall" }
+  - { id: b, text: "Unmanaged switch" }
+  - { id: c, text: "Wireless access point" }
+  - { id: d, text: "Media converter" }
+answer: [a]
+explanation:
+  correct: "Firewalls enforce traffic rules between networks; next-generation firewalls add application awareness."
+  wrong:
+    b: "No filtering."
+    c: "Provides Wi-Fi access."
+    d: "Converts between media types."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

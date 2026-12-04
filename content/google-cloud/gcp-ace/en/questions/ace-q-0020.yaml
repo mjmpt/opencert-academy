@@ -1,0 +1,31 @@
+id: ace-q-0020
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new VPC network is created for production."
+question: "Which subnet mode is recommended, and why?"
+options:
+  - { id: a, text: "Auto mode, because it creates subnets in every region" }
+  - { id: b, text: "Legacy mode, because it is simpler" }
+  - { id: c, text: "Custom mode, to choose regions and IP ranges deliberately" }
+  - { id: d, text: "No subnets, because VPCs are global" }
+answer: [c]
+explanation:
+  correct: "Custom mode lets you plan ranges and regions, avoiding overlaps with on-premises and other networks."
+  wrong:
+    a: "Auto ranges may overlap with other networks and are not chosen by you."
+    b: "Legacy networks are not recommended."
+    d: "VMs need subnets."
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["subnet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

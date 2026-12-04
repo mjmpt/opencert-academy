@@ -1,0 +1,31 @@
+id: cbr-q-0142
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Flow records show a host making a short HTTPS connection to the same external IP every 60 seconds, day and night."
+question: "What does this pattern most likely indicate?"
+options:
+  - { id: a, text: "A user browsing" }
+  - { id: b, text: "A port scan" }
+  - { id: c, text: "A backup job" }
+  - { id: d, text: "Malware beaconing to a C2 server" }
+answer: [d]
+explanation:
+  correct: "Regular, evenly spaced short sessions to one destination are a classic beaconing signature."
+  wrong:
+    a: "Humans are not that regular."
+    b: "Scans touch many ports or hosts."
+    c: "Backups are long sessions."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0014
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Lebenszyklusregel steht kurz davor, Support-Aufzeichnungen zu löschen, die für ein anhängiges Gerichtsverfahren relevant sind."
+question: "Was muss geschehen?"
+options:
+  - { id: a, text: "Die Regel ausführen lassen" }
+  - { id: b, text: "Die Aufzeichnungen auf einen Laptop kopieren" }
+  - { id: c, text: "Einen Legal Hold anwenden, der die Löschung außer Kraft setzt, bis die Rechtsabteilung ihn aufhebt" }
+  - { id: d, text: "Die Verschlüsselungsschlüssel vernichten" }
+explanation:
+  correct: "Legal Holds setzen die reguläre Löschung für relevante Daten aus."
+  wrong:
+    a: "Zerstört Beweismittel."
+    b: "Unkontrolliert."
+    d: "Macht Beweismittel unlesbar."

@@ -1,0 +1,16 @@
+id: dva-q-0043
+exam: dva-c02
+lang: ja
+scenario: "CloudFormation のテンプレートは RDS インスタンスを作成するときにデータベースのパスワードが必要ですが、そのパスワードはテンプレートにもスタックのパラメーターにも現れてはいけません。"
+question: "テンプレートでは何を使うべきですか。"
+options:
+  - { id: a, text: "既定値を持つ NoEcho パラメーター" }
+  - { id: b, text: "Mappings セクション" }
+  - { id: c, text: "Secrets Manager のシークレットへの動的参照" }
+  - { id: d, text: "Outputs の値" }
+explanation:
+  correct: "{{resolve:secretsmanager:...}} のような動的参照を使うと、CloudFormation はテンプレートに値を保存せずに、デプロイ時に値を取得します。"
+  wrong:
+    a: "既定値は依然としてテンプレートの中に残ります。"
+    b: "値はテンプレートの中に直接書かれます。"
+    d: "Outputs は値を公開します。"

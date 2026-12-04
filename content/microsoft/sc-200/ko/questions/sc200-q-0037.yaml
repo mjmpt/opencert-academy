@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: ko
+scenario: "조사 과정에서 동일한 침해에 속하는 여러 인시던트가 걸쳐 있으며, SOC는 작업, 소유자 및 증거가 포함된 하나의 기록을 원합니다."
+question: "분석가는 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "관심 목록(Watchlist)" }
+  - { id: b, text: "요약 규칙(Summary rule)" }
+  - { id: c, text: "분석 규칙(Analytics rule)" }
+  - { id: d, text: "인시던트를 하나의 사례로 그룹화하는 사례 관리(Case management)" }
+explanation:
+  correct: "사례 관리를 통해 분석가는 관련 인시던트를 하나의 사례로 연결하고 작업, 소유자 및 증거를 추적할 수 있습니다."
+  wrong:
+    a: "참조 데이터용입니다."
+    b: "데이터 집계용입니다."
+    c: "탐지용입니다."

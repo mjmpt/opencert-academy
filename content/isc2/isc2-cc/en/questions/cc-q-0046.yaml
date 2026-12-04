@@ -1,0 +1,31 @@
+id: cc-q-0046
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Staff report that files on a shared drive are being encrypted and ransom notes are appearing."
+question: "What is the incident response team's first priority after confirming the incident?"
+options:
+  - { id: a, text: "Restore all files from backup" }
+  - { id: b, text: "Write the lessons learned report" }
+  - { id: c, text: "Contain the spread by isolating affected systems" }
+  - { id: d, text: "Delete the ransom notes" }
+answer: [c]
+explanation:
+  correct: "Containment comes before eradication and recovery. Isolate infected systems from the network to stop the spread."
+  wrong:
+    a: "Restoring before containment risks re-infection."
+    b: "That comes at the end."
+    d: "That destroys evidence and does not stop the spread."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-22
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

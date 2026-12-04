@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: it
+scenario: "In Microsoft Sentinel, un analista vuole un flusso di lavoro che notifichi il team di rete e blocchi un utente ogni volta che viene creato un incidente di phishing ad alta gravità."
+question: "Che cosa dovrebbe essere creato?"
+options:
+  - { id: a, text: "Un playbook basato su Azure Logic Apps, avviato da una regola di automazione" }
+  - { id: b, text: "Una cartella di lavoro" }
+  - { id: c, text: "Un connettore dati" }
+  - { id: d, text: "Un'etichetta di riservatezza" }
+explanation:
+  correct: "I playbook di Sentinel sono flussi di lavoro di Logic Apps, e le regole di automazione possono eseguirli quando vengono creati gli incidenti."
+  wrong:
+    b: "Le cartelle di lavoro sono dashboard."
+    c: "I connettori acquisiscono i dati."
+    d: "Classificazione di Purview."

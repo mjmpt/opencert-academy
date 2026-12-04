@@ -1,0 +1,16 @@
+id: cc-q-0121
+exam: isc2-cc
+lang: es
+scenario: "Las imágenes de disco obtenidas en un incidente podrían usarse en un tribunal."
+question: "¿Qué debe mantenerse?"
+options:
+  - { id: a, text: "Un registro de riesgos" }
+  - { id: b, text: "Un registro de cadena de custodia" }
+  - { id: c, text: "Un ticket de cambio" }
+  - { id: d, text: "Una simulación de phishing" }
+explanation:
+  correct: "La cadena de custodia documenta quién manejó la evidencia y cuándo."
+  wrong:
+    a: "No trata sobre el manejo de evidencias."
+    c: "No sirve como evidencia."
+    d: "No tiene relación."

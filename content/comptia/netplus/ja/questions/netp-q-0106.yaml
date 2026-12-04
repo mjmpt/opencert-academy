@@ -1,0 +1,16 @@
+id: netp-q-0106
+exam: netplus
+lang: ja
+scenario: "traceroute を実行したところ、TTL が切れるまで同じ 2 つのルーターホップが繰り返されています。"
+question: "これは何を示していますか。"
+options:
+  - { id: a, text: "DNS ループ" }
+  - { id: b, text: "デュプレックスの不一致" }
+  - { id: c, text: "ルーティングループ" }
+  - { id: d, text: "DHCP の競合" }
+explanation:
+  correct: "TTL が切れるまでルーター間でパケットが往復している状態は、ルーティングループを示しています。"
+  wrong:
+    a: "DNS がこのような形で traceroute のホップに影響することはありません。"
+    b: "レイヤー 1 およびレイヤー 2 の問題です。"
+    d: "アドレス割り当ての問題です。"

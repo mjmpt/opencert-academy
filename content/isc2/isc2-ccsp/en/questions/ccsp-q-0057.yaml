@@ -1,0 +1,31 @@
+id: ccsp-q-0057
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lender uses a machine learning model to approve loans. Regulators require that applicants receive the main reasons for a rejection."
+question: "Which AI property must the design support?"
+options:
+  - { id: a, text: "Elasticity" }
+  - { id: b, text: "Low latency" }
+  - { id: c, text: "Multi-tenancy" }
+  - { id: d, text: "Explainability" }
+answer: [d]
+explanation:
+  correct: "Explainable and interpretable AI is one of the trustworthiness characteristics in the NIST AI RMF."
+  wrong:
+    a: "A cloud property, not an AI one."
+    b: "Performance, not justification."
+    c: "Unrelated."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "NIST AI RMF"
+    checked: 2026-11-24
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0067
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise souhaite qu'un second LLM évalue 2 000 réponses de modèle sur leur exactitude et leur utilité, avec une explication pour chaque note, sans recruter de relecteurs pour toutes."
+question: "Quelle approche d'évaluation Amazon Bedrock convient ?"
+options:
+  - { id: a, text: "Tâche d'évaluation humaine portant sur les 2 000 réponses" }
+  - { id: b, text: "Tâche d'évaluation de modèle utilisant un modèle juge" }
+  - { id: c, text: "Calcul du score BLEU" }
+  - { id: d, text: "Règles AWS Config" }
+explanation:
+  correct: "Les évaluations Bedrock avec modèle juge utilisent un second LLM pour noter les réponses et expliquer chaque note. Le notage peut ainsi se faire à grande échelle, sans relecture humaine complète."
+  wrong:
+    a: "Cela exige des évaluateurs humains pour chaque réponse, ce que l'entreprise souhaite éviter."
+    c: "BLEU compte le chevauchement avec des références et ne fournit aucune explication."
+    d: "AWS Config évalue les configurations des ressources."

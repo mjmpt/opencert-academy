@@ -1,0 +1,16 @@
+id: ccna-q-0118
+exam: ccna-v2
+lang: ja
+scenario: "チームは、拠点ごとの必要な VLAN を、Git 上の YAML ファイルに記述しています。パイプラインがそれらを適用し、2 回目に実行しても何も変わりません。"
+question: "これはどのアプローチと性質を説明していますか？"
+options:
+  - { id: a, text: "デバイスベースの管理、手続き型" }
+  - { id: b, text: "Infrastructure as Code、宣言型かつ冪等" }
+  - { id: c, text: "クラウドベースの管理、プッシュのみ" }
+  - { id: d, text: "SNMP ベースの管理" }
+explanation:
+  correct: "IaC は、あるべき状態をバージョン管理に保存します。宣言型で冪等なツールは、違いがある部分だけを変更します。"
+  wrong:
+    a: "手動の CLI は関係していません。"
+    c: "ベンダーのダッシュボードは関係していません。"
+    d: "SNMP は監視のためのものです。"

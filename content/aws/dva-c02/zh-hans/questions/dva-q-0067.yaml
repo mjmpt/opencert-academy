@@ -1,0 +1,16 @@
+id: dva-q-0067
+exam: dva-c02
+lang: zh-hans
+scenario: "值班开发人员需要查看 Lambda 函数在过去一小时内最慢的几次调用，并按 5 分钟的时间间隔进行分组。"
+question: "哪种工具和查询符合要求？"
+options:
+  - { id: a, text: "CloudTrail 事件历史记录" }
+  - { id: b, text: "使用 stats max(@duration) by bin(5m) 的 CloudWatch Logs Insights" }
+  - { id: c, text: "对日志桶进行 S3 Select" }
+  - { id: d, text: "AWS Config 规则" }
+explanation:
+  correct: "Logs Insights 读取 Lambda REPORT 字段（如 @duration），并可以使用 stats 和 bin 进行聚合。"
+  wrong:
+    a: "记录资源上的 API 调用，而不是调用持续时间。"
+    c: "默认情况下，Lambda 日志会发送到 CloudWatch Logs。"
+    d: "用于评估资源配置。"

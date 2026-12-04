@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: it
+scenario: "Le VM di una subnet devono raggiungere un'API di un partner che accetta in allowlist solo pochi indirizzi IP fissi."
+question: "Cosa consigliare?"
+options:
+  - { id: a, text: "IP pubblici su ogni VM" }
+  - { id: b, text: "Accesso in uscita predefinito" }
+  - { id: c, text: "Un endpoint privato" }
+  - { id: d, text: "Un NAT Gateway con un prefisso di IP pubblici sulla subnet" }
+explanation:
+  correct: "NAT Gateway fornisce alle subnet l'accesso in uscita tramite IP pubblici statici o un prefisso."
+  wrong:
+    a: "Molti indirizzi, esposizione maggiore."
+    b: "Nessun IP fisso e in via di dismissione."
+    c: "Serve per l'accesso in ingresso ai servizi PaaS."

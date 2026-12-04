@@ -1,0 +1,31 @@
+id: aplus-q-0070
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop's HDD makes clicking noises and S.M.A.R.T. reports a warning. The user has no backup."
+question: "What should be done first?"
+options:
+  - { id: a, text: "Run chkdsk /r" }
+  - { id: b, text: "Defragment the drive" }
+  - { id: c, text: "Reinstall Windows" }
+  - { id: d, text: "Copy the user's important data off the drive immediately" }
+answer: [d]
+explanation:
+  correct: "Protect data first on a failing drive."
+  wrong:
+    a: "Stresses a failing drive."
+    b: "Stresses it further."
+    c: "Destroys data."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk
+    title: "chkdsk (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["chkdsk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

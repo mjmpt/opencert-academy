@@ -1,0 +1,16 @@
+id: az104-q-0059
+exam: az-104
+lang: de
+scenario: "Warnungen werden jeden Monat während des geplanten Patch-Fensters ausgelöst und wecken den Bereitschaftstechniker."
+question: "Was ist die beste Lösung?"
+options:
+  - { id: a, text: "Die Warnungsregeln löschen" }
+  - { id: b, text: "Die Aktionsgruppe aus allen Regeln entfernen" }
+  - { id: c, text: "Eine Warnungsverarbeitungsregel erstellen, die Benachrichtigungen während des Zeitfensters unterdrückt" }
+  - { id: d, text: "Den Schweregrad der Warnung senken" }
+explanation:
+  correct: "Warnungsverarbeitungsregeln unterdrücken oder ändern Aktionen im großen Maßstab nach einem Zeitplan."
+  wrong:
+    a: "Verliert die Überwachung."
+    b: "Schaltet Warnungen dauerhaft stumm."
+    d: "Benachrichtigt weiterhin."

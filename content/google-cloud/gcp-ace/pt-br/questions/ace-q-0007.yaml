@@ -1,0 +1,16 @@
+id: ace-q-0007
+exam: gcp-ace
+lang: pt-br
+scenario: "Um engenheiro consegue criar projetos, mas recebe erro ao vincular um projeto novo à conta de faturamento da empresa."
+question: "O que provavelmente está faltando?"
+options:
+  - { id: a, text: "O papel Compute Admin" }
+  - { id: b, text: "A API do BigQuery ativada" }
+  - { id: c, text: "Um projeto host de VPC compartilhada" }
+  - { id: d, text: "O papel Billing Account User na conta de faturamento" }
+explanation:
+  correct: "Vincular um projeto exige permissão na conta de faturamento (Billing Account User), além da permissão no projeto."
+  wrong:
+    a: "Não tem relação com faturamento."
+    b: "Não tem relação com o vínculo de faturamento."
+    c: "Não tem relação."

@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司必须确保在为期两天的发布活动期间，某一个可用区内有 20 台特定类型的实例可用。该公司不想签订一年期的承诺。"
+question: "哪个选项符合要求？"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "三年期 Reserved Instance" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "On-Demand Capacity Reservations 可在特定可用区预留任意时长的容量，按 On-Demand 费率计费，并且可以随时取消。"
+  wrong:
+    a: "Spot 容量可能会被收回。"
+    b: "这是一种长期承诺。"
+    c: "用于许可证和硬件隔离，而不是短期容量预留。"

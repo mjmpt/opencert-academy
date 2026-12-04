@@ -1,0 +1,16 @@
+id: netp-q-0022
+exam: netplus
+lang: de
+scenario: "Eine Strecke von 85 m muss 10-Gbps-Ethernet über Kupfer übertragen."
+question: "Welche Kabelkategorie ist erforderlich?"
+options:
+  - { id: a, text: "Cat 6A" }
+  - { id: b, text: "Cat 5e" }
+  - { id: c, text: "Cat 6" }
+  - { id: d, text: "Cat 3" }
+explanation:
+  correct: "Cat 6A unterstützt 10GBASE-T bis zu 100 m."
+  wrong:
+    b: "Unterstützt 1 Gbps."
+    c: "10 Gbps nur bis etwa 55 m."
+    d: "Sprachqualität."

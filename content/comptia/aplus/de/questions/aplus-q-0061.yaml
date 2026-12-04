@@ -1,0 +1,16 @@
+id: aplus-q-0061
+exam: aplus
+lang: de
+scenario: "Ein Helpdesk möchte verdächtige Anhänge in einer sauberen Umgebung öffnen, die beim Schließen verworfen wird."
+options:
+  - { id: a, text: "Hyper-V-Prüfpunkt" }
+  - { id: b, text: "Remotedesktop" }
+  - { id: c, text: "Systemwiederherstellung" }
+  - { id: d, text: "Windows Sandbox" }
+question: "Welches Windows-Feature passt?"
+explanation:
+  correct: "Windows Sandbox startet sauber und verwirft beim Schließen alles."
+  wrong:
+    a: "Behält den Status bei, standardmäßig nicht wegwerfbar."
+    b: "Stellt eine Verbindung zu einem anderen PC her."
+    c: "Setzt Systemdateien zurück."

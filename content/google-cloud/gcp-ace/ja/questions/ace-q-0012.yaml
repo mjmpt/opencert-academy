@@ -1,0 +1,16 @@
+id: ace-q-0012
+exam: gcp-ace
+lang: ja
+scenario: "バックアップは何年間も保持する必要があり、復元するのは年に 1 回未満です。"
+question: "最もコスト効率の高い Cloud Storage クラスはどれですか。"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Archive" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "Archive は年に 1 回未満しかアクセスされないデータのストレージ コストが最も低く、最小保存期間は 365 日です。"
+  wrong:
+    a: "頻繁にアクセスされるデータ向けです。"
+    b: "おおよそ月 1 回程度のアクセス向けです。"
+    d: "おおよそ四半期に 1 回程度のアクセス向けです。"

@@ -1,0 +1,31 @@
+id: cysa-q-0040
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A responder makes a forensic image of a laptop drive and needs to prove later that the analyzed copy is identical to the original."
+question: "Which step provides this proof?"
+options:
+  - { id: a, text: "Compressing the image" }
+  - { id: b, text: "Calculating and recording SHA-256 hashes of the original and the copy" }
+  - { id: c, text: "Encrypting the copy with the analyst's key" }
+  - { id: d, text: "Taking photos of the laptop" }
+answer: [b]
+explanation:
+  correct: "Matching cryptographic hashes show the copy is bit-for-bit identical. Analysts work on the copy and keep the original untouched."
+  wrong:
+    a: "Compression does not prove sameness."
+    c: "Encryption protects confidentiality."
+    d: "Photos document condition, not data integrity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

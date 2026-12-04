@@ -1,0 +1,19 @@
+id: aif-q-0079
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某公司的 AI 应用运行在容器和 Lambda 函数中。安全团队需要对这些组件中的软件漏洞进行自动化发现。
+question: >
+  哪项 AWS 服务最合适？
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: >
+    Amazon Inspector 是一项自动化漏洞管理服务，可持续扫描 EC2 实例、容器镜像和 Lambda 函数中的软件漏洞。
+  wrong:
+    b: "AWS CloudTrail 用于记录 API 操作审计日志，不扫描软件包漏洞。"
+    c: "Amazon Bedrock Guardrails 用于过滤模型输入与输出内容。"
+    d: "AWS Artifact 用于提供合规性报告。"

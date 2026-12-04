@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: de
+scenario: "Ein Administrator stellt eine Vorlage im Modus „Vollständig“ in einer Ressourcengruppe bereit. Die Gruppe enthält ein Speicherkonto, das nicht in der Vorlage steht."
+question: "Was geschieht mit dem Speicherkonto?"
+options:
+  - { id: a, text: "Es bleibt erhalten" }
+  - { id: b, text: "Es wird gelöscht" }
+  - { id: c, text: "Es wird in eine andere Gruppe verschoben" }
+  - { id: d, text: "Es wird gesperrt" }
+explanation:
+  correct: "Der Modus „Vollständig“ löscht Ressourcen in der Ressourcengruppe, die nicht in der Vorlage definiert sind."
+  wrong:
+    a: "Das ist das Verhalten des inkrementellen Modus."
+    c: "Bereitstellungen verschieben keine Ressourcen."
+    d: "Vorlagen fügen keine Sperren hinzu, sofern dies nicht definiert ist."

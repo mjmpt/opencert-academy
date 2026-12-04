@@ -1,0 +1,17 @@
+id: az900-q-0105
+exam: az-900
+lang: de
+scenario: "Eine Webebene muss automatisch VMs hinzufuegen, wenn die CPU-Auslastung hoch ist, und sie entfernen, wenn sie sinkt, wobei identische VMs verwendet werden."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Eine Verfuegbarkeitsgruppe" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Eine einzelne groessere VM" }
+answer: [b]
+explanation:
+  correct: "Skalierungsgruppen verwalten eine Gruppe identischer, lastverteilter VMs, die automatisch skalieren."
+  wrong:
+    a: "Verteilt VMs, skaliert aber nicht automatisch."
+    c: "Desktops fuer Benutzer."
+    d: "Keine horizontale Skalierung."

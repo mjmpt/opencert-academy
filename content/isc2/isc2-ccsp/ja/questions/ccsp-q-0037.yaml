@@ -1,0 +1,16 @@
+id: ccsp-q-0037
+exam: isc2-ccsp
+lang: ja
+scenario: "あるクラウドプロバイダーが、アプリ企業に代わって個人データを処理しています。"
+question: "このプロバイダーの役割は何ですか。"
+options:
+  - { id: a, text: "データ管理者（Data controller）" }
+  - { id: b, text: "データ主体（Data subject）" }
+  - { id: c, text: "規制当局（Regulator）" }
+  - { id: d, text: "データ処理者（Data processor）" }
+explanation:
+  correct: "処理者はデータ処理契約に基づき、管理者の指示に従って処理を行います。"
+  wrong:
+    a: "処理の目的と手段を決定する側です。"
+    b: "データの対象となる個人です。"
+    c: "法令を執行する機関です。"

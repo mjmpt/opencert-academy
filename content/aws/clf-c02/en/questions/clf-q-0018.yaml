@@ -1,0 +1,36 @@
+id: clf-q-0018
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An application on an EC2 instance needs to read objects from one S3 bucket. A
+  developer suggests storing an access key in the application's config file.
+question: >
+  What is the recommended approach instead?
+options:
+  - { id: a, text: "Use the root user's access key, protected with MFA" }
+  - { id: b, text: "Create an IAM user for the app and email its key to the developer" }
+  - { id: c, text: "Attach an IAM role to the instance with read access to that bucket" }
+  - { id: d, text: "Make the bucket public so no credentials are needed" }
+answer: [c]
+explanation:
+  correct: >
+    An IAM role gives the instance temporary credentials that rotate automatically.
+    Granting read access to one bucket follows least privilege.
+  wrong:
+    a: Root access keys should not exist, and root has far more access than the app needs.
+    b: Long-term keys in files can leak. Roles are the recommended way for workloads.
+    d: A public bucket exposes the data to everyone.
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: Security best practices in IAM (AWS documentation)
+    checked: 2026-11-22
+    expect: ["temporary credentials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

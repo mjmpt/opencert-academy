@@ -1,0 +1,16 @@
+id: saa-q-0067
+exam: saa-c03
+lang: pt-br
+scenario: "Usuários globais de um servidor de jogos TCP precisam de latência menor e de IPs de entrada estáticos."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Somente roteamento ponderado do Route 53" }
+  - { id: d, text: "Direct Connect" }
+explanation:
+  correct: "O Global Accelerator oferece IPs anycast estáticos e usa a rede da AWS."
+  wrong:
+    a: "Serve ao cache de conteúdo HTTP."
+    c: "É DNS, sem otimizar o caminho de rede."
+    d: "Enlaces privados com o ambiente local."

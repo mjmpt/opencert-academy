@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: ja
+scenario: "IT部門はスタッフが数十の未承認クラウドアプリを使用していることを発見し、それらを可視化し、リスクを評価してセッションを制御したいと考えています。"
+question: "どの製品が適していますか？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Appsは、シャドーITを検出し、リスクを評価し、セッションを制御するクラウドアクセスセキュリティブローカー（CASB）です。"
+  wrong:
+    b: "デバイスを保護します。"
+    c: "ネットワーク攻撃です。"
+    d: "コンプライアンスの追跡です。"

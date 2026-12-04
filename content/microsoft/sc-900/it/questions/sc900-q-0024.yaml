@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: it
+scenario: "Un'azienda vuole il rilevamento delle minacce per i suoi server, gli account di storage e i database SQL in Azure e AWS."
+question: "Che cosa dovrebbe essere attivato in Microsoft Defender for Cloud?"
+options:
+  - { id: a, text: "Solo il foundational CSPM" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "I piani Defender per quei carichi di lavoro (protezione dei carichi di lavoro nel cloud)" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "I piani Defender aggiungono la protezione dei carichi di lavoro, con rilevamento delle minacce e alert per server, storage, database e altro."
+  wrong:
+    a: "Trova le configurazioni errate, ma non rileva gli attacchi ai carichi di lavoro."
+    b: "Registra le attività di Microsoft 365."
+    d: "Accesso amministrativo."

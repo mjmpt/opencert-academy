@@ -1,0 +1,16 @@
+id: netp-q-0101
+exam: netplus
+lang: es
+scenario: "Una cámara de seguridad conectada a un puerto de conmutador no enciende. El puerto entrega 15.4 W y la cámara necesita unos 25 W."
+question: "¿Cuál es la causa?"
+options:
+  - { id: a, text: "El puerto entrega energía 802.3af, pero la cámara necesita PoE+ (802.3at) o superior" }
+  - { id: b, text: "VLAN equivocada" }
+  - { id: c, text: "Falla de DNS" }
+  - { id: d, text: "Incompatibilidad de dúplex" }
+explanation:
+  correct: "La cámara necesita una clase PoE más alta que la que suministra el estándar del puerto."
+  wrong:
+    b: "No impediría la entrega de energía."
+    c: "No tiene relación."
+    d: "No impide la entrega de energía."

@@ -1,0 +1,16 @@
+id: sc200-q-0018
+exam: sc-200
+lang: ko
+scenario: "방화벽 어플라이언스는 syslog를 통해 CEF 메시지만 보낼 수 있으며 에이전트를 실행할 수 없습니다."
+question: "이 어플라이언스를 Microsoft Sentinel에 어떻게 연결해야 합니까?"
+options:
+  - { id: a, text: "CEF via AMA 커넥터 및 데이터 수집 규칙으로 구성된 AMA가 실행되는 Linux 로그 전달자로 CEF 전송" }
+  - { id: b, text: "방화벽에 AMA 설치" }
+  - { id: c, text: "Windows Security Events 커넥터 사용" }
+  - { id: d, text: "매주 CSV 파일 업로드" }
+explanation:
+  correct: "CEF via AMA는 syslog와 CEF를 수신하여 작업 영역으로 전송하는 Azure Monitor Agent가 설치된 Linux 전달자를 사용합니다."
+  wrong:
+    b: "어플라이언스는 에이전트를 실행할 수 없습니다."
+    c: "Windows 이벤트용입니다."
+    d: "근실시간이 아닙니다."

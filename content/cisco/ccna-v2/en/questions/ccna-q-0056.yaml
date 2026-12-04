@@ -1,0 +1,31 @@
+id: ccna-q-0056
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which data must never be included in a prompt to an unapproved external AI service?"
+question: "Choose one."
+options:
+  - { id: a, text: "Enable secrets and SNMP community strings" }
+  - { id: b, text: "The OSPF hello interval" }
+  - { id: c, text: "An anonymized interface name" }
+  - { id: d, text: "A general question about VLANs" }
+answer: [a]
+explanation:
+  correct: "Credentials and secrets must never be shared; they would allow access to devices."
+  wrong:
+    b: "Not sensitive."
+    c: "Not sensitive."
+    d: "Not sensitive."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["AI RMF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

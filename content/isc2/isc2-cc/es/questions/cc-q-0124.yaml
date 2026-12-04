@@ -1,0 +1,16 @@
+id: cc-q-0124
+exam: isc2-cc
+lang: es
+scenario: "Un mensaje de usuario engaña a un chatbot para que ignore sus reglas y muestre los datos de otro cliente."
+question: "¿Qué riesgo de IA es este?"
+options:
+  - { id: a, text: "Agencia excesiva" }
+  - { id: b, text: "Robo del modelo" }
+  - { id: c, text: "Inyección de instrucciones (prompt injection)" }
+  - { id: d, text: "Denegación de servicio" }
+explanation:
+  correct: "La inyección de instrucciones usa una entrada diseñada para anular las instrucciones."
+  wrong:
+    a: "Trata sobre tener demasiados permisos para actuar."
+    b: "Consiste en robar el modelo."
+    d: "Es un ataque contra la disponibilidad."

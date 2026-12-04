@@ -1,0 +1,31 @@
+id: aplus-q-0111
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new 4 TB disk will hold Windows on a UEFI system."
+question: "Which partition style should be used?"
+options:
+  - { id: a, text: "MBR" }
+  - { id: b, text: "FAT32" }
+  - { id: c, text: "APFS" }
+  - { id: d, text: "GPT" }
+answer: [d]
+explanation:
+  correct: "GPT is required for UEFI boot and supports large disks."
+  wrong:
+    a: "Limited to 2 TB and legacy boot."
+    b: "A file system."
+    c: "macOS file system."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/what-is-dism
+    title: "What is DISM (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["dism"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

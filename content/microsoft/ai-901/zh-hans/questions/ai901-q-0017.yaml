@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: zh-hans
+scenario: "开发人员希望在编写任何代码之前，用不同的系统消息和 temperature 试用新部署的模型。"
+question: "应该在哪里进行？"
+options:
+  - { id: a, text: "Azure Monitor 中" }
+  - { id: b, text: "Foundry 门户的操场中" }
+  - { id: c, text: "计费门户中" }
+  - { id: d, text: "Azure Storage Explorer 中" }
+explanation:
+  correct: "Foundry 门户的操场可以交互式测试已部署的模型并获取示例代码。"
+  wrong:
+    a: "用于监视，而不是测试提示。"
+    c: "无关。"
+    d: "这是一个存储工具。"

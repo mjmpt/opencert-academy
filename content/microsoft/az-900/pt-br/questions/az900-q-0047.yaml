@@ -1,0 +1,23 @@
+id: az900-q-0047
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma administradora de banco de dados trabalha de casa alguns dias por mês. Ela
+  precisa de uma conexão criptografada do notebook dela até uma rede virtual no
+  Azure. A empresa não quer mudar o firewall do escritório para isso.
+question: >
+  Qual tipo de conexão se encaixa?
+options:
+  - { id: a, text: "Uma VPN ponto a site pelo Azure VPN Gateway" }
+  - { id: b, text: "Uma VPN site a site pelo Azure VPN Gateway" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Emparelhamento de redes virtuais" }
+explanation:
+  correct: >
+    Uma VPN ponto a site cria um túnel criptografado de um único dispositivo até uma
+    rede virtual do Azure. Ela serve para usuários remotos individuais e não precisa
+    de um dispositivo VPN no local.
+  wrong:
+    b: "O site a site conecta uma rede inteira por meio de um dispositivo VPN local, como o firewall do escritório."
+    c: "O ExpressRoute é um circuito privado por um provedor de conectividade, muito mais do que um notebook precisa."
+    d: "O peering conecta redes virtuais do Azure entre si, não um notebook ao Azure."

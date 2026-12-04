@@ -1,0 +1,31 @@
+id: sc200-q-0032
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Microsoft Defender for Identity raises an alert about a suspected DCSync attack from a workstation."
+question: "What does this alert indicate?"
+options:
+  - { id: a, text: "A user signed in from a new country" }
+  - { id: b, text: "A non-domain-controller requested directory replication to retrieve credentials" }
+  - { id: c, text: "A phishing email was delivered" }
+  - { id: d, text: "A storage account was made public" }
+answer: [b]
+explanation:
+  correct: "DCSync abuses replication requests to get password hashes; Defender for Identity watches on-premises Active Directory traffic for it."
+  wrong:
+    a: "That is a cloud sign-in risk."
+    c: "Email threat."
+    d: "Cloud posture finding."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-for-identity/what-is
+    title: "What is Microsoft Defender for Identity? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["defender for identity", "active directory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

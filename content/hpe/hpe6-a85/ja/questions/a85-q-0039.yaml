@@ -1,0 +1,16 @@
+id: a85-q-0039
+exam: hpe6-a85
+lang: ja
+scenario: "APには、スイッチのポートで約25 Wが必要です。"
+question: "最低限必要なPoEの規格はどれですか。"
+options:
+  - { id: a, text: "802.3af" }
+  - { id: b, text: "802.3at（PoE+）" }
+  - { id: c, text: "PoEは不要" }
+  - { id: d, text: "802.3bt タイプ4のみ" }
+explanation:
+  correct: "PoE+はポートで最大約30 Wを提供します。"
+  wrong:
+    a: "約15.4 Wです。"
+    c: "ポートから給電されます。"
+    d: "必要以上です。"

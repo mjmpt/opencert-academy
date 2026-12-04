@@ -1,0 +1,31 @@
+id: az900-q-0159
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The same ARM template is deployed twice to the same resource group with no changes."
+question: "What happens?"
+options:
+  - { id: a, text: "Duplicate resources are created" }
+  - { id: b, text: "The resources end in the same state; nothing is duplicated" }
+  - { id: c, text: "The second deployment always fails" }
+  - { id: d, text: "All resources are deleted and recreated" }
+answer: [b]
+explanation:
+  correct: "ARM templates are declarative and idempotent."
+  wrong:
+    a: "Templates are idempotent."
+    c: "It succeeds."
+    d: "Not required."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: "What are ARM templates? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["infrastructure as code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

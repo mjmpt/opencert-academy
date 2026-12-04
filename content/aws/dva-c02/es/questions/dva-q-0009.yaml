@@ -1,0 +1,16 @@
+id: dva-q-0009
+exam: dva-c02
+lang: es
+scenario: "Una función de Lambda abre una conexión a la base de datos y crea clientes del SDK dentro del manejador en cada invocación, y la latencia es alta."
+question: "¿Qué cambio reduce la latencia en las invocaciones en caliente (warm)?"
+options:
+  - { id: a, text: "Crear los clientes y la conexión fuera del manejador para que los entornos de ejecución los reutilicen" }
+  - { id: b, text: "Aumentar el tiempo de espera de la función" }
+  - { id: c, text: "Usar concurrencia reservada" }
+  - { id: d, text: "Guardar la conexión en una variable de entorno" }
+explanation:
+  correct: "El código fuera del manejador se ejecuta una vez por entorno de ejecución y lo reutilizan las invocaciones posteriores, así que el coste de la configuración solo se paga en los arranques en frío."
+  wrong:
+    b: "No elimina el trabajo de configuración repetido."
+    c: "Limita la concurrencia, pero no reutiliza recursos."
+    d: "Las variables de entorno guardan cadenas, no conexiones activas."

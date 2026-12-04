@@ -1,0 +1,16 @@
+id: dva-q-0001
+exam: dva-c02
+lang: es
+scenario: "Una API de pedidos llama de forma síncrona a un servicio de envíos. Cuando el servicio de envíos va lento, las solicitudes de compra agotan el tiempo, aunque las etiquetas de envío se pueden crear unos minutos después."
+question: "¿Qué cambio desacopla mejor la compra del servicio de envíos?"
+options:
+  - { id: a, text: "Aumentar el tiempo de espera de la integración de API Gateway" }
+  - { id: b, text: "Enviar un mensaje a una cola de Amazon SQS y procesar las etiquetas de envío de forma asíncrona" }
+  - { id: c, text: "Llamar dos veces en paralelo al servicio de envíos" }
+  - { id: d, text: "Mover el servicio de envíos a la misma función de Lambda" }
+explanation:
+  correct: "Una cola permite que la compra responda de inmediato mientras un consumidor crea las etiquetas a su propio ritmo, así que una dependencia lenta ya no hace fallar la solicitud del usuario."
+  wrong:
+    a: "Los usuarios siguen esperando al servicio lento y el acoplamiento se mantiene."
+    c: "Duplica la carga sobre un servicio lento sin eliminar la dependencia."
+    d: "Mantiene el trabajo en la ruta de la solicitud y hace la función más grande."

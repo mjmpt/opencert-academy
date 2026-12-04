@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: ru
+scenario: "Компании необходимо выгрузить большой объем данных из Azure в собственный дата-центр."
+question: "Какой вариант позволяет сделать это физически?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Архивный уровень" }
+explanation:
+  correct: "Data Box поддерживает как импорт в Azure, так и экспорт из него."
+  wrong:
+    a: "Перемещает рабочие нагрузки в Azure."
+    b: "Синхронизация по сети."
+    d: "Уровень хранения."

@@ -1,0 +1,16 @@
+id: clf-q-0031
+exam: clf-c02
+lang: fr
+scenario: "Un travail d'encodage vidéo tourne plusieurs heures chaque nuit et est limité par la vitesse du processeur."
+question: "Quelle famille d'instances EC2 convient le mieux ?"
+options:
+  - { id: a, text: "Optimisée pour la mémoire" }
+  - { id: b, text: "Optimisée pour le stockage" }
+  - { id: c, text: "Usage général" }
+  - { id: d, text: "Optimisée pour le calcul" }
+explanation:
+  correct: "Les instances optimisées pour le calcul disposent de processeurs hautes performances pour les charges limitées par le processeur, comme le traitement par lots et l'encodage de médias."
+  wrong:
+    a: "Les instances optimisées pour la mémoire conviennent aux grands jeux de données gardés en mémoire."
+    b: "Les instances optimisées pour le stockage conviennent aux entrées-sorties disque locales intenses."
+    c: "Les instances à usage général équilibrent les ressources et ne sont pas le meilleur choix pour un travail limité par le processeur."

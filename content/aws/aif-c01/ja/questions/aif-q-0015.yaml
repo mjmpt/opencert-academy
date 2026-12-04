@@ -1,0 +1,16 @@
+id: aif-q-0015
+exam: aif-c01
+lang: ja
+scenario: "あるマーケティングチームは、インフラストラクチャを管理することなく、1つのサーバーレスAPIを通じて複数プロバイダーの基盤モデルを呼び出したいと考えています。"
+question: "適したAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon SageMaker AIのトレーニングジョブ" }
+  - { id: b, text: "GPU搭載のAmazon EC2" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Bedrockは、単一のAPIを通じて複数プロバイダーの基盤モデルへのサーバーレスアクセスを提供します。"
+  wrong:
+    a: "トレーニングジョブはモデルを構築するものであり、マルチプロバイダーFM APIではありません。"
+    b: "Amazon EC2はインフラストラクチャの管理が必要です。"
+    d: "AWS Artifactはコンプライアンスレポートを提供します。"

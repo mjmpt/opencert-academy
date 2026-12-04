@@ -1,0 +1,16 @@
+id: saa-q-0055
+exam: saa-c03
+lang: ko
+scenario: "하나의 이벤트가 이메일, 분석, 재고 관리라는 세 개의 독립적인 서비스에 동시에 도달해야 합니다."
+question: "어떤 패턴이 적합합니까?"
+options:
+  - { id: a, text: "세 서비스 모두가 읽는 하나의 SQS 큐" }
+  - { id: b, text: "각 서비스의 SQS 큐가 구독하는 하나의 SNS 주제" }
+  - { id: c, text: "EC2의 크론(cron) 작업" }
+  - { id: d, text: "직접 데이터베이스 폴링" }
+explanation:
+  correct: "SNS 팬아웃(fan-out)은 각 메시지를 모든 구독자에게 전달합니다."
+  wrong:
+    a: "각 메시지는 하나의 소비자에게만 전달됩니다."
+    c: "이벤트 기반 방식이 아닙니다."
+    d: "비효율적입니다."

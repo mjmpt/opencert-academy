@@ -1,0 +1,41 @@
+id: az900-q-0046
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A company has one virtual network in West Europe for its web tier and another
+  in North Europe for its databases. The web VMs must reach the databases by
+  private IP address, and the traffic must not cross the public internet.
+question: >
+  What should the company configure?
+options:
+  - { id: a, text: "Global virtual network peering between the two VNets" }
+  - { id: b, text: "Azure DNS zones in both regions" }
+  - { id: c, text: "A public IP address on every database VM" }
+  - { id: d, text: "A management group containing both VNets" }
+answer: [a]
+explanation:
+  correct: >
+    Virtual network peering connects two VNets so their resources communicate by
+    private IP. Peering across regions is called global peering, and the traffic
+    travels over the Microsoft backbone network.
+  wrong:
+    b: Azure DNS resolves names. It does not connect two networks.
+    c: Public IP addresses would send the traffic over the internet, which is what the company wants to avoid.
+    d: Management groups hold subscriptions for governance. They do not connect networks.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+    title: Virtual network peering (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["global virtual network peering", "backbone"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

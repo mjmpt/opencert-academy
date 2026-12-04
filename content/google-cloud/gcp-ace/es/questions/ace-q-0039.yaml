@@ -1,0 +1,16 @@
+id: ace-q-0039
+exam: gcp-ace
+lang: es
+scenario: "Todos los desarrolladores tienen el rol Editor en los proyectos de producción."
+question: "¿Cuál es el reemplazo recomendado?"
+options:
+  - { id: a, text: "Owner para todos los desarrolladores" }
+  - { id: b, text: "Viewer para todos y ningún otro acceso" }
+  - { id: c, text: "Roles predefinidos que correspondan a las tareas de cada equipo, concedidos a grupos" }
+  - { id: d, text: "Roles personalizados que copien los permisos de Editor" }
+explanation:
+  correct: "Los roles básicos son demasiado amplios; los roles predefinidos concedidos a grupos en el nivel correcto siguen el mínimo privilegio."
+  wrong:
+    a: "Aún más amplio."
+    b: "Demasiado restrictivo para su trabajo."
+    d: "La misma amplitud."

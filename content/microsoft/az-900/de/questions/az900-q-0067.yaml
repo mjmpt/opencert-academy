@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: de
+scenario: "Eine Organisation nutzt Azure für einige Workloads und AWS für andere, die von zwei Teams separat verwaltet werden."
+question: "Welcher Begriff beschreibt dies?"
+options:
+  - { id: a, text: "Private Cloud" }
+  - { id: b, text: "Hybrid-Cloud" }
+  - { id: c, text: "Multicloud" }
+  - { id: d, text: "Edge Computing" }
+explanation:
+  correct: "Multicloud bedeutet die Nutzung von mehr als einem Public-Cloud-Anbieter."
+  wrong:
+    a: "Keines von beiden ist die eigene Infrastruktur der Organisation."
+    b: "Hybrid bedeutet Public plus Private."
+    d: "Betrifft den Ort der Verarbeitung, nicht die Anbieter."

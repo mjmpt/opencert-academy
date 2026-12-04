@@ -1,0 +1,31 @@
+id: ccna-q-0110
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An extended ACL inbound on a user VLAN reads: 10 permit tcp 10.0.5.0 0.0.0.255 any eq 443, 20 deny tcp 10.0.5.0 0.0.0.255 host 10.1.1.10 eq 443. Users can still reach 10.1.1.10 on HTTPS."
+question: "Why?"
+options:
+  - { id: a, text: "Extended ACLs check the last line first" }
+  - { id: b, text: "Line 10 matches the traffic first, so line 20 is never reached" }
+  - { id: c, text: "The implicit deny permits HTTPS" }
+  - { id: d, text: "Wildcard 0.0.0.255 matches only one host" }
+answer: [b]
+explanation:
+  correct: "ACLs use first match. The broad permit must come after the specific deny."
+  wrong:
+    a: "They check top down."
+    c: "The implicit deny blocks."
+    d: "It matches a /24."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol"
+    checked: 2026-11-25
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

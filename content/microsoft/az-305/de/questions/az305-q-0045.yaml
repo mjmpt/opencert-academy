@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: de
+scenario: "Eine Funktion verarbeitet Blob-Uploads, muss über einen privaten Endpunkt auf ein Speicherkonto zugreifen und soll auf null skalieren."
+question: "Welcher Hostingplan passt?"
+options:
+  - { id: a, text: "Verbrauchsplan" }
+  - { id: b, text: "Flex-Consumption-Plan" }
+  - { id: c, text: "Ein dedizierter App-Service-Plan in der kleinsten Größe" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption unterstützt VNet-Integration und ereignisgesteuerte Skalierung bis hin zu null."
+  wrong:
+    a: "Keine VNet-Integration."
+    c: "Skaliert nicht auf null."
+    d: "Kein Hostingplan für Azure Functions."

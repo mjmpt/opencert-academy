@@ -1,0 +1,31 @@
+id: cissp-q-0144
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A consulting firm must stop an analyst who has seen one bank's confidential plans from accessing a competing bank's files."
+question: "Which security model fits this need?"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Brewer-Nash (Chinese Wall)" }
+  - { id: c, text: "Biba" }
+  - { id: d, text: "Take-Grant" }
+answer: [b]
+explanation:
+  correct: "Brewer-Nash changes access dynamically based on what a user has already accessed, to prevent conflicts of interest."
+  wrong:
+    a: "Focuses on clearance levels."
+    c: "Focuses on integrity levels."
+    d: "About rights transfer."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_label
+    title: "Security label (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["label"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

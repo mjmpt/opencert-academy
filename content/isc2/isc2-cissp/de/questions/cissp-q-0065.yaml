@@ -1,0 +1,16 @@
+id: cissp-q-0065
+exam: isc2-cissp
+lang: de
+scenario: "Ein Fingerabdrucksystem gewährt einigen nicht autorisierten Personen Zutritt."
+question: "Um welchen Fehler handelt es sich, und warum ist er für die Sicherheit am wichtigsten?"
+options:
+  - { id: a, text: "Typ II, False Acceptance, weil Unbefugte Zutritt erhalten" }
+  - { id: b, text: "Typ I, False Rejection, weil Benutzer verärgert sind" }
+  - { id: c, text: "Crossover Error, weil es die höchste Fehlerrate ist" }
+  - { id: d, text: "Registrierungsfehler, weil Templates fehlen" }
+explanation:
+  correct: "False Acceptance lässt die falsche Person passieren; das ist das Hauptrisiko bei Biometrie."
+  wrong:
+    b: "Das betrifft die Benutzerfreundlichkeit, nicht die Sicherheit."
+    c: "CER ist der Punkt, an dem beide Fehlerraten gleich sind."
+    d: "Nicht das beschriebene Problem."

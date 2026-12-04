@@ -1,0 +1,16 @@
+id: saa-q-0053
+exam: saa-c03
+lang: zh-hant
+scenario: "稽核人員要求公司必須自行掌控 S3 資料的加密金鑰，並能查看該金鑰的每一次使用紀錄。"
+question: "哪一個選項符合此需求？"
+options:
+  - { id: a, text: "搭配客戶受管金鑰與 CloudTrail 日誌記錄的 SSE-KMS" }
+  - { id: b, text: "不加密" }
+  - { id: c, text: "僅使用 SSE-S3" }
+  - { id: d, text: "用戶端 Base64 編碼" }
+explanation:
+  correct: "客戶受管 KMS 金鑰提供金鑰控制權以及金鑰使用的稽核紀錄。"
+  wrong:
+    b: "不符合需求。"
+    c: "金鑰由 S3 管理，控制權較少。"
+    d: "並非加密機制。"

@@ -1,0 +1,42 @@
+id: az900-q-0036
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A finance director must give the board next year's IT budget. With physical
+  servers, surprise hardware failures and emergency purchases made spending hard
+  to forecast. In Azure, she plans to estimate costs with the pricing calculator
+  and track them against budgets.
+question: >
+  Which cloud benefit is she relying on?
+options:
+  - { id: a, text: "Cost predictability" }
+  - { id: b, text: "Elasticity" }
+  - { id: c, text: "Geo-distribution" }
+  - { id: d, text: "Management in the cloud" }
+answer: [a]
+explanation:
+  correct: >
+    Predictability in the cloud has two sides: performance and cost. Cost
+    predictability means you can forecast spending with tools such as the pricing
+    calculator and track it with Cost Management and budgets.
+  wrong:
+    b: Elasticity is automatic scaling with demand. It changes capacity, not the ability to forecast a budget.
+    c: Geo-distribution is about running in several regions close to users.
+    d: Management in the cloud is about the tools used to work with resources, such as the portal and CLI.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["predictability"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

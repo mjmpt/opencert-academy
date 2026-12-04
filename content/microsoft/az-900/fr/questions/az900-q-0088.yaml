@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: fr
+scenario: "Une équipe a besoin d'un laboratoire de test où elle installe des pilotes personnalisés et des versions spécifiques de systèmes d'exploitation chaque semaine."
+question: "Quel type de service convient le mieux ?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Fonctions sans serveur (Serverless functions)" }
+explanation:
+  correct: "L'IaaS convient aux charges de travail qui nécessitent un contrôle total du système d'exploitation."
+  wrong:
+    b: "Aucun accès au système d'exploitation."
+    c: "Le système d'exploitation est géré et verrouillé."
+    d: "Aucun contrôle du système d'exploitation."

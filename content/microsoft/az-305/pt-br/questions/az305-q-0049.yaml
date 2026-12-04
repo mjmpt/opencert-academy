@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: pt-br
+scenario: "Um aplicativo lê os mesmos dados de produtos milhares de vezes por segundo no SQL Database, o que causa alto uso de DTU."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Apenas uma camada maior do SQL" }
+  - { id: b, text: "Azure Cache for Redis com o padrão cache-aside" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "Armazenamento na camada Archive" }
+explanation:
+  correct: "O padrão cache-aside com o Redis atende leituras repetidas a partir da memória e reduz a carga sobre o banco de dados."
+  wrong:
+    a: "Aumenta o custo sem reduzir as leituras repetidas."
+    c: "Não é um cache."
+    d: "Recuperação lenta."

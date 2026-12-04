@@ -1,0 +1,16 @@
+id: saa-q-0066
+exam: saa-c03
+lang: es
+scenario: "Cincuenta VPC y dos sedes locales deben conectarse sin una malla de enlaces de peering."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Peering de VPC entre todos los pares" }
+  - { id: b, text: "Puertas de enlace de internet" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "Puerta de enlace NAT" }
+explanation:
+  correct: "Transit Gateway es un concentrador que conecta muchas VPC y redes locales."
+  wrong:
+    a: "No escala y no tiene enrutamiento transitivo."
+    b: "Acceso público a internet."
+    d: "Solo salida a internet."

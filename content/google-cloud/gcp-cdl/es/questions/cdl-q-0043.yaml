@@ -1,0 +1,17 @@
+id: cdl-q-0043
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo de SRE elige señales para supervisar el rendimiento y la fiabilidad de un servicio web."
+question: "¿Qué dos están entre las cuatro señales doradas? (Elija dos.)"
+options:
+  - { id: a, text: "Latencia" }
+  - { id: b, text: "Número de desarrolladores" }
+  - { id: c, text: "Costo mensual" }
+  - { id: d, text: "Saturación" }
+  - { id: e, text: "Líneas de código" }
+explanation:
+  correct: "Las cuatro señales doradas son latencia, tráfico, errores y saturación."
+  wrong:
+    b: "No es una señal del servicio."
+    c: "El costo no es una señal dorada."
+    e: "No es una señal del servicio."

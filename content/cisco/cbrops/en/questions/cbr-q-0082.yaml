@@ -1,0 +1,31 @@
+id: cbr-q-0082
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In a regular expression, what does the pattern \\d{1,3} match?"
+question: "Choose the correct description."
+options:
+  - { id: a, text: "Exactly one digit followed by the number 3" }
+  - { id: b, text: "Any one to three characters" }
+  - { id: c, text: "One to three digits" }
+  - { id: d, text: "A literal d repeated three times" }
+answer: [c]
+explanation:
+  correct: "\\d is a digit and {1,3} repeats it between one and three times, for example 7, 42 or 255."
+  wrong:
+    a: "{1,3} is a count range."
+    b: "\\d means digits only."
+    d: "\\d is the digit class."
+sources:
+  - url: https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference
+    title: "Regular Expression Language, Quick Reference (Microsoft Learn)"
+    checked: 2026-11-23
+    expect: ["regular expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

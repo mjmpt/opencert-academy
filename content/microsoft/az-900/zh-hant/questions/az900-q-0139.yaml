@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: zh-hant
+scenario: "CISO 希望取得 Azure 安全性狀態的分數以及具有優先順序的建議。"
+question: "哪一項服務提供此功能？"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Monitor 警示" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender for Cloud 會顯示安全分數與安全性建議。"
+  wrong:
+    a: "平台健康情況。"
+    b: "計量與記錄警示。"
+    d: "移轉。"

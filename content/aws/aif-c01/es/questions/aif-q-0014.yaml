@@ -1,0 +1,16 @@
+id: aif-q-0014
+exam: aif-c01
+lang: es
+scenario: "Una empresa elige entre dos FM para un chat con clientes. Uno es más capaz pero lento; el otro es más rápido y más barato."
+question: "¿Cuál es la mejor forma de decidir?"
+options:
+  - { id: a, text: "Probar ambos con ejemplos representativos frente a metas acordadas de calidad, latencia y costo" }
+  - { id: b, text: "Elegir siempre el modelo más grande" }
+  - { id: c, text: "Elegir siempre el modelo más barato por token" }
+  - { id: d, text: "Elegir el modelo con la ventana de contexto más grande" }
+explanation:
+  correct: "La selección del modelo pondera capacidad, latencia, costo y restricciones, evaluados con su propio conjunto de prueba."
+  wrong:
+    b: "El tamaño no garantiza que encaje en latencia y costo."
+    c: "El más barato por token puede costar más por caso resuelto."
+    d: "El tamaño del contexto es un factor entre muchos."

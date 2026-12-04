@@ -1,0 +1,31 @@
+id: az104-q-0050
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to rehearse a regional failover of its replicated VMs without affecting production."
+question: "What should it run?"
+options:
+  - { id: a, text: "A full failover" }
+  - { id: b, text: "A backup job" }
+  - { id: c, text: "A test failover in Site Recovery into an isolated network" }
+  - { id: d, text: "A VM resize" }
+answer: [c]
+explanation:
+  correct: "Test failover in Site Recovery brings up replicas in an isolated network without impacting production replication."
+  wrong:
+    a: "Affects production."
+    b: "Not a failover rehearsal."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+    title: "About Site Recovery (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["site recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

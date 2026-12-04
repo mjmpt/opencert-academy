@@ -1,0 +1,40 @@
+id: az900-q-0048
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  An engineering firm's staff open project folders from a mapped network drive
+  on their Windows PCs. The firm wants to retire its file server and keep the
+  same drive letter experience, with no server to patch.
+question: >
+  Which Azure storage service fits best?
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Files offers fully managed file shares that clients mount over SMB or
+    NFS, just like a share on a file server, including as a mapped drive on Windows.
+  wrong:
+    b: Queue Storage holds messages between parts of an application, not user files.
+    c: Table Storage holds NoSQL key and attribute data, not files and folders.
+    d: Managed disks attach to a single VM. A shared drive would still need a server to run on.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction
+    title: What is Azure Files? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["SMB", "NFS"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

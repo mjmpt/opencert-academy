@@ -1,0 +1,31 @@
+id: sc200-q-0055
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hunter has a hypothesis that attackers use certutil.exe to download files on devices."
+question: "Which query approach tests it?"
+options:
+  - { id: a, text: "Query EmailAttachmentInfo for certutil" }
+  - { id: b, text: "Query DeviceProcessEvents for FileName == \"certutil.exe\" with command lines containing URL or urlcache patterns" }
+  - { id: c, text: "Query IdentityInfo" }
+  - { id: d, text: "Open threat analytics only" }
+answer: [b]
+explanation:
+  correct: "Process events with command lines show living-off-the-land abuse such as certutil downloads."
+  wrong:
+    a: "Email data does not show process execution."
+    c: "Holds account details."
+    d: "Reports do not query your devices."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables
+    title: "Advanced hunting schema tables (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

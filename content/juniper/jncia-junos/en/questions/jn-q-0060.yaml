@@ -1,0 +1,31 @@
+id: jn-q-0060
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A link runs at 30 percent load but file transfers are slow. show interfaces extensive shows a high framing error count."
+question: "What should the engineer do to confirm the problem is current?"
+options:
+  - { id: a, text: "Reboot the router to reset the counters" }
+  - { id: b, text: "Clear the interface statistics, wait, and check whether the errors rise again" }
+  - { id: c, text: "Increase the MTU" }
+  - { id: d, text: "Apply a firewall filter to count errors" }
+answer: [b]
+explanation:
+  correct: "Counters accumulate since boot or the last clear. Clearing them and re-reading shows whether errors are still happening."
+  wrong:
+    a: "A reboot is disruptive and unnecessary."
+    c: "MTU does not cause framing errors."
+    d: "Filters count matching packets, not physical errors."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-fundamentals/topics/topic-map/monitoring-interfaces.html
+    title: "Monitoring interfaces (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["interface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

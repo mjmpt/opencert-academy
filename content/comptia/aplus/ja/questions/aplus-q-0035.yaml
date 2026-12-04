@@ -1,0 +1,16 @@
+id: aplus-q-0035
+exam: aplus
+lang: ja
+scenario: "PC は 1.1.1.1 へ ping できますが、Web サイトを名前指定で開くことができません。"
+question: "原因を最も確実に特定できるコマンドはどれですか。"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "tracert" }
+  - { id: c, text: "chkdsk" }
+  - { id: d, text: "netstat" }
+explanation:
+  correct: "IP 通信は可能で名前解決が失敗している場合は DNS が原因であり、nslookup で確認できます。"
+  wrong:
+    b: "経路を表示しますが、IP 到達性はすでに機能しています。"
+    c: "ディスクチェック用です。"
+    d: "接続状況を表示します。"

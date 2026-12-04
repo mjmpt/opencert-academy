@@ -1,0 +1,19 @@
+id: aif-q-0059
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  发送给某个助手的每次请求都以相同的 4,000 个 Token 系统提示词和产品指南开头，后面再附带简短的用户问题。目前成本和延迟都过高。
+question: >
+  哪项功能可以针对重复部分同时降低成本和延迟？
+options:
+  - { id: a, text: "增大 max tokens 参数" }
+  - { id: b, text: "启用提示词缓存（Prompt caching），并在静态前缀之后设置缓存检查点" }
+  - { id: c, text: "调高 top P 参数" }
+  - { id: d, text: "将用户问题移至提示词的开头位置" }
+explanation:
+  correct: >
+    提示词缓存可在多次请求间复用稳定的提示词前缀，从而降低输入 Token 成本并缩短延迟。使用该功能时应将静态内容放在前面。
+  wrong:
+    a: "增大 max tokens 只会允许生成更长的输出，反而会增加成本。"
+    c: "top P 影响采样时的 Token 选择范围，不会降低输入处理成本。"
+    d: "将动态变化的用户问题放在开头会破坏前缀复用，导致缓存失效。"

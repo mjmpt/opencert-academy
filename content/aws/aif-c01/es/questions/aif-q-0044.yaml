@@ -1,0 +1,16 @@
+id: aif-q-0044
+exam: aif-c01
+lang: es
+scenario: "Una aseguradora recibe formularios de siniestro escaneados con campos y tablas impresos y manuscritos, y quiere los valores de los campos en una base de datos."
+question: "¿Qué servicio de AWS encaja?"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract extrae texto impreso y manuscrito, formularios y tablas de documentos escaneados."
+  wrong:
+    a: "Rekognition analiza imágenes y video en busca de objetos, rostros y escenas, no campos de formularios."
+    b: "Comprehend analiza texto que ya existe; no lee documentos escaneados."
+    c: "Polly convierte texto en voz."

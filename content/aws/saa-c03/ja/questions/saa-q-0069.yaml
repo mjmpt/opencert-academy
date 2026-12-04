@@ -1,0 +1,16 @@
+id: saa-q-0069
+exam: saa-c03
+lang: ja
+scenario: "クリックストリームイベントをリアルタイムに取り込み、キーごとに順序を保ったまま複数のコンシューマーで処理する必要があります。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "S3 バッチアップロード" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon SES" }
+explanation:
+  correct: "Kinesis Data Streamsは複数のコンシューマー向けにシャード単位で順序付きレコードを取り込みます。"
+  wrong:
+    b: "リアルタイムではありません。"
+    c: "一括ファイル転送用です。"
+    d: "メール送信サービスです。"

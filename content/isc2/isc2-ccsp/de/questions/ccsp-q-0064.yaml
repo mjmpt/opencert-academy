@@ -1,0 +1,16 @@
+id: ccsp-q-0064
+exam: isc2-ccsp
+lang: de
+scenario: "Kundendaten müssen vertraglich in der EU bleiben. Beim Speicherdienst ist aus Gründen der Ausfallsicherheit eine Geo-Replikation in eine US-Region aktiviert."
+question: "Was sollte die Architekturabteilung tun?"
+options:
+  - { id: a, text: "Die Replikation beibehalten, weil Ausfallsicherheit Vorrang hat" }
+  - { id: b, text: "Die Replikation auf zugelassene EU-Regionen beschränken und erlaubte Standorte per Richtlinie erzwingen" }
+  - { id: c, text: "Das Replikat verschlüsseln, sodass der Standort keine Rolle mehr spielt" }
+  - { id: d, text: "Alle Backups deaktivieren" }
+explanation:
+  correct: "Die Speicherarchitektur muss Vorgaben zur Datenresidenz einhalten; Regionsbeschränkungen und Standortrichtlinien halten Kopien dort, wo sie erlaubt sind."
+  wrong:
+    a: "Verstößt gegen die Anforderung an die Datenresidenz."
+    c: "Standortregeln gelten in den meisten Verträgen auch für verschlüsselte Daten."
+    d: "Hebt die Ausfallsicherheit vollständig auf."

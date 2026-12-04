@@ -1,0 +1,16 @@
+id: aplus-q-0090
+exam: aplus
+lang: de
+scenario: "Ein Techniker verwendet robocopy mit /mir, um C:\\Projects nach E:\\Projects zu sichern, vertauscht dabei jedoch Quelle und Ziel."
+question: "Worin besteht das Risiko?"
+options:
+  - { id: a, text: "Dateien in C:\\Projects, die sich nicht in E:\\Projects befinden, werden gelöscht" }
+  - { id: b, text: "Nichts; /mir kopiert nur" }
+  - { id: c, text: "Der Befehl schlägt sicher fehl" }
+  - { id: d, text: "Nur Zeitstempel ändern sich" }
+explanation:
+  correct: "/mir gleicht das Ziel an die Quelle an und löscht dabei überschüssige Dateien."
+  wrong:
+    b: "Es werden auch zusätzliche Dateien am Ziel gelöscht."
+    c: "Es wird ausgeführt."
+    d: "Daten werden entfernt."

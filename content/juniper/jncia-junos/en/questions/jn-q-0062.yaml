@@ -1,0 +1,31 @@
+id: jn-q-0062
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A change record must list who committed changes on a router during the window, at what time and with which comments."
+question: "Which command provides this?"
+options:
+  - { id: a, text: "show log messages" }
+  - { id: b, text: "show system users" }
+  - { id: c, text: "show system commit" }
+  - { id: d, text: "show configuration | compare" }
+answer: [c]
+explanation:
+  correct: "show system commit lists recent commits with user, time, method and comment."
+  wrong:
+    a: "The log has many events and is harder to read for this."
+    b: "This shows who is logged in now."
+    d: "There is no change history in this output."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-managing.html
+    title: "Manage configurations (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["rollback"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

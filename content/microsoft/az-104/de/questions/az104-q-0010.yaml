@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: de
+scenario: "Eine Ressourcengruppe trägt das Tag CostCenter=4410, aber ihre Ressourcen zeigen das Tag in Kostenberichten nicht an."
+question: "Warum?"
+options:
+  - { id: a, text: "Tags funktionieren nur auf Abonnements" }
+  - { id: b, text: "Kostenberichte ignorieren alle Tags" }
+  - { id: c, text: "Tags werden nicht von Ressourcengruppen vererbt, sofern keine Richtlinie sie anwendet" }
+  - { id: d, text: "Der Tagwert ist numerisch" }
+explanation:
+  correct: "Ressourcen erben Tags nicht automatisch; verwenden Sie Azure Policy (zum Beispiel Modify zum Vererben eines Tags) oder kennzeichnen Sie Ressourcen direkt."
+  wrong:
+    a: "Tags gelten auch für Ressourcen."
+    b: "Sie unterstützen Tags."
+    d: "Werte können Zahlen sein."

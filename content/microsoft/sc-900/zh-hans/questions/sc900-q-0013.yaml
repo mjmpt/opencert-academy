@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: zh-hans
+scenario: "一位管理员希望在强制执行新的 Conditional Access 策略之前，先查看其对真实登录的影响。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "禁用该策略并等待" }
+  - { id: b, text: "立即将其应用于所有用户" }
+  - { id: c, text: "使用 Azure Bastion" }
+  - { id: d, text: "仅报告模式（Report-only mode）" }
+explanation:
+  correct: "仅报告模式会评估策略并记录结果，而不会强制执行它们。"
+  wrong:
+    a: "不会提供任何信息。"
+    b: "存在风险。"
+    c: "与此无关。"

@@ -1,0 +1,16 @@
+id: cissp-q-0005
+exam: isc2-cissp
+lang: de
+scenario: "Ein neuer CISO stellt fest, dass die Sicherheit an den IT-Leiter berichtet, dem auch das Budget für die Systeme gehört, die die Sicherheit prüft."
+question: "Was ist die BESTE Governance-Änderung?"
+options:
+  - { id: a, text: "Die Sicherheit an eine vom IT-Betrieb unabhängige Ebene berichten lassen, etwa an den CEO oder einen Risikoausschuss" }
+  - { id: b, text: "Mehr Sicherheitswerkzeuge kaufen" }
+  - { id: c, text: "Die IT alle Sicherheitsfeststellungen genehmigen lassen" }
+  - { id: d, text: "Audits stoppen, bis sich die Budgets verbessern" }
+explanation:
+  correct: "Governance erfordert Unabhängigkeit, damit die Sicherheit Risiken ansprechen kann, ohne in einen Interessenkonflikt mit dem geprüften Team zu geraten."
+  wrong:
+    b: "Werkzeuge beheben keinen Interessenkonflikt."
+    c: "Das erhält den Konflikt aufrecht."
+    d: "Das beseitigt die Aufsicht."

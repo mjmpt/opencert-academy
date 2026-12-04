@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: pt-br
+scenario: "Uma rede de varejo mantém os sistemas de ponto de venda em cada loja e a aplicação de pedidos na AWS, conectados por uma VPN."
+question: "Qual modelo de implantação é este?"
+options:
+  - { id: a, text: "Nuvem" }
+  - { id: b, text: "Local" }
+  - { id: c, text: "Híbrido" }
+  - { id: d, text: "Software como serviço" }
+explanation:
+  correct: "Uma implantação híbrida conecta recursos da nuvem a sistemas existentes que permanecem no local."
+  wrong:
+    a: "Em uma implantação em nuvem, todas as partes rodam na nuvem."
+    b: "A implantação local mantém tudo no datacenter próprio da empresa."
+    d: "SaaS é um modelo de serviço, não um modelo de implantação."

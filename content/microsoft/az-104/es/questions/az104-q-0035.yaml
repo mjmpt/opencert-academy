@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: es
+scenario: "Cada versión de una aplicación web en App Service provoca una breve interrupción del servicio."
+question: "¿Qué se debe usar para desplegar sin tiempo de inactividad?"
+options:
+  - { id: a, text: "Una ranura de implementación de preproducción y un intercambio" }
+  - { id: b, text: "Escalar hacia arriba el plan" }
+  - { id: c, text: "Un bloqueo de recurso" }
+  - { id: d, text: "Un plan de App Service nuevo en cada versión" }
+explanation:
+  correct: "Desplegar en una ranura de preproducción, calentarla e intercambiarla permite lanzamientos sin tiempo de inactividad y una vuelta atrás sencilla."
+  wrong:
+    b: "Más capacidad no elimina el tiempo de inactividad del despliegue."
+    c: "Impide los cambios."
+    d: "No es necesario."

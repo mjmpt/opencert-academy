@@ -1,0 +1,31 @@
+id: netp-q-0099
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch port shows rising CRC errors, and the cable runs next to a large motor."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "DNS failure" }
+  - { id: b, text: "Electromagnetic interference damaging frames" }
+  - { id: c, text: "DHCP scope exhaustion" }
+  - { id: d, text: "Wrong VLAN" }
+answer: [b]
+explanation:
+  correct: "EMI corrupts signals and appears as CRC/FCS errors; reroute or shield the cable."
+  wrong:
+    a: "Not a layer 1 issue."
+    c: "Not related to CRC errors."
+    d: "Does not cause CRC errors."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

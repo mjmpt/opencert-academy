@@ -1,0 +1,16 @@
+id: sc200-q-0022
+exam: sc-200
+lang: zh-hans
+scenario: "需要将一个 SaaS 应用连接到 Sentinel。团队想知道在哪里可以找到连接器。"
+question: "他们首先应该在哪里查找？"
+options:
+  - { id: a, text: "Sentinel 中的内容中心解决方案和数据连接器库" }
+  - { id: b, text: "Defender for Endpoint 高级功能" }
+  - { id: c, text: "Microsoft Purview 审核" }
+  - { id: d, text: "Azure Monitor 警报" }
+explanation:
+  correct: "Sentinel 数据连接器通过内容中心解决方案进行安装，并列在连接器库中。"
+  wrong:
+    b: "仅限端点设置。"
+    c: "这是 Microsoft 365 审核搜索。"
+    d: "用于警报，而非连接器。"

@@ -1,0 +1,16 @@
+id: a85-q-0004
+exam: hpe6-a85
+lang: es
+scenario: "El HLD exige 802.1X pero no dice qué pasa si los servidores RADIUS no responden."
+question: "¿Qué debe hacer quien implementa?"
+options:
+  - { id: a, text: "Elegir fail-open sin decir nada" }
+  - { id: b, text: "Elegir fail-closed sin decir nada" }
+  - { id: c, text: "Plantearlo como pregunta abierta al arquitecto antes del LLD" }
+  - { id: d, text: "Desactivar 802.1X" }
+explanation:
+  correct: "Los huecos del HLD se aclaran con el arquitecto, no se adivinan."
+  wrong:
+    a: "Una decisión de diseño no se adivina."
+    b: "Mismo problema."
+    d: "Ignora el diseño."

@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: pt-br
+scenario: "Um órgão regulador exige que a empresa controle e rotacione as chaves que criptografam os dados de armazenamento em repouso."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Chaves gerenciadas pelo cliente no Azure Key Vault" }
+  - { id: b, text: "Desabilitar a criptografia" }
+  - { id: c, text: "Tokens SAS" }
+  - { id: d, text: "Somente chaves gerenciadas pela Microsoft" }
+explanation:
+  correct: "Chaves gerenciadas pelo cliente guardadas no Key Vault ou no Managed HSM permitem que a empresa controle e rotacione as chaves de criptografia."
+  wrong:
+    b: "A criptografia em repouso não pode ser desabilitada, e isso violaria o requisito."
+    c: "Controlam o acesso, não a criptografia."
+    d: "A Microsoft controla essas chaves."

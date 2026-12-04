@@ -1,0 +1,16 @@
+id: cc-q-0104
+exam: isc2-cc
+lang: zh-hans
+scenario: "某恶意软件无需用户打开任何文件，即可通过网络自动传播到其他电脑上。"
+question: "这属于哪种类型的恶意软件？"
+options:
+  - { id: a, text: "木马" }
+  - { id: b, text: "病毒" }
+  - { id: c, text: "间谍软件" }
+  - { id: d, text: "蠕虫" }
+explanation:
+  correct: "蠕虫能够通过网络独立进行自我传播。"
+  wrong:
+    a: "木马通常需要诱使用户主动运行。"
+    b: "病毒需要依附于宿主文件并在执行时传播。"
+    c: "间谍软件的主要目的是秘密收集信息。"

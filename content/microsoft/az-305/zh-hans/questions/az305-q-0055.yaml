@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: zh-hans
+scenario: "部门文件共享需要迁移到 Azure，而且用户在迁移期间仍需继续使用这些文件，不能只安排一个切换周末。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "使用 robocopy 进行一次性复制，然后切换用户" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync，结合 Azure Files 和现有文件服务器" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync 会让本地服务器与 Azure 文件共享保持同步，因此用户在过渡期间可以继续工作。"
+  wrong:
+    a: "复制期间的变更会丢失。"
+    b: "这是离线方式，无法持续同步。"
+    d: "它用于保护数据，而不是迁移数据。"

@@ -1,0 +1,16 @@
+id: az900-q-0032
+exam: az-900
+lang: de
+scenario: "Eine Einzelhandelskette betreibt 60 Linux-Server in ihren Filialen außerhalb von Azure. Das Team möchte diese im Azure-Portal sehen, mit Tags versehen und Azure Policy wie auf Azure-Ressourcen anwenden."
+question: "Welchen Dienst sollte das Team verwenden?"
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: "Azure Arc erweitert die Azure-Verwaltung auf Server, Kubernetes-Cluster und SQL Server-Instanzen außerhalb von Azure, sodass sie wie Azure-Ressourcen organisiert, gesteuert und überwacht werden können."
+  wrong:
+    b: Azure Virtual Desktop stellt Windows-Desktops aus Azure bereit. Es verwaltet keine Filialserver.
+    c: Azure Migrate verschiebt Server nach Azure; die Server bleiben hier in den Filialen.
+    d: Cloud Shell ist eine browserbasierte Shell zum Ausführen von Befehlen und keine Möglichkeit, Server in Azure zu projizieren.

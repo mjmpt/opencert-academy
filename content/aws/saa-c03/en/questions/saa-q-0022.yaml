@@ -1,0 +1,31 @@
+id: saa-q-0022
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A web tier runs on two EC2 instances in one AZ without a load balancer. One instance failure halves capacity until someone fixes it."
+question: "What improves availability most?"
+options:
+  - { id: a, text: "Larger instances" }
+  - { id: b, text: "More instances in the same AZ" }
+  - { id: c, text: "An Auto Scaling group across multiple AZs behind a load balancer with health checks" }
+  - { id: d, text: "Elastic IP addresses on each instance" }
+answer: [c]
+explanation:
+  correct: "An Auto Scaling group across AZs replaces unhealthy instances automatically, and the load balancer routes only to healthy targets."
+  wrong:
+    a: "Still single AZ and manual recovery."
+    b: "Still vulnerable to an AZ failure."
+    d: "Static IPs do not add redundancy."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling?"
+    checked: 2026-11-22
+    expect: ["auto scaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

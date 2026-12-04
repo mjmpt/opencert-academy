@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: de
+scenario: "Ein IT-Team sucht eine zentrale Stelle, um Backup-Zeitpläne und Aufbewahrungsfristen für EBS-Volumes, RDS-Datenbanken und EFS-Dateisysteme über seine Konten hinweg festzulegen."
+question: "Welchen Service sollte es verwenden?"
+options:
+  - { id: a, text: "S3 Lifecycle-Regeln" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backup zentralisiert und automatisiert Backups über viele AWS-Services hinweg mit Backup-Plänen und Aufbewahrungsregeln."
+  wrong:
+    a: "Lifecycle-Regeln verschieben S3-Objekte oder lassen sie ablaufen; sie sichern weder EBS noch RDS."
+    b: "Storage Gateway verbindet On-Premises-Systeme mit Cloud-Speicher."
+    d: "Config protokolliert Konfigurationen und erstellt keine Backups."

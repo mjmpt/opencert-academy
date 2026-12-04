@@ -1,0 +1,31 @@
+id: ccna-q-0071
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer sees the address fd12:3456:789a:1::25 on a lab server."
+question: "What type of IPv6 address is it?"
+options:
+  - { id: a, text: "Global unicast" }
+  - { id: b, text: "Link-local" }
+  - { id: c, text: "Unique local" }
+  - { id: d, text: "Multicast" }
+answer: [c]
+explanation:
+  correct: "Unique local addresses use fc00::/7, and in practice fd00::/8, for private use inside an organization."
+  wrong:
+    a: "Global unicast addresses are in 2000::/3."
+    b: "Link-local addresses are in fe80::/10."
+    d: "Multicast addresses start with ff."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4193
+    title: "RFC 4193, Unique Local IPv6 Unicast Addresses"
+    checked: 2026-11-25
+    expect: ["Unique Local"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

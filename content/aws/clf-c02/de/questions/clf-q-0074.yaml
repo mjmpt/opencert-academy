@@ -1,0 +1,16 @@
+id: clf-q-0074
+exam: clf-c02
+lang: de
+scenario: "Das Sicherheitsteam muss einen bestimmten IP-Adressbereich daran hindern, irgendeine Instanz in einem öffentlichen Subnetz zu erreichen."
+question: "Was sollte es verwenden?"
+options:
+  - { id: a, text: "Eine Deny-Regel in der Network ACL des Subnetzes" }
+  - { id: b, text: "Eine Deny-Regel in einer Security Group" }
+  - { id: c, text: "Ein NAT Gateway" }
+  - { id: d, text: "Eine Internet-Gateway-Route" }
+explanation:
+  correct: "Network ACLs sind zustandslose Regeln auf Subnetz-Ebene, die sowohl Allow als auch Deny unterstützen, sodass sie einen Bereich für das gesamte Subnetz blockieren können."
+  wrong:
+    b: "Security Groups unterstützen nur Allow-Regeln."
+    c: "NAT Gateways ermöglichen ausgehende Verbindungen aus privaten Subnetzen."
+    d: "Routen filtern nicht nach Quelladresse."

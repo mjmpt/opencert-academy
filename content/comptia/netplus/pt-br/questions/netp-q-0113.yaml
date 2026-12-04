@@ -1,0 +1,16 @@
+id: netp-q-0113
+exam: netplus
+lang: pt-br
+scenario: "Um técnico precisa saber em qual switch e em qual porta um dispositivo está conectado, usando as informações que os dispositivos anunciam aos vizinhos."
+question: "Qual protocolo ajuda?"
+options:
+  - { id: a, text: "LLDP" }
+  - { id: b, text: "NTP" }
+  - { id: c, text: "SMTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "O LLDP permite que os dispositivos anunciem seu nome e sua porta aos vizinhos conectados diretamente."
+  wrong:
+    b: "Trata de horário."
+    c: "Trata de e-mail."
+    d: "Trata de transferência de arquivos."

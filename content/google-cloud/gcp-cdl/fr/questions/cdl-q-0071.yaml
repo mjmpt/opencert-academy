@@ -1,0 +1,16 @@
+id: cdl-q-0071
+exam: gcp-cdl
+lang: fr
+scenario: "L'équipe finance veut recevoir un courriel lorsque les dépenses prévisionnelles du mois d'un projet vont dépasser son budget."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Quotas de ressources" }
+  - { id: b, text: "Budgets Cloud Billing avec règles de seuil sur le coût prévisionnel" }
+  - { id: c, text: "Spot VM" }
+  - { id: d, text: "Dossiers d'organisation" }
+explanation:
+  correct: "Les budgets envoient des alertes lorsque les coûts réels ou prévisionnels franchissent les règles de seuil que vous avez définies."
+  wrong:
+    a: "Les quotas limitent l'usage des ressources ; ils n'envoient pas de prévisions de dépenses."
+    c: "Un modèle de tarification pour les VM, et non une alerte."
+    d: "Les dossiers regroupent des projets ; ils ne déclenchent pas d'alerte de dépense."

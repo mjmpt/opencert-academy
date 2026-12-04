@@ -1,0 +1,16 @@
+id: clf-q-0031
+exam: clf-c02
+lang: it
+scenario: "Un job di codifica video viene eseguito per diverse ore ogni notte ed è limitato dalla velocità della CPU."
+question: "Quale famiglia di istanze EC2 si adatta meglio?"
+options:
+  - { id: a, text: "Ottimizzata per la memoria" }
+  - { id: b, text: "Ottimizzata per lo storage" }
+  - { id: c, text: "Uso generico" }
+  - { id: d, text: "Ottimizzata per il calcolo" }
+explanation:
+  correct: "Le istanze ottimizzate per il calcolo hanno processori ad alte prestazioni per carichi legati alla CPU, come l'elaborazione batch e la codifica dei contenuti multimediali."
+  wrong:
+    a: "Le istanze ottimizzate per la memoria si adattano a grandi insiemi di dati tenuti in memoria."
+    b: "Le istanze ottimizzate per lo storage si adattano a un'elevata I/O su disco locale."
+    c: "Le istanze ad uso generico bilanciano le risorse e non sono la scelta migliore per un job legato alla CPU."

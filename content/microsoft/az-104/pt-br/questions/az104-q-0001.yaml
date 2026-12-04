@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: pt-br
+scenario: "Um administrador tenta atribuir uma licença do Microsoft 365 a um novo usuário e recebe um erro."
+question: "Qual propriedade do usuário precisa ser definida antes de a licença poder ser atribuída?"
+options:
+  - { id: a, text: "Cargo" }
+  - { id: b, text: "Local de uso" }
+  - { id: c, text: "Gerente" }
+  - { id: d, text: "Departamento" }
+explanation:
+  correct: "É necessário ter um local de uso, porque a disponibilidade de licenças depende do país."
+  wrong:
+    a: "Não é exigido para o licenciamento."
+    c: "Não é exigido para o licenciamento."
+    d: "Não é exigido para o licenciamento."

@@ -1,0 +1,16 @@
+id: aif-q-0034
+exam: aif-c01
+lang: zh-hans
+scenario: "在从数千份 S3 文档构建知识库之前，一个团队希望找出包含个人数据的文件。"
+question: "哪项服务有帮助？"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+explanation:
+  correct: "Amazon Macie 可在 Amazon S3 中发现个人信息等敏感数据。"
+  wrong:
+    a: "Lex 用于构建聊天机器人。"
+    b: "Trusted Advisor 用于检查最佳实践。"
+    d: "Rekognition 用于分析图像。"

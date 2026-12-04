@@ -1,0 +1,16 @@
+id: ccna-q-0103
+exam: ccna-v2
+lang: ja
+scenario: "192.168.1.10 の Web サーバーは、ルーターの唯一の公開アドレスである 203.0.113.5 を使って、インターネットから TCP 443 で到達できる必要があります。このアドレスは PAT でも使われています。"
+question: "どのコマンドが適切ですか？"
+options:
+  - { id: a, text: "ip nat inside source static 192.168.1.10 203.0.113.5" }
+  - { id: b, text: "ip nat inside source static tcp 192.168.1.10 443 203.0.113.5 443" }
+  - { id: c, text: "ip nat outside source static 192.168.1.10 203.0.113.5" }
+  - { id: d, text: "ip nat pool WEB 192.168.1.10 192.168.1.10 netmask 255.255.255.0" }
+explanation:
+  correct: "スタティック PAT は、1 つの公開アドレスとポートを、1 つのインサイド アドレスとポートに対応付けます。そのため、サーバーに到達できる状態を保ちつつ、ほかのホストの PAT も引き続き動作します。"
+  wrong:
+    a: "すべてのポートを対応付けるため、インターフェイス アドレスの PAT と競合します。"
+    c: "方向が誤っています。"
+    d: "プールだけでは、サーバーを公開できません。"

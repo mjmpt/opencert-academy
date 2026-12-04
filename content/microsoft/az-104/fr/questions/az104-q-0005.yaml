@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: fr
+scenario: "Un chef d'équipe doit créer et gérer toutes les ressources d'un groupe de ressources, mais ne doit accorder d'accès à personne d'autre."
+question: "Quel rôle intégré convient ?"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Contributor" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Contributor peut gérer toutes les ressources mais ne peut pas attribuer de rôles."
+  wrong:
+    a: "Owner peut aussi attribuer des rôles."
+    c: "Lecture seule uniquement."
+    d: "Gère uniquement les accès."

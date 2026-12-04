@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: zh-hant
+scenario: "同一個容器已發出數個服務 SAS 權杖，公司必須能快速撤銷這些權杖，而不必輪換儲存體帳戶金鑰。"
+question: "這些權杖應該以什麼為基礎？"
+options:
+  - { id: a, text: "帳戶 SAS" }
+  - { id: b, text: "直接使用存取金鑰" }
+  - { id: c, text: "容器上的儲存的存取原則" }
+  - { id: d, text: "資源鎖定" }
+explanation:
+  correct: "以儲存的存取原則為基礎的服務 SAS，可以透過變更或刪除該原則來撤銷。"
+  wrong:
+    a: "帳戶 SAS 無法使用儲存的存取原則。"
+    b: "撤銷時就必須輪換金鑰。"
+    d: "鎖定不會影響 SAS。"

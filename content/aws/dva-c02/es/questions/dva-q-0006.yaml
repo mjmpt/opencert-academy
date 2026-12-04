@@ -1,0 +1,16 @@
+id: dva-q-0006
+exam: dva-c02
+lang: es
+scenario: "Un equipo enruta eventos de varias fuentes SaaS y de AWS hacia destinos según el contenido del evento, y quiere volver a reproducir los eventos de la semana pasada después de corregir un error."
+question: "¿Qué función deberían usar?"
+options:
+  - { id: a, text: "Reglas de Amazon EventBridge con un archivo de eventos y reproducción (replay)" }
+  - { id: b, text: "Colas de mensajes fallidos (dead-letter queues) de Amazon SQS" }
+  - { id: c, text: "Filtrado de mensajes de SNS" }
+  - { id: d, text: "Suscripciones de CloudWatch Logs" }
+explanation:
+  correct: "Las reglas de EventBridge comparan patrones de eventos y los envían a los destinos, y los archivos conservan los eventos para poder reproducirlos."
+  wrong:
+    b: "Las colas de mensajes fallidos guardan los mensajes con error, no un historial reproducible de todos los eventos."
+    c: "Filtra las entregas, pero no guarda historial para reproducir."
+    d: "Transmiten registros, no eventos de aplicación enrutados."

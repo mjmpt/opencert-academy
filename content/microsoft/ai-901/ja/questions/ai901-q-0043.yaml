@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: ja
+scenario: "電話の自動音声メニューで、製品コードをはっきり発音し、選択肢の間に間を置く必要があります。"
+question: "何を使うべきですか。"
+options:
+  - { id: a, text: "話者分離付きの音声テキスト変換" }
+  - { id: b, text: "SSML を使ったテキスト読み上げ" }
+  - { id: c, text: "キー フレーズ抽出" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML は、発音、間、話し方のスタイルを制御します。"
+  wrong:
+    a: "文字起こしです。"
+    c: "テキスト分析です。"
+    d: "画像を読み取ります。"

@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: zh-hans
+scenario: "前承包商在工作结束几个月后仍然是项目组的成员。"
+question: "哪项功能可帮助所有者定期确认并移除不再需要的访问权限？"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "访问评审（Access reviews）" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "敏感度标签" }
+explanation:
+  correct: "访问评审允许评审人员重新认证成员资格，并自动移除被拒绝或未评审的访问权限。"
+  wrong:
+    a: "用于检测高风险登录。"
+    c: "属于网络防护。"
+    d: "用于对内容进行分类。"

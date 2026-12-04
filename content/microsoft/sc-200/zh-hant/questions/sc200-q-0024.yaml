@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: zh-hant
+scenario: "某個自訂偵測規則因查詢輸出缺少必要資料行而無法儲存。"
+question: "自訂偵測查詢通常必須傳回哪些資料行？"
+options:
+  - { id: a, text: "僅 Timestamp" }
+  - { id: b, text: "僅 AccountName" }
+  - { id: c, text: "只要查詢能執行，任何資料行皆可" }
+  - { id: d, text: "Timestamp 與 ReportId（或同等的事件識別碼），再加上例如 DeviceId 的實體資料行" }
+explanation:
+  correct: "自訂偵測需要可識別事件與受影響實體的資料行，才能建立警示並執行回應動作。"
+  wrong:
+    a: "不足以識別事件與實體。"
+    b: "缺少事件識別碼。"
+    c: "規則需要特定的資料行。"

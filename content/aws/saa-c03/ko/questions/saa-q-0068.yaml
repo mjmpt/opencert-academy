@@ -1,0 +1,16 @@
+id: saa-q-0068
+exam: saa-c03
+lang: ko
+scenario: "분석가들이 데이터베이스에 적재하지 않고 S3의 CSV 및 Parquet 파일에 대해 직접 SQL을 실행하고자 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "DynamoDB" }
+  - { id: c, text: "EFS" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "Athena는 SQL로 S3의 데이터를 쿼리하며 스캔된 데이터당 요금을 부과합니다."
+  wrong:
+    a: "데이터 적재가 필요합니다."
+    b: "NoSQL 데이터베이스입니다."
+    c: "파일 시스템입니다."

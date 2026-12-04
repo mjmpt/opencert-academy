@@ -1,0 +1,31 @@
+id: aif-q-0043
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank must explain every credit decision to the regulator and process 2 million applications a year on tabular data, with results that stay the same for the same input."
+question: "Which approach fits best?"
+options:
+  - { id: a, text: "Prompt a large foundation model to rate credit risk" }
+  - { id: b, text: "A traditional ML model trained on labeled application data, with feature attributions" }
+  - { id: c, text: "An unsupervised clustering model" }
+  - { id: d, text: "A text-to-speech service" }
+answer: [b]
+explanation:
+  correct: "Regulatory and explainability needs, structured data and high volume point to a traditional supervised ML model that gives stable, explainable scores."
+  wrong:
+    a: "FM output can vary between runs, is hard to explain and costs more per decision at this volume."
+    c: "Clustering does not predict a labeled outcome such as default."
+    d: "Amazon Polly converts text to speech; it does not score applications."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-24
+    expect: ["explainability requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aif-q-0034
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before building a knowledge base from thousands of S3 documents, a team wants to find files that contain personal data."
+question: "Which service helps?"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+answer: [c]
+explanation:
+  correct: "Amazon Macie discovers sensitive data such as personal information in Amazon S3."
+  wrong:
+    a: "Lex builds chatbots."
+    b: "Trusted Advisor checks best practices."
+    d: "Rekognition analyzes images."
+sources:
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-11-22
+    expect: ["macie"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aif-q-0042
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance team wants to \"use AI\" to calculate the exact late-payment interest owed on each invoice, which is defined by a fixed formula in the contract."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Train a regression model on past invoices" }
+  - { id: b, text: "Use a foundation model to compute the amount" }
+  - { id: c, text: "Implement the formula as a rule in code, without ML" }
+  - { id: d, text: "Cluster invoices by amount first" }
+answer: [c]
+explanation:
+  correct: "When a specific, exact outcome is required and the rule is known, a deterministic calculation is the right tool; ML adds cost and error without benefit."
+  wrong:
+    a: "A model gives a prediction, which can differ from the exact contractual amount."
+    b: "FMs are nondeterministic and can make arithmetic errors; the formula is known."
+    d: "Clustering does not compute an exact amount."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-24
+    expect: ["cost-benefit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

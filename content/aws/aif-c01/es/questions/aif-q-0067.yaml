@@ -1,0 +1,16 @@
+id: aif-q-0067
+exam: aif-c01
+lang: es
+scenario: "Una empresa quiere que un segundo LLM puntúe 2.000 respuestas de modelo por exactitud y utilidad, con una explicación para cada puntuación, sin contratar revisores para todas ellas."
+question: "¿Qué enfoque de evaluación de Amazon Bedrock encaja?"
+options:
+  - { id: a, text: "Trabajo de evaluación humana para las 2.000 respuestas" }
+  - { id: b, text: "Trabajo de evaluación de modelo que usa un modelo juez" }
+  - { id: c, text: "Puntuación BLEU" }
+  - { id: d, text: "Reglas de AWS Config" }
+explanation:
+  correct: "Las evaluaciones con modelo juez de Bedrock usan un segundo LLM para puntuar las respuestas y explicar cada puntuación, lo que escala la calificación sin una revisión humana completa."
+  wrong:
+    a: "Eso requiere personas para cada respuesta, algo que la empresa quiere evitar."
+    c: "BLEU cuenta el solapamiento con referencias y no da explicación."
+    d: "Config evalúa configuraciones de recursos."

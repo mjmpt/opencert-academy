@@ -1,0 +1,16 @@
+id: saa-q-0035
+exam: saa-c03
+lang: zh-hans
+scenario: "来自数千辆汽车的 GPS 事件必须在几秒钟内由欺诈检测应用程序按每辆车的顺序进行处理，并且能够重放过去一天的数据。"
+question: "哪种服务符合要求？"
+options:
+  - { id: a, text: "Amazon Data Firehose" }
+  - { id: b, text: "Amazon SQS 标准队列" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Kinesis Data Streams" }
+explanation:
+  correct: "Kinesis Data Streams 提供按分片排序的记录、实时消费者以及用于重放的可配置保留期。"
+  wrong:
+    a: "Firehose 用于将数据投递到目标位置，不支持带重放功能的自定义有序消费者。"
+    b: "不保证顺序且不支持重放。"
+    c: "DataSync 用于传输文件。"

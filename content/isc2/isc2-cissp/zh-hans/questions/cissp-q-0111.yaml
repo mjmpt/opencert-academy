@@ -1,0 +1,16 @@
+id: cissp-q-0111
+exam: isc2-cissp
+lang: zh-hans
+scenario: "入口处安装了摄像头，但没有人监看，而且录像只保存 48 小时。"
+question: "在这种配置下，摄像头起到什么作用？"
+options:
+  - { id: a, text: "起到威慑作用，并支持事后检测，但无法阻止入侵" }
+  - { id: b, text: "阻止进入" }
+  - { id: c, text: "对访客进行身份验证" }
+  - { id: d, text: "灭火" }
+explanation:
+  correct: "闭路电视可以起到威慑作用，并支持检测和调查；保存时长和监控情况决定其价值。"
+  wrong:
+    b: "摄像头无法物理阻止进入。"
+    c: "摄像头不能进行身份验证。"
+    d: "与此无关。"

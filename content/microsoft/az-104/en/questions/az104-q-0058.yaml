@@ -1,0 +1,31 @@
+id: az104-q-0058
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Storage account read and write operations do not appear in the Log Analytics workspace."
+question: "What is missing?"
+options:
+  - { id: a, text: "A diagnostic setting that sends the storage resource logs to the workspace" }
+  - { id: b, text: "A larger workspace" }
+  - { id: c, text: "An action group" }
+  - { id: d, text: "A metric alert" }
+answer: [a]
+explanation:
+  correct: "Resource logs are collected only when a diagnostic setting routes them."
+  wrong:
+    b: "Size is not the issue."
+    c: "Used for notifications."
+    d: "Metrics, not resource logs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings
+    title: "Diagnostic settings in Azure Monitor (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["diagnostic settings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

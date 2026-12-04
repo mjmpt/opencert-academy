@@ -1,0 +1,16 @@
+id: ace-q-0063
+exam: gcp-ace
+lang: ja
+scenario: "VM のメモリとディスク使用量のメトリクスが、Cloud Monitoring に表示されません。"
+question: "何をインストールすべきですか。"
+options:
+  - { id: a, text: "VM 上の Cloud SDK" }
+  - { id: b, text: "Cloud NAT ゲートウェイ" }
+  - { id: c, text: "Ops Agent" }
+  - { id: d, text: "予算のアラート" }
+explanation:
+  correct: "Ops Agent は、ゲスト OS のメトリクスとログを収集します。"
+  wrong:
+    a: "CLI であり、メトリクスのためのものではありません。"
+    b: "ネットワークのためのものです。"
+    d: "課金のためのものです。"

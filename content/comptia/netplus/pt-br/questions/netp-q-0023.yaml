@@ -1,0 +1,16 @@
+id: netp-q-0023
+exam: netplus
+lang: pt-br
+scenario: "Um switch tem um slot SFP+ livre e precisa de uma conexão de 10 Gbps de curto alcance por fibra multimodo."
+question: "Qual transceptor atende a essa necessidade?"
+options:
+  - { id: a, text: "10GBASE-LR" }
+  - { id: b, text: "10GBASE-SR" }
+  - { id: c, text: "1000BASE-T" }
+  - { id: d, text: "100BASE-FX" }
+explanation:
+  correct: "O 10GBASE-SR usa fibra multimodo para distâncias curtas."
+  wrong:
+    a: "Longo alcance em fibra monomodo."
+    c: "Cobre, 1 Gbps."
+    d: "100 Mbps."

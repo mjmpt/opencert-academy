@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: pt-br
+scenario: "Uma regulação exige que os dados pessoais coletados em um país fiquem sujeitos às leis desse país, onde quer que sejam processados."
+question: "Qual conceito isso descreve?"
+options:
+  - { id: a, text: "Residência de dados" }
+  - { id: b, text: "Soberania de dados" }
+  - { id: c, text: "Classificação de dados" }
+  - { id: d, text: "Defesa em profundidade" }
+explanation:
+  correct: "Soberania de dados significa que os dados estão sujeitos às leis do país onde são coletados ou armazenados."
+  wrong:
+    a: "Residência é onde os dados ficam fisicamente."
+    c: "Isso rotula os dados por sensibilidade."
+    d: "Uma abordagem de segurança em camadas."

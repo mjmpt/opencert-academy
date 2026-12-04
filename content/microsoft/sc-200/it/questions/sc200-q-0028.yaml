@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: it
+scenario: "Il team desidera che Sentinel segnali comportamenti insoliti, ad esempio un utente che accede improvvisamente a molte più risorse, senza scrivere soglie."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Una regola di threat intelligence" }
+  - { id: b, text: "Una watchlist" }
+  - { id: c, text: "Una regola di automazione" }
+  - { id: d, text: "Regole di anomalia basate su machine learning" }
+explanation:
+  correct: "Le regole di anomalia utilizzano baseline di machine learning per rilevare comportamenti insoliti; i relativi risultati possono essere esaminati e ottimizzati."
+  wrong:
+    a: "Confronta indicatori, non baseline comportamentali."
+    b: "Dati di riferimento."
+    c: "Gestisce gli incidenti."

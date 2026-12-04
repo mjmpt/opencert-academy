@@ -1,0 +1,16 @@
+id: clf-q-0054
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise constate qu'une instance EC2 dans le compte d'un autre client envoie du spam vers ses serveurs de messagerie."
+question: "À qui l'entreprise doit-elle signaler cela ?"
+options:
+  - { id: a, text: "L'équipe AWS Trust and Safety" }
+  - { id: b, text: "Son propre gestionnaire de compte technique" }
+  - { id: c, text: "Les vendeurs d'AWS Marketplace" }
+  - { id: d, text: "AWS Partner Network" }
+explanation:
+  correct: "L'équipe AWS Trust and Safety traite les signalements de ressources AWS utilisées à des fins abusives, comme le spam ou les attaques."
+  wrong:
+    b: "Un TAM accompagne votre propre compte ; les signalements d'abus vont à Trust and Safety."
+    c: "Les vendeurs de Marketplace proposent des logiciels ; ils ne traitent pas les abus."
+    d: "L'APN est le programme partenaires, et non un canal de signalement d'abus."

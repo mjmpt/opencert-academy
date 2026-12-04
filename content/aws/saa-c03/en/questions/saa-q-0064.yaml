@@ -1,0 +1,31 @@
+id: saa-q-0064
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Lambda functions open thousands of short database connections and exhaust the RDS connection limit."
+question: "What should be added?"
+options:
+  - { id: a, text: "A larger S3 bucket" }
+  - { id: b, text: "CloudFront" }
+  - { id: c, text: "More Lambda memory" }
+  - { id: d, text: "Amazon RDS Proxy" }
+answer: [d]
+explanation:
+  correct: "RDS Proxy pools and shares database connections."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Does not pool connections."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-11-24
+    expect: ["rds proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

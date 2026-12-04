@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: it
+scenario: "Una compagnia assicurativa vuole raccogliere in un unico formato strutturato i numeri di sinistro, le date e gli importi presenti nei moduli scansionati, nelle foto dei danni, nelle segreterie telefoniche e nei video delle dashcam."
+question: "Quale servizio è progettato per questo, su tutti questi tipi di contenuto?"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "OCR di Azure Vision" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "Un modello di embedding" }
+explanation:
+  correct: "Content Understanding estrae campi strutturati da documenti, immagini, audio e video, usando schemi."
+  wrong:
+    a: "Gestisce solo l'audio."
+    b: "Legge il testo dalle immagini, ma non associa campi tra audio e video."
+    d: "Gli embedding supportano la ricerca, non l'estrazione di campi."

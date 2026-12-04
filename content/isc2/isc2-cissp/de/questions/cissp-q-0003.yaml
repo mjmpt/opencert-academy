@@ -1,0 +1,16 @@
+id: cissp-q-0003
+exam: isc2-cissp
+lang: de
+scenario: "Ein Bestellsystem muss nachweisen, dass eine Führungskraft eine Zahlung genehmigt hat, sodass sie dies später nicht abstreiten kann."
+question: "Welches Sicherheitskonzept ist erforderlich?"
+options:
+  - { id: a, text: "Vertraulichkeit (Confidentiality)" }
+  - { id: b, text: "Nichtabstreitbarkeit (Non-repudiation)" }
+  - { id: c, text: "Verfügbarkeit (Availability)" }
+  - { id: d, text: "Anonymität (Anonymity)" }
+explanation:
+  correct: "Nichtabstreitbarkeit liefert einen Herkunftsnachweis, sodass die unterzeichnende Person die Handlung nicht leugnen kann, typischerweise durch digitale Signaturen und Protokolle."
+  wrong:
+    a: "Das Verbergen der Genehmigung beweist nicht, wer sie erteilt hat."
+    c: "Betriebszeit beweist nicht die Herkunft."
+    d: "Das Gegenteil dessen, was benötigt wird."

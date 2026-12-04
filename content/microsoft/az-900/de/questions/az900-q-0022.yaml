@@ -1,0 +1,16 @@
+id: az900-q-0022
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen betreibt jeden Tag rund um die Uhr eine Datenbankserver-VM und rechnet damit, sie für mindestens drei weitere Jahre zu behalten. Die Finanzabteilung wünscht den niedrigsten Preis für diese VM, ohne sie zu verändern."
+question: "Welche Preisoption passt am besten?"
+options:
+  - { id: a, text: "Pay-As-You-Go" }
+  - { id: b, text: "Eine Reservierung mit einer Laufzeit von drei Jahren" }
+  - { id: c, text: "Spot-Preise" }
+  - { id: d, text: "Ein kostenloses Konto" }
+explanation:
+  correct: "Reservierungen bieten einen günstigeren Preis im Austausch für eine Verpflichtung von einem oder drei Jahren. Eine VM, die jahrelang rund um die Uhr läuft, ist der typische Anwendungsfall."
+  wrong:
+    a: Pay-As-You-Go hat keine Verpflichtung, was auch keinen Verpflichtungsrabatt bedeutet.
+    c: Spot-Kapazität kann kurzfristig entzogen werden, was nicht zu einer Datenbank passt, die betriebsbereit bleiben muss.
+    d: Ein kostenloses Konto bietet begrenzte Guthaben und Dienste für kurze Zeit, nicht für die langfristige Produktion.

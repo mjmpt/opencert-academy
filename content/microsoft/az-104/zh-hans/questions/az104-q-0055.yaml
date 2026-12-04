@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: zh-hans
+scenario: "子网上的路由表包含一条指向防火墙的用户定义路由 0.0.0.0/0。子网中的一台 VM 仍然可以直接访问同一 VNet 中的另一台 VM。"
+question: "原因是什么？"
+options:
+  - { id: a, text: "用户定义路由从不应用于 VM" }
+  - { id: b, text: "防火墙已关闭" }
+  - { id: c, text: "VNet 地址空间的系统路由比 0.0.0.0/0 更具体" }
+  - { id: d, text: "对等互连会覆盖路由" }
+explanation:
+  correct: "Azure 使用最长前缀匹配；对于本地流量，VNet 路由优先。"
+  wrong:
+    a: "用户定义路由会应用于 VM。"
+    b: "流量不会尝试经过防火墙。"
+    d: "此处不涉及对等互连。"

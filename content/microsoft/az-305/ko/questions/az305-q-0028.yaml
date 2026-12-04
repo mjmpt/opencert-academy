@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: ko
+scenario: "비즈니스 분석가에게는 정리된 판매 데이터를 기반으로 한 대화형 대시보드가 필요합니다."
+question: "솔루션에 무엇이 포함되어야 합니까?"
+options:
+  - { id: a, text: "시맨틱 모델과 Power BI 보고서를 갖춘 웨어하우스 또는 레이크하우스" }
+  - { id: b, text: "매주 이메일로 보내는 원시 CSV 파일" }
+  - { id: c, text: "Event Grid 구독" }
+  - { id: d, text: "API Management 제품" }
+explanation:
+  correct: "시맨틱 모델이 있는 웨어하우스 또는 레이크하우스의 정리된 데이터는 대화형 BI를 지원합니다."
+  wrong:
+    b: "대화형 기능이 없습니다."
+    c: "이벤트 라우팅 서비스입니다."
+    d: "API 게시 서비스입니다."

@@ -1,0 +1,16 @@
+id: ccsp-q-0125
+exam: isc2-ccsp
+lang: de
+scenario: "Administratoren verbinden sich mit Linux-VMs über SSH, das auf allen Servern zum Internet geöffnet ist."
+question: "Welches Zugriffsdesign ist besser?"
+options:
+  - { id: a, text: "SSH zum Internet schließen und einen Bastion-Host oder einen Session-Dienst des Anbieters mit Just-in-Time-Zugriff und Protokollierung nutzen" }
+  - { id: b, text: "SSH auf Port 2222 verlegen" }
+  - { id: c, text: "Einen gemeinsamen Schlüssel für alle Administratoren verwenden" }
+  - { id: d, text: "Passwortanmeldungen aus Komfortgründen erlauben" }
+explanation:
+  correct: "Zentraler, protokollierter und zeitlich begrenzter Admin-Zugriff verringert die Angriffsfläche und schafft eine Nachweiskette."
+  wrong:
+    b: "Nur Verschleierung (Security by Obscurity)."
+    c: "Hebt die Zurechenbarkeit auf."
+    d: "Schwächt die Zugriffskontrolle."

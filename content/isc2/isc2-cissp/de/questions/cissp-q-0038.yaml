@@ -1,0 +1,16 @@
+id: cissp-q-0038
+exam: isc2-cissp
+lang: de
+scenario: "Eine Architektur vertraut jeder Anfrage aus dem Unternehmensnetzwerk, ohne die Identität zu prüfen."
+question: "Welches Modell würde dieses implizite Vertrauen beseitigen?"
+options:
+  - { id: a, text: "Reine Perimetersicherheit" }
+  - { id: b, text: "Security through Obscurity" }
+  - { id: c, text: "Zero Trust" }
+  - { id: d, text: "Offener Zugriff" }
+explanation:
+  correct: "Zero Trust authentifiziert und autorisiert jede Anfrage unabhängig vom Netzwerkstandort."
+  wrong:
+    a: "Genau das ist das aktuelle Problem."
+    b: "Das Verbergen des Designs verifiziert keine Anfragen."
+    d: "Das Gegenteil davon."

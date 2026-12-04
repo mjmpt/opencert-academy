@@ -1,0 +1,16 @@
+id: ccsp-q-0026
+exam: isc2-ccsp
+lang: de
+scenario: "Nach der Bekanntgabe einer Schwachstelle muss das Unternehmen innerhalb weniger Stunden wissen, welche Produkte eine bestimmte Komponente enthalten."
+question: "Was sollte es pflegen?"
+options:
+  - { id: a, text: "Software Bills of Materials (SBOMs) für seine Produkte" }
+  - { id: b, text: "Eine Liste der Entwickler" }
+  - { id: c, text: "Firewall-Protokolle" }
+  - { id: d, text: "Netzwerkdiagramme" }
+explanation:
+  correct: "SBOMs listen Komponenten und Versionen auf und ermöglichen eine schnelle Auswirkungsanalyse."
+  wrong:
+    b: "Keine Komponentendaten."
+    c: "Nicht zutreffend."
+    d: "Nicht zutreffend."

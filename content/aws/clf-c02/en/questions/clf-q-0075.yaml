@@ -1,0 +1,31 @@
+id: clf-q-0075
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A gaming company runs UDP game servers in two Regions. Players need two fixed IP addresses to allow in their firewalls, and traffic should use the AWS network to reach the nearest healthy Region."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53 latency routing" }
+  - { id: d, text: "VPC peering" }
+answer: [b]
+explanation:
+  correct: "Global Accelerator provides static IP addresses and routes TCP and UDP traffic over the AWS global network to the nearest healthy endpoint."
+  wrong:
+    a: "CloudFront caches HTTP content; it does not provide static anycast IPs for UDP game traffic."
+    c: "DNS routing does not give fixed IPs that front both Regions."
+    d: "Peering connects VPCs to each other."
+sources:
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["static IP addresses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

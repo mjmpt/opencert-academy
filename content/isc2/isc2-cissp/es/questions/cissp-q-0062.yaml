@@ -1,0 +1,16 @@
+id: cissp-q-0062
+exam: isc2-cissp
+lang: es
+scenario: "Un proveedor necesita acceso remoto para mantener un servidor de aplicaciones."
+question: "¿Cuál es el MEJOR diseño?"
+options:
+  - { id: a, text: "Una VPN entre sedes con acceso completo a la red" }
+  - { id: b, text: "Una contraseña de administrador compartida enviada por correo al proveedor" }
+  - { id: c, text: "Acceso por aplicación con MFA, registro y límites de tiempo" }
+  - { id: d, text: "RDP abierto a internet" }
+explanation:
+  correct: "Los terceros reciben acceso de mínimo privilegio, con autenticación sólida, registrado y con límite de tiempo."
+  wrong:
+    a: "Da más acceso del necesario."
+    b: "Es débil y no permite atribuir responsabilidades."
+    d: "Expone demasiado el sistema."

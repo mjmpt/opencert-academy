@@ -1,0 +1,16 @@
+id: az900-q-0039
+exam: az-900
+lang: it
+scenario: "Un laboratorio di ricerca esegue il rendering di modelli 3D durante la notte. I lavori salvano spesso i loro progressi, in modo da poter essere interrotti e riavviati senza perdere lavoro. Il laboratorio desidera il prezzo di calcolo più basso possibile e non si preoccupa se una VM viene rimossa con breve preavviso."
+question: "Quale opzione di prezzo si adatta meglio?"
+options:
+  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: b, text: "Un abbonamento triennale (reservation)" }
+  - { id: c, text: "VM pay-as-you-go senza sconti" }
+  - { id: d, text: "Azure Hybrid Benefit" }
+explanation:
+  correct: "Le VM Spot utilizzano la capacità di Azure inutilizzata con un forte sconto. Azure può revocarle quando ha nuovamente bisogno della capacità, quindi si adattano a lavori interruppibili come processi batch e rendering che possono essere riavviati."
+  wrong:
+    b: Un abbonamento (reservation) è adatto per VM eseguite tutto il tempo per anni, non per lavori notturni.
+    c: Il pay-as-you-go funziona, ma costa più delle spot per lavori che possono essere interrotti.
+    d: "Azure Hybrid Benefit riutilizza le licenze Windows Server o SQL Server esistenti. Nulla nello scenario menziona le licenze."

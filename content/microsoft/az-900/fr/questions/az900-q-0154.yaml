@@ -1,0 +1,16 @@
+id: az900-q-0154
+exam: az-900
+lang: fr
+scenario: "Un administrateur disposant de nombreux scripts Windows PowerShell existants souhaite gérer Azure dans le même style."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Le portail" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure PowerShell (module Az)" }
+explanation:
+  correct: "Azure PowerShell fournit des applets de commande (cmdlets) au format verbe-nom pour Azure."
+  wrong:
+    a: "Fonctionne, mais utilise des commandes az et non des cmdlets."
+    b: "Non scripté."
+    c: "Recommandations."

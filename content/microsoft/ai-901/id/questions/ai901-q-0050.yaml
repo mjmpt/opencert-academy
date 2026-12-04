@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: id
+scenario: "Kios museum harus menjawab pertanyaan lisan dengan cepat dan pergantian giliran yang alami."
+question: "Opsi mana yang paling sesuai?"
+options:
+  - { id: a, text: "OCR pada foto pengunjung" }
+  - { id: b, text: "Model pembuat gambar" }
+  - { id: c, text: "Model multimodal yang mendukung audio yang di-deploy di Foundry" }
+  - { id: d, text: "Ekstraksi frasa kunci" }
+explanation:
+  correct: "Model yang mendukung audio menerima prompt lisan secara langsung dan mengurangi latensi."
+  wrong:
+    a: "Tidak terkait."
+    b: "Tidak terkait."
+    d: "Hanya teks."

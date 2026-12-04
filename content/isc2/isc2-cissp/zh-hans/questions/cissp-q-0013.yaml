@@ -1,0 +1,16 @@
+id: cissp-q-0013
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司启动业务连续性计划。"
+question: "在获得管理层支持并界定范围之后，首先应当做什么？"
+options:
+  - { id: a, text: "开展业务影响分析" }
+  - { id: b, text: "购买热备站点" }
+  - { id: c, text: "进行完整的中断测试" }
+  - { id: d, text: "为每台服务器编写恢复程序" }
+explanation:
+  correct: "业务影响分析（BIA）用于识别关键职能、影响以及时限（MTD、RTO、RPO），这些内容将决定之后的每一项选择。"
+  wrong:
+    b: "只有在业务影响分析显示需求之后，才应确定策略。"
+    c: "此时尚无可供测试的计划。"
+    d: "恢复优先级来自业务影响分析。"

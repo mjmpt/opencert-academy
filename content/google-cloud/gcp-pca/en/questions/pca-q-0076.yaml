@@ -1,0 +1,31 @@
+id: pca-q-0076
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A release removed a database column that the previous version needed, so rollback failed."
+question: "Which practice prevents this?"
+options:
+  - { id: a, text: "Faster rollbacks" }
+  - { id: b, text: "Releasing at night" }
+  - { id: c, text: "Larger databases" }
+  - { id: d, text: "Expand-and-contract schema changes" }
+answer: [d]
+explanation:
+  correct: "Add new structures first and remove old ones only when no running version needs them."
+  wrong:
+    a: "Still fails."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://cloud.google.com/deploy/docs/overview
+    title: "Cloud Deploy overview"
+    checked: 2026-11-24
+    expect: ["cloud deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

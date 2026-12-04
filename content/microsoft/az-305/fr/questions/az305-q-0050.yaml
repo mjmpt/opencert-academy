@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: fr
+scenario: "Douze instances d'application ont besoin de paramètres partagés et d'indicateurs de fonctionnalité modifiables sans redéploiement, et les secrets doivent rester dans Key Vault."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Azure App Configuration avec des références Key Vault" }
+  - { id: b, text: "appsettings.json dans chaque déploiement" }
+  - { id: c, text: "Uniquement des variables d'environnement" }
+  - { id: d, text: "Une table de compte de stockage" }
+explanation:
+  correct: "App Configuration centralise les paramètres et les indicateurs de fonctionnalité, et peut référencer des secrets Key Vault."
+  wrong:
+    b: "Chaque modification exige un redéploiement."
+    c: "Elles ne sont ni partagées ni gérées de façon centralisée."
+    d: "Pas de prise en charge des indicateurs de fonctionnalité."

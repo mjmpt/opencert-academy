@@ -1,0 +1,16 @@
+id: az900-q-0097
+exam: az-900
+lang: pt-br
+scenario: "Um administrador quer colocar um grupo de recursos dentro de outro."
+question: "O que é verdade?"
+options:
+  - { id: a, text: "O aninhamento é permitido até seis níveis" }
+  - { id: b, text: "O aninhamento só é permitido dentro de uma região" }
+  - { id: c, text: "Os grupos de recursos não podem ser aninhados" }
+  - { id: d, text: "O aninhamento exige uma assinatura premium" }
+explanation:
+  correct: "Um recurso pertence a um único grupo de recursos, e os grupos de recursos não podem conter outros grupos de recursos."
+  wrong:
+    a: "Isso vale para os grupos de gerenciamento."
+    b: "Não há nenhum aninhamento."
+    d: "Não é um recurso."

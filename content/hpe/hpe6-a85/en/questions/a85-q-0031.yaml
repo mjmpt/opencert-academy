@@ -1,0 +1,31 @@
+id: a85-q-0031
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new 6 GHz SSID is planned."
+question: "Which security is required?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Open without encryption" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3 (or Enhanced Open for open networks)" }
+answer: [d]
+explanation:
+  correct: "6 GHz operation requires WPA3 security, or Enhanced Open (OWE) for open networks."
+  wrong:
+    a: "Not allowed on 6 GHz."
+    b: "Not allowed; Enhanced Open is used instead."
+    c: "Obsolete."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-22
+    expect: ["WPA3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

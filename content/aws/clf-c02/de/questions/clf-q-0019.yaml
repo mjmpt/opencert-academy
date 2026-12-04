@@ -1,0 +1,16 @@
+id: clf-q-0019
+exam: clf-c02
+lang: de
+scenario: "Ein eigenständiges AWS-Konto (nicht in AWS Organizations) muss am Ende eines Projekts geschlossen werden."
+question: "Welche Identität muss diese Aufgabe ausführen?"
+options:
+  - { id: a, text: "Jeder IAM-Benutzer mit der Richtlinie AdministratorAccess" }
+  - { id: b, text: "Der AWS-Konto-Root-Benutzer" }
+  - { id: c, text: "Eine IAM-Rolle, die vom Abrechnungsteam übernommen wird" }
+  - { id: d, text: "AWS Support nach dem Eröffnen eines Tickets" }
+explanation:
+  correct: "Das Schließen eines eigenständigen Kontos gehört zu den Aufgaben, die Anmeldeinformationen des Root-Benutzers erfordern."
+  wrong:
+    a: "AdministratorAccess deckt keine Aufgaben ab, die in einem eigenständigen Konto dem Root-Benutzer vorbehalten sind."
+    c: "Rollen können ein eigenständiges Konto nicht schließen. In AWS Organizations kann das Verwaltungskonto Mitgliedskonten schließen."
+    d: "AWS Support schließt Konten nicht im Namen des Kunden."

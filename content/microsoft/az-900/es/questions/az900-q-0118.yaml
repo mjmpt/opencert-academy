@@ -1,0 +1,16 @@
+id: az900-q-0118
+exam: az-900
+lang: es
+scenario: "Un administrador necesita una cuenta de almacenamiento general para blobs, archivos, colas y tablas, con todas las opciones de redundancia."
+question: "¿Qué tipo de cuenta se recomienda?"
+options:
+  - { id: a, text: "Standard general-purpose v2" }
+  - { id: b, text: "Premium page blobs" }
+  - { id: c, text: "Premium file shares" }
+  - { id: d, text: "Premium block blobs" }
+explanation:
+  correct: "Standard general-purpose v2 admite todos los servicios de almacenamiento principales y es la opción habitual."
+  wrong:
+    b: "Solo page blobs."
+    c: "Solo archivos."
+    d: "Solo block blobs."

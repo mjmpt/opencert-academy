@@ -1,0 +1,16 @@
+id: sc900-q-0042
+exam: sc-900
+lang: es
+scenario: "RR. HH. informa de que un ingeniero ha dimitido. La empresa quiere detectar si descarga o copia grandes cantidades de archivos sensibles antes de irse."
+question: "¿Qué solución de Purview encaja?"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Gestión de riesgos internos con la directiva de robo de datos por usuarios que se van" }
+  - { id: d, text: "Etiquetas de confidencialidad" }
+explanation:
+  correct: "La gestión de riesgos internos detecta actividad de riesgo como el robo de datos por quienes se van, con protecciones de privacidad como la seudonimización."
+  wrong:
+    a: "Recoge pruebas para casos; no detecta comportamientos."
+    b: "Sigue acciones de cumplimiento."
+    d: "Clasifican contenido."

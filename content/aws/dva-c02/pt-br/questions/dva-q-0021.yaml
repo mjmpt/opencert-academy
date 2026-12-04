@@ -1,0 +1,16 @@
+id: dva-q-0021
+exam: dva-c02
+lang: pt-br
+scenario: "Uma tabela de produtos no DynamoDB com muitas leituras precisa de latência de leitura em microssegundos, com poucas mudanças no código."
+question: "Qual opção se encaixa melhor?"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "ElastiCache com uma camada de cache própria" }
+  - { id: c, text: "Uma global table" }
+  - { id: d, text: "Leituras fortemente consistentes" }
+explanation:
+  correct: "O DAX é um cache em memória para o DynamoDB que usa um cliente compatível com o DynamoDB, então as mudanças no código são pequenas."
+  wrong:
+    b: "Funciona, mas exige mais código do que o DAX para leituras do DynamoDB."
+    c: "Replica entre Regiões; não oferece leituras em microssegundos."
+    d: "Mais lento e mais caro do que leituras eventualmente consistentes."

@@ -1,0 +1,31 @@
+id: cbr-q-0077
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capture shows TCP segments with SYN, FIN, PSH and URG flags all set, sent to many ports of one host."
+question: "What is this?"
+options:
+  - { id: a, text: "A scan using invalid flag combinations (Xmas scan)" }
+  - { id: b, text: "Normal connection setup" }
+  - { id: c, text: "A DNS zone transfer" }
+  - { id: d, text: "A UDP flood" }
+answer: [a]
+explanation:
+  correct: "Impossible flag combinations are used to probe hosts and firewalls; SYN with FIN and all flags set is an Xmas-style scan."
+  wrong:
+    b: "Setup uses SYN alone, then SYN and ACK."
+    c: "That uses normal TCP to port 53."
+    d: "These are TCP segments."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

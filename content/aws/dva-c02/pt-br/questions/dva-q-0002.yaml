@@ -1,0 +1,16 @@
+id: dva-q-0002
+exam: dva-c02
+lang: pt-br
+scenario: "Um consumidor lê mensagens de uma fila padrão do SQS. O processamento leva até 90 segundos, e algumas mensagens são processadas duas vezes por consumidores diferentes."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "O long polling está desativado" }
+  - { id: b, text: "A fila não está criptografada" }
+  - { id: c, text: "O tempo de visibilidade é menor que o tempo de processamento" }
+  - { id: d, text: "O período de retenção das mensagens é longo demais" }
+explanation:
+  correct: "Se o processamento levar mais tempo que o tempo de visibilidade, a mensagem volta a ficar visível e outro consumidor a recebe. Defina o tempo de visibilidade acima do tempo de processamento."
+  wrong:
+    a: "O long polling afeta respostas vazias e custo, não o processamento duplicado."
+    b: "A criptografia não altera a entrega das mensagens."
+    d: "A retenção controla por quanto tempo as mensagens não processadas permanecem na fila, não a reentrega durante o processamento."

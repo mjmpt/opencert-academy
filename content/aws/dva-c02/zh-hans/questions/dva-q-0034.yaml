@@ -1,0 +1,17 @@
+id: dva-q-0034
+exam: dva-c02
+lang: zh-hans
+scenario: "Lambda 函数角色在其 IAM 策略中具有 kms:Decrypt，但使用客户托管密钥的解密失败并显示 AccessDenied。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "密钥策略不允许该账户或角色使用该密钥" }
+  - { id: b, text: "函数超时时间太短" }
+  - { id: c, text: "密钥启用了自动轮换" }
+  - { id: d, text: "密文是用较旧的密钥版本制作的" }
+answer: [a]
+explanation:
+  correct: "KMS 密钥受密钥策略保护。只有在密钥策略允许账户（或角色）使用它们时，IAM 策略才起作用。"
+  wrong:
+    b: "会导致超时，而不是 AccessDenied。"
+    c: "轮换不会阻止解密。"
+    d: "KMS 保留旧密钥材料以进行解密。"

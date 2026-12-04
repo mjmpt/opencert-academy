@@ -1,0 +1,22 @@
+id: clf-q-0011
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa compara o custo total de propriedade do datacenter com uma estimativa da AWS.
+question: >
+  Quais dois custos existem no ambiente local mas não aparecem como linhas separadas numa fatura da AWS? (Escolha dois.)
+options:
+  - { id: a, text: "Energia e refrigeração da sala de servidores" }
+  - { id: b, text: "Transferência de dados de saída para a internet" }
+  - { id: c, text: "Troca de hardware a cada poucos anos" }
+  - { id: d, text: "Armazenamento usado por GB-mês" }
+  - { id: e, text: "Tempo de computação por segundo ou hora" }
+explanation:
+  correct: >
+    Energia, refrigeração e compra de hardware fazem parte de manter um datacenter. Na AWS
+    eles estão incluídos nos preços dos serviços, então uma comparação justa de TCO precisa
+    contá-los do lado local.
+  wrong:
+    b: "A transferência de saída é um dos três principais fatores de uma fatura da AWS."
+    d: "Armazenamento por GB-mês é cobrado na AWS."
+    e: "Tempo de computação é cobrado na AWS."

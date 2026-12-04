@@ -1,0 +1,16 @@
+id: dva-q-0043
+exam: dva-c02
+lang: ko
+scenario: "CloudFormation 템플릿이 RDS 인스턴스를 생성할 때 데이터베이스 비밀번호가 필요하지만, 비밀번호가 템플릿이나 스택 파라미터에 노출되어서는 안 됩니다."
+question: "템플릿은 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "기본값이 있는 NoEcho 파라미터" }
+  - { id: b, text: "Mappings 섹션" }
+  - { id: c, text: "Secrets Manager 보안 정보에 대한 동적 참조(dynamic reference)" }
+  - { id: d, text: "Outputs 값" }
+explanation:
+  correct: "{{resolve:secretsmanager:...}}와 같은 동적 참조를 사용하면 CloudFormation이 템플릿에 저장하지 않고 배포 시점에 값을 가져올 수 있습니다."
+  wrong:
+    a: "기본값이 여전히 템플릿 내에 존재합니다."
+    b: "값이 템플릿에 기록됩니다."
+    d: "Outputs는 값을 노출합니다."

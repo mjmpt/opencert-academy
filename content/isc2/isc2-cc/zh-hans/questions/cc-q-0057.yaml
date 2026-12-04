@@ -1,0 +1,16 @@
+id: cc-q-0057
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家零售商要求顾客在订阅电子通讯时提供出生日期和家庭住址。"
+question: "哪项概念最容易受到威胁？"
+options:
+  - { id: a, text: "可用性" }
+  - { id: b, text: "完整性" }
+  - { id: c, text: "隐私，因为收集了超出实际需要的个人数据" }
+  - { id: d, text: "不可否认性" }
+explanation:
+  correct: "隐私保护包含数据最小化原则，即仅收集实现特定目的所必需的数据。"
+  wrong:
+    a: "这与系统正常运行时间无关。"
+    b: "数据并未遭到篡改。"
+    d: "这与证明操作行为无关。"

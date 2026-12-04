@@ -1,0 +1,31 @@
+id: a85-q-0015
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Which alert is most useful for a campus team?"
+question: "Choose one."
+options:
+  - { id: a, text: "Uplink down on a building distribution switch" }
+  - { id: b, text: "Every client roaming event" }
+  - { id: c, text: "Every DHCP lease renewal" }
+  - { id: d, text: "Every LLDP update" }
+answer: [a]
+explanation:
+  correct: "Alerts should map to actions; an uplink down needs immediate attention."
+  wrong:
+    b: "Too noisy."
+    c: "Too noisy."
+    d: "Too noisy."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424 (IETF)"
+    checked: 2026-11-22
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

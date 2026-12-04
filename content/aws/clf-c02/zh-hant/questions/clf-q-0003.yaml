@@ -1,0 +1,16 @@
+id: clf-q-0003
+exam: clf-c02
+lang: zh-hant
+scenario: "當一篇文章爆紅時，一家新聞網站會自動新增網頁伺服器，流量下降後一小時再移除。"
+question: "這描述的是哪一個雲端概念？"
+options:
+  - { id: a, text: "高可用性" }
+  - { id: b, text: "彈性" }
+  - { id: c, text: "故障隔離" }
+  - { id: d, text: "資料主權" }
+explanation:
+  correct: "彈性是指容量會隨需求自動增加與減少。在 AWS 上，這通常由 EC2 Auto Scaling 完成。"
+  wrong:
+    a: "高可用性是關於元件故障時仍能維持運作，而不是關於跟隨需求調整。"
+    c: "故障隔離用來限制故障的影響範圍，它不會為了流量增加伺服器。"
+    d: "資料主權是指法律規定資料必須存放的地點。"

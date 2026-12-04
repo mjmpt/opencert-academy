@@ -1,0 +1,17 @@
+id: az900-q-0160
+exam: az-900
+lang: ko
+scenario: "팀은 안정성, 보안, 성능, 비용 및 운영 우수성에 대한 맞춤형 조언을 원합니다."
+question: "어떤 서비스가 이를 제공합니까?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Microsoft Purview" }
+answer: [c]
+explanation:
+  correct: "Advisor는 5가지 범주로 권장 사항을 제공합니다."
+  wrong:
+    a: "플랫폼 문제용입니다."
+    b: "규칙 적용용입니다."
+    d: "데이터 거버넌스용입니다."

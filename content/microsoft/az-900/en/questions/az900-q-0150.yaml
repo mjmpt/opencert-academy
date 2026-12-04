@@ -1,0 +1,31 @@
+id: az900-q-0150
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An Owner tries to delete a resource group that has a CanNotDelete lock."
+question: "What happens?"
+options:
+  - { id: a, text: "Owners bypass locks" }
+  - { id: b, text: "The group is deleted after 7 days" }
+  - { id: c, text: "Only the resources without tags are deleted" }
+  - { id: d, text: "The delete fails until someone with permission removes the lock" }
+answer: [d]
+explanation:
+  correct: "Locks apply to all users, including Owners, and must be removed first."
+  wrong:
+    a: "Locks apply to everyone."
+    b: "No such delay."
+    c: "Not how locks work."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
+    title: "Lock your resources to protect your infrastructure (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["inherit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

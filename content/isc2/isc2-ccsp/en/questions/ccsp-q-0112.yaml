@@ -1,0 +1,31 @@
+id: ccsp-q-0112
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A legacy application cannot be changed quickly. The team wants protection inside the running application that blocks exploitation attempts as they happen."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "Static analysis" }
+  - { id: b, text: "Runtime application self-protection" }
+  - { id: c, text: "A software bill of materials" }
+  - { id: d, text: "Code signing" }
+answer: [b]
+explanation:
+  correct: "RASP instruments the application runtime to detect and block attacks from within."
+  wrong:
+    a: "Finds flaws in code; does not block attacks."
+    c: "Lists components."
+    d: "Proves origin, does not block attacks."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10"
+    checked: 2026-11-24
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

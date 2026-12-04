@@ -1,0 +1,16 @@
+id: saa-q-0045
+exam: saa-c03
+lang: fr
+scenario: "Des instances EC2 dans des sous-réseaux privés téléchargent quotidiennement des téraoctets depuis S3 via une passerelle NAT, et les frais de traitement des données NAT sont élevés."
+question: "Quel est le changement le plus rentable ?"
+options:
+  - { id: a, text: "Ajouter un point de terminaison VPC de type passerelle pour S3 et mettre à jour les tables de routage" }
+  - { id: b, text: "Ajouter une seconde passerelle NAT" }
+  - { id: c, text: "Déplacer les instances vers des sous-réseaux publics" }
+  - { id: d, text: "Utiliser S3 Transfer Acceleration" }
+explanation:
+  correct: "Les points de terminaison de type passerelle pour S3 et DynamoDB sont gratuits et évitent de faire passer le trafic par la passerelle NAT."
+  wrong:
+    b: "Davantage de capacité NAT augmente les coûts."
+    c: "Affaiblit la sécurité."
+    d: "Cela accélère les envois longue distance et ajoute des coûts."

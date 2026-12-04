@@ -1,0 +1,31 @@
+id: az104-q-0049
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user deleted one file on a VM, and the VM is backed up daily with Azure Backup."
+question: "What is the fastest restore option?"
+options:
+  - { id: a, text: "Replace all disks" }
+  - { id: b, text: "File-level recovery from a recovery point" }
+  - { id: c, text: "Site Recovery failover" }
+  - { id: d, text: "Create a new VM" }
+answer: [b]
+explanation:
+  correct: "File-level recovery mounts a recovery point so individual files can be copied back."
+  wrong:
+    a: "Overwrites everything."
+    c: "For regional disasters."
+    d: "Unnecessary for one file."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction
+    title: "An overview of Azure VM backup (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["backup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

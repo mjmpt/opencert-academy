@@ -1,0 +1,16 @@
+id: cdl-q-0049
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma rede de supermercados compra dados demográficos de um corretor de dados externo para melhorar o planejamento de localização das lojas."
+question: "Que tipo de dado é esse?"
+options:
+  - { id: a, text: "Dados primários (first-party)" }
+  - { id: b, text: "Dados de segunda parte (second-party)" }
+  - { id: c, text: "Dados de terceiros (third-party)" }
+  - { id: d, text: "Dados não estruturados" }
+explanation:
+  correct: "Dados de terceiros vêm de uma parte externa que não é a coletora original, como um corretor."
+  wrong:
+    a: "Dados primários são coletados pela própria rede."
+    b: "Dados de segunda parte são compartilhados diretamente pela organização que os coletou."
+    d: "A pergunta é sobre a origem, e tabelas demográficas costumam ser estruturadas."

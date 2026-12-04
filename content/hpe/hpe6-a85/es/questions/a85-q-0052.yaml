@@ -1,0 +1,16 @@
+id: a85-q-0052
+exam: hpe6-a85
+lang: es
+scenario: "La validación debe demostrar que los estudiantes no pueden llegar a los servidores del personal."
+question: "¿Qué prueba corresponde?"
+options:
+  - { id: a, text: "Desde un cliente con el rol de estudiante, intentar llegar a un servidor del personal y confirmar que está bloqueado" }
+  - { id: b, text: "Hacer ping a internet desde un portátil del personal" }
+  - { id: c, text: "Revisar el uso de PoE" }
+  - { id: d, text: "Contar los SSID" }
+explanation:
+  correct: "La validación de políticas prueba el acceso de cada rol según el diseño."
+  wrong:
+    b: "Dirección incorrecta."
+    c: "No tiene relación."
+    d: "No tiene relación."

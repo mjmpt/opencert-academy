@@ -1,0 +1,19 @@
+id: az900-q-0016
+exam: az-900
+lang: zh-hant
+scenario: >
+  在進行清理期間，工程師刪除了某家支付公司的生產虛擬網路，導致了兩個小時的中斷。該公司希望封鎖生產網路資源的刪除操作，同時仍允許進行諸如新增子網路等變更。
+question: >
+  該公司應該對生產網路資源群組套用什麼？
+options:
+  - { id: a, text: "CanNotDelete 資源鎖定" }
+  - { id: b, text: "ReadOnly 資源鎖定" }
+  - { id: c, text: "名為 environment=production 的標籤" }
+  - { id: d, text: "Azure 建議 (Azure Advisor) 建議事項" }
+explanation:
+  correct: >
+    CanNotDelete 鎖定可讓授權使用者讀取和修改資源，但不能刪除資源。資源群組上的鎖定會由其中的資源所繼承。
+  wrong:
+    b: ReadOnly 同時也會封鎖變更，因此團隊將無法新增子網路。
+    c: 標籤是用於組織和報表的標籤。它不會封鎖任何東西。
+    d: 建議 (Advisor) 會提供建議事項。它不會防止刪除。

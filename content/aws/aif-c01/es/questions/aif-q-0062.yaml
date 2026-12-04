@@ -1,0 +1,16 @@
+id: aif-q-0062
+exam: aif-c01
+lang: es
+scenario: "Un atacante sube a la carpeta que alimenta la base de conocimiento RAG de una empresa un documento con instrucciones falsas ocultas, y las respuestas empiezan a recomendar un número de soporte falso."
+question: "¿A qué riesgo de la ingeniería de prompts corresponde esto?"
+options:
+  - { id: a, text: "Exposición (filtración del prompt)" }
+  - { id: b, text: "Jailbreak" }
+  - { id: c, text: "Envenenamiento" }
+  - { id: d, text: "Subajuste" }
+explanation:
+  correct: "El envenenamiento introduce contenido malicioso o falso en los datos que usa el modelo, como datos de entrenamiento o documentos recuperados, para dirigir su salida."
+  wrong:
+    a: "La filtración revela el prompt de sistema; aquí el contenido falso dirige las respuestas."
+    b: "El jailbreak es un prompt de usuario diseñado para saltarse las reglas de seguridad."
+    d: "El subajuste es un problema de entrenamiento del modelo."

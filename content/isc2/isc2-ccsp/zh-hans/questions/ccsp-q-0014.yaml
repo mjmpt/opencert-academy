@@ -1,0 +1,16 @@
+id: ccsp-q-0014
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一条生命周期规则即将删除与未决诉讼相关的技术支持录音。"
+question: "必须采取什么措施？"
+options:
+  - { id: a, text: "任由该规则执行" }
+  - { id: b, text: "将录音复制到笔记本电脑中" }
+  - { id: c, text: "施加法律保留，在法务部门解除前覆盖删除规则" }
+  - { id: d, text: "销毁加密密钥" }
+explanation:
+  correct: "法律保留会暂停对相关数据的常规删除操作。"
+  wrong:
+    a: "这会销毁证据。"
+    b: "属于不受控的保存方式。"
+    d: "会使证据变得无法读取。"

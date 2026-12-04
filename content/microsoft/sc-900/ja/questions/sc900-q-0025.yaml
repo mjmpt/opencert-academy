@@ -1,0 +1,16 @@
+id: sc900-q-0025
+exam: sc-900
+lang: ja
+scenario: "ある組織は、自社のAzureリソースがISO 27001の制御に対してどの程度適合しているかを確認したいと考えています。"
+question: "Defender for Cloudのどこでこれを追跡できますか？"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "ISO 27001標準が割り当てられた規制コンプライアンスダッシュボード" }
+  - { id: c, text: "Microsoft Sentinelブックのみ" }
+  - { id: d, text: "アクセスレビュー" }
+explanation:
+  correct: "Defender for Cloudでセキュリティ標準を割り当てると、規制コンプライアンスダッシュボードに制御ごとのステータスが表示されます。"
+  wrong:
+    a: "Microsoft自身のレポートを保持しています。"
+    c: "標準に対する態勢ビューではありません。"
+    d: "IDガバナンスです。"

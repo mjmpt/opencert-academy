@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: es
+scenario: "La misma plantilla ARM se despliega dos veces en el mismo grupo de recursos, sin cambios."
+question: "¿Qué pasa?"
+options:
+  - { id: a, text: "Se crean recursos duplicados" }
+  - { id: b, text: "Los recursos terminan en el mismo estado; no se duplica nada" }
+  - { id: c, text: "El segundo despliegue siempre falla" }
+  - { id: d, text: "Todos los recursos se borran y se vuelven a crear" }
+explanation:
+  correct: "Las plantillas ARM son declarativas e idempotentes."
+  wrong:
+    a: "Las plantillas son idempotentes."
+    c: "Funciona."
+    d: "No es necesario."

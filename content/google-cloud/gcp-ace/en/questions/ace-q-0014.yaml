@@ -1,0 +1,31 @@
+id: ace-q-0014
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An IoT platform stores billions of sensor readings with very high write throughput and low-latency lookups by device and time."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Cloud SQL for MySQL" }
+  - { id: b, text: "Bigtable" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Cloud Storage Nearline" }
+answer: [b]
+explanation:
+  correct: "Bigtable is a wide-column NoSQL database built for massive throughput and time-series data."
+  wrong:
+    a: "Will not scale to this write volume."
+    c: "A cache, not a durable store for billions of rows."
+    d: "Not suited to low-latency lookups."
+sources:
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview"
+    checked: 2026-11-22
+    expect: ["bigtable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

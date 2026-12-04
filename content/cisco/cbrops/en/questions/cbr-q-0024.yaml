@@ -1,0 +1,31 @@
+id: cbr-q-0024
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security review proposes three actions: close unused ports, remove a retired FTP service, and patch a web server."
+question: "Which action fixes a vulnerability rather than reducing the attack surface?"
+options:
+  - { id: a, text: "Closing unused ports" }
+  - { id: b, text: "Removing the FTP service" }
+  - { id: c, text: "Patching the web server" }
+  - { id: d, text: "All three equally" }
+answer: [c]
+explanation:
+  correct: "Patching fixes a weakness in an entry point that stays exposed. Closing ports and removing services shrink the attack surface."
+  wrong:
+    a: "That removes entry points."
+    b: "That removes an entry point."
+    d: "Two of them reduce the attack surface."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability
+    title: "Vulnerability (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

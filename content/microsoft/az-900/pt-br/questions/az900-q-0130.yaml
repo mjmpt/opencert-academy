@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: pt-br
+scenario: "Um app de compras quer que os clientes se cadastrem com email ou uma conta de rede social numa página com a marca do app."
+question: "Qual capacidade se encaixa?"
+options:
+  - { id: a, text: "Identidades externas para clientes (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "Grupos de gerenciamento" }
+explanation:
+  correct: "O External ID para clientes oferece cadastro e login voltados a clientes."
+  wrong:
+    b: "É para recursos de domínio legados."
+    c: "Acesso a recursos."
+    d: "Organização de assinaturas."

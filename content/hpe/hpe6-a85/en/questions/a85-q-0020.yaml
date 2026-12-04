@@ -1,0 +1,31 @@
+id: a85-q-0020
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which practice shortens outages most?"
+question: "Choose one."
+options:
+  - { id: a, text: "Keeping diagrams only in one engineer's laptop" }
+  - { id: b, text: "Updating documentation once a year" }
+  - { id: c, text: "Automatic configuration backups and documentation updated with each change" }
+  - { id: d, text: "Deleting old change records" }
+answer: [c]
+explanation:
+  correct: "Current backups and documentation let on-call engineers restore and trace quickly."
+  wrong:
+    a: "Unavailable when needed."
+    b: "Too stale."
+    d: "Loses history."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128 (NIST)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

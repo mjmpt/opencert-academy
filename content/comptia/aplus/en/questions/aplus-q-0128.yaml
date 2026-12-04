@@ -1,0 +1,31 @@
+id: aplus-q-0128
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The CFO receives an email that appears to come from the CEO asking for an urgent transfer to a new supplier account."
+question: "What is the best response?"
+options:
+  - { id: a, text: "Pay quickly to avoid delays" }
+  - { id: b, text: "Verify the request by calling the CEO on a known number" }
+  - { id: c, text: "Reply to the email to confirm" }
+  - { id: d, text: "Forward it to the supplier" }
+answer: [b]
+explanation:
+  correct: "Payment changes need out-of-band verification."
+  wrong:
+    a: "Classic BEC."
+    c: "Goes to the attacker."
+    d: "Spreads the attack."
+sources:
+  - url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+    title: "Recognize and report phishing (CISA)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

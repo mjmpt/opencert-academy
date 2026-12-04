@@ -1,0 +1,16 @@
+id: cdl-q-0007
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise veut conserver à grande échelle des journaux de navigation bruts, des images et des fichiers CSV dans leur format d'origine, pour une exploration et du ML futurs."
+question: "Quel type de stockage convient ?"
+options:
+  - { id: a, text: "Un lac de données" }
+  - { id: b, text: "Une base de données transactionnelle" }
+  - { id: c, text: "Un tableur" }
+  - { id: d, text: "Un cache" }
+explanation:
+  correct: "Un lac de données stocke des données brutes de tout type, dans leur format d'origine, à grande échelle, pour une analyse ultérieure."
+  wrong:
+    b: "Les bases transactionnelles gèrent des enregistrements opérationnels courants, et non des fichiers bruts à grande échelle."
+    c: "Un tableur ne peut pas contenir des données à cette échelle ni de ces types."
+    d: "Un cache conserve des copies temporaires pour accélérer les lectures."

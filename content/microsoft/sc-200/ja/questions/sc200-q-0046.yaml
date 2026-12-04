@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: ja
+scenario: "調査では、攻撃者が何を読んだかの範囲を特定するためにメールボックスアクセスイベント（MailItemsAccessed）と、1 年間のログ保持が必要です。"
+question: "これを提供する監査ソリューションはどれですか？"
+options:
+  - { id: a, text: "既定の保持期間を持つ Audit (Standard)" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "eDiscovery 保留" }
+explanation:
+  correct: "Audit (Premium) は、より長い保持期間と、フォレンジック調査向けの MailItemsAccessed などの重要なイベントを追加します。"
+  wrong:
+    a: "既定の保持期間がより短く、一部のインテリジェントイベントがありません。"
+    b: "オンプレミスの AD 向けです。"
+    d: "コンテンツを保持するものであり、監査イベントではありません。"

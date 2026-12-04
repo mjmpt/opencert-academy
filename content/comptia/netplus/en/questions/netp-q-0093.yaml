@@ -1,0 +1,31 @@
+id: netp-q-0093
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The security team wants a system that blocks known attack traffic in-line, not just alerts on it."
+question: "Which system fits?"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "IPS" }
+  - { id: c, text: "SIEM" }
+  - { id: d, text: "Honeypot" }
+answer: [b]
+explanation:
+  correct: "An intrusion prevention system sits in-line and can drop malicious traffic."
+  wrong:
+    a: "Detects and alerts."
+    c: "Collects and correlates logs."
+    d: "Decoy."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to IDPS"
+    checked: 2026-11-24
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

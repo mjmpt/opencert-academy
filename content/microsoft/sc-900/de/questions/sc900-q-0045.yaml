@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: de
+scenario: "Eine benutzende Person meldet sich erfolgreich an, aber die App zeigt \"Sie sind nicht berechtigt, Rechnungen zu genehmigen.\" an."
+question: "Welcher Prozess hat die Aktion verweigert?"
+options:
+  - { id: a, text: "Authentifizierung" }
+  - { id: b, text: "Autorisierung" }
+  - { id: c, text: "Verbund (Federation)" }
+  - { id: d, text: "Überwachung (Auditing)" }
+explanation:
+  correct: "Die Autorisierung entscheidet, was eine authentifizierte benutzende Person tun darf."
+  wrong:
+    a: "Der Identitätsnachweis war erfolgreich."
+    c: "Vertrauensstellung zwischen Organisationen."
+    d: "Protokolliert Aktivitäten."

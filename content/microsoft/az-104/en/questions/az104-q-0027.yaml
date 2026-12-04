@@ -1,0 +1,31 @@
+id: az104-q-0027
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A template must deploy the same storage account in several environments, with a different name each time."
+question: "Where should the name be defined?"
+options:
+  - { id: a, text: "As a parameter supplied at deployment" }
+  - { id: b, text: "As a hard-coded value in the resources section" }
+  - { id: c, text: "As an output" }
+  - { id: d, text: "In the $schema field" }
+answer: [a]
+explanation:
+  correct: "Parameters supply values that change per deployment, often from parameter files."
+  wrong:
+    b: "Would require editing per environment."
+    c: "Outputs return values after deployment."
+    d: "Defines the template schema."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview
+    title: "What is Bicep? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["bicep"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

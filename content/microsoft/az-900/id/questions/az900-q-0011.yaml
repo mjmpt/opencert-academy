@@ -1,0 +1,19 @@
+id: az900-q-0011
+exam: az-900
+lang: id
+scenario: >
+  Sebuah situs berita menjalankan API-nya pada VM Windows identik di belakang load balancer. Selama berita penting, penggunaan CPU pada VM mencapai 90 persen. Tim ingin Azure menambahkan VM secara otomatis saat CPU tinggi dan menghapusnya saat turun.
+question: >
+  Opsi mana yang harus digunakan oleh tim?
+options:
+  - { id: a, text: "Sebuah availability set" }
+  - { id: b, text: "Azure Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Ukuran VM yang lebih besar untuk setiap VM yang ada" }
+explanation:
+  correct: >
+    Virtual Machine Scale Sets mengelola sekelompok VM berbeban seimbang dan dapat menambah atau mengurangi jumlah instans secara otomatis, berdasarkan permintaan atau jadwal.
+  wrong:
+    a: Availability set menyebarkan VM di beberapa domain kesalahan dan pembaruan, tetapi tidak menambah atau menghapus VM.
+    c: Azure Virtual Desktop mengirimkan desktop dan aplikasi ke pengguna. Ini tidak menskalakan tingkat API.
+    d: Mengubah ukuran membuat setiap VM lebih besar. Ini tidak menambahkan instans, dan memerlukan proses restart.

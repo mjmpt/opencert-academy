@@ -1,0 +1,16 @@
+id: saa-q-0049
+exam: saa-c03
+lang: ja
+scenario: "Webアプリケーションのデータベースパスワードを30日ごとに自動ローテーションする必要があります。"
+question: "適したサービスはどれですか。"
+options:
+  - { id: a, text: "ローテーションを有効にしたAWS Secrets Manager" }
+  - { id: b, text: "EC2上の環境変数" }
+  - { id: c, text: "パスワードを保持するS3オブジェクト" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Secrets Managerはシークレットを保存し、スケジュールに従って自動ローテーションできます。"
+  wrong:
+    b: "自動ローテーション機能がありません。"
+    c: "シークレットストアではありません。"
+    d: "無関係です。"

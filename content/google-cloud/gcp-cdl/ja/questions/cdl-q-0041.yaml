@@ -1,0 +1,16 @@
+id: cdl-q-0041
+exam: gcp-cdl
+lang: ja
+scenario: "チームは、リクエストの99.9%が30日間で成功するという内部の目標に合意しています。顧客とは、99.5%とサービスクレジットを約束する契約があります。"
+question: "内部の目標と契約は、それぞれ何と呼ばれますか。"
+options:
+  - { id: a, text: "SLI と SLO" }
+  - { id: b, text: "SLO と SLA" }
+  - { id: c, text: "SLA と SLI" }
+  - { id: d, text: "KPI と RPO" }
+explanation:
+  correct: "SLO は、SLI に対する内部の目標です。SLA は、結果を伴う顧客との契約であり、通常は SLO より緩く設定されます。"
+  wrong:
+    a: "SLI は目標ではなく、測定値です。"
+    c: "順序も意味も誤っています。"
+    d: "これらは SRE の用語ではありません。"

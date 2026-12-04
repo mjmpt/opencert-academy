@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: ja
+scenario: "あるAzure Webアプリは、コードや構成に資格情報を保存せずにKey Vaultからシークレットを読み取る必要があります。"
+question: "どのIDを使用する必要がありますか？"
+options:
+  - { id: a, text: "マネージドID" }
+  - { id: b, text: "ゲストユーザー" }
+  - { id: c, text: "共有管理者アカウント" }
+  - { id: d, text: "デバイスID" }
+explanation:
+  correct: "マネージドIDはAzureによって管理されるワークロードIDであり、アプリはシークレットを保存せずにトークンを取得します。"
+  wrong:
+    b: "外部の人物向けです。"
+    c: "安全ではなく、アプリ向けではありません。"
+    d: "デバイス向けです。"

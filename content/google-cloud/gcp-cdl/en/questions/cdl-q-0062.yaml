@@ -1,0 +1,31 @@
+id: cdl-q-0062
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small team runs a containerized web API with traffic spikes during the day and almost none at night. It does not want to manage servers or clusters."
+question: "Which product fits best?"
+options:
+  - { id: a, text: "Compute Engine VMs" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "GKE Standard" }
+  - { id: d, text: "Cloud Interconnect" }
+answer: [b]
+explanation:
+  correct: "Cloud Run runs containers serverlessly, scales with requests and can scale to zero."
+  wrong:
+    a: "Requires managing VMs and pays for idle time."
+    c: "You manage node pools; more than this team needs."
+    d: "A network connection, not a compute platform."
+sources:
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Run"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

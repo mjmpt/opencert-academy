@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: ja
+scenario: "ある企業では、開発者の勤務時間が平日の午前8時から午後6時までであるにもかかわらず、AWS上の開発サーバーを夜間や週末もずっと稼働させています。"
+question: "コストを最も直接的に削減できる変更はどれですか。"
+options:
+  - { id: a, text: "各サーバーに3年契約のReserved Instancesを購入する" }
+  - { id: b, text: "勤務時間外にサーバーを停止するようスケジュールする" }
+  - { id: c, text: "サーバーをDedicated Hostsへ移行する" }
+  - { id: d, text: "AWS Shield Advancedを有効化する" }
+explanation:
+  correct: "従量課金制では、誰も使用していない時間帯にインスタンスを停止することでコンピューティングコストの大半を削減できます。自動化はクラウドエコノミクスの中核です。"
+  wrong:
+    a: "長期コミットメントは、そもそも不要な稼働時間に対して割引を適用することになります。"
+    c: "Dedicated Hostsはライセンス要件やコンプライアンス向けであり、コストが高くなります。"
+    d: "AWS Shield AdvancedはDDoS保護サービスであり、コスト削減策ではありません。"

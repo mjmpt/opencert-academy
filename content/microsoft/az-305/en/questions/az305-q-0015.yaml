@@ -1,0 +1,31 @@
+id: az305-q-0015
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new Azure environment must start with identity, networking, policy and logging set up the same way for every future workload."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Build each workload subscription by hand" }
+  - { id: b, text: "An Azure landing zone based on the Cloud Adoption Framework reference architecture" }
+  - { id: c, text: "A single VNet for all workloads" }
+  - { id: d, text: "Wait until workloads arrive" }
+answer: [b]
+explanation:
+  correct: "Landing zones provide a prepared, governed environment with management groups, policies, networking and monitoring for workloads."
+  wrong:
+    a: "Inconsistent."
+    c: "Not a governance foundation."
+    d: "Retrofit is harder."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/
+    title: "What is an Azure landing zone? (Cloud Adoption Framework)"
+    checked: 2026-11-24
+    expect: ["landing zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

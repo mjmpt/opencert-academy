@@ -1,0 +1,16 @@
+id: cissp-q-0043
+exam: isc2-cissp
+lang: es
+scenario: "Las claves de cifrado de disco solo deben liberarse si la cadena de arranque no ha sido manipulada."
+question: "¿Qué componente lo proporciona?"
+options:
+  - { id: a, text: "Una controladora RAID" }
+  - { id: b, text: "El Módulo de plataforma de confianza (TPM)" }
+  - { id: c, text: "El cortafuegos del host" }
+  - { id: d, text: "Un SAI" }
+explanation:
+  correct: "El TPM mide los componentes del arranque y sella las claves, de modo que solo se liberen en un estado conocido y correcto."
+  wrong:
+    a: "Gestiona discos, no claves."
+    c: "Filtra el tráfico."
+    d: "Proporciona energía."

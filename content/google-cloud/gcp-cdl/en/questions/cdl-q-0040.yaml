@@ -1,0 +1,30 @@
+id: cdl-q-0040
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company moving to the cloud stops buying servers every four years and instead pays monthly for what it uses."
+question: "How does this change its spending?"
+options:
+  - { id: a, text: "From OpEx to CapEx" }
+  - { id: b, text: "It removes all IT costs" }
+  - { id: c, text: "It turns variable costs into fixed costs" }
+  - { id: d, text: "From capital expenditure (CapEx) to operational expenditure (OpEx)" }
+answer: [d]
+explanation:
+  correct: "Cloud shifts up-front capital purchases to ongoing operational spending based on usage."
+  wrong:
+    a: "The direction is reversed."
+    b: "Costs remain, they change form."
+    c: "The opposite happens."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

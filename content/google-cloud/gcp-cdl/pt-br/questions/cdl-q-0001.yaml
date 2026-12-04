@@ -1,0 +1,16 @@
+id: cdl-q-0001
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma varejista troca a precificação noturna em lote por preços em tempo real, abre um canal online e usa dados de clientes para personalizar ofertas, mudando a forma como atende os clientes."
+question: "Qual termo descreve melhor essa mudança?"
+options:
+  - { id: a, text: "Virtualização de servidores" }
+  - { id: b, text: "Transformação digital" }
+  - { id: c, text: "Lift and shift" }
+  - { id: d, text: "Padrão aberto" }
+explanation:
+  correct: "Transformação digital é usar tecnologia moderna para mudar como a empresa opera e entrega valor aos clientes, não apenas trocar sistemas."
+  wrong:
+    a: "Virtualização é uma tecnologia, não uma mudança na forma como o negócio funciona e atende clientes."
+    c: "Lift and shift move cargas como estão; não muda o modelo de negócio."
+    d: "Um padrão aberto é uma especificação pública, não uma mudança de negócio."

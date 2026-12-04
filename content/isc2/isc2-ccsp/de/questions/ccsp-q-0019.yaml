@@ -1,0 +1,16 @@
+id: ccsp-q-0019
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Risikoereignis (Exposure) kostet etwa 400.000 EUR pro Vorfall und wird 0,3-mal pro Jahr erwartet."
+question: "Wie hoch ist die jährliche Schadenserwartung (Annualized Loss Expectancy, ALE)?"
+options:
+  - { id: a, text: "120.000 EUR" }
+  - { id: b, text: "400.000 EUR" }
+  - { id: c, text: "1.333.333 EUR" }
+  - { id: d, text: "40.000 EUR" }
+explanation:
+  correct: "ALE = SLE x ARO = 400.000 x 0,3."
+  wrong:
+    b: "Das ist die Single Loss Expectancy (SLE)."
+    c: "Division statt Multiplikation."
+    d: "Falsche Berechnung."

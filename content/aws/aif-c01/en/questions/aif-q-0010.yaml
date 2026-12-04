@@ -1,0 +1,31 @@
+id: aif-q-0010
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants a search feature that finds manual sections with similar meaning, even when they use different words than the question."
+question: "Which concept makes this possible?"
+options:
+  - { id: a, text: "Embeddings stored as vectors" }
+  - { id: b, text: "Higher temperature" }
+  - { id: c, text: "Tokens per minute limits" }
+  - { id: d, text: "Diffusion models" }
+answer: [a]
+explanation:
+  correct: "Embeddings represent meaning as vectors; similar meanings sit close together, enabling semantic search."
+  wrong:
+    b: "Temperature affects output randomness, not search."
+    c: "Throughput limits do not create meaning-based search."
+    d: "Diffusion models generate images."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-22
+    expect: ["token-based pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

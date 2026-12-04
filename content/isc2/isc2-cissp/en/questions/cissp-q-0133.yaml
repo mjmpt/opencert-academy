@@ -1,0 +1,31 @@
+id: cissp-q-0133
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Management decides to buy cyber insurance to cover losses from a ransomware event."
+question: "Which risk response is this?"
+options:
+  - { id: a, text: "Avoidance" }
+  - { id: b, text: "Transference" }
+  - { id: c, text: "Mitigation" }
+  - { id: d, text: "Acceptance" }
+answer: [b]
+explanation:
+  correct: "Insurance transfers the financial impact to a third party. The organization still owns the risk to its reputation and operations."
+  wrong:
+    a: "The activity continues."
+    c: "Insurance does not lower the likelihood."
+    d: "The risk is shifted, not simply accepted."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-26
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

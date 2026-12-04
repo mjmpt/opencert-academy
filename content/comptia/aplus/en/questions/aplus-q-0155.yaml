@@ -1,0 +1,31 @@
+id: aplus-q-0155
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tablet cannot install an OS update; it shows 1 GB free and the update needs 6 GB."
+question: "What should be done?"
+options:
+  - { id: a, text: "Factory reset" }
+  - { id: b, text: "Disable Wi-Fi" }
+  - { id: c, text: "Free storage by offloading unused apps and media, then retry on Wi-Fi with enough charge" }
+  - { id: d, text: "Install a VPN" }
+answer: [c]
+explanation:
+  correct: "Updates need free space, charge and a network connection."
+  wrong:
+    a: "Too drastic."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://support.google.com/android/answer/9059108
+    title: "Share a mobile connection by hotspot or tethering on Android (Google)"
+    checked: 2026-11-24
+    expect: ["hotspot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

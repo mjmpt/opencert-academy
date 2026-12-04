@@ -1,0 +1,31 @@
+id: cc-q-0076
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A board member asks what \"GRC\" stands for."
+question: "What is correct?"
+options:
+  - { id: a, text: "Gateway, routing and cabling" }
+  - { id: b, text: "Guidelines, rules and controls" }
+  - { id: c, text: "Government, regulation and certification" }
+  - { id: d, text: "Governance, risk and compliance" }
+answer: [d]
+explanation:
+  correct: "GRC combines governance, risk management and compliance."
+  wrong:
+    a: "Networking terms."
+    b: "Not the meaning."
+    c: "Not the meaning."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

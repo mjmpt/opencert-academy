@@ -1,0 +1,16 @@
+id: aif-q-0030
+exam: aif-c01
+lang: zh-hans
+scenario: "一家公司希望其生成式 AI 助手能够拦截仇恨内容、拒绝回答有关竞争对手的问题，并对客户电话号码进行脱敏处理。"
+question: "哪项 AWS 功能提供这些控制？"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "Bedrock Guardrails 提供内容过滤器、拒绝主题以及带脱敏功能的敏感信息过滤器。"
+  wrong:
+    a: "Config 用于跟踪资源配置。"
+    b: "Inspector 用于扫描软件漏洞。"
+    d: "JumpStart 提供可供部署的模型。"

@@ -1,0 +1,31 @@
+id: aplus-q-0154
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An iPad screen will not rotate in any app."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "Rotation lock in Control Center" }
+  - { id: b, text: "Wi-Fi settings" }
+  - { id: c, text: "Battery health" }
+  - { id: d, text: "App permissions for camera" }
+answer: [a]
+explanation:
+  correct: "Rotation lock is the most common cause."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://support.apple.com/guide/iphone/welcome/ios
+    title: "iPhone User Guide (Apple Support)"
+    checked: 2026-11-24
+    expect: ["iphone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

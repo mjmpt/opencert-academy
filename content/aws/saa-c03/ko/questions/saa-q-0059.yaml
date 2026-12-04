@@ -1,0 +1,16 @@
+id: saa-q-0059
+exam: saa-c03
+lang: ko
+scenario: "트래픽은 기본 사이트로 전달되다가 상태 검사에 실패한 경우에만 대기 사이트로 전환되어야 합니다."
+question: "어떤 Route 53 라우팅 정책이 적합합니까?"
+options:
+  - { id: a, text: "가중치 기반(Weighted)" }
+  - { id: b, text: "장애 조치(Failover)" }
+  - { id: c, text: "지리 위치 기반(Geolocation)" }
+  - { id: d, text: "다중 값 응답(Multivalue answer)" }
+explanation:
+  correct: "장애 조치 라우팅은 기본 대상이 비정상일 때 보조 대상으로 트래픽을 보냅니다."
+  wrong:
+    a: "가중치에 따라 트래픽을 분할합니다."
+    c: "사용자 위치를 기준으로 라우팅합니다."
+    d: "여러 개의 정상 레코드를 반환합니다."

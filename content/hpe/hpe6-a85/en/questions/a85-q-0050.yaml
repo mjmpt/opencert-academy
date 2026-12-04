@@ -1,0 +1,31 @@
+id: a85-q-0050
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A school wants to deploy 802.1X without locking anyone out on day one."
+question: "What is the recommended first step?"
+options:
+  - { id: a, text: "Enforce on all ports immediately" }
+  - { id: b, text: "Run in monitor mode and fix failures before enforcing" }
+  - { id: c, text: "Disable RADIUS" }
+  - { id: d, text: "Use only MAC authentication for laptops" }
+answer: [b]
+explanation:
+  correct: "Monitor mode logs results without blocking, so failures can be fixed first."
+  wrong:
+    a: "Risky."
+    c: "Defeats NAC."
+    d: "Weaker and not needed."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1X/7345/
+    title: "IEEE 802.1X, Port-Based Network Access Control"
+    checked: 2026-11-25
+    expect: ["Port-Based Network Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

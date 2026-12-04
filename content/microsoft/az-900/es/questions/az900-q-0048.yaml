@@ -1,0 +1,23 @@
+id: az900-q-0048
+exam: az-900
+lang: es
+scenario: >
+  El personal de una ingeniería abre las carpetas de proyectos desde una unidad de
+  red asignada en sus PC Windows. La empresa quiere retirar su servidor de archivos y
+  mantener la misma experiencia de letra de unidad, sin servidor que actualizar.
+question: >
+  ¿Qué servicio de almacenamiento de Azure encaja mejor?
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: >
+    Azure Files ofrece recursos compartidos de archivos totalmente administrados que
+    los clientes montan por SMB o NFS, igual que un recurso compartido de un servidor
+    de archivos, incluso como unidad asignada en Windows.
+  wrong:
+    b: "Queue Storage guarda mensajes entre partes de una aplicación, no archivos de usuarios."
+    c: "Table Storage guarda datos NoSQL de clave y atributo, no archivos y carpetas."
+    d: "Los discos administrados se conectan a una sola VM. Una unidad compartida seguiría necesitando un servidor."

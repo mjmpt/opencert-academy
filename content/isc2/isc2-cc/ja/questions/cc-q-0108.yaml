@@ -1,0 +1,16 @@
+id: cc-q-0108
+exam: isc2-cc
+lang: ja
+scenario: "ネットワークに参加しようとしたデバイスが健全性チェックに失敗し、検疫VLANに配置されました。"
+question: "この処理を行うテクノロジーはどれですか。"
+options:
+  - { id: a, text: "DLP" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "ネットワークアクセス制御 (NAC)" }
+explanation:
+  correct: "NACは、ネットワークアクセスを許可する前にデバイスを検査します。"
+  wrong:
+    a: "外部へのデータ持ち出しを制御します。"
+    b: "ログの相関分析を行います。"
+    c: "暗号化トンネルを提供します。"

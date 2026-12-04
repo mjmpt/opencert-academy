@@ -1,0 +1,16 @@
+id: cissp-q-0109
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa empieza a planificar la continuidad del negocio."
+question: "¿Qué análisis fija las prioridades de recuperación de los procesos de negocio?"
+options:
+  - { id: a, text: "Prueba de penetración" }
+  - { id: b, text: "Análisis de impacto en el negocio" }
+  - { id: c, text: "Revisión de código" }
+  - { id: d, text: "Escaneo de vulnerabilidades" }
+explanation:
+  correct: "El BIA identifica los procesos críticos, sus dependencias y sus límites de tiempo."
+  wrong:
+    a: "Prueba los controles de seguridad."
+    c: "Prueba el software."
+    d: "Encuentra fallos técnicos."

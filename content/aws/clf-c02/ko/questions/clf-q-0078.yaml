@@ -1,0 +1,16 @@
+id: clf-q-0078
+exam: clf-c02
+lang: ko
+scenario: "수천 대의 배송 트럭이 몇 초마다 위치 정보를 보냅니다. 회사는 데이터가 도착하는 대로 처리하고, 몇 초 안에 배차 담당자에게 알리기를 원합니다."
+question: "이 데이터를 수집하도록 설계된 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "Kinesis Data Streams는 스트리밍 데이터를 실시간으로 수집하고 처리합니다."
+  wrong:
+    b: "Athena는 저장된 데이터를 쿼리하며, 실시간 스트림을 다루지 않습니다."
+    c: "Redshift는 분석 쿼리를 위한 데이터 웨어하우스입니다."
+    d: "Glue는 데이터를 카탈로그화하고 변환하며, 보통 배치 방식으로 처리합니다."

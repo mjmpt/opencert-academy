@@ -1,0 +1,31 @@
+id: aplus-q-0108
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Linux server uses a file system common as the default on many distributions."
+question: "Which one?"
+options:
+  - { id: a, text: "NTFS" }
+  - { id: b, text: "ext4" }
+  - { id: c, text: "APFS" }
+  - { id: d, text: "FAT32" }
+answer: [b]
+explanation:
+  correct: "ext4 is a common Linux default; XFS is also common on servers."
+  wrong:
+    a: "Windows."
+    c: "macOS."
+    d: "Removable media."
+sources:
+  - url: https://support.apple.com/guide/security/welcome/web
+    title: "Apple Platform Security (Apple Support)"
+    checked: 2026-11-24
+    expect: ["security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

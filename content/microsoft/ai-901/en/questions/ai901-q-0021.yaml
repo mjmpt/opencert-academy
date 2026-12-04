@@ -1,0 +1,31 @@
+id: ai901-q-0021
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team builds a client application for its agent and wants to avoid storing API keys in the app."
+question: "What is the recommended authentication approach?"
+options:
+  - { id: a, text: "Hard-code the key in the source" }
+  - { id: b, text: "Microsoft Entra ID authentication with role-based access" }
+  - { id: c, text: "Share one key in a public repository" }
+  - { id: d, text: "Disable authentication" }
+answer: [b]
+explanation:
+  correct: "Entra ID authentication with RBAC avoids long-lived keys and ties access to identities."
+  wrong:
+    a: "Insecure."
+    c: "Insecure."
+    d: "Not acceptable."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry
+    title: "What is Microsoft Foundry? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0072
+exam: isc2-cc
+lang: es
+scenario: "Un analista debe elegir entre proveedores, y uno de ellos pertenece a su cónyuge."
+question: "¿Cuál es la acción ética?"
+options:
+  - { id: a, text: "Elegir la empresa del cónyuge si es la más barata" }
+  - { id: b, text: "Elegir la otra empresa en silencio" }
+  - { id: c, text: "Pedirle al cónyuge un descuento" }
+  - { id: d, text: "Revelar el conflicto y apartarse de la decisión" }
+explanation:
+  correct: "Los conflictos de interés deben revelarse para actuar con honor."
+  wrong:
+    a: "Sigue siendo un conflicto oculto."
+    b: "El conflicto sigue sin revelarse."
+    c: "Es todavía peor."

@@ -1,0 +1,16 @@
+id: cissp-q-0036
+exam: isc2-cissp
+lang: zh-hans
+scenario: "敏感文件在通过电子邮件发送给合作伙伴之后，仍须保持受保护：禁止打印，并且访问权限在 30 天后过期。"
+question: "哪种技术符合这一要求？"
+options:
+  - { id: a, text: "全盘加密" }
+  - { id: b, text: "TLS" }
+  - { id: c, text: "有状态防火墙" }
+  - { id: d, text: "数字版权管理（DRM）" }
+explanation:
+  correct: "DRM 将使用权限附着在文件上，无论文件被发送到哪里都依然有效。"
+  wrong:
+    a: "它只在设备上保护数据。"
+    b: "它只在传输过程中保护数据。"
+    c: "它无法控制文件的使用。"

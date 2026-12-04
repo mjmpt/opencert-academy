@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa compara IaaS, PaaS e SaaS para um CRM."
+question: "Qual opção dá o menor esforço de gerenciamento e o menor controle?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Local" }
+explanation:
+  correct: "O SaaS tem o menor gerenciamento pelo cliente e a menor flexibilidade."
+  wrong:
+    a: "Maior controle e maior esforço."
+    c: "Meio-termo."
+    d: "O maior esforço de todos."

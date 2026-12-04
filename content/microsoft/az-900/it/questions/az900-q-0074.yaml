@@ -1,0 +1,16 @@
+id: az900-q-0074
+exam: az-900
+lang: it
+scenario: "A un team viene comunicato che la loro nuova app per le funzioni è \"serverless\"."
+question: "Che cosa significa?"
+options:
+  - { id: a, text: "Il codice viene eseguito senza alcun server" }
+  - { id: b, text: "Il codice deve essere eseguito in sede (on-premises)" }
+  - { id: c, text: "Il provider gestisce i server e la scalabilità, e la fatturazione si basa sull'esecuzione" }
+  - { id: d, text: "L'applicazione non può essere ridimensionata" }
+explanation:
+  correct: "Nel cloud computing serverless, il provider gestisce e ridimensiona l'infrastruttura; tu ti concentri sul codice."
+  wrong:
+    a: "I server esistono; è il provider a gestirli."
+    b: "Non correlato."
+    d: "Il modello serverless si ridimensiona automaticamente."

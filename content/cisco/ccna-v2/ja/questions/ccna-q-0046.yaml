@@ -1,0 +1,16 @@
+id: ccna-q-0046
+exam: ccna-v2
+lang: ja
+scenario: "ペイロードの暗号化を提供する IPsec プロトコルはどれですか。"
+question: "1 つ選んでください。"
+options:
+  - { id: a, text: "AH" }
+  - { id: b, text: "ESP" }
+  - { id: c, text: "IKE" }
+  - { id: d, text: "GRE" }
+explanation:
+  correct: "ESP (IP プロトコル 50) は、ペイロードを暗号化し、認証します。"
+  wrong:
+    a: "AH は認証と完全性を提供しますが、暗号化はしません。"
+    c: "IKE は鍵とセキュリティアソシエーションを交渉します。"
+    d: "GRE はカプセル化しますが、暗号化はしません。"

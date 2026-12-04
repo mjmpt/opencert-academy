@@ -1,0 +1,17 @@
+id: dva-q-0028
+exam: dva-c02
+lang: zh-hans
+scenario: "API Gateway 中的 API 必须仅接受登录到 Cognito 用户池的用户的请求。"
+question: "最简单的授权方 (authorizer) 选择是什么？"
+options:
+  - { id: a, text: "使用 SigV4 的 IAM 授权" }
+  - { id: b, text: "解码 JWT 的 Lambda 授权方" }
+  - { id: c, text: "带有 IP 范围的资源策略" }
+  - { id: d, text: "Cognito 用户池授权方" }
+answer: [d]
+explanation:
+  correct: "Cognito 用户池授权方无需自定义代码即可验证用户池令牌。"
+  wrong:
+    a: "客户端需要 AWS 凭证。"
+    b: "可行，但需要自定义代码。"
+    c: "按网络限制，而不是按用户。"

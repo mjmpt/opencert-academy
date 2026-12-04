@@ -1,0 +1,31 @@
+id: pca-q-0023
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Teams want to try new AI services without risking production or budget overruns."
+question: "What should the architect provide?"
+options:
+  - { id: a, text: "Production access for experiments" }
+  - { id: b, text: "No experiments" }
+  - { id: c, text: "Sandbox projects with budgets, alerts and organization policy guardrails" }
+  - { id: d, text: "Shared credentials to a test account" }
+answer: [c]
+explanation:
+  correct: "Sandboxes with guardrails allow safe experimentation."
+  wrong:
+    a: "Risky."
+    b: "Blocks innovation."
+    d: "Insecure."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Budgets and budget alerts"
+    checked: 2026-11-24
+    expect: ["budget"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

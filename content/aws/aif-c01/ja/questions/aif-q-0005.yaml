@@ -1,0 +1,16 @@
+id: aif-q-0005
+exam: aif-c01
+lang: ja
+scenario: "あるコールセンターは、モデルを構築せずに、チャットの文字起こしから顧客が怒っているかどうかを検出したいと考えています。"
+question: "適したAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Comprehendは、テキスト内の感情、エンティティ、キーフレーズを検出するマネージド自然言語処理 (NLP) サービスです。"
+  wrong:
+    a: "Amazon Pollyはテキストを音声に変換します。"
+    b: "Amazon Rekognitionは画像や動画を分析します。"
+    d: "Amazon Textractはドキュメントからテキストを抽出します。"

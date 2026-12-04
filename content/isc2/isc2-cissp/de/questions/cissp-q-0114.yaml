@@ -1,0 +1,16 @@
+id: cissp-q-0114
+exam: isc2-cissp
+lang: de
+scenario: "Führungskräfte reisen zu Verhandlungen in ein Hochrisikoland."
+question: "Was ist die BESTE Vorgehensweise bei Geräten?"
+options:
+  - { id: a, text: "Ihre normalen Laptops mit allen Dateien mitnehmen" }
+  - { id: b, text: "PCs im Business Center des Hotels nutzen" }
+  - { id: c, text: "Verschlüsselung für Grenzkontrollen deaktivieren" }
+  - { id: d, text: "Saubere Leihgeräte nur mit den benötigten Daten ausgeben und bei Rückkehr prüfen oder löschen" }
+explanation:
+  correct: "Leihgeräte begrenzen, was im Ausland verloren gehen oder kompromittiert werden kann."
+  wrong:
+    a: "Maximales Risiko."
+    b: "Nicht vertrauenswürdig."
+    c: "Schwächt den Schutz."

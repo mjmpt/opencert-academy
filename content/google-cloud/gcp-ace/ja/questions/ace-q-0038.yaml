@@ -1,0 +1,16 @@
+id: ace-q-0038
+exam: gcp-ace
+lang: ja
+scenario: "アナリストがプロジェクト内の BigQuery データセットを閲覧できますが、そこでクエリを実行できません。"
+question: "どのロールが不足している可能性が最も高いですか。"
+options:
+  - { id: a, text: "roles/owner" }
+  - { id: b, text: "プロジェクトに対する roles/bigquery.jobUser" }
+  - { id: c, text: "roles/storage.objectViewer" }
+  - { id: d, text: "roles/compute.viewer" }
+explanation:
+  correct: "クエリの実行ではジョブが作成されるため、データ アクセス権に加えてプロジェクトに対する BigQuery Job User ロールが必要です。"
+  wrong:
+    a: "権限が広すぎます。"
+    c: "Cloud Storage オブジェクト用です。"
+    d: "Compute Engine 用です。"

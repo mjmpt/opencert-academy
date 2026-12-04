@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: zh-hans
+scenario: "一位数据保护官询问 Microsoft 是否会使用公司电子邮件的内容来投放定向广告。"
+question: "哪项 Microsoft 隐私原则涉及这一点？"
+options:
+  - { id: a, text: "透明度（Transparency）" }
+  - { id: b, text: "造福于您（Benefits to you）" }
+  - { id: c, text: "不进行基于内容的定向广告（No content-based targeting）" }
+  - { id: d, text: "强有力的法律保护（Strong legal protections）" }
+explanation:
+  correct: "Microsoft 的“不进行基于内容的定向广告”原则声明，它不会使用电子邮件或聊天等客户内容来投放广告。"
+  wrong:
+    a: "关于对数据使用保持透明。"
+    b: "关于数据使用使客户受益。"
+    d: "关于尊重隐私法律。"

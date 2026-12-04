@@ -1,0 +1,31 @@
+id: ccna-q-0077
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router is the DHCP server for 10.20.0.0/24. Clients keep getting 10.20.0.1, which is the router's own address, and conflicts appear."
+question: "What is missing from the configuration?"
+options:
+  - { id: a, text: "ip helper-address" }
+  - { id: b, text: "A default-router in the pool" }
+  - { id: c, text: "service dhcp disabled" }
+  - { id: d, text: "ip dhcp excluded-address for the router and other static addresses" }
+answer: [d]
+explanation:
+  correct: "Excluded addresses keep the server from leasing addresses already used by routers, servers and printers."
+  wrong:
+    a: "That is for relay to another server."
+    b: "That sets the gateway option, not which addresses are leased."
+    c: "That would stop DHCP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-25
+    expect: ["DHCPDISCOVER"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

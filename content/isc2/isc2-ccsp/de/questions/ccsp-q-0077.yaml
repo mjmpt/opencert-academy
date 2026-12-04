@@ -1,0 +1,16 @@
+id: ccsp-q-0077
+exam: isc2-ccsp
+lang: de
+scenario: "Die Rechtsabteilung erwartet eine Klage wegen eines Produktrückrufs. Die Aufbewahrungsrichtlinie wird zugehörige E-Mails nächste Woche löschen."
+question: "Was sollte geschehen?"
+options:
+  - { id: a, text: "Einen Legal Hold auf die relevanten Daten anwenden, damit sie trotz Zeitplan erhalten bleiben" }
+  - { id: b, text: "Die geplante Löschung durchlaufen lassen" }
+  - { id: c, text: "Die E-Mails sofort löschen, um das Risiko zu senken" }
+  - { id: d, text: "Die E-Mails in persönliche Postfächer verschieben" }
+explanation:
+  correct: "Ein Legal Hold setzt die reguläre Löschung für Daten aus, die für ein erwartetes Rechtsverfahren relevant sind, bis die Rechtsabteilung ihn aufhebt."
+  wrong:
+    b: "Die Vernichtung relevanter Beweismittel kann Sanktionen nach sich ziehen."
+    c: "Das wäre Beweisvernichtung (Spoliation)."
+    d: "Schwächt Kontrolle und Beweiskette."

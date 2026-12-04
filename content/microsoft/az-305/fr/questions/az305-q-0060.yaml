@@ -1,0 +1,16 @@
+id: az305-q-0060
+exam: az-305
+lang: fr
+scenario: "Un niveau de cache TCP interne dans une région doit répartir le trafic entre des instances redondantes par zone, avec une latence très faible."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Un équilibreur de charge Azure Standard interne" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+explanation:
+  correct: "Un équilibreur de charge Standard interne répartit le trafic TCP dans une région et prend en charge la redondance de zone."
+  wrong:
+    b: "Service HTTP mondial."
+    c: "Routage par DNS."
+    d: "Passerelle d'API pour le HTTP."

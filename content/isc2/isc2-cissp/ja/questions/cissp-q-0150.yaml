@@ -1,0 +1,16 @@
+id: cissp-q-0150
+exam: isc2-cissp
+lang: ja
+scenario: "新しいデータセンターの設計では、建物を植栽と低い塀の奥に配置し、入口は1か所だけ目立つようにします。通路には十分な照明を設けます。"
+question: "設計者はどのような手法を適用していますか。"
+options:
+  - { id: a, text: "環境設計による犯罪防止 (Crime prevention through environmental design)" }
+  - { id: b, text: "Tempest shielding" }
+  - { id: c, text: "ホットアイルとコールドアイル (Hot and cold aisles)" }
+  - { id: d, text: "フェイルセキュア設計 (Fail secure design)" }
+explanation:
+  correct: "CPTEDは、自然な監視、自然なアクセス制御、領域の明確化によって侵入者を思いとどまらせます。"
+  wrong:
+    b: "電磁波の漏えいに関するものです。"
+    c: "冷却に関するものです。"
+    d: "電源喪失時のドアの動作に関するものです。"

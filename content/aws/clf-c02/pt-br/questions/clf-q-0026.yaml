@@ -1,0 +1,20 @@
+id: clf-q-0026
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Um aplicativo web precisa continuar rodando se um datacenter da sua Região da AWS ficar sem energia.
+question: >
+  Qual é o desenho mais simples que atende a esse requisito?
+options:
+  - { id: a, text: "Rodar instâncias em duas ou mais Availability Zones atrás de um load balancer" }
+  - { id: b, text: "Rodar uma única instância maior, com mais memória" }
+  - { id: c, text: "Usar edge locations do Amazon CloudFront para rodar o código da aplicação" }
+  - { id: d, text: "Implantar uma cópia numa segunda conta da AWS na mesma Availability Zone" }
+explanation:
+  correct: >
+    As Availability Zones têm energia e rede independentes. Espalhar instâncias por duas ou
+    mais AZs mantém o aplicativo no ar quando uma falha.
+  wrong:
+    b: "Uma instância num lugar só continua sendo um ponto único de falha."
+    c: "O CloudFront guarda conteúdo em cache; ele não substitui os servidores da aplicação."
+    d: "Uma segunda conta na mesma AZ compartilha o mesmo domínio de falha."

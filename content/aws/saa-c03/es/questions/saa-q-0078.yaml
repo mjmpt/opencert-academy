@@ -1,0 +1,16 @@
+id: saa-q-0078
+exam: saa-c03
+lang: es
+scenario: "Clientes de todo el mundo descargan informes grandes directamente de un bucket de S3 en una sola Región."
+question: "¿Qué servicio reduce el coste de transferencia de datos y la latencia?"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "Amazon CloudFront delante del bucket" }
+  - { id: d, text: "Una puerta de enlace NAT" }
+explanation:
+  correct: "CloudFront almacena en caché en el borde y reduce la salida desde el origen."
+  wrong:
+    a: "Transferencias entre sistemas de almacenamiento."
+    b: "Archivado."
+    d: "Salida para subredes privadas."

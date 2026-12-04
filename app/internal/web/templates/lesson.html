@@ -1,0 +1,119 @@
+{{define "mainclass"}}full{{end}}
+{{define "content"}}{{$e := .D.exam}}{{$l := .D.lesson}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$m := .D.module}}
+<div class="player-bar">
+  <div class="wrap">
+    <a class="course" href="{{.L (print "/exams/" $e.ID "/")}}">{{template "icon" "back"}}<span>{{$e.Name}}</span></a>
+    <span class="pb"><span>{{.T "course.done_of" .D.doneCount $total}}</span><progress value="{{.D.doneCount}}" max="{{$total}}">{{pct .D.doneCount $total}}%</progress></span>
+  </div>
+  <progress class="readbar" data-readbar value="0" max="1000" hidden aria-hidden="true"></progress>
+</div>
+
+<div class="wrap player">
+  <details class="outline" open>
+    <summary>{{.T "course.content"}} <small>{{.T "lesson.pos" .D.pos $total}}</small></summary>
+    {{range $c.Sections}}{{if .Lessons}}
+    <div class="osec">
+      <h3>{{$.T "course.section"}} {{.Number}} · {{.Domain.Name}}</h3>
+      {{range .Modules}}{{if .Lessons}}
+      <div class="omod">
+        <p><span>{{.Number}}</span>{{.Name}}</p>
+        <ol>
+          {{range .Lessons}}
+          <li class="{{if index $done .ID}}done{{end}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}" {{if eq .ID $l.ID}}aria-current="page"{{end}}>
+            <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{end}}</span>
+            <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if $c.HasCheckpoint .ID}} <em class="cp" title="{{$.T "lesson.kc_title"}}">{{template "icon" "check"}}</em>{{end}}</span>
+            <small>{{$.T "course.min" .Minutes}}</small>
+          </a></li>
+          {{end}}
+        </ol>
+      </div>
+      {{end}}{{end}}
+    </div>
+    {{end}}{{end}}
+  </details>
+
+  <article class="lesson">
+    <header class="lhead">
+      {{if $m}}<p class="eyebrow">{{.T "course.module"}} {{$m.Number}} · {{$m.Name}}</p>{{end}}
+      <h1{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Title}}</h1>
+      <div class="lmeta">
+        <span>{{template "icon" "book"}}{{.T "lesson.pos" .D.pos $total}}</span>
+        <span>{{template "icon" "clock"}}{{.T "lesson.read" $l.Minutes}}</span>
+        {{if .D.checks}}<span>{{template "icon" "check"}}{{.T "lesson.kc_count" (len .D.checks)}}</span>{{end}}
+        {{if index $done $l.ID}}<span class="tag ok">{{template "icon" "check"}}{{.T "lesson.completed"}}</span>{{end}}
+      </div>
+      {{if $l.Summary}}<p class="lsum"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Summary}}</p>{{end}}
+    </header>
+    {{if .D.fallback}}<p class="notice">{{.T "lesson.fallback"}}</p>{{end}}
+    <ul class="objectives" aria-label="{{.T "lesson.objectives"}}">{{range $l.ObjectiveIDs}}<li><span class="oid">{{.}}</span>{{objName .}}</li>{{end}}</ul>
+    {{/* Filled by app.js from the lesson's section headings. */}}
+    <nav class="ltoc" data-ltoc hidden aria-labelledby="ltoc-h"><p class="ltoc-h" id="ltoc-h">{{.T "lesson.toc"}}</p><ol></ol></nav>
+
+    <div class="prose"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.HTML}}</div>
+
+    {{if .D.checks}}
+    <section class="kc" aria-labelledby="kc-h">
+      <h2 id="kc-h">{{template "icon" "check"}}{{.T "lesson.kc_title"}}</h2>
+      <p>{{.T "lesson.kc_intro"}}</p>
+      {{if gt (len .D.covers) 1}}<p class="muted">{{.T "lesson.kc_covers"}}</p>
+      <ol class="kc-covers">{{range .D.covers}}<li><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</a></li>{{end}}</ol>{{end}}
+      <div class="quiz kcquiz" data-pager data-mode="check" data-t-qn="{{.T "sim.question"}}" data-t-right="{{.T "result.right"}}" data-t-wrong="{{.T "result.wrong"}}">
+      <div class="qbar"><span class="qcount" data-qcount hidden><b data-qpos>1</b><span class="qof">/ {{len .D.checks}}</span></span><div class="qstrip" data-qstrip hidden aria-hidden="true"></div></div>
+      {{range .D.checks}}{{$q := .Q}}
+      <div class="kq" data-qitem>
+        <fieldset{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>
+          <legend><span class="n">{{.N}}/{{len $.D.checks}}</span>{{$q.Question}}</legend>
+          {{if $q.Scenario}}<p class="scen">{{$q.Scenario}}</p>{{end}}
+          {{range .Options}}<label class="{{if has $q.Answer .ID}}right{{end}}"><input type="{{if $q.Multi}}checkbox{{else}}radio{{end}}" name="kc_{{$q.ID}}" value="{{.ID}}"><span>{{.Text}}</span></label>{{end}}
+        </fieldset>
+        <details data-reveal>
+          <summary>{{template "icon" "spark"}}{{$.T "lesson.kc_reveal"}}</summary>
+          <div class="why">
+            <p class="verdict-line" data-verdict hidden></p>
+            <p><b>{{$.T "result.correct_answer"}}:</b> {{range $i, $o := $q.Options}}{{if has $q.Answer $o.ID}}<span{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$o.Text}}</span>. {{end}}{{end}}</p>
+            <p{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Explanation.Correct}}</p>
+          </div>
+        </details>
+      </div>
+      {{end}}
+      {{template "quizctl" (dict2 . "kc")}}
+      </div>
+    </section>
+    {{else if .D.nextCheck}}
+    <p class="kc-next">{{template "icon" "check"}}{{.T "lesson.kc_next" .D.nextCheck}}</p>
+    {{end}}
+
+    <section class="lsources">
+      <h2>{{.T "lesson.sources"}}</h2>
+      <ul>{{range $l.Sources}}<li>{{template "icon" "link"}}<span><a href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{.Title}}</a> <span class="muted">({{$.T "lesson.checked" .Checked}})</span></span></li>{{end}}</ul>
+    </section>
+
+    <div class="complete">
+      {{if .User}}
+        {{if index $done $l.ID}}
+          <div><span class="done-mark">{{template "icon" "check"}}{{.T "lesson.completed"}}</span><p>{{.T "lesson.done_p"}}</p></div>
+          <div>
+            {{with .D.next}}<a class="btn" href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{$.T "lesson.next"}} {{template "icon" "arrow"}}</a>{{end}}
+            <form method="post" action="{{.L (print "/exams/" $e.ID "/lessons/" $l.ID "/done/")}}" class="inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="undo" value="1"><button class="undo">{{.T "lesson.undo"}}</button></form>
+          </div>
+        {{else}}
+          <div><b>{{.T "lesson.finish_h"}}</b><p>{{if .D.next}}{{.T "lesson.finish_p"}}{{else}}{{.T "lesson.finish_last"}}{{end}}</p></div>
+          <form method="post" action="{{.L (print "/exams/" $e.ID "/lessons/" $l.ID "/done/")}}"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn">{{template "icon" "check"}}{{if .D.next}}{{.T "lesson.complete_next"}}{{else}}{{.T "lesson.complete"}}{{end}}</button></form>
+        {{end}}
+      {{else}}
+        <div><b>{{.T "lesson.track_h"}}</b><p>{{.T "lesson.track_p"}}</p></div>
+        <a class="btn" href="{{.L "/signup/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.signup"}}{{end}}</a>
+      {{end}}
+    </div>
+    {{if and .User (index $done $l.ID)}}
+      {{if eq .D.doneCount $total}}<p class="notice ok">{{.T "course.all_done"}} {{.T "course.all_done_p"}}</p>{{end}}
+      {{template "studyaid" .}}
+    {{end}}
+
+    <nav class="lnav" aria-label="{{.T "lesson.nav"}}">
+      {{with .D.prev}}<a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}"><small>{{template "icon" "back"}}{{$.T "lesson.prev"}}</small><b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></a>{{else}}<span class="ph"></span>{{end}}
+      {{with .D.next}}<a class="nx" href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}"><small>{{$.T "lesson.next"}}{{template "icon" "arrow"}}</small><b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></a>{{else}}<a class="nx" href="{{.L (print "/exams/" $e.ID "/")}}#practice"><small>{{.T "lesson.then"}}{{template "icon" "arrow"}}</small><b>{{.T "exam.practice"}}</b></a>{{end}}
+    </nav>
+  </article>
+</div>
+{{end}}

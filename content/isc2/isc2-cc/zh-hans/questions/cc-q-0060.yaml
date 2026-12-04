@@ -1,0 +1,16 @@
+id: cc-q-0060
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家商店停止存储客户的银行卡号，改用第三方托管的支付页面。"
+question: "这属于哪种风险处置方式？"
+options:
+  - { id: a, text: "转移" }
+  - { id: b, text: "规避" }
+  - { id: c, text: "接受" }
+  - { id: d, text: "威慑" }
+explanation:
+  correct: "停止产生风险的业务活动属于风险规避。"
+  wrong:
+    a: "这里并非通过保险或合同转移损失。"
+    c: "公司并未保留该风险。"
+    d: "威慑是一种控制功能，而非风险处置方式。"

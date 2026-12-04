@@ -1,0 +1,16 @@
+id: az900-q-0140
+exam: az-900
+lang: ja
+scenario: "ある企業はAzure、AWS、および自社のデータセンターでワークロードを実行しており、セキュリティ体制を1つの画面で一元的に把握したいと考えています。"
+question: "Defender for Cloudについて正しいものはどれですか。"
+options:
+  - { id: a, text: "Azureでのみ動作する" }
+  - { id: b, text: "Azure、AWS、Google Cloud、およびオンプレミスのマシンをカバーできる" }
+  - { id: c, text: "すべてのワークロードをAzureに移行する必要がある" }
+  - { id: d, text: "コストのみを監視する" }
+explanation:
+  correct: "Defender for Cloudは、Azure Arcなどを通じてマルチクラウドおよびハイブリッドリソースをサポートします。"
+  wrong:
+    a: "他のクラウドにも接続できます。"
+    c: "移行は必須ではありません。"
+    d: "セキュリティサービスです。"

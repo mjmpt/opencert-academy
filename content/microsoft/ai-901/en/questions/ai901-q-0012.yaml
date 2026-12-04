@@ -1,0 +1,31 @@
+id: ai901-q-0012
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A call center needs written transcripts of recorded calls, with each speaker identified."
+question: "Which capability fits?"
+options:
+  - { id: a, text: "Text to speech" }
+  - { id: b, text: "Image analysis" }
+  - { id: c, text: "Key phrase extraction" }
+  - { id: d, text: "Speech to text with diarization" }
+answer: [d]
+explanation:
+  correct: "Speech recognition transcribes audio, and diarization separates speakers."
+  wrong:
+    a: "Converts text into audio."
+    b: "Works with images."
+    c: "Works on text that already exists."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text
+    title: "Speech to text overview (Azure Speech)"
+    checked: 2026-11-22
+    expect: ["speech to text"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

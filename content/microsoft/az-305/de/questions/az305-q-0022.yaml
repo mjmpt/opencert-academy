@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: de
+scenario: "Ein Cosmos-DB-Container mit userId als Partitionsschlüssel zeigt heiße Partitionen, weil wenige Unternehmensbenutzer den Großteil der Schreibzugriffe erzeugen."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Starke Konsistenz verwenden" }
+  - { id: b, text: "Nur weitere Regionen hinzufügen" }
+  - { id: c, text: "Auf Queue Storage wechseln" }
+  - { id: d, text: "Einen Partitionsschlüssel mit höherer Kardinalität wählen, etwa einen hierarchischen oder synthetischen Schlüssel" }
+explanation:
+  correct: "Eine gleichmäßige Verteilung braucht einen Partitionsschlüssel mit vielen verschiedenen Werten und ausgewogenen Zugriffen."
+  wrong:
+    a: "Verteilt die Last nicht."
+    b: "Behebt den heißen Schlüssel nicht."
+    c: "Ein anderer Dienst."

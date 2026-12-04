@@ -1,0 +1,31 @@
+id: sp8-q-0066
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A group defaces the websites of a chemical company and posts messages about pollution. They do not demand money."
+question: "Which threat actor type fits best?"
+options:
+  - { id: a, text: "Nation-state" }
+  - { id: b, text: "Organized crime" }
+  - { id: c, text: "Insider threat" }
+  - { id: d, text: "Hacktivist" }
+answer: [d]
+explanation:
+  correct: "Hacktivists attack to promote a political or social cause, often through defacement and leaks."
+  wrong:
+    a: "The goal is publicity for a cause, not government objectives."
+    b: "No financial demand is made."
+    c: "Nothing suggests internal access."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-25
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

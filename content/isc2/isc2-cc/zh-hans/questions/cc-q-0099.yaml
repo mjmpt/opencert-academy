@@ -1,0 +1,16 @@
+id: cc-q-0099
+exam: isc2-cc
+lang: zh-hans
+scenario: "以下哪个地址是不在互联网上路由的私有 IPv4 地址？"
+question: "请选择正确的一项。"
+options:
+  - { id: a, text: "8.8.8.8" }
+  - { id: b, text: "172.20.5.10" }
+  - { id: c, text: "203.0.113.50" }
+  - { id: d, text: "151.101.1.69" }
+explanation:
+  correct: "172.16.0.0/12 是私有地址范围，其中包含了 172.20.x.x。"
+  wrong:
+    a: "这是公网地址。"
+    c: "这是文档示例专用地址段，并非 RFC 1918 定义的私有地址。"
+    d: "这是公网地址。"

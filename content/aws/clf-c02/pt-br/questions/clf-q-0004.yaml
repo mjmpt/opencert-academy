@@ -1,0 +1,21 @@
+id: clf-q-0004
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Depois de uma revisão, uma equipe decide implantar pequenas mudanças várias vezes por dia
+  por um pipeline automatizado, com um jeito rápido de desfazer cada uma.
+question: >
+  A qual pilar do AWS Well-Architected Framework essa prática pertence?
+options:
+  - { id: a, text: "Eficiência de desempenho" }
+  - { id: b, text: "Sustentabilidade" }
+  - { id: c, text: "Otimização de custos" }
+  - { id: d, text: "Excelência operacional" }
+explanation:
+  correct: >
+    Mudanças pequenas, frequentes e reversíveis e operações automatizadas são práticas
+    centrais do pilar de excelência operacional.
+  wrong:
+    a: "Eficiência de desempenho trata de escolher e usar bem os recursos conforme a demanda muda."
+    b: "Sustentabilidade trata de reduzir o impacto ambiental."
+    c: "Otimização de custos trata de evitar gastos desnecessários."

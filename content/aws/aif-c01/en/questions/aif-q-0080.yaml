@@ -1,0 +1,31 @@
+id: aif-q-0080
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company fine-tunes a foundation model on its own data in Amazon Bedrock and builds an app on it. The governance team uses the Generative AI Security Scoping Matrix to classify it."
+question: "Which scope applies?"
+options:
+  - { id: a, text: "Consumer app" }
+  - { id: b, text: "Fine-tuned models" }
+  - { id: c, text: "Enterprise app" }
+  - { id: d, text: "Self-trained models" }
+answer: [b]
+explanation:
+  correct: "Customizing an existing FM with your own data places the solution in the fine-tuned models scope, which adds responsibility for training data and the custom model."
+  wrong:
+    a: "That is using a public GenAI service."
+    c: "That is a third-party business app with GenAI features."
+    d: "That means training a model from scratch."
+sources:
+  - url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+    title: "Generative AI Security Scoping Matrix (AWS)"
+    checked: 2026-11-24
+    expect: ["scoping matrix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sp8-q-0046
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tool continuously checks servers against an approved configuration and automatically corrects drift."
+question: "What is this use case called?"
+options:
+  - { id: a, text: "Desired state management" }
+  - { id: b, text: "Ticket management" }
+  - { id: c, text: "Penetration testing" }
+  - { id: d, text: "E-discovery" }
+answer: [a]
+explanation:
+  correct: "Desired state management keeps systems at a defined configuration and fixes drift."
+  wrong:
+    b: "That handles work items."
+    c: "That simulates attacks."
+    d: "That collects data for legal cases."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-11-22
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

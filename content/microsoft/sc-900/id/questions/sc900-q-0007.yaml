@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: id
+scenario: "Sebuah aplikasi web Azure harus membaca rahasia dari Key Vault tanpa menyimpan kredensial apa pun di dalam kode atau konfigurasi."
+question: "Identitas manakah yang harus digunakannya?"
+options:
+  - { id: a, text: "Identitas terkelola (managed identity)" }
+  - { id: b, text: "Pengguna tamu (guest user)" }
+  - { id: c, text: "Akun administrator bersama" }
+  - { id: d, text: "Identitas perangkat" }
+explanation:
+  correct: "Identitas terkelola adalah identitas beban kerja yang dikelola oleh Azure; aplikasi mendapatkan token tanpa menyimpan rahasia."
+  wrong:
+    b: "Untuk orang eksternal."
+    c: "Tidak aman dan bukan untuk aplikasi."
+    d: "Untuk perangkat."

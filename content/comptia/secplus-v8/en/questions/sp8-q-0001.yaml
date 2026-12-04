@@ -1,0 +1,31 @@
+id: sp8-q-0001
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company installs badge readers on server room doors that block entry to anyone without an authorized badge."
+question: "Which control category and type is the badge reader?"
+options:
+  - { id: a, text: "Managerial and detective" }
+  - { id: b, text: "Technical and corrective" }
+  - { id: c, text: "Physical and preventive" }
+  - { id: d, text: "Operational and deterring" }
+answer: [c]
+explanation:
+  correct: "A badge reader on a door is a physical control, and stopping unauthorized entry makes it preventive."
+  wrong:
+    a: "Badge readers are physical devices, and blocking entry is preventive."
+    b: "Corrective controls fix damage after an incident."
+    d: "It is a device, not a procedure, and it stops entry rather than only discouraging it."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0041
+exam: sc-200
+lang: fr
+scenario: "Un analyste a besoin d'un ensemble de données forensiques provenant d'un appareil, incluant les programmes lancés au démarrage (autoruns), les programmes installés, les connexions réseau et les journaux d'événements."
+question: "Quelle action fournit cela en une seule étape ?"
+options:
+  - { id: a, text: "Restreindre l'exécution des applications" }
+  - { id: b, text: "Lancer une analyse antivirus" }
+  - { id: c, text: "Lancer une investigation automatisée" }
+  - { id: d, text: "Collecter un paquet d'investigation" }
+explanation:
+  correct: "Le paquet d'investigation rassemble les données forensiques de l'appareil dans un fichier téléchargeable."
+  wrong:
+    a: "Bloque les applications non signées."
+    b: "Analyse les fichiers."
+    c: "Exécute l'AIR ; ce n'est pas un paquet de collecte."

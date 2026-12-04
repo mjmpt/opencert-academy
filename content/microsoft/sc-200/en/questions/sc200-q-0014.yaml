@@ -1,0 +1,31 @@
+id: sc200-q-0014
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A table in the Sentinel workspace must keep data for two years. Interactive queries are needed only for 90 days."
+question: "Which setting is used?"
+options:
+  - { id: a, text: "Workbook time range" }
+  - { id: b, text: "Analytics rule lookback" }
+  - { id: c, text: "Table-level retention: interactive retention plus total (long-term) retention" }
+  - { id: d, text: "Data collection rule transformation" }
+answer: [c]
+explanation:
+  correct: "Log Analytics tables have an interactive retention period and a total retention period; data beyond interactive retention stays in long-term retention."
+  wrong:
+    a: "Only affects displays."
+    b: "Affects what a rule queries."
+    d: "Shapes data at ingestion."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure
+    title: "Manage data retention in a Log Analytics workspace (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["retention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

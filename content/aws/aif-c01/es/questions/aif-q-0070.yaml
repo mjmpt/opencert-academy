@@ -1,0 +1,16 @@
+id: aif-q-0070
+exam: aif-c01
+lang: es
+scenario: "Un modelo de contratación tiene buena exactitud global. Una auditoría calcula las tasas de preselección por separado por grupo de edad y descubre que los candidatos mayores de 50 años son preseleccionados con mucha menos frecuencia."
+question: "¿Qué método reveló el problema?"
+options:
+  - { id: a, text: "Caché de prompts" }
+  - { id: b, text: "Aumentar las épocas de entrenamiento" }
+  - { id: c, text: "Análisis por subgrupos" }
+  - { id: d, text: "Revisión de precios por token" }
+explanation:
+  correct: "El análisis por subgrupos calcula las métricas por grupo y las compara, y revela el sesgo que oculta la exactitud global."
+  wrong:
+    a: "La caché es una función de costo."
+    b: "Los ajustes de entrenamiento no revelan diferencias entre grupos."
+    d: "Los precios no tienen que ver con la equidad."

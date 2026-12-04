@@ -1,0 +1,16 @@
+id: sc200-q-0056
+exam: sc-200
+lang: fr
+scenario: "Un chasseur repère trois événements de connexion suspects dans Sentinel et veut les conserver comme preuves, avec leurs entités, pour un incident ultérieur."
+question: "Que doit faire le chasseur ?"
+options:
+  - { id: a, text: "Prendre des captures d'écran" }
+  - { id: b, text: "Créer immédiatement une règle d'analyse" }
+  - { id: c, text: "Exporter les résultats uniquement en CSV" }
+  - { id: d, text: "Ajouter les résultats comme signets, en mappant les entités" }
+explanation:
+  correct: "Les signets conservent les résultats de requête avec leurs entités et leurs notes, et peuvent être ajoutés à des incidents."
+  wrong:
+    a: "Ce n'est pas lié aux données."
+    b: "La logique de détection n'est pas prête."
+    c: "Perd le lien avec Sentinel."

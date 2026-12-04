@@ -1,0 +1,16 @@
+id: sc200-q-0056
+exam: sc-200
+lang: de
+scenario: "Ein Hunter findet in Sentinel drei verdächtige Anmeldeereignisse und möchte sie mit Entitäten als Beleg für einen späteren Vorfall aufbewahren."
+question: "Was sollte der Hunter tun?"
+options:
+  - { id: a, text: "Screenshots machen" }
+  - { id: b, text: "Sofort eine Analyseregel erstellen" }
+  - { id: c, text: "Die Ergebnisse nur als CSV exportieren" }
+  - { id: d, text: "Die Ergebnisse als Lesezeichen mit zugeordneten Entitäten hinzufügen" }
+explanation:
+  correct: "Lesezeichen speichern Abfrageergebnisse mit Entitäten und Notizen und können Vorfällen hinzugefügt werden."
+  wrong:
+    a: "Nicht mit den Daten verknüpft."
+    b: "Die Erkennungslogik ist noch nicht fertig."
+    c: "Die Verbindung zu Sentinel geht verloren."

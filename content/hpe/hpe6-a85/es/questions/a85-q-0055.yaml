@@ -1,0 +1,16 @@
+id: a85-q-0055
+exam: hpe6-a85
+lang: es
+scenario: "Un par de core VSX necesita una actualización de firmware durante el día sin interrupciones."
+question: "¿Cómo debe hacerse?"
+options:
+  - { id: a, text: "Reiniciar los dos switches a la vez" }
+  - { id: b, text: "Omitir el core" }
+  - { id: c, text: "Actualizar solo los switches de acceso" }
+  - { id: d, text: "Actualizar un miembro a la vez y verificar la sincronización antes de pasar al segundo" }
+explanation:
+  correct: "Las actualizaciones por etapas mantienen un miembro reenviando tráfico."
+  wrong:
+    a: "Provoca una interrupción."
+    b: "Deja el core vulnerable."
+    c: "El core también la necesita."

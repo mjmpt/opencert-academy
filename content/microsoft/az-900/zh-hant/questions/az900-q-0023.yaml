@@ -1,0 +1,19 @@
+id: az900-q-0023
+exam: az-900
+lang: zh-hant
+scenario: >
+  管理員列出了團隊與 Azure 互動的方式：網路入口網站、Azure CLI 指令碼、Azure PowerShell 以及 REST API 呼叫。
+question: >
+  這些工具說明了哪一項雲端好處？
+options:
+  - { id: a, text: "雲端管理 (Management in the cloud)" }
+  - { id: b, text: "雲端資源管理 (Management of the cloud)" }
+  - { id: c, text: "彈性 (Elasticity)" }
+  - { id: d, text: "地理分佈 (Geo-distribution)" }
+explanation:
+  correct: >
+    雲端管理是指您如何與雲端資源互動：網路入口網站、命令列、API 與 PowerShell。
+  wrong:
+    b: 雲端資源管理是指管理資源本身，例如自動擴展、範本與健康狀態監控。
+    c: 彈性是隨著需求自動擴展，而非一組管理工具。
+    d: 地理分佈是指部署到多個區域，與所使用的工具無關。

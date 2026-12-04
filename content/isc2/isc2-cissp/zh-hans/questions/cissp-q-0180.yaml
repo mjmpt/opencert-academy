@@ -1,0 +1,16 @@
+id: cissp-q-0180
+exam: isc2-cissp
+lang: zh-hans
+scenario: "保安人员报告，装卸区的门禁读卡器经常被楔子顶开。"
+question: "应增加的最佳控制措施是什么？"
+options:
+  - { id: a, text: "贴一张告示，请员工保持门关闭" }
+  - { id: b, text: "由安保台监控的门体长时间开启告警" }
+  - { id: c, text: "撤掉门禁读卡器" }
+  - { id: d, text: "延长徽章 PIN 码的长度" }
+explanation:
+  correct: "带有长时间开启告警的门位传感器，能够检测受控门何时保持开启，并提醒保安人员做出响应。"
+  wrong:
+    a: "仅靠它本身效果很弱。"
+    c: "会降低安全性。"
+    d: "无法解决门被打开的问题。"

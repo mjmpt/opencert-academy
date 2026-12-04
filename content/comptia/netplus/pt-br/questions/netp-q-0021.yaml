@@ -1,0 +1,16 @@
+id: netp-q-0021
+exam: netplus
+lang: pt-br
+scenario: "Dois prédios a 2 km de distância precisam de um link de 10 Gbps sem interferência elétrica."
+question: "Qual meio atende a essa necessidade?"
+options:
+  - { id: a, text: "Cobre Cat 6A" }
+  - { id: b, text: "Cabo coaxial" }
+  - { id: c, text: "Fibra multimodo OM3" }
+  - { id: d, text: "Fibra monomodo" }
+explanation:
+  correct: "A fibra monomodo cobre quilômetros em alta velocidade e não sofre interferência elétrica."
+  wrong:
+    a: "Limitado a 100 m."
+    b: "Não serve para Ethernet de 10 Gbps a 2 km."
+    c: "O alcance para 10 Gbps é de algumas centenas de metros."

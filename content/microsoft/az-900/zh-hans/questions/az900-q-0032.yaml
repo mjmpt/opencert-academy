@@ -1,0 +1,21 @@
+id: az900-q-0032
+exam: az-900
+lang: zh-hans
+scenario: >
+  一家零售连锁店在其门店中运行 60 台 Linux 服务器（在 Azure 之外）。
+  团队希望在 Azure 门户中查看它们、给它们贴上标签，并像对待 Azure 资源一样对它们应用 Azure Policy。
+question: >
+  团队应使用哪个服务？
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: >
+    Azure Arc 将 Azure 管理扩展到 Azure 之外的服务器、Kubernetes 群集和 SQL Server 实例，
+    以便可以像 Azure 资源一样对它们进行组织、管理和监视。
+  wrong:
+    b: Azure Virtual Desktop 从 Azure 交付 Windows 桌面。它不管理门店服务器。
+    c: Azure Migrate 将服务器迁移到 Azure 中；此处的服务器保留在门店中。
+    d: Cloud Shell 是用于运行命令的基于浏览器的 shell，而不是将服务器投影到 Azure 中的方法。

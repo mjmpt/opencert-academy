@@ -1,0 +1,16 @@
+id: cdl-q-0017
+exam: gcp-cdl
+lang: fr
+scenario: "Une banque remplace des centaines de règles de détection de fraude écrites à la main par un système qui apprend des régularités à partir des transactions passées."
+question: "De quelle technologie s'agit-il ?"
+options:
+  - { id: a, text: "Business intelligence" }
+  - { id: b, text: "Entreposage de données" }
+  - { id: c, text: "Système expert à base de règles" }
+  - { id: d, text: "Apprentissage automatique" }
+explanation:
+  correct: "L'apprentissage automatique apprend des régularités à partir des données au lieu de suivre des règles fixes, ce qui lui permet de remplacer ou de simplifier les systèmes à base de règles."
+  wrong:
+    a: "La BI produit des rapports sur les données ; elle n'apprend pas de régularités pour décider."
+    b: "Un entrepôt stocke des données."
+    c: "C'est précisément ce qui est remplacé."

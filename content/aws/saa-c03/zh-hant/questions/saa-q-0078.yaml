@@ -1,0 +1,16 @@
+id: saa-q-0078
+exam: saa-c03
+lang: zh-hant
+scenario: "全球客戶直接從單一區域中的 S3 儲存貯體下載大型報表。"
+question: "哪一項服務可以降低資料傳輸成本與延遲？"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "在儲存貯體前端加上 Amazon CloudFront" }
+  - { id: d, text: "NAT 閘道" }
+explanation:
+  correct: "CloudFront 會在邊緣節點快取內容並降低來源端傳出流量費用。"
+  wrong:
+    a: "用於儲存系統之間的傳輸。"
+    b: "用於封存。"
+    d: "用於私有子網路的傳出連線。"

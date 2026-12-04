@@ -1,0 +1,16 @@
+id: aplus-q-0042
+exam: aplus
+lang: ja
+scenario: "8 GB の RAM を搭載した Windows PC で、動画編集中にメモリ使用率が 98 パーセントに達し、ディスクへのアクセスが絶えず発生しています。"
+question: "何が起きており、何が有効な対策ですか。"
+options:
+  - { id: a, text: "CPU が速すぎる" }
+  - { id: b, text: "GPU に新しいドライバーが必要である" }
+  - { id: c, text: "システムがディスクへのページングを行っている。RAM を増設する" }
+  - { id: d, text: "ディスクが写真でいっぱいになっている" }
+explanation:
+  correct: "RAM が不足すると Windows はページファイルを使用するため、動作が低速になります。"
+  wrong:
+    a: "無関係です。"
+    b: "状況からは示されていません。"
+    d: "状況からは示されていません。"

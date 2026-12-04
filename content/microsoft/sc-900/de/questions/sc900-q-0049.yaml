@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: de
+scenario: "Ein Unternehmen nutzt einen SaaS-E-Mail-Dienst."
+question: "Welche Verantwortung verbleibt immer beim Kunden?"
+options:
+  - { id: a, text: "Physische Sicherheit des Rechenzentrums" }
+  - { id: b, text: "Konten, Identitäten und die im Dienst gespeicherten Daten" }
+  - { id: c, text: "Patching der E-Mail-Server" }
+  - { id: d, text: "Netzwerksteuerungen im Rechenzentrum des Anbieters" }
+explanation:
+  correct: "Kunden sind immer für Informationen, Geräte und Identitäten verantwortlich."
+  wrong:
+    a: "Verantwortung des Anbieters."
+    c: "Verantwortung des Anbieters bei SaaS."
+    d: "Verantwortung des Anbieters."

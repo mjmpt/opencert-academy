@@ -1,0 +1,31 @@
+id: ccsp-q-0020
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy system in the cloud cannot support MFA."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Accept the risk without documentation" }
+  - { id: b, text: "Disable logging to save cost" }
+  - { id: c, text: "Share one admin account" }
+  - { id: d, text: "Apply a compensating control such as an MFA-enforcing gateway, with documented approval" }
+answer: [d]
+explanation:
+  correct: "Compensating controls address the same risk another way, documented and reviewed."
+  wrong:
+    a: "No accountability."
+    b: "Weakens detection."
+    c: "Worse."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a85-q-0068
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "New lab instruments in a new VLAN get 169.254.x.x addresses; the DHCP server is in the data centre."
+question: "What is most likely missing?"
+options:
+  - { id: a, text: "A port description" }
+  - { id: b, text: "An SSID" }
+  - { id: c, text: "LLDP-MED" }
+  - { id: d, text: "A DHCP relay on the VLAN's gateway interface" }
+answer: [d]
+explanation:
+  correct: "Remote DHCP servers need a relay on each VLAN gateway."
+  wrong:
+    a: "Cosmetic."
+    b: "Wired devices."
+    c: "For phones."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["Dynamic Host Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

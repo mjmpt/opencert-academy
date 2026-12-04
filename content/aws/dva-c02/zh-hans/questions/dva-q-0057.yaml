@@ -1,0 +1,16 @@
+id: dva-q-0057
+exam: dva-c02
+lang: zh-hans
+scenario: "一个团队希望在部署新的 Lambda 版本时，如果流量切换期间错误率上升，能够自动回滚。"
+question: "他们应当配置什么？"
+options:
+  - { id: a, text: "仅延长金丝雀部署的间隔时间" }
+  - { id: b, text: "在 SAM DeploymentPreference 或 CodeDeploy 部署组中配置 CloudWatch 告警" }
+  - { id: c, text: "死信队列" }
+  - { id: d, text: "预留并发" }
+explanation:
+  correct: "CodeDeploy 会在部署期间监控列出的告警，如果其中任何一个进入 ALARM 状态就会回滚。"
+  wrong:
+    a: "只是留出更多时间，不会做出自动回滚决策。"
+    c: "用于捕获失败的异步事件，不会回滚部署。"
+    d: "与回滚无关。"

@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: ko
+scenario: "사내 앱이 Logs Ingestion API를 통해 JSON 이벤트를 전송하며, 이 데이터에는 작업 영역 내의 고유 테이블이 필요합니다."
+question: "테이블 이름 형식은 무엇입니까?"
+options:
+  - { id: a, text: "이름이 Microsoft로 시작해야 함" }
+  - { id: b, text: "접미사 없이 임의의 이름 사용" }
+  - { id: c, text: "이름이 _LOG로 끝나야 함" }
+  - { id: d, text: "이름이 _CL로 끝나는 사용자 지정 테이블" }
+explanation:
+  correct: "Log Analytics 작업 영역의 사용자 지정 로그 테이블은 _CL 접미사를 사용합니다."
+  wrong:
+    a: "기본 제공 테이블용으로 예약되어 있습니다."
+    b: "사용자 지정 테이블에는 접미사가 필요합니다."
+    c: "올바른 명명 규칙이 아닙니다."

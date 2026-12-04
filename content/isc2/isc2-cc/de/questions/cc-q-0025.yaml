@@ -1,0 +1,16 @@
+id: cc-q-0025
+exam: isc2-cc
+lang: de
+scenario: "Ein Mitarbeitender wechselte vor sechs Monaten aus der Schadensabteilung ins Marketing und hat weiterhin Zugriff auf die Schadensdaten."
+question: "Wie wird dieses Problem genannt?"
+options:
+  - { id: a, text: "Funktionstrennung" }
+  - { id: b, text: "Identitätsprüfung" }
+  - { id: c, text: "Privilege Creep" }
+  - { id: d, text: "Need-to-know-Prinzip" }
+explanation:
+  correct: "Privilege Creep entsteht, wenn Personen bei einem Rollenwechsel alte Berechtigungen behalten. Im Rahmen des Wechselprozesses müssen nicht mehr benötigte Zugriffsrechte entzogen werden."
+  wrong:
+    a: "Funktionstrennung teilt kritische Aufgaben auf; hier geht es um übermäßige Berechtigungen."
+    b: "Die Identitätsprüfung erfolgt vor der Kontoerstellung."
+    d: "Das Need-to-know-Prinzip wurde verletzt, ist aber nicht die Bezeichnung des Problems."

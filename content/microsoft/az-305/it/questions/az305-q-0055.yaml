@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: it
+scenario: "Le condivisioni file di reparto devono passare ad Azure mentre gli utenti continuano a lavorarci, senza un unico fine settimana di passaggio."
+question: "Cosa consigliare?"
+options:
+  - { id: a, text: "Una copia una tantum con robocopy, poi spostare gli utenti" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync con Azure Files e i file server esistenti" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync mantiene sincronizzati i server on-premises e le condivisioni file di Azure, così gli utenti continuano a lavorare durante la transizione."
+  wrong:
+    a: "Le modifiche effettuate durante la copia vanno perse."
+    b: "È offline, non continuo."
+    d: "È protezione, non migrazione."

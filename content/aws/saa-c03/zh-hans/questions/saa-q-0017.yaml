@@ -1,0 +1,16 @@
+id: saa-q-0017
+exam: saa-c03
+lang: zh-hans
+scenario: "一个视频处理步骤每个文件大约需要 40 分钟。团队希望避免管理服务器。"
+question: "哪种计算选项合适？"
+options:
+  - { id: a, text: "AWS Lambda" }
+  - { id: b, text: "运行在 AWS Fargate 上的 Amazon ECS 任务" }
+  - { id: c, text: "Amazon API Gateway" }
+  - { id: d, text: "Amazon SNS" }
+explanation:
+  correct: "Fargate 无需管理服务器即可运行容器，且没有 15 分钟的时间限制，因此适合长时间运行的任务。"
+  wrong:
+    a: "Lambda 函数单次最多只能运行 15 分钟。"
+    c: "API Gateway 用于托管 API 前端，而不用于运行长时间任务。"
+    d: "SNS 用于投递消息。"

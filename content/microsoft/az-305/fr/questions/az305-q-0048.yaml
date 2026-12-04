@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: fr
+scenario: "Des partenaires appellent 40 API. L'entreprise a besoin d'une passerelle unique avec limitation de débit, validation des jetons JWT, versions et portail pour les développeurs."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "Application Gateway seul" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management fournit une passerelle d'API avec des stratégies, des produits, des abonnements, des versions et un portail pour les développeurs."
+  wrong:
+    a: "Couche 4 uniquement."
+    b: "Routage de couche 7 et pare-feu applicatif, mais pas de produits d'API ni de portail."
+    c: "Routage DNS."

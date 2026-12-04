@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: es
+scenario: "Las VM de Azure que ejecutan una aplicación de tres capas deben conmutar por error a otra región en un orden definido, con scripts entre los pasos."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Azure Site Recovery con un plan de recuperación" }
+  - { id: b, text: "Solo Azure Backup" }
+  - { id: c, text: "Zonas de disponibilidad" }
+  - { id: d, text: "Almacenamiento GRS solo para los discos de las VM" }
+explanation:
+  correct: "Site Recovery replica las VM en otra región, y los planes de recuperación ordenan la conmutación por error con scripts y pasos manuales."
+  wrong:
+    b: "Las restauraciones tardan más y no ofrecen una conmutación por error orquestada."
+    c: "Protegen dentro de una región."
+    d: "No es una conmutación por error orquestada de las VM."

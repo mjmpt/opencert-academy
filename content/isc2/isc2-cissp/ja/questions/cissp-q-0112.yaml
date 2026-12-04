@@ -1,0 +1,16 @@
+id: cissp-q-0112
+exam: isc2-cissp
+lang: ja
+scenario: "社員が、友人を入れるためにゲートの上からIDカードを渡しています。"
+question: "これを防ぐ管理策はどれですか。"
+options:
+  - { id: a, text: "IDカード番号を長くする" }
+  - { id: b, text: "照明を明るくする" }
+  - { id: c, text: "入退室管理システムでアンチパスバックを設定する" }
+  - { id: d, text: "掲示を増やす" }
+explanation:
+  correct: "アンチパスバックは、退室の記録がないIDカードでの再入室を拒否します。"
+  wrong:
+    a: "無関係です。"
+    b: "抑止にはなりますが、防止はできません。"
+    d: "抑止のみです。"

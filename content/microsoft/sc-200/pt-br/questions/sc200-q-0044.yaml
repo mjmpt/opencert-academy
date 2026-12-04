@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: pt-br
+scenario: "Uma investigação automatizada em um dispositivo lista um arquivo suspeito como evidência, com veredito \"suspeito\" e uma ação pendente."
+question: "Onde o analista aprova ou rejeita a correção?"
+options:
+  - { id: a, text: "Na Política de Grupo do dispositivo" }
+  - { id: b, text: "Na Action center" }
+  - { id: c, text: "No Purview Audit" }
+  - { id: d, text: "Na galeria de pastas de trabalho" }
+explanation:
+  correct: "As ações de correção pendentes das investigações automatizadas são aprovadas ou rejeitadas na Action center."
+  wrong:
+    a: "Não tem relação com o caso."
+    c: "Pesquisa de atividades."
+    d: "Visualizações."

@@ -1,0 +1,16 @@
+id: cissp-q-0069
+exam: isc2-cissp
+lang: de
+scenario: "Das RBAC eines Versicherers ist auf mehr Rollen als Mitarbeiter angewachsen, weil jede Ausnahme eine neue Rolle geschaffen hat."
+question: "Was ist die BESTE Verbesserung?"
+options:
+  - { id: a, text: "Allen Admin-Rechte geben" }
+  - { id: b, text: "Zu Discretionary Access Control wechseln" }
+  - { id: c, text: "Attributbasierte Regeln für Kontext und Ausnahmen verwenden und ein kleineres Rollenset beibehalten" }
+  - { id: d, text: "Zugriffsüberprüfungen einstellen" }
+explanation:
+  correct: "ABAC bewältigt feingranulare und kontextabhängige Entscheidungen ohne Rollenexplosion."
+  wrong:
+    a: "Verletzt Least Privilege."
+    b: "Schwerer zentral zu verwalten."
+    d: "Hebt die Kontrolle auf."

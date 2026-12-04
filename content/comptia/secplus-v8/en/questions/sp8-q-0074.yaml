@@ -1,0 +1,31 @@
+id: sp8-q-0074
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC automated account disabling for phishing victims. A bug in the playbook disabled 300 accounts after one false alert, and only one engineer understands the script."
+question: "Which automation risks does this show?"
+options:
+  - { id: a, text: "Employee retention and workforce multiplication" }
+  - { id: b, text: "Single point of failure and ongoing supportability" }
+  - { id: c, text: "Enforcing baselines" }
+  - { id: d, text: "Standard infrastructure configuration" }
+answer: [b]
+explanation:
+  correct: "One faulty playbook affected many accounts, and dependence on one person makes it hard to support and fix."
+  wrong:
+    a: "Those are benefits."
+    c: "That is a benefit."
+    d: "That is a benefit."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    title: "What is Microsoft Sentinel? (Microsoft Learn)"
+    checked: 2026-11-25
+    expect: ["SIEM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

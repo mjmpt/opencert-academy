@@ -1,0 +1,16 @@
+id: ace-q-0066
+exam: gcp-ace
+lang: ja
+scenario: "ユーザーが、「IAM の設定は正しく見える」のにもかかわらず、あるバケットを表示できないと言っています。"
+question: "どのツールが、権限が不足している理由を説明しますか。"
+options:
+  - { id: a, text: "Cloud Shell" }
+  - { id: b, text: "Billing のレポート" }
+  - { id: c, text: "Policy Troubleshooter" }
+  - { id: d, text: "Cloud Monitoring" }
+explanation:
+  correct: "Policy Troubleshooter は、プリンシパルがある権限を持っているかどうか、またその理由を評価します。"
+  wrong:
+    a: "ターミナルです。"
+    b: "コストのためのものです。"
+    d: "メトリクスのためのものです。"

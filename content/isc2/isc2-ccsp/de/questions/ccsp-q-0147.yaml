@@ -1,0 +1,16 @@
+id: ccsp-q-0147
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen strebt für das nächste Jahr eine ISO/IEC 27001-Zertifizierung an und weiß nicht, wie weit seine aktuellen Kontrollen vom Standard entfernt sind."
+question: "Was sollte es zuerst tun?"
+options:
+  - { id: a, text: "Sofort das Zertifizierungsaudit buchen" }
+  - { id: b, text: "Neue Werkzeuge kaufen" }
+  - { id: c, text: "Eine Gap-Analyse gegenüber den Anforderungen des Standards durchführen" }
+  - { id: d, text: "Eine Pressemitteilung schreiben" }
+explanation:
+  correct: "Eine Gap-Analyse vergleicht die aktuelle Praxis mit den Anforderungen und bildet die Grundlage für den Verbesserungsplan."
+  wrong:
+    a: "Führt voraussichtlich zum Nichtbestehen."
+    b: "Ohne die Lücken zu kennen."
+    d: "Verfrüht."

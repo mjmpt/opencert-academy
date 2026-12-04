@@ -1,0 +1,16 @@
+id: dva-q-0062
+exam: dva-c02
+lang: ko
+scenario: "새 Lambda 버전은 5분 동안 트래픽의 10퍼센트를 받고, 경보가 울리지 않으면 그다음 모든 트래픽을 받아야 합니다."
+question: "어떤 SAM DeploymentPreference 유형이 맞습니까?"
+options:
+  - { id: a, text: "Linear10PercentEvery1Minute" }
+  - { id: b, text: "AllAtOnce" }
+  - { id: c, text: "Canary10Percent5Minutes" }
+  - { id: d, text: "Linear10PercentEvery10Minutes" }
+explanation:
+  correct: "카나리 유형은 먼저 소량의 트래픽을 옮기고, 간격이 지난 뒤 나머지를 옮깁니다. Canary10Percent5Minutes는 5분 동안 10퍼센트입니다."
+  wrong:
+    a: "1분마다 10퍼센트씩, 10단계에 걸쳐 이동합니다."
+    b: "모든 트래픽을 한 번에 이동합니다."
+    d: "여러 단계에 걸쳐 훨씬 오래 걸립니다."

@@ -1,0 +1,16 @@
+id: ccsp-q-0052
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Bestelldatenbank benötigt eine Recovery Time Objective von 15 Minuten und nahezu keinen Datenverlust, falls ein Rechenzentrum ausfällt."
+question: "Welcher Entwurf passt am besten?"
+options:
+  - { id: a, text: "Nächtliche Backups, die in eine andere Region kopiert werden" }
+  - { id: b, text: "Synchrone Replikation über Availability Zones hinweg mit automatischem Failover" }
+  - { id: c, text: "Wöchentliche Snapshots, die in derselben Zone gespeichert werden" }
+  - { id: d, text: "Ein Cold Standby, der nach einem Ausfall per Skript aufgebaut wird" }
+explanation:
+  correct: "Synchrone Replikation zwischen Zonen hält den RPO nahe null und automatisches Failover erfüllt einen kurzen RTO."
+  wrong:
+    a: "Bis zu einem Tag Datenverlust und langsame Wiederherstellung."
+    c: "Dieselbe Ausfalldomäne und hoher Datenverlust."
+    d: "Zu langsam für 15 Minuten."

@@ -1,0 +1,16 @@
+id: aplus-q-0047
+exam: aplus
+lang: de
+scenario: "Ein Hypervisor meldet, dass die Hardware-Virtualisierung auf einem neuen Desktop nicht verfügbar ist."
+options:
+  - { id: a, text: "In der UEFI-Firmware (Intel VT-x oder AMD-V)" }
+  - { id: b, text: "Im Geräte-Manager" }
+  - { id: c, text: "Im Router" }
+  - { id: d, text: "In der Datenträgerverwaltung" }
+question: "Wo wird sie aktiviert?"
+explanation:
+  correct: "CPU-Virtualisierungserweiterungen werden in den Firmware-Einstellungen eingeschaltet."
+  wrong:
+    b: "Nicht dort."
+    c: "Unerheblich."
+    d: "Unerheblich."

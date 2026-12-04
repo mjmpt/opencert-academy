@@ -1,0 +1,16 @@
+id: cc-q-0023
+exam: isc2-cc
+lang: es
+scenario: "El equipo de seguridad informa a la junta: \"El cortafuegos bloqueó 1,2 millones de ataques este mes\"."
+question: "¿Por qué es una métrica de efectividad débil?"
+options:
+  - { id: a, text: "Los cortafuegos no registran el tráfico bloqueado" }
+  - { id: b, text: "Cuenta la actividad, no si los controles logran su objetivo" }
+  - { id: c, text: "Las juntas prefieren el detalle técnico" }
+  - { id: d, text: "Informar cada mes es demasiado frecuente" }
+explanation:
+  correct: "Las métricas de efectividad muestran si un control funciona frente a una meta, como aplicar los parches críticos a tiempo. Los conteos de bloqueos brutos pueden subir o bajar por muchas razones."
+  wrong:
+    a: "Sí lo registran."
+    c: "Las juntas necesitan un significado para el negocio."
+    d: "La frecuencia no es el problema."

@@ -1,0 +1,16 @@
+id: aplus-q-0078
+exam: aplus
+lang: de
+scenario: "Ein Laptop mit einem USB-C-Ladegerät meldet \"Netzbetrieb, wird nicht aufgeladen\", wenn anspruchsvolle Software ausgeführt wird."
+question: "Was ist die wahrscheinliche Ursache?"
+options:
+  - { id: a, text: "Falsches Tastaturlayout" }
+  - { id: b, text: "WLAN-Interferenz" }
+  - { id: c, text: "Beschädigung des Displaykabels" }
+  - { id: d, text: "Die Wattzahl des Ladegeräts ist zu niedrig für die Last" }
+explanation:
+  correct: "USB-PD-Ladegeräte müssen genügend Leistung für die Last des Laptops liefern."
+  wrong:
+    a: "Steht in keinem Zusammenhang."
+    b: "Steht in keinem Zusammenhang."
+    c: "Steht in keinem Zusammenhang."

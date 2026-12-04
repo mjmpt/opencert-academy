@@ -1,0 +1,16 @@
+id: ccsp-q-0125
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "管理员通过 SSH 连接到 Linux VM，且所有服务器上的 SSH 均面向互联网开放。"
+question: "哪种访问设计更为安全合理？"
+options:
+  - { id: a, text: "关闭面向互联网的 SSH，改用具备即时访问与日志记录功能的堡垒机或云服务提供商会话服务" }
+  - { id: b, text: "将 SSH 端口更改为 2222" }
+  - { id: c, text: "所有管理员共用同一个密钥" }
+  - { id: d, text: "为方便起见允许密码登录" }
+explanation:
+  correct: "集中化、可记录日志且有时限的管理员访问能够降低暴露面，并保留完整的审计线索。"
+  wrong:
+    b: "这仅属于隐匿式安全。"
+    c: "这会破坏问责制。"
+    d: "这会削弱访问控制。"

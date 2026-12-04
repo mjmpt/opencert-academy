@@ -1,0 +1,31 @@
+id: az900-q-0112
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Engineering PCs must map a network drive in Azure using SMB."
+question: "Which storage service fits?"
+options:
+  - { id: a, text: "Azure Blobs" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Azure Tables" }
+answer: [b]
+explanation:
+  correct: "Azure Files offers managed file shares over SMB and NFS."
+  wrong:
+    a: "Object storage over HTTPS."
+    c: "Messages."
+    d: "NoSQL records."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
+    title: "Introduction to Azure Storage (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Azure Files"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

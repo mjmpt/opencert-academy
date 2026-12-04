@@ -1,0 +1,16 @@
+id: cc-q-0079
+exam: isc2-cc
+lang: es
+scenario: "Un servidor usa un espejo RAID 1. El ransomware cifra sus archivos."
+question: "¿Por qué RAID no ayuda en este caso?"
+options:
+  - { id: a, text: "El espejo copia de inmediato los archivos cifrados a ambos discos; es redundancia, no una copia de seguridad" }
+  - { id: b, text: "RAID siempre falla frente al ransomware" }
+  - { id: c, text: "RAID solo protege el tráfico de red" }
+  - { id: d, text: "RAID 1 no tiene redundancia" }
+explanation:
+  correct: "La redundancia protege contra la falla de componentes; las copias de seguridad protegen contra la corrupción y la pérdida de datos."
+  wrong:
+    b: "Funciona como fue diseñado."
+    c: "Protege contra la falla de discos."
+    d: "Replica los datos."

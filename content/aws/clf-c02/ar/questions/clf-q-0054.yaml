@@ -1,0 +1,17 @@
+id: clf-q-0054
+exam: clf-c02
+lang: ar
+scenario: "لاحظت شركة أن مثيل EC2 في حساب عميل آخر يرسل رسائل مزعجة (spam) إلى خوادم البريد الخاصة بها."
+question: "إلى أي جهة يجب على الشركة الإبلاغ عن ذلك؟"
+options:
+  - { id: a, text: "فريق AWS Trust and Safety" }
+  - { id: b, text: "مدير الحساب التقني (TAM) الخاص بها" }
+  - { id: c, text: "بائعو AWS Marketplace" }
+  - { id: d, text: "AWS Partner Network" }
+answer: [a]
+explanation:
+  correct: "يتولى فريق AWS Trust and Safety التعامل مع بلاغات إساءة استخدام موارد AWS، مثل الرسائل المزعجة أو الهجمات."
+  wrong:
+    b: "يدعم مدير الحساب التقني حسابك الخاص، بينما توجه بلاغات إساءة الاستخدام إلى Trust and Safety."
+    c: "يقدم بائعو Marketplace البرمجيات ولا يتعاملون مع بلاغات إساءة الاستخدام."
+    d: "APN هي شبكة الشركاء وليست قناة للإبلاغ عن إساءة الاستخدام."

@@ -1,0 +1,31 @@
+id: ace-q-0016
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "VMs in a private subnet without external IPs must download operating system updates from the internet."
+question: "What should be configured?"
+options:
+  - { id: a, text: "An external IP on each VM" }
+  - { id: b, text: "VPC Network Peering" }
+  - { id: c, text: "Cloud NAT for the subnet's region" }
+  - { id: d, text: "Private DNS zone" }
+answer: [c]
+explanation:
+  correct: "Cloud NAT gives outbound internet access to VMs without external IPs, without allowing inbound connections."
+  wrong:
+    a: "Exposes every VM."
+    b: "Peering connects VPCs, not the internet."
+    d: "DNS does not provide internet egress."
+sources:
+  - url: https://cloud.google.com/nat/docs/overview
+    title: "Cloud NAT overview"
+    checked: 2026-11-22
+    expect: ["cloud nat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0039
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "风险委员会希望了解云端风险是否正在上升。"
+question: "安全经理应当提供什么？"
+options:
+  - { id: a, text: "所有云资源的清单" }
+  - { id: b, text: "供应商营销材料" }
+  - { id: c, text: "带有阈值和趋势的关键风险指标（KRI）" }
+  - { id: d, text: "一次性的渗透测试结果" }
+explanation:
+  correct: "带有阈值的 KRI 能够反映风险变化方向并触发处置行动。"
+  wrong:
+    a: "并非风险度量指标。"
+    b: "并非有效证据。"
+    d: "仅反映某一时间点的情况。"

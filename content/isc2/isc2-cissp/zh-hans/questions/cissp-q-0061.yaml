@@ -1,0 +1,16 @@
+id: cissp-q-0061
+exam: isc2-cissp
+lang: zh-hans
+scenario: "两处办公地点需要一条加密隧道，用于在各自的网关之间保护完整的 IP 数据包。"
+question: "哪种 IPsec 配置符合需求？"
+options:
+  - { id: a, text: "隧道模式下的 ESP" }
+  - { id: b, text: "传输模式下的 AH" }
+  - { id: c, text: "隧道模式下的 AH" }
+  - { id: d, text: "仅用于两台笔记本电脑之间的传输模式 ESP" }
+explanation:
+  correct: "ESP 提供机密性和完整性；隧道模式在网关之间封装整个数据包。"
+  wrong:
+    b: "AH 不提供机密性。"
+    c: "同样不提供机密性。"
+    d: "传输模式在主机之间保护的是载荷。"

@@ -1,0 +1,31 @@
+id: sp8-q-0076
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document states: \"Data at rest must use AES with 256-bit keys, and TLS 1.2 or higher is required in transit.\""
+question: "Which type of artifact is this?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Guideline" }
+  - { id: c, text: "Policy" }
+  - { id: d, text: "Procedure" }
+answer: [a]
+explanation:
+  correct: "A standard sets specific, measurable requirements that support a policy."
+  wrong:
+    b: "Guidelines are recommendations, not mandatory requirements."
+    c: "Policies state intent at a high level, without specific algorithms."
+    d: "Procedures give step-by-step instructions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-25
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

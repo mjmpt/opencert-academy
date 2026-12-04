@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: zh-hant
+scenario: "一家新創公司的正式環境工作負載，需要 AWS 工程師提供全天候 24 小時技術支援，但不需要技術客戶經理。公司希望選擇目前最低、且符合需求的方案。"
+question: "它應該選擇哪一種支援方案？"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "Business Support+ 是目前提供全天候 24 小時技術支援，並可直接聯絡 AWS 工程師的方案。指定的 TAM 從 Enterprise Support 開始提供。"
+  wrong:
+    a: "Basic 不包含技術支援案件。"
+    c: "它包含 TAM，超出此需求所需。"
+    d: "這是最高等級，遠超此需求所需。"

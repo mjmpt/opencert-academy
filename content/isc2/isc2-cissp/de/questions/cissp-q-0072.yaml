@@ -1,0 +1,16 @@
+id: cissp-q-0072
+exam: isc2-cissp
+lang: de
+scenario: "Administratoren benötigen Domain-Admin-Rechte nur wenige Male im Monat."
+question: "Welcher Ansatz ist AM BESTEN?"
+options:
+  - { id: a, text: "Dauerhafte Domain-Admin-Rechte für alle Administratoren" }
+  - { id: b, text: "Just-in-time-Rechteerhöhung über Privileged Access Management mit Genehmigung und Aufzeichnung" }
+  - { id: c, text: "Ein einziges Domain-Admin-Passwort gemeinsam nutzen" }
+  - { id: d, text: "Das Domain-Admin-Konto für E-Mails verwenden" }
+explanation:
+  correct: "JIT-Zugriff gewährt Privilegien nur bei Bedarf und protokolliert deren Nutzung."
+  wrong:
+    a: "Zu viele dauerhafte Privilegien."
+    c: "Keine Nachvollziehbarkeit."
+    d: "Erhöht das Risiko."

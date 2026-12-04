@@ -1,0 +1,16 @@
+id: cissp-q-0082
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在一次经授权的测试中，测试人员发现了一款被许多公司使用的商业产品存在缺陷。"
+question: "最符合道德的下一步是什么？"
+options:
+  - { id: a, text: "立即公开利用代码" }
+  - { id: b, text: "出售该缺陷" }
+  - { id: c, text: "私下向厂商报告，并商定披露时间表" }
+  - { id: d, text: "置之不理" }
+explanation:
+  correct: "协调披露给予厂商时间在细节公开前完成修复。"
+  wrong:
+    a: "在修复之前就让所有用户暴露在风险之中。"
+    b: "这不道德。"
+    d: "这会让用户继续面临风险。"

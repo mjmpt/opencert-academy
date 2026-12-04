@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: zh-hans
+scenario: "部署在 VM 上的 Web 应用必须在平均 CPU 较高时自动添加实例，并在负载下降时删除实例。"
+question: "应使用什么？"
+options:
+  - { id: a, text: "可用性集" }
+  - { id: b, text: "带自动缩放规则的虚拟机规模集" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "规模集用于管理一组相同的 VM，并可根据指标或计划进行自动缩放。"
+  wrong:
+    a: "可用性集不支持自动缩放。"
+    c: "资源锁用于阻止更改。"
+    d: "Azure Bastion 用于远程访问。"

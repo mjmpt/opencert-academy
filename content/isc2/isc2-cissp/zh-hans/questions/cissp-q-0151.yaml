@@ -1,0 +1,16 @@
+id: cissp-q-0151
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个服务器机房的灭火系统必须保护设备，并避免水损。该机房仅偶尔有人值守。"
+question: "通常更推荐哪一种方案？"
+options:
+  - { id: a, text: "湿式喷淋系统（Wet pipe sprinklers）" }
+  - { id: b, text: "哈龙（Halon）" }
+  - { id: c, text: "洁净气体灭火系统，并配有报警和供工作人员撤离的时间" }
+  - { id: d, text: "仅配备便携式 A 类灭火器" }
+explanation:
+  correct: "洁净气体系统灭火时不会留下水渍。在释放灭火剂之前发出的报警，使工作人员可以先行撤离。"
+  wrong:
+    a: "水会损坏设备。"
+    b: "在大多数地区，新系统已禁止使用。"
+    d: "对这个机房来说灭火能力不足。"

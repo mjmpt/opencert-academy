@@ -1,0 +1,31 @@
+id: jn-q-0059
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Facilities staff will cut power to a server room in 15 minutes for electrical work."
+question: "What should the engineer do on the Junos routers first?"
+options:
+  - { id: a, text: "Pull the power cords, because Junos recovers automatically" }
+  - { id: b, text: "Run request system reboot" }
+  - { id: c, text: "Run commit confirmed" }
+  - { id: d, text: "Run request system halt or request system power-off and wait for the halt message" }
+answer: [d]
+explanation:
+  correct: "A graceful halt or power-off closes files safely before power is removed."
+  wrong:
+    a: "Cutting power without a halt risks file system damage."
+    b: "The device would reboot and then lose power during operation."
+    c: "This is a configuration feature."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-monitoring-tools.html
+    title: "Junos OS monitoring tools (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["ping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

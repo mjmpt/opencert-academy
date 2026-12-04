@@ -1,0 +1,17 @@
+id: clf-q-0068
+exam: clf-c02
+lang: ar
+scenario: "يحتاج مسؤول نظام يستخدم حاسوبا محمولا مستعارا إلى تنفيذ بضعة أوامر AWS CLI فورا ولا يمكنه تثبيت أي برامج."
+question: "أي خيار يناسب هذا الموقف؟"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "مجموعات التغيير في AWS CloudFormation (change sets)" }
+  - { id: d, text: "حزمة AWS SDK" }
+answer: [b]
+explanation:
+  correct: "AWS CloudShell هي واجهة سطر أوامر داخل المتصفح تتضمن AWS CLI جاهزا ومسجل الدخول بصلاحيات مستخدم وحدة التحكم."
+  wrong:
+    a: "هو اتصال شبكة وليس سطر أوامر."
+    c: "تعاين مجموعات التغيير تحديثات المكدس."
+    d: "حزم SDK هي مكتبات لكتابة شيفرة التطبيقات."

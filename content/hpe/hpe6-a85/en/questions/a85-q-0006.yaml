@@ -1,0 +1,31 @@
+id: a85-q-0006
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which item belongs in a low-level design rather than a high-level design?"
+question: "Choose one."
+options:
+  - { id: a, text: "\"Use role-based access\"" }
+  - { id: b, text: "\"Provide redundant uplinks\"" }
+  - { id: c, text: "\"Use cloud management\"" }
+  - { id: d, text: "\"VLAN 30, 10.1.30.0/24, gateway 10.1.30.1, ports 1-24 on A-F2-AS1\"" }
+answer: [d]
+explanation:
+  correct: "The LLD contains exact values: VLAN IDs, subnets, gateways and port assignments."
+  wrong:
+    a: "That is design intent."
+    b: "That is design intent."
+    c: "That is an architectural choice."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918 (IETF)"
+    checked: 2026-11-22
+    expect: ["10.0.0.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

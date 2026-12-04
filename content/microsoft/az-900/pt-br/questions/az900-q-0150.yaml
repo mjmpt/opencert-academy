@@ -1,0 +1,16 @@
+id: az900-q-0150
+exam: az-900
+lang: pt-br
+scenario: "Um Owner tenta apagar um grupo de recursos que tem um bloqueio CanNotDelete."
+question: "O que acontece?"
+options:
+  - { id: a, text: "Os Owners passam por cima dos bloqueios" }
+  - { id: b, text: "O grupo é apagado depois de 7 dias" }
+  - { id: c, text: "Só os recursos sem tags são apagados" }
+  - { id: d, text: "A exclusão falha até que alguém com permissão remova o bloqueio" }
+explanation:
+  correct: "Os bloqueios valem para todos os usuários, inclusive os Owners, e precisam ser removidos primeiro."
+  wrong:
+    a: "Os bloqueios valem para todos."
+    b: "Não existe esse prazo."
+    c: "Não é assim que os bloqueios funcionam."

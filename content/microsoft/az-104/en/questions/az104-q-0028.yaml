@@ -1,0 +1,31 @@
+id: az104-q-0028
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web tier on Azure VMs must keep running if an entire datacenter in the region fails."
+question: "Which option provides this?"
+options:
+  - { id: a, text: "An availability set" }
+  - { id: b, text: "A larger VM size" }
+  - { id: c, text: "A single VM with Premium SSD" }
+  - { id: d, text: "Deploy VMs across availability zones" }
+answer: [d]
+explanation:
+  correct: "Availability zones are physically separate datacenters within a region."
+  wrong:
+    a: "Protects within one datacenter."
+    b: "No redundancy."
+    c: "Single instance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability
+    title: "Availability options for Azure Virtual Machines (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["availability zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

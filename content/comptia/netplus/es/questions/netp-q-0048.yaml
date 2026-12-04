@@ -1,0 +1,16 @@
+id: netp-q-0048
+exam: netplus
+lang: es
+scenario: "El tráfico de almacenamiento entre los hipervisores y un arreglo iSCSI es lento, y se descartan tramas grandes en un conmutador."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Tramas jumbo (MTU más grande) configuradas en los hosts pero no en todos los conmutadores de la ruta" }
+  - { id: b, text: "Demasiadas VLAN" }
+  - { id: c, text: "El presupuesto de PoE" }
+  - { id: d, text: "El tiempo de concesión de DHCP" }
+explanation:
+  correct: "Una incompatibilidad de MTU hace que se descarten las tramas grandes; la MTU debe coincidir de extremo a extremo."
+  wrong:
+    b: "No es causa de descarte de tramas grandes."
+    c: "No tiene relación."
+    d: "No tiene relación."

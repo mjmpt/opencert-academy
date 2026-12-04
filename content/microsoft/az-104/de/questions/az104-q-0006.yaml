@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: de
+scenario: "Eine Rolle wird auf einer Verwaltungsgruppe zugewiesen, die drei Abonnements enthält."
+question: "Wo gilt die Zuweisung?"
+options:
+  - { id: a, text: "Nur für das Verwaltungsgruppenobjekt" }
+  - { id: b, text: "Nur für das erste Abonnement" }
+  - { id: c, text: "Für alle Abonnements, Ressourcengruppen und Ressourcen unter dieser Verwaltungsgruppe" }
+  - { id: d, text: "Nur für Ressourcen, die nach der Zuweisung erstellt werden" }
+explanation:
+  correct: "Azure RBAC-Zuweisungen werden an alle untergeordneten Bereiche vererbt."
+  wrong:
+    a: "Zuweisungen werden nach unten vererbt."
+    b: "So funktioniert Vererbung nicht."
+    d: "Gilt für vorhandene und neue Ressourcen."

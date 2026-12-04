@@ -1,0 +1,16 @@
+id: saa-q-0074
+exam: saa-c03
+lang: pt-br
+scenario: "Uma fazenda de renderização tolera interrupções e precisa rodar com o menor custo possível."
+question: "Qual opção se encaixa?"
+options:
+  - { id: a, text: "Instâncias On-Demand" }
+  - { id: b, text: "Instâncias dedicadas" }
+  - { id: c, text: "Instâncias Spot em vários tipos de instância" }
+  - { id: d, text: "Reserved Instances por 3 anos" }
+explanation:
+  correct: "O Spot oferece descontos grandes para trabalhos que podem ser interrompidos; diversifique os tipos."
+  wrong:
+    a: "Sem desconto."
+    b: "Mais caro."
+    d: "Para cargas constantes."

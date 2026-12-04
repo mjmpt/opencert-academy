@@ -1,0 +1,16 @@
+id: aplus-q-0073
+exam: aplus
+lang: ja
+scenario: "発表者が会議室のディスプレイに接続したところ、「No signal」と表示されました。"
+question: "最初に何を確認すべきですか。"
+options:
+  - { id: a, text: "ディスプレイの入力ソースとノートPCのプロジェクションモード (Win + P)" }
+  - { id: b, text: "ディスプレイを交換する" }
+  - { id: c, text: "BIOSを更新する" }
+  - { id: d, text: "Wi-Fiチャンネルを変更する" }
+explanation:
+  correct: "入力ソースの選択とプロジェクションモードの確認により、ほとんどの「信号なし」の問題が解決します。"
+  wrong:
+    b: "時期尚早です。"
+    c: "無関係です。"
+    d: "無関係です。"

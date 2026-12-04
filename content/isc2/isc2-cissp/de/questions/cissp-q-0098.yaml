@@ -1,0 +1,16 @@
+id: cissp-q-0098
+exam: isc2-cissp
+lang: de
+scenario: "Bei einer Firewall-Überprüfung fallen viele Regeln ohne Verantwortlichen sowie eine während eines Ausfalls hinzugefügte \"Allow Any\"-Regel auf."
+question: "Was ist die BESTE Maßnahme?"
+options:
+  - { id: a, text: "Sie belassen, da nichts kaputtgegangen ist" }
+  - { id: b, text: "Alle Regeln auf einmal löschen" }
+  - { id: c, text: "Weitere Regeln oben hinzufügen" }
+  - { id: d, text: "Ungenutzte oder zu weit gefasste Regeln über das Change Management prüfen und entfernen und dabei Default Deny beibehalten" }
+explanation:
+  correct: "Regelmäßige, kontrollierte Regelprüfungen halten Firewalls wirksam und im Einklang mit Default Deny."
+  wrong:
+    a: "Das Risiko bleibt bestehen."
+    b: "Könnte einen Ausfall verursachen."
+    c: "Erhöht die Komplexität."

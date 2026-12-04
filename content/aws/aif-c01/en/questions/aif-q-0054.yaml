@@ -1,0 +1,31 @@
+id: aif-q-0054
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants to use foundation models from several providers through one API, with no servers or GPUs to manage."
+question: "Which AWS service fits?"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "Amazon EC2 with self-installed models" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock is a fully managed service that provides foundation models from AWS and other providers through a single API."
+  wrong:
+    a: "Ground Truth labels training data."
+    b: "That requires managing infrastructure, which the company wants to avoid."
+    d: "Trusted Advisor checks account best practices."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "What is Amazon Bedrock?"
+    checked: 2026-11-24
+    expect: ["amazon bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

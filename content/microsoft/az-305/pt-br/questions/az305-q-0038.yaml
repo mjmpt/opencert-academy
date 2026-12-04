@@ -1,0 +1,16 @@
+id: az305-q-0038
+exam: az-305
+lang: pt-br
+scenario: "Um aplicativo global precisa aceitar gravações em todas as regiões, mesmo durante a queda de uma região."
+question: "Qual configuração do Cosmos DB atende?"
+options:
+  - { id: a, text: "Uma única região de gravação com consistência forte" }
+  - { id: b, text: "Várias regiões com gravações em múltiplas regiões habilitadas" }
+  - { id: c, text: "Uma região com zonas" }
+  - { id: d, text: "Consistência forte com gravações em múltiplas regiões" }
+explanation:
+  correct: "As gravações em múltiplas regiões permitem que todas as regiões aceitem gravações, o que oferece a maior disponibilidade de escrita."
+  wrong:
+    a: "As gravações param nas outras regiões se a região de gravação falhar."
+    c: "Não sobrevive à queda de uma região."
+    d: "Não é uma combinação suportada."

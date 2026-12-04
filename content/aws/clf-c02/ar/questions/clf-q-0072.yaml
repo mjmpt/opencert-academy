@@ -1,0 +1,17 @@
+id: clf-q-0072
+exam: clf-c02
+lang: ar
+scenario: "يريد فريق تطوير رفع شيفرة تطبيق الويب الخاص به بحيث تتولى AWS توفير المثيلات وموازن الحمل والتوسع، مع إبقاء القدرة على رؤية تلك الموارد."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+answer: [b]
+explanation:
+  correct: "تنشر Elastic Beanstalk وتدير المنصة الخاصة بالشيفرة المرفوعة، بما في ذلك السعة وموازنة الحمل والتوسع."
+  wrong:
+    a: "تسجل CloudTrail نشاط استدعاءات API."
+    c: "تشغل EKS عناقيد Kubernetes وسيتعين على الفريق إدارة أعباء عمل العنقود."
+    d: "تشغل Batch مهام الحوسبة الدفعية."

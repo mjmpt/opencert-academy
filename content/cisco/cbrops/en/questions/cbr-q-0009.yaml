@@ -1,0 +1,31 @@
+id: cbr-q-0009
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user enters a password on a phishing site. The attacker's login fails because of MFA, and a later attempt is blocked by conditional access."
+question: "Which strategy does this show?"
+options:
+  - { id: a, text: "Security through obscurity" }
+  - { id: b, text: "Single point of control" }
+  - { id: c, text: "Defense in depth" }
+  - { id: d, text: "Separation of duties" }
+answer: [c]
+explanation:
+  correct: "Defense in depth uses several independent layers so that one failed control does not lead to a breach."
+  wrong:
+    a: "Nothing relied on hiding design details."
+    b: "Several controls acted."
+    d: "That splits tasks between people."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defense_in_depth
+    title: "Defense-in-depth (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["defense-in-depth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

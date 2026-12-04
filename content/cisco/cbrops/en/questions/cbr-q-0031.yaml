@@ -1,0 +1,31 @@
+id: cbr-q-0031
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The web server's connection table fills with half-open TCP connections from thousands of addresses. Users cannot connect."
+question: "Which attack is this?"
+options:
+  - { id: a, text: "ARP spoofing" }
+  - { id: b, text: "SQL injection" }
+  - { id: c, text: "Distributed SYN flood" }
+  - { id: d, text: "DNS tunneling" }
+answer: [c]
+explanation:
+  correct: "Many sources sending SYNs without completing the handshake exhaust the connection table: a DDoS SYN flood."
+  wrong:
+    a: "That redirects LAN traffic."
+    b: "That targets a database through input."
+    d: "That hides data in DNS."
+sources:
+  - url: https://attack.mitre.org/techniques/T1498/
+    title: "Network Denial of Service, technique T1498 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["denial of service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

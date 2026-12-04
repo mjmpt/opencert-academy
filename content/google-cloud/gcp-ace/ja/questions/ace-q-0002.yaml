@@ -1,0 +1,16 @@
+id: ace-q-0002
+exam: gcp-ace
+lang: ja
+scenario: "開発者が新しいプロジェクトで Compute Engine コマンドを実行したところ、API が使用されていないか無効になっているというエラーが発生しました。"
+question: "何をすべきですか。"
+options:
+  - { id: a, text: "プロジェクトで Compute Engine API を有効にする" }
+  - { id: b, text: "開発者に Owner ロールを付与する" }
+  - { id: c, text: "新しい請求先アカウントを作成する" }
+  - { id: d, text: "プロジェクトを別のフォルダーへ移動する" }
+explanation:
+  correct: "各 Google Cloud サービス API はプロジェクトごとに有効にする必要があります (例: gcloud services enable compute.googleapis.com)。"
+  wrong:
+    b: "IAM 権限によって API が自動的に有効になることはありません。"
+    c: "表示されているのは請求に関するエラーではありません。"
+    d: "フォルダーの配置では API は有効になりません。"

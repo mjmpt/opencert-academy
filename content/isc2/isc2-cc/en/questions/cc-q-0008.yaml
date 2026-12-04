@@ -1,0 +1,31 @@
+id: cc-q-0008
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security manager is choosing a framework to organize the program. Leadership wants accountability and oversight to be explicit."
+question: "Which NIST Cybersecurity Framework 2.0 function addresses this most directly?"
+options:
+  - { id: a, text: "Identify" }
+  - { id: b, text: "Protect" }
+  - { id: c, text: "Respond" }
+  - { id: d, text: "Govern" }
+answer: [d]
+explanation:
+  correct: "CSF 2.0 added the Govern function, which covers strategy, roles, policy and oversight."
+  wrong:
+    a: "Identify covers understanding assets and risks."
+    b: "Protect covers safeguards."
+    c: "Respond covers incident actions."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

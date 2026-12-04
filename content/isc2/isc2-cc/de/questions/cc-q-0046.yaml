@@ -1,0 +1,16 @@
+id: cc-q-0046
+exam: isc2-cc
+lang: de
+scenario: "Mitarbeitende melden, dass Dateien auf einem freigegebenen Netzlaufwerk verschlüsselt werden und Lösegeldforderungen erscheinen."
+question: "Was hat für das Incident-Response-Team nach Bestätigung des Vorfalls höchste Priorität?"
+options:
+  - { id: a, text: "Alle Dateien aus dem Backup wiederherstellen" }
+  - { id: b, text: "Den Lessons-Learned-Bericht verfassen" }
+  - { id: c, text: "Die Ausbreitung eindämmen, indem betroffene Systeme isoliert werden" }
+  - { id: d, text: "Die Lösegeldforderungen löschen" }
+explanation:
+  correct: "Die Eindämmung erfolgt vor der Beseitigung und Wiederherstellung. Isolieren Sie infizierte Systeme vom Netzwerk, um die Ausbreitung zu stoppen."
+  wrong:
+    a: "Eine Wiederherstellung vor der Eindämmung birgt das Risiko einer erneuten Infektion."
+    b: "Dieser Schritt steht am Ende der Vorfallbehandlung."
+    d: "Das vernichtet Beweise und stoppt die Ausbreitung nicht."

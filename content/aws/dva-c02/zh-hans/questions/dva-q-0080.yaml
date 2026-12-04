@@ -1,0 +1,17 @@
+id: dva-q-0080
+exam: dva-c02
+lang: zh-hans
+scenario: "开发人员为第三方 API 编写了一个客户端，该 API 有时会返回 503 错误，并且该 API 从超时时间为 10 秒的 Lambda 函数中被调用。"
+question: "哪两项实践能使客户端更具弹性？（选择两项。）"
+options:
+  - { id: a, text: "使用带有指数退避（exponential backoff）和抖动（jitter）的重试机制，并限制尝试次数" }
+  - { id: b, text: "立即且无限期地重试，直到成功" }
+  - { id: c, text: "将 HTTP 客户端超时时间设置为低于函数超时时间" }
+  - { id: d, text: "将函数超时时间增加到 15 分钟" }
+  - { id: e, text: "禁用 TLS 以加快调用速度" }
+explanation:
+  correct: "带有退避机制的有限重试可处理瞬态错误，且短于函数超时时间的客户端超时可留出干净失败的时间。"
+  wrong:
+    b: "会耗尽函数超时时间并增加负载。"
+    d: "掩盖了问题并让用户等待。"
+    e: "不安全且与 503 错误无关。"

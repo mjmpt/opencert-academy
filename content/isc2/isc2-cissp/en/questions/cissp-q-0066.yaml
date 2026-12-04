@@ -1,0 +1,31 @@
+id: cissp-q-0066
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A login requires a password and a security question."
+question: "Is this multi-factor authentication?"
+options:
+  - { id: a, text: "Yes, because there are two steps" }
+  - { id: b, text: "Yes, if the answer is long" }
+  - { id: c, text: "No, both are something you know" }
+  - { id: d, text: "No, because security questions are biometrics" }
+answer: [c]
+explanation:
+  correct: "MFA needs factors from different categories: know, have, are."
+  wrong:
+    a: "Steps are not factors."
+    b: "Length does not change the factor type."
+    d: "They are knowledge."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+    title: "SP 800-63B-4, Authentication and Authenticator Management (NIST)"
+    checked: 2026-11-23
+    expect: ["authenticator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

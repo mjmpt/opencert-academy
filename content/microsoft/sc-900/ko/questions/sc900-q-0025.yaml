@@ -1,0 +1,16 @@
+id: sc900-q-0025
+exam: sc-900
+lang: ko
+scenario: "조직은 Azure 리소스가 ISO 27001 통제 항목에 얼마나 부합하는지 확인하려고 합니다."
+question: "Defender for Cloud의 어디에서 이를 추적할 수 있습니까?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "ISO 27001 표준이 할당된 규정 준수 대시보드" }
+  - { id: c, text: "Microsoft Sentinel 워크북만" }
+  - { id: d, text: "액세스 검토" }
+explanation:
+  correct: "Defender for Cloud에서 보안 표준을 할당하면 규정 준수 대시보드에 통제 항목별 상태가 표시됩니다."
+  wrong:
+    a: "Microsoft 자체 보고서를 보관합니다."
+    c: "표준 대비 보안 상태를 보여 주는 화면이 아닙니다."
+    d: "ID 거버넌스입니다."

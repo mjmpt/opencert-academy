@@ -1,0 +1,31 @@
+id: aif-q-0008
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fraud model shows 98% accuracy. Fraud is only 2% of transactions, and investigators say the model misses most fraud."
+question: "Which metric should the team look at to see how much real fraud the model catches?"
+options:
+  - { id: a, text: "Accuracy" }
+  - { id: b, text: "Recall" }
+  - { id: c, text: "Training loss" }
+  - { id: d, text: "Latency" }
+answer: [b]
+explanation:
+  correct: "Recall is the share of actual positives the model finds. On imbalanced data, accuracy can be high while recall is poor."
+  wrong:
+    a: "Accuracy is inflated by the many legitimate transactions."
+    c: "That measures fit during training, not detection in use."
+    d: "Latency is speed, not detection."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-22
+    expect: ["agentic ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

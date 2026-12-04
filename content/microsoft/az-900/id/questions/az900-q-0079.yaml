@@ -1,0 +1,16 @@
+id: az900-q-0079
+exam: az-900
+lang: id
+scenario: "Sebuah bisnis kecil kekurangan staf untuk menambal (patch) server dan melindungi terhadap serangan jaringan."
+question: "Manfaat keamanan awan mana yang paling membantu?"
+options:
+  - { id: a, text: "Penyedia mengambil alih tanggung jawab atas data bisnis" }
+  - { id: b, text: "PaaS dan SaaS memindahkan penambalan ke penyedia, dan penyedia menawarkan perlindungan bawaan seperti perlindungan DDoS" }
+  - { id: c, text: "Keamanan tidak lagi diperlukan di awan" }
+  - { id: d, text: "Sumber daya awan tidak dapat diserang" }
+explanation:
+  correct: "Dengan PaaS dan SaaS, penyedia menambal lebih banyak bagian tumpukan, dan awan menawarkan alat keamanan platform."
+  wrong:
+    a: "Data tetap menjadi tanggung jawab pelanggan."
+    c: "Keamanan selalu dibagikan."
+    d: "Mereka bisa diserang."

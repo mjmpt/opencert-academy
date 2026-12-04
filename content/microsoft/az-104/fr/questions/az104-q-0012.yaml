@@ -1,0 +1,16 @@
+id: az104-q-0012
+exam: az-104
+lang: fr
+scenario: "Un administrateur souhaite obtenir des recommandations pour arrêter ou redimensionner les machines virtuelles sous-utilisées et acheter des réservations."
+question: "Quel service fournit ces recommandations ?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Microsoft Entra ID" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Azure Advisor fournit des recommandations sur les coûts, la fiabilité, la sécurité, les performances et l'excellence opérationnelle."
+  wrong:
+    a: "Applique des règles."
+    b: "Identité."
+    c: "Accès à distance."

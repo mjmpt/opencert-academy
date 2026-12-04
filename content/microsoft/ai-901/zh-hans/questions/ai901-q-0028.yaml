@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: zh-hans
+scenario: "一个团队希望从多个合作伙伴提供的、版式各不相同的扫描理赔表中，提取理赔编号、保单号和总金额。"
+question: "应在 Content Understanding 中定义什么？"
+options:
+  - { id: a, text: "文本转语音的声音" }
+  - { id: b, text: "temperature 更高的部署" }
+  - { id: c, text: "嵌入索引" }
+  - { id: d, text: "带有架构的分析器，列出各字段及其说明" }
+explanation:
+  correct: "Content Understanding 分析器使用由已命名、有类型并带说明的字段组成的架构来提取结构化数据。"
+  wrong:
+    a: "无关。"
+    b: "这不是提取设置。"
+    c: "用于搜索。"

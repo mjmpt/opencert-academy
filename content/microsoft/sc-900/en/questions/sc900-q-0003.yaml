@@ -1,0 +1,31 @@
+id: sc900-q-0003
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A system stores a fixed-length value computed from each password instead of the password itself."
+question: "What is this technique?"
+options:
+  - { id: a, text: "Symmetric encryption" }
+  - { id: b, text: "Asymmetric encryption" }
+  - { id: c, text: "Federation" }
+  - { id: d, text: "Hashing" }
+answer: [d]
+explanation:
+  correct: "Hashing produces a one-way fixed-length value; passwords are stored as salted hashes."
+  wrong:
+    a: "Encryption can be reversed with a key."
+    b: "Also reversible with the private key."
+    c: "A trust between identity providers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

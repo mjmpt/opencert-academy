@@ -1,0 +1,16 @@
+id: ccsp-q-0107
+exam: isc2-ccsp
+lang: de
+scenario: "In einem Bedrohungsmodell verändert ein Angreifer das Rollen-Claim in einem Token, um Administratorrechte zu erlangen."
+question: "Welche STRIDE-Kategorie ist das?"
+options:
+  - { id: a, text: "Spoofing" }
+  - { id: b, text: "Repudiation" }
+  - { id: c, text: "Tampering" }
+  - { id: d, text: "Denial of Service" }
+explanation:
+  correct: "Das Verändern von Daten wie Token-Claims ist Tampering; Signaturprüfungen wirken dem entgegen. Die erlangten Rechte berühren zudem Elevation of Privilege."
+  wrong:
+    a: "Sich als eine andere Identität ausgeben."
+    b: "Eine Aktion abstreiten."
+    d: "Einen Dienst nicht verfügbar machen."

@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: fr
+scenario: "Des ressources sont balisées avec `department=marketing` ou `department=sales`, mais Cost Explorer ne peut pas regrouper les coûts par département."
+question: "Quelle est l'étape manquante la plus probable ?"
+options:
+  - { id: a, text: "Les balises doivent être écrites en majuscules" }
+  - { id: b, text: "La clé de balise doit être activée comme balise de répartition des coûts dans la console Billing and Cost Management" }
+  - { id: c, text: "Chaque département a besoin de sa propre Région AWS" }
+  - { id: d, text: "L'entreprise doit d'abord acheter un Savings Plan" }
+explanation:
+  correct: "Les balises définies par l'utilisateur n'apparaissent dans les rapports de coûts qu'après leur activation comme balises de répartition des coûts dans la console Billing and Cost Management."
+  wrong:
+    a: "La casse des balises ne détermine pas si elles apparaissent dans la facturation."
+    c: "Les Régions ne sont pas nécessaires pour répartir les coûts par département."
+    d: "Les Savings Plans n'ont aucun rapport avec le reporting des balises."

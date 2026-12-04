@@ -1,0 +1,16 @@
+id: netp-q-0102
+exam: netplus
+lang: es
+scenario: "Un técnico necesita encontrar la distancia hasta una rotura en un cable de cobre largo dentro de una pared."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "Sonda de tóner" }
+  - { id: b, text: "Conector de bucle (loopback)" }
+  - { id: c, text: "Reflectómetro en el dominio del tiempo (TDR)" }
+  - { id: d, text: "Analizador Wi-Fi" }
+explanation:
+  correct: "Un TDR envía una señal y mide las reflexiones para localizar las fallas."
+  wrong:
+    a: "Rastrea cables, pero no mide la distancia hasta las fallas."
+    b: "Prueba un puerto."
+    d: "Es inalámbrico."

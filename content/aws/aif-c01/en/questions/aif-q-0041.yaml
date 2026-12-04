@@ -1,0 +1,31 @@
+id: aif-q-0041
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model reaches 99% accuracy on its training data but only 71% on new data it has not seen."
+question: "What is the most likely problem?"
+options:
+  - { id: a, text: "Overfitting" }
+  - { id: b, text: "Underfitting" }
+  - { id: c, text: "Data drift" }
+  - { id: d, text: "Hallucination" }
+answer: [a]
+explanation:
+  correct: "High training performance with much lower performance on unseen data means the model memorized the training data instead of generalizing: overfitting."
+  wrong:
+    b: "An underfit model performs poorly on training data as well."
+    c: "Drift happens after deployment when production data changes; this gap appears at evaluation time."
+    d: "Hallucination describes generative models producing unsupported content, not a classification gap."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+    title: "Metrics and validation (Amazon SageMaker Autopilot)"
+    checked: 2026-11-24
+    expect: ["overfitting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

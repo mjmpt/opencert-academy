@@ -1,0 +1,31 @@
+id: ccna-q-0029
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A routing table line reads: O 172.16.0.0/16 [110/3] via 10.1.1.2."
+question: "What do 110 and 3 mean?"
+options:
+  - { id: a, text: "Administrative distance 110 and metric 3" }
+  - { id: b, text: "Metric 110 and hop count 3" }
+  - { id: c, text: "Process ID 110 and area 3" }
+  - { id: d, text: "Age 110 seconds and 3 paths" }
+answer: [a]
+explanation:
+  correct: "The bracket shows [administrative distance/metric]."
+  wrong:
+    b: "The first number is AD."
+    c: "These are not shown that way."
+    d: "Age is shown separately."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-22
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

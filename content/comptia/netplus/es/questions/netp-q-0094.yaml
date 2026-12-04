@@ -1,0 +1,16 @@
+id: netp-q-0094
+exam: netplus
+lang: es
+scenario: "Los conmutadores nuevos todavía tienen contraseñas de administrador predeterminadas y Telnet habilitado."
+question: "¿Qué práctica lo corrige?"
+options:
+  - { id: a, text: "Endurecimiento del dispositivo (hardening)" }
+  - { id: b, text: "Agregación de enlaces" }
+  - { id: c, text: "QoS" }
+  - { id: d, text: "Troncalización de VLAN" }
+explanation:
+  correct: "El endurecimiento elimina los valores predeterminados, desactiva los servicios inseguros y aplica configuraciones seguras."
+  wrong:
+    b: "Agrupa enlaces."
+    c: "Prioriza el tráfico."
+    d: "Transporta VLAN."

@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司让其在 AWS 上的开发服务器整夜和每个周末都保持运行，尽管开发人员仅在工作日的上午 8 点到下午 6 点工作。"
+question: "哪项变更能最直接地降低成本？"
+options:
+  - { id: a, text: "为每台服务器购买三年期 Reserved Instance" }
+  - { id: b, text: "安排服务器在非工作时间自动停止" }
+  - { id: c, text: "将服务器迁移到 Dedicated Hosts" }
+  - { id: d, text: "启用 AWS Shield Advanced" }
+explanation:
+  correct: "在按需付费定价模式下，在无人使用时停止实例可以消除大部分计算成本。自动化是云经济学的核心组成部分。"
+  wrong:
+    a: "承诺方案会为您可能根本不需要的运行时长提供折扣。"
+    c: "Dedicated Hosts 用于许可证和合规性要求，成本更高。"
+    d: "Shield Advanced 用于 DDoS 防护，不是节省成本的措施。"

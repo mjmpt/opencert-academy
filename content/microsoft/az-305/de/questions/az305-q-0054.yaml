@@ -1,0 +1,16 @@
+id: az305-q-0054
+exam: az-305
+lang: de
+scenario: "400 TB Archivdaten müssen in Azure Blob Storage gelangen, aber die Internetleitung hat 500 Mbit/s und ist ausgelastet."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "AzCopy über das Internet" }
+  - { id: b, text: "Azure-Data-Box-Geräte" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Standort-zu-Standort-VPN" }
+explanation:
+  correct: "Data Box versendet verschlüsselte Geräte für große Offline-Übertragungen, wenn das Netzwerk zu langsam ist."
+  wrong:
+    a: "Würde Monate dauern."
+    c: "Synchronisiert Freigaben, keine einmalige Massenübertragung offline."
+    d: "Dieselbe Bandbreitenbegrenzung."

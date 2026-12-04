@@ -1,0 +1,16 @@
+id: clf-q-0070
+exam: clf-c02
+lang: de
+scenario: "Ein Medienunternehmen in Los Angeles benötigt Latenzen im einstelligen Millisekundenbereich für Videoschnitt-Workstations, die AWS-Compute nahe seiner Büros nutzen."
+question: "Welche Infrastrukturoption passt dazu?"
+options:
+  - { id: a, text: "AWS Local Zones" }
+  - { id: b, text: "AWS Outposts" }
+  - { id: c, text: "Eine zusätzliche Availability Zone in einer entfernten Region" }
+  - { id: d, text: "Nur Amazon CloudFront Edge-Caching" }
+explanation:
+  correct: "Local Zones platzieren AWS-Compute und -Speicher in großen Ballungsräumen nahe bei den Benutzern für sehr geringe Latenz."
+  wrong:
+    b: "Outposts installieren AWS-Hardware in Ihrem eigenen Rechenzentrum."
+    c: "Eine entfernte Region erhöht die Latenz."
+    d: "CloudFront speichert Inhalte zwischen; es führt nicht die Rechenleistung für den Videoschnitt aus."

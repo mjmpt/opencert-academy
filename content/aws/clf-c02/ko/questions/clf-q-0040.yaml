@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: ko
+scenario: "IT 팀은 여러 계정에 걸쳐 EBS 볼륨, RDS 데이터베이스, EFS 파일 시스템의 백업 일정과 보존 기간을 한곳에서 정의하고 싶어 합니다."
+question: "어떤 서비스를 사용해야 합니까?"
+options:
+  - { id: a, text: "S3 Lifecycle 규칙" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backup은 여러 AWS 서비스의 백업을 중앙에서 관리하고 자동화하며, 백업 계획과 보존 규칙을 제공합니다."
+  wrong:
+    a: "수명 주기 규칙은 S3 객체를 옮기거나 만료시킵니다. EBS나 RDS를 백업하지는 않습니다."
+    b: "Storage Gateway는 온프레미스 시스템을 클라우드 스토리지에 연결합니다."
+    d: "Config는 구성을 기록하며, 백업을 만들지 않습니다."

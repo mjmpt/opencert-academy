@@ -1,0 +1,31 @@
+id: cbr-q-0126
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The SIEM shows 300 Windows events with ID 4625 for one account in five minutes."
+question: "What do these events mean?"
+options:
+  - { id: a, text: "Successful logons" }
+  - { id: b, text: "Account created" }
+  - { id: c, text: "Scheduled task created" }
+  - { id: d, text: "Failed logon attempts" }
+answer: [d]
+explanation:
+  correct: "Event 4625 records a failed logon. Many in a short time suggest password guessing."
+  wrong:
+    a: "That is 4624."
+    b: "That is 4720."
+    c: "That is 4698."
+sources:
+  - url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+    title: "Event 4625, An account failed to log on (Microsoft Learn)"
+    checked: 2026-11-25
+    expect: ["an account failed to log on"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

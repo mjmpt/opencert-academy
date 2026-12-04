@@ -1,0 +1,16 @@
+id: cc-q-0063
+exam: isc2-cc
+lang: de
+scenario: "Ein Dokument listet nummerierte Schritte auf, um die Konten ausscheidender Mitarbeitender zu deaktivieren."
+question: "Worum handelt es sich dabei?"
+options:
+  - { id: a, text: "Ein Verfahren" }
+  - { id: b, text: "Eine Richtlinie" }
+  - { id: c, text: "Eine Leitlinie" }
+  - { id: d, text: "Eine Verordnung" }
+explanation:
+  correct: "Verfahren enthalten verbindliche Schritt-für-Schritt-Anweisungen."
+  wrong:
+    b: "Dafür ist das Dokument zu detailliert."
+    c: "Die Schritte sind hier verbindlich."
+    d: "Eine Verordnung ist ein externes Gesetz."

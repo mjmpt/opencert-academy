@@ -1,0 +1,16 @@
+id: az900-q-0115
+exam: az-900
+lang: zh-hant
+scenario: "應用程式必須能夠在主要區域關閉時，持續從第二個區域讀取資料，而不需要等待容錯移轉。"
+question: "哪一項選項最符合需求？"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "GRS" }
+  - { id: d, text: "RA-GRS 或 RA-GZRS" }
+explanation:
+  correct: "具備讀取權限的異地備援選項允許隨時從次要區域進行讀取。"
+  wrong:
+    a: "單一資料中心。"
+    b: "單一區域。"
+    c: "在容錯移轉之前無法讀取次要區域。"

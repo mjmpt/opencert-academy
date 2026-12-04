@@ -1,0 +1,31 @@
+id: cissp-q-0063
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contractor left a month ago. Their VPN account was disabled, but their badge still opens the building."
+question: "What is the BEST long-term fix?"
+options:
+  - { id: a, text: "Ask guards to remember former contractors" }
+  - { id: b, text: "Drive physical and logical access from one identity lifecycle tied to HR records" }
+  - { id: c, text: "Change all door locks monthly" }
+  - { id: d, text: "Disable badges only once a year" }
+answer: [b]
+explanation:
+  correct: "Converging physical and logical access on one joiner, mover, leaver process removes all access together."
+  wrong:
+    a: "Not reliable."
+    c: "Costly and does not fix the process."
+    d: "Leaves long gaps."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/access_control
+    title: "Access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

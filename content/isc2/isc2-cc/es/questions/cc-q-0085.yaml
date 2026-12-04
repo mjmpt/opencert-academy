@@ -1,0 +1,16 @@
+id: cc-q-0085
+exam: isc2-cc
+lang: es
+scenario: "Un tablero muestra \"sistemas expuestos a internet con fallas críticas de más de 30 días\"."
+question: "¿Qué tipo de indicador es este?"
+options:
+  - { id: a, text: "Una métrica de apariencia" }
+  - { id: b, text: "Un indicador clave de riesgo (KRI)" }
+  - { id: c, text: "Solo una medida bruta" }
+  - { id: d, text: "Una guía" }
+explanation:
+  correct: "Los KRI advierten de que la exposición al riesgo está aumentando."
+  wrong:
+    a: "Impulsa una acción."
+    c: "Tiene contexto y umbral."
+    d: "No es un documento."

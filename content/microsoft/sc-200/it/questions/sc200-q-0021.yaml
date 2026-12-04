@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: it
+scenario: "Un'applicazione interna invia eventi JSON tramite la Logs Ingestion API, e i dati richiedono una tabella propria nel workspace."
+question: "Qual è il formato del nome della tabella?"
+options:
+  - { id: a, text: "Il nome deve iniziare con Microsoft" }
+  - { id: b, text: "Qualsiasi nome senza suffisso" }
+  - { id: c, text: "Il nome deve terminare con _LOG" }
+  - { id: d, text: "Una tabella personalizzata il cui nome termina con _CL" }
+explanation:
+  correct: "Le tabelle di log personalizzate in un workspace di Log Analytics usano il suffisso _CL."
+  wrong:
+    a: "Riservato alle tabelle integrate."
+    b: "Le tabelle personalizzate richiedono un suffisso."
+    c: "Non è la convenzione."

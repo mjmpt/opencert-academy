@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: zh-hans
+scenario: "一个客服助手每次的措辞都略有不同，有时还会添加公司不希望出现的创造性细节。"
+question: "哪项参数调整最有帮助？"
+options:
+  - { id: a, text: "增大 max tokens" }
+  - { id: b, text: "降低 temperature" }
+  - { id: c, text: "只增大 frequency penalty" }
+  - { id: d, text: "删除系统消息" }
+explanation:
+  correct: "降低 temperature 会让输出更集中、更一致。"
+  wrong:
+    a: "这只允许更长的回答。"
+    c: "这会减少重复，而不是减少创造性。"
+    d: "这会删除模型应遵循的规则。"

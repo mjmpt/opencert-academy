@@ -1,0 +1,174 @@
+---
+id: dva-l-2.2
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+lang: en
+title: "AWS KMS: keys, envelope encryption and key policies"
+summary: KMS key types, key policies and grants, the Encrypt and GenerateDataKey calls, envelope encryption, encryption context and rotation.
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+    title: "AWS Key Management Service concepts"
+    checked: 2026-11-23
+    expect: ["kms key", "data key"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+    title: "Cryptographic details of AWS KMS"
+    checked: 2026-11-23
+    expect: ["envelope encryption"]
+  - url: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+    title: "Encrypt (AWS KMS API reference)"
+    checked: 2026-11-23
+    expect: ["4,096 bytes"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-11-23
+    expect: ["key policy"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+    title: "Encryption context (AWS KMS)"
+    checked: 2026-11-23
+    expect: ["encryption context"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotating AWS KMS keys"
+    checked: 2026-11-23
+    expect: ["rotation period"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
+
+## Scenario
+
+A health-tech application stores patient documents in S3 and a few small tokens in DynamoDB. The auditor asks three questions: who can decrypt this data, can you prove each decryption was by an authorized service, and what happens when a key is rotated? A developer tried to encrypt a 2 MB file by calling the KMS `Encrypt` API directly and got an error. You will learn how KMS keys work, why large data needs envelope encryption, and how key policies decide access.
+
+## What you need to know
+
+### KMS keys
+
+AWS Key Management Service (KMS) creates and controls cryptographic keys. The main resource is the **KMS key** (formerly called customer master key, CMK). The key material never leaves KMS unencrypted: you send data to KMS to encrypt or decrypt it and KMS checks permissions and logs the call in CloudTrail.
+
+| Kind | Who manages | Notes |
+|---|---|---|
+| **AWS owned keys** | AWS, shared across accounts | Invisible to you, free, no audit control |
+| **AWS managed keys** (`aws/s3`, `aws/dynamodb`) | AWS, in your account | Created by a service when you first use encryption, rotated by AWS on a fixed schedule, key policy not editable |
+| **Customer managed keys** | You | You control the key policy, rotation, enable and disable, aliases and deletion. Small monthly cost plus request charges |
+
+Key types: **symmetric** (AES-256-GCM, the default, used by most services, one key for encrypt and decrypt) and **asymmetric** (RSA or elliptic-curve key pairs for sign and verify or encrypt outside AWS, where the public key can be downloaded). Keys can also be **HMAC** keys. You refer to a key by its ARN, key id or an **alias** (`alias/app-data`), and an alias lets you swap the underlying key without changing code.
+
+### Direct encryption and the 4 KB limit
+
+`kms:Encrypt` encrypts up to **4,096 bytes** of plaintext directly. That fits a password or a small token, not a document. For larger data you use envelope encryption.
+
+### Envelope encryption
+
+**Envelope encryption** encrypts your data with a **data key** and then encrypts that data key with a KMS key. Steps:
+
+1. Call `GenerateDataKey` with the KMS key id. KMS returns the data key **twice**: a **plaintext** copy and a copy **encrypted under the KMS key**.
+2. Encrypt your data locally with the plaintext data key (for example AES-256).
+3. **Discard** the plaintext key from memory. Store the **encrypted data key** next to the ciphertext.
+4. To decrypt: send the encrypted data key to `Decrypt`, receive the plaintext key, decrypt the data locally.
+
+Why it matters: the large data never travels to KMS, performance is good, each object can have its own key, and only the small key is ever protected by KMS. AWS services do this for you (S3 SSE-KMS, EBS, RDS, DynamoDB). The **AWS Encryption SDK** and the AWS Database Encryption SDK implement it in your application. `GenerateDataKeyWithoutPlaintext` returns only the encrypted copy, for keys you will need later.
+
+### Key policies and access control
+
+Every KMS key has exactly one **key policy**, a resource-based policy. Access to a KMS key is controlled **primarily by the key policy**. IAM policies can grant KMS permissions **only if the key policy allows it**, usually through a statement that gives the account root principal access (this enables IAM policies to take effect). A statement with the specific principals is the stricter approach. Therefore a role with `kms:Decrypt` in its IAM policy still fails with `AccessDeniedException` if the key policy does not allow the account or role to use IAM policies, or does not name it. Typical separation of duties: key administrators (create, rotate, disable) are different from key users (`Encrypt`, `Decrypt`, `GenerateDataKey`).
+
+**Grants** are a programmatic, temporary, narrow way to delegate use of a key to a principal (AWS services use grants, for example EBS attaching an encrypted volume). A grant can be retired or revoked.
+
+**Condition keys** such as `kms:ViaService` (the key can be used only through a given service, such as S3 in a Region) and `kms:EncryptionContext:*` restrict usage.
+
+### Encryption context
+
+An **encryption context** is a set of non-secret key-value pairs you pass on `Encrypt` and `Decrypt`. It is bound cryptographically to the ciphertext (as additional authenticated data), so decryption fails unless the **same** context is provided. It appears in CloudTrail logs and can be used in policy conditions. Use it to tie ciphertext to its purpose, for example `{"tenant":"acme","table":"patients"}`, so a ciphertext copied from one record or tenant cannot be decrypted for another.
+
+### Rotation, disabling and deletion
+
+- **Automatic rotation** of a customer managed symmetric key creates new key material on a schedule (the rotation period, a year by default and configurable) while keeping the same key id and ARN. Old material is kept to decrypt older data, so you do **not** re-encrypt. **On-demand rotation** is also available. AWS managed keys rotate automatically on AWS's schedule.
+- Asymmetric keys, HMAC keys and keys with imported material do not support automatic rotation.
+- **Disabling** a key blocks use immediately and is reversible. **Deletion** is scheduled with a waiting period of 7 to 30 days, and is irreversible after that, so all data under that key becomes unreadable. Use disable first.
+
+### Multi-Region keys
+
+Multi-Region keys have the same key id and material in several Regions, so data encrypted in one Region can be decrypted in another (global tables, disaster recovery). They are managed as primary and replica keys.
+
+## How it works in practice
+
+Create a customer managed key and an alias, then use it with the CLI v2:
+
+```bash
+KEY=$(aws kms create-key --description "patient docs" \
+  --query KeyMetadata.KeyId --output text)
+aws kms create-alias --alias-name alias/patient-docs --target-key-id "$KEY"
+aws kms enable-key-rotation --key-id "$KEY"
+
+# small secret, direct encrypt (max 4,096 bytes)
+aws kms encrypt --key-id alias/patient-docs \
+  --plaintext fileb://token.txt \
+  --encryption-context tenant=acme \
+  --query CiphertextBlob --output text | base64 --decode > token.enc
+```
+
+Envelope encryption for a large file in Python, using `cryptography` for the local AES step:
+
+```python
+import os, boto3
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+kms = boto3.client("kms")
+ctx = {"tenant": "acme", "doc": "contract-7"}
+
+# encrypt
+dk = kms.generate_data_key(KeyId="alias/patient-docs", KeySpec="AES_256",
+                           EncryptionContext=ctx)
+nonce = os.urandom(12)
+ciphertext = AESGCM(dk["Plaintext"]).encrypt(nonce, open("big.pdf", "rb").read(), None)
+blob = {"edk": dk["CiphertextBlob"], "nonce": nonce, "data": ciphertext}
+del dk["Plaintext"]                                   # drop the plaintext key
+
+# decrypt
+key = kms.decrypt(CiphertextBlob=blob["edk"], EncryptionContext=ctx)["Plaintext"]
+plain = AESGCM(key).decrypt(blob["nonce"], blob["data"], None)
+```
+
+If the second `decrypt` call uses a different `EncryptionContext`, KMS refuses it with `InvalidCiphertextException`. The key policy statement for the application role, limited to S3 use:
+
+```json
+{
+  "Sid": "AllowAppUse",
+  "Effect": "Allow",
+  "Principal": {"AWS": "arn:aws:iam::111122223333:role/patient-api"},
+  "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+  "Resource": "*",
+  "Condition": {"StringEquals": {"kms:ViaService": "s3.eu-west-1.amazonaws.com"}}
+}
+```
+
+The auditor's answers: who can decrypt is visible in the key policy plus IAM, each call is logged in CloudTrail with the principal and the encryption context, and rotation changes only the key material, so nothing is re-encrypted.
+
+## Common pitfalls
+
+- **Calling `Encrypt` on large payloads.** The limit is 4,096 bytes. Use `GenerateDataKey` and envelope encryption.
+- **Keeping the plaintext data key.** Use it, then discard it. Store only the encrypted key.
+- **IAM allows, but the key policy does not.** KMS evaluates the key policy first. Add the principal or the root statement.
+- **Deleting a key that still protects data.** Data becomes unrecoverable. Disable first, wait, then delete.
+- **Different encryption context at decrypt time.** It fails by design. Store or reconstruct the same context.
+- **Expecting rotation to re-encrypt data.** It does not. Old material stays available for decryption.
+- **Throttling on high-volume direct KMS calls.** Cache data keys, or use S3 Bucket Keys for SSE-KMS, to cut request volume.
+
+## Exam focus
+
+- Choose between AWS owned, AWS managed and customer managed keys from control and audit needs.
+- Explain envelope encryption and identify when `GenerateDataKey` is required (data over 4 KB).
+- Diagnose `AccessDeniedException` between IAM policy and key policy.
+- Use encryption context to bind ciphertext to a purpose, and rotation, disable and scheduled deletion correctly.
+- Use `kms:ViaService` and grants to limit key use.
+
+## Summary
+
+- KMS keeps key material inside the service. Customer managed keys give the most control.
+- `Encrypt` handles up to 4,096 bytes. Larger data uses envelope encryption with a data key.
+- The key policy is the primary access control and must allow IAM-based access where used.
+- Encryption context adds authenticated, logged metadata that must match on decrypt.
+- Rotation keeps the key id and old material. Deletion has a waiting period of 7 to 30 days.

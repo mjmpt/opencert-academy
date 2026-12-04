@@ -1,0 +1,31 @@
+id: dva-q-0064
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ECS service behind an Application Load Balancer needs releases that can be switched back within seconds."
+question: "Which deployment approach fits best?"
+options:
+  - { id: a, text: "In-place rolling update with no extra tasks" }
+  - { id: b, text: "CodeDeploy blue/green with two target groups" }
+  - { id: c, text: "All at once on EC2" }
+  - { id: d, text: "Manual task replacement" }
+answer: [b]
+explanation:
+  correct: "ECS blue/green keeps the original task set behind its target group, so rollback is a traffic switch."
+  wrong:
+    a: "Rollback requires another rolling update."
+    c: "Not an ECS strategy and causes downtime."
+    d: "Slow and error-prone."
+sources:
+  - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+    title: "Working with deployments in CodeDeploy"
+    checked: 2026-11-24
+    expect: ["in-place", "blue/green"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

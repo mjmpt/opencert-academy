@@ -1,0 +1,16 @@
+id: saa-q-0077
+exam: saa-c03
+lang: fr
+scenario: "Des instances privées envoient des téraoctets par jour vers S3 via des passerelles NAT."
+question: "Qu'est-ce qui réduit le plus les coûts ?"
+options:
+  - { id: a, text: "Ajouter un point de terminaison VPC de passerelle S3 et y acheminer les sous-réseaux privés" }
+  - { id: b, text: "Ajouter davantage de passerelles NAT" }
+  - { id: c, text: "Déplacer les instances vers des sous-réseaux publics" }
+  - { id: d, text: "Activer Transfer Acceleration" }
+explanation:
+  correct: "Les points de terminaison de passerelle pour S3 évitent les frais de traitement NAT."
+  wrong:
+    b: "Davantage de coûts."
+    c: "Ajoute de l'exposition."
+    d: "Ajoute des coûts."

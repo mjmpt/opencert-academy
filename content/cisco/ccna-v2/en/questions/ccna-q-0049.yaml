@@ -1,0 +1,31 @@
+id: ccna-q-0049
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which wildcard mask matches all hosts in 10.10.0.0/16?"
+question: "Choose one."
+options:
+  - { id: a, text: "255.255.0.0" }
+  - { id: b, text: "0.0.0.255" }
+  - { id: c, text: "0.0.255.255" }
+  - { id: d, text: "0.255.255.255" }
+answer: [c]
+explanation:
+  correct: "The wildcard is the inverse of the mask: 255.255.0.0 becomes 0.0.255.255."
+  wrong:
+    a: "That is the subnet mask, not the wildcard."
+    b: "That matches a /24."
+    d: "That matches a /8."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (IETF)"
+    checked: 2026-11-22
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

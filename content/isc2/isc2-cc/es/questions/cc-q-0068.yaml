@@ -1,0 +1,16 @@
+id: cc-q-0068
+exam: isc2-cc
+lang: es
+scenario: "Una PC antigua de laboratorio no puede ejecutar cifrado, así que se mantiene desconectada en una sala cerrada con un registro de uso."
+question: "¿Qué tipo de control son la sala cerrada y el registro?"
+options:
+  - { id: a, text: "Disuasivo" }
+  - { id: b, text: "Solo detectivo" }
+  - { id: c, text: "Directivo" }
+  - { id: d, text: "Compensatorio" }
+explanation:
+  correct: "Un control compensatorio ofrece una protección similar cuando el control principal no es posible."
+  wrong:
+    a: "Su propósito principal es ofrecer una protección sustituta."
+    b: "También impide el acceso."
+    c: "No es el término correcto aquí."

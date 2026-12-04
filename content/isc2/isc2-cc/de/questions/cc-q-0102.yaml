@@ -1,0 +1,16 @@
+id: cc-q-0102
+exam: isc2-cc
+lang: de
+scenario: "Ein Gerät befindet sich inline am Netzwerkrand und blockiert Datenverkehr, der mit Exploit-Signaturen übereinstimmt."
+question: "Worum handelt es sich dabei?"
+options:
+  - { id: a, text: "Ein IDS" }
+  - { id: b, text: "Ein Honeypot" }
+  - { id: c, text: "Ein IPS" }
+  - { id: d, text: "Ein Proxy-Cache" }
+explanation:
+  correct: "Ein Intrusion Prevention System (IPS) blockiert schädlichen Datenverkehr direkt inline."
+  wrong:
+    a: "Ein IDS erzeugt lediglich Warnmeldungen."
+    b: "Ein Honeypot ist ein Locksystem zur Erkennung von Angreifern."
+    d: "Ein Proxy-Cache beschleunigt den Webzugriff."

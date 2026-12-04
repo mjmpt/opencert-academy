@@ -1,0 +1,23 @@
+id: az900-q-0009
+exam: az-900
+lang: es
+scenario: >
+  Un grupo industrial tiene 40 suscripciones de Azure, una por fábrica. Seguridad
+  quiere las mismas reglas de acceso y directivas en todas las suscripciones,
+  incluidas las que se creen el año que viene, sin asignarlas 40 veces.
+question: >
+  ¿Dónde deben asignarse las reglas?
+options:
+  - { id: a, text: "En cada grupo de recursos de todas las suscripciones" }
+  - { id: b, text: "En un grupo de administración que contenga todas las suscripciones de las fábricas" }
+  - { id: c, text: "En las cuentas de almacenamiento de cada fábrica" }
+  - { id: d, text: "En una sola suscripción, que luego las aplica a las otras 39" }
+explanation:
+  correct: >
+    Los grupos de administración están por encima de las suscripciones. El acceso y
+    las directivas asignados a un grupo de administración los heredan todas sus
+    suscripciones, incluidas las que se añadan después.
+  wrong:
+    a: "Asignar en cada grupo de recursos es el trabajo repetido que seguridad quiere evitar."
+    c: "Las cuentas de almacenamiento son recursos individuales. Las reglas en ellas no llegan a nada más."
+    d: "Las suscripciones no pasan asignaciones a otras suscripciones. La herencia solo baja."

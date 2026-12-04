@@ -1,0 +1,31 @@
+id: cissp-q-0071
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An employee who changed departments three times still holds rights from every previous job."
+question: "What is this, and what prevents it?"
+options:
+  - { id: a, text: "Separation of duties; prevented by job rotation" }
+  - { id: b, text: "Least privilege; prevented by longer passwords" }
+  - { id: c, text: "Federation; prevented by SAML" }
+  - { id: d, text: "Privilege creep; prevented by removing old access on moves and regular access reviews" }
+answer: [d]
+explanation:
+  correct: "Privilege creep comes from movers keeping old rights. Mover processes and reviews remove them."
+  wrong:
+    a: "Rotation can cause it."
+    b: "Not related."
+    c: "Not related."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

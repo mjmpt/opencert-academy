@@ -1,0 +1,16 @@
+id: az305-q-0011
+exam: az-305
+lang: de
+scenario: "Ein Unternehmen möchte Richtlinien und RBAC gleichzeitig auf alle Produktionsabonnements anwenden und eine andere Gruppe von Vorgaben auf Sandbox-Abonnements."
+question: "Welche Struktur sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Eine Ressourcengruppe pro Umgebung" }
+  - { id: b, text: "Verwaltungsgruppen für Produktion und Sandbox, mit Richtlinien und Rollen, die auf jeder Verwaltungsgruppe zugewiesen werden" }
+  - { id: c, text: "Nur Tags" }
+  - { id: d, text: "Ein Abonnement für alles" }
+explanation:
+  correct: "Verwaltungsgruppen ordnen Abonnements. Richtlinien und Rollenzuweisungen auf einer Verwaltungsgruppe werden an alle Abonnements darunter vererbt."
+  wrong:
+    a: "Gruppen können sich nicht über Abonnements erstrecken."
+    c: "Tags setzen keine Richtlinien durch und gewähren keinen Zugriff."
+    d: "Vermischt die Umgebungen und begrenzt die Steuerung."

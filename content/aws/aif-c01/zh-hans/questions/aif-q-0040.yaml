@@ -1,0 +1,16 @@
+id: aif-q-0040
+exam: aif-c01
+lang: zh-hans
+scenario: "一个文档处理模型处理每个大型扫描文件需要长达 8 分钟。请求全天陆续到达，调用方可以稍后从 Amazon S3 获取结果。"
+question: "哪种 SageMaker AI 推理选项最合适？"
+options:
+  - { id: a, text: "实时推理" }
+  - { id: b, text: "Batch Transform" }
+  - { id: c, text: "无服务器推理" }
+  - { id: d, text: "异步推理" }
+explanation:
+  correct: "异步推理会对请求进行排队，支持大负载和长时间处理，并将结果写入 Amazon S3 以便稍后获取。"
+  wrong:
+    a: "实时端点适合低延迟响应，不适合需要数分钟才能完成的请求。"
+    b: "Batch Transform 在单个作业中对整个数据集进行评分，而不适合白天陆续到达的单个请求。"
+    c: "无服务器推理适合短时间、间歇性的请求；长时间处理和大负载更适合异步推理。"

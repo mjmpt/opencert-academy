@@ -1,0 +1,16 @@
+id: netp-q-0043
+exam: netplus
+lang: pt-br
+scenario: "Uma pequena filial tem um único caminho até a sede, e o administrador não quer a sobrecarga de um protocolo de roteamento."
+question: "O que melhor se aplica?"
+options:
+  - { id: a, text: "BGP" }
+  - { id: b, text: "Uma rota padrão estática" }
+  - { id: c, text: "OSPF com várias áreas" }
+  - { id: d, text: "RIP com split horizon" }
+explanation:
+  correct: "Uma única rota padrão estática é simples e suficiente para um único caminho."
+  wrong:
+    a: "Exagero para um único caminho."
+    c: "Complexidade desnecessária."
+    d: "Continua sendo um protocolo para operar."

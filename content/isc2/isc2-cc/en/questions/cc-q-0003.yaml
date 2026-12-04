@@ -1,0 +1,31 @@
+id: cc-q-0003
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager approves a large refund in the finance system and later claims she never did. The system uses shared accounts and keeps no per-user logs."
+question: "Which security property is missing that would settle the dispute?"
+options:
+  - { id: a, text: "Non-repudiation" }
+  - { id: b, text: "Availability" }
+  - { id: c, text: "Confidentiality" }
+  - { id: d, text: "Privacy" }
+answer: [a]
+explanation:
+  correct: "Non-repudiation means a person cannot credibly deny an action. It needs individual authentication and a record that cannot be altered."
+  wrong:
+    b: "The system was available; the issue is proof of who acted."
+    c: "Nothing was disclosed."
+    d: "Privacy concerns personal data use, not proof of actions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/non_repudiation
+    title: "Non-repudiation (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["non-repudiation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

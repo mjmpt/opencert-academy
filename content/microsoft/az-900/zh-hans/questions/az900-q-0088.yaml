@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: zh-hans
+scenario: "团队需要一个测试实验室，每周在其中安装自定义驱动程序和特定的操作系统版本。"
+question: "哪种服务类型最合适？"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless 函数" }
+explanation:
+  correct: "IaaS 适合需要完全控制操作系统的工作负载。"
+  wrong:
+    b: "无操作系统访问权限。"
+    c: "操作系统受管理且被锁定。"
+    d: "无操作系统控制权。"

@@ -1,0 +1,16 @@
+id: clf-q-0026
+exam: clf-c02
+lang: it
+scenario: "Un'app web deve restare in funzione se un data center della sua Region AWS perde l'alimentazione."
+question: "Qual è il progetto più semplice che soddisfa questo requisito?"
+options:
+  - { id: a, text: "Eseguire istanze in due o più Availability Zone dietro un load balancer" }
+  - { id: b, text: "Eseguire un'unica istanza più grande, con più memoria" }
+  - { id: c, text: "Usare le edge location di Amazon CloudFront per eseguire il codice dell'applicazione" }
+  - { id: d, text: "Distribuire una copia in un secondo account AWS nella stessa Availability Zone" }
+explanation:
+  correct: "Le Availability Zone hanno alimentazione e rete indipendenti. Distribuire le istanze su due o più AZ mantiene l'app in funzione quando una si guasta."
+  wrong:
+    b: "Un'istanza in un unico luogo resta un singolo punto di guasto."
+    c: "CloudFront mette in cache i contenuti; non sostituisce i server applicativi."
+    d: "Un secondo account nella stessa AZ condivide lo stesso dominio di guasto."

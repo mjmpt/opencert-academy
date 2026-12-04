@@ -1,0 +1,16 @@
+id: az305-q-0019
+exam: az-305
+lang: ko
+scenario: "60TB OLTP 데이터베이스가 계속 커지고 있으며, 스토리지와 읽기 용량을 빠르게 확장해야 합니다."
+question: "어떤 서비스 계층이 적합합니까?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "Hyperscale" }
+  - { id: c, text: "4TB 제한이 있는 General Purpose" }
+  - { id: d, text: "Standard DTU" }
+explanation:
+  correct: "Hyperscale은 빠른 확장과 읽기 복제본을 갖춘 매우 큰 데이터베이스를 지원합니다."
+  wrong:
+    a: "너무 작습니다."
+    c: "스토리지 한도가 너무 낮습니다."
+    d: "이 크기를 위해 설계되지 않았습니다."

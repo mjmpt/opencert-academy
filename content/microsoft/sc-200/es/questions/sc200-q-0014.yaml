@@ -1,0 +1,16 @@
+id: sc200-q-0014
+exam: sc-200
+lang: es
+scenario: "Una tabla del espacio de trabajo de Sentinel debe conservar datos durante dos años. Las consultas interactivas solo se necesitan durante 90 días."
+question: "¿Qué configuración se utiliza?"
+options:
+  - { id: a, text: "El intervalo de tiempo del libro de trabajo" }
+  - { id: b, text: "El periodo de búsqueda retroactiva de la regla de análisis" }
+  - { id: c, text: "Retención a nivel de tabla: retención interactiva más retención total (a largo plazo)" }
+  - { id: d, text: "Transformación de la regla de recopilación de datos" }
+explanation:
+  correct: "Las tablas de Log Analytics tienen un periodo de retención interactiva y un periodo de retención total; los datos más allá de la retención interactiva permanecen en la retención a largo plazo."
+  wrong:
+    a: "Solo afecta a las vistas."
+    b: "Afecta a lo que consulta una regla."
+    d: "Da forma a los datos durante la ingesta."

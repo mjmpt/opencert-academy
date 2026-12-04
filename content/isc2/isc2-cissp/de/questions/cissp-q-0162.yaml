@@ -1,0 +1,16 @@
+id: cissp-q-0162
+exam: isc2-cissp
+lang: de
+scenario: "Ein Prüfer möchte eine Bestätigung über die Kontrollen eines Cloud-Anbieters über einen Zeitraum von zwölf Monaten und nicht nur an einem einzigen Tag."
+question: "Welcher Bericht sollte angefordert werden?"
+options:
+  - { id: a, text: "Ein SOC 2 Type II-Bericht" }
+  - { id: b, text: "Ein SOC 2 Type I-Bericht" }
+  - { id: c, text: "Ein SOC 1 Type I-Bericht" }
+  - { id: d, text: "Das Marketing-Whitepaper des Anbieters" }
+explanation:
+  correct: "Ein Type-II-Bericht prüft die betriebliche Wirksamkeit von Kontrollen über einen Zeitraum. Type I beschreibt das Design zu einem bestimmten Zeitpunkt."
+  wrong:
+    b: "Nur eine Stichtagsbetrachtung."
+    c: "Finanzkontrollen zu einem bestimmten Zeitpunkt."
+    d: "Keine unabhängige Bestätigung."

@@ -1,0 +1,16 @@
+id: clf-q-0026
+exam: clf-c02
+lang: fr
+scenario: "Une application web doit rester disponible si un centre de données de sa Région AWS perd son alimentation électrique."
+question: "Quelle est la conception la plus simple qui répond à cette exigence ?"
+options:
+  - { id: a, text: "Exécuter des instances dans deux zones de disponibilité ou plus, derrière un équilibreur de charge" }
+  - { id: b, text: "Exécuter une seule instance plus grande, avec davantage de mémoire" }
+  - { id: c, text: "Utiliser des points de présence Amazon CloudFront pour exécuter le code de l'application" }
+  - { id: d, text: "Déployer une copie dans un second compte AWS, dans la même zone de disponibilité" }
+explanation:
+  correct: "Les zones de disponibilité disposent d'une alimentation électrique et d'un réseau indépendants. Répartir les instances sur deux zones de disponibilité ou plus maintient l'application en service quand l'une d'elles tombe en panne."
+  wrong:
+    b: "Une instance unique à un seul endroit reste un point de défaillance unique."
+    c: "CloudFront met en cache le contenu ; il ne remplace pas les serveurs d'application."
+    d: "Un second compte dans la même zone de disponibilité partage le même domaine de panne."

@@ -1,0 +1,16 @@
+id: ccsp-q-0023
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Auftragnehmer entwickelt ein Bürgerportal; die Behörde benötigt testbare Sicherheitsanforderungen."
+question: "Welcher Standard hilft bei deren Definition?"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "ISO/IEC 20000-1" }
+  - { id: c, text: "COSO" }
+  - { id: d, text: "FIPS 140-3" }
+explanation:
+  correct: "ASVS liefert Verifizierungsanforderungen in Stufen, die in Verträge und Tests aufgenommen werden können."
+  wrong:
+    b: "Servicemanagement."
+    c: "Interne Kontrolle für die Finanzberichterstattung."
+    d: "Kryptografische Module."

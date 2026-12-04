@@ -1,0 +1,16 @@
+id: dva-q-0007
+exam: dva-c02
+lang: es
+scenario: "Una REST API en API Gateway debe rechazar las solicitudes que no incluyan un campo JSON obligatorio antes de invocar la función de Lambda del backend, para ahorrar coste."
+question: "¿Qué debe configurar el desarrollador?"
+options:
+  - { id: a, text: "Un Lambda authorizer que analice el cuerpo" }
+  - { id: b, text: "Un plan de uso con una clave de API" }
+  - { id: c, text: "Validación de solicitudes con un modelo en el método" }
+  - { id: d, text: "Una función de CloudFront" }
+explanation:
+  correct: "Los validadores de solicitudes de API Gateway comprueban los parámetros obligatorios y el cuerpo contra un modelo de esquema JSON, y devuelven 400 sin llamar al backend."
+  wrong:
+    a: "Los authorizers gestionan la identidad y, además, cuestan una invocación."
+    b: "Controla el acceso y las cuotas, no el contenido del cuerpo."
+    d: "No forma parte del método de API Gateway y añade otro servicio."

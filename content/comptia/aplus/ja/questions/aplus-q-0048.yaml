@@ -1,0 +1,16 @@
+id: aplus-q-0048
+exam: aplus
+lang: ja
+scenario: "電源ケーブルを抜くたびに、PC の日付と時刻および一部のファームウェア設定が失われます。"
+question: "何を交換すべきですか。"
+options:
+  - { id: a, text: "電源ユニット" }
+  - { id: b, text: "CPU" }
+  - { id: c, text: "RAM" }
+  - { id: d, text: "CMOS バッテリー" }
+explanation:
+  correct: "コイン型電池 (CMOS バッテリー) は、PC に電力が供給されていない間もリアルタイムクロックと設定を保持します。"
+  wrong:
+    a: "電力供給には影響しますが、設定の保持には影響しません。"
+    b: "無関係です。"
+    c: "無関係です。"

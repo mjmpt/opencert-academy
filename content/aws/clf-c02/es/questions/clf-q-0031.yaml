@@ -1,0 +1,20 @@
+id: clf-q-0031
+exam: clf-c02
+lang: es
+scenario: >
+  Una codificación de vídeo se ejecuta varias horas cada noche y está limitada por la velocidad de la CPU.
+question: >
+  ¿Qué familia de instancias EC2 encaja mejor?
+options:
+  - { id: a, text: "Memory optimized" }
+  - { id: b, text: "Storage optimized" }
+  - { id: c, text: "General purpose" }
+  - { id: d, text: "Compute optimized" }
+explanation:
+  correct: >
+    Las instancias compute optimized tienen procesadores de alto rendimiento para trabajo
+    limitado por CPU, como el procesamiento por lotes y la codificación multimedia.
+  wrong:
+    a: "Memory optimized encaja con grandes conjuntos de datos en memoria."
+    b: "Storage optimized encaja con mucha E/S de disco local."
+    c: "General purpose equilibra los recursos y no es la mejor opción para un trabajo limitado por CPU."

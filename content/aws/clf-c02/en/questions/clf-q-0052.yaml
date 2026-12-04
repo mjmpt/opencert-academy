@@ -1,0 +1,36 @@
+id: clf-q-0052
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A bank wants a designated technical account manager (TAM) who knows its environment
+  and joins architecture reviews.
+question: >
+  Which AWS Support plan includes a designated TAM?
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+answer: [c]
+explanation:
+  correct: >
+    AWS Enterprise Support includes a designated technical account manager, as does the
+    higher AWS Unified Operations tier.
+  wrong:
+    a: Basic covers account and billing help and documentation only.
+    b: Business Support+ gives 24x7 technical support but no designated TAM.
+    d: re:Post is a community Q&A site, not a support plan.
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: AWS Support plans (AWS Support User Guide)
+    checked: 2026-11-22
+    expect: ["designated tam assignment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

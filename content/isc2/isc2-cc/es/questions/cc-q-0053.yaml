@@ -1,0 +1,16 @@
+id: cc-q-0053
+exam: isc2-cc
+lang: es
+scenario: "Un banco agrega a su aplicación un asistente de chat con IA. El equipo de seguridad quiere saber si un usuario podría engañarlo para que revele los datos de otro cliente."
+question: "¿Qué actividad de prueba aborda esto mejor?"
+options:
+  - { id: a, text: "Red teaming de IA que intenta la inyección de instrucciones y la extracción de datos" }
+  - { id: b, text: "Un escaneo de red sin credenciales" }
+  - { id: c, text: "Revisar las reglas del cortafuegos" }
+  - { id: d, text: "Una prueba de recuperación ante desastres" }
+explanation:
+  correct: "El red teaming de funciones de IA prueba la inyección de instrucciones, los jailbreaks y la revelación de información sensible, riesgos listados en el OWASP Top 10 para aplicaciones de modelos de lenguaje."
+  wrong:
+    b: "Un escaneo de red no puede probar el comportamiento del modelo."
+    c: "Las reglas del cortafuegos no controlan lo que dice el modelo."
+    d: "Las pruebas de recuperación restauran servicios, no la seguridad del modelo."

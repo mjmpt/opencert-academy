@@ -1,0 +1,16 @@
+id: clf-q-0054
+exam: clf-c02
+lang: ja
+scenario: "ある企業が、別の顧客アカウントにあるEC2インスタンスから自社のメールサーバーへスパムが送信されていることに気づきました。"
+question: "この企業はどこに報告すべきですか。"
+options:
+  - { id: a, text: "AWS Trust and Safetyチーム" }
+  - { id: b, text: "自社のテクニカルアカウントマネージャー (TAM)" }
+  - { id: c, text: "AWS Marketplaceの販売者" }
+  - { id: d, text: "AWS Partner Network" }
+explanation:
+  correct: "AWS Trust and Safetyチームは、スパムや攻撃などAWSリソースの不正利用に関する報告を受け付けて対応します。"
+  wrong:
+    b: "TAMは自社アカウントの支援を行う担当であり、不正利用の報告先はAWS Trust and Safetyチームです。"
+    c: "AWS Marketplaceの販売者はソフトウェアを提供する立場であり、不正利用への対応は行いません。"
+    d: "AWS Partner Network (APN) はパートナープログラムであり、不正利用の報告窓口ではありません。"

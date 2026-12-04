@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: de
+scenario: "Eine Vorschrift verlangt, dass in einem Land erhobene personenbezogene Daten den Gesetzen dieses Landes unterliegen, unabhängig davon, wo sie verarbeitet werden."
+question: "Welches Konzept beschreibt dies?"
+options:
+  - { id: a, text: "Datenresidenz" }
+  - { id: b, text: "Datensouveränität" }
+  - { id: c, text: "Datenklassifizierung" }
+  - { id: d, text: "Defense in Depth" }
+explanation:
+  correct: "Datensouveränität bedeutet, dass Daten den Gesetzen des Landes unterliegen, in dem sie erhoben oder gespeichert werden."
+  wrong:
+    a: "Residenz beschreibt, wo Daten physisch gespeichert sind."
+    c: "Das kennzeichnet Daten nach Vertraulichkeit."
+    d: "Ein mehrschichtiger Sicherheitsansatz."

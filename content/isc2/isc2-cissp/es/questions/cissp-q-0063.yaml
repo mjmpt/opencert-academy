@@ -1,0 +1,16 @@
+id: cissp-q-0063
+exam: isc2-cissp
+lang: es
+scenario: "Un contratista se fue hace un mes. Su cuenta VPN fue desactivada, pero su tarjeta aún abre el edificio."
+question: "¿Cuál es la MEJOR solución a largo plazo?"
+options:
+  - { id: a, text: "Pedir a los guardias que recuerden a los antiguos contratistas" }
+  - { id: b, text: "Gestionar los accesos físicos y lógicos desde un único ciclo de vida de identidad vinculado a los registros de RR. HH." }
+  - { id: c, text: "Cambiar todas las cerraduras cada mes" }
+  - { id: d, text: "Desactivar las tarjetas solo una vez al año" }
+explanation:
+  correct: "Unificar los accesos físicos y lógicos en un único proceso de alta, cambio de puesto y baja retira todos los accesos a la vez."
+  wrong:
+    a: "No es fiable."
+    c: "Es caro y no corrige el proceso."
+    d: "Deja lagunas demasiado largas."

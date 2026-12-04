@@ -1,0 +1,16 @@
+id: cc-q-0115
+exam: isc2-cc
+lang: de
+scenario: "Alte SSDs mit Kundendaten sollen innerhalb des Unternehmens wiederverwendet werden."
+question: "Welches Bereinigungsverfahren eignet sich, damit die Laufwerke nutzbar bleiben?"
+options:
+  - { id: a, text: "Purge, wie Cryptographic Erase" }
+  - { id: b, text: "Entmagnetisierung (Degaussing)" }
+  - { id: c, text: "Löschen von Dateien" }
+  - { id: d, text: "Schreddern" }
+explanation:
+  correct: "Purge-Verfahren machen Daten unwiederbringlich unlesbar und ermöglichen zugleich die Weiterverwendung des Datenträgers."
+  wrong:
+    b: "Degaussing ist bei SSDs wirkungslos und kann sie beschädigen."
+    c: "Einfach gelöschte Dateien lassen sich oft wiederherstellen."
+    d: "Geschredderte Laufwerke können nicht wiederverwendet werden."

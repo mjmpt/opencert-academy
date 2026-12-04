@@ -1,0 +1,23 @@
+id: az900-q-0046
+exam: az-900
+lang: de
+scenario: >
+  Ein Unternehmen hat ein virtuelles Netzwerk in West Europe für seine Web-Ebene und ein weiteres in
+  North Europe für seine Datenbanken. Die Web-VMs müssen die Datenbanken über eine private IP-Adresse
+  erreichen, und der Datenverkehr darf nicht über das öffentliche Internet fließen.
+question: >
+  Was sollte das Unternehmen konfigurieren?
+options:
+  - { id: a, text: "Globales Peering virtueller Netzwerke zwischen den beiden VNets" }
+  - { id: b, text: "Azure-DNS-Zonen in beiden Regionen" }
+  - { id: c, text: "Eine öffentliche IP-Adresse auf jeder Datenbank-VM" }
+  - { id: d, text: "Eine Verwaltungsgruppe mit beiden VNets" }
+explanation:
+  correct: >
+    Peering virtueller Netzwerke verbindet zwei VNets, damit ihre Ressourcen über private IP kommunizieren.
+    Das Peering über Regionen hinweg wird als globales Peering bezeichnet, und der Datenverkehr läuft über das
+    Microsoft-Backbone-Netzwerk.
+  wrong:
+    b: Azure DNS löst Namen auf. Es verbindet keine zwei Netzwerke.
+    c: Öffentliche IP-Adressen würden den Datenverkehr über das Internet leiten, was das Unternehmen vermeiden möchte.
+    d: Verwaltungsgruppen enthalten Abonnements für die Governance. Sie verbinden keine Netzwerke.

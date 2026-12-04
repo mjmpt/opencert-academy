@@ -1,0 +1,31 @@
+id: cbr-q-0104
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC wants phishing alerts to trigger an automatic workflow: pull the email, check URLs in a sandbox, and quarantine the message from every mailbox."
+question: "Which technology is designed for this?"
+options:
+  - { id: a, text: "SOAR" }
+  - { id: b, text: "SIEM alone" }
+  - { id: c, text: "A host firewall" }
+  - { id: d, text: "NetFlow" }
+answer: [a]
+explanation:
+  correct: "Security orchestration, automation and response platforms run playbooks that combine actions across tools."
+  wrong:
+    b: "Correlates and alerts, but automation is SOAR's role."
+    c: "Endpoint traffic control."
+    d: "Traffic metadata, not automation."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "Security orchestration, automation and response (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["orchestration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

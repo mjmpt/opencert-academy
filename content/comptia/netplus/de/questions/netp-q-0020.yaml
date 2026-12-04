@@ -1,0 +1,16 @@
+id: netp-q-0020
+exam: netplus
+lang: de
+scenario: "Ein einzelnes Paket wird von einem Host an alle Hosts im lokalen Subnetz gesendet, wie etwa eine ARP-Anfrage."
+question: "Um welche Art von Datenverkehr handelt es sich?"
+options:
+  - { id: a, text: "Unicast" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Anycast" }
+explanation:
+  correct: "Broadcast-Datenverkehr geht an jeden Host in der Broadcast-Domäne."
+  wrong:
+    a: "Eins zu eins."
+    c: "Eins an eine beigetretene Gruppe."
+    d: "Eins an den nächstgelegenen von mehreren."

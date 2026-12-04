@@ -1,0 +1,16 @@
+id: clf-q-0060
+exam: clf-c02
+lang: ko
+scenario: "한 회사가 고객 파일을 Amazon S3에 저장합니다. 감사관이 버킷을 누구나 읽을 수 있을지 결정하는 책임이 누구에게 있는지 묻습니다."
+question: "책임은 누구에게 있습니까?"
+options:
+  - { id: a, text: "S3는 관리형 서비스이므로 AWS" }
+  - { id: b, text: "AWS와 고객이 똑같이" }
+  - { id: c, text: "고객" }
+  - { id: d, text: "감사관" }
+explanation:
+  correct: "버킷 정책과 Block Public Access 설정은 고객의 구성입니다. 데이터와 그 데이터에 대한 접근은 항상 고객에게 있습니다."
+  wrong:
+    a: "관리형 서비스라도 접근 구성은 여전히 고객이 담당합니다."
+    b: "고객 데이터에 대한 접근은 고객이 결정하는 사항입니다."
+    d: "감사관은 통제를 검토할 뿐 직접 구성하지 않습니다."

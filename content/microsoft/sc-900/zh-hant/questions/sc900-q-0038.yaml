@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: zh-hant
+scenario: "標記為 Highly Confidential 的文件即使以電子郵件寄到公司外部，仍必須保持加密並顯示浮水印。"
+question: "哪一項功能可以套用此保護？"
+options:
+  - { id: a, text: "敏感度標籤" }
+  - { id: b, text: "保留標籤" }
+  - { id: c, text: "存取審查" }
+  - { id: d, text: "網路安全性群組" }
+explanation:
+  correct: "敏感度標籤會分類內容，並可套用會隨檔案移動的加密與標記。"
+  wrong:
+    b: "控制保存與刪除。"
+    c: "身分治理。"
+    d: "網路篩選。"

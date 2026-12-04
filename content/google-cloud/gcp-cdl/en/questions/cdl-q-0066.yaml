@@ -1,0 +1,31 @@
+id: cdl-q-0066
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A product manager is asked to define an API in one sentence for the board."
+question: "Which definition is correct?"
+options:
+  - { id: a, text: "A defined way for one piece of software to request data or actions from another" }
+  - { id: b, text: "A type of database for storing documents" }
+  - { id: c, text: "A firewall that blocks web attacks" }
+  - { id: d, text: "A dashboard for business users" }
+answer: [a]
+explanation:
+  correct: "An API is a contract that states how software can ask another system for data or actions and what it returns."
+  wrong:
+    b: "That describes a document database."
+    c: "That describes a web application firewall."
+    d: "That describes BI tools."
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee? (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Apigee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

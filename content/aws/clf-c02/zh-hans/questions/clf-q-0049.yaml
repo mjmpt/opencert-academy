@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: zh-hans
+scenario: "一位项目经理希望在项目本月的预测支出超过其预算额度的 80% 时收到电子邮件通知。"
+question: "哪项服务会发送此告警？"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgets 会在实际或预测的成本或使用量超过您设定的阈值时发送告警。"
+  wrong:
+    a: "Pricing Calculator 在构建前估算成本，不会监控实际支出。"
+    b: "Cost and Usage Report 是投递到 S3 的详细账单数据，不提供告警功能。"
+    c: "Trusted Advisor 提供优化建议，而不是预算告警。"

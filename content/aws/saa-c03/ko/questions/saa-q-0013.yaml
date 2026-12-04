@@ -1,0 +1,16 @@
+id: saa-q-0013
+exam: saa-c03
+lang: ko
+scenario: "한 회사가 다른 리전으로의 복사를 포함하여 EC2, EBS, RDS, DynamoDB 및 EFS에 대한 백업 일정과 보존 기간을 한곳에서 정의해야 합니다."
+question: "어느 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon S3 교차 리전 복제" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "Amazon Data Lifecycle Manager만 단독 사용" }
+  - { id: d, text: "AWS DataSync" }
+explanation:
+  correct: "AWS Backup은 교차 리전 및 교차 계정 복사와 보존 기간을 포함하여 여러 서비스에 걸친 백업 계획을 중앙에서 관리합니다."
+  wrong:
+    a: "S3 객체만 다룹니다."
+    c: "DLM은 EBS 스냅샷과 AMI만 다루며 모든 서비스를 지원하지는 않습니다."
+    d: "DataSync는 데이터를 전송할 뿐 백업 정책 관리자가 아닙니다."

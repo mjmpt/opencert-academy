@@ -1,0 +1,16 @@
+id: az305-q-0054
+exam: az-305
+lang: fr
+scenario: "400 To de données d'archive doivent atteindre Azure Blob Storage, mais la liaison Internet est de 500 Mbit/s et chargée."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "AzCopy par Internet" }
+  - { id: b, text: "Des appareils Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "VPN site à site" }
+explanation:
+  correct: "Data Box expédie des appareils chiffrés pour les grands transferts hors ligne lorsque le réseau est trop lent."
+  wrong:
+    a: "Cela prendrait des mois."
+    c: "Il synchronise des partages, et non un transfert hors ligne en masse."
+    d: "La même limite de bande passante."

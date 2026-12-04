@@ -1,0 +1,16 @@
+id: saa-q-0013
+exam: saa-c03
+lang: pt-br
+scenario: "Uma empresa precisa de um único lugar para definir agendas e retenção de backup para EC2, EBS, RDS, DynamoDB e EFS, com cópias para outra Região."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Cross-Region Replication do Amazon S3" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "Apenas o Amazon Data Lifecycle Manager" }
+  - { id: d, text: "AWS DataSync" }
+explanation:
+  correct: "O AWS Backup centraliza planos de backup de muitos serviços, inclusive cópias entre Regiões e entre contas e a retenção."
+  wrong:
+    a: "Cobre só objetos do S3."
+    c: "O DLM cobre snapshots de EBS e AMIs, não todos os serviços."
+    d: "O DataSync transfere dados; não gerencia políticas de backup."

@@ -1,0 +1,16 @@
+id: ccsp-q-0035
+exam: isc2-ccsp
+lang: de
+scenario: "Das SOC möchte einen hochpräzisen Alarm erhalten, falls ein Angreifer Zugangsdaten nutzt, die in einem Code-Repository gefunden wurden."
+question: "Was sollte eingesetzt werden?"
+options:
+  - { id: a, text: "Ein größeres SIEM" }
+  - { id: b, text: "Weitere Firewall-Regeln" }
+  - { id: c, text: "Honeytokens wie gefälschte Zugriffsschlüssel, die kein legitimer Benutzer verwendet" }
+  - { id: d, text: "Eine längere Protokollaufbewahrung" }
+explanation:
+  correct: "Jede Nutzung eines Honeytokens weist auf bösartige Aktivität hin."
+  wrong:
+    a: "Erzeugt das Signal nicht."
+    b: "Nicht relevant."
+    d: "Erzeugt das Signal nicht."

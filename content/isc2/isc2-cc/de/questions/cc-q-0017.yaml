@@ -1,0 +1,16 @@
+id: cc-q-0017
+exam: isc2-cc
+lang: de
+scenario: "Ein Dateiserver speichert Daten auf einem RAID-5-Array. Der Administrator behauptet, dass keine Backups erforderlich seien, da RAID Kopien vorhält."
+question: "Warum ist diese Aussage falsch?"
+options:
+  - { id: a, text: "RAID 5 kann keinen Festplattenausfall überstehen" }
+  - { id: b, text: "RAID funktioniert nur mit Cloud-Speicher" }
+  - { id: c, text: "RAID übernimmt Löschungen und Ransomware-Verschlüsselungen auf alle Festplatten" }
+  - { id: d, text: "RAID ist langsamer als Backups" }
+explanation:
+  correct: "RAID schützt vor Hardwareausfällen, nicht aber vor gelöschten, beschädigten oder verschlüsselten Daten. Separate Backups bleiben daher erforderlich."
+  wrong:
+    a: "RAID 5 übersteht den Ausfall einer Festplatte."
+    b: "RAID ist eine lokale Speichertechnologie."
+    d: "Die Geschwindigkeit ist hier nicht das Problem."

@@ -1,0 +1,31 @@
+id: netp-q-0042
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two routers share a virtual IP address so hosts keep the same default gateway if one router fails."
+question: "Which technology is this?"
+options:
+  - { id: a, text: "NAT" }
+  - { id: b, text: "STP" }
+  - { id: c, text: "A first hop redundancy protocol such as VRRP" }
+  - { id: d, text: "DHCP relay" }
+answer: [c]
+explanation:
+  correct: "VRRP and similar protocols provide a shared virtual gateway address with automatic failover."
+  wrong:
+    a: "Address translation."
+    b: "Loop prevention at layer 2."
+    d: "Forwards DHCP requests."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5798
+    title: "RFC 5798, Virtual Router Redundancy Protocol"
+    checked: 2026-11-24
+    expect: ["master"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

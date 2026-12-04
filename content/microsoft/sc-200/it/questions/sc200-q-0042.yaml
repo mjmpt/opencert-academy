@@ -1,0 +1,16 @@
+id: sc200-q-0042
+exam: sc-200
+lang: it
+scenario: "Durante una sessione di live response, un analista deve eseguire uno script PowerShell approvato per raccogliere i dettagli di un file sospetto."
+question: "Che cosa è necessario?"
+options:
+  - { id: a, text: "Caricare lo script nella libreria di live response ed eseguirlo con il comando run; gli script non firmati richiedono l'impostazione avanzata che li consente" }
+  - { id: b, text: "Inviare lo script tramite e-mail all'utente" }
+  - { id: c, text: "Eseguirlo da un workbook di Sentinel" }
+  - { id: d, text: "Usare una regola ASR" }
+explanation:
+  correct: "La live response esegue gli script dalla libreria; l'esecuzione di script non firmati deve essere abilitata nelle funzioni avanzate."
+  wrong:
+    b: "Non è un metodo di live response."
+    c: "I workbook non possono eseguire script sui dispositivi."
+    d: "Le regole ASR non eseguono script."

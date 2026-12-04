@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: zh-hant
+scenario: "稽核人員要求取得 Microsoft 365 的 Microsoft SOC 2 報告。"
+question: "法遵團隊可以在哪裡取得它？"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal 會發布 Microsoft 的稽核報告、認證與法遵文件。"
+  wrong:
+    b: "用於追蹤您自己的法遵動作。"
+    c: "這是 SIEM。"
+    d: "用於遠端存取。"

@@ -1,0 +1,31 @@
+id: cc-q-0007
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document says: \"Passwords for company accounts must be at least 15 characters and every account must use MFA through an authenticator app.\""
+question: "Which type of document is this most likely to be?"
+options:
+  - { id: a, text: "A standard" }
+  - { id: b, text: "A guideline" }
+  - { id: c, text: "A procedure" }
+  - { id: d, text: "A regulation" }
+answer: [a]
+explanation:
+  correct: "A standard sets specific, measurable, mandatory requirements that support a policy."
+  wrong:
+    b: "Guidelines are recommendations; this says \"must\"."
+    c: "A procedure gives step-by-step instructions."
+    d: "Regulations come from government, not the company."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_control
+    title: "Security control (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["security control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

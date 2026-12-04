@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: ko
+scenario: "데이터는 리전 전체 장애에서도 살아남아야 하며, 장애 중에도 애플리케이션이 보조 리전의 데이터를 읽을 수 있어야 합니다."
+question: "어떤 중복성 옵션이 적합합니까?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS 또는 RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "읽기 액세스 없는 GRS" }
+explanation:
+  correct: "읽기 액세스 지역 중복 옵션은 페어링된 리전으로 복제하고 보조 리전에서 읽기를 허용합니다."
+  wrong:
+    a: "단일 리전 옵션입니다."
+    c: "단일 데이터 센터 옵션입니다."
+    d: "장애 조치(failover) 전에는 보조 리전을 읽을 수 없습니다."

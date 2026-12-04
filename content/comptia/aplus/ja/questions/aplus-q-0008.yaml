@@ -1,0 +1,16 @@
+id: aplus-q-0008
+exam: aplus
+lang: ja
+scenario: "数か月間問題なく動作していた Bluetooth ヘッドセットの接続が頻繁に切れるようになりました。"
+question: "最初の対処として適切なものはどれですか。"
+options:
+  - { id: a, text: "ノート PC を交換する" }
+  - { id: b, text: "Wi-Fi を恒久的に無効にする" }
+  - { id: c, text: "ヘッドセットを充電し、ペアリングを削除してから再度ペアリングする" }
+  - { id: d, text: "代わりに NFC を使用する" }
+explanation:
+  correct: "古いペアリング情報やバッテリー残量の低下は、Bluetooth でよくある問題の原因です。"
+  wrong:
+    a: "大げさすぎます。"
+    b: "不要です。"
+    d: "音声ストリーミング用途ではありません。"

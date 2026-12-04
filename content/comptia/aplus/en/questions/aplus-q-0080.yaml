@@ -1,0 +1,31 @@
+id: aplus-q-0080
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A printer prints pages of random symbols for one user."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Low toner" }
+  - { id: b, text: "Damp paper" }
+  - { id: c, text: "Wrong or corrupted print driver" }
+  - { id: d, text: "Dirty drum" }
+answer: [c]
+explanation:
+  correct: "Garbled output means the printer does not understand the data."
+  wrong:
+    a: "Faded prints."
+    b: "Jams or wrinkles."
+    d: "Lines and spots."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/
+    title: "Printing (Windows drivers, Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["print"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pca-q-0007
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Traffic rises from 500 to 40,000 requests per second within a minute when a known sale starts at 10:00."
+question: "What should the architect add to autoscaling?"
+options:
+  - { id: a, text: "Nothing; reactive autoscaling is enough" }
+  - { id: b, text: "Lower the maximum instances" }
+  - { id: c, text: "A scheduled increase of minimum capacity before the sale" }
+  - { id: d, text: "Disable health checks" }
+answer: [c]
+explanation:
+  correct: "Scheduled scaling prepares capacity for known peaks; reactive scaling handles the rest."
+  wrong:
+    a: "It reacts too slowly for such a jump."
+    b: "Limits capacity."
+    d: "Unsafe."
+sources:
+  - url: https://cloud.google.com/compute/docs/instance-groups
+    title: "Instance groups"
+    checked: 2026-11-24
+    expect: ["managed instance group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

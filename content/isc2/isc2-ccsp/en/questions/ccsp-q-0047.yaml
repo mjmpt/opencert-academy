@@ -1,0 +1,31 @@
+id: ccsp-q-0047
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A bank's policy says encryption keys for customer records must never be stored by the cloud provider, not even in the provider's key management service."
+question: "Which key management approach meets the policy?"
+options:
+  - { id: a, text: "Provider-managed keys" }
+  - { id: b, text: "Bring your own key imported into the provider KMS" }
+  - { id: c, text: "Keys held in an external key manager or HSM controlled by the bank, called by the service when needed" }
+  - { id: d, text: "Keys stored in the same bucket as the data, with restricted permissions" }
+answer: [c]
+explanation:
+  correct: "Hold-your-own-key designs keep key material in customer-controlled systems; the trade-off is added latency and availability risk."
+  wrong:
+    a: "The provider holds the keys."
+    b: "The imported key then lives in the provider's service."
+    d: "The provider still holds the key, next to the data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

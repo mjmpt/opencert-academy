@@ -1,0 +1,16 @@
+id: cc-q-0071
+exam: isc2-cc
+lang: es
+scenario: "Un estudiante enumera los cánones de ISC2."
+question: "¿Qué canon va primero?"
+options:
+  - { id: a, text: "Promover y proteger la profesión" }
+  - { id: b, text: "Prestar servicios diligentes y competentes a los mandantes" }
+  - { id: c, text: "Proteger a la sociedad, el bien común, la confianza pública necesaria y la infraestructura" }
+  - { id: d, text: "Actuar con honor, honestidad, justicia, responsabilidad y legalidad" }
+explanation:
+  correct: "Proteger a la sociedad es el primer canon."
+  wrong:
+    a: "Es el último."
+    b: "Es el tercero."
+    d: "Es el segundo."

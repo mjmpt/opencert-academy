@@ -1,0 +1,16 @@
+id: clf-q-0025
+exam: clf-c02
+lang: zh-hant
+scenario: "一座工廠需要一條連到其 VPC 的私人連線，以便在每天大量傳輸資料時維持穩定的延遲。流量不得經過公共網際網路。"
+question: "哪一個選項符合這些需求？"
+options:
+  - { id: a, text: "AWS Site-to-Site VPN" }
+  - { id: b, text: "AWS Client VPN" }
+  - { id: c, text: "AWS Direct Connect" }
+  - { id: d, text: "帶有公用 IP 的網際網路閘道" }
+explanation:
+  correct: "Direct Connect 是通往 AWS 的專用私人網路連線，具有穩定的頻寬與延遲，而且不經過公共網際網路。"
+  wrong:
+    a: "Site-to-Site VPN 雖然有加密，但它是透過網際網路運行，因此效能會有波動。"
+    b: "Client VPN 供個別使用者透過自己的裝置使用。"
+    d: "網際網路閘道會使用公共網際網路。"

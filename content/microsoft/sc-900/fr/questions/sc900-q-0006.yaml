@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: fr
+scenario: "Un utilisateur se connecte avec succès, mais n'est pas autorisé à ouvrir le dossier de la paie."
+question: "Quel processus a refusé l'accès ?"
+options:
+  - { id: a, text: "Authentification" }
+  - { id: b, text: "Autorisation" }
+  - { id: c, text: "Fédération" }
+  - { id: d, text: "Hachage" }
+explanation:
+  correct: "L'autorisation décide à quoi une identité authentifiée peut accéder."
+  wrong:
+    a: "L'authentification a réussi."
+    c: "Ce processus n'intervient pas ici."
+    d: "Ce n'est pas une décision d'accès."

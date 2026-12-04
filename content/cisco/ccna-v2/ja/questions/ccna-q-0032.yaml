@@ -1,0 +1,16 @@
+id: ccna-q-0032
+exam: ccna-v2
+lang: ja
+scenario: "同じサブネット上の 2 台のルータが、OSPF の隣接関係を形成しません。一方は hello 10 と dead 40 を使い、もう一方は hello 5 と dead 20 を使っています。"
+question: "原因は何ですか。"
+options:
+  - { id: a, text: "Hello と dead のタイマーが一致している必要がある" }
+  - { id: b, text: "ルーター ID が一致している必要がある" }
+  - { id: c, text: "プロセス ID が一致している必要がある" }
+  - { id: d, text: "インターフェイスのプライオリティが一致している必要がある" }
+explanation:
+  correct: "OSPF の隣接機器は、hello と dead の間隔、エリア、サブネットについて一致している必要があります。"
+  wrong:
+    b: "ルーター ID は、一致ではなく一意である必要があります。"
+    c: "OSPF のプロセス ID は、ローカルでのみ意味を持ちます。"
+    d: "プライオリティは、DR の選出にだけ影響します。"

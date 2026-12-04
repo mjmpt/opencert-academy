@@ -1,0 +1,31 @@
+id: cissp-q-0140
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A business unit head decides who may access the sales data and how it is classified. The IT team runs the backups and access controls."
+question: "What roles do they hold?"
+options:
+  - { id: a, text: "Both are data custodians" }
+  - { id: b, text: "The IT team is the data owner" }
+  - { id: c, text: "The business head is the data processor" }
+  - { id: d, text: "The business head is the data owner; IT is the custodian" }
+answer: [d]
+explanation:
+  correct: "The owner is accountable and sets classification and access rules. The custodian implements and maintains the controls day to day."
+  wrong:
+    a: "The business head decides; IT carries out."
+    b: "IT does not set classification."
+    c: "A processor acts for a controller in privacy law."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/data_steward
+    title: "Data steward (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["steward"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

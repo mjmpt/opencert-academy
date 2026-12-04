@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: it
+scenario: "Una query deve contare gli accessi falliti per account nell'ultimo giorno e mostrare solo gli account con più di 50 fallimenti."
+question: "Quale schema KQL è adatto?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "summarize count() con by AccountName raggruppa le righe, e un where successivo filtra il conteggio aggregato."
+  wrong:
+    a: "Restituisce 50 righe qualsiasi senza contarle."
+    c: "Ordina, ma non conta i fallimenti."
+    d: "Unisce i dispositivi, ma non conta nulla."

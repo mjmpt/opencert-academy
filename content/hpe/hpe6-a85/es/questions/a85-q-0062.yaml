@@ -1,0 +1,16 @@
+id: a85-q-0062
+exam: hpe6-a85
+lang: es
+scenario: "Los clientes tienen direcciones IP, pero falla una aplicación web; la red parece estar bien."
+question: "¿Qué enfoque OSI encaja mejor?"
+options:
+  - { id: a, text: "Ascendente, desde los cables" }
+  - { id: b, text: "Cambios aleatorios" }
+  - { id: c, text: "Descendente, empezando por la aplicación" }
+  - { id: d, text: "Reemplazar todos los AP" }
+explanation:
+  correct: "El enfoque descendente sirve para problemas en los que la red funciona pero falla una aplicación."
+  wrong:
+    a: "Las capas inferiores parecen estar bien."
+    b: "No es un método."
+    d: "No está justificado."

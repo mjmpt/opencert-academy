@@ -1,0 +1,19 @@
+id: az900-q-0014
+exam: az-900
+lang: fr
+scenario: >
+  Un prestataire rejoint une entreprise de vente au détail pour optimiser les machines virtuelles de son système d'entrepôt. Toutes ces machines virtuelles se trouvent dans le groupe de ressources rg-warehouse. Le prestataire ne doit rien voir ni modifier d'autre dans l'abonnement.
+question: >
+  Que doit faire l'administrateur ?
+options:
+  - { id: a, text: "Attribuer le rôle de Propriétaire (Owner) au prestataire à la portée de l'abonnement" }
+  - { id: b, text: "Attribuer le rôle de Contributeur de machine virtuelle (Virtual Machine Contributor) au prestataire à la portée rg-warehouse" }
+  - { id: c, text: "Créer une stratégie Azure (Azure Policy) qui permet au prestataire de modifier les machines virtuelles" }
+  - { id: d, text: "Placer un verrou de lecture seule sur tous les autres groupes de ressources" }
+explanation:
+  correct: >
+    Le contrôle d'accès en fonction du rôle Azure (Azure RBAC) attribue un rôle à une portée spécifique. Un rôle attribué à une portée de groupe de ressources s'applique uniquement à ce groupe et à ses ressources. Le rôle de Contributeur de machine virtuelle permet au prestataire de gérer les machines virtuelles sans contrôle total.
+  wrong:
+    a: Le rôle de Propriétaire au niveau de l'abonnement donne le contrôle total de tout ce qui s'y trouve, ce qui est le contraire du principe du moindre privilège.
+    c: Azure Policy évalue les propriétés des ressources. Il n'accorde pas de droits d'accès aux utilisateurs.
+    d: Les verrous restreignent tout le monde, y compris les propres administrateurs de l'entreprise, et n'accordent aucun droit au prestataire.

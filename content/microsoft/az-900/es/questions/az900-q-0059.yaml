@@ -1,0 +1,24 @@
+id: az900-q-0059
+exam: az-900
+lang: es
+scenario: >
+  Un ingeniero crea una cuenta de almacenamiento en el portal de Azure, otro con
+  Azure PowerShell y un tercero con un archivo Bicep. Las tres solicitudes se
+  comprueban con los mismos permisos de RBAC y las mismas reglas de Azure Policy.
+question: >
+  ¿Qué servicio de Azure recibe y procesa las tres solicitudes?
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Resource Manager es la capa de despliegue y administración de Azure. El
+    portal, PowerShell, la CLI, las API REST y las plantillas le envían sus
+    solicitudes, así que los resultados y las comprobaciones de acceso son los mismos
+    con cualquier herramienta.
+  wrong:
+    b: "Azure Monitor recopila métricas y registros. No procesa solicitudes de despliegue."
+    c: "Domain Services ofrece funciones de dominio administrado, no despliegue de recursos."
+    d: "Service Health informa de incidencias de Azure. No gestiona solicitudes."

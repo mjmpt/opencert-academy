@@ -1,0 +1,16 @@
+id: cissp-q-0006
+exam: isc2-cissp
+lang: de
+scenario: "Die obere Führungsebene genehmigt das Sicherheitsprogramm, legt den Risikoappetit fest und finanziert es."
+question: "Wer trägt die letztendliche Rechenschaftspflicht für den Schutz der Assets der Organisation?"
+options:
+  - { id: a, text: "Der diensthabende Sicherheitsanalyst" }
+  - { id: b, text: "Der externe Prüfer" }
+  - { id: c, text: "Die obere Führungsebene (Senior Management)" }
+  - { id: d, text: "Der IT-Helpdesk" }
+explanation:
+  correct: "Die obere Führungsebene trägt die letztendliche Rechenschaftspflicht für Sicherheit; sie kann Aufgaben delegieren, jedoch keine Rechenschaftspflicht."
+  wrong:
+    a: "Analysten sind für Aufgaben verantwortlich, nicht rechenschaftspflichtig für das Programm."
+    b: "Prüfer liefern Bestätigung (Assurance); sie tragen keine Rechenschaftspflicht."
+    d: "Der Helpdesk unterstützt Nutzende."

@@ -1,0 +1,31 @@
+id: aplus-q-0162
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company cannot say how many laptops it owns or who has them."
+question: "What is missing?"
+options:
+  - { id: a, text: "An asset inventory with tags, serial numbers and assigned users" }
+  - { id: b, text: "A faster network" }
+  - { id: c, text: "A new antivirus" }
+  - { id: d, text: "A change advisory board" }
+answer: [a]
+explanation:
+  correct: "Asset management tracks devices through their life cycle."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Not about inventory."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: id
+scenario: "Template ARM yang sama dideploy dua kali ke resource group yang sama tanpa ada perubahan."
+question: "Apa yang terjadi?"
+options:
+  - { id: a, text: "Sumber daya duplikat akan dibuat" }
+  - { id: b, text: "Sumber daya berakhir pada status yang sama; tidak ada yang diduplikasi" }
+  - { id: c, text: "Deployment kedua selalu gagal" }
+  - { id: d, text: "Semua sumber daya dihapus dan dibuat ulang" }
+explanation:
+  correct: "Template ARM bersifat deklaratif dan idempotent."
+  wrong:
+    a: "Template bersifat idempotent."
+    c: "Deployment berhasil."
+    d: "Tidak diperlukan."

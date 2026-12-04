@@ -1,0 +1,31 @@
+id: dva-q-0044
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Python function depends on a library with native code. It works on the developer's Mac but fails in Lambda with an import error."
+question: "What is the best fix?"
+options:
+  - { id: a, text: "Increase the function memory" }
+  - { id: b, text: "Build dependencies in a Lambda-like environment, for example with sam build --use-container" }
+  - { id: c, text: "Switch to asynchronous invocation" }
+  - { id: d, text: "Store the library in an environment variable" }
+answer: [b]
+explanation:
+  correct: "Native libraries must be compiled for the Lambda runtime's operating system and architecture; building in a container that matches Lambda does that."
+  wrong:
+    a: "Memory does not fix a binary built for another platform."
+    c: "Invocation type is unrelated."
+    d: "Not possible for binaries."
+sources:
+  - url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html
+    title: "sam build"
+    checked: 2026-11-24
+    expect: ["sam build"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

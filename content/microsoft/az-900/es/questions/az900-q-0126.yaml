@@ -1,0 +1,16 @@
+id: az900-q-0126
+exam: az-900
+lang: es
+scenario: "Una empresa quiere un servicio en la nube para guardar usuarios y grupos e iniciar su sesión en Microsoft 365 y en apps SaaS."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Microsoft Entra ID" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Microsoft Entra ID es el servicio de identidad y gestión de accesos en la nube de Microsoft."
+  wrong:
+    b: "Guarda secretos."
+    c: "Reglas de recursos."
+    d: "Resolución de nombres."

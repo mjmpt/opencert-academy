@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: pt-br
+scenario: "Uma conta de armazenamento deve ser alcançável somente por um IP privado a partir da VNet e a partir da rede local por VPN, com o acesso público desabilitado."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Um endpoint de serviço" }
+  - { id: b, text: "Um endpoint privado com uma zona DNS privada" }
+  - { id: c, text: "Um gateway NAT" }
+  - { id: d, text: "Um grupo de segurança de aplicativo" }
+explanation:
+  correct: "Os endpoints privados dão um IP privado e permitem desabilitar o acesso público."
+  wrong:
+    a: "Usa o endpoint público e não atende a rede local por padrão."
+    c: "Somente saída para a internet."
+    d: "Agrupa NICs para regras de NSG."

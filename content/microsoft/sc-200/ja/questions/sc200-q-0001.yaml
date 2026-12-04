@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: ja
+scenario: "SOC リードは、Microsoft Defender XDR で重大度「高」のインシデントが作成されるたびに、オンコール用メールボックスへメールを送信することを望んでいます。"
+question: "アナリストは何を構成する必要がありますか？"
+options:
+  - { id: a, text: "Microsoft Sentinel のブック" }
+  - { id: b, text: "Defender ポータル設定のインシデント メール通知ルール" }
+  - { id: c, text: "攻撃面の縮小 (ASR) ルール" }
+  - { id: d, text: "デバイス グループ" }
+explanation:
+  correct: "Defender XDR のメール通知ルールは、重大度やその他の条件でフィルターされた新しいインシデントについてメールを送信します。"
+  wrong:
+    a: "ブックはデータを視覚化するものであり、インシデントのメールを送信しません。"
+    c: "ASR ルールはエンドポイント上の動作をブロックします。"
+    d: "デバイス グループはアクセス権限や自動化の適用範囲を限定します。"

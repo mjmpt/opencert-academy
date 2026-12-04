@@ -1,0 +1,16 @@
+id: aif-q-0006
+exam: aif-c01
+lang: zh-hant
+scenario: "一家房地產公司想根據面積、地點與屋齡，估算房屋的售價。"
+question: "哪一種 ML 技術最適合？"
+options:
+  - { id: a, text: "迴歸" }
+  - { id: b, text: "分類" }
+  - { id: c, text: "分群" }
+  - { id: d, text: "降維" }
+explanation:
+  correct: "預測連續的數值就是迴歸。"
+  wrong:
+    b: "分類預測的是類別，而不是連續的數字。"
+    c: "分群是把未標記的資料分組。"
+    d: "降維是減少特徵的數量；它並不預測價格。"

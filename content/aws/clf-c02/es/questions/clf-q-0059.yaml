@@ -1,0 +1,16 @@
+id: clf-q-0059
+exam: clf-c02
+lang: es
+scenario: "Un director financiero compara un presupuesto de centro de datos con una estimación de AWS. La estimación de AWS tiene un precio por hora más alto para una base de datos administrada que para ejecutar el mismo motor en EC2."
+question: "¿Qué costo es probable que reduzca la base de datos administrada y que el precio por hora no muestra?"
+options:
+  - { id: a, text: "El tiempo del personal dedicado al parcheo, las copias de seguridad y la conmutación" }
+  - { id: b, text: "Los cargos por transferencia de datos saliente" }
+  - { id: c, text: "La necesidad de cualquier permiso de IAM" }
+  - { id: d, text: "El costo de almacenar los datos" }
+explanation:
+  correct: "Los servicios administrados trasladan a AWS el trabajo operativo rutinario, como el parcheo y las copias de seguridad. Contar el tiempo del personal forma parte de una comparación del costo total de propiedad."
+  wrong:
+    b: "La transferencia de datos se cobra de la misma forma en ambas opciones."
+    c: "El control de acceso sigue siendo necesario."
+    d: "El almacenamiento sigue facturándose."

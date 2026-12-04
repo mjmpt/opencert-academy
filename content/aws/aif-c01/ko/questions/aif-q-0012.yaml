@@ -1,0 +1,16 @@
+id: aif-q-0012
+exam: aif-c01
+lang: ko
+scenario: "설계자는 여러 팀의 에이전트가 같은 CRM과 티켓 도구에 하나의 표준 통합 방식으로 연결되기를 원합니다."
+question: "이것을 해결하는 개념은 무엇입니까?"
+options:
+  - { id: a, text: "사고 연쇄(chain-of-thought) 프롬프팅" }
+  - { id: b, text: "지속적 사전 학습" }
+  - { id: c, text: "프롬프트 캐싱" }
+  - { id: d, text: "Model Context Protocol(MCP)" }
+explanation:
+  correct: "MCP는 에이전트가 외부 도구와 데이터 소스에 연결하는 방식을 표준화하는 개방형 프로토콜입니다."
+  wrong:
+    a: "이것은 추론 기법입니다."
+    b: "이것은 도메인 데이터로 모델을 학습시킵니다."
+    c: "이것은 반복되는 프롬프트 접두사를 재사용합니다."

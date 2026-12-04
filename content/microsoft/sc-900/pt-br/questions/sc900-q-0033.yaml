@@ -1,0 +1,16 @@
+id: sc900-q-0033
+exam: sc-900
+lang: pt-br
+scenario: "Um e-mail de phishing, um logon suspeito na nuvem e um processo malicioso em um notebook fazem parte de um mesmo ataque."
+question: "O que o Microsoft Defender XDR faz com esses sinais?"
+options:
+  - { id: a, text: "Mantém como alertas separados em portais separados" }
+  - { id: b, text: "Correlaciona tudo em um só incidente com a história completa do ataque" }
+  - { id: c, text: "Exclui os alertas de baixa severidade" }
+  - { id: d, text: "Converte em rótulos de confidencialidade" }
+explanation:
+  correct: "O Defender XDR correlaciona sinais de e-mail, identidade, endpoints e aplicativos em incidentes e oferece resposta automatizada."
+  wrong:
+    a: "O XDR os correlaciona."
+    c: "Não é a sua finalidade."
+    d: "Não tem relação."

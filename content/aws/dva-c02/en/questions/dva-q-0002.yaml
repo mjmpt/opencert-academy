@@ -1,0 +1,31 @@
+id: dva-q-0002
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A consumer reads messages from a standard SQS queue. Processing takes up to 90 seconds, and some messages are processed twice by different consumers."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Long polling is disabled" }
+  - { id: b, text: "The queue is not encrypted" }
+  - { id: c, text: "The visibility timeout is shorter than the processing time" }
+  - { id: d, text: "The message retention period is too long" }
+answer: [c]
+explanation:
+  correct: "If processing takes longer than the visibility timeout, the message becomes visible again and another consumer receives it. Set the visibility timeout above the processing time."
+  wrong:
+    a: "Long polling affects empty responses and cost, not duplicate processing."
+    b: "Encryption does not change message delivery."
+    d: "Retention controls how long unprocessed messages stay, not redelivery during processing."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout"
+    checked: 2026-11-24
+    expect: ["visibility timeout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

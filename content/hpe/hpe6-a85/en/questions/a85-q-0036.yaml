@@ -1,0 +1,31 @@
+id: a85-q-0036
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A refresh will add Wi-Fi 6E APs and cameras to closets in block C."
+question: "Which existing-environment data matters most for this?"
+options:
+  - { id: a, text: "Number of SSIDs" }
+  - { id: b, text: "DNS server names" }
+  - { id: c, text: "Spanning tree mode" }
+  - { id: d, text: "PoE budget and current PoE usage per switch" }
+answer: [d]
+explanation:
+  correct: "New powered devices need PoE headroom; the analysis must record budgets."
+  wrong:
+    a: "Not about power."
+    b: "Unrelated."
+    c: "Unrelated to power."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3bt/6749/
+    title: "IEEE 802.3bt, Power over Ethernet over 4 pairs"
+    checked: 2026-11-25
+    expect: ["Power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

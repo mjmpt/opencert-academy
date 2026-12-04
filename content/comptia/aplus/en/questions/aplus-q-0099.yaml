@@ -1,0 +1,31 @@
+id: aplus-q-0099
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user wants to sign in with her face instead of a password."
+question: "Where is this set up?"
+options:
+  - { id: a, text: "Time & language" }
+  - { id: b, text: "Personalization" }
+  - { id: c, text: "Network & internet" }
+  - { id: d, text: "Accounts > Sign-in options > Facial recognition (Windows Hello)" }
+answer: [d]
+explanation:
+  correct: "Windows Hello face sign-in needs a compatible IR camera."
+  wrong:
+    a: "Unrelated."
+    b: "Appearance."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/
+    title: "Windows Hello for Business (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows hello"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

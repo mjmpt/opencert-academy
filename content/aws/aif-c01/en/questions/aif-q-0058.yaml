@@ -1,0 +1,31 @@
+id: aif-q-0058
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs vector search for a RAG application and also needs to answer relationship questions such as which parts share a supplier with a failing component."
+question: "Which AWS service is designed for graph data with vector search?"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+answer: [c]
+explanation:
+  correct: "Neptune Analytics is a graph analytics engine that supports a vector search index, and Bedrock Knowledge Bases can use it for GraphRAG."
+  wrong:
+    a: "Glacier is archive storage without vector search."
+    b: "Polly is text to speech."
+    d: "Config records resource configurations."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+    title: "Prerequisites for using a vector store you created for a knowledge base (Amazon Bedrock)"
+    checked: 2026-11-24
+    expect: ["neptune analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

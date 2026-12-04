@@ -1,0 +1,31 @@
+id: saa-q-0066
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Fifty VPCs and two on-premises sites must connect without a mesh of peering links."
+question: "Which service fits?"
+options:
+  - { id: a, text: "VPC peering between all pairs" }
+  - { id: b, text: "Internet gateways" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "NAT gateway" }
+answer: [c]
+explanation:
+  correct: "Transit Gateway is a hub that connects many VPCs and on-premises networks."
+  wrong:
+    a: "Does not scale; no transitive routing."
+    b: "Public internet access."
+    d: "Outbound internet only."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+    title: "What is a transit gateway?"
+    checked: 2026-11-24
+    expect: ["transit gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

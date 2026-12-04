@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: es
+scenario: "Un usuario inicia sesión desde Lisboa y, 20 minutos después, desde Singapur."
+question: "¿Qué función lo detecta y puede exigir MFA automáticamente?"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection con una directiva de acceso condicional basada en el riesgo" }
+explanation:
+  correct: "ID Protection detecta riesgos de inicio de sesión como los viajes atípicos, y las directivas basadas en el riesgo pueden exigir MFA o bloquear."
+  wrong:
+    a: "Registra la actividad, pero no aplica directivas de inicio de sesión."
+    b: "Sigue acciones de cumplimiento."
+    c: "Filtrado de red."

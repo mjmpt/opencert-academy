@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: ko
+scenario: "Tier 1 분석가는 Sentinel에서 인시던트를 조회하고 상태와 할당을 변경할 수 있어야 하지만, 분석 규칙을 생성하거나 편집할 수 없어야 합니다."
+question: "최소 권한 원칙에 맞는 역할은 무엇입니까?"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "구독에 대한 Owner" }
+explanation:
+  correct: "Responder는 콘텐츠 생성 권한 없이 Reader 권한에 인시던트 관리(상태, 할당, 주석) 권한을 추가합니다."
+  wrong:
+    a: "규칙을 생성하고 편집할 수 있습니다."
+    b: "인시던트를 변경할 수 없습니다."
+    d: "필요 이상의 과도한 권한입니다."

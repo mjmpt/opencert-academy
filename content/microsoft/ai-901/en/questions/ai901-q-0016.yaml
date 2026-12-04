@@ -1,0 +1,31 @@
+id: ai901-q-0016
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A classifier prompt gives inconsistent categories for support emails."
+question: "Which prompt improvement is most likely to help?"
+options:
+  - { id: a, text: "Raise the temperature" }
+  - { id: b, text: "Remove the output format instruction" }
+  - { id: c, text: "Shorten the instruction to one word" }
+  - { id: d, text: "Add a few labeled example emails and a required output format" }
+answer: [d]
+explanation:
+  correct: "Few-shot examples and a clear format show the model exactly what is expected."
+  wrong:
+    a: "Adds variation."
+    b: "Makes outputs less consistent."
+    c: "Less guidance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering
+    title: "Prompt engineering techniques (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["system message"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

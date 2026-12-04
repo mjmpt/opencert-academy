@@ -1,0 +1,21 @@
+id: az900-q-0025
+exam: az-900
+lang: zh-hans
+scenario: >
+  虚拟网络中的虚拟机必须访问 Azure SQL 数据库。安全部门要求流量绝不使用公共 IP 地址，
+  并且可以关闭对数据库的公共访问。
+question: >
+  团队应添加什么？
+options:
+  - { id: a, text: "虚拟网络中数据库的专用终结点 (Private Endpoint)" }
+  - { id: b, text: "每个虚拟机上的公共 IP 地址" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "带有对等互连的第二个虚拟网络" }
+explanation:
+  correct: >
+    专用终结点通过 Azure Private Link 为数据库提供虚拟网络内部的专用 IP 地址。
+    流量保留在 Microsoft 网络上，并且可以禁用公共访问。
+  wrong:
+    b: 虚拟机上的公共 IP 地址会增加互联网暴露面，这与要求背道而驰。
+    c: Azure DNS 托管 DNS 区域；它不会创建通往数据库的私有路径。
+    d: 对等互连连接两个虚拟网络。它不会为 PaaS 数据库提供专用地址。

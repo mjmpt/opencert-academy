@@ -1,0 +1,16 @@
+id: aplus-q-0091
+exam: aplus
+lang: de
+scenario: "Ein Scanner funktioniert nach einem Update nicht mehr; der Geräte-Manager zeigt ein Warnsymbol an."
+question: "Was sollte zuerst ausprobiert werden?"
+options:
+  - { id: a, text: "Die Festplatte formatieren" }
+  - { id: b, text: "Das Gerät deaktivieren" }
+  - { id: c, text: "Den PC zurücksetzen" }
+  - { id: d, text: "Den Treiber zurücksetzen (Roll Back Driver)" }
+explanation:
+  correct: "Treiber zurücksetzen stellt die zuvor funktionierende Version wieder her."
+  wrong:
+    a: "Steht in keinem Zusammenhang."
+    b: "Behebt das Problem nicht."
+    c: "Zu drastisch."

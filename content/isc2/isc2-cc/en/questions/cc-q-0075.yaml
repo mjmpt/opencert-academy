@@ -1,0 +1,31 @@
+id: cc-q-0075
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A GRC analyst compares the current state of each required control with the target."
+question: "What is this activity?"
+options:
+  - { id: a, text: "Gap assessment" }
+  - { id: b, text: "Penetration test" }
+  - { id: c, text: "Business impact analysis" }
+  - { id: d, text: "Change management" }
+answer: [a]
+explanation:
+  correct: "A gap assessment shows controls that are missing, partial or in place."
+  wrong:
+    b: "Tests exploitation."
+    c: "About downtime impact."
+    d: "Controls changes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-24
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

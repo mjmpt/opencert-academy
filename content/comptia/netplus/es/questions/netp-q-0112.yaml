@@ -1,0 +1,16 @@
+id: netp-q-0112
+exam: netplus
+lang: es
+scenario: "Un equipo debe medir el rendimiento real entre dos de sus propios servidores a través de un enlace WAN."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "Sonda de tóner" }
+  - { id: c, text: "arp" }
+  - { id: d, text: "iperf" }
+explanation:
+  correct: "iperf genera tráfico entre dos extremos y mide el rendimiento."
+  wrong:
+    a: "Es para DNS."
+    b: "Es para rastrear cables."
+    c: "Es para el mapeo de direcciones."

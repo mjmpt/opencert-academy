@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: zh-hans
+scenario: "一个开发团队希望上传其 Web 应用程序代码，由 AWS 自动预置实例、负载均衡器和扩展配置，同时仍能查看这些资源。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk 为上传的代码部署并管理平台，包括容量、负载均衡和扩展。"
+  wrong:
+    a: "CloudTrail 用于记录 API 活动。"
+    c: "EKS 运行 Kubernetes，团队需要自行管理集群工作负载。"
+    d: "Batch 用于运行批处理计算作业。"

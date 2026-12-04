@@ -1,0 +1,16 @@
+id: saa-q-0012
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise souhaite empêcher quiconque de rendre accidentellement public un compartiment S3 dans son compte."
+question: "Que faut-il activer?"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "La réplication inter-Régions" }
+  - { id: d, text: "S3 Block Public Access au niveau du compte" }
+explanation:
+  correct: "Les paramètres Block Public Access au niveau du compte supplantent les politiques de compartiment et les ACL qui accorderaient un accès public."
+  wrong:
+    a: "Cela accélère les transferts."
+    b: "Cela optimise les coûts de stockage."
+    c: "Cela copie les données."

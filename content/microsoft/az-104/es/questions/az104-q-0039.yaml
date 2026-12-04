@@ -1,0 +1,16 @@
+id: az104-q-0039
+exam: az-104
+lang: es
+scenario: "Todo el tráfico que sale de una subred de aplicaciones debe pasar por un dispositivo de firewall en 10.0.1.4."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Una tabla de rutas con una ruta de siguiente salto de tipo Dispositivo virtual en 10.0.1.4, asociada a la subred" }
+  - { id: b, text: "Una regla de NSG con destino 10.0.1.4" }
+  - { id: c, text: "Una zona DNS privada" }
+  - { id: d, text: "Una IP pública solo en el firewall" }
+explanation:
+  correct: "Las rutas definidas por el usuario sustituyen a las rutas del sistema; el siguiente salto de dispositivo virtual envía el tráfico a través del firewall."
+  wrong:
+    b: "Los NSG filtran; no enrutan."
+    c: "Solo sirve para resolver nombres."
+    d: "No dirige el tráfico."

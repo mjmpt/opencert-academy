@@ -1,0 +1,16 @@
+id: ace-q-0055
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma equipe quer implantar configurações do Terraform como um serviço gerenciado do Google Cloud, com o estado guardado para ela."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Somente gatilhos do Cloud Build" }
+  - { id: b, text: "O editor do Cloud Shell" }
+  - { id: c, text: "Infrastructure Manager" }
+  - { id: d, text: "Orçamentos de implantação" }
+explanation:
+  correct: "O Infrastructure Manager executa implantações do Terraform e gerencia o estado delas."
+  wrong:
+    a: "Faz builds, mas não gerencia implantações do Terraform como produto."
+    b: "É um editor."
+    d: "Não é um serviço."

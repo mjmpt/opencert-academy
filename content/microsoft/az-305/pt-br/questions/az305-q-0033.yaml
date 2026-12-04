@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: pt-br
+scenario: "Depois de um ataque de ransomware em outra empresa, a diretoria pede que ninguém, nem mesmo um administrador comprometido, possa excluir backups sem a aprovação de uma segunda pessoa."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Backup em uma conta de armazenamento com LRS" }
+  - { id: b, text: "Desativar a exclusão reversível (soft delete) para economizar" }
+  - { id: c, text: "Backups com mais frequência" }
+  - { id: d, text: "Autorização multiusuário com um Resource Guard, além de soft delete e cofres imutáveis" }
+explanation:
+  correct: "O Resource Guard exige aprovação de outro tenant ou equipe para operações críticas, e o soft delete e a imutabilidade protegem os pontos de recuperação."
+  wrong:
+    a: "Não há proteção contra exclusão."
+    b: "Remove a proteção."
+    c: "Não impede a exclusão."

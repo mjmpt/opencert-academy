@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: id
+scenario: "Di Microsoft Sentinel, seorang analis menginginkan alur kerja yang memberitahu tim jaringan dan memblokir pengguna setiap kali insiden phishing tingkat keparahan tinggi dibuat."
+question: "Apa yang harus dibuat?"
+options:
+  - { id: a, text: "Playbook berdasarkan Azure Logic Apps, yang dipicu oleh aturan otomatisasi" }
+  - { id: b, text: "Workbook" }
+  - { id: c, text: "Data connector" }
+  - { id: d, text: "Sensitivity label" }
+explanation:
+  correct: "Playbook Sentinel adalah alur kerja Logic Apps, dan aturan otomatisasi dapat menjalankannya saat insiden dibuat."
+  wrong:
+    b: "Workbook adalah dasbor."
+    c: "Konektor memasukkan data."
+    d: "Klasifikasi Purview."

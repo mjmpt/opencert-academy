@@ -1,0 +1,16 @@
+id: az104-q-0054
+exam: az-104
+lang: pt-br
+scenario: "O spoke A e o spoke B têm, cada um, peering com uma VNet de hub. As VMs do spoke A não conseguem alcançar as VMs do spoke B."
+question: "Por quê?"
+options:
+  - { id: a, text: "O peering não é transitivo" }
+  - { id: b, text: "O peering exige IPs públicos" }
+  - { id: c, text: "Os spokes precisam estar em regiões diferentes" }
+  - { id: d, text: "Os NSGs bloqueiam todo o tráfego com peering por padrão" }
+explanation:
+  correct: "O tráfego entre spokes precisa de peering direto ou de roteamento por um dispositivo do hub."
+  wrong:
+    b: "Usa IPs privados."
+    c: "Não é necessário."
+    d: "A regra AllowVnetInBound inclui as VNets com peering."

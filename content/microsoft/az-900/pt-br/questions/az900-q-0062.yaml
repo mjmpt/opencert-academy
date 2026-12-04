@@ -1,0 +1,24 @@
+id: az900-q-0062
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma VM específica de um sistema de folha de pagamento ficou inacessível por 20
+  minutos ontem à noite. O status do Azure não mostra nenhum incidente. O
+  administrador quer saber se a plataforma registrou um problema com essa VM em
+  particular, e quando.
+question: >
+  Onde o administrador deve olhar?
+options:
+  - { id: a, text: "No Resource Health dessa VM" }
+  - { id: b, text: "Na página pública de status do Azure" }
+  - { id: c, text: "Nas recomendações de custo do Azure Advisor" }
+  - { id: d, text: "No mapa de dados do Microsoft Purview" }
+explanation:
+  correct: >
+    O Resource Health, parte do Azure Service Health, mostra a saúde atual e passada
+    dos seus recursos individuais, como uma VM, inclusive eventos causados pela
+    plataforma.
+  wrong:
+    b: "A página de status mostra incidentes amplos entre regiões, não a saúde de uma das suas VMs."
+    c: "As recomendações de custo tratam de gastos, não de eventos de disponibilidade."
+    d: "O mapa de dados do Purview descreve fontes de dados e a classificação delas, não a saúde de VMs."

@@ -1,0 +1,31 @@
+id: az104-q-0046
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team wants no alert notifications during a planned Sunday maintenance window, without editing every alert rule."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Delete the action groups" }
+  - { id: b, text: "Disable diagnostic settings" }
+  - { id: c, text: "An alert processing rule that suppresses notifications during the window" }
+  - { id: d, text: "A resource lock" }
+answer: [c]
+explanation:
+  correct: "Alert processing rules can suppress actions on fired alerts for a scope and schedule."
+  wrong:
+    a: "Removes notifications permanently."
+    b: "Stops data collection."
+    d: "Unrelated to alerts."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules
+    title: "Alert processing rules (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["processing rule"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

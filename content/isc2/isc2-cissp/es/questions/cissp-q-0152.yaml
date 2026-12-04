@@ -1,0 +1,16 @@
+id: cissp-q-0152
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema va a ser dado de baja. El jefe de proyecto quiere apagarlo este viernes."
+question: "¿Qué debe ocurrir antes de la eliminación?"
+options:
+  - { id: a, text: "Nada; apagarlo y reciclar el hardware" }
+  - { id: b, text: "Migrar o archivar los datos según las reglas de retención, sanitizar los soportes y actualizar los registros de inventario y de autorización" }
+  - { id: c, text: "Solo eliminar las cuentas de usuario" }
+  - { id: d, text: "Mantenerlo en marcha sin parches por si hace falta" }
+explanation:
+  correct: "La fase de retirada del ciclo de vida cubre la retención de datos, la sanitización, la actualización de registros y la eliminación de las conexiones."
+  wrong:
+    a: "Los datos y los registros quedarían en riesgo."
+    c: "Los datos seguirían existiendo."
+    d: "Crea riesgo."

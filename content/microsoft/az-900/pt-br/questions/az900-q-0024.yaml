@@ -1,0 +1,22 @@
+id: az900-q-0024
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma nova equipe de vendas de 15 pessoas precisa de e-mail, agenda e reuniões por
+  vídeo na semana que vem. A empresa não tem equipe de TI para instalar ou manter
+  servidores.
+question: >
+  Qual tipo de serviço de nuvem se encaixa melhor?
+options:
+  - { id: a, text: "Infraestrutura como serviço (IaaS)" }
+  - { id: b, text: "Plataforma como serviço (PaaS)" }
+  - { id: c, text: "Software como serviço (SaaS)" }
+  - { id: d, text: "Uma nuvem privada" }
+explanation:
+  correct: >
+    O SaaS entrega uma aplicação pronta, como o e-mail e as reuniões do Microsoft
+    365, em que os usuários simplesmente entram. O provedor cuida de todo o resto.
+  wrong:
+    a: "IaaS significaria instalar e atualizar servidores de e-mail em VMs, o que a equipe não consegue fazer."
+    b: "PaaS serve para rodar o seu próprio código em uma plataforma gerenciada, não para contratar e-mail pronto."
+    d: "Uma nuvem privada é um modelo de implantação, e exigiria o maior esforço de gerenciamento interno."

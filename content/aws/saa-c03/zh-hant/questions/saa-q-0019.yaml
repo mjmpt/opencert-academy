@@ -1,0 +1,16 @@
+id: saa-q-0019
+exam: saa-c03
+lang: zh-hant
+scenario: "一家公司需要在 30 分鐘內從區域故障中復原並將資料遺失降至最低，同時成本要低於在兩個區域中執行完整容量。"
+question: "哪一種災難復原策略最合適？"
+options:
+  - { id: a, text: "暖待命（Warm standby）" }
+  - { id: b, text: "備份與還原（Backup and restore）" }
+  - { id: c, text: "多站台主動/主動（Multi-site active/active）" }
+  - { id: d, text: "不做災難復原，僅依賴 Multi-AZ" }
+explanation:
+  correct: "暖待命會在另一個區域中保留一份縮小規模但持續執行的複本，必要時可快速擴展，以適中的成本滿足數十分鐘的 RTO。"
+  wrong:
+    b: "RTO 通常會長達數小時。"
+    c: "雖然能達成目標，但成本最高。"
+    d: "Multi-AZ 無法防範整個區域的故障。"

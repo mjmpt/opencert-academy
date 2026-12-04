@@ -1,0 +1,16 @@
+id: az305-q-0031
+exam: az-305
+lang: zh-hant
+scenario: "某業務部門表示，其訂單系統在區域性中斷後最多只能遺失 15 分鐘的資料，且必須在 2 小時內恢復運作。"
+question: "這些數字定義了什麼？"
+options:
+  - { id: a, text: "SLA 與 SLO" }
+  - { id: b, text: "MTBF 與 MTTR" }
+  - { id: c, text: "15 分鐘的 RPO 與 2 小時的 RTO" }
+  - { id: d, text: "備份頻率與保留期間" }
+explanation:
+  correct: "RPO 是可接受的最大資料遺失量；RTO 是可接受的最長服務恢復時間。"
+  wrong:
+    a: "這些是服務水準，而不是復原目標。"
+    b: "這些是可靠性指標，而不是既定目標。"
+    d: "保留期間與這些數字無關。"

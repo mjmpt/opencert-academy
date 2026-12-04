@@ -1,0 +1,16 @@
+id: ccsp-q-0141
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "与云服务提供商发生争议时，发现合同中并未说明由哪个国家的法院负责审理。"
+question: "缺少了哪一项条款？"
+options:
+  - { id: a, text: "服务积分条款" }
+  - { id: b, text: "数据可携带性条款" }
+  - { id: c, text: "可接受使用条款" }
+  - { id: d, text: "适用法律与司法管辖区条款" }
+explanation:
+  correct: "适用法律与审判地点条款决定了争议发生时适用哪一法律体系以及由哪国法院管辖。"
+  wrong:
+    a: "该条款涵盖 SLA 未达标的赔付。"
+    b: "该条款涵盖服务退出。"
+    c: "该条款规范客户的使用行为。"

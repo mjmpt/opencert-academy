@@ -1,0 +1,31 @@
+id: cbr-q-0007
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A file server runs an SMB version with a known flaw. A public script that abuses this flaw was released last week."
+question: "What is the public script?"
+options:
+  - { id: a, text: "An exploit" }
+  - { id: b, text: "A vulnerability" }
+  - { id: c, text: "A risk" }
+  - { id: d, text: "A threat actor" }
+answer: [a]
+explanation:
+  correct: "An exploit is the code or method that takes advantage of a specific vulnerability."
+  wrong:
+    b: "The flaw in SMB is the vulnerability."
+    c: "Risk is the likelihood and impact of the flaw being used."
+    d: "A threat actor is a person or group."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability
+    title: "Vulnerability (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

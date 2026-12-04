@@ -1,0 +1,16 @@
+id: cissp-q-0175
+exam: isc2-cissp
+lang: es
+scenario: "Un ingeniero cambió una regla del cortafuegos el viernes por la noche sin aprobación, y la caída del lunes tardó horas en rastrearse."
+question: "¿Qué proceso lo habría evitado?"
+options:
+  - { id: a, text: "Respuesta a incidentes" }
+  - { id: b, text: "Escaneo de vulnerabilidades" }
+  - { id: c, text: "Gestión de cambios con solicitud, revisión, aprobación y documentación" }
+  - { id: d, text: "Inventario de activos" }
+explanation:
+  correct: "La gestión de cambios exige que los cambios se soliciten, evalúen, aprueben, prueben y registren, con un plan de marcha atrás."
+  wrong:
+    a: "Responde después de los hechos."
+    b: "No tiene relación."
+    d: "Registra activos, no cambios."

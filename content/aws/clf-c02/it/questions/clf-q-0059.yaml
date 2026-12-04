@@ -1,0 +1,16 @@
+id: clf-q-0059
+exam: clf-c02
+lang: it
+scenario: "Un CFO confronta il budget di un data center con una stima di AWS. La stima AWS ha un prezzo orario più alto per un database gestito rispetto a quello di far girare lo stesso motore su EC2."
+question: "Quale costo è probabile che il database gestito riduca, costo che il prezzo orario non mostra?"
+options:
+  - { id: a, text: "Il tempo del personale dedicato a patch, backup e failover" }
+  - { id: b, text: "I costi del trasferimento dati in uscita" }
+  - { id: c, text: "La necessità di permessi IAM" }
+  - { id: d, text: "Il costo dell'archiviazione dei dati" }
+explanation:
+  correct: "I servizi gestiti spostano su AWS il lavoro operativo di routine, come patch e backup. Contare il tempo del personale fa parte del confronto sul costo totale di proprietà."
+  wrong:
+    b: "Il trasferimento dati viene addebitato allo stesso modo in entrambe le opzioni."
+    c: "Il controllo degli accessi resta comunque necessario."
+    d: "Lo storage viene comunque fatturato."

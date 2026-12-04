@@ -1,0 +1,31 @@
+id: cissp-q-0072
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Administrators need domain admin rights only a few times a month."
+question: "What is the BEST approach?"
+options:
+  - { id: a, text: "Permanent domain admin rights for all admins" }
+  - { id: b, text: "Just-in-time elevation through privileged access management with approval and recording" }
+  - { id: c, text: "Share one domain admin password" }
+  - { id: d, text: "Use the domain admin account for email" }
+answer: [b]
+explanation:
+  correct: "JIT access grants privileges only when needed and records their use."
+  wrong:
+    a: "Too much standing privilege."
+    c: "No accountability."
+    d: "Raises exposure."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/just_in_time
+    title: "Just-in-time (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["just"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

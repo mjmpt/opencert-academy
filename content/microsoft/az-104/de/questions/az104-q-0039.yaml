@@ -1,0 +1,16 @@
+id: az104-q-0039
+exam: az-104
+lang: de
+scenario: "Der gesamte Datenverkehr, der ein Anwendungssubnetz verlässt, muss über eine Firewall-Appliance unter 10.0.1.4 geleitet werden."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Eine Routingtabelle mit einer Route zum Typ des nächsten Hops Virtuelle Appliance unter 10.0.1.4, die dem Subnetz zugeordnet ist" }
+  - { id: b, text: "Eine NSG-Regel mit dem Ziel 10.0.1.4" }
+  - { id: c, text: "Eine private DNS-Zone" }
+  - { id: d, text: "Nur eine öffentliche IP auf der Firewall" }
+explanation:
+  correct: "Benutzerdefinierte Routen überschreiben Systemrouten; der nächste Hop Virtuelle Appliance sendet den Datenverkehr durch die Firewall."
+  wrong:
+    b: "NSGs filtern; sie routen nicht."
+    c: "Nur Namensauflösung."
+    d: "Steuert keinen Datenverkehr."

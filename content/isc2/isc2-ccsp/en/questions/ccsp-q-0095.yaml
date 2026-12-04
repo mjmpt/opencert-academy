@@ -1,0 +1,31 @@
+id: ccsp-q-0095
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Policy says no workload may run outside two approved regions. Teams keep creating resources in other regions by mistake."
+question: "Which control type works best?"
+options:
+  - { id: a, text: "A monthly report of resources by region" }
+  - { id: b, text: "An email reminder to developers" }
+  - { id: c, text: "A preventive organization policy that denies resource creation outside the approved regions" }
+  - { id: d, text: "A higher budget alert" }
+answer: [c]
+explanation:
+  correct: "Preventive guardrails stop the action before it happens, which is stronger than detective reporting."
+  wrong:
+    a: "Detects late."
+    b: "Not enforced."
+    d: "Cost, not location."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

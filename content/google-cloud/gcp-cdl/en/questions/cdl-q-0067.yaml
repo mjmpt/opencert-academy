@@ -1,0 +1,31 @@
+id: cdl-q-0067
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analytics job must process health data so that the data stays encrypted even while it is in memory."
+question: "Which Google Cloud capability fits?"
+options:
+  - { id: a, text: "Default encryption at rest" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Cloud CDN" }
+answer: [b]
+explanation:
+  correct: "Confidential Computing protects data in use by keeping it encrypted while it is processed."
+  wrong:
+    a: "Protects stored data, not data being processed."
+    c: "Protects data in transit between networks."
+    d: "Caches content; it is not an encryption control."
+sources:
+  - url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+    title: "Confidential Computing overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

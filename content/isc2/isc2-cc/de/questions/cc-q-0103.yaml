@@ -1,0 +1,16 @@
+id: cc-q-0103
+exam: isc2-cc
+lang: de
+scenario: "Ein Reisender verbindet sich mit \"Airport_Free_WiFi\", einem gefälschten Access Point, der seinen Datenverkehr mitliest."
+question: "Welcher Angriff ist das?"
+options:
+  - { id: a, text: "SYN-Flood" }
+  - { id: b, text: "Evil Twin (On-Path-Angriff)" }
+  - { id: c, text: "Wurm" }
+  - { id: d, text: "SQL-Injection" }
+explanation:
+  correct: "Ein Evil Twin ist ein gefälschter Access Point, der für Man-in-the-Middle-Angriffe genutzt wird."
+  wrong:
+    a: "Eine SYN-Flood ist ein DoS-Angriff."
+    c: "Ein Wurm ist sich selbst verbreitende Malware."
+    d: "SQL-Injection ist ein Angriff auf Webanwendungen."

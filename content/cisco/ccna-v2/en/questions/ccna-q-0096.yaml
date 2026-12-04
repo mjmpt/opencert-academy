@@ -1,0 +1,31 @@
+id: ccna-q-0096
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a VRRP group, R1's real interface address is the same as the group's virtual IP address."
+question: "What is true about R1?"
+options:
+  - { id: a, text: "The configuration is invalid" }
+  - { id: b, text: "R1 can never become master" }
+  - { id: c, text: "R1 has the default priority 100" }
+  - { id: d, text: "R1 is the address owner with priority 255 and becomes master when it is up" }
+answer: [d]
+explanation:
+  correct: "VRRP lets a router own the virtual address. The owner uses priority 255 and takes the master role."
+  wrong:
+    a: "VRRP allows an address owner."
+    b: "The owner is preferred."
+    c: "The owner uses 255."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9568
+    title: "RFC 9568, Virtual Router Redundancy Protocol Version 3"
+    checked: 2026-11-25
+    expect: ["Virtual Router Redundancy Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

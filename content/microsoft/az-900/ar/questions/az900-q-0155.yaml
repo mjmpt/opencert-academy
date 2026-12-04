@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: ar
+scenario: "تريد شركة تطبيق خدمة Azure Policy وAzure Monitor على الخوادم المادية في مكاتبها الفرعية."
+question: "ما هي الخدمة التي تجعل ذلك ممكناً؟"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "تقوم Azure Arc بإسقاط الخوادم الموجودة خارج Azure داخل Azure بغرض إدارتها."
+  wrong:
+    a: "تنقل الخوادم إلى Azure."
+    c: "أجهزة سطح المكتب."
+    d: "نقل البيانات."

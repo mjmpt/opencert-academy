@@ -1,0 +1,16 @@
+id: netp-q-0024
+exam: netplus
+lang: de
+scenario: "Ein Techniker legt beide Enden eines Patchkabels nach demselben Verdrahtungsstandard auf."
+question: "Was ist das Ergebnis?"
+options:
+  - { id: a, text: "Ein Crossover-Kabel" }
+  - { id: b, text: "Ein Rollover-Kabel" }
+  - { id: c, text: "Ein Straight-Through-Kabel" }
+  - { id: d, text: "Ein Loopback-Stecker" }
+explanation:
+  correct: "Die Verwendung von T568A oder T568B an beiden Enden ergibt ein Straight-Through-Kabel."
+  wrong:
+    a: "Erfordert unterschiedliche Standards an beiden Enden."
+    b: "Konsolenkabel mit gedrehter Pinbelegung."
+    d: "Teststecker mit nur einem Anschluss."

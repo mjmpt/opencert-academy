@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: zh-hans
+scenario: "必须将来自防火墙、AWS、Microsoft 365 和本地服务器的安全数据收集到一个位置，以便进行关联分析与威胁搜寻。"
+question: "哪项 Sentinel 功能可将数据引入？"
+options:
+  - { id: a, text: "剧本（Playbooks）" }
+  - { id: b, text: "工作簿（Workbooks）" }
+  - { id: c, text: "数据连接器（Data connectors）" }
+  - { id: d, text: "保留策略" }
+explanation:
+  correct: "数据连接器将来自 Microsoft 和第三方源的数据引入 Sentinel。"
+  wrong:
+    a: "用于响应事件。"
+    b: "用于可视化数据。"
+    d: "属于 Purview 数据生命周期。"

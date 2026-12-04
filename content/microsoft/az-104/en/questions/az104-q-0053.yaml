@@ -1,0 +1,31 @@
+id: az104-q-0053
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "VMs in a VNet must resolve each other's names in the zone internal.contoso without custom DNS servers, and new VMs should register automatically."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A public DNS zone with A records" }
+  - { id: b, text: "A hosts file on each VM" }
+  - { id: c, text: "A CNAME at the zone apex" }
+  - { id: d, text: "A Private DNS zone linked to the VNet with autoregistration enabled" }
+answer: [d]
+explanation:
+  correct: "Private DNS zones resolve names inside linked VNets; autoregistration adds VM records."
+  wrong:
+    a: "Public zone."
+    b: "Manual."
+    c: "Not allowed and unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+    title: "What is an Azure Private DNS zone? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["private dns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: fr
+scenario: "Un site web public subit des tentatives d'injection SQL et de cross-site scripting."
+question: "Quel service Azure est conçu pour bloquer ces attaques au niveau HTTP ?"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "Les groupes de sécurité réseau" }
+  - { id: c, text: "Le pare-feu d'applications web sur Application Gateway ou Front Door" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Le WAF utilise des règles gérées contre les exploitations web courantes."
+  wrong:
+    a: "Inondations volumétriques et de protocole."
+    b: "Filtrage des couches 3 et 4."
+    d: "Accès d'administration."

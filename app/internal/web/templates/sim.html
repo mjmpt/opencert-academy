@@ -1,0 +1,56 @@
+{{define "content"}}{{$e := .D.exam}}{{$a := .D.attempt}}{{$learn := .D.learn}}
+<div class="simhead">
+  <div>
+    <p class="eyebrow">{{if $learn}}<span class="tag brand">{{.T "sim.mode_learn"}}</span>{{else}}<span class="tag">{{.T "sim.mode_exam"}}</span>{{end}}<span>{{$e.Name}}</span></p>
+    <h1>{{if $learn}}{{.T "sim.learn_title"}}{{else}}{{.T "sim.title"}}{{end}}</h1>
+    <p class="muted">{{if $learn}}{{.T "sim.learn_p"}}{{else}}{{.T "sim.ends" .D.minutes}}{{end}}</p>
+  </div>
+</div>
+{{template "studyaid" .}}
+
+{{/* One form holds every question, so answers survive without JavaScript and
+     the server scores them in one post. app.js turns it into a pager: one
+     question per screen, Previous/Next, a question map, keyboard keys and (in
+     learning mode) an answer check at the bottom of each question. Without
+     JavaScript every question shows in a list, as before. */}}
+<form method="post" action="{{.L (print "/sim/" $a.ID "/")}}" id="simform" class="quiz" data-pager data-store="sim:{{$a.ID}}" data-mode="{{if $learn}}learn{{else}}exam{{end}}" data-confirm="{{.T "sim.confirm"}}" data-t-qn="{{.T "sim.question"}}" data-t-right="{{.T "result.right"}}" data-t-wrong="{{.T "result.wrong"}}">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <input type="hidden" name="sig" value="{{.D.sig}}">
+  <div class="qbar">
+    <span class="qcount" data-qcount hidden><b data-qpos>1</b><span class="qof">/ {{.D.total}}</span></span>
+    <div class="qstrip" data-qstrip hidden aria-hidden="true"></div>
+    {{if not $learn}}
+    <div class="timer" id="timer" data-deadline="{{unixms $a.DeadlineAt}}" aria-live="off">
+      <span class="muted">{{.T "sim.time_left"}}</span> <strong>{{.D.minutes}}:00</strong>
+    </div>
+    {{end}}
+  </div>
+  {{range .D.items}}{{$q := .Q}}
+  <fieldset class="q" id="{{$q.ID}}" data-qitem>
+    <legend><span class="qn">{{$.T "sim.question" .N $.D.total}}</span></legend>
+    {{if $q.Scenario}}<p class="scenario"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Scenario}}</p>{{end}}
+    <p class="stem"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Question}}</p>
+    <p class="muted small pick">{{if $q.Multi}}{{$.T "sim.pick_many" .Picks}}{{else}}{{$.T "sim.pick_one"}}{{end}}</p>
+    <div class="opts-in">
+    {{range .Options}}
+    <label class="opt{{if and $learn (has $q.Answer .ID)}} right{{end}}"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}><input type="{{if $q.Multi}}checkbox{{else}}radio{{end}}" name="q_{{$q.ID}}" value="{{.ID}}"> <span>{{.Text}}</span></label>
+    {{end}}
+    </div>
+    {{if $learn}}
+    <details class="reveal" data-reveal>
+      <summary>{{$.T "sim.show_answer"}}</summary>
+      <div class="explain">
+        <p class="verdict-line" data-verdict hidden></p>
+        <p><b>{{$.T "sim.answer_is"}}</b> {{range $q.Options}}{{if has $q.Answer .ID}}<span class="ans"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{.Text}}</span> {{end}}{{end}}</p>
+        <p{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Explanation.Correct}}</p>
+        {{if $q.Explanation.Wrong}}<ul class="small"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{range $q.Options}}{{if index $q.Explanation.Wrong .ID}}<li>{{.Text}}: {{index $q.Explanation.Wrong .ID}}</li>{{end}}{{end}}</ul>{{end}}
+        <ul class="sources small"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{range $q.Sources}}<li><a href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{.Title}}</a></li>{{end}}</ul>
+      </div>
+    </details>
+    {{end}}
+  </fieldset>
+  {{end}}
+  {{template "quizctl" (dict2 . "sim")}}
+  <div class="qsubmit" data-qsubmit><button class="btn">{{if $learn}}{{.T "sim.learn_submit"}}{{else}}{{.T "sim.submit"}}{{end}}</button></div>
+</form>
+{{end}}

@@ -1,0 +1,16 @@
+id: aplus-q-0067
+exam: aplus
+lang: de
+scenario: "Ein PC schaltet sich ein, die Lüfter drehen sich, der Bildschirm bleibt schwarz und die DRAM-LED des Mainboards leuchtet dauerhaft."
+question: "Was sollte zuerst überprüft werden?"
+options:
+  - { id: a, text: "Das Monitorkabel" }
+  - { id: b, text: "Die Festplatte" }
+  - { id: c, text: "Den Arbeitsspeicher neu einsetzen und jeweils ein Modul testen" }
+  - { id: d, text: "Windows neu installieren" }
+explanation:
+  correct: "Diagnose-LEDs zeigen die fehlerhafte POST-Phase an."
+  wrong:
+    a: "Die LED weist auf den Speicher hin."
+    b: "POST hat den Speicher noch nicht passiert."
+    d: "Der PC führt kein POST aus."

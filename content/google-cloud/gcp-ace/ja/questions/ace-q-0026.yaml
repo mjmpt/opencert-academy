@@ -1,0 +1,16 @@
+id: ace-q-0026
+exam: gcp-ace
+lang: ja
+scenario: "GKE Standard クラスタ内の Pod が、空き容量のあるノードがないため Pending のままになっています。"
+question: "ノードを自動的に追加する機能はどれですか。"
+options:
+  - { id: a, text: "Horizontal Pod Autoscaler" }
+  - { id: b, text: "ノード プール上の Cluster Autoscaler" }
+  - { id: c, text: "Vertical Pod Autoscaler" }
+  - { id: d, text: "Cloud NAT" }
+explanation:
+  correct: "Cluster Autoscaler は、Pod をスケジュールできない場合にノードを追加し、使用率の低いノードを削除します。"
+  wrong:
+    a: "ノードではなく Pod を増減します。"
+    c: "ノード数ではなく Pod のリソース リクエストを変更します。"
+    d: "無関係です。"

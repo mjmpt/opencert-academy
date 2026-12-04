@@ -1,0 +1,16 @@
+id: aif-q-0046
+exam: aif-c01
+lang: es
+scenario: "Un modelo de predicción de ausencias marca a 2.000 pacientes; 540 de ellos realmente faltan a su cita. En total, 1.200 pacientes faltaron a una cita."
+question: "¿Cuáles son la precisión y el recall del modelo?"
+options:
+  - { id: a, text: "Precisión 0,45, recall 0,27" }
+  - { id: b, text: "Precisión 0,82, recall 0,45" }
+  - { id: c, text: "Precisión 0,27, recall 0,45" }
+  - { id: d, text: "Precisión 0,27, recall 0,27" }
+explanation:
+  correct: "Precisión = TP / marcados = 540 / 2.000 = 0,27. Recall = TP / positivos reales = 540 / 1.200 = 0,45."
+  wrong:
+    a: "Estos valores están intercambiados: la precisión usa los pacientes marcados y el recall usa las ausencias reales."
+    b: "0,82 no se deriva de estos recuentos como precisión."
+    d: "El recall divide los verdaderos positivos entre todos los positivos reales (1.200), lo que da 0,45."

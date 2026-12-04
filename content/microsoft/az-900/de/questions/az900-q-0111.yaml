@@ -1,0 +1,17 @@
+id: az900-q-0111
+exam: az-900
+lang: de
+scenario: "Ein Trainer stellt oeffentliche und private Endpunkte gegenueber."
+question: "Welche Aussage ist korrekt?"
+options:
+  - { id: a, text: "Ein oeffentlicher Endpunkt ist ueber das Internet erreichbar; ein privater Endpunkt verwendet eine private IP-Adresse innerhalb eines virtuellen Netzwerks" }
+  - { id: b, text: "Beide sind nur aus dem Internet erreichbar" }
+  - { id: c, text: "Private Endpunkte sind nur fuer VMs bestimmt" }
+  - { id: d, text: "Oeffentliche Endpunkte koennen kein HTTPS verwenden" }
+answer: [a]
+explanation:
+  correct: "Private Endpunkte binden PaaS-Dienste mit einer privaten IP-Adresse in Ihr virtuelles Netzwerk ein."
+  wrong:
+    b: "Private Endpunkte tun das nicht."
+    c: "Sie sind auch fuer PaaS-Dienste gedacht."
+    d: "Sie koennen das."

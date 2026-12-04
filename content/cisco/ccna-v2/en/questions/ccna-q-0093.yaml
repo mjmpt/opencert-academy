@@ -1,0 +1,31 @@
+id: ccna-q-0093
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two routers connected by a dedicated Ethernet link should form an OSPF adjacency quickly, without a DR election."
+question: "What should be configured on both interfaces?"
+options:
+  - { id: a, text: "ip ospf priority 0" }
+  - { id: b, text: "ip ospf network point-to-point" }
+  - { id: c, text: "passive-interface" }
+  - { id: d, text: "ip ospf cost 1" }
+answer: [b]
+explanation:
+  correct: "The point-to-point network type removes DR and BDR election on a link with only two routers."
+  wrong:
+    a: "With both at 0 there is no DR, and no adjacency reaches Full on a broadcast network."
+    c: "Stops hellos completely."
+    d: "Cost does not change the election."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2"
+    checked: 2026-11-25
+    expect: ["Designated Router"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

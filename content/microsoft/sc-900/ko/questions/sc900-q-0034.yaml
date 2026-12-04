@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: ko
+scenario: "감사인이 Microsoft 365의 Microsoft SOC 2 보고서를 요청합니다."
+question: "규정 준수 팀은 이를 어디에서 얻을 수 있습니까?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal은 Microsoft의 감사 보고서, 인증, 규정 준수 문서를 게시합니다."
+  wrong:
+    b: "회사 자체의 규정 준수 조치를 추적합니다."
+    c: "SIEM입니다."
+    d: "원격 액세스용입니다."

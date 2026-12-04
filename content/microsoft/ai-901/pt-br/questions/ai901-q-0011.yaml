@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: pt-br
+scenario: "Uma equipe jurídica quer encontrar automaticamente nomes de pessoas, empresas, datas e valores em contratos."
+question: "Qual técnica serve?"
+options:
+  - { id: a, text: "Reconhecimento de entidades nomeadas" }
+  - { id: b, text: "Resumo" }
+  - { id: c, text: "Análise de sentimento" }
+  - { id: d, text: "Síntese de fala" }
+explanation:
+  correct: "O reconhecimento de entidades nomeadas detecta e classifica entidades como pessoas, organizações, datas e valores."
+  wrong:
+    b: "Produz texto mais curto, não itens rotulados."
+    c: "Mede opinião."
+    d: "Produz áudio."

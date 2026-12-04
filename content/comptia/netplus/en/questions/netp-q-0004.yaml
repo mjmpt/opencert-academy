@@ -1,0 +1,31 @@
+id: netp-q-0004
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A video streaming app tolerates some lost packets but not delay, so its developers chose a connectionless transport."
+question: "Which protocol did they choose?"
+options:
+  - { id: a, text: "TCP" }
+  - { id: b, text: "UDP" }
+  - { id: c, text: "ICMP" }
+  - { id: d, text: "ARP" }
+answer: [b]
+explanation:
+  correct: "UDP sends datagrams without connection setup or retransmission, which suits real-time media."
+  wrong:
+    a: "Connection-oriented with retransmissions."
+    c: "Used for diagnostics and errors."
+    d: "Resolves addresses on a LAN."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc768
+    title: "RFC 768, User Datagram Protocol"
+    checked: 2026-11-24
+    expect: ["datagram"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aif-q-0009
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model's predictions got worse over six months because customer behavior changed after a new product launch."
+question: "Which MLOps practice addresses this?"
+options:
+  - { id: a, text: "Increasing the model size" }
+  - { id: b, text: "Lowering inference cost" }
+  - { id: c, text: "Monitoring for data drift and retraining when it appears" }
+  - { id: d, text: "Deleting old training data" }
+answer: [c]
+explanation:
+  correct: "MLOps includes production monitoring (for example SageMaker Model Monitor) and retraining when data or quality drifts."
+  wrong:
+    a: "Size does not track changing data."
+    b: "Cost is not the issue."
+    d: "That alone does not detect or fix drift."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+    title: "Amazon SageMaker Model Monitor"
+    checked: 2026-11-22
+    expect: ["model monitor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

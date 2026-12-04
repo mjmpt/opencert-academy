@@ -1,0 +1,16 @@
+id: a85-q-0058
+exam: hpe6-a85
+lang: es
+scenario: "Una asignación rutinaria de perfil de puerto, de bajo riesgo, se hace muchas veces a la semana con un procedimiento documentado."
+question: "¿Qué tipo de cambio corresponde?"
+options:
+  - { id: a, text: "Cambio de emergencia" }
+  - { id: b, text: "Cambio mayor" }
+  - { id: c, text: "Cambio estándar (preaprobado)" }
+  - { id: d, text: "Sin registro de cambio" }
+explanation:
+  correct: "Los cambios estándar son tareas rutinarias preaprobadas que llevan un ticket."
+  wrong:
+    a: "Es para correcciones urgentes."
+    b: "Requiere revisión del comité."
+    d: "Todo cambio necesita un registro."

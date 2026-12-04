@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: it
+scenario: "Un project manager vuole ricevere un'email quando la spesa prevista del progetto per il mese supera l'80 percento del budget assegnato."
+question: "Quale servizio invia questo avviso?"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgets invia avvisi quando il costo o l'utilizzo effettivo o previsto supera una soglia impostata."
+  wrong:
+    a: "Pricing Calculator stima i costi prima di costruire; non controlla la spesa."
+    b: "Cost and Usage Report è un insieme dettagliato di dati di fatturazione consegnato su S3, senza avvisi."
+    c: "Trusted Advisor fornisce raccomandazioni, non avvisi di budget."

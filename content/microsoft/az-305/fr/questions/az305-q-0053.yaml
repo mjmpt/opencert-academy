@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: fr
+scenario: "4 To de données SQL Server doivent migrer vers Azure SQL Managed Instance avec seulement quelques minutes d'indisponibilité."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Sauvegarde hors ligne et restauration pendant le week-end" }
+  - { id: b, text: "Export BACPAC" }
+  - { id: c, text: "AzCopy des fichiers MDF" }
+  - { id: d, text: "Une migration en ligne avec Azure Database Migration Service ou la liaison Managed Instance" }
+explanation:
+  correct: "Les migrations en ligne maintiennent la cible synchronisée et basculent avec un temps d'arrêt minimal."
+  wrong:
+    a: "L'indisponibilité égale le temps de copie."
+    b: "Lent pour les grandes bases de données."
+    c: "Ce n'est pas une méthode de migration de base de données prise en charge."

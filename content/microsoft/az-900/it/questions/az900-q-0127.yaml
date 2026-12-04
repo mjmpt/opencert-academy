@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: it
+scenario: "Una vecchia applicazione spostata su una VM di Azure richiede l'aggiunta al dominio, LDAP e Kerberos, ma il team non desidera gestire controller di dominio."
+question: "Cosa dovrebbero utilizzare?"
+options:
+  - { id: a, text: "Accesso condizionale" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra Domain Services fornisce un dominio gestito con funzionalità di Active Directory classiche."
+  wrong:
+    a: "Criteri di accesso."
+    b: "Utenti esterni."
+    d: "Autorizzazioni per le risorse."

@@ -1,0 +1,16 @@
+id: clf-q-0045
+exam: clf-c02
+lang: it
+scenario: "Dei collaboratori esterni in un altro paese hanno bisogno di un intero desktop Windows con le applicazioni aziendali, senza ricevere laptop aziendali."
+question: "Quale servizio AWS lo fornisce?"
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+explanation:
+  correct: "WorkSpaces fornisce desktop virtuali a cui gli utenti accedono dai propri dispositivi."
+  wrong:
+    a: "Amplify costruisce e ospita applicazioni web e mobile."
+    c: "Connect è un servizio di contact center."
+    d: "IoT Core collega dispositivi come i sensori."

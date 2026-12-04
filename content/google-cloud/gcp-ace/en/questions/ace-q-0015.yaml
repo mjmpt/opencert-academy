@@ -1,0 +1,31 @@
+id: ace-q-0015
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Analysts need a serverless data warehouse to run SQL over terabytes of sales data."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Firestore" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "BigQuery" }
+answer: [d]
+explanation:
+  correct: "BigQuery is a serverless analytics data warehouse queried with SQL."
+  wrong:
+    a: "A document database for apps."
+    b: "Not designed for terabyte-scale analytics."
+    c: "NoSQL, not a SQL warehouse."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview"
+    checked: 2026-11-22
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

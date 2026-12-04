@@ -1,0 +1,16 @@
+id: saa-q-0058
+exam: saa-c03
+lang: es
+scenario: "Una empresa necesita recuperarse en otra Región en cuestión de minutos, con una copia reducida de producción siempre en funcionamiento."
+question: "¿Qué estrategia de recuperación ante desastres es esta?"
+options:
+  - { id: a, text: "Copia de seguridad y restauración" }
+  - { id: b, text: "Piloto de luz (pilot light)" }
+  - { id: c, text: "Warm standby" }
+  - { id: d, text: "Multisitio activo/activo" }
+explanation:
+  correct: "Warm standby ejecuta una copia reducida y funcional que escala al producirse el fallo."
+  wrong:
+    a: "La recuperación tarda horas."
+    b: "Solo los datos básicos; más configuración en el fallo."
+    d: "Capacidad completa en ambas Regiones."

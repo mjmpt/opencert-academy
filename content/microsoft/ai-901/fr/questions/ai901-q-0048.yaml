@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: fr
+scenario: "Un agent doit répondre aux questions à partir d'un manuel de service de 40 pages téléversé par la boutique."
+question: "Quel outil faut-il ajouter à l'agent ?"
+options:
+  - { id: a, text: "Interpréteur de code" }
+  - { id: b, text: "Génération d'images" }
+  - { id: c, text: "Reconnaissance vocale" }
+  - { id: d, text: "Recherche de fichiers" }
+explanation:
+  correct: "La recherche de fichiers ancre les réponses de l'agent dans les documents téléversés."
+  wrong:
+    a: "Exécute du code."
+    b: "Crée des images."
+    c: "Il traite l'audio."

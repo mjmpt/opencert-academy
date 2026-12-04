@@ -1,0 +1,16 @@
+id: cissp-q-0076
+exam: isc2-cissp
+lang: de
+scenario: "Ein Sicherheitsteam plant einen Penetrationstest von Produktivsystemen."
+question: "Was muss vorliegen, BEVOR der Test beginnt?"
+options:
+  - { id: a, text: "Schriftliche Genehmigung mit Umfang und Rules of Engagement" }
+  - { id: b, text: "Ein fertiger Sanierungsplan" }
+  - { id: c, text: "Pressemitteilung" }
+  - { id: d, text: "Neue Firewall-Hardware" }
+explanation:
+  correct: "Tests ohne schriftliche Erlaubnis und vereinbarten Umfang können illegal und gefährlich sein."
+  wrong:
+    b: "Das folgt erst auf den Test."
+    c: "Nicht erforderlich."
+    d: "Keine Voraussetzung."

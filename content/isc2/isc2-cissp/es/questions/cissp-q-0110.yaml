@@ -1,0 +1,16 @@
+id: cissp-q-0110
+exam: isc2-cissp
+lang: es
+scenario: "Durante un ejercicio de continuidad, el personal pasa al teletrabajo y empieza a enviar archivos de clientes al correo personal porque se agota la capacidad de la VPN."
+question: "¿Cuál es la principal lección para seguridad?"
+options:
+  - { id: a, text: "Prohibir el teletrabajo" }
+  - { id: b, text: "Ignorarlo porque era un ejercicio" }
+  - { id: c, text: "Quitar el correo del plan" }
+  - { id: d, text: "Planificar controles de seguridad que escalen en modo de continuidad, como la capacidad de acceso remoto y los canales aprobados" }
+explanation:
+  correct: "Los planes de continuidad del negocio deben mantener la seguridad funcionando en condiciones de continuidad."
+  wrong:
+    a: "No es práctico para la continuidad."
+    b: "Los ejercicios sirven para encontrar esas carencias."
+    c: "No resuelve el problema de capacidad."

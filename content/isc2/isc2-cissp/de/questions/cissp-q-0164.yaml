@@ -1,0 +1,16 @@
+id: cissp-q-0164
+exam: isc2-cissp
+lang: de
+scenario: "Der CISO möchte eine Frühwarnung darüber, dass die Wahrscheinlichkeit eines schwerwiegenden Vorfalls steigt, bevor ein solcher eintritt."
+question: "Welche Kennzahl eignet sich dafür?"
+options:
+  - { id: a, text: "Ein Key Performance Indicator über geschlossene Tickets" }
+  - { id: b, text: "Ein Key Risk Indicator wie die Anzahl internetexponierter Systeme mit kritischen ungepatchten Schwachstellen" }
+  - { id: c, text: "Das gesamte Sicherheitsbudget" }
+  - { id: d, text: "Die Anzahl veröffentlichter Richtlinien" }
+explanation:
+  correct: "Key Risk Indicators verfolgen Bedingungen, die einen Vorfall wahrscheinlicher machen, sodass Führungskräfte handeln können, bevor ein Schaden entsteht."
+  wrong:
+    a: "Misst den Durchsatz."
+    c: "Eine Eingangsgröße (Input)."
+    d: "Ein Ergebnis (Output)."

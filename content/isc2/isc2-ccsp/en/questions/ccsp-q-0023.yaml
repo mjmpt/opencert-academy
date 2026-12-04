@@ -1,0 +1,31 @@
+id: ccsp-q-0023
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contractor builds a citizen portal; the agency needs testable security requirements."
+question: "Which standard helps define them?"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "ISO/IEC 20000-1" }
+  - { id: c, text: "COSO" }
+  - { id: d, text: "FIPS 140-3" }
+answer: [a]
+explanation:
+  correct: "ASVS provides verification requirements at levels that can be written into contracts and tests."
+  wrong:
+    b: "Service management."
+    c: "Internal control for financial reporting."
+    d: "Cryptographic modules."
+sources:
+  - url: https://owasp.org/www-project-application-security-verification-standard/
+    title: "OWASP ASVS"
+    checked: 2026-11-24
+    expect: ["asvs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

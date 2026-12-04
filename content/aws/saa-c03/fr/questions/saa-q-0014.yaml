@@ -1,0 +1,16 @@
+id: saa-q-0014
+exam: saa-c03
+lang: fr
+scenario: "Les commandes sont passées plus vite que le service de paiement ne peut les traiter lors des pics, et des commandes sont perdues lorsque le service de paiement est lent."
+question: "Que doit ajouter l'architecte?"
+options:
+  - { id: a, text: "Une file d'attente Amazon SQS entre la réception des commandes et les travailleurs de paiement" }
+  - { id: b, text: "Une instance EC2 plus grande pour le service de paiement" }
+  - { id: c, text: "Amazon SNS avec des abonnements par e-mail" }
+  - { id: d, text: "Une politique de routage pondéré Route 53" }
+explanation:
+  correct: "Une file d'attente découple les producteurs des consommateurs et conserve les messages jusqu'à ce que les travailleurs les traitent, de sorte que les pics sont absorbés et rien n'est perdu."
+  wrong:
+    b: "La mise à l'échelle verticale n'absorbe pas les pics de manière fiable."
+    c: "L'e-mail n'est pas un tampon de traitement."
+    d: "Le routage DNS ne met pas le travail en tampon."

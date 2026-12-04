@@ -1,0 +1,16 @@
+id: aif-q-0036
+exam: aif-c01
+lang: ko
+scenario: "감사인이 은행에 AWS 자체의 SOC 및 ISO 규정 준수 보고서를 요청합니다."
+question: "은행은 이 보고서를 어디에서 내려받을 수 있습니까?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AWS Artifact는 AWS 규정 준수 보고서와 계약서에 필요할 때 바로 접근할 수 있게 합니다."
+  wrong:
+    a: "CloudTrail은 은행 계정 안의 API 호출을 기록합니다."
+    b: "Config는 리소스 구성을 기록합니다."
+    c: "Inspector는 취약성을 스캔합니다."

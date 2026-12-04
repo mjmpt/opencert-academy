@@ -1,0 +1,31 @@
+id: saa-q-0061
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A database needs very high, consistent IOPS with sub-millisecond latency on block storage."
+question: "Which EBS type fits?"
+options:
+  - { id: a, text: "io2 Block Express" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "st1" }
+  - { id: d, text: "gp2 at small size" }
+answer: [a]
+explanation:
+  correct: "Provisioned IOPS SSD volumes deliver consistent high IOPS."
+  wrong:
+    b: "Cold HDD."
+    c: "Throughput HDD."
+    d: "Performance tied to size."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-11-24
+    expect: ["io2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

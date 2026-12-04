@@ -1,0 +1,16 @@
+id: aif-q-0028
+exam: aif-c01
+lang: fr
+scenario: "Une équipe veut noter rapidement des milliers de réponses de chatbot sur leur utilité, en utilisant un modèle performant comme correcteur, puis en contrôlant par sondage des échantillons avec des relecteurs humains."
+question: "Comment appelle-t-on cette approche ?"
+options:
+  - { id: a, text: "Benchmarking uniquement" }
+  - { id: b, text: "Mise en cache des prompts" }
+  - { id: c, text: "LLM-as-a-judge (un LLM juge)" }
+  - { id: d, text: "Traçabilité des données (data lineage)" }
+explanation:
+  correct: "LLM-as-a-judge utilise un modèle pour évaluer les sorties selon des critères. Les évaluations d'Amazon Bedrock la prennent en charge, en complément de l'évaluation humaine."
+  wrong:
+    a: "Les benchmarks sont des jeux de données standard, pas une méthode de notation."
+    b: "Cette approche réutilise les préfixes de prompts."
+    d: "Cela permet de suivre l'origine des données."

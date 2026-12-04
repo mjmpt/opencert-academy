@@ -1,0 +1,56 @@
+# Google Cloud Associate Cloud Engineer. Facts read on Google's own pages on 2026-11-22.
+# Objective titles only; the "considerations" bullets of the guide are explained in our own words in the lessons.
+checked: 2026-11-22
+
+exams:
+  - id: gcp-ace
+    vendor: Google Cloud
+    name: Associate Cloud Engineer
+    code: not stated
+    version: "exam guide current on 2026-11-22 (PDF carries no date)"
+    target_for_content: true
+    exam_languages: [en, ja, es, pt]
+    language_notes: "Renewal exam: English and Japanese only, 1 hour, 20 questions."
+    question_count: "50-60 multiple choice and multiple select (renewal exam: 20)"
+    duration_minutes: 120
+    passing_score: not stated
+    aliases: ["Associate Cloud Engineer", "Google ACE", "ACE"]
+    practice: { questions: 55, minutes: 120, percent: true, pass: 70, estimated: [questions, pass], note: "Google states 50 to 60 questions and does not publish a passing score." }
+    price_usd: "125 plus tax where applicable (renewal exam 75)"
+    retirement: not stated
+    delivery: "Online-proctored or onsite-proctored"
+    validity: "3 years"
+    prerequisites: "None (6+ months hands-on experience with Google Cloud recommended)"
+    sources:
+      - https://cloud.google.com/learn/certification/cloud-engineer
+      - https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
+    domains:
+      - id: ace-1
+        name: Setting up a cloud solution environment
+        weight: "~20%"
+        objectives:
+          - { id: ace-1.1, name: Setting up cloud projects and accounts }
+          - { id: ace-1.2, name: Managing billing configuration }
+      - id: ace-2
+        name: Planning and implementing a cloud solution
+        weight: "~30%"
+        objectives:
+          - { id: ace-2.1, name: Planning and implementing compute resources }
+          - { id: ace-2.2, name: Planning and implementing storage and data solutions }
+          - { id: ace-2.3, name: Planning and implementing networking resources }
+          - { id: ace-2.4, name: Planning and implementing resources using tooling }
+      - id: ace-3
+        name: Ensuring the successful operation of a cloud solution
+        weight: "~30%"
+        objectives:
+          - { id: ace-3.1, name: Managing compute resources }
+          - { id: ace-3.2, name: Managing storage and data solutions }
+          - { id: ace-3.3, name: Managing networking resources }
+          - { id: ace-3.4, name: Monitoring and logging }
+      - id: ace-4
+        name: Configuring access and security
+        weight: "~20%"
+        objectives:
+          - { id: ace-4.1, name: Managing IAM }
+          - { id: ace-4.2, name: Managing service accounts }
+    notes: "The guide names current brands: Gemini Enterprise Agent Platform (formerly Vertex AI) with Agent Runtime (formerly Vertex AI Agent Engine) and Agent Platform Workbench (formerly Vertex AI Workbench), Cloud Run functions, Cloud NGFW, Gemini Cloud Assist, Gemini CLI, Google Antigravity, Application Design Center, Cloud Hub, Database Center. Lessons use these names."

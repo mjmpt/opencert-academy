@@ -1,0 +1,31 @@
+id: cissp-q-0148
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to prepare for attackers who record encrypted traffic today and decrypt it with quantum computers later."
+question: "What should it start planning?"
+options:
+  - { id: a, text: "Longer RSA keys only" }
+  - { id: b, text: "Migration to post-quantum key establishment such as ML-KEM (FIPS 203)" }
+  - { id: c, text: "Switching from AES to DES" }
+  - { id: d, text: "Disabling TLS" }
+answer: [b]
+explanation:
+  correct: "Harvest-now, decrypt-later threats call for post-quantum key encapsulation. NIST standardized ML-KEM in FIPS 203."
+  wrong:
+    a: "Does not resist quantum attacks."
+    c: "Weaker, not stronger."
+    d: "Removes protection."
+sources:
+  - url: https://csrc.nist.gov/pubs/fips/203/final
+    title: "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (NIST)"
+    checked: 2026-11-26
+    expect: ["module-lattice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

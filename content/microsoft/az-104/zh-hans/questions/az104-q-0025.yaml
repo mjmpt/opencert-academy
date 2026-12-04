@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: zh-hans
+scenario: "管理员以 Complete 模式将模板部署到某个资源组。该资源组中包含一个未在模板中定义的存储帐户。"
+question: "该存储帐户会发生什么变化？"
+options:
+  - { id: a, text: "会被保留" }
+  - { id: b, text: "会被删除" }
+  - { id: c, text: "会被移动到另一个资源组" }
+  - { id: d, text: "会被锁定" }
+explanation:
+  correct: "Complete 模式会删除资源组中未在模板中定义的资源。"
+  wrong:
+    a: "这是 Incremental 模式的行为。"
+    c: "部署不会移动资源。"
+    d: "除非在模板中定义，否则模板不会添加锁。"

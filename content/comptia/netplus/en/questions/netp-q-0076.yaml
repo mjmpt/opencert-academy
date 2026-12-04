@@ -1,0 +1,31 @@
+id: netp-q-0076
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users cannot sign in to the domain from some switches' management networks, and Kerberos reports time errors."
+question: "Which service should be checked?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "TFTP" }
+answer: [c]
+explanation:
+  correct: "Kerberos needs synchronized clocks; NTP keeps time aligned."
+  wrong:
+    a: "Addressing."
+    b: "Monitoring."
+    d: "File transfer."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4"
+    checked: 2026-11-24
+    expect: ["network time protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

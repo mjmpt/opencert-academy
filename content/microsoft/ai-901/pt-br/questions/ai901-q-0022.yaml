@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: pt-br
+scenario: "Analistas precisam ver e-mails de clientes para acompanhar tendências de sentimento, mas não nomes, telefones ou números de conta."
+question: "Qual recurso do Azure Language deve rodar primeiro?"
+options:
+  - { id: a, text: "Detecção de idioma" }
+  - { id: b, text: "Extração de frases-chave" }
+  - { id: c, text: "Detecção de PII com ocultação" }
+  - { id: d, text: "Resumo" }
+explanation:
+  correct: "A detecção de PII encontra e oculta informações pessoais antes que o texto seja compartilhado."
+  wrong:
+    a: "Não remove dados."
+    b: "Não oculta dados."
+    d: "Ainda pode incluir dados pessoais."

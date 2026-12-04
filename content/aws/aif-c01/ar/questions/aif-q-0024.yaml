@@ -1,0 +1,17 @@
+id: aif-q-0024
+exam: aif-c01
+lang: ar
+scenario: "يغير الفريق موجه الإنتاج الخاص به بشكل متكرر ويريد معرفة الإصدار الذي أنتج الإجابات، والتراجع بسرعة."
+question: "ما هي ميزة AWS التي تساعد في ذلك؟"
+options:
+  - { id: a, text: "إدارة موجه Amazon Bedrock (Amazon Bedrock Prompt Management)" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+answer: [a]
+explanation:
+  correct: "تقوم إدارة موجه Bedrock بتخزين الموجهات مع المتغيرات والإصدارات حتى يتمكن الفرق من الاختبار والتتبع والتراجع."
+  wrong:
+    b: "يوفر Artifact تقارير الامتثال."
+    c: "يجد Macie البيانات الحساسة."
+    d: "يتتبع Model Monitor جودة النموذج والبيانات."

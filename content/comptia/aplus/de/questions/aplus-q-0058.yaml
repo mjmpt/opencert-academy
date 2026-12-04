@@ -1,0 +1,16 @@
+id: aplus-q-0058
+exam: aplus
+lang: de
+scenario: "Ein Unternehmen nutzt einen gehosteten E-Mail-Dienst; der Anbieter betreibt Server und Software, und das Unternehmen verwaltet Benutzer und Einstellungen."
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Vor Ort (On-Premises)" }
+question: "Welches Servicemodell ist das?"
+explanation:
+  correct: "Bei SaaS betreibt der Anbieter die vollständige Anwendung."
+  wrong:
+    b: "Der Kunde würde das Betriebssystem verwalten."
+    c: "Der Kunde würde Code bereitstellen."
+    d: "Nicht gehostet."

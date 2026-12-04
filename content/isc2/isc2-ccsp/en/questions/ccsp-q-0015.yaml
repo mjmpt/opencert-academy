@@ -1,0 +1,31 @@
+id: ccsp-q-0015
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Investigators must show in court that log exports were not altered after collection."
+question: "What is required?"
+options:
+  - { id: a, text: "Hashes at collection and a documented chain of custody" }
+  - { id: b, text: "Screenshots of the console" }
+  - { id: c, text: "Longer log retention only" }
+  - { id: d, text: "Deleting duplicates" }
+answer: [a]
+explanation:
+  correct: "Hashes prove integrity and custody records show every handling step."
+  wrong:
+    b: "Weak and incomplete."
+    c: "Does not prove integrity."
+    d: "Changes evidence."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

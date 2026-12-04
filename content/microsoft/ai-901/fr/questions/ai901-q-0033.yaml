@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: fr
+scenario: "Un assistant de support enregistre des journaux de discussion qui contiennent les numéros de téléphone et les adresses des clients."
+question: "Que faut-il faire pour respecter la confidentialité ?"
+options:
+  - { id: a, text: "Détecter et caviarder les données personnelles avant de stocker les journaux, et fixer une durée de conservation" }
+  - { id: b, text: "Conserver les journaux indéfiniment pour l'entraînement" }
+  - { id: c, text: "Partager les journaux avec tout le personnel" }
+  - { id: d, text: "Désactiver les filtres de contenu" }
+explanation:
+  correct: "Le caviardage des données personnelles et une conservation limitée favorisent la confidentialité."
+  wrong:
+    b: "Viole le principe de minimisation des données."
+    c: "Augmente l'exposition."
+    d: "Sans rapport."

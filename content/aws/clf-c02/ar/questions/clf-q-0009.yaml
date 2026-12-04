@@ -1,0 +1,17 @@
+id: clf-q-0009
+exam: clf-c02
+lang: ar
+scenario: "يريد فريق نسخا متماثلا مستمرا للخوادم المحلية إلى AWS حتى يتمكن من اختبارها على EC2 قبل عطلة نهاية الأسبوع المخصصة للانتقال النهائي."
+question: "ما خدمة AWS التي تلبي هذه الحاجة؟"
+options:
+  - { id: a, text: "AWS Transform MGN (سابقا AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+answer: [a]
+explanation:
+  correct: "تنسخ AWS Transform MGN الخوادم المصدر بشكل مستمر، وتتيح لك تشغيل مثيلات اختبارية، ثم تنفيذ الانتقال النهائي. وهي الأداة الرئيسية لإعادة الاستضافة."
+  wrong:
+    b: "تقوم AWS DMS بترحيل قواعد البيانات وليس الخوادم بالكامل."
+    c: "توفر S3 File Gateway وصولا محليا إلى S3 كمشاركة ملفات."
+    d: "تحمي AWS Backup موارد AWS، لكنها لا ترحل الخوادم."

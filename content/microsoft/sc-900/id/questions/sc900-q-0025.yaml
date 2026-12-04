@@ -1,0 +1,16 @@
+id: sc900-q-0025
+exam: sc-900
+lang: id
+scenario: "Sebuah organisasi ingin melihat bagaimana sumber daya Azure mereka diukur terhadap kontrol ISO 27001."
+question: "Di bagian mana dalam Defender for Cloud hal ini dapat dilacak?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Dasbor kepatuhan regulasi dengan standar ISO 27001 yang ditetapkan" }
+  - { id: c, text: "Buku kerja Microsoft Sentinel saja" }
+  - { id: d, text: "Access reviews" }
+explanation:
+  correct: "Menetapkan standar keamanan di Defender for Cloud menampilkan status per kontrol di dasbor kepatuhan regulasi."
+  wrong:
+    a: "Berisi laporan milik Microsoft sendiri."
+    c: "Bukan tampilan postur terhadap standar."
+    d: "Tata kelola identitas."

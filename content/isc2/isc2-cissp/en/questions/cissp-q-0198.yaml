@@ -1,0 +1,31 @@
+id: cissp-q-0198
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company moves its desk phones to VoIP. Voice packets share the user VLAN, and a test shows that a laptop on that VLAN can capture and replay calls."
+question: "Which combination BEST protects the voice traffic?"
+options:
+  - { id: a, text: "A separate voice VLAN plus encrypted signaling and SRTP for the media" }
+  - { id: b, text: "Higher QoS priority for voice packets" }
+  - { id: c, text: "Longer extension numbers" }
+  - { id: d, text: "Moving the call server to the guest Wi-Fi" }
+answer: [a]
+explanation:
+  correct: "A voice VLAN keeps ordinary user devices away from call traffic, and encrypting signaling (for example SIP over TLS) and media (SRTP) stops eavesdropping and replay."
+  wrong:
+    b: "Improves call quality, not confidentiality."
+    c: "Has no effect on interception."
+    d: "Exposes the call server to untrusted users."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/58/final
+    title: "SP 800-58, Security Considerations for Voice Over IP Systems (NIST)"
+    checked: 2026-12-02
+    expect: ["voice over ip"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

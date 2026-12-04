@@ -1,0 +1,16 @@
+id: dva-q-0031
+exam: dva-c02
+lang: pt-br
+scenario: "O notebook de um desenvolvedor tem um perfil padrão e um perfil chamado audit que assume um perfil de função. Um script precisa usar o perfil de função audit."
+question: "Como o script deve selecioná-lo com a AWS CLI?"
+options:
+  - { id: a, text: "Passar --profile audit ou definir AWS_PROFILE=audit" }
+  - { id: b, text: "Copiar as chaves do perfil de função para o perfil padrão" }
+  - { id: c, text: "Definir AWS_REGION=audit" }
+  - { id: d, text: "Editar a política de confiança do perfil de função para permitir o notebook" }
+explanation:
+  correct: "Os perfis nomeados na configuração da CLI podem usar role_arn e source_profile; --profile ou AWS_PROFILE os seleciona."
+  wrong:
+    b: "Perfis de função não têm chaves de longo prazo."
+    c: "A Região não é uma configuração de credencial."
+    d: "Políticas de confiança nomeiam principais, não máquinas."

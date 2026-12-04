@@ -1,0 +1,31 @@
+id: sc900-q-0050
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Attackers send many MFA push requests hoping a user taps Approve."
+question: "Which Authenticator feature helps prevent this?"
+options:
+  - { id: a, text: "SMS fallback" }
+  - { id: b, text: "Security questions" }
+  - { id: c, text: "Longer passwords" }
+  - { id: d, text: "Number matching" }
+answer: [d]
+explanation:
+  correct: "Number matching requires entering the number shown at sign-in."
+  wrong:
+    a: "Weaker method."
+    b: "Not related."
+    c: "Not related to push fatigue."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks
+    title: "How Microsoft Entra multifactor authentication works (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["multifactor authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

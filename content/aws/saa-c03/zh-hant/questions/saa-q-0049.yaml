@@ -1,0 +1,16 @@
+id: saa-q-0049
+exam: saa-c03
+lang: zh-hant
+scenario: "某個網頁應用程式的資料庫密碼必須每 30 天自動輪替一次。"
+question: "哪一項服務符合此需求？"
+options:
+  - { id: a, text: "啟用輪替功能的 AWS Secrets Manager" }
+  - { id: b, text: "EC2 上的環境變數" }
+  - { id: c, text: "存放密碼的 S3 物件" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Secrets Manager 會儲存機密資訊並能依排程進行自動輪替。"
+  wrong:
+    b: "沒有輪替功能。"
+    c: "並非機密資訊存放庫。"
+    d: "不相關。"

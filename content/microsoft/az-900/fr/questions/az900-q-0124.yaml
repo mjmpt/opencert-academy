@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: fr
+scenario: "Un responsable informatique souhaite découvrir des serveurs locaux, évaluer leur préparation et leur coût pour Azure, puis les migrer."
+question: "Quel service constitue le concentrateur central pour cela ?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Azure Migrate fournit des outils de découverte, d'évaluation et de migration en un seul endroit."
+  wrong:
+    a: "Recommandations pour les ressources Azure existantes."
+    c: "Gère les ressources hors d'Azure sans les déplacer."
+    d: "Règles de gouvernance."

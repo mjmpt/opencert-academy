@@ -1,0 +1,16 @@
+id: cissp-q-0147
+exam: isc2-cissp
+lang: zh-hans
+scenario: "单独来看，装运日期列表和仓库地址列表都不敏感。但两者结合在一起，就能揭示军事部署计划。"
+question: "这描述的是哪一个问题？"
+options:
+  - { id: a, text: "隐蔽信道（Covert channel）" }
+  - { id: b, text: "多实例化（Polyinstantiation）" }
+  - { id: c, text: "聚合（Aggregation）" }
+  - { id: d, text: "竞争条件（Race condition）" }
+explanation:
+  correct: "聚合是指将敏感度较低的项目组合起来，从而产生敏感度较高的信息。推断（Inference）是一种相关的攻击，它从这些信息中推导出秘密。"
+  wrong:
+    a: "一条隐藏的通信路径。"
+    b: "一种存储多个版本的防御机制。"
+    d: "一个时序缺陷。"

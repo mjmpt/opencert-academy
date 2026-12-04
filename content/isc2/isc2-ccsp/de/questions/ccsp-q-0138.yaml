@@ -1,0 +1,16 @@
+id: ccsp-q-0138
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Alarm zeigt, dass ein Cloud-Zugriffsschlüssel aus einem unbekannten Land verwendet wurde, um alle Storage-Buckets aufzulisten."
+question: "Was ist der erste Schritt zur Eindämmung?"
+options:
+  - { id: a, text: "Den Vorfallbericht schreiben" }
+  - { id: b, text: "Den Schlüssel deaktivieren oder rotieren und prüfen, ob der Angreifer weitere Schlüssel oder Ressourcen angelegt hat" }
+  - { id: c, text: "Alle Buckets löschen" }
+  - { id: d, text: "Abwarten, was als Nächstes geschieht" }
+explanation:
+  correct: "Das Widerrufen der kompromittierten Zugangsdaten stoppt den laufenden Zugriff; anschließend wird nach Persistenzmechanismen gesucht."
+  wrong:
+    a: "Eindämmung hat Vorrang."
+    c: "Zerstört Daten und Beweismittel."
+    d: "Lässt weiteren Schaden zu."

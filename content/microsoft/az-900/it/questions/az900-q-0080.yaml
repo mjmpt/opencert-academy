@@ -1,0 +1,16 @@
+id: az900-q-0080
+exam: az-900
+lang: it
+scenario: "Un amministratore desidera distribuire e gestire le risorse dal portale, dalla CLI, dalle API o dai modelli, e ricevere avvisi sulle metriche."
+question: "Quale vantaggio del cloud rappresenta questo scenario?"
+options:
+  - { id: a, text: "Gestibilità" }
+  - { id: b, text: "Affidabilità" }
+  - { id: c, text: "Prevedibilità" }
+  - { id: d, text: "Scalabilità" }
+explanation:
+  correct: "La gestibilità comprende la gestione del cloud (scalabilità, monitoraggio, modelli) e la gestione nel cloud (portale, CLI, API)."
+  wrong:
+    b: "Riguarda il ripristino in seguito a guasti."
+    c: "Riguarda la previsione."
+    d: "Riguarda la capacità."

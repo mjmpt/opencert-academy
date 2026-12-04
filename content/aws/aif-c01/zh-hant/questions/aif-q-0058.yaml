@@ -1,0 +1,16 @@
+id: aif-q-0058
+exam: aif-c01
+lang: zh-hant
+scenario: "一個團隊需要為 RAG 應用程式提供向量搜尋，同時還要能回答關係型問題，例如哪些零件與故障元件共用同一供應商。"
+question: "哪個 AWS 服務是為圖形資料加上向量搜尋而設計的？"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "Neptune Analytics 是支援向量搜尋索引的圖形分析引擎，Bedrock Knowledge Bases 可以用它來實作 GraphRAG。"
+  wrong:
+    a: "Glacier 是封存儲存，沒有向量搜尋功能。"
+    b: "Polly 是文字轉語音服務。"
+    d: "Config 用來記錄資源設定。"

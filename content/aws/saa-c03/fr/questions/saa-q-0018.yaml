@@ -1,0 +1,16 @@
+id: saa-q-0018
+exam: saa-c03
+lang: fr
+scenario: "Une base de données RDS de production doit survivre à la défaillance d'une zone de disponibilité avec basculement automatique et sans perte de données."
+question: "Que faut-il activer?"
+options:
+  - { id: a, text: "Un réplica en lecture dans la même AZ" }
+  - { id: b, text: "Des sauvegardes automatisées uniquement" }
+  - { id: c, text: "Un déploiement RDS Multi-AZ" }
+  - { id: d, text: "Une classe d'instance plus grande" }
+explanation:
+  correct: "Multi-AZ maintient une instance de secours synchrone dans une autre AZ et bascule automatiquement."
+  wrong:
+    a: "La même AZ ne protège pas contre une panne d'AZ."
+    b: "La restauration prend du temps et fait perdre les données récentes."
+    d: "La taille n'ajoute pas de redondance."

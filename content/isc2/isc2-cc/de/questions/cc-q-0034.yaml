@@ -1,0 +1,16 @@
+id: cc-q-0034
+exam: isc2-cc
+lang: de
+scenario: "Ein Team muss sich zwischen einem Gerät entscheiden, das bei verdächtigem Datenverkehr Alarm schlägt, und einem Gerät, das direkt im Datenpfad sitzt und diesen blockieren kann."
+question: "Welche Aussage ist korrekt?"
+options:
+  - { id: a, text: "Ein IPS sitzt inline und kann blockieren; ein IDS erkennt und alarmiert" }
+  - { id: b, text: "Ein IDS sitzt inline und blockiert; ein IPS alarmiert nur" }
+  - { id: c, text: "Beide alarmieren nur" }
+  - { id: d, text: "Beide müssen auf jedem Laptop installiert werden" }
+explanation:
+  correct: "Ein Intrusion Detection System überwacht den Datenverkehr und löst Alarme aus. Ein Intrusion Prevention System ist direkt im Datenpfad platziert und kann bösartigen Datenverkehr stoppen."
+  wrong:
+    b: "Hier werden die beiden Rollen vertauscht."
+    c: "Ein IPS kann Datenverkehr aktiv blockieren."
+    d: "Es handelt sich üblicherweise um Netzwerkgeräte; hostbasierte Varianten existieren, sind aber nicht überall zwingend erforderlich."

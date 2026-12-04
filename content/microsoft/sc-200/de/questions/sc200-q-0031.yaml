@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: de
+scenario: "Microsoft Entra ID Protection stuft einen Benutzer als hohes Risiko ein, wegen geleakter Zugangsdaten und Anmeldungen von einer anonymen IP-Adresse."
+question: "Was ist die beste erste Behebung?"
+options:
+  - { id: a, text: "Eine sichere Kennwortänderung verlangen und Sitzungen widerrufen, danach das Risiko bestätigen oder verwerfen" }
+  - { id: b, text: "Ignorieren, weil MFA aktiviert ist" }
+  - { id: c, text: "Den Benutzer löschen" }
+  - { id: d, text: "Die IP-Adresse zu einer Arbeitsmappe hinzufügen" }
+explanation:
+  correct: "Bei einer kompromittierten Identität setzen Sie das Kennwort zurück, widerrufen Aktualisierungstoken und prüfen die Risikoerkennungen und Anmeldungen."
+  wrong:
+    b: "Geleakte Zugangsdaten brauchen trotzdem eine Kennwortänderung."
+    c: "Zu drastisch, und die Untersuchung wird erschwert."
+    d: "Behebt nichts."

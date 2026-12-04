@@ -1,0 +1,16 @@
+id: dva-q-0004
+exam: dva-c02
+lang: es
+scenario: "Una aplicación llama a DynamoDB mediante el SDK de AWS. Durante un pico de tráfico, algunas llamadas fallan con errores de limitación (throttling)."
+question: "¿Qué debe hacer el código con estos errores?"
+options:
+  - { id: a, text: "Reintentar de inmediato en un bucle ajustado hasta que funcione" }
+  - { id: b, text: "Tratarlos como fallos permanentes y descartar la solicitud" }
+  - { id: c, text: "Cambiar a otra Región de AWS en cada error" }
+  - { id: d, text: "Reintentar con retroceso exponencial y jitter, como hacen los modos de reintento del SDK" }
+explanation:
+  correct: "Los errores de limitación se pueden reintentar. El retroceso exponencial con jitter reparte los reintentos en el tiempo, y los modos de reintento estándar y adaptativo del SDK lo implementan."
+  wrong:
+    a: "Empeora la limitación al añadir carga."
+    b: "La limitación es transitoria; descartar la solicitud pierde trabajo."
+    c: "Añade complejidad y no resuelve la causa."

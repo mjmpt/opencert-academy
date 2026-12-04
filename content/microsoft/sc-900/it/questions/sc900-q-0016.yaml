@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: it
+scenario: "Ex collaboratori esterni restano membri dei gruppi di progetto per mesi dopo la fine del loro lavoro."
+question: "Quale funzionalità aiuta i responsabili a confermare regolarmente e a rimuovere gli accessi non più necessari?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Verifiche degli accessi" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Etichette di sensibilità" }
+explanation:
+  correct: "Le verifiche degli accessi permettono ai revisori di riconfermare le appartenenze e rimuovono automaticamente gli accessi negati o non verificati."
+  wrong:
+    a: "Rileva accessi rischiosi."
+    c: "Protezione della rete."
+    d: "Classificano i contenuti."

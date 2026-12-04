@@ -1,0 +1,31 @@
+id: saa-q-0048
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IAM policy allows s3:DeleteObject, but an SCP on the account denies it."
+question: "What is the result for a user in that account?"
+options:
+  - { id: a, text: "Allowed, because the IAM policy allows it" }
+  - { id: b, text: "Allowed only for the root user" }
+  - { id: c, text: "Depends on the bucket Region" }
+  - { id: d, text: "Denied" }
+answer: [d]
+explanation:
+  correct: "An explicit deny, including one in an SCP, overrides allows."
+  wrong:
+    a: "SCPs set the maximum permissions."
+    b: "SCPs also restrict the member account root user."
+    c: "Not relevant."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "Policy evaluation logic (IAM)"
+    checked: 2026-11-24
+    expect: ["explicit deny"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

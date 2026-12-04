@@ -1,0 +1,16 @@
+id: cissp-q-0009
+exam: isc2-cissp
+lang: es
+scenario: "Un empleado incumplió la política interna de uso aceptable al transmitir juegos en un portátil de la empresa. No se infringió ninguna ley."
+question: "¿Qué tipo de investigación corresponde?"
+options:
+  - { id: a, text: "Penal" }
+  - { id: b, text: "Civil" }
+  - { id: c, text: "Administrativa" }
+  - { id: d, text: "Regulatoria" }
+explanation:
+  correct: "Las investigaciones administrativas examinan las infracciones de la política interna y conducen a medidas disciplinarias internas."
+  wrong:
+    a: "No se sospecha de ningún delito."
+    b: "No hay ninguna demanda entre partes."
+    d: "No interviene ningún regulador."

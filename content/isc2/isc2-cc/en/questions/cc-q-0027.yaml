@@ -1,0 +1,31 @@
+id: cc-q-0027
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor finds a \"scanner\" account used by several staff members, with a password unchanged for five years."
+question: "What is the main security concern?"
+options:
+  - { id: a, text: "The account uses too much storage" }
+  - { id: b, text: "Scanners do not need accounts" }
+  - { id: c, text: "The password is too short" }
+  - { id: d, text: "Actions cannot be traced to one person" }
+answer: [d]
+explanation:
+  correct: "Shared accounts break accountability. Replace them with individual accounts or a vaulted account with checkout logging."
+  wrong:
+    a: "Storage is not a security concern here."
+    b: "Devices often do; the issue is sharing."
+    c: "Length is unknown; sharing is the problem stated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "SP 800-63-4, Digital Identity Guidelines (NIST)"
+    checked: 2026-11-22
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

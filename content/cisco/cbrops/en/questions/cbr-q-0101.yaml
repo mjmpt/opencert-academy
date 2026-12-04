@@ -1,0 +1,31 @@
+id: cbr-q-0101
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An intrusion began Thursday 02:00. EDR alerted at 09:30; the hosts were isolated at 11:00."
+question: "What are the time to detect and time to contain?"
+options:
+  - { id: a, text: "9.5 hours and 1.5 hours" }
+  - { id: b, text: "1.5 hours and 7.5 hours" }
+  - { id: c, text: "7.5 hours and 9 hours" }
+  - { id: d, text: "7.5 hours and 1.5 hours" }
+answer: [d]
+explanation:
+  correct: "Time to detect runs from the start of activity to detection (02:00 to 09:30). Time to contain runs from detection to containment (09:30 to 11:00)."
+  wrong:
+    a: "Detection was 7.5 hours after the start."
+    b: "The values are reversed."
+    c: "Containment is measured from detection."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

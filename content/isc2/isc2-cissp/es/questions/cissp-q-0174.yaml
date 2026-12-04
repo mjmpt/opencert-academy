@@ -1,0 +1,16 @@
+id: cissp-q-0174
+exam: isc2-cissp
+lang: es
+scenario: "Un proveedor publica un parche de emergencia para un fallo que se está explotando activamente en pasarelas VPN expuestas a Internet."
+question: "¿Cuál es el mejor enfoque?"
+options:
+  - { id: a, text: "Usar el proceso de cambios de emergencia: probar rápido, desplegar y aplicar mitigaciones hasta que esté parcheado" }
+  - { id: b, text: "Esperar a la próxima ventana de parches trimestral" }
+  - { id: c, text: "Parchear sin ningún registro de cambio" }
+  - { id: d, text: "Ignorarlo porque las pasarelas tienen un cortafuegos" }
+explanation:
+  correct: "Los fallos explotados activamente en sistemas expuestos justifican un cambio de emergencia, con pruebas rápidas, despliegue y documentación."
+  wrong:
+    b: "Es demasiado lento ante una explotación activa."
+    c: "Se salta el control."
+    d: "Las pasarelas son precisamente el objetivo expuesto."

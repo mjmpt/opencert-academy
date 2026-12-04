@@ -1,0 +1,16 @@
+id: sc200-q-0020
+exam: sc-200
+lang: pt-br
+scenario: "Uma plataforma de inteligência de ameaças precisa enviar automaticamente indicadores STIX para o Sentinel."
+question: "Qual método se encaixa?"
+options:
+  - { id: a, text: "Digitar os indicadores em uma watchlist" }
+  - { id: b, text: "O conector de API de upload de inteligência de ameaças" }
+  - { id: c, text: "O conector de Eventos de Segurança do Windows" }
+  - { id: d, text: "Uma pasta de trabalho" }
+explanation:
+  correct: "A API de upload permite que as plataformas de inteligência de ameaças enviem objetos STIX, como indicadores, ao Sentinel."
+  wrong:
+    a: "É manual e não é o repositório de indicadores pretendido."
+    c: "Não tem relação com o problema."
+    d: "Não ingere dados."

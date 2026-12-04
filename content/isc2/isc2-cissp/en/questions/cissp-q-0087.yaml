@@ -1,0 +1,31 @@
+id: cissp-q-0087
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trusted employee downloads large volumes of customer data at unusual hours. No rules fire."
+question: "Which capability is MOST likely to detect this?"
+options:
+  - { id: a, text: "User and entity behavior analytics" }
+  - { id: b, text: "Signature-based antivirus" }
+  - { id: c, text: "A stateless packet filter" }
+  - { id: d, text: "A web application firewall" }
+answer: [a]
+explanation:
+  correct: "UEBA baselines normal behavior and flags deviations such as unusual volume and timing."
+  wrong:
+    b: "Data theft by a user has no malware signature."
+    c: "No behavior analysis."
+    d: "Protects web apps from attacks."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/user_and_entity_behavior_analytics
+    title: "User and entity behavior analytics (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["behavior"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

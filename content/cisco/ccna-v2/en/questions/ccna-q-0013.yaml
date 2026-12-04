@@ -1,0 +1,31 @@
+id: ccna-q-0013
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows laptop on Wi-Fi shows connected but cannot reach internal servers. Other users are fine."
+question: "Which command quickly shows the SSID, band and authentication type in use?"
+options:
+  - { id: a, text: "ipconfig /flushdns" }
+  - { id: b, text: "tracert" }
+  - { id: c, text: "nslookup" }
+  - { id: d, text: "netsh wlan show interfaces" }
+answer: [d]
+explanation:
+  correct: "netsh wlan show interfaces shows the connected SSID, radio type, channel, signal and authentication, revealing a wrong SSID such as the guest network."
+  wrong:
+    a: "That clears the DNS cache."
+    b: "That shows the path, not Wi-Fi details."
+    c: "That tests DNS."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

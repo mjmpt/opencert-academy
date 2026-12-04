@@ -1,0 +1,31 @@
+id: jn-q-0079
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "ICMP to the Routing Engine must be accepted but limited to 1 Mbps, with excess ICMP dropped."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "A routing policy with a metric action" }
+  - { id: b, text: "A firewall policer with if-exceeding limits and then discard, called from an ICMP term in the lo0 filter" }
+  - { id: c, text: "A reject action in the ICMP term" }
+  - { id: d, text: "A static route to discard for ICMP" }
+answer: [b]
+explanation:
+  correct: "A policer defines the rate and the action for excess traffic. The filter term calls it with then policer and accepts what is within the limit."
+  wrong:
+    a: "Routing policy acts on routes, not packets."
+    c: "That blocks all ICMP."
+    d: "Routes do not match protocols."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["accept"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

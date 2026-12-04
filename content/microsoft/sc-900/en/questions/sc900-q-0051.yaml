@@ -1,0 +1,31 @@
+id: sc900-q-0051
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Admins must activate the Global Administrator role only when needed, with approval and for a limited time."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "Self-service password reset" }
+  - { id: c, text: "Access packages only" }
+  - { id: d, text: "Microsoft Secure Score" }
+answer: [a]
+explanation:
+  correct: "PIM provides just-in-time, approved, time-limited role activation."
+  wrong:
+    b: "Password resets."
+    c: "For resource bundles."
+    d: "Posture measurement."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+    title: "What is Privileged Identity Management? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["privileged identity management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

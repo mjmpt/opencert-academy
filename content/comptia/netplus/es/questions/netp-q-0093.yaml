@@ -1,0 +1,16 @@
+id: netp-q-0093
+exam: netplus
+lang: es
+scenario: "El equipo de seguridad quiere un sistema que bloquee en línea el tráfico de ataques conocidos, y no solo que genere alertas sobre él."
+question: "¿Qué sistema encaja?"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "IPS" }
+  - { id: c, text: "SIEM" }
+  - { id: d, text: "Honeypot" }
+explanation:
+  correct: "Un sistema de prevención de intrusiones está en línea y puede descartar el tráfico malicioso."
+  wrong:
+    a: "Detecta y genera alertas."
+    c: "Recolecta y correlaciona registros."
+    d: "Es un señuelo."

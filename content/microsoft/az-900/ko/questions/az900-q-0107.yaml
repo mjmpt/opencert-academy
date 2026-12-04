@@ -1,0 +1,16 @@
+id: az900-q-0107
+exam: az-900
+lang: ko
+scenario: "관리자가 포털에서 VM을 생성합니다."
+question: "일반적으로 함께 생성되는 리소스는 무엇입니까?"
+options:
+  - { id: a, text: "디스크, 네트워크 인터페이스, 가상 네트워크(서브넷 포함), 그리고 대개 공용 IP 및 NSG" }
+  - { id: b, text: "VM만 생성되고 다른 것은 없음" }
+  - { id: c, text: "관리 그룹" }
+  - { id: d, text: "새로운 Entra ID 테넌트" }
+explanation:
+  correct: "VM에는 스토리지(디스크)와 네트워킹(NIC, 가상 네트워크, 서브넷) 및 선택적인 공용 IP와 NSG가 필요합니다."
+  wrong:
+    b: "VM에는 지원 리소스가 필요합니다."
+    c: "VM마다 생성되지 않습니다."
+    d: "VM마다 생성되지 않습니다."

@@ -1,0 +1,31 @@
+id: a85-q-0066
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AP shows high retries and noise; spectrum analysis shows non-Wi-Fi energy on its channel."
+question: "What is the best action?"
+options:
+  - { id: a, text: "Raise AP power to maximum" }
+  - { id: b, text: "Reboot the AP" }
+  - { id: c, text: "Move the AP off the affected channels and find the interference source" }
+  - { id: d, text: "Widen the channel to 160 MHz" }
+answer: [c]
+explanation:
+  correct: "Avoid or remove non-Wi-Fi interference sources."
+  wrong:
+    a: "Increases interference elsewhere."
+    b: "Does not remove the source."
+    d: "Worse."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN"
+    checked: 2026-11-25
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: pt-br
+scenario: "O setor financeiro precisa de relatórios de custo por centro de custo, e todos os recursos devem ter a tag CostCenter."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Pedir às equipes que adicionem as tags" }
+  - { id: b, text: "Um bloqueio de recurso" }
+  - { id: c, text: "Uma Azure Policy que exija ou herde a tag CostCenter, com a análise de custos agrupada por tag" }
+  - { id: d, text: "Apenas uma assinatura separada por centro de custo" }
+explanation:
+  correct: "A Azure Policy pode negar recursos sem tag ou herdá-la do grupo de recursos, e o Cost Management agrupa os custos por tag."
+  wrong:
+    a: "Não há imposição: as equipes podem simplesmente não aplicar a tag."
+    b: "O bloqueio impede a exclusão, não a ausência de tags."
+    d: "Seria possível, mas não impõe tags nos recursos."

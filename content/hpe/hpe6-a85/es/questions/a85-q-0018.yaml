@@ -1,0 +1,16 @@
+id: a85-q-0018
+exam: hpe6-a85
+lang: es
+scenario: "Una VLAN nueva funciona en la planta 1, pero los clientes de la planta 2 no obtienen dirección."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Contraseña del SSID incorrecta" }
+  - { id: b, text: "Demasiados SSID" }
+  - { id: c, text: "Presupuesto PoE bajo" }
+  - { id: d, text: "La VLAN no está permitida en el trunk de uplink de la planta 2" }
+explanation:
+  correct: "Cuando una VLAN funciona en un sitio y no en otro, revisa el camino de la VLAN en cada trunk."
+  wrong:
+    a: "El problema afecta a toda la VLAN en una planta."
+    b: "No tiene relación."
+    c: "No causaría fallos de DHCP en todos los puertos."

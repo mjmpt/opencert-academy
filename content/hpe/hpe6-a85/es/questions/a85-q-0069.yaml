@@ -1,0 +1,16 @@
+id: a85-q-0069
+exam: hpe6-a85
+lang: es
+scenario: "Los AP se reinician cada tarde porque se supera el presupuesto de PoE. Una nueva fuente de alimentación llega en tres días."
+question: "¿Cuál es el mejor enfoque?"
+options:
+  - { id: a, text: "No hacer nada hasta que llegue la fuente de alimentación" }
+  - { id: b, text: "Aplicar ahora una solución temporal (prioridades, inyectores) y la solución definitiva en un cambio planificado" }
+  - { id: c, text: "Desactivar PoE" }
+  - { id: d, text: "Reemplazar todos los AP" }
+explanation:
+  correct: "Usar una solución temporal para restablecer el servicio y luego una solución definitiva planificada."
+  wrong:
+    a: "Mientras tanto, los usuarios se ven afectados."
+    c: "Deja los dispositivos inutilizables."
+    d: "No es necesario."

@@ -1,0 +1,41 @@
+id: az900-q-0033
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.4, az900-3.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A team builds a test environment by hand every quarter, and each copy comes
+  out slightly different from production. They want to describe the environment
+  in a file kept in version control and deploy it the same way every time.
+question: >
+  What should they use?
+options:
+  - { id: a, text: "ARM templates or Bicep files (infrastructure as code)" }
+  - { id: b, text: "Resource locks" }
+  - { id: c, text: "Azure Advisor recommendations" }
+  - { id: d, text: "Tags on each resource" }
+answer: [a]
+explanation:
+  correct: >
+    ARM templates and Bicep declare the resources you want in a file. Azure
+    Resource Manager deploys them in a consistent, repeatable way.
+  wrong:
+    b: Locks stop deletion or changes. They do not build environments.
+    c: Advisor suggests improvements to existing resources; it does not deploy anything.
+    d: Tags label resources for cost and organization. They do not describe or deploy infrastructure.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: What are ARM templates? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["infrastructure as code"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

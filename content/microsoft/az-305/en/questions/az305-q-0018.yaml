@@ -1,0 +1,31 @@
+id: az305-q-0018
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A development database is used only a few hours a day and should cost almost nothing when idle."
+question: "Which compute tier fits?"
+options:
+  - { id: a, text: "Provisioned Business Critical" }
+  - { id: b, text: "Provisioned General Purpose with maximum vCores" }
+  - { id: c, text: "SQL Server on a VM kept running" }
+  - { id: d, text: "Serverless compute tier with auto-pause" }
+answer: [d]
+explanation:
+  correct: "The serverless tier scales compute with demand and can auto-pause, billing only storage while paused."
+  wrong:
+    a: "Always billed, high cost."
+    b: "Always billed."
+    c: "Always billed."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview
+    title: "Serverless compute tier (Azure SQL Database)"
+    checked: 2026-11-24
+    expect: ["serverless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

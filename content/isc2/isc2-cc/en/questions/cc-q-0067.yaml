@@ -1,0 +1,31 @@
+id: cc-q-0067
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SIEM raises an alert when an admin account logs in at 03:00 from abroad."
+question: "What is the function of this control?"
+options:
+  - { id: a, text: "Preventive" }
+  - { id: b, text: "Deterrent" }
+  - { id: c, text: "Detective" }
+  - { id: d, text: "Compensating" }
+answer: [c]
+explanation:
+  correct: "Detective controls identify events during or after they happen."
+  wrong:
+    a: "It did not stop the login."
+    b: "Not visible to the attacker."
+    d: "Not a substitute for another control."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_control
+    title: "Security control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["security control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

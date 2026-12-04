@@ -1,0 +1,31 @@
+id: cbr-q-0037
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Several executives receive emails that use their names, current projects and correct internal terms, asking them to review a document on a fake login page."
+question: "What is this attack called?"
+options:
+  - { id: a, text: "Vishing" }
+  - { id: b, text: "Spear phishing aimed at executives (whaling)" }
+  - { id: c, text: "Tailgating" }
+  - { id: d, text: "Watering hole" }
+answer: [b]
+explanation:
+  correct: "Targeted phishing against executives with personal details is whaling, a form of spear phishing."
+  wrong:
+    a: "Vishing uses phone calls."
+    c: "That is physical entry."
+    d: "That infects a website the targets visit."
+sources:
+  - url: https://attack.mitre.org/techniques/T1566/
+    title: "Phishing, technique T1566 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

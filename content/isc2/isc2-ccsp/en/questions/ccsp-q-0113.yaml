@@ -1,0 +1,31 @@
+id: ccsp-q-0113
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A software composition analysis scan finds a library with a known critical CVE in the build."
+question: "What should happen?"
+options:
+  - { id: a, text: "Ignore it; libraries are the vendor's problem" }
+  - { id: b, text: "Disable the scanner" }
+  - { id: c, text: "Remove the SBOM" }
+  - { id: d, text: "Upgrade or replace the library and record the decision" }
+answer: [d]
+explanation:
+  correct: "Third-party components need the same vulnerability management as in-house code."
+  wrong:
+    a: "Shipped code is the company's responsibility."
+    b: "Hides risk."
+    c: "Loses visibility."
+sources:
+  - url: https://www.cisa.gov/sbom
+    title: "CISA SBOM"
+    checked: 2026-11-24
+    expect: ["software bill of materials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

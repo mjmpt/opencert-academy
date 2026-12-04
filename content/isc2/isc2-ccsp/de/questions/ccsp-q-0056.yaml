@@ -1,0 +1,16 @@
+id: ccsp-q-0056
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Modell zur Betrugserkennung zeigte bei der Einführung gute Ergebnisse. Acht Monate später haben sich die falsch negativen Ergebnisse verdoppelt, weil sich die Ausgabengewohnheiten der Kunden verändert haben."
+question: "Was geschieht hier und was sollte getan werden?"
+options:
+  - { id: a, text: "Data Poisoning; das Modell löschen" }
+  - { id: b, text: "Model Drift; Leistung überwachen und auf validierten aktuellen Daten neu trainieren" }
+  - { id: c, text: "Overfitting beim Training; es lässt sich nichts tun" }
+  - { id: d, text: "Ein Hardwarefehler; auf neue Instanzen wechseln" }
+explanation:
+  correct: "Drift tritt auf, wenn Produktionsdaten nicht mehr den Trainingsdaten entsprechen; kontinuierliche Überwachung und erneutes Training sind Standardkontrollen."
+  wrong:
+    a: "Kein Hinweis auf manipulierte Eingaben."
+    c: "Erneutes Training und Überwachung beheben dies."
+    d: "Infrastruktur verändert die Genauigkeit nicht."

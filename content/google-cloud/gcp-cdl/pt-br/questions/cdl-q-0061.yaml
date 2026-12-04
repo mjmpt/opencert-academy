@@ -1,0 +1,16 @@
+id: cdl-q-0061
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um job noturno de renderização pode recomeçar se for interrompido. A equipe quer o menor preço de computação."
+question: "Qual opção de computação serve?"
+options:
+  - { id: a, text: "Uma única VM sob demanda rodando o mês inteiro" }
+  - { id: b, text: "Uma VM com compromisso de 3 anos" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Uma VM sob demanda maior" }
+explanation:
+  correct: "Spot VMs têm grande desconto, mas podem ser preemptadas a qualquer momento, o que serve a trabalhos em lote tolerantes a falhas."
+  wrong:
+    a: "Pagar preço cheio por tempo ocioso não é o menor custo."
+    b: "Compromissos servem a uso estável e sempre ligado."
+    d: "O tamanho não reduz o preço por hora."

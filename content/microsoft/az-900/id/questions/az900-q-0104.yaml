@@ -1,0 +1,16 @@
+id: az900-q-0104
+exam: az-900
+lang: id
+scenario: "Tim ingin mengemas aplikasi dengan dependensinya dan menjalankannya dengan cara yang sama di laptop dan di Azure, dimulai dalam hitungan detik."
+question: "Jenis komputasi mana yang cocok?"
+options:
+  - { id: a, text: "Mesin virtual penuh" }
+  - { id: b, text: "Server fisik" }
+  - { id: c, text: "Container" }
+  - { id: d, text: "Azure Virtual Desktop" }
+explanation:
+  correct: "Container mengemas aplikasi dan dependensinya, bersifat ringan, dan mulai dengan cepat."
+  wrong:
+    a: "Lebih lambat dimulai dan lebih berat."
+    b: "Tidak dapat dipindahkan (portable)."
+    d: "Layanan desktop."

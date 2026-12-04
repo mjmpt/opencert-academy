@@ -1,0 +1,16 @@
+id: dva-q-0041
+exam: dva-c02
+lang: es
+scenario: "Un equipo quiere activar gradualmente para todos los usuarios una nueva función de pago y revertirla automáticamente si suben los errores, sin un despliegue de código."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Parameter Store, nivel Estándar" }
+  - { id: b, text: "Variables de entorno de Lambda" }
+  - { id: c, text: "Parámetros de CloudFormation" }
+  - { id: d, text: "Indicadores de funcionalidad de AWS AppConfig con una estrategia de despliegue y una alarma de CloudWatch" }
+explanation:
+  correct: "AppConfig despliega configuración e indicadores de funcionalidad con estrategias de despliegue, validación y reversión basada en alarmas."
+  wrong:
+    a: "Guarda valores, pero no tiene despliegue gradual ni reversión por alarma."
+    b: "Cambiarlas equivale a un despliegue de configuración de la función."
+    c: "Requieren una actualización de la pila."

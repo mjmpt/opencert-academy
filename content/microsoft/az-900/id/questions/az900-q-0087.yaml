@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: id
+scenario: "Perusahaan membandingkan IaaS, PaaS, dan SaaS untuk CRM."
+question: "Opsi mana yang memberikan upaya manajemen paling sedikit dan kontrol paling sedikit?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-premises" }
+explanation:
+  correct: "SaaS memiliki manajemen pelanggan paling sedikit dan fleksibilitas paling sedikit."
+  wrong:
+    a: "Kontrol paling banyak dan upaya paling banyak."
+    c: "Jalan tengah."
+    d: "Upaya paling banyak dari semuanya."

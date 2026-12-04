@@ -1,0 +1,23 @@
+id: az900-q-0034
+exam: az-900
+lang: es
+scenario: >
+  Los desarrolladores quieren ver los tiempos de respuesta, las tasas de error y las
+  llamadas lentas a la base de datos de su aplicación web de clientes, y localizar
+  qué página falla más a menudo.
+question: >
+  ¿Qué característica de Azure Monitor encaja mejor?
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: >
+    Application Insights supervisa el rendimiento de la aplicación: tasa de
+    solicitudes, tiempos de respuesta, tasas de error, dependencias como las llamadas
+    a la base de datos y excepciones.
+  wrong:
+    b: "Service Health informa de incidencias y mantenimientos de la plataforma Azure, no del comportamiento de su aplicación."
+    c: "Advisor da recomendaciones de configuración, no telemetría por solicitud."
+    d: "Resource Health muestra si un recurso de Azure está disponible, no qué páginas de su aplicación fallan."

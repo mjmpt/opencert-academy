@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: fr
+scenario: "Une investigation nécessite les événements d'accès aux boîtes aux lettres (MailItemsAccessed) pour déterminer ce qu'un attaquant a lu, ainsi que les journaux sur un an."
+question: "Quelle solution d'audit répond à ce besoin ?"
+options:
+  - { id: a, text: "Audit (Standard) avec la conservation par défaut" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "Conservation eDiscovery (eDiscovery hold)" }
+explanation:
+  correct: "Audit (Premium) ajoute une conservation plus longue et des événements importants tels que MailItemsAccessed pour les investigations forensiques."
+  wrong:
+    a: "La conservation par défaut est plus courte et ne comporte pas certains événements intelligents."
+    b: "Active Directory local."
+    d: "Conserve le contenu, pas les événements d'audit."

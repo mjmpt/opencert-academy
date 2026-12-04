@@ -1,0 +1,16 @@
+id: dva-q-0045
+exam: dva-c02
+lang: zh-hans
+scenario: "五个 Lambda 函数共享同一个内部工具库，团队希望只需更新一次即可应用到所有使用 zip 打包的函数。"
+question: "他们应当使用什么？"
+options:
+  - { id: a, text: "为每个函数使用容器镜像" }
+  - { id: b, text: "让函数在启动时从 S3 存储桶下载" }
+  - { id: c, text: "环境变量" }
+  - { id: d, text: "Lambda 层" }
+explanation:
+  correct: "层是挂载到函数中的带版本归档，可在多个采用 zip 打包的函数之间共享代码。"
+  wrong:
+    a: "可行，但过于繁重，而且层不适用于容器镜像。"
+    b: "会增加冷启动时间和故障点。"
+    c: "用于保存配置，而非代码。"

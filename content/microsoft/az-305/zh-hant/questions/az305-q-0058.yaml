@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: zh-hant
+scenario: "儲存帳戶與 SQL 資料庫只能從公司的 VNet 與內部部署網路存取，絕不能從網際網路存取。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "只使用服務端點" }
+  - { id: b, text: "私人端點搭配私人 DNS 區域，並停用公開網路存取" }
+  - { id: c, text: "儲存帳戶上的 NSG 規則" }
+  - { id: d, text: "WAF 原則" }
+explanation:
+  correct: "私人端點會為 PaaS 資源提供私人 IP；在 DNS 設定完成且公開存取停用後，這些資源便無法從網際網路連線。"
+  wrong:
+    a: "這些服務仍保有公開端點。"
+    c: "NSG 不適用於 PaaS 服務。"
+    d: "保護的是網頁應用程式，而非資料服務。"

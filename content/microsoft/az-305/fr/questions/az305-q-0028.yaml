@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: fr
+scenario: "Les analystes métier ont besoin de tableaux de bord interactifs sur des données de ventes organisées."
+question: "Qu'est-ce que la solution doit inclure ?"
+options:
+  - { id: a, text: "Un entrepôt ou un lakehouse avec un modèle sémantique et des rapports Power BI" }
+  - { id: b, text: "Des fichiers CSV bruts envoyés chaque semaine par e-mail" }
+  - { id: c, text: "Des abonnements Event Grid" }
+  - { id: d, text: "Un produit API Management" }
+explanation:
+  correct: "Des données organisées dans un entrepôt ou un lakehouse, avec un modèle sémantique, permettent une BI interactive."
+  wrong:
+    b: "Aucune interactivité."
+    c: "Acheminement d'événements."
+    d: "Publication d'API."

@@ -1,0 +1,17 @@
+id: sc900-q-0052
+exam: sc-900
+lang: ar
+scenario: "يواجه موقع ويب عام محاولات حقن SQL وبرمجة نصية عبر المواقع (XSS)."
+question: "ما هي خدمة Azure المصممة لحظر هذه المحاولات على طبقة HTTP؟"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "مجموعات أمان الشبكة" }
+  - { id: c, text: "جدار حماية تطبيقات الويب (WAF) على Application Gateway أو Front Door" }
+  - { id: d, text: "Azure Bastion" }
+answer: [c]
+explanation:
+  correct: "يستخدم WAF قواعد مُدارة ضد استغلالات الويب الشائعة."
+  wrong:
+    a: "فيضانات الحجم والبروتوكول."
+    b: "تصفية الطبقة 3 و4."
+    d: "وصول المسؤول."

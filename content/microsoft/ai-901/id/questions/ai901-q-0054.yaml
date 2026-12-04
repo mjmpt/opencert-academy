@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: id
+scenario: "Penyewa mengunggah foto meteran. Perusahaan memerlukan pembacaan dan nomor seri meteran dalam sistemnya."
+question: "Pendekatan mana yang sesuai?"
+options:
+  - { id: a, text: "Pembuatan gambar" }
+  - { id: b, text: "Sintesis ucapan" }
+  - { id: c, text: "Analyzer Content Understanding untuk gambar dengan kolom ekstraksi untuk pembacaan dan nomor seri" }
+  - { id: d, text: "Analisis sentimen" }
+explanation:
+  correct: "Content Understanding mengekstrak kolom terstruktur dari gambar."
+  wrong:
+    a: "Membuat gambar."
+    b: "Menghasilkan audio."
+    d: "Nada teks."

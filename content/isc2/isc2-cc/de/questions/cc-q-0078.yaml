@@ -1,0 +1,16 @@
+id: cc-q-0078
+exam: isc2-cc
+lang: de
+scenario: "Ein Ausweichstandort verfügt über Strom, Kühlung und Netzwerkverbindungen, jedoch sind keine Server oder Daten vorhanden."
+question: "Um welche Art von Standort handelt es sich?"
+options:
+  - { id: a, text: "Hot Site" }
+  - { id: b, text: "Warm Site" }
+  - { id: c, text: "Cold Site" }
+  - { id: d, text: "Mirror Site" }
+explanation:
+  correct: "Eine Cold Site stellt lediglich Räumlichkeiten und Versorgungsinfrastruktur bereit."
+  wrong:
+    a: "Eine Hot Site wäre sofort betriebsbereit."
+    b: "Eine Warm Site würde bereits über Hardwareausstattung verfügen."
+    d: "Eine Mirror Site wäre vollständig gespiegelt."

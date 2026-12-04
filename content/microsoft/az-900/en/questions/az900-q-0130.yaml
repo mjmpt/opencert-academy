@@ -1,0 +1,31 @@
+id: az900-q-0130
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A shopping app wants customers to sign up with email or a social account on a branded page."
+question: "Which capability fits?"
+options:
+  - { id: a, text: "External identities for customers (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "Management groups" }
+answer: [a]
+explanation:
+  correct: "External ID for customers gives customer-facing sign-up and sign-in."
+  wrong:
+    b: "For legacy domain features."
+    c: "Resource access."
+    d: "Subscription organization."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+    title: "What is Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Microsoft Entra ID"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

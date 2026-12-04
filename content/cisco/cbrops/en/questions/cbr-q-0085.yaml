@@ -1,0 +1,31 @@
+id: cbr-q-0085
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lost company phone holds email and customer files. IT needs to erase it remotely and enforce a passcode on all phones."
+question: "Which capability is needed?"
+options:
+  - { id: a, text: "Configuration management of servers" }
+  - { id: b, text: "Patch management" }
+  - { id: c, text: "NetFlow" }
+  - { id: d, text: "Mobile device management" }
+answer: [d]
+explanation:
+  correct: "MDM enrolls phones and tablets, enforces policy such as passcodes and encryption, and can wipe a lost device."
+  wrong:
+    a: "It does not cover phones."
+    b: "Patches do not erase devices."
+    c: "Flow data cannot wipe a phone."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/mobile_device_management
+    title: "Mobile device management (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["mobile device"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

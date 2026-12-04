@@ -1,0 +1,16 @@
+id: saa-q-0029
+exam: saa-c03
+lang: zh-hant
+scenario: "在流量高峰期間，數百個並行執行的 Lambda 函式會開啟通往 RDS PostgreSQL 資料庫的連線，並耗盡其連線數上限。"
+question: "應該新增哪一項服務？"
+options:
+  - { id: a, text: "設定較大的 Lambda 記憶體" }
+  - { id: b, text: "DynamoDB Accelerator (DAX)" }
+  - { id: c, text: "僅新增一個讀取複本" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy 會建立連線集區並共用資料庫連線，保護資料庫免受大量連線風暴的衝擊。"
+  wrong:
+    a: "提高記憶體並不會減少連線數。"
+    b: "DAX 是適用於 DynamoDB 的服務。"
+    c: "讀取複本有助於分散讀取，但來自大量函式的連線仍會不斷累積。"

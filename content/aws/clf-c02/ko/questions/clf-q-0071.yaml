@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: ko
+scenario: "웹 계층은 CPU 사용률이 높으면 인스턴스를 추가하고, 부하가 줄면 제거하며, 상태 확인에 실패한 인스턴스는 교체해야 합니다."
+question: "어떤 서비스가 이 기능을 제공합니까?"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Auto Scaling 그룹은 정해진 수의 정상 인스턴스를 유지하며, 정책에 따라 인스턴스를 확장하거나 축소합니다."
+  wrong:
+    a: "ELB는 트래픽을 분산할 뿐, 인스턴스를 추가하거나 교체하지 않습니다."
+    b: "Lambda는 함수를 실행하며, EC2 인스턴스 집합을 운영하지 않습니다."
+    c: "Lightsail은 단순한 고정 번들을 제공합니다."

@@ -1,0 +1,19 @@
+id: aif-q-0054
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一家公司希望通过单一 API 调用来自多家提供商的基础模型，且无需自行管理任何服务器或 GPU。
+question: >
+  哪项 AWS 服务最合适？
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "在 Amazon EC2 上自行安装并运行模型" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: >
+    Amazon Bedrock 是一项完全托管的服务，通过统一 API 提供来自 AWS 及其他主流提供商的基础模型。
+  wrong:
+    a: "SageMaker Ground Truth 用于标注训练数据。"
+    b: "在 EC2 上自建方案需要自行管理基础设施，与公司诉求相悖。"
+    d: "AWS Trusted Advisor 用于检查 AWS 账户的最佳实践合规情况。"

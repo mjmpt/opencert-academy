@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: de
+scenario: "Alte Projektarchive werden fast nie gelesen, und das Unternehmen akzeptiert beim Abruf eine Wartezeit von Stunden."
+question: "Welche Blob-Zugriffsebene ist für die Speicherung am günstigsten?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Archive hat die niedrigsten Speicherkosten; Blobs müssen vor dem Lesen rehydriert werden, was Stunden dauern kann."
+  wrong:
+    a: "Für häufigen Zugriff."
+    c: "Höhere Speicherkosten als Archive."
+    d: "Höchste Kosten."

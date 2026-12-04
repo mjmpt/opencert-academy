@@ -1,0 +1,31 @@
+id: az900-q-0098
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants separate bills for its retail and wholesale divisions in Azure."
+question: "What is the simplest way?"
+options:
+  - { id: a, text: "Separate resource locks" }
+  - { id: b, text: "Separate subscriptions for each division" }
+  - { id: c, text: "Separate availability zones" }
+  - { id: d, text: "Separate Entra ID tenants for each VM" }
+answer: [b]
+explanation:
+  correct: "Subscriptions are a billing boundary; each gets its own invoice and cost reports."
+  wrong:
+    a: "Locks do not affect billing."
+    c: "Physical resilience, not billing."
+    d: "Unnecessary and wrong level."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: "What is Azure Resource Manager? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["resource group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

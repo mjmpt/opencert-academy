@@ -1,0 +1,16 @@
+id: aif-q-0057
+exam: aif-c01
+lang: zh-hant
+scenario: "一個助理必須根據 9,000 份每月都會變動的內部手冊回答問題，並且為每個答案附上來源。"
+question: "哪種方法最合適？"
+options:
+  - { id: a, text: "搭配 Amazon Bedrock Knowledge Bases 的檢索增強生成" }
+  - { id: b, text: "在這些手冊上從頭預先訓練一個新的基礎模型" }
+  - { id: c, text: "調高溫度" }
+  - { id: d, text: "只在這些手冊上微調一次" }
+explanation:
+  correct: "RAG 會在請求時擷取最新的段落，並可回傳引用；Bedrock Knowledge Bases 負責管理整個流程。"
+  wrong:
+    b: "成本過高，而且每次每月變更都必須重新訓練。"
+    c: "溫度不能提供知識。"
+    d: "微調只會固定某一時間點的快照，不會附上來源，而且每次變更都要重做。"

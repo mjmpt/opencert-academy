@@ -1,0 +1,17 @@
+id: dva-q-0080
+exam: dva-c02
+lang: pt-br
+scenario: "Um desenvolvedor escreve um cliente para uma API de terceiros que às vezes retorna erros 503, e esse cliente é chamado por uma função Lambda com timeout de 10 segundos."
+question: "Quais duas práticas tornam o cliente mais resiliente? (Escolha duas.)"
+options:
+  - { id: a, text: "Repetir com backoff exponencial e jitter, com um número limitado de tentativas" }
+  - { id: b, text: "Repetir imediatamente e sem limite até ter sucesso" }
+  - { id: c, text: "Definir o timeout do cliente HTTP abaixo do timeout da função" }
+  - { id: d, text: "Aumentar o timeout da função para 15 minutos" }
+  - { id: e, text: "Desativar o TLS para acelerar as chamadas" }
+explanation:
+  correct: "Retentativas limitadas com backoff tratam erros transitórios, e um timeout do cliente menor que o da função deixa tempo para falhar de forma limpa."
+  wrong:
+    b: "Esgota o timeout da função e aumenta a carga."
+    d: "Esconde o problema e faz os usuários esperarem."
+    e: "É inseguro e não tem relação com erros 503."

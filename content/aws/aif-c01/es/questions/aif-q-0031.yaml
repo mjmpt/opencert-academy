@@ -1,0 +1,16 @@
+id: aif-q-0031
+exam: aif-c01
+lang: es
+scenario: "Un auditor pide un documento único que describa el uso previsto, los datos de entrenamiento, los resultados de evaluación y la calificación de riesgo de un modelo de crédito."
+question: "¿Qué función de AWS encaja?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "SageMaker Model Cards documenta en un solo lugar el propósito, los datos, la evaluación y el riesgo de un modelo para la gobernanza."
+  wrong:
+    b: "CloudTrail registra la actividad de API."
+    c: "Knowledge Bases impulsa RAG."
+    d: "Polly convierte texto en voz."

@@ -1,0 +1,19 @@
+id: az900-q-0014
+exam: az-900
+lang: id
+scenario: >
+  Seorang kontraktor bergabung dengan perusahaan retail untuk menyetel VM sistem gudangnya. Semua VM tersebut berada di dalam resource group rg-warehouse. Kontraktor tidak boleh melihat atau mengubah hal lain di dalam langganan tersebut.
+question: >
+  Apa yang harus dilakukan oleh administrator?
+options:
+  - { id: a, text: "Menetapkan peran Owner kepada kontraktor pada cakupan langganan (subscription scope)" }
+  - { id: b, text: "Menetapkan peran Virtual Machine Contributor kepada kontraktor pada cakupan rg-warehouse" }
+  - { id: c, text: "Membuat Azure Policy yang mengizinkan kontraktor mengubah VM" }
+  - { id: d, text: "Menempatkan kunci ReadOnly pada setiap resource group lainnya" }
+explanation:
+  correct: >
+    Azure role-based access control memberikan peran pada suatu cakupan (scope). Peran yang ditetapkan pada resource group berlaku untuk grup tersebut dan sumber dayanya saja. Virtual Machine Contributor memungkinkan kontraktor mengelola VM tanpa kontrol penuh.
+  wrong:
+    a: Owner pada langganan memberikan kontrol penuh atas segala sesuatu di dalamnya, bertolak belakang dengan prinsip hak istimewa terendah (least privilege).
+    c: Azure Policy mengevaluasi properti sumber daya. Ini tidak memberikan akses kepada orang.
+    d: Kunci (locks) membatasi semua orang, termasuk admin perusahaan sendiri, dan tidak memberikan akses apa pun kepada kontraktor.

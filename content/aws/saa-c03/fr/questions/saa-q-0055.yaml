@@ -1,0 +1,16 @@
+id: saa-q-0055
+exam: saa-c03
+lang: fr
+scenario: "Un événement doit atteindre trois services indépendants en même temps : messagerie, analytique et inventaire."
+question: "Quel modèle convient ?"
+options:
+  - { id: a, text: "Une seule file SQS lue par les trois services" }
+  - { id: b, text: "Une rubrique SNS avec une file SQS abonnée pour chaque service" }
+  - { id: c, text: "Une tâche cron sur EC2" }
+  - { id: d, text: "Interrogation directe de la base de données" }
+explanation:
+  correct: "La diffusion en éventail (fan-out) SNS remet chaque message à tous les abonnés."
+  wrong:
+    a: "Chaque message n'est remis qu'à un seul consommateur."
+    c: "Non piloté par les événements."
+    d: "Inefficace."

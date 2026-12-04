@@ -1,0 +1,16 @@
+id: aif-q-0078
+exam: aif-c01
+lang: es
+scenario: "Un auditor quiere pruebas de que los buckets de S3 que guardan datos de entrenamiento de IA han seguido cifrados y privados durante el último año, y quiere recibir una alerta cuando uno cambie."
+question: "¿Qué servicio de AWS encaja?"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: "AWS Config registra las configuraciones de los recursos a lo largo del tiempo y las evalúa frente a reglas, marcando los cambios que no cumplen."
+  wrong:
+    a: "Comprehend analiza texto."
+    b: "Artifact proporciona los informes de cumplimiento propios de AWS, no el historial de sus recursos."
+    d: "Lex construye chatbots."

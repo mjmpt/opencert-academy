@@ -1,0 +1,23 @@
+id: az900-q-0056
+exam: az-900
+lang: de
+scenario: >
+  Ein Gesundheitsdienstleister muss etwa 20 zusammenhängende Richtliniendefinitionen für eine Vorschrift
+  anwenden: zulässige Regionen, erforderliche Verschlüsselung, erforderliche Tags und mehr. Das Compliance-Team
+  möchte sie als eine Einheit gemeinsam zuweisen und nachverfolgen.
+question: >
+  Was sollte das Team erstellen?
+options:
+  - { id: a, text: "Eine Azure Policy-Initiative" }
+  - { id: b, text: "Eine Verwaltungsgruppe für jede Richtlinie" }
+  - { id: c, text: "Eine benutzerdefinierte RBAC-Rolle" }
+  - { id: d, text: "Eine CanNotDelete-Sperre" }
+answer: [a]
+explanation:
+  correct: >
+    Eine Initiative ist eine Sammlung von Richtliniendefinitionen, die auf ein Ziel ausgerichtet sind.
+    Sie weisen sie einmal zu, und die Compliance-Ansicht verfolgt alle ihre Richtlinien zusammen nach.
+  wrong:
+    b: Verwaltungsgruppen organisieren Abonnements. Eine pro Richtlinie würde Arbeit hinzufügen, statt sie zu reduzieren.
+    c: Eine benutzerdefinierte Rolle steuert, was Personen tun dürfen, nicht welchen Regeln Ressourcen folgen müssen.
+    d: Eine Sperre verhindert das Löschen. Sie bewertet keine Verschlüsselung, Regionen oder Tags.

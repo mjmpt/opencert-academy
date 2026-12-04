@@ -1,0 +1,16 @@
+id: cc-q-0050
+exam: isc2-cc
+lang: de
+scenario: "Der Eingang eines Rechenzentrums besteht aus zwei Türen, wobei sich die zweite Tür erst öffnet, nachdem die erste geschlossen wurde und die Person identifiziert ist."
+question: "Um welche physische Kontrolle handelt es sich, und was verhindert sie?"
+options:
+  - { id: a, text: "Ein Drehkreuz, das den Diebstahl von Geräten verhindert" }
+  - { id: b, text: "Ein Zaun, der die Annäherung von Fahrzeugen verhindert" }
+  - { id: c, text: "Eine Personenschleuse (Mantrap), die Tailgating verhindert" }
+  - { id: d, text: "Ein Ausweisleser, der Phishing verhindert" }
+explanation:
+  correct: "Eine Personenschleuse (Mantrap) lässt jeweils nur eine Person passieren und verhindert dadurch Tailgating."
+  wrong:
+    a: "Sie kontrolliert eintretende Personen, nicht das Hinaustragen von Geräten."
+    b: "Es handelt sich um eine Zugangskontrolle, nicht um eine Perimeterbarriere."
+    d: "Phishing ist kein physischer Angriff."

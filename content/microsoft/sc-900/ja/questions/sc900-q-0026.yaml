@@ -1,0 +1,16 @@
+id: sc900-q-0026
+exam: sc-900
+lang: ja
+scenario: "セキュリティチームは、特定のアラートが表示されたときにアカウントを無効にするなどの対応手順を自動的に実行するツールを求めています。"
+question: "これを説明する概念はどれですか？"
+options:
+  - { id: a, text: "SIEMのみ" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+explanation:
+  correct: "セキュリティオーケストレーション、自動化、および応答（SOAR）は、アラートに対して自動化されたプレイブックを実行します。"
+  wrong:
+    a: "SIEMは収集と検出を行い、自動化はSOARです。"
+    b: "態勢管理です。"
+    c: "データ損失防止です。"

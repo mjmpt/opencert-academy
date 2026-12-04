@@ -1,0 +1,16 @@
+id: a85-q-0060
+exam: hpe6-a85
+lang: es
+scenario: "Un equipo quiere diagramas de topología que sigan siendo exactos sin dibujarlos a mano después de cada cambio."
+question: "¿Qué ayuda más?"
+options:
+  - { id: a, text: "Generar vistas de topología a partir de los datos de vecinos LLDP" }
+  - { id: b, text: "Actualizaciones manuales una vez al año" }
+  - { id: c, text: "Eliminar los diagramas" }
+  - { id: d, text: "Usar solo hojas de cálculo de contraseñas" }
+explanation:
+  correct: "El descubrimiento basado en LLDP mantiene actualizadas las vistas de topología."
+  wrong:
+    b: "Hay desajuste entre las actualizaciones."
+    c: "Se pierde información."
+    d: "No tiene relación."

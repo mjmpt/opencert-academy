@@ -1,0 +1,16 @@
+id: clf-q-0037
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司想註冊網域名稱、託管其 DNS 記錄，並在主站點未通過健康檢查時，將使用者導向備援站點。"
+question: "哪一項 AWS 服務能同時完成這三項工作？"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: "Route 53 提供網域註冊、DNS 路由與健康檢查，包括向備援端點進行容錯移轉路由。"
+  wrong:
+    a: "CloudFront 是內容傳遞網路，它無法註冊網域。"
+    b: "Global Accelerator 提供靜態 IP，並透過 AWS 網路路由，但它不託管 DNS，也不註冊網域。"
+    d: "負載平衡器在區域內分散流量；它們無法註冊網域。"

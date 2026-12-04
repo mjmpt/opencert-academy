@@ -1,0 +1,16 @@
+id: cissp-q-0099
+exam: isc2-cissp
+lang: de
+scenario: "Ein Anbieter veröffentlicht einen Patch für eine aktiv ausgenutzte Schwachstelle auf Systemen im Internet."
+question: "Was ist der BESTE Ansatz?"
+options:
+  - { id: a, text: "Den Notfall-Change-Prozess nutzen: schnelle Tests, gestaffelte Bereitstellung und anschließende Verifizierung" }
+  - { id: b, text: "Auf das normale monatliche Wartungsfenster warten" }
+  - { id: c, text: "Auf allen Servern ohne jegliche Tests ausrollen" }
+  - { id: d, text: "Ignorieren, wenn die Firewall aktiviert ist" }
+explanation:
+  correct: "Notfall-Patching bewahrt wesentliche Tests, gestaffelten Rollout und Verifizierung und bleibt dennoch schnell."
+  wrong:
+    b: "Bei aktiver Ausnutzung dauert das zu lange."
+    c: "Riskiert Ausfälle ohne Rollback-Plan."
+    d: "Der Dienst ist exponiert."

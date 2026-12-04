@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: it
+scenario: "Gli attaccanti inviano molte richieste push di MFA sperando che un utente tocchi Approva."
+question: "Quale funzione di Authenticator aiuta a prevenirlo?"
+options:
+  - { id: a, text: "Ripiego su SMS" }
+  - { id: b, text: "Domande di sicurezza" }
+  - { id: c, text: "Password più lunghe" }
+  - { id: d, text: "Corrispondenza dei numeri" }
+explanation:
+  correct: "La corrispondenza dei numeri richiede di inserire il numero mostrato durante l'accesso."
+  wrong:
+    a: "È un metodo più debole."
+    b: "Non è correlata."
+    c: "Non è correlata alla stanchezza da push."

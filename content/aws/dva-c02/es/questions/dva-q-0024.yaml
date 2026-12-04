@@ -1,0 +1,16 @@
+id: dva-q-0024
+exam: dva-c02
+lang: es
+scenario: "Una caché delante de una base de datos de productos debe devolver datos que nunca estén desactualizados tras una actualización, y las escrituras son poco frecuentes."
+question: "¿Qué estrategia de caché encaja?"
+options:
+  - { id: a, text: "Carga diferida (lazy loading) solo con un TTL largo" }
+  - { id: b, text: "Sin caché" }
+  - { id: c, text: "Cachear solo en los fallos de lectura y no invalidar nunca" }
+  - { id: d, text: "Escritura directa (write-through): actualizar la caché cada vez que se escribe en la base de datos" }
+explanation:
+  correct: "Write-through mantiene la caché sincronizada con cada escritura, lo que encaja con escrituras poco frecuentes y con la regla de no servir datos desactualizados."
+  wrong:
+    a: "Los datos pueden quedar desactualizados hasta que termine el TTL."
+    b: "Los datos están actualizados, pero se pierde la ventaja de rendimiento."
+    c: "Los datos quedan desactualizados tras las actualizaciones."

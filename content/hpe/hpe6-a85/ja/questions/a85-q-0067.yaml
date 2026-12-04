@@ -1,0 +1,16 @@
+id: a85-q-0067
+exam: hpe6-a85
+lang: ja
+scenario: "アクセススイッチの背後にあるVLAN 45の機器がIPを取得できません。コアへのトランクにはVLAN 45が記載されていません。"
+question: "修正は何ですか。"
+options:
+  - { id: a, text: "両端のトランクの許可リストにVLAN 45を追加する" }
+  - { id: b, text: "APのチャネルを変更する" }
+  - { id: c, text: "PoEの予算を増やす" }
+  - { id: d, text: "すべてのポートでDHCPスヌーピングを無効にする" }
+explanation:
+  correct: "トランクにVLANが欠けていると、機器はゲートウェイとDHCPから切り離されます。"
+  wrong:
+    b: "関係ありません。"
+    c: "関係ありません。"
+    d: "関係ありませんし、安全性も下がります。"

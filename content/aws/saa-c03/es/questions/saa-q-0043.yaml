@@ -1,0 +1,16 @@
+id: saa-q-0043
+exam: saa-c03
+lang: es
+scenario: "Una tabla de DynamoDB casi no recibe tráfico la mayor parte del año, pero tiene picos enormes e impredecibles en las semanas de exámenes."
+question: "¿Qué modo de capacidad es el más rentable y simple?"
+options:
+  - { id: a, text: "Capacidad aprovisionada dimensionada para el pico" }
+  - { id: b, text: "Capacidad bajo demanda" }
+  - { id: c, text: "Capacidad aprovisionada dimensionada para la carga media" }
+  - { id: d, text: "Cambiar a RDS" }
+explanation:
+  correct: "La capacidad bajo demanda cobra por solicitud y maneja picos impredecibles sin planificar capacidad."
+  wrong:
+    a: "Paga la capacidad de pico todo el año."
+    c: "Sufre limitación (throttling) en los picos."
+    d: "No aborda el patrón y cambia el modelo de datos."

@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: fr
+scenario: "Un rôle est attribué sur un groupe d'administration qui contient trois abonnements."
+question: "Où l'attribution s'applique-t-elle ?"
+options:
+  - { id: a, text: "Uniquement à l'objet groupe d'administration" }
+  - { id: b, text: "Uniquement au premier abonnement" }
+  - { id: c, text: "À tous les abonnements, groupes de ressources et ressources situés sous ce groupe d'administration" }
+  - { id: d, text: "Uniquement aux ressources créées après l'attribution" }
+explanation:
+  correct: "Les attributions Azure RBAC sont héritées par toutes les étendues enfants."
+  wrong:
+    a: "Les attributions héritent vers le bas."
+    b: "Ce n'est pas ainsi que fonctionne l'héritage."
+    d: "S'applique aux ressources existantes et nouvelles."

@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: zh-hant
+scenario: "檢查人員把照片和檢查清單一起送給多模態模型。光線不佳時，模型有時會自行猜測。"
+question: "哪一種提示修改有幫助？"
+options:
+  - { id: a, text: "移除檢查清單" }
+  - { id: b, text: "提高 temperature" }
+  - { id: c, text: "要求更長的回答" }
+  - { id: d, text: "允許使用 \"unclear\"（不清楚）的值，並告知模型在無法判斷時使用該值" }
+explanation:
+  correct: "明確的 \"unclear\" 選項可以減少被迫的猜測。"
+  wrong:
+    a: "指引變少了。"
+    b: "隨機性增加。"
+    c: "無法阻止猜測。"

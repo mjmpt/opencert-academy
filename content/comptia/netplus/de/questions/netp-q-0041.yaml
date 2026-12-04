@@ -1,0 +1,16 @@
+id: netp-q-0041
+exam: netplus
+lang: de
+scenario: "Ein Router hat Routen zu 10.1.0.0/16 sowie 10.1.5.0/24 und empfängt ein Paket für 10.1.5.20."
+question: "Welche Route verwendet er?"
+options:
+  - { id: a, text: "10.1.5.0/24, den Longest Prefix Match" }
+  - { id: b, text: "10.1.0.0/16, weil diese zuerst gelernt wurde" }
+  - { id: c, text: "Die Standardroute" }
+  - { id: d, text: "Beide abwechselnd" }
+explanation:
+  correct: "Router wählen das spezifischste passende Präfix."
+  wrong:
+    b: "Die Reihenfolge entscheidet nicht."
+    c: "Wird nur verwendet, wenn nichts Spezifischeres passt."
+    d: "So funktioniert die Weiterleitung nicht."

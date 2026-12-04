@@ -1,0 +1,16 @@
+id: dva-q-0068
+exam: dva-c02
+lang: zh-hans
+scenario: "一个请求依次经过 API Gateway、两个 Lambda 函数、DynamoDB 和外部 HTTP API。某些请求需要 8 秒，团队必须找出哪个调用比较慢。"
+question: "哪种工具可以显示单个请求在每个调用中花费的时间？"
+options:
+  - { id: a, text: "CloudWatch Logs 指标筛选条件" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "VPC Flow Logs" }
+  - { id: d, text: "带有分段和子分段的 AWS X-Ray 追踪（traces）" }
+explanation:
+  correct: "X-Ray 追踪可跨服务跟踪单个请求，子分段可显示每次下游调用的时间。"
+  wrong:
+    a: "计算日志模式，而不是每次调用的耗时。"
+    b: "跟踪配置。"
+    c: "显示网络流，而不是每个服务的请求耗时。"

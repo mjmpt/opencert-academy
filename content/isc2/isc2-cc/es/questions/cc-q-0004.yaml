@@ -1,0 +1,16 @@
+id: cc-q-0004
+exam: isc2-cc
+lang: es
+scenario: "Una empresa decide contratar un seguro cibernético para cubrir los costos de una posible filtración de datos."
+question: "¿Qué tratamiento del riesgo es este?"
+options:
+  - { id: a, text: "Mitigación" }
+  - { id: b, text: "Evitación" }
+  - { id: c, text: "Aceptación" }
+  - { id: d, text: "Transferencia" }
+explanation:
+  correct: "El seguro transfiere parte del impacto financiero a otra parte. La responsabilidad sigue siendo de la empresa."
+  wrong:
+    a: "La mitigación agrega controles para reducir la probabilidad o el impacto."
+    b: "La evitación detiene la actividad riesgosa."
+    c: "La aceptación mantiene el riesgo sin ninguna acción."

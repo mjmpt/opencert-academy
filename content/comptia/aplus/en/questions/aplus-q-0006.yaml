@@ -1,0 +1,31 @@
+id: aplus-q-0006
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A field team needs touchscreens that work with thick work gloves."
+question: "Which touch technology fits?"
+options:
+  - { id: a, text: "Capacitive" }
+  - { id: b, text: "Infrared camera" }
+  - { id: c, text: "Ambient light sensor" }
+  - { id: d, text: "Resistive" }
+answer: [d]
+explanation:
+  correct: "Resistive screens respond to pressure from any object."
+  wrong:
+    a: "Needs a conductive touch."
+    b: "Used for face sign-in."
+    c: "Adjusts brightness."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

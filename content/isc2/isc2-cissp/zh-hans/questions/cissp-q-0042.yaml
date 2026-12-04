@@ -1,0 +1,16 @@
+id: cissp-q-0042
+exam: isc2-cissp
+lang: zh-hans
+scenario: "评估人员完成了对一个新系统控制措施的测试，发现了三个中等级别的问题。"
+question: "由谁决定该系统能否在存在这些风险的情况下上线？"
+options:
+  - { id: a, text: "授权官员" }
+  - { id: b, text: "评估人员" }
+  - { id: c, text: "开发人员" }
+  - { id: d, text: "服务台" }
+explanation:
+  correct: "授权官员正式接受剩余风险，并批准系统投入运行。"
+  wrong:
+    b: "评估人员负责报告发现的问题。"
+    c: "这不是他们的决定。"
+    d: "这不是他们的职责。"

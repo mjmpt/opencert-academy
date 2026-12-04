@@ -1,0 +1,31 @@
+id: netp-q-0025
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center uses a design where every leaf switch connects to every spine switch."
+question: "Which architecture is this?"
+options:
+  - { id: a, text: "Spine and leaf" }
+  - { id: b, text: "Three-tier core, distribution, access" }
+  - { id: c, text: "Bus" }
+  - { id: d, text: "Ring" }
+answer: [a]
+explanation:
+  correct: "In spine and leaf, each leaf connects to every spine, giving predictable east-west latency."
+  wrong:
+    b: "Hierarchical, not full leaf-to-spine mesh."
+    c: "Legacy shared medium."
+    d: "Devices connect in a loop."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "RFC 7348, Virtual eXtensible Local Area Network (VXLAN)"
+    checked: 2026-11-24
+    expect: ["virtual extensible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

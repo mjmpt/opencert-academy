@@ -1,0 +1,16 @@
+id: dva-q-0020
+exam: dva-c02
+lang: ko
+scenario: "DynamoDB의 세션 기록은 추가 쓰기 비용 없이 생성 후 24시간이 지나면 자동으로 삭제되어야 합니다."
+question: "개발자가 어떤 기능을 사용해야 합니까?"
+options:
+  - { id: a, text: "야간 Scan 및 DeleteItem 작업" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "시점 복구(Point-in-time recovery)" }
+  - { id: d, text: "만료 타임스탬프 속성을 사용하는 Time to Live (TTL)" }
+explanation:
+  correct: "TTL은 쓰기 용량을 소비하지 않고 선택한 속성의 에포크 타임스탬프 이후에 항목을 삭제합니다."
+  wrong:
+    a: "읽기와 쓰기 비용이 발생하며 코드가 필요합니다."
+    b: "변경 사항을 기록하지만 항목을 삭제하지는 않습니다."
+    c: "백업 기능입니다."

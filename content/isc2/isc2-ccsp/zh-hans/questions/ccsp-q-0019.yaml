@@ -1,0 +1,16 @@
+id: ccsp-q-0019
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "每次风险暴露造成约 400,000 欧元的损失，预计每年发生 0.3 次。"
+question: "年度预期损失（ALE）是多少？"
+options:
+  - { id: a, text: "120,000 欧元" }
+  - { id: b, text: "400,000 欧元" }
+  - { id: c, text: "1,333,333 欧元" }
+  - { id: d, text: "40,000 欧元" }
+explanation:
+  correct: "ALE = SLE x ARO = 400,000 x 0.3。"
+  wrong:
+    b: "这是单次损失预期（SLE）。"
+    c: "误用了除法而非乘法。"
+    d: "计算错误。"

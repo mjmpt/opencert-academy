@@ -1,0 +1,16 @@
+id: cissp-q-0046
+exam: isc2-cissp
+lang: es
+scenario: "Los PLC de una empresa de suministros usan protocolos sin autenticación y no pueden parchearse con rapidez."
+question: "¿Cuál es la MEJOR protección?"
+options:
+  - { id: a, text: "Instalar antivirus en los PLC" }
+  - { id: b, text: "Conectarlos directamente a internet para monitorizarlos" }
+  - { id: c, text: "Segmentar la red OT con límites estrictos y monitorizarla" }
+  - { id: d, text: "Sustituirlos todos la semana que viene" }
+explanation:
+  correct: "El aislamiento y la monitorización son los controles OT básicos cuando los dispositivos no pueden endurecerse (NIST SP 800-82 Rev. 3)."
+  wrong:
+    a: "Normalmente no es compatible."
+    b: "Aumenta la exposición."
+    d: "Normalmente es imposible; importan la seguridad y la disponibilidad."

@@ -1,0 +1,16 @@
+id: aif-q-0007
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise doit extraire les numéros de facture, les totaux et les lignes de facturation à partir de milliers de factures PDF numérisées."
+question: "Quel service AWS est conçu pour cela ?"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract extrait le texte, les formulaires et les tableaux à partir de documents numérisés."
+  wrong:
+    a: "Translate traduit du texte d'une langue à une autre."
+    b: "Lex permet de créer des agents conversationnels."
+    c: "Personalize génère des recommandations."

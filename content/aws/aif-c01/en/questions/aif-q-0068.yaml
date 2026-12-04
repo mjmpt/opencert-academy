@@ -1,0 +1,31 @@
+id: aif-q-0068
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A RAG assistant gives wrong answers. The team suspects the knowledge base returns irrelevant passages and wants to test retrieval alone before looking at the generator."
+question: "Which Bedrock evaluation type fits?"
+options:
+  - { id: a, text: "Programmatic model evaluation on a built-in dataset" }
+  - { id: b, text: "Retrieve-and-generate RAG evaluation only" }
+  - { id: c, text: "Human evaluation of the generator's tone" }
+  - { id: d, text: "Retrieve-only RAG evaluation job" }
+answer: [d]
+explanation:
+  correct: "A retrieve-only RAG evaluation job reports on the data retrieved from the knowledge base, isolating retrieval quality."
+  wrong:
+    a: "That evaluates a model, not knowledge base retrieval."
+    b: "That mixes retrieval and generation; the team wants retrieval alone first."
+    c: "Tone does not test retrieval."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+    title: "Evaluate RAG sources with Amazon Bedrock evaluations"
+    checked: 2026-11-24
+    expect: ["retrieve only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

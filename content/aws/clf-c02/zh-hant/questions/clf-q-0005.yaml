@@ -1,0 +1,16 @@
+id: clf-q-0005
+exam: clf-c02
+lang: zh-hant
+scenario: "訂單系統運行在單一資料庫執行個體上。上個月它故障時，商店停擺了四小時，直到有人還原備份為止。"
+question: "哪一個 Well-Architected 支柱是主要關注點，它建議做什麼變更？"
+options:
+  - { id: a, text: "安全：對資料庫進行靜態加密" }
+  - { id: b, text: "可靠性：在第二個可用區域運行待命執行個體，並支援自動容錯移轉" }
+  - { id: c, text: "效能效率：改用較大的執行個體類型" }
+  - { id: d, text: "成本最佳化：為資料庫購買 Savings Plan" }
+explanation:
+  correct: "從故障中自動復原屬於可靠性支柱。Multi-AZ 待命可以消除單點故障。"
+  wrong:
+    a: "加密可以保護資料，但執行個體故障時，它不能讓商店持續營運。"
+    c: "較大的執行個體仍然是單一執行個體，依然會故障。"
+    d: "Savings Plan 降低的是價格，而不是停機時間。"

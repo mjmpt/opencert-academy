@@ -1,0 +1,16 @@
+id: netp-q-0038
+exam: netplus
+lang: es
+scenario: "Una fábrica agrega miles de sensores de bajo consumo que informan la temperatura por la red."
+question: "¿Qué aspecto es el más importante al planificarlos?"
+options:
+  - { id: a, text: "La resolución de pantalla de los escritorios" }
+  - { id: b, text: "La retención del correo electrónico" }
+  - { id: c, text: "Segmentar los dispositivos IoT y limitar su acceso" }
+  - { id: d, text: "Desactivar DHCP en todos los dispositivos" }
+explanation:
+  correct: "Los dispositivos IoT suelen tener una seguridad débil, así que deben estar en su propio segmento con acceso restringido."
+  wrong:
+    a: "No tiene relación."
+    b: "No tiene relación."
+    d: "No es una respuesta general."

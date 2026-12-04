@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: fr
+scenario: "Le support technique passe des heures à réinitialiser des mots de passe oubliés."
+question: "Quelle fonction permet aux utilisateurs de réinitialiser eux-mêmes leur mot de passe après avoir vérifié leur identité ?"
+options:
+  - { id: a, text: "Réinitialisation libre-service du mot de passe (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR permet aux utilisateurs de réinitialiser leur mot de passe ou de lever un verrouillage de compte à l'aide des méthodes de vérification enregistrées."
+  wrong:
+    b: "Gère les rôles privilégiés."
+    c: "Un SIEM."
+    d: "Suit la conformité."

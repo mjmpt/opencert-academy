@@ -1,0 +1,31 @@
+id: cdl-q-0016
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data team has many existing Apache Spark jobs and wants to run them on Google Cloud without managing clusters by hand."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Firestore" }
+  - { id: b, text: "Managed Service for Apache Spark" }
+  - { id: c, text: "Cloud Run functions" }
+  - { id: d, text: "Apigee" }
+answer: [b]
+explanation:
+  correct: "Managed Service for Apache Spark (formerly Dataproc) runs Spark workloads on managed clusters or serverless."
+  wrong:
+    a: "Firestore is a document database."
+    c: "Functions run small event-driven code, not Spark jobs."
+    d: "Apigee manages APIs."
+sources:
+  - url: https://cloud.google.com/dataproc/docs/concepts/overview
+    title: "Managed Service for Apache Spark on clusters overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["managed service for apache spark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

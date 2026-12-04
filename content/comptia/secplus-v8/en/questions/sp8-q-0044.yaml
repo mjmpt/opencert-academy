@@ -1,0 +1,31 @@
+id: sp8-q-0044
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A web app lets users grant a printing service access to their photos in a storage service without sharing their password."
+question: "Which standard is designed for this delegated authorization?"
+options:
+  - { id: a, text: "LDAP" }
+  - { id: b, text: "SAML" }
+  - { id: c, text: "OAuth" }
+  - { id: d, text: "SCAP" }
+answer: [c]
+explanation:
+  correct: "OAuth issues tokens that grant limited access to resources on a user's behalf without sharing credentials."
+  wrong:
+    a: "LDAP queries directories."
+    b: "SAML exchanges authentication assertions for SSO."
+    d: "SCAP is for configuration checking."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6749
+    title: "RFC 6749, The OAuth 2.0 Authorization Framework (IETF)"
+    checked: 2026-11-22
+    expect: ["OAuth 2.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

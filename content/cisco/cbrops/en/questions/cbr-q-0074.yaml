@@ -1,0 +1,31 @@
+id: cbr-q-0074
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst saves a server-to-client TCP stream as raw data to recover a Windows executable. The file will not run in the sandbox."
+question: "What is the most likely fix?"
+options:
+  - { id: a, text: "Rename it to .pdf" }
+  - { id: b, text: "Capture again with a smaller snap length" }
+  - { id: c, text: "Remove the HTTP response headers so the file starts at the MZ bytes" }
+  - { id: d, text: "Decode it as Base64" }
+answer: [c]
+explanation:
+  correct: "A raw stream export includes protocol headers. The executable starts at the MZ bytes, so everything before them must go."
+  wrong:
+    a: "The type does not change."
+    b: "Shorter captures lose data."
+    d: "HTTP binary bodies are not Base64."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+    title: "Following protocol streams (Wireshark User's Guide)"
+    checked: 2026-11-23
+    expect: ["follow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0069
+exam: netplus
+lang: de
+scenario: "Ein Unternehmen benötigt einen Ausweichstandort mit installierter Hardware, bei dem die Daten aus Backups wiederhergestellt werden und der innerhalb eines Tages verfügbar ist."
+question: "Welcher Standorttyp passt dazu?"
+options:
+  - { id: a, text: "Cold Site" }
+  - { id: b, text: "Hot Site" }
+  - { id: c, text: "Warm Site" }
+  - { id: d, text: "Kein Ausweichstandort" }
+explanation:
+  correct: "Ein Warm Site verfügt über einsatzbereite Hardware, auf die vor der Nutzung noch Daten wiederhergestellt werden müssen."
+  wrong:
+    a: "Keine Ausstattung vorhanden."
+    b: "Aktuelle Daten und in Minuten einsatzbereit; mehr als benötigt."
+    d: "Erfüllt die Anforderung nicht."

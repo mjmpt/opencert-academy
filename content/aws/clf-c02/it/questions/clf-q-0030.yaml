@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: it
+scenario: "Un team esegue container su Amazon ECS. Vuole smettere di applicare patch e di scalare le istanze EC2 che ospitano i container."
+question: "Quale opzione dovrebbe usare?"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "Fargate è un motore di calcolo serverless per ECS ed EKS. Si definiscono i container e AWS li esegue senza istanze da gestire."
+  wrong:
+    b: "Lightsail offre server virtuali semplici che restano comunque da gestire."
+    c: "Le Spot Instances abbassano il prezzo, ma restano istanze da aggiornare e scalare."
+    d: "Elastic Beanstalk gestisce una piattaforma, ma i suoi ambienti girano comunque su istanze EC2 nell'account."

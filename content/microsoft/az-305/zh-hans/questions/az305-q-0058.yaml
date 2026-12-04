@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: zh-hans
+scenario: "存储账户和 SQL 数据库只能从公司 VNet 和本地网络访问，绝不能从互联网访问。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "仅使用服务终结点" }
+  - { id: b, text: "使用专用终结点和专用 DNS 区域，并禁用公共网络访问" }
+  - { id: c, text: "在存储账户上配置 NSG 规则" }
+  - { id: d, text: "WAF 策略" }
+explanation:
+  correct: "专用终结点会为 PaaS 资源提供专用 IP；在配置 DNS 并禁用公共访问之后，互联网便无法访问这些资源。"
+  wrong:
+    a: "这些服务仍保留公共终结点。"
+    c: "NSG 不适用于 PaaS 服务。"
+    d: "它保护的是 Web 应用，而不是数据服务。"

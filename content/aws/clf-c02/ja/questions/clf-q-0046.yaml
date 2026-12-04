@@ -1,0 +1,16 @@
+id: clf-q-0046
+exam: clf-c02
+lang: ja
+scenario: "あるレンダリングジョブはフレームを小さな単位で処理しており、中断された処理単位があれば再開できます。スタジオはコンピューティングコストを最も低く抑えたいと考えています。"
+question: "どのEC2購入オプションが適していますか。"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Spot Instancesは余剰キャパシティを大幅な割引価格で利用します。AWSによって回収される可能性がありますが、中断を許容できるワークロードに適しています。"
+  wrong:
+    b: "On-Demand Instancesでも動作しますが、中断可能な処理ではSpot Instancesよりコストが高くなります。"
+    c: "Dedicated Instancesは分離性を高めるオプションであり、コストが高くなります。"
+    d: "On-Demand Capacity Reservationsはオンデマンド料金でキャパシティを保証するオプションです。"

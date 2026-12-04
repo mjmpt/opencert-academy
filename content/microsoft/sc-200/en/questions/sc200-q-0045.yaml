@@ -1,0 +1,31 @@
+id: sc200-q-0045
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst must find out who deleted a SharePoint site library last Tuesday."
+question: "Which tool should the analyst use?"
+options:
+  - { id: a, text: "Microsoft Purview Audit search" }
+  - { id: b, text: "Defender for Endpoint device timeline" }
+  - { id: c, text: "Azure activity logs" }
+  - { id: d, text: "Content search" }
+answer: [a]
+explanation:
+  correct: "Purview Audit records user and admin activities across Microsoft 365, searchable by activity, user and date."
+  wrong:
+    b: "Device events, not SharePoint actions."
+    c: "Azure control plane, not Microsoft 365."
+    d: "Searches content, not who performed actions."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/audit-search
+    title: "Search the audit log (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["audit log", "search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

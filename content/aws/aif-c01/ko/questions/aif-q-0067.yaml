@@ -1,0 +1,16 @@
+id: aif-q-0067
+exam: aif-c01
+lang: ko
+scenario: "회사는 모든 답변을 사람이 검토하지 않고도, 두 번째 LLM이 모델 답변 2,000개의 정확성과 유용성을 점수로 매기고 각 점수에 설명을 붙이기를 원합니다."
+question: "어떤 Amazon Bedrock 평가 방식이 적합합니까?"
+options:
+  - { id: a, text: "답변 2,000개 전체를 대상으로 하는 사람 기반 평가 작업" }
+  - { id: b, text: "판정 모델(judge model)을 사용하는 모델 평가 작업" }
+  - { id: c, text: "BLEU 점수 산정" }
+  - { id: d, text: "AWS Config 규칙" }
+explanation:
+  correct: "Bedrock의 판정 모델 평가는 두 번째 LLM으로 응답을 점수화하고 각 점수를 설명합니다. 따라서 사람이 전부 검토하지 않아도 채점을 확장할 수 있습니다."
+  wrong:
+    a: "모든 답변에 사람이 필요하며, 회사는 이를 피하려고 합니다."
+    c: "BLEU는 기준 문장과의 중복을 세며, 설명을 제공하지 않습니다."
+    d: "Config는 리소스 구성을 평가합니다."

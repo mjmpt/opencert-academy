@@ -1,0 +1,31 @@
+id: cysa-q-0012
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team wants to share indicators with a sector group in a format that partner tools can import automatically, and to mark how widely each report may be passed on."
+question: "Which combination fits?"
+options:
+  - { id: a, text: "PDF reports and email" }
+  - { id: b, text: "Syslog and NetFlow" }
+  - { id: c, text: "CVSS vectors and EPSS scores" }
+  - { id: d, text: "STIX over TAXII, with Traffic Light Protocol labels" }
+answer: [d]
+explanation:
+  correct: "STIX structures threat information and TAXII transports it. TLP labels state how far a report may be shared. NIST SP 800-150 covers safe sharing practices."
+  wrong:
+    a: "PDFs cannot be imported by tools reliably."
+    b: "Those are log and flow formats, not intelligence sharing formats."
+    c: "Those rate vulnerabilities, not share intelligence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/150/final
+    title: "SP 800-150, Guide to Cyber Threat Information Sharing (NIST)"
+    checked: 2026-11-23
+    expect: ["cyber threat information sharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

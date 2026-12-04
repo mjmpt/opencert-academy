@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: ar
+scenario: "يسأل منظم عن مكان تخزين البيانات الشخصية للعملاء عبر Azure SQL وSharePoint ودلو S3."
+question: "ما هي الخدمة التي تساعد في اكتشاف وتصنيف تلك البيانات؟"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "تقوم Purview بمسح وتصنيف البيانات عبر Azure وMicrosoft 365 والبيئات المحلية والسحب الأخرى."
+  wrong:
+    a: "إعدادات الموارد وليست محتويات البيانات."
+    b: "نصائح التكوين."
+    c: "القياس عن بُعد."

@@ -1,0 +1,16 @@
+id: sc200-q-0018
+exam: sc-200
+lang: ja
+scenario: "ファイアウォール アプライアンスは syslog 経由で CEF メッセージを送信することしかできません。エージェントは実行できません。"
+question: "どのように Sentinel に接続すべきですか。"
+options:
+  - { id: a, text: "CEF via AMA コネクタとデータ収集ルールで構成され、AMA を実行する Linux ログ フォワーダーに CEF を送信する" }
+  - { id: b, text: "ファイアウォールに AMA をインストールする" }
+  - { id: c, text: "Windows セキュリティ イベント コネクタを使用する" }
+  - { id: d, text: "毎週 CSV ファイルをアップロードする" }
+explanation:
+  correct: "CEF via AMA は、Azure Monitor エージェントを実行する Linux フォワーダーを使用して syslog と CEF を受信し、ワークスペースに送信します。"
+  wrong:
+    b: "このアプライアンスではエージェントを実行できません。"
+    c: "Windows イベント向けです。"
+    d: "ニア リアルタイムではありません。"

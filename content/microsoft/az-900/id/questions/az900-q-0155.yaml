@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: id
+scenario: "Perusahaan ingin menerapkan Azure Policy dan Azure Monitor ke server fisik di kantor cabang mereka."
+question: "Layanan manakah yang memungkinkan hal ini?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Azure Arc memproyeksikan server di luar Azure ke dalam Azure untuk keperluan manajemen."
+  wrong:
+    a: "Memindahkan server ke Azure."
+    c: "Desktop."
+    d: "Transfer data."

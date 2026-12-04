@@ -1,0 +1,16 @@
+id: cissp-q-0165
+exam: isc2-cissp
+lang: de
+scenario: "Ein Bericht eines Schwachstellenscans listet 400 Befunde auf, darunter einige auf Servern, die letzten Monat außer Betrieb genommen wurden."
+question: "Was sollte der Analyst vor der Berichterstattung tun?"
+options:
+  - { id: a, text: "Alle 400 Befunde an jeden Systemverantwortlichen senden" }
+  - { id: b, text: "Den Bericht löschen und nächstes Jahr erneut scannen" }
+  - { id: c, text: "Nur die kritischen Befunde melden, ohne sie zu prüfen" }
+  - { id: d, text: "Die Befunde validieren, Fehlalarme sowie veraltete Assets entfernen und nach Risiko priorisieren" }
+explanation:
+  correct: "Testergebnisse müssen vor der Berichterstattung analysiert und validiert werden, damit Verantwortliche genaue, priorisierte Maßnahmen erhalten."
+  wrong:
+    a: "Ungefilterte Meldungen führen dazu, dass Verantwortliche den Bericht ignorieren."
+    b: "Vernichtet nützliche Daten."
+    c: "Ungeprüfte Ergebnisse können Fehlalarme sein."

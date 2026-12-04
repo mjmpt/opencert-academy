@@ -1,0 +1,31 @@
+id: cissp-q-0106
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a disaster, operations ran at the alternate site for two weeks. The primary site is repaired."
+question: "Which systems should move back FIRST?"
+options:
+  - { id: a, text: "The most critical systems" }
+  - { id: b, text: "All systems at once" }
+  - { id: c, text: "Systems chosen at random" }
+  - { id: d, text: "The least critical systems" }
+answer: [d]
+explanation:
+  correct: "Moving least critical systems first tests the primary site without risking critical functions."
+  wrong:
+    a: "They stay at the working site until the primary is proven."
+    b: "Risky."
+    c: "No."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0080
+exam: isc2-cissp
+lang: es
+scenario: "Las copias de seguridad se ejecutan con éxito cada noche desde hace dos años, pero nadie ha restaurado nunca una."
+question: "¿Qué datos de proceso faltan?"
+options:
+  - { id: a, text: "Registros de los trabajos de copia de seguridad" }
+  - { id: b, text: "Informes de capacidad de almacenamiento" }
+  - { id: c, text: "Datos de ancho de banda de la red" }
+  - { id: d, text: "Resultados de pruebas de restauración" }
+explanation:
+  correct: "Verificar las copias de seguridad significa demostrar que las restauraciones funcionan; que el trabajo termine con éxito no basta."
+  wrong:
+    a: "Esos registros ya existen."
+    b: "No es el problema."
+    c: "No es el problema."

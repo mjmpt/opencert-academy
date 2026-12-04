@@ -1,0 +1,31 @@
+id: az104-q-0031
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Company policy requires managed disks to be encrypted with keys the company controls in Key Vault."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Server-side encryption with customer-managed keys through a disk encryption set" }
+  - { id: b, text: "Platform-managed keys only" }
+  - { id: c, text: "An NSG on the subnet" }
+  - { id: d, text: "A ReadOnly lock" }
+answer: [a]
+explanation:
+  correct: "A disk encryption set links managed disks to a customer-managed key in Key Vault."
+  wrong:
+    b: "Microsoft controls them."
+    c: "Network filtering."
+    d: "Prevents changes."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+    title: "Overview of managed disk encryption options (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

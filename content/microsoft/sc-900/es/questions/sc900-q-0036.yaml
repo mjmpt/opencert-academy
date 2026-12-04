@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: es
+scenario: "Una responsable de cumplimiento quiere seguir los requisitos del RGPD, asignar tareas a responsables, subir evidencias y ver qué controles gestiona Microsoft."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "La puntuación de seguridad de Defender for Cloud" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager usa evaluaciones, controles y acciones de mejora para gestionar el cumplimiento, separando los controles de Microsoft y los del cliente."
+  wrong:
+    a: "Solo ofrece documentos de Microsoft."
+    b: "Operaciones de seguridad."
+    c: "Postura de seguridad en la nube."

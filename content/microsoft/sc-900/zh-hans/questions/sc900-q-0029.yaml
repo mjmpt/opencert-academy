@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: zh-hans
+scenario: "一家公司希望重写电子邮件中的恶意链接，并在用户点击链接时进行检查。"
+question: "哪款产品提供此功能？"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (安全链接)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Defender for Office 365 中的安全链接（Safe Links）会在点击时检查 URL。"
+  wrong:
+    a: "用于监控 Active Directory。"
+    c: "用于发现软件漏洞。"
+    d: "用于网络过滤。"

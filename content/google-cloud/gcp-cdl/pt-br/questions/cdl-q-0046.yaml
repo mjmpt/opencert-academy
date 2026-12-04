@@ -1,0 +1,16 @@
+id: cdl-q-0046
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa mantém seu ERP no próprio datacenter e roda o novo analytics no Google Cloud, com uma conexão privada entre os dois."
+question: "Que arquitetura de nuvem é essa?"
+options:
+  - { id: a, text: "Apenas nuvem privada" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Software como serviço" }
+  - { id: d, text: "Nuvem híbrida" }
+explanation:
+  correct: "A nuvem híbrida combina infraestrutura local ou privada com nuvem pública, conectadas para trabalhar juntas."
+  wrong:
+    a: "O analytics também roda em uma nuvem pública."
+    b: "Multicloud significa dois ou mais provedores de nuvem pública."
+    c: "SaaS é um modelo de serviço, não uma arquitetura de implantação."

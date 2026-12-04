@@ -1,0 +1,16 @@
+id: netp-q-0006
+exam: netplus
+lang: de
+scenario: "Ein Unternehmen benötigt ein Gerät, das den Datenverkehr zwischen seinem internen Netzwerk und dem Internet anhand von Regeln für Adressen, Ports und Anwendungen filtert."
+question: "Welches Gerät passt?"
+options:
+  - { id: a, text: "Firewall" }
+  - { id: b, text: "Unmanaged Switch" }
+  - { id: c, text: "Wireless Access Point" }
+  - { id: d, text: "Medienkonverter" }
+explanation:
+  correct: "Firewalls setzen Datenverkehrsregeln zwischen Netzwerken durch; Next-Generation-Firewalls ergänzen dies um Anwendungserkennung."
+  wrong:
+    b: "Keine Filterung."
+    c: "Stellt WLAN-Zugang bereit."
+    d: "Wandelt zwischen Medientypen um."

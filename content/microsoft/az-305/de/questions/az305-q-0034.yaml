@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: de
+scenario: "Backups von Azure SQL Database müssen für eine Prüfung 10 Jahre lang aufbewahrt werden."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Aufbewahrung für Wiederherstellung zu einem Zeitpunkt von 10 Jahren" }
+  - { id: b, text: "Eine Langzeitaufbewahrungsrichtlinie (LTR)" }
+  - { id: c, text: "Geo-Replikation" }
+  - { id: d, text: "Wöchentlicher manueller Export eines BACPAC" }
+explanation:
+  correct: "LTR behält wöchentliche, monatliche oder jährliche Backups bis zu 10 Jahre."
+  wrong:
+    a: "Die Aufbewahrung für PITR ist auf ein kurzes Fenster begrenzt."
+    c: "Replikation ist keine Backup-Aufbewahrung."
+    d: "Manuell und fehleranfällig."

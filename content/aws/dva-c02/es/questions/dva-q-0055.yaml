@@ -1,0 +1,16 @@
+id: dva-q-0055
+exam: dva-c02
+lang: es
+scenario: "Un despliegue de Lambda con CodeDeploy debe invocar la nueva versión con un evento de prueba y detener el despliegue si el resultado es incorrecto, antes de que los clientes reciban tráfico."
+question: "¿Dónde debe ejecutarse esta verificación?"
+options:
+  - { id: a, text: "En una función de hook BeforeAllowTraffic que informe Succeeded o Failed" }
+  - { id: b, text: "En un hook AfterAllowTraffic" }
+  - { id: c, text: "En la fase install de CodeBuild" }
+  - { id: d, text: "En un hook ApplicationStart" }
+explanation:
+  correct: "BeforeAllowTraffic se ejecuta antes de que el tráfico pase a la nueva versión, y el hook debe llamar a PutLifecycleEventHookExecutionStatus."
+  wrong:
+    b: "Se ejecuta después de que todo el tráfico se haya desplazado."
+    c: "Se ejecuta antes del despliegue, sobre ninguna versión desplegada."
+    d: "Ese hook es para despliegues en EC2 y on-premises."

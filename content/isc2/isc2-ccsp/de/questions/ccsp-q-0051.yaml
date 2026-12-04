@@ -1,0 +1,16 @@
+id: ccsp-q-0051
+exam: isc2-ccsp
+lang: de
+scenario: "Entwicklung, Test und Produktion teilen sich ein einziges Cloud-Konto. Durch den geleakten Schlüssel eines Entwicklers konnte ein Angreifer Produktionsressourcen löschen."
+question: "Welches Entwurfsprinzip hätte den Schaden begrenzt?"
+options:
+  - { id: a, text: "Größere Instanztypen verwenden" }
+  - { id: b, text: "Auf das Modell der geteilten Verantwortung des Anbieters vertrauen" }
+  - { id: c, text: "Getrennte Konten oder Projekte je Umgebung nutzen, um den Schadensradius zu verringern" }
+  - { id: d, text: "Autoscaling aktivieren" }
+explanation:
+  correct: "Isolationsgrenzen zwischen Umgebungen sorgen dafür, dass eine Kompromittierung in einer Umgebung nicht auf andere übergreift."
+  wrong:
+    a: "Ohne Bezug zum Zugriff."
+    b: "Der Anbieter steuert keine Kundenschlüssel."
+    d: "Ohne Bezug zum Zugriff."

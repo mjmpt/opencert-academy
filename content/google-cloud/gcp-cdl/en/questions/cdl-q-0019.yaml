@@ -1,0 +1,31 @@
+id: cdl-q-0019
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lender's regulator requires the lender to tell applicants which factors led an AI model to reject their loan."
+question: "Which concept addresses this requirement?"
+options:
+  - { id: a, text: "Explainable AI" }
+  - { id: b, text: "Generative AI" }
+  - { id: c, text: "Data activation" }
+  - { id: d, text: "Autoscaling" }
+answer: [a]
+explanation:
+  correct: "Explainable AI shows which factors drove a prediction, which regulators and customers may require."
+  wrong:
+    b: "Generative AI creates content; it does not address explanations."
+    c: "Activation uses data in actions."
+    d: "Autoscaling adjusts capacity."
+sources:
+  - url: https://cloud.google.com/responsible-ai
+    title: "Responsible AI (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["responsible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

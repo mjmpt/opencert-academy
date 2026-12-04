@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: zh-hant
+scenario: "資源上標記了 `department=marketing` 或 `department=sales`，但 Cost Explorer 無法依部門分組成本。"
+question: "最可能遺漏的步驟是什麼？"
+options:
+  - { id: a, text: "標籤必須以大寫字母撰寫" }
+  - { id: b, text: "必須在帳務主控台中將該標籤鍵值啟用為成本分配標籤" }
+  - { id: c, text: "每個部門都需要自己的 AWS 區域" }
+  - { id: d, text: "公司必須先購買 Savings Plan" }
+explanation:
+  correct: "使用者定義的標籤必須先在「帳務與成本管理」主控台中啟用為成本分配標籤，才會出現在成本報告中。"
+  wrong:
+    a: "標籤的大小寫不會決定它是否出現在帳單中。"
+    c: "依部門分攤成本不需要區域。"
+    d: "Savings Plans 與標籤報表無關。"

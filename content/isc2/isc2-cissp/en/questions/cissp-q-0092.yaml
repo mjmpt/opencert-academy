@@ -1,0 +1,31 @@
+id: cissp-q-0092
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst cleared for Secret asks to read a Secret file about a project they do not work on."
+question: "Why should access be denied?"
+options:
+  - { id: a, text: "Their clearance is too low" }
+  - { id: b, text: "They lack a need to know" }
+  - { id: c, text: "The file is unlabeled" }
+  - { id: d, text: "Separation of duties forbids reading" }
+answer: [b]
+explanation:
+  correct: "Clearance is necessary but not sufficient; need to know limits access to what the job requires."
+  wrong:
+    a: "The clearance matches."
+    c: "It is labeled."
+    d: "Not relevant."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/need_to_know
+    title: "Need-to-know (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["need-to-know"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

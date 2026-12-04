@@ -1,0 +1,16 @@
+id: ccna-q-0023
+exam: ccna-v2
+lang: ja
+scenario: "支社ルータからデータセンターのサーバへの ping は成功しますが、VLAN 20 の PC からの ping は失敗します。インターフェイス Vlan20 を送信元とした拡張 ping も失敗します。"
+question: "何を調べるべきですか。"
+options:
+  - { id: a, text: "PC の無線 LAN ドライバ" }
+  - { id: b, text: "ルータのコンソールの速度" }
+  - { id: c, text: "経路上の VLAN 20 のサブネットに対する、戻りのルートがないこと、または ACL" }
+  - { id: d, text: "サーバの CPU 負荷" }
+explanation:
+  correct: "既定の送信元では動くのに、VLAN 20 を送信元にすると失敗します。そのため、そのサブネットへの戻りのルーティングまたはフィルタリングが問題です。"
+  wrong:
+    a: "ルータからのテストも失敗しています。"
+    b: "無関係です。"
+    d: "ルータの WAN アドレスからの ping は成功しています。"

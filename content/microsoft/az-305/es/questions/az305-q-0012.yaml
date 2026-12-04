@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: es
+scenario: "Finanzas necesita informes de costes por centro de coste, y cada recurso debe llevar una etiqueta CostCenter."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Pedir a los equipos que añadan etiquetas" }
+  - { id: b, text: "Un bloqueo de recursos" }
+  - { id: c, text: "Una política de Azure Policy que exija o herede la etiqueta CostCenter, con el análisis de costes agrupado por etiqueta" }
+  - { id: d, text: "Solo una suscripción separada por centro de coste" }
+explanation:
+  correct: "Azure Policy puede denegar recursos sin etiqueta o heredarla del grupo de recursos, y Cost Management agrupa los costes por etiqueta."
+  wrong:
+    a: "No se aplica."
+    b: "Impide la eliminación, no la ausencia de etiquetas."
+    d: "Es posible, pero no obliga a poner etiquetas en los recursos."

@@ -1,0 +1,16 @@
+id: aplus-q-0023
+exam: aplus
+lang: de
+scenario: "Mitarbeiter müssen sich mit ihren eigenen Verzeichnis-Konten am WLAN anmelden, und ausscheidende Mitarbeiter müssen den Zugriff verlieren, wenn ihr Konto deaktiviert wird."
+question: "Welcher Server unterstützt dies?"
+options:
+  - { id: a, text: "Ein AAA-Server wie RADIUS" }
+  - { id: b, text: "Ein Proxyserver" }
+  - { id: c, text: "Ein Dateiserver" }
+  - { id: d, text: "Ein Load Balancer" }
+explanation:
+  correct: "RADIUS bietet Authentifizierung, Autorisierung und Accounting für 802.1X-WLAN."
+  wrong:
+    b: "Filtert Web-Traffic."
+    c: "Speichert Dateien."
+    d: "Verteilt Anfragen."

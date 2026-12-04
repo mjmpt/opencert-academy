@@ -1,0 +1,16 @@
+id: az900-q-0093
+exam: az-900
+lang: id
+scenario: "Seorang pelanggan bertanya apakah mereka dapat memilih gedung pusat data Azure tempat VM mereka berjalan."
+question: "Mana yang benar?"
+options:
+  - { id: a, text: "Ya, dengan nama pusat data di portal" }
+  - { id: b, text: "Ya, dengan menelepon dukungan Microsoft" }
+  - { id: c, text: "Tidak, pelanggan memilih wilayah (dan secara opsional zona), bukan pusat data tertentu" }
+  - { id: d, text: "Tidak, Azure juga memilih wilayahnya" }
+explanation:
+  correct: "Pusat data tidak dapat dipilih secara langsung; mereka dikelompokkan ke dalam wilayah dan zona."
+  wrong:
+    a: "Tidak diekspos."
+    b: "Tidak ditawarkan."
+    d: "Pelanggan memilih wilayah."

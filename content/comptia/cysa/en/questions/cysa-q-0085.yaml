@@ -1,0 +1,31 @@
+id: cysa-q-0085
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst links a malicious domain to other victims and to the malware family that used it."
+question: "Which model describes this pivoting between infrastructure, capability and victims?"
+options:
+  - { id: a, text: "Diamond Model of Intrusion Analysis" }
+  - { id: b, text: "OSI model" }
+  - { id: c, text: "CVSS" }
+  - { id: d, text: "STRIDE" }
+answer: [a]
+explanation:
+  correct: "The Diamond Model connects adversary, capability, infrastructure and victim."
+  wrong:
+    b: "Networking layers."
+    c: "Scoring."
+    d: "Threat modeling categories."
+sources:
+  - url: https://attack.mitre.org/techniques/T1566/
+    title: "Phishing, technique T1566 (MITRE ATT&CK)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

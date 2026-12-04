@@ -1,0 +1,31 @@
+id: netp-q-0114
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A protocol analyzer capture shows many TCP retransmissions between a client and a server."
+question: "What does this suggest?"
+options:
+  - { id: a, text: "DNS is misconfigured" }
+  - { id: b, text: "The client has a wrong default gateway" }
+  - { id: c, text: "Packet loss or congestion on the path" }
+  - { id: d, text: "The server has too much RAM" }
+answer: [c]
+explanation:
+  correct: "Retransmissions happen when segments or acknowledgments are lost."
+  wrong:
+    a: "Retransmissions are a transport issue."
+    b: "Would prevent the connection entirely."
+    d: "Not a cause."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol"
+    checked: 2026-11-24
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

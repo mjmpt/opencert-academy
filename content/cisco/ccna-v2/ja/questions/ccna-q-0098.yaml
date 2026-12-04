@@ -1,0 +1,16 @@
+id: ccna-q-0098
+exam: ccna-v2
+lang: ja
+scenario: "監査で、ルーターがまだ VTY 回線で Telnet を受け付けていることがわかりました。"
+question: "SSH だけを許可する VTY 回線のコマンドはどれですか？"
+options:
+  - { id: a, text: "transport input ssh" }
+  - { id: b, text: "login local" }
+  - { id: c, text: "exec-timeout 10 0" }
+  - { id: d, text: "access-class 10 in" }
+explanation:
+  correct: "transport input ssh は、回線への着信セッションを SSH に限定するため、Telnet は拒否されます。"
+  wrong:
+    b: "認証を設定するもので、プロトコルは決めません。"
+    c: "アイドル タイムアウトです。"
+    d: "送信元アドレスでフィルタリングするもので、プロトコルでは判断しません。"

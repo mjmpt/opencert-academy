@@ -1,0 +1,31 @@
+id: cbr-q-0096
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch office's baseline is 40 Mbps at peak with sessions under five minutes. Tonight a host holds a nine-hour SSH session to an unknown address."
+question: "Which network profiling element reveals the anomaly most directly?"
+options:
+  - { id: a, text: "Session duration" }
+  - { id: b, text: "Critical asset address space" }
+  - { id: c, text: "Total throughput" }
+  - { id: d, text: "Logged in users" }
+answer: [a]
+explanation:
+  correct: "Session duration in the profile shows that a nine-hour session is far outside normal."
+  wrong:
+    b: "The destination is external, not a critical internal range."
+    c: "Throughput may stay normal."
+    d: "That is a server profiling element."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-11-23
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

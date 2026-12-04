@@ -1,0 +1,16 @@
+id: cissp-q-0142
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个组织采用了某个控制基线，但删除了不适用于其纯云环境的控制措施，并为其所在行业增加了两项控制。"
+question: "这一过程叫什么？"
+options:
+  - { id: a, text: "裁剪（tailoring）" }
+  - { id: b, text: "仅做范围界定" }
+  - { id: c, text: "令牌化" }
+  - { id: d, text: "授权（accreditation）" }
+explanation:
+  correct: "裁剪是对基线进行修改，使其适应组织：排除不适用的内容、设定参数，并增加补偿性或额外的控制措施。"
+  wrong:
+    b: "范围界定只做删减，裁剪还会调整和增加。"
+    c: "这是一种数据保护方法。"
+    d: "这是一个正式的批准步骤。"

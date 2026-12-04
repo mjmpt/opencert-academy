@@ -1,0 +1,16 @@
+id: cissp-q-0015
+exam: isc2-cissp
+lang: de
+scenario: "Ein Systemadministrator kündigt und ist bekanntermaßen unzufrieden."
+question: "Wann ist der BESTE Zeitpunkt, den Zugriff des Administrators zu deaktivieren?"
+options:
+  - { id: a, text: "An seinem letzten Arbeitstag um 17:00 Uhr" }
+  - { id: b, text: "Eine Woche nach seinem Ausscheiden" }
+  - { id: c, text: "Bei der nächsten turnusmäßigen Zugriffsüberprüfung" }
+  - { id: d, text: "Zum oder vor dem Zeitpunkt, zu dem er informiert wird oder kündigt, abgestimmt mit der Personalabteilung" }
+explanation:
+  correct: "Bei risikoreichen Austritten wird der Zugriff zum Zeitpunkt der Mitteilung in Abstimmung mit der Personalabteilung entzogen, um Sabotagerisiken zu begrenzen."
+  wrong:
+    a: "Ein verärgerter Administrator kann bis dahin Schaden anrichten."
+    b: "Viel zu spät."
+    c: "Überprüfungen erfolgen periodisch, nicht ereignisgesteuert."

@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: zh-hans
+scenario: "应用必须通过其 VNet 中的专用 IP 访问 Azure SQL 数据库，并且必须禁用该数据库的公共终结点。"
+question: "应该配置什么？"
+options:
+  - { id: a, text: "服务终结点" }
+  - { id: b, text: "VNet 对等互连" }
+  - { id: c, text: "带有专用 DNS 区域的专用终结点" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "专用终结点为该服务在 VNet 中提供专用 IP；专用 DNS 使名称解析到该 IP。"
+  wrong:
+    a: "流量使用骨干网，但服务仍保留公共终结点。"
+    b: "用于连接 VNet，而不是 PaaS 服务。"
+    d: "用于远程访问 VM。"

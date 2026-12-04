@@ -1,0 +1,16 @@
+id: dva-q-0056
+exam: dva-c02
+lang: pt-br
+scenario: "Uma implantação de Lambda no CodeDeploy fica travada e só falha depois de cerca de uma hora. Segundo os logs, a função do hook de pré-tráfego rodou com sucesso."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "O peso do alias estava baixo demais" }
+  - { id: b, text: "A memória da função estava baixa demais" }
+  - { id: c, text: "O grupo de implantação não tem alarmes" }
+  - { id: d, text: "O hook nunca chamou PutLifecycleEventHookExecutionStatus" }
+explanation:
+  correct: "O CodeDeploy espera o relatório de status do hook; sem ele, o evento do ciclo de vida expira e a implantação falha."
+  wrong:
+    a: "Os pesos não impedem a conclusão do hook."
+    b: "O hook rodou com sucesso."
+    c: "Os alarmes são opcionais."

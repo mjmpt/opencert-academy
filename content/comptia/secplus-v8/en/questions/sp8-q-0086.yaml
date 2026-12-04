@@ -1,0 +1,31 @@
+id: sp8-q-0086
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst reads a threat report that describes how a group gains access through VPN flaws and then uses remote management tools to move between hosts."
+question: "What type of intelligence is this description?"
+options:
+  - { id: a, text: "Indicators of compromise" }
+  - { id: b, text: "Tactics, techniques and procedures" }
+  - { id: c, text: "A CVSS vector" }
+  - { id: d, text: "A CVE entry" }
+answer: [b]
+explanation:
+  correct: "TTPs describe how an adversary operates, which changes more slowly than specific indicators."
+  wrong:
+    a: "IOCs are specific values such as IP addresses or hashes."
+    c: "CVSS describes a single vulnerability's characteristics."
+    d: "A CVE names one vulnerability."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-25
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

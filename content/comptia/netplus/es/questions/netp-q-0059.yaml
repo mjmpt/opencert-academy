@@ -1,0 +1,16 @@
+id: netp-q-0059
+exam: netplus
+lang: es
+scenario: "Un ingeniero quiere cambiar la configuración de enrutamiento de un router de núcleo durante el horario laboral para arreglar un problema menor."
+question: "¿Qué debe ocurrir primero?"
+options:
+  - { id: a, text: "Presentar una solicitud de cambio con un plan de reversión y programarla en una ventana de mantenimiento" }
+  - { id: b, text: "Hacer el cambio y avisar al equipo después" }
+  - { id: c, text: "Reiniciar el router para probar" }
+  - { id: d, text: "Borrar el respaldo de la configuración anterior" }
+explanation:
+  correct: "La gestión de cambios requiere planificación, aprobación, una ventana de tiempo y un plan de reversión."
+  wrong:
+    b: "Implica el riesgo de un cambio no planificado."
+    c: "Provoca una interrupción del servicio."
+    d: "Elimina la ruta de reversión."

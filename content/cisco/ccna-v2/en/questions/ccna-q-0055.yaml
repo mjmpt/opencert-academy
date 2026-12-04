@@ -1,0 +1,31 @@
+id: ccna-q-0055
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer must ask a generative AI system to analyze an OSPF problem."
+question: "Which prompt is best?"
+options:
+  - { id: a, text: "\"Fix my OSPF.\"" }
+  - { id: b, text: "\"Here is my full running config with passwords, find any problem.\"" }
+  - { id: c, text: "\"Explain OSPF in general.\"" }
+  - { id: d, text: "\"As a senior network engineer, using the sanitized show ip ospf neighbor and interface output below, list likely causes of the flapping adjacency in a table with cause, evidence and verification command.\"" }
+answer: [d]
+explanation:
+  correct: "A good prompt sets a persona, a specific task, relevant sanitized data and an output format."
+  wrong:
+    a: "Too vague, no data or format."
+    b: "Exposes secrets and is unfocused."
+    c: "Not tied to the problem."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["AI RMF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

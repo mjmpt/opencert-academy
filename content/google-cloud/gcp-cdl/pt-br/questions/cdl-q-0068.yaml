@@ -1,0 +1,16 @@
+id: cdl-q-0068
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um auditor pede que a equipe mostre quem apagou um backup de banco de dados no mês passado, de qual conta e quando."
+question: "Qual conceito de segurança esse pedido testa?"
+options:
+  - { id: a, text: "Autenticação" }
+  - { id: b, text: "Autorização" }
+  - { id: c, text: "Auditoria" }
+  - { id: d, text: "Criptografia" }
+explanation:
+  correct: "A auditoria registra quem fez o quê e quando. No Google Cloud, o Cloud Audit Logs, como os logs de Admin Activity, fornece essa evidência."
+  wrong:
+    a: "A autenticação verifica a identidade no login."
+    b: "A autorização decide o que uma identidade pode fazer."
+    d: "A criptografia protege a confidencialidade dos dados."

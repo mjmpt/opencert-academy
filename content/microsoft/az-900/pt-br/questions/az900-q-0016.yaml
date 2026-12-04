@@ -1,0 +1,42 @@
+id: az900-q-0016
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+
+scenario: >
+  Durante uma limpeza, um engenheiro excluiu a rede virtual de produção de uma
+  empresa de pagamentos, causando duas horas de indisponibilidade. A empresa quer
+  bloquear a exclusão dos recursos de rede de produção, mas ainda permitir
+  alterações, como adicionar uma subnet.
+question: >
+  O que a empresa deve aplicar ao resource group da rede de produção?
+options:
+  - { id: a, text: "Um resource lock do tipo CanNotDelete" }
+  - { id: b, text: "Um resource lock do tipo ReadOnly" }
+  - { id: c, text: "Uma tag environment=production" }
+  - { id: d, text: "Uma recomendação do Azure Advisor" }
+answer: [a]
+explanation:
+  correct: >
+    Um lock CanNotDelete deixa usuários autorizados lerem e alterarem um recurso,
+    mas não excluí-lo. Um lock em um resource group vale para todos os recursos
+    dentro dele.
+  wrong:
+    b: ReadOnly também bloqueia alterações, então a equipe não conseguiria adicionar uma subnet.
+    c: Uma tag é um rótulo para organizar e gerar relatórios. Ela não bloqueia nada.
+    d: O Advisor faz recomendações. Ele não impede exclusões.
+
+sources:
+  - url: https://learn.microsoft.com/pt-br/azure/azure-resource-manager/management/lock-resources
+    title: Bloquear recursos para proteger a infraestrutura (Microsoft Learn)
+    checked: 2026-11-21
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

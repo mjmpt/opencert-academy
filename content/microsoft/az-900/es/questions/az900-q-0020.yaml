@@ -1,0 +1,23 @@
+id: az900-q-0020
+exam: az-900
+lang: es
+scenario: >
+  Los usuarios de una aplicación de reservas de viajes informan de errores un lunes
+  por la mañana. El equipo de operaciones quiere saber rápido si una incidencia de
+  Azure está afectando a los servicios y regiones que usan sus suscripciones.
+question: >
+  ¿Dónde debe mirar primero el equipo?
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "La calculadora de precios de Azure" }
+  - { id: d, text: "El cumplimiento de Azure Policy" }
+explanation:
+  correct: >
+    Azure Service Health da una vista personalizada de las incidencias, los
+    mantenimientos planificados y los avisos de estado de los servicios y regiones
+    que usa, y puede enviar alertas.
+  wrong:
+    b: "Advisor da recomendaciones de buenas prácticas, no el estado de incidencias en curso."
+    c: "La calculadora de precios estima costes. No tiene información de estado."
+    d: "El cumplimiento de directivas muestra qué recursos incumplen sus reglas, no caídas de Azure."

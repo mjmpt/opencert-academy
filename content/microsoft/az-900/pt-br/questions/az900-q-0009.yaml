@@ -1,0 +1,23 @@
+id: az900-q-0009
+exam: az-900
+lang: pt-br
+scenario: >
+  Um grupo industrial tem 40 assinaturas do Azure, uma por fábrica. A segurança
+  quer as mesmas regras de acesso e as mesmas políticas em todas as assinaturas,
+  inclusive nas que forem criadas no ano que vem, sem atribuí-las 40 vezes.
+question: >
+  Onde as regras devem ser atribuídas?
+options:
+  - { id: a, text: "Em cada grupo de recursos de todas as assinaturas" }
+  - { id: b, text: "Em um grupo de gerenciamento que contenha todas as assinaturas das fábricas" }
+  - { id: c, text: "Nas contas de armazenamento de cada fábrica" }
+  - { id: d, text: "Em uma única assinatura, que então as aplica às outras 39" }
+explanation:
+  correct: >
+    Os grupos de gerenciamento ficam acima das assinaturas. Acessos e políticas
+    atribuídos a um grupo de gerenciamento são herdados por todas as assinaturas dele,
+    inclusive as adicionadas depois.
+  wrong:
+    a: "Atribuir em cada grupo de recursos é o trabalho repetido que a segurança quer evitar."
+    c: "Contas de armazenamento são recursos individuais. Regras nelas não alcançam mais nada."
+    d: "Assinaturas não passam atribuições para outras assinaturas. A herança só desce."

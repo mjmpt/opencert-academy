@@ -1,0 +1,16 @@
+id: clf-q-0027
+exam: clf-c02
+lang: fr
+scenario: "Un assureur de santé au Brésil doit conserver les données des patients dans le pays, en vertu de la loi. Il souhaite aussi une faible latence pour ses utilisateurs sur place."
+question: "Qu'est-ce qui doit déterminer en premier la Région AWS ?"
+options:
+  - { id: a, text: "Le prix le plus bas par heure d'instance" }
+  - { id: b, text: "Le nombre de services disponibles" }
+  - { id: c, text: "Le nombre de points de présence proches" }
+  - { id: d, text: "L'exigence légale concernant le lieu de stockage des données" }
+explanation:
+  correct: "Les règles de conformité et de résidence des données passent en premier. Seules les Régions qui les respectent sont retenues ; la latence, les services et le prix tranchent ensuite parmi celles-ci."
+  wrong:
+    a: "Le prix compte, mais une Région moins chère située hors du pays violerait la loi."
+    b: "La disponibilité des services est vérifiée après le filtre juridique."
+    c: "Les points de présence mettent en cache le contenu et ne déterminent pas où les données sont stockées."

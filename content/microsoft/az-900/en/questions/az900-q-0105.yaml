@@ -1,0 +1,31 @@
+id: az900-q-0105
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web tier must add VMs automatically when CPU is high and remove them when it drops, using identical VMs."
+question: "What should be used?"
+options:
+  - { id: a, text: "An availability set" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "A single larger VM" }
+answer: [b]
+explanation:
+  correct: "Scale sets manage a group of identical, load-balanced VMs that scale automatically."
+  wrong:
+    a: "Spreads VMs, does not autoscale."
+    c: "Desktops for users."
+    d: "No horizontal scaling."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+    title: "What are Virtual Machine Scale Sets? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["scale set"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

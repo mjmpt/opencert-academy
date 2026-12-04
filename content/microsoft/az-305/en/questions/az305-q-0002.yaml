@@ -1,0 +1,31 @@
+id: az305-q-0002
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Resource logs must go to a third-party SIEM that ingests data from Kafka-compatible streams, and to Azure for 30-day troubleshooting."
+question: "Which destinations should the diagnostic settings use?"
+options:
+  - { id: a, text: "Only a Log Analytics workspace" }
+  - { id: b, text: "Only a storage account" }
+  - { id: c, text: "Azure Monitor metrics" }
+  - { id: d, text: "An event hub for the SIEM and a Log Analytics workspace for troubleshooting" }
+answer: [d]
+explanation:
+  correct: "Diagnostic settings can send the same logs to several destinations; Event Hubs streams them to external tools."
+  wrong:
+    a: "The SIEM would not receive the stream."
+    b: "Not streamed to the SIEM."
+    c: "Logs cannot be sent as metrics."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings
+    title: "Diagnostic settings in Azure Monitor (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["diagnostic settings", "event hubs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

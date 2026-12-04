@@ -1,0 +1,31 @@
+id: jn-q-0033
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A policy term uses route-filter 172.16.0.0/16 orlonger."
+question: "Which routes match?"
+options:
+  - { id: a, text: "Only 172.16.0.0/16 exactly" }
+  - { id: b, text: "Only prefixes longer than /16, not /16 itself" }
+  - { id: c, text: "Any route in 10.0.0.0/8" }
+  - { id: d, text: "172.16.0.0/16 and any more specific prefix within it" }
+answer: [d]
+explanation:
+  correct: "orlonger matches the prefix itself and every more specific prefix inside it."
+  wrong:
+    a: "That would be exact."
+    b: "That would be longer."
+    c: "Not related."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/policy-routing-policies-overview.html
+    title: "Routing policies overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["import"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0007
+exam: aif-c01
+lang: ja
+scenario: "ある企業は、数千件のスキャンされたPDF請求書から請求書番号、合計金額、明細項目を抽出する必要があります。"
+question: "この用途向けに設計されたAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textractは、スキャンされたドキュメントからテキスト、フォーム、テーブルを抽出します。"
+  wrong:
+    a: "Amazon Translateは言語間でテキストを翻訳します。"
+    b: "Amazon Lexは対話型ボットを構築します。"
+    c: "Amazon Personalizeはレコメンデーションを生成します。"

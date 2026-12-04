@@ -1,0 +1,31 @@
+id: ace-q-0007
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer can create projects but gets an error when linking a new project to the company's billing account."
+question: "What is most likely missing?"
+options:
+  - { id: a, text: "The Compute Admin role" }
+  - { id: b, text: "An enabled BigQuery API" }
+  - { id: c, text: "A Shared VPC host project" }
+  - { id: d, text: "The Billing Account User role on the billing account" }
+answer: [d]
+explanation:
+  correct: "Linking a project requires permission on the billing account (Billing Account User) as well as on the project."
+  wrong:
+    a: "Not related to billing."
+    b: "Not related to billing linking."
+    c: "Not related."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["billing account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

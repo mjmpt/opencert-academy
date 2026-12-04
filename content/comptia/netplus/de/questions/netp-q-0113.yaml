@@ -1,0 +1,16 @@
+id: netp-q-0113
+exam: netplus
+lang: de
+scenario: "Ein Techniker muss herausfinden, an welchen Switch und Port ein Gerät angeschlossen ist, und möchte dazu Informationen nutzen, die Geräte an ihre Nachbarn ankündigen."
+question: "Welches Protokoll hilft dabei?"
+options:
+  - { id: a, text: "LLDP" }
+  - { id: b, text: "NTP" }
+  - { id: c, text: "SMTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "LLDP ermöglicht es Geräten, ihren Namen und Port gegenüber direkt verbundenen Nachbarn anzukündigen."
+  wrong:
+    b: "Uhrzeit."
+    c: "E-Mail."
+    d: "Dateiübertragung."

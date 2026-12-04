@@ -1,0 +1,16 @@
+id: netp-q-0070
+exam: netplus
+lang: de
+scenario: "Zwei Firewalls leiten beide Datenverkehr weiter und teilen sich die Last; fällt eine aus, übernimmt die andere den gesamten Verkehr."
+question: "Um welches Design handelt es sich?"
+options:
+  - { id: a, text: "Aktiv-Passiv" }
+  - { id: b, text: "Aktiv-Aktiv" }
+  - { id: c, text: "Cold Standby" }
+  - { id: d, text: "Single Point of Failure" }
+explanation:
+  correct: "Bei Aktiv-Aktiv-Knoten verarbeiten alle Systeme Datenverkehr und müssen jeweils für die volle Last dimensioniert sein."
+  wrong:
+    a: "Nur ein Gerät leitet Datenverkehr weiter."
+    c: "Nicht im Betrieb."
+    d: "Das Gegenteil."

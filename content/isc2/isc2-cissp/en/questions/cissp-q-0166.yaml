@@ -1,0 +1,31 @@
+id: cissp-q-0166
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company hires an outside firm to audit its controls so that results can be shared with customers and regulators."
+question: "What kind of audit is this?"
+options:
+  - { id: a, text: "External (third-party) audit" }
+  - { id: b, text: "Internal audit" }
+  - { id: c, text: "Self-assessment" }
+  - { id: d, text: "Code review" }
+answer: [a]
+explanation:
+  correct: "Third-party audits are performed by an independent firm and give the highest assurance to outside parties."
+  wrong:
+    b: "Done by the company's own staff."
+    c: "Least independent option."
+    d: "A technical test, not an audit."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/audit
+    title: "Audit (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["audit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

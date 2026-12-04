@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: ko
+scenario: "어시스턴트는 고객에게 답하기 전에 매장 시스템에서 수리 상태를 조회해야 합니다."
+question: "개발자는 Foundry에서 무엇을 만들어야 합니까?"
+options:
+  - { id: a, text: "수리 상태 API를 호출하는 도구를 갖춘 Foundry Agent Service의 프롬프트 에이전트" }
+  - { id: b, text: "시스템 메시지를 더 길게 쓴 채팅 배포" }
+  - { id: c, text: "임베딩 모델" }
+  - { id: d, text: "일괄 배포" }
+explanation:
+  correct: "에이전트는 사용자 지정 함수, OpenAPI 도구, MCP 도구 같은 도구를 사용해 작업을 수행하고 데이터를 가져옵니다."
+  wrong:
+    b: "텍스트만으로는 시스템을 조회할 수 없습니다."
+    c: "임베딩은 API를 호출하지 않습니다."
+    d: "일괄 처리는 오프라인 작업을 위한 것입니다."

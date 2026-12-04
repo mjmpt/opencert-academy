@@ -1,0 +1,31 @@
+id: cc-q-0114
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A download page publishes a SHA-256 value for an installer."
+question: "What does comparing it with the file's digest prove?"
+options:
+  - { id: a, text: "The file is encrypted" }
+  - { id: b, text: "The file is free of all malware" }
+  - { id: c, text: "The file was not changed since the hash was published" }
+  - { id: d, text: "The user is authorized" }
+answer: [c]
+explanation:
+  correct: "Hashes detect modification and support integrity."
+  wrong:
+    a: "Hashes do not encrypt."
+    b: "Only that it matches the publisher's file."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hash_function
+    title: "Hash function (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["hash function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

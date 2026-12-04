@@ -1,0 +1,16 @@
+id: a85-q-0053
+exam: hpe6-a85
+lang: es
+scenario: "El equipo necesita saber qué usuarios consumieron ancho de banda de internet el jueves por la tarde."
+question: "¿Qué fuente de datos responde esto?"
+options:
+  - { id: a, text: "Syslog" }
+  - { id: b, text: "Contadores de interfaz SNMP" }
+  - { id: c, text: "Exportación de flujos, como IPFIX" }
+  - { id: d, text: "LLDP" }
+explanation:
+  correct: "Los registros de flujo muestran origen, destino y bytes por conversación."
+  wrong:
+    a: "Son eventos, no volúmenes de tráfico por conversación."
+    b: "Son totales por interfaz, no por conversación."
+    d: "Es descubrimiento de vecinos."

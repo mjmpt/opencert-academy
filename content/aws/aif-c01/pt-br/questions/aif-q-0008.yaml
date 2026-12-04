@@ -1,0 +1,16 @@
+id: aif-q-0008
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo de fraude mostra 98% de acurácia. A fraude é só 2% das transações, e os investigadores dizem que o modelo deixa passar a maioria das fraudes."
+question: "Qual métrica a equipe deve olhar para ver quanto da fraude real o modelo pega?"
+options:
+  - { id: a, text: "Acurácia" }
+  - { id: b, text: "Recall" }
+  - { id: c, text: "Perda de treinamento (training loss)" }
+  - { id: d, text: "Latência" }
+explanation:
+  correct: "O recall é a fração dos positivos reais que o modelo encontra. Em dados desbalanceados, a acurácia pode ser alta enquanto o recall é ruim."
+  wrong:
+    a: "A acurácia é inflada pelas muitas transações legítimas."
+    c: "Ela mede o ajuste durante o treinamento, não a detecção em uso."
+    d: "Latência é velocidade, não detecção."

@@ -1,0 +1,16 @@
+id: az900-q-0128
+exam: az-900
+lang: es
+scenario: "El personal debe iniciar sesión una vez por la mañana y acceder al correo, a la app de RR. HH. y al sistema de tickets sin más solicitudes."
+question: "¿Qué función es esta?"
+options:
+  - { id: a, text: "Autenticación multifactor" }
+  - { id: b, text: "Single sign-on" }
+  - { id: c, text: "Bloqueos de recursos" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "SSO permite que un solo inicio de sesión dé acceso a muchas aplicaciones."
+  wrong:
+    a: "Agrega factores, no reduce las solicitudes."
+    c: "No tiene relación."
+    d: "No tiene relación."

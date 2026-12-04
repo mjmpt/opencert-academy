@@ -1,0 +1,16 @@
+id: az900-q-0017
+exam: az-900
+lang: it
+scenario: "Una società di software deve mantenere tutte le sue risorse di Azure nelle aree dell'UE. Uno sviluppatore ha recentemente creato tre VM in un'area degli Stati Uniti per una demo. Il management vuole che Azure rifiuti qualsiasi nuova risorsa al di fuori dell'UE d'ora in poi."
+question: "Quale servizio dovrebbe far rispettare questo?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: "Azure Policy valuta le risorse rispetto alle regole. Un criterio di posizione con l'effetto deny rifiuta le richieste di creazione in aree non consentite e la visualizzazione della conformità elenca le risorse esistenti che violano la regola."
+  wrong:
+    b: L'RBAC controlla chi può agire sulle risorse, non quali aree possono utilizzare le risorse.
+    c: Defender for Cloud valuta la postura di sicurezza e le minacce. Non è lo strumento per le regole sulle aree geografiche.
+    d: "Service Health segnala gli incidenti e la manutenzione di Azure. Non impone nulla."

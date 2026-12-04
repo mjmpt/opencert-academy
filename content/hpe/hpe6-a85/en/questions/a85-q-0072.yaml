@@ -1,0 +1,31 @@
+id: a85-q-0072
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A baseline is planned for a campus network."
+question: "Which period is best?"
+options:
+  - { id: a, text: "One hour on a holiday" }
+  - { id: b, text: "The night of the cut-over" }
+  - { id: c, text: "A single morning" }
+  - { id: d, text: "A full normal week after the network is stable" }
+answer: [d]
+explanation:
+  correct: "Baselines cover a full business cycle of normal use."
+  wrong:
+    a: "Not representative."
+    b: "Unstable."
+    c: "Too short."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Frameworks (IETF)"
+    checked: 2026-11-25
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

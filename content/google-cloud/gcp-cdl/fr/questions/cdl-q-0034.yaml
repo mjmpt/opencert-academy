@@ -1,0 +1,16 @@
+id: cdl-q-0034
+exam: gcp-cdl
+lang: fr
+scenario: "Une politique de sécurité indique qu'aucun utilisateur ni aucun appareil n'est considéré comme fiable du seul fait qu'il se trouve sur le réseau de l'entreprise ; chaque requête est vérifiée selon l'identité et le contexte."
+question: "Comment appelle-t-on ce modèle ?"
+options:
+  - { id: a, text: "Sécurité périmétrique" }
+  - { id: b, text: "Défense par l'obscurité" }
+  - { id: c, text: "Moindre privilège" }
+  - { id: d, text: "Confiance zéro (zero trust)" }
+explanation:
+  correct: "La confiance zéro supprime la confiance implicite fondée sur la position réseau, et vérifie chaque requête."
+  wrong:
+    a: "La sécurité périmétrique fait confiance à l'intérieur du réseau."
+    b: "Ce n'est pas un modèle reconnu."
+    c: "Le moindre privilège limite les autorisations, mais ce n'est pas le modèle de confiance réseau."

@@ -1,0 +1,31 @@
+id: cysa-q-0049
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analyst must decide where to place a network sensor to see traffic between a web tier and a database tier in the same data center."
+question: "Which placement gives the needed visibility?"
+options:
+  - { id: a, text: "A tap or SPAN port on the internal segment between the tiers" }
+  - { id: b, text: "Only at the internet edge" }
+  - { id: c, text: "On a user workstation" }
+  - { id: d, text: "On the backup server" }
+answer: [a]
+explanation:
+  correct: "East-west visibility requires sensors on internal segments."
+  wrong:
+    b: "Misses east-west traffic."
+    c: "Wrong segment."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207 Zero Trust Architecture (NIST)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

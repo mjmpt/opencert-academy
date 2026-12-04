@@ -1,0 +1,16 @@
+id: ace-q-0039
+exam: gcp-ace
+lang: pt-br
+scenario: "Todos os desenvolvedores têm o papel Editor nos projetos de produção."
+question: "Qual é a substituição recomendada?"
+options:
+  - { id: a, text: "Owner para todos os desenvolvedores" }
+  - { id: b, text: "Viewer para todos e nenhum outro acesso" }
+  - { id: c, text: "Papéis predefinidos de acordo com as tarefas de cada equipe, concedidos a grupos" }
+  - { id: d, text: "Papéis personalizados que copiam as permissões do Editor" }
+explanation:
+  correct: "Papéis básicos são amplos demais; papéis predefinidos concedidos a grupos no nível certo seguem o privilégio mínimo."
+  wrong:
+    a: "Ainda mais amplo."
+    b: "Restritivo demais para o trabalho deles."
+    d: "A mesma amplitude."

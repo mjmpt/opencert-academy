@@ -1,0 +1,16 @@
+id: az900-q-0007
+exam: az-900
+lang: de
+scenario: "Die beiden Web-VMs eines Online-Einzelhändlers werden im selben Azure-Rechenzentrum ausgeführt. Ein Kühlausfall in diesem Gebäude legt beide lahm. Der Einzelhändler möchte, dass die Website bei Ausfall eines Rechenzentrums weiterläuft und gleichzeitig im Hinblick auf die Latenz in derselben Region verbleibt."
+question: "Was sollte der Einzelhändler verwenden?"
+options:
+  - { id: a, text: "Platzieren der virtuellen Computer in verschiedenen Verfügbarkeitszonen in der Region" }
+  - { id: b, text: "Verschieben beider virtueller Computer in eine souveräne Region" }
+  - { id: c, text: "Platzieren beider virtueller Computer in einer neuen Ressourcengruppe" }
+  - { id: d, text: "Hinzufügen einer Ressourcensperre zu beiden virtuellen Computern" }
+explanation:
+  correct: "Verfügbarkeitszonen sind physisch getrennte Standorte innerhalb einer Region mit jeweils unabhängiger Stromversorgung, Kühlung und Netzwerkanbindung. Virtuelle Computer in verschiedenen Zonen überstehen den Ausfall eines Rechenzentrums, ohne die Region zu verlassen."
+  wrong:
+    b: Souveräne Regionen erfüllen spezifische Compliance-Anforderungen. Sie verteilen virtuelle Computer nicht auf verschiedene Gebäude.
+    c: Eine Ressourcengruppe ist ein Verwaltungscontainer und sagt nichts über die physische Platzierung aus.
+    d: Eine Ressourcensperre verhindert das Löschen oder Ändern. Sie schützt nicht vor einem Ausfall der Einrichtung.

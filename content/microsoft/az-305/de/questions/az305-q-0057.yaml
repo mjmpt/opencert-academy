@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: de
+scenario: "VMs in einem Subnetz müssen eine Partner-API erreichen, die nur wenige feste IP-Adressen zulässt."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Öffentliche IPs an jeder VM" }
+  - { id: b, text: "Standard-Ausgang" }
+  - { id: c, text: "Ein privater Endpunkt" }
+  - { id: d, text: "Ein NAT Gateway mit einem Präfix öffentlicher IPs am Subnetz" }
+explanation:
+  correct: "NAT Gateway gibt Subnetzen ausgehenden Zugriff über statische öffentliche IPs oder ein Präfix."
+  wrong:
+    a: "Viele Adressen, mehr Angriffsfläche."
+    b: "Keine feste IP, und er wird abgeschafft."
+    c: "Für eingehenden Zugriff auf PaaS-Dienste."

@@ -1,0 +1,31 @@
+id: saa-q-0040
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly batch job can be stopped and restarted from checkpoints. The company wants the lowest compute cost."
+question: "Which purchasing option fits?"
+options:
+  - { id: a, text: "On-Demand Instances" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Spot Instances" }
+  - { id: d, text: "A three-year Reserved Instance for peak capacity" }
+answer: [c]
+explanation:
+  correct: "Spot Instances offer large discounts for interruptible, flexible workloads; checkpointing handles interruptions."
+  wrong:
+    a: "No discount."
+    b: "Most expensive; for licensing needs."
+    d: "A commitment for a job that runs only at night wastes money."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
+    title: "Spot Instances (Amazon EC2)"
+    checked: 2026-11-22
+    expect: ["spot instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

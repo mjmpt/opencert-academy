@@ -1,0 +1,31 @@
+id: sp8-q-0063
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs monthly phishing simulations and wants the best indicator that its awareness program is working."
+question: "Which metric is most useful?"
+options:
+  - { id: a, text: "Number of slides in the training" }
+  - { id: b, text: "Number of emails blocked by the gateway" }
+  - { id: c, text: "Training completion rate only" }
+  - { id: d, text: "Rising rate and speed of users reporting suspicious emails" }
+answer: [d]
+explanation:
+  correct: "Reporting rate and time to report show users recognizing and acting on threats, which helps the security team respond."
+  wrong:
+    a: "Content volume does not show behavior."
+    b: "That measures technology, not people."
+    c: "Completion does not show behavior change."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-22
+    expect: ["awareness"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

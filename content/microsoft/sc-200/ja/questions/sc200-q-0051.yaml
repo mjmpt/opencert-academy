@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: ja
+scenario: "過去1日間のアカウントごとのサインイン失敗回数を集計し、失敗回数が50回を超えるアカウントのみを表示するクエリが必要です。"
+question: "どの KQL パターンが適していますか？"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "アカウントごとの summarize count() で行をグループ化し、続く where で集計後のカウントに対してフィルターを適用します。"
+  wrong:
+    a: "カウントを行わずに任意の50行を返します。"
+    c: "並べ替えるだけで、失敗回数をカウントしません。"
+    d: "デバイス情報を結合するだけで、カウントを行いません。"

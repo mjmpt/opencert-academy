@@ -1,0 +1,31 @@
+id: ccna-q-0009
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Laptops on a new IPv6 VLAN only have fe80:: addresses. The router interface has a global /64 configured."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The prefix should be /56" }
+  - { id: b, text: "IPv6 unicast routing is not enabled, so the router sends no Router Advertisements" }
+  - { id: c, text: "Link-local addresses must be disabled" }
+  - { id: d, text: "The laptops need EUI-64 disabled" }
+answer: [b]
+explanation:
+  correct: "Without ipv6 unicast-routing, IOS does not send RAs, so hosts cannot autoconfigure global addresses with SLAAC."
+  wrong:
+    a: "SLAAC requires /64."
+    c: "Link-local addresses are always present."
+    d: "Interface ID method does not prevent global addresses."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4862
+    title: "RFC 4862, IPv6 Stateless Address Autoconfiguration (IETF)"
+    checked: 2026-11-22
+    expect: ["Stateless Address Autoconfiguration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

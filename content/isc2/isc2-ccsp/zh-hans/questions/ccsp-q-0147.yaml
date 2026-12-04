@@ -1,0 +1,16 @@
+id: ccsp-q-0147
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家公司希望明年获得 ISO/IEC 27001 认证，但并不清楚其当前控制措施与该标准要求之间的差距。"
+question: "该公司首先应当做什么？"
+options:
+  - { id: a, text: "立即预约认证审计" }
+  - { id: b, text: "采购新工具" }
+  - { id: c, text: "对照该标准的要求开展差距分析" }
+  - { id: d, text: "撰写新闻稿" }
+explanation:
+  correct: "差距分析能够将当前实践与标准要求进行对比，并据此制定改进计划。"
+  wrong:
+    a: "很可能会审计失败。"
+    b: "此时尚不了解差距所在。"
+    d: "为时尚早。"

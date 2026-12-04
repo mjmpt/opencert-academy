@@ -1,0 +1,16 @@
+id: aif-q-0013
+exam: aif-c01
+lang: zh-hant
+scenario: "一個旅遊助理很有把握地陳述了一條並不存在的簽證規定。"
+question: "這種限制叫做什麼？"
+options:
+  - { id: a, text: "過度擬合" }
+  - { id: b, text: "幻覺" }
+  - { id: c, text: "延遲" }
+  - { id: d, text: "斷詞" }
+explanation:
+  correct: "幻覺是指流暢且語氣肯定的輸出，但內容不實或沒有來源支持。"
+  wrong:
+    a: "過度擬合是訓練時的問題，會在新資料上出現。"
+    c: "延遲是回應時間。"
+    d: "斷詞是把文字切分成 token。"

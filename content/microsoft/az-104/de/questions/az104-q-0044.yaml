@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: de
+scenario: "Eine von drei VMs hinter einem Standard Load Balancer erhält keinen Datenverkehr. Die anderen funktionieren."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Der Load Balancer hat die Basic-SKU" }
+  - { id: b, text: "Die VM hat eine CanNotDelete-Sperre" }
+  - { id: c, text: "Die Front-End-IP ist privat" }
+  - { id: d, text: "Die VM besteht den Integritätstest nicht" }
+explanation:
+  correct: "Instanzen, die den Integritätstest nicht bestehen, werden aus der Rotation genommen; prüfen Sie Testport oder -pfad sowie NSG-Regeln."
+  wrong:
+    a: "Die SKU ist Standard."
+    b: "Sperren wirken sich nicht auf den Datenverkehr aus."
+    c: "Das würde alle VMs betreffen."

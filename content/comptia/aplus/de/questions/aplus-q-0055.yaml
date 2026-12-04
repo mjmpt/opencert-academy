@@ -1,0 +1,16 @@
+id: aplus-q-0055
+exam: aplus
+lang: de
+scenario: "Welcher Schritt im Laserdruckprozess verwendet Hitze und Druck, um Toner auf dem Papier zu fixieren?"
+options:
+  - { id: a, text: "Laden" }
+  - { id: b, text: "Belichten" }
+  - { id: c, text: "Fixieren" }
+  - { id: d, text: "Entwickeln" }
+question: "Wählen Sie den Schritt."
+explanation:
+  correct: "Die Fixiereinheit schmilzt den Toner in das Papier ein."
+  wrong:
+    a: "Lädt die Trommel auf."
+    b: "Der Laser schreibt das Bild."
+    d: "Toner haftet an der Trommel."

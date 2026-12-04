@@ -1,0 +1,31 @@
+id: cissp-q-0146
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop must refuse to release its disk encryption key if the bootloader has been modified."
+question: "Which capability supports this?"
+options:
+  - { id: a, text: "A Trusted Platform Module that seals the key to measured boot values" }
+  - { id: b, text: "A host firewall" }
+  - { id: c, text: "Antivirus signatures" }
+  - { id: d, text: "A screen privacy filter" }
+answer: [a]
+explanation:
+  correct: "The TPM measures boot components into its registers and releases sealed keys only when the measurements match the expected values."
+  wrong:
+    b: "Network control."
+    c: "Runs too late in boot."
+    d: "Physical privacy only."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/trusted_platform_module
+    title: "Trusted Platform Module (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["trusted platform module"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

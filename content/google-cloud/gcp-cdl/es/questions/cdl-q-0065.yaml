@@ -1,0 +1,16 @@
+id: cdl-q-0065
+exam: gcp-cdl
+lang: es
+scenario: "Después de abrir su API, una empresa ve que la app de un socio envía ráfagas de miles de llamadas por segundo que vuelven lento el back end."
+question: "¿Qué capacidad de Apigee aborda esto de forma más directa?"
+options:
+  - { id: a, text: "Portal para desarrolladores" }
+  - { id: b, text: "Planes de tarifas de monetización" }
+  - { id: c, text: "Dashboards de analítica" }
+  - { id: d, text: "Gestión del tráfico, como cuotas y spike arrest" }
+explanation:
+  correct: "Las políticas de gestión del tráfico de Apigee limitan las llamadas por app y suavizan los picos para proteger el back end."
+  wrong:
+    a: "Ayuda a los socios a encontrar documentación y claves, no limita el tráfico."
+    b: "Factura el uso, pero no detiene las ráfagas por sí sola."
+    c: "Muestran el problema, pero no lo evitan."

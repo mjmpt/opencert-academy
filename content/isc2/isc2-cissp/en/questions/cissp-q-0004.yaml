@@ -1,0 +1,31 @@
+id: cissp-q-0004
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hospital keeps patient records accurate and protected from unauthorized change, even by administrators."
+question: "Which property is the main focus?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Availability" }
+  - { id: c, text: "Authenticity" }
+  - { id: d, text: "Integrity" }
+answer: [d]
+explanation:
+  correct: "Integrity protects data from unauthorized or undetected modification."
+  wrong:
+    a: "That protects against unauthorized reading."
+    b: "That ensures timely access."
+    c: "Related, but the property protecting against change is integrity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+    title: "SP 800-12 Rev. 1, An Introduction to Information Security (NIST)"
+    checked: 2026-11-23
+    expect: ["information security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

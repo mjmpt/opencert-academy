@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: id
+scenario: "Petugas perlindungan data bertanya apakah Microsoft menggunakan konten email perusahaan untuk menargetkan iklan."
+question: "Prinsip privasi Microsoft manakah yang mengatasi hal ini?"
+options:
+  - { id: a, text: "Transparency" }
+  - { id: b, text: "Benefits to you" }
+  - { id: c, text: "No content-based targeting" }
+  - { id: d, text: "Strong legal protections" }
+explanation:
+  correct: "Prinsip Microsoft tentang tidak adanya penargetan berbasis konten menyatakan bahwa mereka tidak menggunakan konten pelanggan seperti email atau obrolan untuk periklanan."
+  wrong:
+    a: "Tentang kejelasan penggunaan data."
+    b: "Tentang penggunaan data yang menguntungkan pelanggan."
+    d: "Tentang kepatuhan terhadap hukum privasi."

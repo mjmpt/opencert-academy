@@ -1,0 +1,16 @@
+id: ace-q-0027
+exam: gcp-ace
+lang: ja
+scenario: "バケット内のオブジェクトを 90 日後に Coldline へ移動し、5 年後に削除する必要があります。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "保持ポリシー" }
+  - { id: b, text: "オブジェクトのバージョン管理 (Object Versioning)" }
+  - { id: c, text: "Object Lifecycle Management ルール" }
+  - { id: d, text: "予算アラート" }
+explanation:
+  correct: "ライフサイクル ルールは、経過日数などの条件に基づいてストレージ クラスを変更し、オブジェクトを削除します。"
+  wrong:
+    a: "保持ポリシーは削除を防ぐものであり、クラスの移動は行いません。"
+    b: "古いバージョンを保持するだけで、クラスの移動は行いません。"
+    d: "コストに関する通知を行うだけです。"

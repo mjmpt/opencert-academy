@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: id
+scenario: "200 staf pusat panggilan memerlukan desktop Windows yang dapat mereka akses dari rumah, dengan banyak pengguna berbagi satu VM."
+question: "Layanan mana yang cocok?"
+options:
+  - { id: a, text: "Virtual Machine Scale Sets" }
+  - { id: b, text: "Availability sets" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Virtual Desktop dengan Windows multi-session" }
+explanation:
+  correct: "Azure Virtual Desktop menyediakan desktop dan aplikasi virtual, termasuk Windows multi-session."
+  wrong:
+    a: "Beban kerja server."
+    b: "Ketahanan untuk VM."
+    c: "Kode serverless."

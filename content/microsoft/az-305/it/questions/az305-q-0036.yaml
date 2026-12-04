@@ -1,0 +1,16 @@
+id: az305-q-0036
+exam: az-305
+lang: it
+scenario: "Un livello web composto da VM deve sopravvivere alla perdita di un intero data center della regione."
+question: "Cosa si dovrebbe raccomandare?"
+options:
+  - { id: a, text: "VM distribuite tra zone di disponibilità dietro un load balancer Standard con ridondanza di zona" }
+  - { id: b, text: "Un set di disponibilità" }
+  - { id: c, text: "Una VM più grande" }
+  - { id: d, text: "Un proximity placement group" }
+explanation:
+  correct: "Le zone di disponibilità sono data center separati all'interno di una regione; distribuire le VM tra di esse permette di sopravvivere alla perdita di un data center."
+  wrong:
+    b: "Protegge solo all'interno di un singolo data center."
+    c: "È un single point of failure."
+    d: "Tiene le VM vicine, non le distribuisce."

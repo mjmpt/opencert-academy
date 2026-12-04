@@ -1,0 +1,16 @@
+id: az900-q-0105
+exam: az-900
+lang: zh-hans
+scenario: "Web 层必须在 CPU 很高时自动添加虚拟机，并在 CPU 下降时将其移除，且所有虚拟机必须完全相同。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "可用性集" }
+  - { id: b, text: "虚拟机规模集" }
+  - { id: c, text: "Azure 虚拟桌面" }
+  - { id: d, text: "单个更大的虚拟机" }
+explanation:
+  correct: "规模集管理一组相同且经过负载均衡的虚拟机，并可自动进行扩展。"
+  wrong:
+    a: "用于分散虚拟机，但不具备自动缩放功能。"
+    c: "面向用户的桌面。"
+    d: "不支持水平扩展。"

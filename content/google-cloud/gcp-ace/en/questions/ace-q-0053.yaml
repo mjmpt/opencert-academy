@@ -1,0 +1,31 @@
+id: ace-q-0053
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several service projects must use subnets that a central network team manages."
+question: "Which design fits?"
+options:
+  - { id: a, text: "VPC Network Peering between every project" }
+  - { id: b, text: "Shared VPC with a host project and attached service projects" }
+  - { id: c, text: "One project for everything" }
+  - { id: d, text: "Cloud VPN between projects" }
+answer: [b]
+explanation:
+  correct: "Shared VPC lets a host project share subnets with service projects."
+  wrong:
+    a: "Decentralized management."
+    c: "Loses separation."
+    d: "Unnecessary inside Google Cloud."
+sources:
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["host project"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cdl-q-0006
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe quer controle total sobre o sistema operacional e o software instalado nos seus servidores na nuvem."
+question: "Qual modelo de serviço dá esse controle?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Funções serverless" }
+explanation:
+  correct: "Infraestrutura como serviço oferece máquinas virtuais em que você gerencia o sistema operacional, o runtime e as aplicações, ou seja, o maior controle."
+  wrong:
+    a: "No SaaS o provedor opera tudo, exceto seus dados e configurações."
+    c: "No PaaS o provedor gerencia o sistema operacional e o runtime."
+    d: "O provedor gerencia os servidores e o runtime."

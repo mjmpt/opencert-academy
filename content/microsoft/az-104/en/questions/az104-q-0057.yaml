@@ -1,0 +1,31 @@
+id: az104-q-0057
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Administrators need RDP to VMs without public IP addresses on the VMs."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Azure Load Balancer inbound NAT" }
+  - { id: b, text: "Service endpoints" }
+  - { id: c, text: "VNet peering" }
+  - { id: d, text: "Azure Bastion" }
+answer: [d]
+explanation:
+  correct: "Bastion provides RDP and SSH over TLS without VM public IPs."
+  wrong:
+    a: "Still exposes RDP publicly."
+    b: "For PaaS access."
+    c: "Connects networks."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+    title: "What is Azure Bastion? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["bastion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

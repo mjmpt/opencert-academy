@@ -1,0 +1,16 @@
+id: saa-q-0030
+exam: saa-c03
+lang: zh-hans
+scenario: "一个用于排行榜的 DynamoDB 表需要对热点项目提供微秒级的读取延迟。"
+question: "应当添加什么组件？"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "RDS 只读副本" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "S3 Transfer Acceleration" }
+explanation:
+  correct: "DAX 是 DynamoDB 的内存缓存，可提供微秒级的读取性能。"
+  wrong:
+    b: "不适用于 DynamoDB。"
+    c: "属于数据仓库，而不是读取缓存。"
+    d: "用于加速 S3 上传。"

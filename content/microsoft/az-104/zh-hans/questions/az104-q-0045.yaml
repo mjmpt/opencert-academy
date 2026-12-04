@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: zh-hans
+scenario: "两个 VNet 中的 VM 必须能够解析 db01.corp.internal 这类名称，且不能依赖公共 DNS。"
+question: "应该配置什么？"
+options:
+  - { id: a, text: "Azure DNS 中的公共 DNS 区域" }
+  - { id: b, text: "链接到两个 VNet 的 Azure 专用 DNS 区域" }
+  - { id: c, text: "为每台 VM 配置公共 IP" }
+  - { id: d, text: "服务终结点" }
+explanation:
+  correct: "专用 DNS 区域在链接的 VNet 内解析名称；自动注册可以添加 VM 记录。"
+  wrong:
+    a: "在 Internet 上可见。"
+    c: "与专用名称解析无关。"
+    d: "用于访问 PaaS 服务。"

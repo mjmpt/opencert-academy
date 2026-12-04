@@ -1,0 +1,16 @@
+id: aif-q-0024
+exam: aif-c01
+lang: zh-hans
+scenario: "一个团队经常修改其生产环境提示词，希望了解哪个版本产生了哪些答案，并能够快速回滚。"
+question: "哪项 AWS 功能有帮助？"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Bedrock Prompt Management 可存储带有变量和版本的提示词，使团队能够测试、跟踪和回滚。"
+  wrong:
+    b: "Artifact 用于提供合规性报告。"
+    c: "Macie 用于发现敏感数据。"
+    d: "Model Monitor 用于跟踪模型和数据质量。"

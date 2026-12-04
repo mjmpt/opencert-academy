@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: es
+scenario: "Una cuenta de almacenamiento solo debe aceptar tráfico de una subred de aplicaciones de una red virtual."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Un nivel de acceso público en el contenedor" }
+  - { id: b, text: "Un bloqueo de recurso" }
+  - { id: c, text: "Una regla de alerta" }
+  - { id: d, text: "El firewall de almacenamiento en redes seleccionadas, con la subred añadida (y un punto de conexión de servicio Microsoft.Storage)" }
+explanation:
+  correct: "Los firewalls de almacenamiento pueden restringir el acceso a redes virtuales e intervalos de IP seleccionados."
+  wrong:
+    a: "Controla el acceso anónimo, no las redes."
+    b: "No tiene relación."
+    c: "Solo sirve para supervisión."

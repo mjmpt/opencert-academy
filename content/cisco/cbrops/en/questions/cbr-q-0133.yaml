@@ -1,0 +1,31 @@
+id: cbr-q-0133
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The SOC blocks a malware hash, but the attacker sends a slightly changed file the next day."
+question: "According to the pyramid of pain, which indicator would have been harder for the attacker to change?"
+options:
+  - { id: a, text: "The IP address" }
+  - { id: b, text: "The attacker's technique, such as Office spawning encoded PowerShell" }
+  - { id: c, text: "Another hash" }
+  - { id: d, text: "The file name" }
+answer: [b]
+explanation:
+  correct: "TTP-based detections force attackers to change how they work, which costs far more than changing a hash."
+  wrong:
+    a: "Easy to change."
+    c: "Trivial to change."
+    d: "Trivial to change."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

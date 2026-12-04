@@ -1,0 +1,16 @@
+id: cc-q-0031
+exam: isc2-cc
+lang: es
+scenario: "Un usuario inicia sesión con una contraseña y una aplicación de autenticación, luego intenta abrir la carpeta de nóminas y se le deniega el acceso."
+question: "¿Qué paso denegó el acceso?"
+options:
+  - { id: a, text: "Identificación" }
+  - { id: b, text: "Autenticación" }
+  - { id: c, text: "Rendición de cuentas" }
+  - { id: d, text: "Autorización" }
+explanation:
+  correct: "La autorización decide qué puede hacer una identidad ya autenticada. Comprobar la identidad no concede todos los permisos."
+  wrong:
+    a: "La identificación es afirmar el nombre de usuario."
+    b: "La autenticación tuvo éxito."
+    c: "La rendición de cuentas es registrar las acciones."

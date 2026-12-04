@@ -1,0 +1,31 @@
+id: cissp-q-0183
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A build pipeline checks every third-party library against known vulnerability databases and licence rules before a release."
+question: "Which tool type is this?"
+options:
+  - { id: a, text: "Static application security testing" }
+  - { id: b, text: "Dynamic application security testing" }
+  - { id: c, text: "Software composition analysis" }
+  - { id: d, text: "Fuzzing" }
+answer: [c]
+explanation:
+  correct: "SCA inventories open source and third-party components and flags known vulnerabilities and licence problems."
+  wrong:
+    a: "Analyzes your own source code."
+    b: "Tests the running app."
+    d: "Sends malformed input."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/software_composition_analysis
+    title: "Software composition analysis (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["composition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

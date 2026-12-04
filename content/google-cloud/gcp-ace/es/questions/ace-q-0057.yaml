@@ -1,0 +1,16 @@
+id: ace-q-0057
+exam: gcp-ace
+lang: es
+scenario: "Un nivel web en Compute Engine debe reemplazar automáticamente las VM no saludables y escalar con la carga."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "VM individuales con instantáneas" }
+  - { id: b, text: "Un grupo de instancias gestionado con autorreparación y autoescalado" }
+  - { id: c, text: "Un grupo de instancias no gestionado" }
+  - { id: d, text: "Nodos de inquilino único" }
+explanation:
+  correct: "Los MIG recrean las instancias fallidas y escalan a partir de una plantilla."
+  wrong:
+    a: "No tienen autorreparación ni escalado automáticos."
+    c: "No tienen autoescalado."
+    d: "Ofrecen aislamiento de hardware, no escalado."

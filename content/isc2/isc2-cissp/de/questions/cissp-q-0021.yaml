@@ -1,0 +1,16 @@
+id: cissp-q-0021
+exam: isc2-cissp
+lang: de
+scenario: "In einem Firmware-Update eines Hardware-Anbieters wird eine Hintertür entdeckt, die bereits im Werk des Anbieters eingefügt wurde."
+question: "Welcher Risikobereich zeigt sich hier?"
+options:
+  - { id: a, text: "Physische Sicherheit des Kundenstandorts" }
+  - { id: b, text: "Lieferkettenrisiko (Supply Chain Risk)" }
+  - { id: c, text: "Social Engineering gegen Nutzende" }
+  - { id: d, text: "Innentäter-Bedrohung beim Kunden" }
+explanation:
+  correct: "Lieferkettenrisiko umfasst Bedrohungen, die durch Lieferanten, Hersteller und Dienstleister eingebracht werden."
+  wrong:
+    a: "Die Kompromittierung erfolgte vorgelagert."
+    c: "Nutzende wurden nicht getäuscht."
+    d: "Der Innentäter befand sich beim Lieferanten."

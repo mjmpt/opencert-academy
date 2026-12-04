@@ -1,0 +1,16 @@
+id: cissp-q-0161
+exam: isc2-cissp
+lang: de
+scenario: "In einem Kerberos-Realm hat sich ein Benutzer am Morgen authentifiziert und öffnet nun einen Dateiserver, ohne ein Passwort einzugeben."
+question: "Was legt der Client dem Dateiserver vor?"
+options:
+  - { id: a, text: "Den Passwort-Hash des Benutzers" }
+  - { id: b, text: "Das Ticket-Granting Ticket" }
+  - { id: c, text: "Ein RADIUS Access-Accept" }
+  - { id: d, text: "Ein vom Ticket-Granting Service ausgestelltes Service Ticket" }
+explanation:
+  correct: "Der Client verwendet sein TGT, um beim TGS ein Service Ticket anzufordern, und legt dieses Service Ticket anschließend dem Dateiserver vor."
+  wrong:
+    a: "Wird niemals an Dienste gesendet."
+    b: "Das geht an den TGS, nicht an den Dienst."
+    c: "Anderes Protokoll."

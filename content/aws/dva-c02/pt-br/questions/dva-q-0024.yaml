@@ -1,0 +1,16 @@
+id: dva-q-0024
+exam: dva-c02
+lang: pt-br
+scenario: "Um cache na frente de um banco de dados de produtos precisa devolver dados que nunca fiquem desatualizados depois de uma atualização, e as escritas são pouco frequentes."
+question: "Qual estratégia de cache se encaixa?"
+options:
+  - { id: a, text: "Carregamento sob demanda (lazy loading) somente com um TTL longo" }
+  - { id: b, text: "Nenhum cache" }
+  - { id: c, text: "Armazenar em cache apenas em caso de falta na leitura e nunca invalidar" }
+  - { id: d, text: "Write-through: atualizar o cache sempre que o banco de dados for escrito" }
+explanation:
+  correct: "O write-through mantém o cache alinhado a cada escrita, o que combina com escritas pouco frequentes e com a regra de nenhum dado desatualizado."
+  wrong:
+    a: "Os dados podem ficar desatualizados até o TTL terminar."
+    b: "Os dados ficam atualizados, mas se perde o ganho de desempenho."
+    c: "Dados desatualizados depois de atualizações."

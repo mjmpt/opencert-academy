@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: zh-hans
+scenario: "Microsoft Defender for Identity 发出了关于来自某台工作站的疑似 DCSync 攻击的警报。"
+question: "该警报表明了什么？"
+options:
+  - { id: a, text: "用户从新的国家或地区登录" }
+  - { id: b, text: "非域控制器请求了目录复制以获取凭据" }
+  - { id: c, text: "投递了一封网络钓鱼电子邮件" }
+  - { id: d, text: "某存储账户被设为公开访问" }
+explanation:
+  correct: "DCSync 滥用复制请求来获取密码哈希；Defender for Identity 会监控本地 Active Directory 流量以检测此类行为。"
+  wrong:
+    a: "这是云登录风险。"
+    c: "这是电子邮件威胁。"
+    d: "这是云态势发现。"

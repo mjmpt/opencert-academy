@@ -1,0 +1,17 @@
+id: sc900-q-0024
+exam: sc-900
+lang: ar
+scenario: "تريد شركة اكتشاف التهديدات لخوادمها وحسابات التخزين وقواعد بيانات SQL في Azure و AWS."
+question: "ما الذي يجب تمكينه في Microsoft Defender for Cloud؟"
+options:
+  - { id: a, text: "إدارة وضع الأمان السحابي الأساسي فقط (Foundational CSPM)" }
+  - { id: b, text: "سجل تدقيق Microsoft Purview" }
+  - { id: c, text: "خطط Defender لأحمال العمل تلك (حماية أحمال العمل السحابية)" }
+  - { id: d, text: "Azure Bastion" }
+answer: [c]
+explanation:
+  correct: "تضيف خطط Defender حماية أحمال العمل مع اكتشاف التهديدات والتنبيهات للخوادم والتخزين وقواعد البيانات والمزيد."
+  wrong:
+    a: "تجد الأخطاء الإعدادية ولكنها لا تكتشف الهجمات على أحمال العمل."
+    b: "يسجل أنشطة Microsoft 365."
+    d: "الوصول الإداري."

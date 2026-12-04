@@ -1,0 +1,31 @@
+id: cissp-q-0003
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A purchase order system must prove that a manager approved a payment, so the manager cannot later deny it."
+question: "Which security concept is required?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Non-repudiation" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Anonymity" }
+answer: [b]
+explanation:
+  correct: "Non-repudiation gives proof of origin so the signer cannot deny the action, typically through digital signatures and logs."
+  wrong:
+    a: "Hiding the approval does not prove who made it."
+    c: "Uptime does not prove origin."
+    d: "The opposite of what is needed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+    title: "SP 800-12 Rev. 1, An Introduction to Information Security (NIST)"
+    checked: 2026-11-23
+    expect: ["information security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

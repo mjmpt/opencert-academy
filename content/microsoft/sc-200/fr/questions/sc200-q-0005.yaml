@@ -1,0 +1,16 @@
+id: sc200-q-0005
+exam: sc-200
+lang: fr
+scenario: "Les serveurs du groupe finance ne doivent jamais faire l'objet d'actions de remédiation sans approbation de l'analyste, alors que les ordinateurs portables peuvent être remédiés automatiquement."
+question: "Comment l'analyste doit-il configurer cela ?"
+options:
+  - { id: a, text: "Désactiver l'investigation automatisée pour le tenant" }
+  - { id: b, text: "Créer des groupes d'appareils avec des niveaux d'automatisation différents : semi-automatique pour les serveurs finance, complet pour les ordinateurs portables" }
+  - { id: c, text: "Utiliser un seul groupe d'appareils et former les analystes" }
+  - { id: d, text: "Utiliser une règle ASR" }
+explanation:
+  correct: "Les groupes d'appareils dans Defender for Endpoint ont chacun leur propre niveau d'automatisation (remédiation) et peuvent délimiter les permissions des analystes."
+  wrong:
+    a: "Cela touche tous les appareils."
+    c: "Cela n'applique pas la règle."
+    d: "ASR ne contrôle pas l'approbation de la remédiation."

@@ -1,0 +1,31 @@
+id: cdl-q-0031
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs API keys, quotas, a developer portal, usage analytics and billing for the APIs it exposes to partners."
+question: "Which product provides these capabilities?"
+options:
+  - { id: a, text: "Apigee API Management" }
+  - { id: b, text: "Cloud DNS" }
+  - { id: c, text: "Pub/Sub" }
+  - { id: d, text: "Cloud Armor" }
+answer: [a]
+explanation:
+  correct: "Apigee secures, publishes, monitors and monetizes APIs, with a developer portal and analytics."
+  wrong:
+    b: "DNS resolves names."
+    c: "Pub/Sub is messaging."
+    d: "Cloud Armor protects against DDoS and web attacks but does not manage or monetize APIs."
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee? (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Apigee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

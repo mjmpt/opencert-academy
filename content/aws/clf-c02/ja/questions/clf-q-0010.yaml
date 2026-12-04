@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: ja
+scenario: "ある企業は物理CPUソケット数に基づいてカウントされるデータベースライセンスを所有しています。AWSへの移行後もこれらのライセンスを使い続けたいと考えています。"
+question: "物理ソケットやコアを確認して使用できるEC2のオプションはどれですか。"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Dedicated Hostsはソケット数やコア数を確認できる物理サーバーを提供するため、ハードウェアに紐づくBYOL (ライセンス持ち込み) の要件を通常満たすことができます。"
+  wrong:
+    a: "Spot InstancesはAWSが回収する可能性がある余剰の共有キャパシティです。"
+    b: "Savings Plansは料金のコミットメントモデルであり、ハードウェアの配置オプションではありません。"
+    d: "Capacity Reservationsはキャパシティを予約しますが、ソケットレベルの制御は提供しません。"

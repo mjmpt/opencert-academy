@@ -1,0 +1,16 @@
+id: cdl-q-0073
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo fija la meta de que el 99.9% de las solicitudes de pedido se completen con éxito en menos de 500 ms durante 30 días."
+question: "¿Cómo se llama esta meta?"
+options:
+  - { id: a, text: "Un objetivo de nivel de servicio (SLO)" }
+  - { id: b, text: "Un acuerdo de nivel de servicio (SLA)" }
+  - { id: c, text: "Un indicador de nivel de servicio (SLI)" }
+  - { id: d, text: "Un reporte de errores" }
+explanation:
+  correct: "Un SLO es el valor objetivo de un SLI en un periodo; la diferencia por debajo del 100% es el presupuesto de errores."
+  wrong:
+    b: "Un SLA es un contrato con consecuencias para los clientes."
+    c: "El SLI es la medición en sí, no la meta."
+    d: "Error Reporting agrupa los errores de las aplicaciones."

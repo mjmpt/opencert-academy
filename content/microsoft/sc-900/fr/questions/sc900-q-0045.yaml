@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: fr
+scenario: "Un utilisateur se connecte avec succès, mais l'application affiche « Vous n'avez pas l'autorisation d'approuver les factures. »"
+question: "Quel processus a refusé l'action ?"
+options:
+  - { id: a, text: "L'authentification" }
+  - { id: b, text: "L'autorisation" }
+  - { id: c, text: "La fédération" }
+  - { id: d, text: "L'audit" }
+explanation:
+  correct: "L'autorisation détermine ce qu'un utilisateur authentifié a le droit de faire."
+  wrong:
+    a: "La vérification de l'identité a réussi."
+    c: "C'est la confiance entre organisations."
+    d: "Il enregistre l'activité."

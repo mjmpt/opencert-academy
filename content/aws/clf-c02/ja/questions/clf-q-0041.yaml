@@ -1,0 +1,16 @@
+id: clf-q-0041
+exam: clf-c02
+lang: ja
+scenario: "ある会計事務所は数千枚のスキャンされた請求書を受け取っており、仕入先名、合計金額、および明細テーブルを自動的に抽出したいと考えています。"
+question: "この目的のために構築されたAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: "Textractは、スキャンされたドキュメントからテキスト、フォーム、およびテーブルを抽出します。"
+  wrong:
+    b: "Pollyはテキストを音声に変換するサービスです。"
+    c: "Rekognitionは画像や動画から物体、顔、シーンを分析するサービスであり、ドキュメント構造を抽出するものではありません。"
+    d: "Lexはチャットボットを構築するサービスです。"

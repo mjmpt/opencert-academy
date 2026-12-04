@@ -1,0 +1,16 @@
+id: dva-q-0062
+exam: dva-c02
+lang: ja
+scenario: "新しい Lambda バージョンは、5分間トラフィックの10%を受け取り、アラームが発報しなければその後に全トラフィックを受け取るべきです。"
+question: "どの SAM の DeploymentPreference タイプが一致しますか？"
+options:
+  - { id: a, text: "Linear10PercentEvery1Minute" }
+  - { id: b, text: "AllAtOnce" }
+  - { id: c, text: "Canary10Percent5Minutes" }
+  - { id: d, text: "Linear10PercentEvery10Minutes" }
+explanation:
+  correct: "カナリアタイプは、最初に少数の割合を移し、残りを間隔の後に移します。Canary10Percent5Minutes は、5分間10%です。"
+  wrong:
+    a: "1分ごとに10%ずつ、10ステップで移します。"
+    b: "すべてのトラフィックを一度に移します。"
+    d: "多くのステップが必要で、はるかに時間がかかります。"

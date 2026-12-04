@@ -1,0 +1,31 @@
+id: ccsp-q-0052
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An order database needs a recovery time objective of 15 minutes and almost no data loss if a data center fails."
+question: "Which design fits best?"
+options:
+  - { id: a, text: "Nightly backups copied to another region" }
+  - { id: b, text: "Synchronous replication across availability zones with automatic failover" }
+  - { id: c, text: "Weekly snapshots stored in the same zone" }
+  - { id: d, text: "A cold standby built from scripts after an outage" }
+answer: [b]
+explanation:
+  correct: "Synchronous replication between zones keeps the RPO near zero and automatic failover meets a short RTO."
+  wrong:
+    a: "Up to a day of data loss and slow restore."
+    c: "Same failure domain and large data loss."
+    d: "Too slow for 15 minutes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

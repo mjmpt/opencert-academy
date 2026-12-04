@@ -1,0 +1,16 @@
+id: clf-q-0044
+exam: clf-c02
+lang: zh-hant
+scenario: "訂單服務會把每筆訂單傳送給帳務服務。當帳務服務運作緩慢時，訂單就會遺失。團隊希望訂單能安全地等待，直到帳務服務可以處理它們。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: "SQS 是訊息佇列。訂單會在佇列中等待，直到帳務服務將它們取出，這讓兩個服務彼此解耦。"
+  wrong:
+    a: "SNS 會立即把訊息推送給訂閱者，不會為處理較慢的消費者保留訊息。"
+    b: "SES 用於寄送電子郵件。"
+    c: "X-Ray 追蹤請求，以找出運作緩慢的元件；它不會保存訊息。"

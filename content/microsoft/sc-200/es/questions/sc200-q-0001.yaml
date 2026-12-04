@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: es
+scenario: "El responsable del SOC quiere recibir un correo en el buzón de guardia cada vez que se cree un incidente de gravedad alta en Microsoft Defender XDR."
+question: "¿Qué debe configurar el analista?"
+options:
+  - { id: a, text: "Un libro de trabajo de Microsoft Sentinel" }
+  - { id: b, text: "Una regla de notificación por correo de incidentes en la configuración del portal de Defender" }
+  - { id: c, text: "Una regla de reducción de la superficie de ataque" }
+  - { id: d, text: "Un grupo de dispositivos" }
+explanation:
+  correct: "Las reglas de notificación por correo de Defender XDR envían correos de los incidentes nuevos filtrados por gravedad y otras condiciones."
+  wrong:
+    a: "Los libros de trabajo visualizan datos; no envían correos de incidentes."
+    c: "Las reglas ASR bloquean comportamientos en los endpoints."
+    d: "Los grupos de dispositivos delimitan permisos y automatizaciones."

@@ -1,0 +1,16 @@
+id: ace-q-0023
+exam: gcp-ace
+lang: es
+scenario: "Un grupo de instancias administrado debe pasar a una nueva versión de la aplicación sin caída de capacidad."
+question: "¿Qué debe hacer el ingeniero?"
+options:
+  - { id: a, text: "Editar la plantilla de instancia existente" }
+  - { id: b, text: "Borrar y volver a crear el grupo" }
+  - { id: c, text: "Crear una plantilla de instancia nueva e iniciar una actualización progresiva con max unavailable en 0" }
+  - { id: d, text: "Entrar por SSH a cada VM y actualizar a mano" }
+explanation:
+  correct: "Una actualización progresiva reemplaza las VM por la nueva plantilla de forma gradual; max unavailable 0 con surge mantiene la capacidad."
+  wrong:
+    a: "Las plantillas de instancia son inmutables."
+    b: "Provoca una interrupción."
+    d: "No es administrado ni repetible."

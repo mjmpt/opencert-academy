@@ -1,0 +1,31 @@
+id: pca-q-0058
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Teams build artifacts separately for staging and production, and production behaves differently."
+question: "What should the process change?"
+options:
+  - { id: a, text: "More manual testing in production" }
+  - { id: b, text: "Rebuild more often" }
+  - { id: c, text: "Build once and promote the same artifact through stages with Cloud Deploy" }
+  - { id: d, text: "Skip staging" }
+answer: [c]
+explanation:
+  correct: "Promoting one immutable artifact ensures production runs what was tested."
+  wrong:
+    a: "Risky."
+    b: "Makes it worse."
+    d: "Removes testing."
+sources:
+  - url: https://cloud.google.com/deploy/docs/overview
+    title: "Cloud Deploy overview"
+    checked: 2026-11-24
+    expect: ["cloud deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

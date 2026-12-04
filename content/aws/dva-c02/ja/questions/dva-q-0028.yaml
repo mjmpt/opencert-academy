@@ -1,0 +1,16 @@
+id: dva-q-0028
+exam: dva-c02
+lang: ja
+scenario: "API GatewayのAPIは、Cognitoユーザープールにサインインしている利用者からのリクエストだけを受け付けなければなりません。"
+question: "最も単純なオーソライザーの選択はどれですか。"
+options:
+  - { id: a, text: "SigV4によるIAM認証" }
+  - { id: b, text: "JWTを復号するLambdaオーソライザー" }
+  - { id: c, text: "IP範囲を指定するリソースポリシー" }
+  - { id: d, text: "Cognitoユーザープールのオーソライザー" }
+explanation:
+  correct: "Cognitoユーザープールのオーソライザーは、独自のコードを書かずに、ユーザープールのトークンを検証します。"
+  wrong:
+    a: "クライアントにAWS認証情報が必要です。"
+    b: "動作はしますが、独自のコードが必要です。"
+    c: "利用者ではなく、ネットワークによって制限します。"

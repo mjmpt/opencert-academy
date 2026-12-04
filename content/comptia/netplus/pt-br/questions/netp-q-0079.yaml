@@ -1,0 +1,16 @@
+id: netp-q-0079
+exam: netplus
+lang: pt-br
+scenario: "Os administradores precisam se conectar primeiro a um servidor reforçado e com registro de logs, com MFA, antes de alcançar as interfaces de gerenciamento."
+question: "Que servidor é este?"
+options:
+  - { id: a, text: "Servidor proxy" }
+  - { id: b, text: "Servidor DNS" }
+  - { id: c, text: "Honeypot" }
+  - { id: d, text: "Jump box (bastion host)" }
+explanation:
+  correct: "Uma jump box concentra e registra o acesso administrativo."
+  wrong:
+    a: "Atende requisições web dos usuários."
+    b: "Resolução de nomes."
+    c: "Isca para atacantes."

@@ -1,0 +1,16 @@
+id: sc900-q-0053
+exam: sc-900
+lang: zh-hant
+scenario: "員工使用數十個未經核准的雲端檔案分享應用程式，資安團隊想探索並封鎖其中有風險的應用程式。"
+question: "哪一項服務適用？"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Cloud Apps" }
+  - { id: c, text: "Azure Key Vault" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps 能探索影子 IT 並控制雲端應用程式的使用。"
+  wrong:
+    a: "針對內部部署 AD 的攻擊。"
+    c: "機密資料。"
+    d: "合規追蹤。"

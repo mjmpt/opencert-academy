@@ -1,0 +1,16 @@
+id: clf-q-0056
+exam: clf-c02
+lang: fr
+scenario: "Une revue Well-Architected constate que les instances de production de l'équipe sont trois fois plus grandes que leur charge mesurée, et que personne ne possède la facture mensuelle."
+question: "À quel pilier appartiennent ces constats ?"
+options:
+  - { id: a, text: "Optimisation des coûts" }
+  - { id: b, text: "Fiabilité" }
+  - { id: c, text: "Sécurité" }
+  - { id: d, text: "Excellence opérationnelle" }
+explanation:
+  correct: "Des ressources surdimensionnées et l'absence de responsable des coûts relèvent de l'optimisation des coûts : ne payer que ce qui apporte de la valeur et attribuer les coûts à des responsables."
+  wrong:
+    b: "La fiabilité concerne la reprise après une panne et la capacité à répondre à la demande."
+    c: "La sécurité couvre les identités, la protection des données et la traçabilité."
+    d: "Ce pilier couvre la manière dont les changements et les opérations sont menés, et non la responsabilité des dépenses."

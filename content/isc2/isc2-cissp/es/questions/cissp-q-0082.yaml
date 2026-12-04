@@ -1,0 +1,16 @@
+id: cissp-q-0082
+exam: isc2-cissp
+lang: es
+scenario: "Durante una prueba autorizada, un evaluador encuentra un fallo en un producto comercial que usan muchas empresas."
+question: "¿Cuál es el paso siguiente más ético?"
+options:
+  - { id: a, text: "Publicar el código de explotación de inmediato" }
+  - { id: b, text: "Vender el fallo" }
+  - { id: c, text: "Informar en privado al fabricante y acordar un calendario de divulgación" }
+  - { id: d, text: "Ignorarlo" }
+explanation:
+  correct: "La divulgación coordinada da al fabricante tiempo para corregir antes de que los detalles sean públicos."
+  wrong:
+    a: "Expone a todos los usuarios antes de que exista una corrección."
+    b: "No es ético."
+    d: "Deja a los usuarios en riesgo."

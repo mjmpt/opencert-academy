@@ -1,0 +1,16 @@
+id: cdl-q-0057
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa reemplaza un conjunto de 400 reglas de fraude escritas a mano por un sistema que aprende patrones de las transacciones pasadas y sus resultados."
+question: "¿Qué tecnología es esta?"
+options:
+  - { id: a, text: "Inteligencia de negocios" }
+  - { id: b, text: "Un dashboard estático" }
+  - { id: c, text: "Machine learning" }
+  - { id: d, text: "Un estándar abierto" }
+explanation:
+  correct: "Los sistemas de machine learning aprenden patrones de los datos en lugar de seguir reglas escritas por una persona, lo que conviene para reemplazar conjuntos de reglas complejos."
+  wrong:
+    a: "La BI reporta sobre los datos; no aprende patrones."
+    b: "Los dashboards muestran, no aprenden."
+    d: "Un estándar abierto es una especificación, no un sistema que aprende."

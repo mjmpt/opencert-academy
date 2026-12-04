@@ -1,0 +1,31 @@
+id: cbr-q-0052
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker runs commands on remote Windows hosts without RDP or SMB file copies, using a built-in management interface that also supports permanent event subscriptions."
+question: "Which component is being used?"
+options:
+  - { id: a, text: "Linux daemons" }
+  - { id: b, text: "Handles" }
+  - { id: c, text: "Threads" }
+  - { id: d, text: "WMI" }
+answer: [d]
+explanation:
+  correct: "Windows Management Instrumentation lets users query and manage systems remotely and create event subscriptions, which attackers use for execution and persistence."
+  wrong:
+    a: "The hosts run Windows."
+    b: "Handles are references to objects inside a process."
+    c: "Threads are execution units, not a management interface."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/wmisdk/about-wmi
+    title: "About WMI (Microsoft Learn)"
+    checked: 2026-11-23
+    expect: ["wmi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

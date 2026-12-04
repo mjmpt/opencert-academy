@@ -1,0 +1,16 @@
+id: aplus-q-0009
+exam: aplus
+lang: de
+scenario: "Ein Smartphone bezahlt an einem kontaktlosen Terminal nicht. Die Karte ist in der Wallet-App eingerichtet."
+question: "Welche Einstellung sollten Sie überprüfen?"
+options:
+  - { id: a, text: "Nur Flugmodus" }
+  - { id: b, text: "NFC ist eingeschaltet" }
+  - { id: c, text: "Bluetooth-Sichtbarkeit" }
+  - { id: d, text: "Hotspot" }
+explanation:
+  correct: "Kontaktlose Zahlungen verwenden NFC auf wenige Zentimeter Abstand."
+  wrong:
+    a: "Nicht die Haupteinstellung für Zahlungen."
+    c: "Wird nicht für Zahlungen verwendet."
+    d: "Unzusammenhängend."

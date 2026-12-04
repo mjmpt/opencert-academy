@@ -1,0 +1,16 @@
+id: az900-q-0040
+exam: az-900
+lang: it
+scenario: "Una società di pagamento sta confrontando due progetti Azure per la sua API di pagamento. Il contratto con il suo cliente più importante richiede un impegno di uptime scritto da parte del fornitore di cloud, espresso in percentuale."
+question: "Cosa pubblica Microsoft per dichiarare tale impegno per ciascun servizio?"
+options:
+  - { id: a, text: "Un service level agreement (SLA)" }
+  - { id: b, text: "Una raccomandazione di Azure Advisor" }
+  - { id: c, text: "Un blocco delle risorse" }
+  - { id: d, text: "Una stima del calcolatore dei prezzi" }
+explanation:
+  correct: "Un contratto di servizio (service level agreement o SLA) indica l'uptime che Microsoft si impegna a garantire per un servizio, ad esempio il 99,9% o superiore, e i crediti di servizio in caso di mancato rispetto. I progetti di alta disponibilità mirano a soddisfare o superare tale valore."
+  wrong:
+    b: Advisor fornisce raccomandazioni sulle risorse. Non è un impegno contrattuale.
+    c: Un blocco delle risorse impedisce l'eliminazione o le modifiche. Non dice nulla sull'uptime.
+    d: "Il calcolatore dei prezzi stima i costi, non la disponibilità."

@@ -1,0 +1,31 @@
+id: az305-q-0046
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Orders must be processed in sequence per customer, with duplicate detection and dead-lettering."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Azure Service Bus with sessions" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+answer: [a]
+explanation:
+  correct: "Service Bus sessions give ordered processing per key, with duplicate detection and dead-letter queues."
+  wrong:
+    b: "Event routing without per-key ordered sessions."
+    c: "No sessions or duplicate detection."
+    d: "Streaming; no per-message dead-lettering."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions
+    title: "Service Bus queues, topics and subscriptions (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["topics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

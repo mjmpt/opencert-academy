@@ -1,0 +1,16 @@
+id: clf-q-0029
+exam: clf-c02
+lang: de
+scenario: "Jedes Mal, wenn ein Benutzer ein Profilfoto in S3 hochlädt, muss ein Vorschaubild erstellt werden. Uploads finden einige Hundert Mal pro Tag zu zufälligen Zeiten statt."
+question: "Welche Compute-Option erfordert den geringsten Verwaltungsaufwand und verursacht im Leerlauf keine Kosten?"
+options:
+  - { id: a, text: "Eine EC2-Instanz, die den Bucket jede Minute überprüft" }
+  - { id: b, text: "Ein Amazon EKS-Cluster" }
+  - { id: c, text: "AWS Lambda, ausgelöst durch das S3-Upload-Ereignis" }
+  - { id: d, text: "Ein Dedicated Host" }
+explanation:
+  correct: "Lambda führt Code ereignisgesteuert ohne zu verwaltende Server aus, und Sie zahlen nur während der Ausführung des Codes."
+  wrong:
+    a: "Eine abfragende EC2-Instanz läuft rund um die Uhr und verursacht durchgängig Kosten."
+    b: "Ein EKS-Cluster ist für eine kleine Funktion deutlich überdimensioniert."
+    d: "Ein Dedicated Host ist ein vollständiger physischer Server."

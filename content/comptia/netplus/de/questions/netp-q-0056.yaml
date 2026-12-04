@@ -1,0 +1,16 @@
+id: netp-q-0056
+exam: netplus
+lang: de
+scenario: "Switches in einem Verteilerraum schalten sich bei kurzen Stromausfällen ab."
+question: "Was sollte ergänzt werden?"
+options:
+  - { id: a, text: "Nur eine verwaltete PDU" }
+  - { id: b, text: "Ein längeres Patchkabel" }
+  - { id: c, text: "Eine USV, die für die Last und Laufzeit dimensioniert ist" }
+  - { id: d, text: "Nur ein Überspannungsschutz" }
+explanation:
+  correct: "Eine USV liefert bei Stromausfällen Batteriestrom und ermöglicht ein sauberes Herunterfahren."
+  wrong:
+    a: "Verteilt Strom, überbrückt aber keine Ausfälle."
+    b: "Ohne Zusammenhang."
+    d: "Liefert bei Ausfällen keinen Strom."

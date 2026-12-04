@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: de
+scenario: "Eine benutzerdefinierte Erkennungsregel lässt sich nicht speichern, weil die Abfrageausgabe erforderliche Spalten nicht enthält."
+question: "Welche Spalten muss eine benutzerdefinierte Erkennungsabfrage in der Regel zurückgeben?"
+options:
+  - { id: a, text: "Nur Timestamp" }
+  - { id: b, text: "Nur AccountName" }
+  - { id: c, text: "Beliebige Spalten, solange die Abfrage läuft" }
+  - { id: d, text: "Timestamp und ReportId (oder gleichwertige Ereignis-IDs) sowie eine Entitätsspalte wie DeviceId" }
+explanation:
+  correct: "Benutzerdefinierte Erkennungen brauchen Spalten, die das Ereignis und die betroffenen Entitäten identifizieren, damit Warnungen und Aktionen erstellt werden können."
+  wrong:
+    a: "Reicht nicht aus, um Ereignis und Entität zu identifizieren."
+    b: "Ereigniskennungen fehlen."
+    c: "Die Regel braucht bestimmte Spalten."

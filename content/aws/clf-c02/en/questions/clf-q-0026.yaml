@@ -1,0 +1,35 @@
+id: clf-q-0026
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A web app must keep running if one datacenter in its AWS Region loses power.
+question: >
+  What is the simplest design that meets this requirement?
+options:
+  - { id: a, text: "Run instances in two or more Availability Zones behind a load balancer" }
+  - { id: b, text: "Run one larger instance with more memory" }
+  - { id: c, text: "Use Amazon CloudFront edge locations to run the application code" }
+  - { id: d, text: "Deploy a copy in a second AWS account in the same Availability Zone" }
+answer: [a]
+explanation:
+  correct: >
+    Availability Zones have independent power and networking. Spreading instances across
+    two or more AZs keeps the app up when one fails.
+  wrong:
+    b: One instance in one place is still a single point of failure.
+    c: CloudFront caches content; it does not replace the application servers.
+    d: A second account in the same AZ shares the same failure domain.
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: Regions and Zones (Amazon EC2 User Guide)
+    checked: 2026-11-22
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

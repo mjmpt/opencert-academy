@@ -1,0 +1,16 @@
+id: netp-q-0083
+exam: netplus
+lang: de
+scenario: "Ein Unternehmen vertraut Geräten nicht länger allein deshalb, weil sie sich im internen Netz befinden, und prüft bei jedem Zugriff Benutzer, Gerät und Kontext."
+question: "Um welches Modell handelt es sich?"
+options:
+  - { id: a, text: "Nur Defense in Depth" }
+  - { id: b, text: "Perimetersicherheit" }
+  - { id: c, text: "Implizites Vertrauen" }
+  - { id: d, text: "Zero Trust" }
+explanation:
+  correct: "Zero Trust überprüft jede Anfrage, statt dem Netzwerkstandort zu vertrauen."
+  wrong:
+    a: "Mehrere Schutzschichten; nicht dasselbe Prinzip."
+    b: "Vertraut dem internen Netz."
+    c: "Das Gegenteil."

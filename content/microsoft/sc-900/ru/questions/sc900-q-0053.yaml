@@ -1,0 +1,16 @@
+id: sc900-q-0053
+exam: sc-900
+lang: ru
+scenario: "Сотрудники используют десятки неутвержденных облачных приложений для обмена файлами, и служба безопасности хочет обнаружить и заблокировать рискованные приложения."
+question: "Какой сервис подходит для этой задачи?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Cloud Apps" }
+  - { id: c, text: "Azure Key Vault" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Microsoft Defender for Cloud Apps обнаруживает теневые ИТ и контролирует использование облачных приложений."
+  wrong:
+    a: "Защищает от атак на локальную службу Active Directory."
+    c: "Хранит секреты."
+    d: "Отслеживает соответствие требованиям."

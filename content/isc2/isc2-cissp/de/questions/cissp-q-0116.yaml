@@ -1,0 +1,16 @@
+id: cissp-q-0116
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen möchte seine Praktiken für Softwaresicherheit im Zeitverlauf messen und verbessern."
+question: "Welches Modell ist dafür entwickelt?"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "OWASP SAMM" }
+  - { id: d, text: "CVSS" }
+explanation:
+  correct: "SAMM ist ein Reifegradmodell für Praktiken der Softwaresicherheit."
+  wrong:
+    a: "Ein Zugriffskontrollmodell."
+    b: "Eine Bedrohungsklassifizierung."
+    d: "Eine Bewertungsskala für Schwachstellen."

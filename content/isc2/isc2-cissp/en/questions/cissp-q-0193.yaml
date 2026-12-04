@@ -1,0 +1,31 @@
+id: cissp-q-0193
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An audit of a firewall rule base finds 400 allow rules and, at the bottom, a final rule that permits any traffic not matched above."
+question: "What should the last rule be?"
+options:
+  - { id: a, text: "Allow any to any, logged" }
+  - { id: b, text: "Allow any to the DMZ only" }
+  - { id: c, text: "Deny any to any, logged" }
+  - { id: d, text: "No final rule, so the vendor default applies" }
+answer: [c]
+explanation:
+  correct: "Default deny means anything not explicitly allowed is blocked. Logging the final rule shows what is being refused, which helps tuning and detection."
+  wrong:
+    a: "Default allow makes the other 400 rules almost meaningless."
+    b: "Still a broad default allow."
+    d: "Vendor defaults vary and should not be left to chance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-02
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

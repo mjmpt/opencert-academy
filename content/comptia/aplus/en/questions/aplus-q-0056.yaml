@@ -1,0 +1,31 @@
+id: aplus-q-0056
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A direct thermal label printer prints blank labels after a roll change."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Empty ink cartridge" }
+  - { id: b, text: "Failed fuser" }
+  - { id: c, text: "Worn ribbon" }
+  - { id: d, text: "The label roll is loaded with the heat-sensitive side away from the head" }
+answer: [d]
+explanation:
+  correct: "Direct thermal media must face the print head."
+  wrong:
+    a: "Direct thermal uses no ink."
+    b: "Laser part."
+    c: "Thermal transfer and impact printers use ribbons."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sp8-q-0027
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer who changed roles four times still holds the permissions of every previous role."
+question: "What is this problem called?"
+options:
+  - { id: a, text: "Shadow IT" }
+  - { id: b, text: "Privilege creep" }
+  - { id: c, text: "Account lockout" }
+  - { id: d, text: "Separation of duties" }
+answer: [b]
+explanation:
+  correct: "Privilege creep is the gradual buildup of rights as people change roles; access reviews remove it."
+  wrong:
+    a: "Shadow IT is unapproved technology."
+    c: "That blocks sign-in after failures."
+    d: "That is a control, not the problem."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-11-22
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: fr
+scenario: "Chaque employé dont l'attribut department est \"Warehouse\" doit être automatiquement ajouté à un groupe et retiré lorsque son service change."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Un groupe de sécurité attribué mis à jour chaque semaine" }
+  - { id: b, text: "Un groupe Microsoft 365 avec des propriétaires qui gèrent les membres" }
+  - { id: c, text: "Un groupe de sécurité avec appartenance dynamique basée sur l'attribut department" }
+  - { id: d, text: "Une unité administrative" }
+explanation:
+  correct: "Les règles d'appartenance dynamique ajoutent et retirent automatiquement des utilisateurs selon les attributs ; cela nécessite Microsoft Entra ID P1."
+  wrong:
+    a: "Manuel et source d'erreurs."
+    b: "Toujours manuel."
+    d: "Définit l'étendue de l'administration, pas l'appartenance."

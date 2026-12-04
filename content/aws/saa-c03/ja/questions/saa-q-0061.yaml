@@ -1,0 +1,16 @@
+id: saa-q-0061
+exam: saa-c03
+lang: ja
+scenario: "データベースがブロックストレージ上で非常に高く一貫したIOPSとサブミリ秒のレイテンシを必要としています。"
+question: "どのEBSタイプが適していますか？"
+options:
+  - { id: a, text: "io2 Block Express" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "st1" }
+  - { id: d, text: "小サイズの gp2" }
+explanation:
+  correct: "プロビジョンド IOPS SSD ボリュームは一貫した高いIOPSを提供します。"
+  wrong:
+    b: "Cold HDD です。"
+    c: "スループット最適化 HDD です。"
+    d: "パフォーマンスがサイズに連動します。"

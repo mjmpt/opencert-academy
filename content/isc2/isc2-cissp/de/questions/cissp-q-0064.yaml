@@ -1,0 +1,16 @@
+id: cissp-q-0064
+exam: isc2-cissp
+lang: de
+scenario: "Jede Benutzeraktion in einem Finanzsystem muss auf eine einzelne Person zurückführbar sein."
+question: "Was ist für Nachvollziehbarkeit (Accountability) erforderlich?"
+options:
+  - { id: a, text: "Gemeinsam genutzte Admin-Konten" }
+  - { id: b, text: "Anonyme Anmeldungen" }
+  - { id: c, text: "Lediglich längere Passwörter" }
+  - { id: d, text: "Eindeutige Identitäten plus Audit-Protokollierung" }
+explanation:
+  correct: "Accountability erfordert eine eindeutige Identifizierung und Protokolle, die Aktionen aufzeichnen."
+  wrong:
+    a: "Sie verhindern eine Zuordnung."
+    b: "Das Gegenteil von Accountability."
+    c: "Passwortstärke ermöglicht keine Zuordnung."

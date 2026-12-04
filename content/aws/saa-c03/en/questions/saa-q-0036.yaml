@@ -1,0 +1,31 @@
+id: saa-q-0036
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Analysts want to run SQL queries on a year of CSV and Parquet files in S3 without managing servers."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "AWS Glue DataBrew only" }
+answer: [b]
+explanation:
+  correct: "Athena runs serverless SQL directly on data in S3, billed by data scanned."
+  wrong:
+    a: "They would have to load data into a database."
+    c: "A cache, not a query engine for S3."
+    d: "DataBrew prepares data; it is not the SQL query engine."
+sources:
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena?"
+    checked: 2026-11-22
+    expect: ["athena"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

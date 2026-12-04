@@ -1,0 +1,31 @@
+id: cc-q-0033
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company's website becomes unreachable every evening. Logs show huge numbers of requests from thousands of different IP addresses worldwide."
+question: "What is the most likely attack?"
+options:
+  - { id: a, text: "Man-in-the-middle" }
+  - { id: b, text: "Phishing" }
+  - { id: c, text: "Distributed denial of service (DDoS)" }
+  - { id: d, text: "SQL injection" }
+answer: [c]
+explanation:
+  correct: "A DDoS floods a service from many sources, often a botnet, to make it unavailable."
+  wrong:
+    a: "That intercepts traffic; it does not flood the server."
+    b: "Phishing targets people by message."
+    d: "That targets the database through input, not volume."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

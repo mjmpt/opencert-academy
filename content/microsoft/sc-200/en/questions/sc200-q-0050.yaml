@@ -1,0 +1,31 @@
+id: sc200-q-0050
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hunter wants to find outbound connections from devices to a suspicious IP address."
+question: "Which advanced hunting table should the query use?"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+answer: [c]
+explanation:
+  correct: "DeviceNetworkEvents holds network connections from Defender for Endpoint devices, with remote IP and port."
+  wrong:
+    a: "Email delivery data."
+    b: "Identity sign-ins."
+    d: "Cloud app activity."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables
+    title: "Advanced hunting schema tables (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["schema", "devicenetworkevents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc900-q-0040
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Contracts must be kept for seven years after creation and then deleted, while signed consent forms must not be edited."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Sensitivity labels for both" }
+  - { id: b, text: "DLP policies for both" }
+  - { id: c, text: "Delete contracts manually every year" }
+  - { id: d, text: "Retention labels with seven-year settings for contracts, and a label that declares consent forms as records" }
+answer: [d]
+explanation:
+  correct: "Retention labels control keeping and deletion per item; declaring items as records restricts edits and deletion."
+  wrong:
+    a: "Labels protect content; they do not manage retention."
+    b: "DLP prevents sharing."
+    c: "Error-prone and not enforced."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/retention
+    title: "Learn about retention policies and retention labels (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["retention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

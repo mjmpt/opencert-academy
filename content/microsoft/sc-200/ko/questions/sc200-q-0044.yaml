@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: ko
+scenario: "디바이스에 대한 자동화된 조사에서 의심스러운 파일이 \"의심스러움(suspicious)\" 판정 및 보류 중인 작업과 함께 증거로 나열됩니다."
+question: "분석가는 어디에서 교정 작업을 승인하거나 거부합니까?"
+options:
+  - { id: a, text: "디바이스의 그룹 정책에서" }
+  - { id: b, text: "작업 센터(Action center)에서" }
+  - { id: c, text: "Purview Audit에서" }
+  - { id: d, text: "통합 문서 갤러리에서" }
+explanation:
+  correct: "자동화된 조사의 보류 중인 교정 작업은 작업 센터에서 승인하거나 거부합니다."
+  wrong:
+    a: "관련이 없습니다."
+    c: "활동 검색 도구입니다."
+    d: "시각화 도구입니다."

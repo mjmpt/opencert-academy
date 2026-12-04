@@ -1,0 +1,16 @@
+id: cissp-q-0003
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema de órdenes de compra debe demostrar que un gerente aprobó un pago, para que después no pueda negarlo."
+question: "¿Qué concepto de seguridad se necesita?"
+options:
+  - { id: a, text: "Confidencialidad" }
+  - { id: b, text: "No repudio" }
+  - { id: c, text: "Disponibilidad" }
+  - { id: d, text: "Anonimato" }
+explanation:
+  correct: "El no repudio aporta prueba de origen para que quien firma no pueda negar la acción, normalmente mediante firmas digitales y registros."
+  wrong:
+    a: "Ocultar la aprobación no demuestra quién la hizo."
+    c: "El tiempo de actividad no demuestra el origen."
+    d: "Es lo contrario de lo que se necesita."

@@ -1,0 +1,16 @@
+id: aif-q-0048
+exam: aif-c01
+lang: ko
+scenario: "고객 지원 어시스턴트는 사용자의 질문과 같은 의미를 가진 매뉴얼 단락을, 키워드가 하나도 겹치지 않더라도 찾아야 합니다."
+question: "이를 가능하게 하는 개념은 무엇입니까?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "토큰화(Tokenization)" }
+  - { id: c, text: "Stop sequences" }
+  - { id: d, text: "벡터로 저장되고 유사도로 검색되는 임베딩" }
+explanation:
+  correct: "임베딩은 의미를 벡터로 표현합니다. 비슷한 의미는 가까운 벡터를 만들기 때문에, 유사도 검색으로 키워드를 공유하지 않아도 관련 단락을 찾을 수 있습니다."
+  wrong:
+    a: "Temperature는 생성되는 텍스트의 무작위성을 조절하며, 검색과는 관련이 없습니다."
+    b: "토큰은 텍스트 단위입니다. 토큰만으로는 의미의 유사성을 포착하지 못합니다."
+    c: "Stop sequences는 생성을 끝내는 데 사용합니다."

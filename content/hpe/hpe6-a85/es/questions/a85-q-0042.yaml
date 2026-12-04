@@ -1,0 +1,16 @@
+id: a85-q-0042
+exam: hpe6-a85
+lang: es
+scenario: "Un plan de migración enumera los pasos, pero nadie ha acordado cuándo detenerse y revertir los cambios."
+question: "¿Qué falta?"
+options:
+  - { id: a, text: "Una versión de firmware" }
+  - { id: b, text: "Una convención de nombres" }
+  - { id: c, text: "Criterios de reversión y un procedimiento de rollback" }
+  - { id: d, text: "Más SSID" }
+explanation:
+  correct: "Los criterios claros de reversión evitan que los equipos trabajen más allá de la ventana asignada."
+  wrong:
+    a: "Es otro elemento."
+    b: "Es otro elemento."
+    d: "No está relacionado."

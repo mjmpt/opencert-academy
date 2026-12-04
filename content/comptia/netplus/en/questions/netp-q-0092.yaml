@@ -1,0 +1,31 @@
+id: netp-q-0092
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public web portal must be reachable from the internet but must not be on the internal network."
+question: "Where should it be placed?"
+options:
+  - { id: a, text: "In the staff VLAN" }
+  - { id: b, text: "On a laptop at reception" }
+  - { id: c, text: "On the core switch management VLAN" }
+  - { id: d, text: "In a screened subnet (DMZ) with strict firewall rules" }
+answer: [d]
+explanation:
+  correct: "A screened subnet isolates public services from the internal network."
+  wrong:
+    a: "Exposes internal hosts."
+    b: "Not secure."
+    c: "Exposes management."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/demilitarized_zone
+    title: "Demilitarized zone (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["demilitarized zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

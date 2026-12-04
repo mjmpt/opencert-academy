@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: de
+scenario: "Ingenieure müssen Milliarden Telemetriezeilen mit ad-hoc-Zeitreihenabfragen in Sekunden untersuchen."
+question: "Welcher Analysedienst passt am besten?"
+options:
+  - { id: a, text: "Azure SQL Database, Stufe Basic" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Azure Data Explorer (oder die Echtzeit-Analyse-Engine in Fabric) mit KQL" }
+explanation:
+  correct: "Azure Data Explorer ist für schnelle ad-hoc-Abfragen über große Protokoll- und Telemetriedatensätze gebaut."
+  wrong:
+    a: "Nicht für dieses Volumen geeignet."
+    b: "Keine Analyse-Engine."
+    c: "Nachrichtenübermittlung."

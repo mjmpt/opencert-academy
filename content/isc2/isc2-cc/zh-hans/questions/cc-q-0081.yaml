@@ -1,0 +1,16 @@
+id: cc-q-0081
+exam: isc2-cc
+lang: zh-hans
+scenario: "一封仅针对首席财务官（CFO）的电子邮件利用一笔真实收购交易的细节，请求其执行资金转账。"
+question: "这属于哪种攻击？"
+options:
+  - { id: a, text: "短信钓鱼（Smishing）" }
+  - { id: b, text: "捕鲸攻击（Whaling）" }
+  - { id: c, text: "尾随（Tailgating）" }
+  - { id: d, text: "诱饵攻击（Baiting）" }
+explanation:
+  correct: "捕鲸攻击（Whaling）是专门针对高管人员的鱼叉式网络钓鱼攻击。"
+  wrong:
+    a: "短信钓鱼是通过手机短信实施的攻击。"
+    c: "尾随属于物理闯入行为。"
+    d: "诱饵攻击通常使用 U 盘等诱饵引诱受害者上钩。"

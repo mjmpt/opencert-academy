@@ -1,0 +1,16 @@
+id: az900-q-0128
+exam: az-900
+lang: pt-br
+scenario: "A equipe deve entrar uma vez de manhã e acessar o email, o app de RH e o sistema de tickets sem novos pedidos de login."
+question: "Que recurso é esse?"
+options:
+  - { id: a, text: "Autenticação multifator" }
+  - { id: b, text: "Single sign-on" }
+  - { id: c, text: "Bloqueios de recursos" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "O SSO permite que um login dê acesso a muitas aplicações."
+  wrong:
+    a: "Acrescenta fatores, não diminui os pedidos."
+    c: "Não tem relação."
+    d: "Não tem relação."

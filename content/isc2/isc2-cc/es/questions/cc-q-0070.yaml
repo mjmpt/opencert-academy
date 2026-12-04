@@ -1,0 +1,16 @@
+id: cc-q-0070
+exam: isc2-cc
+lang: es
+scenario: "Un gerente pide a un analista de seguridad que marque como aprobado un hallazgo fallido de auditoría antes de una visita de un cliente."
+question: "Según el Código de Ética de ISC2, ¿qué debe hacer el analista?"
+options:
+  - { id: a, text: "Negarse y entregar un informe honesto, porque actuar con honestidad prevalece sobre el servicio al empleador" }
+  - { id: b, text: "Cumplir, porque el servicio a los mandantes va primero" }
+  - { id: c, text: "Cumplir y avisar al cliente después" }
+  - { id: d, text: "Renunciar sin decir nada" }
+explanation:
+  correct: "El canon 2 (actuar con honor y honestidad) tiene prioridad sobre el canon 3 (servicio a los mandantes)."
+  wrong:
+    b: "Está por debajo de la honestidad."
+    c: "Sigue siendo deshonesto."
+    d: "No es lo que se exige."

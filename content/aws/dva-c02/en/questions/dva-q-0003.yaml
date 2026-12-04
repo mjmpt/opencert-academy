@@ -1,0 +1,31 @@
+id: dva-q-0003
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "One order event must be delivered to three independent services: billing, email and analytics. Each service needs its own retry behavior."
+question: "Which pattern fits best?"
+options:
+  - { id: a, text: "Publish to an SNS topic with one SQS queue subscribed per service" }
+  - { id: b, text: "Put all three services behind one SQS queue" }
+  - { id: c, text: "Call the three services in sequence from the producer" }
+  - { id: d, text: "Write the event to an S3 bucket and poll it" }
+answer: [a]
+explanation:
+  correct: "SNS to SQS fanout gives each consumer its own durable queue, so each can retry and scale on its own."
+  wrong:
+    b: "Each message would be consumed by only one of the services."
+    c: "Couples the producer to every consumer and their failures."
+    d: "Polling S3 is slow and adds work to every consumer."
+sources:
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS?"
+    checked: 2026-11-24
+    expect: ["topic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

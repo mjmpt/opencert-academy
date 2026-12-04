@@ -1,0 +1,16 @@
+id: cissp-q-0037
+exam: isc2-cissp
+lang: ja
+scenario: "ある決済サービスが認可サーバーに到達できない場合、すべてのトランザクションを許可してしまいます。"
+question: "どの原則に違反していますか。"
+options:
+  - { id: a, text: "フェイルセキュア（Fail securely）" }
+  - { id: b, text: "最小権限（Least privilege）" }
+  - { id: c, text: "職務分掌（Separation of duties）" }
+  - { id: d, text: "シンプルさの維持（Keep it simple）" }
+explanation:
+  correct: "障害発生時、資産を保護するシステムはアクセスを許可するのではなく拒否すべきです。"
+  wrong:
+    b: "権限の範囲が問題なのではありません。"
+    c: "職務の結合は起きていません。"
+    d: "シンプルさが問題なのではありません。"

@@ -1,0 +1,16 @@
+id: cissp-q-0113
+exam: isc2-cissp
+lang: es
+scenario: "Unos delincuentes obligan por la noche a un empleado de banco a abrir la zona de la bóveda."
+question: "¿Qué control protege al empleado y avisa en silencio a seguridad?"
+options:
+  - { id: a, text: "Indicar al personal que se niegue a toda costa" }
+  - { id: b, text: "Un código de coacción que abre la puerta y activa una alarma en silencio" }
+  - { id: c, text: "Retirar todas las cerraduras" }
+  - { id: d, text: "Desactivar las cámaras por la noche" }
+explanation:
+  correct: "Los códigos de coacción permiten al personal cumplir la orden de forma segura mientras avisa en silencio a quien responde; la seguridad de la vida va primero."
+  wrong:
+    a: "Pone en peligro la vida."
+    c: "No ofrece ninguna protección."
+    d: "Elimina pruebas."

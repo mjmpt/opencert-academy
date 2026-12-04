@@ -1,0 +1,31 @@
+id: cdl-q-0006
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants full control over the operating system and installed software of its servers in the cloud."
+question: "Which service model gives this control?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless functions" }
+answer: [b]
+explanation:
+  correct: "Infrastructure as a service gives you virtual machines where you manage the OS, runtime and apps, which means the most control."
+  wrong:
+    a: "With SaaS the provider runs everything except your data and settings."
+    c: "With PaaS the provider manages the OS and runtime."
+    d: "The provider manages the servers and runtime."
+sources:
+  - url: https://cloud.google.com/learn/paas-vs-iaas-vs-saas
+    title: "PaaS vs IaaS vs SaaS vs CaaS (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["Infrastructure as a service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

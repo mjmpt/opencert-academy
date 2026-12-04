@@ -1,0 +1,31 @@
+id: sc900-q-0024
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants threat detection for its servers, storage accounts and SQL databases in Azure and AWS."
+question: "What should be enabled in Microsoft Defender for Cloud?"
+options:
+  - { id: a, text: "Only foundational CSPM" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "The Defender plans for those workloads (cloud workload protection)" }
+  - { id: d, text: "Azure Bastion" }
+answer: [c]
+explanation:
+  correct: "Defender plans add workload protection with threat detection and alerts for servers, storage, databases and more."
+  wrong:
+    a: "Finds misconfigurations but does not detect attacks on workloads."
+    b: "Records Microsoft 365 activity."
+    d: "Admin access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    title: "What is Microsoft Defender for Cloud? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["defender for cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

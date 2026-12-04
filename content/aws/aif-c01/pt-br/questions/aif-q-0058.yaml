@@ -1,0 +1,16 @@
+id: aif-q-0058
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe precisa de busca vetorial para uma aplicação de RAG e também precisa responder a perguntas de relacionamento, como quais peças compartilham um fornecedor com um componente que está falhando."
+question: "Qual serviço da AWS é projetado para dados de grafo com busca vetorial?"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "O Neptune Analytics é um mecanismo de análise de grafos que suporta um índice de busca vetorial, e o Bedrock Knowledge Bases pode usá-lo para GraphRAG."
+  wrong:
+    a: "O Glacier é armazenamento de arquivamento, sem busca vetorial."
+    b: "O Polly converte texto em fala."
+    d: "O Config registra as configurações dos recursos."

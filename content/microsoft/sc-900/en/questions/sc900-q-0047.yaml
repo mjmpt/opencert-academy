@@ -1,0 +1,31 @@
+id: sc900-q-0047
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A procurement team needs Microsoft's latest SOC 2 report for Microsoft 365 to approve it as a supplier."
+question: "Where should they look?"
+options:
+  - { id: a, text: "The Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+answer: [a]
+explanation:
+  correct: "The Service Trust Portal publishes Microsoft's audit reports and certifications."
+  wrong:
+    b: "A SIEM."
+    c: "A CASB."
+    d: "Secure VM access."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/get-started-with-service-trust-portal
+    title: "Get started with the Microsoft Service Trust Portal (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["service trust portal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

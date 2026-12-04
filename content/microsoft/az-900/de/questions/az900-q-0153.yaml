@@ -1,0 +1,16 @@
+id: az900-q-0153
+exam: az-900
+lang: de
+scenario: "Ein Administrator an einem geliehenen Laptop benötigt eine Befehlszeile mit bereits angemeldetem Azure CLI, ohne etwas installieren zu müssen."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Azure Cloud Shell" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Storage Explorer" }
+explanation:
+  correct: "Cloud Shell ist eine Browser-Shell mit vorbereiteten Tools wie Bash oder PowerShell, die bereits authentifiziert sind."
+  wrong:
+    b: "Hybride Verwaltung."
+    c: "Offline-Übertragung."
+    d: "Zu installierende Desktop-App."

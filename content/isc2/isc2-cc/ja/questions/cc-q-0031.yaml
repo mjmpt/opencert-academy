@@ -1,0 +1,16 @@
+id: cc-q-0031
+exam: isc2-cc
+lang: ja
+scenario: "あるユーザーがパスワードと認証アプリを使ってサインインした後、給与フォルダを開こうとしましたが拒否されました。"
+question: "アクセスを拒否したのはどのステップですか。"
+options:
+  - { id: a, text: "識別 (Identification)" }
+  - { id: b, text: "認証 (Authentication)" }
+  - { id: c, text: "説明責任 (Accountability)" }
+  - { id: d, text: "認可 (Authorization)" }
+explanation:
+  correct: "認可は、認証されたアイデンティティにどのような操作を許可するかを決定します。本人確認が成功しても、すべての権限が付与されるわけではありません。"
+  wrong:
+    a: "識別はユーザー名を名乗る段階です。"
+    b: "認証はすでに成功しています。"
+    c: "説明責任は操作のログ記録を指します。"

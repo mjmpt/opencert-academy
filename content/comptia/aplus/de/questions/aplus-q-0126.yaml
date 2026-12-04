@@ -1,0 +1,16 @@
+id: aplus-q-0126
+exam: aplus
+lang: de
+scenario: "Malware kehrt nach dem Entfernen immer wieder zurück, da sie sich versteckt, während Windows läuft."
+question: "Welches Tool hilft hierbei?"
+options:
+  - { id: a, text: "Microsoft Defender Offline-Scan" }
+  - { id: b, text: "Datenträgerbereinigung" }
+  - { id: c, text: "gpupdate" }
+  - { id: d, text: "Defragmentierung" }
+explanation:
+  correct: "Offline-Scans laufen außerhalb des normalen Betriebssystems, wo sich Rootkits verstecken."
+  wrong:
+    b: "Entfernt temporäre Dateien."
+    c: "Richtlinien."
+    d: "Festplattenlayout."

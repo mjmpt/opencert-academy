@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: fr
+scenario: "Une ancienne application migrée vers une machine virtuelle Azure nécessite une jonction de domaine, LDAP et Kerberos, mais l'équipe ne souhaite pas exécuter de contrôleurs de domaine."
+question: "Que devez-vous utiliser ?"
+options:
+  - { id: a, text: "Accès conditionnel" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra Domain Services fournit un domaine géré doté des fonctionnalités classiques d'AD."
+  wrong:
+    a: "Stratégies de connexion."
+    b: "Utilisateurs externes."
+    d: "Autorisations sur les ressources."

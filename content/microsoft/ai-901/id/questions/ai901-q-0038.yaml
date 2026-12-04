@@ -1,0 +1,16 @@
+id: ai901-q-0038
+exam: ai-901
+lang: id
+scenario: "Sebuah perusahaan memerlukan pencarian semantik atas 50.000 dokumen internal untuk memberi makan asisten obrolan."
+question: "Jenis model apa yang diperlukan untuk mengindeks dokumen tersebut?"
+options:
+  - { id: a, text: "Model pembuat gambar" }
+  - { id: b, text: "Model ucapan" }
+  - { id: c, text: "Model embedding" }
+  - { id: d, text: "Model penalaran saja" }
+explanation:
+  correct: "Model embedding membuat vektor untuk pencarian dan pengambilan semantik."
+  wrong:
+    a: "Membuat gambar."
+    b: "Audio."
+    d: "Menghasilkan jawaban, bukan vektor."

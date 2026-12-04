@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: es
+scenario: "Un asistente de atención al cliente cambia ligeramente la redacción cada vez y a veces añade detalles creativos que la empresa no quiere."
+question: "¿Qué cambio de parámetro ayuda más?"
+options:
+  - { id: a, text: "Aumentar el máximo de tokens" }
+  - { id: b, text: "Bajar la temperatura" }
+  - { id: c, text: "Aumentar solo la penalización de frecuencia" }
+  - { id: d, text: "Quitar el mensaje del sistema" }
+explanation:
+  correct: "Una temperatura más baja hace las respuestas más centradas y coherentes."
+  wrong:
+    a: "Permite respuestas más largas."
+    c: "Reduce la repetición, no la creatividad."
+    d: "Elimina las reglas que el modelo debe seguir."

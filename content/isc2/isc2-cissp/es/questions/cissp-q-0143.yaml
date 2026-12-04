@@ -1,0 +1,16 @@
+id: cissp-q-0143
+exam: isc2-cissp
+lang: es
+scenario: "Un controlador de puertas con credenciales pierde la alimentación. El equipo de diseño debe decidir si las puertas se quedan cerradas o se liberan. Las puertas están en una ruta de salida de emergencia."
+question: "¿Qué principio debe prevalecer aquí?"
+options:
+  - { id: a, text: "Fallo en seguro, porque la seguridad va primero" }
+  - { id: b, text: "Defensa en profundidad" }
+  - { id: c, text: "Fallo a salvo, para que las personas puedan salir" }
+  - { id: d, text: "Mínimo privilegio" }
+explanation:
+  correct: "La seguridad de las personas siempre tiene prioridad. Las rutas de salida fallan a salvo (abiertas), mientras que las puertas de una sala de servidores pueden fallar en seguro si no son rutas de salida."
+  wrong:
+    a: "En las rutas de salida, la seguridad de la vida va primero."
+    b: "No es el principio que decide aquí."
+    d: "No trata del fallo de las puertas."

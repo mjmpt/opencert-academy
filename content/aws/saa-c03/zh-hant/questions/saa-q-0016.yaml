@@ -1,0 +1,16 @@
+id: saa-q-0016
+exam: saa-c03
+lang: zh-hant
+scenario: "每個帳戶的銀行交易都必須僅處理一次，且嚴格依照傳送順序處理。"
+question: "應該使用哪一種佇列類型？"
+options:
+  - { id: a, text: "SQS 標準佇列" }
+  - { id: b, text: "SNS 標準主題" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "以帳戶 ID 作為訊息群組 ID 的 SQS FIFO 佇列" }
+explanation:
+  correct: "FIFO 佇列提供恰好一次（exactly-once）處理，並在每個訊息群組內維持嚴格順序。"
+  wrong:
+    a: "標準佇列是至少一次（at-least-once）傳遞，並盡力維持順序。"
+    b: "標準主題不保證順序。"
+    c: "Firehose 用於將資料傳遞至目的地，並非有序的工作佇列。"

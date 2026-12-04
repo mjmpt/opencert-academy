@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: pt-br
+scenario: "Uma central de atendimento precisa de transcrições escritas das ligações gravadas, com cada interlocutor identificado."
+question: "Qual capacidade serve?"
+options:
+  - { id: a, text: "Texto para fala" }
+  - { id: b, text: "Análise de imagens" }
+  - { id: c, text: "Extração de frases-chave" }
+  - { id: d, text: "Fala para texto com diarização" }
+explanation:
+  correct: "O reconhecimento de fala transcreve o áudio, e a diarização separa os interlocutores."
+  wrong:
+    a: "Converte texto em áudio."
+    b: "Trabalha com imagens."
+    c: "Trabalha com texto que já existe."

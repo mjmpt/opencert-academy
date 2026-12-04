@@ -1,0 +1,16 @@
+id: cissp-q-0121
+exam: isc2-cissp
+lang: es
+scenario: "Un hospital considera comprar software a un proveedor pequeño."
+question: "¿Qué debe pedir para conocer los componentes de terceros que contiene el producto?"
+options:
+  - { id: a, text: "Un vídeo de marketing" }
+  - { id: b, text: "Una lista de materiales de software (SBOM)" }
+  - { id: c, text: "El plano de oficinas del proveedor" }
+  - { id: d, text: "El precio de las acciones del proveedor" }
+explanation:
+  correct: "Una SBOM enumera los componentes y sus versiones, así que el comprador puede seguir las vulnerabilidades."
+  wrong:
+    a: "No es un documento técnico."
+    c: "No tiene relación."
+    d: "No tiene relación."

@@ -1,0 +1,16 @@
+id: cissp-q-0126
+exam: isc2-cissp
+lang: es
+scenario: "Una plataforma de pagos firma cada instrucción de transferencia con la clave privada del remitente, de modo que este no pueda alegar después que nunca la envió."
+question: "¿Qué propiedad de seguridad aporta esto principalmente?"
+options:
+  - { id: a, text: "Confidencialidad" }
+  - { id: b, text: "No repudio" }
+  - { id: c, text: "Disponibilidad" }
+  - { id: d, text: "Anonimato" }
+explanation:
+  correct: "Una firma digital con una clave privada que solo tiene el remitente aporta prueba de origen que este no puede negar de forma creíble."
+  wrong:
+    a: "Firmar no oculta el contenido."
+    c: "No tiene relación con las firmas."
+    d: "Ocurre lo contrario: el remitente queda vinculado al mensaje."

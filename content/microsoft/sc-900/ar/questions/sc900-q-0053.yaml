@@ -1,0 +1,17 @@
+id: sc900-q-0053
+exam: sc-900
+lang: ar
+scenario: "يستخدم الموظفون العشرات من تطبيقات مشاركة الملفات السحابية غير المعتمدة، ويريد الأمان اكتشاف التطبيقات الخطرة وحظرها."
+question: "ما هي الخدمة المناسبة؟"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Cloud Apps" }
+  - { id: c, text: "Azure Key Vault" }
+  - { id: d, text: "Compliance Manager" }
+answer: [b]
+explanation:
+  correct: "يكشف Defender for Cloud Apps عن تكنولوجيا الظل ويتحكم في استخدام تطبيقات السحابة."
+  wrong:
+    a: "هجمات Active Directory المحلية."
+    c: "الأسرار."
+    d: "تتبع الامتثال."

@@ -1,0 +1,16 @@
+id: sc900-q-0033
+exam: sc-900
+lang: ko
+scenario: "피싱 이메일, 의심스러운 클라우드 로그인, 노트북의 악성 프로세스가 모두 하나의 공격의 일부입니다."
+question: "Microsoft Defender XDR은 이 신호들을 어떻게 처리합니까?"
+options:
+  - { id: a, text: "별도의 포털에서 별개의 경고로 유지한다" }
+  - { id: b, text: "공격의 전체 흐름을 담은 하나의 인시던트로 상관 분석한다" }
+  - { id: c, text: "심각도가 낮은 경고를 삭제한다" }
+  - { id: d, text: "민감도 레이블로 변환한다" }
+explanation:
+  correct: "Defender XDR은 이메일, ID, 엔드포인트, 앱의 신호를 상관 분석하여 인시던트로 만들고 자동 대응을 지원합니다."
+  wrong:
+    a: "XDR은 이 신호들을 상관 분석합니다."
+    c: "그것은 XDR의 목적이 아닙니다."
+    d: "관련이 없는 내용입니다."

@@ -1,0 +1,16 @@
+id: clf-q-0015
+exam: clf-c02
+lang: ko
+scenario: "감사인이 은행에 AWS의 최신 SOC 2 보고서와 ISO 27001 인증서를 요청합니다."
+question: "은행은 이 문서들을 어디에서 내려받을 수 있습니까?"
+options:
+  - { id: a, text: "AWS Security Hub" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Audit Manager" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Artifact는 SOC 보고서와 ISO 인증처럼 AWS의 보안 및 규정 준수 문서를 필요할 때 내려받을 수 있게 합니다."
+  wrong:
+    a: "Security Hub는 여러분의 계정에 있는 보안 발견 사항을 보여 주며, AWS 자체의 보고서는 보여 주지 않습니다."
+    c: "Audit Manager는 감사를 위해 여러분의 리소스에 관한 증거를 수집합니다."
+    d: "Trusted Advisor는 여러분의 환경에 대한 모범 사례 권장 사항을 제공합니다."

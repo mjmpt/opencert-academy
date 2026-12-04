@@ -1,0 +1,17 @@
+id: clf-q-0053
+exam: clf-c02
+lang: ar
+scenario: "يريد مهندس عمليات معرفة ما إذا كانت مشكلة خدمة في AWS داخل منطقة eu-west-1 تؤثر على مثيلات EC2 الخاصة بالشركة حاليا."
+question: "أين يجب على المهندس التحقق؟"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "AWS Pricing Calculator" }
+  - { id: d, text: "AWS Artifact" }
+answer: [b]
+explanation:
+  correct: "تعرض AWS Health Dashboard الأحداث الصادرة عن AWS التي تؤثر على موارد حسابك، مثل مشكلات الخدمات وأعمال الصيانة المجدولة."
+  wrong:
+    a: "تقدم Trusted Advisor فحوصات أفضل الممارسات وليس أحداث AWS الحية."
+    c: "تقدر Pricing Calculator التكاليف."
+    d: "توفر Artifact مستندات الامتثال."

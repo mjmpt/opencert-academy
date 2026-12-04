@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: es
+scenario: "Microsoft Entra ID Protection marca a un usuario como de riesgo alto por credenciales filtradas e inicios de sesión desde una IP anónima."
+question: "¿Cuál es la mejor primera remediación?"
+options:
+  - { id: a, text: "Exigir un cambio de contraseña seguro y revocar las sesiones, y después confirmar o descartar el riesgo" }
+  - { id: b, text: "Ignorarlo porque MFA está habilitado" }
+  - { id: c, text: "Eliminar el usuario" }
+  - { id: d, text: "Añadir la IP a un libro de trabajo" }
+explanation:
+  correct: "Ante una identidad comprometida, hay que restablecer la contraseña, revocar los tokens de actualización y revisar las detecciones de riesgo y los inicios de sesión."
+  wrong:
+    b: "Las credenciales filtradas siguen necesitando un cambio de contraseña."
+    c: "Es demasiado drástico y rompe la investigación."
+    d: "No remedia nada."

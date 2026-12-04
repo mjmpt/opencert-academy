@@ -1,0 +1,31 @@
+id: cc-q-0048
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigator copies a suspect laptop's disk and records who handled the copy, when and how at every step."
+question: "What is this record called?"
+options:
+  - { id: a, text: "Risk register" }
+  - { id: b, text: "Change log" }
+  - { id: c, text: "Business impact analysis" }
+  - { id: d, text: "Chain of custody" }
+answer: [d]
+explanation:
+  correct: "The chain of custody documents evidence handling so it can be trusted later, including in court."
+  wrong:
+    a: "That tracks risks."
+    b: "That tracks system changes."
+    c: "That ranks critical processes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-22
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: es
+scenario: "Un equipo necesita permitir HTTPS hacia máquinas virtuales web de una subred y denegar el resto del tráfico entrante, con reglas por puerto y dirección de origen."
+question: "¿Qué función es la opción básica?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "DLP de Microsoft Purview" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "Grupos de seguridad de red" }
+explanation:
+  correct: "Los NSG contienen reglas de permitir y denegar por origen, destino, puerto y protocolo para subredes o interfaces de red."
+  wrong:
+    a: "Inspecciona contenido web, no reglas generales de puertos."
+    b: "Prevención de pérdida de datos."
+    c: "Supervisa Active Directory."

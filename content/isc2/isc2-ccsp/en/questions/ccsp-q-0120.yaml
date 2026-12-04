@@ -1,0 +1,31 @@
+id: ccsp-q-0120
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application's database password sits in a config file in the code repository and has not changed in three years."
+question: "Which IAM improvement is best?"
+options:
+  - { id: a, text: "Encode the password in Base64" }
+  - { id: b, text: "Store it in a secrets manager with access by workload identity and automatic rotation" }
+  - { id: c, text: "Email it to the team" }
+  - { id: d, text: "Make it longer and keep it in the file" }
+answer: [b]
+explanation:
+  correct: "Secrets managers keep credentials out of code, control access and rotate them."
+  wrong:
+    a: "Encoding is not protection."
+    c: "Spreads the secret."
+    d: "Still exposed in the repository."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

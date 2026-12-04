@@ -1,0 +1,16 @@
+id: az900-q-0100
+exam: az-900
+lang: es
+scenario: "Una empresa con 30 suscripciones quiere aplicar una directiva a todas a la vez."
+question: "¿Dónde debería asignarse la directiva?"
+options:
+  - { id: a, text: "En un grupo de administración que contenga las suscripciones" }
+  - { id: b, text: "En cada recurso por separado" }
+  - { id: c, text: "En un grupo de recursos" }
+  - { id: d, text: "En una zona de disponibilidad" }
+explanation:
+  correct: "Las directivas y los roles en un grupo de administración los heredan todas las suscripciones que están debajo."
+  wrong:
+    b: "Demasiado trabajo."
+    c: "Cubre un solo grupo."
+    d: "No es un ámbito de administración."

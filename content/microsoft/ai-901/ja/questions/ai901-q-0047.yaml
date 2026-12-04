@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: ja
+scenario: "チャット クライアントは、API キーを保存せずに Foundry のデプロイを呼び出す必要があります。"
+question: "適切な方法はどれですか。"
+options:
+  - { id: a, text: "キーをソース コードにハードコードする" }
+  - { id: b, text: "プロジェクトのロールを持つマネージド ID とともに DefaultAzureCredential を使う" }
+  - { id: c, text: "キーを開発者にメールで送る" }
+  - { id: d, text: "キーを公開リポジトリに保存する" }
+explanation:
+  correct: "マネージド ID を使った Entra ID により、キーが不要になります。"
+  wrong:
+    a: "安全ではありません。"
+    c: "安全ではありません。"
+    d: "安全ではありません。"

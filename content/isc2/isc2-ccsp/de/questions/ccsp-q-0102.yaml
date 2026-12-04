@@ -1,0 +1,16 @@
+id: ccsp-q-0102
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Entwickler sagt, Eingabevalidierung sei nicht nötig, da der Cloud-Anbieter die Anwendung schützt."
+question: "Welches Schulungsthema benötigt dieser Entwickler?"
+options:
+  - { id: a, text: "Schnellere Programmiertechniken" }
+  - { id: b, text: "Kostenoptimierung" }
+  - { id: c, text: "Container-Orchestrierung" }
+  - { id: d, text: "Das Modell der geteilten Verantwortung für Anwendungssicherheit" }
+explanation:
+  correct: "Anbieter sichern ihre Plattform ab; Kunden bleiben für ihren eigenen Code und dessen Schwachstellen verantwortlich."
+  wrong:
+    a: "Nicht relevant."
+    b: "Nicht relevant."
+    c: "Trifft das Missverständnis nicht."

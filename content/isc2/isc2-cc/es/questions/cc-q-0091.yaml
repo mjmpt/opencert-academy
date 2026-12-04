@@ -1,0 +1,16 @@
+id: cc-q-0091
+exam: isc2-cc
+lang: es
+scenario: "La cuenta de VPN de un contratista sigue activa tres meses después de que terminó el contrato."
+question: "¿Qué control habría prevenido mejor esto?"
+options:
+  - { id: a, text: "Contraseñas más largas" }
+  - { id: b, text: "Antivirus" }
+  - { id: c, text: "Vacaciones obligatorias" }
+  - { id: d, text: "Una fecha de fin definida en la cuenta al crearla y el desaprovisionamiento impulsado por RR. HH." }
+explanation:
+  correct: "El procesamiento de las bajas y las fechas de expiración retiran el acceso con rapidez."
+  wrong:
+    a: "La cuenta seguiría existiendo."
+    b: "No tiene relación."
+    c: "Es un control contra el fraude."

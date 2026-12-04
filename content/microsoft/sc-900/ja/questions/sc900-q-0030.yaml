@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: ja
+scenario: "攻撃者がオンプレミスのドメインコントローラーに対して偵察と横展開を実行しています。"
+question: "これを検出するように設計された製品はどれですか？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for IdentityはオンプレミスのActive Directoryからのシグナルを使用して、偵察、侵害された資格情報、横展開を検出します。"
+  wrong:
+    a: "SaaSアプリに焦点を当てています。"
+    b: "クラウドサインインリスクに焦点を当てています。"
+    c: "法的証拠の収集です。"

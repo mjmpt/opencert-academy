@@ -1,0 +1,16 @@
+id: aplus-q-0156
+exam: aplus
+lang: de
+scenario: "E-Mails auf einem Smartphone werden seit dem Tag nach der Passwortänderung durch die Benutzerin nicht mehr synchronisiert."
+question: "Was behebt das Problem?"
+options:
+  - { id: a, text: "Das Smartphone ersetzen" }
+  - { id: b, text: "Das neue Passwort im E-Mail-Konto des Smartphones eingeben" }
+  - { id: c, text: "Den Flugmodus einschalten" }
+  - { id: d, text: "Die Fotomediathek löschen" }
+explanation:
+  correct: "Nach einer Passwortänderung benötigen Konten die neuen Anmeldeinformationen."
+  wrong:
+    a: "Nicht erforderlich."
+    c: "Unterbricht jegliche Konnektivität."
+    d: "Unrelevant."

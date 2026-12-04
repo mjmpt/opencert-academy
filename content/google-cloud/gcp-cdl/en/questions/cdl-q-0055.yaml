@@ -1,0 +1,31 @@
+id: cdl-q-0055
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "City managers each define \"active rider\" differently in their spreadsheets, and numbers never match."
+question: "How does Looker help solve this?"
+options:
+  - { id: a, text: "It stores all raw events in a data lake" }
+  - { id: b, text: "It replaces BigQuery as the database" }
+  - { id: c, text: "It removes the need for any data definitions" }
+  - { id: d, text: "It defines metrics once in a LookML semantic model that every user's report reuses" }
+answer: [d]
+explanation:
+  correct: "Looker's semantic layer, written in LookML, gives everyone the same governed metric definitions for self-service analysis."
+  wrong:
+    a: "Looker is BI, not a storage layer."
+    b: "Looker queries data where it lives."
+    c: "Looker relies on shared definitions."
+sources:
+  - url: https://cloud.google.com/looker/docs/intro
+    title: "Looker documentation introduction (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["LookML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

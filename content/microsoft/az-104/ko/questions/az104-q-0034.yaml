@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: ko
+scenario: "Container Apps는 레지스트리 관리자 계정을 사용하지 않고 프라이빗 Azure Container Registry에서 이미지를 가져와야 합니다."
+question: "무엇을 권장합니까?"
+options:
+  - { id: a, text: "관리자 사용자를 사용하도록 설정하고 암호를 저장" }
+  - { id: b, text: "레지스트리를 공개로 설정" }
+  - { id: c, text: "앱에 레지스트리의 AcrPull 역할이 있는 관리 ID 부여" }
+  - { id: d, text: "이미지를 스토리지 계정에 복사" }
+explanation:
+  correct: "AcrPull 역할이 있는 관리 ID를 사용하면 앱이 Entra ID 인증으로 안전하게 이미지를 가져올 수 있습니다."
+  wrong:
+    a: "권장되지 않습니다."
+    b: "이미지가 노출됩니다."
+    d: "레지스트리가 아닙니다."

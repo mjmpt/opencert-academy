@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: ko
+scenario: "VNet 내의 VM들이 사용자 지정 DNS 서버 없이 internal.contoso 영역에서 서로의 이름을 확인해야 하며, 새 VM은 자동으로 등록되어야 합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "A 레코드가 있는 공용 DNS 영역" }
+  - { id: b, text: "각 VM의 hosts 파일" }
+  - { id: c, text: "영역 꼭짓점(zone apex)의 CNAME" }
+  - { id: d, text: "자동 등록이 활성화된 상태로 VNet에 연결된 프라이빗 DNS 영역" }
+explanation:
+  correct: "프라이빗 DNS 영역은 연결된 VNet 내부에서 이름을 확인하며, 자동 등록 기능은 VM 레코드를 추가합니다."
+  wrong:
+    a: "공용 영역은 내부 VNet 이름 확인용이 아닙니다."
+    b: "수동으로 관리해야 합니다."
+    c: "허용되지 않으며 관련이 없습니다."

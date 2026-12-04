@@ -1,0 +1,16 @@
+id: pca-q-0041
+exam: gcp-pca
+lang: ja
+scenario: "ある会社は、非常に大規模なTransformerの学習の実行を計画しており、多数のアクセラレータの間に高帯域幅の相互接続が必要です。"
+question: "どのGoogle Cloudの提供物が適していますか。"
+options:
+  - { id: a, text: "TPUまたは大規模なGPUクラスタを備えたAI Hypercomputer" }
+  - { id: b, text: "Cloud Run functions" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "1台の小さなVM" }
+explanation:
+  correct: "AI Hypercomputerは、大規模なAIのワークロードのために、アクセラレータ、ネットワーキング、ストレージを統合します。"
+  wrong:
+    b: "大規模な学習向けではありません。"
+    c: "キャッシュです。"
+    d: "不十分です。"

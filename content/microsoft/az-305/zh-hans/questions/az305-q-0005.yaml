@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: zh-hans
+scenario: "运维团队希望在某台 VM 的 CPU 持续 15 分钟高于 90% 时发出告警，并呼叫值班工程师。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "Log Analytics 工作簿" }
+  - { id: b, text: "带有操作组的 Azure Monitor 指标告警规则" }
+  - { id: c, text: "Azure Policy 分配" }
+  - { id: d, text: "存储生命周期规则" }
+explanation:
+  correct: "指标告警规则会在一个时间窗口内评估指标，并调用操作组，发送短信、电子邮件、推送或 Webhook 通知。"
+  wrong:
+    a: "用于可视化，不会发出呼叫。"
+    c: "用于管理配置。"
+    d: "与此无关。"

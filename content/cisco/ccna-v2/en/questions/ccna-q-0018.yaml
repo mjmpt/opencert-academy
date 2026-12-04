@@ -1,0 +1,31 @@
+id: ccna-q-0018
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "CDP reports a native VLAN mismatch on a trunk between two switches."
+question: "What must be corrected?"
+options:
+  - { id: a, text: "The native VLAN must match on both ends of the trunk" }
+  - { id: b, text: "Both ends must be access ports" }
+  - { id: c, text: "The allowed VLAN list must be empty" }
+  - { id: d, text: "LACP must be set to passive" }
+answer: [a]
+explanation:
+  correct: "Untagged frames are placed in the native VLAN; both ends must use the same native VLAN."
+  wrong:
+    b: "The link is meant to be a trunk."
+    c: "That would carry no VLANs."
+    d: "Unrelated to native VLAN."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-22
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

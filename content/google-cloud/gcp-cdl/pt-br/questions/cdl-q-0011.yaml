@@ -1,0 +1,16 @@
+id: cdl-q-0011
+exam: gcp-cdl
+lang: pt-br
+scenario: "Analistas querem rodar SQL sobre vários petabytes de histórico de vendas sem gerenciar servidores."
+question: "Qual produto atende?"
+options:
+  - { id: a, text: "Cloud Storage" }
+  - { id: b, text: "Firestore" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Cloud SQL" }
+explanation:
+  correct: "O BigQuery é um data warehouse serverless feito para análise SQL em conjuntos de dados muito grandes."
+  wrong:
+    a: "O Cloud Storage guarda objetos; sozinho não roda análises SQL."
+    b: "O Firestore é um banco para aplicativos, não um warehouse de análise."
+    d: "O Cloud SQL é para bancos operacionais, não para análise em petabytes."

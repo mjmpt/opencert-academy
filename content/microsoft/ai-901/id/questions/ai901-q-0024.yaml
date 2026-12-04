@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: id
+scenario: "Aplikasi navigasi harus membaca arah dengan lantang menggunakan suara alami serta mengontrol jeda dan pelafalan nama jalan."
+question: "Kemampuan manakah yang sesuai?"
+options:
+  - { id: a, text: "Suara ke teks" }
+  - { id: b, text: "Analisis sentimen" }
+  - { id: c, text: "Deteksi objek" }
+  - { id: d, text: "Teks ke suara dengan SSML" }
+explanation:
+  correct: "Teks ke suara Azure Speech menghasilkan suara neural, dan SSML mengontrol jeda, kecepatan, dan pelafalan."
+  wrong:
+    a: "Mengubah audio menjadi teks."
+    b: "Menganalisis opini."
+    c: "Menemukan objek dalam gambar."

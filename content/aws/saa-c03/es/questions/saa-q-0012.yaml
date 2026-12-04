@@ -1,0 +1,16 @@
+id: saa-q-0012
+exam: saa-c03
+lang: es
+scenario: "Una empresa quiere impedir que alguien haga público por accidente cualquier bucket S3 de su cuenta."
+question: "¿Qué debe activarse?"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "Cross-Region Replication" }
+  - { id: d, text: "S3 Block Public Access a nivel de cuenta" }
+explanation:
+  correct: "La configuración de Block Public Access a nivel de cuenta anula las bucket policies y ACL que concederían acceso público."
+  wrong:
+    a: "Acelera las transferencias."
+    b: "Optimiza los costos de almacenamiento."
+    c: "Copia datos."

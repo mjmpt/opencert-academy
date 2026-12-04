@@ -1,0 +1,31 @@
+id: jn-q-0029
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A packet arrives on an interface with an input firewall filter and matches none of the filter's terms."
+question: "What happens to the packet?"
+options:
+  - { id: a, text: "It is accepted" }
+  - { id: b, text: "It is sent to the Routing Engine" }
+  - { id: c, text: "It is rejected with an ICMP message" }
+  - { id: d, text: "It is discarded by the implicit discard at the end of the filter" }
+answer: [d]
+explanation:
+  correct: "Every firewall filter ends with an implicit discard, so unmatched packets are dropped."
+  wrong:
+    a: "There is no implicit accept."
+    b: "Not matching does not redirect packets."
+    c: "The implicit action is a silent discard."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["discard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

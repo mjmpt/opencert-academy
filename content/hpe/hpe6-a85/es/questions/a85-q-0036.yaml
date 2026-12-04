@@ -1,0 +1,16 @@
+id: a85-q-0036
+exam: hpe6-a85
+lang: es
+scenario: "Una renovación agregará AP Wi-Fi 6E y cámaras a los armarios de comunicaciones del bloque C."
+question: "¿Qué datos del entorno actual importan más para esto?"
+options:
+  - { id: a, text: "Cantidad de SSID" }
+  - { id: b, text: "Nombres de los servidores DNS" }
+  - { id: c, text: "Modo de spanning tree" }
+  - { id: d, text: "Presupuesto PoE y consumo PoE actual por switch" }
+explanation:
+  correct: "Los nuevos dispositivos alimentados necesitan margen de PoE; el análisis debe registrar los presupuestos."
+  wrong:
+    a: "No tiene que ver con la energía."
+    b: "No está relacionado."
+    c: "No está relacionado con la energía."

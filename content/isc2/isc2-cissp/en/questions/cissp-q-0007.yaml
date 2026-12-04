@@ -1,0 +1,31 @@
+id: cissp-q-0007
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A European company sends customer personal data to a processor outside the EU."
+question: "What must be in place under GDPR?"
+options:
+  - { id: a, text: "Nothing, if the processor is a large company" }
+  - { id: b, text: "A valid transfer mechanism, such as an adequacy decision or standard contractual clauses" }
+  - { id: c, text: "Only encryption of the data" }
+  - { id: d, text: "The customers' written consent for each transfer, always" }
+answer: [b]
+explanation:
+  correct: "GDPR allows transfers outside the EU under adequacy decisions, appropriate safeguards such as standard contractual clauses, or specific derogations."
+  wrong:
+    a: "Size does not create a transfer mechanism."
+    c: "Encryption helps but does not satisfy transfer rules alone."
+    d: "Consent is one option, not the only or usual one."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-23
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0038
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司必须将税务记录保存十年。这些记录几乎从不被读取，且数小时的检索时间是可以接受的。"
+question: "哪种 S3 存储类别对这些数据具有最低的存储成本？"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Glacier Deep Archive" }
+  - { id: c, text: "S3 Intelligent-Tiering" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "S3 Glacier Deep Archive 是成本最低的存储类别，专为很少读取的长期保留数据而设计，检索时间为数小时。"
+  wrong:
+    a: "Standard-IA 提供快速访问，每 GB 成本高于 Deep Archive。"
+    c: "Intelligent-Tiering 适合未知的访问模式；对于已知的归档数据，Deep Archive 更便宜。"
+    d: "One Zone-IA 将数据存储在单个可用区中，每 GB 成本高于 Deep Archive。"

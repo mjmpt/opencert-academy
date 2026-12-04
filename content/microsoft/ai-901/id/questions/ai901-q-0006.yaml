@@ -1,0 +1,16 @@
+id: ai901-q-0006
+exam: ai-901
+lang: id
+scenario: "Sebuah aplikasi harus menjawab pertanyaan tentang foto yang diunggah pelanggan."
+question: "Jenis model manakah yang harus diterapkan?"
+options:
+  - { id: a, text: "Model embedding" }
+  - { id: b, text: "Model bahasa kecil khusus teks" }
+  - { id: c, text: "Model multimodal yang berkemampuan visi" }
+  - { id: d, text: "Model teks ke suara" }
+explanation:
+  correct: "Model multimodal menerima gambar dalam prompt dan dapat menjawab pertanyaan tentang gambar tersebut."
+  wrong:
+    a: "Embedding merepresentasikan makna untuk pencarian, bukan tanya jawab gambar."
+    b: "Tidak dapat membaca gambar."
+    d: "Menghasilkan audio dari teks."

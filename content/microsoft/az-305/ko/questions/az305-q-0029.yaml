@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: ko
+scenario: "엔지니어는 수십억 행의 텔레메트리 데이터를 임시 시계열 질의로 몇 초 안에 탐색해야 합니다."
+question: "어떤 분석 서비스가 가장 적합합니까?"
+options:
+  - { id: a, text: "Azure SQL Database Basic 계층" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "KQL을 사용하는 Azure Data Explorer(또는 Fabric의 실시간 분석 엔진)" }
+explanation:
+  correct: "Azure Data Explorer는 대규모 로그 및 텔레메트리 데이터 집합에 대한 빠른 임시 질의를 위해 설계되었습니다."
+  wrong:
+    a: "이 규모의 데이터에는 적합하지 않습니다."
+    b: "분석 엔진이 아닙니다."
+    c: "메시징 서비스입니다."

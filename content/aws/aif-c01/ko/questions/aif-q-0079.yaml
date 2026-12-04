@@ -1,0 +1,16 @@
+id: aif-q-0079
+exam: aif-c01
+lang: ko
+scenario: "회사의 AI 앱은 컨테이너와 Lambda 함수에서 실행됩니다. 보안 팀은 이들 안의 소프트웨어 취약점을 자동으로 찾아야 합니다."
+question: "어떤 AWS 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Inspector는 EC2, 컨테이너 이미지, Lambda 함수를 위한 자동 취약점 관리 서비스입니다."
+  wrong:
+    b: "CloudTrail은 API 활동을 기록하며, 패키지 취약점을 찾지 않습니다."
+    c: "Guardrails는 모델의 입력과 출력을 필터링합니다."
+    d: "Artifact는 규정 준수 보고서를 제공합니다."

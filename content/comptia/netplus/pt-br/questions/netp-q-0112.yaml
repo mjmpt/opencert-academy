@@ -1,0 +1,16 @@
+id: netp-q-0112
+exam: netplus
+lang: pt-br
+scenario: "Uma equipe precisa medir o throughput real entre dois de seus próprios servidores por um link WAN."
+question: "Qual ferramenta é adequada?"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "Gerador de tom e sonda" }
+  - { id: c, text: "arp" }
+  - { id: d, text: "iperf" }
+explanation:
+  correct: "O iperf gera tráfego entre duas pontas e mede o throughput."
+  wrong:
+    a: "DNS."
+    b: "Rastreamento de cabos."
+    c: "Mapeamento de endereços."

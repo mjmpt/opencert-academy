@@ -1,0 +1,16 @@
+id: a85-q-0023
+exam: hpe6-a85
+lang: es
+scenario: "Una impresora, un portátil y un teléfono del edificio C fallan a la vez. Todos se conectan al mismo switch de acceso."
+question: "¿Qué sugiere el alcance?"
+options:
+  - { id: a, text: "Un único problema en ese switch o en su uplink" }
+  - { id: b, text: "Tres problemas de cliente independientes" }
+  - { id: c, text: "Una caída global de DNS" }
+  - { id: d, text: "Una política RADIUS de un rol" }
+explanation:
+  correct: "Clientes afectados que comparten un switch apuntan a ese switch, su alimentación o su uplink."
+  wrong:
+    b: "El elemento común sugiere una sola causa."
+    c: "Solo fallan equipos de un switch, no toda la red."
+    d: "Están afectados tipos de equipo distintos."

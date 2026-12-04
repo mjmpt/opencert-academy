@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: fr
+scenario: "Personne ne sait quels serveurs sur site communiquent entre eux, et l'équipe doit les regrouper en vagues de migration."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "La découverte Azure Migrate avec l'analyse des dépendances" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Network Watcher sur site" }
+  - { id: d, text: "Deviner à partir des noms de serveurs" }
+explanation:
+  correct: "Azure Migrate découvre les serveurs et cartographie leurs dépendances, afin que les serveurs liés migrent ensemble."
+  wrong:
+    b: "Il fonctionne sur les ressources Azure."
+    c: "Network Watcher fonctionne dans Azure."
+    d: "Ce n'est pas fiable."

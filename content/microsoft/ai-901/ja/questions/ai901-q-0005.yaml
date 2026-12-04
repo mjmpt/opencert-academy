@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: ja
+scenario: "カスタマーサービスのアシスタントは毎回少しずつ異なる言い回しで回答し、会社が望まない創作的な詳細を付け加えることがあります。"
+question: "最も効果的なパラメーターの変更はどれですか。"
+options:
+  - { id: a, text: "max tokens を増やす" }
+  - { id: b, text: "temperature を下げる" }
+  - { id: c, text: "frequency penalty だけを上げる" }
+  - { id: d, text: "システム メッセージを削除する" }
+explanation:
+  correct: "temperature を下げると、出力がより焦点の定まった一貫したものになります。"
+  wrong:
+    a: "それはより長い回答を可能にするだけです。"
+    c: "それは繰り返しを減らすもので、創造性を抑えるものではありません。"
+    d: "それではモデルが従うべきルールがなくなります。"

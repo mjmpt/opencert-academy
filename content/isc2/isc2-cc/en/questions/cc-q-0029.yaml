@@ -1,0 +1,31 @@
+id: cc-q-0029
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a government system, documents carry labels such as Secret, and users have clearances. Users cannot change who may read a document."
+question: "Which access control model is this?"
+options:
+  - { id: a, text: "Discretionary access control" }
+  - { id: b, text: "Role-based access control" }
+  - { id: c, text: "Mandatory access control" }
+  - { id: d, text: "Rule-based access control" }
+answer: [c]
+explanation:
+  correct: "MAC enforces labels and clearances set by the system, and users cannot override them."
+  wrong:
+    a: "In DAC the owner decides."
+    b: "RBAC is based on job roles."
+    d: "That applies rules such as time of day, not labels and clearances."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/mandatory_access_control
+    title: "Mandatory access control (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["mandatory access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

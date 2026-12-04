@@ -1,0 +1,16 @@
+id: aif-q-0037
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa treina do zero seu próprio modelo de fraude com dados de transações."
+question: "Na Generative AI Security Scoping Matrix, onde isso fica e o que significa para a empresa?"
+options:
+  - { id: a, text: "Escopo 1, aplicativo de consumo; o fornecedor cuida da maior parte da segurança" }
+  - { id: b, text: "Escopo 5, modelos treinados por você; a empresa carrega a maior responsabilidade de segurança e governança" }
+  - { id: c, text: "Escopo 3, modelos pré-treinados; a responsabilidade é dividida igualmente" }
+  - { id: d, text: "A matriz não se aplica a treinamento" }
+explanation:
+  correct: "A matriz vai de aplicativos de consumo (escopo 1) a modelos treinados pelo cliente (escopo 5); a responsabilidade do cliente cresce com o escopo."
+  wrong:
+    a: "Esse escopo é usar um serviço público de GenAI."
+    c: "O escopo 3 se apoia em um modelo existente."
+    d: "A matriz cobre modelos treinados pelo cliente."

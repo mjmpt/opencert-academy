@@ -1,0 +1,31 @@
+id: aplus-q-0152
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC shows a ransom note and files on a mapped share are being renamed."
+question: "What should the user do immediately?"
+options:
+  - { id: a, text: "Restart the PC" }
+  - { id: b, text: "Disconnect the PC from the network and call the help desk" }
+  - { id: c, text: "Pay the ransom" }
+  - { id: d, text: "Delete the ransom note" }
+answer: [b]
+explanation:
+  correct: "Containment first: disconnect to stop further encryption."
+  wrong:
+    a: "May lose evidence and spread damage."
+    c: "Not recommended."
+    d: "Loses evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops"
+    checked: 2026-11-24
+    expect: ["malware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

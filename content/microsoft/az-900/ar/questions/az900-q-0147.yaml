@@ -1,0 +1,16 @@
+id: az900-q-0147
+exam: az-900
+lang: ar
+scenario: "يريد محلل معرفة كيف تتدفق البيانات من قاعدة بيانات المصدر عبر مسارات النقل إلى لوحة المؤشرات."
+question: "ما هي ميزة Purview التي تظهر ذلك؟"
+options:
+  - { id: a, text: "أقفال الموارد" }
+  - { id: b, text: "تتبع أصل البيانات (Data lineage)" }
+  - { id: c, text: "درجة الأمان" }
+  - { id: d, text: "حاسبة الأسعار" }
+explanation:
+  correct: "يُظهر تتبع أصل البيانات (Lineage) في Purview مصدر البيانات وكيفية انتقالها."
+  wrong:
+    a: "غير ذي صلة."
+    c: "خدمة Defender for Cloud."
+    d: "تقديرات التكلفة."

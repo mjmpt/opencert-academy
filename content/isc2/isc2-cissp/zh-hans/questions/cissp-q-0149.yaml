@@ -1,0 +1,16 @@
+id: cissp-q-0149
+exam: isc2-cissp
+lang: zh-hans
+scenario: "攻击者测量智能卡完成每一次签名操作所需的时间，并根据时间差异恢复出私钥。"
+question: "这属于哪一种攻击类型？"
+options:
+  - { id: a, text: "暴力破解（Brute force）" }
+  - { id: b, text: "生日攻击（Birthday attack）" }
+  - { id: c, text: "重放攻击（Replay attack）" }
+  - { id: d, text: "旁路攻击（Side-channel attack）" }
+explanation:
+  correct: "旁路攻击利用时间、功耗或辐射等物理效应，而不是算法数学本身的弱点。"
+  wrong:
+    a: "它并不是逐一尝试每一个密钥。"
+    b: "这是哈希碰撞攻击。"
+    c: "它重复使用截获的消息。"

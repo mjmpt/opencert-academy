@@ -1,0 +1,16 @@
+id: sc200-q-0007
+exam: sc-200
+lang: de
+scenario: "Jeder neue Sentinel-Vorfall aus einer bestimmten Analyseregel muss ohne Code dem Identitätsteam zugewiesen und mit einem Tag versehen werden."
+question: "Was sollte der Analyst erstellen?"
+options:
+  - { id: a, text: "Eine Automatisierungsregel, die beim Erstellen eines Vorfalls ausgelöst wird" }
+  - { id: b, text: "Ein Playbook, das in Logic Apps erstellt wurde" }
+  - { id: c, text: "Eine Watchlist" }
+  - { id: d, text: "Eine Arbeitsmappe" }
+explanation:
+  correct: "Automatisierungsregeln können beim Erstellen eines Vorfalls Verantwortliche zuweisen, den Status ändern und Tags setzen. Für komplexere Aufgaben können sie Playbooks aufrufen."
+  wrong:
+    b: "Funktioniert, braucht aber eine Logic App für eine Aufgabe, die Automatisierungsregeln von sich aus erledigen."
+    c: "Speichert Referenzdaten."
+    d: "Visualisiert Daten."

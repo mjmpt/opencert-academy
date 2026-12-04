@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: es
+scenario: "Una aplicación web de App Service debe seguir disponible si falla una zona."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Un plan Premium con redundancia de zona habilitada y instancias suficientes" }
+  - { id: b, text: "Un plan Free" }
+  - { id: c, text: "Una única instancia en Standard" }
+  - { id: d, text: "Solo ranuras de implementación" }
+explanation:
+  correct: "Los planes Premium de App Service admiten redundancia de zona, que reparte las instancias entre zonas."
+  wrong:
+    b: "No ofrece SLA ni redundancia de zona."
+    c: "Es una única instancia."
+    d: "Las ranuras ayudan a las versiones, no a los fallos de zona."

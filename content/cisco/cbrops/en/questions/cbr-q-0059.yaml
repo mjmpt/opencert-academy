@@ -1,0 +1,31 @@
+id: cbr-q-0059
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sandbox report for a PDF shows: no child processes, no network activity, no dropped files, verdict clean. The PDF came from a known attacker domain."
+question: "What is the best conclusion?"
+options:
+  - { id: a, text: "The file is safe and can be released" }
+  - { id: b, text: "The sample may have evaded the sandbox; keep it blocked and analyze further" }
+  - { id: c, text: "The sandbox is broken" }
+  - { id: d, text: "PDFs cannot carry malware" }
+answer: [b]
+explanation:
+  correct: "Malware can detect sandboxes, wait or need user action. With strong other indicators, a clean verdict needs more analysis."
+  wrong:
+    a: "A clean result is not proof of safety."
+    c: "There is no sign of a fault."
+    d: "They can."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/sandbox
+    title: "Sandbox (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["sandbox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

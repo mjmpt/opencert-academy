@@ -1,0 +1,16 @@
+id: cc-q-0119
+exam: isc2-cc
+lang: de
+scenario: "Protokolle von Servern, Firewalls und Identitätssystemen werden zentral gesammelt und korreliert, um Warnmeldungen auszulösen."
+question: "Welches System übernimmt diese Aufgabe?"
+options:
+  - { id: a, text: "SIEM" }
+  - { id: b, text: "DLP" }
+  - { id: c, text: "NAC" }
+  - { id: d, text: "CMDB" }
+explanation:
+  correct: "Ein SIEM sammelt und korreliert Protokolldaten und löst entsprechende Warnmeldungen aus."
+  wrong:
+    b: "DLP blockiert den Abfluss sensibler Daten."
+    c: "NAC steuert die Zulassung von Geräten zum Netzwerk."
+    d: "Eine CMDB verwaltet Asset-Datensätze."

@@ -1,0 +1,31 @@
+id: cissp-q-0184
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank wants a published, testable list of security requirements to verify a web application before launch."
+question: "Which standard fits best?"
+options:
+  - { id: a, text: "OWASP Top 10" }
+  - { id: b, text: "OWASP Application Security Verification Standard" }
+  - { id: c, text: "ISO 9001" }
+  - { id: d, text: "FIPS 199" }
+answer: [b]
+explanation:
+  correct: "ASVS lists verifiable requirements at three levels, so testers can show which were met."
+  wrong:
+    a: "An awareness list, not a full verification standard."
+    c: "Quality management."
+    d: "Categorization, not app testing."
+sources:
+  - url: https://owasp.org/www-project-application-security-verification-standard/
+    title: "Application Security Verification Standard (OWASP ASVS)"
+    checked: 2026-11-26
+    expect: ["verification standard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

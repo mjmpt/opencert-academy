@@ -1,0 +1,23 @@
+id: az900-q-0054
+exam: az-900
+lang: de
+scenario: >
+  Eine gemeinnützige Organisation hat ein von ihrem Vorstand festgelegtes monatliches Azure-Limit.
+  Der Schatzmeister möchte eine E-Mail erhalten, wenn die tatsächlichen Ausgaben 80 Prozent dieses Limits
+  erreichen, und eine weitere, wenn die Prognose besagt, dass der Monat das Limit überschreitet.
+question: >
+  Was sollte der Administrator konfigurieren?
+options:
+  - { id: a, text: "Ein Budget mit Alarmbedingungen in Microsoft Cost Management" }
+  - { id: b, text: "Eine ReadOnly-Sperre für das Abonnement" }
+  - { id: c, text: "Eine Azure Policy, die teure VM-Größen ablehnt" }
+  - { id: d, text: "Eine Schätzung im Preisrechner" }
+answer: [a]
+explanation:
+  correct: >
+    Budgets in Cost Management verfolgen die Ausgaben für einen Bereich und senden Benachrichtigungen,
+    wenn tatsächliche oder prognostizierte Kosten die von Ihnen festgelegten Schwellenwerte wie 80 und 100 Prozent überschreiten.
+  wrong:
+    b: Eine ReadOnly-Sperre blockiert Änderungen an Ressourcen. Sie überwacht keine Ausgaben.
+    c: Eine Richtlinie kann einschränken, was erstellt wird, sendet jedoch keine Ausgabenwarnungen.
+    d: Der Preisrechner schätzt Kosten vor der Bereitstellung. Er verfolgt keine tatsächlichen Ausgaben.

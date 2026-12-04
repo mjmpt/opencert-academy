@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: fr
+scenario: "Les données des clients doivent être traitées uniquement dans l'UE, mais l'application a besoin d'une bonne capacité."
+question: "Quel type de déploiement convient ?"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "Batch dans n'importe quelle région" }
+  - { id: c, text: "Terrain de jeu pour développeurs uniquement" }
+  - { id: d, text: "Data zone standard dans une région UE" }
+explanation:
+  correct: "Les déploiements data zone maintiennent le traitement dans une zone géographique, comme l'UE."
+  wrong:
+    a: "Il peut traiter les données n'importe où."
+    b: "L'emplacement des données n'est pas contrôlé."
+    c: "Ce n'est pas un type de déploiement."

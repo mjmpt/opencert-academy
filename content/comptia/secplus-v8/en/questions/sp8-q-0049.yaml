@@ -1,0 +1,31 @@
+id: sp8-q-0049
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The incident team gathers in a meeting room to walk through how it would respond to a hypothetical data breach, without touching systems."
+question: "What is this exercise?"
+options:
+  - { id: a, text: "Tabletop exercise" }
+  - { id: b, text: "Penetration test" }
+  - { id: c, text: "Failover test" }
+  - { id: d, text: "Threat hunt" }
+answer: [a]
+explanation:
+  correct: "A tabletop exercise is a discussion-based walkthrough of a scenario."
+  wrong:
+    b: "A pentest attacks real systems."
+    c: "That switches to backup systems."
+    d: "That searches real data for attackers."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations (NIST)"
+    checked: 2026-11-22
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

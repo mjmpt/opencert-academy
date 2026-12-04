@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: de
+scenario: "Ein Assistent muss vor der Antwort an Kunden den Reparaturstatus im System des Geschäfts abfragen."
+question: "Was sollte der Entwickler in Foundry erstellen?"
+options:
+  - { id: a, text: "Einen Prompt-Agenten in Foundry Agent Service mit einem Tool, das die Reparaturstatus-API aufruft" }
+  - { id: b, text: "Eine Chat-Bereitstellung mit einer längeren Systemmeldung" }
+  - { id: c, text: "Ein Embedding-Modell" }
+  - { id: d, text: "Eine Batch-Bereitstellung" }
+explanation:
+  correct: "Agenten nutzen Tools wie benutzerdefinierte Funktionen, OpenAPI oder MCP-Tools, um Aktionen auszuführen und Daten abzurufen."
+  wrong:
+    b: "Text allein kann das System nicht abfragen."
+    c: "Embeddings rufen keine APIs auf."
+    d: "Batch ist für Offline-Aufträge gedacht."

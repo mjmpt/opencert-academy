@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: ko
+scenario: "IT 팀은 지난달 민감한 SharePoint 사이트의 파일을 누가 열고 다운로드했는지 확인해야 합니다."
+question: "어떤 솔루션이 이 기록을 제공합니까?"
+options:
+  - { id: a, text: "규정 준수 점수" }
+  - { id: b, text: "민감도 레이블" }
+  - { id: c, text: "조건부 액세스" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Audit는 파일 접근과 다운로드 같은 사용자 및 관리자 활동을 통합 감사 로그에 기록합니다."
+  wrong:
+    a: "진행률을 측정하는 지표입니다."
+    b: "콘텐츠를 분류하는 기능입니다."
+    c: "로그인 시점의 접근 결정을 내리는 기능입니다."

@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: zh-hans
+scenario: "一个聊天客户端必须在不存储 API 密钥的情况下调用 Foundry 部署。"
+question: "哪种方法合适？"
+options:
+  - { id: a, text: "在源代码中硬编码密钥" }
+  - { id: b, text: "将 DefaultAzureCredential 与具有项目角色的托管标识一起使用" }
+  - { id: c, text: "通过电子邮件把密钥发给开发人员" }
+  - { id: d, text: "将密钥存储在公共存储库中" }
+explanation:
+  correct: "使用托管标识的 Entra ID 消除了对密钥的需求。"
+  wrong:
+    a: "不安全。"
+    c: "不安全。"
+    d: "不安全。"

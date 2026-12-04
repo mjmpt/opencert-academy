@@ -1,0 +1,16 @@
+id: az900-q-0101
+exam: az-900
+lang: fr
+scenario: "Un architecte conçoit une hiérarchie de groupes d'administration profonde."
+options:
+  - { id: a, text: "Deux" }
+  - { id: b, text: "Illimité" }
+  - { id: c, text: "Six" }
+  - { id: d, text: "Douze" }
+question: "Combien de niveaux de profondeur sont pris en charge, sans compter le niveau racine et les abonnements ?"
+explanation:
+  correct: "Une arborescence de groupes d'administration prend en charge jusqu'à six niveaux de profondeur, en excluant les niveaux racine et abonnement."
+  wrong:
+    a: "Trop bas."
+    b: "Il y a une limite."
+    d: "Trop haut."

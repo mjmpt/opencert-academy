@@ -1,0 +1,31 @@
+id: sc900-q-0025
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants to see how its Azure resources measure against ISO 27001 controls."
+question: "Where in Defender for Cloud can this be tracked?"
+options:
+  - { id: a, text: "The Service Trust Portal" }
+  - { id: b, text: "The regulatory compliance dashboard with the ISO 27001 standard assigned" }
+  - { id: c, text: "Microsoft Sentinel workbooks only" }
+  - { id: d, text: "Access reviews" }
+answer: [b]
+explanation:
+  correct: "Assigning security standards in Defender for Cloud shows control-by-control status in the regulatory compliance dashboard."
+  wrong:
+    a: "Holds Microsoft's own reports."
+    c: "Not the posture-against-standard view."
+    d: "Identity governance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management
+    title: "Cloud security posture management (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["posture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

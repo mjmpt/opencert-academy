@@ -1,0 +1,31 @@
+id: cbr-q-0028
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host connects to a known TOR entry node. The SOC wants to know which website the user visited."
+question: "What can the SOC see?"
+options:
+  - { id: a, text: "The final website, because TOR only hides the user" }
+  - { id: b, text: "The website and the page contents" }
+  - { id: c, text: "Only the connection to the entry node, not the final destination" }
+  - { id: d, text: "Nothing, because TOR traffic is invisible on the network" }
+answer: [c]
+explanation:
+  correct: "TOR wraps traffic in layered encryption across relays. Local sensors see a connection to the first relay only."
+  wrong:
+    a: "TOR hides the destination from local observers too."
+    b: "Traffic to the entry node is encrypted."
+    d: "The connection to the entry node is visible."
+sources:
+  - url: https://attack.mitre.org/techniques/T1090/
+    title: "Proxy, technique T1090 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

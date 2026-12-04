@@ -1,0 +1,31 @@
+id: netp-q-0030
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host has the address 192.168.10.77/28."
+question: "What is its network address?"
+options:
+  - { id: a, text: "192.168.10.64" }
+  - { id: b, text: "192.168.10.72" }
+  - { id: c, text: "192.168.10.0" }
+  - { id: d, text: "192.168.10.80" }
+answer: [a]
+explanation:
+  correct: "/28 blocks step by 16: .64 to .79 contains .77."
+  wrong:
+    b: "Not a /28 boundary."
+    c: "That is the /24 network."
+    d: "Next subnet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, CIDR"
+    checked: 2026-11-24
+    expect: ["prefix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

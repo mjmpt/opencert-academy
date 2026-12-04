@@ -1,0 +1,16 @@
+id: az900-q-0122
+exam: az-900
+lang: it
+scenario: "Un file server di filiale deve mantenere una cache locale mentre la copia principale della condivisione risiede in Azure, sincronizzata bidirezionalmente."
+question: "Quale strumento è adatto?"
+options:
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Storage Explorer" }
+explanation:
+  correct: "Azure File Sync sincronizza Windows Server con una condivisione file di Azure e può spostare i file meno recenti nel cloud."
+  wrong:
+    b: "Copia unidirezionale per singola esecuzione."
+    c: "Trasferimento offline."
+    d: "Strumento grafico manuale."

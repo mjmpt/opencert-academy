@@ -1,0 +1,16 @@
+id: clf-q-0080
+exam: clf-c02
+lang: es
+scenario: "Una empresa quiere un centro de contacto en la nube para voz y chat que pague por uso, sin comprar hardware telefónico."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+explanation:
+  correct: "Amazon Connect es un centro de contacto en la nube para voz y chat con precios de pago por uso."
+  wrong:
+    a: "Escritorios virtuales."
+    b: "Conecta dispositivos."
+    d: "Enruta eventos."

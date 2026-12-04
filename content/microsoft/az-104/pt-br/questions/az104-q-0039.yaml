@@ -1,0 +1,16 @@
+id: az104-q-0039
+exam: az-104
+lang: pt-br
+scenario: "Todo o tráfego que sai de uma sub-rede de aplicativo precisa passar por um dispositivo de firewall em 10.0.1.4."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Uma tabela de rotas com uma rota para o próximo salto do tipo Dispositivo virtual em 10.0.1.4, associada à sub-rede" }
+  - { id: b, text: "Uma regra de NSG com destino 10.0.1.4" }
+  - { id: c, text: "Uma zona DNS privada" }
+  - { id: d, text: "Um IP público somente no firewall" }
+explanation:
+  correct: "As rotas definidas pelo usuário substituem as rotas do sistema; o próximo salto do dispositivo virtual envia o tráfego pelo firewall."
+  wrong:
+    b: "Os NSGs filtram; não roteiam."
+    c: "Serve somente para resolução de nomes."
+    d: "Não direciona o tráfego."

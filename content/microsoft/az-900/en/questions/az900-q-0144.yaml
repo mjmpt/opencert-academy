@@ -1,0 +1,31 @@
+id: az900-q-0144
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance wants to split the Azure bill by department."
+question: "What should be applied to resources?"
+options:
+  - { id: a, text: "Resource locks" }
+  - { id: b, text: "Tags such as Department=Sales" }
+  - { id: c, text: "Availability zones" }
+  - { id: d, text: "Private endpoints" }
+answer: [b]
+explanation:
+  correct: "Tags are name and value pairs that cost analysis can group by."
+  wrong:
+    a: "No reporting effect."
+    c: "Resilience."
+    d: "Networking."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources
+    title: "Use tags to organize your Azure resources (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["tags"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

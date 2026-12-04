@@ -1,0 +1,16 @@
+id: cdl-q-0073
+exam: gcp-cdl
+lang: ja
+scenario: "チームは、30日間で注文のリクエストの99.9%が500ミリ秒以内に成功するという目標を設定します。"
+question: "この目標は何と呼ばれますか。"
+options:
+  - { id: a, text: "サービスレベル目標（SLO）" }
+  - { id: b, text: "サービスレベル契約（SLA）" }
+  - { id: c, text: "サービスレベル指標（SLI）" }
+  - { id: d, text: "エラーレポート" }
+explanation:
+  correct: "SLO は、一定期間における SLI の目標値です。100%未満の差分がエラーバジェットになります。"
+  wrong:
+    b: "SLA は、結果を伴う顧客との契約です。"
+    c: "SLI は、目標ではなく、測定そのものです。"
+    d: "Error Reporting は、アプリケーションのエラーをグループ化します。"

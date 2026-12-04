@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: ko
+scenario: "규정 준수 요구 사항에 따라 방화벽 로그를 7년 동안 보관해야 하지만 분석가는 최근 90일 데이터만 쿼리하며 Analytics 계층 비용이 너무 높습니다."
+question: "가장 비용 효율적인 방법은 무엇입니까?"
+options:
+  - { id: a, text: "Analytics 계층에는 90일을 유지하고 전체 보존 기간은 Data lake 계층에 보관합니다." }
+  - { id: b, text: "Analytics 계층에 7년을 보관합니다." }
+  - { id: c, text: "90일 이후 방화벽 로그를 삭제합니다." }
+  - { id: d, text: "통합 문서로 로그를 내보냅니다." }
+explanation:
+  correct: "Sentinel Data lake 계층은 장기 보존(최대 12년)을 위해 데이터를 저렴하게 저장하는 반면, Analytics 계층은 탐지용 최신 데이터를 보관합니다."
+  wrong:
+    b: "비용이 가장 높습니다."
+    c: "규정 준수 요건을 충족하지 못합니다."
+    d: "통합 문서는 데이터를 저장하지 않습니다."

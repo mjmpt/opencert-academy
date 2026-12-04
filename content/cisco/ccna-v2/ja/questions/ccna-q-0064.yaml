@@ -1,0 +1,16 @@
+id: ccna-q-0064
+exam: ccna-v2
+lang: ja
+scenario: "ルーターが logging trap warnings で設定されています。"
+question: "どの重大度が syslog サーバに送られますか。"
+options:
+  - { id: a, text: "レベル 4 だけ" }
+  - { id: b, text: "レベル 4 から 7" }
+  - { id: c, text: "レベル 5 から 7" }
+  - { id: d, text: "レベル 0 から 4" }
+explanation:
+  correct: "warnings (4) を設定すると、レベル 4 とそれより重大なすべてのレベル、つまり 0 から 4 が送られます。"
+  wrong:
+    a: "あるレベルには、それより重大なすべてのレベルが含まれます。"
+    b: "数字が大きいほど重大度が低く、除外されます。"
+    c: "それらは重大度が低いものです。"

@@ -1,0 +1,16 @@
+id: netp-q-0046
+exam: netplus
+lang: pt-br
+scenario: "Alguém conectou duas tomadas de parede com um cabo, e a rede do andar entrou em colapso com uma tempestade de broadcast."
+question: "Qual recurso deveria ter evitado isso?"
+options:
+  - { id: a, text: "DHCP snooping" }
+  - { id: b, text: "Espelhamento de porta" }
+  - { id: c, text: "Quadros jumbo" }
+  - { id: d, text: "Spanning tree, com BPDU guard nas portas de borda" }
+explanation:
+  correct: "O STP bloqueia caminhos redundantes, e o BPDU guard desativa as portas que recebem mensagens de switches."
+  wrong:
+    a: "Impede servidores DHCP falsos."
+    b: "Copia o tráfego."
+    c: "MTU maior."

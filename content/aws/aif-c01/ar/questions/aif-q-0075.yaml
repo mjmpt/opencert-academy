@@ -1,0 +1,17 @@
+id: aif-q-0075
+exam: aif-c01
+lang: ar
+scenario: "تنص السياسة على أن الاستدعاءات الصادرة من تطبيق في شبكة افتراضية خاصة (VPC) إلى Amazon Bedrock يجب ألا تعبر شبكة الإنترنت العامة."
+question: "ما الذي يجب على الفريق استخدامه؟"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "نقاط نهاية VPC للواجهة مع AWS PrivateLink" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+answer: [b]
+explanation:
+  correct: "تمنح نقاط نهاية الواجهة في AWS PrivateLink اتصالاً خاصًا من VPC إلى Amazon Bedrock دون استخدام الإنترنت العام."
+  wrong:
+    a: "يكشف Inspector عن ثغرات البرمجيات."
+    c: "يوفر Artifact تقارير الامتثال."
+    d: "Polly مخصص لتحويل النص إلى كلام."

@@ -1,0 +1,31 @@
+id: cdl-q-0036
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company launches a customer chatbot built on a large language model and wants to screen prompts and responses for prompt injection and sensitive data leaks."
+question: "Which product is designed for this?"
+options:
+  - { id: a, text: "Cloud Armor" }
+  - { id: b, text: "Identity-Aware Proxy" }
+  - { id: c, text: "Model Armor" }
+  - { id: d, text: "Cloud Interconnect" }
+answer: [c]
+explanation:
+  correct: "Model Armor screens LLM prompts and responses for risks such as prompt injection, harmful content and data leakage."
+  wrong:
+    a: "Cloud Armor filters web traffic at the edge, not LLM prompts and responses."
+    b: "IAP controls who reaches an app."
+    d: "Interconnect is network connectivity."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Model Armor", "prompt injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

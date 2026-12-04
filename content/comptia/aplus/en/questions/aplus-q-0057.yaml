@@ -1,0 +1,31 @@
+id: aplus-q-0057
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A logistics office must print multipart carbon-copy delivery forms."
+question: "Which printer type is required?"
+options:
+  - { id: a, text: "Inkjet" }
+  - { id: b, text: "Impact (dot-matrix)" }
+  - { id: c, text: "Laser" }
+  - { id: d, text: "Direct thermal" }
+answer: [b]
+explanation:
+  correct: "Impact printers strike through multipart forms."
+  wrong:
+    a: "Does not strike the paper."
+    c: "Does not strike the paper."
+    d: "Needs special paper."
+sources:
+  - url: https://environment.ec.europa.eu/topics/waste-and-recycling/waste-electrical-and-electronic-equipment-weee_en
+    title: "Waste from electrical and electronic equipment (European Commission)"
+    checked: 2026-11-24
+    expect: ["weee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

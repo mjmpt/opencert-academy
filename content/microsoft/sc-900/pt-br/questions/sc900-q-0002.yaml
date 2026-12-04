@@ -1,0 +1,16 @@
+id: sc900-q-0002
+exam: sc-900
+lang: pt-br
+scenario: "Uma equipe de segurança decide avaliar cada solicitação de acesso usando identidade, integridade do dispositivo e local, em vez de confiar em tudo o que está dentro da rede corporativa."
+question: "Qual princípio do Zero Trust é este?"
+options:
+  - { id: a, text: "Verificar explicitamente" }
+  - { id: b, text: "Usar acesso de privilégio mínimo" }
+  - { id: c, text: "Presumir a violação" }
+  - { id: d, text: "Defesa em profundidade" }
+explanation:
+  correct: "Verificar explicitamente significa sempre autenticar e autorizar com base em todos os sinais disponíveis."
+  wrong:
+    b: "Isso limita o que é concedido, não como as solicitações são verificadas."
+    c: "Isso foca em limitar o raio de impacto e detectar."
+    d: "É uma estratégia em camadas, não o nome de um princípio do Zero Trust."

@@ -1,0 +1,31 @@
+id: cbr-q-0032
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On the office LAN, the ARP table of several PCs shows the default gateway IP mapped to the MAC address of a desktop in the meeting room. Users get certificate warnings."
+question: "What is happening?"
+options:
+  - { id: a, text: "A man-in-the-middle attack using ARP spoofing" }
+  - { id: b, text: "A volumetric DDoS" }
+  - { id: c, text: "A buffer overflow on the gateway" }
+  - { id: d, text: "Normal ARP cache aging" }
+answer: [a]
+explanation:
+  correct: "Forged ARP replies make hosts send gateway traffic to the attacker, who can read or change it: man-in-the-middle."
+  wrong:
+    b: "No flood is described."
+    c: "The gateway is not crashing."
+    d: "Aging would not map the gateway to a desktop."
+sources:
+  - url: https://attack.mitre.org/techniques/T1557/
+    title: "Adversary-in-the-Middle, technique T1557 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["adversary-in-the-middle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0046
+exam: isc2-cc
+lang: es
+scenario: "El personal informa que los archivos de una unidad compartida se están cifrando y que aparecen notas de rescate."
+question: "Tras confirmar el incidente, ¿cuál es la primera prioridad del equipo de respuesta?"
+options:
+  - { id: a, text: "Restaurar todos los archivos desde la copia de seguridad" }
+  - { id: b, text: "Redactar el informe de lecciones aprendidas" }
+  - { id: c, text: "Contener la propagación aislando los sistemas afectados" }
+  - { id: d, text: "Borrar las notas de rescate" }
+explanation:
+  correct: "La contención va antes de la erradicación y la recuperación. Aísle los sistemas infectados de la red para detener la propagación."
+  wrong:
+    a: "Restaurar antes de contener arriesga una nueva infección."
+    b: "Eso va al final."
+    d: "Eso destruye evidencia y no detiene la propagación."

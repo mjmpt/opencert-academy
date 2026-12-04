@@ -1,0 +1,16 @@
+id: az900-q-0090
+exam: az-900
+lang: fr
+scenario: "Une agence fédérale américaine a besoin d'un environnement Azure exploité par du personnel américain habilité et isolé du cloud public."
+question: "Que doit-elle utiliser ?"
+options:
+  - { id: a, text: "Une paire de régions aux États-Unis" }
+  - { id: b, text: "Une zone de disponibilité" }
+  - { id: c, text: "Azure exploité par 21Vianet" }
+  - { id: d, text: "Azure Government" }
+explanation:
+  correct: "Azure Government est un cloud souverain destiné aux agences gouvernementales américaines et à leurs partenaires."
+  wrong:
+    a: "Toujours le cloud public Azure."
+    b: "Au sein d'une région publique."
+    c: "Pour la Chine."

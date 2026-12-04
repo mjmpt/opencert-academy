@@ -1,0 +1,16 @@
+id: cdl-q-0003
+exam: gcp-cdl
+lang: fr
+scenario: "Un assureur déploie un système d'IA qui lit une demande de sinistre entrante, vérifie les conditions de la police dans un autre système, puis rédige et envoie une réponse qu'une personne doit approuver."
+question: "De quel type d'IA s'agit-il ?"
+options:
+  - { id: a, text: "IA agentique" }
+  - { id: b, text: "Business intelligence" }
+  - { id: c, text: "Automatisation à base de règles" }
+  - { id: d, text: "Entrepôt de données" }
+explanation:
+  correct: "L'IA agentique planifie des étapes et agit avec des outils pour atteindre un objectif, par exemple lire une demande, vérifier une police et rédiger une réponse."
+  wrong:
+    b: "La BI produit des rapports et des tableaux de bord ; elle ne planifie pas et n'agit pas."
+    c: "Des règles fixes ne planifient pas d'étapes et n'utilisent pas d'outils à travers plusieurs systèmes pour atteindre un objectif."
+    d: "Un entrepôt de données stocke des données pour l'analyse."

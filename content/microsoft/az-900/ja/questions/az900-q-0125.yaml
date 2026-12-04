@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: ja
+scenario: "企業が、Azureから自社のデータセンターへ大量のデータをエクスポートする必要があります。"
+question: "物理的にこれを行えるオプションはどれですか。"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "アーカイブ層" }
+explanation:
+  correct: "Data Boxは、AzureへのインポートとAzureからのエクスポートの両方をサポートしています。"
+  wrong:
+    a: "ワークロードをAzureに移行します。"
+    b: "ネットワーク経由の同期です。"
+    d: "ストレージ層です。"

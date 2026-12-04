@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: ja
+scenario: "キー コンテナーからのリソース ログが Log Analytics に表示されません。"
+question: "何が不足していますか。"
+options:
+  - { id: a, text: "ログをワークスペースに送信する診断設定" }
+  - { id: b, text: "アクション グループ" }
+  - { id: c, text: "予算" }
+  - { id: d, text: "デプロイ スロット" }
+explanation:
+  correct: "リソース ログは、診断設定によって送信先にルーティングされた後にのみ収集されます。"
+  wrong:
+    b: "通知のみに使用します。"
+    c: "コスト アラート用です。"
+    d: "App Service の機能です。"

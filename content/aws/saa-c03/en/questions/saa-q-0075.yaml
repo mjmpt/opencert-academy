@@ -1,0 +1,31 @@
+id: saa-q-0075
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DynamoDB table has steady, predictable traffic around the clock."
+question: "Which capacity choice is usually cheapest?"
+options:
+  - { id: a, text: "On-demand mode" }
+  - { id: b, text: "Provisioned capacity with auto scaling, plus reserved capacity" }
+  - { id: c, text: "A larger table class" }
+  - { id: d, text: "DAX only" }
+answer: [b]
+explanation:
+  correct: "Provisioned capacity is cheaper for predictable load."
+  wrong:
+    a: "Better for unpredictable traffic."
+    c: "Not a capacity mode."
+    d: "A cache, not capacity."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB throughput capacity"
+    checked: 2026-11-24
+    expect: ["provisioned"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

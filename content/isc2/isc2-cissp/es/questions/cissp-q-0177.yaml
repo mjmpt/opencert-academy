@@ -1,0 +1,16 @@
+id: cissp-q-0177
+exam: isc2-cissp
+lang: es
+scenario: "Tras una inundación, el equipo de DR ha restaurado los sistemas en el sitio alternativo."
+question: "Al volver al sitio principal, ¿qué se restaura normalmente primero?"
+options:
+  - { id: a, text: "Los sistemas más críticos primero" }
+  - { id: b, text: "Todos los sistemas a la vez" }
+  - { id: c, text: "Lo que sea más fácil" }
+  - { id: d, text: "Los sistemas menos críticos primero, para demostrar que el sitio funciona antes de mover los críticos" }
+explanation:
+  correct: "Al volver a la operación normal, los sistemas menos críticos se trasladan primero, para comprobar el sitio principal antes de que vuelvan los servicios críticos."
+  wrong:
+    a: "Ese es el orden en el sitio alternativo."
+    b: "Es arriesgado y difícil de verificar."
+    c: "No es un enfoque planificado."

@@ -1,0 +1,16 @@
+id: ace-q-0049
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma equipe quer rodar contêineres sem gerenciar servidores ou clusters, escalando até zero quando ocioso."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Grupos de instâncias gerenciados do Compute Engine" }
+  - { id: d, text: "Bare Metal Solution" }
+explanation:
+  correct: "O Cloud Run executa contêineres sem servidor e pode escalar até zero."
+  wrong:
+    a: "Você gerencia os pools de nós."
+    c: "São VMs para gerenciar."
+    d: "Servidores dedicados."

@@ -1,0 +1,16 @@
+id: clf-q-0082
+exam: clf-c02
+lang: ja
+scenario: "プロジェクトの承認前に、マネージャーがまだ存在しないアーキテクチャの月額コスト見積もりを必要としています。"
+question: "どのツールが適していますか。"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost Explorer" }
+  - { id: c, text: "AWS Cost and Usage Report" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Pricing Calculatorは、リソースを作成する前に計画中のアーキテクチャのコスト見積もりを作成します。"
+  wrong:
+    b: "AWS Cost Explorerはすでに発生したコストを分析するツールです。"
+    c: "AWS Cost and Usage Reportは実際の使用量に関する明細データを提供します。"
+    d: "AWS Trusted Advisorは既存リソースに対する推奨事項を提供します。"

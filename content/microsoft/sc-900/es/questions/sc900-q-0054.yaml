@@ -1,0 +1,16 @@
+id: sc900-q-0054
+exam: sc-900
+lang: es
+scenario: "Los registros de ensayos clínicos deben conservarse 25 años después del cierre del ensayo y no pueden editarse ni borrarse."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "Una directiva de DLP" }
+  - { id: b, text: "Una directiva de Conditional Access" }
+  - { id: c, text: "Una etiqueta de confidencialidad solo con marca de agua" }
+  - { id: d, text: "Una etiqueta de retención que declara los elementos como registros, con retención basada en eventos" }
+explanation:
+  correct: "Las etiquetas de registro con retención basada en eventos bloquean y conservan los elementos durante el periodo exigido."
+  wrong:
+    a: "Evita el uso compartido, no la retención."
+    b: "Controla el inicio de sesión."
+    c: "Marca el contenido, sin retención."

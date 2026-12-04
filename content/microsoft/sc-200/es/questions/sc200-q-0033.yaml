@@ -1,0 +1,16 @@
+id: sc200-q-0033
+exam: sc-200
+lang: es
+scenario: "Defender for Cloud genera una alerta de que se accedió a una cuenta de almacenamiento desde un nodo de salida de Tor y se leyeron grandes cantidades de datos."
+question: "¿De dónde procede esta alerta?"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "Un plan de protección de cargas de trabajo de Defender for Cloud (Defender for Storage)" }
+explanation:
+  correct: "Los planes de protección de cargas de trabajo de Defender for Cloud detectan amenazas contra recursos de Azure como almacenamiento, servidores y bases de datos."
+  wrong:
+    a: "Protección del correo electrónico."
+    b: "Actividad de Microsoft 365."
+    c: "Protección de dispositivos."

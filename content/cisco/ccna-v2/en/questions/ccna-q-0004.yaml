@@ -1,0 +1,31 @@
+id: ccna-q-0004
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team compares virtual machines and containers for a new microservice."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "Containers each include a full guest operating system" }
+  - { id: b, text: "VMs start faster than containers" }
+  - { id: c, text: "Containers require a type 2 hypervisor" }
+  - { id: d, text: "Containers share the host operating system kernel" }
+answer: [d]
+explanation:
+  correct: "Containers package an application and its dependencies and share the host kernel, which makes them lighter than VMs."
+  wrong:
+    a: "That describes VMs."
+    b: "Containers usually start in seconds."
+    c: "Containers run on a container runtime."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/190/final
+    title: "SP 800-190, Application Container Security Guide (NIST)"
+    checked: 2026-11-22
+    expect: ["container"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

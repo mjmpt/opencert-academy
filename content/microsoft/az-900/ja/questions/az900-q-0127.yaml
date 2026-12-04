@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: ja
+scenario: "Azure VMに移行された古いアプリには、ドメイン参加、LDAP、およびKerberosが必要ですが、チームはドメインコントローラーを実行したくありません。"
+question: "何を使用すべきですか。"
+options:
+  - { id: a, text: "条件付きアクセス" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra Domain Servicesは、従来のAD機能を備えた管理されたドメインを提供します。"
+  wrong:
+    a: "サインインポリシーです。"
+    b: "外部ユーザー向けです。"
+    d: "リソース権限です。"

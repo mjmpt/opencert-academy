@@ -1,0 +1,31 @@
+id: clf-q-0080
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants a cloud contact center for voice and chat that it pays for by use, without buying phone hardware."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+answer: [c]
+explanation:
+  correct: "Amazon Connect is a cloud contact center for voice and chat with pay-as-you-go pricing."
+  wrong:
+    a: "Virtual desktops."
+    b: "Connects devices."
+    d: "Routes events."
+sources:
+  - url: https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html
+    title: "What is Amazon Connect? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["contact center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

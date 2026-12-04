@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: it
+scenario: "Gli analisti di business hanno bisogno di dashboard interattive sui dati di vendita curati."
+question: "Cosa dovrebbe includere la soluzione?"
+options:
+  - { id: a, text: "Un warehouse o un lakehouse con un modello semantico e report di Power BI" }
+  - { id: b, text: "File CSV grezzi inviati via email ogni settimana" }
+  - { id: c, text: "Sottoscrizioni di Event Grid" }
+  - { id: d, text: "Un prodotto di API Management" }
+explanation:
+  correct: "I dati curati in un warehouse o in un lakehouse, con un modello semantico, supportano la BI interattiva."
+  wrong:
+    b: "Non è interattivo."
+    c: "Instradamento di eventi."
+    d: "Pubblicazione di API."

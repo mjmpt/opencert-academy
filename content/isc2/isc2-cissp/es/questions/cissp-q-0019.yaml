@@ -1,0 +1,16 @@
+id: cissp-q-0019
+exam: isc2-cissp
+lang: es
+scenario: "Durante una revisión de diseño, el equipo enumera las amenazas como suplantación, manipulación, repudio, revelación de información, denegación de servicio y elevación de privilegios."
+question: "¿Qué método están usando?"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "Árboles de ataque" }
+  - { id: d, text: "STRIDE" }
+explanation:
+  correct: "STRIDE clasifica las amenazas en esas seis categorías."
+  wrong:
+    a: "PASTA es un método de siete etapas centrado en el riesgo."
+    b: "DREAD puntúa las amenazas."
+    c: "Los árboles de ataque modelan las rutas hacia un objetivo."

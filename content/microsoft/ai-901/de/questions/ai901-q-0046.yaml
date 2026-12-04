@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: de
+scenario: "Der Chatbot eines Geschäfts beantwortet Fragen zu Wettbewerbern und erfindet Garantiebedingungen."
+question: "Welche Änderung der Systemmeldung hilft am meisten?"
+options:
+  - { id: a, text: "\"Sie sind ein hilfreicher Assistent.\"" }
+  - { id: b, text: "Die Systemmeldung entfernen" }
+  - { id: c, text: "Den Themenbereich auf das Geschäft beschränken, die Garantiefakten angeben und festlegen, was bei fehlenden Informationen geantwortet werden soll" }
+  - { id: d, text: "Max Tokens erhöhen" }
+explanation:
+  correct: "Eine spezifische Systemmeldung mit Themenbereich, Fakten und Fallback-Regeln reduziert Fehler."
+  wrong:
+    a: "Zu allgemein."
+    b: "Weniger Kontrolle."
+    d: "Längere Antworten, aber dieselben Probleme."

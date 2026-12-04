@@ -1,0 +1,31 @@
+id: cissp-q-0068
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Employees sign in to a SaaS app with their corporate identity provider."
+question: "Which party authenticates the user?"
+options:
+  - { id: a, text: "The SaaS application (relying party)" }
+  - { id: b, text: "The identity provider" }
+  - { id: c, text: "The user's browser" }
+  - { id: d, text: "The certificate authority" }
+answer: [b]
+explanation:
+  correct: "In federation, the IdP authenticates and issues an assertion that the relying party accepts."
+  wrong:
+    a: "It trusts the assertion."
+    c: "It only carries messages."
+    d: "It issues certificates, not logins."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/c/4/final
+    title: "SP 800-63C-4, Federation and Assertions (NIST)"
+    checked: 2026-11-23
+    expect: ["federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

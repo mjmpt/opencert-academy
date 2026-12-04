@@ -1,0 +1,31 @@
+id: aplus-q-0182
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script contains a database password in plain text."
+question: "What is the risk and better practice?"
+options:
+  - { id: a, text: "Anyone who reads the script gets the password; use a secure credential store" }
+  - { id: b, text: "Scripts run faster with passwords" }
+  - { id: c, text: "There is no risk if the script is on a server" }
+  - { id: d, text: "Encode the password in Base64" }
+answer: [a]
+explanation:
+  correct: "Mishandled credentials are a key scripting risk."
+  wrong:
+    b: "Not true."
+    c: "Others may read it."
+    d: "Easily reversed."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/scripting/overview
+    title: "What is PowerShell (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["powershell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

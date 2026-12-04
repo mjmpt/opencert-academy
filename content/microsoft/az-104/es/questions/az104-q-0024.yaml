@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: es
+scenario: "Los usuarios de un recurso compartido de Azure Files quieren restaurar la versión de ayer de un documento mediante \"Versiones anteriores\" de Windows."
+question: "¿Qué debe estar configurado?"
+options:
+  - { id: a, text: "Control de versiones de blobs" }
+  - { id: b, text: "Gestión del ciclo de vida" }
+  - { id: c, text: "Tokens SAS" }
+  - { id: d, text: "Instantáneas de recurso compartido para el recurso compartido de Azure Files" }
+explanation:
+  correct: "Las instantáneas de recurso compartido ofrecen copias de solo lectura en un momento dado que los usuarios pueden explorar con Versiones anteriores."
+  wrong:
+    a: "Se aplica a blobs."
+    b: "Mueve o elimina datos."
+    c: "Es control de acceso."

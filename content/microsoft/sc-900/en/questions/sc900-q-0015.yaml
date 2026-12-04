@@ -1,0 +1,31 @@
+id: sc900-q-0015
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Five people have permanent Global Administrator rights. Security wants them to activate the role only when needed, with approval and a time limit."
+question: "Which capability fits?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Access reviews alone" }
+  - { id: c, text: "Self-service password reset" }
+  - { id: d, text: "Content explorer" }
+answer: [a]
+explanation:
+  correct: "PIM provides just-in-time, time-bound and approval-based activation of privileged roles."
+  wrong:
+    b: "Reviews check access periodically; they do not provide just-in-time activation."
+    c: "Unrelated."
+    d: "A Purview tool."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+    title: "What is Privileged Identity Management? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["privileged identity management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

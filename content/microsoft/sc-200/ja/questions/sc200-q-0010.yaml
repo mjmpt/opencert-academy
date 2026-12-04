@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: ja
+scenario: "ティア 1 のアナリストは Sentinel でインシデントを表示し、その状態や割り当てを変更できる必要がありますが、分析ルールを作成または編集できてはなりません。"
+question: "最小権限の原則に適合するロールはどれですか？"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "サブスクリプションの Owner" }
+explanation:
+  correct: "Responder は Reader のアクセス権限にインシデント管理 (状態、割り当て、コメント) を追加したものであり、コンテンツの作成権限はありません。"
+  wrong:
+    a: "ルールを作成および編集できます。"
+    b: "インシデントを変更できません。"
+    d: "必要以上の過剰な権限です。"

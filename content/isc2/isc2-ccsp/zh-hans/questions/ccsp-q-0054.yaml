@@ -1,0 +1,16 @@
+id: ccsp-q-0054
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家美国联邦机构要求云服务所使用的加密必须运行在经过验证的密码模块中。"
+question: "该机构应当索取哪项证据？"
+options:
+  - { id: a, text: "来自密码模块验证计划（CMVP）的 FIPS 140 验证证书" }
+  - { id: b, text: "SOC 2 Type 1 报告" }
+  - { id: c, text: "云提供商的 ISO 9001 证书" }
+  - { id: d, text: "CSA STAR 自我评估" }
+explanation:
+  correct: "NIST 的 CMVP 依据 FIPS 140 对密码模块进行验证；相关证书会公开发布。"
+  wrong:
+    b: "涵盖控制设计，而非密码模块验证。"
+    c: "属于质量管理体系，而非密码学。"
+    d: "属于自我声明，而非密码模块验证。"

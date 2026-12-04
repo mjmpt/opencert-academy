@@ -1,0 +1,31 @@
+id: pca-q-0033
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts in Spain must see only Spanish rows of a BigQuery table, and card numbers must be hidden from most users."
+question: "Which controls fit?"
+options:
+  - { id: a, text: "Separate copies of the table per country" }
+  - { id: b, text: "Project-level Viewer role" }
+  - { id: c, text: "Export to CSV per team" }
+  - { id: d, text: "Row-level access policies and column-level security with policy tags" }
+answer: [d]
+explanation:
+  correct: "Row access policies filter rows per group; policy tags restrict sensitive columns."
+  wrong:
+    a: "Multiplies data and risk."
+    b: "Too broad."
+    c: "Uncontrolled copies."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/row-level-security-intro
+    title: "Introduction to BigQuery row-level security"
+    checked: 2026-11-24
+    expect: ["row-level security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

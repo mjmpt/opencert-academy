@@ -1,0 +1,31 @@
+id: aplus-q-0179
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An angry user says \"IT is useless\" while the technician works."
+question: "What is the best response?"
+options:
+  - { id: a, text: "Argue that IT is busy" }
+  - { id: b, text: "Ignore the user" }
+  - { id: c, text: "Stay calm, acknowledge the impact and explain the next steps" }
+  - { id: d, text: "Leave and log the ticket as closed" }
+answer: [c]
+explanation:
+  correct: "Empathy and focus on the solution defuse difficult situations."
+  wrong:
+    a: "Escalates conflict."
+    b: "Unhelpful."
+    d: "Unprofessional."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-2-v15/
+    title: "CompTIA A+ Core 2 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1202"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

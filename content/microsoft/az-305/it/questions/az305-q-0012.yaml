@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: it
+scenario: "La finanza ha bisogno di report dei costi per centro di costo, e ogni risorsa deve avere un tag CostCenter."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Chiedere ai team di aggiungere i tag" }
+  - { id: b, text: "Un resource lock" }
+  - { id: c, text: "Una policy di Azure Policy che richiede o eredita il tag CostCenter, con l'analisi dei costi raggruppata per tag" }
+  - { id: d, text: "Solo una subscription separata per centro di costo" }
+explanation:
+  correct: "Azure Policy può negare la creazione di risorse senza tag o farle ereditare il tag dal resource group, e Cost Management raggruppa i costi per tag."
+  wrong:
+    a: "Non è imposto da nessuno."
+    b: "Impedisce l'eliminazione, non l'assenza dei tag."
+    d: "È possibile, ma non impone i tag sulle risorse."

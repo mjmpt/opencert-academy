@@ -1,0 +1,16 @@
+id: az104-q-0039
+exam: az-104
+lang: fr
+scenario: "Tout le trafic quittant un sous-réseau d'application doit passer par une appliance de pare-feu à l'adresse 10.0.1.4."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Une table de routage avec une route vers le type de tronçon suivant Virtual appliance à 10.0.1.4, associée au sous-réseau" }
+  - { id: b, text: "Une règle NSG avec la destination 10.0.1.4" }
+  - { id: c, text: "Une zone DNS privée" }
+  - { id: d, text: "Une IP publique sur le pare-feu uniquement" }
+explanation:
+  correct: "Les routes définies par l'utilisateur remplacent les routes système ; le tronçon suivant Virtual appliance envoie le trafic via le pare-feu."
+  wrong:
+    b: "Les NSG filtrent ; ils ne routent pas."
+    c: "Résolution de noms uniquement."
+    d: "Ne dirige pas le trafic."

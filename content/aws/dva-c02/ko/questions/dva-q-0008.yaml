@@ -1,0 +1,16 @@
+id: dva-q-0008
+exam: dva-c02
+lang: ko
+scenario: "수천 개의 기기에서 나온 클릭스트림 레코드를 기기별 순서를 지켜 처리해야 합니다. 여러 소비자 애플리케이션이 같은 데이터를 읽어야 하며, 24시간 동안 재생할 수 있어야 합니다."
+question: "어떤 서비스가 가장 적합합니까?"
+options:
+  - { id: a, text: "Amazon SQS 표준 큐" }
+  - { id: b, text: "파티션 키로 기기 ID를 사용하는 Amazon Kinesis Data Streams" }
+  - { id: c, text: "Amazon SNS 표준 토픽" }
+  - { id: d, text: "Amazon S3 이벤트 알림" }
+explanation:
+  correct: "Kinesis는 샤드 안에서(파티션 키 기준으로) 레코드 순서를 유지하고, 재생을 위해 레코드를 보관하며, 여러 소비자가 같은 스트림을 읽을 수 있게 합니다."
+  wrong:
+    a: "순서를 보장하지 않으며, 각 메시지는 소비자 한 명에게 전달됩니다."
+    c: "순서나 재생을 지원하지 않습니다."
+    d: "객체 단위의 이벤트를 제공하며, 순서가 있는 스트림이 아닙니다."

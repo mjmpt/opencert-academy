@@ -1,0 +1,31 @@
+id: ccna-q-0037
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants per-command authorization and accounting for engineers logging into routers, with the full packet body encrypted."
+question: "Which protocol fits?"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "TACACS+" }
+  - { id: c, text: "SNMPv2c" }
+  - { id: d, text: "LDAP over UDP" }
+answer: [b]
+explanation:
+  correct: "TACACS+ uses TCP 49, encrypts the whole body and separates authentication, authorization and accounting, ideal for device administration."
+  wrong:
+    a: "RADIUS encrypts only the password and combines authentication and authorization."
+    c: "Not an AAA protocol."
+    d: "Not the standard choice for device administration AAA."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8907
+    title: "RFC 8907, The TACACS+ Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["TACACS+"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

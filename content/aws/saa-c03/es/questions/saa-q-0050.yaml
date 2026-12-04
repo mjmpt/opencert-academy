@@ -1,0 +1,16 @@
+id: saa-q-0050
+exam: saa-c03
+lang: es
+scenario: "Una aplicación web pública detrás de un Application Load Balancer recibe intentos de inyección SQL."
+question: "¿Qué servicio filtra estas solicitudes?"
+options:
+  - { id: a, text: "Listas de control de acceso de red (NACL)" }
+  - { id: b, text: "Grupos de seguridad" }
+  - { id: c, text: "AWS WAF en el load balancer" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS WAF inspecciona las solicitudes HTTP con reglas como la protección contra inyección SQL."
+  wrong:
+    a: "Filtra solo por IP y puerto."
+    b: "Filtra solo por IP y puerto."
+    d: "Copias de seguridad."

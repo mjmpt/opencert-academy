@@ -1,0 +1,31 @@
+id: aplus-q-0047
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hypervisor reports that hardware virtualization is not available on a new desktop."
+question: "Where is it enabled?"
+options:
+  - { id: a, text: "In UEFI firmware (Intel VT-x or AMD-V)" }
+  - { id: b, text: "In Device Manager" }
+  - { id: c, text: "In the router" }
+  - { id: d, text: "In Disk Management" }
+answer: [a]
+explanation:
+  correct: "CPU virtualization extensions are turned on in firmware setup."
+  wrong:
+    b: "Not there."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-uefi
+    title: "UEFI firmware requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["uefi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

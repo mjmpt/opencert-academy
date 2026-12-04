@@ -1,0 +1,16 @@
+id: cissp-q-0014
+exam: isc2-cissp
+lang: es
+scenario: "Un BIA determina que el procesamiento de pedidos causa un daño grave tras 8 horas de interrupción."
+question: "¿Cuál debe ser el objetivo de tiempo de recuperación (RTO)?"
+options:
+  - { id: a, text: "Exactamente 8 horas" }
+  - { id: b, text: "Más de 8 horas" }
+  - { id: c, text: "Menos de 8 horas" }
+  - { id: d, text: "No relacionado con las 8 horas" }
+explanation:
+  correct: "Las 8 horas son el tiempo máximo tolerable de interrupción (MTD). El RTO debe ser más corto, para que la recuperación termine antes de que se produzca un daño inaceptable."
+  wrong:
+    a: "El RTO debe dejar margen por debajo del tiempo máximo tolerable de interrupción."
+    b: "Eso supera el tiempo tolerable de interrupción."
+    d: "El RTO se fija a partir del MTD."

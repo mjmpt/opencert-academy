@@ -1,0 +1,16 @@
+id: ace-q-0022
+exam: gcp-ace
+lang: ja
+scenario: "エンジニアが 2 つのプロジェクトを担当しており、誤ったプロジェクトに対してコマンドを実行してしまいます。"
+question: "最も役立つ対策は何ですか。"
+options:
+  - { id: a, text: "新しい Google アカウントを作成する" }
+  - { id: b, text: "それぞれのデフォルト プロジェクトとリージョンを持つプロジェクト別の gcloud 構成 (configurations)" }
+  - { id: c, text: "一方のプロジェクトで Compute Engine API を無効化する" }
+  - { id: d, text: "コンソールのみを使用する" }
+explanation:
+  correct: "gcloud 構成にはプロジェクトやリージョンなどのデフォルト値が保存され、明示的に切り替えられます。"
+  wrong:
+    a: "不要です。"
+    c: "業務に支障をきたします。"
+    d: "CLI の問題を回避するだけで解決にはなりません。"

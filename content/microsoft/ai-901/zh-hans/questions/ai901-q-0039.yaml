@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: zh-hans
+scenario: "已部署聊天模型的回答经常在句子中间中断。"
+question: "应检查哪个参数？"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "最大输出 token 数" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "达到最大 token 限制时，生成就会停止。"
+  wrong:
+    a: "控制随机性。"
+    c: "减少重复。"
+    d: "控制 token 的选择。"

@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: ko
+scenario: "Azure VM의 웹 계층은 해당 지역의 전체 데이터 센터에 장애가 발생하더라도 계속 실행되어야 합니다."
+question: "어느 옵션이 이를 제공합니까?"
+options:
+  - { id: a, text: "가용성 집합(Availability set)" }
+  - { id: b, text: "더 큰 VM 크기" }
+  - { id: c, text: "Premium SSD를 사용하는 단일 VM" }
+  - { id: d, text: "가용성 영역(Availability zones)에 걸쳐 VM 배포" }
+explanation:
+  correct: "가용성 영역은 한 지역 내에서 물리적으로 분리된 데이터 센터입니다."
+  wrong:
+    a: "단일 데이터 센터 내에서만 보호합니다."
+    b: "중복성이 없습니다."
+    c: "단일 인스턴스입니다."

@@ -1,0 +1,16 @@
+id: netp-q-0104
+exam: netplus
+lang: de
+scenario: "Clients in einem Konferenzraum erhalten Adressen aus 192.168.0.x, was kein Unternehmenssubnetz ist."
+question: "Was ist die wahrscheinliche Ursache?"
+options:
+  - { id: a, text: "DNS-Fehlkonfiguration" }
+  - { id: b, text: "Spanning-Tree-Schleife" }
+  - { id: c, text: "NTP-Zeitabweichung" }
+  - { id: d, text: "Ein unautorisierter Rogue-DHCP-Server im Netzwerk" }
+explanation:
+  correct: "Ein unautorisierter DHCP-Server vergibt falsche Adressen; DHCP-Snooping verhindert dies."
+  wrong:
+    a: "Würde keine IP-Adressen vergeben."
+    b: "Andere Symptome."
+    c: "Nicht relevant."

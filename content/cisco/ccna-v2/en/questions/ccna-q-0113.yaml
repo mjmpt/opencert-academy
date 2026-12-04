@@ -1,0 +1,31 @@
+id: ccna-q-0113
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After DHCP snooping is enabled on an access switch, every client in the VLAN stops getting an address. The DHCP server is reached through the uplink."
+question: "What was most likely missed?"
+options:
+  - { id: a, text: "Port security on the uplink" }
+  - { id: b, text: "Storm control on access ports" }
+  - { id: c, text: "RA guard" }
+  - { id: d, text: "Marking the uplink toward the DHCP server as trusted" }
+answer: [d]
+explanation:
+  correct: "With snooping, server replies on untrusted ports are dropped. The uplink toward the real server must be trusted."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "IPv6 only."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/concept/port-security-dhcp-snooping.html
+    title: "DHCP snooping (Juniper documentation)"
+    checked: 2026-11-25
+    expect: ["DHCP snooping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

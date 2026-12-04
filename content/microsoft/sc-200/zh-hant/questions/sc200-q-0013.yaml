@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: zh-hant
+scenario: "Sentinel 管理員希望根據工作區的實際資料與規則，取得降低擷取成本並填補偵測缺口的建議。"
+question: "哪一項功能可提供此建議？"
+options:
+  - { id: a, text: "內容中樞（Content hub）" }
+  - { id: b, text: "SOC 最佳化（SOC optimization）" }
+  - { id: c, text: "僅限 MITRE ATT&CK 刀鋒視窗" }
+  - { id: d, text: "監看清單（Watchlists）" }
+explanation:
+  correct: "SOC 最佳化會根據環境現況提供資料價值與以威脅為基礎的涵蓋範圍建議。"
+  wrong:
+    a: "用於安裝解決方案，不會分析您的使用情況。"
+    c: "僅顯示涵蓋範圍，不提供成本建議。"
+    d: "用於儲存參考資料。"

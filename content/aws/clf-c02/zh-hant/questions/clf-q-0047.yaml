@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司全天候都有穩定的運算用量。它預計明年會把部分工作負載從 EC2 遷移到 Fargate 與 Lambda，並會變更執行個體系列。"
+question: "哪一種方案能提供折扣，並且仍涵蓋這些變更？"
+options:
+  - { id: a, text: "目前執行個體類型的標準預留執行個體" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Compute Savings Plans 適用於 EC2，不受執行個體系列、大小或區域限制，同時也適用於 Fargate 與 Lambda，換取一年或三年的承諾。"
+  wrong:
+    a: "標準預留執行個體綁定特定的執行個體組態。"
+    b: "Spot 可能會被中斷，對於穩定的用量而言，它並不是承諾折扣方案。"
+    d: "Dedicated Hosts 是實體伺服器，並非彈性的折扣方案。"

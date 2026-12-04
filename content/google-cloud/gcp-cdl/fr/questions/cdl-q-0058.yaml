@@ -1,0 +1,16 @@
+id: cdl-q-0058
+exam: gcp-cdl
+lang: fr
+scenario: "Une équipe d'entrepôt veut lire les étiquettes imprimées sur des photos de colis en deux semaines. Elle ne dispose d'aucun ingénieur ML."
+question: "Quelle option convient le mieux ?"
+options:
+  - { id: a, text: "Entraîner un modèle d'image personnalisé à partir de zéro sur des TPU" }
+  - { id: b, text: "Utiliser la détection de texte de l'API Vision" }
+  - { id: c, text: "Utiliser la régression linéaire de BigQuery ML" }
+  - { id: d, text: "Utiliser l'API Cloud Translation" }
+explanation:
+  correct: "L'API Vision préentraînée lit le texte des images sans entraînement, ce qui convient à une tâche rapide, courante et non différenciante."
+  wrong:
+    a: "Trop d'efforts pour une tâche courante."
+    c: "La régression prédit des nombres à partir de tables, et non du texte dans des images."
+    d: "Translation convertit du texte entre langues ; elle ne lit pas les images."

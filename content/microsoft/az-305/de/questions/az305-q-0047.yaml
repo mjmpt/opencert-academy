@@ -1,0 +1,16 @@
+id: az305-q-0047
+exam: az-305
+lang: de
+scenario: "Eine Funktion muss immer dann laufen, wenn in einem Speicherkonto ein Blob erstellt wird, mit Filterung nach Pfad."
+question: "Welcher Dienst sollte die Benachrichtigung zustellen?"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Service-Bus-Themen" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+explanation:
+  correct: "Event Grid liefert Blob-Storage-Ereignisse mit Filterung nach dem Betreff an Handler."
+  wrong:
+    a: "Streaming, nicht der native Router für Blob-Ereignisse."
+    b: "Benötigt einen Absender, der Nachrichten sendet."
+    d: "DNS-Routing."

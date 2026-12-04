@@ -1,0 +1,31 @@
+id: dva-q-0037
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security policy requires that the KMS key protecting application data changes its key material every year without code changes."
+question: "What should the developer do?"
+options:
+  - { id: a, text: "Create a new key yearly and re-encrypt everything manually" }
+  - { id: b, text: "Change the key alias every year" }
+  - { id: c, text: "Disable the key yearly" }
+  - { id: d, text: "Enable automatic key rotation on the customer managed key" }
+answer: [d]
+explanation:
+  correct: "Automatic rotation creates new key material on a schedule while the key ID stays the same, and old material remains for decryption."
+  wrong:
+    a: "Works but is unnecessary work."
+    b: "An alias change alone does not rotate material."
+    c: "Breaks decryption."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-11-24
+    expect: ["automatic key rotation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

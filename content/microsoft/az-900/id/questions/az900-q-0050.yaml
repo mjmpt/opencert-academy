@@ -1,0 +1,19 @@
+id: az900-q-0050
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan memindahkan aplikasi SDM lama ke VM Azure. Aplikasi mengautentikasi pengguna dengan Kerberos dan memerlukan server yang digabungkan ke domain (domain-joined) dengan Group Policy. Perusahaan tidak ingin menyebarkan, menambal, atau mencadangkan domain controller di Azure.
+question: >
+  Layanan mana yang harus digunakan oleh perusahaan?
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure role-based access control" }
+  - { id: d, text: "Microsoft Entra B2B collaboration" }
+explanation:
+  correct: >
+    Microsoft Entra Domain Services menyediakan layanan domain terkelola seperti penggabungan domain (domain join), Group Policy, LDAP, dan autentikasi Kerberos atau NTLM, tanpa menjalankan domain controller Anda sendiri.
+  wrong:
+    b: Conditional Access menetapkan kondisi masuk. Ini tidak menyediakan domain atau Kerberos.
+    c: Azure RBAC mengontrol siapa yang dapat mengelola sumber daya Azure. Ini bukan layanan domain.
+    d: Kolaborasi B2B mengundang pengguna eksternal sebagai tamu. Ini tidak menggabungkan server ke domain.

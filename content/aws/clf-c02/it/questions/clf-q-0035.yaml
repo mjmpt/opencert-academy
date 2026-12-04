@@ -1,0 +1,16 @@
+id: clf-q-0035
+exam: clf-c02
+lang: it
+scenario: "Un server di database deve accettare connessioni sulla porta 5432 solo dai server web. Il traffico di risposta deve essere consentito automaticamente."
+question: "Quale controllo è progettato per questo scopo?"
+options:
+  - { id: a, text: "Una network ACL sulla subnet del database" }
+  - { id: b, text: "Una voce nella route table" }
+  - { id: c, text: "Un internet gateway" }
+  - { id: d, text: "Un security group sul server di database" }
+explanation:
+  correct: "I security group sono con stato e si associano alle istanze. Una regola può consentire la porta 5432 dal security group dei server web, e le risposte sono consentite automaticamente."
+  wrong:
+    a: "Le network ACL sono senza stato, quindi il traffico di risposta richiede regole separate, e si applicano a tutta la subnet."
+    b: "Le route table decidono dove va il traffico, non quali porte sono consentite."
+    c: "Un internet gateway collega una VPC a internet."

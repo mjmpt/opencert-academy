@@ -1,0 +1,16 @@
+id: aif-q-0020
+exam: aif-c01
+lang: ja
+scenario: "あるチームはRAGアプリケーション用の埋め込みを保存する必要があり、すでにAurora PostgreSQLを運用しています。"
+question: "既存のデータベースにベクトルを保持できるオプションはどれですか。"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "pgvector拡張機能を備えたAurora PostgreSQL" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Aurora PostgreSQLはpgvectorを使用してベクトルストレージと類似性検索をサポートしており、ベクトルストアとして機能します。"
+  wrong:
+    a: "Amazon Pollyはテキスト読み上げサービスです。"
+    c: "AWS CloudTrailはAPI呼び出しを記録します。"
+    d: "Amazon Translateは言語を翻訳します。"

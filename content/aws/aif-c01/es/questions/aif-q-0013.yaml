@@ -1,0 +1,16 @@
+id: aif-q-0013
+exam: aif-c01
+lang: es
+scenario: "Un asistente de viajes afirma con seguridad una regla de visado que no existe."
+question: "¿Cómo se llama esta limitación?"
+options:
+  - { id: a, text: "Sobreajuste" }
+  - { id: b, text: "Alucinación" }
+  - { id: c, text: "Latencia" }
+  - { id: d, text: "Tokenización" }
+explanation:
+  correct: "Una alucinación es una salida fluida y segura que es falsa o no tiene respaldo en las fuentes."
+  wrong:
+    a: "El sobreajuste es un problema de entrenamiento con datos nuevos."
+    c: "La latencia es el tiempo de respuesta."
+    d: "La tokenización divide el texto en tokens."

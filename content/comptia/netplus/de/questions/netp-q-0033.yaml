@@ -1,0 +1,16 @@
+id: netp-q-0033
+exam: netplus
+lang: de
+scenario: "Ein Router übersetzt 200 interne Adressen mithilfe unterschiedlicher Quellports in eine öffentliche Adresse."
+question: "Was ist das?"
+options:
+  - { id: a, text: "Statisches NAT" }
+  - { id: b, text: "Dynamisches NAT mit einem Pool" }
+  - { id: c, text: "Port Address Translation (PAT, NAT Overload)" }
+  - { id: d, text: "IPv6 SLAAC" }
+explanation:
+  correct: "PAT bildet viele private Adressen auf eine öffentliche Adresse ab, indem es Ports nachverfolgt."
+  wrong:
+    a: "Eins zu eins."
+    b: "Viele zu viele aus einem Pool."
+    d: "Automatische Adresskonfiguration."

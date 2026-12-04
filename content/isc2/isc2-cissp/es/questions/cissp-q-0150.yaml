@@ -1,0 +1,16 @@
+id: cissp-q-0150
+exam: isc2-cissp
+lang: es
+scenario: "El nuevo diseño de un centro de datos sitúa el edificio tras zonas ajardinadas y muros bajos, con una única entrada visible y buena iluminación en los caminos."
+question: "¿Qué enfoque aplica el diseñador?"
+options:
+  - { id: a, text: "Prevención del delito mediante el diseño ambiental (CPTED)" }
+  - { id: b, text: "Blindaje TEMPEST" }
+  - { id: c, text: "Pasillos calientes y fríos" }
+  - { id: d, text: "Diseño de fallo en seguro" }
+explanation:
+  correct: "CPTED usa la vigilancia natural, el control natural de accesos y el refuerzo territorial para disuadir a los intrusos."
+  wrong:
+    b: "Trata de las emanaciones electromagnéticas."
+    c: "Trata de la refrigeración."
+    d: "Trata de las puertas ante un corte de energía."

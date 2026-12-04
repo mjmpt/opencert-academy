@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: pt-br
+scenario: "As detecções precisam de contagens por hora de logs de rede de alto volume, mas consultar a tabela detalhada bruta a cada vez é lento e caro."
+question: "O que a equipe deve usar?"
+options:
+  - { id: a, text: "Um workspace maior" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "Regras de resumo que agregam os dados em uma tabela de resumo em uma programação" }
+  - { id: d, text: "Bookmarks" }
+explanation:
+  correct: "As regras de resumo agregam dados em uma programação em tabelas personalizadas _CL, que consultas e regras podem usar a baixo custo."
+  wrong:
+    a: "Workspaces não têm tamanhos para isso."
+    b: "Servem para notificações durante os hunts."
+    d: "Salvam resultados individuais."

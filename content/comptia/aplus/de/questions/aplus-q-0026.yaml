@@ -1,0 +1,16 @@
+id: aplus-q-0026
+exam: aplus
+lang: de
+scenario: "Die IP-Adresse eines Druckers ändert sich nach jedem Stromausfall und PCs verlieren die Verbindung."
+question: "Was ist die beste Behebung auf dem SOHO-Router?"
+options:
+  - { id: a, text: "Die DHCP-Lease-Zeit verkürzen" }
+  - { id: b, text: "DHCP für alle Geräte deaktivieren" }
+  - { id: c, text: "Eine DHCP-Reservierung für die MAC-Adresse des Druckers erstellen" }
+  - { id: d, text: "WPS aktivieren" }
+explanation:
+  correct: "Reservierungen vergeben jedes Mal dieselbe Adresse."
+  wrong:
+    a: "Macht Änderungen häufiger."
+    b: "Legt Clients lahm."
+    d: "Nicht relevant."

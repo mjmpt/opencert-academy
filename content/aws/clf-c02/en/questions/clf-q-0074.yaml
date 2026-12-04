@@ -1,0 +1,31 @@
+id: clf-q-0074
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The security team must block one IP address range from reaching any instance in a public subnet."
+question: "What should they use?"
+options:
+  - { id: a, text: "A deny rule in the subnet's network ACL" }
+  - { id: b, text: "A deny rule in a security group" }
+  - { id: c, text: "A NAT gateway" }
+  - { id: d, text: "An internet gateway route" }
+answer: [a]
+explanation:
+  correct: "Network ACLs are stateless subnet-level rules that support both allow and deny, so they can block a range for the whole subnet."
+  wrong:
+    b: "Security groups support allow rules only."
+    c: "NAT gateways allow outbound connections from private subnets."
+    d: "Routes do not filter by source address."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

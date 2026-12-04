@@ -1,0 +1,31 @@
+id: aplus-q-0124
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician confirms malware on a PC."
+question: "What is the next step in the malware removal process?"
+options:
+  - { id: a, text: "Educate the user" }
+  - { id: b, text: "Quarantine the system by disconnecting it from the network" }
+  - { id: c, text: "Re-enable System Restore" }
+  - { id: d, text: "Schedule scans" }
+answer: [b]
+explanation:
+  correct: "Quarantine stops the spread before remediation."
+  wrong:
+    a: "Last step."
+    c: "Comes later."
+    d: "After remediation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops"
+    checked: 2026-11-24
+    expect: ["malware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

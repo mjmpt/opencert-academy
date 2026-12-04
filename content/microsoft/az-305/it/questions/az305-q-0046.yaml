@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: it
+scenario: "Gli ordini devono essere elaborati in sequenza per ogni cliente, con rilevamento dei duplicati e dead-lettering."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Azure Service Bus con sessioni" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Le sessioni di Service Bus garantiscono l'elaborazione ordinata per chiave, con rilevamento dei duplicati e code di dead-letter."
+  wrong:
+    b: "Instradamento di eventi senza sessioni ordinate per chiave."
+    c: "Nessuna sessione e nessun rilevamento dei duplicati."
+    d: "Streaming, senza dead-lettering per singolo messaggio."

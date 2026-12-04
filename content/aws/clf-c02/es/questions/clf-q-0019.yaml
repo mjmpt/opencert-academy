@@ -1,0 +1,19 @@
+id: clf-q-0019
+exam: clf-c02
+lang: es
+scenario: >
+  Una cuenta de AWS independiente (fuera de AWS Organizations) debe cerrarse al final de un proyecto.
+question: >
+  ¿Qué identidad debe realizar esta tarea?
+options:
+  - { id: a, text: "Cualquier usuario de IAM con la política AdministratorAccess" }
+  - { id: b, text: "El usuario raíz de la cuenta de AWS" }
+  - { id: c, text: "Un rol de IAM asumido por el equipo de facturación" }
+  - { id: d, text: "AWS Support, tras abrir un caso" }
+explanation:
+  correct: >
+    Cerrar una cuenta independiente es una de las tareas que requieren las credenciales del usuario raíz.
+  wrong:
+    a: "AdministratorAccess no cubre las tareas reservadas al usuario raíz en una cuenta independiente."
+    c: "Los roles no pueden cerrar una cuenta independiente. En AWS Organizations, la cuenta de administración puede cerrar cuentas miembro."
+    d: "AWS Support no cierra cuentas en nombre del cliente."

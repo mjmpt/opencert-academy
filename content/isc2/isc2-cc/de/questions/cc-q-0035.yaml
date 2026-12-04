@@ -1,0 +1,16 @@
+id: cc-q-0035
+exam: isc2-cc
+lang: de
+scenario: "Ein Hotel möchte, dass sein öffentlicher Webserver aus dem Internet erreichbar ist, aber von der internen Reservierungsdatenbank getrennt bleibt."
+question: "Wo sollte der Webserver platziert werden?"
+options:
+  - { id: a, text: "Im selben VLAN wie die Datenbank" }
+  - { id: b, text: "Im Gäste-WLAN" }
+  - { id: c, text: "Im Netzwerk der Mitarbeiter-Laptops" }
+  - { id: d, text: "In einer DMZ (Screened Subnet)" }
+explanation:
+  correct: "Eine DMZ nimmt aus dem Internet erreichbare Dienste auf und trennt sie über eine Firewall von internen Netzwerkzonen."
+  wrong:
+    a: "Dadurch stünde der Webserver direkt neben dem sensibelsten System."
+    b: "Gästenetzwerke sind nicht vertrauenswürdig und nicht für Server vorgesehen."
+    c: "Dadurch würden die Endgeräte der Mitarbeitenden gefährdet."

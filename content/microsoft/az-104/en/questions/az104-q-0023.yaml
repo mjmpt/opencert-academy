@@ -1,0 +1,31 @@
+id: az104-q-0023
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script overwrote hundreds of photos in a blob container."
+question: "Which feature, if enabled beforehand, allows restoring the previous content?"
+options:
+  - { id: a, text: "Blob versioning" }
+  - { id: b, text: "Archive tier" }
+  - { id: c, text: "Storage firewall" }
+  - { id: d, text: "Azure File Sync" }
+answer: [a]
+explanation:
+  correct: "Blob versioning keeps previous versions automatically when blobs are overwritten."
+  wrong:
+    b: "A pricing tier."
+    c: "Network control."
+    d: "For file shares."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview
+    title: "Blob versioning (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["versioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

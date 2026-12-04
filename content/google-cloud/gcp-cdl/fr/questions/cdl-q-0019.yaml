@@ -1,0 +1,16 @@
+id: cdl-q-0019
+exam: gcp-cdl
+lang: fr
+scenario: "Le régulateur d'un prêteur exige que celui-ci indique aux demandeurs quels facteurs ont conduit un modèle d'IA à rejeter leur prêt."
+question: "Quel concept répond à cette exigence ?"
+options:
+  - { id: a, text: "IA explicable" }
+  - { id: b, text: "IA générative" }
+  - { id: c, text: "Activation des données" }
+  - { id: d, text: "Mise à l'échelle automatique" }
+explanation:
+  correct: "L'IA explicable montre quels facteurs ont guidé une prédiction, ce que les régulateurs et les clients peuvent exiger."
+  wrong:
+    b: "L'IA générative crée du contenu ; elle ne traite pas des explications."
+    c: "L'activation utilise les données dans des actions."
+    d: "La mise à l'échelle automatique ajuste la capacité."

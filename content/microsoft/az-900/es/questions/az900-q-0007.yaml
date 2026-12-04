@@ -1,0 +1,24 @@
+id: az900-q-0007
+exam: az-900
+lang: es
+scenario: >
+  Las dos VM web de una tienda en línea se ejecutan en el mismo centro de datos de
+  Azure. Un fallo de refrigeración en ese edificio detiene las dos. La tienda quiere
+  que el sitio siga funcionando si falla un centro de datos, sin salir de la misma
+  región por la latencia.
+question: >
+  ¿Qué debe usar la tienda?
+options:
+  - { id: a, text: "Colocar las VM en zonas de disponibilidad distintas de la región" }
+  - { id: b, text: "Mover las dos VM a una región soberana" }
+  - { id: c, text: "Poner las dos VM en un grupo de recursos nuevo" }
+  - { id: d, text: "Añadir un bloqueo de recurso a las dos VM" }
+explanation:
+  correct: >
+    Las zonas de disponibilidad son ubicaciones físicamente separadas dentro de una
+    región, cada una con energía, refrigeración y red independientes. Las VM en zonas
+    distintas sobreviven a la pérdida de un centro de datos sin salir de la región.
+  wrong:
+    b: "Las regiones soberanas atienden necesidades concretas de cumplimiento. No reparten VM entre edificios."
+    c: "Un grupo de recursos es un contenedor de administración y no dice nada de la ubicación física."
+    d: "Un bloqueo de recurso impide eliminar o cambiar. No protege frente al fallo de una instalación."

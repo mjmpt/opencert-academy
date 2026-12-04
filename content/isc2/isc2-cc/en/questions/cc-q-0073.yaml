@@ -1,0 +1,31 @@
+id: cc-q-0073
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One control, \"MFA on all remote access\", satisfies requirements from a card standard, a health rule and a client contract."
+question: "Which GRC practice does this show?"
+options:
+  - { id: a, text: "Risk avoidance" }
+  - { id: b, text: "Control mapping to many obligations" }
+  - { id: c, text: "Job rotation" }
+  - { id: d, text: "Data minimization" }
+answer: [b]
+explanation:
+  correct: "Mapping requirements to a common control set lets one control satisfy many obligations."
+  wrong:
+    a: "Not about stopping activities."
+    c: "A people control."
+    d: "Privacy principle."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

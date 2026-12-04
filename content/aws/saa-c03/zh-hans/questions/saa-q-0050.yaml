@@ -1,0 +1,16 @@
+id: saa-q-0050
+exam: saa-c03
+lang: zh-hans
+scenario: "部署在 Application Load Balancer 后端的公网 Web 应用程序正在遭受 SQL 注入攻击。"
+question: "哪项服务可以过滤这些请求？"
+options:
+  - { id: a, text: "网络 ACL" }
+  - { id: b, text: "安全组" }
+  - { id: c, text: "负载均衡器上的 AWS WAF" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS WAF 会使用诸如 SQL 注入防护之类的规则来检查 HTTP 请求。"
+  wrong:
+    a: "仅按 IP 和端口进行过滤。"
+    b: "仅按 IP 和端口进行过滤。"
+    d: "用于备份。"

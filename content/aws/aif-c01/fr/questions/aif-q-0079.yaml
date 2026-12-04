@@ -1,0 +1,16 @@
+id: aif-q-0079
+exam: aif-c01
+lang: fr
+scenario: "L'application d'IA d'une entreprise fonctionne dans des conteneurs et des fonctions Lambda. L'équipe de sécurité a besoin d'une détection automatique des vulnérabilités logicielles dans ces ressources."
+question: "Quel service AWS convient ?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Inspector est un service automatisé de gestion des vulnérabilités pour les instances EC2, les images de conteneurs et les fonctions Lambda."
+  wrong:
+    b: "CloudTrail enregistre l'activité des API, et non les vulnérabilités des paquets logiciels."
+    c: "Guardrails filtre les entrées et les sorties des modèles."
+    d: "Artifact fournit des rapports de conformité."

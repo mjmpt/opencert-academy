@@ -1,0 +1,16 @@
+id: cissp-q-0102
+exam: isc2-cissp
+lang: es
+scenario: "Una caída crítica exige un cambio de configuración inmediato a las 02:00."
+question: "¿Cómo debe gestionarlo la gestión de cambios?"
+options:
+  - { id: a, text: "Saltárselo por completo" }
+  - { id: b, text: "Esperar al comité de cambios semanal" }
+  - { id: c, text: "Dejar que cualquier ingeniero decida sin registros" }
+  - { id: d, text: "Usar el proceso de cambios de emergencia y revisarlo después" }
+explanation:
+  correct: "Los cambios de emergencia reciben una aprobación rápida, se documentan y se revisan después."
+  wrong:
+    a: "No deja ningún registro."
+    b: "Demasiado lento para una caída."
+    c: "No hay responsabilidad."

@@ -1,0 +1,19 @@
+id: az900-q-0047
+exam: az-900
+lang: id
+scenario: >
+  Seorang administrator database bekerja dari rumah beberapa hari dalam sebulan. Ia memerlukan koneksi terenkripsi dari laptopnya ke virtual network di Azure. Perusahaan tidak ingin mengubah firewall kantornya untuk hal ini.
+question: >
+  Jenis koneksi mana yang sesuai?
+options:
+  - { id: a, text: "Point-to-site VPN melalui Azure VPN Gateway" }
+  - { id: b, text: "Site-to-site VPN melalui Azure VPN Gateway" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Virtual network peering" }
+explanation:
+  correct: >
+    Point-to-site VPN menciptakan terowongan terenkripsi dari satu perangkat ke virtual network Azure. Ini cocok untuk pengguna jarak jauh individual dan tidak memerlukan perangkat VPN on-premises.
+  wrong:
+    b: Site-to-site menghubungkan seluruh jaringan melalui perangkat VPN on-premises, seperti firewall kantor.
+    c: ExpressRoute adalah sirkuit privat melalui penyedia konektivitas, jauh lebih besar dari yang dibutuhkan oleh satu laptop.
+    d: Peering menghubungkan virtual network Azure satu sama lain, bukan laptop ke Azure.

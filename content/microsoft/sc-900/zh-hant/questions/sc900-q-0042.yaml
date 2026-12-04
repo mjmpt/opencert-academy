@@ -1,0 +1,16 @@
+id: sc900-q-0042
+exam: sc-900
+lang: zh-hant
+scenario: "人資回報某位工程師已遞出辭呈。公司希望偵測該工程師在離職前是否下載或複製大量敏感檔案。"
+question: "哪一項 Purview 解決方案適用？"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "內部風險管理，搭配「離職使用者竊取資料」原則" }
+  - { id: d, text: "敏感度標籤" }
+explanation:
+  correct: "內部風險管理會偵測「離職使用者竊取資料」等高風險活動，並提供假名顯示等隱私保護。"
+  wrong:
+    a: "為案件蒐集證據；它不會偵測行為。"
+    b: "追蹤合規行動。"
+    d: "分類內容。"

@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: it
+scenario: "Un prompt di classificazione assegna categorie incoerenti alle email di assistenza."
+question: "Quale miglioramento del prompt ha più probabilità di aiutare?"
+options:
+  - { id: a, text: "Aumentare la temperatura" }
+  - { id: b, text: "Rimuovere l'istruzione sul formato di output" }
+  - { id: c, text: "Ridurre l'istruzione a una sola parola" }
+  - { id: d, text: "Aggiungere alcune email di esempio con l'etichetta e un formato di output obbligatorio" }
+explanation:
+  correct: "Gli esempi (few-shot) e un formato chiaro mostrano al modello esattamente che cosa ci si aspetta."
+  wrong:
+    a: "Aggiunge variabilità."
+    b: "Rende gli output meno coerenti."
+    c: "Fornisce meno indicazioni."

@@ -1,0 +1,16 @@
+id: cc-q-0116
+exam: isc2-cc
+lang: zh-hans
+scenario: "某工具拦截了一封包含银行卡号、试图发送至外部地址的电子邮件。"
+question: "这是哪种工具？"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "数据防泄漏（DLP）" }
+explanation:
+  correct: "DLP 能够检测并阻止敏感数据向外部流出。"
+  wrong:
+    a: "IDS 主要用于检测网络入侵行为并告警。"
+    b: "SIEM 用于收集和关联分析日志。"
+    c: "VPN 用于提供加密传输通道。"

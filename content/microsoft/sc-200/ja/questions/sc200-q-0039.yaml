@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: ja
+scenario: "デバイスアラートに不審な PowerShell コマンドが表示されています。アナリストはその前 30 分間にデバイス上で何が起きたかを確認する必要があります。"
+question: "アナリストはどのビューを開くべきですか？"
+options:
+  - { id: a, text: "セキュアスコア（Secure Score）" }
+  - { id: b, text: "脅威分析（Threat analytics）" }
+  - { id: c, text: "Defender for Endpoint のデバイスタイムライン" }
+  - { id: d, text: "SOC の最適化ページ" }
+explanation:
+  correct: "デバイスタイムラインはプロセス、ファイル、ネットワーク、レジストリのイベントを時系列で一覧表示し、時刻と種類によるフィルター機能を備えています。"
+  wrong:
+    a: "セキュリティ体制です。"
+    b: "キャンペーンレポートです。"
+    d: "ワークスペースの推奨事項です。"

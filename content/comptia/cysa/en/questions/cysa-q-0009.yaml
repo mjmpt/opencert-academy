@@ -1,0 +1,31 @@
+id: cysa-q-0009
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user reports an unknown attachment. The SOC wants to see what files it writes, which processes it starts and which domains it contacts, without risking a production workstation."
+question: "Which tool should the analyst use?"
+options:
+  - { id: a, text: "A sandbox" }
+  - { id: b, text: "A vulnerability scanner" }
+  - { id: c, text: "A protocol analyzer on the user's PC" }
+  - { id: d, text: "A configuration compliance checker" }
+answer: [a]
+explanation:
+  correct: "A sandbox runs the sample in an isolated environment and records its behavior. A quiet run does not prove the file is safe, because some malware detects sandboxes."
+  wrong:
+    b: "It looks for weaknesses on hosts, not file behavior."
+    c: "That risks running the file on production."
+    d: "It compares settings with baselines."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/sandbox
+    title: "Sandbox (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["sandbox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

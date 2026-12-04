@@ -1,0 +1,16 @@
+id: cissp-q-0037
+exam: isc2-cissp
+lang: es
+scenario: "Cuando un servicio de pagos no puede conectarse con su servidor de autorización, permite todas las transacciones."
+question: "¿Qué principio se viola?"
+options:
+  - { id: a, text: "Fallo seguro" }
+  - { id: b, text: "Mínimo privilegio" }
+  - { id: c, text: "Separación de funciones" }
+  - { id: d, text: "Mantenerlo simple" }
+explanation:
+  correct: "Ante un fallo, un sistema que protege activos debe denegar el acceso, no permitirlo."
+  wrong:
+    b: "El problema no son los derechos."
+    c: "No se combinan funciones."
+    d: "La simplicidad no es el problema."

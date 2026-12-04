@@ -1,0 +1,24 @@
+id: az900-q-0041
+exam: az-900
+lang: es
+scenario: >
+  Una arquitecta diseña la recuperación ante desastres de una aplicación en una
+  región europea de Azure. Quiere la copia secundaria en una región que Azure
+  vincula con la primaria, para que las actualizaciones planificadas de la
+  plataforma no se apliquen a las dos regiones a la vez.
+question: >
+  ¿Qué concepto de Azure está usando?
+options:
+  - { id: a, text: "Pares de regiones" }
+  - { id: b, text: "Conjuntos de disponibilidad" }
+  - { id: c, text: "Regiones soberanas" }
+  - { id: d, text: "Grupos de administración" }
+explanation:
+  correct: >
+    Muchas regiones de Azure forman par con otra región de la misma geografía. Las
+    actualizaciones planificadas se aplican a una región del par cada vez, y algunos
+    servicios usan el par para la replicación y la recuperación.
+  wrong:
+    b: "Los conjuntos de disponibilidad reparten VM dentro de un centro de datos. No vinculan dos regiones."
+    c: "Las regiones soberanas son instancias aisladas de Azure para necesidades concretas de cumplimiento, como el uso gubernamental."
+    d: "Los grupos de administración organizan suscripciones para la gobernanza. No tienen que ver con las regiones físicas."

@@ -1,0 +1,16 @@
+id: cissp-q-0077
+exam: isc2-cissp
+lang: de
+scenario: "Ein Team möchte wissen, ob eine bekannte Schwachstelle tatsächlich genutzt werden kann, um an Kundendaten zu gelangen."
+question: "Welcher Test beantwortet dies?"
+options:
+  - { id: a, text: "Schwachstellenscan" }
+  - { id: b, text: "Penetrationstest" }
+  - { id: c, text: "Protokollüberprüfung" }
+  - { id: d, text: "Code-Coverage-Analyse" }
+explanation:
+  correct: "Beim Penetrationstest werden Schwachstellen ausgenutzt, um reale Auswirkungen nachzuweisen."
+  wrong:
+    a: "Er erkennt, nutzt aber nicht aus."
+    c: "Sie zeigt vergangene Ereignisse."
+    d: "Sie misst die Testabdeckung."

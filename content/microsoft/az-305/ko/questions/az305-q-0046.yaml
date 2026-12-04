@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: ko
+scenario: "주문은 고객별로 순서대로 처리되어야 하며, 중복 탐지와 데드레터 처리가 필요합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "세션이 있는 Azure Service Bus" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Service Bus 세션은 키별 순서 처리를 제공하며, 중복 탐지와 데드레터 큐도 함께 제공합니다."
+  wrong:
+    b: "키별 순서 세션이 없는 이벤트 라우팅입니다."
+    c: "세션이나 중복 탐지가 없습니다."
+    d: "스트리밍용이며 메시지별 데드레터 처리가 없습니다."

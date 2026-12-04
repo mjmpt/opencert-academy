@@ -1,0 +1,31 @@
+id: ace-q-0036
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security wants all logs from 30 projects collected in one place without configuring each project separately."
+question: "What should be configured?"
+options:
+  - { id: a, text: "An aggregated log sink at the folder or organization level to a central log bucket" }
+  - { id: b, text: "Thirty dashboards" }
+  - { id: c, text: "Data Access audit logs in each project" }
+  - { id: d, text: "Exclusion filters" }
+answer: [a]
+explanation:
+  correct: "Aggregated sinks route logs from all child projects to a central destination."
+  wrong:
+    b: "Dashboards do not collect logs."
+    c: "Enables more logs but does not centralize them."
+    d: "These drop logs."
+sources:
+  - url: https://cloud.google.com/logging/docs/routing/overview
+    title: "Routing and storage overview (Cloud Logging)"
+    checked: 2026-11-22
+    expect: ["sink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

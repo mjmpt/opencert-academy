@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: fr
+scenario: "Les utilisateurs doivent pouvoir réinitialiser leur propre mot de passe, et les nouveaux mots de passe des utilisateurs hybrides doivent également s'appliquer localement."
+question: "Que faut-il activer en plus de la SSPR ?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Attribution de licences basée sur les groupes" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Réécriture de mot de passe dans Microsoft Entra Connect" }
+explanation:
+  correct: "La réécriture de mot de passe renvoie vers l'AD local les modifications de mot de passe effectuées dans le cloud."
+  wrong:
+    a: "Contrôle les conditions de connexion."
+    b: "Attribue des licences."
+    c: "Accès à distance aux machines virtuelles."

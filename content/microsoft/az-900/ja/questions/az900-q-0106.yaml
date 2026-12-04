@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: ja
+scenario: "200人のコールセンター担当者が自宅からアクセスできるWindowsデスクトップを必要としており、多くのユーザーが1つのVMを共有します。"
+question: "どのサービスが適合しますか。"
+options:
+  - { id: a, text: "Virtual Machine Scale Sets" }
+  - { id: b, text: "可用性セット" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Windowsマルチセッションを使用したAzure Virtual Desktop" }
+explanation:
+  correct: "Azure Virtual Desktopは、Windowsマルチセッションを含む仮想デスクトップとアプリを提供します。"
+  wrong:
+    a: "サーバーワークロード向けです。"
+    b: "VMの耐障害性向けです。"
+    c: "サーバーレスコード向けです。"

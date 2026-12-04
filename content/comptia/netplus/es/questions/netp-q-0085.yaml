@@ -1,0 +1,16 @@
+id: netp-q-0085
+exam: netplus
+lang: es
+scenario: "Miles de dispositivos IoT comprometidos inundan un sitio web con tráfico."
+question: "¿Qué ataque es este?"
+options:
+  - { id: a, text: "Phishing" }
+  - { id: b, text: "Envenenamiento ARP" }
+  - { id: c, text: "DDoS desde una botnet" }
+  - { id: d, text: "Salto de VLAN (VLAN hopping)" }
+explanation:
+  correct: "Una denegación de servicio distribuida usa muchas fuentes, a menudo una botnet, para saturar un objetivo."
+  wrong:
+    a: "Es ingeniería social."
+    b: "Es un ataque on-path en la LAN."
+    d: "Es un ataque contra el conmutador."

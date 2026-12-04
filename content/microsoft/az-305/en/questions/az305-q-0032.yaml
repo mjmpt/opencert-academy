@@ -1,0 +1,31 @@
+id: az305-q-0032
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Azure VMs running a three-tier app must fail over to another region in a defined order, with scripts between steps."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Azure Site Recovery with a recovery plan" }
+  - { id: b, text: "Azure Backup only" }
+  - { id: c, text: "Availability zones" }
+  - { id: d, text: "Storage GRS for the VM disks only" }
+answer: [a]
+explanation:
+  correct: "Site Recovery replicates VMs to another region, and recovery plans order failover with scripts and manual steps."
+  wrong:
+    b: "Restores take longer and have no orchestrated failover."
+    c: "Protect within a region."
+    d: "Not an orchestrated VM failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/site-recovery/recovery-plan-overview
+    title: "About recovery plans (Azure Site Recovery)"
+    checked: 2026-11-24
+    expect: ["recovery plan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0022
+exam: isc2-ccsp
+lang: de
+scenario: "Eine API gibt die Daten eines anderen Kunden zurück, wenn ein Benutzer die Konto-ID in der URL ändert."
+question: "Welches OWASP API Security-Risiko ist dies?"
+options:
+  - { id: a, text: "Sicherheitsfehlkonfiguration (Security Misconfiguration)" }
+  - { id: b, text: "Uneingeschränkter Ressourcenverbrauch (Unrestricted Resource Consumption)" }
+  - { id: c, text: "Fehlerhafte Autorisierung auf Objektebene (Broken Object Level Authorization)" }
+  - { id: d, text: "Server-Side Request Forgery" }
+explanation:
+  correct: "Die API prüft nicht, ob der Aufrufer auf das konkrete Objekt zugreifen darf."
+  wrong:
+    a: "Möglich, aber nicht das spezifische Risiko."
+    b: "Missbrauch von Ressourcen."
+    d: "Ein anderer Angriff."

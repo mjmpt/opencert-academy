@@ -1,0 +1,16 @@
+id: netp-q-0109
+exam: netplus
+lang: es
+scenario: "Los usuarios de Wi-Fi lejos del punto de acceso obtienen velocidades de datos bajas, mientras que los demás están bien."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Señal débil y SNR bajo a esa distancia" }
+  - { id: b, text: "Servidor DNS equivocado" }
+  - { id: c, text: "Un certificado vencido" }
+  - { id: d, text: "Un bucle de enrutamiento" }
+explanation:
+  correct: "Las velocidades de datos bajan a medida que la señal se debilita; hay que agregar o mover puntos de acceso."
+  wrong:
+    b: "Afectaría a todos los usuarios."
+    c: "Es un error distinto."
+    d: "Afectaría a todos los usuarios."

@@ -1,0 +1,16 @@
+id: netp-q-0038
+exam: netplus
+lang: pt-br
+scenario: "Uma fábrica adiciona milhares de sensores de baixo consumo que informam a temperatura pela rede."
+question: "Qual preocupação é mais importante ao planejá-los?"
+options:
+  - { id: a, text: "Resolução da tela do desktop" }
+  - { id: b, text: "Retenção de e-mails" }
+  - { id: c, text: "Segmentar os dispositivos IoT e limitar o acesso deles" }
+  - { id: d, text: "Desativar o DHCP em todos os dispositivos" }
+explanation:
+  correct: "Dispositivos IoT costumam ter segurança fraca, por isso devem ficar em um segmento próprio com acesso restrito."
+  wrong:
+    a: "Não tem relação com o caso."
+    b: "Não tem relação com o caso."
+    d: "Não é uma resposta geral."

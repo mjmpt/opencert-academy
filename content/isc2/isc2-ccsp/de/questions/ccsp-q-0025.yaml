@@ -1,0 +1,16 @@
+id: ccsp-q-0025
+exam: isc2-ccsp
+lang: de
+scenario: "Für eine weit verbreitete Open-Source-Bibliothek wurde eine neue kritische Schwachstelle veröffentlicht."
+question: "Welche Testmethode findet betroffene Anwendungen am schnellsten?"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "Black-Box-Testing" }
+  - { id: c, text: "Abuse-Case-Testing" }
+  - { id: d, text: "Software Composition Analysis" }
+explanation:
+  correct: "SCA inventarisiert Komponenten und gleicht sie mit bekannten Schwachstellen ab."
+  wrong:
+    a: "Prüft laufende Anwendungen auf ihr Verhalten, nicht das Komponenten-Inventar."
+    b: "Eingeschränkte Sicht."
+    c: "Missbrauch von Funktionen."

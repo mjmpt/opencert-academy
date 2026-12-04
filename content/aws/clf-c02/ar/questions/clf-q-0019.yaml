@@ -1,0 +1,17 @@
+id: clf-q-0019
+exam: clf-c02
+lang: ar
+scenario: "يجب إغلاق حساب AWS مستقل (غير تابع لـ AWS Organizations) عند انتهاء أحد المشاريع."
+question: "ما الهوية التي يجب أن تنفذ هذه المهمة؟"
+options:
+  - { id: a, text: "أي مستخدم IAM يملك سياسة AdministratorAccess" }
+  - { id: b, text: "المستخدم الجذر لحساب AWS (AWS account root user)" }
+  - { id: c, text: "دور IAM يتقمصه فريق الفوترة" }
+  - { id: d, text: "AWS Support بعد فتح تذكرة دعم" }
+answer: [b]
+explanation:
+  correct: "يعد إغلاق حساب مستقل من المهام التي تتطلب بيانات اعتماد المستخدم الجذر."
+  wrong:
+    a: "لا تغطي سياسة AdministratorAccess المهام المحجوزة للمستخدم الجذر في الحساب المستقل."
+    c: "لا يمكن للأدوار إغلاق حساب مستقل. أما ضمن AWS Organizations فيمكن لحساب الإدارة إغلاق الحسابات الأعضاء."
+    d: "لا يقوم فريق AWS Support بإغلاق الحسابات نيابة عن العميل."

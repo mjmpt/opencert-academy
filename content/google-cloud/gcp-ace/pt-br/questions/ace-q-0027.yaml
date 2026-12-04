@@ -1,0 +1,16 @@
+id: ace-q-0027
+exam: gcp-ace
+lang: pt-br
+scenario: "Objetos de um bucket devem ir para Coldline após 90 dias e ser excluídos após cinco anos."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Uma política de retenção" }
+  - { id: b, text: "Object Versioning" }
+  - { id: c, text: "Regras de Object Lifecycle Management" }
+  - { id: d, text: "Um alerta de orçamento" }
+explanation:
+  correct: "Regras de ciclo de vida mudam a classe de armazenamento e excluem objetos com base em condições como a idade."
+  wrong:
+    a: "A retenção impede a exclusão; não muda a classe."
+    b: "Guarda versões antigas; não muda a classe."
+    d: "Só notifica sobre custo."

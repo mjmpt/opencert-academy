@@ -1,0 +1,31 @@
+id: cbr-q-0079
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IDS sees a malicious string split across many tiny IPv4 fragments with overlapping offsets."
+question: "What is the attacker likely trying to do?"
+options:
+  - { id: a, text: "Increase the TTL" }
+  - { id: b, text: "Evade inspection that does not reassemble fragments correctly" }
+  - { id: c, text: "Resolve a domain name" }
+  - { id: d, text: "Open a TLS session" }
+answer: [b]
+explanation:
+  correct: "Odd fragmentation and overlapping offsets can make the IDS and the target reassemble data differently, hiding the payload."
+  wrong:
+    a: "Fragmentation does not change TTL."
+    c: "That is DNS."
+    d: "TLS does not use IP fragmentation this way."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

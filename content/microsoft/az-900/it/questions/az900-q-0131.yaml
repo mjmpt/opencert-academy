@@ -1,0 +1,16 @@
+id: az900-q-0131
+exam: az-900
+lang: it
+scenario: "I tentativi di accesso provenienti dall'esterno della rete aziendale devono richiedere l'autenticazione a più fattori (MFA), mentre quelli interni non la richiedono."
+question: "Quale funzionalità prende questa decisione?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Accesso condizionale" }
+  - { id: d, text: "Firewall di archiviazione" }
+explanation:
+  correct: "L'accesso condizionale utilizza segnali come la posizione per richiedere l'MFA o bloccare l'accesso."
+  wrong:
+    a: "Regola le risorse."
+    b: "Stato delle risorse."
+    d: "Protegge l'archiviazione."

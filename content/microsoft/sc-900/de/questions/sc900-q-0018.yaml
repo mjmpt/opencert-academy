@@ -1,0 +1,16 @@
+id: sc900-q-0018
+exam: sc-900
+lang: de
+scenario: "Eine hinter Azure Application Gateway gehostete Web-App erhält SQL-Injection-Versuche."
+question: "Welcher Dienst schützt davor?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Netzwerksicherheitsgruppen" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "WAF untersucht HTTP-Datenverkehr und blockiert gängige Angriffe wie SQL-Injection und Cross-Site-Scripting."
+  wrong:
+    b: "Filtern nur nach IP, Port und Protokoll."
+    c: "Für den Administratorzugriff auf VMs."
+    d: "Speichert Geheimnisse."

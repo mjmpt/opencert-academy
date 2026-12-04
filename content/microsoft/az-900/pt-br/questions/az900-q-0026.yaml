@@ -1,0 +1,23 @@
+id: az900-q-0026
+exam: az-900
+lang: pt-br
+scenario: >
+  Um escritório de advocacia precisa levar 120 TB de arquivos digitalizados para o
+  Azure Blob Storage. O link de internet é de 100 Mbps e é necessário para o
+  trabalho diário.
+question: >
+  Qual opção move os dados no menor tempo, sem usar o link?
+options:
+  - { id: a, text: "AzCopy pelo link de internet" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    O Azure Data Box é um dispositivo físico enviado a você. Você copia os dados
+    localmente e o devolve, e a Microsoft carrega os dados na sua conta de
+    armazenamento. Ele foi feito para grandes volumes quando a rede é lenta demais.
+  wrong:
+    a: "O AzCopy é uma boa ferramenta, mas por um link de 100 Mbps 120 TB levariam meses e ocupariam a linha."
+    c: "O Azure File Sync mantém um servidor de arquivos sincronizado com o Azure Files; ele continua enviando dados pela rede."
+    d: "O Storage Explorer é uma ferramenta gráfica que também usa a rede para as transferências."

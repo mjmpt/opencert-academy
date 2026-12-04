@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: fr
+scenario: "Une investigation automatisée sur un appareil répertorie un fichier suspect comme preuve avec le verdict \"suspicious\" et une action en attente."
+question: "Où l'analyste approuve-t-il ou rejette-t-il la remédiation ?"
+options:
+  - { id: a, text: "Dans la stratégie de groupe de l'appareil" }
+  - { id: b, text: "Dans le Centre d'actions" }
+  - { id: c, text: "Dans Purview Audit" }
+  - { id: d, text: "Dans la galerie de classeurs" }
+explanation:
+  correct: "Les actions de remédiation en attente issues des investigations automatisées sont approuvées ou rejetées dans le Centre d'actions."
+  wrong:
+    a: "Sans rapport."
+    c: "Recherche d'activité."
+    d: "Visualisations."

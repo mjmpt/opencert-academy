@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: zh-hant
+scenario: "管理員以 Complete 模式將範本部署到資源群組。該群組中有一個儲存體帳戶，但它不在範本中。"
+question: "這個儲存體帳戶會發生什麼事？"
+options:
+  - { id: a, text: "會保留" }
+  - { id: b, text: "會被刪除" }
+  - { id: c, text: "會被移到另一個群組" }
+  - { id: d, text: "會被鎖定" }
+explanation:
+  correct: "Complete 模式會刪除資源群組中未在範本內定義的資源。"
+  wrong:
+    a: "這是 Incremental 模式的行為。"
+    c: "部署不會移動資源。"
+    d: "除非在範本中定義，否則範本不會新增鎖定。"

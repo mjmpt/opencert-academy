@@ -1,0 +1,16 @@
+id: cissp-q-0041
+exam: isc2-cissp
+lang: de
+scenario: "Ein Firewall-Produkt besitzt ein Common-Criteria-EAL4-Zertifikat."
+question: "Was sagt das dem Käufer?"
+options:
+  - { id: a, text: "Das Produkt ist in jeder Umgebung sicher" }
+  - { id: b, text: "Das Produkt ist für den Betrieb im Netzwerk des Käufers zugelassen" }
+  - { id: c, text: "Das Produkt wurde auf einer definierten Vertrauenswürdigkeitsstufe gegen sein Security Target evaluiert" }
+  - { id: d, text: "Es werden niemals Schwachstellen gefunden werden" }
+explanation:
+  correct: "EAL zeigt, wie gründlich ein Produkt evaluiert wurde. Die Organisation bewertet und autorisiert ihr eigenes System weiterhin selbst."
+  wrong:
+    a: "Die Evaluierung bezieht sich auf ein bestimmtes Ziel, nicht auf jeden Einsatzzweck."
+    b: "Die Betriebsfreigabe ist die Entscheidung des Käufers."
+    d: "Es können neue Fehler auftreten."

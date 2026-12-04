@@ -1,0 +1,16 @@
+id: aplus-q-0011
+exam: aplus
+lang: de
+scenario: "Ein Angestellter verwendet ein privates Smartphone für geschäftliche E-Mails. Das Smartphone geht verloren."
+question: "Welche MDM-Maßnahme ist angemessen?"
+options:
+  - { id: a, text: "Selektives Löschen von Firmen-Apps und -Daten" }
+  - { id: b, text: "Vollständiges Zurücksetzen auf die Werkseinstellungen" }
+  - { id: c, text: "Nichts tun" }
+  - { id: d, text: "Den Laptop des Benutzers deaktivieren" }
+explanation:
+  correct: "Bei BYOD entfernt das selektive Löschen nur verwaltete Unternehmensdaten."
+  wrong:
+    b: "Löscht persönliche Daten auf einem privaten Gerät."
+    c: "Unternehmensdaten sind gefährdet."
+    d: "Nicht relevant."

@@ -1,0 +1,31 @@
+id: cbr-q-0026
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A log line shows: user jdoe, application Dropbox-upload, 450 MB, action allow, rule SaaS-Allowed, port 443."
+question: "Which technology most likely produced it?"
+options:
+  - { id: a, text: "A traditional stateful firewall" }
+  - { id: b, text: "A router ACL" }
+  - { id: c, text: "tcpdump" }
+  - { id: d, text: "A next-generation firewall with application visibility" }
+answer: [d]
+explanation:
+  correct: "NGFWs identify applications regardless of port and tie traffic to users, then log the policy decision."
+  wrong:
+    a: "It would not name the application or the user."
+    b: "ACLs see addresses and ports only."
+    c: "tcpdump writes packets, not policy decisions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

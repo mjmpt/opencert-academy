@@ -1,0 +1,16 @@
+id: aif-q-0038
+exam: aif-c01
+lang: ja
+scenario: "セキュリティチームは、誰がどのモデルを呼び出したか、誰がガードレール設定を変更したかの記録を必要としています。"
+question: "これらのAPI呼び出しを記録するサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "AWS CloudTrailは、Amazon BedrockのAPI呼び出しを含め、アカウント内のAPIアクティビティを記録します。"
+  wrong:
+    a: "Amazon Macieは機密データを検出します。"
+    b: "Amazon Pollyはテキスト読み上げサービスです。"
+    d: "SageMaker JumpStartはモデルを提供します。"

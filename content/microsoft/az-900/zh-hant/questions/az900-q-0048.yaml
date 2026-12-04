@@ -1,0 +1,19 @@
+id: az900-q-0048
+exam: az-900
+lang: zh-hant
+scenario: >
+  工程事務所的員工從 Windows 電腦上對應的網路磁碟機開啟專案資料夾。該事務所希望淘汰其檔案伺服器，並保留相同的磁碟機代號體驗，且不需要修補伺服器。
+question: >
+  哪一項 Azure 儲存體服務最適合？
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: >
+    Azure Files 提供完整受管理的檔案共用，用戶端可透過 SMB 或 NFS 掛載，就像檔案伺服器上的共用一樣，包含作為 Windows 上的對應磁碟機。
+  wrong:
+    b: Queue Storage 用於保留應用程式各部分之間的訊息，而非使用者檔案。
+    c: Table Storage 用於保留 NoSQL 索引鍵和屬性資料，而非檔案和資料夾。
+    d: 受管理的磁碟附加至單一 VM。共用磁碟機仍需要伺服器來執行。

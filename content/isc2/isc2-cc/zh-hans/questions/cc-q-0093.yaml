@@ -1,0 +1,16 @@
+id: cc-q-0093
+exam: isc2-cc
+lang: zh-hans
+scenario: "同一名员工既能创建供应商档案，又能录入发票并审批付款。"
+question: "缺少了哪项原则？"
+options:
+  - { id: a, text: "职责分离" }
+  - { id: b, text: "按需知密" }
+  - { id: c, text: "纵深防御" }
+  - { id: d, text: "数据最小化" }
+explanation:
+  correct: "职责分离将关键任务拆分开来，从而使单人无法独立实施欺诈，必须合谋才能完成。"
+  wrong:
+    b: "按需知密关注的是信息访问权限的限制。"
+    c: "纵深防御关注的是多层安全控制。"
+    d: "数据最小化属于隐私保护原则。"

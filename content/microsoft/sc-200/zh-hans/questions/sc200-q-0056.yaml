@@ -1,0 +1,16 @@
+id: sc200-q-0056
+exam: sc-200
+lang: zh-hans
+scenario: "一名搜寻人员在 Sentinel 中发现了三次可疑登录事件，并希望将其连同实体一起保留为证据，以便后续用于创建事件。"
+question: "该搜寻人员应如何操作？"
+options:
+  - { id: a, text: "进行截图保存" }
+  - { id: b, text: "立即创建分析规则" }
+  - { id: c, text: "仅将结果导出为 CSV" }
+  - { id: d, text: "将结果添加为书签并映射实体" }
+explanation:
+  correct: "书签可以保存查询结果、实体和注释，并且可以添加到事件中。"
+  wrong:
+    a: "截图未与 Sentinel 数据关联。"
+    b: "此时检测逻辑尚未准备就绪。"
+    c: "仅导出为 CSV 会丢失与 Sentinel 的关联。"

@@ -1,0 +1,16 @@
+id: az900-q-0110
+exam: az-900
+lang: id
+scenario: "Sebuah akun penyimpanan harus dapat diakses hanya dari virtual network perusahaan, tanpa jalur internet publik."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Sebuah public endpoint dengan kunci yang kuat" }
+  - { id: b, text: "Sebuah tier penyimpanan yang lebih besar" }
+  - { id: c, text: "Azure DNS public zone" }
+  - { id: d, text: "Sebuah private endpoint" }
+explanation:
+  correct: "Private endpoint memberikan IP privat di dalam virtual network Anda kepada sebuah layanan."
+  wrong:
+    a: "Masih berada di internet."
+    b: "Tidak terkait."
+    c: "Hanya untuk resolusi nama."

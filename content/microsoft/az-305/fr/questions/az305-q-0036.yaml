@@ -1,0 +1,16 @@
+id: az305-q-0036
+exam: az-305
+lang: fr
+scenario: "Un niveau web composé de VM doit survivre à la perte d'un datacenter entier dans la région."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Des VM réparties sur plusieurs zones de disponibilité, derrière un équilibreur de charge Standard redondant par zone" }
+  - { id: b, text: "Un groupe de disponibilité (availability set)" }
+  - { id: c, text: "Une VM plus grosse" }
+  - { id: d, text: "Un groupe de placement de proximité" }
+explanation:
+  correct: "Les zones de disponibilité sont des datacenters distincts dans une région. Répartir les VM entre elles permet de survivre à la perte d'un datacenter."
+  wrong:
+    b: "Protège uniquement au sein d'un même datacenter."
+    c: "C'est un point de défaillance unique."
+    d: "Rapproche les VM au lieu de les répartir."

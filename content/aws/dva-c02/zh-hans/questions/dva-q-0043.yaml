@@ -1,0 +1,16 @@
+id: dva-q-0043
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 CloudFormation 模板在创建 RDS 实例时需要数据库密码，但密码绝不能出现在模板或堆栈参数中。"
+question: "该模板应当使用什么？"
+options:
+  - { id: a, text: "带默认值的 NoEcho 参数" }
+  - { id: b, text: "Mappings 部分" }
+  - { id: c, text: "引用 Secrets Manager 密钥的动态引用" }
+  - { id: d, text: "Outputs 值" }
+explanation:
+  correct: "诸如 {{resolve:secretsmanager:...}} 之类的动态引用使 CloudFormation 在部署时获取该值，而无需将其存储在模板中。"
+  wrong:
+    a: "默认值仍然保存在模板中。"
+    b: "值直接写在模板内。"
+    d: "Outputs 会暴露值。"

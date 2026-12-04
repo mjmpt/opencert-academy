@@ -1,0 +1,16 @@
+id: clf-q-0080
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司想要一個提供語音與聊天的雲端客服中心，依使用量付費，且不需要購買電話硬體。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+explanation:
+  correct: "Amazon Connect 是提供語音與聊天的雲端客服中心，採隨用隨付的定價。"
+  wrong:
+    a: "這是虛擬桌面。"
+    b: "這是用來連接裝置的服務。"
+    d: "這是用來路由事件的服務。"

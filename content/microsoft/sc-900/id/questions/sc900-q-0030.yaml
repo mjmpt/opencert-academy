@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: id
+scenario: "Penyerang melakukan pengintaian dan pergerakan lateral terhadap domain controller on-premises."
+question: "Produk manakah yang dirancang untuk mendeteksi hal ini?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity menggunakan sinyal dari Active Directory on-premises untuk mendeteksi pengintaian, kredensial yang disusupi, dan pergerakan lateral."
+  wrong:
+    a: "Fokus pada aplikasi SaaS."
+    b: "Fokus pada risiko masuk log cloud."
+    c: "Pengumpulan bukti hukum."

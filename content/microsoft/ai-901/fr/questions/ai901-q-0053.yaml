@@ -1,0 +1,16 @@
+id: ai901-q-0053
+exam: ai-901
+lang: fr
+scenario: "Une agence de voyages publie des illustrations générées par IA dans sa lettre d'information."
+question: "Quelle pratique est responsable ?"
+options:
+  - { id: a, text: "Relire chaque image, conserver les métadonnées de provenance et l'indiquer comme générée par IA" }
+  - { id: b, text: "Présenter les images comme de vraies photos" }
+  - { id: c, text: "Demander des personnages de dessins animés célèbres" }
+  - { id: d, text: "Supprimer les identifiants de contenu des fichiers" }
+explanation:
+  correct: "La relecture, la provenance et l'étiquetage favorisent un usage responsable des images."
+  wrong:
+    b: "Trompeur."
+    c: "Risque de droit d'auteur."
+    d: "Supprime la provenance."

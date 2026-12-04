@@ -1,0 +1,16 @@
+id: cissp-q-0039
+exam: isc2-cissp
+lang: es
+scenario: "En un sistema clasificado, un usuario con habilitación Secreto intenta guardar un resumen en una carpeta No clasificada."
+question: "¿Qué regla de Bell-LaPadula lo bloquea?"
+options:
+  - { id: a, text: "Propiedad de seguridad simple (no leer hacia arriba)" }
+  - { id: b, text: "Propiedad estrella (no escribir hacia abajo)" }
+  - { id: c, text: "Integridad simple de Biba" }
+  - { id: d, text: "Separación de funciones de Clark-Wilson" }
+explanation:
+  correct: "La propiedad estrella impide escribir en un nivel de clasificación inferior, lo que evita las fugas de información."
+  wrong:
+    a: "Eso se refiere a la lectura."
+    c: "Biba trata de la integridad."
+    d: "Es un modelo distinto."

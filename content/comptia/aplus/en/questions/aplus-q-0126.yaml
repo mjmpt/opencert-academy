@@ -1,0 +1,31 @@
+id: aplus-q-0126
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Malware keeps returning after removal because it hides while Windows runs."
+question: "Which tool helps?"
+options:
+  - { id: a, text: "Microsoft Defender Offline scan" }
+  - { id: b, text: "Disk Cleanup" }
+  - { id: c, text: "gpupdate" }
+  - { id: d, text: "Defragmentation" }
+answer: [a]
+explanation:
+  correct: "Offline scans run outside the normal OS where rootkits hide."
+  wrong:
+    b: "Removes temp files."
+    c: "Policy."
+    d: "Disk layout."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
+    title: "Microsoft Defender Antivirus in Windows (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["microsoft defender antivirus"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

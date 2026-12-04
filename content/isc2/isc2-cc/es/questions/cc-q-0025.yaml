@@ -1,0 +1,16 @@
+id: cc-q-0025
+exam: isc2-cc
+lang: es
+scenario: "Un empleado pasó del departamento de reclamaciones a marketing hace seis meses y todavía tiene acceso a los datos de reclamaciones."
+question: "¿Cómo se llama este problema?"
+options:
+  - { id: a, text: "Separación de funciones" }
+  - { id: b, text: "Verificación de identidad" }
+  - { id: c, text: "Acumulación de privilegios" }
+  - { id: d, text: "Necesidad de conocer" }
+explanation:
+  correct: "La acumulación de privilegios ocurre cuando las personas conservan accesos antiguos al cambiar de rol. El paso de cambio de puesto debe retirar el acceso que ya no se necesita."
+  wrong:
+    a: "La separación de funciones divide tareas; esto es acceso excesivo."
+    b: "La verificación de identidad ocurre antes de crear la cuenta."
+    d: "La necesidad de conocer es el principio que se violó, no el nombre del problema."

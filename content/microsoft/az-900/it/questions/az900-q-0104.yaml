@@ -1,0 +1,16 @@
+id: az900-q-0104
+exam: az-900
+lang: it
+scenario: "Un team desidera pacchettizzare un'applicazione con le relative dipendenze ed eseguirla nello stesso modo su un portatile e in Azure, avviandola in pochi secondi."
+question: "Quale tipologia di calcolo risulta idonea?"
+options:
+  - { id: a, text: "Una macchina virtuale completa" }
+  - { id: b, text: "Un server fisico" }
+  - { id: c, text: "Contenitori (Containers)" }
+  - { id: d, text: "Azure Virtual Desktop" }
+explanation:
+  correct: "I contenitori pacchettizzano un'applicazione e le sue dipendenze, sono leggeri e si avviano rapidamente."
+  wrong:
+    a: "Più lenti da avviare e più pesanti."
+    b: "Non portabili."
+    d: "Un servizio desktop."

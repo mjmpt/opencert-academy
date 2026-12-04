@@ -1,0 +1,16 @@
+id: dva-q-0025
+exam: dva-c02
+lang: pt-br
+scenario: "Uma aplicação no EC2 precisa ler objetos de um bucket do S3. Um desenvolvedor propõe colocar as chaves de acesso de um usuário do IAM no arquivo de configuração da aplicação."
+question: "Qual é a abordagem recomendada?"
+options:
+  - { id: a, text: "Guardar as chaves em uma variável de ambiente" }
+  - { id: b, text: "Associar uma função do IAM à instância por meio de um instance profile com acesso de leitura a esse bucket" }
+  - { id: c, text: "Usar as chaves do usuário root por simplicidade" }
+  - { id: d, text: "Tornar o bucket público" }
+explanation:
+  correct: "Um instance profile dá à aplicação credenciais temporárias que são rotacionadas automaticamente, e o SDK as encontra pela cadeia padrão de provedores de credenciais."
+  wrong:
+    a: "Continuam sendo chaves de longo prazo que podem vazar."
+    c: "Nunca use credenciais do root em aplicações."
+    d: "Expõe os dados a todos."

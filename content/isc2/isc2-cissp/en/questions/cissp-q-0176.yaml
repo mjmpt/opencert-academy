@@ -1,0 +1,31 @@
+id: cissp-q-0176
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs a recovery site that can take over within minutes, with current data. Cost is less important."
+question: "Which site type fits?"
+options:
+  - { id: a, text: "Cold site" }
+  - { id: b, text: "Hot site" }
+  - { id: c, text: "Warm site" }
+  - { id: d, text: "Mobile site" }
+answer: [b]
+explanation:
+  correct: "A hot site is fully equipped with current data and can take over quickly, at the highest cost."
+  wrong:
+    a: "Takes days or weeks."
+    c: "Hours to days."
+    d: "Needs delivery and setup."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hot_site
+    title: "Hot site (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["hot site"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

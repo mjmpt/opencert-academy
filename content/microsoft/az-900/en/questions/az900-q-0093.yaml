@@ -1,0 +1,31 @@
+id: az900-q-0093
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A customer asks if they can choose which Azure datacenter building their VM runs in."
+question: "What is true?"
+options:
+  - { id: a, text: "Yes, by datacenter name in the portal" }
+  - { id: b, text: "Yes, by calling Microsoft support" }
+  - { id: c, text: "No, customers choose a region (and optionally a zone), not a specific datacenter" }
+  - { id: d, text: "No, Azure picks the region too" }
+answer: [c]
+explanation:
+  correct: "Datacenters are not directly selectable; they are grouped into regions and zones."
+  wrong:
+    a: "Not exposed."
+    b: "Not offered."
+    d: "Customers pick the region."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure
+    title: "Describe Azure physical infrastructure (Microsoft Learn training unit)"
+    checked: 2026-11-24
+    expect: ["one region at a time"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

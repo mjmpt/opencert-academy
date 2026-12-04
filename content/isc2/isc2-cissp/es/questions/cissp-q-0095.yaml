@@ -1,0 +1,16 @@
+id: cissp-q-0095
+exam: isc2-cissp
+lang: es
+scenario: "Se detecta ransomware en varios servidores de archivos."
+question: "¿Qué debe hacer primero el equipo de respuesta tras confirmar el incidente?"
+options:
+  - { id: a, text: "Contener la propagación aislando los sistemas afectados" }
+  - { id: b, text: "Restaurar de inmediato todos los servidores desde copia de seguridad" }
+  - { id: c, text: "Celebrar la reunión de lecciones aprendidas" }
+  - { id: d, text: "Pagar el rescate" }
+explanation:
+  correct: "La contención detiene más daños y debe ir antes de la recuperación."
+  wrong:
+    b: "Restaurar antes de contener arriesga una reinfección."
+    c: "Ese es el último paso."
+    d: "No es un primer paso y no se recomienda."

@@ -1,0 +1,16 @@
+id: ai901-q-0031
+exam: ai-901
+lang: zh-hans
+scenario: "一个招聘助手对候选人进行排名。测试显示，在资历相似的情况下，它在工程岗位上把女性排得更低。"
+question: "哪项负责任 AI 原则受影响最大？"
+options:
+  - { id: a, text: "透明度" }
+  - { id: b, text: "公平性" }
+  - { id: c, text: "包容性" }
+  - { id: d, text: "可靠性和安全性" }
+explanation:
+  correct: "按群体区别对待相似的人属于公平性问题。"
+  wrong:
+    a: "关注理解系统。"
+    c: "关注所有人的可用性。"
+    d: "关注正确、安全地运行。"

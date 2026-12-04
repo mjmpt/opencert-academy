@@ -1,0 +1,16 @@
+id: az900-q-0091
+exam: az-900
+lang: pt-br
+scenario: "Um app precisa sobreviver à falha de um datacenter da sua região sem ficar fora do ar."
+question: "O que o arquiteto deve usar?"
+options:
+  - { id: a, text: "Uma única VM com discos premium" }
+  - { id: b, text: "Instâncias distribuídas entre zonas de disponibilidade" }
+  - { id: c, text: "Um bloqueio de recurso" }
+  - { id: d, text: "Um tamanho de VM maior" }
+explanation:
+  correct: "As zonas de disponibilidade são datacenters separados numa região, com energia, refrigeração e rede independentes."
+  wrong:
+    a: "Um único datacenter."
+    c: "Impede a exclusão, não as quedas."
+    d: "Continua num único local."

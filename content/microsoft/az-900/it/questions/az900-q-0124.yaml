@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: it
+scenario: "Un responsabile IT desidera individuare i server locali, valutarne la compatibilità e i costi per Azure, e infine migrarli."
+question: "Quale servizio costituisce l'hub centrale per questa attività?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Azure Migrate offre strumenti di individuazione, valutazione e migrazione in un'unica posizione."
+  wrong:
+    a: "Raccomandazioni per risorse Azure esistenti."
+    c: "Gestisce risorse esterne ad Azure senza spostarle."
+    d: "Regole di governance."

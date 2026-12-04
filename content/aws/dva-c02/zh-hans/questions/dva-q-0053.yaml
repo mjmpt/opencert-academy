@@ -1,0 +1,16 @@
+id: dva-q-0053
+exam: dva-c02
+lang: zh-hans
+scenario: "一位开发人员使用 sam local start-api 在本地测试 API，所有测试都通过了，但在 AWS 中该函数收到了来自 DynamoDB 的 AccessDenied 错误。"
+question: "为什么本地测试未能发现此问题？"
+options:
+  - { id: a, text: "本地运行使用的是开发人员自己的凭证，而不是函数的执行角色" }
+  - { id: b, text: "SAM local 不支持 DynamoDB 调用" }
+  - { id: c, text: "本地服务器默认使用不同的区域" }
+  - { id: d, text: "DynamoDB 会拦截来自本地的流量" }
+explanation:
+  correct: "本地模拟不会测试执行角色的权限；请部署到测试阶段以验证 IAM 权限。"
+  wrong:
+    b: "它可以调用真实的 AWS 服务。"
+    c: "此处导致 AccessDenied 的原因不是区域。"
+    d: "并非如此。"

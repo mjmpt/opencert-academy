@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: es
+scenario: "Los servidores web deben llegar a los servidores de base de datos por el puerto 1433, y se añaden servidores nuevos con frecuencia. El equipo quiere reglas sin direcciones IP."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "Puntos de conexión de servicio" }
+  - { id: b, text: "Grupos de seguridad de aplicaciones referenciados en reglas de NSG" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Un equilibrador de carga público" }
+explanation:
+  correct: "Los ASG agrupan las NIC por función, de modo que las reglas de NSG pueden referirse a funciones en lugar de direcciones IP."
+  wrong:
+    a: "Son para acceso a servicios PaaS."
+    c: "Es resolución de nombres."
+    d: "Distribuye el tráfico."

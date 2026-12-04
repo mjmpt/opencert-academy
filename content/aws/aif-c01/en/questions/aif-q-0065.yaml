@@ -1,0 +1,31 @@
+id: aif-q-0065
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fine-tuning dataset of 3,000 support replies has 2,700 examples about billing and only 300 about all other topics combined. The fine-tuned model is weak outside billing."
+question: "Which data preparation issue caused this?"
+options:
+  - { id: a, text: "The dataset is not representative or balanced across topics" }
+  - { id: b, text: "The dataset is too large" }
+  - { id: c, text: "The labels are missing" }
+  - { id: d, text: "The data was encrypted with AWS KMS" }
+answer: [a]
+explanation:
+  correct: "Fine-tuning data should represent the real variety of requests; a dataset dominated by one topic produces a model that is weak on the rest."
+  wrong:
+    b: "3,000 examples is a reasonable size; the problem is distribution."
+    c: "The examples have replies; they are labeled."
+    d: "Encryption at rest does not affect training quality."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+    title: "AIF-C01 exam guide, Domain 3 (AWS)"
+    checked: 2026-11-24
+    expect: ["representativeness"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

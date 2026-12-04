@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: zh-hant
+scenario: "購物應用程式希望客戶能夠在具備品牌特色的頁面上使用電子郵件或社群帳戶進行註冊。"
+question: "哪一項功能最符合需求？"
+options:
+  - { id: a, text: "適用於客戶的外部身分識別 (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "管理群組" }
+explanation:
+  correct: "適用於客戶的 External ID 提供面向客戶的註冊與登入功能。"
+  wrong:
+    b: "用於舊版網域功能。"
+    c: "用於資源存取。"
+    d: "用於訂用帳戶組織架構。"

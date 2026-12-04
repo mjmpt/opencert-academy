@@ -1,0 +1,16 @@
+id: cc-q-0038
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen nutzt einen SaaS-Dienst für E-Mail und Dateifreigabe. Ein Benutzer gibt versehentlich einen Ordner mit Verträgen öffentlich frei."
+question: "Wer ist gemäß dem Modell der geteilten Verantwortung für diese Offenlegung verantwortlich?"
+options:
+  - { id: a, text: "Der SaaS-Anbieter, da er den Dienst betreibt" }
+  - { id: b, text: "Niemand, da SaaS vollständig verwaltet wird" }
+  - { id: c, text: "Der Kunde, der Daten, Zugriffe und Freigabeeinstellungen steuert" }
+  - { id: d, text: "Der Internetdienstanbieter" }
+explanation:
+  correct: "In jedem Cloud-Modell bleibt der Kunde für seine Daten, Identitäten und Konfigurationen einschließlich der Freigabeeinstellungen verantwortlich."
+  wrong:
+    a: "Der Anbieter sichert die Plattform ab, nicht Ihre Freigabeentscheidungen."
+    b: "Kunden behalten immer bestimmte Pflichten."
+    d: "Der Internetdienstanbieter spielt hierbei keine Rolle."

@@ -1,0 +1,21 @@
+id: az900-q-0005
+exam: az-900
+lang: zh-hans
+scenario: >
+  一家保险公司每天不定时收到几百次扫描的索赔表。每次上传都必须触发一个提取索赔编号的短脚本。
+  团队不想为闲置等待的服务器付费。
+question: >
+  哪个 Azure 服务应运行该脚本？
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "全天运行的虚拟机" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: >
+    Azure Functions 是一个无服务器计算服务。代码响应事件（例如新 blob）而运行，
+    在消耗计划上，您按执行次数付费，而不是为空闲服务器付费。
+  wrong:
+    b: 全天运行的虚拟机即使在没有表单到达时也会计收计算费用。
+    c: 规模集添加和删除虚拟机，但仍然至少有一个虚拟机需要付费和管理。
+    d: ExpressRoute 是私有网络连接，而不是运行代码的地方。

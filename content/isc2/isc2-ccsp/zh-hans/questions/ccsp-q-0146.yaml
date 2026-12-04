@@ -1,0 +1,16 @@
+id: ccsp-q-0146
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家大型公有云提供商拒绝个别客户开展现场审计。"
+question: "客户如何仍然能够获得审计鉴证？"
+options:
+  - { id: a, text: "取消所有云服务的使用" }
+  - { id: b, text: "审阅独立第三方鉴证报告与认证证书，并将其映射到自身的安全要求" }
+  - { id: c, text: "在没有任何证据的情况下信任提供商" }
+  - { id: d, text: "强行闯入数据中心进行检查" }
+explanation:
+  correct: "在大规模云环境中，STAR、ISO 认证和 SOC 报告等共享第三方审计替代了个别客户的现场审计。"
+  wrong:
+    a: "属于过度反应。"
+    c: "无法获得任何鉴证。"
+    d: "属于违法行为。"

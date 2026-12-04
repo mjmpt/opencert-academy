@@ -1,0 +1,31 @@
+id: jn-q-0066
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In show route output, one entry reads [Static/5] with an asterisk and another reads [OSPF/10] without one, both for the same prefix."
+question: "What does the asterisk mean?"
+options:
+  - { id: a, text: "The route is the active route" }
+  - { id: b, text: "The route is hidden" }
+  - { id: c, text: "The route was learned in the last minute" }
+  - { id: d, text: "The route is a backup next hop" }
+answer: [a]
+explanation:
+  correct: "show route marks the active route with an asterisk; the bracket shows protocol and preference."
+  wrong:
+    b: "Hidden routes are listed with show route hidden."
+    c: "The asterisk does not show age."
+    d: "It marks the active route, not a backup."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-route.html
+    title: "show route (Juniper CLI reference)"
+    checked: 2026-11-24
+    expect: ["show route"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

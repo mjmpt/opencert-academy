@@ -1,0 +1,16 @@
+id: netp-q-0085
+exam: netplus
+lang: ja
+scenario: "侵害された数千台の IoT デバイスが、大量のトラフィックで Web サイトを氾濫させています。"
+question: "これは何という攻撃ですか。"
+options:
+  - { id: a, text: "フィッシング" }
+  - { id: b, text: "ARP ポイズニング" }
+  - { id: c, text: "ボットネットによる DDoS" }
+  - { id: d, text: "VLAN ホッピング" }
+explanation:
+  correct: "分散型サービス拒否 (DDoS) 攻撃は、多くの場合ボットネットなどの多数の送信元を用いて標的を圧倒します。"
+  wrong:
+    a: "ソーシャルエンジニアリングの一種です。"
+    b: "LAN 内でのオンパス攻撃です。"
+    d: "スイッチに対する攻撃です。"

@@ -1,0 +1,16 @@
+id: cissp-q-0053
+exam: isc2-cissp
+lang: es
+scenario: "Un centro de datos quiere rociadores, pero teme daños por agua provocados por activaciones accidentales."
+question: "¿Qué sistema es MÁS adecuado?"
+options:
+  - { id: a, text: "Preacción" }
+  - { id: b, text: "Tubería húmeda" }
+  - { id: c, text: "Diluvio" }
+  - { id: d, text: "Ninguno, la detección de incendios basta" }
+explanation:
+  correct: "La preacción necesita dos eventos antes de que fluya el agua, lo que reduce las descargas accidentales."
+  wrong:
+    b: "El agua está siempre en las tuberías; el riesgo de daño accidental es el más alto."
+    c: "Libera grandes volúmenes desde todos los cabezales."
+    d: "Aún se necesita un sistema de extinción."

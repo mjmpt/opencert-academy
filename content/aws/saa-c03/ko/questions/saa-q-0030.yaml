@@ -1,0 +1,16 @@
+id: saa-q-0030
+exam: saa-c03
+lang: ko
+scenario: "리더보드를 제공하는 DynamoDB 테이블이 인기 항목에 대해 마이크로초 수준의 읽기 지연 시간이 필요합니다."
+question: "무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "RDS 읽기 전용 복제본" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "S3 Transfer Acceleration" }
+explanation:
+  correct: "DAX는 마이크로초 수준의 읽기를 제공하는 DynamoDB용 인메모리 캐시입니다."
+  wrong:
+    b: "DynamoDB에는 적용되지 않습니다."
+    c: "읽기 캐시가 아니라 데이터 웨어하우스입니다."
+    d: "S3 업로드 속도를 높이는 기능입니다."

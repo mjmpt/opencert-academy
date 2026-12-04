@@ -1,0 +1,31 @@
+id: a85-q-0067
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Devices in VLAN 45 behind an access switch get no IP; the trunk to the core does not list VLAN 45."
+question: "What is the fix?"
+options:
+  - { id: a, text: "Add VLAN 45 to the trunk allowed list on both ends" }
+  - { id: b, text: "Change the AP channel" }
+  - { id: c, text: "Increase PoE budget" }
+  - { id: d, text: "Disable DHCP snooping on all ports" }
+answer: [a]
+explanation:
+  correct: "Missing VLANs on trunks cut devices off from their gateway and DHCP."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Unrelated and less secure."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-25
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

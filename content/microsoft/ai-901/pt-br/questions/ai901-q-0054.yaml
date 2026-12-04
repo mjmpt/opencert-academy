@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: pt-br
+scenario: "Os inquilinos enviam fotos dos medidores. A empresa precisa da leitura e do número de série do medidor no seu sistema."
+question: "Qual abordagem atende?"
+options:
+  - { id: a, text: "Geração de imagens" }
+  - { id: b, text: "Síntese de fala" }
+  - { id: c, text: "Um analisador do Content Understanding para imagens com campos extract para a leitura e o número de série" }
+  - { id: d, text: "Análise de sentimento" }
+explanation:
+  correct: "O Content Understanding extrai campos estruturados de imagens."
+  wrong:
+    a: "Cria imagens."
+    b: "Gera áudio."
+    d: "Tom do texto."

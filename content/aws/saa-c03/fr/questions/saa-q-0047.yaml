@@ -1,0 +1,16 @@
+id: saa-q-0047
+exam: saa-c03
+lang: fr
+scenario: "Une application sur EC2 doit lire des objets depuis un compartiment S3."
+question: "Quelle est la méthode la plus sécurisée pour accorder l'accès ?"
+options:
+  - { id: a, text: "Stocker les clés d'accès d'un utilisateur IAM sur l'instance" }
+  - { id: b, text: "Attacher un rôle IAM avec une politique autorisant la lecture sur ce compartiment" }
+  - { id: c, text: "Rendre le compartiment public" }
+  - { id: d, text: "Utiliser les clés du compte racine" }
+explanation:
+  correct: "Les rôles d'instance fournissent des informations d'identification temporaires limitées par la politique."
+  wrong:
+    a: "Des identifiants durables stockés sur disque."
+    c: "Expose les données."
+    d: "Ne jamais utiliser pour des applications."

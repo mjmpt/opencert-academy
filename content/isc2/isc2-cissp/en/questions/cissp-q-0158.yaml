@@ -1,0 +1,31 @@
+id: cissp-q-0158
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Employees sign in to a SaaS app with their company account. The company's identity provider sends a signed assertion to the app."
+question: "In SAML terms, what is the SaaS app?"
+options:
+  - { id: a, text: "The service provider (relying party)" }
+  - { id: b, text: "The identity provider" }
+  - { id: c, text: "The principal" }
+  - { id: d, text: "The certificate authority" }
+answer: [a]
+explanation:
+  correct: "The identity provider authenticates the user and issues the assertion; the service provider trusts it and grants access."
+  wrong:
+    b: "That is the company system."
+    c: "The principal is the user."
+    d: "Not a SAML role."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/c/4/final
+    title: "SP 800-63C-4, Federation and Assertions (NIST)"
+    checked: 2026-11-26
+    expect: ["federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

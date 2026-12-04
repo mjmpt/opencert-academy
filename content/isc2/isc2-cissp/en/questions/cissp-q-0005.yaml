@@ -1,0 +1,31 @@
+id: cissp-q-0005
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new CISO finds security reports to the IT director, who also owns the budget for the systems security audits."
+question: "What is the BEST governance change?"
+options:
+  - { id: a, text: "Have security report to a level independent of IT operations, such as the CEO or a risk committee" }
+  - { id: b, text: "Buy more security tools" }
+  - { id: c, text: "Let IT approve all security findings" }
+  - { id: d, text: "Stop audits until budgets improve" }
+answer: [a]
+explanation:
+  correct: "Governance needs independence so security can raise risks without a conflict with the team it reviews."
+  wrong:
+    b: "Tools do not fix a conflict of interest."
+    c: "That keeps the conflict."
+    d: "That removes oversight."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-23
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc200-q-0027
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Management asks which adversary techniques Sentinel rules currently cover and where the gaps are."
+question: "What should the analyst use?"
+options:
+  - { id: a, text: "The SOC optimization cost view only" }
+  - { id: b, text: "The MITRE ATT&CK coverage view in Sentinel" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "The workbook gallery only" }
+answer: [b]
+explanation:
+  correct: "The MITRE ATT&CK page in Sentinel maps active and available rules to tactics and techniques and shows gaps."
+  wrong:
+    a: "Focuses on data value."
+    c: "Microsoft 365 activity search."
+    d: "Not the coverage matrix."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage
+    title: "Understand security coverage by the MITRE ATT&CK framework (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["mitre att&ck", "coverage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

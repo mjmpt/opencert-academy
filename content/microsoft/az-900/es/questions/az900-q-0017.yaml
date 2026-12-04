@@ -1,0 +1,24 @@
+id: az900-q-0017
+exam: az-900
+lang: es
+scenario: >
+  Una empresa de software debe mantener todos sus recursos de Azure en regiones de la
+  Unión Europea. Hace poco, un desarrollador creó tres VM en una región de Estados
+  Unidos para una demostración. La dirección quiere que, a partir de ahora, Azure
+  rechace cualquier recurso nuevo fuera de la UE.
+question: >
+  ¿Qué servicio debe hacerlo cumplir?
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Control de acceso basado en roles de Azure" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Policy evalúa los recursos según reglas. Una directiva de ubicación con el
+    efecto deny rechaza las solicitudes de creación en regiones no permitidas, y la
+    vista de cumplimiento enumera los recursos existentes que incumplen la regla.
+  wrong:
+    b: "RBAC controla quién puede actuar sobre los recursos, no qué regiones pueden usar los recursos."
+    c: "Defender for Cloud evalúa la postura de seguridad y las amenazas. No es la herramienta para reglas de región."
+    d: "Service Health informa de incidencias y mantenimientos de Azure. No hace cumplir nada."

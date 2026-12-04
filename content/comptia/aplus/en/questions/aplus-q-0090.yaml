@@ -1,0 +1,31 @@
+id: aplus-q-0090
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A technician uses robocopy with /mir to back up C:\\Projects to E:\\Projects but swaps the source and destination."
+question: "What is the risk?"
+options:
+  - { id: a, text: "Files in C:\\Projects that are not in E:\\Projects are deleted" }
+  - { id: b, text: "Nothing; /mir only copies" }
+  - { id: c, text: "The command fails safely" }
+  - { id: d, text: "Only timestamps change" }
+answer: [a]
+explanation:
+  correct: "/mir makes the destination match the source, deleting extra files."
+  wrong:
+    b: "It also deletes extras at the destination."
+    c: "It runs."
+    d: "Data is removed."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy
+    title: "robocopy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["robocopy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

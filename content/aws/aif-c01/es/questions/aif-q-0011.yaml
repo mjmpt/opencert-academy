@@ -1,0 +1,16 @@
+id: aif-q-0011
+exam: aif-c01
+lang: es
+scenario: "La factura del asistente piloto creció mucho después de que los desarrolladores empezaron a pegar manuales de producto completos en cada solicitud."
+question: "¿Qué explica el mayor costo?"
+options:
+  - { id: a, text: "Los modelos de embedding se cobran por página de documento" }
+  - { id: b, text: "Los prompts más grandes reducen la calidad y provocan reintentos" }
+  - { id: c, text: "Los FM administrados cobran por token de entrada y de salida, así que los prompts largos cuestan más" }
+  - { id: d, text: "Bedrock cobra por usuario" }
+explanation:
+  correct: "El precio por token cobra cada token de entrada. Enviar solo los fragmentos relevantes (RAG) reduce los tokens y el costo."
+  wrong:
+    a: "El costo creció por lo que se envió al modelo."
+    b: "No es la causa principal descrita."
+    d: "En el uso bajo demanda el precio es por token."

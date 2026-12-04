@@ -1,0 +1,31 @@
+id: aplus-q-0098
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The camera works in one app but not in the video conferencing app."
+question: "Where should the technician look?"
+options:
+  - { id: a, text: "Settings > Privacy & security > Camera, app permissions" }
+  - { id: b, text: "Display settings" }
+  - { id: c, text: "Power & battery" }
+  - { id: d, text: "Gaming settings" }
+answer: [a]
+explanation:
+  correct: "Per-app camera permissions block access."
+  wrong:
+    b: "Not camera access."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/
+    title: "Windows Hello for Business (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows hello"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

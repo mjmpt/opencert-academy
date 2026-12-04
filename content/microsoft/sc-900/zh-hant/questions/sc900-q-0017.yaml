@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: zh-hant
+scenario: "某位使用者先從里斯本登入，20 分鐘後又從新加坡登入。"
+question: "哪一項功能可以偵測此情況，並可自動要求 MFA？"
+options:
+  - { id: a, text: "Microsoft Purview 稽核" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection，搭配以風險為基礎的條件式存取原則" }
+explanation:
+  correct: "ID Protection 會偵測非典型旅行等登入風險，而以風險為基礎的原則可以要求 MFA 或予以封鎖。"
+  wrong:
+    a: "會記錄活動，但不會強制執行登入原則。"
+    b: "追蹤法遵行動。"
+    c: "網路篩選。"

@@ -1,0 +1,16 @@
+id: az900-q-0115
+exam: az-900
+lang: fr
+scenario: "Une application doit continuer à lire ses données à partir d'une seconde région pendant que la région principale est en panne, sans attendre le basculement."
+question: "Quelle option convient ?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "GRS" }
+  - { id: d, text: "RA-GRS ou RA-GZRS" }
+explanation:
+  correct: "Les options géo-redondantes avec accès en lecture permettent des lectures depuis la région secondaire à tout moment."
+  wrong:
+    a: "Un seul centre de données."
+    b: "Une seule région."
+    c: "Région secondaire illisible jusqu'au basculement."

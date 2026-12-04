@@ -1,0 +1,16 @@
+id: ccsp-q-0066
+exam: isc2-ccsp
+lang: de
+scenario: "Backup-Archive werden jede Nacht in Object Storage kopiert. Das Team muss später nachweisen können, dass kein Archiv verändert wurde."
+question: "Welche Technik unterstützt dies?"
+options:
+  - { id: a, text: "Komprimierung der Archive" }
+  - { id: b, text: "Alleinige symmetrische Verschlüsselung" }
+  - { id: c, text: "Erfassung eines kryptografischen Hashs wie SHA-256 für jedes Archiv und späterer Abgleich" }
+  - { id: d, text: "Umbenennen der Archive mit Datumsangaben" }
+explanation:
+  correct: "Ein übereinstimmender Hash belegt, dass der Inhalt unverändert ist; die getrennte Speicherung der Hashes schützt sie vor demselben Angreifer."
+  wrong:
+    a: "Spart Speicherplatz, beweist aber keine Integrität."
+    b: "Schützt die Vertraulichkeit, liefert aber keinen Nachweis für unveränderten Inhalt."
+    d: "Dateinamen belegen keinen Inhalt."

@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: zh-hans
+scenario: "一家公司保留了本地 Active Directory，但希望用户使用相同密码登录 Microsoft 365，且登录在云端处理，设置最为简单。"
+question: "哪种混合身份选项最合适？"
+options:
+  - { id: a, text: "直通身份验证（Pass-through authentication）" }
+  - { id: b, text: "使用 AD FS 的联合身份验证" }
+  - { id: c, text: "来宾账户" }
+  - { id: d, text: "密码哈希同步（Password hash synchronization）" }
+explanation:
+  correct: "密码哈希同步会同步密码哈希的哈希值，因此身份验证在 Microsoft Entra ID 中完成，所需基础设施最少。"
+  wrong:
+    a: "验证通过代理在本地进行。"
+    b: "需要更多基础设施；登录在本地进行。"
+    c: "适用于外部用户。"

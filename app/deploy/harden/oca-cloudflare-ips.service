@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Cloudflare ranges in the nftables allow sets
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/oca-update-cloudflare-ips

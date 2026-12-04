@@ -1,0 +1,31 @@
+id: sc900-q-0016
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Former contractors remain members of project groups months after their work ended."
+question: "Which feature helps owners regularly confirm and remove access that is no longer needed?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Access reviews" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Sensitivity labels" }
+answer: [b]
+explanation:
+  correct: "Access reviews let reviewers recertify memberships and automatically remove denied or unreviewed access."
+  wrong:
+    a: "Detects risky sign-ins."
+    c: "Network protection."
+    d: "Classify content."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+    title: "What are access reviews? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["access reviews"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

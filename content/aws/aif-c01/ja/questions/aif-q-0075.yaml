@@ -1,0 +1,16 @@
+id: aif-q-0075
+exam: aif-c01
+lang: ja
+scenario: "ポリシーにより、VPC内のアプリケーションからAmazon Bedrockへの呼び出しはパブリックインターネットを経由してはならないと定められています。"
+question: "チームは何を使用すべきですか。"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS PrivateLinkを用いたインターフェースVPCエンドポイント" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "AWS PrivateLinkのインターフェースエンドポイントは、パブリックインターネットを使用せずにVPCからAmazon Bedrockへのプライベート接続を提供します。"
+  wrong:
+    a: "Amazon Inspectorはソフトウェアの脆弱性を検出します。"
+    c: "AWS Artifactはコンプライアンスレポートを提供します。"
+    d: "Amazon Pollyはテキスト読み上げサービスです。"

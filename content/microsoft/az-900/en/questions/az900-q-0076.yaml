@@ -1,0 +1,31 @@
+id: az900-q-0076
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer wants its claims app to recover automatically if a datacenter fails, using a second region."
+question: "Which cloud benefit does this describe?"
+options:
+  - { id: a, text: "Elasticity" }
+  - { id: b, text: "Reliability" }
+  - { id: c, text: "Consumption-based pricing" }
+  - { id: d, text: "Manageability" }
+answer: [b]
+explanation:
+  correct: "Reliability is the ability of a system to recover from failures and keep functioning."
+  wrong:
+    a: "About adjusting to load."
+    c: "A cost model."
+    d: "About management tools."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

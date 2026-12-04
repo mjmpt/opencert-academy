@@ -1,0 +1,16 @@
+id: aif-q-0057
+exam: aif-c01
+lang: ja
+scenario: "アシスタントは、毎月更新される9,000件の社内マニュアルに基づいて質問に回答し、各回答の出典を引用する必要があります。"
+question: "最も適したアプローチはどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock Knowledge Basesを用いた検索拡張生成 (RAG)" }
+  - { id: b, text: "マニュアルを使って新しい基盤モデルを事前トレーニングする" }
+  - { id: c, text: "Temperatureを上げる" }
+  - { id: d, text: "マニュアルを使って1回だけファインチューニングする" }
+explanation:
+  correct: "RAGはリクエスト時に最新の箇所を検索し、出典の引用を返すことができます。Bedrock Knowledge Basesがそのパイプラインを管理します。"
+  wrong:
+    b: "コストが非常に高く、毎月の更新のたびに再トレーニングが必要になります。"
+    c: "Temperatureは知識を提供するものではありません。"
+    d: "ファインチューニングは特定時点のスナップショットを焼き込むため出典を引用できず、変更のたびにやり直す必要があります。"

@@ -1,0 +1,16 @@
+id: sc200-q-0052
+exam: sc-200
+lang: it
+scenario: "Una query di hunting unisce una tabella dei processi molto grande con una tabella di rete molto grande e va in timeout."
+question: "Qual è l'ottimizzazione migliore?"
+options:
+  - { id: a, text: "Rimuovere il filtro temporale" }
+  - { id: b, text: "Usare search *" }
+  - { id: c, text: "Aggiungere altre colonne su entrambi i lati" }
+  - { id: d, text: "Filtrare entrambi i lati per tempo e condizioni, e proiettare le colonne necessarie prima del join" }
+explanation:
+  correct: "Ridurre righe e colonne prima di un join rende le query più veloci ed evita i limiti."
+  wrong:
+    a: "Fa scandire più dati alla query."
+    b: "Scansiona tutto."
+    c: "Rende il join più pesante."

@@ -1,0 +1,16 @@
+id: cissp-q-0054
+exam: isc2-cissp
+lang: es
+scenario: "Las personas siguen a personal autorizado por la puerta del centro de datos sin pasar la tarjeta."
+question: "¿Qué control detiene mejor esto?"
+options:
+  - { id: a, text: "Más señales" }
+  - { id: b, text: "Solo CCTV" }
+  - { id: c, text: "Una esclusa de control de acceso (mantrap)" }
+  - { id: d, text: "Un temporizador de puerta más largo" }
+explanation:
+  correct: "Las esclusas dejan pasar a una persona cada vez tras la autenticación, lo que impide el tailgating."
+  wrong:
+    a: "Disuaden, pero no impiden."
+    b: "Detecta, pero no impide."
+    d: "Empeora la situación."

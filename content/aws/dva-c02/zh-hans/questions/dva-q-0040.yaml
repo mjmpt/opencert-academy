@@ -1,0 +1,17 @@
+id: dva-q-0040
+exam: dva-c02
+lang: zh-hans
+scenario: "Lambda 函数在每次调用时都调用 GetSecretValue，团队发现延迟和成本增加。"
+question: "他们应该怎么做？"
+options:
+  - { id: a, text: "将密文值放在环境变量中" }
+  - { id: b, text: "使用 AWS Parameters and Secrets Lambda Extension 或 SDK 缓存来缓存密文" }
+  - { id: c, text: "增加内存" }
+  - { id: d, text: "使用更长的轮换间隔" }
+answer: [b]
+explanation:
+  correct: "Lambda 扩展或 SDK 缓存库将密文保留在内存中并对其进行刷新，因此大多数调用不会产生 API 调用。"
+  wrong:
+    a: "在配置中暴露了密文。"
+    c: "不会消除 API 调用。"
+    d: "不会减少每次调用产生的 API 调用。"

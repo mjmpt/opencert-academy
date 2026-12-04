@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: de
+scenario: "Ein nächtlicher Auftrag sendet 3.000 Kommentare an Azure Language. Einige Ergebnisse werden als Fehler zurückgegeben."
+question: "Wie sollte der Code damit umgehen?"
+options:
+  - { id: a, text: "Das Ergebnis jedes einzelnen Dokuments auf Fehler prüfen und betroffene Dokumente protokollieren oder erneut senden" }
+  - { id: b, text: "Annehmen, dass der gesamte Batch fehlgeschlagen ist, und alle Ergebnisse verwerfen" }
+  - { id: c, text: "Fehler ignorieren" }
+  - { id: d, text: "Jeden Kommentar zehnmal senden" }
+explanation:
+  correct: "Batch-Aufrufe liefern Ergebnisse pro Dokument zurück, die einzeln geprüft werden müssen."
+  wrong:
+    b: "Verwirft gültige Ergebnisse."
+    c: "Verliert unbemerkt Daten."
+    d: "Verschwendet Ressourcen."

@@ -1,0 +1,19 @@
+id: az900-q-0024
+exam: az-900
+lang: id
+scenario: >
+  Tim penjualan baru yang terdiri dari 15 orang memerlukan email, kalender, dan rapat video minggu depan. Perusahaan tidak memiliki staf IT untuk menginstal atau memelihara server.
+question: >
+  Jenis layanan cloud manakah yang paling sesuai?
+options:
+  - { id: a, text: "Infrastructure as a service (IaaS)" }
+  - { id: b, text: "Platform as a service (PaaS)" }
+  - { id: c, text: "Software as a service (SaaS)" }
+  - { id: d, text: "Private cloud" }
+explanation:
+  correct: >
+    SaaS menyediakan aplikasi yang sudah jadi, seperti email dan rapat Microsoft 365, yang dapat dimasuki oleh pengguna. Penyedia menjalankan segala sesuatu yang lainnya.
+  wrong:
+    a: IaaS berarti menginstal dan menambal server email pada VM, yang tidak dapat dilakukan oleh tim tersebut.
+    b: PaaS adalah untuk menjalankan kode Anda sendiri pada platform yang dikelola, bukan untuk membeli email yang sudah jadi.
+    d: Private cloud adalah model penyebaran, dan itu akan memerlukan manajemen internal terbanyak.

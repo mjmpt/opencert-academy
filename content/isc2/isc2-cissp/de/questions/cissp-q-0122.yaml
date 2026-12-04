@@ -1,0 +1,16 @@
+id: cissp-q-0122
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen wechselt vom Betrieb seines eigenen CRM auf IaaS zu einem SaaS-CRM."
+question: "Wie ändert sich seine Sicherheitsverantwortung?"
+options:
+  - { id: a, text: "Es wird für die Hardware des Anbieters verantwortlich" }
+  - { id: b, text: "Es ist nicht mehr für seine Daten verantwortlich" }
+  - { id: c, text: "Nichts ändert sich" }
+  - { id: d, text: "Es verwaltet weniger vom Stack, bleibt aber für Daten, Benutzer und Konfiguration verantwortlich" }
+explanation:
+  correct: "Bei SaaS betreibt der Anbieter fast alles; der Kunde bleibt weiterhin für Daten, Identitäten und Einstellungen verantwortlich."
+  wrong:
+    a: "Der Anbieter betreibt sie."
+    b: "Daten bleiben in der Verantwortung des Kunden."
+    c: "Die Aufteilung ändert sich."

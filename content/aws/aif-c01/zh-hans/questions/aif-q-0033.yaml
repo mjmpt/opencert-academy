@@ -1,0 +1,16 @@
+id: aif-q-0033
+exam: aif-c01
+lang: zh-hans
+scenario: "一家公司希望其 VPC 中的应用程序能够访问 Amazon Bedrock，且流量不经过公共互联网。"
+question: "它应该使用什么？"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink（VPC 接口端点）" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "更高的预置吞吐量（Provisioned Throughput）" }
+explanation:
+  correct: "PrivateLink 提供从 VPC 到受支持 AWS 服务（如 Bedrock）的私有连接。"
+  wrong:
+    a: "Macie 用于发现敏感数据。"
+    c: "Artifact 用于提供合规性报告。"
+    d: "容量不会改变网络路径。"

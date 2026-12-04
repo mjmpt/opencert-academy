@@ -1,0 +1,16 @@
+id: ccna-q-0093
+exam: ccna-v2
+lang: ja
+scenario: "専用のイーサネット リンクで接続された 2 台のルーターが、DR の選出を行わずに、すばやく OSPF の隣接関係を形成する必要があります。"
+question: "両方のインターフェイスに何を設定すべきですか？"
+options:
+  - { id: a, text: "ip ospf priority 0" }
+  - { id: b, text: "ip ospf network point-to-point" }
+  - { id: c, text: "passive-interface" }
+  - { id: d, text: "ip ospf cost 1" }
+explanation:
+  correct: "ポイントツーポイントのネットワーク タイプは、ルーターが 2 台だけのリンクで DR と BDR の選出を省きます。"
+  wrong:
+    a: "両方を 0 にすると DR が存在せず、ブロードキャスト ネットワーク上では隣接関係が Full になりません。"
+    c: "Hello を完全に止めてしまいます。"
+    d: "コストは選出を変えません。"

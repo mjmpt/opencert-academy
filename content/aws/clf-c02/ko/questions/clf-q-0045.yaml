@@ -1,0 +1,16 @@
+id: clf-q-0045
+exam: clf-c02
+lang: ko
+scenario: "다른 나라의 계약직 직원들에게 회사 노트북을 지급하지 않고도 회사 앱이 설치된 전체 Windows 데스크톱이 필요합니다."
+question: "이를 제공하는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+explanation:
+  correct: "WorkSpaces는 사용자가 자신의 기기에서 접속하는 가상 데스크톱을 제공합니다."
+  wrong:
+    a: "Amplify는 웹 앱과 모바일 앱을 만들고 호스팅합니다."
+    c: "Connect는 컨택 센터 서비스입니다."
+    d: "IoT Core는 센서 같은 기기를 연결합니다."

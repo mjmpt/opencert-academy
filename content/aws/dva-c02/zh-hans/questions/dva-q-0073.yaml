@@ -1,0 +1,16 @@
+id: dva-q-0073
+exam: dva-c02
+lang: zh-hans
+scenario: "一个传统应用程序向日志组写入 \"ERROR\" 行。团队无法更改代码，但希望在出现错误时发出警报。"
+question: "他们应该创建什么？"
+options:
+  - { id: a, text: "X-Ray 采样规则" }
+  - { id: b, text: "EMF 日志格式" }
+  - { id: c, text: "Logs Insights 保存的查询" }
+  - { id: d, text: "日志组上的指标筛选条件，然后对该指标创建警报" }
+explanation:
+  correct: "指标筛选条件无需修改代码即可将匹配的日志事件转换为指标，并且警报可以监视该指标。"
+  wrong:
+    a: "适用于追踪，不适用于现有日志。"
+    b: "需要更改代码。"
+    c: "按需运行，本身不会创建警报。"

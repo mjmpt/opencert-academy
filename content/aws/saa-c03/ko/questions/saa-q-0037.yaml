@@ -1,0 +1,16 @@
+id: saa-q-0037
+exam: saa-c03
+lang: ko
+scenario: "한 회사가 예약 기능과 데이터 검증을 포함하여 기존 네트워크를 통해 온프레미스 NAS에서 Amazon S3로 400TB를 이동하고자 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "AWS Transfer Family" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "DataSync는 예약 및 무결성 검사를 통해 NFS, SMB 및 기타 스토리지에서 AWS로의 온라인 전송을 자동화합니다."
+  wrong:
+    a: "레코드 스트리밍용입니다."
+    b: "파트너를 위한 SFTP 엔드포인트를 제공합니다."
+    d: "데이터를 쿼리하는 서비스입니다."

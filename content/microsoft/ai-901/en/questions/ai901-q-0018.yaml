@@ -1,0 +1,31 @@
+id: ai901-q-0018
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A simple chat client answers each question well but forgets what the user said in the previous message."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The temperature is too low" }
+  - { id: b, text: "The model is not multimodal" }
+  - { id: c, text: "The client sends only the latest message instead of the conversation history" }
+  - { id: d, text: "The content filter removes earlier messages" }
+answer: [c]
+explanation:
+  correct: "Chat models are stateless per request; the client must send previous messages to keep context."
+  wrong:
+    a: "Temperature does not affect memory."
+    b: "Not related to memory."
+    d: "Filters do not remove history."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/quickstarts/get-started-code
+    title: "Get started with Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["sdk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

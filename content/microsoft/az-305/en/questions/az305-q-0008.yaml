@@ -1,0 +1,31 @@
+id: az305-q-0008
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Administrators need Owner rights on production subscriptions only when approved, for at most four hours, with an audit trail."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Permanent Owner assignments" }
+  - { id: b, text: "Microsoft Entra Privileged Identity Management with eligible, time-bound activation and approval" }
+  - { id: c, text: "A shared admin account" }
+  - { id: d, text: "Resource locks" }
+answer: [b]
+explanation:
+  correct: "PIM provides just-in-time, approval-based, time-limited role activation with auditing."
+  wrong:
+    a: "Standing access, no approval."
+    c: "No individual accountability."
+    d: "Prevent changes, do not grant access."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+    title: "What is Privileged Identity Management? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["privileged identity management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

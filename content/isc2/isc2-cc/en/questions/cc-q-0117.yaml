@@ -1,0 +1,31 @@
+id: cc-q-0117
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical flaw in an internet-facing VPN appliance is being actively exploited."
+question: "How should the patch be handled?"
+options:
+  - { id: a, text: "Next quarterly cycle" }
+  - { id: b, text: "As an emergency change, applied within days or hours, then documented" }
+  - { id: c, text: "Never, to avoid downtime" }
+  - { id: d, text: "Only after a full audit" }
+answer: [b]
+explanation:
+  correct: "Exploited internet-facing flaws need urgent patching through emergency change."
+  wrong:
+    a: "Too slow."
+    c: "Leaves exposure."
+    d: "Too slow."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/patch_management
+    title: "Patch management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

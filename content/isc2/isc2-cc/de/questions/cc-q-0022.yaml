@@ -1,0 +1,16 @@
+id: cc-q-0022
+exam: isc2-cc
+lang: de
+scenario: "Eine Person ohne Ausweis folgt einem Mitarbeitenden durch eine gesicherte Tür, indem sie Kartons trägt und darum bittet, die Tür aufzuhalten."
+question: "Wie wird dieses Vorgehen bezeichnet?"
+options:
+  - { id: a, text: "Tailgating" }
+  - { id: b, text: "Vishing" }
+  - { id: c, text: "Smishing" }
+  - { id: d, text: "Spoofing" }
+explanation:
+  correct: "Tailgating (auch Piggybacking genannt) bezeichnet das unbefugte Nachfolgen hinter einer autorisierten Person durch einen kontrollierten Zugang."
+  wrong:
+    b: "Vishing ist Phishing per Sprachanruf."
+    c: "Smishing ist Phishing per SMS."
+    d: "Beim Spoofing wird eine Adresse oder Identität in Daten gefälscht."

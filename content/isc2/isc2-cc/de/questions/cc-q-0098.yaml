@@ -1,0 +1,16 @@
+id: cc-q-0098
+exam: isc2-cc
+lang: de
+scenario: "Ein Analyst beobachtet Datenverkehr auf TCP-Port 22."
+question: "Welches Protokoll wird am wahrscheinlichsten verwendet?"
+options:
+  - { id: a, text: "Telnet" }
+  - { id: b, text: "HTTP" }
+  - { id: c, text: "SSH" }
+  - { id: d, text: "DNS" }
+explanation:
+  correct: "SSH nutzt Port 22 für verschlüsselten Fernzugriff."
+  wrong:
+    a: "Telnet verwendet Port 23."
+    b: "HTTP verwendet Port 80."
+    d: "DNS verwendet Port 53."

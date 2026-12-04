@@ -1,0 +1,16 @@
+id: netp-q-0047
+exam: netplus
+lang: pt-br
+scenario: "Dois links de 1 Gbps entre switches precisam funcionar como um único link de 2 Gbps, com redundância."
+question: "Qual tecnologia atende a essa necessidade?"
+options:
+  - { id: a, text: "Somente spanning tree" }
+  - { id: b, text: "Agregação de links com LACP" }
+  - { id: c, text: "Troncalização de VLAN" }
+  - { id: d, text: "Segurança de porta" }
+explanation:
+  correct: "O LACP agrupa links físicos em um único link lógico, para largura de banda e redundância."
+  wrong:
+    a: "Bloquearia um dos links."
+    c: "Transporta VLANs, mas não agrupa links."
+    d: "Limita os MACs."

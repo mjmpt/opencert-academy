@@ -1,0 +1,16 @@
+id: netp-q-0093
+exam: netplus
+lang: de
+scenario: "Das Sicherheitsteam wünscht sich ein System, das bekannten Angriffsverkehr direkt Inline blockiert und nicht nur Alarm schlägt."
+question: "Welches System eignet sich dafür?"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "IPS" }
+  - { id: c, text: "SIEM" }
+  - { id: d, text: "Honeypot" }
+explanation:
+  correct: "Ein Intrusion Prevention System (IPS) sitzt Inline im Datenpfad und kann schädlichen Datenverkehr verwerfen."
+  wrong:
+    a: "Erkennt und alarmiert nur."
+    c: "Sammelt und korreliert Protokolle."
+    d: "Ködersystem."

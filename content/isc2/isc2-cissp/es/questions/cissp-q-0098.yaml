@@ -1,0 +1,16 @@
+id: cissp-q-0098
+exam: isc2-cissp
+lang: es
+scenario: "Una revisión del cortafuegos encuentra muchas reglas sin propietario y una regla de \"permitir cualquiera\" añadida durante una caída."
+question: "¿Cuál es la MEJOR acción?"
+options:
+  - { id: a, text: "Dejarlas, porque nada se rompió" }
+  - { id: b, text: "Borrar todas las reglas de golpe" }
+  - { id: c, text: "Añadir más reglas encima" }
+  - { id: d, text: "Revisar y eliminar las reglas sin uso o demasiado amplias mediante gestión de cambios, manteniendo la denegación por defecto" }
+explanation:
+  correct: "Las revisiones regulares y controladas de las reglas mantienen el cortafuegos eficaz y alineado con la denegación por defecto."
+  wrong:
+    a: "El riesgo sigue existiendo."
+    b: "Podría causar una caída."
+    c: "Aumenta la complejidad."

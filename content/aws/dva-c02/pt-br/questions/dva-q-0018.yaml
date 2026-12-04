@@ -1,0 +1,16 @@
+id: dva-q-0018
+exam: dva-c02
+lang: pt-br
+scenario: "A chave de partição de uma tabela é orderId. Agora a aplicação precisa encontrar pedidos pelo status, como todos os pedidos PENDING."
+question: "O que o desenvolvedor deve adicionar?"
+options:
+  - { id: a, text: "Um índice secundário local (LSI) em status" }
+  - { id: b, text: "Mais capacidade de leitura" }
+  - { id: c, text: "Um índice secundário global (GSI) com status como chave de partição" }
+  - { id: d, text: "Uma expressão de filtro no GetItem" }
+explanation:
+  correct: "Um GSI pode usar uma chave de partição diferente, então a aplicação pode consultar por status em todos os pedidos."
+  wrong:
+    a: "Um LSI compartilha a chave de partição da tabela base, então não consegue consultar por status entre vários orderId."
+    b: "Capacidade não cria um novo padrão de acesso."
+    d: "O GetItem devolve um único item pela chave."

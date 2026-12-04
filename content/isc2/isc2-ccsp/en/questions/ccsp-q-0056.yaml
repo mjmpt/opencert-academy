@@ -1,0 +1,31 @@
+id: ccsp-q-0056
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fraud detection model performed well at launch. Eight months later its false negatives have doubled because customer spending habits changed."
+question: "What is happening and what should be done?"
+options:
+  - { id: a, text: "Data poisoning; delete the model" }
+  - { id: b, text: "Model drift; monitor performance and retrain on validated recent data" }
+  - { id: c, text: "Overfitting at training; nothing can be done" }
+  - { id: d, text: "A hardware fault; move to new instances" }
+answer: [b]
+explanation:
+  correct: "Drift happens when production data no longer matches training data; continuous monitoring and retraining are standard controls."
+  wrong:
+    a: "No sign of malicious input."
+    c: "Retraining and monitoring address it."
+    d: "Infrastructure does not change accuracy."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "NIST AI RMF"
+    checked: 2026-11-24
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: fr
+scenario: "Un système stocke, à la place du mot de passe lui-même, une valeur de longueur fixe calculée à partir de chaque mot de passe."
+question: "Quelle est cette technique ?"
+options:
+  - { id: a, text: "Chiffrement symétrique" }
+  - { id: b, text: "Chiffrement asymétrique" }
+  - { id: c, text: "Fédération" }
+  - { id: d, text: "Hachage" }
+explanation:
+  correct: "Le hachage produit une valeur à sens unique de longueur fixe ; les mots de passe sont stockés sous forme de condensats salés."
+  wrong:
+    a: "Le chiffrement peut être inversé à l'aide d'une clé."
+    b: "Également réversible avec la clé privée."
+    c: "Une relation de confiance entre fournisseurs d'identité."

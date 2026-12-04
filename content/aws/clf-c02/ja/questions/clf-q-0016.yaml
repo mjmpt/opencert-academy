@@ -1,0 +1,16 @@
+id: clf-q-0016
+exam: clf-c02
+lang: ja
+scenario: "土曜日に本番環境のS3バケットが削除されました。セキュリティチームは、どのIDがその呼び出しを実行したのか、またどのIPアドレスからの実行だったのかを特定する必要があります。"
+question: "この情報を記録しているAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon CloudWatchメトリクス" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "CloudTrailは、ID、時刻、送信元IPアドレス、パラメータとともにAPI呼び出しを記録するため、削除操作の調査に必要な情報を提供します。"
+  wrong:
+    a: "CloudWatchメトリクスはパフォーマンスを測定するものであり、誰がAPIを呼び出したかを記録するものではありません。"
+    b: "AWS Configはリソースの設定履歴とルールへの準拠状況を記録します。"
+    d: "Inspectorはソフトウェアの脆弱性をスキャンします。"

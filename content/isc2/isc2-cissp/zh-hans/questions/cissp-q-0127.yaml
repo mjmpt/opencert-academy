@@ -1,0 +1,16 @@
+id: cissp-q-0127
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一次数据泄露事件之后，监管机构发现该公司有书面的补丁政策，也评估过风险，但一年来没有人核实补丁是否真正得到了应用。"
+question: "该公司在哪个概念上最为薄弱？"
+options:
+  - { id: a, text: "尽职调查（due diligence），即对控制措施是否有效的持续验证" }
+  - { id: b, text: "尽职关注（due care），因为没有任何政策" }
+  - { id: c, text: "数据主权" }
+  - { id: d, text: "职责分离" }
+explanation:
+  correct: "尽职关注（due care）是指做一个合理组织应做的事，例如制定政策。尽职调查（due diligence）则是对政策是否被遵守进行的持续审查和验证。"
+  wrong:
+    b: "政策确实存在。"
+    c: "这不是司法管辖问题。"
+    d: "这不是所描述的缺口。"

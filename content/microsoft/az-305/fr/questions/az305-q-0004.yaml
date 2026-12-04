@@ -1,0 +1,16 @@
+id: az305-q-0004
+exam: az-305
+lang: fr
+scenario: "Le coût d'ingestion des journaux détaillés du pare-feu est élevé. Les analystes ont besoin du détail complet pendant 7 jours, puis seulement de synthèses."
+question: "Quelle conception réduit le coût tout en conservant les données nécessaires ?"
+options:
+  - { id: a, text: "Désactiver les journaux du pare-feu" }
+  - { id: b, text: "Tout envoyer vers les tables Analytics pendant un an" }
+  - { id: c, text: "Utiliser des transformations de règles de collecte de données pour supprimer les colonnes inutiles, un plan de table moins coûteux pour les données volumineuses, et conserver les synthèses plus longtemps" }
+  - { id: d, text: "Utiliser les métriques à la place des journaux" }
+explanation:
+  correct: "Les transformations filtrent les données à l'ingestion, et les plans de table moins coûteux réduisent le prix des journaux volumineux rarement interrogés."
+  wrong:
+    a: "Cela fait perdre les données de sécurité."
+    b: "C'est l'option la plus coûteuse."
+    d: "Les métriques n'offrent pas le détail par flux."

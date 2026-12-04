@@ -1,0 +1,16 @@
+id: ace-q-0002
+exam: gcp-ace
+lang: es
+scenario: "Un desarrollador ejecuta un comando de Compute Engine en un proyecto nuevo y recibe un error que dice que la API no se ha usado o está desactivada."
+question: "¿Qué debe hacerse?"
+options:
+  - { id: a, text: "Habilitar la API de Compute Engine en el proyecto" }
+  - { id: b, text: "Conceder al desarrollador el rol Owner" }
+  - { id: c, text: "Crear una nueva cuenta de facturación" }
+  - { id: d, text: "Mover el proyecto a otra carpeta" }
+explanation:
+  correct: "La API de cada servicio de Google Cloud debe habilitarse por proyecto, por ejemplo con gcloud services enable compute.googleapis.com."
+  wrong:
+    b: "Los permisos no habilitan las API automáticamente."
+    c: "La facturación no es el error mostrado."
+    d: "La carpeta no habilita las API."

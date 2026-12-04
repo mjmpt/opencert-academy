@@ -1,0 +1,31 @@
+id: cissp-q-0108
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.12]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank wants the most realistic DR test possible."
+question: "Which test is it, and what is its main drawback?"
+options:
+  - { id: a, text: "Read-through; too easy" }
+  - { id: b, text: "Simulation; costs nothing" }
+  - { id: c, text: "Full interruption; it can disrupt real operations" }
+  - { id: d, text: "Tabletop; it needs too many people" }
+answer: [c]
+explanation:
+  correct: "A full interruption test shuts the primary site down, which is realistic but risky and needs senior approval."
+  wrong:
+    a: "Not the most realistic."
+    b: "Not the most realistic."
+    d: "Not the most realistic."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/tabletop_exercise
+    title: "Tabletop exercise (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["tabletop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

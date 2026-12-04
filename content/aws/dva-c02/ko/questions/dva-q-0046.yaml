@@ -1,0 +1,16 @@
+id: dva-q-0046
+exam: dva-c02
+lang: ko
+scenario: "CloudFormation 템플릿이 DynamoDB 테이블과 Lambda 함수를 생성합니다. 함수에는 테이블의 스트림 ARN이 필요합니다."
+question: "어떤 고유 함수(intrinsic function)가 이를 반환합니까?"
+options:
+  - { id: a, text: "StreamArn 속성이 있는 테이블에 대한 Fn::GetAtt" }
+  - { id: b, text: "테이블에 대한 Ref" }
+  - { id: c, text: "Fn::ImportValue" }
+  - { id: d, text: "Fn::FindInMap" }
+explanation:
+  correct: "Fn::GetAtt는 테이블의 StreamArn과 같은 리소스 속성을 반환하며, Ref는 기본 식별자를 반환합니다."
+  wrong:
+    b: "테이블 이름을 반환합니다."
+    c: "다른 스택의 내보내기를 가져옵니다."
+    d: "Mappings 섹션에서 값을 읽습니다."

@@ -1,0 +1,16 @@
+id: ccsp-q-0045
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某团队在 IaaS 平台上运行 Linux 虚拟机。此时公布了一个严重的内核漏洞。"
+question: "谁负责为来宾操作系统打补丁？"
+options:
+  - { id: a, text: "云提供商，因为硬件归其所有" }
+  - { id: b, text: "在云提供商发布公告之前无人负责" }
+  - { id: c, text: "硬件厂商" }
+  - { id: d, text: "客户" }
+explanation:
+  correct: "在 IaaS 中，客户负责管理来宾操作系统、应用程序和数据；云提供商负责管理物理主机和虚拟化层。"
+  wrong:
+    a: "云提供商负责为 Hypervisor 和物理层打补丁。"
+    b: "等待公告会让系统持续处于暴露风险之中。"
+    c: "不参与来宾操作系统的更新。"

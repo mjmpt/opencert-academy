@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: pt-br
+scenario: "As operações de leitura e gravação da conta de armazenamento não aparecem no workspace do Log Analytics."
+question: "O que está faltando?"
+options:
+  - { id: a, text: "Uma configuração de diagnóstico que envie os logs de recurso do armazenamento para o workspace" }
+  - { id: b, text: "Um workspace maior" }
+  - { id: c, text: "Um grupo de ação" }
+  - { id: d, text: "Um alerta de métrica" }
+explanation:
+  correct: "Os logs de recursos só são coletados quando uma configuração de diagnóstico os direciona."
+  wrong:
+    b: "O tamanho não é o problema."
+    c: "Usado para notificações."
+    d: "São métricas, não logs de recursos."

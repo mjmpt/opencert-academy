@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: zh-hant
+scenario: "儲存體帳戶的讀取與寫入作業沒有出現在 Log Analytics 工作區中。"
+question: "缺少了什麼？"
+options:
+  - { id: a, text: "將儲存體資源記錄傳送到工作區的診斷設定" }
+  - { id: b, text: "更大的工作區" }
+  - { id: c, text: "動作群組" }
+  - { id: d, text: "指標警示" }
+explanation:
+  correct: "只有在診斷設定將資源記錄導向工作區時，才會收集這些記錄。"
+  wrong:
+    b: "問題不在大小。"
+    c: "用於傳送通知。"
+    d: "這是指標，不是資源記錄。"

@@ -1,0 +1,24 @@
+id: az900-q-0038
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma distribuidora precisa sair da sua sala de servidores em seis semanas. Ela tem
+  25 servidores com uma mistura de sistemas antigos de negócio. Não há tempo para
+  reescrever nada, então os servidores precisam ir para o Azure com o mínimo de
+  mudanças.
+question: >
+  Qual tipo de serviço de nuvem se encaixa nessa migração?
+options:
+  - { id: a, text: "Infraestrutura como serviço (IaaS)" }
+  - { id: b, text: "Plataforma como serviço (PaaS)" }
+  - { id: c, text: "Software como serviço (SaaS)" }
+  - { id: d, text: "Funções serverless" }
+explanation:
+  correct: >
+    Levar servidores existentes para máquinas virtuais na nuvem com poucas ou nenhuma
+    mudança é uma migração lift-and-shift, um caso clássico de IaaS. A empresa mantém
+    o controle dos sistemas operacionais e das aplicações, como tinha no local.
+  wrong:
+    b: "PaaS exigiria adaptar as aplicações a uma plataforma gerenciada, e não há tempo para isso."
+    c: "SaaS troca uma aplicação por um produto pronto. Aqui são as aplicações da própria empresa."
+    d: "Funções serverless executam pequenos trechos de código acionados por eventos, não servidores inteiros."

@@ -1,0 +1,16 @@
+id: az900-q-0072
+exam: az-900
+lang: id
+scenario: "Server database akan berjalan 24/7 selama setidaknya tiga tahun dengan ukuran yang sama."
+question: "Opsi harga mana yang biasanya memberikan penghematan terbesar dibandingkan pay-as-you-go?"
+options:
+  - { id: a, text: "Spot pricing" }
+  - { id: b, text: "Reservasi tiga tahun" }
+  - { id: c, text: "Pay-as-you-go dengan penutupan manual" }
+  - { id: d, text: "Akun gratis" }
+explanation:
+  correct: "Reservasi satu atau tiga tahun memberikan diskon besar untuk penggunaan yang stabil dan dapat diprediksi."
+  wrong:
+    a: "Dapat dikeluarkan (evicted); tidak cocok untuk database 24/7."
+    c: "Server 24/7 tidak dapat dimatikan."
+    d: "Kredit dan layanan terbatas."

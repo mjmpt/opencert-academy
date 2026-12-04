@@ -1,0 +1,16 @@
+id: ccna-q-0025
+exam: ccna-v2
+lang: ja
+scenario: "すべてのスイッチが、既定の Spanning Tree のプライオリティを使っています。"
+question: "どのスイッチがルートブリッジになりますか。"
+options:
+  - { id: a, text: "最も大きい MAC アドレスのスイッチ" }
+  - { id: b, text: "ポート数が最も多いスイッチ" }
+  - { id: c, text: "最初に設置されたスイッチ" }
+  - { id: d, text: "最も小さい MAC アドレスのスイッチ" }
+explanation:
+  correct: "プライオリティが同じ場合、最も小さい MAC アドレスがブリッジ ID を最も小さくし、それがルートになります。"
+  wrong:
+    a: "最も小さいブリッジ ID が選ばれます。"
+    b: "ポートの数は関係ありません。"
+    c: "設置の順序は関係ありません。"

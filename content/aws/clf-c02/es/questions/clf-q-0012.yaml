@@ -1,0 +1,21 @@
+id: clf-q-0012
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa ejecuta su base de datos en Amazon RDS for PostgreSQL. Una nueva versión menor
+  del motor corrige un fallo de seguridad.
+question: >
+  ¿Quién aplica el parche del motor?
+options:
+  - { id: a, text: "La empresa, conectándose al host de la base de datos por SSH" }
+  - { id: b, text: "AWS, durante la ventana de mantenimiento que elige la empresa" }
+  - { id: c, text: "La comunidad de código abierto de PostgreSQL" }
+  - { id: d, text: "La empresa, restaurando la base de datos desde una nueva instantánea" }
+explanation:
+  correct: >
+    Amazon RDS es un servicio administrado. AWS parchea el host, el sistema operativo y el
+    motor de base de datos, dentro de la ventana de mantenimiento que configura.
+  wrong:
+    a: "RDS no da acceso SSH al host de la base de datos."
+    c: "La comunidad publica versiones de PostgreSQL pero no opera su instancia de RDS."
+    d: "Restaurar una instantánea no cambia la versión del motor."

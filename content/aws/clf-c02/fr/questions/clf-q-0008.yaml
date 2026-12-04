@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: fr
+scenario: "Lors d'un plan d'adoption du cloud, une entreprise s'inquiète de ce que son personnel d'exploitation n'ait pas les compétences cloud nécessaires et que les rôles professionnels vont changer."
+question: "Quelle perspective du Cloud Adoption Framework d'AWS (AWS CAF) couvre cette préoccupation ?"
+options:
+  - { id: a, text: "Gouvernance" }
+  - { id: b, text: "Personnes" }
+  - { id: c, text: "Plateforme" }
+  - { id: d, text: "Exploitation" }
+explanation:
+  correct: "La perspective Personnes couvre la formation, les nouveaux rôles, la conduite du changement organisationnel et la culture."
+  wrong:
+    a: "La gouvernance couvre le portefeuille, les budgets, les risques et la conformité."
+    c: "La plateforme couvre le socle technique, comme la zone d'atterrissage et le réseau."
+    d: "L'exploitation couvre la manière dont les services sont exécutés et pris en charge, et non les compétences et les rôles des équipes."

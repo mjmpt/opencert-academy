@@ -1,0 +1,31 @@
+id: sp8-q-0109
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company buys an insurance policy to cover the costs of a data breach."
+question: "Which risk treatment is this?"
+options:
+  - { id: a, text: "Avoid" }
+  - { id: b, text: "Transfer" }
+  - { id: c, text: "Accept" }
+  - { id: d, text: "Mitigate" }
+answer: [b]
+explanation:
+  correct: "Insurance shifts the financial impact to another party, which is risk transfer."
+  wrong:
+    a: "The activity continues."
+    c: "The company acts rather than living with the full cost."
+    d: "Likelihood and impact of the event are unchanged."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-25
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

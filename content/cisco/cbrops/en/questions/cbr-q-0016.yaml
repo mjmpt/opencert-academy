@@ -1,0 +1,31 @@
+id: cbr-q-0016
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigation into a deleted cloud storage object finds no record of who deleted it."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The cloud provider hides all logs from customers" }
+  - { id: b, text: "Cloud storage cannot be logged" }
+  - { id: c, text: "The object was encrypted" }
+  - { id: d, text: "Data access logging for the storage service was not turned on" }
+answer: [d]
+explanation:
+  correct: "In the cloud you see what the provider logs and what you enabled. Data access logs are often off by default."
+  wrong:
+    a: "Providers expose many logs to customers."
+    b: "Data access logging exists for storage services."
+    c: "Encryption does not remove access records."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-11-23
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

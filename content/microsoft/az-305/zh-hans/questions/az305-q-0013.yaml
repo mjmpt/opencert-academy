@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: zh-hans
+scenario: "审计人员希望持续查看各订阅中 ISO 27001 控制措施的合规状况。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud 法规合规仪表板，并分配对应的标准" }
+  - { id: b, text: "Azure Advisor 成本建议" }
+  - { id: c, text: "每月一份电子表格" }
+  - { id: d, text: "资源锁" }
+explanation:
+  correct: "Defender for Cloud 会将内置或自定义标准映射到 Azure Policy 评估，并按控制措施显示合规情况。"
+  wrong:
+    b: "这涉及成本，而非合规。"
+    c: "这不是持续进行的。"
+    d: "与合规评估无关。"

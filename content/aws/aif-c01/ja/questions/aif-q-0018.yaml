@@ -1,0 +1,16 @@
+id: aif-q-0018
+exam: aif-c01
+lang: ja
+scenario: "社内手順は毎月変更されます。スタッフは最新版に基づいて回答し、その出典を引用してくれるアシスタントを必要としています。"
+question: "最も適したアプローチはどれですか。"
+options:
+  - { id: a, text: "ナレッジベースを使用したRetrieval Augmented Generation (RAG)" }
+  - { id: b, text: "毎月モデルをファインチューニングする" }
+  - { id: c, text: "新しいモデルを事前トレーニングする" }
+  - { id: d, text: "Temperatureを上げる" }
+explanation:
+  correct: "RAGは質問時に最新のドキュメントを取得するため、回答を最新に保ちつつ出典を引用できます。Amazon Bedrock Knowledge Basesがこれを管理します。"
+  wrong:
+    b: "ファインチューニングはコストが高く、事実情報を最新に保つ用途には向いていません。"
+    c: "この要件に対してコストが高すぎます。"
+    d: "Temperatureを上げるとランダム性が増すだけで、最新性は確保できません。"

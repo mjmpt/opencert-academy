@@ -1,0 +1,31 @@
+id: sp8-q-0048
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "EDR detects ransomware spreading from two file servers."
+question: "What should the team do first?"
+options:
+  - { id: a, text: "Wipe and reinstall the servers immediately" }
+  - { id: b, text: "Pay the ransom" }
+  - { id: c, text: "Isolate the affected servers from the network" }
+  - { id: d, text: "Hold a lessons learned meeting" }
+answer: [c]
+explanation:
+  correct: "Containment, such as network isolation, stops the spread while preserving evidence for investigation."
+  wrong:
+    a: "This destroys evidence before containment and scoping."
+    b: "Payment is not a containment step."
+    d: "That comes after recovery."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations (NIST)"
+    checked: 2026-11-22
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

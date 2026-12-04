@@ -1,0 +1,16 @@
+id: netp-q-0074
+exam: netplus
+lang: de
+scenario: "Eine Domäne muss anderen Mailservern mitteilen, welche Hosts ihre E-Mails empfangen."
+question: "Welcher DNS-Eintragstyp wird dafür verwendet?"
+options:
+  - { id: a, text: "CNAME" }
+  - { id: b, text: "PTR" }
+  - { id: c, text: "AAAA" }
+  - { id: d, text: "MX" }
+explanation:
+  correct: "MX-Einträge benennen die Mailserver einer Domäne."
+  wrong:
+    a: "Alias."
+    b: "Reverse Lookup."
+    c: "IPv6-Adresse."

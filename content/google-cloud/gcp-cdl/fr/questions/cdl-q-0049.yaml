@@ -1,0 +1,16 @@
+id: cdl-q-0049
+exam: gcp-cdl
+lang: fr
+scenario: "Une chaîne de supermarchés achète des données démographiques auprès d'un courtier de données externe pour améliorer la planification de l'implantation de ses magasins."
+question: "De quel type de données s'agit-il ?"
+options:
+  - { id: a, text: "Données de première partie" }
+  - { id: b, text: "Données de deuxième partie" }
+  - { id: c, text: "Données de troisième partie" }
+  - { id: d, text: "Données non structurées" }
+explanation:
+  correct: "Les données de troisième partie proviennent d'un tiers qui n'est pas le collecteur d'origine, comme un courtier."
+  wrong:
+    a: "Les données de première partie sont collectées par la chaîne elle-même."
+    b: "Les données de deuxième partie sont partagées directement par l'organisation qui les a collectées."
+    d: "La question porte sur la source, et les tableaux démographiques sont en général structurés."

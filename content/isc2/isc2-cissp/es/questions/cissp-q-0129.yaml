@@ -1,0 +1,16 @@
+id: cissp-q-0129
+exam: isc2-cissp
+lang: es
+scenario: "El equipo de seguridad investiga a un empleado que usó un portátil de la empresa para ejecutar un minador personal de criptomonedas. No parece que se haya infringido ninguna ley, y RR. HH. decidirá la sanción."
+question: "¿De qué tipo de investigación se trata?"
+options:
+  - { id: a, text: "Penal" }
+  - { id: b, text: "Administrativa" }
+  - { id: c, text: "Civil" }
+  - { id: d, text: "Regulatoria" }
+explanation:
+  correct: "Las investigaciones administrativas tratan las infracciones de las políticas internas y llevan a consecuencias internas. La organización fija el nivel de prueba, pero el manejo de las evidencias debe seguir siendo cuidadoso por si el asunto se escala."
+  wrong:
+    a: "No se alega ningún delito."
+    c: "No hay un pleito entre partes."
+    d: "No interviene ningún regulador."

@@ -1,0 +1,16 @@
+id: cc-q-0073
+exam: isc2-cc
+lang: zh-hans
+scenario: "“对所有远程访问启用 MFA”这一项控制措施同时满足了支付卡标准、医疗健康法规和客户合同的要求。"
+question: "这体现了哪项 GRC 实践？"
+options:
+  - { id: a, text: "风险规避" }
+  - { id: b, text: "将控制措施映射到多项合规义务" }
+  - { id: c, text: "岗位轮换" }
+  - { id: d, text: "数据最小化" }
+explanation:
+  correct: "将各项要求映射到通用控制集后，一项控制措施即可满足多项合规义务。"
+  wrong:
+    a: "这与停止相关业务活动无关。"
+    c: "岗位轮换属于人员控制措施。"
+    d: "数据最小化属于隐私保护原则。"

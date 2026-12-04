@@ -1,0 +1,515 @@
+# OpenCert Academy exam registry
+# Rule: a value goes in only after it was read on the vendor's own page.
+# Every exam records the URLs it came from and the date checked.
+# Anything not stated by the vendor or not yet read stays "to confirm" or "not stated".
+# Weights are the vendor's own figures (ranges stay ranges).
+
+checked: 2026-11-21
+
+exams:
+  - id: az-900
+    vendor: Microsoft
+    name: "Microsoft Certified: Azure Fundamentals"
+    code: AZ-900
+    version: "skills measured as of 2026-07-20"
+    target_for_content: true
+    exam_languages: [en, ja, zh-Hans, ko, es, de, fr, id, ar-SA, zh-Hant, it, pt-BR, ru]
+    language_notes: "Localized versions follow the English update by about eight weeks. Candidates can request 30 extra minutes if their language is not offered."
+    question_count: not stated
+    duration_minutes: 45
+    passing_score: "700 (scaled)"
+    aliases: ["Azure Fundamentals", "Microsoft Azure Fundamentals", "AZ900"]
+    practice: { questions: 45, minutes: 45, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; fundamentals exams usually have 40 to 60 questions." }
+    price_usd: "not stated (varies by country)"
+    retirement: not stated
+    free_vendor_practice: "http://aka.ms/AZ900-PA"
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900
+    skills_checked: 2026-11-21   # bullet-level skills copied from the study guide page (CC BY 4.0, Microsoft)
+    domains:
+      - id: az900-1
+        name: Describe cloud concepts
+        weight: "25-30%"
+        objectives:
+          - id: az900-1.1
+            name: Describe cloud computing
+            skills:
+              - { id: az900-1.1.1, name: Define cloud computing }
+              - { id: az900-1.1.2, name: Describe the shared responsibility model }
+              - { id: az900-1.1.3, name: "Define cloud models, including public, private, and hybrid" }
+              - { id: az900-1.1.4, name: Identify appropriate use cases for each cloud model }
+              - { id: az900-1.1.5, name: Describe the consumption-based model }
+              - { id: az900-1.1.6, name: Compare cloud pricing models }
+              - { id: az900-1.1.7, name: Describe serverless }
+          - id: az900-1.2
+            name: Describe the benefits of using cloud services
+            skills:
+              - { id: az900-1.2.1, name: Describe the benefits of high availability and scalability in the cloud }
+              - { id: az900-1.2.2, name: Describe the benefits of reliability and predictability in the cloud }
+              - { id: az900-1.2.3, name: Describe the benefits of security and governance in the cloud }
+              - { id: az900-1.2.4, name: Describe the benefits of manageability in the cloud }
+          - id: az900-1.3
+            name: Describe cloud service types
+            skills:
+              - { id: az900-1.3.1, name: Describe infrastructure as a service (IaaS) }
+              - { id: az900-1.3.2, name: Describe platform as a service (PaaS) }
+              - { id: az900-1.3.3, name: Describe software as a service (SaaS) }
+              - { id: az900-1.3.4, name: "Identify appropriate use cases for each cloud service type (IaaS, PaaS, and SaaS)" }
+      - id: az900-2
+        name: Describe Azure architecture and services
+        weight: "35-40%"
+        objectives:
+          - id: az900-2.1
+            name: Describe the core architectural components of Azure
+            skills:
+              - { id: az900-2.1.1, name: "Describe Azure regions, region pairs, and sovereign regions" }
+              - { id: az900-2.1.2, name: Describe availability zones }
+              - { id: az900-2.1.3, name: Describe Azure datacenters }
+              - { id: az900-2.1.4, name: Describe Azure resources and resource groups }
+              - { id: az900-2.1.5, name: Describe subscriptions }
+              - { id: az900-2.1.6, name: Describe management groups }
+              - { id: az900-2.1.7, name: "Describe the hierarchy of resource groups, subscriptions, and management groups" }
+          - id: az900-2.2
+            name: Describe Azure compute and networking services
+            skills:
+              - { id: az900-2.2.1, name: "Compare compute types, including containers, virtual machines, and functions" }
+              - { id: az900-2.2.2, name: "Describe virtual machine options, including Azure virtual machines, Azure Virtual Machine Scale Sets, availability sets, and Azure Virtual Desktop" }
+              - { id: az900-2.2.3, name: Describe the resources required for virtual machines }
+              - { id: az900-2.2.4, name: "Describe application hosting options, including web apps, containers, and virtual machines" }
+              - { id: az900-2.2.5, name: "Describe virtual networking, including the purpose of Azure virtual networks, subnets, peering, Azure DNS, Azure VPN Gateway, and ExpressRoute" }
+              - { id: az900-2.2.6, name: Define public and private endpoints }
+          - id: az900-2.3
+            name: Describe Azure storage services
+            skills:
+              - { id: az900-2.3.1, name: Compare Azure Storage services }
+              - { id: az900-2.3.2, name: Describe storage tiers }
+              - { id: az900-2.3.3, name: Describe redundancy options }
+              - { id: az900-2.3.4, name: Describe storage account options and storage types }
+              - { id: az900-2.3.5, name: "Identify options for moving files, including AzCopy, Azure Storage Explorer, and Azure File Sync" }
+              - { id: az900-2.3.6, name: "Describe migration options, including Azure Migrate and Azure Data Box" }
+          - id: az900-2.4
+            name: "Describe Azure identity, access, and security"
+            skills:
+              - { id: az900-2.4.1, name: "Describe directory services in Azure, including Microsoft Entra ID and Microsoft Entra Domain Services" }
+              - { id: az900-2.4.2, name: "Describe authentication methods in Azure, including single sign-on (SSO), multifactor authentication (MFA), and passwordless" }
+              - { id: az900-2.4.3, name: Describe external identities in Azure }
+              - { id: az900-2.4.4, name: Describe Microsoft Entra Conditional Access }
+              - { id: az900-2.4.5, name: Describe Azure role-based access control (RBAC) }
+              - { id: az900-2.4.6, name: Describe the concept of Zero Trust }
+              - { id: az900-2.4.7, name: Describe the purpose of the defense-in-depth model }
+              - { id: az900-2.4.8, name: Describe the purpose of Microsoft Defender for Cloud }
+      - id: az900-3
+        name: Describe Azure management and governance
+        weight: "30-35%"
+        objectives:
+          - id: az900-3.1
+            name: Describe cost management in Azure
+            skills:
+              - { id: az900-3.1.1, name: Describe factors that can affect costs in Azure }
+              - { id: az900-3.1.2, name: Explore the pricing calculator }
+              - { id: az900-3.1.3, name: Describe cost management capabilities in Azure }
+              - { id: az900-3.1.4, name: Describe the purpose of tags }
+          - id: az900-3.2
+            name: Describe features and tools in Azure for governance and compliance
+            skills:
+              - { id: az900-3.2.1, name: Describe the purpose of Microsoft Purview in Azure }
+              - { id: az900-3.2.2, name: Describe the purpose of Azure Policy }
+              - { id: az900-3.2.3, name: Describe the purpose of resource locks }
+          - id: az900-3.3
+            name: Describe features and tools for managing and deploying Azure resources
+            skills:
+              - { id: az900-3.3.1, name: Describe the Azure portal }
+              - { id: az900-3.3.2, name: "Describe Azure Cloud Shell, Azure CLI, and Azure PowerShell" }
+              - { id: az900-3.3.3, name: Describe the purpose of Azure Arc }
+              - { id: az900-3.3.4, name: Describe infrastructure as code (IaC) }
+              - { id: az900-3.3.5, name: Describe Azure Resource Manager (ARM) and ARM templates }
+          - id: az900-3.4
+            name: Describe monitoring tools in Azure
+            skills:
+              - { id: az900-3.4.1, name: Describe the purpose of Azure Advisor }
+              - { id: az900-3.4.2, name: Describe Azure Service Health }
+              - { id: az900-3.4.3, name: "Describe Azure Monitor, including Log Analytics, Azure Monitor alerts, and Azure Monitor Application Insights" }
+
+  - id: clf-c02
+    vendor: AWS
+    name: AWS Certified Cloud Practitioner
+    code: CLF-C02
+    version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+    target_for_content: true
+    exam_languages: [ar, en, fr-FR, de, it, ja, ko, pt-BR, es-419, es-ES, zh-Hans, zh-Hant]
+    language_notes: "Italian and German versions retire after 2026-12-31."
+    question_count: "65 (50 scored, 15 unscored)"
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 90
+    passing_score: "700 on a 100-1000 scale, compensatory"
+    aliases: ["AWS Cloud Practitioner", "Cloud Practitioner", "CCP", "CLFC02"]
+    practice: { questions: 65, minutes: 90, scale_min: 100, scale_max: 1000, pass: 700 }
+    price_usd: 100
+    retirement: not stated
+    sources:
+      - https://aws.amazon.com/certification/certified-cloud-practitioner/
+      - https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html
+      - https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.md
+    domains:
+      - id: clf-1
+        name: Cloud Concepts
+        weight: "24%"
+        objectives:
+          - { id: clf-1.1, name: Define the benefits of the AWS Cloud }
+          - { id: clf-1.2, name: Identify design principles of the AWS Cloud }
+          - { id: clf-1.3, name: Understand the benefits of and strategies for migration to the AWS Cloud }
+          - { id: clf-1.4, name: Understand concepts of cloud economics }
+      - id: clf-2
+        name: Security and Compliance
+        weight: "30%"
+        objectives:
+          - { id: clf-2.1, name: Understand the AWS shared responsibility model }
+          - { id: clf-2.2, name: "Understand AWS Cloud security, governance, and compliance concepts" }
+          - { id: clf-2.3, name: Identify AWS access management capabilities }
+          - { id: clf-2.4, name: Identify components and resources for security }
+      - id: clf-3
+        name: Cloud Technology and Services
+        weight: "34%"
+        objectives:
+          - { id: clf-3.1, name: Define methods of deploying and operating in the AWS Cloud }
+          - { id: clf-3.2, name: Define the AWS global infrastructure }
+          - { id: clf-3.3, name: Identify AWS compute services }
+          - { id: clf-3.4, name: Identify AWS database services }
+          - { id: clf-3.5, name: Identify AWS network services }
+          - { id: clf-3.6, name: Identify AWS storage services }
+          - { id: clf-3.7, name: Identify AWS AI/ML services and analytics services }
+          - { id: clf-3.8, name: Identify services from other in-scope AWS service categories }
+      - id: clf-4
+        name: Billing, Pricing, and Support
+        weight: "12%"
+        objectives:
+          - { id: clf-4.1, name: Compare AWS pricing models }
+          - { id: clf-4.2, name: "Understand resources for billing, budget, and cost management" }
+          - { id: clf-4.3, name: Identify AWS technical resources and AWS Support options }
+
+  - id: gcp-cdl
+    vendor: Google Cloud
+    name: Cloud Digital Leader
+    code: not stated
+    version: "exam guide launched 2026-08-12"
+    target_for_content: true
+    exam_languages: [en, ja, es, pt, fr]
+    language_notes: "Renewal exam: English and Japanese only. Sample questions: English only."
+    question_count: "50-60 multiple choice (renewal exam: 20)"
+    duration_minutes: 90
+    passing_score: not stated
+    aliases: ["Cloud Digital Leader", "Google Cloud Digital Leader", "CDL"]
+    practice: { questions: 55, minutes: 90, percent: true, pass: 70, estimated: [questions, pass], note: "Google states 50 to 60 questions and does not publish a passing score." }
+    price_usd: "99 (renewal exam 60)"
+    retirement: not stated
+    sources:
+      - https://cloud.google.com/learn/certification/cloud-digital-leader
+      - https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    domains:
+      - id: cdl-1
+        name: Digital Transformation with Google Cloud
+        weight: "~18%"
+        objectives:
+          - { id: cdl-1.1, name: Explain why and how the cloud is revolutionizing businesses }
+          - { id: cdl-1.2, name: Describe fundamental cloud concepts }
+      - id: cdl-2
+        name: Exploring Data Transformation with Google Cloud
+        weight: "~18%"
+        objectives:
+          - { id: cdl-2.1, name: "Describe the intrinsic role that data plays in an organization's digital transformation" }
+          - { id: cdl-2.2, name: Determine which Google Cloud data management products are applicable to different business use cases }
+          - { id: cdl-2.3, name: "Discuss how smart analytics, business intelligence tools, and streaming analytics can add value in different business use cases" }
+      - id: cdl-3
+        name: Innovating with Google Cloud Artificial Intelligence
+        weight: "~18%"
+        objectives:
+          - { id: cdl-3.1, name: Describe fundamental AI and ML concepts and how they create business value }
+          - { id: cdl-3.2, name: "Explain how Google Cloud's AI offerings can create business value" }
+      - id: cdl-4
+        name: Modernize Infrastructure and Applications with Google Cloud
+        weight: "~18%"
+        objectives:
+          - { id: cdl-4.1, name: Describe how Google Cloud helps organizations transition to the cloud }
+          - { id: cdl-4.2, name: "Describe the functionality, business use cases, and business value of Google Cloud's infrastructure offerings" }
+          - { id: cdl-4.3, name: Describe the business value of application programming interfaces (APIs) }
+      - id: cdl-5
+        name: Trust and Security with Google Cloud
+        weight: "~18%"
+        objectives:
+          - { id: cdl-5.1, name: Describe fundamental cloud security concepts }
+          - { id: cdl-5.2, name: "Describe the business value of making Google part of an organization's security team with its defense-in-depth, multilayered approach to cloud security" }
+      - id: cdl-6
+        name: Scaling with Google Cloud Operations
+        weight: "~10%"
+        objectives:
+          - { id: cdl-6.1, name: "Recognize how Google Cloud supports an organization's ability to control their cloud costs" }
+          - { id: cdl-6.2, name: "Describe the fundamental concepts of modern operations, reliability, and resilience in the cloud" }
+    notes: "The guide covers both the standard and renewal exams. It names new product brands (Gemini Enterprise Agent Platform, Agent Studio, Managed Service for Apache Spark), so lessons must use those names, not older ones."
+
+  - id: hpe6-a85
+    vendor: HPE Aruba Networking
+    name: "HPE Aruba Networking certified associate - Campus access"   # vendor's exact title, lint-ignore
+    exam_name: HPE Network Campus Access Associate Exam
+    code: HPE6-A85
+    version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+    target_for_content: true
+    exam_languages: [en, ja, es-419]
+    question_count: 60
+    duration_minutes: 90
+    passing_score: "67%"
+    aliases: ["Aruba Certified Campus Access Associate", "HPE Aruba Networking Campus Access", "ACCA", "HPE6A85"]
+    practice: { questions: 60, minutes: 90, percent: true, pass: 67 }
+    price_usd: "see HPE exam price list"
+    retirement: not stated
+    sources:
+      - https://certification-learning.hpe.com/tr/datacard/certification/ACA-CamAcss
+      - https://certification-learning.hpe.com/tr/datacard/Exam/HPE6-A85
+    domains:
+      - id: a85-1
+        name: Plan the Solution
+        weight: "13%"
+        objectives:
+          - { id: a85-1.1, name: Analyze the current environment }
+          - { id: a85-1.2, name: "Interpret an architect's high-level design" }
+          - { id: a85-1.3, name: Create a low-level design }
+          - { id: a85-1.4, name: Prepare for implementation }
+      - id: a85-2
+        name: Configure the Solution
+        weight: "32%"
+        objectives:
+          - { id: a85-2.1, name: Perform device onboarding }
+          - { id: a85-2.2, name: Perform device provisioning }
+          - { id: a85-2.3, name: Deploy the solution }
+          - { id: a85-2.4, name: Validate the solution }
+      - id: a85-3
+        name: Operate the Solution
+        weight: "22%"
+        objectives:
+          - { id: a85-3.1, name: Perform monitoring and reporting tasks }
+          - { id: a85-3.2, name: Perform firmware updates }
+          - { id: a85-3.3, name: Perform basic ongoing configuration changes }
+          - { id: a85-3.4, name: Maintain documentation }
+      - id: a85-4
+        name: Troubleshoot the Solution
+        weight: "25%"
+        objectives:
+          - { id: a85-4.1, name: Define basic troubleshooting methodology }
+          - { id: a85-4.2, name: Determine the issue scope }
+          - { id: a85-4.3, name: Perform physical layer troubleshooting }
+          - { id: a85-4.4, name: Perform L2-L7 troubleshooting }
+          - { id: a85-4.5, name: Implement and validate resolution }
+      - id: a85-5
+        name: Optimize the Solution
+        weight: "8%"
+        objectives:
+          - { id: a85-5.1, name: Perform environment baseline }
+          - { id: a85-5.2, name: Apply WLAN best practices }
+          - { id: a85-5.3, name: Apply LAN best practices }
+          - { id: a85-5.4, name: Compare results to baseline }
+
+  - id: ccna-v2
+    vendor: Cisco
+    name: "Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0"
+    code: 200-301
+    version: "v2.0, first test date 2027-02-03"
+    target_for_content: true
+    version_notes: "v1.1 last test date 2027-02-02. Content is built for v2.0 only, because it will be live before our CCNA track is."
+    exam_languages: [en, ja]
+    question_count: not stated
+    question_types: [performance-based, multiple choice, drag-and-drop]
+    duration_minutes: 120
+    passing_score: "not stated (pass/fail)"
+    aliases: ["CCNA", "Cisco Certified Network Associate", "200-301", "CCNA v2.0"]
+    practice: { questions: 100, minutes: 120, percent: true, pass: 82, estimated: [questions, pass], note: "Cisco publishes neither a question count nor a passing score; these are estimates." }
+    price_usd: 300
+    retirement: not stated
+    sources:
+      - https://learningnetwork.cisco.com/s/ccna-v2-exam-topics
+      - https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html
+      - https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html
+    topics_pdf: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    objectives_checked: 2026-11-22   # copied from the v2.0 exam topics PDF (Cisco Public); sub-items a, b, c are covered in lessons
+    domains:
+      - id: ccna2-1
+        name: Network Infrastructure and Connectivity
+        weight: "25%"
+        objectives:
+          - { id: ccna2-1.1, name: "Diagnose interface and cable (copper and fiber) issues such as collisions, errors, mismatched duplex, speed, distance, interface, signal levels, pin out, and cable types" }
+          - { id: ccna2-1.2, name: "Describe the role and function of hypervisors, virtual machines, and containers" }
+          - { id: ccna2-1.3, name: "Troubleshoot IPv4 address configuration, assignment, and subnetting (public and private)" }
+          - { id: ccna2-1.4, name: "Troubleshoot IPv6 address configuration, assignment, and prefix sizing (unicast and modified EUI 64)" }
+          - { id: ccna2-1.5, name: Describe wireless principles }
+          - { id: ccna2-1.6, name: "Troubleshoot wired and wireless client connectivity (IP configuration, network reachability, and wireless security parameters on Windows, MacOS, and Linux)" }
+          - { id: ccna2-1.7, name: "Troubleshoot DHCPv4 client, server, and relay on IOS devices" }
+      - id: ccna2-2
+        name: Switching and Network Access
+        weight: "25%"
+        objectives:
+          - { id: ccna2-2.1, name: "Configure network infrastructure connectivity (switch-to-switch and switch-to-router)" }
+          - { id: ccna2-2.2, name: "Configure Layer 2 switch port attributes for edge-host connectivity (VLAN, PoE, port channel, and LACP)" }
+          - { id: ccna2-2.3, name: Validate the accuracy of network documentation using CDP and LLDP }
+          - { id: ccna2-2.4, name: "Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output" }
+          - { id: ccna2-2.5, name: "Configure operations of the Rapid Per VLAN Spanning Tree Protocol (Rapid PVST+)" }
+      - id: ccna2-3
+        name: IP Routing
+        weight: "20%"
+        objectives:
+          - { id: ccna2-3.1, name: "Interpret a routing table to identify the next hop for a packet (routing protocol, prefix/mask, administrative distance, metric, and default route)" }
+          - { id: ccna2-3.2, name: Troubleshoot IPv4 and IPv6 static routing }
+          - { id: ccna2-3.3, name: Configure single area OSPFv2 for IPv4 and OSPFv3 for IPv6 }
+          - { id: ccna2-3.4, name: "Interpret the operational status of First Hop Redundancy Protocols (HSRP and VRRP)" }
+      - id: ccna2-4
+        name: Network Services and Security
+        weight: "20%"
+        objectives:
+          - { id: ccna2-4.1, name: "Configure network devices with local usernames and as an AAA client (TACACS+ and RADIUS) for management" }
+          - { id: ccna2-4.2, name: Manage device configuration and software files using secure file transfer operations with SFTP/SCP }
+          - { id: ccna2-4.3, name: Configure NAT/PAT on IOS XE routers }
+          - { id: ccna2-4.4, name: "Diagnose issues with DNS records (A, AAAA, CNAME, MX, NS, and PTR) to support host, web application, and mail server access by name" }
+          - { id: ccna2-4.5, name: "Describe IPsec remote access and site-to-site VPNs (protocols and transport modes)" }
+          - { id: ccna2-4.6, name: "Configure IPv4 access control lists (standard, extended, numbered, and named ACLs)" }
+          - { id: ccna2-4.7, name: Configure Layer 2 security features }
+      - id: ccna2-5
+        name: "AI, and Network Operations and Management"
+        weight: "10%"
+        objectives:
+          - { id: ccna2-5.1, name: Describe the role of agentic AI in network operations }
+          - { id: ccna2-5.2, name: "Select a prompt to send to a generative AI system to support network operations considering prompt components such as data classification, output format, persona, and instructions" }
+          - { id: ccna2-5.3, name: "Describe network management approaches (device-based, cloud-based, controller-based, automation-based, and infrastructure as code)" }
+          - { id: ccna2-5.4, name: Describe the function of SNMP in network operations }
+          - { id: ccna2-5.5, name: Use configuration management mechanisms such as Ansible to execute commands }
+          - { id: ccna2-5.6, name: "Interpret syslog message content, severity levels, and facilities" }
+
+  - id: jncia-junos
+    vendor: Juniper Networks (HPE Juniper Networking)
+    name: "Junos, Associate (JNCIA-Junos)"
+    code: JN0-106
+    version: "Junos OS 21.2"
+    target_for_content: true
+    exam_languages: [en]
+    question_count: 65
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: not stated
+    aliases: ["JNCIA", "Juniper Networks Certified Associate Junos", "JN0-106", "JNCIA-Junos"]
+    practice: { questions: 65, minutes: 90, percent: true, pass: 70, estimated: [pass], note: "Juniper does not publish a passing score; this is an estimate." }
+    price_usd: not stated
+    retirement: not stated
+    sources:
+      - https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=14354
+    objectives_checked: 2026-11-22   # objective wording copied from the source page; sub-bullets summarized in lessons
+    domains:
+      - id: jn-1
+        name: Networking Fundamentals
+        weight: not stated
+        objectives:
+          - { id: jn-1.1, name: "Identify the concepts and functionality of various fundamental elements of networking" }
+      - id: jn-2
+        name: Junos OS Fundamentals
+        weight: not stated
+        objectives:
+          - { id: jn-2.1, name: "Identify the concepts, benefits, or functionality of the core elements of the Junos OS" }
+      - id: jn-3
+        name: User Interfaces
+        weight: not stated
+        objectives:
+          - { id: jn-3.1, name: "Identify the concepts, operation, or functionality of the Junos user interface" }
+      - id: jn-4
+        name: Configuration Basics
+        weight: not stated
+        objectives:
+          - { id: jn-4.1, name: "Identify the main elements for configuring Junos devices" }
+          - { id: jn-4.2, name: "Describe how to configure basic components of a Junos device" }
+      - id: jn-5
+        name: Operational Monitoring and Maintenance
+        weight: not stated
+        objectives:
+          - { id: jn-5.1, name: "Identify methods of monitoring or maintaining Junos devices" }
+          - { id: jn-5.2, name: "Describe monitoring or maintenance procedures for a Junos device" }
+      - id: jn-6
+        name: Routing Fundamentals
+        weight: not stated
+        objectives:
+          - { id: jn-6.1, name: "Identify basic routing concepts or functionality for Junos devices" }
+          - { id: jn-6.2, name: "Describe how to configure or monitor basic routing elements for a Junos device" }
+      - id: jn-7
+        name: Routing Policy and Firewall Filters
+        weight: not stated
+        objectives:
+          - { id: jn-7.1, name: "Identify the concepts or functionality of routing policy and firewall filters on Junos devices" }
+          - { id: jn-7.2, name: "Describe how to configure or monitor routing policies and firewall filters on a Junos device" }
+    notes: "Juniper publishes no weights, so simulations spread questions evenly unless that changes. The exam is provided in English only."
+
+  - id: secplus-v8
+    vendor: CompTIA
+    name: CompTIA Security+ (V8)
+    code: SY0-801
+    version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+    target_for_content: true
+    version_notes: "V7 (SY0-701) retires 2027-06-11 in English and 2027-08-13 in Japanese, Portuguese, Spanish and Thai. Content is built for V8 only."
+    exam_languages: [en]
+    language_notes: "V8 is English only for now. V7 was offered in en, ja, pt, es, th, so translations of V8 are likely later. Re-check monthly."
+    question_count: "maximum 90"
+    question_types: [multiple choice, performance-based]
+    duration_minutes: 90
+    passing_score: "750 on a 100-900 scale"
+    aliases: ["Security+", "Security Plus", "CompTIA Security+", "SY0-801", "Sec+"]
+    practice: { questions: 90, minutes: 90, scale_min: 100, scale_max: 900, pass: 750, note: "CompTIA states a maximum of 90 questions." }
+    price_usd: not stated
+    retirement: "estimated 2029 (3 years after launch)"
+    objectives_pdf: https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928
+    sources:
+      - https://www.comptia.org/en-us/certifications/security/
+      - https://www.comptia.org/en-us/certifications/security/v8/
+      - https://www.comptia.org/en-us/certifications/security/v7/
+    objectives_doc: "Exam Objectives Document Version 2.0, read 2026-11-21"
+    objectives_note: "Only the objective titles are stored here. CompTIA forbids reproducing the document, so the bulleted examples under each objective are not copied; writers read them in the PDF."
+    domains:
+      - id: sp8-1
+        name: General Security Concepts
+        weight: "16%"
+        objectives:
+          - { id: sp8-1.1, name: Explain security concepts and controls. }
+          - { id: sp8-1.2, name: "Given a scenario, demonstrate the impact of change management processes on security." }
+          - { id: sp8-1.3, name: Explain the importance of using appropriate cryptographic solutions. }
+      - id: sp8-2
+        name: "Threats, Vulnerabilities, and Attacks"
+        weight: "24%"
+        objectives:
+          - { id: sp8-2.1, name: Explain characteristics of threats and vulnerabilities. }
+          - { id: sp8-2.2, name: Describe common threat actors and motivations. }
+          - { id: sp8-2.3, name: Describe threat vectors and sources. }
+          - { id: sp8-2.4, name: Explain types of vulnerabilities and attack surfaces. }
+          - { id: sp8-2.5, name: "Given a scenario, analyze indicators of malicious activity." }
+          - { id: sp8-2.6, name: Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage. }
+      - id: sp8-3
+        name: Security Architecture
+        weight: "19%"
+        objectives:
+          - { id: sp8-3.1, name: Compare and contrast security implications of different architecture models. }
+          - { id: sp8-3.2, name: "Given a scenario, manage the security architecture to best protect the infrastructure." }
+          - { id: sp8-3.3, name: Summarize concepts and strategies used to protect data. }
+          - { id: sp8-3.4, name: Explain the importance of resilience and recovery in security architecture. }
+      - id: sp8-4
+        name: Security Operations
+        weight: "27%"
+        objectives:
+          - { id: sp8-4.1, name: "Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment." }
+          - { id: sp8-4.2, name: "Explain the security implications of proper hardware, software, and data asset management." }
+          - { id: sp8-4.3, name: "Given a scenario, perform tasks associated with vulnerability management." }
+          - { id: sp8-4.4, name: Explain security alerting and monitoring concepts and tools. }
+          - { id: sp8-4.5, name: "Given a scenario, apply concepts related to identity and access management." }
+          - { id: sp8-4.6, name: "Given a scenario, apply automation and orchestration solutions to secure operations." }
+          - { id: sp8-4.7, name: Summarize concepts associated with incident response activities. }
+          - { id: sp8-4.8, name: "Given a scenario, use data, artifacts and sources to support a security investigation." }
+      - id: sp8-5
+        name: Security Program Management and Oversight
+        weight: "14%"
+        objectives:
+          - { id: sp8-5.1, name: "Explain the importance of governance, risk, and compliance artifacts." }
+          - { id: sp8-5.2, name: Explain the impact of risk management processes on the security of the organization. }
+          - { id: sp8-5.3, name: Explain the assessment and management processes associated with third-party risk. }
+          - { id: sp8-5.4, name: Summarize elements of effective security compliance. }
+          - { id: sp8-5.5, name: Explain concepts associated with audit and assessment activities. }
+          - { id: sp8-5.6, name: "Given a scenario, apply security awareness concepts to improve organizational security." }

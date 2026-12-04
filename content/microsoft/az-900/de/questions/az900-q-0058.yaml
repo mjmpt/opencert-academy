@@ -1,0 +1,21 @@
+id: az900-q-0058
+exam: az-900
+lang: de
+scenario: >
+  Ein Linux-Betriebsteam schreibt seine gesamte Automatisierung als Bash-Skripte. Es wünscht sich
+  ein Befehlszeilentool für Azure, das unter Linux, macOS und Windows läuft und sich natürlich in diese Skripte einfügt.
+question: >
+  Welches Tool ist die natürlichste Wahl?
+options:
+  - { id: a, text: "Die Azure CLI mit Befehlen, die mit az beginnen" }
+  - { id: b, text: "Das Azure-Portal" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    Die Azure CLI ist ein plattformübergreifendes Befehlszeilentool. Seine az-Befehle passen direkt
+    in Bash-Skripte. Azure PowerShell kann dieselben Aufgaben erledigen, aber die CLI ist die natürliche Wahl für ein Bash-Team.
+  wrong:
+    b: Das Portal ist eine grafische Webkonsole, kein Skripterstellungstool.
+    c: Azure Arc bringt Server außerhalb von Azure unter die Azure-Verwaltung. Es ist kein Befehlszeilentool.
+    d: Purview regelt Daten. Es wird nicht zum Skripterstellen für die Ressourcenverwaltung verwendet.

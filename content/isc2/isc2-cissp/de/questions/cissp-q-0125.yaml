@@ -1,0 +1,16 @@
+id: cissp-q-0125
+exam: isc2-cissp
+lang: de
+scenario: "Ein Berater erfährt, dass ein ehemaliger Kunde ein ungepatchtes System betreibt, das aus dem Internet erreichbar ist. Der Kunde bittet den Berater, nichts zu sagen, damit das Problem in einem bevorstehenden Audit nicht auftaucht."
+question: "Was sollte den Berater gemäß dem ISC2 Code of Ethics zuerst leiten?"
+options:
+  - { id: a, text: "Loyalität gegenüber dem Kunden, der das Honorar zahlt" }
+  - { id: b, text: "Förderung des Berufsstands durch Veröffentlichung der Schwachstelle" }
+  - { id: c, text: "Schutz der Gesellschaft, des Gemeinwohls und der Infrastruktur" }
+  - { id: d, text: "Vermeidung jeder Handlung, die künftige Aufträge kosten könnte" }
+explanation:
+  correct: "Der erste Grundsatz (Canon) besteht darin, die Gesellschaft, das Gemeinwohl, das notwendige öffentliche Vertrauen und die Infrastruktur zu schützen. Konflikte zwischen den Grundsätzen werden in ihrer Reihenfolge gelöst."
+  wrong:
+    a: "Die Grundsätze stellen die Gesellschaft an erste Stelle, nicht den Kunden."
+    b: "Öffentliche Offenlegung ist hier nicht die erste Pflicht."
+    d: "Geschäftliche Interessen sind kein Grundsatz."

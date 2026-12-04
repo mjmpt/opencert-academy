@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: ja
+scenario: "管理者は、スクリプト化可能なコマンドライン ツールを使用して、オンプレミス サーバーから Blob Storage へ 2 TB のファイルをアップロードする必要があります。"
+question: "どのツールが適していますか。"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "AzCopy は、Blob Storage および Azure Files との間でデータをコピーするためのコマンドライン ツールです。"
+  wrong:
+    a: "VM へのリモート アクセス用です。"
+    b: "推奨事項を提供するサービスです。"
+    c: "ガバナンス用のサービスです。"

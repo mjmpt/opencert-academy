@@ -1,0 +1,16 @@
+id: cdl-q-0020
+exam: gcp-cdl
+lang: fr
+scenario: "Un groupe hôtelier doit traduire des avis de clients rédigés dans 20 langues et ne dispose pas d'équipe ML."
+question: "Quelle est l'option la plus rapide ?"
+options:
+  - { id: a, text: "Entraîner un modèle de traduction personnalisé avec AutoML" }
+  - { id: b, text: "Construire un modèle avec BigQuery ML" }
+  - { id: c, text: "Utiliser l'API Cloud Translation" }
+  - { id: d, text: "Acheter des GPU et entraîner un modèle à partir de zéro" }
+explanation:
+  correct: "L'API Cloud Translation est un service préentraîné. C'est le plus rapide à mettre en œuvre, et il ne demande aucune expertise ML."
+  wrong:
+    a: "L'entraînement personnalisé demande un effort dont le groupe n'a pas besoin."
+    b: "BigQuery ML sert aux modèles sur des données tabulaires dans BigQuery."
+    d: "C'est la voie la plus lente et la plus coûteuse."

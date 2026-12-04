@@ -1,0 +1,31 @@
+id: cissp-q-0035
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company adopts a control baseline and removes controls for a wireless network it does not have."
+question: "What is this step called?"
+options:
+  - { id: a, text: "Tailoring" }
+  - { id: b, text: "Scoping" }
+  - { id: c, text: "Hardening" }
+  - { id: d, text: "Accreditation" }
+answer: [b]
+explanation:
+  correct: "Scoping decides which baseline controls apply; tailoring then adjusts the remaining ones."
+  wrong:
+    a: "Tailoring adjusts applicable controls."
+    c: "That configures systems."
+    d: "That is formal risk acceptance."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/tailoring
+    title: "Tailoring (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["tailoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0076
+exam: netplus
+lang: ja
+scenario: "一部のスイッチの管理ネットワークからユーザーがドメインにサインインできず、Kerberos が時刻エラーを報告しています。"
+question: "どのサービスを確認すべきですか。"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "Kerberos には同期された時刻が必要であり、NTP が時刻を正確に保ちます。"
+  wrong:
+    a: "アドレス割り当てを行います。"
+    b: "監視に使用します。"
+    d: "ファイル転送に使用します。"

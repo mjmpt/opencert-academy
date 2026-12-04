@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: zh-hans
+scenario: "一位用户成功登录，但不被允许打开薪资文件夹。"
+question: "哪个过程拒绝了访问？"
+options:
+  - { id: a, text: "身份验证（Authentication）" }
+  - { id: b, text: "授权（Authorization）" }
+  - { id: c, text: "联合身份验证（Federation）" }
+  - { id: d, text: "哈希" }
+explanation:
+  correct: "授权决定已通过身份验证的身份可以访问哪些内容。"
+  wrong:
+    a: "身份验证已经成功。"
+    c: "此处未涉及。"
+    d: "这不是访问决策。"

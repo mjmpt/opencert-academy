@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: ko
+scenario: "운영팀은 VM의 CPU 사용률이 15분 동안 90퍼센트를 넘게 유지되면 알림을 받고, 당직 엔지니어에게 호출이 가기를 원합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "Log Analytics 통합 문서" }
+  - { id: b, text: "작업 그룹이 연결된 Azure Monitor 메트릭 알림 규칙" }
+  - { id: c, text: "Azure Policy 할당" }
+  - { id: d, text: "스토리지 수명 주기 규칙" }
+explanation:
+  correct: "메트릭 알림 규칙은 일정 기간 동안 메트릭을 평가하고, 작업 그룹을 호출해 SMS, 이메일, 푸시 또는 웹후크 알림을 보냅니다."
+  wrong:
+    a: "시각화만 하며, 호출은 하지 않습니다."
+    c: "구성을 관리(거버넌스)합니다."
+    d: "관련이 없습니다."

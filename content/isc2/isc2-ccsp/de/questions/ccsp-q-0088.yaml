@@ -1,0 +1,16 @@
+id: ccsp-q-0088
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Team wechselt von virtuellen Maschinen zu Containern auf gemeinsam genutzten Hosts. Eine Kernel-Schwachstelle wird bekannt gegeben."
+question: "Warum ist dies für Container bedeutsamer als für VMs?"
+options:
+  - { id: a, text: "Container nutzen kein Netzwerk" }
+  - { id: b, text: "Container lassen sich nicht patchen" }
+  - { id: c, text: "Container teilen sich den Host-Kernel, sodass eine Kernel-Lücke die Isolierung zwischen ihnen aufbrechen kann" }
+  - { id: d, text: "Container laufen immer als root" }
+explanation:
+  correct: "NIST SP 800-190 weist darauf hin, dass Container sich den Kernel des Host-Betriebssystems teilen, weshalb Kernel-Härtung und Patching entscheidend sind."
+  wrong:
+    a: "Sie nutzen durchaus Netzwerke."
+    b: "Images und Hosts können gepatcht werden."
+    d: "Nicht erforderlich und nicht der Hauptgrund."

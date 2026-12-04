@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: pt-br
+scenario: "Os logs de atividade do Azure de 40 assinaturas precisam chegar ao workspace do Sentinel, incluindo as assinaturas criadas depois."
+question: "Qual é o melhor método?"
+options:
+  - { id: a, text: "Configurar cada assinatura manualmente" }
+  - { id: b, text: "Usar uma pasta de trabalho" }
+  - { id: c, text: "Atribuir uma Política do Azure que implanta configurações de diagnóstico para enviar os logs de atividade ao workspace" }
+  - { id: d, text: "Instalar o AMA em uma VM" }
+explanation:
+  correct: "As configurações de diagnóstico enviam os logs de atividade ao workspace, e a Política do Azure as aplica em escala, inclusive às novas assinaturas."
+  wrong:
+    a: "Deixa de fora as novas assinaturas."
+    b: "Não coleta dados."
+    d: "Os logs de atividade não são coletados por um agente."

@@ -1,0 +1,16 @@
+id: az900-q-0091
+exam: az-900
+lang: es
+scenario: "Una app debe sobrevivir a la falla de un centro de datos de su región sin tiempo de inactividad."
+question: "¿Qué debería usar el arquitecto?"
+options:
+  - { id: a, text: "Una sola VM con discos premium" }
+  - { id: b, text: "Instancias repartidas entre zonas de disponibilidad" }
+  - { id: c, text: "Un bloqueo de recurso" }
+  - { id: d, text: "Un tamaño de VM más grande" }
+explanation:
+  correct: "Las zonas de disponibilidad son centros de datos separados dentro de una región, con energía, refrigeración y red independientes."
+  wrong:
+    a: "Un solo centro de datos."
+    c: "Impide el borrado, no las caídas."
+    d: "Sigue en una sola ubicación."

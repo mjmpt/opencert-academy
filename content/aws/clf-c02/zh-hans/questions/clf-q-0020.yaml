@@ -1,0 +1,16 @@
+id: clf-q-0020
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司拥有 40 个 AWS 账户。员工使用其 Microsoft Entra ID 账户登录，并且需要在每个 AWS 账户中拥有不同的权限。"
+question: "针对这种员工访问需求，推荐使用哪项服务？"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "在每个账户中为每个人创建一个 IAM 用户" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: "IAM Identity Center 可连接到外部身份提供商，提供单点登录，并按账户分配权限集。"
+  wrong:
+    b: "Cognito 处理的是应用程序最终客户的登录，而不是员工对账户的访问。"
+    c: "在 40 个账户中分别创建 IAM 用户意味着每个人需要维护 40 套长期凭证。"
+    d: "Simple AD 是一个基础目录服务，无法跨 AWS 账户分配权限。"

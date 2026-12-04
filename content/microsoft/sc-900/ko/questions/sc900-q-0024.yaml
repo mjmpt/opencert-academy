@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: ko
+scenario: "회사는 Azure와 AWS의 서버, 스토리지 계정, SQL 데이터베이스에 대한 위협 탐지를 원합니다."
+question: "Microsoft Defender for Cloud에서 무엇을 켜야 합니까?"
+options:
+  - { id: a, text: "기본 CSPM만" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "해당 워크로드용 Defender 플랜(클라우드 워크로드 보호)" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Defender 플랜은 서버, 스토리지, 데이터베이스 등에 대해 위협 탐지와 경고를 포함한 워크로드 보호를 추가합니다."
+  wrong:
+    a: "잘못된 구성은 찾지만 워크로드에 대한 공격은 탐지하지 않습니다."
+    b: "Microsoft 365 활동을 기록합니다."
+    d: "관리자 액세스용입니다."

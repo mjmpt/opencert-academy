@@ -1,0 +1,31 @@
+id: az900-q-0097
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin wants to put one resource group inside another."
+question: "What is true?"
+options:
+  - { id: a, text: "Nesting is allowed up to six levels" }
+  - { id: b, text: "Nesting is allowed only within one region" }
+  - { id: c, text: "Resource groups cannot be nested" }
+  - { id: d, text: "Nesting requires a premium subscription" }
+answer: [c]
+explanation:
+  correct: "A resource belongs to one resource group, and resource groups cannot contain other resource groups."
+  wrong:
+    a: "That is management groups."
+    b: "No nesting at all."
+    d: "Not a feature."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: "What is Azure Resource Manager? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["resource group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

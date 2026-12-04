@@ -1,0 +1,16 @@
+id: ccsp-q-0105
+exam: isc2-ccsp
+lang: ja
+scenario: "ある企業は、外部の研究者からの報告を受け付け、トリアージを行い、修正版をリリースするプロセスを整備しました。"
+question: "これは SSDF のどのプラクティスグループに該当しますか。"
+options:
+  - { id: a, text: "Prepare the Organization（組織の準備）" }
+  - { id: b, text: "Protect the Software（ソフトウェアの保護）" }
+  - { id: c, text: "Produce Well-Secured Software（十分に保護されたソフトウェアの制作）" }
+  - { id: d, text: "Respond to Vulnerabilities（脆弱性への対応）" }
+explanation:
+  correct: "SSDF の Respond to Vulnerabilities グループは、リリース後の脆弱性の特定、分析、修正を扱います。"
+  wrong:
+    a: "役割、ツール、要件などを扱います。"
+    b: "コードやリリース物を改ざんから保護することを扱います。"
+    c: "設計、コーディング、テストを扱います。"

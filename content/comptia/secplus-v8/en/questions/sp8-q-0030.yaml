@@ -1,0 +1,31 @@
+id: sp8-q-0030
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The business says it can tolerate losing at most 15 minutes of orders after an outage."
+question: "Which metric does this define?"
+options:
+  - { id: a, text: "Recovery time objective (RTO)" }
+  - { id: b, text: "Mean time between failures (MTBF)" }
+  - { id: c, text: "Mean time to repair (MTTR)" }
+  - { id: d, text: "Recovery point objective (RPO)" }
+answer: [d]
+explanation:
+  correct: "RPO is the maximum acceptable data loss measured in time, which sets backup or replication frequency."
+  wrong:
+    a: "RTO is how long the service can be down."
+    b: "MTBF is reliability of components."
+    c: "MTTR is average repair time."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html
+    title: "Disaster recovery objectives (AWS Well-Architected)"
+    checked: 2026-11-22
+    expect: ["Recovery Time Objective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

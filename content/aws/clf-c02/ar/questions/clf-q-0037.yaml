@@ -1,0 +1,17 @@
+id: clf-q-0037
+exam: clf-c02
+lang: ar
+scenario: "تريد شركة تسجيل اسم نطاق، واستضافة سجلات DNS الخاصة به، وتوجيه المستخدمين إلى موقع احتياطي إذا فشل الموقع الرئيسي في فحص السلامة."
+question: "أي خدمة في AWS تقوم بهذه المهام الثلاث جميعها؟"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+answer: [c]
+explanation:
+  correct: "توفر Route 53 تسجيل النطاقات وتوجيه DNS وفحوصات السلامة، بما في ذلك توجيه تجاوز الفشل إلى نقطة نهاية احتياطية."
+  wrong:
+    a: "CloudFront هي شبكة توصيل محتوى ولا تسجل أسماء النطاقات."
+    b: "يوفر Global Accelerator عناوين IP ثابتة ويوجه عبر شبكة AWS، لكنه لا يستضيف DNS ولا يسجل النطاقات."
+    d: "توزع موازنات الحمل حركة المرور داخل منطقة واحدة ولا تسجل النطاقات."

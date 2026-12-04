@@ -1,0 +1,31 @@
+id: cdl-q-0063
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A bank must keep core customer data in its own datacenter but wants a scalable, PostgreSQL-compatible database with AlloyDB performance."
+question: "Which product fits?"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "BigQuery Omni" }
+  - { id: c, text: "Firestore" }
+  - { id: d, text: "Cloud Storage" }
+answer: [a]
+explanation:
+  correct: "AlloyDB Omni is a PostgreSQL-compatible edition of AlloyDB that runs anywhere, including on premises for regulatory reasons."
+  wrong:
+    b: "BigQuery Omni analyzes data in AWS and Azure storage; it is not an operational database."
+    c: "A NoSQL document database in Google Cloud."
+    d: "Object storage, not a relational database."
+sources:
+  - url: https://cloud.google.com/alloydb/omni/docs/overview
+    title: "AlloyDB Omni overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["AlloyDB Omni"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

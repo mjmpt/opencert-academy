@@ -1,0 +1,16 @@
+id: aplus-q-0023
+exam: aplus
+lang: ja
+scenario: "スタッフは自身のディレクトリアカウントで Wi-Fi にサインインする必要があり、退職者のアカウントが無効化された際にはアクセス権も失われるようにする必要があります。"
+question: "どのサーバーがこれをサポートしますか。"
+options:
+  - { id: a, text: "RADIUS などの AAA サーバー" }
+  - { id: b, text: "プロキシサーバー" }
+  - { id: c, text: "ファイルサーバー" }
+  - { id: d, text: "ロードバランサー" }
+explanation:
+  correct: "RADIUS は 802.1X Wi-Fi 向けに認証、認可、アカウンティングを提供します。"
+  wrong:
+    b: "Web トラフィックをフィルタリングします。"
+    c: "ファイルを保存します。"
+    d: "リクエストを分散します。"

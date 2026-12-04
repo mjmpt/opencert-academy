@@ -1,0 +1,31 @@
+id: clf-q-0066
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to find buckets in Amazon S3 that contain personal data such as names and passport numbers."
+question: "Which service is designed for this?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+answer: [a]
+explanation:
+  correct: "Amazon Macie discovers sensitive data in Amazon S3 and reports on bucket security."
+  wrong:
+    b: "Inspector scans compute for software vulnerabilities."
+    c: "GuardDuty detects threats from logs and activity."
+    d: "Shield protects against DDoS attacks."
+sources:
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["sensitive data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

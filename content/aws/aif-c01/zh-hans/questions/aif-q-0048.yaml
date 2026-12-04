@@ -1,0 +1,19 @@
+id: aif-q-0048
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个技术支持助手必须能够找到与用户提问语义相同的手册段落，即使两者之间没有任何相同的关键词。
+question: >
+  是哪项概念使这成为可能？
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "Tokenization" }
+  - { id: c, text: "Stop sequences" }
+  - { id: d, text: "以向量形式存储并按相似度检索的嵌入（Embeddings）" }
+explanation:
+  correct: >
+    嵌入（Embeddings）将语义表示为向量，语义相近的文本会生成空间距离相近的向量，因此即使没有共同关键词，也能通过相似度搜索找到相关段落。
+  wrong:
+    a: "Temperature 用于控制生成文本的随机性，而非用于搜索。"
+    b: "Token 只是文本切分单元，本身无法捕捉语义相似度。"
+    c: "Stop sequences 用于指定何时终止文本生成。"

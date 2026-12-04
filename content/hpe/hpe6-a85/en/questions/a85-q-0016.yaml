@@ -1,0 +1,31 @@
+id: a85-q-0016
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A core VSX-style redundant switch pair needs a firmware upgrade."
+question: "What is the safe approach?"
+options:
+  - { id: a, text: "Upgrade both members at the same time" }
+  - { id: b, text: "Skip the core and upgrade only access" }
+  - { id: c, text: "Upgrade one member at a time, verifying before the second" }
+  - { id: d, text: "Upgrade during peak hours to test load" }
+answer: [c]
+explanation:
+  correct: "Upgrading redundant members one at a time keeps the network available."
+  wrong:
+    a: "Causes an outage."
+    b: "Leaves the core vulnerable."
+    d: "Increases risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4 (NIST)"
+    checked: 2026-11-22
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

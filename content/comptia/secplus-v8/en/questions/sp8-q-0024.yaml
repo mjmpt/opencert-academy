@@ -1,0 +1,31 @@
+id: sp8-q-0024
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team builds all cloud environments from the same Terraform templates. A template accidentally opens SSH to the internet."
+question: "Which statement describes the security implication?"
+options:
+  - { id: a, text: "Only the first environment is affected" }
+  - { id: b, text: "IaC prevents misconfiguration by design" }
+  - { id: c, text: "The provider is responsible for the template" }
+  - { id: d, text: "The flaw is replicated everywhere the template is used, so templates need review and scanning" }
+answer: [d]
+explanation:
+  correct: "Infrastructure as code gives consistency, which means a flaw in the template spreads to every deployment. Review and scan templates before use."
+  wrong:
+    a: "Every environment built from the template inherits the flaw."
+    b: "IaC repeats whatever the code says, including mistakes."
+    c: "Templates are customer code."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

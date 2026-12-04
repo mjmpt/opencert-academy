@@ -1,0 +1,16 @@
+id: az900-q-0086
+exam: az-900
+lang: ja
+scenario: "企業がメールとドキュメントのためにMicrosoft 365にサインアップしました。"
+question: "このサービスの種類はどれですか。"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "プライベートクラウド" }
+explanation:
+  correct: "SaaSは、プロバイダーによって管理される完全なアプリケーションを提供します。"
+  wrong:
+    a: "管理すべきVMはありません。"
+    b: "コードプラットフォームではありません。"
+    d: "デプロイモデルです。"

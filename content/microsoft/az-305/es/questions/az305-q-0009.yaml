@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: es
+scenario: "Las aplicaciones web heredadas locales usan Kerberos y deben publicarse para usuarios remotos con inicio de sesión de Entra ID y acceso condicional, sin VPN."
+question: "¿Qué solución es la adecuada?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Solo Azure Front Door" }
+  - { id: c, text: "Una VPN site-to-site para cada usuario" }
+  - { id: d, text: "Microsoft Entra application proxy (o Private Access) con delegación restringida de Kerberos" }
+explanation:
+  correct: "Entra application proxy publica aplicaciones locales con autenticación de Entra y puede usar delegación restringida de Kerberos para iniciar sesión del usuario en la aplicación."
+  wrong:
+    a: "Sirve para RDP y SSH a las VM."
+    b: "No realiza delegación de Kerberos a aplicaciones locales."
+    c: "Los usuarios seguirían necesitando VPN."

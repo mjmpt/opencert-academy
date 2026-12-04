@@ -1,0 +1,19 @@
+id: az900-q-0029
+exam: az-900
+lang: id
+scenario: >
+  Seorang CISO menginginkan satu skor keamanan (secure score) dan daftar rekomendasi keamanan yang diprioritaskan yang mencakup langganan Azure, server on-premises, dan akun AWS.
+question: >
+  Layanan mana yang menyediakan hal ini?
+options:
+  - { id: a, text: "Microsoft Defender for Cloud" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    Defender for Cloud menilai postur keamanan, memberikan skor keamanan dengan rekomendasi, dan melindungi beban kerja di Azure, on-premises, dan cloud lain seperti AWS dan Google Cloud.
+  wrong:
+    b: Advisor memberikan rekomendasi, termasuk beberapa tentang keamanan, tetapi ini mencakup sumber daya Azure dan tidak memiliki skor keamanan multicloud.
+    c: Service Health melaporkan insiden dan pemeliharaan Azure, bukan postur keamanan Anda.
+    d: Purview mengatur dan melindungi data, seperti klasifikasi dan pencegahan kehilangan data (DLP), bukan postur keamanan beban kerja.

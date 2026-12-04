@@ -1,0 +1,16 @@
+id: cc-q-0087
+exam: isc2-cc
+lang: es
+scenario: "Una métrica muestra 37 vulnerabilidades abiertas, pero no tiene meta ni valores anteriores."
+question: "¿Qué falta para que la métrica tenga sentido?"
+options:
+  - { id: a, text: "Una línea base y una meta" }
+  - { id: b, text: "Un cortafuegos" }
+  - { id: c, text: "Una firma de política" }
+  - { id: d, text: "Más decimales" }
+explanation:
+  correct: "Las líneas base y las metas dan significado a las métricas."
+  wrong:
+    b: "No tiene relación."
+    c: "No tiene relación."
+    d: "No es útil."

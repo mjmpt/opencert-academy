@@ -1,0 +1,31 @@
+id: a85-q-0017
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before choosing a target firmware version, what should be read first?"
+question: "Choose one."
+options:
+  - { id: a, text: "The switch's LLDP table" }
+  - { id: b, text: "The release notes, including upgrade path and known issues" }
+  - { id: c, text: "The DHCP scope" }
+  - { id: d, text: "The guest portal page" }
+answer: [b]
+explanation:
+  correct: "Release notes describe fixes, known issues and required upgrade paths."
+  wrong:
+    a: "Unrelated."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4 (NIST)"
+    checked: 2026-11-22
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

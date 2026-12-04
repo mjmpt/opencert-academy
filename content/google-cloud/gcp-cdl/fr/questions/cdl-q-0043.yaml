@@ -1,0 +1,17 @@
+id: cdl-q-0043
+exam: gcp-cdl
+lang: fr
+scenario: "Une équipe SRE choisit les signaux à surveiller pour la performance et la fiabilité d'un service web."
+question: "Quels deux éléments font partie des quatre signaux d'or ? (Choisissez-en deux.)"
+options:
+  - { id: a, text: "Latence" }
+  - { id: b, text: "Nombre de développeurs" }
+  - { id: c, text: "Coût mensuel" }
+  - { id: d, text: "Saturation" }
+  - { id: e, text: "Lignes de code" }
+explanation:
+  correct: "Les quatre signaux d'or sont la latence, le trafic, les erreurs et la saturation."
+  wrong:
+    b: "Ce n'est pas un signal de service."
+    c: "Le coût n'est pas un signal d'or."
+    e: "Ce n'est pas un signal de service."

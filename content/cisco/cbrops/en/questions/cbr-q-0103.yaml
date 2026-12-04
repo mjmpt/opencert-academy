@@ -1,0 +1,31 @@
+id: cbr-q-0103
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A DDoS attack keeps the online shop unreachable for three hours. No data is read or changed."
+question: "Which part of the CIA triad is affected?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Integrity" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Nonrepudiation" }
+answer: [c]
+explanation:
+  correct: "Denial of service attacks target availability: authorized users cannot reach the service when they need it."
+  wrong:
+    a: "Nothing was disclosed."
+    b: "Nothing was changed."
+    d: "Not part of the triad."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: saa-q-0020
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A website runs in two Regions. Traffic should go to the primary Region and switch to the secondary only when the primary fails health checks."
+question: "Which Route 53 routing policy fits?"
+options:
+  - { id: a, text: "Weighted" }
+  - { id: b, text: "Latency" }
+  - { id: c, text: "Geolocation" }
+  - { id: d, text: "Failover" }
+answer: [d]
+explanation:
+  correct: "Failover routing sends traffic to the primary while healthy and to the secondary when health checks fail."
+  wrong:
+    a: "Weighted splits traffic by percentage."
+    b: "Latency sends users to the fastest Region, not active-passive."
+    c: "Routes by user location."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy (Amazon Route 53)"
+    checked: 2026-11-22
+    expect: ["failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0019
+exam: clf-c02
+lang: ja
+scenario: "プロジェクトの終了に伴い、AWS Organizationsに属していないスタンドアロンのAWSアカウントを解約する必要があります。"
+question: "この作業を実行する必要があるIDはどれですか。"
+options:
+  - { id: a, text: "AdministratorAccessポリシーを持つ任意のIAMユーザー" }
+  - { id: b, text: "AWSアカウントのルートユーザー" }
+  - { id: c, text: "請求チームが引き受けるIAMロール" }
+  - { id: d, text: "チケット発行後のAWS Support" }
+explanation:
+  correct: "スタンドアロンアカウントの解約は、ルートユーザーの認証情報を必要とするタスクの1つです。"
+  wrong:
+    a: "AdministratorAccessでは、スタンドアロンアカウントでルートユーザー専用とされているタスクは実行できません。"
+    c: "ロールではスタンドアロンアカウントを解約できません。AWS Organizationsの場合は、管理アカウントからメンバーアカウントを解約できます。"
+    d: "AWS Supportが顧客に代わってアカウントを解約することはありません。"

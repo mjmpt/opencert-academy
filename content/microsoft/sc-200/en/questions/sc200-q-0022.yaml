@@ -1,0 +1,31 @@
+id: sc200-q-0022
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS app needs to be connected to Sentinel. The team wonders where to find a connector."
+question: "Where should they look first?"
+options:
+  - { id: a, text: "Content hub solutions and the data connectors gallery in Sentinel" }
+  - { id: b, text: "Defender for Endpoint advanced features" }
+  - { id: c, text: "Microsoft Purview Audit" }
+  - { id: d, text: "Azure Monitor alerts" }
+answer: [a]
+explanation:
+  correct: "Sentinel data connectors are installed with Content hub solutions and listed in the connectors gallery."
+  wrong:
+    b: "Endpoint settings only."
+    c: "Microsoft 365 audit search."
+    d: "Alerting, not connectors."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy
+    title: "Discover and manage Microsoft Sentinel content (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["content hub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

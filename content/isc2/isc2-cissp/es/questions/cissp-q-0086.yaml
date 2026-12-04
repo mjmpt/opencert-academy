@@ -1,0 +1,16 @@
+id: cissp-q-0086
+exam: isc2-cissp
+lang: es
+scenario: "Las pruebas se movieron entre tres personas sin ningún registro."
+question: "¿Qué requisito de admisibilidad se debilita?"
+options:
+  - { id: a, text: "Pertinencia" }
+  - { id: b, text: "Materialidad" }
+  - { id: c, text: "Cadena de custodia, que respalda la fiabilidad" }
+  - { id: d, text: "Solo la regla de la mejor prueba" }
+explanation:
+  correct: "Sin una custodia documentada, la integridad de la prueba puede ser impugnada."
+  wrong:
+    a: "La manipulación no la altera."
+    b: "No cambia."
+    d: "La cadena de custodia es el problema directo."

@@ -1,0 +1,16 @@
+id: cdl-q-0030
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise de données météo veut que les applications de ses partenaires récupèrent automatiquement les prévisions, et qu'elle facture selon l'usage."
+question: "Que doit proposer l'entreprise ?"
+options:
+  - { id: a, text: "Un tableur partagé" }
+  - { id: b, text: "Un rapport PDF hebdomadaire" }
+  - { id: c, text: "Un accès direct à la base de données pour les partenaires" }
+  - { id: d, text: "Une API publique, gérée et monétisée avec une plateforme de gestion d'API" }
+explanation:
+  correct: "Une API publique permet aux logiciels des partenaires de demander les données par programme. Une plateforme de gestion d'API comme Apigee la sécurise, mesure son usage et la monétise."
+  wrong:
+    a: "Ce n'est ni sécurisé ni automatisé."
+    b: "Ce n'est ni lisible par une machine ni en temps réel."
+    c: "Cela expose les systèmes internes."

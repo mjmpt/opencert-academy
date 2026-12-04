@@ -1,0 +1,42 @@
+id: az900-q-0017
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A software company must keep all its Azure resources in EU regions. A
+  developer recently created three VMs in a US region for a demo. Management
+  wants Azure to reject any new resource outside the EU from now on.
+question: >
+  Which service should enforce this?
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Policy evaluates resources against rules. A location policy with the
+    deny effect rejects create requests in regions that are not allowed, and the
+    compliance view lists existing resources that break the rule.
+  wrong:
+    b: RBAC controls who can act on resources, not which regions resources may use.
+    c: Defender for Cloud assesses security posture and threats. It is not the tool for region rules.
+    d: Service Health reports Azure incidents and maintenance. It enforces nothing.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    title: What is Azure Policy? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["compliance"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

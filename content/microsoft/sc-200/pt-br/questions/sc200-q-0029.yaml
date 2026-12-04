@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: pt-br
+scenario: "Indicadores de feeds de inteligência de ameaças estão no Sentinel, e a equipe quer alertas quando qualquer indicador aparecer nos logs de firewall ou de DNS."
+question: "Qual tipo de regra se encaixa?"
+options:
+  - { id: a, text: "Uma regra de análise de inteligência de ameaças que compara indicadores com os dados de log" }
+  - { id: b, text: "Uma regra NRT com IPs fixos no código" }
+  - { id: c, text: "Uma regra de automação" }
+  - { id: d, text: "Uma regra de resumo" }
+explanation:
+  correct: "As regras de inteligência de ameaças comparam os indicadores ingeridos com os dados de eventos e geram alertas quando há correspondência."
+  wrong:
+    b: "Difícil de manter; ignora o repositório de indicadores."
+    c: "Não detecta nada."
+    d: "Agrega dados."

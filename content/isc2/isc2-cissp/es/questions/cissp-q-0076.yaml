@@ -1,0 +1,16 @@
+id: cissp-q-0076
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo de seguridad planea una prueba de penetración de los sistemas de producción."
+question: "¿Qué debe existir ANTES de que empiece la prueba?"
+options:
+  - { id: a, text: "Autorización por escrito con el alcance y las reglas de compromiso" }
+  - { id: b, text: "Un plan de corrección terminado" }
+  - { id: c, text: "Un comunicado de prensa" }
+  - { id: d, text: "Hardware nuevo de cortafuegos" }
+explanation:
+  correct: "Probar sin permiso escrito y sin un alcance acordado puede ser ilegal y peligroso."
+  wrong:
+    b: "Eso va después de la prueba."
+    c: "No es necesario."
+    d: "No es un requisito previo."

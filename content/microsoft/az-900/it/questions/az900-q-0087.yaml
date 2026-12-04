@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: it
+scenario: "Un'azienda confronta IaaS, PaaS e SaaS per un sistema CRM."
+question: "Quale opzione offre il minore sforzo di gestione e il minor controllo?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "In sede (on-premises)" }
+explanation:
+  correct: "SaaS comporta la minore gestione da parte del cliente e la minore flessibilità."
+  wrong:
+    a: "Il massimo controllo e il massimo sforzo."
+    c: "Una via di mezzo."
+    d: "Il massimo sforzo in assoluto."

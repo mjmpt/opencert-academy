@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: de
+scenario: "Ein Analyst möchte, dass Defender XDR Warnungen automatisch untersucht und Behebungsaktionen vorschlägt, die im Aktionscenter erscheinen."
+question: "Welche Funktion ist das?"
+options:
+  - { id: a, text: "Erweiterte Suche" }
+  - { id: b, text: "Automatisierte Untersuchung und Reaktion (AIR)" }
+  - { id: c, text: "Bedrohungsanalysen" }
+  - { id: d, text: "Secure Score" }
+explanation:
+  correct: "AIR untersucht Warnungen, sammelt Beweise und empfiehlt Behebungsaktionen oder führt sie aus. Diese werden im Aktionscenter geprüft."
+  wrong:
+    a: "Werkzeug für manuelle Abfragen."
+    c: "Bedrohungsberichte."
+    d: "Misst die Sicherheitslage."

@@ -1,0 +1,16 @@
+id: aplus-q-0097
+exam: aplus
+lang: ja
+scenario: "会議中に更新プログラムのためにWindowsが再起動してしまいます。"
+question: "どの設定が対策として有効ですか。"
+options:
+  - { id: a, text: "ストレージ センサー" }
+  - { id: b, text: "既定のアプリ" }
+  - { id: c, text: "Windows Update のアクティブ時間" }
+  - { id: d, text: "夜間モード" }
+explanation:
+  correct: "アクティブ時間を設定すると、指定した時間帯の自動再起動を防げます。"
+  wrong:
+    a: "ディスクのクリーンアップ機能です。"
+    b: "ファイルの関連付け設定です。"
+    d: "ディスプレイの色設定です。"

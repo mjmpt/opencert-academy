@@ -1,0 +1,16 @@
+id: ai901-q-0026
+exam: ai-901
+lang: fr
+scenario: "Le marketing veut de nouvelles images d'un produit dans différents styles de pièces pour une campagne."
+question: "Quelle approche convient, et quelle précaution compte ?"
+options:
+  - { id: a, text: "OCR, avec des scores de confiance" }
+  - { id: b, text: "Détection d'objets, avec des cadres de délimitation" }
+  - { id: c, text: "Un modèle de génération d'images, avec des filtres de contenu et une relecture humaine avant publication" }
+  - { id: d, text: "Un modèle textuel uniquement, avec des invites plus longues" }
+explanation:
+  correct: "Les modèles de génération d'images créent de nouveaux visuels à partir d'invites ; les filtres et la relecture protègent contre les résultats nuisibles ou inexacts."
+  wrong:
+    a: "L'OCR lit du texte ; il ne crée pas d'images."
+    b: "Détecte des objets ; ne crée pas d'images."
+    d: "Ne peut pas produire d'images."

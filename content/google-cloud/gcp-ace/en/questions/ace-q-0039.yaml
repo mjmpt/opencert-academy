@@ -1,0 +1,31 @@
+id: ace-q-0039
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "All developers have the Editor role on production projects."
+question: "What is the recommended replacement?"
+options:
+  - { id: a, text: "Owner for all developers" }
+  - { id: b, text: "Viewer for everyone and no other access" }
+  - { id: c, text: "Predefined roles matching each team's tasks, granted to groups" }
+  - { id: d, text: "Custom roles that copy Editor's permissions" }
+answer: [c]
+explanation:
+  correct: "Basic roles are too broad; predefined roles granted to groups at the right level follow least privilege."
+  wrong:
+    a: "Even broader."
+    b: "Too restrictive for their work."
+    d: "Same breadth."
+sources:
+  - url: https://cloud.google.com/iam/docs/roles-overview
+    title: "Roles and permissions (Google Cloud IAM)"
+    checked: 2026-11-22
+    expect: ["basic roles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

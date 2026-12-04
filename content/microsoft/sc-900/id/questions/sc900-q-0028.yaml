@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: id
+scenario: "Data keamanan dari firewall, AWS, Microsoft 365, dan server on-premises harus dikumpulkan di satu tempat untuk korelasi dan perburuan ancaman."
+question: "Kapabilitas Sentinel manakah yang membawa masuk data tersebut?"
+options:
+  - { id: a, text: "Playbooks" }
+  - { id: b, text: "Workbooks" }
+  - { id: c, text: "Data connectors" }
+  - { id: d, text: "Retention policies" }
+explanation:
+  correct: "Data connectors memasukkan data dari sumber Microsoft dan pihak ketiga ke dalam Sentinel."
+  wrong:
+    a: "Merespons insiden."
+    b: "Memvisualisasikan data."
+    d: "Siklus hidup data Purview."

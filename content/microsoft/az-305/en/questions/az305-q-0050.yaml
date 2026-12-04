@@ -1,0 +1,31 @@
+id: az305-q-0050
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Twelve app instances need shared settings and feature flags that can change without redeploying, and secrets must stay in Key Vault."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Azure App Configuration with Key Vault references" }
+  - { id: b, text: "appsettings.json in each deployment" }
+  - { id: c, text: "Environment variables only" }
+  - { id: d, text: "A storage account table" }
+answer: [a]
+explanation:
+  correct: "App Configuration centralizes settings and feature flags and can reference Key Vault secrets."
+  wrong:
+    b: "Changes need redeploys."
+    c: "Not shared or centrally managed."
+    d: "No feature flag support."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview
+    title: "What is Azure App Configuration? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["app configuration", "feature"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

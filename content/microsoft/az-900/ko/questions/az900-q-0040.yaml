@@ -1,0 +1,19 @@
+id: az900-q-0040
+exam: az-900
+lang: ko
+scenario: >
+  결제 회사가 체크아웃 API에 대한 두 가지 Azure 설계를 비교하고 있습니다. 가장 큰 고객과의 계약에 따라 클라우드 공급자로부터 백분율로 표시되는 서면 가동 시간 약정이 필요합니다.
+question: >
+  각 서비스에 대한 해당 약정을 명시하기 위해 Microsoft는 무엇을 게시합니까?
+options:
+  - { id: a, text: "SLA (Service Level Agreement)" }
+  - { id: b, text: "Azure Advisor 권장 사항" }
+  - { id: c, text: "리소스 잠금" }
+  - { id: d, text: "가격 계산기 견적" }
+explanation:
+  correct: >
+    SLA는 99.9퍼센트 이상과 같이 서비스에 대해 Microsoft가 약정하는 가동 시간과 가동 시간을 채우지 못한 경우의 서비스 크레디트를 명시합니다. 고가용성 설계는 이를 충족하거나 초과하는 것을 목표로 합니다.
+  wrong:
+    b: Advisor는 리소스에 대한 권장 사항을 제공합니다. 계약상 약정이 아닙니다.
+    c: 리소스 잠금은 삭제나 변경을 방지합니다. 가동 시간에 대해서는 아무것도 언급하지 않습니다.
+    d: 가격 계산기는 가용성이 아니라 비용을 추정합니다.

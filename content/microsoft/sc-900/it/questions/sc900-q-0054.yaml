@@ -1,0 +1,16 @@
+id: sc900-q-0054
+exam: sc-900
+lang: it
+scenario: "I record delle sperimentazioni cliniche devono essere conservati per 25 anni dopo la chiusura della sperimentazione e non devono essere modificati né eliminati."
+question: "Cosa si dovrebbe usare?"
+options:
+  - { id: a, text: "Un criterio DLP" }
+  - { id: b, text: "Un criterio di accesso condizionale" }
+  - { id: c, text: "Una sola etichetta di riservatezza con filigrana" }
+  - { id: d, text: "Un'etichetta di conservazione che dichiara gli elementi come record con conservazione basata su eventi" }
+explanation:
+  correct: "Le etichette di record con conservazione basata su eventi bloccano e conservano gli elementi per il periodo richiesto."
+  wrong:
+    a: "Impedisce la condivisione, non la conservazione."
+    b: "Controlla l'accesso."
+    c: "Contrassegna il contenuto, senza conservazione."

@@ -1,0 +1,16 @@
+id: cc-q-0059
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen schließt eine Cyberversicherung ab, um Verluste durch eine Datenschutzverletzung abzudecken."
+question: "Um welche Risikobehandlung handelt es sich?"
+options:
+  - { id: a, text: "Vermeidung" }
+  - { id: b, text: "Akzeptanz" }
+  - { id: c, text: "Übertragung" }
+  - { id: d, text: "Minderung" }
+explanation:
+  correct: "Eine Versicherung überträgt einen Teil der finanziellen Auswirkungen auf eine andere Partei."
+  wrong:
+    a: "Die Aktivität wird fortgeführt."
+    b: "Es wird eine Maßnahme ergriffen."
+    d: "Wahrscheinlichkeit und Auswirkung bleiben unverändert."

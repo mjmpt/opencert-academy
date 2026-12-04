@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: id
+scenario: "Tim hukum ingin secara otomatis menemukan nama orang, perusahaan, tanggal, dan jumlah dalam kontrak."
+question: "Teknik manakah yang sesuai?"
+options:
+  - { id: a, text: "Pengenalan entitas bernama" }
+  - { id: b, text: "Peringkasan" }
+  - { id: c, text: "Analisis sentimen" }
+  - { id: d, text: "Sintesis suara" }
+explanation:
+  correct: "Pengenalan entitas bernama mendeteksi dan mengategorikan entitas seperti orang, organisasi, tanggal, dan jumlah."
+  wrong:
+    b: "Menghasilkan teks yang lebih pendek, bukan item yang diberi label."
+    c: "Mengukur opini."
+    d: "Menghasilkan audio."

@@ -1,0 +1,31 @@
+id: netp-q-0071
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The DR team wants to check the plan without touching production systems."
+question: "Which test fits?"
+options:
+  - { id: a, text: "Full failover" }
+  - { id: b, text: "Turning off the primary data center" }
+  - { id: c, text: "Deleting backups to test recovery" }
+  - { id: d, text: "A tabletop exercise" }
+answer: [d]
+explanation:
+  correct: "Tabletop exercises walk through scenarios on paper or in a meeting, with no system impact."
+  wrong:
+    a: "Moves production."
+    b: "Disruptive."
+    c: "Destructive."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

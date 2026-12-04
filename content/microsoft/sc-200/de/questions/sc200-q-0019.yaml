@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: de
+scenario: "Aktivitätsprotokolle von Azure aus 40 Abonnements müssen den Sentinel-Arbeitsbereich erreichen, einschließlich später erstellter Abonnements."
+question: "Was ist die beste Methode?"
+options:
+  - { id: a, text: "Jedes Abonnement von Hand konfigurieren" }
+  - { id: b, text: "Eine Arbeitsmappe verwenden" }
+  - { id: c, text: "Eine Azure-Richtlinie zuweisen, die Diagnoseeinstellungen bereitstellt, damit Aktivitätsprotokolle an den Arbeitsbereich gesendet werden" }
+  - { id: d, text: "AMA auf einer VM installieren" }
+explanation:
+  correct: "Diagnoseeinstellungen senden Aktivitätsprotokolle an den Arbeitsbereich, und Azure Policy wendet sie im großen Maßstab an, auch auf neue Abonnements."
+  wrong:
+    a: "Erfasst neue Abonnements nicht."
+    b: "Erfasst keine Daten."
+    d: "Aktivitätsprotokolle werden nicht von einem Agenten erfasst."

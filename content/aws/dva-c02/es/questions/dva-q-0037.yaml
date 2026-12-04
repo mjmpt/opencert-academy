@@ -1,0 +1,16 @@
+id: dva-q-0037
+exam: dva-c02
+lang: es
+scenario: "Una política de seguridad exige que la clave de KMS que protege los datos de la aplicación cambie su material de clave cada año, sin cambios en el código."
+question: "¿Qué debe hacer el desarrollador?"
+options:
+  - { id: a, text: "Crear una clave nueva cada año y volver a cifrarlo todo manualmente" }
+  - { id: b, text: "Cambiar el alias de la clave cada año" }
+  - { id: c, text: "Deshabilitar la clave cada año" }
+  - { id: d, text: "Habilitar la rotación automática de claves en la clave administrada por el cliente" }
+explanation:
+  correct: "La rotación automática crea material de clave nuevo según un calendario mientras el ID de la clave no cambia, y el material antiguo se conserva para descifrar."
+  wrong:
+    a: "Funciona, pero es trabajo innecesario."
+    b: "Cambiar el alias por sí solo no rota el material."
+    c: "Rompe el descifrado."

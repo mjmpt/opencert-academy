@@ -1,0 +1,16 @@
+id: saa-q-0073
+exam: saa-c03
+lang: zh-hans
+scenario: "一个稳定的工作负载运行在 EC2 和 Fargate 上，且未来可能会在不同实例系列和区域之间迁移。"
+question: "哪种承诺方式提供最大的灵活性？"
+options:
+  - { id: a, text: "Compute Savings Plan" }
+  - { id: b, text: "标准预留实例（Standard Reserved Instances）" }
+  - { id: c, text: "EC2 Instance Savings Plan" }
+  - { id: d, text: "专用宿主机（Dedicated Hosts）" }
+explanation:
+  correct: "Compute Savings Plans 可跨实例系列、区域生效，并同时覆盖 Fargate 和 Lambda。"
+  wrong:
+    b: "与特定实例属性绑定。"
+    c: "与特定实例系列和区域绑定。"
+    d: "不属于折扣计费模型。"

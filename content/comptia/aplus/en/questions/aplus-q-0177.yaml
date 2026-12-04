@@ -1,0 +1,31 @@
+id: aplus-q-0177
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A spreadsheet with customer card numbers is found on a shared desktop."
+question: "Which standard is most relevant, and what is the first action?"
+options:
+  - { id: a, text: "GDPR; delete it immediately" }
+  - { id: b, text: "ISO 9001; ignore it" }
+  - { id: c, text: "HIPAA; email it to security" }
+  - { id: d, text: "PCI DSS; report it to the security team without copying it" }
+answer: [d]
+explanation:
+  correct: "Card data falls under PCI DSS; report and let the owner handle it."
+  wrong:
+    a: "Report first, follow instructions."
+    b: "Quality standard."
+    c: "Do not spread the data."
+sources:
+  - url: https://www.pcisecuritystandards.org/standards/
+    title: "PCI Security Standards"
+    checked: 2026-11-24
+    expect: ["pci dss"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

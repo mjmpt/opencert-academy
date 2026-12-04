@@ -1,0 +1,31 @@
+id: ccna-q-0106
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A site-to-site tunnel must pass through a device that performs NAT on the path between the two gateways."
+question: "Which IPsec protocol cannot be used in this design?"
+options:
+  - { id: a, text: "ESP with NAT traversal" }
+  - { id: b, text: "AH" }
+  - { id: c, text: "IKEv2" }
+  - { id: d, text: "AES encryption" }
+answer: [b]
+explanation:
+  correct: "AH authenticates fields of the IP header, so NAT changing the addresses breaks its integrity check."
+  wrong:
+    a: "ESP works with NAT traversal over UDP 4500."
+    c: "IKE works with NAT traversal."
+    d: "An algorithm, not a protocol choice that breaks NAT."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4303
+    title: "RFC 4303, IP Encapsulating Security Payload (ESP)"
+    checked: 2026-11-25
+    expect: ["Encapsulating Security Payload"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

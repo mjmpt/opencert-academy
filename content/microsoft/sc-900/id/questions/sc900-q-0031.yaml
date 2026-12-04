@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: id
+scenario: "IT mendapati bahwa staf menggunakan lusinan aplikasi cloud yang tidak disetujui dan ingin melihatnya, menilai risikonya, serta mengontrol sesi."
+question: "Produk manakah yang sesuai?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps adalah cloud access security broker yang menemukan shadow IT, menilai risiko, dan mengontrol sesi."
+  wrong:
+    b: "Melindungi perangkat."
+    c: "Serangan jaringan."
+    d: "Pelacakan kepatuhan."

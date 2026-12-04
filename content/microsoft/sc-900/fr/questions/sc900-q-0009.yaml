@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: fr
+scenario: "Une banque souhaite des méthodes de connexion qui résistent à l'hameçonnage et suppriment les mots de passe pour ses salariés."
+question: "Quelle option convient le mieux ?"
+options:
+  - { id: a, text: "Codes par SMS" }
+  - { id: b, text: "Clés d'accès (FIDO2) ou Windows Hello Entreprise" }
+  - { id: c, text: "Questions secrètes" }
+  - { id: d, text: "Des mots de passe plus longs" }
+explanation:
+  correct: "Les clés d'accès et Windows Hello Entreprise sont sans mot de passe et résistent à l'hameçonnage."
+  wrong:
+    a: "Exposé au SIM swapping et à l'hameçonnage."
+    c: "Fondé sur des connaissances et susceptible d'être obtenu par hameçonnage."
+    d: "Toujours exposé à l'hameçonnage."

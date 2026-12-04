@@ -1,0 +1,16 @@
+id: clf-q-0082
+exam: clf-c02
+lang: zh-hans
+scenario: "在项目获得批准之前，一位经理需要为尚未创建的架构提供月度成本估算。"
+question: "哪个工具符合要求？"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost Explorer" }
+  - { id: c, text: "AWS Cost and Usage Report" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Pricing Calculator 在任何资源创建之前，为计划中的架构生成成本估算。"
+  wrong:
+    b: "Cost Explorer 分析已经发生的成本。"
+    c: "提供实际使用量的逐行明细数据。"
+    d: "针对现有资源提供优化建议。"

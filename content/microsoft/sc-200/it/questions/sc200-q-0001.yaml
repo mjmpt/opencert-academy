@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: it
+scenario: "Il responsabile SOC vuole ricevere un'email nella casella di reperibilità ogni volta che in Microsoft Defender XDR viene creato un incidente ad alta gravità."
+question: "Cosa deve configurare l'analista?"
+options:
+  - { id: a, text: "Una cartella di lavoro di Microsoft Sentinel" }
+  - { id: b, text: "Una regola di notifica email per gli incidenti nelle impostazioni del portale Defender" }
+  - { id: c, text: "Una regola di riduzione della superficie di attacco" }
+  - { id: d, text: "Un gruppo di dispositivi" }
+explanation:
+  correct: "Le regole di notifica email di Defender XDR inviano email per i nuovi incidenti filtrati per gravità e altre condizioni."
+  wrong:
+    a: "Le cartelle di lavoro visualizzano dati; non inviano email sugli incidenti."
+    c: "Le regole ASR bloccano comportamenti sugli endpoint."
+    d: "I gruppi di dispositivi definiscono l'ambito dei permessi e dell'automazione."

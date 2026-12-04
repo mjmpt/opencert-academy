@@ -1,0 +1,16 @@
+id: cc-q-0032
+exam: isc2-cc
+lang: de
+scenario: "Ein Administrator muss einen Linux-Server sicher aus der Ferne verwalten."
+question: "Welches Protokoll und welcher Standardport sollten verwendet werden?"
+options:
+  - { id: a, text: "Telnet auf Port 23" }
+  - { id: b, text: "SSH auf Port 22" }
+  - { id: c, text: "HTTP auf Port 80" }
+  - { id: d, text: "FTP auf Port 21" }
+explanation:
+  correct: "SSH ermöglicht eine verschlüsselte Fernadministration und verwendet standardmäßig Port 22."
+  wrong:
+    a: "Telnet überträgt Anmeldedaten im Klartext."
+    c: "HTTP ist kein Remote-Shell-Protokoll und zudem unverschlüsselt."
+    d: "FTP überträgt Dateien im Klartext."

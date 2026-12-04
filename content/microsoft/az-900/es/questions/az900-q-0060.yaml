@@ -1,0 +1,22 @@
+id: az900-q-0060
+exam: az-900
+lang: es
+scenario: >
+  El equipo de guardia de una tienda en línea quiere un SMS y un correo cada vez que
+  la CPU media de las VM de pago supere el 90 por ciento durante 10 minutos.
+question: >
+  ¿Qué debe configurar el equipo en Azure Monitor?
+options:
+  - { id: a, text: "Una regla de alerta de métrica que use un grupo de acciones" }
+  - { id: b, text: "Un bloqueo de recurso en las VM de pago" }
+  - { id: c, text: "Una recomendación de Azure Advisor" }
+  - { id: d, text: "Una etiqueta alert=cpu en las VM" }
+explanation:
+  correct: >
+    Las alertas de Azure Monitor evalúan reglas sobre métricas o registros. Cuando la
+    regla se activa, un grupo de acciones envía las notificaciones, como SMS y correo,
+    o inicia una acción automatizada.
+  wrong:
+    b: "Un bloqueo impide eliminar o cambiar. No vigila la CPU."
+    c: "Advisor da recomendaciones periódicas, no notificaciones en tiempo real."
+    d: "Una etiqueta es solo una marca. No genera notificaciones por sí misma."

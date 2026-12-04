@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: fr
+scenario: "Un développeur veut tester un modèle qui vient d'être déployé, avec différents messages système et différentes températures, avant d'écrire la moindre ligne de code."
+question: "Où doit-il faire cela ?"
+options:
+  - { id: a, text: "Dans Azure Monitor" }
+  - { id: b, text: "Dans le terrain d'essai du portail Foundry" }
+  - { id: c, text: "Dans le portail de facturation" }
+  - { id: d, text: "Dans Azure Storage Explorer" }
+explanation:
+  correct: "Le terrain d'essai du portail Foundry permet de tester les modèles déployés de façon interactive et d'obtenir du code d'exemple."
+  wrong:
+    a: "C'est un outil de surveillance, et non de test d'invites."
+    c: "Ce n'est pas lié."
+    d: "C'est un outil de stockage."

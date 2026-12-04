@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: it
+scenario: "Un'app web su Azure App Service deve leggere i segreti da Key Vault senza alcuna credenziale memorizzata."
+question: "Quale tipo di identità dovrebbe usare?"
+options:
+  - { id: a, text: "Un account utente ospite" }
+  - { id: b, text: "Un account amministratore condiviso" }
+  - { id: c, text: "Un'identità B2B direct connect" }
+  - { id: d, text: "Un'identità gestita" }
+explanation:
+  correct: "Le identità gestite permettono alle risorse Azure di autenticarsi senza segreti nel codice."
+  wrong:
+    a: "Per persone esterne."
+    b: "Viola il principio del privilegio minimo."
+    c: "Per la collaborazione tra tenant."

@@ -1,0 +1,16 @@
+id: ccsp-q-0130
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Ermittler reagiert auf eine kompromittierte VM, die noch läuft."
+question: "Was sollte entsprechend der Reihenfolge der Flüchtigkeit (Order of Volatility) zuerst erfasst werden?"
+options:
+  - { id: a, text: "Archivierte Backups" }
+  - { id: b, text: "Das Datenträger-Image" }
+  - { id: c, text: "Inhalt des Arbeitsspeichers und Zustand laufender Prozesse" }
+  - { id: d, text: "Gedruckte Dokumentation" }
+explanation:
+  correct: "Erfassen Sie die flüchtigsten Daten zuerst, da sie verloren gehen, sobald sich das System ändert oder angehalten wird."
+  wrong:
+    a: "Am wenigsten flüchtig."
+    b: "Weniger flüchtig als der Arbeitsspeicher."
+    d: "Überhaupt nicht flüchtig."

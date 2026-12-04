@@ -1,0 +1,16 @@
+id: az900-q-0150
+exam: az-900
+lang: zh-hant
+scenario: "擁有者 (Owner) 嘗試刪除具有 CanNotDelete 鎖定的資源群組。"
+question: "會發生什麼事？"
+options:
+  - { id: a, text: "擁有者可以繞過鎖定" }
+  - { id: b, text: "群組會在 7 天後被刪除" }
+  - { id: c, text: "僅刪除沒有標籤的資源" }
+  - { id: d, text: "刪除作業會失敗，直到具備權限的人員移除鎖定為止" }
+explanation:
+  correct: "鎖定適用於所有使用者 (包含擁有者)，必須先移除鎖定。"
+  wrong:
+    a: "鎖定適用於所有人。"
+    b: "沒有這種延遲機制。"
+    c: "這不是鎖定的運作方式。"

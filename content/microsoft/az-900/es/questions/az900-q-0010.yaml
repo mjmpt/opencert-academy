@@ -1,0 +1,23 @@
+id: az900-q-0010
+exam: az-900
+lang: es
+scenario: >
+  Un banco conecta su centro de datos con Azure. El regulador exige que el tráfico
+  no pase por la internet pública, y el banco quiere un enlace previsible y de gran
+  ancho de banda.
+question: >
+  ¿Qué servicio de Azure cumple el requisito?
+options:
+  - { id: a, text: "Azure VPN Gateway con una conexión de sitio a sitio" }
+  - { id: b, text: "Azure ExpressRoute" }
+  - { id: c, text: "Emparejamiento de redes virtuales (peering)" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: >
+    ExpressRoute ofrece una conexión privada entre las redes locales y los servicios
+    en la nube de Microsoft a través de un proveedor de conectividad. El tráfico no
+    pasa por la internet pública.
+  wrong:
+    a: "Una VPN de sitio a sitio cifra el tráfico, pero el túnel sigue pasando por la internet pública."
+    c: "El peering conecta redes virtuales de Azure entre sí, no un centro de datos local con Azure."
+    d: "Azure DNS resuelve nombres. No transporta el tráfico del banco."

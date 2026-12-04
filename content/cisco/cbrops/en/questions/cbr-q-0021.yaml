@@ -1,0 +1,31 @@
+id: cbr-q-0021
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.11]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Attackers repack known ransomware so every copy has a new hash. Detection relies on hash and byte signatures."
+question: "What is the likely result?"
+options:
+  - { id: a, text: "More false positives" }
+  - { id: b, text: "False negatives: the new copies are missed" }
+  - { id: c, text: "The signatures still match because the behavior is the same" }
+  - { id: d, text: "The IPS blocks all copies at the edge" }
+answer: [b]
+explanation:
+  correct: "Signature detection misses changed or new malware. Behavioral and statistical methods are needed to catch it."
+  wrong:
+    a: "Signatures for the old hashes do not match normal files."
+    c: "Hash signatures do not look at behavior."
+    d: "A signature that does not match blocks nothing."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-11-23
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

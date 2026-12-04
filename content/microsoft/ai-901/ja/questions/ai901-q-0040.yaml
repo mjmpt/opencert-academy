@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: ja
+scenario: "顧客データは EU 内でのみ処理する必要がありますが、アプリには十分な処理能力が必要です。"
+question: "適切なデプロイの種類はどれですか。"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "任意のリージョンでの Batch" }
+  - { id: c, text: "開発者用プレイグラウンドのみ" }
+  - { id: d, text: "EU リージョンでの Data zone standard" }
+explanation:
+  correct: "Data zone デプロイは、EU などの地理的範囲内で処理を行います。"
+  wrong:
+    a: "どこでも処理される可能性があります。"
+    b: "データの所在地を制御できません。"
+    c: "デプロイの種類ではありません。"

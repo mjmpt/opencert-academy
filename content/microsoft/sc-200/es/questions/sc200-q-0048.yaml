@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: es
+scenario: "Un atacante usó un token robado de una aplicación para llamar a Microsoft Graph y leer el correo de muchos usuarios. El analista necesita un registro de cada solicitud a la API de Graph."
+question: "¿Qué hay que activar y consultar?"
+options:
+  - { id: a, text: "Libros de trabajo de Sentinel" }
+  - { id: b, text: "Registros de actividad de Microsoft Graph enviados mediante configuraciones de diagnóstico a un espacio de trabajo de Log Analytics" }
+  - { id: c, text: "Windows Event Forwarding" }
+  - { id: d, text: "Solo Audit (Standard)" }
+explanation:
+  correct: "Los registros de actividad de Graph registran las solicitudes HTTP a Microsoft Graph y se exportan con las configuraciones de diagnóstico de Entra."
+  wrong:
+    a: "No registran solicitudes."
+    c: "Recopila eventos de Windows."
+    d: "No registra cada solicitud a la API de Graph."

@@ -1,0 +1,31 @@
+id: cdl-q-0028
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A startup wants to run a containerized API without managing servers, paying nothing when there is no traffic."
+question: "Which product fits?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Compute Engine" }
+  - { id: d, text: "Bigtable" }
+answer: [b]
+explanation:
+  correct: "Cloud Run runs containers serverlessly, scales automatically and can scale to zero when idle."
+  wrong:
+    a: "GKE Standard runs clusters whose nodes you pay for even when idle."
+    c: "VMs run and cost money while idle."
+    d: "Bigtable is a database."
+sources:
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Cloud Run"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

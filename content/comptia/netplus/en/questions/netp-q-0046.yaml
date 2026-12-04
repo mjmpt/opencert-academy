@@ -1,0 +1,31 @@
+id: netp-q-0046
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Someone connected two wall ports with a cable and the floor network collapsed with a broadcast storm."
+question: "Which feature should have prevented it?"
+options:
+  - { id: a, text: "DHCP snooping" }
+  - { id: b, text: "Port mirroring" }
+  - { id: c, text: "Jumbo frames" }
+  - { id: d, text: "Spanning tree, with BPDU guard on edge ports" }
+answer: [d]
+explanation:
+  correct: "STP blocks redundant paths, and BPDU guard shuts ports that receive switch messages."
+  wrong:
+    a: "Stops rogue DHCP servers."
+    b: "Copies traffic."
+    c: "Larger MTU."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1w.html
+    title: "IEEE 802.1w Rapid Reconfiguration of Spanning Tree"
+    checked: 2026-11-24
+    expect: ["spanning tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

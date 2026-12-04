@@ -1,0 +1,42 @@
+id: az900-q-0005
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.7, az900-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  An insurance company receives scanned claim forms a few hundred times a day,
+  at random hours. Each upload must trigger a short script that extracts the
+  claim number. The team does not want to pay for a server that waits idle.
+question: >
+  Which Azure service should run the script?
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "A virtual machine that runs all day" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Functions is a serverless compute service. Code runs in response to an
+    event, such as a new blob, and on the consumption plan you pay for executions
+    rather than for idle servers.
+  wrong:
+    b: A VM that runs all day bills for compute even when no forms arrive.
+    c: Scale sets add and remove VMs, but there is still at least one VM to pay for and manage.
+    d: ExpressRoute is a private network connection, not a place to run code.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+    title: Azure Functions overview (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["serverless"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

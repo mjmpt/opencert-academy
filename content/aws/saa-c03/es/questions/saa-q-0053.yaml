@@ -1,0 +1,16 @@
+id: saa-q-0053
+exam: saa-c03
+lang: es
+scenario: "Los auditores exigen que la empresa controle las claves de cifrado de los datos de S3 y pueda ver cada uso de ellas."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "SSE-KMS con una clave administrada por el cliente y registro en CloudTrail" }
+  - { id: b, text: "Sin cifrado" }
+  - { id: c, text: "Solo SSE-S3" }
+  - { id: d, text: "Codificación Base64 en el cliente" }
+explanation:
+  correct: "Las claves KMS administradas por el cliente dan control y auditoría sobre su uso."
+  wrong:
+    b: "No cumple el requisito."
+    c: "S3 gestiona las claves, con menos control."
+    d: "No es cifrado."

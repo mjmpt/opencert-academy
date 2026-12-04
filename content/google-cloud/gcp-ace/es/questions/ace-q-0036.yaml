@@ -1,0 +1,16 @@
+id: ace-q-0036
+exam: gcp-ace
+lang: es
+scenario: "Seguridad quiere reunir en un solo lugar todos los registros de 30 proyectos, sin configurar cada proyecto por separado."
+question: "¿Qué debe configurarse?"
+options:
+  - { id: a, text: "Un receptor de registros agregado a nivel de carpeta u organización hacia un bucket de registros central" }
+  - { id: b, text: "Treinta paneles" }
+  - { id: c, text: "Registros de auditoría de Data Access en cada proyecto" }
+  - { id: d, text: "Filtros de exclusión" }
+explanation:
+  correct: "Los receptores agregados enrutan los registros de todos los proyectos hijos a un destino central."
+  wrong:
+    b: "Los paneles no recogen registros."
+    c: "Activa más registros, pero no los centraliza."
+    d: "Descartan registros."

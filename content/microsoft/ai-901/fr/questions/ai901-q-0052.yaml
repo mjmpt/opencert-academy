@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: fr
+scenario: "Des inspecteurs envoient des photos accompagnées d'une liste de contrôle à un modèle multimodal. Lorsque l'éclairage est mauvais, le modèle devine parfois."
+question: "Quel changement du prompt aide ?"
+options:
+  - { id: a, text: "Supprimer la liste de contrôle" }
+  - { id: b, text: "Augmenter la température" }
+  - { id: c, text: "Demander des réponses plus longues" }
+  - { id: d, text: "Autoriser une valeur « incertain » et demander au modèle de l'utiliser lorsqu'il ne peut pas trancher" }
+explanation:
+  correct: "Des options « incertain » explicites réduisent les suppositions forcées."
+  wrong:
+    a: "Moins de consignes."
+    b: "Plus d'aléatoire."
+    c: "N'empêche pas de deviner."

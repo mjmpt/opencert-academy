@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: de
+scenario: "Microsoft Defender for Identity meldet eine Warnung zu einem vermuteten DCSync-Angriff von einer Arbeitsstation aus."
+question: "Was zeigt diese Warnung an?"
+options:
+  - { id: a, text: "Ein Benutzer hat sich aus einem neuen Land angemeldet" }
+  - { id: b, text: "Ein Computer, der kein Domänencontroller ist, hat eine Verzeichnisreplikation angefordert, um Zugangsdaten abzurufen" }
+  - { id: c, text: "Eine Phishing-E-Mail wurde zugestellt" }
+  - { id: d, text: "Ein Speicherkonto wurde öffentlich zugänglich gemacht" }
+explanation:
+  correct: "DCSync missbraucht Replikationsanfragen, um Kennwort-Hashes zu erhalten. Defender for Identity überwacht dafür den Datenverkehr im lokalen Active Directory."
+  wrong:
+    a: "Das ist ein Risiko bei der Cloud-Anmeldung."
+    c: "Eine E-Mail-Bedrohung."
+    d: "Ein Befund der Cloud-Konfiguration."

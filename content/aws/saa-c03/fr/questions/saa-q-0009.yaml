@@ -1,0 +1,16 @@
+id: saa-q-0009
+exam: saa-c03
+lang: fr
+scenario: "Une application mobile nécessite l'inscription et la connexion des utilisateurs avec MFA ainsi que la connexion via des fournisseurs d'identité sociaux."
+question: "Quel service convient?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Les groupes d'utilisateurs Amazon Cognito" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "AWS STS seul" }
+explanation:
+  correct: "Les groupes d'utilisateurs Cognito fournissent l'identité des clients: inscription, connexion, MFA et fédération avec des fournisseurs sociaux et d'entreprise."
+  wrong:
+    a: "Identity Center est destiné à l'accès des collaborateurs aux comptes AWS et aux applications métier."
+    c: "Cela fournit Active Directory."
+    d: "STS délivre des informations d'identification; il ne fournit pas de répertoire d'utilisateurs."

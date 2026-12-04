@@ -1,0 +1,16 @@
+id: aif-q-0070
+exam: aif-c01
+lang: fr
+scenario: "Un modèle de recrutement affiche une bonne exactitude globale. Un audit calcule séparément les taux de présélection par tranche d'âge et constate que les candidats de plus de 50 ans sont présélectionnés beaucoup moins souvent."
+question: "Quelle méthode a révélé le problème ?"
+options:
+  - { id: a, text: "Mise en cache des prompts (prompt caching)" }
+  - { id: b, text: "Augmentation du nombre d'époques d'entraînement" }
+  - { id: c, text: "Analyse par sous-groupes" }
+  - { id: d, text: "Revue de la tarification à la consommation (tokens)" }
+explanation:
+  correct: "L'analyse par sous-groupes calcule les métriques pour chaque groupe et les compare. Elle révèle des biais que l'exactitude globale masque."
+  wrong:
+    a: "La mise en cache est une fonctionnalité de coût."
+    b: "Les paramètres d'entraînement ne révèlent pas les écarts entre groupes."
+    d: "La tarification n'a aucun rapport avec l'équité."

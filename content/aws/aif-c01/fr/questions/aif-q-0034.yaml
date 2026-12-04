@@ -1,0 +1,16 @@
+id: aif-q-0034
+exam: aif-c01
+lang: fr
+scenario: "Avant de créer une base de connaissances à partir de milliers de documents S3, une équipe veut repérer les fichiers qui contiennent des données personnelles."
+question: "Quel service aide dans ce cas ?"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+explanation:
+  correct: "Amazon Macie découvre les données sensibles, comme les informations personnelles, dans Amazon S3."
+  wrong:
+    a: "Lex sert à créer des chatbots."
+    b: "Trusted Advisor vérifie les bonnes pratiques."
+    d: "Rekognition analyse des images."

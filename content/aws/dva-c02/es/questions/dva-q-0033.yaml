@@ -1,0 +1,16 @@
+id: dva-q-0033
+exam: dva-c02
+lang: es
+scenario: "Un equipo necesita un registro de auditoría de cada uso de la clave que protege los objetos de un bucket, y control sobre quién puede usar la clave."
+question: "¿Qué opción de cifrado de S3 encaja?"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "Sin cifrado, con políticas de bucket" }
+  - { id: c, text: "Cifrado del lado del cliente con una clave escrita en el código" }
+  - { id: d, text: "SSE-KMS con una clave administrada por el cliente" }
+explanation:
+  correct: "SSE-KMS con una clave administrada por el cliente da una política de clave que usted controla y registros de CloudTrail de cada uso de la clave."
+  wrong:
+    a: "S3 gestiona las claves y no ofrece una política por clave para el equipo."
+    b: "No cifra nada."
+    c: "Una clave en el código es un riesgo de filtración de secretos."

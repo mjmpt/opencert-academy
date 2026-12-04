@@ -1,0 +1,16 @@
+id: aif-q-0076
+exam: aif-c01
+lang: ko
+scenario: "AI 에이전트는 환자의 연락처 정보를 반환하는 도구를 호출할 수 있습니다. 팀은 에이전트 코드 바깥에서 동작하는 결정론적 규칙이 필요합니다. 이 규칙은 호출한 사람의 일정에 있는 환자에 대해서만 호출을 허용해야 합니다."
+question: "어떤 AWS 기능이 적합합니까?"
+options:
+  - { id: a, text: "AgentCore Gateway와 함께 쓰는 Amazon Bedrock AgentCore의 정책(Policy)" }
+  - { id: b, text: "더 강력한 시스템 프롬프트" }
+  - { id: c, text: "Amazon Bedrock 배치 추론" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "AgentCore의 정책은 AgentCore Gateway를 통해 에이전트의 도구 호출을 가로채고, 접근을 허용하기 전에 Cedar 정책으로 평가합니다."
+  wrong:
+    b: "프롬프트는 모델을 안내할 뿐, 결정론적으로 강제하지 않습니다."
+    c: "배치 추론은 처리 방식입니다."
+    d: "Model Monitor는 데이터와 모델 품질을 감시합니다."

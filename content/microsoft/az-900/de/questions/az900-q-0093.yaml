@@ -1,0 +1,16 @@
+id: az900-q-0093
+exam: az-900
+lang: de
+scenario: "Ein Kunde fragt, ob er auswählen kann, in welchem konkreten Rechenzentrumsgebäude von Azure seine VM ausgeführt wird."
+question: "Was trifft zu?"
+options:
+  - { id: a, text: "Ja, nach Rechenzentrumsname im Portal" }
+  - { id: b, text: "Ja, durch Anrufen des Microsoft-Supports" }
+  - { id: c, text: "Nein, Kunden wählen eine Region (und optional eine Zone), kein spezifisches Rechenzentrum" }
+  - { id: d, text: "Nein, Azure wählt auch die Region aus" }
+explanation:
+  correct: "Rechenzentren sind nicht direkt auswählbar; sie werden in Regionen und Zonen zusammengefasst."
+  wrong:
+    a: "Nicht verfügbar."
+    b: "Wird nicht angeboten."
+    d: "Kunden wählen die Region aus."

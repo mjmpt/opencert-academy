@@ -1,0 +1,31 @@
+id: a85-q-0014
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The team wants to know which applications consume the most bandwidth on an uplink."
+question: "Which data source fits?"
+options:
+  - { id: a, text: "Syslog" }
+  - { id: b, text: "Spanning tree status" }
+  - { id: c, text: "LLDP" }
+  - { id: d, text: "Flow data such as IPFIX or sFlow" }
+answer: [d]
+explanation:
+  correct: "Flow data shows who talks to whom and how much, by application."
+  wrong:
+    a: "Syslog records events."
+    b: "Not traffic composition."
+    c: "Topology only."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011 (IETF)"
+    checked: 2026-11-22
+    expect: ["IP Flow Information Export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

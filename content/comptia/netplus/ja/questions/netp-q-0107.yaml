@@ -1,0 +1,16 @@
+id: netp-q-0107
+exam: netplus
+lang: ja
+scenario: "PPPoE インターネット回線への変更後、小さな Web ページは問題なく読み込める一方で、大きなファイルのアップロードが停止します。ファイアウォールはすべての ICMP を遮断しています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "DNS 障害" }
+  - { id: b, text: "ICMP の遮断によって Path MTU Discovery が機能しなくなった MTU の問題" }
+  - { id: c, text: "デュプレックスの不一致" }
+  - { id: d, text: "DHCP の枯渇" }
+explanation:
+  correct: "ICMP の「fragmentation needed」を遮断すると PMTUD が機能しなくなり、大きなパケットが黙って破棄されます。"
+  wrong:
+    a: "Web ページも読み込めなくなるはずです。"
+    c: "すべてのトラフィックに影響します。"
+    d: "無関係です。"

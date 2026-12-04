@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: zh-hans
+scenario: "将相同的 ARM 模板在没有更改的情况下两次部署到相同的资源组。"
+question: "会发生什么？"
+options:
+  - { id: a, text: "创建重复的资源" }
+  - { id: b, text: "资源最终处于相同状态；不会重复" }
+  - { id: c, text: "第二次部署总是失败" }
+  - { id: d, text: "所有资源都被删除并重新创建" }
+explanation:
+  correct: "ARM 模板是声明式且具有幂等性的。"
+  wrong:
+    a: "模板具有幂等性。"
+    c: "它会成功。"
+    d: "不需要这样做。"

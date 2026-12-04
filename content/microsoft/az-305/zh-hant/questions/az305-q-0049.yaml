@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: zh-hant
+scenario: "應用程式每秒從 SQL Database 讀取數千次相同的產品資料，造成 DTU 用量偏高。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "只提高 SQL 層級" }
+  - { id: b, text: "Azure Cache for Redis 搭配 cache-aside 模式" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "Archive 層級儲存體" }
+explanation:
+  correct: "Redis 搭配 cache-aside 會從記憶體提供重複的讀取，並降低資料庫負載。"
+  wrong:
+    a: "會增加成本，卻無法減少重複的讀取。"
+    c: "這不是快取。"
+    d: "取回速度很慢。"

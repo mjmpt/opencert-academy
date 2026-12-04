@@ -1,0 +1,31 @@
+id: sc900-q-0026
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team wants a tool that automatically runs response steps, such as disabling an account, when certain alerts appear."
+question: "Which concept describes this?"
+options:
+  - { id: a, text: "SIEM only" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+answer: [d]
+explanation:
+  correct: "Security orchestration, automation and response runs automated playbooks on alerts."
+  wrong:
+    a: "SIEM collects and detects; automation is SOAR."
+    b: "Posture management."
+    c: "Data loss prevention."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    title: "What is Microsoft Sentinel? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["siem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

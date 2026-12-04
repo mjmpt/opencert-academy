@@ -1,0 +1,16 @@
+id: pca-q-0051
+exam: gcp-pca
+lang: ja
+scenario: "GKEとCloud Runで実行できるのは、会社のパイプラインがビルドとスキャンを行ったコンテナイメージだけでなければなりません。"
+question: "デプロイ時にこれを強制するものはどれですか。"
+options:
+  - { id: a, text: "Artifact Registryだけ" }
+  - { id: b, text: "必要なアテステーションを要求するBinary Authorization" }
+  - { id: c, text: "Cloud Armor" }
+  - { id: d, text: "ロケーションに関する組織のポリシー" }
+explanation:
+  correct: "Binary Authorizationは、必要なアテステーションを持つイメージだけを受け入れます。"
+  wrong:
+    a: "イメージを保存しますが、デプロイをブロックはしません。"
+    c: "Webの保護です。"
+    d: "別の管理策です。"

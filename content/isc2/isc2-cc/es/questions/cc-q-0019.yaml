@@ -1,0 +1,16 @@
+id: cc-q-0019
+exam: isc2-cc
+lang: es
+scenario: "Un equipo quiere probar su plan de recuperación ante desastres sin ningún riesgo para producción."
+question: "¿Qué prueba es la más segura?"
+options:
+  - { id: a, text: "Prueba de interrupción total" }
+  - { id: b, text: "Prueba paralela" }
+  - { id: c, text: "Conmutación por falla en vivo durante el horario laboral" }
+  - { id: d, text: "Ejercicio de mesa" }
+explanation:
+  correct: "Un ejercicio de mesa recorre el plan en una reunión, así que no cambia nada en producción."
+  wrong:
+    a: "Apaga producción; es la prueba más riesgosa."
+    b: "Ejecuta los sistemas de recuperación junto a producción y usa recursos reales."
+    c: "Eso arriesga caídas reales del servicio."

@@ -1,0 +1,16 @@
+id: az305-q-0010
+exam: az-305
+lang: es
+scenario: "Los certificados TLS de 40 aplicaciones web caducan en fechas distintas, y se han producido interrupciones cuando se pasaron por alto renovaciones."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Almacenar los certificados en Azure Key Vault con renovación automática desde una CA integrada y referenciarlos desde las aplicaciones" }
+  - { id: b, text: "Recordatorios por correo electrónico a los administradores" }
+  - { id: c, text: "Almacenar los certificados en un recurso compartido de archivos" }
+  - { id: d, text: "Usar certificados autofirmados" }
+explanation:
+  correct: "Key Vault gestiona el ciclo de vida de los certificados, incluida la renovación automática con autoridades de certificación integradas, y servicios como App Service pueden usarlos."
+  wrong:
+    b: "Es manual y propenso a errores."
+    c: "No gestiona el ciclo de vida."
+    d: "Los navegadores no los confían."

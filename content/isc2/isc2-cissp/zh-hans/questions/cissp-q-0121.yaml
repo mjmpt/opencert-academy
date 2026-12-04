@@ -1,0 +1,16 @@
+id: cissp-q-0121
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家医院考虑向一家小型供应商购买软件。"
+question: "为了了解产品内部的第三方组件，它应该要求对方提供什么？"
+options:
+  - { id: a, text: "宣传视频" }
+  - { id: b, text: "软件物料清单（SBOM）" }
+  - { id: c, text: "供应商办公室的平面图" }
+  - { id: d, text: "供应商的股价" }
+explanation:
+  correct: "SBOM 列出组件及其版本，使买方能够跟踪相关漏洞。"
+  wrong:
+    a: "不属于技术内容。"
+    c: "与此无关。"
+    d: "与此无关。"

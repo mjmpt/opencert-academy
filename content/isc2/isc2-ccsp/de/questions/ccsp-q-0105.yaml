@@ -1,0 +1,16 @@
+id: ccsp-q-0105
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen richtet einen Prozess ein, um Meldungen externer Sicherheitsforscher entgegenzunehmen, einzuordnen und Korrekturen zu veröffentlichen."
+question: "Welche SSDF-Praxisgruppe deckt dies ab?"
+options:
+  - { id: a, text: "Organisation vorbereiten (Prepare the Organization)" }
+  - { id: b, text: "Software schützen (Protect the Software)" }
+  - { id: c, text: "Gut abgesicherte Software erstellen (Produce Well-Secured Software)" }
+  - { id: d, text: "Auf Schwachstellen reagieren (Respond to Vulnerabilities)" }
+explanation:
+  correct: "Die SSDF-Gruppe „Respond to Vulnerabilities“ (Auf Schwachstellen reagieren) deckt das Erkennen, Analysieren und Beheben von Schwachstellen nach der Veröffentlichung ab."
+  wrong:
+    a: "Deckt Rollen, Werkzeuge und Anforderungen ab."
+    b: "Deckt den Schutz von Code und Releases vor Manipulation ab."
+    c: "Deckt Design, Programmierung und Tests ab."

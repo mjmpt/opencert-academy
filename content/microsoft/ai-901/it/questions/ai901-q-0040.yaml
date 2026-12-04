@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: it
+scenario: "I dati dei clienti devono essere elaborati solo all'interno dell'UE, ma l'app ha bisogno di una buona capacità."
+question: "Quale tipo di distribuzione è adatto?"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "Batch in qualsiasi regione" }
+  - { id: c, text: "Solo playground per sviluppatori" }
+  - { id: d, text: "Data zone standard in una regione UE" }
+explanation:
+  correct: "Le distribuzioni Data zone mantengono l'elaborazione entro un'area geografica come l'UE."
+  wrong:
+    a: "Può elaborare in qualsiasi luogo."
+    b: "La posizione dei dati non è controllata."
+    c: "Non è un tipo di distribuzione."

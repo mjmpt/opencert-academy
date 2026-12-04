@@ -1,0 +1,16 @@
+id: cissp-q-0002
+exam: isc2-cissp
+lang: es
+scenario: "El Código de Ética de ISC2 tiene cuatro cánones en un orden establecido."
+question: "¿Qué canon va primero?"
+options:
+  - { id: a, text: "Proteger a la sociedad, el bien común, la confianza pública necesaria y la infraestructura" }
+  - { id: b, text: "Prestar un servicio diligente y competente a los mandantes" }
+  - { id: c, text: "Promover y proteger la profesión" }
+  - { id: d, text: "Actuar con honor, honestidad, justicia, responsabilidad y legalidad" }
+explanation:
+  correct: "El primer canon es proteger a la sociedad y la infraestructura. Cuando los cánones entran en conflicto, los anteriores tienen prioridad."
+  wrong:
+    b: "Este es el tercer canon."
+    c: "Este es el cuarto canon."
+    d: "Este es el segundo canon."

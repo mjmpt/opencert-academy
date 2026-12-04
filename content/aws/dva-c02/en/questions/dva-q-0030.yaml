@@ -1,0 +1,31 @@
+id: dva-q-0030
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer calls an AWS API with plain HTTP requests from a language that has no AWS SDK."
+question: "What must each request include?"
+options:
+  - { id: a, text: "The account's root password" }
+  - { id: b, text: "An API Gateway API key" }
+  - { id: c, text: "A Signature Version 4 signature made with valid credentials" }
+  - { id: d, text: "A Cognito ID token" }
+answer: [c]
+explanation:
+  correct: "AWS APIs authenticate requests signed with Signature Version 4 using an access key and secret (and session token for temporary credentials)."
+  wrong:
+    a: "Never used for API calls."
+    b: "Not used for AWS service APIs."
+    d: "Not accepted by AWS service APIs directly."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+    title: "AWS Signature Version 4 for API requests"
+    checked: 2026-11-24
+    expect: ["signature version 4"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

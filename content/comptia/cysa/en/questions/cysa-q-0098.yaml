@@ -1,0 +1,31 @@
+id: cysa-q-0098
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A policy says critical vulnerabilities must be fixed within 15 days."
+question: "What is this?"
+options:
+  - { id: a, text: "A CVSS metric" }
+  - { id: b, text: "A remediation service level agreement" }
+  - { id: c, text: "A threat intelligence feed" }
+  - { id: d, text: "A playbook" }
+answer: [b]
+explanation:
+  correct: "SLAs set maximum remediation times by risk level."
+  wrong:
+    a: "A scoring element."
+    c: "Indicators."
+    d: "Response steps."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/service_level_agreement
+    title: "Service level agreement (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["service level agreement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

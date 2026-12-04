@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: ko
+scenario: "공격자가 탈취된 앱 토큰을 사용하여 Microsoft Graph를 호출하고 많은 사용자의 메일을 읽었습니다. 분석가는 각 Graph API 요청의 기록이 필요합니다."
+question: "무엇을 활성화하고 쿼리해야 합니까?"
+options:
+  - { id: a, text: "Sentinel 통합 문서" }
+  - { id: b, text: "진단 설정을 통해 Log Analytics 작업 영역으로 전송된 Microsoft Graph 활동 로그" }
+  - { id: c, text: "Windows Event Forwarding" }
+  - { id: d, text: "Audit (Standard)만 사용" }
+explanation:
+  correct: "Graph 활동 로그는 Microsoft Graph에 대한 HTTP 요청을 기록하며 Entra 진단 설정으로 내보냅니다."
+  wrong:
+    a: "요청을 기록하지 않습니다."
+    c: "Windows 이벤트를 수집합니다."
+    d: "모든 Graph API 요청을 기록하지는 않습니다."

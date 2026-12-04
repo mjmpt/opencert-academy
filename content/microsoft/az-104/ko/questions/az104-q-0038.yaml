@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: ko
+scenario: "VNet A는 VNet B와 피어링되어 있고, VNet B는 VNet C와 피어링되어 있습니다. A의 VM은 C의 VM에 접근할 수 없습니다."
+question: "왜 그렇습니까?"
+options:
+  - { id: a, text: "피어링은 한 구독 안에서만 작동합니다" }
+  - { id: b, text: "NSG가 피어링된 트래픽을 항상 차단합니다" }
+  - { id: c, text: "피어링은 전이적이지 않습니다" }
+  - { id: d, text: "글로벌 피어링이 필요합니다" }
+explanation:
+  correct: "피어링은 관련된 두 VNet만 연결합니다. A와 C는 각자 피어링을 설정하거나 어플라이언스를 통한 라우팅이 필요합니다."
+  wrong:
+    a: "피어링은 구독을 넘나들며 작동합니다."
+    b: "기본 규칙이 VNet 트래픽을 허용합니다."
+    d: "리전은 문제가 아닙니다."

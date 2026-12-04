@@ -1,0 +1,31 @@
+id: pca-q-0041
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company plans a very large transformer training run and needs high-bandwidth interconnect between many accelerators."
+question: "Which Google Cloud offering fits?"
+options:
+  - { id: a, text: "AI Hypercomputer with TPUs or large GPU clusters" }
+  - { id: b, text: "Cloud Run functions" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "A single small VM" }
+answer: [a]
+explanation:
+  correct: "AI Hypercomputer integrates accelerators, networking and storage for large AI workloads."
+  wrong:
+    b: "Not for large-scale training."
+    c: "Cache."
+    d: "Insufficient."
+sources:
+  - url: https://cloud.google.com/ai-hypercomputer/docs
+    title: "AI Hypercomputer documentation"
+    checked: 2026-11-24
+    expect: ["ai hypercomputer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

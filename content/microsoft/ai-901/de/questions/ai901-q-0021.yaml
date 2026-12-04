@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: de
+scenario: "Ein Team entwickelt eine Client-Anwendung für seinen Agenten und möchte vermeiden, API-Schlüssel in der App zu speichern."
+question: "Welcher Authentifizierungsansatz wird empfohlen?"
+options:
+  - { id: a, text: "Den Schlüssel fest im Quellcode hinterlegen" }
+  - { id: b, text: "Microsoft Entra ID-Authentifizierung mit rollenbasierter Zugriffssteuerung" }
+  - { id: c, text: "Einen gemeinsamen Schlüssel in einem öffentlichen Repository teilen" }
+  - { id: d, text: "Die Authentifizierung deaktivieren" }
+explanation:
+  correct: "Die Authentifizierung über Entra ID mit RBAC vermeidet langlebige Schlüssel und verknüpft den Zugriff mit Identitäten."
+  wrong:
+    a: "Unsicher."
+    c: "Unsicher."
+    d: "Nicht akzeptabel."

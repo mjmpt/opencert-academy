@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: zh-hant
+scenario: "一個 Azure 網頁應用程式必須從 Key Vault 讀取機密，而且程式碼或組態中都不能儲存任何認證資料。"
+question: "它應該使用哪一種身分？"
+options:
+  - { id: a, text: "受控識別" }
+  - { id: b, text: "來賓使用者" }
+  - { id: c, text: "共用的管理員帳戶" }
+  - { id: d, text: "裝置身分" }
+explanation:
+  correct: "受控識別是由 Azure 管理的工作負載身分；應用程式可取得權杖，且無需儲存機密。"
+  wrong:
+    b: "來賓使用者是供外部人員使用的。"
+    c: "這樣做不安全，而且不適用於應用程式。"
+    d: "裝置身分是供裝置使用的。"

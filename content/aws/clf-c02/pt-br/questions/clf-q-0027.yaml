@@ -1,0 +1,21 @@
+id: clf-q-0027
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma operadora de saúde no Brasil precisa, por lei, manter os dados dos pacientes no país.
+  Ela também quer baixa latência para os usuários de lá.
+question: >
+  O que deve decidir a Região da AWS em primeiro lugar?
+options:
+  - { id: a, text: "O menor preço por hora de instância" }
+  - { id: b, text: "A quantidade de serviços disponíveis" }
+  - { id: c, text: "A quantidade de edge locations próximas" }
+  - { id: d, text: "A exigência legal sobre onde os dados ficam guardados" }
+explanation:
+  correct: >
+    Regras de conformidade e residência de dados vêm primeiro. Só as Regiões que as cumprem
+    são candidatas; latência, serviços e preço decidem entre elas depois.
+  wrong:
+    a: "Preço importa, mas uma Região mais barata fora do país violaria a lei."
+    b: "A disponibilidade de serviços é verificada depois do filtro legal."
+    c: "Edge locations guardam conteúdo em cache e não decidem onde os dados ficam."

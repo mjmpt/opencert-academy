@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: es
+scenario: "Una aplicación de navegación debe leer las indicaciones en voz alta con una voz natural y controlar las pausas y la pronunciación de los nombres de calles."
+question: "¿Qué capacidad encaja?"
+options:
+  - { id: a, text: "Voz a texto" }
+  - { id: b, text: "Análisis de sentimiento" }
+  - { id: c, text: "Detección de objetos" }
+  - { id: d, text: "Texto a voz con SSML" }
+explanation:
+  correct: "El texto a voz de Azure Speech genera voces neuronales, y SSML controla las pausas, la velocidad y la pronunciación."
+  wrong:
+    a: "Convierte audio en texto."
+    b: "Analiza opiniones."
+    c: "Encuentra objetos en imágenes."

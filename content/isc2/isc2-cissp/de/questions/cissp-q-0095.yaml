@@ -1,0 +1,16 @@
+id: cissp-q-0095
+exam: isc2-cissp
+lang: de
+scenario: "Auf mehreren Dateiservern wird Ransomware erkannt."
+question: "Was sollte das Reaktionsteam nach Bestätigung des Vorfalls ZUERST tun?"
+options:
+  - { id: a, text: "Die Ausbreitung eindämmen, indem betroffene Systeme isoliert werden" }
+  - { id: b, text: "Sofort alle Server aus dem Backup wiederherstellen" }
+  - { id: c, text: "Das Lessons-Learned-Meeting abhalten" }
+  - { id: d, text: "Das Lösegeld zahlen" }
+explanation:
+  correct: "Eindämmung stoppt weiteren Schaden und muss vor der Wiederherstellung erfolgen."
+  wrong:
+    b: "Eine Wiederherstellung vor der Eindämmung riskiert eine erneute Infektion."
+    c: "Das ist der letzte Schritt."
+    d: "Kein erster Schritt und nicht empfohlen."

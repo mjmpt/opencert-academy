@@ -1,0 +1,16 @@
+id: cc-q-0039
+exam: isc2-cc
+lang: de
+scenario: "Ein Startup mietet virtuelle Maschinen bei einem Cloud-Anbieter und installiert darauf eigene Betriebssysteme und Anwendungen."
+question: "Um welches Servicemodell handelt es sich, und wer patcht das Betriebssystem?"
+options:
+  - { id: a, text: "IaaS; der Kunde patcht das Betriebssystem" }
+  - { id: b, text: "SaaS; der Anbieter patcht alles" }
+  - { id: c, text: "PaaS; der Anbieter patcht die Anwendung" }
+  - { id: d, text: "IaaS; der Anbieter patcht das Betriebssystem" }
+explanation:
+  correct: "Bei IaaS betreibt der Anbieter Hardware und Virtualisierung; der Kunde verwaltet das Gastbetriebssystem und alles darüber."
+  wrong:
+    b: "Bei SaaS installiert der Kunde kein eigenes Betriebssystem."
+    c: "Bei PaaS entwickelt und pflegt der Kunde die Anwendung selbst."
+    d: "Bei IaaS liegt das Betriebssystem im Verantwortungsbereich des Kunden."

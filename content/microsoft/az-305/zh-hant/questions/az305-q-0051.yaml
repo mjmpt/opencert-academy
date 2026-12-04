@@ -1,0 +1,16 @@
+id: az305-q-0051
+exam: az-305
+lang: zh-hant
+scenario: "公司必須為 300 個工作負載逐一決定要淘汰、重新主機、重新平台化或取代。"
+question: "哪一個框架可以指導這項工作？"
+options:
+  - { id: a, text: "僅有 Azure Well-Architected Framework" }
+  - { id: b, text: "ITIL" }
+  - { id: c, text: "Microsoft Cloud Adoption Framework for Azure（遷移方法論）" }
+  - { id: d, text: "OWASP Top 10" }
+explanation:
+  correct: "CAF 涵蓋整體資產的策略、規劃、就緒與遷移方式。"
+  wrong:
+    a: "檢視的是工作負載的品質，而非逐一工作負載的遷移策略。"
+    b: "服務管理。"
+    d: "網頁安全風險。"

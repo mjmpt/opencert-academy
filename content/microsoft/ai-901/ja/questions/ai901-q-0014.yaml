@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: ja
+scenario: "ある保険会社は、スキャンした書類、損傷の写真、留守番電話の音声、ドライブ レコーダーの動画から、請求番号、日付、金額を 1 つの構造化された形式に取り出したいと考えています。"
+question: "これらすべてのコンテンツの種類に対応するよう設計されたサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "Azure Vision OCR" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "埋め込みモデル" }
+explanation:
+  correct: "Content Understanding は、スキーマを使って、ドキュメント、画像、音声、動画から構造化されたフィールドを抽出します。"
+  wrong:
+    a: "音声のみを扱います。"
+    b: "画像からテキストを読み取りますが、音声や動画にまたがってフィールドを対応付けることはできません。"
+    d: "埋め込みは検索を支援するもので、フィールドの抽出は行いません。"

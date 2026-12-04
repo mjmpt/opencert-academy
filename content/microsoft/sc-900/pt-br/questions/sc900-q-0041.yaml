@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: pt-br
+scenario: "Um analista de conformidade quer ver quais arquivos rotulados foram copiados para pendrives na semana passada."
+question: "Qual ferramenta mostra isso?"
+options:
+  - { id: a, text: "Content explorer" }
+  - { id: b, text: "Activity explorer" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Logs do Azure Firewall" }
+explanation:
+  correct: "O activity explorer mostra as ações feitas sobre conteúdo rotulado e sensível, como cópias para mídia removível."
+  wrong:
+    a: "Mostra onde estão guardados os itens sensíveis e rotulados."
+    c: "Documentos da Microsoft."
+    d: "Tráfego de rede."

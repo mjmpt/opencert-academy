@@ -1,0 +1,16 @@
+id: cissp-q-0036
+exam: isc2-cissp
+lang: es
+scenario: "Los archivos sensibles deben seguir protegidos incluso después de enviarse por correo a socios: sin impresión, y el acceso caduca en 30 días."
+question: "¿Qué tecnología encaja?"
+options:
+  - { id: a, text: "Cifrado de disco completo" }
+  - { id: b, text: "TLS" }
+  - { id: c, text: "Un cortafuegos con estado" }
+  - { id: d, text: "Gestión digital de derechos (DRM)" }
+explanation:
+  correct: "El DRM mantiene los derechos de uso asociados al archivo allá donde vaya."
+  wrong:
+    a: "Solo protege los datos en el dispositivo."
+    b: "Solo protege los datos en tránsito."
+    c: "No controla el uso de los archivos."

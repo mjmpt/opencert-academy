@@ -1,0 +1,31 @@
+id: cdl-q-0042
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users report slow checkouts. The app is made of 12 microservices and the team needs to see which service adds the delay."
+question: "Which tool helps most?"
+options:
+  - { id: a, text: "Cloud Billing reports" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Trace" }
+  - { id: d, text: "Cloud Storage" }
+answer: [c]
+explanation:
+  correct: "Cloud Trace shows latency across services for each request, so you can find the slow one."
+  wrong:
+    a: "These show cost."
+    b: "It groups errors; slowness without errors would not show."
+    d: "Storage is not an observability tool."
+sources:
+  - url: https://cloud.google.com/trace/docs/overview
+    title: "Cloud Trace overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["latency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

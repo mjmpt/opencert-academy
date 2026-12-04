@@ -1,0 +1,42 @@
+id: az900-q-0020
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  Users of a travel booking app report errors on a Monday morning. The operations
+  team wants to know quickly whether an Azure incident is affecting the services
+  and regions that its own subscriptions use.
+question: >
+  Where should the team look first?
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "The Azure pricing calculator" }
+  - { id: d, text: "Azure Policy compliance" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Service Health gives a personalized view of service incidents, planned
+    maintenance and health advisories for the services and regions you use, and
+    can send alerts.
+  wrong:
+    b: Advisor gives best practice recommendations, not live incident status.
+    c: The pricing calculator estimates costs. It has no health information.
+    d: Policy compliance shows which resources break your rules, not Azure outages.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/service-health/overview
+    title: Azure Service Health overview (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Service Health"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

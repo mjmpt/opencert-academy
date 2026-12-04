@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: id
+scenario: "IT harus mengetahui siapa saja yang membuka dan mengunduh file dari situs SharePoint sensitif bulan lalu."
+question: "Solusi manakah yang menyediakan catatan ini?"
+options:
+  - { id: a, text: "Compliance score" }
+  - { id: b, text: "Sensitivity labels" }
+  - { id: c, text: "Conditional Access" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Audit mencatat aktivitas pengguna dan admin, seperti akses dan pengunduhan file, dalam log audit terpadu."
+  wrong:
+    a: "Ukuran kemajuan."
+    b: "Mengklasifikasikan konten."
+    c: "Keputusan akses saat masuk log."

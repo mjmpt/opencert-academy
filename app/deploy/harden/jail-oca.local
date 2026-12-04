@@ -1,0 +1,10 @@
+# Launch checklist S5. SSH brute-force protection; the app has its own
+# per-IP and per-account limits, and Cloudflare filters web traffic.
+[DEFAULT]
+bantime = 1h
+findtime = 10m
+maxretry = 5
+backend = systemd
+
+[sshd]
+enabled = true

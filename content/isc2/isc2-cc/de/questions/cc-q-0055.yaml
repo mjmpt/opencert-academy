@@ -1,0 +1,16 @@
+id: cc-q-0055
+exam: isc2-cc
+lang: de
+scenario: "Ein Benutzer meldet sich mit einem Passwort und einem Code von einem Hardware-Token an."
+question: "Warum handelt es sich dabei um Multi-Faktor-Authentifizierung?"
+options:
+  - { id: a, text: "Es werden zwei Passwörter verwendet" }
+  - { id: b, text: "Es werden zwei Geräte verwendet" }
+  - { id: c, text: "Es wird Verschlüsselung verwendet" }
+  - { id: d, text: "Es kombiniert Wissen mit Besitz" }
+explanation:
+  correct: "MFA erfordert mindestens zwei unterschiedliche Faktortypen."
+  wrong:
+    a: "Das wäre derselbe Faktortyp."
+    b: "Das ist nicht das Kriterium."
+    c: "Das steht damit nicht im Zusammenhang."

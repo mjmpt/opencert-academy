@@ -1,0 +1,31 @@
+id: aif-q-0006
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A real-estate firm wants to estimate the sale price of houses from size, location and age."
+question: "Which ML technique fits?"
+options:
+  - { id: a, text: "Regression" }
+  - { id: b, text: "Classification" }
+  - { id: c, text: "Clustering" }
+  - { id: d, text: "Dimensionality reduction" }
+answer: [a]
+explanation:
+  correct: "Predicting a continuous numeric value is regression."
+  wrong:
+    b: "Classification predicts categories, not a continuous number."
+    c: "Clustering groups unlabeled data."
+    d: "That reduces features; it does not predict prices."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-22
+    expect: ["agentic ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

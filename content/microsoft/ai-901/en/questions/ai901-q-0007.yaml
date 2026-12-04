@@ -1,0 +1,31 @@
+id: ai901-q-0007
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A European bank needs model processing to stay within the EU while still benefiting from Microsoft's capacity across several datacenters."
+question: "Which deployment type fits?"
+options:
+  - { id: a, text: "Data zone deployment for the EU" }
+  - { id: b, text: "Global standard deployment" }
+  - { id: c, text: "Batch deployment" }
+  - { id: d, text: "Any deployment, because prompts are never processed" }
+answer: [a]
+explanation:
+  correct: "Data zone deployments keep processing within a geography such as the EU."
+  wrong:
+    b: "Global may process data in any region."
+    c: "Batch is about asynchronous jobs, not residency."
+    d: "Prompts are processed by the model."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview
+    title: "Deployment overview for Foundry Models (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

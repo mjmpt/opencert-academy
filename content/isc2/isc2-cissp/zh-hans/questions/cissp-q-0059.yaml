@@ -1,0 +1,16 @@
+id: cissp-q-0059
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司希望只允许符合要求且经过身份验证的设备接入有线网络，其他设备则被转入修复 VLAN。"
+question: "哪种技术符合这一需求？"
+options:
+  - { id: a, text: "Web 应用防火墙" }
+  - { id: b, text: "基于 802.1X 的网络准入控制（NAC）" }
+  - { id: c, text: "内容分发网络" }
+  - { id: d, text: "蜜罐" }
+explanation:
+  correct: "网络准入控制在授予访问权限之前，先对设备进行身份验证并检查其安全状态。"
+  wrong:
+    a: "用于保护 Web 应用。"
+    c: "用于分发内容。"
+    d: "这是一种诱饵系统。"

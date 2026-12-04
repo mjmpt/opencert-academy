@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: es
+scenario: "Una empresa compara IaaS, PaaS y SaaS para un CRM."
+question: "¿Qué opción da el menor esfuerzo de administración y el menor control?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Local" }
+explanation:
+  correct: "SaaS tiene la menor administración por parte del cliente y la menor flexibilidad."
+  wrong:
+    a: "El mayor control y el mayor esfuerzo."
+    c: "Un punto intermedio."
+    d: "El mayor esfuerzo de todos."

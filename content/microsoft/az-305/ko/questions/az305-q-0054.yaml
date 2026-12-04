@@ -1,0 +1,16 @@
+id: az305-q-0054
+exam: az-305
+lang: ko
+scenario: "400TB의 아카이브 데이터를 Azure Blob Storage로 옮겨야 하지만, 인터넷 회선은 500Mbps이고 사용량이 많습니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "인터넷을 통한 AzCopy" }
+  - { id: b, text: "Azure Data Box 장치" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "사이트 간 VPN" }
+explanation:
+  correct: "Data Box는 네트워크가 너무 느릴 때 대용량 오프라인 전송을 위해 암호화된 장치를 배송합니다."
+  wrong:
+    a: "몇 달이 걸릴 것입니다."
+    c: "공유를 동기화할 뿐, 대량 오프라인 전송은 아닙니다."
+    d: "같은 대역폭 제한을 받습니다."

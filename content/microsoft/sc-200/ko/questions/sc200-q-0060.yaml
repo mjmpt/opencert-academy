@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: ko
+scenario: "한 헌터가 KQL만으로는 할 수 있는 수준을 넘어 Python 라이브러리를 사용해 로그인 데이터를 클러스터링하고 IP 정보를 보강하고자 합니다."
+question: "어떤 Sentinel 기능이 적합합니까?"
+options:
+  - { id: a, text: "통합 문서(Workbooks)" }
+  - { id: b, text: "자동화 규칙" }
+  - { id: c, text: "관심 목록(Watchlists)" }
+  - { id: d, text: "Jupyter Notebook" }
+explanation:
+  correct: "Sentinel Notebook은 고급 헌팅 및 분석을 위해 Sentinel 데이터에 대해 MSTICPy 같은 라이브러리와 함께 Python을 실행합니다."
+  wrong:
+    a: "KQL을 이용한 시각화 기능입니다."
+    b: "인시던트 처리 기능입니다."
+    c: "참조 데이터입니다."

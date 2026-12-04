@@ -1,0 +1,16 @@
+id: clf-q-0045
+exam: clf-c02
+lang: zh-hant
+scenario: "另一個國家的約聘人員需要一台完整的 Windows 桌面，並安裝公司應用程式，但公司不會提供筆電給他們。"
+question: "哪一項 AWS 服務能提供這項功能？"
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+explanation:
+  correct: "WorkSpaces 提供虛擬桌面，使用者可以透過自己的裝置連線使用。"
+  wrong:
+    a: "Amplify 用於建置並代管網頁與行動應用程式。"
+    c: "Connect 是客服中心服務。"
+    d: "IoT Core 用於連接感測器等裝置。"

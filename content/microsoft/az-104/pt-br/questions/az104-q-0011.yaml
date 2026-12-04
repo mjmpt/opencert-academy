@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: pt-br
+scenario: "O financeiro quer um e-mail quando o gasto mensal de uma assinatura chegar a 80% do valor previsto."
+question: "O que deve ser criado?"
+options:
+  - { id: a, text: "Um orçamento com um limite de alerta no Cost Management" }
+  - { id: b, text: "Uma política do Azure Policy" }
+  - { id: c, text: "Um bloqueio de recurso" }
+  - { id: d, text: "Uma regra de NSG" }
+explanation:
+  correct: "Os orçamentos do Cost Management enviam alertas nos limites de custo real ou previsto."
+  wrong:
+    b: "Políticas controlam a configuração dos recursos."
+    c: "Impede alterações."
+    d: "Filtra o tráfego de rede."

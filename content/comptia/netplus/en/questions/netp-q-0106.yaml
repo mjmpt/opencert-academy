@@ -1,0 +1,31 @@
+id: netp-q-0106
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A traceroute shows the same two router hops repeating until the TTL expires."
+question: "What does this indicate?"
+options:
+  - { id: a, text: "A DNS loop" }
+  - { id: b, text: "A duplex mismatch" }
+  - { id: c, text: "A routing loop" }
+  - { id: d, text: "A DHCP conflict" }
+answer: [c]
+explanation:
+  correct: "Packets bouncing between routers until TTL expiry indicate a routing loop."
+  wrong:
+    a: "DNS does not affect traceroute hops this way."
+    b: "Layer 1 and 2."
+    d: "Addressing."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1812
+    title: "RFC 1812, Requirements for IP Version 4 Routers"
+    checked: 2026-11-24
+    expect: ["router"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

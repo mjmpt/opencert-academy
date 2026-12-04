@@ -1,0 +1,16 @@
+id: dva-q-0048
+exam: dva-c02
+lang: pt-br
+scenario: "Um modelo do SAM usa recursos AWS::Serverless::Function."
+question: "O que a linha Transform do modelo faz?"
+options:
+  - { id: a, text: "Converte o modelo de YAML para JSON" }
+  - { id: b, text: "Diz ao CloudFormation para expandir os tipos de recurso do SAM em recursos padrão do CloudFormation" }
+  - { id: c, text: "Criptografa o modelo" }
+  - { id: d, text: "Executa testes unitários antes da implantação" }
+explanation:
+  correct: "O Transform AWS::Serverless-2016-10-31 faz o CloudFormation processar o modelo com o SAM, expandindo os tipos serverless curtos."
+  wrong:
+    a: "Conversão de formato não é a sua finalidade."
+    c: "Não tem relação com isso."
+    d: "O SAM não executa testes na implantação."

@@ -1,0 +1,16 @@
+id: ace-q-0040
+exam: gcp-ace
+lang: pt-br
+scenario: "Um usuário relata \"permission denied\" em um recurso, e o engenheiro precisa ver quais vínculos se aplicam."
+question: "Qual ferramenta ajuda mais?"
+options:
+  - { id: a, text: "Policy Troubleshooter" }
+  - { id: b, text: "Cloud Trace" }
+  - { id: c, text: "Relatórios de faturamento" }
+  - { id: d, text: "Cloud DNS" }
+explanation:
+  correct: "O Policy Troubleshooter explica se um principal tem uma permissão e quais políticas a concedem ou negam."
+  wrong:
+    b: "Mede latência."
+    c: "Mostram custos."
+    d: "Resolução de nomes."

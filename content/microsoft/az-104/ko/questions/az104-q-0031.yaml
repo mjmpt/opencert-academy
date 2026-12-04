@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: ko
+scenario: "회사 정책에 따라 관리 디스크는 회사가 Key Vault에서 관리하는 키로 암호화되어야 합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "디스크 암호화 집합을 통한 고객 관리형 키 기반 서버 측 암호화" }
+  - { id: b, text: "플랫폼 관리형 키만 사용" }
+  - { id: c, text: "서브넷의 NSG" }
+  - { id: d, text: "ReadOnly 잠금" }
+explanation:
+  correct: "디스크 암호화 집합은 관리 디스크를 Key Vault의 고객 관리형 키에 연결합니다."
+  wrong:
+    b: "Microsoft가 키를 관리합니다."
+    c: "네트워크 필터링 기능입니다."
+    d: "변경을 막습니다."

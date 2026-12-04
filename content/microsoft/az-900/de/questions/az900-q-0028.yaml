@@ -1,0 +1,15 @@
+id: az900-q-0028
+exam: az-900
+lang: de
+scenario: "Ein Sicherheitsverantwortlicher erklärt dem Vorstand, warum das Unternehmen zu einem Zero-Trust-Modell übergeht."
+question: "Welche zwei Aussagen sind Leitsätze von Zero Trust?"
+options:
+  - { id: a, text: "Explizit verifizieren unter Verwendung aller verfügbaren Signale" }
+  - { id: b, text: "Anfragen vertrauen, die aus dem Unternehmensnetzwerk stammen" }
+  - { id: c, text: "Von einem Sicherheitsvorfall ausgehen (Assume breach)" }
+  - { id: d, text: "Administratoren dauerhaften Besitzerzugriff (Owner) gewähren, um Verzögerungen zu vermeiden" }
+explanation:
+  correct: "Zero Trust basiert auf drei Prinzipien: explizit verifizieren, Zugriff mit den geringsten Privilegien gewähren und von einem Sicherheitsvorfall ausgehen."
+  wrong:
+    b: Dem Unternehmensnetzwerk standardmäßig zu vertrauen ist das alte Perimeter-Modell, das durch Zero Trust ersetzt wird.
+    d: Dauerhafter umfassender Zugriff bricht das Prinzip der geringsten Privilegien.

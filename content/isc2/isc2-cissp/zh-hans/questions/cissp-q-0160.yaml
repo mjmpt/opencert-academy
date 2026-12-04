@@ -1,0 +1,16 @@
+id: cissp-q-0160
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一次访问权限审查发现，一名从财务部调到市场部的员工仍然拥有财务系统的权限。"
+question: "这说明了什么问题？"
+options:
+  - { id: a, text: "账户锁定" }
+  - { id: b, text: "因调岗流程遗漏而导致的权限蔓延" }
+  - { id: c, text: "联合身份认证失败" }
+  - { id: d, text: "凭据填充攻击" }
+explanation:
+  correct: "人员更换岗位时，旧有权限必须收回。定期的访问权限审查可以发现调岗流程遗漏的部分。"
+  wrong:
+    a: "与此无关。"
+    c: "这不是联合身份认证的问题。"
+    d: "这是外部攻击。"

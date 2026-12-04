@@ -1,0 +1,16 @@
+id: ccsp-q-0124
+exam: isc2-ccsp
+lang: de
+scenario: "Ein kritischer Betriebssystem-Patch wird veröffentlicht. Die Anwendung läuft auf 40 VMs hinter einem Load Balancer."
+question: "Welcher Patch-Ansatz balanciert Risiko und Verfügbarkeit aus?"
+options:
+  - { id: a, text: "Alle 40 gleichzeitig in der Produktion patchen" }
+  - { id: b, text: "Im Staging testen und dann schrittweise in Gruppen hinter dem Load Balancer ausrollen, mit vorbereitetem Rollback" }
+  - { id: c, text: "Auf das nächste jährliche Wartungsfenster warten" }
+  - { id: d, text: "Auf das Patchen verzichten, weil die VMs hinter einem Load Balancer stehen" }
+explanation:
+  correct: "Eine gestaffelte, rollierende Bereitstellung hält den Dienst verfügbar und begrenzt die Auswirkung eines fehlerhaften Patches."
+  wrong:
+    a: "Ein fehlerhafter Patch würde alles lahmlegen."
+    c: "Zu lang für eine kritische Schwachstelle."
+    d: "Weiterhin ausnutzbar."

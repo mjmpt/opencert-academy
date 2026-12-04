@@ -1,0 +1,16 @@
+id: cissp-q-0086
+exam: isc2-cissp
+lang: zh-hans
+scenario: "证据在三个人之间转移，但没有任何记录。"
+question: "证据可采性的哪项要求被削弱了？"
+options:
+  - { id: a, text: "相关性" }
+  - { id: b, text: "重要性" }
+  - { id: c, text: "监管链，它支撑证据的可靠性" }
+  - { id: d, text: "仅限最佳证据规则" }
+explanation:
+  correct: "如果没有书面的监管记录，证据的完整性就可能受到质疑。"
+  wrong:
+    a: "相关性不会因经手而改变。"
+    b: "重要性不会改变。"
+    d: "问题的直接原因是监管链缺失。"

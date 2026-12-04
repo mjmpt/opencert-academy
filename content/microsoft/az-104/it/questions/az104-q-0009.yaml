@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: it
+scenario: "Un database di produzione deve essere protetto dall'eliminazione accidentale, ma gli amministratori devono poter continuare a modificarne le impostazioni."
+question: "Quale blocco è adatto?"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "Nessun blocco, affidandosi solo al ruolo Owner" }
+  - { id: d, text: "Un tag denominato \"do-not-delete\"" }
+explanation:
+  correct: "Un blocco CanNotDelete consente letture e modifiche ma impedisce a chiunque l'eliminazione finché non viene rimosso."
+  wrong:
+    a: "Blocca anche le modifiche."
+    c: "Gli Owner possono comunque eliminare per errore."
+    d: "I tag non impediscono l'eliminazione."

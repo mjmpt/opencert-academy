@@ -1,0 +1,31 @@
+id: cbr-q-0005
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After reading a report on a new loader, an analyst assumes it may already be in the network and searches four weeks of proxy and EDR data for its behavior. No alert has fired."
+question: "What is this activity called?"
+options:
+  - { id: a, text: "Alert triage" }
+  - { id: b, text: "Threat hunting" }
+  - { id: c, text: "Reverse engineering" }
+  - { id: d, text: "Vulnerability scanning" }
+answer: [b]
+explanation:
+  correct: "Threat hunting is a proactive, hypothesis-driven search for attackers that existing detections have not found."
+  wrong:
+    a: "Triage starts from an alert."
+    c: "Reverse engineering takes code apart; no sample is being studied here."
+    d: "Scanning looks for weaknesses, not for attackers."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["threat intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

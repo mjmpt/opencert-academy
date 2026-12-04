@@ -1,0 +1,16 @@
+id: cissp-q-0046
+exam: isc2-cissp
+lang: de
+scenario: "Die PLCs eines Versorgungsunternehmens nutzen Protokolle ohne Authentifizierung und können nicht schnell gepatcht werden."
+question: "Welcher Schutz ist AM BESTEN?"
+options:
+  - { id: a, text: "Antivirensoftware auf den PLCs installieren" }
+  - { id: b, text: "Sie zur Überwachung direkt mit dem Internet verbinden" }
+  - { id: c, text: "Das OT-Netzwerk mit strikten Grenzen segmentieren und überwachen" }
+  - { id: d, text: "Alle nächste Woche austauschen" }
+explanation:
+  correct: "Isolierung und Überwachung sind die zentralen OT-Kontrollen, wenn Geräte nicht gehärtet werden können (NIST SP 800-82 Rev. 3)."
+  wrong:
+    a: "Wird in der Regel nicht unterstützt."
+    b: "Erhöht die Risikoexposition."
+    d: "Meist unmöglich; Betriebssicherheit und Verfügbarkeit haben Vorrang."

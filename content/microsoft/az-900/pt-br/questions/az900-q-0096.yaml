@@ -1,0 +1,16 @@
+id: az900-q-0096
+exam: az-900
+lang: pt-br
+scenario: "A VM, o disco e a rede de um ambiente de teste devem ser apagados juntos no fim de um projeto."
+question: "Como eles devem ser organizados?"
+options:
+  - { id: a, text: "Num único grupo de recursos que pode ser apagado de uma vez" }
+  - { id: b, text: "Em três assinaturas" }
+  - { id: c, text: "Num grupo de gerenciamento" }
+  - { id: d, text: "Com um bloqueio ReadOnly" }
+explanation:
+  correct: "Recursos com o mesmo ciclo de vida ficam num único grupo de recursos; apagar o grupo apaga todos."
+  wrong:
+    b: "Complicado demais."
+    c: "Contém assinaturas, não recursos."
+    d: "Impede a exclusão."

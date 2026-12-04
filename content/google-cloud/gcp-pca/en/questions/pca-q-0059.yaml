@@ -1,0 +1,31 @@
+id: pca-q-0059
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Teams wait two weeks for central approval of each new database or project."
+question: "What should the architect propose?"
+options:
+  - { id: a, text: "Give everyone Owner" }
+  - { id: b, text: "A self-service catalog of approved Terraform modules applied by a validated pipeline" }
+  - { id: c, text: "More approvers" }
+  - { id: d, text: "Stop creating resources" }
+answer: [b]
+explanation:
+  correct: "Self-service with guardrails is fast and compliant."
+  wrong:
+    a: "Insecure."
+    c: "Still slow."
+    d: "Blocks work."
+sources:
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud"
+    checked: 2026-11-24
+    expect: ["terraform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

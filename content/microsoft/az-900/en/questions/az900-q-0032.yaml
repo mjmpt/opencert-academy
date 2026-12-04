@@ -1,0 +1,42 @@
+id: az900-q-0032
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A retail chain runs 60 Linux servers in its stores, outside Azure. The team
+  wants to see them in the Azure portal, tag them, and apply Azure Policy to
+  them like Azure resources.
+question: >
+  Which service should the team use?
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Arc extends Azure management to servers, Kubernetes clusters and SQL
+    Server instances outside Azure, so they can be organized, governed and
+    monitored like Azure resources.
+  wrong:
+    b: Azure Virtual Desktop delivers Windows desktops from Azure. It does not manage store servers.
+    c: Azure Migrate moves servers into Azure; the servers here stay in the stores.
+    d: Cloud Shell is a browser-based shell for running commands, not a way to project servers into Azure.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview
+    title: Azure Arc overview (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Azure Arc"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

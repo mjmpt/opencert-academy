@@ -1,0 +1,16 @@
+id: ccsp-q-0044
+exam: isc2-ccsp
+lang: ja
+scenario: "ある企業は3社のクラウドプロバイダーと契約を結び、顧客に1つの統合カタログを提供しています。自社ではインフラストラクチャを一切運用していません。"
+question: "ISO/IEC 22123-1（旧17788）のロールモデルにおいて、この企業は何に該当しますか。"
+options:
+  - { id: a, text: "クラウドサービスカスタマー（Cloud service customer）" }
+  - { id: b, text: "ブローカーとして機能するクラウドサービスパートナー（Cloud service partner）" }
+  - { id: c, text: "クラウドサービスユーザー（Cloud service user）" }
+  - { id: d, text: "クラウド監査人のみ（Cloud auditor only）" }
+explanation:
+  correct: "ISO/IEC 22123-1（旧17788）では、ブローカーや監査人はプロバイダーまたはカスタマーを支援するクラウドサービスパートナーのロールに含まれます。"
+  wrong:
+    a: "カスタマーはサービスを利用する側です。"
+    c: "ユーザーはカスタマーのために行動する個人または主体です。"
+    d: "監査人はサービスを評価するのであり、再販するわけではありません。"

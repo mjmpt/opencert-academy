@@ -1,0 +1,16 @@
+id: saa-q-0011
+exam: saa-c03
+lang: pt-br
+scenario: "Registros financeiros no S3 não podem ser alterados nem excluídos por ninguém, inclusive administradores, durante sete anos."
+question: "Qual recurso atende a isso?"
+options:
+  - { id: a, text: "S3 Object Lock em modo compliance com período de retenção de sete anos" }
+  - { id: b, text: "Apenas o versionamento do S3" }
+  - { id: c, text: "Regras de ciclo de vida do S3" }
+  - { id: d, text: "Criptografia SSE-KMS" }
+explanation:
+  correct: "O Object Lock em modo compliance torna os objetos WORM; nenhum usuário pode excluí-los ou sobrescrevê-los até o fim da retenção."
+  wrong:
+    b: "Usuários autorizados ainda podem excluir versões."
+    c: "O ciclo de vida move ou exclui objetos; não impede a exclusão."
+    d: "A criptografia não impede a exclusão."

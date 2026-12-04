@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: fr
+scenario: "Les analystes doivent pouvoir ouvrir des sessions de réponse en direct sur les appareils, mais l'option n'est pas disponible sur la page de l'appareil."
+question: "Que doit-on activer ?"
+options:
+  - { id: a, text: "La protection contre la falsification" }
+  - { id: b, text: "Une règle ASR" }
+  - { id: c, text: "Un playbook Sentinel" }
+  - { id: d, text: "La réponse en direct dans les fonctions avancées de Defender for Endpoint" }
+explanation:
+  correct: "La réponse en direct s'active dans Settings > Endpoints > Advanced features ; l'exécution de scripts non signés est un paramètre distinct."
+  wrong:
+    a: "Cela protège les paramètres, mais n'active pas la réponse en direct."
+    b: "Sans rapport."
+    c: "Il s'exécute dans Sentinel, pas sur les appareils."

@@ -1,0 +1,16 @@
+id: ccsp-q-0074
+exam: isc2-ccsp
+lang: de
+scenario: "Eine mit IRM geschützte technische Zeichnung wurde an einen Lieferanten gesendet. Der Vertrag endete letzte Woche."
+question: "Welche IRM-Funktion ermöglicht es dem Unternehmen, dem Lieferanten das Öffnen der Datei zu verwehren?"
+options:
+  - { id: a, text: "Wasserzeichen (Watermarking)" }
+  - { id: b, text: "Speicherverschlüsselung auf dem Dateiserver des Unternehmens" }
+  - { id: c, text: "Zentraler Widerruf der Nutzungsrechte" }
+  - { id: d, text: "Löschen der E-Mail aus dem Gesendet-Ordner" }
+explanation:
+  correct: "IRM prüft Rechte bei einem Policy-Server, sodass der Eigentümer den Zugriff auf überall gespeicherte Kopien widerrufen kann."
+  wrong:
+    a: "Markiert die Datei, blockiert aber keinen Zugriff."
+    b: "Die Kopie liegt bereits beim Lieferanten."
+    d: "Der Lieferant besitzt die Datei weiterhin."

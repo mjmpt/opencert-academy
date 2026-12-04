@@ -1,0 +1,16 @@
+id: netp-q-0035
+exam: netplus
+lang: de
+scenario: "Ein Unternehmen möchte Netzwerkgeräte über einen zentralen Controller konfigurieren, der die Steuerebene von der Datenebene trennt."
+question: "Welches Konzept ist das?"
+options:
+  - { id: a, text: "Port Mirroring" }
+  - { id: b, text: "Software-Defined Networking (SDN)" }
+  - { id: c, text: "Spanning Tree" }
+  - { id: d, text: "Link Aggregation" }
+explanation:
+  correct: "SDN zentralisiert die Steuerungslogik in einem Controller, der weiterleitende Geräte programmiert."
+  wrong:
+    a: "Kopieren von Datenverkehr."
+    c: "Schleifenverhinderung."
+    d: "Bündeln von Verbindungen."

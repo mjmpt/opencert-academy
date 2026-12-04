@@ -1,0 +1,16 @@
+id: cissp-q-0103
+exam: isc2-cissp
+lang: es
+scenario: "Las copias completas se hacen los domingos y las diferenciales cada dos noches. El servidor falla el jueves."
+question: "¿Qué copias son necesarias para restaurar?"
+options:
+  - { id: a, text: "La completa del domingo y la diferencial del miércoles" }
+  - { id: b, text: "La completa del domingo y todas las diferenciales desde entonces" }
+  - { id: c, text: "Solo la diferencial del miércoles" }
+  - { id: d, text: "Todas las copias del mes" }
+explanation:
+  correct: "Una diferencial contiene todos los cambios desde la última completa, así que necesita la completa más la diferencial más reciente."
+  wrong:
+    b: "Solo hace falta la diferencial más reciente."
+    c: "Se necesita una copia completa."
+    d: "No es necesario."

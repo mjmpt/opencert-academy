@@ -1,0 +1,16 @@
+id: ccsp-q-0112
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Altanwendung lässt sich nicht schnell ändern. Das Team wünscht sich einen Schutz in der laufenden Anwendung, der Ausnutzungsversuche unmittelbar während der Ausführung blockiert."
+question: "Welche Technologie passt?"
+options:
+  - { id: a, text: "Statische Analyse" }
+  - { id: b, text: "Runtime Application Self-Protection" }
+  - { id: c, text: "Eine Software Bill of Materials" }
+  - { id: d, text: "Code Signing" }
+explanation:
+  correct: "RASP instrumentiert die Laufzeitumgebung der Anwendung, um Angriffe von innen heraus zu erkennen und zu blockieren."
+  wrong:
+    a: "Findet Fehler im Code, blockiert aber keine Angriffe."
+    c: "Listet Komponenten auf."
+    d: "Belegt die Herkunft, blockiert aber keine Angriffe."

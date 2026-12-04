@@ -1,0 +1,31 @@
+id: aplus-q-0048
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC loses the date and time and some firmware settings every time it is unplugged."
+question: "What should be replaced?"
+options:
+  - { id: a, text: "The power supply" }
+  - { id: b, text: "The CPU" }
+  - { id: c, text: "The RAM" }
+  - { id: d, text: "The CMOS battery" }
+answer: [d]
+explanation:
+  correct: "The coin cell keeps the real-time clock and settings when the PC has no power."
+  wrong:
+    a: "Would affect power, not memory of settings."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot
+    title: "Secure Boot (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["secure boot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

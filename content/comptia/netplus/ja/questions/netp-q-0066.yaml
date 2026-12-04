@@ -1,0 +1,16 @@
+id: netp-q-0066
+exam: netplus
+lang: ja
+scenario: "200 台のデバイスからのログを 1 か所に収集し、デバイスの再起動後も保持する必要があります。"
+question: "デバイスがログを送信するために使用するプロトコルはどれですか。"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "DHCP" }
+  - { id: d, text: "SMTP" }
+explanation:
+  correct: "Syslog は、ファシリティと重大度を伴うログメッセージを中央のサーバーへ送信します。"
+  wrong:
+    a: "時刻同期に使用します。"
+    c: "アドレス割り当てに使用します。"
+    d: "電子メール送信に使用します。"

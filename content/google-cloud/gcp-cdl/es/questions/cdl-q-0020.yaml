@@ -1,0 +1,16 @@
+id: cdl-q-0020
+exam: gcp-cdl
+lang: es
+scenario: "Una cadena hotelera necesita traducir opiniones de huéspedes de 20 idiomas y no tiene equipo de ML."
+question: "¿Cuál es la opción más rápida?"
+options:
+  - { id: a, text: "Entrenar un modelo de traducción personalizado con AutoML" }
+  - { id: b, text: "Crear un modelo con BigQuery ML" }
+  - { id: c, text: "Usar Cloud Translation API" }
+  - { id: d, text: "Comprar GPU y entrenar un modelo desde cero" }
+explanation:
+  correct: "Cloud Translation API es un servicio preentrenado. Es el más rápido de implementar y no exige conocimientos de ML."
+  wrong:
+    a: "El entrenamiento personalizado exige un esfuerzo innecesario aquí."
+    b: "BigQuery ML es para modelos sobre datos tabulares en BigQuery."
+    d: "Es el camino más lento y caro."

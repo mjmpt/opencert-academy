@@ -1,0 +1,16 @@
+id: aplus-q-0042
+exam: aplus
+lang: de
+scenario: "Ein Windows-PC mit 8 GB RAM zeigt beim Videobearbeiten eine Speicherauslastung von 98 Prozent und ständige Festplattenaktivität."
+options:
+  - { id: a, text: "Die CPU ist zu schnell" }
+  - { id: b, text: "Die GPU benötigt einen neuen Treiber" }
+  - { id: c, text: "Das System lagert auf die Festplatte aus; fügen Sie RAM hinzu" }
+  - { id: d, text: "Die Festplatte ist voller Fotos" }
+question: "Was geschieht und was hilft?"
+explanation:
+  correct: "Wenn der RAM erschöpft ist, verwendet Windows die Auslagerungsdatei, was langsam ist."
+  wrong:
+    a: "Unerheblich."
+    b: "Nicht angezeigt."
+    d: "Nicht angezeigt."

@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: zh-hant
+scenario: "一個客服中心需要錄製通話的書面逐字稿，並標示出每位說話者。"
+question: "哪一項功能適合？"
+options:
+  - { id: a, text: "文字轉語音" }
+  - { id: b, text: "圖像分析" }
+  - { id: c, text: "關鍵片語擷取" }
+  - { id: d, text: "語音轉文字加上說話者分段" }
+explanation:
+  correct: "語音辨識會將音訊轉寫為文字，而說話者分段則會區分不同的說話者。"
+  wrong:
+    a: "將文字轉換為音訊。"
+    b: "處理的是圖像。"
+    c: "處理的是已經存在的文字。"

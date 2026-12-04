@@ -1,0 +1,17 @@
+id: az900-q-0109
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen moechte eine .NET-Web-App mit integrierter automatischer Skalierung, Bereitstellungsslots und verwalteter Patchung hosten."
+question: "Welche Hosting-Option passt?"
+options:
+  - { id: a, text: "Eine VM mit IIS" }
+  - { id: b, text: "Azure App Service" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+answer: [b]
+explanation:
+  correct: "App Service ist eine verwaltete PaaS-Plattform fuer Web-Apps und APIs."
+  wrong:
+    a: "Der Kunde patcht das Betriebssystem selbst."
+    c: "Desktops."
+    d: "Datenübertragung."

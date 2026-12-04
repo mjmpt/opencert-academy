@@ -1,0 +1,31 @@
+id: aif-q-0037
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company trains its own fraud model from scratch on transaction data."
+question: "In the Generative AI Security Scoping Matrix, where does this sit and what does it mean for the company?"
+options:
+  - { id: a, text: "Scope 1, consumer app; the provider handles most security" }
+  - { id: b, text: "Scope 5, self-trained models; the company carries the most security and governance responsibility" }
+  - { id: c, text: "Scope 3, pre-trained models; responsibility is shared equally" }
+  - { id: d, text: "The matrix does not apply to training" }
+answer: [b]
+explanation:
+  correct: "The matrix runs from consumer apps (scope 1) to self-trained models (scope 5); customer responsibility grows with the scope."
+  wrong:
+    a: "That scope is using a public GenAI service."
+    c: "Scope 3 builds on an existing model."
+    d: "The matrix covers self-trained models."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+    title: "AIF-C01 exam guide, Domain 5 (AWS)"
+    checked: 2026-11-22
+    expect: ["generative ai security scoping matrix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

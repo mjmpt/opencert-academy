@@ -1,0 +1,20 @@
+id: clf-q-0041
+exam: clf-c02
+lang: es
+scenario: >
+  Una asesoría contable recibe miles de facturas escaneadas y quiere extraer automáticamente el
+  nombre del proveedor, los totales y las tablas de conceptos.
+question: >
+  ¿Qué servicio de AWS está pensado para esto?
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: >
+    Textract extrae texto, formularios y tablas de documentos escaneados.
+  wrong:
+    b: "Polly convierte texto en voz."
+    c: "Rekognition analiza imágenes y vídeo en busca de objetos, caras y escenas, no la estructura de documentos."
+    d: "Lex crea chatbots."

@@ -1,0 +1,16 @@
+id: sc900-q-0025
+exam: sc-900
+lang: pt-br
+scenario: "Uma organização quer ver como seus recursos do Azure se saem diante dos controles da ISO 27001."
+question: "Onde, no Defender for Cloud, isso pode ser acompanhado?"
+options:
+  - { id: a, text: "No Service Trust Portal" }
+  - { id: b, text: "No painel de conformidade regulatória, com a norma ISO 27001 atribuída" }
+  - { id: c, text: "Somente em workbooks do Microsoft Sentinel" }
+  - { id: d, text: "Nas revisões de acesso" }
+explanation:
+  correct: "Atribuir normas de segurança no Defender for Cloud mostra a situação controle a controle no painel de conformidade regulatória."
+  wrong:
+    a: "Guarda os relatórios da própria Microsoft."
+    c: "Não é a visão de postura em relação a uma norma."
+    d: "Governança de identidade."

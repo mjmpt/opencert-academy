@@ -1,0 +1,31 @@
+id: ccsp-q-0133
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EU company confirms a personal data breach that is likely to risk individuals' rights."
+question: "When must it notify the supervisory authority under GDPR?"
+options:
+  - { id: a, text: "Without undue delay and, where feasible, within 72 hours of becoming aware" }
+  - { id: b, text: "Within 30 days" }
+  - { id: c, text: "Only if the press finds out" }
+  - { id: d, text: "Never if data was in the cloud" }
+answer: [a]
+explanation:
+  correct: "GDPR sets a 72-hour notification window for breaches that pose a risk to individuals."
+  wrong:
+    b: "Too late."
+    c: "Notification is a legal duty."
+    d: "Cloud does not change the duty."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-24
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

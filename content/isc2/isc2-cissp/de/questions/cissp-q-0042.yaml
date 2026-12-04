@@ -1,0 +1,16 @@
+id: cissp-q-0042
+exam: isc2-cissp
+lang: de
+scenario: "Ein Prüfer hat das Testen der Kontrollen eines neuen Systems abgeschlossen und drei mittlere Mängel festgestellt."
+question: "Wer entscheidet, ob das System mit diesen Risiken produktiv gehen darf?"
+options:
+  - { id: a, text: "Der Freigabeverantwortliche (Authorizing Official)" }
+  - { id: b, text: "Der Prüfer" }
+  - { id: c, text: "Der Entwickler" }
+  - { id: d, text: "Der Helpdesk" }
+explanation:
+  correct: "Der Authorizing Official akzeptiert das Restrisiko formal und erteilt die Betriebsgenehmigung (Authorization to Operate)."
+  wrong:
+    b: "Der Prüfer berichtet die Feststellungen."
+    c: "Das liegt nicht in dessen Entscheidungsbefugnis."
+    d: "Das gehört nicht zu seiner Rolle."

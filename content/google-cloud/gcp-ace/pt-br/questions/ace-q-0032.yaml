@@ -1,0 +1,16 @@
+id: ace-q-0032
+exam: gcp-ace
+lang: pt-br
+scenario: "Um parceiro libera o IP externo de uma VM, que mudou depois que a VM foi parada e iniciada."
+question: "O que evita isso?"
+options:
+  - { id: a, text: "Reservar um endereço IP externo estático e atribuí-lo à VM" }
+  - { id: b, text: "Usar um tipo de máquina maior" }
+  - { id: c, text: "Acrescentar uma tag de rede" }
+  - { id: d, text: "Ativar o Private Google Access" }
+explanation:
+  correct: "IPs externos temporários podem mudar; IPs estáticos reservados continuam os mesmos."
+  wrong:
+    b: "Não tem relação com endereços IP."
+    c: "Tags servem de destino para regras de firewall."
+    d: "Serve para alcançar APIs do Google de forma privada."

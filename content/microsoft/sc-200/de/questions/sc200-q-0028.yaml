@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: de
+scenario: "Das Team möchte, dass Sentinel ungewöhnliches Verhalten markiert, etwa wenn ein Benutzer plötzlich weit mehr Ressourcen aufruft, ohne dass Schwellenwerte geschrieben werden müssen."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Eine Regel für Bedrohungsinformationen" }
+  - { id: b, text: "Eine Watchlist" }
+  - { id: c, text: "Eine Automatisierungsregel" }
+  - { id: d, text: "Anomalieregeln mit maschinellem Lernen" }
+explanation:
+  correct: "Anomalieregeln nutzen Basislinien aus maschinellem Lernen, um ungewöhnliches Verhalten zu erkennen. Ihre Ergebnisse lassen sich prüfen und optimieren."
+  wrong:
+    a: "Gleicht Indikatoren ab, nicht Verhaltensbasislinien."
+    b: "Referenzdaten."
+    c: "Verarbeitet Vorfälle."

@@ -1,0 +1,31 @@
+id: saa-q-0003
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A partner company's AWS account needs read access to one S3 bucket in your account."
+question: "What is the recommended approach?"
+options:
+  - { id: a, text: "Create a role in your account that the partner account can assume, with an external ID and least-privilege permissions" }
+  - { id: b, text: "Create an IAM user and email the access keys to the partner" }
+  - { id: c, text: "Make the bucket public for a week" }
+  - { id: d, text: "Add the partner's users to your IAM groups" }
+answer: [a]
+explanation:
+  correct: "Cross-account access uses a role with a trust policy for the other account; an external ID protects against the confused deputy problem for third parties."
+  wrong:
+    b: "Shared long-lived keys are risky and hard to rotate."
+    c: "Exposes data to everyone."
+    d: "Users in another account cannot be added to your groups."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+    title: "IAM roles"
+    checked: 2026-11-22
+    expect: ["role"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

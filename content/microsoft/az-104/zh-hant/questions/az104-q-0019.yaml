@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: zh-hant
+scenario: "監管機關要求公司必須控制並輪換用於靜態加密其儲存資料的金鑰。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "Azure Key Vault 中的客戶管理金鑰" }
+  - { id: b, text: "停用加密" }
+  - { id: c, text: "SAS 權杖" }
+  - { id: d, text: "僅使用 Microsoft 管理金鑰" }
+explanation:
+  correct: "儲存在 Key Vault 或受控 HSM 中的客戶管理金鑰，可讓公司控制並輪換加密金鑰。"
+  wrong:
+    b: "靜態加密無法停用，停用會違反此需求。"
+    c: "這是存取控制，不是加密。"
+    d: "由 Microsoft 控制這些金鑰。"

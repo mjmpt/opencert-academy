@@ -1,0 +1,16 @@
+id: ai901-q-0026
+exam: ai-901
+lang: es
+scenario: "Marketing quiere imágenes nuevas de un producto en distintos estilos de estancia para una campaña."
+question: "¿Qué enfoque encaja y qué precaución importa?"
+options:
+  - { id: a, text: "OCR, con puntuaciones de confianza" }
+  - { id: b, text: "Detección de objetos, con cuadros delimitadores" }
+  - { id: c, text: "Un modelo de generación de imágenes, con filtros de contenido y revisión humana antes de publicar" }
+  - { id: d, text: "Un modelo solo de texto, con prompts más largos" }
+explanation:
+  correct: "Los modelos de generación de imágenes crean visuales nuevos a partir de prompts; los filtros y la revisión protegen frente a resultados dañinos o inexactos."
+  wrong:
+    a: "El OCR lee texto; no crea imágenes."
+    b: "Detecta objetos; no crea imágenes."
+    d: "No puede producir imágenes."

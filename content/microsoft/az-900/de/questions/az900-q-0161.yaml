@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: de
+scenario: "Advisor empfiehlt das Herunterfahren einer VM, die zwei Wochen lang eine durchschnittliche CPU-Auslastung von 2 Prozent hatte."
+question: "Zu welcher Advisor-Kategorie gehört dies?"
+options:
+  - { id: a, text: "Kosten (Cost)" }
+  - { id: b, text: "Zuverlässigkeit (Reliability)" }
+  - { id: c, text: "Sicherheit (Security)" }
+  - { id: d, text: "Operative Exzellenz (Operational excellence)" }
+explanation:
+  correct: "Das Anpassen der Größe oder das Herunterfahren unterlasteter Ressourcen ist eine Kostenempfehlung."
+  wrong:
+    b: "Betrifft die Kontinuität."
+    c: "Betrifft Bedrohungen."
+    d: "Betrifft die Prozesseffizienz."

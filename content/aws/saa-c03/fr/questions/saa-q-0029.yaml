@@ -1,0 +1,16 @@
+id: saa-q-0029
+exam: saa-c03
+lang: fr
+scenario: "Des centaines de fonctions Lambda simultanées ouvrent des connexions vers une base RDS PostgreSQL lors des pics et épuisent sa limite de connexions."
+question: "Que faut-il ajouter ?"
+options:
+  - { id: a, text: "Une configuration de mémoire Lambda plus élevée" }
+  - { id: b, text: "DynamoDB Accelerator (DAX)" }
+  - { id: c, text: "Un réplica en lecture uniquement" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy mutualise et partage les connexions à la base de données, protégeant ainsi la base contre les afflux de connexions."
+  wrong:
+    a: "La mémoire ne réduit pas le nombre de connexions."
+    b: "DAX est destiné à DynamoDB."
+    c: "Les réplicas aident pour les lectures, mais les connexions issues de nombreuses fonctions continuent de s'accumuler."

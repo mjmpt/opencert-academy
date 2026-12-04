@@ -1,0 +1,16 @@
+id: cdl-q-0033
+exam: gcp-cdl
+lang: fr
+scenario: "Un utilisateur se connecte avec un mot de passe et un code généré par une application sur son téléphone, puis IAM décide que cet utilisateur ne peut que lire les objets d'un seul bucket."
+question: "Quels deux concepts sont présentés, dans cet ordre ?"
+options:
+  - { id: a, text: "Audit, puis authentification" }
+  - { id: b, text: "Autorisation, puis audit" }
+  - { id: c, text: "Authentification avec 2SV, puis autorisation" }
+  - { id: d, text: "Chiffrement, puis déchiffrement" }
+explanation:
+  correct: "Prouver son identité avec un mot de passe et un second facteur relève de l'authentification à deux étapes. Décider de ce que l'utilisateur peut faire relève de l'autorisation."
+  wrong:
+    a: "L'audit enregistre les actions ; se connecter relève de l'authentification."
+    b: "L'étape de connexion est une authentification."
+    d: "Ces mécanismes protègent les données, et non l'identité."

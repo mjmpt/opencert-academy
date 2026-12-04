@@ -1,0 +1,31 @@
+id: cdl-q-0005
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app must stay available even if one Google Cloud zone fails."
+question: "What is the simplest design that meets this?"
+options:
+  - { id: a, text: "Run it on a larger VM in one zone" }
+  - { id: b, text: "Store backups in the same zone" }
+  - { id: c, text: "Use a single edge location" }
+  - { id: d, text: "Run instances in more than one zone in the region behind a load balancer" }
+answer: [d]
+explanation:
+  correct: "Zones are separate deployment areas within a region. Spreading instances across zones keeps the app running when one zone fails."
+  wrong:
+    a: "One zone is still a single point of failure."
+    b: "Backups in the failed zone are also unavailable."
+    c: "Edge locations cache content; they do not run the app."
+sources:
+  - url: https://cloud.google.com/docs/geography-and-regions
+    title: "Geography and regions (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["regions", "zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

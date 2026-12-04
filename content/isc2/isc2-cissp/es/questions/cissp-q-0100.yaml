@@ -1,0 +1,16 @@
+id: cissp-q-0100
+exam: isc2-cissp
+lang: es
+scenario: "Los parches se desplegaron la semana pasada."
+question: "¿Cómo se confirma que las vulnerabilidades están corregidas?"
+options:
+  - { id: a, text: "Confiar en el mensaje de éxito de la herramienta de despliegue" }
+  - { id: b, text: "Preguntar a los usuarios" }
+  - { id: c, text: "Volver a escanear los sistemas" }
+  - { id: d, text: "Esperar a que haya un incidente" }
+explanation:
+  correct: "La verificación mediante un nuevo escaneo confirma la corrección."
+  wrong:
+    a: "Las instalaciones pueden fallar o no aplicarse."
+    b: "Los usuarios no pueden saberlo."
+    d: "Es demasiado tarde."

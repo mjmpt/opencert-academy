@@ -1,0 +1,16 @@
+id: cc-q-0120
+exam: isc2-cc
+lang: zh-hans
+scenario: "在勒索软件事件响应期间，团队将受感染的电脑从网络中隔离。"
+question: "这属于事件响应的哪个阶段？"
+options:
+  - { id: a, text: "准备阶段" }
+  - { id: b, text: "经验教训总结阶段" }
+  - { id: c, text: "恢复阶段" }
+  - { id: d, text: "遏制阶段" }
+explanation:
+  correct: "遏制阶段旨在防止安全事件造成的损害进一步扩散。"
+  wrong:
+    a: "准备阶段在事件发生前开展。"
+    b: "经验教训总结在恢复完成后进行。"
+    c: "恢复阶段旨在使系统恢复正常运行。"

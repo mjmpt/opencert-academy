@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: zh-hant
+scenario: "一名搜捕人員希望在進行中的調查期間，只要有新事件符合搜捕查詢就立即收到通知，而不必建立偵測規則。"
+question: "哪項功能符合此需求？"
+options:
+  - { id: a, text: "即時串流 (Livestream)" }
+  - { id: b, text: "摘要規則 (Summary rule)" }
+  - { id: c, text: "活頁簿 (Workbook)" }
+  - { id: d, text: "資料湖 KQL 工作" }
+explanation:
+  correct: "即時串流會持續執行搜捕查詢，並在調查期間出現新的符合項目時發出通知。"
+  wrong:
+    b: "依排程彙總資料。"
+    c: "用於視覺化呈現資料。"
+    d: "用於針對資料湖執行批次工作。"

@@ -1,0 +1,42 @@
+id: az900-q-0011
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A news site runs its API on identical Windows VMs behind a load balancer. During
+  breaking news, CPU on the VMs reaches 90 percent. The team wants Azure to add
+  VMs automatically when CPU is high and remove them when it drops.
+question: >
+  Which option should the team use?
+options:
+  - { id: a, text: "An availability set" }
+  - { id: b, text: "Azure Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "A larger VM size for each existing VM" }
+answer: [b]
+explanation:
+  correct: >
+    Virtual Machine Scale Sets manage a group of load-balanced VMs and can
+    increase or decrease the number of instances automatically, based on demand
+    or a schedule.
+  wrong:
+    a: An availability set spreads VMs across fault and update domains, but it does not add or remove VMs.
+    c: Azure Virtual Desktop delivers desktops and apps to users. It does not scale an API tier.
+    d: Resizing makes each VM bigger. It does not add instances, and it needs a restart.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+    title: What are Virtual Machine Scale Sets? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["scale set"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,31 @@
+id: sc900-q-0052
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public website faces SQL injection and cross-site scripting attempts."
+question: "Which Azure service is designed to block these at the HTTP layer?"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "Network security groups" }
+  - { id: c, text: "Web Application Firewall on Application Gateway or Front Door" }
+  - { id: d, text: "Azure Bastion" }
+answer: [c]
+explanation:
+  correct: "WAF uses managed rules against common web exploits."
+  wrong:
+    a: "Volumetric and protocol floods."
+    b: "Layer 3 and 4 filtering."
+    d: "Admin access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/web-application-firewall/overview
+    title: "What is Azure Web Application Firewall? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["web application firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

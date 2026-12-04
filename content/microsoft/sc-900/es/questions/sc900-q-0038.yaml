@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: es
+scenario: "Los documentos con la etiqueta Altamente confidencial deben seguir cifrados y mostrar una marca de agua aunque se envíen por correo fuera de la empresa."
+question: "¿Qué función aplica esta protección?"
+options:
+  - { id: a, text: "Etiquetas de confidencialidad" }
+  - { id: b, text: "Etiquetas de retención" }
+  - { id: c, text: "Revisiones de acceso" }
+  - { id: d, text: "Grupos de seguridad de red" }
+explanation:
+  correct: "Las etiquetas de confidencialidad clasifican el contenido y pueden aplicar cifrado y marcas que viajan con el archivo."
+  wrong:
+    b: "Controlan la conservación y la eliminación."
+    c: "Gobierno de identidades."
+    d: "Filtrado de red."

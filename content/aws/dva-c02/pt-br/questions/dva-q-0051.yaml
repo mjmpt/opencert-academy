@@ -1,0 +1,16 @@
+id: dva-q-0051
+exam: dva-c02
+lang: pt-br
+scenario: "Uma REST API tem os estágios dev e prod. Cada estágio precisa chamar o alias correspondente do Lambda, sem duas definições de API."
+question: "O que o desenvolvedor deve usar?"
+options:
+  - { id: a, text: "Duas APIs separadas" }
+  - { id: b, text: "Um plano de uso por estágio" }
+  - { id: c, text: "Um template de mapeamento" }
+  - { id: d, text: "Uma variável de estágio no ARN da função da integração" }
+explanation:
+  correct: "As variáveis de estágio funcionam como variáveis de ambiente de um estágio; ${stageVariables.alias} no ARN seleciona o alias de cada estágio."
+  wrong:
+    a: "Funciona, mas duplica as definições."
+    b: "Controla cotas, não integrações."
+    c: "Transforma payloads, não a função de destino."

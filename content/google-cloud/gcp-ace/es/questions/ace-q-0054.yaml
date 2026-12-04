@@ -1,0 +1,16 @@
+id: ace-q-0054
+exam: gcp-ace
+lang: es
+scenario: "Un ingeniero quiere crear una VM desde un script en su portátil."
+question: "¿Qué herramienta está diseñada para esto?"
+options:
+  - { id: a, text: "La CLI de gcloud" }
+  - { id: b, text: "Solo la consola de Cloud" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Los informes de Cloud Billing" }
+explanation:
+  correct: "gcloud gestiona recursos desde la línea de comandos y desde scripts."
+  wrong:
+    b: "No se puede automatizar con scripts."
+    c: "Es una herramienta de análisis."
+    d: "Es para revisar costes."

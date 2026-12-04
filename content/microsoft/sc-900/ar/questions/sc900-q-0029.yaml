@@ -1,0 +1,17 @@
+id: sc900-q-0029
+exam: sc-900
+lang: ar
+scenario: "تريد الشركة إعادة كتابة الروابط الضارة في البريد الإلكتروني والتحقق منها في الوقت الذي ينقر فيه المستخدمون عليها."
+question: "ما هو المنتج الذي يوفر هذه الميزة؟"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+answer: [b]
+explanation:
+  correct: "تتحقق ميزة الروابط الآمنة (Safe Links) في Defender for Office 365 من عناوين URL وقت النقر."
+  wrong:
+    a: "يراقب Active Directory."
+    c: "يجد نقاط ضعف البرمجيات."
+    d: "تصفية الشبكة."

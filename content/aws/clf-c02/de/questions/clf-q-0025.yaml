@@ -1,0 +1,16 @@
+id: clf-q-0025
+exam: clf-c02
+lang: de
+scenario: "Eine Fabrik benötigt eine private Verbindung zu ihrer VPC mit konsistenter Latenz für große tägliche Datenübertragungen. Der Datenverkehr darf nicht über das öffentliche Internet laufen."
+question: "Welche Option erfüllt diese Anforderungen?"
+options:
+  - { id: a, text: "AWS Site-to-Site VPN" }
+  - { id: b, text: "AWS Client VPN" }
+  - { id: c, text: "AWS Direct Connect" }
+  - { id: d, text: "Ein Internet Gateway mit einer öffentlichen IP-Adresse" }
+explanation:
+  correct: "Direct Connect ist eine dedizierte private Netzwerkverbindung zu AWS mit gleichbleibender Bandbreite und Latenz, die nicht über das öffentliche Internet läuft."
+  wrong:
+    a: "Site-to-Site VPN ist zwar verschlüsselt, läuft aber über das Internet, sodass die Leistung schwankt."
+    b: "Client VPN ist für einzelne Benutzer auf ihren Endgeräten gedacht."
+    d: "Ein Internet Gateway nutzt das öffentliche Internet."

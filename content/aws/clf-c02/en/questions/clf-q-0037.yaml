@@ -1,0 +1,36 @@
+id: clf-q-0037
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A company wants to register a domain name, host its DNS records and send users to a
+  backup site if the main site fails a health check.
+question: >
+  Which AWS service does all three?
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+answer: [c]
+explanation:
+  correct: >
+    Route 53 provides domain registration, DNS routing and health checking, including
+    failover routing to a backup endpoint.
+  wrong:
+    a: CloudFront is a CDN; it does not register domains.
+    b: Global Accelerator gives static IPs and routes over the AWS network, but does not host DNS or register domains.
+    d: Load balancers spread traffic within a Region; they do not register domains.
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
+    title: What is Amazon Route 53? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["DNS", "health checking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

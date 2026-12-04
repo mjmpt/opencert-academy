@@ -1,0 +1,31 @@
+id: cissp-q-0086
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Evidence was moved between three people without any record."
+question: "Which requirement for admissibility is weakened?"
+options:
+  - { id: a, text: "Relevance" }
+  - { id: b, text: "Materiality" }
+  - { id: c, text: "Chain of custody, which supports reliability" }
+  - { id: d, text: "The best evidence rule only" }
+answer: [c]
+explanation:
+  correct: "Without documented custody, the evidence's integrity can be challenged."
+  wrong:
+    a: "Unchanged by handling."
+    b: "Unchanged."
+    d: "Chain of custody is the direct problem."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

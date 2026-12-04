@@ -1,0 +1,31 @@
+id: az305-q-0031
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A business says its order system can lose at most 15 minutes of data and must be running again within 2 hours after a regional outage."
+question: "What do these numbers define?"
+options:
+  - { id: a, text: "SLA and SLO" }
+  - { id: b, text: "MTBF and MTTR" }
+  - { id: c, text: "RPO of 15 minutes and RTO of 2 hours" }
+  - { id: d, text: "Backup frequency and retention" }
+answer: [c]
+explanation:
+  correct: "RPO is the maximum acceptable data loss; RTO is the maximum acceptable time to restore service."
+  wrong:
+    a: "Service levels, not recovery objectives."
+    b: "Reliability metrics, not the stated targets."
+    d: "Retention is unrelated to these numbers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery
+    title: "Disaster recovery strategies (Azure Well-Architected Framework)"
+    checked: 2026-11-24
+    expect: ["disaster recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

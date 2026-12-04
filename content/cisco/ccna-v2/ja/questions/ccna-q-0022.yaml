@@ -1,0 +1,16 @@
+id: ccna-q-0022
+exam: ccna-v2
+lang: ja
+scenario: "接続された機器が LLDP に対応しているにもかかわらず、Cisco IOS スイッチで LLDP の隣接機器が表示されません。"
+question: "考えられる修正方法はどれですか。"
+options:
+  - { id: a, text: "lldp run でグローバルに LLDP を有効にする" }
+  - { id: b, text: "cdp run を有効にする" }
+  - { id: c, text: "switchport nonegotiate を設定する" }
+  - { id: d, text: "STP を停止して再度有効にする" }
+explanation:
+  correct: "IOS では LLDP は既定で無効になっていることが多いです。lldp run はそれをグローバルに有効にします。"
+  wrong:
+    b: "CDP では LLDP の隣接機器は表示されません。"
+    c: "LLDP とは無関係です。"
+    d: "無関係です。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0122
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen möchte seine Root-Verschlüsselungsschlüssel in manipulationssicherer Hardware im Rechenzentrum des Anbieters halten, sodass nur das Unternehmen sie nutzen kann."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "Ein dediziertes, nach FIPS 140 validiertes Cloud-HSM" }
+  - { id: b, text: "Eine geteilte Dateifreigabe" }
+  - { id: c, text: "Ein virtuelles TPM in einer Test-VM" }
+  - { id: d, text: "Umgebungsvariablen auf Servern" }
+explanation:
+  correct: "Dedizierte HSMs halten Schlüssel in validierter Hardware unter Kontrolle des Kunden."
+  wrong:
+    b: "Nicht für Schlüssel ausgelegt."
+    c: "Schützt diese VM, nicht Unternehmens-Root-Schlüssel."
+    d: "Offenlegung im Klartext."

@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: ko
+scenario: "회사는 이메일의 악성 링크가 사용자가 클릭하는 순간 다시 쓰이고 검사되기를 원합니다."
+question: "이를 제공하는 제품은 무엇입니까?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365(Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Defender for Office 365의 Safe Links는 클릭하는 시점에 URL을 검사합니다."
+  wrong:
+    a: "Active Directory를 모니터링합니다."
+    c: "소프트웨어의 약점을 찾습니다."
+    d: "네트워크 필터링입니다."

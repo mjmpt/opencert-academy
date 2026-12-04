@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: zh-hant
+scenario: "使用者成功登入，但應用程式顯示「您沒有核准發票的權限。」"
+question: "哪一個程序拒絕了此操作？"
+options:
+  - { id: a, text: "驗證" }
+  - { id: b, text: "授權" }
+  - { id: c, text: "聯合驗證" }
+  - { id: d, text: "稽核" }
+explanation:
+  correct: "授權決定已通過驗證的使用者可以執行哪些操作。"
+  wrong:
+    a: "證明身分已成功。"
+    c: "組織之間的信任關係。"
+    d: "記錄活動。"

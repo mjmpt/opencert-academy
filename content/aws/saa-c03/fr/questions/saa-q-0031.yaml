@@ -1,0 +1,16 @@
+id: saa-q-0031
+exam: saa-c03
+lang: fr
+scenario: "Un catalogue de produits sur RDS MySQL est surchargé par les requêtes de lecture, tandis que les écritures sont faibles."
+question: "Quelle est la solution la plus directe ?"
+options:
+  - { id: a, text: "Activer Multi-AZ" }
+  - { id: b, text: "Augmenter la taille du stockage" }
+  - { id: c, text: "Ajouter des réplicas en lecture et y diriger le trafic de lecture" }
+  - { id: d, text: "Basculer vers le stockage Glacier" }
+explanation:
+  correct: "Les réplicas en lecture déchargent le trafic de lecture de l'instance primaire."
+  wrong:
+    a: "L'instance de secours Multi-AZ d'une instance unique ne traite pas les lectures."
+    b: "La taille du stockage n'augmente pas la capacité de lecture."
+    d: "Ce n'est pas une option de base de données."

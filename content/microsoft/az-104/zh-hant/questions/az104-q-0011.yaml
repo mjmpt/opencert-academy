@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: zh-hant
+scenario: "財務部門希望當某個訂用帳戶的每月支出達到預期金額的 80% 時收到電子郵件。"
+question: "應該建立什麼？"
+options:
+  - { id: a, text: "在成本管理中，建立含有警示門檻的預算" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "資源鎖定" }
+  - { id: d, text: "NSG 規則" }
+explanation:
+  correct: "成本管理中的預算會在實際或預測成本達到門檻時發出警示。"
+  wrong:
+    b: "原則用於控制資源設定。"
+    c: "用於防止變更。"
+    d: "用於網路篩選。"

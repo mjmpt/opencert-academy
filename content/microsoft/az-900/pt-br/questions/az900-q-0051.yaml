@@ -1,0 +1,24 @@
+id: az900-q-0051
+exam: az-900
+lang: pt-br
+scenario: >
+  Depois de vários incidentes de phishing, um banco quer que os funcionários parem
+  de digitar senhas ao entrar no Microsoft Entra ID.
+question: >
+  Quais duas opções são métodos de entrada sem senha? Escolha duas.
+options:
+  - { id: a, text: "Windows Hello for Business" }
+  - { id: b, text: "Chaves de segurança FIDO2" }
+  - { id: c, text: "Uma senha mais longa que muda a cada 30 dias" }
+  - { id: d, text: "Redefinição de senha self-service" }
+  - { id: e, text: "Perguntas de segurança" }
+explanation:
+  correct: >
+    Os métodos sem senha trocam a senha por algo que o usuário tem, como um
+    dispositivo ou uma chave de segurança, combinado com biometria ou PIN. O Windows
+    Hello for Business e as chaves de segurança FIDO2 são opções sem senha do
+    Microsoft Entra ID.
+  wrong:
+    c: "Uma senha mais longa continua sendo uma senha e ainda pode ser roubada por phishing."
+    d: "A redefinição de senha self-service ajuda o usuário a trocar a senha. Ela não a elimina."
+    e: "Perguntas de segurança são um fator de conhecimento fraco, não um método de entrada sem senha."

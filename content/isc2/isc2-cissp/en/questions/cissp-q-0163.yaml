@@ -1,0 +1,31 @@
+id: cissp-q-0163
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Testers are given full network diagrams, source code and admin accounts before a penetration test."
+question: "What kind of test is this?"
+options:
+  - { id: a, text: "Black box" }
+  - { id: b, text: "Gray box" }
+  - { id: c, text: "White box" }
+  - { id: d, text: "Blind red team" }
+answer: [c]
+explanation:
+  correct: "In a white box (full knowledge) test the testers get complete information, which gives the most thorough coverage in the time available."
+  wrong:
+    a: "Testers start with no knowledge."
+    b: "Partial knowledge only."
+    d: "Defenders and testers have little information."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "Penetration testing (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["penetration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0175
+exam: isc2-cissp
+lang: de
+scenario: "Ein Techniker änderte am Freitagabend ohne Genehmigung eine Firewall-Regel, und die Ursache des Ausfalls am Montag ließ sich erst nach Stunden nachvollziehen."
+question: "Welcher Prozess hätte dies verhindert?"
+options:
+  - { id: a, text: "Incident Response" }
+  - { id: b, text: "Schwachstellen-Scanning" }
+  - { id: c, text: "Change Management mit Antrag, Prüfung, Genehmigung und Dokumentation" }
+  - { id: d, text: "Asset-Inventar" }
+explanation:
+  correct: "Change Management verlangt, dass Änderungen beantragt, bewertet, genehmigt, getestet und protokolliert werden, einschließlich eines Rollback-Plans."
+  wrong:
+    a: "Reagiert erst im Nachhinein."
+    b: "Nicht relevant."
+    d: "Erfasst Assets, keine Änderungen."

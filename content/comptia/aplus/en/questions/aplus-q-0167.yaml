@@ -1,0 +1,31 @@
+id: aplus-q-0167
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ransomware encrypted a file server and its backups on a mapped NAS share."
+question: "Which practice would have protected the backups?"
+options:
+  - { id: a, text: "More frequent backups to the same share" }
+  - { id: b, text: "Larger NAS drives" }
+  - { id: c, text: "An offline or immutable off-site copy (3-2-1 rule)" }
+  - { id: d, text: "RAID 1 on the server" }
+answer: [c]
+explanation:
+  correct: "Copies that ransomware cannot reach survive the attack."
+  wrong:
+    a: "Still reachable."
+    b: "Unrelated."
+    d: "Not a backup."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1 Contingency Planning Guide for Federal Information Systems"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

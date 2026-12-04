@@ -1,0 +1,31 @@
+id: sc900-q-0012
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to require MFA only when users sign in from outside the office network, and block access to a payroll app from non-compliant devices."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "Security defaults" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+answer: [b]
+explanation:
+  correct: "Conditional Access policies use signals such as location, device compliance and application to decide grant or block, with requirements like MFA."
+  wrong:
+    a: "Apply one baseline; they cannot target locations and apps this way."
+    c: "Filters network traffic."
+    d: "Controls password strength."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    title: "What is Conditional Access? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["conditional access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

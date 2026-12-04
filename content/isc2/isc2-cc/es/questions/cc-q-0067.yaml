@@ -1,0 +1,16 @@
+id: cc-q-0067
+exam: isc2-cc
+lang: es
+scenario: "Un SIEM genera una alerta cuando una cuenta de administrador inicia sesión a las 03:00 desde el extranjero."
+question: "¿Cuál es la función de este control?"
+options:
+  - { id: a, text: "Preventivo" }
+  - { id: b, text: "Disuasivo" }
+  - { id: c, text: "Detectivo" }
+  - { id: d, text: "Compensatorio" }
+explanation:
+  correct: "Los controles detectivos identifican los eventos durante o después de que ocurren."
+  wrong:
+    a: "No impidió el inicio de sesión."
+    b: "No es visible para el atacante."
+    d: "No sustituye a otro control."

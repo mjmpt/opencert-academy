@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: es
+scenario: "Una de las tres VM detrás de un Standard Load Balancer no recibe tráfico. Las otras dos funcionan."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "El equilibrador de carga es de SKU Básico" }
+  - { id: b, text: "La VM tiene un bloqueo CanNotDelete" }
+  - { id: c, text: "La IP del frontal es privada" }
+  - { id: d, text: "La VM no supera la sonda de estado" }
+explanation:
+  correct: "Las instancias que fallan la sonda de estado se sacan de la rotación; revise el puerto o la ruta de la sonda y las reglas de NSG."
+  wrong:
+    a: "El SKU es Estándar."
+    b: "Los bloqueos no afectan al tráfico."
+    c: "Afectaría a todas las VM."

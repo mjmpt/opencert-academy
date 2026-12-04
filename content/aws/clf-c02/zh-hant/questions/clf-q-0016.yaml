@@ -1,0 +1,16 @@
+id: clf-q-0016
+exam: clf-c02
+lang: zh-hant
+scenario: "一個生產環境的 S3 儲存貯體在週六被刪除。資安團隊需要知道是哪一個身分發出了這項呼叫，以及來自哪一個 IP 位址。"
+question: "哪一項 AWS 服務會記錄這項資訊？"
+options:
+  - { id: a, text: "Amazon CloudWatch 指標" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "CloudTrail 會記錄 API 呼叫的身分、時間、來源 IP 與參數，這正是調查刪除事件所需要的資訊。"
+  wrong:
+    a: "CloudWatch 指標衡量效能，而不是誰呼叫了 API。"
+    b: "AWS Config 記錄資源的組態歷史，以及是否符合規則。"
+    d: "Inspector 掃描的是軟體弱點。"

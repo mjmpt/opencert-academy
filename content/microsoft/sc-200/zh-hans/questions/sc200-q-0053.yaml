@@ -1,0 +1,16 @@
+id: sc200-q-0053
+exam: sc-200
+lang: zh-hans
+scenario: "新闻报道了一起新的勒索软件活动。SOC 希望获取分析报告、相关指标，以及哪些自有设备存在暴露风险的视图。"
+question: "他们应该查看哪里？"
+options:
+  - { id: a, text: "Defender XDR 中的 Threat analytics" }
+  - { id: b, text: "Purview Audit" }
+  - { id: c, text: "Azure Policy 合规性" }
+  - { id: d, text: "Sentinel 自动化规则" }
+explanation:
+  correct: "Threat analytics 提供关于威胁的分析报告，其中包含受影响资产、暴露情况和建议采取的措施。"
+  wrong:
+    b: "Purview Audit 用于搜索审计活动。"
+    c: "Azure Policy 合规性显示资源的策略状态。"
+    d: "Sentinel 自动化规则用于处理事件工作流。"

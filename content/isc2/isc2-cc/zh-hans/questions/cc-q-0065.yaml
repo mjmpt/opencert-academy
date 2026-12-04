@@ -1,0 +1,16 @@
+id: cc-q-0065
+exam: isc2-cc
+lang: zh-hans
+scenario: "一个组织希望采用一个自愿性的结果框架，该框架涵盖治理（Govern）、识别（Identify）、保护（Protect）、检测（Detect）、响应（Respond）和恢复（Recover）。"
+question: "该组织应使用什么？"
+options:
+  - { id: a, text: "一项法规" }
+  - { id: b, text: "NIST 网络安全框架（CSF）" }
+  - { id: c, text: "一项规程" }
+  - { id: d, text: "访问控制列表" }
+explanation:
+  correct: "NIST 网络安全框架（CSF）将网络安全成果组织为六大核心职能。"
+  wrong:
+    a: "法规属于强制性法律。"
+    c: "规程是具体的任务操作步骤。"
+    d: "访问控制列表用于定义对对象的权限。"

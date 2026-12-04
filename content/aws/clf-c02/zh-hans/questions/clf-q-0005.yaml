@@ -1,0 +1,16 @@
+id: clf-q-0005
+exam: clf-c02
+lang: zh-hans
+scenario: "一个订单系统运行在单个数据库实例上。上个月该实例发生故障时，商店停机了四个小时，直到有人从备份恢复。"
+question: "这主要涉及哪个 Well-Architected 支柱，它建议做出什么改进？"
+options:
+  - { id: a, text: "安全性：对静态数据库进行加密" }
+  - { id: b, text: "可靠性：在第二个可用区运行备用实例并实现自动故障转移" }
+  - { id: c, text: "性能效率：迁移到更大的实例类型" }
+  - { id: d, text: "成本优化：为数据库购买 Savings Plan" }
+explanation:
+  correct: "从故障中自动恢复属于可靠性（Reliability）支柱。Multi-AZ 备用实例消除了单点故障。"
+  wrong:
+    a: "加密可以保护数据，但无法在实例故障时保持商店继续运行。"
+    c: "更大的实例仍然是单个实例，依然会发生故障。"
+    d: "Savings Plan 可以降低价格，但不能减少停机时间。"

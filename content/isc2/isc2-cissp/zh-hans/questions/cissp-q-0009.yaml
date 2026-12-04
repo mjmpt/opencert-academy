@@ -1,0 +1,16 @@
+id: cissp-q-0009
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名员工在公司笔记本电脑上播放游戏视频，违反了内部可接受使用政策。没有任何法律被违反。"
+question: "哪一种调查类型适用？"
+options:
+  - { id: a, text: "刑事" }
+  - { id: b, text: "民事" }
+  - { id: c, text: "行政" }
+  - { id: d, text: "监管" }
+explanation:
+  correct: "行政调查针对内部政策违规行为，并导致内部纪律处分。"
+  wrong:
+    a: "没有怀疑存在犯罪行为。"
+    b: "不涉及当事方之间的诉讼。"
+    d: "不涉及任何监管机构。"

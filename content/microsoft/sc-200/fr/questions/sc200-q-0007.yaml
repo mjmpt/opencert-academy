@@ -1,0 +1,16 @@
+id: sc200-q-0007
+exam: sc-200
+lang: fr
+scenario: "Chaque nouvel incident Sentinel créé par une règle d'analyse précise doit être attribué à l'équipe identité et recevoir une balise, sans aucun code."
+question: "Que doit créer l'analyste ?"
+options:
+  - { id: a, text: "Une règle d'automatisation déclenchée à la création d'un incident" }
+  - { id: b, text: "Un playbook construit dans Logic Apps" }
+  - { id: c, text: "Une liste de surveillance (watchlist)" }
+  - { id: d, text: "Un classeur" }
+explanation:
+  correct: "Les règles d'automatisation peuvent attribuer un responsable, modifier le statut et ajouter des balises à la création d'un incident, et appeler des playbooks pour les tâches plus complexes."
+  wrong:
+    b: "Cela fonctionne, mais exige une Logic App pour une tâche que les règles d'automatisation gèrent nativement."
+    c: "Elle contient des données de référence."
+    d: "Il visualise des données."

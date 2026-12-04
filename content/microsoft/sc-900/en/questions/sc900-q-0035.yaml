@@ -1,0 +1,31 @@
+id: sc900-q-0035
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data protection officer asks whether Microsoft uses the content of the company's emails to target advertising."
+question: "Which Microsoft privacy principle addresses this?"
+options:
+  - { id: a, text: "Transparency" }
+  - { id: b, text: "Benefits to you" }
+  - { id: c, text: "No content-based targeting" }
+  - { id: d, text: "Strong legal protections" }
+answer: [c]
+explanation:
+  correct: "Microsoft's principle of no content-based targeting states it does not use customer content such as email or chat for advertising."
+  wrong:
+    a: "About being clear on data use."
+    b: "About data use benefiting the customer."
+    d: "About respecting privacy laws."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/get-started-with-service-trust-portal
+    title: "Get started with the Microsoft Service Trust Portal (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["service trust portal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az305-q-0006
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users sign in to Microsoft 365 and Azure apps. Security wants MFA for all users but only when risk is detected or when they access admin portals."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access policies with risk and app conditions" }
+  - { id: b, text: "Per-user MFA for everyone at all times" }
+  - { id: c, text: "Password expiry every 30 days" }
+  - { id: d, text: "Security defaults only" }
+answer: [a]
+explanation:
+  correct: "Conditional Access applies controls such as MFA based on conditions like sign-in risk, application and location."
+  wrong:
+    b: "Works but ignores the condition-based requirement."
+    c: "Does not provide MFA."
+    d: "Not configurable per condition."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    title: "What is Conditional Access? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["conditional access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

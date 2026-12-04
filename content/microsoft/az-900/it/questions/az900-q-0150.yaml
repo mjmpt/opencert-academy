@@ -1,0 +1,16 @@
+id: az900-q-0150
+exam: az-900
+lang: it
+scenario: "Un proprietario (Owner) tenta di eliminare un gruppo di risorse che presenta un blocco CanNotDelete."
+question: "Cosa accade?"
+options:
+  - { id: a, text: "I proprietari ignorano i blocchi" }
+  - { id: b, text: "Il gruppo viene eliminato automaticamente dopo 7 giorni" }
+  - { id: c, text: "Vengono eliminate solo le risorse prive di tag" }
+  - { id: d, text: "L'eliminazione fallisce finché qualcuno con i permessi necessari non rimuove il blocco" }
+explanation:
+  correct: "I blocchi si applicano a tutti gli utenti, inclusi i proprietari, e devono essere rimossi preventivamente."
+  wrong:
+    a: "I blocchi si applicano a chiunque."
+    b: "Nessun ritardo di questo tipo."
+    c: "Non è il funzionamento dei blocchi."

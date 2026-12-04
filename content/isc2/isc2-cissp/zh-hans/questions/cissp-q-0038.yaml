@@ -1,0 +1,16 @@
+id: cissp-q-0038
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一套架构信任来自企业内网的任何请求，而不检查身份。"
+question: "哪种模型可以消除这种隐含的信任？"
+options:
+  - { id: a, text: "仅依赖边界的安全" }
+  - { id: b, text: "通过隐蔽实现安全" }
+  - { id: c, text: "零信任" }
+  - { id: d, text: "开放访问" }
+explanation:
+  correct: "零信任会对每个请求进行身份验证和授权，无论其来自哪个网络位置。"
+  wrong:
+    a: "这正是当前存在的问题。"
+    b: "隐藏设计并不能验证请求。"
+    d: "恰恰相反。"

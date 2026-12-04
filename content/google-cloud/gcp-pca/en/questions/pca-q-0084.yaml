@@ -1,0 +1,31 @@
+id: pca-q-0084
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer requests a recent penetration test of the company's application on Google Cloud."
+question: "What applies to penetration testing on Google Cloud?"
+options:
+  - { id: a, text: "It is forbidden" }
+  - { id: b, text: "Test any Google Cloud project you can reach" }
+  - { id: c, text: "Only Google can test" }
+  - { id: d, text: "Customers may test their own projects following Google Cloud's terms and acceptable use rules" }
+answer: [d]
+explanation:
+  correct: "You can test your own resources within the terms; scope and rules of engagement must be agreed."
+  wrong:
+    a: "Customers may test their own resources."
+    b: "Only your own resources."
+    c: "Customers commission their own tests."
+sources:
+  - url: https://support.google.com/cloud/answer/6262505
+    title: "Cloud security FAQ: penetration testing (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["penetration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

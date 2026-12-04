@@ -1,0 +1,16 @@
+id: aif-q-0080
+exam: aif-c01
+lang: es
+scenario: "Una empresa ajusta un modelo fundacional con sus propios datos en Amazon Bedrock y construye una aplicación sobre él. El equipo de gobernanza usa la Generative AI Security Scoping Matrix para clasificarla."
+question: "¿Qué alcance se aplica?"
+options:
+  - { id: a, text: "Aplicación de consumo" }
+  - { id: b, text: "Modelos ajustados" }
+  - { id: c, text: "Aplicación empresarial" }
+  - { id: d, text: "Modelos entrenados por usted" }
+explanation:
+  correct: "Personalizar un FM existente con sus propios datos sitúa la solución en el alcance de modelos ajustados, que añade responsabilidad sobre los datos de entrenamiento y el modelo personalizado."
+  wrong:
+    a: "Eso es usar un servicio público de IA generativa."
+    c: "Eso es una aplicación empresarial de terceros con funciones de IA generativa."
+    d: "Eso significa entrenar un modelo desde cero."

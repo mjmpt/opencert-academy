@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: zh-hans
+scenario: "设备上的自动调查将某个可疑文件列为证据，裁定结果为“suspicious”，并且存在一项挂起的修复操作。"
+question: "分析师应在哪里批准或拒绝该修复操作？"
+options:
+  - { id: a, text: "在设备的组策略中" }
+  - { id: b, text: "在操作中心（Action center）中" }
+  - { id: c, text: "在 Purview Audit 中" }
+  - { id: d, text: "在工作簿库中" }
+explanation:
+  correct: "来自自动调查的挂起修复操作需要在操作中心（Action center）中批准或拒绝。"
+  wrong:
+    a: "与修复审批无关。"
+    c: "用于活动搜索。"
+    d: "用于数据可视化。"

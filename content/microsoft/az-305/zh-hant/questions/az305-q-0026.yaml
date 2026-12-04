@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: zh-hant
+scenario: "每晚都必須將內部部署 SQL Server、SaaS CRM 與 CSV 檔案中的資料複製並轉換到資料湖。"
+question: "哪一項服務最適合？"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory（或 Fabric 管線）" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Data Factory 管線會依排程複製並轉換資料，並支援大量連接器；對於內部部署來源，則可使用自裝載整合執行階段。"
+  wrong:
+    a: "這是事件路由。"
+    c: "這是訊息傳遞。"
+    d: "這是系統管理存取。"

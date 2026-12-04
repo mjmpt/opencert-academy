@@ -1,0 +1,31 @@
+id: aif-q-0020
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to store embeddings for a RAG application and already runs Aurora PostgreSQL."
+question: "Which option lets them keep vectors in their existing database?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Aurora PostgreSQL with the pgvector extension" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Translate" }
+answer: [b]
+explanation:
+  correct: "Aurora PostgreSQL supports vector storage and similarity search with pgvector, and can serve as a vector store."
+  wrong:
+    a: "Polly is text to speech."
+    c: "CloudTrail logs API calls."
+    d: "Translate converts languages."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+    title: "Aurora PostgreSQL as a vector database (pgvector)"
+    checked: 2026-11-22
+    expect: ["pgvector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

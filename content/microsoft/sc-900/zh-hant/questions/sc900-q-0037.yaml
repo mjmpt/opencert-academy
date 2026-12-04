@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: zh-hant
+scenario: "董事會在 Compliance Manager 中看到合規分數為 78%。"
+question: "這個分數代表什麼？"
+options:
+  - { id: a, text: "組織已通過該法規的合規認證" }
+  - { id: b, text: "它衡量改善行動的完成進度" }
+  - { id: c, text: "78% 的使用者完成了訓練" }
+  - { id: d, text: "78% 的裝置狀況良好" }
+explanation:
+  correct: "合規分數反映改善行動的完成進度，並依行動類型加權；它無法保證符合法律要求。"
+  wrong:
+    a: "此分數不是認證。"
+    c: "這不是它所衡量的項目。"
+    d: "那會是裝置指標。"

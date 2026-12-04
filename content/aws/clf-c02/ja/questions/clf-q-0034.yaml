@@ -1,0 +1,16 @@
+id: clf-q-0034
+exam: clf-c02
+lang: ja
+scenario: "ある製品カタログページでは、同じ低速なデータベースクエリが1分間に何千回も実行されています。"
+question: "結果をメモリ内に保持してデータベースの負荷を軽減できるサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "ElastiCacheはインメモリキャッシュです。頻繁に実行されるクエリの結果をそこに保存することで、応答時間とデータベース負荷を削減できます。"
+  wrong:
+    b: "EBSはEC2用のブロックストレージであり、クエリ結果のキャッシュレイヤーではありません。"
+    c: "DMSはデータベースを移行するサービスです。"
+    d: "AthenaはS3上のファイルに対してSQLを実行するサービスです。"

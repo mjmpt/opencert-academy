@@ -1,0 +1,16 @@
+id: aplus-q-0141
+exam: aplus
+lang: de
+scenario: "Ein Techniker plant, eine Schachtel USB-Sticks zu entmagnetisieren."
+question: "Wo liegt das Problem?"
+options:
+  - { id: a, text: "Das Entmagnetisieren dauert zu lange" }
+  - { id: b, text: "Das Entmagnetisieren erfordert Internetzugang" }
+  - { id: c, text: "Das Entmagnetisieren funktioniert nur bei optischen Medien" }
+  - { id: d, text: "Das Entmagnetisieren löscht keinen Flash-Speicher; schreddern Sie sie stattdessen" }
+explanation:
+  correct: "Entmagnetisierung wirkt sich nur auf magnetische Medien aus."
+  wrong:
+    a: "Nicht das Problem."
+    b: "Nicht zutreffend."
+    c: "Falsch."

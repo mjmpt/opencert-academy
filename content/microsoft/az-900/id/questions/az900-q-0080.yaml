@@ -1,0 +1,16 @@
+id: az900-q-0080
+exam: az-900
+lang: id
+scenario: "Seorang admin ingin menyebarkan dan mengelola sumber daya dari portal, CLI, API, atau templat, dan mendapatkan pemberitahuan tentang metrik."
+question: "Manfaat awan apakah ini?"
+options:
+  - { id: a, text: "Kemampuan pengelolaan (manageability)" }
+  - { id: b, text: "Keandalan" }
+  - { id: c, text: "Prediktabilitas" }
+  - { id: d, text: "Skalabilitas" }
+explanation:
+  correct: "Kemampuan pengelolaan mencakup pengelolaan awan (penskalaan, pemantauan, templat) dan pengelolaan di dalam awan (portal, CLI, API)."
+  wrong:
+    b: "Tentang pemulihan dari kegagalan."
+    c: "Tentang peramalan."
+    d: "Tentang kapasitas."

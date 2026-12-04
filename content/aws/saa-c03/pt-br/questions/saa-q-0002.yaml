@@ -1,0 +1,16 @@
+id: saa-q-0002
+exam: saa-c03
+lang: pt-br
+scenario: "Uma empresa usa o AWS Organizations. A segurança quer garantir que ninguém em nenhuma conta-membro, nem os administradores das contas, consiga parar o registro do CloudTrail."
+question: "O que o arquiteto deve usar?"
+options:
+  - { id: a, text: "Uma política do IAM anexada a cada administrador" }
+  - { id: b, text: "Um limite de permissões em cada função" }
+  - { id: c, text: "Uma política de controle de serviço que nega cloudtrail:StopLogging, anexada às unidades organizacionais" }
+  - { id: d, text: "Uma regra do AWS Config que alerta sobre trilhas paradas" }
+explanation:
+  correct: "As SCPs definem o máximo de permissões das contas da organização, e um deny explícito vale para todos os principais dessas contas."
+  wrong:
+    a: "Os administradores poderiam alterá-la ou removê-la."
+    b: "Limites são por identidade e fáceis de esquecer."
+    d: "Isso detecta, mas não impede."

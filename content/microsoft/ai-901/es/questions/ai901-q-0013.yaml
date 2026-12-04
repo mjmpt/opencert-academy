@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: es
+scenario: "Una aplicación de almacén debe localizar cada caja en una foto y dibujar un rectángulo alrededor de cada una."
+question: "¿Qué técnica de visión artificial encaja?"
+options:
+  - { id: a, text: "Clasificación de imágenes" }
+  - { id: b, text: "Detección de objetos" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "Generación de imágenes" }
+explanation:
+  correct: "La detección de objetos identifica los objetos y sus posiciones con cuadros delimitadores."
+  wrong:
+    a: "Clasifica la imagen entera, sin posiciones."
+    c: "Lee texto."
+    d: "Crea imágenes nuevas."

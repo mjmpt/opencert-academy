@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: fr
+scenario: "Une application de navigation doit lire les instructions à voix haute avec une voix naturelle, et contrôler les pauses et la prononciation des noms de rues."
+question: "Quelle capacité convient ?"
+options:
+  - { id: a, text: "Reconnaissance vocale" }
+  - { id: b, text: "Analyse du sentiment" }
+  - { id: c, text: "Détection d'objets" }
+  - { id: d, text: "Synthèse vocale avec SSML" }
+explanation:
+  correct: "La synthèse vocale d'Azure Speech produit des voix neuronales, et SSML contrôle les pauses, le débit et la prononciation."
+  wrong:
+    a: "Convertit l'audio en texte."
+    b: "Analyse les opinions."
+    c: "Repère des objets dans les images."

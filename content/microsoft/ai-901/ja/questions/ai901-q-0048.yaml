@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: ja
+scenario: "エージェントは、店舗がアップロードした 40 ページのサービス マニュアルに基づいて質問に答える必要があります。"
+question: "エージェントに追加すべきツールはどれですか。"
+options:
+  - { id: a, text: "Code interpreter" }
+  - { id: b, text: "画像生成" }
+  - { id: c, text: "音声テキスト変換" }
+  - { id: d, text: "File search" }
+explanation:
+  correct: "File search は、エージェントの回答をアップロードされた文書に基づかせます。"
+  wrong:
+    a: "コードを実行します。"
+    b: "画像を作成します。"
+    c: "音声用です。"

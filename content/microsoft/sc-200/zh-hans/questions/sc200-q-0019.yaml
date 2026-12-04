@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: zh-hans
+scenario: "必须将来自 40 个订阅的 Azure 活动日志发送到 Sentinel 工作区，包括之后新创建的订阅。"
+question: "最佳方法是什么？"
+options:
+  - { id: a, text: "手动配置每个订阅" }
+  - { id: b, text: "使用工作簿" }
+  - { id: c, text: "分配一条用于部署诊断设置的 Azure Policy，以将活动日志发送到工作区" }
+  - { id: d, text: "在 VM 上安装 AMA" }
+explanation:
+  correct: "诊断设置将活动日志发送到工作区，而 Azure Policy 可以大规模应用这些设置，包括自动应用于新订阅。"
+  wrong:
+    a: "会遗漏新订阅。"
+    b: "工作簿不负责收集数据。"
+    d: "活动日志并非由代理收集。"

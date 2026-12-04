@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: zh-hans
+scenario: "一个组织对某些工作负载使用 Azure，对其他工作负载使用 AWS，由两个团队分别进行管理。"
+question: "哪个术语描述了这种情况？"
+options:
+  - { id: a, text: "私有云" }
+  - { id: b, text: "混合云" }
+  - { id: c, text: "多云" }
+  - { id: d, text: "边缘计算" }
+explanation:
+  correct: "多云是指使用多个公共云提供商。"
+  wrong:
+    a: "两者都不是该组织自己的基础设施。"
+    b: "混合云是指公共云加私有云。"
+    d: "关于处理位置，而不是提供商。"

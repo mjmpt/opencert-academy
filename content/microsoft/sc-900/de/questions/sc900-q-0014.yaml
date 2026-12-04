@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: de
+scenario: "Helpdesk-Mitarbeitende müssen Passwörter für reguläre Benutzende zurücksetzen, dürfen aber keine anderen Mandanteneinstellungen ändern."
+question: "Welcher Ansatz folgt dem Prinzip der minimalen Rechte?"
+options:
+  - { id: a, text: "Global Administrator zuweisen" }
+  - { id: b, text: "Security Administrator zuweisen" }
+  - { id: c, text: "Die Rolle Helpdesk Administrator zuweisen" }
+  - { id: d, text: "Ein Administratorkonto teilen" }
+explanation:
+  correct: "Integrierte Rollen von Microsoft Entra gewähren nur die benötigten Berechtigungen; Helpdesk Administrator kann Passwörter für Nicht-Administratoren zurücksetzen."
+  wrong:
+    a: "Viel zu weitreichender Zugriff."
+    b: "Nicht für Passwortzurücksetzungen vorgesehen."
+    d: "Hebt die Nachvollziehbarkeit auf."

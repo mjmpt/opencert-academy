@@ -1,0 +1,16 @@
+id: ccsp-q-0060
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一位隐私官必须查明客户个人数据在应用、SaaS CRM、分析提供商与海外客服中心之间流转的每一个环节。"
+question: "哪份制品最有帮助？"
+options:
+  - { id: a, text: "网络 IP 地址规划表" }
+  - { id: b, text: "展示系统、传输路径与位置的数据流图" }
+  - { id: c, text: "防火墙规则列表" }
+  - { id: d, text: "CMDB 硬件资产清单" }
+explanation:
+  correct: "数据流图展示了数据在何处创建、存储和发送，包括跨境传输。"
+  wrong:
+    a: "展示的是地址分配，而非数据流向。"
+    c: "展示的是允许的流量，而非数据类型。"
+    d: "展示的是资产本身，而非个人数据的流动。"

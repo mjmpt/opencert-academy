@@ -1,0 +1,16 @@
+id: aplus-q-0082
+exam: aplus
+lang: de
+scenario: "Ein Laptop mit starkem WLAN-Signal erhält eine 169.254.x.x-Adresse. Andere Laptops mit derselben SSID funktionieren."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Falscher WLAN-Kanal" }
+  - { id: b, text: "Defekte WLAN-Antenne" }
+  - { id: c, text: "DNS-Server ausgefallen" }
+  - { id: d, text: "Der DHCP-Bereich ist erschöpft oder die Lease ist fehlgeschlagen" }
+explanation:
+  correct: "APIPA bedeutet, dass DHCP fehlgeschlagen ist; prüfen Sie den Bereich und die Lease."
+  wrong:
+    a: "Signal ist stark."
+    b: "Signal ist stark."
+    c: "Würde kein APIPA verursachen."

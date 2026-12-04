@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: zh-hans
+scenario: "一个公共网站必须具备增强的、经过调优的缓解措施、攻击指标，并在发生大容量攻击时能够获得快速响应支持。"
+question: "应该启用什么？"
+options:
+  - { id: a, text: "仅基础架构保护" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection（Network Protection 或 IP Protection 层级）" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "付费的 DDoS Protection 层级增加了经过调优的缓解措施、遥测和警报以及快速响应支持。"
+  wrong:
+    a: "自动提供，但没有经过调优的保护、指标和支持。"
+    b: "用于远程管理员访问。"
+    d: "用于身份风险检测。"

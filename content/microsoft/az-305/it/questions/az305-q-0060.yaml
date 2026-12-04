@@ -1,0 +1,16 @@
+id: az305-q-0060
+exam: az-305
+lang: it
+scenario: "Un livello di cache TCP interno in una regione richiede che il traffico sia distribuito tra istanze con ridondanza di zona e con latenza molto bassa."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Un Azure Load Balancer Standard interno" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+explanation:
+  correct: "Un Load Balancer Standard interno distribuisce il traffico TCP all'interno di una regione e supporta la ridondanza di zona."
+  wrong:
+    b: "Servizio HTTP globale."
+    c: "Instradamento DNS."
+    d: "Gateway API per HTTP."

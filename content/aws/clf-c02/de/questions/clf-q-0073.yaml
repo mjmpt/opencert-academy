@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: de
+scenario: "Eine Social-Media-App möchte Freunde empfehlen, indem sie Personen findet, die mehrere gemeinsame Verbindungen, Gruppen und Veranstaltungen teilen."
+question: "Welcher Datenbankservice ist für diese Art von Beziehungsabfragen ausgelegt?"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptune ist eine Graphdatenbank für stark vernetzte Daten wie soziale Netzwerke und Betrugsringe."
+  wrong:
+    a: "Schlüssel-Wert-Zugriff über Schlüssel, keine Beziehungstraversierung."
+    b: "Ein In-Memory-Cache."
+    d: "Relationale Joins werden bei tiefen Beziehungsabfragen langsam und komplex."

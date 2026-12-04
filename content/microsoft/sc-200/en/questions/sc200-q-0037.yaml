@@ -1,0 +1,31 @@
+id: sc200-q-0037
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigation spans several incidents that belong to the same intrusion, and the SOC wants one record with tasks, owner and evidence."
+question: "What should the analyst use?"
+options:
+  - { id: a, text: "A watchlist" }
+  - { id: b, text: "A summary rule" }
+  - { id: c, text: "An analytics rule" }
+  - { id: d, text: "Case management, grouping the incidents into a case" }
+answer: [d]
+explanation:
+  correct: "Case management lets analysts link related incidents into a case and track tasks, owners and evidence."
+  wrong:
+    a: "Reference data."
+    b: "Data aggregation."
+    c: "Detection."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/investigate-cases
+    title: "Investigate incidents in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["incident", "investigat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

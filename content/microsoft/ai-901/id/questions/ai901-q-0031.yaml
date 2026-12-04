@@ -1,0 +1,16 @@
+id: ai901-q-0031
+exam: ai-901
+lang: id
+scenario: "Asisten perekrutan menentukan peringkat kandidat. Pengujian menunjukkan bahwa asisten tersebut memberikan peringkat yang lebih rendah bagi wanita untuk peran teknik dengan kualifikasi serupa."
+question: "Prinsip AI yang bertanggung jawab mana yang paling terkena dampaknya?"
+options:
+  - { id: a, text: "Transparansi" }
+  - { id: b, text: "Keadilan" }
+  - { id: c, text: "Inklusivitas" }
+  - { id: d, text: "Keandalan dan keamanan" }
+explanation:
+  correct: "Memperlakukan orang yang serupa secara berbeda berdasarkan kelompok merupakan masalah keadilan."
+  wrong:
+    a: "Tentang pemahaman sistem."
+    c: "Tentang kegunaan bagi semua orang."
+    d: "Tentang pengoperasian yang benar dan aman."

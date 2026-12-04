@@ -1,0 +1,16 @@
+id: ace-q-0005
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma equipe configurou um alerta de orçamento em um projeto sandbox, mas o gasto passou de 100% durante um fim de semana."
+question: "Como parar o gasto automaticamente quando o orçamento for ultrapassado?"
+options:
+  - { id: a, text: "Definir o limite do orçamento em 200%" }
+  - { id: b, text: "Remover todos os papéis do IAM" }
+  - { id: c, text: "Enviar as notificações do orçamento ao Pub/Sub e disparar uma função que desativa o faturamento ou para os recursos" }
+  - { id: d, text: "Excluir a conta de faturamento" }
+explanation:
+  correct: "Orçamentos só notificam; notificações programáticas pelo Pub/Sub podem disparar uma automação que limita o gasto."
+  wrong:
+    a: "Orçamentos nunca param o gasto sozinhos."
+    b: "Recursos ligados continuam cobrando."
+    d: "Afeta todos os projetos vinculados."

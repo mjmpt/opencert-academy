@@ -1,0 +1,31 @@
+id: sc200-q-0029
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Indicators from threat intelligence feeds are in Sentinel, and the team wants alerts when any indicator appears in firewall or DNS logs."
+question: "Which rule type fits?"
+options:
+  - { id: a, text: "A threat intelligence analytics rule that matches indicators against log data" }
+  - { id: b, text: "An NRT rule with hard-coded IPs" }
+  - { id: c, text: "An automation rule" }
+  - { id: d, text: "A summary rule" }
+answer: [a]
+explanation:
+  correct: "Threat intelligence rules match ingested indicators with event data and raise alerts on matches."
+  wrong:
+    b: "Hard to maintain; ignores the indicator store."
+    c: "Does not detect."
+    d: "Aggregates data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence
+    title: "Threat intelligence in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["threat intelligence", "indicators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

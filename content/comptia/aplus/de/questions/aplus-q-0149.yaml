@@ -1,0 +1,16 @@
+id: aplus-q-0149
+exam: aplus
+lang: de
+scenario: "Ein Benutzer meldet sich an und sieht einen leeren Desktop mit einer Meldung über ein temporäres Profil."
+question: "Was ist die wahrscheinliche Ursache?"
+options:
+  - { id: a, text: "Niedriger Tonerstand" }
+  - { id: b, text: "Falsche Zeitzone" }
+  - { id: c, text: "Änderung des WLAN-Passworts" }
+  - { id: d, text: "Das Benutzerprofil konnte nicht geladen werden" }
+explanation:
+  correct: "Windows lädt ein temporäres Profil, wenn das eigentliche Profil nicht geladen werden kann."
+  wrong:
+    a: "Unzusammenhängend."
+    b: "Unzusammenhängend."
+    c: "Unzusammenhängend."

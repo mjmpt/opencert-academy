@@ -1,0 +1,16 @@
+id: aif-q-0041
+exam: aif-c01
+lang: es
+scenario: "Un modelo alcanza un 99% de exactitud con sus datos de entrenamiento, pero solo un 71% con datos nuevos que no ha visto."
+question: "¿Cuál es el problema más probable?"
+options:
+  - { id: a, text: "Sobreajuste" }
+  - { id: b, text: "Subajuste" }
+  - { id: c, text: "Deriva de datos" }
+  - { id: d, text: "Alucinación" }
+explanation:
+  correct: "Un rendimiento alto con los datos de entrenamiento y mucho menor con datos no vistos significa que el modelo memorizó los datos de entrenamiento en lugar de generalizar: sobreajuste."
+  wrong:
+    b: "Un modelo subajustado también funciona mal con los datos de entrenamiento."
+    c: "La deriva ocurre después del despliegue, cuando cambian los datos de producción; esta brecha aparece en el momento de la evaluación."
+    d: "La alucinación describe modelos generativos que producen contenido sin respaldo, no una brecha en una clasificación."

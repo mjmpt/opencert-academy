@@ -1,0 +1,31 @@
+id: cissp-q-0138
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Confidential paper reports are left on a shared printer every day."
+question: "Which handling control best addresses this?"
+options:
+  - { id: a, text: "Secure print release that prints only when the user badges at the printer" }
+  - { id: b, text: "Encrypting the file share" }
+  - { id: c, text: "Longer retention periods" }
+  - { id: d, text: "Removing labels from reports" }
+answer: [a]
+explanation:
+  correct: "Handling requirements cover printed output too. Pull printing keeps documents in the queue until the owner is present."
+  wrong:
+    b: "The problem is the paper output."
+    c: "Unrelated."
+    d: "Labels help handling."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_label
+    title: "Security label (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["label"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

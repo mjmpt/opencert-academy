@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: zh-hans
+scenario: "一家公司想要一个助手，能够自行创建支持工单、在另一个系统中查询订单状态并给客户发送电子邮件。"
+question: "这属于哪种 AI 工作负载？"
+options:
+  - { id: a, text: "文本分析" }
+  - { id: b, text: "智能体 AI" }
+  - { id: c, text: "计算机视觉" }
+  - { id: d, text: "语音合成" }
+explanation:
+  correct: "智能体 AI 会规划步骤，并使用工具采取行动来实现目标。"
+  wrong:
+    a: "这是从文本中提取含义。"
+    c: "这是处理图像。"
+    d: "这是生成语音音频。"

@@ -1,0 +1,16 @@
+id: az900-q-0071
+exam: az-900
+lang: de
+scenario: "Ein Finanzvorstand möchte keine Server mehr alle fünf Jahre kaufen und stattdessen die Ausgaben auf monatliche Betriebskosten verlagern."
+question: "Welche Art von Ausgaben wird im verbrauchsbasierten Modell der Cloud hauptsächlich verwendet?"
+options:
+  - { id: a, text: "Investitionsausgaben (CapEx)" }
+  - { id: b, text: "Abschreibung eigener Hardware" }
+  - { id: c, text: "Betriebsausgaben (OpEx)" }
+  - { id: d, text: "Aufgeschobene Wartung" }
+explanation:
+  correct: "Verbrauchsbasierte Cloud-Dienste sind Betriebsausgaben, die nach tatsächlicher Nutzung bezahlt werden."
+  wrong:
+    a: "Vorausbezahlte Ausgaben für physische Vermögenswerte."
+    b: "Gilt für gekaufte Vermögenswerte."
+    d: "Kein Kostenmodell."

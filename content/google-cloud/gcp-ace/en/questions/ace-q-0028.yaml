@@ -1,0 +1,31 @@
+id: ace-q-0028
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer accidentally overwrote important files in a bucket."
+question: "Which feature would have allowed restoring the previous files?"
+options:
+  - { id: a, text: "Object Versioning" }
+  - { id: b, text: "Uniform bucket-level access" }
+  - { id: c, text: "Signed URLs" }
+  - { id: d, text: "Autoclass" }
+answer: [a]
+explanation:
+  correct: "With Object Versioning, overwritten and deleted objects are kept as noncurrent versions and can be restored."
+  wrong:
+    b: "Controls permissions."
+    c: "Temporary access links."
+    d: "Moves objects between classes."
+sources:
+  - url: https://cloud.google.com/storage/docs/object-versioning
+    title: "Object Versioning (Cloud Storage)"
+    checked: 2026-11-22
+    expect: ["versioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

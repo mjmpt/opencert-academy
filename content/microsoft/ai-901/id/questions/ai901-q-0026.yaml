@@ -1,0 +1,16 @@
+id: ai901-q-0026
+exam: ai-901
+lang: id
+scenario: "Tim pemasaran menginginkan gambar baru suatu produk dalam gaya ruangan yang berbeda untuk sebuah kampanye."
+question: "Pendekatan manakah yang sesuai, dan tindakan pencegahan apa yang penting?"
+options:
+  - { id: a, text: "OCR, dengan skor keyakinan" }
+  - { id: b, text: "Deteksi objek, dengan kotak pembatas" }
+  - { id: c, text: "Model pembuatan gambar, dengan filter konten dan peninjauan manusia sebelum diterbitkan" }
+  - { id: d, text: "Model khusus teks, dengan prompt yang lebih panjang" }
+explanation:
+  correct: "Model pembuatan gambar menciptakan visual baru dari prompt; filter dan peninjauan melindungi dari hasil yang berbahaya atau tidak akurat."
+  wrong:
+    a: "OCR membaca teks; ia tidak membuat gambar."
+    b: "Mendeteksi objek; tidak membuat gambar."
+    d: "Tidak dapat menghasilkan gambar."

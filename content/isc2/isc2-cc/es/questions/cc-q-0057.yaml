@@ -1,0 +1,16 @@
+id: cc-q-0057
+exam: isc2-cc
+lang: es
+scenario: "Un minorista pide la fecha de nacimiento y la dirección particular de sus clientes para suscribirse a un boletín."
+question: "¿Qué concepto está más en riesgo?"
+options:
+  - { id: a, text: "Disponibilidad" }
+  - { id: b, text: "Integridad" }
+  - { id: c, text: "Privacidad, al recopilar más datos personales de los necesarios" }
+  - { id: d, text: "No repudio" }
+explanation:
+  correct: "La privacidad incluye la minimización de datos: recopilar solo lo que requiere el propósito."
+  wrong:
+    a: "No tiene que ver con la disponibilidad del servicio."
+    b: "Los datos no se están alterando."
+    d: "No tiene que ver con demostrar acciones."

@@ -1,0 +1,16 @@
+id: aplus-q-0047
+exam: aplus
+lang: ja
+scenario: "新しいデスクトップ PC で、ハイパーバイザーがハードウェア仮想化を利用できないと報告しています。"
+question: "どこで有効化しますか。"
+options:
+  - { id: a, text: "UEFI ファームウェア (Intel VT-x または AMD-V)" }
+  - { id: b, text: "デバイスマネージャー" }
+  - { id: c, text: "ルーター" }
+  - { id: d, text: "ディスクの管理" }
+explanation:
+  correct: "CPU の仮想化支援機能はファームウェア設定画面で有効にします。"
+  wrong:
+    b: "そこには設定がありません。"
+    c: "無関係です。"
+    d: "無関係です。"

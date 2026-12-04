@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: pt-br
+scenario: "O help desk gasta horas redefinindo senhas esquecidas."
+question: "Qual recurso permite que os usuários redefinam a própria senha depois de verificar a identidade?"
+options:
+  - { id: a, text: "Redefinição de senha por autoatendimento (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "O SSPR permite redefinir a senha ou desbloquear a conta usando métodos de verificação registrados."
+  wrong:
+    b: "Gerencia funções privilegiadas."
+    c: "É um SIEM."
+    d: "Acompanha a conformidade."

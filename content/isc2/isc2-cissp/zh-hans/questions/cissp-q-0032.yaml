@@ -1,0 +1,16 @@
+id: cissp-q-0032
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司要撤离某 IaaS 提供商，并且必须确保其存放在提供商磁盘上的数据无法被恢复。"
+question: "最切实可行的方法是什么？"
+options:
+  - { id: a, text: "对提供商的磁盘进行消磁" }
+  - { id: b, text: "删除文件" }
+  - { id: c, text: "粉碎磁盘" }
+  - { id: d, text: "通过销毁加密密钥进行加密擦除" }
+explanation:
+  correct: "数据经过加密后，销毁密钥即可使其无法读取，这是云环境中标准的净化方法。"
+  wrong:
+    a: "客户没有物理访问权限，而且消磁对 SSD 无效。"
+    b: "删除会留下数据残留。"
+    c: "客户无法做到这一点。"

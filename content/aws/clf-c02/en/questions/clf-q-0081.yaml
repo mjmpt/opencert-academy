@@ -1,0 +1,31 @@
+id: clf-q-0081
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company must be certain that 20 instances of a specific type are available in one Availability Zone during a two-day launch event. It does not want a one-year commitment."
+question: "Which option fits?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "A three-year Reserved Instance" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+answer: [d]
+explanation:
+  correct: "On-Demand Capacity Reservations reserve capacity in a specific Availability Zone for any duration, billed at On-Demand rates, and can be cancelled."
+  wrong:
+    a: "Spot capacity can be reclaimed."
+    b: "That is a long commitment."
+    c: "For licensing and isolation, not short-term capacity."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-11-24
+    expect: ["capacity reservations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

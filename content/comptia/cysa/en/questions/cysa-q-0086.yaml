@@ -1,0 +1,31 @@
+id: cysa-q-0086
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A red team and the SOC work together, running techniques one by one and tuning detections immediately."
+question: "What is this exercise called?"
+options:
+  - { id: a, text: "Tabletop exercise" }
+  - { id: b, text: "Vulnerability scan" }
+  - { id: c, text: "Black box test" }
+  - { id: d, text: "Purple team exercise" }
+answer: [d]
+explanation:
+  correct: "Purple teaming combines attack and defense to improve detections."
+  wrong:
+    a: "Discussion only."
+    b: "Automated weakness check."
+    c: "Tester has no information."
+sources:
+  - url: https://attack.mitre.org/techniques/T1059/001/
+    title: "Command and Scripting Interpreter: PowerShell, technique T1059.001 (MITRE ATT&CK)"
+    checked: 2026-11-24
+    expect: ["powershell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

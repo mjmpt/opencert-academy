@@ -1,0 +1,16 @@
+id: clf-q-0019
+exam: clf-c02
+lang: ko
+scenario: "AWS Organizations에 속하지 않은 독립형 AWS 계정을 프로젝트가 끝나면 해지해야 합니다."
+question: "어떤 ID가 이 작업을 수행해야 합니까?"
+options:
+  - { id: a, text: "AdministratorAccess 정책이 있는 IAM 사용자 아무나" }
+  - { id: b, text: "AWS 계정 루트 사용자" }
+  - { id: c, text: "결제 팀이 맡는 IAM 역할" }
+  - { id: d, text: "티켓을 연 뒤의 AWS Support" }
+explanation:
+  correct: "독립형 계정을 해지하는 것은 루트 사용자 자격 증명이 필요한 작업 중 하나입니다."
+  wrong:
+    a: "AdministratorAccess는 독립형 계정에서 루트 사용자에게 예약된 작업을 포함하지 않습니다."
+    c: "역할은 독립형 계정을 해지할 수 없습니다. AWS Organizations에서는 관리 계정이 멤버 계정을 해지할 수 있습니다."
+    d: "AWS Support는 고객을 대신해 계정을 해지하지 않습니다."

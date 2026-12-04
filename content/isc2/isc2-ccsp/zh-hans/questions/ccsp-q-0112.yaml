@@ -1,0 +1,16 @@
+id: ccsp-q-0112
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一个传统应用无法快速修改。团队希望在运行中的应用内部部署防护，以便在漏洞利用尝试发生时实时阻断。"
+question: "哪种技术符合这一需求？"
+options:
+  - { id: a, text: "静态分析" }
+  - { id: b, text: "运行时应用自我保护（RASP）" }
+  - { id: c, text: "软件物料清单（SBOM）" }
+  - { id: d, text: "代码签名" }
+explanation:
+  correct: "RASP 在应用运行时进行插桩，从而从内部检测并阻断攻击。"
+  wrong:
+    a: "用于发现代码缺陷，无法阻断攻击。"
+    c: "用于列出组件清单。"
+    d: "用于证明来源，无法阻断攻击。"

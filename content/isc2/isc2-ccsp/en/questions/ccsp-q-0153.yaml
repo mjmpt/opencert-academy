@@ -1,0 +1,31 @@
+id: ccsp-q-0153
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A small SaaS provider runs a critical business process for a company. The board worries the provider could go bankrupt."
+question: "Which contract and vendor management measures help most?"
+options:
+  - { id: a, text: "A longer contract" }
+  - { id: b, text: "Paying three years in advance" }
+  - { id: c, text: "Removing exit clauses" }
+  - { id: d, text: "Exit and transition terms, regular data exports and, where relevant, source code or data escrow" }
+answer: [d]
+explanation:
+  correct: "Planning for provider failure keeps data and service recoverable if the provider stops trading."
+  wrong:
+    a: "Does not prevent insolvency."
+    b: "Increases loss if the provider fails."
+    c: "Increases lock-in."
+sources:
+  - url: https://www.iso.org/standard/82905.html
+    title: "ISO/IEC 27036"
+    checked: 2026-11-24
+    expect: ["27036"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

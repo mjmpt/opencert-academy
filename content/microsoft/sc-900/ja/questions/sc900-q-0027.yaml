@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: ja
+scenario: "Microsoft Sentinelで、アナリストは重大度「高」のフィッシングインシデントが作成されるたびにネットワークチームに通知してユーザーをブロックするワークフローを求めています。"
+question: "何を作成する必要がありますか？"
+options:
+  - { id: a, text: "自動化ルールによってトリガーされる、Azure Logic Appsベースのプレイブック" }
+  - { id: b, text: "ブック（Workbook）" }
+  - { id: c, text: "データコネクタ" }
+  - { id: d, text: "秘密度ラベル" }
+explanation:
+  correct: "SentinelのプレイブックはLogic Appsワークフローであり、インシデント作成時に自動化ルールで実行できます。"
+  wrong:
+    b: "ブックはダッシュボードです。"
+    c: "コネクタはデータを取り込みます。"
+    d: "Purviewの分類です。"

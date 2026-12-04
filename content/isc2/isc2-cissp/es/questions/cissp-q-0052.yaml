@@ -1,0 +1,16 @@
+id: cissp-q-0052
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo de diseño debe decidir si la puerta de una sala de servidores permanece cerrada o se abre durante una alarma de incendio, cuando las personas podrían quedar atrapadas."
+question: "¿Qué tiene prioridad?"
+options:
+  - { id: a, text: "La protección de activos" }
+  - { id: b, text: "El coste" }
+  - { id: c, text: "Los hallazgos de auditoría" }
+  - { id: d, text: "La seguridad de las personas" }
+explanation:
+  correct: "La seguridad humana es siempre la máxima prioridad en el diseño de instalaciones."
+  wrong:
+    a: "No está por encima de la vida humana."
+    b: "No está por encima de la vida humana."
+    c: "No está por encima de la vida humana."

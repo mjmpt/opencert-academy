@@ -1,0 +1,16 @@
+id: saa-q-0054
+exam: saa-c03
+lang: pt-br
+scenario: "Um serviço de pedidos não pode perder pedidos quando o serviço de faturamento a jusante está lento ou fora do ar."
+question: "Qual projeto desacopla os dois serviços?"
+options:
+  - { id: a, text: "Chamadas HTTP síncronas com novas tentativas no navegador" }
+  - { id: b, text: "Uma instância EC2 maior para o faturamento" }
+  - { id: c, text: "Colocar os pedidos em uma fila do Amazon SQS que o faturamento consome" }
+  - { id: d, text: "Guardar os pedidos na memória da instância" }
+explanation:
+  correct: "As filas armazenam as mensagens até que os consumidores possam processá-las."
+  wrong:
+    a: "É frágil."
+    b: "Não desacopla os serviços."
+    d: "Os pedidos se perdem em caso de falha."

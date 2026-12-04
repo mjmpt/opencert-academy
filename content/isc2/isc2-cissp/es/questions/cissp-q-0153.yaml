@@ -1,0 +1,16 @@
+id: cissp-q-0153
+exam: isc2-cissp
+lang: es
+scenario: "Una organización quiere cambiar rutas y segmentación de red con rapidez desde un controlador central, en lugar de iniciar sesión en cada conmutador."
+question: "¿Qué arquitectura lo permite?"
+options:
+  - { id: a, text: "Una red plana con una sola VLAN" }
+  - { id: b, text: "Token ring" }
+  - { id: c, text: "Equipos con doble conexión" }
+  - { id: d, text: "Redes definidas por software (SDN)" }
+explanation:
+  correct: "SDN separa el plano de control del plano de datos, de modo que la política se programa de forma central. El controlador pasa a ser un activo crítico que hay que proteger."
+  wrong:
+    a: "Es lo contrario de la segmentación."
+    b: "Es una tecnología LAN obsoleta."
+    c: "No está controlado de forma central."

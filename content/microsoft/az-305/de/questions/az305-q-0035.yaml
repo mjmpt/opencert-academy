@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: de
+scenario: "Nutzer überschreiben oder löschen Blobs gelegentlich versehentlich und müssen sie innerhalb von 14 Tagen wiederherstellen können."
+question: "Welche Funktionen sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Archive-Ebene" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Vorläufiges Löschen für Blobs und Versionierung oder ein Betriebsbackup für Blobs" }
+  - { id: d, text: "Ein CDN" }
+explanation:
+  correct: "Vorläufiges Löschen und Versionierung behalten gelöschte oder überschriebene Daten für einen Aufbewahrungszeitraum. Ein Betriebsbackup baut darauf auf."
+  wrong:
+    a: "Kostenebene, kein Schutz."
+    b: "Schützt vor dem Ausfall einer Zone, nicht vor Fehlern der Nutzer."
+    d: "Inhaltsauslieferung."

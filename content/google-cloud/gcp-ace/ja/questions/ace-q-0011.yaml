@@ -1,0 +1,16 @@
+id: ace-q-0011
+exam: gcp-ace
+lang: ja
+scenario: "Cloud Storage バケットにファイルがアップロードされたときに、小さなコードでサムネイルを作成する必要があります。"
+question: "最もシンプルな製品はどれですか。"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "バケットをポーリングする Compute Engine VM" }
+  - { id: c, text: "BigQuery のスケジュールされたクエリ" }
+  - { id: d, text: "Cloud Storage イベントでトリガーされる Cloud Run functions" }
+explanation:
+  correct: "Cloud Run functions は、オブジェクトのアップロードなどのイベントに応じて小さなイベント駆動コードを実行します。"
+  wrong:
+    a: "小さなトリガー処理に対してインフラストラクチャが過剰です。"
+    b: "リソースを無駄にし、管理も必要になります。"
+    c: "画像処理向けではありません。"

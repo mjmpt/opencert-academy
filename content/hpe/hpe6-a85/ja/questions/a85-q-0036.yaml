@@ -1,0 +1,16 @@
+id: a85-q-0036
+exam: hpe6-a85
+lang: ja
+scenario: "刷新では、C棟の配線盤に Wi-Fi 6E のAPとカメラを追加します。"
+question: "この目的のために、既存の環境のどのデータが最も重要ですか。"
+options:
+  - { id: a, text: "SSIDの数" }
+  - { id: b, text: "DNSサーバーの名前" }
+  - { id: c, text: "スパニングツリーのモード" }
+  - { id: d, text: "スイッチごとのPoE予算と現在のPoEの使用量" }
+explanation:
+  correct: "新しい給電機器にはPoEの余裕が必要です。分析では予算を記録しなければなりません。"
+  wrong:
+    a: "電力とは関係ありません。"
+    b: "関係ありません。"
+    c: "電力とは関係ありません。"

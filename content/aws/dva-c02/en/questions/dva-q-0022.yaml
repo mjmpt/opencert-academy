@@ -1,0 +1,31 @@
+id: dva-q-0022
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users upload files of up to 2 GB from a browser. Uploads through API Gateway and Lambda fail because of payload limits."
+question: "What is the recommended design?"
+options:
+  - { id: a, text: "Raise the API Gateway payload limit" }
+  - { id: b, text: "Base64 encode the file in the request" }
+  - { id: c, text: "Return a presigned S3 URL and let the browser upload directly to S3" }
+  - { id: d, text: "Store files in DynamoDB" }
+answer: [c]
+explanation:
+  correct: "A presigned URL lets a client upload one object directly to S3 for a limited time without AWS credentials."
+  wrong:
+    a: "The limit cannot be raised to that size."
+    b: "Makes the payload larger."
+    d: "Item size limit is far below 2 GB."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+    title: "Sharing objects with presigned URLs (Amazon S3)"
+    checked: 2026-11-24
+    expect: ["presigned"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

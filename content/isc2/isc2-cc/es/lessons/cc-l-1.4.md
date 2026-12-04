@@ -1,0 +1,109 @@
+---
+id: cc-l-1.4
+exam: isc2-cc
+lang: es
+title: "\"Controles de seguridad: técnicos, administrativos y físicos, y qué hace cada uno\""
+summary: "Cómo clasificar cualquier control de seguridad por categoría (técnico, administrativo, físico) y por función (preventivo, detectivo, correctivo, disuasivo, compensatorio, de recuperación), y cómo combinar controles para la defensa en profundidad."
+---
+
+## Escenario
+
+El laboratorio de investigación de una universidad guarda datos sensibles de ensayos clínicos. Tras el robo de una laptop con datos sin cifrar en una oficina, los auditores incluyen doce "brechas de control" en su informe. La responsable del laboratorio, una científica sin formación en seguridad, le pide al responsable de seguridad de TI que le explique qué es realmente un "control", por qué los auditores siguen usando palabras como "detectivo" y "compensatorio", y cómo decidir qué brechas cerrar primero.
+
+## Lo que necesita saber
+### Qué es un control
+
+Un **control de seguridad** es una salvaguarda o contramedida que protege la confidencialidad, la integridad o la disponibilidad de un sistema y de su información. Los controles reducen el riesgo al bajar la probabilidad, el impacto o ambos. Una cerradura, una regla de contraseñas, una cámara de seguridad, una copia de seguridad y una sesión de capacitación son todos controles.
+
+Los controles se describen de dos formas: por **categoría** (qué tipo de cosa es) y por **función** (qué hace).
+
+### Categorías de controles
+
+- **Controles técnicos (lógicos)**: implementados en hardware o software. Ejemplos: cifrado, cortafuegos, MFA, listas de control de acceso, antivirus, sistemas de detección de intrusiones.
+- **Controles administrativos (de gestión)**: políticas, procedimientos y medidas centradas en las personas. Ejemplos: políticas de seguridad, verificación de antecedentes, capacitación en concienciación de seguridad, separación de funciones, evaluaciones de riesgos.
+- **Controles físicos**: protegen edificios, salas y equipos. Ejemplos: cerraduras, lectores de credenciales, cercas, guardias, cámaras, candados de cable para laptops, supresión de incendios.
+
+Algunos marcos también usan controles **operativos** para los procedimientos diarios que realizan las personas, como las copias de seguridad y el manejo de incidentes. En el examen CC, las tres categorías anteriores son el núcleo.
+
+### Funciones de los controles
+
+- **Preventivo**: detiene un incidente antes de que ocurra. Una regla de cortafuegos, una puerta cerrada, la MFA.
+- **Detectivo**: identifica un incidente durante o después de que ocurre. Registros, alarmas, cámaras revisadas por personal, detección de intrusiones.
+- **Correctivo**: corrige o limita el daño después de un incidente. Restaurar desde una copia de seguridad, parchear la falla explotada, poner en cuarentena un malware.
+- **Disuasivo**: desalienta a alguien a intentarlo. Avisos de advertencia, cámaras visibles, un letrero de "esta zona está monitoreada".
+- **De recuperación**: restablece las operaciones normales después de un evento grave. Sitios de recuperación ante desastres, copias de seguridad, sistemas reconstruidos. A menudo se agrupa con lo correctivo.
+- **Compensatorio**: un control alternativo que se usa cuando el control principal no es posible o no es práctico, y que ofrece una protección similar. Ejemplo: una máquina antigua del laboratorio no puede ejecutar cifrado de disco completo, así que se guarda en una sala cerrada, desconectada de la red y registrada en un inventario.
+
+Un mismo control puede tener más de una función. Una cámara visible es a la vez disuasiva y detectiva.
+
+### Defensa en profundidad
+
+La **defensa en profundidad** superpone varios controles de distintos tipos, para que si uno falla, los demás sigan protegiendo el activo. Para el laboratorio:
+
+- Físico: acceso con credencial al laboratorio, candados de cable en las laptops.
+- Técnico: cifrado de disco completo, MFA, datos almacenados en un servidor seguro en lugar de en laptops.
+- Administrativo: política de manejo de datos, capacitación, revisión trimestral de accesos.
+
+Un atacante que roba una laptop (saltándose el control físico) aún se enfrenta al cifrado (técnico). Un miembro del personal que ignora la política (fallo administrativo) queda al descubierto gracias a los registros (técnico, detectivo).
+
+### Elegir y evaluar controles
+
+Los buenos controles se eligen según el riesgo: los activos más valiosos y los riesgos más altos reciben las capas más fuertes. Los controles también tienen costos: dinero, tiempo e incomodidad. Un control que los usuarios evitan con frecuencia, como una regla de contraseñas tan compleja que todos la escriben en notas adhesivas, puede dar menos protección que uno más sencillo. Los controles también necesitan verificarse, por ejemplo revisando si los registros se leen de verdad.
+
+### Controles relacionados con la IA
+
+Los sistemas de IA también necesitan controles: técnicos (filtros de entrada y revisión de salidas en un chatbot, límites de acceso a los datos de entrenamiento), administrativos (una política de uso aceptable de la IA, revisión humana de las decisiones de la IA) y físicos (protección de los servidores que alojan los modelos).
+
+### Controles y su costo
+
+Todo control tiene un costo: precio de compra, tiempo del personal, capacitación y fricción para los usuarios. Una pregunta útil antes de agregar uno es "¿qué riesgo reduce este control, y en cuánto?" Un lector de credenciales en un depósito de papel para impresora probablemente sea un mal uso del dinero. El mismo lector en la sala de servidores es indispensable. Comparar el costo del control con la pérdida esperada que previene mantiene el gasto enfocado.
+
+### Comprobar que los controles funcionan
+
+Un control que existe en el papel puede no funcionar en la práctica. Los registros que nadie lee no detectan nada. Una copia de seguridad que nunca se restauró puede estar vacía. Los buenos programas prueban sus controles con regularidad: revisan las alertas de los registros, hacen pruebas de restauración, verifican las alarmas de las puertas y toman muestras de las revisiones de acceso. Los auditores llaman a esto probar la **eficacia operativa**, en contraste con el **diseño**. Un control bien diseñado que no opera da una falsa sensación de seguridad.
+
+## Cómo funciona en la práctica
+
+El responsable de seguridad convierte las brechas de la auditoría en una tabla:
+
+```text
+Brecha                                 Control                          Categoría      Función
+Datos en laptops sin cifrar            Cifrado de disco completo        Técnico        Preventivo
+Sin registro de quién abrió archivos   Registro de acceso + revisión    Técnico        Detectivo
+Sin reglas de manejo de datos          Política de manejo de datos      Administrativo Preventivo/Disuasivo
+Puerta del laboratorio abierta         Alarma si se sostiene > 30 s     Físico         Detectivo
+PC analizadora antigua sin cifrado     Sala aislada y cerrada, registro Físico/Admin.  Compensatorio
+Sin restauración probada               Prueba de restauración trimestral Administrativo Correctivo/Recuperación
+Personal sin conciencia de riesgos     Capacitación anual               Administrativo Preventivo
+```
+
+### Priorizar
+
+El responsable ordena las brechas por riesgo. El cifrado va primero: habría convertido la laptop robada en una pérdida de hardware y no en una filtración de datos. El registro y la revisión vienen después, para que el laboratorio sepa quién accede a los datos. El control compensatorio de la máquina analizadora queda documentado y lo acepta la responsable del laboratorio, con un plan para reemplazar la máquina el año que viene.
+
+### Mostrar la defensa en profundidad
+
+A la responsable del laboratorio, el responsable explica las capas con un solo ejemplo. Si se roba otra laptop: la alarma de la puerta puede detectar la intrusión, el cifrado impide el acceso a los datos, la política significa que los datos no deberían haber estado en la laptop, y los registros muestran qué había en ella. Cuatro capas, cuatro oportunidades de detener el daño.
+
+## Errores comunes
+
+- **Confundir categoría con función.** "Técnico" es lo que es; "preventivo" es lo que hace.
+- **Llamar preventiva a una cámara.** Las cámaras disuaden y detectan; no impiden físicamente.
+- **Usar un control compensatorio sin documentarlo.** Los auditores necesitan saber por qué falta el control principal.
+- **Depender de un único control fuerte** en lugar de capas.
+- **Olvidar los controles administrativos**, como la capacitación y las políticas.
+
+## Enfoque del examen
+
+- Clasificar los controles como técnicos, administrativos o físicos.
+- Clasificar los controles como preventivos, detectivos, correctivos, disuasivos, de recuperación o compensatorios.
+- Explicar la defensa en profundidad con controles en capas.
+- Reconocer cuándo es apropiado un control compensatorio.
+
+## Resumen
+
+- Los controles son salvaguardas que reducen el riesgo para la confidencialidad, la integridad y la disponibilidad.
+- Categorías: técnicos, administrativos, físicos.
+- Funciones: preventivo, detectivo, correctivo, disuasivo, de recuperación, compensatorio.
+- La defensa en profundidad superpone controles distintos para que un solo fallo no exponga el activo.
+- Elija los controles según el riesgo y compruebe que funcionan en la práctica.

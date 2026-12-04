@@ -1,0 +1,16 @@
+id: az900-q-0090
+exam: az-900
+lang: id
+scenario: "Badan federal AS memerlukan lingkungan Azure yang dioperasikan oleh personel AS yang disaring dan diisolasi dari awan publik."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Pasangan wilayah (region pair) di AS" }
+  - { id: b, text: "Availability zone" }
+  - { id: c, text: "Azure yang dioperasikan oleh 21Vianet" }
+  - { id: d, text: "Azure Government" }
+explanation:
+  correct: "Azure Government adalah awan berdaulat untuk lembaga pemerintah AS dan mitra mereka."
+  wrong:
+    a: "Masih Azure publik."
+    b: "Di dalam wilayah publik."
+    c: "Untuk Cina."

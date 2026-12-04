@@ -1,0 +1,16 @@
+id: ccsp-q-0133
+exam: isc2-ccsp
+lang: de
+scenario: "Ein EU-Unternehmen bestätigt eine Verletzung des Schutzes personenbezogener Daten, die voraussichtlich zu einem Risiko für die Rechte von Personen führt."
+question: "Wann muss es die Aufsichtsbehörde nach DSGVO benachrichtigen?"
+options:
+  - { id: a, text: "Unverzüglich und möglichst binnen 72 Stunden nach Bekanntwerden" }
+  - { id: b, text: "Innerhalb von 30 Tagen" }
+  - { id: c, text: "Nur wenn die Presse davon erfährt" }
+  - { id: d, text: "Niemals, wenn sich die Daten in der Cloud befanden" }
+explanation:
+  correct: "Die DSGVO sieht eine 72-Stunden-Meldefrist für Datenschutzverletzungen vor, die ein Risiko für betroffene Personen darstellen."
+  wrong:
+    b: "Zu spät."
+    c: "Die Meldung ist eine gesetzliche Pflicht."
+    d: "Die Cloud ändert nichts an dieser Pflicht."

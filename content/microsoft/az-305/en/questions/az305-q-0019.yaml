@@ -1,0 +1,31 @@
+id: az305-q-0019
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A 60 TB OLTP database keeps growing and needs fast scaling of storage and read capacity."
+question: "Which service tier fits?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "Hyperscale" }
+  - { id: c, text: "General Purpose with 4 TB limit" }
+  - { id: d, text: "Standard DTU" }
+answer: [b]
+explanation:
+  correct: "Hyperscale supports very large databases with fast scaling and read replicas."
+  wrong:
+    a: "Too small."
+    c: "Storage limit too low."
+    d: "Not designed for this size."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-sql-database-vcore
+    title: "vCore purchasing model (Azure SQL Database)"
+    checked: 2026-11-24
+    expect: ["hyperscale"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

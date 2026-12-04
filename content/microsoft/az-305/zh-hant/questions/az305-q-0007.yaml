@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: zh-hant
+scenario: "在 Azure VM 上執行的應用程式必須從 Key Vault 讀取祕密，且不能儲存任何認證。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "應用程式設定中的服務主體祕密" }
+  - { id: b, text: "共用存取簽章" }
+  - { id: c, text: "在保存庫上具有 RBAC 角色的受控識別" }
+  - { id: d, text: "系統管理員的帳戶" }
+explanation:
+  correct: "受控識別可讓 Azure 資源在 Entra ID 中擁有身分，且不需要儲存任何認證；只要授與 Key Vault Secrets User 等角色即可。"
+  wrong:
+    a: "這是需要儲存的認證。"
+    b: "不用於 Key Vault。"
+    d: "應用程式絕不應使用個人帳戶。"

@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: zh-hant
+scenario: "偵測規則需要大量網路記錄的每小時統計計數，但每次都查詢原始詳細資料表既緩慢又昂貴。"
+question: "團隊應該使用什麼功能？"
+options:
+  - { id: a, text: "更大的工作區" }
+  - { id: b, text: "即時串流 (Livestream)" }
+  - { id: c, text: "依排程將資料彙總至摘要資料表的摘要規則 (Summary rules)" }
+  - { id: d, text: "書籤 (Bookmarks)" }
+explanation:
+  correct: "摘要規則會依排程將資料彙總至自訂的 _CL 資料表，讓查詢與規則能夠以低成本使用。"
+  wrong:
+    a: "工作區並沒有此類大小設定。"
+    b: "用於搜捕期間的即時通知。"
+    d: "用於儲存個別查詢結果。"

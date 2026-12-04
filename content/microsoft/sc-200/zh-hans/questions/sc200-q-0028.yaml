@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: zh-hans
+scenario: "团队希望 Sentinel 在无需编写阈值的情况下标记异常行为，例如用户突然访问远超平常的资源数量。"
+question: "哪项功能符合要求？"
+options:
+  - { id: a, text: "威胁情报规则" }
+  - { id: b, text: "监视列表" }
+  - { id: c, text: "自动化规则" }
+  - { id: d, text: "机器学习异常规则" }
+explanation:
+  correct: "异常规则使用机器学习基线来检测异常行为，其结果可供审查和调优。"
+  wrong:
+    a: "用于匹配指标，而非行为基线。"
+    b: "用于存储参考数据。"
+    c: "用于处理事件。"

@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: ko
+scenario: "규제 기관은 회사가 저장 데이터를 암호화하는 키를 직접 관리하고 교체하도록 요구합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "Azure Key Vault의 고객 관리형 키" }
+  - { id: b, text: "암호화 사용 안 함" }
+  - { id: c, text: "SAS 토큰" }
+  - { id: d, text: "Microsoft 관리형 키만 사용" }
+explanation:
+  correct: "Key Vault 또는 Managed HSM에 저장된 고객 관리형 키를 사용하면 회사가 암호화 키를 관리하고 교체할 수 있습니다."
+  wrong:
+    b: "저장 데이터 암호화는 끌 수 없으며, 요구 사항을 위반하게 됩니다."
+    c: "액세스를 제어하는 기능이며, 암호화 기능이 아닙니다."
+    d: "해당 키는 Microsoft가 관리합니다."

@@ -1,0 +1,16 @@
+id: az900-q-0108
+exam: az-900
+lang: id
+scenario: "VM telah dihapus, tetapi biaya terus berlanjut pada tagihan."
+question: "Apa penyebab yang paling mungkin?"
+options:
+  - { id: a, text: "VM yang dihapus terus menagih selama 30 hari" }
+  - { id: b, text: "Wilayah mengenakan biaya" }
+  - { id: c, text: "Sumber daya terkait seperti managed disks atau public IP tidak dihapus" }
+  - { id: d, text: "Langganan ditingkatkan (upgraded)" }
+explanation:
+  correct: "Disk, alamat IP, dan sumber daya VM lainnya bersifat terpisah dan terus menagih sampai dihapus."
+  wrong:
+    a: "Bukan cara penagihan VM bekerja."
+    b: "Bukan hal yang nyata."
+    d: "Tidak terkait."

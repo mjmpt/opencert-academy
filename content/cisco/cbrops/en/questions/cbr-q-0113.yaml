@@ -1,0 +1,31 @@
+id: cbr-q-0113
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An IDS raises an alert when a user logs in at 03:00 from a new country and downloads ten times their usual volume. No signature matched."
+question: "What type of detection is this?"
+options:
+  - { id: a, text: "Rule-based signature detection" }
+  - { id: b, text: "Behavioral or anomaly-based detection" }
+  - { id: c, text: "Hash matching" }
+  - { id: d, text: "Port blocking" }
+answer: [b]
+explanation:
+  correct: "Behavioral detection compares activity with a baseline of normal behaviour and flags deviations."
+  wrong:
+    a: "No signature matched."
+    c: "Not file based."
+    d: "A prevention control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems"
+    checked: 2026-11-25
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

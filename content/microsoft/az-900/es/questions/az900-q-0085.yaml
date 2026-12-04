@@ -1,0 +1,16 @@
+id: az900-q-0085
+exam: az-900
+lang: es
+scenario: "Un equipo usa Azure SQL Database."
+question: "¿Qué tarea sigue a cargo del equipo?"
+options:
+  - { id: a, text: "Instalar las actualizaciones del motor de base de datos" }
+  - { id: b, text: "Reemplazar los discos que fallan" }
+  - { id: c, text: "Aplicar parches al sistema operativo del servidor" }
+  - { id: d, text: "Diseñar el esquema y controlar quién puede acceder a los datos" }
+explanation:
+  correct: "En PaaS, el cliente sigue siendo dueño de los datos, del acceso y del diseño de la aplicación."
+  wrong:
+    a: "Lo administra Azure en PaaS."
+    b: "Trabajo del proveedor."
+    c: "Trabajo del proveedor."

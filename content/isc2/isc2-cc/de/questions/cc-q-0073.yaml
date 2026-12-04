@@ -1,0 +1,16 @@
+id: cc-q-0073
+exam: isc2-cc
+lang: de
+scenario: "Eine einzige Kontrolle, \"MFA für jeden Fernzugriff\", erfüllt gleichzeitig Anforderungen eines Zahlungskartenstandards, einer Gesundheitsvorschrift und eines Kundenvertrags."
+question: "Welche GRC-Praxis zeigt sich hier?"
+options:
+  - { id: a, text: "Risikovermeidung" }
+  - { id: b, text: "Zuordnung von Kontrollen zu mehreren Verpflichtungen (Control Mapping)" }
+  - { id: c, text: "Jobrotation" }
+  - { id: d, text: "Datenminimierung" }
+explanation:
+  correct: "Durch das Zuordnen von Anforderungen zu einem gemeinsamen Kontrollsatz kann eine einzelne Kontrolle mehrere Verpflichtungen erfüllen."
+  wrong:
+    a: "Es geht hier nicht darum, Aktivitäten einzustellen."
+    c: "Jobrotation ist eine organisatorische Personalkontrolle."
+    d: "Datenminimierung ist ein Datenschutzprinzip."

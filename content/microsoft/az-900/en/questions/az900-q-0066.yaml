@@ -1,0 +1,31 @@
+id: az900-q-0066
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bank keeps core systems in its own datacenter and runs its public website in Azure, with the two connected."
+question: "Which cloud model is this?"
+options:
+  - { id: a, text: "Hybrid cloud" }
+  - { id: b, text: "Public cloud only" }
+  - { id: c, text: "Private cloud only" }
+  - { id: d, text: "Community cloud" }
+answer: [a]
+explanation:
+  correct: "Hybrid cloud combines public and private environments that work together."
+  wrong:
+    b: "Part of the estate is on-premises."
+    c: "The website runs in a public cloud."
+    d: "Shared by organizations with common needs, not described here."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
+    title: "Describe cloud computing (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["cloud models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

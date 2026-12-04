@@ -1,0 +1,16 @@
+id: netp-q-0108
+exam: netplus
+lang: pt-br
+scenario: "Videochamadas travam todas as tardes quando um backup passa pelo mesmo link WAN."
+question: "Qual solução atende às duas necessidades?"
+options:
+  - { id: a, text: "Desativar o backup para sempre" }
+  - { id: b, text: "Reduzir a potência do Wi-Fi" }
+  - { id: c, text: "Usar um tempo de concessão DHCP maior" }
+  - { id: d, text: "Aplicar QoS para priorizar a mídia em tempo real e modelar ou reagendar o backup" }
+explanation:
+  correct: "O QoS protege o tráfego em tempo real, e o shaping ou o agendamento reduz o congestionamento."
+  wrong:
+    a: "Elimina os backups."
+    b: "Não tem relação com o congestionamento do WAN."
+    c: "Não tem relação."

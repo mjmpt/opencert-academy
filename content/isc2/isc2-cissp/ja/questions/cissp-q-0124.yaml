@@ -1,0 +1,16 @@
+id: cissp-q-0124
+exam: isc2-cissp
+lang: ja
+scenario: "どのAPIの呼び出し元も、URL内の顧客IDを変更すれば、別の顧客の注文を読み取れてしまいます。"
+question: "これはどのような弱点ですか。"
+options:
+  - { id: a, text: "クロスサイトスクリプティング" }
+  - { id: b, text: "バッファオーバーフロー" }
+  - { id: c, text: "オブジェクトレベルの認可の不備（Broken Object Level Authorization）" }
+  - { id: d, text: "弱いTLS設定" }
+explanation:
+  correct: "APIは、呼び出し元が要求されたオブジェクトにアクセスしてよいかを、オブジェクトごとに確認しなければなりません（OWASP API Security Top 10）。"
+  wrong:
+    a: "ブラウザでのスクリプト注入です。"
+    b: "メモリ破損です。"
+    d: "通信に関する問題です。"

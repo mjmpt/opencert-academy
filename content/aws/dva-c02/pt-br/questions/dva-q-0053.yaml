@@ -1,0 +1,16 @@
+id: dva-q-0053
+exam: dva-c02
+lang: pt-br
+scenario: "Um desenvolvedor testa uma API localmente com sam local start-api e todos os testes passam, mas na AWS a função recebe AccessDenied do DynamoDB."
+question: "Por que o teste local não detectou isso?"
+options:
+  - { id: a, text: "As execuções locais usam as credenciais do próprio desenvolvedor, não o perfil de execução da função" }
+  - { id: b, text: "O SAM local não oferece suporte a chamadas ao DynamoDB" }
+  - { id: c, text: "O servidor local usa outra Região por padrão" }
+  - { id: d, text: "O DynamoDB bloqueia o tráfego local" }
+explanation:
+  correct: "A emulação local não testa as permissões do perfil de execução; implante em um estágio de teste para verificar o IAM."
+  wrong:
+    b: "Ele pode chamar serviços reais da AWS."
+    c: "A Região não é a causa do AccessDenied neste caso."
+    d: "Não é verdade."

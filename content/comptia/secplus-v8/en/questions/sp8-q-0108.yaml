@@ -1,0 +1,31 @@
+id: sp8-q-0108
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A document lists numbered steps for granting a new hire's accounts and laptop on the first day."
+question: "Which type of artifact is this?"
+options:
+  - { id: a, text: "Policy" }
+  - { id: b, text: "Guideline" }
+  - { id: c, text: "Procedure" }
+  - { id: d, text: "Standard" }
+answer: [c]
+explanation:
+  correct: "Step-by-step instructions for a task are a procedure, here the onboarding procedure."
+  wrong:
+    a: "Policies state high-level intent."
+    b: "Guidelines advise."
+    d: "Standards set measurable requirements."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-25
+    expect: ["Cybersecurity Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

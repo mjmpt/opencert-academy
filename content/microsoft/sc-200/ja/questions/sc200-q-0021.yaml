@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: ja
+scenario: "社内アプリが Logs Ingestion API を通じて JSON イベントを送信しており、そのデータにはワークスペース内に独自のテーブルが必要です。"
+question: "テーブル名の形式は何ですか。"
+options:
+  - { id: a, text: "名前は Microsoft で始まる必要がある" }
+  - { id: b, text: "サフィックスなしの任意の名前" }
+  - { id: c, text: "名前は _LOG で終わる必要がある" }
+  - { id: d, text: "名前が _CL で終わるカスタム テーブル" }
+explanation:
+  correct: "Log Analytics ワークスペースのカスタム ログ テーブルでは、_CL サフィックスを使用します。"
+  wrong:
+    a: "組み込みテーブル用に予約されています。"
+    b: "カスタム テーブルにはサフィックスが必要です。"
+    c: "この規則ではありません。"

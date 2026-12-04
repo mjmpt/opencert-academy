@@ -1,0 +1,31 @@
+id: netp-q-0063
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to read interface counters from switches securely, with authentication and encryption."
+question: "Which protocol version should they use?"
+options:
+  - { id: a, text: "SNMPv1" }
+  - { id: b, text: "SNMPv2c" }
+  - { id: c, text: "SNMPv3" }
+  - { id: d, text: "Telnet" }
+answer: [c]
+explanation:
+  correct: "SNMPv3 adds authentication and encryption through the user-based security model."
+  wrong:
+    a: "Community strings in clear text."
+    b: "Community strings in clear text."
+    d: "Not a monitoring protocol and insecure."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP architecture"
+    checked: 2026-11-24
+    expect: ["snmp"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

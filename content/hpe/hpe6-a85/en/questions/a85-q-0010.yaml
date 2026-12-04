@@ -1,0 +1,31 @@
+id: a85-q-0010
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Twelve switches need the same settings but each has its own hostname and management IP."
+question: "What approach fits?"
+options:
+  - { id: a, text: "Configure each switch manually by CLI" }
+  - { id: b, text: "Copy one running configuration to all switches unchanged" }
+  - { id: c, text: "Use a different group for every switch" }
+  - { id: d, text: "A group template with per-device variables" }
+answer: [d]
+explanation:
+  correct: "Templates with variables give shared configuration plus device-specific values."
+  wrong:
+    a: "Causes drift and errors."
+    b: "Hostnames and IPs would conflict."
+    c: "Loses consistency."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411 (IETF)"
+    checked: 2026-11-22
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0148
+exam: az-900
+lang: de
+scenario: "Ressourcen dürfen nur in zwei EU-Regionen erstellt werden; jede andere Region muss blockiert werden."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Eine CanNotDelete-Sperre" }
+  - { id: b, text: "Ein Tag" }
+  - { id: c, text: "Azure Policy mit der Definition für zulässige Speicherorte und dem Deny-Effekt" }
+  - { id: d, text: "Die Azure RBAC-Rolle \"Leser\"" }
+explanation:
+  correct: "Azure Policy kann Ressourcen verweigern, die gegen Regeln wie zulässige Speicherorte verstossen."
+  wrong:
+    a: "Verhindert nur das Löschen."
+    b: "Blockiert nicht."
+    d: "Blockiert alle Änderungen, nicht nur Regionen."

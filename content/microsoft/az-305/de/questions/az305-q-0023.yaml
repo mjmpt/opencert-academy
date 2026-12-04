@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: de
+scenario: "Protokolle werden einmal geschrieben, nach 30 Tagen selten gelesen und nach 7 Jahren gelöscht."
+question: "Welches Design gleicht die Kosten aus?"
+options:
+  - { id: a, text: "Dauerhaft Hot-Tier" }
+  - { id: b, text: "Lebenszyklusverwaltung für Blobs, die Daten in Cool und danach in Cold oder Archiv verschiebt und nach 7 Jahren löscht" }
+  - { id: c, text: "Premium-Blockblobs" }
+  - { id: d, text: "Azure Files Premium" }
+explanation:
+  correct: "Lebenszyklusregeln verschieben Blobs mit zunehmendem Alter in günstigere Stufen und löschen sie am Ende der Aufbewahrungsfrist."
+  wrong:
+    a: "Am teuersten."
+    c: "Höhere Kosten."
+    d: "Preise für Dateifreigaben."

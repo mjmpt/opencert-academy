@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: de
+scenario: "Prüfer senden Fotos zusammen mit einer Checkliste an ein multimodales Modell. Bei schlechter Beleuchtung rät das Modell manchmal."
+question: "Welche Änderung am Prompt hilft?"
+options:
+  - { id: a, text: "Die Checkliste entfernen" }
+  - { id: b, text: "Die Temperature erhöhen" }
+  - { id: c, text: "Längere Antworten anfordern" }
+  - { id: d, text: "Den Wert \"unklar\" zulassen und das Modell anweisen, ihn zu verwenden, wenn keine Beurteilung möglich ist" }
+explanation:
+  correct: "Eine explizite Option \"unklar\" verringert erzwungenes Raten."
+  wrong:
+    a: "Weniger Orientierung."
+    b: "Mehr Zufälligkeit."
+    c: "Verhindert das Raten nicht."

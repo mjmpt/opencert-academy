@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: ko
+scenario: "프로젝트 관리자는 프로젝트의 월간 예상 지출이 할당액의 80퍼센트를 넘으면 이메일을 받기를 원합니다."
+question: "이 알림을 보내는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgets는 여러분이 설정한 기준을 실제 또는 예상 비용이나 사용량이 넘으면 알림을 보냅니다."
+  wrong:
+    a: "Pricing Calculator는 구축하기 전에 비용을 추정하며, 지출을 감시하지 않습니다."
+    b: "Cost and Usage Report는 S3로 전달되는 상세 청구 데이터이며, 알림은 없습니다."
+    c: "Trusted Advisor는 권장 사항을 제공하며, 예산 알림은 제공하지 않습니다."

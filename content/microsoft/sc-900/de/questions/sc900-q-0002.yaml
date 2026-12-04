@@ -1,0 +1,16 @@
+id: sc900-q-0002
+exam: sc-900
+lang: de
+scenario: "Ein Sicherheitsteam beschließt, jede Zugriffsanfrage anhand von Identität, Geräteintegrität und Standort zu bewerten, anstatt allem innerhalb des Unternehmensnetzwerks zu vertrauen."
+question: "Welches Zero-Trust-Prinzip ist das?"
+options:
+  - { id: a, text: "Explizit verifizieren" }
+  - { id: b, text: "Zugriff mit minimalen Rechten verwenden" }
+  - { id: c, text: "Von einer Sicherheitsverletzung ausgehen" }
+  - { id: d, text: "Defense in Depth" }
+explanation:
+  correct: "Explizit verifizieren bedeutet, immer anhand aller verfügbaren Signale zu authentifizieren und zu autorisieren."
+  wrong:
+    b: "Das begrenzt, was gewährt wird, nicht wie Anfragen geprüft werden."
+    c: "Das konzentriert sich auf die Begrenzung des Schadensradius und die Erkennung."
+    d: "Eine mehrschichtige Strategie, kein Name eines Zero-Trust-Prinzips."

@@ -1,0 +1,16 @@
+id: dva-q-0010
+exam: dva-c02
+lang: ko
+scenario: "함수는 S3 이벤트에 의해 비동기로 호출됩니다. 실패한 이벤트는 오류 세부 정보와 함께 나중에 분석할 수 있도록 SQS 큐로 보내야 합니다."
+question: "개발자는 무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "S3 버킷에 데드레터 큐 설정하기" }
+  - { id: b, text: "클라이언트에서 재시도하는 동기 호출 사용하기" }
+  - { id: c, text: "비동기 호출의 실패 시 대상을 SQS 큐로 설정하기" }
+  - { id: d, text: "예약된 동시성을 0으로 설정하기" }
+explanation:
+  correct: "비동기 호출의 Lambda 대상은 실패한 이벤트의 기록을 오류 세부 정보와 함께 SQS, SNS, Lambda 또는 EventBridge로 보냅니다."
+  wrong:
+    a: "S3 버킷에는 데드레터 큐 설정이 없습니다."
+    b: "S3는 항상 Lambda를 비동기로 호출합니다."
+    d: "모든 호출을 멈춥니다."

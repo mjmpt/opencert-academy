@@ -1,0 +1,31 @@
+id: cissp-q-0161
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a Kerberos realm, a user has authenticated in the morning and now opens a file server without typing a password."
+question: "What does the client present to the file server?"
+options:
+  - { id: a, text: "The user's password hash" }
+  - { id: b, text: "The ticket-granting ticket" }
+  - { id: c, text: "A RADIUS access-accept" }
+  - { id: d, text: "A service ticket issued by the ticket-granting service" }
+answer: [d]
+explanation:
+  correct: "The client uses its TGT to request a service ticket from the TGS, then presents that service ticket to the file server."
+  wrong:
+    a: "Never sent to services."
+    b: "That goes to the TGS, not the service."
+    c: "Different protocol."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc4120
+    title: "RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)"
+    checked: 2026-11-26
+    expect: ["kerberos"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

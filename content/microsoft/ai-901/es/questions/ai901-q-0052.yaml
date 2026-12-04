@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: es
+scenario: "Los inspectores envían fotos con una lista de verificación a un modelo multimodal. A veces el modelo adivina cuando la iluminación es mala."
+question: "¿Qué cambio en el prompt ayuda?"
+options:
+  - { id: a, text: "Quitar la lista de verificación" }
+  - { id: b, text: "Subir la temperatura" }
+  - { id: c, text: "Pedir respuestas más largas" }
+  - { id: d, text: "Permitir un valor \"unclear\" e indicar al modelo que lo use cuando no pueda juzgar" }
+explanation:
+  correct: "Las opciones \"unclear\" explícitas reducen las respuestas adivinadas a la fuerza."
+  wrong:
+    a: "Menos orientación."
+    b: "Más aleatoriedad."
+    c: "No evita que adivine."

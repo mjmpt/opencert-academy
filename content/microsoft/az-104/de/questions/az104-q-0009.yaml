@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: de
+scenario: "Eine Produktionsdatenbank muss vor versehentlichem Löschen geschützt werden, Administratoren müssen aber weiterhin ihre Einstellungen ändern können."
+question: "Welche Sperre passt?"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "Keine Sperre, nur auf die Rolle Besitzer verlassen" }
+  - { id: d, text: "Ein Tag namens \"do-not-delete\"" }
+explanation:
+  correct: "Eine CanNotDelete-Sperre erlaubt Lesevorgänge und Änderungen, blockiert jedoch das Löschen für alle, bis sie entfernt wird."
+  wrong:
+    a: "Blockiert auch Änderungen."
+    c: "Besitzer können dennoch versehentlich löschen."
+    d: "Tags verhindern kein Löschen."

@@ -1,0 +1,16 @@
+id: cissp-q-0039
+exam: isc2-cissp
+lang: de
+scenario: "In einem klassifizierten System versucht ein für Secret freigegebener Nutzender, eine Zusammenfassung in einem Unclassified-Ordner zu speichern."
+question: "Welche Bell-LaPadula-Regel blockiert dies?"
+options:
+  - { id: a, text: "Simple Security Property (No Read Up)" }
+  - { id: b, text: "Star Property (No Write Down)" }
+  - { id: c, text: "Biba Simple Integrity" }
+  - { id: d, text: "Clark-Wilson-Funktionstrennung" }
+explanation:
+  correct: "Die Star Property verhindert das Schreiben in eine niedrigere Klassifizierungsstufe und beugt so Datenabflüssen vor."
+  wrong:
+    a: "Diese betrifft das Lesen."
+    c: "Biba befasst sich mit Integrität."
+    d: "Das ist ein anderes Modell."

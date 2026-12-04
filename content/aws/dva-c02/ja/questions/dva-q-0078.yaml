@@ -1,0 +1,16 @@
+id: dva-q-0078
+exam: dva-c02
+lang: ja
+scenario: "チームは、関数にとってどのメモリサイズが最も安くなるかわからず、2週間分の使用履歴があります。"
+question: "その履歴からメモリサイズを推奨できるサービスはどれですか？"
+options:
+  - { id: a, text: "AWS Trusted Advisor のセキュリティチェック" }
+  - { id: b, text: "AWS Compute Optimizer" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "Compute Optimizer は Lambda の使用率を分析し、メモリ設定を推奨します。"
+  wrong:
+    a: "セキュリティチェックでは、Lambda のメモリサイズは決まりません。"
+    c: "設定を記録するものです。"
+    d: "脆弱性をスキャンするものです。"

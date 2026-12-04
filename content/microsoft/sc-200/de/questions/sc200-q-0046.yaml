@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: de
+scenario: "Eine Untersuchung benötigt Postfachzugriffsereignisse (MailItemsAccessed), um einzugrenzen, was ein Angreifer gelesen hat, sowie Protokolle für ein Jahr."
+question: "Welche Überwachungslösung bietet dies?"
+options:
+  - { id: a, text: "Audit (Standard) mit Standardaufbewahrung" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "eDiscovery-Aufbewahrung" }
+explanation:
+  correct: "Audit (Premium) ergänzt eine längere Aufbewahrung und wichtige Ereignisse wie MailItemsAccessed für forensische Untersuchungen."
+  wrong:
+    a: "Die Standardaufbewahrung ist kürzer und es fehlen einige intelligente Ereignisse."
+    b: "Lokales AD."
+    d: "Bewahrt Inhalte auf, keine Überwachungsereignisse."

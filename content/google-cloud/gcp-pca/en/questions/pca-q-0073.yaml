@@ -1,0 +1,31 @@
+id: pca-q-0073
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engineers cannot follow a failed payment across services."
+question: "What should be added?"
+options:
+  - { id: a, text: "Distributed tracing with trace IDs in structured logs" }
+  - { id: b, text: "More CPU metrics" }
+  - { id: c, text: "Longer log retention only" }
+  - { id: d, text: "Uptime checks only" }
+answer: [a]
+explanation:
+  correct: "Traces show the path and timing of a request; trace IDs in logs link log lines to traces."
+  wrong:
+    b: "Do not show request paths."
+    c: "Does not link requests."
+    d: "External availability only."
+sources:
+  - url: https://cloud.google.com/trace/docs/overview
+    title: "Cloud Trace overview"
+    checked: 2026-11-24
+    expect: ["trace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

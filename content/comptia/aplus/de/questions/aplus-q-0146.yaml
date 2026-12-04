@@ -1,0 +1,16 @@
+id: aplus-q-0146
+exam: aplus
+lang: de
+scenario: "Ein Browser weist nach einem kostenlosen Download neue Symbolleisten und eine geänderte Suchmaschine auf."
+question: "Was sollte getan werden?"
+options:
+  - { id: a, text: "Unbekannte Erweiterungen entfernen, Browsereinstellungen zurücksetzen und den PC scannen" }
+  - { id: b, text: "Eine weitere Symbolleiste installieren, um diese zu blockieren" }
+  - { id: c, text: "Den Pop-up-Blocker ausschalten" }
+  - { id: d, text: "Für immer den privaten Modus verwenden" }
+explanation:
+  correct: "Browser-Hijacker nisten sich in Erweiterungen und Einstellungen ein."
+  wrong:
+    b: "Erhöht das Risiko."
+    c: "Verschlechtert die Sicherheit."
+    d: "Entfernt den Hijacker nicht."

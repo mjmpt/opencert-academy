@@ -1,0 +1,31 @@
+id: pca-q-0003
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A business wants to know whether its new platform is worth the investment."
+question: "Which measure answers this most directly?"
+options:
+  - { id: a, text: "Return on investment comparing benefit with build and run costs" }
+  - { id: b, text: "CPU utilization" }
+  - { id: c, text: "Number of VMs" }
+  - { id: d, text: "Lines of code" }
+answer: [a]
+explanation:
+  correct: "ROI compares business benefit with total investment; KPIs track outcomes."
+  wrong:
+    b: "Technical metric."
+    c: "Not value."
+    d: "Not value."
+sources:
+  - url: https://cloud.google.com/architecture/framework/cost-optimization
+    title: "Well-Architected Framework: cost optimization pillar"
+    checked: 2026-11-24
+    expect: ["cost optimization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

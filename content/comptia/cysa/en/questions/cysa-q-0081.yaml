@@ -1,0 +1,31 @@
+id: cysa-q-0081
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Management decides not to fix a low-risk vulnerability on a system retiring in two months and documents the decision."
+question: "Which risk response is this?"
+options:
+  - { id: a, text: "Risk acceptance" }
+  - { id: b, text: "Risk transfer" }
+  - { id: c, text: "Risk avoidance" }
+  - { id: d, text: "Risk mitigation" }
+answer: [a]
+explanation:
+  correct: "Accepted risks should be documented with an owner and an expiry."
+  wrong:
+    b: "Moves risk to another party."
+    c: "Stops the activity."
+    d: "Reduces risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-24
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

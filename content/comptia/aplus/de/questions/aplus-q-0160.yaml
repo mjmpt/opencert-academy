@@ -1,0 +1,16 @@
+id: aplus-q-0160
+exam: aplus
+lang: de
+scenario: "Ein Techniker hat ein Problem telefonisch gelöst, aber kein Ticket erstellt."
+question: "Was ist das Hauptproblem?"
+options:
+  - { id: a, text: "Die Benutzerin wird unzufrieden sein" }
+  - { id: b, text: "Es gibt keinen Nachweis über das Problem oder die Lösung für Berichte oder zukünftige Referenz" }
+  - { id: c, text: "Die Lösung wird nicht funktionieren" }
+  - { id: d, text: "Das Telefongespräch war zu kurz" }
+explanation:
+  correct: "Tickets dokumentieren die Arbeit, unterstützen SLAs und bauen eine Historie auf."
+  wrong:
+    a: "Nicht unbedingt."
+    c: "Unrelevant."
+    d: "Unrelevant."

@@ -1,0 +1,31 @@
+id: cdl-q-0061
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly rendering job can restart if interrupted. The team wants the lowest compute price."
+question: "Which compute option fits?"
+options:
+  - { id: a, text: "A single on-demand VM that runs all month" }
+  - { id: b, text: "A VM with a 3-year commitment" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "A larger on-demand VM" }
+answer: [c]
+explanation:
+  correct: "Spot VMs are deeply discounted but can be preempted at any time, which suits fault-tolerant batch work."
+  wrong:
+    a: "Paying full price for idle time is not lowest cost."
+    b: "Commitments suit steady, always-on use."
+    d: "Size does not lower the price per hour."
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Compute Engine documentation)"
+    checked: 2026-11-24
+    expect: ["Spot VMs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

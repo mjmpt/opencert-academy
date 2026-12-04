@@ -1,0 +1,31 @@
+id: jn-q-0080
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer exports lab static routes into OSPF and wants to confirm that the router now originates them."
+question: "Which command is the most direct check?"
+options:
+  - { id: a, text: "show route advertising-protocol ospf 10.1.1.2" }
+  - { id: b, text: "show firewall" }
+  - { id: c, text: "show route protocol static" }
+  - { id: d, text: "show ospf database external" }
+answer: [d]
+explanation:
+  correct: "Exported routes appear in the OSPF database as external LSAs originated by the router."
+  wrong:
+    a: "OSPF floods LSAs; this command is used for protocols such as BGP."
+    b: "This shows filter counters."
+    c: "This shows the static routes, not whether OSPF advertises them."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/policy-routing-policies-overview.html
+    title: "Routing policies overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0015
+exam: isc2-cc
+lang: de
+scenario: "Ein Sicherheitsmanager baut ein GRC-Programm auf und stellt immer wieder fest, dass dieselbe Kontrolle (MFA) sowohl durch einen Kundenvertrag als auch durch einen Kartendatenstandard und die Cyberversicherung gefordert wird."
+question: "Welcher Ansatz ist am effizientesten?"
+options:
+  - { id: a, text: "Für jede Verpflichtung eine separate MFA-Lösung einführen" }
+  - { id: b, text: "Den Vertrag ignorieren, da er kein Gesetz ist" }
+  - { id: c, text: "Abwarten, wie ein Auditor entscheidet" }
+  - { id: d, text: "Jede Verpflichtung gemeinsamen Kontrollen zuordnen und einen einheitlichen Nachweissatz führen" }
+explanation:
+  correct: "Ein Verpflichtungsregister, das auf gemeinsame Kontrollen abgebildet ist, ermöglicht es, mit einer Kontrolle und einem Nachweis mehrere Anforderungen gleichzeitig zu erfüllen."
+  wrong:
+    a: "Doppelte Implementierungen verursachen zusätzliche Kosten ohne Mehrwert."
+    b: "Auch Verträge stellen verbindliche Verpflichtungen dar."
+    c: "Das Unternehmen trägt selbst die Verantwortung für seine Compliance."

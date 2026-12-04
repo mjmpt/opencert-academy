@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: zh-hans
+scenario: "一项法规要求，在某个国家/地区收集的个人数据无论在何处处理，都必须受该国家/地区法律的管辖。"
+question: "这描述了哪个概念？"
+options:
+  - { id: a, text: "数据驻留（Data residency）" }
+  - { id: b, text: "数据主权（Data sovereignty）" }
+  - { id: c, text: "数据分类" }
+  - { id: d, text: "纵深防御" }
+explanation:
+  correct: "数据主权是指数据受其收集或存储所在国家/地区的法律管辖。"
+  wrong:
+    a: "数据驻留是指数据物理存储的位置。"
+    c: "这用于按敏感度对数据进行标记。"
+    d: "这是一种分层安全方法。"

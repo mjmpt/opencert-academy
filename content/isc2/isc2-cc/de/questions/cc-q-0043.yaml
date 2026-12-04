@@ -1,0 +1,16 @@
+id: cc-q-0043
+exam: isc2-cc
+lang: de
+scenario: "Ein Server wurde über eine Schwachstelle kompromittiert, die der Hersteller bereits acht Monate zuvor behoben hatte."
+question: "Welcher Prozess hat versagt?"
+options:
+  - { id: a, text: "Änderungsmanagement" }
+  - { id: b, text: "Business Continuity" }
+  - { id: c, text: "Patch-Management" }
+  - { id: d, text: "Identitätsmanagement" }
+explanation:
+  correct: "Das Patch-Management verfolgt, priorisiert, testet und installiert Herstellerkorrekturen innerhalb vereinbarter Fristen."
+  wrong:
+    a: "Das Änderungsmanagement steuert Änderungen; der fehlende Schritt war das Einspielen eines Sicherheitsupdates."
+    b: "Business Continuity hält den Geschäftsbetrieb nach einer Störung aufrecht."
+    d: "Identitäten waren hier nicht der Angriffsvektor."

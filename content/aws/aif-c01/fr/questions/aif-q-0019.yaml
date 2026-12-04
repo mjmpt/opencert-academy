@@ -1,0 +1,16 @@
+id: aif-q-0019
+exam: aif-c01
+lang: fr
+scenario: "Un assistant juridique doit donner des réponses cohérentes et ciblées, avec peu de variations d'une exécution à l'autre."
+question: "Quel changement de paramètre d'inférence aide le plus ?"
+options:
+  - { id: a, text: "Augmenter la température" }
+  - { id: b, text: "Augmenter la longueur maximale de sortie" }
+  - { id: c, text: "Diminuer la température" }
+  - { id: d, text: "Supprimer les séquences d'arrêt" }
+explanation:
+  correct: "Une température plus basse amène le modèle à choisir les jetons les plus probables, ce qui donne des réponses plus ciblées et reproductibles."
+  wrong:
+    a: "Cela augmente la variété des réponses."
+    b: "Cela modifie la longueur, pas la cohérence."
+    d: "Les séquences d'arrêt déterminent où la sortie se termine."

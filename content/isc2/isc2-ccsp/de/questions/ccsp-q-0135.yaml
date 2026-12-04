@@ -1,0 +1,16 @@
+id: ccsp-q-0135
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Ausfall des Anbieters legt das Kundenportal eines Unternehmens drei Stunden lang lahm."
+question: "Wer sollte die eigenen Kunden des Unternehmens informieren?"
+options:
+  - { id: a, text: "Der Anbieter direkt gegenüber jedem einzelnen Kunden" }
+  - { id: b, text: "Das Unternehmen über seine eigene Statusseite und seine Support-Kanäle" }
+  - { id: c, text: "Niemand" }
+  - { id: d, text: "Die Aufsichtsbehörde" }
+explanation:
+  correct: "Der Cloud-Kunde trägt die Verantwortung für die Kommunikation mit seinen Nutzern und verwendet dabei Updates des Anbieters als Grundlage."
+  wrong:
+    a: "Der Anbieter hat keine direkte Beziehung zu ihnen."
+    c: "Kunden benötigen aktuelle Informationen."
+    d: "Das ist nicht deren Aufgabe."

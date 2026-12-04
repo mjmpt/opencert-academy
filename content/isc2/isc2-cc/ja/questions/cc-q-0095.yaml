@@ -1,0 +1,16 @@
+id: cc-q-0095
+exam: isc2-cc
+lang: ja
+scenario: "「買掛金担当者 (AP Clerk)」のような職務機能に権限を付与し、ユーザーをそのロールに追加しています。"
+question: "これはどのモデルですか。"
+options:
+  - { id: a, text: "DAC" }
+  - { id: b, text: "RBAC" }
+  - { id: c, text: "MAC" }
+  - { id: d, text: "ABAC" }
+explanation:
+  correct: "RBACはロールに権限を割り当て、ユーザーをロールに割り当てます。"
+  wrong:
+    a: "所有者ベースのモデルです。"
+    c: "ラベルベースのモデルです。"
+    d: "属性ベースのモデルです。"

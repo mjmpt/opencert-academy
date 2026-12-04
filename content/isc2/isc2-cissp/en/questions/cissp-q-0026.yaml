@@ -1,0 +1,31 @@
+id: cissp-q-0026
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Under FIPS 199 a system has low confidentiality, high integrity and moderate availability impact."
+question: "What is its overall security category?"
+options:
+  - { id: a, text: "Low" }
+  - { id: b, text: "Moderate" }
+  - { id: c, text: "High" }
+  - { id: d, text: "It cannot be categorized" }
+answer: [c]
+explanation:
+  correct: "The high water mark rule takes the highest impact level across the three objectives."
+  wrong:
+    a: "The highest impact sets the category."
+    b: "Integrity is high."
+    d: "It can."
+sources:
+  - url: https://csrc.nist.gov/pubs/fips/199/final
+    title: "FIPS 199, Standards for Security Categorization (NIST)"
+    checked: 2026-11-23
+    expect: ["security categorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

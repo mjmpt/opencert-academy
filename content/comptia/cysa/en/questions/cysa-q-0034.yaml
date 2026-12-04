@@ -1,0 +1,31 @@
+id: cysa-q-0034
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Leadership asks at which stage a stopped ransomware attack was blocked and where earlier defenses could have broken the sequence."
+question: "Which model best supports this explanation?"
+options:
+  - { id: a, text: "Cyber Kill Chain" }
+  - { id: b, text: "STIX" }
+  - { id: c, text: "EPSS" }
+  - { id: d, text: "Chain of custody" }
+answer: [a]
+explanation:
+  correct: "The Cyber Kill Chain presents an intrusion as ordered stages, from reconnaissance to actions on objectives, so it shows clearly where each link could have been broken."
+  wrong:
+    b: "STIX is a data format for sharing intelligence."
+    c: "EPSS estimates exploitation probability."
+    d: "That records evidence handling."
+sources:
+  - url: https://attack.mitre.org/techniques/T1059/001/
+    title: "Command and Scripting Interpreter: PowerShell, technique T1059.001 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["powershell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

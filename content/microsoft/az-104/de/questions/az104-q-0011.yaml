@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: de
+scenario: "Die Finanzabteilung möchte eine E-Mail erhalten, wenn die monatlichen Ausgaben eines Abonnements 80 % des erwarteten Betrags erreichen."
+question: "Was sollte erstellt werden?"
+options:
+  - { id: a, text: "Ein Budget mit einem Warnungsschwellenwert in Cost Management" }
+  - { id: b, text: "Eine Azure Policy" }
+  - { id: c, text: "Eine Ressourcensperre" }
+  - { id: d, text: "Eine NSG-Regel" }
+explanation:
+  correct: "Budgets in Cost Management senden Warnungen bei tatsächlichen oder prognostizierten Schwellenwerten."
+  wrong:
+    b: "Richtlinien steuern die Ressourcenkonfiguration."
+    c: "Verhindert Änderungen."
+    d: "Netzwerkfilterung."

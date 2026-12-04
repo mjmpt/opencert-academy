@@ -1,0 +1,16 @@
+id: az104-q-0059
+exam: az-104
+lang: es
+scenario: "Las alertas se disparan cada mes durante la ventana planificada de parches y despiertan al ingeniero de guardia."
+question: "¿Cuál es la mejor solución?"
+options:
+  - { id: a, text: "Eliminar las reglas de alerta" }
+  - { id: b, text: "Quitar el grupo de acciones de todas las reglas" }
+  - { id: c, text: "Crear una regla de procesamiento de alertas que suprima las notificaciones durante la ventana" }
+  - { id: d, text: "Bajar la gravedad de las alertas" }
+explanation:
+  correct: "Las reglas de procesamiento de alertas suprimen o modifican las acciones a escala según una programación."
+  wrong:
+    a: "Se pierde la supervisión."
+    b: "Silencia las alertas de forma permanente."
+    d: "Seguirían notificando."

@@ -1,0 +1,16 @@
+id: az305-q-0038
+exam: az-305
+lang: es
+scenario: "Una aplicación global necesita que se acepten escrituras en todas las regiones, incluso durante una caída regional."
+question: "¿Qué configuración de Cosmos DB es la adecuada?"
+options:
+  - { id: a, text: "Una única región de escritura con consistencia fuerte" }
+  - { id: b, text: "Varias regiones con escrituras multirregión habilitadas" }
+  - { id: c, text: "Una región con zonas" }
+  - { id: d, text: "Consistencia fuerte con escrituras multirregión" }
+explanation:
+  correct: "Las escrituras multirregión permiten que cada región acepte escrituras, lo que ofrece la mayor disponibilidad de escritura."
+  wrong:
+    a: "Las escrituras se detienen en las demás regiones si falla la región de escritura."
+    c: "No sobrevive a una caída regional."
+    d: "No es una combinación admitida."

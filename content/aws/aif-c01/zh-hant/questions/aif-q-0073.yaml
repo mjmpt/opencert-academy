@@ -1,0 +1,16 @@
+id: aif-q-0073
+exam: aif-c01
+lang: zh-hant
+scenario: "一家放款機構必須告訴每位被拒絕的申請人，哪些因素對梯度提升樹模型的決策影響最大。"
+question: "哪種技術能提供針對每個決策的解釋？"
+options:
+  - { id: a, text: "以 SHAP（Shapley 值）為基礎的特徵歸因" }
+  - { id: b, text: "調高溫度" }
+  - { id: c, text: "BLEU 分數" }
+  - { id: d, text: "批次推論" }
+explanation:
+  correct: "SHAP 會為特定預測中的每個特徵指定重要性數值，能針對複雜模型的每個決策提供解釋。"
+  wrong:
+    b: "溫度適用於生成式取樣。"
+    c: "BLEU 用來衡量翻譯的重疊程度。"
+    d: "批次推論是一種處理模式，不是解釋方法。"

@@ -1,0 +1,16 @@
+id: aplus-q-0001
+exam: aplus
+lang: de
+scenario: "Der Laptop-Deckel eines Benutzers schließt nicht mehr bündig und das Touchpad ist angehoben."
+question: "Was ist die wahrscheinlichste Ursache und welche Maßnahme sollten Sie zuerst ergreifen?"
+options:
+  - { id: a, text: "Eine lose Tastatur; ziehen Sie die Schrauben fest" }
+  - { id: b, text: "Ein aufgeblähter Akku; schalten Sie das Gerät aus, laden Sie es nicht weiter und tauschen Sie den Akku sicher aus" }
+  - { id: c, text: "Ein defektes SSD-Laufwerk; tauschen Sie das Laufwerk aus" }
+  - { id: d, text: "Eine überhitzte CPU; tragen Sie neue Wärmeleitpaste auf" }
+explanation:
+  correct: "Aufgeblähte Lithium-Ionen-Akkus drücken das Touchpad oder das Gehäuse nach oben und stellen eine Brandgefahr dar."
+  wrong:
+    a: "Eine lose Tastatur hebt das Touchpad nicht an."
+    c: "Laufwerke blähen sich nicht auf."
+    d: "Dadurch verformt sich das Gehäuse nicht."

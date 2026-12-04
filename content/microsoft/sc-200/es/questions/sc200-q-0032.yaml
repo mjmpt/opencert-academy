@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: es
+scenario: "Microsoft Defender for Identity genera una alerta sobre un posible ataque DCSync desde una estación de trabajo."
+question: "¿Qué indica esta alerta?"
+options:
+  - { id: a, text: "Un usuario inició sesión desde un país nuevo" }
+  - { id: b, text: "Un equipo que no es controlador de dominio pidió replicación del directorio para obtener credenciales" }
+  - { id: c, text: "Se entregó un correo de phishing" }
+  - { id: d, text: "Una cuenta de almacenamiento se hizo pública" }
+explanation:
+  correct: "DCSync abusa de las solicitudes de replicación para obtener hashes de contraseñas; Defender for Identity vigila el tráfico de Active Directory local para detectarlo."
+  wrong:
+    a: "Es un riesgo de inicio de sesión en la nube."
+    c: "Es una amenaza de correo."
+    d: "Es un hallazgo de postura en la nube."

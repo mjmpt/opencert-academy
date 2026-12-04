@@ -1,0 +1,31 @@
+id: sc200-q-0028
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team wants Sentinel to flag unusual behavior, such as a user suddenly accessing far more resources, without writing thresholds."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "A threat intelligence rule" }
+  - { id: b, text: "A watchlist" }
+  - { id: c, text: "An automation rule" }
+  - { id: d, text: "Machine learning anomaly rules" }
+answer: [d]
+explanation:
+  correct: "Anomaly rules use machine learning baselines to detect unusual behavior; their results can be reviewed and tuned."
+  wrong:
+    a: "Matches indicators, not behavior baselines."
+    b: "Reference data."
+    c: "Handles incidents."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/soc-ml-anomalies
+    title: "Use customizable anomalies (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["anomal", "anomalies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

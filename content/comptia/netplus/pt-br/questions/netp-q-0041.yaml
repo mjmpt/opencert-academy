@@ -1,0 +1,16 @@
+id: netp-q-0041
+exam: netplus
+lang: pt-br
+scenario: "Um roteador tem rotas para 10.1.0.0/16 e 10.1.5.0/24 e recebe um pacote para 10.1.5.20."
+question: "Qual rota ele usa?"
+options:
+  - { id: a, text: "10.1.5.0/24, pela correspondência de prefixo mais longo" }
+  - { id: b, text: "10.1.0.0/16, porque foi aprendida primeiro" }
+  - { id: c, text: "A rota padrão" }
+  - { id: d, text: "As duas, alternando" }
+explanation:
+  correct: "Roteadores escolhem o prefixo correspondente mais específico."
+  wrong:
+    b: "A ordem não decide."
+    c: "Usada somente quando nada mais específico corresponde."
+    d: "Não é assim que o encaminhamento funciona."

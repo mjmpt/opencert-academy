@@ -1,0 +1,31 @@
+id: sp8-q-0091
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user's account signs in from Lisbon at 09:00 and from Singapore at 09:20 the same day."
+question: "Which indicator is this?"
+options:
+  - { id: a, text: "Impossible travel" }
+  - { id: b, text: "Out-of-cycle logging" }
+  - { id: c, text: "Resource inaccessibility" }
+  - { id: d, text: "Blocked content" }
+answer: [a]
+explanation:
+  correct: "Logins from locations too far apart for the time between them indicate shared or stolen credentials."
+  wrong:
+    b: "That refers to log entries at unexpected times."
+    c: "Nothing is unavailable."
+    d: "No content was blocked."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0004/
+    title: "Privilege Escalation, Tactic TA0004 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["Privilege Escalation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

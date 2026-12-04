@@ -1,0 +1,31 @@
+id: saa-q-0039
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data lake has objects with unpredictable access patterns. The team does not want to analyze patterns or pay retrieval fees."
+question: "Which storage class fits?"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 Glacier Deep Archive" }
+  - { id: d, text: "S3 One Zone-IA" }
+answer: [b]
+explanation:
+  correct: "Intelligent-Tiering moves objects between access tiers automatically, without retrieval fees, for a small monitoring charge."
+  wrong:
+    a: "Has retrieval fees and suits known infrequent access."
+    c: "Retrieval takes hours."
+    d: "Single AZ with retrieval fees."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Amazon S3 storage classes"
+    checked: 2026-11-22
+    expect: ["intelligent-tiering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

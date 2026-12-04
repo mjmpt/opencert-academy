@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: it
+scenario: "Dodici istanze dell'app richiedono impostazioni condivise e feature flag modificabili senza una nuova distribuzione, e i segreti devono restare in Key Vault."
+question: "Cosa consigliare?"
+options:
+  - { id: a, text: "Azure App Configuration con riferimenti a Key Vault" }
+  - { id: b, text: "appsettings.json in ogni distribuzione" }
+  - { id: c, text: "Solo variabili di ambiente" }
+  - { id: d, text: "Una tabella di un account di archiviazione" }
+explanation:
+  correct: "App Configuration centralizza impostazioni e feature flag e può fare riferimento ai segreti di Key Vault."
+  wrong:
+    b: "Ogni modifica richiede una nuova distribuzione."
+    c: "Non sono condivise né gestite in modo centralizzato."
+    d: "Non supporta i feature flag."

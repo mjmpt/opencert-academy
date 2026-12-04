@@ -1,0 +1,16 @@
+id: ccna-q-0009
+exam: ccna-v2
+lang: ja
+scenario: "新しい IPv6 VLAN のノート PC には、fe80:: のアドレスしかありません。ルータのインターフェイスには、グローバルな /64 が設定されています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "プレフィックスは /56 にすべきである" }
+  - { id: b, text: "IPv6 ユニキャストルーティングが有効になっておらず、ルータが Router Advertisement を送っていない" }
+  - { id: c, text: "リンクローカルアドレスを無効にする必要がある" }
+  - { id: d, text: "ノート PC で EUI-64 を無効にする必要がある" }
+explanation:
+  correct: "ipv6 unicast-routing がないと、IOS は RA を送りません。そのため、ホストは SLAAC でグローバルアドレスを自動設定できません。"
+  wrong:
+    a: "SLAAC には /64 が必要です。"
+    c: "リンクローカルアドレスは常に存在します。"
+    d: "インターフェイス ID の方式は、グローバルアドレスを妨げません。"

@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: it
+scenario: "Gli amministratori devono avere i diritti Owner sulle subscription di produzione solo quando approvati, per al massimo quattro ore, con una traccia di audit."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Assegnazioni Owner permanenti" }
+  - { id: b, text: "Microsoft Entra Privileged Identity Management con attivazione eleggibile, a tempo e con approvazione" }
+  - { id: c, text: "Un account amministrativo condiviso" }
+  - { id: d, text: "Resource lock" }
+explanation:
+  correct: "PIM offre l'attivazione dei ruoli just-in-time, basata su approvazione, a tempo limitato e con audit."
+  wrong:
+    a: "Accesso permanente, senza approvazione."
+    c: "Nessuna responsabilità individuale."
+    d: "Impediscono le modifiche, ma non concedono accessi."

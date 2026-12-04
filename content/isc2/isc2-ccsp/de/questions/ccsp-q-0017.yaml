@@ -1,0 +1,16 @@
+id: ccsp-q-0017
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Angreifer mit gestohlenen Administratorzugangsdaten kann Netzwerke ändern, Protokolle deaktivieren und Backups im gesamten Mandanten löschen."
+question: "Welche Komponente steuern diese Zugangsdaten?"
+options:
+  - { id: a, text: "Den Hypervisor" }
+  - { id: b, text: "Die Management-Ebene (Management Plane)" }
+  - { id: c, text: "Das physische Rechenzentrum" }
+  - { id: d, text: "Das Betriebssystem einer einzelnen VM" }
+explanation:
+  correct: "Die Management-Ebene steuert alle Cloud-Ressourcen und benötigt den stärksten Schutz."
+  wrong:
+    a: "Wird vom Anbieter betrieben."
+    c: "Verantwortung des Anbieters."
+    d: "Zu eng gefasst."

@@ -1,0 +1,16 @@
+id: cissp-q-0115
+exam: isc2-cissp
+lang: de
+scenario: "Ein Team veröffentlicht alle zwei Wochen neue Releases; Sicherheitsprüfungen finden einmal im Jahr statt."
+question: "Was ist die BESTE Verbesserung?"
+options:
+  - { id: a, text: "Automatisierte Sicherheitstests und Security Stories in jeden Sprint und in die Pipeline integrieren" }
+  - { id: b, text: "Releases auf einmal pro Jahr verlangsamen" }
+  - { id: c, text: "Sicherheitsprüfungen streichen" }
+  - { id: d, text: "Nur nach Sicherheitsvorfällen testen" }
+explanation:
+  correct: "DevSecOps verankert Sicherheitsprüfungen in jeder Iteration und in der Build-Pipeline."
+  wrong:
+    b: "Schadet dem Geschäft."
+    c: "Erhöht das Risiko."
+    d: "Rein reaktiv."

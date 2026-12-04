@@ -1,0 +1,31 @@
+id: saa-q-0007
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application stores its RDS database password in source code. Security requires automatic password rotation without code changes after each rotation."
+question: "Which solution fits?"
+options:
+  - { id: a, text: "Store the credential in AWS Secrets Manager with rotation enabled and read it at run time" }
+  - { id: b, text: "Encrypt the password in the code with KMS" }
+  - { id: c, text: "Put the password in an environment variable on each instance" }
+  - { id: d, text: "Use an IAM user for the database" }
+answer: [a]
+explanation:
+  correct: "Secrets Manager stores secrets securely and can rotate RDS credentials automatically; the app retrieves the current value through its IAM role."
+  wrong:
+    b: "Still in code; rotation would require redeploying."
+    c: "No rotation."
+    d: "Database credentials still need management; Secrets Manager handles rotation."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+    title: "What is AWS Secrets Manager?"
+    checked: 2026-11-22
+    expect: ["secrets manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

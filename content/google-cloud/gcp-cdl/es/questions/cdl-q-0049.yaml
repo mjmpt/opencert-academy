@@ -1,0 +1,16 @@
+id: cdl-q-0049
+exam: gcp-cdl
+lang: es
+scenario: "Una cadena de supermercados compra datos demográficos a un intermediario de datos externo para mejorar la planificación de la ubicación de sus tiendas."
+question: "¿Qué tipo de datos son?"
+options:
+  - { id: a, text: "Datos de primera parte" }
+  - { id: b, text: "Datos de segunda parte" }
+  - { id: c, text: "Datos de terceros" }
+  - { id: d, text: "Datos no estructurados" }
+explanation:
+  correct: "Los datos de terceros vienen de una parte externa que no es quien los recolectó originalmente, como un intermediario."
+  wrong:
+    a: "Los datos de primera parte los recolecta la propia cadena."
+    b: "Los datos de segunda parte los comparte directamente la organización que los recolectó."
+    d: "La pregunta trata del origen, y las tablas demográficas suelen ser estructuradas."

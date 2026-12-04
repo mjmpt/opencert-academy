@@ -1,0 +1,16 @@
+id: sc200-q-0008
+exam: sc-200
+lang: fr
+scenario: "Lorsqu'un incident d'hameçonnage est créé, le SOC veut publier un message dans un canal Teams et bloquer le domaine de l'expéditeur dans une passerelle de messagerie tierce."
+question: "Quelle fonctionnalité de Sentinel effectue ces actions ?"
+options:
+  - { id: a, text: "Une règle d'analyse" }
+  - { id: b, text: "Un classeur" }
+  - { id: c, text: "Une requête de chasse" }
+  - { id: d, text: "Un playbook (workflow Logic Apps) exécuté par une règle d'automatisation" }
+explanation:
+  correct: "Les playbooks sont des workflows Logic Apps qui appellent des connecteurs comme Teams et des API tierces ; les règles d'automatisation peuvent les déclencher."
+  wrong:
+    a: "Elle crée des alertes et des incidents."
+    b: "Il visualise des données."
+    c: "Elle recherche des données."

@@ -1,0 +1,31 @@
+id: ai901-q-0035
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Customers receive letters drafted by AI and reviewed by staff."
+question: "Which practice supports transparency?"
+options:
+  - { id: a, text: "Removing all mention of AI" }
+  - { id: b, text: "Telling customers that AI assisted and a person reviewed the letter" }
+  - { id: c, text: "Using a larger model" }
+  - { id: d, text: "Disabling logging" }
+answer: [b]
+explanation:
+  correct: "Disclosure helps people understand how AI is used."
+  wrong:
+    a: "Hides AI use."
+    c: "Unrelated."
+    d: "Reduces accountability."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["responsible ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

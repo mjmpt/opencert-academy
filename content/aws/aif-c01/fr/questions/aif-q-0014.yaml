@@ -1,0 +1,16 @@
+id: aif-q-0014
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise hésite entre deux modèles de fondation pour un chat destiné aux clients. L'un est plus performant mais lent ; l'autre est plus rapide et moins cher."
+question: "Quelle est la meilleure façon de décider ?"
+options:
+  - { id: a, text: "Tester les deux sur des exemples représentatifs par rapport à des objectifs convenus de qualité, de latence et de coût" }
+  - { id: b, text: "Toujours choisir le plus grand modèle" }
+  - { id: c, text: "Toujours choisir le modèle le moins cher par jeton" }
+  - { id: d, text: "Choisir le modèle ayant la fenêtre contextuelle la plus longue" }
+explanation:
+  correct: "La sélection de modèle met en balance la capacité, la latence, le coût et les contraintes, évalués sur votre propre jeu de test."
+  wrong:
+    b: "La taille ne garantit pas l'adéquation en matière de latence et de coût."
+    c: "Le moins cher par jeton peut coûter plus cher par dossier résolu."
+    d: "La longueur du contexte est un facteur parmi d'autres."

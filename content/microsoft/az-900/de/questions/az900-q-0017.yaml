@@ -1,0 +1,16 @@
+id: az900-q-0017
+exam: az-900
+lang: de
+scenario: "Ein Softwareunternehmen muss alle seine Azure-Ressourcen in EU-Regionen belassen. Ein Entwickler hat kürzlich für eine Demo drei VMs in einer US-Region erstellt. Das Management möchte, dass Azure ab sofort jede neue Ressource außerhalb der EU ablehnt."
+question: "Welcher Dienst sollte dies durchsetzen?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Rollenbasierte Zugriffssteuerung in Azure" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: "Azure Policy bewertet Ressourcen anhand von Regeln. Eine Standortrichtlinie mit dem Ablehnungseffekt (Deny) weist Erstellungsanfragen in nicht zulässigen Regionen zurück, und die Compliance-Ansicht listet vorhandene Ressourcen auf, die gegen die Regel verstoßen."
+  wrong:
+    b: Die rollenbasierte Zugriffssteuerung steuert, wer Aktionen für Ressourcen ausführen kann, nicht welche Regionen Ressourcen verwenden dürfen.
+    c: Defender for Cloud bewertet den Sicherheitsstatus und Bedrohungen. Es ist nicht das Tool für Regionsregeln.
+    d: Service Health meldet Azure-Vorfälle und Wartungsarbeiten. Es setzt nichts durch.

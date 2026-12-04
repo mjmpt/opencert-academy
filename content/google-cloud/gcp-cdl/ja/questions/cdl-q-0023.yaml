@@ -1,0 +1,16 @@
+id: cdl-q-0023
+exam: gcp-cdl
+lang: ja
+scenario: "ある研究所は、Google Cloud で大規模なモデルを効率よく学習させるために、専用のアクセラレーター、チューニングされたソフトウェア、柔軟な利用モデルを必要としています。"
+question: "Google Cloud は、この統合されたシステムを何と呼んでいますか。"
+options:
+  - { id: a, text: "AI Hypercomputer" }
+  - { id: b, text: "Security Command Center" }
+  - { id: c, text: "Cloud Interconnect" }
+  - { id: d, text: "Dynamic DNS" }
+explanation:
+  correct: "AI Hypercomputer は、GPU と TPU、AI ワークロード向けに最適化されたオープンなソフトウェア、柔軟な利用モデルを組み合わせたものです。"
+  wrong:
+    b: "これはセキュリティのサービスです。"
+    c: "これはネットワーク接続のサービスです。"
+    d: "AI のワークロードとは関係がありません。"

@@ -1,0 +1,31 @@
+id: cissp-q-0001
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CISSP holder learns that a colleague, also certified, falsified audit evidence to pass a customer review."
+question: "What does the ISC2 Code of Ethics expect first?"
+options:
+  - { id: a, text: "Ignore it, because it is the employer's business" }
+  - { id: b, text: "Post the details on social media" }
+  - { id: c, text: "Report it through the appropriate channels, including the employer and, where relevant, ISC2" }
+  - { id: d, text: "Confront the colleague privately and keep it secret" }
+answer: [c]
+explanation:
+  correct: "The canons ask members to act honorably, honestly, justly, responsibly and legally, and to advance and protect the profession. Reporting through proper channels does that."
+  wrong:
+    a: "The canons require acting honorably and protecting the profession."
+    b: "That may harm people and is not the proper channel."
+    d: "Silence protects nobody and does not meet the canons."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics (ISC2)"
+    checked: 2026-11-23
+    expect: ["code of ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

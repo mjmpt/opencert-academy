@@ -1,0 +1,16 @@
+id: saa-q-0024
+exam: saa-c03
+lang: es
+scenario: "Una base de datos crítica en EC2 necesita IOPS muy altas y constantes con la máxima durabilidad de EBS."
+question: "¿Qué tipo de volumen EBS encaja?"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+explanation:
+  correct: "io2 Block Express ofrece las IOPS aprovisionadas y la durabilidad más altas para bases de datos críticas."
+  wrong:
+    a: "El HDD de rendimiento es para cargas secuenciales."
+    b: "El HDD en frío es para acceso poco frecuente."
+    c: "De uso general; bueno, pero no es el nivel con más IOPS y durabilidad."

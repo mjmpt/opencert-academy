@@ -1,0 +1,16 @@
+id: dva-q-0026
+exam: dva-c02
+lang: es
+scenario: "Una política de identidad permite s3:GetObject sobre un bucket, pero la política del bucket tiene una denegación explícita (Deny) para el mismo principal."
+question: "¿Cuál es el resultado de una solicitud GetObject?"
+options:
+  - { id: a, text: "Denegada, porque una denegación explícita anula cualquier permiso" }
+  - { id: b, text: "Permitida, porque las políticas de identidad tienen prioridad" }
+  - { id: c, text: "Permitida solo desde la consola" }
+  - { id: d, text: "Denegada solo si el objeto está cifrado" }
+explanation:
+  correct: "En la evaluación de políticas de IAM, una denegación explícita en cualquier política aplicable siempre prevalece sobre los permisos."
+  wrong:
+    b: "Ningún tipo de política anula una denegación explícita."
+    c: "La evaluación es la misma para todos los métodos de acceso."
+    d: "El cifrado no es la causa en este caso."

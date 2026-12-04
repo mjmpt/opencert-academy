@@ -1,0 +1,31 @@
+id: ai901-q-0041
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hotel wants an assistant that checks table availability and books a reservation by calling the restaurant's API."
+question: "Which AI workload is this?"
+options:
+  - { id: a, text: "Agentic AI" }
+  - { id: b, text: "Text analysis" }
+  - { id: c, text: "Speech synthesis" }
+  - { id: d, text: "Image generation" }
+answer: [a]
+explanation:
+  correct: "Agents use models with tools to take actions."
+  wrong:
+    b: "Extracts meaning, no actions."
+    c: "Generates audio."
+    d: "Creates images."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+    title: "What is Foundry Agent Service? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

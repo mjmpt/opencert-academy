@@ -1,0 +1,16 @@
+id: netp-q-0014
+exam: netplus
+lang: de
+scenario: "Private Cloud-Instanzen müssen Updates aus dem Internet herunterladen, ohne eingehende Verbindungen aus dem Internet anzunehmen."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Ein Internet-Gateway mit öffentlichen IP-Adressen auf jeder Instanz" }
+  - { id: b, text: "Ein VPN-Gateway" }
+  - { id: c, text: "Ein NAT-Gateway für ausgehenden Datenverkehr" }
+  - { id: d, text: "Ein Load Balancer" }
+explanation:
+  correct: "NAT-Gateways ermöglichen es privaten Instanzen, ausgehende Verbindungen zu starten, während unaufgeforderter eingehender Datenverkehr blockiert wird."
+  wrong:
+    a: "Setzt Instanzen dem Internet aus."
+    b: "Verbindet sich privat mit anderen Netzwerken."
+    d: "Für eingehende Lastverteilung."

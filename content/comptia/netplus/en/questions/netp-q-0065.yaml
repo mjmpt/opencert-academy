@@ -1,0 +1,31 @@
+id: netp-q-0065
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst must capture all traffic of one server port for troubleshooting."
+question: "What switch feature lets a capture laptop see it?"
+options:
+  - { id: a, text: "Port security" }
+  - { id: b, text: "Spanning tree" }
+  - { id: c, text: "Link aggregation" }
+  - { id: d, text: "Port mirroring (SPAN)" }
+answer: [d]
+explanation:
+  correct: "Port mirroring copies traffic from a port or VLAN to a monitoring port."
+  wrong:
+    a: "Limits MACs."
+    b: "Loop prevention."
+    c: "Bundles links."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011, IPFIX Protocol Specification"
+    checked: 2026-11-24
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0044
+exam: clf-c02
+lang: ko
+scenario: "주문 서비스는 각 주문을 청구 서비스로 보냅니다. 청구 서비스가 느려지면 주문이 유실됩니다. 팀은 청구 서비스가 처리할 수 있을 때까지 주문이 안전하게 대기하기를 원합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: "SQS는 메시지 큐입니다. 주문은 청구 서비스가 가져갈 때까지 큐에서 대기하며, 이로써 두 서비스가 분리됩니다."
+  wrong:
+    a: "SNS는 구독자에게 메시지를 즉시 보내며, 느린 소비자를 위해 메시지를 보관하지 않습니다."
+    b: "SES는 이메일을 보냅니다."
+    c: "X-Ray는 요청을 추적해 느린 구성 요소를 찾으며, 메시지를 보관하지 않습니다."

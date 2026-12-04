@@ -1,0 +1,16 @@
+id: clf-q-0035
+exam: clf-c02
+lang: fr
+scenario: "Un serveur de base de données doit accepter les connexions sur le port 5432 uniquement depuis les serveurs web. Le trafic de retour doit être autorisé automatiquement."
+question: "Quel contrôle est conçu pour cela ?"
+options:
+  - { id: a, text: "Une ACL réseau sur le sous-réseau de la base de données" }
+  - { id: b, text: "Une entrée de table de routage" }
+  - { id: c, text: "Une passerelle internet" }
+  - { id: d, text: "Un groupe de sécurité sur le serveur de base de données" }
+explanation:
+  correct: "Les groupes de sécurité sont avec état et se rattachent aux instances. Une règle peut autoriser le port 5432 depuis le groupe de sécurité des serveurs web, et les réponses sont autorisées automatiquement."
+  wrong:
+    a: "Les ACL réseau sont sans état : le trafic de retour nécessite des règles séparées, et elles s'appliquent à tout le sous-réseau."
+    b: "Les tables de routage décident où va le trafic, et non quels ports sont autorisés."
+    c: "Une passerelle internet relie un VPC à internet."

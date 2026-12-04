@@ -1,0 +1,16 @@
+id: netp-q-0076
+exam: netplus
+lang: de
+scenario: "Benutzer können sich aus den Management-Netzen einiger Switches nicht an der Domäne anmelden, und Kerberos meldet Zeitfehler."
+question: "Welcher Dienst sollte überprüft werden?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "Kerberos benötigt synchronisierte Uhren; NTP hält die Uhrzeit abgeglichen."
+  wrong:
+    a: "Adressierung."
+    b: "Monitoring."
+    d: "Dateiübertragung."

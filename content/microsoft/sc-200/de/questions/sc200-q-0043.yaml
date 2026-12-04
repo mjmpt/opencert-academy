@@ -1,0 +1,16 @@
+id: sc200-q-0043
+exam: sc-200
+lang: de
+scenario: "Ein Vorfall mit dem Tag \"Attack Disruption\" zeigt ein automatisch eingedämmtes Gerät. Die Untersuchung bestätigt, dass das Gerät sauber war und ein Fehlalarm vorlag."
+question: "Was sollte der Analyst tun?"
+options:
+  - { id: a, text: "Das Gerät dauerhaft eingedämmt lassen" }
+  - { id: b, text: "Das Gerät neu installieren" }
+  - { id: c, text: "Die Eindämmung des Geräts aufheben und den Vorfall als Fehlalarm klassifizieren" }
+  - { id: d, text: "Den Vorfall löschen" }
+explanation:
+  correct: "Analysten können Unterbrechungsaktionen rückgängig machen, etwa die Eindämmung eines Geräts aufheben, und den Vorfall klassifizieren, um die Abstimmung zu verbessern."
+  wrong:
+    a: "Blockiert die Arbeit des Benutzers."
+    b: "Bei einem bestätigten Fehlalarm nicht nötig."
+    d: "Verliert den Nachweis."

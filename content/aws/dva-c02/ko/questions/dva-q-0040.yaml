@@ -1,0 +1,16 @@
+id: dva-q-0040
+exam: dva-c02
+lang: ko
+scenario: "Lambda 함수가 호출될 때마다 GetSecretValue를 호출하고 있어 팀에서 지연 시간과 비용 증가를 확인했습니다."
+question: "어떻게 해야 합니까?"
+options:
+  - { id: a, text: "비밀 값을 환경 변수에 넣습니다" }
+  - { id: b, text: "AWS Parameters and Secrets Lambda Extension 또는 SDK 캐시를 사용하여 비밀을 캐시합니다" }
+  - { id: c, text: "메모리를 늘립니다" }
+  - { id: d, text: "더 긴 순환 주기를 사용합니다" }
+explanation:
+  correct: "Lambda 확장이나 SDK 캐싱 라이브러리는 비밀을 메모리에 보관하고 갱신하므로 대부분의 호출에서 API 호출이 발생하지 않습니다."
+  wrong:
+    a: "구성에 비밀이 노출됩니다."
+    c: "API 호출을 제거하지 못합니다."
+    d: "호출당 발생하는 호출 횟수를 변경하지 못합니다."

@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: ko
+scenario: "회사가 SaaS 서비스인 Microsoft 365로 이메일을 옮깁니다."
+question: "공동 책임 모델에서 고객이 항상 책임지는 영역은 무엇입니까?"
+options:
+  - { id: a, text: "물리 데이터센터 보안" }
+  - { id: b, text: "메일 서버의 운영 체제 패치" }
+  - { id: c, text: "계정, ID, 그리고 그 ID가 저장하는 데이터" }
+  - { id: d, text: "물리 네트워크" }
+explanation:
+  correct: "모든 서비스 모델에서 고객은 정보와 데이터, 디바이스, 계정과 ID에 대한 책임을 유지합니다."
+  wrong:
+    a: "항상 제공자의 몫입니다."
+    b: "SaaS에서는 제공자가 이를 처리합니다."
+    d: "항상 제공자의 몫입니다."

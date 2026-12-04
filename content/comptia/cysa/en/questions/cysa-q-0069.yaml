@@ -1,0 +1,31 @@
+id: cysa-q-0069
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital's medical devices may crash if actively scanned."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Aggressive full-port scans during the day" }
+  - { id: b, text: "No assessment at all" }
+  - { id: c, text: "Passive discovery and vendor-approved, carefully scheduled scanning" }
+  - { id: d, text: "Exploit testing in production" }
+answer: [c]
+explanation:
+  correct: "Sensitive systems need passive or carefully controlled assessment."
+  wrong:
+    a: "Risk to patient care."
+    b: "Leaves risk unknown."
+    d: "Dangerous."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115 Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-24
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

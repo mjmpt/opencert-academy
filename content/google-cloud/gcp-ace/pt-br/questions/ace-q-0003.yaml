@@ -1,0 +1,16 @@
+id: ace-q-0003
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma empresa quer ambientes dev e prod separados para cada um de três departamentos, com concessões do IAM para o departamento inteiro aplicadas uma única vez."
+question: "Qual estrutura se encaixa melhor?"
+options:
+  - { id: a, text: "Um projeto com rótulos de departamento e ambiente" }
+  - { id: b, text: "Uma organização por departamento" }
+  - { id: c, text: "Apenas contas de faturamento separadas" }
+  - { id: d, text: "Uma pasta por departamento com projetos dev e prod, e papéis concedidos no nível da pasta" }
+explanation:
+  correct: "As pastas agrupam projetos, então políticas do IAM e da organização aplicadas a uma pasta são herdadas pelos seus projetos."
+  wrong:
+    a: "Rótulos não separam bem os limites do IAM."
+    b: "Complexo demais; organizações correspondem a um domínio."
+    c: "O faturamento não estrutura o acesso."

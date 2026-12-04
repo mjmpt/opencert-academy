@@ -1,0 +1,31 @@
+id: sp8-q-0039
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After applying a patch for a critical finding, the team wants to confirm the issue is resolved."
+question: "Which step is this?"
+options:
+  - { id: a, text: "Identification" }
+  - { id: b, text: "Prioritization" }
+  - { id: c, text: "Reporting" }
+  - { id: d, text: "Verification by rescanning or retesting" }
+answer: [d]
+explanation:
+  correct: "Verification confirms remediation worked before the finding is closed."
+  wrong:
+    a: "That finds issues."
+    b: "That orders issues."
+    c: "That communicates status."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-22
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

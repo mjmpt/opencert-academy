@@ -1,0 +1,16 @@
+id: cissp-q-0169
+exam: isc2-cissp
+lang: es
+scenario: "Varios servidores web que partieron de la misma imagen tienen ahora ajustes distintos tras meses de correcciones manuales."
+question: "¿Cuál es la mejor solución a largo plazo?"
+options:
+  - { id: a, text: "Documentar cada diferencia en una hoja de cálculo" }
+  - { id: b, text: "Reconstruir solo cuando haya una brecha" }
+  - { id: c, text: "Dar permisos de escritura a más administradores" }
+  - { id: d, text: "Automatizar la configuración a partir de una línea base aprobada y vigilar las desviaciones" }
+explanation:
+  correct: "La gestión de configuración mantiene los sistemas en la línea base aprobada, detecta las desviaciones y canaliza los cambios por el control de cambios."
+  wrong:
+    a: "Registra la desviación, pero no la corrige."
+    b: "Es demasiado tarde."
+    c: "Empeora la desviación."

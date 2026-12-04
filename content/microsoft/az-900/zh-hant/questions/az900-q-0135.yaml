@@ -1,0 +1,16 @@
+id: az900-q-0135
+exam: az-900
+lang: zh-hant
+scenario: "安全性團隊採用了一種模型，絕不因為請求來自內部網路就盲目信任它。"
+question: "這是哪一項模型？"
+options:
+  - { id: a, text: "僅深度防禦" }
+  - { id: b, text: "周邊安全性" }
+  - { id: c, text: "零信任 (Zero Trust)" }
+  - { id: d, text: "共同責任" }
+explanation:
+  correct: "零信任會明確驗證每一個請求，而不是信任網路位置。"
+  wrong:
+    a: "分層防禦，而非此特定原則。"
+    b: "信任內部網路。"
+    d: "與供應商分擔責任。"

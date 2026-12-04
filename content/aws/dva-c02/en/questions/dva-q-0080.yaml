@@ -1,0 +1,32 @@
+id: dva-q-0080
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer writes a client for a third-party API that sometimes returns 503 errors and is called from a Lambda function with a 10-second timeout."
+question: "Which two practices make the client more resilient? (Choose two.)"
+options:
+  - { id: a, text: "Retry with exponential backoff and jitter, with a limited number of attempts" }
+  - { id: b, text: "Retry immediately and indefinitely until success" }
+  - { id: c, text: "Set the HTTP client timeout below the function timeout" }
+  - { id: d, text: "Increase the function timeout to 15 minutes" }
+  - { id: e, text: "Disable TLS to speed up calls" }
+answer: [a, c]
+explanation:
+  correct: "Bounded retries with backoff handle transient errors, and a client timeout shorter than the function timeout leaves time to fail cleanly."
+  wrong:
+    b: "Exhausts the function timeout and adds load."
+    d: "Hides the problem and makes users wait."
+    e: "Unsafe and unrelated to 503 errors."
+sources:
+  - url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+    title: "Retry behavior (AWS SDKs and Tools)"
+    checked: 2026-11-24
+    expect: ["retry", "backoff"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

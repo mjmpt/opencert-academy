@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: pt-br
+scenario: "As transações com cartão precisam ser avaliadas quanto a fraude em poucos segundos após cada pagamento, a partir de um fluxo de milhares por segundo."
+question: "Qual serviço de ingestão atende?"
+options:
+  - { id: a, text: "Um pipeline noturno do Data Factory" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "Azure Event Hubs alimentando um mecanismo de processamento de fluxo" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "O Event Hubs ingere fluxos de eventos de alto volume, que os processadores de fluxo leem quase em tempo real."
+  wrong:
+    a: "Processamento em lote, não em segundos."
+    b: "Não tem recursos de análise de fluxo."
+    d: "Armazenamento de arquivos."

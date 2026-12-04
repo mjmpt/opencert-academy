@@ -1,0 +1,16 @@
+id: a85-q-0030
+exam: hpe6-a85
+lang: es
+scenario: "Un aula magna con mucha densidad muestra alta utilización del canal con seis SSID y canales de 80 MHz en 5 GHz."
+question: "¿Qué cambio ayuda más?"
+options:
+  - { id: a, text: "Reducir el número de SSID y usar canales más estrechos" }
+  - { id: b, text: "Añadir más SSID para cada departamento" }
+  - { id: c, text: "Subir la potencia de transmisión al máximo" }
+  - { id: d, text: "Desactivar 5 GHz" }
+explanation:
+  correct: "Menos SSID reducen la sobrecarga de balizas y los canales estrechos permiten más canales sin solapamiento en zonas densas."
+  wrong:
+    b: "Aumenta la sobrecarga."
+    c: "Aumenta la interferencia cocanal."
+    d: "Elimina la mejor banda para capacidad."

@@ -1,0 +1,31 @@
+id: cdl-q-0022
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants one platform to access Gemini and other models, build and evaluate agents grounded in company data, and manage models in production."
+question: "Which Google Cloud offering fits?"
+options:
+  - { id: a, text: "Looker" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Cloud Translation API" }
+  - { id: d, text: "Gemini Enterprise Agent Platform" }
+answer: [d]
+explanation:
+  correct: "Gemini Enterprise Agent Platform is the unified platform for building, deploying and managing gen AI apps, agents and ML models."
+  wrong:
+    a: "Looker is for BI."
+    b: "Cloud Run hosts containers but is not an AI platform."
+    c: "This is a single pre-trained API."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/start/introduction-unified-platform
+    title: "Introduction to machine learning on Gemini Enterprise Agent Platform (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["gemini enterprise agent platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

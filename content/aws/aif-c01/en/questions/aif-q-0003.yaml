@@ -1,0 +1,31 @@
+id: aif-q-0003
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model scores 99% on its training data but only 70% on new data."
+question: "What is the most likely problem?"
+options:
+  - { id: a, text: "Underfitting" }
+  - { id: b, text: "Data drift in production" }
+  - { id: c, text: "Too low a temperature" }
+  - { id: d, text: "Overfitting" }
+answer: [d]
+explanation:
+  correct: "A large gap between training and new-data performance means the model memorized noise in the training data: overfitting."
+  wrong:
+    a: "Underfitting performs poorly on training data too."
+    b: "Drift happens over time after deployment; this gap appears right away."
+    c: "Temperature applies to generative sampling."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-22
+    expect: ["agentic ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

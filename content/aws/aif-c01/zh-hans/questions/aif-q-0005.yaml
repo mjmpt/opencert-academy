@@ -1,0 +1,16 @@
+id: aif-q-0005
+exam: aif-c01
+lang: zh-hans
+scenario: "一个呼叫中心希望在不构建模型的情况下，从书面聊天记录中检测客户是否生气。"
+question: "哪项 AWS 服务最适合？"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Comprehend 是一项托管的自然语言处理（NLP）服务，可检测文本中的情感、实体和关键短语。"
+  wrong:
+    a: "Polly 用于将文本转换为语音。"
+    b: "Rekognition 用于分析图像和视频。"
+    d: "Textract 用于从文档中提取文本。"

@@ -1,0 +1,31 @@
+id: cysa-q-0019
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A factory has programmable logic controllers that stopped working the last time an aggressive network scan was run. Management still wants to know which devices and firmware versions are present."
+question: "Which method should be used first?"
+options:
+  - { id: a, text: "A full active port scan during production" }
+  - { id: b, text: "Passive network monitoring that identifies devices from their traffic" }
+  - { id: c, text: "Credentialed agent-based scanning on each controller" }
+  - { id: d, text: "A dynamic application security test" }
+answer: [b]
+explanation:
+  correct: "Passive monitoring listens to existing traffic and identifies devices and versions without sending probes, which is the safe first step for fragile OT systems."
+  wrong:
+    a: "This is what caused the outage."
+    c: "Agents usually cannot be installed on controllers."
+    d: "DAST is for web applications."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

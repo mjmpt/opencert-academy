@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: zh-hant
+scenario: "儲存體帳戶只能透過 VNet 內的私人 IP 存取，並可透過 VPN 從內部部署環境存取，且必須停用公用存取。"
+question: "應該使用什麼？"
+options:
+  - { id: a, text: "服務端點" }
+  - { id: b, text: "搭配 Private DNS 區域的私人端點" }
+  - { id: c, text: "NAT 閘道" }
+  - { id: d, text: "應用程式安全性群組" }
+explanation:
+  correct: "私人端點會提供私人 IP，並允許停用公用存取。"
+  wrong:
+    a: "使用的是公用端點，預設不提供內部部署環境存取。"
+    c: "僅提供對外的網際網路連線。"
+    d: "用來把網路介面卡分組，以套用 NSG 規則。"

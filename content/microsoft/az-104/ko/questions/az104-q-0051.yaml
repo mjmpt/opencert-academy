@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: ko
+scenario: "한 팀이 Azure Backup으로 Azure Blob과 Azure Disks를 백업해야 합니다."
+question: "이 워크로드에는 어떤 자격 증명 모음 유형이 사용됩니까?"
+options:
+  - { id: a, text: "Backup 자격 증명 모음" }
+  - { id: b, text: "Recovery Services 자격 증명 모음만 사용" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "스토리지 계정" }
+explanation:
+  correct: "Backup 자격 증명 모음은 Azure Blob, Azure Disks 및 Azure Database for PostgreSQL과 같은 최신 워크로드를 지원합니다."
+  wrong:
+    b: "VM, 파일 및 VM 내 SQL에 사용되며, Blob과 디스크에는 Backup 자격 증명 모음을 사용합니다."
+    c: "비밀을 저장하는 서비스입니다."
+    d: "백업 자격 증명 모음이 아닙니다."

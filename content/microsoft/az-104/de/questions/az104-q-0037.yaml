@@ -1,0 +1,16 @@
+id: az104-q-0037
+exam: az-104
+lang: de
+scenario: "Eine App Service-App muss eine Verbindung zu einer Datenbank herstellen, die nur über eine private IP in einem VNet verfügt."
+question: "Welche Funktion ermöglicht den ausgehenden Zugriff von der App in das VNet?"
+options:
+  - { id: a, text: "Privater Endpunkt auf der App" }
+  - { id: b, text: "VNet-Integration" }
+  - { id: c, text: "Zugriffseinschränkungen" }
+  - { id: d, text: "Bereitstellungsslots" }
+explanation:
+  correct: "Die VNet-Integration ermöglicht es der App, ausgehende Aufrufe in ein virtuelles Netzwerk zu tätigen."
+  wrong:
+    a: "Private Endpunkte dienen dem eingehenden Zugriff auf die App."
+    c: "Filtern eingehenden Datenverkehr."
+    d: "Für Releases."

@@ -1,0 +1,16 @@
+id: az900-q-0121
+exam: az-900
+lang: es
+scenario: "Un administrador quiere una app de escritorio gratuita para explorar contenedores de blobs y subir una carpeta con una interfaz gráfica."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Storage Explorer es una herramienta gráfica para administrar los datos de almacenamiento."
+  wrong:
+    a: "Línea de comandos."
+    b: "Sincronización de servidores."
+    d: "Migración de cargas de trabajo."

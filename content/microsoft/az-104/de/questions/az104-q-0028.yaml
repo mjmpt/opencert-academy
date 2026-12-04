@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: de
+scenario: "Eine Web-Schicht auf Azure-VMs muss weiterlaufen, wenn ein gesamtes Rechenzentrum in der Region ausfällt."
+question: "Welche Option bietet dies?"
+options:
+  - { id: a, text: "Eine Verfügbarkeitsgruppe" }
+  - { id: b, text: "Eine größere VM-Größe" }
+  - { id: c, text: "Eine einzelne VM mit Premium SSD" }
+  - { id: d, text: "VMs über Verfügbarkeitszonen hinweg bereitstellen" }
+explanation:
+  correct: "Verfügbarkeitszonen sind physisch getrennte Rechenzentren innerhalb einer Region."
+  wrong:
+    a: "Schützt nur innerhalb eines einzelnen Rechenzentrums."
+    b: "Bietet keine Redundanz."
+    c: "Nur eine einzelne Instanz."

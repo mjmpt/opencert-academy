@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: es
+scenario: "Un equipo de desarrollo quiere subir el código de su aplicación web y que AWS aprovisione las instancias, el balanceador de carga y el escalado, pudiendo seguir viendo esos recursos."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk despliega y administra la plataforma del código subido, incluidos la capacidad, el balanceo de carga y el escalado."
+  wrong:
+    a: "CloudTrail registra la actividad de la API."
+    c: "EKS ejecuta Kubernetes; el equipo tendría que administrar las cargas de trabajo del clúster."
+    d: "Batch ejecuta trabajos de cómputo por lotes."

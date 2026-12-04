@@ -1,0 +1,16 @@
+id: az305-q-0031
+exam: az-305
+lang: it
+scenario: "Un'azienda afferma che il suo sistema di ordini può perdere al massimo 15 minuti di dati e deve tornare operativo entro 2 ore da un'interruzione regionale."
+question: "Cosa definiscono questi valori?"
+options:
+  - { id: a, text: "SLA e SLO" }
+  - { id: b, text: "MTBF e MTTR" }
+  - { id: c, text: "RPO di 15 minuti e RTO di 2 ore" }
+  - { id: d, text: "Frequenza dei backup e retention" }
+explanation:
+  correct: "RPO è la perdita massima di dati accettabile; RTO è il tempo massimo accettabile per ripristinare il servizio."
+  wrong:
+    a: "Sono livelli di servizio, non obiettivi di ripristino."
+    b: "Sono metriche di affidabilità, non gli obiettivi dichiarati."
+    d: "La retention non riguarda questi valori."

@@ -1,0 +1,16 @@
+id: cissp-q-0162
+exam: isc2-cissp
+lang: es
+scenario: "Un auditor quiere garantías sobre los controles de un proveedor de nube durante un periodo de doce meses, no solo en un día concreto."
+question: "¿Qué informe conviene solicitar?"
+options:
+  - { id: a, text: "Un informe SOC 2 Tipo II" }
+  - { id: b, text: "Un informe SOC 2 Tipo I" }
+  - { id: c, text: "Un informe SOC 1 Tipo I" }
+  - { id: d, text: "El documento técnico de marketing del proveedor" }
+explanation:
+  correct: "Un informe Tipo II prueba la eficacia operativa de los controles durante un periodo. El Tipo I describe el diseño en un momento concreto."
+  wrong:
+    b: "Solo cubre un momento concreto."
+    c: "Cubre controles financieros en un momento concreto."
+    d: "No es una garantía independiente."

@@ -1,0 +1,31 @@
+id: az104-q-0019
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulator requires the company to control and rotate the keys that encrypt its storage data at rest."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Customer-managed keys in Azure Key Vault" }
+  - { id: b, text: "Disable encryption" }
+  - { id: c, text: "SAS tokens" }
+  - { id: d, text: "Microsoft-managed keys only" }
+answer: [a]
+explanation:
+  correct: "Customer-managed keys stored in Key Vault or Managed HSM let the company control and rotate encryption keys."
+  wrong:
+    b: "Encryption at rest cannot be disabled and would violate the requirement."
+    c: "Access, not encryption."
+    d: "Microsoft controls those keys."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption
+    title: "Azure Storage encryption for data at rest (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0068
+exam: netplus
+lang: ja
+scenario: "企業は、注文データの損失を最大 1 時間分まで許容します。"
+question: "これはどの指標ですか。"
+options:
+  - { id: a, text: "RPO" }
+  - { id: b, text: "RTO" }
+  - { id: c, text: "MTTR" }
+  - { id: d, text: "MTBF" }
+explanation:
+  correct: "RPO (目標復旧時点) は、時間で表される許容可能な最大データ損失量です。"
+  wrong:
+    b: "復旧までにかかる時間を指します。"
+    c: "平均修復時間を指します。"
+    d: "平均故障間隔を指します。"

@@ -1,0 +1,16 @@
+id: netp-q-0027
+exam: netplus
+lang: ja
+scenario: "データセンター内のほとんどのトラフィックは、インターネットではなくサーバー間を流れています。"
+question: "このトラフィックパターンは何と呼ばれますか。"
+options:
+  - { id: a, text: "North-South" }
+  - { id: b, text: "ブロードキャスト" }
+  - { id: c, text: "マルチキャスト" }
+  - { id: d, text: "East-West" }
+explanation:
+  correct: "East-West トラフィックは、データセンター内部のシステム間を流れるトラフィックです。"
+  wrong:
+    a: "データセンターの内外を行き来するトラフィックです。"
+    b: "トラフィックの種別であり、通信方向ではありません。"
+    c: "トラフィックの種別です。"

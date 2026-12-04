@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: ru
+scenario: "Администраторы должны активировать роль Global Administrator только при необходимости, с одобрения и на ограниченное время."
+question: "Какая функция подходит для этой задачи?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "Самостоятельный сброс пароля (Self-service password reset)" }
+  - { id: c, text: "Только пакеты доступа (Access packages)" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "Microsoft Entra Privileged Identity Management (PIM) обеспечивает активацию ролей точно в срок (just-in-time), с утверждением и на ограниченное время."
+  wrong:
+    b: "Служит для сброса паролей."
+    c: "Предназначена для пакетов доступа к ресурсам."
+    d: "Оценивает уровень безопасности."

@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: id
+scenario: "Seorang pengguna berhasil masuk tetapi tidak diizinkan membuka folder penggajian (payroll)."
+question: "Proses manakah yang menolak akses tersebut?"
+options:
+  - { id: a, text: "Autentikasi" }
+  - { id: b, text: "Otorisasi" }
+  - { id: c, text: "Federasi" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "Otorisasi menentukan apa yang dapat diakses oleh identitas yang telah diautentikasi."
+  wrong:
+    a: "Autentikasi berhasil dilakukan."
+    c: "Tidak terlibat."
+    d: "Bukan keputusan akses."

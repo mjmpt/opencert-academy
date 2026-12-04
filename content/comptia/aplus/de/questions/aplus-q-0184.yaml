@@ -1,0 +1,16 @@
+id: aplus-q-0184
+exam: aplus
+lang: de
+scenario: "Ein Unternehmen hat RDP offen zum Internet gelassen und ein Angreifer ist eingedrungen."
+question: "Was ist das bessere Ersatzdesign?"
+options:
+  - { id: a, text: "Den RDP-Port auf 3390 ändern" }
+  - { id: b, text: "Ein VPN oder ein RD-Gateway mit MFA erfordern und Port 3389 im Internet blockieren" }
+  - { id: c, text: "Stattdessen VNC verwenden, offen zum Internet" }
+  - { id: d, text: "Telnet verwenden" }
+explanation:
+  correct: "Remotedesktop sollte hinter einem VPN oder Gateway mit MFA stehen."
+  wrong:
+    a: "Nur Verschleierung."
+    c: "Ebenfalls exponiert und oft unverschlüsselt."
+    d: "Unsicher."

@@ -1,0 +1,31 @@
+id: sp8-q-0071
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network scan finds 60 devices that are not in the asset register. Several belong to a department that bought laptops with its own budget."
+question: "Which process failure caused this?"
+options:
+  - { id: a, text: "Sanitization" }
+  - { id: b, text: "Data retention" }
+  - { id: c, text: "Certification of destruction" }
+  - { id: d, text: "Assets acquired outside the procurement process" }
+answer: [d]
+explanation:
+  correct: "Buying outside procurement means assets never enter the register, so they miss patching, monitoring and ownership."
+  wrong:
+    a: "Sanitization concerns disposal."
+    b: "Retention concerns how long data is kept."
+    c: "That records disposal, not purchase."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-25
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

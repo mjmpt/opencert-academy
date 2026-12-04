@@ -1,0 +1,31 @@
+id: jn-q-0019
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users report slow transfers over an uplink that runs at only 30 percent load."
+question: "What should the engineer check first?"
+options:
+  - { id: a, text: "The routing preference values" }
+  - { id: b, text: "The login classes" }
+  - { id: c, text: "The rescue configuration" }
+  - { id: d, text: "Input errors and CRC counters with show interfaces extensive" }
+answer: [d]
+explanation:
+  correct: "CRC and other input errors point to physical problems such as bad cables or optics, a common cause of slow transfers at low load."
+  wrong:
+    a: "Preferences do not affect link quality."
+    b: "Permissions do not affect throughput."
+    c: "It is not related to link errors."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-fundamentals/topics/topic-map/monitoring-interfaces.html
+    title: "Monitoring interfaces (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["interface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

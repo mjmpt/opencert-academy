@@ -1,0 +1,31 @@
+id: cbr-q-0006
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A malware sample is opened in a disassembler and stepped through in a debugger to understand its encryption routine, which did not run in the sandbox."
+question: "Which term describes this work?"
+options:
+  - { id: a, text: "Dynamic analysis in a sandbox" }
+  - { id: b, text: "Sliding window anomaly detection" }
+  - { id: c, text: "Reverse engineering" }
+  - { id: d, text: "Run book automation" }
+answer: [c]
+explanation:
+  correct: "Taking compiled code apart with a disassembler and debugger is reverse engineering. It reveals logic that dynamic analysis may miss."
+  wrong:
+    a: "The sample is not being run in a sandbox here."
+    b: "That compares activity in time windows."
+    d: "That automates response steps."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/tactics_techniques_and_procedures
+    title: "Tactics, techniques and procedures (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["tactics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

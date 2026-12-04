@@ -1,0 +1,31 @@
+id: sc200-q-0003
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before enforcing an attack surface reduction rule that blocks Office apps from creating child processes, the team wants to know which business macros it would break."
+question: "Which mode should they use first?"
+options:
+  - { id: a, text: "Audit mode" }
+  - { id: b, text: "Block mode" }
+  - { id: c, text: "Disabled" }
+  - { id: d, text: "Warn mode for all users without review" }
+answer: [a]
+explanation:
+  correct: "Audit mode logs what the rule would have blocked, so the team can review impact and add exclusions before blocking."
+  wrong:
+    b: "Would break processes before the impact is known."
+    c: "Records nothing."
+    d: "Users can bypass, and you still lack an impact review."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction
+    title: "Attack surface reduction (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["attack surface reduction", "audit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

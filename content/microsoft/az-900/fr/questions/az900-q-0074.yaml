@@ -1,0 +1,16 @@
+id: az900-q-0074
+exam: az-900
+lang: fr
+scenario: "Une équipe apprend que sa nouvelle application de fonction est \"sans serveur\" (serverless)."
+question: "Qu'est-ce que cela signifie ?"
+options:
+  - { id: a, text: "Le code s'exécute sans aucun serveur" }
+  - { id: b, text: "Le code doit s'exécuter sur site" }
+  - { id: c, text: "Le fournisseur gère les serveurs et la mise à l'échelle, et vous êtes facturé pour l'exécution" }
+  - { id: d, text: "L'application ne peut pas s'adapter (scaler)" }
+explanation:
+  correct: "Dans l'informatique sans serveur, le fournisseur gère et met à l'échelle l'infrastructure ; vous vous concentrez sur le code."
+  wrong:
+    a: "Des serveurs existent ; le fournisseur les gère."
+    b: "Sans rapport."
+    d: "Le sans serveur s'adapte automatiquement."

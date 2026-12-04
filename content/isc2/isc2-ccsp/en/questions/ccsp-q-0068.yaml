@@ -1,0 +1,31 @@
+id: ccsp-q-0068
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A file share holds thousands of documents with no labels and misleading file names such as \"notes1.docx\"."
+question: "Which discovery method will find the sensitive documents?"
+options:
+  - { id: a, text: "Metadata-based discovery using file names" }
+  - { id: b, text: "Content-based discovery that inspects text for patterns such as ID numbers" }
+  - { id: c, text: "Label-based discovery" }
+  - { id: d, text: "Sorting by file size" }
+answer: [b]
+explanation:
+  correct: "When labels and metadata are missing or wrong, content inspection is the reliable approach, at a higher processing cost."
+  wrong:
+    a: "Names are misleading."
+    c: "There are no labels."
+    d: "Size says nothing about content."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "NIST SP 800-122"
+    checked: 2026-11-24
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

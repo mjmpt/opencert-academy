@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: de
+scenario: "Eine datenschutzbeauftragte Person fragt, ob Microsoft den Inhalt der Unternehmens-E-Mails für gezielte Werbung verwendet."
+question: "Welches Microsoft-Datenschutzprinzip beantwortet dies?"
+options:
+  - { id: a, text: "Transparenz" }
+  - { id: b, text: "Vorteile für Sie" }
+  - { id: c, text: "Kein inhaltsbasiertes Targeting" }
+  - { id: d, text: "Starker rechtlicher Schutz" }
+explanation:
+  correct: "Microsofts Prinzip „Kein inhaltsbasiertes Targeting“ besagt, dass Kundeninhalte wie E-Mails oder Chats nicht für Werbung verwendet werden."
+  wrong:
+    a: "Bezieht sich auf Klarheit bei der Datennutzung."
+    b: "Bezieht sich darauf, dass die Datennutzung dem Kunden zugutekommt."
+    d: "Bezieht sich auf die Einhaltung von Datenschutzgesetzen."

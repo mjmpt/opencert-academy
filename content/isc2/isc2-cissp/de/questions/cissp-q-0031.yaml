@@ -1,0 +1,16 @@
+id: cissp-q-0031
+exam: isc2-cissp
+lang: de
+scenario: "Ein Einzelhändler legt fest, warum und wie Kundendaten verarbeitet werden; ein Cloud-E-Mail-Anbieter versendet Newsletter nach dessen Weisung."
+question: "Welche Rolle hat der Cloud-E-Mail-Anbieter nach Begriffen der DSGVO (GDPR)?"
+options:
+  - { id: a, text: "Verantwortlicher (Data Controller)" }
+  - { id: b, text: "Auftragsverarbeiter (Data Processor)" }
+  - { id: c, text: "Betroffene Person (Data Subject)" }
+  - { id: d, text: "Dateneigentümer (Data Owner)" }
+explanation:
+  correct: "Ein Auftragsverarbeiter verarbeitet personenbezogene Daten im Auftrag und auf Weisung des Verantwortlichen."
+  wrong:
+    a: "Der Einzelhändler legt Zwecke und Mittel fest."
+    c: "Das ist die Kundin oder der Kunde."
+    d: "Eine geschäftliche Rolle innerhalb des Einzelhändlers."

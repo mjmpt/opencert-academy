@@ -1,0 +1,16 @@
+id: sc900-q-0002
+exam: sc-900
+lang: zh-hans
+scenario: "一个安全团队决定使用身份、设备健康状况和位置来评估每个访问请求，而不是信任企业网络内部的任何内容。"
+question: "这属于哪项零信任（Zero Trust）原则？"
+options:
+  - { id: a, text: "显式验证（Verify explicitly）" }
+  - { id: b, text: "使用最小权限访问" }
+  - { id: c, text: "假设存在漏洞" }
+  - { id: d, text: "纵深防御" }
+explanation:
+  correct: "显式验证是指始终根据所有可用信号进行身份验证和授权。"
+  wrong:
+    b: "这限制授予的权限，而不是如何检查请求。"
+    c: "这侧重于限制影响范围和检测。"
+    d: "这是一种分层策略，而不是零信任原则名称。"

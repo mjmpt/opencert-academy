@@ -1,0 +1,16 @@
+id: aif-q-0011
+exam: aif-c01
+lang: zh-hant
+scenario: "開發人員開始把整份產品手冊貼進每一個請求後，試行助理的帳單大幅增加。"
+question: "什麼原因解釋了較高的成本？"
+options:
+  - { id: a, text: "嵌入模型依文件頁數計費" }
+  - { id: b, text: "較大的提示會降低輸出品質並觸發重試" }
+  - { id: c, text: "代管式 FM 依輸入與輸出 token 計費，因此長提示成本較高" }
+  - { id: d, text: "Bedrock 依使用者席位收費" }
+explanation:
+  correct: "以 token 為基礎的計價會對每一個輸入 token 收費。只送出相關的片段（RAG）可以減少 token 與成本。"
+  wrong:
+    a: "成本增加是因為送進模型的內容變多。"
+    b: "這不是所述的主要原因。"
+    d: "隨選使用的計價是以 token 為基礎的。"

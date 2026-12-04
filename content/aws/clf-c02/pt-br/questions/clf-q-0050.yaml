@@ -1,0 +1,21 @@
+id: clf-q-0050
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa tem 12 contas da AWS com 12 faturas separadas. O financeiro quer uma fatura
+  só e o benefício do uso somado nas faixas de preço por volume.
+question: >
+  O que a empresa deve configurar?
+options:
+  - { id: a, text: "AWS Organizations com faturamento consolidado" }
+  - { id: b, text: "Cost allocation tags em cada conta" }
+  - { id: c, text: "Um AWS Budget por conta" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: >
+    O faturamento consolidado do AWS Organizations dá uma fatura para todas as contas-membro
+    e soma o uso delas nas faixas de preço por volume.
+  wrong:
+    b: "As tags ajudam a dividir custos, mas não juntam faturas."
+    c: "Budgets alertam sobre gastos; eles não juntam faturas."
+    d: "O Identity Center gerencia login, não faturamento."

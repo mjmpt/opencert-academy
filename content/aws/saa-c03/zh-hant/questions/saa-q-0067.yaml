@@ -1,0 +1,16 @@
+id: saa-q-0067
+exam: saa-c03
+lang: zh-hant
+scenario: "TCP 遊戲伺服器的全球使用者需要較低的延遲與靜態入口 IP。"
+question: "哪一項服務最符合需求？"
+options:
+  - { id: a, text: "CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "僅使用 Route 53 加權路由" }
+  - { id: d, text: "Direct Connect" }
+explanation:
+  correct: "Global Accelerator 提供靜態 Anycast IP 並使用 AWS 網路。"
+  wrong:
+    a: "用於 HTTP 內容快取。"
+    c: "僅為 DNS，沒有網路路徑最佳化。"
+    d: "私有內部部署連結。"

@@ -1,0 +1,16 @@
+id: aif-q-0058
+exam: aif-c01
+lang: ja
+scenario: "あるチームは、RAGアプリケーション向けのベクトル検索に加えて、故障した部品と同じサプライヤーを共有する部品はどれかといった関係性に関する質問にも回答する必要があります。"
+question: "ベクトル検索を備えたグラフデータ向けに設計されたAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "Neptune Analyticsはベクトル検索インデックスをサポートするグラフ分析エンジンであり、Bedrock Knowledge BasesはこれをGraphRAGに利用できます。"
+  wrong:
+    a: "S3 Glacierはベクトル検索機能を持たないアーカイブストレージです。"
+    b: "Amazon Pollyはテキスト読み上げサービスです。"
+    d: "AWS Configはリソース構成を記録します。"

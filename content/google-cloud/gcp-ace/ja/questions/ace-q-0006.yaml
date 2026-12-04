@@ -1,0 +1,16 @@
+id: ace-q-0006
+exam: gcp-ace
+lang: ja
+scenario: "アナリストが、ラベルやサービス別の詳細なコスト データを SQL でクエリし、ダッシュボードを構築したいと考えています。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "BigQuery への Cloud Billing エクスポート" }
+  - { id: b, text: "監査ログの Cloud Storage へのエクスポート" }
+  - { id: c, text: "CPU 使用率の Cloud Monitoring ダッシュボード" }
+  - { id: d, text: "メールによる予算アラート" }
+explanation:
+  correct: "BigQuery への Cloud Billing エクスポートにより、SQL 分析用の標準および詳細な使用量コスト データが提供されます。"
+  wrong:
+    b: "監査ログにはコスト情報は含まれません。"
+    c: "CPU 指標はコスト データではありません。"
+    d: "メールはクエリ可能なコスト データではありません。"

@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: zh-hans
+scenario: "一个脚本覆盖了 Blob 容器中的数百张照片。"
+question: "如果事先启用了哪项功能，就可以还原之前的内容？"
+options:
+  - { id: a, text: "Blob 版本控制" }
+  - { id: b, text: "归档层" }
+  - { id: c, text: "存储防火墙" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "Blob 版本控制会在 Blob 被覆盖时自动保留以前的版本。"
+  wrong:
+    b: "这是一个定价层级。"
+    c: "这是网络控制。"
+    d: "用于文件共享。"

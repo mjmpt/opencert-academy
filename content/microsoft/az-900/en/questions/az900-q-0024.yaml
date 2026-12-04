@@ -1,0 +1,40 @@
+id: az900-q-0024
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.3.3, az900-1.3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A new sales team of 15 people needs email, calendars and video meetings next
+  week. The company has no IT staff to install or maintain servers.
+question: >
+  Which cloud service type fits best?
+options:
+  - { id: a, text: "Infrastructure as a service (IaaS)" }
+  - { id: b, text: "Platform as a service (PaaS)" }
+  - { id: c, text: "Software as a service (SaaS)" }
+  - { id: d, text: "A private cloud" }
+answer: [c]
+explanation:
+  correct: >
+    SaaS delivers a finished application, such as Microsoft 365 email and
+    meetings, that users sign in to. The provider runs everything else.
+  wrong:
+    a: IaaS would mean installing and patching mail servers on VMs, which the team cannot do.
+    b: PaaS is for running your own code on a managed platform, not for buying finished email.
+    d: A private cloud is a deployment model, and it would need the most in-house management.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/
+    title: "Describe cloud service types (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["software as a service"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

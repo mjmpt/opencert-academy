@@ -1,0 +1,31 @@
+id: az104-q-0002
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every employee whose department attribute is \"Warehouse\" must automatically be added to a group and removed when the department changes."
+question: "What should be configured?"
+options:
+  - { id: a, text: "An assigned security group updated weekly" }
+  - { id: b, text: "A Microsoft 365 group with owners managing members" }
+  - { id: c, text: "A security group with dynamic membership based on the department attribute" }
+  - { id: d, text: "An administrative unit" }
+answer: [c]
+explanation:
+  correct: "Dynamic membership rules add and remove users automatically based on attributes; this requires Microsoft Entra ID P1."
+  wrong:
+    a: "Manual and error-prone."
+    b: "Still manual."
+    d: "Scopes administration, not membership."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-groups
+    title: "Manage Microsoft Entra groups and group membership (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

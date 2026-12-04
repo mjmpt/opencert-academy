@@ -1,0 +1,31 @@
+id: ccna-q-0111
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A looped cable under a desk floods a building VLAN with broadcasts until the network slows to a crawl."
+question: "Which switch feature limits this on access ports?"
+options:
+  - { id: a, text: "DHCP snooping" }
+  - { id: b, text: "RA guard" }
+  - { id: c, text: "Storm control" }
+  - { id: d, text: "Dynamic ARP inspection" }
+answer: [c]
+explanation:
+  correct: "Storm control limits broadcast, multicast or unknown unicast traffic on a port to a threshold, and can shut the port."
+  wrong:
+    a: "Stops rogue DHCP servers."
+    b: "Stops rogue IPv6 router advertisements."
+    d: "Stops forged ARP."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/concept/rate-limiting-storm-control-understanding.html
+    title: "Understanding storm control (Juniper documentation)"
+    checked: 2026-11-25
+    expect: ["storm control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

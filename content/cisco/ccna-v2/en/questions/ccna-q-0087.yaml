@@ -1,0 +1,31 @@
+id: ccna-q-0087
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch must become the root bridge for VLAN 10 in a Rapid PVST+ network."
+question: "Which command fits?"
+options:
+  - { id: a, text: "spanning-tree vlan 10 root primary" }
+  - { id: b, text: "spanning-tree portfast" }
+  - { id: c, text: "spanning-tree mode mst" }
+  - { id: d, text: "spanning-tree bpduguard enable" }
+answer: [a]
+explanation:
+  correct: "root primary lowers the bridge priority for that VLAN so the switch wins the root election. Setting a low priority directly also works."
+  wrong:
+    b: "Edge ports, not root election."
+    c: "Changes the STP mode."
+    d: "Protects edge ports."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-25
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: saa-q-0045
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "EC2 instances in private subnets download terabytes from S3 daily through a NAT gateway, and NAT data processing charges are high."
+question: "What is the most cost-effective change?"
+options:
+  - { id: a, text: "Add a gateway VPC endpoint for S3 and update the route tables" }
+  - { id: b, text: "Add a second NAT gateway" }
+  - { id: c, text: "Move the instances to public subnets" }
+  - { id: d, text: "Use S3 Transfer Acceleration" }
+answer: [a]
+explanation:
+  correct: "Gateway endpoints for S3 and DynamoDB are free and keep traffic off the NAT gateway."
+  wrong:
+    b: "More NAT capacity adds cost."
+    c: "Weakens security."
+    d: "That speeds long-distance uploads and adds cost."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints (Amazon VPC)"
+    checked: 2026-11-22
+    expect: ["gateway endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

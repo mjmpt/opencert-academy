@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: de
+scenario: "Antworten eines bereitgestellten Chat-Modells brechen häufig mitten im Satz ab."
+question: "Welcher Parameter sollte überprüft werden?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "Maximale Ausgabetokens (Maximum Output Tokens)" }
+  - { id: c, text: "Frequency Penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "Die Generierung stoppt, sobald das Limit für maximale Tokens erreicht ist."
+  wrong:
+    a: "Steuert die Zufälligkeit."
+    c: "Verringert Wiederholungen."
+    d: "Steuert die Token-Auswahl."

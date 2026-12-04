@@ -1,0 +1,16 @@
+id: cissp-q-0135
+exam: isc2-cissp
+lang: de
+scenario: "Ein Hersteller erhält Netzwerk-Switches von einem neuen Distributor zu einem Preis deutlich unter dem Marktniveau."
+question: "Welches Lieferkettenrisiko ist am relevantesten?"
+options:
+  - { id: a, text: "Gefälschte oder manipulierte Hardware" }
+  - { id: b, text: "Restdaten (Data Remanence)" }
+  - { id: c, text: "Shadow IT" }
+  - { id: d, text: "Nur Lizenz-Compliance" }
+explanation:
+  correct: "Nicht autorisierte Distributoren sind eine häufige Quelle für gefälschte Bauteile. Der Einkauf über autorisierte Kanäle und die Echtheitsprüfung mindern dieses Risiko."
+  wrong:
+    b: "Trifft bei Neugeräten nicht zu."
+    c: "Hier nicht das Problem."
+    d: "Die Hardware-Integrität ist das größere Problem."

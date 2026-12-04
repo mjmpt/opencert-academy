@@ -1,0 +1,16 @@
+id: aif-q-0021
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise souhaite une inférence moins coûteuse et plus rapide pour une tâche précise. Elle est satisfaite de la qualité d'un grand modèle, mais pas de son coût."
+question: "Quelle approche de personnalisation répond à ce besoin ?"
+options:
+  - { id: a, text: "Pré-entraînement depuis zéro" }
+  - { id: b, text: "Augmenter le Provisioned Throughput" }
+  - { id: c, text: "Prompting à quelques exemples avec des prompts plus longs" }
+  - { id: d, text: "Distillation de modèle" }
+explanation:
+  correct: "La distillation entraîne un petit modèle élève sur les sorties d'un grand modèle enseignant. La qualité de la tâche est conservée, avec une inférence moins coûteuse et plus rapide."
+  wrong:
+    a: "C'est l'approche la plus coûteuse, et elle ne vise pas ce besoin."
+    b: "Cela ajoute de la capacité, mais ne produit pas un modèle moins coûteux."
+    c: "Des prompts plus longs augmentent le coût."

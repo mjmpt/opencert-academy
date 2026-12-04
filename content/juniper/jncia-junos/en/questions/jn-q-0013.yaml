@@ -1,0 +1,31 @@
+id: jn-q-0013
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Forty switches must share the same NTP, syslog and user settings, and the team wants to change them in one place."
+question: "Which Junos feature fits?"
+options:
+  - { id: a, text: "Rescue configuration" }
+  - { id: b, text: "Configuration groups with apply-groups" }
+  - { id: c, text: "Routing instances" }
+  - { id: d, text: "Traceoptions" }
+answer: [b]
+explanation:
+  correct: "Configuration groups hold reusable statements, and apply-groups inherits them into the configuration."
+  wrong:
+    a: "Rescue is a fallback configuration."
+    c: "These separate routing tables."
+    d: "These are for debugging."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/configuration-groups-usage.html
+    title: "Configuration groups (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["apply-groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

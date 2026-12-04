@@ -1,0 +1,31 @@
+id: ccna-q-0090
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "OSPF uses the default reference bandwidth. A router has a 1 Gbps link and a 100 Mbps link to the same destination, and both show the same cost."
+question: "Why?"
+options:
+  - { id: a, text: "With a 100 Mbps reference, every link of 100 Mbps or faster gets cost 1" }
+  - { id: b, text: "OSPF ignores bandwidth" }
+  - { id: c, text: "The links have different ADs" }
+  - { id: d, text: "OSPF uses hop count" }
+answer: [a]
+explanation:
+  correct: "OSPF cost is reference bandwidth divided by interface bandwidth, with a minimum of 1. Raising the reference bandwidth on all routers fixes this."
+  wrong:
+    b: "Cost is based on bandwidth."
+    c: "AD does not change OSPF cost."
+    d: "That is RIP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2"
+    checked: 2026-11-25
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

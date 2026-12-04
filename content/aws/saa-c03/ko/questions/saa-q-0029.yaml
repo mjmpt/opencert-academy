@@ -1,0 +1,16 @@
+id: saa-q-0029
+exam: saa-c03
+lang: ko
+scenario: "피크 시간 동안 수백 개의 동시 Lambda 함수가 RDS PostgreSQL 데이터베이스에 연결을 열어 연결 한도를 소진시킵니다."
+question: "무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "더 큰 Lambda 메모리 설정" }
+  - { id: b, text: "DynamoDB Accelerator (DAX)" }
+  - { id: c, text: "읽기 전용 복제본만 추가" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy는 데이터베이스 연결을 풀링하고 공유하여 연결 폭주로부터 데이터베이스를 보호합니다."
+  wrong:
+    a: "메모리는 연결 수를 줄이지 않습니다."
+    b: "DAX는 DynamoDB용입니다."
+    c: "복제본은 읽기에 도움이 되지만 많은 함수에서 오는 연결은 여전히 쌓입니다."

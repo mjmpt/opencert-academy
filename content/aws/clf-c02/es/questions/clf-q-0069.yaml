@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: es
+scenario: "Una cadena de tiendas mantiene los sistemas de punto de venta en cada tienda y su aplicación de pedidos en AWS, conectados mediante una VPN."
+question: "¿Qué modelo de despliegue es este?"
+options:
+  - { id: a, text: "Nube" }
+  - { id: b, text: "En instalaciones propias" }
+  - { id: c, text: "Híbrido" }
+  - { id: d, text: "Software como servicio" }
+explanation:
+  correct: "Un despliegue híbrido conecta recursos de la nube con sistemas existentes que permanecen en instalaciones propias."
+  wrong:
+    a: "En un despliegue en la nube, todas las partes se ejecutan en la nube."
+    b: "En instalaciones propias, todo se mantiene en el centro de datos de la empresa."
+    d: "SaaS es un modelo de servicio, no un modelo de despliegue."

@@ -1,0 +1,16 @@
+id: a85-q-0031
+exam: hpe6-a85
+lang: es
+scenario: "Se planifica un SSID nuevo en 6 GHz."
+question: "¿Qué seguridad es obligatoria?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Abierto sin cifrado" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3 (o Enhanced Open para redes abiertas)" }
+explanation:
+  correct: "Operar en 6 GHz exige seguridad WPA3, o Enhanced Open (OWE) para redes abiertas."
+  wrong:
+    a: "No se permite en 6 GHz."
+    b: "No se permite; se usa Enhanced Open."
+    c: "Obsoleto."

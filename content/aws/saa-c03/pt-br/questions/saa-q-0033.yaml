@@ -1,0 +1,16 @@
+id: saa-q-0033
+exam: saa-c03
+lang: pt-br
+scenario: "Quarenta VPCs em várias contas e dois data centers locais precisam se comunicar, com controle central do roteamento."
+question: "Qual projeto escala melhor?"
+options:
+  - { id: a, text: "Malha completa de conexões VPC peering" }
+  - { id: b, text: "Um NAT gateway compartilhado por todas as VPCs" }
+  - { id: c, text: "AWS Transit Gateway como hub" }
+  - { id: d, text: "Internet gateways em cada VPC" }
+explanation:
+  correct: "O Transit Gateway conecta muitas VPCs e redes locais por um único hub com tabelas de rotas."
+  wrong:
+    a: "Centenas de peerings e nenhum roteamento transitivo."
+    b: "O NAT serve para saída à internet."
+    d: "O tráfego passaria pela internet."

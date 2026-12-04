@@ -1,0 +1,16 @@
+id: cc-q-0102
+exam: isc2-cc
+lang: es
+scenario: "Un dispositivo está en línea en el borde de la red y bloquea el tráfico que coincide con firmas de explotación."
+question: "¿Qué es?"
+options:
+  - { id: a, text: "Un IDS" }
+  - { id: b, text: "Un honeypot" }
+  - { id: c, text: "Un IPS" }
+  - { id: d, text: "Un caché proxy" }
+explanation:
+  correct: "Un sistema de prevención de intrusiones bloquea el tráfico malicioso en línea."
+  wrong:
+    a: "Solo avisa."
+    b: "Es un señuelo."
+    d: "Acelera el acceso web."

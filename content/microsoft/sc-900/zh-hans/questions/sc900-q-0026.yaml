@@ -1,0 +1,16 @@
+id: sc900-q-0026
+exam: sc-900
+lang: zh-hans
+scenario: "一个安全团队希望使用一种工具，在特定警报出现时自动运行响应步骤，例如禁用账户。"
+question: "哪个概念描述了这一点？"
+options:
+  - { id: a, text: "仅 SIEM" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+explanation:
+  correct: "安全编排、自动化与响应 (SOAR) 会在警报出现时运行自动化剧本。"
+  wrong:
+    a: "SIEM 负责收集和检测；自动化属于 SOAR。"
+    b: "属于态势管理。"
+    c: "属于数据丢失防护。"

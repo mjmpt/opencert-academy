@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: zh-hans
+scenario: "标记为“Highly Confidential”的文档即使通过电子邮件发送到公司外部，也必须保持加密并显示水印。"
+question: "哪项功能应用此保护？"
+options:
+  - { id: a, text: "敏感度标签（Sensitivity labels）" }
+  - { id: b, text: "保留标签（Retention labels）" }
+  - { id: c, text: "访问评审（Access reviews）" }
+  - { id: d, text: "网络安全组（NSG）" }
+explanation:
+  correct: "敏感度标签对内容进行分类，并可应用随文件一起移动的加密和标记。"
+  wrong:
+    b: "用于控制保留和删除。"
+    c: "属于身份治理。"
+    d: "用于网络过滤。"

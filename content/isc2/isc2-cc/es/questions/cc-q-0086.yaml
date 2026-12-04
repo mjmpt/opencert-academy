@@ -1,0 +1,16 @@
+id: cc-q-0086
+exam: isc2-cc
+lang: es
+scenario: "Cada mes se informa el \"porcentaje de laptops con cifrado de disco completo\"."
+question: "¿Qué tipo de medida es esta?"
+options:
+  - { id: a, text: "Medida de impacto" }
+  - { id: b, text: "Medida de eficiencia" }
+  - { id: c, text: "Medida de implementación" }
+  - { id: d, text: "Apetito de riesgo" }
+explanation:
+  correct: "Las medidas de implementación muestran si un control está en funcionamiento."
+  wrong:
+    a: "Es el efecto en el negocio."
+    b: "Es costo frente a resultado."
+    d: "Es una declaración de la dirección."

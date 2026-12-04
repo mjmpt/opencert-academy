@@ -1,0 +1,16 @@
+id: aplus-q-0117
+exam: aplus
+lang: de
+scenario: "Ein Techniker muss einen einzelnen administrativen Befehl unter Linux ausführen, ohne vollständig zu root zu wechseln."
+question: "Welcher Befehl passt?"
+options:
+  - { id: a, text: "su -" }
+  - { id: b, text: "passwd" }
+  - { id: c, text: "sudo gefolgt von dem Befehl" }
+  - { id: d, text: "whoami" }
+explanation:
+  correct: "sudo führt einen einzelnen Befehl mit root-Rechten aus und protokolliert dies."
+  wrong:
+    a: "Wechselt dauerhaft zu root."
+    b: "Ändert Passwörter."
+    d: "Zeigt den aktuellen Benutzer an."

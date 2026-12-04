@@ -1,0 +1,16 @@
+id: dva-q-0046
+exam: dva-c02
+lang: ja
+scenario: "CloudFormation のテンプレートが DynamoDB テーブルと Lambda 関数を作成します。関数にはテーブルのストリーム ARN が必要です。"
+question: "どの組み込み関数がそれを返しますか。"
+options:
+  - { id: a, text: "テーブルに対する Fn::GetAtt。属性は StreamArn を指定する" }
+  - { id: b, text: "テーブルに対する Ref" }
+  - { id: c, text: "Fn::ImportValue" }
+  - { id: d, text: "Fn::FindInMap" }
+explanation:
+  correct: "Fn::GetAtt は、テーブルの StreamArn などのリソースの属性を返します。Ref は主な識別子を返します。"
+  wrong:
+    b: "テーブル名を返します。"
+    c: "他のスタックのエクスポートを取り込みます。"
+    d: "Mappings セクションから値を読み取ります。"

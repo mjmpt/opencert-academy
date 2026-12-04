@@ -1,0 +1,16 @@
+id: ai901-q-0002
+exam: ai-901
+lang: fr
+scenario: "Le chatbot d'une mairie indique au début de chaque conversation aux habitants qu'ils parlent à une IA, et explique quelles données il utilise."
+question: "Quel principe cela soutient-il ?"
+options:
+  - { id: a, text: "Responsabilité" }
+  - { id: b, text: "Confidentialité et sécurité" }
+  - { id: c, text: "Transparence" }
+  - { id: d, text: "Équité" }
+explanation:
+  correct: "La transparence signifie que les personnes comprennent qu'une IA est utilisée, ce qu'elle fait et ses limites."
+  wrong:
+    a: "La responsabilité concerne la personne qui répond des résultats."
+    b: "La protection des données est liée, mais informer les utilisateurs sur le fonctionnement du système relève de la transparence."
+    d: "L'équité concerne un traitement égal."

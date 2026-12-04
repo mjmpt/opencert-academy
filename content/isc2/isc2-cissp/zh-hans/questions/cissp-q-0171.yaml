@@ -1,0 +1,16 @@
+id: cissp-q-0171
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司正在归还带有自加密硬盘的租赁笔记本电脑。它需要一种快速且可验证的方法，使数据无法恢复。"
+question: "哪种方法符合要求？"
+options:
+  - { id: a, text: "删除文件并清空回收站" }
+  - { id: b, text: "将硬盘格式化一次" }
+  - { id: c, text: "对介质加密密钥进行加密擦除" }
+  - { id: d, text: "对 SSD 进行消磁" }
+explanation:
+  correct: "加密擦除会销毁密钥，使加密数据无法被读取。SP 800-88 将其列为受支持介质的清除（purge）方法。"
+  wrong:
+    a: "数据仍可被恢复。"
+    b: "不属于介质清除（sanitization）。"
+    d: "对闪存介质无效。"

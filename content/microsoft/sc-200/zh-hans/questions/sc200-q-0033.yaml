@@ -1,0 +1,16 @@
+id: sc200-q-0033
+exam: sc-200
+lang: zh-hans
+scenario: "Defender for Cloud 发出警报，称某个存储账户被来自 Tor 出口节点的 IP 访问，并且读取了大量数据。"
+question: "该警报来自哪里？"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "Defender for Cloud 工作负载保护计划（Defender for Storage）" }
+explanation:
+  correct: "Defender for Cloud 工作负载保护计划可检测针对存储、服务器和数据库等 Azure 资源的威胁。"
+  wrong:
+    a: "负责电子邮件保护。"
+    b: "记录 Microsoft 365 活动。"
+    c: "负责设备保护。"

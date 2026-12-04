@@ -1,0 +1,16 @@
+id: cc-q-0010
+exam: isc2-cc
+lang: es
+scenario: "Un instrumento de laboratorio heredado no puede ejecutar software de cifrado ni de protección de endpoints. El equipo lo aísla en su propio segmento de red y monitoriza de cerca todo su tráfico."
+question: "¿Qué tipo de control es el aislamiento y la monitorización?"
+options:
+  - { id: a, text: "Disuasivo" }
+  - { id: b, text: "Compensatorio" }
+  - { id: c, text: "Correctivo" }
+  - { id: d, text: "Solo administrativo" }
+explanation:
+  correct: "Un control compensatorio es una alternativa que se usa cuando no puede aplicarse el control normal."
+  wrong:
+    a: "No desalienta a los atacantes; reemplaza protecciones que faltan."
+    c: "No se está reparando nada."
+    d: "El aislamiento de red y la monitorización son técnicos."

@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: es
+scenario: "Los registros de recursos de un almacén de claves no aparecen en Log Analytics."
+question: "¿Qué falta?"
+options:
+  - { id: a, text: "Una configuración de diagnóstico que envíe los registros al área de trabajo" }
+  - { id: b, text: "Un grupo de acciones" }
+  - { id: c, text: "Un presupuesto" }
+  - { id: d, text: "Una ranura de implementación" }
+explanation:
+  correct: "Los registros de recursos solo se recopilan después de que una configuración de diagnóstico los envíe a un destino."
+  wrong:
+    b: "Solo sirve para notificaciones."
+    c: "Son alertas de coste."
+    d: "Es una función de App Service."

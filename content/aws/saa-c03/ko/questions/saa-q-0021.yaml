@@ -1,0 +1,16 @@
+id: saa-q-0021
+exam: saa-c03
+lang: ko
+scenario: "한 애플리케이션에 1초 미만의 복제 지연을 가진 두 리전 간 관계형 데이터베이스와, 리전 장애 시 보조 리전을 승격할 수 있는 기능이 필요합니다."
+question: "어떤 솔루션이 적합합니까?"
+options:
+  - { id: a, text: "RDS Multi-AZ" }
+  - { id: b, text: "Amazon Aurora Global Database" }
+  - { id: c, text: "DynamoDB 전역 테이블" }
+  - { id: d, text: "다른 리전으로 복사되는 야간 스냅샷" }
+explanation:
+  correct: "Aurora Global Database는 일반적으로 1초 미만의 지연 시간으로 리전 간에 복제되며 보조 리전 승격을 지원합니다."
+  wrong:
+    a: "Multi-AZ는 단일 리전 내에서만 작동합니다."
+    c: "관계형이 아닌 NoSQL 서비스입니다."
+    d: "RPO가 최대 하루까지 길어집니다."

@@ -1,0 +1,16 @@
+id: pca-q-0032
+exam: gcp-pca
+lang: ja
+scenario: "400 TBを、混雑した1 Gbpsのリンク経由で、3週間以内にオンプレミスのデータセンターから移さなければなりません。"
+question: "どの選択肢が適していますか。"
+options:
+  - { id: a, text: "リンク経由のgcloud storage cp" }
+  - { id: b, text: "Transfer Appliance" }
+  - { id: c, text: "インターネット経由のStorage Transfer Serviceだけ" }
+  - { id: d, text: "電子メール" }
+explanation:
+  correct: "ネットワーク転送では期限に間に合わない場合、Transfer Applianceはデータをオフラインで送ります。"
+  wrong:
+    a: "あまりにも時間がかかりすぎます。"
+    c: "帯域幅が低すぎます。"
+    d: "実行可能ではありません。"

@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: zh-hant
+scenario: "公司希望把每則客戶語音留言轉為逐字稿、簡短摘要，以及來電者的主要請求。"
+question: "哪一種做法適合？"
+options:
+  - { id: a, text: "Azure Vision 影像分析" }
+  - { id: b, text: "使用音訊分析器的 Content Understanding，並回傳逐字稿、摘要與意圖欄位" }
+  - { id: c, text: "影像生成模型" }
+  - { id: d, text: "直接對音訊檔案進行關鍵片語擷取" }
+explanation:
+  correct: "Content Understanding 可以分析音訊，並回傳逐字稿以及您定義的結構化欄位。"
+  wrong:
+    a: "Azure Vision 用於圖片。"
+    c: "影像生成模型會建立圖片。"
+    d: "關鍵片語擷取需要文字輸入。"

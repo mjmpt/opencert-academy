@@ -1,0 +1,16 @@
+id: netp-q-0105
+exam: netplus
+lang: de
+scenario: "Ein Host kann andere Hosts in seinem Subnetz anpingen, aber nichts darüber hinaus."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Ein falsches oder fehlendes Standardgateway" }
+  - { id: b, text: "Ein defektes Kabel" }
+  - { id: c, text: "DNS-Ausfall" }
+  - { id: d, text: "Vollduplex" }
+explanation:
+  correct: "Ohne ein korrektes Gateway kann der Datenverkehr das lokale Subnetz nicht verlassen."
+  wrong:
+    b: "Lokale Pings würden ebenfalls fehlschlagen."
+    c: "Pings an IP-Adressen würden weiterhin funktionieren."
+    d: "Normalzustand."

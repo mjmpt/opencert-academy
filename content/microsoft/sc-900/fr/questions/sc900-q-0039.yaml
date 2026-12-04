@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: fr
+scenario: "Un employé tente d'envoyer par courriel un tableur contenant des numéros de carte bancaire à une adresse personnelle."
+question: "Quelle fonctionnalité peut bloquer cet envoi et afficher une info-bulle de stratégie à l'utilisateur ?"
+options:
+  - { id: a, text: "Les stratégies de conservation" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Les stratégies de prévention de la perte de données (DLP)" }
+  - { id: d, text: "L'explorateur de contenu" }
+explanation:
+  correct: "Les stratégies DLP détectent les informations sensibles et peuvent bloquer, avertir avec des info-bulles de stratégie, ou autoriser une dérogation avec justification."
+  wrong:
+    a: "Elles contrôlent le cycle de vie."
+    b: "Elle détecte les menaces après coup."
+    d: "Il indique où se trouvent les données."

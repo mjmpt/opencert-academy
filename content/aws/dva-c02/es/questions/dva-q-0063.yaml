@@ -1,0 +1,16 @@
+id: dva-q-0063
+exam: dva-c02
+lang: es
+scenario: "Un entorno de Elastic Beanstalk con cuatro instancias debe desplegarse sin tiempo de inactividad y sin reducir la capacidad, con el menor costo adicional."
+question: "¿Qué política de despliegue encaja?"
+options:
+  - { id: a, text: "Rolling with additional batch" }
+  - { id: b, text: "All at once" }
+  - { id: c, text: "Rolling" }
+  - { id: d, text: "Immutable" }
+explanation:
+  correct: "Rolling with additional batch lanza un lote adicional para que la capacidad completa siga disponible durante la actualización por tandas."
+  wrong:
+    b: "Causa tiempo de inactividad."
+    c: "Reduce la capacidad durante el despliegue."
+    d: "Mantiene la capacidad, pero lanza un conjunto completo de instancias nuevas, lo que cuesta más."

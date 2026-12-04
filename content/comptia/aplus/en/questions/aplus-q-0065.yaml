@@ -1,0 +1,31 @@
+id: aplus-q-0065
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before reinstalling the OS to fix a problem, a technician has not yet talked to the user."
+question: "What should happen first?"
+options:
+  - { id: a, text: "Reinstall immediately" }
+  - { id: b, text: "Replace the hard drive" }
+  - { id: c, text: "Escalate to the vendor" }
+  - { id: d, text: "Question the user, find what changed and back up data" }
+answer: [d]
+explanation:
+  correct: "Identifying the problem includes questioning users and protecting data."
+  wrong:
+    a: "Risks data and may be unnecessary."
+    b: "Not yet justified."
+    c: "Too early."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/final
+    title: "NIST SP 800-128 Guide for Security-Focused Configuration Management"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cysa-q-0072
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scanner reports a vulnerable Apache version on a server that actually runs a patched vendor backport with the same version string."
+question: "What is this finding?"
+options:
+  - { id: a, text: "A true positive" }
+  - { id: b, text: "A false negative" }
+  - { id: c, text: "A false positive" }
+  - { id: d, text: "A zero-day" }
+answer: [c]
+explanation:
+  correct: "Version-based detection can misreport backported fixes."
+  wrong:
+    a: "The vulnerability is not present."
+    b: "That is a missed vulnerability."
+    d: "Not related."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["false positive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

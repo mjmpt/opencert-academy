@@ -1,0 +1,16 @@
+id: sc200-q-0036
+exam: sc-200
+lang: ja
+scenario: "アナリストは Defender ポータル内で、複雑なインシデントの自然言語による要約と推奨 KQL クエリを取得したいと考えています。"
+question: "この機能を提供するのはどれですか？"
+options:
+  - { id: a, text: "脅威分析（Threat analytics）" }
+  - { id: b, text: "Defender XDR に組み込まれた Microsoft Security Copilot" }
+  - { id: c, text: "セキュアスコア（Secure Score）" }
+  - { id: d, text: "ブック（Workbook）" }
+explanation:
+  correct: "Defender XDR に組み込まれた Security Copilot は、インシデントを要約し、対応をガイドし、自然言語から KQL を生成できます。"
+  wrong:
+    a: "脅威キャンペーンに関するレポートです。"
+    c: "体制スコアです。"
+    d: "視覚化ツールです。"

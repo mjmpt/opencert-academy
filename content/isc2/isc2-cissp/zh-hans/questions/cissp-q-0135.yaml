@@ -1,0 +1,16 @@
+id: cissp-q-0135
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家制造商从一家新经销商处收到网络交换机，价格远低于市场价。"
+question: "哪一项供应链风险最相关？"
+options:
+  - { id: a, text: "假冒或被篡改的硬件" }
+  - { id: b, text: "数据残留" }
+  - { id: c, text: "影子 IT" }
+  - { id: d, text: "仅涉及许可合规" }
+explanation:
+  correct: "未经授权的经销商是假冒零部件的常见来源。通过授权渠道采购并核验真伪，可以降低这一风险。"
+  wrong:
+    b: "与新设备无关。"
+    c: "此处不是需要关注的问题。"
+    d: "硬件完整性是更大的问题。"

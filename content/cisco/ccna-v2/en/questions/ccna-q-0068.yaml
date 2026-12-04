@@ -1,0 +1,31 @@
+id: ccna-q-0068
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "VMs on a hypervisor host are in VLANs 10, 20 and 30. The host has one physical NIC connected to a switch port. Only VLAN 10 VMs can reach the network."
+question: "What should the network engineer check first?"
+options:
+  - { id: a, text: "The VMs' default gateways" }
+  - { id: b, text: "The hypervisor CPU load" }
+  - { id: c, text: "That the switch port is a trunk allowing VLANs 10, 20 and 30" }
+  - { id: d, text: "That the switch port has PortFast disabled" }
+answer: [c]
+explanation:
+  correct: "A virtual switch tags VM traffic with VLAN IDs. The physical switch port must be an 802.1Q trunk that allows all the VM VLANs."
+  wrong:
+    a: "All VLANs failing except one points to the switch port."
+    b: "Unrelated to VLAN reachability."
+    d: "PortFast does not filter VLANs."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hypervisor
+    title: "NIST glossary, hypervisor"
+    checked: 2026-11-25
+    expect: ["hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

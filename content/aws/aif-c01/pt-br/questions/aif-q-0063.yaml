@@ -1,0 +1,16 @@
+id: aif-q-0063
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa tem 2.000 pares de instruções e cartas ideais escritas no estilo da casa, e quer que o modelo siga esse estilo."
+question: "Qual método de personalização se encaixa?"
+options:
+  - { id: a, text: "Pré-treinamento contínuo com texto não rotulado" }
+  - { id: b, text: "Ajuste fino supervisionado (ajuste por instruções)" }
+  - { id: c, text: "Pré-treinamento do zero" }
+  - { id: d, text: "Geração aumentada por recuperação (RAG)" }
+explanation:
+  correct: "Pares rotulados de prompt e resposta são usados no ajuste fino supervisionado, que ajusta os pesos do modelo para produzir o estilo desejado."
+  wrong:
+    a: "Isso aprofunda o conhecimento de domínio a partir de texto não rotulado, não o estilo de seguir instruções a partir de pares."
+    c: "Custo muito alto para uma mudança de estilo."
+    d: "O RAG acrescenta conhecimento no momento da solicitação; não treina um estilo consistente."

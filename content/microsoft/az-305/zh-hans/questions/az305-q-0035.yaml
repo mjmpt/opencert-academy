@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: zh-hans
+scenario: "用户有时会误覆盖或误删 Blob，需要能在 14 天内将其恢复。"
+question: "您应该推荐哪些功能？"
+options:
+  - { id: a, text: "归档层" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Blob 软删除和版本控制，或 Blob 的运维备份" }
+  - { id: d, text: "CDN" }
+explanation:
+  correct: "软删除和版本控制会在保留期内保留已删除或已覆盖的数据；运维备份则以此为基础。"
+  wrong:
+    a: "这是成本层，不是保护功能。"
+    b: "用于防范可用性区域故障，而不是用户误操作。"
+    d: "这是内容分发。"

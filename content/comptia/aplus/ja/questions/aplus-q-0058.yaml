@@ -1,0 +1,16 @@
+id: aplus-q-0058
+exam: aplus
+lang: ja
+scenario: "ある企業はホスト型メールサービスを利用しており、プロバイダーがサーバーとソフトウェアを運用し、企業側はユーザーと設定を管理しています。"
+question: "これはどのサービスモデルですか。"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "オンプレミス" }
+explanation:
+  correct: "SaaS では、プロバイダーがアプリケーション全体を運用します。"
+  wrong:
+    b: "利用者が OS を管理することになります。"
+    c: "利用者がコードをデプロイすることになります。"
+    d: "ホスト型ではありません。"

@@ -1,0 +1,16 @@
+id: netp-q-0081
+exam: netplus
+lang: es
+scenario: "Un inicio de sesión requiere una contraseña y un código de una aplicación autenticadora."
+question: "¿Qué factores se usan?"
+options:
+  - { id: a, text: "Dos cosas que se saben" }
+  - { id: b, text: "Algo que se es y algo que se sabe" }
+  - { id: c, text: "Algo que se sabe y algo que se tiene" }
+  - { id: d, text: "Un solo factor" }
+explanation:
+  correct: "La contraseña es algo que se sabe; la aplicación del teléfono demuestra algo que se tiene."
+  wrong:
+    a: "El código de la aplicación es algo que se tiene."
+    b: "Aquí no hay biometría."
+    d: "Se usan dos factores distintos."

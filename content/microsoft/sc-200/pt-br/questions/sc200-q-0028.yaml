@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: pt-br
+scenario: "A equipe quer que o Sentinel sinalize comportamentos incomuns, como um usuário que de repente acessa muito mais recursos, sem escrever limites manualmente."
+question: "Qual recurso se encaixa?"
+options:
+  - { id: a, text: "Uma regra de inteligência de ameaças" }
+  - { id: b, text: "Uma watchlist" }
+  - { id: c, text: "Uma regra de automação" }
+  - { id: d, text: "Regras de anomalia com aprendizado de máquina" }
+explanation:
+  correct: "As regras de anomalia usam linhas de base de aprendizado de máquina para detectar comportamentos incomuns; os resultados podem ser revisados e ajustados."
+  wrong:
+    a: "Compara indicadores, e não linhas de base de comportamento."
+    b: "Dados de referência."
+    c: "Trata incidentes."

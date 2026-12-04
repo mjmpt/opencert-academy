@@ -1,0 +1,16 @@
+id: saa-q-0011
+exam: saa-c03
+lang: zh-hant
+scenario: "S3 中的財務記錄在七年內不得被任何人（包括管理員）變更或刪除。"
+question: "哪一項功能符合此要求？"
+options:
+  - { id: a, text: "設定為合規模式（compliance mode）且保留期間為七年的 S3 Object Lock" }
+  - { id: b, text: "單獨使用 S3 版本控制" }
+  - { id: c, text: "S3 生命週期規則" }
+  - { id: d, text: "SSE-KMS 加密" }
+explanation:
+  correct: "處於合規模式的 Object Lock 會使物件成為 WORM（單次寫入多次讀取）；在保留期間結束前，沒有任何使用者可以刪除或覆寫它們。"
+  wrong:
+    b: "授權使用者仍然可以刪除版本。"
+    c: "生命週期用於移動或刪除物件，無法防止刪除。"
+    d: "加密無法防止刪除。"

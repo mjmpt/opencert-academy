@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: es
+scenario: "Una base de datos de desarrollo se usa solo unas pocas horas al día y debería costar casi nada cuando está inactiva."
+question: "¿Qué nivel de cómputo es el adecuado?"
+options:
+  - { id: a, text: "Provisioned Business Critical" }
+  - { id: b, text: "Provisioned General Purpose con el máximo de vCores" }
+  - { id: c, text: "SQL Server en una VM que se mantiene en ejecución" }
+  - { id: d, text: "Nivel de cómputo sin servidor con pausa automática" }
+explanation:
+  correct: "El nivel sin servidor ajusta el cómputo a la demanda y puede pausarse automáticamente, cobrando solo el almacenamiento mientras está en pausa."
+  wrong:
+    a: "Se factura siempre, con un coste alto."
+    b: "Se factura siempre."
+    c: "Se factura siempre."

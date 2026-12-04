@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: pt-br
+scenario: "Um usuário consegue ver uma VM no portal, mas não consegue iniciá-la."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "O usuário tem somente a função Leitor nesse escopo" }
+  - { id: b, text: "A VM tem um bloqueio CanNotDelete" }
+  - { id: c, text: "O usuário não tem licença do Microsoft 365" }
+  - { id: d, text: "A VM está em um conjunto de disponibilidade" }
+explanation:
+  correct: "O Leitor permite visualizar, mas nenhuma ação; iniciar uma VM exige uma função com a ação de iniciar."
+  wrong:
+    b: "Esse bloqueio impede a exclusão, não o início."
+    c: "Não tem relação com ações em recursos do Azure."
+    d: "Não afeta as permissões."

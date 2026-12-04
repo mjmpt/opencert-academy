@@ -1,0 +1,24 @@
+id: az900-q-0052
+exam: az-900
+lang: de
+scenario: >
+  Ein Sicherheitsarchitekt erklärt neuen Mitarbeitern das Design des Unternehmens. "Wenn ein Angreifer
+  unsere Firewall überwindet, begrenzen Netzwerksicherheitsgruppen den Datenverkehr zwischen Subnetzen
+  weiterhin. Wenn er eine VM erreicht, ist diese gepatcht und führt Endpoint Protection aus. Wenn er die
+  Datenbank erreicht, sind die Daten verschlüsselt."
+question: >
+  Welchen Ansatz beschreibt der Architekt?
+options:
+  - { id: a, text: "Defense in Depth (Tiefenverteidigung)" }
+  - { id: b, text: "Das Modell der geteilten Verantwortung" }
+  - { id: c, text: "Das verbrauchsbasierte Modell" }
+  - { id: d, text: "Einmaliges Anmelden (Single Sign-On)" }
+answer: [a]
+explanation:
+  correct: >
+    Defense in Depth verwendet mehrere Schutzschichten wie Perimeter, Netzwerk, Compute, Anwendung
+    und Daten, sodass beim Durchbrechen einer Schicht die nächste die Daten weiterhin schützt.
+  wrong:
+    b: Das Modell der geteilten Verantwortung teilt die Pflichten zwischen Microsoft und dem Kunden auf. Es ist kein geschichtetes Sicherheitsdesign.
+    c: Das verbrauchsbasierte Modell dreht sich um das Bezahlen für das, was Sie nutzen.
+    d: Single Sign-On ist ein Identitätsmerkmal, kein geschichtetes Design.

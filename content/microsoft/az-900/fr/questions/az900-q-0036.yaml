@@ -1,0 +1,19 @@
+id: az900-q-0036
+exam: az-900
+lang: fr
+scenario: >
+  Un directeur financier doit présenter au conseil d'administration le budget informatique de l'année prochaine. Avec les serveurs physiques, les pannes de matériel imprévues et les achats d'urgence rendaient les dépenses difficiles à prévoir. Dans Azure, elle prévoit d'estimer les coûts à l'aide du calculateur de prix et de les suivre par rapport aux budgets.
+question: >
+  De quel avantage du cloud s'agit-il ?
+options:
+  - { id: a, text: "La prévisibilité des coûts (Cost predictability)" }
+  - { id: b, text: "L'élasticité" }
+  - { id: c, text: "La géodistribution" }
+  - { id: d, text: "La gestion dans le cloud" }
+explanation:
+  correct: >
+    La prévisibilité dans le cloud a deux volets : les performances et les coûts. La prévisibilité des coûts signifie que vous pouvez prévoir les dépenses à l'aide d'outils tels que le calculateur de prix et les suivre avec Cost Management et les budgets.
+  wrong:
+    b: L'élasticité est la mise à l'échelle automatique avec la demande. Elle modifie la capacité, et non la capacité à prévoir un budget.
+    c: La géodistribution consiste à s'exécuter dans plusieurs régions proches des utilisateurs.
+    d: La gestion dans le cloud concerne les outils utilisés pour travailler avec les ressources, tels que le portail et la CLI.

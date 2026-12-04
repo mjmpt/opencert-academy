@@ -1,0 +1,16 @@
+id: saa-q-0049
+exam: saa-c03
+lang: zh-hans
+scenario: "一个 Web 应用程序的数据库密码必须每 30 天自动轮换一次。"
+question: "哪项服务适用？"
+options:
+  - { id: a, text: "启用了轮换功能的 AWS Secrets Manager" }
+  - { id: b, text: "EC2 上的环境变量" }
+  - { id: c, text: "保存密码的 S3 对象" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Secrets Manager 用于存储密钥并可按计划自动轮换。"
+  wrong:
+    b: "不支持轮换。"
+    c: "并非密钥存储服务。"
+    d: "与此无关。"

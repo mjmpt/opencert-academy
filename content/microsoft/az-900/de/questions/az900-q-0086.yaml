@@ -1,0 +1,16 @@
+id: az900-q-0086
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen meldet sich für Microsoft 365 für E-Mail und Dokumente an."
+question: "Um welchen Diensttyp handelt es sich hierbei?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "Private Cloud" }
+explanation:
+  correct: "SaaS liefert eine vollständige Anwendung, die vom Anbieter verwaltet wird."
+  wrong:
+    a: "Keine VMs zu verwalten."
+    b: "Keine Code-Plattform."
+    d: "Ein Bereitstellungsmodell."

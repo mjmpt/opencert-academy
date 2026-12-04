@@ -1,0 +1,31 @@
+id: az900-q-0101
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An architect designs a deep management group hierarchy."
+question: "How many levels of depth are supported, not counting the root level and subscriptions?"
+options:
+  - { id: a, text: "Two" }
+  - { id: b, text: "Unlimited" }
+  - { id: c, text: "Six" }
+  - { id: d, text: "Twelve" }
+answer: [c]
+explanation:
+  correct: "A management group tree supports up to six levels of depth, excluding the root and subscription levels."
+  wrong:
+    a: "Too low."
+    b: "There is a limit."
+    d: "Too high."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+    title: "What are Azure management groups? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["six levels of depth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0103
+exam: netplus
+lang: ja
+scenario: "ユーザーは IP アドレスではサーバーに到達できますが、名前では到達できません。"
+question: "どのサービスを調査すべきですか。"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "DNS" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "IP 接続が機能している状態での名前解決の失敗は、DNS に問題があることを示しています。"
+  wrong:
+    a: "アドレス割り当ては正常に機能しています。"
+    c: "時刻同期に関するサービスです。"
+    d: "監視に関するサービスです。"

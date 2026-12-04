@@ -1,0 +1,16 @@
+id: aplus-q-0098
+exam: aplus
+lang: de
+scenario: "Die Kamera funktioniert in einer Anwendung einwandfrei, jedoch nicht in der Videokonferenz-App."
+question: "Wo sollten Sie zuerst nachsehen?"
+options:
+  - { id: a, text: "Einstellungen > Datenschutz und Sicherheit > Kamera, App-Berechtigungen" }
+  - { id: b, text: "Anzeigeeinstellungen" }
+  - { id: c, text: "Energie und Akku" }
+  - { id: d, text: "Spiele-Einstellungen" }
+explanation:
+  correct: "Anwendungsspezifische Kameraberechtigungen können den Zugriff blockieren."
+  wrong:
+    b: "Betrifft nicht den Kamerazugriff."
+    c: "Unzusammenhängend."
+    d: "Unzusammenhängend."

@@ -1,0 +1,16 @@
+id: aif-q-0013
+exam: aif-c01
+lang: fr
+scenario: "Un assistant de voyage affirme avec assurance l'existence d'une règle de visa qui n'existe pas."
+question: "Comment appelle-t-on cette limitation ?"
+options:
+  - { id: a, text: "Surapprentissage (overfitting)" }
+  - { id: b, text: "Hallucination" }
+  - { id: c, text: "Latence" }
+  - { id: d, text: "Tokenisation" }
+explanation:
+  correct: "Une hallucination est une réponse fluide et assurée qui est fausse ou qui n'est pas étayée par les sources."
+  wrong:
+    a: "Le surapprentissage est un problème d'entraînement face à de nouvelles données."
+    c: "La latence est le temps de réponse."
+    d: "La tokenisation découpe le texte en jetons (tokens)."

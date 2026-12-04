@@ -1,0 +1,19 @@
+id: az900-q-0027
+exam: az-900
+lang: id
+scenario: >
+  Firma audit luar memerlukan akses ke satu situs SharePoint selama tiga bulan. Para auditor ingin masuk dengan akun perusahaan mereka sendiri alih-alih akun baru yang dibuat untuk mereka.
+question: >
+  Kemampuan mana yang mendukung hal ini?
+options:
+  - { id: a, text: "Microsoft Entra B2B collaboration (External ID)" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure role-based access control pada langganan" }
+  - { id: d, text: "Site-to-site VPN" }
+explanation:
+  correct: >
+    Kolaborasi B2B memungkinkan pengguna eksternal masuk dengan identitas mereka sendiri dan muncul sebagai tamu di direktori Anda, dengan akses yang Anda kendalikan dan dapat hapus.
+  wrong:
+    b: Domain Services menyediakan penggabungan domain terkelola (domain join), LDAP, dan Kerberos. Ini bukan untuk mengundang pengguna eksternal.
+    c: RBAC pada langganan mengontrol manajemen sumber daya Azure, bukan akses ke situs SharePoint, dan ini tidak menyelesaikan masalah masuk dengan akun luar.
+    d: VPN menghubungkan jaringan. Ini tidak melakukan apa pun terhadap identitas para auditor.

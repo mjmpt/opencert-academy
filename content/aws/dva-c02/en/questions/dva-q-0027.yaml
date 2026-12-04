@@ -1,0 +1,31 @@
+id: dva-q-0027
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile app needs users to sign up and sign in, and then upload photos directly to a user-specific S3 prefix with temporary AWS credentials."
+question: "Which combination fits?"
+options:
+  - { id: a, text: "IAM users for each app user" }
+  - { id: b, text: "A Cognito user pool only" }
+  - { id: c, text: "A Cognito user pool for sign-in and an identity pool to exchange tokens for temporary AWS credentials" }
+  - { id: d, text: "An API key per user in API Gateway" }
+answer: [c]
+explanation:
+  correct: "User pools authenticate users and issue JWTs; identity pools exchange those tokens for temporary, scoped AWS credentials."
+  wrong:
+    a: "Does not scale and creates long-term credentials."
+    b: "Issues tokens but does not hand out AWS credentials."
+    d: "API keys are for usage plans, not user identity."
+sources:
+  - url: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
+    title: "What is Amazon Cognito?"
+    checked: 2026-11-24
+    expect: ["user pools", "identity pools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0095
+exam: az-900
+lang: fr
+scenario: "Un architecte explique de quoi est composée une zone de disponibilité."
+options:
+  - { id: a, text: "Un rack dans un centre de données" }
+  - { id: b, text: "Un ou plusieurs centres de données dotés d'une alimentation, d'un refroidissement et d'un réseau indépendants" }
+  - { id: c, text: "Deux régions très éloignées" }
+  - { id: d, text: "Un réseau virtuel" }
+question: "Quelle affirmation est correcte ?"
+explanation:
+  correct: "Chaque zone de disponibilité est composée d'un ou de plusieurs centres de données."
+  wrong:
+    a: "Trop petit."
+    c: "Il s'agit d'une paire de régions."
+    d: "Une structure logique."

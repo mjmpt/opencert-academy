@@ -1,0 +1,31 @@
+id: cissp-q-0155
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two offices need an encrypted connection across the internet that protects all IP traffic between their networks."
+question: "Which option fits?"
+options:
+  - { id: a, text: "TLS on one web server" }
+  - { id: b, text: "SSH to one router" }
+  - { id: c, text: "An IPsec site-to-site VPN in tunnel mode" }
+  - { id: d, text: "SNMPv1" }
+answer: [c]
+explanation:
+  correct: "IPsec tunnel mode encrypts whole IP packets between gateways, so every application between the sites is protected."
+  wrong:
+    a: "Protects one application only."
+    b: "Management access, not site traffic."
+    d: "Monitoring, not encryption."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+    title: "SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)"
+    checked: 2026-11-26
+    expect: ["ipsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

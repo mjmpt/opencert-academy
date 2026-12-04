@@ -1,0 +1,16 @@
+id: cc-q-0108
+exam: isc2-cc
+lang: zh-hans
+scenario: "一台接入网络的设备未通过健康检查，随后被移入隔离 VLAN。"
+question: "实现这一功能的是哪项技术？"
+options:
+  - { id: a, text: "DLP" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "网络访问控制（NAC）" }
+explanation:
+  correct: "网络访问控制（NAC）会在授予网络访问权限前对设备状态进行检查。"
+  wrong:
+    a: "DLP 用于监控和阻止敏感数据外泄。"
+    b: "SIEM 用于收集和关联分析日志。"
+    c: "VPN 用于建立加密通信隧道。"

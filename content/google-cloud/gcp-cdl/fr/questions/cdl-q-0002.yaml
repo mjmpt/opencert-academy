@@ -1,0 +1,16 @@
+id: cdl-q-0002
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise veut éviter de dépendre des formats propriétaires d'un seul éditeur pour ses données et ses applications."
+question: "Quel choix soutient le plus directement cet objectif ?"
+options:
+  - { id: a, text: "Acheter un contrat de capacité réservée plus important" }
+  - { id: b, text: "Migrer toutes les charges de travail vers un seul produit SaaS" }
+  - { id: c, text: "Utiliser des standards ouverts et des technologies open source comme Kubernetes et SQL" }
+  - { id: d, text: "Exécuter toutes les charges de travail sur des serveurs physiques dédiés" }
+explanation:
+  correct: "Les standards ouverts et l'open source permettent de transporter les données et les applications d'un fournisseur à l'autre, ce qui réduit l'enfermement. Google Cloud cite l'ouverture et l'interopérabilité parmi ses différenciateurs."
+  wrong:
+    a: "Un contrat plus important augmente la dépendance envers un seul fournisseur."
+    b: "Un seul produit SaaS concentre la dépendance envers son éditeur."
+    d: "Le matériel nu ne modifie pas l'enfermement lié aux formats ou aux interfaces."

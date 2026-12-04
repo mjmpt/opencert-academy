@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: pt-br
+scenario: "Uma função é atribuída em um grupo de gerenciamento que contém três assinaturas."
+question: "Onde a atribuição se aplica?"
+options:
+  - { id: a, text: "Somente ao objeto do grupo de gerenciamento" }
+  - { id: b, text: "Somente à primeira assinatura" }
+  - { id: c, text: "A todas as assinaturas, grupos de recursos e recursos abaixo desse grupo de gerenciamento" }
+  - { id: d, text: "Somente aos recursos criados depois da atribuição" }
+explanation:
+  correct: "As atribuições do RBAC do Azure são herdadas por todos os escopos filhos."
+  wrong:
+    a: "As atribuições são herdadas de cima para baixo."
+    b: "Não é assim que a herança funciona."
+    d: "Vale para recursos existentes e para os novos."

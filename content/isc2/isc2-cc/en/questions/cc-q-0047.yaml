@@ -1,0 +1,31 @@
+id: cc-q-0047
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall logs 300 blocked connection attempts from an unknown address overnight. Nothing else happened."
+question: "How should this be classified?"
+options:
+  - { id: a, text: "A confirmed incident requiring a full response" }
+  - { id: b, text: "Security events to review, not yet an incident" }
+  - { id: c, text: "A data breach" }
+  - { id: d, text: "A disaster" }
+answer: [b]
+explanation:
+  correct: "An event is any observable occurrence. It becomes an incident only when it harms or likely harms security or breaks policy."
+  wrong:
+    a: "Blocked attempts with no harm are events."
+    c: "No data was accessed."
+    d: "A disaster is a major disruption."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/incident
+    title: "Incident (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["incident"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

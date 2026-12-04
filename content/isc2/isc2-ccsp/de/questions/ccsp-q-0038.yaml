@@ -1,0 +1,16 @@
+id: ccsp-q-0038
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Abschlussprüfer benötigt Prüfungssicherheit über die Kontrollen eines Anbieters, die für die Finanzberichterstattung relevant sind."
+question: "Welcher Bericht passt dazu?"
+options:
+  - { id: a, text: "SOC 1 Type II" }
+  - { id: b, text: "SOC 3" }
+  - { id: c, text: "ISO/IEC-27018-Zertifikat" }
+  - { id: d, text: "CSA-STAR-Selbstbewertung" }
+explanation:
+  correct: "SOC-1-Berichte decken Kontrollen ab, die für die Finanzberichterstattung relevant sind; Type II prüft diese über einen Zeitraum hinweg."
+  wrong:
+    b: "Kurze öffentliche Zusammenfassung."
+    c: "Datenschutz in der Public Cloud."
+    d: "Selbstauskunft."

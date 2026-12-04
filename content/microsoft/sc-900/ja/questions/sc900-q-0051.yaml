@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: ja
+scenario: "管理者は必要なときにのみ承認を得て、限られた時間だけGlobal Administratorロールをアクティブ化する必要があります。"
+question: "どの機能が適していますか？"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "セルフサービスパスワードリセット" }
+  - { id: c, text: "アクセスパッケージのみ" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIMはJust-In-Timeで承認済みの時間制限付きロールアクティブ化を提供します。"
+  wrong:
+    b: "パスワードのリセットです。"
+    c: "リソースバンドル向けです。"
+    d: "態勢の測定です。"

@@ -1,0 +1,16 @@
+id: cc-q-0096
+exam: isc2-cc
+lang: de
+scenario: "Der Ersteller einer Datei gibt diese auf dem Dateiserver für \"Everyone\" frei."
+question: "Welches Modell ermöglicht das?"
+options:
+  - { id: a, text: "Mandatory Access Control" }
+  - { id: b, text: "Rule-Based Access Control" }
+  - { id: c, text: "Zero Trust" }
+  - { id: d, text: "Discretionary Access Control" }
+explanation:
+  correct: "Bei Discretionary Access Control (DAC) entscheidet der Eigentümer, wer auf eine Ressource zugreifen darf."
+  wrong:
+    a: "Bei MAC können Benutzer Berechtigungen nicht selbst ändern."
+    b: "Rule-Based Access Control arbeitet mit systemweiten Regeln."
+    c: "Zero Trust ist eine Sicherheitsarchitektur."

@@ -1,0 +1,16 @@
+id: ccsp-q-0149
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "在将服务中断风险尽可能切实降低之后，一家公司为剩余的财务影响购买了网络安全保险。"
+question: "购买保险属于哪种风险处置方式？"
+options:
+  - { id: a, text: "风险规避" }
+  - { id: b, text: "风险缓解" }
+  - { id: c, text: "风险接受" }
+  - { id: d, text: "风险转移" }
+explanation:
+  correct: "保险将部分财务影响转移给另一方，但最终问责责任仍由公司自身承担。"
+  wrong:
+    a: "会停止相关业务活动。"
+    b: "通过控制措施降低可能性或影响。"
+    c: "在不采取措施的情况下直接承担风险。"

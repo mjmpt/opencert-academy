@@ -1,0 +1,16 @@
+id: aif-q-0066
+exam: aif-c01
+lang: zh-hant
+scenario: "一個團隊需要使用以重疊詞彙為基礎的標準指標，將 AI 產生的摘要與編輯撰寫的參考摘要進行評分。"
+question: "哪個指標最合適？"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "分類用的 F1 分數" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "每次互動的成本" }
+explanation:
+  correct: "ROUGE 衡量生成摘要與參考摘要之間的詞彙與詞序列重疊程度，常用於摘要任務。"
+  wrong:
+    a: "BLEU 設計用於機器翻譯。"
+    b: "F1 衡量分類結果，而不是摘要的重疊程度。"
+    d: "這是商業指標。"

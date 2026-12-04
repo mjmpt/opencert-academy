@@ -1,0 +1,16 @@
+id: ccsp-q-0039
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Risikoausschuss möchte wissen, ob das Cloud-Risiko steigt."
+question: "Was sollte der Sicherheitsmanager bereitstellen?"
+options:
+  - { id: a, text: "Eine Liste aller Cloud-Ressourcen" }
+  - { id: b, text: "Marketingmaterial des Anbieters" }
+  - { id: c, text: "Key Risk Indicators mit Schwellenwerten und Trends" }
+  - { id: d, text: "Einmalige Ergebnisse eines Penetrationstests" }
+explanation:
+  correct: "KRIs mit Schwellenwerten zeigen die Risikotendenz und lösen Maßnahmen aus."
+  wrong:
+    a: "Kein Risikomaß."
+    b: "Kein Nachweis."
+    d: "Momentaufnahme."

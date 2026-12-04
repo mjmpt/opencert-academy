@@ -1,0 +1,31 @@
+id: cysa-q-0026
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager asks what an EPSS score of 0.85 means for a vulnerability."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "The vulnerability has a severity of 8.5 out of 10" }
+  - { id: b, text: "85 percent of your hosts are affected" }
+  - { id: c, text: "There is an estimated high probability that it will be exploited in the wild in the next 30 days" }
+  - { id: d, text: "The vendor has released a patch for 85 percent of versions" }
+answer: [c]
+explanation:
+  correct: "EPSS, from FIRST, estimates the probability that a vulnerability will be exploited in the wild in the next 30 days. It complements CVSS severity."
+  wrong:
+    a: "That describes a CVSS-style severity."
+    b: "EPSS does not measure your environment."
+    d: "EPSS is not about patches."
+sources:
+  - url: https://www.first.org/epss/
+    title: "Exploit Prediction Scoring System (FIRST)"
+    checked: 2026-11-23
+    expect: ["exploit prediction scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

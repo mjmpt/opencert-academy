@@ -1,0 +1,16 @@
+id: aplus-q-0115
+exam: aplus
+lang: de
+scenario: "Ein Linux-Skript schlägt mit der Meldung „Permission denied“ fehl, wenn es als ./build.sh ausgeführt wird."
+question: "Welcher Befehl behebt dies für den Besitzer?"
+options:
+  - { id: a, text: "grep build.sh" }
+  - { id: b, text: "df -h" }
+  - { id: c, text: "ps aux" }
+  - { id: d, text: "chmod u+x build.sh" }
+explanation:
+  correct: "Das Skript benötigt die Ausführungsberechtigung."
+  wrong:
+    a: "Durchsucht Text."
+    b: "Speicherplatz."
+    c: "Prozesse."

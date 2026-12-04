@@ -1,0 +1,31 @@
+id: dva-q-0017
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DynamoDB table stores orders with partition key customerId and sort key orderDate. The app must list one customer's orders from the last 30 days."
+question: "Which operation is most efficient?"
+options:
+  - { id: a, text: "Query with a key condition on customerId and orderDate" }
+  - { id: b, text: "Scan with a filter expression" }
+  - { id: c, text: "GetItem for each possible date" }
+  - { id: d, text: "BatchGetItem on all customers" }
+answer: [a]
+explanation:
+  correct: "Query reads only the items in one partition key, and the sort key condition narrows them to the date range."
+  wrong:
+    b: "Reads the whole table and filters after reading."
+    c: "Many calls and requires exact keys."
+    d: "Needs exact keys and reads unneeded items."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html
+    title: "Working with items and attributes (DynamoDB)"
+    checked: 2026-11-24
+    expect: ["getitem", "putitem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

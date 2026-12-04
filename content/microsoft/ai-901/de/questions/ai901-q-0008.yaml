@@ -1,0 +1,16 @@
+id: ai901-q-0008
+exam: ai-901
+lang: de
+scenario: "Ein Auszubildender fragt, wie ein großes Sprachmodell eine Antwort erzeugt."
+question: "Welche Beschreibung ist am genauesten?"
+options:
+  - { id: a, text: "Es durchsucht für jede Antwort das Internet" }
+  - { id: b, text: "Es schlägt für jede mögliche Frage eine gespeicherte Antwort nach" }
+  - { id: c, text: "Es führt feste Regeln aus, die von Entwicklern geschrieben wurden" }
+  - { id: d, text: "Es sagt wiederholt das nächste Token auf Basis von Mustern vorher, die es im Training gelernt hat" }
+explanation:
+  correct: "Generative Sprachmodelle erzeugen Text Token für Token, indem sie anhand des Kontexts vorhersagen, was wahrscheinlich als Nächstes folgt."
+  wrong:
+    a: "Modelle generieren Text; eine Suche ist ein separates Tool."
+    b: "Modelle speichern keine vorgefertigten Antworten pro Frage."
+    c: "Das beschreibt ein regelbasiertes System."

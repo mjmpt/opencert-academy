@@ -1,0 +1,16 @@
+id: cissp-q-0012
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一份文件提供了选择易记口令短语的推荐建议，遵循这些建议是可选的。"
+question: "这是哪一种类型的文件？"
+options:
+  - { id: a, text: "标准" }
+  - { id: b, text: "指南" }
+  - { id: c, text: "政策" }
+  - { id: d, text: "程序" }
+explanation:
+  correct: "指南是建议，而不是强制性要求。"
+  wrong:
+    a: "标准具有强制性。"
+    c: "政策具有强制性。"
+    d: "程序是强制性的逐步操作说明。"

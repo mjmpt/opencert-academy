@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: it
+scenario: "Un assistente di supporto archivia i log delle chat che contengono numeri di telefono e indirizzi dei clienti."
+question: "Che cosa va fatto per rispettare la privacy?"
+options:
+  - { id: a, text: "Rilevare e oscurare i dati personali prima di archiviare i log, e impostare un periodo di conservazione" }
+  - { id: b, text: "Conservare i log per sempre per l'addestramento" }
+  - { id: c, text: "Condividere i log con tutto il personale" }
+  - { id: d, text: "Disattivare i filtri dei contenuti" }
+explanation:
+  correct: "L'oscuramento dei dati personali e una conservazione limitata tutelano la privacy."
+  wrong:
+    b: "Viola il principio di minimizzazione dei dati."
+    c: "Aumenta l'esposizione."
+    d: "Non pertinente."

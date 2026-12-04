@@ -1,0 +1,16 @@
+id: netp-q-0052
+exam: netplus
+lang: es
+scenario: "Un almacén necesita cobertura Wi-Fi a lo largo de un pasillo largo y estrecho entre racks metálicos."
+question: "¿Qué tipo de antena encaja mejor?"
+options:
+  - { id: a, text: "Antena direccional apuntada a lo largo del pasillo" }
+  - { id: b, text: "Antena omnidireccional en la oficina" }
+  - { id: c, text: "Sin antena" }
+  - { id: d, text: "Una baliza Bluetooth" }
+explanation:
+  correct: "Las antenas direccionales concentran la señal en una dirección, lo que sirve para pasillos largos o corredores."
+  wrong:
+    b: "Esparce la señal en todas las direcciones."
+    c: "No es posible."
+    d: "No es cobertura Wi-Fi."

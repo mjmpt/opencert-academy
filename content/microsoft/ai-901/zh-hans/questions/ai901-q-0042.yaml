@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: zh-hans
+scenario: "评论写道：“房间很好，但早餐是凉的。”酒店希望分别了解对房间和早餐的情绪。"
+question: "哪种技术合适？"
+options:
+  - { id: a, text: "语言检测" }
+  - { id: b, text: "仅关键短语提取" }
+  - { id: c, text: "观点挖掘 (基于方面的情绪分析)" }
+  - { id: d, text: "翻译" }
+explanation:
+  correct: "观点挖掘将情绪与具体方面关联起来。"
+  wrong:
+    a: "识别语言。"
+    b: "只有话题，没有情绪。"
+    d: "转换语言。"

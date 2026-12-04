@@ -1,0 +1,17 @@
+id: clf-q-0015
+exam: clf-c02
+lang: ar
+scenario: "يطلب مدقق من أحد البنوك أحدث تقرير SOC 2 وشهادة ISO 27001 الخاصة بـ AWS."
+question: "من أين يمكن للبنك تنزيل هذه المستندات؟"
+options:
+  - { id: a, text: "AWS Security Hub" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Audit Manager" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [b]
+explanation:
+  correct: "توفر خدمة AWS Artifact تنزيلا عند الطلب لمستندات الأمان والامتثال الخاصة بـ AWS، مثل تقارير SOC وشهادات ISO."
+  wrong:
+    a: "تعرض Security Hub نتائج الأمان في حساباتك، وليس تقارير امتثال AWS نفسها."
+    c: "تجمع Audit Manager الأدلة حول مواردك الخاصة لعمليات التدقيق لديك."
+    d: "تقدم Trusted Advisor توصيات بأفضل الممارسات لبيئتك."

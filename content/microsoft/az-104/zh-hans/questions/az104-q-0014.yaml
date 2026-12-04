@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: zh-hans
+scenario: "为某个容器签发了多个服务 SAS 令牌，公司必须能够在不轮换账户密钥的情况下快速撤销它们。"
+question: "这些令牌应基于什么？"
+options:
+  - { id: a, text: "账户 SAS" }
+  - { id: b, text: "直接使用访问密钥" }
+  - { id: c, text: "容器上的存储访问策略" }
+  - { id: d, text: "资源锁" }
+explanation:
+  correct: "基于存储访问策略的服务 SAS 可以通过更改或删除该策略来撤销。"
+  wrong:
+    a: "账户 SAS 无法使用存储访问策略。"
+    b: "撤销将需要轮换密钥。"
+    d: "锁不会影响 SAS。"

@@ -1,0 +1,16 @@
+id: az900-q-0103
+exam: az-900
+lang: zh-hant
+scenario: "在訂閱層級指派了「讀者」(Reader) 角色。"
+question: "它適用於哪裡？"
+options:
+  - { id: a, text: "適用於訂閱以及其中的每個資源群組與資源" }
+  - { id: b, text: "僅適用於訂閱物件" }
+  - { id: c, text: "僅適用於新資源" }
+  - { id: d, text: "適用於父管理群組" }
+explanation:
+  correct: "角色與原則指派會向下流動至階層中的所有子範圍。"
+  wrong:
+    b: "指派會向下繼承。"
+    c: "現有資源也適用。"
+    d: "繼承不會向上流動。"

@@ -1,0 +1,31 @@
+id: cdl-q-0053
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company runs MySQL on an old server and wants to move it to a managed service with as little downtime as possible."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Export a dump on Friday, stop the business for a weekend and import it into BigQuery" }
+  - { id: b, text: "Rewrite the application for Firestore first" }
+  - { id: c, text: "Use Database Migration Service for a homogeneous migration to Cloud SQL for MySQL" }
+  - { id: d, text: "Copy the database files to Cloud Storage Archive" }
+answer: [c]
+explanation:
+  correct: "Database Migration Service copies the data and replicates changes continuously, so the cutover to Cloud SQL takes minimal downtime."
+  wrong:
+    a: "BigQuery is a warehouse, and a long outage is not needed."
+    b: "A rewrite is far more effort than needed."
+    d: "Archive storage is not a database."
+sources:
+  - url: https://cloud.google.com/database-migration/docs/overview
+    title: "Database Migration Service overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["minimal downtime"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

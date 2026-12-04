@@ -1,0 +1,16 @@
+id: aif-q-0035
+exam: aif-c01
+lang: zh-hant
+scenario: "一個 AI 代理程式可以透過內部 API 更新理賠狀態。資安團隊希望它只能以服務對象使用者範圍內的權限行動，並且使用可稽核的憑證。"
+question: "哪一項 AWS 功能負責處理代理程式的身分與工具存取權？"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "SageMaker 批次轉換" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AgentCore Identity 管理代理程式的身分與憑證，以及它們對工具與服務的存取權。"
+  wrong:
+    b: "Translate 是語言翻譯服務。"
+    c: "這是離線推論。"
+    d: "Artifact 提供合規文件。"

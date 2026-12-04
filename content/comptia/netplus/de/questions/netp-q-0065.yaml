@@ -1,0 +1,16 @@
+id: netp-q-0065
+exam: netplus
+lang: de
+scenario: "Ein Analyst muss zur Fehlerbehebung den gesamten Datenverkehr eines Server-Ports aufzeichnen."
+question: "Welche Switch-Funktion ermöglicht es einem Laptop zur Paketaufzeichnung, diesen Datenverkehr zu sehen?"
+options:
+  - { id: a, text: "Port Security" }
+  - { id: b, text: "Spanning Tree" }
+  - { id: c, text: "Link Aggregation" }
+  - { id: d, text: "Port Mirroring (SPAN)" }
+explanation:
+  correct: "Port Mirroring kopiert den Datenverkehr eines Ports oder VLANs auf einen Monitoring-Port."
+  wrong:
+    a: "Begrenzt MAC-Adressen."
+    b: "Schleifenvermeidung."
+    c: "Bündelt Leitungen."

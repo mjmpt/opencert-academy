@@ -1,0 +1,16 @@
+id: az900-q-0133
+exam: az-900
+lang: it
+scenario: "Uno sviluppatore deve creare e gestire risorse in un unico gruppo di risorse, ma non deve poter concedere l'accesso ad altri."
+question: "Quale ruolo predefinito a livello di gruppo di risorse è adatto?"
+options:
+  - { id: a, text: "Contributor" }
+  - { id: b, text: "Owner" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Il ruolo Contributor può gestire le risorse ma non può assegnare ruoli."
+  wrong:
+    b: "Può concedere l'accesso."
+    c: "Non può modificare le risorse."
+    d: "Gestisce esclusivamente l'accesso."

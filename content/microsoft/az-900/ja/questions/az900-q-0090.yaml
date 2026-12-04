@@ -1,0 +1,16 @@
+id: az900-q-0090
+exam: az-900
+lang: ja
+scenario: "米国連邦政府機関は、審査を受けた米国籍の人員によって運営され、パブリッククラウドから分離されたAzure環境を必要としています。"
+options:
+  - { id: a, text: "米国内のリージョンペア" }
+  - { id: b, text: "可用性ゾーン" }
+  - { id: c, text: "21Vianetによって運営されるAzure" }
+  - { id: d, text: "Azure Government" }
+question: "何を使用すべきですか。"
+explanation:
+  correct: "Azure Governmentは、米国政府機関およびそのパートナー向けのソブリンクラウドです。"
+  wrong:
+    a: "依然としてパブリックAzureです。"
+    b: "パブリックリージョン内です。"
+    c: "中国向けのサービスです。"

@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: es
+scenario: "Las operaciones de lectura y escritura de la cuenta de almacenamiento no aparecen en el área de trabajo de Log Analytics."
+question: "¿Qué falta?"
+options:
+  - { id: a, text: "Una configuración de diagnóstico que envíe los registros de recursos del almacenamiento al área de trabajo" }
+  - { id: b, text: "Un área de trabajo más grande" }
+  - { id: c, text: "Un grupo de acciones" }
+  - { id: d, text: "Una alerta de métrica" }
+explanation:
+  correct: "Los registros de recursos solo se recopilan cuando una configuración de diagnóstico los envía."
+  wrong:
+    b: "El tamaño no es el problema."
+    c: "Sirve para notificaciones."
+    d: "Son métricas, no registros de recursos."

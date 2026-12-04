@@ -1,0 +1,16 @@
+id: ccsp-q-0092
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Kunde befürchtet, dass ein böswilliger Administrator beim Provider gespeicherte Kundendaten lesen könnte."
+question: "Welche Kontrolle verringert dieses Risiko am direktesten?"
+options:
+  - { id: a, text: "Mehr Firewall-Regeln am Kunden-Edge" }
+  - { id: b, text: "Verschlüsselung mit kundenseitig verwalteten Schlüsseln sowie Prüfung von Provider-Testaten zum Admin-Zugriff" }
+  - { id: c, text: "Wechsel zu einer größeren Instanzgröße" }
+  - { id: d, text: "Deaktivieren der Protokollierung" }
+explanation:
+  correct: "Vom Kunden kontrollierte Schlüssel begrenzen, was Provider-Personal lesen kann; Testate zeigen, wie privilegierter Zugriff kontrolliert wird."
+  wrong:
+    a: "Der Administrator befindet sich innerhalb des Providers."
+    c: "Nicht zutreffend."
+    d: "Entfernt Beweismittel."

@@ -1,0 +1,21 @@
+id: clf-q-0040
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma equipe de TI quer um lugar único para definir agendas e retenção de backup para
+  volumes EBS, bancos RDS e sistemas de arquivos EFS em todas as suas contas.
+question: >
+  Qual serviço ela deve usar?
+options:
+  - { id: a, text: "Regras de S3 Lifecycle" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: >
+    O AWS Backup centraliza e automatiza backups de muitos serviços da AWS, com planos de
+    backup e regras de retenção.
+  wrong:
+    a: "Regras de lifecycle movem ou expiram objetos do S3; elas não fazem backup de EBS ou RDS."
+    b: "O Storage Gateway liga sistemas locais ao armazenamento na nuvem."
+    d: "O Config registra configuração; ele não faz backups."

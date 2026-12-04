@@ -1,0 +1,16 @@
+id: saa-q-0024
+exam: saa-c03
+lang: zh-hant
+scenario: "EC2 上的一個關鍵資料庫需要極高且穩定的 IOPS，以及最高等級的 EBS 耐久性。"
+question: "哪一種 EBS 磁碟區類型符合需求？"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+explanation:
+  correct: "io2 Block Express 為關鍵資料庫提供最高的佈建 IOPS 與耐久性。"
+  wrong:
+    a: "Throughput HDD 適用於循序存取工作負載。"
+    b: "Cold HDD 適用於不常存取的資料。"
+    c: "屬於一般用途 SSD；效能良好，但並非最高的 IOPS 與耐久性層級。"

@@ -1,0 +1,16 @@
+id: az900-q-0075
+exam: az-900
+lang: es
+scenario: "El tráfico de un sitio de venta de entradas se multiplica por diez el día que salen a la venta las entradas de un concierto."
+question: "¿Qué beneficio de la nube maneja esto?"
+options:
+  - { id: a, text: "Previsibilidad del costo" }
+  - { id: b, text: "Gobernanza" }
+  - { id: c, text: "Capacidad de administración" }
+  - { id: d, text: "Escalabilidad" }
+explanation:
+  correct: "La escalabilidad agrega o quita recursos para ajustarse a la demanda."
+  wrong:
+    a: "No trata de manejar la carga."
+    b: "Trata de reglas y cumplimiento."
+    c: "Trata de cómo se administran los recursos."

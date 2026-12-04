@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: ja
+scenario: "Microsoft Purview の Insider Risk Management で、退職予定の従業員が多数の機密ファイルをダウンロードしたことに対するアラートが発生しました。"
+question: "これはどこで調査されますか？"
+options:
+  - { id: a, text: "アクティビティエクスプローラーを備えた Insider Risk Management ケース内で、ポリシーの要件に応じて人事部門や法務部門を関与させて調査する" }
+  - { id: b, text: "Defender for Identity のみ" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "ライブ応答セッションのみ" }
+explanation:
+  correct: "インサイダーリスクアラートは Purview のケースにトリアージされ、そこでアナリストがユーザーアクティビティをレビューしてポリシーに従ってエスカレーションします。"
+  wrong:
+    b: "AD 攻撃に焦点を当てています。"
+    c: "リソースガバナンスです。"
+    d: "デバイスアクションであり、ケースワークフローではありません。"

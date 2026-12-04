@@ -1,0 +1,16 @@
+id: sc900-q-0026
+exam: sc-900
+lang: zh-hant
+scenario: "資安團隊想要一套工具，在出現特定警示時自動執行回應步驟，例如停用帳戶。"
+question: "哪一個概念描述了這種能力？"
+options:
+  - { id: a, text: "僅 SIEM" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+explanation:
+  correct: "資安協調、自動化與回應會針對警示自動執行 Playbook。"
+  wrong:
+    a: "SIEM 負責收集與偵測；自動化屬於 SOAR。"
+    b: "這是安全態勢管理。"
+    c: "這是資料外洩防護。"

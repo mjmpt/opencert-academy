@@ -1,0 +1,16 @@
+id: aif-q-0009
+exam: aif-c01
+lang: pt-br
+scenario: "As previsões de um modelo pioraram em seis meses porque o comportamento dos clientes mudou depois do lançamento de um novo produto."
+question: "Qual prática de MLOps trata disso?"
+options:
+  - { id: a, text: "Aumentar o tamanho do modelo" }
+  - { id: b, text: "Reduzir o custo de inferência" }
+  - { id: c, text: "Monitorar o desvio de dados e retreinar quando ele aparecer" }
+  - { id: d, text: "Excluir os dados de treino antigos" }
+explanation:
+  correct: "O MLOps inclui monitoramento em produção (por exemplo, SageMaker Model Monitor) e retreinamento quando os dados ou a qualidade se desviam."
+  wrong:
+    a: "O tamanho não acompanha dados que mudam."
+    b: "O custo não é o problema."
+    d: "Isso sozinho não detecta nem corrige o desvio."

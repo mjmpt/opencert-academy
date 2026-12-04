@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: zh-hant
+scenario: "合作夥伴會呼叫 40 個 API。公司需要一個閘道，提供速率限制、JWT 驗證、版本管理與開發人員入口網站。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "僅使用 Application Gateway" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management 提供 API 閘道，包含原則、產品、訂閱、版本與開發人員入口網站。"
+  wrong:
+    a: "只在第 4 層運作。"
+    b: "提供第 7 層路由與 WAF，但不提供 API 產品與入口網站。"
+    c: "用於 DNS 路由。"

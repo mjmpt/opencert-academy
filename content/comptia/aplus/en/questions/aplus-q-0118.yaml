@@ -1,0 +1,31 @@
+id: aplus-q-0118
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A visitor followed an employee through a badge-controlled door."
+question: "Which control best prevents this?"
+options:
+  - { id: a, text: "An access control vestibule (mantrap)" }
+  - { id: b, text: "A stronger Wi-Fi password" }
+  - { id: c, text: "Disk encryption" }
+  - { id: d, text: "A firewall rule" }
+answer: [a]
+explanation:
+  correct: "Vestibules let one person through at a time."
+  wrong:
+    b: "Logical control."
+    c: "Data protection."
+    d: "Network control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4 Digital Identity Guidelines"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

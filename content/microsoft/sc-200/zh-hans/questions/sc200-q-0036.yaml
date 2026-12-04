@@ -1,0 +1,16 @@
+id: sc200-q-0036
+exam: sc-200
+lang: zh-hans
+scenario: "一名分析师希望在 Defender 门户内部获取复杂事件的自然语言摘要以及建议的 KQL 查询。"
+question: "哪项功能提供此支持？"
+options:
+  - { id: a, text: "威胁分析（Threat analytics）" }
+  - { id: b, text: "嵌入在 Defender XDR 中的 Microsoft Security Copilot" }
+  - { id: c, text: "安全分数（Secure Score）" }
+  - { id: d, text: "工作簿（Workbook）" }
+explanation:
+  correct: "嵌入在 Defender XDR 中的 Security Copilot 可以总结事件、指导响应并根据自然语言生成 KQL 查询。"
+  wrong:
+    a: "提供威胁活动报告。"
+    c: "评估安全态势分数。"
+    d: "用于数据可视化。"

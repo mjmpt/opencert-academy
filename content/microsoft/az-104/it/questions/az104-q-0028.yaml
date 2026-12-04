@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: it
+scenario: "Un livello web su VM di Azure deve continuare a funzionare anche se un intero datacenter nell'area subisce un guasto."
+question: "Quale opzione garantisce questo risultato?"
+options:
+  - { id: a, text: "Un set di disponibilità" }
+  - { id: b, text: "Una dimensione di VM più grande" }
+  - { id: c, text: "Una singola VM con SSD Premium" }
+  - { id: d, text: "Distribuire le VM in più zone di disponibilità" }
+explanation:
+  correct: "Le zone di disponibilità sono datacenter fisicamente separati all'interno di un'area."
+  wrong:
+    a: "Protegge all'interno di un solo datacenter."
+    b: "Nessuna ridondanza."
+    c: "Istanza singola."

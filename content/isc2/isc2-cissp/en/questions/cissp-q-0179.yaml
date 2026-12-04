@@ -1,0 +1,31 @@
+id: cissp-q-0179
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.13]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The business continuity plan has not been updated since a major reorganization moved call center work to another city."
+question: "What is the main risk?"
+options:
+  - { id: a, text: "The plan is too long" }
+  - { id: b, text: "The BIA is too detailed" }
+  - { id: c, text: "Recovery steps, contacts and priorities no longer match the business" }
+  - { id: d, text: "The plan breaks privacy law" }
+answer: [c]
+explanation:
+  correct: "BC plans must be reviewed after major business changes and at set intervals so priorities and contacts stay valid."
+  wrong:
+    a: "Length is not the issue."
+    b: "Not the risk."
+    d: "Not implied."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+    title: "Business impact analysis (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["business impact analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

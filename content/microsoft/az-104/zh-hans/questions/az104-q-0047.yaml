@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: zh-hans
+scenario: "Key Vault 的资源日志在 Log Analytics 中不可见。"
+question: "缺少了什么？"
+options:
+  - { id: a, text: "一个将日志发送到工作区的诊断设置" }
+  - { id: b, text: "一个操作组" }
+  - { id: c, text: "一个预算" }
+  - { id: d, text: "一个部署插槽" }
+explanation:
+  correct: "只有在诊断设置将资源日志路由到某个目标之后，才会收集这些日志。"
+  wrong:
+    b: "操作组仅用于发送通知。"
+    c: "预算用于成本警报。"
+    d: "这是 App Service 的功能。"

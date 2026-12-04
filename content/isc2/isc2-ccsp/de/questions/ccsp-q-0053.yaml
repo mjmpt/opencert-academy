@@ -1,0 +1,16 @@
+id: ccsp-q-0053
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Anbieter legt sein Zertifikat nach ISO/IEC 27001 vor. Der Prüfer möchte sehen, welche Kontrollen aus Anhang A der Anbieter anwendet und warum andere ausgeschlossen sind."
+question: "Welches Dokument sollte der Prüfer anfordern?"
+options:
+  - { id: a, text: "Den Penetrationstest-Bericht" }
+  - { id: b, text: "Das Marketing-Whitepaper des Anbieters" }
+  - { id: c, text: "Die Preisliste des Anbieters" }
+  - { id: d, text: "Die Erklärung zur Anwendbarkeit (Statement of Applicability)" }
+explanation:
+  correct: "Die Erklärung zur Anwendbarkeit listet die ausgewählten Kontrollen, ihren Status und die Begründung für Ausschlüsse auf."
+  wrong:
+    a: "Listet Feststellungen auf, nicht die Kontrollauswahl."
+    b: "Kein geprüfter Nachweis."
+    c: "Nicht relevant."

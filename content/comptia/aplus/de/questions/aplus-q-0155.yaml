@@ -1,0 +1,16 @@
+id: aplus-q-0155
+exam: aplus
+lang: de
+scenario: "Ein Tablet kann kein Betriebssystem-Update installieren; es werden 1 GB freier Speicherplatz angezeigt, aber das Update benötigt 6 GB."
+question: "Was sollten Sie tun?"
+options:
+  - { id: a, text: "Auf die Werkseinstellungen zurücksetzen" }
+  - { id: b, text: "WLAN deaktivieren" }
+  - { id: c, text: "Speicherplatz durch Auslagern nicht verwendeter Apps und Medien freigeben und es dann bei ausreichender Ladung im WLAN erneut versuchen" }
+  - { id: d, text: "Ein VPN installieren" }
+explanation:
+  correct: "Updates benötigen freien Speicherplatz, ausreichend Akkuladung und eine Netzwerkverbindung."
+  wrong:
+    a: "Zu drastisch."
+    b: "Unrelevant."
+    d: "Unrelevant."

@@ -1,0 +1,31 @@
+id: a85-q-0071
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The team wants to know whether 70% uplink use at 09:00 is normal."
+question: "What do they need?"
+options:
+  - { id: a, text: "A baseline of normal utilization over a typical period" }
+  - { id: b, text: "A new SSID" }
+  - { id: c, text: "A firmware upgrade" }
+  - { id: d, text: "A cable test" }
+answer: [a]
+explanation:
+  correct: "A baseline shows normal values and peaks."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IETF)"
+    checked: 2026-11-25
+    expect: ["IP Flow Information Export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

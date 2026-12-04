@@ -1,0 +1,16 @@
+id: az900-q-0120
+exam: az-900
+lang: fr
+scenario: "Une équipe souhaite un stockage géo-redondant pour un compte de type blob de blocs premium."
+question: "Quelle affirmation est vraie ?"
+options:
+  - { id: a, text: "Les comptes Premium prennent en charge toutes les options de redondance" }
+  - { id: b, text: "Les comptes Premium prennent en charge LRS et ZRS, mais pas la géo-redondance" }
+  - { id: c, text: "Les comptes Premium ne prennent en charge que GRS" }
+  - { id: d, text: "La redondance ne se configure pas sur les comptes" }
+explanation:
+  correct: "Les types de comptes de stockage Premium prennent uniquement en charge les options de redondance locale et interzone."
+  wrong:
+    a: "Ce n'est pas le cas."
+    c: "Incorrect."
+    d: "C'est un paramètre du compte."

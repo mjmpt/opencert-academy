@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: fr
+scenario: "Les partages de fichiers des services doivent migrer vers Azure pendant que les utilisateurs continuent de travailler dessus, sans week-end de bascule unique."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Une copie ponctuelle avec robocopy, puis basculer les utilisateurs" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync avec Azure Files et les serveurs de fichiers existants" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync maintient synchronisés les serveurs sur site et les partages de fichiers Azure, afin que les utilisateurs continuent de travailler pendant la transition."
+  wrong:
+    a: "Les modifications faites pendant la copie sont perdues."
+    b: "Transfert hors ligne, et non continu."
+    d: "Il assure la protection, non la migration."

@@ -1,0 +1,16 @@
+id: saa-q-0027
+exam: saa-c03
+lang: es
+scenario: "Una aplicación web debe mantener automáticamente el uso medio de CPU de su grupo de Auto Scaling cerca del 50%."
+question: "¿Qué política de escalado es la más simple?"
+options:
+  - { id: a, text: "Target tracking scaling" }
+  - { id: b, text: "Scheduled scaling" }
+  - { id: c, text: "Escalado manual" }
+  - { id: d, text: "Simple scaling con una alarma" }
+explanation:
+  correct: "Target tracking ajusta la capacidad para mantener una métrica en el valor objetivo."
+  wrong:
+    b: "El programado actúa a horas fijas, no según la CPU."
+    c: "No es automático."
+    d: "Funciona, pero necesita más ajuste que target tracking."

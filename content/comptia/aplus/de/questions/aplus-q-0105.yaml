@@ -1,0 +1,16 @@
+id: aplus-q-0105
+exam: aplus
+lang: de
+scenario: "Sechs Benutzer wollen während der Arbeitszeit über eine langsame Büro-Leitung ein 12 GB großes Installationsprogramm herunterladen."
+question: "Welches Problem sollte im Plan berücksichtigt werden?"
+options:
+  - { id: a, text: "Geräte-Farbeinstellungen" }
+  - { id: b, text: "Druckerwarteschlangen" }
+  - { id: c, text: "Netzwerkbandbreite; einmalig auf eine lokale Freigabe herunterladen oder auf die Zeit nach der Arbeit verschieben" }
+  - { id: d, text: "Tastaturlayouts" }
+explanation:
+  correct: "Gleichzeitige große Downloads können die Netzwerkverbindung auslasten."
+  wrong:
+    a: "Unzusammenhängend."
+    b: "Unzusammenhängend."
+    d: "Unzusammenhängend."

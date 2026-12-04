@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: pt-br
+scenario: "Os dados dos clientes só podem ser processados dentro da UE, mas a aplicação precisa de boa capacidade."
+question: "Qual tipo de implantação atende?"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "Batch em qualquer região" }
+  - { id: c, text: "Apenas o playground de desenvolvimento" }
+  - { id: d, text: "Data zone standard em uma região da UE" }
+explanation:
+  correct: "As implantações data zone mantêm o processamento dentro de uma geografia, como a UE."
+  wrong:
+    a: "Pode processar em qualquer lugar."
+    b: "O local dos dados não é controlado."
+    c: "Não é um tipo de implantação."

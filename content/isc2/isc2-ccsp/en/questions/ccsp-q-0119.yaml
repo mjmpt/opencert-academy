@@ -1,0 +1,31 @@
+id: ccsp-q-0119
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Employees log in to a new SaaS app with separate passwords. The company wants them to use their corporate identity and MFA."
+question: "Which solution fits?"
+options:
+  - { id: a, text: "Shared accounts per department" }
+  - { id: b, text: "Password synchronization by spreadsheet" }
+  - { id: c, text: "Federation with the corporate identity provider using SAML or OpenID Connect" }
+  - { id: d, text: "Stronger passwords in the SaaS app only" }
+answer: [c]
+explanation:
+  correct: "Federation lets the identity provider authenticate users and apply MFA, and the SaaS app trusts its assertions."
+  wrong:
+    a: "Breaks accountability."
+    b: "Insecure."
+    d: "Still separate identities."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

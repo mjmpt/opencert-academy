@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: it
+scenario: "Durante un piano di adozione del cloud, un'azienda teme che il personale delle operations non abbia competenze cloud e che i ruoli lavorativi cambino."
+question: "Quale prospettiva dell'AWS Cloud Adoption Framework (AWS CAF) copre questa preoccupazione?"
+options:
+  - { id: a, text: "Governance" }
+  - { id: b, text: "People" }
+  - { id: c, text: "Platform" }
+  - { id: d, text: "Operations" }
+explanation:
+  correct: "La prospettiva People copre la formazione, i nuovi ruoli, il cambiamento organizzativo e la cultura."
+  wrong:
+    a: "Governance copre portafoglio, budget, rischio e conformità."
+    c: "Platform copre le fondamenta tecniche, come la landing zone e la rete."
+    d: "Operations copre come i servizi sono gestiti e supportati, non le competenze e i ruoli del personale."

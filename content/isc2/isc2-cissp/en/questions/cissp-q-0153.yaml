@@ -1,0 +1,31 @@
+id: cissp-q-0153
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants to change network paths and segmentation quickly from a central controller instead of logging in to each switch."
+question: "Which architecture supports this?"
+options:
+  - { id: a, text: "A flat network with one VLAN" }
+  - { id: b, text: "Token ring" }
+  - { id: c, text: "Dual-homed hosts" }
+  - { id: d, text: "Software-defined networking" }
+answer: [d]
+explanation:
+  correct: "SDN separates the control plane from the data plane so policy can be programmed centrally. The controller then becomes a critical asset to protect."
+  wrong:
+    a: "Opposite of segmentation."
+    b: "Obsolete LAN technology."
+    c: "Not centrally controlled."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/software_defined_networking
+    title: "Software-defined networking (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["software"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

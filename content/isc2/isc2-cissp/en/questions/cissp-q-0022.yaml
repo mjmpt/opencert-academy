@@ -1,0 +1,31 @@
+id: cissp-q-0022
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants assurance that a cloud payroll provider protects its data."
+question: "What is the BEST evidence to request?"
+options:
+  - { id: a, text: "A marketing brochure" }
+  - { id: b, text: "The provider's internal staff list" }
+  - { id: c, text: "A recent independent audit report such as SOC 2 Type II, plus contract security clauses" }
+  - { id: d, text: "A promise by email" }
+answer: [c]
+explanation:
+  correct: "Independent attestations over a period and contractual requirements give real assurance about a supplier."
+  wrong:
+    a: "Not independent evidence."
+    b: "Not relevant to control effectiveness."
+    d: "Not enforceable or verified."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices (NIST)"
+    checked: 2026-11-23
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

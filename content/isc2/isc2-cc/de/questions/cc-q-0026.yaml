@@ -1,0 +1,16 @@
+id: cc-q-0026
+exam: isc2-cc
+lang: de
+scenario: "Ein Mitarbeitender wird um 10:00 Uhr wegen Fehlverhaltens entlassen."
+question: "Wann sollte der Zugriff dieses Mitarbeitenden deaktiviert werden?"
+options:
+  - { id: a, text: "Sofort, während oder vor dem Kündigungsgespräch" }
+  - { id: b, text: "Am Ende des Arbeitstags" }
+  - { id: c, text: "Nachdem die Kontodaten gesichert wurden" }
+  - { id: d, text: "Bei der nächsten regulären Zugriffsüberprüfung" }
+explanation:
+  correct: "Bei unfreiwilligen Beendigungen des Arbeitsverhältnisses sollte der Zugriff zum Zeitpunkt der Kündigung entzogen werden, um Schäden zu verhindern. Durch das Deaktivieren statt Löschen bleiben Daten und Protokolle erhalten."
+  wrong:
+    b: "Eine entlassene Person könnte bis dahin aus Verärgerung Schaden anrichten."
+    c: "Das Konto sollte zuerst deaktiviert werden; die Daten bleiben dabei erhalten."
+    d: "Zugriffsüberprüfungen finden periodisch statt und kommen zu spät."

@@ -1,0 +1,16 @@
+id: a85-q-0019
+exam: hpe6-a85
+lang: es
+scenario: "¿Por qué deben hacerse los cambios cotidianos mediante el grupo o la plantilla de gestión?"
+question: "Elija el mejor motivo."
+options:
+  - { id: a, text: "Para mantener la configuración coherente y evitar desviaciones" }
+  - { id: b, text: "Porque la CLI no está soportada" }
+  - { id: c, text: "Para desactivar los registros" }
+  - { id: d, text: "Para evitar el control de cambios" }
+explanation:
+  correct: "Los cambios por grupo o plantilla se aplican de forma coherente y quedan registrados, lo que evita desviaciones."
+  wrong:
+    b: "Sí está soportada."
+    c: "No es un motivo."
+    d: "Los cambios siguen necesitando control."

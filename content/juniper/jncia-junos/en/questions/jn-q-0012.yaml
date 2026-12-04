@@ -1,0 +1,31 @@
+id: jn-q-0012
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user must be able to view configuration and status but not change anything."
+question: "Which predefined login class fits?"
+options:
+  - { id: a, text: "read-only" }
+  - { id: b, text: "operator" }
+  - { id: c, text: "super-user" }
+  - { id: d, text: "unauthorized" }
+answer: [a]
+explanation:
+  correct: "The read-only class allows viewing only."
+  wrong:
+    b: "Operator can perform some operational actions such as clearing."
+    c: "Super-user has all permissions."
+    d: "Unauthorized has no permissions at all."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-login-class-overview.html
+    title: "Login classes overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["read-only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

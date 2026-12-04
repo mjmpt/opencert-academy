@@ -1,0 +1,16 @@
+id: a85-q-0044
+exam: hpe6-a85
+lang: es
+scenario: "Un switch nuevo obtiene dirección IP y DNS funciona, pero la plataforma muestra errores de certificado TLS."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "VLAN incorrecta en los puertos de acceso" }
+  - { id: b, text: "Presupuesto PoE" }
+  - { id: c, text: "El reloj del switch es incorrecto (hora no sincronizada)" }
+  - { id: d, text: "Demasiados SSID" }
+explanation:
+  correct: "La validación de certificados necesita la hora correcta."
+  wrong:
+    a: "No está relacionado con TLS."
+    b: "No está relacionado."
+    d: "No está relacionado."

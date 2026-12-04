@@ -1,0 +1,16 @@
+id: az900-q-0034
+exam: az-900
+lang: ar
+scenario: "يريد المطورون رؤية أوقات الاستجابة، ومعدلات الفشل، ومكالمات قاعدة البيانات البطيئة لتطبيق الويب الخاص بالعملاء، وتتبع أي صفحة تفشل في أغلب الأحيان."
+question: "أي ميزة من Azure Monitor تناسب الأفضل؟"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: "يراقب Application Insights أداء التطبيق: معدلات الطلبات، أوقات الاستجابة، معدلات الفشل، التبعيات مثل مكالمات قاعدة البيانات، والاستثناءات."
+  wrong:
+    b: يبلغ Service Health عن حوادث منصة Azure والصيانة، وليس سلوك تطبيقك.
+    c: يقدم Advisor توصيات التكوين، وليس القياسات عن بعد على مستوى الطلب.
+    d: "يوضح Resource Health ما إذا كان مورد Azure متاحًا، وليس صفحات تطبيقك التي تفشل."

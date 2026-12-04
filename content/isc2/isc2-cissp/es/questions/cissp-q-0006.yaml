@@ -1,0 +1,16 @@
+id: cissp-q-0006
+exam: isc2-cissp
+lang: es
+scenario: "La alta dirección aprueba el programa de seguridad, fija el apetito de riesgo y lo financia."
+question: "¿Quién tiene la responsabilidad final de proteger los activos de la organización?"
+options:
+  - { id: a, text: "El analista de seguridad de guardia" }
+  - { id: b, text: "El auditor externo" }
+  - { id: c, text: "La alta dirección" }
+  - { id: d, text: "La mesa de ayuda de TI" }
+explanation:
+  correct: "La alta dirección es, en última instancia, responsable de la seguridad. Puede delegar tareas, pero no la responsabilidad."
+  wrong:
+    a: "Los analistas son responsables de tareas, no del programa en su conjunto."
+    b: "Los auditores dan garantía; no son responsables."
+    d: "La mesa de ayuda da soporte a los usuarios."

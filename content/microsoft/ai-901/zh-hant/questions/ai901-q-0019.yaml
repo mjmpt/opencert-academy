@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: zh-hant
+scenario: "助理在回答客戶之前，必須先查詢店家系統中的維修進度。"
+question: "開發人員應在 Foundry 中建立什麼？"
+options:
+  - { id: a, text: "一個位於 Foundry Agent Service 中的提示代理程式，並帶有呼叫維修進度 API 的工具" }
+  - { id: b, text: "一個系統訊息較長的聊天部署" }
+  - { id: c, text: "一個嵌入模型" }
+  - { id: d, text: "一個批次部署" }
+explanation:
+  correct: "代理程式可以使用自訂函式、OpenAPI 或 MCP 等工具採取動作並擷取資料。"
+  wrong:
+    b: "單靠文字無法查詢系統。"
+    c: "嵌入模型不會呼叫 API。"
+    d: "批次部署是用於離線工作。"

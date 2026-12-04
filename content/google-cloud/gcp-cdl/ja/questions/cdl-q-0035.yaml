@@ -1,0 +1,16 @@
+id: cdl-q-0035
+exam: gcp-cdl
+lang: ja
+scenario: "小規模なセキュリティチームは、複数の Google Cloud プロジェクトにまたがって、設定ミス、脆弱性、脅威を検出し、リスクの高い順に並べてくれる1つのサービスを求めています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Security Command Center" }
+  - { id: b, text: "Cloud Logging" }
+  - { id: c, text: "Certificate Manager" }
+  - { id: d, text: "Cloud VPN" }
+explanation:
+  correct: "Security Command Center は、Google Cloud 環境全体のセキュリティリスクと設定ミスを検出し、優先順位を付け、是正を支援します。"
+  wrong:
+    b: "Logging はログを保存するものであり、リスクを順位付けするものではありません。"
+    c: "TLS 証明書を管理するものです。"
+    d: "VPN はネットワークを接続するものです。"

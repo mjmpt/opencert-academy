@@ -1,0 +1,31 @@
+id: aplus-q-0040
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A desktop has four DIMM slots and two 8 GB DDR4 modules in the wrong slots, running single-channel."
+question: "What should the technician do?"
+options:
+  - { id: a, text: "Replace them with DDR5" }
+  - { id: b, text: "Add a third module of a different size" }
+  - { id: c, text: "Enable virtual memory" }
+  - { id: d, text: "Move the modules to the paired slots shown in the manual" }
+answer: [d]
+explanation:
+  correct: "Matched pairs in the correct slots enable dual-channel mode."
+  wrong:
+    a: "Will not fit DDR4 slots."
+    b: "Does not fix channel mode."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements
+    title: "Windows 11 requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows 11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0065
+exam: clf-c02
+lang: zh-hant
+scenario: "一個報表應用程式需要資料庫密碼。資安團隊希望密碼不要寫在程式碼中，並且每 30 天自動變更一次。"
+question: "哪一項服務符合這項需求？"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "Secrets Manager 會儲存祕密資料，透過 IAM 控制存取權限，並可自動輪換祕密資料。"
+  wrong:
+    a: "KMS 管理加密金鑰，不負責搭配輪換功能管理應用程式密碼。"
+    b: "Artifact 提供合規報告。"
+    d: "Cognito 負責應用程式使用者的登入。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0018
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某数据中心接入了两家网络运营商，但其光缆均通过同一条管道进入机房。"
+question: "这存在什么风险？"
+options:
+  - { id: a, text: "延迟更高" }
+  - { id: b, text: "许可证问题" }
+  - { id: c, text: "尽管有两家运营商，单次物理切断仍可能使整个站点陷入网络孤立" }
+  - { id: d, text: "带宽更低" }
+explanation:
+  correct: "高弹性设计要求为每家运营商配置彼此独立的物理路由。"
+  wrong:
+    a: "并非主要问题。"
+    b: "与问题无关。"
+    d: "并非主要问题。"

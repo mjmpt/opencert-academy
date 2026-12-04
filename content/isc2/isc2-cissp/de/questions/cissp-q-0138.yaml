@@ -1,0 +1,16 @@
+id: cissp-q-0138
+exam: isc2-cissp
+lang: de
+scenario: "Vertrauliche Papierberichte bleiben jeden Tag auf einem gemeinsam genutzten Drucker liegen."
+question: "Welche Handhabungskontrolle löst dieses Problem am besten?"
+options:
+  - { id: a, text: "Sichere Druckfreigabe (Secure Print Release), die erst druckt, wenn sich der Benutzer am Drucker per Ausweis anmeldet" }
+  - { id: b, text: "Verschlüsselung der Dateifreigabe" }
+  - { id: c, text: "Längere Aufbewahrungsfristen" }
+  - { id: d, text: "Entfernen von Kennzeichnungen aus Berichten" }
+explanation:
+  correct: "Anforderungen an die Handhabung gelten auch für gedruckte Ausgaben. Pull Printing hält Dokumente in der Warteschlange, bis der Eigentümer anwesend ist."
+  wrong:
+    b: "Das Problem ist die Papierausgabe."
+    c: "Ohne Bezug zum Thema."
+    d: "Kennzeichnungen unterstützen die Handhabung."

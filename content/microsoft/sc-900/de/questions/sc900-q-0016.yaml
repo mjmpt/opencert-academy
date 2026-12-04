@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: de
+scenario: "Ehemalige externe Dienstleistende bleiben Monate nach Ende ihrer Tätigkeit Mitglieder von Projektgruppen."
+question: "Welche Funktion hilft Besitzenden dabei, nicht mehr benötigten Zugriff regelmäßig zu bestätigen und zu entfernen?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Zugriffsüberprüfungen (Access Reviews)" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Vertraulichkeitsbezeichnungen" }
+explanation:
+  correct: "Zugriffsüberprüfungen ermöglichen es Prüfenden, Mitgliedschaften erneut zu bestätigen und abgelehnten oder nicht geprüften Zugriff automatisch zu entfernen."
+  wrong:
+    a: "Erkennt riskante Anmeldungen."
+    c: "Netzwerkschutz."
+    d: "Klassifizieren Inhalte."

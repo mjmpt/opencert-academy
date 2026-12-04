@@ -1,0 +1,16 @@
+id: az900-q-0073
+exam: az-900
+lang: pt-br
+scenario: "Um desenvolvedor escreve um código que redimensiona imagens toda vez que um arquivo chega ao armazenamento, e não quer gerenciar nenhum servidor."
+question: "Qual modelo de computação se encaixa?"
+options:
+  - { id: a, text: "Serverless, como o Azure Functions" }
+  - { id: b, text: "Um servidor físico dedicado" }
+  - { id: c, text: "Um conjunto de disponibilidade de VMs" }
+  - { id: d, text: "Um cluster de nuvem privada" }
+explanation:
+  correct: "O serverless roda código a partir de eventos sem gerenciamento de servidores, cobrado por execução."
+  wrong:
+    b: "Precisa ser gerenciado e é pago mesmo ocioso."
+    c: "Continuam sendo VMs para gerenciar."
+    d: "Pesado e baseado em servidores."

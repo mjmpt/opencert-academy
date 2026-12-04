@@ -1,0 +1,31 @@
+id: aplus-q-0113
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company Mac must have its startup disk encrypted with the recovery key held by IT."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Gatekeeper" }
+  - { id: b, text: "Keychain" }
+  - { id: c, text: "FileVault with the recovery key escrowed in MDM" }
+  - { id: d, text: "Mission Control" }
+answer: [c]
+explanation:
+  correct: "FileVault encrypts the disk; MDM can escrow the key."
+  wrong:
+    a: "App signing checks."
+    b: "Password storage."
+    d: "Window management."
+sources:
+  - url: https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac
+    title: "Protect data on your Mac with FileVault (Apple Support)"
+    checked: 2026-11-24
+    expect: ["filevault"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

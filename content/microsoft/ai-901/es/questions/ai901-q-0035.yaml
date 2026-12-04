@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: es
+scenario: "Los clientes reciben cartas redactadas por IA y revisadas por el personal."
+question: "¿Qué práctica apoya la transparencia?"
+options:
+  - { id: a, text: "Quitar cualquier mención de la IA" }
+  - { id: b, text: "Decir a los clientes que la IA ayudó y que una persona revisó la carta" }
+  - { id: c, text: "Usar un modelo más grande" }
+  - { id: d, text: "Desactivar los registros" }
+explanation:
+  correct: "El aviso ayuda a las personas a entender cómo se usa la IA."
+  wrong:
+    a: "Oculta el uso de IA."
+    c: "No tiene relación."
+    d: "Reduce la responsabilidad."

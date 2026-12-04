@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: de
+scenario: "Ein Administrator muss 2 TB Dateien von einem lokalen Server mit einem skriptfähigen Befehlszeilentool in Blob Storage hochladen."
+question: "Welches Werkzeug passt?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "AzCopy ist ein Befehlszeilentool zum Kopieren von Daten zu und von Blob Storage und Azure Files."
+  wrong:
+    a: "Remotezugriff auf VMs."
+    b: "Empfehlungen."
+    c: "Governance."

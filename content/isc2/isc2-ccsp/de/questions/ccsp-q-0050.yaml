@@ -1,0 +1,16 @@
+id: ccsp-q-0050
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Team ordnet jeder Phase des sicheren Cloud-Datenlebenszyklus Kontrollen zu: Create, Store, Use, Share, Archive, Destroy."
+question: "In welcher Phase sollten Daten erstmals klassifiziert werden?"
+options:
+  - { id: a, text: "Create (Erstellung)" }
+  - { id: b, text: "Store (Speicherung)" }
+  - { id: c, text: "Share (Weitergabe)" }
+  - { id: d, text: "Archive (Archivierung)" }
+explanation:
+  correct: "Die Klassifizierung bei der Erstellung stellt sicher, dass in jeder nachfolgenden Phase die richtigen Kontrollen greifen."
+  wrong:
+    b: "Die Klassifizierung sollte bereits vorliegen, wenn Daten gespeichert werden."
+    c: "Zu spät; Daten könnten bereits offengelegt worden sein."
+    d: "Deutlich zu spät im Lebenszyklus."

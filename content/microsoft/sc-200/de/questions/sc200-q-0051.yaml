@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: de
+scenario: "Eine Abfrage soll die fehlgeschlagenen Anmeldungen je Konto im letzten Tag zählen und nur Konten mit mehr als 50 Fehlversuchen anzeigen."
+question: "Welches KQL-Muster passt?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join mit DeviceInfo" }
+explanation:
+  correct: "summarize count() by das Konto gruppiert die Zeilen, und ein nachfolgendes where filtert die aggregierte Anzahl."
+  wrong:
+    a: "Gibt beliebige 50 Zeilen ohne Zählung zurück."
+    c: "Sortiert, zählt aber keine Fehlanmeldungen."
+    d: "Verknüpft Geräte, zählt aber nicht."

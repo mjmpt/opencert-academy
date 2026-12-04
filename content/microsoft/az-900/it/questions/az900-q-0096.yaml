@@ -1,0 +1,16 @@
+id: az900-q-0096
+exam: az-900
+lang: it
+scenario: "La macchina virtuale, il disco e la rete di un ambiente di test devono essere eliminati tutti insieme al termine di un progetto."
+question: "Come dovrebbero essere organizzati?"
+options:
+  - { id: a, text: "In un unico gruppo di risorse che può essere eliminato contemporaneamente" }
+  - { id: b, text: "In tre sottoscrizioni" }
+  - { id: c, text: "In un gruppo di gestione" }
+  - { id: d, text: "Con un blocco ReadOnly" }
+explanation:
+  correct: "Le risorse con lo stesso ciclo di vita rientrano in un unico gruppo di risorse; l'eliminazione del gruppo le elimina tutte."
+  wrong:
+    b: "Eccessivamente complicato."
+    c: "Contiene sottoscrizioni, non risorse."
+    d: "Impedisce l'eliminazione."

@@ -1,0 +1,16 @@
+id: aif-q-0071
+exam: aif-c01
+lang: fr
+scenario: "Deux modèles atteignent le seuil de qualité fixé par une équipe pour une tâche de classification. L'un est un très grand modèle. L'autre est beaucoup plus petit et consomme nettement moins de calcul par requête."
+question: "Du point de vue d'un choix responsable de modèle, lequel est préférable ?"
+options:
+  - { id: a, text: "Le grand modèle, car plus grand signifie plus sûr" }
+  - { id: b, text: "Le petit modèle, car il répond au besoin avec une consommation d'énergie moindre" }
+  - { id: c, text: "L'un ou l'autre, car la durabilité n'est pas un critère de choix" }
+  - { id: d, text: "Aucun : il faut construire un moteur de règles" }
+explanation:
+  correct: "Un choix responsable tient compte de l'impact environnemental. À qualité égale, le modèle plus petit et plus efficace est le choix le plus durable."
+  wrong:
+    a: "La taille ne rend pas un modèle plus responsable."
+    c: "Le guide de l'examen cite les considérations environnementales et la durabilité parmi les critères de sélection."
+    d: "La tâche se prête au ML, et les deux modèles atteignent le seuil."

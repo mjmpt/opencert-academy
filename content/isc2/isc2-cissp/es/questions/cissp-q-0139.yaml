@@ -1,0 +1,16 @@
+id: cissp-q-0139
+exam: isc2-cissp
+lang: es
+scenario: "Los portátiles nuevos llegan al personal con derechos de administrador local, sin cifrado de disco y con una versión antigua del navegador."
+question: "¿Cuál es la mejor solución?"
+options:
+  - { id: a, text: "Pedir a los usuarios que endurezcan sus propios portátiles" }
+  - { id: b, text: "Escanear los portátiles una vez al año" }
+  - { id: c, text: "Aprovisionar desde una imagen aprobada y endurecida, con inscripción automatizada" }
+  - { id: d, text: "Prohibir los portátiles" }
+explanation:
+  correct: "El aprovisionamiento seguro parte de una configuración conocida y correcta, y registra el equipo en el inventario para que esté gestionado desde el primer día."
+  wrong:
+    a: "Es inconsistente y poco fiable."
+    b: "Detecta los problemas demasiado tarde."
+    d: "No es realista."

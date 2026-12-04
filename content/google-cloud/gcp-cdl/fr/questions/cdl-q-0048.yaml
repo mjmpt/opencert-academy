@@ -1,0 +1,16 @@
+id: cdl-q-0048
+exam: gcp-cdl
+lang: fr
+scenario: "Une boutique en ligne doit continuer à fonctionner si une zone de centre de données de sa région Google Cloud tombe en panne, sans payer une seconde région."
+question: "Que doit faire l'équipe ?"
+options:
+  - { id: a, text: "Exécuter l'application sur plusieurs zones de la région" }
+  - { id: b, text: "Exécuter toutes les instances dans une seule zone avec des VM plus grosses" }
+  - { id: c, text: "Ajouter davantage de points de présence en périphérie" }
+  - { id: d, text: "Changer de fournisseur DNS" }
+explanation:
+  correct: "Les zones sont des espaces isolés au sein d'une région. Répartir les ressources entre les zones permet de survivre à la perte d'une zone."
+  wrong:
+    b: "Une seule zone reste un point de défaillance unique."
+    c: "Les points de présence en périphérie mettent en cache et acheminent le trafic ; ils n'exécutent pas l'application."
+    d: "Le DNS ne protège pas contre la panne d'une zone."

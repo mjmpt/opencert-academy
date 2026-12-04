@@ -1,0 +1,16 @@
+id: sc200-q-0005
+exam: sc-200
+lang: pt-br
+scenario: "Servidores do grupo financeiro nunca podem sofrer ações de correção sem aprovação de um analista, enquanto os notebooks podem ser corrigidos automaticamente."
+question: "Como o analista deve configurar isso?"
+options:
+  - { id: a, text: "Desligar a investigação automatizada no locatário" }
+  - { id: b, text: "Criar grupos de dispositivos com níveis de automação diferentes: semiautomático para os servidores financeiros e completo para os notebooks" }
+  - { id: c, text: "Usar um único grupo de dispositivos e treinar os analistas" }
+  - { id: d, text: "Usar uma regra ASR" }
+explanation:
+  correct: "Os grupos de dispositivos no Defender for Endpoint têm cada um o próprio nível de automação (correção) e podem limitar as permissões dos analistas."
+  wrong:
+    a: "Afeta todos os dispositivos."
+    c: "Não aplica a regra."
+    d: "ASR não controla a aprovação de correções."

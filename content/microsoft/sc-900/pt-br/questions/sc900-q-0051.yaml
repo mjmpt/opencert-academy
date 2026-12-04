@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: pt-br
+scenario: "Os administradores devem ativar a função Global Administrator só quando necessário, com aprovação e por tempo limitado."
+question: "Qual recurso atende?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "Redefinição de senha self-service" }
+  - { id: c, text: "Apenas access packages" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "O PIM oferece ativação de funções just-in-time, aprovada e com prazo."
+  wrong:
+    b: "Redefinições de senha."
+    c: "Para conjuntos de recursos."
+    d: "Medição da postura."

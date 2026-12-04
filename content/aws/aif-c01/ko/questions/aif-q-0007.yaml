@@ -1,0 +1,16 @@
+id: aif-q-0007
+exam: aif-c01
+lang: ko
+scenario: "회사는 수천 개의 스캔된 PDF 송장에서 송장 번호, 합계, 품목을 추출해야 합니다."
+question: "이 작업을 위해 설계된 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract는 스캔된 문서에서 텍스트, 양식, 표를 추출합니다."
+  wrong:
+    a: "Translate는 텍스트를 언어 간에 변환합니다."
+    b: "Lex는 대화형 봇을 만듭니다."
+    c: "Personalize는 추천을 생성합니다."

@@ -1,0 +1,16 @@
+id: cc-q-0033
+exam: isc2-cc
+lang: es
+scenario: "El sitio web de una empresa se vuelve inaccesible cada tarde. Los registros muestran una enorme cantidad de solicitudes desde miles de direcciones IP distintas en todo el mundo."
+question: "¿Cuál es el ataque más probable?"
+options:
+  - { id: a, text: "Hombre en el medio" }
+  - { id: b, text: "Phishing" }
+  - { id: c, text: "Denegación de servicio distribuida (DDoS)" }
+  - { id: d, text: "Inyección SQL" }
+explanation:
+  correct: "Un DDoS inunda un servicio desde muchas fuentes, a menudo una botnet, para dejarlo no disponible."
+  wrong:
+    a: "Eso intercepta el tráfico; no inunda el servidor."
+    b: "El phishing ataca a las personas mediante mensajes."
+    d: "Eso ataca la base de datos a través de la entrada, no por volumen."

@@ -1,0 +1,31 @@
+id: sc900-q-0046
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web app on Azure App Service must read secrets from Key Vault without any stored credentials."
+question: "Which identity type should it use?"
+options:
+  - { id: a, text: "A guest user account" }
+  - { id: b, text: "A shared admin account" }
+  - { id: c, text: "A B2B direct connect identity" }
+  - { id: d, text: "A managed identity" }
+answer: [d]
+explanation:
+  correct: "Managed identities let Azure resources authenticate without secrets in code."
+  wrong:
+    a: "For external people."
+    b: "Breaks least privilege."
+    c: "For cross-tenant collaboration."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview
+    title: "What are workload identities? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["workload identit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

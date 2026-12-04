@@ -1,0 +1,16 @@
+id: cissp-q-0179
+exam: isc2-cissp
+lang: es
+scenario: "El plan de continuidad del negocio no se ha actualizado desde una gran reorganización que trasladó el trabajo del centro de llamadas a otra ciudad."
+question: "¿Cuál es el riesgo principal?"
+options:
+  - { id: a, text: "El plan es demasiado largo" }
+  - { id: b, text: "El análisis de impacto en el negocio (BIA) es demasiado detallado" }
+  - { id: c, text: "Los pasos de recuperación, los contactos y las prioridades ya no coinciden con el negocio" }
+  - { id: d, text: "El plan incumple la ley de privacidad" }
+explanation:
+  correct: "Los planes de continuidad del negocio deben revisarse tras los grandes cambios en el negocio y a intervalos fijados, para que las prioridades y los contactos sigan siendo válidos."
+  wrong:
+    a: "La longitud no es el problema."
+    b: "No es el riesgo principal."
+    d: "No se deduce del escenario."

@@ -1,0 +1,16 @@
+id: aif-q-0054
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司希望透過單一 API 使用多家供應商的基礎模型，而且不必管理伺服器或 GPU。"
+question: "哪一項 AWS 服務適合？"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "自行安裝模型的 Amazon EC2" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "Amazon Bedrock 是完全受管的服務，透過單一 API 提供 AWS 與其他供應商的基礎模型。"
+  wrong:
+    a: "Ground Truth 為訓練資料加上標籤。"
+    b: "這需要自行管理基礎架構，而這家公司希望避免這樣做。"
+    d: "Trusted Advisor 檢查帳戶的最佳實務。"

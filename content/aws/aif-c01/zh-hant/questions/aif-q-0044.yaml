@@ -1,0 +1,16 @@
+id: aif-q-0044
+exam: aif-c01
+lang: zh-hant
+scenario: "一家保險公司收到掃描的理賠表單，表單含有印刷與手寫的欄位及表格，並希望將欄位值存入資料庫。"
+question: "哪一項 AWS 服務適合？"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract 能從掃描文件中擷取印刷與手寫文字、表單及表格。"
+  wrong:
+    a: "Rekognition 用於分析圖片與影片中的物件、人臉與場景，不能辨識表單欄位。"
+    b: "Comprehend 分析已經存在的文字，無法讀取掃描文件。"
+    c: "Polly 用於將文字轉為語音。"

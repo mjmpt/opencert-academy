@@ -1,0 +1,31 @@
+id: pca-q-0043
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Phone calls must be transcribed and summarized into a fixed structure with topic and urgency."
+question: "Which combination fits?"
+options:
+  - { id: a, text: "Vision API and BigQuery" }
+  - { id: b, text: "Speech-to-Text and a Gemini model with structured output" }
+  - { id: c, text: "Translation API only" }
+  - { id: d, text: "Custom model training from scratch" }
+answer: [b]
+explanation:
+  correct: "Speech-to-Text transcribes; Gemini with a response schema produces structured summaries."
+  wrong:
+    a: "Vision is for images."
+    c: "Does not transcribe or summarize."
+    d: "Unneeded."
+sources:
+  - url: https://cloud.google.com/speech-to-text/docs
+    title: "Speech-to-Text documentation"
+    checked: 2026-11-24
+    expect: ["speech"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

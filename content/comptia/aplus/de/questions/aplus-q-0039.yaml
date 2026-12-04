@@ -1,0 +1,16 @@
+id: aplus-q-0039
+exam: aplus
+lang: de
+scenario: "Ein alter Beamer hat nur einen VGA-Eingang; ein Laptop hat nur HDMI."
+options:
+  - { id: a, text: "Ein aktiver HDMI-zu-VGA-Wandler" }
+  - { id: b, text: "Ein passives HDMI-zu-VGA-Kabel" }
+  - { id: c, text: "Ein USB-B-Kabel" }
+  - { id: d, text: "Ein LC-Glasfaser-Patchkabel" }
+question: "Was wird benötigt?"
+explanation:
+  correct: "Die Umwandlung von digital zu analog erfordert aktive Elektronik."
+  wrong:
+    b: "Kann digital nicht in analog umwandeln."
+    c: "Druckerkabel."
+    d: "Netzwerkglasfaser."

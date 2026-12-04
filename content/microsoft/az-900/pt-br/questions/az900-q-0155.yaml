@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa quer aplicar o Azure Policy e o Azure Monitor a servidores físicos nas suas filiais."
+question: "Qual serviço torna isso possível?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "O Azure Arc projeta no Azure os servidores fora do Azure para que sejam gerenciados."
+  wrong:
+    a: "Move os servidores para o Azure."
+    c: "Desktops."
+    d: "Transferência de dados."

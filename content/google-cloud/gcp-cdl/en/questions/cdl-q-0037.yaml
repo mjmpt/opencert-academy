@@ -1,0 +1,31 @@
+id: cdl-q-0037
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CISO asks where Google Threat Intelligence gets its insight about attackers."
+question: "Which set of sources is correct?"
+options:
+  - { id: a, text: "Customer billing data and support tickets" }
+  - { id: b, text: "Google's global visibility, Mandiant incident response expertise and VirusTotal's crowd-sourced data" }
+  - { id: c, text: "Public social media posts only" }
+  - { id: d, text: "Data from each customer's private VMs" }
+answer: [b]
+explanation:
+  correct: "Google Threat Intelligence combines Google's global visibility, Mandiant's frontline incident response and VirusTotal's crowd-sourced threat data."
+  wrong:
+    a: "These are not threat intelligence sources."
+    c: "Too narrow and not the sources named."
+    d: "Google does not read customer VMs to build intelligence."
+sources:
+  - url: https://cloud.google.com/security/products/threat-intelligence
+    title: "Google Threat Intelligence (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["Mandiant", "VirusTotal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

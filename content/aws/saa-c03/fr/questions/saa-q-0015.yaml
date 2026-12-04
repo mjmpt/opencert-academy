@@ -1,0 +1,16 @@
+id: saa-q-0015
+exam: saa-c03
+lang: fr
+scenario: "Lorsqu'une commande est passée, un service d'inventaire, un service d'expédition et un service d'analyse doivent chacun recevoir l'événement et le traiter indépendamment."
+question: "Quel modèle convient le mieux?"
+options:
+  - { id: a, text: "Une seule file d'attente SQS lue par les trois services" }
+  - { id: b, text: "Un flux de travail Step Functions appelant les services en séquence" }
+  - { id: c, text: "Une rubrique SNS qui distribue en éventail (fan-out) vers une file d'attente SQS par service" }
+  - { id: d, text: "Des appels HTTP directs du service de commande vers chaque service" }
+explanation:
+  correct: "La distribution en éventail SNS vers des files d'attente SQS remet une copie à chaque service, et chaque file d'attente met en tampon son propre travail."
+  wrong:
+    a: "Chaque message ne serait traité que par un seul consommateur."
+    b: "Cela les couple dans un seul flux; toute défaillance bloque les autres."
+    d: "Couplage fort."

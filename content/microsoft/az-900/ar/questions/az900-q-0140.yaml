@@ -1,0 +1,16 @@
+id: az900-q-0140
+exam: az-900
+lang: ar
+scenario: "تشغل شركة أحمال عمل في Azure وAWS ومركز البيانات الخاص بها وتريد عرضاً موحداً لوضع الأمان."
+question: "ما هو الصحيح بشأن Defender for Cloud؟"
+options:
+  - { id: a, text: "يعمل فقط في Azure" }
+  - { id: b, text: "يمكنه تغطية الأجهزة في Azure وAWS وGoogle Cloud والأجهزة المحلية" }
+  - { id: c, text: "يتطلب نقل جميع أحمال العمل إلى Azure" }
+  - { id: d, text: "يقوم بمراقبة التكاليف فقط" }
+explanation:
+  correct: "تدعم خدمة Defender for Cloud الموارد متعددة السحابة والموارد الهجينة، بما في ذلك من خلال Azure Arc."
+  wrong:
+    a: "وهي تتصل بالسحب الأخرى أيضاً."
+    c: "لا يتطلب ذلك."
+    d: "إنها خدمة أمنية."

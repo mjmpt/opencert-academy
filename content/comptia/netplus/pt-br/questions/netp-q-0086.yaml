@@ -1,0 +1,16 @@
+id: netp-q-0086
+exam: netplus
+lang: pt-br
+scenario: "Usuários de uma VLAN veem o tráfego deles roteado por um notebook que afirma ter o endereço IP do gateway com um MAC próprio."
+question: "Que ataque é este, e qual recurso do switch o impede?"
+options:
+  - { id: a, text: "Envenenamento ARP; Dynamic ARP Inspection" }
+  - { id: b, text: "Inundação de MAC; quadros jumbo" }
+  - { id: c, text: "Envenenamento de DNS; espelhamento de porta" }
+  - { id: d, text: "DDoS; spanning tree" }
+explanation:
+  correct: "Respostas ARP falsas redirecionam o tráfego; o DAI verifica o ARP contra as vinculações do DHCP snooping."
+  wrong:
+    b: "Ataque e recurso errados."
+    c: "Ataque e recurso errados."
+    d: "Ataque e recurso errados."

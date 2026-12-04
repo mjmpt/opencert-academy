@@ -1,0 +1,16 @@
+id: cissp-q-0004
+exam: isc2-cissp
+lang: de
+scenario: "Ein Krankenhaus hält Patientenakten genau und schützt sie vor unbefugten Änderungen, selbst durch Administratoren."
+question: "Welche Eigenschaft steht im Mittelpunkt?"
+options:
+  - { id: a, text: "Vertraulichkeit (Confidentiality)" }
+  - { id: b, text: "Verfügbarkeit (Availability)" }
+  - { id: c, text: "Authentizität (Authenticity)" }
+  - { id: d, text: "Integrität (Integrity)" }
+explanation:
+  correct: "Integrität schützt Daten vor unbefugter oder unbemerkter Veränderung."
+  wrong:
+    a: "Diese schützt vor unbefugtem Lesen."
+    b: "Diese stellt den rechtzeitigen Zugriff sicher."
+    c: "Verwandt, aber die Eigenschaft zum Schutz vor Veränderungen ist Integrität."

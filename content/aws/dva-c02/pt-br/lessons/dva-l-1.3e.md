@@ -1,0 +1,139 @@
+---
+id: dva-l-1.3e
+exam: dva-c02
+lang: pt-br
+title: "Outros armazenamentos de dados: objetos no S3, bancos relacionais e busca"
+summary: "Como usar o Amazon S3 pelo código (URLs pré-assinadas, upload em partes, versionamento, ciclo de vida), conexões com RDS e Aurora, o OpenSearch para busca, e como escolher um armazenamento pelo padrão de acesso."
+---
+
+## Cenário
+
+Um portal de documentos permite que os usuários enviem contratos de até 2 GB, compartilhem um link de download válido por uma hora, mantenham versões antigas, movam arquivos com mais de um ano para um armazenamento mais barato e pesquisem dentro do texto dos documentos. Os metadados são relacionais, com junções entre clientes, contratos e faturas. Cada necessidade aponta para um armazenamento de dados diferente. A prova de desenvolvedor espera que você escolha o armazenamento pelo **padrão de acesso** e escreva o código que o usa.
+
+## O que você precisa saber
+
+### Escolher um armazenamento pelo padrão de acesso
+
+| Padrão de acesso | Serviço | Por quê |
+|---|---|---|
+| Consultas de chave-valor ou de documentos em qualquer escala, com latência de um dígito em milissegundos | DynamoDB | Gerenciado, escala horizontalmente |
+| Arquivos grandes, imagens, backups, logs, sites estáticos | S3 | Armazenamento de objetos, muito durável |
+| Junções, transações entre muitas tabelas, relatórios em SQL | RDS ou Aurora | Motor relacional |
+| Busca de texto completo, correspondência aproximada, análise de logs | OpenSearch Service | Índice invertido, consultas de busca |
+| Leituras de dados quentes em menos de um milissegundo | ElastiCache ou DAX | Em memória |
+| Compartilhamento de arquivos em rede para muitas instâncias | Amazon EFS | Sistema de arquivos POSIX |
+
+### Amazon S3 pelo código
+
+O S3 guarda **objetos** (dados mais metadados) em **buckets**, endereçados por uma **chave**. Não existem pastas de verdade, apenas chaves que contêm `/`. A consistência de leitura após gravação é forte para todas as operações.
+
+- **URLs pré-assinadas** (presigned URLs): uma URL que carrega uma assinatura feita com as credenciais de quem assinou, para que alguém sem credenciais da AWS possa fazer `GET` ou `PUT` de um objeto por tempo limitado. A URL vale pelo menor entre a sua expiração configurada e a duração das credenciais que a assinaram. Se você assinar com credenciais temporárias de um papel, a URL deixa de funcionar quando essas credenciais expiram. Uma URL pré-assinada é a forma padrão de deixar o navegador **enviar diretamente para o S3**, para que arquivos grandes não passem pela sua API ou pela função Lambda (que têm limites de payload).
+- **Upload em partes** (multipart upload): divide um objeto grande em partes enviadas em paralelo e repetidas de forma independente, depois as junta. Use para arquivos grandes (recomendado a partir de cerca de 100 MB, obrigatório acima de 5 GB para um `PUT` único). Os gerenciadores de transferência do SDK fazem isso automaticamente (`upload_file` no boto3, `aws s3 cp` na CLI). Uploads incompletos continuam custando armazenamento até serem abortados, então adicione uma regra de ciclo de vida para **abortar uploads em partes incompletos**.
+- **Versionamento**: quando ativado em um bucket, cada sobrescrita ou exclusão mantém a versão antiga. Uma exclusão adiciona um **marcador de exclusão** (delete marker) e a versão anterior pode ser restaurada. O versionamento protege contra exclusão e sobrescrita acidentais, e é exigido para replicação.
+- **Regras de ciclo de vida**: fazem a **transição** automática de objetos para classes de armazenamento mais baratas (por exemplo S3 Standard-IA, classes Glacier) depois de N dias, **expiram** objetos, expiram versões antigas não atuais e abortam uploads incompletos.
+- **Notificações de eventos**: o S3 pode enviar eventos (objeto criado, removido) para Lambda, SQS, SNS ou EventBridge, que inicia o processamento quando um arquivo chega.
+- **Criptografia** fica ativa por padrão (SSE-S3). O SSE-KMS dá controle de chave e trilha de auditoria (veja as lições de segurança).
+- **Leia só o que precisa**: o cabeçalho `Range` lê parte de um objeto. O S3 Select e recursos parecidos filtram o conteúdo de um objeto para alguns formatos.
+
+### Bancos relacionais: RDS e Aurora
+
+O Amazon RDS executa motores relacionais gerenciados (PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2). O **Amazon Aurora** é um motor compatível com MySQL e PostgreSQL, construído pela AWS, com armazenamento compartilhado em três zonas de disponibilidade, até 15 réplicas de leitura e failover rápido. Os dois oferecem backups, aplicação de patches e alta disponibilidade **Multi-AZ**. As **réplicas de leitura** escalam as leituras (com replicação assíncrona, então as leituras podem estar um pouco desatualizadas). O desenvolvedor cuida de:
+
+- **Conexões**: um cliente usa um endpoint DNS, usuário e senha (ou autenticação de banco com IAM, ou um segredo do Secrets Manager). Mantenha a senha fora do código.
+- **Pool de conexões**: cada ambiente Lambda abre a sua própria conexão, e centenas de ambientes simultâneos podem esgotar o limite de conexões do banco. O **Amazon RDS Proxy** mantém um pool de conexões e multiplexa seus clientes sobre ele. Ele também pode exigir autenticação IAM e reduzir o tempo de failover.
+- **Mudanças de esquema e migrações** pertencem ao seu pipeline de implantação, e não ao código de inicialização da aplicação.
+- **Aurora Serverless** e a **RDS Data API** permitem executar SQL por HTTPS sem gerenciar conexões, útil a partir do Lambda.
+
+### Amazon OpenSearch Service
+
+O Amazon OpenSearch Service é um mecanismo gerenciado de busca e análise (o projeto de código aberto OpenSearch). Você envia documentos JSON para um **índice** e consulta com buscas de texto completo, aproximadas, filtradas e agregadas. Ele serve para caixas de busca, análise de logs e métricas, e observabilidade. **Não** é um banco de dados primário: use-o como armazenamento derivado, mantido sincronizado a partir do sistema de registro, por exemplo com uma função Lambda que lê o DynamoDB Streams e indexa cada mudança. O acesso é restrito por requisições assinadas com IAM, controle de acesso refinado e posicionamento na VPC.
+
+### Ciclo de vida dos dados
+
+Planeje o ciclo de vida dos dados em cada armazenamento: **TTL** do DynamoDB para expirar itens, regras de **ciclo de vida** do S3 para transição e expiração de objetos, **backups automatizados** do RDS com período de retenção e snapshots, e rotação de índices no OpenSearch ou o **index state management** para apagar índices antigos.
+
+## Como funciona na prática
+
+O fluxo do portal:
+
+1. O navegador pede à API uma URL de upload. A API devolve um `PUT` pré-assinado.
+2. O navegador envia o arquivo de 2 GB diretamente para o S3.
+3. O S3 emite um evento `ObjectCreated` que inicia uma função Lambda para extrair o texto, indexá-lo no OpenSearch e gravar os metadados no Aurora.
+4. Um link de compartilhamento é outra URL pré-assinada, desta vez um `GET` válido por uma hora.
+
+Crie as URLs pré-assinadas com o boto3:
+
+```python
+import boto3
+from botocore.config import Config
+
+s3 = boto3.client("s3", config=Config(signature_version="s3v4"))
+
+upload_url = s3.generate_presigned_url(
+    "put_object",
+    Params={"Bucket": "contracts-prod", "Key": "u42/contract-7.pdf",
+            "ContentType": "application/pdf"},
+    ExpiresIn=900,                      # 15 minutos
+)
+
+share_url = s3.generate_presigned_url(
+    "get_object",
+    Params={"Bucket": "contracts-prod", "Key": "u42/contract-7.pdf"},
+    ExpiresIn=3600,                     # uma hora
+)
+```
+
+Com a CLI v2, um link rápido de download pré-assinado:
+
+```bash
+aws s3 presign s3://contracts-prod/u42/contract-7.pdf --expires-in 3600
+```
+
+Ative o versionamento e uma política de ciclo de vida que move os arquivos antigos e faz a limpeza:
+
+```bash
+aws s3api put-bucket-versioning --bucket contracts-prod \
+  --versioning-configuration Status=Enabled
+
+aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod \
+  --lifecycle-configuration '{
+    "Rules": [{
+      "ID": "age-out",
+      "Status": "Enabled",
+      "Filter": {"Prefix": ""},
+      "Transitions": [{"Days": 365, "StorageClass": "GLACIER"}],
+      "NoncurrentVersionExpiration": {"NoncurrentDays": 90},
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}
+    }]
+  }'
+```
+
+Conecte-se ao Aurora a partir do Lambda pelo RDS Proxy, usando um segredo em vez de uma senha fixa no código (veja a lição sobre segredos). Crie a conexão fora do handler para reutilizá-la, e deixe o proxy absorver a contagem de conexões.
+
+Por fim, mantenha o índice de busca sincronizado: uma função no stream da tabela ou no evento do S3 chama a API `_bulk` ou a API de indexação do OpenSearch com uma requisição assinada com SigV4. Se o índice for perdido, reconstrua-o a partir do sistema de registro.
+
+## Armadilhas comuns
+
+- **Enviar uploads grandes pelo API Gateway ou pelo Lambda.** Os limites de payload e o custo fazem isso falhar. Use URLs pré-assinadas ou upload em partes a partir do cliente.
+- **URL pré-assinada assinada com credenciais de curta duração.** O link morre quando a sessão do papel termina, antes do `ExpiresIn`.
+- **Bucket público para compartilhamento.** Use URLs pré-assinadas ou URLs assinadas do CloudFront. Mantenha o Block Public Access ativado.
+- **Nunca abortar uploads em partes.** Partes órfãs custam dinheiro. Adicione a regra de ciclo de vida.
+- **Uma frota de Lambda conectando direto no RDS.** Esgotamento de conexões em escala. Use o RDS Proxy.
+- **Usar o OpenSearch como armazenamento primário.** Ele guarda dados derivados. Mantenha a fonte da verdade em outro lugar.
+- **Ler de uma réplica logo depois de uma gravação.** O atraso de replicação pode mostrar dados antigos. Leia do escritor quando precisar da sua própria gravação.
+
+## Foco do exame
+
+- Associe o padrão de acesso ao armazenamento, incluindo o OpenSearch para busca e o Aurora ou RDS para necessidades relacionais.
+- Use URLs pré-assinadas, upload em partes, versionamento e regras de ciclo de vida corretamente em cenários de S3.
+- Reconheça o RDS Proxy como a resposta para o esgotamento de conexões do Lambda.
+- Saiba que réplicas de leitura servem para escalar leituras e que o Multi-AZ serve para disponibilidade.
+- Planeje o ciclo de vida dos dados: TTL, regras de ciclo de vida, retenção de backups.
+
+## Resumo
+
+- Escolha o armazenamento pelo padrão de acesso: DynamoDB, S3, RDS ou Aurora, OpenSearch, caches em memória.
+- Recursos do S3 para desenvolvedores: URLs pré-assinadas, upload em partes, versionamento, ciclo de vida, eventos.
+- O RDS Proxy agrupa conexões para clientes serverless. Réplicas escalam leituras, e o Multi-AZ dá failover.
+- O OpenSearch é um mecanismo de busca alimentado a partir da fonte da verdade.
+- Todo armazenamento precisa de um plano de retenção e de ciclo de vida.

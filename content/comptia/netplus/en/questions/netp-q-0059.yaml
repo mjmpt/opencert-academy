@@ -1,0 +1,31 @@
+id: netp-q-0059
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to change a core router's routing configuration during business hours to fix a minor issue."
+question: "What should happen first?"
+options:
+  - { id: a, text: "Submit a change request with a rollback plan and schedule it in a maintenance window" }
+  - { id: b, text: "Make the change and tell the team afterward" }
+  - { id: c, text: "Reboot the router to test" }
+  - { id: d, text: "Delete the old configuration backup" }
+answer: [a]
+explanation:
+  correct: "Change management requires planning, approval, a window and a rollback plan."
+  wrong:
+    b: "Unplanned change risk."
+    c: "Causes an outage."
+    d: "Removes the rollback path."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0027
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在一个安全区域内发现了一个没有标签的 U 盘。"
+question: "应如何处理它？"
+options:
+  - { id: a, text: "由于没有标签，视为公开数据" }
+  - { id: b, text: "在审查之前，按该区域可能适用的最高分类处理" }
+  - { id: c, text: "插入工作站以检查其内容" }
+  - { id: d, text: "扔进普通垃圾桶" }
+explanation:
+  correct: "未加标记的介质，在审查之前应按可能适用的最高分类处理。"
+  wrong:
+    a: "未加标签的介质可能包含敏感数据。"
+    c: "这样做会带来恶意软件和数据暴露的风险。"
+    d: "敏感数据可能因此泄露。"

@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: it
+scenario: "Un'indagine richiede gli eventi di accesso alle cassette postali (MailItemsAccessed) per determinare cosa ha letto un aggressore, oltre ai log per un anno."
+question: "Quale soluzione di audit offre questa funzionalità?"
+options:
+  - { id: a, text: "Audit (Standard) con conservazione predefinita" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "Blocco eDiscovery" }
+explanation:
+  correct: "Audit (Premium) aggiunge una conservazione più lunga ed eventi importanti come MailItemsAccessed per le indagini forensi."
+  wrong:
+    a: "La conservazione predefinita è più breve e non include alcuni eventi intelligenti."
+    b: "Active Directory locale."
+    d: "Conserva i contenuti, non gli eventi di audit."

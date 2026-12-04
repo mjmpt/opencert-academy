@@ -1,0 +1,16 @@
+id: saa-q-0054
+exam: saa-c03
+lang: fr
+scenario: "Un service de commandes ne doit pas perdre de commandes lorsque le service de facturation en aval est lent ou hors service."
+question: "Quelle architecture les découple ?"
+options:
+  - { id: a, text: "Des appels HTTP synchrones avec nouvelles tentatives dans le navigateur" }
+  - { id: b, text: "Une instance EC2 plus grande pour la facturation" }
+  - { id: c, text: "Placer les commandes dans une file Amazon SQS consommée par la facturation" }
+  - { id: d, text: "Stocker les commandes dans la mémoire de l'instance" }
+explanation:
+  correct: "Les files d'attente mettent les messages en tampon jusqu'à ce que les consommateurs puissent les traiter."
+  wrong:
+    a: "Fragile."
+    b: "Ne découple pas."
+    d: "Perdues en cas de panne."

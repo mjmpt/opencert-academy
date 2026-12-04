@@ -1,0 +1,16 @@
+id: aplus-q-0029
+exam: aplus
+lang: de
+scenario: "Ein Techniker sieht fe80::1c2a:3bff:fe4d:5e6f auf einer Schnittstelle."
+question: "Um welche Art von Adresse handelt es sich?"
+options:
+  - { id: a, text: "Global Unicast" }
+  - { id: b, text: "IPv6 Link-Local" }
+  - { id: c, text: "IPv4 Private" }
+  - { id: d, text: "Loopback" }
+explanation:
+  correct: "fe80::/10-Adressen sind Link-Local-Adressen und werden automatisch erstellt."
+  wrong:
+    a: "Beginnt mit 2000::/3."
+    c: "Nicht IPv6."
+    d: "::1."

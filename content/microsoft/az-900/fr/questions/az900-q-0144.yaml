@@ -1,0 +1,16 @@
+id: az900-q-0144
+exam: az-900
+lang: fr
+scenario: "L'équipe financière souhaite répartir la facture Azure par département."
+question: "Que faut-il appliquer aux ressources ?"
+options:
+  - { id: a, text: "Des verrous de ressources" }
+  - { id: b, text: "Des balises telles que Department=Sales" }
+  - { id: c, text: "Des zones de disponibilité" }
+  - { id: d, text: "Des points de terminaison privés" }
+explanation:
+  correct: "Les balises sont des paires nom/valeur sur lesquelles l'analyse des coûts peut effectuer un regroupement."
+  wrong:
+    a: "Aucun effet sur le reporting."
+    c: "Résilience."
+    d: "Mise en réseau."

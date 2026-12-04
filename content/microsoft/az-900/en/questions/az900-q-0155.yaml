@@ -1,0 +1,31 @@
+id: az900-q-0155
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to apply Azure Policy and Azure Monitor to physical servers in its branch offices."
+question: "Which service makes this possible?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+answer: [b]
+explanation:
+  correct: "Azure Arc projects servers outside Azure into Azure for management."
+  wrong:
+    a: "Moves servers to Azure."
+    c: "Desktops."
+    d: "Data transfer."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview
+    title: "Azure Arc overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Azure Arc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

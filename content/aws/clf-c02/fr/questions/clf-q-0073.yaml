@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: fr
+scenario: "Une application sociale veut recommander des amis en repérant les personnes qui partagent plusieurs relations, groupes et événements."
+question: "Quel service de base de données est conçu pour ce type de requête sur des relations ?"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptune est une base de données de graphes conçue pour des données très connectées, comme les réseaux sociaux ou les réseaux de fraude."
+  wrong:
+    a: "Accès par clé à une valeur, et non parcours de relations."
+    b: "Un cache en mémoire."
+    d: "Les jointures relationnelles deviennent lentes et complexes pour les requêtes de relations profondes."

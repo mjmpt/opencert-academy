@@ -1,0 +1,16 @@
+id: aplus-q-0050
+exam: aplus
+lang: de
+scenario: "Ein Dateiserver muss bei einem Stromausfall kontrolliert heruntergefahren werden."
+options:
+  - { id: a, text: "An eine USV mit konfiguriertem Herunterfahrdienst" }
+  - { id: b, text: "An einen Überspannungsschutz" }
+  - { id: c, text: "An eine Steckerleiste" }
+  - { id: d, text: "An eine Steckdose für Laserdrucker" }
+question: "Woran sollte er angeschlossen werden?"
+explanation:
+  correct: "Eine USV bietet Batterielaufzeit und kann dem Server das Herunterfahren signalisieren."
+  wrong:
+    b: "Bietet keine Laufzeit."
+    c: "Kein Schutz."
+    d: "Unerheblich."

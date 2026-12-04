@@ -1,0 +1,16 @@
+id: saa-q-0073
+exam: saa-c03
+lang: pt-br
+scenario: "Uma carga constante roda no EC2 e no Fargate e pode mudar entre famílias de instância e Regiões."
+question: "Qual compromisso oferece mais flexibilidade?"
+options:
+  - { id: a, text: "Compute Savings Plan" }
+  - { id: b, text: "Reserved Instances Standard" }
+  - { id: c, text: "EC2 Instance Savings Plan" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Os Compute Savings Plans valem entre famílias, Regiões, Fargate e Lambda."
+  wrong:
+    b: "Vinculadas aos atributos da instância."
+    c: "Vinculado a uma família e a uma Região."
+    d: "Não é um modelo de desconto."

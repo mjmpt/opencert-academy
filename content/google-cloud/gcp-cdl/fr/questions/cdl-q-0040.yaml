@@ -1,0 +1,16 @@
+id: cdl-q-0040
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise qui passe au cloud cesse d'acheter des serveurs tous les quatre ans, et paie désormais chaque mois ce qu'elle utilise."
+question: "Comment cela modifie-t-il ses dépenses ?"
+options:
+  - { id: a, text: "Des OpEx vers des CapEx" }
+  - { id: b, text: "Cela supprime tous les coûts informatiques" }
+  - { id: c, text: "Cela transforme les coûts variables en coûts fixes" }
+  - { id: d, text: "Des dépenses d'investissement (CapEx) vers des dépenses d'exploitation (OpEx)" }
+explanation:
+  correct: "Le cloud remplace les achats d'investissement initiaux par des dépenses d'exploitation continues, fondées sur l'usage."
+  wrong:
+    a: "Le sens est inversé."
+    b: "Les coûts subsistent, ils changent seulement de forme."
+    c: "C'est l'inverse qui se produit."

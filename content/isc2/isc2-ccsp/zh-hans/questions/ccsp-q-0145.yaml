@@ -1,0 +1,16 @@
+id: ccsp-q-0145
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名客户希望获得证据，证明云服务提供商的控制措施不仅设计良好，而且在过去十二个月内一直有效运行。"
+question: "哪份报告符合这一要求？"
+options:
+  - { id: a, text: "SOC 2 Type 1 报告" }
+  - { id: b, text: "SOC 3 营销印章" }
+  - { id: c, text: "自我评估问卷" }
+  - { id: d, text: "SOC 2 Type 2 报告" }
+explanation:
+  correct: "Type 2 报告涵盖了一段时期内控制措施的运行有效性。"
+  wrong:
+    a: "仅涵盖特定时点的控制设计。"
+    b: "属于缺少测试细节的通用公开摘要。"
+    c: "不具备独立性。"

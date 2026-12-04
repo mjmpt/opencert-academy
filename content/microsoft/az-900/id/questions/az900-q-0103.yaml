@@ -1,0 +1,16 @@
+id: az900-q-0103
+exam: az-900
+lang: id
+scenario: "Peran Reader ditetapkan pada suatu langganan."
+question: "Di mana peran tersebut berlaku?"
+options:
+  - { id: a, text: "Pada langganan serta setiap resource group dan sumber daya di dalamnya" }
+  - { id: b, text: "Hanya pada objek langganan" }
+  - { id: c, text: "Hanya pada sumber daya baru" }
+  - { id: d, text: "Pada grup manajemen induk" }
+explanation:
+  correct: "Penetapan peran dan kebijakan mengalir turun melalui hierarki ke semua cakupan turunan."
+  wrong:
+    b: "Penetapan diwarisi ke bawah."
+    c: "Berlaku untuk yang sudah ada juga."
+    d: "Pewarisan tidak naik ke atas."

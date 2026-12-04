@@ -1,0 +1,16 @@
+id: aif-q-0025
+exam: aif-c01
+lang: fr
+scenario: "Un cabinet d'avocats dispose de 2 000 prompts associés à des clauses idéales rédigées selon son style maison, et souhaite qu'un modèle imite ce style."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Poursuite du pré-entraînement sur des contrats non étiquetés" }
+  - { id: b, text: "Réglage fin avec les paires prompt et clause étiquetées" }
+  - { id: c, text: "Augmenter la température" }
+  - { id: d, text: "RAG appliqué aux seules clauses" }
+explanation:
+  correct: "Le réglage fin s'entraîne sur des paires d'entrées et de sorties étiquetées pour apprendre une tâche ou un style."
+  wrong:
+    a: "Cette approche enseigne du vocabulaire, pas un style à partir de paires étiquetées."
+    c: "Cela ajoute de l'aléatoire."
+    d: "Le RAG ajoute des faits au moment de la requête. Un style constant s'enseigne mieux par réglage fin."

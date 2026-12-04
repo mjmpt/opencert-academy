@@ -1,0 +1,24 @@
+id: az900-q-0011
+exam: az-900
+lang: pt-br
+scenario: >
+  Um site de notícias roda a sua API em VMs Windows idênticas atrás de um
+  balanceador de carga. Quando há notícia urgente, a CPU das VMs chega a 90 por
+  cento. A equipe quer que o Azure adicione VMs automaticamente quando a CPU estiver
+  alta e as remova quando ela cair.
+question: >
+  Qual opção a equipe deve usar?
+options:
+  - { id: a, text: "Um availability set (conjunto de disponibilidade)" }
+  - { id: b, text: "Azure Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Um tamanho de VM maior para cada VM existente" }
+explanation:
+  correct: >
+    Os Virtual Machine Scale Sets gerenciam um grupo de VMs com balanceamento de
+    carga e podem aumentar ou diminuir o número de instâncias automaticamente,
+    conforme a demanda ou um agendamento.
+  wrong:
+    a: "Um availability set distribui VMs entre domínios de falha e de atualização, mas não adiciona nem remove VMs."
+    c: "O Azure Virtual Desktop entrega desktops e aplicações a usuários. Ele não escala uma camada de API."
+    d: "Redimensionar deixa cada VM maior. Não adiciona instâncias e exige reinicialização."

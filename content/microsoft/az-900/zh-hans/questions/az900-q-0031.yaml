@@ -1,0 +1,20 @@
+id: az900-q-0031
+exam: az-900
+lang: zh-hans
+scenario: >
+  数据保护官要求提供存储客户税号的所有位置的列表：Azure SQL 数据库、存储帐户、本地 SQL Server 和 Amazon S3 存储桶。
+question: >
+  哪个服务可以扫描和分类所有这些源中的数据？
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "Azure Monitor" }
+explanation:
+  correct: >
+    Microsoft Purview 通过扫描 Azure、本地和其他云中的源来构建数据映射，
+    并对敏感数据（例如国民身份证号）进行分类。
+  wrong:
+    b: Azure Policy 检查资源设置，例如允许的区域或 SKU。它不查看数据内部。
+    c: 资源锁可防止删除或更改资源。它们不会发现数据。
+    d: Azure Monitor 收集有关性能和运行状况的指标和日志，而不是数据分类。

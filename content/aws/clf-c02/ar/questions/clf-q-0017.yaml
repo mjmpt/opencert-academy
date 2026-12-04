@@ -1,0 +1,17 @@
+id: clf-q-0017
+exam: clf-c02
+lang: ar
+scenario: "يجب على شركة إنشاء وتدوير والتحكم في الوصول إلى المفاتيح المستخدمة لتشفير البيانات في S3 و EBS."
+question: "أي خدمة في AWS مصممة لهذا الغرض؟"
+options:
+  - { id: a, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+answer: [a]
+explanation:
+  correct: "تنشئ AWS KMS المفاتيح المستخدمة لتشفير البيانات وتوقيعها وتتحكم فيها، وتحدد سياسات المفاتيح من يحق له استخدام كل مفتاح. وتعتمد خدمات التشفير في S3 و EBS على مفاتيح KMS."
+  wrong:
+    b: "تخزن Secrets Manager الأسرار مثل كلمات المرور ومفاتيح API، وليس مفاتيح التشفير لخدمات التخزين."
+    c: "تصدر Certificate Manager شهادات TLS وتديرها."
+    d: "تدير IAM Identity Center تسجيل دخول الموظفين إلى الحسابات والتطبيقات."

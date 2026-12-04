@@ -1,0 +1,31 @@
+id: az900-q-0146
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulator asks where customers' personal data is stored across Azure SQL, SharePoint and an S3 bucket."
+question: "Which service helps discover and classify that data?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+answer: [d]
+explanation:
+  correct: "Purview scans and classifies data across Azure, Microsoft 365, on-premises and other clouds."
+  wrong:
+    a: "Resource settings, not data contents."
+    b: "Configuration advice."
+    c: "Telemetry."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/purview
+    title: "Learn about Microsoft Purview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Microsoft Purview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

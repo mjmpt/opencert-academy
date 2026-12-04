@@ -1,0 +1,16 @@
+id: cissp-q-0105
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家电子商务公司最多只能接受丢失 15 分钟的订单数据。"
+question: "这定义的是哪个目标？"
+options:
+  - { id: a, text: "恢复时间目标" }
+  - { id: b, text: "恢复点目标" }
+  - { id: c, text: "最长可容忍停机时间" }
+  - { id: d, text: "平均故障间隔时间" }
+explanation:
+  correct: "RPO 是以时间衡量的、可接受的最大数据丢失量。"
+  wrong:
+    a: "这与恢复所需的时间有关。"
+    c: "这与服务中断的时长有关。"
+    d: "这是一种可靠性指标。"

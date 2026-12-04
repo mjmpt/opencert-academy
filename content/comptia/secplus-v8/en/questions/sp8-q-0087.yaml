@@ -1,0 +1,31 @@
+id: sp8-q-0087
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer passed over for promotion copies design files to a personal cloud drive in the week before resigning."
+question: "Which actor and motivation fit best?"
+options:
+  - { id: a, text: "Insider threat motivated by revenge or financial gain" }
+  - { id: b, text: "Hacktivist motivated by political beliefs" }
+  - { id: c, text: "Nation-state motivated by war" }
+  - { id: d, text: "Unskilled attacker seeking notoriety" }
+answer: [a]
+explanation:
+  correct: "A current employee misusing legitimate access is an insider threat, here likely driven by revenge or money."
+  wrong:
+    b: "No cause is promoted."
+    c: "Nothing points to a government."
+    d: "The engineer uses legitimate access, not public tools."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-25
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

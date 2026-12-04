@@ -1,0 +1,36 @@
+id: clf-q-0033
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company runs SQL Server on EC2 and spends hours each month on patching, backups and
+  standby setup. It wants to keep SQL Server.
+question: >
+  What change removes most of this work?
+options:
+  - { id: a, text: "Move to a larger EC2 instance with more storage" }
+  - { id: b, text: "Move the data to Amazon DynamoDB" }
+  - { id: c, text: "Move to Amazon RDS for SQL Server with Multi-AZ" }
+  - { id: d, text: "Move the database files to Amazon S3" }
+answer: [c]
+explanation:
+  correct: >
+    RDS is a managed relational database. AWS handles patching, automated backups and the
+    Multi-AZ standby, and SQL Server is a supported engine.
+  wrong:
+    a: A larger EC2 instance keeps all the operational work.
+    b: DynamoDB is NoSQL and would mean rewriting the application.
+    d: S3 is object storage; it cannot run a SQL Server database.
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: What is Amazon RDS? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["relational database"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

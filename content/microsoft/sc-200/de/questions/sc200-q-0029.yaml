@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: de
+scenario: "Indikatoren aus Feeds mit Bedrohungsinformationen liegen in Sentinel, und das Team möchte eine Warnung, sobald ein Indikator in Firewall- oder DNS-Logs auftaucht."
+question: "Welcher Regeltyp passt?"
+options:
+  - { id: a, text: "Eine Analyseregel für Bedrohungsinformationen, die Indikatoren mit Logdaten abgleicht" }
+  - { id: b, text: "Eine NRT-Regel mit fest eingetragenen IP-Adressen" }
+  - { id: c, text: "Eine Automatisierungsregel" }
+  - { id: d, text: "Eine Zusammenfassungsregel" }
+explanation:
+  correct: "Regeln für Bedrohungsinformationen gleichen erfasste Indikatoren mit Ereignisdaten ab und lösen bei Treffern Warnungen aus."
+  wrong:
+    b: "Schwer zu pflegen, und der Indikatorspeicher wird ignoriert."
+    c: "Erkennt nichts."
+    d: "Fasst Daten zusammen."

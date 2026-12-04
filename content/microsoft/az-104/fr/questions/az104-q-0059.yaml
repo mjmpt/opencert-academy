@@ -1,0 +1,16 @@
+id: az104-q-0059
+exam: az-104
+lang: fr
+scenario: "Des alertes se déclenchent chaque mois pendant la fenêtre de mise à jour planifiée et réveillent l'ingénieur d'astreinte."
+question: "Quelle est la meilleure solution ?"
+options:
+  - { id: a, text: "Supprimer les règles d'alerte" }
+  - { id: b, text: "Retirer le groupe d'actions de toutes les règles" }
+  - { id: c, text: "Créer une règle de traitement des alertes qui supprime les notifications pendant cette fenêtre" }
+  - { id: d, text: "Baisser la gravité de l'alerte" }
+explanation:
+  correct: "Les règles de traitement des alertes suppriment ou modifient les actions à grande échelle selon une planification."
+  wrong:
+    a: "Supprime toute surveillance."
+    b: "Désactive les notifications de manière permanente."
+    d: "Envoie tout de même une notification."

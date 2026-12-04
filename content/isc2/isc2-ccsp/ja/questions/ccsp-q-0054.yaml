@@ -1,0 +1,16 @@
+id: ccsp-q-0054
+exam: isc2-ccsp
+lang: ja
+scenario: "米国連邦政府機関は、クラウドサービスで使用される暗号化が検証済みの暗号モジュール内で実行されることを要求しています。"
+question: "この機関はどの証拠を要求すべきですか。"
+options:
+  - { id: a, text: "Cryptographic Module Validation Program（CMVP）によるFIPS 140検証証明書" }
+  - { id: b, text: "SOC 2 Type 1報告書" }
+  - { id: c, text: "プロバイダーのISO 9001認証" }
+  - { id: d, text: "CSA STAR自己評価" }
+explanation:
+  correct: "NISTのCMVPはFIPS 140に対して暗号モジュールを検証しており、証明書は公開リストに掲載されています。"
+  wrong:
+    b: "統制の設計を対象としており、モジュールの検証ではありません。"
+    c: "品質マネジメントの規格であり、暗号技術ではありません。"
+    d: "自己申告であり、モジュールの検証ではありません。"

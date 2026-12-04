@@ -1,0 +1,41 @@
+id: az900-q-0043
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A company's research division and its sales division both use Azure. Each
+  division has its own budget and must receive its own invoice. Each also wants
+  its own administrators, with no access to the other division's resources.
+question: >
+  What is the simplest way to separate billing and access between the divisions?
+options:
+  - { id: a, text: "Create a separate subscription for each division" }
+  - { id: b, text: "Create one resource group per division in a shared subscription" }
+  - { id: c, text: "Deploy each division in a different region" }
+  - { id: d, text: "Apply a different tag to each division's resources" }
+answer: [a]
+explanation:
+  correct: >
+    A subscription is both a billing boundary and an access control boundary.
+    Separate subscriptions give each division its own invoice and its own
+    administrators.
+  wrong:
+    b: Resource groups help with access, but costs still land on one subscription invoice.
+    c: Regions are physical locations. They do not create separate invoices or access boundaries.
+    d: Tags can split cost reports, but they do not create separate invoices or block access.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure
+    title: "Describe the core architectural components of Azure (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["billing boundary", "access control boundary"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

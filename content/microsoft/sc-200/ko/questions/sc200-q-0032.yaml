@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: ko
+scenario: "Microsoft Defender for Identity가 워크스테이션에서 의심되는 DCSync 공격에 대한 경고를 발생시켰습니다."
+question: "이 경고는 무엇을 나타냅니까?"
+options:
+  - { id: a, text: "사용자가 새 국가에서 로그인함" }
+  - { id: b, text: "도메인 컨트롤러가 아닌 시스템이 자격 증명을 검색하기 위해 디렉터리 복제를 요청함" }
+  - { id: c, text: "피싱 이메일이 배달됨" }
+  - { id: d, text: "스토리지 계정이 공개됨" }
+explanation:
+  correct: "DCSync는 암호 해시를 얻기 위해 복제 요청을 악용하며, Defender for Identity는 온프레미스 Active Directory 트래픽에서 이를 감시합니다."
+  wrong:
+    a: "클라우드 로그인 위험입니다."
+    c: "이메일 위협입니다."
+    d: "클라우드 보안 태세 결과입니다."

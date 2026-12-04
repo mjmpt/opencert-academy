@@ -1,0 +1,31 @@
+id: az900-q-0077
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance team wants to forecast next year's cloud spend and get consistent app performance."
+question: "Which cloud benefit covers both cost and performance forecasting?"
+options:
+  - { id: a, text: "Predictability" }
+  - { id: b, text: "Agility" }
+  - { id: c, text: "Geo-distribution" }
+  - { id: d, text: "Fault tolerance" }
+answer: [a]
+explanation:
+  correct: "Predictability covers both predictable performance and predictable cost."
+  wrong:
+    b: "About speed of change."
+    c: "About location."
+    d: "About surviving failures."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

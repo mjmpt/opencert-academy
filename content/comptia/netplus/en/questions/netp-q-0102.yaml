@@ -1,0 +1,31 @@
+id: netp-q-0102
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician needs to find the distance to a break in a long copper cable inside a wall."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Toner probe" }
+  - { id: b, text: "Loopback plug" }
+  - { id: c, text: "Time-domain reflectometer (TDR)" }
+  - { id: d, text: "Wi-Fi analyzer" }
+answer: [c]
+explanation:
+  correct: "A TDR sends a signal and measures reflections to locate faults."
+  wrong:
+    a: "Traces cables, does not measure distance to faults."
+    b: "Tests a port."
+    d: "Wireless."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: ja
+scenario: "複数のユーザーが、Microsoft 365 を通過したフィッシング メール内のリンクをクリックしました。アナリストはすべての受信者を特定し、メールボックスからそのメッセージを削除する必要があります。"
+question: "アナリストは Defender for Office 365 でどのツールを使用すべきですか。"
+options:
+  - { id: a, text: "Defender for Endpoint のライブ応答" }
+  - { id: b, text: "Purview インサイダー リスク管理" }
+  - { id: c, text: "論理削除の修復アクションを伴う Threat Explorer (またはリアルタイム検出)" }
+  - { id: d, text: "Sentinel ブック" }
+explanation:
+  correct: "Threat Explorer は送信者、URL、または件名でメッセージを検索し、メールボックス全体に対する論理削除などの修復アクションを実行できます。"
+  wrong:
+    a: "メールボックスではなくデバイス上で動作します。"
+    b: "インサイダー リスクのケース向けです。"
+    d: "データを視覚化するだけです。"

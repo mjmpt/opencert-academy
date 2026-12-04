@@ -1,0 +1,16 @@
+id: sc200-q-0022
+exam: sc-200
+lang: ko
+scenario: "SaaS 앱을 Microsoft Sentinel에 연결해야 합니다. 팀은 커넥터를 어디서 찾아야 할지 궁금해합니다."
+question: "어디를 먼저 확인해야 합니까?"
+options:
+  - { id: a, text: "Microsoft Sentinel의 Content hub 솔루션 및 데이터 커넥터 갤러리" }
+  - { id: b, text: "Defender for Endpoint 고급 기능" }
+  - { id: c, text: "Microsoft Purview Audit" }
+  - { id: d, text: "Azure Monitor 경고" }
+explanation:
+  correct: "Microsoft Sentinel 데이터 커넥터는 Content hub 솔루션과 함께 설치되며 커넥터 갤러리에 나열됩니다."
+  wrong:
+    b: "엔드포인트 설정 전용입니다."
+    c: "Microsoft 365 감사 검색 기능입니다."
+    d: "경고 기능이며 커넥터가 아닙니다."

@@ -1,0 +1,16 @@
+id: az900-q-0015
+exam: az-900
+lang: ko
+scenario: "클리닉 직원이 Microsoft Entra ID를 사용하여 클라우드 앱에 로그인합니다. 클리닉 네트워크 내부에서는 비밀번호만으로 충분합니다. 그 외의 장소에서는 직원이 다중 인증(MFA)도 완료하기를 클리닉은 원합니다."
+question: "어떤 기능이 이 규칙을 적용합니까?"
+options:
+  - { id: a, text: "Microsoft Entra 조건부 액세스(Conditional Access)" }
+  - { id: b, text: "Azure 역할 기반 액세스 제어" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "조건부 액세스는 위치, 디바이스, 사용자 등의 신호를 사용하여 로그인 시 발생하는 상황을 결정합니다. 정책은 신뢰할 수 있는 네트워크 위치 외부에서 로그인할 때 MFA를 요구할 수 있습니다."
+  wrong:
+    b: "RBAC는 로그인 방식이 아니라 로그인한 사용자가 Azure 리소스로 할 수 있는 작업을 결정합니다."
+    c: "Domain Services는 Kerberos 및 LDAP 같은 관리형 도메인 기능을 제공합니다. 로그인 조건을 설정하지 않습니다."
+    d: "Azure Policy는 사용자 로그인이 아니라 리소스 속성을 관리합니다."

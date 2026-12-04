@@ -1,0 +1,21 @@
+id: clf-q-0007
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa debe salir de su centro de datos en seis meses. Planea mover 80 servidores Linux
+  a Amazon EC2 sin cambiar las aplicaciones.
+question: >
+  ¿Qué estrategia de migración es esta?
+options:
+  - { id: a, text: "Refactor" }
+  - { id: b, text: "Repurchase" }
+  - { id: c, text: "Replatform" }
+  - { id: d, text: "Rehost" }
+explanation:
+  correct: >
+    Mover los servidores tal cual a EC2 es rehost, también llamado lift and shift. Es el camino
+    más rápido cuando un plazo manda en la migración.
+  wrong:
+    a: "Refactor significa rediseñar la aplicación, lo que lleva más tiempo."
+    b: "Repurchase significa sustituir la aplicación por otro producto, normalmente SaaS."
+    c: "Replatform incluye pequeños cambios, como pasar la base de datos a un servicio administrado."

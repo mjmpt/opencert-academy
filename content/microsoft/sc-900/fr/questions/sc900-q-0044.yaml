@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: fr
+scenario: "Le service informatique doit savoir qui a ouvert et téléchargé des fichiers d'un site SharePoint sensible le mois dernier."
+question: "Quelle solution fournit cet historique ?"
+options:
+  - { id: a, text: "Le score de conformité" }
+  - { id: b, text: "Les étiquettes de sensibilité" }
+  - { id: c, text: "Accès conditionnel" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Audit enregistre les activités des utilisateurs et des administrateurs, comme l'accès aux fichiers et leurs téléchargements, dans le journal d'audit unifié."
+  wrong:
+    a: "C'est une mesure de progression."
+    b: "Elles classifient le contenu."
+    c: "Ce sont des décisions d'accès à la connexion."

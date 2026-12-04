@@ -1,0 +1,31 @@
+id: aif-q-0067
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants a second LLM to score 2,000 model answers for correctness and helpfulness, with an explanation for each score, without hiring reviewers for all of them."
+question: "Which Amazon Bedrock evaluation approach fits?"
+options:
+  - { id: a, text: "Human-based evaluation job for all 2,000 answers" }
+  - { id: b, text: "Model evaluation job that uses a judge model" }
+  - { id: c, text: "BLEU scoring" }
+  - { id: d, text: "AWS Config rules" }
+answer: [b]
+explanation:
+  correct: "Bedrock judge-model evaluations use a second LLM to score responses and explain each score, scaling grading without a full human review."
+  wrong:
+    a: "That needs human workers for every answer, which the company wants to avoid."
+    c: "BLEU counts overlap with references and gives no explanation."
+    d: "Config evaluates resource configurations."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+    title: "Evaluate the performance of Amazon Bedrock resources"
+    checked: 2026-11-24
+    expect: ["judge model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

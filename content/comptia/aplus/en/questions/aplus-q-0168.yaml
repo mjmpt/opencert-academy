@@ -1,0 +1,31 @@
+id: aplus-q-0168
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Windows user wants automatic copies of personal folders on an external drive."
+question: "Which built-in feature fits?"
+options:
+  - { id: a, text: "Time Machine" }
+  - { id: b, text: "File History" }
+  - { id: c, text: "BitLocker" }
+  - { id: d, text: "Disk Cleanup" }
+answer: [b]
+explanation:
+  correct: "File History backs up user folders to another drive."
+  wrong:
+    a: "macOS."
+    c: "Encryption."
+    d: "Frees space."
+sources:
+  - url: https://support.microsoft.com/en-us/windows/backup-and-restore-with-file-history-7bf065bf-f1ea-0a78-c1cf-7dcf51cc8bfc
+    title: "Backup and restore with File History (Microsoft Support)"
+    checked: 2026-11-24
+    expect: ["file history"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

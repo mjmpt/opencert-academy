@@ -1,0 +1,16 @@
+id: aplus-q-0004
+exam: aplus
+lang: ja
+scenario: "デザイナーが、ノート PC の画面を横から見ると色が変わってしまうと訴えています。"
+question: "どのパネル方式が搭載されている可能性が最も高いですか。"
+options:
+  - { id: a, text: "IPS" }
+  - { id: b, text: "OLED" }
+  - { id: c, text: "TN" }
+  - { id: d, text: "Mini-LED IPS" }
+explanation:
+  correct: "TN (Twisted Nematic) パネルは応答が速く安価ですが、見る角度によって色が変化します。"
+  wrong:
+    a: "IPS は視野角が広いです。"
+    b: "OLED は視野角が広いです。"
+    d: "こちらも視野角が広いです。"

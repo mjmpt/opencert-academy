@@ -1,0 +1,31 @@
+id: sp8-q-0070
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Support agents need to confirm a customer's identity using the last four digits of a passport number. They must never see the full number."
+question: "Which method fits best?"
+options:
+  - { id: a, text: "Hashing" }
+  - { id: b, text: "Data masking" }
+  - { id: c, text: "Full disk encryption" }
+  - { id: d, text: "Steganography" }
+answer: [b]
+explanation:
+  correct: "Masking displays only part of the value, which meets the need while hiding the rest."
+  wrong:
+    a: "A hash cannot show the last four digits."
+    c: "It protects stored data, not what an agent sees on screen."
+    d: "It hides data inside other data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of PII (NIST)"
+    checked: 2026-11-25
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

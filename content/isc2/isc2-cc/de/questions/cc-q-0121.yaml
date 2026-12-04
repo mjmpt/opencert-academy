@@ -1,0 +1,16 @@
+id: cc-q-0121
+exam: isc2-cc
+lang: de
+scenario: "Während eines Sicherheitsvorfalls erstellte Festplattenabbilder sollen möglicherweise vor Gericht verwendet werden."
+question: "Was muss dafür lückenlos geführt werden?"
+options:
+  - { id: a, text: "Ein Risikoregister" }
+  - { id: b, text: "Eine Beweismittelkette (Chain of Custody)" }
+  - { id: c, text: "Ein Change-Ticket" }
+  - { id: d, text: "Eine Phishing-Simulation" }
+explanation:
+  correct: "Die Beweismittelkette dokumentiert genau, wer Beweismittel wann gehandhabt hat."
+  wrong:
+    a: "Ein Risikoregister betrifft nicht den Umgang mit Beweismitteln."
+    c: "Ein Change-Ticket dient nicht der Beweissicherung."
+    d: "Eine Phishing-Simulation steht damit in keinem Zusammenhang."

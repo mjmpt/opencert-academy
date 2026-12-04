@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: it
+scenario: "Un'app di magazzino deve leggere le etichette stampate e manoscritte sulle scatole."
+question: "Quale funzionalità di Azure Vision è adatta?"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "Didascalia delle immagini" }
+  - { id: c, text: "Rilevamento dei volti" }
+  - { id: d, text: "Sintesi vocale" }
+explanation:
+  correct: "L'OCR estrae il testo stampato e manoscritto dalle immagini."
+  wrong:
+    b: "Descrive la scena, non il testo esatto."
+    c: "Rileva i volti."
+    d: "Produce audio."

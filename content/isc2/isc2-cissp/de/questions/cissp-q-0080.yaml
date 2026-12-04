@@ -1,0 +1,16 @@
+id: cissp-q-0080
+exam: isc2-cissp
+lang: de
+scenario: "Backups laufen seit zwei Jahren jede Nacht erfolgreich durch, aber noch niemand hat jemals eines wiederhergestellt."
+question: "Welche Prozessdaten fehlen?"
+options:
+  - { id: a, text: "Protokolle der Backup-Jobs" }
+  - { id: b, text: "Berichte zur Speicherkapazität" }
+  - { id: c, text: "Daten zur Netzwerkbandbreite" }
+  - { id: d, text: "Ergebnisse von Wiederherstellungstests" }
+explanation:
+  correct: "Backup-Verifizierung bedeutet nachzuweisen, dass Wiederherstellungen funktionieren; erfolgreiche Jobs allein reichen nicht aus."
+  wrong:
+    a: "Diese liegen vor."
+    b: "Nicht das Problem."
+    c: "Nicht das Problem."

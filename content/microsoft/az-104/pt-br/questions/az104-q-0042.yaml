@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: pt-br
+scenario: "Um aplicativo precisa alcançar um banco de dados do Azure SQL por meio de um IP privado na sua VNet, e o endpoint público do banco precisa ser desabilitado."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Um endpoint de serviço" }
+  - { id: b, text: "Peering de VNet" }
+  - { id: c, text: "Um endpoint privado com uma zona DNS privada" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Os endpoints privados dão ao serviço um IP privado na VNet; o DNS privado faz o nome resolver para esse IP."
+  wrong:
+    a: "O tráfego usa o backbone, mas o serviço mantém um endpoint público."
+    b: "Conecta VNets, não serviços PaaS."
+    d: "Acesso remoto a VMs."

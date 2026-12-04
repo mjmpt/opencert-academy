@@ -1,0 +1,31 @@
+id: cbr-q-0128
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall allows return traffic only if it belongs to a connection that an internal host started."
+question: "What feature is this?"
+options:
+  - { id: a, text: "Stateless packet filtering" }
+  - { id: b, text: "Deep packet inspection" }
+  - { id: c, text: "Stateful inspection" }
+  - { id: d, text: "NAT" }
+answer: [c]
+explanation:
+  correct: "A stateful firewall keeps a state table and permits packets that match established connections."
+  wrong:
+    a: "Does not track connections."
+    b: "Looks at content."
+    d: "Address translation."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/stateful_inspection
+    title: "Stateful inspection (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["stateful"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

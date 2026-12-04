@@ -1,0 +1,16 @@
+id: cc-q-0094
+exam: isc2-cc
+lang: de
+scenario: "Ein militärisches System gewährt Zugriff durch den Abgleich der Sicherheitsfreigabe eines Benutzers mit den Klassifizierungskennzeichnungen von Dokumenten; Benutzer können Berechtigungen nicht ändern."
+question: "Welches Zugriffskontrollmodell ist das?"
+options:
+  - { id: a, text: "Discretionary Access Control" }
+  - { id: b, text: "Role-Based Access Control" }
+  - { id: c, text: "Mandatory Access Control" }
+  - { id: d, text: "Rule-Based Access Control" }
+explanation:
+  correct: "Mandatory Access Control (MAC) erzwingt den Zugriff anhand von systemseitig festgelegten Klassifizierungskennzeichnungen."
+  wrong:
+    a: "Bei DAC entscheiden die Ressourceneigentümer über Berechtigungen."
+    b: "RBAC basiert auf definierten Berufsrollen."
+    d: "Rule-Based Access Control nutzt systemweite Regeln wie Zeitbeschränkungen."

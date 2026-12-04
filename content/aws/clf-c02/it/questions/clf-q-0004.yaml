@@ -1,0 +1,16 @@
+id: clf-q-0004
+exam: clf-c02
+lang: it
+scenario: "Dopo una revisione, un team decide di rilasciare piccole modifiche più volte al giorno tramite una pipeline automatizzata, con un modo rapido per annullare ciascuna di esse."
+question: "A quale pilastro dell'AWS Well-Architected Framework appartiene questa pratica?"
+options:
+  - { id: a, text: "Efficienza delle prestazioni" }
+  - { id: b, text: "Sostenibilità" }
+  - { id: c, text: "Ottimizzazione dei costi" }
+  - { id: d, text: "Eccellenza operativa" }
+explanation:
+  correct: "Modifiche piccole, frequenti e reversibili, e operazioni automatizzate, sono pratiche fondamentali del pilastro dell'eccellenza operativa."
+  wrong:
+    a: "L'efficienza delle prestazioni riguarda la scelta e l'uso corretto delle risorse al variare della domanda."
+    b: "La sostenibilità riguarda la riduzione dell'impatto ambientale."
+    c: "L'ottimizzazione dei costi riguarda l'evitare spese non necessarie."

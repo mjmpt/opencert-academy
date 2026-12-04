@@ -1,0 +1,16 @@
+id: az900-q-0097
+exam: az-900
+lang: it
+scenario: "Un amministratore desidera inserire un gruppo di risorse all'interno di un altro gruppo di risorse."
+question: "Quale affermazione è vera?"
+options:
+  - { id: a, text: "L'annidamento è consentito fino a sei livelli" }
+  - { id: b, text: "L'annidamento è consentito solo all'interno di una singola area geografica" }
+  - { id: c, text: "I gruppi di risorse non possono essere annidati" }
+  - { id: d, text: "L'annidamento richiede una sottoscrizione Premium" }
+explanation:
+  correct: "Una risorsa appartiene a un gruppo di risorse e i gruppi di risorse non possono contenere altri gruppi di risorse."
+  wrong:
+    a: "Questo vale per i gruppi di gestione."
+    b: "Nessun annidamento consentito."
+    d: "Non è una funzionalità prevista."

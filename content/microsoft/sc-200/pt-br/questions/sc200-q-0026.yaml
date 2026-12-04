@@ -1,0 +1,16 @@
+id: sc200-q-0026
+exam: sc-200
+lang: pt-br
+scenario: "Uma regra de análise agendada cria um incidente para cada alerta, e os analistas recebem 200 incidentes quase idênticos para um mesmo ataque."
+question: "Qual configuração reduz isso?"
+options:
+  - { id: a, text: "Reduzir a gravidade da regra" }
+  - { id: b, text: "Excluir a regra" }
+  - { id: c, text: "Agrupamento de alertas nas configurações de incidente da regra" }
+  - { id: d, text: "Aumentar o período de busca retroativa da consulta" }
+explanation:
+  correct: "O agrupamento de alertas combina alertas relacionados em um único incidente, por exemplo, pela correspondência de entidades dentro de uma janela de tempo."
+  wrong:
+    a: "Continua com o mesmo número de incidentes."
+    b: "Perde a detecção."
+    d: "Pode gerar mais correspondências."

@@ -1,0 +1,16 @@
+id: ace-q-0021
+exam: gcp-ace
+lang: es
+scenario: "Los entornos deben crearse de forma idéntica en varias regiones, revisarse en pull requests e implementarse con estado e historial administrados."
+question: "¿Qué enfoque encaja mejor?"
+options:
+  - { id: a, text: "Configuraciones de Terraform implementadas con Infrastructure Manager" }
+  - { id: b, text: "Hacer clic en la consola con una lista de verificación" }
+  - { id: c, text: "Copiar comandos de gcloud de una wiki" }
+  - { id: d, text: "El historial de Cloud Shell" }
+explanation:
+  correct: "Infrastructure Manager ejecuta implementaciones de Terraform como servicio administrado, con estado e historial, y el código vive en el control de versiones."
+  wrong:
+    b: "No es repetible."
+    c: "Propenso a errores y sin estado."
+    d: "No es infraestructura como código."

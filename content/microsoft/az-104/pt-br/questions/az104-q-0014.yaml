@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: pt-br
+scenario: "Vários tokens SAS de serviço foram emitidos para um contêiner, e a empresa precisa conseguir revogá-los rapidamente, sem rotacionar as chaves da conta."
+question: "Em que os tokens devem se basear?"
+options:
+  - { id: a, text: "Uma SAS de conta" }
+  - { id: b, text: "Diretamente a chave de acesso" }
+  - { id: c, text: "Uma política de acesso armazenada no contêiner" }
+  - { id: d, text: "Um bloqueio de recurso" }
+explanation:
+  correct: "Uma SAS de serviço vinculada a uma política de acesso armazenada pode ser revogada alterando ou excluindo a política."
+  wrong:
+    a: "A SAS de conta não pode usar políticas de acesso armazenadas."
+    b: "A revogação exigiria a rotação da chave."
+    d: "Bloqueios não afetam a SAS."

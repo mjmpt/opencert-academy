@@ -1,0 +1,16 @@
+id: az305-q-0051
+exam: az-305
+lang: es
+scenario: "Una empresa debe decidir, para cada una de sus 300 cargas de trabajo, si retirarla, redespliegarla tal cual (rehost), replataformarla o reemplazarla."
+question: "¿Qué marco guía esta decisión?"
+options:
+  - { id: a, text: "Solo Azure Well-Architected Framework" }
+  - { id: b, text: "ITIL" }
+  - { id: c, text: "Microsoft Cloud Adoption Framework for Azure (metodología de migración)" }
+  - { id: d, text: "OWASP Top 10" }
+explanation:
+  correct: "El CAF cubre la estrategia, la planificación, la preparación y los enfoques de migración para un conjunto de sistemas."
+  wrong:
+    a: "Revisa la calidad de las cargas de trabajo, no la estrategia de migración de cada una."
+    b: "Es gestión de servicios."
+    d: "Son riesgos de seguridad web."

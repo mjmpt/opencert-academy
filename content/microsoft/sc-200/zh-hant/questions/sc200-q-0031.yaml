@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: zh-hant
+scenario: "由於認證外洩以及來自匿名 IP 的登入，Microsoft Entra ID Protection 將某位使用者標記為高風險。"
+question: "最佳的首要補救措施為何？"
+options:
+  - { id: a, text: "要求安全地變更密碼並撤銷工作階段，然後確認或解除該風險" }
+  - { id: b, text: "因為已啟用 MFA 而予以忽略" }
+  - { id: c, text: "刪除該使用者" }
+  - { id: d, text: "將該 IP 新增至活頁簿" }
+explanation:
+  correct: "針對已遭入侵的身分識別，請重設密碼、撤銷重新整理權杖，並檢閱風險偵測與登入記錄。"
+  wrong:
+    b: "外洩的認證仍必須變更密碼。"
+    c: "過於激烈且會中斷調查。"
+    d: "無法達到補救效果。"

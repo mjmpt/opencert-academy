@@ -1,0 +1,31 @@
+id: sp8-q-0110
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a vendor breach, a company learned that it could not request the vendor's audit reports or inspect its controls."
+question: "Which contract term would have prevented this gap?"
+options:
+  - { id: a, text: "Non-disclosure agreement" }
+  - { id: b, text: "Statement of work" }
+  - { id: c, text: "Business partners agreement" }
+  - { id: d, text: "Right-to-audit clause" }
+answer: [d]
+explanation:
+  correct: "A right-to-audit clause lets the customer audit the vendor or require evidence of its controls."
+  wrong:
+    a: "An NDA protects confidentiality."
+    b: "A SOW lists tasks and deliverables."
+    c: "It covers partner duties, not audit access."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-25
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

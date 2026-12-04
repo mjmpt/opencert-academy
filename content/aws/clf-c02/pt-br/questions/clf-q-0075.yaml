@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: pt-br
+scenario: "Uma empresa de jogos roda servidores de jogo UDP em duas Regiões. Os jogadores precisam de dois endereços IP fixos para liberar em seus firewalls, e o tráfego deve usar a rede da AWS para alcançar a Região saudável mais próxima."
+question: "Qual serviço se aplica?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Roteamento por latência do Amazon Route 53" }
+  - { id: d, text: "Peering de VPC" }
+explanation:
+  correct: "O Global Accelerator oferece endereços IP estáticos e roteia tráfego TCP e UDP pela rede global da AWS até o endpoint saudável mais próximo."
+  wrong:
+    a: "O CloudFront armazena conteúdo HTTP em cache; ele não oferece IPs anycast estáticos para tráfego UDP de jogos."
+    c: "O roteamento por DNS não oferece IPs fixos que atendam às duas Regiões."
+    d: "O peering conecta VPCs entre si."

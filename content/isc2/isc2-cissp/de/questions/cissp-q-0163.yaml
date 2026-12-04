@@ -1,0 +1,16 @@
+id: cissp-q-0163
+exam: isc2-cissp
+lang: de
+scenario: "Tester erhalten vor einem Penetrationstest vollständige Netzwerkdiagramme, Quellcode und Administratorkonten."
+question: "Um welche Art von Test handelt es sich?"
+options:
+  - { id: a, text: "Black-Box-Test" }
+  - { id: b, text: "Gray-Box-Test" }
+  - { id: c, text: "White-Box-Test" }
+  - { id: d, text: "Blindes Red Team" }
+explanation:
+  correct: "Bei einem White-Box-Test (vollständiges Wissen) erhalten die Tester umfassende Informationen, was in der verfügbaren Zeit die gründlichste Abdeckung ermöglicht."
+  wrong:
+    a: "Tester beginnen ohne Vorwissen."
+    b: "Nur Teilwissen."
+    d: "Verteidiger und Tester verfügen über kaum Informationen."

@@ -1,0 +1,16 @@
+id: ccsp-q-0005
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家 SaaS 供应商提供了 ISO/IEC 27001 证书，但其范围未包含拟托管客户数据的数据中心。"
+question: "安全经理应当怎么做？"
+options:
+  - { id: a, text: "将该证书作为充分证据予以接受" }
+  - { id: b, text: "要求提供覆盖实际服务与位置的证据，或将其视为差距" }
+  - { id: c, text: "改为索要 FIPS 140 证书" }
+  - { id: d, text: "忽视所有认证" }
+explanation:
+  correct: "保证报告仅在其覆盖范围内有效；务必核对服务、位置与日期。"
+  wrong:
+    a: "该范围并未覆盖实际使用的服务。"
+    c: "其覆盖的是密码模块，而非运营管理。"
+    d: "独立证据具有重要价值。"

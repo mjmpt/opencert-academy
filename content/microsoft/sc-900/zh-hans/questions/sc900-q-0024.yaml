@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: zh-hans
+scenario: "一家公司希望为其位于 Azure 和 AWS 中的服务器、存储账户和 SQL 数据库提供威胁检测。"
+question: "应在 Microsoft Defender for Cloud 中启用什么？"
+options:
+  - { id: a, text: "仅基础 CSPM" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "针对这些工作负载的 Defender 计划（云工作负载保护）" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Defender 计划为服务器、存储、数据库等增加带有威胁检测和警报的工作负载保护。"
+  wrong:
+    a: "仅发现错误配置，但不检测针对工作负载的攻击。"
+    b: "用于记录 Microsoft 365 活动。"
+    d: "用于管理员访问。"

@@ -1,0 +1,16 @@
+id: cc-q-0065
+exam: isc2-cc
+lang: de
+scenario: "Eine Organisation sucht eine freiwillige Struktur von Ergebnissen unter Govern, Identify, Protect, Detect, Respond und Recover."
+question: "Was sollte sie verwenden?"
+options:
+  - { id: a, text: "Eine Verordnung" }
+  - { id: b, text: "Das NIST Cybersecurity Framework" }
+  - { id: c, text: "Eine Verfahrensanweisung" }
+  - { id: d, text: "Eine Access Control List" }
+explanation:
+  correct: "Das NIST Cybersecurity Framework (CSF) gliedert Cybersicherheitsergebnisse in sechs Funktionen."
+  wrong:
+    a: "Eine Verordnung ist eine verbindliche Rechtsvorschrift."
+    c: "Eine Verfahrensanweisung beschreibt einzelne Arbeitsschritte."
+    d: "Eine Access Control List legt Berechtigungen auf Objekten fest."

@@ -1,0 +1,22 @@
+id: clf-q-0044
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Um serviço de pedidos envia cada pedido para um serviço de cobrança. Quando a cobrança
+  fica lenta, pedidos se perdem. A equipe quer que os pedidos esperem com segurança até a
+  cobrança conseguir processá-los.
+question: >
+  Qual serviço atende?
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: >
+    O SQS é uma fila de mensagens. Os pedidos esperam na fila até o serviço de cobrança
+    retirá-los, o que desacopla os dois serviços.
+  wrong:
+    a: "O SNS envia mensagens aos assinantes na hora e não as guarda para um consumidor lento."
+    b: "O SES envia e-mails."
+    c: "O X-Ray rastreia requisições para achar componentes lentos; ele não guarda mensagens."

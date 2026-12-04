@@ -1,0 +1,16 @@
+id: aif-q-0027
+exam: aif-c01
+lang: zh-hans
+scenario: "一家新闻机构希望使用一种自动指标，将机器翻译结果与参考译文进行比较。"
+question: "哪种指标是专为翻译设计的？"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "召回率（Recall）" }
+  - { id: d, text: "延迟" }
+explanation:
+  correct: "BLEU 将输出中的 n-gram 与参考译文进行比较，是一种标准的翻译指标。"
+  wrong:
+    b: "ROUGE 主要用于摘要任务。"
+    c: "召回率是一种分类指标。"
+    d: "延迟衡量的是速度。"

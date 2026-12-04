@@ -1,0 +1,31 @@
+id: netp-q-0053
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company deploys Wi-Fi 6E to use the 6 GHz band."
+question: "Which security requirement applies in 6 GHz?"
+options:
+  - { id: a, text: "WEP is allowed" }
+  - { id: b, text: "WPA2-Personal only" }
+  - { id: c, text: "WPA3 (or Enhanced Open) is required" }
+  - { id: d, text: "No security is allowed" }
+answer: [c]
+explanation:
+  correct: "The Wi-Fi Alliance requires WPA3 or Enhanced Open for 6 GHz operation."
+  wrong:
+    a: "Never."
+    b: "Not enough in 6 GHz."
+    d: "Not true."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi 6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

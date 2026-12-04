@@ -1,0 +1,16 @@
+id: saa-q-0060
+exam: saa-c03
+lang: pt-br
+scenario: "Centenas de instâncias Linux precisam de um sistema de arquivos POSIX compartilhado que cresce automaticamente."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "EBS gp3" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "Instance store" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "O EFS é um sistema de arquivos NFS compartilhado e elástico."
+  wrong:
+    a: "Na maioria dos casos, fica anexado a uma única instância."
+    b: "É armazenamento de arquivamento."
+    c: "É efêmero e local."

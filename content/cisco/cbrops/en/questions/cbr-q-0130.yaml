@@ -1,0 +1,31 @@
+id: cbr-q-0130
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The SOC needs to see whether a host sent data to an IP last month. Only NetFlow is kept that long."
+question: "What can NetFlow tell the analyst?"
+options:
+  - { id: a, text: "The exact files sent" }
+  - { id: b, text: "The email subject lines" }
+  - { id: c, text: "The user's password" }
+  - { id: d, text: "Times, addresses, ports, protocol and bytes transferred" }
+answer: [d]
+explanation:
+  correct: "Transactional flow data records who talked to whom, when and how much, but not the content."
+  wrong:
+    a: "Needs payload."
+    b: "Not in flow data."
+    c: "Not in flow data."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) protocol"
+    checked: 2026-11-25
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

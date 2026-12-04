@@ -1,0 +1,16 @@
+id: cissp-q-0052
+exam: isc2-cissp
+lang: de
+scenario: "Ein Designteam muss entscheiden, ob die Tür eines Serverraums bei einem Feueralarm verriegelt bleibt oder sich öffnet, wenn Personen eingeschlossen sein könnten."
+question: "Was hat Priorität?"
+options:
+  - { id: a, text: "Schutz von Assets" }
+  - { id: b, text: "Kosten" }
+  - { id: c, text: "Auditfeststellungen" }
+  - { id: d, text: "Schutz von Menschenleben (Life Safety)" }
+explanation:
+  correct: "Die Sicherheit von Menschen hat bei der Gestaltung von Einrichtungen stets oberste Priorität."
+  wrong:
+    a: "Nicht vor dem Schutz von Menschenleben."
+    b: "Nicht vor dem Schutz von Menschenleben."
+    c: "Nicht vor dem Schutz von Menschenleben."

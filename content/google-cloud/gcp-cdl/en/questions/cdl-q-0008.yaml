@@ -1,0 +1,30 @@
+id: cdl-q-0008
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A supermarket uses purchase data collected through its own loyalty-card program."
+question: "What type of data is this?"
+options:
+  - { id: a, text: "Third-party data" }
+  - { id: b, text: "Second-party data" }
+  - { id: c, text: "First-party data" }
+  - { id: d, text: "Unstructured data" }
+answer: [c]
+explanation:
+  correct: "First-party data is collected directly by the organization from its own customers."
+  wrong:
+    a: "Third-party data comes from outside sources with no direct relationship."
+    b: "Second-party data is another company's first-party data shared with you."
+    d: "Purchase records in tables are structured."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

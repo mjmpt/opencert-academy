@@ -1,0 +1,16 @@
+id: a85-q-0045
+exam: hpe6-a85
+lang: es
+scenario: "Un sitio no tiene DHCP en la red de gestión y aplica reglas estrictas de firewall de salida."
+question: "¿Cómo se pueden incorporar los switches?"
+options:
+  - { id: a, text: "Configurar una IP de gestión estática y la dirección de la plataforma mediante la consola o configuración local" }
+  - { id: b, text: "ZTP seguirá funcionando sin cambios" }
+  - { id: c, text: "Usar 802.1X en el uplink" }
+  - { id: d, text: "Habilitar Telnet" }
+explanation:
+  correct: "La incorporación local o por consola es la alternativa cuando faltan los requisitos previos de ZTP."
+  wrong:
+    b: "Necesita DHCP y acceso saliente."
+    c: "No está relacionado."
+    d: "Inseguro y no relacionado."

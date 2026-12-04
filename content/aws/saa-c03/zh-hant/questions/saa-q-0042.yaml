@@ -1,0 +1,16 @@
+id: saa-q-0042
+exam: saa-c03
+lang: zh-hant
+scenario: "許多 EC2 執行個體的平均 CPU 使用率僅為 8%。團隊希望根據數據獲得縮小執行個體類型的建議。"
+question: "哪一項服務可以提供協助？"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+explanation:
+  correct: "Compute Optimizer 會分析使用率並建議最適規模的執行個體類型。"
+  wrong:
+    a: "提供合規報告。"
+    b: "提供漏洞掃描。"
+    c: "提供 DDoS 防護。"

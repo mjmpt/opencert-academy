@@ -1,0 +1,16 @@
+id: dva-q-0045
+exam: dva-c02
+lang: pt-br
+scenario: "Cinco funções Lambda compartilham a mesma biblioteca utilitária interna, e a equipe quer atualizá-la uma única vez para todas as funções empacotadas em zip."
+question: "O que eles devem usar?"
+options:
+  - { id: a, text: "Imagens de contêiner para cada função" }
+  - { id: b, text: "Um bucket do S3 do qual as funções baixam a biblioteca na inicialização" }
+  - { id: c, text: "Variáveis de ambiente" }
+  - { id: d, text: "Uma layer do Lambda" }
+explanation:
+  correct: "Uma layer é um arquivo versionado montado nas funções, o que compartilha código entre as funções empacotadas em zip."
+  wrong:
+    a: "Possível, mas mais pesado do que o necessário, e as layers não se aplicariam."
+    b: "Adiciona tempo de cold start e pontos de falha."
+    c: "Guardam configuração, não código."

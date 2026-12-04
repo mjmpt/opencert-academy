@@ -1,0 +1,31 @@
+id: cissp-q-0111
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.14]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Cameras cover the entrance but nobody watches them, and recordings last 48 hours."
+question: "What do cameras provide in this setup?"
+options:
+  - { id: a, text: "Deterrence and later detection, but not prevention" }
+  - { id: b, text: "Prevention of entry" }
+  - { id: c, text: "Authentication of visitors" }
+  - { id: d, text: "Fire suppression" }
+answer: [a]
+explanation:
+  correct: "CCTV deters and supports detection and investigation; retention and monitoring determine its value."
+  wrong:
+    b: "Cameras do not physically stop entry."
+    c: "They do not authenticate."
+    d: "Unrelated."
+sources:
+  - url: https://www.cisa.gov/topics/physical-security
+    title: "Physical Security (CISA)"
+    checked: 2026-11-23
+    expect: ["physical security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

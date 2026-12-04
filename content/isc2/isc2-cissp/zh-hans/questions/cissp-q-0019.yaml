@@ -1,0 +1,16 @@
+id: cissp-q-0019
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在设计评审中，团队将威胁列为：欺骗、篡改、抵赖、信息泄露、拒绝服务和权限提升。"
+question: "他们使用的是哪一种方法？"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "攻击树" }
+  - { id: d, text: "STRIDE" }
+explanation:
+  correct: "STRIDE 将威胁划分为这六个类别。"
+  wrong:
+    a: "PASTA 是一种以风险为中心的七阶段方法。"
+    b: "DREAD 用于对威胁评分。"
+    c: "攻击树用于建模达成某一目标的路径。"

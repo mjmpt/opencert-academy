@@ -1,0 +1,16 @@
+id: aif-q-0079
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司的 AI 應用程式在容器與 Lambda 函式中執行。資訊安全團隊需要自動探索這些元件中的軟體弱點。"
+question: "哪個 AWS 服務符合需求？"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Inspector 是針對 EC2、容器映像與 Lambda 函式的自動化弱點管理服務。"
+  wrong:
+    b: "CloudTrail 記錄 API 活動，而不是套件弱點。"
+    c: "Guardrails 過濾模型的輸入與輸出。"
+    d: "Artifact 提供合規報告。"

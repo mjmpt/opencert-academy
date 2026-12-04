@@ -1,0 +1,16 @@
+id: cissp-q-0015
+exam: isc2-cissp
+lang: es
+scenario: "Un administrador de sistemas presenta su dimisión y se sabe que está descontento."
+question: "¿Cuál es el MEJOR momento para desactivar el acceso del administrador?"
+options:
+  - { id: a, text: "A las 17:00 de su último día laborable" }
+  - { id: b, text: "Una semana después de que se marche" }
+  - { id: c, text: "Cuando llegue la próxima revisión de accesos" }
+  - { id: d, text: "En el momento en que se le informe o presente su dimisión, o antes, coordinado con RR. HH." }
+explanation:
+  correct: "En las salidas de alto riesgo, el acceso se retira en el momento del aviso, en coordinación con RR. HH., para limitar el riesgo de sabotaje."
+  wrong:
+    a: "Un administrador descontento puede causar daños antes de esa hora."
+    b: "Demasiado tarde."
+    c: "Las revisiones son periódicas, no están desencadenadas por un evento."

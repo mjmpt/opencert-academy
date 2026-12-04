@@ -1,0 +1,16 @@
+id: netp-q-0040
+exam: netplus
+lang: de
+scenario: "Zwei Unternehmen tauschen Routen zwischen ihren eigenen autonomen Systemen im Internet aus."
+question: "Welches Protokoll wird verwendet?"
+options:
+  - { id: a, text: "RIP" }
+  - { id: b, text: "OSPF" }
+  - { id: c, text: "EIGRP" }
+  - { id: d, text: "BGP" }
+explanation:
+  correct: "BGP ist das Exterior Gateway Protocol, das Routen zwischen autonomen Systemen austauscht."
+  wrong:
+    a: "Kleine interne Netzwerke."
+    b: "Interior Gateway Protocol."
+    c: "Internes Protokoll."

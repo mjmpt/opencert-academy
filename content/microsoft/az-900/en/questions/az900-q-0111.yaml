@@ -1,0 +1,31 @@
+id: az900-q-0111
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainer contrasts public and private endpoints."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "A public endpoint is reachable over the internet; a private endpoint uses a private IP inside a virtual network" }
+  - { id: b, text: "Both are only reachable from the internet" }
+  - { id: c, text: "Private endpoints are only for VMs" }
+  - { id: d, text: "Public endpoints cannot use HTTPS" }
+answer: [a]
+explanation:
+  correct: "Private endpoints bring PaaS services into your virtual network with a private IP address."
+  wrong:
+    b: "Private endpoints are not."
+    c: "They are for PaaS services too."
+    d: "They can."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    title: "What is a private endpoint? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["private endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

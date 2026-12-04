@@ -1,0 +1,16 @@
+id: aif-q-0077
+exam: aif-c01
+lang: ko
+scenario: "RAG 어시스턴트가 가끔 검색된 문서에 없는 용량 수치를 덧붙입니다. 팀은 출처 단락으로 뒷받침되지 않는 응답을 차단하고 싶어 합니다."
+question: "이 문제를 가장 직접적으로 해결하는 통제는 무엇입니까?"
+options:
+  - { id: a, text: "S3 버킷에 대한 Amazon Macie 검사" }
+  - { id: b, text: "더 높은 temperature" }
+  - { id: c, text: "AWS Trusted Advisor 점검" }
+  - { id: d, text: "Amazon Bedrock Guardrails의 컨텍스트 그라운딩 검사와 그라운딩 임계값" }
+explanation:
+  correct: "컨텍스트 그라운딩 검사는 응답이 출처에 근거하는지, 질문과 관련이 있는지 점수화하며, 설정한 임계값보다 낮은 응답을 차단합니다."
+  wrong:
+    a: "Macie는 민감한 데이터를 찾으며, 뒷받침되지 않은 답변을 찾지 않습니다."
+    b: "Temperature를 높이면 변동과 위험이 커집니다."
+    c: "Trusted Advisor는 계정의 모범 사례를 점검합니다."

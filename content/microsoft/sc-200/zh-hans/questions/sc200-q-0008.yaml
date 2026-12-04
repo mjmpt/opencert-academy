@@ -1,0 +1,16 @@
+id: sc200-q-0008
+exam: sc-200
+lang: zh-hans
+scenario: "当钓鱼事件被创建时，SOC 希望向 Teams 频道发布消息，并在第三方邮件网关中阻止发件人域。"
+question: "哪项 Sentinel 功能可以执行这些操作？"
+options:
+  - { id: a, text: "分析规则" }
+  - { id: b, text: "工作簿" }
+  - { id: c, text: "狩猎查询" }
+  - { id: d, text: "由自动化规则运行的剧本（Logic Apps 工作流）" }
+explanation:
+  correct: "剧本是调用 Teams 和第三方 API 等连接器的 Logic Apps 工作流；自动化规则可以触发它们。"
+  wrong:
+    a: "用于创建警报和事件。"
+    b: "用于可视化数据。"
+    c: "用于搜索数据。"

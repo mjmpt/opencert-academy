@@ -1,0 +1,31 @@
+id: az305-q-0035
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users sometimes overwrite or delete blobs by mistake and need to restore them within 14 days."
+question: "Which features should you recommend?"
+options:
+  - { id: a, text: "Archive tier" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Blob soft delete and versioning, or operational backup for blobs" }
+  - { id: d, text: "A CDN" }
+answer: [c]
+explanation:
+  correct: "Soft delete and versioning keep deleted or overwritten data for a retention period; operational backup builds on them."
+  wrong:
+    a: "Cost tier, not protection."
+    b: "Protects against zone failure, not user mistakes."
+    d: "Content delivery."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview
+    title: "Overview of Azure Blobs backup (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["blob"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

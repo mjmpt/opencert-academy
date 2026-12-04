@@ -1,0 +1,16 @@
+id: az900-q-0098
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa quer faturas separadas para suas divisões de varejo e de atacado no Azure."
+question: "Qual é a forma mais simples?"
+options:
+  - { id: a, text: "Bloqueios de recursos separados" }
+  - { id: b, text: "Assinaturas separadas para cada divisão" }
+  - { id: c, text: "Zonas de disponibilidade separadas" }
+  - { id: d, text: "Tenants do Entra ID separados para cada VM" }
+explanation:
+  correct: "As assinaturas são um limite de cobrança; cada uma tem sua própria fatura e seus relatórios de custo."
+  wrong:
+    a: "Os bloqueios não afetam a cobrança."
+    c: "É resiliência física, não cobrança."
+    d: "Desnecessário e no nível errado."

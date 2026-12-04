@@ -1,0 +1,16 @@
+id: cc-q-0109
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司租用虚拟机，并自行负责为虚拟机上的操作系统安装补丁。"
+question: "这属于哪种云服务模型？"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "社区云" }
+explanation:
+  correct: "在 IaaS 模型中，客户负责管理操作系统及以上的层级。"
+  wrong:
+    a: "在 SaaS 模型中，云服务商负责运行并维护应用程序。"
+    c: "在 PaaS 模型中，云服务商负责管理底层操作系统。"
+    d: "社区云属于云部署模型，而非服务模型。"

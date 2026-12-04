@@ -1,0 +1,42 @@
+id: az900-q-0037
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A retail company has 12 teams that each deploy resources in Azure. The
+  security manager wants every new storage account to block public access and
+  every VM to be created from approved settings, without checking each
+  deployment by hand.
+question: >
+  Which cloud benefit addresses this need?
+options:
+  - { id: a, text: "Security and governance, through templates and policies applied everywhere" }
+  - { id: b, text: "High availability, through availability zones" }
+  - { id: c, text: "Scalability, through scale sets" }
+  - { id: d, text: "The consumption-based model, through pay-as-you-go pricing" }
+answer: [a]
+explanation:
+  correct: >
+    The cloud lets you define standards once and apply them to every deployment.
+    Templates deploy resources the same way each time, and policies block or
+    report settings that break company rules.
+  wrong:
+    b: Availability zones keep a service running through a datacenter failure. They do not enforce settings.
+    c: Scale sets add and remove VM instances. They do not check that settings follow company rules.
+    d: Pay-as-you-go changes how you pay, not whether deployments meet security standards.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["governance"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

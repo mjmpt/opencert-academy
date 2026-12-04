@@ -1,0 +1,16 @@
+id: cdl-q-0027
+exam: gcp-cdl
+lang: fr
+scenario: "Un gestionnaire d'actifs agréé exige une configuration précise de Windows Server et un contrôle total du système d'exploitation."
+question: "Quel produit Google Cloud convient ?"
+options:
+  - { id: a, text: "Compute Engine" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Firestore" }
+  - { id: d, text: "Looker" }
+explanation:
+  correct: "Compute Engine exécute des machines virtuelles avec un contrôle total du système d'exploitation et des logiciels."
+  wrong:
+    b: "Cloud Run exécute des conteneurs sans contrôle du système d'exploitation."
+    c: "Firestore est une base de données."
+    d: "Looker est de la BI."

@@ -1,0 +1,16 @@
+id: az900-q-0138
+exam: az-900
+lang: it
+scenario: "Un responsabile chiede perché la difesa in profondità utilizzi diversi livelli."
+question: "Qual è lo scopo principale?"
+options:
+  - { id: a, text: "Ridurre i costi di fatturazione" }
+  - { id: b, text: "Sostituire i controlli di identità" }
+  - { id: c, text: "Rendere sufficiente un unico firewall" }
+  - { id: d, text: "Rallentare o bloccare un attaccante nel caso in cui un livello fallisca" }
+explanation:
+  correct: "Ogni livello protegge il successivo, in modo che un singolo errore non esponga i dati."
+  wrong:
+    a: "Non è l'obiettivo."
+    b: "L'identità è uno dei livelli."
+    c: "Esattamente il contrario."

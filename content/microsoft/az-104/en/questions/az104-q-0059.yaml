@@ -1,0 +1,31 @@
+id: az104-q-0059
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Alerts fire every month during the planned patch window and wake the on-call engineer."
+question: "What is the best fix?"
+options:
+  - { id: a, text: "Delete the alert rules" }
+  - { id: b, text: "Remove the action group from all rules" }
+  - { id: c, text: "Create an alert processing rule that suppresses notifications during the window" }
+  - { id: d, text: "Lower the alert severity" }
+answer: [c]
+explanation:
+  correct: "Alert processing rules suppress or modify actions at scale for a schedule."
+  wrong:
+    a: "Loses monitoring."
+    b: "Silences alerts permanently."
+    d: "Still notifies."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules
+    title: "Alert processing rules (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["processing rule"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

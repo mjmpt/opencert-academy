@@ -1,0 +1,31 @@
+id: pca-q-0063
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance struggles with variable monthly cloud costs and cannot see which team spends what."
+question: "What should the architect implement?"
+options:
+  - { id: a, text: "Annual hardware purchases" }
+  - { id: b, text: "Labels, billing export to BigQuery, budgets with alerts and regular FinOps reviews" }
+  - { id: c, text: "One shared budget without labels" }
+  - { id: d, text: "Ban new projects" }
+answer: [b]
+explanation:
+  correct: "Cost allocation and budgets make OpEx visible and predictable."
+  wrong:
+    a: "Not cloud."
+    c: "No ownership."
+    d: "Blocks the business."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Budgets and budget alerts"
+    checked: 2026-11-24
+    expect: ["budget"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0002
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "客户必须能够从 SaaS 提供商处退出，以可用格式带走全部数据，并在事后获得已删除的确认。"
+question: "这描述了哪一项云考量因素？"
+options:
+  - { id: a, text: "互操作性" }
+  - { id: b, text: "弹性" }
+  - { id: c, text: "可逆性" }
+  - { id: d, text: "多租户" }
+explanation:
+  correct: "可逆性涵盖在服务结束时从提供商处取回数据并将其清除。"
+  wrong:
+    a: "与其他系统协同工作。"
+    b: "扩展容量。"
+    d: "共享基础设施。"

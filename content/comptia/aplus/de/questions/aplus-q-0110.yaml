@@ -1,0 +1,16 @@
+id: aplus-q-0110
+exam: aplus
+lang: de
+scenario: "Der PC eines Lehrers erfüllt die Windows 11-Anforderungen und enthält Daten und Anwendungen, die erhalten bleiben müssen."
+question: "Welche Methode passt?"
+options:
+  - { id: a, text: "In-Place-Upgrade nach einer Datensicherung" }
+  - { id: b, text: "Saubere Installation (Clean Install)" }
+  - { id: c, text: "Formatieren und Neuinstallieren" }
+  - { id: d, text: "PXE-Image-Bereitstellung" }
+explanation:
+  correct: "In-Place-Upgrades behalten Apps, Einstellungen und Dateien bei."
+  wrong:
+    b: "Entfernt Apps und Daten."
+    c: "Entfernt Daten."
+    d: "Ersetzt alles vollständig."

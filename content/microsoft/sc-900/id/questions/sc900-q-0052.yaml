@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: id
+scenario: "Situs web publik menghadapi upaya injeksi SQL dan skrip lintas situs (cross-site scripting)."
+question: "Layanan Azure manakah yang dirancang untuk memblokir hal ini pada lapisan HTTP?"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "Network security groups" }
+  - { id: c, text: "Web Application Firewall pada Application Gateway atau Front Door" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "WAF menggunakan aturan terkelola terhadap eksploitasi web umum."
+  wrong:
+    a: "Banjir volumetrik dan protokol."
+    b: "Penyaringan Lapisan 3 dan 4."
+    d: "Akses admin."

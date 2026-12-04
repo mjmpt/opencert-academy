@@ -1,0 +1,16 @@
+id: cc-q-0056
+exam: isc2-cc
+lang: zh-hans
+scenario: "一位经理否认批准过某笔付款，但系统显示该操作附有使用其私钥生成的数字签名。"
+question: "数字签名提供了哪项属性？"
+options:
+  - { id: a, text: "不可否认性" }
+  - { id: b, text: "可用性" }
+  - { id: c, text: "匿名性" }
+  - { id: d, text: "机密性" }
+explanation:
+  correct: "与个人密钥绑定的数字签名加上防篡改记录共同支持不可否认性。"
+  wrong:
+    b: "可用性关注在需要时能否访问系统。"
+    c: "数字签名恰恰能够确定身份，而非匿名。"
+    d: "数字签名不会隐藏消息内容。"

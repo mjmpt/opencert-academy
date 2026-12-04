@@ -1,0 +1,31 @@
+id: a85-q-0059
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team keeps admin passwords in the network diagram file for convenience."
+question: "What is the best practice?"
+options:
+  - { id: a, text: "Keep them there but hide the layer" }
+  - { id: b, text: "Email them to the team" }
+  - { id: c, text: "Print them in the closet" }
+  - { id: d, text: "Store credentials in a password vault and reference the entry in documents" }
+answer: [d]
+explanation:
+  correct: "Secrets belong in a vault with access control and logging."
+  wrong:
+    a: "Still exposed."
+    b: "Insecure."
+    c: "Insecure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

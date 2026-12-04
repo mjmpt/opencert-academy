@@ -1,0 +1,16 @@
+id: sc200-q-0052
+exam: sc-200
+lang: fr
+scenario: "Une requête de chasse joint une grande table de processus à une grande table réseau et expire."
+question: "Quelle est la meilleure optimisation ?"
+options:
+  - { id: a, text: "Supprimer le filtre temporel" }
+  - { id: b, text: "Utiliser search *" }
+  - { id: c, text: "Ajouter davantage de colonnes des deux côtés" }
+  - { id: d, text: "Filtrer les deux côtés par temps et conditions, et projeter les colonnes nécessaires avant la jointure" }
+explanation:
+  correct: "Réduire le nombre de lignes et de colonnes avant une jointure rend la requête plus rapide et évite les limites."
+  wrong:
+    a: "Fait analyser davantage de données."
+    b: "Analyse tout."
+    c: "Alourdit la jointure."

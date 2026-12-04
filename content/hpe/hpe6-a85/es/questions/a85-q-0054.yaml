@@ -1,0 +1,16 @@
+id: a85-q-0054
+exam: hpe6-a85
+lang: es
+scenario: "Un sistema de monitorización consulta los contadores de los switches usando la community string \"public\"."
+question: "¿Cuál es la mejora recomendada?"
+options:
+  - { id: a, text: "Cambiarla a \"private\"" }
+  - { id: b, text: "Usar SNMPv3 con autenticación y cifrado" }
+  - { id: c, text: "Dejar de monitorizar" }
+  - { id: d, text: "Usar Telnet en su lugar" }
+explanation:
+  correct: "SNMPv3 añade autenticación y cifrado."
+  wrong:
+    a: "Sigue siendo texto plano."
+    c: "Se pierde la visibilidad."
+    d: "Es inseguro."

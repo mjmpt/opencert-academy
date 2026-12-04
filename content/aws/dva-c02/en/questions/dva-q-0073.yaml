@@ -1,0 +1,31 @@
+id: dva-q-0073
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legacy application writes \"ERROR\" lines to a log group. The team cannot change the code but wants an alarm on errors."
+question: "What should they create?"
+options:
+  - { id: a, text: "An X-Ray sampling rule" }
+  - { id: b, text: "An EMF log format" }
+  - { id: c, text: "A Logs Insights saved query" }
+  - { id: d, text: "A metric filter on the log group, then an alarm on the metric" }
+answer: [d]
+explanation:
+  correct: "Metric filters turn matching log events into a metric without code changes, and alarms can watch that metric."
+  wrong:
+    a: "Applies to traces, not existing logs."
+    b: "Needs code changes."
+    c: "Runs on demand, does not create alarms by itself."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+    title: "Creating metrics from log events using filters"
+    checked: 2026-11-24
+    expect: ["metric filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

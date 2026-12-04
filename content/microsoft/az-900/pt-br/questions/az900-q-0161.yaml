@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: pt-br
+scenario: "O Advisor recomenda desligar uma VM que teve uso médio de CPU de 2% por duas semanas."
+question: "Qual categoria do Advisor é essa?"
+options:
+  - { id: a, text: "Custo" }
+  - { id: b, text: "Confiabilidade" }
+  - { id: c, text: "Segurança" }
+  - { id: d, text: "Excelência operacional" }
+explanation:
+  correct: "Redimensionar ou desligar recursos pouco usados é uma recomendação de custo."
+  wrong:
+    b: "Trata da continuidade."
+    c: "Trata das ameaças."
+    d: "Trata da eficiência dos processos."

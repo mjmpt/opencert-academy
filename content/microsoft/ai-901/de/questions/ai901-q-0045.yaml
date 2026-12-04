@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: de
+scenario: "Ein Versicherer möchte Rechnungsbeträge, Schadensnummern und Daten aus hochgeladenen PDFs in sein System übernehmen."
+question: "Um welche Workload handelt es sich?"
+options:
+  - { id: a, text: "Informationsextraktion" }
+  - { id: b, text: "Bildgenerierung" }
+  - { id: c, text: "Sprachsynthese" }
+  - { id: d, text: "Nur Agentic AI" }
+explanation:
+  correct: "Extraktion wandelt unstrukturierte Dokumente in strukturierte Felder um."
+  wrong:
+    b: "Erstellt Bilder."
+    c: "Erzeugt Audio."
+    d: "Für die Extraktion nicht erforderlich."

@@ -1,0 +1,16 @@
+id: sc200-q-0023
+exam: sc-200
+lang: de
+scenario: "Eine erweiterte Hunting-Abfrage in Defender XDR findet Geräte, auf denen eine umbenannte Kopie eines Tools für die Fernadministration lief. Das SOC möchte, dass die Abfrage regelmäßig läuft, Warnungen erzeugt und das Gerät isoliert."
+question: "Was sollte der Analyst erstellen?"
+options:
+  - { id: a, text: "Eine Sentinel-Arbeitsmappe" }
+  - { id: b, text: "Eine benutzerdefinierte Erkennungsregel aus der Abfrage mit einer Reaktionsmaßnahme, um das Gerät zu isolieren" }
+  - { id: c, text: "Eine ASR-Regel" }
+  - { id: d, text: "Eine Gerätegruppe" }
+explanation:
+  correct: "Benutzerdefinierte Erkennungsregeln führen Abfragen für erweitertes Hunting nach Zeitplan aus, erzeugen Warnungen und können Reaktionsmaßnahmen wie die Isolation ausführen."
+  wrong:
+    a: "Visualisiert nur Daten."
+    c: "ASR-Regeln sind feste Verhaltensweisen und keine eigenen Abfragen."
+    d: "Legt den Geltungsbereich für Geräte fest, erkennt aber nichts."

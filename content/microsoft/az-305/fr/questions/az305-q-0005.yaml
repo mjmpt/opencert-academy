@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: fr
+scenario: "L'équipe d'exploitation veut une alerte lorsque le processeur d'une machine virtuelle reste au-dessus de 90 pour cent pendant 15 minutes, avec un appel à l'ingénieur d'astreinte."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Un classeur Log Analytics" }
+  - { id: b, text: "Une règle d'alerte sur métrique Azure Monitor avec un groupe d'actions" }
+  - { id: c, text: "Une affectation Azure Policy" }
+  - { id: d, text: "Une règle de cycle de vie du stockage" }
+explanation:
+  correct: "Les règles d'alerte sur métriques évaluent les métriques sur une fenêtre de temps et appellent des groupes d'actions qui envoient des SMS, des courriels, des notifications push ou des webhooks."
+  wrong:
+    a: "Il visualise les données, il n'envoie pas d'appel."
+    c: "Il gouverne la configuration."
+    d: "Sans rapport avec ce besoin."

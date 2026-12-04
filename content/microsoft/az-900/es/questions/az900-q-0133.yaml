@@ -1,0 +1,16 @@
+id: az900-q-0133
+exam: az-900
+lang: es
+scenario: "Un desarrollador debe crear y administrar recursos en un grupo de recursos, pero no debe otorgar acceso a otros."
+question: "¿Qué rol integrado en ese grupo de recursos encaja?"
+options:
+  - { id: a, text: "Contributor" }
+  - { id: b, text: "Owner" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Contributor puede administrar los recursos, pero no puede asignar roles."
+  wrong:
+    b: "Puede otorgar acceso."
+    c: "No puede cambiar los recursos."
+    d: "Solo administra el acceso."

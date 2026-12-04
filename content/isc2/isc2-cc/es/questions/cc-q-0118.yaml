@@ -1,0 +1,16 @@
+id: cc-q-0118
+exam: isc2-cc
+lang: es
+scenario: "Una herramienta informa de que la configuración de un servidor ya no coincide con su línea base aprobada."
+question: "¿A qué práctica pertenece esto?"
+options:
+  - { id: a, text: "Recuperación tras un incidente" }
+  - { id: b, text: "Verificación de identidad" }
+  - { id: c, text: "Gestión de configuración (detección de desviaciones)" }
+  - { id: d, text: "Clasificación de datos" }
+explanation:
+  correct: "La gestión de configuración mantiene los sistemas en líneas base aprobadas."
+  wrong:
+    a: "Ocurre después de un incidente."
+    b: "Trata sobre personas."
+    d: "Trata sobre la sensibilidad de los datos."

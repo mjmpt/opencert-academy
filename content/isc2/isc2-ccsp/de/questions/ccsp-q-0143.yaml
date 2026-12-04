@@ -1,0 +1,16 @@
+id: ccsp-q-0143
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Einzelhändler plant den Einsatz cloudbasierter Gesichtserkennung auf Ladenkameras."
+question: "Was sollte er vor Beginn der Verarbeitung abschließen?"
+options:
+  - { id: a, text: "Nur einen Penetrationstest" }
+  - { id: b, text: "Eine Marketingkampagne" }
+  - { id: c, text: "Eine Datenschutz-Folgenabschätzung (DSFA)" }
+  - { id: d, text: "Nichts, sofern der Anbieter zertifiziert ist" }
+explanation:
+  correct: "Die DSGVO verlangt eine DSFA bei Verarbeitungen mit voraussichtlich hohem Risiko, etwa bei umfangreicher Verarbeitung biometrischer Daten."
+  wrong:
+    a: "Bewertet nicht das Datenschutzrisiko."
+    b: "Nicht relevant."
+    d: "Der Verantwortliche bleibt in der Pflicht."

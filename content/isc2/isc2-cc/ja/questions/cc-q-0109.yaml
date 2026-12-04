@@ -1,0 +1,16 @@
+id: cc-q-0109
+exam: isc2-cc
+lang: ja
+scenario: "ある企業が仮想マシンを賃借し、そのOSのパッチ適用を自社で行っています。"
+question: "これはどのクラウドサービスモデルですか。"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "コミュニティクラウド" }
+explanation:
+  correct: "IaaSでは、顧客がOSおよびそれより上位の層を管理します。"
+  wrong:
+    a: "プロバイダーがアプリケーションを運用します。"
+    c: "プロバイダーがOSを運用します。"
+    d: "配備モデルの一種です。"

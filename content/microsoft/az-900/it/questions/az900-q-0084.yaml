@@ -1,0 +1,16 @@
+id: az900-q-0084
+exam: az-900
+lang: it
+scenario: "Gli sviluppatori desiderano distribuire il codice Web senza dover gestire le patch del sistema operativo o il software del server Web."
+question: "Quale tipo di servizio risulta idoneo?"
+options:
+  - { id: a, text: "PaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "In sede (on-premises)" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "PaaS fornisce una piattaforma gestita in cui distribuire il codice, mentre il provider esegue il sistema operativo e il middleware."
+  wrong:
+    b: "Dovrebbero gestire il sistema operativo."
+    c: "Dovrebbero gestire ogni componente."
+    d: "Un'applicazione pronta all'uso, non una piattaforma per il loro codice."

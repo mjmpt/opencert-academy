@@ -1,0 +1,31 @@
+id: cissp-q-0081
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical finding cannot be fixed until next quarter because of a vendor dependency."
+question: "What is the BEST handling?"
+options:
+  - { id: a, text: "Hide it from the report" }
+  - { id: b, text: "Formal exception with compensating controls, risk owner acceptance and an expiry date" }
+  - { id: c, text: "Mark it fixed" }
+  - { id: d, text: "Let the tester decide" }
+answer: [b]
+explanation:
+  correct: "Exceptions need documented risk, compensating controls, acceptance by the owner and review dates."
+  wrong:
+    a: "Unethical and dangerous."
+    c: "False reporting."
+    d: "Not their authority."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+    title: "Vulnerability assessment (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0024
+exam: isc2-cc
+lang: zh-hans
+scenario: "一位安全负责人希望用一项指标来衡量团队在发现威胁后控制威胁的速度。"
+question: "哪项指标最符合要求？"
+options:
+  - { id: a, text: "平均故障间隔时间（MTBF）" }
+  - { id: b, text: "恢复点目标（RPO）" }
+  - { id: c, text: "已培训员工比例" }
+  - { id: d, text: "平均响应时间（MTTR）" }
+explanation:
+  correct: "平均响应时间（MTTR）衡量从发现威胁到完成遏制或解决所花费的时间。"
+  wrong:
+    a: "这是硬件的可靠性指标。"
+    b: "RPO 衡量可接受的数据丢失量。"
+    c: "该指标衡量安全意识培训的覆盖率。"

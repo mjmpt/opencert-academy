@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: zh-hans
+scenario: "在一次网络钓鱼活动之后，分析师必须找出所有仍然存有特定主题和附件名称邮件的邮箱。"
+question: "哪个工具适用？"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Graph 活动日志" }
+  - { id: c, text: "设备时间线" }
+  - { id: d, text: "Microsoft Purview eDiscovery 中使用关键字查询的内容搜索（Content search）" }
+explanation:
+  correct: "内容搜索可按关键字和条件在邮箱与站点中查找项目，并支持导出或清除工作流。"
+  wrong:
+    a: "记录操作行为，而非邮件内容。"
+    b: "记录 Graph API 请求。"
+    c: "记录设备事件。"

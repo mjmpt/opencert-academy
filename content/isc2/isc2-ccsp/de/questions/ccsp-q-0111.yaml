@@ -1,0 +1,16 @@
+id: ccsp-q-0111
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen plant einen Penetrationstest seiner eigenen Workloads, die auf einer öffentlichen IaaS-Plattform gehostet werden."
+question: "Was sollte es zuerst prüfen?"
+options:
+  - { id: a, text: "Nichts; die Workloads gehören dem Unternehmen" }
+  - { id: b, text: "Den Aktienkurs des Anbieters" }
+  - { id: c, text: "Die Penetrationstest-Richtlinie des Anbieters und die vereinbarten Rules of Engagement" }
+  - { id: d, text: "Ob andere Mandanten zustimmen" }
+explanation:
+  correct: "Anbieter veröffentlichen, welche Tests zulässig sind; deren Einhaltung verhindert Vertragsverstöße und Beeinträchtigungen geteilter Infrastruktur."
+  wrong:
+    a: "Die Bedingungen des Anbieters gelten weiterhin."
+    b: "Nicht relevant."
+    d: "Tests dürfen andere Mandanten überhaupt nicht berühren."

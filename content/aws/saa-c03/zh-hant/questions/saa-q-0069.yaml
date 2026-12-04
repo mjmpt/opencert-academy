@@ -1,0 +1,16 @@
+id: saa-q-0069
+exam: saa-c03
+lang: zh-hant
+scenario: "點擊流事件必須即時擷取，並由多個取用者依每個索引鍵的順序進行處理。"
+question: "哪一項服務最符合需求？"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "S3 批次上傳" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon SES" }
+explanation:
+  correct: "Kinesis Data Streams 為每個分片擷取有序記錄，以供多個取用者使用。"
+  wrong:
+    b: "非即時。"
+    c: "大量檔案傳輸。"
+    d: "電子郵件。"

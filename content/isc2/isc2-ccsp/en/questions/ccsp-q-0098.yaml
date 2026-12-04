@@ -1,0 +1,31 @@
+id: ccsp-q-0098
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database is backed up every four hours. It fails just before the next backup."
+question: "What is the maximum data loss, and which metric is it?"
+options:
+  - { id: a, text: "Zero; RTO" }
+  - { id: b, text: "Eight hours; MTD" }
+  - { id: c, text: "Four hours; MTBF" }
+  - { id: d, text: "About four hours; recovery point objective" }
+answer: [d]
+explanation:
+  correct: "The RPO is the maximum acceptable data loss measured in time; backup frequency sets it."
+  wrong:
+    a: "RTO is about time to restore."
+    b: "Wrong figure and metric."
+    c: "MTBF is about reliability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

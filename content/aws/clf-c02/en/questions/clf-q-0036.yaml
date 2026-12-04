@@ -1,0 +1,36 @@
+id: clf-q-0036
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Application servers in a private subnet need to download operating system updates
+  from the internet but must not accept connections from it.
+question: >
+  What should be added to the VPC?
+options:
+  - { id: a, text: "A NAT gateway in a public subnet, with a route from the private subnet" }
+  - { id: b, text: "Public IP addresses on the application servers" }
+  - { id: c, text: "An AWS Direct Connect connection" }
+  - { id: d, text: "A VPC peering connection" }
+answer: [a]
+explanation:
+  correct: >
+    A NAT gateway lets instances in private subnets start outbound connections while
+    staying unreachable from the internet.
+  wrong:
+    b: Public IPs would make the servers reachable from the internet.
+    c: Direct Connect links to your own network, not to the internet.
+    d: Peering connects two VPCs, not a VPC to the internet.
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: What is Amazon VPC? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["subnet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

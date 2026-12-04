@@ -1,0 +1,31 @@
+id: cc-q-0077
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A business can lose at most 15 minutes of order data after a failure."
+question: "Which value is this?"
+options:
+  - { id: a, text: "Recovery time objective (RTO)" }
+  - { id: b, text: "Recovery point objective (RPO)" }
+  - { id: c, text: "Maximum tolerable downtime (MTD)" }
+  - { id: d, text: "Mean time between failures" }
+answer: [b]
+explanation:
+  correct: "RPO is the maximum acceptable data loss measured in time."
+  wrong:
+    a: "About restore time."
+    c: "About total outage limit."
+    d: "Reliability metric."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

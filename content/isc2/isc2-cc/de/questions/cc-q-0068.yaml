@@ -1,0 +1,16 @@
+id: cc-q-0068
+exam: isc2-cc
+lang: de
+scenario: "Ein alter Labor-PC unterstützt keine Verschlüsselung und wird daher offline in einem abgeschlossenen Raum mit Nutzungsprotokoll aufbewahrt."
+question: "Welche Art von Kontrolle stellen der abgeschlossene Raum und das Protokoll dar?"
+options:
+  - { id: a, text: "Abschreckend" }
+  - { id: b, text: "Ausschließlich detektiv" }
+  - { id: c, text: "Direktiv" }
+  - { id: d, text: "Kompensierend" }
+explanation:
+  correct: "Eine kompensierende Kontrolle bietet ein vergleichbares Schutzniveau, wenn die primäre Kontrolle nicht möglich ist."
+  wrong:
+    a: "Der Hauptzweck ist ein gleichwertiger Ersatzschutz."
+    b: "Der abgeschlossene Raum verhindert auch den unbefugten Zugriff."
+    c: "Das ist hier nicht der zutreffende Begriff."

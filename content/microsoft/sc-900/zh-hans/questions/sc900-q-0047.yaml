@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: zh-hans
+scenario: "一个采购团队需要 Microsoft 针对 Microsoft 365 的最新 SOC 2 报告，以批准其作为供应商。"
+question: "他们应该去哪里查找？"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal 发布 Microsoft 的审计报告和认证。"
+  wrong:
+    b: "属于 SIEM。"
+    c: "属于 CASB。"
+    d: "用于安全的虚拟机访问。"

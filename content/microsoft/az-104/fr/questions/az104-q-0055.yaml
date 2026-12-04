@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: fr
+scenario: "Une table de routage sur un sous-réseau possède une route définie par l'utilisateur 0.0.0.0/0 vers un pare-feu. Une VM du sous-réseau atteint toujours directement une autre VM du même VNet."
+question: "Pourquoi ?"
+options:
+  - { id: a, text: "Les routes définies par l'utilisateur ne s'appliquent jamais aux VM" }
+  - { id: b, text: "Le pare-feu est arrêté" }
+  - { id: c, text: "La route système pour l'espace d'adressage du VNet est plus spécifique que 0.0.0.0/0" }
+  - { id: d, text: "L'appairage remplace les routes" }
+explanation:
+  correct: "Azure utilise la correspondance de préfixe le plus long ; la route du VNet l'emporte pour le trafic local."
+  wrong:
+    a: "Elles s'appliquent bien."
+    b: "Le trafic ne tente même pas de passer par le pare-feu."
+    d: "Aucun appairage n'est impliqué."

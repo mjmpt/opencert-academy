@@ -1,0 +1,16 @@
+id: aif-q-0044
+exam: aif-c01
+lang: ja
+scenario: "ある保険会社は、活字や手書きの項目および表を含むスキャン済みの保険金請求書を受け取っており、各項目の値をデータベースに取り込みたいと考えています。"
+question: "どのAWSサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textractは、スキャンされたドキュメントから活字テキスト、手書きテキスト、フォーム、および表を抽出します。"
+  wrong:
+    a: "Amazon Rekognitionは画像や動画からオブジェクト、顔、シーンを分析するサービスであり、フォーム項目の抽出用ではありません。"
+    b: "Amazon Comprehendは既存のテキストを分析するサービスであり、スキャンされたドキュメントを読み取ることはできません。"
+    c: "Amazon Pollyはテキストを音声に変換します。"

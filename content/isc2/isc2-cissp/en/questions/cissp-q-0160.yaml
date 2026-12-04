@@ -1,0 +1,31 @@
+id: cissp-q-0160
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access review finds that a staff member who moved from finance to marketing still has finance system rights."
+question: "Which problem does this show?"
+options:
+  - { id: a, text: "Account lockout" }
+  - { id: b, text: "Privilege creep from a missed transfer process" }
+  - { id: c, text: "Federation failure" }
+  - { id: d, text: "Credential stuffing" }
+answer: [b]
+explanation:
+  correct: "When people change roles, old rights must be removed. Periodic access reviews catch what the transfer process misses."
+  wrong:
+    a: "Unrelated."
+    c: "Not a federation issue."
+    d: "An external attack."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

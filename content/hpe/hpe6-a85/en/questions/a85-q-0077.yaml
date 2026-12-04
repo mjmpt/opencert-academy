@@ -1,0 +1,31 @@
+id: a85-q-0077
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After Wi-Fi changes, channel utilization fell but roaming failures rose."
+question: "How should the comparison report treat this?"
+options:
+  - { id: a, text: "Report only the improvement" }
+  - { id: b, text: "Report both, investigate the regression and assign an action" }
+  - { id: c, text: "Roll back everything immediately" }
+  - { id: d, text: "Ignore roaming" }
+answer: [b]
+explanation:
+  correct: "Comparisons report improvements and regressions with actions."
+  wrong:
+    a: "Hides a regression."
+    c: "Overreaction without analysis."
+    d: "It affects users."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Frameworks (IETF)"
+    checked: 2026-11-25
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0024
+exam: aif-c01
+lang: ko
+scenario: "팀은 운영 프롬프트를 자주 바꾸며, 어떤 버전이 어떤 답변을 만들었는지 알고 빠르게 되돌리기를 원합니다."
+question: "어떤 AWS 기능이 도움이 됩니까?"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Bedrock Prompt Management는 변수와 버전이 있는 프롬프트를 저장하므로, 팀이 테스트하고 추적하고 되돌릴 수 있습니다."
+  wrong:
+    b: "Artifact는 규정 준수 보고서를 제공합니다."
+    c: "Macie는 민감한 데이터를 찾아냅니다."
+    d: "Model Monitor는 모델과 데이터 품질을 추적합니다."

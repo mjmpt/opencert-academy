@@ -1,0 +1,16 @@
+id: az900-q-0007
+exam: az-900
+lang: it
+scenario: "Le due VM Web di un rivenditore online sono eseguite nello stesso datacenter di Azure. Un guasto al sistema di raffreddamento in quell'edificio le arresta entrambe. Il rivenditore vuole che il sito continui a funzionare se un datacenter si guasta, rimanendo nella stessa area per la latenza."
+question: "Cosa dovrebbe usare il rivenditore?"
+options:
+  - { id: a, text: "Posizionare le VM in diverse zone di disponibilità nell'area" }
+  - { id: b, text: "Spostare entrambe le VM in un'area sovrana" }
+  - { id: c, text: "Inserire entrambe le VM in un nuovo resource group" }
+  - { id: d, text: "Aggiungere un blocco di risorse a entrambe le VM" }
+explanation:
+  correct: "Le zone di disponibilità sono posizioni fisicamente separate all'interno di un'area, ciascuna con alimentazione, raffreddamento e rete indipendenti. Le VM in zone diverse sopravvivono alla perdita di un datacenter senza lasciare l'area."
+  wrong:
+    b: Le aree sovrane soddisfano specifiche esigenze di conformità. Non distribuiscono le VM tra edifici.
+    c: Un resource group è un contenitore di gestione e non dice nulla sulla posizione fisica.
+    d: Un blocco di risorse impedisce l'eliminazione o le modifiche. Non protegge da un guasto della struttura.

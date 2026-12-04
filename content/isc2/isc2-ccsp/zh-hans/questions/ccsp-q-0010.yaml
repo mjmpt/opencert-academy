@@ -1,0 +1,16 @@
+id: ccsp-q-0010
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某公司希望减少纳入支付卡合规范围的系统数量。"
+question: "哪种技术最为适合？"
+options:
+  - { id: a, text: "在报表中实施动态脱敏" }
+  - { id: b, text: "延长数据保留时间" }
+  - { id: c, text: "采用令牌化，使多数系统仅存储令牌" }
+  - { id: d, text: "在另一个区域存放备份" }
+explanation:
+  correct: "仅处理令牌且无法反令牌化的系统可被排除在大多数 PCI DSS 要求范围之外。"
+  wrong:
+    a: "真实卡号仍然存储在系统中。"
+    b: "反而会增加风险。"
+    d: "与问题无关。"

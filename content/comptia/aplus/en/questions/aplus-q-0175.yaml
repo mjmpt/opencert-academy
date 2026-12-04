@@ -1,0 +1,31 @@
+id: aplus-q-0175
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "While copying files, a technician finds content that appears illegal."
+question: "What should the technician do?"
+options:
+  - { id: a, text: "Delete it" }
+  - { id: b, text: "Show a colleague to confirm" }
+  - { id: c, text: "Stop, preserve it as is and report through the proper channel" }
+  - { id: d, text: "Copy it to a USB stick as evidence" }
+answer: [c]
+explanation:
+  correct: "Identify, report, preserve and document."
+  wrong:
+    a: "Destroys evidence."
+    b: "Spreads it and breaks process."
+    d: "Alters chain of custody."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3 Incident Response Recommendations"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

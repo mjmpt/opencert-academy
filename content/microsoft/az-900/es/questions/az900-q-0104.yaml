@@ -1,0 +1,16 @@
+id: az900-q-0104
+exam: az-900
+lang: es
+scenario: "Un equipo quiere empaquetar una app con sus dependencias y ejecutarla igual en una laptop y en Azure, iniciando en segundos."
+question: "¿Qué tipo de cómputo encaja?"
+options:
+  - { id: a, text: "Una máquina virtual completa" }
+  - { id: b, text: "Un servidor físico" }
+  - { id: c, text: "Contenedores" }
+  - { id: d, text: "Azure Virtual Desktop" }
+explanation:
+  correct: "Los contenedores empaquetan una app con sus dependencias, son ligeros e inician rápido."
+  wrong:
+    a: "Más lenta para iniciar y más pesada."
+    b: "No es portable."
+    d: "Es un servicio de escritorio."

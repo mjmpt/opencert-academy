@@ -1,0 +1,31 @@
+id: cbr-q-0003
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital must monitor infusion pumps and badge readers that cannot run third-party software. The SOC still needs to see their network activity."
+question: "Which approach fits these devices best?"
+options:
+  - { id: a, text: "Install an EDR agent on each device" }
+  - { id: b, text: "Use host-based antivirus with daily signature updates" }
+  - { id: c, text: "Rely on SOAR playbooks only" }
+  - { id: d, text: "Agentless monitoring through network sensors and flow data" }
+answer: [d]
+explanation:
+  correct: "Devices that cannot run agents are monitored agentlessly, for example with network sensors, NetFlow and NAC data."
+  wrong:
+    a: "The devices cannot run third-party software."
+    b: "This also needs software on the device."
+    c: "SOAR automates response; it does not collect data from the devices."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/endpoint_detection_and_response
+    title: "Endpoint detection and response (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

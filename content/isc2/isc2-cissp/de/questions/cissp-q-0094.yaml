@@ -1,0 +1,16 @@
+id: cissp-q-0094
+exam: isc2-cissp
+lang: de
+scenario: "Sicherungsbänder werden per Kurier in ein externes Schließfach gebracht."
+question: "Welcher Schutz ist am WICHTIGSTEN?"
+options:
+  - { id: a, text: "Auffällige Etiketten, die den Inhalt zeigen" }
+  - { id: b, text: "Schnellere Kuriere" }
+  - { id: c, text: "Sie stattdessen im Büro aufzubewahren" }
+  - { id: d, text: "Verschlüsseln der Bänder und Protokollieren der Übergaben" }
+explanation:
+  correct: "Verschlüsselte Medien und protokollierte Verwahrung schützen Daten, falls Bänder verloren gehen oder gestohlen werden."
+  wrong:
+    a: "Verrät Dieben den Wert."
+    b: "Geschwindigkeit ist kein Schutz."
+    c: "Hebelt den Schutz durch externe Lagerung aus."

@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: fr
+scenario: "Une entreprise déplace sa messagerie vers Microsoft 365, un service SaaS."
+question: "Selon le modèle de responsabilité partagée, quelle responsabilité reste toujours à la charge du client ?"
+options:
+  - { id: a, text: "La sécurité du centre de données physique" }
+  - { id: b, text: "La mise à jour du système d'exploitation des serveurs de messagerie" }
+  - { id: c, text: "Les comptes, les identités et les données qu'ils stockent" }
+  - { id: d, text: "Le réseau physique" }
+explanation:
+  correct: "Dans tous les modèles de service, le client conserve la responsabilité des informations et des données, des appareils, ainsi que des comptes et des identités."
+  wrong:
+    a: "Toujours du ressort du fournisseur."
+    b: "Le fournisseur prend en charge ce point en SaaS."
+    d: "Toujours du ressort du fournisseur."

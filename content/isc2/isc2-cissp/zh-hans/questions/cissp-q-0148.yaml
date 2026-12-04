@@ -1,0 +1,16 @@
+id: cissp-q-0148
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司希望为这样的攻击者做好准备：攻击者今天记录加密流量，之后再用量子计算机将其解密。"
+question: "它应当开始规划什么？"
+options:
+  - { id: a, text: "仅使用更长的 RSA 密钥" }
+  - { id: b, text: "迁移到后量子密钥建立机制，例如 ML-KEM（FIPS 203）" }
+  - { id: c, text: "从 AES 切换到 DES" }
+  - { id: d, text: "禁用 TLS" }
+explanation:
+  correct: "“先截获、后解密”（harvest-now, decrypt-later）威胁要求采用后量子密钥封装。NIST 已在 FIPS 203 中标准化了 ML-KEM。"
+  wrong:
+    a: "它无法抵御量子攻击。"
+    c: "它更弱，而不是更强。"
+    d: "这会取消保护。"

@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: fr
+scenario: "Un assistant doit consulter l'état des réparations dans le système de la boutique avant de répondre aux clients."
+question: "Que doit construire le développeur dans Foundry ?"
+options:
+  - { id: a, text: "Un agent de type invite dans Foundry Agent Service, avec un outil qui appelle l'API d'état des réparations" }
+  - { id: b, text: "Un déploiement de conversation avec un message système plus long" }
+  - { id: c, text: "Un modèle d'embeddings" }
+  - { id: d, text: "Un déploiement par lots" }
+explanation:
+  correct: "Les agents utilisent des outils tels que des fonctions personnalisées, des outils OpenAPI ou MCP pour agir et récupérer des données."
+  wrong:
+    b: "Le texte seul ne peut pas interroger le système."
+    c: "Les embeddings n'appellent pas d'API."
+    d: "Le traitement par lots sert aux tâches hors ligne."

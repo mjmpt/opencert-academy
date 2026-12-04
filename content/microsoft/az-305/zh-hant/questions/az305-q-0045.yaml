@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: zh-hant
+scenario: "函式會處理 Blob 上傳，必須透過私人端點連線到儲存體帳戶，並且應該能縮減到零。"
+question: "哪一種託管方案符合需求？"
+options:
+  - { id: a, text: "消耗型方案" }
+  - { id: b, text: "Flex Consumption 方案" }
+  - { id: c, text: "最小規模的專用 App Service 方案" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption 支援 VNet 整合，以及包括縮減到零在內的事件驅動擴充。"
+  wrong:
+    a: "不支援 VNet 整合。"
+    c: "無法縮減到零。"
+    d: "這不是 Functions 的託管方案。"

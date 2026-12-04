@@ -1,0 +1,16 @@
+id: dva-q-0035
+exam: dva-c02
+lang: pt-br
+scenario: "Uma aplicação criptografa registros de muitos inquilinos (tenants) com uma única chave do KMS, e quer que a chamada de descriptografia falhe se um registro for descriptografado no contexto do inquilino errado."
+question: "Qual recurso do KMS ajuda?"
+options:
+  - { id: a, text: "Aliases de chave" }
+  - { id: b, text: "Grants" }
+  - { id: c, text: "Contexto de criptografia com o ID do inquilino" }
+  - { id: d, text: "Chaves multi-Região" }
+explanation:
+  correct: "O contexto de criptografia são dados adicionais autenticados. A descriptografia precisa informar o mesmo contexto, então um ID de inquilino diferente faz a operação falhar."
+  wrong:
+    a: "São nomes para chaves; não vinculam a chave aos dados."
+    b: "Delegam permissões, mas não vinculam o texto cifrado a um inquilino."
+    d: "Replicam chaves entre Regiões."

@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: id
+scenario: "Sebuah bank menginginkan metode masuk yang tahan terhadap phishing dan menghilangkan kata sandi bagi para karyawannya."
+question: "Opsi manakah yang paling sesuai?"
+options:
+  - { id: a, text: "Kode SMS" }
+  - { id: b, text: "Passkey (FIDO2) atau Windows Hello for Business" }
+  - { id: c, text: "Pertanyaan keamanan" }
+  - { id: d, text: "Kata sandi yang lebih panjang" }
+explanation:
+  correct: "Passkey dan Windows Hello for Business tidak menggunakan kata sandi dan tahan terhadap phishing."
+  wrong:
+    a: "Rentan terhadap pertukaran kartu SIM (SIM swapping) dan phishing."
+    c: "Berbasis pengetahuan dan rentan phishing."
+    d: "Masih rentan terhadap phishing."

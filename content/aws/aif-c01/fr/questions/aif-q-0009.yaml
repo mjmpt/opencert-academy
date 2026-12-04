@@ -1,0 +1,16 @@
+id: aif-q-0009
+exam: aif-c01
+lang: fr
+scenario: "Les prédictions d'un modèle se sont dégradées sur six mois parce que le comportement des clients a changé après le lancement d'un nouveau produit."
+question: "Quelle pratique MLOps répond à ce problème ?"
+options:
+  - { id: a, text: "Augmenter la taille du modèle" }
+  - { id: b, text: "Réduire le coût d'inférence" }
+  - { id: c, text: "Surveiller la dérive des données et réentraîner le modèle lorsqu'elle apparaît" }
+  - { id: d, text: "Supprimer les anciennes données d'entraînement" }
+explanation:
+  correct: "Le MLOps inclut la surveillance en production (par exemple avec SageMaker Model Monitor) et le réentraînement lorsque les données ou la qualité dérivent."
+  wrong:
+    a: "La taille ne suit pas l'évolution des données."
+    b: "Le coût n'est pas le problème."
+    d: "Cela seul ne détecte ni ne corrige la dérive."

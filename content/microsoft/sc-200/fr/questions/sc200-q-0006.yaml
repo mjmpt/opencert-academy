@@ -1,0 +1,16 @@
+id: sc200-q-0006
+exam: sc-200
+lang: fr
+scenario: "Pendant une attaque de rançongiciel menée par un humain, Defender XDR a détecté un compte compromis qui se déplaçait latéralement, et l'a désactivé en quelques minutes, sans intervention d'un analyste."
+question: "Quelle fonctionnalité a réalisé cette action ?"
+options:
+  - { id: a, text: "Le réglage des alertes" }
+  - { id: b, text: "Une règle de détection personnalisée" }
+  - { id: c, text: "La perturbation automatique des attaques" }
+  - { id: d, text: "L'analyse des menaces" }
+explanation:
+  correct: "La perturbation automatique des attaques s'appuie sur des signaux à forte confiance pour contenir les utilisateurs et les appareils compromis pendant une attaque active."
+  wrong:
+    a: "Cela masque des alertes."
+    b: "C'est possible, mais cela exige une règle rédigée à l'avance."
+    d: "Cela produit des rapports sur les menaces, sans prendre aucune mesure."

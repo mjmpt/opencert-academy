@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: fr
+scenario: "Une application d'entrepôt doit lire les étiquettes imprimées et manuscrites sur les cartons."
+question: "Quelle capacité d'Azure Vision convient ?"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "Légendage d'images" }
+  - { id: c, text: "Détection de visages" }
+  - { id: d, text: "Synthèse vocale" }
+explanation:
+  correct: "L'OCR extrait le texte imprimé et manuscrit des images."
+  wrong:
+    b: "Décrit la scène, et non le texte exact."
+    c: "Détecte des visages."
+    d: "Produit de l'audio."

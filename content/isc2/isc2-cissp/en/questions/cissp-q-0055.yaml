@@ -1,0 +1,31 @@
+id: cissp-q-0055
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A system is being retired."
+question: "Which set of tasks belongs to this phase?"
+options:
+  - { id: a, text: "Write requirements and design controls" }
+  - { id: b, text: "Archive or migrate data, revoke accounts and certificates, sanitize media, update inventory" }
+  - { id: c, text: "Penetration testing for launch" }
+  - { id: d, text: "Recruit a project team" }
+answer: [b]
+explanation:
+  correct: "Retirement covers data, access and media, not only switching off hardware."
+  wrong:
+    a: "Those come first."
+    c: "That is before deployment."
+    d: "Planning stage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+    title: "SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (NIST)"
+    checked: 2026-11-23
+    expect: ["systems security engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

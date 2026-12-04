@@ -1,0 +1,16 @@
+id: cissp-q-0067
+exam: isc2-cissp
+lang: ja
+scenario: "モバイルアプリが、利用者のパスワードを受け取ることなく、クラウド事業者上の利用者のカレンダーを読み取る許可を必要としています。"
+question: "この目的のために設計されたプロトコルはどれですか。"
+options:
+  - { id: a, text: "SAML" }
+  - { id: b, text: "Kerberos" }
+  - { id: c, text: "RADIUS" }
+  - { id: d, text: "OAuth 2.0" }
+explanation:
+  correct: "OAuth 2.0はアクセストークンで認可を委任するため、アプリがパスワードを知ることはありません。"
+  wrong:
+    a: "主にブラウザーでのSSOに使われるアサーションです。"
+    b: "企業内でチケットを使って認証する仕組みです。"
+    c: "ネットワークアクセスのためのAAA（認証、認可、アカウンティング）です。"

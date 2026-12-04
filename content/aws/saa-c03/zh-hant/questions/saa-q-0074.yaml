@@ -1,0 +1,16 @@
+id: saa-q-0074
+exam: saa-c03
+lang: zh-hant
+scenario: "一個算圖農場可以容忍中斷，且必須以最低成本運作。"
+question: "哪一個選項最符合需求？"
+options:
+  - { id: a, text: "隨需執行個體（On-Demand Instances）" }
+  - { id: b, text: "專用執行個體（Dedicated Instances）" }
+  - { id: c, text: "跨多種執行個體類型的 Spot 執行個體" }
+  - { id: d, text: "3 年期保留執行個體" }
+explanation:
+  correct: "Spot 為可中斷的工作提供大幅折扣；應分散多種執行個體類型。"
+  wrong:
+    a: "沒有折扣。"
+    b: "需支付額外費用。"
+    d: "適用於穩定工作負載。"

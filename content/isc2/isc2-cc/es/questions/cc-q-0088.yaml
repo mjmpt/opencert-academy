@@ -1,0 +1,16 @@
+id: cc-q-0088
+exam: isc2-cc
+lang: es
+scenario: "La junta recibe cada mes 40 cifras técnicas y no puede saber si el riesgo está bajando."
+question: "¿Cuál es la mejor mejora?"
+options:
+  - { id: a, text: "Agregar más cifras" }
+  - { id: b, text: "Dejar de informar" }
+  - { id: c, text: "Informar solo los bloqueos del cortafuegos" }
+  - { id: d, text: "Informar unos pocos KPI y KRI con tendencias vinculadas al riesgo del negocio" }
+explanation:
+  correct: "Los ejecutivos necesitan pocas métricas relevantes para el negocio, con tendencias."
+  wrong:
+    a: "Empeora la situación."
+    b: "Elimina la supervisión."
+    c: "No está relacionado con el riesgo."

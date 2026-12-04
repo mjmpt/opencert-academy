@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: it
+scenario: "Una VM non riesce a connettersi a un'altra VM sulla porta 443 e l'amministratore vuole sapere quale regola NSG la blocca."
+question: "Quale strumento risponde direttamente a questa domanda?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Analisi dei costi" }
+  - { id: c, text: "Registro attività" }
+  - { id: d, text: "Network Watcher IP flow verify" }
+explanation:
+  correct: "IP flow verify verifica se un pacchetto è consentito o negato e indica il nome della regola responsabile."
+  wrong:
+    a: "Fornisce raccomandazioni."
+    b: "Mostra i costi."
+    c: "Registra gli eventi del piano di controllo."

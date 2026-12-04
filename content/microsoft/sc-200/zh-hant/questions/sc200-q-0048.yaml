@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: zh-hant
+scenario: "攻擊者利用竊取的應用程式權杖呼叫 Microsoft Graph，並讀取了許多使用者的郵件。分析師需要每一個 Graph API 請求的紀錄。"
+question: "應該啟用並查詢什麼？"
+options:
+  - { id: a, text: "Sentinel 活頁簿" }
+  - { id: b, text: "透過診斷設定傳送至 Log Analytics 工作區的 Microsoft Graph 活動記錄" }
+  - { id: c, text: "Windows Event Forwarding" }
+  - { id: d, text: "僅使用 Audit (Standard)" }
+explanation:
+  correct: "Graph 活動記錄會記載對 Microsoft Graph 發出的 HTTP 請求，並透過 Entra 診斷設定匯出。"
+  wrong:
+    a: "活頁簿不會記錄請求。"
+    c: "用於收集 Windows 事件。"
+    d: "不會記錄每一個 Graph API 請求。"

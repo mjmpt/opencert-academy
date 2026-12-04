@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: zh-hant
+scenario: "行動應用程式使用者必須註冊並登入，然後取得臨時 AWS 憑證以將相片上傳至 S3。"
+question: "哪一項服務符合此需求？"
+options:
+  - { id: a, text: "為每位客戶建立 IAM 使用者" }
+  - { id: b, text: "Amazon Cognito 使用者集區與身分集區" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "僅使用 AWS Directory Service" }
+explanation:
+  correct: "Cognito 提供應用程式登入功能與臨時憑證。"
+  wrong:
+    a: "無法擴展，且並非為應用程式使用者所設計。"
+    c: "用於帳戶管理。"
+    d: "用於企業目錄服務。"

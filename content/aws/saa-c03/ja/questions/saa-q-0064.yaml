@@ -1,0 +1,16 @@
+id: saa-q-0064
+exam: saa-c03
+lang: ja
+scenario: "Lambda関数が数千もの短いデータベース接続を開き、RDSの接続上限を使い切ってしまいます。"
+question: "何を追加すべきですか？"
+options:
+  - { id: a, text: "より大きなS3バケット" }
+  - { id: b, text: "CloudFront" }
+  - { id: c, text: "Lambdaメモリの増量" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxyはデータベース接続をプールして共有します。"
+  wrong:
+    a: "無関係です。"
+    b: "無関係です。"
+    c: "接続をプールしません。"

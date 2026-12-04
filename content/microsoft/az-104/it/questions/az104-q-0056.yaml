@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: it
+scenario: "Un account di archiviazione deve essere raggiungibile solo tramite un IP privato dalla VNet e dall'ambiente locale tramite VPN, con l'accesso pubblico disabilitato."
+question: "Cosa deve essere utilizzato?"
+options:
+  - { id: a, text: "Un service endpoint" }
+  - { id: b, text: "Un private endpoint con una zona DNS privata" }
+  - { id: c, text: "Un NAT gateway" }
+  - { id: d, text: "Un application security group" }
+explanation:
+  correct: "I private endpoint forniscono un IP privato e consentono di disabilitare l'accesso pubblico."
+  wrong:
+    a: "Utilizza l'endpoint pubblico e per impostazione predefinita non serve l'ambiente locale."
+    c: "Solo per il traffico Internet in uscita."
+    d: "Raggruppa le NIC per le regole NSG."

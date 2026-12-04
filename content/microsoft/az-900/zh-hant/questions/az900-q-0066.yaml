@@ -1,0 +1,16 @@
+id: az900-q-0066
+exam: az-900
+lang: zh-hant
+scenario: "銀行將核心系統保留在其自己的資料中心內，並在 Azure 中執行其公開網站，兩者相連。"
+question: "這是哪一種雲端模型？"
+options:
+  - { id: a, text: "混合雲 (Hybrid cloud)" }
+  - { id: b, text: "僅限公有雲" }
+  - { id: c, text: "僅限私有雲" }
+  - { id: d, text: "社群雲" }
+explanation:
+  correct: "混合雲結合了能共同運作的公有雲與私有雲環境。"
+  wrong:
+    b: "部分資產位於內部部署。"
+    c: "網站執行於公有雲中。"
+    d: "由具有共同需求的組織共用，此處未描述。"

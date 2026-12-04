@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: fr
+scenario: "Un administrateur doit téléverser 2 To de fichiers depuis un serveur local vers le Stockage Blob avec un outil en ligne de commande scriptable."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "AzCopy est un outil en ligne de commande permettant de copier des données vers et depuis le Stockage Blob et Azure Files."
+  wrong:
+    a: "Accès à distance aux VM."
+    b: "Recommandations."
+    c: "Gouvernance."

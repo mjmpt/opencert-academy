@@ -1,0 +1,16 @@
+id: cissp-q-0071
+exam: isc2-cissp
+lang: de
+scenario: "Ein Mitarbeiter, der dreimal die Abteilung gewechselt hat, besitzt noch immer Rechte aus jeder früheren Position."
+question: "Was ist das, und was verhindert es?"
+options:
+  - { id: a, text: "Separation of Duties; verhindert durch Job Rotation" }
+  - { id: b, text: "Least Privilege; verhindert durch längere Passwörter" }
+  - { id: c, text: "Föderation; verhindert durch SAML" }
+  - { id: d, text: "Privilege Creep; verhindert durch Entzug alter Zugriffsrechte bei Wechseln und regelmäßige Zugriffsüberprüfungen" }
+explanation:
+  correct: "Privilege Creep entsteht, wenn Mitarbeiter bei Positionswechseln alte Rechte behalten. Mover-Prozesse und Überprüfungen entfernen diese."
+  wrong:
+    a: "Rotation kann dies sogar verursachen."
+    b: "Nicht relevant."
+    c: "Nicht relevant."

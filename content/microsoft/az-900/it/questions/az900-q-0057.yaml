@@ -1,0 +1,23 @@
+id: az900-q-0057
+exam: az-900
+lang: it
+scenario: >
+  Un amministratore si trova su un computer preso in prestito presso la sede di un
+  cliente e non può installarvi alcun software. Deve eseguire alcuni comandi di
+  Azure CLI per riavviare immediatamente un servizio.
+question: >
+  Qual è il modo più rapido per eseguire i comandi?
+options:
+  - { id: a, text: "Azure Cloud Shell nel browser" }
+  - { id: b, text: "Installare Azure CLI sul computer preso in prestito" }
+  - { id: c, text: "Creare un modello ARM e attendere la successiva finestra di distribuzione" }
+  - { id: d, text: "Aprire Azure Advisor" }
+explanation:
+  correct: >
+    Azure Cloud Shell è una shell basata su browser, già autenticata, con Bash o
+    PowerShell e gli strumenti Azure CLI e Azure PowerShell preinstallati. Non
+    è necessario installare nulla sulla macchina locale.
+  wrong:
+    b: Lo scenario indica che non è possibile installare software su quel computer.
+    c: Un modello distribuisce le risorse. Non è un modo rapido per eseguire un comando occasionale.
+    d: Advisor mostra raccomandazioni. Non esegue comandi.

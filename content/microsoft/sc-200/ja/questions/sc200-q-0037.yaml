@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: ja
+scenario: "調査は同じ侵入に属する複数のインシデントにまたがっており、SOC はタスク、所有者、証拠を含む 1 つの記録を管理したいと考えています。"
+question: "アナリストは何を使用すべきですか？"
+options:
+  - { id: a, text: "ウォッチリスト（Watchlist）" }
+  - { id: b, text: "サマリールール（Summary rule）" }
+  - { id: c, text: "分析ルール（Analytics rule）" }
+  - { id: d, text: "ケース管理（Case management）でインシデントを 1 つのケースにグループ化する" }
+explanation:
+  correct: "ケース管理を使用すると、アナリストは関連するインシデントを 1 つのケースにリンクし、タスク、所有者、証拠を追跡できます。"
+  wrong:
+    a: "参照データです。"
+    b: "データ集計です。"
+    c: "検出です。"

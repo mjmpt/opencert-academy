@@ -1,0 +1,16 @@
+id: aplus-q-0106
+exam: aplus
+lang: ja
+scenario: "学校で、クラウドサインインと自動更新を備え、メンテナンスの手間がかからない共用ノートPCを必要としています。"
+question: "最も適したOSはどれですか。"
+options:
+  - { id: a, text: "ChromeOS" }
+  - { id: b, text: "Windows Server" }
+  - { id: c, text: "Linuxサーバーディストリビューション" }
+  - { id: d, text: "デスクトップ向けのiPadOS" }
+explanation:
+  correct: "ChromeOSはシンプルでクラウド中心の設計であり、自動的に更新されます。"
+  wrong:
+    b: "サーバー向けOSです。"
+    c: "デスクトップ用途には適していません。"
+    d: "ノートPC向けOSではありません。"

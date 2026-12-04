@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: de
+scenario: "Eine Entwicklungsdatenbank wird nur wenige Stunden am Tag genutzt und sollte im Leerlauf fast nichts kosten."
+question: "Welche Rechenstufe passt?"
+options:
+  - { id: a, text: "Bereitgestellt, Business Critical" }
+  - { id: b, text: "Bereitgestellt, General Purpose mit maximalen vCores" }
+  - { id: c, text: "SQL Server auf einer VM, die dauerhaft läuft" }
+  - { id: d, text: "Serverless-Rechenstufe mit automatischer Pause" }
+explanation:
+  correct: "Die Serverless-Stufe skaliert das Compute mit der Nachfrage und kann automatisch pausieren. Während der Pause fallen nur Speicherkosten an."
+  wrong:
+    a: "Wird immer abgerechnet, hohe Kosten."
+    b: "Wird immer abgerechnet."
+    c: "Wird immer abgerechnet."

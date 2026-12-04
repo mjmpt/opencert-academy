@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: it
+scenario: "Un'applicazione web su VM deve aggiungere istanze automaticamente quando la CPU media è elevata e rimuoverle quando il carico diminuisce."
+question: "Che cosa occorre utilizzare?"
+options:
+  - { id: a, text: "Set di disponibilità" }
+  - { id: b, text: "Set di scalabilità di macchine virtuali con regole di scalabilità automatica" }
+  - { id: c, text: "Blocchi delle risorse" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "I set di scalabilità gestiscono gruppi di VM identiche ed eseguono la scalabilità automatica in base a metriche o pianificazioni."
+  wrong:
+    a: "Nessuna scalabilità automatica."
+    c: "Impediscono le modifiche."
+    d: "Accesso remoto."

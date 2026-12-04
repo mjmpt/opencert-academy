@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: it
+scenario: "La conformità richiede la conservazione dei log del firewall per sette anni, ma gli analisti interrogano solo gli ultimi 90 giorni e il costo del livello analytics è troppo elevato."
+question: "Qual è l'approccio più conveniente in termini di costi?"
+options:
+  - { id: a, text: "Mantenere 90 giorni nel livello analytics e l'intera conservazione nel livello data lake" }
+  - { id: b, text: "Mantenere sette anni nel livello analytics" }
+  - { id: c, text: "Eliminare i log del firewall dopo 90 giorni" }
+  - { id: d, text: "Esportare i log in un workbook" }
+explanation:
+  correct: "Il livello data lake di Sentinel archivia i dati a basso costo per la conservazione a lungo termine (fino a 12 anni), mentre il livello analytics conserva i dati recenti per i rilevamenti."
+  wrong:
+    b: "Costo massimo."
+    c: "Non soddisfa la conformità."
+    d: "I workbook non archiviano dati."

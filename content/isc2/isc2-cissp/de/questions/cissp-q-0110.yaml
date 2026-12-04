@@ -1,0 +1,16 @@
+id: cissp-q-0110
+exam: isc2-cissp
+lang: de
+scenario: "Während einer Kontinuitätsübung wechseln Mitarbeitende ins Homeoffice und senden Kundendateien an private E-Mail-Adressen, weil die VPN-Kapazität erschöpft ist."
+question: "Was ist die wichtigste Erkenntnis für die Sicherheit?"
+options:
+  - { id: a, text: "Homeoffice verbieten" }
+  - { id: b, text: "Den Vorfall ignorieren, da es eine Übung war" }
+  - { id: c, text: "E-Mail aus dem Plan streichen" }
+  - { id: d, text: "Sicherheitskontrollen planen, die im Notbetrieb skalieren, etwa Kapazität für Fernzugriff und genehmigte Kanäle" }
+explanation:
+  correct: "Business-Continuity-Pläne müssen sicherstellen, dass Sicherheit auch unter Notbetriebsbedingungen funktioniert."
+  wrong:
+    a: "Für die Kontinuität nicht praxistauglich."
+    b: "Übungen dienen genau dazu, solche Lücken zu finden."
+    c: "Löst das Kapazitätsproblem nicht."

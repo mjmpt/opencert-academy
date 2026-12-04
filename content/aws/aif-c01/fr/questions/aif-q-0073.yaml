@@ -1,0 +1,16 @@
+id: aif-q-0073
+exam: aif-c01
+lang: fr
+scenario: "Un établissement de crédit doit indiquer à chaque demandeur refusé les facteurs qui ont le plus pesé dans la décision prise par un modèle d'arbres de décision à gradient boosting."
+question: "Quelle technique fournit des explications pour chaque décision ?"
+options:
+  - { id: a, text: "Attributions de caractéristiques fondées sur SHAP (valeurs de Shapley)" }
+  - { id: b, text: "Une température plus élevée" }
+  - { id: c, text: "Scores BLEU" }
+  - { id: d, text: "Inférence par lots" }
+explanation:
+  correct: "SHAP attribue à chaque caractéristique une valeur d'importance pour une prédiction donnée. Elle fournit ainsi des explications par décision pour des modèles complexes."
+  wrong:
+    b: "La température s'applique à l'échantillonnage des modèles génératifs."
+    c: "BLEU mesure le chevauchement dans la traduction automatique."
+    d: "L'inférence par lots est un mode de traitement, et non une méthode d'explication."

@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: es
+scenario: "Los datos deben sobrevivir a una caída regional completa, y las aplicaciones deben poder leer los datos de la región secundaria durante la caída."
+question: "¿Qué opción de redundancia se ajusta?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS o RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "GRS sin acceso de lectura" }
+explanation:
+  correct: "Las opciones geográficas con acceso de lectura replican a una región emparejada y permiten leer desde la secundaria."
+  wrong:
+    a: "Es una sola región."
+    c: "Es un solo centro de datos."
+    d: "La secundaria no se puede leer hasta la conmutación por error."

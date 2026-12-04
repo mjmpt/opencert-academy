@@ -1,0 +1,16 @@
+id: cc-q-0085
+exam: isc2-cc
+lang: de
+scenario: "Ein Dashboard zeigt \"Systeme mit Internetzugang und kritischen Schwachstellen älter als 30 Tage\" an."
+question: "Welche Art von Indikator ist das?"
+options:
+  - { id: a, text: "Eine Vanity-Metrik" }
+  - { id: b, text: "Ein Key Risk Indicator (KRI)" }
+  - { id: c, text: "Nur ein Rohmesswert" }
+  - { id: d, text: "Eine Leitlinie" }
+explanation:
+  correct: "KRIs warnen frühzeitig davor, dass die Risikoexposition steigt."
+  wrong:
+    a: "Dieser Indikator löst gezielte Maßnahmen aus."
+    c: "Er enthält Kontext und einen Schwellenwert."
+    d: "Es handelt sich um eine Kennzahl, nicht um ein Dokument."

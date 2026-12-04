@@ -1,0 +1,16 @@
+id: clf-q-0027
+exam: clf-c02
+lang: de
+scenario: "Eine Krankenversicherung in Brasilien muss Patientendaten gesetzlich innerhalb des Landes speichern. Außerdem wünscht sie eine geringe Latenz für ihre dortigen Benutzer."
+question: "Was sollte bei der Wahl der AWS-Region an erster Stelle stehen?"
+options:
+  - { id: a, text: "Der niedrigste Preis pro Instanzstunde" }
+  - { id: b, text: "Die Anzahl der verfügbaren Services" }
+  - { id: c, text: "Die Anzahl der nahegelegenen Edge Locations" }
+  - { id: d, text: "Die gesetzliche Vorgabe zum Speicherort der Daten" }
+explanation:
+  correct: "Compliance- und Datenresidenzvorschriften stehen an erster Stelle. Nur Regionen, die diese erfüllen, kommen infrage; danach entscheiden Latenz, Services und Preis unter diesen Kandidaten."
+  wrong:
+    a: "Der Preis ist wichtig, aber eine günstigere Region außerhalb des Landes würde gegen das Gesetz verstoßen."
+    b: "Die Serviceverfügbarkeit wird erst nach dem gesetzlichen Filter geprüft."
+    c: "Edge Locations speichern Inhalte zwischen und bestimmen nicht den Speicherort der Daten."

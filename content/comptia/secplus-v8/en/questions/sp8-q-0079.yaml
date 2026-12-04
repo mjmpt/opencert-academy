@@ -1,0 +1,31 @@
+id: sp8-q-0079
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company researched which privacy laws apply in each country where it operates. It now runs the required deletion and access processes every week."
+question: "What does running the processes every week represent?"
+options:
+  - { id: a, text: "Due diligence" }
+  - { id: b, text: "Attestation" }
+  - { id: c, text: "Risk transfer" }
+  - { id: d, text: "Due care" }
+answer: [d]
+explanation:
+  correct: "Due care is acting responsibly on what due diligence found, by carrying out the controls."
+  wrong:
+    a: "Due diligence is the research step."
+    b: "Attestation is a formal statement that something is true."
+    c: "Nothing is shifted to another party."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-25
+    expect: ["Cybersecurity Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

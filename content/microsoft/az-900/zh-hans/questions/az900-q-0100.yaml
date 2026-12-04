@@ -1,0 +1,16 @@
+id: az900-q-0100
+exam: az-900
+lang: zh-hans
+scenario: "一家拥有 30 个订阅的公司希望同时将一个策略应用到所有订阅中。"
+question: "该策略应分配在何处？"
+options:
+  - { id: a, text: "包含这些订阅的管理组" }
+  - { id: b, text: "分别针对每个资源进行分配" }
+  - { id: c, text: "资源组" }
+  - { id: d, text: "可用性区域" }
+explanation:
+  correct: "管理组上的策略和角色会自动继承到其下的所有订阅。"
+  wrong:
+    b: "工作量太大。"
+    c: "仅覆盖单个组。"
+    d: "这不是管理范围。"

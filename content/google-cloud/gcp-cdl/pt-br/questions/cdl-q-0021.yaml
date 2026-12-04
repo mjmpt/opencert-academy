@@ -1,0 +1,16 @@
+id: cdl-q-0021
+exam: gcp-cdl
+lang: pt-br
+scenario: "Dois analistas de dados que sabem SQL querem treinar um modelo que preveja cancelamentos de reservas usando dados que já estão no BigQuery."
+question: "Qual opção permite isso com o mínimo de ferramentas novas?"
+options:
+  - { id: a, text: "Cloud Vision API" }
+  - { id: b, text: "BigQuery ML" }
+  - { id: c, text: "Managed Service for Apache Spark" }
+  - { id: d, text: "Apigee" }
+explanation:
+  correct: "O BigQuery ML cria e executa modelos dentro do BigQuery com SQL padrão, então os dados não saem do lugar e os analistas usam habilidades que já têm."
+  wrong:
+    a: "A Vision é para imagens."
+    c: "Spark exige código e ferramentas novas."
+    d: "O Apigee gerencia APIs."

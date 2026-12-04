@@ -1,0 +1,16 @@
+id: saa-q-0055
+exam: saa-c03
+lang: es
+scenario: "Un evento debe llegar a tres servicios independientes al mismo tiempo: correo, analítica e inventario."
+question: "¿Qué patrón encaja?"
+options:
+  - { id: a, text: "Una cola de SQS que leen los tres" }
+  - { id: b, text: "Un tema de SNS con una cola de SQS suscrita para cada servicio" }
+  - { id: c, text: "Un trabajo cron en EC2" }
+  - { id: d, text: "Consulta directa y repetida a la base de datos" }
+explanation:
+  correct: "El fan-out de SNS entrega cada mensaje a todos los suscriptores."
+  wrong:
+    a: "Cada mensaje va a un solo consumidor."
+    c: "No es dirigido por eventos."
+    d: "Es ineficiente."

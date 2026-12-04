@@ -1,0 +1,31 @@
+id: pca-q-0019
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application and its database are split across waves, and users report slow performance after the first wave."
+question: "What planning step was missed?"
+options:
+  - { id: a, text: "Cost estimation" }
+  - { id: b, text: "Choosing machine types" }
+  - { id: c, text: "Dependency planning to move related systems together" }
+  - { id: d, text: "Renaming projects" }
+answer: [c]
+explanation:
+  correct: "Dependency maps group communicating systems into the same wave to avoid latency across the hybrid link."
+  wrong:
+    a: "Not the cause."
+    b: "Not the cause."
+    d: "Unrelated."
+sources:
+  - url: https://cloud.google.com/architecture/migration-to-gcp-getting-started
+    title: "Migrate to Google Cloud: Get started"
+    checked: 2026-11-24
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

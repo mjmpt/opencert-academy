@@ -1,0 +1,31 @@
+id: dva-q-0038
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database password for RDS must rotate every 30 days automatically and applications must always read the current value."
+question: "Which service fits best?"
+options:
+  - { id: a, text: "AWS Secrets Manager with rotation" }
+  - { id: b, text: "Parameter Store String parameter" }
+  - { id: c, text: "A Lambda environment variable" }
+  - { id: d, text: "An S3 object" }
+answer: [a]
+explanation:
+  correct: "Secrets Manager rotates secrets with a Lambda rotation function or managed rotation, and clients read the AWSCURRENT version."
+  wrong:
+    b: "No rotation and not encrypted."
+    c: "No rotation and visible to anyone who can read the configuration."
+    d: "No rotation, extra access control work."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+    title: "Rotate AWS Secrets Manager secrets"
+    checked: 2026-11-24
+    expect: ["rotation", "lambda"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

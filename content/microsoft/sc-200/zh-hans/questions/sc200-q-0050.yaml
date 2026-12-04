@@ -1,0 +1,16 @@
+id: sc200-q-0050
+exam: sc-200
+lang: zh-hans
+scenario: "一名搜寻人员希望查找从设备到可疑 IP 地址的出站连接。"
+question: "查询应使用哪个高级搜寻表？"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+explanation:
+  correct: "DeviceNetworkEvents 保存来自 Defender for Endpoint 设备的网络连接信息，包含远程 IP 和端口。"
+  wrong:
+    a: "EmailEvents 记录的是电子邮件投递数据。"
+    b: "IdentityLogonEvents 记录的是身份登录事件。"
+    d: "CloudAppEvents 记录的是云应用活动。"

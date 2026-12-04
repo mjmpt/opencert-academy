@@ -1,0 +1,16 @@
+id: az104-q-0059
+exam: az-104
+lang: it
+scenario: "Gli avvisi si attivano ogni mese durante la finestra di patching pianificata e svegliano il tecnico di reperibilità."
+question: "Qual è la soluzione migliore?"
+options:
+  - { id: a, text: "Eliminare le regole di avviso" }
+  - { id: b, text: "Rimuovere il gruppo di azioni da tutte le regole" }
+  - { id: c, text: "Creare una regola di elaborazione degli avvisi che elimini le notifiche durante la finestra" }
+  - { id: d, text: "Ridurre la gravità dell'avviso" }
+explanation:
+  correct: "Le regole di elaborazione degli avvisi sopprimono o modificano le azioni su larga scala in base a una pianificazione."
+  wrong:
+    a: "Fa perdere il monitoraggio."
+    b: "Silenzia gli avvisi in modo permanente."
+    d: "Invia comunque le notifiche."

@@ -1,0 +1,16 @@
+id: az900-q-0085
+exam: az-900
+lang: de
+scenario: "Ein Team nutzt Azure SQL Database."
+question: "Welche Aufgabe verbleibt beim Team?"
+options:
+  - { id: a, text: "Installieren von Updates für die Datenbank-Engine" }
+  - { id: b, text: "Ersetzen ausgefallener Festplatten" }
+  - { id: c, text: "Patchen des Server-Betriebssystems" }
+  - { id: d, text: "Entwerfen des Schemas und Steuern des Zugriffs auf die Daten" }
+explanation:
+  correct: "Bei PaaS besitzt und verwaltet der Kunde weiterhin Daten, Zugriffe und das Anwendungsdesign."
+  wrong:
+    a: "Wird bei PaaS von Azure verwaltet."
+    b: "Aufgabe des Anbieters."
+    c: "Aufgabe des Anbieters."

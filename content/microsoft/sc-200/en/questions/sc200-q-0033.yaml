@@ -1,0 +1,31 @@
+id: sc200-q-0033
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Defender for Cloud raises an alert that a storage account was accessed from a Tor exit node and large amounts of data were read."
+question: "Where does this alert come from?"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "A Defender for Cloud workload protection plan (Defender for Storage)" }
+answer: [d]
+explanation:
+  correct: "Defender for Cloud workload protection plans detect threats to Azure resources such as storage, servers and databases."
+  wrong:
+    a: "Email protection."
+    b: "Microsoft 365 activity."
+    c: "Device protection."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    title: "What is Microsoft Defender for Cloud? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["defender for cloud", "workload"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

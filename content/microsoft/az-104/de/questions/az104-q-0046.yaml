@@ -1,0 +1,16 @@
+id: az104-q-0046
+exam: az-104
+lang: de
+scenario: "Das Team möchte während eines geplanten Wartungsfensters am Sonntag keine Warnungsbenachrichtigungen erhalten, ohne jede Warnungsregel zu bearbeiten."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Die Aktionsgruppen löschen" }
+  - { id: b, text: "Diagnoseeinstellungen deaktivieren" }
+  - { id: c, text: "Eine Regel zur Warnungsverarbeitung, die Benachrichtigungen während des Zeitfensters unterdrückt" }
+  - { id: d, text: "Eine Ressourcensperre" }
+explanation:
+  correct: "Regeln zur Warnungsverarbeitung können Aktionen für ausgelöste Warnungen in einem Bereich und Zeitplan unterdrücken."
+  wrong:
+    a: "Entfernt Benachrichtigungen dauerhaft."
+    b: "Stoppt die Datenerfassung."
+    d: "Steht in keinem Zusammenhang mit Warnungen."

@@ -1,0 +1,16 @@
+id: netp-q-0012
+exam: netplus
+lang: es
+scenario: "Una empresa necesita una conexión privada y dedicada, con latencia predecible, desde su centro de datos hasta un proveedor de nube."
+question: "¿Qué opción corresponde?"
+options:
+  - { id: a, text: "VPN de sitio a sitio sobre internet" }
+  - { id: b, text: "VPN de cliente" }
+  - { id: c, text: "Direcciones IP públicas en las VM de la nube" }
+  - { id: d, text: "Un servicio de conexión directa del proveedor (por ejemplo, una interconexión dedicada)" }
+explanation:
+  correct: "Los servicios de conexión directa ofrecen enlaces privados con un rendimiento predecible."
+  wrong:
+    a: "Comparte la ruta de internet."
+    b: "Es por dispositivo."
+    c: "Viaja por internet."

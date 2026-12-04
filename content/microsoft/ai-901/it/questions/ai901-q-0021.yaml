@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: it
+scenario: "Un team sviluppa un'applicazione client per il proprio agente e vuole evitare di memorizzare le chiavi API nell'app."
+question: "Qual è l'approccio di autenticazione consigliato?"
+options:
+  - { id: a, text: "Inserire la chiave direttamente nel codice sorgente" }
+  - { id: b, text: "Autenticazione Microsoft Entra ID con accesso basato sui ruoli" }
+  - { id: c, text: "Condividere una chiave in un repository pubblico" }
+  - { id: d, text: "Disattivare l'autenticazione" }
+explanation:
+  correct: "L'autenticazione Entra ID con RBAC evita chiavi di lunga durata e collega l'accesso a identità."
+  wrong:
+    a: "Non sicuro."
+    c: "Non sicuro."
+    d: "Non accettabile."

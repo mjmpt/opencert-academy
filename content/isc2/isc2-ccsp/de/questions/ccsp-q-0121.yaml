@@ -1,0 +1,16 @@
+id: ccsp-q-0121
+exam: isc2-ccsp
+lang: de
+scenario: "Jedes Team baut seine eigenen VM-Images von Hand. Audits finden unterschiedliche Einstellungen, zusätzliche Dienste und fehlende Agenten."
+question: "Welche Praxis liefert konsistente, sichere Builds?"
+options:
+  - { id: a, text: "Jedes Team bei seinem eigenen Prozess belassen" }
+  - { id: b, text: "Die Standard-Images des Anbieters unverändert verwenden" }
+  - { id: c, text: "Gehärtete Golden Images, erstellt nach einem Benchmark, versioniert und regelmäßig neu gebaut" }
+  - { id: d, text: "Die Sicherheitsagenten deaktivieren, um CPU zu sparen" }
+explanation:
+  correct: "Golden Images auf Basis eines Härtungs-Benchmarks wie CIS geben jeder Bereitstellung dieselbe sichere Baseline."
+  wrong:
+    a: "Verursacht die festgestellte Abweichung."
+    b: "Standardwerte sind nicht nach Unternehmensrichtlinie gehärtet."
+    d: "Nimmt die Sichtbarkeit."

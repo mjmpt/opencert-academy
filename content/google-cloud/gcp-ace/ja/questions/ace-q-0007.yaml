@@ -1,0 +1,16 @@
+id: ace-q-0007
+exam: gcp-ace
+lang: ja
+scenario: "エンジニアはプロジェクトを作成できるものの、新しいプロジェクトを会社の請求先アカウントにリンクしようとするとエラーが発生します。"
+question: "何が不足している可能性が最も高いですか。"
+options:
+  - { id: a, text: "Compute Admin ロール" }
+  - { id: b, text: "有効化された BigQuery API" }
+  - { id: c, text: "Shared VPC ホスト プロジェクト" }
+  - { id: d, text: "請求先アカウントに対する Billing Account User ロール" }
+explanation:
+  correct: "プロジェクトをリンクするには、プロジェクト側の権限だけでなく、請求先アカウント側の権限 (Billing Account User) も必要です。"
+  wrong:
+    a: "課金とは関係ありません。"
+    b: "課金のリンクとは関係ありません。"
+    c: "関係ありません。"

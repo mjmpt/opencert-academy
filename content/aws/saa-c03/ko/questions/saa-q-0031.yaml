@@ -1,0 +1,16 @@
+id: saa-q-0031
+exam: saa-c03
+lang: ko
+scenario: "RDS MySQL의 제품 카탈로그가 쓰기 작업은 적은 반면 읽기 쿼리로 인해 과부하가 걸리고 있습니다."
+question: "가장 직접적인 해결 방법은 무엇입니까?"
+options:
+  - { id: a, text: "Multi-AZ 활성화" }
+  - { id: b, text: "스토리지 크기 증가" }
+  - { id: c, text: "읽기 전용 복제본을 추가하고 읽기 트래픽을 해당 복제본으로 전송" }
+  - { id: d, text: "Glacier 스토리지로 전환" }
+explanation:
+  correct: "읽기 전용 복제본은 기본 인스턴스에서 읽기 트래픽 부하를 분산합니다."
+  wrong:
+    a: "단일 인스턴스의 Multi-AZ 대기 인스턴스는 읽기를 처리하지 않습니다."
+    b: "스토리지 크기는 읽기 용량을 추가하지 않습니다."
+    d: "데이터베이스 옵션이 아닙니다."

@@ -1,0 +1,16 @@
+id: sc200-q-0058
+exam: sc-200
+lang: zh-hant
+scenario: "一項搜捕任務需要在資料湖層保留的 18 個月 Proxy 記錄中搜尋單一網域，並將符合的資料列儲存起來以供分析師快速查詢。"
+question: "哪種方法最符合需求？"
+options:
+  - { id: a, text: "近即時規則 (near-real-time rule)" }
+  - { id: b, text: "在資料湖上執行 KQL 工作，將結果寫入分析層的資料表" }
+  - { id: c, text: "即時串流 (Livestream)" }
+  - { id: d, text: "自動化規則" }
+explanation:
+  correct: "資料湖 KQL 工作可針對長期資料執行查詢，並能將結果升級至分析層資料表。"
+  wrong:
+    a: "僅查詢近期分析層的資料。"
+    c: "僅監看新發生的事件。"
+    d: "用於處理資安事件。"

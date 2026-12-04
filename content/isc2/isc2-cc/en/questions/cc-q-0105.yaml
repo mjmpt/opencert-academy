@@ -1,0 +1,31 @@
+id: cc-q-0105
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company places its public web server in a separate network between the internet and the internal LAN."
+question: "What is this segment called?"
+options:
+  - { id: a, text: "A DMZ (screened subnet)" }
+  - { id: b, text: "A VLAN trunk" }
+  - { id: c, text: "An air gap" }
+  - { id: d, text: "A honeynet" }
+answer: [a]
+explanation:
+  correct: "A DMZ hosts public-facing services, separated from internal networks."
+  wrong:
+    b: "Switch link."
+    c: "Fully disconnected."
+    d: "Decoy network."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/demilitarized_zone
+    title: "Demilitarized zone (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["demilitarized zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

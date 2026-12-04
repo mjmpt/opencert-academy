@@ -1,0 +1,16 @@
+id: aif-q-0002
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe treina um modelo com transações antigas que já estão marcadas como fraude ou legítimas."
+question: "Que tipo de aprendizado é esse?"
+options:
+  - { id: a, text: "Aprendizado supervisionado" }
+  - { id: b, text: "Aprendizado não supervisionado" }
+  - { id: c, text: "Aprendizado por reforço" }
+  - { id: d, text: "Apenas aprendizado por transferência" }
+explanation:
+  correct: "Aprender com exemplos rotulados (fraude ou legítima) é aprendizado supervisionado."
+  wrong:
+    b: "O aprendizado não supervisionado usa dados não rotulados."
+    c: "O aprendizado por reforço aprende com recompensas, por tentativa e erro."
+    d: "O aprendizado por transferência reaproveita um modelo treinado; o fato principal aqui são os dados rotulados."

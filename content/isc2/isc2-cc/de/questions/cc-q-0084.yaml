@@ -1,0 +1,16 @@
+id: cc-q-0084
+exam: isc2-cc
+lang: de
+scenario: "Entwickler nehmen an einem zweitägigen Kurs zu sicherer Programmierung teil."
+question: "Worum handelt es sich dabei im Lernkontinuum?"
+options:
+  - { id: a, text: "Awareness" }
+  - { id: b, text: "Education" }
+  - { id: c, text: "Zertifizierung" }
+  - { id: d, text: "Training" }
+explanation:
+  correct: "Training vermittelt rollenspezifische Fähigkeiten."
+  wrong:
+    a: "Awareness umfasst kurze Hinweise und Sensibilisierung für alle."
+    b: "Education bezeichnet eine tiefere, längerfristige fachliche Ausbildung."
+    c: "Eine Zertifizierung ist ein Nachweis, keine Lernform."

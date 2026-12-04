@@ -1,0 +1,16 @@
+id: az900-q-0079
+exam: az-900
+lang: de
+scenario: "Ein kleines Unternehmen hat nicht genügend Personal, um Server zu patchen und sich vor Netzwerkangriffen zu schützen."
+question: "Welcher Cloud-Sicherheitsvorteil hilft am meisten?"
+options:
+  - { id: a, text: "Der Anbieter übernimmt die Verantwortung für die Daten des Unternehmens" }
+  - { id: b, text: "PaaS und SaaS verlagern das Patchen zum Anbieter, und der Anbieter bietet integrierte Schutzmechanismen wie DDoS-Schutz" }
+  - { id: c, text: "Sicherheit wird in der Cloud nicht mehr benötigt" }
+  - { id: d, text: "Cloud-Ressourcen können nicht angegriffen werden" }
+explanation:
+  correct: "Bei PaaS und SaaS patcht der Anbieter mehr vom Stack, und die Cloud bietet Plattform-Sicherheitstools."
+  wrong:
+    a: "Daten bleiben in der Verantwortung des Kunden."
+    c: "Sicherheit wird immer geteilt."
+    d: "Sie können angegriffen werden."

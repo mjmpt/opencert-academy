@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: zh-hant
+scenario: "使用者刪除了 VM 上的一個檔案，而該 VM 使用 Azure Backup 每天備份。"
+question: "最快的還原選項是什麼？"
+options:
+  - { id: a, text: "取代所有磁碟" }
+  - { id: b, text: "從還原點進行檔案層級復原" }
+  - { id: c, text: "Site Recovery 容錯移轉" }
+  - { id: d, text: "建立新的 VM" }
+explanation:
+  correct: "檔案層級復原會掛載還原點，讓您可以把個別檔案複製回去。"
+  wrong:
+    a: "會覆寫所有內容。"
+    c: "適用於區域性災難。"
+    d: "只還原一個檔案時沒有必要。"

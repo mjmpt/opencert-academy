@@ -1,0 +1,16 @@
+id: sc900-q-0032
+exam: sc-900
+lang: ru
+scenario: "Зараженный ноутбук необходимо изолировать от сети, сохранив при этом возможность удаленного доступа к нему для специалистов по расследованию."
+question: "Какой продукт обеспечивает изоляцию устройств, а также обнаружение и реагирование на конечных точках (EDR)?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "Microsoft Defender for Endpoint обеспечивает возможности EDR и действия по реагированию, такие как изоляция устройства."
+  wrong:
+    a: "Защищает электронную почту и средства совместной работы."
+    b: "Ведет журналы активности."
+    d: "Обеспечивает безопасное хранение секретов."

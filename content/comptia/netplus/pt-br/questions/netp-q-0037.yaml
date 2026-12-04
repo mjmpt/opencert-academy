@@ -1,0 +1,16 @@
+id: netp-q-0037
+exam: netplus
+lang: pt-br
+scenario: "As mudanças na rede precisam ser definidas em arquivos versionados e aplicadas automaticamente em muitos dispositivos."
+question: "Qual prática é esta?"
+options:
+  - { id: a, text: "Infraestrutura como código" }
+  - { id: b, text: "Somente janelas de mudança manuais" }
+  - { id: c, text: "Segurança de porta" }
+  - { id: d, text: "Gerenciamento fora de banda" }
+explanation:
+  correct: "A infraestrutura como código define as configurações em arquivos que as ferramentas aplicam de forma consistente."
+  wrong:
+    b: "Não é automatizada."
+    c: "Controle de acesso nas portas."
+    d: "Caminho de gerenciamento separado."

@@ -1,0 +1,16 @@
+id: aif-q-0026
+exam: aif-c01
+lang: zh-hant
+scenario: "人工評審會對成對的模型答案進行排序。獎勵模型學習他們的偏好，然後將基礎模型調整為偏好的答案。"
+question: "這是哪一種技術？"
+options:
+  - { id: a, text: "蒸餾" }
+  - { id: b, text: "批次推論" }
+  - { id: c, text: "非監督式分群" }
+  - { id: d, text: "從人類回饋中學習的強化學習（RLHF）" }
+explanation:
+  correct: "RLHF 利用人類的偏好排序來訓練獎勵模型，並以它引導基礎模型的調整。"
+  wrong:
+    a: "蒸餾是以較大的模型訓練較小的模型。"
+    b: "這是離線執行預測。"
+    c: "分群是把未標記的資料分組。"

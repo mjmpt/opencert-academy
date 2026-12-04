@@ -1,0 +1,19 @@
+id: az900-q-0003
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan rintisan membutuhkan server untuk peluncuran produk tetapi memiliki sedikit dana kas. Pimpinan keuangan tidak ingin pembelian perangkat keras besar yang dibiarkan menganggur jika peluncuran gagal.
+question: >
+  Karakteristik cloud manakah yang mengatasi kekhawatiran pimpinan keuangan tersebut?
+options:
+  - { id: a, text: "Model berbasis konsumsi, yang mengubah pengeluaran modal di muka menjadi pengeluaran operasional" }
+  - { id: b, text: "Pasangan region, yang memotong setengah biaya pusat data kedua" }
+  - { id: c, text: "Kapasitas cadangan yang dibeli untuk tiga tahun di muka" }
+  - { id: d, text: "Private cloud yang dibangun di kantor perusahaan rintisan itu sendiri" }
+explanation:
+  correct: >
+    Dengan model berbasis konsumsi, Anda membayar sumber daya yang digunakan, tanpa pembelian perangkat keras di muka. Pengeluaran menjadi biaya operasional yang turun saat penggunaan turun.
+  wrong:
+    b: Pasangan region berkaitan dengan ketahanan dan urutan pembaruan, bukan untuk menghindari pembelian perangkat keras.
+    c: Komitmen tiga tahun adalah jenis kewajiban di muka yang ingin dihindari oleh pimpinan keuangan.
+    d: Private cloud on-premises memerlukan pembelian perangkat keras yang tidak mampu dibeli oleh perusahaan rintisan tersebut.

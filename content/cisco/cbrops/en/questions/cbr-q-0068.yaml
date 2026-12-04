@@ -1,0 +1,31 @@
+id: cbr-q-0068
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker sends TCP packets with only the ACK flag set to probe a network. A stateless router ACL allows \"established\" traffic by checking the ACK bit."
+question: "Which device would drop these probes?"
+options:
+  - { id: a, text: "The same stateless ACL" }
+  - { id: b, text: "A NetFlow collector" }
+  - { id: c, text: "A network tap" }
+  - { id: d, text: "A stateful firewall" }
+answer: [d]
+explanation:
+  correct: "A stateful firewall checks packets against its connection table, so an ACK with no matching session is dropped."
+  wrong:
+    a: "It only checks the flag."
+    b: "It does not filter traffic."
+    c: "It only copies traffic."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/stateful_inspection
+    title: "Stateful inspection (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["stateful"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

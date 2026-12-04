@@ -1,0 +1,19 @@
+id: az900-q-0013
+exam: az-900
+lang: id
+scenario: >
+  Sebuah kantor akuntan harus menyimpan file audit tertutup selama tujuh tahun. Tidak seorang pun membacanya kecuali otoritas pajak bertanya, dan kantor tersebut memiliki waktu beberapa hari untuk menjawab permintaan semacam itu. Perusahaan menginginkan biaya penyimpanan terendah.
+question: >
+  Tier akses blob manakah yang sesuai?
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Cool" }
+  - { id: c, text: "Cold" }
+  - { id: d, text: "Archive" }
+explanation:
+  correct: >
+    Tier archive memiliki biaya penyimpanan terendah dan cocok untuk data yang disimpan dalam waktu lama dan jarang dibaca. Membaca blob yang di-archive memerlukan rehidrasi, yang dapat memakan waktu berjam-jam, dan perusahaan dapat menunggu selama beberapa hari.
+  wrong:
+    a: Hot memiliki biaya penyimpanan tertinggi dan cocok untuk data yang sering dibaca.
+    b: Cool lebih murah daripada hot tetapi lebih mahal untuk disimpan daripada archive. Ini cocok untuk data yang jarang dibaca.
+    c: Cold lebih mahal untuk disimpan daripada archive. Ini cocok untuk data yang jarang dibaca tetapi harus tetap online.

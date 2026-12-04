@@ -1,0 +1,16 @@
+id: ace-q-0062
+exam: gcp-ace
+lang: pt-br
+scenario: "Somente VMs marcadas com \"web\" devem aceitar HTTPS da internet em uma VPC."
+question: "Como a regra de firewall deve ser definida?"
+options:
+  - { id: a, text: "Entrada permitindo TCP 443 de 0.0.0.0/0 com a tag de destino \"web\"" }
+  - { id: b, text: "Saída permitindo tudo para 0.0.0.0/0" }
+  - { id: c, text: "Entrada permitindo todas as portas para todas as instâncias" }
+  - { id: d, text: "Negar toda a entrada com prioridade 0" }
+explanation:
+  correct: "Tags de destino ou contas de serviço limitam quais VMs uma regra se aplica."
+  wrong:
+    b: "Direção errada."
+    c: "Amplo demais."
+    d: "Bloqueia tudo."

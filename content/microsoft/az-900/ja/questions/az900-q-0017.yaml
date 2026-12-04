@@ -1,0 +1,16 @@
+id: az900-q-0017
+exam: az-900
+lang: ja
+scenario: "あるソフトウェア企業は、すべてのAzureリソースをEUリージョン内に保持する必要があります。最近ある開発者がデモのためにUSリージョンに3つの仮想マシンを作成しました。経営陣は、今後EU外の新しいリソースをAzureが拒否することを望んでいます。"
+question: "どのサービスがこれを強制すべきですか。"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azureのロールベースのアクセス制御" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: "Azure Policyは、ルールに対してリソースを評価します。拒否効果を持つ場所ポリシーは、許可されていないリージョンでの作成要求を拒否し、コンプライアンスビューにはルールに違反する既存のリソースが一覧表示されます。"
+  wrong:
+    b: "RBACはリソースに対して誰がアクションを実行できるかを制御するものであり、リソースがどのリージョンを使用できるかを制御するものではありません。"
+    c: "Defender for Cloudはセキュリティ体制と脅威を評価します。リージョンルールのためのツールではありません。"
+    d: "Service HealthはAzureのインシデントとメンテナンスを報告します。何も強制しません。"

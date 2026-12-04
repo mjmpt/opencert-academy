@@ -1,0 +1,16 @@
+id: dva-q-0003
+exam: dva-c02
+lang: pt-br
+scenario: "Um evento de pedido precisa ser entregue a três serviços independentes: cobrança, e-mail e analytics. Cada serviço precisa do próprio comportamento de nova tentativa."
+question: "Qual padrão se encaixa melhor?"
+options:
+  - { id: a, text: "Publicar em um tópico do SNS com uma fila do SQS assinada por serviço" }
+  - { id: b, text: "Colocar os três serviços atrás de uma única fila do SQS" }
+  - { id: c, text: "Chamar os três serviços em sequência a partir do produtor" }
+  - { id: d, text: "Gravar o evento em um bucket do S3 e consultá-lo periodicamente" }
+explanation:
+  correct: "O fanout do SNS para o SQS dá a cada consumidor a própria fila durável, para que cada um possa tentar de novo e escalar de forma independente."
+  wrong:
+    b: "Cada mensagem seria consumida por apenas um dos serviços."
+    c: "Acopla o produtor a todos os consumidores e às falhas deles."
+    d: "Consultar o S3 é lento e adiciona trabalho a cada consumidor."

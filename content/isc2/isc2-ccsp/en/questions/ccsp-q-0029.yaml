@@ -1,0 +1,31 @@
+id: ccsp-q-0029
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Cloud administrators keep standing owner access \"for emergencies\"."
+question: "What should replace it?"
+options:
+  - { id: a, text: "More owners" }
+  - { id: b, text: "Shared admin account" }
+  - { id: c, text: "Permanent access with longer passwords" }
+  - { id: d, text: "Just-in-time elevation with approval, plus monitored break-glass accounts" }
+answer: [d]
+explanation:
+  correct: "JIT removes standing privilege; break-glass covers true emergencies."
+  wrong:
+    a: "Increases risk."
+    b: "No accountability."
+    c: "Still standing privilege."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

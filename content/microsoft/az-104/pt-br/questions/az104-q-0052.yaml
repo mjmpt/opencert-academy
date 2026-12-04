@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: pt-br
+scenario: "VMs web atrás de um balanceador de carga público Standard aparecem como não íntegras, embora o site funcione quando acessado diretamente em cada VM."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "O balanceador de carga usa o SKU Basic" }
+  - { id: b, text: "Uma regra de NSG nega o tráfego da tag de serviço AzureLoadBalancer" }
+  - { id: c, text: "O IP público é estático" }
+  - { id: d, text: "As VMs não têm endereços IP públicos" }
+explanation:
+  correct: "As sondagens de integridade vêm da tag AzureLoadBalancer; uma regra de negação ampla pode bloqueá-las."
+  wrong:
+    a: "O cenário diz Standard."
+    c: "Estático é o esperado para o Standard."
+    d: "Não é necessário atrás de um balanceador de carga."

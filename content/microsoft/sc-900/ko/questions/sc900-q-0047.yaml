@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: ko
+scenario: "조달 팀은 공급업체로 승인하기 위해 Microsoft 365의 최신 SOC 2 보고서가 필요합니다."
+question: "어디에서 찾아야 합니까?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal은 Microsoft의 감사 보고서와 인증서를 게시합니다."
+  wrong:
+    b: "SIEM 도구입니다."
+    c: "CASB 도구입니다."
+    d: "안전한 VM 접근 서비스입니다."

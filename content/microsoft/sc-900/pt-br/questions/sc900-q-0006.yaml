@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: pt-br
+scenario: "Um usuário entra com sucesso, mas não pode abrir a pasta da folha de pagamento."
+question: "Qual processo negou o acesso?"
+options:
+  - { id: a, text: "Autenticação" }
+  - { id: b, text: "Autorização" }
+  - { id: c, text: "Federação" }
+  - { id: d, text: "Hash" }
+explanation:
+  correct: "A autorização decide o que uma identidade autenticada pode acessar."
+  wrong:
+    a: "A autenticação deu certo."
+    c: "Não está envolvida."
+    d: "Não é uma decisão de acesso."

@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: zh-hans
+scenario: "日志只写入一次，30 天后很少被读取，7 年后删除。"
+question: "哪种设计可以兼顾成本？"
+options:
+  - { id: a, text: "始终使用热层" }
+  - { id: b, text: "使用 Blob 生命周期管理，将数据随时间依次移至冷层，然后移至归档层，并在 7 年后删除" }
+  - { id: c, text: "高级块 Blob" }
+  - { id: d, text: "Azure Files 高级版" }
+explanation:
+  correct: "生命周期规则会随着数据变旧，将 Blob 移至成本更低的层级，并在保留期结束时将其删除。"
+  wrong:
+    a: "这是成本最高的方式。"
+    c: "成本更高。"
+    d: "这是文件共享的定价。"

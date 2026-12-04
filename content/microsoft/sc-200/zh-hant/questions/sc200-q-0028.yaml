@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: zh-hant
+scenario: "團隊希望 Sentinel 能在不撰寫閾值的情況下，標記例如使用者突然存取大量資源等異常行為。"
+question: "哪項功能最合適？"
+options:
+  - { id: a, text: "威脅情報規則" }
+  - { id: b, text: "監看清單" }
+  - { id: c, text: "自動化規則" }
+  - { id: d, text: "機器學習異常規則 (Machine learning anomaly rules)" }
+explanation:
+  correct: "異常規則使用機器學習基準線來偵測異常行為，其結果可供檢閱與調校。"
+  wrong:
+    a: "用於比對指標，而非行為基準線。"
+    b: "用於存放參考資料。"
+    c: "用於處理事件。"

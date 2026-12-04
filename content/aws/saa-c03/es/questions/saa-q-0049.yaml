@@ -1,0 +1,16 @@
+id: saa-q-0049
+exam: saa-c03
+lang: es
+scenario: "La contraseña de la base de datos de una aplicación web debe rotar automáticamente cada 30 días."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "AWS Secrets Manager con la rotación activada" }
+  - { id: b, text: "Una variable de entorno en EC2" }
+  - { id: c, text: "Un objeto de S3 que contiene la contraseña" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Secrets Manager almacena secretos y puede rotarlos según un calendario."
+  wrong:
+    b: "No hay rotación."
+    c: "No es un almacén de secretos."
+    d: "No tiene relación."

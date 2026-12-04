@@ -1,0 +1,31 @@
+id: pca-q-0035
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Casual game servers can tolerate interruption and should cost as little as possible; ranked servers cannot be interrupted."
+question: "How should capacity be provisioned?"
+options:
+  - { id: a, text: "Spot VMs for both" }
+  - { id: b, text: "Standard VMs for both" }
+  - { id: c, text: "Spot VMs for casual servers and standard VMs for ranked servers" }
+  - { id: d, text: "Sole-tenant nodes for both" }
+answer: [c]
+explanation:
+  correct: "Spot capacity suits interruptible work; critical work needs standard capacity."
+  wrong:
+    a: "Ranked servers would be interrupted."
+    b: "Misses savings."
+    d: "Unneeded isolation and cost."
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs"
+    checked: 2026-11-24
+    expect: ["spot vm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

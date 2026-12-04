@@ -1,0 +1,16 @@
+id: aif-q-0004
+exam: aif-c01
+lang: es
+scenario: "Una distribuidora eléctrica debe calcular los recargos por mora exactamente como indica una fórmula del contrato con el cliente."
+question: "¿Cuál es el mejor enfoque?"
+options:
+  - { id: a, text: "Entrenar un modelo de regresión con recargos anteriores" }
+  - { id: b, text: "Implementar la fórmula en código común" }
+  - { id: c, text: "Usar un modelo fundacional para calcular el recargo" }
+  - { id: d, text: "Usar agrupamiento para separar antes a los clientes" }
+explanation:
+  correct: "La IA no es adecuada cuando se exige un resultado específico basado en reglas. El código determinista es más barato y exacto."
+  wrong:
+    a: "Una regla exacta y conocida no necesita una predicción."
+    c: "Un FM puede equivocarse y no es determinista."
+    d: "El agrupamiento no calcula un recargo definido."

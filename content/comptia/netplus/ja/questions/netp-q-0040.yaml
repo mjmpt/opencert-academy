@@ -1,0 +1,16 @@
+id: netp-q-0040
+exam: netplus
+lang: ja
+scenario: "2 つの企業がインターネット上のそれぞれの自律システム (AS) 間で経路を交換しています。"
+question: "どのプロトコルが使用されますか。"
+options:
+  - { id: a, text: "RIP" }
+  - { id: b, text: "OSPF" }
+  - { id: c, text: "EIGRP" }
+  - { id: d, text: "BGP" }
+explanation:
+  correct: "BGP は自律システム間で経路を交換する外部ゲートウェイプロトコル (EGP) です。"
+  wrong:
+    a: "小規模な内部ネットワーク向けです。"
+    b: "内部ゲートウェイプロトコル (IGP) です。"
+    c: "内部向けプロトコルです。"

@@ -1,0 +1,42 @@
+id: az900-q-0050
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A company moves an old HR application to an Azure VM. The application
+  authenticates users with Kerberos and needs the server joined to a domain with
+  Group Policy. The company does not want to deploy, patch or back up domain
+  controllers in Azure.
+question: >
+  Which service should the company use?
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure role-based access control" }
+  - { id: d, text: "Microsoft Entra B2B collaboration" }
+answer: [a]
+explanation:
+  correct: >
+    Microsoft Entra Domain Services provides managed domain services such as
+    domain join, Group Policy, LDAP and Kerberos or NTLM authentication, without
+    running your own domain controllers.
+  wrong:
+    b: Conditional Access sets sign-in conditions. It does not provide a domain or Kerberos.
+    c: Azure RBAC controls who can manage Azure resources. It is not a domain service.
+    d: B2B collaboration invites external users as guests. It does not join servers to a domain.
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/domain-services/overview
+    title: What is Microsoft Entra Domain Services? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Kerberos", "domain join"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

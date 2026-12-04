@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: pt-br
+scenario: "Uma equipe de desenvolvimento quer enviar o código da sua aplicação web e fazer a AWS provisionar as instâncias, o balanceador de carga e o escalonamento, mantendo a possibilidade de ver esses recursos."
+question: "Qual serviço se aplica?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "O Elastic Beanstalk implanta e gerencia a plataforma para o código enviado, incluindo capacidade, balanceamento de carga e escalonamento."
+  wrong:
+    a: "O CloudTrail registra atividade de API."
+    c: "O EKS roda Kubernetes; a equipe gerenciaria as cargas de trabalho do cluster."
+    d: "O Batch roda jobs de computação em lote."

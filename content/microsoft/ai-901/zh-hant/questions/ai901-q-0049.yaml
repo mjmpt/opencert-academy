@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: zh-hant
+scenario: "每晚的排程作業會把 3,000 則留言送到 Azure Language，其中部分結果以錯誤形式回傳。"
+question: "程式碼應如何處理這種情況？"
+options:
+  - { id: a, text: "逐一檢查每份文件的結果是否有錯誤，並記錄或重試那些文件" }
+  - { id: b, text: "假設整批失敗，並捨棄所有結果" }
+  - { id: c, text: "忽略錯誤" }
+  - { id: d, text: "把每則留言送出十次" }
+explanation:
+  correct: "批次呼叫會回傳每份文件各自的結果，必須逐一檢查。"
+  wrong:
+    b: "會浪費正確的結果。"
+    c: "會無聲無息地遺失資料。"
+    d: "浪費資源。"

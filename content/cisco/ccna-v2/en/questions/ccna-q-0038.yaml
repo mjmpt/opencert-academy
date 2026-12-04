@@ -1,0 +1,31 @@
+id: ccna-q-0038
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The login method list is aaa authentication login default group ADMIN-AAA local. The TACACS+ server rejects a user's password."
+question: "What happens?"
+options:
+  - { id: a, text: "The router tries the local database next" }
+  - { id: b, text: "The user is logged in with privilege 1" }
+  - { id: c, text: "The login is denied" }
+  - { id: d, text: "The router tries RADIUS" }
+answer: [c]
+explanation:
+  correct: "Fallback to the next method happens only on an error or no response. An explicit reject ends authentication."
+  wrong:
+    a: "Local is used only if the servers do not respond."
+    b: "A rejection denies access."
+    d: "RADIUS is not in the list."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8907
+    title: "RFC 8907, The TACACS+ Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["TACACS+"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0019
+exam: clf-c02
+lang: zh-hant
+scenario: "一個獨立的 AWS 帳戶（不在 AWS Organizations 中）必須在專案結束時關閉。"
+question: "哪一個身分必須執行這項工作？"
+options:
+  - { id: a, text: "任何具有 AdministratorAccess 政策的 IAM 使用者" }
+  - { id: b, text: "AWS 帳戶的根使用者" }
+  - { id: c, text: "由帳務團隊擔任的 IAM 角色" }
+  - { id: d, text: "AWS Support，在開立工單之後" }
+explanation:
+  correct: "關閉獨立帳戶是需要根使用者憑證的工作之一。"
+  wrong:
+    a: "AdministratorAccess 不涵蓋獨立帳戶中保留給根使用者的工作。"
+    c: "角色無法關閉獨立帳戶。在 AWS Organizations 中，管理帳戶可以關閉成員帳戶。"
+    d: "AWS Support 不會代表客戶關閉帳戶。"

@@ -1,0 +1,31 @@
+id: ccna-q-0034
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A router has no router-id command, loopback0 at 5.5.5.5 and physical interfaces at 10.1.1.1 and 192.168.1.1."
+question: "Which OSPF router ID is chosen?"
+options:
+  - { id: a, text: "192.168.1.1" }
+  - { id: b, text: "10.1.1.1" }
+  - { id: c, text: "5.5.5.5" }
+  - { id: d, text: "0.0.0.0" }
+answer: [c]
+explanation:
+  correct: "Without a configured router ID, OSPF uses the highest IP on an up loopback, then the highest physical interface IP."
+  wrong:
+    a: "Loopbacks are preferred over physical interfaces."
+    b: "Loopbacks are preferred."
+    d: "A router ID is always chosen when an interface is up."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-22
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

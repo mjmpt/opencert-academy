@@ -1,0 +1,31 @@
+id: ace-q-0024
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before patching a database VM, the engineer wants a quick backup of its persistent disk."
+question: "What should be created?"
+options:
+  - { id: a, text: "A disk snapshot" }
+  - { id: b, text: "A custom role" }
+  - { id: c, text: "A new VPC" }
+  - { id: d, text: "A log sink" }
+answer: [a]
+explanation:
+  correct: "Snapshots back up persistent disks and can be restored to new disks."
+  wrong:
+    b: "Roles control access."
+    c: "Unrelated."
+    d: "Logs are not disk backups."
+sources:
+  - url: https://cloud.google.com/compute/docs/disks/create-snapshots
+    title: "Create snapshots (Compute Engine)"
+    checked: 2026-11-22
+    expect: ["snapshot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

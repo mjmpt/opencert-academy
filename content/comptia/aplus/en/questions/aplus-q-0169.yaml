@@ -1,0 +1,31 @@
+id: aplus-q-0169
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician is about to replace RAM in a desktop."
+question: "Which precaution protects the modules?"
+options:
+  - { id: a, text: "Wear rubber gloves only" }
+  - { id: b, text: "Work on carpet" }
+  - { id: c, text: "Keep the PC plugged in and on" }
+  - { id: d, text: "Use an antistatic wrist strap and mat, with the PC unplugged" }
+answer: [d]
+explanation:
+  correct: "ESD protection and removing power protect components and people."
+  wrong:
+    a: "Not ESD protection."
+    b: "Increases static."
+    c: "Unsafe."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/uninterruptible_power_supply
+    title: "Uninterruptible power supply (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["uninterruptible power supply"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

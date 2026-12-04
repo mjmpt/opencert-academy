@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: it
+scenario: "I dati devono sopravvivere a un'intera interruzione regionale e le applicazioni devono poter leggere i dati dalla regione secondaria durante l'interruzione."
+question: "Quale opzione di ridondanza è adatta?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS o RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "GRS senza accesso in lettura" }
+explanation:
+  correct: "Le opzioni geo-ridondanti con accesso in lettura replicano verso una regione abbinata e consentono le letture dalla secondaria."
+  wrong:
+    a: "Regione singola."
+    c: "Singolo data center."
+    d: "La secondaria non è leggibile fino al failover."

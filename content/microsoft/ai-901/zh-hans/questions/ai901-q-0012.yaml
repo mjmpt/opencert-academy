@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: zh-hans
+scenario: "呼叫中心需要录音通话的文字记录，并标识出每位说话人。"
+question: "哪种功能合适？"
+options:
+  - { id: a, text: "文本转语音" }
+  - { id: b, text: "图像分析" }
+  - { id: c, text: "关键短语提取" }
+  - { id: d, text: "带说话人分离 (diarization) 的语音转文本" }
+explanation:
+  correct: "语音识别将音频转录为文字，说话人分离则区分不同的说话人。"
+  wrong:
+    a: "将文本转换为音频。"
+    b: "处理图像。"
+    c: "处理已有的文本。"

@@ -1,0 +1,31 @@
+id: cissp-q-0094
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Backup tapes are sent to an off-site vault by courier."
+question: "What is the MOST important protection?"
+options:
+  - { id: a, text: "Bright labels showing the contents" }
+  - { id: b, text: "Faster couriers" }
+  - { id: c, text: "Storing them in the office instead" }
+  - { id: d, text: "Encrypting the tapes and logging custody transfers" }
+answer: [d]
+explanation:
+  correct: "Encrypted media and tracked custody protect data if tapes are lost or stolen."
+  wrong:
+    a: "Reveals value to thieves."
+    b: "Speed is not protection."
+    c: "Defeats off-site protection."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-23
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

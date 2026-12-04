@@ -1,0 +1,31 @@
+id: ccna-q-0044
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Firewall logs show only IP addresses. The team wants the log tool to show hostnames for internal servers."
+question: "Which records are needed?"
+options:
+  - { id: a, text: "PTR records in the reverse lookup zone" }
+  - { id: b, text: "MX records" }
+  - { id: c, text: "NS records" }
+  - { id: d, text: "CNAME records" }
+answer: [a]
+explanation:
+  correct: "PTR records map IP addresses back to names for reverse lookups."
+  wrong:
+    b: "These are for mail."
+    c: "These delegate zones."
+    d: "These create aliases."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain Names: Implementation and Specification (IETF)"
+    checked: 2026-11-22
+    expect: ["PTR"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

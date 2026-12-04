@@ -1,0 +1,16 @@
+id: saa-q-0047
+exam: saa-c03
+lang: zh-hans
+scenario: "EC2 上的应用程序需要从一个 S3 存储桶读取对象。"
+question: "授予访问权限最安全的方式是什么？"
+options:
+  - { id: a, text: "将 IAM 用户的访问密钥存储在实例上" }
+  - { id: b, text: "附加带有允许读取该存储桶策略的 IAM 角色" }
+  - { id: c, text: "将存储桶设为公开" }
+  - { id: d, text: "使用根账户密钥" }
+explanation:
+  correct: "实例角色会提供受策略范围限制的临时凭证。"
+  wrong:
+    a: "磁盘上会存放长期有效的凭证。"
+    c: "会暴露数据。"
+    d: "切勿用于应用程序。"

@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: de
+scenario: "Eine Lizenzregel verlangt, dass eine VM auf physischen Servern läuft, die nicht mit anderen Kunden geteilt werden."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Spot-VMs" }
+  - { id: b, text: "Eine Nähe-Platzierungsgruppe" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "Eine Verfügbarkeitsgruppe" }
+explanation:
+  correct: "Dedicated Host stellt physische Server bereit, die einer einzigen Organisation vorbehalten sind."
+  wrong:
+    a: "Gemeinsam genutzte Kapazität."
+    b: "Platzierung, keine Isolation."
+    d: "Verteilung, keine Isolation."

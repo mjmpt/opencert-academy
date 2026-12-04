@@ -1,0 +1,17 @@
+id: aif-q-0045
+exam: aif-c01
+lang: ar
+scenario: "نموذج في بيئة الإنتاج قيد التشغيل منذ عام. لقد انحرفت بيانات الإدخال الخاصة به وانخفضت دقته، لكن لمჩ يلاحظ أحد ذلك حتى اشتكى المستخدمون."
+question: "ما هي ميزة AWS التي كان يمكنها اكتشاف ذلك مبكراً؟"
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+answer: [a]
+explanation:
+  correct: "يقارن SageMaker Model Monitor بيانات الإنتاج والتنبؤات بخط الأساس وينبه بشأن انحراف جودة البيانات وجودة النموذج."
+  wrong:
+    b: "يقوم Ground Truth بتسمية البيانات قبل التدريب؛ وهو لا يراقب النماذج المنشورة."
+    c: "يوفر JumpStart نماذج مدربة مسبقاً للنشر وليس مراقبة الإنتاج."
+    d: "يوفر Artifact تقارير الامتثال لـ AWS."

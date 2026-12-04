@@ -1,0 +1,31 @@
+id: cissp-q-0060
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A link between two buildings runs near heavy machinery and must resist tapping."
+question: "Which medium is BEST?"
+options:
+  - { id: a, text: "Unshielded twisted pair" }
+  - { id: b, text: "Coaxial cable" }
+  - { id: c, text: "Wi-Fi" }
+  - { id: d, text: "Fiber optic cable" }
+answer: [d]
+explanation:
+  correct: "Fiber is immune to electromagnetic interference and hard to tap."
+  wrong:
+    a: "Vulnerable to interference and tapping."
+    b: "Also electrical."
+    c: "Broadcast and easy to intercept."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

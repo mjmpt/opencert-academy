@@ -1,0 +1,19 @@
+id: aif-q-0070
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个招聘筛选模型的整体准确率表现良好。审计人员按年龄组分别计算入围率后，发现 50 岁以上求职者的入围比例明显偏低。
+question: >
+  是哪种方法揭示了这一问题？
+options:
+  - { id: a, text: "提示词缓存（Prompt caching）" }
+  - { id: b, text: "增加训练轮次（Epochs）" }
+  - { id: c, text: "亚组分析（Subgroup analysis）" }
+  - { id: d, text: "基于 Token 的定价审查" }
+explanation:
+  correct: >
+    亚组分析按不同群体分别计算并比较指标，能够揭示被整体准确率掩盖的群体偏差。
+  wrong:
+    a: "提示词缓存是一项成本与延迟优化功能。"
+    b: "调整训练参数无法发现不同群体间的公平性差异。"
+    d: "定价模式审查与模型公平性无关。"

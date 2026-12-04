@@ -1,0 +1,16 @@
+id: a85-q-0028
+exam: hpe6-a85
+lang: es
+scenario: "Hay lista una corrección de una línea en un uplink del núcleo durante el horario de clases."
+question: "¿Cuál es la forma correcta de aplicarla?"
+options:
+  - { id: a, text: "Aplicarla de inmediato sin avisar a nadie" }
+  - { id: b, text: "Esperar al próximo semestre" }
+  - { id: c, text: "Usar el proceso de cambio adecuado con un paso de vuelta atrás y validar con usuarios y datos" }
+  - { id: d, text: "Reiniciar el núcleo para aplicarla" }
+explanation:
+  correct: "Incluso las correcciones pequeñas necesitan control de cambios, vuelta atrás y validación."
+  wrong:
+    a: "Arriesgado y sin registro."
+    b: "Los usuarios siguen afectados."
+    d: "Caída innecesaria."

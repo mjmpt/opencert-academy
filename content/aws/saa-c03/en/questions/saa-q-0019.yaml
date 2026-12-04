@@ -1,0 +1,31 @@
+id: saa-q-0019
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs to recover from a Region failure within 30 minutes with minimal data loss, at a lower cost than running full capacity in two Regions."
+question: "Which disaster recovery strategy fits?"
+options:
+  - { id: a, text: "Warm standby" }
+  - { id: b, text: "Backup and restore" }
+  - { id: c, text: "Multi-site active/active" }
+  - { id: d, text: "No DR, rely on Multi-AZ" }
+answer: [a]
+explanation:
+  correct: "Warm standby keeps a scaled-down but running copy in another Region that can be scaled up quickly, meeting tens-of-minutes RTO at moderate cost."
+  wrong:
+    b: "RTO would usually be hours."
+    c: "Meets the target but at the highest cost."
+    d: "Multi-AZ does not protect against Region failure."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+    title: "Disaster recovery options in the cloud (AWS whitepaper)"
+    checked: 2026-11-22
+    expect: ["warm standby"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

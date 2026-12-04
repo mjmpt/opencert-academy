@@ -1,0 +1,16 @@
+id: cc-q-0011
+exam: isc2-cc
+lang: de
+scenario: "Eine Organisation schreibt eine jährliche Sicherheitsschulung für alle Mitarbeitenden vor."
+question: "Zu welcher Kontrollkategorie gehört die Sicherheitsschulung?"
+options:
+  - { id: a, text: "Administrativ" }
+  - { id: b, text: "Technisch" }
+  - { id: c, text: "Physisch" }
+  - { id: d, text: "Korrektiv" }
+explanation:
+  correct: "Schulungen sind personen- und prozessbezogene Kontrollen und gehören damit zu den administrativen (organisatorischen) Kontrollen."
+  wrong:
+    b: "Technische Kontrollen werden durch Technologie durchgesetzt."
+    c: "Physische Kontrollen schützen Räume und Gegenstände."
+    d: "Schulungen wirken hauptsächlich präventiv; ihre Kategorie ist administrativ."

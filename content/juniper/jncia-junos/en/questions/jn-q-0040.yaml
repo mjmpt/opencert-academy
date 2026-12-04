@@ -1,0 +1,31 @@
+id: jn-q-0040
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior engineer asks which Junos process maintains the routing tables and runs protocols such as OSPF and BGP."
+question: "Which process is it?"
+options:
+  - { id: a, text: "rpd" }
+  - { id: b, text: "mgd" }
+  - { id: c, text: "chassisd" }
+  - { id: d, text: "dcd" }
+answer: [a]
+explanation:
+  correct: "The routing protocol process (rpd) runs routing protocols and maintains the routing tables on the Routing Engine."
+  wrong:
+    b: "mgd is the management process that handles the CLI and configuration."
+    c: "chassisd manages chassis hardware and alarms."
+    d: "dcd is the device control process that configures interfaces."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-components-and-processes.html
+    title: "Junos OS components and processes (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["rpd"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

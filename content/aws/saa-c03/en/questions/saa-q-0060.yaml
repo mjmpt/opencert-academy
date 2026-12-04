@@ -1,0 +1,31 @@
+id: saa-q-0060
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hundreds of Linux instances need a shared POSIX file system that grows automatically."
+question: "Which service fits?"
+options:
+  - { id: a, text: "EBS gp3" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "Instance store" }
+  - { id: d, text: "Amazon EFS" }
+answer: [d]
+explanation:
+  correct: "EFS is a shared, elastic NFS file system."
+  wrong:
+    a: "Attached to one instance in most cases."
+    b: "Archive."
+    c: "Ephemeral and local."
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+    title: "What is Amazon Elastic File System?"
+    checked: 2026-11-24
+    expect: ["elastic file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

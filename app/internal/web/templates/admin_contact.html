@@ -1,0 +1,20 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<p class="muted"><a href="{{.L "/admin/reports/"}}">{{.T "admin.title"}}</a></p>
+
+<h2>{{.T "admin.open"}} ({{len .D.open}})</h2>
+{{if .D.open}}
+{{range .D.open}}
+<section class="box report-item">
+  <p class="small muted"><span class="oid">#{{.ID}}</span> · {{$.T (print "contact.topic." .Topic)}} · {{.Lang}} · {{date .CreatedAt}}</p>
+  <p><strong>{{.Subject}}</strong></p>
+  <p class="small">{{.Name}} · <a href="mailto:{{.Email}}">{{.Email}}</a></p>
+  <blockquote class="msg">{{.Message}}</blockquote>
+  <form method="post" action="{{$.L (print "/admin/contact/" .ID "/handled/")}}" class="resolve">
+    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+    <button class="btn small">{{$.T "admin.contact_handled"}}</button>
+  </form>
+</section>
+{{end}}
+{{else}}<p class="muted">{{.T "admin.contact_none"}}</p>{{end}}
+{{end}}

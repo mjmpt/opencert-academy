@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: it
+scenario: "Gli utenti accedono alle app di Microsoft 365 e di Azure. La sicurezza vuole l'MFA per tutti gli utenti, ma solo quando viene rilevato un rischio o quando accedono ai portali di amministrazione."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Policy di Microsoft Entra Conditional Access con condizioni di rischio e di applicazione" }
+  - { id: b, text: "MFA per singolo utente, per tutti e sempre" }
+  - { id: c, text: "Scadenza della password ogni 30 giorni" }
+  - { id: d, text: "Solo i security defaults" }
+explanation:
+  correct: "Conditional Access applica controlli come l'MFA in base a condizioni come il rischio di accesso, l'applicazione e la posizione."
+  wrong:
+    b: "Funziona, ma ignora il requisito basato sulle condizioni."
+    c: "Non fornisce l'MFA."
+    d: "Non è configurabile per singola condizione."

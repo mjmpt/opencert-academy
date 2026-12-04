@@ -1,0 +1,16 @@
+id: a85-q-0067
+exam: hpe6-a85
+lang: es
+scenario: "Los dispositivos de la VLAN 45, detrás de un switch de acceso, no obtienen IP; el troncal hacia el core no incluye la VLAN 45."
+question: "¿Cuál es la solución?"
+options:
+  - { id: a, text: "Añadir la VLAN 45 a la lista de VLANs permitidas del troncal en ambos extremos" }
+  - { id: b, text: "Cambiar el canal del AP" }
+  - { id: c, text: "Aumentar el presupuesto de PoE" }
+  - { id: d, text: "Desactivar el DHCP snooping en todos los puertos" }
+explanation:
+  correct: "Las VLANs que faltan en los troncales aíslan a los dispositivos de su gateway y de DHCP."
+  wrong:
+    b: "No tiene relación."
+    c: "No tiene relación."
+    d: "No tiene relación y es menos seguro."

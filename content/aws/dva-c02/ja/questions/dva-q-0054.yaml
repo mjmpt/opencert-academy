@@ -1,0 +1,16 @@
+id: dva-q-0054
+exam: dva-c02
+lang: ja
+scenario: "単体テストの結果が、パイプラインのビルドごとに、合格と不合格の件数とともにコンソールに表示されるべきです。"
+question: "開発者は何を追加すべきですか。"
+options:
+  - { id: a, text: "CloudWatch ダッシュボード" }
+  - { id: b, text: "手動承認アクション" }
+  - { id: c, text: "JUnit XML ファイルを扱う buildspec の reports セクション" }
+  - { id: d, text: "CodeBuild に対する X-Ray のトレース" }
+explanation:
+  correct: "CodeBuild のテストレポートは、buildspec の reports セクションで指定された JUnit XML などの結果ファイルを読み取ります。"
+  wrong:
+    a: "ビルドごとのテスト結果ではなく、メトリクスを表示します。"
+    b: "パイプラインを一時停止させるだけです。"
+    d: "テスト結果には使われません。"

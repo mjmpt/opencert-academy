@@ -1,0 +1,31 @@
+id: ccsp-q-0129
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Server settings drift from the approved configuration over time and nobody notices."
+question: "Which practice detects this?"
+options:
+  - { id: a, text: "Configuration management with approved baselines and automated drift detection" }
+  - { id: b, text: "Annual interviews with admins" }
+  - { id: c, text: "Deleting logs weekly" }
+  - { id: d, text: "Larger disks" }
+answer: [a]
+explanation:
+  correct: "Baselines plus automated comparison show unauthorized or accidental changes."
+  wrong:
+    b: "Infrequent and unreliable."
+    c: "Removes evidence."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

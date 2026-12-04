@@ -1,0 +1,31 @@
+id: saa-q-0051
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Mobile app users must sign up and sign in, and receive temporary AWS credentials to upload photos to S3."
+question: "Which service fits?"
+options:
+  - { id: a, text: "IAM users per customer" }
+  - { id: b, text: "Amazon Cognito user pools and identity pools" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "AWS Directory Service only" }
+answer: [b]
+explanation:
+  correct: "Cognito provides app sign-in and temporary credentials."
+  wrong:
+    a: "Does not scale and is not intended for app users."
+    c: "Account management."
+    d: "Corporate directories."
+sources:
+  - url: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
+    title: "What is Amazon Cognito?"
+    checked: 2026-11-24
+    expect: ["cognito"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

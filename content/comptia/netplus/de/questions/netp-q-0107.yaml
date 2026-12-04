@@ -1,0 +1,16 @@
+id: netp-q-0107
+exam: netplus
+lang: de
+scenario: "Nach einer Umstellung auf einen PPPoE-Internetanschluss bleiben große Datei-Uploads hängen, während kleine Webseiten problemlos laden. Die Firewall blockiert jegliches ICMP."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "DNS-Ausfall" }
+  - { id: b, text: "Ein MTU-Problem, bei dem Path MTU Discovery durch blockiertes ICMP gestört ist" }
+  - { id: c, text: "Ein Duplex-Mismatch" }
+  - { id: d, text: "Erschöpfung des DHCP-Pools" }
+explanation:
+  correct: "Das Blockieren von ICMP \"Fragmentation Needed\" unterbricht PMTUD, sodass große Pakete stillschweigend verworfen werden."
+  wrong:
+    a: "Webseiten würden nicht laden."
+    c: "Würde den gesamten Datenverkehr betreffen."
+    d: "Nicht relevant."

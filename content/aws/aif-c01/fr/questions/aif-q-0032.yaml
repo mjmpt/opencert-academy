@@ -1,0 +1,16 @@
+id: aif-q-0032
+exam: aif-c01
+lang: fr
+scenario: "Un régulateur exige qu'un établissement de crédit explique chaque décision de crédit. Un réseau de neurones profond est plus précis de 1 % qu'un petit arbre de décision."
+question: "Quel facteur est le plus pertinent ?"
+options:
+  - { id: a, text: "Les réseaux profonds sont toujours interdits pour le crédit" }
+  - { id: b, text: "La précision l'emporte toujours sur l'explicabilité" }
+  - { id: c, text: "Les arbres de décision ne peuvent pas être utilisés en production" }
+  - { id: d, text: "Le compromis entre interprétabilité et performance" }
+explanation:
+  correct: "Les modèles transparents sont plus faciles à expliquer, alors que les modèles complexes peuvent être légèrement plus performants. Pour les décisions réglementées, l'interprétabilité peut l'emporter sur un petit gain de précision."
+  wrong:
+    a: "C'est faux. Ces modèles doivent être expliqués et contrôlés."
+    b: "Ce n'est pas le cas pour les décisions réglementées."
+    c: "Ils peuvent l'être."

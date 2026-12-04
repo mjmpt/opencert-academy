@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: es
+scenario: "Los usuarios inician sesión en aplicaciones de Microsoft 365 y de Azure. Seguridad quiere MFA para todos los usuarios, pero solo cuando se detecte un riesgo o cuando accedan a portales de administración."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Directivas de acceso condicional de Microsoft Entra con condiciones de riesgo y de aplicación" }
+  - { id: b, text: "MFA por usuario para todos, en todo momento" }
+  - { id: c, text: "Caducidad de contraseñas cada 30 días" }
+  - { id: d, text: "Solo los valores predeterminados de seguridad" }
+explanation:
+  correct: "El acceso condicional aplica controles como MFA según condiciones como el riesgo de inicio de sesión, la aplicación y la ubicación."
+  wrong:
+    b: "Funciona, pero ignora el requisito basado en condiciones."
+    c: "No proporciona MFA."
+    d: "No se puede configurar por condición."

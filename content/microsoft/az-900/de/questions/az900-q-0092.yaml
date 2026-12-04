@@ -1,0 +1,16 @@
+id: az900-q-0092
+exam: az-900
+lang: de
+scenario: "Ein Student fragt, wie viele Verfügbarkeitszonen (Availability Zones) eine zonenfähige Azure-Region hat."
+question: "Was ist die richtige Antwort?"
+options:
+  - { id: a, text: "Mindestens drei" }
+  - { id: b, text: "Genau eine" }
+  - { id: c, text: "Genau zwei" }
+  - { id: d, text: "Immer zehn" }
+explanation:
+  correct: "Zonenfähige Regionen verfügen über mindestens drei separate Verfügbarkeitszonen."
+  wrong:
+    b: "Dann gibt es keine Zonenredundanz."
+    c: "Zu wenig."
+    d: "Keine solche Regel."

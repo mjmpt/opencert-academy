@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: ja
+scenario: "監査人がMicrosoft 365に関するMicrosoftのSOC 2レポートを求めています。"
+question: "コンプライアンスチームはどこでそれを取得できますか？"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust PortalはMicrosoftの監査レポート、認定、コンプライアンス文書を公開しています。"
+  wrong:
+    b: "自社のコンプライアンスアクションを追跡します。"
+    c: "SIEMです。"
+    d: "リモートアクセスです。"

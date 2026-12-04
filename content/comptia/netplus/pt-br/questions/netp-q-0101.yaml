@@ -1,0 +1,16 @@
+id: netp-q-0101
+exam: netplus
+lang: pt-br
+scenario: "Uma câmera de segurança ligada a uma porta de switch não liga. A porta fornece 15,4 W e a câmera precisa de cerca de 25 W."
+question: "Qual é a causa?"
+options:
+  - { id: a, text: "A porta fornece energia 802.3af, mas a câmera precisa de PoE+ (802.3at) ou superior" }
+  - { id: b, text: "VLAN errada" }
+  - { id: c, text: "Falha de DNS" }
+  - { id: d, text: "Incompatibilidade de duplex" }
+explanation:
+  correct: "A câmera precisa de uma classe PoE mais alta do que o padrão da porta fornece."
+  wrong:
+    b: "Não impediria o fornecimento de energia."
+    c: "Não tem relação."
+    d: "Não impede o fornecimento de energia."

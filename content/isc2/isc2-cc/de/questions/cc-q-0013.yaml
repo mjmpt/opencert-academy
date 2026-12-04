@@ -1,0 +1,16 @@
+id: cc-q-0013
+exam: isc2-cc
+lang: de
+scenario: "Ein neuer Analyst möchte am Wochenende seine Fähigkeiten im Bereich Sicherheitsscans an den öffentlichen Servern eines Partnerunternehmens üben, ohne jemanden darüber zu informieren."
+question: "Welche Reaktion ist am angemessensten?"
+options:
+  - { id: a, text: "Das ist in Ordnung, solange kein Schaden entsteht" }
+  - { id: b, text: "Das ist in Ordnung, da die Server öffentlich erreichbar sind" }
+  - { id: c, text: "Keine Scans ohne schriftliche Genehmigung des Systemverantwortlichen durchführen" }
+  - { id: d, text: "Scans nur während der Geschäftszeiten durchführen" }
+explanation:
+  correct: "Das Testen von Systemen ohne Genehmigung ist unethisch und häufig rechtswidrig. Arbeiten Sie ausschließlich im Rahmen Ihrer Autorisierung."
+  wrong:
+    a: "Gute Absichten und fehlender Schaden ersetzen keine Genehmigung."
+    b: "Öffentliche Erreichbarkeit bedeutet keine Erlaubnis."
+    d: "Der Zeitpunkt macht einen unbefugten Scan nicht zulässig."

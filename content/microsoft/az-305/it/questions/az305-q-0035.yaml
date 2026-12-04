@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: it
+scenario: "Gli utenti a volte sovrascrivono o eliminano per errore dei blob e devono poterli ripristinare entro 14 giorni."
+question: "Quali funzioni si dovrebbero raccomandare?"
+options:
+  - { id: a, text: "Livello archive" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Soft delete dei blob e controllo delle versioni, oppure backup operativo per i blob" }
+  - { id: d, text: "Una CDN" }
+explanation:
+  correct: "Soft delete e controllo delle versioni conservano i dati eliminati o sovrascritti per un periodo di retention, e il backup operativo si basa su di essi."
+  wrong:
+    a: "È un livello di costo, non una protezione."
+    b: "Protegge dal guasto di zona, non dagli errori degli utenti."
+    d: "Serve per la distribuzione dei contenuti."

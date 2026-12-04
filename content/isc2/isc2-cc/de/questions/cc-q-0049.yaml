@@ -1,0 +1,16 @@
+id: cc-q-0049
+exam: isc2-cc
+lang: de
+scenario: "Eine Universität kann nicht angeben, für wie viele Cloud-Abonnements und KI-Tools ihre Abteilungen bezahlen."
+question: "Welche Maßnahme adressiert dieses Problem zuerst?"
+options:
+  - { id: a, text: "Ein gepflegtes Asset-Inventar, das Cloud-Dienste und Software einschließt" }
+  - { id: b, text: "Mehr Firewalls" }
+  - { id: c, text: "Jährliche Penetrationstests" }
+  - { id: d, text: "Stärkere Passwörter" }
+explanation:
+  correct: "Sie können nicht schützen, was Sie nicht kennen. Ein Asset-Inventar umfasst Hardware, Software sowie Cloud- und SaaS-Dienste."
+  wrong:
+    b: "Firewalls liefern keinen Überblick darüber, welche Dienste überhaupt genutzt werden."
+    c: "Tests erfordern zunächst einen bekannten Geltungsbereich."
+    d: "Passwörter machen unbekannte Assets nicht sichtbar."

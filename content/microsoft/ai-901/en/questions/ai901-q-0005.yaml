@@ -1,0 +1,31 @@
+id: ai901-q-0005
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A customer-service assistant gives slightly different wording each time and sometimes adds creative details the company does not want."
+question: "Which parameter change helps most?"
+options:
+  - { id: a, text: "Increase max tokens" }
+  - { id: b, text: "Lower the temperature" }
+  - { id: c, text: "Increase the frequency penalty only" }
+  - { id: d, text: "Remove the system message" }
+answer: [b]
+explanation:
+  correct: "Lower temperature makes outputs more focused and consistent."
+  wrong:
+    a: "That allows longer answers."
+    c: "That reduces repetition, not creativity."
+    d: "That removes the rules the model should follow."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview
+    title: "Deployment overview for Foundry Models (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0001
+exam: saa-c03
+lang: es
+scenario: "Una aplicación en EC2 lee objetos de un bucket S3. Hoy la access key y la secret key están guardadas en un archivo de configuración en la instancia."
+question: "¿Cuál es la forma más segura de dar acceso a la aplicación?"
+options:
+  - { id: a, text: "Guardar las claves en el user data de la instancia" }
+  - { id: b, text: "Asociar un rol de IAM a la instancia mediante un perfil de instancia" }
+  - { id: c, text: "Hacer público el bucket y restringir por IP" }
+  - { id: d, text: "Crear un usuario de IAM por instancia" }
+explanation:
+  correct: "Un rol de instancia da a la aplicación credenciales temporales que rotan solas, sin claves guardadas en la instancia."
+  wrong:
+    a: "El user data se puede leer y sigue siendo una clave permanente."
+    c: "Los buckets públicos son innecesarios y riesgosos."
+    d: "Siguen siendo claves permanentes que administrar."

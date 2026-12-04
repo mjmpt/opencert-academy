@@ -1,0 +1,31 @@
+id: az900-q-0109
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to host a .NET web app with built-in autoscale, deployment slots and managed patching."
+question: "Which hosting option fits?"
+options:
+  - { id: a, text: "A VM with IIS" }
+  - { id: b, text: "Azure App Service" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+answer: [b]
+explanation:
+  correct: "App Service is a managed PaaS platform for web apps and APIs."
+  wrong:
+    a: "The customer patches the OS."
+    c: "Desktops."
+    d: "Data transfer."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/overview
+    title: "App Service overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["App Service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

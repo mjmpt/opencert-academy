@@ -1,0 +1,16 @@
+id: netp-q-0094
+exam: netplus
+lang: de
+scenario: "Neue Switches haben noch Standard-Admin-Passwörter und aktiviertes Telnet."
+question: "Welche Maßnahme behebt dies?"
+options:
+  - { id: a, text: "Gerätehärtung" }
+  - { id: b, text: "Link Aggregation" }
+  - { id: c, text: "QoS" }
+  - { id: d, text: "VLAN-Trunking" }
+explanation:
+  correct: "Durch Härtung werden Standardwerte entfernt, unsichere Dienste deaktiviert und sichere Einstellungen angewendet."
+  wrong:
+    b: "Bündelt Leitungen."
+    c: "Priorisiert Datenverkehr."
+    d: "Transportiert VLANs."

@@ -1,0 +1,31 @@
+id: aplus-q-0093
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician needs to confirm a PC boots in UEFI mode with Secure Boot on."
+question: "Which tool shows this quickly?"
+options:
+  - { id: a, text: "Task Manager Processes tab" }
+  - { id: b, text: "Disk Cleanup" }
+  - { id: c, text: "System Information (msinfo32)" }
+  - { id: d, text: "Resource Monitor" }
+answer: [c]
+explanation:
+  correct: "msinfo32 lists BIOS mode and Secure Boot state."
+  wrong:
+    a: "Shows apps."
+    b: "Frees space."
+    d: "Shows resource use."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference
+    title: "Windows Recovery Environment technical reference (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows re"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

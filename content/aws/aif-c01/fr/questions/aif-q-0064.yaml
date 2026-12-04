@@ -1,0 +1,16 @@
+id: aif-q-0064
+exam: aif-c01
+lang: fr
+scenario: "Une équipe a besoin d'un modèle petit et rapide pour une tâche à fort volume, dont les performances sur cette tâche soient proches de celles d'un modèle beaucoup plus grand."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Augmenter la température du petit modèle" }
+  - { id: b, text: "Poursuivre le pré-entraînement du grand modèle" }
+  - { id: c, text: "Mise en cache des prompts (prompt caching)" }
+  - { id: d, text: "Distillation de modèle, du grand modèle enseignant vers le petit modèle élève" }
+explanation:
+  correct: "La distillation utilise les réponses d'un grand modèle enseignant pour affiner un petit modèle élève. Le résultat est une inférence plus rapide et moins coûteuse pour ce cas d'usage."
+  wrong:
+    a: "La température ne transfère pas de capacités."
+    b: "Cela rend le grand modèle plus spécialisé, mais ni plus petit ni plus rapide."
+    c: "La mise en cache réduit le coût des entrées répétées, mais ne permet pas à un petit modèle d'égaler un grand."

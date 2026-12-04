@@ -1,0 +1,31 @@
+id: pca-q-0027
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Administrators need SSH to internal VMs without bastion hosts or public IPs, with identity-based access."
+question: "What should be used?"
+options:
+  - { id: a, text: "Open port 22 to the internet" }
+  - { id: b, text: "A shared SSH key" }
+  - { id: c, text: "IAP TCP forwarding with OS Login" }
+  - { id: d, text: "Cloud NAT" }
+answer: [c]
+explanation:
+  correct: "IAP TCP forwarding authenticates with IAM and tunnels SSH without public IPs."
+  wrong:
+    a: "Insecure."
+    b: "No individual accountability."
+    d: "Outbound only."
+sources:
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview"
+    checked: 2026-11-24
+    expect: ["identity-aware proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

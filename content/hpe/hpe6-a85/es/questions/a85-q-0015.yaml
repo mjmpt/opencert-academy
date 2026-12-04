@@ -1,0 +1,16 @@
+id: a85-q-0015
+exam: hpe6-a85
+lang: es
+scenario: "¿Qué alerta es más útil para un equipo de campus?"
+question: "Elija una."
+options:
+  - { id: a, text: "Uplink caído en un switch de distribución de un edificio" }
+  - { id: b, text: "Cada evento de roaming de cliente" }
+  - { id: c, text: "Cada renovación de concesión DHCP" }
+  - { id: d, text: "Cada actualización de LLDP" }
+explanation:
+  correct: "Las alertas deben corresponder a acciones; un uplink caído necesita atención inmediata."
+  wrong:
+    b: "Demasiado ruido."
+    c: "Demasiado ruido."
+    d: "Demasiado ruido."

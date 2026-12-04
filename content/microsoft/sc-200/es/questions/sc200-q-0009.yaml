@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: es
+scenario: "Un analista quiere que Defender XDR investigue las alertas de forma automática y proponga acciones de remediación que aparezcan en el Action center."
+question: "¿Qué función es esta?"
+options:
+  - { id: a, text: "Caza avanzada" }
+  - { id: b, text: "Investigación y respuesta automatizadas (AIR)" }
+  - { id: c, text: "Análisis de amenazas" }
+  - { id: d, text: "Secure Score" }
+explanation:
+  correct: "AIR investiga las alertas, recopila evidencias y recomienda o ejecuta acciones de remediación, que se revisan en el Action center."
+  wrong:
+    a: "Herramienta de consultas manuales."
+    c: "Informes sobre amenazas."
+    d: "Mide la postura de seguridad."

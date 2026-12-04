@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: ko
+scenario: "Microsoft Sentinel에서 분석가는 높은 심각도의 피싱 인시던트가 생성될 때마다 네트워크 팀에 알리고 사용자를 차단하는 워크플로를 원합니다."
+question: "무엇을 만들어야 합니까?"
+options:
+  - { id: a, text: "자동화 규칙으로 트리거되는 Azure Logic Apps 기반 플레이북" }
+  - { id: b, text: "워크북" }
+  - { id: c, text: "데이터 커넥터" }
+  - { id: d, text: "민감도 레이블" }
+explanation:
+  correct: "Sentinel 플레이북은 Logic Apps 워크플로이며, 자동화 규칙은 인시던트가 생성될 때 이를 실행할 수 있습니다."
+  wrong:
+    b: "워크북은 대시보드입니다."
+    c: "커넥터는 데이터를 수집합니다."
+    d: "Purview 분류입니다."

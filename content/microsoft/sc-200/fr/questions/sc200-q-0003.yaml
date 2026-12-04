@@ -1,0 +1,16 @@
+id: sc200-q-0003
+exam: sc-200
+lang: fr
+scenario: "Avant d'appliquer une règle ASR qui bloque la création de processus enfants par les applications Office, l'équipe veut savoir quelles macros métier elle risque de casser."
+question: "Quel mode doivent-ils utiliser en premier ?"
+options:
+  - { id: a, text: "Le mode Audit" }
+  - { id: b, text: "Le mode Bloquer" }
+  - { id: c, text: "Désactivé" }
+  - { id: d, text: "Le mode Avertir pour tous les utilisateurs, sans examen" }
+explanation:
+  correct: "Le mode Audit journalise ce que la règle aurait bloqué, afin que l'équipe puisse évaluer l'impact et ajouter des exclusions avant de bloquer."
+  wrong:
+    b: "Cela casserait des processus avant que l'impact ne soit connu."
+    c: "Cela n'enregistre rien."
+    d: "Les utilisateurs peuvent contourner la règle, et l'impact n'a toujours pas été évalué."

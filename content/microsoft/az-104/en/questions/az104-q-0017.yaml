@@ -1,0 +1,31 @@
+id: az104-q-0017
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Data must survive a full regional outage, and applications must be able to read data from the secondary region during the outage."
+question: "Which redundancy option fits?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS or RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "GRS without read access" }
+answer: [b]
+explanation:
+  correct: "Read-access geo-redundant options replicate to a paired region and allow reads from the secondary."
+  wrong:
+    a: "Single region."
+    c: "Single datacenter."
+    d: "The secondary is not readable until failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+    title: "Azure Storage redundancy (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["geo-redundant"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

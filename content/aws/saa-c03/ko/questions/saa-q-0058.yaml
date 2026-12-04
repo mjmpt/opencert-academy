@@ -1,0 +1,16 @@
+id: saa-q-0058
+exam: saa-c03
+lang: ko
+scenario: "한 기업은 축소된 규모의 프로덕션 사본을 항상 실행 상태로 유지하면서 몇 분 이내에 다른 리전으로 복구할 수 있어야 합니다."
+question: "이는 어떤 재해 복구 전략입니까?"
+options:
+  - { id: a, text: "백업 및 복원(Backup and restore)" }
+  - { id: b, text: "파일럿 라이트(Pilot light)" }
+  - { id: c, text: "웜 스탠바이(Warm standby)" }
+  - { id: d, text: "다중 사이트 액티브/액티브(Multi-site active/active)" }
+explanation:
+  correct: "웜 스탠바이는 페일오버 시 확장되는 소규모 기능 사본을 실행 상태로 유지합니다."
+  wrong:
+    a: "복구에 몇 시간이 걸립니다."
+    b: "핵심 데이터만 유지하며 페일오버 시 추가 설정이 필요합니다."
+    d: "두 리전에 전체 용량을 실행합니다."

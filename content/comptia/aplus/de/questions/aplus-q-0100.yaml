@@ -1,0 +1,16 @@
+id: aplus-q-0100
+exam: aplus
+lang: de
+scenario: "Ein PC kann der Domäne nicht beitreten. Der Befehl ipconfig zeigt den DNS-Server 8.8.8.8 an."
+question: "Wie lautet die Lösung?"
+options:
+  - { id: a, text: "Den Computernamen ändern" }
+  - { id: b, text: "Den DNS-Server auf die internen DNS-Server verweisen, die die Domäne hosten" }
+  - { id: c, text: "Die Firewall deaktivieren" }
+  - { id: d, text: "Eine statische öffentliche IP-Adresse verwenden" }
+explanation:
+  correct: "Domänen-Clients müssen DNS-Server verwenden, die die Domänencontroller auflösen können."
+  wrong:
+    a: "Nicht die Ursache."
+    c: "Nicht die Ursache."
+    d: "Unzusammenhängend."

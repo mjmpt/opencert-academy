@@ -1,0 +1,31 @@
+id: aplus-q-0001
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user's laptop lid no longer closes flat and the touchpad is raised."
+question: "What is the most likely cause and the first action?"
+options:
+  - { id: a, text: "A loose keyboard; tighten the screws" }
+  - { id: b, text: "A swollen battery; power off, stop charging and replace it safely" }
+  - { id: c, text: "A failed SSD; replace the drive" }
+  - { id: d, text: "Overheating CPU; apply new thermal paste" }
+answer: [b]
+explanation:
+  correct: "Swollen lithium-ion batteries push up the touchpad or case and are a fire risk."
+  wrong:
+    a: "A loose keyboard does not lift the touchpad."
+    c: "Drives do not swell."
+    d: "Does not deform the case."
+sources:
+  - url: https://www.usb.org/usb-charger-pd
+    title: "USB Charger (USB Power Delivery), USB-IF"
+    checked: 2026-11-24
+    expect: ["power delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

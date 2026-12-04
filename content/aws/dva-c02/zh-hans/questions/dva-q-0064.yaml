@@ -1,0 +1,16 @@
+id: dva-q-0064
+exam: dva-c02
+lang: zh-hans
+scenario: "位于 Application Load Balancer 后面的 ECS 服务需要能够在几秒钟内切回的发布方式。"
+question: "哪种部署方法最合适？"
+options:
+  - { id: a, text: "不添加额外任务的原地滚动更新" }
+  - { id: b, text: "使用两个目标组的 CodeDeploy 蓝绿部署" }
+  - { id: c, text: "在 EC2 上进行一次性部署" }
+  - { id: d, text: "手动任务替换" }
+explanation:
+  correct: "ECS 蓝绿部署将原始任务集保留在其目标组后面，因此回滚只是一个流量切换操作。"
+  wrong:
+    a: "回滚需要进行另一次滚动更新。"
+    c: "不是 ECS 策略且会导致停机。"
+    d: "缓慢且容易出错。"

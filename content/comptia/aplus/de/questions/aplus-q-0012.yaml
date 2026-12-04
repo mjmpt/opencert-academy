@@ -1,0 +1,16 @@
+id: aplus-q-0012
+exam: aplus
+lang: de
+scenario: "Ein Techniker muss die Daten eines Smartphones an einem Arbeitsplatz mit einem Laptop teilen und das Smartphone dabei aufgeladen halten."
+question: "Welche Methode passt am besten?"
+options:
+  - { id: a, text: "Bluetooth-Tethering" }
+  - { id: b, text: "WLAN-Hotspot" }
+  - { id: c, text: "USB-Tethering" }
+  - { id: d, text: "NFC" }
+explanation:
+  correct: "USB-Tethering teilt Daten über das Kabel und lädt das Smartphone auf."
+  wrong:
+    a: "Langsam und lädt nicht auf."
+    b: "Entlädt den Akku."
+    d: "Nicht für die Internetfreigabe gedacht."

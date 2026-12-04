@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: es
+scenario: "Una aplicación de extracción envía los resultados directamente al sistema de siniestros. Algunos importes salen mal en escaneos borrosos."
+question: "¿Qué debe añadir la aplicación?"
+options:
+  - { id: a, text: "Una temperatura más alta" }
+  - { id: b, text: "Quitar las descripciones del esquema" }
+  - { id: c, text: "Reglas de validación y revisión humana para los resultados de baja confianza" }
+  - { id: d, text: "Texto a voz para cada resultado" }
+explanation:
+  correct: "La extracción puede fallar; validar y derivar a personas los resultados de baja confianza evita datos erróneos en los sistemas de negocio."
+  wrong:
+    a: "No afecta a la precisión de la extracción."
+    b: "Las descripciones mejoran la extracción."
+    d: "No tiene relación."

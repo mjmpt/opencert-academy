@@ -1,0 +1,16 @@
+id: cissp-q-0179
+exam: isc2-cissp
+lang: de
+scenario: "Der Business-Continuity-Plan wurde seit einer großen Umstrukturierung, bei der der Callcenter-Betrieb in eine andere Stadt verlagert wurde, nicht aktualisiert."
+question: "Was ist das Hauptrisiko?"
+options:
+  - { id: a, text: "Der Plan ist zu lang" }
+  - { id: b, text: "Die BIA ist zu detailliert" }
+  - { id: c, text: "Wiederherstellungsschritte, Kontakte und Prioritäten passen nicht mehr zum Unternehmen" }
+  - { id: d, text: "Der Plan verstößt gegen das Datenschutzrecht" }
+explanation:
+  correct: "BC-Pläne müssen nach größeren geschäftlichen Änderungen und in festen Abständen überprüft werden, damit Prioritäten und Kontakte gültig bleiben."
+  wrong:
+    a: "Die Länge ist nicht das Problem."
+    b: "Nicht das Risiko."
+    d: "Nicht impliziert."

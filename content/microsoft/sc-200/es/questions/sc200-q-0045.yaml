@@ -1,0 +1,16 @@
+id: sc200-q-0045
+exam: sc-200
+lang: es
+scenario: "Un analista debe averiguar quién eliminó la biblioteca de un sitio de SharePoint el martes pasado."
+question: "¿Qué herramienta debe usar el analista?"
+options:
+  - { id: a, text: "La búsqueda de Microsoft Purview Audit" }
+  - { id: b, text: "La cronología del dispositivo de Defender for Endpoint" }
+  - { id: c, text: "Los registros de actividad de Azure" }
+  - { id: d, text: "Content search" }
+explanation:
+  correct: "Purview Audit registra las actividades de usuarios y administradores en Microsoft 365, y se puede buscar por actividad, usuario y fecha."
+  wrong:
+    b: "Son eventos de dispositivos, no acciones de SharePoint."
+    c: "Es el plano de control de Azure, no Microsoft 365."
+    d: "Busca contenido, no quién realizó las acciones."

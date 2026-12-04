@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: de
+scenario: "Ein Unternehmen möchte eine Bedrohungserkennung für seine Server, Speicherkonten und SQL-Datenbanken in Azure und AWS."
+question: "Was sollte in Microsoft Defender for Cloud aktiviert werden?"
+options:
+  - { id: a, text: "Nur grundlegendes CSPM" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Die Defender-Pläne für diese Workloads (Cloud Workload Protection)" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Defender-Pläne ergänzen Workload-Schutz mit Bedrohungserkennung und Warnungen für Server, Speicher, Datenbanken und mehr."
+  wrong:
+    a: "Findet Fehlkonfigurationen, erkennt aber keine Angriffe auf Workloads."
+    b: "Protokolliert Microsoft 365-Aktivitäten."
+    d: "Administratorzugriff."

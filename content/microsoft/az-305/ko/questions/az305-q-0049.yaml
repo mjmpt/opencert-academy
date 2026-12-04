@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: ko
+scenario: "앱이 SQL Database에서 같은 제품 데이터를 초당 수천 번 읽어, DTU 사용량이 높습니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "더 큰 SQL 계층만 사용" }
+  - { id: b, text: "cache-aside 패턴을 사용하는 Azure Cache for Redis" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "Archive 계층 스토리지" }
+explanation:
+  correct: "Redis를 사용한 cache-aside는 반복되는 읽기를 메모리에서 처리해 데이터베이스 부하를 줄입니다."
+  wrong:
+    a: "반복되는 읽기를 줄이지 않으면서 비용만 늘립니다."
+    c: "캐시가 아닙니다."
+    d: "검색 속도가 느립니다."

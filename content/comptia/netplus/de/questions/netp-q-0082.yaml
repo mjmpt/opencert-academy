@@ -1,0 +1,16 @@
+id: netp-q-0082
+exam: netplus
+lang: de
+scenario: "Befehle von Netzwerktechnikern auf Routern müssen pro Befehl autorisiert und zentral protokolliert werden."
+question: "Welches AAA-Protokoll passt am besten?"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "LDAP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "TACACS+ trennt Authentifizierung, Autorisierung und Accounting und unterstützt eine Autorisierung pro Befehl."
+  wrong:
+    b: "Kombiniert Authentifizierung und Autorisierung und ist für Netzwerkzugriffe üblich, nicht für eine Gerätesteuerung pro Befehl."
+    c: "Verzeichnisabfragen."
+    d: "Monitoring."

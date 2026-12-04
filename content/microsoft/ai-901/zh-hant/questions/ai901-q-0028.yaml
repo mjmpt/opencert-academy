@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: zh-hant
+scenario: "團隊需要從多家合作夥伴的掃描理賠表單中取得理賠編號、保單編號與總金額，而這些表單的版面各不相同。"
+question: "應在 Content Understanding 中定義什麼？"
+options:
+  - { id: a, text: "一種文字轉語音的語音" }
+  - { id: b, text: "temperature 較高的部署" }
+  - { id: c, text: "嵌入索引" }
+  - { id: d, text: "一個分析器，其結構描述列出各欄位及其說明" }
+explanation:
+  correct: "Content Understanding 分析器使用具名、有型別並附有說明的欄位結構描述，來擷取結構化資料。"
+  wrong:
+    a: "與此無關。"
+    b: "這不是擷取設定。"
+    c: "嵌入索引用於搜尋。"

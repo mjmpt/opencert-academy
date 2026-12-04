@@ -1,0 +1,16 @@
+id: aif-q-0046
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo de previsão de faltas sinaliza 2.000 pacientes; 540 deles realmente faltam à consulta. No total, 1.200 pacientes faltaram à consulta."
+question: "Qual é a precisão e a revocação (recall) do modelo?"
+options:
+  - { id: a, text: "Precisão 0,45, revocação 0,27" }
+  - { id: b, text: "Precisão 0,82, revocação 0,45" }
+  - { id: c, text: "Precisão 0,27, revocação 0,45" }
+  - { id: d, text: "Precisão 0,27, revocação 0,27" }
+explanation:
+  correct: "Precisão = VP / sinalizados = 540 / 2.000 = 0,27. Revocação = VP / positivos reais = 540 / 1.200 = 0,45."
+  wrong:
+    a: "Estes valores estão trocados: a precisão usa os pacientes sinalizados, a revocação usa as faltas reais."
+    b: "0,82 não sai destes números como precisão."
+    d: "A revocação divide os verdadeiros positivos por todos os positivos reais (1.200), o que dá 0,45."

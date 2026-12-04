@@ -1,0 +1,16 @@
+id: ccna-q-0074
+exam: ccna-v2
+lang: ja
+scenario: "無線の調査ツールが、同じ SSID を、それぞれ異なる MAC アドレスとともに何度も表示します。"
+question: "各 MAC アドレスは何を表していますか。"
+options:
+  - { id: a, text: "別のクライアント" }
+  - { id: b, text: "その SSID を広告している無線機の BSSID" }
+  - { id: c, text: "別の VLAN" }
+  - { id: d, text: "DHCP サーバ" }
+explanation:
+  correct: "BSSID は、1 つの AP の無線機の基本サービスセットを識別します。複数の AP が提供する 1 つの SSID は、複数の BSSID を表示します。"
+  wrong:
+    a: "クライアントは SSID として一覧されません。"
+    c: "VLAN は MAC アドレスとして表示されません。"
+    d: "無関係です。"

@@ -1,0 +1,16 @@
+id: cissp-q-0013
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen startet ein Programm für Business Continuity."
+question: "Was sollte als ERSTES getan werden, nachdem Management-Unterstützung gesichert und der Geltungsbereich festgelegt wurde?"
+options:
+  - { id: a, text: "Eine Business Impact Analysis (BIA) durchführen" }
+  - { id: b, text: "Einen Hot Site kaufen" }
+  - { id: c, text: "Einen vollständigen Unterbrechungstest durchführen" }
+  - { id: d, text: "Wiederherstellungsprozeduren für jeden Server schreiben" }
+explanation:
+  correct: "Die BIA identifiziert kritische Funktionen, Auswirkungen und Zeitgrenzen (MTD, RTO, RPO), die jede spätere Entscheidung steuern."
+  wrong:
+    b: "Die Strategie folgt erst, nachdem die BIA den Bedarf gezeigt hat."
+    c: "Es gibt noch keinen Plan, der getestet werden könnte."
+    d: "Prioritäten ergeben sich aus der BIA."

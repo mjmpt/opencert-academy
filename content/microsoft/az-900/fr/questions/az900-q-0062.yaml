@@ -1,0 +1,16 @@
+id: az900-q-0062
+exam: az-900
+lang: fr
+scenario: "Une machine virtuelle spécifique d'un système de paie est devenue inaccessible pendant 20 minutes la nuit dernière. L'état d'Azure ne montre aucun incident. L'administrateur souhaite savoir si la plateforme a signalé un problème avec cette machine virtuelle particulière, et à quel moment."
+question: "Où l'administrateur doit-il regarder ?"
+options:
+  - { id: a, text: "Resource Health pour cette machine virtuelle" }
+  - { id: b, text: "La page d'état publique d'Azure" }
+  - { id: c, text: "Les recommandations de coûts Azure Advisor" }
+  - { id: d, text: "La carte de données Microsoft Purview" }
+explanation:
+  correct: "Resource Health, qui fait partie d'Azure Service Health, affiche l'état actuel et passé de vos ressources individuelles, telles qu'une machine virtuelle, y compris les événements provoqués par la plateforme."
+  wrong:
+    b: "La page d'état affiche des incidents généraux dans les régions, et non l'état de l'une de vos machines virtuelles."
+    c: "Les recommandations de coûts concernent les dépenses, pas les événements de disponibilité."
+    d: "La carte de données Purview décrit les sources de données et leur classification, pas l'état des machines virtuelles."

@@ -1,0 +1,31 @@
+id: cissp-q-0194
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sales staff spend most of the week on hotel and customer Wi-Fi. Their laptops are protected by the office perimeter firewall only when they are in the office."
+question: "Which control protects the laptops wherever they connect?"
+options:
+  - { id: a, text: "A larger perimeter firewall at headquarters" }
+  - { id: b, text: "A host-based firewall and endpoint detection and response agent managed centrally" }
+  - { id: c, text: "A longer screen lock timeout" }
+  - { id: d, text: "A guest VLAN in the office" }
+answer: [b]
+explanation:
+  correct: "Endpoint controls travel with the device. A host firewall limits inbound exposure on untrusted networks, and EDR detects and contains malicious activity, with policy pushed from the central console."
+  wrong:
+    a: "Does nothing for a laptop on hotel Wi-Fi."
+    c: "Weakens physical protection and has no network effect."
+    d: "Applies only inside the office."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+    title: "SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)"
+    checked: 2026-12-02
+    expect: ["telework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

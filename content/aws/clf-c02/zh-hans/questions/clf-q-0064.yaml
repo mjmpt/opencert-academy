@@ -1,0 +1,16 @@
+id: clf-q-0064
+exam: clf-c02
+lang: zh-hans
+scenario: "一条 IAM 策略允许某用户删除存储桶中的对象。附加到同一用户的第二条策略明确拒绝删除该存储桶中的对象。"
+question: "当该用户尝试删除对象时会发生什么？"
+options:
+  - { id: a, text: "删除成功，因为存在 Allow" }
+  - { id: b, text: "删除被拒绝" }
+  - { id: c, text: "最新的策略生效" }
+  - { id: d, text: "AWS 会请求根用户做出决定" }
+explanation:
+  correct: "在 IAM 中，请求默认被拒绝，Allow 会授予访问权限，而显式 Deny 始终会覆盖 Allow。"
+  wrong:
+    a: "显式 Deny 会覆盖任何 Allow。"
+    c: "策略的创建时间早晚无关紧要。"
+    d: "不存在此类提示。"

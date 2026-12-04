@@ -1,0 +1,31 @@
+id: az104-q-0042
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app must reach an Azure SQL database through a private IP in its VNet, and the database's public endpoint must be disabled."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A service endpoint" }
+  - { id: b, text: "VNet peering" }
+  - { id: c, text: "A private endpoint with a private DNS zone" }
+  - { id: d, text: "Azure Bastion" }
+answer: [c]
+explanation:
+  correct: "Private endpoints give the service a private IP in the VNet; private DNS makes the name resolve to it."
+  wrong:
+    a: "Traffic uses the backbone, but the service keeps a public endpoint."
+    b: "Connects VNets, not PaaS services."
+    d: "Remote VM access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    title: "What is a private endpoint? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["private endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

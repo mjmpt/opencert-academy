@@ -1,0 +1,31 @@
+id: aif-q-0053
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team picks a model for a customer chat that must answer in under 2 seconds at high volume. A large model scores 94% on their test set at 6 seconds; a medium model scores 92% at 1.8 seconds and lower cost."
+question: "Which choice best fits the stated requirements?"
+options:
+  - { id: a, text: "The medium model, because it meets latency and cost needs with near-equal quality" }
+  - { id: b, text: "The large model, because the highest quality always wins" }
+  - { id: c, text: "Neither; train a new FM from scratch" }
+  - { id: d, text: "The large model with a higher temperature" }
+answer: [a]
+explanation:
+  correct: "Model selection weighs performance against latency, cost and constraints; the medium model meets the hard latency limit with only slightly lower quality."
+  wrong:
+    b: "It misses the 2-second latency requirement."
+    c: "Pre-training is far more costly and unnecessary here."
+    d: "Temperature does not reduce latency and adds randomness."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-24
+    expect: ["latency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

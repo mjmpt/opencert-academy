@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: ja
+scenario: "5人の担当者が永続的なGlobal Administrator権限を持っています。セキュリティ部門は、必要なときにのみ承認と時間制限付きでロールをアクティブ化するようにしたいと考えています。"
+question: "どの機能が適していますか？"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "アクセスレビューのみ" }
+  - { id: c, text: "セルフサービスパスワードリセット" }
+  - { id: d, text: "コンテンツエクスプローラー" }
+explanation:
+  correct: "PIMは、特権ロールのJust-In-Time、時間制限付き、および承認ベースのアクティブ化を提供します。"
+  wrong:
+    b: "レビューは定期的にアクセスを確認するものであり、Just-In-Timeアクティブ化は提供しません。"
+    c: "無関係です。"
+    d: "Purviewのツールです。"

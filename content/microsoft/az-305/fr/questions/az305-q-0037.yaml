@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: fr
+scenario: "Une base Azure SQL Database doit basculer vers une autre région avec la même chaîne de connexion."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "La redondance zonale uniquement" }
+  - { id: b, text: "Des exports BACPAC manuels" }
+  - { id: c, text: "Un groupe de basculement avec son point de terminaison d'écoute" }
+  - { id: d, text: "La répartition de la lecture (read scale-out)" }
+explanation:
+  correct: "Les groupes de basculement répliquent vers une autre région et fournissent des points d'écoute qui suivent le principal après le basculement."
+  wrong:
+    a: "Protège uniquement à l'intérieur d'une région."
+    b: "Lent et manuel."
+    d: "Pour des charges de lecture dans la même région."

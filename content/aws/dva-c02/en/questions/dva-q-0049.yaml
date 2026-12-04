@@ -1,0 +1,31 @@
+id: dva-q-0049
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer wants to run one Lambda function locally with a sample S3 event before pushing code."
+question: "Which commands fit?"
+options:
+  - { id: a, text: "sam local generate-event s3 put, then sam local invoke with -e" }
+  - { id: b, text: "sam deploy --guided" }
+  - { id: c, text: "aws lambda invoke on $LATEST" }
+  - { id: d, text: "sam package" }
+answer: [a]
+explanation:
+  correct: "generate-event creates a sample event and sam local invoke runs the function once in a local Lambda-like container."
+  wrong:
+    b: "Deploys to AWS."
+    c: "Runs in AWS, not locally."
+    d: "Uploads artifacts."
+sources:
+  - url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-invoke.html
+    title: "Introduction to testing with sam local invoke"
+    checked: 2026-11-24
+    expect: ["sam local invoke", "event"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

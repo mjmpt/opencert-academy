@@ -1,0 +1,16 @@
+id: aif-q-0034
+exam: aif-c01
+lang: pt-br
+scenario: "Antes de montar uma base de conhecimento com milhares de documentos do S3, uma equipe quer encontrar os arquivos que contêm dados pessoais."
+question: "Qual serviço ajuda?"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+explanation:
+  correct: "O Amazon Macie descobre dados sensíveis, como informações pessoais, no Amazon S3."
+  wrong:
+    a: "O Lex constrói chatbots."
+    b: "O Trusted Advisor verifica boas práticas."
+    d: "O Rekognition analisa imagens."

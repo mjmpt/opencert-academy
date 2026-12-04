@@ -1,0 +1,16 @@
+id: cdl-q-0032
+exam: gcp-cdl
+lang: ja
+scenario: "ある医療企業は、メモリ内で処理されている間も、患者データを暗号化された状態に保つ必要があります。"
+question: "この要件に対応する Google Cloud の機能はどれですか。"
+options:
+  - { id: a, text: "保存時のデフォルト暗号化" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "TLS" }
+  - { id: d, text: "Cloud DNS" }
+explanation:
+  correct: "Confidential Computing は、処理中のデータを暗号化された状態に保つことで、使用中のデータを保護します。"
+  wrong:
+    a: "それは保存されたデータだけを保護します。"
+    c: "TLS は転送中のデータを保護します。"
+    d: "暗号化の機能ではありません。"

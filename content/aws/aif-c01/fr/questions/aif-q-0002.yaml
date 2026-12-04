@@ -1,0 +1,16 @@
+id: aif-q-0002
+exam: aif-c01
+lang: fr
+scenario: "Une équipe entraîne un modèle sur des transactions passées qui sont déjà marquées comme frauduleuses ou légitimes."
+question: "De quel type d'apprentissage s'agit-il ?"
+options:
+  - { id: a, text: "Apprentissage supervisé" }
+  - { id: b, text: "Apprentissage non supervisé" }
+  - { id: c, text: "Apprentissage par renforcement" }
+  - { id: d, text: "Apprentissage par transfert uniquement" }
+explanation:
+  correct: "Apprendre à partir d'exemples étiquetés (fraude ou légitime) relève de l'apprentissage supervisé."
+  wrong:
+    b: "L'apprentissage non supervisé utilise des données non étiquetées."
+    c: "L'apprentissage par renforcement apprend à partir de récompenses par essais et erreurs."
+    d: "L'apprentissage par transfert réutilise un modèle déjà entraîné ; l'élément clé ici est la présence de données étiquetées."

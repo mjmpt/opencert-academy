@@ -1,0 +1,16 @@
+id: ccsp-q-0093
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一次资产盘点发现了 300 台已关机的虚拟机和无人认领的旧镜像。其中许多已两年未打补丁。"
+question: "这属于哪种风险？"
+options:
+  - { id: a, text: "虚拟机蔓延（VM sprawl），即休眠且未打补丁的镜像一旦启动便会带着旧漏洞运行" }
+  - { id: b, text: "快速弹性" }
+  - { id: c, text: "数据分散" }
+  - { id: d, text: "身份联合失败" }
+explanation:
+  correct: "无人管理的虚拟机和镜像会漏掉补丁与监控；生命周期管理和归属标签能够减少蔓延。"
+  wrong:
+    b: "属于正常的云特征。"
+    c: "不相关。"
+    d: "与身份无关。"

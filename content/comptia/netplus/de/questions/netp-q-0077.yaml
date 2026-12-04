@@ -1,0 +1,16 @@
+id: netp-q-0077
+exam: netplus
+lang: de
+scenario: "Mitarbeitende im Homeoffice benötigen Zugriff auf interne Anwendungen, und die Sicherheitsabteilung möchte, dass ihr gesamter Internetverkehr vom Unternehmen gefiltert wird."
+question: "Welche VPN-Einstellung passt dazu?"
+options:
+  - { id: a, text: "Full Tunnel" }
+  - { id: b, text: "Split Tunnel" }
+  - { id: c, text: "Site-to-Site-VPN" }
+  - { id: d, text: "Kein VPN" }
+explanation:
+  correct: "Full Tunnel leitet den gesamten Datenverkehr durch das VPN, sodass die Unternehmenskontrollen greifen."
+  wrong:
+    b: "Internetverkehr würde die Unternehmensfilterung umgehen."
+    c: "Verbindet Netzwerke, keine einzelnen Laptops."
+    d: "Kein Zugriff auf interne Anwendungen."

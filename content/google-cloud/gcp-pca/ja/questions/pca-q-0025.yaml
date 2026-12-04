@@ -1,0 +1,16 @@
+id: pca-q-0025
+exam: gcp-pca
+lang: ja
+scenario: "インターネット回線を持つ40の工場は、Google Cloudへの暗号化された接続が必要で、データセンターを経由して折り返すことなく、互いに接続できる必要があります。"
+question: "どの設計が適していますか。"
+options:
+  - { id: a, text: "すべての工場にDedicated Interconnect" }
+  - { id: b, text: "すべてのVMにパブリックIP" }
+  - { id: c, text: "データセンターだけへのClassic VPN" }
+  - { id: d, text: "各工場からのHA VPNを、Network Connectivity Centerのスポークとして使う" }
+explanation:
+  correct: "HA VPNは暗号化されたリンクを提供し、NCCはハブアンドスポークのモデルでスポークを接続します。"
+  wrong:
+    a: "小規模な拠点には非現実的です。"
+    b: "安全ではありません。"
+    c: "トラフィックを折り返します。"

@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: zh-hant
+scenario: "舊的專案封存檔幾乎不會再被讀取，而且公司可以接受等待數小時才取回。"
+question: "哪一種 Blob 存取層的儲存成本最低？"
+options:
+  - { id: a, text: "熱" }
+  - { id: b, text: "封存" }
+  - { id: c, text: "冷" }
+  - { id: d, text: "進階" }
+explanation:
+  correct: "封存的儲存成本最低；讀取前必須先重新水合，而這可能需要數小時。"
+  wrong:
+    a: "適用於頻繁存取。"
+    c: "儲存成本高於封存。"
+    d: "成本最高。"

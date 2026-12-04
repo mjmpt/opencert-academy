@@ -1,0 +1,16 @@
+id: cc-q-0062
+exam: isc2-cc
+lang: zh-hans
+scenario: "一份文档写道：“所有远程访问都必须使用多因素身份验证。”该文档由 CEO 签署。"
+question: "这是哪种类型的文档？"
+options:
+  - { id: a, text: "规程" }
+  - { id: b, text: "指南" }
+  - { id: c, text: "策略" }
+  - { id: d, text: "基线" }
+explanation:
+  correct: "策略是由管理层批准的高层级强制性声明。"
+  wrong:
+    a: "规程会给出具体操作步骤。"
+    b: "指南属于可选项而非强制要求。"
+    d: "基线会列出具体的配置参数。"

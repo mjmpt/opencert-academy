@@ -1,0 +1,16 @@
+id: aplus-q-0037
+exam: aplus
+lang: de
+scenario: "Ein neuer 4K-Monitor mit 60 Hz soll an einen PC mit DisplayPort- und VGA-Ausgängen angeschlossen werden."
+question: "Welcher Anschluss sollte verwendet werden?"
+options:
+  - { id: a, text: "VGA" }
+  - { id: b, text: "DisplayPort" }
+  - { id: c, text: "Seriell DB9" }
+  - { id: d, text: "USB 2.0" }
+explanation:
+  correct: "DisplayPort überträgt hochauflösende digitale Videos."
+  wrong:
+    a: "Analog, kann 4K nicht gut übertragen."
+    c: "Kein Video."
+    d: "Keine direkte Videoschnittstelle."

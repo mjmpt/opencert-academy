@@ -1,0 +1,16 @@
+id: aif-q-0058
+exam: aif-c01
+lang: es
+scenario: "Un equipo necesita búsqueda vectorial para una aplicación RAG y también debe responder preguntas de relaciones, como qué piezas comparten proveedor con un componente que falla."
+question: "¿Qué servicio de AWS está diseñado para datos de grafos con búsqueda vectorial?"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "Neptune Analytics es un motor de análisis de grafos que admite un índice de búsqueda vectorial, y Bedrock Knowledge Bases puede usarlo para GraphRAG."
+  wrong:
+    a: "Glacier es almacenamiento de archivo sin búsqueda vectorial."
+    b: "Polly es texto a voz."
+    d: "Config registra las configuraciones de los recursos."

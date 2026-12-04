@@ -1,0 +1,16 @@
+id: clf-q-0052
+exam: clf-c02
+lang: fr
+scenario: "Une banque veut un gestionnaire de compte technique désigné (TAM) qui connaît son environnement et participe aux revues d'architecture."
+question: "Quel plan AWS Support inclut un TAM désigné ?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: "AWS Enterprise Support inclut un gestionnaire de compte technique désigné, comme le fait le niveau supérieur AWS Unified Operations."
+  wrong:
+    a: "Basic couvre uniquement l'aide sur le compte et la facturation, ainsi que la documentation."
+    b: "Business Support+ offre un support technique 24 h/24 et 7 j/7, mais sans TAM désigné."
+    d: "re:Post est un site communautaire de questions-réponses, et non un plan de support."

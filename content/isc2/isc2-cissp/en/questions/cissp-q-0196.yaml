@@ -1,0 +1,31 @@
+id: cissp-q-0196
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sensor connected to a SPAN port alerted on an exploit against the payment server, but the attack still succeeded. Management wants known attacks stopped in transit, not just reported."
+question: "Which change meets the requirement?"
+options:
+  - { id: a, text: "Add a second passive IDS sensor" }
+  - { id: b, text: "Deploy an IPS inline in front of the payment server" }
+  - { id: c, text: "Send IDS alerts by email as well as to the SIEM" }
+  - { id: d, text: "Mirror more switch ports to the existing sensor" }
+answer: [b]
+explanation:
+  correct: "An IPS sits in the traffic path, so it can drop malicious packets before they reach the target. A sensor on a SPAN port only sees copies of the traffic. Inline placement needs a plan for failure (fail open or fail closed) and careful tuning to avoid blocking legitimate payments."
+  wrong:
+    a: "Still passive, so still detection only."
+    c: "Faster notice, but nothing is blocked."
+    d: "More visibility without prevention."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-12-02
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az900-q-0143
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance team wants an email when a subscription reaches 80% of its monthly spending limit."
+question: "What should they configure?"
+options:
+  - { id: a, text: "A resource lock" }
+  - { id: b, text: "A tag" }
+  - { id: c, text: "A budget with an alert threshold in Cost Management" }
+  - { id: d, text: "Azure Arc" }
+answer: [c]
+explanation:
+  correct: "Budgets in Cost Management raise alerts at thresholds you set."
+  wrong:
+    a: "Prevents deletion."
+    b: "Labels resources."
+    d: "Hybrid management."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management
+    title: "What is Microsoft Cost Management? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["budgets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

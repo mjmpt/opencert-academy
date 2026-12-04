@@ -1,0 +1,16 @@
+id: saa-q-0043
+exam: saa-c03
+lang: ko
+scenario: "한 DynamoDB 테이블은 일 년 대부분 트래픽이 거의 없지만 시험 주간에는 예측할 수 없는 대규모 트래픽 급증이 발생합니다."
+question: "가장 비용 효율적이고 단순한 용량 모드는 무엇입니까?"
+options:
+  - { id: a, text: "피크 부하에 맞춘 프로비저닝된 용량(Provisioned capacity)" }
+  - { id: b, text: "온디맨드 용량(On-demand capacity)" }
+  - { id: c, text: "평균 부하에 맞춘 프로비저닝된 용량(Provisioned capacity)" }
+  - { id: d, text: "RDS로 전환" }
+explanation:
+  correct: "온디맨드 용량은 요청당 요금이 부과되며 용량 계획 없이도 예측 불가능한 트래픽 급증을 처리합니다."
+  wrong:
+    a: "일 년 내내 피크 용량에 대한 비용을 지불하게 됩니다."
+    c: "트래픽 급증 시 스로틀링이 발생합니다."
+    d: "트래픽 패턴 문제를 해결하지 못하며 데이터 모델까지 변경하게 됩니다."

@@ -1,0 +1,16 @@
+id: netp-q-0084
+exam: netplus
+lang: pt-br
+scenario: "Um escritório de contabilidade divide sua rede plana em VLANs separadas para funcionários, servidores, visitantes e impressoras, com regras de firewall entre elas."
+question: "Qual princípio isso aplica?"
+options:
+  - { id: a, text: "Somente disponibilidade" }
+  - { id: b, text: "Segmentação para limitar o acesso e conter incidentes" }
+  - { id: c, text: "Single sign-on" }
+  - { id: d, text: "Criptografia de dados armazenados" }
+explanation:
+  correct: "A segmentação limita quem pode alcançar o quê e contém os comprometimentos."
+  wrong:
+    a: "A segmentação trata principalmente de limitar o acesso."
+    c: "Conveniência de autenticação."
+    d: "Proteção do armazenamento de dados."

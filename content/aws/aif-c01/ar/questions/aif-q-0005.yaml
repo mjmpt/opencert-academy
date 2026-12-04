@@ -1,0 +1,17 @@
+id: aif-q-0005
+exam: aif-c01
+lang: ar
+scenario: "تريد مركز الاتصال اكتشاف ما إذا كان العملاء غاضبين في نصوص المحادثات المكتوبة، دون بناء نموذج."
+question: "ما هي خدمة AWS المناسبة؟"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+answer: [c]
+explanation:
+  correct: "Amazon Comprehend هي خدمة معالجة لغات طبيعية مدارة تكتشف المشاعر والكيانات والعبارات الرئيسية في النصوص."
+  wrong:
+    a: "يقوم Polly بتحويل النص إلى كلام."
+    b: "يحلل Rekognition الصور والفيديوهات."
+    d: "يستخرج Textract النصوص من المستندات."

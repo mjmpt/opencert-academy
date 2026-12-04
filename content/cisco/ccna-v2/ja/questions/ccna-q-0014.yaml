@@ -1,0 +1,16 @@
+id: ccna-q-0014
+exam: ccna-v2
+lang: ja
+scenario: "VLAN 30 のクライアントがアドレスを取得できません。DHCP サーバは別のサブネットにあり、VLAN 30 の SVI には IP アドレスがあります。"
+question: "SVI に不足しているものは何ですか。"
+options:
+  - { id: a, text: "DHCP サーバを指す ip helper-address" }
+  - { id: b, text: "ip dhcp excluded-address" }
+  - { id: c, text: "ip nat inside" }
+  - { id: d, text: "spanning-tree portfast" }
+explanation:
+  correct: "DHCP Discover はブロードキャストです。リレー (ip helper-address) がそれを、別のサブネットにあるサーバへユニキャストで転送します。"
+  wrong:
+    b: "これは IOS の DHCP サーバでアドレスを除外するものです。"
+    c: "NAT は無関係です。"
+    d: "これはホストのポートを速くするもので、サブネットをまたぐ DHCP には関係しません。"

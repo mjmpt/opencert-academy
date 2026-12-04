@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: zh-hant
+scenario: "Blob 應在最後一次修改後 30 天移至冷層，180 天後移至封存，並在七年後刪除。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "儲存的存取原則" }
+  - { id: b, text: "物件複寫" }
+  - { id: c, text: "生命週期管理原則" }
+  - { id: d, text: "資源鎖定" }
+explanation:
+  correct: "生命週期管理規則會依據時間在存取層之間移動 Blob，並在到期後刪除。"
+  wrong:
+    a: "控制的是 SAS。"
+    b: "用於複製 Blob。"
+    d: "用於防止變更。"

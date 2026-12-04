@@ -1,0 +1,31 @@
+id: cissp-q-0084
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC 2 report lists complementary user entity controls."
+question: "What do they mean for the customer?"
+options:
+  - { id: a, text: "The provider will perform them" }
+  - { id: b, text: "They are optional suggestions" }
+  - { id: c, text: "They replace the audit" }
+  - { id: d, text: "The customer must implement them for the overall control objectives to be met" }
+answer: [d]
+explanation:
+  correct: "The report assumes the customer performs these controls, such as managing its own users."
+  wrong:
+    a: "The opposite."
+    b: "They are needed for the controls to work."
+    c: "No."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-11-23
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

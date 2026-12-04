@@ -1,0 +1,16 @@
+id: a85-q-0027
+exam: hpe6-a85
+lang: ja
+scenario: "利用者はサーバーにIPアドレスでは到達できますが、名前では到達できません。"
+question: "どのサービスが失敗していますか。"
+options:
+  - { id: a, text: "DNS" }
+  - { id: b, text: "DHCP" }
+  - { id: c, text: "PoE" }
+  - { id: d, text: "LACP" }
+explanation:
+  correct: "IPによる接続は動いているのに名前の解決が失敗している場合は、DNSを示しています。"
+  wrong:
+    b: "利用者はすでにアドレスを持っています。"
+    c: "関係ありません。"
+    d: "関係ありません。"

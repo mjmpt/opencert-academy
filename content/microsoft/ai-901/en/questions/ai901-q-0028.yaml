@@ -1,0 +1,31 @@
+id: ai901-q-0028
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants claim number, policy number and total amount from scanned claim forms, with different layouts from several partners."
+question: "What should be defined in Content Understanding?"
+options:
+  - { id: a, text: "A text-to-speech voice" }
+  - { id: b, text: "A deployment with a higher temperature" }
+  - { id: c, text: "An embedding index" }
+  - { id: d, text: "An analyzer with a schema listing the fields and their descriptions" }
+answer: [d]
+explanation:
+  correct: "Content Understanding analyzers use schemas of named, typed and described fields to extract structured data."
+  wrong:
+    a: "Unrelated."
+    b: "Not an extraction setting."
+    c: "For search."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+    title: "What is Azure Content Understanding? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["content understanding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

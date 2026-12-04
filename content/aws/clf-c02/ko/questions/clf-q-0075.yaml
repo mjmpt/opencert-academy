@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: ko
+scenario: "한 게임 회사는 두 리전에서 UDP 게임 서버를 운영합니다. 플레이어는 방화벽에서 허용할 고정 IP 주소 두 개가 필요하며, 트래픽은 AWS 네트워크를 거쳐 가장 가까운 정상 리전으로 가야 합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53 지연 시간 기반 라우팅" }
+  - { id: d, text: "VPC 피어링" }
+explanation:
+  correct: "Global Accelerator는 고정 IP 주소를 제공하고, TCP와 UDP 트래픽을 AWS 글로벌 네트워크를 거쳐 가장 가까운 정상 엔드포인트로 라우팅합니다."
+  wrong:
+    a: "CloudFront는 HTTP 콘텐츠를 캐시하며, UDP 게임 트래픽을 위한 고정 IP 주소를 제공하지 않습니다."
+    c: "DNS 라우팅은 두 리전 앞에 놓이는 고정 IP 주소를 제공하지 않습니다."
+    d: "피어링은 VPC끼리 서로 연결할 뿐입니다."

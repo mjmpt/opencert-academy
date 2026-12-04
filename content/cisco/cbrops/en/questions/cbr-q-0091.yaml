@@ -1,0 +1,31 @@
+id: cbr-q-0091
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst correlates EDR, proxy and DNS logs to decide whether an alert is a real incident and which hosts are involved."
+question: "Which NIST step does this belong to?"
+options:
+  - { id: a, text: "Preparation" }
+  - { id: b, text: "Recovery" }
+  - { id: c, text: "Detection and analysis" }
+  - { id: d, text: "Eradication" }
+answer: [c]
+explanation:
+  correct: "Validating alerts, correlating sources and scoping belong to detection and analysis."
+  wrong:
+    a: "That happens before incidents."
+    b: "Systems are not being restored."
+    d: "Nothing is being removed yet."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

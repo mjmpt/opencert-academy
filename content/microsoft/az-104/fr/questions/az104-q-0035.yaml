@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: fr
+scenario: "Chaque mise en production d'une application web sur App Service provoque une brève coupure."
+question: "Que faut-il utiliser pour déployer sans interruption de service ?"
+options:
+  - { id: a, text: "Un emplacement de déploiement de préproduction (staging) et une permutation (swap)" }
+  - { id: b, text: "Monter en puissance (scale up) le plan" }
+  - { id: c, text: "Un verrou de ressource" }
+  - { id: d, text: "Un nouveau plan App Service à chaque version" }
+explanation:
+  correct: "Déployer sur un emplacement de préproduction, le préchauffer puis effectuer une permutation permet des mises en production sans interruption et un retour arrière facile."
+  wrong:
+    b: "Davantage de capacité ne supprime pas l'interruption lors du déploiement."
+    c: "Empêche les modifications."
+    d: "Inutile."

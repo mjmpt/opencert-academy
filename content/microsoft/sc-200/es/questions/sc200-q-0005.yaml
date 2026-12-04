@@ -1,0 +1,16 @@
+id: sc200-q-0005
+exam: sc-200
+lang: es
+scenario: "Los servidores del grupo de finanzas nunca deben recibir acciones de remediación sin la aprobación de un analista, mientras que los portátiles pueden remediarse automáticamente."
+question: "¿Cómo debe configurarlo el analista?"
+options:
+  - { id: a, text: "Desactivar la investigación automatizada en el inquilino" }
+  - { id: b, text: "Crear grupos de dispositivos con distintos niveles de automatización: semiautomatizado para los servidores de finanzas y completo para los portátiles" }
+  - { id: c, text: "Usar un solo grupo de dispositivos y formar a los analistas" }
+  - { id: d, text: "Usar una regla ASR" }
+explanation:
+  correct: "Cada grupo de dispositivos de Defender for Endpoint tiene su propio nivel de automatización (remediación) y puede delimitar los permisos de los analistas."
+  wrong:
+    a: "Afecta a todos los dispositivos."
+    c: "No aplica la regla."
+    d: "ASR no controla la aprobación de la remediación."

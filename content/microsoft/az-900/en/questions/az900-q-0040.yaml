@@ -1,0 +1,41 @@
+id: az900-q-0040
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A payment company is comparing two Azure designs for its checkout API. The
+  contract with its biggest client requires a written uptime commitment from
+  the cloud provider, expressed as a percentage.
+question: >
+  What does Microsoft publish to state that commitment for each service?
+options:
+  - { id: a, text: "A service level agreement (SLA)" }
+  - { id: b, text: "An Azure Advisor recommendation" }
+  - { id: c, text: "A resource lock" }
+  - { id: d, text: "A pricing calculator estimate" }
+answer: [a]
+explanation:
+  correct: >
+    A service level agreement states the uptime Microsoft commits to for a service,
+    such as 99.9 percent or higher, and the service credits if it is missed. High
+    availability designs aim to meet or exceed it.
+  wrong:
+    b: Advisor gives recommendations about your resources. It is not a contractual commitment.
+    c: A resource lock prevents deletion or changes. It says nothing about uptime.
+    d: The pricing calculator estimates costs, not availability.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["SLA"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

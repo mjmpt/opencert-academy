@@ -1,0 +1,16 @@
+id: aplus-q-0083
+exam: aplus
+lang: ja
+scenario: "毎日午後に通話が途切れます。pathping を実行すると、ISPのエッジ部分からパケットロスが始まっていることがわかります。"
+question: "次に何を行うべきですか。"
+options:
+  - { id: a, text: "すべてのPCを交換する" }
+  - { id: b, text: "pathping の証拠を添えてISPに問い合わせを行い、音声通信にQoSを適用する" }
+  - { id: c, text: "Wi-Fiパスワードを変更する" }
+  - { id: d, text: "ソフトフォンアプリを再インストールする" }
+explanation:
+  correct: "パケットロスが発生している箇所を特定し、その区間の管理者にエスカレーションします。"
+  wrong:
+    a: "無関係です。"
+    c: "無関係です。"
+    d: "ロスはISPのネットワーク内で発生しています。"

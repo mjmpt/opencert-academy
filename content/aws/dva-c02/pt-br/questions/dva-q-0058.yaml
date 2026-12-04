@@ -1,0 +1,16 @@
+id: dva-q-0058
+exam: dva-c02
+lang: pt-br
+scenario: "A equipe de uma REST API quer que 5 por cento do tráfego do estágio prod use uma nova implantação da API e compare as métricas antes da liberação completa."
+question: "Qual recurso se encaixa?"
+options:
+  - { id: a, text: "Um segundo estágio chamado prod2" }
+  - { id: b, text: "Configurações de limitação de taxa (throttling)" }
+  - { id: c, text: "Uma release canário no estágio prod" }
+  - { id: d, text: "Validação de requisição" }
+explanation:
+  correct: "Um canário de estágio envia uma porcentagem do tráfego do estágio para uma nova implantação, com métricas separadas; depois você promove ou apaga o canário."
+  wrong:
+    a: "Os clientes precisariam de uma nova URL."
+    b: "Limita o tráfego, não o divide."
+    d: "Valida a entrada."

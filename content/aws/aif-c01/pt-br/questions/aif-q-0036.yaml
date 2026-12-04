@@ -1,0 +1,16 @@
+id: aif-q-0036
+exam: aif-c01
+lang: pt-br
+scenario: "Um auditor pede a um banco os relatórios de conformidade SOC e ISO da própria AWS."
+question: "Onde o banco pode baixá-los?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "O AWS Artifact oferece acesso sob demanda aos relatórios de conformidade e acordos da AWS."
+  wrong:
+    a: "O CloudTrail registra chamadas de API na conta do banco."
+    b: "O Config registra configurações de recursos."
+    c: "O Inspector procura vulnerabilidades."

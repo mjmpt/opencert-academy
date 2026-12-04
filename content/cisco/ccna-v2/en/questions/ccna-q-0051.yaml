@@ -1,0 +1,31 @@
+id: ccna-q-0051
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker sends forged ARP replies to redirect traffic through a laptop."
+question: "Which feature drops these, and what does it rely on?"
+options:
+  - { id: a, text: "Port security, relying on sticky MACs" }
+  - { id: b, text: "RA guard, relying on RAs" }
+  - { id: c, text: "Storm control, relying on thresholds" }
+  - { id: d, text: "Dynamic ARP inspection, relying on the DHCP snooping binding table" }
+answer: [d]
+explanation:
+  correct: "DAI checks ARP packets on untrusted ports against the DHCP snooping bindings and drops forged ones."
+  wrong:
+    a: "Port security limits MACs but does not validate ARP contents."
+    b: "RA guard is for IPv6 router advertisements."
+    c: "It limits volume, not forged content."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/example/port-security-protect-from-arp-spoofing.html
+    title: "Protecting against ARP spoofing (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["ARP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

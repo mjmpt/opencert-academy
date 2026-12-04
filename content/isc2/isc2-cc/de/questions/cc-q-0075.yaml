@@ -1,0 +1,16 @@
+id: cc-q-0075
+exam: isc2-cc
+lang: de
+scenario: "Ein GRC-Analyst vergleicht den aktuellen Zustand jeder erforderlichen Kontrolle mit dem Zielzustand."
+question: "Wie nennt man diese Tätigkeit?"
+options:
+  - { id: a, text: "Gap-Analyse" }
+  - { id: b, text: "Penetrationstest" }
+  - { id: c, text: "Business Impact Analysis" }
+  - { id: d, text: "Change Management" }
+explanation:
+  correct: "Eine Gap-Analyse zeigt auf, welche Kontrollen fehlen, teilweise umgesetzt oder vollständig vorhanden sind."
+  wrong:
+    b: "Ein Penetrationstest prüft die Ausnutzbarkeit von Schwachstellen."
+    c: "Die Business Impact Analysis untersucht die Auswirkungen von Ausfällen."
+    d: "Change Management steuert Änderungen an Systemen und Prozessen."

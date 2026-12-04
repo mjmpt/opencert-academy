@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: fr
+scenario: "Une application web App Service doit rester disponible si une zone tombe en panne."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Un plan Premium avec la redondance zonale activée et un nombre d'instances suffisant" }
+  - { id: b, text: "Un plan gratuit" }
+  - { id: c, text: "Une seule instance en Standard" }
+  - { id: d, text: "Les emplacements de déploiement uniquement" }
+explanation:
+  correct: "Les plans App Service Premium prennent en charge la redondance zonale, qui répartit les instances entre les zones."
+  wrong:
+    b: "Aucun SLA ni redondance zonale."
+    c: "Instance unique."
+    d: "Les emplacements facilitent les mises en production, pas les pannes de zone."

@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: it
+scenario: "Un gruppo di risorse ha il tag CostCenter=4410, ma le relative risorse non mostrano il tag nei report dei costi."
+question: "Perché?"
+options:
+  - { id: a, text: "I tag funzionano solo sulle sottoscrizioni" }
+  - { id: b, text: "I report dei costi ignorano tutti i tag" }
+  - { id: c, text: "I tag non vengono ereditati dai gruppi di risorse a meno che una policy non li applichi" }
+  - { id: d, text: "Il valore del tag è numerico" }
+explanation:
+  correct: "Le risorse non ereditano automaticamente i tag; utilizzare Azure Policy (ad esempio Modify per ereditare un tag) oppure applicare i tag direttamente alle risorse."
+  wrong:
+    a: "I tag si applicano anche alle risorse."
+    b: "I report supportano i tag."
+    d: "I valori possono essere numeri."

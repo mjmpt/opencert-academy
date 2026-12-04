@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: ja
+scenario: "訴訟により、会社は1つのプロジェクトに関するすべてのメールとTeamsメッセージを保持して提出する必要があります。"
+question: "どのソリューションが適していますか？"
+options:
+  - { id: a, text: "ケース、ホールド、検索を備えたeDiscovery" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "eDiscoveryケースはホールドを使用してコンテンツを保護し、検索を使用して収集とエクスポートを行います。"
+  wrong:
+    b: "アクティビティを記録するものであり、法的案件向けのコンテンツ保護ではありません。"
+    c: "共有を防ぎます。"
+    d: "デバイス保護です。"

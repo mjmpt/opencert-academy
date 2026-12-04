@@ -1,0 +1,31 @@
+id: cc-q-0112
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants daily alerts when any cloud resource has public access or logging disabled."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "A pricing calculator" }
+  - { id: b, text: "A hot site" }
+  - { id: c, text: "A VLAN" }
+  - { id: d, text: "Cloud security posture management (CSPM)" }
+answer: [d]
+explanation:
+  correct: "CSPM tools detect cloud misconfigurations continuously."
+  wrong:
+    a: "Cost estimation."
+    b: "Recovery location."
+    c: "Network segment."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/software_as_a_service
+    title: "Software as a service (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["software"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

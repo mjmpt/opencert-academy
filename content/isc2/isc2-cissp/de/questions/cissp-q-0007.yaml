@@ -1,0 +1,16 @@
+id: cissp-q-0007
+exam: isc2-cissp
+lang: de
+scenario: "Ein europäisches Unternehmen übermittelt personenbezogene Kundendaten an einen Auftragsverarbeiter außerhalb der EU."
+question: "Was muss gemäß DSGVO vorliegen?"
+options:
+  - { id: a, text: "Nichts, sofern der Auftragsverarbeiter ein großes Unternehmen ist" }
+  - { id: b, text: "Ein gültiger Übermittlungsmechanismus, etwa ein Angemessenheitsbeschluss oder Standardvertragsklauseln" }
+  - { id: c, text: "Nur die Verschlüsselung der Daten" }
+  - { id: d, text: "Immer die schriftliche Einwilligung der Kunden für jede Übermittlung" }
+explanation:
+  correct: "Die DSGVO erlaubt Übermittlungen außerhalb der EU auf Grundlage von Angemessenheitsbeschlüssen, geeigneten Garantien wie Standardvertragsklauseln oder bestimmten Ausnahmen."
+  wrong:
+    a: "Die Unternehmensgröße begründet keinen Übermittlungsmechanismus."
+    c: "Verschlüsselung hilft, erfüllt die Übermittlungsregeln allein jedoch nicht."
+    d: "Einwilligung ist eine Option, nicht die einzige oder übliche."

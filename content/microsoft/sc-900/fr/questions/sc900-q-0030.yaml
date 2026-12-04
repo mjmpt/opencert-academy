@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: fr
+scenario: "Des attaquants mènent une reconnaissance et un déplacement latéral contre des contrôleurs de domaine sur site."
+question: "Quel produit est conçu pour détecter cela ?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity utilise les signaux d'Active Directory sur site pour détecter la reconnaissance, les identifiants compromis et le déplacement latéral."
+  wrong:
+    a: "Se concentre sur les applications SaaS."
+    b: "Se concentre sur le risque de connexion dans le cloud."
+    c: "Collecte de preuves juridiques."

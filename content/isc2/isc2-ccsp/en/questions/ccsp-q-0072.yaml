@@ -1,0 +1,31 @@
+id: ccsp-q-0072
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two internal datasets, staff badge logs and the office floor plan, are each classified Internal. Combined, they show when executives are alone in specific rooms."
+question: "How should the combined dataset be handled?"
+options:
+  - { id: a, text: "Keep Internal, because both parts are Internal" }
+  - { id: b, text: "Declassify it to Public" }
+  - { id: c, text: "Delete the floor plan" }
+  - { id: d, text: "Classify it higher, because aggregation creates more sensitive information" }
+answer: [d]
+explanation:
+  correct: "Aggregation can make combined data more sensitive than its parts; classification must reflect the result."
+  wrong:
+    a: "Ignores the new risk."
+    b: "Increases risk."
+    c: "Not a classification decision."
+sources:
+  - url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+    title: "CSA Cloud Controls Matrix"
+    checked: 2026-11-24
+    expect: ["cloud controls matrix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

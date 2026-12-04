@@ -1,0 +1,16 @@
+id: az900-q-0100
+exam: az-900
+lang: it
+scenario: "Un'azienda con 30 sottoscrizioni desidera applicare un unico criterio a tutte contemporaneamente."
+question: "Dove deve essere assegnato il criterio?"
+options:
+  - { id: a, text: "Un gruppo di gestione che contiene le sottoscrizioni" }
+  - { id: b, text: "Ciascuna risorsa separatamente" }
+  - { id: c, text: "Un gruppo di risorse" }
+  - { id: d, text: "Una zona di disponibilità" }
+explanation:
+  correct: "Criteri e ruoli applicati a un gruppo di gestione vengono ereditati da tutte le sottoscrizioni in esso contenute."
+  wrong:
+    b: "Lavoro eccessivo."
+    c: "Copre un solo gruppo."
+    d: "Non costituisce un ambito di gestione."

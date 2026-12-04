@@ -1,0 +1,31 @@
+id: pca-q-0012
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company must consume a partner's service privately. Both networks use overlapping 10.0.0.0/8 ranges."
+question: "Which option works?"
+options:
+  - { id: a, text: "VPC Network Peering" }
+  - { id: b, text: "Private Service Connect endpoint to the partner's published service" }
+  - { id: c, text: "Public internet with an allowlist" }
+  - { id: d, text: "Cloud NAT" }
+answer: [b]
+explanation:
+  correct: "PSC exposes only the service through an internal IP in the consumer VPC, and overlapping ranges are not a problem."
+  wrong:
+    a: "Fails with overlapping ranges and exposes networks."
+    c: "Not private."
+    d: "Outbound translation, not private service access."
+sources:
+  - url: https://cloud.google.com/vpc/docs/private-service-connect
+    title: "Private Service Connect"
+    checked: 2026-11-24
+    expect: ["private service connect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

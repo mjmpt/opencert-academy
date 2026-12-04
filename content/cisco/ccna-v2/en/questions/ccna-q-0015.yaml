@@ -1,0 +1,31 @@
+id: ccna-q-0015
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which message does a DHCP client send first?"
+question: "Choose the correct message."
+options:
+  - { id: a, text: "Offer" }
+  - { id: b, text: "Request" }
+  - { id: c, text: "Discover" }
+  - { id: d, text: "Acknowledge" }
+answer: [c]
+explanation:
+  correct: "The DORA sequence starts with the client's Discover broadcast."
+  wrong:
+    a: "The server sends the Offer."
+    b: "The Request follows the Offer."
+    d: "The server sends the Acknowledge last."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["DHCPDISCOVER"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

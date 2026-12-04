@@ -1,0 +1,16 @@
+id: sc200-q-0026
+exam: sc-200
+lang: es
+scenario: "Una regla de análisis programada crea un incidente por cada alerta, y los analistas reciben 200 incidentes casi idénticos por un mismo ataque."
+question: "¿Qué ajuste reduce este problema?"
+options:
+  - { id: a, text: "Bajar la gravedad de la regla" }
+  - { id: b, text: "Eliminar la regla" }
+  - { id: c, text: "La agrupación de alertas en la configuración de incidentes de la regla" }
+  - { id: d, text: "Aumentar el periodo de búsqueda retroactiva de la consulta" }
+explanation:
+  correct: "La agrupación de alertas combina las alertas relacionadas en un único incidente, por ejemplo, coincidiendo entidades dentro de una ventana de tiempo."
+  wrong:
+    a: "Genera el mismo número de incidentes."
+    b: "Pierde la detección."
+    d: "Puede generar más coincidencias."

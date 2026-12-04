@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: zh-hant
+scenario: "多位使用者點擊了通過 Microsoft 365 的網路釣魚電子郵件中的連結。分析師必須找出所有收件者並從信箱中移除該訊息。"
+question: "分析師應該在 Defender for Office 365 中使用哪項工具？"
+options:
+  - { id: a, text: "Defender for Endpoint 即時回應 (Live response)" }
+  - { id: b, text: "Purview 內部人員風險管理" }
+  - { id: c, text: "威脅總管 (Threat Explorer)（或即時偵測）搭配虛刪除補救動作" }
+  - { id: d, text: "Sentinel 活頁簿" }
+explanation:
+  correct: "威脅總管可依寄件者、URL 或主旨尋找訊息，並可跨信箱採取例如虛刪除等補救動作。"
+  wrong:
+    a: "作用於裝置上，而非信箱。"
+    b: "用於內部人員風險案件。"
+    d: "僅用於將資料視覺化。"

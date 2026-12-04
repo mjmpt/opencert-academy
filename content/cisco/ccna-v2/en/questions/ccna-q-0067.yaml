@@ -1,0 +1,31 @@
+id: ccna-q-0067
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer explains why 40 containers can run on a host that could only run 8 virtual machines."
+question: "What is the main reason?"
+options:
+  - { id: a, text: "Containers share the host operating system kernel instead of each running a full guest OS" }
+  - { id: b, text: "Containers do not use memory" }
+  - { id: c, text: "Containers always run on bare metal without any OS" }
+  - { id: d, text: "Containers cannot use the network" }
+answer: [a]
+explanation:
+  correct: "Virtual machines each include a full guest operating system on a hypervisor. Containers share the host kernel, so they are lighter and start faster."
+  wrong:
+    b: "They do use memory."
+    c: "They run on a host OS."
+    d: "They can."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/190/final
+    title: "NIST SP 800-190, Application Container Security Guide"
+    checked: 2026-11-25
+    expect: ["container"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

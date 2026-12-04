@@ -1,0 +1,16 @@
+id: a85-q-0012
+exam: hpe6-a85
+lang: es
+scenario: "En 802.1X, ¿qué papel cumple el switch de acceso?"
+question: "Elija uno."
+options:
+  - { id: a, text: "Suplicante" }
+  - { id: b, text: "Servidor de autenticación" }
+  - { id: c, text: "Autenticador" }
+  - { id: d, text: "Autoridad de certificación" }
+explanation:
+  correct: "El switch es el autenticador; hace de intermediario entre el suplicante y el servidor RADIUS."
+  wrong:
+    a: "Es el cliente."
+    b: "Es el servidor RADIUS."
+    d: "No es un papel de 802.1X."

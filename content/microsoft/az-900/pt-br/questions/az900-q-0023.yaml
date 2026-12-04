@@ -1,0 +1,21 @@
+id: az900-q-0023
+exam: az-900
+lang: pt-br
+scenario: >
+  Um administrador lista as formas como a equipe trabalha com o Azure: o portal web,
+  scripts da Azure CLI, o Azure PowerShell e chamadas à API REST.
+question: >
+  Qual benefício da nuvem essas ferramentas ilustram?
+options:
+  - { id: a, text: "Gerenciamento na nuvem" }
+  - { id: b, text: "Gerenciamento da nuvem" }
+  - { id: c, text: "Elasticidade" }
+  - { id: d, text: "Distribuição geográfica" }
+explanation:
+  correct: >
+    O gerenciamento na nuvem trata de como você trabalha com os seus recursos de
+    nuvem: o portal web, a linha de comando, as APIs e o PowerShell.
+  wrong:
+    b: "O gerenciamento da nuvem trata de gerenciar os próprios recursos, como autoescalonamento, modelos e monitoramento de integridade."
+    c: "Elasticidade é a escala automática conforme a demanda, não um conjunto de ferramentas de gerenciamento."
+    d: "Distribuição geográfica trata de implantar em várias regiões, não das ferramentas usadas."

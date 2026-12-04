@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: zh-hans
+scenario: "移动应用用户必须能够注册和登录，并获取临时 AWS 凭证以将照片上传至 S3。"
+question: "哪项服务适用？"
+options:
+  - { id: a, text: "为每位客户创建 IAM 用户" }
+  - { id: b, text: "Amazon Cognito 用户池与身份池" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "仅使用 AWS Directory Service" }
+explanation:
+  correct: "Cognito 提供应用登录功能以及临时凭证。"
+  wrong:
+    a: "无法扩展，且并非为应用最终用户设计。"
+    c: "用于账户管理。"
+    d: "用于企业目录服务。"

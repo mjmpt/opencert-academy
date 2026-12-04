@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: zh-hans
+scenario: "当订单发货时，同一条消息必须同时通过电子邮件发送给客户、通过 HTTPS 发送给欺诈检测系统，并发送到分析队列。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "仅使用 Amazon SQS" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "仅使用 Amazon SES" }
+explanation:
+  correct: "Amazon SNS 将一条消息发布到主题，并将副本推送给所有订阅者，例如电子邮件、HTTPS 和 SQS。"
+  wrong:
+    a: "队列将每条消息传递给单个消费者。"
+    c: "X-Ray 用于追踪请求。"
+    d: "SES 发送电子邮件，但不会扇出到 HTTPS 和队列。"

@@ -1,0 +1,21 @@
+id: clf-q-0051
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Os recursos têm as tags `department=marketing` ou `department=sales`, mas o Cost Explorer
+  não consegue agrupar os custos por departamento.
+question: >
+  Qual é o passo que provavelmente está faltando?
+options:
+  - { id: a, text: "As tags precisam estar em letras maiúsculas" }
+  - { id: b, text: "A chave da tag precisa ser ativada como cost allocation tag no console de Billing" }
+  - { id: c, text: "Cada departamento precisa da própria Região da AWS" }
+  - { id: d, text: "A empresa precisa comprar um Savings Plan antes" }
+explanation:
+  correct: >
+    Tags definidas pelo usuário só aparecem nos relatórios de custo depois de ativadas como
+    cost allocation tags no console de Billing and Cost Management.
+  wrong:
+    a: "Maiúsculas ou minúsculas não controlam se as tags aparecem no faturamento."
+    c: "Não é preciso usar Regiões para dividir custos por departamento."
+    d: "Savings Plans não têm relação com relatórios por tag."

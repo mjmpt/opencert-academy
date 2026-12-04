@@ -1,0 +1,16 @@
+id: az900-q-0083
+exam: az-900
+lang: de
+scenario: "Unter IaaS muss das Betriebssystem einer VM mit einem Sicherheitsupdate versehen werden."
+question: "Wer wendet dieses an?"
+options:
+  - { id: a, text: "Microsoft" }
+  - { id: b, text: "Der Hardwarehersteller" }
+  - { id: c, text: "Der Kunde" }
+  - { id: d, text: "Niemand, Updates erfolgen für alle VMs automatisch" }
+explanation:
+  correct: "Bei IaaS ist der Kunde für das Gastbetriebssystem verantwortlich."
+  wrong:
+    a: "Microsoft verwaltet bei IaaS die Hardware, nicht das Gastbetriebssystem."
+    b: "Nicht beteiligt."
+    d: "Bei IaaS nicht standardmäßig."

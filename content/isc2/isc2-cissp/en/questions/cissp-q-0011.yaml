@@ -1,0 +1,31 @@
+id: cissp-q-0011
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document says \"All laptops must use full disk encryption.\" Another says \"Use AES-256 with TPM and PIN through the endpoint tool.\""
+question: "What are these two documents?"
+options:
+  - { id: a, text: "A guideline and a procedure" }
+  - { id: b, text: "A procedure and a policy" }
+  - { id: c, text: "A baseline and a guideline" }
+  - { id: d, text: "A policy statement and a standard" }
+answer: [d]
+explanation:
+  correct: "A policy states high-level mandatory intent; a standard sets specific mandatory technologies or settings to meet it."
+  wrong:
+    a: "The first is mandatory, so it is not a guideline."
+    b: "The order is reversed."
+    c: "Neither fits."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+    title: "SP 800-12 Rev. 1, An Introduction to Information Security (NIST)"
+    checked: 2026-11-23
+    expect: ["information security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

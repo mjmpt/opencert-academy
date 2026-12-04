@@ -1,0 +1,36 @@
+id: clf-q-0035
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A database server must accept connections on port 5432 only from the web servers.
+  Return traffic should be allowed automatically.
+question: >
+  Which control is designed for this?
+options:
+  - { id: a, text: "A network ACL on the database subnet" }
+  - { id: b, text: "A route table entry" }
+  - { id: c, text: "An internet gateway" }
+  - { id: d, text: "A security group on the database server" }
+answer: [d]
+explanation:
+  correct: >
+    Security groups are stateful and attach to instances. A rule can allow port 5432
+    from the web servers' security group, and replies are allowed automatically.
+  wrong:
+    a: Network ACLs are stateless, so return traffic needs separate rules, and they apply to the whole subnet.
+    b: Route tables decide where traffic goes, not which ports are allowed.
+    c: An internet gateway connects a VPC to the internet.
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: Control traffic to your AWS resources using security groups (AWS documentation)
+    checked: 2026-11-22
+    expect: ["stateful"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

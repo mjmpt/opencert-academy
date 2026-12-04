@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: de
+scenario: "Ein Startup benötigt rund um die Uhr technischen Support durch AWS-Ingenieure für seinen Produktions-Workload, braucht aber keinen Technical Account Manager. Es sucht den günstigsten aktuellen Plan, der diese Anforderung erfüllt."
+question: "Welchen Support-Plan sollte es wählen?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "Business Support+ ist der aktuelle Plan, der technischen Support rund um die Uhr mit Zugang zu AWS-Ingenieuren bietet. Ein fest zugewiesener TAM beginnt ab Enterprise Support."
+  wrong:
+    a: "Basic umfasst keine technischen Supportfälle."
+    c: "Umfasst einen TAM, was mehr ist als benötigt."
+    d: "Die höchste Stufe, deutlich mehr als benötigt."

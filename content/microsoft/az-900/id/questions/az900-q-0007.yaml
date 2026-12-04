@@ -1,0 +1,19 @@
+id: az900-q-0007
+exam: az-900
+lang: id
+scenario: >
+  Dua VM web milik peritel online berjalan di pusat data Azure yang sama. Kegagalan pendinginan di gedung tersebut menghentikan keduanya. Peritel ingin situs tersebut tetap berjalan jika satu pusat data gagal, sekaligus tetap berada di region yang sama untuk menjaga latensi.
+question: >
+  Apa yang harus digunakan oleh peritel?
+options:
+  - { id: a, text: "Menempatkan VM di availability zones yang berbeda dalam region tersebut" }
+  - { id: b, text: "Memindahkan kedua VM ke sovereign region" }
+  - { id: c, text: "Menempatkan kedua VM dalam resource group baru" }
+  - { id: d, text: "Menambahkan resource lock ke kedua VM" }
+explanation:
+  correct: >
+    Availability zones adalah lokasi terpisah secara fisik dalam suatu region, masing-masing dengan daya, pendinginan, dan jaringan yang independen. VM di zona berbeda dapat bertahan dari kehilangan satu pusat data tanpa meninggalkan region.
+  wrong:
+    b: Sovereign region melayani kebutuhan kepatuhan tertentu. Region tersebut tidak menyebarkan VM di beberapa gedung.
+    c: Resource group adalah wadah manajemen dan tidak menyatakan apa pun tentang penempatan fisik.
+    d: Resource lock mencegah penghapusan atau perubahan. Ini tidak melindungi terhadap kegagalan fasilitas.

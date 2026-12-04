@@ -1,0 +1,16 @@
+id: az305-q-0011
+exam: az-305
+lang: es
+scenario: "Una empresa quiere aplicar políticas y RBAC a todas las suscripciones de producción a la vez, y otro conjunto distinto a las suscripciones de sandbox."
+question: "¿Qué estructura debe recomendar?"
+options:
+  - { id: a, text: "Un grupo de recursos por entorno" }
+  - { id: b, text: "Grupos de administración para producción y sandbox, con políticas y roles asignados en cada grupo de administración" }
+  - { id: c, text: "Solo etiquetas" }
+  - { id: d, text: "Una única suscripción para todo" }
+explanation:
+  correct: "Los grupos de administración organizan las suscripciones; las políticas y asignaciones de roles en un grupo de administración se heredan por todas las suscripciones que contiene."
+  wrong:
+    a: "Los grupos no pueden abarcar varias suscripciones."
+    c: "Las etiquetas no aplican políticas ni conceden acceso."
+    d: "Mezcla los entornos y limita el control."

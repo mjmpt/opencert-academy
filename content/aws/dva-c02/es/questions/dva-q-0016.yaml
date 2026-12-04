@@ -1,0 +1,16 @@
+id: dva-q-0016
+exam: dva-c02
+lang: es
+scenario: "Una función necesita un modelo de aprendizaje automático compartido de 3 GB que leen varias funciones y que cambia cada semana."
+question: "¿Qué opción de almacenamiento encaja mejor?"
+options:
+  - { id: a, text: "Variables de entorno" }
+  - { id: b, text: "El paquete de despliegue" }
+  - { id: c, text: "Solo el directorio /tmp" }
+  - { id: d, text: "Un sistema de archivos de Amazon EFS montado por las funciones" }
+explanation:
+  correct: "Lambda puede montar Amazon EFS para archivos grandes compartidos que leen varias funciones y que cambian sin necesidad de volver a desplegar el código."
+  wrong:
+    a: "Se limita a cadenas pequeñas."
+    b: "Es demasiado grande y se duplica en cada función."
+    c: "Es efímero por entorno y hay que descargarlo en cada arranque en frío."

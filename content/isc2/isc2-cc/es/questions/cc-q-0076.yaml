@@ -1,0 +1,16 @@
+id: cc-q-0076
+exam: isc2-cc
+lang: es
+scenario: "Un miembro de la junta pregunta qué significa \"GRC\"."
+question: "¿Cuál es la respuesta correcta?"
+options:
+  - { id: a, text: "Pasarela, enrutamiento y cableado" }
+  - { id: b, text: "Guías, reglas y controles" }
+  - { id: c, text: "Gobierno, regulación y certificación" }
+  - { id: d, text: "Gobierno, riesgo y cumplimiento" }
+explanation:
+  correct: "GRC combina gobierno, gestión de riesgos y cumplimiento."
+  wrong:
+    a: "Son términos de redes."
+    b: "No es su significado."
+    c: "No es su significado."

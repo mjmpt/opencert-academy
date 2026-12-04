@@ -1,0 +1,16 @@
+id: cc-q-0020
+exam: isc2-cc
+lang: es
+scenario: "Un auxiliar de contabilidad recibe una llamada telefónica que suena exactamente como el CEO, pidiendo una transferencia urgente a un proveedor nuevo."
+question: "¿Qué debe hacer primero el auxiliar?"
+options:
+  - { id: a, text: "Pagar rápido, porque la voz coincide" }
+  - { id: b, text: "Verificar la solicitud por un canal conocido e independiente" }
+  - { id: c, text: "Devolver la llamada al número que lo llamó" }
+  - { id: d, text: "Hacerle a la persona que llama una pregunta que solo el CEO sabría responder" }
+explanation:
+  correct: "Los cambios de pago y de datos bancarios deben confirmarse por un canal que ya esté registrado, no por el mismo canal de la solicitud. La clonación de voz con IA hace que la voz por sí sola no sea confiable."
+  wrong:
+    a: "Las voces pueden clonarse con IA."
+    c: "El atacante puede controlar ese número."
+    d: "Un atacante bien preparado puede conocer la respuesta; usa un canal independiente."

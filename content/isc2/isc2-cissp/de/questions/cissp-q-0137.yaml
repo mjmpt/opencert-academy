@@ -1,0 +1,16 @@
+id: cissp-q-0137
+exam: isc2-cissp
+lang: de
+scenario: "Ein System speichert öffentliche Produktdaten (geringe Auswirkung), Kundenadressen (mittlere) und Zahlungsdatensätze (hohe Auswirkung bei Vertraulichkeit)."
+question: "Wie wird das System nach der High-Water-Mark-Logik von FIPS 199 für Vertraulichkeit eingestuft?"
+options:
+  - { id: a, text: "Niedrig (Low)" }
+  - { id: b, text: "Hoch (High)" }
+  - { id: c, text: "Mittel (Moderate)" }
+  - { id: d, text: "Es wird erst eingestuft, wenn alle Daten verschoben wurden" }
+explanation:
+  correct: "Das System übernimmt die höchste Auswirkungsstufe aller Informationstypen, die es speichert; daher ist die Vertraulichkeit hoch."
+  wrong:
+    a: "Der niedrigste Typ bestimmt die Stufe nicht."
+    c: "Der höchste Typ setzt sich durch."
+    d: "Die Einstufung erfolgt für das System im aktuellen Zustand."

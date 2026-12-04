@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: zh-hant
+scenario: "某團隊在 Amazon ECS 上執行容器。它希望不再需要修補與擴展承載這些容器的 EC2 執行個體。"
+question: "它應該使用哪一種選項？"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "Fargate 是適用於 ECS 與 EKS 的無伺服器運算引擎。您定義容器，AWS 就會替您執行，無需管理任何執行個體。"
+  wrong:
+    b: "Lightsail 提供簡易的虛擬伺服器，您仍然需要自行管理。"
+    c: "Spot Instances 能降低價格，但仍然是需要修補與擴展的執行個體。"
+    d: "Elastic Beanstalk 會管理執行平台，但其環境仍然在您帳戶中的 EC2 執行個體上運行。"

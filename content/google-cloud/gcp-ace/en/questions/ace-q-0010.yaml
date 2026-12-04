@@ -1,0 +1,31 @@
+id: ace-q-0010
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to run containers on Kubernetes without managing nodes, paying for the resources their pods request."
+question: "Which option fits?"
+options:
+  - { id: a, text: "GKE Autopilot" }
+  - { id: b, text: "GKE Standard" }
+  - { id: c, text: "Compute Engine with Docker installed" }
+  - { id: d, text: "Cloud Run functions" }
+answer: [a]
+explanation:
+  correct: "In Autopilot, Google manages nodes and you pay for pod resource requests."
+  wrong:
+    b: "Standard requires node pool management."
+    c: "Not Kubernetes-managed."
+    d: "Functions run code snippets, not Kubernetes workloads."
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview
+    title: "Autopilot overview (Google Kubernetes Engine)"
+    checked: 2026-11-22
+    expect: ["autopilot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

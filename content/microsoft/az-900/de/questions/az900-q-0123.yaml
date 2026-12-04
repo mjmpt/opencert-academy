@@ -1,0 +1,17 @@
+id: az900-q-0123
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen muss 70 TB von einem Standort mit langsamer Internetverbindung nach Azure verschieben."
+question: "Was ist die beste Option?"
+options:
+  - { id: a, text: "AzCopy ueber die bestehende Verbindung" }
+  - { id: b, text: "Storage Explorer-Uploads" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Data Box" }
+answer: [d]
+explanation:
+  correct: "Data Box versendet ein physisches Geraet, um grosse Datenmengen offline zu verschieben."
+  wrong:
+    a: "Wochen oder laenger."
+    b: "Dieselbe Verbindung, langsamer."
+    c: "Verwendet weiterhin das Netzwerk."

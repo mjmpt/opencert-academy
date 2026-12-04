@@ -1,0 +1,16 @@
+id: az900-q-0116
+exam: az-900
+lang: es
+scenario: "Los registros de auditoría deben guardarse siete años y casi nunca se leen; cuando se leen, una espera de horas es aceptable."
+question: "¿Qué nivel de acceso es el más barato para guardarlos?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Archive tiene el menor costo de almacenamiento, pero está sin conexión y necesita rehidratación."
+  wrong:
+    a: "El mayor costo de almacenamiento."
+    c: "Más barato que Hot, pero no el más barato."
+    d: "Es para rendimiento."

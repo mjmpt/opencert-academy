@@ -1,0 +1,16 @@
+id: ccsp-q-0102
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名开发人员表示不需要进行输入验证，因为云服务商会保护应用。"
+question: "这名开发人员需要接受哪方面的培训？"
+options:
+  - { id: a, text: "更快的编码技巧" }
+  - { id: b, text: "成本优化" }
+  - { id: c, text: "容器编排" }
+  - { id: d, text: "应用安全的责任共担模型" }
+explanation:
+  correct: "云服务商保护其平台本身，而客户仍须对自身的代码及其缺陷负责。"
+  wrong:
+    a: "与问题无关。"
+    b: "与问题无关。"
+    c: "与该误解无关。"

@@ -1,0 +1,16 @@
+id: az104-q-0030
+exam: az-104
+lang: de
+scenario: "Eine VM muss im selben Abonnement und derselben Region von einer Ressourcengruppe in eine andere verschoben werden."
+question: "Welche Aussage zu dieser Verschiebung trifft zu?"
+options:
+  - { id: a, text: "Die VM muss komplett neu erstellt werden" }
+  - { id: b, text: "Die VM wird automatisch in eine neue Region verschoben" }
+  - { id: c, text: "Abhängige Ressourcen wie Datenträger und NICs werden mit verschoben, und die Ressourcen-IDs ändern sich" }
+  - { id: d, text: "Verschiebungen zwischen Ressourcengruppen werden für VMs nicht unterstützt" }
+explanation:
+  correct: "Beim Verschieben von Ressourcen zwischen Gruppen oder Abonnements bleibt die Region erhalten; die Ressourcen-IDs ändern sich, und Abhängigkeiten müssen gemeinsam verschoben werden."
+  wrong:
+    a: "Ressourcen können verschoben werden."
+    b: "Die Region ändert sich nicht."
+    d: "Sie werden unterstützt."

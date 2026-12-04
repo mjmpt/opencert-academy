@@ -1,0 +1,16 @@
+id: clf-q-0002
+exam: clf-c02
+lang: zh-hans
+scenario: "一位 CFO 询问为什么 AWS 每台服务器每小时的收费低于公司自己运行服务器的成本。"
+question: "云计算的哪项优势解释了这一点？"
+options:
+  - { id: a, text: "受益于巨大的规模经济（Benefit from massive economies of scale）" }
+  - { id: b, text: "提高速度和敏捷性（Increase speed and agility）" }
+  - { id: c, text: "将固定支出转化为可变支出（Trade fixed expense for variable expense）" }
+  - { id: d, text: "几分钟内实现全球部署（Go global in minutes）" }
+explanation:
+  correct: "AWS 汇集了大量客户的使用量，从而实现了规模经济，并获得比单个公司自行运营更低的可变价格。"
+  wrong:
+    b: "速度和敏捷性指的是您进行实验的速度有多快，而不是单价。"
+    c: "可变支出改变的是付款方式与时机，而不是每小时价格更低的原因。"
+    d: "全球覆盖关注的是部署位置，而不是价格。"

@@ -1,0 +1,31 @@
+id: jn-q-0039
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer runs traceroute through a router and sees that the router replies to packets whose TTL expired."
+question: "How does Junos classify the packets that trigger these replies?"
+options:
+  - { id: a, text: "Transit traffic handled only by the PFE" }
+  - { id: b, text: "Routing protocol traffic" }
+  - { id: c, text: "Management traffic that must arrive on fxp0" }
+  - { id: d, text: "Exception traffic sent to the Routing Engine" }
+answer: [d]
+explanation:
+  correct: "Packets that need an ICMP message generated, such as TTL expired, are exception traffic and are passed to the Routing Engine, rate limited."
+  wrong:
+    a: "Generating an ICMP time exceeded message needs the Routing Engine."
+    b: "Traceroute probes are not routing protocol packets."
+    c: "They can arrive on any interface."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-architecture.html
+    title: "Junos OS architecture overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["packet forwarding engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

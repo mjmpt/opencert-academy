@@ -1,0 +1,16 @@
+id: aplus-q-0164
+exam: aplus
+lang: de
+scenario: "Ein Änderungsantrag beschreibt, wie die Änderung rückgängig gemacht werden kann, falls sie fehlschlägt."
+question: "Wie wird dieser Teil genannt?"
+options:
+  - { id: a, text: "Umfang" }
+  - { id: b, text: "Rollback-Plan" }
+  - { id: c, text: "Zweck" }
+  - { id: d, text: "Endbenutzer-Akzeptanz" }
+explanation:
+  correct: "Ein Rollback-Plan versetzt das System in den vorherigen Zustand zurück."
+  wrong:
+    a: "Was betroffen ist."
+    c: "Warum es benötigt wird."
+    d: "Benutzer bestätigen die Funktion."

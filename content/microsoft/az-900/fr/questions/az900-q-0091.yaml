@@ -1,0 +1,16 @@
+id: az900-q-0091
+exam: az-900
+lang: fr
+scenario: "Une application doit survivre à la panne d'un centre de données dans sa région sans interruption de service."
+options:
+  - { id: a, text: "Une machine virtuelle unique avec des disques Premium" }
+  - { id: b, text: "Des instances réparties sur des zones de disponibilité" }
+  - { id: c, text: "Un verrou de ressource" }
+  - { id: d, text: "Une taille de machine virtuelle plus grande" }
+question: "Que doit utiliser l'architecte ?"
+explanation:
+  correct: "Les zones de disponibilité sont des centres de données distincts dans une région dotés d'une alimentation, d'un refroidissement et d'un réseau indépendants."
+  wrong:
+    a: "Un seul centre de données."
+    c: "Empêche la suppression, pas les pannes."
+    d: "Toujours un seul emplacement."

@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: zh-hans
+scenario: "多名用户点击了一封通过 Microsoft 365 投递的网络钓鱼电子邮件中的链接。分析人员必须找出所有收件人并从邮箱中删除该邮件。"
+question: "分析人员应在 Defender for Office 365 中使用哪个工具？"
+options:
+  - { id: a, text: "Defender for Endpoint 实时响应" }
+  - { id: b, text: "Purview 内部风险管理" }
+  - { id: c, text: "威胁资源管理器（或实时检测）并执行软删除修正操作" }
+  - { id: d, text: "Sentinel 工作簿" }
+explanation:
+  correct: "威胁资源管理器可按发件人、URL 或主题查找邮件，并可在所有邮箱中采取诸如软删除之类的修正操作。"
+  wrong:
+    a: "作用于设备，而非邮箱。"
+    b: "用于内部风险案例。"
+    d: "仅用于可视化数据。"

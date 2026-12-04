@@ -1,0 +1,31 @@
+id: cysa-q-0060
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several banks want to exchange indicators of a fraud campaign quickly and safely."
+question: "What helps most?"
+options:
+  - { id: a, text: "An information sharing community (ISAC) with agreed sharing rules" }
+  - { id: b, text: "Posting on public social media" }
+  - { id: c, text: "Keeping all indicators secret" }
+  - { id: d, text: "Sending spreadsheets by personal email" }
+answer: [a]
+explanation:
+  correct: "Sharing communities speed up defense with trusted, structured exchange."
+  wrong:
+    b: "Exposes details."
+    c: "Prevents collective defense."
+    d: "Uncontrolled."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/150/final
+    title: "SP 800-150 Guide to Cyber Threat Information Sharing (NIST)"
+    checked: 2026-11-24
+    expect: ["cyber threat information sharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

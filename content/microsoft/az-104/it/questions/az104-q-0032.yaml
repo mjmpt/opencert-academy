@@ -1,0 +1,16 @@
+id: az104-q-0032
+exam: az-104
+lang: it
+scenario: "Un processo di reportistica viene eseguito in un container per 20 minuti ogni notte e non necessita di orchestrazione o scalabilità automatica."
+question: "Qual è il servizio più semplice?"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "Set di scalabilità di macchine virtuali" }
+  - { id: c, text: "Piano Azure App Service" }
+  - { id: d, text: "Azure Container Instances" }
+explanation:
+  correct: "Container Instances esegue i container su richiesta senza dover gestire server, con fatturazione al secondo."
+  wrong:
+    a: "Richiede la gestione di un cluster."
+    b: "Macchine virtuali da gestire."
+    c: "Per app web."

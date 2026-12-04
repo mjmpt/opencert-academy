@@ -1,0 +1,16 @@
+id: saa-q-0002
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise utilise AWS Organizations. L'équipe de sécurité souhaite s'assurer que personne dans aucun compte membre, y compris les administrateurs de compte, ne puisse arrêter la journalisation CloudTrail."
+question: "Que doit utiliser l'architecte?"
+options:
+  - { id: a, text: "Une politique IAM attachée à chaque administrateur" }
+  - { id: b, text: "Une limite de permissions sur chaque rôle" }
+  - { id: c, text: "Une politique de contrôle de service qui refuse cloudtrail:StopLogging, attachée aux unités d'organisation" }
+  - { id: d, text: "Une règle AWS Config qui alerte lorsque des trails sont arrêtés" }
+explanation:
+  correct: "Les SCP définissent les permissions maximales pour les comptes de l'organisation et un refus explicite s'applique à chaque mandant de ces comptes."
+  wrong:
+    a: "Les administrateurs pourraient la modifier ou la supprimer."
+    b: "Les limites s'appliquent par identité et sont faciles à oublier."
+    d: "Cela détecte le problème mais ne l'empêche pas."

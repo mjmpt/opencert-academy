@@ -1,0 +1,17 @@
+id: clf-q-0046
+exam: clf-c02
+lang: ar
+scenario: "تعالج مهمة تصيير (rendering) الإطارات في أجزاء صغيرة ويمكنها إعادة تشغيل أي جزء يتعرض للمقاطعة. ويريد الاستوديو أقل تكلفة حوسبة ممكنة."
+question: "أي خيار شراء في EC2 يناسب هذا العمل؟"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+answer: [a]
+explanation:
+  correct: "تستخدم Spot Instances السعة الفائضة بخصم كبير. ويمكن لـ AWS استردادها، وهو أمر مقبول للأعمال التي تتحمل المقاطعة."
+  wrong:
+    b: "تصلح On-Demand لكنها تكلف أكثر من Spot للأعمال القابلة للمقاطعة."
+    c: "تضيف Dedicated Instances عزلا وتكلف أكثر."
+    d: "تضمن Capacity Reservations السعة بأسعار On-Demand."

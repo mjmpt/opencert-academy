@@ -1,0 +1,31 @@
+id: sc200-q-0057
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hunter wants to be notified as soon as new events match a hunting query during an active investigation, without creating a rule."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "A summary rule" }
+  - { id: c, text: "A workbook" }
+  - { id: d, text: "Data lake KQL job" }
+answer: [a]
+explanation:
+  correct: "Livestream runs a hunting query continuously and notifies on new matches during an investigation."
+  wrong:
+    b: "Aggregates data on a schedule."
+    c: "Visualizes data."
+    d: "Batch jobs over the lake."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/hunting
+    title: "Threat hunting in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hunting", "livestream"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0019
+exam: aif-c01
+lang: zh-hant
+scenario: "一個法律助理應該給出一致且聚焦的答案，並且在每次執行之間的差異要小。"
+question: "哪一個推論參數的調整最有幫助？"
+options:
+  - { id: a, text: "提高溫度" }
+  - { id: b, text: "提高最大輸出長度" }
+  - { id: c, text: "降低溫度" }
+  - { id: d, text: "移除停止序列" }
+explanation:
+  correct: "降低溫度會讓模型選擇較可能的 token，使答案更聚焦且可重現。"
+  wrong:
+    a: "這會增加多樣性。"
+    b: "這改變的是長度，而不是一致性。"
+    d: "停止序列控制輸出在哪裡結束。"

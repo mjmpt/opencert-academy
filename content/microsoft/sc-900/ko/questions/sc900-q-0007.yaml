@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: ko
+scenario: "Azure 웹 앱은 코드나 구성에 자격 증명을 저장하지 않고 Key Vault에서 비밀을 읽어야 합니다."
+question: "이 앱은 어떤 ID를 사용해야 합니까?"
+options:
+  - { id: a, text: "관리 ID" }
+  - { id: b, text: "게스트 사용자" }
+  - { id: c, text: "공유 관리자 계정" }
+  - { id: d, text: "디바이스 ID" }
+explanation:
+  correct: "관리 ID는 Azure가 관리하는 워크로드 ID입니다. 앱은 비밀을 저장하지 않고도 토큰을 받습니다."
+  wrong:
+    b: "외부 사람을 위한 ID입니다."
+    c: "안전하지 않으며, 앱을 위한 방식이 아닙니다."
+    d: "디바이스를 위한 ID입니다."

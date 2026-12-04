@@ -1,0 +1,16 @@
+id: dva-q-0015
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função consome um stream do Kinesis. Um registro malformado faz a função falhar, e o shard para de avançar."
+question: "Quais configurações do mapeamento de origem de eventos mais ajudam?"
+options:
+  - { id: a, text: "Aumentar a janela de lote" }
+  - { id: b, text: "Ativar bisect batch on error, definir o número máximo de tentativas e um destino em caso de falha" }
+  - { id: c, text: "Trocar o stream para o modo sob demanda" }
+  - { id: d, text: "Desativar o enhanced fan-out" }
+explanation:
+  correct: "O bisect divide o lote para isolar o registro ruim, os limites de tentativas impedem novas tentativas infinitas, e o destino guarda o registro do que foi descartado."
+  wrong:
+    a: "Espera mais, mas tenta de novo o mesmo registro com falha."
+    c: "Muda a capacidade, não o tratamento de erros."
+    d: "Não tem relação com registros com falha."

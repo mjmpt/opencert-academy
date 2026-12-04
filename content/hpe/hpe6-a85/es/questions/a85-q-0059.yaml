@@ -1,0 +1,16 @@
+id: a85-q-0059
+exam: hpe6-a85
+lang: es
+scenario: "Un equipo guarda las contraseñas de administrador en el archivo del diagrama de red por comodidad."
+question: "¿Cuál es la buena práctica?"
+options:
+  - { id: a, text: "Mantenerlas ahí, pero ocultar la capa" }
+  - { id: b, text: "Enviarlas por correo al equipo" }
+  - { id: c, text: "Imprimirlas y dejarlas en el armario" }
+  - { id: d, text: "Guardar las credenciales en una bóveda de contraseñas y referenciar la entrada en los documentos" }
+explanation:
+  correct: "Los secretos deben guardarse en una bóveda con control de acceso y registro."
+  wrong:
+    a: "Siguen expuestas."
+    b: "Es inseguro."
+    c: "Es inseguro."

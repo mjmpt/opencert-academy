@@ -1,0 +1,16 @@
+id: az900-q-0057
+exam: az-900
+lang: fr
+scenario: "Un administrateur utilise un ordinateur emprunté sur le site d'un client et ne peut y installer aucun logiciel. Elle doit exécuter quelques commandes Azure CLI pour redémarrer immédiatement un service."
+question: "Quel est le moyen le plus rapide d'exécuter ces commandes ?"
+options:
+  - { id: a, text: "Azure Cloud Shell dans le navigateur" }
+  - { id: b, text: "Installer l'interface Azure CLI sur l'ordinateur emprunté" }
+  - { id: c, text: "Créer un modèle ARM et attendre la prochaine fenêtre de déploiement" }
+  - { id: d, text: "Ouvrir Azure Advisor" }
+explanation:
+  correct: "Azure Cloud Shell est un interpréteur de commandes basé sur le navigateur, déjà authentifié, avec Bash ou PowerShell et les interfaces Azure CLI et Azure PowerShell préinstallées. Rien n'est installé sur la machine locale."
+  wrong:
+    b: "Le scénario indique qu'elle ne peut pas installer de logiciel sur cet ordinateur."
+    c: "Un modèle déploie des ressources, ce n'est pas un moyen rapide d'exécuter une commande ponctuelle."
+    d: "Azure Advisor affiche des recommandations, il n'exécute pas de commandes."

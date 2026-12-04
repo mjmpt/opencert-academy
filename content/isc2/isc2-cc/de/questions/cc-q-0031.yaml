@@ -1,0 +1,16 @@
+id: cc-q-0031
+exam: isc2-cc
+lang: de
+scenario: "Ein Benutzer meldet sich mit einem Passwort und einer Authenticator-App an, versucht anschließend den Ordner für die Lohnabrechnung zu öffnen und wird abgewiesen."
+question: "Welcher Schritt hat den Zugriff verweigert?"
+options:
+  - { id: a, text: "Identifizierung" }
+  - { id: b, text: "Authentifizierung" }
+  - { id: c, text: "Zurechenbarkeit" }
+  - { id: d, text: "Autorisierung" }
+explanation:
+  correct: "Die Autorisierung entscheidet, was eine authentifizierte Identität tun darf. Der Nachweis der Identität gewährt nicht automatisch jede Berechtigung."
+  wrong:
+    a: "Die Identifizierung ist die Angabe des Benutzernamens."
+    b: "Die Authentifizierung war erfolgreich."
+    c: "Zurechenbarkeit betrifft die Protokollierung von Aktionen."

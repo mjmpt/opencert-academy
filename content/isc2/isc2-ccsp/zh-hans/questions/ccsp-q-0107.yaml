@@ -1,0 +1,16 @@
+id: ccsp-q-0107
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "在威胁模型中，攻击者修改令牌中的角色声明以获取管理员权限。"
+question: "这属于哪一个 STRIDE 威胁类别？"
+options:
+  - { id: a, text: "仿冒（Spoofing）" }
+  - { id: b, text: "抵赖（Repudiation）" }
+  - { id: c, text: "篡改（Tampering）" }
+  - { id: d, text: "拒绝服务（Denial of service）" }
+explanation:
+  correct: "修改诸如令牌声明等数据属于篡改，签名校验可对此加以防范。所获取的权限同时也涉及权限提升。"
+  wrong:
+    a: "指假冒其他身份。"
+    b: "指否认已执行的操作。"
+    d: "指使服务不可用。"

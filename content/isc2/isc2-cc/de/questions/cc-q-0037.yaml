@@ -1,0 +1,16 @@
+id: cc-q-0037
+exam: isc2-cc
+lang: de
+scenario: "Überwachungskameras und intelligente Türschlösser auf einem Firmengelände können keine Sicherheitssoftware ausführen und werden selten aktualisiert."
+question: "Welche Entscheidung für das Netzwerkdesign ist am besten geeignet?"
+options:
+  - { id: a, text: "Sie in einem eigenen Segment platzieren und nur den erforderlichen Datenverkehr zulassen" }
+  - { id: b, text: "Sie zur einfacheren Verwaltung mit dem Mitarbeiternetzwerk verbinden" }
+  - { id: c, text: "Ihnen öffentliche IP-Adressen für den Fernzugriff zuweisen" }
+  - { id: d, text: "Sie im Gäste-WLAN belassen" }
+explanation:
+  correct: "Die Isolierung von IoT-Geräten begrenzt den Schaden, falls eines der Geräte kompromittiert wird."
+  wrong:
+    b: "Dadurch werden Mitarbeitersysteme dem Risiko schwacher Geräte ausgesetzt."
+    c: "Dadurch sind die Geräte direkt Angriffen aus dem Internet ausgesetzt."
+    d: "Gäste könnten die Geräte erreichen und angreifen."

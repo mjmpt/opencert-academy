@@ -1,0 +1,16 @@
+id: cdl-q-0014
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise veut que des utilisateurs métier explorent les données et créent eux-mêmes des tableaux de bord, avec des indicateurs définis une seule fois pour que chaque rapport concorde."
+question: "Quel produit convient ?"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Dataflow" }
+  - { id: c, text: "Looker" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "Looker est la plateforme BI de Google Cloud. Son modèle sémantique définit les indicateurs une seule fois, et les utilisateurs explorent les données et créent des tableaux de bord sans écrire de SQL."
+  wrong:
+    a: "Pub/Sub ingère des événements ; il ne fournit pas de tableaux de bord."
+    b: "Dataflow traite les données dans des pipelines."
+    d: "Cloud Storage stocke des objets."

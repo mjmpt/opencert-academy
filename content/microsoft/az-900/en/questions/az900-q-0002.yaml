@@ -1,0 +1,42 @@
+id: az900-q-0002
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A law firm replaces its on-premises mail server with Microsoft 365, a software
+  as a service (SaaS) offering. The managing partner asks which duties stay with
+  the firm after the move.
+question: >
+  Which two responsibilities stay with the law firm? Choose two.
+options:
+  - { id: a, text: "Physical security of the datacenter" }
+  - { id: b, text: "The information and data stored in the service" }
+  - { id: c, text: "User accounts and identities" }
+  - { id: d, text: "Patching the mail server operating system" }
+  - { id: e, text: "Maintaining the network switches" }
+answer: [b, c]
+explanation:
+  correct: >
+    Whatever the service type, the customer always keeps responsibility for its
+    information and data, its devices, and its accounts and identities.
+  wrong:
+    a: Physical security of the datacenter is always Microsoft's job.
+    d: In SaaS the provider runs and patches the operating system.
+    e: Network hardware in the datacenter belongs to the provider.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: Shared responsibility in the cloud (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["shared responsibility"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

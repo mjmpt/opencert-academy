@@ -1,0 +1,31 @@
+id: cissp-q-0090
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A file integrity monitor reports changes to system binaries on a server with no approved change."
+question: "What does this indicate?"
+options:
+  - { id: a, text: "Normal behavior" }
+  - { id: b, text: "A backup completed" }
+  - { id: c, text: "Configuration drift or possible compromise that needs investigation" }
+  - { id: d, text: "A DNS outage" }
+answer: [c]
+explanation:
+  correct: "Unapproved deviations from the baseline must be investigated as possible incidents."
+  wrong:
+    a: "Unapproved changes are not normal."
+    b: "Backups do not change binaries."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline_configuration
+    title: "Baseline configuration (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

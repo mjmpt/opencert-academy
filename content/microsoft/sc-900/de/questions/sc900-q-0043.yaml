@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: de
+scenario: "Ein Rechtsstreit erfordert es, dass das Unternehmen alle E-Mails und Teams-Nachrichten zu einem Projekt aufbewahrt und herausgibt."
+question: "Welche Lösung passt?"
+options:
+  - { id: a, text: "eDiscovery mit einem Fall, Aufbewahrungen (Holds) und Suchvorgängen" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "eDiscovery-Fälle nutzen Aufbewahrungen (Holds), um Inhalte zu sichern, und Suchvorgänge, um sie zu sammeln und zu exportieren."
+  wrong:
+    b: "Protokolliert Aktivitäten, keine Inhaltssicherung für Rechtsfälle."
+    c: "Verhindert das Teilen."
+    d: "Geräteschutz."

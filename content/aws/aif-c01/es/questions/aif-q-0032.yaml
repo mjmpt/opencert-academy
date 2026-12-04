@@ -1,0 +1,16 @@
+id: aif-q-0032
+exam: aif-c01
+lang: es
+scenario: "Un regulador exige que un prestamista explique cada decisión de crédito. Una red neuronal profunda es 1% más precisa que un árbol de decisión pequeño."
+question: "¿Qué consideración es la más relevante?"
+options:
+  - { id: a, text: "Las redes profundas siempre son ilegales para crédito" }
+  - { id: b, text: "La exactitud siempre pesa más que la explicabilidad" }
+  - { id: c, text: "Los árboles de decisión no pueden usarse en producción" }
+  - { id: d, text: "El equilibrio entre interpretabilidad y rendimiento" }
+explanation:
+  correct: "Los modelos transparentes son más fáciles de explicar; los modelos complejos pueden rendir algo mejor. En decisiones reguladas, la interpretabilidad puede pesar más que pequeñas ganancias de exactitud."
+  wrong:
+    a: "No es cierto; necesitan explicación y supervisión."
+    b: "No en decisiones reguladas."
+    c: "Sí pueden."

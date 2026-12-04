@@ -1,0 +1,16 @@
+id: aplus-q-0140
+exam: aplus
+lang: ja
+scenario: "廃棄業者が40台のドライブをシュレッダーで物理破砕しました。"
+question: "企業はどの書類を保管しておくべきですか。"
+options:
+  - { id: a, text: "業者のパンフレット" }
+  - { id: b, text: "シリアル番号、破砕方法、実施日が記載された廃棄証明書 (Certificate of destruction)" }
+  - { id: c, text: "トラックの写真" }
+  - { id: d, text: "何も保管しない" }
+explanation:
+  correct: "シリアル番号が記載された証明書は、ドライブが確実に破棄された証拠となります。"
+  wrong:
+    a: "証明にはなりません。"
+    c: "証明にはなりません。"
+    d: "記録の保管が必要です。"

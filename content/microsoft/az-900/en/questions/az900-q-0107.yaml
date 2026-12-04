@@ -1,0 +1,31 @@
+id: az900-q-0107
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin creates a VM in the portal."
+question: "Which resources are typically created alongside it?"
+options:
+  - { id: a, text: "A disk, a network interface and a virtual network (with subnet), and often a public IP and NSG" }
+  - { id: b, text: "Only the VM, nothing else" }
+  - { id: c, text: "A management group" }
+  - { id: d, text: "A new Entra ID tenant" }
+answer: [a]
+explanation:
+  correct: "A VM needs storage (disks) and networking (NIC, virtual network, subnet), plus optional public IP and NSG."
+  wrong:
+    b: "A VM needs supporting resources."
+    c: "Not created per VM."
+    d: "Not created per VM."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/
+    title: "Describe Azure compute and networking services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["Azure Virtual Desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

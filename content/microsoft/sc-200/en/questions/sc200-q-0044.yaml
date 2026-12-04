@@ -1,0 +1,31 @@
+id: sc200-q-0044
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automated investigation on a device lists a suspicious file as evidence with a verdict of \"suspicious\" and a pending action."
+question: "Where does the analyst approve or reject the remediation?"
+options:
+  - { id: a, text: "In the device's Group Policy" }
+  - { id: b, text: "In the Action center" }
+  - { id: c, text: "In Purview Audit" }
+  - { id: d, text: "In the workbook gallery" }
+answer: [b]
+explanation:
+  correct: "Pending remediation actions from automated investigations are approved or rejected in the Action center."
+  wrong:
+    a: "Not related."
+    c: "Activity search."
+    d: "Visualizations."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/automated-investigations
+    title: "Automated investigations in Defender for Endpoint (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["automated investigation", "evidence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

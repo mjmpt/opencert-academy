@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: ko
+scenario: "관리자가 새 사용자에게 Microsoft 365 라이선스를 할당하려고 할 때 오류가 발생합니다."
+question: "라이선스를 할당하기 전에 어떤 사용자 속성을 반드시 설정해야 합니까?"
+options:
+  - { id: a, text: "직함(Job title)" }
+  - { id: b, text: "사용 위치(Usage location)" }
+  - { id: c, text: "관리자(Manager)" }
+  - { id: d, text: "부서(Department)" }
+explanation:
+  correct: "라이선스 사용 가능 여부는 국가에 따라 달라지므로 사용 위치가 반드시 필요합니다."
+  wrong:
+    a: "라이선스 할당에 필요하지 않습니다."
+    c: "라이선스 할당에 필요하지 않습니다."
+    d: "라이선스 할당에 필요하지 않습니다."

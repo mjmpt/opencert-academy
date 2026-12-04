@@ -1,0 +1,16 @@
+id: aif-q-0054
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise souhaite utiliser des modèles de fondation provenant de plusieurs fournisseurs via une seule API, sans serveur ni GPU à gérer."
+question: "Quel service AWS convient ?"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "Amazon EC2 avec des modèles installés manuellement" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "Amazon Bedrock est un service entièrement géré qui met à disposition des modèles de fondation d'AWS et d'autres fournisseurs via une API unique."
+  wrong:
+    a: "Ground Truth étiquette les données d'entraînement."
+    b: "Cela nécessite de gérer l'infrastructure, ce que l'entreprise souhaite éviter."
+    d: "Trusted Advisor vérifie les bonnes pratiques du compte."

@@ -1,0 +1,17 @@
+id: az900-q-0161
+exam: az-900
+lang: ko
+scenario: "Advisor는 2주 동안 평균 CPU 사용량이 2%였던 VM을 종료할 것을 권장합니다."
+question: "이것은 어떤 Advisor 범주에 해당합니까?"
+options:
+  - { id: a, text: "Cost" }
+  - { id: b, text: "Reliability" }
+  - { id: c, text: "Security" }
+  - { id: d, text: "Operational excellence" }
+answer: [a]
+explanation:
+  correct: "사용률이 낮은 리소스의 크기 조정 또는 종료는 비용(Cost) 권장 사항입니다."
+  wrong:
+    b: "비즈니스 연속성 관련입니다."
+    c: "위협 관련입니다."
+    d: "프로세스 효율성 관련입니다."

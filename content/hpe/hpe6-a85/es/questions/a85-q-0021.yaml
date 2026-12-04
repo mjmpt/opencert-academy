@@ -1,0 +1,16 @@
+id: a85-q-0021
+exam: hpe6-a85
+lang: es
+scenario: "Un ticket dice \"el Wi-Fi está roto en la biblioteca\"."
+question: "¿Cuál es el primer paso de la metodología de resolución de problemas?"
+options:
+  - { id: a, text: "Reiniciar todos los AP de la biblioteca" }
+  - { id: b, text: "Definir el problema con precisión: quién, dónde, qué falla, desde cuándo, qué cambió" }
+  - { id: c, text: "Sustituir el controlador" }
+  - { id: d, text: "Actualizar el firmware" }
+explanation:
+  correct: "Una definición precisa del problema orienta el resto del proceso."
+  wrong:
+    a: "Es actuar sin entender."
+    c: "Prematuro."
+    d: "Prematuro."

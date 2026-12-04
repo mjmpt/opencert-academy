@@ -1,0 +1,16 @@
+id: aif-q-0048
+exam: aif-c01
+lang: zh-hant
+scenario: "一個客服助理必須找出與使用者問題意思相同的手冊段落，即使它們沒有任何相同的關鍵字。"
+question: "哪一個概念讓這件事成為可能？"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "權杖化" }
+  - { id: c, text: "停止序列" }
+  - { id: d, text: "以向量儲存的嵌入，並依相似度搜尋" }
+explanation:
+  correct: "嵌入以向量表示意義；意思相近的內容會產生距離相近的向量，因此相似度搜尋能在沒有共同關鍵字的情況下找出相關段落。"
+  wrong:
+    a: "Temperature 控制生成文字的隨機程度，與搜尋無關。"
+    b: "權杖是文字單位，單靠它們無法捕捉意義上的相似性。"
+    c: "停止序列用來結束生成。"

@@ -1,0 +1,16 @@
+id: az900-q-0082
+exam: az-900
+lang: it
+scenario: "Un'azienda trasferisce inalterata un'applicazione legacy e la sua macchina virtuale Windows Server in Azure, continuando a gestire autonomamente le patch del sistema operativo."
+question: "Di quale tipo di servizio si tratta?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless" }
+explanation:
+  correct: "IaaS offre il massimo controllo: il cliente gestisce il sistema operativo, il runtime e le applicazioni su un'infrastruttura virtuale."
+  wrong:
+    a: "Il provider gestirebbe l'applicazione."
+    c: "Il provider gestirebbe il sistema operativo."
+    d: "Nessuna VM da gestire."

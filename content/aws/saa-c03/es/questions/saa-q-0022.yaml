@@ -1,0 +1,16 @@
+id: saa-q-0022
+exam: saa-c03
+lang: es
+scenario: "Una capa web funciona en dos instancias EC2 en una sola AZ, sin balanceador. La falla de una instancia reduce la capacidad a la mitad hasta que alguien la arregla."
+question: "¿Qué mejora más la disponibilidad?"
+options:
+  - { id: a, text: "Instancias más grandes" }
+  - { id: b, text: "Más instancias en la misma AZ" }
+  - { id: c, text: "Un grupo de Auto Scaling en varias AZ detrás de un balanceador con comprobaciones de estado" }
+  - { id: d, text: "Direcciones Elastic IP en cada instancia" }
+explanation:
+  correct: "Un grupo de Auto Scaling entre AZ reemplaza automáticamente las instancias en mal estado, y el balanceador envía tráfico solo a destinos sanos."
+  wrong:
+    a: "Sigue en una AZ y con recuperación manual."
+    b: "Sigue expuesta a la falla de la AZ."
+    d: "Las IP estáticas no añaden redundancia."

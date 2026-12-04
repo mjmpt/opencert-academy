@@ -1,0 +1,16 @@
+id: cissp-q-0034
+exam: isc2-cissp
+lang: es
+scenario: "Asesoría jurídica informa a TI de que deben conservarse los registros relacionados con una demanda."
+question: "¿Qué anula el calendario de retención normal?"
+options:
+  - { id: a, text: "La rotación de copias de seguridad" }
+  - { id: b, text: "El presupuesto de almacenamiento" }
+  - { id: c, text: "Una retención legal" }
+  - { id: d, text: "La preferencia del usuario" }
+explanation:
+  correct: "Una retención legal suspende el borrado normal de los datos relevantes para un litigio."
+  wrong:
+    a: "La rotación sigue a la retención."
+    b: "El coste no anula los deberes legales."
+    d: "Los usuarios no pueden decidirlo."

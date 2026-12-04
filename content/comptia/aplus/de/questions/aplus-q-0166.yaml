@@ -1,0 +1,16 @@
+id: aplus-q-0166
+exam: aplus
+lang: de
+scenario: "Ein Sicherungsschema erstellt am Sonntag eine Vollsicherung und an allen anderen Tagen nur die seit Sonntag vorgenommenen Änderungen."
+question: "Welche Sicherungsart wird an Wochentagen verwendet?"
+options:
+  - { id: a, text: "Differentiell" }
+  - { id: b, text: "Inkrementell" }
+  - { id: c, text: "Synthetisch voll" }
+  - { id: d, text: "Abbild (Image)" }
+explanation:
+  correct: "Differenzielle Sicherungen kopieren Änderungen seit der letzten Vollsicherung."
+  wrong:
+    b: "Änderungen seit der letzten Sicherung jeglicher Art."
+    c: "Aus früheren Sicherungen erstellt."
+    d: "Ganze Festplatte."

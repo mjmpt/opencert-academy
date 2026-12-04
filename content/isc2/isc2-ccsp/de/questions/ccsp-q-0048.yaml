@@ -1,0 +1,16 @@
+id: ccsp-q-0048
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Angreifer, der einen Webserver in einem virtuellen Netzwerk kompromittiert hat, konnte die Datenbankserver und die HR-Anwendung auf jedem beliebigen Port erreichen."
+question: "Welche Kontrolle begrenzt diese Ost-West-Bewegung am besten?"
+options:
+  - { id: a, text: "Eine stärkere Perimeter-Firewall am Übergang zum Internet" }
+  - { id: b, text: "Mikrosegmentierung mit Sicherheitsgruppen je Workload, die nur erforderliche Verbindungen erlauben" }
+  - { id: c, text: "Häufigere Passwortwechsel" }
+  - { id: d, text: "Ein Content Delivery Network" }
+explanation:
+  correct: "Mikrosegmentierung wendet Allow-List-Regeln zwischen Workloads an, sodass eine einzelne Kompromittierung nicht das gesamte Netzwerk öffnet."
+  wrong:
+    a: "Filtert keinen Datenverkehr innerhalb des Netzwerks."
+    c: "Verhindert keine Erreichbarkeit im Netzwerk."
+    d: "Liefert Inhalte an externe Benutzer aus."

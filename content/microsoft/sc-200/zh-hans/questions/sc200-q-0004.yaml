@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: zh-hans
+scenario: "分析人员必须能够在设备上运行实时响应会话，但在设备页面中该选项不可用。"
+question: "必须开启哪项设置？"
+options:
+  - { id: a, text: "防篡改保护 (Tamper protection)" }
+  - { id: b, text: "ASR 规则" }
+  - { id: c, text: "Sentinel 剧本" }
+  - { id: d, text: "Defender for Endpoint 高级功能中的实时响应 (Live response)" }
+explanation:
+  correct: "实时响应在 Settings > Endpoints > Advanced features 中启用；未签名脚本执行是一项单独的设置。"
+  wrong:
+    a: "保护设置不被篡改，但不会启用实时响应。"
+    b: "与此无关。"
+    c: "在 Sentinel 中运行，而不是直接在设备上运行。"

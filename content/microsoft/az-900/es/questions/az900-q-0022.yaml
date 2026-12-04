@@ -1,0 +1,22 @@
+id: az900-q-0022
+exam: az-900
+lang: es
+scenario: >
+  Una empresa ejecuta una VM de base de datos las 24 horas, todos los días, y espera
+  mantenerla al menos tres años más. Finanzas quiere el precio más bajo para esta VM
+  sin cambiarla.
+question: >
+  ¿Qué opción de precios encaja mejor?
+options:
+  - { id: a, text: "Pago por uso" }
+  - { id: b, text: "Una reserva a tres años" }
+  - { id: c, text: "Precio spot" }
+  - { id: d, text: "Una cuenta gratuita" }
+explanation:
+  correct: >
+    Las reservas dan un precio menor a cambio de un compromiso de uno o tres años.
+    Una VM que funciona todo el tiempo durante años es el caso típico.
+  wrong:
+    a: "El pago por uso no tiene compromiso, lo que también significa que no tiene descuento por compromiso."
+    c: "La capacidad spot puede retirarse con poco aviso, lo que no sirve para una base de datos que debe seguir activa."
+    d: "Una cuenta gratuita da créditos y servicios limitados durante poco tiempo, no uso de producción a largo plazo."

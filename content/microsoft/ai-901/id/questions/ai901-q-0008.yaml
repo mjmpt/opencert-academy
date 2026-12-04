@@ -1,0 +1,16 @@
+id: ai901-q-0008
+exam: ai-901
+lang: id
+scenario: "Seorang peserta pelatihan bertanya bagaimana model bahasa besar menghasilkan jawaban."
+question: "Deskripsi manakah yang paling akurat?"
+options:
+  - { id: a, text: "Model mencari di internet untuk setiap jawaban" }
+  - { id: b, text: "Model mencari jawaban tersimpan untuk setiap kemungkinan pertanyaan" }
+  - { id: c, text: "Model menjalankan aturan tetap yang ditulis oleh pengembang" }
+  - { id: d, text: "Model memprediksi token berikutnya secara berulang, berdasarkan pola yang dipelajari selama pelatihan" }
+explanation:
+  correct: "Model bahasa generatif menghasilkan teks token demi token, memprediksi apa yang kemungkinan besar akan muncul berikutnya berdasarkan konteks."
+  wrong:
+    a: "Model menghasilkan teks; pencarian adalah alat terpisah."
+    b: "Model tidak menyimpan jawaban per pertanyaan."
+    c: "Hal itu mendeskripsikan sistem berbasis aturan."

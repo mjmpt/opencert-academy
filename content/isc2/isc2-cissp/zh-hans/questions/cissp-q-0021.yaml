@@ -1,0 +1,16 @@
+id: cissp-q-0021
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某硬件供应商的固件更新中被发现含有一个后门，该后门是在供应商的工厂里植入的。"
+question: "这说明了哪一个风险领域？"
+options:
+  - { id: a, text: "客户场所的物理安全" }
+  - { id: b, text: "供应链风险" }
+  - { id: c, text: "针对用户的社会工程" }
+  - { id: d, text: "客户内部的内部威胁" }
+explanation:
+  correct: "供应链风险涵盖由供应商、制造商和服务提供商引入的威胁。"
+  wrong:
+    a: "这次入侵发生在供应链的上游。"
+    c: "用户并没有受到欺骗。"
+    d: "这名内部人员属于供应商，而不是客户。"

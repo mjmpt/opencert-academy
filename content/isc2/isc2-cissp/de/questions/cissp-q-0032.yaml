@@ -1,0 +1,16 @@
+id: cissp-q-0032
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen zieht von einem IaaS-Anbieter aus und muss sicherstellen, dass seine Daten auf den Datenträgern des Anbieters nicht wiederhergestellt werden können."
+question: "Welche Methode ist AM PRAXISTAUGLICHSTEN?"
+options:
+  - { id: a, text: "Entmagnetisieren (Degaussing) der Datenträger des Anbieters" }
+  - { id: b, text: "Löschen der Dateien" }
+  - { id: c, text: "Schreddern der Datenträger" }
+  - { id: d, text: "Kryptografische Löschung durch Vernichtung der Verschlüsselungsschlüssel" }
+explanation:
+  correct: "Wenn Daten verschlüsselt sind, macht die Vernichtung der Schlüssel sie unlesbar; dies ist das Standardverfahren für Purge in der Cloud."
+  wrong:
+    a: "Der Kunde hat keinen physischen Zugriff, und Entmagnetisierung funktioniert bei SSDs nicht."
+    b: "Einfaches Löschen hinterlässt Datenremanenz."
+    c: "Für den Kunden nicht durchführbar."

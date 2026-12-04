@@ -1,0 +1,16 @@
+id: cissp-q-0028
+exam: isc2-cissp
+lang: es
+scenario: "Las reglas de DLP no encuentran documentos confidenciales que el personal creó en unidades compartidas."
+question: "¿Qué ayudaría MÁS al manejo automatizado?"
+options:
+  - { id: a, text: "Más licencias de DLP" }
+  - { id: b, text: "Una retención más larga" }
+  - { id: c, text: "Desactivar las unidades compartidas" }
+  - { id: d, text: "Etiquetas de clasificación legibles por máquina aplicadas a los documentos" }
+explanation:
+  correct: "Las etiquetas en los metadatos permiten que las herramientas de DLP, de control de acceso y de cifrado apliquen automáticamente el manejo adecuado."
+  wrong:
+    a: "Las licencias no indican a la herramienta qué es sensible."
+    b: "La retención no identifica los datos."
+    c: "Detiene el trabajo, pero no resuelve el etiquetado."

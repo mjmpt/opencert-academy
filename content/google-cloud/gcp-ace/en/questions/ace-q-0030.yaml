@@ -1,0 +1,31 @@
+id: ace-q-0030
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Cloud SQL database must be restorable to its state at 14:32 yesterday, before a faulty batch update."
+question: "Which feature makes this possible?"
+options:
+  - { id: a, text: "Read replicas" }
+  - { id: b, text: "Point-in-time recovery" }
+  - { id: c, text: "Cloud Storage lifecycle rules" }
+  - { id: d, text: "Maintenance windows" }
+answer: [b]
+explanation:
+  correct: "Point-in-time recovery uses backups plus logs to restore to a specific moment."
+  wrong:
+    a: "Replicas copy the faulty update too."
+    c: "Unrelated to databases."
+    d: "Control update timing."
+sources:
+  - url: https://cloud.google.com/sql/docs/mysql/backup-recovery/backups
+    title: "About Cloud SQL backups"
+    checked: 2026-11-22
+    expect: ["backup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

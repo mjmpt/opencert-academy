@@ -1,0 +1,16 @@
+id: saa-q-0014
+exam: saa-c03
+lang: zh-hans
+scenario: "在高峰期，订单提交速度超过了支付服务的处理速度；当支付服务变慢时，订单就会丢失。"
+question: "架构师应该添加什么？"
+options:
+  - { id: a, text: "在订单接收与支付工作节点之间添加一个 Amazon SQS 队列" }
+  - { id: b, text: "为支付服务使用规格更大的 EC2 实例" }
+  - { id: c, text: "带有电子邮件订阅的 Amazon SNS" }
+  - { id: d, text: "Route 53 加权路由策略" }
+explanation:
+  correct: "队列将生产者与消费者解耦并保存消息，直到工作节点处理完毕，从而吸收突发流量且不会丢失任何订单。"
+  wrong:
+    b: "纵向扩展无法可靠地吸收突发流量。"
+    c: "电子邮件不是处理缓冲区。"
+    d: "DNS 路由无法缓冲工作负载。"

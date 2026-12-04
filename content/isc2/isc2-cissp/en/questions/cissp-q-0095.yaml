@@ -1,0 +1,31 @@
+id: cissp-q-0095
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ransomware is detected on several file servers."
+question: "What should the response team do FIRST after confirming the incident?"
+options:
+  - { id: a, text: "Contain the spread by isolating affected systems" }
+  - { id: b, text: "Restore all servers from backup immediately" }
+  - { id: c, text: "Hold the lessons learned meeting" }
+  - { id: d, text: "Pay the ransom" }
+answer: [a]
+explanation:
+  correct: "Containment stops further damage and must come before recovery."
+  wrong:
+    b: "Restoring before containment risks reinfection."
+    c: "That is the last step."
+    d: "Not a first step and not advised."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

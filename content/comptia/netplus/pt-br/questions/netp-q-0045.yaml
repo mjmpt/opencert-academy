@@ -1,0 +1,16 @@
+id: netp-q-0045
+exam: netplus
+lang: pt-br
+scenario: "Um telefone IP e um PC compartilham uma mesma tomada de parede, e o tráfego deles precisa estar em VLANs diferentes."
+question: "O que deve ser configurado na porta do switch?"
+options:
+  - { id: a, text: "Um trunk para o PC" }
+  - { id: b, text: "Espelhamento de porta" }
+  - { id: c, text: "Uma VLAN de acesso para os dados e uma VLAN de voz para o telefone" }
+  - { id: d, text: "Agregação de links" }
+explanation:
+  correct: "A VLAN de voz permite que o telefone marque o tráfego de voz, enquanto o PC usa a VLAN de acesso sem marcação."
+  wrong:
+    a: "PCs normalmente não usam trunks."
+    b: "Copia o tráfego."
+    d: "Agrupa links."

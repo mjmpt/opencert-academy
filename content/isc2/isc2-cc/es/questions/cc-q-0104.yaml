@@ -1,0 +1,16 @@
+id: cc-q-0104
+exam: isc2-cc
+lang: es
+scenario: "Un malware se propaga por la red a otras PC sin que ningún usuario abra un archivo."
+question: "¿Qué tipo de malware es este?"
+options:
+  - { id: a, text: "Troyano" }
+  - { id: b, text: "Virus" }
+  - { id: c, text: "Spyware" }
+  - { id: d, text: "Gusano" }
+explanation:
+  correct: "Los gusanos se propagan por sí mismos a través de las redes."
+  wrong:
+    a: "Necesita que un usuario lo ejecute."
+    b: "Necesita que se ejecute un archivo anfitrión."
+    c: "Recoge información."

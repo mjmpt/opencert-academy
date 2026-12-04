@@ -1,0 +1,19 @@
+id: az900-q-0042
+exam: az-900
+lang: zh-hant
+scenario: >
+  美國聯邦機構希望使用 Azure。其規定要求雲端必須與商業雲端在實體和邏輯上隔離，並由經過審查的美國人員營運。
+question: >
+  哪一個選項符合這些要求？
+options:
+  - { id: a, text: "Azure Government，一個主權雲端" }
+  - { id: b, text: "美國境內的任何公用 Azure 區域" }
+  - { id: c, text: "美國東部中的兩個可用性區域" }
+  - { id: d, text: "商業雲端中的專用訂用帳戶" }
+explanation:
+  correct: >
+    主權區域是用於特定法規遵循需求的獨立 Azure 執行個體。Azure Government 與商業 Azure 隔離，並為美國政府機構及其合作夥伴服務。
+  wrong:
+    b: 美國商業區域與全球 Azure 的其餘部分並未在實體上隔離。
+    c: 可用性區域可改善商業區域內的彈性，它們不是獨立的雲端。
+    d: 訂用帳戶是計費與存取界線，而非隔離的雲端環境。

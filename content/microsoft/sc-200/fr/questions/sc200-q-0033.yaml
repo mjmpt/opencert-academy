@@ -1,0 +1,16 @@
+id: sc200-q-0033
+exam: sc-200
+lang: fr
+scenario: "Defender for Cloud déclenche une alerte indiquant qu'un compte de stockage a été consulté depuis un nœud de sortie Tor et que d'importants volumes de données ont été lus."
+question: "D'où provient cette alerte ?"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "Un plan de protection des charges de travail Defender for Cloud (Defender for Storage)" }
+explanation:
+  correct: "Les plans de protection des charges de travail Defender for Cloud détectent les menaces visant les ressources Azure telles que le stockage, les serveurs et les bases de données."
+  wrong:
+    a: "Protection de la messagerie."
+    b: "Activité Microsoft 365."
+    c: "Protection des appareils."

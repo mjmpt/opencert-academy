@@ -1,0 +1,31 @@
+id: cissp-q-0120
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants a standard set of security requirements to verify its web apps against, scaled by risk."
+question: "Which resource fits?"
+options:
+  - { id: a, text: "OWASP Top 10 only" }
+  - { id: b, text: "ISO 9001" }
+  - { id: c, text: "OWASP ASVS" }
+  - { id: d, text: "RAID levels" }
+answer: [c]
+explanation:
+  correct: "ASVS defines verifiable requirements at levels matched to application risk."
+  wrong:
+    a: "An awareness list of risks."
+    b: "Quality management."
+    d: "Storage."
+sources:
+  - url: https://owasp.org/www-project-application-security-verification-standard/
+    title: "Application Security Verification Standard (OWASP ASVS)"
+    checked: 2026-11-23
+    expect: ["verification standard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aplus-q-0072
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a power cut, a PC says \"No bootable device\". Firmware lists the SSD but the boot mode changed to Legacy."
+question: "What fixes it?"
+options:
+  - { id: a, text: "Replace the SSD" }
+  - { id: b, text: "Run diskpart clean" }
+  - { id: c, text: "Set boot mode back to UEFI and put the SSD first in boot order" }
+  - { id: d, text: "Reinstall the GPU driver" }
+answer: [c]
+explanation:
+  correct: "A boot mode mismatch prevents a GPT/UEFI install from booting."
+  wrong:
+    a: "It is detected."
+    b: "Destroys data."
+    d: "Unrelated."
+sources:
+  - url: https://www.man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk(8) Linux manual page"
+    checked: 2026-11-24
+    expect: ["lsblk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

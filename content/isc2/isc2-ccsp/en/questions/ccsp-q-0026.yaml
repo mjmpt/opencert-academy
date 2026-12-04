@@ -1,0 +1,31 @@
+id: ccsp-q-0026
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a vulnerability disclosure, the company must know within hours which products contain a component."
+question: "What should it maintain?"
+options:
+  - { id: a, text: "Software bills of materials for its products" }
+  - { id: b, text: "A list of developers" }
+  - { id: c, text: "Firewall logs" }
+  - { id: d, text: "Network diagrams" }
+answer: [a]
+explanation:
+  correct: "SBOMs list components and versions, enabling quick impact analysis."
+  wrong:
+    b: "Not component data."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.cisa.gov/sbom
+    title: "CISA SBOM"
+    checked: 2026-11-24
+    expect: ["software bill of materials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: az900-q-0116
+exam: az-900
+lang: de
+scenario: "Protokolldateien muessen sieben Jahre lang aufbewahrt werden und werden fast nie gelesen; eine Verzoegerung von Stunden ist beim Lesen akzeptabel."
+question: "Welche Zugriffsebene ist am guenstigsten fuer deren Speicherung?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+answer: [b]
+explanation:
+  correct: "Archive hat die geringsten Speicherkosten, ist jedoch offline und erfordert ein Rehydrieren."
+  wrong:
+    a: "Hoechste Speicherkosten."
+    c: "Guenstiger als Hot, aber nicht am guenstigsten."
+    d: "Fuer Leistung."

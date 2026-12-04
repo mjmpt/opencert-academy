@@ -1,0 +1,16 @@
+id: sc900-q-0042
+exam: sc-900
+lang: fr
+scenario: "Les RH signalent qu'un ingénieur a démissionné. L'entreprise veut détecter s'il télécharge ou copie de grandes quantités de fichiers sensibles avant son départ."
+question: "Quelle solution Purview convient ?"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "La gestion des risques d'initiés avec une stratégie de vol de données par des utilisateurs sur le départ" }
+  - { id: d, text: "Les étiquettes de sensibilité" }
+explanation:
+  correct: "La gestion des risques d'initiés détecte les activités risquées, comme le vol de données par des utilisateurs sur le départ, avec des protections de la vie privée comme la pseudonymisation."
+  wrong:
+    a: "Elle collecte des preuves pour les affaires ; elle ne détecte pas les comportements."
+    b: "Il suit les actions de conformité."
+    d: "Elles classifient le contenu."

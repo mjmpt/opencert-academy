@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: zh-hans
+scenario: "公司需要将大量数据从 Azure 导出并传回自己的数据中心。"
+question: "哪个选项可以物理方式完成此操作？"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure 文件同步" }
+  - { id: c, text: "Azure 数据盒 (Azure Data Box)" }
+  - { id: d, text: "归档层" }
+explanation:
+  correct: "数据盒支持将数据导入 Azure 以及从 Azure 导出。"
+  wrong:
+    a: "将工作负载移入 Azure。"
+    b: "通过网络进行同步。"
+    d: "一种存储层。"

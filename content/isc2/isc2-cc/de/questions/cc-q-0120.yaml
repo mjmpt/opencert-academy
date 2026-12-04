@@ -1,0 +1,16 @@
+id: cc-q-0120
+exam: isc2-cc
+lang: de
+scenario: "Während der Reaktion auf einen Ransomware-Vorfall isoliert das Team infizierte PCs vom Netzwerk."
+question: "Welche Phase der Incident Response ist das?"
+options:
+  - { id: a, text: "Vorbereitung (Preparation)" }
+  - { id: b, text: "Nachbereitung (Lessons Learned)" }
+  - { id: c, text: "Wiederherstellung (Recovery)" }
+  - { id: d, text: "Eindämmung (Containment)" }
+explanation:
+  correct: "Die Eindämmung verhindert die weitere Ausbreitung des Schadens."
+  wrong:
+    a: "Die Vorbereitung findet vor Sicherheitsvorfällen statt."
+    b: "Lessons Learned erfolgen nach der Wiederherstellung."
+    c: "Die Wiederherstellung bringt Systeme wieder in den regulären Betrieb."

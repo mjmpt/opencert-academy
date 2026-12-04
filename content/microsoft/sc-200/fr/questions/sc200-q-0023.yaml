@@ -1,0 +1,16 @@
+id: sc200-q-0023
+exam: sc-200
+lang: fr
+scenario: "Une requête de chasse avancée dans Defender XDR trouve des appareils qui ont exécuté une copie renommée d'un outil d'administration à distance. Le SOC veut qu'elle s'exécute régulièrement, génère des alertes et isole l'appareil."
+question: "Que doit créer l'analyste ?"
+options:
+  - { id: a, text: "Un workbook Sentinel" }
+  - { id: b, text: "Une règle de détection personnalisée à partir de la requête, avec une action de réponse qui isole l'appareil" }
+  - { id: c, text: "Une règle ASR" }
+  - { id: d, text: "Un groupe d'appareils" }
+explanation:
+  correct: "Les règles de détection personnalisées exécutent des requêtes de chasse avancée selon un calendrier, créent des alertes et peuvent déclencher des actions de réponse, comme l'isolation."
+  wrong:
+    a: "Ne fait que visualiser des données."
+    c: "Les règles ASR sont des comportements fixes, et non des requêtes personnalisées."
+    d: "Définit un périmètre d'appareils ; ne détecte rien."

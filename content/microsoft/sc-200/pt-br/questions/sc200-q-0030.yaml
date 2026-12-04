@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: pt-br
+scenario: "Vários usuários clicaram em um link de um e-mail de phishing que passou pelo Microsoft 365. O analista precisa encontrar todos os destinatários e remover a mensagem das caixas de correio."
+question: "Qual ferramenta o analista deve usar no Defender for Office 365?"
+options:
+  - { id: a, text: "Live response do Defender for Endpoint" }
+  - { id: b, text: "Purview Insider Risk Management" }
+  - { id: c, text: "Threat Explorer (ou detecções em tempo real) com a ação de remediação de exclusão reversível" }
+  - { id: d, text: "Uma pasta de trabalho do Sentinel" }
+explanation:
+  correct: "O Threat Explorer encontra mensagens por remetente, URL ou assunto e pode executar ações de remediação, como a exclusão reversível em várias caixas de correio."
+  wrong:
+    a: "Atua em dispositivos, e não em caixas de correio."
+    b: "Serve para casos de risco interno."
+    d: "Apenas visualiza dados."

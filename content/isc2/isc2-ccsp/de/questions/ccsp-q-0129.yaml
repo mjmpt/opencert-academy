@@ -1,0 +1,16 @@
+id: ccsp-q-0129
+exam: isc2-ccsp
+lang: de
+scenario: "Servereinstellungen weichen im Laufe der Zeit von der genehmigten Konfiguration ab und niemand bemerkt es."
+question: "Welche Praxis erkennt dies?"
+options:
+  - { id: a, text: "Konfigurationsmanagement mit genehmigten Baselines und automatisierter Drift-Erkennung" }
+  - { id: b, text: "Jährliche Befragungen von Administratoren" }
+  - { id: c, text: "Wöchentliches Löschen von Protokollen" }
+  - { id: d, text: "Größere Datenträger" }
+explanation:
+  correct: "Baselines zusammen mit automatisiertem Abgleich decken unbefugte oder versehentliche Änderungen auf."
+  wrong:
+    b: "Zu selten und unzuverlässig."
+    c: "Entfernt Nachweise."
+    d: "Nicht relevant."

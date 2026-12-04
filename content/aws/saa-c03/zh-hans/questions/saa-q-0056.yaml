@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: zh-hans
+scenario: "一个团队希望在 ECS 上运行容器，而无需管理 EC2 实例。"
+question: "哪种启动类型适用？"
+options:
+  - { id: a, text: "EC2 启动类型" }
+  - { id: b, text: "专用宿主机" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "Fargate 无需置备服务器即可运行容器。"
+  wrong:
+    a: "您需要自行管理实例。"
+    b: "指的是物理服务器。"
+    c: "属于不同的服务。"

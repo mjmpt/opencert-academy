@@ -1,0 +1,31 @@
+id: ccna-q-0048
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An extended ACL applied inbound on a student VLAN contains only: deny ip 192.168.20.0 0.0.0.255 host 10.1.1.10."
+question: "What happens to student web traffic to the internet?"
+options:
+  - { id: a, text: "It is denied by the implicit deny at the end of the ACL" }
+  - { id: b, text: "It is permitted because it does not match the deny" }
+  - { id: c, text: "It is permitted because ACLs allow by default" }
+  - { id: d, text: "It is redirected to 10.1.1.10" }
+answer: [a]
+explanation:
+  correct: "Every ACL ends with an implicit deny any, so a permit entry is needed for traffic that should pass."
+  wrong:
+    b: "Unmatched traffic hits the implicit deny."
+    c: "There is an implicit deny."
+    d: "ACLs do not redirect."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

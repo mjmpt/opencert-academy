@@ -1,0 +1,96 @@
+# Cisco Certified CyberOps Associate exam, now named CCNA Cybersecurity.
+# Facts read on 2026-11-22 on the Cisco exam page (built-in browser), the Learning Network
+# topics page and the public exam topics PDF (Cisco Public, fetched and read in full).
+exams:
+  - id: cbrops
+    vendor: Cisco
+    name: "Understanding Cisco Cybersecurity Operations Fundamentals (200-201 CCNACBR) v1.2"
+    code: 200-201
+    version: "v1.2 (200-201 CCNACBR)"
+    target_for_content: true
+    version_notes: "Cisco renamed the exam from 200-201 CBROPS to 200-201 CCNACBR and the certification from Cisco Certified CyberOps Associate to CCNA Cybersecurity. Exam number 200-201 and topics v1.2 are unchanged; the topics PDF is dated 2025-07-02. Registry id stays cbrops."
+    exam_languages: [en]
+    question_count: not stated
+    question_types: [performance-based, multiple choice, drag-and-drop]
+    duration_minutes: 120
+    passing_score: "not stated (pass/fail)"
+    aliases: ["CyberOps Associate", "Cisco CyberOps", "CBROPS", "200-201"]
+    practice: { questions: 100, minutes: 120, percent: true, pass: 82, estimated: [questions, pass], note: "Cisco publishes neither a question count nor a passing score; these are estimates." }
+    price_usd: 300
+    retirement: not stated
+    sources:
+      - https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html
+      - https://learningnetwork.cisco.com/s/ccnacbr-exam-topics
+    topics_pdf: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+    objectives_checked: 2026-11-22   # objective wording copied from the v1.2 topics PDF (Cisco Public); sub-items are covered in lessons
+    domains:
+      - id: cbr-1
+        name: Security Concepts
+        weight: "20%"
+        objectives:
+          - { id: cbr-1.1, name: Describe the CIA triad }
+          - { id: cbr-1.2, name: Compare security deployments }
+          - { id: cbr-1.3, name: Describe security terms }
+          - { id: cbr-1.4, name: Compare security concepts }
+          - { id: cbr-1.5, name: Describe the principles of the defense-in-depth strategy }
+          - { id: cbr-1.6, name: Compare access control models }
+          - { id: cbr-1.7, name: Describe terms as defined in CVSS }
+          - { id: cbr-1.8, name: "Identify the challenges of data visibility (network, host, and cloud) in detection" }
+          - { id: cbr-1.9, name: Identify potential data loss from traffic profiles }
+          - { id: cbr-1.10, name: Interpret the 5-tuple approach to isolate a compromised host in a grouped set of logs }
+          - { id: cbr-1.11, name: Compare rule-based detection vs. behavioral and statistical detection }
+      - id: cbr-2
+        name: Security Monitoring
+        weight: "25%"
+        objectives:
+          - { id: cbr-2.1, name: Compare attack surface and vulnerability }
+          - { id: cbr-2.2, name: Identify the types of data provided by these technologies }
+          - { id: cbr-2.3, name: Describe the impact of these technologies on data visibility }
+          - { id: cbr-2.4, name: Describe the uses of these data types in security monitoring }
+          - { id: cbr-2.5, name: "Describe network attacks, such as protocol-based, denial of service, distributed denial of service, and man-in-the-middle" }
+          - { id: cbr-2.6, name: "Describe web application attacks, such as SQL injection, command injections, and cross-site scripting" }
+          - { id: cbr-2.7, name: "Describe social engineering attacks (manual and generative AI)" }
+          - { id: cbr-2.8, name: "Describe endpoint-based attacks, such as buffer overflows, command and control (C2), malware, and ransomware" }
+          - { id: cbr-2.9, name: "Describe evasion and obfuscation techniques, such as tunneling, encryption, and proxies" }
+          - { id: cbr-2.10, name: "Describe the impact of certificates on security (includes PKI, public/private crossing the network, asymmetric/symmetric)" }
+          - { id: cbr-2.11, name: Identify the certificate components in a given scenario }
+      - id: cbr-3
+        name: Host-Based Analysis
+        weight: "20%"
+        objectives:
+          - { id: cbr-3.1, name: "Describe the functionality of these endpoint technologies in regard to security monitoring utilizing rules, signatures, and predictive AI" }
+          - { id: cbr-3.2, name: "Identify components of an operating system (such as Windows and Linux) in a given scenario" }
+          - { id: cbr-3.3, name: Describe the role of attribution in an investigation }
+          - { id: cbr-3.4, name: Identify type of evidence used based on provided logs }
+          - { id: cbr-3.5, name: "Interpret operating system, SIEM, SOAR platform, application, or command line logs to identify an event" }
+          - { id: cbr-3.6, name: Interpret the output report of malware analysis tools such as a detonation chamber or sandbox }
+      - id: cbr-4
+        name: Network Intrusion Analysis
+        weight: "20%"
+        objectives:
+          - { id: cbr-4.1, name: Map the provided events to source technologies }
+          - { id: cbr-4.2, name: Compare impact and no impact for these items }
+          - { id: cbr-4.3, name: Compare deep packet inspection with packet filtering and stateful firewall operation }
+          - { id: cbr-4.4, name: Compare inline traffic interrogation and taps or traffic monitoring }
+          - { id: cbr-4.5, name: "Compare the characteristics of data obtained from taps or traffic monitoring and transactional data (NetFlow) in the analysis of network traffic" }
+          - { id: cbr-4.6, name: Extract files from a TCP stream when given a PCAP file and Wireshark }
+          - { id: cbr-4.7, name: Identify key elements in an intrusion from a given PCAP file }
+          - { id: cbr-4.8, name: Interpret the fields in protocol headers as related to intrusion analysis }
+          - { id: cbr-4.9, name: Interpret common artifact elements from an event to identify an alert }
+          - { id: cbr-4.10, name: Interpret basic regular expressions }
+      - id: cbr-5
+        name: Security Policies and Procedures
+        weight: "15%"
+        objectives:
+          - { id: cbr-5.1, name: Describe management concepts }
+          - { id: cbr-5.2, name: Describe the elements in an incident response plan as stated in NIST.SP800-61 }
+          - { id: cbr-5.3, name: Apply the incident handling process such as NIST.SP800-61 to an event }
+          - { id: cbr-5.4, name: Map elements to these steps of analysis based on the NIST.SP800-61 }
+          - { id: cbr-5.5, name: "Map the organization stakeholders against the NIST IR categories (CMMC, NIST.SP800-61)" }
+          - { id: cbr-5.6, name: Describe concepts as documented in NIST.SP800-86 }
+          - { id: cbr-5.7, name: Identify these elements used for network profiling }
+          - { id: cbr-5.8, name: Identify these elements used for server profiling }
+          - { id: cbr-5.9, name: Identify protected data in a network }
+          - { id: cbr-5.10, name: "Classify intrusion events into categories as defined by security models, such as Cyber Kill Chain Model and Diamond Model of Intrusion" }
+          - { id: cbr-5.11, name: "Describe the relationship of SOC metrics to scope analysis (time to detect, time to contain, time to respond, time to control)" }
+    notes: "The topics PDF still names NIST SP 800-61 phases from Rev. 2 (preparation; detection and analysis; containment, eradication and recovery; post-incident activity). NIST replaced it with SP 800-61 Rev. 3 (CSF 2.0 functions) in April 2025; lessons teach the exam's phase names and say how Rev. 3 maps."

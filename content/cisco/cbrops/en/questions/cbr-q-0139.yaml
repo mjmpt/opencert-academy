@@ -1,0 +1,31 @@
+id: cbr-q-0139
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a breach, a reporter calls an analyst directly asking for details."
+question: "What should the analyst do?"
+options:
+  - { id: a, text: "Refer the reporter to the communications team as the plan states" }
+  - { id: b, text: "Give a short technical summary" }
+  - { id: c, text: "Deny that anything happened" }
+  - { id: d, text: "Ask legal for a quote and send it themselves" }
+answer: [a]
+explanation:
+  correct: "External communication goes only through designated staff, usually communications with legal."
+  wrong:
+    b: "Not authorized."
+    c: "Misleading and not their role."
+    d: "Still not their role."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-25
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

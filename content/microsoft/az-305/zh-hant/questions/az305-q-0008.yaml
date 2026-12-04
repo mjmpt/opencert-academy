@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: zh-hant
+scenario: "系統管理員只能在獲得核准時取得正式環境訂閱的 Owner 權限，且最長為四小時，並需保留稽核軌跡。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "永久的 Owner 指派" }
+  - { id: b, text: "Microsoft Entra Privileged Identity Management，搭配符合資格、限時啟用與核准機制" }
+  - { id: c, text: "共用的系統管理帳戶" }
+  - { id: d, text: "資源鎖定" }
+explanation:
+  correct: "PIM 提供即時、需核准、限時的角色啟用，並包含稽核功能。"
+  wrong:
+    a: "具有常設存取權，沒有核准機制。"
+    c: "無法追究個人責任。"
+    d: "用於防止變更，不會授與存取權。"

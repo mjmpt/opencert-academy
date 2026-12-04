@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: fr
+scenario: "Une application d'extraction envoie directement ses résultats au système de sinistres. Certains montants de sinistres sont faux sur des numérisations floues."
+question: "Que doit ajouter l'application ?"
+options:
+  - { id: a, text: "Une température plus élevée" }
+  - { id: b, text: "La suppression des descriptions du schéma" }
+  - { id: c, text: "Des règles de validation et une relecture humaine pour les résultats à faible confiance" }
+  - { id: d, text: "Une synthèse vocale pour chaque résultat" }
+explanation:
+  correct: "L'extraction peut se tromper ; la validation et l'orientation des résultats à faible confiance vers des personnes empêchent les mauvaises données d'atteindre les systèmes métier."
+  wrong:
+    a: "Sans rapport avec la précision de l'extraction."
+    b: "Les descriptions améliorent l'extraction."
+    d: "Sans rapport."

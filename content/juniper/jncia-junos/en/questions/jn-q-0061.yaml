@@ -1,0 +1,31 @@
+id: jn-q-0061
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a maintenance window an engineer enabled OSPF traceoptions to find an adjacency problem, and has now found the cause."
+question: "What is the correct next step?"
+options:
+  - { id: a, text: "Delete the traceoptions statement and commit" }
+  - { id: b, text: "Leave traceoptions on for future troubleshooting" }
+  - { id: c, text: "Reboot to stop tracing" }
+  - { id: d, text: "Run rollback rescue" }
+answer: [a]
+explanation:
+  correct: "Traceoptions are for short-term debugging. Remove them after use so trace files do not fill storage."
+  wrong:
+    b: "Trace files grow and use RE resources."
+    c: "A reboot does not remove the configuration."
+    d: "This would undo all changes since the rescue save."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-tracing-logging-operations-overview.html
+    title: "Tracing and logging operations overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["traceoptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

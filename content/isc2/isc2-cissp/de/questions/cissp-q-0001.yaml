@@ -1,0 +1,16 @@
+id: cissp-q-0001
+exam: isc2-cissp
+lang: de
+scenario: "Ein CISSP-Zertifizierter erfährt, dass ein ebenfalls zertifizierter Kollege Audit-Nachweise gefälscht hat, um eine Kundenprüfung zu bestehen."
+question: "Was erwartet der ISC2 Code of Ethics zuerst?"
+options:
+  - { id: a, text: "Es ignorieren, weil es Angelegenheit des Arbeitgebers ist" }
+  - { id: b, text: "Die Einzelheiten in sozialen Medien veröffentlichen" }
+  - { id: c, text: "Es über die vorgesehenen Kanäle melden, einschließlich des Arbeitgebers und gegebenenfalls ISC2" }
+  - { id: d, text: "Den Kollegen privat zur Rede stellen und es geheim halten" }
+explanation:
+  correct: "Die Grundsätze verlangen von Mitgliedern, ehrenhaft, ehrlich, gerecht, verantwortungsvoll und rechtmäßig zu handeln sowie den Berufsstand weiterzuentwickeln und zu schützen. Eine Meldung über ordnungsgemäße Kanäle erfüllt dies."
+  wrong:
+    a: "Die Grundsätze verlangen ehrenhaftes Handeln und den Schutz des Berufsstands."
+    b: "Das kann Menschen schaden und ist nicht der vorgesehene Kanal."
+    d: "Schweigen schützt niemanden und erfüllt die Grundsätze nicht."

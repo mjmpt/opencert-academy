@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: ja
+scenario: "エンジニアは、数十億行のテレメトリデータに対して、アドホックな時系列クエリを数秒で実行して探索する必要があります。"
+question: "どの分析サービスが最も適していますか？"
+options:
+  - { id: a, text: "Azure SQL Database の Basic 階層" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "KQL を使う Azure Data Explorer（または Fabric のリアルタイム分析エンジン）" }
+explanation:
+  correct: "Azure Data Explorer は、大規模なログとテレメトリのデータセットに対して、高速なアドホッククエリを行うために設計されています。"
+  wrong:
+    a: "この規模のデータには向いていません。"
+    b: "分析エンジンではありません。"
+    c: "メッセージングです。"

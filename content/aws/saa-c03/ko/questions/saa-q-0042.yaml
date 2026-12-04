@@ -1,0 +1,16 @@
+id: saa-q-0042
+exam: saa-c03
+lang: ko
+scenario: "많은 EC2 인스턴스의 평균 CPU 사용률이 8%입니다. 팀은 더 작은 인스턴스 유형에 대한 데이터 기반 권장 사항을 원합니다."
+question: "어떤 서비스가 도움이 됩니까?"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+explanation:
+  correct: "Compute Optimizer는 리소스 사용률을 분석하고 적정 크기의 인스턴스 유형을 권장합니다."
+  wrong:
+    a: "규정 준수 보고서를 제공합니다."
+    b: "취약점 스캔을 수행합니다."
+    c: "DDoS 보호를 제공합니다."

@@ -1,0 +1,16 @@
+id: netp-q-0110
+exam: netplus
+lang: pt-br
+scenario: "Um técnico precisa ver cada salto do caminho até um servidor remoto e onde ele para."
+question: "Qual comando é adequado no Windows?"
+options:
+  - { id: a, text: "ipconfig" }
+  - { id: b, text: "arp -a" }
+  - { id: c, text: "tracert" }
+  - { id: d, text: "hostname" }
+explanation:
+  correct: "O tracert lista cada salto de roteador no caminho."
+  wrong:
+    a: "Configurações locais."
+    b: "Tabela local de IP para MAC."
+    d: "Mostra o nome do computador."

@@ -1,0 +1,16 @@
+id: cissp-q-0005
+exam: isc2-cissp
+lang: es
+scenario: "Un nuevo CISO descubre que seguridad depende del director de TI, que además gestiona el presupuesto de las auditorías de seguridad de los sistemas."
+question: "¿Cuál es el MEJOR cambio de gobernanza?"
+options:
+  - { id: a, text: "Que seguridad reporte a un nivel independiente de las operaciones de TI, como el CEO o un comité de riesgos" }
+  - { id: b, text: "Comprar más herramientas de seguridad" }
+  - { id: c, text: "Dejar que TI apruebe todos los hallazgos de seguridad" }
+  - { id: d, text: "Suspender las auditorías hasta que mejoren los presupuestos" }
+explanation:
+  correct: "La gobernanza necesita independencia para que seguridad pueda elevar riesgos sin un conflicto con el equipo que revisa."
+  wrong:
+    b: "Las herramientas no corrigen un conflicto de intereses."
+    c: "Eso mantiene el conflicto."
+    d: "Eso elimina la supervisión."

@@ -1,0 +1,16 @@
+id: dva-q-0048
+exam: dva-c02
+lang: es
+scenario: "Una plantilla de SAM usa recursos AWS::Serverless::Function."
+question: "¿Qué hace la línea Transform de la plantilla?"
+options:
+  - { id: a, text: "Convierte la plantilla de YAML a JSON" }
+  - { id: b, text: "Indica a CloudFormation que expanda los tipos de recurso de SAM en recursos estándar de CloudFormation" }
+  - { id: c, text: "Cifra la plantilla" }
+  - { id: d, text: "Ejecuta pruebas unitarias antes del despliegue" }
+explanation:
+  correct: "Transform AWS::Serverless-2016-10-31 hace que CloudFormation procese la plantilla con SAM, que expande los tipos abreviados de recursos sin servidor."
+  wrong:
+    a: "La conversión de formato no es su finalidad."
+    c: "No tiene relación."
+    d: "SAM no ejecuta pruebas durante el despliegue."

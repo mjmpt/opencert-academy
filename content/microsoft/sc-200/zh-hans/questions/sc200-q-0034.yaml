@@ -1,0 +1,16 @@
+id: sc200-q-0034
+exam: sc-200
+lang: zh-hans
+scenario: "一名用户将 5 GB 的客户文件上传到了一个未经批准的个人云存储应用。"
+question: "哪个产品能够检测并控制此活动？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Windows 事件转发（Windows Event Forwarding）" }
+explanation:
+  correct: "Defender for Cloud Apps 可发现云应用使用情况、检测高风险活动，并能阻止或监控未经批准的应用。"
+  wrong:
+    b: "监控本地 Active Directory。"
+    c: "治理 Azure 资源。"
+    d: "收集 Windows 事件。"

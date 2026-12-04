@@ -1,0 +1,16 @@
+id: az900-q-0100
+exam: az-900
+lang: id
+scenario: "Perusahaan dengan 30 langganan ingin satu kebijakan diterapkan ke semuanya sekaligus."
+question: "Di mana kebijakan tersebut harus ditetapkan?"
+options:
+  - { id: a, text: "Grup manajemen yang berisi langganan tersebut" }
+  - { id: b, text: "Setiap sumber daya secara terpisah" }
+  - { id: c, text: "Sebuah resource group" }
+  - { id: d, text: "Sebuah availability zone" }
+explanation:
+  correct: "Kebijakan dan peran pada grup manajemen diwarisi oleh semua langganan di bawahnya."
+  wrong:
+    b: "Terlalu banyak pekerjaan."
+    c: "Hanya mencakup satu grup."
+    d: "Bukan cakupan manajemen."

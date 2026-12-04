@@ -1,0 +1,31 @@
+id: az104-q-0006
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A role is assigned at a management group that contains three subscriptions."
+question: "Where does the assignment apply?"
+options:
+  - { id: a, text: "Only to the management group object" }
+  - { id: b, text: "Only to the first subscription" }
+  - { id: c, text: "To all subscriptions, resource groups and resources under that management group" }
+  - { id: d, text: "Only to resources created after the assignment" }
+answer: [c]
+explanation:
+  correct: "Azure RBAC assignments are inherited by all child scopes."
+  wrong:
+    a: "Assignments inherit downward."
+    b: "Not how inheritance works."
+    d: "Applies to existing and new resources."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview
+    title: "Understand scope for Azure RBAC (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["management group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

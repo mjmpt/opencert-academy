@@ -1,0 +1,31 @@
+id: az104-q-0043
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Administrators must manage VMs over RDP and SSH without public IP addresses on the VMs."
+question: "What should be deployed?"
+options:
+  - { id: a, text: "Azure Bastion in an AzureBastionSubnet" }
+  - { id: b, text: "A NAT gateway" }
+  - { id: c, text: "A public load balancer with NAT rules" }
+  - { id: d, text: "Azure DNS" }
+answer: [a]
+explanation:
+  correct: "Azure Bastion provides RDP and SSH over TLS from the portal or native client without VM public IPs."
+  wrong:
+    b: "For outbound internet traffic."
+    c: "Still exposes RDP publicly."
+    d: "Name resolution."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+    title: "What is Azure Bastion? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["bastion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

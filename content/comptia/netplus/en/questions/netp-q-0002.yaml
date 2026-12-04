@@ -1,0 +1,31 @@
+id: netp-q-0002
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch forwards frames based on destination addresses it learned on each port."
+question: "Which address does it use and at which layer does it work?"
+options:
+  - { id: a, text: "MAC address, layer 2" }
+  - { id: b, text: "IP address, layer 3" }
+  - { id: c, text: "Port number, layer 4" }
+  - { id: d, text: "Hostname, layer 7" }
+answer: [a]
+explanation:
+  correct: "Switches learn and forward by MAC address, a data link layer function."
+  wrong:
+    b: "Routers use IP addresses."
+    c: "Transport layer."
+    d: "Application layer."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

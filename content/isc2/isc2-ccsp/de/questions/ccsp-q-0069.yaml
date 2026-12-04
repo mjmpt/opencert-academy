@@ -1,0 +1,16 @@
+id: ccsp-q-0069
+exam: isc2-ccsp
+lang: de
+scenario: "Das Sicherheitsteam vermutet, dass Fachabteilungen Kundenlisten in SaaS-Apps speichern, die von der IT nie freigegeben wurden."
+question: "Welches Tool hilft dabei, diese Apps sowie die Daten in genehmigten Apps zu entdecken?"
+options:
+  - { id: a, text: "Ein Cloud Access Security Broker mit Protokollerkennung und API-Konnektoren" }
+  - { id: b, text: "Eine hostbasierte Firewall" }
+  - { id: c, text: "Ein Schwachstellenscanner" }
+  - { id: d, text: "Ein Hardware Security Module" }
+explanation:
+  correct: "CASBs erkennen Schatten-IT anhand von Verkehrsprotokollen und scannen Daten in genehmigten SaaS-Diensten über APIs."
+  wrong:
+    b: "Filtert Datenverkehr auf einem einzelnen Host."
+    c: "Findet fehlende Patches."
+    d: "Speichert Schlüssel."

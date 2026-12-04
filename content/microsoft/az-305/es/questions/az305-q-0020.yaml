@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: es
+scenario: "Los números de tarjeta de una base de datos SQL deben permanecer cifrados incluso para los DBA, y la aplicación los descifra."
+question: "¿Qué función es la adecuada?"
+options:
+  - { id: a, text: "Cifrado de datos transparente" }
+  - { id: b, text: "Enmascaramiento dinámico de datos" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "Escalado horizontal de lectura" }
+explanation:
+  correct: "Always Encrypted mantiene los datos cifrados en la base de datos y en tránsito, con las claves en poder del cliente."
+  wrong:
+    a: "Cifra los datos en reposo; los DBA siguen viendo el texto plano en las consultas."
+    b: "Enmascara la salida, pero los datos no están cifrados."
+    d: "No tiene relación con el caso."

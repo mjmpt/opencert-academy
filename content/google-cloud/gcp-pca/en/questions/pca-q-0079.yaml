@@ -1,0 +1,31 @@
+id: pca-q-0079
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team opens a Google Cloud support case that says only \"database slow\"."
+question: "What should a good case include?"
+options:
+  - { id: a, text: "Nothing more" }
+  - { id: b, text: "Project ID, resource names, region, timestamps with time zone, impact, recent changes and evidence" }
+  - { id: c, text: "The root password" }
+  - { id: d, text: "Only a screenshot" }
+answer: [b]
+explanation:
+  correct: "Detailed cases get faster, useful answers."
+  wrong:
+    a: "Slows the response."
+    c: "Never share."
+    d: "Missing details."
+sources:
+  - url: https://cloud.google.com/support/docs
+    title: "Google Cloud Customer Care documentation"
+    checked: 2026-11-24
+    expect: ["support"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

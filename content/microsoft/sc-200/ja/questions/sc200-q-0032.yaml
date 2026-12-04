@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: ja
+scenario: "Microsoft Defender for Identity が、ワークステーションからの DCSync 攻撃の疑いに関するアラートを発生させました。"
+question: "このアラートは何を示していますか。"
+options:
+  - { id: a, text: "ユーザーが新しい国からサインインした" }
+  - { id: b, text: "ドメイン コントローラー以外のデバイスが、資格情報を取得するためにディレクトリ レプリケーションを要求した" }
+  - { id: c, text: "フィッシング メールが配信された" }
+  - { id: d, text: "ストレージ アカウントが公開された" }
+explanation:
+  correct: "DCSync はレプリケーション要求を悪用してパスワード ハッシュを取得する攻撃であり、Defender for Identity はオンプレミスの Active Directory トラフィックを監視してこれを検出します。"
+  wrong:
+    a: "それはクラウドのサインイン リスクです。"
+    c: "メールの脅威です。"
+    d: "クラウドの態勢に関する検出結果です。"

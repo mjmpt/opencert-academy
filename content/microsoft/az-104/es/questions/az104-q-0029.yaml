@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: es
+scenario: "Una aplicación web en VM debe añadir instancias automáticamente cuando la CPU media sea alta, y quitarlas cuando baje la carga."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "Conjuntos de disponibilidad" }
+  - { id: b, text: "Virtual Machine Scale Sets con reglas de autoescalado" }
+  - { id: c, text: "Bloqueos de recursos" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Los conjuntos de escalado gestionan grupos de VM idénticas y se autoescalan según métricas o programaciones."
+  wrong:
+    a: "No hacen autoescalado."
+    c: "Impiden los cambios."
+    d: "Es acceso remoto."

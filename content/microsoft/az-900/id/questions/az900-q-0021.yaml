@@ -1,0 +1,19 @@
+id: az900-q-0021
+exam: az-900
+lang: id
+scenario: >
+  Grup rumah sakit harus menjaga sistem rekam medis pasien di pusat datanya sendiri karena peraturan. Rumah sakit ingin menjalankan situs web pemesanan publik baru di Azure, yang terhubung ke sistem rekam medis tersebut.
+question: >
+  Model cloud manakah yang digunakan oleh grup rumah sakit tersebut?
+options:
+  - { id: a, text: "Public cloud" }
+  - { id: b, text: "Private cloud" }
+  - { id: c, text: "Hybrid cloud" }
+  - { id: d, text: "Community cloud" }
+explanation:
+  correct: >
+    Hybrid cloud menggabungkan lingkungan privat (dalam hal ini pusat data rumah sakit sendiri) dengan public cloud, yang dihubungkan sehingga beban kerja dapat bekerja sama.
+  wrong:
+    a: Sebagian beban kerja tetap berada di pusat data rumah sakit sendiri, sehingga ini bukan public cloud semata.
+    b: Situs pemesanan berjalan di Azure, sebuah public cloud, sehingga ini bukan private cloud semata.
+    d: Community cloud bukanlah salah satu model dalam garis besar keterampilan AZ-900, dan tidak ada dalam skenario yang menjelaskan pengaturan komunitas bersama.

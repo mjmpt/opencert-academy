@@ -1,0 +1,16 @@
+id: netp-q-0005
+exam: netplus
+lang: pt-br
+scenario: "Os dados descem na pilha, da aplicação até a camada física."
+question: "Qual é a ordem correta das unidades de dados do protocolo, da camada 4 até a camada 2?"
+options:
+  - { id: a, text: "Pacote, segmento, quadro" }
+  - { id: b, text: "Quadro, pacote, segmento" }
+  - { id: c, text: "Segmento, pacote, quadro" }
+  - { id: d, text: "Bit, quadro, pacote" }
+explanation:
+  correct: "A camada 4 cria segmentos (ou datagramas), a camada 3 cria pacotes e a camada 2 cria quadros."
+  wrong:
+    a: "Pacote é da camada 3."
+    b: "Ordem invertida."
+    d: "Bits são da camada 1."

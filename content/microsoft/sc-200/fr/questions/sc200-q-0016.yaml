@@ -1,0 +1,16 @@
+id: sc200-q-0016
+exam: sc-200
+lang: fr
+scenario: "Les contrôleurs de domaine ne doivent envoyer à Sentinel que certains identifiants d'événements de sécurité, afin de maîtriser le coût."
+question: "Quelle méthode convient ?"
+options:
+  - { id: a, text: "L'agent Log Analytics historique avec tous les événements" }
+  - { id: b, text: "Événements de sécurité Windows via AMA avec une règle de collecte de données qui filtre les identifiants d'événements au moyen de XPath" }
+  - { id: c, text: "Le connecteur des journaux d'activité Azure" }
+  - { id: d, text: "Syslog via AMA" }
+explanation:
+  correct: "Le connecteur AMA utilise des règles de collecte de données, qui peuvent sélectionner des événements précis à l'aide de requêtes XPath."
+  wrong:
+    a: "Agent retiré, sans filtrage fin."
+    c: "Collecte l'activité du plan de contrôle Azure, et non des événements Windows."
+    d: "Pour le syslog Linux."

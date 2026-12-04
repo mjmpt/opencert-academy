@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: zh-hans
+scenario: "由于存在凭据泄露以及来自匿名 IP 的登录，Microsoft Entra ID Protection 将某用户标记为高风险。"
+question: "最佳的首要修正措施是什么？"
+options:
+  - { id: a, text: "要求安全更改密码并吊销会话，然后确认或忽略该风险" }
+  - { id: b, text: "由于已启用 MFA，忽略该警报" }
+  - { id: c, text: "删除该用户" }
+  - { id: d, text: "将该 IP 添加到工作簿" }
+explanation:
+  correct: "对于已遭泄露的标识，应重置密码、吊销刷新令牌，并审查风险检测和登录记录。"
+  wrong:
+    b: "凭据泄露仍需要更改密码。"
+    c: "措施过于极端，且会中断调查。"
+    d: "无法进行修正。"

@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: ja
+scenario: "監査人は、サブスクリプション全体で ISO 27001 のコントロールへの継続的なコンプライアンスの把握を求めています。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "対応する標準を割り当てた Microsoft Defender for Cloud の規制コンプライアンス ダッシュボード" }
+  - { id: b, text: "Azure Advisor のコスト推奨事項" }
+  - { id: c, text: "毎月のスプレッドシート" }
+  - { id: d, text: "リソース ロック" }
+explanation:
+  correct: "Defender for Cloud は、組み込みまたはカスタムの標準を Azure Policy の評価に対応づけ、コントロールごとのコンプライアンスを表示します。"
+  wrong:
+    b: "対象はコストであり、コンプライアンスではありません。"
+    c: "継続的ではありません。"
+    d: "コンプライアンスの評価とは無関係です。"

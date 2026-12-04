@@ -1,0 +1,16 @@
+id: ace-q-0064
+exam: gcp-ace
+lang: pt-br
+scenario: "A segurança quer que todos os logs de auditoria de todos os projetos sejam copiados para um conjunto de dados central do BigQuery."
+question: "O que deve ser criado?"
+options:
+  - { id: a, text: "Um painel" }
+  - { id: b, text: "Uma verificação de disponibilidade" }
+  - { id: c, text: "Uma exportação de faturamento" }
+  - { id: d, text: "Um sink de logs agregado no nível da organização ou da pasta" }
+explanation:
+  correct: "Os sinks agregados roteiam logs de muitos projetos para um único destino."
+  wrong:
+    a: "Visualiza, mas não roteia."
+    b: "Disponibilidade."
+    c: "Custos."

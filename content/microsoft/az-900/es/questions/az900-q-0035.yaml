@@ -1,0 +1,23 @@
+id: az900-q-0035
+exam: az-900
+lang: es
+scenario: >
+  La dueña de una cadena de panaderías oye que su proveedor de TI quiere "llevarlo
+  todo a la nube". Pregunta qué significa eso, en la práctica, para los servidores
+  de la oficina.
+question: >
+  ¿Qué afirmación describe mejor la computación en la nube?
+options:
+  - { id: a, text: "La entrega de servicios informáticos, como servidores, almacenamiento y bases de datos, a través de internet" }
+  - { id: b, text: "Comprar servidores más nuevos y ponerlos en un rack alquilado" }
+  - { id: c, text: "Sustituir todos los servidores por portátiles que sincronizan archivos entre sí" }
+  - { id: d, text: "Ejecutar todas las aplicaciones en un navegador, sin servidores en ninguna parte" }
+explanation:
+  correct: >
+    La computación en la nube es la entrega de servicios informáticos a través de
+    internet: servidores, almacenamiento, bases de datos, redes, software y análisis.
+    El proveedor es dueño del hardware y lo opera, y usted lo usa según la demanda.
+  wrong:
+    b: "Alquilar espacio en un rack para servidores que compras es colocation. Sigue comprando y operando el hardware."
+    c: "Los portátiles que sincronizan archivos no ofrecen servidores, bases de datos ni el resto de servicios de la nube."
+    d: "Los servicios en la nube siguen ejecutándose en servidores. Simplemente no son suyos ni los gestiona."

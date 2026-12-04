@@ -1,0 +1,16 @@
+id: saa-q-0016
+exam: saa-c03
+lang: ko
+scenario: "각 계좌의 은행 거래는 전송된 순서대로 정확히 한 번씩 처리되어야 합니다."
+question: "어느 대기열 유형을 사용해야 합니까?"
+options:
+  - { id: a, text: "SQS 표준 대기열" }
+  - { id: b, text: "SNS 표준 주제" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "계좌 ID를 메시지 그룹 ID로 사용하는 SQS FIFO 대기열" }
+explanation:
+  correct: "FIFO 대기열은 정확히 한 번 처리와 각 메시지 그룹 내의 엄격한 순서 지정을 제공합니다."
+  wrong:
+    a: "표준 대기열은 최소 한 번 전달과 최선형 순서 지정을 제공합니다."
+    b: "표준 주제는 순서를 보장하지 않습니다."
+    c: "Firehose는 대상지로 전송할 뿐 순서가 보장된 작업 대기열이 아닙니다."

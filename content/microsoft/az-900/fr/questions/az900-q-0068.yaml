@@ -1,0 +1,16 @@
+id: az900-q-0068
+exam: az-900
+lang: fr
+scenario: "Un entrepreneur de défense doit conserver les charges de travail classifiées sur du matériel qu'il contrôle entièrement, sans colocation partagée."
+question: "Quel modèle de cloud convient le mieux ?"
+options:
+  - { id: a, text: "Cloud public" }
+  - { id: b, text: "Cloud privé" }
+  - { id: c, text: "SaaS uniquement" }
+  - { id: d, text: "Cloud public sans serveur (Serverless)" }
+explanation:
+  correct: "Un cloud privé est utilisé par une seule organisation et offre le plus de contrôle sur le matériel."
+  wrong:
+    a: "Le matériel est partagé et géré par le fournisseur."
+    c: "Type de livraison, pas un modèle de déploiement, et géré par le fournisseur."
+    d: "Matériel du fournisseur toujours partagé."

@@ -1,0 +1,31 @@
+id: ccsp-q-0083
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model is retrained weekly on content scraped from public forums. An attacker posts many crafted messages to change the model's behavior."
+question: "Which risk is this and what helps?"
+options:
+  - { id: a, text: "Model drift; increase training frequency" }
+  - { id: b, text: "Training data poisoning; check data provenance and validate data before training" }
+  - { id: c, text: "Denial of service; add more GPUs" }
+  - { id: d, text: "Prompt injection; shorten prompts" }
+answer: [b]
+explanation:
+  correct: "Poisoning targets training data; provenance tracking, filtering and validation reduce it."
+  wrong:
+    a: "Faster retraining would ingest more poisoned data."
+    c: "Not a capacity problem."
+    d: "The attack is in the training data."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-24
+    expect: ["llm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

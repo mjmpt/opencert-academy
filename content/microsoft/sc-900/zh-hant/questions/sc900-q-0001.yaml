@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: zh-hant
+scenario: "一家公司把電子郵件遷移到 Microsoft 365，這是一項 SaaS 服務。"
+question: "根據共同責任模型，哪一項責任永遠由客戶承擔？"
+options:
+  - { id: a, text: "實體資料中心的安全" }
+  - { id: b, text: "郵件伺服器的作業系統修補" }
+  - { id: c, text: "帳戶、身分以及它們所儲存的資料" }
+  - { id: d, text: "實體網路" }
+explanation:
+  correct: "在每一種服務模式中，客戶都保有資訊與資料、裝置，以及帳戶與身分的責任。"
+  wrong:
+    a: "一律由供應商負責。"
+    b: "在 SaaS 中由供應商處理。"
+    d: "一律由供應商負責。"

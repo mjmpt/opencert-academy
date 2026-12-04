@@ -1,0 +1,16 @@
+id: aplus-q-0179
+exam: aplus
+lang: de
+scenario: "Ein verärgerter Benutzer sagt \"Die IT ist nutzlos\", während der Techniker arbeitet."
+question: "Was ist die beste Reaktion?"
+options:
+  - { id: a, text: "Argumentieren, dass die IT beschäftigt ist" }
+  - { id: b, text: "Den Benutzer ignorieren" }
+  - { id: c, text: "Ruhig bleiben, die Auswirkungen anerkennen und die nächsten Schritte erklären" }
+  - { id: d, text: "Gehen und das Ticket als geschlossen protokollieren" }
+explanation:
+  correct: "Empathie und Fokus auf die Lösung entschärfen schwierige Situationen."
+  wrong:
+    a: "Eskaliert den Konflikt."
+    b: "Nicht hilfreich."
+    d: "Unprofessionell."

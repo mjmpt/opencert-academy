@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: es
+scenario: "El equipo quiere que Sentinel señale comportamientos inusuales, como un usuario que de repente accede a muchos más recursos, sin tener que escribir umbrales."
+question: "¿Qué función encaja?"
+options:
+  - { id: a, text: "Una regla de inteligencia de amenazas" }
+  - { id: b, text: "Una watchlist" }
+  - { id: c, text: "Una regla de automatización" }
+  - { id: d, text: "Reglas de anomalías basadas en aprendizaje automático" }
+explanation:
+  correct: "Las reglas de anomalías usan líneas base de aprendizaje automático para detectar comportamientos inusuales, y sus resultados se pueden revisar y ajustar."
+  wrong:
+    a: "Compara indicadores, no líneas base de comportamiento."
+    b: "Son datos de referencia."
+    c: "Gestiona incidentes."

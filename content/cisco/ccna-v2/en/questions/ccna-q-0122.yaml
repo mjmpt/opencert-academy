@@ -1,0 +1,31 @@
+id: ccna-q-0122
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router uses logging trap errors. The syslog server shows %LINK-3-UPDOWN messages but never %OSPF-5-ADJCHG messages."
+question: "Why?"
+options:
+  - { id: a, text: "OSPF does not send syslog messages" }
+  - { id: b, text: "Level errors sends only severities 0 to 3, and OSPF adjacency changes are level 5" }
+  - { id: c, text: "The server rejects OSPF messages" }
+  - { id: d, text: "Syslog uses TCP and drops long messages" }
+answer: [b]
+explanation:
+  correct: "A configured level sends that level and more severe ones. Setting notifications (5) would include the OSPF messages."
+  wrong:
+    a: "It does, at level 5."
+    c: "Not indicated."
+    d: "Syslog uses UDP 514 by default."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol"
+    checked: 2026-11-25
+    expect: ["Emergency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

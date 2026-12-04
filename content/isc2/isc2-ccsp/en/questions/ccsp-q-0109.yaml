@@ -1,0 +1,31 @@
+id: ccsp-q-0109
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Infrastructure is defined in templates. A recent template change opened an admin port to the internet."
+question: "Which practice would have caught it?"
+options:
+  - { id: a, text: "Manual changes in the console instead" }
+  - { id: b, text: "Deploying templates without version control" }
+  - { id: c, text: "Production-only testing" }
+  - { id: d, text: "Peer review and automated policy scanning of templates before deployment" }
+answer: [d]
+explanation:
+  correct: "Infrastructure as code can be reviewed and scanned like application code before it reaches production."
+  wrong:
+    a: "Less traceable."
+    b: "Loses history."
+    c: "Too late."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

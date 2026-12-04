@@ -1,0 +1,16 @@
+id: cc-q-0117
+exam: isc2-cc
+lang: es
+scenario: "Un fallo crítico en un equipo de VPN expuesto a internet está siendo explotado activamente."
+question: "¿Cómo debe gestionarse el parche?"
+options:
+  - { id: a, text: "En el próximo ciclo trimestral" }
+  - { id: b, text: "Como cambio de emergencia, aplicado en días u horas, y luego documentado" }
+  - { id: c, text: "Nunca, para evitar caídas" }
+  - { id: d, text: "Solo después de una auditoría completa" }
+explanation:
+  correct: "Las fallas explotadas y expuestas a internet necesitan un parche urgente mediante un cambio de emergencia."
+  wrong:
+    a: "Es demasiado lento."
+    c: "Deja la exposición abierta."
+    d: "Es demasiado lento."

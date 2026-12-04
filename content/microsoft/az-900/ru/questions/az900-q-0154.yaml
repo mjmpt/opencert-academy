@@ -1,0 +1,16 @@
+id: az900-q-0154
+exam: az-900
+lang: ru
+scenario: "Администратор, имеющий множество существующих скриптов Windows PowerShell, хочет управлять Azure в том же стиле."
+question: "Какой инструмент подходит?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Портал" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure PowerShell (модуль Az)" }
+explanation:
+  correct: "Azure PowerShell предоставляет командлеты глагол-существительное для управления Azure."
+  wrong:
+    a: "Работает, но использует команды az, а не командлеты."
+    b: "Не сценарии."
+    c: "Рекомендации."

@@ -1,0 +1,16 @@
+id: sc200-q-0005
+exam: sc-200
+lang: it
+scenario: "Sui server del gruppo Finance non devono mai essere eseguite azioni di correzione senza l'approvazione dell'analista, mentre sui laptop la correzione può avvenire automaticamente."
+question: "Come deve configurare questa impostazione l'analista?"
+options:
+  - { id: a, text: "Disattivare l'indagine automatica per il tenant" }
+  - { id: b, text: "Creare gruppi di dispositivi con livelli di automazione diversi: semi-automatico per i server Finance, completo per i laptop" }
+  - { id: c, text: "Utilizzare un unico gruppo di dispositivi e formare gli analisti" }
+  - { id: d, text: "Utilizzare una regola ASR" }
+explanation:
+  correct: "Ogni gruppo di dispositivi in Defender for Endpoint dispone di un proprio livello di automazione (correzione) e può delimitare le autorizzazioni degli analisti."
+  wrong:
+    a: "Influisce su tutti i dispositivi."
+    c: "Non impone la regola."
+    d: "ASR non controlla l'approvazione della correzione."

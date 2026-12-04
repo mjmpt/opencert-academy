@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: it
+scenario: "Una banca vuole metodi di accesso che resistano al phishing ed eliminino le password per i dipendenti."
+question: "Quale opzione è la più adatta?"
+options:
+  - { id: a, text: "Codici SMS" }
+  - { id: b, text: "Passkey (FIDO2) o Windows Hello for Business" }
+  - { id: c, text: "Domande di sicurezza" }
+  - { id: d, text: "Password più lunghe" }
+explanation:
+  correct: "Le passkey e Windows Hello for Business sono senza password e resistenti al phishing."
+  wrong:
+    a: "Esposti allo scambio di SIM e al phishing."
+    c: "Basate sulla conoscenza e vulnerabili al phishing."
+    d: "Restano vulnerabili al phishing."

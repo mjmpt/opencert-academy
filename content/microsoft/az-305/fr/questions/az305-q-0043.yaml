@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: fr
+scenario: "Un travail de rendu de 50 000 images indépendantes s'exécute pendant la nuit et doit coûter le moins possible."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Azure Batch avec un pool de nœuds Spot et une mise à l'échelle automatique" }
+  - { id: b, text: "Des VM toujours actives au tarif à l'usage" }
+  - { id: c, text: "Azure Functions en plan Consumption" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch planifie de grands travaux parallèles sur des pools à mise à l'échelle automatique, et les nœuds Spot réduisent le coût des tâches interruptibles."
+  wrong:
+    b: "Paie le temps d'inactivité."
+    c: "Non conçu pour de longues tâches CPU ou GPU."
+    d: "Hébergement web."

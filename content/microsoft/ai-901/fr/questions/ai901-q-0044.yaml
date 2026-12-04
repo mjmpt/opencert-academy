@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: fr
+scenario: "Une application doit lire le texte imprimé sur des photos d'enseignes de magasins."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Génération d'images" }
+  - { id: b, text: "Traduction vocale" }
+  - { id: c, text: "Analyse de sentiment" }
+  - { id: d, text: "Reconnaissance optique de caractères (OCR)" }
+explanation:
+  correct: "L'OCR lit le texte imprimé et manuscrit dans les images."
+  wrong:
+    a: "Crée des images."
+    b: "Audio."
+    c: "Ton du texte."

@@ -1,0 +1,16 @@
+id: cissp-q-0112
+exam: isc2-cissp
+lang: de
+scenario: "Mitarbeitende reichen ihren Ausweis über die Drehkreuzanlage zurück, damit ein Bekannter eintreten kann."
+question: "Welche Kontrolle verhindert dies?"
+options:
+  - { id: a, text: "Längere Ausweisnummern" }
+  - { id: b, text: "Hellere Beleuchtung" }
+  - { id: c, text: "Anti-Passback im Zutrittskontrollsystem" }
+  - { id: d, text: "Mehr Hinweisschilder" }
+explanation:
+  correct: "Anti-Passback weist einen Ausweis zurück, der den Bereich noch nicht wieder verlassen hat, bevor er erneut eintritt."
+  wrong:
+    a: "Ohne Bezug zum Problem."
+    b: "Schreckt ab, verhindert aber nicht."
+    d: "Wirkt nur abschreckend."

@@ -1,0 +1,16 @@
+id: az900-q-0084
+exam: az-900
+lang: fr
+scenario: "Les développeurs souhaitent déployer du code Web sans avoir à gérer les correctifs du système d'exploitation ou le logiciel du serveur Web."
+question: "Quel type de service convient ?"
+options:
+  - { id: a, text: "PaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "Sur site" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "La plateforme en tant que service (PaaS) fournit une plateforme gérée où vous déployez du code et le fournisseur exécute le système d'exploitation et les intergiciels (middleware)."
+  wrong:
+    b: "Ils géreraient le système d'exploitation."
+    c: "Ils géreraient tout."
+    d: "Une application finie, et non une plateforme pour leur code."

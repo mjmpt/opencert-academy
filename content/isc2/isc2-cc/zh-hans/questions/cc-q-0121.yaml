@@ -1,0 +1,16 @@
+id: cc-q-0121
+exam: isc2-cc
+lang: zh-hans
+scenario: "在一次安全事件中采集的磁盘镜像可能会在法庭上作为证据使用。"
+question: "必须维护哪项记录？"
+options:
+  - { id: a, text: "风险登记册" }
+  - { id: b, text: "监管链记录（Chain of custody）" }
+  - { id: c, text: "变更工单" }
+  - { id: d, text: "网络钓鱼演练记录" }
+explanation:
+  correct: "监管链记录用于详细记载证据在何时由何人经手与保管。"
+  wrong:
+    a: "风险登记册不用于记录数字证据的交接过程。"
+    c: "变更工单不用于证据保全管理。"
+    d: "网络钓鱼演练与司法取证无关。"

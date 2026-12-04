@@ -1,0 +1,16 @@
+id: cissp-q-0074
+exam: isc2-cissp
+lang: es
+scenario: "Los ingenieros de red necesitan que cada comando que ejecutan en los routers quede autorizado y registrado por separado, a través de un protocolo cifrado."
+question: "¿Qué protocolo encaja?"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "LDAP sin TLS" }
+  - { id: c, text: "TACACS+" }
+  - { id: d, text: "SNMPv1" }
+explanation:
+  correct: "TACACS+ separa la autenticación, la autorización y la contabilidad, y cifra toda la carga útil."
+  wrong:
+    a: "Combina autenticación y autorización, y cifra solo la contraseña."
+    b: "No está cifrado y no es un protocolo AAA para dispositivos."
+    d: "Es un protocolo de gestión, no AAA."

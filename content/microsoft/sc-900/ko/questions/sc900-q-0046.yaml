@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: ko
+scenario: "Azure App Service에서 실행되는 웹 앱은 저장된 자격 증명 없이 Key Vault에서 비밀을 읽어야 합니다."
+question: "어떤 ID 유형을 사용해야 합니까?"
+options:
+  - { id: a, text: "게스트 사용자 계정" }
+  - { id: b, text: "공유 관리자 계정" }
+  - { id: c, text: "B2B 직접 연결 ID" }
+  - { id: d, text: "관리 ID" }
+explanation:
+  correct: "관리 ID를 사용하면 Azure 리소스가 코드에 비밀을 저장하지 않고 인증할 수 있습니다."
+  wrong:
+    a: "외부 사용자를 위한 계정입니다."
+    b: "최소 권한 원칙에 어긋납니다."
+    c: "테넌트 간 협업을 위한 ID입니다."

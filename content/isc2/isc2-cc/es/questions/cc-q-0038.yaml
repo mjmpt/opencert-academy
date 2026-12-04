@@ -1,0 +1,16 @@
+id: cc-q-0038
+exam: isc2-cc
+lang: es
+scenario: "Una empresa usa un servicio SaaS de correo y de compartición de archivos. Un usuario comparte por error públicamente una carpeta de contratos."
+question: "Según el modelo de responsabilidad compartida, ¿quién es responsable de esta exposición?"
+options:
+  - { id: a, text: "El proveedor SaaS, porque opera el servicio" }
+  - { id: b, text: "Nadie, porque el SaaS está totalmente administrado" }
+  - { id: c, text: "El cliente, que controla los datos, el acceso y la configuración de compartición" }
+  - { id: d, text: "El proveedor de servicios de internet" }
+explanation:
+  correct: "En todos los modelos de nube el cliente es responsable de sus datos, sus identidades y su configuración, incluida la configuración de compartición."
+  wrong:
+    a: "El proveedor protege la plataforma, no sus decisiones de compartir."
+    b: "Los clientes siempre conservan algunas responsabilidades."
+    d: "El proveedor de internet no tiene ningún papel aquí."

@@ -1,0 +1,16 @@
+id: dva-q-0017
+exam: dva-c02
+lang: ko
+scenario: "DynamoDB 테이블은 파티션 키 customerId와 정렬 키 orderDate로 주문을 저장합니다. 앱은 한 고객의 최근 30일 주문을 나열해야 합니다."
+question: "가장 효율적인 작업은 무엇입니까?"
+options:
+  - { id: a, text: "customerId와 orderDate에 대한 키 조건으로 Query 실행하기" }
+  - { id: b, text: "필터 식으로 Scan 실행하기" }
+  - { id: c, text: "가능한 날짜마다 GetItem 실행하기" }
+  - { id: d, text: "모든 고객을 대상으로 BatchGetItem 실행하기" }
+explanation:
+  correct: "Query는 하나의 파티션 키 안에 있는 항목만 읽으며, 정렬 키 조건이 그 항목들을 날짜 범위로 좁힙니다."
+  wrong:
+    b: "테이블 전체를 읽은 뒤에 필터링합니다."
+    c: "호출이 많아지고, 정확한 키가 필요합니다."
+    d: "정확한 키가 필요하며, 필요 없는 항목까지 읽습니다."

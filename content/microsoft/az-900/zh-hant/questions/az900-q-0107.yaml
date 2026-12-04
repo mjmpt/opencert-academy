@@ -1,0 +1,16 @@
+id: az900-q-0107
+exam: az-900
+lang: zh-hant
+scenario: "管理員在入口網站中建立虛擬機器。"
+question: "通常會同時建立哪些資源？"
+options:
+  - { id: a, text: "磁碟、網路介面與虛擬網路（含子網路），通常還有公用 IP 與 NSG" }
+  - { id: b, text: "只有虛擬機器，沒有其他東西" }
+  - { id: c, text: "管理群組" }
+  - { id: d, text: "新的 Entra ID 租用戶" }
+explanation:
+  correct: "虛擬機器需要儲存體（磁碟）與網路（NIC、虛擬網路、子網路），以及選用的公用 IP 與 NSG。"
+  wrong:
+    b: "虛擬機器需要支援資源。"
+    c: "不會為每個虛擬機器建立。"
+    d: "不會為每個虛擬機器建立。"

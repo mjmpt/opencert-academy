@@ -1,0 +1,16 @@
+id: sc200-q-0055
+exam: sc-200
+lang: zh-hans
+scenario: "一名搜寻人员提出假设：攻击者在设备上使用 certutil.exe 下载文件。"
+question: "哪种查询方法可以验证这一假设？"
+options:
+  - { id: a, text: "在 EmailAttachmentInfo 中查询 certutil" }
+  - { id: b, text: "在 DeviceProcessEvents 中查询 FileName == \"certutil.exe\" 且命令行包含 URL 或 urlcache 模式的记录" }
+  - { id: c, text: "查询 IdentityInfo" }
+  - { id: d, text: "仅打开 Threat analytics" }
+explanation:
+  correct: "带有命令行的进程事件能够揭示离地攻击 (living-off-the-land) 滥用行为，例如使用 certutil 下载文件。"
+  wrong:
+    a: "电子邮件数据不会显示进程执行情况。"
+    c: "IdentityInfo 保存账户详细信息。"
+    d: "威胁分析报告不会直接查询您设备上的活动。"

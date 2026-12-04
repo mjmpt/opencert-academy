@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: fr
+scenario: "Une application d'entrepôt doit localiser chaque carton sur une photo et dessiner un rectangle autour de chacun."
+question: "Quelle technique de vision par ordinateur convient ?"
+options:
+  - { id: a, text: "Classification d'images" }
+  - { id: b, text: "Détection d'objets" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "Génération d'images" }
+explanation:
+  correct: "La détection d'objets identifie des objets et leur position à l'aide de cadres de délimitation."
+  wrong:
+    a: "Elle classe l'image entière, sans indiquer de positions."
+    c: "Elle lit du texte."
+    d: "Elle crée de nouvelles images."

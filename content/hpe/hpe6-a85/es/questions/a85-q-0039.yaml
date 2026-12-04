@@ -1,0 +1,16 @@
+id: a85-q-0039
+exam: hpe6-a85
+lang: es
+scenario: "Un AP necesita alrededor de 25 W en el puerto del switch."
+question: "¿Qué estándar PoE es el mínimo requerido?"
+options:
+  - { id: a, text: "802.3af" }
+  - { id: b, text: "802.3at (PoE+)" }
+  - { id: c, text: "No se necesita PoE" }
+  - { id: d, text: "Solo 802.3bt tipo 4" }
+explanation:
+  correct: "PoE+ proporciona hasta unos 30 W en el puerto."
+  wrong:
+    a: "Alrededor de 15.4 W."
+    c: "Se alimenta desde el puerto."
+    d: "Más de lo necesario."

@@ -1,0 +1,16 @@
+id: pca-q-0044
+exam: gcp-pca
+lang: ja
+scenario: "従業員は、自分が選んだ文書を根拠にし、引用を示し、権限を尊重して回答するアシスタントを求めています。"
+question: "どの機能が適切ですか。"
+options:
+  - { id: a, text: "企業のデータにアクセスしない公開のチャットボット" }
+  - { id: b, text: "Cloud CDN" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "NotebookLMや、企業のデータに接続されたエージェントなどのGemini Enterprise機能" }
+explanation:
+  correct: "Gemini Enterpriseは、企業のデータを根拠にするアシスタントを提供します。NotebookLMは、選んだ情報源から引用付きで回答します。"
+  wrong:
+    a: "社内の文書を使えません。"
+    b: "コンテンツ配信のサービスです。"
+    c: "キャッシュのサービスです。"

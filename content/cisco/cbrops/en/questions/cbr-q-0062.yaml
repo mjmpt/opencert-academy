@@ -1,0 +1,31 @@
+id: cbr-q-0062
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A record shows 10.3.2.15:51022 to 198.51.100.7:4444 TCP, 34 packets, 2.1 KB, start and end time. No payload, no rule name."
+question: "Which source is this?"
+options:
+  - { id: a, text: "IPS alert" }
+  - { id: b, text: "Firewall deny log" }
+  - { id: c, text: "NetFlow or other flow data" }
+  - { id: d, text: "Email gateway" }
+answer: [c]
+explanation:
+  correct: "Flow records hold the 5-tuple, packet and byte counts and times, without payload or rule names."
+  wrong:
+    a: "An IPS alert has a signature name."
+    b: "It would name the rule and action."
+    d: "It would show senders and recipients."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc3954
+    title: "RFC 3954, Cisco Systems NetFlow Services Export Version 9 (IETF)"
+    checked: 2026-11-23
+    expect: ["netflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

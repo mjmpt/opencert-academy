@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: zh-hant
+scenario: "VNet 中的 VM 必須在不使用自訂 DNS 伺服器的情況下，解析區域 internal.contoso 中彼此的名稱，而且新 VM 應自動註冊。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "含 A 記錄的公用 DNS 區域" }
+  - { id: b, text: "每部 VM 上的 hosts 檔案" }
+  - { id: c, text: "區域頂點的 CNAME" }
+  - { id: d, text: "連結到 VNet 並啟用自動註冊的 Private DNS 區域" }
+explanation:
+  correct: "Private DNS 區域會在連結的 VNet 內解析名稱；自動註冊會新增 VM 記錄。"
+  wrong:
+    a: "這是公用區域。"
+    b: "需要手動維護。"
+    c: "不允許這樣做，而且與此無關。"

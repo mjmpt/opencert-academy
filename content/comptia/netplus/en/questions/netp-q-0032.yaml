@@ -1,0 +1,31 @@
+id: netp-q-0032
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An internal network needs private IPv4 addresses that are not routed on the internet."
+question: "Which range is private?"
+options:
+  - { id: a, text: "172.32.0.0/16" }
+  - { id: b, text: "10.0.0.0/8" }
+  - { id: c, text: "100.100.0.0/16" }
+  - { id: d, text: "8.8.8.0/24" }
+answer: [b]
+explanation:
+  correct: "RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16."
+  wrong:
+    a: "Outside 172.16.0.0/12."
+    c: "Shared address space 100.64.0.0/10 is for carriers."
+    d: "Public."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets"
+    checked: 2026-11-24
+    expect: ["private internets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

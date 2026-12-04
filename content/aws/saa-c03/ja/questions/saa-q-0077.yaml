@@ -1,0 +1,16 @@
+id: saa-q-0077
+exam: saa-c03
+lang: ja
+scenario: "プライベートインスタンスがNATゲートウェイ経由で毎日数テラバイトをS3へ送信しています。"
+question: "最もコストを削減できるのはどれですか？"
+options:
+  - { id: a, text: "S3ゲートウェイVPCエンドポイントを追加し、プライベートサブネットからそこへルーティングする" }
+  - { id: b, text: "NATゲートウェイを増設する" }
+  - { id: c, text: "インスタンスをパブリックサブネットへ移動する" }
+  - { id: d, text: "Transfer Accelerationを有効にする" }
+explanation:
+  correct: "S3向けゲートウェイエンドポイントはNAT処理料金を回避します。"
+  wrong:
+    b: "コストが増えます。"
+    c: "外部公開のリスクが増します。"
+    d: "コストが増えます。"

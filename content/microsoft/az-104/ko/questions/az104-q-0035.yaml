@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: ko
+scenario: "App Service에서 실행되는 웹 앱은 릴리스할 때마다 짧은 중단이 발생합니다."
+question: "중단 없이 배포하려면 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "스테이징 배포 슬롯과 스왑" }
+  - { id: b, text: "요금제 확장(scale up)" }
+  - { id: c, text: "리소스 잠금" }
+  - { id: d, text: "릴리스마다 새 App Service 플랜 생성" }
+explanation:
+  correct: "스테이징 슬롯에 배포하고 워밍업한 다음 스왑하면 중단 없이 릴리스할 수 있으며 쉽게 롤백할 수 있습니다."
+  wrong:
+    b: "용량을 늘려도 배포 중단이 없어지지는 않습니다."
+    c: "변경을 막습니다."
+    d: "불필요합니다."

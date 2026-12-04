@@ -1,0 +1,31 @@
+id: az104-q-0040
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VM cannot connect to another VM on port 443, and the administrator wants to know which NSG rule blocks it."
+question: "Which tool answers this directly?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Cost analysis" }
+  - { id: c, text: "Activity log" }
+  - { id: d, text: "Network Watcher IP flow verify" }
+answer: [d]
+explanation:
+  correct: "IP flow verify checks whether a packet is allowed or denied and names the rule responsible."
+  wrong:
+    a: "Recommendations."
+    b: "Costs."
+    c: "Control-plane events."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+    title: "What is Azure Network Watcher? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["network watcher"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

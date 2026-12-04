@@ -1,0 +1,16 @@
+id: cdl-q-0010
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa global de entradas necesita una base de datos relacional que mantenga una coherencia fuerte entre continentes y escale horizontalmente a volúmenes muy altos de transacciones."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner es una base de datos relacional que escala horizontalmente con coherencia fuerte, también entre regiones."
+  wrong:
+    b: "Cloud SQL encaja con cargas relacionales habituales, pero no con escalado horizontal global."
+    c: "Bigtable es NoSQL de columnas anchas, no relacional con transacciones SQL."
+    d: "Firestore es una base de datos NoSQL de documentos para datos de aplicaciones."

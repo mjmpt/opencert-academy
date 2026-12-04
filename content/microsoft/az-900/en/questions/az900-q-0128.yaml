@@ -1,0 +1,31 @@
+id: az900-q-0128
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff should sign in once in the morning and reach email, the HR app and the ticket system without more prompts."
+question: "Which feature is this?"
+options:
+  - { id: a, text: "Multifactor authentication" }
+  - { id: b, text: "Single sign-on" }
+  - { id: c, text: "Resource locks" }
+  - { id: d, text: "Azure Advisor" }
+answer: [b]
+explanation:
+  correct: "SSO lets one sign-in grant access to many applications."
+  wrong:
+    a: "Adds factors, not fewer prompts."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["passwordless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

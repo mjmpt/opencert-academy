@@ -1,0 +1,16 @@
+id: ccsp-q-0128
+exam: isc2-ccsp
+lang: de
+scenario: "Derselbe Speicherausfall ist in diesem Quartal viermal aufgetreten. Jedes Mal hat der Service Desk den Dienst wiederhergestellt und das Ticket geschlossen."
+question: "Welcher ITSM-Prozess sollte übernehmen?"
+options:
+  - { id: a, text: "Nur Incident Management" }
+  - { id: b, text: "Problem Management, um die Grundursache zu finden und zu beseitigen" }
+  - { id: c, text: "Release Management" }
+  - { id: d, text: "Service Level Management" }
+explanation:
+  correct: "Problem Management untersucht wiederkehrende Vorfälle und deren Grundursachen, wie in ISO/IEC 20000-1 definiert."
+  wrong:
+    a: "Stellt den Dienst wieder her, beseitigt aber nicht die Grundursache."
+    c: "Stellt Änderungen bereit."
+    d: "Überwacht Zielvorgaben."

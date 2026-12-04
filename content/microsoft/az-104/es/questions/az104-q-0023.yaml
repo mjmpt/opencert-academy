@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: es
+scenario: "Un script sobrescribió cientos de fotos en un contenedor de blobs."
+question: "¿Qué función, si se habilitó antes, permite restaurar el contenido anterior?"
+options:
+  - { id: a, text: "Control de versiones de blobs" }
+  - { id: b, text: "Nivel de archivo" }
+  - { id: c, text: "Firewall de almacenamiento" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "El control de versiones de blobs conserva automáticamente las versiones anteriores cuando un blob se sobrescribe."
+  wrong:
+    b: "Es un nivel de precios."
+    c: "Es control de red."
+    d: "Es para recursos compartidos de archivos."

@@ -1,0 +1,31 @@
+id: cdl-q-0046
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company keeps its ERP in its own datacenter and runs new analytics in Google Cloud, with a private connection between the two."
+question: "Which cloud architecture is this?"
+options:
+  - { id: a, text: "Private cloud only" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Software as a service" }
+  - { id: d, text: "Hybrid cloud" }
+answer: [d]
+explanation:
+  correct: "Hybrid cloud combines on-premises or private infrastructure with public cloud, connected so they work together."
+  wrong:
+    a: "Analytics also runs in a public cloud."
+    b: "Multicloud means two or more public cloud providers."
+    c: "SaaS is a service model, not a deployment architecture."
+sources:
+  - url: https://cloud.google.com/learn/what-is-hybrid-cloud
+    title: "What is hybrid cloud? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["hybrid cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0057
+exam: az-104
+lang: ja
+scenario: "管理者は、VM にパブリック IP アドレスを付与せずに VM へ RDP 接続する必要があります。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Azure Load Balancer の受信 NAT" }
+  - { id: b, text: "サービスエンドポイント" }
+  - { id: c, text: "VNet ピアリング" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Bastion は VM にパブリック IP を設定せずに TLS 経由で RDP と SSH を提供します。"
+  wrong:
+    a: "依然として RDP をパブリックに公開します。"
+    b: "PaaS アクセス用の機能です。"
+    c: "ネットワーク同士を接続する機能です。"

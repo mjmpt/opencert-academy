@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: it
+scenario: "Microsoft Entra ID Protection contrassegna un utente come ad alto rischio a causa di credenziali compromesse e accessi da un indirizzo IP anonimo."
+question: "Qual è la migliore prima azione di correzione?"
+options:
+  - { id: a, text: "Richiedere una modifica sicura della password e revocare le sessioni, quindi confermare o ignorare il rischio" }
+  - { id: b, text: "Ignorarlo perché l'MFA è abilitata" }
+  - { id: c, text: "Eliminare l'utente" }
+  - { id: d, text: "Aggiungere l'IP a un workbook" }
+explanation:
+  correct: "Per un'identità compromessa, reimpostare la password, revocare i token di aggiornamento ed esaminare i rilevamenti dei rischi e gli accessi."
+  wrong:
+    b: "Le credenziali compromesse richiedono comunque una modifica della password."
+    c: "Troppo drastico e interrompe l'indagine."
+    d: "Non esegue alcuna correzione."

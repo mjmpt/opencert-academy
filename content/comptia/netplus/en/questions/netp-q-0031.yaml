@@ -1,0 +1,31 @@
+id: netp-q-0031
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PC shows the address 169.254.12.5."
+question: "What does this indicate?"
+options:
+  - { id: a, text: "A public address from the ISP" }
+  - { id: b, text: "A static address set by an admin" }
+  - { id: c, text: "A loopback address" }
+  - { id: d, text: "A link-local (APIPA) address because DHCP did not answer" }
+answer: [d]
+explanation:
+  correct: "Hosts assign themselves 169.254.0.0/16 addresses when no DHCP server responds."
+  wrong:
+    a: "Not a public range."
+    b: "Possible but unusual; the range is reserved."
+    c: "Loopback is 127.0.0.0/8."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3927
+    title: "RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses"
+    checked: 2026-11-24
+    expect: ["169.254"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

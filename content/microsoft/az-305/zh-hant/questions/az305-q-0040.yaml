@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: zh-hant
+scenario: "App Service 網站應用程式在某個可用性區域故障時，必須保持可用。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "啟用區域備援且執行個體數量足夠的 Premium 方案" }
+  - { id: b, text: "Free 方案" }
+  - { id: c, text: "Standard 方案中的單一執行個體" }
+  - { id: d, text: "僅使用部署時段" }
+explanation:
+  correct: "Premium App Service 方案支援區域備援，可把執行個體分散到各個區域。"
+  wrong:
+    b: "沒有 SLA，也沒有區域備援。"
+    c: "只有單一執行個體。"
+    d: "部署時段有助於發佈，但無法應對區域故障。"

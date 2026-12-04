@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: de
+scenario: "In Microsoft Sentinel möchte eine analysierende Person einen Arbeitsablauf, der das Netzwerkteam benachrichtigt und eine benutzende Person blockiert, sobald ein Phishing-Vorfall mit hohem Schweregrad erstellt wird."
+question: "Was sollte erstellt werden?"
+options:
+  - { id: a, text: "Ein auf Azure Logic Apps basierendes Playbook, das durch eine Automatisierungsregel ausgelöst wird" }
+  - { id: b, text: "Eine Arbeitsmappe (Workbook)" }
+  - { id: c, text: "Ein Datenconnector" }
+  - { id: d, text: "Eine Vertraulichkeitsbezeichnung" }
+explanation:
+  correct: "Sentinel-Playbooks sind Logic Apps-Workflows, und Automatisierungsregeln können sie ausführen, wenn Vorfälle erstellt werden."
+  wrong:
+    b: "Arbeitsmappen sind Dashboards."
+    c: "Connectors erfassen Daten."
+    d: "Purview-Klassifizierung."

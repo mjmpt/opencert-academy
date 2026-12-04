@@ -1,0 +1,16 @@
+id: aplus-q-0113
+exam: aplus
+lang: ja
+scenario: "社用Macの起動ディスクを暗号化し、復旧キーをIT部門で保管する必要があります。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "Gatekeeper" }
+  - { id: b, text: "Keychain" }
+  - { id: c, text: "MDMに復旧キーをエスクロー（預託）する形で FileVault を設定する" }
+  - { id: d, text: "Mission Control" }
+explanation:
+  correct: "FileVault がディスクを暗号化し、MDM で復旧キーを預託管理できます。"
+  wrong:
+    a: "アプリの署名チェック機能です。"
+    b: "パスワードの保存領域です。"
+    d: "ウィンドウ管理機能です。"

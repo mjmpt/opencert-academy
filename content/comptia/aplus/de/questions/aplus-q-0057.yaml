@@ -1,0 +1,16 @@
+id: aplus-q-0057
+exam: aplus
+lang: de
+scenario: "Ein Logistikbüro muss mehrteilige Durchschreibedokumente drucken."
+options:
+  - { id: a, text: "Tintenstrahldrucker" }
+  - { id: b, text: "Nadeldrucker" }
+  - { id: c, text: "Laserdrucker" }
+  - { id: d, text: "Thermodirektdrucker" }
+question: "Welcher Druckertyp ist erforderlich?"
+explanation:
+  correct: "Nadeldrucker schlagen durch mehrteilige Formulare hindurch."
+  wrong:
+    a: "Schlägt nicht auf das Papier."
+    c: "Schlägt nicht auf das Papier."
+    d: "Benötigt Spezialpapier."

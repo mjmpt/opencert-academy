@@ -1,0 +1,23 @@
+id: az900-q-0058
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma equipe de operações Linux escreve toda a sua automação em scripts Bash. Ela
+  quer uma ferramenta de linha de comando para o Azure que rode em Linux, macOS e
+  Windows e se encaixe naturalmente nesses scripts.
+question: >
+  Qual ferramenta é a escolha mais natural?
+options:
+  - { id: a, text: "A Azure CLI, com comandos que começam com az" }
+  - { id: b, text: "O portal do Azure" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    A Azure CLI é uma ferramenta de linha de comando multiplataforma. Os comandos az
+    entram direto em scripts Bash. O Azure PowerShell faz as mesmas tarefas, mas a CLI
+    é a escolha natural para uma equipe de Bash.
+  wrong:
+    b: "O portal é um console web gráfico, não uma ferramenta de script."
+    c: "O Azure Arc traz servidores de fora do Azure para o gerenciamento do Azure. Não é uma ferramenta de linha de comando."
+    d: "O Purview governa dados. Ele não é usado para automatizar o gerenciamento de recursos."

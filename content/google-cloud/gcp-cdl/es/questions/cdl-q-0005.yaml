@@ -1,0 +1,16 @@
+id: cdl-q-0005
+exam: gcp-cdl
+lang: es
+scenario: "Una aplicación debe seguir disponible aunque falle una zona de Google Cloud."
+question: "¿Cuál es el diseño más sencillo que lo cumple?"
+options:
+  - { id: a, text: "Ejecutarla en una VM más grande en una sola zona" }
+  - { id: b, text: "Guardar las copias en la misma zona" }
+  - { id: c, text: "Usar una sola ubicación de borde" }
+  - { id: d, text: "Ejecutar instancias en más de una zona de la región detrás de un balanceador de carga" }
+explanation:
+  correct: "Las zonas son áreas de despliegue separadas dentro de una región. Repartir instancias entre zonas mantiene la aplicación en marcha cuando una falla."
+  wrong:
+    a: "Una zona sigue siendo un punto único de fallo."
+    b: "Las copias en la zona con fallo tampoco están disponibles."
+    c: "Las ubicaciones de borde guardan contenido en caché; no ejecutan la aplicación."

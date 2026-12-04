@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: de
+scenario: "Der Helpdesk verbringt Stunden damit, vergessene Passwörter zurückzusetzen."
+question: "Mit welcher Funktion können Benutzende ihr eigenes Passwort nach Verifizierung ihrer Identität zurücksetzen?"
+options:
+  - { id: a, text: "Self-Service-Passwortzurücksetzung (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR ermöglicht es Benutzenden, ihr Passwort zurückzusetzen oder eine Kontosperrung mithilfe registrierter Verifizierungsmethoden aufzuheben."
+  wrong:
+    b: "Verwaltet privilegierte Rollen."
+    c: "Ein SIEM."
+    d: "Verfolgt die Compliance."

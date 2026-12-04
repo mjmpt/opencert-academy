@@ -1,0 +1,40 @@
+{{define "content"}}
+<h1>{{.T "reaccept.title"}}</h1>
+<p class="lead">{{.T "reaccept.intro" .D.version}}</p>
+
+<section class="consent" aria-labelledby="changes-h">
+  <h2 id="changes-h">{{.T "reaccept.changes_h"}}</h2>
+  <ul>
+    <li>{{.T "reaccept.c1"}}</li>
+    <li>{{.T "reaccept.c2"}}</li>
+    <li>{{.T "reaccept.c3"}}</li>
+  </ul>
+</section>
+<p>{{.T "reaccept.read"}} <a href="{{.L "/terms/"}}" target="_blank" rel="noopener">{{.T "footer.terms"}}</a> · <a href="{{.L "/privacy/"}}" target="_blank" rel="noopener">{{.T "footer.privacy"}}</a></p>
+
+<form method="post" action="{{.L "/terms/accept/"}}" class="stack narrow" data-consent>
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <input type="hidden" name="next" value="{{.D.next}}">
+  <label class="check"><input type="checkbox" name="accept" value="yes" required data-consent-box> <span>{{.T "signup.accept_a"}} <a href="{{.L "/terms/"}}" target="_blank" rel="noopener">{{.T "footer.terms"}}</a> {{.T "signup.accept_and"}} <a href="{{.L "/privacy/"}}" target="_blank" rel="noopener">{{.T "footer.privacy"}}</a>{{.T "signup.accept_b"}}</span></label>
+  <p id="consent-hint" class="muted small">{{.T "reaccept.hint"}}</p>
+  <button class="btn" aria-describedby="consent-hint" data-consent-submit>{{.T "reaccept.submit"}}</button>
+</form>
+
+<section>
+  <h2>{{.T "reaccept.other_h"}}</h2>
+  <p class="muted">{{.T "reaccept.other_p"}}</p>
+  <div class="cols">
+    <div class="stack">
+      <p><a class="btn ghost" href="{{.L "/account/export/"}}">{{.T "account.export"}}</a></p>
+      <form method="post" action="{{.L "/logout/"}}" class="inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn ghost">{{.T "nav.logout"}}</button></form>
+    </div>
+    <form method="post" action="{{.L "/account/delete/"}}" class="stack">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <p class="muted small">{{.T "account.delete_note"}}</p>
+      <label>{{.T "account.current"}} <input type="password" name="current" autocomplete="current-password" required maxlength="256"></label>
+      <label>{{.T "account.delete_confirm"}} <input type="text" name="confirm" required pattern="DELETE" autocomplete="off"></label>
+      <button class="btn danger">{{.T "account.delete"}}</button>
+    </form>
+  </div>
+</section>
+{{end}}

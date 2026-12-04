@@ -1,0 +1,16 @@
+id: cissp-q-0050
+exam: isc2-cissp
+lang: de
+scenario: "Ein Angreifer misst den Stromverbrauch einer Smartcard während des Signierens von Daten und gewinnt so den privaten Schlüssel zurück."
+question: "Um welche Art von Angriff handelt es sich?"
+options:
+  - { id: a, text: "Brute Force" }
+  - { id: b, text: "Known Plaintext" }
+  - { id: c, text: "Seitenkanalangriff (Side-Channel Attack)" }
+  - { id: d, text: "Geburtstagsangriff (Birthday Attack)" }
+explanation:
+  correct: "Seitenkanalangriffe nutzen physische Informationsabflüsse wie Stromverbrauch, Zeitverhalten oder Abstrahlungen der Implementierung."
+  wrong:
+    a: "Kein Erraten von Schlüsseln."
+    b: "Es werden keine Klartext-Paare verwendet."
+    d: "Dieser zielt auf Hash-Kollisionen ab."

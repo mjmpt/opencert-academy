@@ -1,0 +1,31 @@
+id: netp-q-0087
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users in a café connect to an access point with the café's SSID that was set up by an attacker."
+question: "What attack is this?"
+options:
+  - { id: a, text: "Rogue DHCP server" }
+  - { id: b, text: "Tailgating" }
+  - { id: c, text: "Smishing" }
+  - { id: d, text: "Evil twin" }
+answer: [d]
+explanation:
+  correct: "An evil twin impersonates a legitimate SSID to intercept traffic."
+  wrong:
+    a: "A different attack."
+    b: "Physical."
+    c: "SMS phishing."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/man_in_the_middle_attack
+    title: "Man-in-the-middle attack (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["attack"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

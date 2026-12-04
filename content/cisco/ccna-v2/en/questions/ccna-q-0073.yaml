@@ -1,0 +1,31 @@
+id: ccna-q-0073
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A busy office has many APs and suffers from co-channel interference on 2.4 GHz."
+question: "Why does moving clients to 5 GHz help?"
+options:
+  - { id: a, text: "5 GHz offers many more non-overlapping channels" }
+  - { id: b, text: "5 GHz signals travel farther through walls" }
+  - { id: c, text: "5 GHz uses no channels" }
+  - { id: d, text: "2.4 GHz is not allowed indoors" }
+answer: [a]
+explanation:
+  correct: "The 2.4 GHz band has only three non-overlapping 20 MHz channels in most regions, while 5 GHz has many more, so APs can be spread across channels."
+  wrong:
+    b: "Higher frequencies are attenuated more."
+    c: "It does use channels."
+    d: "It is allowed."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN"
+    checked: 2026-11-25
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

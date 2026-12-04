@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: zh-hans
+scenario: "一名员工尝试将包含信用卡号的电子表格通过电子邮件发送到个人邮箱。"
+question: "哪项功能可以阻止此操作并向用户显示策略提示？"
+options:
+  - { id: a, text: "保留策略" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "数据丢失防护 (DLP) 策略" }
+  - { id: d, text: "内容资源管理器" }
+explanation:
+  correct: "DLP 策略检测敏感信息，并可阻止操作、通过策略提示发出警告，或允许在提供理由后覆盖。"
+  wrong:
+    a: "用于控制生命周期。"
+    b: "用于在事后检测威胁。"
+    d: "用于显示数据所在的位置。"

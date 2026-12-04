@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: es
+scenario: "Un administrador despliega una plantilla en un grupo de recursos en modo Completo. El grupo contiene una cuenta de almacenamiento que no está en la plantilla."
+question: "¿Qué ocurre con la cuenta de almacenamiento?"
+options:
+  - { id: a, text: "Se conserva" }
+  - { id: b, text: "Se elimina" }
+  - { id: c, text: "Se traslada a otro grupo" }
+  - { id: d, text: "Se bloquea" }
+explanation:
+  correct: "El modo Completo elimina los recursos del grupo de recursos que no están definidos en la plantilla."
+  wrong:
+    a: "Es el comportamiento del modo Incremental."
+    c: "Los despliegues no trasladan recursos."
+    d: "Las plantillas no añaden bloqueos si no están definidos."

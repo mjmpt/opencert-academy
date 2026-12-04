@@ -1,0 +1,16 @@
+id: ccsp-q-0128
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "本季度同一存储中断事件已发生四次。每次服务台都是恢复服务后便关闭工单。"
+question: "应当由哪一项 ITSM 流程接手处理？"
+options:
+  - { id: a, text: "仅事件管理" }
+  - { id: b, text: "问题管理，用于查明并消除根本原因" }
+  - { id: c, text: "发布管理" }
+  - { id: d, text: "服务级别管理" }
+explanation:
+  correct: "正如 ISO/IEC 20000-1 所定义，问题管理负责调查反复出现的事件及其根本原因。"
+  wrong:
+    a: "只能恢复服务，而不能解决根本原因。"
+    c: "负责部署变更。"
+    d: "负责跟踪服务目标。"

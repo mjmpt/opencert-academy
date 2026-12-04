@@ -1,0 +1,31 @@
+id: cissp-q-0096
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After recovery, the team patches the exploited flaw and changes the process that let it go unpatched."
+question: "Which step is this?"
+options:
+  - { id: a, text: "Detection" }
+  - { id: b, text: "Reporting" }
+  - { id: c, text: "Remediation" }
+  - { id: d, text: "Mitigation" }
+answer: [c]
+explanation:
+  correct: "Remediation removes root causes so the incident does not recur."
+  wrong:
+    a: "Already done."
+    b: "Communication, not fixing."
+    d: "Mitigation limits ongoing damage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

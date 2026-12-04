@@ -1,0 +1,16 @@
+id: clf-q-0043
+exam: clf-c02
+lang: zh-hant
+scenario: "一個資料科學團隊希望使用受管服務，根據公司資料建置、訓練與部署自有的機器學習模型。"
+question: "它應該使用哪一項服務？"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "Amazon SageMaker AI" }
+  - { id: c, text: "Amazon Quick" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "SageMaker AI 是完全受管的服務，用於建置、訓練與部署自訂的機器學習模型。"
+  wrong:
+    a: "Comprehend 是現成的自然語言服務，而不是用來建立自有模型的平台。"
+    c: "Amazon Quick 用於商業智慧儀表板與分析。"
+    d: "Glue 用於準備並編目資料。"

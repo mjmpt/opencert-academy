@@ -1,0 +1,31 @@
+id: dva-q-0028
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An API in API Gateway must accept only requests from users signed in to a Cognito user pool."
+question: "What is the simplest authorizer choice?"
+options:
+  - { id: a, text: "IAM authorization with SigV4" }
+  - { id: b, text: "A Lambda authorizer that decodes JWTs" }
+  - { id: c, text: "A resource policy with IP ranges" }
+  - { id: d, text: "A Cognito user pool authorizer" }
+answer: [d]
+explanation:
+  correct: "A Cognito user pool authorizer validates the user pool token without custom code."
+  wrong:
+    a: "Requires AWS credentials on the client."
+    b: "Works but needs custom code."
+    c: "Restricts by network, not by user."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html
+    title: "Control access to REST APIs using Amazon Cognito user pools"
+    checked: 2026-11-24
+    expect: ["user pool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: it
+scenario: "Un rilevamento di Sentinel per un'azione amministrativa ad alto rischio deve attivarsi entro circa un minuto dall'evento."
+question: "Quale tipo di regola di analisi è più adatto?"
+options:
+  - { id: a, text: "Regola Near-real-time (NRT)" }
+  - { id: b, text: "Regola pianificata eseguita ogni giorno" }
+  - { id: c, text: "Solo Fusion" }
+  - { id: d, text: "Regola di creazione degli incidenti di sicurezza Microsoft" }
+explanation:
+  correct: "Le regole NRT vengono eseguite ogni minuto sui dati più recenti, offrendo i rilevamenti personalizzati più rapidi."
+  wrong:
+    b: "Troppo lenta."
+    c: "Correla attacchi multifase; non è una regola personalizzata a un minuto."
+    d: "Crea incidenti dagli avvisi di altri prodotti Microsoft."

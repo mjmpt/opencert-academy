@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: zh-hans
+scenario: "新管理员希望有一种基于浏览器的图形化方法来创建资源和构建仪表板。"
+question: "哪种工具符合要求？"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Azure portal" }
+  - { id: c, text: "ARM 模板 JSON" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "Azure portal 是一个带有时钟/仪表板的基于 Web 的图形控制台。"
+  wrong:
+    a: "属于命令行。"
+    c: "属于代码。"
+    d: "用于数据复制。"

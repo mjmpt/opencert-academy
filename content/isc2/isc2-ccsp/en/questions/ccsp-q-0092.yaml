@@ -1,0 +1,31 @@
+id: ccsp-q-0092
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer is concerned that a malicious administrator at the provider could read stored customer data."
+question: "Which control reduces this risk most directly?"
+options:
+  - { id: a, text: "More firewall rules at the customer edge" }
+  - { id: b, text: "Encryption with customer-managed keys plus review of provider attestations on admin access" }
+  - { id: c, text: "Moving to a bigger instance size" }
+  - { id: d, text: "Turning off logging" }
+answer: [b]
+explanation:
+  correct: "Customer-controlled keys limit what provider staff can read; attestations show how privileged access is controlled."
+  wrong:
+    a: "The admin is inside the provider."
+    c: "Unrelated."
+    d: "Removes evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "NIST SP 800-30 Rev. 1"
+    checked: 2026-11-24
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

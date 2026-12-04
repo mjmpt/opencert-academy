@@ -1,0 +1,16 @@
+id: cc-q-0045
+exam: isc2-cc
+lang: de
+scenario: "Ein Techniker möchte tagsüber eine Firewall-Regel im Produktionsnetzwerk ändern, weil es sich um \"eine kleine Änderung\" handle."
+question: "Was sollte zuerst geschehen?"
+options:
+  - { id: a, text: "Die Änderung zur Prüfung, Genehmigung und Terminierung über das Änderungsmanagement einreichen" }
+  - { id: b, text: "Die Änderung durchführen und das Team anschließend informieren" }
+  - { id: c, text: "Einen Kollegen bitten, während der Durchführung zuzusehen" }
+  - { id: d, text: "Die Änderung nachts ohne Dokumentation vornehmen" }
+explanation:
+  correct: "Das Änderungsmanagement stellt sicher, dass Änderungen geprüft, genehmigt, geplant, getestet und dokumentiert werden und ein Rollback-Plan vorliegt."
+  wrong:
+    b: "Nicht genehmigte Änderungen verursachen Ausfälle und können Angriffe verschleiern."
+    c: "Zusehen ersetzt weder eine Genehmigung noch eine Risikobewertung."
+    d: "Der Zeitpunkt ersetzt keine Kontrollmechanismen."

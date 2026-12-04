@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: es
+scenario: "Los blobs deben pasar a Esporádico 30 días después de su última modificación, a Archivo tras 180 días, y eliminarse tras siete años."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Una directiva de acceso almacenada" }
+  - { id: b, text: "Replicación de objetos" }
+  - { id: c, text: "Una directiva de gestión del ciclo de vida" }
+  - { id: d, text: "Un bloqueo de recurso" }
+explanation:
+  correct: "Las reglas de gestión del ciclo de vida mueven los blobs entre niveles y los eliminan según su antigüedad."
+  wrong:
+    a: "Controla los SAS."
+    b: "Copia blobs."
+    d: "Impide los cambios."

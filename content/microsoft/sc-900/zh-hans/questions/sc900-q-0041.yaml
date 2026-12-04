@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: zh-hans
+scenario: "一位合规分析师希望查看上周哪些已标记的文件被复制到了 USB 驱动器。"
+question: "哪款工具显示此信息？"
+options:
+  - { id: a, text: "内容资源管理器（Content explorer）" }
+  - { id: b, text: "活动资源管理器（Activity explorer）" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Azure Firewall 日志" }
+explanation:
+  correct: "活动资源管理器显示对已标记和敏感内容执行的操作，例如复制到可移动媒体。"
+  wrong:
+    a: "用于显示敏感和已标记项目存储的位置。"
+    c: "提供 Microsoft 自身的文档。"
+    d: "用于记录网络流量。"

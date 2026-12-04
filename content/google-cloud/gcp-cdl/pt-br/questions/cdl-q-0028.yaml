@@ -1,0 +1,16 @@
+id: cdl-q-0028
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma startup quer rodar uma API em contêiner sem gerenciar servidores, sem pagar nada quando não houver tráfego."
+question: "Qual produto atende?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Compute Engine" }
+  - { id: d, text: "Bigtable" }
+explanation:
+  correct: "O Cloud Run roda contêineres no modelo serverless, escala automaticamente e pode chegar a zero quando ocioso."
+  wrong:
+    a: "O GKE Standard roda clusters cujos nós você paga mesmo ociosos."
+    c: "VMs rodam e custam enquanto estão ociosas."
+    d: "O Bigtable é um banco de dados."

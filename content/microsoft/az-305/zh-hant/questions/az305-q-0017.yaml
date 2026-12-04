@@ -1,0 +1,16 @@
+id: az305-q-0017
+exam: az-305
+lang: zh-hant
+scenario: "一家 SaaS 廠商託管 200 個小型租用戶資料庫，它們的使用尖峰不可預測，且彼此不重疊。"
+question: "哪一個選項能將成本降到最低？"
+options:
+  - { id: a, text: "Azure SQL Database 彈性集區" }
+  - { id: b, text: "200 個依尖峰大小配置的單一資料庫" }
+  - { id: c, text: "每個租用戶一台執行 SQL Server 的虛擬機器" }
+  - { id: d, text: "為每個租用戶使用 Hyperscale" }
+explanation:
+  correct: "彈性集區讓使用量不同的資料庫共用資源，因此能降低成本。"
+  wrong:
+    b: "等於為尖峰付費 200 次。"
+    c: "成本與維運負擔都很高。"
+    d: "Hyperscale 是為大型資料庫設計的。"

@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: id
+scenario: "Seorang CISO menginginkan skor postur keamanan Azure beserta rekomendasi yang diprioritaskan."
+question: "Layanan manakah yang menyediakan ini?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Monitor alerts" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender for Cloud menampilkan secure score dan rekomendasi keamanan."
+  wrong:
+    a: "Kesehatan platform."
+    b: "Peringatan metrik dan log."
+    d: "Migrasi."

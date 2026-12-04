@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: zh-hans
+scenario: "一个团队需要允许子网中的 Web 虚拟机接收 HTTPS 流量并拒绝所有其他入站流量，使用按端口和源地址配置的规则。"
+question: "哪项功能是最基础的适用方案？"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "网络安全组（NSG）" }
+explanation:
+  correct: "NSG 包含按源、目标、端口和协议为子网或网络接口设置的允许和拒绝规则。"
+  wrong:
+    a: "用于检查 Web 内容，而不是常规端口规则。"
+    b: "属于数据丢失防护。"
+    c: "用于监控 Active Directory。"

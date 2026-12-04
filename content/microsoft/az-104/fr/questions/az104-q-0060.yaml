@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: fr
+scenario: "Un administrateur doit prouver que les VM peuvent fonctionner dans la région secondaire sans affecter la production."
+question: "Quelle action Site Recovery convient ?"
+options:
+  - { id: a, text: "Basculement planifié" }
+  - { id: b, text: "Basculement de test vers un réseau virtuel isolé" }
+  - { id: c, text: "Reprotéger" }
+  - { id: d, text: "Valider" }
+explanation:
+  correct: "Le basculement de test crée des VM à partir d'un point de récupération dans un réseau isolé."
+  wrong:
+    a: "Déplace la production."
+    c: "Démarre la réplication en sens inverse."
+    d: "Finalise un basculement."

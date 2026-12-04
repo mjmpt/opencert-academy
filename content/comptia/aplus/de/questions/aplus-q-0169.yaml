@@ -1,0 +1,16 @@
+id: aplus-q-0169
+exam: aplus
+lang: de
+scenario: "Ein Techniker ist im Begriff, RAM in einem Desktop-PC auszutauschen."
+question: "Welche Vorsichtsmaßnahme schützt die Module?"
+options:
+  - { id: a, text: "Nur Gummihandschuhe tragen" }
+  - { id: b, text: "Auf Teppich arbeiten" }
+  - { id: c, text: "Den PC eingesteckt und eingeschaltet lassen" }
+  - { id: d, text: "Ein Antistatik-Handgelenkband und eine Antistatikmatte verwenden, während der PC vom Stromnetz getrennt ist" }
+explanation:
+  correct: "ESD-Schutz und das Trennen der Stromversorgung schützen Komponenten und Personen."
+  wrong:
+    a: "Kein ESD-Schutz."
+    b: "Erhöht statische Aufladung."
+    c: "Unsicher."

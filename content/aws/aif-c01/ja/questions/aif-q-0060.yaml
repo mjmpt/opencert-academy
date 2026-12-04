@@ -1,0 +1,16 @@
+id: aif-q-0060
+exam: aif-c01
+lang: ja
+scenario: "あるプロンプトはモデルにメールの分類を依頼しており、5件のサンプルメールとそれぞれの正しいカテゴリを含めています。"
+question: "これはどの手法ですか。"
+options:
+  - { id: a, text: "ゼロショットプロンプティング (Zero-shot prompting)" }
+  - { id: b, text: "シングルショットプロンプティング (Single-shot prompting)" }
+  - { id: c, text: "Chain-of-thoughtプロンプティング" }
+  - { id: d, text: "フューショットプロンプティング (Few-shot prompting)" }
+explanation:
+  correct: "プロンプト内に複数の入力と出力の例を含める手法は、フューショットプロンプティングです。"
+  wrong:
+    a: "ゼロショットは例を一切与えません。"
+    b: "シングルショットは例を1つだけ与えます。"
+    c: "Chain-of-thoughtは段階的な推論を求める手法です。"

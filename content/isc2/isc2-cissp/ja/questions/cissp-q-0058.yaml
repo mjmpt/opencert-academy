@@ -1,0 +1,16 @@
+id: cissp-q-0058
+exam: isc2-cissp
+lang: ja
+scenario: "SQLインジェクション攻撃がWebフォームを標的にしています。"
+question: "この攻撃はOSIモデルのどの層で動作しますか。"
+options:
+  - { id: a, text: "レイヤー2" }
+  - { id: b, text: "レイヤー3" }
+  - { id: c, text: "レイヤー7" }
+  - { id: d, text: "レイヤー4" }
+explanation:
+  correct: "インジェクション攻撃はアプリケーション層を標的にします。"
+  wrong:
+    a: "データリンク層の攻撃には、ARPスプーフィングが含まれます。"
+    b: "ネットワーク層の攻撃には、IPスプーフィングが含まれます。"
+    d: "トランスポート層の攻撃には、SYNフラッドが含まれます。"

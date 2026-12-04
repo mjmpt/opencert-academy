@@ -1,0 +1,16 @@
+id: az305-q-0016
+exam: az-305
+lang: ko
+scenario: "한 회사가 SQL Agent 작업, 데이터베이스 간 쿼리, 연결된 서버를 사용하는 SQL Server 데이터베이스를 마이그레이션하려 하며, PaaS를 원합니다."
+question: "어떤 대상이 가장 적합합니까?"
+options:
+  - { id: a, text: "Azure SQL Database 단일 데이터베이스" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+explanation:
+  correct: "SQL Managed Instance는 관리형 서비스로서 SQL Agent와 데이터베이스 간 쿼리를 포함해 SQL Server와 거의 완전히 호환됩니다."
+  wrong:
+    a: "SQL Agent와 데이터베이스 간 쿼리를 지원하지 않습니다."
+    b: "관계형 SQL Server가 아닙니다."
+    d: "다른 데이터베이스 엔진입니다."

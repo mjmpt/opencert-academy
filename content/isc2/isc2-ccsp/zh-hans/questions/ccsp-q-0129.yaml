@@ -1,0 +1,16 @@
+id: ccsp-q-0129
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "随着时间推移，服务器设置逐渐偏离已获批的配置基线，却无人察觉。"
+question: "哪项实践能够检测出这种情况？"
+options:
+  - { id: a, text: "结合已获批基线与自动化漂移检测的配置管理" }
+  - { id: b, text: "每年与管理员开展一次访谈" }
+  - { id: c, text: "每周删除一次日志" }
+  - { id: d, text: "更换更大容量的磁盘" }
+explanation:
+  correct: "配置基线结合自动化比对能够及时发现未经授权或意外的配置更改。"
+  wrong:
+    b: "频率过低且并不可靠。"
+    c: "会清除相关证据。"
+    d: "与此问题无关。"

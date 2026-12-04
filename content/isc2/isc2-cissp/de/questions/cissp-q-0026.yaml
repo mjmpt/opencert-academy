@@ -1,0 +1,16 @@
+id: cissp-q-0026
+exam: isc2-cissp
+lang: de
+scenario: "Nach FIPS 199 hat ein System eine niedrige Auswirkung bei Vertraulichkeit, eine hohe bei Integrität und eine mittlere bei Verfügbarkeit."
+question: "Wie lautet die gesamte Sicherheitskategorie?"
+options:
+  - { id: a, text: "Niedrig (Low)" }
+  - { id: b, text: "Mittel (Moderate)" }
+  - { id: c, text: "Hoch (High)" }
+  - { id: d, text: "Es lässt sich nicht kategorisieren" }
+explanation:
+  correct: "Die High-Water-Mark-Regel übernimmt die höchste Auswirkungsstufe über alle drei Schutzziele hinweg."
+  wrong:
+    a: "Die höchste Auswirkung bestimmt die Kategorie."
+    b: "Die Integrität ist als hoch eingestuft."
+    d: "Doch, es lässt sich kategorisieren."

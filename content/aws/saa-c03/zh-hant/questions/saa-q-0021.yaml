@@ -1,0 +1,16 @@
+id: saa-q-0021
+exam: saa-c03
+lang: zh-hant
+scenario: "一個應用程式需要在兩個區域中建立關聯式資料庫，並具備亞秒級複寫能力，以及在發生區域中斷時將次要區域升級為主資料庫的能力。"
+question: "哪一項解決方案符合需求？"
+options:
+  - { id: a, text: "RDS Multi-AZ" }
+  - { id: b, text: "Amazon Aurora Global Database" }
+  - { id: c, text: "DynamoDB 全域資料表" }
+  - { id: d, text: "將每日夜間快照複製到另一個區域" }
+explanation:
+  correct: "Aurora Global Database 通常以亞秒級延遲跨區域複寫，並支援升級次要區域。"
+  wrong:
+    a: "Multi-AZ 僅限於單一區域內。"
+    c: "那是 NoSQL 資料庫，並非關聯式資料庫。"
+    d: "這會導致 RPO 長達一天。"

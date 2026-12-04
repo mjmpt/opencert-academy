@@ -1,0 +1,31 @@
+id: aif-q-0040
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A document-processing model takes up to 8 minutes per large scanned file. Requests arrive throughout the day, and callers can pick up results later from Amazon S3."
+question: "Which SageMaker AI inference option fits best?"
+options:
+  - { id: a, text: "Real-time inference" }
+  - { id: b, text: "Batch transform" }
+  - { id: c, text: "Serverless inference" }
+  - { id: d, text: "Asynchronous inference" }
+answer: [d]
+explanation:
+  correct: "Asynchronous inference queues requests, handles large payloads and long processing times, and writes results to Amazon S3 for later pickup."
+  wrong:
+    a: "Real-time endpoints suit low-latency responses, not requests that take minutes."
+    b: "Batch transform scores a whole dataset in one job, not individual requests arriving during the day."
+    c: "Serverless inference suits short, intermittent requests; long processing and large payloads fit asynchronous inference better."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+    title: "Asynchronous inference (Amazon SageMaker AI)"
+    checked: 2026-11-24
+    expect: ["asynchronous inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

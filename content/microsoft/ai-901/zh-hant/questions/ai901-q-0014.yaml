@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: zh-hant
+scenario: "一家保險公司希望將掃描表單、損壞照片、語音留言與行車記錄器影片中的理賠編號、日期與金額，擷取成同一種結構化格式。"
+question: "哪一項服務專為涵蓋所有這些內容類型而設計？"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "Azure Vision OCR" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "嵌入模型" }
+explanation:
+  correct: "Content Understanding 會使用結構描述，從文件、圖像、音訊與影片中擷取結構化欄位。"
+  wrong:
+    a: "它只處理音訊。"
+    b: "它能讀取圖像中的文字，但無法跨音訊與影片對應欄位。"
+    d: "嵌入向量支援搜尋，而不是欄位擷取。"

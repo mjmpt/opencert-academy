@@ -1,0 +1,16 @@
+id: aif-q-0065
+exam: aif-c01
+lang: fr
+scenario: "Un jeu de données de réglage fin contient 3 000 réponses du support. Parmi elles, 2 700 portent sur la facturation et seulement 300 couvrent tous les autres sujets réunis. Le modèle affiné est peu performant en dehors de la facturation."
+question: "Quel problème de préparation des données est à l'origine de ce résultat ?"
+options:
+  - { id: a, text: "Le jeu de données n'est pas représentatif ni équilibré entre les sujets" }
+  - { id: b, text: "Le jeu de données est trop volumineux" }
+  - { id: c, text: "Les étiquettes sont manquantes" }
+  - { id: d, text: "Les données ont été chiffrées avec AWS KMS" }
+explanation:
+  correct: "Les données de réglage fin doivent refléter la variété réelle des demandes. Un jeu de données dominé par un seul sujet produit un modèle peu performant sur les autres."
+  wrong:
+    b: "3 000 exemples représentent une taille raisonnable. Le problème vient de la répartition."
+    c: "Les exemples contiennent des réponses : ils sont étiquetés."
+    d: "Le chiffrement au repos n'affecte pas la qualité de l'entraînement."

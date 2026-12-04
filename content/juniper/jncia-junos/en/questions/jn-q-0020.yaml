@@ -1,0 +1,31 @@
+id: jn-q-0020
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to recover a lost root password on a lab router."
+question: "What is required?"
+options:
+  - { id: a, text: "Physical console access to the device" }
+  - { id: b, text: "SNMP write access" }
+  - { id: c, text: "A super-user account on a different router" }
+  - { id: d, text: "Commit confirmed" }
+answer: [a]
+explanation:
+  correct: "Root password recovery uses the console during boot, so physical access is required."
+  wrong:
+    b: "SNMP cannot reset the root password."
+    c: "Accounts are per device."
+    d: "That is unrelated to password recovery."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/recovering-root-password.html
+    title: "Recover the root password (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["root password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

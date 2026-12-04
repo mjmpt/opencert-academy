@@ -1,0 +1,16 @@
+id: az305-q-0036
+exam: az-305
+lang: es
+scenario: "Una capa web en VM debe sobrevivir a la pérdida de un centro de datos completo de la región."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "VM distribuidas entre zonas de disponibilidad detrás de un balanceador de carga Standard con redundancia de zona" }
+  - { id: b, text: "Un conjunto de disponibilidad" }
+  - { id: c, text: "Una VM más grande" }
+  - { id: d, text: "Un grupo de ubicación por proximidad" }
+explanation:
+  correct: "Las zonas de disponibilidad son centros de datos independientes dentro de una región; repartir las VM entre ellas permite sobrevivir a la pérdida de un centro de datos."
+  wrong:
+    b: "Solo protege dentro de un mismo centro de datos."
+    c: "Es un punto único de fallo."
+    d: "Mantiene las VM cerca, no repartidas."

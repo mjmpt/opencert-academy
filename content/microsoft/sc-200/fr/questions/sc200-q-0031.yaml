@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: fr
+scenario: "Microsoft Entra ID Protection classe un utilisateur à risque élevé à cause d'identifiants divulgués et d'ouvertures de session depuis une adresse IP anonyme."
+question: "Quelle est la meilleure première remédiation ?"
+options:
+  - { id: a, text: "Exiger un changement de mot de passe sécurisé et révoquer les sessions, puis confirmer ou rejeter le risque" }
+  - { id: b, text: "L'ignorer, car la MFA est activée" }
+  - { id: c, text: "Supprimer l'utilisateur" }
+  - { id: d, text: "Ajouter l'adresse IP à un workbook" }
+explanation:
+  correct: "Pour une identité compromise, réinitialisez le mot de passe, révoquez les jetons d'actualisation et examinez les détections de risque et les ouvertures de session."
+  wrong:
+    b: "Des identifiants divulgués exigent quand même un changement de mot de passe."
+    c: "Trop radical, et cela gêne l'investigation."
+    d: "Ne remédie à rien."

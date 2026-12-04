@@ -1,0 +1,16 @@
+id: az900-q-0061
+exam: az-900
+lang: ar
+scenario: "يحتاج محلل أمني إلى العثور على كل تسجيل دخول فاشل لمجموعة من الخوادم في الـ 24 ساعة الماضية، مجمعة حسب الحساب. البيانات مبوبة مسبقاً في مساحة عمل Azure Monitor Logs."
+question: "ما هي الأداة التي يجب أن يستخدمها المحلل لكتابة هذا الاستعلام؟"
+options:
+  - { id: a, text: "Log Analytics، باستخدام استعلام Kusto Query Language (KQL)" }
+  - { id: b, text: "حاسبة الأسعار لـ Azure" }
+  - { id: c, text: "خدمة Azure Service Health" }
+  - { id: d, text: "أداة Azure Storage Explorer" }
+explanation:
+  correct: "Log Analytics هي الأداة الموجودة في بوابة Azure لتحرير وتشغيل استعلامات السجل مقابل البيانات في Azure Monitor Logs. تكتب الاستعلامات بلغة KQL."
+  wrong:
+    b: "تقدر حاسبة الأسعار التكاليف ولا يمكنها الاستعلام عن السجلات."
+    c: "تظهر Service Health حوادث Azure وليس أحداث تسجيل الدخول الخاصة بك."
+    d: "تتصفح Storage Explorer حسابات التخزين ولا تشغل استعلامات السجل."

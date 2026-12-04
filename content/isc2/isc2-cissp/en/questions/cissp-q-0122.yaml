@@ -1,0 +1,31 @@
+id: cissp-q-0122
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company moves from running its own CRM on IaaS to a SaaS CRM."
+question: "How does its security responsibility change?"
+options:
+  - { id: a, text: "It becomes responsible for the provider's hardware" }
+  - { id: b, text: "It stops being responsible for its data" }
+  - { id: c, text: "Nothing changes" }
+  - { id: d, text: "It manages less of the stack but stays responsible for data, users and configuration" }
+answer: [d]
+explanation:
+  correct: "In SaaS the provider runs almost everything; the customer still owns data, identities and settings."
+  wrong:
+    a: "The provider runs it."
+    b: "Data remains the customer's responsibility."
+    c: "The split changes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices (NIST)"
+    checked: 2026-11-23
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,9 @@
+{{define "content"}}
+<div class="narrow">
+<h1>{{.Title}}</h1>
+<p>{{.T "mfa.codes_note"}}</p>
+<ul class="codes">{{range .D.codes}}<li><code>{{.}}</code></li>{{end}}</ul>
+<p class="muted small">{{.T "mfa.codes_once"}}</p>
+<p><a class="btn" href="{{.L "/account/"}}">{{.T "mfa.codes_saved"}}</a></p>
+</div>
+{{end}}

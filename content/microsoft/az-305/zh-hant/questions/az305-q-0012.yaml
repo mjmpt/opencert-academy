@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: zh-hant
+scenario: "財務部門需要依成本中心的成本報表，且每個資源都必須帶有 CostCenter 標籤。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "要求各團隊自行新增標籤" }
+  - { id: b, text: "資源鎖定" }
+  - { id: c, text: "要求或繼承 CostCenter 標籤的 Azure Policy，並以標籤分組檢視成本分析" }
+  - { id: d, text: "僅為每個成本中心建立一個獨立的訂閱" }
+explanation:
+  correct: "Azure Policy 可以拒絕缺少標籤的資源，或從資源群組繼承標籤，而 Cost Management 可依標籤分組成本。"
+  wrong:
+    a: "這並不會被強制執行。"
+    b: "用於防止刪除，無法防止缺少標籤。"
+    d: "可行，但無法強制資源必須有標籤。"

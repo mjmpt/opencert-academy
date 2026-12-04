@@ -1,0 +1,31 @@
+id: ccna-q-0024
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ping on an IOS router returns a row of periods (.....)."
+question: "What does this mean?"
+options:
+  - { id: a, text: "All replies were received" }
+  - { id: b, text: "The requests timed out" }
+  - { id: c, text: "The destination sent unreachable messages" }
+  - { id: d, text: "The packets were too large" }
+answer: [b]
+explanation:
+  correct: "A period means no reply arrived before the timeout."
+  wrong:
+    a: "That shows as exclamation marks."
+    c: "That shows as U."
+    d: "That shows as M or other codes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

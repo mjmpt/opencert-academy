@@ -1,0 +1,31 @@
+id: cysa-q-0016
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI assistant in the SIEM summarizes an incident and names a host that does not exist in the asset inventory."
+question: "What is the correct response?"
+options:
+  - { id: a, text: "Add the host name to the inventory" }
+  - { id: b, text: "Disable all AI features permanently" }
+  - { id: c, text: "Trust the summary because it came from the SIEM vendor" }
+  - { id: d, text: "Treat AI output as a draft and verify it against the source logs before acting" }
+answer: [d]
+explanation:
+  correct: "AI models can produce confident but wrong statements (hallucinations). Analysts keep a human in the loop and check AI output against evidence."
+  wrong:
+    a: "The host does not exist."
+    b: "Overreaction; the tool still saves time when verified."
+    c: "Vendor origin does not prevent errors."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-23
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

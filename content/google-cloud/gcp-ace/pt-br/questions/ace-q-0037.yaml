@@ -1,0 +1,16 @@
+id: ace-q-0037
+exam: gcp-ace
+lang: pt-br
+scenario: "Auditores perguntam quem mudou as políticas do IAM de um projeto nos últimos meses."
+question: "Quais logs contêm essa informação?"
+options:
+  - { id: a, text: "Logs de auditoria de Data Access" }
+  - { id: b, text: "VPC Flow Logs" }
+  - { id: c, text: "Firewall Rules Logging" }
+  - { id: d, text: "Logs de auditoria de Admin Activity" }
+explanation:
+  correct: "Os logs de auditoria de Admin Activity registram mudanças de configuração, como atualizações de política do IAM, e estão sempre ativados."
+  wrong:
+    a: "Eles registram leituras e gravações de dados."
+    b: "Eles registram fluxos de rede."
+    c: "Registra correspondências de firewall."

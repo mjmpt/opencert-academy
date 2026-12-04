@@ -1,0 +1,16 @@
+id: netp-q-0078
+exam: netplus
+lang: es
+scenario: "Los ingenieros deben seguir accediendo a las consolas de los dispositivos cuando la red de producción está caída."
+question: "¿Qué debe implementarse?"
+options:
+  - { id: a, text: "Gestión en banda por la VLAN de producción" }
+  - { id: b, text: "Acceso por Telnet" }
+  - { id: c, text: "Gestión fuera de banda con servidores de consola en una ruta separada" }
+  - { id: d, text: "Traps de SNMP" }
+explanation:
+  correct: "La gestión fuera de banda usa una ruta separada, así que el acceso sigue disponible durante las caídas de producción."
+  wrong:
+    a: "Falla junto con la red."
+    b: "Es inseguro y además es en banda."
+    d: "Solo envía alertas."

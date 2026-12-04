@@ -1,0 +1,31 @@
+id: aplus-q-0121
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An office wants Wi-Fi access removed automatically when a staff account is disabled."
+question: "Which configuration fits?"
+options:
+  - { id: a, text: "WPA2-Personal with a shared passphrase" }
+  - { id: b, text: "Open network with captive portal" }
+  - { id: c, text: "WPA3-Enterprise with 802.1X and RADIUS" }
+  - { id: d, text: "WEP with MAC filtering" }
+answer: [c]
+explanation:
+  correct: "Enterprise mode authenticates each user against the directory."
+  wrong:
+    a: "Shared password."
+    b: "Not tied to accounts."
+    d: "Insecure."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security, WPA3 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

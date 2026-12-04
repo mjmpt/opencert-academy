@@ -1,0 +1,31 @@
+id: cc-q-0017
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A file server stores data on a RAID 5 array. The administrator says no backups are needed because RAID keeps copies."
+question: "Why is this wrong?"
+options:
+  - { id: a, text: "RAID 5 cannot survive any disk failure" }
+  - { id: b, text: "RAID only works with cloud storage" }
+  - { id: c, text: "RAID copies deletions and ransomware encryption to every disk" }
+  - { id: d, text: "RAID is slower than backups" }
+answer: [c]
+explanation:
+  correct: "RAID protects against hardware failure, not against deleted, corrupted or encrypted data. Separate backups are still needed."
+  wrong:
+    a: "RAID 5 survives one disk failure."
+    b: "RAID is local disk technology."
+    d: "Speed is not the issue."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/high_availability
+    title: "High availability (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pca-q-0034
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Dataflow pipeline runs with the default Compute Engine service account that has the Editor role."
+question: "What should the architect change?"
+options:
+  - { id: a, text: "Use a dedicated service account with only the roles the pipeline needs" }
+  - { id: b, text: "Give the default account Owner" }
+  - { id: c, text: "Use a user's personal account" }
+  - { id: d, text: "Nothing" }
+answer: [a]
+explanation:
+  correct: "Each workload should run as its own least-privilege service account."
+  wrong:
+    b: "More privilege."
+    c: "Not appropriate."
+    d: "Violates least privilege."
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview"
+    checked: 2026-11-24
+    expect: ["iam"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

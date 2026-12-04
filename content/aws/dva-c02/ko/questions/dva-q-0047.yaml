@@ -1,0 +1,16 @@
+id: dva-q-0047
+exam: dva-c02
+lang: ko
+scenario: "팀이 컨테이너 이미지를 Lambda에 배포하며 릴리스 태그가 항상 동일한 이미지를 가리키도록 보장하고자 합니다."
+question: "어떤 ECR 설정이 도움이 됩니까?"
+options:
+  - { id: a, text: "푸시 시 이미지 검사(scanning)" }
+  - { id: b, text: "수명 주기 정책(lifecycle policy)" }
+  - { id: c, text: "태그 불변성(tag immutability)" }
+  - { id: d, text: "교차 리전 복제(cross-Region replication)" }
+explanation:
+  correct: "태그 불변성을 사용하면 푸시된 태그를 덮어쓸 수 없으므로 태그가 항상 하나의 이미지에 매핑됩니다."
+  wrong:
+    a: "취약성을 찾지만 태그를 보호하지는 않습니다."
+    b: "오래된 이미지를 삭제합니다."
+    d: "이미지를 다른 리전으로 복사합니다."

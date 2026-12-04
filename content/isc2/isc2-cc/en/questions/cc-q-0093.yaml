@@ -1,0 +1,31 @@
+id: cc-q-0093
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One person can create a supplier, enter invoices and approve payments."
+question: "Which principle is missing?"
+options:
+  - { id: a, text: "Separation of duties" }
+  - { id: b, text: "Need to know" }
+  - { id: c, text: "Defense in depth" }
+  - { id: d, text: "Data minimization" }
+answer: [a]
+explanation:
+  correct: "Separation of duties splits critical tasks so fraud needs collusion."
+  wrong:
+    b: "About information access."
+    c: "About layered controls."
+    d: "Privacy principle."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["separation of duty"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

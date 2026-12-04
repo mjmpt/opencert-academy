@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: pt-br
+scenario: "Um cliente de chat precisa chamar uma implantação do Foundry sem guardar chaves de API."
+question: "Qual abordagem atende?"
+options:
+  - { id: a, text: "Escrever a chave direto no código-fonte" }
+  - { id: b, text: "Usar o DefaultAzureCredential com uma managed identity que tenha uma função no projeto" }
+  - { id: c, text: "Enviar a chave por email aos desenvolvedores" }
+  - { id: d, text: "Guardar a chave em um repositório público" }
+explanation:
+  correct: "O Entra ID com managed identities elimina a necessidade de chaves."
+  wrong:
+    a: "Inseguro."
+    c: "Inseguro."
+    d: "Inseguro."

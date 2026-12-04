@@ -1,0 +1,16 @@
+id: az305-q-0001
+exam: az-305
+lang: de
+scenario: "Ein Unternehmen hat 30 Abonnements. Die Sicherheitsabteilung möchte alle Protokolle der Anmeldungen von VMs, Firewalls und Entra ID an einem Ort für KQL-Abfragen und Warnungen haben und ein Jahr lang aufbewahren."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Ein Speicherkonto pro Abonnement" }
+  - { id: b, text: "Ein zentraler Log-Analytics-Workspace, an den Diagnoseeinstellungen und Datensammlungsregeln senden" }
+  - { id: c, text: "Ein Event Hub pro Ressource" }
+  - { id: d, text: "Nur Azure-Monitor-Metriken" }
+explanation:
+  correct: "Ein zentraler Log-Analytics-Workspace bietet einen Ort, an dem Sie mit KQL abfragen und alarmieren können. Die Aufbewahrung lässt sich pro Tabelle festlegen."
+  wrong:
+    a: "Speicher ist günstig, aber mit KQL-Warnungen nicht abfragbar."
+    c: "Event Hubs streamen Daten. Sie speichern sie nicht für Abfragen."
+    d: "Metriken enthalten keine Protokolldatensätze."

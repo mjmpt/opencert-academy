@@ -1,0 +1,16 @@
+id: cissp-q-0159
+exam: isc2-cissp
+lang: zh-hans
+scenario: "访问患者病历必须取决于用户所在的部门、患者所在的病房、轮班时间以及设备是否受管理。"
+question: "哪种模型最能处理这些组合条件？"
+options:
+  - { id: a, text: "自主访问控制" }
+  - { id: b, text: "仅基于角色的访问控制" }
+  - { id: c, text: "基于属性的访问控制（ABAC）" }
+  - { id: d, text: "仅使用标签的强制访问控制" }
+explanation:
+  correct: "ABAC 在请求发生时，依据策略规则评估主体、客体、操作和环境的属性。"
+  wrong:
+    a: "由所有者临时授予访问权限。"
+    b: "角色难以方便地表达时间和设备条件。"
+    d: "标签无法涵盖轮班和设备。"

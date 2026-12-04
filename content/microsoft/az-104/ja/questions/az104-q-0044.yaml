@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: ja
+scenario: "Standard Load Balancer の背後にある 3 台の VM のうち 1 台がトラフィックをまったく受信していません。他の VM は動作しています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "ロード バランサーが Basic SKU である" }
+  - { id: b, text: "VM に CanNotDelete ロックがある" }
+  - { id: c, text: "フロントエンド IP がプライベートである" }
+  - { id: d, text: "VM が正常性プローブに失敗している" }
+explanation:
+  correct: "正常性プローブに失敗したインスタンスはローテーションから除外されます。プローブのポートやパス、および NSG ルールを確認してください。"
+  wrong:
+    a: "SKU は Standard です。"
+    b: "ロックはトラフィックに影響しません。"
+    c: "その場合はすべての VM に影響します。"

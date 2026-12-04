@@ -1,0 +1,16 @@
+id: a85-q-0038
+exam: hpe6-a85
+lang: es
+scenario: "El HLD indica \"802.1X para dispositivos del personal\", pero no dice qué ocurre si RADIUS está caído."
+question: "¿Qué debe hacer el ingeniero de implementación?"
+options:
+  - { id: a, text: "Asumir acceso completo en caso de fallo" }
+  - { id: b, text: "Bloquear todo acceso en caso de fallo" }
+  - { id: c, text: "Plantearlo al arquitecto como una brecha antes de empezar el trabajo" }
+  - { id: d, text: "Ignorarlo hasta la puesta en marcha" }
+explanation:
+  correct: "Las brechas en el HLD se aclaran con el arquitecto antes del LLD."
+  wrong:
+    a: "Decisión de seguridad no aprobada."
+    b: "También es una decisión no aprobada."
+    d: "Demasiado tarde."

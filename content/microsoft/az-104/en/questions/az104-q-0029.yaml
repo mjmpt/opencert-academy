@@ -1,0 +1,31 @@
+id: az104-q-0029
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web application on VMs must add instances automatically when average CPU is high and remove them when load drops."
+question: "What should be used?"
+options:
+  - { id: a, text: "Availability sets" }
+  - { id: b, text: "Virtual Machine Scale Sets with autoscale rules" }
+  - { id: c, text: "Resource locks" }
+  - { id: d, text: "Azure Bastion" }
+answer: [b]
+explanation:
+  correct: "Scale sets manage groups of identical VMs and autoscale on metrics or schedules."
+  wrong:
+    a: "No autoscaling."
+    c: "Prevent changes."
+    d: "Remote access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+    title: "What are Virtual Machine Scale Sets? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["scale set"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

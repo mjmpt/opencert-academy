@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: zh-hant
+scenario: "所有訂用帳戶中的資源都只能建立在西歐與北歐。"
+question: "應該使用什麼？"
+options:
+  - { id: a, text: "資源鎖定" }
+  - { id: b, text: "標籤" }
+  - { id: c, text: "RBAC 角色" }
+  - { id: d, text: "在管理群組上指派「允許的位置」原則，並使用 Deny 效果" }
+explanation:
+  correct: "使用 Deny 的 Azure Policy 會在指派的範圍內阻止建立不合規的資源。"
+  wrong:
+    a: "用於防止變更或刪除，而不是位置規則。"
+    b: "只是標籤，無法阻止建立資源。"
+    c: "控制誰可以執行動作，而不是控制資源位於哪裡。"

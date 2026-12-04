@@ -1,0 +1,31 @@
+id: ccna-q-0105
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An A record was changed at 09:00. At 15:00 some users still resolve the old address. The old record had a TTL of 86,400 seconds."
+question: "What explains this?"
+options:
+  - { id: a, text: "Resolvers and clients may cache the old answer until its TTL of one day expires" }
+  - { id: b, text: "A records cannot be changed during business hours" }
+  - { id: c, text: "The PTR record overrides the A record" }
+  - { id: d, text: "The CNAME must be deleted first" }
+answer: [a]
+explanation:
+  correct: "Cached answers stay valid until their TTL runs out. Lowering the TTL before a planned change shortens this window."
+  wrong:
+    b: "No such rule."
+    c: "PTR is for reverse lookups."
+    d: "Not related."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain Names: Implementation and Specification"
+    checked: 2026-11-25
+    expect: ["CNAME"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

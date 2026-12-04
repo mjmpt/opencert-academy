@@ -1,0 +1,16 @@
+id: aplus-q-0163
+exam: aplus
+lang: de
+scenario: "Ein Techniker aktualisiert um 11:00 Uhr ohne Genehmigung die Firmware des Core-Switches, woraufhin die Telefone ausfallen."
+question: "Welcher Prozess wurde übersprungen?"
+options:
+  - { id: a, text: "Anlagenverwaltung" }
+  - { id: b, text: "Sicherungsrotation" }
+  - { id: c, text: "Change Management" }
+  - { id: d, text: "Datenvernichtung" }
+explanation:
+  correct: "Änderungen erfordern Genehmigung, Planung und einen Rollback-Plan."
+  wrong:
+    a: "Nicht das Problem."
+    b: "Nicht das Problem."
+    d: "Unrelevant."

@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: pt-br
+scenario: "Ninguém sabe quais servidores locais se comunicam entre si, e a equipe precisa agrupá-los em ondas de migração."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Descoberta do Azure Migrate com análise de dependências" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Network Watcher no ambiente local" }
+  - { id: d, text: "Adivinhar pelos nomes dos servidores" }
+explanation:
+  correct: "O Azure Migrate descobre os servidores e mapeia as dependências, para que os servidores relacionados sejam migrados juntos."
+  wrong:
+    b: "Atua sobre recursos do Azure."
+    c: "O Network Watcher funciona dentro do Azure."
+    d: "Não é confiável."

@@ -1,0 +1,19 @@
+id: az900-q-0025
+exam: az-900
+lang: id
+scenario: >
+  VM dalam virtual network harus menjangkau Azure SQL database. Keamanan mengharuskan lalu lintas tidak pernah menggunakan alamat IP publik dan akses publik ke database dapat dimatikan.
+question: >
+  Apa yang harus ditambahkan oleh tim?
+options:
+  - { id: a, text: "Private endpoint untuk database di dalam virtual network" }
+  - { id: b, text: "Alamat IP publik pada setiap VM" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Virtual network kedua dengan peering" }
+explanation:
+  correct: >
+    Private endpoint memberi database alamat IP privat di dalam VNet melalui Azure Private Link. Lalu lintas tetap berada di jaringan Microsoft dan akses publik dapat dinonaktifkan.
+  wrong:
+    b: Alamat IP publik pada VM akan menambah paparan internet, bertolak belakang dengan persyaratan.
+    c: Azure DNS menghosting zona DNS; ini tidak membuat jalur privat ke database.
+    d: Peering menghubungkan dua virtual network. Ini tidak memberi database PaaS alamat privat.

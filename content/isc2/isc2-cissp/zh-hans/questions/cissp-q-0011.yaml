@@ -1,0 +1,16 @@
+id: cissp-q-0011
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一份文件规定：“所有笔记本电脑必须使用全盘加密。”另一份文件规定：“通过终端工具使用 AES-256、TPM 和 PIN。”"
+question: "这两份文件分别是什么？"
+options:
+  - { id: a, text: "指南和程序" }
+  - { id: b, text: "程序和政策" }
+  - { id: c, text: "基线和指南" }
+  - { id: d, text: "政策声明和标准" }
+explanation:
+  correct: "政策阐明高层次的强制性意图；标准则规定为实现该意图而必须采用的具体技术或设置。"
+  wrong:
+    a: "第一份文件具有强制性，因此不是指南。"
+    b: "顺序颠倒了。"
+    c: "两者都不符合。"

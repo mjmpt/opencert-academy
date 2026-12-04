@@ -1,0 +1,16 @@
+id: az900-q-0066
+exam: az-900
+lang: zh-hans
+scenario: "一家银行在自己的数据中心保留核心系统，并在 Azure 中运行其公共网站，两者相互连接。"
+question: "这是哪种云模型？"
+options:
+  - { id: a, text: "混合云" }
+  - { id: b, text: "仅公共云" }
+  - { id: c, text: "仅私有云" }
+  - { id: d, text: "社区云" }
+explanation:
+  correct: "混合云结合了协同工作的公共和私有环境。"
+  wrong:
+    b: "资产的一部分位于本地。"
+    c: "网站运行在公共云中。"
+    d: "由具有共同需求的组织共享，此处未描述。"

@@ -1,0 +1,16 @@
+id: netp-q-0078
+exam: netplus
+lang: de
+scenario: "Techniker müssen Gerätekonsolen weiterhin erreichen können, wenn das Produktivnetz ausgefallen ist."
+question: "Was sollte implementiert werden?"
+options:
+  - { id: a, text: "In-Band-Management über das Produktiv-VLAN" }
+  - { id: b, text: "Telnet-Zugriff" }
+  - { id: c, text: "Out-of-Band-Management mit Konsolenservern über einen getrennten Pfad" }
+  - { id: d, text: "SNMP-Traps" }
+explanation:
+  correct: "Out-of-Band-Management nutzt einen getrennten Pfad, sodass der Zugriff Ausfälle des Produktivnetzes übersteht."
+  wrong:
+    a: "Fällt zusammen mit dem Netzwerk aus."
+    b: "Unsicher und weiterhin In-Band."
+    d: "Nur Warnmeldungen."

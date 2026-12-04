@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: id
+scenario: "Seorang pengguna menempelkan dokumen yang sangat panjang ke dalam obrolan dan model mengabaikan bab-bab pertama."
+question: "Apa alasan yang paling mungkin?"
+options:
+  - { id: a, text: "Input melebihi konteks window model, sehingga teks awal terpotong" }
+  - { id: b, text: "Model sedang offline" }
+  - { id: c, text: "Temperatur diatur ke nol" }
+  - { id: d, text: "Model tidak memiliki embedding" }
+explanation:
+  correct: "Konteks window membatasi jumlah token yang dapat dipertimbangkan oleh model sekaligus."
+  wrong:
+    b: "Model tersebut menjawab."
+    c: "Tidak menghilangkan teks."
+    d: "Semua model menggunakannya secara internal."

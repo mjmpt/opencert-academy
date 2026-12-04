@@ -1,0 +1,16 @@
+id: az900-q-0105
+exam: az-900
+lang: zh-hant
+scenario: "當 CPU 使用率高時，網頁層必須自動新增虛擬機器，並在 CPU 下降時移除它們，且必須使用完全相同的虛擬機器。"
+question: "應該使用什麼？"
+options:
+  - { id: a, text: "可用性設定集 (Availability set)" }
+  - { id: b, text: "虛擬機器擴展集 (Virtual Machine Scale Sets)" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "單一較大的虛擬機器" }
+explanation:
+  correct: "擴展集可管理一組相同且經過負載平衡的虛擬機器，並能自動進行擴展。"
+  wrong:
+    a: "用來散布虛擬機器，不會自動擴展。"
+    c: "用於使用者的桌面。"
+    d: "沒有水平均勻擴展能力。"

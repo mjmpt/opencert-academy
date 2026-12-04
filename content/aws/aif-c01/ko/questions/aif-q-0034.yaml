@@ -1,0 +1,16 @@
+id: aif-q-0034
+exam: aif-c01
+lang: ko
+scenario: "팀은 수천 개의 S3 문서로 지식 기반을 만들기 전에, 개인 데이터가 들어 있는 파일을 찾으려고 합니다."
+question: "어떤 서비스가 도움이 됩니까?"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+explanation:
+  correct: "Amazon Macie는 Amazon S3에 있는 개인 정보 같은 민감한 데이터를 찾아냅니다."
+  wrong:
+    a: "Lex는 챗봇을 만듭니다."
+    b: "Trusted Advisor는 모범 사례를 점검합니다."
+    d: "Rekognition은 이미지를 분석합니다."

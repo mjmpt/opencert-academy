@@ -1,0 +1,31 @@
+id: aplus-q-0115
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.11]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Linux script fails with \"Permission denied\" when run as ./build.sh."
+question: "Which command fixes it for the owner?"
+options:
+  - { id: a, text: "grep build.sh" }
+  - { id: b, text: "df -h" }
+  - { id: c, text: "ps aux" }
+  - { id: d, text: "chmod u+x build.sh" }
+answer: [d]
+explanation:
+  correct: "The script needs the execute permission."
+  wrong:
+    a: "Searches text."
+    b: "Disk space."
+    c: "Processes."
+sources:
+  - url: https://www.man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["chmod"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

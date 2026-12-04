@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: ko
+scenario: "웹 서버는 포트 1433으로 데이터베이스 서버에 접근해야 하며, 새 서버가 자주 추가됩니다. 팀은 IP 주소 없이 규칙을 만들고 싶어 합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "서비스 엔드포인트" }
+  - { id: b, text: "NSG 규칙에서 참조하는 애플리케이션 보안 그룹" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "공용 로드 밸런서" }
+explanation:
+  correct: "ASG는 NIC를 역할별로 묶으므로, NSG 규칙이 IP 주소 대신 역할을 참조할 수 있습니다."
+  wrong:
+    a: "PaaS 액세스를 위한 기능입니다."
+    c: "이름 확인을 위한 서비스입니다."
+    d: "트래픽을 분산합니다."

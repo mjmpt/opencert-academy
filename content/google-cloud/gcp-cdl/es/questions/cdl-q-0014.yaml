@@ -1,0 +1,16 @@
+id: cdl-q-0014
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa quiere que los usuarios de negocio exploren datos y creen paneles por su cuenta, con métricas definidas una vez para que todos los informes coincidan."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Dataflow" }
+  - { id: c, text: "Looker" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "Looker es la plataforma de BI de Google Cloud. Su modelo semántico define las métricas una vez, y los usuarios exploran y crean paneles sin escribir SQL."
+  wrong:
+    a: "Pub/Sub recibe eventos; no ofrece paneles."
+    b: "Dataflow procesa datos en canalizaciones."
+    d: "Cloud Storage guarda objetos."

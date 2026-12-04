@@ -1,0 +1,16 @@
+id: clf-q-0080
+exam: clf-c02
+lang: ko
+scenario: "회사는 전화 장비를 구매하지 않고, 사용한 만큼 비용을 내는 음성 및 채팅용 클라우드 콜센터를 원합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+explanation:
+  correct: "Amazon Connect는 사용량 기반 요금을 적용하는 음성 및 채팅용 클라우드 콜센터입니다."
+  wrong:
+    a: "WorkSpaces는 가상 데스크톱 서비스입니다."
+    b: "IoT Core는 기기를 클라우드에 연결합니다."
+    d: "EventBridge는 이벤트를 라우팅합니다."

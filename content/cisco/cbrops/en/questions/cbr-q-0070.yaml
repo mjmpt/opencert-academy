@@ -1,0 +1,31 @@
+id: cbr-q-0070
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sensor connected to a switch SPAN port misses packets during peak hours and never shows malformed frames."
+question: "What would improve capture quality?"
+options:
+  - { id: a, text: "Moving the sensor inline as an IPS" }
+  - { id: b, text: "Lowering the IDS signature count" }
+  - { id: c, text: "Replacing the SPAN port with a hardware network tap" }
+  - { id: d, text: "Enabling NetFlow sampling" }
+answer: [c]
+explanation:
+  correct: "Hardware taps copy all frames, including errors, without dropping under load, unlike SPAN ports."
+  wrong:
+    a: "That changes the design and adds outage risk."
+    b: "That does not fix the copy."
+    d: "Sampling reduces data."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/intrusion_prevention_system
+    title: "Intrusion prevention system (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["intrusion prevention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

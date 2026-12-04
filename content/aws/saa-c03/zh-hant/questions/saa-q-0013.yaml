@@ -1,0 +1,16 @@
+id: saa-q-0013
+exam: saa-c03
+lang: zh-hant
+scenario: "一家公司需要單一位置來為 EC2、EBS、RDS、DynamoDB 與 EFS 定義備份排程與保留期限，並將複本傳送至另一個區域。"
+question: "哪一項服務最合適？"
+options:
+  - { id: a, text: "Amazon S3 跨區域複寫" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "僅使用 Amazon Data Lifecycle Manager" }
+  - { id: d, text: "AWS DataSync" }
+explanation:
+  correct: "AWS Backup 可跨多項服務集中管理備份計畫，包括跨區域與跨帳戶複本及保留管理。"
+  wrong:
+    a: "這僅涵蓋 S3 物件。"
+    c: "DLM 僅涵蓋 EBS 快照與 AMI，並非所有服務。"
+    d: "DataSync 用於傳輸資料，並非備份原則管理員。"

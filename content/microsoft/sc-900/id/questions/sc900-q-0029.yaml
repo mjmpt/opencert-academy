@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: id
+scenario: "Perusahaan ingin agar tautan berbahaya dalam email ditulis ulang dan diperiksa saat pengguna mengkliknya."
+question: "Produk manakah yang menyediakan fitur ini?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Safe Links di Defender for Office 365 memeriksa URL pada saat diklik."
+  wrong:
+    a: "Memantau Active Directory."
+    c: "Menemukan kelemahan perangkat lunak."
+    d: "Penyaringan jaringan."

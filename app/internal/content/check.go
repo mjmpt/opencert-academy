@@ -1,0 +1,415 @@
+package content
+
+import (
+	"context"
+	"fmt"
+	"html"
+	"io"
+	"net/http"
+	"net/url"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+// AllowedSourceDomains are the vendor and standards domains a source URL may use.
+// A subdomain of any entry is also accepted.
+var AllowedSourceDomains = []string{
+	"learn.microsoft.com", "azure.microsoft.com", "microsoft.com",
+	"aws.amazon.com", "docs.aws.amazon.com",
+	"cloud.google.com", "services.google.com", "support.google.com",
+	"cisco.com",
+	"juniper.net",
+	"hpe.com", "arubanetworks.com",
+	"comptia.org",
+	// ieee802.org is the IEEE 802 LAN/MAN standards committee site (working group pages).
+	"rfc-editor.org", "datatracker.ietf.org", "nist.gov", "ieee.org", "ieee802.org",
+	// Public security standards bodies and government guidance used by the Security+ track.
+	"owasp.org", "mitre.org", "cisa.gov", "first.org",
+	// Tool and industry-alliance documentation used by the CCNA track (cisco.com refuses automated link checks).
+	"ansible.com", "wi-fi.org",
+	// Security certification bodies and public frameworks used by the ISC2 and CyberOps tracks.
+	"isc2.org", "cisecurity.org", "pcisecuritystandards.org", "europa.eu",
+	// Vendor docs for Kubernetes and Linux tools cited by cloud administrator tracks.
+	"kubernetes.io", "terraform.io", "hashicorp.com",
+	// Official documentation of the analysis tools and Linux interfaces taught by the CyberOps track
+	// (Linux man-pages project, Wireshark user guide, tcpdump manual).
+	"man7.org", "wireshark.org", "tcpdump.org",
+	// Operating system, device and standards docs for the CompTIA A+ and Network+ tracks,
+	// and cloud security frameworks for ISC2 CCSP.
+	"support.apple.com", "ubuntu.com", "kernel.org", "android.com", "usb.org", "bluetooth.com",
+	"cloudsecurityalliance.org", "iso.org",
+}
+
+// ContentLanguages are the languages a content file may be written in. Course
+// content exists only in languages the certifying vendor offers the exam in,
+// so this list grows with the vendors' published exam languages, not with the
+// site's UI languages (Hindi, Bengali and Urdu are UI only).
+var ContentLanguages = map[string]bool{
+	"en": true, "pt-br": true, "es": true,
+	"ja": true, "zh-hans": true, "zh-hant": true, "ko": true,
+	"de": true, "fr": true, "id": true, "ar": true, "it": true, "ru": true,
+}
+
+// LangOrder is the display order of languages (same as the site's language
+// menu), used when listing which languages a course is available in.
+var LangOrder = []string{"en", "zh-hans", "zh-hant", "hi", "es", "ar", "fr", "bn", "pt-br", "ru", "ur", "ja", "ko", "de", "id", "it"}
+
+var validStatus = map[string]bool{"draft": true, "in-review": true, "published": true, "needs-recheck": true, "retired": true}
+var validTypes = map[string]bool{"single": true, "multi": true}
+
+// Problem is one rule broken by one file.
+type Problem struct {
+	Path string
+	Msg  string
+	// Warn marks a finding that needs a person to look at it but is not a
+	// content error, such as a source behind a bot challenge.
+	Warn bool
+}
+
+func (p Problem) String() string {
+	if p.Warn {
+		return p.Path + ": warning: " + p.Msg
+	}
+	return p.Path + ": " + p.Msg
+}
+
+// Check applies the publishing rules from docs/content-accuracy.md.
+func (lib *Library) Check() []Problem {
+	var out []Problem
+	add := func(path, format string, a ...any) {
+		out = append(out, Problem{Path: path, Msg: fmt.Sprintf(format, a...)})
+	}
+
+	seen := map[string]string{}
+	common := func(path, kind, id, exam, version, lang, status, origin string, objs []string, srcs []Source, rv Review) {
+		key := kind + "|" + id + "|" + lang
+		if prev, ok := seen[key]; ok {
+			add(path, "duplicate %s id %q for lang %s (also in %s)", kind, id, lang, prev)
+		}
+		seen[key] = path
+		if id == "" {
+			add(path, "missing id")
+		}
+		e := lib.Exam(exam)
+		if e == nil {
+			add(path, "exam %q is not in the registry", exam)
+		} else if version != e.Version {
+			add(path, "exam_version %q does not match the registry (%q)", version, e.Version)
+		}
+		if !ContentLanguages[lang] {
+			add(path, "lang %q is not a content language", lang)
+		} else if e != nil && len(e.ExamLanguages) > 0 && !e.OffersLang(lang) {
+			add(path, "lang %q is not offered for exam %q in the registry", lang, exam)
+		}
+		if dirLang := contentPathLang(path); dirLang != "" && e != nil && len(e.ExamLanguages) > 0 && dirLang != lang && !e.OffersLang(dirLang) {
+			add(path, "content language directory %q is not offered for exam %q in the registry", dirLang, exam)
+		}
+		if !validStatus[status] {
+			add(path, "status %q is not valid", status)
+		}
+		if origin != "human" && origin != "ai-draft" {
+			add(path, "origin must be human or ai-draft, got %q", origin)
+		}
+		if len(objs) == 0 {
+			add(path, "needs at least one objective_id")
+		}
+		for _, o := range objs {
+			ref, ok := lib.objectives[o]
+			if !ok {
+				add(path, "objective %q is not in the registry", o)
+			} else if ref.Exam != exam {
+				add(path, "objective %q belongs to exam %s, not %s", o, ref.Exam, exam)
+			}
+		}
+		if len(srcs) == 0 {
+			add(path, "needs at least one source")
+		}
+		for _, s := range srcs {
+			if msg := checkSourceURL(s.URL); msg != "" {
+				add(path, "source %q: %s", s.URL, msg)
+			}
+			if strings.TrimSpace(s.Title) == "" {
+				add(path, "source %q has no title", s.URL)
+			}
+			if _, err := time.Parse("2006-01-02", string(s.Checked)); err != nil {
+				add(path, "source %q: checked must be a YYYY-MM-DD date", s.URL)
+			}
+		}
+		if status == "published" {
+			if rv.Expert.By == "" || rv.Second.By == "" {
+				add(path, "published items need an expert and a second reviewer")
+			} else if strings.EqualFold(rv.Expert.By, rv.Second.By) {
+				add(path, "expert and second reviewer must be different people")
+			}
+		}
+	}
+
+	for _, l := range lib.Lessons {
+		common(l.Path, "lesson", l.ID, l.Exam, l.ExamVersion, l.Lang, l.Status, l.Origin, l.ObjectiveIDs, l.Sources, l.Review)
+		if strings.TrimSpace(l.Title) == "" {
+			add(l.Path, "missing title")
+		}
+	}
+
+	for _, q := range lib.Questions {
+		common(q.Path, "question", q.ID, q.Exam, q.ExamVersion, q.Lang, q.Status, q.Origin, q.ObjectiveIDs, q.Sources, q.Review)
+		if !validTypes[q.Type] {
+			add(q.Path, "type %q is not supported yet (single, multi)", q.Type)
+		}
+		if q.Question == "" {
+			add(q.Path, "missing question text")
+		}
+		opts := map[string]bool{}
+		for _, o := range q.Options {
+			if o.ID == "" || strings.TrimSpace(o.Text) == "" {
+				add(q.Path, "option with empty id or text")
+			}
+			if opts[o.ID] {
+				add(q.Path, "duplicate option id %q", o.ID)
+			}
+			opts[o.ID] = true
+		}
+		if len(q.Options) < 3 {
+			add(q.Path, "needs at least three options")
+		}
+		if len(q.Answer) == 0 {
+			add(q.Path, "missing answer")
+		}
+		if q.Type == "single" && len(q.Answer) != 1 {
+			add(q.Path, "single-answer item has %d answers", len(q.Answer))
+		}
+		if q.Type == "multi" && len(q.Answer) < 2 {
+			add(q.Path, "multi-answer item needs two or more answers")
+		}
+		correct := map[string]bool{}
+		for _, a := range q.Answer {
+			if !opts[a] {
+				add(q.Path, "answer %q is not an option", a)
+			}
+			correct[a] = true
+		}
+		if q.Explanation.Correct == "" {
+			add(q.Path, "missing explanation for the correct answer")
+		}
+		for id := range opts {
+			if !correct[id] && strings.TrimSpace(q.Explanation.Wrong[id]) == "" {
+				add(q.Path, "wrong option %q has no explanation", id)
+			}
+		}
+	}
+	// A translation must keep the English item's option IDs and answer, because
+	// scoring always uses the English answer key.
+	for _, q := range lib.Questions {
+		if q.Lang == "en" {
+			continue
+		}
+		base := lib.Question(q.ID, "en")
+		if base == nil || base.Lang != "en" {
+			add(q.Path, "translation has no English item with id %q", q.ID)
+			continue
+		}
+		if !sameIDs(optionIDs(q.Options), optionIDs(base.Options)) || !sameIDs(q.Answer, base.Answer) {
+			add(q.Path, "translation options or answer differ from %s", base.Path)
+		}
+	}
+	for _, l := range lib.Lessons {
+		if l.Lang != "en" {
+			if base := lib.Lesson(l.Exam, l.ID, "en"); base == nil || base.Lang != "en" {
+				add(l.Path, "translation has no English lesson with id %q", l.ID)
+			}
+		}
+	}
+	lib.checkIntros(add)
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Path < out[j].Path })
+	return out
+}
+
+func optionIDs(opts []Option) []string {
+	var ids []string
+	for _, o := range opts {
+		ids = append(ids, o.ID)
+	}
+	return ids
+}
+
+func sameIDs(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	m := map[string]int{}
+	for _, x := range a {
+		m[x]++
+	}
+	for _, x := range b {
+		m[x]--
+	}
+	for _, v := range m {
+		if v != 0 {
+			return false
+		}
+	}
+	return true
+}
+
+func checkSourceURL(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Host == "" {
+		return "not a valid URL"
+	}
+	if u.Scheme != "https" {
+		return "must use https"
+	}
+	if !allowedHost(u.Hostname()) {
+		return "domain is not on the allowed vendor list"
+	}
+	return ""
+}
+
+func allowedHost(h string) bool {
+	h = strings.ToLower(h)
+	for _, d := range AllowedSourceDomains {
+		if h == d || strings.HasSuffix(h, "."+d) {
+			return true
+		}
+	}
+	return false
+}
+
+// CheckLinks requests every distinct source URL once. It reports pages that do
+// not answer 200 and pages missing a phrase listed in the source's expect
+// field. A few requests run at a time to stay polite to vendor sites.
+func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Problem {
+	type use struct {
+		path   string
+		expect []string
+	}
+	users := map[string][]use{}
+	add := func(path string, srcs []Source) {
+		for _, s := range srcs {
+			users[s.URL] = append(users[s.URL], use{path, s.Expect})
+		}
+	}
+	for _, l := range lib.Lessons {
+		add(l.Path, l.Sources)
+	}
+	for _, q := range lib.Questions {
+		add(q.Path, q.Sources)
+	}
+	for _, in := range lib.introList {
+		add(in.Path, in.Sources)
+	}
+	var (
+		mu  sync.Mutex
+		out []Problem
+		wg  sync.WaitGroup
+		sem = make(chan struct{}, 4)
+	)
+	for u, uses := range users {
+		wg.Add(1)
+		go func(u string, uses []use) {
+			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			status, text, challenge, err := fetchPageInfo(ctx, client, u)
+			var found []Problem
+			switch {
+			case challenge && status != http.StatusOK:
+				for _, x := range uses {
+					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d with a bot challenge page, so it could not be checked automatically; open it in a browser", u, status), Warn: true})
+				}
+			case err != nil:
+				for _, x := range uses {
+					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s: %v", u, err)})
+				}
+			case status != http.StatusOK:
+				for _, x := range uses {
+					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d", u, status)})
+				}
+			default:
+				for _, x := range uses {
+					for _, e := range x.expect {
+						if !strings.Contains(text, normalize(e)) {
+							found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s does not contain %q", u, e)})
+						}
+					}
+				}
+			}
+			mu.Lock()
+			out = append(out, found...)
+			mu.Unlock()
+		}(u, uses)
+	}
+	wg.Wait()
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Path < out[j].Path })
+	return out
+}
+
+var (
+	reScript = regexp.MustCompile(`(?is)<(script|style)[^>]*>.*?</(script|style)>`)
+	reTag    = regexp.MustCompile(`(?s)<[^>]+>`)
+	reSpace  = regexp.MustCompile(`\s+`)
+)
+
+// normalize lowercases, unescapes entities and collapses whitespace, so a
+// phrase matches whatever line breaks or markup the page uses.
+func normalize(s string) string {
+	s = html.UnescapeString(s)
+	s = strings.NewReplacer(" ", " ", "’", "'", "‘", "'", "“", `"`, "”", `"`).Replace(s)
+	return strings.TrimSpace(reSpace.ReplaceAllString(strings.ToLower(s), " "))
+}
+
+func fetchPage(ctx context.Context, client *http.Client, u string) (int, string, error) {
+	status, text, _, err := fetchPageInfo(ctx, client, u)
+	return status, text, err
+}
+
+// retryWait is the pause before retrying a 429 answer when the site sends no
+// usable Retry-After header. Tests shorten it.
+var retryWait = 20 * time.Second
+
+// fetchPageInfo fetches u. A 429 answer is retried up to three times, waiting
+// for Retry-After (capped at one minute). challenge is true when the site
+// answered with a bot challenge page (Cloudflare marks these with the
+// cf-mitigated header), so the link could not be checked automatically.
+func fetchPageInfo(ctx context.Context, client *http.Client, u string) (status int, text string, challenge bool, err error) {
+	for attempt := 0; ; attempt++ {
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+		if err != nil {
+			return 0, "", false, err
+		}
+		req.Header.Set("User-Agent", "OpenCertAcademy-linkcheck/1.0")
+		resp, err := client.Do(req)
+		if err != nil {
+			return 0, "", false, err
+		}
+		if resp.StatusCode == http.StatusTooManyRequests && attempt < 3 {
+			wait := retryWait * time.Duration(attempt+1)
+			if s, perr := strconv.Atoi(strings.TrimSpace(resp.Header.Get("Retry-After"))); perr == nil && s >= 0 {
+				wait = time.Duration(s) * time.Second
+			}
+			if wait > time.Minute {
+				wait = time.Minute
+			}
+			resp.Body.Close()
+			select {
+			case <-ctx.Done():
+				return http.StatusTooManyRequests, "", false, ctx.Err()
+			case <-time.After(wait):
+			}
+			continue
+		}
+		challenge = strings.EqualFold(resp.Header.Get("cf-mitigated"), "challenge")
+		body, err := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
+		resp.Body.Close()
+		if err != nil {
+			return resp.StatusCode, "", challenge, err
+		}
+		t := reScript.ReplaceAllString(string(body), " ")
+		t = reTag.ReplaceAllString(t, " ")
+		return resp.StatusCode, normalize(t), challenge, nil
+	}
+}

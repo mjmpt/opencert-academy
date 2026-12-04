@@ -1,0 +1,16 @@
+id: ccsp-q-0071
+exam: isc2-ccsp
+lang: de
+scenario: "Ein neuer HR-Datensatz wird auf eine SaaS-Plattform verschoben. Das Team fragt, wer über seine Klassifizierung entscheiden sollte."
+question: "Wer trägt die Rechenschaftspflicht (Accountability)?"
+options:
+  - { id: a, text: "Der Cloud-Provider" }
+  - { id: b, text: "Der Data Owner im Fachbereich" }
+  - { id: c, text: "Der Datenbankadministrator" }
+  - { id: d, text: "Die neueste Person im Team" }
+explanation:
+  correct: "Data Owner sind für die Klassifizierung rechenschaftspflichtig; Custodians und Provider setzen die passenden Kontrollen um."
+  wrong:
+    a: "Er ist nicht Eigentümer der Kundendaten."
+    c: "Ein Custodian, der Kontrollen anwendet."
+    d: "Die Rechenschaftspflicht liegt beim Owner."

@@ -1,0 +1,31 @@
+id: cbr-q-0106
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A web server runs a library with a known remote code execution flaw. Public code that uses the flaw has been released."
+question: "What is the released code?"
+options:
+  - { id: a, text: "A vulnerability" }
+  - { id: b, text: "An exploit" }
+  - { id: c, text: "A threat actor" }
+  - { id: d, text: "A risk" }
+answer: [b]
+explanation:
+  correct: "An exploit is code or a technique that takes advantage of a vulnerability."
+  wrong:
+    a: "The flaw itself is the vulnerability."
+    c: "A person or group."
+    d: "The combination of likelihood and impact."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability
+    title: "Vulnerability (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

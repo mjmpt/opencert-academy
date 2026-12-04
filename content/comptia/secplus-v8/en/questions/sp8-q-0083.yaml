@@ -1,0 +1,31 @@
+id: sp8-q-0083
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A firewall team keeps every configuration file in a Git repository. A bad change caused an outage, and the team restored the previous configuration in two minutes."
+question: "Which practice made this possible?"
+options:
+  - { id: a, text: "Maintenance window" }
+  - { id: b, text: "Stakeholder notice" }
+  - { id: c, text: "Allow list update" }
+  - { id: d, text: "Version control" }
+answer: [d]
+explanation:
+  correct: "Version control keeps every previous configuration, so a known good version can be restored quickly."
+  wrong:
+    a: "A window sets when changes happen, not how to roll back."
+    b: "Notice informs people but does not restore anything."
+    c: "Not related to rollback."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

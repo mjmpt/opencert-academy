@@ -1,0 +1,16 @@
+id: aplus-q-0126
+exam: aplus
+lang: ja
+scenario: "Windowsの稼働中はマルウェアが自身を隠蔽するため、駆除しても再発を繰り返します。"
+question: "どのツールが有効ですか。"
+options:
+  - { id: a, text: "Microsoft Defender Offlineスキャン" }
+  - { id: b, text: "ディスク クリーンアップ" }
+  - { id: c, text: "gpupdate" }
+  - { id: d, text: "デフラグ" }
+explanation:
+  correct: "オフラインスキャンは、ルートキットが潜伏する通常のOS環境の外で実行されます。"
+  wrong:
+    b: "一時ファイルを削除します。"
+    c: "ポリシーを更新します。"
+    d: "ディスク上のデータ配置を最適化します。"

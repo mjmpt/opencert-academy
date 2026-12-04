@@ -1,0 +1,16 @@
+id: clf-q-0007
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司必須在六個月內離開其資料中心。它計畫在不修改應用程式的情況下，把 80 台 Linux 伺服器移到 Amazon EC2。"
+question: "這是哪一種遷移策略？"
+options:
+  - { id: a, text: "重新架構（Refactor）" }
+  - { id: b, text: "重新採購（Repurchase）" }
+  - { id: c, text: "平台重建（Replatform）" }
+  - { id: d, text: "重新託管（Rehost）" }
+explanation:
+  correct: "把伺服器原樣移到 EC2 就是重新託管，也稱為 lift and shift。當期限驅動遷移時，這是最快的路徑。"
+  wrong:
+    a: "重新架構指重新設計應用程式，耗時較長。"
+    b: "重新採購指以另一套產品取代應用程式，通常是 SaaS。"
+    c: "平台重建包含小幅變更，例如把資料庫移到受管服務。"

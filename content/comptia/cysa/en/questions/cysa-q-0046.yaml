@@ -1,0 +1,31 @@
+id: cysa-q-0046
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An incident report for executives needs a first section that they can read in two minutes."
+question: "What belongs in that section?"
+options:
+  - { id: a, text: "What happened, the business impact, current status and decisions needed, in plain language" }
+  - { id: b, text: "Full packet captures and log extracts" }
+  - { id: c, text: "Every command run by responders" }
+  - { id: d, text: "A list of all MITRE ATT&CK techniques with IDs" }
+answer: [a]
+explanation:
+  correct: "The executive summary gives leaders what they need to decide. Technical details, evidence and timelines follow in later sections."
+  wrong:
+    b: "These go in appendices."
+    c: "Too detailed for executives."
+    d: "Technical detail for the analyst sections."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

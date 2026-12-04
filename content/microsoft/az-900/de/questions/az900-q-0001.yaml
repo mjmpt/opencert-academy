@@ -1,0 +1,16 @@
+id: az900-q-0001
+exam: az-900
+lang: de
+scenario: "Ein Logistikunternehmen verlagert seine Routenplanungs-App auf einen virtuellen Azure-Computer. Ein Sicherheitsscan meldet ein fehlendes Betriebssystemupdate auf diesem virtuellen Computer."
+question: "Wer ist für die Installation des Updates verantwortlich?"
+options:
+  - { id: a, text: "Microsoft, da der virtuelle Computer in einem Azure-Rechenzentrum ausgeführt wird" }
+  - { id: b, text: "Das Unternehmen, da das Gastbetriebssystem eines virtuellen IaaS-Computers in den Aufgabenbereich des Kunden fällt" }
+  - { id: c, text: "Microsoft, da Azure standardmäßig jeden virtuellen Computer automatisch patcht" }
+  - { id: d, text: "Der Hardwarehersteller, der den physischen Host bereitgestellt hat" }
+explanation:
+  correct: "Ein virtueller Computer ist Infrastructure as a Service. Bei IaaS betreibt Microsoft die physischen Hosts, das Netzwerk und das Rechenzentrum, während der Kunde das Gastbetriebssystem einschließlich der Updates verwaltet."
+  wrong:
+    a: Microsoft besitzt die physische Schicht, nicht das Betriebssystem innerhalb eines virtuellen IaaS-Computers.
+    c: Azure bietet Update-Tools an, aber das Patchen des Gastbetriebssystems eines virtuellen Computers bleibt die Verantwortung des Kunden.
+    d: Kunden haben keine Geschäftsbeziehung zu Hardwareherstellern in Azure. Microsoft besitzt den physischen Host.

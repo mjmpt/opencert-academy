@@ -1,0 +1,16 @@
+id: ccsp-q-0012
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen möchte, dass Cloud-Richtlinien für seine sensibelsten Daten automatisch vom Kunden verwaltete Schlüssel vorschreiben."
+question: "Was macht dies möglich?"
+options:
+  - { id: a, text: "Nur Benutzerschulungen" }
+  - { id: b, text: "Eine Datenaufbewahrungsrichtlinie" }
+  - { id: c, text: "Eine Firewall-Richtlinie" }
+  - { id: d, text: "Klassifizierungskennzeichnungen auf Ressourcen, die von Richtlinien ausgewertet werden können" }
+explanation:
+  correct: "Tags und Labels ermöglichen es Policy-as-Code, Kontrollen je Klassifizierungsstufe durchzusetzen."
+  wrong:
+    a: "Nicht durchsetzbar."
+    b: "Anderer Zweck."
+    c: "Netzwerkkontrolle."

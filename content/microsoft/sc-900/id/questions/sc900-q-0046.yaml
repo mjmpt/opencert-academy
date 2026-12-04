@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: id
+scenario: "Aplikasi web di Azure App Service harus membaca rahasia dari Key Vault tanpa kredensial apa pun yang disimpan."
+question: "Jenis identitas mana yang harus digunakan?"
+options:
+  - { id: a, text: "Akun pengguna tamu" }
+  - { id: b, text: "Akun admin bersama" }
+  - { id: c, text: "Identitas sambungan langsung B2B" }
+  - { id: d, text: "Managed identity" }
+explanation:
+  correct: "Managed identities memungkinkan sumber daya Azure melakukan autentikasi tanpa rahasia dalam kode."
+  wrong:
+    a: "Untuk orang eksternal."
+    b: "Melanggar hak istimewa paling rendah (least privilege)."
+    c: "Untuk kolaborasi lintas tenant."

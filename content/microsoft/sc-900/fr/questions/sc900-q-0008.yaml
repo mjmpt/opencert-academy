@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: fr
+scenario: "Une entreprise conserve son Active Directory sur site, mais souhaite que les utilisateurs se connectent à Microsoft 365 avec le même mot de passe, l'authentification étant traitée dans le cloud, avec la configuration la plus simple."
+question: "Quelle option d'identité hybride convient ?"
+options:
+  - { id: a, text: "Authentification directe (pass-through)" }
+  - { id: b, text: "Fédération avec AD FS" }
+  - { id: c, text: "Comptes invités" }
+  - { id: d, text: "Synchronisation du hachage de mot de passe" }
+explanation:
+  correct: "La synchronisation du hachage de mot de passe copie un hachage du hachage du mot de passe ; l'authentification se fait donc dans Microsoft Entra ID, avec une infrastructure minimale."
+  wrong:
+    a: "La validation se fait sur site, par l'intermédiaire d'agents."
+    b: "Davantage d'infrastructure ; la connexion se fait sur site."
+    c: "Destiné aux utilisateurs externes."

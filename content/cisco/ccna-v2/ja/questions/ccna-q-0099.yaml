@@ -1,0 +1,16 @@
+id: ccna-q-0099
+exam: ccna-v2
+lang: ja
+scenario: "エンジニアがノートパソコンから scp を実行し、ルーターにイメージを転送しようとしましたが、転送が拒否されます。ルーターへの SSH ログインは動作しています。"
+question: "ルーターでは何が不足している可能性が最も高いですか？"
+options:
+  - { id: a, text: "TFTP サーバー" }
+  - { id: b, text: "ip ftp username コマンド" }
+  - { id: c, text: "ip scp server enable を設定し、AAA のログインと exec の認可を設定すること" }
+  - { id: d, text: "NTP サーバー" }
+explanation:
+  correct: "IOS の SCP サーバーは有効化する必要があり、ローカル ユーザーの場合でも AAA の認証と exec の認可に依存します。"
+  wrong:
+    a: "SCP では使われません。"
+    b: "FTP の設定は SCP に影響しません。"
+    d: "時刻の設定が SCP を妨げることはありません。"

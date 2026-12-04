@@ -1,0 +1,16 @@
+id: saa-q-0038
+exam: saa-c03
+lang: zh-hans
+scenario: "日志文件在 30 天内经常被读取，接下来一年很少被读取，之后必须再保留七年且几乎不会被读取，可接受 48 小时内取回。"
+question: "最具成本效益的方法是什么？"
+options:
+  - { id: a, text: "生命周期规则：使用 Standard，30 天后转为 Standard-IA，一年后转为 Glacier Deep Archive，八年后过期" }
+  - { id: b, text: "将所有文件保留在 S3 Standard 中" }
+  - { id: c, text: "从第一天起就将所有文件存储在 Glacier Deep Archive 中" }
+  - { id: d, text: "使用 EBS 卷进行归档" }
+explanation:
+  correct: "生命周期转换会在访问频率下降时将数据移至更便宜的存储类；当可接受数小时的取回时间时，Deep Archive 是成本最低的存储类。"
+  wrong:
+    b: "对于冷数据而言存储成本最高。"
+    c: "在第一个月内的频繁读取会非常慢且成本高昂。"
+    d: "比 S3 归档存储类昂贵得多。"

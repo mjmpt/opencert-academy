@@ -1,0 +1,16 @@
+id: netp-q-0014
+exam: netplus
+lang: pt-br
+scenario: "Instâncias de nuvem privadas precisam baixar atualizações da internet sem aceitar conexões de entrada vindas dela."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Um gateway de internet com IPs públicos em cada instância" }
+  - { id: b, text: "Um gateway VPN" }
+  - { id: c, text: "Um gateway NAT para o tráfego de saída" }
+  - { id: d, text: "Um balanceador de carga" }
+explanation:
+  correct: "Gateways NAT permitem que instâncias privadas iniciem conexões de saída e bloqueiam o tráfego de entrada não solicitado."
+  wrong:
+    a: "Expõe as instâncias."
+    b: "Conecta-se a outras redes de forma privada."
+    d: "Serve para distribuir tráfego de entrada."

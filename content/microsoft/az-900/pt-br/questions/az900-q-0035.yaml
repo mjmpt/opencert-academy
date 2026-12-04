@@ -1,0 +1,23 @@
+id: az900-q-0035
+exam: az-900
+lang: pt-br
+scenario: >
+  A dona de uma rede de padarias ouve que o parceiro de TI quer "levar tudo para a
+  nuvem". Ela pergunta o que isso significa, na prática, para os servidores do
+  escritório.
+question: >
+  Qual afirmação descreve melhor a computação em nuvem?
+options:
+  - { id: a, text: "A entrega de serviços de computação, como servidores, armazenamento e bancos de dados, pela internet" }
+  - { id: b, text: "Comprar servidores mais novos e colocá-los em um rack alugado" }
+  - { id: c, text: "Trocar todos os servidores por notebooks que sincronizam arquivos entre si" }
+  - { id: d, text: "Rodar todas as aplicações no navegador, sem servidores em lugar nenhum" }
+explanation:
+  correct: >
+    Computação em nuvem é a entrega de serviços de computação pela internet:
+    servidores, armazenamento, bancos de dados, rede, software e análise de dados. O
+    provedor é dono do hardware e o opera, e você o usa sob demanda.
+  wrong:
+    b: "Alugar espaço em rack para servidores que você compra é colocation. Você continua comprando e operando o hardware."
+    c: "Notebooks que sincronizam arquivos não oferecem servidores, bancos de dados nem os outros serviços da nuvem."
+    d: "Os serviços de nuvem continuam rodando em servidores. Você só não é dono deles nem os gerencia."

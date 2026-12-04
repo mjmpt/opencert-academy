@@ -1,0 +1,31 @@
+id: aif-q-0056
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data science team wants to deploy and fine-tune an open-weights model inside its own SageMaker AI environment, with control over the endpoint instances."
+question: "Which AWS feature fits?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+answer: [d]
+explanation:
+  correct: "SageMaker JumpStart offers pre-trained and open models that you can deploy and fine-tune on SageMaker AI endpoints you control."
+  wrong:
+    a: "Polly is text to speech."
+    b: "Artifact provides compliance reports."
+    c: "Guardrails filter content; they do not deploy models."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+    title: "SageMaker JumpStart (Amazon SageMaker AI)"
+    checked: 2026-11-24
+    expect: ["jumpstart"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

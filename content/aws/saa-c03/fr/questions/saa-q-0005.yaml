@@ -1,0 +1,16 @@
+id: saa-q-0005
+exam: saa-c03
+lang: fr
+scenario: "Des serveurs Web dans un sous-réseau privé doivent accepter le trafic uniquement depuis l'Application Load Balancer."
+question: "Comment le groupe de sécurité des serveurs Web doit-il être configuré?"
+options:
+  - { id: a, text: "Autoriser le port 443 depuis 0.0.0.0/0" }
+  - { id: b, text: "Autoriser le port applicatif depuis le groupe de sécurité de l'équilibreur de charge" }
+  - { id: c, text: "Utiliser une règle de refus d'ACL réseau pour tout autre trafic uniquement" }
+  - { id: d, text: "Autoriser tout le trafic depuis le CIDR du VPC" }
+explanation:
+  correct: "Référencer le groupe de sécurité de l'équilibreur de charge ne laisse atteindre les instances que par le trafic provenant de l'ALB, même lorsque les adresses IP changent."
+  wrong:
+    a: "Cela autorise l'ensemble d'Internet."
+    c: "Les NACL sont grossières et sans état; le groupe de sécurité doit référencer l'ALB."
+    d: "Plus large que nécessaire."

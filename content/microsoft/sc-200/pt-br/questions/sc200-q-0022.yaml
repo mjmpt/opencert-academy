@@ -1,0 +1,16 @@
+id: sc200-q-0022
+exam: sc-200
+lang: pt-br
+scenario: "Um aplicativo SaaS precisa ser conectado ao Sentinel. A equipe não sabe onde encontrar um conector."
+question: "Onde ela deve procurar primeiro?"
+options:
+  - { id: a, text: "Nas soluções do hub de conteúdo e na galeria de conectores de dados do Sentinel" }
+  - { id: b, text: "Nos recursos avançados do Defender for Endpoint" }
+  - { id: c, text: "Na Auditoria do Microsoft Purview" }
+  - { id: d, text: "Nos alertas do Azure Monitor" }
+explanation:
+  correct: "Os conectores de dados do Sentinel são instalados com as soluções do hub de conteúdo e listados na galeria de conectores."
+  wrong:
+    b: "Apenas configurações de endpoint."
+    c: "Pesquisa de auditoria do Microsoft 365."
+    d: "Alertas, e não conectores."

@@ -1,0 +1,16 @@
+id: ccsp-q-0090
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一个数据中心希望阻止访客紧跟在员工身后通过安全门。"
+question: "哪项物理控制措施能够应对尾随（tailgating）？"
+options:
+  - { id: a, text: "每次仅允许一人通过的双门互锁通道（mantrap）或互锁门" }
+  - { id: b, text: "前台放置的 CCTV 监控提示牌" }
+  - { id: c, text: "在停车场周围建造更高的围栏" }
+  - { id: d, text: "更强的 Wi-Fi 密码" }
+explanation:
+  correct: "双门互锁通道和旋转闸机能够在敏感入口强制执行单人通行。"
+  wrong:
+    b: "只能起到威慑作用，无法真正阻止。"
+    c: "仅属于外围周界控制。"
+    d: "属于逻辑控制措施。"

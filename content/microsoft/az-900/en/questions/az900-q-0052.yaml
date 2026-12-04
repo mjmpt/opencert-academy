@@ -1,0 +1,42 @@
+id: az900-q-0052
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A security architect explains the company's design to new staff. "If an
+  attacker gets past our firewall, network security groups still limit traffic
+  between subnets. If they reach a VM, it is patched and runs endpoint protection.
+  If they reach the database, the data is encrypted."
+question: >
+  Which approach is the architect describing?
+options:
+  - { id: a, text: "Defense in depth" }
+  - { id: b, text: "The shared responsibility model" }
+  - { id: c, text: "The consumption-based model" }
+  - { id: d, text: "Single sign-on" }
+answer: [a]
+explanation:
+  correct: >
+    Defense in depth uses several layers of protection, such as perimeter, network,
+    compute, application and data, so that if one layer is breached the next one
+    still protects the data.
+  wrong:
+    b: The shared responsibility model splits duties between Microsoft and the customer. It is not a layered security design.
+    c: The consumption-based model is about paying for what you use.
+    d: Single sign-on is one identity feature, not a layered design.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["defense-in-depth"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

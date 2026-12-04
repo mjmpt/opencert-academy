@@ -1,0 +1,16 @@
+id: saa-q-0063
+exam: saa-c03
+lang: es
+scenario: "Un grupo de Auto Scaling debe mantener la CPU media cerca del 50 por ciento."
+question: "¿Qué política de escalado encaja?"
+options:
+  - { id: a, text: "Escalado programado" }
+  - { id: b, text: "Escalado por seguimiento de destino (target tracking)" }
+  - { id: c, text: "Escalado manual" }
+  - { id: d, text: "Solo escalado por pasos sin alarmas" }
+explanation:
+  correct: "El seguimiento de destino ajusta la capacidad para mantener una métrica en un valor objetivo."
+  wrong:
+    a: "Basado en la hora."
+    c: "No es automático."
+    d: "Necesita alarmas."

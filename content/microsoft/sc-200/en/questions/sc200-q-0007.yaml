@@ -1,0 +1,31 @@
+id: sc200-q-0007
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every new Sentinel incident from a specific analytics rule must be assigned to the identity team and tagged, with no code."
+question: "What should the analyst create?"
+options:
+  - { id: a, text: "An automation rule triggered when an incident is created" }
+  - { id: b, text: "A playbook built in Logic Apps" }
+  - { id: c, text: "A watchlist" }
+  - { id: d, text: "A workbook" }
+answer: [a]
+explanation:
+  correct: "Automation rules can assign owners, change status and add tags on incident creation, and can call playbooks for more complex work."
+  wrong:
+    b: "Works, but needs a Logic App for a task automation rules do natively."
+    c: "Holds reference data."
+    d: "Visualizes data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules
+    title: "Automate threat response with automation rules (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["automation rules", "triggers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

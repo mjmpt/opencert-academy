@@ -1,0 +1,16 @@
+id: cc-q-0012
+exam: isc2-cc
+lang: de
+scenario: "Eine Sicherheitsfachkraft entdeckt, dass ein Produkt ihres Arbeitgebers personenbezogene Kundendaten preisgibt. Ihr Vorgesetzter weist sie an, nichts zu sagen, um einen Verkaufsabschluss nicht zu gefährden."
+question: "Was hat gemäß der Rangfolge der Kanons im ISC2 Code of Ethics oberste Priorität?"
+options:
+  - { id: a, text: "Dem Arbeitgeber sorgfältig zu dienen" }
+  - { id: b, text: "Die Gesellschaft und das Gemeinwohl zu schützen" }
+  - { id: c, text: "Den Berufsstand weiterzuentwickeln" }
+  - { id: d, text: "Alle Informationen des Arbeitgebers in jedem Fall vertraulich zu behandeln" }
+explanation:
+  correct: "Der erste Kanon lautet, die Gesellschaft zu schützen. Wenn Pflichten miteinander in Konflikt stehen, hat der frühere Kanon grundsätzlich Vorrang. Sie sollte den Vorfall über geeignete Kanäle melden."
+  wrong:
+    a: "Dieser Kanon steht hinter dem Schutz der Gesellschaft."
+    c: "Dieser Kanon steht an letzter Stelle."
+    d: "Vertraulichkeit steht nicht über der Pflicht gegenüber der Gesellschaft."

@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: ko
+scenario: "컨테이너로 실행되는 HTTP API는 요청 부하에 따라 확장되어야 하며, 밤에는 0으로 축소되어야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "HTTP 크기 조정 규칙과 최소 복제본 0을 사용하는 Azure Container Apps" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Container Apps는 HTTP 동시 요청을 포함한 KEDA 기반 규칙으로 확장되며, 0까지 축소할 수 있습니다."
+  wrong:
+    a: "내장 자동 크기 조정 기능이 없습니다."
+    c: "이미지를 저장할 뿐 실행하지는 않습니다."
+    d: "스토리지 서비스입니다."

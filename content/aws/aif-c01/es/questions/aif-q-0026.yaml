@@ -1,0 +1,16 @@
+id: aif-q-0026
+exam: aif-c01
+lang: es
+scenario: "Revisores humanos ordenan pares de respuestas del modelo. Un modelo de recompensa aprende sus preferencias, y el FM se ajusta hacia las respuestas preferidas."
+question: "¿Qué técnica es esta?"
+options:
+  - { id: a, text: "Destilación" }
+  - { id: b, text: "Inferencia por lotes" }
+  - { id: c, text: "Agrupamiento no supervisado" }
+  - { id: d, text: "Aprendizaje por refuerzo con retroalimentación humana (RLHF)" }
+explanation:
+  correct: "RLHF usa el orden de preferencias humanas para entrenar un modelo de recompensa que guía el ajuste del FM."
+  wrong:
+    a: "La destilación entrena un modelo más pequeño a partir de uno más grande."
+    b: "Ejecuta predicciones sin conexión."
+    c: "El agrupamiento organiza datos no etiquetados."

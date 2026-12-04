@@ -1,0 +1,16 @@
+id: ccna-q-0015
+exam: ccna-v2
+lang: ja
+scenario: "DHCP クライアントが最初に送るメッセージはどれですか。"
+question: "正しいメッセージを選んでください。"
+options:
+  - { id: a, text: "Offer" }
+  - { id: b, text: "Request" }
+  - { id: c, text: "Discover" }
+  - { id: d, text: "Acknowledge" }
+explanation:
+  correct: "DORA の流れは、クライアントのブロードキャストである Discover から始まります。"
+  wrong:
+    a: "Offer はサーバが送ります。"
+    b: "Request は Offer の後に続きます。"
+    d: "Acknowledge はサーバが最後に送ります。"

@@ -1,0 +1,16 @@
+id: cc-q-0047
+exam: isc2-cc
+lang: de
+scenario: "Eine Firewall protokolliert über Nacht 300 blockierte Verbindungsversuche von einer unbekannten Adresse. Es ist nichts weiter geschehen."
+question: "Wie sollte dies eingestuft werden?"
+options:
+  - { id: a, text: "Als bestätigter Sicherheitsvorfall, der eine vollständige Reaktion erfordert" }
+  - { id: b, text: "Als zu prüfende Sicherheitsereignisse, noch nicht als Sicherheitsvorfall" }
+  - { id: c, text: "Als Datenschutzverletzung" }
+  - { id: d, text: "Als Katastrophe" }
+explanation:
+  correct: "Ein Ereignis ist jedes beobachtbare Vorkommnis. Es wird erst dann zu einem Sicherheitsvorfall, wenn es die Sicherheit beeinträchtigt, wahrscheinlich beeinträchtigt oder gegen eine Richtlinie verstößt."
+  wrong:
+    a: "Blockierte Versuche ohne Schaden sind lediglich Ereignisse."
+    c: "Es wurde auf keine Daten zugegriffen."
+    d: "Eine Katastrophe ist eine schwerwiegende Betriebsunterbrechung."

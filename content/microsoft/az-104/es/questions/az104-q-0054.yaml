@@ -1,0 +1,16 @@
+id: az104-q-0054
+exam: az-104
+lang: es
+scenario: "La radial A y la radial B están emparejadas, cada una, con una red virtual central. Las VM de la radial A no pueden llegar a las VM de la radial B."
+question: "¿Por qué?"
+options:
+  - { id: a, text: "El emparejamiento no es transitivo" }
+  - { id: b, text: "El emparejamiento requiere IP públicas" }
+  - { id: c, text: "Las radiales deben estar en regiones distintas" }
+  - { id: d, text: "Los NSG bloquean por defecto todo el tráfico emparejado" }
+explanation:
+  correct: "El tráfico entre radiales necesita emparejamiento directo o enrutamiento a través de un dispositivo de la central."
+  wrong:
+    b: "Usa IP privadas."
+    c: "No es un requisito."
+    d: "AllowVnetInBound incluye las redes virtuales emparejadas."

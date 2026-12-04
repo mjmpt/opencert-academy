@@ -1,0 +1,31 @@
+id: cissp-q-0009
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An employee broke internal acceptable use policy by streaming games on a company laptop. No law was broken."
+question: "Which investigation type fits?"
+options:
+  - { id: a, text: "Criminal" }
+  - { id: b, text: "Civil" }
+  - { id: c, text: "Administrative" }
+  - { id: d, text: "Regulatory" }
+answer: [c]
+explanation:
+  correct: "Administrative investigations look at internal policy violations and lead to internal discipline."
+  wrong:
+    a: "No crime is suspected."
+    b: "No lawsuit between parties is involved."
+    d: "No regulator is involved."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

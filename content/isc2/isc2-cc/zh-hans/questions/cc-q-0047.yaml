@@ -1,0 +1,16 @@
+id: cc-q-0047
+exam: isc2-cc
+lang: zh-hans
+scenario: "防火墙在夜间记录了来自某个未知地址的 300 次被拦截的连接尝试。除此之外没有发生其他事情。"
+question: "应当如何对此进行分类？"
+options:
+  - { id: a, text: "需要全面响应的已确认安全事件（Incident）" }
+  - { id: b, text: "需要审查的安全事态（Event），尚不构成安全事件（Incident）" }
+  - { id: c, text: "一次数据泄露" }
+  - { id: d, text: "一次灾难" }
+explanation:
+  correct: "事态（Event）是任何可观察到的现象。只有当其损害或可能损害安全，或违反策略时，才构成安全事件（Incident）。"
+  wrong:
+    a: "未造成损害的被拦截尝试属于安全事态。"
+    c: "没有数据被访问。"
+    d: "灾难是指重大的业务中断。"

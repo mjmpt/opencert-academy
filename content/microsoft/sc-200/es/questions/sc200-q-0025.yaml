@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: es
+scenario: "Una detección de Sentinel para una acción de administración de alto riesgo debe dispararse en menos de un minuto desde el evento."
+question: "¿Qué tipo de regla de análisis encaja mejor?"
+options:
+  - { id: a, text: "Regla casi en tiempo real (NRT)" }
+  - { id: b, text: "Regla programada que se ejecuta a diario" }
+  - { id: c, text: "Solo Fusion" }
+  - { id: d, text: "Regla de creación de incidentes de seguridad de Microsoft" }
+explanation:
+  correct: "Las reglas NRT se ejecutan cada minuto sobre los datos más recientes, lo que ofrece las detecciones personalizadas más rápidas."
+  wrong:
+    b: "Es demasiado lenta."
+    c: "Correlaciona ataques de varias etapas; no es una regla personalizada de un minuto."
+    d: "Crea incidentes a partir de alertas de otros productos de Microsoft."

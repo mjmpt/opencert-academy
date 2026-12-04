@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: de
+scenario: "Als „Streng vertraulich“ bezeichnete Dokumente müssen verschlüsselt bleiben und ein Wasserzeichen anzeigen, selbst wenn sie per E-Mail außerhalb des Unternehmens gesendet werden."
+question: "Welche Funktion wendet diesen Schutz an?"
+options:
+  - { id: a, text: "Vertraulichkeitsbezeichnungen (Sensitivity Labels)" }
+  - { id: b, text: "Aufbewahrungsbezeichnungen (Retention Labels)" }
+  - { id: c, text: "Zugriffsüberprüfungen" }
+  - { id: d, text: "Netzwerksicherheitsgruppen" }
+explanation:
+  correct: "Vertraulichkeitsbezeichnungen klassifizieren Inhalte und können Verschlüsselung sowie Markierungen anwenden, die mit der Datei wandern."
+  wrong:
+    b: "Steuern Aufbewahrung und Löschung."
+    c: "Identitätsgovernance."
+    d: "Netzwerkfilterung."

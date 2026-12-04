@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: pt-br
+scenario: "Um usuário entra com sucesso, mas a aplicação mostra \"Você não tem permissão para aprovar faturas.\""
+question: "Qual processo negou a ação?"
+options:
+  - { id: a, text: "Autenticação" }
+  - { id: b, text: "Autorização" }
+  - { id: c, text: "Federação" }
+  - { id: d, text: "Auditoria" }
+explanation:
+  correct: "A autorização decide o que um usuário autenticado pode fazer."
+  wrong:
+    a: "A prova de identidade foi bem-sucedida."
+    c: "Confiança entre organizações."
+    d: "Registra a atividade."

@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: ja
+scenario: "ユーザーが社名を含むパスワードを繰り返し選択しています。"
+question: "これらのパスワードをブロックできる機能はどれですか？"
+options:
+  - { id: a, text: "条件付きアクセス" }
+  - { id: b, text: "アクセスレビュー" }
+  - { id: c, text: "カスタム禁止パスワードリストを備えたMicrosoft Entra Password Protection" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Password Protectionは、グローバルリストとカスタムの用語リストを使用して脆弱なパスワードをブロックします。"
+  wrong:
+    a: "パスワードの選択ではなく、アクセスの決定を制御します。"
+    b: "パスワードではなく、アクセスを確認します。"
+    d: "VMへのリモートアクセスです。"

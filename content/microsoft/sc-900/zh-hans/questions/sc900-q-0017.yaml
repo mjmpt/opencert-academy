@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: zh-hans
+scenario: "一位用户从里斯本登录，20 分钟后又从新加坡登录。"
+question: "哪项功能可以检测到此情况并自动要求 MFA？"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "带有基于风险的 Conditional Access 策略的 Microsoft Entra ID Protection" }
+explanation:
+  correct: "ID Protection 可检测异常旅行等登录风险，而基于风险的策略可以要求 MFA 或阻止访问。"
+  wrong:
+    a: "记录活动，但不强制执行登录策略。"
+    b: "用于跟踪合规操作。"
+    c: "用于网络过滤。"

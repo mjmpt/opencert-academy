@@ -1,0 +1,41 @@
+id: az900-q-0058
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A Linux operations team writes all its automation as Bash scripts. It wants a
+  command-line tool for Azure that runs on Linux, macOS and Windows and fits
+  naturally into those scripts.
+question: >
+  Which tool is the most natural choice?
+options:
+  - { id: a, text: "The Azure CLI, with commands that start with az" }
+  - { id: b, text: "The Azure portal" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+answer: [a]
+explanation:
+  correct: >
+    The Azure CLI is a cross-platform command-line tool. Its az commands fit
+    directly into Bash scripts. Azure PowerShell can do the same tasks, but the CLI
+    is the natural fit for a Bash team.
+  wrong:
+    b: The portal is a graphical web console, not a scripting tool.
+    c: Azure Arc brings servers outside Azure under Azure management. It is not a command-line tool.
+    d: Purview governs data. It is not used to script resource management.
+sources:
+  - url: https://learn.microsoft.com/en-us/cli/azure/what-is-azure-cli
+    title: What is the Azure CLI? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["cross-platform"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

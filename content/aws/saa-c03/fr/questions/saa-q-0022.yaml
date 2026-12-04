@@ -1,0 +1,16 @@
+id: saa-q-0022
+exam: saa-c03
+lang: fr
+scenario: "Une couche web fonctionne sur deux instances EC2 dans une seule zone de disponibilité sans équilibreur de charge. La panne d'une instance divise la capacité par deux jusqu'à une intervention manuelle."
+question: "Qu'est-ce qui améliore le plus la disponibilité ?"
+options:
+  - { id: a, text: "Des instances plus grandes" }
+  - { id: b, text: "Plus d'instances dans la même zone de disponibilité" }
+  - { id: c, text: "Un groupe Auto Scaling sur plusieurs zones de disponibilité derrière un équilibreur de charge avec contrôles d'intégrité" }
+  - { id: d, text: "Des adresses Elastic IP sur chaque instance" }
+explanation:
+  correct: "Un groupe Auto Scaling réparti sur plusieurs zones de disponibilité remplace automatiquement les instances défaillantes, et l'équilibreur de charge n'achemine le trafic que vers les cibles saines."
+  wrong:
+    a: "Toujours dans une seule zone de disponibilité et avec reprise manuelle."
+    b: "Toujours vulnérable à la panne d'une zone de disponibilité."
+    d: "Les adresses IP statiques n'ajoutent aucune redondance."

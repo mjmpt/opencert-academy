@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: fr
+scenario: "Un menu téléphonique doit prononcer clairement des codes produits et marquer une pause entre les options."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Reconnaissance vocale avec diarisation" }
+  - { id: b, text: "Synthèse vocale avec SSML" }
+  - { id: c, text: "Extraction de phrases clés" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML contrôle la prononciation, les pauses et le style d'élocution."
+  wrong:
+    a: "Transcription."
+    c: "Analyse de texte."
+    d: "Lit des images."

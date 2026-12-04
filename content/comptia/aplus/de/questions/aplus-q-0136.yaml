@@ -1,0 +1,16 @@
+id: aplus-q-0136
+exam: aplus
+lang: de
+scenario: "Ein Firmenhandy wurde in einem Taxi verloren. Es ist in einem MDM-System registriert."
+question: "Was sollte als Erstes geschehen?"
+options:
+  - { id: a, text: "Eine Woche lang warten, falls es zurückgebracht wird" }
+  - { id: b, text: "Es aus der Ferne sperren, den Verlustmodus aktivieren und die Sitzungen des Benutzers widerrufen" }
+  - { id: c, text: "Die Bürotelefonnummer des Benutzers ändern" }
+  - { id: d, text: "Den Laptop des Benutzers deaktivieren" }
+explanation:
+  correct: "Schnell sperren und Sitzungen widerrufen; bei Nichtwiederfinden gemäß Richtlinie löschen."
+  wrong:
+    a: "Lässt Daten ungeschützt."
+    c: "Unzusammenhängend."
+    d: "Unzusammenhängend."

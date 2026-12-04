@@ -1,0 +1,16 @@
+id: az900-q-0015
+exam: az-900
+lang: de
+scenario: "Das Personal einer Klinik meldet sich mit Microsoft Entra ID bei Cloud-Apps an. Innerhalb des Kliniknetzwerks reicht ein Kennwort aus. Von jedem anderen Ort aus möchte die Klinik, dass das Personal zusätzlich eine Multifaktor-Authentifizierung durchführt."
+question: "Welches Feature wendet diese Regel an?"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Rollenbasierte Zugriffssteuerung in Azure" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Bedingter Zugriff (Conditional Access) nutzt Signale wie Standort, Gerät und Benutzer, um zu entscheiden, was bei der Anmeldung geschieht. Eine Richtlinie kann MFA für Anmeldungen von außerhalb vertrauter Netzwerkstandorte erfordern."
+  wrong:
+    b: Die rollenbasierte Zugriffssteuerung entscheidet, was ein angemeldeter Benutzer mit Azure-Ressourcen tun kann, nicht wie er sich anmeldet.
+    c: Domain Services stellt verwaltete Domänenfunktionen wie Kerberos und LDAP bereit. Es legt keine Anmeldebedingungen fest.
+    d: Azure Policy regelt Ressourceneigenschaften, keine Benutzeranmeldungen.

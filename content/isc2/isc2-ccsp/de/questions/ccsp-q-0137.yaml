@@ -1,0 +1,16 @@
+id: ccsp-q-0137
+exam: isc2-ccsp
+lang: de
+scenario: "Schwachstellenscans von Cloud-Workloads laufen einmal im Jahr. Neue Instanzen entstehen jeden Tag."
+question: "Was sollte das SOC ändern?"
+options:
+  - { id: a, text: "Kontinuierliches oder häufiges Scannen, das neue Assets unmittelbar bei ihrer Erstellung einbezieht" }
+  - { id: b, text: "Seltener scannen, um Kosten zu sparen" }
+  - { id: c, text: "Nur On-Premises-Systeme scannen" }
+  - { id: d, text: "Sich darauf verlassen, dass der Anbieter die Kunden-VMs scannt" }
+explanation:
+  correct: "Dynamische Umgebungen erfordern eine kontinuierliche Asset-Erkennung und Schwachstellenbewertung."
+  wrong:
+    b: "Erhöht das Risiko."
+    c: "Lässt Cloud-Assets außer Acht."
+    d: "Das Scannen von Gastbetriebssystemen ist bei IaaS Aufgabe des Kunden."

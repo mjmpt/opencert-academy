@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: fr
+scenario: "Les agents du support technique doivent réinitialiser les mots de passe des utilisateurs courants, mais ne doivent pas pouvoir modifier les autres paramètres du locataire."
+question: "Quelle approche respecte le moindre privilège ?"
+options:
+  - { id: a, text: "Attribuer le rôle Administrateur général" }
+  - { id: b, text: "Attribuer le rôle Administrateur de la sécurité" }
+  - { id: c, text: "Attribuer le rôle Administrateur du support technique" }
+  - { id: d, text: "Partager un compte administrateur" }
+explanation:
+  correct: "Les rôles intégrés de Microsoft Entra n'accordent que les permissions nécessaires ; l'Administrateur du support technique peut réinitialiser les mots de passe des non-administrateurs."
+  wrong:
+    a: "Accès bien trop étendu."
+    b: "Non destiné aux réinitialisations de mots de passe."
+    d: "Supprime la traçabilité des actions."

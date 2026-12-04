@@ -1,0 +1,16 @@
+id: dva-q-0049
+exam: dva-c02
+lang: pt-br
+scenario: "Um desenvolvedor quer executar localmente uma função Lambda com um evento de exemplo do S3, antes de enviar o código."
+question: "Quais comandos se encaixam?"
+options:
+  - { id: a, text: "sam local generate-event s3 put, depois sam local invoke com -e" }
+  - { id: b, text: "sam deploy --guided" }
+  - { id: c, text: "aws lambda invoke em $LATEST" }
+  - { id: d, text: "sam package" }
+explanation:
+  correct: "O generate-event cria um evento de exemplo, e o sam local invoke executa a função uma vez em um contêiner local parecido com o Lambda."
+  wrong:
+    b: "Implanta na AWS."
+    c: "Executa na AWS, não localmente."
+    d: "Envia os artefatos."

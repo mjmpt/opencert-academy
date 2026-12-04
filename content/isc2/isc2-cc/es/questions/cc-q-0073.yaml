@@ -1,0 +1,16 @@
+id: cc-q-0073
+exam: isc2-cc
+lang: es
+scenario: "Un solo control, \"MFA en todo acceso remoto\", satisface requisitos de un estándar de tarjetas, una norma de salud y un contrato con un cliente."
+question: "¿Qué práctica de GRC muestra esto?"
+options:
+  - { id: a, text: "Evitación de riesgos" }
+  - { id: b, text: "Relacionar controles con muchas obligaciones" }
+  - { id: c, text: "Rotación de puestos" }
+  - { id: d, text: "Minimización de datos" }
+explanation:
+  correct: "Relacionar los requisitos con un conjunto común de controles permite que un solo control satisfaga muchas obligaciones."
+  wrong:
+    a: "No trata sobre detener actividades."
+    c: "Es un control sobre las personas."
+    d: "Es un principio de privacidad."

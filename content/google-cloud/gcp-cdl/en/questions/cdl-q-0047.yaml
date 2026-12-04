@@ -1,0 +1,31 @@
+id: cdl-q-0047
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Customers in Europe find an online shop slow because its servers are in South America. The link has plenty of bandwidth."
+question: "Which factor mainly causes the slowness?"
+options:
+  - { id: a, text: "Not enough bandwidth" }
+  - { id: b, text: "Latency caused by the distance requests must travel" }
+  - { id: c, text: "DNS records with the wrong type" }
+  - { id: d, text: "Too many zones in the region" }
+answer: [b]
+explanation:
+  correct: "Latency is the time a request takes to travel and return; distance drives it. Serving from a closer region or caching at the edge reduces it."
+  wrong:
+    a: "The scenario says bandwidth is plentiful."
+    c: "DNS would stop resolution, not just slow pages."
+    d: "Zones add availability, not delay."
+sources:
+  - url: https://cloud.google.com/cdn/docs/overview
+    title: "Cloud CDN overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud CDN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

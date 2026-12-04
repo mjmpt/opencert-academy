@@ -1,0 +1,16 @@
+id: az900-q-0090
+exam: az-900
+lang: ar
+scenario: "تحتاج وكالة اتحادية أمريكية إلى بيئة Azure يديرها أفراد أمريكيون تم فحصهم ومعزولة عن السحابة العامة."
+question: "ما الذي يجب أن تستخدمه؟"
+options:
+  - { id: a, text: "زوج مناطق في الولايات المتحدة" }
+  - { id: b, text: "منطقة توفر" }
+  - { id: c, text: "Azure المُدارة بواسطة 21Vianet" }
+  - { id: d, text: "Azure Government" }
+explanation:
+  correct: "Azure Government هي سحابة سيادية لوكالات الحكومة الأمريكية وشركائها."
+  wrong:
+    a: "لا تزال سحابة Azure العامة."
+    b: "داخل منطقة عامة."
+    c: "للصين."

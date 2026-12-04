@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: zh-hans
+scenario: "文档必须能够经受住整个区域的故障，并且即使在故障转移之前，应用程序也必须能够读取它们。"
+question: "哪种冗余选项最合适？"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "不具备读取访问权限的 GRS" }
+explanation:
+  correct: "RA-GZRS 会在可用性区域之间以及辅助区域中进行复制，并允许随时从辅助终结点读取数据。"
+  wrong:
+    a: "它只位于一个数据中心内。"
+    b: "它只覆盖同一区域内的可用性区域。"
+    d: "辅助副本在故障转移之前无法读取。"

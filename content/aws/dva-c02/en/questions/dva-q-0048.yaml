@@ -1,0 +1,31 @@
+id: dva-q-0048
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SAM template uses AWS::Serverless::Function resources."
+question: "What does the Transform line in the template do?"
+options:
+  - { id: a, text: "Converts the template from YAML to JSON" }
+  - { id: b, text: "Tells CloudFormation to expand SAM resource types into standard CloudFormation resources" }
+  - { id: c, text: "Encrypts the template" }
+  - { id: d, text: "Runs unit tests before deployment" }
+answer: [b]
+explanation:
+  correct: "Transform AWS::Serverless-2016-10-31 makes CloudFormation process the template with SAM, expanding short serverless types."
+  wrong:
+    a: "Format conversion is not its purpose."
+    c: "Not related."
+    d: "SAM does not run tests on deploy."
+sources:
+  - url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html
+    title: "What is AWS SAM?"
+    checked: 2026-11-24
+    expect: ["serverless application model", "transform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

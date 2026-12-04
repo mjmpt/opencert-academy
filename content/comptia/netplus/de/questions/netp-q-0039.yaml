@@ -1,0 +1,16 @@
+id: netp-q-0039
+exam: netplus
+lang: de
+scenario: "Ein Router lernt dasselbe Netzwerk über OSPF und über eine statische Route."
+question: "Welcher Wert entscheidet, welche Route installiert wird?"
+options:
+  - { id: a, text: "Hop Count" }
+  - { id: b, text: "Administrative Distanz" }
+  - { id: c, text: "MAC-Adresse" }
+  - { id: d, text: "TTL" }
+explanation:
+  correct: "Die administrative Distanz stuft Routenquellen ein; der niedrigere Wert gewinnt, und statische Routen schlagen normalerweise OSPF."
+  wrong:
+    a: "Eine RIP-Metrik, die nicht zum Vergleich verschiedener Quellen verwendet wird."
+    c: "Schicht 2."
+    d: "Lebensdauer eines Pakets."

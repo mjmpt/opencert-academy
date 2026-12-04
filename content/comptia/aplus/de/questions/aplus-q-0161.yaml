@@ -1,0 +1,16 @@
+id: aplus-q-0161
+exam: aplus
+lang: de
+scenario: "Derselbe WLAN-Fehler wurde von vier verschiedenen Technikern viermal gelöst."
+question: "Was würde am meisten helfen?"
+options:
+  - { id: a, text: "Mehr Techniker" }
+  - { id: b, text: "Längere Tickets" }
+  - { id: c, text: "WLAN entfernen" }
+  - { id: d, text: "Ein mit den Tickets verknüpfter Wissensdatenbankartikel und ein Problemdatensatz für die Ursache" }
+explanation:
+  correct: "Wissensdatenbankartikel ermöglichen die Wiederverwendung von Lösungen; das Problemmanagement beseitigt die Ursache."
+  wrong:
+    a: "Teilt die Lösung nicht."
+    b: "Nicht das Problem."
+    c: "Unrealistisch."

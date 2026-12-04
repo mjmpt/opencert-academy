@@ -1,0 +1,16 @@
+id: netp-q-0094
+exam: netplus
+lang: ja
+scenario: "新しいスイッチでは、デフォルトの管理者パスワードが設定されたままで、Telnet も有効になっています。"
+question: "これに対処するプラクティスはどれですか。"
+options:
+  - { id: a, text: "デバイスのハードニング (堅牢化)" }
+  - { id: b, text: "リンクアグリゲーション" }
+  - { id: c, text: "QoS" }
+  - { id: d, text: "VLAN トランキング" }
+explanation:
+  correct: "ハードニングはデフォルト設定を削除し、安全でないサービスを無効化して安全な設定を適用します。"
+  wrong:
+    b: "複数のリンクを束ねます。"
+    c: "トラフィックに優先度を付けます。"
+    d: "VLAN を伝送します。"

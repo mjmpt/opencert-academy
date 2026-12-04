@@ -1,0 +1,31 @@
+id: ccsp-q-0126
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider must patch the firmware of hosts that run customer VMs, without stopping those VMs."
+question: "Which capability makes this possible?"
+options:
+  - { id: a, text: "Deleting the VMs and recreating them later" }
+  - { id: b, text: "Snapshots only" }
+  - { id: c, text: "Live migration of guests to other hosts in the cluster during maintenance" }
+  - { id: d, text: "Increasing VM memory" }
+answer: [c]
+explanation:
+  correct: "Live migration moves running guests between hosts, so hosts can be serviced without guest downtime."
+  wrong:
+    a: "Causes downtime."
+    b: "Snapshots do not keep workloads running."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

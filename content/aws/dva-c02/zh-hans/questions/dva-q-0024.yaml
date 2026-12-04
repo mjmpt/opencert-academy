@@ -1,0 +1,16 @@
+id: dva-q-0024
+exam: dva-c02
+lang: zh-hans
+scenario: "产品数据库前面的缓存必须返回更新后绝不陈旧的数据，且写入不频繁。"
+question: "哪种缓存策略合适？"
+options:
+  - { id: a, text: "仅使用带有长 TTL 的延迟加载" }
+  - { id: b, text: "无缓存" }
+  - { id: c, text: "仅在读取未命中时缓存且永不使其失效" }
+  - { id: d, text: "直写 (Write-through)：在写入数据库时更新缓存" }
+explanation:
+  correct: "直写使缓存与每次写入保持同步，这适合不频繁的写入和无陈旧数据规则。"
+  wrong:
+    a: "在 TTL 结束之前，数据可能是陈旧的。"
+    b: "新鲜但失去了性能优势。"
+    c: "更新后存在陈旧数据。"

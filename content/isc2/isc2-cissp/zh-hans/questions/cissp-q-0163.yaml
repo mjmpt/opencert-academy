@@ -1,0 +1,16 @@
+id: cissp-q-0163
+exam: isc2-cissp
+lang: zh-hans
+scenario: "渗透测试开始前，测试人员获得了完整的网络拓扑图、源代码和管理员账户。"
+question: "这属于哪一种测试类型？"
+options:
+  - { id: a, text: "黑盒测试" }
+  - { id: b, text: "灰盒测试" }
+  - { id: c, text: "白盒测试" }
+  - { id: d, text: "盲式红队测试" }
+explanation:
+  correct: "在白盒（全面知情）测试中，测试人员获得完整信息，因此能在可用时间内实现最彻底的覆盖。"
+  wrong:
+    a: "测试人员一开始一无所知。"
+    b: "只掌握部分信息。"
+    d: "防守方和测试人员掌握的信息都很少。"

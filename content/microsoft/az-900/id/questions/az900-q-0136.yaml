@@ -1,0 +1,16 @@
+id: az900-q-0136
+exam: az-900
+lang: id
+scenario: "Admin mendapatkan hak admin hanya selama satu jam yang mereka butuhkan untuk melakukan perubahan."
+question: "Prinsip Zero Trust manakah yang diterapkan?"
+options:
+  - { id: a, text: "Verify explicitly" }
+  - { id: b, text: "Use least privilege access" }
+  - { id: c, text: "Assume breach" }
+  - { id: d, text: "Consumption-based model" }
+explanation:
+  correct: "Least privilege mencakup akses just-in-time dan just-enough."
+  wrong:
+    a: "Tentang autentikasi dengan semua sinyal."
+    c: "Tentang membatasi radius dampak dan mendeteksi ancaman."
+    d: "Model penetapan harga."

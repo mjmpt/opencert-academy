@@ -1,0 +1,31 @@
+id: sp8-q-0089
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A program checks that a user may write to a temporary file, then opens the file a moment later. An attacker replaces the file with a link to a system file between the two steps."
+question: "Which vulnerability is this?"
+options:
+  - { id: a, text: "Buffer overflow" }
+  - { id: b, text: "SQL injection" }
+  - { id: c, text: "Memory injection" }
+  - { id: d, text: "Time-of-check to time-of-use race condition" }
+answer: [d]
+explanation:
+  correct: "The state changes between the check and the use, which is a TOCTOU race condition."
+  wrong:
+    a: "No memory is overwritten."
+    b: "No database query is involved."
+    c: "No code is placed in another process's memory."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top Ten"
+    checked: 2026-11-25
+    expect: ["Top 10"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

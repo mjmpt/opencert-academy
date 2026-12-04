@@ -1,0 +1,16 @@
+id: cc-q-0098
+exam: isc2-cc
+lang: es
+scenario: "Un analista ve tráfico en el puerto TCP 22."
+question: "¿Qué protocolo es el más probable?"
+options:
+  - { id: a, text: "Telnet" }
+  - { id: b, text: "HTTP" }
+  - { id: c, text: "SSH" }
+  - { id: d, text: "DNS" }
+explanation:
+  correct: "SSH usa el puerto 22 para el acceso remoto cifrado."
+  wrong:
+    a: "Usa el puerto 23."
+    b: "Usa el puerto 80."
+    d: "Usa el puerto 53."

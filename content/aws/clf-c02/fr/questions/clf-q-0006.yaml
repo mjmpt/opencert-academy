@@ -1,0 +1,16 @@
+id: clf-q-0006
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise veut réduire l'énergie consommée par ses charges de travail. Elle transfère des tâches par lots vers des services managés et fait passer le taux d'utilisation moyen de ses serveurs de 20 à 60 pour cent."
+question: "Quel pilier du Well-Architected porte sur cet objectif ?"
+options:
+  - { id: a, text: "Durabilité" }
+  - { id: b, text: "Fiabilité" }
+  - { id: c, text: "Excellence opérationnelle" }
+  - { id: d, text: "Sécurité" }
+explanation:
+  correct: "Le pilier durabilité porte sur la réduction de l'impact environnemental des charges de travail, par exemple en augmentant le taux d'utilisation et en utilisant des services managés."
+  wrong:
+    b: "La fiabilité consiste à se remettre d'une panne et à répondre à la demande."
+    c: "L'excellence opérationnelle consiste à faire fonctionner et à améliorer les opérations."
+    d: "La sécurité consiste à protéger les données et les systèmes."

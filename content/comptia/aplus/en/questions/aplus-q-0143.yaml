@@ -1,0 +1,31 @@
+id: aplus-q-0143
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer's scan flags a SOHO router's admin page as reachable from the internet."
+question: "Which setting should be changed?"
+options:
+  - { id: a, text: "DHCP lease time" }
+  - { id: b, text: "Wi-Fi channel" }
+  - { id: c, text: "Disable remote (WAN) management" }
+  - { id: d, text: "Enable WPS" }
+answer: [c]
+explanation:
+  correct: "Remote management exposes the admin interface."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Unrelated and weak."
+sources:
+  - url: https://www.nist.gov/itl/smallbusinesscyber
+    title: "Small Business Cybersecurity Corner (NIST)"
+    checked: 2026-11-24
+    expect: ["small business"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

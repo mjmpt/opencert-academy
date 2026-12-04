@@ -1,0 +1,16 @@
+id: aif-q-0028
+exam: aif-c01
+lang: zh-hant
+scenario: "某團隊想先用一個強大的模型作為評分者，快速為數千則聊天機器人回答的實用性評分，然後再由人工抽查。"
+question: "這種做法稱為什麼？"
+options:
+  - { id: a, text: "只使用基準測試" }
+  - { id: b, text: "提示快取" }
+  - { id: c, text: "LLM-as-a-judge" }
+  - { id: d, text: "資料血緣追蹤" }
+explanation:
+  correct: "LLM-as-a-judge 使用模型依據標準評估輸出；Amazon Bedrock 評估同時支援此方式與人工評估。"
+  wrong:
+    a: "基準是標準資料集，而不是評分方法。"
+    b: "這是重複使用提示前綴的技術。"
+    d: "這是追蹤資料來源的做法。"

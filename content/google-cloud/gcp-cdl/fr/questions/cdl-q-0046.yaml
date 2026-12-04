@@ -1,0 +1,16 @@
+id: cdl-q-0046
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise conserve son ERP dans son propre centre de données et exécute de nouvelles analyses sur Google Cloud, avec une connexion privée entre les deux."
+question: "Quelle architecture cloud est-ce ?"
+options:
+  - { id: a, text: "Cloud privé uniquement" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Logiciel en tant que service (SaaS)" }
+  - { id: d, text: "Cloud hybride" }
+explanation:
+  correct: "Le cloud hybride combine une infrastructure sur site ou privée avec un cloud public, reliés pour qu'ils fonctionnent ensemble."
+  wrong:
+    a: "Les analyses s'exécutent aussi dans un cloud public."
+    b: "Le multicloud désigne deux fournisseurs de cloud public ou plus."
+    c: "Le SaaS est un modèle de service, et non une architecture de déploiement."

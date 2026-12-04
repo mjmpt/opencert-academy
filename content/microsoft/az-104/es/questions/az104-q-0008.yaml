@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: es
+scenario: "Los recursos solo deben poder crearse en Europa Occidental y Europa Septentrional, en todas las suscripciones."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "Bloqueos de recursos" }
+  - { id: b, text: "Etiquetas" }
+  - { id: c, text: "Asignaciones de roles RBAC" }
+  - { id: d, text: "Una asignación de Azure Policy de Ubicaciones permitidas con efecto Deny en un grupo de administración" }
+explanation:
+  correct: "Azure Policy con Deny bloquea la creación de recursos no conformes en todo el ámbito asignado."
+  wrong:
+    a: "Impiden cambios o eliminaciones; no son reglas de ubicación."
+    b: "Son etiquetas; no bloquean la creación."
+    c: "Controlan quién actúa, no dónde."

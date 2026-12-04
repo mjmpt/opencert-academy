@@ -1,0 +1,16 @@
+id: az900-q-0143
+exam: az-900
+lang: zh-hans
+scenario: "财务团队希望在订阅达到其每月支出限额的 80% 时收到电子邮件。"
+question: "他们应该配置什么？"
+options:
+  - { id: a, text: "资源锁" }
+  - { id: b, text: "标记" }
+  - { id: c, text: "在成本管理中带有警报阈值的预算" }
+  - { id: d, text: "Azure Arc" }
+explanation:
+  correct: "成本管理中的预算会在您设置的阈值处触发警报。"
+  wrong:
+    a: "用于防止删除。"
+    b: "用于标记资源。"
+    d: "用于混合管理。"

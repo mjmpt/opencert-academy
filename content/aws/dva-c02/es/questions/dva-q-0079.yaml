@@ -1,0 +1,16 @@
+id: dva-q-0079
+exam: dva-c02
+lang: es
+scenario: "Una API espera 20 segundos mientras genera un informe en PDF, y los usuarios abandonan la página."
+question: "¿Qué diseño mejora más la experiencia del usuario?"
+options:
+  - { id: a, text: "Aumentar el timeout de la API" }
+  - { id: b, text: "Agregar provisioned concurrency" }
+  - { id: c, text: "Aceptar la solicitud, poner un trabajo en SQS, procesarlo de forma asíncrona y notificar al cliente o dejar que consulte el resultado" }
+  - { id: d, text: "Guardar en caché la respuesta en PDF para todos los usuarios" }
+explanation:
+  correct: "Sacar el trabajo lento de la ruta de la solicitud, con una cola, permite que la API responda de inmediato."
+  wrong:
+    a: "Los usuarios siguen esperando."
+    b: "Elimina los cold starts, pero no los 20 segundos de trabajo."
+    d: "Los informes difieren en cada solicitud."

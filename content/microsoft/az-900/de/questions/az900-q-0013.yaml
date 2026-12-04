@@ -1,0 +1,16 @@
+id: az900-q-0013
+exam: az-900
+lang: de
+scenario: "Ein Wirtschaftsprüfungsbüro muss geschlossene Audit-Dateien sieben Jahre lang aufbewahren. Niemand liest sie, es sei denn, eine Steuerbehörde fordert dies, und das Büro hat mehrere Tage Zeit, um auf eine solche Anfrage zu antworten. Das Büro wünscht die geringsten Speicherkosten."
+question: "Welche Blob-Zugriffsebene ist dafür geeignet?"
+options:
+  - { id: a, text: "Aktiv (Hot)" }
+  - { id: b, text: "Inaktiv (Cool)" }
+  - { id: c, text: "Sehr inaktiv (Cold)" }
+  - { id: d, text: "Archiv (Archive)" }
+explanation:
+  correct: "Die Archivebene hat die geringsten Speicherkosten und eignet sich für Daten, die über einen langen Zeitraum aufbewahrt und nur selten gelesen werden. Das Lesen eines archivierten Blobs erfordert eine Reaktivierung, die Stunden dauern kann, und das Büro kann Tage warten."
+  wrong:
+    a: Die Ebene \"Aktiv\" hat die höchsten Speicherkosten und eignet sich für häufig gelesene Daten.
+    b: \"Inaktiv\" ist günstiger als \"Aktiv\", kostet aber mehr Speicher als \"Archiv\". Sie eignet sich für gelegentlich gelesene Daten.
+    c: \"Sehr inaktiv\" kostet mehr Speicher als \"Archiv\". Sie eignet sich für selten gelesene Daten, die online bleiben müssen.

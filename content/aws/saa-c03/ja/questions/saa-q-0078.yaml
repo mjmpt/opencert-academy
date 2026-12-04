@@ -1,0 +1,16 @@
+id: saa-q-0078
+exam: saa-c03
+lang: ja
+scenario: "世界中の顧客が単一リージョンのS3バケットから直接大きなレポートをダウンロードしています。"
+question: "データ転送料金とレイテンシを削減するサービスはどれですか？"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "バケットの前段に配置するAmazon CloudFront" }
+  - { id: d, text: "NATゲートウェイ" }
+explanation:
+  correct: "CloudFrontはエッジでキャッシュし、オリジンからの送信量を減らします。"
+  wrong:
+    a: "ストレージシステム間の転送用です。"
+    b: "アーカイブ用です。"
+    d: "プライベートサブネットのアウトバウンド用です。"

@@ -1,0 +1,16 @@
+id: dva-q-0009
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função Lambda abre uma conexão com o banco de dados e cria clientes do SDK dentro do handler a cada invocação, e a latência está alta."
+question: "Qual mudança reduz a latência das invocações em ambiente já aquecido (warm)?"
+options:
+  - { id: a, text: "Criar os clientes e a conexão fora do handler, para que os ambientes de execução os reutilizem" }
+  - { id: b, text: "Aumentar o tempo limite da função" }
+  - { id: c, text: "Usar concorrência reservada" }
+  - { id: d, text: "Guardar a conexão em uma variável de ambiente" }
+explanation:
+  correct: "O código fora do handler roda uma vez por ambiente de execução e é reutilizado pelas invocações seguintes, então o custo da configuração só é pago nos cold starts."
+  wrong:
+    b: "Não elimina o trabalho de configuração repetido."
+    c: "Limita a concorrência, mas não reutiliza recursos."
+    d: "Variáveis de ambiente guardam strings, não conexões ativas."

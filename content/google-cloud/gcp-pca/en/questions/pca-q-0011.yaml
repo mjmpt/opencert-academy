@@ -1,0 +1,31 @@
+id: pca-q-0011
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank has 30 application teams. A central team must own networking, firewalls and hybrid connections while teams keep their own projects."
+question: "What should the architect use?"
+options:
+  - { id: a, text: "A separate VPC per project with peering to all others" }
+  - { id: b, text: "One project for all teams" }
+  - { id: c, text: "Shared VPC with a host project and service projects" }
+  - { id: d, text: "Public IPs for everything" }
+answer: [c]
+explanation:
+  correct: "Shared VPC centralizes network control while service projects keep their resources."
+  wrong:
+    a: "Hard to manage and non-transitive."
+    b: "Loses project isolation."
+    d: "Insecure."
+sources:
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC"
+    checked: 2026-11-24
+    expect: ["shared vpc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

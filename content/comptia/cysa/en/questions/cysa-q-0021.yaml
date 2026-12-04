@@ -1,0 +1,31 @@
+id: cysa-q-0021
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A non-credentialed scan of Linux servers reports only open ports and a few banner-based findings. The team suspects many missing patches are not being reported."
+question: "What change gives the most accurate patch view?"
+options:
+  - { id: a, text: "Scan more ports" }
+  - { id: b, text: "Run the scan from the internet" }
+  - { id: c, text: "Use credentialed scans with a dedicated least-privilege account" }
+  - { id: d, text: "Switch to a passive scanner" }
+answer: [c]
+explanation:
+  correct: "Credentialed scans log in and read installed packages, patches and settings, which reduces false positives and false negatives. The scan account must be protected."
+  wrong:
+    a: "More ports do not show installed packages."
+    b: "External scans see even less."
+    d: "Passive tools see traffic, not package versions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

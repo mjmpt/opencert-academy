@@ -1,0 +1,31 @@
+id: cdl-q-0072
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants a policy set once to apply to every project in its finance department."
+question: "Where in the resource hierarchy should it set the policy?"
+options:
+  - { id: a, text: "On each VM in the department" }
+  - { id: b, text: "On a single project only" }
+  - { id: c, text: "On the finance folder that contains the department's projects" }
+  - { id: d, text: "On a Cloud Storage bucket" }
+answer: [c]
+explanation:
+  correct: "Policies set on a folder are inherited by the projects and resources under it."
+  wrong:
+    a: "Per resource is the hardest to keep consistent."
+    b: "Other projects would not inherit it."
+    d: "Buckets are resources, not containers for projects."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Resource Manager documentation)"
+    checked: 2026-11-24
+    expect: ["folders"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cysa-q-0045
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After an incident, the report says \"malware infected the portal\". The lessons learned meeting finds that a plug-in was unpatched for 90 days because no one owned it."
+question: "Which is the root cause?"
+options:
+  - { id: a, text: "The malware" }
+  - { id: b, text: "The attacker's IP address" }
+  - { id: c, text: "The lack of an assigned owner for patching the plug-in" }
+  - { id: d, text: "The analyst who closed the first alert" }
+answer: [c]
+explanation:
+  correct: "Root cause analysis looks past symptoms to the underlying condition that can be fixed, here missing ownership in the patch process."
+  wrong:
+    a: "It is the symptom."
+    b: "It is an indicator."
+    d: "Blaming a person hides the process failure."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "Root cause analysis (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["root cause"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

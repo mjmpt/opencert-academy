@@ -1,0 +1,31 @@
+id: ccsp-q-0087
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student asks which hypervisor type large cloud providers run directly on server hardware."
+question: "What is the answer?"
+options:
+  - { id: a, text: "Type 1, bare metal hypervisors" }
+  - { id: b, text: "Type 2, hosted hypervisors" }
+  - { id: c, text: "Emulators only" }
+  - { id: d, text: "Container runtimes" }
+answer: [a]
+explanation:
+  correct: "Type 1 hypervisors run on the hardware, with a smaller attack surface and better performance than hosted ones."
+  wrong:
+    b: "These run on top of a host operating system."
+    c: "Too slow for production."
+    d: "Containers are not hypervisors."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

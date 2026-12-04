@@ -1,0 +1,16 @@
+id: cissp-q-0053
+exam: isc2-cissp
+lang: de
+scenario: "Ein Rechenzentrum möchte eine Sprinkleranlage einsetzen, fürchtet jedoch Wasserschäden durch versehentliche Auslösungen."
+question: "Welches System ist AM BESTEN geeignet?"
+options:
+  - { id: a, text: "Vorgesteuerte Sprinkleranlage (Pre-action)" }
+  - { id: b, text: "Nass-Sprinkleranlage (Wet Pipe)" }
+  - { id: c, text: "Sprühflutanlage (Deluge)" }
+  - { id: d, text: "Keines, eine Branderkennung reicht aus" }
+explanation:
+  correct: "Eine Pre-action-Anlage erfordert zwei Ereignisse, bevor Wasser fließt, was eine versehentliche Auslösung reduziert."
+  wrong:
+    b: "In den Rohren steht ständig Wasser; das Risiko versehentlicher Schäden ist am höchsten."
+    c: "Gibt große Wassermengen gleichzeitig aus allen Köpfen ab."
+    d: "Eine Brandbekämpfung ist weiterhin erforderlich."

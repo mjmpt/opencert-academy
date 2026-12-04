@@ -1,0 +1,31 @@
+id: cbr-q-0034
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A forum post contains <script> code. Every user who opens the thread sends their session cookie to an outside server."
+question: "Which attack type is this?"
+options:
+  - { id: a, text: "Reflected XSS" }
+  - { id: b, text: "Command injection" }
+  - { id: c, text: "SQL injection" }
+  - { id: d, text: "Stored XSS" }
+answer: [d]
+explanation:
+  correct: "The script is saved in the application and served to every visitor, which is stored cross-site scripting."
+  wrong:
+    a: "Reflected XSS is not saved on the server."
+    b: "No OS command runs on the server."
+    c: "The database query is not changed."
+sources:
+  - url: https://owasp.org/www-community/attacks/xss/
+    title: "Cross Site Scripting (XSS) (OWASP)"
+    checked: 2026-11-23
+    expect: ["cross-site scripting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

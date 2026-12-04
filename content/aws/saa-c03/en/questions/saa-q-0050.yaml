@@ -1,0 +1,31 @@
+id: saa-q-0050
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public web app behind an Application Load Balancer is hit by SQL injection attempts."
+question: "Which service filters these requests?"
+options:
+  - { id: a, text: "Network ACLs" }
+  - { id: b, text: "Security groups" }
+  - { id: c, text: "AWS WAF on the load balancer" }
+  - { id: d, text: "AWS Backup" }
+answer: [c]
+explanation:
+  correct: "AWS WAF inspects HTTP requests with rules such as SQL injection protection."
+  wrong:
+    a: "Filter by IP and port only."
+    b: "Filter by IP and port only."
+    d: "Backups."
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+    title: "AWS WAF"
+    checked: 2026-11-24
+    expect: ["aws waf"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

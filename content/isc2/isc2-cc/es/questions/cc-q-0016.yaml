@@ -1,0 +1,16 @@
+id: cc-q-0016
+exam: isc2-cc
+lang: es
+scenario: "Un análisis de impacto en el negocio indica que el sistema de reservas en línea puede perder como máximo 15 minutos de datos."
+question: "¿Qué valor describe esto?"
+options:
+  - { id: a, text: "Objetivo de tiempo de recuperación" }
+  - { id: b, text: "Objetivo de punto de recuperación" }
+  - { id: c, text: "Tiempo máximo tolerable de inactividad" }
+  - { id: d, text: "Tiempo medio entre fallos" }
+explanation:
+  correct: "El RPO es la pérdida máxima aceptable de datos, medida en tiempo. Determina con qué frecuencia se hacen copias de seguridad o réplicas de los datos."
+  wrong:
+    a: "El RTO trata sobre el tiempo de inactividad, no sobre la pérdida de datos."
+    c: "Eso trata sobre cuánto tiempo puede sobrevivir el negocio sin la función."
+    d: "El MTBF es una medida de confiabilidad."

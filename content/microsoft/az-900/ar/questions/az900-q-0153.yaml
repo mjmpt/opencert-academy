@@ -1,0 +1,16 @@
+id: az900-q-0153
+exam: az-900
+lang: ar
+scenario: "يحتاج مسؤول على جهاز كمبيوتر محمول مستعار إلى سطر أوامر مع Azure CLI مسجل دخوله مسبقاً، دون تثبيت أي شيء."
+question: "ما الذي يجب عليه استخدامه؟"
+options:
+  - { id: a, text: "Azure Cloud Shell" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Storage Explorer" }
+explanation:
+  correct: "Cloud Shell هو غلاف في المتصفح مع أدوات Bash أو PowerShell جاهزة وموثقة مسبقاً."
+  wrong:
+    b: "الإدارة الهجينة."
+    c: "نقل غير متصل."
+    d: "تطبيق سطح مكتب يلزم تثبيته."

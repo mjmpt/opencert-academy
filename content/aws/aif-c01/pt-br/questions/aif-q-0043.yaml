@@ -1,0 +1,16 @@
+id: aif-q-0043
+exam: aif-c01
+lang: pt-br
+scenario: "Um banco precisa explicar cada decisão de crédito ao regulador e processar 2 milhões de solicitações por ano com dados tabulares, com resultados que permaneçam iguais para a mesma entrada."
+question: "Qual abordagem se encaixa melhor?"
+options:
+  - { id: a, text: "Pedir a um grande modelo de fundação que avalie o risco de crédito" }
+  - { id: b, text: "Um modelo de ML tradicional treinado com dados rotulados de solicitações, com atribuição de importância das características" }
+  - { id: c, text: "Um modelo de agrupamento não supervisionado" }
+  - { id: d, text: "Um serviço de texto para fala" }
+explanation:
+  correct: "As exigências regulatórias e de explicabilidade, os dados estruturados e o alto volume apontam para um modelo supervisionado tradicional de ML, que gera pontuações estáveis e explicáveis."
+  wrong:
+    a: "A saída de um modelo de fundação pode variar entre execuções, é difícil de explicar e custa mais por decisão nesse volume."
+    c: "O agrupamento não prevê um resultado rotulado, como inadimplência."
+    d: "O Amazon Polly converte texto em fala; ele não pontua solicitações."

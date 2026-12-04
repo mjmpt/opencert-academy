@@ -1,0 +1,16 @@
+id: netp-q-0025
+exam: netplus
+lang: es
+scenario: "Un centro de datos usa un diseño en el que cada conmutador hoja (leaf) se conecta con cada conmutador spine."
+question: "¿Qué arquitectura es esta?"
+options:
+  - { id: a, text: "Spine y leaf" }
+  - { id: b, text: "Núcleo, distribución y acceso en tres capas" }
+  - { id: c, text: "Bus" }
+  - { id: d, text: "Anillo" }
+explanation:
+  correct: "En spine y leaf, cada hoja se conecta con cada spine, lo que da una latencia predecible en el tráfico este-oeste."
+  wrong:
+    b: "Es jerárquica, no una malla completa de hojas a spines."
+    c: "Es un medio compartido heredado."
+    d: "Los dispositivos se conectan en un bucle."

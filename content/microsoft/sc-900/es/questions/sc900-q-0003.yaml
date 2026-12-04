@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: es
+scenario: "Un sistema guarda un valor de longitud fija calculado a partir de cada contraseña, en lugar de la contraseña."
+question: "¿Qué técnica es esta?"
+options:
+  - { id: a, text: "Cifrado simétrico" }
+  - { id: b, text: "Cifrado asimétrico" }
+  - { id: c, text: "Federación" }
+  - { id: d, text: "Hash" }
+explanation:
+  correct: "El hash produce un valor de un solo sentido y longitud fija; las contraseñas se guardan como hash con sal."
+  wrong:
+    a: "El cifrado puede revertirse con una clave."
+    b: "También es reversible con la clave privada."
+    c: "Es una confianza entre proveedores de identidad."

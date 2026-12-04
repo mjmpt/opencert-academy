@@ -1,0 +1,16 @@
+id: aplus-q-0033
+exam: aplus
+lang: de
+scenario: "Die einzige Internetleitung einer Klinik wurde durch Bauarbeiten für einen Tag gekappt."
+question: "Was ist die beste Verbesserung?"
+options:
+  - { id: a, text: "Ein schnellerer Tarif auf derselben Leitung" }
+  - { id: b, text: "Eine zweite Verbindung eines anderen Typs, wie z. B. 5G, mit automatischem Failover" }
+  - { id: c, text: "Eine zweite Leitung im selben Graben" }
+  - { id: d, text: "Größere WLAN-Access-Points" }
+explanation:
+  correct: "Unterschiedliche Verbindungen von verschiedenen Anbietern oder über andere Wege bieten Redundanz."
+  wrong:
+    a: "Derselbe einzelne Fehlerpunkt."
+    c: "Fällt gemeinsam aus."
+    d: "Nicht relevant."

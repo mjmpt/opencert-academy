@@ -1,0 +1,16 @@
+id: sc900-q-0023
+exam: sc-900
+lang: zh-hant
+scenario: "CTO 希望以單一百分比，顯示雲端環境遵循資安建議的程度。"
+question: "哪一項 Defender for Cloud 功能提供這個數值？"
+options:
+  - { id: a, text: "Secure score" }
+  - { id: b, text: "Compliance score" }
+  - { id: c, text: "事件嚴重性" }
+  - { id: d, text: "保留標籤" }
+explanation:
+  correct: "Defender for Cloud 的 Secure score 會總結安全態勢；修正建議會提高分數。"
+  wrong:
+    b: "這是 Purview 用來衡量法遵動作的指標。"
+    c: "適用於警示。"
+    d: "屬於 Purview 的資料生命週期。"

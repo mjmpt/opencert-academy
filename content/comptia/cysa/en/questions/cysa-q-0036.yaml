@@ -1,0 +1,31 @@
+id: cysa-q-0036
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before the holiday season a retailer wants to test its new incident response plan without touching production systems. Leaders, IT and legal will walk through a ransomware scenario in a meeting room."
+question: "What is this exercise called?"
+options:
+  - { id: a, text: "Penetration test" }
+  - { id: b, text: "Tabletop exercise" }
+  - { id: c, text: "Full-scale exercise" }
+  - { id: d, text: "Red team engagement" }
+answer: [b]
+explanation:
+  correct: "A tabletop exercise is a discussion-based walk-through of a scenario. It finds gaps in roles, communication and decisions at low cost."
+  wrong:
+    a: "That attacks real systems."
+    c: "That uses real systems and teams."
+    d: "That simulates a real attacker against live systems."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

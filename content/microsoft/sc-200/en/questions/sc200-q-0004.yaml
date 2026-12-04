@@ -1,0 +1,31 @@
+id: sc200-q-0004
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts must be able to run live response sessions on devices, but the option is not available in the device page."
+question: "What must be turned on?"
+options:
+  - { id: a, text: "Tamper protection" }
+  - { id: b, text: "An ASR rule" }
+  - { id: c, text: "A Sentinel playbook" }
+  - { id: d, text: "Live response in Defender for Endpoint advanced features" }
+answer: [d]
+explanation:
+  correct: "Live response is enabled in Settings > Endpoints > Advanced features; unsigned script execution is a separate setting."
+  wrong:
+    a: "Protects settings but does not enable live response."
+    b: "Unrelated."
+    c: "Runs in Sentinel, not on devices."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/advanced-features
+    title: "Configure advanced features in Defender for Endpoint (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["advanced features", "live response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

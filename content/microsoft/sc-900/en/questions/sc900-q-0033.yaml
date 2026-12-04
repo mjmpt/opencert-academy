@@ -1,0 +1,31 @@
+id: sc900-q-0033
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phishing email, a suspicious cloud sign-in and a malicious process on a laptop are all part of one attack."
+question: "What does Microsoft Defender XDR do with these signals?"
+options:
+  - { id: a, text: "Keeps them as separate alerts in separate portals" }
+  - { id: b, text: "Correlates them into a single incident with the full attack story" }
+  - { id: c, text: "Deletes the low-severity alerts" }
+  - { id: d, text: "Converts them into sensitivity labels" }
+answer: [b]
+explanation:
+  correct: "Defender XDR correlates signals across email, identity, endpoints and apps into incidents and supports automated response."
+  wrong:
+    a: "XDR correlates them."
+    c: "Not its purpose."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender
+    title: "What is Microsoft Defender XDR? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["defender xdr"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

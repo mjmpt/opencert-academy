@@ -1,0 +1,16 @@
+id: saa-q-0035
+exam: saa-c03
+lang: ja
+scenario: "数千台の車両からのGPSイベントは、車両ごとの順序を保ったまま不正検知アプリケーションによって数秒以内に処理される必要があり、過去1日分のデータをリプレイできる機能も必要です。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon Data Firehose" }
+  - { id: b, text: "Amazon SQS標準キュー" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Kinesis Data Streams" }
+explanation:
+  correct: "Kinesis Data Streamsは、シャードごとの順序付きレコード、リアルタイムのコンシューマー、およびリプレイ用の設定可能な保持期間を提供します。"
+  wrong:
+    a: "Firehoseは宛先へ配信するサービスであり、リプレイ付きのカスタム順序付けコンシューマーはサポートしません。"
+    b: "順序保証とリプレイ機能がありません。"
+    c: "DataSyncはファイルを転送します。"

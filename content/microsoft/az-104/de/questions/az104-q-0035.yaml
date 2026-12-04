@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: de
+scenario: "Jedes Release einer Web-App auf App Service verursacht einen kurzen Ausfall."
+question: "Was sollte verwendet werden, um ohne Ausfallzeit bereitzustellen?"
+options:
+  - { id: a, text: "Ein Staging-Bereitstellungsslot und ein Swap" }
+  - { id: b, text: "Hochskalieren des Plans" }
+  - { id: c, text: "Eine Ressourcensperre" }
+  - { id: d, text: "Ein neuer App Service-Plan für jedes Release" }
+explanation:
+  correct: "Die Bereitstellung in einen Staging-Slot, das Aufwärmen und anschließende Swappen ermöglicht Releases ohne Ausfallzeit und ein einfaches Rollback."
+  wrong:
+    b: "Mehr Kapazität beseitigt keine Bereitstellungsausfallzeit."
+    c: "Verhindert Änderungen."
+    d: "Unnötig."

@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: pt-br
+scenario: "Engenheiros precisam explorar bilhões de linhas de telemetria com consultas ad hoc de séries temporais em segundos."
+question: "Qual serviço de análise atende melhor?"
+options:
+  - { id: a, text: "Azure SQL Database na camada Basic" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Azure Data Explorer (ou o mecanismo de análise em tempo real do Fabric) com KQL" }
+explanation:
+  correct: "O Azure Data Explorer foi feito para consultas ad hoc rápidas sobre grandes conjuntos de logs e telemetria."
+  wrong:
+    a: "Não serve para esse volume."
+    b: "Não é um mecanismo de análise."
+    c: "Mensageria."

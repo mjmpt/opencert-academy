@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: ja
+scenario: "データ保護責任者が、Microsoftが広告のターゲティングに会社のメールの内容を使用しているかどうかを尋ねています。"
+question: "これに対応しているMicrosoftのプライバシー原則はどれですか？"
+options:
+  - { id: a, text: "透明性（Transparency）" }
+  - { id: b, text: "顧客への利益（Benefits to you）" }
+  - { id: c, text: "コンテンツに基づくターゲティングの禁止（No content-based targeting）" }
+  - { id: d, text: "強力な法的保護（Strong legal protections）" }
+explanation:
+  correct: "Microsoftの「コンテンツに基づくターゲティングの禁止」の原則は、メールやチャットなどの顧客コンテンツを広告に使用しないことを明記しています。"
+  wrong:
+    a: "データの利用について明確であることに関する原則です。"
+    b: "データの利用が顧客に利益をもたらすことに関する原則です。"
+    d: "プライバシー法の尊重に関する原則です。"

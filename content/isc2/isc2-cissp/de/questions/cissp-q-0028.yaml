@@ -1,0 +1,16 @@
+id: cissp-q-0028
+exam: isc2-cissp
+lang: de
+scenario: "DLP-Regeln können vertrauliche Dokumente nicht erkennen, die Mitarbeitende auf gemeinsam genutzten Laufwerken erstellt haben."
+question: "Was würde die automatisierte Handhabung AM MEISTEN unterstützen?"
+options:
+  - { id: a, text: "Weitere DLP-Lizenzen" }
+  - { id: b, text: "Längere Aufbewahrungsfristen" }
+  - { id: c, text: "Deaktivieren der gemeinsam genutzten Laufwerke" }
+  - { id: d, text: "Maschinenlesbare Klassifizierungs-Labels, die auf Dokumente angewendet werden" }
+explanation:
+  correct: "Metadaten-Labels ermöglichen es DLP-, Zugriffskontroll- und Verschlüsselungswerkzeugen, automatisch die richtige Handhabung anzuwenden."
+  wrong:
+    a: "Lizenzen teilen dem Werkzeug nicht mit, was sensibel ist."
+    b: "Aufbewahrung identifiziert keine Daten."
+    c: "Das blockiert die Arbeit, löst aber die Kennzeichnung nicht."

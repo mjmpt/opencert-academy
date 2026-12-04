@@ -1,0 +1,16 @@
+id: cissp-q-0120
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司希望采用一套标准的安全要求来验证其 Web 应用，并根据风险进行调整。"
+question: "哪种资源适用？"
+options:
+  - { id: a, text: "仅 OWASP Top 10" }
+  - { id: b, text: "ISO 9001" }
+  - { id: c, text: "OWASP ASVS" }
+  - { id: d, text: "RAID 级别" }
+explanation:
+  correct: "ASVS 定义了可验证的要求，并按照与应用程序风险相匹配的级别划分。"
+  wrong:
+    a: "这是一份风险意识清单。"
+    b: "这是质量管理标准。"
+    d: "这是存储技术。"

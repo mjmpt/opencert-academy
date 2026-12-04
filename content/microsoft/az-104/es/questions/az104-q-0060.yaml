@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: es
+scenario: "Un administrador debe demostrar que las VM pueden ejecutarse en la región secundaria sin afectar a producción."
+question: "¿Qué acción de Site Recovery se ajusta?"
+options:
+  - { id: a, text: "Conmutación por error planificada" }
+  - { id: b, text: "Conmutación de prueba a una red virtual aislada" }
+  - { id: c, text: "Reproteger" }
+  - { id: d, text: "Confirmar" }
+explanation:
+  correct: "La conmutación de prueba crea VM a partir de un punto de recuperación en una red aislada."
+  wrong:
+    a: "Traslada producción."
+    c: "Inicia la replicación inversa."
+    d: "Finaliza una conmutación por error."

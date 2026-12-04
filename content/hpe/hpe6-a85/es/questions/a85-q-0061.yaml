@@ -1,0 +1,16 @@
+id: a85-q-0061
+exam: hpe6-a85
+lang: es
+scenario: "Los usuarios informan de \"no hay internet\". El técnico quiere reiniciar el switch de acceso de inmediato."
+question: "Según un método estructurado, ¿qué va primero?"
+options:
+  - { id: a, text: "Reiniciar para borrar la falla" }
+  - { id: b, text: "Definir el problema y reunir información, como la configuración IP de los clientes y los cambios recientes" }
+  - { id: c, text: "Reemplazar el switch" }
+  - { id: d, text: "Cerrar el ticket" }
+explanation:
+  correct: "Definir, reunir datos y acotar el problema antes de cambiar nada."
+  wrong:
+    a: "Destruye evidencias y puede ampliar el impacto."
+    c: "Es prematuro."
+    d: "No se ha corregido nada."

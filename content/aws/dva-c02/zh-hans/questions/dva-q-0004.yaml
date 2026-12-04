@@ -1,0 +1,16 @@
+id: dva-q-0004
+exam: dva-c02
+lang: zh-hans
+scenario: "应用程序通过 AWS SDK 调用 DynamoDB。在流量高峰期间，某些调用因限流 (throttling) 错误而失败。"
+question: "代码应对这些错误做什么？"
+options:
+  - { id: a, text: "在紧凑的循环中立即重试，直到成功" }
+  - { id: b, text: "将其视为永久失败并丢弃请求" }
+  - { id: c, text: "在每次出错时切换到不同的 AWS 区域" }
+  - { id: d, text: "使用指数退避 (exponential backoff) 和抖动 (jitter) 进行重试，正如 SDK 重试模式所做的那样" }
+explanation:
+  correct: "限流错误是可重试的。带抖动的指数退避会将重试分散开，而 SDK 标准和自适应重试模式实现了这一点。"
+  wrong:
+    a: "通过增加负载使限流情况恶化。"
+    b: "限流是暂时的；丢弃会导致工作丢失。"
+    c: "增加了复杂性，且没有解决根本原因。"

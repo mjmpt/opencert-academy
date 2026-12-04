@@ -1,0 +1,31 @@
+id: cdl-q-0032
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A health company must keep patient data encrypted even while it is being processed in memory."
+question: "Which Google Cloud capability addresses this?"
+options:
+  - { id: a, text: "Default encryption at rest" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "TLS" }
+  - { id: d, text: "Cloud DNS" }
+answer: [b]
+explanation:
+  correct: "Confidential Computing protects data in use by keeping it encrypted while it is processed."
+  wrong:
+    a: "That protects stored data only."
+    c: "TLS protects data in transit."
+    d: "Not an encryption capability."
+sources:
+  - url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+    title: "Confidential Computing overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["in use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

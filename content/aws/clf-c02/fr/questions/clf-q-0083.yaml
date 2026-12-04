@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: fr
+scenario: "Une start-up a besoin d'un support technique 24 h/24 et 7 j/7 de la part des ingénieurs AWS pour sa charge de production, mais n'a pas besoin d'un gestionnaire de compte technique. Elle veut l'offre actuelle la moins chère qui convienne."
+question: "Quelle offre de support doit-elle choisir ?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "Business Support+ est l'offre actuelle qui ajoute un support technique 24 h/24 et 7 j/7 avec accès aux ingénieurs AWS. Un TAM désigné commence avec Enterprise Support."
+  wrong:
+    a: "Basic n'inclut pas de dossiers de support technique."
+    c: "Elle inclut un TAM, ce qui dépasse le besoin."
+    d: "C'est le niveau le plus élevé, bien au-delà du besoin."

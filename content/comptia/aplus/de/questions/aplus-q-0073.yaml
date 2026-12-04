@@ -1,0 +1,16 @@
+id: aplus-q-0073
+exam: aplus
+lang: de
+scenario: "Ein Referent verbindet sich mit einem Besprechungsraum-Display und sieht \"No signal\"."
+question: "Was sollte zuerst überprüft werden?"
+options:
+  - { id: a, text: "Die Eingangsquelle des Displays und der Projektionsmodus des Laptops (Win + P)" }
+  - { id: b, text: "Das Display austauschen" }
+  - { id: c, text: "Das BIOS aktualisieren" }
+  - { id: d, text: "Den WLAN-Kanal wechseln" }
+explanation:
+  correct: "Die Auswahl des Eingangs und des Projektionsmodus lösen die meisten Fälle von \"Kein Signal\"."
+  wrong:
+    b: "Zu früh."
+    c: "Steht in keinem Zusammenhang."
+    d: "Steht in keinem Zusammenhang."

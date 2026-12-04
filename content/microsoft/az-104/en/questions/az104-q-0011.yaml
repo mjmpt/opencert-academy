@@ -1,0 +1,31 @@
+id: az104-q-0011
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance wants an email when a subscription's monthly spending reaches 80% of the expected amount."
+question: "What should be created?"
+options:
+  - { id: a, text: "A budget with an alert threshold in Cost Management" }
+  - { id: b, text: "An Azure Policy" }
+  - { id: c, text: "A resource lock" }
+  - { id: d, text: "An NSG rule" }
+answer: [a]
+explanation:
+  correct: "Budgets in Cost Management send alerts at actual or forecasted thresholds."
+  wrong:
+    b: "Policies control resource configuration."
+    c: "Prevents changes."
+    d: "Network filtering."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
+    title: "Create and manage budgets (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["budget"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

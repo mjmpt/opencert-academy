@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: ja
+scenario: "攻撃者が盗んだアプリトークンを使用して Microsoft Graph を呼び出し、多くのユーザーのメールを読み取りました。アナリストは各 Graph API リクエストの記録を必要としています。"
+question: "何を有効化してクエリすべきですか？"
+options:
+  - { id: a, text: "Sentinel ブック" }
+  - { id: b, text: "診断設定を通じて Log Analytics ワークスペースに送信された Microsoft Graph アクティビティログ" }
+  - { id: c, text: "Windows Event Forwarding" }
+  - { id: d, text: "Audit (Standard) のみ" }
+explanation:
+  correct: "Graph アクティビティログは Microsoft Graph への HTTP リクエストを記録し、Entra の診断設定でエクスポートされます。"
+  wrong:
+    a: "リクエストを記録しません。"
+    c: "Windows イベントを収集します。"
+    d: "すべての Graph API リクエストを記録するわけではありません。"

@@ -1,0 +1,16 @@
+id: aif-q-0047
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe de ciência de dados retreina modelos à mão, a partir de notebooks. Ninguém consegue dizer qual versão do modelo está em produção nem reproduzir a execução de treinamento do trimestre passado."
+question: "Qual combinação resolve isso?"
+options:
+  - { id: a, text: "Amazon Polly e Amazon Lex" }
+  - { id: b, text: "SageMaker Pipelines para automatizar o treinamento e SageMaker Model Registry para versionar e aprovar modelos" }
+  - { id: c, text: "Amazon Macie e AWS PrivateLink" }
+  - { id: d, text: "Provisioned Throughput no Amazon Bedrock" }
+explanation:
+  correct: "MLOps exige pipelines repetíveis e modelos versionados e aprovados; o SageMaker Pipelines automatiza o fluxo e o Model Registry controla versões e aprovações."
+  wrong:
+    a: "Esses serviços criam interfaces de voz e de chat, não fluxos de ML."
+    c: "Esses serviços protegem dados e o acesso à rede, não o versionamento de modelos."
+    d: "O Provisioned Throughput reserva capacidade de modelo; ele não versiona modelos."

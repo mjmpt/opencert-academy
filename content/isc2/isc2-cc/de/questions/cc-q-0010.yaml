@@ -1,0 +1,16 @@
+id: cc-q-0010
+exam: isc2-cc
+lang: de
+scenario: "Auf einem älteren Laborgerät lassen sich weder Verschlüsselung noch Endpoint-Sicherheitssoftware installieren. Das Team isoliert das Gerät in einem eigenen Netzwerksegment und überwacht den gesamten Datenverkehr engmaschig."
+question: "Welche Art von Kontrolle stellen die Isolierung und Überwachung dar?"
+options:
+  - { id: a, text: "Abschreckend" }
+  - { id: b, text: "Kompensierend" }
+  - { id: c, text: "Korrektiv" }
+  - { id: d, text: "Rein administrativ" }
+explanation:
+  correct: "Eine kompensierende Kontrolle ist eine Alternative, die eingesetzt wird, wenn die reguläre Kontrolle nicht angewendet werden kann."
+  wrong:
+    a: "Sie schreckt Angreifer nicht ab, sondern ersetzt fehlende Schutzmaßnahmen."
+    c: "Es wird kein Schaden repariert."
+    d: "Netzwerkisolierung und Überwachung sind technische Kontrollen."

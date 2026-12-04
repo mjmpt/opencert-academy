@@ -1,0 +1,16 @@
+id: saa-q-0059
+exam: saa-c03
+lang: fr
+scenario: "Le trafic doit être dirigé vers un site principal et basculer vers un site de secours uniquement lorsque les vérifications d'état échouent."
+question: "Quelle politique de routage Route 53 convient ?"
+options:
+  - { id: a, text: "Pondéré (Weighted)" }
+  - { id: b, text: "Basculement (Failover)" }
+  - { id: c, text: "Géolocalisation (Geolocation)" }
+  - { id: d, text: "Réponse à valeurs multiples (Multivalue answer)" }
+explanation:
+  correct: "Le routage par basculement envoie le trafic vers le site secondaire lorsque le site principal est défaillant."
+  wrong:
+    a: "Répartit le trafic selon un poids."
+    c: "Achemine selon l'emplacement de l'utilisateur."
+    d: "Renvoie plusieurs enregistrements sains."

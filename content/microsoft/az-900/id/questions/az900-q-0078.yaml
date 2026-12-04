@@ -1,0 +1,16 @@
+id: az900-q-0078
+exam: az-900
+lang: id
+scenario: "Perusahaan harus memastikan setiap sumber daya baru memenuhi standar perusahaan dan aturan regulasi secara otomatis."
+question: "Manfaat awan apakah ini?"
+options:
+  - { id: a, text: "Skalabilitas" }
+  - { id: b, text: "Ketersediaan tinggi (high availability)" }
+  - { id: c, text: "Tata kelola (governance)" }
+  - { id: d, text: "Elastisitas" }
+explanation:
+  correct: "Fitur tata kelola awan, seperti templat dan kebijakan, membantu penyebaran memenuhi standar dan aturan kepatuhan."
+  wrong:
+    a: "Tentang kapasitas."
+    b: "Tentang waktu aktif."
+    d: "Tentang perubahan kapasitas otomatis."

@@ -1,0 +1,31 @@
+id: cysa-q-0057
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst wants to search all endpoints for a file hash and kill matching processes immediately."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "A SIEM dashboard only" }
+  - { id: b, text: "A NetFlow collector" }
+  - { id: c, text: "A vulnerability scanner" }
+  - { id: d, text: "An EDR platform" }
+answer: [d]
+explanation:
+  correct: "EDR supports fleet-wide search and response actions on endpoints."
+  wrong:
+    a: "Search, but not endpoint action."
+    b: "Network summaries."
+    c: "Not for live response."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/sandbox
+    title: "Sandbox (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["sandbox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

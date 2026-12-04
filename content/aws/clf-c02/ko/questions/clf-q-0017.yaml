@@ -1,0 +1,16 @@
+id: clf-q-0017
+exam: clf-c02
+lang: ko
+scenario: "회사는 S3와 EBS의 데이터를 암호화하는 데 쓰는 키를 생성하고, 교체하고, 접근을 통제해야 합니다."
+question: "이를 위해 만들어진 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Key Management Service(AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+explanation:
+  correct: "AWS KMS는 데이터를 암호화하고 서명하는 데 쓰는 키를 생성하고 통제하며, 키 정책이 각 키를 누가 사용할 수 있는지 결정합니다. S3와 EBS 암호화는 KMS 키를 사용합니다."
+  wrong:
+    b: "Secrets Manager는 비밀번호와 API 키 같은 비밀을 저장하며, 스토리지 서비스의 암호화 키를 저장하지는 않습니다."
+    c: "Certificate Manager는 TLS 인증서를 발급하고 관리합니다."
+    d: "IAM Identity Center는 계정과 애플리케이션에 대한 직원 로그인을 관리합니다."

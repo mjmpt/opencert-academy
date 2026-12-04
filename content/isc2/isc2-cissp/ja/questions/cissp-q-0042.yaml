@@ -1,0 +1,16 @@
+id: cissp-q-0042
+exam: isc2-cissp
+lang: ja
+scenario: "評価者が新しいシステムの管理策のテストを完了し、中程度（Moderate）の問題を3件発見しました。"
+question: "これらのリスクを抱えたままシステムの本番稼働を許可するかどうかを決定するのは誰ですか。"
+options:
+  - { id: a, text: "認可責任者（Authorizing official）" }
+  - { id: b, text: "評価者（Assessor）" }
+  - { id: c, text: "開発者（Developer）" }
+  - { id: d, text: "ヘルプデスク" }
+explanation:
+  correct: "認可責任者が残留リスクを正式に受容し、運用認可（ATO）を付与します。"
+  wrong:
+    b: "評価者は指摘事項を報告する役割です。"
+    c: "開発者が決定することではありません。"
+    d: "ヘルプデスクの役割ではありません。"

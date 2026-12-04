@@ -1,0 +1,31 @@
+id: netp-q-0064
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engineers need to see which hosts use the most bandwidth on the WAN and on which ports, without capturing payloads."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "NetFlow or IPFIX flow data" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "SNMP traps" }
+  - { id: d, text: "Full packet capture" }
+answer: [a]
+explanation:
+  correct: "Flow records summarize conversations with addresses, ports and byte counts."
+  wrong:
+    b: "Event messages."
+    c: "Alerts on events."
+    d: "Captures payloads and uses more storage."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011, IPFIX Protocol Specification"
+    checked: 2026-11-24
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

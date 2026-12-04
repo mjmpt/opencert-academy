@@ -1,0 +1,16 @@
+id: netp-q-0097
+exam: netplus
+lang: es
+scenario: "Un técnico empieza haciendo ping a un servidor remoto; si funciona, revisa las capas superiores; si no funciona, revisa las inferiores."
+question: "¿Qué enfoque es este?"
+options:
+  - { id: a, text: "De arriba hacia abajo" }
+  - { id: b, text: "De abajo hacia arriba" }
+  - { id: c, text: "Dividir y conquistar" }
+  - { id: d, text: "Escalamiento" }
+explanation:
+  correct: "Dividir y conquistar empieza en el medio de la pila y avanza hacia arriba o hacia abajo según los resultados."
+  wrong:
+    a: "Empieza en la capa 7."
+    b: "Empieza en la capa 1."
+    d: "Consiste en pasar el caso a otro equipo."

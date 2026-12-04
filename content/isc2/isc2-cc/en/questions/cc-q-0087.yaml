@@ -1,0 +1,31 @@
+id: cc-q-0087
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A metric shows 37 open vulnerabilities but no target or previous values."
+question: "What is missing to make it meaningful?"
+options:
+  - { id: a, text: "A baseline and a target" }
+  - { id: b, text: "A firewall" }
+  - { id: c, text: "A policy signature" }
+  - { id: d, text: "More decimal places" }
+answer: [a]
+explanation:
+  correct: "Baselines and targets give metrics meaning."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Not useful."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/metrics
+    title: "Metrics (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

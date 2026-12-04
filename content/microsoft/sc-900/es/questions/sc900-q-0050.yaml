@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: es
+scenario: "Los atacantes envían muchas solicitudes push de MFA con la esperanza de que el usuario toque Aprobar."
+question: "¿Qué función de Authenticator ayuda a evitarlo?"
+options:
+  - { id: a, text: "Respaldo por SMS" }
+  - { id: b, text: "Preguntas de seguridad" }
+  - { id: c, text: "Contraseñas más largas" }
+  - { id: d, text: "Number matching" }
+explanation:
+  correct: "El number matching exige escribir el número que aparece al iniciar sesión."
+  wrong:
+    a: "Método más débil."
+    b: "No tiene relación."
+    c: "No tiene relación con la fatiga de push."

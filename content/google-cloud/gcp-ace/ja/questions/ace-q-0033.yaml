@@ -1,0 +1,16 @@
+id: ace-q-0033
+exam: gcp-ace
+lang: ja
+scenario: "内部サービスに、会社の VPC ネットワーク内でのみ名前解決される DNS 名が必要です。"
+question: "何を作成すべきですか。"
+options:
+  - { id: a, text: "パブリック Cloud DNS ゾーン" }
+  - { id: b, text: "静的外部 IP" }
+  - { id: c, text: "ファイアウォール ルール" }
+  - { id: d, text: "対象 VPC ネットワークに許可されたプライベート Cloud DNS ゾーン" }
+explanation:
+  correct: "プライベート ゾーンは、関連付けられた VPC ネットワークに対してのみ名前解決を行います。"
+  wrong:
+    a: "インターネット上で公開されてしまいます。"
+    b: "プライベートな名前とは無関係です。"
+    c: "名前解決を提供しません。"

@@ -1,0 +1,21 @@
+id: clf-q-0051
+exam: clf-c02
+lang: es
+scenario: >
+  Los recursos tienen las etiquetas `department=marketing` o `department=sales`, pero Cost
+  Explorer no puede agrupar los costos por departamento.
+question: >
+  ¿Cuál es el paso que probablemente falta?
+options:
+  - { id: a, text: "Las etiquetas deben escribirse en mayúsculas" }
+  - { id: b, text: "La clave de la etiqueta debe activarse como cost allocation tag en la consola de Billing" }
+  - { id: c, text: "Cada departamento necesita su propia Región de AWS" }
+  - { id: d, text: "La empresa debe comprar antes un Savings Plan" }
+explanation:
+  correct: >
+    Las etiquetas definidas por el usuario aparecen en los informes de costos solo después de
+    activarlas como cost allocation tags en la consola de Billing and Cost Management.
+  wrong:
+    a: "Las mayúsculas no controlan si las etiquetas aparecen en la facturación."
+    c: "No se necesitan Regiones para repartir costos por departamento."
+    d: "Los Savings Plans no tienen relación con los informes por etiqueta."

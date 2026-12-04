@@ -1,0 +1,16 @@
+id: cissp-q-0042
+exam: isc2-cissp
+lang: es
+scenario: "Un evaluador terminó de probar los controles de un nuevo sistema y encontró tres problemas moderados."
+question: "¿Quién decide si el sistema puede entrar en producción con estos riesgos?"
+options:
+  - { id: a, text: "El responsable autorizador" }
+  - { id: b, text: "El evaluador" }
+  - { id: c, text: "El desarrollador" }
+  - { id: d, text: "La mesa de ayuda" }
+explanation:
+  correct: "El responsable autorizador acepta formalmente el riesgo residual y concede la autorización para operar."
+  wrong:
+    b: "El evaluador informa de los hallazgos."
+    c: "Esa decisión no les corresponde."
+    d: "No es su función."

@@ -1,0 +1,31 @@
+id: sc900-q-0039
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An employee tries to email a spreadsheet of credit card numbers to a personal address."
+question: "Which feature can block this and show the user a policy tip?"
+options:
+  - { id: a, text: "Retention policies" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Data loss prevention (DLP) policies" }
+  - { id: d, text: "Content explorer" }
+answer: [c]
+explanation:
+  correct: "DLP policies detect sensitive information and can block, warn with policy tips, or allow override with justification."
+  wrong:
+    a: "Control lifecycle."
+    b: "Detects threats after the fact."
+    d: "Shows where data is."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+    title: "Learn about data loss prevention (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["data loss prevention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

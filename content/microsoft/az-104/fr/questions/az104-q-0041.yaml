@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: fr
+scenario: "Les serveurs web doivent joindre les serveurs de base de données sur le port 1433, et de nouveaux serveurs sont ajoutés souvent. L'équipe souhaite des règles sans adresses IP."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Des points de terminaison de service" }
+  - { id: b, text: "Des groupes de sécurité d'application référencés dans des règles NSG" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Un équilibreur de charge public" }
+explanation:
+  correct: "Les ASG regroupent les NIC par rôle afin que les règles NSG puissent référencer des rôles au lieu d'adresses IP."
+  wrong:
+    a: "Sert à l'accès PaaS."
+    c: "Sert à la résolution de noms."
+    d: "Répartit le trafic."

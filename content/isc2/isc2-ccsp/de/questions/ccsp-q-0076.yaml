@@ -1,0 +1,16 @@
+id: ccsp-q-0076
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Führungskraft fragt, warum IRM benötigt wird, obwohl die Dokumentenbibliothek bereits strenge Zugriffsberechtigungen hat."
+question: "Was fügt IRM hinzu?"
+options:
+  - { id: a, text: "Schnellere Dateidownloads" }
+  - { id: b, text: "Günstigeren Speicher" }
+  - { id: c, text: "Automatische Backups" }
+  - { id: d, text: "Schutz, der mit der Datei reist, nachdem sie die Bibliothek verlassen hat" }
+explanation:
+  correct: "Bibliotheksberechtigungen enden an der Bibliothek; IRM-Richtlinien bleiben an der Datei haften, wohin auch immer sie kopiert wird."
+  wrong:
+    a: "Nicht zutreffend."
+    b: "Nicht zutreffend."
+    c: "Nicht zutreffend."

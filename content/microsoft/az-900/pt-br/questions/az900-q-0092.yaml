@@ -1,0 +1,16 @@
+id: az900-q-0092
+exam: az-900
+lang: pt-br
+scenario: "Um estudante pergunta quantas zonas de disponibilidade tem uma região do Azure habilitada para zonas."
+question: "Qual é a resposta correta?"
+options:
+  - { id: a, text: "No mínimo três" }
+  - { id: b, text: "Exatamente uma" }
+  - { id: c, text: "Exatamente duas" }
+  - { id: d, text: "Sempre dez" }
+explanation:
+  correct: "As regiões habilitadas para zonas têm no mínimo três zonas de disponibilidade separadas."
+  wrong:
+    b: "Assim não haveria redundância entre zonas."
+    c: "Poucas demais."
+    d: "Não existe essa regra."

@@ -1,0 +1,16 @@
+id: cissp-q-0024
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa distingue entre la concienciación de todo el personal, la formación para funciones concretas y la educación para especialistas."
+question: "¿Qué actividad es formación?"
+options:
+  - { id: a, text: "Carteles sobre el tailgating en el vestíbulo" }
+  - { id: b, text: "Un curso de codificación segura para desarrolladores" }
+  - { id: c, text: "Un título universitario en seguridad" }
+  - { id: d, text: "Un boletín mensual" }
+explanation:
+  correct: "La formación desarrolla habilidades específicas de cada función; la concienciación cambia la atención; la educación desarrolla un conocimiento profundo."
+  wrong:
+    a: "Eso es concienciación."
+    c: "Eso es educación."
+    d: "Eso es concienciación."

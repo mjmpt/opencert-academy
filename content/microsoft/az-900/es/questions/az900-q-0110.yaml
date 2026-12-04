@@ -1,0 +1,16 @@
+id: az900-q-0110
+exam: az-900
+lang: es
+scenario: "Una cuenta de almacenamiento debe ser accesible solo desde una red virtual de la empresa, sin ninguna ruta por la internet pública."
+question: "¿Qué debe usarse?"
+options:
+  - { id: a, text: "Un endpoint público con una clave fuerte" }
+  - { id: b, text: "Un nivel de almacenamiento más grande" }
+  - { id: c, text: "Una zona pública de Azure DNS" }
+  - { id: d, text: "Un private endpoint" }
+explanation:
+  correct: "Un private endpoint da a un servicio una IP privada en su red virtual."
+  wrong:
+    a: "Sigue estando en internet."
+    b: "No tiene relación."
+    c: "Solo resolución de nombres."

@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: ja
+scenario: "クエリの出力に必要な列が不足しているため、カスタム検出ルールを保存できません。"
+question: "カスタム検出クエリは通常どの列を返す必要がありますか。"
+options:
+  - { id: a, text: "Timestamp のみ" }
+  - { id: b, text: "AccountName のみ" }
+  - { id: c, text: "クエリが実行できれば任意の列" }
+  - { id: d, text: "Timestamp と ReportId (または同等のイベント ID)、および DeviceId などのエンティティ列" }
+explanation:
+  correct: "カスタム検出では、アラートとアクションを作成できるように、イベントと影響を受けるエンティティを識別する列が必要です。"
+  wrong:
+    a: "イベントとエンティティを識別するには不十分です。"
+    b: "イベント識別子が不足しています。"
+    c: "ルールには特定の列が必要です。"

@@ -1,0 +1,31 @@
+id: sc200-q-0025
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Sentinel detection for a high-risk admin action must fire within about a minute of the event."
+question: "Which analytics rule type fits best?"
+options:
+  - { id: a, text: "Near-real-time (NRT) rule" }
+  - { id: b, text: "Scheduled rule running daily" }
+  - { id: c, text: "Fusion only" }
+  - { id: d, text: "Microsoft security incident creation rule" }
+answer: [a]
+explanation:
+  correct: "NRT rules run every minute over the latest data, giving the fastest custom detections."
+  wrong:
+    b: "Too slow."
+    c: "Correlates multi-stage attacks; not a custom one-minute rule."
+    d: "Creates incidents from other Microsoft products' alerts."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/near-real-time-rules
+    title: "Near-real-time (NRT) analytics rules (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["near-real-time", "nrt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

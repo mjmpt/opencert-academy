@@ -1,0 +1,31 @@
+id: ccna-q-0010
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Three APs on the 2.4 GHz band need channels that do not overlap."
+question: "Which set should be used in most regions?"
+options:
+  - { id: a, text: "1, 2, 3" }
+  - { id: b, text: "1, 5, 9" }
+  - { id: c, text: "1, 6, 11" }
+  - { id: d, text: "3, 8, 13" }
+answer: [c]
+explanation:
+  correct: "On 2.4 GHz with 20 MHz channels, 1, 6 and 11 are the commonly used non-overlapping channels."
+  wrong:
+    a: "Adjacent channels overlap."
+    b: "These still partially overlap with 20 MHz channels."
+    d: "Not the standard non-overlapping set in most regions."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN MAC and PHY Specifications"
+    checked: 2026-11-22
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

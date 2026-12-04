@@ -1,0 +1,22 @@
+id: az900-q-0006
+exam: az-900
+lang: pt-br
+scenario: >
+  Um site de venda de ingressos roda em quatro servidores web idênticos. Quando as
+  vendas de um show abrem, o tráfego aumenta dez vezes por duas horas. A equipe quer
+  mais servidores no pico e menos depois.
+question: >
+  Como se chama esse tipo de escala?
+options:
+  - { id: a, text: "Escala vertical, dando mais CPU e memória a cada servidor" }
+  - { id: b, text: "Escala horizontal, adicionando mais instâncias de servidor" }
+  - { id: c, text: "Replicação geográfica, copiando o site para outra região" }
+  - { id: d, text: "Alta disponibilidade, colocando os servidores em zonas de disponibilidade" }
+explanation:
+  correct: >
+    Adicionar ou remover instâncias conforme a demanda é a escala horizontal, também
+    chamada de scale out e scale in. É um dos benefícios de escalabilidade da nuvem.
+  wrong:
+    a: "A escala vertical (scale up) muda o tamanho de cada servidor, não a quantidade de servidores."
+    c: "Copiar para outra região trata de resiliência e latência, não de atender um pico de duas horas."
+    d: "As zonas de disponibilidade protegem contra a falha de um datacenter. Elas não adicionam capacidade no pico."

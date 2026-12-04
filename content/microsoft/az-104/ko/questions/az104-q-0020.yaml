@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: ko
+scenario: "관리자는 온프레미스 서버의 2TB 파일을 스크립트로 실행할 수 있는 명령줄 도구를 사용해 Blob Storage에 업로드해야 합니다."
+question: "어떤 도구가 적합합니까?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "AzCopy는 Blob Storage와 Azure Files 사이에서 데이터를 복사하는 명령줄 도구입니다."
+  wrong:
+    a: "VM에 원격으로 접속하는 서비스입니다."
+    b: "권장 사항을 제공하는 서비스입니다."
+    c: "거버넌스 도구입니다."

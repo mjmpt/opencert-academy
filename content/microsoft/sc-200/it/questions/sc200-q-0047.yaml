@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: it
+scenario: "Dopo una campagna di phishing, l'analista deve individuare ogni cassetta postale che contiene ancora un messaggio con un oggetto e un nome di allegato specifici."
+question: "Quale strumento è adatto?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Log attività di Microsoft Graph" }
+  - { id: c, text: "Sequenza temporale del dispositivo" }
+  - { id: d, text: "Ricerca contenuto in Microsoft Purview eDiscovery con una query per parole chiave" }
+explanation:
+  correct: "La ricerca contenuto trova gli elementi nelle cassette postali e nei siti tramite parole chiave e condizioni, e supporta i flussi di lavoro di esportazione o eliminazione."
+  wrong:
+    a: "Registra le azioni, non il contenuto dei messaggi."
+    b: "Registrano le richieste all'API Graph."
+    c: "Eventi del dispositivo."

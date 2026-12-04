@@ -1,0 +1,16 @@
+id: ccsp-q-0113
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Scan der Software Composition Analysis findet im Build eine Bibliothek mit einer bekannten kritischen CVE."
+question: "Was sollte geschehen?"
+options:
+  - { id: a, text: "Ignorieren; Bibliotheken sind das Problem des Herstellers" }
+  - { id: b, text: "Den Scanner deaktivieren" }
+  - { id: c, text: "Die SBOM entfernen" }
+  - { id: d, text: "Die Bibliothek aktualisieren oder ersetzen und die Entscheidung dokumentieren" }
+explanation:
+  correct: "Komponenten von Drittanbietern erfordern dasselbe Schwachstellenmanagement wie selbst entwickelter Code."
+  wrong:
+    a: "Ausgelieferter Code liegt in der Verantwortung des Unternehmens."
+    b: "Verbirgt das Risiko."
+    c: "Verliert Transparenz."

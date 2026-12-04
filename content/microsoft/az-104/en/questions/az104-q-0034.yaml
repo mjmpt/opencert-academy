@@ -1,0 +1,31 @@
+id: az104-q-0034
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Container Apps must pull images from a private Azure Container Registry without using the registry admin account."
+question: "What is recommended?"
+options:
+  - { id: a, text: "Enable the admin user and store its password" }
+  - { id: b, text: "Make the registry public" }
+  - { id: c, text: "Give the app a managed identity with the AcrPull role on the registry" }
+  - { id: d, text: "Copy images to a storage account" }
+answer: [c]
+explanation:
+  correct: "A managed identity with AcrPull lets the app pull images securely with Entra ID authentication."
+  wrong:
+    a: "Not recommended."
+    b: "Exposes images."
+    d: "Not a registry."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro
+    title: "Introduction to Azure Container Registry (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["container registry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

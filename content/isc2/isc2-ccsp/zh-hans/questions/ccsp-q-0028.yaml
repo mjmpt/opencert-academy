@@ -1,0 +1,16 @@
+id: ccsp-q-0028
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "尽管启用了短信验证码，员工邮箱仍因钓鱼攻击而遭攻破。"
+question: "哪种 MFA 方法最能抵御网络钓鱼？"
+options:
+  - { id: a, text: "短信验证码" }
+  - { id: b, text: "FIDO2 安全密钥或通行密钥" }
+  - { id: c, text: "电子邮件验证码" }
+  - { id: d, text: "安全问题" }
+explanation:
+  correct: "FIDO2 将身份认证与合法站点绑定，因此被钓取的凭据无法奏效。"
+  wrong:
+    a: "容易被钓鱼且易受 SIM 卡劫持攻击。"
+    c: "容易被钓鱼。"
+    d: "属于薄弱的知识类认证因素。"

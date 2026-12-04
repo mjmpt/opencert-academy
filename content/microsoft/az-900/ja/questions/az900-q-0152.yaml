@@ -1,0 +1,16 @@
+id: az900-q-0152
+exam: az-900
+lang: ja
+scenario: "管理者がポータルでVMを作成し、後からAzure PowerShellを使用してそのVMを変更しました。"
+question: "これが機能する理由は何ですか。"
+options:
+  - { id: a, text: "ポータルがスクリプトを自動的にエクスポートするため" }
+  - { id: b, text: "PowerShellがVMをコピーするため" }
+  - { id: c, text: "両方のツールがAzure Resource Manager経由でリクエストを送信するため" }
+  - { id: d, text: "ポータルで作成されたVMは他の場所では読み取り専用になるため" }
+explanation:
+  correct: "すべてのツールが同じARM管理レイヤーを使用するため、どのツールを使用しても一貫した結果が得られます。"
+  wrong:
+    a: "理由ではありません。"
+    b: "違います。"
+    d: "誤りです。"

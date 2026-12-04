@@ -1,0 +1,16 @@
+id: dva-q-0007
+exam: dva-c02
+lang: ko
+scenario: "API Gateway의 REST API는 비용을 아끼기 위해, 백엔드 Lambda 함수를 호출하기 전에 필수 JSON 필드가 없는 요청을 거부해야 합니다."
+question: "개발자는 무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "본문을 파싱하는 Lambda 권한 부여자" }
+  - { id: b, text: "API 키가 있는 사용 계획" }
+  - { id: c, text: "메서드에 모델을 둔 요청 검증" }
+  - { id: d, text: "CloudFront 함수" }
+explanation:
+  correct: "API Gateway 요청 검증기는 필수 매개 변수와 본문을 JSON 스키마 모델로 검사하며, 백엔드를 호출하지 않고 400을 반환합니다."
+  wrong:
+    a: "권한 부여자는 신원을 처리하며, 여전히 함수 호출 비용이 듭니다."
+    b: "접근과 할당량을 제어할 뿐, 본문 내용은 검사하지 않습니다."
+    d: "API Gateway 메서드의 일부가 아니며, 서비스를 하나 더 추가합니다."

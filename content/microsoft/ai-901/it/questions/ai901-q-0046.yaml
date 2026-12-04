@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: it
+scenario: "Un chatbot di un negozio risponde a domande sui concorrenti e inventa condizioni di garanzia."
+question: "Quale modifica del messaggio di sistema aiuta di più?"
+options:
+  - { id: a, text: "\"Sei un assistente utile.\"" }
+  - { id: b, text: "Eliminare il messaggio di sistema" }
+  - { id: c, text: "Limitare l'ambito al negozio, fornire i fatti sulla garanzia e indicare cosa rispondere quando le informazioni mancano" }
+  - { id: d, text: "Aumentare il numero massimo di token" }
+explanation:
+  correct: "Un messaggio di sistema specifico, con ambito, fatti e regole di ripiego, riduce gli errori."
+  wrong:
+    a: "Troppo generico."
+    b: "Meno controllo."
+    d: "Risposte più lunghe, stessi problemi."

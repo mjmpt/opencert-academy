@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: ko
+scenario: "팀은 웹 계층과 온프레미스 결제 서비스 사이의 지연 시간과 패킷 손실을 시간에 따라 추적하고, 경고도 받고 싶어 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "활동 로그" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP 흐름 확인" }
+  - { id: d, text: "Network Watcher의 연결 모니터" }
+explanation:
+  correct: "연결 모니터는 엔드포인트 사이의 연결, 지연 시간, 패킷 손실을 지속적으로 테스트하며 경고를 보낼 수 있습니다."
+  wrong:
+    a: "제어 평면 이벤트를 기록합니다."
+    b: "권장 사항을 제공합니다."
+    c: "NSG를 한 번 검사하는 기능입니다."

@@ -1,0 +1,31 @@
+id: az900-q-0139
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CISO wants a score of the Azure security posture with prioritized recommendations."
+question: "Which service provides this?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Monitor alerts" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+answer: [c]
+explanation:
+  correct: "Defender for Cloud shows a secure score and security recommendations."
+  wrong:
+    a: "Platform health."
+    b: "Metric and log alerts."
+    d: "Migration."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    title: "What is Microsoft Defender for Cloud? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Defender for Cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

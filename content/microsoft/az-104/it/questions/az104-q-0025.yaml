@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: it
+scenario: "Un amministratore distribuisce un modello in un gruppo di risorse in modalità Completa. Il gruppo contiene un account di archiviazione che non è presente nel modello."
+question: "Che cosa succede all'account di archiviazione?"
+options:
+  - { id: a, text: "Viene mantenuto" }
+  - { id: b, text: "Viene eliminato" }
+  - { id: c, text: "Viene spostato in un altro gruppo" }
+  - { id: d, text: "Viene bloccato" }
+explanation:
+  correct: "La modalità Completa elimina le risorse presenti nel gruppo di risorse che non sono definite nel modello."
+  wrong:
+    a: "Questo è il comportamento della modalità Incrementale."
+    c: "Le distribuzioni non spostano le risorse."
+    d: "I modelli non aggiungono blocchi a meno che non siano definiti."

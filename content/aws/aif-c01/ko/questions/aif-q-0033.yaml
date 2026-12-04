@@ -1,0 +1,16 @@
+id: aif-q-0033
+exam: aif-c01
+lang: ko
+scenario: "회사는 VPC 안의 애플리케이션이 트래픽을 공용 인터넷으로 보내지 않고 Amazon Bedrock에 도달하기를 원합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink(VPC 인터페이스 엔드포인트)" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "더 높은 Provisioned Throughput" }
+explanation:
+  correct: "PrivateLink는 VPC에서 Bedrock 같은 지원되는 AWS 서비스로 프라이빗 연결을 제공합니다."
+  wrong:
+    a: "Macie는 민감한 데이터를 찾아냅니다."
+    c: "Artifact는 규정 준수 보고서를 제공합니다."
+    d: "용량을 늘려도 네트워크 경로는 바뀌지 않습니다."

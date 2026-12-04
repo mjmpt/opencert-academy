@@ -1,0 +1,16 @@
+id: az305-q-0060
+exam: az-305
+lang: de
+scenario: "Eine interne TCP-Cache-Schicht in einer Region braucht sehr geringe Latenz, und der Verkehr muss auf zonenredundante Instanzen verteilt werden."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "Ein interner Azure Load Balancer der SKU Standard" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+explanation:
+  correct: "Ein interner Standard Load Balancer verteilt TCP-Verkehr innerhalb einer Region und unterstützt Zonenredundanz."
+  wrong:
+    b: "Globaler HTTP-Dienst."
+    c: "DNS-Routing."
+    d: "API-Gateway für HTTP."

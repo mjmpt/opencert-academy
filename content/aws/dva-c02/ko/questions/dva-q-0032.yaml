@@ -1,0 +1,16 @@
+id: dva-q-0032
+exam: dva-c02
+lang: ko
+scenario: "앱은 KMS 키로 50MB 파일을 암호화해야 합니다. Encrypt API가 요청을 거부합니다."
+question: "올바른 방법은 무엇입니까?"
+options:
+  - { id: a, text: "파일을 4KB 조각으로 나누고 각 조각에 대해 Encrypt를 호출합니다" }
+  - { id: b, text: "봉투 암호화를 씁니다. GenerateDataKey로 데이터 키를 받아 로컬에서 그 데이터 키로 암호화하고, 암호화된 데이터 키를 파일과 함께 저장합니다" }
+  - { id: c, text: "더 큰 KMS 키 크기를 씁니다" }
+  - { id: d, text: "파일을 암호화하지 않고 S3에 저장합니다" }
+explanation:
+  correct: "KMS Encrypt는 작은 페이로드를 처리합니다. 봉투 암호화는 KMS가 만들고 보호하는 데이터 키로 데이터를 로컬에서 암호화합니다."
+  wrong:
+    a: "느리고 비용이 많이 들며, 의도된 패턴이 아닙니다."
+    c: "키 크기는 요청 크기 한도를 바꾸지 않습니다."
+    d: "요구 사항을 충족하지 못합니다."

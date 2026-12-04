@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: fr
+scenario: "Une équipe juridique souhaite repérer automatiquement, dans des contrats, les noms de personnes et d'entreprises, les dates et les montants."
+question: "Quelle technique convient ?"
+options:
+  - { id: a, text: "Reconnaissance d'entités nommées" }
+  - { id: b, text: "Résumé" }
+  - { id: c, text: "Analyse de sentiment" }
+  - { id: d, text: "Synthèse vocale" }
+explanation:
+  correct: "La reconnaissance d'entités nommées détecte et catégorise des entités comme les personnes, les organisations, les dates et les montants."
+  wrong:
+    b: "Elle produit un texte plus court, et non des éléments étiquetés."
+    c: "Elle mesure une opinion."
+    d: "Elle produit de l'audio."

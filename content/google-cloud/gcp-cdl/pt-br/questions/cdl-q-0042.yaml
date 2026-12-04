@@ -1,0 +1,16 @@
+id: cdl-q-0042
+exam: gcp-cdl
+lang: pt-br
+scenario: "Usuários reclamam de lentidão no checkout. O aplicativo tem 12 microsserviços e a equipe precisa ver qual serviço causa o atraso."
+question: "Qual ferramenta ajuda mais?"
+options:
+  - { id: a, text: "Relatórios do Cloud Billing" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Trace" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "O Cloud Trace mostra a latência entre os serviços em cada requisição, para você achar o lento."
+  wrong:
+    a: "Mostram custo."
+    b: "Ele agrupa erros; lentidão sem erros não apareceria."
+    d: "Não é uma ferramenta de observabilidade."

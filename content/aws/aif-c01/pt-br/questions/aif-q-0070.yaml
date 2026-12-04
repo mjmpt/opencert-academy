@@ -1,0 +1,16 @@
+id: aif-q-0070
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo de contratação tem boa acurácia geral. Uma auditoria calcula as taxas de pré-seleção separadamente por faixa etária e descobre que candidatos com mais de 50 anos são pré-selecionados com muito menos frequência."
+question: "Qual método revelou o problema?"
+options:
+  - { id: a, text: "Cache de prompts" }
+  - { id: b, text: "Aumentar as épocas de treinamento" }
+  - { id: c, text: "Análise por subgrupo" }
+  - { id: d, text: "Revisão de preços baseados em tokens" }
+explanation:
+  correct: "A análise por subgrupo calcula as métricas por grupo e as compara, revelando um viés que a acurácia geral esconde."
+  wrong:
+    a: "O cache é um recurso de custo."
+    b: "As configurações de treinamento não revelam diferenças entre grupos."
+    d: "O preço não tem relação com equidade."

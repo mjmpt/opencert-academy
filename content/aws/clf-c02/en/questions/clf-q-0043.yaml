@@ -1,0 +1,36 @@
+id: clf-q-0043
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A data science team wants a managed service to build, train and deploy its own
+  machine learning models on company data.
+question: >
+  Which service should it use?
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "Amazon SageMaker AI" }
+  - { id: c, text: "Amazon Quick" }
+  - { id: d, text: "AWS Glue" }
+answer: [b]
+explanation:
+  correct: >
+    SageMaker AI is a fully managed service to build, train and deploy custom machine
+    learning models.
+  wrong:
+    a: Comprehend is a ready-made natural language service, not a platform for your own models.
+    c: Amazon Quick is for business intelligence dashboards and analysis.
+    d: Glue prepares and catalogs data.
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: What is Amazon SageMaker AI? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["SageMaker AI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

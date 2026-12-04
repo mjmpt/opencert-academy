@@ -1,0 +1,16 @@
+id: aplus-q-0114
+exam: aplus
+lang: de
+scenario: "Ein Mac fragt nach einer Änderung des WLAN-Passworts weiterhin immer wieder danach."
+question: "Wie wird dies behoben?"
+options:
+  - { id: a, text: "Den alten WLAN-Eintrag in der Schlüsselbundverwaltung (Keychain Access) löschen, das Netzwerk ignorieren und neu verbinden" }
+  - { id: b, text: "macOS neu installieren" }
+  - { id: c, text: "Erste Hilfe im Festplattendienstprogramm ausführen" }
+  - { id: d, text: "FileVault deaktivieren" }
+explanation:
+  correct: "Veraltete Schlüsselbund-Einträge verursachen wiederholte Abfragen."
+  wrong:
+    b: "Zu drastisch."
+    c: "Unzusammenhängend."
+    d: "Unzusammenhängend."

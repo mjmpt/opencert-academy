@@ -1,0 +1,16 @@
+id: clf-q-0021
+exam: clf-c02
+lang: ko
+scenario: "Application Load Balancer 뒤에 있는 웹 쇼핑몰은 검색 입력란에서 SQL 인젝션을 시도하는 요청을 많이 봅니다."
+question: "애플리케이션에 도달하기 전에 이 요청들을 차단할 수 있는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "AWS Shield Standard" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS WAF" }
+explanation:
+  correct: "AWS WAF는 웹 애플리케이션 방화벽입니다. 규칙이 로드 밸런서에서 HTTP 요청을 검사하고, SQL 인젝션 같은 패턴을 차단합니다."
+  wrong:
+    a: "GuardDuty는 위협을 탐지하고 발견 사항을 생성합니다. HTTP 요청을 걸러내지는 않습니다."
+    b: "Shield Standard는 네트워크 및 전송 계층의 DDoS 공격으로부터 보호합니다."
+    c: "Inspector는 여러분의 소프트웨어에서 취약점을 스캔합니다."

@@ -1,0 +1,31 @@
+id: cysa-q-0041
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The board asks for a view of vulnerability risk. The security team usually sends a 90-page scan export."
+question: "What should the board receive?"
+options:
+  - { id: a, text: "A one-page summary with trends, top risks in business terms and performance against SLAs" }
+  - { id: b, text: "The full scan export with all CVE details" }
+  - { id: c, text: "Raw SIEM logs" }
+  - { id: d, text: "A list of every host IP address" }
+answer: [a]
+explanation:
+  correct: "Reports must fit the audience. Executives need trends, key risks and decisions, while owners get detailed task lists."
+  wrong:
+    b: "Too detailed for the audience."
+    c: "Not relevant to the request."
+    d: "Detail without meaning for leaders."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

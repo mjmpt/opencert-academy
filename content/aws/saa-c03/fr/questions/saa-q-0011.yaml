@@ -1,0 +1,16 @@
+id: saa-q-0011
+exam: saa-c03
+lang: fr
+scenario: "Des dossiers financiers dans S3 ne doivent être modifiés ni supprimés par personne, y compris les administrateurs, pendant sept ans."
+question: "Quelle fonctionnalité répond à cette exigence?"
+options:
+  - { id: a, text: "S3 Object Lock en mode conformité (compliance) avec une période de conservation de sept ans" }
+  - { id: b, text: "La gestion des versions S3 seule" }
+  - { id: c, text: "Des règles de cycle de vie S3" }
+  - { id: d, text: "Le chiffrement SSE-KMS" }
+explanation:
+  correct: "Object Lock en mode conformité rend les objets WORM; aucun utilisateur ne peut les supprimer ni les écraser avant la fin de la période de conservation."
+  wrong:
+    b: "Les versions peuvent toujours être supprimées par les utilisateurs autorisés."
+    c: "Le cycle de vie déplace ou supprime des objets; il n'empêche pas la suppression."
+    d: "Le chiffrement n'empêche pas la suppression."

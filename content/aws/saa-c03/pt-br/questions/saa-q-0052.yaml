@@ -1,0 +1,16 @@
+id: saa-q-0052
+exam: saa-c03
+lang: pt-br
+scenario: "Uma empresa precisa garantir que nenhum bucket da conta possa ser tornado público por engano."
+question: "O que deve ser ativado?"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "Versionamento" }
+  - { id: d, text: "S3 Block Public Access no nível da conta" }
+explanation:
+  correct: "O Block Public Access substitui políticas de bucket e ACLs públicas."
+  wrong:
+    a: "Serve à velocidade de upload."
+    b: "Serve ao custo de armazenamento."
+    c: "Mantém as versões antigas."

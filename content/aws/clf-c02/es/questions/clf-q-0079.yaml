@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: es
+scenario: "Cuando se envía un pedido, un mensaje debe llegar al cliente por correo electrónico, a un sistema antifraude por HTTPS y a una cola de analítica al mismo tiempo."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Solo Amazon SQS" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Solo Amazon SES" }
+explanation:
+  correct: "Amazon SNS publica un mensaje en un tema y entrega copias a todos los suscriptores, como correo, HTTPS y SQS."
+  wrong:
+    a: "Una cola entrega cada mensaje a un único consumidor."
+    c: "X-Ray traza peticiones."
+    d: "SES envía correos, pero no reparte a HTTPS ni a colas."

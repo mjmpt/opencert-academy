@@ -1,0 +1,16 @@
+id: saa-q-0015
+exam: saa-c03
+lang: zh-hans
+scenario: "当订单提交后，库存服务、配送服务和分析服务必须各自接收该事件并独立处理。"
+question: "哪种模式最合适？"
+options:
+  - { id: a, text: "一个由所有三个服务共同读取的 SQS 队列" }
+  - { id: b, text: "一个按顺序调用各服务的 Step Functions 工作流" }
+  - { id: c, text: "一个扇出到每个服务各自 SQS 队列的 SNS 主题" }
+  - { id: d, text: "从订单服务向每个服务发起直接 HTTP 调用" }
+explanation:
+  correct: "SNS 扇出到多个 SQS 队列会向每个服务投递一份副本，且每个队列各自缓冲自己的任务。"
+  wrong:
+    a: "每条消息只会被一个消费者处理。"
+    b: "这会将它们耦合在同一个流程中；任何一项失败都会阻塞其他服务。"
+    d: "属于紧耦合。"

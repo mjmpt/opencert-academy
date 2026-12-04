@@ -1,0 +1,31 @@
+id: dva-q-0051
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One REST API has dev and prod stages. Each stage must call the matching Lambda alias without two API definitions."
+question: "What should the developer use?"
+options:
+  - { id: a, text: "Two separate APIs" }
+  - { id: b, text: "A usage plan per stage" }
+  - { id: c, text: "A mapping template" }
+  - { id: d, text: "A stage variable in the integration's function ARN" }
+answer: [d]
+explanation:
+  correct: "Stage variables act like environment variables for a stage; ${stageVariables.alias} in the ARN selects the alias per stage."
+  wrong:
+    a: "Works but duplicates definitions."
+    b: "Controls quotas, not integrations."
+    c: "Transforms payloads, not the target function."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html
+    title: "Use stage variables for a REST API"
+    checked: 2026-11-24
+    expect: ["stage variable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

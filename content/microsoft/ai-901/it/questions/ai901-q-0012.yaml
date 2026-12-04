@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: it
+scenario: "Un call center ha bisogno di trascrizioni scritte delle chiamate registrate, con l'identificazione di ogni parlante."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Da testo a voce" }
+  - { id: b, text: "Analisi delle immagini" }
+  - { id: c, text: "Estrazione di frasi chiave" }
+  - { id: d, text: "Da voce a testo con diarizzazione" }
+explanation:
+  correct: "Il riconoscimento vocale trascrive l'audio, e la diarizzazione separa i parlanti."
+  wrong:
+    a: "Converte il testo in audio."
+    b: "Lavora con le immagini."
+    c: "Lavora su testo già esistente."

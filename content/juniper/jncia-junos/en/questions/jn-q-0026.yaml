@@ -1,0 +1,31 @@
+id: jn-q-0026
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A static summary route should drop traffic for unused parts of the range silently, without sending ICMP messages."
+question: "Which next-hop option fits?"
+options:
+  - { id: a, text: "reject" }
+  - { id: b, text: "qualified-next-hop" }
+  - { id: c, text: "no-readvertise" }
+  - { id: d, text: "discard" }
+answer: [d]
+explanation:
+  correct: "The discard next hop drops matching packets silently."
+  wrong:
+    a: "Reject drops and sends ICMP unreachable."
+    b: "That adds an alternative next hop."
+    c: "That keeps the route out of protocols."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring static routes (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["static route"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

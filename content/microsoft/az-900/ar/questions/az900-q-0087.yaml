@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: ar
+scenario: "تقارن الشركة بين IaaS وPaaS وSaaS لنظام إدارة علاقات العملاء."
+question: "ما هو الخيار الذي يعطي أقل جهد للإدارة وأقل تحكم؟"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "محليا" }
+explanation:
+  correct: "SaaS لديه أقل إدارة للعملاء وأقل مرونة."
+  wrong:
+    a: "أكبر قدر من التحكم وأكبر جهد."
+    c: "المنطقة الوسطى."
+    d: "أكبر جهد على الإطلاق."

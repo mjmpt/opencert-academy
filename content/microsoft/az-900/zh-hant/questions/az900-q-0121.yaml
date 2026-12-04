@@ -1,0 +1,16 @@
+id: az900-q-0121
+exam: az-900
+lang: zh-hant
+scenario: "管理員想要一個免費的桌面應用程式，以便透過圖形使用者介面 (GUI) 瀏覽 Blob 容器並上傳資料夾。"
+question: "哪一項工具最符合需求？"
+options:
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Storage Explorer 是一個用於管理儲存體資料的圖形化工具。"
+  wrong:
+    a: "這是命令列工具。"
+    b: "用於伺服器同步。"
+    d: "用於工作負載移轉。"

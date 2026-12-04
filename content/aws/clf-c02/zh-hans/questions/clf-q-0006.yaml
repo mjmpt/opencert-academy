@@ -1,0 +1,16 @@
+id: clf-q-0006
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司希望减少工作负载的能源消耗。它将批处理作业迁移到托管服务，并将平均服务器利用率从 20% 提高到 60%。"
+question: "哪个 Well-Architected 支柱关注这一目标？"
+options:
+  - { id: a, text: "可持续性（Sustainability）" }
+  - { id: b, text: "可靠性（Reliability）" }
+  - { id: c, text: "卓越运营（Operational excellence）" }
+  - { id: d, text: "安全性（Security）" }
+explanation:
+  correct: "可持续性（Sustainability）支柱关注减少工作负载对环境的影响，例如提高资源利用率和使用托管服务。"
+  wrong:
+    b: "可靠性关注的是从故障中恢复并满足需求。"
+    c: "卓越运营关注的是运行和改进运维流程。"
+    d: "安全性关注的是保护数据和系统。"

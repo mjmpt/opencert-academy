@@ -1,0 +1,17 @@
+id: az900-q-0156
+exam: az-900
+lang: ko
+scenario: "관리자는 Azure Arc가 AWS Kubernetes 클러스터를 Azure로 이동시킬 것이라고 생각합니다."
+question: "올바른 설명은 무엇입니까?"
+options:
+  - { id: a, text: "Arc는 클러스터를 AKS로 마이그레이션합니다." }
+  - { id: b, text: "Arc는 온프레미스에서만 작동합니다." }
+  - { id: c, text: "Arc는 Azure 도구를 사용하여 클러스터가 실행되는 위치에서 그대로 관리합니다." }
+  - { id: d, text: "Arc는 Windows 서버만 지원합니다." }
+answer: [c]
+explanation:
+  correct: "Arc는 리소스를 이동하지 않고 다른 클라우드 및 온프레미스의 리소스까지 Azure 관리 범위를 확장합니다."
+  wrong:
+    a: "마이그레이션하지 않습니다."
+    b: "다른 클라우드도 지원합니다."
+    d: "Linux 및 Kubernetes도 지원합니다."

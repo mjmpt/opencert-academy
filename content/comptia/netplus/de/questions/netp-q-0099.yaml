@@ -1,0 +1,16 @@
+id: netp-q-0099
+exam: netplus
+lang: de
+scenario: "Ein Switch-Port zeigt steigende CRC-Fehler, und das Kabel verläuft neben einem großen Motor."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "DNS-Ausfall" }
+  - { id: b, text: "Elektromagnetische Störungen (EMI), die Frames beschädigen" }
+  - { id: c, text: "Erschöpfung des DHCP-Scopes" }
+  - { id: d, text: "Falsches VLAN" }
+explanation:
+  correct: "EMI verfälscht Signale und äußert sich in CRC/FCS-Fehlern; verlegen Sie das Kabel anders oder verwenden Sie eine Abschirmung."
+  wrong:
+    a: "Kein Problem auf Schicht 1."
+    c: "Steht nicht im Zusammenhang mit CRC-Fehlern."
+    d: "Verursacht keine CRC-Fehler."

@@ -1,0 +1,16 @@
+id: aplus-q-0029
+exam: aplus
+lang: ja
+scenario: "技術者がインターフェース上で fe80::1c2a:3bff:fe4d:5e6f というアドレスを確認しました。"
+question: "これはどの種類のアドレスですか。"
+options:
+  - { id: a, text: "グローバルユニキャスト" }
+  - { id: b, text: "IPv6 リンクローカル" }
+  - { id: c, text: "IPv4 プライベート" }
+  - { id: d, text: "ループバック" }
+explanation:
+  correct: "fe80::/10 のアドレスはリンクローカルであり、自動的に生成されます。"
+  wrong:
+    a: "2000::/3 で始まります。"
+    c: "IPv6 ではありません。"
+    d: "::1 です。"

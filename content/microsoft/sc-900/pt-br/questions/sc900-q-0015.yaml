@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: pt-br
+scenario: "Cinco pessoas têm direitos permanentes de Administrador Global. A segurança quer que elas ativem a função só quando precisarem, com aprovação e prazo."
+question: "Qual capacidade serve?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Somente revisões de acesso" }
+  - { id: c, text: "Redefinição de senha por autoatendimento" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "O PIM oferece ativação de funções privilegiadas just-in-time, com prazo e aprovação."
+  wrong:
+    b: "Revisões verificam acessos periodicamente; não oferecem ativação just-in-time."
+    c: "Não tem relação."
+    d: "É uma ferramenta do Purview."

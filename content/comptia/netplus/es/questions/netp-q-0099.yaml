@@ -1,0 +1,16 @@
+id: netp-q-0099
+exam: netplus
+lang: es
+scenario: "Un puerto de conmutador muestra errores CRC en aumento, y el cable corre junto a un motor grande."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Falla de DNS" }
+  - { id: b, text: "Interferencia electromagnética que daña las tramas" }
+  - { id: c, text: "Agotamiento del ámbito DHCP" }
+  - { id: d, text: "VLAN equivocada" }
+explanation:
+  correct: "La interferencia electromagnética corrompe las señales y aparece como errores CRC/FCS; hay que reubicar o apantallar el cable."
+  wrong:
+    a: "No es un problema de capa 1."
+    c: "No tiene relación con los errores CRC."
+    d: "No causa errores CRC."

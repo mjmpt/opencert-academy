@@ -1,0 +1,16 @@
+id: cdl-q-0042
+exam: gcp-cdl
+lang: fr
+scenario: "Des utilisateurs signalent des paiements lents. L'application se compose de 12 microservices, et l'équipe doit voir quel service ajoute le retard."
+question: "Quel outil aide le plus ?"
+options:
+  - { id: a, text: "Les rapports Cloud Billing" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Trace" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "Cloud Trace montre la latence à travers les services pour chaque requête, ce qui permet de trouver celui qui est lent."
+  wrong:
+    a: "Ces rapports montrent les coûts."
+    b: "Il regroupe les erreurs ; une lenteur sans erreur n'apparaîtrait pas."
+    d: "Le stockage n'est pas un outil d'observabilité."

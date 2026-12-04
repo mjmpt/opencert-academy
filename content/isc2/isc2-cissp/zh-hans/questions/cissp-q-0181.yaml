@@ -1,0 +1,16 @@
+id: cissp-q-0181
+exam: isc2-cissp
+lang: zh-hans
+scenario: "员工将为某项目前往一个犯罪率高且政局动荡的地区。"
+question: "哪项措施最为合适？"
+options:
+  - { id: a, text: "为他们授予管理员权限，以便离线工作" }
+  - { id: b, text: "取消此次出行的所有安全培训" }
+  - { id: c, text: "让每位出行人员自行决定" }
+  - { id: d, text: "提供出行安全简报、借用设备和紧急联系计划" }
+explanation:
+  correct: "人员安全涵盖出行安全：简报、干净的设备、报到程序以及紧急支持。"
+  wrong:
+    a: "会增加风险。"
+    b: "恰恰需要相反的做法。"
+    c: "组织没有尽到照顾义务。"

@@ -1,0 +1,16 @@
+id: netp-q-0068
+exam: netplus
+lang: de
+scenario: "Das Unternehmen akzeptiert den Verlust von höchstens einer Stunde Bestelldaten."
+question: "Um welche Kennzahl handelt es sich dabei?"
+options:
+  - { id: a, text: "RPO" }
+  - { id: b, text: "RTO" }
+  - { id: c, text: "MTTR" }
+  - { id: d, text: "MTBF" }
+explanation:
+  correct: "Das Recovery Point Objective (RPO) ist der maximal akzeptable Datenverlust gemessen in Zeit."
+  wrong:
+    b: "Zeit bis zur Wiederherstellung."
+    c: "Durchschnittliche Reparaturzeit."
+    d: "Zeit zwischen Ausfällen."

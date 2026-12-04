@@ -1,0 +1,16 @@
+id: clf-q-0057
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司将自管理的 PostgreSQL 服务器迁移到 Amazon RDS for PostgreSQL。应用程序代码保持不变，仅更改了连接字符串。"
+question: "这属于哪种迁移策略？"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Refactor" }
+  - { id: c, text: "Repurchase" }
+  - { id: d, text: "Replatform" }
+explanation:
+  correct: "Replatform 在不重新设计应用程序的情况下进行小幅调整以使用托管服务，例如将数据库迁移到 Amazon RDS。"
+  wrong:
+    a: "Rehost 将服务器原封不动地迁移到 EC2，不使用托管服务。"
+    b: "Refactor 会重新设计应用程序以利用云原生特性。"
+    c: "Repurchase 用 SaaS 产品替换现有应用程序。"

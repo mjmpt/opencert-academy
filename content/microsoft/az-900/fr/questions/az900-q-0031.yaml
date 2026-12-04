@@ -1,0 +1,19 @@
+id: az900-q-0031
+exam: az-900
+lang: fr
+scenario: >
+  Un responsable de la protection des données demande une liste de tous les emplacements qui stockent des numéros d'identification fiscale de clients : des bases de données Azure SQL, un compte de stockage, un serveur SQL Server local et un compartiment Amazon S3.
+question: >
+  Quel service peut analyser et classifier les données dans toutes ces sources ?
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Les verrous de ressource" }
+  - { id: d, text: "Azure Monitor" }
+explanation:
+  correct: >
+    Microsoft Purview construit une cartographie des données en analysant les sources dans Azure, sur site et dans d'autres clouds, et classifie les données sensibles telles que les numéros d'identification nationaux.
+  wrong:
+    b: Azure Policy vérifie les paramètres des ressources (régions ou références SKU autorisées). Il n'examine pas le contenu des données.
+    c: Les verrous de ressource empêchent la suppression ou la modification des ressources. Ils ne découvrent pas les données.
+    d: Azure Monitor collecte des métriques et des journaux sur les performances et la santé, et non sur la classification des données.

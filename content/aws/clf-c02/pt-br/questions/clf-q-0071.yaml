@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: pt-br
+scenario: "Uma camada web precisa adicionar instâncias quando a CPU estiver alta, removê-las quando a carga cair e substituir qualquer instância que falhe em uma verificação de integridade."
+question: "Qual serviço oferece isso?"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Um Auto Scaling group mantém um número definido de instâncias saudáveis e as escala com políticas."
+  wrong:
+    a: "O ELB distribui o tráfego; ele não adiciona nem substitui instâncias."
+    b: "O Lambda executa funções, não frotas de EC2."
+    c: "O Lightsail oferece pacotes simples e fixos."

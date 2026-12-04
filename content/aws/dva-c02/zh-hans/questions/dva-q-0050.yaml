@@ -1,0 +1,16 @@
+id: dva-q-0050
+exam: dva-c02
+lang: zh-hans
+scenario: "事件源当前调用的是函数的 $LATEST。一次部署在测试完成前就改变了生产环境的行为。"
+question: "团队应当怎么做？"
+options:
+  - { id: a, text: "停止发布版本" }
+  - { id: b, text: "使用预留并发" }
+  - { id: c, text: "将事件源指向引用已发布版本的别名" }
+  - { id: d, text: "使用容器镜像" }
+explanation:
+  correct: "别名指向不可变的已发布版本；只有在更新别名时，生产环境才会发生变化。"
+  wrong:
+    a: "发布版本正是保障发布安全的机制。"
+    b: "与运行哪份代码无关。"
+    d: "打包类型不会改变所调用的代码。"

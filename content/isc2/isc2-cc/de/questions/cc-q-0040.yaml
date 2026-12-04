@@ -1,0 +1,16 @@
+id: cc-q-0040
+exam: isc2-cc
+lang: de
+scenario: "Ein Team veröffentlicht neben einem Software-Download einen SHA-256-Wert, damit Benutzer die Datei überprüfen können."
+question: "Welches Sicherheitsziel unterstützt der Hash-Wert?"
+options:
+  - { id: a, text: "Vertraulichkeit" }
+  - { id: b, text: "Integrität" }
+  - { id: c, text: "Verfügbarkeit" }
+  - { id: d, text: "Authentifizierung des Benutzers" }
+explanation:
+  correct: "Jede Änderung an der Datei erzeugt einen anderen Hash-Wert, sodass Benutzer Manipulationen oder Beschädigungen erkennen können."
+  wrong:
+    a: "Ein Hash-Wert verbirgt den Inhalt der Datei nicht."
+    c: "Der Hash-Wert stellt nicht sicher, dass die Datei erreichbar bleibt."
+    d: "Er prüft die Datei, nicht den Benutzer."

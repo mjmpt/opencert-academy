@@ -1,0 +1,17 @@
+id: sc900-q-0034
+exam: sc-900
+lang: ar
+scenario: "يطلب المراجع تقرير SOC 2 الخاص بـ Microsoft لـ Microsoft 365."
+question: "أين يمكن لفريق الامتثال الحصول عليه؟"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+answer: [a]
+explanation:
+  correct: "ينشر بوابة الثقة الخدمية (Service Trust Portal) تقارير تدقيق Microsoft والشهادات ومستندات الامتثال."
+  wrong:
+    b: "يتتبع إجراءات الامتثال الخاصة بك."
+    c: "نظام SIEM."
+    d: "الوصول عن بعد."

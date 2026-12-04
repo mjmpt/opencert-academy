@@ -1,0 +1,16 @@
+id: a85-q-0077
+exam: hpe6-a85
+lang: es
+scenario: "Tras los cambios en el Wi-Fi, bajó el uso de los canales, pero aumentaron los fallos de roaming."
+question: "¿Cómo debe tratar esto el informe de comparación?"
+options:
+  - { id: a, text: "Informar solo la mejora" }
+  - { id: b, text: "Informar ambas cosas, investigar la regresión y asignar una acción" }
+  - { id: c, text: "Revertir todo de inmediato" }
+  - { id: d, text: "Ignorar el roaming" }
+explanation:
+  correct: "Las comparaciones informan de mejoras y regresiones junto con las acciones a tomar."
+  wrong:
+    a: "Oculta una regresión."
+    c: "Es una reacción exagerada sin análisis."
+    d: "Afecta a los usuarios."

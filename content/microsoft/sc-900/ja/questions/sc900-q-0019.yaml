@@ -1,0 +1,16 @@
+id: sc900-q-0019
+exam: sc-900
+lang: ja
+scenario: "管理者がパブリックIPアドレスを使用してRDP経由でAzure VMに接続しています。"
+question: "VMにパブリックIPを持たせずに、TLS経由でAzureポータルから接続できるようにするサービスはどれですか？"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+explanation:
+  correct: "Azure Bastionは、VMを公開せずにポータルからのRDPおよびSSHアクセスを提供します。"
+  wrong:
+    a: "トラフィックをフィルタリングするものであり、リモートアクセスゲートウェイではありません。"
+    b: "攻撃を軽減します。"
+    d: "SIEMです。"

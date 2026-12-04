@@ -1,0 +1,16 @@
+id: ccsp-q-0081
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "五名管理员共享一个 \"cloudadmin\" 登录账号。日志显示该账号删除了一个数据库，但无人能说清是谁操作的。"
+question: "哪项控制措施能够恢复问责制？"
+options:
+  - { id: a, text: "为每位管理员分配带 MFA 的个人实名账号" }
+  - { id: b, text: "使用更长的共享密码" }
+  - { id: c, text: "为所有用户关闭删除权限" }
+  - { id: d, text: "每周轮换一次共享密码" }
+explanation:
+  correct: "问责制要求每一项操作都能追溯到单个具体身份。"
+  wrong:
+    b: "仍然处于共享状态。"
+    c: "会阻碍正常业务操作，且仍无法识别操作人。"
+    d: "仍然处于共享状态。"

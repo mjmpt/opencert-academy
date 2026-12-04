@@ -1,0 +1,16 @@
+id: netp-q-0076
+exam: netplus
+lang: es
+scenario: "Los usuarios no pueden iniciar sesión en el dominio desde las redes de gestión de algunos conmutadores, y Kerberos reporta errores de tiempo."
+question: "¿Qué servicio debe revisarse?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "Kerberos necesita relojes sincronizados; NTP mantiene la hora alineada."
+  wrong:
+    a: "Se ocupa del direccionamiento."
+    b: "Se ocupa del monitoreo."
+    d: "Se ocupa de la transferencia de archivos."

@@ -1,0 +1,16 @@
+id: saa-q-0070
+exam: saa-c03
+lang: fr
+scenario: "Des fichiers journaux sont lus souvent pendant 30 jours, rarement pendant un an, puis supprimés."
+question: "Qu'est-ce qui automatise la maîtrise des coûts de stockage ?"
+options:
+  - { id: a, text: "Déplacements manuels chaque mois" }
+  - { id: b, text: "Versioning" }
+  - { id: c, text: "Règles S3 Lifecycle avec transitions et expiration" }
+  - { id: d, text: "Réplication interrégionale" }
+explanation:
+  correct: "Les règles de cycle de vie déplacent les objets entre classes et les suppriment selon l'âge."
+  wrong:
+    a: "Source d'erreurs."
+    b: "Conserve les anciennes versions."
+    d: "Ajoute des coûts."

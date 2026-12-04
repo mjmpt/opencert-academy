@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: de
+scenario: "Eine Routingtabelle in einem Subnetz enthält eine benutzerdefinierte Route 0.0.0.0/0 zu einer Firewall. Eine VM im Subnetz erreicht dennoch eine andere VM in demselben VNet direkt."
+question: "Warum?"
+options:
+  - { id: a, text: "Benutzerdefinierte Routen gelten niemals für VMs" }
+  - { id: b, text: "Die Firewall ist ausgefallen" }
+  - { id: c, text: "Die Systemroute für den VNet-Adressraum ist spezifischer als 0.0.0.0/0" }
+  - { id: d, text: "Peering setzt Routen außer Kraft" }
+explanation:
+  correct: "Azure verwendet Longest Prefix Match; die VNet-Route gewinnt für lokalen Datenverkehr."
+  wrong:
+    a: "Doch, sie gelten."
+    b: "Der Datenverkehr versucht gar nicht, über die Firewall zu gehen."
+    d: "Es ist kein Peering beteiligt."

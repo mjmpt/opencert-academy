@@ -1,0 +1,16 @@
+id: az305-q-0017
+exam: az-305
+lang: fr
+scenario: "Un éditeur SaaS héberge 200 petites bases de locataires dont les pics d'utilisation sont imprévisibles et ne se chevauchent pas."
+question: "Quelle option minimise le coût ?"
+options:
+  - { id: a, text: "Un pool élastique Azure SQL Database" }
+  - { id: b, text: "200 bases uniques dimensionnées pour le pic" }
+  - { id: c, text: "Une VM avec SQL Server par locataire" }
+  - { id: d, text: "Hyperscale pour chaque locataire" }
+explanation:
+  correct: "Les pools élastiques partagent les ressources entre des bases aux usages variables, ce qui réduit le coût."
+  wrong:
+    b: "Paie le pic 200 fois."
+    c: "Coût et exploitation élevés."
+    d: "Conçu pour les grandes bases."

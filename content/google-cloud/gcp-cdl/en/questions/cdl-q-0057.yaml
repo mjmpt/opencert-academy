@@ -1,0 +1,31 @@
+id: cdl-q-0057
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company replaces a set of 400 hand-written fraud rules with a system that learns patterns from past transactions and their outcomes."
+question: "Which technology is this?"
+options:
+  - { id: a, text: "Business intelligence" }
+  - { id: b, text: "A static dashboard" }
+  - { id: c, text: "Machine learning" }
+  - { id: d, text: "Open standard" }
+answer: [c]
+explanation:
+  correct: "Machine learning systems learn patterns from data instead of following rules a person wrote, which suits replacing complex rule sets."
+  wrong:
+    a: "BI reports on data; it does not learn patterns."
+    b: "Dashboards display, not learn."
+    d: "An open standard is a specification, not a learning system."
+sources:
+  - url: https://cloud.google.com/learn/what-is-machine-learning
+    title: "What is machine learning? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["machine learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

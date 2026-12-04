@@ -1,0 +1,16 @@
+id: clf-q-0012
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司在 Amazon RDS for PostgreSQL 上运行其数据库。数据库引擎的新次要版本修复了一个安全问题。"
+question: "谁来应用该引擎补丁？"
+options:
+  - { id: a, text: "公司通过 SSH 连接到数据库主机来应用" }
+  - { id: b, text: "AWS 在公司选择的维护窗口期间应用" }
+  - { id: c, text: "PostgreSQL 开源社区" }
+  - { id: d, text: "公司通过从新快照恢复数据库来应用" }
+explanation:
+  correct: "Amazon RDS 是一项托管服务。AWS 会在您配置的维护窗口内为主机、操作系统和数据库引擎打补丁。"
+  wrong:
+    a: "RDS 不提供对数据库主机的 SSH 访问权限。"
+    c: "社区发布 PostgreSQL 版本，但并不负责运维您的 RDS 实例。"
+    d: "从快照恢复不会更改引擎版本。"

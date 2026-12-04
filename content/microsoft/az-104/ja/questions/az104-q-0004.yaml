@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: ja
+scenario: "ユーザーが自分のパスワードをリセットできるようにする必要があり、ハイブリッド ユーザーの新しいパスワードはオンプレミスにも適用される必要があります。"
+question: "SSPR に加えて何を有効にする必要がありますか。"
+options:
+  - { id: a, text: "条件付きアクセス" }
+  - { id: b, text: "グループ ベースのライセンス" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Entra Connect のパスワード書き戻し" }
+explanation:
+  correct: "パスワード書き戻しは、クラウドで行われたパスワード変更をオンプレミス AD に反映します。"
+  wrong:
+    a: "サインイン時の条件を制御する機能です。"
+    b: "ライセンスを割り当てる機能です。"
+    c: "VM へのリモート アクセス機能です。"

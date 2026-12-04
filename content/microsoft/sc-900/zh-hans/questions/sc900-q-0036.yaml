@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: zh-hans
+scenario: "一位合规官希望跟踪 GDPR 要求、向负责人分配任务、上传证据并查看 Microsoft 负责哪些控制措施。"
+question: "哪款工具最合适？"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud 安全分数" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager 使用评估、控制措施和改进操作来管理合规性，并将 Microsoft 管理的控制措施与客户控制措施区分开来。"
+  wrong:
+    a: "仅提供 Microsoft 自身的文档。"
+    b: "用于安全运营。"
+    c: "用于云安全态势。"

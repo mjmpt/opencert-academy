@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: es
+scenario: "Un formador explica controles que tienen una parte gestionada por AWS y otra parte gestionada por el cliente."
+question: "¿Qué control es un ejemplo de control compartido?"
+options:
+  - { id: a, text: "Seguridad física del centro de datos" }
+  - { id: b, text: "Gestión de parches" }
+  - { id: c, text: "Clasificación de los datos del cliente" }
+  - { id: d, text: "Destrucción de discos defectuosos" }
+explanation:
+  correct: "En la gestión de parches, AWS parchea la infraestructura, mientras que el cliente parchea sus sistemas operativos invitados y sus aplicaciones."
+  wrong:
+    a: "Eso es responsabilidad totalmente de AWS."
+    c: "Eso es responsabilidad totalmente del cliente."
+    d: "Eso forma parte de la responsabilidad de AWS sobre la infraestructura."

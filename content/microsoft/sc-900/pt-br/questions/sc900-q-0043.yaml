@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: pt-br
+scenario: "Uma ação judicial exige que a empresa preserve e entregue todos os e-mails e mensagens do Teams sobre um projeto."
+question: "Qual solução serve?"
+options:
+  - { id: a, text: "eDiscovery com um caso, retenções e pesquisas" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "Os casos do eDiscovery usam retenções para preservar o conteúdo e pesquisas para coletá-lo e exportá-lo."
+  wrong:
+    b: "Registra atividades, não preserva conteúdo para casos jurídicos."
+    c: "Impede o compartilhamento."
+    d: "Proteção de dispositivos."

@@ -1,0 +1,16 @@
+id: cdl-q-0012
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise conserve des archives de conformité lues moins d'une fois par an, qui doivent être gardées sept ans au coût de stockage le plus bas."
+question: "Quelle classe de Cloud Storage convient ?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Nearline" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "Archive est la classe la moins chère pour des données consultées moins d'une fois par an."
+  wrong:
+    a: "Standard est destiné aux données consultées fréquemment et coûte le plus cher à stocker."
+    c: "Nearline est destiné aux données lues environ une fois par mois."
+    d: "Coldline est destiné aux données lues environ une fois par trimestre ; Archive est moins cher pour un accès annuel."

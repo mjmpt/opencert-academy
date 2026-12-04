@@ -1,0 +1,16 @@
+id: cissp-q-0148
+exam: isc2-cissp
+lang: ja
+scenario: "ある企業は、攻撃者が今日暗号化された通信を記録しておき、将来は量子コンピュータで復号するという脅威に備えたいと考えています。"
+question: "何の計画を始めるべきですか。"
+options:
+  - { id: a, text: "RSA鍵を長くするだけ" }
+  - { id: b, text: "ML-KEM (FIPS 203) などの耐量子鍵確立方式への移行" }
+  - { id: c, text: "AESからDESへの切り替え" }
+  - { id: d, text: "TLSの無効化" }
+explanation:
+  correct: "今は収集して後で復号する脅威には、耐量子の鍵カプセル化が必要です。NISTはML-KEMをFIPS 203として標準化しました。"
+  wrong:
+    a: "量子攻撃には耐えられません。"
+    c: "より弱くなるだけで、強くはなりません。"
+    d: "保護を取り除いてしまいます。"

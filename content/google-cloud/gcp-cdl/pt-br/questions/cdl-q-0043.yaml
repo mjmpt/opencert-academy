@@ -1,0 +1,17 @@
+id: cdl-q-0043
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe de SRE escolhe sinais para monitorar o desempenho e a confiabilidade de um serviço web."
+question: "Quais dois estão entre os quatro sinais de ouro? (Escolha dois.)"
+options:
+  - { id: a, text: "Latência" }
+  - { id: b, text: "Número de desenvolvedores" }
+  - { id: c, text: "Custo mensal" }
+  - { id: d, text: "Saturação" }
+  - { id: e, text: "Linhas de código" }
+explanation:
+  correct: "Os quatro sinais de ouro são latência, tráfego, erros e saturação."
+  wrong:
+    b: "Não é um sinal do serviço."
+    c: "Custo não é um sinal de ouro."
+    e: "Não é um sinal do serviço."

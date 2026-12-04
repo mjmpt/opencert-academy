@@ -1,0 +1,16 @@
+id: cissp-q-0144
+exam: isc2-cissp
+lang: ja
+scenario: "コンサルティング会社は、ある銀行の機密計画を見てしまったアナリストが、競合する銀行のファイルにアクセスできないようにしなければなりません。"
+question: "このニーズに適合するセキュリティモデルはどれですか。"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Brewer-Nash（Chinese Wall）" }
+  - { id: c, text: "Biba" }
+  - { id: d, text: "Take-Grant" }
+explanation:
+  correct: "Brewer-Nashは、利害の衝突を防ぐために、ユーザーがすでにアクセスした内容に基づいてアクセスを動的に変更します。"
+  wrong:
+    a: "クリアランスのレベルに焦点を当てています。"
+    c: "完全性のレベルに焦点を当てています。"
+    d: "権限の移譲に関するモデルです。"

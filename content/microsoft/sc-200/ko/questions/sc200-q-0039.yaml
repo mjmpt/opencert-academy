@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: ko
+scenario: "디바이스 경고에 의심스러운 PowerShell 명령이 표시되었습니다. 분석가는 해당 경고 발생 전 30분 동안 디바이스에서 어떤 일이 있었는지 확인해야 합니다."
+question: "분석가는 어떤 보기를 열어야 합니까?"
+options:
+  - { id: a, text: "보안 점수(Secure Score)" }
+  - { id: b, text: "위협 분석(Threat analytics)" }
+  - { id: c, text: "Defender for Endpoint의 디바이스 타임라인" }
+  - { id: d, text: "SOC 최적화 페이지" }
+explanation:
+  correct: "디바이스 타임라인은 시간 및 유형별 필터와 함께 프로세스, 파일, 네트워크 및 레지스트리 이벤트를 순서대로 나열합니다."
+  wrong:
+    a: "보안 태세 지표입니다."
+    b: "캠페인 보고서입니다."
+    d: "작업 영역 권장 사항입니다."

@@ -1,0 +1,31 @@
+id: a85-q-0065
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A gigabit PC links at 100 Mbps; a cable diagnostic shows one pair open."
+question: "What is the cause?"
+options:
+  - { id: a, text: "Wrong VLAN" }
+  - { id: b, text: "A damaged cable pair; gigabit needs all four pairs" }
+  - { id: c, text: "DHCP exhaustion" }
+  - { id: d, text: "Spanning tree" }
+answer: [b]
+explanation:
+  correct: "A broken pair forces fallback to 100 Mbps."
+  wrong:
+    a: "Not a speed issue."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-25
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0060
+exam: clf-c02
+lang: es
+scenario: "Una empresa guarda archivos de clientes en Amazon S3. Un auditor pregunta quién es responsable de decidir si un bucket puede ser leído por el público."
+question: "¿Quién es responsable?"
+options:
+  - { id: a, text: "AWS, porque S3 es un servicio administrado" }
+  - { id: b, text: "AWS y el cliente por igual" }
+  - { id: c, text: "El cliente" }
+  - { id: d, text: "El auditor" }
+explanation:
+  correct: "Las políticas de bucket y la configuración de Block Public Access son configuración del cliente. Los datos y el acceso a ellos siempre se quedan con el cliente."
+  wrong:
+    a: "Los servicios administrados siguen dejando la configuración de acceso en manos del cliente."
+    b: "El acceso a los datos del cliente es una decisión del cliente."
+    d: "Los auditores revisan los controles; no los configuran."

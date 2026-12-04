@@ -1,0 +1,16 @@
+id: cissp-q-0154
+exam: isc2-cissp
+lang: de
+scenario: "Ein Krankenhaus möchte verhindern, dass unbekannte Geräte, die an Netzwerkdosen angeschlossen werden, das klinische Netzwerk erreichen."
+question: "Welche Kontrolle eignet sich am besten?"
+options:
+  - { id: a, text: "Network Access Control (NAC) mit 802.1X-Authentifizierung" }
+  - { id: b, text: "Eine stärkere Perimeter-Firewall" }
+  - { id: c, text: "Ein IDS nur im Überwachungsmodus" }
+  - { id: d, text: "Längere DHCP-Leases" }
+explanation:
+  correct: "NAC prüft die Identität und den Sicherheitszustand (Posture) eines Geräts vor der Gewährung des Netzwerkzugriffs und kann unbekannte Geräte in ein Gäste- oder Quarantäne-VLAN einordnen."
+  wrong:
+    b: "Das Problem betrifft interne Anschlüsse."
+    c: "Erkennt nur, blockiert aber nicht."
+    d: "Unrelevant."

@@ -1,0 +1,16 @@
+id: dva-q-0076
+exam: dva-c02
+lang: zh-hans
+scenario: "一个函数写入只能处理 50 个并发连接的数据库。在流量高峰期间，Lambda 的规模远远超过该限制。"
+question: "哪个设置可以保护数据库？"
+options:
+  - { id: a, text: "在函数上设置 50 的预留并发量（Reserved concurrency）" }
+  - { id: b, text: "设置 50 的配置并发量（Provisioned concurrency）" }
+  - { id: c, text: "更长的超时时间" }
+  - { id: d, text: "更大的内存" }
+explanation:
+  correct: "预留并发量限制了函数的并发执行次数，从而限制了并行的数据库连接数。"
+  wrong:
+    b: "预初始化环境，但不会将扩展限制在 50 以下。"
+    c: "会增加连接保持时间。"
+    d: "不会限制并发。"

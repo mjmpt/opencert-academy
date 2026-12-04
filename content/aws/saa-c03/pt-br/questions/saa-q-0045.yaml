@@ -1,0 +1,16 @@
+id: saa-q-0045
+exam: saa-c03
+lang: pt-br
+scenario: "Instâncias EC2 em sub-redes privadas baixam terabytes do S3 todo dia por um NAT gateway, e as cobranças de processamento do NAT estão altas."
+question: "Qual é a mudança com melhor custo?"
+options:
+  - { id: a, text: "Acrescentar um gateway endpoint de VPC para o S3 e atualizar as tabelas de rotas" }
+  - { id: b, text: "Acrescentar um segundo NAT gateway" }
+  - { id: c, text: "Mover as instâncias para sub-redes públicas" }
+  - { id: d, text: "Usar o S3 Transfer Acceleration" }
+explanation:
+  correct: "Gateway endpoints para S3 e DynamoDB são gratuitos e tiram o tráfego do NAT gateway."
+  wrong:
+    b: "Mais capacidade de NAT acrescenta custo."
+    c: "Enfraquece a segurança."
+    d: "Ele acelera uploads de longa distância e acrescenta custo."

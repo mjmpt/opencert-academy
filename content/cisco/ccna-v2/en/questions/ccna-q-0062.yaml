@@ -1,0 +1,31 @@
+id: ccna-q-0062
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Ansible task must run \"show version\" on IOS devices and save the output."
+question: "Which module fits?"
+options:
+  - { id: a, text: "cisco.ios.ios_config" }
+  - { id: b, text: "ansible.builtin.copy" }
+  - { id: c, text: "cisco.ios.ios_command" }
+  - { id: d, text: "ansible.builtin.ping" }
+answer: [c]
+explanation:
+  correct: "ios_command runs exec commands such as show version and returns the output."
+  wrong:
+    a: "That applies configuration lines."
+    b: "That copies files."
+    d: "That tests Ansible connectivity, not device commands."
+sources:
+  - url: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_command_module.html
+    title: "cisco.ios.ios_command module (Ansible documentation)"
+    checked: 2026-11-22
+    expect: ["ios_command"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

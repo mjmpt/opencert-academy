@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: pt-br
+scenario: "Uma conta de armazenamento deve aceitar tráfego somente de uma sub-rede de aplicativo em uma VNet."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Um nível de acesso público no contêiner" }
+  - { id: b, text: "Um bloqueio de recurso" }
+  - { id: c, text: "Uma regra de alerta" }
+  - { id: d, text: "O firewall do armazenamento definido para redes selecionadas, com a sub-rede adicionada (com um endpoint de serviço Microsoft.Storage)" }
+explanation:
+  correct: "Os firewalls do armazenamento podem restringir o acesso a VNets e intervalos de IP selecionados."
+  wrong:
+    a: "Controla o acesso anônimo, não as redes."
+    b: "Não tem relação."
+    c: "Serve somente para monitoramento."

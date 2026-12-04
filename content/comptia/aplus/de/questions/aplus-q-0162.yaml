@@ -1,0 +1,16 @@
+id: aplus-q-0162
+exam: aplus
+lang: de
+scenario: "Ein Unternehmen kann nicht sagen, wie viele Laptops es besitzt oder wer sie hat."
+question: "Was fehlt?"
+options:
+  - { id: a, text: "Eine Anlageninventur mit Kennzeichnungen, Seriennummern und zugewiesenen Benutzern" }
+  - { id: b, text: "Ein schnelleres Netzwerk" }
+  - { id: c, text: "Ein neues Antivirenprogramm" }
+  - { id: d, text: "Ein Change Advisory Board" }
+explanation:
+  correct: "Die Anlagenverwaltung verfolgt Geräte über ihren gesamten Lebenszyklus."
+  wrong:
+    b: "Unrelevant."
+    c: "Unrelevant."
+    d: "Betrifft nicht das Inventar."

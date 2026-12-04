@@ -1,0 +1,23 @@
+id: az900-q-0057
+exam: az-900
+lang: es
+scenario: >
+  Una administradora está en un ordenador prestado en la oficina de un cliente y no
+  puede instalar ningún software en él. Necesita ejecutar unos comandos de la CLI de
+  Azure para reiniciar un servicio ahora mismo.
+question: >
+  ¿Cuál es la forma más rápida de ejecutar los comandos?
+options:
+  - { id: a, text: "Azure Cloud Shell en el navegador" }
+  - { id: b, text: "Instalar la CLI de Azure en el ordenador prestado" }
+  - { id: c, text: "Crear una plantilla de ARM y esperar a la próxima ventana de despliegue" }
+  - { id: d, text: "Abrir Azure Advisor" }
+explanation:
+  correct: >
+    Azure Cloud Shell es un shell en el navegador, con la sesión ya iniciada, con Bash
+    o PowerShell y con la CLI de Azure y Azure PowerShell preinstalados. No se instala
+    nada en el equipo local.
+  wrong:
+    b: "El escenario dice que no puede instalar software en ese ordenador."
+    c: "Una plantilla despliega recursos. No es una forma rápida de ejecutar un comando puntual."
+    d: "Advisor muestra recomendaciones. No ejecuta comandos."

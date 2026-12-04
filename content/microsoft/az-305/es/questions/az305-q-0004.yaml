@@ -1,0 +1,16 @@
+id: az305-q-0004
+exam: az-305
+lang: es
+scenario: "El coste de ingesta de los registros detallados del firewall es alto. Los analistas necesitan el detalle completo durante 7 días y solo los resúmenes después."
+question: "¿Qué diseño reduce el coste y conserva los datos necesarios?"
+options:
+  - { id: a, text: "Desactivar los registros del firewall" }
+  - { id: b, text: "Enviar todo a tablas de Analytics durante un año" }
+  - { id: c, text: "Usar transformaciones en reglas de recopilación de datos para eliminar columnas innecesarias y un plan de tabla más económico para los datos voluminosos, conservando los resúmenes más tiempo" }
+  - { id: d, text: "Usar métricas en lugar de registros" }
+explanation:
+  correct: "Las transformaciones filtran los datos durante la ingesta, y los planes de tabla de menor coste reducen el precio de los registros de gran volumen que rara vez se consultan."
+  wrong:
+    a: "Se pierden datos de seguridad."
+    b: "Es el coste más alto."
+    d: "Las métricas no ofrecen detalle por flujo."

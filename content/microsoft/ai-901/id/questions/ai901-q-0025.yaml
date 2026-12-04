@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: id
+scenario: "Pelanggan mengunggah foto ruangan mereka dan bertanya ukuran sofa mana yang akan pas."
+question: "Bagaimana aplikasi harus menangani hal ini?"
+options:
+  - { id: a, text: "Jalankan OCR pada foto" }
+  - { id: b, text: "Kirim gambar dan pertanyaan secara bersamaan ke model obrolan yang berkemampuan visi" }
+  - { id: c, text: "Buat gambar baru sofa" }
+  - { id: d, text: "Gunakan suara ke teks" }
+explanation:
+  correct: "Model yang berkemampuan visi menafsirkan gambar dalam prompt dan menjawab pertanyaan tentang gambar tersebut."
+  wrong:
+    a: "OCR hanya membaca teks."
+    c: "Tidak menjawab pertanyaan."
+    d: "Masukannya adalah gambar."

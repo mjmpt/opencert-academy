@@ -1,0 +1,31 @@
+id: netp-q-0028
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A network covers a single city campus with several buildings."
+question: "Which network type is this?"
+options:
+  - { id: a, text: "PAN" }
+  - { id: b, text: "MAN or campus area network" }
+  - { id: c, text: "WAN" }
+  - { id: d, text: "SAN" }
+answer: [b]
+explanation:
+  correct: "A metropolitan or campus area network covers a city or campus."
+  wrong:
+    a: "Personal area."
+    c: "Spans regions or countries."
+    d: "Storage network."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/metropolitan_area_network
+    title: "Metropolitan area network (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["metropolitan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

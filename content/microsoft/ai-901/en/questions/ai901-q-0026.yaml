@@ -1,0 +1,31 @@
+id: ai901-q-0026
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Marketing wants new images of a product in different room styles for a campaign."
+question: "Which approach fits, and what precaution matters?"
+options:
+  - { id: a, text: "OCR, with confidence scores" }
+  - { id: b, text: "Object detection, with bounding boxes" }
+  - { id: c, text: "An image-generation model, with content filters and human review before publishing" }
+  - { id: d, text: "A text-only model, with longer prompts" }
+answer: [c]
+explanation:
+  correct: "Image-generation models create new visuals from prompts; filters and review protect against harmful or inaccurate results."
+  wrong:
+    a: "OCR reads text; it does not create images."
+    b: "Detects objects; does not create images."
+    d: "Cannot produce images."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/dall-e
+    title: "Use image generation models (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["image"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

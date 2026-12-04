@@ -1,0 +1,31 @@
+id: aif-q-0028
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to grade thousands of chatbot answers for helpfulness quickly, using a strong model as the grader, then spot-check with humans."
+question: "What is this approach called?"
+options:
+  - { id: a, text: "Benchmarking only" }
+  - { id: b, text: "Prompt caching" }
+  - { id: c, text: "LLM-as-a-judge" }
+  - { id: d, text: "Data lineage" }
+answer: [c]
+explanation:
+  correct: "LLM-as-a-judge uses a model to evaluate outputs against criteria; Amazon Bedrock evaluations supports it alongside human evaluation."
+  wrong:
+    a: "Benchmarks are standard datasets, not a grading method."
+    b: "That reuses prompt prefixes."
+    d: "That tracks data origins."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+    title: "Evaluate the performance of Amazon Bedrock resources"
+    checked: 2026-11-22
+    expect: ["evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

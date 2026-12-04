@@ -1,0 +1,16 @@
+id: netp-q-0049
+exam: netplus
+lang: es
+scenario: "Las tramas de un troncal llegan a la VLAN equivocada y ambos conmutadores registran errores al respecto."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Prioridades de spanning tree distintas" }
+  - { id: b, text: "Violaciones de seguridad de puertos" }
+  - { id: c, text: "Una discrepancia de VLAN nativa entre los dos extremos del troncal" }
+  - { id: d, text: "Dúplex configurado en automático" }
+explanation:
+  correct: "Las tramas sin etiqueta se colocan en la VLAN nativa de cada lado; si las VLAN nativas no coinciden, el tráfico se filtra entre VLAN."
+  wrong:
+    a: "Cambia la raíz, no la pertenencia a VLAN."
+    b: "Es otro mensaje de registro."
+    d: "Es normal."

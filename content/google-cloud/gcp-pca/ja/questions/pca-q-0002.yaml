@@ -1,0 +1,16 @@
+id: pca-q-0002
+exam: gcp-pca
+lang: ja
+scenario: "ITチームが4人の会社が、新しいWebアプリを求めており、「運用の手間を最小限にする」と言っています。"
+question: "どの設計が最も適していますか。"
+options:
+  - { id: a, text: "Compute Engine上の自己管理のKubernetes" }
+  - { id: b, text: "手動でパッチを適用するVM" }
+  - { id: c, text: "独自のコンテナオーケストレーター" }
+  - { id: d, text: "Cloud RunとCloud SQL" }
+explanation:
+  correct: "マネージドのサーバーレスサービスは、小規模なチームの運用作業を減らします。"
+  wrong:
+    a: "運用の作業が多くなります。"
+    b: "運用の負荷が大きくなります。"
+    c: "さらに多くの作業が必要になります。"

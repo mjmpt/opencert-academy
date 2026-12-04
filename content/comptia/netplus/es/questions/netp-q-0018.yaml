@@ -1,0 +1,16 @@
+id: netp-q-0018
+exam: netplus
+lang: es
+scenario: "Un servidor de monitoreo debe recibir las alertas que envían los conmutadores cuando una interfaz se cae."
+question: "¿Qué puerto debe estar abierto en el servidor de monitoreo?"
+options:
+  - { id: a, text: "UDP 162 para las traps de SNMP" }
+  - { id: b, text: "UDP 161" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "UDP 123" }
+explanation:
+  correct: "Los gestores SNMP reciben las traps en UDP 162; los agentes responden a las consultas en UDP 161."
+  wrong:
+    b: "Los agentes escuchan en el 161 para las consultas."
+    c: "SMB."
+    d: "NTP."

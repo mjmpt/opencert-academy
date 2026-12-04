@@ -1,0 +1,16 @@
+id: netp-q-0070
+exam: netplus
+lang: es
+scenario: "Dos cortafuegos pasan tráfico y comparten la carga; si uno falla, el otro lleva todo."
+question: "¿Qué diseño es este?"
+options:
+  - { id: a, text: "Activo-pasivo" }
+  - { id: b, text: "Activo-activo" }
+  - { id: c, text: "Respaldo en frío" }
+  - { id: d, text: "Punto único de falla" }
+explanation:
+  correct: "En activo-activo, todos los nodos atienden tráfico y cada uno debe dimensionarse para la carga completa."
+  wrong:
+    a: "Solo uno pasa tráfico."
+    c: "No está funcionando."
+    d: "Es lo contrario."

@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: ja
+scenario: "ある医療機関は四半期ごとに数十項目の統制に関する証跡を監査人へ提出する必要があります。現在は担当者が手作業でスクリーンショットを収集しています。"
+question: "証跡を継続的に収集し、コンプライアンスフレームワークにマッピングするサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Managerは証跡の収集を自動化し、監査向けにフレームワークの統制項目ごとに整理します。"
+  wrong:
+    b: "AWS ArtifactはAWS自身のレポートを提供するものであり、顧客側の統制に関する証跡ではありません。"
+    c: "Amazon Inspectorはソフトウェアの脆弱性を検出するサービスです。"
+    d: "AWS Trusted Advisorはベストプラクティスの推奨事項を提供するものであり、監査証跡ではありません。"

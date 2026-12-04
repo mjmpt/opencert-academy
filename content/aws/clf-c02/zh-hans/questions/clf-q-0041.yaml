@@ -1,0 +1,16 @@
+id: clf-q-0041
+exam: clf-c02
+lang: zh-hans
+scenario: "一家会计师事务所收到数千张扫描发票，希望自动提取供应商名称、总金额和明细表格。"
+question: "哪项 AWS 服务专为此而构建？"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: "Textract 可以从扫描文档中提取文本、表单和表格。"
+  wrong:
+    b: "Polly 将文本转换为语音。"
+    c: "Rekognition 分析图像和视频中的对象、人脸和场景，而不是文档结构。"
+    d: "Lex 用于构建聊天机器人。"

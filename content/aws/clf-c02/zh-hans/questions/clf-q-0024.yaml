@@ -1,0 +1,16 @@
+id: clf-q-0024
+exam: clf-c02
+lang: zh-hans
+scenario: "一个团队为每位新客户重建相同的网络、负载均衡器和数据库，并希望每次构建都完全一致且可作为代码进行评审。"
+question: "哪种方法最合适？"
+options:
+  - { id: a, text: "每次在 AWS Management Console 中手动创建资源" }
+  - { id: b, text: "在 AWS CloudFormation 模板中描述资源，并为每位客户部署一个堆栈" }
+  - { id: c, text: "将控制台设置的截图复制到运维手册中" }
+  - { id: d, text: "为一台 EC2 实例制作 AMI 并共享" }
+explanation:
+  correct: "CloudFormation 即基础设施即代码（IaC）。一个模板即可构建完全一致的堆栈，并且模板可以像任何代码一样进行评审和版本控制。"
+  wrong:
+    a: "手动操作控制台速度慢，且各次构建之间容易出现配置漂移。"
+    c: "运维手册仍然依赖手动步骤。"
+    d: "AMI 仅捕获单台服务器，不包含网络、负载均衡器和数据库。"

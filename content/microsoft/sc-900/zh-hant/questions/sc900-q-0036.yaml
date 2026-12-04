@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: zh-hant
+scenario: "法遵人員想要追蹤 GDPR 的要求、指派任務給負責人、上傳證據，並查看哪些控制項由 Microsoft 處理。"
+question: "哪一項工具符合這項需求？"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud 的 Secure score" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager 透過評估、控制項與改善動作來管理法遵，並區分由 Microsoft 管理與由客戶管理的控制項。"
+  wrong:
+    a: "只提供 Microsoft 的文件。"
+    b: "用於資安營運。"
+    c: "用於雲端安全態勢。"

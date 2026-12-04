@@ -1,0 +1,16 @@
+id: saa-q-0071
+exam: saa-c03
+lang: zh-hans
+scenario: "一个存储桶中存放着访问模式不可预测的数据，且团队无法对其进行分析。"
+question: "哪种存储类别可以在不收取检索费的情况下使成本最小化？"
+options:
+  - { id: a, text: "S3 Glacier Deep Archive" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 One Zone-IA" }
+  - { id: d, text: "仅使用 S3 Standard" }
+explanation:
+  correct: "Intelligent-Tiering 会自动在不同访问层之间移动对象。"
+  wrong:
+    a: "检索需要数小时。"
+    c: "存在检索费且容灾能力较弱。"
+    d: "存储单价最高。"

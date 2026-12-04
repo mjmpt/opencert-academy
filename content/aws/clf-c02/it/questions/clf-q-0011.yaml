@@ -1,0 +1,17 @@
+id: clf-q-0011
+exam: clf-c02
+lang: it
+scenario: "Un'azienda confronta il costo totale di proprietà del proprio data center con una stima AWS."
+question: "Quali due costi esistono in locale ma non compaiono come voci separate in una fattura AWS? (Selezionare due risposte.)"
+options:
+  - { id: a, text: "Energia e raffreddamento della sala server" }
+  - { id: b, text: "Trasferimento dati in uscita verso Internet" }
+  - { id: c, text: "Rinnovo dell'hardware ogni pochi anni" }
+  - { id: d, text: "Storage usato per GB al mese" }
+  - { id: e, text: "Tempo di calcolo al secondo o all'ora" }
+explanation:
+  correct: "Energia, raffreddamento e acquisti di hardware fanno parte della gestione di un data center. Su AWS sono inclusi nei prezzi dei servizi, quindi un confronto corretto del TCO deve contarli dalla parte in locale."
+  wrong:
+    b: "Il trasferimento dati in uscita è uno dei tre principali fattori di costo di una fattura AWS."
+    d: "Su AWS lo storage viene addebitato per GB al mese."
+    e: "Il tempo di calcolo viene addebitato su AWS."

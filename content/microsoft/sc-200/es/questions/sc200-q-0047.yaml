@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: es
+scenario: "Tras una campaña de phishing, el analista debe encontrar todos los buzones que todavía contienen un mensaje con un asunto y un nombre de adjunto concretos."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Registros de actividad de Graph" }
+  - { id: c, text: "Cronología del dispositivo" }
+  - { id: d, text: "Content search de Microsoft Purview eDiscovery con una consulta por palabras clave" }
+explanation:
+  correct: "Content search encuentra elementos en buzones y sitios mediante palabras clave y condiciones, y admite flujos de exportación o purga."
+  wrong:
+    a: "Registra acciones, no el contenido de los mensajes."
+    b: "Registra solicitudes de la API de Graph."
+    c: "Son eventos de dispositivos."

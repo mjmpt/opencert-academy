@@ -1,0 +1,16 @@
+id: aplus-q-0084
+exam: aplus
+lang: de
+scenario: "Ein Switch-Protokoll zeigt, dass ein Port für einen PC wiederholt hoch- und runterfährt (Flapping)."
+question: "Was ist der erste Lösungsversuch?"
+options:
+  - { id: a, text: "Die IP-Adresse des PCs ändern" }
+  - { id: b, text: "Das Betriebssystem neu installieren" }
+  - { id: c, text: "Das Patchkabel austauschen und die Verkabelung testen" }
+  - { id: d, text: "Die DHCP-Lease verlängern" }
+explanation:
+  correct: "Port-Flapping weist meist auf Verkabelungs- oder NIC-Fehler hin."
+  wrong:
+    a: "Kein Layer-3-Problem."
+    b: "Zu drastisch."
+    d: "Steht in keinem Zusammenhang."

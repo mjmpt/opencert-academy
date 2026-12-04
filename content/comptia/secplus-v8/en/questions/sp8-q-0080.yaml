@@ -1,0 +1,31 @@
+id: sp8-q-0080
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before a test, the testers collect employee names from job sites, DNS records and certificate transparency logs without touching the client's systems."
+question: "What is this activity?"
+options:
+  - { id: a, text: "Passive reconnaissance" }
+  - { id: b, text: "Active reconnaissance" }
+  - { id: c, text: "Exploitation" }
+  - { id: d, text: "Lateral movement" }
+answer: [a]
+explanation:
+  correct: "Gathering public information without interacting with the target is passive reconnaissance."
+  wrong:
+    b: "Active recon interacts with the target's systems."
+    c: "Nothing is attacked."
+    d: "That happens after initial access."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-25
+    expect: ["testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

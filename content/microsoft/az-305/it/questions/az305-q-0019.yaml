@@ -1,0 +1,16 @@
+id: az305-q-0019
+exam: az-305
+lang: it
+scenario: "Un database OLTP da 60 TB continua a crescere e richiede una scalabilità rapida dello storage e della capacità di lettura."
+question: "Quale livello di servizio è adatto?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "Hyperscale" }
+  - { id: c, text: "General Purpose con limite di 4 TB" }
+  - { id: d, text: "DTU Standard" }
+explanation:
+  correct: "Hyperscale supporta database molto grandi con scalabilità rapida e repliche di lettura."
+  wrong:
+    a: "Troppo piccolo."
+    c: "Limite di storage troppo basso."
+    d: "Non progettato per questa dimensione."

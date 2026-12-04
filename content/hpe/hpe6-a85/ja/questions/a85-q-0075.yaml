@@ -1,0 +1,16 @@
+id: a85-q-0075
+exam: hpe6-a85
+lang: ja
+scenario: "利用者が2つの壁のポートにアンマネージドのスイッチを接続し、BPDUガードでは検出できないループが生じました。"
+question: "どの機能がこれを検出しますか。"
+options:
+  - { id: a, text: "ループ保護" }
+  - { id: b, text: "LLDP-MED" }
+  - { id: c, text: "PoEの優先度" }
+  - { id: d, text: "ポートの説明" }
+explanation:
+  correct: "ループ保護は独自のフレームを送り、BPDUを送らない機器を通るループを検出します。"
+  wrong:
+    b: "電話機向けです。"
+    c: "電力に関するものです。"
+    d: "文書に関するものです。"

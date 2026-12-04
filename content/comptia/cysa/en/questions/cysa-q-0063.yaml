@@ -1,0 +1,31 @@
+id: cysa-q-0063
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC wants a measure of how quickly incidents are contained after detection."
+question: "Which metric fits?"
+options:
+  - { id: a, text: "Number of alerts per day" }
+  - { id: b, text: "Mean time to detect" }
+  - { id: c, text: "Mean time to respond" }
+  - { id: d, text: "Patch compliance rate" }
+answer: [c]
+explanation:
+  correct: "MTTR measures detection-to-containment time."
+  wrong:
+    a: "Volume, not speed."
+    b: "Before detection."
+    d: "Vulnerability management."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

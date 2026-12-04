@@ -1,0 +1,16 @@
+id: cdl-q-0017
+exam: gcp-cdl
+lang: es
+scenario: "Un banco sustituye cientos de reglas antifraude escritas a mano por un sistema que aprende patrones de transacciones pasadas."
+question: "¿Qué tecnología es?"
+options:
+  - { id: a, text: "Inteligencia de negocio" }
+  - { id: b, text: "Almacén de datos" }
+  - { id: c, text: "Sistema experto basado en reglas" }
+  - { id: d, text: "Machine learning" }
+explanation:
+  correct: "El machine learning aprende patrones de los datos en lugar de seguir reglas fijas, y así sustituye o simplifica los sistemas basados en reglas."
+  wrong:
+    a: "La BI informa sobre datos; no aprende patrones para decidir."
+    b: "Un almacén guarda datos."
+    c: "Es precisamente lo que se sustituye."

@@ -1,0 +1,31 @@
+id: cbr-q-0057
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows server log shows 340 events 4625 for the account svc_sql from 10.4.2.8 within four minutes, then one event 4624 from the same address."
+question: "What is the best interpretation?"
+options:
+  - { id: a, text: "A brute force attack that succeeded" }
+  - { id: b, text: "A user who forgot the password once" }
+  - { id: c, text: "A service installed on the server" }
+  - { id: d, text: "The security log was cleared" }
+answer: [a]
+explanation:
+  correct: "Many failed logons (4625) followed by a success (4624) from the same source indicate a successful brute force."
+  wrong:
+    b: "340 failures is not one mistake."
+    c: "That would be event 7045."
+    d: "That would be event 1102."
+sources:
+  - url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+    title: "4625(F): An account failed to log on (Microsoft Learn)"
+    checked: 2026-11-23
+    expect: ["an account failed to log on"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

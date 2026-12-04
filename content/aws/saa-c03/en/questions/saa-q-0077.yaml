@@ -1,0 +1,31 @@
+id: saa-q-0077
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Private instances send terabytes per day to S3 through NAT gateways."
+question: "What reduces cost most?"
+options:
+  - { id: a, text: "Add an S3 gateway VPC endpoint and route private subnets through it" }
+  - { id: b, text: "Add more NAT gateways" }
+  - { id: c, text: "Move instances to public subnets" }
+  - { id: d, text: "Enable Transfer Acceleration" }
+answer: [a]
+explanation:
+  correct: "Gateway endpoints for S3 avoid NAT processing charges."
+  wrong:
+    b: "More cost."
+    c: "Adds exposure."
+    d: "Adds cost."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints (AWS PrivateLink)"
+    checked: 2026-11-24
+    expect: ["gateway endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

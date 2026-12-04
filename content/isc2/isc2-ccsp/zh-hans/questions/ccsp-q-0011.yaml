@@ -1,0 +1,16 @@
+id: ccsp-q-0011
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一次并购之后，无人知晓 900 个存储桶中哪些包含健康数据。"
+question: "应当首先采取什么措施？"
+options:
+  - { id: a, text: "结合元数据与内容检查运行数据发现" }
+  - { id: b, text: "使用同一密钥加密所有内容" }
+  - { id: c, text: "删除未知存储桶" }
+  - { id: d, text: "将所有存储桶分类为公开" }
+explanation:
+  correct: "数据发现能够在进行分类与保护之前先行找出敏感数据。"
+  wrong:
+    b: "这并不能找出敏感数据。"
+    c: "这会直接销毁数据。"
+    d: "做法错误。"

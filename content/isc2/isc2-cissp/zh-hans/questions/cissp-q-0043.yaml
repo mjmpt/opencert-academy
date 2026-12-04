@@ -1,0 +1,16 @@
+id: cissp-q-0043
+exam: isc2-cissp
+lang: zh-hans
+scenario: "只有在引导链未被篡改的情况下，才应释放磁盘加密密钥。"
+question: "由哪个组件提供这一保障？"
+options:
+  - { id: a, text: "RAID 控制器" }
+  - { id: b, text: "可信平台模块（TPM）" }
+  - { id: c, text: "主机防火墙" }
+  - { id: d, text: "UPS" }
+explanation:
+  correct: "TPM 测量引导组件，并将密钥封存，使其仅在已知的良好状态下才会被释放。"
+  wrong:
+    a: "它管理的是磁盘，而不是密钥。"
+    c: "它过滤的是网络流量。"
+    d: "它提供的是电力。"

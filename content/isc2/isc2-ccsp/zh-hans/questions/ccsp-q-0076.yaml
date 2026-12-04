@@ -1,0 +1,16 @@
+id: ccsp-q-0076
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一位经理询问，既然文档库已经设置了严格的访问权限，为什么还需要 IRM。"
+question: "IRM 增加了什么能力？"
+options:
+  - { id: a, text: "更快的文件下载速度" }
+  - { id: b, text: "更低的存储成本" }
+  - { id: c, text: "自动备份" }
+  - { id: d, text: "文件离开文档库后依然随文件同行的保护" }
+explanation:
+  correct: "文档库权限的作用止步于文档库边界；无论文件被复制到何处，IRM 策略都会始终附着在文件上。"
+  wrong:
+    a: "不相关。"
+    b: "不相关。"
+    c: "不相关。"

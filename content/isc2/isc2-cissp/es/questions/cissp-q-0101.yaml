@@ -1,0 +1,16 @@
+id: cissp-q-0101
+exam: isc2-cissp
+lang: es
+scenario: "Un ingeniero abrió un puerto del cortafuegos para un proveedor sin avisar a nadie, y el puerto se quedó abierto."
+question: "¿Qué proceso lo habría evitado?"
+options:
+  - { id: a, text: "Respuesta a incidentes" }
+  - { id: b, text: "Gestión de cambios" }
+  - { id: c, text: "Análisis de impacto en el negocio" }
+  - { id: d, text: "Clasificación de datos" }
+explanation:
+  correct: "La gestión de cambios exige solicitud, aprobación, documentación y marcha atrás para cada cambio."
+  wrong:
+    a: "Reacciona después de un incidente."
+    c: "Fija las prioridades de recuperación."
+    d: "Etiqueta los datos."

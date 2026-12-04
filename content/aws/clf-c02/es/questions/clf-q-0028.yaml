@@ -1,0 +1,20 @@
+id: clf-q-0028
+exam: clf-c02
+lang: es
+scenario: >
+  Una plataforma de vídeo alojada en una Región de AWS en Europa carga lento para usuarios en Australia.
+question: >
+  ¿Qué servicio reduce la latencia guardando el contenido en caché más cerca de esos usuarios?
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: >
+    CloudFront es una red de entrega de contenido que guarda contenido en caché en ubicaciones
+    de borde de todo el mundo, cerca de los espectadores.
+  wrong:
+    a: "Direct Connect une su propia red con AWS."
+    c: "Outposts coloca racks de AWS en su propio centro de datos."
+    d: "Route 53 Resolver responde consultas DNS dentro de las VPC; no guarda vídeo en caché."

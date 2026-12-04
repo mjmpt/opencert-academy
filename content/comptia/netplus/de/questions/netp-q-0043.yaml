@@ -1,0 +1,16 @@
+id: netp-q-0043
+exam: netplus
+lang: de
+scenario: "Eine kleine Zweigstelle hat nur einen Pfad zur Zentrale, und der Administrator möchte keinen Overhead durch ein Routing-Protokoll."
+question: "Was passt am besten?"
+options:
+  - { id: a, text: "BGP" }
+  - { id: b, text: "Eine statische Standardroute" }
+  - { id: c, text: "OSPF mit mehreren Areas" }
+  - { id: d, text: "RIP mit Split Horizon" }
+explanation:
+  correct: "Eine einzelne statische Standardroute ist einfach und reicht für einen einzelnen Pfad aus."
+  wrong:
+    a: "Überdimensioniert für einen einzelnen Pfad."
+    c: "Unnötige Komplexität."
+    d: "Immer noch ein Protokoll, das betrieben werden muss."

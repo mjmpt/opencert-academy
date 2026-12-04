@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: zh-hans
+scenario: "一条设备警报显示存在可疑的 PowerShell 命令。分析师需要查看在此之前 30 分钟内该设备上发生了什么。"
+question: "分析师应打开哪个视图？"
+options:
+  - { id: a, text: "安全分数（Secure Score）" }
+  - { id: b, text: "威胁分析（Threat analytics）" }
+  - { id: c, text: "Defender for Endpoint 中的设备时间线" }
+  - { id: d, text: "SOC 优化页面" }
+explanation:
+  correct: "设备时间线按顺序列出进程、文件、网络和注册表事件，并支持按时间和类型筛选。"
+  wrong:
+    a: "用于查看安全态势。"
+    b: "提供威胁活动报告。"
+    d: "提供工作区建议。"

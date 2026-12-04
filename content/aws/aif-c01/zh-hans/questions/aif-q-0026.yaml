@@ -1,0 +1,16 @@
+id: aif-q-0026
+exam: aif-c01
+lang: zh-hans
+scenario: "人工审阅者对成对的模型答案进行排序。奖励模型学习他们的偏好，然后基础模型朝着更受偏好的答案进行调优。"
+question: "这种技术是什么？"
+options:
+  - { id: a, text: "蒸馏" }
+  - { id: b, text: "批量推理" }
+  - { id: c, text: "无监督聚类" }
+  - { id: d, text: "基于人类反馈的强化学习（RLHF）" }
+explanation:
+  correct: "RLHF 使用人类偏好排序来训练奖励模型，从而指导基础模型的调优。"
+  wrong:
+    a: "蒸馏是从较大模型中训练出一个较小的模型。"
+    b: "批量推理用于离线运行预测。"
+    c: "聚类用于对未标注数据进行分组。"

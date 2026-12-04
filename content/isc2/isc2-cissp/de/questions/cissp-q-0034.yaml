@@ -1,0 +1,16 @@
+id: cissp-q-0034
+exam: isc2-cissp
+lang: de
+scenario: "Die Rechtsabteilung informiert die IT darüber, dass für einen Rechtsstreit relevante Aufzeichnungen aufbewahrt werden müssen."
+question: "Was setzt den regulären Aufbewahrungsplan außer Kraft?"
+options:
+  - { id: a, text: "Die Backup-Rotation" }
+  - { id: b, text: "Das Speicherbudget" }
+  - { id: c, text: "Ein Legal Hold (Aufbewahrungsanordnung)" }
+  - { id: d, text: "Die Präferenz des Nutzenden" }
+explanation:
+  correct: "Ein Legal Hold setzt die reguläre Löschung für Daten aus, die für ein Gerichtsverfahren relevant sind."
+  wrong:
+    a: "Die Rotation folgt der Aufbewahrungsfrist."
+    b: "Kosten setzen gesetzliche Pflichten nicht außer Kraft."
+    d: "Nutzende können das nicht entscheiden."

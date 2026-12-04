@@ -1,0 +1,17 @@
+id: az900-q-0137
+exam: az-900
+lang: ko
+scenario: "팀이 서브넷 간 트래픽을 제한하기 위해 네트워크 보안 그룹을 추가합니다."
+question: "이것은 심층 방어의 어떤 계층입니까?"
+options:
+  - { id: a, text: "네트워크" }
+  - { id: b, text: "물리적 보안" }
+  - { id: c, text: "데이터" }
+  - { id: d, text: "애플리케이션" }
+answer: [a]
+explanation:
+  correct: "네트워크 계층은 리소스 간의 통신을 제한합니다."
+  wrong:
+    b: "데이터 센터 건물입니다."
+    c: "데이터 자체를 보호합니다."
+    d: "보안 코드입니다."

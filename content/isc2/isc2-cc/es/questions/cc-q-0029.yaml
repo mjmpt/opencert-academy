@@ -1,0 +1,16 @@
+id: cc-q-0029
+exam: isc2-cc
+lang: es
+scenario: "En un sistema gubernamental, los documentos llevan etiquetas como Secreto, y los usuarios tienen habilitaciones de seguridad. Los usuarios no pueden cambiar quién puede leer un documento."
+question: "¿Qué modelo de control de acceso es este?"
+options:
+  - { id: a, text: "Control de acceso discrecional" }
+  - { id: b, text: "Control de acceso basado en roles" }
+  - { id: c, text: "Control de acceso obligatorio" }
+  - { id: d, text: "Control de acceso basado en reglas" }
+explanation:
+  correct: "El MAC aplica etiquetas y habilitaciones fijadas por el sistema, y los usuarios no pueden anularlas."
+  wrong:
+    a: "En el DAC, el propietario decide."
+    b: "El RBAC se basa en los roles de trabajo."
+    d: "Eso aplica reglas como la hora del día, no etiquetas ni habilitaciones."

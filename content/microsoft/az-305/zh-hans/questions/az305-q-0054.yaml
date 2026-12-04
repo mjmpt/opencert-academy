@@ -1,0 +1,16 @@
+id: az305-q-0054
+exam: az-305
+lang: zh-hans
+scenario: "400 TB 的归档数据需要迁移到 Azure Blob Storage，但互联网链路只有 500 Mbps，而且已经很繁忙。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "通过互联网使用 AzCopy" }
+  - { id: b, text: "Azure Data Box 设备" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "站点到站点 VPN" }
+explanation:
+  correct: "当网络速度太慢时，Data Box 会运送加密设备，用于大规模离线传输。"
+  wrong:
+    a: "这需要数月时间。"
+    c: "它用于同步文件共享，而不是一次性的大规模离线传输。"
+    d: "带宽限制相同。"

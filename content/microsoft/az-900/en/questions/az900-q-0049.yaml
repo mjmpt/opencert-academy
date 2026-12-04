@@ -1,0 +1,42 @@
+id: az900-q-0049
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A school keeps a Windows file server in each of its three campuses. It wants
+  all files stored centrally in Azure, while each campus server keeps only the
+  most used files locally for speed. Teachers should keep opening files from the
+  same server as today.
+question: >
+  Which service meets these needs?
+options:
+  - { id: a, text: "Azure File Sync with cloud tiering" }
+  - { id: b, text: "AzCopy run once from each campus" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure Storage Explorer" }
+answer: [a]
+explanation:
+  correct: >
+    Azure File Sync keeps Windows file servers in sync with an Azure file share.
+    Cloud tiering keeps frequently used files on the local server and leaves the
+    rest only in Azure, while users keep the familiar server.
+  wrong:
+    b: AzCopy copies data, but a one-time copy does not keep three servers in sync.
+    c: Data Box ships data offline once. It does not keep servers in sync afterwards.
+    d: Storage Explorer is a graphical tool for managing storage. It does not sync file servers.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction
+    title: What is Azure File Sync? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["cloud tiering"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

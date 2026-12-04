@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: de
+scenario: "Ressourcenprotokolle müssen an ein SIEM eines Drittanbieters gehen, das Daten aus Kafka-kompatiblen Streams aufnimmt, und für eine 30-tägige Fehlersuche an Azure."
+question: "Welche Ziele sollten die Diagnoseeinstellungen verwenden?"
+options:
+  - { id: a, text: "Nur ein Log-Analytics-Workspace" }
+  - { id: b, text: "Nur ein Speicherkonto" }
+  - { id: c, text: "Azure-Monitor-Metriken" }
+  - { id: d, text: "Ein Event Hub für das SIEM und ein Log-Analytics-Workspace für die Fehlersuche" }
+explanation:
+  correct: "Diagnoseeinstellungen können dieselben Protokolle an mehrere Ziele senden. Event Hubs streamen sie an externe Werkzeuge."
+  wrong:
+    a: "Das SIEM würde den Stream nicht erhalten."
+    b: "Wird nicht an das SIEM gestreamt."
+    c: "Protokolle lassen sich nicht als Metriken senden."

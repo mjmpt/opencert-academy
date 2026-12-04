@@ -1,0 +1,31 @@
+id: dva-q-0068
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A request passes through API Gateway, two Lambda functions, DynamoDB and an external HTTP API. Some requests take 8 seconds and the team must find which call is slow."
+question: "Which tool shows the time spent in each call for one request?"
+options:
+  - { id: a, text: "CloudWatch Logs metric filters" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "VPC Flow Logs" }
+  - { id: d, text: "AWS X-Ray traces with segments and subsegments" }
+answer: [d]
+explanation:
+  correct: "X-Ray traces follow one request across services, and subsegments show the time of each downstream call."
+  wrong:
+    a: "Count log patterns, not per-call timing."
+    b: "Tracks configuration."
+    c: "Show network flows, not request timing per service."
+sources:
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html
+    title: "AWS X-Ray concepts"
+    checked: 2026-11-24
+    expect: ["annotations", "subsegment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

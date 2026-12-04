@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: zh-hans
+scenario: "VNet A 与 VNet B 建立了对等互连，VNet B 与 VNet C 也建立了对等互连。A 中的 VM 无法访问 C 中的 VM。"
+question: "原因是什么？"
+options:
+  - { id: a, text: "对等互连只能在同一个订阅内工作" }
+  - { id: b, text: "NSG 总是会阻止对等互连的流量" }
+  - { id: c, text: "对等互连不具有传递性" }
+  - { id: d, text: "必须使用全局对等互连" }
+explanation:
+  correct: "对等互连只连接涉及的两个 VNet。A 和 C 需要各自建立对等互连，或通过设备进行路由。"
+  wrong:
+    a: "它支持跨订阅使用。"
+    b: "默认规则允许 VNet 流量。"
+    d: "区域不是问题所在。"

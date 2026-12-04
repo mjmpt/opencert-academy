@@ -1,0 +1,16 @@
+id: netp-q-0069
+exam: netplus
+lang: es
+scenario: "Una empresa necesita un sitio de recuperación con el equipo instalado, pero con los datos restaurados desde respaldos, disponible en un día."
+question: "¿Qué tipo de sitio encaja?"
+options:
+  - { id: a, text: "Sitio frío (cold site)" }
+  - { id: b, text: "Sitio caliente (hot site)" }
+  - { id: c, text: "Sitio tibio (warm site)" }
+  - { id: d, text: "Ningún sitio" }
+explanation:
+  correct: "Un sitio tibio tiene el equipo listo y necesita restaurar los datos antes de usarse."
+  wrong:
+    a: "No tiene equipo instalado."
+    b: "Tiene datos actuales y está listo en minutos; es más de lo necesario."
+    d: "No cumple el requisito."

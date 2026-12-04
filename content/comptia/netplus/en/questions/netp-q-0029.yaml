@@ -1,0 +1,31 @@
+id: netp-q-0029
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A subnet must hold 50 hosts with the smallest possible block."
+question: "Which prefix should be used?"
+options:
+  - { id: a, text: "/27" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/26" }
+  - { id: d, text: "/28" }
+answer: [c]
+explanation:
+  correct: "A /26 has 64 addresses and 62 usable hosts, the smallest block for 50."
+  wrong:
+    a: "30 usable hosts."
+    b: "126 usable hosts, larger than needed."
+    d: "14 usable hosts."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR)"
+    checked: 2026-11-24
+    expect: ["prefix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

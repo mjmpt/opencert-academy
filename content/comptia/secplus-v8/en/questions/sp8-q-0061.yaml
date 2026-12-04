@@ -1,0 +1,31 @@
+id: sp8-q-0061
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tester reviews public DNS records, job postings and employee social media profiles without sending any traffic to the target."
+question: "What is this activity?"
+options:
+  - { id: a, text: "Active reconnaissance" }
+  - { id: b, text: "Exploitation" }
+  - { id: c, text: "Passive reconnaissance" }
+  - { id: d, text: "Lateral movement" }
+answer: [c]
+explanation:
+  correct: "Passive reconnaissance gathers information from public sources without interacting with the target's systems."
+  wrong:
+    a: "Active reconnaissance probes the target's systems."
+    b: "Nothing is being exploited."
+    d: "That happens after compromise."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-22
+    expect: ["testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az305-q-0025
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Financial records in Blob Storage must not be modified or deleted for 7 years, even by administrators."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Immutable storage with a locked time-based retention policy" }
+  - { id: b, text: "Soft delete for 7 days" }
+  - { id: c, text: "A resource lock" }
+  - { id: d, text: "RBAC Reader for everyone" }
+answer: [a]
+explanation:
+  correct: "A locked time-based retention policy makes blobs write once, read many for the period."
+  wrong:
+    b: "Short and admins can still delete."
+    c: "Protects the account resource, not blob contents."
+    d: "Admins can still change data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview
+    title: "Immutable storage for blob data (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

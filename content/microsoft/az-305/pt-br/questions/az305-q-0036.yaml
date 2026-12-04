@@ -1,0 +1,16 @@
+id: az305-q-0036
+exam: az-305
+lang: pt-br
+scenario: "Uma camada web em VMs precisa sobreviver à perda de um datacenter inteiro da região."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "VMs distribuídas em zonas de disponibilidade atrás de um Load Balancer Standard com redundância de zona" }
+  - { id: b, text: "Um conjunto de disponibilidade (availability set)" }
+  - { id: c, text: "Uma VM maior" }
+  - { id: d, text: "Um grupo de posicionamento por proximidade" }
+explanation:
+  correct: "As zonas de disponibilidade são datacenters separados dentro de uma região. Distribuir as VMs entre elas sobrevive à perda de um datacenter."
+  wrong:
+    b: "Protege apenas dentro de um datacenter."
+    c: "Ponto único de falha."
+    d: "Mantém as VMs próximas, não distribuídas."

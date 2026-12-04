@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: ja
+scenario: "あるチームは、複数のパートナーから届くレイアウトの異なるスキャン済み請求書類から、請求番号、保険証券番号、合計金額を取り出したいと考えています。"
+question: "Content Understanding で何を定義すべきですか。"
+options:
+  - { id: a, text: "テキスト読み上げの音声" }
+  - { id: b, text: "temperature を高くしたデプロイ" }
+  - { id: c, text: "埋め込みインデックス" }
+  - { id: d, text: "フィールドとその説明を列挙したスキーマを持つアナライザー" }
+explanation:
+  correct: "Content Understanding のアナライザーは、名前、型、説明を持つフィールドのスキーマを使って構造化データを抽出します。"
+  wrong:
+    a: "関係ありません。"
+    b: "抽出の設定ではありません。"
+    c: "検索用です。"

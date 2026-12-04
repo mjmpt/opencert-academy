@@ -1,0 +1,31 @@
+id: cissp-q-0105
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An e-commerce firm can lose at most 15 minutes of orders."
+question: "Which target does this define?"
+options:
+  - { id: a, text: "Recovery time objective" }
+  - { id: b, text: "Recovery point objective" }
+  - { id: c, text: "Maximum tolerable downtime" }
+  - { id: d, text: "Mean time between failures" }
+answer: [b]
+explanation:
+  correct: "RPO is the maximum acceptable data loss measured in time."
+  wrong:
+    a: "That is about time to restore."
+    c: "That is about outage length."
+    d: "Reliability measure."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/recovery_point_objective
+    title: "Recovery point objective (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["recovery point objective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

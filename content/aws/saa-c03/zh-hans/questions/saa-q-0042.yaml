@@ -1,0 +1,16 @@
+id: saa-q-0042
+exam: saa-c03
+lang: zh-hans
+scenario: "许多 EC2 实例的平均 CPU 利用率仅为 8%。团队希望获得基于数据的更小实例类型推荐。"
+question: "哪项服务能提供帮助？"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+explanation:
+  correct: "Compute Optimizer 会分析利用率并推荐规格合适的实例类型。"
+  wrong:
+    a: "提供合规性报告。"
+    b: "提供漏洞扫描。"
+    c: "提供 DDoS 防护。"

@@ -1,0 +1,16 @@
+id: ace-q-0017
+exam: gcp-ace
+lang: es
+scenario: "Un equipo central de redes debe administrar una sola red mientras cinco equipos de aplicaciones implementan recursos en sus propios proyectos."
+question: "¿Qué diseño encaja?"
+options:
+  - { id: a, text: "VPC compartida con un proyecto host y proyectos de servicio" }
+  - { id: b, text: "VPC Network Peering entre seis redes separadas" }
+  - { id: c, text: "Un solo proyecto para todos los equipos" }
+  - { id: d, text: "Cloud VPN entre proyectos" }
+explanation:
+  correct: "La VPC compartida permite que un proyecto host sea dueño de la red mientras los proyectos de servicio usan sus subredes."
+  wrong:
+    b: "Cada equipo sería dueño de su red; sin control central."
+    c: "Pierde la separación de proyectos."
+    d: "No hace falta dentro de Google Cloud para esto."

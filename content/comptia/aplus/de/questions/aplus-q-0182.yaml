@@ -1,0 +1,16 @@
+id: aplus-q-0182
+exam: aplus
+lang: de
+scenario: "Ein Skript enthält ein Datenbankpasswort im Klartext."
+question: "Was ist das Risiko und die bessere Praxis?"
+options:
+  - { id: a, text: "Jeder, der das Skript liest, erhält das Passwort; verwenden Sie einen sicheren Anmeldedaten-Tresor" }
+  - { id: b, text: "Skripte laufen mit Passwörtern schneller" }
+  - { id: c, text: "Es besteht kein Risiko, wenn sich das Skript auf einem Server befindet" }
+  - { id: d, text: "Das Passwort in Base64 kodieren" }
+explanation:
+  correct: "Falsch gehandhabte Anmeldeinformationen sind ein Hauptrisiko beim Skripting."
+  wrong:
+    b: "Nicht wahr."
+    c: "Andere könnten es lesen."
+    d: "Leicht umkehrbar."

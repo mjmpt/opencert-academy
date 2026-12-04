@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: de
+scenario: "Ein Team benötigt Schadensnummer, Policennummer und Gesamtbetrag aus gescannten Schadensformularen mit unterschiedlichen Layouts von mehreren Partnern."
+question: "Was sollte in Content Understanding definiert werden?"
+options:
+  - { id: a, text: "Eine Text-to-Speech-Stimme" }
+  - { id: b, text: "Eine Bereitstellung mit höherer Temperature" }
+  - { id: c, text: "Ein Embedding-Index" }
+  - { id: d, text: "Ein Analyzer mit einem Schema, das die Felder und ihre Beschreibungen auflistet" }
+explanation:
+  correct: "Analyzer in Content Understanding verwenden Schemas mit benannten, typisierten und beschriebenen Feldern, um strukturierte Daten zu extrahieren."
+  wrong:
+    a: "Nicht relevant."
+    b: "Keine Einstellung für die Extraktion."
+    c: "Für die Suche gedacht."

@@ -1,0 +1,16 @@
+id: cissp-q-0172
+exam: isc2-cissp
+lang: es
+scenario: "El ransomware se está extendiendo desde un servidor de archivos infectado a otros."
+question: "¿Qué debe hacer primero el equipo de incidentes?"
+options:
+  - { id: a, text: "Restaurar todos los servidores desde copia de seguridad de inmediato" }
+  - { id: b, text: "Contener la propagación aislando los sistemas infectados" }
+  - { id: c, text: "Celebrar una reunión de lecciones aprendidas" }
+  - { id: d, text: "Pagar el rescate" }
+explanation:
+  correct: "La contención detiene el daño adicional. Después vienen la erradicación y la recuperación, y por último las lecciones aprendidas."
+  wrong:
+    a: "Las copias de seguridad pueden reinfectarse mientras la propagación continúa."
+    c: "Va al final del proceso."
+    d: "No es el primer paso y no se recomienda."

@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: zh-hant
+scenario: "稽核人員希望持續掌握跨訂用帳戶的 ISO 27001 控制項合規狀況。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "搭配已指派對應標準的 Microsoft Defender for Cloud 法規合規儀表板" }
+  - { id: b, text: "Azure Advisor 成本建議" }
+  - { id: c, text: "每月一份試算表" }
+  - { id: d, text: "資源鎖定" }
+explanation:
+  correct: "Defender for Cloud 會把內建或自訂標準對應到 Azure Policy 評估，並逐項顯示控制項的合規狀況。"
+  wrong:
+    b: "這是成本，不是合規性。"
+    c: "這不是持續性的檢查。"
+    d: "與合規評估無關。"

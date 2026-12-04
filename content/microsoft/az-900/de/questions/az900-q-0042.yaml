@@ -1,0 +1,21 @@
+id: az900-q-0042
+exam: az-900
+lang: de
+scenario: >
+  Eine Bundesbehörde in den Vereinigten Staaten möchte Azure nutzen. Ihre Regeln erfordern eine Cloud,
+  die physisch und logisch von der kommerziellen Cloud getrennt und von überprüftem US-Personal betrieben wird.
+question: >
+  Welche Option erfüllt diese Anforderungen?
+options:
+  - { id: a, text: "Azure Government, eine souveräne Cloud" }
+  - { id: b, text: "Jede öffentliche Azure-Region in den Vereinigten Staaten" }
+  - { id: c, text: "Zwei Verfügbarkeitszonen in East US" }
+  - { id: d, text: "Ein dediziertes Abonnement in der kommerziellen Cloud" }
+explanation:
+  correct: >
+    Souveräne Regionen sind separate Instanzen von Azure für spezifische Compliance-Anforderungen.
+    Azure Government ist vom kommerziellen Azure isoliert und bedient US-Bundesbehörden und deren Partner.
+  wrong:
+    b: Kommerzielle US-Regionen sind nicht physisch vom Rest des globalen Azure getrennt.
+    c: Verfügbarkeitszonen verbessern die Resilienz innerhalb einer kommerziellen Region. Sie sind keine separate Cloud.
+    d: Ein Abonnement ist eine Abrechnungs- und Zugriffsverknüpfung, keine isolierte Cloud-Umgebung.

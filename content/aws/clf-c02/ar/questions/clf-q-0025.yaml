@@ -1,0 +1,17 @@
+id: clf-q-0025
+exam: clf-c02
+lang: ar
+scenario: "يحتاج مصنع إلى اتصال خاص بشبكة VPC الخاصة به بزمن استجابة ثابت لعمليات نقل البيانات اليومية الكبيرة، ويجب ألا تمر حركة المرور عبر الإنترنت العام."
+question: "أي خيار يلبي هذه المتطلبات؟"
+options:
+  - { id: a, text: "AWS Site-to-Site VPN" }
+  - { id: b, text: "AWS Client VPN" }
+  - { id: c, text: "AWS Direct Connect" }
+  - { id: d, text: "بوابة إنترنت (internet gateway) مع عنوان IP عام" }
+answer: [c]
+explanation:
+  correct: "Direct Connect هي اتصال شبكة خاص مخصص بـ AWS، يوفر نطاقا تردديا وزمن استجابة ثابتين ولا يستخدم الإنترنت العام."
+  wrong:
+    a: "Site-to-Site VPN مشفر لكنه يمر عبر الإنترنت، لذلك يتفاوت أداؤه."
+    b: "Client VPN مخصص للمستخدمين الأفراد على أجهزتهم."
+    d: "بوابة الإنترنت تستخدم الإنترنت العام."

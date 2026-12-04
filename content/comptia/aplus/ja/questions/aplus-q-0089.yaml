@@ -1,0 +1,16 @@
+id: aplus-q-0089
+exam: aplus
+lang: ja
+scenario: "新しいドライブマッピングポリシーがユーザーのPCに反映されていません。"
+question: "ポリシーを即座に適用するコマンドはどれですか。"
+options:
+  - { id: a, text: "gpresult /r" }
+  - { id: b, text: "ipconfig /renew" }
+  - { id: c, text: "gpupdate /force" }
+  - { id: d, text: "net user" }
+explanation:
+  correct: "gpupdate /force はすべてのポリシーを再適用します。"
+  wrong:
+    a: "適用結果を表示するのみです。"
+    b: "DHCPリースを更新します。"
+    d: "アカウントを管理します。"

@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: id
+scenario: "Seorang pengembang ingin mencoba model yang baru disebarkan dengan pesan sistem dan temperatur yang berbeda sebelum menulis kode apa pun."
+question: "Di mana hal ini harus dilakukan?"
+options:
+  - { id: a, text: "Di Azure Monitor" }
+  - { id: b, text: "Di playground dalam portal Foundry" }
+  - { id: c, text: "Di portal penagihan" }
+  - { id: d, text: "Di Azure Storage Explorer" }
+explanation:
+  correct: "Playground portal Foundry memungkinkan Anda menguji model yang disebarkan secara interaktif dan mendapatkan contoh kode."
+  wrong:
+    a: "Pemantauan, bukan pengujian prompt."
+    c: "Tidak terkait."
+    d: "Alat penyimpanan."

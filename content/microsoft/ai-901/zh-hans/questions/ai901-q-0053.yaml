@@ -1,0 +1,16 @@
+id: ai901-q-0053
+exam: ai-901
+lang: zh-hans
+scenario: "一家旅行社在其新闻简报中发布 AI 生成的插图。"
+question: "哪种做法是负责任的？"
+options:
+  - { id: a, text: "审核每张图像，保留来源元数据，并标注为 AI 生成" }
+  - { id: b, text: "把图像作为真实照片展示" }
+  - { id: c, text: "要求生成著名卡通角色" }
+  - { id: d, text: "从文件中删除内容凭据" }
+explanation:
+  correct: "审核、来源信息和标注有助于负责任地使用图像。"
+  wrong:
+    b: "具有误导性。"
+    c: "存在版权风险。"
+    d: "删除了来源信息。"

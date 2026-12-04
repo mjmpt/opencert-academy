@@ -1,0 +1,16 @@
+id: az900-q-0077
+exam: az-900
+lang: de
+scenario: "Ein Finanzteam möchte die Cloud-Ausgaben des nächsten Jahres prognostizieren und eine konstante App-Leistung sicherstellen."
+question: "Welcher Cloud-Vorteil deckt sowohl Kosten- als auch Leistungsprognosen ab?"
+options:
+  - { id: a, text: "Vorhersehbarkeit" }
+  - { id: b, text: "Agilität" }
+  - { id: c, text: "Geografische Verteilung" }
+  - { id: d, text: "Fehlertoleranz" }
+explanation:
+  correct: "Vorhersehbarkeit umfasst sowohl eine vorhersehbare Leistung als auch vorhersehbare Kosten."
+  wrong:
+    b: "Betrifft die Geschwindigkeit von Änderungen."
+    c: "Betrifft den Standort."
+    d: "Betrifft das Überstehen von Ausfällen."

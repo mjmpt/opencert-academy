@@ -1,0 +1,16 @@
+id: cdl-q-0038
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa quiere que una política de seguridad se aplique automáticamente a todos los proyectos de su departamento financiero."
+question: "¿Dónde debe definirse la política?"
+options:
+  - { id: a, text: "En la carpeta que contiene los proyectos financieros, para que se herede" }
+  - { id: b, text: "En cada VM por separado" }
+  - { id: c, text: "En un informe de Cloud Billing" }
+  - { id: d, text: "En un solo proyecto" }
+explanation:
+  correct: "En la jerarquía de recursos, las políticas definidas en una carpeta las heredan todos los proyectos y recursos que hay debajo."
+  wrong:
+    b: "No escala y deja fuera los recursos nuevos."
+    c: "Los informes muestran costos; no aplican políticas."
+    d: "Los demás proyectos financieros no la recibirían."

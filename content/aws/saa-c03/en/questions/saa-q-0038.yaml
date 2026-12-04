@@ -1,0 +1,31 @@
+id: saa-q-0038
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Log files are read often for 30 days, rarely for the next year, and must then be kept for seven more years, almost never read, with retrieval within 48 hours acceptable."
+question: "What is the most cost-effective approach?"
+options:
+  - { id: a, text: "Lifecycle rules: Standard, then Standard-IA after 30 days, then Glacier Deep Archive after one year, expire after eight years" }
+  - { id: b, text: "Keep everything in S3 Standard" }
+  - { id: c, text: "Store everything in Glacier Deep Archive from day one" }
+  - { id: d, text: "Use EBS volumes for archives" }
+answer: [a]
+explanation:
+  correct: "Lifecycle transitions move data to cheaper classes as access drops; Deep Archive is the lowest-cost class when hours of retrieval time are acceptable."
+  wrong:
+    b: "Highest storage cost for cold data."
+    c: "Frequent reads in the first month would be slow and costly."
+    d: "Much more expensive than S3 archive classes."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (Amazon S3)"
+    checked: 2026-11-22
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

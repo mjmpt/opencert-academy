@@ -1,0 +1,16 @@
+id: cc-q-0086
+exam: isc2-cc
+lang: de
+scenario: "Der \"Prozentsatz der Laptops mit vollständiger Festplattenverschlüsselung\" wird jeden Monat gemeldet."
+question: "Welche Art von Messgröße ist das?"
+options:
+  - { id: a, text: "Wirkungsmaß (Impact Measure)" }
+  - { id: b, text: "Effizienzmaß (Efficiency Measure)" }
+  - { id: c, text: "Umsetzungsmaß (Implementation Measure)" }
+  - { id: d, text: "Risikobereitschaft" }
+explanation:
+  correct: "Umsetzungsmaße zeigen an, ob und in welchem Umfang eine Kontrolle implementiert ist."
+  wrong:
+    a: "Ein Wirkungsmaß misst die geschäftliche Auswirkung."
+    b: "Ein Effizienzmaß setzt Kosten ins Verhältnis zum Ergebnis."
+    d: "Die Risikobereitschaft ist eine Grundsatzerklärung der Unternehmensleitung."

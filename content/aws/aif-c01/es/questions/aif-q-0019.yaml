@@ -1,0 +1,16 @@
+id: aif-q-0019
+exam: aif-c01
+lang: es
+scenario: "Un asistente legal debe dar respuestas consistentes y enfocadas, con poca variación entre ejecuciones."
+question: "¿Qué cambio de parámetro de inferencia ayuda más?"
+options:
+  - { id: a, text: "Subir la temperatura" }
+  - { id: b, text: "Aumentar la longitud máxima de salida" }
+  - { id: c, text: "Bajar la temperatura" }
+  - { id: d, text: "Quitar las secuencias de parada" }
+explanation:
+  correct: "Una temperatura más baja hace que el modelo elija tokens más probables, con respuestas más enfocadas y repetibles."
+  wrong:
+    a: "Eso aumenta la variedad."
+    b: "Eso cambia la longitud, no la consistencia."
+    d: "Las secuencias de parada controlan dónde termina la salida."

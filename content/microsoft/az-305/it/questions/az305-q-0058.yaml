@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: it
+scenario: "Un account di archiviazione e un database SQL devono essere raggiungibili solo dalle VNet aziendali e dall'on-premises, mai da internet."
+question: "Cosa consigliare?"
+options:
+  - { id: a, text: "Solo service endpoint" }
+  - { id: b, text: "Endpoint privati con zone DNS private e accesso di rete pubblico disattivato" }
+  - { id: c, text: "Regole NSG sull'account di archiviazione" }
+  - { id: d, text: "Una policy WAF" }
+explanation:
+  correct: "Gli endpoint privati assegnano alle risorse PaaS IP privati; con il DNS configurato e l'accesso pubblico disattivato, non sono raggiungibili da internet."
+  wrong:
+    a: "I servizi mantengono endpoint pubblici."
+    c: "Gli NSG non si applicano ai servizi PaaS."
+    d: "Protegge le web app, non i servizi dati."

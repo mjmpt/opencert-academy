@@ -1,0 +1,16 @@
+id: saa-q-0062
+exam: saa-c03
+lang: zh-hant
+scenario: "一個高效能運算（HPC）作業需要執行個體之間最低的網路延遲。"
+question: "哪一種置放策略最符合需求？"
+options:
+  - { id: a, text: "分散式（Spread）" }
+  - { id: b, text: "分區（Partition）" }
+  - { id: c, text: "叢集（Cluster）" }
+  - { id: d, text: "不使用置放群組" }
+explanation:
+  correct: "叢集置放群組會將執行個體緊密打包在同一個可用區域中。"
+  wrong:
+    a: "將執行個體分散在不同的硬體上。"
+    b: "為大型分散式系統跨分區分組。"
+    d: "沒有延遲保證。"

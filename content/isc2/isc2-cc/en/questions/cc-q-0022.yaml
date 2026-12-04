@@ -1,0 +1,31 @@
+id: cc-q-0022
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Someone without a badge follows an employee through a secured door by carrying boxes and asking them to hold it open."
+question: "What is this called?"
+options:
+  - { id: a, text: "Tailgating" }
+  - { id: b, text: "Vishing" }
+  - { id: c, text: "Smishing" }
+  - { id: d, text: "Spoofing" }
+answer: [a]
+explanation:
+  correct: "Tailgating (piggybacking) is following an authorized person through a controlled entrance."
+  wrong:
+    b: "Vishing is voice phishing."
+    c: "Smishing is phishing by text message."
+    d: "Spoofing forges an address or identity in data."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["social engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

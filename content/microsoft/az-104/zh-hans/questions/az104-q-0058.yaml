@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: zh-hans
+scenario: "存储帐户的读取和写入操作没有出现在 Log Analytics 工作区中。"
+question: "缺少了什么？"
+options:
+  - { id: a, text: "一项将存储资源日志发送到工作区的诊断设置" }
+  - { id: b, text: "更大的工作区" }
+  - { id: c, text: "操作组" }
+  - { id: d, text: "指标告警" }
+explanation:
+  correct: "只有配置了诊断设置进行路由，才会收集资源日志。"
+  wrong:
+    b: "问题不在于工作区大小。"
+    c: "操作组用于发送通知。"
+    d: "指标告警针对指标，而不是资源日志。"

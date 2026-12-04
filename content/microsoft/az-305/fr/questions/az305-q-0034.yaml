@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: fr
+scenario: "Les sauvegardes d'Azure SQL Database doivent être conservées 10 ans pour un audit."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Une rétention de la restauration à un instant donné de 10 ans" }
+  - { id: b, text: "Une stratégie de conservation à long terme (LTR)" }
+  - { id: c, text: "La géoréplication" }
+  - { id: d, text: "Exporter un BACPAC chaque semaine manuellement" }
+explanation:
+  correct: "Le LTR conserve des sauvegardes hebdomadaires, mensuelles ou annuelles pendant jusqu'à 10 ans."
+  wrong:
+    a: "La rétention du PITR est limitée à une courte fenêtre."
+    c: "La réplication n'est pas une rétention de sauvegarde."
+    d: "Manuel et source d'erreurs."

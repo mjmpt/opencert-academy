@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: de
+scenario: "Kartennummern in einer SQL-Datenbank müssen auch vor DBAs verschlüsselt bleiben, und die Anwendung entschlüsselt sie."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Transparente Datenverschlüsselung" }
+  - { id: b, text: "Dynamische Datenmaskierung" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "Read Scale-out" }
+explanation:
+  correct: "Always Encrypted hält die Daten in der Datenbank und bei der Übertragung verschlüsselt, und die Schlüssel liegen beim Client."
+  wrong:
+    a: "Verschlüsselt im Ruhezustand. DBAs sehen in Abfragen trotzdem Klartext."
+    b: "Maskiert die Ausgabe, aber die Daten sind nicht verschlüsselt."
+    d: "Hat damit nichts zu tun."

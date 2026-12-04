@@ -1,0 +1,31 @@
+id: ccna-q-0099
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer runs scp from a laptop to push an image to a router, but the transfer is refused. SSH logins to the router work."
+question: "What is most likely missing on the router?"
+options:
+  - { id: a, text: "A TFTP server" }
+  - { id: b, text: "The ip ftp username command" }
+  - { id: c, text: "ip scp server enable, with AAA login and exec authorization configured" }
+  - { id: d, text: "An NTP server" }
+answer: [c]
+explanation:
+  correct: "The IOS SCP server must be enabled and relies on AAA authentication and exec authorization, even for local users."
+  wrong:
+    a: "Not used by SCP."
+    b: "FTP settings do not affect SCP."
+    d: "Time does not block SCP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture"
+    checked: 2026-11-25
+    expect: ["SSH"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

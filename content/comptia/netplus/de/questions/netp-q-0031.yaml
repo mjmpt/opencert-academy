@@ -1,0 +1,16 @@
+id: netp-q-0031
+exam: netplus
+lang: de
+scenario: "Ein PC zeigt die Adresse 169.254.12.5 an."
+question: "Worauf weist dies hin?"
+options:
+  - { id: a, text: "Eine öffentliche Adresse vom ISP" }
+  - { id: b, text: "Eine von einem Administrator statisch gesetzte Adresse" }
+  - { id: c, text: "Eine Loopback-Adresse" }
+  - { id: d, text: "Eine Link-Local-Adresse (APIPA), weil DHCP nicht geantwortet hat" }
+explanation:
+  correct: "Hosts weisen sich selbst Adressen aus 169.254.0.0/16 zu, wenn kein DHCP-Server antwortet."
+  wrong:
+    a: "Kein öffentlicher Bereich."
+    b: "Möglich, aber ungewöhnlich; der Bereich ist reserviert."
+    c: "Loopback ist 127.0.0.0/8."

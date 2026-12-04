@@ -1,0 +1,16 @@
+id: az900-q-0059
+exam: az-900
+lang: ar
+scenario: "يقوم مهندس بإنشاء حساب تخزين في بوابة Azure، وآخر باستخدام Azure PowerShell، والثالث باستخدام ملف Bicep. يتم التحقق من الطلبات الثلاثة مقابل نفس صلاحيات RBAC وقواعد Azure Policy."
+question: "ما هي خدمة Azure التي تتلقى وتعالج الطلبات الثلاثة؟"
+options:
+  - { id: a, text: "مُدير موارد Azure Resource Manager" }
+  - { id: b, text: "خدمة Azure Monitor" }
+  - { id: c, text: "خدمة Microsoft Entra Domain Services" }
+  - { id: d, text: "خدمة Azure Service Health" }
+explanation:
+  correct: "Azure Resource Manager هو طبقة النشر والإدارة لـ Azure. ترسل البوابة وPowerShell وCLI وواجهات برمجة التطبيقات REST والقوالب جميع طلباتها إليها، بحيث تكون النتائج وفحوصات الوصول متسقة بغض النظر عن الأداة المستخدمة."
+  wrong:
+    b: "تجمع Azure Monitor المقاييس والسجلات وهي لا تعالج طلبات النشر."
+    c: "توفر Domain Services ميزات المجال المدار وليست نشر الموارد."
+    d: "تقر Service Health بحوادث Azure وهي لا تتعامل مع الطلبات."

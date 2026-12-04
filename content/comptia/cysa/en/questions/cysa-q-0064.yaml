@@ -1,0 +1,31 @@
+id: cysa-q-0064
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Different analysts handle the same alert type in different ways with different results."
+question: "What should be introduced?"
+options:
+  - { id: a, text: "Standardized playbooks for common alert types" }
+  - { id: b, text: "More dashboards" }
+  - { id: c, text: "Fewer log sources" }
+  - { id: d, text: "Longer shifts" }
+answer: [a]
+explanation:
+  correct: "Playbooks make responses consistent and repeatable."
+  wrong:
+    b: "Do not standardize actions."
+    c: "Loses visibility."
+    d: "Unrelated."
+sources:
+  - url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+    title: "Cybersecurity incident and vulnerability response playbooks (CISA)"
+    checked: 2026-11-24
+    expect: ["playbooks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

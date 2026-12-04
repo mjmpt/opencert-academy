@@ -1,0 +1,31 @@
+id: netp-q-0044
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users in VLAN 20 on an access switch cannot reach their gateway on the core switch. Other VLANs work."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "VLAN 20 is not allowed on the trunk between the switches" }
+  - { id: b, text: "Spanning tree is in rapid mode" }
+  - { id: c, text: "The access ports are in full duplex" }
+  - { id: d, text: "PoE is disabled" }
+answer: [a]
+explanation:
+  correct: "If a VLAN is missing from the trunk's allowed list, its traffic cannot cross the trunk."
+  wrong:
+    b: "Not a cause."
+    c: "Normal."
+    d: "Unrelated to VLAN reachability."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

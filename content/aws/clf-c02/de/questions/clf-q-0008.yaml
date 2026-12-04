@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: de
+scenario: "Während der Planung einer Cloud-Einführung befürchtet ein Unternehmen, dass dem Betriebspersonal Cloud-Kenntnisse fehlen und sich Aufgabenbereiche verändern werden."
+question: "Welche Perspektive des AWS Cloud Adoption Framework (AWS CAF) deckt dieses Anliegen ab?"
+options:
+  - { id: a, text: "Governance" }
+  - { id: b, text: "People" }
+  - { id: c, text: "Platform" }
+  - { id: d, text: "Operations" }
+explanation:
+  correct: "Die Perspektive People deckt Schulungen, neue Rollen, organisatorischen Wandel und Unternehmenskultur ab."
+  wrong:
+    a: "Governance deckt Portfolio, Budgets, Risiken und Compliance ab."
+    c: "Platform deckt die technische Grundlage ab, etwa die Landing Zone und das Netzwerk."
+    d: "Operations deckt ab, wie Services betrieben und unterstützt werden, nicht die Fähigkeiten und Rollen der Mitarbeitenden."

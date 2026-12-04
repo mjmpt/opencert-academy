@@ -1,0 +1,16 @@
+id: cc-q-0053
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家银行在其应用中添加了一款 AI 聊天助手。安全团队希望了解用户是否能够诱使该助手泄露其他客户的数据。"
+question: "哪项测试活动最能解决这一需求？"
+options:
+  - { id: a, text: "尝试提示注入和数据提取的 AI 红队测试" }
+  - { id: b, text: "非凭据网络扫描" }
+  - { id: c, text: "审查防火墙规则" }
+  - { id: d, text: "灾难恢复测试" }
+explanation:
+  correct: "针对 AI 功能的红队测试会检验提示注入、越狱和敏感信息泄露等问题，这些都列在 OWASP Top 10 for LLM Applications 风险清单中。"
+  wrong:
+    b: "网络扫描无法测试模型的行为表现。"
+    c: "防火墙规则无法控制模型输出的内容。"
+    d: "灾难恢复测试关注服务恢复，而非模型安全。"

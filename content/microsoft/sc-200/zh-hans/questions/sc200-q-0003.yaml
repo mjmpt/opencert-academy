@@ -1,0 +1,16 @@
+id: sc200-q-0003
+exam: sc-200
+lang: zh-hans
+scenario: "在强制实施阻止 Office 应用程序创建子进程的攻击面减少规则之前，团队希望了解该规则会中断哪些业务宏。"
+question: "他们应首先使用哪种模式？"
+options:
+  - { id: a, text: "Audit 模式" }
+  - { id: b, text: "Block 模式" }
+  - { id: c, text: "已禁用" }
+  - { id: d, text: "不经审阅地对所有用户启用 Warn 模式" }
+explanation:
+  correct: "Audit 模式会记录该规则本应阻止的操作，以便团队在实施阻止前评估影响并添加排除项。"
+  wrong:
+    b: "会在了解影响之前中断正常进程。"
+    c: "不会记录任何内容。"
+    d: "用户可以绕过，且您仍然缺乏影响评估。"

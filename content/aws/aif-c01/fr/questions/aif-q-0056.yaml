@@ -1,0 +1,16 @@
+id: aif-q-0056
+exam: aif-c01
+lang: fr
+scenario: "Une équipe de science des données souhaite déployer et affiner (fine-tune) un modèle à poids ouverts dans son propre environnement SageMaker AI, tout en gardant le contrôle sur les instances de point de terminaison."
+question: "Quelle fonctionnalité AWS convient ?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "SageMaker JumpStart propose des modèles pré-entraînés et ouverts que vous pouvez déployer et affiner sur des points de terminaison SageMaker AI que vous contrôlez."
+  wrong:
+    a: "Polly est un service de synthèse vocale."
+    b: "Artifact fournit des rapports de conformité."
+    c: "Guardrails filtre le contenu ; il ne déploie pas de modèles."

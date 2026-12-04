@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: es
+scenario: "Los recursos compartidos de archivos de los departamentos deben pasar a Azure mientras los usuarios siguen trabajando con ellos, sin un único fin de semana de corte."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Una copia única con robocopy y después cambiar a los usuarios" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync con Azure Files y los servidores de archivos existentes" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync mantiene sincronizados los servidores locales y los recursos compartidos de Azure Files, así que los usuarios siguen trabajando durante la transición."
+  wrong:
+    a: "Se pierden los cambios realizados durante la copia."
+    b: "Es sin conexión, no continuo."
+    d: "Es protección, no migración."

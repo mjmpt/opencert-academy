@@ -1,0 +1,16 @@
+id: aplus-q-0114
+exam: aplus
+lang: ja
+scenario: "オフィスのWi-Fiパスワードを変更した後、Macが繰り返しパスワードの入力を求めます。"
+question: "解決策は何ですか。"
+options:
+  - { id: a, text: "Keychain Access で古いWi-Fiエントリを削除し、ネットワーク設定を削除して再接続する" }
+  - { id: b, text: "macOSを再インストールする" }
+  - { id: c, text: "Disk Utility の First Aid を実行する" }
+  - { id: d, text: "FileVault をオフにする" }
+explanation:
+  correct: "古いキーチェーンのエントリが残っていると、繰り返し入力を求められます。"
+  wrong:
+    b: "極端すぎます。"
+    c: "無関係です。"
+    d: "無関係です。"

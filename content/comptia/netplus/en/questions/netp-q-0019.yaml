@@ -1,0 +1,31 @@
+id: netp-q-0019
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A file server shares folders with Windows clients, and a firewall rule must allow it."
+question: "Which port is used?"
+options:
+  - { id: a, text: "TCP 21" }
+  - { id: b, text: "TCP 389" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "TCP 1433" }
+answer: [c]
+explanation:
+  correct: "SMB file sharing uses TCP 445."
+  wrong:
+    a: "FTP control."
+    b: "LDAP."
+    d: "SQL Server."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview
+    title: "SMB overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

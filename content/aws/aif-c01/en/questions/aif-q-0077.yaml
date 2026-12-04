@@ -1,0 +1,31 @@
+id: aif-q-0077
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A RAG assistant sometimes adds dosage figures that do not appear in the retrieved documents. The team wants to block responses that are not supported by the source passages."
+question: "Which control addresses this most directly?"
+options:
+  - { id: a, text: "Amazon Macie scanning of the S3 bucket" }
+  - { id: b, text: "A higher temperature" }
+  - { id: c, text: "AWS Trusted Advisor checks" }
+  - { id: d, text: "Contextual grounding check in Amazon Bedrock Guardrails with a grounding threshold" }
+answer: [d]
+explanation:
+  correct: "Contextual grounding checks score whether a response is grounded in the source and relevant to the query, and block responses below the configured thresholds."
+  wrong:
+    a: "Macie finds sensitive data, not unsupported answers."
+    b: "That would increase variation and risk."
+    c: "Trusted Advisor checks account best practices."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+    title: "Contextual grounding check (Amazon Bedrock Guardrails)"
+    checked: 2026-11-24
+    expect: ["grounding score"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

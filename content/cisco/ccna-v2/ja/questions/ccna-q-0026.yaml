@@ -1,0 +1,16 @@
+id: ccna-q-0026
+exam: ccna-v2
+lang: ja
+scenario: "ユーザーが、PortFast のアクセスポートに管理されていないスイッチを接続しました。ネットワークチームは、そのようなポートを自動的にシャットダウンしたいと考えています。"
+question: "どの機能がこれを行いますか。"
+options:
+  - { id: a, text: "BPDU ガード" }
+  - { id: b, text: "ルートガード" }
+  - { id: c, text: "ループガード" }
+  - { id: d, text: "PortFast だけ" }
+explanation:
+  correct: "BPDU ガードは、PortFast のポートが BPDU を受信すると、そのポートを err-disable にします。"
+  wrong:
+    b: "ルートガードは指定ポートで上位の BPDU をブロックしますが、アクセスポートを err-disable にはしません。"
+    c: "ループガードは、BPDU が届かないことに反応します。"
+    d: "PortFast はポートの転送を速くするだけで、保護は提供しません。"

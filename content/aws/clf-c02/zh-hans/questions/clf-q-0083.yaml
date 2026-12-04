@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: zh-hans
+scenario: "一家初创公司需要 AWS 工程师为其生产工作负载提供 7x24 小时技术支持，但不需要技术客户经理。它希望选择符合要求的最低当前计划。"
+question: "它应该选择哪个支持计划？"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "Business Support+ 是当前增加了 7x24 小时技术支持和 AWS 工程师接入权限的计划。指定的 TAM 从 Enterprise Support 开始提供。"
+  wrong:
+    a: "Basic 不包含技术支持工单。"
+    c: "包含 TAM，超出了实际需求。"
+    d: "最高级别计划，远超实际需求。"

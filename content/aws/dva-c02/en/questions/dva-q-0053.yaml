@@ -1,0 +1,31 @@
+id: dva-q-0053
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer tests an API locally with sam local start-api and all tests pass, but in AWS the function gets AccessDenied from DynamoDB."
+question: "Why did local testing miss this?"
+options:
+  - { id: a, text: "Local runs use the developer's own credentials, not the function's execution role" }
+  - { id: b, text: "SAM local does not support DynamoDB calls" }
+  - { id: c, text: "The local server uses a different Region by default" }
+  - { id: d, text: "DynamoDB blocks local traffic" }
+answer: [a]
+explanation:
+  correct: "Local emulation does not test the execution role's permissions; deploy to a test stage to verify IAM."
+  wrong:
+    b: "It can call real AWS services."
+    c: "Region is not the cause of AccessDenied here."
+    d: "Not true."
+sources:
+  - url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.html
+    title: "Introduction to testing with sam local start-api"
+    checked: 2026-11-24
+    expect: ["sam local start-api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

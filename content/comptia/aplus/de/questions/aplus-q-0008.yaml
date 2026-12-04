@@ -1,0 +1,17 @@
+id: aplus-q-0008
+exam: aplus
+lang: de
+scenario: "Ein Bluetooth-Headset verliert ständig die Verbindung, obwohl es monatelang einwandfrei funktioniert hat."
+question: "Was ist ein guter erster Schritt zur Fehlerbehebung?"
+options:
+  - { id: a, text: "Ersetzen Sie den Laptop" }
+  - { id: b, text: "Deaktivieren Sie WLAN dauerhaft" }
+  - { id: c, text: "Laden Sie das Headset auf, entfernen Sie die Kopplung und koppeln Sie es erneut" }
+  - { id: d, text: "Verwenden Sie stattdessen NFC" }
+answer: [c]
+explanation:
+  correct: "Veraltete Kopplungsdaten und ein niedriger Akkustand sind häufige Bluetooth-Probleme."
+  wrong:
+    a: "Zu drastisch."
+    b: "Unnötig."
+    d: "Nicht für Audio-Streaming geeignet."

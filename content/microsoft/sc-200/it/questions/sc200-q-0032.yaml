@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: it
+scenario: "Microsoft Defender for Identity genera un avviso relativo a un sospetto attacco DCSync proveniente da una workstation."
+question: "Cosa indica questo avviso?"
+options:
+  - { id: a, text: "Un utente ha effettuato l'accesso da un nuovo paese" }
+  - { id: b, text: "Un sistema non controller di dominio ha richiesto la replica della directory per recuperare le credenziali" }
+  - { id: c, text: "È stata recapitata un'email di phishing" }
+  - { id: d, text: "Un account di archiviazione è stato reso pubblico" }
+explanation:
+  correct: "DCSync abusa delle richieste di replica per ottenere gli hash delle password; Defender for Identity monitora il traffico Active Directory locale per rilevarlo."
+  wrong:
+    a: "Si tratta di un rischio di accesso cloud."
+    c: "Minaccia tramite email."
+    d: "Risultato relativo alla postura cloud."

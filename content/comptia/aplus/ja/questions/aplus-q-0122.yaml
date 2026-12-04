@@ -1,0 +1,16 @@
+id: aplus-q-0122
+exam: aplus
+lang: ja
+scenario: "ネットワーク管理者は、スイッチへのサインイン時にコマンド単位の認可とペイロード全体の暗号化を必要としています。"
+question: "どのAAAプロトコルが適していますか。"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "Kerberos" }
+  - { id: d, text: "WPS" }
+explanation:
+  correct: "TACACS+ はTCPを使用し、ペイロード全体を暗号化してAAAの各機能を分離します。"
+  wrong:
+    b: "パスワードのみを暗号化し、認証と認可を統合しています。"
+    c: "ドメインへのサインインに使用されます。"
+    d: "Wi-Fiの簡易接続設定です。"

@@ -1,0 +1,16 @@
+id: aplus-q-0022
+exam: aplus
+lang: de
+scenario: "Neue PCs in einem Subnetz erhalten 169.254.x.x-Adressen, während bestehende PCs funktionieren."
+question: "Welcher Server sollte zuerst überprüft werden?"
+options:
+  - { id: a, text: "Syslog-Server" }
+  - { id: b, text: "Webserver" }
+  - { id: c, text: "DHCP-Server" }
+  - { id: d, text: "Druckserver" }
+explanation:
+  correct: "APIPA-Adressen bedeuten, dass der Client keinen DHCP-Lease abrufen konnte."
+  wrong:
+    a: "Sammelt Protokolle."
+    b: "Hostet Websites."
+    d: "Teilt Drucker."

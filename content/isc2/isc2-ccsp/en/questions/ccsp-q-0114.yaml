@@ -1,0 +1,31 @@
+id: ccsp-q-0114
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app integrates with a partner by calling an undocumented API endpoint found in network traces."
+question: "What is the main concern?"
+options:
+  - { id: a, text: "Undocumented APIs may lack authentication, rate limits and support, and can change without notice" }
+  - { id: b, text: "Documented APIs are always slower" }
+  - { id: c, text: "Undocumented APIs are free" }
+  - { id: d, text: "It reduces the attack surface" }
+answer: [a]
+explanation:
+  correct: "Use approved, documented APIs with known security controls, as covered in the OWASP API Security project."
+  wrong:
+    b: "Not true."
+    c: "Cost is not the concern."
+    d: "It does the opposite."
+sources:
+  - url: https://owasp.org/API-Security/
+    title: "OWASP API Security Project"
+    checked: 2026-11-24
+    expect: ["api security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

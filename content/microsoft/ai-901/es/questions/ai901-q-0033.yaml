@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: es
+scenario: "Un asistente de soporte guarda registros de chat que incluyen los teléfonos y las direcciones de los clientes."
+question: "¿Qué debe hacerse para respetar la privacidad?"
+options:
+  - { id: a, text: "Detectar y enmascarar los datos personales antes de guardar los registros y fijar un periodo de conservación" }
+  - { id: b, text: "Guardar los registros para siempre para entrenar" }
+  - { id: c, text: "Compartir los registros con todo el personal" }
+  - { id: d, text: "Desactivar los filtros de contenido" }
+explanation:
+  correct: "El enmascaramiento de PII y la conservación limitada apoyan la privacidad."
+  wrong:
+    b: "Rompe la minimización de datos."
+    c: "Aumenta la exposición."
+    d: "No tiene relación."

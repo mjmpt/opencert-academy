@@ -1,0 +1,16 @@
+id: aif-q-0061
+exam: aif-c01
+lang: ja
+scenario: "3人の開発者がそれぞれコード内に本番用プロンプトのコピーを保持しています。チームは、変数、テスト済みのバリアント、およびアプリケーションから呼び出せる番号付きバージョンを備えた、一元保存されたプロンプトを望んでいます。"
+question: "どのAWS機能が適していますか。"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Bedrock Provisioned Throughput" }
+explanation:
+  correct: "Prompt Managementは変数付きの再利用可能なプロンプトを保存し、バリアントを比較して、アプリケーションから利用するバージョンを保存できます。"
+  wrong:
+    b: "CloudTrailはAPI呼び出しをログに記録するサービスであり、プロンプトは保存しません。"
+    c: "Feature StoreはMLの特徴量を保存する機能であり、プロンプト用ではありません。"
+    d: "Provisioned Throughputはキャパシティを購入する仕組みです。"

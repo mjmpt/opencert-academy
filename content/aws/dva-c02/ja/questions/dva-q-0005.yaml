@@ -1,0 +1,16 @@
+id: dva-q-0005
+exam: dva-c02
+lang: ja
+scenario: "ワークフローは、カードへの請求、在庫の確保、確認の送信を行う必要があります。各ステップには再試行があり、在庫の確保が失敗した場合には返金による補償を行います。チームは、各実行の状態を確認したいと考えています。"
+question: "どのサービスが最も適していますか。"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "AWS Step Functions" }
+  - { id: c, text: "Amazon Kinesis Data Streams" }
+  - { id: d, text: "sleep を呼び出す単一の Lambda 関数" }
+explanation:
+  correct: "Step Functions のステートマシンは、ステップ、再試行、エラーの捕捉、補償をモデル化し、各実行の履歴を表示します。"
+  wrong:
+    a: "メッセージは配信しますが、複数ステップの状態や補償は追跡しません。"
+    c: "順序付きのデータストリーム向けであり、オーケストレーションのためのものではありません。"
+    d: "タイムアウトに達し、待機時間に対して料金を払い、状態を見えなくします。"

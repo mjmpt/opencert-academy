@@ -1,0 +1,16 @@
+id: cc-q-0002
+exam: isc2-cc
+lang: de
+scenario: "Ein Webportal fragt Benutzer vor der Zugriffserteilung nach einem Passwort und anschließend nach dem Namen ihres ersten Haustiers."
+question: "Warum handelt es sich dabei nicht um Multi-Faktor-Authentifizierung?"
+options:
+  - { id: a, text: "Weil der Name des Haustiers nicht geheim genug ist" }
+  - { id: b, text: "Weil MFA ein Hardware-Token erfordert" }
+  - { id: c, text: "Weil beide Antworten auf dem Faktor Wissen beruhen" }
+  - { id: d, text: "Weil der zweite Schritt nach dem Passwort erfolgt" }
+explanation:
+  correct: "MFA erfordert mindestens zwei unterschiedliche Faktortypen: Wissen, Besitz oder Inhärenz. Ein Passwort und eine Sicherheitsfrage sind beide Wissensfaktoren."
+  wrong:
+    a: "Entscheidend ist nicht die Schwäche der Antwort, sondern der Faktortyp."
+    b: "MFA kann Apps, Sicherheitsschlüssel oder Biometrie nutzen, nicht nur Hardware-Tokens."
+    d: "Die Reihenfolge spielt keine Rolle."

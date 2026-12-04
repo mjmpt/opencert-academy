@@ -1,0 +1,19 @@
+id: az900-q-0033
+exam: az-900
+lang: ko
+scenario: >
+  한 팀이 매 분기마다 수동으로 테스트 환경을 구축하며, 각 복사본이 프로덕션 환경과 약간씩 다르게 생성됩니다. 이들은 버전 제어에 유지되는 파일에 환경을 설명하고 매번 동일한 방식으로 배포하려고 합니다.
+question: >
+  무엇을 사용해야 합니까?
+options:
+  - { id: a, text: "ARM 템플릿 또는 Bicep 파일 (infrastructure as code)" }
+  - { id: b, text: "리소스 잠금" }
+  - { id: c, text: "Azure Advisor 권장 사항" }
+  - { id: d, text: "각 리소스의 태그" }
+explanation:
+  correct: >
+    ARM 템플릿과 Bicep은 파일에서 원하는 리소스를 선언합니다. Azure Resource Manager는 이를 일관되고 반복 가능한 방식으로 배포합니다.
+  wrong:
+    b: 잠금은 삭제나 변경을 방지합니다. 환경을 구축하지는 않습니다.
+    c: Advisor는 기존 리소스에 대한 개선 사항을 제안하며 아무것도 배포하지 않습니다.
+    d: 태그는 비용 및 조직을 위해 리소스에 레이블을 지정합니다. 인프라를 설명하거나 배포하지 않습니다.

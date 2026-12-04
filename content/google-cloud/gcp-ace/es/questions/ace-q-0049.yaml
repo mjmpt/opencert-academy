@@ -1,0 +1,16 @@
+id: ace-q-0049
+exam: gcp-ace
+lang: es
+scenario: "Un equipo quiere ejecutar contenedores sin gestionar servidores ni clústeres, y que escale a cero cuando está inactivo."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Grupos de instancias gestionados de Compute Engine" }
+  - { id: d, text: "Bare Metal Solution" }
+explanation:
+  correct: "Cloud Run ejecuta contenedores sin servidor y puede escalar a cero."
+  wrong:
+    a: "Usted gestiona los pools de nodos."
+    c: "Son VM que hay que gestionar."
+    d: "Son servidores dedicados."

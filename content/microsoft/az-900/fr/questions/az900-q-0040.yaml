@@ -1,0 +1,19 @@
+id: az900-q-0040
+exam: az-900
+lang: fr
+scenario: >
+  Une entreprise de paiement compare deux conceptions Azure pour son API de paiement. Le contrat conclu avec son plus grand client exige un engagement écrit de disponibilité de la part du fournisseur de cloud, exprimé en pourcentage.
+question: >
+  Que publie Microsoft pour formaliser cet engagement pour chaque service ?
+options:
+  - { id: a, text: "Un contrat de niveau de service (SLA)" }
+  - { id: b, text: "Une recommandation Azure Advisor" }
+  - { id: c, text: "Un verrou de ressource" }
+  - { id: d, text: "Une estimation du calculateur de prix" }
+explanation:
+  correct: >
+    Un contrat de niveau de service (SLA) indique la disponibilité à laquelle Microsoft s'engage pour un service (par exemple 99,9 pour cent ou plus), ainsi que les crédits de service en cas de manquement. Les conceptions à haute disponibilité visent à respecter ou à dépasser cet engagement.
+  wrong:
+    b: Advisor fournit des recommandations sur vos ressources. Il ne s'agit pas d'un engagement contractuel.
+    c: Un verrou de ressource empêche la suppression ou les modifications. Il ne dit rien sur la disponibilité.
+    d: Le calculateur de prix estime les coûts, et non la disponibilité.

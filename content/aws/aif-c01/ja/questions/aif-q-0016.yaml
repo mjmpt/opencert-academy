@@ -1,0 +1,16 @@
+id: aif-q-0016
+exam: aif-c01
+lang: ja
+scenario: "あるデータサイエンスチームは、オープンソースの事前トレーニング済みモデルを選択し、数ステップで自社のアカウントにデプロイしたいと考えています。"
+question: "適したAWS機能はどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+explanation:
+  correct: "SageMaker JumpStartは、SageMaker AIでデプロイおよびファインチューニングできる事前トレーニング済みモデルやオープンソースモデルを提供します。"
+  wrong:
+    a: "Guardrailsは入力と出力をフィルタリングします。"
+    c: "Trusted Advisorはベストプラクティスをチェックします。"
+    d: "Amazon Quickは分析とダッシュボード向けです。"

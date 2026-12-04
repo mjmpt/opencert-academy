@@ -1,0 +1,19 @@
+id: az900-q-0040
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan pembayaran membandingkan dua desain Azure untuk API checkout-nya. Kontrak dengan klien terbesarnya mewajibkan komitmen uptime tertulis dari penyedia cloud, yang dinyatakan sebagai persentase.
+question: >
+  Apa yang diterbitkan oleh Microsoft untuk menyatakan komitmen tersebut bagi setiap layanan?
+options:
+  - { id: a, text: "A service level agreement (SLA)" }
+  - { id: b, text: "Rekomendasi Azure Advisor" }
+  - { id: c, text: "Resource lock" }
+  - { id: d, text: "Perkiraan kalkulator harga" }
+explanation:
+  correct: >
+    Service level agreement menyatakan uptime yang komit diberikan oleh Microsoft untuk suatu layanan, seperti 99,9 persen atau lebih tinggi, dan kredit layanan jika terlewat. Desain high availability bertujuan untuk memenuhi atau melampauinya.
+  wrong:
+    b: Advisor memberikan rekomendasi tentang sumber daya Anda. Ini bukan komitmen kontraktual.
+    c: Resource lock mencegah penghapusan atau perubahan. Kunci ini tidak menyatakan apa pun tentang uptime.
+    d: Kalkulator harga memperkirakan biaya, bukan ketersediaan.

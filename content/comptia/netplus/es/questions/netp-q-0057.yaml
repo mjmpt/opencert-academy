@@ -1,0 +1,16 @@
+id: netp-q-0057
+exam: netplus
+lang: es
+scenario: "Los servidores de una sala se recalientan aunque el aire acondicionado funciona, porque el aire caliente de escape vuelve a entrar por el frente de otros racks."
+question: "¿Qué diseño soluciona esto?"
+options:
+  - { id: a, text: "Más paneles de parcheo" }
+  - { id: b, text: "Retirar los paneles ciegos" }
+  - { id: c, text: "Orientar todos los racks en direcciones al azar" }
+  - { id: d, text: "Disposición de pasillo caliente y pasillo frío con paneles ciegos" }
+explanation:
+  correct: "Los pasillos caliente y frío separan el aire de entrada y el de salida, y los paneles ciegos evitan la recirculación."
+  wrong:
+    a: "No tiene relación."
+    b: "Empeora la recirculación."
+    c: "Mezcla el aire caliente con el frío."

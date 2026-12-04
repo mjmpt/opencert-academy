@@ -1,0 +1,31 @@
+id: az104-q-0013
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A printing partner needs read-only access to one blob container for seven days, without receiving any account key."
+question: "What should be provided?"
+options:
+  - { id: a, text: "Storage account access key" }
+  - { id: b, text: "A SAS token with read permission and a seven-day expiry" }
+  - { id: c, text: "Owner role on the subscription" }
+  - { id: d, text: "Public anonymous access on the account" }
+answer: [b]
+explanation:
+  correct: "A shared access signature grants limited permissions on specific resources for a defined time."
+  wrong:
+    a: "Gives full access to the account."
+    c: "Far too broad."
+    d: "Exposes data to everyone."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
+    title: "Grant limited access with shared access signatures (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["shared access signature"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

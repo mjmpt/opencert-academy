@@ -1,0 +1,16 @@
+id: ace-q-0022
+exam: gcp-ace
+lang: pt-br
+scenario: "Um engenheiro trabalha em dois projetos e vive rodando comandos no projeto errado."
+question: "O que ajuda mais?"
+options:
+  - { id: a, text: "Criar uma nova conta Google" }
+  - { id: b, text: "Configurações separadas do gcloud por projeto, com projeto e região padrão próprios" }
+  - { id: c, text: "Desativar a API do Compute Engine em um dos projetos" }
+  - { id: d, text: "Usar só o console" }
+explanation:
+  correct: "As configurações do gcloud guardam padrões como projeto e região e podem ser alternadas explicitamente."
+  wrong:
+    a: "Desnecessário."
+    c: "Atrapalha o trabalho."
+    d: "Evita, mas não resolve, o problema na CLI."

@@ -1,0 +1,16 @@
+id: cdl-q-0050
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo de datos guarda a bajo costo miles de millones de eventos de clics sin procesar, imágenes y archivos de registro para que los científicos de datos los exploren después."
+question: "¿Qué almacén encaja con este propósito?"
+options:
+  - { id: a, text: "Una base de datos operativa" }
+  - { id: b, text: "Un data lake" }
+  - { id: c, text: "Una hoja de cálculo" }
+  - { id: d, text: "Un dashboard de BI" }
+explanation:
+  correct: "Un data lake guarda grandes cantidades de datos sin procesar de cualquier tipo en su formato original y a bajo costo para procesarlos después."
+  wrong:
+    a: "Las bases de datos atienden transacciones actuales de las apps, no el almacenamiento barato de datos sin procesar de cualquier tipo."
+    c: "No sirve para miles de millones de registros ni para imágenes."
+    d: "Los dashboards muestran datos; no guardan datos sin procesar."

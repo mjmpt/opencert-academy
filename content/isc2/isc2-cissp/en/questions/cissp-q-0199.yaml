@@ -1,0 +1,31 @@
+id: cissp-q-0199
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Customers receive invoices that appear to come from the company's own domain but were sent from servers the company does not control. The mail team has no published policy for its domain."
+question: "Which set of controls lets receiving servers detect and reject these messages?"
+options:
+  - { id: a, text: "S/MIME on internal mail only" }
+  - { id: b, text: "A larger attachment size limit" }
+  - { id: c, text: "SPF, DKIM and a DMARC policy published in DNS" }
+  - { id: d, text: "An open relay for partners" }
+answer: [c]
+explanation:
+  correct: "SPF lists the servers allowed to send for the domain, DKIM signs messages, and DMARC tells receivers what to do when a message fails those checks. Together they let other mail systems reject forged mail from the domain."
+  wrong:
+    a: "Protects messages the company signs but tells outside receivers nothing about forgeries."
+    b: "Unrelated to sender authentication."
+    d: "Makes spoofing and spam easier."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/177/r1/final
+    title: "SP 800-177 Rev. 1, Trustworthy Email (NIST)"
+    checked: 2026-12-02
+    expect: ["email"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

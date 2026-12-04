@@ -1,0 +1,16 @@
+id: saa-q-0040
+exam: saa-c03
+lang: fr
+scenario: "Un traitement par lots nocturne peut être arrêté et redémarré à partir de points de reprise. L'entreprise souhaite le coût de calcul le plus bas."
+question: "Quelle option d'achat convient ?"
+options:
+  - { id: a, text: "Instances On-Demand" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Spot Instances" }
+  - { id: d, text: "Une Reserved Instance de trois ans pour la capacité de pointe" }
+explanation:
+  correct: "Les Spot Instances offrent d'importantes remises pour les charges interruptibles et flexibles ; les points de reprise gèrent les interruptions."
+  wrong:
+    a: "Aucune remise."
+    b: "Le plus coûteux ; destiné aux exigences de licences."
+    d: "Un engagement pour un traitement qui ne tourne que la nuit gaspille de l'argent."

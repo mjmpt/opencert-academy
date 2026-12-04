@@ -1,0 +1,16 @@
+id: cissp-q-0123
+exam: isc2-cissp
+lang: de
+scenario: "Code erstellt eine SQL-Abfrage, indem Benutzereingaben in eine Zeichenkette eingefügt werden."
+question: "Was ist die BESTE Behebung?"
+options:
+  - { id: a, text: "Parametrisierte Abfragen" }
+  - { id: b, text: "Nur Fehlermeldungen verbergen" }
+  - { id: c, text: "Nur clientseitige Validierung" }
+  - { id: d, text: "Die Datenbank verschlüsseln" }
+explanation:
+  correct: "Parametrisierte Abfragen halten Daten von Code getrennt und verhindern so SQL-Injection."
+  wrong:
+    b: "Verhindert keine Injection."
+    c: "Kann umgangen werden."
+    d: "Verhindert keine Injection."

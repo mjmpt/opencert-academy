@@ -1,0 +1,16 @@
+id: netp-q-0069
+exam: netplus
+lang: pt-br
+scenario: "Uma empresa precisa de um site de recuperação com equipamentos instalados, mas com os dados restaurados a partir de backups, disponível em até um dia."
+question: "Qual tipo de site atende a essa necessidade?"
+options:
+  - { id: a, text: "Site frio" }
+  - { id: b, text: "Site quente" }
+  - { id: c, text: "Site morno" }
+  - { id: d, text: "Nenhum site" }
+explanation:
+  correct: "Um site morno tem os equipamentos prontos e precisa restaurar os dados antes do uso."
+  wrong:
+    a: "Não tem equipamentos."
+    b: "Tem dados atuais e fica pronto em minutos; é mais do que o necessário."
+    d: "Não atende ao requisito."

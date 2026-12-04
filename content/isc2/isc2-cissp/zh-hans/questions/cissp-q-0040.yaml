@@ -1,0 +1,16 @@
+id: cissp-q-0040
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名顾问已经阅读了 A 银行的并购文件，系统会自动阻止其访问 B 银行的文件。"
+question: "这是哪种模型？"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Biba" }
+  - { id: c, text: "Take-Grant" }
+  - { id: d, text: "Brewer-Nash（中国墙）" }
+explanation:
+  correct: "Brewer-Nash 会动态调整访问权限，以防止利益冲突。"
+  wrong:
+    a: "它使用固定的级别，而不是处理利益冲突。"
+    b: "它保护的是完整性级别。"
+    c: "它用于对权限转移进行建模。"

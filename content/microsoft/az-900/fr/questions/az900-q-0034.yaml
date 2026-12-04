@@ -1,0 +1,19 @@
+id: az900-q-0034
+exam: az-900
+lang: fr
+scenario: >
+  Des développeurs souhaitent consulter les temps de réponse, les taux d'erreur et les appels de base de données lents de leur application Web client, et tracer quelle page échoue le plus souvent.
+question: >
+  Quelle fonctionnalité d'Azure Monitor convient le mieux ?
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: >
+    Application Insights surveille les performances des applications : taux de requêtes, temps de réponse, taux d'erreur, dépendances telles que les appels de base de données, et exceptions.
+  wrong:
+    b: Service Health signale les incidents et la maintenance de la plateforme Azure, et non le comportement de votre application.
+    c: Advisor fournit des recommandations de configuration, et non des télémétries au niveau des requêtes.
+    d: Resource Health indique si une ressource Azure est disponible, et non quelles pages de votre application échouent.

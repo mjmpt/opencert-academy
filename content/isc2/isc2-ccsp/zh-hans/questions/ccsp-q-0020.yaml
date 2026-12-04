@@ -1,0 +1,16 @@
+id: ccsp-q-0020
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "云中一套遗留系统无法支持 MFA。"
+question: "最佳处理方法是什么？"
+options:
+  - { id: a, text: "在没有书面记录的情况下直接接受该风险" }
+  - { id: b, text: "关闭日志记录以节省成本" }
+  - { id: c, text: "共享一个管理员账户" }
+  - { id: d, text: "采用补偿性控制（例如强制执行 MFA 的网关），并取得书面审批" }
+explanation:
+  correct: "补偿性控制通过其他方式应对同一风险，且须经书面记录并定期审查。"
+  wrong:
+    a: "缺少问责机制。"
+    b: "会削弱检测能力。"
+    c: "情况会更糟。"

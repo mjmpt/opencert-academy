@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: zh-hant
+scenario: "使用 Azure 虛擬機器的網頁層，必須在區域中的整個資料中心故障時仍能持續運作。"
+question: "哪一個選項可以提供這項保護？"
+options:
+  - { id: a, text: "可用性集" }
+  - { id: b, text: "更大的虛擬機器大小" }
+  - { id: c, text: "單一搭配 Premium SSD 的虛擬機器" }
+  - { id: d, text: "將虛擬機器部署到可用性區域" }
+explanation:
+  correct: "可用性區域是同一區域中實體上彼此獨立的資料中心。"
+  wrong:
+    a: "它只能在單一資料中心內提供保護。"
+    b: "這沒有提供任何備援。"
+    c: "這只有單一執行個體。"

@@ -1,0 +1,16 @@
+id: az900-q-0074
+exam: az-900
+lang: id
+scenario: "Sebuah tim diberitahu bahwa aplikasi function baru mereka adalah \"serverless\"."
+question: "Apa arti dari hal tersebut?"
+options:
+  - { id: a, text: "Kode berjalan tanpa server sama sekali" }
+  - { id: b, text: "Kode harus berjalan secara lokal" }
+  - { id: c, text: "Penyedia mengelola server dan penskalaan, dan Anda ditagih untuk eksekusi" }
+  - { id: d, text: "Aplikasi tidak dapat berskala" }
+explanation:
+  correct: "Dalam komputasi serverless, penyedia menjalankan dan menskalakan infrastruktur; Anda berfokus pada kode."
+  wrong:
+    a: "Server tetap ada; penyedia yang mengelolanya."
+    b: "Tidak terkait."
+    d: "Serverless menskalakan secara otomatis."

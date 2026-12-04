@@ -1,0 +1,31 @@
+id: cbr-q-0041
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A process command line reads powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBi..."
+question: "Which technique is used?"
+options:
+  - { id: a, text: "Encryption with a private key" }
+  - { id: b, text: "Protocol tunneling" }
+  - { id: c, text: "Obfuscation by encoding the command" }
+  - { id: d, text: "Proxy chaining" }
+answer: [c]
+explanation:
+  correct: "Base64-encoded commands hide their content from simple string matching. That is obfuscation, not encryption."
+  wrong:
+    a: "Base64 encoding is reversible without a key."
+    b: "No protocol is wrapped in another."
+    d: "No proxy is involved."
+sources:
+  - url: https://attack.mitre.org/techniques/T1027/
+    title: "Obfuscated Files or Information, technique T1027 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["obfuscat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

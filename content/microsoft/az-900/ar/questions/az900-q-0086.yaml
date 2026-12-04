@@ -1,0 +1,16 @@
+id: az900-q-0086
+exam: az-900
+lang: ar
+scenario: "توقع الشركة عقدا مع Microsoft 365 للبريد الإلكتروني والمستندات."
+question: "ما هو نوع الخدمة هذا؟"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "السحابة الخاصة" }
+explanation:
+  correct: "تقدم SaaS تطبيقا كاملا يدار بواسطة المزود."
+  wrong:
+    a: "لا توجد أجهزة افتراضية للإدارة."
+    b: "لا توجد منصة كود."
+    d: "نموذج نشر."

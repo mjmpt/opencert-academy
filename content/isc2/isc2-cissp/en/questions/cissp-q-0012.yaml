@@ -1,0 +1,31 @@
+id: cissp-q-0012
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document gives recommended tips for choosing memorable passphrases. Following them is optional."
+question: "What type of document is it?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Guideline" }
+  - { id: c, text: "Policy" }
+  - { id: d, text: "Procedure" }
+answer: [b]
+explanation:
+  correct: "Guidelines are recommendations, not requirements."
+  wrong:
+    a: "Standards are mandatory."
+    c: "Policies are mandatory."
+    d: "Procedures are mandatory step-by-step instructions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+    title: "SP 800-12 Rev. 1, An Introduction to Information Security (NIST)"
+    checked: 2026-11-23
+    expect: ["information security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

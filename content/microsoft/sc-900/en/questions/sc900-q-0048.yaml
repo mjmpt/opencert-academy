@@ -1,0 +1,31 @@
+id: sc900-q-0048
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance manager wants to track data protection requirements, assign actions to owners and see progress as a score."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+answer: [c]
+explanation:
+  correct: "Compliance Manager uses assessments, improvement actions and a compliance score."
+  wrong:
+    a: "Device weaknesses."
+    b: "Firewall policies."
+    d: "Identity risk."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/compliance-manager
+    title: "Microsoft Purview Compliance Manager (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["compliance manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

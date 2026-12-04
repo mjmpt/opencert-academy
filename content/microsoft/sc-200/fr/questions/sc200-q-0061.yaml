@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: fr
+scenario: "Un chasseur lance une session de chasse dans Sentinel et veut suivre l'hypothèse, les requêtes et les constats au même endroit."
+question: "Quelle fonctionnalité l'aide ?"
+options:
+  - { id: a, text: "Chasses dans l'expérience de chasse de Sentinel" }
+  - { id: b, text: "Modèles de règles d'analyse" }
+  - { id: c, text: "Connecteurs de données" }
+  - { id: d, text: "Playbooks" }
+explanation:
+  correct: "L'expérience Chasses permet de créer une chasse avec une hypothèse, d'y attacher des requêtes et des signets, et de consigner les constats."
+  wrong:
+    b: "Détections, et non suivi de chasse."
+    c: "Ingestion des données."
+    d: "Exécution d'actions."

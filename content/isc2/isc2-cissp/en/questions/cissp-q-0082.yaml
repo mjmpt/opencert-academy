@@ -1,0 +1,31 @@
+id: cissp-q-0082
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an authorized test, a tester finds a flaw in a commercial product used by many companies."
+question: "What is the most ethical next step?"
+options:
+  - { id: a, text: "Publish exploit code immediately" }
+  - { id: b, text: "Sell the flaw" }
+  - { id: c, text: "Report it privately to the vendor and agree a disclosure timeline" }
+  - { id: d, text: "Ignore it" }
+answer: [c]
+explanation:
+  correct: "Coordinated disclosure gives the vendor time to fix before details become public."
+  wrong:
+    a: "Exposes all users before a fix."
+    b: "Unethical."
+    d: "Leaves users at risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

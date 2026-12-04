@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: ja
+scenario: "SQL データベース内のカード番号は、DBA からも暗号化されたままでなければならず、アプリケーションが復号します。"
+question: "どの機能が適していますか。"
+options:
+  - { id: a, text: "透過的データ暗号化" }
+  - { id: b, text: "動的データ マスク" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "読み取りスケールアウト" }
+explanation:
+  correct: "Always Encrypted は、データベース内と転送中のデータを暗号化したままにし、キーはクライアントが保持します。"
+  wrong:
+    a: "保存時の暗号化だけです。DBA は、クエリで平文を見られます。"
+    b: "出力をマスクするだけで、データは暗号化されません。"
+    d: "無関係です。"

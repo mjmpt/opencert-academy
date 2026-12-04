@@ -1,0 +1,31 @@
+id: a85-q-0007
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "New switches arrive a week before the cut-over."
+question: "When should firmware be upgraded to the target version?"
+options:
+  - { id: a, text: "During staging, before the cut-over" }
+  - { id: b, text: "During the cut-over window" }
+  - { id: c, text: "A month after go-live" }
+  - { id: d, text: "Never" }
+answer: [a]
+explanation:
+  correct: "Upgrading during staging finds issues early and keeps the cut-over short."
+  wrong:
+    b: "Adds reboots and risk to the window."
+    c: "Leaves devices on untested firmware."
+    d: "Target versions are part of the design."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128 (NIST)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

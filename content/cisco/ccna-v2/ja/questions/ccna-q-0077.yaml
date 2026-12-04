@@ -1,0 +1,16 @@
+id: ccna-q-0077
+exam: ccna-v2
+lang: ja
+scenario: "ルーターが 10.20.0.0/24 の DHCP サーバーになっています。クライアントには、ルーター自身のアドレスである 10.20.0.1 が割り当てられ続けており、競合も発生しています。"
+question: "設定には何が欠けていますか？"
+options:
+  - { id: a, text: "ip helper-address" }
+  - { id: b, text: "プール内の default-router" }
+  - { id: c, text: "service dhcp disabled" }
+  - { id: d, text: "ルーターとほかの静的アドレス用の ip dhcp excluded-address" }
+explanation:
+  correct: "除外アドレスは、ルーター、サーバー、プリンターですでに使われているアドレスを DHCP サーバーがリースしないようにします。"
+  wrong:
+    a: "これは、別のサーバーへのリレー用です。"
+    b: "これはゲートウェイのオプションを設定するもので、どのアドレスをリースするかは決めません。"
+    c: "これを設定すると DHCP が停止してしまいます。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0043
+exam: isc2-ccsp
+lang: de
+scenario: "Die Finanzabteilung möchte jedem Geschäftsbereich exakt die im letzten Monat genutzten Rechenstunden und den Speicherplatz in Rechnung stellen."
+question: "Welches Cloud-Merkmal ermöglicht diese Weiterverrechnung?"
+options:
+  - { id: a, text: "On-Demand-Selbstbedienung (On-Demand Self-Service)" }
+  - { id: b, text: "Schnelle Elastizität (Rapid Elasticity)" }
+  - { id: c, text: "Mandantenfähigkeit (Multi-Tenancy)" }
+  - { id: d, text: "Messbarer Dienst (Measured Service)" }
+explanation:
+  correct: "Messbarer Dienst bedeutet, dass die Ressourcennutzung überwacht, gesteuert und gemeldet wird, was Chargeback und Showback ermöglicht."
+  wrong:
+    a: "Ermöglicht Benutzern die Bereitstellung ohne menschliche Interaktion."
+    b: "Betrifft die Skalierung von Kapazität."
+    c: "Betrifft die gemeinsame Nutzung von Infrastruktur durch mehrere Mandanten."

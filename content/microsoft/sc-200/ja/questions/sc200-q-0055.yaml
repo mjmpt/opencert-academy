@@ -1,0 +1,16 @@
+id: sc200-q-0055
+exam: sc-200
+lang: ja
+scenario: "ハンターは、攻撃者がデバイス上でファイルをダウンロードするために certutil.exe を使用しているという仮説を立てています。"
+question: "この仮説を検証するクエリアプローチはどれですか？"
+options:
+  - { id: a, text: "EmailAttachmentInfo で certutil をクエリする" }
+  - { id: b, text: "DeviceProcessEvents で FileName == \"certutil.exe\" かつコマンドラインに URL または urlcache のパターンが含まれるものをクエリする" }
+  - { id: c, text: "IdentityInfo をクエリする" }
+  - { id: d, text: "脅威分析のみを開く" }
+explanation:
+  correct: "コマンドラインを含むプロセスイベントにより、certutil を使用したダウンロードなどの環境寄生型（Living-off-the-Land）の悪用を確認できます。"
+  wrong:
+    a: "メールデータにはプロセスの実行が記録されません。"
+    c: "アカウントの詳細が保持されています。"
+    d: "レポートでは自社のデバイスに対するクエリは実行されません。"

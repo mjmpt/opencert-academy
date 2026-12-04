@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: fr
+scenario: "200 employés de centre d'appels ont besoin de bureaux Windows auxquels ils peuvent accéder depuis chez eux, de nombreux utilisateurs partageant une seule machine virtuelle."
+options:
+  - { id: a, text: "Virtual Machine Scale Sets" }
+  - { id: b, text: "Ensembles à haute disponibilité (Availability sets)" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Virtual Desktop avec sessions multiples Windows" }
+question: "Quel service convient ?"
+explanation:
+  correct: "Azure Virtual Desktop fournit des bureaux virtuels et des applications, y compris des sessions multiples Windows."
+  wrong:
+    a: "Charges de travail de serveur."
+    b: "Résilience pour les machines virtuelles."
+    c: "Code sans serveur."

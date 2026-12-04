@@ -1,0 +1,35 @@
+id: cdl-q-0013
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs MySQL on its own servers and wants to move to a managed service with the same engine and minimal downtime."
+question: "What is the most suitable approach?"
+options:
+  - { id: a, text: "Rewrite the app for Bigtable" }
+  - { id: b, text: "Export to CSV files in Cloud Storage" }
+  - { id: c, text: "Install MySQL on a Compute Engine VM and manage it" }
+  - { id: d, text: "Move to Cloud SQL for MySQL using Database Migration Service" }
+answer: [d]
+explanation:
+  correct: "Cloud SQL runs MySQL as a managed service, and Database Migration Service moves the data with minimal downtime."
+  wrong:
+    a: "Changing to NoSQL is a rewrite, not a like-for-like move."
+    b: "Files in object storage are not a running database."
+    c: "This keeps all the management work."
+sources:
+  - url: https://cloud.google.com/database-migration/docs/overview
+    title: "Database Migration Service overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Database Migration Service"]
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["MySQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

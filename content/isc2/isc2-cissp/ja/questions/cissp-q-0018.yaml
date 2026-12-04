@@ -1,0 +1,16 @@
+id: cissp-q-0018
+exam: isc2-cissp
+lang: ja
+scenario: "ある企業が侵害による費用を補償するためにサイバー保険に加入します。"
+question: "これはどのリスク対応ですか？"
+options:
+  - { id: a, text: "緩和（Mitigation）" }
+  - { id: b, text: "受容（Acceptance）" }
+  - { id: c, text: "移転（Transference）" }
+  - { id: d, text: "回避（Avoidance）" }
+explanation:
+  correct: "保険は財務的影響を第三者へ移転します。ただし、データを保護する責任は引き続き自社に残ります。"
+  wrong:
+    a: "保険は発生可能性や影響度そのものを低減しません。"
+    b: "企業は財務的影響を移す行動を取っています。"
+    d: "その事業活動自体は継続しています。"

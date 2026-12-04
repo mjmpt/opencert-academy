@@ -1,0 +1,31 @@
+id: aif-q-0007
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs to extract invoice numbers, totals and line items from thousands of scanned PDF invoices."
+question: "Which AWS service is designed for this?"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+answer: [d]
+explanation:
+  correct: "Amazon Textract extracts text, forms and tables from scanned documents."
+  wrong:
+    a: "Translate converts text between languages."
+    b: "Lex builds conversational bots."
+    c: "Personalize generates recommendations."
+sources:
+  - url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+    title: "What is Amazon Textract?"
+    checked: 2026-11-22
+    expect: ["textract"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

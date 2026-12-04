@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: es
+scenario: "Los usuarios de una app móvil deben registrarse e iniciar sesión, y recibir credenciales temporales de AWS para subir fotos a S3."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Un usuario de IAM por cliente" }
+  - { id: b, text: "Amazon Cognito con user pools e identity pools" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "Solo AWS Directory Service" }
+explanation:
+  correct: "Cognito proporciona el inicio de sesión de la aplicación y credenciales temporales."
+  wrong:
+    a: "No escala y no está pensado para usuarios de aplicaciones."
+    c: "Gestión de cuentas."
+    d: "Directorios corporativos."

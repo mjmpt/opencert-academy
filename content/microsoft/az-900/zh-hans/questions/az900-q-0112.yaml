@@ -1,0 +1,16 @@
+id: az900-q-0112
+exam: az-900
+lang: zh-hans
+scenario: "工程部门的个人电脑需要在 Azure 中使用 SMB 映射网络驱动器。"
+question: "哪种存储服务最合适？"
+options:
+  - { id: a, text: "Azure Blob 存储" }
+  - { id: b, text: "Azure 文件存储 (Files)" }
+  - { id: c, text: "Azure 队列存储" }
+  - { id: d, text: "Azure 表存储" }
+explanation:
+  correct: "Azure 文件存储提供通过 SMB 和 NFS 访问的托管文件共享。"
+  wrong:
+    a: "基于 HTTPS 的对象存储。"
+    c: "用于存储消息。"
+    d: "NoSQL 记录。"

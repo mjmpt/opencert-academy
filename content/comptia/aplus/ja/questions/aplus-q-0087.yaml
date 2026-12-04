@@ -1,0 +1,16 @@
+id: aplus-q-0087
+exam: aplus
+lang: ja
+scenario: "8 GBのRAMを搭載した32ビット版Windows 10のPCが、約4 GBしか使用していません。"
+question: "すべてのメモリを使用できるようにするには何が必要ですか。"
+options:
+  - { id: a, text: "64ビット版へのインプレースアップグレード" }
+  - { id: b, text: "BIOSの更新" }
+  - { id: c, text: "ページファイルの増加" }
+  - { id: d, text: "64ビット版エディションのクリーンインストール" }
+explanation:
+  correct: "32ビット版Windowsは約4 GBまでに制限されており、64ビット版への移行にはクリーンインストールが必要です。"
+  wrong:
+    a: "サポートされていません。"
+    b: "原因ではありません。"
+    c: "上限は変わりません。"

@@ -1,0 +1,16 @@
+id: az900-q-0050
+exam: az-900
+lang: ar
+scenario: "تنقل الشركة تطبيق موارد بشرية قديم إلى جهاز افتراضي في Azure. يصادق التطبيق المستخدمين باستخدام Kerberos ويحتاج الخادم إلى الانضمام إلى مجال مع نهج المجموعة. لا تريد الشركة نشر أو تصحيح أو نسخ احتياطي لوحدات تحكم المجال في Azure."
+question: "أي خدمة يجب أن تستخدمها الشركة؟"
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "التحكم في الوصول المستند إلى الدور في Azure" }
+  - { id: d, text: "تعاون Microsoft Entra B2B" }
+explanation:
+  correct: "يوفر Microsoft Entra Domain Services خدمات مجال مُدارة مثل انضمام المجال، ونهج المجموعة، و LDAP، ومصادقة Kerberos أو NTLM، دون تشغيل وحدات تحكم المجال الخاصة بك."
+  wrong:
+    b: يحدد الوصول المشروط شروط تسجيل الدخول. وهو لا يوفر مجالًا أو Kerberos.
+    c: يتحكم Azure RBAC في من يمكنه إدارة موارد Azure. وليس خدمة مجال.
+    d: "تعاون B2B يدعو المستخدمين الخارجيين كضيوف. وهو لا ينضم إلى الخوادم لمجال."

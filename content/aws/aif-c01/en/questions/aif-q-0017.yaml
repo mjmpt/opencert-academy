@@ -1,0 +1,31 @@
+id: aif-q-0017
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company sends a steady, high volume of requests to a model every day and needs predictable performance."
+question: "Which Amazon Bedrock option fits?"
+options:
+  - { id: a, text: "On-demand pricing only" }
+  - { id: b, text: "Batch inference" }
+  - { id: c, text: "A smaller context window" }
+  - { id: d, text: "Provisioned Throughput" }
+answer: [d]
+explanation:
+  correct: "Provisioned Throughput reserves model capacity for a term, giving predictable performance for steady high volume."
+  wrong:
+    a: "On-demand suits variable or low volume without commitment."
+    b: "Batch suits offline jobs, not live requests."
+    c: "That does not reserve capacity."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    title: "Provisioned Throughput (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["provisioned throughput"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

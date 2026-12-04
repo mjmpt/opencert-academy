@@ -1,0 +1,16 @@
+id: saa-q-0057
+exam: saa-c03
+lang: zh-hant
+scenario: "生產環境的 RDS 資料庫在所屬可用區域發生故障時，必須能自動進行容錯移轉。"
+question: "應該啟用哪一項設定？"
+options:
+  - { id: a, text: "Multi-AZ 部署" }
+  - { id: b, text: "位於同一 AZ 的僅供讀取複本" }
+  - { id: c, text: "較大的執行個體規格" }
+  - { id: d, text: "僅使用手動快照" }
+explanation:
+  correct: "Multi-AZ 會在另一個 AZ 保留待命執行個體，並支援自動容錯移轉。"
+  wrong:
+    b: "位於同一個故障網域。"
+    c: "並非韌性設計。"
+    d: "復原速度緩慢。"

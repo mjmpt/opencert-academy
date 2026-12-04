@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: de
+scenario: "4 TB SQL-Server-Daten müssen mit nur wenigen Minuten Ausfallzeit nach Azure SQL Managed Instance wechseln."
+question: "Welcher Ansatz passt?"
+options:
+  - { id: a, text: "Offline-Sicherung und Wiederherstellung am Wochenende" }
+  - { id: b, text: "BACPAC-Export" }
+  - { id: c, text: "AzCopy der MDF-Dateien" }
+  - { id: d, text: "Eine Online-Migration mit Azure Database Migration Service oder dem Managed Instance link" }
+explanation:
+  correct: "Online-Migrationen halten das Ziel synchron und schalten mit minimaler Ausfallzeit um."
+  wrong:
+    a: "Die Ausfallzeit entspricht der Kopierdauer."
+    b: "Bei großen Datenbanken langsam."
+    c: "Keine unterstützte Datenbankmigration."

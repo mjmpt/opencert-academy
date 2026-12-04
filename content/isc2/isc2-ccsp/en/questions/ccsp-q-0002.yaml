@@ -1,0 +1,31 @@
+id: ccsp-q-0002
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer must be able to leave a SaaS provider with all its data in a usable format and confirmed deletion afterward."
+question: "Which cloud consideration does this describe?"
+options:
+  - { id: a, text: "Interoperability" }
+  - { id: b, text: "Elasticity" }
+  - { id: c, text: "Reversibility" }
+  - { id: d, text: "Multi-tenancy" }
+answer: [c]
+explanation:
+  correct: "Reversibility covers retrieving data and removing it from the provider at the end of the service."
+  wrong:
+    a: "Working with other systems."
+    b: "Scaling capacity."
+    d: "Shared infrastructure."
+sources:
+  - url: https://www.iso.org/standard/82758.html
+    title: "ISO/IEC 22123-1:2023, Cloud computing: Vocabulary (replaces ISO/IEC 17788:2014)"
+    checked: 2026-11-27
+    expect: ["22123"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

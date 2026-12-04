@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: es
+scenario: "Una consulta debe contar los inicios de sesión fallidos por cuenta del último día y mostrar solo las cuentas con más de 50 fallos."
+question: "¿Qué patrón de KQL encaja?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "summarize count() by la cuenta agrupa las filas, y un where posterior filtra el recuento agregado."
+  wrong:
+    a: "Devuelve 50 filas cualesquiera sin contar nada."
+    c: "Ordena; no cuenta los fallos."
+    d: "Une dispositivos; no cuenta nada."

@@ -1,0 +1,16 @@
+id: sc200-q-0034
+exam: sc-200
+lang: zh-hant
+scenario: "某位使用者將 5 GB 的客戶檔案上傳至未經核准的個人雲端儲存應用程式。"
+question: "哪一項產品可偵測並控管此活動？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Windows Event Forwarding" }
+explanation:
+  correct: "Defender for Cloud Apps 可探索雲端應用程式的使用情況、偵測高風險活動，並能封鎖或監控未經核准的應用程式。"
+  wrong:
+    b: "監控地端 Active Directory。"
+    c: "治理 Azure 資源。"
+    d: "收集 Windows 事件。"

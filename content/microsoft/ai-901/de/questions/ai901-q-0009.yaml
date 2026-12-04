@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: de
+scenario: "Ein Unternehmen möchte einen Assistenten, der selbstständig ein Support-Ticket eröffnet, den Bestellstatus in einem anderen System prüft und dem Kunden eine E-Mail sendet."
+question: "Um welche KI-Workload handelt es sich?"
+options:
+  - { id: a, text: "Textanalyse" }
+  - { id: b, text: "Agentic AI" }
+  - { id: c, text: "Computer Vision" }
+  - { id: d, text: "Sprachsynthese" }
+explanation:
+  correct: "Agentic AI plant Schritte und nutzt Tools, um Aktionen zur Erreichung eines Ziels auszuführen."
+  wrong:
+    a: "Dabei wird Bedeutung aus Text extrahiert."
+    c: "Dabei wird mit Bildern gearbeitet."
+    d: "Dabei wird gesprochene Sprache erzeugt."

@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: id
+scenario: "Tim membutuhkan lab pengujian tempat mereka menginstal driver kustom dan versi OS tertentu setiap minggu."
+question: "Jenis layanan mana yang paling cocok?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless functions" }
+explanation:
+  correct: "IaaS cocok untuk beban kerja yang memerlukan kontrol penuh atas sistem operasi."
+  wrong:
+    b: "Tidak ada akses OS."
+    c: "OS dikelola dan dikunci."
+    d: "Tidak ada kontrol OS."

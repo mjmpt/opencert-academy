@@ -1,0 +1,16 @@
+id: a85-q-0041
+exam: hpe6-a85
+lang: es
+scenario: "Llegan switches nuevos mañana y deben incorporarse mediante ZTP la noche de la instalación."
+question: "¿Qué debe hacerse primero en la plataforma de gestión?"
+options:
+  - { id: a, text: "Agregarlos al inventario, asignar suscripciones y ubicarlos en el grupo y sitio correctos" }
+  - { id: b, text: "Nada; ZTP funciona sin inventario" }
+  - { id: c, text: "Deshabilitar DHCP" }
+  - { id: d, text: "Configurar cada uno por consola" }
+explanation:
+  correct: "El inventario, la suscripción y la asignación de grupo permiten que los dispositivos descarguen la configuración en el primer contacto."
+  wrong:
+    b: "Los dispositivos deben estar registrados."
+    c: "DHCP es necesario."
+    d: "Anula el propósito de ZTP."

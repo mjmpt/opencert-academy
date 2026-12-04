@@ -1,0 +1,16 @@
+id: ace-q-0054
+exam: gcp-ace
+lang: ja
+scenario: "エンジニアは、ノートパソコン上のスクリプトから VM を作成したいと考えています。"
+question: "この目的のために設計されたツールはどれですか。"
+options:
+  - { id: a, text: "gcloud CLI" }
+  - { id: b, text: "Cloud Console のみ" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Cloud Billing のレポート" }
+explanation:
+  correct: "gcloud は、コマンドラインとスクリプトからリソースを管理します。"
+  wrong:
+    b: "スクリプトから操作できません。"
+    c: "分析のためのサービスです。"
+    d: "コストのためのものです。"

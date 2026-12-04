@@ -1,0 +1,16 @@
+id: cc-q-0048
+exam: isc2-cc
+lang: ja
+scenario: "ある調査員が被疑者のノート PC のディスクを複製し、すべての段階において誰が、いつ、どのようにその複製を取り扱ったかを記録しています。"
+question: "この記録は何と呼ばれますか。"
+options:
+  - { id: a, text: "リスク登録簿 (Risk register)" }
+  - { id: b, text: "変更ログ (Change log)" }
+  - { id: c, text: "ビジネスインパクト分析 (BIA)" }
+  - { id: d, text: "証拠の保管連鎖 (Chain of custody)" }
+explanation:
+  correct: "証拠の保管連鎖 (Chain of custody) は、法廷などを含め後になっても証拠を信頼できるよう、証拠の取り扱い履歴を文書化するものです。"
+  wrong:
+    a: "リスク登録簿はリスクを追跡するものです。"
+    b: "変更ログはシステムの変更を追跡するものです。"
+    c: "ビジネスインパクト分析は重要業務プロセスの優先順位を評価するものです。"

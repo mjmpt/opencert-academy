@@ -1,0 +1,16 @@
+id: az305-q-0014
+exam: az-305
+lang: es
+scenario: "Los usuarios invitados de los socios mantienen el acceso mucho tiempo después de que terminen los proyectos."
+question: "¿Qué función de gobernanza de identidades debe recomendar?"
+options:
+  - { id: a, text: "Directivas de ubicación en el acceso condicional" }
+  - { id: b, text: "Protección de contraseñas" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Revisiones de acceso (y gestión de derechos con paquetes de acceso que caducan)" }
+explanation:
+  correct: "Las revisiones de acceso permiten a los propietarios confirmar o retirar accesos con regularidad; los paquetes de acceso pueden conceder acceso con tiempo limitado."
+  wrong:
+    a: "Controlan el inicio de sesión, no el ciclo de vida del acceso."
+    b: "No tiene relación con el caso."
+    c: "Gobierna recursos, no identidades."

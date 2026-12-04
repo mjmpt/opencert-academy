@@ -1,0 +1,16 @@
+id: clf-q-0019
+exam: clf-c02
+lang: fr
+scenario: "Un compte AWS autonome (qui ne fait pas partie d'AWS Organizations) doit être fermé à la fin d'un projet."
+question: "Quelle identité doit effectuer cette tâche ?"
+options:
+  - { id: a, text: "Tout utilisateur IAM disposant de la politique AdministratorAccess" }
+  - { id: b, text: "L'utilisateur root du compte AWS" }
+  - { id: c, text: "Un rôle IAM endossé par l'équipe de facturation" }
+  - { id: d, text: "AWS Support, après l'ouverture d'un ticket" }
+explanation:
+  correct: "La fermeture d'un compte autonome fait partie des tâches qui exigent les identifiants de l'utilisateur root."
+  wrong:
+    a: "AdministratorAccess ne couvre pas les tâches réservées à l'utilisateur root dans un compte autonome."
+    c: "Un rôle ne peut pas fermer un compte autonome. Dans AWS Organizations, le compte de gestion peut fermer les comptes membres."
+    d: "AWS Support ne ferme pas les comptes à la place du client."

@@ -1,0 +1,16 @@
+id: sc200-q-0033
+exam: sc-200
+lang: zh-hant
+scenario: "Defender for Cloud 發出警示，指出某個儲存體帳號曾從 Tor 出口節點遭到存取，且有大量資料被讀取。"
+question: "這筆警示來自哪裡？"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "Defender for Cloud 工作負載保護方案 (Defender for Storage)" }
+explanation:
+  correct: "Defender for Cloud 工作負載保護方案可偵測針對 Azure 資源（例如儲存體、伺服器與資料庫）的威脅。"
+  wrong:
+    a: "電子郵件保護。"
+    b: "Microsoft 365 活動稽核。"
+    c: "裝置保護。"

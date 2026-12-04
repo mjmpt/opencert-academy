@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: de
+scenario: "Die Finanzabteilung benötigt Kostenberichte nach Kostenstelle, und jede Ressource muss das Tag CostCenter tragen."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Die Teams bitten, Tags hinzuzufügen" }
+  - { id: b, text: "Eine Ressourcensperre" }
+  - { id: c, text: "Eine Azure Policy, die das Tag CostCenter verlangt oder vererbt, mit einer nach Tag gruppierten Kostenanalyse" }
+  - { id: d, text: "Nur ein eigenes Abonnement pro Kostenstelle" }
+explanation:
+  correct: "Azure Policy kann Ressourcen ohne Tag verweigern oder das Tag von der Ressourcengruppe übernehmen. Cost Management gruppiert Kosten nach Tag."
+  wrong:
+    a: "Wird nicht durchgesetzt."
+    b: "Verhindert das Löschen, aber keine fehlenden Tags."
+    d: "Möglich, erzwingt aber keine Tags auf Ressourcen."

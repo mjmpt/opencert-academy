@@ -1,0 +1,16 @@
+id: az900-q-0147
+exam: az-900
+lang: zh-hant
+scenario: "分析師想要查看資料如何從來源資料庫透過管線流向儀表板。"
+question: "哪一項 Purview 功能顯示了此資訊？"
+options:
+  - { id: a, text: "資源鎖定" }
+  - { id: b, text: "資料血緣 (Data lineage)" }
+  - { id: c, text: "安全分數" }
+  - { id: d, text: "定價計算機" }
+explanation:
+  correct: "Purview 中的血緣功能顯示資料的來源及其移動方式。"
+  wrong:
+    a: "無關。"
+    c: "Defender for Cloud。"
+    d: "成本估算。"

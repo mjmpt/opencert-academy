@@ -1,0 +1,41 @@
+# Question item template. Copy to content/<vendor>/<exam-id>/<lang>/questions/<id>.yaml
+# Field rules: docs/content-accuracy.md. Writing rules: docs/style-guide.md.
+
+id: az900-q-0000
+exam: az-900                       # id from data/exam-registry.yaml
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3]         # at least one, must exist in the registry
+type: single                       # single | multi | order | match | case-study
+difficulty_target: medium          # easy | medium | hard
+origin: human                      # human | ai-draft
+lang: en
+
+scenario: >
+  Situation in two to four sentences.
+question: >
+  The one thing being asked.
+options:
+  - { id: a, text: "" }
+  - { id: b, text: "" }
+  - { id: c, text: "" }
+  - { id: d, text: "" }
+answer: [a]
+explanation:
+  correct: >
+    Why the answer is right.
+  wrong:
+    b: Why b is wrong.
+    c: Why c is wrong.
+    d: Why d is wrong.
+
+sources:                           # at least one official vendor URL
+  - url: ""
+    title: ""
+    checked: ""                    # YYYY-MM-DD
+    expect: []                     # short phrases the page must contain (checked by oca check -links)
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft                      # draft | in-review | published | needs-recheck | retired
+translations: {}                   # e.g. pt-br: { status: machine, reviewed_by: "" }

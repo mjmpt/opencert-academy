@@ -1,0 +1,31 @@
+id: cc-q-0091
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contractor's VPN account is still active three months after the contract ended."
+question: "Which control would best have prevented this?"
+options:
+  - { id: a, text: "Longer passwords" }
+  - { id: b, text: "Antivirus" }
+  - { id: c, text: "Mandatory vacations" }
+  - { id: d, text: "An end date set on the account at creation and HR-driven deprovisioning" }
+answer: [d]
+explanation:
+  correct: "Leaver processing and expiry dates remove access promptly."
+  wrong:
+    a: "Account would still exist."
+    b: "Unrelated."
+    c: "Fraud control."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/provisioning
+    title: "Provisioning (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["provisioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

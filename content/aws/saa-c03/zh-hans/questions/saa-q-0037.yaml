@@ -1,0 +1,16 @@
+id: saa-q-0037
+exam: saa-c03
+lang: zh-hans
+scenario: "一家公司希望通过其现有网络将 400 TB 数据从本地 NAS 迁移到 Amazon S3，并具备调度和数据校验功能。"
+question: "哪种服务符合要求？"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "AWS Transfer Family" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "DataSync 可自动执行从 NFS、SMB 和其他存储到 AWS 的在线传输，并具备调度和完整性检查功能。"
+  wrong:
+    a: "这适用于流式记录处理。"
+    b: "这用于为合作伙伴提供 SFTP 端点。"
+    d: "这用于查询数据。"

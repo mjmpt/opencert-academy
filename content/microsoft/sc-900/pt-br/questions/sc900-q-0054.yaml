@@ -1,0 +1,16 @@
+id: sc900-q-0054
+exam: sc-900
+lang: pt-br
+scenario: "Os registros de ensaios clínicos precisam ser guardados por 25 anos depois do encerramento do ensaio e não podem ser editados nem excluídos."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Uma política de DLP" }
+  - { id: b, text: "Uma política de Conditional Access" }
+  - { id: c, text: "Um rótulo de confidencialidade apenas com marca d'água" }
+  - { id: d, text: "Um rótulo de retenção que declara os itens como registros, com retenção baseada em eventos" }
+explanation:
+  correct: "Rótulos de registro com retenção baseada em eventos travam e guardam os itens pelo período exigido."
+  wrong:
+    a: "Impede o compartilhamento, não faz retenção."
+    b: "Controla o login."
+    c: "Marca o conteúdo, sem retenção."

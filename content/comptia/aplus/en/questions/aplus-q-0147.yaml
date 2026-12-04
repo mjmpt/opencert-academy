@@ -1,0 +1,31 @@
+id: aplus-q-0147
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user believes private browsing hides her activity from her employer."
+question: "What is correct?"
+options:
+  - { id: a, text: "Private browsing encrypts all traffic" }
+  - { id: b, text: "Private browsing hides activity from the network" }
+  - { id: c, text: "It only stops the browser keeping local history and cookies after closing" }
+  - { id: d, text: "It blocks all malware" }
+answer: [c]
+explanation:
+  correct: "Network and employer monitoring still see the traffic."
+  wrong:
+    a: "It does not."
+    b: "It does not."
+    d: "It does not."
+sources:
+  - url: https://www.cisa.gov/secure-our-world/use-strong-passwords
+    title: "Use strong passwords (CISA)"
+    checked: 2026-11-24
+    expect: ["password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

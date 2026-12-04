@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: ja
+scenario: "12 個のアプリインスタンスは、再デプロイせずに変更できる共有設定と機能フラグを必要としています。また、シークレットは Key Vault に保管しなければなりません。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "Key Vault 参照を使う Azure App Configuration" }
+  - { id: b, text: "各デプロイに含めた appsettings.json" }
+  - { id: c, text: "環境変数だけ" }
+  - { id: d, text: "ストレージアカウントのテーブル" }
+explanation:
+  correct: "App Configuration は設定と機能フラグを一元化し、Key Vault のシークレットを参照できます。"
+  wrong:
+    b: "変更するには再デプロイが必要です。"
+    c: "共有も一元管理もできません。"
+    d: "機能フラグをサポートしていません。"

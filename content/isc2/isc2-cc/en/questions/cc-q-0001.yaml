@@ -1,0 +1,31 @@
+id: cc-q-0001
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A receptionist emails a spreadsheet of patient names and phone numbers to the wrong external address."
+question: "Which security goal failed?"
+options:
+  - { id: a, text: "Integrity" }
+  - { id: b, text: "Confidentiality" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Non-repudiation" }
+answer: [b]
+explanation:
+  correct: "Confidentiality means only authorized people can read information. Sending it to the wrong recipient exposed it."
+  wrong:
+    a: "The data was not changed; it was disclosed."
+    c: "The data stayed available to the clinic."
+    d: "Nobody denies sending it; the problem is who could read it."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "Confidentiality (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["authorized restrictions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

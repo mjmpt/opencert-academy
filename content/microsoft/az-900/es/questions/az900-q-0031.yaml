@@ -1,0 +1,22 @@
+id: az900-q-0031
+exam: az-900
+lang: es
+scenario: >
+  Un delegado de protección de datos pide una lista de todos los lugares que guardan
+  el número de identificación fiscal de los clientes: bases de datos de Azure SQL,
+  una cuenta de almacenamiento, un SQL Server local y un bucket de Amazon S3.
+question: >
+  ¿Qué servicio puede examinar y clasificar los datos de todas esas fuentes?
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Bloqueos de recursos" }
+  - { id: d, text: "Azure Monitor" }
+explanation:
+  correct: >
+    Microsoft Purview crea un mapa de datos examinando fuentes en Azure, en local y en
+    otras nubes, y clasifica datos confidenciales como los documentos de identidad.
+  wrong:
+    b: "Azure Policy comprueba la configuración de los recursos, como las regiones o SKU permitidos. No mira dentro de los datos."
+    c: "Los bloqueos de recursos impiden eliminar o cambiar recursos. No descubren datos."
+    d: "Azure Monitor recopila métricas y registros de rendimiento y estado, no clasificación de datos."

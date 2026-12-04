@@ -1,0 +1,16 @@
+id: dva-q-0054
+exam: dva-c02
+lang: ko
+scenario: "단위 테스트 결과가 각 파이프라인 빌드에 대한 통과 및 실패 횟수와 함께 콘솔에 표시되어야 합니다."
+question: "개발자는 무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "CloudWatch 대시보드" }
+  - { id: b, text: "수동 승인 작업" }
+  - { id: c, text: "JUnit XML 파일이 포함된 CodeBuild 빌드스펙(buildspec)의 reports 섹션" }
+  - { id: d, text: "CodeBuild의 X-Ray 추적(tracing)" }
+explanation:
+  correct: "CodeBuild 테스트 보고서는 빌드스펙 reports 섹션에서 JUnit XML 등의 결과 파일을 읽습니다."
+  wrong:
+    a: "빌드별 테스트 결과가 아니라 메트릭을 표시합니다."
+    b: "파이프라인을 일시 중지하기만 합니다."
+    d: "테스트 결과에는 사용되지 않습니다."

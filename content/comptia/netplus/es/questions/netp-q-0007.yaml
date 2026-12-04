@@ -1,0 +1,16 @@
+id: netp-q-0007
+exam: netplus
+lang: es
+scenario: "Una granja web de seis servidores debe repartir las solicitudes HTTPS entrantes y sacar automáticamente a los servidores que fallan."
+question: "¿Qué equipo corresponde?"
+options:
+  - { id: a, text: "Servidor proxy para navegación saliente" }
+  - { id: b, text: "IDS" }
+  - { id: c, text: "Router" }
+  - { id: d, text: "Balanceador de carga con verificaciones de estado" }
+explanation:
+  correct: "Los balanceadores de carga reparten las solicitudes entre servidores y dejan de enviar a los que fallan las verificaciones de estado."
+  wrong:
+    a: "Atiende las solicitudes de los clientes hacia afuera."
+    b: "Detecta, pero no reparte tráfico."
+    c: "Reenvía paquetes entre redes."

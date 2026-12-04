@@ -1,0 +1,16 @@
+id: cc-q-0051
+exam: isc2-cc
+lang: es
+scenario: "Una empresa quiere una verificación frecuente y automatizada de todos sus servidores para detectar parches faltantes conocidos y configuraciones incorrectas."
+question: "¿Qué actividad corresponde?"
+options:
+  - { id: a, text: "Prueba de penetración" }
+  - { id: b, text: "Escaneo de vulnerabilidades" }
+  - { id: c, text: "Auditoría de cumplimiento" }
+  - { id: d, text: "Ejercicio de mesa" }
+explanation:
+  correct: "El escaneo de vulnerabilidades usa herramientas automatizadas para encontrar debilidades conocidas de forma amplia y frecuente."
+  wrong:
+    a: "Una prueba de penetración es más profunda, manual y menos frecuente."
+    c: "Una auditoría revisa los controles frente a un estándar."
+    d: "Eso ensaya los planes de respuesta a incidentes."

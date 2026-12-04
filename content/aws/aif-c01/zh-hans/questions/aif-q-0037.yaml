@@ -1,0 +1,16 @@
+id: aif-q-0037
+exam: aif-c01
+lang: zh-hans
+scenario: "一家公司使用交易数据从头开始训练自己的欺诈检测模型。"
+question: "在 Generative AI Security Scoping Matrix 中，这属于哪一范围，对该公司意味着什么？"
+options:
+  - { id: a, text: "Scope 1，消费级应用；提供商承担大部分安全责任" }
+  - { id: b, text: "Scope 5，自训练模型；公司承担最多的安全和治理责任" }
+  - { id: c, text: "Scope 3，预训练模型；责任由双方平均分担" }
+  - { id: d, text: "该矩阵不适用于模型训练" }
+explanation:
+  correct: "该矩阵涵盖从消费级应用（Scope 1）到自训练模型（Scope 5）；客户责任随范围扩大而增加。"
+  wrong:
+    a: "该范围指的是使用公共生成式 AI 服务。"
+    c: "Scope 3 是在现有模型基础上进行构建。"
+    d: "该矩阵涵盖自训练模型。"

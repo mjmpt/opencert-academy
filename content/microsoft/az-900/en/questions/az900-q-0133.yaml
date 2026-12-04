@@ -1,0 +1,31 @@
+id: az900-q-0133
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer must create and manage resources in one resource group but must not grant access to others."
+question: "Which built-in role at that resource group fits?"
+options:
+  - { id: a, text: "Contributor" }
+  - { id: b, text: "Owner" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+answer: [a]
+explanation:
+  correct: "Contributor can manage resources but cannot assign roles."
+  wrong:
+    b: "Can grant access."
+    c: "Cannot change resources."
+    d: "Manages access only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+    title: "What is Azure role-based access control (Azure RBAC)? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["role assignment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

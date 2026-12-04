@@ -1,0 +1,31 @@
+id: cysa-q-0096
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The board wants to know whether vulnerability risk is improving."
+question: "What should the report show?"
+options:
+  - { id: a, text: "Trends in critical exposure, SLA compliance and key risks, in business terms" }
+  - { id: b, text: "The full raw scanner export" }
+  - { id: c, text: "Every CVE ID found" }
+  - { id: d, text: "Scanner license costs only" }
+answer: [a]
+explanation:
+  correct: "Tailor reports to the audience; executives need trends and decisions."
+  wrong:
+    b: "Too detailed."
+    c: "Not useful for the board."
+    d: "Not the question."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: ko
+scenario: "Azure VM에서 실행되는 앱은 자격 증명을 저장하지 않고 Key Vault에서 비밀을 읽어야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "앱 설정에 넣은 서비스 주체 비밀" }
+  - { id: b, text: "공유 액세스 서명" }
+  - { id: c, text: "볼트에 대한 RBAC 역할이 할당된 관리 ID" }
+  - { id: d, text: "관리자 계정" }
+explanation:
+  correct: "관리 ID는 저장할 자격 증명 없이 Azure 리소스에 Entra ID 신원을 줍니다. Key Vault Secrets User 같은 역할을 부여하십시오."
+  wrong:
+    a: "저장된 자격 증명입니다."
+    b: "Key Vault에는 사용하지 않습니다."
+    d: "앱에는 개인 계정을 절대 사용하지 마십시오."

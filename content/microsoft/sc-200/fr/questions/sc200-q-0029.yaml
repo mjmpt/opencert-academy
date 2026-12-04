@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: fr
+scenario: "Des indicateurs issus de flux de renseignements sur les menaces sont présents dans Sentinel, et l'équipe veut une alerte lorsqu'un indicateur apparaît dans les journaux du pare-feu ou du DNS."
+question: "Quel type de règle convient ?"
+options:
+  - { id: a, text: "Une règle d'analyse de renseignements sur les menaces qui compare les indicateurs aux données de journaux" }
+  - { id: b, text: "Une règle NRT avec des adresses IP codées en dur" }
+  - { id: c, text: "Une règle d'automatisation" }
+  - { id: d, text: "Une règle de synthèse" }
+explanation:
+  correct: "Les règles de renseignements sur les menaces comparent les indicateurs ingérés aux données d'événements et déclenchent des alertes en cas de correspondance."
+  wrong:
+    b: "Difficile à maintenir ; ignore le magasin d'indicateurs."
+    c: "Ne détecte rien."
+    d: "Agrège les données."

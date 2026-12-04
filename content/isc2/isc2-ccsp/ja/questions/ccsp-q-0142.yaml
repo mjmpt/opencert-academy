@@ -1,0 +1,16 @@
+id: ccsp-q-0142
+exam: isc2-ccsp
+lang: ja
+scenario: "ある給与計算SaaSプロバイダーが、顧客の文書化された指示のみに基づいて従業員データを処理しています。"
+question: "GDPRにおいて、このプロバイダーの役割は何ですか。"
+options:
+  - { id: a, text: "管理者（Controller）" }
+  - { id: b, text: "処理者（Processor）" }
+  - { id: c, text: "データ主体（Data subject）" }
+  - { id: d, text: "監督機関（Supervisory authority）" }
+explanation:
+  correct: "処理者は管理者に代わって個人データを処理します。"
+  wrong:
+    a: "処理の目的と手段を決定するのは顧客（管理者）です。"
+    c: "従業員がデータ主体です。"
+    d: "公的な規制当局です。"

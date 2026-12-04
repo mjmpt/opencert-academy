@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: zh-hans
+scenario: "一款社交应用希望通过查找拥有共同好友、群组和活动的人来推荐好友。"
+question: "哪种数据库服务专为此类关系查询而构建？"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptune 是一种图数据库，专为社交网络和欺诈团伙识别等高度互联的数据而设计。"
+  wrong:
+    a: "按主键进行键值访问，不擅长关系遍历。"
+    b: "一种内存缓存服务。"
+    d: "对于深度关系查询，关系型连接会变得缓慢且复杂。"

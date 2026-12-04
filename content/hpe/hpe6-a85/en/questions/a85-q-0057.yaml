@@ -1,0 +1,31 @@
+id: a85-q-0057
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer must add VLAN 45 to all trunks in building C."
+question: "Which approach is safest?"
+options:
+  - { id: a, text: "Edit every switch by hand during lessons" }
+  - { id: b, text: "Change the group configuration in a window, apply to one switch, verify, then the rest" }
+  - { id: c, text: "Add it to the native VLAN" }
+  - { id: d, text: "Reboot the switches first" }
+answer: [b]
+explanation:
+  correct: "Group changes, staged rollout and verification limit impact."
+  wrong:
+    a: "Risky and drift-prone."
+    c: "Wrong."
+    d: "Unnecessary."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

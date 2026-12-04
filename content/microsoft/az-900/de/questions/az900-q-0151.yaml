@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: de
+scenario: "Ein neuer Administrator wünscht sich eine grafische, browserbasierte Möglichkeit, Ressourcen zu erstellen und Dashboards aufzubauen."
+question: "Welches Tool ist hierfuer geeignet?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Das Azure-Portal" }
+  - { id: c, text: "ARM-Vorlage (JSON)" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "Das Azure-Portal ist eine webbasierte grafische Konsole mit Dashboards."
+  wrong:
+    a: "Befehlszeile."
+    c: "Code."
+    d: "Datenkopie."

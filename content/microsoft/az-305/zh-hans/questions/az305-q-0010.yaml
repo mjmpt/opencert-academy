@@ -1,0 +1,16 @@
+id: az305-q-0010
+exam: az-305
+lang: zh-hans
+scenario: "40 个 Web 应用的 TLS 证书在不同时间到期，并且曾因遗漏续订而发生中断。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "将证书存储在 Azure Key Vault 中，通过集成的 CA 自动续订，并在应用中引用这些证书" }
+  - { id: b, text: "向管理员发送电子邮件提醒" }
+  - { id: c, text: "将证书存储在文件共享中" }
+  - { id: d, text: "使用自签名证书" }
+explanation:
+  correct: "Key Vault 管理证书的生命周期，包括通过集成的证书颁发机构自动续订，并且 App Service 等服务可以使用这些证书。"
+  wrong:
+    b: "手动操作，容易出错。"
+    c: "没有生命周期管理。"
+    d: "浏览器不信任。"

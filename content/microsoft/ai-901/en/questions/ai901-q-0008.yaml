@@ -1,0 +1,31 @@
+id: ai901-q-0008
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainee asks how a large language model produces an answer."
+question: "Which description is most accurate?"
+options:
+  - { id: a, text: "It searches the internet for each answer" }
+  - { id: b, text: "It looks up a stored answer for each possible question" }
+  - { id: c, text: "It runs fixed rules written by developers" }
+  - { id: d, text: "It predicts the next token repeatedly, based on patterns learned in training" }
+answer: [d]
+explanation:
+  correct: "Generative language models produce text token by token, predicting what is likely to come next given the context."
+  wrong:
+    a: "Models generate text; search is a separate tool."
+    b: "Models do not store answers per question."
+    c: "That describes a rule-based system."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+    title: "Azure OpenAI in Foundry Models (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["gpt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

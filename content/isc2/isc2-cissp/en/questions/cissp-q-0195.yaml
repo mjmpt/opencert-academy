@@ -1,0 +1,31 @@
+id: cissp-q-0195
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The vendor of the core routers announces end of support next quarter: no more firmware or security updates. Budget for replacement is not approved until next year."
+question: "What should the security manager do FIRST?"
+options:
+  - { id: a, text: "Nothing until the budget arrives, since the routers still work" }
+  - { id: b, text: "Turn off logging on the routers to extend their life" }
+  - { id: c, text: "Buy used routers of the same model as spares" }
+  - { id: d, text: "Record the risk, get management to accept or fund it, and add compensating controls until replacement" }
+answer: [d]
+explanation:
+  correct: "Unsupported network hardware cannot be patched, so the risk must be documented and owned by management. Compensating controls such as stricter management-plane access and closer monitoring reduce exposure until the routers are replaced."
+  wrong:
+    a: "Leaves an unmanaged and growing risk."
+    b: "Removes visibility exactly when it is needed most."
+    c: "Spares of an unsupported model share the same problem."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-12-02
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

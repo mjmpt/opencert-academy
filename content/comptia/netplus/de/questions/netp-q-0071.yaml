@@ -1,0 +1,16 @@
+id: netp-q-0071
+exam: netplus
+lang: de
+scenario: "Das DR-Team möchte den Notfallplan prüfen, ohne Produktivsysteme zu berühren."
+question: "Welcher Test eignet sich dafür?"
+options:
+  - { id: a, text: "Vollständiges Failover" }
+  - { id: b, text: "Abschalten des primären Rechenzentrums" }
+  - { id: c, text: "Löschen von Backups zum Testen der Wiederherstellung" }
+  - { id: d, text: "Eine Planübung (Tabletop-Übung)" }
+explanation:
+  correct: "Planübungen gehen Szenarien auf dem Papier oder in einer Besprechung durch, ohne Auswirkungen auf Systeme."
+  wrong:
+    a: "Verlegt den Produktivbetrieb."
+    b: "Führt zu Unterbrechungen."
+    c: "Zerstörerisch."

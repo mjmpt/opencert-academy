@@ -1,0 +1,16 @@
+id: ace-q-0047
+exam: gcp-ace
+lang: es
+scenario: "Los analistas necesitan datos de coste detallados y diarios para crear sus propios informes."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "Descargar facturas en PDF cada mes" }
+  - { id: b, text: "Leer la página de resumen de Facturación" }
+  - { id: c, text: "Exportar los datos de Cloud Billing a BigQuery" }
+  - { id: d, text: "Crear un presupuesto" }
+explanation:
+  correct: "La exportación de facturación a BigQuery ofrece datos detallados de uso y coste para consultas."
+  wrong:
+    a: "No son detallados ni diarios."
+    b: "No son adecuados para un análisis personalizado."
+    d: "Solo envía alertas."

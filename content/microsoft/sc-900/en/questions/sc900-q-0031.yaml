@@ -1,0 +1,31 @@
+id: sc900-q-0031
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "IT discovers that staff use dozens of unapproved cloud apps and wants to see them, assess their risk and control sessions."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+answer: [a]
+explanation:
+  correct: "Defender for Cloud Apps is a cloud access security broker that discovers shadow IT, assesses risk and controls sessions."
+  wrong:
+    b: "Protects devices."
+    c: "Network attacks."
+    d: "Compliance tracking."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps
+    title: "Overview of Microsoft Defender for Cloud Apps (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["defender for cloud apps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

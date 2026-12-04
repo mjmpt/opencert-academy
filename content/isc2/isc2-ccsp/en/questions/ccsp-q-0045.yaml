@@ -1,0 +1,31 @@
+id: ccsp-q-0045
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team runs Linux virtual machines on an IaaS platform. A critical kernel vulnerability is announced."
+question: "Who is responsible for patching the guest operating system?"
+options:
+  - { id: a, text: "The provider, because it owns the hardware" }
+  - { id: b, text: "Nobody until the provider issues an advisory" }
+  - { id: c, text: "The hardware vendor" }
+  - { id: d, text: "The customer" }
+answer: [d]
+explanation:
+  correct: "In IaaS the customer manages the guest OS, applications and data; the provider manages the physical hosts and virtualization layer."
+  wrong:
+    a: "The provider patches the hypervisor and physical layer."
+    b: "Waiting leaves the system exposed."
+    c: "Not involved in guest OS updates."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

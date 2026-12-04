@@ -1,0 +1,21 @@
+id: clf-q-0033
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa roda SQL Server no EC2 e gasta horas por mês com atualizações, backups e
+  configuração de standby. Ela quer continuar com o SQL Server.
+question: >
+  Qual mudança elimina a maior parte desse trabalho?
+options:
+  - { id: a, text: "Passar para uma instância EC2 maior, com mais armazenamento" }
+  - { id: b, text: "Levar os dados para o Amazon DynamoDB" }
+  - { id: c, text: "Migrar para o Amazon RDS for SQL Server com Multi-AZ" }
+  - { id: d, text: "Mover os arquivos do banco para o Amazon S3" }
+explanation:
+  correct: >
+    O RDS é um banco relacional gerenciado. A AWS cuida das atualizações, dos backups
+    automáticos e do standby Multi-AZ, e o SQL Server é um motor suportado.
+  wrong:
+    a: "Uma instância EC2 maior mantém todo o trabalho operacional."
+    b: "O DynamoDB é NoSQL e exigiria reescrever a aplicação."
+    d: "O S3 é armazenamento de objetos; ele não roda um banco SQL Server."

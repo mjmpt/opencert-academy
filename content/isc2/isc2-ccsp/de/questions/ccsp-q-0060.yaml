@@ -1,0 +1,16 @@
+id: ccsp-q-0060
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Datenschutzbeauftragte muss jeden Punkt ermitteln, an dem personenbezogene Kundendaten zwischen der App, einem SaaS-CRM, einem Analyseanbieter und einem Support-Center im Ausland übertragen werden."
+question: "Welches Artefakt hilft am meisten?"
+options:
+  - { id: a, text: "Ein Netzwerk-IP-Adressplan" }
+  - { id: b, text: "Ein Datenflussdiagramm, das Systeme, Übertragungen und Standorte zeigt" }
+  - { id: c, text: "Eine Liste von Firewall-Regeln" }
+  - { id: d, text: "Das Hardware-Inventar der CMDB" }
+explanation:
+  correct: "Datenflussdiagramme zeigen, wo Daten erzeugt, gespeichert und versendet werden, einschließlich grenzüberschreitender Übermittlungen."
+  wrong:
+    a: "Zeigt Adressierung, keine Datenbewegungen."
+    c: "Zeigt erlaubten Datenverkehr, keine Datentypen."
+    d: "Zeigt Assets, keine Flüsse personenbezogener Daten."

@@ -1,0 +1,16 @@
+id: cc-q-0052
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen für Penetrationstests ist bereit, nächste Woche mit dem Testen des Produktionsnetzwerks eines Kunden zu beginnen."
+question: "Was muss vor Beginn der Tests vorliegen?"
+options:
+  - { id: a, text: "Eine mündliche Vereinbarung mit dem IT-Helpdesk" }
+  - { id: b, text: "Eine deaktivierte Firewall beim Kunden" }
+  - { id: c, text: "Eine Liste aller bereits bekannten Schwachstellen" }
+  - { id: d, text: "Eine schriftliche Genehmigung mit vereinbartem Geltungsbereich und Rules of Engagement" }
+explanation:
+  correct: "Tests erfordern die schriftliche Genehmigung einer befugten Person sowie Vereinbarungen zu Geltungsbereich, Zeitrahmen, Methoden und Ansprechpartnern. Ohne sie können Tests rechtswidrig sein."
+  wrong:
+    a: "Eine mündliche Zustimmung einer nicht befugten Stelle reicht nicht aus."
+    b: "Tests sollten reale Bedingungen abbilden, sofern nichts anderes vereinbart wurde."
+    c: "Das kann hilfreich sein, ist aber nicht die zwingende Voraussetzung."

@@ -1,0 +1,16 @@
+id: cdl-q-0058
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe de armazém quer ler etiquetas impressas em fotos de pacotes em duas semanas. Não tem engenheiros de ML."
+question: "Qual opção serve melhor?"
+options:
+  - { id: a, text: "Treinar do zero um modelo de imagem personalizado em TPUs" }
+  - { id: b, text: "Usar a detecção de texto da Vision API" }
+  - { id: c, text: "Usar regressão linear do BigQuery ML" }
+  - { id: d, text: "Usar a Cloud Translation API" }
+explanation:
+  correct: "A Vision API pré-treinada lê texto em imagens sem treinamento, o que serve para uma tarefa rápida, comum e que não diferencia o negócio."
+  wrong:
+    a: "Esforço demais para uma tarefa comum."
+    c: "Regressão prevê números a partir de tabelas, não texto em imagens."
+    d: "A Translation converte texto entre idiomas; não lê imagens."

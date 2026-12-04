@@ -1,0 +1,16 @@
+id: dva-q-0038
+exam: dva-c02
+lang: ko
+scenario: "RDS의 데이터베이스 비밀번호는 30일마다 자동으로 순환되어야 하고, 애플리케이션은 항상 최신 값을 읽어야 합니다."
+question: "어떤 서비스가 가장 적합합니까?"
+options:
+  - { id: a, text: "순환 기능이 있는 AWS Secrets Manager" }
+  - { id: b, text: "Parameter Store String 파라미터" }
+  - { id: c, text: "Lambda 환경 변수" }
+  - { id: d, text: "S3 객체" }
+explanation:
+  correct: "Secrets Manager는 Lambda 순환 함수나 관리형 순환을 통해 비밀 값을 순환하며, 클라이언트는 AWSCURRENT 버전을 읽습니다."
+  wrong:
+    b: "순환 기능이 없고 암호화되지 않습니다."
+    c: "순환 기능이 없고 구성을 읽을 수 있는 누구에게나 노출됩니다."
+    d: "순환 기능이 없고 추가 접근 제어 작업이 필요합니다."

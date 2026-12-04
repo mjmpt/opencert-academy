@@ -1,0 +1,31 @@
+id: netp-q-0037
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Network changes must be defined in version-controlled files and applied automatically to many devices."
+question: "Which practice is this?"
+options:
+  - { id: a, text: "Infrastructure as code" }
+  - { id: b, text: "Manual change windows only" }
+  - { id: c, text: "Port security" }
+  - { id: d, text: "Out-of-band management" }
+answer: [a]
+explanation:
+  correct: "Infrastructure as code defines configurations as files that tools apply consistently."
+  wrong:
+    b: "Not automated."
+    c: "Access control on ports."
+    d: "Separate management path."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/infrastructure_as_code
+    title: "Infrastructure as code (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["infrastructure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

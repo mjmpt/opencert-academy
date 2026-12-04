@@ -1,0 +1,16 @@
+id: aif-q-0001
+exam: aif-c01
+lang: fr
+scenario: "Un détaillant dispose d'un modèle qui évalue 2 millions de dossiers clients chaque nuit. Personne n'a besoin des résultats avant le lendemain matin, et l'entreprise ne souhaite pas qu'un point de terminaison reste actif toute la journée."
+question: "Quelle option d'inférence convient le mieux ?"
+options:
+  - { id: a, text: "Inférence en temps réel" }
+  - { id: b, text: "Inférence sans serveur (serverless)" }
+  - { id: c, text: "Inférence par lots (batch transform)" }
+  - { id: d, text: "Inférence asynchrone" }
+explanation:
+  correct: "La transformation par lots (batch transform) traite un jeu de données complet hors ligne sans point de terminaison persistant, ce qui convient au scoring nocturne."
+  wrong:
+    a: "L'inférence en temps réel maintient un point de terminaison actif pour des requêtes unitaires à faible latence."
+    b: "L'inférence sans serveur convient au trafic intermittent par requêtes, pas à un grand jeu de données hors ligne."
+    d: "L'inférence asynchrone utilise tout de même un point de terminaison et convient aux requêtes unitaires volumineuses."

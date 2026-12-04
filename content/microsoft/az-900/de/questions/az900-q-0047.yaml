@@ -1,0 +1,22 @@
+id: az900-q-0047
+exam: az-900
+lang: de
+scenario: >
+  Ein Datenbankadministrator arbeitet einige Tage im Monat von zu Hause aus. Sie benötigt eine verschlüsselte
+  Verbindung von ihrem Laptop zu einem virtuellen Netzwerk in Azure. Das Unternehmen möchte dafür seine
+  Büro-Firewall nicht ändern.
+question: >
+  Welcher Verbindungstyp passt?
+options:
+  - { id: a, text: "Ein Point-to-Site-VPN über Azure VPN Gateway" }
+  - { id: b, text: "Ein Site-to-Site-VPN über Azure VPN Gateway" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Peering virtueller Netzwerke" }
+explanation:
+  correct: >
+    Ein Point-to-Site-VPN erstellt einen verschlüsselten Tunnel von einem einzelnen Gerät zu einem virtuellen
+    Azure-Netzwerk. Es eignet sich für einzelne Remotebenutzer und erfordert kein lokales VPN-Gerät.
+  wrong:
+    b: Site-to-Site verbindet ein gesamtes Netzwerk über ein lokales VPN-Gerät, wie die Büro-Firewall.
+    c: ExpressRoute ist eine private Leitung über einen Konnektivitätsanbieter, weit mehr als ein Laptop benötigt.
+    d: Peering verbindet virtuelle Azure-Netzwerke miteinander, nicht einen Laptop mit Azure.

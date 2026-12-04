@@ -1,0 +1,31 @@
+id: az900-q-0102
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A trainer lists the Azure hierarchy from top to bottom."
+question: "Which order is correct?"
+options:
+  - { id: a, text: "Resource groups, subscriptions, management groups, resources" }
+  - { id: b, text: "Management groups, subscriptions, resource groups, resources" }
+  - { id: c, text: "Subscriptions, management groups, resources, resource groups" }
+  - { id: d, text: "Resources, resource groups, management groups, subscriptions" }
+answer: [b]
+explanation:
+  correct: "Management groups contain subscriptions, subscriptions contain resource groups, resource groups contain resources."
+  wrong:
+    a: "Reversed."
+    c: "Wrong order."
+    d: "Wrong order."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+    title: "What are Azure management groups? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["six levels of depth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

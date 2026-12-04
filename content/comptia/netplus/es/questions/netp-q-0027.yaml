@@ -1,0 +1,16 @@
+id: netp-q-0027
+exam: netplus
+lang: es
+scenario: "La mayor parte del tráfico de un centro de datos fluye entre servidores, no hacia internet."
+question: "¿Cómo se llama este patrón de tráfico?"
+options:
+  - { id: a, text: "Norte-sur" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Este-oeste" }
+explanation:
+  correct: "El tráfico este-oeste fluye entre sistemas dentro del centro de datos."
+  wrong:
+    a: "Es el tráfico que entra y sale del centro de datos."
+    b: "Es un tipo de tráfico, no una dirección de flujo."
+    c: "Es un tipo de tráfico."

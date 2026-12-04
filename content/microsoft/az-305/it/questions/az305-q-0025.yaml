@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: it
+scenario: "I documenti finanziari in Blob Storage non devono essere modificati o eliminati per 7 anni, nemmeno dagli amministratori."
+question: "Cosa si dovrebbe raccomandare?"
+options:
+  - { id: a, text: "Immutable storage con una policy di conservazione basata sul tempo bloccata" }
+  - { id: b, text: "Soft delete per 7 giorni" }
+  - { id: c, text: "Un lock delle risorse" }
+  - { id: d, text: "RBAC Reader per tutti" }
+explanation:
+  correct: "Una policy di conservazione basata sul tempo bloccata rende i blob write once, read many per il periodo previsto."
+  wrong:
+    b: "È breve, e gli amministratori possono comunque eliminare i dati."
+    c: "Protegge la risorsa account, non il contenuto dei blob."
+    d: "Gli amministratori possono comunque modificare i dati."

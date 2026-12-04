@@ -1,0 +1,31 @@
+id: sc200-q-0046
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigation needs mailbox access events (MailItemsAccessed) to scope what an attacker read, and logs for one year."
+question: "Which audit solution provides this?"
+options:
+  - { id: a, text: "Audit (Standard) with default retention" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "eDiscovery hold" }
+answer: [c]
+explanation:
+  correct: "Audit (Premium) adds longer retention and important events such as MailItemsAccessed for forensic investigations."
+  wrong:
+    a: "Default retention is shorter and lacks some intelligent events."
+    b: "On-premises AD."
+    d: "Preserves content, not audit events."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+    title: "Auditing solutions in Microsoft Purview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["audit (standard)", "audit (premium)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

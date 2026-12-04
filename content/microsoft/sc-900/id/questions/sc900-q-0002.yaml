@@ -1,0 +1,16 @@
+id: sc900-q-0002
+exam: sc-900
+lang: id
+scenario: "Tim keamanan memutuskan untuk mengevaluasi setiap permintaan akses menggunakan identitas, kesehatan perangkat, dan lokasi, alih-alih mempercayai apa pun di dalam jaringan perusahaan."
+question: "Prinsip Zero Trust manakah ini?"
+options:
+  - { id: a, text: "Verifikasi secara eksplisit" }
+  - { id: b, text: "Gunakan akses hak istimewa paling sedikit (least privilege)" }
+  - { id: c, text: "Asumsikan telah terjadi pembobolan (assume breach)" }
+  - { id: d, text: "Pertahanan berlapis (defense in depth)" }
+explanation:
+  correct: "Verifikasi secara eksplisit berarti selalu melakukan autentikasi dan otorisasi berdasarkan semua sinyal yang tersedia."
+  wrong:
+    b: "Hal itu membatasi apa yang diberikan, bukan cara permintaan diperiksa."
+    c: "Hal itu berfokus pada pembatasan radius ledakan dan deteksi."
+    d: "Strategi berlapis, bukan nama prinsip Zero Trust."

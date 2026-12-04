@@ -1,0 +1,16 @@
+id: aplus-q-0017
+exam: aplus
+lang: ja
+scenario: "天井のアクセスポイントと IP 電話機を、個別の電源アダプターなしで給電する必要があります。"
+question: "スイッチは何を提供する必要がありますか。"
+options:
+  - { id: a, text: "リンクアグリゲーション" }
+  - { id: b, text: "十分な合計電力バジェットを備えた Power over Ethernet (PoE)" }
+  - { id: c, text: "スパニングツリー" }
+  - { id: d, text: "ポートミラーリング" }
+explanation:
+  correct: "PoE はスイッチの電力バジェットの範囲内でデータケーブルを通じて電力を供給します。"
+  wrong:
+    a: "リンクを束ねます。"
+    c: "ループを防止します。"
+    d: "トラフィックを複製します。"

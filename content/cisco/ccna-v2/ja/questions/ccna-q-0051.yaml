@@ -1,0 +1,16 @@
+id: ccna-q-0051
+exam: ccna-v2
+lang: ja
+scenario: "攻撃者が偽の ARP 応答を送り、トラフィックをノート PC経由に迂回させています。"
+question: "これらを破棄するのはどの機能で、それは何に依存していますか。"
+options:
+  - { id: a, text: "ポートセキュリティ。スティッキー MAC に依存する" }
+  - { id: b, text: "RA ガード。Router Advertisement に依存する" }
+  - { id: c, text: "ストームコントロール。しきい値に依存する" }
+  - { id: d, text: "ダイナミック ARP インスペクション。DHCP スヌーピングのバインディングテーブルに依存する" }
+explanation:
+  correct: "DAI は信頼されていないポートの ARP パケットを、DHCP スヌーピングのバインディングと照合し、偽のものを破棄します。"
+  wrong:
+    a: "ポートセキュリティは MAC を制限しますが、ARP の内容は検証しません。"
+    b: "RA ガードは IPv6 の Router Advertisement 用です。"
+    c: "これは量を制限するもので、偽の内容は制限しません。"

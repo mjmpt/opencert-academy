@@ -1,0 +1,31 @@
+id: jn-q-0027
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer configures a backup default route through an LTE router that should be used only if the primary next hop fails."
+question: "What makes it a backup?"
+options:
+  - { id: a, text: "A higher preference value than the primary route, for example with qualified-next-hop preference 7" }
+  - { id: b, text: "A lower preference value than the primary" }
+  - { id: c, text: "Placing it in a routing instance" }
+  - { id: d, text: "Adding a firewall filter" }
+answer: [a]
+explanation:
+  correct: "A floating static route uses a higher preference so it becomes active only when the preferred route is gone."
+  wrong:
+    b: "That would make it preferred."
+    c: "That separates tables instead of providing backup."
+    d: "Filters do not choose routes."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring static routes (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["static route"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0154
+exam: aplus
+lang: ja
+scenario: "iPadの画面がどのアプリでも回転しません。"
+question: "最初に確認すべき項目は何ですか。"
+options:
+  - { id: a, text: "コントロールセンターの画面の向きのロック" }
+  - { id: b, text: "Wi-Fi設定" }
+  - { id: c, text: "バッテリーの状態" }
+  - { id: d, text: "カメラのアプリ権限" }
+explanation:
+  correct: "画面の向きのロックが有効になっていることが最も多い原因です。"
+  wrong:
+    b: "無関係です。"
+    c: "無関係です。"
+    d: "無関係です。"

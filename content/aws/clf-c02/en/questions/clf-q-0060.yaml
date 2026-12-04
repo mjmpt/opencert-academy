@@ -1,0 +1,31 @@
+id: clf-q-0060
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company stores customer files in Amazon S3. An auditor asks who is responsible for deciding whether a bucket can be read by the public."
+question: "Who is responsible?"
+options:
+  - { id: a, text: "AWS, because S3 is a managed service" }
+  - { id: b, text: "AWS and the customer equally" }
+  - { id: c, text: "The customer" }
+  - { id: d, text: "The auditor" }
+answer: [c]
+explanation:
+  correct: "Bucket policies and Block Public Access settings are customer configuration. Data and access to it always stay with the customer."
+  wrong:
+    a: "Managed services still leave access configuration to the customer."
+    b: "Access to customer data is a customer decision."
+    d: "Auditors review controls; they do not configure them."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html
+    title: "Shared responsibility model (AWS Risk and Compliance whitepaper)"
+    checked: 2026-11-24
+    expect: ["security in the cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

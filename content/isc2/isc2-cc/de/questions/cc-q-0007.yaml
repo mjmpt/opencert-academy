@@ -1,0 +1,16 @@
+id: cc-q-0007
+exam: isc2-cc
+lang: de
+scenario: "In einem Dokument heißt es: \"Passwörter für Unternehmenskonten müssen mindestens 15 Zeichen lang sein, und jedes Konto muss MFA über eine Authenticator-App verwenden.\""
+question: "Um welche Art von Dokument handelt es sich hier am wahrscheinlichsten?"
+options:
+  - { id: a, text: "Einen Standard" }
+  - { id: b, text: "Eine Leitlinie" }
+  - { id: c, text: "Ein Verfahren" }
+  - { id: d, text: "Eine Verordnung" }
+explanation:
+  correct: "Ein Standard legt konkrete, messbare und verbindliche Anforderungen fest, die eine Richtlinie unterstützen."
+  wrong:
+    b: "Leitlinien sind Empfehlungen; hier wird jedoch eine verbindliche Pflicht formuliert."
+    c: "Ein Verfahren enthält Schritt-für-Schritt-Anweisungen."
+    d: "Verordnungen stammen vom Gesetzgeber oder von Behörden, nicht vom Unternehmen selbst."

@@ -1,0 +1,16 @@
+id: cc-q-0099
+exam: isc2-cc
+lang: es
+scenario: "¿Qué dirección es una dirección IPv4 privada que no se enruta por internet?"
+question: "Seleccione la correcta."
+options:
+  - { id: a, text: "8.8.8.8" }
+  - { id: b, text: "172.20.5.10" }
+  - { id: c, text: "203.0.113.50" }
+  - { id: d, text: "151.101.1.69" }
+explanation:
+  correct: "172.16.0.0/12 es un rango privado, que incluye 172.20.x.x."
+  wrong:
+    a: "Es pública."
+    c: "Es un rango de documentación, no privado según RFC 1918."
+    d: "Es pública."

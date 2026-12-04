@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: ko
+scenario: "스크립트가 Blob 컨테이너에 있는 수백 장의 사진을 덮어썼습니다."
+question: "사전에 활성화되어 있었다면 이전 콘텐츠를 복원할 수 있게 하는 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Blob 버전 관리" }
+  - { id: b, text: "Archive 계층" }
+  - { id: c, text: "스토리지 방화벽" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "Blob 버전 관리는 Blob을 덮어쓸 때 이전 버전을 자동으로 보관합니다."
+  wrong:
+    b: "가격 계층입니다."
+    c: "네트워크 제어 기능입니다."
+    d: "파일 공유용 기능입니다."

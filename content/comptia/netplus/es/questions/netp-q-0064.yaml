@@ -1,0 +1,16 @@
+id: netp-q-0064
+exam: netplus
+lang: es
+scenario: "Los ingenieros necesitan ver qué hosts usan más ancho de banda en la WAN y por qué puertos, sin capturar el contenido de los paquetes."
+question: "¿Qué tecnología encaja?"
+options:
+  - { id: a, text: "Datos de flujo NetFlow o IPFIX" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "Traps de SNMP" }
+  - { id: d, text: "Captura completa de paquetes" }
+explanation:
+  correct: "Los registros de flujo resumen las conversaciones con direcciones, puertos y conteos de bytes."
+  wrong:
+    b: "Son mensajes de eventos."
+    c: "Son alertas de eventos."
+    d: "Captura el contenido del tráfico y usa más almacenamiento."

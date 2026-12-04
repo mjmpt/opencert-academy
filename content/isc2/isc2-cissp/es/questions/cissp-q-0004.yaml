@@ -1,0 +1,16 @@
+id: cissp-q-0004
+exam: isc2-cissp
+lang: es
+scenario: "Un hospital mantiene los registros de pacientes exactos y protegidos frente a cambios no autorizados, incluso por los administradores."
+question: "¿Qué propiedad es el foco principal?"
+options:
+  - { id: a, text: "Confidencialidad" }
+  - { id: b, text: "Disponibilidad" }
+  - { id: c, text: "Autenticidad" }
+  - { id: d, text: "Integridad" }
+explanation:
+  correct: "La integridad protege los datos frente a modificaciones no autorizadas o no detectadas."
+  wrong:
+    a: "Eso protege frente a la lectura no autorizada."
+    b: "Eso garantiza el acceso oportuno."
+    c: "Está relacionada, pero la propiedad que protege frente a los cambios es la integridad."

@@ -1,0 +1,16 @@
+id: ai901-q-0006
+exam: ai-901
+lang: es
+scenario: "Una aplicación debe responder preguntas sobre fotos que suben los clientes."
+question: "¿Qué tipo de modelo debe implementarse?"
+options:
+  - { id: a, text: "Un modelo de embeddings" }
+  - { id: b, text: "Un modelo de lenguaje pequeño solo de texto" }
+  - { id: c, text: "Un modelo multimodal con visión" }
+  - { id: d, text: "Un modelo de texto a voz" }
+explanation:
+  correct: "Los modelos multimodales aceptan imágenes en los prompts y pueden responder preguntas sobre ellas."
+  wrong:
+    a: "Los embeddings representan significado para búsqueda, no responden sobre imágenes."
+    b: "No puede leer imágenes."
+    d: "Produce audio a partir de texto."

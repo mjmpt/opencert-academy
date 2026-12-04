@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: fr
+scenario: "Une requête doit compter les échecs de connexion par compte sur la dernière journée et n'afficher que les comptes ayant plus de 50 échecs."
+question: "Quel modèle KQL convient ?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "Jointure avec DeviceInfo" }
+explanation:
+  correct: "summarize count() par compte regroupe les lignes, et le where qui suit filtre le nombre agrégé."
+  wrong:
+    a: "Renvoie n'importe quelles 50 lignes sans les compter."
+    c: "Trie les résultats sans compter les échecs."
+    d: "Joint les appareils sans compter les échecs."

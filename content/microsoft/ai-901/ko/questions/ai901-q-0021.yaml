@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: ko
+scenario: "팀은 에이전트용 클라이언트 애플리케이션을 만들고 있으며, 앱에 API 키를 저장하지 않으려고 합니다."
+question: "권장되는 인증 방식은 무엇입니까?"
+options:
+  - { id: a, text: "소스 코드에 키를 하드코딩하기" }
+  - { id: b, text: "역할 기반 접근 제어를 사용하는 Microsoft Entra ID 인증" }
+  - { id: c, text: "공개 저장소에 키 하나를 공유하기" }
+  - { id: d, text: "인증 비활성화하기" }
+explanation:
+  correct: "RBAC를 사용하는 Entra ID 인증은 오래 유효한 키를 없애고 접근 권한을 신원에 연결합니다."
+  wrong:
+    a: "안전하지 않습니다."
+    c: "안전하지 않습니다."
+    d: "허용되지 않습니다."

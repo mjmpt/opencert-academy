@@ -1,0 +1,16 @@
+id: aif-q-0076
+exam: aif-c01
+lang: es
+scenario: "Un agente de IA puede llamar a una herramienta que devuelve datos de contacto de pacientes. El equipo necesita reglas deterministas, fuera del código del agente, que permitan la llamada solo para pacientes de la agenda del propio solicitante."
+question: "¿Qué capacidad de AWS encaja?"
+options:
+  - { id: a, text: "Policy en Amazon Bedrock AgentCore con AgentCore Gateway" }
+  - { id: b, text: "Un prompt de sistema más estricto" }
+  - { id: c, text: "Inferencia por lotes de Amazon Bedrock" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Policy en AgentCore intercepta las llamadas a herramientas del agente mediante AgentCore Gateway y las evalúa frente a políticas Cedar antes de permitir el acceso."
+  wrong:
+    b: "Los prompts orientan al modelo, pero no son una aplicación determinista."
+    c: "La inferencia por lotes es un modo de procesamiento."
+    d: "Model Monitor vigila la calidad de los datos y del modelo."

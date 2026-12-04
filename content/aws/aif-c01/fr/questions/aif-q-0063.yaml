@@ -1,0 +1,16 @@
+id: aif-q-0063
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise dispose de 2 000 paires d'instructions et de réponses idéales rédigées dans son style maison, et souhaite que le modèle suive ce style."
+question: "Quelle méthode de personnalisation convient ?"
+options:
+  - { id: a, text: "Poursuite du pré-entraînement sur du texte non étiqueté" }
+  - { id: b, text: "Réglage fin supervisé (instruction tuning)" }
+  - { id: c, text: "Pré-entraînement à partir de zéro" }
+  - { id: d, text: "Génération augmentée par récupération (RAG)" }
+explanation:
+  correct: "Les paires de prompts et de réponses étiquetées servent au réglage fin supervisé, qui ajuste les poids du modèle pour produire le style souhaité."
+  wrong:
+    a: "Cette méthode approfondit les connaissances d'un domaine à partir de texte non étiqueté, et non le style de suivi d'instructions à partir de paires."
+    c: "Beaucoup trop coûteux pour un simple changement de style."
+    d: "Le RAG ajoute des connaissances au moment de la requête. Il n'entraîne pas un style cohérent."

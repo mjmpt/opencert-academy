@@ -1,0 +1,16 @@
+id: dva-q-0063
+exam: dva-c02
+lang: ja
+scenario: "インスタンスが4台ある Elastic Beanstalk 環境を、ダウンタイムなし、キャパシティを減らさず、追加コストを最小限にしてデプロイする必要があります。"
+question: "どのデプロイポリシーが適合しますか？"
+options:
+  - { id: a, text: "Rolling with additional batch" }
+  - { id: b, text: "All at once" }
+  - { id: c, text: "Rolling" }
+  - { id: d, text: "Immutable" }
+explanation:
+  correct: "Rolling with additional batch は追加のバッチを1つ先に起動するため、ローリング更新の間もフルキャパシティを維持します。"
+  wrong:
+    b: "ダウンタイムが発生します。"
+    c: "デプロイ中にキャパシティが下がります。"
+    d: "キャパシティは維持されますが、新しいインスタンスを丸ごと起動するため、コストが高くなります。"

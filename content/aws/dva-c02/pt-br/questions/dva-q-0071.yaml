@@ -1,0 +1,16 @@
+id: dva-q-0071
+exam: dva-c02
+lang: pt-br
+scenario: "Um desenvolvedor adiciona userId como dimensão de métrica para um serviço com muito tráfego e milhões de usuários."
+question: "Qual é o principal problema?"
+options:
+  - { id: a, text: "Dimensões não podem armazenar strings" }
+  - { id: b, text: "A métrica passa a ter alta resolução" }
+  - { id: c, text: "Cada usuário cria uma métrica separada, o que aumenta o custo e torna os dashboards inutilizáveis" }
+  - { id: d, text: "O CloudWatch rejeita mais de uma dimensão" }
+explanation:
+  correct: "Cada combinação única de dimensões é uma métrica própria. Mantenha valores de alta cardinalidade em logs ou em anotações de trace."
+  wrong:
+    a: "Podem armazenar."
+    b: "A resolução é uma configuração separada."
+    d: "São permitidas até 30 dimensões."

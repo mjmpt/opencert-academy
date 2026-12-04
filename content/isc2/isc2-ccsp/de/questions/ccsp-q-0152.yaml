@@ -1,0 +1,16 @@
+id: ccsp-q-0152
+exam: isc2-ccsp
+lang: de
+scenario: "Der Vertrag einer regulierten Bank mit einem SaaS-Anbieter bietet keine Möglichkeit, die Kontrollen des Anbieters zu überprüfen."
+question: "Welche Klausel sollte verhandelt werden?"
+options:
+  - { id: a, text: "Ein Prüfrecht (Right to Audit), erfüllt durch Vor-Ort-Audits oder unabhängige Berichte" }
+  - { id: b, text: "Eine Marketingklausel" }
+  - { id: c, text: "Ein niedrigerer Preis" }
+  - { id: d, text: "Automatische Vertragsverlängerung" }
+explanation:
+  correct: "Prüfrechtsklauseln geben dem Kunden und seinen Aufsichtsbehörden eine Möglichkeit, Kontrollen zu verifizieren."
+  wrong:
+    b: "Nicht relevant."
+    c: "Bietet keine Prüfsicherheit."
+    d: "Erhöht den Lock-in."

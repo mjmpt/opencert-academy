@@ -1,0 +1,31 @@
+id: az104-q-0056
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A storage account must be reachable only through a private IP from the VNet and from on-premises over VPN, with public access disabled."
+question: "What should be used?"
+options:
+  - { id: a, text: "A service endpoint" }
+  - { id: b, text: "A private endpoint with a Private DNS zone" }
+  - { id: c, text: "A NAT gateway" }
+  - { id: d, text: "An application security group" }
+answer: [b]
+explanation:
+  correct: "Private endpoints give a private IP and allow disabling public access."
+  wrong:
+    a: "Uses the public endpoint and does not serve on-premises by default."
+    c: "Outbound internet only."
+    d: "Groups NICs for NSG rules."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    title: "What is a private endpoint? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["private endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

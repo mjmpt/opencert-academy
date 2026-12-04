@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: de
+scenario: "Bestellungen müssen je Kunde in der richtigen Reihenfolge verarbeitet werden, mit Erkennung von Duplikaten und Dead-Lettering."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "Azure Service Bus mit Sitzungen" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Service-Bus-Sitzungen ermöglichen die geordnete Verarbeitung je Schlüssel, mit Erkennung von Duplikaten und Dead-Letter-Warteschlangen."
+  wrong:
+    b: "Ereignisrouting ohne geordnete Sitzungen je Schlüssel."
+    c: "Keine Sitzungen und keine Erkennung von Duplikaten."
+    d: "Streaming, ohne Dead-Lettering je Nachricht."

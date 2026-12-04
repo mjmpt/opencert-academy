@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: pt-br
+scenario: "Um gerente de conformidade quer acompanhar requisitos de proteção de dados, atribuir ações a responsáveis e ver o progresso como uma pontuação."
+question: "Qual ferramenta atende?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "O Compliance Manager usa avaliações, ações de melhoria e uma pontuação de conformidade."
+  wrong:
+    a: "Fraquezas dos dispositivos."
+    b: "Políticas de firewall."
+    d: "Risco de identidade."

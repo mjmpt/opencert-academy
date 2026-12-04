@@ -1,0 +1,16 @@
+id: clf-q-0039
+exam: clf-c02
+lang: ja
+scenario: "異なるアベイラビリティゾーンにある10台のLinux Webサーバーが、同じファイルセットを同時に読み書きする必要があります。"
+question: "適したストレージサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon EBS" }
+  - { id: b, text: "EC2インスタンスストア" }
+  - { id: c, text: "Amazon S3 Glacier Flexible Retrieval" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "Amazon EFSは、複数のAZにまたがる多数のLinuxインスタンスから同時にマウントできる共有ファイルシステム (NFS) です。"
+  wrong:
+    a: "EBSボリュームは、通常1つのAZ内の単一インスタンスにアタッチするブロックディスクです。"
+    b: "インスタンスストアは、単一ホストにローカルな一時ディスクです。"
+    c: "Glacier Flexible Retrievalはアーカイブストレージであり、マウント可能なファイルシステムではありません。"

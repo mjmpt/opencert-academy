@@ -1,0 +1,16 @@
+id: cissp-q-0120
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa quiere un conjunto estándar de requisitos de seguridad con el que verificar sus aplicaciones web, ajustado según el riesgo."
+question: "¿Qué recurso encaja?"
+options:
+  - { id: a, text: "Solo el OWASP Top 10" }
+  - { id: b, text: "ISO 9001" }
+  - { id: c, text: "OWASP ASVS" }
+  - { id: d, text: "Niveles de RAID" }
+explanation:
+  correct: "ASVS define requisitos verificables en niveles ajustados al riesgo de la aplicación."
+  wrong:
+    a: "Es una lista de concienciación sobre riesgos."
+    b: "Es una norma de gestión de la calidad."
+    d: "Son niveles de almacenamiento."

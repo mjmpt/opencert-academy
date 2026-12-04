@@ -1,0 +1,16 @@
+id: aplus-q-0099
+exam: aplus
+lang: ja
+scenario: "ユーザーがパスワードの代わりに顔認証でサインインしたいと考えています。"
+question: "この設定はどこで行いますか。"
+options:
+  - { id: a, text: "時刻と言語" }
+  - { id: b, text: "個人用設定" }
+  - { id: c, text: "ネットワークとインターネット" }
+  - { id: d, text: "アカウント > サインイン オプション > 顔認識 (Windows Hello)" }
+explanation:
+  correct: "Windows Hello の顔認識サインインには、対応したIRカメラが必要です。"
+  wrong:
+    a: "無関係です。"
+    b: "外観の設定です。"
+    c: "無関係です。"

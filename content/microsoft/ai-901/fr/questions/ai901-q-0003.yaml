@@ -1,0 +1,16 @@
+id: ai901-q-0003
+exam: ai-901
+lang: fr
+scenario: "Une entreprise désigne un responsable pour son outil d'IA de recrutement, conserve des journaux d'audit et permet aux candidats de contester les décisions devant un jury humain."
+question: "Quel principe ces mesures traitent-elles principalement ?"
+options:
+  - { id: a, text: "Responsabilité" }
+  - { id: b, text: "Inclusion" }
+  - { id: c, text: "Fiabilité et sécurité" }
+  - { id: d, text: "Transparence" }
+explanation:
+  correct: "La responsabilité signifie que des personnes répondent des systèmes d'IA et de leurs résultats, avec une supervision et des voies de recours."
+  wrong:
+    b: "L'inclusion consiste à concevoir pour tous les utilisateurs."
+    c: "Cela concerne un comportement constant et sûr."
+    d: "Les explications servent la transparence ; la désignation d'un responsable et les recours relèvent de la responsabilité."

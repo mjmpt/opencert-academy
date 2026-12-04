@@ -1,0 +1,16 @@
+id: saa-q-0032
+exam: saa-c03
+lang: zh-hant
+scenario: "一款使用 UDP 通訊協定的多人連線遊戲在兩個區域中執行。玩家需要靜態 IP 位址，以及自動容錯移轉至健康區域的能力。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 簡單路由" }
+  - { id: d, text: "VPC 對等互連（VPC peering）" }
+explanation:
+  correct: "Global Accelerator 提供靜態任播（anycast）IP，並透過 AWS 網路將 TCP 與 UDP 流量路由至健康的端點。"
+  wrong:
+    a: "CloudFront 用於 HTTP 內容傳遞與快取。"
+    c: "不具備基於健康的容錯移轉，也沒有靜態任播 IP。"
+    d: "對等互連用於連接 VPC，而非連接終端使用者。"

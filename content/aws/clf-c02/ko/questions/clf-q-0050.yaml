@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: ko
+scenario: "한 회사는 AWS 계정 12개를 운영하며, 청구서도 12개를 받습니다. 재무팀은 청구서 하나와 볼륨 가격을 위한 합산 사용량의 혜택을 원합니다."
+question: "회사는 무엇을 설정해야 합니까?"
+options:
+  - { id: a, text: "통합 결제를 사용하는 AWS Organizations" }
+  - { id: b, text: "각 계정의 비용 할당 태그" }
+  - { id: c, text: "계정마다 하나씩 있는 AWS Budget" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "AWS Organizations의 통합 결제는 모든 멤버 계정에 대해 청구서 하나를 제공하고, 볼륨 가격 계층을 위해 그들의 사용량을 합산합니다."
+  wrong:
+    b: "태그는 비용을 나누는 데 도움이 되지만, 청구서를 합치지는 않습니다."
+    c: "Budget은 지출에 대해 알림을 보낼 뿐, 청구서를 합치지는 않습니다."
+    d: "Identity Center는 로그인을 관리하며, 결제를 관리하지 않습니다."

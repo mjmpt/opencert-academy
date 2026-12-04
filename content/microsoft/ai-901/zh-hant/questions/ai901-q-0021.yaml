@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: zh-hant
+scenario: "團隊為其代理程式開發用戶端應用程式，並希望避免在應用程式中儲存 API 金鑰。"
+question: "建議採用哪一種驗證方式？"
+options:
+  - { id: a, text: "將金鑰寫死在原始碼中" }
+  - { id: b, text: "Microsoft Entra ID 驗證，搭配角色型存取控制" }
+  - { id: c, text: "在公開儲存庫中共用一組金鑰" }
+  - { id: d, text: "停用驗證" }
+explanation:
+  correct: "Entra ID 驗證搭配 RBAC，可避免長期有效的金鑰，並將存取權限綁定到身分。"
+  wrong:
+    a: "不安全。"
+    c: "不安全。"
+    d: "不可接受。"

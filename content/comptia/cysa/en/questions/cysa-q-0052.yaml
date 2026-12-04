@@ -1,0 +1,31 @@
+id: cysa-q-0052
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user account logs in from two countries 20 minutes apart."
+question: "What is this indicator called?"
+options:
+  - { id: a, text: "Impossible travel" }
+  - { id: b, text: "Privilege escalation" }
+  - { id: c, text: "Data exfiltration" }
+  - { id: d, text: "Port scanning" }
+answer: [a]
+explanation:
+  correct: "Logins from distant locations in an impossible time frame suggest credential misuse."
+  wrong:
+    b: "A different behavior."
+    c: "Not shown."
+    d: "Not shown."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

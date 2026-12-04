@@ -1,0 +1,16 @@
+id: ccna-q-0013
+exam: ccna-v2
+lang: ja
+scenario: "Wi-Fi に接続している Windows のノート PC は、接続済みと表示されますが、社内サーバに到達できません。他のユーザーは問題ありません。"
+question: "使用中の SSID、帯域、認証方式をすぐに表示するコマンドはどれですか。"
+options:
+  - { id: a, text: "ipconfig /flushdns" }
+  - { id: b, text: "tracert" }
+  - { id: c, text: "nslookup" }
+  - { id: d, text: "netsh wlan show interfaces" }
+explanation:
+  correct: "netsh wlan show interfaces は、接続している SSID、無線の種類、チャネル、信号強度、認証方式を表示します。ゲストネットワークなど、誤った SSID に接続していることが分かります。"
+  wrong:
+    a: "これは DNS キャッシュを消去します。"
+    b: "これは経路を表示するもので、Wi-Fi の詳細は表示しません。"
+    c: "これは DNS を検査します。"

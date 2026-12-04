@@ -1,0 +1,16 @@
+id: dva-q-0005
+exam: dva-c02
+lang: es
+scenario: "Un flujo de trabajo debe cobrar con tarjeta, reservar existencias y enviar una confirmación, con reintentos por paso y un reembolso compensatorio si falla la reserva de existencias. El equipo quiere ver el estado de cada ejecución."
+question: "¿Qué servicio encaja mejor?"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "AWS Step Functions" }
+  - { id: c, text: "Amazon Kinesis Data Streams" }
+  - { id: d, text: "Una única función de Lambda con llamadas a sleep" }
+explanation:
+  correct: "Las máquinas de estado de Step Functions modelan pasos, reintentos, captura de errores y compensación, y muestran el historial de cada ejecución."
+  wrong:
+    a: "Entrega mensajes, pero no hace seguimiento del estado de varios pasos ni de la compensación."
+    c: "Está diseñado para flujos de datos ordenados, no para orquestación."
+    d: "Alcanza los tiempos de espera, paga por el tiempo inactivo y oculta el estado."

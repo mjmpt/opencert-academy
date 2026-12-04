@@ -1,0 +1,16 @@
+id: ace-q-0035
+exam: gcp-ace
+lang: ja
+scenario: "あるチームが VM のメモリ使用量に対するアラートを設定したいと考えていますが、Cloud Monitoring にそのメトリクスが表示されません。"
+question: "何が不足していますか。"
+options:
+  - { id: a, text: "ログ シンク" }
+  - { id: b, text: "予算" }
+  - { id: c, text: "VM にインストールされた Ops Agent" }
+  - { id: d, text: "Shared VPC" }
+explanation:
+  correct: "ゲスト OS 内のメモリやディスク使用量には Ops Agent が必要です。Compute Engine はデフォルトでハイパーバイザー レベルのメトリクスのみを報告します。"
+  wrong:
+    a: "シンクはログをルーティングするものです。"
+    b: "予算はコストを追跡するものです。"
+    d: "メトリクスとは無関係です。"

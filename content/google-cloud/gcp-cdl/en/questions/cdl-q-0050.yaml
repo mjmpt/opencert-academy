@@ -1,0 +1,31 @@
+id: cdl-q-0050
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data team stores billions of raw clickstream events, images and log files cheaply so data scientists can explore them later."
+question: "Which store fits this purpose?"
+options:
+  - { id: a, text: "An operational database" }
+  - { id: b, text: "A data lake" }
+  - { id: c, text: "A spreadsheet" }
+  - { id: d, text: "A BI dashboard" }
+answer: [b]
+explanation:
+  correct: "A data lake keeps large amounts of raw data of any type in native format at low cost for later processing."
+  wrong:
+    a: "Databases serve current app transactions, not cheap raw storage of any type."
+    c: "Not suitable for billions of records or images."
+    d: "Dashboards display data; they do not store raw data."
+sources:
+  - url: https://cloud.google.com/learn/what-is-a-data-lake
+    title: "What is a data lake? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["data lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: ko
+scenario: "공개 웹사이트가 SQL 삽입과 크로스 사이트 스크립팅 시도에 직면합니다."
+question: "HTTP 계층에서 이를 차단하도록 설계된 Azure 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "네트워크 보안 그룹" }
+  - { id: c, text: "Application Gateway 또는 Front Door의 Web Application Firewall" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "WAF는 일반적인 웹 공격에 대비하는 관리형 규칙을 사용합니다."
+  wrong:
+    a: "볼륨 및 프로토콜 플러드 공격을 막습니다."
+    b: "3계층 및 4계층 필터링입니다."
+    d: "관리자 접근을 위한 서비스입니다."

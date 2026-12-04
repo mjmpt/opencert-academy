@@ -1,0 +1,31 @@
+id: az104-q-0026
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team has a working ARM template in JSON and wants to maintain it in Bicep."
+question: "Which command converts it?"
+options:
+  - { id: a, text: "az bicep build" }
+  - { id: b, text: "az deployment group what-if" }
+  - { id: c, text: "az bicep decompile" }
+  - { id: d, text: "az group export" }
+answer: [c]
+explanation:
+  correct: "Decompiling converts ARM JSON to a Bicep file as a starting point."
+  wrong:
+    a: "Converts Bicep to JSON."
+    b: "Previews changes."
+    d: "Exports existing resources."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/decompile
+    title: "Decompile ARM template JSON to Bicep (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["decompile"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

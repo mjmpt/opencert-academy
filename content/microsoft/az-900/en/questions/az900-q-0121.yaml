@@ -1,0 +1,31 @@
+id: az900-q-0121
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An admin wants a free desktop app to browse blob containers and upload a folder with a GUI."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure Migrate" }
+answer: [c]
+explanation:
+  correct: "Storage Explorer is a graphical tool for managing storage data."
+  wrong:
+    a: "Command line."
+    b: "Server sync."
+    d: "Workload migration."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
+    title: "Describe Azure storage services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

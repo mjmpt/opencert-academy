@@ -1,0 +1,31 @@
+id: aplus-q-0028
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Mail from a company's new domain goes to recipients' spam folders."
+question: "Which DNS records should be added?"
+options:
+  - { id: a, text: "CNAME for www" }
+  - { id: b, text: "AAAA" }
+  - { id: c, text: "PTR for the web server" }
+  - { id: d, text: "TXT records for SPF, DKIM and DMARC" }
+answer: [d]
+explanation:
+  correct: "SPF, DKIM and DMARC in TXT records help receivers trust the domain's mail."
+  wrong:
+    a: "Website alias."
+    b: "IPv6 address."
+    c: "Reverse lookup for one host."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1034
+    title: "RFC 1034 Domain Names: Concepts and Facilities"
+    checked: 2026-11-24
+    expect: ["domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

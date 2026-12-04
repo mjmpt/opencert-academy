@@ -1,0 +1,16 @@
+id: az900-q-0066
+exam: az-900
+lang: de
+scenario: "Eine Bank hält Kernsysteme in ihrem eigenen Rechenzentrum vor und betreibt ihre öffentliche Website in Azure, wobei beide verbunden sind."
+question: "Um welches Cloud-Modell handelt es sich hierbei?"
+options:
+  - { id: a, text: "Hybrid-Cloud" }
+  - { id: b, text: "Nur Public Cloud" }
+  - { id: c, text: "Nur Private Cloud" }
+  - { id: d, text: "Community-Cloud" }
+explanation:
+  correct: "Eine Hybrid-Cloud kombiniert öffentliche und private Umgebungen, die zusammenarbeiten."
+  wrong:
+    b: "Ein Teil des Bestands befindet sich lokal (on-premises)."
+    c: "Die Website wird in einer Public Cloud betrieben."
+    d: "Gemeinsam genutzt von Organisationen mit gleichen Anforderungen, hier nicht beschrieben."

@@ -1,0 +1,19 @@
+id: az900-q-0037
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan retail memiliki 12 tim yang masing-masing menyebarkan sumber daya di Azure. Manajer keamanan ingin setiap akun penyimpanan baru memblokir akses publik dan setiap VM dibuat dari pengaturan yang disetujui, tanpa memeriksa setiap penyebaran secara manual.
+question: >
+  Manfaat cloud manakah yang mengatasi kebutuhan ini?
+options:
+  - { id: a, text: "Security and governance, melalui template dan kebijakan yang diterapkan di mana-mana" }
+  - { id: b, text: "High availability, melalui availability zones" }
+  - { id: c, text: "Scalability, melalui scale sets" }
+  - { id: d, text: "Model berbasis konsumsi, melalui penetapan harga pay-as-you-go" }
+explanation:
+  correct: >
+    Cloud memungkinkan Anda menentukan standar sekali dan menerapkannya pada setiap penyebaran. Template menyebarkan sumber daya dengan cara yang sama setiap saat, dan kebijakan memblokir atau melaporkan pengaturan yang melanggar aturan perusahaan.
+  wrong:
+    b: Availability zones menjaga layanan tetap berjalan melalui kegagalan pusat data. Zona tersebut tidak menegakkan pengaturan.
+    c: Scale sets menambah dan menghapus instans VM. Scale sets tidak memeriksa apakah pengaturan mengikuti aturan perusahaan.
+    d: Pay-as-you-go mengubah cara Anda membayar, bukan apakah penyebaran memenuhi standar keamanan.

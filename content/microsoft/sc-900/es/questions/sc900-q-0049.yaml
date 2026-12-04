@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: es
+scenario: "Una empresa usa un servicio de correo SaaS."
+question: "¿Qué responsabilidad queda siempre en manos del cliente?"
+options:
+  - { id: a, text: "La seguridad física del centro de datos" }
+  - { id: b, text: "Las cuentas, las identidades y los datos guardados en el servicio" }
+  - { id: c, text: "Aplicar parches a los servidores de correo" }
+  - { id: d, text: "Los controles de red en el centro de datos del proveedor" }
+explanation:
+  correct: "El cliente siempre es dueño de la información, los dispositivos y las identidades."
+  wrong:
+    a: "Responsabilidad del proveedor."
+    c: "Responsabilidad del proveedor en SaaS."
+    d: "Responsabilidad del proveedor."

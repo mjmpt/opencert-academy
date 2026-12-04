@@ -1,0 +1,16 @@
+id: cissp-q-0056
+exam: isc2-cissp
+lang: zh-hans
+scenario: "测试人员确认系统符合其规格。随后，用户确认系统满足其业务需要。"
+question: "这两项活动分别是什么？"
+options:
+  - { id: a, text: "先确认，后验证" }
+  - { id: b, text: "先认证，后鉴定" }
+  - { id: c, text: "先集成，后移交" }
+  - { id: d, text: "先验证，后确认" }
+explanation:
+  correct: "验证检查系统是否正确构建；确认检查系统是否为正确的系统。"
+  wrong:
+    a: "顺序颠倒了。"
+    b: "这是两个不同的概念。"
+    c: "这是两个不同的阶段。"

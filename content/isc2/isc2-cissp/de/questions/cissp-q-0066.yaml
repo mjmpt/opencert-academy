@@ -1,0 +1,16 @@
+id: cissp-q-0066
+exam: isc2-cissp
+lang: de
+scenario: "Eine Anmeldung erfordert ein Passwort und eine Sicherheitsfrage."
+question: "Handelt es sich um Multi-Faktor-Authentifizierung?"
+options:
+  - { id: a, text: "Ja, weil es zwei Schritte gibt" }
+  - { id: b, text: "Ja, sofern die Antwort lang ist" }
+  - { id: c, text: "Nein, beides gehört zur Kategorie Wissen (something you know)" }
+  - { id: d, text: "Nein, weil Sicherheitsfragen Biometrie sind" }
+explanation:
+  correct: "MFA erfordert Faktoren aus unterschiedlichen Kategorien: Wissen, Besitz, Inhärenz."
+  wrong:
+    a: "Schritte sind keine Faktoren."
+    b: "Die Länge ändert die Faktorkategorie nicht."
+    d: "Sie sind Wissen."

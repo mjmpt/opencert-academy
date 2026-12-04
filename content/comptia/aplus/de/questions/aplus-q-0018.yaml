@@ -1,0 +1,16 @@
+id: aplus-q-0018
+exam: aplus
+lang: de
+scenario: "Eine Klinik möchte Gast-WLAN, Kameras und Mitarbeiter-PCs über einen einzigen Switch in separaten logischen Netzwerken halten."
+question: "Welches Feature wird benötigt?"
+options:
+  - { id: a, text: "Ein unmanaged Switch" }
+  - { id: b, text: "Ein Hub" }
+  - { id: c, text: "VLANs auf einem managed Switch" }
+  - { id: d, text: "Ein längeres Kabel" }
+explanation:
+  correct: "IEEE 802.1Q-VLANs teilen einen managed Switch in separate Broadcast-Domänen auf."
+  wrong:
+    a: "Keine VLAN-Unterstützung."
+    b: "Keine Trennung."
+    d: "Nicht relevant."

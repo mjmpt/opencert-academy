@@ -1,0 +1,16 @@
+id: cc-q-0058
+exam: isc2-cc
+lang: de
+scenario: "Für einen Dateiserver gibt es keine Backups. Ransomware ist in der Branche weit verbreitet."
+question: "Was stellt das fehlende Backup im Risikomanagement dar?"
+options:
+  - { id: a, text: "Eine Schwachstelle" }
+  - { id: b, text: "Eine Bedrohung" }
+  - { id: c, text: "Ein Asset" }
+  - { id: d, text: "Eine Kontrolle" }
+explanation:
+  correct: "Eine Schwachstelle ist eine Schwäche, die eine Bedrohung ausnutzen kann."
+  wrong:
+    b: "Ransomware ist die Bedrohung."
+    c: "Der Server und die Daten sind die Assets."
+    d: "Es handelt sich um das Fehlen einer Kontrolle."

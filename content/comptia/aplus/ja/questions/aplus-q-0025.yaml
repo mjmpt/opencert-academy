@@ -1,0 +1,16 @@
+id: aplus-q-0025
+exam: aplus
+lang: ja
+scenario: "小規模オフィスが、自宅から社内の NAS にリモートアクセスしたいと考えています。"
+question: "最も安全な方法はどれですか。"
+options:
+  - { id: a, text: "ルーターから NAS へ TCP 443 をポートフォワードする" }
+  - { id: b, text: "MFA を有効にした VPN でオフィスネットワークへ接続する" }
+  - { id: c, text: "NAS をルーターの DMZ に配置する" }
+  - { id: d, text: "UPnP をオンにする" }
+explanation:
+  correct: "VPN を使用することで、NAS を直接インターネットに公開せずに済みます。"
+  wrong:
+    a: "NAS をインターネットに公開してしまいます。"
+    c: "すべてのポートを公開してしまいます。"
+    d: "デバイスが独自にポートを開放できるようになってしまいます。"

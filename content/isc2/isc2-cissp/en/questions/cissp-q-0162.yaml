@@ -1,0 +1,31 @@
+id: cissp-q-0162
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor wants assurance about a cloud provider's controls over a twelve-month period, not just on one day."
+question: "Which report should be requested?"
+options:
+  - { id: a, text: "A SOC 2 Type II report" }
+  - { id: b, text: "A SOC 2 Type I report" }
+  - { id: c, text: "A SOC 1 Type I report" }
+  - { id: d, text: "The provider's marketing white paper" }
+answer: [a]
+explanation:
+  correct: "A Type II report tests the operating effectiveness of controls over a period. Type I describes design at a point in time."
+  wrong:
+    b: "Point in time only."
+    c: "Financial controls at a point in time."
+    d: "Not independent assurance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-11-26
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

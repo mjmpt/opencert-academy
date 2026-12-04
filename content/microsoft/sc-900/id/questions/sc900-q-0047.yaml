@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: id
+scenario: "Tim pengadaan memerlukan laporan SOC 2 terbaru Microsoft untuk Microsoft 365 guna menyetujuinya sebagai pemasok."
+question: "Di mana mereka harus mencarinya?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal mempublikasikan laporan audit dan sertifikasi Microsoft."
+  wrong:
+    b: "Sebuah SIEM."
+    c: "Sebuah CASB."
+    d: "Akses VM yang aman."

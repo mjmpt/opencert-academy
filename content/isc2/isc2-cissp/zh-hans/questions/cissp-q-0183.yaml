@@ -1,0 +1,16 @@
+id: cissp-q-0183
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在发布前，构建流水线会将每个第三方库与已知漏洞数据库及许可证规则进行核对。"
+question: "这属于哪种工具类型？"
+options:
+  - { id: a, text: "静态应用安全测试" }
+  - { id: b, text: "动态应用安全测试" }
+  - { id: c, text: "软件成分分析" }
+  - { id: d, text: "模糊测试" }
+explanation:
+  correct: "SCA 对开源和第三方组件进行盘点，并标记已知漏洞和许可证问题。"
+  wrong:
+    a: "分析的是您自己的源代码。"
+    b: "测试的是正在运行的应用程序。"
+    d: "发送格式错误的输入。"

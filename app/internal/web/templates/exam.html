@@ -1,0 +1,158 @@
+{{define "mainclass"}}full{{end}}
+{{define "content"}}{{$e := .D.exam}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$pct := pct .D.doneCount $total}}
+<section class="feature course-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="{{.L "/"}}">{{.T "site.home"}}</a><span>/</span><a href="{{.L "/"}}#catalog">{{.T "nav.exams"}}</a><span>/</span><span>{{if known $e.Code}}{{$e.Code}}{{else}}{{$e.Name}}{{end}}</span></nav>
+    <div class="course-top">
+      <div>
+        {{$info := .D.info}}
+        <p class="eyebrow">{{$e.Vendor}} · {{$info.Level}}</p>
+        <h1>{{$e.Name}}</h1>
+        <p class="lead"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Summary}}</p>
+        {{if $info.Audience}}<p class="muted"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Audience}}</p>{{end}}
+        <ul class="chips">
+          {{if $total}}<li>{{template "icon" "layers"}}{{.TN "course.modules" $c.ModuleCount}}</li>
+          <li>{{template "icon" "book"}}{{.TN "home.lessons" $total}}</li>
+          <li>{{template "icon" "clock"}}{{.T "course.total_min" $c.Minutes}}</li>{{end}}
+          {{if .D.pool}}<li>{{template "icon" "check"}}{{.T "home.questions" .D.pool}}</li>{{end}}
+          {{if $e.DurationMinutes.Int}}<li>{{template "icon" "timer"}}{{.T "course.exam_time" $e.DurationMinutes.Int}}</li>{{end}}
+          <li>{{template "icon" "globe"}}{{.T "home.exam_langs" (len $e.ExamLanguages)}}</li>
+          {{if and $total .D.courseLangs}}<li class="clangs">{{template "icon" "feather"}}{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="/setlang?to={{$l}}&amp;next={{$.Path}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</li>{{end}}
+        </ul>
+      </div>
+      <div class="course-card">
+        {{if $total}}
+          <div class="prog">
+            <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="val" cx="18" cy="18" r="15.9155" stroke-dasharray="{{$pct}} 100"/></svg><span>{{$pct}}%</span></div>
+            <div><b>{{.T "course.progress"}}</b><p class="muted small">{{.T "course.done_of" .D.doneCount $total}}</p></div>
+          </div>
+          {{with .D.continue}}
+            <p class="next">{{if $.D.doneCount}}{{$.T "course.continue_with"}}{{else}}{{$.T "course.start_with"}}{{end}}<b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></p>
+            <a class="btn" href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "icon" "play"}}{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</a>
+          {{else}}
+            <p class="next" id="done"><b>{{.T "course.all_done"}}</b>{{.T "course.all_done_p"}}</p>
+            {{if .User}}{{template "studyaid" .}}{{end}}
+          {{end}}
+          {{if not .User}}<p class="muted small">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
+        {{else}}
+          <p class="next"><b>{{.T "home.soon"}}</b>{{.T "course.soon_p"}}</p>
+        {{end}}
+        {{if .D.pool}}<a class="btn ghost" href="#practice">{{template "icon" "timer"}}{{.T "exam.practice"}}</a>{{end}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap course-body">
+  <div>
+    {{with .D.info.Intro}}{{$in := .}}
+    <section class="intro-box" id="intro">
+      <h2>{{$.T "intro.h"}}</h2>
+      {{if .Goal}}<p class="intro-goal"><b>{{$.T "intro.goal"}}</b> <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Goal}}</span></p>{{end}}
+      {{if .HTML}}<h3>{{$.T "intro.expect"}}</h3><div class="prose"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.HTML}}</div>{{end}}
+      {{if .Topics}}<h3>{{$.T "intro.topics"}}</h3><ul class="intro-topics"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{range .Topics}}<li>{{template "icon" "check"}}<span>{{.}}</span></li>{{end}}</ul>{{end}}
+      {{if .Sources}}<p class="muted small">{{$.T "intro.source"}} {{range $i, $s := .Sources}}{{if $i}} · {{end}}<a href="{{$s.URL}}" rel="noopener noreferrer" target="_blank"{{if ne $in.Lang $.Lang}} lang="{{htmllang $in.Lang}}" dir="{{langdir $in.Lang}}"{{end}}>{{$s.Title}}</a>{{end}}</p>{{end}}
+      {{if ne .Lang $.Lang}}<p class="muted small">{{$.T "intro.english"}}</p>{{end}}
+    </section>
+    {{end}}
+    <section class="learn-box">
+      <h2>{{.T "course.learn_h"}}</h2>
+      <ul class="learn-grid">{{range $e.Domains}}{{range .Objectives}}<li>{{template "icon" "check"}}<span>{{.Name}}</span></li>{{end}}{{end}}</ul>
+      <div class="dweights">
+        {{range $e.Domains}}<div><span>{{.Name}}</span>{{if known .Weight}}<b>{{.Weight}}</b>{{end}}{{if .WeightValue}}<svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="100" height="4"/><rect class="fg" width="{{printf "%.0f" .WeightValue}}" height="4"/></svg>{{end}}</div>{{end}}
+      </div>
+    </section>
+
+    <div class="curr-head"><h2>{{.T "course.content"}}</h2><p>{{.T "course.content_meta" (len $c.Sections) $c.ModuleCount $total $c.Minutes}}</p></div>
+    {{range $c.Sections}}
+    <section class="sec">
+      <div class="sec-head"><span class="sec-num">{{.Number}}</span><div><h3>{{.Domain.Name}}</h3><p>{{if known .Domain.Weight}}{{$.T "course.weight" .Domain.Weight}} · {{end}}{{$.TN "home.lessons" .Lessons}}{{if .Minutes}} · {{$.T "course.min" .Minutes}}{{end}}</p></div></div>
+      {{range $mi, $m := .Modules}}
+      <details class="mod{{if not .Lessons}} empty{{end}}" {{if .Lessons}}open{{end}}>
+        <summary>
+          <span class="mnum">{{.Number}}</span>
+          <span class="mt"><b>{{.Name}}</b><span>{{if .Lessons}}{{$.TN "home.lessons" (len .Lessons)}} · {{$.T "course.min" .Minutes}}{{else}}{{$.T "course.module_soon"}}{{end}}</span></span>
+          <span class="chev">{{template "icon" "arrow"}}</span>
+        </summary>
+        {{if .Lessons}}
+        <ol class="lrows">
+          {{range .Lessons}}
+          <li class="lrow{{if index $done .ID}} done{{end}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
+            <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{else}}{{template "icon" "play"}}{{end}}</span>
+            <span class="lt"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if .Summary}}<small>{{.Summary}}</small>{{end}}</span>
+            <span class="lm">{{if $c.HasCheckpoint .ID}}<em class="cp">{{$.T "lesson.kc_title"}}</em> · {{end}}{{$.T "course.min" .Minutes}}</span>
+          </a></li>
+          {{end}}
+        </ol>
+        {{end}}
+        {{if .Skills}}<details class="skills"><summary>{{$.T "course.skills" (len .Skills)}}</summary><ul>{{range .Skills}}<li><span class="oid">{{.ID}}</span> {{.Name}}</li>{{end}}</ul></details>{{end}}
+      </details>
+      {{end}}
+    </section>
+    {{end}}
+  </div>
+
+  <aside>
+    <div class="sticky">
+    <section class="box" id="practice">
+      <h2>{{template "icon" "timer"}} {{.T "exam.practice"}}</h2>
+      {{if .D.pool}}
+        {{$sf := .D.sim}}
+        <p>{{.T "exam.pool" .D.pool}} {{.T "exam.sim_note"}}</p>
+        <dl class="facts simfacts">
+          <dt>{{.T "exam.sim_questions"}}</dt><dd>{{$sf.Questions}}{{if has $sf.Estimated "questions"}} <span class="est">({{.T "result.estimate"}})</span>{{end}}</dd>
+          <dt>{{.T "exam.sim_time"}}</dt><dd>{{.T "exam.minutes" $sf.Minutes}}{{if has $sf.Estimated "minutes"}} <span class="est">({{.T "result.estimate"}})</span>{{end}}</dd>
+          <dt>{{.T "exam.sim_pass"}}</dt><dd>{{if $sf.Percent}}{{$sf.Pass}}%{{else}}{{.T "exam.sim_pass_scale" $sf.Pass $sf.Min $sf.Max}}{{end}}{{if has $sf.Estimated "pass"}} <span class="est">({{.T "result.estimate"}})</span>{{end}}</dd>
+          <dt>{{.T "exam.sim_target"}}</dt><dd>{{$sf.Target}}{{if $sf.Percent}}%{{end}}</dd>
+        </dl>
+        {{if $sf.Estimated}}<p class="muted small">{{.T "exam.sim_estimate_note"}}</p>{{end}}
+        {{if .D.short}}<p class="muted small">{{.T "exam.short_pool"}}</p>{{end}}
+        {{template "studyaid" .}}
+        {{if .User}}
+        <form method="post" action="{{.L (print "/exams/" $e.ID "/simulations/")}}" class="modes">
+          <input type="hidden" name="csrf" value="{{.CSRF}}">
+          <div class="mode">
+            <button class="btn" name="mode" value="exam">{{template "icon" "timer"}}{{.T "sim.start_exam"}}</button>
+            <p class="muted small">{{.T "sim.mode_exam_p"}}</p>
+          </div>
+          <div class="mode">
+            <button class="btn ghost" name="mode" value="learn">{{template "icon" "book"}}{{.T "sim.start_learn"}}</button>
+            <p class="muted small">{{.T "sim.mode_learn_p"}}</p>
+          </div>
+        </form>
+        {{else}}
+        <p><a class="btn" href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>
+        <p class="muted small">{{.T "exam.login_to_start"}}</p>
+        {{end}}
+      {{else}}
+        <p class="muted">{{.T "exam.empty_pool"}}</p>
+      {{end}}
+    </section>
+
+    {{with .D.pathCert}}
+    <section class="box" id="leads">
+      <h2>{{$.T "paths.next_h"}}</h2>
+      {{with $.D.pathNext}}<p class="muted small">{{$.T "paths.next_p"}}</p>
+      <ol class="nextsteps">{{range .}}<li><span class="lvl">{{$.T (print "level." .C.Level)}}</span><a href="{{.Href}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>{{.C.Name}}</a>{{if .Course}} <span class="tag ok">{{$.T "paths.course"}}</span>{{end}}</li>{{end}}</ol>{{end}}
+      <p><a class="textlink" href="{{$.L "/paths/"}}?vendor={{.Vendor}}">{{$.T "paths.see_all"}} {{template "icon" "arrow"}}</a></p>
+    </section>
+    {{end}}
+
+    <section class="box">
+      <h2>{{.T "exam.facts"}}</h2>
+      <dl class="facts">
+        <dt>{{.T "exam.code"}}</dt><dd>{{.Fact $e.Code}}</dd>
+        <dt>{{.T "exam.version"}}</dt><dd>{{$e.Version}}</dd>
+        {{if $e.DurationMinutes.Int}}<dt>{{.T "exam.duration"}}</dt><dd>{{.T "exam.minutes" $e.DurationMinutes.Int}}</dd>{{end}}
+        <dt>{{.T "exam.questions"}}</dt><dd>{{.Fact $e.QuestionCount}}</dd>
+        <dt>{{.T "exam.passing"}}</dt><dd>{{.Fact $e.PassingScore}}</dd>
+        <dt>{{.T "exam.languages"}}</dt><dd>{{range $i, $l := $e.ExamLanguages}}{{if $i}}, {{end}}{{$l}}{{end}}</dd>
+      </dl>
+      <p class="muted small">{{.T "exam.facts_note"}}</p>
+      <h3>{{.T "exam.official"}}</h3>
+      <ul class="sources">{{range $e.Sources}}<li><a href="{{.}}" rel="noopener noreferrer" target="_blank">{{.}}</a></li>{{end}}</ul>
+    </section>
+    </div>
+  </aside>
+</div>
+{{end}}

@@ -1,0 +1,16 @@
+id: cc-q-0087
+exam: isc2-cc
+lang: zh-hans
+scenario: "一项指标显示存在 37 个未修复漏洞，但没有提供目标值或历史数值。"
+question: "要使该指标具有参考意义，还缺少什么？"
+options:
+  - { id: a, text: "基线和目标值" }
+  - { id: b, text: "一台防火墙" }
+  - { id: c, text: "策略签署" }
+  - { id: d, text: "更多小数位数" }
+explanation:
+  correct: "基线和目标值能够为度量指标提供对比参照和实际意义。"
+  wrong:
+    b: "与度量指标的分析无关。"
+    c: "与度量指标的分析无关。"
+    d: "增加小数位数无助于理解趋势或绩效。"

@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: es
+scenario: "Hay que mover 4 TB de datos de SQL Server a Azure SQL Managed Instance con solo unos minutos de inactividad."
+question: "¿Qué enfoque es el adecuado?"
+options:
+  - { id: a, text: "Copia de seguridad sin conexión y restauración durante el fin de semana" }
+  - { id: b, text: "Exportación de BACPAC" }
+  - { id: c, text: "AzCopy de los archivos MDF" }
+  - { id: d, text: "Una migración en línea con Azure Database Migration Service o el enlace de Managed Instance" }
+explanation:
+  correct: "Las migraciones en línea mantienen el destino sincronizado y realizan el corte con una inactividad mínima."
+  wrong:
+    a: "La inactividad equivale al tiempo de copia."
+    b: "Es lento para bases de datos grandes."
+    c: "No es una migración de bases de datos compatible."

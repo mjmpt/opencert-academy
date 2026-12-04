@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: de
+scenario: "Nutzende melden sich bei Microsoft 365 und Azure-Anwendungen an. Die Sicherheitsabteilung möchte MFA für alle Nutzenden, aber nur, wenn ein Risiko erkannt wird oder wenn auf Administrationsportale zugegriffen wird."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Microsoft-Entra-Conditional-Access-Richtlinien mit Risiko- und Anwendungsbedingungen" }
+  - { id: b, text: "MFA pro Benutzer für alle, jederzeit" }
+  - { id: c, text: "Kennwortablauf alle 30 Tage" }
+  - { id: d, text: "Nur Security defaults" }
+explanation:
+  correct: "Conditional Access wendet Steuerungen wie MFA an, abhängig von Bedingungen wie dem Anmelderisiko, der Anwendung und dem Standort."
+  wrong:
+    b: "Funktioniert, ignoriert aber die bedingungsabhängige Anforderung."
+    c: "Bietet keine MFA."
+    d: "Lässt sich nicht pro Bedingung konfigurieren."

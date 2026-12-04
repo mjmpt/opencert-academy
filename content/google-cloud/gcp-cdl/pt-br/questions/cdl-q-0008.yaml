@@ -1,0 +1,16 @@
+id: cdl-q-0008
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um supermercado usa dados de compras coletados pelo próprio programa de cartão fidelidade."
+question: "Que tipo de dado é esse?"
+options:
+  - { id: a, text: "Dados de terceiros" }
+  - { id: b, text: "Dados secundários (second-party)" }
+  - { id: c, text: "Dados primários (first-party)" }
+  - { id: d, text: "Dados não estruturados" }
+explanation:
+  correct: "Dados primários são coletados diretamente pela organização junto aos próprios clientes."
+  wrong:
+    a: "Dados de terceiros vêm de fontes externas sem relação direta."
+    b: "Dados secundários são dados primários de outra empresa compartilhados com você."
+    d: "Registros de compras em tabelas são estruturados."

@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: de
+scenario: "Eine Compliance-beauftragte Person möchte DSGVO-Anforderungen verfolgen, Aufgaben Verantwortlichen zuweisen, Nachweise hochladen und sehen, welche Kontrollen Microsoft übernimmt."
+question: "Welches Tool passt?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Sicherheitsbewertung in Defender for Cloud" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager nutzt Bewertungen, Kontrollen und Verbesserungsaktionen zur Verwaltung der Compliance und trennt dabei von Microsoft verwaltete und kundenseitige Kontrollen."
+  wrong:
+    a: "Stellt nur Microsofts Dokumente bereit."
+    b: "Sicherheitsbetrieb."
+    c: "Cloud-Sicherheitslage."

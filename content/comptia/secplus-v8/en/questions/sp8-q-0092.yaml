@@ -1,0 +1,31 @@
+id: sp8-q-0092
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A chatbot can issue refunds through an API. The prompt tells it never to refund more than 50 USD, but users trick it into larger refunds."
+question: "Which control fixes the root problem?"
+options:
+  - { id: a, text: "A longer, stricter system prompt" }
+  - { id: b, text: "Training staff on AI ethics" }
+  - { id: c, text: "Enforce the refund limit in the API and require human approval above it" }
+  - { id: d, text: "Hide the system prompt from users" }
+answer: [c]
+explanation:
+  correct: "The issue is excessive agency. Limits enforced in code that the model cannot change, plus human approval, contain it."
+  wrong:
+    a: "Prompts can still be overridden."
+    b: "It does not change the API's power."
+    d: "Hiding it does not stop manipulation."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-25
+    expect: ["Prompt Injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

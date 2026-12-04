@@ -1,0 +1,16 @@
+id: cissp-q-0041
+exam: isc2-cissp
+lang: es
+scenario: "Un producto de cortafuegos tiene un certificado Common Criteria EAL4."
+question: "¿Qué le indica esto al comprador?"
+options:
+  - { id: a, text: "El producto es seguro en cualquier entorno" }
+  - { id: b, text: "El producto está autorizado para funcionar en la red del comprador" }
+  - { id: c, text: "El producto fue evaluado hasta un nivel de garantía definido frente a su objetivo de seguridad" }
+  - { id: d, text: "Nunca se encontrarán vulnerabilidades" }
+explanation:
+  correct: "El EAL muestra lo riguroso que fue la evaluación del producto. La organización sigue evaluando y autorizando su propio sistema."
+  wrong:
+    a: "La evaluación se hace frente a un objetivo concreto, no a todos los usos."
+    b: "La autorización es una decisión del comprador."
+    d: "Pueden aparecer nuevos fallos."

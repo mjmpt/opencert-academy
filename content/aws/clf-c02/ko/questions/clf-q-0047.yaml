@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: ko
+scenario: "한 회사는 하루 24시간 일정한 컴퓨팅을 사용합니다. 내년에는 일부 워크로드를 EC2에서 Fargate와 Lambda로 옮기고, 인스턴스 패밀리도 바꿀 것으로 예상합니다."
+question: "할인을 제공하면서도 이런 변화를 포함하는 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "현재 인스턴스 유형을 위한 Standard Reserved Instances" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Compute Savings Plans는 인스턴스 패밀리, 크기, 리전과 관계없이 EC2에 적용되며, Fargate와 Lambda에도 적용됩니다. 대신 1년 또는 3년 약정이 필요합니다."
+  wrong:
+    a: "Standard RI는 특정 인스턴스 구성에 묶여 있습니다."
+    b: "Spot은 중단될 수 있으며, 일정한 사용을 위한 약정 할인이 아닙니다."
+    d: "Dedicated Hosts는 물리 서버이며, 유연한 할인이 아닙니다."

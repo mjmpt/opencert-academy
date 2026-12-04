@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: ko
+scenario: "회사는 고객 음성 메시지를 각각 전사본, 짧은 요약, 발신자의 주요 요청으로 바꾸고 싶어 합니다."
+question: "어떤 방식이 적합합니까?"
+options:
+  - { id: a, text: "Azure Vision 이미지 분석" }
+  - { id: b, text: "전사본, 요약, 의도 필드를 반환하는 오디오 분석기를 사용한 Content Understanding" }
+  - { id: c, text: "이미지 생성 모델" }
+  - { id: d, text: "오디오 파일에 직접 적용하는 핵심 구문 추출" }
+explanation:
+  correct: "Content Understanding은 오디오를 분석하고, 전사본과 사용자가 정의한 구조화된 필드를 반환할 수 있습니다."
+  wrong:
+    a: "이미지를 위한 것입니다."
+    c: "이미지를 만듭니다."
+    d: "핵심 구문 추출에는 텍스트 입력이 필요합니다."

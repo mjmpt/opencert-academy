@@ -1,0 +1,16 @@
+id: cissp-q-0043
+exam: isc2-cissp
+lang: ja
+scenario: "ディスク暗号化鍵は、ブートチェーンが改ざんされていない場合にのみ解放されるようにする必要があります。"
+question: "この機能を提供するコンポーネントはどれですか。"
+options:
+  - { id: a, text: "RAIDコントローラー" }
+  - { id: b, text: "Trusted Platform Module（TPM）" }
+  - { id: c, text: "ホストファイアウォール" }
+  - { id: d, text: "UPS" }
+explanation:
+  correct: "TPMはブートコンポーネントを計測し、既知の正常な状態である場合にのみ解放されるよう鍵を封印（シール）します。"
+  wrong:
+    a: "ディスクを管理するものであり、鍵を管理するものではありません。"
+    c: "トラフィックをフィルタリングするものです。"
+    d: "電力を供給するものです。"

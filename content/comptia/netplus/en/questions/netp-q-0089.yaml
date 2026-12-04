@@ -1,0 +1,31 @@
+id: netp-q-0089
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An employee gets a phone call from someone claiming to be IT support who asks for her password."
+question: "What attack is this?"
+options:
+  - { id: a, text: "Phishing" }
+  - { id: b, text: "Shoulder surfing" }
+  - { id: c, text: "Vishing" }
+  - { id: d, text: "Brute force" }
+answer: [c]
+explanation:
+  correct: "Vishing is social engineering over voice calls."
+  wrong:
+    a: "Email based."
+    b: "Watching someone type."
+    d: "Automated guessing."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0165
+exam: aplus
+lang: de
+scenario: "Ein VPN-Gerät weist eine aktiv ausgenutzte Sicherheitslücke auf, und heute ist ein Patch verfügbar."
+question: "Welche Änderungsart ist anwendbar?"
+options:
+  - { id: a, text: "Standardänderung" }
+  - { id: b, text: "Keine Änderung erforderlich" }
+  - { id: c, text: "Normale Änderung beim nächsten monatlichen CAB" }
+  - { id: d, text: "Notfalländerung, nachträglich dokumentiert und überprüft" }
+explanation:
+  correct: "Notfalländerungen erfolgen schnell, behalten aber Dokumentation und Überprüfung bei."
+  wrong:
+    a: "Routinemäßig, vorgenehmigt."
+    b: "Das Risiko ist aktiv."
+    c: "Zu langsam."

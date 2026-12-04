@@ -1,0 +1,16 @@
+id: cissp-q-0021
+exam: isc2-cissp
+lang: es
+scenario: "Se descubre que una actualización de firmware de un fabricante de hardware contiene una puerta trasera insertada en su fábrica."
+question: "¿Qué área de riesgo muestra esto?"
+options:
+  - { id: a, text: "Seguridad física de la instalación del cliente" }
+  - { id: b, text: "Riesgo de la cadena de suministro" }
+  - { id: c, text: "Ingeniería social de los usuarios" }
+  - { id: d, text: "Amenaza interna en el cliente" }
+explanation:
+  correct: "El riesgo de la cadena de suministro abarca las amenazas introducidas por proveedores, fabricantes y proveedores de servicios."
+  wrong:
+    a: "El compromiso se produjo aguas arriba."
+    c: "A los usuarios no se les engañó."
+    d: "El agente interno estaba en el proveedor."

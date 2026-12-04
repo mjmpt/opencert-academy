@@ -1,0 +1,31 @@
+id: jn-q-0068
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network grows from two to twelve subnets across four redundant routers, and every manual route change has caused outages."
+question: "Which approach fits best?"
+options:
+  - { id: a, text: "More static routes with lower preference" }
+  - { id: b, text: "A dynamic routing protocol such as OSPF" }
+  - { id: c, text: "A firewall filter on each router" }
+  - { id: d, text: "Routing instances for each subnet" }
+answer: [b]
+explanation:
+  correct: "Dynamic protocols learn new subnets and reroute around failures automatically, which fits a growing, redundant network."
+  wrong:
+    a: "Static routes still need manual edits and do not adapt to failures."
+    c: "Filters do not provide routing information."
+    d: "Instances separate routing; they do not learn topology."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-instances-overview.html
+    title: "Routing instances overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["routing instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

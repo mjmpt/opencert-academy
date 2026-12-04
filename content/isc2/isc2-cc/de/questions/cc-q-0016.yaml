@@ -1,0 +1,16 @@
+id: cc-q-0016
+exam: isc2-cc
+lang: de
+scenario: "Eine Business Impact Analysis legt fest, dass das Online-Buchungssystem höchstens 15 Minuten an Daten verlieren darf."
+question: "Welchen Kennwert beschreibt dies?"
+options:
+  - { id: a, text: "Recovery Time Objective" }
+  - { id: b, text: "Recovery Point Objective" }
+  - { id: c, text: "Maximum Tolerable Downtime" }
+  - { id: d, text: "Mean Time Between Failures" }
+explanation:
+  correct: "Das RPO ist der maximal akzeptable Datenverlust, gemessen in Zeit. Es bestimmt, wie häufig Daten gesichert oder repliziert werden müssen."
+  wrong:
+    a: "Das RTO bezieht sich auf die Ausfallzeit, nicht auf den Datenverlust."
+    c: "Dieser Wert beschreibt, wie lange das Unternehmen ohne die Funktion bestehen kann."
+    d: "MTBF ist eine Kennzahl für die Zuverlässigkeit."

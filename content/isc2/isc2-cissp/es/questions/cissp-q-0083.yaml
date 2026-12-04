@@ -1,0 +1,16 @@
+id: cissp-q-0083
+exam: isc2-cissp
+lang: es
+scenario: "Un cliente quiere pruebas de que los controles de seguridad de un proveedor funcionaron durante el último año, y no solo de que estaban diseñados."
+question: "¿Qué informe encaja?"
+options:
+  - { id: a, text: "SOC 2 Tipo II" }
+  - { id: b, text: "SOC 2 Tipo I" }
+  - { id: c, text: "SOC 1 Tipo I" }
+  - { id: d, text: "Solo una carta de marketing SOC 3" }
+explanation:
+  correct: "El informe Tipo II prueba la eficacia operativa durante un periodo; SOC 2 cubre los criterios de seguridad."
+  wrong:
+    b: "Es de un momento concreto y solo de diseño."
+    c: "Son informes financieros, de un momento concreto."
+    d: "Es un resumen con menos detalle."

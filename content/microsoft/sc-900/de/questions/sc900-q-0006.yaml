@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: de
+scenario: "Eine benutzende Person meldet sich erfolgreich an, darf aber den Gehaltsabrechnungsordner nicht öffnen."
+question: "Welcher Prozess hat den Zugriff verweigert?"
+options:
+  - { id: a, text: "Authentifizierung" }
+  - { id: b, text: "Autorisierung" }
+  - { id: c, text: "Verbund (Federation)" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "Die Autorisierung entscheidet, worauf eine authentifizierte Identität zugreifen darf."
+  wrong:
+    a: "Die Authentifizierung war erfolgreich."
+    c: "Nicht beteiligt."
+    d: "Keine Zugriffsentscheidung."

@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: ja
+scenario: "アナリストは、Defender XDR がアラートを自動的に調査し、アクション センターに表示される修復アクションを提案するようにしたいと考えています。"
+question: "これはどの機能ですか？"
+options:
+  - { id: a, text: "高度なハンティング (Advanced hunting)" }
+  - { id: b, text: "自動調査と対応 (AIR)" }
+  - { id: c, text: "脅威分析 (Threat analytics)" }
+  - { id: d, text: "セキュア スコア (Secure Score)" }
+explanation:
+  correct: "AIR はアラートを調査し、証拠を収集して修復アクションを推奨または実行します。それらはアクション センターで確認されます。"
+  wrong:
+    a: "手動のクエリ ツールです。"
+    c: "脅威レポートです。"
+    d: "セキュリティ態勢を測定します。"

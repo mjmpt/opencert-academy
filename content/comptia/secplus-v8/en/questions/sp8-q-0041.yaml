@@ -1,0 +1,31 @@
+id: sp8-q-0041
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to know which internal hosts sent large volumes of data to which external IPs last week, without storing full packets."
+question: "Which data source fits?"
+options:
+  - { id: a, text: "SNMP traps" }
+  - { id: b, text: "Syslog from printers" }
+  - { id: c, text: "NetFlow or IPFIX records" }
+  - { id: d, text: "SCAP results" }
+answer: [c]
+explanation:
+  correct: "NetFlow and IPFIX summarize who talked to whom, when and how much, which suits exfiltration analysis."
+  wrong:
+    a: "SNMP reports device status."
+    b: "Not a flow record source."
+    d: "SCAP checks configurations."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IETF)"
+    checked: 2026-11-22
+    expect: ["IP Flow Information Export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

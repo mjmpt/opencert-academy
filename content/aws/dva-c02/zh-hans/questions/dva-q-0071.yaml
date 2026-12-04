@@ -1,0 +1,16 @@
+id: dva-q-0071
+exam: dva-c02
+lang: zh-hans
+scenario: "开发人员为拥有数百万用户的高流量服务添加了 userId 作为指标维度。"
+question: "主要问题是什么？"
+options:
+  - { id: a, text: "维度不能包含字符串" }
+  - { id: b, text: "指标变为高分辨率" }
+  - { id: c, text: "每个用户都会创建一个单独的指标，从而增加成本并使控制面板无法使用" }
+  - { id: d, text: "CloudWatch 拒绝多于一个维度" }
+explanation:
+  correct: "每个唯一的维度组合都是一个单独的指标。高基数（high-cardinality）值应保留在日志或追踪注解中。"
+  wrong:
+    a: "它们可以。"
+    b: "分辨率是单独的设置。"
+    d: "最多允许 30 个维度。"

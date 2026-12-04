@@ -1,0 +1,16 @@
+id: cissp-q-0138
+exam: isc2-cissp
+lang: es
+scenario: "Cada día se dejan informes confidenciales en papel en una impresora compartida."
+question: "¿Qué control de manejo aborda mejor esto?"
+options:
+  - { id: a, text: "Liberación segura de impresión: solo imprime cuando el usuario pasa su credencial por la impresora" }
+  - { id: b, text: "Cifrar la carpeta compartida" }
+  - { id: c, text: "Periodos de retención más largos" }
+  - { id: d, text: "Quitar las etiquetas de los informes" }
+explanation:
+  correct: "Los requisitos de manejo también cubren las salidas impresas. La impresión retenida mantiene los documentos en la cola hasta que el responsable está presente."
+  wrong:
+    b: "El problema es la salida en papel."
+    c: "No tiene relación."
+    d: "Las etiquetas ayudan al manejo."

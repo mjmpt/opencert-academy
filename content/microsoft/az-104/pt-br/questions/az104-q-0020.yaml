@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: pt-br
+scenario: "Um administrador precisa enviar 2 TB de arquivos de um servidor local para o Blob Storage com uma ferramenta de linha de comando que possa ser usada em scripts."
+question: "Qual ferramenta se encaixa?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "O AzCopy é uma ferramenta de linha de comando para copiar dados de e para o Blob Storage e o Azure Files."
+  wrong:
+    a: "Acesso remoto a VMs."
+    b: "Recomendações."
+    c: "Governança."

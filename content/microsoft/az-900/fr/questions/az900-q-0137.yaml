@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: fr
+scenario: "Une équipe ajoute des groupes de sécurité réseau pour limiter le trafic entre les sous-réseaux."
+question: "À quelle couche de défense en profondeur cela correspond-il ?"
+options:
+  - { id: a, text: "Réseau" }
+  - { id: b, text: "Sécurité physique" }
+  - { id: c, text: "Données" }
+  - { id: d, text: "Application" }
+explanation:
+  correct: "La couche réseau limite la communication entre les ressources."
+  wrong:
+    b: "Bâtiments des centres de données."
+    c: "Protège les données elles-mêmes."
+    d: "Code sécurisé."

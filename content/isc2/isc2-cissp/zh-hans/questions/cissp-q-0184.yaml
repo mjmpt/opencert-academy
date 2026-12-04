@@ -1,0 +1,16 @@
+id: cissp-q-0184
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家银行希望在上线前，使用一份公开、可测试的安全需求清单来验证一个 Web 应用程序。"
+question: "哪个标准最为合适？"
+options:
+  - { id: a, text: "OWASP Top 10" }
+  - { id: b, text: "OWASP 应用安全验证标准（ASVS）" }
+  - { id: c, text: "ISO 9001" }
+  - { id: d, text: "FIPS 199" }
+explanation:
+  correct: "ASVS 列出了三个等级的可验证需求，因此测试人员可以说明哪些需求已得到满足。"
+  wrong:
+    a: "这是一份意识性清单，而不是完整的验证标准。"
+    c: "这是质量管理标准。"
+    d: "这是分类标准，而非应用程序测试标准。"

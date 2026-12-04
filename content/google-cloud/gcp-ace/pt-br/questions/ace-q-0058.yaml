@@ -1,0 +1,16 @@
+id: ace-q-0058
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma nova revisão do Cloud Run deve receber 10 por cento do tráfego antes da implantação completa."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Divisão de tráfego entre revisões" }
+  - { id: b, text: "Um projeto novo" }
+  - { id: c, text: "Uma segunda região" }
+  - { id: d, text: "Um alerta de orçamento" }
+explanation:
+  correct: "O Cloud Run pode dividir o tráfego por porcentagem entre revisões."
+  wrong:
+    b: "Desnecessário."
+    c: "Não tem relação com a implantação gradual."
+    d: "Não tem relação."

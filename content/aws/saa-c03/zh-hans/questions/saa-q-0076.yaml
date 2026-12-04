@@ -1,0 +1,16 @@
+id: saa-q-0076
+exam: saa-c03
+lang: zh-hans
+scenario: "一个开发用 Aurora 数据库每天仅在负载波动的情况下使用几个小时。"
+question: "哪个选项可以降低成本？"
+options:
+  - { id: a, text: "更大的预置实例" }
+  - { id: b, text: "配备两个副本的多可用区部署" }
+  - { id: c, text: "3 年期预留实例" }
+  - { id: d, text: "设置较低最小容量的 Aurora Serverless v2" }
+explanation:
+  correct: "Aurora Serverless v2 会随需求自动扩缩容量。"
+  wrong:
+    a: "成本更高。"
+    b: "成本更高。"
+    c: "适用于稳定使用场景。"

@@ -1,0 +1,31 @@
+id: sc900-q-0020
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database connection string was found in a public code repository."
+question: "Where should secrets like this be stored?"
+options:
+  - { id: a, text: "In application settings files" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Network security groups" }
+answer: [b]
+explanation:
+  correct: "Key Vault stores secrets, keys and certificates with access control and logging."
+  wrong:
+    a: "Easily leaked."
+    c: "Remote access service."
+    d: "Network filtering."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+    title: "About Azure Key Vault (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["key vault"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

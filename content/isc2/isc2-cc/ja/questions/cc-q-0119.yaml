@@ -1,0 +1,16 @@
+id: cc-q-0119
+exam: isc2-cc
+lang: ja
+scenario: "サーバー、ファイアウォール、ID管理システムからのログを収集して相関分析し、アラートを発生させています。"
+question: "これを行うシステムはどれですか。"
+options:
+  - { id: a, text: "SIEM" }
+  - { id: b, text: "DLP" }
+  - { id: c, text: "NAC" }
+  - { id: d, text: "CMDB" }
+explanation:
+  correct: "SIEMはログデータを収集し、相関分析してアラートを発生させます。"
+  wrong:
+    b: "データの持ち出しをブロックします。"
+    c: "デバイスの接続許可を制御します。"
+    d: "資産情報の記録を管理します。"

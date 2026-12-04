@@ -1,0 +1,31 @@
+id: ccna-q-0059
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A switch must alert the monitoring server immediately when an interface goes down, and the server must acknowledge the alert."
+question: "Which SNMP message fits?"
+options:
+  - { id: a, text: "Get" }
+  - { id: b, text: "Set" }
+  - { id: c, text: "Trap" }
+  - { id: d, text: "Inform" }
+answer: [d]
+explanation:
+  correct: "Informs are acknowledged by the manager and resent if not confirmed."
+  wrong:
+    a: "Get is a manager request."
+    b: "Set changes values."
+    c: "Traps are not acknowledged."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-11-22
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

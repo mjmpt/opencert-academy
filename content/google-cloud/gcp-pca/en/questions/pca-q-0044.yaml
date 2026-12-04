@@ -1,0 +1,31 @@
+id: pca-q-0044
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Employees want an assistant that answers from documents they choose, with citations, and respects permissions."
+question: "Which capability fits?"
+options:
+  - { id: a, text: "A public chatbot with no data access" }
+  - { id: b, text: "Cloud CDN" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Gemini Enterprise features such as NotebookLM and agents connected to company data" }
+answer: [d]
+explanation:
+  correct: "Gemini Enterprise brings assistants grounded in company data; NotebookLM answers from chosen sources with citations."
+  wrong:
+    a: "Cannot use company documents."
+    b: "Content delivery."
+    c: "Cache."
+sources:
+  - url: https://cloud.google.com/gemini/enterprise/docs
+    title: "Gemini Enterprise documentation"
+    checked: 2026-11-24
+    expect: ["gemini enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

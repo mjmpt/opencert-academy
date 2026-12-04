@@ -1,0 +1,16 @@
+id: ace-q-0026
+exam: gcp-ace
+lang: es
+scenario: "Los pods de un clúster GKE Standard quedan pendientes porque ningún nodo tiene espacio."
+question: "¿Qué función añade nodos automáticamente?"
+options:
+  - { id: a, text: "Horizontal pod autoscaler" }
+  - { id: b, text: "Cluster autoscaler en el node pool" }
+  - { id: c, text: "Vertical Pod Autoscaler" }
+  - { id: d, text: "Cloud NAT" }
+explanation:
+  correct: "El cluster autoscaler añade nodos cuando los pods no pueden programarse y quita los nodos infrautilizados."
+  wrong:
+    a: "Añade pods, no nodos."
+    c: "Cambia las solicitudes de los pods, no la cantidad de nodos."
+    d: "No tiene relación."

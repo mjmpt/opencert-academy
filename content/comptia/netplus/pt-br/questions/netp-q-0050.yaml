@@ -1,0 +1,16 @@
+id: netp-q-0050
+exam: netplus
+lang: pt-br
+scenario: "Um escritório tem muitos pontos de acesso de 2,4 GHz próximos uns dos outros."
+question: "Qual plano de canais reduz a interferência?"
+options:
+  - { id: a, text: "Canais 1, 2 e 3" }
+  - { id: b, text: "Canais 1, 6 e 11 com 20 MHz" }
+  - { id: c, text: "Todos os APs no canal 6 com 40 MHz" }
+  - { id: d, text: "Canais 3, 7 e 12 com 40 MHz" }
+explanation:
+  correct: "Em 2,4 GHz, somente 1, 6 e 11 não se sobrepõem com largura de 20 MHz na maioria das regiões."
+  wrong:
+    a: "Eles se sobrepõem."
+    c: "Sobreposição máxima."
+    d: "Sobrepostos e largos."

@@ -1,0 +1,16 @@
+id: cc-q-0088
+exam: isc2-cc
+lang: de
+scenario: "Der Vorstand erhält jeden Monat 40 technische Einzelwerte und kann nicht erkennen, ob das Risiko sinkt."
+question: "Was ist die beste Verbesserung?"
+options:
+  - { id: a, text: "Noch mehr Zahlen hinzufügen" }
+  - { id: b, text: "Die Berichterstattung einstellen" }
+  - { id: c, text: "Nur Firewall-Blockierungen melden" }
+  - { id: d, text: "Wenige KPIs und KRIs mit Trends berichten, die an das Geschäftsrisiko gekoppelt sind" }
+explanation:
+  correct: "Führungskräfte benötigen wenige, geschäftsrelevante Kennzahlen mit erkennbaren Trends."
+  wrong:
+    a: "Das verschärft das Problem weiter."
+    b: "Dadurch entfällt die notwendige Aufsicht."
+    c: "Reine Firewall-Blockierungen sind nicht direkt risikobezogen."

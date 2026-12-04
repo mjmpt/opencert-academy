@@ -1,0 +1,31 @@
+id: cissp-q-0002
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The ISC2 Code of Ethics has four canons in a set order."
+question: "Which canon comes first?"
+options:
+  - { id: a, text: "Protect society, the common good, necessary public trust and confidence, and the infrastructure" }
+  - { id: b, text: "Provide diligent and competent service to principals" }
+  - { id: c, text: "Advance and protect the profession" }
+  - { id: d, text: "Act honorably, honestly, justly, responsibly and legally" }
+answer: [a]
+explanation:
+  correct: "The first canon is to protect society and the infrastructure. When canons conflict, earlier ones take priority."
+  wrong:
+    b: "This is the third canon."
+    c: "This is the fourth canon."
+    d: "This is the second canon."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics (ISC2)"
+    checked: 2026-11-23
+    expect: ["protect society"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

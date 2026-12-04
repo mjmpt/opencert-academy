@@ -1,0 +1,31 @@
+id: cbr-q-0013
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vulnerability record shows the vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H."
+question: "What does it say about the attack?"
+options:
+  - { id: a, text: "It needs physical access and a user click" }
+  - { id: b, text: "It works over the network with no privileges and no user interaction" }
+  - { id: c, text: "It only affects availability" }
+  - { id: d, text: "It needs an admin account on the target" }
+answer: [b]
+explanation:
+  correct: "AV:N network, AC:L low complexity, PR:N no privileges, UI:N no user interaction, and high impact on confidentiality, integrity and availability."
+  wrong:
+    a: "AV:N means network; UI:N means no user interaction."
+    c: "C, I and A are all high."
+    d: "PR:N means no privileges."
+sources:
+  - url: https://www.first.org/cvss/v4.0/specification-document
+    title: "CVSS v4.0 Specification Document (FIRST)"
+    checked: 2026-11-23
+    expect: ["attack vector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

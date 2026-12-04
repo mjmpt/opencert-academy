@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: zh-hant
+scenario: "使用者偶爾會誤覆寫或刪除 Blob，並且需要在 14 天內還原這些資料。"
+question: "您應該建議哪些功能？"
+options:
+  - { id: a, text: "封存層" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Blob 軟刪除與版本管理，或 Blob 的營運備份" }
+  - { id: d, text: "CDN" }
+explanation:
+  correct: "軟刪除與版本管理會在保留期間內保留已刪除或已覆寫的資料；營運備份則以此為基礎建置。"
+  wrong:
+    a: "這是成本層級，不是保護功能。"
+    b: "它保護的是可用性區域故障，而不是使用者的失誤。"
+    d: "這是內容傳遞服務。"

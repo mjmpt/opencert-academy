@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: it
+scenario: "I addetti al magazzino dicono che i codici dei corridoi vengono spesso riconosciuti in modo errato."
+question: "Qual è il miglioramento più rapido nell'app Azure Speech?"
+options:
+  - { id: a, text: "Passare all'analisi delle immagini" }
+  - { id: b, text: "Aggiungere un elenco di frasi con i codici e i termini" }
+  - { id: c, text: "Abbassare il volume" }
+  - { id: d, text: "Usare il text to speech" }
+explanation:
+  correct: "Gli elenchi di frasi migliorano il riconoscimento di parole specifiche."
+  wrong:
+    a: "Modalità sbagliata."
+    c: "Peggiora la situazione."
+    d: "È un output, non un input."

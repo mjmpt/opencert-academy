@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: zh-hant
+scenario: "某公司正在針對 CRM 系統比較 IaaS、PaaS 與 SaaS。"
+question: "哪一個選項具有最少的管理負荷與最少的控制權？"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "內部部署 (On-premises)" }
+explanation:
+  correct: "SaaS 具備最少的客戶管理與最少的彈性。"
+  wrong:
+    a: "控制權最多且管理負荷最大。"
+    c: "居中。"
+    d: "所有選項中管理負荷最大。"

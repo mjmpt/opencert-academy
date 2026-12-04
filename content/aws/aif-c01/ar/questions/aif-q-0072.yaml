@@ -1,0 +1,17 @@
+id: aif-q-0072
+exam: aif-c01
+lang: ar
+scenario: "يحتاج فريق مخاطر النماذج إلى مكان واحد توثيق الاستخدام المقصود للنموذج، وتصنيف المخاطر، وتفاصيل التدريب، ونتائج التقييم والموافقات."
+question: "ما هي ميزة AWS المناسبة لذلك؟"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink" }
+  - { id: c, text: "Amazon Bedrock Provisioned Throughput" }
+  - { id: d, text: "Amazon SageMaker Model Cards" }
+answer: [d]
+explanation:
+  correct: "توثق بطاقات نماذج SageMaker (Model Cards) غرض النموذج وتدريبه وتقييمه ومخاطره وموافقاته في مكان واحد."
+  wrong:
+    a: "يكشف Macie البيانات الحساسة في S3."
+    b: "يوفر PrivateLink اتصالاً خاصاً."
+    c: "تشتري الإنتاجية المخصصة السعة."

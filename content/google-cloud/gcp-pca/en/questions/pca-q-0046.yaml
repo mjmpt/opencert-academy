@@ -1,0 +1,31 @@
+id: pca-q-0046
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Policies must apply to all production projects consistently, while non-production has looser rules."
+question: "How should the resource hierarchy be designed?"
+options:
+  - { id: a, text: "All projects at the organization root" }
+  - { id: b, text: "One project for everything" }
+  - { id: c, text: "Folders for production and non-production with policies at folder level" }
+  - { id: d, text: "Labels only" }
+answer: [c]
+explanation:
+  correct: "Folders group projects so inherited policies apply consistently."
+  wrong:
+    a: "No grouping for policy."
+    b: "Loses isolation."
+    d: "Labels do not carry IAM or organization policy inheritance."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy"
+    checked: 2026-11-24
+    expect: ["resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0146
+exam: isc2-cissp
+lang: de
+scenario: "Ein Laptop muss die Freigabe seines Festplattenverschlüsselungsschlüssels verweigern, wenn der Bootloader verändert wurde."
+question: "Welche Funktion unterstützt dies?"
+options:
+  - { id: a, text: "Ein Trusted Platform Module, das den Schlüssel an gemessene Boot-Werte bindet (Sealing)" }
+  - { id: b, text: "Eine Host-Firewall" }
+  - { id: c, text: "Antiviren-Signaturen" }
+  - { id: d, text: "Ein Blickschutzfilter für den Bildschirm" }
+explanation:
+  correct: "Das TPM misst Boot-Komponenten in seine Register und gibt versiegelte Schlüssel nur frei, wenn die Messwerte den erwarteten Werten entsprechen."
+  wrong:
+    b: "Netzwerkkontrolle."
+    c: "Wird beim Booten zu spät ausgeführt."
+    d: "Nur physischer Sichtschutz."

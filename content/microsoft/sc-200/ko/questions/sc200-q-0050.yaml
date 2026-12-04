@@ -1,0 +1,16 @@
+id: sc200-q-0050
+exam: sc-200
+lang: ko
+scenario: "한 헌터가 디바이스에서 의심스러운 IP 주소로 향하는 아웃바운드 연결을 찾고자 합니다."
+question: "쿼리에서 어떤 고급 헌팅 테이블을 사용해야 합니까?"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+explanation:
+  correct: "DeviceNetworkEvents에는 Defender for Endpoint 디바이스의 네트워크 연결 정보가 원격 IP 및 포트와 함께 저장됩니다."
+  wrong:
+    a: "이메일 배달 데이터입니다."
+    b: "ID 로그인 데이터입니다."
+    d: "클라우드 앱 활동 데이터입니다."

@@ -1,0 +1,16 @@
+id: dva-q-0041
+exam: dva-c02
+lang: ja
+scenario: "チームは、新しいチェックアウト機能を全ユーザーに対して段階的に有効にし、エラーが増えたら自動的にロールバックしたいと考えています。コードのデプロイは行いません。"
+question: "どのサービスが適切ですか。"
+options:
+  - { id: a, text: "Parameter Store の Standard 層" }
+  - { id: b, text: "Lambda の環境変数" }
+  - { id: c, text: "CloudFormation のパラメーター" }
+  - { id: d, text: "デプロイ戦略と CloudWatch アラームを使う AWS AppConfig の機能フラグ" }
+explanation:
+  correct: "AppConfig は、デプロイ戦略、検証、アラームに基づくロールバックを使って、設定と機能フラグを配信します。"
+  wrong:
+    a: "値は保存できますが、段階的なロールアウトやアラームによるロールバックはありません。"
+    b: "これらを変更することは、関数の設定のデプロイにあたります。"
+    c: "スタックの更新が必要です。"

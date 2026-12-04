@@ -1,0 +1,16 @@
+id: cissp-q-0158
+exam: isc2-cissp
+lang: zh-hans
+scenario: "员工使用公司账户登录一款 SaaS 应用。公司的身份提供商向该应用发送一份经过签名的断言。"
+question: "用 SAML 的术语来说，这款 SaaS 应用是什么角色？"
+options:
+  - { id: a, text: "服务提供方（依赖方）" }
+  - { id: b, text: "身份提供商" }
+  - { id: c, text: "主体" }
+  - { id: d, text: "证书颁发机构" }
+explanation:
+  correct: "身份提供商对用户进行身份验证并签发断言；服务提供方信任该断言，并授予访问权限。"
+  wrong:
+    b: "那是公司的系统。"
+    c: "主体是用户。"
+    d: "这不是 SAML 中的角色。"

@@ -1,0 +1,17 @@
+id: aif-q-0030
+exam: aif-c01
+lang: ar
+scenario: "تريد شركة أن يقوم مساعد الذكاء الاصطناعي التوليدي الخاص بها بحظر المحتوى البغيض، ورفض الأسئلة المتعلقة بالمنافسين، وحجب أرقام هواتف العملاء."
+question: "ما هي ميزة AWS التي توفر هذه الضوابط؟"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+answer: [c]
+explanation:
+  correct: "توفّر حواجز أمازون بيدروك (Amazon Bedrock Guardrails) مرشحات المحتوى والمواضيع المرفوضة ومرشحات المعلومات الحساسة مع خاصية الحجب."
+  wrong:
+    a: "يتتبع Config تكوين الموارد."
+    b: "يبحث Inspector عن الثغرات البرمجية."
+    d: "يقدم JumpStart نماذج لنشرها."

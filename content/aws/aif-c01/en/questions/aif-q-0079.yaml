@@ -1,0 +1,31 @@
+id: aif-q-0079
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company's AI app runs in containers and Lambda functions. The security team needs automated discovery of software vulnerabilities in them."
+question: "Which AWS service fits?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+answer: [a]
+explanation:
+  correct: "Amazon Inspector is an automated vulnerability management service for EC2, container images and Lambda functions."
+  wrong:
+    b: "CloudTrail records API activity, not package vulnerabilities."
+    c: "Guardrails filter model inputs and outputs."
+    d: "Artifact provides compliance reports."
+sources:
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector?"
+    checked: 2026-11-24
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

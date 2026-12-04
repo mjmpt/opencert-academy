@@ -1,0 +1,16 @@
+id: ai901-q-0034
+exam: ai-901
+lang: fr
+scenario: "Un assistant de service public fonctionne bien pour l'équipe projet, mais les personnes âgées et les utilisateurs de lecteurs d'écran peinent à s'en servir."
+question: "Quel principe doit guider la correction ?"
+options:
+  - { id: a, text: "Responsabilité" }
+  - { id: b, text: "Équité" }
+  - { id: c, text: "Inclusion" }
+  - { id: d, text: "Confidentialité et sécurité" }
+explanation:
+  correct: "La conception inclusive rend l'IA utilisable et utile pour les personnes de toutes capacités."
+  wrong:
+    a: "Concerne la responsabilité."
+    b: "Concerne le traitement égal des groupes dans les résultats."
+    d: "Concerne la protection des données."

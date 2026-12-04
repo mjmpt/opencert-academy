@@ -1,0 +1,16 @@
+id: cc-q-0037
+exam: isc2-cc
+lang: es
+scenario: "Las cámaras de seguridad y las cerraduras inteligentes de un campus no pueden ejecutar software de seguridad y casi nunca se actualizan."
+question: "¿Cuál es la mejor decisión de diseño de red para ellas?"
+options:
+  - { id: a, text: "Colocarlas en su propio segmento y permitir solo el tráfico que necesitan" }
+  - { id: b, text: "Conectarlas a la red del personal para gestionarlas más fácilmente" }
+  - { id: c, text: "Darles direcciones IP públicas para el acceso remoto" }
+  - { id: d, text: "Dejarlas en la red Wi-Fi de invitados" }
+explanation:
+  correct: "Aislar los dispositivos IoT limita el daño si uno de ellos se ve comprometido."
+  wrong:
+    b: "Eso expone los sistemas del personal a dispositivos débiles."
+    c: "Eso las expone directamente a los ataques."
+    d: "Los invitados podrían alcanzarlas y atacarlas."

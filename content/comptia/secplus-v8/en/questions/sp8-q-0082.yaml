@@ -1,0 +1,31 @@
+id: sp8-q-0082
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company creates a fake database credential that no system uses and raises an alert whenever anyone tries to log in with it."
+question: "What is this credential?"
+options:
+  - { id: a, text: "Honeypot" }
+  - { id: b, text: "Honeytoken" }
+  - { id: c, text: "Honeynet" }
+  - { id: d, text: "Compensating control" }
+answer: [b]
+explanation:
+  correct: "A honeytoken is fake data or a fake credential whose use signals malicious activity."
+  wrong:
+    a: "A honeypot is a whole fake system."
+    c: "A honeynet is a network of fake systems."
+    d: "It is a deception tool that detects, not a substitute for a missing control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-25
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

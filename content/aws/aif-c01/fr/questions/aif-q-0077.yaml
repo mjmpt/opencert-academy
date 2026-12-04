@@ -1,0 +1,16 @@
+id: aif-q-0077
+exam: aif-c01
+lang: fr
+scenario: "Un assistant RAG ajoute parfois des posologies qui n'apparaissent pas dans les documents récupérés. L'équipe veut bloquer les réponses qui ne sont pas étayées par les passages source."
+question: "Quel contrôle répond le plus directement à ce problème ?"
+options:
+  - { id: a, text: "Analyse du bucket S3 par Amazon Macie" }
+  - { id: b, text: "Une température plus élevée" }
+  - { id: c, text: "Contrôles AWS Trusted Advisor" }
+  - { id: d, text: "Contrôle d'ancrage contextuel (contextual grounding check) dans Amazon Bedrock Guardrails, avec un seuil d'ancrage" }
+explanation:
+  correct: "Les contrôles d'ancrage contextuel évaluent si une réponse est ancrée dans la source et pertinente pour la question. Ils bloquent les réponses dont le score est inférieur aux seuils configurés."
+  wrong:
+    a: "Macie détecte des données sensibles, pas des réponses non étayées."
+    b: "Cela accroîtrait la variabilité et le risque."
+    c: "Trusted Advisor vérifie les bonnes pratiques du compte."

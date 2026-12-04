@@ -1,0 +1,31 @@
+id: cysa-q-0035
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Malware is confirmed on three servers. The team has isolated them from the network."
+question: "Which phase should come next?"
+options:
+  - { id: a, text: "Preparation" }
+  - { id: b, text: "Lessons learned" }
+  - { id: c, text: "Eradication" }
+  - { id: d, text: "Detection" }
+answer: [c]
+explanation:
+  correct: "After containment, eradication removes the malware, persistence and the cause of entry. Recovery follows, then post-incident activity."
+  wrong:
+    a: "That happens before incidents."
+    b: "That comes after recovery."
+    d: "The malware is already detected."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

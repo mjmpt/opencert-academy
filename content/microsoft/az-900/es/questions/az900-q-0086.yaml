@@ -1,0 +1,16 @@
+id: az900-q-0086
+exam: az-900
+lang: es
+scenario: "Una firma contrata Microsoft 365 para el correo y los documentos."
+question: "¿Qué tipo de servicio es este?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "Nube privada" }
+explanation:
+  correct: "SaaS entrega una aplicación completa administrada por el proveedor."
+  wrong:
+    a: "No hay VMs que administrar."
+    b: "No hay una plataforma para código."
+    d: "Es un modelo de despliegue."

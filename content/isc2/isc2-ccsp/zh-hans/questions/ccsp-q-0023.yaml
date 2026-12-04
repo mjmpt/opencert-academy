@@ -1,0 +1,16 @@
+id: ccsp-q-0023
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "承包商正在开发市民门户网站，该机构需要可测试的安全要求。"
+question: "哪项标准有助于定义这些要求？"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "ISO/IEC 20000-1" }
+  - { id: c, text: "COSO" }
+  - { id: d, text: "FIPS 140-3" }
+explanation:
+  correct: "ASVS 提供分级别的验证要求，可直接写入合同与测试用例。"
+  wrong:
+    b: "属于服务管理标准。"
+    c: "属于财务报告内部控制框架。"
+    d: "针对密码模块。"

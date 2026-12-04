@@ -1,0 +1,16 @@
+id: dva-q-0016
+exam: dva-c02
+lang: zh-hans
+scenario: "一个函数需要一个 3 GB 的共享机器学习模型，多个函数读取该模型且该模型每周更改一次。"
+question: "哪种存储选项最契合？"
+options:
+  - { id: a, text: "环境变量" }
+  - { id: b, text: "部署包" }
+  - { id: c, text: "仅 `/tmp` 目录" }
+  - { id: d, text: "由函数挂载的 Amazon EFS 文件系统" }
+explanation:
+  correct: "Lambda 可以挂载 Amazon EFS，用于存放多个函数读取且在无需重新部署代码的情况下更改的大型共享文件。"
+  wrong:
+    a: "限于小型字符串。"
+    b: "太大且每个函数重复存储。"
+    c: "每个环境都是临时的，并且必须在每次冷启动时下载。"

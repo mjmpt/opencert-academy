@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: ru
+scenario: "Команде по закупкам требуется последний отчет SOC 2 компании Microsoft для Microsoft 365, чтобы утвердить ее в качестве поставщика."
+question: "Где им следует его искать?"
+options:
+  - { id: a, text: "The Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "На портале Service Trust Portal публикуются аудиторские отчеты и сертификаты компании Microsoft."
+  wrong:
+    b: "Является системой SIEM."
+    c: "Является решением CASB."
+    d: "Обеспечивает безопасный доступ к виртуальным машинам."

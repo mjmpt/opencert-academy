@@ -1,0 +1,18 @@
+id: az900-q-0028
+exam: az-900
+lang: fr
+scenario: >
+  Un responsable de la sécurité explique au conseil d'administration pourquoi l'entreprise adopte un modèle Zero Trust (confiance zéro).
+question: >
+  Quelles sont les deux déclarations qui constituent des principes directeurs de Zero Trust ?
+options:
+  - { id: a, text: "Vérifier explicitement, en utilisant tous les signaux disponibles" }
+  - { id: b, text: "Faire confiance aux requêtes provenant du réseau d'entreprise" }
+  - { id: c, text: "Partir du principe de violation (Assume breach)" }
+  - { id: d, text: "Donner aux administrateurs un accès de Propriétaire permanent pour éviter les retards" }
+explanation:
+  correct: >
+    Zero Trust repose sur trois principes : vérifier explicitement, appliquer le principe du moindre privilège et partir du principe de violation.
+  wrong:
+    b: Faire confiance au réseau d'entreprise par défaut est l'ancien modèle de périmètre que Zero Trust remplace.
+    d: Un accès large permanent va à l'encontre du principe du moindre privilège.

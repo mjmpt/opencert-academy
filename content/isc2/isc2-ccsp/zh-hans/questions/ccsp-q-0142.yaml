@@ -1,0 +1,16 @@
+id: ccsp-q-0142
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家薪酬管理 SaaS 提供商仅按照其客户的书面指示处理员工数据。"
+question: "根据 GDPR，该提供商属于什么角色？"
+options:
+  - { id: a, text: "数据控制者" }
+  - { id: b, text: "数据处理者" }
+  - { id: c, text: "数据主体" }
+  - { id: d, text: "监管机构" }
+explanation:
+  correct: "数据处理者代表数据控制者处理个人数据。"
+  wrong:
+    a: "决定处理目的和方式的是客户。"
+    c: "员工才是数据主体。"
+    d: "这是公共监管机关。"

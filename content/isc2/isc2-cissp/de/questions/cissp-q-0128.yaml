@@ -1,0 +1,16 @@
+id: cissp-q-0128
+exam: isc2-cissp
+lang: de
+scenario: "Ein europäischer Einzelhändler möchte seine Kundendatenbank in eine Cloud-Region in einem anderen Land außerhalb des Europäischen Wirtschaftsraums verlagern."
+question: "Was muss das Sicherheits- und Datenschutzteam zuerst bestätigen?"
+options:
+  - { id: a, text: "Dass der Cloud-Anbieter AES-256 verwendet" }
+  - { id: b, text: "Dass die Daten täglich gesichert werden" }
+  - { id: c, text: "Dass alle Kunden neue Verträge unterzeichnet haben" }
+  - { id: d, text: "Dass für dieses Zielland ein rechtmäßiger Übermittlungsmechanismus gilt" }
+explanation:
+  correct: "Grenzüberschreitende Übermittlungen personenbezogener Daten benötigen eine Rechtsgrundlage wie einen Angemessenheitsbeschluss oder Standardvertragsklauseln. Technische Kontrollen unterstützen diese Grundlage, ersetzen sie aber nicht."
+  wrong:
+    a: "Verschlüsselung allein macht eine Übermittlung nicht rechtmäßig."
+    b: "Ohne Bezug zur Übermittlungsfrage."
+    c: "Nicht die übliche Rechtsgrundlage."

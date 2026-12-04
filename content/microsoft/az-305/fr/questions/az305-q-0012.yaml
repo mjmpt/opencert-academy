@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: fr
+scenario: "Le service financier a besoin de rapports de coûts par centre de coûts, et chaque ressource doit porter une balise CostCenter."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Demander aux équipes d'ajouter des balises" }
+  - { id: b, text: "Un verrou de ressource" }
+  - { id: c, text: "Une stratégie Azure Policy qui exige ou hérite la balise CostCenter, avec une analyse des coûts regroupée par balise" }
+  - { id: d, text: "Un abonnement distinct par centre de coûts uniquement" }
+explanation:
+  correct: "Azure Policy peut refuser les ressources sans balise ou hériter la balise du groupe de ressources, et Cost Management regroupe les coûts par balise."
+  wrong:
+    a: "Ce n'est pas appliqué."
+    b: "Il empêche la suppression, pas l'absence de balises."
+    d: "C'est possible, mais cela n'impose pas les balises sur les ressources."

@@ -1,0 +1,16 @@
+id: ai901-q-0036
+exam: ai-901
+lang: pt-br
+scenario: "Os usuários relatam erros de um sistema de IA, mas ninguém sabe qual equipe deve corrigi-los."
+question: "Qual princípio está faltando na prática?"
+options:
+  - { id: a, text: "Inclusão" }
+  - { id: b, text: "Transparência" }
+  - { id: c, text: "Equidade" }
+  - { id: d, text: "Responsabilização" }
+explanation:
+  correct: "A responsabilização exige responsáveis nomeados, governança e tratamento de incidentes."
+  wrong:
+    a: "Utilidade para todos."
+    b: "Entender o sistema."
+    c: "Tratamento igual."

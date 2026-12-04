@@ -1,0 +1,16 @@
+id: ccna-q-0100
+exam: ccna-v2
+lang: ja
+scenario: "エンジニアは、変更を取り消すために、SFTP サーバーから保存された設定ファイルを running-config にコピーしました。その後も、変更中に追加した新しい ACL が残っています。"
+question: "なぜですか？"
+options:
+  - { id: a, text: "SFTP はファイルの一部だけを転送する" }
+  - { id: b, text: "ファイルが破損していた" }
+  - { id: c, text: "ACL は NVRAM にだけ保存されている" }
+  - { id: d, text: "running-config へのコピーは、設定を置き換えるのではなく、ファイルの内容をマージする" }
+explanation:
+  correct: "running-config へコピーすると、行の追加と変更は行われますが、ファイルにない行は削除されません。configure replace を使うと、実行中の設定をファイルの内容と一致させられます。"
+  wrong:
+    a: "ファイル全体を転送しています。"
+    b: "そのようなことは示されていません。"
+    c: "実行中の設定に表示されています。"

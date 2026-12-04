@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: es
+scenario: "Container Apps debe descargar imágenes de un Azure Container Registry privado sin usar la cuenta de administrador del registro."
+question: "¿Qué se recomienda?"
+options:
+  - { id: a, text: "Habilitar el usuario administrador y guardar su contraseña" }
+  - { id: b, text: "Hacer público el registro" }
+  - { id: c, text: "Dar a la aplicación una identidad administrada con el rol AcrPull en el registro" }
+  - { id: d, text: "Copiar las imágenes a una cuenta de almacenamiento" }
+explanation:
+  correct: "Una identidad administrada con AcrPull permite a la aplicación descargar imágenes de forma segura con autenticación de Entra ID."
+  wrong:
+    a: "No se recomienda."
+    b: "Expone las imágenes."
+    d: "Una cuenta de almacenamiento no es un registro."

@@ -1,0 +1,31 @@
+id: ai901-q-0034
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public service assistant works well for the project team but older residents and screen reader users struggle with it."
+question: "Which principle should guide the fix?"
+options:
+  - { id: a, text: "Accountability" }
+  - { id: b, text: "Fairness" }
+  - { id: c, text: "Inclusiveness" }
+  - { id: d, text: "Privacy and security" }
+answer: [c]
+explanation:
+  correct: "Inclusive design makes AI usable and beneficial for people of all abilities."
+  wrong:
+    a: "About responsibility."
+    b: "About treating groups equally in outcomes."
+    d: "About data protection."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["responsible ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

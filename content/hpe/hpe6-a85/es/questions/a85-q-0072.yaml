@@ -1,0 +1,16 @@
+id: a85-q-0072
+exam: hpe6-a85
+lang: es
+scenario: "Se planea una línea base para una red de campus."
+question: "¿Qué periodo es el mejor?"
+options:
+  - { id: a, text: "Una hora en un día festivo" }
+  - { id: b, text: "La noche del cambio de versión" }
+  - { id: c, text: "Una sola mañana" }
+  - { id: d, text: "Una semana normal completa, una vez que la red esté estable" }
+explanation:
+  correct: "Las líneas base cubren un ciclo de negocio completo de uso normal."
+  wrong:
+    a: "No es representativo."
+    b: "Es inestable."
+    c: "Es demasiado corto."

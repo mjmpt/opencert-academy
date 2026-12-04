@@ -1,0 +1,19 @@
+id: az900-q-0030
+exam: az-900
+lang: fr
+scenario: >
+  Avant de signer un contrat, un chef de projet a besoin d'une estimation des coûts mensuels pour deux machines virtuelles, un compte de stockage et du trafic sortant dans la région West Europe. Rien n'est encore déployé.
+question: >
+  Quel outil le chef de projet doit-il utiliser ?
+options:
+  - { id: a, text: "Le calculateur de prix Azure (Pricing Calculator)" }
+  - { id: b, text: "L'analyse des coûts dans Microsoft Cost Management" }
+  - { id: c, text: "Un budget avec des alertes" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: >
+    Le calculateur de prix estime le coût des ressources avant leur déploiement, en utilisant la région, le niveau et l'utilisation que vous saisissez.
+  wrong:
+    b: L'analyse des coûts montre les dépenses sur des ressources qui existent déjà. Rien n'étant déployé, il n'y a rien à analyser.
+    c: Les budgets alertent sur les dépenses réelles ou prévues des ressources déployées ; ils n'estiment pas une conception.
+    d: Advisor fournit des recommandations sur les ressources que vous utilisez déjà.

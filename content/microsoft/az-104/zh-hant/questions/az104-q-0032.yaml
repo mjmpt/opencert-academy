@@ -1,0 +1,16 @@
+id: az104-q-0032
+exam: az-104
+lang: zh-hant
+scenario: "某個報表工作每晚在容器中執行 20 分鐘，不需要協調或自動調整。"
+question: "哪一項服務最簡單？"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure App Service 方案" }
+  - { id: d, text: "Azure Container Instances" }
+explanation:
+  correct: "Container Instances 可依需求執行容器，無需管理伺服器，並依秒計費。"
+  wrong:
+    a: "這需要管理叢集。"
+    b: "這需要管理虛擬機器。"
+    c: "這適用於網頁應用程式。"

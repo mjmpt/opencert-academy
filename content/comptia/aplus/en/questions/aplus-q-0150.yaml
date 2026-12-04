@@ -1,0 +1,31 @@
+id: aplus-q-0150
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several domain PCs show the wrong time and users cannot reach the intranet."
+question: "Which command helps fix time sync?"
+options:
+  - { id: a, text: "w32tm /resync" }
+  - { id: b, text: "sfc /scannow" }
+  - { id: c, text: "chkdsk /f" }
+  - { id: d, text: "netstat -ano" }
+answer: [a]
+explanation:
+  correct: "The Windows Time service resyncs the clock with its source."
+  wrong:
+    b: "System files."
+    c: "Disk check."
+    d: "Connections."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc
+    title: "sfc (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["sfc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

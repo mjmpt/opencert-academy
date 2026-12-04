@@ -1,0 +1,16 @@
+id: aif-q-0039
+exam: aif-c01
+lang: es
+scenario: "Un equipo entrena un modelo con 50.000 tickets de soporte, cada uno etiquetado con el departamento correcto. Después, el modelo enruta los tickets nuevos."
+question: "¿De qué tipo de aprendizaje se trata?"
+options:
+  - { id: a, text: "Aprendizaje no supervisado" }
+  - { id: b, text: "Aprendizaje supervisado" }
+  - { id: c, text: "Aprendizaje por refuerzo" }
+  - { id: d, text: "Agrupamiento" }
+explanation:
+  correct: "Cada ejemplo de entrenamiento tiene la respuesta correcta (el departamento), así que el modelo aprende de datos etiquetados, lo que es aprendizaje supervisado."
+  wrong:
+    a: "El aprendizaje no supervisado funciona sin etiquetas; estos tickets tienen adjunto el departamento correcto."
+    c: "El aprendizaje por refuerzo aprende de recompensas por acciones, no de ejemplos etiquetados."
+    d: "El agrupamiento es una técnica no supervisada que encuentra grupos sin etiquetas."

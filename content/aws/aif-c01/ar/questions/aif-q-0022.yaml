@@ -1,0 +1,17 @@
+id: aif-q-0022
+exam: aif-c01
+lang: ar
+scenario: "يضيف فريق دعم خمسة أمثلة بريد إلكتروني مصنفة، كل منها بالفئة الصحيحة، إلى موجه التصنيف."
+question: "ما هي هذه التقنية؟"
+options:
+  - { id: a, text: "التوجيه الصفري (Zero-shot prompting)" }
+  - { id: b, text: "التوجيه بعدد قليل من الأمثلة (Few-shot prompting)" }
+  - { id: c, text: "الضبط الدقيق (Fine-tuning)" }
+  - { id: d, text: "التوجيه خطوة بخطوة (Chain-of-thought prompting)" }
+answer: [b]
+explanation:
+  correct: "تضمين عدة أمثلة في الموجه هو التوجيه بعدد قليل من الأمثلة (Few-shot prompting)."
+  wrong:
+    a: "الصفر لا يحتوي على أمثلة."
+    c: "يغير الضبط الدقيق أوزان النموذج من خلال التدريب."
+    d: "يطلب التوجيه خطوة بخطوة استدلالاً تفصيلياً."

@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: es
+scenario: "El chatbot de una tienda responde preguntas sobre la competencia e inventa condiciones de garantía."
+question: "¿Qué cambio en el mensaje del sistema ayuda más?"
+options:
+  - { id: a, text: "\"Es un asistente útil.\"" }
+  - { id: b, text: "Quitar el mensaje del sistema" }
+  - { id: c, text: "Limitar el alcance a la tienda, dar los datos de la garantía y decir qué responder cuando falte información" }
+  - { id: d, text: "Aumentar max tokens" }
+explanation:
+  correct: "Un mensaje del sistema específico, con alcance, datos y reglas para cuando falta información, reduce los errores."
+  wrong:
+    a: "Demasiado genérico."
+    b: "Menos control."
+    d: "Respuestas más largas, los mismos problemas."

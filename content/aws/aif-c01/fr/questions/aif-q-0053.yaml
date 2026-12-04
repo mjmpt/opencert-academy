@@ -1,0 +1,16 @@
+id: aif-q-0053
+exam: aif-c01
+lang: fr
+scenario: "Une équipe choisit un modèle pour un chat client qui doit répondre en moins de 2 secondes à fort volume. Un grand modèle obtient 94 % sur son jeu de test en 6 secondes ; un modèle moyen obtient 92 % en 1,8 seconde à un coût inférieur."
+question: "Quel choix répond le mieux aux exigences énoncées ?"
+options:
+  - { id: a, text: "Le modèle moyen, car il répond aux besoins de latence et de coût avec une qualité presque équivalente" }
+  - { id: b, text: "Le grand modèle, car la qualité la plus élevée l'emporte toujours" }
+  - { id: c, text: "Aucun des deux ; entraîner un nouveau modèle de fondation à partir de zéro" }
+  - { id: d, text: "Le grand modèle avec une température plus élevée" }
+explanation:
+  correct: "La sélection de modèle met en balance les performances avec la latence, le coût et les contraintes ; le modèle moyen respecte la limite stricte de latence avec une qualité à peine inférieure."
+  wrong:
+    b: "Il ne respecte pas l'exigence de latence de 2 secondes."
+    c: "Le pré-entraînement à partir de zéro est beaucoup plus coûteux et inutile ici."
+    d: "La température ne réduit pas la latence et ajoute du caractère aléatoire."

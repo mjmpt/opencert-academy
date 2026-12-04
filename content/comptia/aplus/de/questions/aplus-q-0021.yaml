@@ -1,0 +1,16 @@
+id: aplus-q-0021
+exam: aplus
+lang: de
+scenario: "Ein Lager muss Paletten mit Tags verfolgen, die ohne Sichtverbindung oder Batterien in den Tags gelesen werden können."
+question: "Welche Technologie passt?"
+options:
+  - { id: a, text: "Bluetooth LE" }
+  - { id: b, text: "Passive RFID" }
+  - { id: c, text: "NFC" }
+  - { id: d, text: "Wi-Fi 7" }
+explanation:
+  correct: "Passive RFID-Tags werden durch das Signal des Lesegeräts mit Strom versorgt."
+  wrong:
+    a: "Tags benötigen Batterien."
+    c: "Reichweite beträgt nur wenige Zentimeter."
+    d: "Nicht zum Taggen geeignet."

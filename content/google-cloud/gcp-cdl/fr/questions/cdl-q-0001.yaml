@@ -1,0 +1,16 @@
+id: cdl-q-0001
+exam: gcp-cdl
+lang: fr
+scenario: "Un distributeur remplace sa tarification par lots nocturne par une tarification en temps réel, ouvre un canal en ligne et utilise les données clients pour personnaliser les offres, ce qui change la façon dont l'entreprise sert ses clients."
+question: "Quel terme décrit le mieux ce changement ?"
+options:
+  - { id: a, text: "Virtualisation de serveurs" }
+  - { id: b, text: "Transformation numérique" }
+  - { id: c, text: "Lift and shift" }
+  - { id: d, text: "Standard ouvert" }
+explanation:
+  correct: "La transformation numérique consiste à utiliser des technologies modernes pour changer la façon dont une entreprise fonctionne et apporte de la valeur à ses clients, et ne se limite pas au remplacement de systèmes."
+  wrong:
+    a: "La virtualisation est une technologie, et non un changement dans la façon dont l'entreprise travaille et sert ses clients."
+    c: "Le lift and shift déplace les charges de travail telles quelles ; il ne change pas le modèle économique."
+    d: "Un standard ouvert est une spécification publique, et non un changement métier."

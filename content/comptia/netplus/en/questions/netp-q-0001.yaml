@@ -1,0 +1,31 @@
+id: netp-q-0001
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician confirms a PC has a link light and a correct IP address, but a web application will not load because the server's service is stopped."
+question: "At which OSI layer is the problem?"
+options:
+  - { id: a, text: "Layer 1" }
+  - { id: b, text: "Layer 3" }
+  - { id: c, text: "Layer 7" }
+  - { id: d, text: "Layer 2" }
+answer: [c]
+explanation:
+  correct: "The application service itself is down, which is the application layer."
+  wrong:
+    a: "The link light shows the physical layer works."
+    b: "Addressing is correct."
+    d: "Frames reach the switch."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol"
+    checked: 2026-11-24
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

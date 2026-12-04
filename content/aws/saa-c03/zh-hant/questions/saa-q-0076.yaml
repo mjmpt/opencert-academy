@@ -1,0 +1,16 @@
+id: saa-q-0076
+exam: saa-c03
+lang: zh-hant
+scenario: "一個開發用的 Aurora 資料庫每天僅使用數小時，且負載變動不定。"
+question: "哪一個選項可以降低成本？"
+options:
+  - { id: a, text: "較大的佈建執行個體" }
+  - { id: b, text: "具備兩個複本的 Multi-AZ" }
+  - { id: c, text: "3 年期保留執行個體" }
+  - { id: d, text: "設定低最小容量的 Aurora Serverless v2" }
+explanation:
+  correct: "Aurora Serverless v2 會隨著需求自動擴展容量。"
+  wrong:
+    a: "成本更高。"
+    b: "更多成本。"
+    c: "適用於穩定使用。"

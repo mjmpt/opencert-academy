@@ -1,0 +1,16 @@
+id: az900-q-0093
+exam: az-900
+lang: es
+scenario: "Un cliente pregunta si puede elegir en qué edificio de centro de datos de Azure se ejecuta su VM."
+question: "¿Qué es cierto?"
+options:
+  - { id: a, text: "Sí, por el nombre del centro de datos en el portal" }
+  - { id: b, text: "Sí, llamando al soporte de Microsoft" }
+  - { id: c, text: "No, los clientes eligen una región (y opcionalmente una zona), no un centro de datos específico" }
+  - { id: d, text: "No, Azure también elige la región" }
+explanation:
+  correct: "Los centros de datos no se pueden elegir directamente; se agrupan en regiones y zonas."
+  wrong:
+    a: "No se expone."
+    b: "No se ofrece."
+    d: "Los clientes eligen la región."

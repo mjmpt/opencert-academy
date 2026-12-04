@@ -1,0 +1,16 @@
+id: saa-q-0022
+exam: saa-c03
+lang: zh-hans
+scenario: "一个 Web 层在单个可用区内的两台 EC2 实例上运行，且没有负载均衡器。在有人修复之前，一台实例发生故障就会使容量减半。"
+question: "哪种做法最能提高可用性？"
+options:
+  - { id: a, text: "换用更大的实例" }
+  - { id: b, text: "在同一可用区中增加更多实例" }
+  - { id: c, text: "在带有健康检查的负载均衡器后端跨多个可用区配置 Auto Scaling 组" }
+  - { id: d, text: "在每台实例上绑定弹性 IP 地址" }
+explanation:
+  correct: "跨可用区的 Auto Scaling 组会自动替换不健康的实例，而负载均衡器只会将流量路由到健康目标。"
+  wrong:
+    a: "仍然位于单个可用区且需要手动恢复。"
+    b: "仍然容易受到单个可用区故障的影响。"
+    d: "静态 IP 不会增加冗余。"

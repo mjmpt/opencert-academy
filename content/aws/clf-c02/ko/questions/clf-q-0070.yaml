@@ -1,0 +1,16 @@
+id: clf-q-0070
+exam: clf-c02
+lang: ko
+scenario: "로스앤젤레스의 한 미디어 회사는 사무실 근처에서 AWS 컴퓨팅을 사용하는 영상 편집 워크스테이션에 한 자릿수 밀리초 단위의 지연 시간이 필요합니다."
+question: "어떤 인프라 옵션이 맞습니까?"
+options:
+  - { id: a, text: "AWS Local Zones" }
+  - { id: b, text: "AWS Outposts" }
+  - { id: c, text: "멀리 떨어진 리전의 추가 가용 영역" }
+  - { id: d, text: "Amazon CloudFront 엣지 캐싱만" }
+explanation:
+  correct: "Local Zones는 AWS 컴퓨팅과 스토리지를 사용자와 가까운 대도시 지역에 배치해 매우 낮은 지연 시간을 제공합니다."
+  wrong:
+    b: "Outposts는 AWS 하드웨어를 고객의 데이터센터에 설치합니다."
+    c: "멀리 떨어진 리전을 쓰면 지연 시간이 늘어납니다."
+    d: "CloudFront는 콘텐츠를 캐시할 뿐, 편집 컴퓨팅을 실행하지는 않습니다."

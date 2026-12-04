@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: zh-hant
+scenario: "某團隊需要一個測試實驗室，每週必須在其中安裝自訂驅動程式與特定的作業系統版本。"
+question: "哪一種服務類型最適合？"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "無伺服器函式 (Serverless functions)" }
+explanation:
+  correct: "IaaS 最適合需要完整控制作業系統的工作負載。"
+  wrong:
+    b: "無法存取作業系統。"
+    c: "作業系統是由平臺管理且被鎖定。"
+    d: "沒有作業系統控制權。"

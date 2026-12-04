@@ -1,0 +1,17 @@
+id: dva-q-0035
+exam: dva-c02
+lang: zh-hans
+scenario: "应用程序使用一个 KMS 密钥加密多个租户的记录，并希望如果记录在错误的租户下解密，则解密调用失败。"
+options:
+  - { id: a, text: "密钥别名 (aliases)" }
+  - { id: b, text: "授权 (Grants)" }
+  - { id: c, text: "带有租户 ID 的加密上下文 (encryption context)" }
+  - { id: d, text: "多区域密钥" }
+question: "哪个 KMS 特性有帮助？"
+answer: [c]
+explanation:
+  correct: "加密上下文是附加的经身份验证的数据。解密必须提供相同的上下文，因此不匹配的租户 ID 会导致解密失败。"
+  wrong:
+    a: "密钥的名称；与数据无绑定。"
+    b: "委派权限，但不将密文绑定到租户。"
+    d: "在区域之间复制密钥。"

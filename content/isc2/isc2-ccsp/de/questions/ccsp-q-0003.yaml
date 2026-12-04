@@ -1,0 +1,16 @@
+id: ccsp-q-0003
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Kunde führt das Offboarding eines Mandanten durch, dessen Daten auf gemeinsam genutztem Anbieterspeicher liegen, auf den der Kunde physisch nicht zugreifen kann."
+question: "Welche Bereinigungsmethode ist am praktikabelsten?"
+options:
+  - { id: a, text: "Cryptographic Erase durch Vernichtung der Verschlüsselungsschlüssel des Mandanten" }
+  - { id: b, text: "Entmagnetisieren (Degaussing) der Festplatten des Anbieters" }
+  - { id: c, text: "Einmaliges Überschreiben der Dateien" }
+  - { id: d, text: "Löschen der Benutzerkonten" }
+explanation:
+  correct: "Die Vernichtung der Schlüssel macht alle verschlüsselten Kopien unlesbar, wie für Purge-Methoden in NIST SP 800-88 beschrieben."
+  wrong:
+    b: "Der Kunde hat keinen physischen Zugriff."
+    c: "Kopien und Replikate können bestehen bleiben."
+    d: "Die Daten bleiben erhalten."

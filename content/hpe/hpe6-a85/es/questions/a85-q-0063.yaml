@@ -1,0 +1,16 @@
+id: a85-q-0063
+exam: hpe6-a85
+lang: es
+scenario: "Los fallos de autenticación afectan solo al SSID de estudiantes, en todos los edificios, desde las 09:30."
+question: "¿Qué sugiere este alcance?"
+options:
+  - { id: a, text: "Un componente compartido de ese SSID, como su política de RADIUS o su certificado" }
+  - { id: b, text: "Un AP defectuoso" }
+  - { id: c, text: "Una falla de cable" }
+  - { id: d, text: "Un problema de PoE en un switch" }
+explanation:
+  correct: "Un alcance amplio limitado a un SSID apunta a un SSID compartido o a un componente de autenticación compartido."
+  wrong:
+    b: "Afectaría solo a una zona."
+    c: "Sería local."
+    d: "Sería local y afectaría a todos los SSID."

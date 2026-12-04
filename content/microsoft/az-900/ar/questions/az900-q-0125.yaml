@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: ar
+scenario: "تحتاج شركة إلى تصدير كمية كبيرة من البيانات خارج Azure إلى مركز البيانات الخاص بها."
+question: "ما هو الخيار الذي يمكنه القيام بذلك مادياً؟"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "مستوى الأرشيف" }
+explanation:
+  correct: "تدعم Data Box كلاً من الاستيراد إلى والتصدير من Azure."
+  wrong:
+    a: "تنقل أحمال العمل إلى داخل Azure."
+    b: "مزامنة، عبر الشبكة."
+    d: "مستوى تخزين."

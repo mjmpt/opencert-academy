@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: ja
+scenario: "3 層のアプリを実行する Azure VM は、手順の間にスクリプトを挟みながら、定義された順序で別のリージョンへフェイルオーバーする必要があります。"
+question: "何を推奨すべきですか？"
+options:
+  - { id: a, text: "リカバリープランを備えた Azure Site Recovery" }
+  - { id: b, text: "Azure Backup のみ" }
+  - { id: c, text: "可用性ゾーン" }
+  - { id: d, text: "VM のディスクだけに対する Storage GRS" }
+explanation:
+  correct: "Site Recovery は VM を別のリージョンに複製します。リカバリープランは、スクリプトと手動の手順を使ってフェイルオーバーの順序を定めます。"
+  wrong:
+    b: "復元に時間がかかり、調整されたフェイルオーバーの仕組みがありません。"
+    c: "リージョン内での保護です。"
+    d: "調整された VM のフェイルオーバーではありません。"

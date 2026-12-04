@@ -1,0 +1,16 @@
+id: aif-q-0016
+exam: aif-c01
+lang: ko
+scenario: "데이터 사이언스 팀은 공개 소스 사전 학습 모델을 고르고, 몇 단계만에 자신의 계정에 배포하기를 원합니다."
+question: "어떤 AWS 기능이 적합합니까?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+explanation:
+  correct: "SageMaker JumpStart는 사전 학습된 공개 소스 모델을 제공하며, 이를 SageMaker AI에 배포하고 미세 조정할 수 있습니다."
+  wrong:
+    a: "Guardrails는 입력과 출력을 걸러냅니다."
+    c: "Trusted Advisor는 모범 사례를 점검합니다."
+    d: "Quick은 분석과 대시보드를 위한 서비스입니다."

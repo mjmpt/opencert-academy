@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: ko
+scenario: "소송으로 인해 회사는 한 프로젝트와 관련된 모든 이메일과 Teams 메시지를 보존하고 제출해야 합니다."
+question: "어떤 솔루션이 적합합니까?"
+options:
+  - { id: a, text: "사례, 보존, 검색이 포함된 eDiscovery" }
+  - { id: b, text: "Audit(Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "eDiscovery 사례는 보존을 사용해 콘텐츠를 유지하고, 검색을 사용해 콘텐츠를 수집하고 내보냅니다."
+  wrong:
+    b: "활동을 기록할 뿐, 법적 사건을 위해 콘텐츠를 보존하지는 않습니다."
+    c: "공유를 막는 기능입니다."
+    d: "장치 보호 기능입니다."

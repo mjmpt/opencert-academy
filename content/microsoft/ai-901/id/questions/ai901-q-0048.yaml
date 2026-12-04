@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: id
+scenario: "Sebuah agent harus menjawab pertanyaan dari manual servis 40 halaman yang diunggah oleh toko."
+question: "Tool mana yang harus ditambahkan ke agent?"
+options:
+  - { id: a, text: "Code interpreter" }
+  - { id: b, text: "Pembuatan gambar" }
+  - { id: c, text: "Speech to text" }
+  - { id: d, text: "File search" }
+explanation:
+  correct: "File search mendasarkan jawaban agent pada dokumen yang diunggah."
+  wrong:
+    a: "Menjalankan kode."
+    b: "Membuat gambar."
+    c: "Audio."

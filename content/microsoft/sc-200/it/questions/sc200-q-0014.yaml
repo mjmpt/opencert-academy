@@ -1,0 +1,16 @@
+id: sc200-q-0014
+exam: sc-200
+lang: it
+scenario: "Una tabella nell'area di lavoro Sentinel deve conservare i dati per due anni. Le query interattive sono necessarie solo per 90 giorni."
+question: "Quale impostazione viene utilizzata?"
+options:
+  - { id: a, text: "Intervallo di tempo del workbook" }
+  - { id: b, text: "Periodo di lookback della regola di analisi" }
+  - { id: c, text: "Conservazione a livello di tabella: conservazione interattiva più conservazione totale (a lungo termine)" }
+  - { id: d, text: "Trasformazione della regola di raccolta dati" }
+explanation:
+  correct: "Le tabelle di Log Analytics hanno un periodo di conservazione interattiva e un periodo di conservazione totale; i dati oltre la conservazione interattiva rimangono nella conservazione a lungo termine."
+  wrong:
+    a: "Influisce solo sulla visualizzazione."
+    b: "Influisce sui dati interrogati da una regola."
+    d: "Modella i dati in fase di inserimento."

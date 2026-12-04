@@ -1,0 +1,31 @@
+id: clf-q-0078
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Thousands of delivery trucks send location readings every few seconds. The company wants to process them as they arrive and alert dispatchers within seconds."
+question: "Which service is designed to collect this data?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "AWS Glue" }
+answer: [a]
+explanation:
+  correct: "Kinesis Data Streams collects and processes streaming data in real time."
+  wrong:
+    b: "Athena queries stored data, not live streams."
+    c: "A data warehouse for analytical queries."
+    d: "Glue catalogs and transforms data, usually in batches."
+sources:
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["real time"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

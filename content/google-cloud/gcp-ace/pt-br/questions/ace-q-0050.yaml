@@ -1,0 +1,16 @@
+id: ace-q-0050
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma empresa precisa manter arquivos de conformidade por 7 anos e espera ler esses dados menos de uma vez por ano."
+question: "Qual classe do Cloud Storage é a mais econômica?"
+options:
+  - { id: a, text: "Archive" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Nearline" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "O armazenamento Archive tem o menor custo de armazenamento para dados acessados menos de uma vez por ano."
+  wrong:
+    b: "Maior custo de armazenamento."
+    c: "Para acesso aproximadamente mensal."
+    d: "Para acesso aproximadamente trimestral."

@@ -1,0 +1,31 @@
+id: dva-q-0025
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application on EC2 needs to read objects from one S3 bucket. A developer proposes putting an IAM user's access keys in the application config file."
+question: "What is the recommended approach?"
+options:
+  - { id: a, text: "Store the keys in an environment variable instead" }
+  - { id: b, text: "Attach an IAM role to the instance through an instance profile with read access to that bucket" }
+  - { id: c, text: "Use the root user's keys for simplicity" }
+  - { id: d, text: "Make the bucket public" }
+answer: [b]
+explanation:
+  correct: "An instance profile gives the app temporary credentials that rotate automatically, and the SDK finds them through the default credential provider chain."
+  wrong:
+    a: "Still long-term keys that can leak."
+    c: "Never use root credentials in applications."
+    d: "Exposes data to everyone."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM"
+    checked: 2026-11-24
+    expect: ["least privilege", "temporary credentials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

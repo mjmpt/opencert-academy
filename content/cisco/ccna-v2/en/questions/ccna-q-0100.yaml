@@ -1,0 +1,31 @@
+id: ccna-q-0100
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer copies a saved configuration file from an SFTP server into running-config to undo a change. Afterward, a new ACL added during the change is still present."
+question: "Why?"
+options:
+  - { id: a, text: "SFTP transfers only part of the file" }
+  - { id: b, text: "The file was corrupted" }
+  - { id: c, text: "The ACL is stored in NVRAM only" }
+  - { id: d, text: "Copying into running-config merges the file instead of replacing the configuration" }
+answer: [d]
+explanation:
+  correct: "Copying to running-config adds and changes lines but does not remove lines missing from the file. configure replace makes the running configuration match the file."
+  wrong:
+    a: "It transfers the whole file."
+    b: "Not indicated."
+    c: "Running configuration shows it."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture"
+    checked: 2026-11-25
+    expect: ["SSH"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

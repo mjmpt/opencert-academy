@@ -1,0 +1,16 @@
+id: dva-q-0047
+exam: dva-c02
+lang: zh-hans
+scenario: "一个团队将容器镜像部署到 Lambda，需要确保发布标签始终指向同一个镜像。"
+question: "哪项 ECR 设置有助于实现这一目标？"
+options:
+  - { id: a, text: "推送时进行镜像扫描" }
+  - { id: b, text: "生命周期策略" }
+  - { id: c, text: "标签不可变性" }
+  - { id: d, text: "跨区域复制" }
+explanation:
+  correct: "启用标签不可变性后，已推送的标签无法被覆盖，因此该标签始终对应同一个镜像。"
+  wrong:
+    a: "用于发现漏洞，不会保护标签。"
+    b: "用于删除旧镜像。"
+    d: "将镜像复制到其他区域。"

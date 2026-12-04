@@ -1,0 +1,31 @@
+id: aplus-q-0141
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician plans to degauss a box of USB flash drives."
+question: "What is the problem?"
+options:
+  - { id: a, text: "Degaussing is too slow" }
+  - { id: b, text: "Degaussing needs internet access" }
+  - { id: c, text: "Degaussing only works on optical discs" }
+  - { id: d, text: "Degaussing does not erase flash memory; shred them instead" }
+answer: [d]
+explanation:
+  correct: "Degaussing affects magnetic media only."
+  wrong:
+    a: "Not the issue."
+    b: "Not true."
+    c: "Wrong."
+sources:
+  - url: https://environment.ec.europa.eu/topics/waste-and-recycling/waste-electrical-and-electronic-equipment-weee_en
+    title: "Waste from electrical and electronic equipment (European Commission)"
+    checked: 2026-11-24
+    expect: ["weee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

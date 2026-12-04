@@ -1,0 +1,16 @@
+id: saa-q-0050
+exam: saa-c03
+lang: ja
+scenario: "Application Load Balancerの背後にあるパブリックWebアプリケーションがSQLインジェクション攻撃を受けています。"
+question: "これらのリクエストをフィルタリングするサービスはどれですか。"
+options:
+  - { id: a, text: "ネットワークACL" }
+  - { id: b, text: "セキュリティグループ" }
+  - { id: c, text: "ロードバランサー上のAWS WAF" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS WAFはSQLインジェクション保護などのルールを使用してHTTPリクエストを検査します。"
+  wrong:
+    a: "IPとポートのみでフィルタリングします。"
+    b: "IPとポートのみでフィルタリングします。"
+    d: "バックアップ用サービスです。"

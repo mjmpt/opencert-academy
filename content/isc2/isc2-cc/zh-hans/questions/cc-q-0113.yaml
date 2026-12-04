@@ -1,0 +1,16 @@
+id: cc-q-0113
+exam: isc2-cc
+lang: zh-hans
+scenario: "一个团队需要使用单个共享密钥快速加密大规模备份数据。"
+question: "哪种加密方式最合适？"
+options:
+  - { id: a, text: "非对称加密" }
+  - { id: b, text: "对称加密，例如 AES" }
+  - { id: c, text: "哈希运算" }
+  - { id: d, text: "编码" }
+explanation:
+  correct: "对称加密运算速度快，非常适合对大批量数据进行加密。"
+  wrong:
+    a: "非对称加密速度较慢，且使用公私钥对。"
+    c: "哈希是单向运算，不能还原数据，不属于加密。"
+    d: "编码仅用于数据格式转换，不提供安全保护。"

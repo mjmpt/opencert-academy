@@ -1,0 +1,16 @@
+id: aplus-q-0168
+exam: aplus
+lang: de
+scenario: "Ein Windows-Benutzer wünscht automatische Kopien persönlicher Ordner auf einem externen Laufwerk."
+question: "Welche integrierte Funktion passt dazu?"
+options:
+  - { id: a, text: "Time Machine" }
+  - { id: b, text: "Dateiversionsverlauf" }
+  - { id: c, text: "BitLocker" }
+  - { id: d, text: "Datenträgerbereinigung" }
+explanation:
+  correct: "Der Dateiversionsverlauf sichert Benutzerordner auf einem anderen Laufwerk."
+  wrong:
+    a: "macOS."
+    c: "Verschlüsselung."
+    d: "Gibt Speicherplatz frei."

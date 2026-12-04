@@ -1,0 +1,16 @@
+id: ace-q-0048
+exam: gcp-ace
+lang: es
+scenario: "Un trabajo por lotes se ejecuta cada noche, tolera interrupciones y debe costar lo menos posible en Compute Engine."
+question: "¿Qué opción de VM encaja?"
+options:
+  - { id: a, text: "Nodos de inquilino único" }
+  - { id: b, text: "VM estándar con compromiso de uso para un trabajo corto" }
+  - { id: c, text: "Solo VM blindadas (Shielded VM)" }
+  - { id: d, text: "VM Spot" }
+explanation:
+  correct: "Las VM Spot son mucho más baratas, pero pueden ser expropiadas."
+  wrong:
+    a: "Hardware dedicado, con un coste mayor."
+    b: "Los compromisos encajan con un uso constante."
+    c: "Es una función de seguridad, no un modelo de coste."

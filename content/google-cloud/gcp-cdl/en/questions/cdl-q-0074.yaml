@@ -1,0 +1,31 @@
+id: cdl-q-0074
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During an incident, engineers need to see which service in a chain of microservices adds most of the delay to checkout requests."
+question: "Which tool fits best?"
+options:
+  - { id: a, text: "Cloud Billing reports" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Profiler" }
+  - { id: d, text: "Cloud Trace" }
+answer: [d]
+explanation:
+  correct: "Cloud Trace follows requests across services and shows where latency occurs."
+  wrong:
+    a: "Show costs, not request delays."
+    b: "Groups errors, not timing across services."
+    c: "Shows CPU and memory use in code, not per-request paths across services."
+sources:
+  - url: https://cloud.google.com/trace/docs/overview
+    title: "Cloud Trace overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["latency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

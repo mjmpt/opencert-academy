@@ -1,0 +1,16 @@
+id: az900-q-0148
+exam: az-900
+lang: es
+scenario: "Los recursos solo pueden crearse en dos regiones de la UE; cualquier otra región debe bloquearse."
+question: "¿Qué debe usarse?"
+options:
+  - { id: a, text: "Un bloqueo CanNotDelete" }
+  - { id: b, text: "Una etiqueta" }
+  - { id: c, text: "Azure Policy con la definición de ubicaciones permitidas y el efecto Deny" }
+  - { id: d, text: "El rol Reader de Azure RBAC" }
+explanation:
+  correct: "Azure Policy puede denegar los recursos que incumplen reglas como las ubicaciones permitidas."
+  wrong:
+    a: "Solo impide el borrado."
+    b: "No bloquea."
+    d: "Bloquea todos los cambios, no solo las regiones."

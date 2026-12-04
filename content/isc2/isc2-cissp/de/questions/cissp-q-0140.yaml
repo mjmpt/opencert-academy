@@ -1,0 +1,16 @@
+id: cissp-q-0140
+exam: isc2-cissp
+lang: de
+scenario: "Ein Geschäftsbereichsleiter entscheidet, wer auf die Vertriebsdaten zugreifen darf und wie sie klassifiziert werden. Das IT-Team führt die Backups und Zugriffskontrollen aus."
+question: "Welche Rollen haben sie inne?"
+options:
+  - { id: a, text: "Beide sind Data Custodians" }
+  - { id: b, text: "Das IT-Team ist der Data Owner" }
+  - { id: c, text: "Der Geschäftsbereichsleiter ist der Auftragsverarbeiter (Data Processor)" }
+  - { id: d, text: "Der Geschäftsbereichsleiter ist der Data Owner; die IT ist der Custodian" }
+explanation:
+  correct: "Der Owner trägt die Rechenschaftspflicht und legt Klassifizierung sowie Zugriffsregeln fest. Der Custodian setzt die Kontrollen im Tagesbetrieb um und pflegt sie."
+  wrong:
+    a: "Der Geschäftsbereichsleiter entscheidet; die IT führt aus."
+    b: "Die IT legt die Klassifizierung nicht fest."
+    c: "Ein Auftragsverarbeiter handelt im Datenschutzrecht für einen Verantwortlichen."

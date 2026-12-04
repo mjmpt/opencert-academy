@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: ko
+scenario: "매일 밤 온프레미스 SQL Server, SaaS CRM, CSV 파일의 데이터를 복사하고 변환하여 데이터 레이크에 넣어야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory(또는 Fabric 파이프라인)" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Data Factory 파이프라인은 일정에 따라 데이터를 복사하고 변환하며, 많은 커넥터와 온프레미스 원본용 자체 호스팅 통합 런타임을 제공합니다."
+  wrong:
+    a: "이벤트 라우팅 서비스입니다."
+    c: "메시징 서비스입니다."
+    d: "관리자 액세스 서비스입니다."

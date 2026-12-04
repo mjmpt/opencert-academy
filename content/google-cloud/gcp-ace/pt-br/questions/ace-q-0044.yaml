@@ -1,0 +1,16 @@
+id: ace-q-0044
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma empresa quer impedir que qualquer projeto da sua organização crie endereços IP externos em VMs."
+question: "O que o administrador deve usar?"
+options:
+  - { id: a, text: "Uma regra de firewall em cada projeto" }
+  - { id: b, text: "Uma restrição de política da organização aplicada no nó da organização" }
+  - { id: c, text: "Um orçamento de faturamento" }
+  - { id: d, text: "Um papel personalizado do IAM" }
+explanation:
+  correct: "As restrições de política da organização limitam a configuração de recursos em toda a hierarquia."
+  wrong:
+    a: "É por projeto e não impede a criação de IPs."
+    c: "Controla alertas de gastos, não recursos."
+    d: "Papéis concedem permissões; não impõem uma proibição para os owners."

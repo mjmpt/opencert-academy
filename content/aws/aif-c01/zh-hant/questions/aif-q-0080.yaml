@@ -1,0 +1,16 @@
+id: aif-q-0080
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司在 Amazon Bedrock 上以自己的資料微調基礎模型，並在其上建置應用程式。治理團隊使用生成式 AI 安全範圍矩陣對它進行分類。"
+question: "哪一個範圍適用？"
+options:
+  - { id: a, text: "消費者應用程式" }
+  - { id: b, text: "微調模型" }
+  - { id: c, text: "企業應用程式" }
+  - { id: d, text: "自行訓練模型" }
+explanation:
+  correct: "以自有資料客製化現有的 FM，會使解決方案落在微調模型範圍，並增加訓練資料與客製模型的責任。"
+  wrong:
+    a: "這是使用公開的 GenAI 服務。"
+    c: "這是內建 GenAI 功能的第三方商務應用程式。"
+    d: "這是從零開始訓練模型。"

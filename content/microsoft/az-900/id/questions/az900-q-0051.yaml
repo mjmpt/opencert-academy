@@ -1,0 +1,20 @@
+id: az900-q-0051
+exam: az-900
+lang: id
+scenario: >
+  Setelah beberapa insiden phishing, sebuah bank ingin staf berhenti mengetikkan kata sandi sama sekali saat mereka masuk ke Microsoft Entra ID.
+question: >
+  Dua opsi manakah yang merupakan metode masuk tanpa kata sandi (passwordless)? Pilih dua.
+options:
+  - { id: a, text: "Windows Hello for Business" }
+  - { id: b, text: "FIDO2 security keys" }
+  - { id: c, text: "Kata sandi yang lebih panjang yang berubah setiap 30 hari" }
+  - { id: d, text: "Self-service password reset" }
+  - { id: e, text: "Pertanyaan keamanan" }
+explanation:
+  correct: >
+    Metode tanpa kata sandi menggantikan kata sandi dengan sesuatu yang dimiliki pengguna, seperti perangkat atau kunci keamanan, dikombinasikan dengan biometrik atau PIN. Windows Hello for Business dan kunci keamanan FIDO2 keduanya merupakan opsi tanpa kata sandi di Microsoft Entra ID.
+  wrong:
+    c: Kata sandi yang lebih panjang tetaplah kata sandi dan masih bisa di-phish.
+    d: Self-service password reset membantu pengguna mengubah kata sandi. Ini tidak menghilangkannya.
+    e: Pertanyaan keamanan adalah faktor pengetahuan yang lemah, bukan metode masuk tanpa kata sandi.

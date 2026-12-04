@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: it
+scenario: "I blob devono passare al livello Cool 30 giorni dopo l'ultima modifica, ad Archive dopo 180 giorni ed essere eliminati dopo sette anni."
+question: "Che cosa occorre configurare?"
+options:
+  - { id: a, text: "Un criterio di accesso archiviato" }
+  - { id: b, text: "Replica degli oggetti" }
+  - { id: c, text: "Un criterio di gestione del ciclo di vita" }
+  - { id: d, text: "Un blocco della risorsa" }
+explanation:
+  correct: "Le regole di gestione del ciclo di vita spostano i blob tra i livelli e li eliminano in base all'età."
+  wrong:
+    a: "Controlla le SAS."
+    b: "Copia i blob."
+    d: "Impedisce le modifiche."

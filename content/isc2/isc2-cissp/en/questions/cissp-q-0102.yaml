@@ -1,0 +1,31 @@
+id: cissp-q-0102
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical outage requires an immediate configuration change at 02:00."
+question: "How should change management handle it?"
+options:
+  - { id: a, text: "Skip it entirely" }
+  - { id: b, text: "Wait for the weekly change board" }
+  - { id: c, text: "Let any engineer decide without records" }
+  - { id: d, text: "Use the emergency change process and review it afterwards" }
+answer: [d]
+explanation:
+  correct: "Emergency changes get fast approval, are documented and reviewed after the fact."
+  wrong:
+    a: "Leaves no record."
+    b: "Too slow for an outage."
+    c: "No accountability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-23
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

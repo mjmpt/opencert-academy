@@ -1,0 +1,31 @@
+id: sc200-q-0038
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Insider Risk Management in Microsoft Purview raises an alert for a departing employee who downloaded many sensitive files."
+question: "Where is this investigated?"
+options:
+  - { id: a, text: "In an Insider Risk Management case with activity explorer, with HR and legal involved as policy requires" }
+  - { id: b, text: "In Defender for Identity only" }
+  - { id: c, text: "In Azure Policy" }
+  - { id: d, text: "In a live response session only" }
+answer: [a]
+explanation:
+  correct: "Insider risk alerts are triaged into cases in Purview, where analysts review user activity and escalate per policy."
+  wrong:
+    b: "Focuses on AD attacks."
+    c: "Resource governance."
+    d: "Device action, not the case workflow."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/insider-risk-management
+    title: "Learn about insider risk management (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["insider risk management", "policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0080
+exam: isc2-cissp
+lang: zh-hans
+scenario: "备份在过去两年中每晚都成功运行，但从来没有人尝试过恢复备份。"
+question: "缺少了哪一类过程数据？"
+options:
+  - { id: a, text: "备份作业日志" }
+  - { id: b, text: "存储容量报告" }
+  - { id: c, text: "网络带宽数据" }
+  - { id: d, text: "恢复测试结果" }
+explanation:
+  correct: "备份验证意味着证明恢复确实可行；仅凭作业成功并不能说明这一点。"
+  wrong:
+    a: "这些日志是存在的。"
+    b: "这不是问题所在。"
+    c: "这不是问题所在。"

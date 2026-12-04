@@ -1,0 +1,16 @@
+id: dva-q-0022
+exam: dva-c02
+lang: ko
+scenario: "사용자가 브라우저에서 최대 2GB 파일을 업로드합니다. API Gateway와 Lambda를 거치는 업로드는 페이로드 한도 때문에 실패합니다."
+question: "권장되는 설계는 무엇입니까?"
+options:
+  - { id: a, text: "API Gateway 페이로드 한도를 올립니다" }
+  - { id: b, text: "요청에서 파일을 Base64로 인코딩합니다" }
+  - { id: c, text: "사전 서명된 S3 URL을 반환하고, 브라우저가 S3에 직접 업로드하게 합니다" }
+  - { id: d, text: "파일을 DynamoDB에 저장합니다" }
+explanation:
+  correct: "사전 서명 URL을 쓰면 클라이언트가 AWS 자격 증명 없이도 제한된 시간 동안 객체 하나를 S3에 직접 업로드할 수 있습니다."
+  wrong:
+    a: "한도를 그 크기까지 올릴 수는 없습니다."
+    b: "페이로드를 더 크게 만듭니다."
+    d: "항목 크기 한도가 2GB보다 훨씬 작습니다."

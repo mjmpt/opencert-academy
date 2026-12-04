@@ -1,0 +1,16 @@
+id: cissp-q-0014
+exam: isc2-cissp
+lang: zh-hans
+scenario: "业务影响分析发现，订单处理在中断 8 小时后会造成严重损害。"
+question: "恢复时间目标（RTO）必须设定为多少？"
+options:
+  - { id: a, text: "恰好 8 小时" }
+  - { id: b, text: "超过 8 小时" }
+  - { id: c, text: "少于 8 小时" }
+  - { id: d, text: "与这 8 小时无关" }
+explanation:
+  correct: "8 小时是最长可容忍停机时间（MTD）。RTO 必须更短，以便在出现不可接受的损害之前完成恢复。"
+  wrong:
+    a: "RTO 必须在最长可容忍停机时间之下留出余量。"
+    b: "这超出了可容忍的停机时间。"
+    d: "RTO 是根据 MTD 设定的。"

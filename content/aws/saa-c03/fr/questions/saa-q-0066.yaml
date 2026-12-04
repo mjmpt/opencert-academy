@@ -1,0 +1,16 @@
+id: saa-q-0066
+exam: saa-c03
+lang: fr
+scenario: "Cinquante VPC et deux sites sur site doivent se connecter sans créer un maillage de liaisons d'appairage."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Appairage VPC entre toutes les paires" }
+  - { id: b, text: "Passerelles Internet" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "Passerelle NAT" }
+explanation:
+  correct: "Transit Gateway est un concentrateur qui relie de nombreux VPC et réseaux sur site."
+  wrong:
+    a: "N'évolue pas ; pas de routage transitif."
+    b: "Accès Internet public."
+    d: "Sortie Internet uniquement."

@@ -1,0 +1,16 @@
+id: netp-q-0086
+exam: netplus
+lang: es
+scenario: "Los usuarios de una VLAN ven su tráfico enrutado por una laptop que reclama la IP de la puerta de enlace con su propia MAC."
+question: "¿Qué ataque es este y qué función del conmutador lo detiene?"
+options:
+  - { id: a, text: "Envenenamiento ARP; inspección dinámica de ARP (DAI)" }
+  - { id: b, text: "Inundación de MAC; tramas jumbo" }
+  - { id: c, text: "Envenenamiento de DNS; espejo de puertos" }
+  - { id: d, text: "DDoS; spanning tree" }
+explanation:
+  correct: "Las respuestas ARP falsas redirigen el tráfico; DAI verifica el ARP contra las asociaciones de DHCP snooping."
+  wrong:
+    b: "Ataque y función equivocados."
+    c: "Ataque y función equivocados."
+    d: "Ataque y función equivocados."

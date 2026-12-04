@@ -1,0 +1,16 @@
+id: aif-q-0074
+exam: aif-c01
+lang: pt-br
+scenario: "Para uma decisão regulada, um modelo de regressão logística transparente atinge AUC 0,78 e um modelo profundo opaco atinge AUC 0,79. Ambos foram testados quanto à equidade."
+question: "Qual afirmação reflete o compromisso entre interpretabilidade e desempenho?"
+options:
+  - { id: a, text: "Escolha sempre o modelo com AUC mais alta" }
+  - { id: b, text: "Modelos transparentes são sempre mais precisos" }
+  - { id: c, text: "O pequeno ganho pode não justificar a perda de transparência, então o modelo transparente pode ser a melhor escolha" }
+  - { id: d, text: "A AUC não pode ser comparada entre modelos" }
+explanation:
+  correct: "Meça a interpretabilidade e o desempenho; quando o ganho de um modelo opaco é pequeno, um modelo transparente pode atender melhor a decisões reguladas e explicáveis."
+  wrong:
+    a: "Ignora as necessidades de explicabilidade em decisões reguladas."
+    b: "Modelos transparentes costumam ser menos precisos em dados complexos."
+    d: "A AUC é uma forma padrão de comparar classificadores."

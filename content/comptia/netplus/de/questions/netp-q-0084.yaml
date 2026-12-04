@@ -1,0 +1,16 @@
+id: netp-q-0084
+exam: netplus
+lang: de
+scenario: "Eine Steuerkanzlei teilt ihr flaches Netzwerk in getrennte VLANs für Mitarbeitende, Server, Gäste und Drucker mit Firewall-Regeln dazwischen auf."
+question: "Welches Prinzip wird damit umgesetzt?"
+options:
+  - { id: a, text: "Nur Verfügbarkeit" }
+  - { id: b, text: "Segmentierung zur Begrenzung von Zugriffen und Eindämmung von Vorfällen" }
+  - { id: c, text: "Single Sign-on" }
+  - { id: d, text: "Verschlüsselung im Ruhezustand" }
+explanation:
+  correct: "Segmentierung begrenzt, wer was erreichen kann, und dämmt Kompromittierungen ein."
+  wrong:
+    a: "Segmentierung dient hauptsächlich der Zugriffsbeschränkung."
+    c: "Komfort bei der Authentifizierung."
+    d: "Schutz gespeicherter Daten."

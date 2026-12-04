@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: fr
+scenario: "Les numéros de carte dans une base SQL doivent rester chiffrés, même pour les DBA, et l'application les déchiffre."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Transparent data encryption" }
+  - { id: b, text: "Masquage dynamique des données" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "Montée en charge en lecture" }
+explanation:
+  correct: "Always Encrypted garde les données chiffrées dans la base et en transit, les clés étant détenues par le client."
+  wrong:
+    a: "Chiffre au repos ; les DBA voient toujours le texte en clair dans les requêtes."
+    b: "Masque la sortie, mais les données ne sont pas chiffrées."
+    d: "Sans rapport."

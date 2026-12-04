@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: de
+scenario: "Dieselbe ARM-Vorlage wird ohne Änderungen zweimal in dieselbe Ressourcengruppe bereitgestellt."
+question: "Was passiert?"
+options:
+  - { id: a, text: "Es werden doppelte Ressourcen erstellt" }
+  - { id: b, text: "Die Ressourcen enden im selben Zustand; nichts wird dupliziert" }
+  - { id: c, text: "Die zweite Bereitstellung schlägt immer fehl" }
+  - { id: d, text: "Alle Ressourcen werden gelöscht und neu erstellt" }
+explanation:
+  correct: "ARM-Vorlagen sind deklarativ und idempotent."
+  wrong:
+    a: "Vorlagen sind idempotent."
+    c: "Sie ist erfolgreich."
+    d: "Nicht erforderlich."

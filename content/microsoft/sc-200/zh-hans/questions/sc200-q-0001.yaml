@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: zh-hans
+scenario: "SOC 负责人希望每当 Microsoft Defender XDR 中创建高严重性事件时，向值班邮箱发送电子邮件。"
+question: "分析人员应配置什么？"
+options:
+  - { id: a, text: "Microsoft Sentinel 工作簿" }
+  - { id: b, text: "Defender 门户设置中的事件电子邮件通知规则" }
+  - { id: c, text: "攻击面减少规则" }
+  - { id: d, text: "设备组" }
+explanation:
+  correct: "Defender XDR 电子邮件通知规则会针对按严重性及其他条件筛选的新事件发送电子邮件。"
+  wrong:
+    a: "工作簿用于可视化数据；它们不会发送事件电子邮件。"
+    c: "ASR 规则用于阻止终结点上的行为。"
+    d: "设备组用于限定权限和自动化的作用域。"

@@ -1,0 +1,24 @@
+id: az900-q-0052
+exam: az-900
+lang: es
+scenario: >
+  Un arquitecto de seguridad explica el diseño de la empresa al personal nuevo. "Si
+  un atacante supera el firewall, los grupos de seguridad de red siguen limitando el
+  tráfico entre subredes. Si llega a una VM, está actualizada y tiene protección de
+  endpoints. Si llega a la base de datos, los datos están cifrados."
+question: >
+  ¿Qué enfoque describe el arquitecto?
+options:
+  - { id: a, text: "Defensa en profundidad" }
+  - { id: b, text: "El modelo de responsabilidad compartida" }
+  - { id: c, text: "El modelo basado en el consumo" }
+  - { id: d, text: "Inicio de sesión único" }
+explanation:
+  correct: >
+    La defensa en profundidad usa varias capas de protección, como perímetro, red,
+    proceso, aplicación y datos, para que, si se supera una capa, la siguiente siga
+    protegiendo los datos.
+  wrong:
+    b: "El modelo de responsabilidad compartida reparte tareas entre Microsoft y el cliente. No es un diseño de seguridad por capas."
+    c: "El modelo basado en el consumo trata de pagar por lo que usa."
+    d: "El inicio de sesión único es una función de identidad, no un diseño por capas."

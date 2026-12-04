@@ -1,0 +1,31 @@
+id: pca-q-0057
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Audit logs must be kept for 400 days and nobody should be able to shorten that retention."
+question: "What should be configured?"
+options:
+  - { id: a, text: "An aggregated sink to a log bucket with 400-day retention that is locked" }
+  - { id: b, text: "Default log buckets" }
+  - { id: c, text: "Logs on VM disks" }
+  - { id: d, text: "Delete logs monthly" }
+answer: [a]
+explanation:
+  correct: "Locked log buckets prevent reducing retention."
+  wrong:
+    b: "Retention may be shorter and changeable."
+    c: "Not durable or controlled."
+    d: "Opposite."
+sources:
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview"
+    checked: 2026-11-24
+    expect: ["audit logs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

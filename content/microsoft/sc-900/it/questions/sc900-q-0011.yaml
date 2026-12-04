@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: it
+scenario: "Il help desk passa ore a reimpostare password dimenticate."
+question: "Quale funzionalità permette agli utenti di reimpostare da soli la propria password dopo aver verificato la propria identità?"
+options:
+  - { id: a, text: "Reimpostazione self-service della password (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR permette agli utenti di reimpostare la password o sbloccare l'account usando i metodi di verifica registrati."
+  wrong:
+    b: "Gestisce i ruoli privilegiati."
+    c: "È un SIEM."
+    d: "Tiene traccia della conformità."

@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: zh-hans
+scenario: "用户在一台 VM 上删除了一个文件，该 VM 通过 Azure Backup 每天备份。"
+question: "最快的还原选项是什么？"
+options:
+  - { id: a, text: "替换所有磁盘" }
+  - { id: b, text: "从恢复点进行文件级恢复" }
+  - { id: c, text: "Site Recovery 故障转移" }
+  - { id: d, text: "创建新 VM" }
+explanation:
+  correct: "文件级恢复会挂载恢复点，以便将单个文件复制回去。"
+  wrong:
+    a: "会覆盖所有内容。"
+    c: "适用于区域性灾难。"
+    d: "为了删除的一个文件而创建新 VM 没有必要。"

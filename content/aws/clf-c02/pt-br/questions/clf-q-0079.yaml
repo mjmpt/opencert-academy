@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: pt-br
+scenario: "Quando um pedido é enviado, uma mensagem precisa chegar ao cliente por e-mail, a um sistema antifraude por HTTPS e a uma fila de análise, tudo ao mesmo tempo."
+question: "Qual serviço se aplica?"
+options:
+  - { id: a, text: "Apenas o Amazon SQS" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Apenas o Amazon SES" }
+explanation:
+  correct: "O Amazon SNS publica uma mensagem em um tópico e envia cópias a todos os assinantes, como e-mail, HTTPS e SQS."
+  wrong:
+    a: "Uma fila entrega cada mensagem a um único consumidor."
+    c: "O X-Ray rastreia requisições."
+    d: "O SES envia e-mails, mas não distribui para HTTPS e filas."

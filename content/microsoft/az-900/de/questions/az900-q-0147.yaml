@@ -1,0 +1,16 @@
+id: az900-q-0147
+exam: az-900
+lang: de
+scenario: "Ein Analytiker möchte sehen, wie Daten von einer Quelldatenbank über Pipelines in ein Dashboard fliessen."
+question: "Welche Purview-Funktion zeigt dies an?"
+options:
+  - { id: a, text: "Ressourcensperren" }
+  - { id: b, text: "Datenherkunft (Data Lineage)" }
+  - { id: c, text: "Sicherheitsfaktor (Secure Score)" }
+  - { id: d, text: "Preisrechner" }
+explanation:
+  correct: "Die Datenherkunft in Purview zeigt, woher Daten stammen und wie sie sich bewegen."
+  wrong:
+    a: "Unrelevant."
+    c: "Defender for Cloud."
+    d: "Kostenschätzungen."

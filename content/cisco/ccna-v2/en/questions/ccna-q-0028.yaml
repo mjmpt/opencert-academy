@@ -1,0 +1,31 @@
+id: ccna-q-0028
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router has these routes to 10.5.5.0/24: one static (AD 1) and one OSPF (AD 110). It also has 10.5.0.0/16 via EIGRP."
+question: "Which route is used for 10.5.5.9?"
+options:
+  - { id: a, text: "The EIGRP /16, because EIGRP has the lowest metric" }
+  - { id: b, text: "The static /24 route" }
+  - { id: c, text: "The OSPF /24 route" }
+  - { id: d, text: "The default route" }
+answer: [b]
+explanation:
+  correct: "Longest match selects /24 over /16. Between the two /24 routes, the lower administrative distance (static, 1) wins."
+  wrong:
+    a: "Longest match comes first."
+    c: "Static AD 1 beats OSPF AD 110."
+    d: "More specific routes exist."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (IETF)"
+    checked: 2026-11-22
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0071
+exam: isc2-cissp
+lang: es
+scenario: "Un empleado que cambió tres veces de departamento conserva derechos de todos sus puestos anteriores."
+question: "¿Qué es esto y qué lo impide?"
+options:
+  - { id: a, text: "Separación de funciones; se evita con la rotación de puestos" }
+  - { id: b, text: "Mínimo privilegio; se evita con contraseñas más largas" }
+  - { id: c, text: "Federación; se evita con SAML" }
+  - { id: d, text: "Acumulación de privilegios (privilege creep); se evita retirando los accesos antiguos en los traslados y con revisiones periódicas de acceso" }
+explanation:
+  correct: "La acumulación de privilegios surge cuando quienes cambian de puesto conservan sus antiguos derechos. Los procesos de traslado y las revisiones los eliminan."
+  wrong:
+    a: "La rotación puede provocarla."
+    b: "No tiene relación."
+    c: "No tiene relación."

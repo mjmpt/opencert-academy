@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: zh-hans
+scenario: "助手在回答客户之前，必须在商店系统中查询维修状态。"
+question: "开发人员应在 Foundry 中构建什么？"
+options:
+  - { id: a, text: "Foundry Agent Service 中的提示智能体，带有调用维修状态 API 的工具" }
+  - { id: b, text: "带有更长系统消息的聊天部署" }
+  - { id: c, text: "嵌入模型" }
+  - { id: d, text: "Batch 部署" }
+explanation:
+  correct: "智能体使用自定义函数、OpenAPI 或 MCP 工具等工具来执行操作和获取数据。"
+  wrong:
+    b: "仅靠文本无法查询系统。"
+    c: "嵌入不会调用 API。"
+    d: "Batch 用于离线作业。"

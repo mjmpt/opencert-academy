@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: ko
+scenario: "팀은 여러 파트너사의 서로 다른 양식 구조를 가진 스캔된 보험금 청구서에서 청구 번호, 보험 증권 번호, 총액을 얻고자 합니다."
+question: "Content Understanding에서 무엇을 정의해야 합니까?"
+options:
+  - { id: a, text: "텍스트-음성 변환 음성" }
+  - { id: b, text: "temperature를 더 높인 배포" }
+  - { id: c, text: "임베딩 인덱스" }
+  - { id: d, text: "필드와 각 필드의 설명을 나열한 스키마를 가진 분석기" }
+explanation:
+  correct: "Content Understanding 분석기는 이름이 있고, 타입이 지정되며, 설명이 붙은 필드의 스키마를 사용해 구조화된 데이터를 추출합니다."
+  wrong:
+    a: "관련이 없습니다."
+    b: "추출 설정이 아닙니다."
+    c: "검색을 위한 것입니다."

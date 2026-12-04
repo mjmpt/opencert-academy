@@ -1,0 +1,16 @@
+id: cdl-q-0054
+exam: gcp-cdl
+lang: ja
+scenario: "ライドシェアのアプリは、何百万台もの携帯電話から送られるイベントをもとに、地区ごとの乗車リクエストを1分ごとに数える必要があります。"
+question: "このストリーミングのパイプラインの中核を成す、プロダクトの組み合わせはどれですか。"
+options:
+  - { id: a, text: "Cloud Storage Archive と Looker" }
+  - { id: b, text: "イベントの取り込みに Pub/Sub、処理に Dataflow" }
+  - { id: c, text: "Cloud SQL と Certificate Manager" }
+  - { id: d, text: "Compute Engine のスナップショットと BigQuery Omni" }
+explanation:
+  correct: "Pub/Sub は大規模にイベントメッセージを受け取り、Dataflow がストリーミングモードでそれらを処理してから、結果を BigQuery などのストアに書き込みます。"
+  wrong:
+    a: "Archive はめったに読み取られないデータ向けであり、ライブのイベント向けではありません。"
+    c: "どちらもストリームを取り込んだり処理したりはしません。"
+    d: "スナップショットはディスクのバックアップであり、Omni は他のクラウドにクエリを実行します。"

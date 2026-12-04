@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: zh-hans
+scenario: "一家保险公司希望从扫描表单、损坏照片、语音留言和行车记录仪视频中，将理赔编号、日期和金额提取为统一的结构化格式。"
+question: "哪项服务专为跨所有这些内容类型而设计？"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "Azure Vision OCR" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "嵌入模型" }
+explanation:
+  correct: "Content Understanding 使用架构从文档、图像、音频和视频中提取结构化字段。"
+  wrong:
+    a: "只处理音频。"
+    b: "从图像中读取文本，但无法跨音频和视频映射字段。"
+    d: "嵌入支持搜索，而不是字段提取。"

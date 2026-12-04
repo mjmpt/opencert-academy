@@ -1,0 +1,31 @@
+id: cdl-q-0029
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company's parent group stores data in another cloud provider. Analysts want to query it with BigQuery without copying it to Google Cloud."
+question: "Which product fits?"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "Database Migration Service" }
+  - { id: c, text: "BigQuery Omni" }
+  - { id: d, text: "Cloud Storage Autoclass" }
+answer: [c]
+explanation:
+  correct: "BigQuery Omni lets you query data stored in other clouds with BigQuery without moving it."
+  wrong:
+    a: "AlloyDB Omni is a database engine to run anywhere, not a query layer for other clouds."
+    b: "That moves databases."
+    d: "That manages storage classes."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/omni-introduction
+    title: "Introduction to BigQuery Omni (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["BigQuery Omni"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cdl-q-0061
+exam: gcp-cdl
+lang: es
+scenario: "Un trabajo de renderizado nocturno puede reiniciarse si se interrumpe. El equipo quiere el precio de cómputo más bajo."
+question: "¿Qué opción de cómputo encaja?"
+options:
+  - { id: a, text: "Una sola VM bajo demanda que funcione todo el mes" }
+  - { id: b, text: "Una VM con un compromiso de 3 años" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Una VM bajo demanda más grande" }
+explanation:
+  correct: "Las Spot VMs tienen grandes descuentos, pero pueden interrumpirse en cualquier momento, lo que conviene para trabajos por lotes tolerantes a fallas."
+  wrong:
+    a: "Pagar el precio completo por el tiempo ocioso no es el menor costo."
+    b: "Los compromisos convienen al uso estable y siempre activo."
+    d: "El tamaño no baja el precio por hora."

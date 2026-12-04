@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: it
+scenario: "Sono stati emessi diversi token service SAS per un contenitore e l'azienda deve poterli revocare rapidamente senza ruotare le chiavi dell'account."
+question: "Su che cosa devono basarsi i token?"
+options:
+  - { id: a, text: "Una account SAS" }
+  - { id: b, text: "Direttamente sulla chiave di accesso" }
+  - { id: c, text: "Un criterio di accesso archiviato sul contenitore" }
+  - { id: d, text: "Un blocco della risorsa" }
+explanation:
+  correct: "Una service SAS collegata a un criterio di accesso archiviato può essere revocata modificando o eliminando il criterio."
+  wrong:
+    a: "Una account SAS non può utilizzare i criteri di accesso archiviati."
+    b: "La revoca richiederebbe la rotazione della chiave."
+    d: "I blocchi non influiscono sulle SAS."

@@ -1,0 +1,16 @@
+id: netp-q-0060
+exam: netplus
+lang: pt-br
+scenario: "Uma equipe precisa saber quais VLANs, sub-redes e caminhos de roteamento conectam as suas unidades."
+question: "Qual documento mostra isso?"
+options:
+  - { id: a, text: "Diagrama de rack" }
+  - { id: b, text: "Diagrama físico de cabeamento" }
+  - { id: c, text: "Diagrama lógico da rede" }
+  - { id: d, text: "Inventário de ativos" }
+explanation:
+  correct: "Diagramas lógicos mostram VLANs, sub-redes, roteamento e fluxos de tráfego."
+  wrong:
+    a: "Localização física nos racks."
+    b: "Cabos e portas."
+    d: "Lista o hardware."

@@ -1,0 +1,31 @@
+id: cissp-q-0197
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scan of public web servers shows TLS 1.0 and TLS 1.1 still enabled, plus cipher suites without forward secrecy. A few old partner integrations use them."
+question: "What is the BEST course of action?"
+options:
+  - { id: a, text: "Keep the settings so no partner is affected" }
+  - { id: b, text: "Replace TLS with plain HTTP for the partners" }
+  - { id: c, text: "Hide the server version banner" }
+  - { id: d, text: "Allow only TLS 1.2 and 1.3 with forward-secret cipher suites, and agree a cutover date with the affected partners" }
+answer: [d]
+explanation:
+  correct: "Current federal guidance requires TLS 1.2 at minimum, supports TLS 1.3 and prefers ephemeral key exchange. Planning the change with the partners avoids a surprise outage while closing the weak protocols."
+  wrong:
+    a: "Leaves deprecated protocols exposed to every client."
+    b: "Removes encryption completely."
+    c: "Hides information but changes nothing about the protocols offered."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    title: "SP 800-52 Rev. 2, Guidelines for the Selection, Configuration, and Use of TLS Implementations (NIST)"
+    checked: 2026-12-02
+    expect: ["tls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

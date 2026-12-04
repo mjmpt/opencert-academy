@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: it
+scenario: "Un'applicazione di shopping desidera consentire ai clienti di registrarsi utilizzando l'indirizzo email o un account social su una pagina personalizzata con il marchio."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Identità esterne per i clienti (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "Gruppi di gestione" }
+explanation:
+  correct: "External ID per i clienti offre funzionalità di registrazione e accesso dedicate agli utenti finali."
+  wrong:
+    b: "Per funzionalità di dominio legacy."
+    c: "Accesso alle risorse."
+    d: "Organizzazione delle sottoscrizioni."

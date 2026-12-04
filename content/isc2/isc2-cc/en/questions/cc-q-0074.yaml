@@ -1,0 +1,31 @@
+id: cc-q-0074
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor asks a company to show that its access reviews actually happened last quarter."
+question: "What does the company need?"
+options:
+  - { id: a, text: "A new policy" }
+  - { id: b, text: "A risk appetite statement" }
+  - { id: c, text: "Evidence such as signed review records" }
+  - { id: d, text: "A framework license" }
+answer: [c]
+explanation:
+  correct: "Compliance must be shown with evidence of controls operating."
+  wrong:
+    a: "Does not prove past activity."
+    b: "Not evidence of control operation."
+    d: "Frameworks are not evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-24
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

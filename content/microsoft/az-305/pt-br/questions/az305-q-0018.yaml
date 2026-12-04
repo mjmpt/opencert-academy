@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: pt-br
+scenario: "Um banco de dados de desenvolvimento é usado apenas algumas horas por dia e deve custar quase nada quando estiver ocioso."
+question: "Qual camada de computação atende?"
+options:
+  - { id: a, text: "Provisionada Business Critical" }
+  - { id: b, text: "Provisionada General Purpose com o máximo de vCores" }
+  - { id: c, text: "SQL Server em uma VM mantida em execução" }
+  - { id: d, text: "Camada de computação sem servidor (serverless) com pausa automática" }
+explanation:
+  correct: "A camada sem servidor ajusta a computação à demanda e pode pausar automaticamente, cobrando apenas o armazenamento enquanto está pausada."
+  wrong:
+    a: "É sempre cobrada, com custo alto."
+    b: "É sempre cobrada."
+    c: "É sempre cobrada."

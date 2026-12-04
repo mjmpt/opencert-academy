@@ -1,0 +1,16 @@
+id: ccsp-q-0149
+exam: isc2-ccsp
+lang: de
+scenario: "Nachdem ein Unternehmen ein Ausfallrisiko so weit wie praktikabel reduziert hat, schließt es eine Cyber-Versicherung für die verbleibende finanzielle Auswirkung ab."
+question: "Welche Risikobehandlung stellt die Versicherung dar?"
+options:
+  - { id: a, text: "Vermeidung (Avoidance)" }
+  - { id: b, text: "Minderung (Mitigation)" }
+  - { id: c, text: "Akzeptanz (Acceptance)" }
+  - { id: d, text: "Übertragung (Transfer)" }
+explanation:
+  correct: "Eine Versicherung überträgt einen Teil der finanziellen Auswirkung auf eine andere Partei; die Gesamtverantwortung bleibt beim Unternehmen."
+  wrong:
+    a: "Beendet die Aktivität."
+    b: "Verringert Eintrittswahrscheinlichkeit oder Auswirkung durch Kontrollen."
+    c: "Trägt das Risiko ohne weitere Maßnahmen."

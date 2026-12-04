@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: pt-br
+scenario: "Os usuários de um compartilhamento de arquivos do Azure querem restaurar a versão de ontem de um documento pelas \"Versões Anteriores\" do Windows."
+question: "O que precisa estar configurado?"
+options:
+  - { id: a, text: "Controle de versões de blob" }
+  - { id: b, text: "Gerenciamento do ciclo de vida" }
+  - { id: c, text: "Tokens SAS" }
+  - { id: d, text: "Instantâneos de compartilhamento do compartilhamento de arquivos do Azure" }
+explanation:
+  correct: "Os instantâneos de compartilhamento oferecem cópias somente leitura em um ponto no tempo, que os usuários podem navegar pelas Versões Anteriores."
+  wrong:
+    a: "Aplica-se a blobs."
+    b: "Move ou exclui dados."
+    c: "Controle de acesso."

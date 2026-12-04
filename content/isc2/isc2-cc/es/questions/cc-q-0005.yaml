@@ -1,0 +1,16 @@
+id: cc-q-0005
+exam: isc2-cc
+lang: es
+scenario: "Un analista observa que un servidor de archivos ejecuta un sistema operativo que ya no recibe actualizaciones de seguridad."
+question: "En términos de riesgo, ¿qué es el sistema operativo sin soporte?"
+options:
+  - { id: a, text: "Una amenaza" }
+  - { id: b, text: "Una vulnerabilidad" }
+  - { id: c, text: "Un impacto" }
+  - { id: d, text: "Un control" }
+explanation:
+  correct: "Una vulnerabilidad es una debilidad que una amenaza puede aprovechar. El sistema operativo sin soporte es una debilidad."
+  wrong:
+    a: "Una amenaza es algo que podría explotar la debilidad, como un atacante."
+    c: "El impacto es el daño que resulta."
+    d: "Un control reduce el riesgo; esto lo aumenta."

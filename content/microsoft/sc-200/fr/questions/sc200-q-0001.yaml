@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: fr
+scenario: "Le responsable du SOC souhaite recevoir un e-mail sur la boîte d'astreinte chaque fois qu'un incident à gravité élevée est créé dans Microsoft Defender XDR."
+question: "Que doit configurer l'analyste ?"
+options:
+  - { id: a, text: "Un classeur Microsoft Sentinel" }
+  - { id: b, text: "Une règle de notification par e-mail pour les incidents dans les paramètres du portail Defender" }
+  - { id: c, text: "Une règle de réduction de la surface d'attaque" }
+  - { id: d, text: "Un groupe d'appareils" }
+explanation:
+  correct: "Les règles de notification par e-mail de Defender XDR envoient des e-mails pour les nouveaux incidents, filtrés par gravité et d'autres conditions."
+  wrong:
+    a: "Les classeurs visualisent des données ; ils n'envoient pas d'e-mails d'incident."
+    c: "Les règles ASR bloquent des comportements sur les terminaux."
+    d: "Les groupes d'appareils délimitent les permissions et l'automatisation."

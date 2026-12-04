@@ -1,0 +1,16 @@
+id: cissp-q-0027
+exam: isc2-cissp
+lang: de
+scenario: "Ein unbeschrifteter USB-Stick wird in einem Sicherheitsbereich gefunden."
+question: "Wie sollte damit umgegangen werden?"
+options:
+  - { id: a, text: "Als öffentliche Daten behandeln, da er keine Kennzeichnung trägt" }
+  - { id: b, text: "Bis zur Überprüfung entsprechend der höchsten Klassifizierung des Bereichs behandeln" }
+  - { id: c, text: "An eine Arbeitsstation anschließen, um den Inhalt zu prüfen" }
+  - { id: d, text: "In den normalen Müll werfen" }
+explanation:
+  correct: "Ungekennzeichnete Datenträger werden bis zur Überprüfung nach der höchsten dort möglichen Klassifizierung behandelt."
+  wrong:
+    a: "Unbeschriftete Datenträger können sensible Daten enthalten."
+    c: "Das birgt das Risiko von Schadsoftware und Datenoffenlegung."
+    d: "Sensible Daten könnten abfließen."

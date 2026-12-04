@@ -1,0 +1,31 @@
+id: cysa-q-0061
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An intelligence report rates a source as reliable but the specific claim as unconfirmed."
+question: "How should the SOC use it?"
+options:
+  - { id: a, text: "Block the whole country named in the report" }
+  - { id: b, text: "Ignore it completely" }
+  - { id: c, text: "Publish it to customers" }
+  - { id: d, text: "Use it for hunting and monitoring while seeking confirmation" }
+answer: [d]
+explanation:
+  correct: "Weigh source reliability and information confidence before acting."
+  wrong:
+    a: "Overreaction."
+    b: "Loses potentially useful context."
+    c: "Unconfirmed."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["threat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

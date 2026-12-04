@@ -1,0 +1,31 @@
+id: aplus-q-0030
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clients on a new floor's subnet cannot get DHCP addresses from a server on another subnet."
+question: "What is missing?"
+options:
+  - { id: a, text: "A CNAME record" }
+  - { id: b, text: "A static route on clients" }
+  - { id: c, text: "A DHCP relay (IP helper) on the router" }
+  - { id: d, text: "An MX record" }
+answer: [c]
+explanation:
+  correct: "DHCP broadcasts do not cross routers unless relayed."
+  wrong:
+    a: "DNS alias."
+    b: "Not needed."
+    d: "Mail."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131 Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

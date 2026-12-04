@@ -1,0 +1,16 @@
+id: cissp-q-0164
+exam: isc2-cissp
+lang: zh-hans
+scenario: "首席信息安全官（CISO）希望在严重事件发生之前，提前得到风险上升的预警。"
+question: "哪项指标最合适？"
+options:
+  - { id: a, text: "已关闭工单数量这一关键绩效指标" }
+  - { id: b, text: "关键风险指标，例如面向互联网且存在未修复严重漏洞的系统数量" }
+  - { id: c, text: "安全预算总额" }
+  - { id: d, text: "已发布的政策数量" }
+explanation:
+  correct: "关键风险指标跟踪那些使事件更可能发生的状况，使领导层能够在损害发生之前采取行动。"
+  wrong:
+    a: "它衡量的是处理效率。"
+    c: "这是投入指标。"
+    d: "这是产出指标。"

@@ -1,0 +1,16 @@
+id: cdl-q-0026
+exam: gcp-cdl
+lang: fr
+scenario: "Un groupe de recherche exécute des simulations pendant la nuit, qui peuvent redémarrer si elles sont interrompues, et veut le coût de calcul le plus bas."
+question: "Quelle option convient ?"
+options:
+  - { id: a, text: "VM standard à la demande" }
+  - { id: b, text: "Nœuds monolocataires (sole-tenant)" }
+  - { id: c, text: "Une VM unique plus grande" }
+  - { id: d, text: "Spot VM" }
+explanation:
+  correct: "Les Spot VM utilisent la capacité disponible à prix fortement réduit et peuvent être récupérées à tout moment, ce qui convient aux traitements par lots tolérants aux pannes."
+  wrong:
+    a: "Ces VM coûtent plus cher que les Spot pour un travail pouvant être interrompu."
+    b: "Ces nœuds ajoutent de l'isolation et coûtent plus cher."
+    c: "La taille ne réduit pas le coût."

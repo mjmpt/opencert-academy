@@ -1,0 +1,31 @@
+id: cysa-q-0059
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst forms a hypothesis that attackers use WMI for lateral movement and searches logs for evidence without an alert."
+question: "What activity is this?"
+options:
+  - { id: a, text: "Incident containment" }
+  - { id: b, text: "Threat hunting" }
+  - { id: c, text: "Vulnerability scanning" }
+  - { id: d, text: "Penetration testing" }
+answer: [b]
+explanation:
+  correct: "Hunting proactively searches for threats based on hypotheses."
+  wrong:
+    a: "Follows a confirmed incident."
+    c: "Finds weaknesses."
+    d: "Authorized attack simulation."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-24
+    expect: ["tactics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

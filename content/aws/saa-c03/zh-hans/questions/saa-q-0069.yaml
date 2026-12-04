@@ -1,0 +1,16 @@
+id: saa-q-0069
+exam: saa-c03
+lang: zh-hans
+scenario: "点击流事件必须实时摄取，并由多个消费方按分区键顺序处理。"
+question: "哪项服务最合适？"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "S3 批量上传" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon SES" }
+explanation:
+  correct: "Kinesis Data Streams 按分片摄取有序记录，以供多个消费方处理。"
+  wrong:
+    b: "不属于实时处理。"
+    c: "用于批量文件传输。"
+    d: "用于发送电子邮件。"

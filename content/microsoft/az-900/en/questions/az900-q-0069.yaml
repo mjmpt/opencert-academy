@@ -1,0 +1,31 @@
+id: az900-q-0069
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer has a steady on-premises system but needs extra capacity in Azure during the holiday peak."
+question: "Which model supports this \"burst to the cloud\" pattern?"
+options:
+  - { id: a, text: "Hybrid cloud" }
+  - { id: b, text: "Private cloud only" }
+  - { id: c, text: "Public cloud only" }
+  - { id: d, text: "On-premises with more servers bought for the peak" }
+answer: [a]
+explanation:
+  correct: "Hybrid cloud lets on-premises systems use public cloud capacity when demand rises."
+  wrong:
+    b: "No access to extra public capacity."
+    c: "The base system stays on-premises."
+    d: "Capital spend, not a cloud model."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
+    title: "Describe cloud computing (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["cloud models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

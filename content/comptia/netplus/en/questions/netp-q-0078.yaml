@@ -1,0 +1,31 @@
+id: netp-q-0078
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engineers must still reach device consoles when the production network is down."
+question: "What should be implemented?"
+options:
+  - { id: a, text: "In-band management over the production VLAN" }
+  - { id: b, text: "Telnet access" }
+  - { id: c, text: "Out-of-band management with console servers on a separate path" }
+  - { id: d, text: "SNMP traps" }
+answer: [c]
+explanation:
+  correct: "Out-of-band management uses a separate path so access survives production outages."
+  wrong:
+    a: "Fails with the network."
+    b: "Insecure and still in-band."
+    d: "Alerts only."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4253
+    title: "RFC 4253, SSH Transport Layer Protocol"
+    checked: 2026-11-24
+    expect: ["secure shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

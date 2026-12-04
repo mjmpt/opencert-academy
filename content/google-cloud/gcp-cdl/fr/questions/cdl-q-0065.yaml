@@ -1,0 +1,16 @@
+id: cdl-q-0065
+exam: gcp-cdl
+lang: fr
+scenario: "Après avoir ouvert son API, une entreprise constate qu'une application partenaire envoie des salves de milliers d'appels par seconde, qui ralentissent le back end."
+question: "Quelle capacité d'Apigee répond le plus directement à ce problème ?"
+options:
+  - { id: a, text: "Portail développeurs" }
+  - { id: b, text: "Plans tarifaires de monétisation" }
+  - { id: c, text: "Tableaux de bord analytiques" }
+  - { id: d, text: "Gestion du trafic, comme les quotas et l'écrêtage des pics" }
+explanation:
+  correct: "Les politiques de gestion du trafic d'Apigee limitent les appels par application et lissent les pics afin de protéger le back end."
+  wrong:
+    a: "Aide les partenaires à trouver la documentation et les clés, sans limiter le trafic."
+    b: "Facture l'usage, mais n'arrête pas les salves à lui seul."
+    c: "Montrent le problème sans l'empêcher."

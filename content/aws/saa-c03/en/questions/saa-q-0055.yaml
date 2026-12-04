@@ -1,0 +1,31 @@
+id: saa-q-0055
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An event must reach three independent services at the same time: email, analytics and inventory."
+question: "Which pattern fits?"
+options:
+  - { id: a, text: "One SQS queue read by all three" }
+  - { id: b, text: "An SNS topic with an SQS queue subscribed for each service" }
+  - { id: c, text: "A cron job on EC2" }
+  - { id: d, text: "Direct database polling" }
+answer: [b]
+explanation:
+  correct: "SNS fan-out delivers each message to every subscriber."
+  wrong:
+    a: "Each message goes to one consumer."
+    c: "Not event-driven."
+    d: "Inefficient."
+sources:
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS?"
+    checked: 2026-11-24
+    expect: ["amazon sns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

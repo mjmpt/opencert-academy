@@ -1,0 +1,31 @@
+id: a85-q-0076
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lab PC starts handing out wrong IP addresses to clients in its VLAN."
+question: "Which switch feature blocks this?"
+options:
+  - { id: a, text: "Storm control" }
+  - { id: b, text: "Spanning tree" }
+  - { id: c, text: "LACP" }
+  - { id: d, text: "DHCP snooping with only uplinks trusted" }
+answer: [d]
+explanation:
+  correct: "DHCP snooping drops server replies on untrusted ports."
+  wrong:
+    a: "Rate limiting only."
+    b: "Loop prevention."
+    c: "Link aggregation."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/concept/port-security-dhcp-snooping.html
+    title: "DHCP snooping (vendor-neutral concepts, HPE Juniper Networking documentation)"
+    checked: 2026-11-25
+    expect: ["DHCP snooping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

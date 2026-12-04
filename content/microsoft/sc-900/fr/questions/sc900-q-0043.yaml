@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: fr
+scenario: "Une action en justice oblige l'entreprise à préserver et à remettre tous les courriels et messages Teams relatifs à un projet."
+question: "Quelle solution convient ?"
+options:
+  - { id: a, text: "eDiscovery avec un dossier, des conservations et des recherches" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "Les dossiers eDiscovery utilisent des conservations pour préserver le contenu, et des recherches pour le collecter et l'exporter."
+  wrong:
+    b: "Il enregistre l'activité, et ne préserve pas le contenu pour les affaires juridiques."
+    c: "Elle empêche le partage."
+    d: "C'est la protection des appareils."

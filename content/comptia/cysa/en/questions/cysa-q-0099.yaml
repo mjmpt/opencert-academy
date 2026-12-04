@@ -1,0 +1,31 @@
+id: cysa-q-0099
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team closes tickets as soon as a patch is scheduled, and its SLA compliance looks perfect, but rescans still find the vulnerabilities."
+question: "What should change?"
+options:
+  - { id: a, text: "Remove rescans" }
+  - { id: b, text: "Raise the SLA targets" }
+  - { id: c, text: "Report only ticket counts" }
+  - { id: d, text: "Stop the SLA clock only when a rescan verifies the fix" }
+answer: [d]
+explanation:
+  correct: "Verified remediation keeps metrics honest."
+  wrong:
+    a: "Hides the problem."
+    b: "Does not fix the measurement."
+    c: "Same issue."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

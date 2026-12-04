@@ -1,0 +1,31 @@
+id: aif-q-0055
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer must summarize a one-time backlog of 200,000 old claim files. Results are needed within days, not seconds."
+question: "Which Amazon Bedrock option is most cost-effective?"
+options:
+  - { id: a, text: "On-demand real-time calls for each file" }
+  - { id: b, text: "Batch inference" }
+  - { id: c, text: "Provisioned Throughput with a 6-month commitment" }
+  - { id: d, text: "Prompt caching only" }
+answer: [b]
+explanation:
+  correct: "Bedrock batch inference processes large sets of prompts asynchronously at a lower price than on-demand, which suits a backlog that can wait."
+  wrong:
+    a: "On-demand works but costs more per token than batch for offline work."
+    c: "A long commitment for a one-time job wastes money after the backlog is done."
+    d: "Caching helps repeated prefixes but does not make this offline job cheaper the way batch pricing does."
+sources:
+  - url: https://aws.amazon.com/bedrock/pricing/
+    title: "Amazon Bedrock pricing"
+    checked: 2026-11-24
+    expect: ["batch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

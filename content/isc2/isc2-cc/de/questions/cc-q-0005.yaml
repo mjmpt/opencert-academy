@@ -1,0 +1,16 @@
+id: cc-q-0005
+exam: isc2-cc
+lang: de
+scenario: "Ein Analyst stellt fest, dass auf einem Dateiserver ein Betriebssystem läuft, das keine Sicherheitsupdates mehr erhält."
+question: "Wie wird das nicht mehr unterstützte Betriebssystem im Risikomanagement bezeichnet?"
+options:
+  - { id: a, text: "Eine Bedrohung" }
+  - { id: b, text: "Eine Schwachstelle" }
+  - { id: c, text: "Eine Auswirkung" }
+  - { id: d, text: "Eine Kontrolle" }
+explanation:
+  correct: "Eine Schwachstelle ist eine Schwäche, die von einer Bedrohung ausgenutzt werden kann. Das nicht mehr unterstützte Betriebssystem stellt eine solche Schwäche dar."
+  wrong:
+    a: "Eine Bedrohung ist ein Akteur oder Ereignis, das die Schwachstelle ausnutzen könnte, beispielsweise ein Angreifer."
+    c: "Eine Auswirkung ist der daraus entstehende Schaden."
+    d: "Eine Kontrolle reduziert das Risiko, während dieser Zustand es erhöht."

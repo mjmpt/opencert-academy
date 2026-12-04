@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: ko
+scenario: "리소스에 `department=marketing` 또는 `department=sales` 태그가 붙어 있지만, Cost Explorer는 비용을 부서별로 묶을 수 없습니다."
+question: "빠진 단계로 가장 가능성이 높은 것은 무엇입니까?"
+options:
+  - { id: a, text: "태그는 대문자로 작성해야 합니다" }
+  - { id: b, text: "태그 키를 Billing 콘솔에서 비용 할당 태그로 활성화해야 합니다" }
+  - { id: c, text: "각 부서에 별도의 AWS 리전이 필요합니다" }
+  - { id: d, text: "회사는 먼저 Savings Plan을 구매해야 합니다" }
+explanation:
+  correct: "사용자 정의 태그는 Billing 및 Cost Management 콘솔에서 비용 할당 태그로 활성화한 후에야 비용 보고서에 나타납니다."
+  wrong:
+    a: "태그의 대소문자는 태그가 청구 항목에 나타나는지를 제어하지 않습니다."
+    c: "부서별로 비용을 나누는 데 리전은 필요하지 않습니다."
+    d: "Savings Plan은 태그 보고와 관련이 없습니다."

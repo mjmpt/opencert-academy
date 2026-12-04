@@ -1,0 +1,16 @@
+id: clf-q-0077
+exam: clf-c02
+lang: zh-hans
+scenario: "一个支持团队希望自动读取客户电子邮件，并将带有负面情绪的邮件标记出来，以便工作人员优先处理。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+explanation:
+  correct: "Amazon Comprehend 使用自然语言处理技术在文本中识别情绪、实体和关键短语。"
+  wrong:
+    a: "Textract 从文档中提取文本，不判断情绪。"
+    b: "Polly 将文本转换为语音。"
+    c: "Rekognition 用于分析图像和视频。"

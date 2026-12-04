@@ -1,0 +1,31 @@
+id: ccna-q-0107
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "show crypto ipsec sa on the HQ router shows encrypt counters rising for a store peer, but decrypt counters stay at zero. IKE status is READY."
+question: "What is the most likely problem?"
+options:
+  - { id: a, text: "IKE authentication failed" }
+  - { id: b, text: "The pre-shared keys differ" }
+  - { id: c, text: "Traffic is not coming back through the tunnel, for example a routing or ACL issue at the store" }
+  - { id: d, text: "The tunnel uses transport mode" }
+answer: [c]
+explanation:
+  correct: "HQ encrypts and sends packets, but none return through the tunnel. The far end's routing or traffic selectors are the next things to check."
+  wrong:
+    a: "IKE is READY."
+    b: "The SAs would not form."
+    d: "Mode does not explain one-way counters."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301
+    title: "RFC 4301, Security Architecture for the Internet Protocol"
+    checked: 2026-11-25
+    expect: ["IPsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

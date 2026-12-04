@@ -1,0 +1,16 @@
+id: aplus-q-0120
+exam: aplus
+lang: ja
+scenario: "人事担当者が「念のため」という理由で、すべての財務フォルダーへの書き込みアクセス権を持っています。"
+question: "どの原則に違反していますか。"
+options:
+  - { id: a, text: "多層防御（Defense in depth）" }
+  - { id: b, text: "最小権限の原則（Least privilege）" }
+  - { id: c, text: "シングルサインオン（Single sign-on）" }
+  - { id: d, text: "データ損失防止（Data loss prevention）" }
+explanation:
+  correct: "ユーザーには業務に必要な最小限のアクセス権のみを付与すべきです。"
+  wrong:
+    a: "複数の防御策を重ねることです。"
+    c: "サインイン方式のことです。"
+    d: "データの外部流出を防ぐ対策です。"

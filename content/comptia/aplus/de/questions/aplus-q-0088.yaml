@@ -1,0 +1,16 @@
+id: aplus-q-0088
+exam: aplus
+lang: de
+scenario: "sfc /scannow meldet beschädigte Dateien, die nicht repariert werden können."
+question: "Was sollte als Nächstes ausgeführt werden?"
+options:
+  - { id: a, text: "Nur chkdsk /f" }
+  - { id: b, text: "DISM /Online /Cleanup-Image /RestoreHealth und danach erneut sfc" }
+  - { id: c, text: "format C:" }
+  - { id: d, text: "gpupdate /force" }
+explanation:
+  correct: "DISM repariert den Komponentenspeicher, den sfc verwendet."
+  wrong:
+    a: "Überprüft das Dateisystem, nicht den Komponentenspeicher."
+    c: "Zerstört Daten."
+    d: "Wendet Richtlinien an."

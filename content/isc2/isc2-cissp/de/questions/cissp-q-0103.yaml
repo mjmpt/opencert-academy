@@ -1,0 +1,16 @@
+id: cissp-q-0103
+exam: isc2-cissp
+lang: de
+scenario: "Vollsicherungen laufen am Sonntag und differenzielle Sicherungen in jeder anderen Nacht. Der Server fällt am Donnerstag aus."
+question: "Welche Sicherungen werden für die Wiederherstellung benötigt?"
+options:
+  - { id: a, text: "Die Vollsicherung vom Sonntag und die differenzielle Sicherung vom Mittwoch" }
+  - { id: b, text: "Die Vollsicherung vom Sonntag und alle differenziellen Sicherungen seither" }
+  - { id: c, text: "Nur die differenzielle Sicherung vom Mittwoch" }
+  - { id: d, text: "Alle Sicherungen des Monats" }
+explanation:
+  correct: "Eine differenzielle Sicherung enthält alle Änderungen seit der letzten Vollsicherung, daher benötigen Sie die Vollsicherung plus die neueste differenzielle Sicherung."
+  wrong:
+    b: "Es wird nur die neueste differenzielle Sicherung benötigt."
+    c: "Eine Vollsicherung ist erforderlich."
+    d: "Nicht erforderlich."

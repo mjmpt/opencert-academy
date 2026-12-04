@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: ko
+scenario: "관리자는 승인을 받은 경우에만, 최대 4시간 동안, 감사 기록을 남기면서 운영 구독의 Owner 권한이 필요합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "영구 Owner 할당" }
+  - { id: b, text: "적격 상태와 시간 제한 활성화, 승인을 갖춘 Microsoft Entra Privileged Identity Management" }
+  - { id: c, text: "공유 관리자 계정" }
+  - { id: d, text: "리소스 잠금" }
+explanation:
+  correct: "PIM은 승인 기반으로 감사되며 시간이 제한된 역할 활성화를 just-in-time으로 제공합니다."
+  wrong:
+    a: "상시 액세스이며 승인이 없습니다."
+    c: "개인별 책임 추적이 불가능합니다."
+    d: "변경을 막을 뿐, 액세스를 부여하지 않습니다."

@@ -1,0 +1,16 @@
+id: dva-q-0066
+exam: dva-c02
+lang: es
+scenario: "Los clientes de una REST API reciben de repente respuestas 429 durante una campaña de marketing."
+question: "¿Qué indican las respuestas?"
+options:
+  - { id: a, text: "Las solicitudes superan los límites de throttling de la cuenta, del stage, del método o del plan de uso" }
+  - { id: b, text: "La función Lambda lanzó una excepción" }
+  - { id: c, text: "El llamador no tiene permiso de IAM" }
+  - { id: d, text: "La ruta no existe" }
+explanation:
+  correct: "API Gateway devuelve 429 Too Many Requests cuando se superan los límites de tasa de solicitudes o de ráfaga."
+  wrong:
+    b: "Eso normalmente devuelve un 5xx."
+    c: "Eso devuelve un 403."
+    d: "Eso devuelve un 404 o un 403."

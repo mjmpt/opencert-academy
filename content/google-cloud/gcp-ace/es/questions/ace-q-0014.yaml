@@ -1,0 +1,16 @@
+id: ace-q-0014
+exam: gcp-ace
+lang: es
+scenario: "Una plataforma de IoT guarda miles de millones de lecturas de sensores con un rendimiento de escritura muy alto y búsquedas de baja latencia por dispositivo y hora."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Cloud SQL for MySQL" }
+  - { id: b, text: "Bigtable" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Cloud Storage Nearline" }
+explanation:
+  correct: "Bigtable es una base de datos NoSQL de columnas anchas diseñada para un rendimiento masivo y datos de series temporales."
+  wrong:
+    a: "No escala a este volumen de escritura."
+    c: "Es una caché, no un almacén duradero para miles de millones de filas."
+    d: "No sirve para búsquedas de baja latencia."

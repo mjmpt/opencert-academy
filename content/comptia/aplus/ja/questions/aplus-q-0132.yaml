@@ -1,0 +1,16 @@
+id: aplus-q-0132
+exam: aplus
+lang: ja
+scenario: "ノートPCに顧客データが保存されており、盗難に遭った場合でも保護される必要があります。"
+question: "ドライブ全体を暗号化するWindowsの機能はどれですか。"
+options:
+  - { id: a, text: "EFS" }
+  - { id: b, text: "BitLocker" }
+  - { id: c, text: "UAC" }
+  - { id: d, text: "SmartScreen" }
+explanation:
+  correct: "BitLockerはTPMで保護されたキーを使用してボリューム全体を暗号化します。"
+  wrong:
+    a: "個別のファイルやフォルダーを暗号化します。"
+    c: "管理者権限への昇格確認プロンプトを表示します。"
+    d: "レピュテーション (評判) チェックを行います。"

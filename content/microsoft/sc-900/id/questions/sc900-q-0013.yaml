@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: id
+scenario: "Seorang administrator ingin melihat efek dari kebijakan Conditional Access baru pada proses masuk nyata sebelum menerapkannya secara resmi."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Nonaktifkan kebijakan dan tunggu" }
+  - { id: b, text: "Terapkan ke semua pengguna segera" }
+  - { id: c, text: "Gunakan Azure Bastion" }
+  - { id: d, text: "Mode khusus laporan (report-only mode)" }
+explanation:
+  correct: "Mode khusus laporan mengevaluasi kebijakan dan mencatat hasilnya tanpa menegakkannya."
+  wrong:
+    a: "Tidak memberikan informasi apa pun."
+    b: "Berisiko."
+    c: "Tidak terkait."

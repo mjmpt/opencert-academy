@@ -1,0 +1,16 @@
+id: cissp-q-0161
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在一个 Kerberos 域中，用户早上已完成身份验证，现在无需再次输入密码即可打开一台文件服务器。"
+question: "客户端向文件服务器出示的是什么？"
+options:
+  - { id: a, text: "用户的密码哈希" }
+  - { id: b, text: "票据授予票据（TGT）" }
+  - { id: c, text: "RADIUS 访问接受消息" }
+  - { id: d, text: "由票据授予服务签发的服务票据" }
+explanation:
+  correct: "客户端使用其 TGT 向 TGS 申请服务票据，然后将该服务票据出示给文件服务器。"
+  wrong:
+    a: "密码哈希从不会发送给服务。"
+    b: "TGT 发送给 TGS，而不是发送给服务。"
+    c: "这是另一种协议。"

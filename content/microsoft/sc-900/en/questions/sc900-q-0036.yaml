@@ -1,0 +1,31 @@
+id: sc900-q-0036
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance officer wants to track GDPR requirements, assign tasks to owners, upload evidence and see which controls Microsoft handles."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud secure score" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+answer: [d]
+explanation:
+  correct: "Compliance Manager uses assessments, controls and improvement actions to manage compliance, separating Microsoft-managed and customer controls."
+  wrong:
+    a: "Provides Microsoft's documents only."
+    b: "Security operations."
+    c: "Cloud security posture."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/compliance-manager
+    title: "Microsoft Purview Compliance Manager (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["compliance manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

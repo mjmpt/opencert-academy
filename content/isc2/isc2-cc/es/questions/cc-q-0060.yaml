@@ -1,0 +1,16 @@
+id: cc-q-0060
+exam: isc2-cc
+lang: es
+scenario: "Una tienda deja de almacenar los números de tarjeta de sus clientes y usa en su lugar una página de pago alojada."
+question: "¿Qué tratamiento del riesgo es este?"
+options:
+  - { id: a, text: "Transferencia" }
+  - { id: b, text: "Evitación" }
+  - { id: c, text: "Aceptación" }
+  - { id: d, text: "Disuasión" }
+explanation:
+  correct: "Detener la actividad que genera el riesgo es evitación."
+  wrong:
+    a: "No es un seguro ni un traslado de la pérdida por contrato."
+    c: "El riesgo no se mantiene."
+    d: "Es una función de control, no un tratamiento."

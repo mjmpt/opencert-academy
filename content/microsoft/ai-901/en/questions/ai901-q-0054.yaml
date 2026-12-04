@@ -1,0 +1,31 @@
+id: ai901-q-0054
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tenants upload photos of meters. The company needs the reading and the meter's serial number in its system."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Image generation" }
+  - { id: b, text: "Speech synthesis" }
+  - { id: c, text: "A Content Understanding analyzer for images with extract fields for reading and serial number" }
+  - { id: d, text: "Sentiment analysis" }
+answer: [c]
+explanation:
+  correct: "Content Understanding extracts structured fields from images."
+  wrong:
+    a: "Creates images."
+    b: "Generates audio."
+    d: "Text tone."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+    title: "What is Azure Content Understanding? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["content understanding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

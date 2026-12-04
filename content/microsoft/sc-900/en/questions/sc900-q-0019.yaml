@@ -1,0 +1,31 @@
+id: sc900-q-0019
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Administrators connect to Azure VMs over RDP using public IP addresses."
+question: "Which service lets them connect through the Azure portal over TLS without public IPs on the VMs?"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+answer: [c]
+explanation:
+  correct: "Azure Bastion provides RDP and SSH access from the portal without exposing VMs."
+  wrong:
+    a: "Filters traffic; not a remote access gateway."
+    b: "Mitigates attacks."
+    d: "A SIEM."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+    title: "What is Azure Bastion? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["bastion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

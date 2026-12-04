@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: pt-br
+scenario: "A conformidade exige manter logs de firewall por sete anos, mas os analistas consultam apenas os últimos 90 dias, e o custo da camada de análise é alto demais."
+question: "Qual é a abordagem mais econômica?"
+options:
+  - { id: a, text: "Manter 90 dias na camada de análise e a retenção completa na camada do data lake" }
+  - { id: b, text: "Manter sete anos na camada de análise" }
+  - { id: c, text: "Descartar os logs de firewall depois de 90 dias" }
+  - { id: d, text: "Exportar os logs para uma pasta de trabalho" }
+explanation:
+  correct: "A camada do data lake do Sentinel armazena dados de forma barata por longos períodos (até 12 anos), enquanto a camada de análise mantém os dados recentes para as detecções."
+  wrong:
+    b: "Tem o custo mais alto."
+    c: "Não atende à conformidade."
+    d: "Pastas de trabalho não armazenam dados."

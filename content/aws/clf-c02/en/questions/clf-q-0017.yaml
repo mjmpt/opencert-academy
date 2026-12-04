@@ -1,0 +1,36 @@
+id: clf-q-0017
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company must create, rotate and control access to the keys used to encrypt data in
+  S3 and EBS.
+question: >
+  Which AWS service is built for this?
+options:
+  - { id: a, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+answer: [a]
+explanation:
+  correct: >
+    AWS KMS creates and controls the keys used to encrypt and sign data, and its key
+    policies decide who may use each key. S3 and EBS encryption use KMS keys.
+  wrong:
+    b: Secrets Manager stores secrets such as passwords and API keys, not encryption keys for storage services.
+    c: Certificate Manager issues and manages TLS certificates.
+    d: IAM Identity Center manages workforce sign-in to accounts and apps.
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+    title: AWS Key Management Service (AWS documentation)
+    checked: 2026-11-22
+    expect: ["create and control the keys used to encrypt and sign your data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

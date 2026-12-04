@@ -1,0 +1,31 @@
+id: ccsp-q-0115
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Container images are pulled from a public registry at deploy time. A team worries an image could be swapped for a malicious one."
+question: "Which control helps most?"
+options:
+  - { id: a, text: "Pull images by the latest tag" }
+  - { id: b, text: "Allow any registry" }
+  - { id: c, text: "Verify image signatures and digests and use a trusted internal registry" }
+  - { id: d, text: "Run containers as root" }
+answer: [c]
+explanation:
+  correct: "Signature and digest checks prove an image came from the expected publisher and was not altered."
+  wrong:
+    a: "Tags can change."
+    b: "Increases risk."
+    d: "Increases impact."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

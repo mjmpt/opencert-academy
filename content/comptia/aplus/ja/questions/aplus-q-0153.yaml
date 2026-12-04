@@ -1,0 +1,16 @@
+id: aplus-q-0153
+exam: aplus
+lang: ja
+scenario: "ブラウザーの全画面ポップアップに「PCが感染しています。記載の電話番号に連絡してください」と表示されました。"
+question: "これは何ですか。"
+options:
+  - { id: a, text: "正規のWindowsアラート" }
+  - { id: b, text: "ドライバーエラー" }
+  - { id: c, text: "DNS障害" }
+  - { id: d, text: "テクニカルサポート詐欺" }
+explanation:
+  correct: "ブラウザーを閉じ、表示された電話番号には絶対にかけないでください。"
+  wrong:
+    a: "Windowsが電話連絡を求めることはありません。"
+    b: "無関係です。"
+    c: "無関係です。"

@@ -1,0 +1,19 @@
+id: az900-q-0008
+exam: az-900
+lang: fr
+scenario: >
+  Une équipe de recherche universitaire crée un projet de courte durée comprenant une machine virtuelle, un compte de stockage et un réseau virtuel. À la fin de la subvention, le service informatique souhaite supprimer toutes les ressources du projet en une seule étape, sans toucher aux autres projets.
+question: >
+  Comment l'équipe doit-elle organiser les ressources dès le départ ?
+options:
+  - { id: a, text: "Placer toutes les ressources du projet dans un seul groupe de ressources, puis supprimer ce groupe de ressources" }
+  - { id: b, text: "Placer les ressources dans la même région, puis supprimer la région" }
+  - { id: c, text: "Appliquer la même balise aux ressources, puis supprimer la balise" }
+  - { id: d, text: "Créer un groupe d'administration pour le projet, puis supprimer le groupe d'administration" }
+explanation:
+  correct: >
+    Un groupe de ressources contient des ressources qui partagent le même cycle de vie. La suppression d'un groupe de ressources entraîne la suppression de toutes les ressources qu'il contient.
+  wrong:
+    b: Vous ne pouvez pas supprimer une région Azure, et les ressources d'autres clients y sont également hébergées.
+    c: La suppression d'une balise retire uniquement l'étiquette. Les ressources persistent.
+    d: Les groupes d'administration contiennent des abonnements et non des ressources individuelles, et la suppression de l'un d'eux ne supprime pas les ressources.

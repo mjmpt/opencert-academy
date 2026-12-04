@@ -1,0 +1,16 @@
+id: netp-q-0002
+exam: netplus
+lang: es
+scenario: "Un switch reenvía tramas según las direcciones de destino que aprendió en cada puerto."
+question: "¿Qué dirección usa y en qué capa trabaja?"
+options:
+  - { id: a, text: "Dirección MAC, capa 2" }
+  - { id: b, text: "Dirección IP, capa 3" }
+  - { id: c, text: "Número de puerto, capa 4" }
+  - { id: d, text: "Nombre de host, capa 7" }
+explanation:
+  correct: "Los switches aprenden y reenvían por dirección MAC, una función de la capa de enlace de datos."
+  wrong:
+    b: "Los routers usan direcciones IP."
+    c: "Es la capa de transporte."
+    d: "Es la capa de aplicación."

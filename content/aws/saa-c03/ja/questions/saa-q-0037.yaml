@@ -1,0 +1,16 @@
+id: saa-q-0037
+exam: saa-c03
+lang: ja
+scenario: "ある企業は、既存のネットワーク経由でオンプレミスのNASからAmazon S3へ400 TBのデータを移行したいと考えており、スケジュール設定とデータ検証も必要としています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "AWS Transfer Family" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "DataSyncは、スケジュール設定と整合性チェックを伴うNFS、SMB、およびその他のストレージからAWSへのオンライン転送を自動化します。"
+  wrong:
+    a: "これはストリーミングレコード向けです。"
+    b: "これはパートナー向けのSFTPエンドポイントを提供します。"
+    d: "これはデータにクエリを実行するサービスです。"

@@ -1,0 +1,16 @@
+id: aif-q-0008
+exam: aif-c01
+lang: es
+scenario: "Un modelo de fraude muestra 98% de exactitud. El fraude es solo el 2% de las transacciones, y los investigadores dicen que el modelo deja pasar la mayoría de los fraudes."
+question: "¿Qué métrica debe revisar el equipo para ver cuánto fraude real detecta el modelo?"
+options:
+  - { id: a, text: "Exactitud" }
+  - { id: b, text: "Recall" }
+  - { id: c, text: "Pérdida de entrenamiento (training loss)" }
+  - { id: d, text: "Latencia" }
+explanation:
+  correct: "El recall es la fracción de positivos reales que encuentra el modelo. Con datos desbalanceados, la exactitud puede ser alta mientras el recall es pobre."
+  wrong:
+    a: "La exactitud está inflada por las muchas transacciones legítimas."
+    c: "Mide el ajuste durante el entrenamiento, no la detección en uso."
+    d: "La latencia es velocidad, no detección."

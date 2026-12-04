@@ -1,0 +1,16 @@
+id: cissp-q-0159
+exam: isc2-cissp
+lang: de
+scenario: "Der Zugriff auf Patientendaten muss von der Abteilung des Benutzers, der Station des Patienten, der Schichtzeit und davon abhängen, ob das Gerät verwaltet wird."
+question: "Welches Modell verarbeitet diese kombinierten Bedingungen am besten?"
+options:
+  - { id: a, text: "Discretionary Access Control (DAC)" }
+  - { id: b, text: "Rollenbasierte Zugriffskontrolle (RBAC) allein" }
+  - { id: c, text: "Attributbasierte Zugriffskontrolle (ABAC)" }
+  - { id: d, text: "Mandatory Access Control (MAC) nur mit Labels" }
+explanation:
+  correct: "ABAC wertet Attribute des Subjekts, Objekts, der Aktion und der Umgebung zum Zeitpunkt der Anfrage anhand von Richtlinienregeln aus."
+  wrong:
+    a: "Eigentümer vergeben Zugriffe ad hoc."
+    b: "Rollen können Zeit und Gerätezustand nicht leicht abbilden."
+    d: "Labels decken Schichtzeit und Geräteverwaltung nicht ab."

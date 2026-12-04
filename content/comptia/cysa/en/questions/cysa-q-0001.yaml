@@ -1,0 +1,31 @@
+id: cysa-q-0001
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During an investigation, events from the firewall, a domain controller and a payroll server cannot be put in a reliable order. The payroll server clock is seven minutes behind."
+question: "Which control would have prevented this problem?"
+options:
+  - { id: a, text: "Raising the log level to debug on all servers" }
+  - { id: b, text: "Encrypting the log files at rest" }
+  - { id: c, text: "Synchronizing all systems to the same reliable NTP source" }
+  - { id: d, text: "Keeping logs locally for a longer period" }
+answer: [c]
+explanation:
+  correct: "Correlating events across sources needs every system to use the same accurate time. A common NTP source keeps timestamps aligned so a timeline can be built."
+  wrong:
+    a: "More detail does not fix wrong timestamps."
+    b: "Encryption protects confidentiality, not time accuracy."
+    d: "Retention does not correct clock drift."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+    title: "SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

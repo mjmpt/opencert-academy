@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: de
+scenario: "Die Unternehmensrichtlinie verlangt, dass verwaltete Datenträger mit Schlüsseln verschlüsselt werden, die das Unternehmen in Key Vault verwaltet."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Serverseitige Verschlüsselung mit kundenseitig verwalteten Schlüsseln über einen Datenträgerverschlüsselungssatz" }
+  - { id: b, text: "Ausschließlich plattformverwaltete Schlüssel" }
+  - { id: c, text: "Eine NSG im Subnetz" }
+  - { id: d, text: "Eine ReadOnly-Sperre" }
+explanation:
+  correct: "Ein Datenträgerverschlüsselungssatz verknüpft verwaltete Datenträger mit einem kundenseitig verwalteten Schlüssel in Key Vault."
+  wrong:
+    b: "Diese werden von Microsoft verwaltet."
+    c: "Dient der Netzwerkfilterung."
+    d: "Verhindert Änderungen."

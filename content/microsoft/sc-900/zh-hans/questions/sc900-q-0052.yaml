@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: zh-hans
+scenario: "一个公共网站面临 SQL 注入和跨站脚本攻击尝试。"
+question: "哪项 Azure 服务旨在 HTTP 层阻止这些攻击？"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "网络安全组（NSG）" }
+  - { id: c, text: "Application Gateway 或 Front Door 上的 Web Application Firewall" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "WAF 使用托管规则抵御常见的 Web 漏洞利用。"
+  wrong:
+    a: "用于抵御大容量和协议洪水攻击。"
+    b: "用于第 3 层和第 4 层过滤。"
+    d: "用于管理员访问。"

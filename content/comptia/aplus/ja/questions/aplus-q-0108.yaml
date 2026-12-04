@@ -1,0 +1,16 @@
+id: aplus-q-0108
+exam: aplus
+lang: ja
+scenario: "Linuxサーバーで、多くのディストリビューションのデフォルトとして一般的なファイルシステムを使用しています。"
+question: "どれですか。"
+options:
+  - { id: a, text: "NTFS" }
+  - { id: b, text: "ext4" }
+  - { id: c, text: "APFS" }
+  - { id: d, text: "FAT32" }
+explanation:
+  correct: "ext4 はLinuxの一般的なデフォルトです。サーバーでは XFS もよく使われます。"
+  wrong:
+    a: "Windows向けです。"
+    c: "macOS向けです。"
+    d: "リムーバブルメディア向けです。"

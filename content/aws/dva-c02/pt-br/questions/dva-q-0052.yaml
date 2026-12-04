@@ -1,0 +1,16 @@
+id: dva-q-0052
+exam: dva-c02
+lang: pt-br
+scenario: "Depois de apontar o estágio prod para o alias prod com uma variável de estágio, as chamadas da API retornam 500 com a mensagem de permissões inválidas."
+question: "O que está faltando?"
+options:
+  - { id: a, text: "O alias precisa ser apagado e criado de novo" }
+  - { id: b, text: "Uma permissão baseada em recurso do Lambda que permita ao API Gateway invocar esse alias" }
+  - { id: c, text: "Uma nova implantação da função Lambda" }
+  - { id: d, text: "Um authorizer do Cognito" }
+explanation:
+  correct: "Cada alias precisa da própria permissão para apigateway.amazonaws.com; sem ela, o API Gateway não consegue invocar a função."
+  wrong:
+    a: "Não é necessário."
+    c: "O código não mudou."
+    d: "Authorizers tratam quem chama, não a permissão de invocação."

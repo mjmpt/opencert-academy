@@ -1,0 +1,36 @@
+id: clf-q-0030
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A team runs containers on Amazon ECS. It wants to stop patching and scaling the EC2
+  instances that host the containers.
+question: >
+  Which option should it use?
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+answer: [a]
+explanation:
+  correct: >
+    Fargate is a serverless compute engine for ECS and EKS. You define the containers and
+    AWS runs them without instances for you to manage.
+  wrong:
+    b: Lightsail offers simple virtual servers that you still manage.
+    c: Spot Instances lower the price but are still instances to patch and scale.
+    d: Elastic Beanstalk manages a platform, but its environments still run on EC2 instances in your account.
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: AWS Fargate for Amazon ECS (AWS documentation)
+    checked: 2026-11-22
+    expect: ["Fargate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

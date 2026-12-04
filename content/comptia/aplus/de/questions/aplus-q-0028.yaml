@@ -1,0 +1,16 @@
+id: aplus-q-0028
+exam: aplus
+lang: de
+scenario: "E-Mails von der neuen Domain eines Unternehmens landen in den Spam-Ordnern der Empfänger."
+question: "Welche DNS-Einträge sollten hinzugefügt werden?"
+options:
+  - { id: a, text: "CNAME für www" }
+  - { id: b, text: "AAAA" }
+  - { id: c, text: "PTR für den Webserver" }
+  - { id: d, text: "TXT-Einträge für SPF, DKIM und DMARC" }
+explanation:
+  correct: "SPF, DKIM und DMARC in TXT-Einträgen helfen Empfängern, den E-Mails der Domain zu vertrauen."
+  wrong:
+    a: "Website-Alias."
+    b: "IPv6-Adresse."
+    c: "Reverse-Suche für einen Host."

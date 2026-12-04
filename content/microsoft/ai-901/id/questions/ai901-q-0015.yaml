@@ -1,0 +1,16 @@
+id: ai901-q-0015
+exam: ai-901
+lang: id
+scenario: "Asisten obrolan toko harus tetap sopan, hanya menjawab tentang toko, dan memberikan nomor telepon ketika ia tidak tahu."
+question: "Di mana aturan-aturan ini harus diletakkan?"
+options:
+  - { id: a, text: "Dalam pesan sistem" }
+  - { id: b, text: "Dalam setiap prompt pengguna pelanggan" }
+  - { id: c, text: "Dalam nama deployment" }
+  - { id: d, text: "Dalam konfigurasi filter konten saja" }
+explanation:
+  correct: "Pesan sistem menetapkan peran, nada, cakupan, dan aturan asisten untuk seluruh percakapan."
+  wrong:
+    b: "Pelanggan tidak seharusnya menulis aturan."
+    c: "Nama tidak mengubah perilaku."
+    d: "Filter memblokir konten berbahaya; filter tidak menentukan cakupan dan nada."

@@ -1,0 +1,16 @@
+id: ai901-q-0001
+exam: ai-901
+lang: fr
+scenario: "Un modèle d'approbation de prêts accorde beaucoup moins souvent son accord aux demandeurs d'un district postal donné qu'à des demandeurs comparables ailleurs."
+question: "Quel principe de l'IA responsable est le plus menacé ?"
+options:
+  - { id: a, text: "Transparence" }
+  - { id: b, text: "Équité" }
+  - { id: c, text: "Inclusion" }
+  - { id: d, text: "Fiabilité et sécurité" }
+explanation:
+  correct: "L'équité signifie que des personnes comparables sont traitées de manière comparable et que des groupes ne sont pas désavantagés sans raison."
+  wrong:
+    a: "La transparence concerne la compréhension du système ; le problème est ici l'inégalité des résultats."
+    c: "L'inclusion concerne l'accès pour des personnes de toutes capacités et de toutes origines."
+    d: "Le modèle fonctionne comme il a été conçu ; le résultat est inégal."

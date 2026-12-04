@@ -1,0 +1,16 @@
+id: netp-q-0100
+exam: netplus
+lang: pt-br
+scenario: "Um novo link de fibra não sobe. Os dois módulos SFP mostram luz na transmissão, mas nenhuma luz de recepção em nenhuma das pontas."
+question: "O que o técnico deve verificar primeiro?"
+options:
+  - { id: a, text: "O servidor DHCP" }
+  - { id: b, text: "Os registros de DNS" }
+  - { id: c, text: "O banco de dados de VLANs" }
+  - { id: d, text: "Se os filamentos TX e RX não estão cruzados de forma incorreta e se os conectores estão limpos" }
+explanation:
+  correct: "Filamentos trocados e conectores sujos são causas comuns de um link de fibra apagado."
+  wrong:
+    a: "Não tem relação com a subida do link."
+    b: "Não tem relação."
+    c: "Não tem relação."

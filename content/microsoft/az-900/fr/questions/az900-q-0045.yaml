@@ -1,0 +1,19 @@
+id: az900-q-0045
+exam: az-900
+lang: fr
+scenario: >
+  Une équipe de données dispose d'une image de conteneur qui convertit des fichiers une fois par nuit et s'exécute pendant environ 20 minutes. Elle souhaite l'exécuter dans Azure sans gérer de machines virtuelles et sans configurer d'orchestrateur tel que Kubernetes.
+question: >
+  Quel service convient le mieux ?
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Kubernetes Service (AKS)" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Un groupe de disponibilité avec deux machines virtuelles" }
+explanation:
+  correct: >
+    Azure Container Instances exécute des conteneurs à la demande sans avoir à gérer de serveurs ou d'orchestrateur. Il convient aux conteneurs et aux tâches simples et isolés, et vous payez pendant que le conteneur s'exécute.
+  wrong:
+    b: AKS orchestre de nombreux conteneurs sur un cluster. C'est plus que ce dont cette unique tâche a besoin.
+    c: Azure Virtual Desktop fournit des bureaux et des applications aux utilisateurs. Il n'exécute pas de conteneurs par lots.
+    d: Des machines virtuelles dans un groupe de disponibilité devraient être gérées et payées toute la journée.

@@ -1,0 +1,31 @@
+id: sp8-q-0005
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants every change to router and firewall configurations recorded with author, reason and a restorable previous copy."
+question: "What should it use?"
+options:
+  - { id: a, text: "Version control for configuration files" }
+  - { id: b, text: "A maintenance window" }
+  - { id: c, text: "An allow list" }
+  - { id: d, text: "A legacy application inventory" }
+answer: [a]
+explanation:
+  correct: "Version control keeps every version of a file with who changed it and why, and allows restoring earlier versions."
+  wrong:
+    b: "A window sets timing, not history."
+    c: "Allow lists control what may run or connect."
+    d: "This does not track configuration changes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

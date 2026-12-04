@@ -1,0 +1,21 @@
+id: clf-q-0005
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Um sistema de pedidos roda numa única instância de banco de dados. Quando ela falhou no
+  mês passado, a loja ficou fora do ar por quatro horas até alguém restaurar um backup.
+question: >
+  Qual pilar do Well-Architected é a principal preocupação, e qual mudança ele sugere?
+options:
+  - { id: a, text: "Segurança: criptografar o banco em repouso" }
+  - { id: b, text: "Confiabilidade: rodar um standby numa segunda Availability Zone com failover automático" }
+  - { id: c, text: "Eficiência de desempenho: passar para um tipo de instância maior" }
+  - { id: d, text: "Otimização de custos: comprar um Savings Plan para o banco" }
+explanation:
+  correct: >
+    Recuperar-se de falhas automaticamente é o pilar de confiabilidade. Um standby Multi-AZ
+    elimina o ponto único de falha.
+  wrong:
+    a: "A criptografia protege os dados, mas não mantém a loja no ar quando a instância falha."
+    c: "Uma instância maior continua sendo uma única instância e continua falhando."
+    d: "Um Savings Plan reduz o preço, não o tempo fora do ar."

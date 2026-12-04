@@ -1,0 +1,31 @@
+id: pca-q-0009
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application must recover from accidental deletion of database rows made yesterday. It already uses Cloud SQL high availability."
+question: "What else is required?"
+options:
+  - { id: a, text: "Nothing; HA covers it" }
+  - { id: b, text: "Backups with point-in-time recovery" }
+  - { id: c, text: "A second zone" }
+  - { id: d, text: "More read replicas" }
+answer: [b]
+explanation:
+  correct: "HA protects against infrastructure failure; backups and PITR protect against logical errors."
+  wrong:
+    a: "HA replicates the deletion."
+    c: "Already covered by HA."
+    d: "Replicas also copy the deletion."
+sources:
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview"
+    checked: 2026-11-24
+    expect: ["cloud sql"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

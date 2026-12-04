@@ -1,0 +1,16 @@
+id: saa-q-0044
+exam: saa-c03
+lang: fr
+scenario: "Une base de données relationnelle est sollicitée pendant les heures de bureau et presque inactive la nuit et le week-end."
+question: "Quelle option réduit les coûts tout en s'adaptant automatiquement à la charge ?"
+options:
+  - { id: a, text: "Une instance provisionnée plus grande avec une réservation sur 3 ans" }
+  - { id: b, text: "RDS Multi-AZ" }
+  - { id: c, text: "Amazon Aurora Serverless v2" }
+  - { id: d, text: "Exécuter la base de données sur des instances Spot" }
+explanation:
+  correct: "Aurora Serverless v2 ajuste la capacité par petits paliers en fonction de la demande, ce qui réduit les coûts pendant les périodes d'inactivité."
+  wrong:
+    a: "Fait payer de la capacité inactive."
+    b: "Ajoute de la disponibilité, mais augmente le coût."
+    d: "Les interruptions sont inadaptées à une base de données principale."

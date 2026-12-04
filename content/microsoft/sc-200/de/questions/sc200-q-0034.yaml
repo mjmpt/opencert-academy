@@ -1,0 +1,16 @@
+id: sc200-q-0034
+exam: sc-200
+lang: de
+scenario: "Ein Benutzer hat 5 GB Kundendateien in eine nicht genehmigte, private Cloud-Speicher-App hochgeladen."
+question: "Welches Produkt erkennt diese Aktivität und kann sie steuern?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Windows Event Forwarding" }
+explanation:
+  correct: "Defender for Cloud Apps erkennt die Nutzung von Cloud-Apps, erkennt riskante Aktivitäten und kann nicht genehmigte Apps blockieren oder überwachen."
+  wrong:
+    b: "Überwacht das lokale Active Directory."
+    c: "Steuert Azure-Ressourcen."
+    d: "Sammelt Windows-Ereignisse."

@@ -1,0 +1,31 @@
+id: ccsp-q-0082
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an investigation, events from three regions and an on-premises firewall cannot be put in order because timestamps disagree by minutes."
+question: "What would have prevented this?"
+options:
+  - { id: a, text: "Storing logs as plain text" }
+  - { id: b, text: "Larger log volumes" }
+  - { id: c, text: "Synchronizing all clocks to a trusted time source and logging in UTC" }
+  - { id: d, text: "Deleting old logs faster" }
+answer: [c]
+explanation:
+  correct: "Accurate, synchronized timestamps are needed to correlate events across systems."
+  wrong:
+    a: "Format does not fix time."
+    b: "Size does not fix time."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

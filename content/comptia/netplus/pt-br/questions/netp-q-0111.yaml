@@ -1,0 +1,16 @@
+id: netp-q-0111
+exam: netplus
+lang: pt-br
+scenario: "Um administrador quer ver quais processos escutam em quais portas TCP e UDP em um servidor Linux."
+question: "Qual comando é adequado?"
+options:
+  - { id: a, text: "ip route" }
+  - { id: b, text: "ss -tulpn" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "dig" }
+explanation:
+  correct: "O ss mostra sockets, portas em escuta e os processos proprietários."
+  wrong:
+    a: "Tabela de roteamento."
+    c: "Alcance."
+    d: "Consultas DNS."

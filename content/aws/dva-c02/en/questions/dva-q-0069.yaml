@@ -1,0 +1,31 @@
+id: dva-q-0069
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Lambda proxy integration returns 502 Bad Gateway. Logs show the function finished without errors and returned a plain string."
+question: "What is the cause?"
+options:
+  - { id: a, text: "The function's response is not in the proxy format with statusCode, headers and body" }
+  - { id: b, text: "The function timed out" }
+  - { id: c, text: "Throttling" }
+  - { id: d, text: "Missing invoke permission" }
+answer: [a]
+explanation:
+  correct: "With proxy integration, API Gateway expects a JSON object with statusCode and body; any other shape returns 502."
+  wrong:
+    b: "Logs show it finished."
+    c: "Would return 429."
+    d: "Usually returns 500 with an invalid permissions message."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+    title: "Lambda proxy integrations in API Gateway"
+    checked: 2026-11-24
+    expect: ["statuscode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

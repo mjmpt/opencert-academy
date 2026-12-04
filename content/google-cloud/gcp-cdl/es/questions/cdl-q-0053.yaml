@@ -1,0 +1,16 @@
+id: cdl-q-0053
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa ejecuta MySQL en un servidor viejo y quiere moverlo a un servicio administrado con el menor tiempo de inactividad posible."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Exportar un volcado el viernes, detener el negocio un fin de semana e importarlo en BigQuery" }
+  - { id: b, text: "Reescribir primero la aplicación para Firestore" }
+  - { id: c, text: "Usar Database Migration Service para una migración homogénea a Cloud SQL for MySQL" }
+  - { id: d, text: "Copiar los archivos de la base de datos a Cloud Storage Archive" }
+explanation:
+  correct: "Database Migration Service copia los datos y replica los cambios de forma continua, así que el corte a Cloud SQL tiene un tiempo de inactividad mínimo."
+  wrong:
+    a: "BigQuery es un warehouse, y no hace falta una interrupción larga."
+    b: "Reescribir exige mucho más esfuerzo del necesario."
+    d: "El almacenamiento Archive no es una base de datos."

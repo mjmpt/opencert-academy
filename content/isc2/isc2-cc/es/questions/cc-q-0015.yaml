@@ -1,0 +1,16 @@
+id: cc-q-0015
+exam: isc2-cc
+lang: es
+scenario: "Un gerente de seguridad está construyendo un programa de GRC y descubre una y otra vez que el mismo control (MFA) lo exigen un contrato con un cliente, un estándar de datos de tarjetas y la póliza de seguro cibernético."
+question: "¿Cuál es el enfoque más eficiente?"
+options:
+  - { id: a, text: "Implementar una solución MFA separada para cada obligación" }
+  - { id: b, text: "Ignorar el contrato porque no es una ley" }
+  - { id: c, text: "Esperar a que decida un auditor" }
+  - { id: d, text: "Relacionar cada obligación con controles compartidos y conservar un solo conjunto de evidencias" }
+explanation:
+  correct: "Un registro de obligaciones relacionado con los controles permite que un mismo control y sus evidencias cumplan varios requisitos."
+  wrong:
+    a: "La duplicación agrega costo sin beneficio."
+    b: "Los contratos también son obligaciones."
+    c: "La empresa es responsable de su propio cumplimiento."

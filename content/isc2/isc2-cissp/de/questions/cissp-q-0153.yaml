@@ -1,0 +1,16 @@
+id: cissp-q-0153
+exam: isc2-cissp
+lang: de
+scenario: "Eine Organisation möchte Netzwerkpfade und Segmentierung schnell über einen zentralen Controller ändern, anstatt sich an jedem einzelnen Switch anzumelden."
+question: "Welche Architektur unterstützt dies?"
+options:
+  - { id: a, text: "Ein flaches Netzwerk mit einem einzigen VLAN" }
+  - { id: b, text: "Token Ring" }
+  - { id: c, text: "Dual-Homed-Hosts" }
+  - { id: d, text: "Software-Defined Networking (SDN)" }
+explanation:
+  correct: "SDN trennt die Control Plane von der Data Plane, sodass Richtlinien zentral programmiert werden können. Der Controller wird dann zu einem kritischen, besonders zu schützenden Asset."
+  wrong:
+    a: "Das Gegenteil von Segmentierung."
+    b: "Veraltete LAN-Technologie."
+    c: "Nicht zentral gesteuert."

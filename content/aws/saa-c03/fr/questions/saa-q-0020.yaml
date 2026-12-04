@@ -1,0 +1,16 @@
+id: saa-q-0020
+exam: saa-c03
+lang: fr
+scenario: "Un site Web s'exécute dans deux Régions. Le trafic doit aller vers la Région principale et basculer vers la secondaire uniquement lorsque la principale échoue aux contrôles d'intégrité."
+question: "Quelle politique de routage Route 53 convient?"
+options:
+  - { id: a, text: "Pondéré (Weighted)" }
+  - { id: b, text: "Latence (Latency)" }
+  - { id: c, text: "Géolocalisation (Geolocation)" }
+  - { id: d, text: "Basculement (Failover)" }
+explanation:
+  correct: "Le routage de basculement envoie le trafic vers la Région principale tant qu'elle est saine et vers la secondaire lorsque les contrôles d'intégrité échouent."
+  wrong:
+    a: "Le routage pondéré répartit le trafic par pourcentage."
+    b: "Le routage par latence envoie les utilisateurs vers la Région la plus rapide, pas en mode actif-passif."
+    c: "Achemine selon l'emplacement de l'utilisateur."

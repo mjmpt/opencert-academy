@@ -1,0 +1,31 @@
+id: aif-q-0035
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An AI agent can update claim status through an internal API. The security team wants it to act only with permissions scoped to the user it serves, with auditable credentials."
+question: "Which AWS capability addresses agent identity and access to tools?"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "SageMaker batch transform" }
+  - { id: d, text: "AWS Artifact" }
+answer: [a]
+explanation:
+  correct: "AgentCore Identity manages identities and credentials for agents and their access to tools and services."
+  wrong:
+    b: "Translate is a language service."
+    c: "That runs offline inference."
+    d: "Artifact provides compliance documents."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html
+    title: "AgentCore Identity (Amazon Bedrock AgentCore)"
+    checked: 2026-11-22
+    expect: ["identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

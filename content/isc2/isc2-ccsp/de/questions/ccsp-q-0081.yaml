@@ -1,0 +1,16 @@
+id: ccsp-q-0081
+exam: isc2-ccsp
+lang: de
+scenario: "Fünf Administratoren teilen sich einen \"cloudadmin\"-Zugang. Protokolle zeigen, dass damit eine Datenbank gelöscht wurde, aber niemand kann sagen, wer es war."
+question: "Welche Kontrolle stellt die Nachvollziehbarkeit (Accountability) wieder her?"
+options:
+  - { id: a, text: "Individuelle personalisierte Konten für jeden Administrator, mit MFA" }
+  - { id: b, text: "Ein längeres gemeinsames Passwort" }
+  - { id: c, text: "Deaktivieren der Löschberechtigung für alle Benutzer" }
+  - { id: d, text: "Wöchentliche Rotation des gemeinsamen Passworts" }
+explanation:
+  correct: "Nachvollziehbarkeit erfordert, dass jede Aktion eindeutig einer einzigen Identität zugeordnet werden kann."
+  wrong:
+    b: "Bleibt weiterhin geteilt."
+    c: "Blockiert notwendige Arbeit und identifiziert niemanden."
+    d: "Bleibt weiterhin geteilt."

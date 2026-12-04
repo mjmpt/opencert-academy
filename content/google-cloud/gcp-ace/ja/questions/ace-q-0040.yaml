@@ -1,0 +1,16 @@
+id: ace-q-0040
+exam: gcp-ace
+lang: ja
+scenario: "ユーザーがリソースに対する「permission denied (権限がありません)」エラーを報告したため、エンジニアはどのバインディングが適用されているかを確認する必要があります。"
+question: "最も役立つツールはどれですか。"
+options:
+  - { id: a, text: "Policy Troubleshooter" }
+  - { id: b, text: "Cloud Trace" }
+  - { id: c, text: "課金レポート" }
+  - { id: d, text: "Cloud DNS" }
+explanation:
+  correct: "Policy Troubleshooter は、プリンシパルが権限を持っているかどうか、およびどのポリシーがそれを許可または拒否しているかを説明します。"
+  wrong:
+    b: "レイテンシを測定するツールです。"
+    c: "コストを表示するものです。"
+    d: "名前解決のサービスです。"

@@ -1,0 +1,16 @@
+id: ai901-q-0003
+exam: ai-901
+lang: pt-br
+scenario: "Uma empresa nomeia um responsável pela sua ferramenta de IA de recrutamento, mantém logs de auditoria e deixa candidatos recorrerem a uma banca humana."
+question: "Qual princípio essas medidas tratam principalmente?"
+options:
+  - { id: a, text: "Responsabilidade" }
+  - { id: b, text: "Inclusão" }
+  - { id: c, text: "Confiabilidade e segurança" }
+  - { id: d, text: "Transparência" }
+explanation:
+  correct: "Responsabilidade significa que pessoas respondem pelos sistemas de IA e seus resultados, com supervisão e possibilidade de recurso."
+  wrong:
+    b: "Inclusão é projetar para todos os usuários."
+    c: "Trata de comportamento consistente e seguro."
+    d: "Explicações ajudam a transparência; dono e recurso são responsabilidade."

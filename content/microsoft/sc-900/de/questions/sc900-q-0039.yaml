@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: de
+scenario: "Eine mitarbeitende Person versucht, eine Tabelle mit Kreditkartennummern per E-Mail an eine private Adresse zu senden."
+question: "Welche Funktion kann dies blockieren und der benutzenden Person einen Richtlinientipp anzeigen?"
+options:
+  - { id: a, text: "Aufbewahrungsrichtlinien" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Richtlinien zur Verhinderung von Datenverlust (DLP)" }
+  - { id: d, text: "Inhalts-Explorer" }
+explanation:
+  correct: "DLP-Richtlinien erkennen vertrauliche Informationen und können blockieren, mit Richtlinientipps warnen oder eine Außerkraftsetzung mit Begründung zulassen."
+  wrong:
+    a: "Steuern den Lebenszyklus."
+    b: "Erkennt Bedrohungen im Nachhinein."
+    d: "Zeigt, wo sich Daten befinden."

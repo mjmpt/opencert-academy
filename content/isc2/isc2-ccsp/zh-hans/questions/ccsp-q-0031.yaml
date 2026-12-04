@@ -1,0 +1,16 @@
+id: ccsp-q-0031
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "为供应商开通的临时防火墙规则在数月后仍保持开放。"
+question: "哪项流程改进可以防止这种情况？"
+options:
+  - { id: a, text: "每月删除所有规则" }
+  - { id: b, text: "放行所有供应商流量" }
+  - { id: c, text: "建立包含责任人与自动到期机制的例外登记册" }
+  - { id: d, text: "仅在电子邮件中记录规则" }
+explanation:
+  correct: "例外情况需要明确责任人与到期日期，并通过流程或自动化予以强制执行。"
+  wrong:
+    a: "会中断业务服务。"
+    b: "极不安全。"
+    d: "无法得到强制执行。"

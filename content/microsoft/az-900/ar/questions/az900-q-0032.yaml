@@ -1,0 +1,16 @@
+id: az900-q-0032
+exam: az-900
+lang: ar
+scenario: "تدير سلسلة متاجر تجزئة 60 خادم Linux في متاجرها، خارج Azure. يريد الفريق رؤيتها في بوابة Azure، ووضع علامات عليها، وتطبيق سياسة Azure عليها مثل موارد Azure."
+question: "أي خدمة يجب أن يستخدمها الفريق؟"
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: "يمدد Azure Arc إدارة Azure إلى الخوادم ومجموعات Kubernetes ومقرات SQL Server خارج Azure، بحيث يمكن تنظيمها وحوكمتها ومراقبتها مثل موارد Azure."
+  wrong:
+    b: يوفر Azure Virtual Desktop أجهزة سطح المكتب من Azure. وهو لا يدير خوادم المتاجر.
+    c: ينقل Azure Migrate الخوادم إلى Azure؛ والخوادم هنا تظل في المتاجر.
+    d: "Cloud Shell هي واجهة سطر أوامر قائمة على المتصفح لتشغيل الأوامر، وليس طريقة لعرض الخوادم في Azure."

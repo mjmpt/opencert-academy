@@ -1,0 +1,16 @@
+id: az900-q-0160
+exam: az-900
+lang: pt-br
+scenario: "Uma equipe quer conselhos personalizados sobre confiabilidade, segurança, desempenho, custo e excelência operacional."
+question: "Qual serviço oferece isso?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "O Advisor dá recomendações em cinco categorias."
+  wrong:
+    a: "Problemas da plataforma."
+    b: "Regras."
+    d: "Governança de dados."

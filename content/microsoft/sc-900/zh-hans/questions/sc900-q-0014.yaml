@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: zh-hans
+scenario: "技术支持人员必须能够为普通用户重置密码，但不应能够更改其他租户设置。"
+question: "哪种方法遵循最小权限原则？"
+options:
+  - { id: a, text: "分配 Global Administrator" }
+  - { id: b, text: "分配 Security Administrator" }
+  - { id: c, text: "分配 Helpdesk Administrator 角色" }
+  - { id: d, text: "共享一个管理员账户" }
+explanation:
+  correct: "Microsoft Entra 内置角色仅授予所需的权限；Helpdesk Administrator 可以为非管理员重置密码。"
+  wrong:
+    a: "权限过大。"
+    b: "并非用于密码重置。"
+    d: "破坏了可问责性。"

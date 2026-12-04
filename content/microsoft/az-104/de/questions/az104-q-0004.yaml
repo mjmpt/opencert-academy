@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: de
+scenario: "Benutzer müssen ihr eigenes Kennwort zurücksetzen können, und die neuen Kennwörter von Hybridbenutzern müssen auch lokal gelten."
+question: "Was muss zusätzlich zu SSPR aktiviert werden?"
+options:
+  - { id: a, text: "Bedingter Zugriff" }
+  - { id: b, text: "Gruppenbasierte Lizenzierung" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Kennwortrückschreiben in Microsoft Entra Connect" }
+explanation:
+  correct: "Das Kennwortrückschreiben überträgt in der Cloud vorgenommene Kennwortänderungen zurück an das lokale Active Directory."
+  wrong:
+    a: "Steuert Anmeldebedingungen."
+    b: "Weist Lizenzen zu."
+    c: "Ermöglicht den Fernzugriff auf VMs."

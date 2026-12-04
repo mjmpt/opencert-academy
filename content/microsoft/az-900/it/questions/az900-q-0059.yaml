@@ -1,0 +1,25 @@
+id: az900-q-0059
+exam: az-900
+lang: it
+scenario: >
+  Un ingegnere crea un account di archiviazione nel portale di Azure, un altro
+  tramite Azure PowerShell e un terzo con un file Bicep. Tutte e tre le richieste
+  vengono verificate rispetto alle stesse autorizzazioni RBAC e alle stesse regole
+  di Azure Policy.
+question: >
+  Quale servizio di Azure riceve ed elabora tutte e tre le richieste?
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Resource Manager è il livello di distribuzione e gestione per Azure.
+    Il portale, PowerShell, la CLI, le API REST e i modelli inviano tutti le loro
+    richieste ad esso, garantendo che i risultati e i controlli di accesso siano
+    coerenti indipendentemente dallo strumento utilizzato.
+  wrong:
+    b: Azure Monitor raccoglie metriche e log. Non elabora richieste di distribuzione.
+    c: Domain Services fornisce funzionalità di dominio gestito, non la distribuzione di risorse.
+    d: Service Health segnala gli incidenti di Azure. Non gestisce le richieste.

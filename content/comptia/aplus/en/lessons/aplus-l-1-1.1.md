@@ -1,0 +1,123 @@
+---
+id: aplus-l-1-1.1
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.1]
+lang: en
+title: "Laptop hardware: replacing and upgrading components safely"
+summary: "How to swap batteries, memory, storage, keyboards and wireless cards in laptops, how to plan the work, and which parts are field-replaceable on modern thin designs."
+origin: ai-draft
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements
+    title: "Windows 11 requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows 11"]
+  - url: https://www.usb.org/usb-charger-pd
+    title: "USB Charger (USB Power Delivery), USB-IF"
+    checked: 2026-11-24
+    expect: ["power delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
+
+## Scenario
+
+A ticket arrives from the sales team: "Laptop is slow and the battery lasts 40 minutes." The device is a three-year-old 14-inch business laptop with 8 GB of RAM and a 256 GB NVMe drive that is 95 percent full. The manager wants it fixed before a trade show on Friday, and asks whether you can "just upgrade it" instead of ordering a new one. You need to decide which parts can be replaced, in what order to work, and what to check before you open the case.
+
+## What you need to know
+
+### Plan before you open the case
+
+Laptops are dense and easy to damage. Before any repair, confirm the exact model and look up the vendor service manual. It lists which parts are customer-replaceable units (CRUs), which are field-replaceable units (FRUs) that need a technician, and which are soldered to the board. Many thin laptops have soldered memory and a battery glued to the palm rest, so the right answer may be "replace the storage only". Record the serial number and warranty status: opening a device can void some warranties, and the vendor may replace a worn battery for free.
+
+Back up the user's data first, even for a memory upgrade. A slip of the screwdriver can damage the drive or the board.
+
+### Electrostatic discharge and power
+
+Static from your body can destroy components without any visible spark. Use an antistatic wrist strap connected to a ground point, work on an antistatic mat, and keep parts in their antistatic bags until you fit them. Shut the laptop down fully (not sleep), unplug the charger and, where the manual says so, disconnect the internal battery connector before touching the board. Some models have a "battery disconnect" option in firmware setup for this purpose.
+
+### Batteries
+
+Laptop batteries are lithium-ion packs that lose capacity over charge cycles. Signs of wear are short runtime, sudden shutdowns at 20 to 30 percent, and a swollen pack that lifts the touchpad or the bottom cover. A swollen battery is a safety issue: stop using the device, do not puncture or bend the pack, and store it in a fireproof container until it can be recycled. Always use the vendor's replacement part, because pack voltage, connector and firmware communication differ between models.
+
+Many current laptops charge through USB-C using **USB Power Delivery (USB PD)**. The charger and laptop negotiate voltage and current. A low-wattage phone charger may keep the laptop alive but not charge it under load, which users report as "battery not charging".
+
+### Memory
+
+Laptop memory uses the small **SODIMM** form factor, or in newer thin designs **LPDDR** memory soldered to the board or a compact **CAMM** module. Before buying, check the memory type (DDR4 or DDR5), the number of slots, the maximum supported capacity and whether a slot is already in use. Installing a matched pair gives dual-channel performance. Windows 11 needs at least 4 GB, but 16 GB is a realistic minimum for business use today.
+
+### Storage
+
+Modern laptops use **M.2** solid state drives. M.2 is a form factor; the drive may use the NVMe protocol over PCIe or the older SATA protocol, and some slots support only one of them. Check the key notch (M key or B+M key) and length code, such as 2280 (22 mm wide, 80 mm long). Older laptops have 2.5-inch SATA bays. When you replace the system drive, either clone the old drive or reinstall the OS and restore data.
+
+### Other components
+
+- **Keyboard and touchpad**: often part of the top case on thin models, so a "keyboard replacement" may mean replacing the whole palm rest assembly.
+- **Wireless card**: an M.2 2230 card with antenna leads. Mark which lead goes to which terminal (often main and aux) before removing it.
+- **Biometrics**: fingerprint readers and IR cameras for Windows Hello connect with small ribbon cables that tear easily.
+- **Near-field communication (NFC)** and smart card readers appear on business models and need drivers after replacement.
+
+### Comparison: what is usually replaceable
+
+| Component | Typical thin laptop | Typical business or gaming laptop |
+|---|---|---|
+| Battery | Internal, screwed or glued | Internal, screwed, sometimes external |
+| Memory | Soldered LPDDR | One or two SODIMM slots |
+| Storage | One M.2 slot | One or two M.2 slots, sometimes a 2.5-inch bay |
+| Wireless card | Often soldered | M.2 2230 card |
+| Keyboard | Part of top case | Separate part on some models |
+
+## How it works in practice
+
+For the sales laptop, the plan looks like this:
+
+```text
+1. Check warranty and service manual for model XYZ 14 Gen 3
+   -> battery: CRU, memory: 1 SODIMM slot + 8 GB soldered, SSD: M.2 2280 NVMe
+2. Run battery report and confirm wear:
+   powercfg /batteryreport /output C:\temp\battery.html
+   -> design capacity 57,000 mWh, full charge capacity 21,400 mWh (37 percent)
+3. Back up user data to the file share
+4. Shut down, unplug, disable internal battery in firmware setup
+5. Wrist strap on; remove bottom cover screws (note two different lengths)
+6. Replace battery, add 8 GB SODIMM (same DDR type and speed), replace SSD with 1 TB NVMe
+7. Reassemble, boot, confirm 16 GB in Task Manager > Performance > Memory
+8. Restore image or reinstall OS, then restore data
+9. Re-run battery report and note the new full charge capacity in the ticket
+```
+
+The battery report is a built-in Windows tool that shows design capacity, current full charge capacity and recent usage. It gives you evidence for the ticket and for a warranty claim.
+
+Document what you replaced, the part numbers and the old parts' disposal. Lithium batteries go to a battery recycling stream, not general waste.
+
+## Common pitfalls
+
+- **Buying memory before checking the board.** A DDR5 module will not fit a DDR4 slot, and some laptops have no slot at all. Check the service manual first.
+- **Using a magnetic screwdriver near the drive or loose screws in the case.** A loose screw can short the board. Use a parts tray and a screw map.
+- **Pulling ribbon cables straight out.** Most use a small locking flap (ZIF connector) that must be lifted first.
+- **Mixing up antenna leads.** Swapped or loose leads give weak Wi-Fi that looks like a router problem.
+- **Ignoring a swollen battery.** It can catch fire. Remove it from service immediately and recycle it properly.
+- **Forgetting BitLocker.** Replacing the board or changing firmware settings can trigger a BitLocker recovery prompt. Have the recovery key ready before you start.
+
+## Exam focus
+
+- Pick the right replacement part for a laptop: battery, SODIMM memory, M.2 or 2.5-inch storage, wireless card, keyboard.
+- Know the safety steps: power off, unplug, disconnect the battery, use ESD protection.
+- Recognize physical privacy and security parts such as biometric readers and NFC.
+- Decide when a component is soldered and the right fix is a different part or a new device.
+- Explain how USB-C Power Delivery charging works at a basic level and why a low-power charger causes problems.
+
+## Summary
+
+- Check the model's service manual, warranty and BitLocker status before opening a laptop.
+- Use ESD protection and remove power, including the internal battery, before working.
+- Laptop memory is SODIMM or soldered LPDDR; storage is mostly M.2 (NVMe or SATA).
+- Swollen batteries are a fire risk and must be removed and recycled.
+- Use `powercfg /batteryreport` to prove battery wear.
+- Record part numbers, changes and disposal in the ticket.

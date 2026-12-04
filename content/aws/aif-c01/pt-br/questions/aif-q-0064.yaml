@@ -1,0 +1,16 @@
+id: aif-q-0064
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe precisa de um modelo pequeno e rápido para uma tarefa de alto volume, que tenha desempenho próximo ao de um modelo muito maior nessa tarefa."
+question: "Qual abordagem se encaixa?"
+options:
+  - { id: a, text: "Aumentar a temperatura do modelo pequeno" }
+  - { id: b, text: "Pré-treinamento contínuo do modelo grande" }
+  - { id: c, text: "Cache de prompts" }
+  - { id: d, text: "Destilação de modelo, do professor grande para o aluno pequeno" }
+explanation:
+  correct: "A destilação usa as respostas de um modelo professor maior para ajustar um modelo aluno menor, o que dá inferência mais rápida e mais barata para o caso de uso."
+  wrong:
+    a: "A temperatura não transfere capacidade."
+    b: "Isso torna o modelo grande mais especializado, não menor ou mais rápido."
+    c: "O cache reduz o custo de entrada repetida, mas não faz um modelo pequeno igualar um grande."

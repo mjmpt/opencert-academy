@@ -1,0 +1,17 @@
+id: az900-q-0142
+exam: az-900
+lang: ko
+scenario: "팀에서 배포하기 전에 계획된 App Service 및 SQL Database의 월간 비용을 추정하고자 합니다."
+question: "어떤 도구가 적합합니까?"
+options:
+  - { id: a, text: "비용 분석" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Service Health" }
+  - { id: d, text: "Azure 가격 계산기" }
+answer: [d]
+explanation:
+  correct: "가격 계산기는 사용할 계획인 서비스의 비용을 추정합니다."
+  wrong:
+    a: "배포 후 실제 비용을 표시합니다."
+    b: "기존 리소스에 대한 권장 사항을 제공합니다."
+    c: "플랫폼 상태를 나타냅니다."

@@ -1,0 +1,16 @@
+id: cdl-q-0059
+exam: gcp-cdl
+lang: ja
+scenario: "SQL のアナリストは、データをエクスポートせず、新しい言語を学ぶこともなく、BigQuery にすでにあるデータから会員の解約を予測したいと考えています。"
+question: "最も適した選択肢はどれですか。"
+options:
+  - { id: a, text: "Cloud Translation API" }
+  - { id: b, text: "Dynamic Workload Scheduler" }
+  - { id: c, text: "GPU 上で完全にカスタムな学習コード" }
+  - { id: d, text: "BigQuery ML" }
+explanation:
+  correct: "BigQuery ML を使うと、データがすでにある BigQuery の中で、標準の SQL を使って ML モデルを作成し、実行できます。"
+  wrong:
+    a: "表形式のデータに対する予測ツールではありません。"
+    b: "GPU と TPU の容量を確保するものであり、モデルを構築するものではありません。"
+    c: "アナリストが持っていない ML エンジニアリングのスキルが必要です。"

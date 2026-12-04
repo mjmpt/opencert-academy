@@ -1,0 +1,16 @@
+id: netp-q-0042
+exam: netplus
+lang: ja
+scenario: "1 台のルータに障害が発生してもホストが同じデフォルトゲートウェイを使い続けられるように、2 台のルータが 1 つの仮想 IP アドレスを共有しています。"
+question: "これはどの技術ですか。"
+options:
+  - { id: a, text: "NAT" }
+  - { id: b, text: "STP" }
+  - { id: c, text: "VRRP などのファーストホップ冗長プロトコル (FHRP)" }
+  - { id: d, text: "DHCP リレー" }
+explanation:
+  correct: "VRRP などのプロトコルは、自動フェイルオーバーを備えた共有の仮想ゲートウェイアドレスを提供します。"
+  wrong:
+    a: "アドレス変換です。"
+    b: "レイヤ 2 でのループ防止です。"
+    d: "DHCP リクエストを転送します。"

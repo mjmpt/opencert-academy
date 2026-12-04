@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: de
+scenario: "Web-VMs hinter einem öffentlichen Standard Load Balancer werden als fehlerhaft angezeigt, obwohl die Website beim direkten Aufruf auf jeder VM funktioniert."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Der Load Balancer verwendet die Basic-SKU" }
+  - { id: b, text: "Eine NSG-Regel verweigert Datenverkehr vom Diensttag AzureLoadBalancer" }
+  - { id: c, text: "Die öffentliche IP-Adresse ist statisch" }
+  - { id: d, text: "Die VMs haben keine öffentlichen IP-Adressen" }
+explanation:
+  correct: "Integritätstests stammen vom Tag AzureLoadBalancer; eine weit gefasste Verweigerungsregel kann sie blockieren."
+  wrong:
+    a: "Das Szenario nennt Standard."
+    c: "Statisch ist bei Standard erwartet."
+    d: "Hinter einem Load Balancer nicht erforderlich."

@@ -1,0 +1,16 @@
+id: saa-q-0072
+exam: saa-c03
+lang: ja
+scenario: "EC2ボリュームは10,000プロビジョンドIOPSのio1ですが、CloudWatchではピークが1,500 IOPSとなっています。"
+question: "コスト最適化に適した変更はどれですか？"
+options:
+  - { id: a, text: "プロビジョンドIOPSを増やす" }
+  - { id: b, text: "インスタンスストアに移行する" }
+  - { id: c, text: "io1を維持してスナップショットを追加する" }
+  - { id: d, text: "ベースライン性能を備えたgp3に変更する" }
+explanation:
+  correct: "gp3はより低い価格にベースラインのIOPSとスループットが含まれています。"
+  wrong:
+    a: "さらなる無駄になります。"
+    b: "揮発性（エフェメラル）データです。"
+    c: "コスト削減になりません。"

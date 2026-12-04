@@ -1,0 +1,16 @@
+id: az900-q-0056
+exam: az-900
+lang: fr
+scenario: "Un prestataire de soins de santé doit appliquer environ 20 définitions de stratégies associées pour une réglementation : régions autorisées, chiffrement obligatoire, étiquettes obligatoires, etc. L'équipe de conformité souhaite les attribuer et les suivre ensemble sous forme d'une seule unité."
+question: "Que doit créer l'équipe ?"
+options:
+  - { id: a, text: "Une initiative Azure Policy" }
+  - { id: b, text: "Un groupe d'administration pour chaque stratégie" }
+  - { id: c, text: "Un rôle RBAC personnalisé" }
+  - { id: d, text: "Un verrou CanNotDelete" }
+explanation:
+  correct: "Une initiative est un ensemble de définitions de stratégies regroupées autour d'un même objectif. Vous l'attribuez une seule fois et la vue de conformité suit toutes ses stratégies ensemble."
+  wrong:
+    b: "Les groupes d'administration organisent les abonnements. Un par stratégie augmenterait la charge de travail au lieu de la réduire."
+    c: "Un rôle personnalisé contrôle ce que les utilisateurs peuvent faire, et non les règles que les ressources doivent respecter."
+    d: "Un verrou empêche la suppression, mais n'évalue pas le chiffrement, les régions ou les étiquettes."

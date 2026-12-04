@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: id
+scenario: "Sebuah perusahaan ingin mewajibkan MFA hanya ketika pengguna masuk dari luar jaringan kantor, dan memblokir akses ke aplikasi penggajian dari perangkat yang tidak patuh."
+question: "Fitur manakah yang sesuai?"
+options:
+  - { id: a, text: "Security defaults" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+explanation:
+  correct: "Kebijakan Conditional Access menggunakan sinyal seperti lokasi, kepatuhan perangkat, dan aplikasi untuk memutuskan pemberian atau penolakan akses, dengan persyaratan seperti MFA."
+  wrong:
+    a: "Menerapkan satu standar dasar; kebijakan tersebut tidak dapat menargetkan lokasi dan aplikasi dengan cara ini."
+    c: "Memfilter lalu lintas jaringan."
+    d: "Mengontrol kekuatan kata sandi."

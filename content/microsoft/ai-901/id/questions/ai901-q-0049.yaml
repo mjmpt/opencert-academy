@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: id
+scenario: "Pekerjaan malam hari mengirimkan 3.000 komentar ke Azure Language. Beberapa hasil kembali sebagai error."
+question: "Bagaimana kode harus menangani hal ini?"
+options:
+  - { id: a, text: "Periksa hasil setiap dokumen untuk error dan catat atau coba lagi dokumen tersebut" }
+  - { id: b, text: "Asumsikan batch gagal dan buang semua hasil" }
+  - { id: c, text: "Abaikan error" }
+  - { id: d, text: "Kirim setiap komentar sepuluh kali" }
+explanation:
+  correct: "Panggilan batch mengembalikan hasil per dokumen yang harus diperiksa."
+  wrong:
+    b: "Membuang hasil yang bagus."
+    c: "Kehilangan data secara diam-diam."
+    d: "Pemborosan."

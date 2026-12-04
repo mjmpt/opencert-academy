@@ -1,0 +1,16 @@
+id: ai901-q-0041
+exam: ai-901
+lang: zh-hant
+scenario: "一家飯店希望有一個助理，能透過呼叫餐廳的 API 檢查桌位是否可用，並完成訂位。"
+question: "這屬於哪一種 AI 工作負載？"
+options:
+  - { id: a, text: "Agentic AI（代理式 AI）" }
+  - { id: b, text: "文字分析" }
+  - { id: c, text: "語音合成" }
+  - { id: d, text: "影像生成" }
+explanation:
+  correct: "代理會搭配工具使用模型來採取行動。"
+  wrong:
+    b: "只擷取意義，不採取行動。"
+    c: "產生音訊。"
+    d: "建立圖片。"

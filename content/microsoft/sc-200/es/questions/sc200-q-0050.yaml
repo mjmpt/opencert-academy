@@ -1,0 +1,16 @@
+id: sc200-q-0050
+exam: sc-200
+lang: es
+scenario: "Un cazador quiere encontrar las conexiones salientes de los dispositivos hacia una dirección IP sospechosa."
+question: "¿Qué tabla de caza avanzada debe usar la consulta?"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+explanation:
+  correct: "DeviceNetworkEvents contiene las conexiones de red de los dispositivos de Defender for Endpoint, con la IP remota y el puerto."
+  wrong:
+    a: "Datos de entrega de correo."
+    b: "Inicios de sesión de identidad."
+    d: "Actividad de aplicaciones en la nube."

@@ -1,0 +1,31 @@
+id: saa-q-0078
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Customers worldwide download large reports directly from an S3 bucket in one Region."
+question: "Which service reduces data transfer cost and latency?"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "Amazon CloudFront in front of the bucket" }
+  - { id: d, text: "A NAT gateway" }
+answer: [c]
+explanation:
+  correct: "CloudFront caches at the edge and lowers origin egress."
+  wrong:
+    a: "Transfers between storage systems."
+    b: "Archive."
+    d: "Outbound for private subnets."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront?"
+    checked: 2026-11-24
+    expect: ["cloudfront"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: fr
+scenario: "Un responsable conformité veut suivre les exigences de protection des données, attribuer les actions à des responsables et voir la progression sous forme de score."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Manager utilise des évaluations, des actions d'amélioration et un score de conformité."
+  wrong:
+    a: "Il traite les faiblesses des appareils."
+    b: "Il gère les stratégies des pare-feu."
+    d: "Il traite les risques liés aux identités."

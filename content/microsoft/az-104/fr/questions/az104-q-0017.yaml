@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: fr
+scenario: "Les données doivent survivre à une panne régionale complète, et les applications doivent pouvoir lire les données depuis la région secondaire pendant la panne."
+question: "Quelle option de redondance convient ?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS ou RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "GRS sans accès en lecture" }
+explanation:
+  correct: "Les options géoredondantes avec accès en lecture répliquent vers une région appairée et autorisent les lectures depuis le secondaire."
+  wrong:
+    a: "Une seule région."
+    c: "Un seul centre de données."
+    d: "Le secondaire n'est pas lisible avant un basculement."

@@ -1,0 +1,31 @@
+id: sp8-q-0002
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy medical device cannot be patched. The team places it on an isolated VLAN and adds extra monitoring of its traffic."
+question: "What kind of control are the VLAN and monitoring?"
+options:
+  - { id: a, text: "Compensating" }
+  - { id: b, text: "Directive" }
+  - { id: c, text: "Deterring" }
+  - { id: d, text: "Corrective" }
+answer: [a]
+explanation:
+  correct: "Compensating controls provide alternative protection when the preferred control, here patching, is not possible."
+  wrong:
+    b: "Directive controls tell people what to do, such as a policy."
+    c: "Deterring controls discourage attempts; these replace a missing control."
+    d: "Corrective controls restore after an incident."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0028
+exam: saa-c03
+lang: fr
+scenario: "Le trafic d'un portail grimpe brusquement chaque jour de semaine à 7 h précises, et les nouvelles instances ont besoin de plusieurs minutes pour être prêtes."
+question: "Quelle approche évite des réponses lentes à 7 h ?"
+options:
+  - { id: a, text: "Suivi de cible uniquement" }
+  - { id: b, text: "Mise à l'échelle planifiée ou prédictive pour ajouter de la capacité avant 7 h" }
+  - { id: c, text: "Utiliser des instances plus petites" }
+  - { id: d, text: "Désactiver les contrôles d'intégrité" }
+explanation:
+  correct: "La mise à l'échelle planifiée (ou prédictive, qui apprend les schémas quotidiens) ajoute de la capacité avant un pic connu."
+  wrong:
+    a: "Elle réagit après la hausse de charge, donc la nouvelle capacité arrive trop tard."
+    c: "Des instances plus petites n'améliorent pas la disponibilité immédiate."
+    d: "Cela masque les pannes."

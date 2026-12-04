@@ -1,0 +1,16 @@
+id: az104-q-0012
+exam: az-104
+lang: zh-hans
+scenario: "管理员希望获得关于关闭或调整利用率低的虚拟机大小，以及购买预留实例的建议。"
+question: "哪项服务提供这些建议？"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Microsoft Entra ID" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Azure Advisor 提供成本、可靠性、安全性、性能和卓越运营方面的建议。"
+  wrong:
+    a: "用于强制执行规则。"
+    b: "用于身份管理。"
+    c: "用于远程访问。"

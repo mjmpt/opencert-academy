@@ -1,0 +1,21 @@
+id: clf-q-0029
+exam: clf-c02
+lang: es
+scenario: >
+  Cada vez que un usuario sube una foto de perfil a S3 hay que crear una miniatura. Las subidas
+  ocurren unos cientos de veces al día, a horas aleatorias.
+question: >
+  ¿Qué opción de cómputo requiere menos administración y no cuesta nada mientras está inactiva?
+options:
+  - { id: a, text: "Una instancia EC2 que revisa el bucket cada minuto" }
+  - { id: b, text: "Un clúster de Amazon EKS" }
+  - { id: c, text: "AWS Lambda activado por el evento de subida de S3" }
+  - { id: d, text: "Un Dedicated Host" }
+explanation:
+  correct: >
+    Lambda ejecuta código ante eventos sin servidores que administrar, y paga solo mientras se
+    ejecuta el código.
+  wrong:
+    a: "Una instancia EC2 que consulta el bucket funciona y cuesta dinero todo el día."
+    b: "Un clúster de EKS es mucho más de lo que necesita una función pequeña."
+    d: "Un Dedicated Host es un servidor físico entero."

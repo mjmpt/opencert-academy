@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: fr
+scenario: "Un client de chat doit appeler un déploiement Foundry sans stocker de clés d'API."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Coder la clé en dur dans le code source" }
+  - { id: b, text: "Utiliser DefaultAzureCredential avec une identité managée qui dispose d'un rôle sur le projet" }
+  - { id: c, text: "Envoyer la clé par courriel aux développeurs" }
+  - { id: d, text: "Stocker la clé dans un dépôt public" }
+explanation:
+  correct: "Entra ID avec des identités managées supprime le besoin de clés."
+  wrong:
+    a: "Non sécurisé."
+    c: "Non sécurisé."
+    d: "Non sécurisé."

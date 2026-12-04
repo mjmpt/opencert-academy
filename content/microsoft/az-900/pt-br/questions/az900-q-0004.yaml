@@ -1,0 +1,23 @@
+id: az900-q-0004
+exam: az-900
+lang: pt-br
+scenario: >
+  Os desenvolvedores de uma agência de marketing querem publicar um portal de
+  clientes escrito em .NET. Eles não querem instalar, atualizar nem fazer backup de
+  nenhum sistema operacional.
+question: >
+  Qual tipo de serviço atende a esse requisito?
+options:
+  - { id: a, text: "Infraestrutura como serviço, usando uma máquina virtual Windows" }
+  - { id: b, text: "Plataforma como serviço, usando o Azure App Service" }
+  - { id: c, text: "Hospedagem local em um servidor no escritório da agência" }
+  - { id: d, text: "Infraestrutura como serviço, usando o Azure Virtual Desktop" }
+explanation:
+  correct: >
+    A plataforma como serviço opera o sistema operacional e o runtime para você. O
+    Azure App Service hospeda aplicações web sem que o cliente gerencie o sistema
+    operacional por baixo.
+  wrong:
+    a: "Uma VM é IaaS, então os desenvolvedores teriam de instalar e atualizar o sistema operacional."
+    c: "A hospedagem local deixa todas as camadas, inclusive o sistema operacional, com a agência."
+    d: "O Azure Virtual Desktop entrega desktops para usuários. Não é uma forma de hospedar uma aplicação web."

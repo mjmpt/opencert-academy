@@ -1,0 +1,31 @@
+id: az305-q-0028
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Business analysts need interactive dashboards over curated sales data."
+question: "What should the solution include?"
+options:
+  - { id: a, text: "A warehouse or lakehouse with a semantic model and Power BI reports" }
+  - { id: b, text: "Raw CSV files emailed weekly" }
+  - { id: c, text: "Event Grid subscriptions" }
+  - { id: d, text: "An API Management product" }
+answer: [a]
+explanation:
+  correct: "Curated data in a warehouse or lakehouse with a semantic model supports interactive BI."
+  wrong:
+    b: "No interactivity."
+    c: "Event routing."
+    d: "API publishing."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview
+    title: "What is Microsoft Fabric? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["fabric"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

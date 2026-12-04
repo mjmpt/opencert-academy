@@ -1,0 +1,17 @@
+id: sc900-q-0028
+exam: sc-900
+lang: ar
+scenario: "يجب جمع بيانات الأمان من جدران الحماية، وAWS، وMicrosoft 365، والخوادم المحلية في مكان واحد للربط والبحث."
+question: "ما هي ميزة Microsoft Sentinel التي تجلب البيانات للداخل؟"
+options:
+  - { id: a, text: "دفاتر التشغيل (Playbooks)" }
+  - { id: b, text: "مصنفات العمل (Workbooks)" }
+  - { id: c, text: "موصلات البيانات (Data connectors)" }
+  - { id: d, text: "سياسات الاحتفاظ (Retention policies)" }
+answer: [c]
+explanation:
+  correct: "تقوم موصلات البيانات باستيعاب البيانات من مصادر Microsoft والمصادر الخارجية في Sentinel."
+  wrong:
+    a: "الاستجابة للحوادث."
+    b: "تصور البيانات."
+    d: "دورة حياة بيانات Purview."

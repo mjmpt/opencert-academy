@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: it
+scenario: "Una regola di licenza richiede che una VM giri su server fisici non condivisi con altri clienti."
+question: "Che cosa consigliare?"
+options:
+  - { id: a, text: "VM Spot" }
+  - { id: b, text: "Un gruppo di prossimità (proximity placement group)" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "Un availability set" }
+explanation:
+  correct: "Dedicated Host fornisce server fisici dedicati a una sola organizzazione."
+  wrong:
+    a: "Capacità condivisa."
+    b: "Serve al posizionamento, non all'isolamento."
+    d: "Serve a distribuire le VM, non a isolarle."

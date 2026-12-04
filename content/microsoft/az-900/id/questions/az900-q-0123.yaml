@@ -1,0 +1,16 @@
+id: az900-q-0123
+exam: az-900
+lang: id
+scenario: "Sebuah perusahaan harus memindahkan 70 TB data ke Azure dari lokasi dengan koneksi internet yang lambat."
+question: "Apa opsi terbaiknya?"
+options:
+  - { id: a, text: "AzCopy melalui tautan yang ada" }
+  - { id: b, text: "Pengunggahan Storage Explorer" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Data Box mengirimkan perangkat fisik untuk memindahkan data dalam jumlah besar secara offline."
+  wrong:
+    a: "Membutuhkan waktu beberapa minggu atau lebih."
+    b: "Menggunakan tautan yang sama, lebih lambat."
+    c: "Masih menggunakan jaringan."

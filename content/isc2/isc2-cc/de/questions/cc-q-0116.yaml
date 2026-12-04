@@ -1,0 +1,16 @@
+id: cc-q-0116
+exam: isc2-cc
+lang: de
+scenario: "Ein Werkzeug blockiert eine E-Mail mit Kreditkartennummern, bevor sie an eine externe Adresse gesendet wird."
+question: "Um welches Werkzeug handelt es sich?"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "Data Loss Prevention (DLP)" }
+explanation:
+  correct: "DLP erkennt sensible Daten und verhindert deren unbefugten Abfluss."
+  wrong:
+    a: "Ein IDS erzeugt Warnmeldungen zu Netzwerkeindringlingen."
+    b: "Ein SIEM korreliert Protokolldaten."
+    c: "Ein VPN stellt einen verschlüsselten Tunnel her."

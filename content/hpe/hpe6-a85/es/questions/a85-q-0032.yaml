@@ -1,0 +1,16 @@
+id: a85-q-0032
+exam: hpe6-a85
+lang: es
+scenario: "Un armario de acceso tiene un solo uplink hacia un miembro del núcleo."
+question: "¿Qué mejora elimina el punto único de fallo?"
+options:
+  - { id: a, text: "Un único uplink más rápido" }
+  - { id: b, text: "Dos uplinks en una agregación LACP hacia dos miembros del núcleo" }
+  - { id: c, text: "Desactivar spanning tree" }
+  - { id: d, text: "Mover la raíz al switch de acceso" }
+explanation:
+  correct: "Una LAG multichasis hacia dos miembros del núcleo mantiene el tráfico si falla un enlace o un miembro."
+  wrong:
+    a: "Sigue siendo un punto único de fallo."
+    c: "Aumenta el riesgo de bucles."
+    d: "Ubicación incorrecta."

@@ -1,0 +1,16 @@
+id: aplus-q-0039
+exam: aplus
+lang: ja
+scenario: "古いプロジェクターには VGA 入力しかなく、ノート PC には HDMI 出力しかありません。"
+question: "何が必要ですか。"
+options:
+  - { id: a, text: "アクティブ型の HDMI to VGA 変換アダプター" }
+  - { id: b, text: "パッシブ型の HDMI to VGA ケーブル" }
+  - { id: c, text: "USB-B ケーブル" }
+  - { id: d, text: "LC 光ファイバパッチコード" }
+explanation:
+  correct: "デジタルからアナログへの変換にはアクティブな電子回路が必要です。"
+  wrong:
+    b: "デジタル信号をアナログ信号に変換できません。"
+    c: "プリンタ用ケーブルです。"
+    d: "ネットワーク用光ファイバです。"

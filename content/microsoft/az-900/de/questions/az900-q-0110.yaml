@@ -1,0 +1,17 @@
+id: az900-q-0110
+exam: az-900
+lang: de
+scenario: "Ein Speicherkonto muss nur ueber ein virtuelles Unternehmensnetzwerk erreichbar sein, ohne oeffentlichen Internetpfad."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Ein oeffentlicher Endpunkt mit einem starken Schluessel" }
+  - { id: b, text: "Eine groessere Speicherstufe" }
+  - { id: c, text: "Oeffentliche Azure DNS-Zone" }
+  - { id: d, text: "Ein privater Endpunkt" }
+answer: [d]
+explanation:
+  correct: "Ein privater Endpunkt verleiht einem Dienst eine private IP-Adresse in Ihrem virtuellen Netzwerk."
+  wrong:
+    a: "Befindet sich weiterhin im Internet."
+    b: "Unrelevant."
+    c: "Nur Namensaufloesung."

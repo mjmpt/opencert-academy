@@ -1,0 +1,19 @@
+id: az900-q-0009
+exam: az-900
+lang: id
+scenario: >
+  Grup manufaktur memiliki 40 langganan Azure, satu untuk setiap pabrik. Keamanan ingin aturan akses dan kebijakan yang sama pada setiap langganan, termasuk langganan yang dibuat tahun depan, tanpa menetapkannya sebanyak 40 kali.
+question: >
+  Di mana aturan tersebut harus ditetapkan?
+options:
+  - { id: a, text: "Pada setiap resource group di setiap langganan" }
+  - { id: b, text: "Pada management group yang berisi semua langganan pabrik" }
+  - { id: c, text: "Pada akun penyimpanan setiap pabrik" }
+  - { id: d, text: "Pada satu langganan tunggal, yang kemudian menerapkannya ke 39 langganan lainnya" }
+explanation:
+  correct: >
+    Management group berada di atas langganan. Akses dan kebijakan yang ditetapkan ke management group diwarisi oleh setiap langganan di dalamnya, termasuk langganan yang ditambahkan kemudian.
+  wrong:
+    a: Menetapkan pada setiap resource group adalah pekerjaan berulang yang ingin dihindari oleh bagian keamanan.
+    c: Akun penyimpanan adalah sumber daya individual. Aturan di sana tidak mencapai hal lain.
+    d: Langganan tidak meneruskan penugasan ke langganan lain. Pewarisan hanya mengalir ke bawah.

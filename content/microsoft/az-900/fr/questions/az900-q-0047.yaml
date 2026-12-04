@@ -1,0 +1,19 @@
+id: az900-q-0047
+exam: az-900
+lang: fr
+scenario: >
+  Un administrateur de base de données travaille à domicile quelques jours par mois. Elle a besoin d'une connexion chiffrée de son ordinateur portable vers un réseau virtuel dans Azure. L'entreprise ne souhaite pas modifier son pare-feu de bureau pour cela.
+question: >
+  Quel type de connexion convient ?
+options:
+  - { id: a, text: "Un VPN de point à site (point-to-site) via Azure VPN Gateway" }
+  - { id: b, text: "Un VPN de site à site (site-to-site) via Azure VPN Gateway" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Le peering de réseaux virtuels" }
+explanation:
+  correct: >
+    Un VPN de point à site crée un tunnel chiffré d'un seul appareil vers un réseau virtuel Azure. Il convient aux utilisateurs distants individuels et ne nécessite aucun appareil VPN sur site.
+  wrong:
+    b: Le site à site connecte un réseau entier via un appareil VPN sur site, tel que le pare-feu du bureau.
+    c: ExpressRoute est un circuit privé via un fournisseur de connectivité, ce qui dépasse largement les besoins d'un ordinateur portable.
+    d: Le peering connecte les réseaux virtuels Azure entre eux, et non un ordinateur portable à Azure.

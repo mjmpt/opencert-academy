@@ -1,0 +1,16 @@
+id: cissp-q-0185
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个广泛使用的日志库公布了一个新的严重漏洞。安全团队需要尽快知道，所采购的哪些产品包含该组件。"
+question: "哪项信息最有帮助？"
+options:
+  - { id: a, text: "各供应商的营销页面" }
+  - { id: b, text: "每年一次的渗透测试" }
+  - { id: c, text: "防火墙规则库" }
+  - { id: d, text: "供应商提供的软件物料清单（SBOM）" }
+explanation:
+  correct: "SBOM 列出了产品中的组件，因此在出现新漏洞时，买方可以搜索受影响的版本。"
+  wrong:
+    a: "这些页面很少列出组件。"
+    b: "速度太慢。"
+    c: "它不列出软件组件。"

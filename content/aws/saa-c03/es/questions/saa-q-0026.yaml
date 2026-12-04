@@ -1,0 +1,16 @@
+id: saa-q-0026
+exam: saa-c03
+lang: es
+scenario: "Una simulación de HPC necesita la menor latencia de red posible y el mayor rendimiento entre sus instancias."
+question: "¿Cómo deben ubicarse las instancias?"
+options:
+  - { id: a, text: "Placement group spread entre AZ" }
+  - { id: b, text: "Placement group partition" }
+  - { id: c, text: "Placement group cluster en una AZ" }
+  - { id: d, text: "Ubicación predeterminada en varias Regiones" }
+explanation:
+  correct: "Un placement group cluster agrupa las instancias cerca unas de otras en una AZ para baja latencia y alto rendimiento."
+  wrong:
+    a: "Spread maximiza la separación, no la baja latencia."
+    b: "Las particiones separan racks para sistemas distribuidos."
+    d: "La latencia entre Regiones es alta."

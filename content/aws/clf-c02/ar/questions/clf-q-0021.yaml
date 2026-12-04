@@ -1,0 +1,17 @@
+id: clf-q-0021
+exam: clf-c02
+lang: ar
+scenario: "يشهد متجر إلكتروني يعمل خلف Application Load Balancer العديد من الطلبات التي تحاول تنفيذ حقن SQL في حقل البحث."
+question: "أي خدمة يمكنها حظر هذه الطلبات قبل وصولها إلى التطبيق؟"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "AWS Shield Standard" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS WAF" }
+answer: [d]
+explanation:
+  correct: "AWS WAF هو جدار حماية لتطبيقات الويب. تفحص قواعده طلبات HTTP عند موازن الحمل وتحظر أنماط الهجوم مثل حقن SQL."
+  wrong:
+    a: "تكتشف GuardDuty التهديدات وتصدر تنبيهات بالنتائج، لكنها لا تصفي طلبات HTTP."
+    b: "تحمي Shield Standard من هجمات DDoS على طبقتي الشبكة والنقل."
+    c: "تفحص Inspector الثغرات الأمنية في برمجياتك."

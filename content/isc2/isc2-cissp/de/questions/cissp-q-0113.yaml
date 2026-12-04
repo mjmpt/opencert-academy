@@ -1,0 +1,16 @@
+id: cissp-q-0113
+exam: isc2-cissp
+lang: de
+scenario: "Ein Bankangestellter wird nachts von Kriminellen gezwungen, den Tresorbereich zu öffnen."
+question: "Welche Kontrolle schützt den Angestellten und alarmiert zugleich die Sicherheit?"
+options:
+  - { id: a, text: "Personal anweisen, sich um jeden Preis zu weigern" }
+  - { id: b, text: "Ein Bedrohungscode (Duress Code), der die Tür öffnet und stillen Alarm auslöst" }
+  - { id: c, text: "Alle Schlösser entfernen" }
+  - { id: d, text: "Kameras nachts ausschalten" }
+explanation:
+  correct: "Bedrohungscodes erlauben es Mitarbeitenden, sicher nachzugeben und zugleich still Einsatzkräfte zu alarmieren; Menschenleben haben Vorrang."
+  wrong:
+    a: "Gefährdet Menschenleben."
+    c: "Kein Schutz."
+    d: "Vernichtet Beweise."

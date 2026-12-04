@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: fr
+scenario: "Une équipe doit sauvegarder des objets Azure Blobs et Azure Disks avec Azure Backup."
+question: "Quel type de coffre est utilisé pour ces charges de travail ?"
+options:
+  - { id: a, text: "Coffre Backup" }
+  - { id: b, text: "Coffre Recovery Services uniquement" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "Compte de stockage" }
+explanation:
+  correct: "Les coffres Backup prennent en charge les charges de travail plus récentes telles qu'Azure Blobs, Azure Disks et Azure Database for PostgreSQL."
+  wrong:
+    b: "Utilisé pour les VM, les fichiers et SQL dans des VM ; les blobs et les disques utilisent les coffres Backup."
+    c: "Stocke des secrets."
+    d: "Ce n'est pas un coffre de sauvegarde."

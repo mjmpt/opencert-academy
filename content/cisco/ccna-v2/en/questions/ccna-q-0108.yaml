@@ -1,0 +1,31 @@
+id: ccna-q-0108
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer writes access-list 15 permit 192.168.99.0 0.0.0.255."
+question: "What kind of ACL is this?"
+options:
+  - { id: a, text: "A numbered standard ACL that matches source addresses" }
+  - { id: b, text: "A numbered extended ACL" }
+  - { id: c, text: "A named extended ACL" }
+  - { id: d, text: "An IPv6 ACL" }
+answer: [a]
+explanation:
+  correct: "Numbers 1 to 99 and 1300 to 1999 are standard ACLs, which match only the source address."
+  wrong:
+    b: "Extended numbered ACLs use 100 to 199 or 2000 to 2699."
+    c: "It is numbered."
+    d: "IPv6 ACLs are named and use IPv6 addresses."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol"
+    checked: 2026-11-25
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

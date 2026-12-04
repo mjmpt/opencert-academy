@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: fr
+scenario: "Une organisation utilise Azure pour certaines charges de travail et AWS pour d'autres, gérées séparément par deux équipes."
+question: "Quel terme décrit cette situation ?"
+options:
+  - { id: a, text: "Cloud privé" }
+  - { id: b, text: "Cloud hybride" }
+  - { id: c, text: "Multicloud" }
+  - { id: d, text: "Informatique en périphérie (Edge computing)" }
+explanation:
+  correct: "Le multicloud signifie l'utilisation de plusieurs fournisseurs de cloud public."
+  wrong:
+    a: "Aucun des deux n'est l'infrastructure propre de l'organisation."
+    b: "Hybride signifie public plus privé."
+    d: "Concerne l'emplacement du traitement, pas les fournisseurs."

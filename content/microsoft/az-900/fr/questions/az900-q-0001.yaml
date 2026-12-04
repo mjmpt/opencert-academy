@@ -1,0 +1,20 @@
+id: az900-q-0001
+exam: az-900
+lang: fr
+scenario: >
+  Une entreprise de logistique déplace son application de planification d'itinéraires vers une machine virtuelle Azure.
+  Un contrôle de sécurité signale une mise à jour manquante du système d'exploitation sur cette machine virtuelle.
+question: >
+  Qui est responsable de l'installation de la mise à jour ?
+options:
+  - { id: a, text: "Microsoft, car la machine virtuelle s'exécute dans un centre de données Azure" }
+  - { id: b, text: "L'entreprise, car le système d'exploitation invité d'une machine virtuelle IaaS relève de la responsabilité du client" }
+  - { id: c, text: "Microsoft, car Azure corrige automatiquement chaque machine virtuelle par défaut" }
+  - { id: d, text: "Le fournisseur de matériel qui a fourni l'hôte physique" }
+explanation:
+  correct: >
+    Une machine virtuelle est une infrastructure en tant que service (IaaS). Dans le modèle IaaS, Microsoft gère les hôtes physiques, le réseau et le centre de données, tandis que le client gère le système d'exploitation invité, y compris les mises à jour.
+  wrong:
+    a: Microsoft est propriétaire de la couche physique, et non du système d'exploitation à l'intérieur d'une machine virtuelle IaaS.
+    c: Azure propose des outils de mise à jour, mais l'application des correctifs sur le système d'exploitation invité d'une machine virtuelle reste la responsabilité du client.
+    d: Les clients n'ont aucune relation avec les fournisseurs de matériel dans Azure. Microsoft est propriétaire de l'hôte physique.

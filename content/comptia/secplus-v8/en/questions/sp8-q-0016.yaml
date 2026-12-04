@@ -1,0 +1,31 @@
+id: sp8-q-0016
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A program checks that a user may open a file, but before it opens the file an attacker replaces it with a link to a protected file."
+question: "Which vulnerability is this?"
+options:
+  - { id: a, text: "Buffer overflow" }
+  - { id: b, text: "Hardcoded secret" }
+  - { id: c, text: "Directory traversal" }
+  - { id: d, text: "Race condition (time-of-check to time-of-use)" }
+answer: [d]
+explanation:
+  correct: "The state changed between the check and the use, which is a TOC/TOU race condition."
+  wrong:
+    a: "That writes past a memory boundary."
+    b: "That is a credential in code."
+    c: "That uses ../ in paths to escape a folder."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top Ten"
+    checked: 2026-11-22
+    expect: ["Top 10"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

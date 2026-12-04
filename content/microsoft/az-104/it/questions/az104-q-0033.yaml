@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: it
+scenario: "Un'API HTTP in container deve eseguire lo scale out in base al carico delle richieste e scalare a zero durante la notte."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Container Apps con regole di scalabilità HTTP e repliche minime pari a 0" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "File di Azure" }
+explanation:
+  correct: "Container Apps esegue la scalabilità tramite regole basate su KEDA, inclusa la concorrenza HTTP, e può scalare fino a zero."
+  wrong:
+    a: "Nessuna scalabilità automatica integrata."
+    c: "Archivia le immagini; non le esegue."
+    d: "Archiviazione."

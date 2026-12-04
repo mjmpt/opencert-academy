@@ -1,0 +1,17 @@
+id: dva-q-0029
+exam: dva-c02
+lang: zh-hans
+scenario: "账户 A 中的 Lambda 函数必须写入账户 B 中的 DynamoDB 表。"
+question: "授予此访问权限的标准方法是什么？"
+options:
+  - { id: a, text: "共享账户 B 中 IAM 用户的密钥" }
+  - { id: b, text: "在账户 B 中创建一个信任账户 A 的函数角色的角色，并让该函数调用 sts:AssumeRole" }
+  - { id: c, text: "将账户 A 作为 root 添加到表的资源策略中" }
+  - { id: d, text: "将表复制到账户 A 中" }
+answer: [b]
+explanation:
+  correct: "在账户 B 中创建跨账户角色（具有针对调用者的信任政策和针对表的权限政策），通过 AssumeRole 提供临时凭证。"
+  wrong:
+    a: "跨账户共享的长期密钥。"
+    c: "授予超出需要的内容，且不是标准角色模式。"
+    d: "不满足要求。"

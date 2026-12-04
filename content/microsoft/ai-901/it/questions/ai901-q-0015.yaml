@@ -1,0 +1,16 @@
+id: ai901-q-0015
+exam: ai-901
+lang: it
+scenario: "L'assistente chat di un negozio deve restare cortese, rispondere solo su temi relativi al negozio e fornire il numero di telefono quando non sa rispondere."
+question: "Dove devono essere inserite queste regole?"
+options:
+  - { id: a, text: "Nel messaggio di sistema" }
+  - { id: b, text: "Nel prompt utente di ogni cliente" }
+  - { id: c, text: "Nel nome della distribuzione" }
+  - { id: d, text: "Solo nella configurazione del filtro sui contenuti" }
+explanation:
+  correct: "Il messaggio di sistema definisce il ruolo, il tono, l'ambito e le regole dell'assistente per l'intera conversazione."
+  wrong:
+    b: "I clienti non devono scrivere le regole."
+    c: "I nomi non modificano il comportamento."
+    d: "I filtri bloccano i contenuti dannosi; non definiscono ambito e tono."

@@ -1,0 +1,16 @@
+id: cc-q-0083
+exam: isc2-cc
+lang: es
+scenario: "Tras un año de simulaciones de phishing, una empresa quiere la mejor señal de que el personal se está convirtiendo en una capa de detección."
+question: "¿Qué métrica es la más útil?"
+options:
+  - { id: a, text: "Una tasa de reporte en aumento" }
+  - { id: b, text: "Número de correos enviados" }
+  - { id: c, text: "Número de carteles impresos" }
+  - { id: d, text: "Número de reglas del cortafuegos" }
+explanation:
+  correct: "El reporte muestra que el personal detecta y escala las amenazas."
+  wrong:
+    b: "Es actividad, no resultado."
+    c: "Es actividad."
+    d: "No tiene relación."

@@ -1,0 +1,36 @@
+id: clf-q-0020
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company has 40 AWS accounts. Staff sign in with their Microsoft Entra ID accounts
+  and need different permissions in each AWS account.
+question: >
+  Which service is recommended for this workforce access?
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "One IAM user per person in every account" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+answer: [a]
+explanation:
+  correct: >
+    IAM Identity Center connects to an external identity provider, gives single sign-on
+    and assigns permission sets per account.
+  wrong:
+    b: Cognito handles sign-in for customers of your applications, not workforce access to accounts.
+    c: Separate IAM users in 40 accounts means 40 sets of long-term credentials per person.
+    d: Simple AD is a basic directory and does not assign permissions across AWS accounts.
+sources:
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+    title: What is IAM Identity Center? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["IAM Identity Center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

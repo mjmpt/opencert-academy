@@ -1,0 +1,16 @@
+id: cissp-q-0102
+exam: isc2-cissp
+lang: de
+scenario: "Ein kritischer Ausfall erfordert um 02:00 Uhr eine sofortige Konfigurationsänderung."
+question: "Wie sollte das Change Management damit umgehen?"
+options:
+  - { id: a, text: "Den Prozess vollständig überspringen" }
+  - { id: b, text: "Auf das wöchentliche Change Board warten" }
+  - { id: c, text: "Jeden Techniker ohne Aufzeichnungen entscheiden lassen" }
+  - { id: d, text: "Den Notfall-Change-Prozess nutzen und die Änderung anschließend überprüfen" }
+explanation:
+  correct: "Notfall-Changes erhalten eine schnelle Genehmigung, werden dokumentiert und im Nachhinein überprüft."
+  wrong:
+    a: "Hinterlässt keine Nachweise."
+    b: "Für einen Ausfall zu langsam."
+    c: "Keine Nachvollziehbarkeit."

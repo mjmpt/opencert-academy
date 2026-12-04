@@ -1,0 +1,16 @@
+id: cc-q-0028
+exam: isc2-cc
+lang: es
+scenario: "En una empresa, la misma persona puede agregar un proveedor nuevo al sistema y aprobar pagos a ese proveedor."
+question: "¿Qué principio se viola?"
+options:
+  - { id: a, text: "Mínimo privilegio" }
+  - { id: b, text: "Separación de funciones" }
+  - { id: c, text: "Defensa en profundidad" }
+  - { id: d, text: "Control de acceso obligatorio" }
+explanation:
+  correct: "La separación de funciones divide las tareas críticas para que una sola persona no pueda completar un fraude por sí sola."
+  wrong:
+    a: "El mínimo privilegio limita el acceso; aquí el problema es que una persona completa sola un proceso sensible."
+    c: "Eso trata sobre superponer controles."
+    d: "Es un modelo de acceso, no un principio."

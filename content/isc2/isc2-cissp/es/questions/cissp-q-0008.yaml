@@ -1,0 +1,16 @@
+id: cissp-q-0008
+exam: isc2-cissp
+lang: es
+scenario: "Un antiguo empleado copia el código fuente de una empresa de software y lo vende a un competidor. La empresa nunca solicitó una patente y mantuvo el código confidencial con acuerdos de confidencialidad (NDA)."
+question: "¿Qué protección de propiedad intelectual se aplica con más probabilidad?"
+options:
+  - { id: a, text: "Marca" }
+  - { id: b, text: "Patente" }
+  - { id: c, text: "Solo derecho de autor, que impide cualquier uso de las ideas" }
+  - { id: d, text: "Secreto comercial" }
+explanation:
+  correct: "La información que se mantiene confidencial con medidas razonables, como los NDA, puede protegerse como secreto comercial."
+  wrong:
+    a: "Eso protege nombres de marca y logotipos."
+    b: "No se presentó ninguna solicitud de patente."
+    c: "El derecho de autor protege la expresión, no las ideas."

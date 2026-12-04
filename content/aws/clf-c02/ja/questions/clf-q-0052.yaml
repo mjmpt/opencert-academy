@@ -1,0 +1,16 @@
+id: clf-q-0052
+exam: clf-c02
+lang: ja
+scenario: "ある銀行が、自社の環境を把握しアーキテクチャレビューに参加してくれる専任のテクニカルアカウントマネージャー (TAM) を求めています。"
+question: "専任のTAMが含まれるAWS Supportプランはどれですか。"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: "AWS Enterprise Supportには専任のテクニカルアカウントマネージャー (TAM) が含まれます。上位のAWS Unified Operationsプランにも含まれます。"
+  wrong:
+    a: "Basicに含まれるのはアカウントおよび請求に関するサポートとドキュメントのみです。"
+    b: "AWS Business Support+は24時間365日の技術サポートを提供しますが、専任のTAMは含まれません。"
+    d: "AWS re:PostはコミュニティQ&Aサイトであり、サポートプランではありません。"

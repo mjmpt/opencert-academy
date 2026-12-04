@@ -1,0 +1,31 @@
+id: az305-q-0023
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Logs are written once, read rarely after 30 days and deleted after 7 years."
+question: "Which design balances cost?"
+options:
+  - { id: a, text: "Hot tier forever" }
+  - { id: b, text: "Blob lifecycle management moving data to cool, then cold or archive, and deleting after 7 years" }
+  - { id: c, text: "Premium block blobs" }
+  - { id: d, text: "Azure Files premium" }
+answer: [b]
+explanation:
+  correct: "Lifecycle rules move blobs to cheaper tiers as they age and delete them at the end of retention."
+  wrong:
+    a: "Most expensive."
+    c: "Higher cost."
+    d: "File share pricing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
+    title: "Azure Blob Storage lifecycle management (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

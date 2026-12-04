@@ -1,0 +1,31 @@
+id: ccsp-q-0102
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer says input validation is not needed because the cloud provider protects the application."
+question: "Which training topic does this developer need?"
+options:
+  - { id: a, text: "Faster coding techniques" }
+  - { id: b, text: "Cost optimization" }
+  - { id: c, text: "Container orchestration" }
+  - { id: d, text: "The shared responsibility model for application security" }
+answer: [d]
+explanation:
+  correct: "Providers secure their platform; customers stay responsible for their own code and its flaws."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Unrelated to the misunderstanding."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

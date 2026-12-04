@@ -1,0 +1,16 @@
+id: cc-q-0036
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司从“信任办公网络内部的一切”转变为每次有人访问应用时都检查用户、设备和请求本身。"
+question: "这属于哪种安全方法？"
+options:
+  - { id: a, text: "纵深防御" }
+  - { id: b, text: "零信任" }
+  - { id: c, text: "网络地址转换（NAT）" }
+  - { id: d, text: "物理隔离（Air gapping）" }
+explanation:
+  correct: "零信任消除了基于网络位置的隐式信任，并对每一次访问请求进行评估。"
+  wrong:
+    a: "纵深防御强调多层防护，但其本身并不消除隐式信任。"
+    c: "NAT 用于映射网络地址，而非访问控制模型。"
+    d: "物理隔离是在物理层面将系统完全断开连接。"

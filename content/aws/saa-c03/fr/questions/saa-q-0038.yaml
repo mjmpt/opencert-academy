@@ -1,0 +1,16 @@
+id: saa-q-0038
+exam: saa-c03
+lang: fr
+scenario: "Des fichiers journaux sont lus fréquemment pendant 30 jours, rarement pendant l'année suivante, puis doivent être conservés encore sept ans en n'étant presque jamais lus, avec une récupération acceptable sous 48 heures."
+question: "Quelle est l'approche la plus économique ?"
+options:
+  - { id: a, text: "Règles de cycle de vie : Standard, puis Standard-IA après 30 jours, puis Glacier Deep Archive après un an, expiration après huit ans" }
+  - { id: b, text: "Tout conserver dans S3 Standard" }
+  - { id: c, text: "Tout stocker dans Glacier Deep Archive dès le premier jour" }
+  - { id: d, text: "Utiliser des volumes EBS pour les archives" }
+explanation:
+  correct: "Les transitions de cycle de vie déplacent les données vers des classes moins coûteuses à mesure que les accès diminuent ; Deep Archive est la classe la plus économique lorsque des heures de récupération sont acceptables."
+  wrong:
+    b: "Coût de stockage le plus élevé pour des données froides."
+    c: "Les lectures fréquentes du premier mois seraient lentes et coûteuses."
+    d: "Beaucoup plus coûteux que les classes d'archivage S3."

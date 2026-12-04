@@ -1,0 +1,31 @@
+id: sp8-q-0060
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Penetration testers receive no network diagrams, credentials or source code before the test."
+question: "Which test type is this?"
+options:
+  - { id: a, text: "Unknown environment" }
+  - { id: b, text: "Known environment" }
+  - { id: c, text: "Partially known environment" }
+  - { id: d, text: "Integrated" }
+answer: [a]
+explanation:
+  correct: "In an unknown environment test, testers start like an outside attacker with no information."
+  wrong:
+    b: "Testers would receive full information."
+    c: "Testers would receive some information."
+    d: "Integrated means red and blue teams working together."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-22
+    expect: ["testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

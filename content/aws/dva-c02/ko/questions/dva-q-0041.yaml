@@ -1,0 +1,16 @@
+id: dva-q-0041
+exam: dva-c02
+lang: ko
+scenario: "팀은 새 체크아웃 기능을 모든 사용자에게 점진적으로 적용하고, 코드 배포 없이 오류가 증가할 경우 자동으로 이전(rollback)하고자 합니다."
+question: "어떤 서비스가 가장 적합합니까?"
+options:
+  - { id: a, text: "Parameter Store Standard 티어" }
+  - { id: b, text: "Lambda 환경 변수" }
+  - { id: c, text: "CloudFormation 파라미터" }
+  - { id: d, text: "배포 전략 및 CloudWatch 경람(alarm)이 포함된 AWS AppConfig 기능 플래그(feature flag)" }
+explanation:
+  correct: "AppConfig는 배포 전략, 유효성 검사 및 경보 기반 롤백을 통해 구성 및 기능 플래그를 배포합니다."
+  wrong:
+    a: "값을 저장하지만 점진적 롤아웃이나 경보 롤백 기능이 없습니다."
+    b: "변경하는 것은 함수의 구성 배포입니다."
+    c: "스택 업데이트가 필요합니다."

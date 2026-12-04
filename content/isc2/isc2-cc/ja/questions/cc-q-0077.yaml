@@ -1,0 +1,16 @@
+id: cc-q-0077
+exam: isc2-cc
+lang: ja
+scenario: "ある企業では、障害発生後に許容できる注文データの損失は最大15分までと定めています。"
+question: "これはどの値ですか。"
+options:
+  - { id: a, text: "目標復旧時間 (RTO)" }
+  - { id: b, text: "目標復旧時点 (RPO)" }
+  - { id: c, text: "最大許容停止時間 (MTD)" }
+  - { id: d, text: "平均故障間隔" }
+explanation:
+  correct: "RPOは、時間で測定される許容可能な最大データ損失量です。"
+  wrong:
+    a: "復旧にかかる時間に関する指標です。"
+    c: "停止時間の総上限に関する指標です。"
+    d: "信頼性に関する指標です。"

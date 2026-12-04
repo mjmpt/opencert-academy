@@ -1,0 +1,16 @@
+id: az900-q-0143
+exam: az-900
+lang: es
+scenario: "Un equipo de finanzas quiere recibir un correo cuando una suscripción llegue al 80% de su límite de gasto mensual."
+question: "¿Qué debería configurar?"
+options:
+  - { id: a, text: "Un bloqueo de recurso" }
+  - { id: b, text: "Una etiqueta" }
+  - { id: c, text: "Un presupuesto con un umbral de alerta en Cost Management" }
+  - { id: d, text: "Azure Arc" }
+explanation:
+  correct: "Los presupuestos de Cost Management generan alertas en los umbrales que fije."
+  wrong:
+    a: "Impide el borrado."
+    b: "Etiqueta los recursos."
+    d: "Administración híbrida."

@@ -1,0 +1,35 @@
+id: clf-q-0048
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A team reviews its data transfer costs on AWS.
+question: >
+  Which statement is true in most cases?
+options:
+  - { id: a, text: "Data coming in from the internet is free, data going out to the internet is charged" }
+  - { id: b, text: "Data going out to the internet is free, data coming in is charged" }
+  - { id: c, text: "All data transfer is free inside and outside AWS" }
+  - { id: d, text: "Data transfer is charged the same in both directions" }
+answer: [a]
+explanation:
+  correct: >
+    AWS generally does not charge for inbound data transfer. Outbound data transfer to
+    the internet is charged per GB and is one of the main cost drivers.
+  wrong:
+    b: The directions are reversed.
+    c: Outbound transfer and transfer between Regions are charged.
+    d: Inbound is normally free, so the directions are not priced the same.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: Key principles (How AWS Pricing Works whitepaper)
+    checked: 2026-11-22
+    expect: ["no charge for inbound data transfer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

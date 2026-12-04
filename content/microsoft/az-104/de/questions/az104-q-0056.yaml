@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: de
+scenario: "Ein Speicherkonto darf nur über eine private IP-Adresse aus dem VNet und lokal über VPN erreichbar sein, während der öffentliche Zugriff deaktiviert ist."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Ein Dienstendpunkt (Service Endpoint)" }
+  - { id: b, text: "Ein privater Endpunkt (Private Endpoint) mit einer Private DNS-Zone" }
+  - { id: c, text: "Ein NAT-Gateway" }
+  - { id: d, text: "Eine Anwendungssicherheitsgruppe (ASG)" }
+explanation:
+  correct: "Private Endpunkte stellen eine private IP-Adresse bereit und ermöglichen das Deaktivieren des öffentlichen Zugriffs."
+  wrong:
+    a: "Nutzt den öffentlichen Endpunkt und bedient lokale Standorte standardmäßig nicht."
+    c: "Nur für ausgehenden Internetdatenverkehr."
+    d: "Gruppiert Netzwerkschnittstellen für NSG-Regeln."

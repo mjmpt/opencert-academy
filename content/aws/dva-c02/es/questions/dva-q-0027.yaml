@@ -1,0 +1,16 @@
+id: dva-q-0027
+exam: dva-c02
+lang: es
+scenario: "Una app móvil necesita que los usuarios se registren e inicien sesión, y después que suban fotos directamente a un prefijo de S3 específico de cada usuario con credenciales temporales de AWS."
+question: "¿Qué combinación encaja?"
+options:
+  - { id: a, text: "Usuarios de IAM para cada usuario de la app" }
+  - { id: b, text: "Solo un user pool de Cognito" }
+  - { id: c, text: "Un user pool de Cognito para el inicio de sesión y un identity pool para canjear los tokens por credenciales temporales de AWS" }
+  - { id: d, text: "Una clave de API por usuario en API Gateway" }
+explanation:
+  correct: "Los user pools autentican a los usuarios y emiten JWT; los identity pools canjean esos tokens por credenciales temporales de AWS con permisos acotados."
+  wrong:
+    a: "No escala y crea credenciales de larga duración."
+    b: "Emite tokens, pero no entrega credenciales de AWS."
+    d: "Las claves de API sirven para los planes de uso, no para identificar al usuario."

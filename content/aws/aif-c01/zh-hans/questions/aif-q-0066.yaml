@@ -1,0 +1,19 @@
+id: aif-q-0066
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某团队需要使用一种基于词语重叠度的标准指标，将 AI 生成的摘要与编辑撰写的参考摘要进行对比评分。
+question: >
+  哪项指标最合适？
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "用于分类任务的 F1 分数" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "单次交互成本" }
+explanation:
+  correct: >
+    ROUGE 用于衡量生成摘要与参考摘要之间词语及词序列的重叠程度，是文本摘要任务的常用评估指标。
+  wrong:
+    a: "BLEU 主要用于评估机器翻译任务。"
+    b: "F1 分数用于衡量分类模型的准确率与召回率平衡，不衡量摘要文本重叠度。"
+    d: "单次交互成本属于业务运营指标。"

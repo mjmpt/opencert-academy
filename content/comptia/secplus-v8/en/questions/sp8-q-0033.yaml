@@ -1,0 +1,31 @@
+id: sp8-q-0033
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Attackers send emails that appear to come from the company's own domain. The company wants receiving servers to reject messages that fail authentication."
+question: "Which record sets that policy?"
+options:
+  - { id: a, text: "SPF only" }
+  - { id: b, text: "DKIM only" }
+  - { id: c, text: "DMARC" }
+  - { id: d, text: "BIMI" }
+answer: [c]
+explanation:
+  correct: "DMARC tells receivers what to do when SPF or DKIM checks fail (none, quarantine or reject) and requests reports."
+  wrong:
+    a: "SPF lists allowed senders but does not set the reject policy."
+    b: "DKIM signs mail but does not set the policy."
+    d: "BIMI displays logos for authenticated mail."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7489
+    title: "RFC 7489, DMARC (IETF)"
+    checked: 2026-11-22
+    expect: ["DMARC"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

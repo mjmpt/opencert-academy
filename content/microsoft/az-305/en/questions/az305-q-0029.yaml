@@ -1,0 +1,31 @@
+id: az305-q-0029
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Engineers need to explore billions of telemetry rows with ad hoc time-series queries in seconds."
+question: "Which analytics service fits best?"
+options:
+  - { id: a, text: "Azure SQL Database Basic tier" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Azure Data Explorer (or the real-time analytics engine in Fabric) with KQL" }
+answer: [d]
+explanation:
+  correct: "Azure Data Explorer is built for fast ad hoc queries over large log and telemetry datasets."
+  wrong:
+    a: "Not for this volume."
+    b: "Not an analytics engine."
+    c: "Messaging."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview
+    title: "What is Azure Data Explorer? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["data explorer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

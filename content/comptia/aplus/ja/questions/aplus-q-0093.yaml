@@ -1,0 +1,16 @@
+id: aplus-q-0093
+exam: aplus
+lang: ja
+scenario: "技術者がPCをUEFIモードかつセキュアブート有効で起動しているか確認する必要があります。"
+question: "これを素早く確認できるツールはどれですか。"
+options:
+  - { id: a, text: "タスク マネージャーの [プロセス] タブ" }
+  - { id: b, text: "ディスク クリーンアップ" }
+  - { id: c, text: "システム情報 (msinfo32)" }
+  - { id: d, text: "リソース モニター" }
+explanation:
+  correct: "msinfo32 にはBIOSモードとセキュアブートの状態が表示されます。"
+  wrong:
+    a: "アプリを表示します。"
+    b: "空き容量を増やします。"
+    d: "リソースの使用状況を表示します。"

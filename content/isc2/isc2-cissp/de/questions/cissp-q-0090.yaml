@@ -1,0 +1,16 @@
+id: cissp-q-0090
+exam: isc2-cissp
+lang: de
+scenario: "Eine Dateiintegritätsüberwachung meldet Änderungen an Systembinärdateien auf einem Server ohne genehmigten Change."
+question: "Worauf deutet dies hin?"
+options:
+  - { id: a, text: "Normales Verhalten" }
+  - { id: b, text: "Ein abgeschlossenes Backup" }
+  - { id: c, text: "Konfigurationsabweichung oder mögliche Kompromittierung, die untersucht werden muss" }
+  - { id: d, text: "Ein DNS-Ausfall" }
+explanation:
+  correct: "Nicht genehmigte Abweichungen von der Baseline müssen als mögliche Sicherheitsvorfälle untersucht werden."
+  wrong:
+    a: "Nicht genehmigte Änderungen sind nicht normal."
+    b: "Backups verändern keine Binärdateien."
+    d: "Steht in keinem Zusammenhang."

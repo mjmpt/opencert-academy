@@ -1,0 +1,16 @@
+id: ccna-q-0095
+exam: ccna-v2
+lang: ja
+scenario: "2 台のルーターに、HSRP バージョン 1 のグループ番号 10 が設定されています。"
+question: "ホストはゲートウェイの仮想 MAC アドレスとして何を学習しますか？"
+options:
+  - { id: a, text: "0000.5e00.010a" }
+  - { id: b, text: "0000.0c9f.f00a" }
+  - { id: c, text: "0000.0c07.ac0a" }
+  - { id: d, text: "アクティブ ルーターの出荷時 MAC アドレス" }
+explanation:
+  correct: "HSRP バージョン 1 は 0000.0c07.acXX を使います。XX はグループ番号の 16 進数です。グループ 10 は 0a になります。"
+  wrong:
+    a: "それは VRRP の仮想 MAC アドレスです。"
+    b: "それは HSRP バージョン 2 の形式です。"
+    d: "HSRP は仮想 MAC アドレスを使います。"

@@ -1,0 +1,16 @@
+id: cissp-q-0159
+exam: isc2-cissp
+lang: es
+scenario: "El acceso a las historias clínicas debe depender del departamento del usuario, de la planta del paciente, del turno y de si el dispositivo está gestionado."
+question: "¿Qué modelo gestiona mejor estas condiciones combinadas?"
+options:
+  - { id: a, text: "Control de acceso discrecional" }
+  - { id: b, text: "Solo control de acceso basado en roles" }
+  - { id: c, text: "Control de acceso basado en atributos" }
+  - { id: d, text: "Control de acceso obligatorio solo con etiquetas" }
+explanation:
+  correct: "ABAC evalúa, en el momento de la solicitud, los atributos del sujeto, del objeto, de la acción y del entorno frente a las reglas de la política."
+  wrong:
+    a: "Los propietarios conceden el acceso de forma puntual."
+    b: "Los roles no expresan fácilmente la hora ni el dispositivo."
+    d: "Las etiquetas no cubren el turno ni el dispositivo."

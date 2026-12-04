@@ -1,0 +1,16 @@
+id: saa-q-0004
+exam: saa-c03
+lang: fr
+scenario: "La politique basée sur l'identité d'un utilisateur autorise s3:GetObject sur un compartiment. La politique de compartiment contient un refus explicite pour cet utilisateur."
+question: "Quel est le résultat d'une requête GetObject?"
+options:
+  - { id: a, text: "Autorisée, car les politiques d'identité ont la priorité" }
+  - { id: b, text: "Autorisée, car la requête se fait dans le même compte" }
+  - { id: c, text: "Dépend de la politique créée en dernier" }
+  - { id: d, text: "Refusée, car un refus explicite l'emporte toujours" }
+explanation:
+  correct: "Dans l'évaluation des politiques IAM, un refus explicite dans toute politique applicable annule toute autorisation."
+  wrong:
+    a: "Aucun type de politique ne l'emporte sur un refus explicite."
+    b: "Le fait d'être dans le même compte n'annule pas un refus."
+    c: "L'ordre de création n'a aucune importance."

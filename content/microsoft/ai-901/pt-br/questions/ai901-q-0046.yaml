@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: pt-br
+scenario: "O chatbot de uma loja responde perguntas sobre concorrentes e inventa condições de garantia."
+question: "Qual mudança na mensagem de sistema ajuda mais?"
+options:
+  - { id: a, text: "\"Você é um assistente prestativo.\"" }
+  - { id: b, text: "Remover a mensagem de sistema" }
+  - { id: c, text: "Limitar o escopo à loja, fornecer os fatos da garantia e dizer o que responder quando faltar informação" }
+  - { id: d, text: "Aumentar o max tokens" }
+explanation:
+  correct: "Uma mensagem de sistema específica, com escopo, fatos e regras para falta de informação, reduz os erros."
+  wrong:
+    a: "Genérica demais."
+    b: "Menos controle."
+    d: "Respostas mais longas, os mesmos problemas."

@@ -1,0 +1,14 @@
+# Launch checklist S6: audit changes to identity, SSH, sudo, the app's
+# secrets and binaries, and the firewall.
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+-w /etc/ssh/sshd_config -p wa -k sshd
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd
+-w /etc/oca/ -p wa -k oca-secrets
+-w /opt/oca/releases/ -p wa -k oca-binary
+-w /etc/systemd/system/oca.service -p wa -k oca-unit
+-w /etc/nftables.conf -p wa -k firewall
+-w /var/log/auth.log -p wa -k authlog

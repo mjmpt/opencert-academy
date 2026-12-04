@@ -1,0 +1,19 @@
+id: az900-q-0038
+exam: az-900
+lang: fr
+scenario: >
+  Une entreprise de distribution doit quitter sa salle de serveurs dans six semaines. Elle possède 25 serveurs exécutant un mélange d'anciennes applications métier. Il n'y a pas de temps pour tout réécrire, de sorte que les serveurs doivent être déplacés vers Azure avec le moins de modifications possible.
+question: >
+  Quel type de service cloud convient à cette migration ?
+options:
+  - { id: a, text: "Infrastructure en tant que service (IaaS)" }
+  - { id: b, text: "Plateforme en tant que service (PaaS)" }
+  - { id: c, text: "Logiciel en tant que service (SaaS)" }
+  - { id: d, text: "Fonctions sans serveur (Serverless functions)" }
+explanation:
+  correct: >
+    Le déplacement des serveurs existants vers des machines virtuelles cloud avec peu ou pas de modifications est une migration par déplacement brut (lift-and-shift), un cas d'utilisation classique de l'IaaS. L'entreprise conserve le contrôle des systèmes d'exploitation et des applications, comme elle le faisait sur site.
+  wrong:
+    b: Le PaaS nécessiterait d'adapter les applications à une plateforme gérée, ce qu'il n'y a pas le temps de faire.
+    c: Le SaaS remplace une application par un produit fini. Il s'agit ici des propres applications de l'entreprise.
+    d: Les fonctions sans serveur exécutent de petits morceaux de code pilotés par des événements, et non des serveurs entiers existants.

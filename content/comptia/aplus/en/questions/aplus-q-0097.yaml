@@ -1,0 +1,31 @@
+id: aplus-q-0097
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Windows restarts for updates during meetings."
+question: "Which setting helps?"
+options:
+  - { id: a, text: "Storage Sense" }
+  - { id: b, text: "Default apps" }
+  - { id: c, text: "Active hours in Windows Update" }
+  - { id: d, text: "Night light" }
+answer: [c]
+explanation:
+  correct: "Active hours stop automatic restarts during set times."
+  wrong:
+    a: "Disk cleanup."
+    b: "File associations."
+    d: "Display color."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/deployment/update/waas-quick-start
+    title: "Windows Update quick start (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows update"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

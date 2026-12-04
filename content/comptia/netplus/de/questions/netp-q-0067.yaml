@@ -1,0 +1,16 @@
+id: netp-q-0067
+exam: netplus
+lang: de
+scenario: "Sprachanrufe sind abgehackt. Das Monitoring zeigt, dass die Latenz im Durchschnitt stabil ist, aber von Paket zu Paket zwischen 5 und 90 ms schwankt."
+question: "Welche Metrik erklärt dieses Problem?"
+options:
+  - { id: a, text: "Durchsatz" }
+  - { id: b, text: "Verfügbarkeit" }
+  - { id: c, text: "Jitter" }
+  - { id: d, text: "MTBF" }
+explanation:
+  correct: "Jitter ist die Schwankung der Verzögerung; hoher Jitter stört Echtzeit-Sprachübertragungen."
+  wrong:
+    a: "Übertragene Datenmenge."
+    b: "Erreichbar oder ausgefallen."
+    d: "Hardware-Zuverlässigkeit."

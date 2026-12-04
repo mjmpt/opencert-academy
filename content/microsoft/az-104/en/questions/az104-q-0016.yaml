@@ -1,0 +1,31 @@
+id: az104-q-0016
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A storage account should accept traffic only from one application subnet in a VNet."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A public access level on the container" }
+  - { id: b, text: "A resource lock" }
+  - { id: c, text: "An alert rule" }
+  - { id: d, text: "The storage firewall set to selected networks with the subnet added (with a Microsoft.Storage service endpoint)" }
+answer: [d]
+explanation:
+  correct: "Storage firewalls can restrict access to selected VNets and IP ranges."
+  wrong:
+    a: "Controls anonymous access, not networks."
+    b: "Unrelated."
+    c: "Monitoring only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security
+    title: "Azure Storage firewall and virtual network rules (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

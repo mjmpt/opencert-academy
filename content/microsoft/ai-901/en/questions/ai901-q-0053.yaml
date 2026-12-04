@@ -1,0 +1,31 @@
+id: ai901-q-0053
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A travel agency publishes AI-generated illustrations in its newsletter."
+question: "Which practice is responsible?"
+options:
+  - { id: a, text: "Review each image, keep provenance metadata and label it as AI-generated" }
+  - { id: b, text: "Present the images as real photos" }
+  - { id: c, text: "Ask for famous cartoon characters" }
+  - { id: d, text: "Remove content credentials from files" }
+answer: [a]
+explanation:
+  correct: "Review, provenance and labeling support responsible image use."
+  wrong:
+    b: "Misleading."
+    c: "Copyright risk."
+    d: "Removes provenance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/dall-e
+    title: "Image generation models (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["image"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

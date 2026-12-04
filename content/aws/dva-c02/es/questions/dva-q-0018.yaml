@@ -1,0 +1,16 @@
+id: dva-q-0018
+exam: dva-c02
+lang: es
+scenario: "La clave de partición de una tabla es orderId. Ahora la aplicación necesita buscar pedidos por estado, por ejemplo todos los pedidos PENDING."
+question: "¿Qué debe añadir el desarrollador?"
+options:
+  - { id: a, text: "Un índice secundario local sobre status" }
+  - { id: b, text: "Mayor capacidad de lectura" }
+  - { id: c, text: "Un índice secundario global con status como clave de partición" }
+  - { id: d, text: "Una expresión de filtro en GetItem" }
+explanation:
+  correct: "Un GSI puede usar una clave de partición distinta, así que la aplicación puede consultar por estado entre todos los pedidos."
+  wrong:
+    a: "Un LSI comparte la clave de partición base, así que no puede consultar por estado entre distintos orderId."
+    b: "La capacidad no crea un nuevo patrón de acceso."
+    d: "GetItem devuelve un solo elemento por clave."

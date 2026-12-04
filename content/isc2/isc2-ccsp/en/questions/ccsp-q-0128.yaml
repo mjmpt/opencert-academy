@@ -1,0 +1,31 @@
+id: ccsp-q-0128
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The same storage outage happened four times this quarter. Each time the service desk restored service and closed the ticket."
+question: "Which ITSM process should take over?"
+options:
+  - { id: a, text: "Incident management only" }
+  - { id: b, text: "Problem management, to find and remove the root cause" }
+  - { id: c, text: "Release management" }
+  - { id: d, text: "Service level management" }
+answer: [b]
+explanation:
+  correct: "Problem management investigates recurring incidents and their root causes, as defined in ISO/IEC 20000-1."
+  wrong:
+    a: "Restores service but not the root cause."
+    c: "Deploys changes."
+    d: "Tracks targets."
+sources:
+  - url: https://www.iso.org/standard/70636.html
+    title: "ISO/IEC 20000-1"
+    checked: 2026-11-24
+    expect: ["20000"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

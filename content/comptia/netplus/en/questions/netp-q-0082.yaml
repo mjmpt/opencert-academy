@@ -1,0 +1,31 @@
+id: netp-q-0082
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Network engineers' commands on routers must be authorized per command and logged centrally."
+question: "Which AAA protocol fits best?"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "LDAP" }
+  - { id: d, text: "SNMP" }
+answer: [a]
+explanation:
+  correct: "TACACS+ separates authentication, authorization and accounting and supports per-command authorization."
+  wrong:
+    b: "Combines authentication and authorization and is common for network access, not per-command device control."
+    c: "Directory queries."
+    d: "Monitoring."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/authorization
+    title: "Authorization (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["authorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

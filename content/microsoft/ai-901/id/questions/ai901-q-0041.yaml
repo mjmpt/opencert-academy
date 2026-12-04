@@ -1,0 +1,16 @@
+id: ai901-q-0041
+exam: ai-901
+lang: id
+scenario: "Sebuah hotel menginginkan asisten yang memeriksa ketersediaan meja dan memesan reservasi dengan memanggil API restoran."
+question: "Beban kerja AI apakah ini?"
+options:
+  - { id: a, text: "Agentic AI" }
+  - { id: b, text: "Analisis teks" }
+  - { id: c, text: "Sintesis ucapan" }
+  - { id: d, text: "Pembuatan gambar" }
+explanation:
+  correct: "Agent menggunakan model dengan tools untuk mengambil tindakan."
+  wrong:
+    b: "Mengekstrak makna, tanpa tindakan."
+    c: "Menghasilkan audio."
+    d: "Membuat gambar."

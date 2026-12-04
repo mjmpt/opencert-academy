@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: zh-hant
+scenario: "執行三層式應用程式的 Azure VM 必須依既定順序容錯移轉到另一個區域，且各步驟之間需要執行指令碼。"
+question: "您應該建議什麼方案？"
+options:
+  - { id: a, text: "Azure Site Recovery 搭配復原計畫" }
+  - { id: b, text: "只使用 Azure Backup" }
+  - { id: c, text: "可用性區域" }
+  - { id: d, text: "只為 VM 磁碟使用 GRS 儲存體" }
+explanation:
+  correct: "Site Recovery 會將 VM 複寫到另一個區域，而復原計畫則可透過指令碼與手動步驟安排容錯移轉順序。"
+  wrong:
+    b: "還原所需時間較長，且沒有協調式的容錯移轉。"
+    c: "它只能在區域內提供保護。"
+    d: "這不是協調式的 VM 容錯移轉。"

@@ -1,0 +1,36 @@
+id: clf-q-0001
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A retailer buys enough servers every four years to handle its holiday peak.
+  For most of the year those servers run at 15 percent load.
+question: >
+  Which advantage of cloud computing addresses this waste most directly?
+options:
+  - { id: a, text: "Go global in minutes" }
+  - { id: b, text: "Benefit from massive economies of scale" }
+  - { id: c, text: "Stop guessing capacity" }
+  - { id: d, text: "Stop spending money running and maintaining data centers" }
+answer: [c]
+explanation:
+  correct: >
+    Buying for the peak and leaving capacity idle is the problem that "stop guessing
+    capacity" describes. On AWS the retailer adds capacity for the holiday and removes it after.
+  wrong:
+    a: Global reach is about deploying in more locations, not about idle capacity.
+    b: Economies of scale lower AWS's unit prices. They do not stop the retailer from over-buying.
+    d: This advantage is about datacenter upkeep work, not about sizing for a peak.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)
+    checked: 2026-11-22
+    expect: ["Stop guessing capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

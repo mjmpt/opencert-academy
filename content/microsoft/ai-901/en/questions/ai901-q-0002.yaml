@@ -1,0 +1,31 @@
+id: ai901-q-0002
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A council's chatbot tells residents at the start of each conversation that they are talking to an AI and explains what data it uses."
+question: "Which principle does this support?"
+options:
+  - { id: a, text: "Accountability" }
+  - { id: b, text: "Privacy and security" }
+  - { id: c, text: "Transparency" }
+  - { id: d, text: "Fairness" }
+answer: [c]
+explanation:
+  correct: "Transparency means people understand that AI is used, what it does and its limits."
+  wrong:
+    a: "Accountability is about who is responsible for outcomes."
+    b: "Data protection is related, but telling users how the system works is transparency."
+    d: "Fairness concerns equal treatment."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["transparency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

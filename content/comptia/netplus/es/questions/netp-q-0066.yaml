@@ -1,0 +1,16 @@
+id: netp-q-0066
+exam: netplus
+lang: es
+scenario: "Los registros de 200 dispositivos deben recolectarse en un solo lugar y conservarse aunque los dispositivos se reinicien."
+question: "¿Qué protocolo usan los dispositivos para enviarlos?"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "DHCP" }
+  - { id: d, text: "SMTP" }
+explanation:
+  correct: "Syslog envía mensajes de registro, con instalación y severidad, a un servidor central."
+  wrong:
+    a: "Se ocupa de la hora."
+    c: "Se ocupa del direccionamiento."
+    d: "Se ocupa del correo electrónico."

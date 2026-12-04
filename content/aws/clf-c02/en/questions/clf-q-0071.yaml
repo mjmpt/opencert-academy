@@ -1,0 +1,31 @@
+id: clf-q-0071
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web tier must add instances when CPU is high, remove them when load falls, and replace any instance that fails a health check."
+question: "Which service provides this?"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+answer: [d]
+explanation:
+  correct: "An Auto Scaling group keeps a set number of healthy instances and scales them with policies."
+  wrong:
+    a: "ELB spreads traffic; it does not add or replace instances."
+    b: "Lambda runs functions, not EC2 fleets."
+    c: "Lightsail offers simple fixed bundles."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Auto Scaling group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

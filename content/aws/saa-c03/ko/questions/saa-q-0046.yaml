@@ -1,0 +1,16 @@
+id: saa-q-0046
+exam: saa-c03
+lang: ko
+scenario: "전 세계 고객이 S3 버킷에서 직접 보고서를 다운로드하고 있으며, 데이터 송신 요금이 높고 리전에서 먼 지역의 다운로드 속도가 느립니다."
+question: "아키텍트는 무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "모든 리전으로 S3 교차 리전 복제(Cross-Region Replication) 설정" }
+  - { id: b, text: "더 큰 NAT 게이트웨이" }
+  - { id: c, text: "고객 네트워크와의 VPC 피어링" }
+  - { id: d, text: "버킷 앞단에 Amazon CloudFront 배치" }
+explanation:
+  correct: "CloudFront는 엣지 로케이션에 콘텐츠를 캐시합니다. S3에서 CloudFront로의 데이터 전송은 무료이며 원거리 사용자에게 더 빠르게 전송됩니다."
+  wrong:
+    a: "스토리지 비용이 배로 증가합니다."
+    b: "퍼블릭 다운로드와는 무관합니다."
+    c: "실용적이지 않으며 관련이 없습니다."

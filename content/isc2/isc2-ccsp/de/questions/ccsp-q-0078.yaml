@@ -1,0 +1,16 @@
+id: ccsp-q-0078
+exam: isc2-ccsp
+lang: de
+scenario: "Verschlüsselte Aufzeichnungen werden zehn Jahre lang in einer kostengünstigen Speicherstufe archiviert. Eine Testwiederherstellung nach sechs Jahren schlägt fehl."
+question: "Welche Archivierungsanforderung wurde am wahrscheinlichsten übersehen?"
+options:
+  - { id: a, text: "Nutzung der günstigsten Speicherstufe" }
+  - { id: b, text: "Beschriftung des Archiv-Buckets" }
+  - { id: c, text: "Aufbewahrung der Entschlüsselungsschlüssel und eines lesbaren Datenformats über die gesamte Aufbewahrungsfrist" }
+  - { id: d, text: "Zweimaliges Kopieren des Archivs in derselben Region" }
+explanation:
+  correct: "Archive müssen nutzbar bleiben: Schlüssel, Formate und Wiederherstellungsverfahren müssen so lange bestehen bleiben wie die Aufbewahrungsfrist."
+  wrong:
+    a: "Die Kosten sind nicht die Ursache."
+    b: "Labels machen Daten nicht lesbar."
+    d: "Kopien helfen nicht, wenn die Schlüssel verloren sind."

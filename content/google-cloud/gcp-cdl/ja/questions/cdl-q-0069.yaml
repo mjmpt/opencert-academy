@@ -1,0 +1,16 @@
+id: cdl-q-0069
+exam: gcp-cdl
+lang: ja
+scenario: "小規模なセキュリティチームは、Google Cloud のプロジェクト全体で、公開されたバケットや過度に広範な IAM の付与などの設定ミスを見つけ、順位付けしてくれる1つのサービスを求めています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Google Threat Intelligence" }
+  - { id: b, text: "Cloud Armor" }
+  - { id: c, text: "Certificate Manager" }
+  - { id: d, text: "Security Command Center" }
+explanation:
+  correct: "Security Command Center は、Google Cloud 環境全体のリスクと設定ミスを発見し、優先順位を付け、是正を支援します。"
+  wrong:
+    a: "攻撃者に関するインサイトを提供するものであり、自社の設定ミスの一覧を示すものではありません。"
+    b: "Web アプリをエッジで保護します。"
+    c: "TLS 証明書を管理します。"

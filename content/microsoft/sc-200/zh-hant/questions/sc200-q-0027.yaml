@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: zh-hant
+scenario: "管理階層詢問 Sentinel 規則目前涵蓋了哪些攻擊者技術，以及存在哪些缺口。"
+question: "分析師應該使用什麼？"
+options:
+  - { id: a, text: "僅使用 SOC 最佳化成本檢視" }
+  - { id: b, text: "Sentinel 中的 MITRE ATT&CK 涵蓋範圍檢視" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "僅使用活頁簿庫" }
+explanation:
+  correct: "Sentinel 中的 MITRE ATT&CK 頁面會將作用中與可用的規則對應至戰術與技術，並顯示缺口。"
+  wrong:
+    a: "側重於資料價值。"
+    c: "用於 Microsoft 365 活動搜尋。"
+    d: "並非涵蓋範圍矩陣。"

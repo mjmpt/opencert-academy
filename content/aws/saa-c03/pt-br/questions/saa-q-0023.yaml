@@ -1,0 +1,16 @@
+id: saa-q-0023
+exam: saa-c03
+lang: pt-br
+scenario: "Cinquenta nós de renderização Linux em duas AZs precisam ler e gravar os mesmos arquivos de projeto ao mesmo tempo."
+question: "Qual armazenamento se encaixa?"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "Um volume EBS gp3 ligado a todos os nós" }
+  - { id: c, text: "Volumes de instance store" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+explanation:
+  correct: "O EFS é um sistema de arquivos NFS gerenciado que muitas instâncias Linux em várias AZs podem montar ao mesmo tempo."
+  wrong:
+    b: "Volumes EBS se ligam a instâncias de uma AZ; o multi-attach é limitado."
+    c: "Locais e temporários."
+    d: "É SMB para clientes Windows."

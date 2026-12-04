@@ -1,0 +1,16 @@
+id: cissp-q-0039
+exam: isc2-cissp
+lang: ja
+scenario: "機密システムにおいて、Secret（極秘）のクリアランスを持つユーザーがUnclassified（非分類）フォルダーに要約を保存しようとしています。"
+question: "これを阻止するBell-LaPadulaのルールはどれですか。"
+options:
+  - { id: a, text: "単純セキュリティ特性（Simple security property: no read up）" }
+  - { id: b, text: "スター特性（Star property: no write down）" }
+  - { id: c, text: "Bibaの単純完全性（Simple integrity）" }
+  - { id: d, text: "Clark-Wilsonの職務分掌" }
+explanation:
+  correct: "スター特性はより低い分類レベルへの書き込みを禁止し、情報漏えいを防ぎます。"
+  wrong:
+    a: "これは読み取りに関するルールです。"
+    c: "Bibaは完全性に関するモデルです。"
+    d: "異なるモデルです。"

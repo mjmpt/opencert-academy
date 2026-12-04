@@ -1,0 +1,31 @@
+id: pca-q-0006
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ticketing site must survive a zone outage without manual action."
+question: "Which compute design meets this?"
+options:
+  - { id: a, text: "A regional managed instance group behind a load balancer" }
+  - { id: b, text: "A single large VM" }
+  - { id: c, text: "A zonal managed instance group" }
+  - { id: d, text: "VMs in one zone with snapshots" }
+answer: [a]
+explanation:
+  correct: "Regional MIGs spread instances across zones and autoheal behind a load balancer."
+  wrong:
+    b: "Zonal single point of failure."
+    c: "Fails with its zone."
+    d: "Restore needs manual action."
+sources:
+  - url: https://cloud.google.com/compute/docs/instance-groups
+    title: "Instance groups"
+    checked: 2026-11-24
+    expect: ["managed instance group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

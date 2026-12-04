@@ -1,0 +1,31 @@
+id: ccsp-q-0122
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants its root encryption keys in tamper-resistant hardware within the provider's data center, with only the company able to use them."
+question: "Which service fits?"
+options:
+  - { id: a, text: "A dedicated, FIPS 140 validated cloud HSM" }
+  - { id: b, text: "A shared file share" }
+  - { id: c, text: "A virtual TPM in a test VM" }
+  - { id: d, text: "Environment variables on servers" }
+answer: [a]
+explanation:
+  correct: "Dedicated HSMs keep keys in validated hardware controlled by the customer."
+  wrong:
+    b: "Not designed for keys."
+    c: "Protects that VM, not enterprise root keys."
+    d: "Plaintext exposure."
+sources:
+  - url: https://csrc.nist.gov/projects/cryptographic-module-validation-program
+    title: "NIST Cryptographic Module Validation Program"
+    checked: 2026-11-24
+    expect: ["cryptographic module validation program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

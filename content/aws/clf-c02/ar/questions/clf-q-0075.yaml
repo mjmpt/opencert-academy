@@ -1,0 +1,17 @@
+id: clf-q-0075
+exam: clf-c02
+lang: ar
+scenario: "تشغل شركة ألعاب خوادم ألعاب UDP في منطقتين (Regions). ويحتاج اللاعبون إلى عنواني IP ثابتين للسماح بهما في جدران الحماية، ويجب أن تستخدم حركة المرور شبكة AWS للوصول إلى أقرب منطقة سليمة."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "التوجيه حسب زمن الاستجابة في Amazon Route 53" }
+  - { id: d, text: "VPC peering" }
+answer: [b]
+explanation:
+  correct: "توفر Global Accelerator عناوين IP ثابتة وتوجه حركة مرور TCP و UDP عبر شبكة AWS العالمية إلى أقرب نقطة نهاية سليمة."
+  wrong:
+    a: "تخزن CloudFront محتوى HTTP مؤقتا ولا توفر عناوين IP ثابتة لحركة مرور ألعاب UDP."
+    c: "لا يوفر توجيه DNS عناوين IP ثابتة تمثل واجهة لكلتا المنطقتين."
+    d: "يربط VPC peering شبكات VPC ببعضها البعض."

@@ -1,0 +1,16 @@
+id: saa-q-0054
+exam: saa-c03
+lang: zh-hant
+scenario: "訂單服務在下游計費服務速度變慢或停機時，絕對不能遺失訂單。"
+question: "哪一種設計能將兩者解耦？"
+options:
+  - { id: a, text: "在瀏覽器中進行具備重試機制的同步 HTTP 呼叫" }
+  - { id: b, text: "為計費服務配置較大型的 EC2 執行個體" }
+  - { id: c, text: "將訂單放入 Amazon SQS 佇列並由計費服務消費" }
+  - { id: d, text: "將訂單儲存在執行個體記憶體中" }
+explanation:
+  correct: "佇列會暫存訊息，直到消費者能夠處理為止。"
+  wrong:
+    a: "架構脆弱。"
+    b: "並未實現解耦。"
+    d: "發生故障時資料會遺失。"

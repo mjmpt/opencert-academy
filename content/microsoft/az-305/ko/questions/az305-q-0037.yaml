@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: ko
+scenario: "Azure SQL Database를 같은 연결 문자열로 다른 리전에 장애 조치해야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "영역 중복만 사용" }
+  - { id: b, text: "수동 BACPAC 내보내기" }
+  - { id: c, text: "리스너 엔드포인트가 있는 장애 조치 그룹" }
+  - { id: d, text: "읽기 확장" }
+explanation:
+  correct: "장애 조치 그룹은 다른 리전으로 복제하며, 장애 조치 후 기본 데이터베이스를 따라가는 리스너 엔드포인트를 제공합니다."
+  wrong:
+    a: "리전 안에서만 보호합니다."
+    b: "느리고 수동입니다."
+    d: "같은 리전의 읽기 워크로드용입니다."

@@ -1,0 +1,31 @@
+id: clf-q-0055
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web shop runs one server in each of two Availability Zones behind a load balancer. When one zone had a power problem, customers kept shopping without noticing."
+question: "Which cloud benefit does this design show?"
+options:
+  - { id: a, text: "Elasticity" }
+  - { id: b, text: "Economies of scale" }
+  - { id: c, text: "High availability" }
+  - { id: d, text: "Agility" }
+answer: [c]
+explanation:
+  correct: "Running copies in more than one Availability Zone keeps the workload running when one component or zone fails, which is high availability."
+  wrong:
+    a: "Elasticity is capacity following demand, not surviving a failure."
+    b: "That is about AWS's lower unit prices."
+    d: "Agility is the short time from idea to running experiment."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

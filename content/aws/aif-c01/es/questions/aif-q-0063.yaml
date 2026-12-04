@@ -1,0 +1,16 @@
+id: aif-q-0063
+exam: aif-c01
+lang: es
+scenario: "Una empresa tiene 2.000 pares de instrucciones y cartas ideales escritas con su estilo de la casa, y quiere que el modelo siga ese estilo."
+question: "¿Qué método de personalización encaja?"
+options:
+  - { id: a, text: "Preentrenamiento continuo con texto sin etiquetar" }
+  - { id: b, text: "Ajuste fino supervisado (ajuste por instrucciones)" }
+  - { id: c, text: "Preentrenamiento desde cero" }
+  - { id: d, text: "Generación aumentada por recuperación" }
+explanation:
+  correct: "Los pares etiquetados de prompt y respuesta se usan en el ajuste fino supervisado, que ajusta los pesos del modelo para producir el estilo deseado."
+  wrong:
+    a: "Eso profundiza el conocimiento de dominio a partir de texto sin etiquetar, no el estilo de seguimiento de instrucciones a partir de pares."
+    c: "Demasiado costoso para un cambio de estilo."
+    d: "RAG añade conocimiento en el momento de la solicitud; no entrena un estilo consistente."

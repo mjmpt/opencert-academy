@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: zh-hant
+scenario: "客戶上傳房間的照片，並詢問哪種尺寸的沙發適合放在那裡。"
+question: "應用程式應如何處理這項需求？"
+options:
+  - { id: a, text: "對照片執行 OCR" }
+  - { id: b, text: "將圖片與問題一起送到支援視覺的聊天模型" }
+  - { id: c, text: "生成一張沙發的新圖片" }
+  - { id: d, text: "使用語音轉文字" }
+explanation:
+  correct: "支援視覺的模型可以解讀提示中的圖片，並回答與圖片有關的問題。"
+  wrong:
+    a: "OCR 只會讀取文字。"
+    c: "這不會回答問題。"
+    d: "輸入內容是圖片。"

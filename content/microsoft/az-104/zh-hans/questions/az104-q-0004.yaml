@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: zh-hans
+scenario: "用户必须能够自行重置密码，并且混合环境中用户的新密码也必须在本地环境中生效。"
+question: "除 SSPR 之外，还必须启用什么？"
+options:
+  - { id: a, text: "条件访问" }
+  - { id: b, text: "基于组的许可证分配" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Entra Connect 中的密码回写" }
+explanation:
+  correct: "密码回写会将在云端所做的密码更改回写到本地 AD。"
+  wrong:
+    a: "用于控制登录条件。"
+    b: "用于分配许可证。"
+    c: "用于远程访问虚拟机。"

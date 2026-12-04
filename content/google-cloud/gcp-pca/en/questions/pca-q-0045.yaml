@@ -1,0 +1,31 @@
+id: pca-q-0045
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Many engineers have the Owner role on production projects."
+question: "What should the architect do?"
+options:
+  - { id: a, text: "Replace basic roles with predefined or custom roles granted to groups, following least privilege" }
+  - { id: b, text: "Add Editor too" }
+  - { id: c, text: "Remove all access" }
+  - { id: d, text: "Share one admin account" }
+answer: [a]
+explanation:
+  correct: "Basic roles are too broad for production; grant specific roles to groups."
+  wrong:
+    b: "Still broad."
+    c: "Blocks work."
+    d: "No accountability."
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview"
+    checked: 2026-11-24
+    expect: ["iam"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

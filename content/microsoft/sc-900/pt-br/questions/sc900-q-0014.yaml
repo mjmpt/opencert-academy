@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: pt-br
+scenario: "A equipe do help desk precisa redefinir senhas de usuários comuns, mas não deve poder alterar outras configurações do tenant."
+question: "Qual abordagem segue o privilégio mínimo?"
+options:
+  - { id: a, text: "Atribuir Administrador Global" }
+  - { id: b, text: "Atribuir Administrador de Segurança" }
+  - { id: c, text: "Atribuir a função Administrador de Helpdesk" }
+  - { id: d, text: "Compartilhar uma conta de administrador" }
+explanation:
+  correct: "As funções internas do Microsoft Entra concedem só as permissões necessárias; o Administrador de Helpdesk pode redefinir senhas de não administradores."
+  wrong:
+    a: "Acesso demais."
+    b: "Não é feito para redefinir senhas."
+    d: "Acaba com a responsabilização."

@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: de
+scenario: "Nach einem Ransomware-Angriff bei einem anderen Unternehmen verlangt der Vorstand, dass niemand, auch kein kompromittierter Administrator, Backups ohne Zustimmung einer zweiten Person löschen kann."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Backup in ein Speicherkonto mit LRS" }
+  - { id: b, text: "Vorläufiges Löschen deaktivieren, um Kosten zu sparen" }
+  - { id: c, text: "Häufigere Backups" }
+  - { id: d, text: "Mehrbenutzerautorisierung mit einer Resource Guard, zusätzlich vorläufiges Löschen und unveränderbare Tresore" }
+explanation:
+  correct: "Die Resource Guard verlangt für kritische Vorgänge die Freigabe durch ein anderes Team oder einen anderen Mandanten. Vorläufiges Löschen und Unveränderbarkeit schützen die Wiederherstellungspunkte."
+  wrong:
+    a: "Kein Schutz vor Löschung."
+    b: "Entfernt den Schutz."
+    c: "Verhindert das Löschen nicht."

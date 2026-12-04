@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen muss sicherstellen, dass während eines zweitägigen Launch-Events 20 Instanzen eines bestimmten Typs in einer Availability Zone verfügbar sind. Eine einjährige Verpflichtung ist nicht gewünscht."
+question: "Welche Option passt dazu?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Eine dreijährige Reserved Instance" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "On-Demand Capacity Reservations reservieren Kapazität in einer bestimmten Availability Zone für eine beliebige Dauer zu On-Demand-Preisen und können wieder gekündigt werden."
+  wrong:
+    a: "Spot-Kapazität kann zurückgefordert werden."
+    b: "Dies ist eine langfristige Verpflichtung."
+    c: "Für Lizenzierung und Isolation, nicht für kurzfristige Kapazität."

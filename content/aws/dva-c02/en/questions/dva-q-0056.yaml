@@ -1,0 +1,31 @@
+id: dva-q-0056
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CodeDeploy Lambda deployment is stuck until it fails after about an hour. The pre-traffic hook function ran successfully according to its logs."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The alias weight was too low" }
+  - { id: b, text: "The function memory was too low" }
+  - { id: c, text: "The deployment group has no alarms" }
+  - { id: d, text: "The hook never called PutLifecycleEventHookExecutionStatus" }
+answer: [d]
+explanation:
+  correct: "CodeDeploy waits for the hook's status report; without it the lifecycle event times out and the deployment fails."
+  wrong:
+    a: "Weights do not block hook completion."
+    b: "The hook ran successfully."
+    c: "Alarms are optional."
+sources:
+  - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+    title: "AppSpec hooks section"
+    checked: 2026-11-24
+    expect: ["beforeallowtraffic", "afterallowtraffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

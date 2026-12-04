@@ -1,0 +1,36 @@
+id: clf-q-0027
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A health insurer in Brazil must keep patient data inside the country by law. It also
+  wants low latency for its users there.
+question: >
+  What should decide the AWS Region first?
+options:
+  - { id: a, text: "The lowest price per instance hour" }
+  - { id: b, text: "The number of services available" }
+  - { id: c, text: "The number of edge locations nearby" }
+  - { id: d, text: "The legal requirement for where data is stored" }
+answer: [d]
+explanation:
+  correct: >
+    Compliance and data residency rules come first. Only Regions that satisfy them are
+    candidates; latency, services and price then decide among those.
+  wrong:
+    a: Price matters, but a cheaper Region outside the country would break the law.
+    b: Service availability is checked after the legal filter.
+    c: Edge locations cache content and do not decide where data is stored.
+sources:
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+    title: AWS Regions (AWS documentation)
+    checked: 2026-11-22
+    expect: ["Region"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0078
+exam: clf-c02
+lang: zh-hans
+scenario: "数千辆配送卡车每隔几秒发送一次位置读数。公司希望在数据到达时对其进行处理，并在几秒内向调度员发出告警。"
+question: "哪项服务专为收集此类数据而设计？"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "Kinesis Data Streams 实时收集和处理流式数据。"
+  wrong:
+    b: "Athena 查询已存储的数据，而不是实时流。"
+    c: "用于分析查询的数据仓库。"
+    d: "Glue 通常以批处理方式对数据进行编目和转换。"

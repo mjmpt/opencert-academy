@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: pt-br
+scenario: "Uma equipe precisa fazer backup de Blobs do Azure e de Discos do Azure com o Azure Backup."
+question: "Qual tipo de cofre é usado para essas cargas de trabalho?"
+options:
+  - { id: a, text: "Cofre de backup" }
+  - { id: b, text: "Somente cofre do Recovery Services" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "Conta de armazenamento" }
+explanation:
+  correct: "Os cofres de backup oferecem suporte a cargas mais novas, como Blobs do Azure, Discos do Azure e Azure Database for PostgreSQL."
+  wrong:
+    b: "Usado para VMs, arquivos e SQL em VMs; blobs e discos usam cofres de backup."
+    c: "Guarda segredos."
+    d: "Não é um cofre de backup."

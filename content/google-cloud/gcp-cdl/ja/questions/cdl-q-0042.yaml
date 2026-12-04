@@ -1,0 +1,16 @@
+id: cdl-q-0042
+exam: gcp-cdl
+lang: ja
+scenario: "利用者から、チェックアウトが遅いという報告があります。アプリは12個のマイクロサービスで構成されており、チームはどのサービスが遅延を生んでいるかを確認する必要があります。"
+question: "最も役立つツールはどれですか。"
+options:
+  - { id: a, text: "Cloud Billing のレポート" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Trace" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "Cloud Trace は、各リクエストについて、サービスをまたいだレイテンシを示すため、遅いサービスを見つけられます。"
+  wrong:
+    a: "これらはコストを示すものです。"
+    b: "エラーをグループ化するものです。エラーを伴わない遅さは示されません。"
+    d: "Storage はオブザーバビリティのツールではありません。"

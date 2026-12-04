@@ -1,0 +1,31 @@
+id: aplus-q-0038
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A link between two buildings 2 km apart needs a fiber cable."
+question: "Which fiber type fits?"
+options:
+  - { id: a, text: "Multimode" }
+  - { id: b, text: "Cat 6A" }
+  - { id: c, text: "Single-mode" }
+  - { id: d, text: "RG-6" }
+answer: [c]
+explanation:
+  correct: "Single-mode fiber has a thin core suited to long distances."
+  wrong:
+    a: "Shorter distances."
+    b: "Copper, 100 m limit."
+    d: "Coax."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

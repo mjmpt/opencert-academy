@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: zh-hans
+scenario: "一位管理员尝试为新用户分配 Microsoft 365 许可证，但收到了错误提示。"
+question: "分配许可证之前，必须设置哪个用户属性？"
+options:
+  - { id: a, text: "职务" }
+  - { id: b, text: "使用位置" }
+  - { id: c, text: "经理" }
+  - { id: d, text: "部门" }
+explanation:
+  correct: "必须设置使用位置，因为许可证的可用性取决于国家或地区。"
+  wrong:
+    a: "分配许可证不需要此项。"
+    c: "分配许可证不需要此项。"
+    d: "分配许可证不需要此项。"

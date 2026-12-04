@@ -1,0 +1,31 @@
+id: sp8-q-0029
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Which role is accountable for deciding a data set's classification and who may access it?"
+question: "Choose the correct role."
+options:
+  - { id: a, text: "Data custodian" }
+  - { id: b, text: "Data processor" }
+  - { id: c, text: "Data owner" }
+  - { id: d, text: "Data subprocessor" }
+answer: [c]
+explanation:
+  correct: "The data owner is the senior person accountable for the data, its classification and access decisions."
+  wrong:
+    a: "The custodian implements controls such as backups."
+    b: "The processor acts on behalf of the controller."
+    d: "A subprocessor is a supplier of the processor."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final
+    title: "SP 800-60 Vol. 1 Rev. 1 (NIST)"
+    checked: 2026-11-22
+    expect: ["categoriz"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0158
+exam: aplus
+lang: ja
+scenario: "MDMから、会社支給のAndroidスマートフォンがroot化されているという報告が上がりました。"
+question: "正しい対応はどれですか。"
+options:
+  - { id: a, text: "企業データへのアクセスを遮断したまま端末をワイプし、公式ファームウェアで再登録する" }
+  - { id: b, text: "例外として承認する" }
+  - { id: c, text: "無視する" }
+  - { id: d, text: "さらにアプリをインストールする" }
+explanation:
+  correct: "root化された端末はセキュリティモデルを損ない、コンプライアンス違反となります。"
+  wrong:
+    b: "root化により保護機能が破られています。"
+    c: "危険です。"
+    d: "無関係です。"

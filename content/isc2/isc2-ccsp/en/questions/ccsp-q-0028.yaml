@@ -1,0 +1,31 @@
+id: ccsp-q-0028
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff mailboxes were compromised by phishing despite SMS codes."
+question: "Which MFA method best resists phishing?"
+options:
+  - { id: a, text: "SMS codes" }
+  - { id: b, text: "FIDO2 security keys or passkeys" }
+  - { id: c, text: "Email codes" }
+  - { id: d, text: "Security questions" }
+answer: [b]
+explanation:
+  correct: "FIDO2 binds authentication to the legitimate site, so phished credentials fail."
+  wrong:
+    a: "Phishable and vulnerable to SIM swap."
+    c: "Phishable."
+    d: "Weak knowledge factor."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

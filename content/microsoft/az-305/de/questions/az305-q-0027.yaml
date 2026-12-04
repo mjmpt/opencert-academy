@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: de
+scenario: "Kartenzahlungen müssen innerhalb von Sekunden nach jeder Zahlung auf Betrug geprüft werden, bei einem Strom von Tausenden pro Sekunde."
+question: "Welcher Aufnahmedienst passt?"
+options:
+  - { id: a, text: "Eine nächtliche Data-Factory-Pipeline" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "Azure Event Hubs mit einer nachgelagerten Stream-Verarbeitungs-Engine" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Event Hubs nimmt umfangreiche Ereignisströme auf, die Stream-Prozessoren nahezu in Echtzeit lesen."
+  wrong:
+    a: "Batch, nicht Sekunden."
+    b: "Keine Funktionen für Streaminganalysen."
+    d: "Dateispeicher."

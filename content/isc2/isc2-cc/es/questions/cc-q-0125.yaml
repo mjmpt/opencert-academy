@@ -1,0 +1,16 @@
+id: cc-q-0125
+exam: isc2-cc
+lang: es
+scenario: "Antes de que empiece una prueba de penetración, el evaluador y el cliente firman un documento que enumera los sistemas incluidos, las fechas y las acciones prohibidas."
+question: "¿Qué es este documento?"
+options:
+  - { id: a, text: "Un plan de continuidad del negocio" }
+  - { id: b, text: "Un registro de riesgos" }
+  - { id: c, text: "Una política de clasificación de datos" }
+  - { id: d, text: "Reglas de compromiso con autorización por escrito" }
+explanation:
+  correct: "Las reglas de compromiso definen el alcance y autorizan las pruebas."
+  wrong:
+    a: "Trata sobre la planificación de la recuperación."
+    b: "Trata sobre el seguimiento de riesgos."
+    c: "Trata sobre las etiquetas de los datos."

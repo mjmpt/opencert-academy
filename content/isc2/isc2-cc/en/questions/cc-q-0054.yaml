@@ -1,0 +1,31 @@
+id: cc-q-0054
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An attacker changes the account number on an invoice stored in a shared folder."
+question: "Which security goal was broken?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Integrity" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Privacy" }
+answer: [b]
+explanation:
+  correct: "Unauthorized modification breaks integrity."
+  wrong:
+    a: "Nothing was disclosed."
+    c: "The file is still usable."
+    d: "Not personal data handling."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/integrity
+    title: "Integrity (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["improper information modification"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

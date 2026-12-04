@@ -1,0 +1,31 @@
+id: sc900-q-0043
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lawsuit requires the company to preserve and hand over all email and Teams messages about one project."
+question: "Which solution fits?"
+options:
+  - { id: a, text: "eDiscovery with a case, holds and searches" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+answer: [a]
+explanation:
+  correct: "eDiscovery cases use holds to preserve content and searches to collect and export it."
+  wrong:
+    b: "Records activity, not content preservation for legal cases."
+    c: "Prevents sharing."
+    d: "Device protection."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/edisc
+    title: "Learn about eDiscovery (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["ediscovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

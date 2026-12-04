@@ -1,0 +1,16 @@
+id: az900-q-0145
+exam: az-900
+lang: de
+scenario: "Ein Tag CostCenter=4410 wird auf eine Ressourcengruppe angewendet, aber dessen VMs zeigen das Tag nicht an."
+question: "Warum ist das so?"
+options:
+  - { id: a, text: "Tags werden nicht automatisch von Ressourcen geerbt" }
+  - { id: b, text: "VMs können keine Tags haben" }
+  - { id: c, text: "Tags funktionieren nur bei Abonnements" }
+  - { id: d, text: "Der Tag-Wert muss Text sein, keine Zahlen" }
+explanation:
+  correct: "Tags werden standardmässig nicht vererbt; Azure Policy kann sie jedoch hinzufuegen oder vererben."
+  wrong:
+    b: "Das koennen sie."
+    c: "Sie funktionieren auch bei Ressourcen und Gruppen."
+    d: "Zahlen sind zulaessig."

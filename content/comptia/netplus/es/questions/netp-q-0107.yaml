@@ -1,0 +1,16 @@
+id: netp-q-0107
+exam: netplus
+lang: es
+scenario: "Las subidas de archivos grandes se cuelgan mientras las páginas web pequeñas cargan bien, después de un cambio en un enlace de internet PPPoE. El firewall bloquea todo el ICMP."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Falla de DNS" }
+  - { id: b, text: "Un problema de MTU, con el descubrimiento de MTU de la ruta roto por el ICMP bloqueado" }
+  - { id: c, text: "Incompatibilidad de dúplex" }
+  - { id: d, text: "Agotamiento de DHCP" }
+explanation:
+  correct: "Bloquear el ICMP \"fragmentation needed\" rompe el PMTUD, así que los paquetes grandes se descartan sin aviso."
+  wrong:
+    a: "Las páginas no cargarían."
+    c: "Afectaría a todo el tráfico."
+    d: "No tiene relación."

@@ -1,0 +1,16 @@
+id: cissp-q-0044
+exam: isc2-cissp
+lang: es
+scenario: "Un procesador de pagos debe generar y usar miles de claves por segundo, y las claves nunca deben existir en texto plano fuera de hardware protegido."
+question: "¿Qué debe usar?"
+options:
+  - { id: a, text: "Claves guardadas en un archivo de configuración" }
+  - { id: b, text: "Un TPM solo en cada servidor" }
+  - { id: c, text: "Un gestor de contraseñas" }
+  - { id: d, text: "Módulos de seguridad de hardware (HSM)" }
+explanation:
+  correct: "Los HSM generan, almacenan y usan las claves dentro de hardware resistente a manipulaciones, y con gran volumen."
+  wrong:
+    a: "Quedan expuestas en texto plano."
+    b: "Los TPM no están diseñados para operaciones de clave compartidas de gran volumen."
+    c: "No están diseñados para operaciones criptográficas a esa escala."

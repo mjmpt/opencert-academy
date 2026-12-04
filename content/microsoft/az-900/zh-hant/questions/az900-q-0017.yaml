@@ -1,0 +1,19 @@
+id: az900-q-0017
+exam: az-900
+lang: zh-hant
+scenario: >
+  某家軟體公司必須將其所有 Azure 資源保留在歐盟 (EU) 區域內。某位開發人員最近為了展示而在美國區域中建立了三個 VM。管理階層希望從現在開始 Azure 能夠拒絕歐盟以外的任何新資源。
+question: >
+  哪一項服務應該強制執行這項要求？
+options:
+  - { id: a, text: "Azure 原則 (Azure Policy)" }
+  - { id: b, text: "Azure 角色型存取控制 (Azure RBAC)" }
+  - { id: c, text: "Microsoft Defender 雲端安全中心 (Microsoft Defender for Cloud)" }
+  - { id: d, text: "Azure 服務健康狀態 (Azure Service Health)" }
+explanation:
+  correct: >
+    Azure 原則會根據規則評估資源。具有拒絕 (deny) 效果的位置原則會拒絕在未獲允許的區域中提出建立要求，且合規性檢視會列出違反該規則的現有資源。
+  wrong:
+    b: RBAC 控制誰可以對資源採取行動，而不是資源可以使用哪些區域。
+    c: Defender 雲端安全中心評估安全性狀態與威脅。它不是區域規則的工具。
+    d: 服務健康狀態回報 Azure incident 與維護。它不強制執行任何東西。

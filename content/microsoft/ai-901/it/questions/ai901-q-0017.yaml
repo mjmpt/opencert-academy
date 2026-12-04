@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: it
+scenario: "Uno sviluppatore vuole provare un modello appena distribuito con messaggi di sistema e temperature diversi, prima di scrivere qualsiasi codice."
+question: "Dove si può fare?"
+options:
+  - { id: a, text: "In Azure Monitor" }
+  - { id: b, text: "Nel playground del portale Foundry" }
+  - { id: c, text: "Nel portale di fatturazione" }
+  - { id: d, text: "In Azure Storage Explorer" }
+explanation:
+  correct: "Il playground del portale Foundry permette di testare in modo interattivo i modelli distribuiti e di ottenere codice di esempio."
+  wrong:
+    a: "È uno strumento di monitoraggio, non per testare i prompt."
+    c: "Non pertinente."
+    d: "È uno strumento per l'archiviazione."

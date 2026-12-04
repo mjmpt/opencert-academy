@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: ko
+scenario: "키 자격 증명 모음의 리소스 로그가 Log Analytics에 보이지 않습니다."
+question: "무엇이 빠져 있습니까?"
+options:
+  - { id: a, text: "로그를 작업 영역으로 보내는 진단 설정" }
+  - { id: b, text: "작업 그룹" }
+  - { id: c, text: "예산" }
+  - { id: d, text: "배포 슬롯" }
+explanation:
+  correct: "리소스 로그는 진단 설정이 대상으로 경로를 지정한 후에야 수집됩니다."
+  wrong:
+    b: "알림 전용 구성 요소입니다."
+    c: "비용 경고에 관한 것입니다."
+    d: "App Service 기능입니다."

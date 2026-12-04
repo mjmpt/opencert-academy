@@ -1,0 +1,21 @@
+id: clf-q-0047
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa tiene un uso de cómputo constante las 24 horas. Espera mover algunas cargas de EC2
+  a Fargate y Lambda el año que viene y cambiar de familia de instancias.
+question: >
+  ¿Qué opción da un descuento y aun así cubre esos cambios?
+options:
+  - { id: a, text: "Standard Reserved Instances para el tipo de instancia actual" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: >
+    Los Compute Savings Plans se aplican a EC2 sin importar la familia, el tamaño o la Región, y
+    también a Fargate y Lambda, a cambio de un compromiso de uno o tres años.
+  wrong:
+    a: "Las RI Standard están atadas a una configuración de instancia concreta."
+    b: "Spot puede interrumpirse y no es un descuento por compromiso para uso constante."
+    d: "Los Dedicated Hosts son servidores físicos, no un descuento flexible."

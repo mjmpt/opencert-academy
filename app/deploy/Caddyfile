@@ -1,0 +1,34 @@
+# Caddy in front of the app. TLS, compression, static caching.
+# Cloudflare sits in front of this (orange cloud). The firewall only admits
+# Cloudflare ranges on 80/443 (launch checklist S3).
+opencertacademy.com, www.opencertacademy.com {
+	# Behind the Cloudflare proxy, use a Cloudflare Origin CA certificate
+	# (SSL/TLS mode "Full (strict)"); see docs/go-live.md step 4. Remove this
+	# line only if Caddy should get a public certificate itself.
+	tls /etc/caddy/cf-origin.pem /etc/caddy/cf-origin.key
+
+	encode zstd gzip
+
+	@www host www.opencertacademy.com
+	redir @www https://opencertacademy.com{uri} permanent
+
+	# Static assets carry a content hash in ?v=, so they can be cached for a year.
+	@static path /static/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy 127.0.0.1:8080 {
+		header_up -X-Forwarded-For
+	}
+
+	log {
+		output file /var/log/caddy/oca.log
+		# Drop client IPs from the access log (launch checklist D3).
+		format filter {
+			request>remote_ip delete
+			request>client_ip delete
+			request>headers>Cookie delete
+			request>headers>Cf-Connecting-Ip delete
+			request>headers>X-Forwarded-For delete
+		}
+	}
+}

@@ -1,0 +1,31 @@
+id: cc-q-0071
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student lists the ISC2 canons."
+question: "Which canon comes first?"
+options:
+  - { id: a, text: "Advance and protect the profession" }
+  - { id: b, text: "Provide diligent and competent service to principals" }
+  - { id: c, text: "Protect society, the common good, necessary public trust and confidence, and the infrastructure" }
+  - { id: d, text: "Act honorably, honestly, justly, responsibly and legally" }
+answer: [c]
+explanation:
+  correct: "Protecting society is the first canon."
+  wrong:
+    a: "Last."
+    b: "Third."
+    d: "Second."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-11-24
+    expect: ["protect society"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

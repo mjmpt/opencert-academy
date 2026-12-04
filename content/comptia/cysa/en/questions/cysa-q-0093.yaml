@@ -1,0 +1,31 @@
+id: cysa-q-0093
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst must prove a disk image was not altered between acquisition and court."
+question: "What supports this?"
+options:
+  - { id: a, text: "The file name" }
+  - { id: b, text: "The image's size only" }
+  - { id: c, text: "Matching cryptographic hashes and a chain of custody record" }
+  - { id: d, text: "A screenshot of the folder" }
+answer: [c]
+explanation:
+  correct: "Hashes show integrity; chain of custody shows handling."
+  wrong:
+    a: "Can be changed."
+    b: "Not proof."
+    d: "Not proof."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

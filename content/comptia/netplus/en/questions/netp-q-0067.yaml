@@ -1,0 +1,31 @@
+id: netp-q-0067
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Voice calls are choppy. Monitoring shows latency is stable on average but varies between 5 and 90 ms from packet to packet."
+question: "Which metric explains the problem?"
+options:
+  - { id: a, text: "Throughput" }
+  - { id: b, text: "Availability" }
+  - { id: c, text: "Jitter" }
+  - { id: d, text: "MTBF" }
+answer: [c]
+explanation:
+  correct: "Jitter is variation in delay; high jitter disrupts real-time voice."
+  wrong:
+    a: "Amount delivered."
+    b: "Up or down."
+    d: "Hardware reliability."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/jitter
+    title: "Jitter (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["jitter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

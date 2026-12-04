@@ -1,0 +1,16 @@
+id: aplus-q-0022
+exam: aplus
+lang: ja
+scenario: "あるサブネット上の新しい PC に 169.254.x.x のアドレスが割り当てられていますが、既存の PC は正常に動作しています。"
+question: "最初にどのサーバーを確認すべきですか。"
+options:
+  - { id: a, text: "Syslog サーバー" }
+  - { id: b, text: "Web サーバー" }
+  - { id: c, text: "DHCP サーバー" }
+  - { id: d, text: "プリントサーバー" }
+explanation:
+  correct: "APIPA アドレスは、クライアントが DHCP リースを取得できなかったことを意味します。"
+  wrong:
+    a: "ログを収集します。"
+    b: "サイトをホストします。"
+    d: "プリンタを共有します。"

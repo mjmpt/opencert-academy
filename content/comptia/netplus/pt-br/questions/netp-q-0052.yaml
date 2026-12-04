@@ -1,0 +1,16 @@
+id: netp-q-0052
+exam: netplus
+lang: pt-br
+scenario: "Um armazém precisa de cobertura Wi-Fi ao longo de um corredor estreito e comprido, entre estantes metálicas."
+question: "Qual tipo de antena atende melhor?"
+options:
+  - { id: a, text: "Antena direcional apontada ao longo do corredor" }
+  - { id: b, text: "Antena onidirecional no escritório" }
+  - { id: c, text: "Sem antena" }
+  - { id: d, text: "Um beacon Bluetooth" }
+explanation:
+  correct: "Antenas direcionais concentram o sinal em uma direção, adequada a corredores longos."
+  wrong:
+    b: "Espalha o sinal em todas as direções."
+    c: "Não é possível."
+    d: "Não é cobertura Wi-Fi."

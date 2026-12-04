@@ -1,0 +1,16 @@
+id: cc-q-0097
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名服务台人员可以重置用户密码，但不能修改防火墙规则。"
+question: "这里应用了哪项原则？"
+options:
+  - { id: a, text: "最小权限" }
+  - { id: b, text: "双重控制" }
+  - { id: c, text: "岗位轮换" }
+  - { id: d, text: "可用性" }
+explanation:
+  correct: "最小权限原则仅授予完成工作任务所必需的权限。"
+  wrong:
+    b: "双重控制要求两名人员共同完成操作。"
+    c: "岗位轮换是指定期轮换员工职责。"
+    d: "可用性属于核心安全目标之一。"

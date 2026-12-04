@@ -1,0 +1,31 @@
+id: aplus-q-0129
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker exploits a flaw for which the vendor has not yet released a patch."
+question: "What is this called?"
+options:
+  - { id: a, text: "Brute force" }
+  - { id: b, text: "SQL injection" }
+  - { id: c, text: "Zero-day attack" }
+  - { id: d, text: "Evil twin" }
+answer: [c]
+explanation:
+  correct: "A zero-day uses a vulnerability with no available fix."
+  wrong:
+    a: "Password guessing."
+    b: "Database input attack."
+    d: "Fake access point."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3 Incident Response Recommendations"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

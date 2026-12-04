@@ -1,0 +1,16 @@
+id: az900-q-0084
+exam: az-900
+lang: es
+scenario: "Los desarrolladores quieren desplegar código web sin administrar los parches del sistema operativo ni el software del servidor web."
+question: "¿Qué tipo de servicio encaja?"
+options:
+  - { id: a, text: "PaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "Local" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "PaaS ofrece una plataforma administrada donde despliega el código y el proveedor opera el sistema operativo y el middleware."
+  wrong:
+    b: "Ellos administrarían el sistema operativo."
+    c: "Ellos administrarían todo."
+    d: "Es una app terminada, no una plataforma para su código."

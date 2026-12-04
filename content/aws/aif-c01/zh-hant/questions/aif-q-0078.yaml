@@ -1,0 +1,16 @@
+id: aif-q-0078
+exam: aif-c01
+lang: zh-hant
+scenario: "稽核人員想要證明存放 AI 訓練資料的 S3 儲存貯體在過去一年內持續保持加密且不公開，並且希望在其中任何一個儲存貯體變更時收到通知。"
+question: "哪個 AWS 服務符合需求？"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: "AWS Config 會隨時間記錄資源設定，並依規則加以評估，標出不合規的變更。"
+  wrong:
+    a: "Comprehend 用來分析文字。"
+    b: "Artifact 提供 AWS 自己的合規報告，而不是您的資源歷程。"
+    d: "Lex 用來建立聊天機器人。"

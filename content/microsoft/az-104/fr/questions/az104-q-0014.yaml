@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: fr
+scenario: "Plusieurs jetons SAS de service ont été émis pour un conteneur, et l'entreprise doit pouvoir les révoquer rapidement sans effectuer une rotation des clés du compte."
+question: "Sur quoi les jetons doivent-ils reposer ?"
+options:
+  - { id: a, text: "Une SAS de compte" }
+  - { id: b, text: "Directement la clé d'accès" }
+  - { id: c, text: "Une stratégie d'accès stockée sur le conteneur" }
+  - { id: d, text: "Un verrou de ressource" }
+explanation:
+  correct: "Une SAS de service liée à une stratégie d'accès stockée peut être révoquée en modifiant ou en supprimant la stratégie."
+  wrong:
+    a: "Une SAS de compte ne peut pas utiliser de stratégies d'accès stockées."
+    b: "La révocation nécessiterait une rotation de clé."
+    d: "Les verrous n'ont aucun effet sur les SAS."

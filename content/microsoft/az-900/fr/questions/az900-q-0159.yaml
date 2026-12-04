@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: fr
+scenario: "Le même modèle ARM est déployé deux fois dans le même groupe de ressources sans modification."
+question: "Que se passe-t-il ?"
+options:
+  - { id: a, text: "Des ressources en double sont créées" }
+  - { id: b, text: "Les ressources se retrouvent dans le même état ; rien n'est dupliqué" }
+  - { id: c, text: "Le second déploiement échoue toujours" }
+  - { id: d, text: "Toutes les ressources sont supprimées et recréées" }
+explanation:
+  correct: "Les modèles ARM sont déclaratifs et idempotents."
+  wrong:
+    a: "Les modèles sont idempotents."
+    c: "Il réussit."
+    d: "Non requis."

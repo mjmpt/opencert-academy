@@ -1,0 +1,16 @@
+id: ace-q-0043
+exam: gcp-ace
+lang: pt-br
+scenario: "Um serviço do Cloud Run precisa ler de um bucket do Cloud Storage e de nada mais."
+question: "Como a identidade dele deve ser configurada?"
+options:
+  - { id: a, text: "Usar a conta de serviço padrão do Compute Engine" }
+  - { id: b, text: "Embutir uma chave de conta de serviço no contêiner" }
+  - { id: c, text: "Criar uma conta de serviço dedicada com acesso de leitura a esse bucket e implantar o serviço com ela" }
+  - { id: d, text: "Conceder o papel Editor a allUsers" }
+explanation:
+  correct: "Uma conta de serviço dedicada, com privilégio mínimo e anexada ao serviço, recebe credenciais de curta duração automaticamente."
+  wrong:
+    a: "Ela costuma ter permissões amplas."
+    b: "Chaves em imagens podem vazar."
+    d: "Expõe tudo."

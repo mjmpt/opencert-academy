@@ -1,0 +1,31 @@
+id: dva-q-0067
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An on-call developer needs the slowest invocations of a Lambda function in the last hour, grouped by five-minute bins."
+question: "Which tool and query fit?"
+options:
+  - { id: a, text: "CloudTrail event history" }
+  - { id: b, text: "CloudWatch Logs Insights with stats max(@duration) by bin(5m)" }
+  - { id: c, text: "S3 Select on the log bucket" }
+  - { id: d, text: "AWS Config rules" }
+answer: [b]
+explanation:
+  correct: "Logs Insights reads Lambda REPORT fields such as @duration and can aggregate them with stats and bin."
+  wrong:
+    a: "Records API calls on resources, not invocation durations."
+    c: "Lambda logs go to CloudWatch Logs by default."
+    d: "Evaluate resource configuration."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html
+    title: "CloudWatch Logs Insights query syntax"
+    checked: 2026-11-24
+    expect: ["filter", "stats"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

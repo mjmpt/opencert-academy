@@ -1,0 +1,16 @@
+id: cissp-q-0128
+exam: isc2-cissp
+lang: es
+scenario: "Un minorista europeo quiere trasladar su base de datos de clientes a una región de la nube de otro país, fuera del Espacio Económico Europeo."
+question: "¿Qué debe confirmar primero el equipo de seguridad y privacidad?"
+options:
+  - { id: a, text: "Que el proveedor de nube usa AES-256" }
+  - { id: b, text: "Que los datos se copian cada día" }
+  - { id: c, text: "Que todos los clientes han firmado contratos nuevos" }
+  - { id: d, text: "Que se aplica un mecanismo legal de transferencia a ese destino" }
+explanation:
+  correct: "Las transferencias transfronterizas de datos personales necesitan una base legal, como una decisión de adecuación o cláusulas contractuales tipo. Los controles técnicos la complementan, pero no la sustituyen."
+  wrong:
+    a: "El cifrado por sí solo no hace legal una transferencia."
+    b: "No tiene relación con la cuestión de la transferencia."
+    c: "No es la base legal habitual."

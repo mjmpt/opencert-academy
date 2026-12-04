@@ -1,0 +1,16 @@
+id: saa-q-0026
+exam: saa-c03
+lang: fr
+scenario: "Une simulation HPC nécessite la latence réseau la plus faible possible et le débit le plus élevé entre ses instances."
+question: "Comment les instances doivent-elles être placées ?"
+options:
+  - { id: a, text: "Groupe de placement Spread sur plusieurs zones de disponibilité" }
+  - { id: b, text: "Groupe de placement Partition" }
+  - { id: c, text: "Groupe de placement Cluster dans une seule zone de disponibilité" }
+  - { id: d, text: "Placement par défaut dans plusieurs Régions" }
+explanation:
+  correct: "Un groupe de placement Cluster regroupe les instances à proximité dans une seule zone de disponibilité pour offrir une faible latence et un haut débit."
+  wrong:
+    a: "Spread maximise la séparation, pas la faible latence."
+    b: "Les partitions séparent les baies pour les systèmes distribués."
+    d: "La latence inter-Régions est élevée."

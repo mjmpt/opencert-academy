@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: zh-hans
+scenario: "一个角色被分配在一个管理组上，该管理组包含三个订阅。"
+question: "该分配会应用到哪里？"
+options:
+  - { id: a, text: "仅应用于管理组对象本身" }
+  - { id: b, text: "仅应用于第一个订阅" }
+  - { id: c, text: "应用于该管理组下的所有订阅、资源组和资源" }
+  - { id: d, text: "仅应用于分配之后创建的资源" }
+explanation:
+  correct: "Azure RBAC 分配会被所有子作用域继承。"
+  wrong:
+    a: "分配会向下继承。"
+    b: "这不是继承的工作方式。"
+    d: "现有资源和新资源都会受到影响。"

@@ -1,0 +1,31 @@
+id: ccsp-q-0065
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A merchant wants to shrink the number of systems in PCI DSS scope. Card numbers are needed only by the payment service."
+question: "Which technology fits best for the other systems?"
+options:
+  - { id: a, text: "Tokenization, with the card numbers kept only in a secured token vault" }
+  - { id: b, text: "Base64 encoding" }
+  - { id: c, text: "Hashing card numbers without salt in every system" }
+  - { id: d, text: "Storing card numbers in a hidden database column" }
+answer: [a]
+explanation:
+  correct: "Systems that only see tokens can fall outside the cardholder data environment if they cannot retrieve the real numbers."
+  wrong:
+    b: "Encoding is reversible by anyone."
+    c: "Short card numbers can be brute forced."
+    d: "Still stored data in scope."
+sources:
+  - url: https://www.pcisecuritystandards.org/standards/
+    title: "PCI Security Standards"
+    checked: 2026-11-24
+    expect: ["pci dss"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

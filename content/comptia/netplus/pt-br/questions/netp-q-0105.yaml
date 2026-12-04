@@ -1,0 +1,16 @@
+id: netp-q-0105
+exam: netplus
+lang: pt-br
+scenario: "Um host consegue dar ping em outros hosts da sua sub-rede, mas em nada além dela."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "Gateway padrão errado ou ausente" }
+  - { id: b, text: "Cabo defeituoso" }
+  - { id: c, text: "Falha de DNS" }
+  - { id: d, text: "Full duplex" }
+explanation:
+  correct: "Sem um gateway correto, o tráfego não consegue sair da sub-rede local."
+  wrong:
+    b: "Os pings locais também falhariam."
+    c: "Pings para endereços IP continuariam funcionando."
+    d: "Configuração normal."

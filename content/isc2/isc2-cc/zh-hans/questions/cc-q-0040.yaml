@@ -1,0 +1,16 @@
+id: cc-q-0040
+exam: isc2-cc
+lang: zh-hans
+scenario: "一个团队在软件下载链接旁发布了 SHA-256 校验值，以便用户验证文件。"
+question: "哈希值支持哪项安全目标？"
+options:
+  - { id: a, text: "机密性" }
+  - { id: b, text: "完整性" }
+  - { id: c, text: "可用性" }
+  - { id: d, text: "用户身份验证" }
+explanation:
+  correct: "对文件的任何修改都会生成不同的哈希值，因此用户可以检测出文件是否遭到篡改或损坏。"
+  wrong:
+    a: "哈希不会隐藏文件内容。"
+    c: "哈希无法保证文件处于可访问状态。"
+    d: "它验证的是文件，而不是用户。"

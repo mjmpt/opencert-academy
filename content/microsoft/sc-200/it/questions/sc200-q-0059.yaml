@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: it
+scenario: "I rilevamenti richiedono conteggi orari di log di rete ad alto volume, ma interrogare ogni volta la tabella grezza dettagliata è lento e costoso."
+question: "Che cosa dovrebbe usare il team?"
+options:
+  - { id: a, text: "Un workspace più grande" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "Regole di riepilogo che aggregano i dati in una tabella di riepilogo secondo una pianificazione" }
+  - { id: d, text: "Segnalibri" }
+explanation:
+  correct: "Le regole di riepilogo aggregano i dati secondo una pianificazione in tabelle _CL personalizzate, che query e regole possono usare a basso costo."
+  wrong:
+    a: "I workspace non hanno dimensioni utili a questo scopo."
+    b: "Servono per le notifiche durante gli hunt."
+    d: "Salvano singoli risultati."

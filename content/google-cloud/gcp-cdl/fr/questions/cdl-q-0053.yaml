@@ -1,0 +1,16 @@
+id: cdl-q-0053
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise exécute MySQL sur un ancien serveur et veut le migrer vers un service géré avec le moins d'interruption possible."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Exporter un dump le vendredi, arrêter l'activité pendant un week-end et l'importer dans BigQuery" }
+  - { id: b, text: "Réécrire d'abord l'application pour Firestore" }
+  - { id: c, text: "Utiliser Database Migration Service pour une migration homogène vers Cloud SQL pour MySQL" }
+  - { id: d, text: "Copier les fichiers de la base dans Cloud Storage Archive" }
+explanation:
+  correct: "Database Migration Service copie les données et réplique les modifications en continu, si bien que la bascule vers Cloud SQL ne provoque qu'une interruption minimale."
+  wrong:
+    a: "BigQuery est un entrepôt, et une longue interruption n'est pas nécessaire."
+    b: "Une réécriture demande bien plus d'efforts que nécessaire."
+    d: "Le stockage Archive n'est pas une base de données."

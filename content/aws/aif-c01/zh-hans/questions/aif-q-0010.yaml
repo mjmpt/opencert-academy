@@ -1,0 +1,16 @@
+id: aif-q-0010
+exam: aif-c01
+lang: zh-hans
+scenario: "一个团队希望构建一个搜索功能，即使用户手册章节使用的词语与问题不同，也能找到含义相近的章节。"
+question: "哪个概念使这成为可能？"
+options:
+  - { id: a, text: "以向量形式存储的嵌入（Embeddings）" }
+  - { id: b, text: "更高的温度（temperature）" }
+  - { id: c, text: "每分钟令牌数限制" }
+  - { id: d, text: "扩散模型" }
+explanation:
+  correct: "嵌入将含义表示为向量；相似的含义在向量空间中距离相近，从而实现语义搜索。"
+  wrong:
+    b: "温度影响输出的随机性，而非搜索。"
+    c: "吞吐量限制无法创建基于含义的搜索。"
+    d: "扩散模型用于生成图像。"

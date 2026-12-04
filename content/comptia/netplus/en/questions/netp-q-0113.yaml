@@ -1,0 +1,31 @@
+id: netp-q-0113
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician needs to know which switch and port a device is connected to, using information the devices advertise to neighbors."
+question: "Which protocol helps?"
+options:
+  - { id: a, text: "LLDP" }
+  - { id: b, text: "NTP" }
+  - { id: c, text: "SMTP" }
+  - { id: d, text: "TFTP" }
+answer: [a]
+explanation:
+  correct: "LLDP lets devices advertise their name and port to directly connected neighbors."
+  wrong:
+    b: "Time."
+    c: "Email."
+    d: "File transfer."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1ab.html
+    title: "IEEE 802.1AB Station and Media Access Control Connectivity Discovery"
+    checked: 2026-11-24
+    expect: ["discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

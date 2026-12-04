@@ -1,0 +1,31 @@
+id: a85-q-0012
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In 802.1X, which role does the access switch play?"
+question: "Choose one."
+options:
+  - { id: a, text: "Supplicant" }
+  - { id: b, text: "Authentication server" }
+  - { id: c, text: "Authenticator" }
+  - { id: d, text: "Certificate authority" }
+answer: [c]
+explanation:
+  correct: "The switch is the authenticator; it relays between the supplicant and the RADIUS server."
+  wrong:
+    a: "That is the client."
+    b: "That is the RADIUS server."
+    d: "Not an 802.1X role."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1X/7345/
+    title: "IEEE 802.1X"
+    checked: 2026-11-22
+    expect: ["Port-Based Network Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

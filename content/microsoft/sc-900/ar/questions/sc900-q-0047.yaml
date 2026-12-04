@@ -1,0 +1,17 @@
+id: sc900-q-0047
+exam: sc-900
+lang: ar
+scenario: "يحتاج فريق المشتريات إلى أحدث تقرير SOC 2 لـ Microsoft لـ Microsoft 365 للموافقة عليه كمورد."
+question: "أين يجب أن يبحثوا عنه؟"
+options:
+  - { id: a, text: "The Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+answer: [a]
+explanation:
+  correct: "تنشر بوابة الثقة الخدمية (Service Trust Portal) تقارير تدقيق وشهادات Microsoft."
+  wrong:
+    b: "نظام SIEM."
+    c: "نظام CASB."
+    d: "الوصول الآمن للجهاز الظاهري."

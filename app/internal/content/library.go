@@ -1,0 +1,450 @@
+package content
+
+import (
+	"bytes"
+	"fmt"
+	"html/template"
+	"io/fs"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"unicode"
+
+	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/extension"
+	"gopkg.in/yaml.v3"
+)
+
+// Library holds everything loaded from the project folder.
+type Library struct {
+	Root      string
+	Registry  Registry
+	Lessons   []*Lesson
+	Questions []*Question
+	Paths     *Paths // certification paths from data/paths.yaml; nil when the file is absent
+
+	exams      map[string]*Exam
+	objectives map[string]objRef // objective or skill ID -> where it sits
+	intros     map[string]*Intro // "exam/lang"
+	introList  []*Intro
+}
+
+type objRef struct {
+	Exam      string
+	Domain    string
+	Objective string // "" for a domain ID
+	Name      string
+}
+
+// Load reads data/exam-registry.yaml and every lesson and question under content/.
+// Folders whose name starts with "_" (templates) are skipped.
+func Load(root string) (*Library, error) {
+	lib := &Library{Root: root, intros: map[string]*Intro{}}
+	raw, err := os.ReadFile(filepath.Join(root, "data", "exam-registry.yaml"))
+	if err != nil {
+		return nil, err
+	}
+	if err := yaml.Unmarshal(raw, &lib.Registry); err != nil {
+		return nil, fmt.Errorf("exam registry: %w", err)
+	}
+	// More exams may live in data/exams/*.yaml, one file per exam or vendor,
+	// each with the same top-level "exams:" list. Files load in name order.
+	extra, _ := filepath.Glob(filepath.Join(root, "data", "exams", "*.yaml"))
+	sort.Strings(extra)
+	for _, f := range extra {
+		raw, err := os.ReadFile(f) // #nosec G304 -- path from a glob inside the project folder
+		if err != nil {
+			return nil, err
+		}
+		var part Registry
+		if err := yaml.Unmarshal(raw, &part); err != nil {
+			return nil, fmt.Errorf("exam registry %s: %w", filepath.Base(f), err)
+		}
+		for _, e := range part.Exams {
+			for _, have := range lib.Registry.Exams {
+				if have.ID == e.ID {
+					return nil, fmt.Errorf("exam registry %s: exam %q is defined twice", filepath.Base(f), e.ID)
+				}
+			}
+			lib.Registry.Exams = append(lib.Registry.Exams, e)
+		}
+	}
+	lib.index()
+	if lib.Paths, err = loadPaths(root, lib.exams); err != nil {
+		return nil, err
+	}
+
+	md := goldmark.New(goldmark.WithExtensions(extension.Table))
+	dir := filepath.Join(root, "content")
+	err = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			if p != dir && strings.HasPrefix(d.Name(), "_") {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		rel, _ := filepath.Rel(root, p)
+		rel = filepath.ToSlash(rel)
+		if d.Name() == "intro.md" {
+			in, err := loadIntro(p, md)
+			if err != nil {
+				return fmt.Errorf("%s: %w", rel, err)
+			}
+			in.Path = rel
+			lib.introList = append(lib.introList, in)
+			lib.intros[in.Exam+"/"+in.Lang] = in
+			return nil
+		}
+		switch strings.ToLower(filepath.Ext(p)) {
+		case ".md":
+			l, err := loadLesson(p, md)
+			if err != nil {
+				return fmt.Errorf("%s: %w", rel, err)
+			}
+			l.Path = rel
+			lib.Lessons = append(lib.Lessons, l)
+		case ".yaml", ".yml":
+			q, err := loadQuestion(p)
+			if err != nil {
+				return fmt.Errorf("%s: %w", rel, err)
+			}
+			q.Path = rel
+			lib.Questions = append(lib.Questions, q)
+		}
+		return nil
+	})
+	if err != nil && !os.IsNotExist(err) {
+		return nil, err
+	}
+	sort.Slice(lib.Lessons, func(i, j int) bool { return naturalLess(lib.Lessons[i].ID, lib.Lessons[j].ID) })
+	sort.Slice(lib.Questions, func(i, j int) bool { return lib.Questions[i].ID < lib.Questions[j].ID })
+	lib.inheritTranslations()
+	return lib, nil
+}
+
+// inheritTranslations fills the fields a translation file leaves out from its
+// English item: facts that do not change with the language (exam version,
+// objectives, type, answer key, sources, review state). A translation then
+// only has to carry the translated text, and it can never drift from the
+// English answer key. Fields the translation sets itself are kept.
+func (lib *Library) inheritTranslations() {
+	enQ := map[string]*Question{}
+	for _, q := range lib.Questions {
+		if q.Lang == "en" {
+			enQ[q.ID] = q
+		}
+	}
+	for _, q := range lib.Questions {
+		b := enQ[q.ID]
+		if q.Lang == "en" || b == nil {
+			continue
+		}
+		if q.Exam == "" {
+			q.Exam = b.Exam
+		}
+		if q.ExamVersion == "" {
+			q.ExamVersion = b.ExamVersion
+		}
+		if len(q.ObjectiveIDs) == 0 {
+			q.ObjectiveIDs = b.ObjectiveIDs
+		}
+		if q.Type == "" {
+			q.Type = b.Type
+		}
+		if q.DifficultyTarget == "" {
+			q.DifficultyTarget = b.DifficultyTarget
+		}
+		if q.Origin == "" {
+			q.Origin = b.Origin
+		}
+		if len(q.Answer) == 0 {
+			q.Answer = b.Answer
+		}
+		if len(q.Sources) == 0 {
+			q.Sources = b.Sources
+		}
+		if q.Review == (Review{}) {
+			q.Review = b.Review
+		}
+		if q.Status == "" {
+			q.Status = b.Status
+		}
+	}
+	enL := map[string]*Lesson{}
+	for _, l := range lib.Lessons {
+		if l.Lang == "en" {
+			enL[l.Exam+"/"+l.ID] = l
+		}
+	}
+	for _, l := range lib.Lessons {
+		b := enL[l.Exam+"/"+l.ID]
+		if l.Lang == "en" || b == nil {
+			continue
+		}
+		if l.ExamVersion == "" {
+			l.ExamVersion = b.ExamVersion
+		}
+		if len(l.ObjectiveIDs) == 0 {
+			l.ObjectiveIDs = b.ObjectiveIDs
+		}
+		if l.Origin == "" {
+			l.Origin = b.Origin
+		}
+		if len(l.Sources) == 0 {
+			l.Sources = b.Sources
+		}
+		if l.Review == (Review{}) {
+			l.Review = b.Review
+		}
+		if l.Status == "" {
+			l.Status = b.Status
+		}
+	}
+}
+
+func (lib *Library) index() {
+	lib.exams = map[string]*Exam{}
+	lib.objectives = map[string]objRef{}
+	for i := range lib.Registry.Exams {
+		e := &lib.Registry.Exams[i]
+		lib.exams[e.ID] = e
+		for _, d := range e.Domains {
+			lib.objectives[d.ID] = objRef{e.ID, d.ID, "", d.Name}
+			for _, o := range d.Objectives {
+				lib.objectives[o.ID] = objRef{e.ID, d.ID, o.ID, o.Name}
+				for _, s := range o.Skills {
+					lib.objectives[s.ID] = objRef{e.ID, d.ID, o.ID, s.Name}
+				}
+			}
+		}
+	}
+}
+
+func (lib *Library) Exam(id string) *Exam { return lib.exams[id] }
+
+// DomainOf returns the domain ID an objective or skill belongs to, or "".
+func (lib *Library) DomainOf(objectiveID string) string { return lib.objectives[objectiveID].Domain }
+
+// ObjectiveName returns the vendor wording for an objective or skill ID.
+func (lib *Library) ObjectiveName(id string) string { return lib.objectives[id].Name }
+
+// ObjectiveOf returns the objective a skill or objective ID sits under, or ""
+// for a domain ID or an unknown ID.
+func (lib *Library) ObjectiveOf(id string) string { return lib.objectives[id].Objective }
+
+// LessonsFor lists lessons for an exam in the given language. Where a lesson has
+// no translation, the English version is returned in its place.
+func (lib *Library) LessonsFor(exam, lang string) []*Lesson {
+	var out []*Lesson
+	seen := map[string]bool{}
+	for _, l := range lib.Lessons {
+		if l.Exam == exam && l.Lang == lang {
+			out = append(out, l)
+			seen[l.ID] = true
+		}
+	}
+	for _, l := range lib.Lessons {
+		if l.Exam == exam && l.Lang == "en" && !seen[l.ID] {
+			out = append(out, l)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return naturalLess(out[i].ID, out[j].ID) })
+	return out
+}
+
+// CourseLangs lists the languages an exam's lessons are written in, English
+// first, then in the order of LangOrder. A language counts once it has at
+// least one lesson; the course page says where lessons fall back to English.
+func (lib *Library) CourseLangs(exam string) []string {
+	have := map[string]bool{}
+	for _, l := range lib.Lessons {
+		if l.Exam == exam && l.Status != "retired" {
+			have[l.Lang] = true
+		}
+	}
+	var out []string
+	for _, lang := range LangOrder {
+		if have[lang] {
+			out = append(out, lang)
+		}
+	}
+	return out
+}
+
+// Lesson finds one lesson, falling back to English.
+func (lib *Library) Lesson(exam, id, lang string) *Lesson {
+	var fallback *Lesson
+	for _, l := range lib.Lessons {
+		if l.Exam == exam && l.ID == id {
+			if l.Lang == lang {
+				return l
+			}
+			if l.Lang == "en" {
+				fallback = l
+			}
+		}
+	}
+	return fallback
+}
+
+// Question finds one question by ID, preferring the given language.
+func (lib *Library) Question(id, lang string) *Question {
+	var fallback *Question
+	for _, q := range lib.Questions {
+		if q.ID == id {
+			if q.Lang == lang {
+				return q
+			}
+			if q.Lang == "en" {
+				fallback = q
+			}
+		}
+	}
+	return fallback
+}
+
+// QuestionPool lists the questions usable in a simulation: English base items
+// with status published (or draft and in-review too, when drafts are allowed).
+// Items flagged needs-recheck or retired never appear.
+func (lib *Library) QuestionPool(exam string, allowDrafts bool) []*Question {
+	var out []*Question
+	for _, q := range lib.Questions {
+		if q.Exam != exam || q.Lang != "en" {
+			continue
+		}
+		switch q.Status {
+		case "published":
+			out = append(out, q)
+		case "draft", "in-review":
+			if allowDrafts {
+				out = append(out, q)
+			}
+		}
+	}
+	return out
+}
+
+func loadLesson(path string, md goldmark.Markdown) (*Lesson, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	raw = bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
+	if !bytes.HasPrefix(raw, []byte("---\n")) {
+		return nil, fmt.Errorf("missing front matter")
+	}
+	end := bytes.Index(raw[4:], []byte("\n---\n"))
+	if end < 0 {
+		return nil, fmt.Errorf("front matter not closed")
+	}
+	front, body := raw[4:4+end], raw[4+end+5:]
+	l := &Lesson{}
+	if err := yaml.Unmarshal(front, l); err != nil {
+		return nil, fmt.Errorf("front matter: %w", err)
+	}
+	// The "Sources" stub at the end of a lesson file only points to the front
+	// matter; the page lists the sources itself, so the stub is dropped.
+	body = bytes.TrimRight(body, " \n")
+	if i := bytes.LastIndex(body, []byte("\n## Sources\n")); i >= 0 && len(bytes.TrimSpace(body[i+len("\n## Sources\n"):])) < 80 {
+		body = body[:i+1]
+	}
+	var buf bytes.Buffer
+	// Without html.WithUnsafe, goldmark drops raw HTML and javascript:/vbscript:
+	// links, so lesson files cannot inject markup or script.
+	if err := md.Convert(body, &buf); err != nil {
+		return nil, err
+	}
+	l.HTML = template.HTML(buf.String()) // #nosec G203 -- goldmark output in safe mode, see above
+	l.Minutes = readingMinutes(string(body))
+	return l, nil
+}
+
+// readingMinutes estimates study time for a lesson body, counting unspaced CJK
+// characters (Han, Hiragana, Katakana) at cjkCharsPerMinute alongside
+// whitespace-delimited non-CJK words at wordsPerMinute.
+func readingMinutes(body string) int {
+	var words, cjkChars int
+	inWord := false
+	for _, r := range body {
+		switch {
+		case isCJKRune(r):
+			cjkChars++
+			inWord = false
+		case unicode.IsSpace(r) || isCJKPunct(r):
+			inWord = false
+		default:
+			if !inWord {
+				words++
+				inWord = true
+			}
+		}
+	}
+	mins := float64(words)/wordsPerMinute + float64(cjkChars)/cjkCharsPerMinute
+	return max(1, int(math.Round(mins)))
+}
+
+func isCJKRune(r rune) bool {
+	return unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana) || r == '\u30fc'
+}
+
+func isCJKPunct(r rune) bool {
+	return (r >= 0x3000 && r <= 0x303f) || (r >= 0xff00 && r <= 0xffef)
+}
+
+func loadQuestion(path string) (*Question, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	q := &Question{}
+	dec := yaml.NewDecoder(bytes.NewReader(raw))
+	dec.KnownFields(true)
+	if err := dec.Decode(q); err != nil {
+		return nil, err
+	}
+	trim := func(s *string) { *s = strings.TrimSpace(*s) }
+	trim(&q.Scenario)
+	trim(&q.Question)
+	trim(&q.Explanation.Correct)
+	for k, v := range q.Explanation.Wrong {
+		q.Explanation.Wrong[k] = strings.TrimSpace(v)
+	}
+	return q, nil
+}
+
+// naturalLess sorts "az900-l-1.10" after "az900-l-1.9".
+func naturalLess(a, b string) bool {
+	for a != "" && b != "" {
+		ca, cb := a[0], b[0]
+		if isDigit(ca) && isDigit(cb) {
+			na, ra := leadingNum(a)
+			nb, rb := leadingNum(b)
+			if na != nb {
+				return na < nb
+			}
+			a, b = ra, rb
+			continue
+		}
+		if ca != cb {
+			return ca < cb
+		}
+		a, b = a[1:], b[1:]
+	}
+	return len(a) < len(b)
+}
+
+func isDigit(c byte) bool { return c >= '0' && c <= '9' }
+
+func leadingNum(s string) (int, string) {
+	n, i := 0, 0
+	for i < len(s) && isDigit(s[i]) {
+		n = n*10 + int(s[i]-'0')
+		i++
+	}
+	return n, s[i:]
+}

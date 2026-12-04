@@ -1,0 +1,31 @@
+id: cissp-q-0101
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer opened a firewall port for a vendor without telling anyone, and it stayed open."
+question: "Which process would have prevented this?"
+options:
+  - { id: a, text: "Incident response" }
+  - { id: b, text: "Change management" }
+  - { id: c, text: "Business impact analysis" }
+  - { id: d, text: "Data classification" }
+answer: [b]
+explanation:
+  correct: "Change management requires request, approval, documentation and rollback for every change."
+  wrong:
+    a: "Reacts after an incident."
+    c: "Sets recovery priorities."
+    d: "Labels data."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_control
+    title: "Configuration control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["configuration control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

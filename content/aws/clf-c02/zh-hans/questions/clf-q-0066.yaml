@@ -1,0 +1,16 @@
+id: clf-q-0066
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司希望在 Amazon S3 中查找包含姓名和护照号码等个人数据的存储桶。"
+question: "哪项服务专为此而设计？"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+explanation:
+  correct: "Amazon Macie 可以发现 Amazon S3 中的敏感数据并报告存储桶的安全性。"
+  wrong:
+    b: "Inspector 扫描计算资源中的软件漏洞。"
+    c: "GuardDuty 根据日志和活动检测威胁。"
+    d: "Shield 防御 DDoS 攻击。"

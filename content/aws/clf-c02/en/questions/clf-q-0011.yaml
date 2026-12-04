@@ -1,0 +1,37 @@
+id: clf-q-0011
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company compares the total cost of ownership of its datacenter with an AWS estimate.
+question: >
+  Which two costs exist on premises but do not appear as separate lines on an AWS bill? (Choose two.)
+options:
+  - { id: a, text: "Power and cooling for the server room" }
+  - { id: b, text: "Outbound data transfer to the internet" }
+  - { id: c, text: "Hardware refresh every few years" }
+  - { id: d, text: "Storage used per GB-month" }
+  - { id: e, text: "Compute time per second or hour" }
+answer: [a, c]
+explanation:
+  correct: >
+    Power, cooling and hardware purchases are part of running a datacenter. On AWS they
+    are included in the service prices, so a fair TCO comparison must count them on the
+    on-premises side.
+  wrong:
+    b: Outbound data transfer is one of the three main drivers of an AWS bill.
+    d: Storage per GB-month is charged on AWS.
+    e: Compute time is charged on AWS.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: Key principles (How AWS Pricing Works whitepaper)
+    checked: 2026-11-22
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

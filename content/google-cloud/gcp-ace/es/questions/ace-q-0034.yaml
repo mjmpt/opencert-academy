@@ -1,0 +1,16 @@
+id: ace-q-0034
+exam: gcp-ace
+lang: es
+scenario: "Una regla de firewall permite SSH desde cualquier lugar con prioridad 1000. El ingeniero añade una regla deny para SSH desde cualquier lugar salvo el rango de la VPN, con prioridad 900."
+question: "¿Qué regla se aplica al tráfico que llega desde internet?"
+options:
+  - { id: a, text: "La regla allow, porque los allows ganan" }
+  - { id: b, text: "La regla deny, porque su número de prioridad es más bajo" }
+  - { id: c, text: "Ambas se ignoran" }
+  - { id: d, text: "La regla más reciente" }
+explanation:
+  correct: "Las reglas de firewall de VPC se evalúan por prioridad; gana el número más bajo."
+  wrong:
+    a: "Decide la prioridad, no la acción."
+    c: "Una de ellas coincide."
+    d: "La fecha de creación no importa."

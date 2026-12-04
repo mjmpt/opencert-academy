@@ -1,0 +1,16 @@
+id: netp-q-0005
+exam: netplus
+lang: de
+scenario: "Daten durchlaufen den Protokollstapel von der Anwendungsschicht bis zur Bitübertragungsschicht."
+question: "Wie lautet die richtige Reihenfolge der Protocol Data Units von Schicht 4 bis Schicht 2?"
+options:
+  - { id: a, text: "Paket, Segment, Frame" }
+  - { id: b, text: "Frame, Paket, Segment" }
+  - { id: c, text: "Segment, Paket, Frame" }
+  - { id: d, text: "Bit, Frame, Paket" }
+explanation:
+  correct: "Schicht 4 erzeugt Segmente (oder Datagramme), Schicht 3 Pakete und Schicht 2 Frames."
+  wrong:
+    a: "Paket ist Schicht 3."
+    b: "Umgekehrte Reihenfolge."
+    d: "Bits gehören zu Schicht 1."

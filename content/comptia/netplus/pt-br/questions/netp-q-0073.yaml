@@ -1,0 +1,16 @@
+id: netp-q-0073
+exam: netplus
+lang: pt-br
+scenario: "Uma impressora precisa receber sempre o mesmo endereço IP do DHCP."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Uma exclusão" }
+  - { id: b, text: "Uma concessão mais curta" }
+  - { id: c, text: "Uma reserva baseada no endereço MAC da impressora" }
+  - { id: d, text: "Um segundo escopo" }
+explanation:
+  correct: "Uma reserva vincula um endereço a um identificador do cliente, como o endereço MAC."
+  wrong:
+    a: "Remove endereços do pool."
+    b: "Não fixa o endereço."
+    d: "Não é necessário."

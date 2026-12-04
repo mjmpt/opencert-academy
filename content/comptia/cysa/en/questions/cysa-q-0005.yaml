@@ -1,0 +1,31 @@
+id: cysa-q-0005
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "DNS logs show one host sending thousands of TXT queries per hour for long random-looking subdomains of a single domain registered last week."
+question: "Which activity does this pattern most strongly indicate?"
+options:
+  - { id: a, text: "A misconfigured NTP client" }
+  - { id: b, text: "DNS cache poisoning against the resolver" }
+  - { id: c, text: "Data exfiltration or command and control over DNS tunneling" }
+  - { id: d, text: "Normal content delivery network lookups" }
+answer: [c]
+explanation:
+  correct: "Encoding data in long subdomain labels and TXT records of a new domain is a typical DNS tunneling pattern used for command and control or exfiltration."
+  wrong:
+    a: "NTP does not use DNS TXT queries this way."
+    b: "Poisoning targets resolver answers, not one host's outbound queries."
+    d: "CDN lookups do not use random long labels and TXT records at this volume."
+sources:
+  - url: https://attack.mitre.org/techniques/T1071/004/
+    title: "Application Layer Protocol: DNS, technique T1071.004 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["dns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

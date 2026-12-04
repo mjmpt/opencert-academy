@@ -1,0 +1,16 @@
+id: cissp-q-0067
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一款移动应用需要获得权限，从云服务商读取用户的日历，但不能接触用户的密码。"
+question: "哪种协议专为这一场景设计？"
+options:
+  - { id: a, text: "SAML" }
+  - { id: b, text: "Kerberos" }
+  - { id: c, text: "RADIUS" }
+  - { id: d, text: "OAuth 2.0" }
+explanation:
+  correct: "OAuth 2.0 通过访问令牌委托授权，因此应用从不接触密码。"
+  wrong:
+    a: "主要用于浏览器单点登录的断言。"
+    b: "企业环境中基于票据的身份验证。"
+    c: "网络接入的 AAA 协议。"

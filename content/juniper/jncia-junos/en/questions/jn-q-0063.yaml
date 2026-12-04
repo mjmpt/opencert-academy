@@ -1,0 +1,31 @@
+id: jn-q-0063
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer saves show route summary to a file before an upgrade and wants to compare it with the same output after the upgrade, on the device."
+question: "Which command compares the two files?"
+options:
+  - { id: a, text: "show | compare" }
+  - { id: b, text: "diff /var/tmp/pre.txt /var/tmp/post.txt" }
+  - { id: c, text: "show system rollback compare" }
+  - { id: d, text: "file compare files /var/tmp/pre-route.txt /var/tmp/post-route.txt" }
+answer: [d]
+explanation:
+  correct: "file compare files compares two files on the device, useful for before and after checks in a window."
+  wrong:
+    a: "That compares configurations, not files."
+    b: "This is a shell command, not the Junos CLI command."
+    c: "That compares configurations."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-route.html
+    title: "show route (Juniper CLI reference)"
+    checked: 2026-11-24
+    expect: ["show route"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

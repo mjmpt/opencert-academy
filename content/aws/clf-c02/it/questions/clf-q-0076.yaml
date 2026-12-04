@@ -1,0 +1,16 @@
+id: clf-q-0076
+exam: clf-c02
+lang: it
+scenario: "Un'istanza EC2 usa l'instance store per una cache e un volume EBS per il proprio database. L'istanza viene arrestata per manutenzione e poi riavviata."
+question: "Cosa succede ai dati?"
+options:
+  - { id: a, text: "Entrambi conservano i dati" }
+  - { id: b, text: "Entrambi perdono i dati" }
+  - { id: c, text: "I dati su EBS restano; i dati nell'instance store vanno persi" }
+  - { id: d, text: "I dati dell'instance store vengono copiati automaticamente su S3" }
+explanation:
+  correct: "L'instance store è uno storage temporaneo sull'host. I volumi EBS conservano i dati quando l'istanza viene arrestata."
+  wrong:
+    a: "I dati dell'instance store vanno persi quando l'istanza viene arrestata."
+    b: "I volumi EBS persistono in modo indipendente dall'istanza."
+    d: "Non avviene nessuna copia automatica."

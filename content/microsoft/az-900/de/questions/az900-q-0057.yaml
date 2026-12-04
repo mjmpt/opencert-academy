@@ -1,0 +1,21 @@
+id: az900-q-0057
+exam: az-900
+lang: de
+scenario: >
+  Ein Administrator sitzt an einem ausgeliehenen Computer an einem Kundenstandort und kann dort
+  keine Software installieren. Sie muss sofort ein paar Azure CLI-Befehle ausführen, um einen Dienst neu zu starten.
+question: >
+  Was ist der schnellste Weg, um die Befehle auszuführen?
+options:
+  - { id: a, text: "Azure Cloud Shell im Browser" }
+  - { id: b, text: "Installieren der Azure CLI auf dem ausgeliehenen Computer" }
+  - { id: c, text: "Erstellen einer ARM-Vorlage und Warten auf das nächste Bereitstellungsfenster" }
+  - { id: d, text: "Öffnen von Azure Advisor" }
+explanation:
+  correct: >
+    Azure Cloud Shell ist eine browserbasierte Shell, die bereits authentifiziert ist und Bash oder
+    PowerShell sowie Azure CLI und Azure PowerShell vorinstalliert enthält. Auf dem lokalen Computer wird nichts installiert.
+  wrong:
+    b: Das Szenario besagt, dass sie keine Software auf diesem Computer installieren kann.
+    c: Eine Vorlage stellt Ressourcen bereit. Es ist kein schneller Weg, um einen einmaligen Befehl auszuführen.
+    d: Advisor zeigt Empfehlungen an. Es führt keine Befehle aus.

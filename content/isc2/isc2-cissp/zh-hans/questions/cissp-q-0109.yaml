@@ -1,0 +1,16 @@
+id: cissp-q-0109
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司刚开始制定业务连续性规划。"
+question: "哪项分析用于确定业务流程的恢复优先级？"
+options:
+  - { id: a, text: "渗透测试" }
+  - { id: b, text: "业务影响分析" }
+  - { id: c, text: "代码审查" }
+  - { id: d, text: "漏洞扫描" }
+explanation:
+  correct: "业务影响分析（BIA）用于识别关键流程、依赖关系和时间限制。"
+  wrong:
+    a: "用于测试安全控制措施。"
+    c: "用于测试软件。"
+    d: "用于发现技术缺陷。"

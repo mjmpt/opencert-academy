@@ -1,0 +1,31 @@
+id: cbr-q-0071
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An investigator needs the contents of a file sent over unencrypted FTP yesterday."
+question: "Which data source can provide it?"
+options:
+  - { id: a, text: "NetFlow" }
+  - { id: b, text: "Full packet capture from a tap" }
+  - { id: c, text: "Firewall allow logs" }
+  - { id: d, text: "DHCP logs" }
+answer: [b]
+explanation:
+  correct: "Only full packet capture holds the payload from which the file can be rebuilt."
+  wrong:
+    a: "It has no payload."
+    c: "They have no payload."
+    d: "They map addresses to hosts."
+sources:
+  - url: https://www.tcpdump.org/manpages/tcpdump.1.html
+    title: "tcpdump manual page (tcpdump.org)"
+    checked: 2026-11-23
+    expect: ["tcpdump"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

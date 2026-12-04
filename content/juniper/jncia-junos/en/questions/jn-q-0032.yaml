@@ -1,0 +1,31 @@
+id: jn-q-0032
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After applying a new RE protection filter, OSPF adjacencies drop on the router."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The filter has no term accepting OSPF, so OSPF packets hit the final discard" }
+  - { id: b, text: "OSPF preference is too high" }
+  - { id: c, text: "The filter was applied to lo0 instead of ge interfaces" }
+  - { id: d, text: "The router needs a reboot after filter changes" }
+answer: [a]
+explanation:
+  correct: "RE protection filters must explicitly accept needed control traffic such as OSPF before a final discard term."
+  wrong:
+    b: "Preference does not affect adjacency formation."
+    c: "lo0 is the right place; the terms are the problem."
+    d: "Filters apply at commit."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["firewall filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

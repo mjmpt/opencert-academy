@@ -1,0 +1,16 @@
+id: sc200-q-0022
+exam: sc-200
+lang: ja
+scenario: "SaaS アプリを Sentinel に接続する必要があります。チームはコネクタをどこで探せばよいか迷っています。"
+question: "最初にどこを確認すべきですか。"
+options:
+  - { id: a, text: "Sentinel のコンテンツ ハブ ソリューションとデータ コネクタ ギャラリー" }
+  - { id: b, text: "Defender for Endpoint の高度な機能" }
+  - { id: c, text: "Microsoft Purview 監査" }
+  - { id: d, text: "Azure Monitor アラート" }
+explanation:
+  correct: "Sentinel のデータ コネクタはコンテンツ ハブ ソリューションとしてインストールされ、コネクタ ギャラリーに一覧表示されます。"
+  wrong:
+    b: "エンドポイントの設定のみです。"
+    c: "Microsoft 365 の監査検索です。"
+    d: "アラート機能であり、コネクタではありません。"

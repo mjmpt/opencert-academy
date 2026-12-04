@@ -1,0 +1,31 @@
+id: a85-q-0019
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Why should everyday changes be made through the management group or template?"
+question: "Choose the best reason."
+options:
+  - { id: a, text: "To keep configuration consistent and avoid drift" }
+  - { id: b, text: "Because CLI is not supported" }
+  - { id: c, text: "To disable logging" }
+  - { id: d, text: "To avoid change control" }
+answer: [a]
+explanation:
+  correct: "Group or template changes apply consistently and are recorded, preventing drift."
+  wrong:
+    b: "CLI is supported."
+    c: "Not a reason."
+    d: "Changes still need control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128 (NIST)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

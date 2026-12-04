@@ -1,0 +1,16 @@
+id: az305-q-0004
+exam: az-305
+lang: pt-br
+scenario: "O custo de ingestão dos logs detalhados do firewall está alto. Os analistas precisam de todo o detalhe por 7 dias e, depois, apenas de resumos."
+question: "Qual projeto reduz o custo mantendo os dados necessários?"
+options:
+  - { id: a, text: "Desabilitar os logs do firewall" }
+  - { id: b, text: "Enviar tudo para tabelas de Análise por um ano" }
+  - { id: c, text: "Usar transformações em regras de coleta de dados para descartar colunas desnecessárias e um plano de tabela mais barato para os dados detalhados, mantendo os resumos por mais tempo" }
+  - { id: d, text: "Usar métricas no lugar de logs" }
+explanation:
+  correct: "As transformações filtram os dados na ingestão, e os planos de tabela de menor custo reduzem o preço de logs de alto volume que raramente são consultados."
+  wrong:
+    a: "Perde dados de segurança."
+    b: "É a opção de custo mais alto."
+    d: "As métricas não têm detalhe por fluxo."

@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: fr
+scenario: "Un conteneur Cosmos DB dont la clé de partition est userId présente des partitions chaudes, car quelques utilisateurs d'entreprise génèrent l'essentiel des écritures."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Utiliser la cohérence forte" }
+  - { id: b, text: "Ajouter seulement des régions" }
+  - { id: c, text: "Passer à Queue Storage" }
+  - { id: d, text: "Choisir une clé de partition à cardinalité plus élevée, par exemple une clé hiérarchique ou synthétique" }
+explanation:
+  correct: "Une répartition uniforme nécessite une clé de partition aux nombreuses valeurs distinctes et un accès équilibré."
+  wrong:
+    a: "Ne répartit pas la charge."
+    b: "Ne corrige pas la clé chaude."
+    c: "Autre service."

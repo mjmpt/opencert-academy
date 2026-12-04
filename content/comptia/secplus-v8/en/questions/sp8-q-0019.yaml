@@ -1,0 +1,31 @@
+id: sp8-q-0019
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user's account signs in from Lisbon at 09:00 and from Singapore at 09:20."
+question: "Which indicator of compromise is this?"
+options:
+  - { id: a, text: "Resource consumption" }
+  - { id: b, text: "Impossible travel" }
+  - { id: c, text: "Log manipulation" }
+  - { id: d, text: "Account lockout" }
+answer: [b]
+explanation:
+  correct: "Sign-ins from locations too far apart for the time between them indicate impossible travel, a sign of stolen credentials."
+  wrong:
+    a: "That refers to CPU, memory or bandwidth spikes."
+    c: "That is altering or deleting logs."
+    d: "No lockout occurred."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-22
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

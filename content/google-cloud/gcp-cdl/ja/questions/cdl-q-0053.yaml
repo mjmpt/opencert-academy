@@ -1,0 +1,16 @@
+id: cdl-q-0053
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は、古いサーバーで MySQL を運用しており、できるだけダウンタイムを少なくして、マネージドサービスへ移行したいと考えています。"
+question: "どのアプローチが適していますか。"
+options:
+  - { id: a, text: "金曜日にダンプをエクスポートし、週末に業務を止めて BigQuery にインポートする" }
+  - { id: b, text: "まず Firestore 向けにアプリケーションを書き直す" }
+  - { id: c, text: "Database Migration Service を使い、Cloud SQL for MySQL への同種の移行を行う" }
+  - { id: d, text: "データベースのファイルを Cloud Storage の Archive にコピーする" }
+explanation:
+  correct: "Database Migration Service はデータをコピーし、変更を継続的にレプリケーションするため、Cloud SQL への切り替えのダウンタイムは最小限で済みます。"
+  wrong:
+    a: "BigQuery はウェアハウスであり、長時間の停止は必要ありません。"
+    b: "書き直しは、必要以上に多くの作業がかかります。"
+    d: "Archive ストレージはデータベースではありません。"

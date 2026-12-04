@@ -1,0 +1,31 @@
+id: cissp-q-0020
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product team wants to find security problems at the lowest cost."
+question: "When should threat modeling be done?"
+options:
+  - { id: a, text: "Early in design, and updated as the system changes" }
+  - { id: b, text: "Only after a breach" }
+  - { id: c, text: "Only before decommissioning" }
+  - { id: d, text: "Never, if penetration tests are done" }
+answer: [a]
+explanation:
+  correct: "Threat modeling is most effective during design, when changes are cheapest."
+  wrong:
+    b: "Too late and costly."
+    c: "Too late to influence design."
+    d: "Tests find issues later and cost more to fix."
+sources:
+  - url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    title: "Threat Modeling Cheat Sheet (OWASP)"
+    checked: 2026-11-23
+    expect: ["threat modeling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

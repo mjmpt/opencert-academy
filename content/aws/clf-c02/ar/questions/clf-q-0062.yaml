@@ -1,0 +1,17 @@
+id: clf-q-0062
+exam: clf-c02
+lang: ar
+scenario: "يريد مسؤول الأمان سجلا مستمرا يوضح ما إذا كانت كل وحدة تخزين EBS مشفرة، مع سجل تاريخي يبين متى تغيرت حالة أي وحدة تخزين."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+answer: [d]
+explanation:
+  correct: "تسجل AWS Config تاريخ تهيئة الموارد وتقيم الموارد وفق قواعد محددة، مثل اشتراط تشفير وحدات التخزين."
+  wrong:
+    a: "تسجل CloudTrail استدعاءات API وليس حالة التهيئة الناتجة والامتثال للقواعد."
+    b: "تتولى CloudWatch المقاييس والسجلات والتنبيهات."
+    c: "توفر Artifact تقارير امتثال AWS."

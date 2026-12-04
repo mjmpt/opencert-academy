@@ -1,0 +1,16 @@
+id: ace-q-0038
+exam: gcp-ace
+lang: es
+scenario: "Una analista puede ver los conjuntos de datos de BigQuery de un proyecto, pero no puede ejecutar consultas en él."
+question: "¿Qué rol es lo más probable que falte?"
+options:
+  - { id: a, text: "roles/owner" }
+  - { id: b, text: "roles/bigquery.jobUser en el proyecto" }
+  - { id: c, text: "roles/storage.objectViewer" }
+  - { id: d, text: "roles/compute.viewer" }
+explanation:
+  correct: "Ejecutar consultas crea trabajos, lo que requiere el rol BigQuery Job User en el proyecto, además del acceso a los datos."
+  wrong:
+    a: "Demasiado amplio."
+    c: "Es para objetos de Cloud Storage."
+    d: "Es para Compute Engine."

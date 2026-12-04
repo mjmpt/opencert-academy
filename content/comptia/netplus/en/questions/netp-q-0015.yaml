@@ -1,0 +1,31 @@
+id: netp-q-0015
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A firewall must allow secure remote command-line management of Linux servers."
+question: "Which port should be open?"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+answer: [b]
+explanation:
+  correct: "SSH uses TCP port 22."
+  wrong:
+    a: "Telnet, clear text."
+    c: "RDP."
+    d: "SNMP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4253
+    title: "RFC 4253, SSH Transport Layer Protocol"
+    checked: 2026-11-24
+    expect: ["transport"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

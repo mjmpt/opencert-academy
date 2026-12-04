@@ -1,0 +1,16 @@
+id: ccsp-q-0115
+exam: isc2-ccsp
+lang: de
+scenario: "Container-Images werden beim Bereitstellen aus einer öffentlichen Registry geladen. Ein Team befürchtet, ein Image könnte gegen ein bösartiges ausgetauscht werden."
+question: "Welche Kontrolle hilft am meisten?"
+options:
+  - { id: a, text: "Images mit dem Tag latest laden" }
+  - { id: b, text: "Jede Registry zulassen" }
+  - { id: c, text: "Image-Signaturen und Digests prüfen und eine vertrauenswürdige interne Registry nutzen" }
+  - { id: d, text: "Container als root ausführen" }
+explanation:
+  correct: "Signatur- und Digest-Prüfungen belegen, dass ein Image vom erwarteten Herausgeber stammt und nicht verändert wurde."
+  wrong:
+    a: "Tags können sich ändern."
+    b: "Erhöht das Risiko."
+    d: "Erhöht die Auswirkung."

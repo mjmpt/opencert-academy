@@ -1,0 +1,16 @@
+id: dva-q-0075
+exam: dva-c02
+lang: zh-hans
+scenario: "REST API GET 端点每分钟为数千个相同的请求返回相同的产品数据，并且数据每天更改几次。"
+question: "哪种更改可以用最少代码减少后端调用？"
+options:
+  - { id: a, text: "增加 Lambda 内存" }
+  - { id: b, text: "添加 SQS 队列" }
+  - { id: c, text: "启用带有适当 TTL 和缓存键的 API Gateway 阶段缓存" }
+  - { id: d, text: "使用 DynamoDB 强一致性读取" }
+explanation:
+  correct: "阶段缓存会在 TTL（默认 300 秒，最大 3600 秒）内从缓存中提供重复的 GET 响应。"
+  wrong:
+    a: "更快，但每个请求仍然会调用后端。"
+    b: "不适用于同步读取。"
+    d: "成本更高，调用次数相同。"

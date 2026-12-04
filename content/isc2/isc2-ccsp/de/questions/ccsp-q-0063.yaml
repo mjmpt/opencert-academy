@@ -1,0 +1,16 @@
+id: ccsp-q-0063
+exam: isc2-ccsp
+lang: de
+scenario: "Bei einem Audit wurden zwei Object-Storage-Buckets gefunden, die für jeden im Internet lesbar waren. Entwickler hatten sie für den schnellen Dateiaustausch angelegt."
+question: "Welche Kontrolle verhindert dies organisationsweit am besten?"
+options:
+  - { id: a, text: "Entwickler bitten, die Einstellungen manuell zu prüfen" }
+  - { id: b, text: "Die Objekte im Ruhezustand verschlüsseln" }
+  - { id: c, text: "Eine Einstellung zum Blockieren des öffentlichen Zugriffs auf Konto- oder Organisationsebene erzwingen und bei Richtlinienänderungen alarmieren" }
+  - { id: d, text: "Die Buckets mit zufälligen Namen umbenennen" }
+explanation:
+  correct: "Organisationsweite Leitplanken verhindern eine öffentliche Exposition selbst dann, wenn einzelne Bucket-Einstellungen fehlerhaft sind."
+  wrong:
+    a: "In größerem Umfang unzuverlässig."
+    b: "Öffentliche Leser erhalten über den Dienst dennoch entschlüsselte Daten."
+    d: "Verschleierung ist keine Zugriffskontrolle."

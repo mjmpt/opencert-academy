@@ -1,0 +1,31 @@
+id: jn-q-0071
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to check, from inside a routing instance named GUEST, whether 8.8.8.8 is reachable."
+question: "Which command fits?"
+options:
+  - { id: a, text: "ping 8.8.8.8" }
+  - { id: b, text: "show route table GUEST.inet.0 8.8.8.8 ping" }
+  - { id: c, text: "ping 8.8.8.8 source GUEST" }
+  - { id: d, text: "ping 8.8.8.8 routing-instance GUEST" }
+answer: [d]
+explanation:
+  correct: "The routing-instance option makes ping use the instance's routing table."
+  wrong:
+    a: "Without an instance, ping uses inet.0."
+    b: "This is not valid syntax."
+    c: "source takes an address, not an instance name."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-instances-overview.html
+    title: "Routing instances overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["routing instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

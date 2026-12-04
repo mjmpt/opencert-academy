@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: fr
+scenario: "Un assureur souhaite que les montants de factures, les numéros de sinistre et les dates soient extraits des PDF téléversés vers son système."
+question: "De quelle charge de travail s'agit-il ?"
+options:
+  - { id: a, text: "Extraction d'informations" }
+  - { id: b, text: "Génération d'images" }
+  - { id: c, text: "Synthèse vocale" }
+  - { id: d, text: "IA agentique uniquement" }
+explanation:
+  correct: "L'extraction transforme des documents non structurés en champs structurés."
+  wrong:
+    b: "Crée des images."
+    c: "Génère de l'audio."
+    d: "Non nécessaire pour l'extraction."

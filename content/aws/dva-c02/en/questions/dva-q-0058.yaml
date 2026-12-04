@@ -1,0 +1,31 @@
+id: dva-q-0058
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A REST API team wants 5 percent of prod stage traffic to use a new API deployment and compare its metrics before full release."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "A second stage named prod2" }
+  - { id: b, text: "Throttling settings" }
+  - { id: c, text: "A canary release on the prod stage" }
+  - { id: d, text: "Request validation" }
+answer: [c]
+explanation:
+  correct: "A stage canary sends a percentage of the stage's traffic to a new deployment with separate metrics, then you promote or delete it."
+  wrong:
+    a: "Clients would need a new URL."
+    b: "Limit traffic, do not split it."
+    d: "Validates input."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html
+    title: "Set up an API Gateway canary release deployment"
+    checked: 2026-11-24
+    expect: ["canary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

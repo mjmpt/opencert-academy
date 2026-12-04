@@ -1,0 +1,16 @@
+id: az900-q-0070
+exam: az-900
+lang: fr
+scenario: "Un directeur financier demande comment est facturée l'utilisation d'Azure avec paiement à l'utilisation (pay-as-you-go)."
+question: "Quelle affirmation est correcte ?"
+options:
+  - { id: a, text: "Un tarif fixe par an indépendamment de l'utilisation" }
+  - { id: b, text: "Un paiement initial pour le matériel" }
+  - { id: c, text: "Des frais par employé" }
+  - { id: d, text: "Vous payez pour les ressources que vous utilisez, au moment où vous les utilisez" }
+explanation:
+  correct: "Le modèle basé sur la consommation facture l'utilisation réelle sans coût initial."
+  wrong:
+    a: "Il s'agit d'un modèle de licence par abonnement."
+    b: "Il s'agit de dépenses d'investissement sur site."
+    c: "Ce n'est pas ainsi que les ressources Azure sont facturées."

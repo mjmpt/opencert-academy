@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: id
+scenario: "Admin harus mengaktifkan peran Global Administrator hanya bila diperlukan, dengan persetujuan dan untuk waktu yang terbatas."
+question: "Fitur manakah yang sesuai?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "Reset kata sandi mandiri (self-service password reset)" }
+  - { id: c, text: "Paket akses saja" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIM menyediakan pengaktifan peran yang tepat waktu (just-in-time), disetujui, dan terbatas waktu."
+  wrong:
+    b: "Reset kata sandi."
+    c: "Untuk bundel sumber daya."
+    d: "Pengukuran postur."

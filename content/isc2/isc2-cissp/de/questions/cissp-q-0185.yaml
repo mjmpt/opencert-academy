@@ -1,0 +1,16 @@
+id: cissp-q-0185
+exam: isc2-cissp
+lang: de
+scenario: "In einer weit verbreiteten Protokollierungsbibliothek wird eine neue kritische Schwachstelle bekannt. Das Sicherheitsteam muss schnell wissen, welche gekauften Produkte sie enthalten."
+question: "Was würde am meisten helfen?"
+options:
+  - { id: a, text: "Die Marketingseiten der Hersteller" }
+  - { id: b, text: "Jährliche Penetrationstests" }
+  - { id: c, text: "Das Firewall-Regelwerk" }
+  - { id: d, text: "Von Herstellern bereitgestellte Software Bills of Materials (SBOMs)" }
+explanation:
+  correct: "Eine SBOM listet die Komponenten in einem Produkt auf, sodass Käufer bei Bekanntwerden einer neuen Lücke nach betroffenen Versionen suchen können."
+  wrong:
+    a: "Listen selten Komponenten auf."
+    b: "Zu langsam."
+    c: "Listet keine Softwarebestandteile auf."

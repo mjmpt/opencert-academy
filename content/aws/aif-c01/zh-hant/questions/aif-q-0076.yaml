@@ -1,0 +1,16 @@
+id: aif-q-0076
+exam: aif-c01
+lang: zh-hant
+scenario: "一個 AI 代理程式可以呼叫會回傳病患聯絡資料的工具。團隊需要位於代理程式程式碼之外的確定性規則，只允許呼叫者行事曆上的病患可以被呼叫。"
+question: "哪一項 AWS 能力符合需求？"
+options:
+  - { id: a, text: "搭配 AgentCore Gateway 的 Amazon Bedrock AgentCore 政策" }
+  - { id: b, text: "更強的系統提示" }
+  - { id: c, text: "Amazon Bedrock 批次推論" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "AgentCore 中的政策會透過 AgentCore Gateway 攔截代理程式的工具呼叫，並在允許存取前依 Cedar 政策加以評估。"
+  wrong:
+    b: "提示能引導模型，但不是確定性的強制執行。"
+    c: "批次推論是一種處理模式。"
+    d: "Model Monitor 監看資料與模型品質。"

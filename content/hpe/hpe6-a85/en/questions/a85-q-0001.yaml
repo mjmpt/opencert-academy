@@ -1,0 +1,31 @@
+id: a85-q-0001
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before replacing a college's switches, the engineer has no current diagram."
+question: "What is the quickest reliable way to rebuild the physical topology?"
+options:
+  - { id: a, text: "Guess from the cable colors" }
+  - { id: b, text: "Collect LLDP neighbor information from the existing switches" }
+  - { id: c, text: "Read the DHCP lease table" }
+  - { id: d, text: "Check the firewall rules" }
+answer: [b]
+explanation:
+  correct: "LLDP neighbor tables show which device and port connect to each local port."
+  wrong:
+    a: "Not reliable."
+    c: "It shows clients, not switch links."
+    d: "They do not show switch connections."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB (LLDP)"
+    checked: 2026-11-22
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

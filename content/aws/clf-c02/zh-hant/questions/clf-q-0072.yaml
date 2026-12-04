@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: zh-hant
+scenario: "一個開發團隊希望上傳網頁應用程式程式碼，並讓 AWS 負責佈建執行個體、負載平衡器與擴充，同時團隊仍能查看這些資源。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk 會為上傳的程式碼部署並管理平台，包括容量、負載平衡與擴充。"
+  wrong:
+    a: "CloudTrail 記錄 API 活動。"
+    c: "EKS 執行 Kubernetes，團隊需要自行管理叢集工作負載。"
+    d: "Batch 執行批次運算工作。"

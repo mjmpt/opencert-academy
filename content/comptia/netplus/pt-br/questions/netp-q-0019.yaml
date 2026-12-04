@@ -1,0 +1,16 @@
+id: netp-q-0019
+exam: netplus
+lang: pt-br
+scenario: "Um servidor de arquivos compartilha pastas com clientes Windows, e uma regra de firewall precisa permitir isso."
+question: "Qual porta é usada?"
+options:
+  - { id: a, text: "TCP 21" }
+  - { id: b, text: "TCP 389" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "TCP 1433" }
+explanation:
+  correct: "O compartilhamento de arquivos SMB usa a TCP 445."
+  wrong:
+    a: "Controle do FTP."
+    b: "LDAP."
+    d: "SQL Server."

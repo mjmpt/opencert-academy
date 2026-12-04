@@ -1,0 +1,31 @@
+id: pca-q-0072
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service has a 99.9 % SLO, and the error budget for the month is nearly spent in the first week."
+question: "What does a typical error budget policy do?"
+options:
+  - { id: a, text: "Releases more features faster" }
+  - { id: b, text: "Ignores the budget" }
+  - { id: c, text: "Raises the SLO to 99.99 %" }
+  - { id: d, text: "Pauses feature releases for that service and prioritizes reliability work" }
+answer: [d]
+explanation:
+  correct: "When the budget burns fast, teams slow releases and fix reliability."
+  wrong:
+    a: "Increases risk."
+    b: "Defeats its purpose."
+    c: "Makes it worse."
+sources:
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar"
+    checked: 2026-11-24
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

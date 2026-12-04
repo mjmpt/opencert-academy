@@ -1,0 +1,31 @@
+id: netp-q-0084
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An accounting firm splits its flat network into separate VLANs for staff, servers, guests and printers with firewall rules between them."
+question: "Which principle does this apply?"
+options:
+  - { id: a, text: "Availability only" }
+  - { id: b, text: "Segmentation to limit access and contain incidents" }
+  - { id: c, text: "Single sign-on" }
+  - { id: d, text: "Encryption at rest" }
+answer: [b]
+explanation:
+  correct: "Segmentation limits who can reach what and contains compromises."
+  wrong:
+    a: "Segmentation is mainly about limiting access."
+    c: "Authentication convenience."
+    d: "Data storage protection."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defense_in_depth
+    title: "Defense in depth (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["defense"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

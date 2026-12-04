@@ -1,0 +1,31 @@
+id: cissp-q-0139
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "New laptops reach staff with local admin rights, no disk encryption and an old browser version."
+question: "What is the best fix?"
+options:
+  - { id: a, text: "Ask users to harden their own laptops" }
+  - { id: b, text: "Scan laptops once a year" }
+  - { id: c, text: "Provision from a hardened, approved baseline image with automated enrolment" }
+  - { id: d, text: "Ban laptops" }
+answer: [c]
+explanation:
+  correct: "Secure provisioning starts every asset from a known good configuration and registers it in the inventory so it is managed from day one."
+  wrong:
+    a: "Inconsistent and unreliable."
+    b: "Detects too late."
+    d: "Not realistic."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hardening
+    title: "Hardening (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["hardening"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

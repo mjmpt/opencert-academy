@@ -1,0 +1,16 @@
+id: a85-q-0035
+exam: hpe6-a85
+lang: es
+scenario: "Un ingeniero debe dibujar la topología física real de un campus antiguo sin diagramas fiables."
+question: "¿Qué fuente de datos es más útil?"
+options:
+  - { id: a, text: "Tablas de concesiones DHCP" }
+  - { id: b, text: "Tablas de vecinos LLDP en cada switch" }
+  - { id: c, text: "Registros del firewall" }
+  - { id: d, text: "La lista de órdenes de compra" }
+explanation:
+  correct: "LLDP muestra el dispositivo y el puerto en el otro extremo de cada enlace."
+  wrong:
+    a: "Muestran clientes, no enlaces."
+    c: "Muestran tráfico, no cableado."
+    d: "Muestra lo que se compró, no cómo está conectado."

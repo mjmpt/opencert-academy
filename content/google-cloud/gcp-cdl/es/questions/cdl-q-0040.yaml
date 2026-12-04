@@ -1,0 +1,16 @@
+id: cdl-q-0040
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa que pasa a la nube deja de comprar servidores cada cuatro años y empieza a pagar cada mes por lo que usa."
+question: "¿Cómo cambia esto su gasto?"
+options:
+  - { id: a, text: "De OpEx a CapEx" }
+  - { id: b, text: "Elimina todos los costos de TI" }
+  - { id: c, text: "Convierte costos variables en fijos" }
+  - { id: d, text: "De gasto de capital (CapEx) a gasto operativo (OpEx)" }
+explanation:
+  correct: "La nube traslada las compras de capital por adelantado a un gasto operativo continuo basado en el uso."
+  wrong:
+    a: "La dirección está invertida."
+    b: "Los costos siguen, cambian de forma."
+    c: "Ocurre lo contrario."

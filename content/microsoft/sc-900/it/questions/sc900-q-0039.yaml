@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: it
+scenario: "Un dipendente prova a inviare via email a un indirizzo personale un foglio di calcolo con numeri di carte di credito."
+question: "Quale funzione può bloccarlo e mostrare all'utente un suggerimento di criterio?"
+options:
+  - { id: a, text: "Criteri di conservazione" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Criteri di prevenzione della perdita di dati (DLP)" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "I criteri DLP individuano le informazioni sensibili e possono bloccare, avvisare con suggerimenti di criterio o consentire l'override con giustificazione."
+  wrong:
+    a: "Controllano il ciclo di vita."
+    b: "Individua le minacce a posteriori."
+    d: "Mostra dove si trovano i dati."

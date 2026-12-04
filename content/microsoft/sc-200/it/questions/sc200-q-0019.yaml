@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: it
+scenario: "I log di attività di Azure di 40 subscription devono arrivare al workspace di Sentinel, incluse le subscription create in seguito."
+question: "Qual è il metodo migliore?"
+options:
+  - { id: a, text: "Configurare a mano ogni subscription" }
+  - { id: b, text: "Usare una cartella di lavoro (workbook)" }
+  - { id: c, text: "Assegnare una policy di Azure che distribuisce impostazioni diagnostiche per inviare i log di attività al workspace" }
+  - { id: d, text: "Installare AMA su una VM" }
+explanation:
+  correct: "Le impostazioni diagnostiche inviano i log di attività al workspace, e Azure Policy le applica su larga scala, incluse le nuove subscription."
+  wrong:
+    a: "Non copre le nuove subscription."
+    b: "Non raccoglie dati."
+    d: "I log di attività non vengono raccolti da un agent."

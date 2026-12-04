@@ -1,0 +1,31 @@
+id: ccsp-q-0138
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An alert shows a cloud access key used from an unknown country to list all storage buckets."
+question: "What is the first containment step?"
+options:
+  - { id: a, text: "Write the incident report" }
+  - { id: b, text: "Disable or rotate the key and check for other keys or resources the attacker created" }
+  - { id: c, text: "Delete all buckets" }
+  - { id: d, text: "Wait to see what else happens" }
+answer: [b]
+explanation:
+  correct: "Revoking the compromised credential stops ongoing access; checking for persistence follows."
+  wrong:
+    a: "Containment comes first."
+    c: "Destroys data and evidence."
+    d: "Lets damage continue."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

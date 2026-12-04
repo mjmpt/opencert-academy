@@ -1,0 +1,16 @@
+id: az104-q-0012
+exam: az-104
+lang: ja
+scenario: "管理者は、使用率の低い VM のシャットダウンやサイズ変更、および予約の購入に関する推奨事項を取得したいと考えています。"
+question: "どのサービスがそれらを提供しますか。"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Microsoft Entra ID" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Azure Advisor は、コスト、信頼性、セキュリティ、パフォーマンス、オペレーショナル エクセレンスの推奨事項を提供します。"
+  wrong:
+    a: "ルールを強制するサービスです。"
+    b: "ID 管理サービスです。"
+    c: "リモート アクセス サービスです。"

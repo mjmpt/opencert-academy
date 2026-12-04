@@ -1,0 +1,16 @@
+id: cc-q-0034
+exam: isc2-cc
+lang: es
+scenario: "Un equipo debe elegir entre un dispositivo que avisa sobre tráfico sospechoso y otro que está en línea en el flujo de tráfico y puede bloquearlo."
+question: "¿Qué afirmación es correcta?"
+options:
+  - { id: a, text: "Un IPS está en línea y puede bloquear; un IDS detecta y avisa" }
+  - { id: b, text: "Un IDS está en línea y bloquea; un IPS solo avisa" }
+  - { id: c, text: "Ambos solo avisan" }
+  - { id: d, text: "Ambos deben instalarse en cada laptop" }
+explanation:
+  correct: "Un sistema de detección de intrusiones monitoriza y avisa. Un sistema de prevención de intrusiones se coloca en la ruta del tráfico y puede detener el tráfico malicioso."
+  wrong:
+    b: "Esto invierte los roles."
+    c: "Un IPS sí puede bloquear."
+    d: "Suelen ser dispositivos de red; existen versiones para equipos, pero no son obligatorias en todas partes."

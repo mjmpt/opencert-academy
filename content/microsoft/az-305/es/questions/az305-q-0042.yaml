@@ -1,0 +1,16 @@
+id: az305-q-0042
+exam: az-305
+lang: es
+scenario: "Un equipo necesita operadores personalizados de Kubernetes y una malla de servicios para 30 microservicios."
+question: "¿Qué servicio es el adecuado?"
+options:
+  - { id: a, text: "Container Apps" }
+  - { id: b, text: "App Service" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Kubernetes Service" }
+explanation:
+  correct: "AKS ofrece un plano de control administrado con la API completa de Kubernetes para operadores y mallas de servicios."
+  wrong:
+    a: "No expone la API de Kubernetes para operadores personalizados."
+    b: "No es un orquestador de contenedores."
+    c: "Es código dirigido por eventos."

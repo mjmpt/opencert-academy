@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: zh-hant
+scenario: "一家銀行希望採用可抵禦網路釣魚的登入方式，並讓員工不再需要使用密碼。"
+question: "哪一個選項最適合？"
+options:
+  - { id: a, text: "簡訊驗證碼" }
+  - { id: b, text: "通行金鑰（FIDO2）或 Windows Hello for Business" }
+  - { id: c, text: "安全性問題" }
+  - { id: d, text: "更長的密碼" }
+explanation:
+  correct: "通行金鑰與 Windows Hello for Business 是無密碼且可抵禦網路釣魚的方法。"
+  wrong:
+    a: "容易遭受 SIM 卡置換與網路釣魚攻擊。"
+    c: "這是以知識為基礎的驗證，容易遭到釣魚。"
+    d: "仍然可能遭到網路釣魚。"

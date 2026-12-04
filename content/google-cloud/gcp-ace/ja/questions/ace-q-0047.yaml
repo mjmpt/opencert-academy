@@ -1,0 +1,16 @@
+id: ace-q-0047
+exam: gcp-ace
+lang: ja
+scenario: "アナリストが独自のレポートを作成するために詳細な日次コスト データを必要としています。"
+question: "どのオプションが適していますか。"
+options:
+  - { id: a, text: "毎月 PDF 請求書をダウンロードする" }
+  - { id: b, text: "課金概要ページを読む" }
+  - { id: c, text: "Cloud Billing データを BigQuery にエクスポートする" }
+  - { id: d, text: "予算を作成する" }
+explanation:
+  correct: "BigQuery への請求エクスポートにより、クエリ可能な詳細な使用量とコストのデータが得られます。"
+  wrong:
+    a: "詳細でも日次でもありません。"
+    b: "カスタム分析には適していません。"
+    d: "アラートのみです。"

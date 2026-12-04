@@ -1,0 +1,31 @@
+id: a85-q-0055
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VSX core pair needs a firmware upgrade during the day without an outage."
+question: "How should it be done?"
+options:
+  - { id: a, text: "Reboot both switches together" }
+  - { id: b, text: "Skip the core" }
+  - { id: c, text: "Upgrade only access switches" }
+  - { id: d, text: "Upgrade one member at a time, verifying sync before the second" }
+answer: [d]
+explanation:
+  correct: "Rolling upgrades keep one member forwarding."
+  wrong:
+    a: "Causes an outage."
+    b: "Leaves it vulnerable."
+    c: "Core still needs it."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-25
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

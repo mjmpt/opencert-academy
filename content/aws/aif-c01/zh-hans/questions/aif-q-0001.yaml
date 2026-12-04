@@ -1,0 +1,16 @@
+id: aif-q-0001
+exam: aif-c01
+lang: zh-hans
+scenario: "一家零售商有一个每晚对 200 万条客户记录进行评分的模型。直到次日早上才需要结果，且公司不希望端点全天保持运行。"
+question: "哪种推理选项最合适？"
+options:
+  - { id: a, text: "实时推理" }
+  - { id: b, text: "无服务器推理" }
+  - { id: c, text: "批量推理（Batch Transform）" }
+  - { id: d, text: "异步推理" }
+explanation:
+  correct: "Batch Transform 无需持久端点即可离线对整个数据集进行评分，非常适合夜间批量评分。"
+  wrong:
+    a: "实时推理会保持端点持续运行，以服务低延迟的单个请求。"
+    b: "无服务器推理适合间歇性请求流量，而不适合单个大型离线数据集。"
+    d: "异步推理仍使用端点，适合处理单个大型请求。"

@@ -1,0 +1,16 @@
+id: cissp-q-0113
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名银行员工夜间被犯罪分子胁迫打开金库区域。"
+question: "哪种控制措施既能保护员工，又能向安保人员发出告警？"
+options:
+  - { id: a, text: "指示员工不惜一切代价拒绝" }
+  - { id: b, text: "胁迫码：输入后门会打开，同时无声地触发告警" }
+  - { id: c, text: "撤除所有锁" }
+  - { id: d, text: "夜间关闭摄像头" }
+explanation:
+  correct: "胁迫码使员工能够在安全配合的同时，无声地通知响应人员；生命安全优先。"
+  wrong:
+    a: "这会危及生命。"
+    c: "无法提供任何保护。"
+    d: "会销毁证据。"

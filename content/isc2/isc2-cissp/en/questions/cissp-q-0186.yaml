@@ -1,0 +1,31 @@
+id: cissp-q-0186
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A login form builds a SQL query by joining user input into the query string."
+question: "What is the best fix?"
+options:
+  - { id: a, text: "Use parameterized queries" }
+  - { id: b, text: "Hide the error messages only" }
+  - { id: c, text: "Block single quotes in a deny list" }
+  - { id: d, text: "Move the database to another server" }
+answer: [a]
+explanation:
+  correct: "Parameterized queries keep data separate from the SQL command, which prevents injection."
+  wrong:
+    b: "Hides symptoms, not the flaw."
+    c: "Easy to bypass."
+    d: "Does not fix injection."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10 (OWASP)"
+    checked: 2026-11-26
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

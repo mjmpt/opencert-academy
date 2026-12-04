@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: it
+scenario: "Un'app web App Service deve restare disponibile se una zona guasta."
+question: "Che cosa consigliare?"
+options:
+  - { id: a, text: "Un piano Premium con ridondanza di zona abilitata e istanze sufficienti" }
+  - { id: b, text: "Un piano Free" }
+  - { id: c, text: "Una singola istanza in Standard" }
+  - { id: d, text: "Solo slot di distribuzione" }
+explanation:
+  correct: "I piani Premium di App Service supportano la ridondanza di zona, che distribuisce le istanze tra le zone."
+  wrong:
+    b: "Nessuno SLA e nessuna ridondanza di zona."
+    c: "Istanza singola."
+    d: "Gli slot aiutano i rilasci, non i guasti di zona."

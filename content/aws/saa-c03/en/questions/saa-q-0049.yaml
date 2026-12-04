@@ -1,0 +1,31 @@
+id: saa-q-0049
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web app's database password must rotate automatically every 30 days."
+question: "Which service fits?"
+options:
+  - { id: a, text: "AWS Secrets Manager with rotation enabled" }
+  - { id: b, text: "An environment variable on EC2" }
+  - { id: c, text: "An S3 object holding the password" }
+  - { id: d, text: "CloudFront" }
+answer: [a]
+explanation:
+  correct: "Secrets Manager stores secrets and can rotate them on a schedule."
+  wrong:
+    b: "No rotation."
+    c: "Not a secrets store."
+    d: "Unrelated."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+    title: "What is AWS Secrets Manager?"
+    checked: 2026-11-24
+    expect: ["secrets manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

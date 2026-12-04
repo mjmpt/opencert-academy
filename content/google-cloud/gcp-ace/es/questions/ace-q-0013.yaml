@@ -1,0 +1,16 @@
+id: ace-q-0013
+exam: gcp-ace
+lang: es
+scenario: "Un sistema de pagos necesita una base de datos relacional con coherencia fuerte entre regiones de varios continentes y escalado horizontal."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner es una base de datos relacional distribuida globalmente, con coherencia fuerte y escalado horizontal."
+  wrong:
+    b: "Cloud SQL es regional y escala verticalmente."
+    c: "No es relacional."
+    d: "Es una base de datos de documentos."

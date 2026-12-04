@@ -1,0 +1,16 @@
+id: az900-q-0083
+exam: az-900
+lang: zh-hans
+scenario: "在 IaaS 下，虚拟机的操作系统需要安全补丁。"
+question: "谁来应用该补丁？"
+options:
+  - { id: a, text: "Microsoft" }
+  - { id: b, text: "硬件供应商" }
+  - { id: c, text: "客户" }
+  - { id: d, text: "不需要，所有虚拟机都会自动打补丁" }
+explanation:
+  correct: "在 IaaS 中，客户负责客操作系统。"
+  wrong:
+    a: "在 IaaS 中，Microsoft 管理硬件，但不管理客操作系统。"
+    b: "不涉及。"
+    d: "在 IaaS 中默认不会这样。"

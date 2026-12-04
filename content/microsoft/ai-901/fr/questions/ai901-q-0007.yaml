@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: fr
+scenario: "Une banque européenne exige que le traitement des modèles reste dans l'UE, tout en bénéficiant de la capacité de plusieurs centres de données de Microsoft."
+question: "Quel type de déploiement convient ?"
+options:
+  - { id: a, text: "Déploiement en zone de données pour l'UE" }
+  - { id: b, text: "Déploiement standard mondial" }
+  - { id: c, text: "Déploiement par lots" }
+  - { id: d, text: "N'importe quel déploiement, car les invites ne sont jamais traitées" }
+explanation:
+  correct: "Les déploiements en zone de données maintiennent le traitement dans une zone géographique comme l'UE."
+  wrong:
+    b: "Le mode mondial peut traiter les données dans n'importe quelle région."
+    c: "Le traitement par lots concerne des tâches asynchrones, pas la résidence des données."
+    d: "Les invites sont traitées par le modèle."

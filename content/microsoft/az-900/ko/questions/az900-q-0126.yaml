@@ -1,0 +1,16 @@
+id: az900-q-0126
+exam: az-900
+lang: ko
+scenario: "회사가 사용자 및 그룹을 저장하고 Microsoft 365 및 SaaS 앱에 로그인할 수 있는 클라우드 서비스를 원합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Microsoft Entra ID" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Microsoft Entra ID는 Microsoft의 클라우드 ID 및 액세스 관리 서비스입니다."
+  wrong:
+    b: "비밀 값을 저장합니다."
+    c: "리소스 규칙입니다."
+    d: "이름 확인용입니다."

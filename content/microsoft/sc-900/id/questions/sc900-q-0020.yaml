@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: id
+scenario: "String koneksi basis data ditemukan di repositori kode publik."
+question: "Di mana rahasia seperti ini seharusnya disimpan?"
+options:
+  - { id: a, text: "Dalam file pengaturan aplikasi" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Network security groups" }
+explanation:
+  correct: "Key Vault menyimpan rahasia, kunci, dan sertifikat dengan kontrol akses dan pencatatan log."
+  wrong:
+    a: "Mudah bocor."
+    c: "Layanan akses jarak jauh."
+    d: "Pemfilteran jaringan."

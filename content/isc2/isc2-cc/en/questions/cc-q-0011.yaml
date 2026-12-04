@@ -1,0 +1,31 @@
+id: cc-q-0011
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization requires annual security training for all staff."
+question: "Which category of control is security training?"
+options:
+  - { id: a, text: "Administrative" }
+  - { id: b, text: "Technical" }
+  - { id: c, text: "Physical" }
+  - { id: d, text: "Corrective" }
+answer: [a]
+explanation:
+  correct: "Training is a people and process control, which makes it administrative (managerial)."
+  wrong:
+    b: "Technical controls are enforced by technology."
+    c: "Physical controls protect places and objects."
+    d: "Training is mainly preventive; the category is administrative."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_control
+    title: "Security control (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["security control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

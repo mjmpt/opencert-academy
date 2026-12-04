@@ -1,0 +1,16 @@
+id: az900-q-0126
+exam: az-900
+lang: ja
+scenario: "企業が、ユーザーとグループを保存し、Microsoft 365およびSaaSアプリにサインインさせるためのクラウドサービスを求めています。"
+question: "どのサービスが適合しますか。"
+options:
+  - { id: a, text: "Microsoft Entra ID" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Microsoft Entra IDは、MicrosoftのクラウドIDおよびアクセス管理サービスです。"
+  wrong:
+    b: "シークレットを格納します。"
+    c: "リソースルールです。"
+    d: "名前解決です。"

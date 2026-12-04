@@ -1,0 +1,16 @@
+id: saa-q-0059
+exam: saa-c03
+lang: zh-hant
+scenario: "流量平時應導向主要站點，僅在健康檢查失敗時才切換至待命站點。"
+question: "哪一種 Route 53 路由政策符合此需求？"
+options:
+  - { id: a, text: "加權（Weighted）" }
+  - { id: b, text: "容錯移轉（Failover）" }
+  - { id: c, text: "地理位置（Geolocation）" }
+  - { id: d, text: "多值回應（Multivalue answer）" }
+explanation:
+  correct: "容錯移轉路由會在主要端點不健康時將流量導向次要端點。"
+  wrong:
+    a: "依權重比例分配流量。"
+    c: "依使用者的地理位置進行路由。"
+    d: "回傳多個健康的記錄。"

@@ -1,0 +1,16 @@
+id: cissp-q-0033
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema de control heredado ejecuta un sistema operativo sin soporte y no puede sustituirse durante 18 meses."
+question: "¿Cuál es el MEJOR enfoque mientras tanto?"
+options:
+  - { id: a, text: "Aislarlo, añadir controles compensatorios y monitorización, y documentar la aceptación del riesgo por el propietario" }
+  - { id: b, text: "Mantenerlo en la red de oficina y esperar" }
+  - { id: c, text: "Eliminar todo el registro para ahorrar recursos" }
+  - { id: d, text: "Conectarlo a internet para el soporte del fabricante" }
+explanation:
+  correct: "Los sistemas sin soporte necesitan aislamiento y controles compensatorios, con una aceptación formal del riesgo y con plazo."
+  wrong:
+    b: "Lo expone a ataques."
+    c: "Reduce la detección."
+    d: "Aumenta la exposición."

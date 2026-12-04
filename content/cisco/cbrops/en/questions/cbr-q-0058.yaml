@@ -1,0 +1,31 @@
+id: cbr-q-0058
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOAR case shows: alert received, IP enriched as \"malicious, 12 reports\", user looked up, ticket created, host isolated, analyst notified."
+question: "What does this record tell the analyst?"
+options:
+  - { id: a, text: "That the host is clean" }
+  - { id: b, text: "Which SIEM rule raised the alert and its raw events" }
+  - { id: c, text: "Which playbook actions already ran and what enrichment they added" }
+  - { id: d, text: "That the incident is closed" }
+answer: [c]
+explanation:
+  correct: "SOAR logs show the steps a playbook took, including enrichment and containment, so the analyst does not repeat them."
+  wrong:
+    a: "Isolation suggests the opposite."
+    b: "The SOAR record lists playbook steps; raw events are in the SIEM."
+    d: "Notification of an analyst means work continues."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "Security orchestration, automation and response (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["orchestration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0025
+exam: isc2-cissp
+lang: es
+scenario: "Se crea un nuevo conjunto de datos de contratos de clientes."
+question: "¿Quién debe decidir su clasificación?"
+options:
+  - { id: a, text: "El propietario de los datos" }
+  - { id: b, text: "El custodio de los datos" }
+  - { id: c, text: "La mesa de ayuda" }
+  - { id: d, text: "Cualquier usuario que acceda a ellos" }
+explanation:
+  correct: "El propietario de los datos, un rol de negocio responsable de ellos, fija su clasificación."
+  wrong:
+    b: "Los custodios aplican los controles."
+    c: "No es su función."
+    d: "Los usuarios siguen la clasificación."

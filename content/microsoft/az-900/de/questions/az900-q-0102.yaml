@@ -1,0 +1,17 @@
+id: az900-q-0102
+exam: az-900
+lang: de
+scenario: "Ein Trainer listet die Azure-Hierarchie von oben nach unten auf."
+question: "Welche Reihenfolge ist korrekt?"
+options:
+  - { id: a, text: "Ressourcengruppen, Abonnements, Verwaltungsgruppen, Ressourcen" }
+  - { id: b, text: "Verwaltungsgruppen, Abonnements, Ressourcengruppen, Ressourcen" }
+  - { id: c, text: "Abonnements, Verwaltungsgruppen, Ressourcen, Ressourcengruppen" }
+  - { id: d, text: "Ressourcen, Ressourcengruppen, Verwaltungsgruppen, Abonnements" }
+answer: [b]
+explanation:
+  correct: "Verwaltungsgruppen enthalten Abonnements, Abonnements enthalten Ressourcengruppen, Ressourcengruppen enthalten Ressourcen."
+  wrong:
+    a: "Umgekehrt."
+    c: "Falsche Reihenfolge."
+    d: "Falsche Reihenfolge."

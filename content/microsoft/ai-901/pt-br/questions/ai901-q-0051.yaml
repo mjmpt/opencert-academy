@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: pt-br
+scenario: "Os separadores de um armazém falam códigos de corredor que muitas vezes são mal reconhecidos."
+question: "Qual é a melhoria mais rápida na aplicação do Azure Speech?"
+options:
+  - { id: a, text: "Trocar para análise de imagens" }
+  - { id: b, text: "Acrescentar uma lista de frases com os códigos e termos" }
+  - { id: c, text: "Baixar o volume" }
+  - { id: d, text: "Usar texto para fala" }
+explanation:
+  correct: "As listas de frases melhoram o reconhecimento de palavras específicas."
+  wrong:
+    a: "Modalidade errada."
+    c: "Piora."
+    d: "É saída, não entrada."

@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: zh-hans
+scenario: "一项调查涵盖属于同一次入侵的多起事件，SOC 希望将其整合为一条包含任务、负责人和证据的记录。"
+question: "分析师应使用什么？"
+options:
+  - { id: a, text: "监视列表（Watchlist）" }
+  - { id: b, text: "摘要规则（Summary rule）" }
+  - { id: c, text: "分析规则（Analytics rule）" }
+  - { id: d, text: "案例管理（Case management），将这些事件归组到一个案例中" }
+explanation:
+  correct: "案例管理允许分析师将相关事件链接到一个案例中，并统一跟踪任务、负责人和证据。"
+  wrong:
+    a: "用于存放参考数据。"
+    b: "用于数据聚合。"
+    c: "用于威胁检测。"

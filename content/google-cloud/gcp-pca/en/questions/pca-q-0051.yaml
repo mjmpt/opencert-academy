@@ -1,0 +1,31 @@
+id: pca-q-0051
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Only container images built and scanned by the company pipeline may run on GKE and Cloud Run."
+question: "What enforces this at deploy time?"
+options:
+  - { id: a, text: "Artifact Registry alone" }
+  - { id: b, text: "Binary Authorization with required attestations" }
+  - { id: c, text: "Cloud Armor" }
+  - { id: d, text: "Organization policy on locations" }
+answer: [b]
+explanation:
+  correct: "Binary Authorization admits only images with required attestations."
+  wrong:
+    a: "Stores images but does not block deployment."
+    c: "Web protection."
+    d: "Different control."
+sources:
+  - url: https://cloud.google.com/binary-authorization/docs/overview
+    title: "Binary Authorization overview"
+    checked: 2026-11-24
+    expect: ["binary authorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

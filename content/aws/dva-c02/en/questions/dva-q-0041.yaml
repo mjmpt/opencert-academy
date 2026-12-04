@@ -1,0 +1,31 @@
+id: dva-q-0041
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to turn a new checkout feature on gradually for all users and roll it back automatically if errors rise, without a code deployment."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Parameter Store Standard tier" }
+  - { id: b, text: "Lambda environment variables" }
+  - { id: c, text: "CloudFormation parameters" }
+  - { id: d, text: "AWS AppConfig feature flags with a deployment strategy and a CloudWatch alarm" }
+answer: [d]
+explanation:
+  correct: "AppConfig deploys configuration and feature flags with deployment strategies, validation and alarm-based rollback."
+  wrong:
+    a: "Stores values but has no gradual rollout or alarm rollback."
+    b: "Changing them is a configuration deployment of the function."
+    c: "Need a stack update."
+sources:
+  - url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+    title: "What is AWS AppConfig?"
+    checked: 2026-11-24
+    expect: ["feature flag", "rollback"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

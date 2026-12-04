@@ -1,0 +1,16 @@
+id: dva-q-0004
+exam: dva-c02
+lang: pt-br
+scenario: "Uma aplicação chama o DynamoDB pelo SDK da AWS. Durante um pico de tráfego, algumas chamadas falham com erros de limitação de taxa (throttling)."
+question: "O que o código deve fazer com esses erros?"
+options:
+  - { id: a, text: "Tentar de novo imediatamente em um laço apertado até dar certo" }
+  - { id: b, text: "Tratá-los como falhas permanentes e descartar a requisição" }
+  - { id: c, text: "Trocar de Região da AWS a cada erro" }
+  - { id: d, text: "Tentar de novo com backoff exponencial e jitter, como fazem os modos de retry do SDK" }
+explanation:
+  correct: "Erros de throttling podem ser repetidos. O backoff exponencial com jitter espalha as novas tentativas, e os modos de retry standard e adaptive do SDK implementam isso."
+  wrong:
+    a: "Piora a limitação ao aumentar a carga."
+    b: "Throttling é transitório; descartar perde o trabalho."
+    c: "Adiciona complexidade e não resolve a causa."

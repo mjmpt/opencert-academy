@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: zh-hant
+scenario: "講師說明某些控制措施的一部分由 AWS 負責，另一部分則由客戶負責。"
+question: "下列哪一項控制措施屬於共同責任的範例？"
+options:
+  - { id: a, text: "資料中心的實體安全" }
+  - { id: b, text: "修補程式管理" }
+  - { id: c, text: "客戶資料分類" }
+  - { id: d, text: "損壞磁碟的銷毀" }
+explanation:
+  correct: "在修補程式管理中，AWS 負責修補基礎設施，客戶則負責修補其客體作業系統與應用程式。"
+  wrong:
+    a: "這完全由 AWS 負責。"
+    c: "這完全由客戶負責。"
+    d: "這屬於 AWS 基礎設施責任的一部分。"

@@ -1,0 +1,31 @@
+id: netp-q-0066
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Logs from 200 devices must be collected in one place and kept after device reboots."
+question: "Which protocol do devices use to send them?"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "DHCP" }
+  - { id: d, text: "SMTP" }
+answer: [b]
+explanation:
+  correct: "Syslog sends log messages with facility and severity to a central server."
+  wrong:
+    a: "Time."
+    c: "Addressing."
+    d: "Email."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol"
+    checked: 2026-11-24
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

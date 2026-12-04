@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: zh-hant
+scenario: "每筆信用卡交易都必須在付款後數秒內完成詐欺評分，來源串流每秒可達數千筆。"
+question: "哪一項擷取服務最適合？"
+options:
+  - { id: a, text: "每晚執行的 Data Factory 管線" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "Azure Event Hubs，並將資料送入串流處理引擎" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Event Hubs 可擷取大量事件串流，串流處理器則能以接近即時的方式讀取這些資料。"
+  wrong:
+    a: "這是批次處理，無法在數秒內完成。"
+    b: "它沒有串流分析功能。"
+    d: "這是檔案儲存。"

@@ -1,0 +1,16 @@
+id: aif-q-0050
+exam: aif-c01
+lang: ko
+scenario: "여행사 어시스턴트는 몇 주 간격으로 나뉜 별도의 대화에서도, 한 고객이 통로 쪽 좌석을 선호한다는 사실을 기억해야 합니다."
+question: "어떤 기능이 필요합니까?"
+options:
+  - { id: a, text: "단기 메모리(Short-term memory)" }
+  - { id: b, text: "더 큰 컨텍스트 윈도우만 사용" }
+  - { id: c, text: "AgentCore Memory의 장기 메모리 같은 장기 메모리(Long-term memory)" }
+  - { id: d, text: "배치 추론(Batch inference)" }
+explanation:
+  correct: "장기 메모리는 세션을 넘어 핵심 사실과 선호를 추출해 보관합니다. AgentCore Memory는 단기 메모리와 장기 메모리를 모두 제공합니다."
+  wrong:
+    a: "단기 메모리는 한 세션 안의 맥락을 유지합니다."
+    b: "컨텍스트 윈도우는 한 요청을 담당하며, 세션 사이에 유지되지 않습니다."
+    d: "배치 추론은 가격 책정과 처리 방식이며, 메모리가 아닙니다."

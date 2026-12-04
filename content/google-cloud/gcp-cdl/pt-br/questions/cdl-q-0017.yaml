@@ -1,0 +1,16 @@
+id: cdl-q-0017
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um banco substitui centenas de regras antifraude escritas à mão por um sistema que aprende padrões a partir de transações passadas."
+question: "Que tecnologia é essa?"
+options:
+  - { id: a, text: "Business intelligence" }
+  - { id: b, text: "Data warehouse" }
+  - { id: c, text: "Sistema especialista baseado em regras" }
+  - { id: d, text: "Machine learning" }
+explanation:
+  correct: "O machine learning aprende padrões a partir dos dados em vez de seguir regras fixas, e é assim que substitui ou simplifica sistemas baseados em regras."
+  wrong:
+    a: "BI faz relatórios sobre dados; não aprende padrões para decidir."
+    b: "Um warehouse guarda dados."
+    c: "É justamente o que está sendo substituído."

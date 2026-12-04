@@ -1,0 +1,16 @@
+id: saa-q-0076
+exam: saa-c03
+lang: ko
+scenario: "개발용 Aurora 데이터베이스가 하루 몇 시간 동안만 가변적인 부하로 사용됩니다."
+question: "비용을 절감하는 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "더 큰 프로비저닝 인스턴스" }
+  - { id: b, text: "두 개의 복제본이 있는 다중 AZ" }
+  - { id: c, text: "3년 Reserved Instances" }
+  - { id: d, text: "낮은 최소 용량을 설정한 Aurora Serverless v2" }
+explanation:
+  correct: "Aurora Serverless v2는 수요에 따라 용량을 자동으로 조정합니다."
+  wrong:
+    a: "비용이 더 높습니다."
+    b: "비용이 더 많이 듭니다."
+    c: "안정적인 사용을 위한 옵션입니다."

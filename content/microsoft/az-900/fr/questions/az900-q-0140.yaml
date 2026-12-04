@@ -1,0 +1,16 @@
+id: az900-q-0140
+exam: az-900
+lang: fr
+scenario: "Une entreprise exécute des charges de travail dans Azure, AWS et dans son propre centre de données, et souhaite une vue unifiée de sa posture de sécurité."
+question: "Quelle affirmation est vraie concernant Defender for Cloud ?"
+options:
+  - { id: a, text: "Il fonctionne uniquement dans Azure" }
+  - { id: b, text: "Il peut couvrir des machines Azure, AWS, Google Cloud et locales" }
+  - { id: c, text: "Il exige le déplacement de toutes les charges de travail vers Azure" }
+  - { id: d, text: "Il surveille uniquement les coûts" }
+explanation:
+  correct: "Defender for Cloud prend en charge les ressources multicloud et hybrides, notamment via Azure Arc."
+  wrong:
+    a: "Il se connecte également à d'autres clouds."
+    c: "Non."
+    d: "C'est un service de sécurité."

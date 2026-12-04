@@ -1,0 +1,16 @@
+id: cissp-q-0072
+exam: isc2-cissp
+lang: zh-hans
+scenario: "管理员每个月只需要几次域管理员权限。"
+question: "最佳的做法是什么？"
+options:
+  - { id: a, text: "为所有管理员永久授予域管理员权限" }
+  - { id: b, text: "通过特权访问管理，按需临时提升权限，并进行审批和记录" }
+  - { id: c, text: "共用一个域管理员密码" }
+  - { id: d, text: "使用域管理员账户收发电子邮件" }
+explanation:
+  correct: "即时访问只在需要时授予权限，并记录权限的使用情况。"
+  wrong:
+    a: "长期持有的权限过多。"
+    c: "无法追溯责任。"
+    d: "会增加暴露风险。"

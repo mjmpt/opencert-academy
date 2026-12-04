@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: id
+scenario: "Dewan direksi melihat skor kepatuhan sebesar 78% di Compliance Manager."
+question: "Apa arti dari skor tersebut?"
+options:
+  - { id: a, text: "Organisasi telah disertifikasi patuh terhadap regulasi" }
+  - { id: b, text: "Skor ini mengukur kemajuan dalam menyelesaikan tindakan peningkatan" }
+  - { id: c, text: "78% pengguna telah menyelesaikan pelatihan" }
+  - { id: d, text: "78% perangkat berada dalam kondisi sehat" }
+explanation:
+  correct: "Skor kepatuhan mencerminkan kemajuan pada tindakan peningkatan, diberi bobot menurut jenis; skor ini tidak menjamin kepatuhan hukum."
+  wrong:
+    a: "Skor bukanlah sebuah sertifikasi."
+    c: "Bukan hal yang diukur."
+    d: "Itu akan menjadi metrik perangkat."

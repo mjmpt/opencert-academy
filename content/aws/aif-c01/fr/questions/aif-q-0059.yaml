@@ -1,0 +1,16 @@
+id: aif-q-0059
+exam: aif-c01
+lang: fr
+scenario: "Chaque requête envoyée à un assistant commence par le même prompt système et guide produit de 4 000 tokens, suivis d'une courte question de l'utilisateur. Le coût et la latence sont trop élevés."
+question: "Quelle fonctionnalité réduit les deux pour la partie répétée ?"
+options:
+  - { id: a, text: "L'augmentation du nombre maximal de tokens (max tokens)" }
+  - { id: b, text: "La mise en cache de prompts (prompt caching) avec un point de contrôle de cache après le préfixe statique" }
+  - { id: c, text: "L'augmentation de top P" }
+  - { id: d, text: "Le déplacement de la question de l'utilisateur au début du prompt" }
+explanation:
+  correct: "La mise en cache de prompts réutilise un préfixe de prompt stable d'une requête à l'autre, ce qui réduit le coût des tokens d'entrée et la latence ; le contenu statique doit être placé en premier."
+  wrong:
+    a: "Cela autorise des sorties plus longues et augmente le coût."
+    c: "Top P modifie la sélection des tokens, et non le coût de traitement en entrée."
+    d: "Placer le contenu variable en premier empêche la réutilisation du préfixe."

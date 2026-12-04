@@ -1,0 +1,16 @@
+id: dva-q-0063
+exam: dva-c02
+lang: pt-br
+scenario: "Um ambiente do Elastic Beanstalk com quatro instâncias precisa ser implantado sem tempo de inatividade e sem reduzir a capacidade, com o menor custo extra."
+question: "Qual política de implantação se encaixa?"
+options:
+  - { id: a, text: "Rolling with additional batch" }
+  - { id: b, text: "All at once" }
+  - { id: c, text: "Rolling" }
+  - { id: d, text: "Immutable" }
+explanation:
+  correct: "Rolling with additional batch lança um lote extra, para que a capacidade total continue disponível durante a atualização em rolling."
+  wrong:
+    b: "Causa tempo de inatividade."
+    c: "Reduz a capacidade durante a implantação."
+    d: "Mantém a capacidade, mas lança um conjunto completo de novas instâncias, o que custa mais."

@@ -1,0 +1,16 @@
+id: saa-q-0024
+exam: saa-c03
+lang: ko
+scenario: "EC2의 중요 데이터베이스에 매우 높고 일관된 IOPS와 가장 높은 수준의 EBS 내구성이 필요합니다."
+question: "어떤 EBS 볼륨 유형이 적합합니까?"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+explanation:
+  correct: "io2 Block Express는 중요 데이터베이스를 위해 가장 높은 프로비저닝된 IOPS와 내구성을 제공합니다."
+  wrong:
+    a: "Throughput HDD는 순차 워크로드용입니다."
+    b: "Cold HDD는 액세스 빈도가 낮은 데이터용입니다."
+    c: "범용 SSD로 우수하지만 가장 높은 IOPS 및 내구성 계층은 아닙니다."

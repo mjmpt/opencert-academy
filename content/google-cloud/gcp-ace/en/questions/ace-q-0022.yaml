@@ -1,0 +1,31 @@
+id: ace-q-0022
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer works on two projects and keeps running commands against the wrong one."
+question: "What helps most?"
+options:
+  - { id: a, text: "Creating a new Google account" }
+  - { id: b, text: "Separate gcloud configurations per project with their own default project and region" }
+  - { id: c, text: "Disabling the Compute Engine API in one project" }
+  - { id: d, text: "Using only the console" }
+answer: [b]
+explanation:
+  correct: "gcloud configurations store defaults such as project and region and can be switched explicitly."
+  wrong:
+    a: "Unnecessary."
+    c: "Breaks work."
+    d: "Avoids, but does not solve, the CLI issue."
+sources:
+  - url: https://cloud.google.com/sdk/gcloud
+    title: "gcloud CLI overview"
+    checked: 2026-11-22
+    expect: ["gcloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

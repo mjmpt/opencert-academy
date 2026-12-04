@@ -1,0 +1,16 @@
+id: cissp-q-0059
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen möchte, dass nur richtlinienkonforme, authentifizierte Geräte dem kabelgebundenen Netzwerk beitreten dürfen, während andere in ein Quarantäne-VLAN geleitet werden."
+question: "Welche Technologie passt hierzu?"
+options:
+  - { id: a, text: "Eine Web Application Firewall" }
+  - { id: b, text: "Network Access Control (NAC) mit 802.1X" }
+  - { id: c, text: "Ein Content Delivery Network" }
+  - { id: d, text: "Ein Honeypot" }
+explanation:
+  correct: "NAC authentifiziert Geräte und prüft deren Zustand, bevor Zugriff gewährt wird."
+  wrong:
+    a: "Schützt Webanwendungen."
+    c: "Verteilt Inhalte."
+    d: "Ein Täuschungssystem."

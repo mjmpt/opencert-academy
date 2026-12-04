@@ -1,0 +1,16 @@
+id: clf-q-0031
+exam: clf-c02
+lang: de
+scenario: "Ein Video-Encoding-Job läuft jede Nacht mehrere Stunden lang und wird durch die CPU-Geschwindigkeit begrenzt."
+question: "Welche EC2-Instanzfamilie passt am besten dazu?"
+options:
+  - { id: a, text: "Memory optimized" }
+  - { id: b, text: "Storage optimized" }
+  - { id: c, text: "General purpose" }
+  - { id: d, text: "Compute optimized" }
+explanation:
+  correct: "Compute optimized-Instanzen bieten leistungsstarke Prozessoren für CPU-intensive Aufgaben wie Stapelverarbeitung und Medienkodierung."
+  wrong:
+    a: "Memory optimized-Instanzen eignen sich für große Datensätze im Arbeitsspeicher."
+    b: "Storage optimized-Instanzen eignen sich für hohe lokale Datenträger-I/O."
+    c: "General purpose-Instanzen bieten ausgewogene Ressourcen und sind für einen CPU-begrenzten Job nicht optimal."

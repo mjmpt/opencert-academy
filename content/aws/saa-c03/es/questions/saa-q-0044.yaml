@@ -1,0 +1,16 @@
+id: saa-q-0044
+exam: saa-c03
+lang: es
+scenario: "Una base de datos relacional tiene mucha actividad en horario laboral y queda casi inactiva de noche y los fines de semana."
+question: "¿Qué opción reduce el costo y escala automáticamente con la carga?"
+options:
+  - { id: a, text: "Una instancia aprovisionada más grande con reserva de 3 años" }
+  - { id: b, text: "RDS Multi-AZ" }
+  - { id: c, text: "Amazon Aurora Serverless v2" }
+  - { id: d, text: "Ejecutar la base de datos en instancias Spot" }
+explanation:
+  correct: "Aurora Serverless v2 ajusta la capacidad en pequeños incrementos según la demanda y reduce el costo en los períodos inactivos."
+  wrong:
+    a: "Paga la capacidad ociosa."
+    b: "Añade disponibilidad y aumenta el costo."
+    d: "Las interrupciones no sirven para una base de datos principal."

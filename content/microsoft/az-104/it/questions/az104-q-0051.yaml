@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: it
+scenario: "Un team deve eseguire il backup di Azure Blobs e Azure Disks con Azure Backup."
+question: "Quale tipo di vault viene utilizzato per questi carichi di lavoro?"
+options:
+  - { id: a, text: "Backup vault" }
+  - { id: b, text: "Solo Recovery Services vault" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "Account di archiviazione" }
+explanation:
+  correct: "I Backup vault supportano carichi di lavoro più recenti come Azure Blobs, Azure Disks e Azure Database for PostgreSQL."
+  wrong:
+    b: "Usato per VM, file e SQL in VM; blob e dischi usano i Backup vault."
+    c: "Archivia i segreti."
+    d: "Non è un vault di backup."

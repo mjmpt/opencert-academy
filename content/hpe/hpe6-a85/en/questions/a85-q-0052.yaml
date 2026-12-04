@@ -1,0 +1,31 @@
+id: a85-q-0052
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Validation must show that students cannot reach staff servers."
+question: "Which test fits?"
+options:
+  - { id: a, text: "From a client in the student role, try to reach a staff server and confirm it is blocked" }
+  - { id: b, text: "Ping the internet from a staff laptop" }
+  - { id: c, text: "Check PoE usage" }
+  - { id: d, text: "Count SSIDs" }
+answer: [a]
+explanation:
+  correct: "Policy validation tests access from each role against the design."
+  wrong:
+    b: "Wrong direction."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

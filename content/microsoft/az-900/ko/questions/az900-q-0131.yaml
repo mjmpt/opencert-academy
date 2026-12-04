@@ -1,0 +1,17 @@
+id: az900-q-0131
+exam: az-900
+lang: ko
+scenario: "사내 네트워크 외부에서의 로그인은 MFA가 필수여야 하지만, 내부에서의 로그인은 필수가 아니어야 합니다."
+question: "이 결정을 내리는 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Conditional Access" }
+  - { id: d, text: "스토리지 방화벽" }
+answer: [c]
+explanation:
+  correct: "조건부 액세스는 위치와 같은 신호를 사용하여 MFA를 요구하거나 차단합니다."
+  wrong:
+    a: "리소스를 관리합니다."
+    b: "리소스 상태를 나타냅니다."
+    d: "스토리지 보호용입니다."

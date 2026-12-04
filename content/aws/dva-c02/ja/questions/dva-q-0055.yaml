@@ -1,0 +1,16 @@
+id: dva-q-0055
+exam: dva-c02
+lang: ja
+scenario: "CodeDeploy による Lambda のデプロイでは、顧客がトラフィックを受ける前に、テストイベントで新しいバージョンを呼び出し、結果が誤っていればデプロイを停止しなければなりません。"
+question: "このチェックはどこで実行すべきですか。"
+options:
+  - { id: a, text: "Succeeded または Failed を報告する BeforeAllowTraffic のフック関数の中" }
+  - { id: b, text: "AfterAllowTraffic のフックの中" }
+  - { id: c, text: "CodeBuild の install フェーズの中" }
+  - { id: d, text: "ApplicationStart のフックの中" }
+explanation:
+  correct: "BeforeAllowTraffic は、トラフィックが新しいバージョンに移る前に実行されます。フックは PutLifecycleEventHookExecutionStatus を呼び出さなければなりません。"
+  wrong:
+    b: "すべてのトラフィックが切り替わった後に実行されます。"
+    c: "デプロイの前に実行され、デプロイされたバージョンがありません。"
+    d: "そのフックは EC2 とオンプレミスのデプロイ向けです。"

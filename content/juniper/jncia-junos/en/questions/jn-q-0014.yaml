@@ -1,0 +1,31 @@
+id: jn-q-0014
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Where is an IPv4 address configured on a Junos Ethernet interface?"
+question: "Choose the correct hierarchy."
+options:
+  - { id: a, text: "Directly under interfaces ge-0/0/0" }
+  - { id: b, text: "Under routing-options" }
+  - { id: c, text: "Under system services" }
+  - { id: d, text: "Under interfaces ge-0/0/0 unit 0 family inet address" }
+answer: [d]
+explanation:
+  correct: "Logical properties, including addresses, are configured on a unit within a protocol family."
+  wrong:
+    a: "Addresses go on a logical unit."
+    b: "That holds static routes and routing settings."
+    c: "That holds services such as SSH."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-fundamentals/topics/topic-map/logical-interfaces.html
+    title: "Logical interfaces (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0035
+exam: aif-c01
+lang: fr
+scenario: "Un agent d'IA peut mettre à jour le statut d'une réclamation via une API interne. L'équipe de sécurité veut qu'il n'agisse qu'avec des permissions limitées à l'utilisateur qu'il sert, et avec des identifiants auditables."
+question: "Quelle capacité AWS répond à l'identité des agents et à leur accès aux outils ?"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "Transformation par lots SageMaker" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AgentCore Identity gère les identités et les identifiants des agents, ainsi que leur accès aux outils et aux services."
+  wrong:
+    b: "Translate est un service de traduction linguistique."
+    c: "Cette option exécute une inférence hors ligne."
+    d: "Artifact fournit des documents de conformité."

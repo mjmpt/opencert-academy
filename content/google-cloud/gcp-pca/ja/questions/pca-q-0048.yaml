@@ -1,0 +1,16 @@
+id: pca-q-0048
+exam: gcp-pca
+lang: ja
+scenario: "顧客は、会社が管理する鍵を取り消すことで、そのデータを読めなくできることを求めています。"
+question: "何を使うべきですか。"
+options:
+  - { id: a, text: "Googleが管理するデフォルトの暗号化のみ" }
+  - { id: b, text: "コードに鍵を置いたクライアント側の暗号化" }
+  - { id: c, text: "Secret Manager" }
+  - { id: d, text: "Cloud KMSの顧客管理の暗号鍵" }
+explanation:
+  correct: "CMEKを使うと、顧客が鍵を無効化または破棄でき、保護されたデータを読めなくできます。"
+  wrong:
+    a: "顧客による鍵の管理ができません。"
+    b: "鍵の扱いが安全ではありません。"
+    c: "保存するのはシークレットであり、サービスのデータ暗号化の鍵ではありません。"

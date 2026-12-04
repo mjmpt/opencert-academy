@@ -1,0 +1,16 @@
+id: netp-q-0014
+exam: netplus
+lang: es
+scenario: "Las instancias privadas en la nube necesitan descargar actualizaciones desde internet sin aceptar conexiones entrantes desde ahí."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Una puerta de enlace de internet con IP públicas en cada instancia" }
+  - { id: b, text: "Una puerta de enlace VPN" }
+  - { id: c, text: "Una puerta de enlace NAT para el tráfico de salida" }
+  - { id: d, text: "Un balanceador de carga" }
+explanation:
+  correct: "Las puertas de enlace NAT permiten que las instancias privadas inicien conexiones de salida y bloquean el tráfico entrante no solicitado."
+  wrong:
+    a: "Expone las instancias."
+    b: "Se conecta a otras redes de forma privada."
+    d: "Sirve para distribuir el tráfico entrante."

@@ -1,0 +1,31 @@
+id: sc900-q-0011
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The help desk spends hours resetting forgotten passwords."
+question: "Which feature lets users reset their own passwords after verifying their identity?"
+options:
+  - { id: a, text: "Self-service password reset (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+answer: [a]
+explanation:
+  correct: "SSPR lets users reset their password or clear an account lockout using registered verification methods."
+  wrong:
+    b: "Manages privileged roles."
+    c: "A SIEM."
+    d: "Tracks compliance."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks
+    title: "How self-service password reset works (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["self-service password reset"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

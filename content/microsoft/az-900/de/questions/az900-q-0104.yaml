@@ -1,0 +1,17 @@
+id: az900-q-0104
+exam: az-900
+lang: de
+scenario: "Ein Team moechte eine Anwendung samt Abhaengigkeiten verpacken und auf einem Laptop sowie in Azure auf dieselbe Weise ausfuehren, wobei der Start in Sekunden erfolgen soll."
+question: "Welcher Computetyp passt?"
+options:
+  - { id: a, text: "Eine vollstaendige virtuelle Maschine" }
+  - { id: b, text: "Ein physischer Server" }
+  - { id: c, text: "Container" }
+  - { id: d, text: "Azure Virtual Desktop" }
+answer: [c]
+explanation:
+  correct: "Container verpacken eine Anwendung und ihre Abhaengigkeiten, sind leichtgewichtiger und starten schnell."
+  wrong:
+    a: "Langsam beim Start und schwerer."
+    b: "Nicht portabel."
+    d: "Ein Desktop-Dienst."

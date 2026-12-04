@@ -1,0 +1,16 @@
+id: netp-q-0025
+exam: netplus
+lang: de
+scenario: "Ein Rechenzentrum verwendet ein Design, bei dem jeder Leaf-Switch mit jedem Spine-Switch verbunden ist."
+question: "Welche Architektur ist das?"
+options:
+  - { id: a, text: "Spine-and-Leaf" }
+  - { id: b, text: "Dreistufige Architektur aus Core, Distribution und Access" }
+  - { id: c, text: "Bus" }
+  - { id: d, text: "Ring" }
+explanation:
+  correct: "Bei Spine-and-Leaf ist jeder Leaf mit jedem Spine verbunden, was eine vorhersagbare Ost-West-Latenz ergibt."
+  wrong:
+    b: "Hierarchisch, kein vollständiges Leaf-to-Spine-Mesh."
+    c: "Veraltetes geteiltes Medium."
+    d: "Geräte sind in einer Schleife verbunden."

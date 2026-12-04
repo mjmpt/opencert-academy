@@ -1,0 +1,31 @@
+id: cbr-q-0095
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst runs tools over a 500 GB image to filter out known system files and carve deleted documents, before drawing any conclusions."
+question: "Which forensic phase is this?"
+options:
+  - { id: a, text: "Collection" }
+  - { id: b, text: "Reporting" }
+  - { id: c, text: "Examination" }
+  - { id: d, text: "Analysis" }
+answer: [c]
+explanation:
+  correct: "Examination processes collected data to extract what is relevant. Analysis then interprets it."
+  wrong:
+    a: "The data was already acquired."
+    b: "No findings are presented yet."
+    d: "Analysis draws conclusions from examined data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

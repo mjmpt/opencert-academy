@@ -1,0 +1,16 @@
+id: aplus-q-0076
+exam: aplus
+lang: de
+scenario: "Ein Telefon lädt nur, wenn das Kabel in einem bestimmten Winkel gehalten wird."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Ein defekter Akku" }
+  - { id: b, text: "Ein Softwarefehler" }
+  - { id: c, text: "Fussel im Anschluss oder ein verschlissenes Kabel" }
+  - { id: d, text: "Falscher APN" }
+explanation:
+  correct: "Verschmutzungen und abgenutzte Kabel führen zu schlechten Verbindungen."
+  wrong:
+    a: "Wäre nicht vom Winkel abhängig."
+    b: "Unwahrscheinlich."
+    d: "Einstellung für mobile Daten."

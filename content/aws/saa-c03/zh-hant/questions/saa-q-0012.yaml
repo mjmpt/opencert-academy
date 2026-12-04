@@ -1,0 +1,16 @@
+id: saa-q-0012
+exam: saa-c03
+lang: zh-hant
+scenario: "一家公司希望防止任何人意外將其帳戶中的任何 S3 儲存貯體設為公開。"
+question: "應該啟用什麼？"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "跨區域複寫" }
+  - { id: d, text: "帳戶層級的 S3 Block Public Access" }
+explanation:
+  correct: "帳戶層級的 Block Public Access 設定會覆寫任何可能授予公開存取權限的儲存貯體原則與 ACL。"
+  wrong:
+    a: "該功能用於加速傳輸。"
+    b: "該功能用於最佳化儲存成本。"
+    c: "該功能用於複製資料。"

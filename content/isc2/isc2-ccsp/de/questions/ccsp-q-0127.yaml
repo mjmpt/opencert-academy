@@ -1,0 +1,16 @@
+id: ccsp-q-0127
+exam: isc2-ccsp
+lang: de
+scenario: "Während eines Ausfalls ändert ein Engineer eine Firewall-Regel ohne Genehmigung, um den Dienst wiederherzustellen."
+question: "Was sollte der Change-Management-Prozess vorschreiben?"
+options:
+  - { id: a, text: "Nichts, da der Dienst wieder funktioniert" }
+  - { id: b, text: "Die Änderung sofort rückgängig machen" }
+  - { id: c, text: "Den Engineer disziplinarisch belangen" }
+  - { id: d, text: "Die Änderung als Notfalländerung dokumentieren und nachträglich prüfen und genehmigen" }
+explanation:
+  correct: "Verfahren für Notfalländerungen erlauben schnelles Handeln, erfordern aber dennoch Dokumentation und nachträgliche Prüfung."
+  wrong:
+    a: "Lässt die Änderung ungeprüft."
+    b: "Würde den Ausfall erneut verursachen."
+    c: "Der Notfallprozess erlaubt dieses Vorgehen."

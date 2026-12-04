@@ -1,0 +1,16 @@
+id: az900-q-0136
+exam: az-900
+lang: zh-hans
+scenario: "管理员仅在因进行更改而需要它们的那个小时内获得管理员权限。"
+question: "应用了哪个 Zero Trust 原则？"
+options:
+  - { id: a, text: "显式验证" }
+  - { id: b, text: "使用最低权限访问" }
+  - { id: c, text: "假设出现泄露" }
+  - { id: d, text: "基于消费的模型" }
+explanation:
+  correct: "最低权限包括即时 (JIT) 和适度访问。"
+  wrong:
+    a: "关于使用所有信号进行身份验证。"
+    c: "关于限制影响范围和检测威胁。"
+    d: "属于定价模型。"

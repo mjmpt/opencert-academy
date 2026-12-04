@@ -1,0 +1,31 @@
+id: sc200-q-0060
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hunter wants to use Python libraries to cluster sign-in data and enrich IPs, beyond what KQL alone can do."
+question: "Which Sentinel feature fits?"
+options:
+  - { id: a, text: "Workbooks" }
+  - { id: b, text: "Automation rules" }
+  - { id: c, text: "Watchlists" }
+  - { id: d, text: "Jupyter notebooks" }
+answer: [d]
+explanation:
+  correct: "Sentinel notebooks run Python with libraries such as MSTICPy over Sentinel data for advanced hunting and analysis."
+  wrong:
+    a: "Visualization with KQL."
+    b: "Incident handling."
+    c: "Reference data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/notebooks
+    title: "Jupyter notebooks with Microsoft Sentinel hunting (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["notebooks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

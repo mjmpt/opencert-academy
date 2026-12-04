@@ -1,0 +1,19 @@
+id: aif-q-0051
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个聊天机器人语气笃定地引用了一条在公司政策中根本不存在的退货条款。
+question: >
+  这种局限性称为什么？
+options:
+  - { id: a, text: "非确定性（Nondeterminism）" }
+  - { id: b, text: "幻觉（Hallucination）" }
+  - { id: c, text: "欠拟合（Underfitting）" }
+  - { id: d, text: "延迟（Latency）" }
+explanation:
+  correct: >
+    幻觉是指模型生成看似流畅且语气笃定，但缺乏事实或来源依据的虚构内容。
+  wrong:
+    a: "非确定性是指多次运行之间结果存在波动，而此处的问题是凭空编造内容。"
+    c: "欠拟合是指模型过于简单而导致的训练问题。"
+    d: "延迟是指系统的响应时间。"

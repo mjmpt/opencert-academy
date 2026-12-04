@@ -1,0 +1,16 @@
+id: cdl-q-0016
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo de datos tiene muchos trabajos de Apache Spark y quiere ejecutarlos en Google Cloud sin administrar clústeres a mano."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Firestore" }
+  - { id: b, text: "Managed Service for Apache Spark" }
+  - { id: c, text: "Cloud Run functions" }
+  - { id: d, text: "Apigee" }
+explanation:
+  correct: "Managed Service for Apache Spark (antes Dataproc) ejecuta cargas de Spark en clústeres administrados o en modo serverless."
+  wrong:
+    a: "Firestore es una base de datos de documentos."
+    c: "Las funciones ejecutan código pequeño ante eventos, no trabajos de Spark."
+    d: "Apigee gestiona API."

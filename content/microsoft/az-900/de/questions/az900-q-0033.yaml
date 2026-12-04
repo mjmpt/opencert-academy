@@ -1,0 +1,23 @@
+id: az900-q-0033
+exam: az-900
+lang: de
+scenario: >
+  Ein Team baut jedes Quartal eine Testumgebung manuell auf, und jede Kopie weicht
+  etwas von der Produktion ab. Sie möchten die Umgebung in einer Datei beschreiben,
+  die in der Versionskontrolle gespeichert ist, und diese jedes Mal auf dieselbe Weise
+  bereitstellen.
+question: >
+  Was sollten Sie verwenden?
+options:
+  - { id: a, text: "ARM-Vorlagen oder Bicep-Dateien (Infrastructure as Code)" }
+  - { id: b, text: "Ressourcensperren" }
+  - { id: c, text: "Azure Advisor-Empfehlungen" }
+  - { id: d, text: "Tags auf jeder Ressource" }
+explanation:
+  correct: >
+    ARM-Vorlagen und Bicep deklarieren die gewünschten Ressourcen in einer Datei.
+    Azure Resource Manager stellt sie auf konsistente und wiederholbare Weise bereit.
+  wrong:
+    b: Sperren verhindern das Löschen oder Ändern. Sie erstellen keine Umgebungen.
+    c: Advisor schlägt Verbesserungen für vorhandene Ressourcen vor; es stellt nichts bereit.
+    d: Tags kennzeichnen Ressourcen für Kosten und Organisation. Sie beschreiben oder bereitstellen keine Infrastruktur.

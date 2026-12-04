@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: zh-hans
+scenario: "一个分类提示对支持邮件给出的类别不一致。"
+question: "哪种提示改进最可能有帮助？"
+options:
+  - { id: a, text: "提高 temperature" }
+  - { id: b, text: "删除输出格式说明" }
+  - { id: c, text: "把说明缩短为一个词" }
+  - { id: d, text: "添加几封带标签的示例邮件和必需的输出格式" }
+explanation:
+  correct: "少样本示例和明确的格式可以准确地向模型展示期望的结果。"
+  wrong:
+    a: "会增加变化。"
+    b: "会让输出更不一致。"
+    c: "指导更少。"

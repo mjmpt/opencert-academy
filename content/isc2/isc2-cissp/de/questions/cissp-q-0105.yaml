@@ -1,0 +1,16 @@
+id: cissp-q-0105
+exam: isc2-cissp
+lang: de
+scenario: "Ein E-Commerce-Unternehmen darf höchstens 15 Minuten an Bestellungen verlieren."
+question: "Welchen Zielwert definiert dies?"
+options:
+  - { id: a, text: "Recovery Time Objective (RTO)" }
+  - { id: b, text: "Recovery Point Objective (RPO)" }
+  - { id: c, text: "Maximum Tolerable Downtime (MTD)" }
+  - { id: d, text: "Mean Time Between Failures (MTBF)" }
+explanation:
+  correct: "Das RPO ist der maximal akzeptable Datenverlust, gemessen in Zeit."
+  wrong:
+    a: "Dieser Wert betrifft die Zeit bis zur Wiederherstellung."
+    c: "Dieser Wert betrifft die Ausfalldauer."
+    d: "Eine Zuverlässigkeitskennzahl."

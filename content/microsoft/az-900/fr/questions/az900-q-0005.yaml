@@ -1,0 +1,19 @@
+id: az900-q-0005
+exam: az-900
+lang: fr
+scenario: >
+  Une compagnie d'assurance reçoit des formulaires de réclamation numérisés quelques centaines de fois par jour, à des heures aléatoires. Chaque téléchargement doit déclencher un court script qui extrait le numéro de réclamation. L'équipe ne souhaite pas payer pour un serveur qui reste inactif.
+question: >
+  Quel service Azure doit exécuter le script ?
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "Une machine virtuelle qui s'exécute toute la journée" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: >
+    Azure Functions est un service de calcul sans serveur (serverless). Le code s'exécute en réaction à un événement, tel qu'un nouveau blob, et sur le plan de consommation, vous payez pour les exécutions plutôt que pour des serveurs inactifs.
+  wrong:
+    b: Une machine virtuelle qui s'exécute toute la journée facture la puissance de calcul même lorsqu'aucun formulaire n'arrive.
+    c: Les groupes de machines virtuelles identiques ajoutent et suppriment des machines virtuelles, mais il y a toujours au moins une machine virtuelle à payer et à gérer.
+    d: ExpressRoute est une connexion réseau privée, et non un environnement d'exécution de code.

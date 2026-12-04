@@ -1,0 +1,31 @@
+id: saa-q-0070
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Log files are read often for 30 days, rarely for a year, then deleted."
+question: "What automates storage cost control?"
+options:
+  - { id: a, text: "Manual moves each month" }
+  - { id: b, text: "Versioning" }
+  - { id: c, text: "S3 Lifecycle rules with transitions and expiration" }
+  - { id: d, text: "Cross-Region Replication" }
+answer: [c]
+explanation:
+  correct: "Lifecycle rules move objects between classes and delete them by age."
+  wrong:
+    a: "Error-prone."
+    b: "Keeps old versions."
+    d: "Adds cost."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (Amazon S3)"
+    checked: 2026-11-24
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

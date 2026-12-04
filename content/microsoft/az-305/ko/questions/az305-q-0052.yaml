@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: ko
+scenario: "어떤 온프레미스 서버들이 서로 통신하는지 아무도 모르며, 팀은 서버를 마이그레이션 웨이브로 묶어야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "종속성 분석을 포함한 Azure Migrate 탐색" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "온프레미스용 Network Watcher" }
+  - { id: d, text: "서버 이름으로 추측" }
+explanation:
+  correct: "Azure Migrate는 서버를 탐색하고 종속성을 매핑하므로, 관련 서버를 함께 옮길 수 있습니다."
+  wrong:
+    b: "Azure 리소스에서 작동합니다."
+    c: "Network Watcher는 Azure에서 작동합니다."
+    d: "신뢰할 수 없습니다."

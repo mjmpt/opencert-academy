@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: ko
+scenario: "함수는 Blob 업로드를 처리하며, 프라이빗 엔드포인트를 통해 스토리지 계정에 접근해야 하고, 0으로 축소되어야 합니다."
+question: "어떤 호스팅 요금제가 맞습니까?"
+options:
+  - { id: a, text: "Consumption 요금제" }
+  - { id: b, text: "Flex Consumption 요금제" }
+  - { id: c, text: "최소 크기의 전용 App Service 요금제" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption은 VNet 통합과 0으로 축소를 포함한 이벤트 기반 크기 조정을 지원합니다."
+  wrong:
+    a: "VNet 통합이 없습니다."
+    c: "0으로 축소되지 않습니다."
+    d: "Functions 호스팅 요금제가 아닙니다."

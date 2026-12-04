@@ -1,0 +1,17 @@
+id: sc900-q-0023
+exam: sc-900
+lang: ar
+scenario: "يريد المدير التقني نسبة مئوية واحدة تُظهر مدى التزام بيئة السحابة بتوصيات الأمان."
+question: "ما هي ميزة Defender for Cloud التي توفر ذلك؟"
+options:
+  - { id: a, text: "نقاط الأمان (Secure score)" }
+  - { id: b, text: "نقاط الامتثال (Compliance score)" }
+  - { id: c, text: "خطورة الحادث (Incident severity)" }
+  - { id: d, text: "تصنيف الاحتفاظ (Retention label)" }
+answer: [a]
+explanation:
+  correct: "تلخص نقاط الأمان (Secure score) في Defender for Cloud الوضع الأمني؛ وإصلاح التوصيات يرفع هذه النقاط."
+  wrong:
+    b: "قياس لمدى الامتثال في Purview."
+    c: "ينطبق على التنبيهات."
+    d: "دورة حياة البيانات في Purview."

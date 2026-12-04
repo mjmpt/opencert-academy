@@ -1,0 +1,31 @@
+id: sc200-q-0051
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A query must count failed sign-ins per account over the last day and show only accounts with more than 50 failures."
+question: "Which KQL pattern fits?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+answer: [b]
+explanation:
+  correct: "summarize count() by the account groups the rows, and a following where filters on the aggregated count."
+  wrong:
+    a: "Returns any 50 rows without counting."
+    c: "Sorts; does not count failures."
+    d: "Joins devices; does not count."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language
+    title: "Learn the advanced hunting query language (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["where", "project", "summarize"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

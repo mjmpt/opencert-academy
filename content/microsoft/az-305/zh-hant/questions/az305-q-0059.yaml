@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: zh-hant
+scenario: "網站在兩個區域運行，必須能在數秒內完成容錯移轉，並在邊緣提供 WAF 與快取。"
+question: "哪一項服務適合？"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "單一區域的 Application Gateway" }
+explanation:
+  correct: "Front Door 是全域的第 7 層服務，具備任意播送、快速容錯移轉、快取與 WAF。"
+  wrong:
+    a: "以 DNS 為基礎；容錯移轉取決於 TTL，且沒有 WAF。"
+    b: "屬於區域性的第 4 層服務。"
+    d: "僅限單一區域。"

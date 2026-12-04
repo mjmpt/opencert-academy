@@ -1,0 +1,16 @@
+id: dva-q-0043
+exam: dva-c02
+lang: pt-br
+scenario: "Um modelo do CloudFormation precisa da senha do banco de dados ao criar uma instância do RDS, mas a senha não pode aparecer no modelo nem nos parâmetros da stack."
+question: "O que o modelo deve usar?"
+options:
+  - { id: a, text: "Um parâmetro NoEcho com um valor padrão" }
+  - { id: b, text: "Uma seção Mappings" }
+  - { id: c, text: "Uma referência dinâmica a um segredo do Secrets Manager" }
+  - { id: d, text: "Um valor em Outputs" }
+explanation:
+  correct: "Referências dinâmicas como {{resolve:secretsmanager:...}} fazem o CloudFormation buscar o valor no momento da implantação, sem guardá-lo no modelo."
+  wrong:
+    a: "O valor padrão continua dentro do modelo."
+    b: "Os valores são escritos no modelo."
+    d: "Outputs expõem valores."

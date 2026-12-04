@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: id
+scenario: "Ulasan mengatakan \"Kamarnya bagus tapi sarapannya dingin.\" Hotel ingin mengetahui sentimen untuk kamar dan sarapan secara terpisah."
+question: "Teknik mana yang sesuai?"
+options:
+  - { id: a, text: "Deteksi bahasa" }
+  - { id: b, text: "Ekstraksi frasa kunci saja" }
+  - { id: c, text: "Opinion mining (sentimen berbasis aspek)" }
+  - { id: d, text: "Penerjemahan" }
+explanation:
+  correct: "Opinion mining menghubungkan sentimen dengan aspek tertentu."
+  wrong:
+    a: "Mengidentifikasi bahasa."
+    b: "Topik tanpa sentimen."
+    d: "Mengubah bahasa."

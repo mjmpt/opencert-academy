@@ -1,0 +1,16 @@
+id: cissp-q-0061
+exam: isc2-cissp
+lang: de
+scenario: "Zwei Standorte benötigen einen verschlüsselten Tunnel, der vollständige IP-Pakete zwischen ihren Gateways schützt."
+question: "Welche IPsec-Konfiguration passt?"
+options:
+  - { id: a, text: "ESP im Tunnel-Modus" }
+  - { id: b, text: "AH im Transport-Modus" }
+  - { id: c, text: "AH im Tunnel-Modus" }
+  - { id: d, text: "ESP im Transport-Modus nur zwischen zwei Laptops" }
+explanation:
+  correct: "ESP bietet Vertraulichkeit und Integrität; der Tunnel-Modus kapselt das gesamte Paket zwischen Gateways."
+  wrong:
+    b: "AH bietet keine Vertraulichkeit."
+    c: "Ebenfalls keine Vertraulichkeit."
+    d: "Der Transport-Modus schützt nur die Nutzdaten zwischen zwei Hosts."

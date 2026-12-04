@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: ja
+scenario: "ある企業は12個のAWSアカウントを持ち、12通の別々の請求書を受け取っています。経理部門は請求書を1つにまとめ、使用量の合算によるボリューム割引の恩恵を受けたいと考えています。"
+question: "この企業は何を設定すべきですか。"
+options:
+  - { id: a, text: "一括請求 (Consolidated Billing) を有効にしたAWS Organizations" }
+  - { id: b, text: "各アカウントでのコスト配分タグ" }
+  - { id: c, text: "アカウントごとのAWS Budgets" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "AWS Organizationsの一括請求 (Consolidated Billing) を使うと、すべてのメンバーアカウントの請求が1つにまとまり、使用量を合算してボリューム料金階層を適用できます。"
+  wrong:
+    b: "タグはコストの分類には役立ちますが、請求書を統合しません。"
+    c: "AWS Budgetsは支出に対するアラートを出すものであり、請求書を統合しません。"
+    d: "IAM Identity Centerはサインインを管理するサービスであり、請求管理ではありません。"

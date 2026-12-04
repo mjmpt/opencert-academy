@@ -1,0 +1,16 @@
+id: cdl-q-0013
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa roda MySQL nos próprios servidores e quer ir para um serviço gerenciado com o mesmo motor e pouca indisponibilidade."
+question: "Qual é a abordagem mais adequada?"
+options:
+  - { id: a, text: "Reescrever a aplicação para o Bigtable" }
+  - { id: b, text: "Exportar para arquivos CSV no Cloud Storage" }
+  - { id: c, text: "Instalar MySQL numa VM do Compute Engine e gerenciá-lo" }
+  - { id: d, text: "Migrar para o Cloud SQL for MySQL usando o Database Migration Service" }
+explanation:
+  correct: "O Cloud SQL roda MySQL como serviço gerenciado, e o Database Migration Service move os dados com pouca indisponibilidade."
+  wrong:
+    a: "Trocar para NoSQL é uma reescrita, não uma migração equivalente."
+    b: "Arquivos em armazenamento de objetos não são um banco em funcionamento."
+    c: "Isso mantém todo o trabalho de gestão."

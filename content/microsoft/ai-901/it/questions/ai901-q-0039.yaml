@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: it
+scenario: "Le risposte di un modello di chat distribuito si interrompono spesso a metà frase."
+question: "Quale parametro va controllato?"
+options:
+  - { id: a, text: "Temperatura" }
+  - { id: b, text: "Numero massimo di token in output" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "La generazione si interrompe quando si raggiunge il limite massimo di token."
+  wrong:
+    a: "Controlla la casualità."
+    c: "Riduce le ripetizioni."
+    d: "Controlla la selezione dei token."

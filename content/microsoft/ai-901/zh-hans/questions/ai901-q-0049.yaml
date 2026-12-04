@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: zh-hans
+scenario: "一个夜间作业将 3,000 条评论发送到 Azure Language。部分结果返回错误。"
+question: "代码应如何处理？"
+options:
+  - { id: a, text: "检查每个文档的结果是否有错误，并记录或重试这些文档" }
+  - { id: b, text: "认定整个批次失败并丢弃所有结果" }
+  - { id: c, text: "忽略错误" }
+  - { id: d, text: "每条评论发送十次" }
+explanation:
+  correct: "批量调用返回每个文档各自的结果，必须逐一检查。"
+  wrong:
+    b: "浪费了正常的结果。"
+    c: "会在不知不觉中丢失数据。"
+    d: "造成浪费。"

@@ -1,0 +1,16 @@
+id: cdl-q-0054
+exam: gcp-cdl
+lang: es
+scenario: "Una app de transporte compartido debe contar las solicitudes de viaje por distrito cada minuto, a partir de eventos enviados por millones de teléfonos."
+question: "¿Qué par de productos forma el núcleo de este pipeline de streaming?"
+options:
+  - { id: a, text: "Cloud Storage Archive y Looker" }
+  - { id: b, text: "Pub/Sub para ingerir los eventos y Dataflow para procesarlos" }
+  - { id: c, text: "Cloud SQL y Certificate Manager" }
+  - { id: d, text: "Snapshots de Compute Engine y BigQuery Omni" }
+explanation:
+  correct: "Pub/Sub recibe mensajes de eventos a escala y Dataflow los procesa en modo streaming antes de escribir los resultados en un almacén como BigQuery."
+  wrong:
+    a: "Archive es para datos que casi no se leen, no para eventos en vivo."
+    c: "Ninguno de los dos ingiere ni procesa streams."
+    d: "Los snapshots respaldan discos; Omni consulta otras nubes."

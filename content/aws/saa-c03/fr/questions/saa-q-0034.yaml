@@ -1,0 +1,16 @@
+id: saa-q-0034
+exam: saa-c03
+lang: fr
+scenario: "Un siège social envoie plusieurs téraoctets par jour vers AWS et a besoin d'une bande passante et d'une latence constantes. Le chiffrement en transit est également exigé."
+question: "Quelle architecture convient ?"
+options:
+  - { id: a, text: "AWS Direct Connect avec un VPN Site-to-Site par-dessus" }
+  - { id: b, text: "VPN Site-to-Site sur Internet uniquement" }
+  - { id: c, text: "Appairage VPC" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Direct Connect offre une liaison dédiée et constante ; exécuter un VPN IPsec par-dessus ajoute le chiffrement."
+  wrong:
+    b: "Les performances varient selon l'état d'Internet."
+    c: "L'appairage relie des VPC, pas des sites sur site."
+    d: "CloudFront diffuse du contenu aux utilisateurs."

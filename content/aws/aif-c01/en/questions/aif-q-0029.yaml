@@ -1,0 +1,31 @@
+id: aif-q-0029
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hiring model ranks women lower for engineering roles. The training data was ten years of past hiring decisions."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The model's temperature is too high" }
+  - { id: b, text: "The training data reflects historical bias" }
+  - { id: c, text: "The model uses too few tokens" }
+  - { id: d, text: "The endpoint is not serverless" }
+answer: [b]
+explanation:
+  correct: "Models learn patterns in their data. Biased historical decisions produce biased predictions unless the data and outcomes are checked and corrected."
+  wrong:
+    a: "Temperature applies to generation, not this ranking model."
+    c: "Tokens relate to language models."
+    d: "Hosting type does not cause bias."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+    title: "SageMaker Clarify processing jobs (Amazon SageMaker AI)"
+    checked: 2026-11-22
+    expect: ["clarify"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

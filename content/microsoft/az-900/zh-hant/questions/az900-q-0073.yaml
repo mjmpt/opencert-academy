@@ -1,0 +1,16 @@
+id: az900-q-0073
+exam: az-900
+lang: zh-hant
+scenario: "開發人員撰寫了每當檔案存入儲存體時就會調整圖片大小的程式碼，且不想管理任何伺服器。"
+question: "哪一種運算模型適合？"
+options:
+  - { id: a, text: "無伺服器 (Serverless)，例如 Azure Functions" }
+  - { id: b, text: "專用實體伺服器" }
+  - { id: c, text: "虛擬機器的可用性設定組 (Availability set)" }
+  - { id: d, text: "私有雲叢集" }
+explanation:
+  correct: "無伺服器會在事件發生時執行程式碼，無需管理伺服器，並按執行次數計費。"
+  wrong:
+    b: "在閒置時仍需管理與付費。"
+    c: "仍需管理虛擬機器。"
+    d: "笨重且以伺服器為基礎。"

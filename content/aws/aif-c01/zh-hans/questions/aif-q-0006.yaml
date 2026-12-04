@@ -1,0 +1,16 @@
+id: aif-q-0006
+exam: aif-c01
+lang: zh-hans
+scenario: "一家房地产公司希望根据面积、位置和房龄估算房屋的售价。"
+question: "哪种 ML 技术最适合？"
+options:
+  - { id: a, text: "回归" }
+  - { id: b, text: "分类" }
+  - { id: c, text: "聚类" }
+  - { id: d, text: "降维" }
+explanation:
+  correct: "预测连续数值属于回归。"
+  wrong:
+    b: "分类预测的是类别，而不是连续数值。"
+    c: "聚类用于对未标注数据进行分组。"
+    d: "降维用于减少特征数量，而不能预测价格。"

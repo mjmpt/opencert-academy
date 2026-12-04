@@ -1,0 +1,16 @@
+id: cissp-q-0176
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen benötigt einen Ausweichstandort, der innerhalb von Minuten mit aktuellen Daten übernehmen kann. Die Kosten sind zweitrangig."
+question: "Welcher Standorttyp passt?"
+options:
+  - { id: a, text: "Cold Site" }
+  - { id: b, text: "Hot Site" }
+  - { id: c, text: "Warm Site" }
+  - { id: d, text: "Mobile Site" }
+explanation:
+  correct: "Ein Hot Site ist vollständig mit aktuellen Daten ausgestattet und kann schnell übernehmen, bei den höchsten Kosten."
+  wrong:
+    a: "Dauert Tage oder Wochen."
+    c: "Stunden bis Tage."
+    d: "Erfordert Anlieferung und Aufbau."

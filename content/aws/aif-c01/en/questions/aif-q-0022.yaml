@@ -1,0 +1,31 @@
+id: aif-q-0022
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support team adds five labeled example emails, each with its correct category, to a classification prompt."
+question: "Which technique is this?"
+options:
+  - { id: a, text: "Zero-shot prompting" }
+  - { id: b, text: "Few-shot prompting" }
+  - { id: c, text: "Fine-tuning" }
+  - { id: d, text: "Chain-of-thought prompting" }
+answer: [b]
+explanation:
+  correct: "Including several examples in the prompt is few-shot prompting."
+  wrong:
+    a: "Zero-shot has no examples."
+    c: "Fine-tuning changes model weights through training."
+    d: "Chain-of-thought asks for step-by-step reasoning."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+    title: "Prompt engineering concepts (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

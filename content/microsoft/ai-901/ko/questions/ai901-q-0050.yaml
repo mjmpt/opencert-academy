@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: ko
+scenario: "박물관 키오스크는 자연스러운 대화 순서로 음성 질문에 빠르게 답해야 합니다."
+question: "어떤 옵션이 가장 적합합니까?"
+options:
+  - { id: a, text: "방문객 사진에 대한 OCR" }
+  - { id: b, text: "이미지 생성 모델" }
+  - { id: c, text: "Foundry에 배포된 오디오 지원 멀티모달 모델" }
+  - { id: d, text: "핵심 구문 추출" }
+explanation:
+  correct: "오디오 지원 모델은 음성 프롬프트를 직접 받아 지연 시간을 줄입니다."
+  wrong:
+    a: "관련이 없습니다."
+    b: "관련이 없습니다."
+    d: "텍스트만 처리합니다."

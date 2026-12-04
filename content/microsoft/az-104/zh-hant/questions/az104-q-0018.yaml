@@ -1,0 +1,16 @@
+id: az104-q-0018
+exam: az-104
+lang: zh-hant
+scenario: "一個儲存體帳戶中新建立的區塊 Blob，必須自動複製到位於不同區域的另一個帳戶中的容器。"
+question: "應該設定什麼，並需要哪些條件？"
+options:
+  - { id: a, text: "每分鐘排程執行 AzCopy" }
+  - { id: b, text: "GRS" }
+  - { id: c, text: "物件複寫，兩個帳戶都啟用 Blob 版本控制，且來源帳戶啟用變更摘要" }
+  - { id: d, text: "Storage Explorer 同步" }
+explanation:
+  correct: "物件複寫會在帳戶之間非同步複製區塊 Blob，並需要版本控制與變更摘要。"
+  wrong:
+    a: "這是手動工具，不是受管理的複寫。"
+    b: "會將整個帳戶複寫到配對區域，而不是複寫到您選擇的帳戶。"
+    d: "這不是自動複寫功能。"

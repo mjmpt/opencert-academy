@@ -1,0 +1,16 @@
+id: az900-q-0154
+exam: az-900
+lang: id
+scenario: "Seorang admin dengan banyak skrip Windows PowerShell yang ada ingin mengelola Azure dengan gaya yang sama."
+question: "Alat manakah yang sesuai?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Azure portal" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure PowerShell (modul Az)" }
+explanation:
+  correct: "Azure PowerShell menyediakan cmdlet berformat verb-noun untuk Azure."
+  wrong:
+    a: "Berfungsi, tetapi menggunakan perintah az, bukan cmdlet."
+    b: "Tidak menggunakan skrip."
+    c: "Rekomendasi."

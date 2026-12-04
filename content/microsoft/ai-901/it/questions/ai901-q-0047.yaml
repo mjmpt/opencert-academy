@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: it
+scenario: "Un client di chat deve chiamare una distribuzione Foundry senza memorizzare chiavi API."
+question: "Quale approccio è adatto?"
+options:
+  - { id: a, text: "Inserire la chiave direttamente nel codice sorgente" }
+  - { id: b, text: "Usare DefaultAzureCredential con una managed identity che ha un ruolo di progetto" }
+  - { id: c, text: "Inviare la chiave via email agli sviluppatori" }
+  - { id: d, text: "Memorizzare la chiave in un repository pubblico" }
+explanation:
+  correct: "Entra ID con le managed identity elimina la necessità delle chiavi."
+  wrong:
+    a: "Non sicuro."
+    c: "Non sicuro."
+    d: "Non sicuro."

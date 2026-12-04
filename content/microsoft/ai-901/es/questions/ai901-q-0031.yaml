@@ -1,0 +1,16 @@
+id: ai901-q-0031
+exam: ai-901
+lang: es
+scenario: "Un asistente de selección de personal clasifica candidatos. Las pruebas muestran que clasifica a las mujeres por debajo en puestos de ingeniería con calificaciones parecidas."
+question: "¿Qué principio de IA responsable es el más afectado?"
+options:
+  - { id: a, text: "Transparencia" }
+  - { id: b, text: "Equidad" }
+  - { id: c, text: "Inclusión" }
+  - { id: d, text: "Fiabilidad y seguridad" }
+explanation:
+  correct: "Tratar de forma distinta por grupo a personas parecidas es un problema de equidad."
+  wrong:
+    a: "Trata de entender el sistema."
+    c: "Trata de que todas las personas puedan usarlo."
+    d: "Trata del funcionamiento correcto y seguro."

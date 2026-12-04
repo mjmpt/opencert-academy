@@ -1,0 +1,16 @@
+id: ccsp-q-0010
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen möchte die Anzahl der Systeme reduzieren, die in den Geltungsbereich der Zahlungskarten-Compliance fallen."
+question: "Welche Technik eignet sich am besten?"
+options:
+  - { id: a, text: "Dynamische Maskierung in Berichten" }
+  - { id: b, text: "Längere Aufbewahrung" }
+  - { id: c, text: "Tokenisierung, sodass die meisten Systeme nur Tokens speichern" }
+  - { id: d, text: "Backups in einer anderen Region" }
+explanation:
+  correct: "Systeme, die nur Tokens verarbeiten und nicht detokenisieren können, können aus den meisten PCI-DSS-Anforderungen herausfallen."
+  wrong:
+    a: "Echte Kartennummern werden weiterhin gespeichert."
+    b: "Erhöht das Risiko."
+    d: "Nicht zutreffend."

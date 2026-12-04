@@ -1,0 +1,16 @@
+id: aplus-q-0174
+exam: aplus
+lang: ja
+scenario: "ラボの空気が非常に乾燥しており、静電気によるショックが頻繁に発生しています。"
+question: "機器に対してどのようなリスクがありますか。"
+options:
+  - { id: a, text: "静電気放電 (ESD) による破損リスクが高まる" }
+  - { id: b, text: "Wi-Fiが高速化する" }
+  - { id: c, text: "結露が発生する" }
+  - { id: d, text: "消費電力が低下する" }
+explanation:
+  correct: "低湿度は静電気の帯電を増加させます。"
+  wrong:
+    b: "無関係です。"
+    c: "結露は高湿度によって発生します。"
+    d: "無関係です。"

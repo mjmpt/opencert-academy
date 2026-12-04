@@ -1,0 +1,16 @@
+id: netp-q-0087
+exam: netplus
+lang: ja
+scenario: "あるカフェの利用者が、攻撃者によって設置されたそのカフェの SSID を持つアクセスポイントに接続しています。"
+question: "これは何という攻撃ですか。"
+options:
+  - { id: a, text: "不正 DHCP サーバー" }
+  - { id: b, text: "テールゲーティング" }
+  - { id: c, text: "スミッシング" }
+  - { id: d, text: "Evil twin (悪魔の双子)" }
+explanation:
+  correct: "Evil twin は正規の SSID になりすましてトラフィックを傍受します。"
+  wrong:
+    a: "別の種類の攻撃です。"
+    b: "物理的な侵入手法です。"
+    c: "SMS を用いたフィッシングです。"

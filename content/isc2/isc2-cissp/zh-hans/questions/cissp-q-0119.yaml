@@ -1,0 +1,16 @@
+id: cissp-q-0119
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名开发人员为了修复一个缺陷，禁用了一项授权检查，而几个月都没有人发现。"
+question: "最有可能发现这一问题的是什么？"
+options:
+  - { id: a, text: "对代码变更进行记录和审查，并在流水线中运行安全测试" }
+  - { id: b, text: "仅每年进行一次渗透测试" }
+  - { id: c, text: "更大的网络带宽" }
+  - { id: d, text: "更长的密码" }
+explanation:
+  correct: "对变更的持续审查和自动化安全测试，能够迅速发现回归问题。"
+  wrong:
+    b: "频率太低。"
+    c: "与此无关。"
+    d: "与此无关。"

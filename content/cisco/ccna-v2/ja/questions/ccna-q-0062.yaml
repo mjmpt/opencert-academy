@@ -1,0 +1,16 @@
+id: ccna-q-0062
+exam: ccna-v2
+lang: ja
+scenario: "Ansible のタスクで、IOS の機器に対して \"show version\" を実行し、その出力を保存しなければなりません。"
+question: "どのモジュールが適していますか。"
+options:
+  - { id: a, text: "cisco.ios.ios_config" }
+  - { id: b, text: "ansible.builtin.copy" }
+  - { id: c, text: "cisco.ios.ios_command" }
+  - { id: d, text: "ansible.builtin.ping" }
+explanation:
+  correct: "ios_command は、show version のような exec コマンドを実行し、その出力を返します。"
+  wrong:
+    a: "それは設定の行を適用します。"
+    b: "それはファイルをコピーします。"
+    d: "それは Ansible の接続性をテストするもので、機器のコマンドではありません。"

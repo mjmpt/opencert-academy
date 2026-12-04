@@ -1,0 +1,16 @@
+id: cissp-q-0090
+exam: isc2-cissp
+lang: zh-hans
+scenario: "文件完整性监控报告称，某台服务器上的系统二进制文件发生了变更，但没有任何已批准的变更记录。"
+question: "这说明了什么？"
+options:
+  - { id: a, text: "正常行为" }
+  - { id: b, text: "备份已完成" }
+  - { id: c, text: "配置漂移或可能的入侵，需要调查" }
+  - { id: d, text: "DNS 服务中断" }
+explanation:
+  correct: "任何未经批准偏离基线的情况，都必须作为可能的安全事件进行调查。"
+  wrong:
+    a: "未经批准的变更并非正常行为。"
+    b: "备份不会改变二进制文件。"
+    d: "与此无关。"

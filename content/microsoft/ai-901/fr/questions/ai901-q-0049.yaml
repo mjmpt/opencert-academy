@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: fr
+scenario: "Une tâche nocturne envoie 3 000 commentaires à Azure Language. Certains résultats reviennent en erreur."
+question: "Comment le code doit-il gérer ce cas ?"
+options:
+  - { id: a, text: "Vérifier le résultat de chaque document pour détecter les erreurs, puis journaliser ou relancer ces documents" }
+  - { id: b, text: "Considérer que le lot a échoué et jeter tous les résultats" }
+  - { id: c, text: "Ignorer les erreurs" }
+  - { id: d, text: "Envoyer chaque commentaire dix fois" }
+explanation:
+  correct: "Les appels par lot renvoient des résultats par document, qu'il faut vérifier."
+  wrong:
+    b: "Gaspille de bons résultats."
+    c: "Perd des données sans le signaler."
+    d: "Inutilement coûteux."

@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: it
+scenario: "Una causa richiede all'azienda di conservare e consegnare tutte le email e i messaggi di Teams relativi a un progetto."
+question: "Quale soluzione è adatta?"
+options:
+  - { id: a, text: "eDiscovery con un caso, blocchi e ricerche" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "I casi eDiscovery usano i blocchi per conservare i contenuti e le ricerche per raccoglierli ed esportarli."
+  wrong:
+    b: "Registra le attività, non conserva i contenuti per i casi legali."
+    c: "Impedisce la condivisione."
+    d: "Protegge i dispositivi."

@@ -1,0 +1,16 @@
+id: dva-q-0028
+exam: dva-c02
+lang: pt-br
+scenario: "Uma API no API Gateway deve aceitar somente requisições de usuários autenticados em um user pool do Cognito."
+question: "Qual é a escolha de authorizer mais simples?"
+options:
+  - { id: a, text: "Autorização do IAM com SigV4" }
+  - { id: b, text: "Um authorizer Lambda que decodifica JWTs" }
+  - { id: c, text: "Uma política de recurso com faixas de IP" }
+  - { id: d, text: "Um authorizer de user pool do Cognito" }
+explanation:
+  correct: "Um authorizer de user pool do Cognito valida o token do user pool sem código personalizado."
+  wrong:
+    a: "Exige credenciais da AWS no cliente."
+    b: "Funciona, mas exige código personalizado."
+    c: "Restringe pela rede, não pelo usuário."

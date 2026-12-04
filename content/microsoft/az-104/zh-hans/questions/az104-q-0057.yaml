@@ -1,0 +1,16 @@
+id: az104-q-0057
+exam: az-104
+lang: zh-hans
+scenario: "管理员需要通过 RDP 连接 VM，而这些 VM 本身没有公共 IP 地址。"
+question: "哪项服务适合？"
+options:
+  - { id: a, text: "Azure Load Balancer 入站 NAT" }
+  - { id: b, text: "服务终结点" }
+  - { id: c, text: "VNet 对等互连" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Bastion 通过 TLS 提供 RDP 和 SSH 连接，无需 VM 公共 IP。"
+  wrong:
+    a: "入站 NAT 仍会将 RDP 暴露到公共网络。"
+    b: "服务终结点用于访问 PaaS。"
+    c: "对等互连用于连接网络。"

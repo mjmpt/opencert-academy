@@ -1,0 +1,16 @@
+id: cc-q-0082
+exam: isc2-cc
+lang: es
+scenario: "Una persona que suena como el CEO le pide a finanzas un pago urgente y confidencial."
+question: "¿Qué control protege mejor contra esto?"
+options:
+  - { id: a, text: "Contraseñas más fuertes" }
+  - { id: b, text: "Un filtro web" }
+  - { id: c, text: "Un procedimiento para verificar las solicitudes de pago llamando de vuelta a un número conocido" }
+  - { id: d, text: "Cifrado de disco completo" }
+explanation:
+  correct: "La verificación fuera de banda neutraliza el vishing y las clonaciones de voz."
+  wrong:
+    a: "El ataque usa el teléfono."
+    b: "El ataque es por voz."
+    d: "Protege los datos en reposo."

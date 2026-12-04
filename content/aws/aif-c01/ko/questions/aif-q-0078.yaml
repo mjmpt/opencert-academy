@@ -1,0 +1,16 @@
+id: aif-q-0078
+exam: aif-c01
+lang: ko
+scenario: "감사관은 AI 학습 데이터를 담은 S3 버킷이 지난 1년 동안 암호화되고 비공개 상태를 유지했다는 증거를 원하며, 버킷이 바뀌면 알림을 받고 싶어 합니다."
+question: "어떤 AWS 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: "AWS Config는 리소스 구성을 시간에 따라 기록하고 규칙에 따라 평가하며, 준수하지 않는 변경을 표시합니다."
+  wrong:
+    a: "Comprehend는 텍스트를 분석합니다."
+    b: "Artifact는 AWS 자체의 규정 준수 보고서를 제공하며, 고객의 리소스 이력은 제공하지 않습니다."
+    d: "Lex는 챗봇을 만듭니다."

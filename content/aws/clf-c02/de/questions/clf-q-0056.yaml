@@ -1,0 +1,16 @@
+id: clf-q-0056
+exam: clf-c02
+lang: de
+scenario: "Eine Well-Architected-Überprüfung ergibt, dass die Produktionsinstanzen des Teams dreimal so groß sind wie die gemessene Last und niemand für die monatliche Rechnung verantwortlich ist."
+question: "Zu welcher Säule gehören diese Befunde?"
+options:
+  - { id: a, text: "Kostenoptimierung" }
+  - { id: b, text: "Zuverlässigkeit" }
+  - { id: c, text: "Sicherheit" }
+  - { id: d, text: "Betriebliche Exzellenz" }
+explanation:
+  correct: "Überdimensionierte Ressourcen und fehlende Kostenverantwortung sind Befunde der Kostenoptimierung: Zahlen Sie nur für das, was Mehrwert liefert, und weisen Sie Kosten Verantwortlichen zu."
+  wrong:
+    b: "Zuverlässigkeit betrifft die Wiederherstellung nach Ausfällen und das Erfüllen der Nachfrage."
+    c: "Sicherheit deckt Identitäten, Datenschutz und Nachvollziehbarkeit ab."
+    d: "Diese Säule deckt ab, wie Änderungen und der Betrieb durchgeführt werden, nicht die Ausgabenverantwortung."

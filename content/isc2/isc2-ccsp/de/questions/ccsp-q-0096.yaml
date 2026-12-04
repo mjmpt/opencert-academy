@@ -1,0 +1,16 @@
+id: ccsp-q-0096
+exam: isc2-ccsp
+lang: de
+scenario: "Wöchentlich werden neue Cloud-Konten angelegt. Bei einigen war die Audit-Protokollierung ausgeschaltet."
+question: "Welche Kontrolle löst dies zuverlässig im großen Maßstab?"
+options:
+  - { id: a, text: "Kontoinhaber bitten, die Protokollierung einzuschalten" }
+  - { id: b, text: "Audit-Protokollierung automatisch für jedes Konto über einen organisationsweiten Trail und eine Richtlinie aktivieren" }
+  - { id: c, text: "Die Erstellung neuer Konten deaktivieren" }
+  - { id: d, text: "Protokolle erst nach Vorfällen prüfen" }
+explanation:
+  correct: "Eine organisationsweite Protokollierung, die neue Konten erben, sorgt für konsistente Audit-Abdeckung."
+  wrong:
+    a: "Verlässt sich auf menschliches Erinnern."
+    c: "Blockiert das Geschäft."
+    d: "Möglicherweise liegen gar keine Protokolle vor."

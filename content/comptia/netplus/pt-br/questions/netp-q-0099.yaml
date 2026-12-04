@@ -1,0 +1,16 @@
+id: netp-q-0099
+exam: netplus
+lang: pt-br
+scenario: "A porta de um switch mostra erros CRC crescentes, e o cabo passa ao lado de um motor grande."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "Falha de DNS" }
+  - { id: b, text: "Interferência eletromagnética danificando os quadros" }
+  - { id: c, text: "Esgotamento do escopo DHCP" }
+  - { id: d, text: "VLAN errada" }
+explanation:
+  correct: "A EMI corrompe os sinais e aparece como erros CRC/FCS; refaça o roteamento do cabo ou use cabo blindado."
+  wrong:
+    a: "Não é um problema de camada 1."
+    c: "Não está relacionado a erros CRC."
+    d: "Não causa erros CRC."

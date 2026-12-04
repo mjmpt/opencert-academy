@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: es
+scenario: "Una aplicación debe llegar a una base de datos de Azure SQL a través de una IP privada de su red virtual, y el punto de conexión público de la base de datos debe deshabilitarse."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Un punto de conexión de servicio" }
+  - { id: b, text: "Emparejamiento de redes virtuales" }
+  - { id: c, text: "Un punto de conexión privado con una zona DNS privada" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Los puntos de conexión privados dan al servicio una IP privada en la red virtual; el DNS privado hace que el nombre se resuelva a esa IP."
+  wrong:
+    a: "El tráfico usa la red troncal, pero el servicio mantiene un punto de conexión público."
+    b: "Conecta redes virtuales, no servicios PaaS."
+    d: "Es acceso remoto a VM."

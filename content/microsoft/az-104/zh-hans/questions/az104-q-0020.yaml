@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: zh-hans
+scenario: "管理员必须使用可脚本化的命令行工具，将本地服务器上的 2 TB 文件上传到 Blob Storage。"
+question: "哪种工具符合要求？"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "AzCopy 是一种命令行工具，用于在 Blob Storage 和 Azure Files 之间复制数据。"
+  wrong:
+    a: "用于远程访问 VM。"
+    b: "用于提供建议。"
+    c: "用于治理。"

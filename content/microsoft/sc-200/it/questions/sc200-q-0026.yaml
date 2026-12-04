@@ -1,0 +1,16 @@
+id: sc200-q-0026
+exam: sc-200
+lang: it
+scenario: "Una regola di analisi pianificata crea un incidente per ogni avviso e gli analisti ricevono 200 incidenti quasi identici per un singolo attacco."
+question: "Quale impostazione riduce questo comportamento?"
+options:
+  - { id: a, text: "Abbassare la gravità della regola" }
+  - { id: b, text: "Eliminare la regola" }
+  - { id: c, text: "Raggruppamento degli avvisi nelle impostazioni degli incidenti della regola" }
+  - { id: d, text: "Aumentare il lookback della query" }
+explanation:
+  correct: "Il raggruppamento degli avvisi combina gli avvisi correlati in un unico incidente, ad esempio abbinando entità corrispondenti entro una finestra temporale."
+  wrong:
+    a: "Stesso numero di incidenti."
+    b: "Fa perdere il rilevamento."
+    d: "Può generare più corrispondenze."

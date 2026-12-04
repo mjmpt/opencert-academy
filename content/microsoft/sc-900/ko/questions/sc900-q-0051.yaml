@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: ko
+scenario: "관리자는 Global Administrator 역할을 필요할 때만, 승인을 받아, 제한된 시간 동안 활성화해야 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "셀프 서비스 암호 재설정" }
+  - { id: c, text: "액세스 패키지만" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIM은 just-in-time 방식으로 역할을 활성화하며, 승인과 기간 제한을 적용합니다."
+  wrong:
+    b: "암호 재설정 기능입니다."
+    c: "리소스 묶음을 위한 기능입니다."
+    d: "보안 상태를 측정하는 기능입니다."

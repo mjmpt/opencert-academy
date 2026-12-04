@@ -1,0 +1,16 @@
+id: cissp-q-0070
+exam: isc2-cissp
+lang: es
+scenario: "Los usuarios no pueden cambiar quién puede leer sus archivos; una política central basada en etiquetas decide."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "Control de acceso obligatorio" }
+  - { id: b, text: "Control de acceso discrecional" }
+  - { id: c, text: "Control de acceso basado en reglas" }
+  - { id: d, text: "Control de acceso basado en roles" }
+explanation:
+  correct: "MAC usa etiquetas y habilitaciones fijadas por la política; los usuarios no pueden anularlas."
+  wrong:
+    b: "Los propietarios decidirían."
+    c: "Son reglas globales, no etiquetas."
+    d: "Se basa en los roles del puesto."

@@ -1,0 +1,16 @@
+id: saa-q-0052
+exam: saa-c03
+lang: zh-hans
+scenario: "一家公司必须确保账户中没有任何存储桶会因误操作而被设为公开。"
+question: "应当启用哪项功能？"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "版本控制" }
+  - { id: d, text: "账户级别的 S3 Block Public Access" }
+explanation:
+  correct: "Block Public Access 会覆盖允许公开访问的存储桶策略和 ACL。"
+  wrong:
+    a: "用于提升上传速度。"
+    b: "用于优化存储成本。"
+    c: "用于保留旧版本对象。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0122
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家公司希望将其根加密密钥保存在云服务商数据中心的防篡改硬件中，并且只有该公司能够使用这些密钥。"
+question: "哪种服务符合要求？"
+options:
+  - { id: a, text: "经过 FIPS 140 验证的专用云 HSM" }
+  - { id: b, text: "共享文件存储" }
+  - { id: c, text: "测试虚拟机中的虚拟 TPM" }
+  - { id: d, text: "服务器上的环境变量" }
+explanation:
+  correct: "专用 HSM 将密钥保存在由客户控制且经过验证的硬件之中。"
+  wrong:
+    b: "并非为保管密钥而设计。"
+    c: "保护的是该虚拟机，而非企业级根密钥。"
+    d: "属于明文暴露。"

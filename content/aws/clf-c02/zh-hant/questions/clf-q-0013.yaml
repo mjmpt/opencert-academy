@@ -1,0 +1,17 @@
+id: clf-q-0013
+exam: clf-c02
+lang: zh-hant
+scenario: "一家新創公司把網頁應用程式運行在 Amazon EC2 執行個體上。"
+question: "根據 AWS 共同責任模型，哪兩項任務是這家新創公司的責任？（選出兩項。）"
+options:
+  - { id: a, text: "修補客體作業系統" }
+  - { id: b, text: "更換實體主機中故障的磁碟" }
+  - { id: c, text: "設定安全群組規則" }
+  - { id: d, text: "資料中心的實體存取控制" }
+  - { id: e, text: "維護 hypervisor" }
+explanation:
+  correct: "在 EC2 上，客戶管理客體作業系統及其修補程式，並以安全群組設定網路存取。這就是雲端中的安全。"
+  wrong:
+    b: "實體硬體屬於雲端的安全，由 AWS 負責。"
+    d: "資料中心的實體安全是 AWS 的工作。"
+    e: "hypervisor 屬於該模型中 AWS 的那一側。"

@@ -1,0 +1,16 @@
+id: cdl-q-0038
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa quer que uma política de segurança se aplique automaticamente a todos os projetos do departamento financeiro."
+question: "Onde a política deve ser definida?"
+options:
+  - { id: a, text: "Na pasta que contém os projetos financeiros, para que seja herdada" }
+  - { id: b, text: "Em cada VM separadamente" }
+  - { id: c, text: "Num relatório do Cloud Billing" }
+  - { id: d, text: "Em um único projeto" }
+explanation:
+  correct: "Na hierarquia de recursos, políticas definidas numa pasta são herdadas por todos os projetos e recursos abaixo dela."
+  wrong:
+    b: "Não escala e não cobre recursos novos."
+    c: "Relatórios mostram custo; não aplicam políticas."
+    d: "Os outros projetos financeiros não a receberiam."

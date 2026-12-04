@@ -1,0 +1,16 @@
+id: cissp-q-0037
+exam: isc2-cissp
+lang: de
+scenario: "Wenn ein Zahlungsdienst seinen Autorisierungsserver nicht erreichen kann, lässt er alle Transaktionen zu."
+question: "Welches Prinzip wird verletzt?"
+options:
+  - { id: a, text: "Fail securely (sicheres Scheitern)" }
+  - { id: b, text: "Least Privilege" }
+  - { id: c, text: "Funktionstrennung (Separation of Duties)" }
+  - { id: d, text: "Keep it simple" }
+explanation:
+  correct: "Bei einem Ausfall sollte ein System zum Schutz von Assets den Zugriff verweigern, nicht zulassen."
+  wrong:
+    b: "Berechtigungsumfang ist hier nicht das Problem."
+    c: "Es werden keine Aufgaben kombiniert."
+    d: "Einfachheit ist nicht das Problem."

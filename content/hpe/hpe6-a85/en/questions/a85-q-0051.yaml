@@ -1,0 +1,31 @@
+id: a85-q-0051
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new network passed ping tests, but the customer wants proof of resilience."
+question: "Which test provides it?"
+options:
+  - { id: a, text: "More ping tests" }
+  - { id: b, text: "A survey of SSID names" }
+  - { id: c, text: "Checking firmware versions" }
+  - { id: d, text: "Controlled failover tests, such as powering off one core switch during a window" }
+answer: [d]
+explanation:
+  correct: "Failover tests prove redundancy works."
+  wrong:
+    a: "Do not prove failover."
+    b: "Unrelated."
+    c: "Not resilience."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

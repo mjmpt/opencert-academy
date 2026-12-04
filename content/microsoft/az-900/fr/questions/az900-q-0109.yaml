@@ -1,0 +1,16 @@
+id: az900-q-0109
+exam: az-900
+lang: fr
+scenario: "Une entreprise souhaite héberger une application web .NET avec mise à l'échelle automatique intégrée, emplacements de déploiement et correctifs gérés."
+question: "Quelle option d'hébergement convient ?"
+options:
+  - { id: a, text: "Une machine virtuelle avec IIS" }
+  - { id: b, text: "Azure App Service" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "App Service est une plateforme PaaS gérée pour les applications web et les API."
+  wrong:
+    a: "Le client applique les correctifs au système d'exploitation."
+    c: "Postes de travail."
+    d: "Transfert de données."

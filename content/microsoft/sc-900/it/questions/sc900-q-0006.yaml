@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: it
+scenario: "Un utente accede correttamente, ma non è autorizzato ad aprire la cartella delle buste paga."
+question: "Quale processo ha negato l'accesso?"
+options:
+  - { id: a, text: "Autenticazione" }
+  - { id: b, text: "Autorizzazione" }
+  - { id: c, text: "Federazione" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "L'autorizzazione decide a cosa può accedere un'identità autenticata."
+  wrong:
+    a: "L'autenticazione è andata a buon fine."
+    c: "Non è coinvolta."
+    d: "Non è una decisione di accesso."

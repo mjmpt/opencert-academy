@@ -1,0 +1,16 @@
+id: cc-q-0049
+exam: isc2-cc
+lang: es
+scenario: "Una universidad no puede decir cuántas suscripciones a la nube y herramientas de IA pagan sus departamentos."
+question: "¿Qué práctica aborda esto primero?"
+options:
+  - { id: a, text: "Un inventario de activos mantenido al día que incluya servicios en la nube y software" }
+  - { id: b, text: "Más cortafuegos" }
+  - { id: c, text: "Pruebas de penetración anuales" }
+  - { id: d, text: "Contraseñas más fuertes" }
+explanation:
+  correct: "No se puede proteger lo que no se conoce. El inventario de activos incluye hardware, software, servicios en la nube y SaaS."
+  wrong:
+    b: "Los cortafuegos no dicen qué servicios existen."
+    c: "Las pruebas necesitan primero un alcance conocido."
+    d: "Las contraseñas no revelan activos desconocidos."

@@ -1,0 +1,16 @@
+id: az900-q-0101
+exam: az-900
+lang: zh-hans
+scenario: "架构师设计了一个深层管理组层次结构。"
+question: "如果不计算根级别和订阅级别，支持多少层深度？"
+options:
+  - { id: a, text: "两层" }
+  - { id: b, text: "无限" }
+  - { id: c, text: "六层" }
+  - { id: d, text: "十二层" }
+explanation:
+  correct: "管理组树最多支持六层深度，不包括根级别和订阅级别。"
+  wrong:
+    a: "层数太少。"
+    b: "存在限制。"
+    d: "层数太多。"

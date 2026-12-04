@@ -1,0 +1,16 @@
+id: saa-q-0008
+exam: saa-c03
+lang: zh-hant
+scenario: "團隊必須在子網路層級封鎖來自特定惡意 IP 範圍的流量。"
+question: "哪一項控制機制可以做到這一點？"
+options:
+  - { id: a, text: "安全群組拒絕規則" }
+  - { id: b, text: "IAM 原則" }
+  - { id: c, text: "Amazon Cognito" }
+  - { id: d, text: "網路 ACL 拒絕規則" }
+explanation:
+  correct: "網路 ACL 支援在子網路層級設定明確拒絕規則，並依規則編號順序評估。"
+  wrong:
+    a: "安全群組僅支援允許規則。"
+    b: "IAM 控制 API 存取，而非網路封包。"
+    c: "Cognito 處理使用者登入。"

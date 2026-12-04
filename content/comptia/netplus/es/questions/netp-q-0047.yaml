@@ -1,0 +1,16 @@
+id: netp-q-0047
+exam: netplus
+lang: es
+scenario: "Dos enlaces de 1 Gbps entre conmutadores deben funcionar como un solo enlace de 2 Gbps con redundancia."
+question: "¿Qué tecnología encaja?"
+options:
+  - { id: a, text: "Solo spanning tree" }
+  - { id: b, text: "Agregación de enlaces con LACP" }
+  - { id: c, text: "Troncalización de VLAN" }
+  - { id: d, text: "Seguridad de puertos" }
+explanation:
+  correct: "LACP agrupa enlaces físicos en un solo enlace lógico para ancho de banda y redundancia."
+  wrong:
+    a: "Bloquearía un enlace."
+    c: "Transporta VLAN, no agrupa enlaces."
+    d: "Limita las direcciones MAC."

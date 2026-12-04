@@ -1,0 +1,16 @@
+id: ccsp-q-0104
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一位项目经理询问应当在何时为新的云应用定义安全需求。"
+question: "最佳回答是什么？"
+options:
+  - { id: a, text: "部署之后" }
+  - { id: b, text: "在需求分析与设计阶段，即编码之前" }
+  - { id: c, text: "在最后一周的测试期间" }
+  - { id: d, text: "仅在审计人员要求时" }
+explanation:
+  correct: "尽早定义需求成本更低，这也是安全软件开发生命周期（SDLC）的核心理念。"
+  wrong:
+    a: "届时修复成本最高。"
+    c: "介入过晚，会导致高昂的返工成本。"
+    d: "属于被动应对。"

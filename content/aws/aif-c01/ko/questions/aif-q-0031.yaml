@@ -1,0 +1,16 @@
+id: aif-q-0031
+exam: aif-c01
+lang: ko
+scenario: "감사인이 신용 모델의 사용 목적, 학습 데이터, 평가 결과, 위험 등급을 설명하는 문서 하나를 요청합니다."
+question: "어떤 AWS 기능이 적합합니까?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "SageMaker Model Cards는 거버넌스를 위해 모델의 목적, 데이터, 평가, 위험을 한곳에 문서화합니다."
+  wrong:
+    b: "CloudTrail은 API 활동을 기록합니다."
+    c: "Knowledge Bases는 RAG를 구동합니다."
+    d: "Polly는 텍스트를 음성으로 변환합니다."

@@ -1,0 +1,16 @@
+id: a85-q-0014
+exam: hpe6-a85
+lang: ja
+scenario: "チームは、アップリンクでどのアプリケーションが最も多くの帯域を使っているかを知りたいと考えています。"
+question: "どのデータソースが適していますか。"
+options:
+  - { id: a, text: "Syslog" }
+  - { id: b, text: "スパニングツリーの状態" }
+  - { id: c, text: "LLDP" }
+  - { id: d, text: "IPFIXやsFlowなどのフローデータ" }
+explanation:
+  correct: "フローデータは、アプリケーションごとに誰が誰と、どれだけ通信しているかを示します。"
+  wrong:
+    a: "Syslogはイベントを記録します。"
+    b: "トラフィックの構成ではありません。"
+    c: "トポロジーのみです。"

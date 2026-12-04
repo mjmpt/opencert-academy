@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: fr
+scenario: "Les réponses d'un modèle de chat déployé s'arrêtent souvent au milieu d'une phrase."
+question: "Quel paramètre faut-il vérifier ?"
+options:
+  - { id: a, text: "Température" }
+  - { id: b, text: "Nombre maximal de tokens en sortie" }
+  - { id: c, text: "Pénalité de fréquence" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "La génération s'arrête lorsque la limite maximale de tokens est atteinte."
+  wrong:
+    a: "Contrôle le caractère aléatoire."
+    c: "Réduit la répétition."
+    d: "Contrôle la sélection des tokens."

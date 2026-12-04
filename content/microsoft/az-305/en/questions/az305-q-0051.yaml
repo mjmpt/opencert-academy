@@ -1,0 +1,31 @@
+id: az305-q-0051
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company must decide for each of 300 workloads whether to retire, rehost, replatform or replace it."
+question: "Which framework guides this?"
+options:
+  - { id: a, text: "Azure Well-Architected Framework only" }
+  - { id: b, text: "ITIL" }
+  - { id: c, text: "Microsoft Cloud Adoption Framework for Azure (migrate methodology)" }
+  - { id: d, text: "OWASP Top 10" }
+answer: [c]
+explanation:
+  correct: "CAF covers strategy, planning, readiness and migration approaches for an estate."
+  wrong:
+    a: "Reviews workload quality, not migration strategy per workload."
+    b: "Service management."
+    d: "Web security risks."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+    title: "Migrate to Azure (Cloud Adoption Framework)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

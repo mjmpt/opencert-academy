@@ -1,0 +1,16 @@
+id: saa-q-0071
+exam: saa-c03
+lang: ko
+scenario: "한 버킷에 액세스 패턴을 예측할 수 없는 데이터가 보관되어 있으며 팀에서 이를 분석할 수 없습니다."
+question: "검색 요금 없이 비용을 최소화하는 스토리지 클래스는 무엇입니까?"
+options:
+  - { id: a, text: "S3 Glacier Deep Archive" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 One Zone-IA" }
+  - { id: d, text: "S3 Standard만 사용" }
+explanation:
+  correct: "Intelligent-Tiering은 계층 간에 객체를 자동으로 이동합니다."
+  wrong:
+    a: "검색에 수 시간이 걸립니다."
+    c: "검색 요금이 부과되며 복원력이 낮습니다."
+    d: "스토리지 가격이 가장 높습니다."

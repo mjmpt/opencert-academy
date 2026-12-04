@@ -1,0 +1,21 @@
+id: az900-q-0016
+exam: az-900
+lang: zh-hans
+scenario: >
+  在清理期间，一名工程师删除了支付公司的生产虚拟网络，导致了两小时的中断。
+  公司希望阻止删除生产网络资源，同时仍允许诸如添加子网之类的更改。
+question: >
+  公司应向生产网络资源组应用什么？
+options:
+  - { id: a, text: "CanNotDelete 资源锁" }
+  - { id: b, text: "ReadOnly 资源锁" }
+  - { id: c, text: "名为 environment=production 的标签" }
+  - { id: d, text: "Azure Advisor 建议" }
+explanation:
+  correct: >
+    CanNotDelete 锁允许授权用户读取和修改资源，但不能删除它。
+    资源组上的锁由其中的资源继承。
+  wrong:
+    b: ReadOnly 也会阻止更改，因此团队无法添加子网。
+    c: 标签是用于组织和报告的标签。它不会阻止任何事情。
+    d: Advisor 提供建议。它不能防止删除。

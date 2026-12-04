@@ -1,0 +1,31 @@
+id: netp-q-0003
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capture shows SYN, SYN-ACK and ACK packets before data is sent."
+question: "What does this sequence represent?"
+options:
+  - { id: a, text: "A UDP session start" }
+  - { id: b, text: "An ARP request and reply" }
+  - { id: c, text: "A TLS certificate exchange" }
+  - { id: d, text: "The TCP three-way handshake" }
+answer: [d]
+explanation:
+  correct: "TCP establishes a connection with SYN, SYN-ACK and ACK before sending data."
+  wrong:
+    a: "UDP has no handshake."
+    b: "ARP does not use SYN flags."
+    c: "TLS runs after TCP is established."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol"
+    checked: 2026-11-24
+    expect: ["handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

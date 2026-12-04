@@ -1,0 +1,16 @@
+id: netp-q-0062
+exam: netplus
+lang: de
+scenario: "Ein Provider sagt eine monatliche Verfügbarkeit von 99,9 Prozent und eine Reaktionszeit von 4 Stunden bei kritischen Störungen zu."
+question: "Wo sind diese Zusagen festgehalten?"
+options:
+  - { id: a, text: "Geheimhaltungsvereinbarung (NDA)" }
+  - { id: b, text: "Service Level Agreement (SLA)" }
+  - { id: c, text: "Richtlinie zur akzeptablen Nutzung (AUP)" }
+  - { id: d, text: "Änderungsantrag (Change Request)" }
+explanation:
+  correct: "Ein SLA definiert messbare Leistungszusagen."
+  wrong:
+    a: "Vertraulichkeit."
+    c: "Benutzerverhalten."
+    d: "Eine einzelne Änderung."

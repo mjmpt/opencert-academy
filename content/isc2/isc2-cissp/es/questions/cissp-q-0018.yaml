@@ -1,0 +1,16 @@
+id: cissp-q-0018
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa contrata un seguro de ciberriesgo para cubrir los costes de una brecha."
+question: "¿Qué respuesta al riesgo es esta?"
+options:
+  - { id: a, text: "Mitigación" }
+  - { id: b, text: "Aceptación" }
+  - { id: c, text: "Transferencia" }
+  - { id: d, text: "Evitación" }
+explanation:
+  correct: "El seguro transfiere el impacto económico a un tercero. La responsabilidad de proteger los datos sigue siendo de la empresa."
+  wrong:
+    a: "El seguro no reduce la probabilidad ni el impacto."
+    b: "La empresa actuó para trasladar el impacto económico."
+    d: "La actividad sigue en marcha."

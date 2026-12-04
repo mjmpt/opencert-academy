@@ -1,0 +1,31 @@
+id: netp-q-0035
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants network devices configured from a central controller that separates the control plane from the data plane."
+question: "Which concept is this?"
+options:
+  - { id: a, text: "Port mirroring" }
+  - { id: b, text: "Software-defined networking (SDN)" }
+  - { id: c, text: "Spanning tree" }
+  - { id: d, text: "Link aggregation" }
+answer: [b]
+explanation:
+  correct: "SDN centralizes control logic in a controller that programs forwarding devices."
+  wrong:
+    a: "Traffic copying."
+    c: "Loop prevention."
+    d: "Bundling links."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/software_defined_networking
+    title: "Software defined networking (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["software"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

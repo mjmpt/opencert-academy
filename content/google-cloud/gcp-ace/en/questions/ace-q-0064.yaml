@@ -1,0 +1,31 @@
+id: ace-q-0064
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security wants all audit logs from every project copied to a central BigQuery dataset."
+question: "What should be created?"
+options:
+  - { id: a, text: "A dashboard" }
+  - { id: b, text: "An uptime check" }
+  - { id: c, text: "A billing export" }
+  - { id: d, text: "An aggregated log sink at the organization or folder level" }
+answer: [d]
+explanation:
+  correct: "Aggregated sinks route logs from many projects to one destination."
+  wrong:
+    a: "Visualizes; does not route."
+    b: "Availability."
+    c: "Costs."
+sources:
+  - url: https://cloud.google.com/logging/docs/routing/overview
+    title: "Routing and storage overview (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["sink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0105
+exam: isc2-cc
+lang: es
+scenario: "Una empresa coloca su servidor web público en una red independiente entre internet y la LAN interna."
+question: "¿Cómo se llama este segmento?"
+options:
+  - { id: a, text: "Una DMZ (subred filtrada)" }
+  - { id: b, text: "Un troncal VLAN" }
+  - { id: c, text: "Un air gap" }
+  - { id: d, text: "Una red honey" }
+explanation:
+  correct: "Una DMZ aloja servicios públicos, separados de las redes internas."
+  wrong:
+    b: "Es un enlace de conmutadores."
+    c: "Está totalmente desconectado."
+    d: "Es una red señuelo."

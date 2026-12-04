@@ -1,0 +1,47 @@
+id: az900-q-0044
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A junior administrator deletes a test VM and expects the monthly bill for it
+  to drop to zero. The next invoice still shows charges linked to that VM.
+question: >
+  Which two resources, created with the VM and billed separately, could still be
+  causing charges? Choose two.
+options:
+  - { id: a, text: "The managed OS disk" }
+  - { id: b, text: "A public IP address" }
+  - { id: c, text: "The VM size, which is billed even after deletion" }
+  - { id: d, text: "The Azure region" }
+  - { id: e, text: "The subscription itself, which has a fixed monthly fee" }
+answer: [a, b]
+explanation:
+  correct: >
+    A VM relies on other resources: disks, a network interface in a virtual
+    network, and often a public IP address. Depending on the settings at creation,
+    deleting the VM can leave the disk and the public IP behind, and both keep
+    billing until they are deleted too.
+  wrong:
+    c: Compute charges for a VM size stop when the VM is deleted or deallocated.
+    d: A region is a location, not a billable resource.
+    e: Pay-as-you-go subscriptions have no fixed monthly fee. You pay for the resources in them.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+    title: Virtual machines in Azure (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["virtual network"]
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure
+    title: "Describe cost management in Azure (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["maintenance"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

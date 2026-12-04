@@ -1,0 +1,16 @@
+id: netp-q-0092
+exam: netplus
+lang: de
+scenario: "Ein öffentliches Webportal muss aus dem Internet erreichbar sein, darf sich aber nicht im internen Netz befinden."
+question: "Wo sollte es platziert werden?"
+options:
+  - { id: a, text: "Im Mitarbeiter-VLAN" }
+  - { id: b, text: "Auf einem Laptop am Empfang" }
+  - { id: c, text: "Im Management-VLAN des Core-Switches" }
+  - { id: d, text: "In einem Screened Subnet (DMZ) mit strengen Firewall-Regeln" }
+explanation:
+  correct: "Ein Screened Subnet isoliert öffentliche Dienste vom internen Netzwerk."
+  wrong:
+    a: "Gefährdet interne Hosts."
+    b: "Nicht sicher."
+    c: "Gefährdet die Verwaltungsebene."

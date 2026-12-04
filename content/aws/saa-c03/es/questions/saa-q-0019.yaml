@@ -1,0 +1,16 @@
+id: saa-q-0019
+exam: saa-c03
+lang: es
+scenario: "Una empresa necesita recuperarse de la falla de una Región en 30 minutos con mínima pérdida de datos, a un costo menor que mantener capacidad total en dos Regiones."
+question: "¿Qué estrategia de recuperación ante desastres encaja?"
+options:
+  - { id: a, text: "Warm standby" }
+  - { id: b, text: "Copia de seguridad y restauración" }
+  - { id: c, text: "Multisitio activo/activo" }
+  - { id: d, text: "Sin DR, confiar en Multi-AZ" }
+explanation:
+  correct: "El warm standby mantiene en otra Región una copia reducida pero en ejecución que puede ampliarse rápido, y cumple un RTO de decenas de minutos con costo moderado."
+  wrong:
+    b: "El RTO normalmente sería de horas."
+    c: "Cumple el objetivo, pero con el costo más alto."
+    d: "Multi-AZ no protege ante la falla de una Región."

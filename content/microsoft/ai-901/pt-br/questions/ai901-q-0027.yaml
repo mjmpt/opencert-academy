@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: pt-br
+scenario: "Um app de depósito precisa ler etiquetas impressas e manuscritas nas caixas."
+question: "Qual capacidade do Azure Vision serve?"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "Legenda de imagens" }
+  - { id: c, text: "Detecção facial" }
+  - { id: d, text: "Texto para fala" }
+explanation:
+  correct: "O OCR extrai texto impresso e manuscrito de imagens."
+  wrong:
+    b: "Descreve a cena, não o texto exato."
+    c: "Detecta rostos."
+    d: "Produz áudio."

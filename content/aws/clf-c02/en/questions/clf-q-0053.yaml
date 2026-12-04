@@ -1,0 +1,36 @@
+id: clf-q-0053
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An operations engineer wants to know whether an AWS service issue in eu-west-1 is
+  affecting the company's own EC2 instances right now.
+question: >
+  Where should the engineer look?
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "AWS Pricing Calculator" }
+  - { id: d, text: "AWS Artifact" }
+answer: [b]
+explanation:
+  correct: >
+    The AWS Health Dashboard shows events from AWS that affect your account's resources,
+    such as service issues and scheduled maintenance.
+  wrong:
+    a: Trusted Advisor gives best-practice checks, not live AWS events.
+    c: Pricing Calculator estimates costs.
+    d: Artifact provides compliance documents.
+sources:
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: What is AWS Health? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["AWS Health Dashboard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

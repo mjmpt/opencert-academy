@@ -1,0 +1,16 @@
+id: ace-q-0067
+exam: gcp-ace
+lang: ja
+scenario: "Google Cloud の外で動作している CI パイプラインが、サービスアカウントのキーを保存せずにデプロイする必要があります。"
+question: "どのアプローチが適していますか。"
+options:
+  - { id: a, text: "パイプラインの変数に JSON キーを保存する" }
+  - { id: b, text: "CI プロバイダーの ID トークンを使った Workload Identity Federation" }
+  - { id: c, text: "個人のユーザーアカウントを使う" }
+  - { id: d, text: "allUsers にデプロイヤー用のロールを付与する" }
+explanation:
+  correct: "フェデレーションは、外部のトークンを、短期間有効な Google の認証情報と交換します。"
+  wrong:
+    a: "長期間有効な秘密情報です。"
+    c: "自動化には適していません。"
+    d: "公開アクセスになってしまいます。"

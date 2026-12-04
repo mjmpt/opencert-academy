@@ -1,0 +1,35 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<p class="muted">{{.T "admin.intro"}} <a href="{{.L "/admin/contact/"}}">{{.T "admin.contact_title"}}</a></p>
+
+<h2>{{.T "admin.open"}} ({{len .D.open}})</h2>
+{{if .D.open}}
+{{range .D.open}}
+<section class="box report-item">
+  <p class="small muted"><span class="oid">{{.ItemID}}</span> · {{.Lang}} · {{date .CreatedAt}}{{if .File}} · <code>{{.File}}</code>{{end}}</p>
+  {{if .Question}}<p class="stem">{{.Question.Question}}</p>{{else}}<p class="notice warn">{{$.T "admin.item_missing"}}</p>{{end}}
+  <blockquote class="msg">{{.Message}}</blockquote>
+  <form method="post" action="{{$.L (print "/admin/reports/" .ID "/resolve/")}}" class="resolve">
+    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+    <label>{{$.T "admin.resolution"}}
+      <select name="resolution">{{range $.D.resolutions}}<option value="{{.}}">{{$.T (print "admin.res." .)}}</option>{{end}}</select>
+    </label>
+    <label>{{$.T "admin.note"}} <input type="text" name="note" maxlength="500"></label>
+    <button class="btn small">{{$.T "admin.close"}}</button>
+  </form>
+</section>
+{{end}}
+{{else}}<p class="muted">{{.T "admin.none"}}</p>{{end}}
+
+<h2>{{.T "admin.recent"}}</h2>
+{{if .D.done}}
+<table class="list">
+  <thead><tr><th>{{.T "admin.item"}}</th><th>{{.T "admin.report"}}</th><th>{{.T "admin.resolution"}}</th><th>{{.T "admin.closed"}}</th></tr></thead>
+  <tbody>
+  {{range .D.done}}
+  <tr><td class="oid">{{.ItemID}}</td><td>{{.Message}}</td><td>{{.Resolution}}</td><td>{{date .ResolvedAt}}</td></tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}<p class="muted">{{.T "admin.none_closed"}}</p>{{end}}
+{{end}}

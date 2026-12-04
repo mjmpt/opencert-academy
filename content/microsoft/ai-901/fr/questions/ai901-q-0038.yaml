@@ -1,0 +1,16 @@
+id: ai901-q-0038
+exam: ai-901
+lang: fr
+scenario: "Une entreprise a besoin d'une recherche sémantique sur 50 000 documents internes pour alimenter un assistant de chat."
+question: "Quel type de modèle faut-il pour indexer les documents ?"
+options:
+  - { id: a, text: "Modèle de génération d'images" }
+  - { id: b, text: "Modèle vocal" }
+  - { id: c, text: "Modèle d'embeddings" }
+  - { id: d, text: "Modèle de raisonnement uniquement" }
+explanation:
+  correct: "Les modèles d'embeddings créent des vecteurs pour la recherche sémantique et la récupération."
+  wrong:
+    a: "Il crée des images."
+    b: "Il traite de l'audio."
+    d: "Il génère des réponses, pas des vecteurs."

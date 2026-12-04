@@ -1,0 +1,31 @@
+id: cysa-q-0084
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In the Cyber Kill Chain, which stage comes immediately after delivery?"
+question: "Choose the stage."
+options:
+  - { id: a, text: "Reconnaissance" }
+  - { id: b, text: "Command and control" }
+  - { id: c, text: "Exploitation" }
+  - { id: d, text: "Actions on objectives" }
+answer: [c]
+explanation:
+  correct: "Delivery is followed by exploitation, then installation."
+  wrong:
+    a: "First stage."
+    b: "Later."
+    d: "Final stage."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-24
+    expect: ["tactics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

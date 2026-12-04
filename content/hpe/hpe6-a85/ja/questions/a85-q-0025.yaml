@@ -1,0 +1,16 @@
+id: a85-q-0025
+exam: hpe6-a85
+lang: ja
+scenario: "ギガビットの銅線のリンクが、100 Mbpsでネゴシエーションを繰り返しています。"
+question: "最初に疑うべきものは何ですか。"
+options:
+  - { id: a, text: "間違ったVLAN" }
+  - { id: b, text: "損傷したケーブルのペア" }
+  - { id: c, text: "DHCPの枯渇" }
+  - { id: d, text: "RADIUSの失敗" }
+explanation:
+  correct: "ギガビットイーサネットは4つのペアすべてを使います。1つのペアが壊れていると、多くの場合100 Mbpsに落ちます。"
+  wrong:
+    a: "VLANは速度に影響しません。"
+    c: "リンクの速度とは無関係です。"
+    d: "リンクの速度とは無関係です。"

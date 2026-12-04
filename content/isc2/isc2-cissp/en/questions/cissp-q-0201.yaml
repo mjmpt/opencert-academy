@@ -1,0 +1,31 @@
+id: cissp-q-0201
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Remote staff connect through a VPN with split tunneling: company traffic goes through the tunnel, everything else goes straight to the internet. A laptop picked up malware from a website while connected and then reached internal file shares."
+question: "Which change BEST closes this path, accepting more load on the VPN?"
+options:
+  - { id: a, text: "Force a full tunnel so all traffic passes the company's web filtering and inspection" }
+  - { id: b, text: "Shorten the VPN session timeout to one hour" }
+  - { id: c, text: "Allow only IPv4 through the tunnel" }
+  - { id: d, text: "Let users choose split or full tunnel themselves" }
+answer: [a]
+explanation:
+  correct: "With split tunneling the laptop is on the internet and the internal network at the same time, outside the company's inspection. A full tunnel sends all traffic through corporate controls. The trade-off is bandwidth, which the question accepts."
+  wrong:
+    b: "The malware can act within any session length."
+    c: "Does not change what reaches the laptop from the internet."
+    d: "Leaves the risk to each user's judgment."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+    title: "SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)"
+    checked: 2026-12-02
+    expect: ["telework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

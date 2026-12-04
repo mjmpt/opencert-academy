@@ -1,0 +1,16 @@
+id: ccna-q-0039
+exam: ccna-v2
+lang: ja
+scenario: "監査で、毎晩の設定バックアップが TFTP で送られていることが指摘されました。"
+question: "認証情報とデータを暗号化する代替手段はどれですか。"
+options:
+  - { id: a, text: "FTP" }
+  - { id: b, text: "Telnet" }
+  - { id: c, text: "タイムアウトを長くした TFTP" }
+  - { id: d, text: "SSH 上の SCP または SFTP" }
+explanation:
+  correct: "SCP と SFTP は SSH の上で動作し、認証情報とファイルの内容の両方を暗号化します。"
+  wrong:
+    a: "FTP は認証情報を平文で送ります。"
+    b: "Telnet はファイル転送のプロトコルではなく、暗号化もされていません。"
+    c: "TFTP には暗号化がありません。"

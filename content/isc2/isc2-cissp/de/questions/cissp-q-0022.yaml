@@ -1,0 +1,16 @@
+id: cissp-q-0022
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen möchte Gewissheit haben, dass ein Cloud-Lohnabrechnungsanbieter seine Daten schützt."
+question: "Welcher Nachweis sollte am BESTEN angefordert werden?"
+options:
+  - { id: a, text: "Eine Marketingbroschüre" }
+  - { id: b, text: "Die interne Mitarbeiterliste des Anbieters" }
+  - { id: c, text: "Ein aktueller unabhängiger Prüfbericht wie SOC 2 Type II sowie vertragliche Sicherheitsklauseln" }
+  - { id: d, text: "Eine Zusicherung per E-Mail" }
+explanation:
+  correct: "Unabhängige Testate über einen Prüfzeitraum und vertragliche Verpflichtungen liefern verlässliche Sicherheit über einen Lieferanten."
+  wrong:
+    a: "Kein unabhängiger Nachweis."
+    b: "Nicht relevant für die Wirksamkeit von Kontrollen."
+    d: "Weder durchsetzbar noch geprüft."

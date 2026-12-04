@@ -1,0 +1,16 @@
+id: netp-q-0004
+exam: netplus
+lang: de
+scenario: "Eine Videostreaming-Anwendung toleriert einige verlorene Pakete, aber keine Verzögerung, weshalb die Entwickler ein verbindungsloses Transportprotokoll gewählt haben."
+question: "Welches Protokoll haben sie gewählt?"
+options:
+  - { id: a, text: "TCP" }
+  - { id: b, text: "UDP" }
+  - { id: c, text: "ICMP" }
+  - { id: d, text: "ARP" }
+explanation:
+  correct: "UDP sendet Datagramme ohne Verbindungsaufbau oder erneute Übertragung, was für Echtzeitmedien geeignet ist."
+  wrong:
+    a: "Verbindungsorientiert mit erneuten Übertragungen."
+    c: "Wird für Diagnose und Fehlermeldungen verwendet."
+    d: "Löst Adressen in einem LAN auf."

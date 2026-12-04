@@ -1,0 +1,16 @@
+id: netp-q-0096
+exam: netplus
+lang: es
+scenario: "Un ticket dice \"internet está lento\". El técnico pregunta quién está afectado, desde cuándo, y si cambió algo."
+question: "¿Qué paso es este?"
+options:
+  - { id: a, text: "Probar la teoría" }
+  - { id: b, text: "Implementar la solución" }
+  - { id: c, text: "Documentar los hallazgos" }
+  - { id: d, text: "Identificar el problema" }
+explanation:
+  correct: "Reunir información, preguntar a los usuarios y encontrar los cambios forma parte de identificar el problema."
+  wrong:
+    a: "Llega después."
+    b: "Llega después."
+    c: "Es el último paso."

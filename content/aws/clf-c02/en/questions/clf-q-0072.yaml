@@ -1,0 +1,31 @@
+id: clf-q-0072
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer team wants to upload its web application code and have AWS provision the instances, load balancer and scaling, while still being able to see those resources."
+question: "Which service fits?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+answer: [b]
+explanation:
+  correct: "Elastic Beanstalk deploys and manages the platform for uploaded code, including capacity, load balancing and scaling."
+  wrong:
+    a: "CloudTrail records API activity."
+    c: "EKS runs Kubernetes; the team would manage cluster workloads."
+    d: "Batch runs batch computing jobs."
+sources:
+  - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html
+    title: "What is AWS Elastic Beanstalk? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Elastic Beanstalk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

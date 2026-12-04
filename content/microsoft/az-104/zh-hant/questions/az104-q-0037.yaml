@@ -1,0 +1,16 @@
+id: az104-q-0037
+exam: az-104
+lang: zh-hant
+scenario: "一個 App Service 應用程式必須連到某個資料庫，該資料庫在 VNet 中只有私人 IP。"
+question: "哪個功能可以讓應用程式對 VNet 進行傳出存取？"
+options:
+  - { id: a, text: "應用程式上的私人端點" }
+  - { id: b, text: "VNet 整合" }
+  - { id: c, text: "存取限制" }
+  - { id: d, text: "部署位置" }
+explanation:
+  correct: "VNet 整合可讓應用程式對虛擬網路進行傳出呼叫。"
+  wrong:
+    a: "私人端點用於對應用程式進行傳入存取。"
+    c: "過濾傳入流量。"
+    d: "用於發布版本。"

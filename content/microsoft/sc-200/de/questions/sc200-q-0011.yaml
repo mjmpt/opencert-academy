@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: de
+scenario: "Die Compliance verlangt, dass Firewall-Protokolle sieben Jahre aufbewahrt werden. Analysten fragen aber nur die letzten 90 Tage ab, und die Kosten der Analytics-Ebene sind zu hoch."
+question: "Was ist der kosteneffizienteste Ansatz?"
+options:
+  - { id: a, text: "90 Tage in der Analytics-Ebene und die gesamte Aufbewahrung in der Data-Lake-Ebene" }
+  - { id: b, text: "Sieben Jahre in der Analytics-Ebene" }
+  - { id: c, text: "Firewall-Protokolle nach 90 Tagen löschen" }
+  - { id: d, text: "Protokolle in eine Arbeitsmappe exportieren" }
+explanation:
+  correct: "Die Data-Lake-Ebene von Sentinel speichert Daten für lange Aufbewahrung (bis zu 12 Jahre) günstig. Die Analytics-Ebene hält die aktuellen Daten für Erkennungen."
+  wrong:
+    b: "Höchste Kosten."
+    c: "Verstößt gegen die Compliance."
+    d: "Arbeitsmappen speichern keine Daten."

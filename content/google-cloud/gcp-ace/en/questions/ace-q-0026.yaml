@@ -1,0 +1,31 @@
+id: ace-q-0026
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pods in a GKE Standard cluster stay pending because no node has room."
+question: "Which feature adds nodes automatically?"
+options:
+  - { id: a, text: "Horizontal pod autoscaler" }
+  - { id: b, text: "Cluster autoscaler on the node pool" }
+  - { id: c, text: "Vertical Pod Autoscaler" }
+  - { id: d, text: "Cloud NAT" }
+answer: [b]
+explanation:
+  correct: "The cluster autoscaler adds nodes when pods cannot be scheduled and removes underused nodes."
+  wrong:
+    a: "It adds pods, not nodes."
+    c: "It changes pod requests, not node count."
+    d: "Unrelated."
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler
+    title: "Cluster autoscaler (GKE)"
+    checked: 2026-11-22
+    expect: ["cluster autoscaler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

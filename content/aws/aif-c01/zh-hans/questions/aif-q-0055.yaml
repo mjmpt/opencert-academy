@@ -1,0 +1,19 @@
+id: aif-q-0055
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一家保险公司需要对一次性积压的 200,000 份历史理赔文件生成摘要，结果只需在几天内完成，无需秒级返回。
+question: >
+  哪项 Amazon Bedrock 选项最具成本效益？
+options:
+  - { id: a, text: "对每份文件发起按需实时调用（On-demand）" }
+  - { id: b, text: "批量推理（Batch inference）" }
+  - { id: c, text: "购买 6 个月承诺期的 Provisioned Throughput" }
+  - { id: d, text: "仅使用提示词缓存（Prompt caching）" }
+explanation:
+  correct: >
+    Bedrock 批量推理以异步方式处理大规模提示词集合，单价低于按需推理，非常适合可接受等待时间的积压任务。
+  wrong:
+    a: "按需调用虽然可行，但对于离线批量任务而言，每 Token 成本高于批量推理。"
+    c: "为一次性任务购买长期承诺容量，在积压处理完毕后会造成资源浪费。"
+    d: "提示词缓存适合优化重复前缀的成本，但无法像批量推理定价那样显著降低此类离线任务的总费用。"

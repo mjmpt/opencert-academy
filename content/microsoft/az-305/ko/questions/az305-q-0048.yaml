@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: ko
+scenario: "파트너는 40개의 API를 호출합니다. 회사는 속도 제한, JWT 검증, 버전 관리, 개발자 포털을 갖춘 단일 게이트웨이가 필요합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "Application Gateway 단독" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management는 정책, 제품, 구독, 버전, 개발자 포털을 갖춘 API 게이트웨이를 제공합니다."
+  wrong:
+    a: "4계층 전용입니다."
+    b: "7계층 라우팅과 WAF를 제공하지만, API 제품과 포털은 제공하지 않습니다."
+    c: "DNS 라우팅용입니다."

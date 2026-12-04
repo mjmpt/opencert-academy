@@ -1,0 +1,16 @@
+id: az305-q-0042
+exam: az-305
+lang: ja
+scenario: "チームは、30 個のマイクロサービスにまたがって、カスタム Kubernetes オペレーターとサービス メッシュを必要としています。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "Container Apps" }
+  - { id: b, text: "App Service" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Kubernetes Service" }
+explanation:
+  correct: "AKS は、オペレーターやメッシュ向けに、完全な Kubernetes API を備えたマネージド コントロール プレーンを提供します。"
+  wrong:
+    a: "カスタム オペレーター向けに Kubernetes API を公開していません。"
+    b: "コンテナー オーケストレーターではありません。"
+    c: "イベント駆動のコード向けです。"

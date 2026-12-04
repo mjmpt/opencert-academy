@@ -1,0 +1,16 @@
+id: clf-q-0042
+exam: clf-c02
+lang: zh-hant
+scenario: "分析人員希望直接對已存放在 Amazon S3 中的 CSV 與 Parquet 檔案執行 SQL 查詢，不需要將資料載入資料庫，也不需要管理伺服器。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon Redshift" }
+  - { id: b, text: "Amazon Kinesis" }
+  - { id: c, text: "Amazon Athena" }
+  - { id: d, text: "Amazon RDS" }
+explanation:
+  correct: "Athena 可以直接對 S3 中的資料執行標準 SQL。它是無伺服器服務，而且依查詢次數付費。"
+  wrong:
+    a: "Redshift 是資料倉儲；通常必須先把資料載入其中。"
+    b: "Kinesis 用於收集並處理串流資料。"
+    d: "RDS 是關聯式資料庫，必須先把資料載入其中。"

@@ -1,0 +1,16 @@
+id: cc-q-0112
+exam: isc2-cc
+lang: es
+scenario: "Una empresa quiere recibir alertas diarias cuando cualquier recurso de la nube tenga acceso público o el registro desactivado."
+question: "¿Qué herramienta corresponde?"
+options:
+  - { id: a, text: "Una calculadora de precios" }
+  - { id: b, text: "Un sitio caliente" }
+  - { id: c, text: "Una VLAN" }
+  - { id: d, text: "Gestión de la postura de seguridad en la nube (CSPM)" }
+explanation:
+  correct: "Las herramientas CSPM detectan de forma continua las configuraciones incorrectas en la nube."
+  wrong:
+    a: "Estima costos."
+    b: "Es un lugar de recuperación."
+    c: "Es un segmento de red."

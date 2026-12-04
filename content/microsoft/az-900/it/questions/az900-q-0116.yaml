@@ -1,0 +1,16 @@
+id: az900-q-0116
+exam: az-900
+lang: it
+scenario: "I log di controllo devono essere conservati per sette anni e non vengono quasi mai letti; eventuali ritardi di ore nella lettura sono accettabili."
+question: "Quale livello di accesso risulta più economico per l'archiviazione?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Il livello Archive offre il costo di archiviazione più basso, ma i dati sono offline e richiedono la reidratazione."
+  wrong:
+    a: "Costo di archiviazione più elevato."
+    c: "Più economico di Hot, ma non il più economico."
+    d: "Progettato per le prestazioni."

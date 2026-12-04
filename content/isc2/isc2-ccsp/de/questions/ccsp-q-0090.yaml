@@ -1,0 +1,16 @@
+id: ccsp-q-0090
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Rechenzentrum möchte verhindern, dass ein Besucher einer beschäftigten Person durch die Sicherheitstür folgt."
+question: "Welche physische Kontrolle wirkt gegen Tailgating?"
+options:
+  - { id: a, text: "Eine Personenschleuse (Mantrap) oder verriegelte Doppeltüren, die jeweils nur eine Person einlassen" }
+  - { id: b, text: "Ein Hinweis auf Videoüberwachung am Empfang" }
+  - { id: c, text: "Ein höherer Zaun um den Parkplatz" }
+  - { id: d, text: "Stärkere WLAN-Passwörter" }
+explanation:
+  correct: "Personenschleusen und Drehkreuze erzwingen den Einzelzutritt an sensiblen Türen."
+  wrong:
+    b: "Schreckt ab, verhindert aber nicht."
+    c: "Nur äußerer Perimeter."
+    d: "Logische Kontrolle."

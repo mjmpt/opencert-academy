@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: fr
+scenario: "Un utilisateur colle un très long document dans un chat, et le modèle ignore les premiers chapitres."
+question: "Quelle est la cause la plus probable ?"
+options:
+  - { id: a, text: "L'entrée a dépassé la fenêtre de contexte du modèle, de sorte que le début du texte a été coupé" }
+  - { id: b, text: "Le modèle était hors ligne" }
+  - { id: c, text: "La température était fixée à zéro" }
+  - { id: d, text: "Le modèle n'a pas d'embeddings" }
+explanation:
+  correct: "Les fenêtres de contexte limitent le nombre de tokens que le modèle peut prendre en compte à la fois."
+  wrong:
+    b: "Il a répondu."
+    c: "Cela ne supprime pas de texte."
+    d: "Tous les modèles les utilisent en interne."

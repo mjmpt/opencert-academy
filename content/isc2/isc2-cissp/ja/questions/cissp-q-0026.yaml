@@ -1,0 +1,16 @@
+id: cissp-q-0026
+exam: isc2-cissp
+lang: ja
+scenario: "FIPS 199において、あるシステムの機密性への影響度は低（Low）、完全性への影響度は高（High）、可用性への影響度は中（Moderate）と評価されました。"
+question: "このシステムの総合的なセキュリティカテゴリは何ですか。"
+options:
+  - { id: a, text: "低（Low）" }
+  - { id: b, text: "中（Moderate）" }
+  - { id: c, text: "高（High）" }
+  - { id: d, text: "カテゴリ分類できない" }
+explanation:
+  correct: "最高水準（ハイウォーターマーク）の原則により、3つのセキュリティ目標の中で最も高い影響度レベルが採用されます。"
+  wrong:
+    a: "最も高い影響度がカテゴリを決定します。"
+    b: "完全性の影響度が高（High）となっています。"
+    d: "カテゴリ分類は可能です。"

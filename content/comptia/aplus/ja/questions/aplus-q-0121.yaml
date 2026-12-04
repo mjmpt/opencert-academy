@@ -1,0 +1,16 @@
+id: aplus-q-0121
+exam: aplus
+lang: ja
+scenario: "あるオフィスでは、スタッフのアカウントが無効化された際にWi-Fiアクセス権を自動的に剥奪したいと考えています。"
+question: "どの構成が適していますか。"
+options:
+  - { id: a, text: "共有パスフレーズを使用する WPA2-Personal" }
+  - { id: b, text: "キャプティブポータル付きのオープンネットワーク" }
+  - { id: c, text: "802.1X と RADIUS を使用する WPA3-Enterprise" }
+  - { id: d, text: "MACフィルタリングを併用した WEP" }
+explanation:
+  correct: "Enterprise モードでは、各ユーザーをディレクトリに対して個別に認証します。"
+  wrong:
+    a: "共有パスワードを使用します。"
+    b: "アカウントと連携していません。"
+    d: "安全ではありません。"

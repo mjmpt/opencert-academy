@@ -1,0 +1,16 @@
+id: az900-q-0113
+exam: az-900
+lang: fr
+scenario: "Un frontal web doit déléguer des tâches de commande à un travailleur d'arrière-plan sans attendre la fin de son exécution."
+question: "Quel service de stockage convient ?"
+options:
+  - { id: a, text: "Azure Disks" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Niveau Archive pour les objets blob" }
+explanation:
+  correct: "Queue Storage stocke les messages afin que les composants puissent fonctionner de manière asynchrone."
+  wrong:
+    a: "Stockage par blocs pour machines virtuelles."
+    b: "Partages de fichiers."
+    d: "Stockage hors ligne."

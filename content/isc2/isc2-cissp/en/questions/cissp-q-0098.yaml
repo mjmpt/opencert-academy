@@ -1,0 +1,31 @@
+id: cissp-q-0098
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall review finds many rules with no owner and an \"allow any\" added during an outage."
+question: "What is the BEST action?"
+options:
+  - { id: a, text: "Leave them, since nothing broke" }
+  - { id: b, text: "Delete all rules at once" }
+  - { id: c, text: "Add more rules on top" }
+  - { id: d, text: "Review and remove unused or overly broad rules through change management, keeping default deny" }
+answer: [d]
+explanation:
+  correct: "Regular, controlled rule reviews keep firewalls effective and aligned with default deny."
+  wrong:
+    a: "Risk remains."
+    b: "Could cause an outage."
+    c: "Increases complexity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

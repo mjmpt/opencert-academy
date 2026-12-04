@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: pt-br
+scenario: "As avaliações dizem \"O quarto era lindo, mas o café da manhã estava frio.\" O hotel quer o sentimento do quarto e do café da manhã separadamente."
+question: "Qual técnica atende?"
+options:
+  - { id: a, text: "Detecção de idioma" }
+  - { id: b, text: "Apenas extração de frases-chave" }
+  - { id: c, text: "Mineração de opinião (sentimento por aspecto)" }
+  - { id: d, text: "Tradução" }
+explanation:
+  correct: "A mineração de opinião liga o sentimento a aspectos específicos."
+  wrong:
+    a: "Identifica o idioma."
+    b: "Assuntos sem sentimento."
+    d: "Muda o idioma."

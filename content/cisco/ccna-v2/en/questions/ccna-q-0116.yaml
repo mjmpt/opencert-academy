@@ -1,0 +1,31 @@
+id: ccna-q-0116
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants an AI assistant's answer to be easy to paste into a change ticket with one row per cause."
+question: "Which prompt component addresses this?"
+options:
+  - { id: a, text: "Persona" }
+  - { id: b, text: "Data classification" }
+  - { id: c, text: "Constraints on the platform" }
+  - { id: d, text: "Output format, such as a table with named columns" }
+answer: [d]
+explanation:
+  correct: "Specifying the output format makes the answer structured and usable."
+  wrong:
+    a: "Sets the role, not the layout."
+    b: "Decides what data may be included."
+    c: "Limits commands, not layout."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-25
+    expect: ["AI RMF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

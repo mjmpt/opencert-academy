@@ -1,0 +1,31 @@
+id: netp-q-0012
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs a private, dedicated connection with predictable latency from its data center to a cloud provider."
+question: "Which option fits?"
+options:
+  - { id: a, text: "Site-to-site VPN over the internet" }
+  - { id: b, text: "Client VPN" }
+  - { id: c, text: "Public IP addresses on cloud VMs" }
+  - { id: d, text: "A direct connection service from the provider (for example a dedicated interconnect)" }
+answer: [d]
+explanation:
+  correct: "Direct connection services give private links with predictable performance."
+  wrong:
+    a: "Shares the internet path."
+    b: "Per device."
+    c: "Over the internet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301
+    title: "RFC 4301, Security Architecture for the Internet Protocol"
+    checked: 2026-11-24
+    expect: ["ipsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

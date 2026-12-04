@@ -1,0 +1,31 @@
+id: cysa-q-0039
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A drive image is passed from the responder to the forensic analyst and then to outside counsel."
+question: "What document records each transfer, time and person?"
+options:
+  - { id: a, text: "Service level agreement" }
+  - { id: b, text: "Memorandum of understanding" }
+  - { id: c, text: "Chain of custody form" }
+  - { id: d, text: "Risk register" }
+answer: [c]
+explanation:
+  correct: "Chain of custody documents who held the evidence, when and what was done with it, so its integrity can be shown in court."
+  wrong:
+    a: "That defines service targets."
+    b: "That records an agreement between parties."
+    d: "That tracks risks."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

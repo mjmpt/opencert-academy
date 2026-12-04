@@ -1,0 +1,16 @@
+id: az900-q-0094
+exam: az-900
+lang: id
+scenario: "Seorang pelatih mendeskripsikan blok bangunan fisik terkecil dari Azure."
+question: "Apakah itu?"
+options:
+  - { id: a, text: "Pasangan wilayah" }
+  - { id: b, text: "Geografi" }
+  - { id: c, text: "Grup manajemen" }
+  - { id: d, text: "Pusat data dengan rak server, daya, pendinginan, dan jaringan" }
+explanation:
+  correct: "Azure dibangun dari pusat data, yang dikelompokkan ke dalam availability zones dan wilayah."
+  wrong:
+    a: "Terbuat dari dua wilayah."
+    b: "Berisi wilayah."
+    c: "Wadah logis."

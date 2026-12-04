@@ -1,0 +1,16 @@
+id: ccna-q-0109
+exam: ccna-v2
+lang: ja
+scenario: "名前付きの拡張 ACL に、10 deny と 20 permit の行があります。その間に新しい permit を挿入する必要があります。"
+question: "ACL を書き直さずに、どのように追加できますか？"
+options:
+  - { id: a, text: "追加できない。ACL は作り直す必要がある" }
+  - { id: b, text: "番号を付けずに追加する。最初に置かれる" }
+  - { id: c, text: "access-class を使う" }
+  - { id: d, text: "ACL の編集モードに入り、シーケンス番号 15 で行を追加する" }
+explanation:
+  correct: "名前付き ACL のエントリにはシーケンス番号があるため、15 番の行は 10 と 20 の間に挿入されます。"
+  wrong:
+    a: "名前付き ACL はシーケンス番号をサポートしています。"
+    b: "番号のない新しい行は、末尾に置かれます。"
+    c: "それは ACL を VTY 回線に適用するものです。"

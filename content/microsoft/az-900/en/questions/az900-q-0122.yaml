@@ -1,0 +1,31 @@
+id: az900-q-0122
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch file server should keep a local cache while the master copy of the share lives in Azure, synced both ways."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Storage Explorer" }
+answer: [a]
+explanation:
+  correct: "Azure File Sync syncs Windows Server with an Azure file share and can tier cold files to the cloud."
+  wrong:
+    b: "One-way copy per run."
+    c: "Offline transfer."
+    d: "Manual GUI tool."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
+    title: "Describe Azure storage services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

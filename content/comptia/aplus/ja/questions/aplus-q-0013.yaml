@@ -1,0 +1,16 @@
+id: aplus-q-0013
+exam: aplus
+lang: ja
+scenario: "ファイアウォールで Linux サーバーへの安全なリモートコマンドラインアクセスを許可する必要があります。"
+question: "どのポートですか。"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+explanation:
+  correct: "SSH は TCP 22 を使用します。"
+  wrong:
+    a: "Telnet であり、暗号化されません。"
+    c: "RDP です。"
+    d: "SNMP です。"

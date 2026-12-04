@@ -1,0 +1,16 @@
+id: aplus-q-0148
+exam: aplus
+lang: de
+scenario: "Nach einem Treiber-Update zeigt ein PC bei jedem Start einen Bluescreen."
+question: "Was ist die beste erste Maßnahme zur Behebung?"
+options:
+  - { id: a, text: "Diesen PC zurücksetzen und alles entfernen" }
+  - { id: b, text: "In den abgesicherten Modus booten und den Treiber zurücksetzen" }
+  - { id: c, text: "Das Motherboard ersetzen" }
+  - { id: d, text: "Die Festplatte formatieren" }
+explanation:
+  correct: "Der abgesicherte Modus lädt grundlegende Treiber, sodass der fehlerhafte Treiber zurückgesetzt werden kann."
+  wrong:
+    a: "Zu drastisch als erster Schritt."
+    c: "Nicht angezeigt."
+    d: "Zerstört Daten."

@@ -1,0 +1,16 @@
+id: clf-q-0039
+exam: clf-c02
+lang: de
+scenario: "Zehn Linux-Webserver in verschiedenen Availability Zones müssen gleichzeitig auf denselben Satz Dateien lesend und schreibend zugreifen."
+question: "Welcher Speicherservice passt dazu?"
+options:
+  - { id: a, text: "Amazon EBS" }
+  - { id: b, text: "EC2 Instance Store" }
+  - { id: c, text: "Amazon S3 Glacier Flexible Retrieval" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "Amazon EFS ist ein gemeinsam genutztes Dateisystem (NFS), das viele Linux-Instanzen über mehrere AZs hinweg gleichzeitig einbinden können."
+  wrong:
+    a: "Ein EBS-Volume ist ein Blockdatenträger, der normalerweise an eine einzelne Instanz in einer AZ angehängt wird."
+    b: "Instance Store ist temporärer lokaler Speicher auf einem einzelnen Host."
+    c: "Glacier Flexible Retrieval ist Archivspeicher, kein eingebundenes Dateisystem."

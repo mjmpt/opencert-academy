@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: zh-hans
+scenario: "IT 经理希望发现本地服务器，评估其对 Azure 的就绪情况和成本，然后将其迁移。"
+question: "哪个服务是此操作的中央枢纽？"
+options:
+  - { id: a, text: "Azure 顾问 (Azure Advisor)" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure 策略 (Azure Policy)" }
+explanation:
+  correct: "Azure Migrate 在一个地方提供发现、评估和迁移工具。"
+  wrong:
+    a: "为现有 Azure 资源提供建议。"
+    c: "用于管理 Azure 外部的资源而无需将其移动。"
+    d: "用于治理规则。"

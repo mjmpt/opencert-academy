@@ -1,0 +1,16 @@
+id: cissp-q-0094
+exam: isc2-cissp
+lang: es
+scenario: "Las cintas de copia de seguridad se envían a una bóveda externa por un mensajero."
+question: "¿Cuál es la protección MÁS importante?"
+options:
+  - { id: a, text: "Etiquetas llamativas que muestren el contenido" }
+  - { id: b, text: "Mensajeros más rápidos" }
+  - { id: c, text: "Guardarlas en la oficina en su lugar" }
+  - { id: d, text: "Cifrar las cintas y registrar las transferencias de custodia" }
+explanation:
+  correct: "Los soportes cifrados y la custodia rastreada protegen los datos si las cintas se pierden o son robadas."
+  wrong:
+    a: "Revela el valor a los ladrones."
+    b: "La rapidez no es protección."
+    c: "Anula la protección externa."

@@ -1,0 +1,31 @@
+id: cbr-q-0119
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The finance team receives a phone call in which a voice that sounds exactly like the CFO urgently asks for a wire transfer."
+question: "What is the best control?"
+options:
+  - { id: a, text: "A call-back procedure on a known number and dual approval for payments" }
+  - { id: b, text: "Stronger Wi-Fi encryption" }
+  - { id: c, text: "Antivirus on the phones" }
+  - { id: d, text: "Blocking all calls from outside" }
+answer: [a]
+explanation:
+  correct: "AI voice cloning makes impersonation convincing. Out-of-band verification and approval rules stop the fraud regardless of how real the voice sounds."
+  wrong:
+    b: "Unrelated."
+    c: "Does not detect a voice call."
+    d: "Not realistic."
+sources:
+  - url: https://attack.mitre.org/techniques/T1566/
+    title: "Phishing, technique T1566 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

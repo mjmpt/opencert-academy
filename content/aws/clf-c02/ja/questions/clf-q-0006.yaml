@@ -1,0 +1,16 @@
+id: clf-q-0006
+exam: clf-c02
+lang: ja
+scenario: "ある企業はワークロードが消費するエネルギーを削減したいと考えています。バッチジョブをマネージドサービスに移行し、サーバーの平均使用率を20パーセントから60パーセントに引き上げました。"
+question: "この目標に焦点を当てているAWS Well-Architectedの柱はどれですか。"
+options:
+  - { id: a, text: "持続可能性 (Sustainability)" }
+  - { id: b, text: "信頼性 (Reliability)" }
+  - { id: c, text: "運用上の優秀性 (Operational excellence)" }
+  - { id: d, text: "セキュリティ (Security)" }
+explanation:
+  correct: "持続可能性の柱は、使用率の向上やマネージドサービスの活用などによって、ワークロードの環境への影響を低減することを目的としています。"
+  wrong:
+    b: "信頼性は、障害からの復旧と需要への対応に関する柱です。"
+    c: "運用上の優秀性は、運用の実行と改善に関する柱です。"
+    d: "セキュリティは、データとシステムの保護に関する柱です。"

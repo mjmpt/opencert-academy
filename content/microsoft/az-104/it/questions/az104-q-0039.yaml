@@ -1,0 +1,16 @@
+id: az104-q-0039
+exam: az-104
+lang: it
+scenario: "Tutto il traffico in uscita da una subnet applicativa deve passare attraverso un'appliance firewall all'indirizzo 10.0.1.4."
+question: "Che cosa occorre configurare?"
+options:
+  - { id: a, text: "Una tabella di route con una route verso il tipo di hop successivo Virtual appliance su 10.0.1.4, associata alla subnet" }
+  - { id: b, text: "Una regola NSG con destinazione 10.0.1.4" }
+  - { id: c, text: "Una zona DNS privata" }
+  - { id: d, text: "Solo un IP pubblico sul firewall" }
+explanation:
+  correct: "Le route definite dall'utente sostituiscono le route di sistema; l'hop successivo Virtual appliance invia il traffico attraverso il firewall."
+  wrong:
+    b: "Gli NSG filtrano il traffico, non lo instradano."
+    c: "Serve solo per la risoluzione dei nomi."
+    d: "Non indirizza il traffico."

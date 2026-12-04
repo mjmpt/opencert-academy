@@ -1,0 +1,19 @@
+id: aif-q-0041
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某个模型在训练数据上的准确率达到 99%，但在未见过的新数据上的准确率仅为 71%。
+question: >
+  最可能存在的问题是什么？
+options:
+  - { id: a, text: "过拟合（Overfitting）" }
+  - { id: b, text: "欠拟合（Underfitting）" }
+  - { id: c, text: "数据漂移（Data drift）" }
+  - { id: d, text: "幻觉（Hallucination）" }
+explanation:
+  correct: >
+    在训练数据上表现极高，而在未见过的数据上表现明显偏低，说明模型记住了训练数据而不是学习了泛化规律，即发生了过拟合。
+  wrong:
+    b: "欠拟合的模型在训练数据上的表现也会很差。"
+    c: "数据漂移发生在部署后生产数据分布发生变化时，而这里的性能差距在评估阶段就已出现。"
+    d: "幻觉是指生成式模型产出缺乏事实依据的内容，而不是分类任务中的泛化差距。"

@@ -1,0 +1,31 @@
+id: ccsp-q-0094
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A national regulator notes that most banks in the country run critical services in the same region of one provider."
+question: "Which risk is the regulator describing?"
+options:
+  - { id: a, text: "Vendor lock-in for one bank" }
+  - { id: b, text: "Insider threat" }
+  - { id: c, text: "Data remanence" }
+  - { id: d, text: "Concentration risk, where one provider failure affects many institutions at once" }
+answer: [d]
+explanation:
+  correct: "Concentration risk grows when many organizations depend on the same provider or region."
+  wrong:
+    a: "Concerns one customer's exit."
+    b: "Not related to shared dependence."
+    c: "Leftover data on media."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "NIST SP 800-30 Rev. 1"
+    checked: 2026-11-24
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

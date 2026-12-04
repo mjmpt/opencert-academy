@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: fr
+scenario: "Un administrateur tente d'attribuer une licence Microsoft 365 à un nouvel utilisateur et reçoit une erreur."
+question: "Quelle propriété utilisateur doit être définie avant qu'une licence puisse être attribuée ?"
+options:
+  - { id: a, text: "Poste (Job title)" }
+  - { id: b, text: "Emplacement d'utilisation (Usage location)" }
+  - { id: c, text: "Responsable (Manager)" }
+  - { id: d, text: "Service (Department)" }
+explanation:
+  correct: "Un emplacement d'utilisation est requis car la disponibilité des licences dépend du pays."
+  wrong:
+    a: "Non requis pour l'attribution de licences."
+    c: "Non requis pour l'attribution de licences."
+    d: "Non requis pour l'attribution de licences."

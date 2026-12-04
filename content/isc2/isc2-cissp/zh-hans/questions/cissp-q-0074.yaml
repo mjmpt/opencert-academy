@@ -1,0 +1,16 @@
+id: cissp-q-0074
+exam: isc2-cissp
+lang: zh-hans
+scenario: "网络工程师在路由器上运行的每条命令，都需要分别进行授权和记录，并且通过加密协议传输。"
+question: "哪种协议符合这一需求？"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "不使用 TLS 的 LDAP" }
+  - { id: c, text: "TACACS+" }
+  - { id: d, text: "SNMPv1" }
+explanation:
+  correct: "TACACS+ 将身份验证、授权和计费分离，并对整个载荷进行加密。"
+  wrong:
+    a: "RADIUS 将身份验证与授权合并，并且只加密密码。"
+    b: "它未加密，也不是设备 AAA 协议。"
+    d: "这是一种管理协议，而不是 AAA 协议。"

@@ -1,0 +1,16 @@
+id: a85-q-0007
+exam: hpe6-a85
+lang: es
+scenario: "Los switches nuevos llegan una semana antes del cambio definitivo."
+question: "¿Cuándo debe actualizarse el firmware a la versión objetivo?"
+options:
+  - { id: a, text: "Durante la preparación, antes del cambio definitivo" }
+  - { id: b, text: "Durante la ventana del cambio" }
+  - { id: c, text: "Un mes después de la puesta en marcha" }
+  - { id: d, text: "Nunca" }
+explanation:
+  correct: "Actualizar durante la preparación descubre problemas pronto y acorta el cambio definitivo."
+  wrong:
+    b: "Añade reinicios y riesgo a la ventana."
+    c: "Deja los equipos con firmware no probado."
+    d: "Las versiones objetivo forman parte del diseño."

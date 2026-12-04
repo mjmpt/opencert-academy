@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: id
+scenario: "Perusahaan asuransi ingin nomor klaim, tanggal, dan jumlah ditarik dari formulir yang dipindai, foto kerusakan, pesan suara, dan video kamera dasbor ke dalam satu format terstruktur."
+question: "Layanan manakah yang dirancang untuk hal ini di semua jenis konten tersebut?"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "Azure Vision OCR" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "Model embedding" }
+explanation:
+  correct: "Content Understanding mengekstrak kolom terstruktur dari dokumen, gambar, audio, dan video menggunakan skema."
+  wrong:
+    a: "Menangani audio saja."
+    b: "Membaca teks dari gambar tetapi tidak memetakan kolom di seluruh audio dan video."
+    d: "Embedding mendukung pencarian, bukan ekstraksi kolom."

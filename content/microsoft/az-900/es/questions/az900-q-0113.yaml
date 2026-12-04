@@ -1,0 +1,16 @@
+id: az900-q-0113
+exam: az-900
+lang: es
+scenario: "Un front end web debe pasar trabajos de pedidos a un worker en segundo plano sin esperarlo."
+question: "¿Qué servicio de almacenamiento encaja?"
+options:
+  - { id: a, text: "Azure Disks" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Blobs en el nivel Archive" }
+explanation:
+  correct: "Queue Storage guarda mensajes para que los componentes trabajen de forma asíncrona."
+  wrong:
+    a: "Almacenamiento en bloque para VMs."
+    b: "Recursos compartidos de archivos."
+    d: "Almacenamiento sin conexión."

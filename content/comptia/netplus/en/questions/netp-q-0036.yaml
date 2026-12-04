@@ -1,0 +1,31 @@
+id: netp-q-0036
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A distributed workforce needs cloud-delivered security (secure web gateway, ZTNA, CASB) combined with WAN optimization."
+question: "Which model describes this?"
+options:
+  - { id: a, text: "Three-tier architecture" }
+  - { id: b, text: "NAT" }
+  - { id: c, text: "VLAN trunking" }
+  - { id: d, text: "SASE (secure access service edge)" }
+answer: [d]
+explanation:
+  correct: "SASE combines networking and security services delivered from the cloud close to users."
+  wrong:
+    a: "Campus design."
+    b: "Address translation."
+    c: "Layer 2 tagging."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

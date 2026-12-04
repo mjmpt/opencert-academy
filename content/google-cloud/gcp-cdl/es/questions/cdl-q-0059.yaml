@@ -1,0 +1,16 @@
+id: cdl-q-0059
+exam: gcp-cdl
+lang: es
+scenario: "Unos analistas de SQL quieren predecir las bajas de socios con datos que ya están en BigQuery, sin exportar datos ni aprender un lenguaje nuevo."
+question: "¿Qué opción encaja mejor?"
+options:
+  - { id: a, text: "Cloud Translation API" }
+  - { id: b, text: "Dynamic Workload Scheduler" }
+  - { id: c, text: "Código de entrenamiento totalmente personalizado en GPUs" }
+  - { id: d, text: "BigQuery ML" }
+explanation:
+  correct: "BigQuery ML permite crear y ejecutar modelos de ML con SQL estándar dentro de BigQuery, donde ya están los datos."
+  wrong:
+    a: "No es una herramienta de predicción para datos tabulares."
+    b: "Obtiene capacidad de GPU y TPU; no construye modelos."
+    c: "Requiere habilidades de ingeniería de ML que los analistas no tienen."

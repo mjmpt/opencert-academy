@@ -1,0 +1,25 @@
+id: az900-q-0053
+exam: az-900
+lang: es
+scenario: >
+  Una productora de vídeo sube a Azure 5 TB de material en bruto al mes y deja que
+  sus clientes descarguen de Azure 40 TB de vídeos terminados al mes. El director
+  financiero pregunta qué parte de este tráfico es probable que aparezca en la
+  factura.
+question: >
+  ¿Qué afirmación es correcta?
+options:
+  - { id: a, text: "Los datos que salen de Azure se facturan, mientras que los que entran en Azure suelen ser gratuitos" }
+  - { id: b, text: "Los datos que entran en Azure se facturan, mientras que los que salen son gratuitos" }
+  - { id: c, text: "Todo el tráfico de red está incluido en el precio de la cuenta de almacenamiento" }
+  - { id: d, text: "El tráfico solo se factura cuando cruza una zona de disponibilidad" }
+explanation:
+  correct: >
+    El tráfico de red es uno de los factores que afectan al coste. La transferencia de
+    datos de entrada suele ser gratuita, mientras que la de salida de Azure se
+    factura. Aquí, los 40 TB de descargas son los que generan el coste de ancho de
+    banda.
+  wrong:
+    b: "Es al revés. La entrada suele ser gratuita y la salida se factura."
+    c: "La capacidad de almacenamiento y la transferencia de datos se facturan por separado."
+    d: "Parte del tráfico entre zonas y regiones se factura, pero aquí el cargo principal es el tráfico saliente a internet."

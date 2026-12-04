@@ -1,0 +1,16 @@
+id: cissp-q-0079
+exam: isc2-cissp
+lang: es
+scenario: "El CISO sigue el \"número de sistemas expuestos a internet con fallos críticos sin parchear\" e informa cuando sube."
+question: "¿Qué tipo de medida es esta?"
+options:
+  - { id: a, text: "Indicador clave de riesgo" }
+  - { id: b, text: "Acuerdo de nivel de servicio" }
+  - { id: c, text: "Objetivo de punto de recuperación" }
+  - { id: d, text: "Tasa anualizada de ocurrencia" }
+explanation:
+  correct: "Los indicadores clave de riesgo (KRI) avisan de que el riesgo sube; los indicadores clave de rendimiento (KPI) miden lo bien que funciona un proceso."
+  wrong:
+    b: "Es una cláusula de contrato."
+    c: "Es un objetivo de pérdida de datos."
+    d: "Es un dato de entrada del análisis de riesgos."

@@ -1,0 +1,16 @@
+id: ccsp-q-0119
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "员工使用单独的密码登录新的 SaaS 应用。公司希望员工使用其企业身份和 MFA 进行登录。"
+question: "哪种解决方案合适？"
+options:
+  - { id: a, text: "按部门使用共享账户" }
+  - { id: b, text: "通过电子表格同步密码" }
+  - { id: c, text: "通过 SAML 或 OpenID Connect 与企业身份提供商建立联合身份" }
+  - { id: d, text: "仅在 SaaS 应用中设置更强的密码" }
+explanation:
+  correct: "联合身份使身份提供商能够对用户进行认证并应用 MFA，同时由 SaaS 应用信任其断言。"
+  wrong:
+    a: "会破坏可追责性。"
+    b: "极不安全。"
+    d: "依然是相互割裂的独立身份。"

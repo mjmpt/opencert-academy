@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: it
+scenario: "I clienti caricano una foto della loro stanza e chiedono quale dimensione di divano vi starebbe."
+question: "Come dovrebbe gestire l'app questa richiesta?"
+options:
+  - { id: a, text: "Eseguire l'OCR sulla foto" }
+  - { id: b, text: "Inviare insieme l'immagine e la domanda a un modello di chat con supporto visivo" }
+  - { id: c, text: "Generare una nuova immagine di un divano" }
+  - { id: d, text: "Usare il riconoscimento vocale" }
+explanation:
+  correct: "I modelli con supporto visivo interpretano le immagini nei prompt e rispondono alle domande su di esse."
+  wrong:
+    a: "L'OCR legge solo il testo."
+    c: "Non risponde alla domanda."
+    d: "L'input è un'immagine."

@@ -1,0 +1,31 @@
+id: cysa-q-0073
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web application scan reports that user input in a search box is returned in the page without encoding."
+question: "Which vulnerability is most likely?"
+options:
+  - { id: a, text: "Cross-site scripting" }
+  - { id: b, text: "Insecure direct object reference" }
+  - { id: c, text: "Server-side request forgery" }
+  - { id: d, text: "Buffer overflow" }
+answer: [a]
+explanation:
+  correct: "Unencoded reflected input points to XSS."
+  wrong:
+    b: "About access to objects."
+    c: "Server making requests."
+    d: "Memory corruption."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10"
+    checked: 2026-11-24
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

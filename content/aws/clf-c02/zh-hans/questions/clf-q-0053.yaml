@@ -1,0 +1,16 @@
+id: clf-q-0053
+exam: clf-c02
+lang: zh-hans
+scenario: "一名运维工程师想知道 eu-west-1 中的某个 AWS 服务问题是否正在影响公司自己的 EC2 实例。"
+question: "该工程师应该查看哪里？"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "AWS Pricing Calculator" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AWS Health Dashboard 显示来自 AWS 且影响您账户资源的事件，例如服务问题和计划维护。"
+  wrong:
+    a: "Trusted Advisor 提供最佳实践检查，而不是实时的 AWS 事件。"
+    c: "Pricing Calculator 用于估算成本。"
+    d: "Artifact 提供合规性文档。"

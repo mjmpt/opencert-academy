@@ -1,0 +1,31 @@
+id: sp8-q-0093
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A plant runs a SCADA system that cannot be patched without stopping production for a week."
+question: "Which approach best reduces its risk now?"
+options:
+  - { id: a, text: "Connect it directly to the internet for vendor support" }
+  - { id: b, text: "Install the newest desktop antivirus on the controllers" }
+  - { id: c, text: "Move it to a public cloud" }
+  - { id: d, text: "Segment it into its own zone with tightly controlled, monitored access" }
+answer: [d]
+explanation:
+  correct: "When patching is not possible, segmentation and controlled access are the main compensating controls for ICS."
+  wrong:
+    a: "That increases exposure."
+    b: "Agents are often unsupported on such systems."
+    c: "Not feasible for plant control."
+sources:
+  - url: https://www.cisa.gov/topics/industrial-control-systems
+    title: "Industrial Control Systems (CISA)"
+    checked: 2026-11-25
+    expect: ["industrial control systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cysa-q-0091
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An incident affects a public website, exposes no data and can be restored in an hour from backups."
+question: "Which factors set its severity?"
+options:
+  - { id: a, text: "Only the number of alerts" }
+  - { id: b, text: "Only the attacker's identity" }
+  - { id: c, text: "The CVSS score of the server" }
+  - { id: d, text: "Functional impact, information impact and recoverability" }
+answer: [d]
+explanation:
+  correct: "Severity combines business impact, data impact and recoverability."
+  wrong:
+    a: "Not enough."
+    b: "Often unknown."
+    c: "A vulnerability measure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3 Incident Response Recommendations (NIST)"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

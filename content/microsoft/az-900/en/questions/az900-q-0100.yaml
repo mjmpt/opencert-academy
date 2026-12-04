@@ -1,0 +1,31 @@
+id: az900-q-0100
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company with 30 subscriptions wants one policy applied to all of them at once."
+question: "Where should the policy be assigned?"
+options:
+  - { id: a, text: "A management group that contains the subscriptions" }
+  - { id: b, text: "Each resource separately" }
+  - { id: c, text: "A resource group" }
+  - { id: d, text: "An availability zone" }
+answer: [a]
+explanation:
+  correct: "Policies and roles on a management group are inherited by all subscriptions under it."
+  wrong:
+    b: "Too much work."
+    c: "Covers one group only."
+    d: "Not a management scope."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+    title: "What are Azure management groups? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["six levels of depth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

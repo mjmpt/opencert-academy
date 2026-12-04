@@ -1,0 +1,16 @@
+id: cdl-q-0044
+exam: gcp-cdl
+lang: fr
+scenario: "Le conseil d'administration d'un assureur demande ce que « transformation numérique » signifie pour son processus de gestion des sinistres."
+question: "Quelle affirmation décrit le mieux la transformation numérique ?"
+options:
+  - { id: a, text: "Remplacer les anciens serveurs par des serveurs plus récents dans le même centre de données" }
+  - { id: b, text: "Déplacer chaque application vers des machines virtuelles dans le cloud sans modification" }
+  - { id: c, text: "Utiliser les technologies numériques modernes pour changer les processus, la culture et la manière dont la valeur atteint les clients" }
+  - { id: d, text: "Acheter un seul progiciel pour tous les services" }
+explanation:
+  correct: "La transformation numérique utilise la technologie pour changer la façon dont l'organisation travaille et sert ses clients, et pas seulement l'endroit où tournent ses serveurs."
+  wrong:
+    a: "Un renouvellement du matériel ne change pas la façon dont l'entreprise fonctionne."
+    b: "C'est une étape de migration, et non la transformation complète."
+    d: "Un seul achat ne change pas, à lui seul, les processus et la culture."

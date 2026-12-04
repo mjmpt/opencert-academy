@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: zh-hans
+scenario: "使用 Kerberos 的遗留本地 Web 应用必须在不使用 VPN 的情况下发布给远程用户，并通过 Entra ID 登录和条件访问进行保护。"
+question: "哪种解决方案最合适？"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "仅 Azure Front Door" }
+  - { id: c, text: "为每个用户配置站点到站点 VPN" }
+  - { id: d, text: "Microsoft Entra 应用代理（或 Private Access），并配合 Kerberos 受限委派" }
+explanation:
+  correct: "Entra 应用代理可以使用 Entra 身份验证发布本地应用，并可以使用 Kerberos 受限委派让用户登录该应用。"
+  wrong:
+    a: "用于连接 VM 的 RDP 和 SSH。"
+    b: "不支持对本地应用进行 Kerberos 委派。"
+    c: "用户仍然需要 VPN。"

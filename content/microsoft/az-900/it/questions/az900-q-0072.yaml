@@ -1,0 +1,16 @@
+id: az900-q-0072
+exam: az-900
+lang: it
+scenario: "Un server di database verrà eseguito 24/7 per almeno tre anni con le stesse dimensioni."
+question: "Quale opzione di prezzo offre solitamente il risparmio maggiore rispetto al pay-as-you-go?"
+options:
+  - { id: a, text: "Prezzi Spot (Spot pricing)" }
+  - { id: b, text: "Una prenotazione triennale" }
+  - { id: c, text: "Pay-as-you-go con arresto manuale" }
+  - { id: d, text: "Un account gratuito" }
+explanation:
+  correct: "Le prenotazioni di uno o tre anni offrono forti sconti per un utilizzo costante e prevedibile."
+  wrong:
+    a: "Può essere rimosso; non adatto a un database attivo 24/7."
+    c: "Un server attivo 24/7 non può essere arrestato."
+    d: "Crediti e servizi limitati."

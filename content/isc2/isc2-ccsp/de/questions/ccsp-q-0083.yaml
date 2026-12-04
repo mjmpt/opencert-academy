@@ -1,0 +1,16 @@
+id: ccsp-q-0083
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Modell wird wöchentlich mit Inhalten neu trainiert, die aus öffentlichen Foren gesammelt wurden. Ein Angreifer veröffentlicht viele gezielt gestaltete Nachrichten, um das Verhalten des Modells zu verändern."
+question: "Um welches Risiko handelt es sich und was hilft dagegen?"
+options:
+  - { id: a, text: "Model Drift; Trainingshäufigkeit erhöhen" }
+  - { id: b, text: "Training Data Poisoning; Datenherkunft prüfen und Daten vor dem Training validieren" }
+  - { id: c, text: "Denial of Service; mehr GPUs hinzufügen" }
+  - { id: d, text: "Prompt Injection; Prompts verkürzen" }
+explanation:
+  correct: "Poisoning zielt auf Trainingsdaten ab; Herkunftsnachweis, Filterung und Validierung reduzieren dieses Risiko."
+  wrong:
+    a: "Häufigeres Neutrainieren würde noch mehr manipulierte Daten aufnehmen."
+    c: "Kein Kapazitätsproblem."
+    d: "Der Angriff befindet sich in den Trainingsdaten."

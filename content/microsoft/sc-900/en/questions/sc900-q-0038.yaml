@@ -1,0 +1,31 @@
+id: sc900-q-0038
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Documents labeled Highly Confidential must stay encrypted and show a watermark, even when emailed outside the company."
+question: "Which feature applies this protection?"
+options:
+  - { id: a, text: "Sensitivity labels" }
+  - { id: b, text: "Retention labels" }
+  - { id: c, text: "Access reviews" }
+  - { id: d, text: "Network security groups" }
+answer: [a]
+explanation:
+  correct: "Sensitivity labels classify content and can apply encryption and markings that travel with the file."
+  wrong:
+    b: "Control keeping and deletion."
+    c: "Identity governance."
+    d: "Network filtering."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/sensitivity-labels
+    title: "Learn about sensitivity labels (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["sensitivity labels"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: es
+scenario: "El servicio de soporte pasa horas restableciendo contraseñas olvidadas."
+question: "¿Qué función permite a los usuarios restablecer su propia contraseña tras verificar su identidad?"
+options:
+  - { id: a, text: "Autoservicio de restablecimiento de contraseña (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR permite restablecer la contraseña o desbloquear la cuenta con métodos de verificación registrados."
+  wrong:
+    b: "Gestiona roles con privilegios."
+    c: "Es un SIEM."
+    d: "Sigue el cumplimiento."

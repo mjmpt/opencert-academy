@@ -1,0 +1,16 @@
+id: cissp-q-0176
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司需要一个能够在数分钟内接管业务、并且数据为最新的灾备站点。成本是次要考虑因素。"
+question: "哪种站点类型符合要求？"
+options:
+  - { id: a, text: "冷站点" }
+  - { id: b, text: "热站点" }
+  - { id: c, text: "温站点" }
+  - { id: d, text: "移动站点" }
+explanation:
+  correct: "热站点配备完整的设备，数据为最新，能够快速接管业务，但成本最高。"
+  wrong:
+    a: "需要数天或数周的时间。"
+    c: "需要数小时到数天的时间。"
+    d: "需要运送和部署。"

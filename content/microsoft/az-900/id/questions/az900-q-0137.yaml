@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: id
+scenario: "Tim menambahkan network security group untuk membatasi lalu lintas antar subnet."
+question: "Lapisan defense-in-depth manakah ini?"
+options:
+  - { id: a, text: "Network" }
+  - { id: b, text: "Physical security" }
+  - { id: c, text: "Data" }
+  - { id: d, text: "Application" }
+explanation:
+  correct: "Lapisan jaringan (network) membatasi komunikasi antar sumber daya."
+  wrong:
+    b: "Gedung datacenter."
+    c: "Melindungi data itu sendiri."
+    d: "Kode yang aman."

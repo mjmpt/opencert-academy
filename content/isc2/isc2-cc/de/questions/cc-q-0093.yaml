@@ -1,0 +1,16 @@
+id: cc-q-0093
+exam: isc2-cc
+lang: de
+scenario: "Eine einzelne Person kann einen Lieferanten anlegen, Rechnungen erfassen und Zahlungen freigeben."
+question: "Welches Prinzip fehlt hier?"
+options:
+  - { id: a, text: "Funktionstrennung" }
+  - { id: b, text: "Need-to-know-Prinzip" }
+  - { id: c, text: "Defense in Depth" }
+  - { id: d, text: "Datenminimierung" }
+explanation:
+  correct: "Die Funktionstrennung teilt kritische Aufgaben auf mehrere Personen auf, sodass Betrug eine Absprache erfordert."
+  wrong:
+    b: "Das Need-to-know-Prinzip betrifft den bedarfsorientierten Informationszugriff."
+    c: "Defense in Depth beschreibt gestaffelte Sicherheitskontrollen."
+    d: "Datenminimierung ist ein Datenschutzprinzip."

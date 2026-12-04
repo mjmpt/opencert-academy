@@ -1,0 +1,16 @@
+id: ai901-q-0003
+exam: ai-901
+lang: de
+scenario: "Ein Unternehmen benennt eine verantwortliche Person für sein KI-Recruiting-Tool, führt Überwachungsprotokolle und ermöglicht es Bewerbern, Entscheidungen vor einem menschlichen Gremium anzufechten."
+question: "Welches Prinzip adressieren diese Maßnahmen hauptsächlich?"
+options:
+  - { id: a, text: "Verantwortlichkeit" }
+  - { id: b, text: "Inklusivität" }
+  - { id: c, text: "Zuverlässigkeit und Sicherheit" }
+  - { id: d, text: "Transparenz" }
+explanation:
+  correct: "Verantwortlichkeit bedeutet, dass Menschen für KI-Systeme und deren Ergebnisse einstehen, einschließlich Aufsicht und Einspruchsmöglichkeiten."
+  wrong:
+    b: "Inklusivität betrifft die Gestaltung für alle Nutzergruppen."
+    c: "Dieses Prinzip betrifft konsistentes und sicheres Verhalten."
+    d: "Erklärungen fördern Transparenz; Zuständigkeiten und Einspruchsmöglichkeiten betreffen Verantwortlichkeit."

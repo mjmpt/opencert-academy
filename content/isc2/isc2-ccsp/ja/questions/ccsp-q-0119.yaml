@@ -1,0 +1,16 @@
+id: ccsp-q-0119
+exam: isc2-ccsp
+lang: ja
+scenario: "従業員が新しい SaaS アプリに別々のパスワードでログインしています。会社は従業員に企業 ID と MFA を使わせたいと考えています。"
+question: "どの解決策が適していますか。"
+options:
+  - { id: a, text: "部署ごとの共有アカウント" }
+  - { id: b, text: "スプレッドシートによるパスワード同期" }
+  - { id: c, text: "SAML または OpenID Connect を用いた企業の ID プロバイダーとのフェデレーション" }
+  - { id: d, text: "SaaS アプリ側のみでパスワードを強化する" }
+explanation:
+  correct: "フェデレーションにより、ID プロバイダーがユーザーを認証して MFA を適用し、SaaS アプリはそのアサーションを信頼できます。"
+  wrong:
+    a: "説明責任が損なわれます。"
+    b: "安全ではありません。"
+    d: "依然として別々の ID のままです。"

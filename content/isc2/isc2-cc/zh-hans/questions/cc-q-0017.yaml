@@ -1,0 +1,16 @@
+id: cc-q-0017
+exam: isc2-cc
+lang: zh-hans
+scenario: "一台文件服务器将数据存储在 RAID 5 阵列上。管理员认为因为 RAID 会保留副本，所以不需要进行备份。"
+question: "为什么这种说法是错误的？"
+options:
+  - { id: a, text: "RAID 5 无法承受任何磁盘故障" }
+  - { id: b, text: "RAID 仅适用于云存储" }
+  - { id: c, text: "RAID 会将误删除和勒索软件加密同步复制到每一块磁盘" }
+  - { id: d, text: "RAID 的速度比备份慢" }
+explanation:
+  correct: "RAID 只能防范硬件故障，无法防止数据被删除、损坏或加密。仍然需要独立的备份。"
+  wrong:
+    a: "RAID 5 可以承受单块磁盘故障。"
+    b: "RAID 是本地磁盘技术。"
+    d: "这里的问题不在于速度。"

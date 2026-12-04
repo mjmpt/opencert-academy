@@ -1,0 +1,31 @@
+id: cbr-q-0045
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.11]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A certificate shows Subject CN=intranet.local and Issuer CN=intranet.local."
+question: "What does this tell you?"
+options:
+  - { id: a, text: "It was issued by a public CA" }
+  - { id: b, text: "It has expired" }
+  - { id: c, text: "It is self-signed" }
+  - { id: d, text: "It is a wildcard certificate" }
+answer: [c]
+explanation:
+  correct: "When the issuer equals the subject, the certificate signed itself. Browsers do not trust it without manual action."
+  wrong:
+    a: "A public CA would appear as issuer."
+    b: "Dates are in the validity field."
+    d: "That would show *. in the name."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc5280
+    title: "RFC 5280, Internet X.509 Public Key Infrastructure Certificate and CRL Profile (IETF)"
+    checked: 2026-11-23
+    expect: ["certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

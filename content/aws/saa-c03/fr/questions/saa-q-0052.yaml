@@ -1,0 +1,16 @@
+id: saa-q-0052
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise doit s'assurer qu'aucun compartiment d'un compte ne puisse être rendu public par erreur."
+question: "Que faut-il activer ?"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "Gestionnaire de versions (Versioning)" }
+  - { id: d, text: "S3 Block Public Access au niveau du compte" }
+explanation:
+  correct: "Block Public Access remplace les politiques de compartiment et les ACL publiques."
+  wrong:
+    a: "Vitesse d'envoi."
+    b: "Coût du stockage."
+    c: "Conserve les anciennes versions."

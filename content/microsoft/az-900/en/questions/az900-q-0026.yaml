@@ -1,0 +1,41 @@
+id: az900-q-0026
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A law firm must move 120 TB of scanned files to Azure Blob Storage. Its
+  internet link is 100 Mbps and is needed for daily work.
+question: >
+  Which option moves the data in the shortest time without using the link?
+options:
+  - { id: a, text: "AzCopy over the internet link" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Storage Explorer" }
+answer: [b]
+explanation:
+  correct: >
+    Azure Data Box is a physical device shipped to you. You copy the data
+    locally and send it back, and Microsoft loads it into your storage account.
+    It is meant for large data sets when the network is too slow.
+  wrong:
+    a: AzCopy is a good tool, but over a 100 Mbps link 120 TB would take months and fill the line.
+    c: Azure File Sync keeps a file server in sync with Azure Files; it still sends data over the network.
+    d: Storage Explorer is a graphical tool that uses the network for transfers too.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
+    title: "Describe Azure storage services (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["migration"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

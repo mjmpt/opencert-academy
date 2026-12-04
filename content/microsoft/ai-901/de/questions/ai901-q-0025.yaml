@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: de
+scenario: "Kunden laden ein Foto ihres Zimmers hoch und fragen, welche Sofagröße hineinpassen würde."
+question: "Wie sollte die App dies verarbeiten?"
+options:
+  - { id: a, text: "OCR auf dem Foto ausführen" }
+  - { id: b, text: "Das Bild und die Frage zusammen an ein bildfähiges Chat-Modell senden" }
+  - { id: c, text: "Ein neues Bild eines Sofas generieren" }
+  - { id: d, text: "Speech to Text verwenden" }
+explanation:
+  correct: "Bildfähige Modelle interpretieren Bilder in Prompts und beantworten Fragen dazu."
+  wrong:
+    a: "OCR liest nur Text."
+    c: "Beantwortet die Frage nicht."
+    d: "Die Eingabe ist ein Bild."

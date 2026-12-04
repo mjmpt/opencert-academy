@@ -1,0 +1,16 @@
+id: aif-q-0073
+exam: aif-c01
+lang: ja
+scenario: "ある金融機関は、勾配ブースティング決定木モデルによって融資を却下された各申込者に対し、その判断に最も影響した要因を説明する必要があります。"
+question: "個別の判断ごとの説明を提供する手法はどれですか。"
+options:
+  - { id: a, text: "SHAP (Shapley値) に基づく特徴量帰属" }
+  - { id: b, text: "より高いTemperature" }
+  - { id: c, text: "BLEUスコア" }
+  - { id: d, text: "バッチ推論 (Batch inference)" }
+explanation:
+  correct: "SHAPは特定の予測に対して各特徴量の重要度スコアを割り当て、複雑なモデルの個別判断ごとの説明を提供します。"
+  wrong:
+    b: "Temperatureは生成モデルのサンプリングに適用されるパラメータです。"
+    c: "BLEUは翻訳の重複度を測定します。"
+    d: "バッチ推論は処理モードであり、説明手法ではありません。"

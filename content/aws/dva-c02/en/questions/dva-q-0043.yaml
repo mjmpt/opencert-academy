@@ -1,0 +1,31 @@
+id: dva-q-0043
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CloudFormation template needs the database password when it creates an RDS instance, but the password must not appear in the template or in stack parameters."
+question: "What should the template use?"
+options:
+  - { id: a, text: "A NoEcho parameter with a default value" }
+  - { id: b, text: "A Mappings section" }
+  - { id: c, text: "A dynamic reference to a Secrets Manager secret" }
+  - { id: d, text: "An Outputs value" }
+answer: [c]
+explanation:
+  correct: "Dynamic references such as {{resolve:secretsmanager:...}} make CloudFormation fetch the value at deploy time without storing it in the template."
+  wrong:
+    a: "The default still lives in the template."
+    b: "Values are written in the template."
+    d: "Outputs expose values."
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html
+    title: "Get values stored in other services using dynamic references"
+    checked: 2026-11-24
+    expect: ["dynamic reference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

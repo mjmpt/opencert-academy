@@ -1,0 +1,31 @@
+id: sc200-q-0006
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a human-operated ransomware attack, Defender XDR detected a compromised account moving laterally and disabled it within minutes, without an analyst."
+question: "Which capability did this?"
+options:
+  - { id: a, text: "Alert tuning" }
+  - { id: b, text: "A custom detection rule" }
+  - { id: c, text: "Automatic attack disruption" }
+  - { id: d, text: "Threat analytics" }
+answer: [c]
+explanation:
+  correct: "Automatic attack disruption uses high-confidence signals to contain compromised users and devices during active attacks."
+  wrong:
+    a: "Hides alerts."
+    b: "Possible, but it needs a rule written in advance."
+    d: "Reports on threats; takes no action."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption
+    title: "Automatic attack disruption in Defender XDR (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["attack disruption", "contain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

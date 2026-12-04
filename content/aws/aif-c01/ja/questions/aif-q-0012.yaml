@@ -1,0 +1,16 @@
+id: aif-q-0012
+exam: aif-c01
+lang: ja
+scenario: "あるアーキテクトは、異なるチームのエージェントが1つの標準的な統合方式を通じて同じCRMおよびチケット管理ツールに接続できるようにしたいと考えています。"
+question: "これに対処する概念はどれですか。"
+options:
+  - { id: a, text: "Chain-of-thoughtプロンプティング" }
+  - { id: b, text: "継続的事前学習" }
+  - { id: c, text: "プロンプトキャッシング" }
+  - { id: d, text: "Model Context Protocol (MCP)" }
+explanation:
+  correct: "MCPは、エージェントが外部ツールやデータソースに接続する方法を標準化するオープンプロトコルです。"
+  wrong:
+    a: "Chain-of-thoughtプロンプティングは推論手法です。"
+    b: "継続的事前学習はドメインデータでモデルをトレーニングする手法です。"
+    c: "プロンプトキャッシングは繰り返されるプロンプトのプレフィックスを再利用します。"

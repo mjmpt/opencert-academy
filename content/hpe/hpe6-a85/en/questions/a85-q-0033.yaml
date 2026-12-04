@@ -1,0 +1,31 @@
+id: a85-q-0033
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A student plugs a home router into a wall port and clients start getting wrong addresses."
+question: "Which LAN best practice prevents this?"
+options:
+  - { id: a, text: "Higher PoE priority" }
+  - { id: b, text: "More SSIDs" }
+  - { id: c, text: "DHCP snooping with only uplinks trusted" }
+  - { id: d, text: "Lower transmit power" }
+answer: [c]
+explanation:
+  correct: "DHCP snooping drops DHCP server messages from untrusted access ports."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/concept/port-security-dhcp-snooping.html
+    title: "DHCP snooping (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["DHCP snooping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

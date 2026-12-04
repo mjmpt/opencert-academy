@@ -1,0 +1,16 @@
+id: aplus-q-0045
+exam: aplus
+lang: de
+scenario: "Ein Benutzer benötigt ein Wechsellaufwerk, das 8 GB große Videodateien speichert und sowohl unter Windows als auch unter macOS funktioniert."
+options:
+  - { id: a, text: "FAT32" }
+  - { id: b, text: "exFAT" }
+  - { id: c, text: "ext4" }
+  - { id: d, text: "APFS" }
+question: "Welches Dateisystem sollte verwendet werden?"
+explanation:
+  correct: "exFAT unterstützt große Dateien und ist auf beiden Systemen lesbar."
+  wrong:
+    a: "Dateigrößenlimit von 4 GB."
+    c: "Linux."
+    d: "Standardmäßig nur macOS."

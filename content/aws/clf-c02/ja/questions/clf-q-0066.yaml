@@ -1,0 +1,16 @@
+id: clf-q-0066
+exam: clf-c02
+lang: ja
+scenario: "ある企業が、氏名やパスポート番号などの個人情報を含むAmazon S3バケットを特定したいと考えています。"
+question: "この目的のために設計されたサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+explanation:
+  correct: "Amazon MacieはAmazon S3内の機密データを検出し、バケットのセキュリティ状態をレポートします。"
+  wrong:
+    b: "Amazon Inspectorはコンピューティングリソースのソフトウェア脆弱性をスキャンします。"
+    c: "Amazon GuardDutyはログやアクティビティから脅威を検出します。"
+    d: "AWS ShieldはDDoS攻撃から保護します。"

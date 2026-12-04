@@ -1,0 +1,31 @@
+id: a85-q-0011
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During cut-over, which should be brought up and verified first?"
+question: "Choose the first step."
+options:
+  - { id: a, text: "Uplinks to the core and device management reachability" }
+  - { id: b, text: "Guest SSID" }
+  - { id: c, text: "Printer ports" }
+  - { id: d, text: "Monthly reports" }
+answer: [a]
+explanation:
+  correct: "Without working uplinks and management, nothing else can be configured or tested."
+  wrong:
+    b: "Depends on uplinks and management."
+    c: "Depends on uplinks."
+    d: "Not part of cut-over."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX"
+    checked: 2026-11-22
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

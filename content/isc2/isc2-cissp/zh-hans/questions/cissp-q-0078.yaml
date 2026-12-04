@@ -1,0 +1,16 @@
+id: cissp-q-0078
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个脚本每五分钟登录一次网上商店，将一件商品加入购物车，并使用测试卡完成结账；如果任何一步失败，就发出告警。"
+question: "这是什么？"
+options:
+  - { id: a, text: "真实用户监控" }
+  - { id: b, text: "模糊测试" }
+  - { id: c, text: "合成事务（综合事务）" }
+  - { id: d, text: "渗透测试" }
+explanation:
+  correct: "合成事务是按脚本执行的操作，用于主动测试功能和可用性。"
+  wrong:
+    a: "真实用户监控是被动地观察真实用户。"
+    b: "模糊测试是发送随机输入。"
+    d: "这不是攻击行为。"

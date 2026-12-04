@@ -1,0 +1,16 @@
+id: clf-q-0033
+exam: clf-c02
+lang: it
+scenario: "Un'azienda esegue SQL Server su EC2 e ogni mese dedica ore alle patch, ai backup e alla configurazione dello standby. Vuole mantenere SQL Server."
+question: "Quale cambiamento elimina la maggior parte di questo lavoro?"
+options:
+  - { id: a, text: "Passare a un'istanza EC2 più grande con più storage" }
+  - { id: b, text: "Spostare i dati su Amazon DynamoDB" }
+  - { id: c, text: "Passare ad Amazon RDS for SQL Server con Multi-AZ" }
+  - { id: d, text: "Spostare i file del database su Amazon S3" }
+explanation:
+  correct: "RDS è un database relazionale gestito. AWS si occupa delle patch, dei backup automatici e dello standby Multi-AZ, e SQL Server è un motore supportato."
+  wrong:
+    a: "Un'istanza EC2 più grande mantiene tutto il lavoro operativo."
+    b: "DynamoDB è NoSQL e richiederebbe la riscrittura dell'applicazione."
+    d: "S3 è storage a oggetti; non può far funzionare un database SQL Server."

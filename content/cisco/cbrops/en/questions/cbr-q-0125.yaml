@@ -1,0 +1,31 @@
+id: cbr-q-0125
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A log shows a user's badge entering the server room at 21:03, and CCTV shows the same person at that time."
+question: "How does the CCTV footage relate to the badge log?"
+options:
+  - { id: a, text: "It is indirect evidence that weakens the log" }
+  - { id: b, text: "It is corroborating evidence" }
+  - { id: c, text: "It replaces the need for a chain of custody" }
+  - { id: d, text: "It is hearsay and cannot be used" }
+answer: [b]
+explanation:
+  correct: "Corroborating evidence supports another piece of evidence, making the conclusion stronger."
+  wrong:
+    a: "It supports the log."
+    c: "Chain of custody still applies."
+    d: "Not applicable."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response"
+    checked: 2026-11-25
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

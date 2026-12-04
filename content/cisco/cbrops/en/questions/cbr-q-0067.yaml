@@ -1,0 +1,31 @@
+id: cbr-q-0067
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Malware sends C2 traffic over TCP 443 that is not valid TLS. The router ACL and the stateful firewall allow it; the NGFW blocks it."
+question: "Why did only the NGFW block it?"
+options:
+  - { id: a, text: "It keeps a connection state table" }
+  - { id: b, text: "It inspects the payload and identifies the real application" }
+  - { id: c, text: "It filters on source and destination port" }
+  - { id: d, text: "It uses NAT" }
+answer: [b]
+explanation:
+  correct: "Deep packet inspection reads the application layer and can see that traffic on port 443 is not real TLS."
+  wrong:
+    a: "The stateful firewall does that too."
+    c: "All three can filter ports."
+    d: "NAT does not identify applications."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/deep_packet_inspection
+    title: "Deep packet inspection (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["packet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

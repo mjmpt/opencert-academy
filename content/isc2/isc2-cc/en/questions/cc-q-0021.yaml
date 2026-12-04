@@ -1,0 +1,31 @@
+id: cc-q-0021
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company's phishing simulation shows that click rates are falling, but fewer people are reporting suspicious emails since managers started naming repeat clickers in meetings."
+question: "What is the best change to the program?"
+options:
+  - { id: a, text: "Increase public naming to raise pressure" }
+  - { id: b, text: "Stop simulations completely" }
+  - { id: c, text: "Give private, supportive feedback and reward reporting" }
+  - { id: d, text: "Only train new employees" }
+answer: [c]
+explanation:
+  correct: "Reporting is the most valuable behavior. Blame discourages it; supportive feedback and an easy reporting channel encourage it."
+  wrong:
+    a: "Shaming lowers reporting."
+    b: "Simulations are useful with good feedback."
+    d: "Everyone needs awareness."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-22
+    expect: ["learning program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

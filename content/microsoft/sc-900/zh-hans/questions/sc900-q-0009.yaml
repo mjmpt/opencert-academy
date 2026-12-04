@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: zh-hans
+scenario: "一家银行希望为员工提供能够抵御网络钓鱼且无需密码的登录方法。"
+question: "哪个选项最合适？"
+options:
+  - { id: a, text: "短信验证码" }
+  - { id: b, text: "Passkeys (FIDO2) 或 Windows Hello for Business" }
+  - { id: c, text: "安全问题" }
+  - { id: d, text: "更长的密码" }
+explanation:
+  correct: "Passkeys 和 Windows Hello for Business 均为无密码且抗网络钓鱼的登录方式。"
+  wrong:
+    a: "容易受到 SIM 卡劫持和网络钓鱼攻击。"
+    c: "基于知识且容易遭到网络钓鱼。"
+    d: "仍然容易遭到网络钓鱼。"

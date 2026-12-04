@@ -1,0 +1,31 @@
+id: cc-q-0095
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Permissions are given to job functions such as \"AP Clerk\", and users are added to them."
+question: "Which model is this?"
+options:
+  - { id: a, text: "DAC" }
+  - { id: b, text: "RBAC" }
+  - { id: c, text: "MAC" }
+  - { id: d, text: "ABAC" }
+answer: [b]
+explanation:
+  correct: "RBAC assigns permissions to roles and users to roles."
+  wrong:
+    a: "Owner-based."
+    c: "Label-based."
+    d: "Attribute-based."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/role_based_access_control
+    title: "Role-based access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["role-based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

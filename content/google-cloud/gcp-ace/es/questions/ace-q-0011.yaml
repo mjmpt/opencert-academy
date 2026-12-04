@@ -1,0 +1,16 @@
+id: ace-q-0011
+exam: gcp-ace
+lang: es
+scenario: "Cuando se carga un archivo en un bucket de Cloud Storage, un pequeño código debe crear una miniatura."
+question: "¿Qué producto es el más simple para esto?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Una VM de Compute Engine que consulta el bucket" }
+  - { id: c, text: "Consultas programadas de BigQuery" }
+  - { id: d, text: "Cloud Run functions activadas por el evento de Cloud Storage" }
+explanation:
+  correct: "Cloud Run functions ejecuta código pequeño basado en eventos, como la carga de objetos."
+  wrong:
+    a: "Demasiada infraestructura para un activador pequeño."
+    b: "Desperdicia recursos y requiere administración."
+    c: "No sirven para procesar imágenes."

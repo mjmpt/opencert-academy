@@ -1,0 +1,16 @@
+id: cc-q-0103
+exam: isc2-cc
+lang: es
+scenario: "Un viajero se conecta a \"Airport_Free_WiFi\", un punto de acceso falso que lee su tráfico."
+question: "¿Qué ataque es este?"
+options:
+  - { id: a, text: "Inundación SYN" }
+  - { id: b, text: "Gemelo malvado (ataque en la ruta)" }
+  - { id: c, text: "Gusano" }
+  - { id: d, text: "Inyección SQL" }
+explanation:
+  correct: "Un gemelo malvado es un punto de acceso falso usado para ataques de hombre en el medio."
+  wrong:
+    a: "Es un ataque de denegación de servicio."
+    c: "Es malware que se propaga solo."
+    d: "Es un ataque a aplicaciones web."

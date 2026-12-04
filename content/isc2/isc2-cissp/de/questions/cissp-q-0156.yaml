@@ -1,0 +1,16 @@
+id: cissp-q-0156
+exam: isc2-cissp
+lang: de
+scenario: "Ein Besucher folgt einem Mitarbeitenden durch eine Ausweistür, ohne seinen eigenen Ausweis vorzuhalten."
+question: "Welche Kontrolle verhindert dies am besten?"
+options:
+  - { id: a, text: "CCTV-Videoaufzeichnung" }
+  - { id: b, text: "Eine Personenschleuse (Mantrap) oder ein Drehkreuz, das nur eine Person pro Ausweis einlässt" }
+  - { id: c, text: "Längere Passwörter" }
+  - { id: d, text: "Besucherausweise mit Foto" }
+explanation:
+  correct: "Personenschleusen und Drehkreuze erzwingen physisch genau eine Person pro Authentifizierung."
+  wrong:
+    a: "Erkennt den Vorfall, stoppt ihn aber nicht."
+    c: "Logische Kontrolle."
+    d: "Hilft bei der Identifizierung, verhindert aber kein Tailgating."

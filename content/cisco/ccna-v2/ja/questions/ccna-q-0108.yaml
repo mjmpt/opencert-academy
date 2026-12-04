@@ -1,0 +1,16 @@
+id: ccna-q-0108
+exam: ccna-v2
+lang: ja
+scenario: "エンジニアが access-list 15 permit 192.168.99.0 0.0.0.255 と入力しました。"
+question: "この ACL はどの種類ですか？"
+options:
+  - { id: a, text: "送信元アドレスを照合する、番号付きの標準 ACL" }
+  - { id: b, text: "番号付きの拡張 ACL" }
+  - { id: c, text: "名前付きの拡張 ACL" }
+  - { id: d, text: "IPv6 の ACL" }
+explanation:
+  correct: "番号 1 から 99 と 1300 から 1999 は標準 ACL であり、送信元アドレスだけを照合します。"
+  wrong:
+    b: "番号付きの拡張 ACL は 100 から 199 または 2000 から 2699 を使います。"
+    c: "番号が付いています。"
+    d: "IPv6 の ACL は名前付きで、IPv6 アドレスを使います。"

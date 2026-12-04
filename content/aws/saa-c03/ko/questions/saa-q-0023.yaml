@@ -1,0 +1,16 @@
+id: saa-q-0023
+exam: saa-c03
+lang: ko
+scenario: "두 개의 AZ에 걸쳐 있는 50개의 Linux 렌더링 노드가 동일한 프로젝트 파일을 동시에 읽고 써야 합니다."
+question: "어떤 스토리지가 적합합니까?"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "모든 노드에 연결된 하나의 EBS gp3 볼륨" }
+  - { id: c, text: "인스턴스 스토어 볼륨" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+explanation:
+  correct: "EFS는 여러 AZ의 많은 Linux 인스턴스가 동시에 마운트할 수 있는 관리형 NFS 파일 시스템입니다."
+  wrong:
+    b: "EBS 볼륨은 단일 AZ의 인스턴스에 연결되며 다중 연결은 제한적입니다."
+    c: "로컬이며 임시 스토리지입니다."
+    d: "Windows 클라이언트용 SMB 파일 시스템입니다."

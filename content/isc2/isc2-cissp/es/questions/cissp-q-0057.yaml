@@ -1,0 +1,16 @@
+id: cissp-q-0057
+exam: isc2-cissp
+lang: es
+scenario: "Cámaras IoT, controles del edificio y PC de finanzas comparten una única red plana."
+question: "¿Cuál es el MEJOR primer paso de arquitectura?"
+options:
+  - { id: a, text: "Segmentar la red por función y nivel de confianza" }
+  - { id: b, text: "Comprar conmutadores más rápidos" }
+  - { id: c, text: "Desactivar el registro para reducir el ruido" }
+  - { id: d, text: "Dar a todos los dispositivos direcciones IP públicas" }
+explanation:
+  correct: "La segmentación limita el movimiento lateral y permite que cada zona tenga los controles adecuados."
+  wrong:
+    b: "La velocidad no añade seguridad."
+    c: "Elimina la visibilidad."
+    d: "Aumenta la exposición."

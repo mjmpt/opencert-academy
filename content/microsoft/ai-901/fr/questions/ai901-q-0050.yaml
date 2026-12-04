@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: fr
+scenario: "Un kiosque de musée doit répondre rapidement aux questions posées à voix haute, avec une alternance naturelle des tours de parole."
+question: "Quelle option convient le mieux ?"
+options:
+  - { id: a, text: "OCR sur des photos de visiteurs" }
+  - { id: b, text: "Modèle de génération d'images" }
+  - { id: c, text: "Un modèle multimodal compatible audio déployé dans Foundry" }
+  - { id: d, text: "Extraction de phrases clés" }
+explanation:
+  correct: "Les modèles compatibles audio acceptent directement les prompts vocaux et réduisent la latence."
+  wrong:
+    a: "Sans rapport."
+    b: "Sans rapport."
+    d: "Texte uniquement."

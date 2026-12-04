@@ -1,0 +1,16 @@
+id: sc900-q-0033
+exam: sc-900
+lang: zh-hans
+scenario: "一封网络钓鱼电子邮件、一次可疑的云端登录以及笔记本电脑上的一个恶意进程都属于同一次攻击。"
+question: "Microsoft Defender XDR 如何处理这些信号？"
+options:
+  - { id: a, text: "将它们作为单独的警报保留在不同的门户中" }
+  - { id: b, text: "将它们关联成包含完整攻击故事的单个事件" }
+  - { id: c, text: "删除低严重性警报" }
+  - { id: d, text: "将它们转换为敏感度标签" }
+explanation:
+  correct: "Defender XDR 将跨电子邮件、身份、终结点和应用的信号关联成事件，并支持自动响应。"
+  wrong:
+    a: "XDR 会将它们关联起来。"
+    c: "并非其用途。"
+    d: "与此无关。"

@@ -1,0 +1,16 @@
+id: clf-q-0034
+exam: clf-c02
+lang: zh-hant
+scenario: "一個商品目錄頁面每分鐘會執行數千次相同的慢速資料庫查詢。"
+question: "哪一項服務可以把結果保存在記憶體中，以減輕資料庫的負載？"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "ElastiCache 是記憶體內快取。把經常使用的查詢結果存放在這裡，可以縮短回應時間並降低資料庫負載。"
+  wrong:
+    b: "EBS 是供 EC2 使用的區塊儲存，並非用來快取查詢結果的快取層。"
+    c: "DMS 用於遷移資料庫。"
+    d: "Athena 對 S3 中的檔案執行 SQL。"

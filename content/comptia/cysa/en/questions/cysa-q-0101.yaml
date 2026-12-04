@@ -1,0 +1,31 @@
+id: cysa-q-0101
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Email may be compromised during an active incident, but the response team must coordinate."
+question: "How should they communicate?"
+options:
+  - { id: a, text: "Over the compromised email system" }
+  - { id: b, text: "Not at all" }
+  - { id: c, text: "Through an out-of-band channel prepared in advance" }
+  - { id: d, text: "On public social media" }
+answer: [c]
+explanation:
+  correct: "Out-of-band channels protect response communication."
+  wrong:
+    a: "Attacker may read it."
+    b: "Coordination is required."
+    d: "Exposes details."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3 Incident Response Recommendations (NIST)"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

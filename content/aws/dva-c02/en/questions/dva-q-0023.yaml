@@ -1,0 +1,31 @@
+id: dva-q-0023
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hundreds of concurrent Lambda environments connect to an Aurora PostgreSQL cluster and exhaust its connection limit."
+question: "What should the developer use?"
+options:
+  - { id: a, text: "A larger Lambda memory setting" }
+  - { id: b, text: "Amazon RDS Proxy" }
+  - { id: c, text: "Aurora read replicas only" }
+  - { id: d, text: "DynamoDB Streams" }
+answer: [b]
+explanation:
+  correct: "RDS Proxy pools and shares database connections across many clients, protecting the database from connection storms."
+  wrong:
+    a: "Does not reduce the number of connections."
+    c: "Helps reads but each environment still opens its own connections."
+    d: "Unrelated to relational connections."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-11-24
+    expect: ["connection pool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: zh-hans
+scenario: "迁移到 Azure 虚拟机上的旧应用需要域加入、LDAP 和 Kerberos，但团队不想运行域控制器。"
+question: "他们应该使用什么？"
+options:
+  - { id: a, text: "条件访问" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra 域服务 (Domain Services)" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra 域服务提供具有经典 AD 功能的托管域。"
+  wrong:
+    a: "登录策略。"
+    b: "外部用户。"
+    d: "资源权限。"

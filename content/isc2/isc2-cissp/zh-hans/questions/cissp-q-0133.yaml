@@ -1,0 +1,16 @@
+id: cissp-q-0133
+exam: isc2-cissp
+lang: zh-hans
+scenario: "管理层决定购买网络保险，以弥补勒索软件事件造成的损失。"
+question: "这属于哪种风险应对方式？"
+options:
+  - { id: a, text: "规避" }
+  - { id: b, text: "转移" }
+  - { id: c, text: "缓解" }
+  - { id: d, text: "接受" }
+explanation:
+  correct: "保险将财务影响转移给第三方。组织仍然承担其声誉和运营方面的风险。"
+  wrong:
+    a: "该活动仍会继续。"
+    c: "保险并不能降低发生的可能性。"
+    d: "风险是被转移，而非仅仅被接受。"

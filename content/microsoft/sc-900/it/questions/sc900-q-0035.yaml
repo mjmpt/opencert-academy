@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: it
+scenario: "Un responsabile della protezione dei dati chiede se Microsoft usa il contenuto delle email aziendali per indirizzare la pubblicità."
+question: "Quale principio di privacy di Microsoft risponde a questa domanda?"
+options:
+  - { id: a, text: "Trasparenza" }
+  - { id: b, text: "Vantaggi per l'utente" }
+  - { id: c, text: "Nessun targeting basato sui contenuti" }
+  - { id: d, text: "Solide tutele legali" }
+explanation:
+  correct: "Il principio di Microsoft di nessun targeting basato sui contenuti stabilisce che non usa i contenuti dei clienti, come email o chat, per la pubblicità."
+  wrong:
+    a: "Riguarda la chiarezza sull'uso dei dati."
+    b: "Riguarda l'uso dei dati a vantaggio del cliente."
+    d: "Riguarda il rispetto delle leggi sulla privacy."

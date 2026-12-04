@@ -1,0 +1,16 @@
+id: clf-q-0002
+exam: clf-c02
+lang: de
+scenario: "Ein CFO fragt, warum AWS pro Serverstunde weniger berechnen kann, als das Unternehmen für den Betrieb seiner eigenen Server zahlt."
+question: "Welcher Vorteil des Cloud Computing erklärt dies?"
+options:
+  - { id: a, text: "Von massiven Skaleneffekten profitieren" }
+  - { id: b, text: "Geschwindigkeit und Agilität steigern" }
+  - { id: c, text: "Fixe Ausgaben gegen variable Ausgaben tauschen" }
+  - { id: d, text: "In wenigen Minuten global verfügbar sein" }
+explanation:
+  correct: "AWS bündelt die Nutzung einer sehr großen Anzahl von Kunden und erzielt dadurch Skaleneffekte sowie niedrigere variable Preise, als ein einzelnes Unternehmen allein erreichen kann."
+  wrong:
+    b: "Geschwindigkeit und Agilität betreffen, wie schnell Sie experimentieren können, nicht den Stückpreis."
+    c: "Variable Ausgaben ändern, wann Sie zahlen, erklären aber nicht, warum der Preis pro Stunde niedriger ist."
+    d: "Globale Reichweite betrifft Standorte, nicht den Preis."

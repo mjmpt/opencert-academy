@@ -1,0 +1,16 @@
+id: cc-q-0016
+exam: isc2-cc
+lang: zh-hans
+scenario: "业务影响分析指出，在线预订系统最多只能丢失 15 分钟的数据。"
+question: "这描述的是哪个指标？"
+options:
+  - { id: a, text: "恢复时间目标（RTO）" }
+  - { id: b, text: "恢复点目标（RPO）" }
+  - { id: c, text: "最大可容忍停机时间（MTD）" }
+  - { id: d, text: "平均故障间隔时间（MTBF）" }
+explanation:
+  correct: "RPO 是以时间衡量的最大可接受数据丢失量，它决定了数据备份或复制的频率。"
+  wrong:
+    a: "RTO 关注的是停机时间，而非数据丢失量。"
+    c: "该指标衡量的是业务在没有该功能的情况下能够维持多长时间。"
+    d: "MTBF 是一项可靠性指标。"

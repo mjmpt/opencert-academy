@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: it
+scenario: "Un utente ha eliminato un file su una VM e la VM viene sottoposta a backup giornaliero con Azure Backup."
+question: "Qual è l'opzione di ripristino più rapida?"
+options:
+  - { id: a, text: "Sostituire tutti i dischi" }
+  - { id: b, text: "Ripristino a livello di file da un punto di ripristino" }
+  - { id: c, text: "Failover di Site Recovery" }
+  - { id: d, text: "Creare una nuova VM" }
+explanation:
+  correct: "Il ripristino a livello di file monta un punto di ripristino in modo da poter copiare nuovamente i singoli file."
+  wrong:
+    a: "Sovrascrive tutto."
+    c: "È destinato ai disastri regionali."
+    d: "Non è necessario per un solo file."

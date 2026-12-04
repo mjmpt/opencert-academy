@@ -1,0 +1,16 @@
+id: cissp-q-0012
+exam: isc2-cissp
+lang: de
+scenario: "Ein Dokument gibt empfohlene Tipps zur Wahl einprägsamer Passphrasen. Die Befolgung ist freiwillig."
+question: "Um welche Art von Dokument handelt es sich?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Leitlinie (Guideline)" }
+  - { id: c, text: "Richtlinie (Policy)" }
+  - { id: d, text: "Prozedur (Procedure)" }
+explanation:
+  correct: "Leitlinien sind Empfehlungen, keine verbindlichen Anforderungen."
+  wrong:
+    a: "Standards sind verbindlich."
+    c: "Richtlinien sind verbindlich."
+    d: "Prozeduren sind verbindliche Schritt-für-Schritt-Anweisungen."

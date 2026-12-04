@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: zh-hans
+scenario: "审计搜索对 15 分钟前发生的一项活动没有返回任何结果。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "审计事件在活动发生后可能需要一段时间才能被搜索到" }
+  - { id: b, text: "默认情况下所有租户都已禁用审计" }
+  - { id: c, text: "该用户已被删除" }
+  - { id: d, text: "审计仅涵盖 Azure 资源" }
+explanation:
+  correct: "审计记录并非即时生成；在断定事件缺失之前，请留出时间让事件显示出来。"
+  wrong:
+    b: "对于大多数 Microsoft 365 组织，审计默认处于开启状态。"
+    c: "即使账户被删除，相关事件记录仍然保留。"
+    d: "Microsoft Purview 审计同样涵盖 Microsoft 365。"

@@ -1,0 +1,40 @@
+id: az900-q-0056
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A healthcare provider must apply about 20 related policy definitions for a
+  regulation: allowed regions, required encryption, required tags and more. The
+  compliance team wants to assign and track them together as one unit.
+question: >
+  What should the team create?
+options:
+  - { id: a, text: "An Azure Policy initiative" }
+  - { id: b, text: "A management group for each policy" }
+  - { id: c, text: "A custom RBAC role" }
+  - { id: d, text: "A CanNotDelete lock" }
+answer: [a]
+explanation:
+  correct: >
+    An initiative is a collection of policy definitions grouped toward one goal.
+    You assign it once, and the compliance view tracks all its policies together.
+  wrong:
+    b: Management groups organize subscriptions. One per policy would add work, not reduce it.
+    c: A custom role controls what people may do, not which rules resources must follow.
+    d: A lock prevents deletion. It does not evaluate encryption, regions or tags.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    title: What is Azure Policy? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["initiative"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

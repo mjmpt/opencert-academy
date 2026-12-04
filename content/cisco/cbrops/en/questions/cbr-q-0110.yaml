@@ -1,0 +1,31 @@
+id: cbr-q-0110
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After moving workloads to a SaaS platform, the SOC finds it can no longer use its network sensors to see user activity in that application."
+question: "What is the best way to regain visibility?"
+options:
+  - { id: a, text: "Install a tap in the provider's data center" }
+  - { id: b, text: "Block the SaaS platform" }
+  - { id: c, text: "Rely on firewall logs only" }
+  - { id: d, text: "Collect the provider's audit logs through its API into the SIEM" }
+answer: [d]
+explanation:
+  correct: "In the cloud, visibility comes from the provider's logs and APIs, since the customer does not control the network."
+  wrong:
+    a: "Not possible."
+    b: "Not a business option."
+    c: "Encrypted traffic hides activity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+    title: "NIST SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide"
+    checked: 2026-11-25
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

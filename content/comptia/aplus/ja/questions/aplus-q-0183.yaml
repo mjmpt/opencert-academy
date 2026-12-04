@@ -1,0 +1,16 @@
+id: aplus-q-0183
+exam: aplus
+lang: ja
+scenario: "PowerShellスクリプトで、リスト内の各コンピューターに対して同じチェックを繰り返す必要があります。"
+question: "どの構文を使用しますか。"
+options:
+  - { id: a, text: "コメント" }
+  - { id: b, text: "変数のみ" }
+  - { id: c, text: "foreachなどのループ処理" }
+  - { id: d, text: "環境変数" }
+explanation:
+  correct: "ループ処理は、各項目に対して同じ処理を繰り返します。"
+  wrong:
+    a: "コードの説明を記述するものです。"
+    b: "値を保持するためのものです。"
+    d: "システム全体の値を保持するものです。"

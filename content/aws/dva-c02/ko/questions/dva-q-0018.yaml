@@ -1,0 +1,16 @@
+id: dva-q-0018
+exam: dva-c02
+lang: ko
+scenario: "테이블의 파티션 키는 orderId입니다. 이제 앱은 status로 주문을 찾아야 합니다. 예를 들어 PENDING 상태의 모든 주문을 찾아야 합니다."
+question: "개발자는 무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "status에 대한 로컬 보조 인덱스" }
+  - { id: b, text: "더 큰 읽기 용량" }
+  - { id: c, text: "status를 파티션 키로 가지는 글로벌 보조 인덱스" }
+  - { id: d, text: "GetItem에 필터 식 적용하기" }
+explanation:
+  correct: "GSI는 다른 파티션 키를 사용할 수 있으므로, 앱은 모든 주문을 대상으로 status 기준 조회를 할 수 있습니다."
+  wrong:
+    a: "LSI는 기본 테이블의 파티션 키를 공유하므로, status 기준으로 여러 orderId에 걸쳐 조회할 수 없습니다."
+    b: "용량을 늘려도 새로운 액세스 패턴이 생기지는 않습니다."
+    d: "GetItem은 키로 항목 하나를 반환합니다."

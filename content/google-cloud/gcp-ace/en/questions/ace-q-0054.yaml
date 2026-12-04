@@ -1,0 +1,31 @@
+id: ace-q-0054
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to create a VM from a script on a laptop."
+question: "Which tool is designed for this?"
+options:
+  - { id: a, text: "The gcloud CLI" }
+  - { id: b, text: "The Cloud Console only" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Cloud Billing reports" }
+answer: [a]
+explanation:
+  correct: "gcloud manages resources from the command line and scripts."
+  wrong:
+    b: "Not scriptable."
+    c: "Analytics."
+    d: "Costs."
+sources:
+  - url: https://cloud.google.com/sdk/gcloud
+    title: "gcloud CLI overview (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["gcloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

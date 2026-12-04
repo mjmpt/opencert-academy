@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: ko
+scenario: "창고 앱은 사진 속 모든 상자를 찾아 각각 사각형으로 표시해야 합니다."
+question: "어떤 컴퓨터 비전 기법이 적합합니까?"
+options:
+  - { id: a, text: "이미지 분류" }
+  - { id: b, text: "객체 탐지" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "이미지 생성" }
+explanation:
+  correct: "객체 탐지는 객체를 식별하고, 경계 상자로 그 위치를 나타냅니다."
+  wrong:
+    a: "위치 정보 없이 이미지 전체를 분류합니다."
+    c: "텍스트를 읽습니다."
+    d: "새로운 이미지를 만듭니다."

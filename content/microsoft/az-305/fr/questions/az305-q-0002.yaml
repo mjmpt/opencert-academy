@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: fr
+scenario: "Les journaux de ressources doivent être envoyés vers un SIEM tiers qui ingère des flux compatibles Kafka, et vers Azure pour le dépannage sur 30 jours."
+question: "Quelles destinations les paramètres de diagnostic doivent-ils utiliser ?"
+options:
+  - { id: a, text: "Uniquement un espace de travail Log Analytics" }
+  - { id: b, text: "Uniquement un compte de stockage" }
+  - { id: c, text: "Les métriques Azure Monitor" }
+  - { id: d, text: "Un event hub pour le SIEM et un espace de travail Log Analytics pour le dépannage" }
+explanation:
+  correct: "Les paramètres de diagnostic peuvent envoyer les mêmes journaux vers plusieurs destinations, et Event Hubs les diffuse vers des outils externes."
+  wrong:
+    a: "Le SIEM ne recevrait pas le flux."
+    b: "Les journaux ne sont pas diffusés vers le SIEM."
+    c: "Les journaux ne peuvent pas être envoyés sous forme de métriques."

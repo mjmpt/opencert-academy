@@ -1,0 +1,35 @@
+id: clf-q-0045
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Contractors in another country need a full Windows desktop with company apps, without
+  receiving company laptops.
+question: >
+  Which AWS service provides this?
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+answer: [b]
+explanation:
+  correct: >
+    WorkSpaces provides virtual desktops that users reach from their own devices.
+  wrong:
+    a: Amplify builds and hosts web and mobile apps.
+    c: Connect is a contact center service.
+    d: IoT Core connects devices such as sensors.
+sources:
+  - url: https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html
+    title: What is WorkSpaces? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["virtual"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

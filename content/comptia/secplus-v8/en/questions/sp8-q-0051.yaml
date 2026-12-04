@@ -1,0 +1,31 @@
+id: sp8-q-0051
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Investigators want to know whether a suspect entered the server room at night."
+question: "Which data source helps most?"
+options:
+  - { id: a, text: "NetFlow records" }
+  - { id: b, text: "Physical access logs from badge readers" }
+  - { id: c, text: "Vulnerability scan results" }
+  - { id: d, text: "SNMP polling data" }
+answer: [b]
+explanation:
+  correct: "Badge reader logs record physical access, including time and door."
+  wrong:
+    a: "These show network flows."
+    c: "These show weaknesses."
+    d: "That shows device status."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-11-22
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

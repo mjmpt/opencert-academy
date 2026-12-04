@@ -1,0 +1,16 @@
+id: az900-q-0085
+exam: az-900
+lang: ko
+scenario: "팀에서 Azure SQL Database를 사용합니다."
+question: "팀의 책임으로 남는 작업은 무엇입니까?"
+options:
+  - { id: a, text: "데이터베이스 엔진 업데이트 설치" }
+  - { id: b, text: "실패한 디스크 교체" }
+  - { id: c, text: "서버 OS 패치 적용" }
+  - { id: d, text: "스키마 설계 및 데이터 접근 권한 제어" }
+explanation:
+  correct: "PaaS에서는 고객이 데이터, 접근 권한 및 애플리케이션 설계를 계속 소유합니다."
+  wrong:
+    a: "PaaS에서는 Azure가 관리합니다."
+    b: "제공업체의 업무입니다."
+    c: "제공업체의 업무입니다."

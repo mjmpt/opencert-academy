@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: es
+scenario: "Un asistente solo de voz funciona bien para la mayoría, pero los clientes sordos no pueden usarlo."
+question: "¿Qué principio debe abordar el equipo de diseño?"
+options:
+  - { id: a, text: "Equidad" }
+  - { id: b, text: "Transparencia" }
+  - { id: c, text: "Privacidad y protección" }
+  - { id: d, text: "Inclusión" }
+explanation:
+  correct: "Inclusión significa diseñar para que personas de todas las capacidades puedan usar el sistema, por ejemplo con alternativas en texto."
+  wrong:
+    a: "La equidad trata de resultados desiguales para personas similares."
+    b: "Trata de entender el sistema."
+    c: "Trata de proteger datos."

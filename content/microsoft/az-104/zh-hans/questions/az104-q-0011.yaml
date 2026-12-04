@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: zh-hans
+scenario: "财务部门希望在某个订阅的月度支出达到预期金额的 80% 时收到一封电子邮件。"
+question: "应该创建什么？"
+options:
+  - { id: a, text: "在成本管理中创建带有提醒阈值的预算" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "网络安全组规则" }
+explanation:
+  correct: "成本管理中的预算会在实际成本或预测成本达到阈值时发送提醒。"
+  wrong:
+    b: "策略用于控制资源配置。"
+    c: "用于阻止更改。"
+    d: "用于网络流量过滤。"

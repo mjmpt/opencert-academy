@@ -1,0 +1,16 @@
+id: netp-q-0029
+exam: netplus
+lang: de
+scenario: "Ein Subnetz muss 50 Hosts mit dem kleinstmöglichen Adressblock aufnehmen."
+question: "Welches Präfix sollte verwendet werden?"
+options:
+  - { id: a, text: "/27" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/26" }
+  - { id: d, text: "/28" }
+explanation:
+  correct: "Ein /26 hat 64 Adressen und 62 nutzbare Hosts, der kleinste Block für 50."
+  wrong:
+    a: "30 nutzbare Hosts."
+    b: "126 nutzbare Hosts, größer als nötig."
+    d: "14 nutzbare Hosts."

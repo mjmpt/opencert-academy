@@ -1,0 +1,31 @@
+id: cdl-q-0023
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A research lab needs specialized accelerators, tuned software and flexible consumption options to train large models efficiently on Google Cloud."
+question: "What does Google Cloud call this integrated system?"
+options:
+  - { id: a, text: "AI Hypercomputer" }
+  - { id: b, text: "Security Command Center" }
+  - { id: c, text: "Cloud Interconnect" }
+  - { id: d, text: "Dynamic DNS" }
+answer: [a]
+explanation:
+  correct: "AI Hypercomputer combines GPUs and TPUs, optimized open software and flexible consumption models for AI workloads."
+  wrong:
+    b: "This is a security service."
+    c: "This is network connectivity."
+    d: "Not related to AI workloads."
+sources:
+  - url: https://cloud.google.com/ai-hypercomputer/docs
+    title: "AI Hypercomputer documentation (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["AI Hypercomputer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

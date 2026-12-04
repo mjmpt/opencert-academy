@@ -1,0 +1,31 @@
+id: pca-q-0004
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A case study says the company must keep customer data in the EU, has a tiny IT team and expects seasonal peaks. One option proposes a multi-region US and EU deployment on self-managed VMs."
+question: "Why is that option wrong?"
+options:
+  - { id: a, text: "It is too cheap" }
+  - { id: b, text: "VMs cannot autoscale" }
+  - { id: c, text: "It breaks the EU residency requirement and adds operations work for a small team" }
+  - { id: d, text: "Multi-region is never allowed" }
+answer: [c]
+explanation:
+  correct: "Eliminate options that break explicit requirements such as residency and operations constraints."
+  wrong:
+    a: "Not the issue."
+    b: "Managed instance groups can."
+    d: "It is allowed when requirements fit."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy Service overview"
+    checked: 2026-11-24
+    expect: ["organization policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

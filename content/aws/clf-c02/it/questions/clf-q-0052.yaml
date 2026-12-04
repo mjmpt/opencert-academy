@@ -1,0 +1,16 @@
+id: clf-q-0052
+exam: clf-c02
+lang: it
+scenario: "Una banca vuole un technical account manager (TAM) dedicato, che conosca il suo ambiente e partecipi alle revisioni di architettura."
+question: "Quale piano di AWS Support include un TAM dedicato?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: "AWS Enterprise Support include un technical account manager dedicato, così come il livello superiore AWS Unified Operations."
+  wrong:
+    a: "Basic copre solo l'assistenza per account e fatturazione e la documentazione."
+    b: "Business Support+ offre supporto tecnico 24x7 ma non un TAM dedicato."
+    d: "re:Post è un sito di domande e risposte della community, non un piano di supporto."

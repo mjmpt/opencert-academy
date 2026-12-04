@@ -1,0 +1,16 @@
+id: cc-q-0101
+exam: isc2-cc
+lang: de
+scenario: "Tausende infizierte Geräte senden Datenverkehr an die Website eines Online-Shops, bis diese nicht mehr reagiert."
+question: "Um welchen Angriff handelt es sich?"
+options:
+  - { id: a, text: "Distributed Denial of Service (DDoS)" }
+  - { id: b, text: "Man-in-the-Middle" }
+  - { id: c, text: "Phishing" }
+  - { id: d, text: "Privilege Escalation" }
+explanation:
+  correct: "Ein DDoS-Angriff nutzt viele Quellen gleichzeitig, um die Verfügbarkeit eines Dienstes zu überlasten."
+  wrong:
+    b: "Ein Man-in-the-Middle-Angriff fängt Datenverkehr ab."
+    c: "Phishing täuscht Benutzer zur Preisgabe von Informationen."
+    d: "Privilege Escalation verschafft höhere Zugriffsrechte."

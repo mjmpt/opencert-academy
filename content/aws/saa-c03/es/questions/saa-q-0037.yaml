@@ -1,0 +1,16 @@
+id: saa-q-0037
+exam: saa-c03
+lang: es
+scenario: "Una empresa quiere mover 400 TB de un NAS local a Amazon S3 por su red actual, con programación y verificación de datos."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "AWS Transfer Family" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "DataSync automatiza transferencias en línea desde NFS, SMB y otros almacenamientos a AWS, con programación y comprobaciones de integridad."
+  wrong:
+    a: "Es para registros en streaming."
+    b: "Ofrece endpoints SFTP para socios."
+    d: "Consulta datos."

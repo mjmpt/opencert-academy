@@ -1,0 +1,16 @@
+id: cdl-q-0062
+exam: gcp-cdl
+lang: fr
+scenario: "Une petite équipe exécute une API web conteneurisée dont le trafic augmente fortement dans la journée et reste presque nul la nuit. Elle ne veut gérer ni serveurs ni clusters."
+question: "Quel produit convient le mieux ?"
+options:
+  - { id: a, text: "VM Compute Engine" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "GKE Standard" }
+  - { id: d, text: "Cloud Interconnect" }
+explanation:
+  correct: "Cloud Run exécute des conteneurs en mode serverless, se met à l'échelle selon les requêtes et peut descendre à zéro."
+  wrong:
+    a: "Oblige à gérer des VM et à payer le temps d'inactivité."
+    c: "Vous gérez des pools de nœuds ; plus que ce dont cette équipe a besoin."
+    d: "C'est une connexion réseau, et non une plateforme de calcul."

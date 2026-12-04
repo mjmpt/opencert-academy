@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: pt-br
+scenario: "Uma investigação precisa de eventos de acesso a caixas de correio (MailItemsAccessed) para definir o escopo do que o invasor leu, com logs por um ano."
+question: "Qual solução de auditoria fornece isso?"
+options:
+  - { id: a, text: "Audit (Standard) com retenção padrão" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "Retenção para eDiscovery" }
+explanation:
+  correct: "O Audit (Premium) acrescenta retenção mais longa e eventos importantes, como MailItemsAccessed, para investigações forenses."
+  wrong:
+    a: "A retenção padrão é mais curta e não inclui alguns eventos avançados."
+    b: "Monitora o AD local."
+    d: "Preserva conteúdo, e não eventos de auditoria."

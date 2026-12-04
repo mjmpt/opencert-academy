@@ -1,0 +1,16 @@
+id: dva-q-0008
+exam: dva-c02
+lang: zh-hans
+scenario: "必须按每个设备的顺序处理来自数千台设备的点击流记录，并且有多个消费者应用程序读取相同的数据并支持 24 小时重放。"
+question: "哪项服务最契合？"
+options:
+  - { id: a, text: "Amazon SQS 标准队列" }
+  - { id: b, text: "将设备 ID 作为分区键的 Amazon Kinesis Data Streams" }
+  - { id: c, text: "Amazon SNS 标准 topic" }
+  - { id: d, text: "Amazon S3 事件通知" }
+explanation:
+  correct: "Kinesis 保持每个分片（按分区键）中的记录有序，保留它们以供重放，并允许多个消费者读取同一流。"
+  wrong:
+    a: "没有顺序保证，且每条消息发往一个消费者。"
+    c: "无顺序或重放功能。"
+    d: "按对象触发事件，而不是有序流。"

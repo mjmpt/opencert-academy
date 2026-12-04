@@ -1,0 +1,16 @@
+id: sc200-q-0008
+exam: sc-200
+lang: de
+scenario: "Wenn ein Phishing-Vorfall erstellt wird, möchte das SOC eine Nachricht in einem Teams-Kanal posten und die Domain des Absenders in einem Mail-Gateway eines Drittanbieters sperren."
+question: "Welches Sentinel-Feature führt diese Aktionen aus?"
+options:
+  - { id: a, text: "Eine Analyseregel" }
+  - { id: b, text: "Eine Arbeitsmappe" }
+  - { id: c, text: "Eine Hunting-Abfrage" }
+  - { id: d, text: "Ein Playbook (Logic-Apps-Workflow), das durch eine Automatisierungsregel ausgeführt wird" }
+explanation:
+  correct: "Playbooks sind Logic-Apps-Workflows, die Konnektoren wie Teams und APIs von Drittanbietern aufrufen. Automatisierungsregeln können sie auslösen."
+  wrong:
+    a: "Erstellt Warnungen und Vorfälle."
+    b: "Visualisiert Daten."
+    c: "Durchsucht Daten."

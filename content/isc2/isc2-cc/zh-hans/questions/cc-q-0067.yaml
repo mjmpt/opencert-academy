@@ -1,0 +1,16 @@
+id: cc-q-0067
+exam: isc2-cc
+lang: zh-hans
+scenario: "当管理员账户于凌晨 03:00 从境外登录时，SIEM 发出了一条警报。"
+question: "该控制措施的功能是什么？"
+options:
+  - { id: a, text: "预防性" }
+  - { id: b, text: "威慑性" }
+  - { id: c, text: "检测性" }
+  - { id: d, text: "补偿性" }
+explanation:
+  correct: "检测性控制措施用于在事件发生期间或发生之后识别事件。"
+  wrong:
+    a: "它并未阻止该次登录。"
+    b: "警报对攻击者不可见，不具有威慑作用。"
+    d: "它不是另一项控制措施的替代方案。"

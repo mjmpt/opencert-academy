@@ -1,0 +1,16 @@
+id: netp-q-0086
+exam: netplus
+lang: de
+scenario: "Benutzer in einem VLAN stellen fest, dass ihr Datenverkehr über einen Laptop geleitet wird, der die IP-Adresse des Gateways mit seiner eigenen MAC-Adresse beansprucht."
+question: "Um welchen Angriff handelt es sich, und welche Switch-Funktion stoppt ihn?"
+options:
+  - { id: a, text: "ARP-Poisoning; Dynamic ARP Inspection" }
+  - { id: b, text: "MAC-Flooding; Jumbo Frames" }
+  - { id: c, text: "DNS-Poisoning; Port Mirroring" }
+  - { id: d, text: "DDoS; Spanning Tree" }
+explanation:
+  correct: "Gefälschte ARP-Antworten leiten Datenverkehr um; DAI prüft ARP-Pakete gegen die Bindings aus dem DHCP-Snooping."
+  wrong:
+    b: "Falscher Angriff und falsche Funktion."
+    c: "Falscher Angriff und falsche Funktion."
+    d: "Falscher Angriff und falsche Funktion."

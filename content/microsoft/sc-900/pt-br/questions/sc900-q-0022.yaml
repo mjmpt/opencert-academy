@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: pt-br
+scenario: "Um site público precisa de mitigação reforçada e ajustada, métricas de ataque e acesso a suporte de resposta rápida durante ataques volumétricos."
+question: "O que deve ser habilitado?"
+options:
+  - { id: a, text: "Somente a proteção básica de infraestrutura" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection (nível Network Protection ou IP Protection)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "Os níveis pagos do DDoS Protection acrescentam mitigação ajustada, telemetria e alertas, e suporte de resposta rápida."
+  wrong:
+    a: "É automática, mas sem proteção ajustada, métricas e suporte."
+    b: "Para acesso administrativo remoto."
+    d: "Detecção de risco de identidade."

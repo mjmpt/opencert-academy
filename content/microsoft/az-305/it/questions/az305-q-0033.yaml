@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: it
+scenario: "Dopo un attacco ransomware subito da un'altra azienda, il consiglio chiede che nessuno, nemmeno un amministratore compromesso, possa eliminare i backup senza l'approvazione di una seconda persona."
+question: "Cosa si dovrebbe raccomandare?"
+options:
+  - { id: a, text: "Backup in un account di archiviazione con LRS" }
+  - { id: b, text: "Disattivare il soft delete per risparmiare" }
+  - { id: c, text: "Backup più frequenti" }
+  - { id: d, text: "Autorizzazione multiutente con un Resource Guard, più soft delete e vault immutabili" }
+explanation:
+  correct: "Resource Guard richiede l'approvazione di un altro tenant o team per le operazioni critiche, e soft delete e immutabilità proteggono i punti di ripristino."
+  wrong:
+    a: "Non offre alcuna protezione dall'eliminazione."
+    b: "Elimina la protezione."
+    c: "Non impedisce l'eliminazione."

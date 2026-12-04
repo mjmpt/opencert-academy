@@ -1,0 +1,16 @@
+id: az900-q-0057
+exam: az-900
+lang: id
+scenario: "Seorang administrator berada di komputer pinjaman di situs klien dan tidak dapat menginstal perangkat lunak apa pun di komputer tersebut. Ia perlu menjalankan beberapa perintah Azure CLI untuk memulai ulang layanan segera."
+question: "Apa cara tercepat untuk menjalankan perintah tersebut?"
+options:
+  - { id: a, text: "Azure Cloud Shell di browser" }
+  - { id: b, text: "Menginstal Azure CLI di komputer pinjaman" }
+  - { id: c, text: "Membuat templat ARM dan menunggu jendela penerapan berikutnya" }
+  - { id: d, text: "Membuka Azure Advisor" }
+explanation:
+  correct: "Azure Cloud Shell adalah shell berbasis browser, sudah diautentikasi, dengan Bash atau PowerShell serta Azure CLI dan Azure PowerShell yang telah diinstal sebelumnya. Tidak ada yang diinstal pada mesin lokal."
+  wrong:
+    b: "Skenario menyatakan bahwa ia tidak dapat menginstal perangkat lunak di komputer tersebut."
+    c: "Templat menyebarkan sumber daya. Ini bukan cara cepat untuk menjalankan perintah sekali pakai."
+    d: "Advisor menunjukkan rekomendasi. Advisor tidak menjalankan perintah."

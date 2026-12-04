@@ -1,0 +1,16 @@
+id: saa-q-0001
+exam: saa-c03
+lang: fr
+scenario: "Une application sur EC2 lit des objets depuis un compartiment S3. Aujourd'hui, la clé d'accès et la clé secrète sont stockées dans un fichier de configuration sur l'instance."
+question: "Quelle est la manière la plus sécurisée de donner accès à l'application?"
+options:
+  - { id: a, text: "Stocker les clés dans les données utilisateur (user data) de l'instance" }
+  - { id: b, text: "Attacher un rôle IAM à l'instance via un profil d'instance" }
+  - { id: c, text: "Rendre le compartiment public et restreindre par adresse IP" }
+  - { id: d, text: "Créer un utilisateur IAM par instance" }
+explanation:
+  correct: "Un rôle d'instance fournit à l'application des informations d'identification temporaires qui tournent automatiquement, sans aucune clé stockée sur l'instance."
+  wrong:
+    a: "Les données utilisateur sont lisibles et il s'agit toujours d'une clé à longue durée de vie."
+    c: "Les compartiments publics sont inutiles et risqués."
+    d: "Ce sont toujours des clés à longue durée de vie à gérer."

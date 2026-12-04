@@ -1,0 +1,31 @@
+id: jn-q-0064
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A router learns 10.60.0.0/16 from OSPF as an internal route and from BGP. Both use default settings."
+question: "Which route becomes active?"
+options:
+  - { id: a, text: "The BGP route, because BGP carries more attributes" }
+  - { id: b, text: "The OSPF route, because preference 10 is lower than 170" }
+  - { id: c, text: "Both, load balanced" }
+  - { id: d, text: "Neither, because of the conflict" }
+answer: [b]
+explanation:
+  correct: "Junos makes the route with the lowest preference active. OSPF internal is 10, BGP is 170."
+  wrong:
+    a: "Preference decides first; BGP is 170."
+    c: "Routes from different protocols are not load balanced this way."
+    d: "There is no conflict; preference decides."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/bgp/topics/concept/routing-protocols-default-route-preference-values.html
+    title: "Default route preference values (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["170"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

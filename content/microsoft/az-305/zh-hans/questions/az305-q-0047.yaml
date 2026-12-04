@@ -1,0 +1,16 @@
+id: az305-q-0047
+exam: az-305
+lang: zh-hans
+scenario: "只要在某个存储账户中创建了 Blob，就必须运行一个函数，并且需要按路径进行筛选。"
+question: "应由哪项服务投递该通知？"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Service Bus 主题" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+explanation:
+  correct: "Event Grid 会将 Blob 存储事件投递给处理程序，并支持按主题进行筛选。"
+  wrong:
+    a: "这是流式处理服务，不是原生的 Blob 事件路由器。"
+    b: "需要有生产者发送消息。"
+    d: "这是 DNS 路由服务。"

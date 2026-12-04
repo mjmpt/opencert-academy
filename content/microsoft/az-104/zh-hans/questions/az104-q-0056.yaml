@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: zh-hans
+scenario: "存储帐户必须只能通过 VNet 中的专用 IP 访问，也可以通过 VPN 从本地访问，并且已禁用公共访问。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "服务终结点" }
+  - { id: b, text: "专用终结点，并配合专用 DNS 区域" }
+  - { id: c, text: "NAT 网关" }
+  - { id: d, text: "应用程序安全组" }
+explanation:
+  correct: "专用终结点提供专用 IP，并允许禁用公共访问。"
+  wrong:
+    a: "服务终结点使用公共终结点，默认不为本地提供服务。"
+    c: "NAT 网关仅用于出站互联网访问。"
+    d: "应用程序安全组用于为 NIC 分组，以便配置 NSG 规则。"

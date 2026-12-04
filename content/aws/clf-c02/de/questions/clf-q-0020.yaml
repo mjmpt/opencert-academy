@@ -1,0 +1,16 @@
+id: clf-q-0020
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen besitzt 40 AWS-Konten. Mitarbeitende melden sich mit ihren Microsoft Entra ID-Konten an und benötigen in jedem AWS-Konto unterschiedliche Berechtigungen."
+question: "Welcher Service wird für diesen Mitarbeiterzugriff empfohlen?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "Ein IAM-Benutzer pro Person in jedem Konto" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: "IAM Identity Center verbindet sich mit einem externen Identitätsanbieter, ermöglicht Single Sign-On und weist Berechtigungssätze pro Konto zu."
+  wrong:
+    b: "Cognito verwaltet die Anmeldung für Kunden Ihrer Anwendungen, nicht den Mitarbeiterzugriff auf Konten."
+    c: "Separate IAM-Benutzer in 40 Konten bedeuten 40 Sätze langfristiger Anmeldeinformationen pro Person."
+    d: "Simple AD ist ein einfaches Verzeichnis und weist keine Berechtigungen über AWS-Konten hinweg zu."

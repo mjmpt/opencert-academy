@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: ko
+scenario: "팀에서 매주 사용자 지정 드라이버와 특정 OS 버전을 설치해야 하는 테스트 랩이 필요합니다."
+question: "가장 적합한 서비스 유형은 무엇입니까?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "서버리스 함수" }
+explanation:
+  correct: "IaaS는 운영 체제에 대한 완전한 제어가 필요한 워크로드에 적합합니다."
+  wrong:
+    b: "OS 접근 권한이 없습니다."
+    c: "OS가 관리되며 잠겨 있습니다."
+    d: "OS 제어권이 없습니다."

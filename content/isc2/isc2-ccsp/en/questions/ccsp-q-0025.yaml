@@ -1,0 +1,31 @@
+id: ccsp-q-0025
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A widely used open-source library has a newly disclosed critical vulnerability."
+question: "Which testing method finds affected applications fastest?"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "Black box testing" }
+  - { id: c, text: "Abuse case testing" }
+  - { id: d, text: "Software composition analysis" }
+answer: [d]
+explanation:
+  correct: "SCA inventories components and matches them with known vulnerabilities."
+  wrong:
+    a: "Tests running apps for behavior, not component inventory."
+    b: "Limited view."
+    c: "Feature misuse."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

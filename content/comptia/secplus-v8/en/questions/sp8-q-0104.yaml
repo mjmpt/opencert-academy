@@ -1,0 +1,31 @@
+id: sp8-q-0104
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Administrators currently hold permanent domain admin rights. The company wants rights to exist only while a specific approved task is done."
+question: "Which control fits?"
+options:
+  - { id: a, text: "Just-in-time privileged access through a PAM tool" }
+  - { id: b, text: "Longer admin passwords" }
+  - { id: c, text: "Discretionary access control" }
+  - { id: d, text: "Time-of-day restriction on all users" }
+answer: [a]
+explanation:
+  correct: "JIT access grants admin rights for a set window after approval, then removes them automatically."
+  wrong:
+    b: "Rights stay permanent."
+    c: "Owners deciding access does not limit duration."
+    d: "It limits hours, not task-based elevation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+    title: "SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-11-25
+    expect: ["attribute based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

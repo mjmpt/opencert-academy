@@ -1,0 +1,16 @@
+id: ccsp-q-0018
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Rechenzentrum verfügt über zwei Netzbetreiber, deren Kabel durch denselben Leitungszug geführt werden."
+question: "Welches Risiko besteht?"
+options:
+  - { id: a, text: "Höhere Latenz" }
+  - { id: b, text: "Lizenzprobleme" }
+  - { id: c, text: "Ein einziger physischer Kabelbruch kann den Standort trotz zweier Betreiber isolieren" }
+  - { id: d, text: "Geringere Bandbreite" }
+explanation:
+  correct: "Ein ausfallsicheres Design erfordert getrennte physische Leitungswege für jeden Betreiber."
+  wrong:
+    a: "Nicht das Hauptproblem."
+    b: "Nicht zutreffend."
+    d: "Nicht das Hauptproblem."

@@ -1,0 +1,31 @@
+id: cc-q-0096
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A file's creator shares it with \"Everyone\" on the file server."
+question: "Which model allows this?"
+options:
+  - { id: a, text: "Mandatory access control" }
+  - { id: b, text: "Rule-based access control" }
+  - { id: c, text: "Zero trust" }
+  - { id: d, text: "Discretionary access control" }
+answer: [d]
+explanation:
+  correct: "In DAC, the owner decides who can access a resource."
+  wrong:
+    a: "Users cannot change permissions."
+    b: "System-wide rules."
+    c: "An architecture."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/discretionary_access_control
+    title: "Discretionary access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["discretionary access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

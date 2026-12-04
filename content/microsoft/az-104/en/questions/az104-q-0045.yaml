@@ -1,0 +1,31 @@
+id: az104-q-0045
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "VMs in two VNets must resolve names like db01.corp.internal without public DNS."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A public DNS zone in Azure DNS" }
+  - { id: b, text: "An Azure Private DNS zone linked to both VNets" }
+  - { id: c, text: "A public IP for each VM" }
+  - { id: d, text: "Service endpoints" }
+answer: [b]
+explanation:
+  correct: "Private DNS zones resolve within linked VNets; auto-registration can add VM records."
+  wrong:
+    a: "Visible on the internet."
+    c: "Unrelated to private name resolution."
+    d: "For PaaS access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+    title: "What is an Azure Private DNS zone? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["private dns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

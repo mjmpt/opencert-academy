@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: pt-br
+scenario: "Um usuário excluiu um arquivo em uma VM, e a VM tem backup diário feito pelo Azure Backup."
+question: "Qual é a opção de restauração mais rápida?"
+options:
+  - { id: a, text: "Substituir todos os discos" }
+  - { id: b, text: "Recuperação de arquivo no nível do arquivo a partir de um ponto de recuperação" }
+  - { id: c, text: "Failover do Site Recovery" }
+  - { id: d, text: "Criar uma VM nova" }
+explanation:
+  correct: "A recuperação de arquivo monta um ponto de recuperação para que arquivos individuais possam ser copiados de volta."
+  wrong:
+    a: "Sobrescreve tudo."
+    c: "Destinado a desastres regionais."
+    d: "Desnecessário para um único arquivo."

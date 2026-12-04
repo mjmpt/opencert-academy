@@ -1,0 +1,16 @@
+id: a85-q-0040
+exam: hpe6-a85
+lang: es
+scenario: "Un diseño inalámbrico de bajo nivel coloca 6 GHz en el SSID del personal."
+question: "¿Qué ajuste de seguridad es obligatorio?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Abierta sin cifrado" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3 (o Enhanced Open para redes abiertas)" }
+explanation:
+  correct: "La banda de 6 GHz exige WPA3 o Enhanced Open."
+  wrong:
+    a: "No está permitido en 6 GHz."
+    b: "No está permitido en 6 GHz."
+    c: "Obsoleto."

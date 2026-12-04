@@ -1,0 +1,16 @@
+id: clf-q-0009
+exam: clf-c02
+lang: fr
+scenario: "Une équipe souhaite une réplication continue de serveurs sur site vers AWS, afin de les tester sur EC2 avant un week-end de bascule finale."
+question: "Quel service AWS répond à ce besoin ?"
+options:
+  - { id: a, text: "AWS Transform MGN (anciennement AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS Transform MGN réplique en continu les serveurs source, permet de lancer des instances de test, puis effectue la bascule. C'est l'outil principal du rehost."
+  wrong:
+    b: "AWS DMS déplace des bases de données, et non des serveurs complets."
+    c: "S3 File Gateway donne accès à S3 sur site, sous forme de partage de fichiers."
+    d: "AWS Backup protège les ressources AWS. Il ne migre pas de serveurs."

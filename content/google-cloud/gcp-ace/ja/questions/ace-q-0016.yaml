@@ -1,0 +1,16 @@
+id: ace-q-0016
+exam: gcp-ace
+lang: ja
+scenario: "外部 IP を持たないプライベート サブネット内の VM が、インターネットから OS の更新をダウンロードする必要があります。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "各 VM への外部 IP の付与" }
+  - { id: b, text: "VPC Network Peering" }
+  - { id: c, text: "サブネットのリージョンでの Cloud NAT" }
+  - { id: d, text: "プライベート DNS ゾーン" }
+explanation:
+  correct: "Cloud NAT は、受信接続を許可せずに、外部 IP を持たない VM へ送信インターネット アクセスを提供します。"
+  wrong:
+    a: "すべての VM が外部に公開されてしまいます。"
+    b: "ピアリングはインターネットではなく VPC 同士を接続します。"
+    d: "DNS はインターネットへの送信経路を提供しません。"

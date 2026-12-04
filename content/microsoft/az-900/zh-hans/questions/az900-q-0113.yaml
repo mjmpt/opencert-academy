@@ -1,0 +1,16 @@
+id: az900-q-0113
+exam: az-900
+lang: zh-hans
+scenario: "Web 前端必须将订单作业交办给后台工作线程，而无需等待其处理完成。"
+question: "哪种存储服务最合适？"
+options:
+  - { id: a, text: "Azure 磁盘" }
+  - { id: b, text: "Azure 文件存储" }
+  - { id: c, text: "Azure 队列存储 (Queues)" }
+  - { id: d, text: "归档层 Blob" }
+explanation:
+  correct: "队列存储可保存消息，以便组件能够以异步方式进行协作。"
+  wrong:
+    a: "面向虚拟机的块存储。"
+    b: "文件共享。"
+    d: "离线存储。"

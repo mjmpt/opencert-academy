@@ -1,0 +1,31 @@
+id: ccna-q-0098
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit finds that the routers still accept Telnet on their VTY lines."
+question: "Which VTY line command allows only SSH?"
+options:
+  - { id: a, text: "transport input ssh" }
+  - { id: b, text: "login local" }
+  - { id: c, text: "exec-timeout 10 0" }
+  - { id: d, text: "access-class 10 in" }
+answer: [a]
+explanation:
+  correct: "transport input ssh limits incoming sessions on the lines to SSH, so Telnet is refused."
+  wrong:
+    b: "Sets authentication, not the protocol."
+    c: "Idle timeout."
+    d: "Filters by source address, not protocol."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4253
+    title: "RFC 4253, The Secure Shell (SSH) Transport Layer Protocol"
+    checked: 2026-11-25
+    expect: ["SSH"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

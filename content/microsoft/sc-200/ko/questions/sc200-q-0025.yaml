@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: ko
+scenario: "고위험 관리자 작업에 대한 Microsoft Sentinel 탐지가 이벤트 발생 후 약 1분 이내에 실행되어야 합니다."
+question: "어떤 분석 규칙 유형이 가장 적합합니까?"
+options:
+  - { id: a, text: "근실시간(NRT) 규칙" }
+  - { id: b, text: "매일 실행되는 예약된 규칙" }
+  - { id: c, text: "Fusion만 사용" }
+  - { id: d, text: "Microsoft 보안 인시던트 생성 규칙" }
+explanation:
+  correct: "NRT 규칙은 최신 데이터를 대상으로 매분 실행되므로 가장 빠른 사용자 지정 탐지를 제공합니다."
+  wrong:
+    b: "너무 느립니다."
+    c: "다단계 공격을 상관 분석하며 1분 간격 사용자 지정 규칙이 아닙니다."
+    d: "다른 Microsoft 제품의 경고에서 인시던트를 생성합니다."

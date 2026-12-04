@@ -1,0 +1,16 @@
+id: az900-q-0132
+exam: az-900
+lang: ja
+scenario: "トレーナーがConditional Accessの仕組みについて説明しています。"
+question: "正しい説明はどれですか。"
+options:
+  - { id: a, text: "機密データがないかストレージをスキャンする" }
+  - { id: b, text: "ユーザー、場所、デバイス、アプリなどのシグナルを評価し、許可、追加要件の要求、またはブロックを行う" }
+  - { id: c, text: "リソースの価格を設定する" }
+  - { id: d, text: "パスワードをタグに置き換える" }
+explanation:
+  correct: "Conditional Accessポリシーは、サインインシグナルに対する条件付きルールです。"
+  wrong:
+    a: "それはPurviewです。"
+    c: "関係ありません。"
+    d: "不適切な説明です。"

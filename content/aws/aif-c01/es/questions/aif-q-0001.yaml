@@ -1,0 +1,16 @@
+id: aif-q-0001
+exam: aif-c01
+lang: es
+scenario: "Un minorista tiene un modelo que puntúa 2 millones de registros de clientes cada noche. Nadie necesita los resultados antes de la mañana siguiente, y la empresa no quiere un endpoint encendido todo el día."
+question: "¿Qué opción de inferencia encaja mejor?"
+options:
+  - { id: a, text: "Inferencia en tiempo real" }
+  - { id: b, text: "Inferencia serverless" }
+  - { id: c, text: "Inferencia por lotes (batch transform)" }
+  - { id: d, text: "Inferencia asíncrona" }
+explanation:
+  correct: "Batch transform puntúa un conjunto completo sin conexión y sin endpoint permanente, lo que encaja con la puntuación nocturna."
+  wrong:
+    a: "El tiempo real mantiene un endpoint encendido para solicitudes individuales de baja latencia."
+    b: "Serverless sirve para tráfico intermitente de solicitudes, no para un gran conjunto sin conexión."
+    d: "La inferencia asíncrona sigue usando un endpoint y sirve para solicitudes individuales grandes."

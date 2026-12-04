@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: ja
+scenario: "コンプライアンス担当者がGDPRの要件を追跡し、担当者にタスクを割り当て、証跡をアップロードし、どの制御をMicrosoftが処理しているかを確認したいと考えています。"
+question: "どのツールが適していますか？"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloudのセキュアスコア" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Managerは評価、制御、改善アクションを使用してコンプライアンスを管理し、Microsoft管理の制御と顧客の制御を区別します。"
+  wrong:
+    a: "Microsoftの文書のみを提供します。"
+    b: "セキュリティ運用です。"
+    c: "クラウドセキュリティ態勢です。"

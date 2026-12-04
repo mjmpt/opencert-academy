@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: ko
+scenario: "SOC 팀장은 Microsoft Defender XDR에서 심각도 높음 인시던트가 생성될 때마다 당직 사서함으로 이메일이 발송되기를 원합니다."
+question: "분석가는 무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "Microsoft Sentinel 통합 문서" }
+  - { id: b, text: "Defender 포털 설정의 인시던트 이메일 알림 규칙" }
+  - { id: c, text: "공격 표면 감소(ASR) 규칙" }
+  - { id: d, text: "디바이스 그룹" }
+explanation:
+  correct: "Defender XDR 이메일 알림 규칙은 심각도 및 기타 조건으로 필터링된 새 인시던트에 대해 이메일을 발송합니다."
+  wrong:
+    a: "통합 문서는 데이터를 시각화할 뿐 인시던트 이메일을 발송하지 않습니다."
+    c: "ASR 규칙은 엔드포인트에서 특정 동작을 차단합니다."
+    d: "디바이스 그룹은 권한과 자동화 범위를 지정합니다."

@@ -1,0 +1,31 @@
+id: sc200-q-0056
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hunter finds three suspicious sign-in events in Sentinel and wants to keep them as evidence with entities for a later incident."
+question: "What should the hunter do?"
+options:
+  - { id: a, text: "Take screenshots" }
+  - { id: b, text: "Create an analytics rule immediately" }
+  - { id: c, text: "Export the results to CSV only" }
+  - { id: d, text: "Add the results as bookmarks, mapping entities" }
+answer: [d]
+explanation:
+  correct: "Bookmarks save query results with entities and notes and can be added to incidents."
+  wrong:
+    a: "Not linked to data."
+    b: "Detection logic is not ready."
+    c: "Loses the link to Sentinel."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/hunting
+    title: "Threat hunting in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hunting", "bookmarks", "livestream"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

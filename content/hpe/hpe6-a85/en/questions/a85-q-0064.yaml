@@ -1,0 +1,31 @@
+id: a85-q-0064
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One teacher's laptop keeps disconnecting; other clients on the same APs are stable."
+question: "What is the scope and likely area?"
+options:
+  - { id: a, text: "Building-wide; core switch" }
+  - { id: b, text: "SSID-wide; RADIUS" }
+  - { id: c, text: "Campus-wide; internet" }
+  - { id: d, text: "One client; the device's driver or settings" }
+answer: [d]
+explanation:
+  correct: "A single affected client usually points to that client."
+  wrong:
+    a: "Others are fine."
+    b: "Others are fine."
+    c: "Others are fine."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

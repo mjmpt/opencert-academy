@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: es
+scenario: "Las reseñas dicen \"La habitación era preciosa, pero el desayuno estaba frío.\" El hotel quiere el sentimiento de la habitación y del desayuno por separado."
+question: "¿Qué técnica encaja?"
+options:
+  - { id: a, text: "Detección de idioma" }
+  - { id: b, text: "Solo extracción de frases clave" }
+  - { id: c, text: "Minería de opiniones (sentimiento por aspecto)" }
+  - { id: d, text: "Traducción" }
+explanation:
+  correct: "La minería de opiniones vincula el sentimiento con aspectos concretos."
+  wrong:
+    a: "Identifica el idioma."
+    b: "Temas sin sentimiento."
+    d: "Cambia el idioma."

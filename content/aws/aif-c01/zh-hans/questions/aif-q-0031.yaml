@@ -1,0 +1,16 @@
+id: aif-q-0031
+exam: aif-c01
+lang: zh-hans
+scenario: "一位审计员要求提供一份文件，描述信用模型的预期用途、训练数据、评估结果和风险评级。"
+question: "哪项 AWS 功能最合适？"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "SageMaker Model Cards 在一处集中记录模型的用途、数据、评估和风险，便于治理。"
+  wrong:
+    b: "CloudTrail 用于记录 API 活动。"
+    c: "Knowledge Bases 用于支持 RAG。"
+    d: "Polly 用于文本转语音。"

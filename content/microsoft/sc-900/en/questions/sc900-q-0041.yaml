@@ -1,0 +1,31 @@
+id: sc900-q-0041
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance analyst wants to see which labeled files were copied to USB drives last week."
+question: "Which tool shows this?"
+options:
+  - { id: a, text: "Content explorer" }
+  - { id: b, text: "Activity explorer" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Azure Firewall logs" }
+answer: [b]
+explanation:
+  correct: "Activity explorer shows actions taken on labeled and sensitive content, such as copies to removable media."
+  wrong:
+    a: "Shows where sensitive and labeled items are stored."
+    c: "Microsoft's documents."
+    d: "Network traffic."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/data-classification-overview
+    title: "Learn about data classification (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["classification"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

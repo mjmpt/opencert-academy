@@ -1,0 +1,31 @@
+id: ccna-q-0088
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In Rapid PVST+, a switch port shows role Altn and state BLK."
+question: "What does this mean?"
+options:
+  - { id: a, text: "The port is the best path to the root" }
+  - { id: b, text: "The port forwards for its segment" }
+  - { id: c, text: "The port is a discarding backup path toward the root bridge" }
+  - { id: d, text: "The port is an edge port" }
+answer: [c]
+explanation:
+  correct: "An alternate port offers another path to the root and stays discarding, ready to take over if the root port fails."
+  wrong:
+    a: "That is the root port."
+    b: "That is a designated port."
+    d: "Edge ports forward."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-25
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

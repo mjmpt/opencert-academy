@@ -1,0 +1,16 @@
+id: az900-q-0131
+exam: az-900
+lang: id
+scenario: "Upaya masuk (sign-in) dari luar jaringan kantor harus memerlukan MFA, tetapi tidak untuk upaya masuk dari dalam."
+question: "Fitur manakah yang membuat keputusan ini?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Conditional Access" }
+  - { id: d, text: "Storage firewall" }
+explanation:
+  correct: "Conditional Access menggunakan sinyal seperti lokasi untuk mewajibkan MFA atau memblokir."
+  wrong:
+    a: "Mengatur sumber daya."
+    b: "Status sumber daya."
+    d: "Melindungi penyimpanan."

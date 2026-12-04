@@ -1,0 +1,16 @@
+id: az900-q-0058
+exam: az-900
+lang: zh-hans
+scenario: "某 Linux 运维团队将其所有自动化编写为 Bash 脚本。它希望有一个适用于 Linux、macOS 和 Windows 的 Azure 命令行工具，并自然地融入这些脚本中。"
+question: "哪个工具是最自然的挑选？"
+options:
+  - { id: a, text: "Azure CLI，命令以 az 开头" }
+  - { id: b, text: "Azure 门户" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Azure CLI 是一个跨平台命令行工具。其 az 命令直接融入 Bash 脚本中。Azure PowerShell 可以执行相同的任务，但 CLI 是 Bash 团队的自然契合。"
+  wrong:
+    b: "门户是图形网页控制台，而不是脚本工具。"
+    c: "Azure Arc 将 Azure 外部的服务器置于 Azure 管理之下。它不是命令行工具。"
+    d: "Purview 管理数据。它不用于脚本化资源管理。"

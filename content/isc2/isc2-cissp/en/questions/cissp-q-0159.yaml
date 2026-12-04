@@ -1,0 +1,31 @@
+id: cissp-q-0159
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Access to patient records must depend on the user's department, the patient's ward, the time of shift and whether the device is managed."
+question: "Which model handles these combined conditions best?"
+options:
+  - { id: a, text: "Discretionary access control" }
+  - { id: b, text: "Role-based access control alone" }
+  - { id: c, text: "Attribute-based access control" }
+  - { id: d, text: "Mandatory access control with labels only" }
+answer: [c]
+explanation:
+  correct: "ABAC evaluates attributes of the subject, object, action and environment against policy rules at the time of the request."
+  wrong:
+    a: "Owners grant access ad hoc."
+    b: "Roles cannot easily express time and device."
+    d: "Labels do not cover shift and device."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+    title: "SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-11-26
+    expect: ["attribute based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

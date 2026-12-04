@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: it
+scenario: "Una di tre VM dietro uno Standard Load Balancer non riceve alcun traffico. Le altre funzionano."
+question: "Qual è la causa più probabile?"
+options:
+  - { id: a, text: "Il bilanciatore di carico è di SKU Basic" }
+  - { id: b, text: "La VM ha un blocco CanNotDelete" }
+  - { id: c, text: "L'IP frontend è privato" }
+  - { id: d, text: "La VM non supera il probe di integrità" }
+explanation:
+  correct: "Le istanze che non superano il probe di integrità vengono rimosse dalla rotazione; verificare porta o percorso del probe e regole NSG."
+  wrong:
+    a: "Lo SKU è Standard."
+    b: "I blocchi non influiscono sul traffico."
+    c: "Ciò riguarderebbe tutte le VM."

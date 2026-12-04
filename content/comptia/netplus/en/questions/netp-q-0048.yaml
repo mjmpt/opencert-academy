@@ -1,0 +1,31 @@
+id: netp-q-0048
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Storage traffic between hypervisors and an iSCSI array is slow, and large frames are being dropped on one switch."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Jumbo frames (larger MTU) configured on hosts but not on every switch in the path" }
+  - { id: b, text: "Too many VLANs" }
+  - { id: c, text: "PoE budget" }
+  - { id: d, text: "DHCP lease time" }
+answer: [a]
+explanation:
+  correct: "An MTU mismatch causes large frames to be dropped; the MTU must match end to end."
+  wrong:
+    b: "Not a cause of drops of large frames."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

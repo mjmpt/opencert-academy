@@ -1,0 +1,16 @@
+id: az900-q-0134
+exam: az-900
+lang: id
+scenario: "Seorang trainer mencantumkan tiga bagian dari penetapan peran Azure (role assignment)."
+question: "Kumpulan manakah yang benar?"
+options:
+  - { id: a, text: "Region, zone, dan datacenter" }
+  - { id: b, text: "Tag, lock, dan policy" }
+  - { id: c, text: "Budget, alert, dan forecast" }
+  - { id: d, text: "Security principal, role definition, dan scope" }
+explanation:
+  correct: "Penetapan peran mengaitkan siapa (principal) dengan apa (role) pada cakupan di mana (scope)."
+  wrong:
+    a: "Infrastruktur fisik."
+    b: "Alat tata kelola."
+    c: "Alat biaya."

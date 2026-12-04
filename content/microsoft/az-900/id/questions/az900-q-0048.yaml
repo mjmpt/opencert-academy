@@ -1,0 +1,19 @@
+id: az900-q-0048
+exam: az-900
+lang: id
+scenario: >
+  Staf firma teknik membuka folder proyek dari drive jaringan yang dipetakan (mapped network drive) pada PC Windows mereka. Perusahaan ingin memensiunkan file server-nya dan mempertahankan pengalaman huruf drive (drive letter) yang sama, tanpa server yang perlu ditambal.
+question: >
+  Layanan penyimpanan Azure mana yang paling sesuai?
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: >
+    Azure Files menawarkan berbagi file yang dikelola sepenuhnya (fully managed file shares) yang dipasang oleh klien melalui SMB atau NFS, persis seperti berbagi pada file server, termasuk sebagai drive yang dipetakan pada Windows.
+  wrong:
+    b: Queue Storage menampung pesan antara bagian-bagian aplikasi, bukan file pengguna.
+    c: Table Storage menampung data kunci dan atribut NoSQL, bukan file dan folder.
+    d: Managed disks terhubung ke satu VM. Drive bersama masih memerlukan server untuk dijalankan.

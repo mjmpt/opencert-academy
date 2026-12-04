@@ -1,0 +1,16 @@
+id: cissp-q-0013
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa inicia un programa de continuidad del negocio."
+question: "¿Qué debe hacerse PRIMERO tras obtener el apoyo de la dirección y definir el alcance?"
+options:
+  - { id: a, text: "Realizar un análisis de impacto en el negocio" }
+  - { id: b, text: "Contratar un centro de respaldo en caliente" }
+  - { id: c, text: "Ejecutar una prueba completa de interrupción" }
+  - { id: d, text: "Escribir procedimientos de recuperación para cada servidor" }
+explanation:
+  correct: "El análisis de impacto en el negocio (BIA) identifica las funciones críticas, los impactos y los límites de tiempo (MTD, RTO, RPO) que determinan todas las decisiones posteriores."
+  wrong:
+    b: "La estrategia viene después de que el BIA muestre las necesidades."
+    c: "Todavía no existe un plan que probar."
+    d: "Las prioridades surgen del BIA."

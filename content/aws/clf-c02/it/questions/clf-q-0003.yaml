@@ -1,0 +1,16 @@
+id: clf-q-0003
+exam: clf-c02
+lang: it
+scenario: "Un sito di notizie aggiunge automaticamente server web quando un articolo diventa virale e li rimuove un'ora dopo, quando il traffico scende."
+question: "Quale concetto del cloud descrive questo comportamento?"
+options:
+  - { id: a, text: "Alta disponibilità" }
+  - { id: b, text: "Elasticità" }
+  - { id: c, text: "Isolamento dei guasti" }
+  - { id: d, text: "Sovranità dei dati" }
+explanation:
+  correct: "Elasticità significa che la capacità cresce e si riduce automaticamente con la domanda. Su AWS questo si fa di solito con EC2 Auto Scaling."
+  wrong:
+    a: "L'alta disponibilità riguarda il restare in funzione quando un componente si guasta, non il seguire la domanda."
+    c: "L'isolamento dei guasti limita l'area coinvolta da un guasto. Non aggiunge server per il traffico."
+    d: "La sovranità dei dati riguarda dove i dati sono memorizzati per legge."

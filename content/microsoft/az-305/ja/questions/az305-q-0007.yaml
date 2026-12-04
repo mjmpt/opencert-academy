@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: ja
+scenario: "Azure VM 上のアプリは、資格情報を一切保存せずに Key Vault からシークレットを読む必要があります。"
+question: "何を推奨すべきですか?"
+options:
+  - { id: a, text: "アプリの設定にあるサービス プリンシパルのシークレット" }
+  - { id: b, text: "共有アクセス署名" }
+  - { id: c, text: "Vault に対する RBAC ロールを持つマネージド ID" }
+  - { id: d, text: "管理者のアカウント" }
+explanation:
+  correct: "マネージド ID は、保存する資格情報なしで、Azure リソースに Entra ID 上の ID を与えます。Key Vault Secrets User などのロールを付与してください。"
+  wrong:
+    a: "保存された資格情報です。"
+    b: "Key Vault では使いません。"
+    d: "アプリに個人のアカウントを使ってはいけません。"

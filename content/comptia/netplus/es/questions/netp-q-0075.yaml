@@ -1,0 +1,16 @@
+id: netp-q-0075
+exam: netplus
+lang: es
+scenario: "Los hosts IPv6 deben construir sus propias direcciones a partir del prefijo del router y obtener los servidores DNS de un servidor."
+question: "¿Qué método es este?"
+options:
+  - { id: a, text: "Solo DHCPv6 con estado" }
+  - { id: b, text: "SLAAC con DHCPv6 sin estado" }
+  - { id: c, text: "APIPA" }
+  - { id: d, text: "Direccionamiento estático" }
+explanation:
+  correct: "SLAAC construye la dirección a partir de los anuncios del router; el DHCPv6 sin estado entrega opciones como el DNS."
+  wrong:
+    a: "Ahí el servidor asigna las direcciones."
+    c: "Es enlace local de IPv4."
+    d: "Es manual."

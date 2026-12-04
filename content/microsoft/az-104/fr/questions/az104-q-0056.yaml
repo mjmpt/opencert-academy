@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: fr
+scenario: "Un compte de stockage doit être joignable uniquement via une adresse IP privée depuis le VNet et depuis l'environnement local via VPN, avec l'accès public désactivé."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Un point de terminaison de service" }
+  - { id: b, text: "Un point de terminaison privé avec une zone DNS privée" }
+  - { id: c, text: "Une passerelle NAT" }
+  - { id: d, text: "Un groupe de sécurité d'application" }
+explanation:
+  correct: "Les points de terminaison privés fournissent une adresse IP privée et permettent de désactiver l'accès public."
+  wrong:
+    a: "Utilise le point de terminaison public et ne dessert pas l'environnement local par défaut."
+    c: "Uniquement pour le trafic Internet sortant."
+    d: "Regroupe des cartes réseau pour les règles NSG."

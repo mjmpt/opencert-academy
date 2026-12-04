@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: es
+scenario: "Las VM de una subred deben llegar a una API de un socio que solo admite en su lista blanca unas pocas direcciones IP fijas."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "IP públicas en cada VM" }
+  - { id: b, text: "Acceso saliente predeterminado" }
+  - { id: c, text: "Un punto de conexión privado" }
+  - { id: d, text: "Una puerta de enlace NAT con un prefijo de IP pública en la subred" }
+explanation:
+  correct: "NAT Gateway da a las subredes acceso saliente a través de IP públicas estáticas o de un prefijo."
+  wrong:
+    a: "Muchas direcciones y más exposición."
+    b: "No tiene IP fija y está en proceso de retirada."
+    c: "Es para el acceso entrante a servicios PaaS."

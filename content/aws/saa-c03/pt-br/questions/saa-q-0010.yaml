@@ -1,0 +1,16 @@
+id: saa-q-0010
+exam: saa-c03
+lang: pt-br
+scenario: "Um regulador exige que a empresa controle as chaves de criptografia dos dados no S3, possa desativá-las e tenha uma trilha de auditoria de cada uso de chave."
+question: "Qual opção de criptografia se encaixa?"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "Sem criptografia, com bucket policies" }
+  - { id: c, text: "SSE-KMS com uma chave gerenciada pelo cliente" }
+  - { id: d, text: "Criptografia no cliente com uma chave no código" }
+explanation:
+  correct: "Chaves do KMS gerenciadas pelo cliente deixam a empresa controlar a key policy, a rotação e a desativação, e todo uso fica registrado no CloudTrail."
+  wrong:
+    a: "As chaves são gerenciadas pelo S3, sem controle de chave separado nem auditoria por uso."
+    b: "Não atende ao requisito de criptografia."
+    d: "Chave no código é insegura e não é auditável."

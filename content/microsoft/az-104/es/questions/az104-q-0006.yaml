@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: es
+scenario: "Un rol se asigna en un grupo de administración que contiene tres suscripciones."
+question: "¿Dónde se aplica la asignación?"
+options:
+  - { id: a, text: "Solo al objeto del grupo de administración" }
+  - { id: b, text: "Solo a la primera suscripción" }
+  - { id: c, text: "A todas las suscripciones, grupos de recursos y recursos que hay bajo ese grupo de administración" }
+  - { id: d, text: "Solo a los recursos creados después de la asignación" }
+explanation:
+  correct: "Las asignaciones de RBAC de Azure se heredan por todos los ámbitos hijos."
+  wrong:
+    a: "Las asignaciones se heredan hacia abajo."
+    b: "Así no funciona la herencia."
+    d: "Se aplica a los recursos existentes y a los nuevos."

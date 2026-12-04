@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: zh-hant
+scenario: "倉庫揀貨人員表示，通道代碼經常被辨識錯誤。"
+question: "在 Azure Speech 應用程式中，最快的改善方法是什麼？"
+options:
+  - { id: a, text: "改用圖像分析" }
+  - { id: b, text: "加入含代碼與術語的片語清單" }
+  - { id: c, text: "調低音量" }
+  - { id: d, text: "使用文字轉語音" }
+explanation:
+  correct: "片語清單可以提高特定詞彙的辨識率。"
+  wrong:
+    a: "模態錯誤。"
+    c: "會變得更糟。"
+    d: "這是輸出，不是輸入。"

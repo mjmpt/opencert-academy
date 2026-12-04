@@ -1,0 +1,16 @@
+id: cissp-q-0086
+exam: isc2-cissp
+lang: de
+scenario: "Beweismittel wurden ohne jede Aufzeichnung zwischen drei Personen weitergereicht."
+question: "Welche Anforderung an die Verwertbarkeit wird geschwächt?"
+options:
+  - { id: a, text: "Relevanz" }
+  - { id: b, text: "Erheblichkeit" }
+  - { id: c, text: "Beweismittelkette, die die Zuverlässigkeit stützt" }
+  - { id: d, text: "Nur die Best-Evidence-Regel" }
+explanation:
+  correct: "Ohne dokumentierte Verwahrung kann die Integrität der Beweismittel angefochten werden."
+  wrong:
+    a: "Durch die Handhabung unverändert."
+    b: "Unverändert."
+    d: "Die Beweismittelkette ist das unmittelbare Problem."

@@ -1,0 +1,31 @@
+id: cissp-q-0029
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "New laptops arrive from a reseller with vendor software and default settings."
+question: "What should happen before users receive them?"
+options:
+  - { id: a, text: "Nothing, vendor images are secure" }
+  - { id: b, text: "Users configure them themselves" }
+  - { id: c, text: "Rebuild from the approved hardened baseline and enroll in management" }
+  - { id: d, text: "Install extra games for morale" }
+answer: [c]
+explanation:
+  correct: "Assets enter service from a secure baseline, enrolled in management and recorded in inventory."
+  wrong:
+    a: "Default images often include unneeded software and weak settings."
+    b: "Leads to inconsistent and weak configurations."
+    d: "Adds risk."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline_configuration
+    title: "Baseline configuration (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

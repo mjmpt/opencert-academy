@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: de
+scenario: "VMs in einem VNet müssen gegenseitig ihre Namen in der Zone internal.contoso ohne benutzerdefinierte DNS-Server auflösen können, und neue VMs sollen sich automatisch registrieren."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Eine öffentliche DNS-Zone mit A-Einträgen" }
+  - { id: b, text: "Eine hosts-Datei auf jeder VM" }
+  - { id: c, text: "Ein CNAME am Zonenstamm" }
+  - { id: d, text: "Eine Private DNS-Zone, die mit dem VNet verknüpft ist und Autoregistrierung aktiviert hat" }
+explanation:
+  correct: "Private DNS-Zonen lösen Namen innerhalb verknüpfter VNets auf; die Autoregistrierung fügt VM-Einträge hinzu."
+  wrong:
+    a: "Öffentliche Zone."
+    b: "Manuell."
+    c: "Nicht zulässig und ohne Bezug zum Thema."

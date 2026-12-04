@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: ru
+scenario: "Менеджер по комплаенсу хочет отслеживать требования по защите данных, назначать действия ответственным и видеть прогресс в виде оценки."
+question: "Какой инструмент подходит для этой задачи?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Microsoft Purview Compliance Manager использует оценки, действия по улучшению и показатель соответствия (compliance score)."
+  wrong:
+    a: "Оценивает уязвимости устройств."
+    b: "Управляет политиками брандмауэра."
+    d: "Оценивает риски удостоверений."

@@ -1,0 +1,16 @@
+id: netp-q-0030
+exam: netplus
+lang: es
+scenario: "Un host tiene la dirección 192.168.10.77/28."
+question: "¿Cuál es su dirección de red?"
+options:
+  - { id: a, text: "192.168.10.64" }
+  - { id: b, text: "192.168.10.72" }
+  - { id: c, text: "192.168.10.0" }
+  - { id: d, text: "192.168.10.80" }
+explanation:
+  correct: "Los bloques /28 avanzan de 16 en 16: de .64 a .79 está incluida la .77."
+  wrong:
+    b: "No es un límite de una /28."
+    c: "Esa es la red /24."
+    d: "Es la siguiente subred."

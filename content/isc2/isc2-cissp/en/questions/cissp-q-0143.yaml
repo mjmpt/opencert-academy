@@ -1,0 +1,31 @@
+id: cissp-q-0143
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A badge door controller loses power. The design team must decide whether doors stay locked or release. The doors are on an emergency exit route."
+question: "Which principle should win here?"
+options:
+  - { id: a, text: "Fail secure, because security comes first" }
+  - { id: b, text: "Defense in depth" }
+  - { id: c, text: "Fail safe, so people can leave" }
+  - { id: d, text: "Least privilege" }
+answer: [c]
+explanation:
+  correct: "Human safety always takes priority. Exit routes fail safe (open), while doors to a server room may fail secure if they are not exit routes."
+  wrong:
+    a: "Life safety comes first on exit routes."
+    b: "Not the deciding principle."
+    d: "Not about door failure."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/fail_safe
+    title: "Fail safe (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["fail"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

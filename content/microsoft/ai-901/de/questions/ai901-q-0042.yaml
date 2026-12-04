@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: de
+scenario: "In Bewertungen heißt es: \"Das Zimmer war wunderschön, aber das Frühstück war kalt.\" Das Hotel möchte die Stimmung für Zimmer und Frühstück getrennt erfassen."
+question: "Welche Technik passt dazu?"
+options:
+  - { id: a, text: "Spracherkennung" }
+  - { id: b, text: "Nur Schlüsselbegriffsextraktion" }
+  - { id: c, text: "Opinion Mining (aspektbasierte Stimmungsanalyse)" }
+  - { id: d, text: "Übersetzung" }
+explanation:
+  correct: "Opinion Mining verknüpft Stimmungen mit bestimmten Aspekten."
+  wrong:
+    a: "Identifiziert die Sprache."
+    b: "Liefert Themen ohne Stimmung."
+    d: "Ändert die Sprache."

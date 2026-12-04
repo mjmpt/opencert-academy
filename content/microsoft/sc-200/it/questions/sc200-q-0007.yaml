@@ -1,0 +1,16 @@
+id: sc200-q-0007
+exam: sc-200
+lang: it
+scenario: "Ogni nuovo incidente Sentinel generato da una specifica regola di analisi deve essere assegnato al team delle identità e contrassegnato con un tag, senza scrivere codice."
+question: "Che cosa deve creare l'analista?"
+options:
+  - { id: a, text: "Una regola di automazione attivata alla creazione di un incidente" }
+  - { id: b, text: "Un playbook creato in Logic Apps" }
+  - { id: c, text: "Una watchlist" }
+  - { id: d, text: "Un workbook" }
+explanation:
+  correct: "Le regole di automazione possono assegnare proprietari, modificare lo stato e aggiungere tag alla creazione dell'incidente, e possono richiamare playbook per attività più complesse."
+  wrong:
+    b: "Funziona, ma richiede una Logic App per un'attività che le regole di automazione svolgono nativamente."
+    c: "Contiene dati di riferimento."
+    d: "Visualizza i dati."

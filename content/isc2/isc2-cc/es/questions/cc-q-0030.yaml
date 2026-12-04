@@ -1,0 +1,16 @@
+id: cc-q-0030
+exam: isc2-cc
+lang: es
+scenario: "Una empresa asigna permisos a cargos como \"Auxiliar de cuentas por pagar\", y los usuarios obtienen acceso al ser agregados a ese cargo."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "Control de acceso basado en roles" }
+  - { id: b, text: "Control de acceso discrecional" }
+  - { id: c, text: "Control de acceso obligatorio" }
+  - { id: d, text: "Control de acceso basado en atributos" }
+explanation:
+  correct: "El RBAC asocia permisos a roles y asigna usuarios a roles."
+  wrong:
+    b: "En el DAC, los propietarios otorgan el acceso directamente."
+    c: "El MAC usa etiquetas y habilitaciones."
+    d: "El ABAC evalúa muchos atributos y el contexto."

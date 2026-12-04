@@ -1,0 +1,31 @@
+id: ccsp-q-0030
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank builds private cloud servers and wants to detect tampered bootloaders."
+question: "Which hardware feature helps?"
+options:
+  - { id: a, text: "TPM with secure and measured boot" }
+  - { id: b, text: "RAID controller" }
+  - { id: c, text: "Larger CPU cache" }
+  - { id: d, text: "Dual power supplies" }
+answer: [a]
+explanation:
+  correct: "TPMs measure the boot chain and support secure boot."
+  wrong:
+    b: "Storage redundancy."
+    c: "Performance."
+    d: "Availability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

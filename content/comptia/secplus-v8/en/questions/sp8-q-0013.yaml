@@ -1,0 +1,31 @@
+id: sp8-q-0013
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Attackers compromise a managed service provider's remote management tool and use it to deploy ransomware to the provider's clients."
+question: "Which threat vector is this?"
+options:
+  - { id: a, text: "Supply chain (managed service provider)" }
+  - { id: b, text: "Watering hole" }
+  - { id: c, text: "Removable media" }
+  - { id: d, text: "Signal-based" }
+answer: [a]
+explanation:
+  correct: "Using a trusted provider to reach its customers is a supply chain attack through an MSP."
+  wrong:
+    b: "A watering hole infects a website the targets visit."
+    c: "No USB device was involved."
+    d: "No wireless signals were exploited."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-22
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

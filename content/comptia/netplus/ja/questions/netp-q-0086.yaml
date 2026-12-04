@@ -1,0 +1,16 @@
+id: netp-q-0086
+exam: netplus
+lang: ja
+scenario: "ある VLAN 上のユーザーが、自身の MAC アドレスを使ってゲートウェイの IP アドレスを詐称するノート PC を経由してトラフィックをルーティングされていることに気付きました。"
+question: "これは何という攻撃であり、どのスイッチ機能で防げますか。"
+options:
+  - { id: a, text: "ARP ポイズニング、Dynamic ARP Inspection (DAI)" }
+  - { id: b, text: "MAC フラッディング、ジャンボフレーム" }
+  - { id: c, text: "DNS ポイズニング、ポートミラーリング" }
+  - { id: d, text: "DDoS、スパニングツリー" }
+explanation:
+  correct: "偽の ARP 応答がトラフィックをリダイレクトします。DAI は DHCP スヌーピングバインディングと照合して ARP を検証します。"
+  wrong:
+    b: "攻撃と対策機能の組み合わせが誤っています。"
+    c: "攻撃と対策機能の組み合わせが誤っています。"
+    d: "攻撃と対策機能の組み合わせが誤っています。"

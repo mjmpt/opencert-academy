@@ -1,0 +1,31 @@
+id: sc200-q-0021
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An in-house app sends JSON events through the Logs Ingestion API, and the data needs its own table in the workspace."
+question: "What is the table name format?"
+options:
+  - { id: a, text: "The name must begin with Microsoft" }
+  - { id: b, text: "Any name without a suffix" }
+  - { id: c, text: "The name must end in _LOG" }
+  - { id: d, text: "A custom table whose name ends in _CL" }
+answer: [d]
+explanation:
+  correct: "Custom log tables in a Log Analytics workspace use the _CL suffix."
+  wrong:
+    a: "Reserved for built-in tables."
+    b: "Custom tables need a suffix."
+    c: "Not the convention."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/create-custom-table
+    title: "Add or delete tables and columns (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["custom table", "_cl"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

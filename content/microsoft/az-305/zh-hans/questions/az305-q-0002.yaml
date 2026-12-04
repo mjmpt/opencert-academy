@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: zh-hans
+scenario: "资源日志必须发送到一个第三方 SIEM，该 SIEM 从兼容 Kafka 的流中摄取数据；同时还需发送到 Azure，用于为期 30 天的故障排查。"
+question: "诊断设置应使用哪些目标？"
+options:
+  - { id: a, text: "仅 Log Analytics 工作区" }
+  - { id: b, text: "仅存储账户" }
+  - { id: c, text: "Azure Monitor 指标" }
+  - { id: d, text: "用于 SIEM 的事件中心，以及用于故障排查的 Log Analytics 工作区" }
+explanation:
+  correct: "诊断设置可以将相同的日志发送到多个目标；事件中心会将它们流式传输到外部工具。"
+  wrong:
+    a: "SIEM 将无法接收该数据流。"
+    b: "无法流式传输到 SIEM。"
+    c: "日志无法作为指标发送。"

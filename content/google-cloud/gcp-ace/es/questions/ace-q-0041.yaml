@@ -1,0 +1,16 @@
+id: ace-q-0041
+exam: gcp-ace
+lang: es
+scenario: "Un pipeline de GitHub Actions implementa en Google Cloud con una clave de cuenta de servicio descargada y guardada como secreto."
+question: "¿Cuál es la alternativa recomendada sin claves?"
+options:
+  - { id: a, text: "Guardar la clave en un repositorio privado" }
+  - { id: b, text: "Usar la contraseña de una cuenta de usuario" }
+  - { id: c, text: "Rotar la clave cada mes" }
+  - { id: d, text: "Workload Identity Federation con el proveedor OIDC de GitHub" }
+explanation:
+  correct: "Workload Identity Federation permite que las cargas externas intercambien sus propios tokens por credenciales de corta duración de Google Cloud."
+  wrong:
+    a: "Sigue siendo una clave de larga duración."
+    b: "Las credenciales de personas no deben ejecutar pipelines."
+    c: "Reduce el riesgo, pero no lo elimina."

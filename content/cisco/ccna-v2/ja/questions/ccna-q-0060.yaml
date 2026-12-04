@@ -1,0 +1,16 @@
+id: ccna-q-0060
+exam: ccna-v2
+lang: ja
+scenario: "監査では、認証と暗号化を備えた SNMP が求められています。"
+question: "どのバージョンとセキュリティレベルが適していますか。"
+options:
+  - { id: a, text: "authPriv を使う SNMPv3" }
+  - { id: b, text: "長いコミュニティ文字列を使う SNMPv2c" }
+  - { id: c, text: "SNMPv1" }
+  - { id: d, text: "noAuthNoPriv を使う SNMPv3" }
+explanation:
+  correct: "SNMPv3 の authPriv は、認証と暗号化の両方を提供します。"
+  wrong:
+    b: "コミュニティは平文で送られます。"
+    c: "暗号化がありません。"
+    d: "認証も暗号化もありません。"

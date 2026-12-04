@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: zh-hant
+scenario: "資料科學團隊希望在資料湖的資料上使用 Spark Notebook，以訓練客戶流失模型。"
+question: "哪一項功能最適合？"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "以 Spark 為基礎的分析服務，例如 Azure Databricks 或 Fabric Notebook" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Spark Notebook 可在資料湖資料上進行大規模的資料前處理與機器學習。"
+  wrong:
+    a: "這是整合工作流程。"
+    c: "這是 DNS 路由。"
+    d: "這是系統管理存取。"

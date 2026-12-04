@@ -1,0 +1,16 @@
+id: ccsp-q-0115
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "部署时从公共镜像仓库拉取容器镜像。团队担心镜像可能会被掉包为恶意镜像。"
+question: "哪项控制措施最有帮助？"
+options:
+  - { id: a, text: "按 latest 标签拉取镜像" }
+  - { id: b, text: "允许使用任意镜像仓库" }
+  - { id: c, text: "验证镜像签名与摘要，并使用受信任的内部镜像仓库" }
+  - { id: d, text: "以 root 身份运行容器" }
+explanation:
+  correct: "签名与摘要校验能够证明镜像来自预期的发布方且未被篡改。"
+  wrong:
+    a: "标签指向可能会发生变化。"
+    b: "会增大风险。"
+    d: "会扩大安全事件的影响。"

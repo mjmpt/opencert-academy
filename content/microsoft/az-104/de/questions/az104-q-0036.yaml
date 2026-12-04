@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: de
+scenario: "Ein App Service-Plan im Basic-Tarif soll automatisch anhand der CPU-Auslastung aufskalieren."
+question: "Was muss geändert werden?"
+options:
+  - { id: a, text: "Einen Bereitstellungsslot hinzufügen" }
+  - { id: b, text: "Eine benutzerdefinierte Domäne aktivieren" }
+  - { id: c, text: "Eine NSG hinzufügen" }
+  - { id: d, text: "Den Plan auf den Tarif Standard oder höher hochstufen und Autoskalierung konfigurieren" }
+explanation:
+  correct: "Autoskalierung erfordert den Tarif Standard oder höher; Basic unterstützt nur manuelle Skalierung."
+  wrong:
+    a: "In Basic nicht möglich und steht nicht im Zusammenhang mit Skalierung."
+    b: "Steht nicht im Zusammenhang."
+    c: "Steht nicht im Zusammenhang."

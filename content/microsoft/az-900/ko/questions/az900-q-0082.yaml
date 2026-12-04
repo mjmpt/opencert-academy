@@ -1,0 +1,16 @@
+id: az900-q-0082
+exam: az-900
+lang: ko
+scenario: "기업이 기존 애플리케이션과 Windows Server 가상 머신을 변경 없이 Azure로 마이그레이션하고 OS 패치를 직접 계속 적용합니다."
+question: "어떤 서비스 유형입니까?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "서버리스" }
+explanation:
+  correct: "IaaS는 가장 높은 제어권을 제공하며, 고객은 가상 인프라에서 OS, 런타임 및 앱을 관리합니다."
+  wrong:
+    a: "제공업체가 앱을 실행합니다."
+    c: "제공업체가 OS를 관리합니다."
+    d: "관리할 가상 머신이 없습니다."

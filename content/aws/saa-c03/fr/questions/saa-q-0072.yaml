@@ -1,0 +1,16 @@
+id: saa-q-0072
+exam: saa-c03
+lang: fr
+scenario: "Des volumes EC2 sont en io1 avec 10 000 IOPS provisionnées, mais CloudWatch indique des pics de 1 500 IOPS."
+question: "Quel est le changement optimisé pour les coûts ?"
+options:
+  - { id: a, text: "Augmenter les IOPS provisionnées" }
+  - { id: b, text: "Passer au stockage d'instance" }
+  - { id: c, text: "Conserver io1 et ajouter des instantanés" }
+  - { id: d, text: "Passer à gp3 avec performances de base" }
+explanation:
+  correct: "gp3 inclut des IOPS et un débit de base à un tarif inférieur."
+  wrong:
+    a: "Davantage de gaspillage."
+    b: "Données éphémères."
+    c: "Aucune économie."

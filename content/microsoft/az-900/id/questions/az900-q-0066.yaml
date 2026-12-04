@@ -1,0 +1,16 @@
+id: az900-q-0066
+exam: az-900
+lang: id
+scenario: "Sebuah bank menyimpan sistem inti di pusat data sendiri dan menjalankan situs web publiknya di Azure, dengan keduanya terhubung."
+question: "Model awan manakah ini?"
+options:
+  - { id: a, text: "Hybrid cloud" }
+  - { id: b, text: "Public cloud saja" }
+  - { id: c, text: "Private cloud saja" }
+  - { id: d, text: "Community cloud" }
+explanation:
+  correct: "Hybrid cloud menggabungkan lingkungan publik dan privat yang bekerja sama."
+  wrong:
+    b: "Sebagian aset berada di tempat (on-premises)."
+    c: "Situs web berjalan di awan publik."
+    d: "Dibagikan oleh organisasi dengan kebutuhan umum, tidak dijelaskan di sini."

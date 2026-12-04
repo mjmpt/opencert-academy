@@ -1,0 +1,16 @@
+id: a85-q-0068
+exam: hpe6-a85
+lang: es
+scenario: "Los nuevos instrumentos de laboratorio, en una VLAN nueva, obtienen direcciones 169.254.x.x; el servidor DHCP está en el centro de datos."
+question: "¿Qué falta, muy probablemente?"
+options:
+  - { id: a, text: "Una descripción de puerto" }
+  - { id: b, text: "Un SSID" }
+  - { id: c, text: "LLDP-MED" }
+  - { id: d, text: "Un relay de DHCP en la interfaz gateway de la VLAN" }
+explanation:
+  correct: "Los servidores DHCP remotos necesitan un relay en el gateway de cada VLAN."
+  wrong:
+    a: "Es algo cosmético."
+    b: "Son dispositivos cableados."
+    c: "Es para teléfonos."

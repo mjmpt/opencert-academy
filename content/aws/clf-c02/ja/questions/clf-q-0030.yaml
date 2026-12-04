@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: ja
+scenario: "あるチームはAmazon ECS上でコンテナを実行しています。コンテナをホストしているEC2インスタンスのパッチ適用やスケーリング作業をやめたいと考えています。"
+question: "どのオプションを使用すべきですか。"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "FargateはECSおよびEKS向けのサーバーレスコンピューティングエンジンです。コンテナを定義するだけで、管理対象のインスタンスなしでAWSがコンテナを実行します。"
+  wrong:
+    b: "Lightsailはシンプルな仮想サーバーを提供しますが、管理は引き続き自分で行う必要があります。"
+    c: "Spot Instancesは料金を下げられますが、パッチ適用やスケーリングが必要なインスタンスであることに変わりはありません。"
+    d: "Elastic Beanstalkはプラットフォームを管理しますが、その環境は依然として顧客アカウント内のEC2インスタンス上で稼働します。"

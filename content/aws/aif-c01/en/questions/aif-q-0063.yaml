@@ -1,0 +1,31 @@
+id: aif-q-0063
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company has 2,000 pairs of instructions and ideal letters written in its house style and wants the model to follow that style."
+question: "Which customization method fits?"
+options:
+  - { id: a, text: "Continued pre-training on unlabeled text" }
+  - { id: b, text: "Supervised fine-tuning (instruction tuning)" }
+  - { id: c, text: "Pre-training from scratch" }
+  - { id: d, text: "Retrieval Augmented Generation" }
+answer: [b]
+explanation:
+  correct: "Labeled prompt and response pairs are used in supervised fine-tuning, which adjusts model weights to produce the desired style."
+  wrong:
+    a: "That deepens domain knowledge from unlabeled text, not instruction-following style from pairs."
+    c: "Far too costly for a style change."
+    d: "RAG adds knowledge at request time; it does not train a consistent style."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model (Amazon Bedrock)"
+    checked: 2026-11-24
+    expect: ["labeled"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0100
+exam: isc2-cc
+lang: zh-hans
+scenario: "某协议通过 SYN、SYN-ACK 和 ACK 建立连接，并会对丢失的数据进行重传。"
+question: "这是哪种协议？"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "ICMP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "TCP" }
+explanation:
+  correct: "TCP 使用三次握手建立连接，并提供可靠的数据传输。"
+  wrong:
+    a: "UDP 是无连接协议。"
+    b: "ICMP 主要用于网络诊断和控制报文传输。"
+    c: "ARP 用于地址解析。"

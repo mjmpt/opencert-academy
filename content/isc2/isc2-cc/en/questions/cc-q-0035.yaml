@@ -1,0 +1,31 @@
+id: cc-q-0035
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hotel wants its public website server reachable from the internet but separated from the internal reservation database."
+question: "Where should the web server be placed?"
+options:
+  - { id: a, text: "On the same VLAN as the database" }
+  - { id: b, text: "On the guest Wi-Fi network" }
+  - { id: c, text: "Inside the staff laptop network" }
+  - { id: d, text: "In a DMZ (screened subnet)" }
+answer: [d]
+explanation:
+  correct: "A DMZ holds internet-facing services with a firewall between them and internal zones."
+  wrong:
+    a: "That puts it next to the most sensitive system."
+    b: "Guest networks are untrusted and not for servers."
+    c: "That exposes staff devices."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/demilitarized_zone
+    title: "Demilitarized zone (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["demilitarized zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

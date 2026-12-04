@@ -1,0 +1,31 @@
+id: sc200-q-0061
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hunter starts a Sentinel hunting session and wants to track the hypothesis, queries and findings in one place."
+question: "Which feature helps?"
+options:
+  - { id: a, text: "Hunts in the Sentinel hunting experience" }
+  - { id: b, text: "Analytics rule templates" }
+  - { id: c, text: "Data connectors" }
+  - { id: d, text: "Playbooks" }
+answer: [a]
+explanation:
+  correct: "The Hunts experience lets analysts create a hunt with a hypothesis, attach queries and bookmarks, and record findings."
+  wrong:
+    b: "Detections, not hunt tracking."
+    c: "Ingest data."
+    d: "Run actions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/hunting
+    title: "Threat hunting in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hunting", "bookmarks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

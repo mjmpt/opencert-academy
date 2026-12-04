@@ -1,0 +1,16 @@
+id: aif-q-0022
+exam: aif-c01
+lang: zh-hans
+scenario: "一个支持团队在分类提示词中添加了五封已标注的示例邮件，每封都附带其正确的类别。"
+question: "这属于哪种技术？"
+options:
+  - { id: a, text: "零样本提示（Zero-shot prompting）" }
+  - { id: b, text: "少样本提示（Few-shot prompting）" }
+  - { id: c, text: "微调（Fine-tuning）" }
+  - { id: d, text: "思维链提示（Chain-of-thought prompting）" }
+explanation:
+  correct: "在提示词中包含多个示例属于少样本提示。"
+  wrong:
+    a: "零样本提示不包含任何示例。"
+    c: "微调通过训练改变模型权重。"
+    d: "思维链要求模型进行分步推理。"

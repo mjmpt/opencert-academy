@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: it
+scenario: "I server Web devono raggiungere i server di database sulla porta 1433 e nuovi server vengono aggiunti spesso. Il team vuole regole senza indirizzi IP."
+question: "Che cosa occorre utilizzare?"
+options:
+  - { id: a, text: "Endpoint di servizio" }
+  - { id: b, text: "Gruppi di sicurezza delle applicazioni referenziati nelle regole NSG" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Un bilanciatore di carico pubblico" }
+explanation:
+  correct: "Gli ASG raggruppano le NIC per ruolo, in modo che le regole NSG possano fare riferimento ai ruoli anziché agli indirizzi IP."
+  wrong:
+    a: "Servono per l'accesso ai servizi PaaS."
+    c: "Serve per la risoluzione dei nomi."
+    d: "Distribuisce il traffico."

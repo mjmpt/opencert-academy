@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: ko
+scenario: "웹사이트가 두 리전에서 실행되며, 엣지에서 WAF와 캐싱을 갖추고 몇 초 안에 장애 조치해야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "한 리전의 Application Gateway" }
+explanation:
+  correct: "Front Door는 Anycast, 빠른 장애 조치, 캐싱, WAF를 갖춘 전역 계층 7 서비스입니다."
+  wrong:
+    a: "DNS 기반이라 장애 조치가 TTL에 좌우되며 WAF가 없습니다."
+    b: "리전 계층 4 서비스입니다."
+    d: "리전 범위에서만 작동합니다."

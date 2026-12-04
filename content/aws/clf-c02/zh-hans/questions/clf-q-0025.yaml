@@ -1,0 +1,16 @@
+id: clf-q-0025
+exam: clf-c02
+lang: zh-hans
+scenario: "一家工厂需要连接到其 VPC 的私有连接，以在每天大规模传输数据时保持稳定的延迟。流量不得经过公共互联网。"
+question: "哪个选项满足这些需求？"
+options:
+  - { id: a, text: "AWS Site-to-Site VPN" }
+  - { id: b, text: "AWS Client VPN" }
+  - { id: c, text: "AWS Direct Connect" }
+  - { id: d, text: "带有公有 IP 的互联网网关" }
+explanation:
+  correct: "Direct Connect 是通往 AWS 的专用私有网络连接，具有稳定的带宽和延迟，且不经过公共互联网。"
+  wrong:
+    a: "Site-to-Site VPN 经过加密，但通过互联网传输，因此性能会有所波动。"
+    b: "Client VPN 适用于在个人设备上使用的单个用户。"
+    d: "互联网网关使用公共互联网。"

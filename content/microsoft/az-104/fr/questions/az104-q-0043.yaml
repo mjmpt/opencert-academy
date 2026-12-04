@@ -1,0 +1,16 @@
+id: az104-q-0043
+exam: az-104
+lang: fr
+scenario: "Les administrateurs doivent gérer des VM via RDP et SSH sans adresses IP publiques sur les VM."
+question: "Que faut-il déployer ?"
+options:
+  - { id: a, text: "Azure Bastion dans un sous-réseau AzureBastionSubnet" }
+  - { id: b, text: "Une passerelle NAT" }
+  - { id: c, text: "Un équilibreur de charge public avec des règles NAT" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Azure Bastion fournit RDP et SSH sur TLS depuis le portail ou un client natif sans IP publiques sur les VM."
+  wrong:
+    b: "Sert au trafic Internet sortant."
+    c: "Expose toujours RDP publiquement."
+    d: "Sert à la résolution de noms."

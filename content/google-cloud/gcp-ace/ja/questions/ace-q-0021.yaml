@@ -1,0 +1,16 @@
+id: ace-q-0021
+exam: gcp-ace
+lang: ja
+scenario: "複数のリージョンに同一の環境を作成し、プル リクエストでレビューし、マネージドな状態 (state) と履歴を伴ってデプロイする必要があります。"
+question: "どのアプローチが最も適していますか。"
+options:
+  - { id: a, text: "Infrastructure Manager でデプロイする Terraform 構成" }
+  - { id: b, text: "チェックリストを見ながらコンソールでクリック操作を行う" }
+  - { id: c, text: "Wiki から gcloud コマンドをコピーして実行する" }
+  - { id: d, text: "Cloud Shell のコマンド履歴" }
+explanation:
+  correct: "Infrastructure Manager は状態と履歴を管理するマネージド サービスとして Terraform デプロイを実行し、コードはバージョン管理下に置けます。"
+  wrong:
+    b: "再現性がありません。"
+    c: "エラーが起きやすく、状態も管理されません。"
+    d: "Infrastructure as Code ではありません。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0020
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Altsystem in der Cloud unterstützt keine MFA."
+question: "Welcher Ansatz ist am besten?"
+options:
+  - { id: a, text: "Das Risiko ohne Dokumentation akzeptieren" }
+  - { id: b, text: "Protokollierung deaktivieren, um Kosten zu sparen" }
+  - { id: c, text: "Ein gemeinsames Administratorkonto teilen" }
+  - { id: d, text: "Eine kompensierende Kontrolle wie ein MFA-erzwingendes Gateway mit dokumentierter Genehmigung einsetzen" }
+explanation:
+  correct: "Kompensierende Kontrollen adressieren dasselbe Risiko auf andere Weise und werden dokumentiert sowie überprüft."
+  wrong:
+    a: "Keine Rechenschaftspflicht."
+    b: "Schwächt die Erkennung."
+    c: "Verschlechtert die Lage."

@@ -1,0 +1,16 @@
+id: az900-q-0109
+exam: az-900
+lang: zh-hans
+scenario: "公司希望托管一个 .NET Web 应用程序，该程序需具备内置自动缩放、部署槽和托管修补功能。"
+question: "哪种托管选项最合适？"
+options:
+  - { id: a, text: "带有 IIS 的虚拟机" }
+  - { id: b, text: "Azure 应用服务 (App Service)" }
+  - { id: c, text: "Azure 虚拟桌面" }
+  - { id: d, text: "Azure 数据盒 (Data Box)" }
+explanation:
+  correct: "应用服务是一个面向 Web 应用和 API 的托管 PaaS 平台。"
+  wrong:
+    a: "客户需要自行修补操作系统。"
+    c: "桌面服务。"
+    d: "数据传输服务。"

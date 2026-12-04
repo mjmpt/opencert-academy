@@ -1,0 +1,16 @@
+id: aplus-q-0087
+exam: aplus
+lang: de
+scenario: "Ein 32-Bit-Windows-10-PC mit 8 GB RAM nutzt nur etwa 4 GB."
+question: "Was ist erforderlich, um den gesamten Speicher zu nutzen?"
+options:
+  - { id: a, text: "Ein In-Place-Upgrade auf 64-Bit" }
+  - { id: b, text: "Ein BIOS-Update" }
+  - { id: c, text: "Eine größere Auslagerungsdatei" }
+  - { id: d, text: "Eine Neuinstallation (Clean Install) einer 64-Bit-Edition" }
+explanation:
+  correct: "32-Bit-Windows ist auf etwa 4 GB beschränkt; der Wechsel zu 64-Bit erfordert eine Neuinstallation."
+  wrong:
+    a: "Nicht unterstützt."
+    b: "Nicht die Ursache."
+    c: "Ändert das Limit nicht."

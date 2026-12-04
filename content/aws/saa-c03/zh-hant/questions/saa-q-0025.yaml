@@ -1,0 +1,16 @@
+id: saa-q-0025
+exam: saa-c03
+lang: zh-hant
+scenario: "Windows 桌面使用者需要透過 SMB 使用共用資料夾，並與公司的 Active Directory 整合。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "Amazon FSx for Windows File Server" }
+  - { id: c, text: "啟用靜態網站託管的 Amazon S3" }
+  - { id: d, text: "Amazon FSx for Lustre" }
+explanation:
+  correct: "FSx for Windows File Server 提供具備 Active Directory 整合功能的 SMB 共用資料夾。"
+  wrong:
+    a: "EFS 是適用於 Linux 的 NFS 檔案系統。"
+    c: "這不是 SMB 檔案共用服務。"
+    d: "Lustre 適用於 Linux 上的高效能運算（HPC）。"

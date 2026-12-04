@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: es
+scenario: "Las VM de una red virtual deben resolver los nombres entre sí en la zona internal.contoso sin servidores DNS personalizados, y las VM nuevas deben registrarse automáticamente."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Una zona DNS pública con registros A" }
+  - { id: b, text: "Un archivo hosts en cada VM" }
+  - { id: c, text: "Un CNAME en el apex de la zona" }
+  - { id: d, text: "Una zona DNS privada vinculada a la red virtual con el registro automático habilitado" }
+explanation:
+  correct: "Las zonas DNS privadas resuelven nombres dentro de las redes virtuales vinculadas; el registro automático añade los registros de las VM."
+  wrong:
+    a: "Es una zona pública."
+    b: "Es manual."
+    c: "No está permitido y no tiene relación."

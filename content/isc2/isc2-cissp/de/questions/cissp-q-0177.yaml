@@ -1,0 +1,16 @@
+id: cissp-q-0177
+exam: isc2-cissp
+lang: de
+scenario: "Nach einer Überschwemmung hat das DR-Team die Systeme am Ausweichstandort wiederhergestellt."
+question: "Was wird bei der Rückkehr zum Primärstandort üblicherweise zuerst wiederhergestellt?"
+options:
+  - { id: a, text: "Die kritischsten Systeme zuerst" }
+  - { id: b, text: "Alle Systeme gleichzeitig" }
+  - { id: c, text: "Was am einfachsten ist" }
+  - { id: d, text: "Die am wenigsten kritischen Systeme zuerst, um die Funktion des Standorts vor dem Umzug kritischer Systeme zu belegen" }
+explanation:
+  correct: "Bei der Rückkehr in den Normalbetrieb ziehen weniger kritische Systeme zuerst um, damit der Primärstandort geprüft ist, bevor kritische Dienste zurückkehren."
+  wrong:
+    a: "Das ist die Reihenfolge am Ausweichstandort."
+    b: "Riskant und schwer zu verifizieren."
+    c: "Kein geplanter Ansatz."

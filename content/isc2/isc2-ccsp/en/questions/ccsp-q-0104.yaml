@@ -1,0 +1,31 @@
+id: ccsp-q-0104
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project manager asks when security requirements should be defined for a new cloud application."
+question: "What is the best answer?"
+options:
+  - { id: a, text: "After deployment" }
+  - { id: b, text: "During requirements and design, before coding" }
+  - { id: c, text: "During the final test week" }
+  - { id: d, text: "Only if an auditor asks" }
+answer: [b]
+explanation:
+  correct: "Defining requirements early is cheaper and is a core idea of the secure SDLC."
+  wrong:
+    a: "Fixes are most costly then."
+    c: "Late, with costly rework."
+    d: "Reactive."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

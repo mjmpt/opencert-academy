@@ -1,0 +1,16 @@
+id: clf-q-0067
+exam: clf-c02
+lang: de
+scenario: "Ein Einzelhändler erwartet an Aktionstagen starken Datenverkehr und wünscht Schutz vor großen DDoS-Angriffen, Zugang zu einem AWS-Reaktionsteam während eines Angriffs sowie Schutz vor Skalierungskosten, die durch den Angriff verursacht werden."
+question: "Was sollte er verwenden?"
+options:
+  - { id: a, text: "Nur Shield Standard" }
+  - { id: b, text: "Nur AWS WAF" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+explanation:
+  correct: "Shield Advanced ist die kostenpflichtige Stufe, die erweiterten DDoS-Schutz, Zugang zum Shield Response Team und Kostenschutz bietet."
+  wrong:
+    a: "Standard ist automatisch aktiv, umfasst aber weder das Reaktionsteam noch den Kostenschutz."
+    b: "WAF filtert Anfragen; es bietet weder DDoS-Reaktion noch Kostenschutz."
+    c: "GuardDuty erkennt Bedrohungen; es wehrt keine DDoS-Angriffe ab."

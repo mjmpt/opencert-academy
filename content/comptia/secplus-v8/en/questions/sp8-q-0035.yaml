@@ -1,0 +1,31 @@
+id: sp8-q-0035
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital wants devices to authenticate at the switch port and be checked for patches and EDR before joining the clinical network."
+question: "Which combination fits?"
+options:
+  - { id: a, text: "WAF and rate limiting" }
+  - { id: b, text: "DLP and content filtering" }
+  - { id: c, text: "Sandboxing and code signing" }
+  - { id: d, text: "Network access control with 802.1X and posture checks" }
+answer: [d]
+explanation:
+  correct: "NAC uses 802.1X to authenticate devices or users at the port and posture checks to confirm health before granting access."
+  wrong:
+    a: "These protect web applications."
+    b: "These control data and web content."
+    c: "These handle untrusted code."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

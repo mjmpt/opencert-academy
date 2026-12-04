@@ -1,0 +1,16 @@
+id: cc-q-0076
+exam: isc2-cc
+lang: de
+scenario: "Ein Vorstandsmitglied fragt, wofür \"GRC\" steht."
+question: "Welche Antwort ist richtig?"
+options:
+  - { id: a, text: "Gateway, Routing und Cabling" }
+  - { id: b, text: "Guidelines, Rules und Controls" }
+  - { id: c, text: "Government, Regulation und Certification" }
+  - { id: d, text: "Governance, Risk und Compliance" }
+explanation:
+  correct: "GRC verbindet Governance, Risikomanagement und Compliance."
+  wrong:
+    a: "Das sind Begriffe aus der Netzwerktechnik."
+    b: "Das ist nicht die Bedeutung der Abkürzung."
+    c: "Das ist nicht die Bedeutung der Abkürzung."

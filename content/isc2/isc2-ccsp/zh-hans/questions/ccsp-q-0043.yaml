@@ -1,0 +1,16 @@
+id: ccsp-q-0043
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "财务部门希望按照上个月各业务部门实际使用的计算小时数和存储量向其计费。"
+question: "云计算的哪项特征使这种费用分摊（chargeback）成为可能？"
+options:
+  - { id: a, text: "按需自助服务" }
+  - { id: b, text: "快速弹性" }
+  - { id: c, text: "多租户" }
+  - { id: d, text: "按需计量服务" }
+explanation:
+  correct: "按需计量服务意味着资源使用情况会受到监控、控制和报告，从而支持费用分摊（chargeback）和费用展示（showback）。"
+  wrong:
+    a: "允许用户在无需人工交互的情况下自行配置资源。"
+    b: "关注容量的快速扩缩。"
+    c: "关注多租户之间共享基础设施。"

@@ -1,0 +1,31 @@
+id: ai901-q-0045
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer wants invoice totals, claim numbers and dates pulled from uploaded PDFs into its system."
+question: "Which workload is this?"
+options:
+  - { id: a, text: "Information extraction" }
+  - { id: b, text: "Image generation" }
+  - { id: c, text: "Speech synthesis" }
+  - { id: d, text: "Agentic AI only" }
+answer: [a]
+explanation:
+  correct: "Extraction turns unstructured documents into structured fields."
+  wrong:
+    b: "Creates images."
+    c: "Generates audio."
+    d: "Not required for extraction."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+    title: "What is Azure Content Understanding? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["content understanding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

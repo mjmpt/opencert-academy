@@ -1,0 +1,16 @@
+id: aif-q-0045
+exam: aif-c01
+lang: fr
+scenario: "Un modèle en production est actif depuis un an. Ses données d'entrée ont évolué et son exactitude a chuté, mais personne ne l'a remarqué avant que les utilisateurs ne se plaignent."
+question: "Quelle fonctionnalité AWS aurait permis de détecter cela plus tôt ?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "SageMaker Model Monitor compare les données de production et les prédictions à une référence de base et alerte en cas de dérive de la qualité des données et de la qualité du modèle."
+  wrong:
+    b: "Ground Truth étiquette les données avant l'entraînement ; il ne surveille pas les modèles déployés."
+    c: "JumpStart fournit des modèles pré-entraînés à déployer, et non une surveillance en production."
+    d: "Artifact fournit des rapports de conformité AWS."

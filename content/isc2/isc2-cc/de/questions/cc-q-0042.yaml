@@ -1,0 +1,16 @@
+id: cc-q-0042
+exam: isc2-cc
+lang: de
+scenario: "Zwei Niederlassungen tauschen täglich eine große Datei aus. Sie wünschen eine schnelle Verschlüsselung und teilen bereits sicher einen geheimen Schlüssel."
+question: "Welche Art der Verschlüsselung eignet sich am besten?"
+options:
+  - { id: a, text: "Symmetrische Verschlüsselung wie AES" }
+  - { id: b, text: "Hashing mit SHA-256" }
+  - { id: c, text: "Asymmetrische Verschlüsselung für die gesamte Datei" }
+  - { id: d, text: "Kodierung mit Base64" }
+explanation:
+  correct: "Symmetrische Verschlüsselung ist schnell und für große Datenmengen geeignet, wenn beide Seiten bereits über den Schlüssel verfügen."
+  wrong:
+    b: "Hashing ist nicht umkehrbar, sodass sich die Datei nicht wiederherstellen lässt."
+    c: "Für große Datenmengen ist sie deutlich langsamer."
+    d: "Kodierung ist keine Verschlüsselung."

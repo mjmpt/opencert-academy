@@ -1,0 +1,16 @@
+id: az305-q-0038
+exam: az-305
+lang: de
+scenario: "Eine globale App benötigt, dass Schreibvorgänge in jeder Region angenommen werden, auch während eines regionalen Ausfalls."
+question: "Welche Cosmos-DB-Konfiguration passt?"
+options:
+  - { id: a, text: "Eine einzige Schreibregion mit starker Konsistenz" }
+  - { id: b, text: "Mehrere Regionen mit aktivierten Schreibvorgängen in mehreren Regionen" }
+  - { id: c, text: "Eine Region mit Zonen" }
+  - { id: d, text: "Starke Konsistenz mit Schreibvorgängen in mehreren Regionen" }
+explanation:
+  correct: "Schreibvorgänge in mehreren Regionen lassen jede Region Schreibvorgänge annehmen. Das ergibt die höchste Verfügbarkeit beim Schreiben."
+  wrong:
+    a: "Schreibvorgänge in anderen Regionen stoppen, wenn die Schreibregion ausfällt."
+    c: "Übersteht keinen regionalen Ausfall."
+    d: "Keine unterstützte Kombination."

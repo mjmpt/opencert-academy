@@ -1,0 +1,16 @@
+id: saa-q-0012
+exam: saa-c03
+lang: ja
+scenario: "ある企業は、アカウント内のいずれかの S3 バケットを誰かが誤ってパブリックにしてしまうのを防ぎたいと考えています。"
+question: "何を有効にすべきですか？"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "クロスリージョンレプリケーション" }
+  - { id: d, text: "アカウントレベルの S3 パブリックアクセスブロック" }
+explanation:
+  correct: "アカウントレベルのパブリックアクセスブロック設定は、パブリックアクセスを許可するバケットポリシーや ACL を上書きしてブロックします。"
+  wrong:
+    a: "これはデータ転送を高速化する機能です。"
+    b: "これはストレージコストを最適化する機能です。"
+    c: "これはデータをコピーする機能です。"

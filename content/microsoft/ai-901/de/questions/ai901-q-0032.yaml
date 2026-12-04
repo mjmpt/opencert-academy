@@ -1,0 +1,16 @@
+id: ai901-q-0032
+exam: ai-901
+lang: de
+scenario: "Ein Chatbot erfindet gelegentlich Unternehmensrichtlinien, die gar nicht existieren."
+question: "Welche Maßnahme verbessert die Zuverlässigkeit am besten?"
+options:
+  - { id: a, text: "Die Temperature erhöhen" }
+  - { id: b, text: "Die Systemmeldung entfernen" }
+  - { id: c, text: "Verbergen, dass der Bot KI verwendet" }
+  - { id: d, text: "Antworten auf genehmigte Richtliniendokumente stützen (Grounding) und das Modell anweisen zu sagen, wenn es etwas nicht weiß" }
+explanation:
+  correct: "Grounding und klare Fallback-Regeln reduzieren erfundene Angaben."
+  wrong:
+    a: "Erhöht die Zufälligkeit."
+    b: "Entfernt die Vorgaben."
+    c: "Betrifft die Transparenz."

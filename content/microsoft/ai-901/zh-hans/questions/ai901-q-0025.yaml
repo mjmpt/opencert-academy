@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: zh-hans
+scenario: "客户上传房间照片，并询问哪种尺寸的沙发放得下。"
+question: "应用应如何处理？"
+options:
+  - { id: a, text: "对照片运行 OCR" }
+  - { id: b, text: "将图像和问题一起发送给具备视觉能力的聊天模型" }
+  - { id: c, text: "生成一张新的沙发图像" }
+  - { id: d, text: "使用语音转文本" }
+explanation:
+  correct: "具备视觉能力的模型能够解读提示中的图像并回答相关问题。"
+  wrong:
+    a: "OCR 只读取文本。"
+    c: "无法回答问题。"
+    d: "输入是图像。"

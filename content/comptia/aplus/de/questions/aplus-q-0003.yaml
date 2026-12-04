@@ -1,0 +1,16 @@
+id: aplus-q-0003
+exam: aplus
+lang: de
+scenario: "Vor dem Austausch der Hauptplatine eines Laptops prüft ein Techniker den Verschlüsselungsstatus."
+question: "Warum?"
+options:
+  - { id: a, text: "BitLocker kann nach der Hardwareänderung den Wiederherstellungsschlüssel anfordern" }
+  - { id: b, text: "Verschlüsselung verhindert Schäden durch elektrostatische Entladung" }
+  - { id: c, text: "Verschlüsselte Laptops lassen sich nicht öffnen" }
+  - { id: d, text: "Die neue Platine löscht automatisch alle Daten" }
+explanation:
+  correct: "An das TPM gebundene Verschlüsselung kann nach Änderungen an der Platine oder Firmware eine Wiederherstellung auslösen. Halten Sie den Schlüssel bereit."
+  wrong:
+    b: "Das hat nichts miteinander zu tun."
+    c: "Verschlüsselung ist eine Softwarefunktion."
+    d: "Das ist nicht der Fall."

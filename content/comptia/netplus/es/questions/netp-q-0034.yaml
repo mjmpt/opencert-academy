@@ -1,0 +1,16 @@
+id: netp-q-0034
+exam: netplus
+lang: es
+scenario: "Un ingeniero necesita cuatro subredes del mismo tamaño a partir de 10.20.0.0/24."
+question: "¿Qué prefijo da cuatro subredes iguales?"
+options:
+  - { id: a, text: "/26" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/27" }
+  - { id: d, text: "/23" }
+explanation:
+  correct: "Tomar prestados dos bits de un /24 da cuatro subredes /26 de 64 direcciones cada una."
+  wrong:
+    b: "Da dos subredes."
+    c: "Da ocho subredes."
+    d: "Es más grande que la original."

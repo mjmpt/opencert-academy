@@ -1,0 +1,16 @@
+id: cdl-q-0018
+exam: gcp-cdl
+lang: es
+scenario: "Un conjunto de entrenamiento para un modelo de abandono de clientes contiene al mismo cliente tres o cuatro veces en registros ligeramente distintos."
+question: "¿Qué dimensión de calidad de datos se ve afectada?"
+options:
+  - { id: a, text: "Actualidad" }
+  - { id: b, text: "Unicidad" }
+  - { id: c, text: "Validez" }
+  - { id: d, text: "Completitud" }
+explanation:
+  correct: "Los registros duplicados son un problema de unicidad. Sesgan lo que aprende el modelo."
+  wrong:
+    a: "La actualidad trata de lo recientes que son los datos."
+    c: "La validez trata del formato y las reglas."
+    d: "La completitud trata de los valores que faltan."

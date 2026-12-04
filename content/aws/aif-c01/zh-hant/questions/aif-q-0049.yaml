@@ -1,0 +1,16 @@
+id: aif-q-0049
+exam: aif-c01
+lang: zh-hant
+scenario: "代理程式必須呼叫工單系統、CRM 與行事曆。團隊希望每個整合只撰寫一次，並且能被任何相容的代理程式框架使用。"
+question: "他們應該使用什麼？"
+options:
+  - { id: a, text: "使用 Model Context Protocol（MCP）將這些系統以工具形式提供" }
+  - { id: b, text: "調高 temperature 設定" }
+  - { id: c, text: "以 API 文件進行持續預訓練" }
+  - { id: d, text: "擴散模型" }
+explanation:
+  correct: "MCP 是一種開放協定，將代理程式連接外部工具與資料的方式標準化，因此一個 MCP 伺服器可以服務多個相容 MCP 的代理程式。"
+  wrong:
+    b: "推論參數不會把代理程式連接到系統。"
+    c: "訓練不會讓代理程式與即時系統建立可用的連線。"
+    d: "擴散模型用來生成圖片。"

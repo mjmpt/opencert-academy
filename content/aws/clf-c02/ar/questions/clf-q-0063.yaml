@@ -1,0 +1,17 @@
+id: clf-q-0063
+exam: clf-c02
+lang: ar
+scenario: "يجب على شركة رعاية صحية تقديم أدلة لمدققها حول عشرات الضوابط كل ربع سنة. وحاليا يجمع الموظفون لقطات الشاشة يدويا."
+question: "أي خدمة تجمع الأدلة باستمرار وتربطها بإطار امتثال؟"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [a]
+explanation:
+  correct: "تؤتمت AWS Audit Manager جمع الأدلة وتنظيمها حسب ضوابط أطر الامتثال لأغراض التدقيق."
+  wrong:
+    b: "توفر Artifact تقارير AWS الخاصة بها، وليس أدلة حول ضوابطك."
+    c: "تكتشف Inspector الثغرات الأمنية في البرمجيات."
+    d: "تقدم Trusted Advisor توصيات بأفضل الممارسات وليس أدلة تدقيق."

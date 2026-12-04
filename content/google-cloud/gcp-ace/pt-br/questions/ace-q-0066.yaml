@@ -1,0 +1,16 @@
+id: ace-q-0066
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma usuária diz que não consegue ver um bucket, mesmo que \"o IAM pareça correto\"."
+question: "Qual ferramenta explica por que a permissão está faltando?"
+options:
+  - { id: a, text: "Cloud Shell" }
+  - { id: b, text: "Relatórios de faturamento" }
+  - { id: c, text: "Policy Troubleshooter" }
+  - { id: d, text: "Cloud Monitoring" }
+explanation:
+  correct: "O Policy Troubleshooter avalia se um principal tem uma permissão e por que tem ou não tem."
+  wrong:
+    a: "Um terminal."
+    b: "Custos."
+    d: "Métricas."

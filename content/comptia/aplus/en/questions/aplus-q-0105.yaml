@@ -1,0 +1,31 @@
+id: aplus-q-0105
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Six users will download a 12 GB installer over a small office link during work hours."
+question: "Which impact should the plan address?"
+options:
+  - { id: a, text: "Device color settings" }
+  - { id: b, text: "Printer queues" }
+  - { id: c, text: "Network bandwidth; download once to a local share or schedule after hours" }
+  - { id: d, text: "Keyboard layouts" }
+answer: [c]
+explanation:
+  correct: "Large simultaneous downloads can saturate the link."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.microsoft.com/en-us/licensing/default
+    title: "Microsoft Licensing"
+    checked: 2026-11-24
+    expect: ["licensing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

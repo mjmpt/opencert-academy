@@ -1,0 +1,16 @@
+id: saa-q-0007
+exam: saa-c03
+lang: zh-hant
+scenario: "應用程式將其 RDS 資料庫密碼儲存在原始碼中。安全團隊要求每次輪換密碼時都能自動輪換，且無需修改程式碼。"
+question: "哪一個解決方案最合適？"
+options:
+  - { id: a, text: "將憑證儲存在啟用輪換的 AWS Secrets Manager 中，並在執行時期讀取" }
+  - { id: b, text: "使用 KMS 將程式碼中的密碼加密" }
+  - { id: c, text: "將密碼放在每個執行個體的環境變數中" }
+  - { id: d, text: "為資料庫使用 IAM 使用者" }
+explanation:
+  correct: "Secrets Manager 會安全地儲存機密並可自動輪換 RDS 憑證；應用程式透過其 IAM 角色擷取目前的值。"
+  wrong:
+    b: "密碼仍在程式碼中；輪換仍需要重新部署。"
+    c: "沒有自動輪換功能。"
+    d: "資料庫憑證仍需要管理；Secrets Manager 才能處理輪換。"

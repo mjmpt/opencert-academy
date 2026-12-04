@@ -1,0 +1,16 @@
+id: cc-q-0123
+exam: isc2-cc
+lang: de
+scenario: "Ein Test weist nach, dass ein Angreifer ein öffentlich erreichbares Admin-Panel und eine schwache API-Regel kombinieren kann, um auf die Datenbank zuzugreifen."
+question: "Welche Art von Test zeigt dies?"
+options:
+  - { id: a, text: "Ein Penetrationstest" }
+  - { id: b, text: "Lediglich ein Schwachstellenscan" }
+  - { id: c, text: "Eine Richtlinienprüfung" }
+  - { id: d, text: "Eine Business Impact Analysis" }
+explanation:
+  correct: "Penetrationstests nutzen Schwachstellen aktiv aus und verketten sie, um die tatsächlichen Auswirkungen nachzuweisen."
+  wrong:
+    b: "Ein Schwachstellenscan findet potenzielle Probleme, nutzt sie aber weder aus noch verkettet er sie."
+    c: "Eine Richtlinienprüfung untersucht lediglich Dokumente."
+    d: "Eine Business Impact Analysis bewertet die Auswirkungen von Ausfallzeiten."

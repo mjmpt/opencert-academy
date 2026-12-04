@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: ko
+scenario: "Standard Load Balancer 뒤의 VM 세 대 중 한 대가 트래픽을 받지 못합니다. 나머지 두 대는 정상입니다."
+question: "가장 가능성이 높은 원인은 무엇입니까?"
+options:
+  - { id: a, text: "로드 밸런서가 Basic SKU입니다" }
+  - { id: b, text: "VM에 CanNotDelete 잠금이 있습니다" }
+  - { id: c, text: "프런트엔드 IP가 프라이빗입니다" }
+  - { id: d, text: "VM이 상태 프로브에 실패하고 있습니다" }
+explanation:
+  correct: "상태 프로브에 실패한 인스턴스는 로테이션에서 제외됩니다. 프로브 포트나 경로, 그리고 NSG 규칙을 확인하십시오."
+  wrong:
+    a: "SKU는 Standard입니다."
+    b: "잠금은 트래픽에 영향을 주지 않습니다."
+    c: "그렇다면 모든 VM에 영향을 주었을 것입니다."

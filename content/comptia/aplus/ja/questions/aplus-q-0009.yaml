@@ -1,0 +1,16 @@
+id: aplus-q-0009
+exam: aplus
+lang: ja
+scenario: "スマートフォンで非接触決済端末での支払いができません。ウォレットアプリにはカードが登録されています。"
+question: "どの設定を確認すべきですか。"
+options:
+  - { id: a, text: "機内モードのみ" }
+  - { id: b, text: "NFC がオンになっているか" }
+  - { id: c, text: "Bluetooth の検出設定" }
+  - { id: d, text: "ホットスポット" }
+explanation:
+  correct: "非接触決済は数センチメートルの距離で動作する NFC を使用します。"
+  wrong:
+    a: "主要な決済設定ではありません。"
+    c: "決済には使用されません。"
+    d: "無関係です。"

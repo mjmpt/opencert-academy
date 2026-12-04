@@ -1,0 +1,16 @@
+id: ccsp-q-0116
+exam: isc2-ccsp
+lang: de
+scenario: "Eine öffentliche Webanwendung ist ständigen Injection- und Cross-Site-Scripting-Versuchen ausgesetzt."
+question: "Welche ergänzende Kontrolle filtert diese Angriffe auf HTTP-Ebene?"
+options:
+  - { id: a, text: "Nur eine Netzwerkschicht-Firewall" }
+  - { id: b, text: "Eine Web Application Firewall" }
+  - { id: c, text: "Ein VPN-Konzentrator" }
+  - { id: d, text: "Ein File-Integrity-Monitor" }
+explanation:
+  correct: "Eine WAF prüft HTTP-Anfragen und blockiert gängige Angriffsmuster; sie ergänzt sicheren Code und ersetzt ihn nicht."
+  wrong:
+    a: "Prüft keine HTTP-Inhalte."
+    c: "Für Fernzugriff."
+    d: "Erkennt geänderte Dateien."

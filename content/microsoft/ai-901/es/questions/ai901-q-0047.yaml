@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: es
+scenario: "Un cliente de chat debe llamar a un despliegue de Foundry sin guardar claves de API."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Escribir la clave directamente en el código fuente" }
+  - { id: b, text: "Usar DefaultAzureCredential con una managed identity que tenga un rol en el proyecto" }
+  - { id: c, text: "Enviar la clave por correo a los desarrolladores" }
+  - { id: d, text: "Guardar la clave en un repositorio público" }
+explanation:
+  correct: "Entra ID con managed identities elimina la necesidad de claves."
+  wrong:
+    a: "Inseguro."
+    c: "Inseguro."
+    d: "Inseguro."

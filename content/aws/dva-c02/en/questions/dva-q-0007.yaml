@@ -1,0 +1,31 @@
+id: dva-q-0007
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A REST API in API Gateway must reject requests that do not include a required JSON field before invoking the backend Lambda function, to save cost."
+question: "What should the developer configure?"
+options:
+  - { id: a, text: "A Lambda authorizer that parses the body" }
+  - { id: b, text: "A usage plan with an API key" }
+  - { id: c, text: "Request validation with a model on the method" }
+  - { id: d, text: "A CloudFront function" }
+answer: [c]
+explanation:
+  correct: "API Gateway request validators check required parameters and the body against a JSON schema model, returning 400 without calling the backend."
+  wrong:
+    a: "Authorizers handle identity, and still cost an invocation."
+    b: "Controls access and quotas, not body content."
+    d: "Not part of the API Gateway method and adds another service."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html
+    title: "Request validation for REST APIs in API Gateway"
+    checked: 2026-11-24
+    expect: ["request validation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

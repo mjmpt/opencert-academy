@@ -1,0 +1,16 @@
+id: sc200-q-0026
+exam: sc-200
+lang: de
+scenario: "Eine geplante Analyseregel erstellt für jede Warnung einen eigenen Vorfall, und Analysten erhalten 200 nahezu identische Vorfälle für einen einzigen Angriff."
+question: "Welche Einstellung verringert das?"
+options:
+  - { id: a, text: "Den Schweregrad der Regel senken" }
+  - { id: b, text: "Die Regel löschen" }
+  - { id: c, text: "Warnungsgruppierung in den Vorfalleinstellungen der Regel" }
+  - { id: d, text: "Den Rückblick der Abfrage erhöhen" }
+explanation:
+  correct: "Die Warnungsgruppierung fasst verwandte Warnungen zu einem Vorfall zusammen, etwa durch übereinstimmende Entitäten innerhalb eines Zeitfensters."
+  wrong:
+    a: "Ändert nichts an der Anzahl der Vorfälle."
+    b: "Der Hinweis geht verloren."
+    d: "Kann mehr Treffer erzeugen."

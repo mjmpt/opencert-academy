@@ -1,0 +1,16 @@
+id: pca-q-0065
+exam: gcp-pca
+lang: ja
+scenario: "パートナーはオープンバンキングのAPIを呼び出す必要があり、OAuth、クォータ、分析、デベロッパーポータルが必要です。"
+question: "どのプロダクトが適切ですか。"
+options:
+  - { id: a, text: "Apigee" }
+  - { id: b, text: "Cloud NAT" }
+  - { id: c, text: "Cloud Scheduler" }
+  - { id: d, text: "Memorystore" }
+explanation:
+  correct: "Apigeeは、セキュリティ、クォータ、分析、デベロッパーポータルを伴ってAPIを管理します。"
+  wrong:
+    b: "送信のネットワークに関するものです。"
+    c: "スケジュールされたジョブのためのものです。"
+    d: "キャッシュのサービスです。"

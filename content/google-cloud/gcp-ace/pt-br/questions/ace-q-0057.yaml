@@ -1,0 +1,16 @@
+id: ace-q-0057
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma camada web no Compute Engine precisa substituir VMs não saudáveis automaticamente e escalar conforme a carga."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "VMs individuais com snapshots" }
+  - { id: b, text: "Um grupo de instâncias gerenciado com autohealing e autoscaling" }
+  - { id: c, text: "Um grupo de instâncias não gerenciado" }
+  - { id: d, text: "Nós sole-tenant" }
+explanation:
+  correct: "Os MIGs recriam instâncias com falha e escalam a partir de um template."
+  wrong:
+    a: "Sem recuperação ou escalonamento automáticos."
+    c: "Sem autoscaling."
+    d: "Isolamento de hardware."

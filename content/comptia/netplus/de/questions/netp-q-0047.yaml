@@ -1,0 +1,16 @@
+id: netp-q-0047
+exam: netplus
+lang: de
+scenario: "Zwei 1-Gbps-Verbindungen zwischen Switches müssen als eine einzige 2-Gbps-Verbindung mit Redundanz arbeiten."
+question: "Welche Technologie passt?"
+options:
+  - { id: a, text: "Spanning Tree allein" }
+  - { id: b, text: "Link Aggregation mit LACP" }
+  - { id: c, text: "VLAN-Trunking" }
+  - { id: d, text: "Port-Sicherheit" }
+explanation:
+  correct: "LACP bündelt physische Verbindungen zu einer logischen Verbindung für mehr Bandbreite und Redundanz."
+  wrong:
+    a: "Würde eine Verbindung blockieren."
+    c: "Überträgt VLANs, bündelt aber keine Verbindungen."
+    d: "Begrenzt MAC-Adressen."

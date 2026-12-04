@@ -1,0 +1,16 @@
+id: dva-q-0034
+exam: dva-c02
+lang: ko
+scenario: "Lambda 함수 역할의 IAM 정책에는 kms:Decrypt가 있지만, 고객 관리형 키로 복호화하면 AccessDenied가 발생합니다."
+question: "가장 가능성이 큰 원인은 무엇입니까?"
+options:
+  - { id: a, text: "키 정책이 계정이나 역할이 이 키를 사용하도록 허용하지 않습니다" }
+  - { id: b, text: "함수 제한 시간이 너무 짧습니다" }
+  - { id: c, text: "키에 자동 교체가 켜져 있습니다" }
+  - { id: d, text: "암호문이 이전 키 버전으로 만들어졌습니다" }
+explanation:
+  correct: "KMS 키는 키 정책으로 보호됩니다. IAM 정책은 키 정책이 계정(또는 역할)에 그 키 사용을 허용할 때만 작동합니다."
+  wrong:
+    b: "제한 시간 초과를 일으키며, AccessDenied가 아닙니다."
+    c: "교체는 복호화를 막지 않습니다."
+    d: "KMS는 복호화를 위해 이전 키 자료를 보관합니다."

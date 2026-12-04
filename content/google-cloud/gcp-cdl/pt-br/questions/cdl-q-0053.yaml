@@ -1,0 +1,16 @@
+id: cdl-q-0053
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa roda MySQL em um servidor antigo e quer movê-lo para um serviço gerenciado com o mínimo possível de indisponibilidade."
+question: "Qual abordagem serve?"
+options:
+  - { id: a, text: "Exportar um dump na sexta, parar o negócio no fim de semana e importá-lo no BigQuery" }
+  - { id: b, text: "Reescrever a aplicação para o Firestore primeiro" }
+  - { id: c, text: "Usar o Database Migration Service para uma migração homogênea para o Cloud SQL for MySQL" }
+  - { id: d, text: "Copiar os arquivos do banco de dados para o Cloud Storage Archive" }
+explanation:
+  correct: "O Database Migration Service copia os dados e replica as mudanças continuamente, então o corte para o Cloud SQL tem o mínimo de indisponibilidade."
+  wrong:
+    a: "O BigQuery é um warehouse, e uma longa indisponibilidade não é necessária."
+    b: "Uma reescrita é muito mais esforço do que o necessário."
+    d: "O armazenamento Archive não é um banco de dados."

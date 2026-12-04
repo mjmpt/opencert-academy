@@ -1,0 +1,31 @@
+id: cdl-q-0048
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web shop must keep running if one datacenter area in its Google Cloud region fails, without paying for a second region."
+question: "What should the team do?"
+options:
+  - { id: a, text: "Run the application across multiple zones in the region" }
+  - { id: b, text: "Run all instances in a single zone with bigger VMs" }
+  - { id: c, text: "Add more edge locations" }
+  - { id: d, text: "Change the DNS provider" }
+answer: [a]
+explanation:
+  correct: "Zones are isolated areas within a region. Spreading resources across zones survives the loss of one zone."
+  wrong:
+    b: "A single zone is a single point of failure."
+    c: "Edge locations cache and route traffic; they do not run the app."
+    d: "DNS does not protect against a zone failure."
+sources:
+  - url: https://cloud.google.com/docs/geography-and-regions
+    title: "Geography and regions (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

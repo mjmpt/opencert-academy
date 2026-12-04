@@ -1,0 +1,16 @@
+id: sc200-q-0053
+exam: sc-200
+lang: it
+scenario: "Una nuova campagna di ransomware è nelle notizie. Il SOC vuole un report dell'analista, gli indicatori correlati e una vista dei dispositivi esposti."
+question: "Dove dovrebbero guardare?"
+options:
+  - { id: a, text: "Threat analytics in Defender XDR" }
+  - { id: b, text: "Purview Audit" }
+  - { id: c, text: "Conformità di Azure Policy" }
+  - { id: d, text: "Regole di automazione di Sentinel" }
+explanation:
+  correct: "Threat analytics fornisce report dell'analista sulle minacce, con asset coinvolti, esposizione e azioni consigliate."
+  wrong:
+    b: "Ricerca delle attività."
+    c: "Stato delle policy delle risorse."
+    d: "Gestione degli incidenti."

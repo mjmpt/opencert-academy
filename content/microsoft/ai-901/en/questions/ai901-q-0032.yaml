@@ -1,0 +1,31 @@
+id: ai901-q-0032
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A chatbot sometimes invents company policies that do not exist."
+question: "Which mitigation best improves reliability?"
+options:
+  - { id: a, text: "Raise the temperature" }
+  - { id: b, text: "Remove the system message" }
+  - { id: c, text: "Hide that the bot uses AI" }
+  - { id: d, text: "Ground answers on approved policy documents and tell the model to say when it does not know" }
+answer: [d]
+explanation:
+  correct: "Grounding and explicit fallback rules reduce fabrication."
+  wrong:
+    a: "Increases randomness."
+    b: "Removes guidance."
+    c: "Transparency issue."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+    title: "What is Azure AI Content Safety? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["content safety"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

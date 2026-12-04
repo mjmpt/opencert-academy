@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: de
+scenario: "VMs in zwei VNets müssen Namen wie db01.corp.internal ohne öffentliches DNS auflösen."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Eine öffentliche DNS-Zone in Azure DNS" }
+  - { id: b, text: "Eine mit beiden VNets verknüpfte Azure Private DNS-Zone" }
+  - { id: c, text: "Eine öffentliche IP für jede VM" }
+  - { id: d, text: "Dienstendpunkte" }
+explanation:
+  correct: "Private DNS-Zonen lösen Namen innerhalb verknüpfter VNets auf; die automatische Registrierung kann VM-Einträge hinzufügen."
+  wrong:
+    a: "Im Internet sichtbar."
+    c: "Steht in keinem Zusammenhang mit privater Namensauflösung."
+    d: "Für PaaS-Zugriff."

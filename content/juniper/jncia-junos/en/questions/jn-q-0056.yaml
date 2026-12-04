@@ -1,0 +1,31 @@
+id: jn-q-0056
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to see the newest lines of the messages log file as they are written, while working on another task in the same session."
+question: "Which command fits?"
+options:
+  - { id: a, text: "show log messages" }
+  - { id: b, text: "monitor start messages" }
+  - { id: c, text: "monitor interface messages" }
+  - { id: d, text: "show interfaces extensive" }
+answer: [b]
+explanation:
+  correct: "monitor start messages prints new log lines as they arrive; monitor stop ends it."
+  wrong:
+    a: "This shows the file once, not new lines as they arrive."
+    c: "monitor interface shows interface statistics."
+    d: "This shows interface counters."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-monitoring-tools.html
+    title: "Junos OS monitoring tools (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["ping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

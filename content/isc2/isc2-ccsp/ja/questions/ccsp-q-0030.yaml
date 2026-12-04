@@ -1,0 +1,16 @@
+id: ccsp-q-0030
+exam: isc2-ccsp
+lang: ja
+scenario: "ある銀行がプライベートクラウドサーバーを構築しており、ブートローダーの改ざんを検知したいと考えています。"
+question: "どのハードウェア機能が役立ちますか。"
+options:
+  - { id: a, text: "セキュアブートおよびメジャーブート（measured boot）を備えた TPM" }
+  - { id: b, text: "RAID コントローラー" }
+  - { id: c, text: "より大きな CPU キャッシュ" }
+  - { id: d, text: "冗長電源（デュアルパワーサプライ）" }
+explanation:
+  correct: "TPM はブートチェーンを計測し、セキュアブートを支援します。"
+  wrong:
+    b: "ストレージの冗長性です。"
+    c: "パフォーマンス向上のためです。"
+    d: "可用性のためです。"

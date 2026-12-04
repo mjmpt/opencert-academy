@@ -1,0 +1,16 @@
+id: clf-q-0067
+exam: clf-c02
+lang: ko
+scenario: "한 소매업체는 세일 기간에 트래픽이 크게 몰릴 것으로 예상합니다. 대규모 DDoS 공격에 대한 보호, 공격 중 AWS 대응팀에 대한 접근, 그리고 공격으로 인한 확장 요금으로부터의 보호가 필요합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "Shield Standard만" }
+  - { id: b, text: "AWS WAF 단독" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+explanation:
+  correct: "Shield Advanced는 강화된 DDoS 보호, Shield Response Team 접근, 비용 보호를 추가하는 유료 등급입니다."
+  wrong:
+    a: "Standard는 자동으로 동작하지만 대응팀과 비용 보호는 없습니다."
+    b: "WAF는 요청을 필터링할 뿐, DDoS 대응이나 비용 보호는 제공하지 않습니다."
+    c: "GuardDuty는 위협을 탐지할 뿐, DDoS를 완화하지는 않습니다."

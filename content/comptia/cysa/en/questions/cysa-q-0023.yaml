@@ -1,0 +1,31 @@
+id: cysa-q-0023
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst runs nmap -sV against a server and sees port 3389 open with Microsoft Terminal Services."
+question: "What does this output tell the analyst?"
+options:
+  - { id: a, text: "The server has a known remote code execution vulnerability" }
+  - { id: b, text: "Remote Desktop is listening and reachable from the scanning host" }
+  - { id: c, text: "The server is compromised" }
+  - { id: d, text: "Remote Desktop requires network level authentication" }
+answer: [b]
+explanation:
+  correct: "The -sV option identifies the service and version on open ports. It shows exposure, which the analyst then checks against policy and vulnerability data."
+  wrong:
+    a: "Nmap version detection does not test for vulnerabilities."
+    c: "An open port is not evidence of compromise."
+    d: "That setting is not shown by -sV."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

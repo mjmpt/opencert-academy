@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: zh-hant
+scenario: "一個查詢必須計算過去一天內每個帳號的失敗登入次數，並僅顯示失敗超過 50 次的帳號。"
+question: "哪個 KQL 模式最符合需求？"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "summarize count() by 帳號會將資料列分組計數，接著的 where 則會針對彙總後的計數進行篩選。"
+  wrong:
+    a: "只會傳回任意 50 個資料列，而不會進行計數。"
+    c: "僅進行排序；不會計算失敗次數。"
+    d: "與裝置資料進行聯結；不會進行計數。"

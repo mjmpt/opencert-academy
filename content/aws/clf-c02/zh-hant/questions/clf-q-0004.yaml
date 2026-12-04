@@ -1,0 +1,16 @@
+id: clf-q-0004
+exam: clf-c02
+lang: zh-hant
+scenario: "經過檢視後，團隊決定透過自動化管線，每天多次部署小型變更，並且為每一項變更提供快速的還原方式。"
+question: "這項做法屬於 AWS Well-Architected Framework 的哪一個支柱？"
+options:
+  - { id: a, text: "效能效率" }
+  - { id: b, text: "永續性" }
+  - { id: c, text: "成本最佳化" }
+  - { id: d, text: "卓越營運" }
+explanation:
+  correct: "小型、頻繁且可還原的變更，以及自動化的營運，正是卓越營運支柱的核心做法。"
+  wrong:
+    a: "效能效率關乎在需求變化時，妥善選擇並使用資源。"
+    b: "永續性關乎降低對環境的影響。"
+    c: "成本最佳化關乎避免不必要的支出。"

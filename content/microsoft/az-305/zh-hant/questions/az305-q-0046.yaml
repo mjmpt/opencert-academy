@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: zh-hant
+scenario: "訂單必須依每位客戶的順序處理，並且需要重複項目偵測與無法傳送的處理方式。"
+question: "哪一種服務符合需求？"
+options:
+  - { id: a, text: "使用工作階段的 Azure Service Bus" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Service Bus 工作階段可依索引鍵提供有序處理，並搭配重複項目偵測與無法傳送佇列。"
+  wrong:
+    b: "事件路由，但沒有依索引鍵排序的工作階段。"
+    c: "沒有工作階段，也沒有重複項目偵測。"
+    d: "用於串流；沒有逐則訊息的無法傳送處理。"

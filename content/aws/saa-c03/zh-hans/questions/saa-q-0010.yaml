@@ -1,0 +1,16 @@
+id: saa-q-0010
+exam: saa-c03
+lang: zh-hans
+scenario: "监管机构要求公司掌控 S3 数据的加密密钥、能够禁用密钥，并保留每次密钥使用的审计记录。"
+question: "哪种加密选项符合要求？"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "不加密，仅使用存储桶策略" }
+  - { id: c, text: "使用客户托管密钥的 SSE-KMS" }
+  - { id: d, text: "使用硬编码在代码中的密钥进行客户端加密" }
+explanation:
+  correct: "客户托管 KMS 密钥允许公司控制密钥策略、轮换和禁用，且每次使用都会记录在 CloudTrail 中。"
+  wrong:
+    a: "密钥由 S3 管理，没有独立的密钥控制权或单次使用审计。"
+    b: "不满足加密要求。"
+    d: "代码中的密钥不安全且无法审计。"

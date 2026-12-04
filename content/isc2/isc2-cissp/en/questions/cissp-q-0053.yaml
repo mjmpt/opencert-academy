@@ -1,0 +1,31 @@
+id: cissp-q-0053
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center wants sprinklers but fears water damage from accidental triggers."
+question: "Which system is MOST suitable?"
+options:
+  - { id: a, text: "Pre-action" }
+  - { id: b, text: "Wet pipe" }
+  - { id: c, text: "Deluge" }
+  - { id: d, text: "None, fire detection is enough" }
+answer: [a]
+explanation:
+  correct: "Pre-action needs two events before water flows, which reduces accidental discharge."
+  wrong:
+    b: "Water is always in the pipes; accidental damage risk is highest."
+    c: "Releases large volumes from all heads."
+    d: "Suppression is still needed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-23
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

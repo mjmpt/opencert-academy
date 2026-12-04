@@ -1,0 +1,16 @@
+id: cc-q-0114
+exam: isc2-cc
+lang: de
+scenario: "Eine Downloadseite veröffentlicht einen SHA-256-Wert für ein Installationsprogramm."
+question: "Was beweist der Vergleich mit dem Hashwert der heruntergeladenen Datei?"
+options:
+  - { id: a, text: "Die Datei ist verschlüsselt" }
+  - { id: b, text: "Die Datei ist frei von jeglicher Malware" }
+  - { id: c, text: "Die Datei wurde seit der Veröffentlichung des Hashwerts nicht verändert" }
+  - { id: d, text: "Der Benutzer ist autorisiert" }
+explanation:
+  correct: "Hashwerte erkennen Veränderungen und unterstützen die Sicherstellung der Integrität."
+  wrong:
+    a: "Hashwerte verschlüsseln keine Dateien."
+    b: "Der Abgleich beweist nur, dass die Datei mit der vom Herausgeber veröffentlichten Datei übereinstimmt."
+    d: "Hashwerte stehen in keinem Zusammenhang mit Benutzerberechtigungen."

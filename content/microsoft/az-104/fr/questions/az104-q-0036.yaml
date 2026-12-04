@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: fr
+scenario: "Un plan App Service au niveau Basic doit effectuer un scale out automatique en fonction du CPU."
+question: "Que faut-il modifier ?"
+options:
+  - { id: a, text: "Ajouter un emplacement de déploiement" }
+  - { id: b, text: "Activer un domaine personnalisé" }
+  - { id: c, text: "Ajouter un NSG" }
+  - { id: d, text: "Passer le plan au niveau Standard ou supérieur et configurer l'autoscale" }
+explanation:
+  correct: "L'autoscale nécessite le niveau Standard ou supérieur ; Basic ne prend en charge que la mise à l'échelle manuelle."
+  wrong:
+    a: "Impossible en Basic et sans rapport avec la mise à l'échelle."
+    b: "Sans rapport."
+    c: "Sans rapport."

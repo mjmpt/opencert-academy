@@ -1,0 +1,31 @@
+id: az305-q-0053
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "4 TB of SQL Server data must move to Azure SQL Managed Instance with only minutes of downtime."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Offline backup and restore over the weekend" }
+  - { id: b, text: "BACPAC export" }
+  - { id: c, text: "AzCopy of the MDF files" }
+  - { id: d, text: "An online migration with Azure Database Migration Service or the Managed Instance link" }
+answer: [d]
+explanation:
+  correct: "Online migrations keep the target in sync and cut over with minimal downtime."
+  wrong:
+    a: "Downtime equals copy time."
+    b: "Slow for large databases."
+    c: "Not a supported database migration."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/dms/dms-overview
+    title: "What is Azure Database Migration Service? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

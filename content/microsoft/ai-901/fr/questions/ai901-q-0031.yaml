@@ -1,0 +1,16 @@
+id: ai901-q-0031
+exam: ai-901
+lang: fr
+scenario: "Un assistant de recrutement classe les candidats. Les tests montrent qu'il place les femmes plus bas pour les postes d'ingénierie à qualifications similaires."
+question: "Quel principe d'IA responsable est le plus touché ?"
+options:
+  - { id: a, text: "Transparence" }
+  - { id: b, text: "Équité" }
+  - { id: c, text: "Inclusion" }
+  - { id: d, text: "Fiabilité et sûreté" }
+explanation:
+  correct: "Traiter différemment des personnes semblables selon leur groupe relève d'un problème d'équité."
+  wrong:
+    a: "Concerne la compréhension du système."
+    c: "Concerne l'utilisabilité pour toutes les personnes."
+    d: "Concerne un fonctionnement correct et sûr."

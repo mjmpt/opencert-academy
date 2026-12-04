@@ -1,0 +1,16 @@
+id: ccsp-q-0126
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Anbieter muss die Firmware von Hosts patchen, auf denen Kunden-VMs laufen, ohne diese VMs anzuhalten."
+question: "Welche Fähigkeit macht dies möglich?"
+options:
+  - { id: a, text: "Löschen der VMs und spätere Neuerstellung" }
+  - { id: b, text: "Ausschließlich Snapshots" }
+  - { id: c, text: "Live-Migration von Gastsystemen auf andere Hosts im Cluster während der Wartung" }
+  - { id: d, text: "Erhöhen des VM-Arbeitsspeichers" }
+explanation:
+  correct: "Live-Migration verschiebt laufende Gastsysteme zwischen Hosts, sodass Hosts ohne Ausfallzeit der Gäste gewartet werden können."
+  wrong:
+    a: "Verursacht Ausfallzeit."
+    b: "Snapshots halten Workloads nicht am Laufen."
+    d: "Nicht relevant."

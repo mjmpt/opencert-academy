@@ -1,0 +1,16 @@
+id: ai901-q-0034
+exam: ai-901
+lang: de
+scenario: "Ein Assistent für öffentliche Dienste funktioniert für das Projektteam gut, aber ältere Einwohner und Nutzer von Screenreadern haben Schwierigkeiten damit."
+question: "Welches Prinzip sollte die Verbesserung leiten?"
+options:
+  - { id: a, text: "Verantwortlichkeit" }
+  - { id: b, text: "Fairness" }
+  - { id: c, text: "Inklusivität" }
+  - { id: d, text: "Datenschutz und Sicherheit" }
+explanation:
+  correct: "Inklusives Design macht KI für Menschen mit unterschiedlichen Fähigkeiten nutzbar und hilfreich."
+  wrong:
+    a: "Betrifft die Zuständigkeit."
+    b: "Betrifft die Gleichbehandlung von Gruppen bei den Ergebnissen."
+    d: "Betrifft den Schutz von Daten."

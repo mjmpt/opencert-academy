@@ -1,0 +1,31 @@
+id: az900-q-0142
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants to estimate the monthly cost of a planned App Service and SQL Database before deploying."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Cost analysis" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Service Health" }
+  - { id: d, text: "The Azure pricing calculator" }
+answer: [d]
+explanation:
+  correct: "The pricing calculator estimates costs of services you plan to use."
+  wrong:
+    a: "Shows actual costs after deployment."
+    b: "Recommendations for existing resources."
+    c: "Platform status."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/
+    title: "Describe cost management in Azure (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["pricing calculator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

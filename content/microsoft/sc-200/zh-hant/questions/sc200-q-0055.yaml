@@ -1,0 +1,16 @@
+id: sc200-q-0055
+exam: sc-200
+lang: zh-hant
+scenario: "一名搜捕人員假設攻擊者在裝置上使用 certutil.exe 下載檔案。"
+question: "哪種查詢方法可以驗證此假設？"
+options:
+  - { id: a, text: "查詢 EmailAttachmentInfo 中的 certutil" }
+  - { id: b, text: "查詢 DeviceProcessEvents，篩選 FileName == \"certutil.exe\" 且命令列包含 URL 或 urlcache 模式" }
+  - { id: c, text: "查詢 IdentityInfo" }
+  - { id: d, text: "僅開啟威脅分析" }
+explanation:
+  correct: "包含命令列的處理程序事件可顯示寄生蟲式攻擊 (living-off-the-land) 的濫用行為，例如透過 certutil 下載檔案。"
+  wrong:
+    a: "電子郵件資料不會顯示處理程序執行情況。"
+    c: "僅保存帳號詳細資料。"
+    d: "報告不會查詢您的裝置。"

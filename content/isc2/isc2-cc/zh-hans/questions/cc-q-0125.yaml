@@ -1,0 +1,16 @@
+id: cc-q-0125
+exam: isc2-cc
+lang: zh-hans
+scenario: "在渗透测试开始前，测试人员与客户签署了一份文件，列明了测试范围内的系统、测试日期以及禁止执行的操作。"
+question: "这份文件称为什么？"
+options:
+  - { id: a, text: "业务连续性计划" }
+  - { id: b, text: "风险登记册" }
+  - { id: c, text: "数据分类策略" }
+  - { id: d, text: "包含书面授权的交战规则（Rules of engagement）" }
+explanation:
+  correct: "交战规则界定了测试范围并提供了正式的测试授权。"
+  wrong:
+    a: "业务连续性计划用于应对业务中断并规划恢复。"
+    b: "风险登记册用于跟踪管理各项风险。"
+    c: "数据分类策略用于定义数据的密级标签。"

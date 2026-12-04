@@ -1,0 +1,31 @@
+id: clf-q-0056
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Well-Architected review finds that the team's production instances are three times larger than their measured load, and nobody owns the monthly bill."
+question: "Which pillar do these findings belong to?"
+options:
+  - { id: a, text: "Cost optimization" }
+  - { id: b, text: "Reliability" }
+  - { id: c, text: "Security" }
+  - { id: d, text: "Operational excellence" }
+answer: [a]
+explanation:
+  correct: "Oversized resources and missing cost ownership are cost optimization findings: pay only for what delivers value and assign costs to owners."
+  wrong:
+    b: "Reliability is about recovering from failure and meeting demand."
+    c: "Security covers identities, data protection and traceability."
+    d: "That pillar covers how changes and operations are run, not spend ownership."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["secure, reliable, efficient, cost-effective, and sustainable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

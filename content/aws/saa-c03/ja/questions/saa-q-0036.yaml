@@ -1,0 +1,16 @@
+id: saa-q-0036
+exam: saa-c03
+lang: ja
+scenario: "アナリストは、サーバーを管理せずにS3内の1年分のCSVファイルおよびParquetファイルに対してSQLクエリを実行したいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "AWS Glue DataBrewのみ" }
+explanation:
+  correct: "AthenaはS3内のデータに対してサーバーレスで直接SQLを実行し、スキャンされたデータ量に応じて課金されます。"
+  wrong:
+    a: "データベースにデータをロードする必要があります。"
+    c: "キャッシュであり、S3用のクエリエンジンではありません。"
+    d: "DataBrewはデータの準備を行うものであり、SQLクエリエンジンではありません。"

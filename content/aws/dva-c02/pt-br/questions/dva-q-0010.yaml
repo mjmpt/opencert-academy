@@ -1,0 +1,16 @@
+id: dva-q-0010
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função é invocada de forma assíncrona por eventos do S3. Os eventos que falharem devem ser enviados, com os detalhes do erro, para uma fila do SQS para análise posterior."
+question: "O que o desenvolvedor deve configurar?"
+options:
+  - { id: a, text: "Uma fila de mensagens mortas (dead-letter queue) no bucket do S3" }
+  - { id: b, text: "Invocação síncrona com novas tentativas no cliente" }
+  - { id: c, text: "Um destino em caso de falha (on-failure) para invocação assíncrona apontando para a fila do SQS" }
+  - { id: d, text: "Concorrência reservada igual a zero" }
+explanation:
+  correct: "Os destinos do Lambda para invocações assíncronas enviam os registros dos eventos que falharam, incluindo os detalhes do erro, para SQS, SNS, Lambda ou EventBridge."
+  wrong:
+    a: "Buckets do S3 não têm configuração de dead-letter queue."
+    b: "O S3 sempre invoca o Lambda de forma assíncrona."
+    d: "Interrompe todas as invocações."

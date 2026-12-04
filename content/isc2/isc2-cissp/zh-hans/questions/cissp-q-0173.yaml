@@ -1,0 +1,16 @@
+id: cissp-q-0173
+exam: isc2-cissp
+lang: zh-hans
+scenario: "团队部署了一台没有任何真实数据的虚假数据库服务器，以查看谁会尝试连接它。"
+question: "这套系统是什么？"
+options:
+  - { id: a, text: "堡垒主机（bastion host）" }
+  - { id: b, text: "跳板机（jump box）" }
+  - { id: c, text: "沙箱" }
+  - { id: d, text: "蜜罐（honeypot）" }
+explanation:
+  correct: "蜜罐是一种诱饵，用来吸引攻击者，以便检测和研究其活动。任何对它的连接都是可疑的。"
+  wrong:
+    a: "一个经过加固的访问入口。"
+    b: "一个管理员入口点。"
+    c: "用于安全地运行可疑代码。"

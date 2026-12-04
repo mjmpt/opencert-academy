@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: es
+scenario: "Una plantilla debe desplegar la misma cuenta de almacenamiento en varios entornos, con un nombre distinto cada vez."
+question: "¿Dónde debe definirse el nombre?"
+options:
+  - { id: a, text: "Como parámetro indicado en el despliegue" }
+  - { id: b, text: "Como valor fijo en la sección de recursos" }
+  - { id: c, text: "Como salida" }
+  - { id: d, text: "En el campo $schema" }
+explanation:
+  correct: "Los parámetros aportan valores que cambian en cada despliegue, a menudo desde archivos de parámetros."
+  wrong:
+    b: "Obligaría a editar la plantilla en cada entorno."
+    c: "Las salidas devuelven valores después del despliegue."
+    d: "Define el esquema de la plantilla."

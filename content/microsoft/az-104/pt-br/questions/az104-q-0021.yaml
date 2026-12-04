@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: pt-br
+scenario: "Arquivos antigos de projetos quase nunca são lidos, e a empresa aceita esperar horas para recuperá-los."
+question: "Qual camada de acesso de blob tem o armazenamento mais barato?"
+options:
+  - { id: a, text: "Quente" }
+  - { id: b, text: "Arquivo" }
+  - { id: c, text: "Frio" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "A camada Arquivo tem o menor custo de armazenamento; os blobs precisam ser reidratados, o que pode levar horas, antes da leitura."
+  wrong:
+    a: "Destinada a acesso frequente."
+    c: "Custo de armazenamento maior que o do Arquivo."
+    d: "Custo mais alto."

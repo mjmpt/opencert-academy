@@ -1,0 +1,16 @@
+id: saa-q-0034
+exam: saa-c03
+lang: zh-hant
+scenario: "總公司每日傳送數 TB 資料至 AWS，需要穩定的頻寬與延遲，同時也要求傳輸中加密。"
+question: "哪一種架構設計符合需求？"
+options:
+  - { id: a, text: "AWS Direct Connect 並在上方執行 Site-to-Site VPN" }
+  - { id: b, text: "僅透過網際網路建立 Site-to-Site VPN" }
+  - { id: c, text: "VPC 對等互連" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Direct Connect 提供專用的穩定鏈路；在其上方執行 IPsec VPN 則可增加傳輸加密。"
+  wrong:
+    b: "效能會隨網際網路狀況波動。"
+    c: "對等互連用於連接 VPC，而非連接地端站點。"
+    d: "CloudFront 用於向使用者傳遞內容。"

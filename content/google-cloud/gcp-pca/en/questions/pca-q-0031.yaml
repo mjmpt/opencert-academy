@@ -1,0 +1,31 @@
+id: pca-q-0031
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Access to thousands of objects is managed with per-object ACLs and is impossible to audit."
+question: "What should the architect enable?"
+options:
+  - { id: a, text: "Public access" }
+  - { id: b, text: "More ACLs" }
+  - { id: c, text: "Uniform bucket-level access with IAM" }
+  - { id: d, text: "Signed URLs for all users" }
+answer: [c]
+explanation:
+  correct: "Uniform bucket-level access disables object ACLs so IAM alone controls access."
+  wrong:
+    a: "Insecure."
+    b: "Makes it worse."
+    d: "Not an audit improvement."
+sources:
+  - url: https://cloud.google.com/storage/docs/uniform-bucket-level-access
+    title: "Uniform bucket-level access (Cloud Storage)"
+    checked: 2026-11-24
+    expect: ["uniform bucket-level access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

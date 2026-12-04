@@ -1,0 +1,31 @@
+id: cbr-q-0121
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "TLS uses one type of encryption to set up the session key and another to encrypt the bulk data."
+question: "How does this work?"
+options:
+  - { id: a, text: "Symmetric for key exchange, asymmetric for data" }
+  - { id: b, text: "Asymmetric for key exchange or authentication, symmetric for bulk data" }
+  - { id: c, text: "Hashing for both" }
+  - { id: d, text: "Only asymmetric for everything" }
+answer: [b]
+explanation:
+  correct: "Asymmetric cryptography solves key exchange and identity; symmetric encryption is fast for bulk data."
+  wrong:
+    a: "Reversed."
+    c: "Hashes do not encrypt."
+    d: "Too slow for bulk data."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+    title: "Public key infrastructure (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["public key infrastructure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0185
+exam: aplus
+lang: ja
+scenario: "ヘルプデスクが、リモートユーザーの立ち会いと承認のもとで画面を確認する必要があります。"
+question: "どのツールが適していますか。"
+options:
+  - { id: a, text: "SSH" }
+  - { id: b, text: "SFTP" }
+  - { id: c, text: "VPNのみ" }
+  - { id: d, text: "Quick Assistなどのリモートアシスタンスツール" }
+explanation:
+  correct: "リモートアシスタンスツールは、ユーザーの同意を得て画面を共有します。"
+  wrong:
+    a: "コマンドライン接続用のツールです。"
+    b: "ファイル転送用のプロトコルです。"
+    c: "ネットワーク接続を提供するものであり、画面共有機能ではありません。"

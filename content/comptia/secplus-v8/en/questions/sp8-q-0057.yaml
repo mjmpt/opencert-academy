@@ -1,0 +1,31 @@
+id: sp8-q-0057
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A contract commits a provider to 99.95 percent monthly uptime with service credits if it is missed."
+question: "Which agreement element is this?"
+options:
+  - { id: a, text: "Master services agreement" }
+  - { id: b, text: "Memorandum of agreement" }
+  - { id: c, text: "Service-level agreement (SLA)" }
+  - { id: d, text: "Request for quote" }
+answer: [c]
+explanation:
+  correct: "An SLA sets measurable service commitments with consequences when they are not met."
+  wrong:
+    a: "An MSA sets overall terms."
+    b: "An MOA defines cooperation responsibilities."
+    d: "An RFQ asks for prices."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-22
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

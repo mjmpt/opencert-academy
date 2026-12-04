@@ -1,0 +1,16 @@
+id: aif-q-0054
+exam: aif-c01
+lang: ja
+scenario: "ある企業は、サーバーやGPUを管理することなく、1つのAPIを通じて複数プロバイダーの基盤モデルを利用したいと考えています。"
+question: "どのAWSサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "モデルを独自にインストールしたAmazon EC2" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "Amazon Bedrockは、AWSおよび他社プロバイダーの基盤モデルを単一のAPIで提供するフルマネージドサービスです。"
+  wrong:
+    a: "Ground Truthはトレーニングデータにラベル付けを行うサービスです。"
+    b: "インフラストラクチャの管理が必要になり、企業の要件に反します。"
+    d: "Trusted Advisorはアカウントのベストプラクティスをチェックします。"

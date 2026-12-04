@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: zh-hans
+scenario: "检查员将附带检查清单的照片发送给多模态模型。光线不好时，模型有时会猜测。"
+question: "哪种提示修改有帮助？"
+options:
+  - { id: a, text: "删除检查清单" }
+  - { id: b, text: "提高 temperature" }
+  - { id: c, text: "要求更长的回答" }
+  - { id: d, text: "允许“无法判断”这个值，并告诉模型在无法判断时使用它" }
+explanation:
+  correct: "明确的“无法判断”选项可以减少被迫的猜测。"
+  wrong:
+    a: "指导更少。"
+    b: "随机性更大。"
+    c: "无法阻止猜测。"

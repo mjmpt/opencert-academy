@@ -1,0 +1,16 @@
+id: dva-q-0050
+exam: dva-c02
+lang: es
+scenario: "Los orígenes de eventos llaman actualmente a $LATEST de una función. Un despliegue cambió el comportamiento de producción antes de terminar las pruebas."
+question: "¿Qué debe hacer el equipo?"
+options:
+  - { id: a, text: "Dejar de publicar versiones" }
+  - { id: b, text: "Usar concurrencia reservada" }
+  - { id: c, text: "Apuntar los orígenes de eventos a un alias que haga referencia a una versión publicada" }
+  - { id: d, text: "Usar una imagen de contenedor" }
+explanation:
+  correct: "Un alias apunta a una versión inmutable; el comportamiento de producción solo cambia cuando se actualiza el alias."
+  wrong:
+    a: "Las versiones son lo que hace segura una publicación."
+    b: "No tiene relación con el código que se ejecuta."
+    d: "El tipo de paquete no cambia qué código se invoca."

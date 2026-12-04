@@ -1,0 +1,31 @@
+id: cissp-q-0089
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Thirty web servers that should be identical have different TLS settings."
+question: "What would MOST effectively prevent this?"
+options:
+  - { id: a, text: "Manual checks once a year" }
+  - { id: b, text: "Automated configuration management that applies and enforces a baseline" }
+  - { id: c, text: "Letting each admin choose settings" }
+  - { id: d, text: "Disabling TLS" }
+answer: [b]
+explanation:
+  correct: "Automated CM builds from a baseline and detects and corrects drift."
+  wrong:
+    a: "Slow and error-prone."
+    c: "Causes the drift."
+    d: "Removes protection."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-23
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

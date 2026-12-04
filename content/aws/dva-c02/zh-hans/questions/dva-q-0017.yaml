@@ -1,0 +1,16 @@
+id: dva-q-0017
+exam: dva-c02
+lang: zh-hans
+scenario: "DynamoDB 表存储订单，分区键为 customerId，排序键为 orderDate。应用程序必须列出某个客户最近 30 天的订单。"
+question: "哪种操作最高效？"
+options:
+  - { id: a, text: "对 customerId 和 orderDate 使用键条件 (key condition) 进行 Query" }
+  - { id: b, text: "使用筛选表达式 (filter expression) 进行 Scan" }
+  - { id: c, text: "为每个可能的日期调用 GetItem" }
+  - { id: d, text: "对所有客户执行 BatchGetItem" }
+explanation:
+  correct: "Query 仅读取一个分区键中的项目，并且排序键条件将其缩小到日期范围。"
+  wrong:
+    b: "读取整张表并在读取后进行筛选。"
+    c: "调用次数多且需要确切的键。"
+    d: "需要确切的键并读取不需要的项目。"

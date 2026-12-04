@@ -1,0 +1,16 @@
+id: dva-q-0020
+exam: dva-c02
+lang: es
+scenario: "Los registros de sesión en DynamoDB deben borrarse automáticamente 24 horas después de su creación, sin coste adicional de escritura."
+question: "¿Qué función debe usar el desarrollador?"
+options:
+  - { id: a, text: "Un trabajo nocturno con Scan y DeleteItem" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "Recuperación a un momento dado (point-in-time recovery)" }
+  - { id: d, text: "Time to Live (TTL) con un atributo de marca de caducidad" }
+explanation:
+  correct: "TTL elimina los elementos cuando la marca de tiempo (epoch) del atributo elegido ya ha pasado, sin consumir capacidad de escritura."
+  wrong:
+    a: "Consume lecturas y escrituras y requiere código."
+    b: "Registra los cambios; no elimina elementos."
+    c: "Es una función de copias de seguridad."

@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: fr
+scenario: "Un utilisateur a supprimé un fichier sur une VM, et la VM est sauvegardée quotidiennement avec Azure Backup."
+question: "Quelle est l'option de restauration la plus rapide ?"
+options:
+  - { id: a, text: "Remplacer tous les disques" }
+  - { id: b, text: "Récupération au niveau des fichiers à partir d'un point de récupération" }
+  - { id: c, text: "Basculement Site Recovery" }
+  - { id: d, text: "Créer une nouvelle VM" }
+explanation:
+  correct: "La récupération au niveau des fichiers monte un point de récupération afin de pouvoir recopier des fichiers individuels."
+  wrong:
+    a: "Écrase l'ensemble du système."
+    c: "Destiné aux sinistres régionaux."
+    d: "Inutile pour un seul fichier."

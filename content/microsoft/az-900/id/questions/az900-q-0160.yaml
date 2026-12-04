@@ -1,0 +1,16 @@
+id: az900-q-0160
+exam: az-900
+lang: id
+scenario: "Tim ingin saran yang dipersonalisasi mengenai reliability, security, performance, cost, dan operational excellence."
+question: "Layanan manakah yang memberikan ini?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Advisor memberikan rekomendasi dalam lima kategori."
+  wrong:
+    a: "Masalah platform."
+    b: "Aturan."
+    d: "Tata kelola data."

@@ -1,0 +1,16 @@
+id: sc900-q-0019
+exam: sc-900
+lang: it
+scenario: "Gli amministratori si collegano alle VM di Azure via RDP usando indirizzi IP pubblici."
+question: "Quale servizio consente di collegarsi tramite il portale di Azure su TLS senza IP pubblici sulle VM?"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+explanation:
+  correct: "Azure Bastion fornisce l'accesso RDP e SSH dal portale senza esporre le VM."
+  wrong:
+    a: "Filtra il traffico; non è un gateway di accesso remoto."
+    b: "Mitiga gli attacchi."
+    d: "È un SIEM."

@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: zh-hant
+scenario: "法規遵循要求將防火牆記錄保留七年，但分析師僅查詢最近 90 天的資料，且 Analytics 層級的成本過高。"
+question: "最具成本效益的做法為何？"
+options:
+  - { id: a, text: "將 90 天保留於 Analytics 層級，並將完整保留期間儲存於 Data lake 層級" }
+  - { id: b, text: "將七年資料皆保留於 Analytics 層級" }
+  - { id: c, text: "在 90 天後捨棄防火牆記錄" }
+  - { id: d, text: "將記錄匯出至活頁簿" }
+explanation:
+  correct: "Sentinel Data lake 層級能以低成本進行長期資料保留（最長可達 12 年），同時由 Analytics 層級保留近期資料供偵測使用。"
+  wrong:
+    b: "成本最高。"
+    c: "無法符合法規遵循要求。"
+    d: "活頁簿不會儲存資料。"

@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: es
+scenario: "Un administrador nuevo quiere una forma gráfica, en el navegador, de crear recursos y armar dashboards."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "El portal de Azure" }
+  - { id: c, text: "JSON de una plantilla ARM" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "El portal de Azure es una consola gráfica web con dashboards."
+  wrong:
+    a: "Línea de comandos."
+    c: "Código."
+    d: "Copia de datos."

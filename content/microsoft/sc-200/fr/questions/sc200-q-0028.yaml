@@ -1,0 +1,16 @@
+id: sc200-q-0028
+exam: sc-200
+lang: fr
+scenario: "L'équipe veut que Sentinel signale les comportements inhabituels, comme un utilisateur qui accède soudain à beaucoup plus de ressources, sans qu'elle ait à écrire de seuils."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Une règle de renseignements sur les menaces" }
+  - { id: b, text: "Une watchlist" }
+  - { id: c, text: "Une règle d'automatisation" }
+  - { id: d, text: "Des règles d'anomalies par machine learning" }
+explanation:
+  correct: "Les règles d'anomalies utilisent des références de comportement établies par le machine learning pour détecter les comportements inhabituels ; leurs résultats peuvent être examinés et réglés."
+  wrong:
+    a: "Compare des indicateurs, et non des références de comportement."
+    b: "Données de référence."
+    c: "Gère les incidents."

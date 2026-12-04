@@ -1,0 +1,31 @@
+id: aif-q-0064
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs a small, fast model for one high-volume task that performs close to a much larger model on that task."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Raise the temperature of the small model" }
+  - { id: b, text: "Continued pre-training of the large model" }
+  - { id: c, text: "Prompt caching" }
+  - { id: d, text: "Model distillation from the large teacher to the small student" }
+answer: [d]
+explanation:
+  correct: "Distillation uses responses from a larger teacher model to fine-tune a smaller student model, giving faster and cheaper inference for the use case."
+  wrong:
+    a: "Temperature does not transfer capability."
+    b: "That makes the large model more specialized, not smaller or faster."
+    c: "Caching reduces repeated input cost but does not make a small model match a large one."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+    title: "Model distillation (Amazon Bedrock)"
+    checked: 2026-11-24
+    expect: ["distillation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

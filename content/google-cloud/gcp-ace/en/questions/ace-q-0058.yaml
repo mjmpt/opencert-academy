@@ -1,0 +1,31 @@
+id: ace-q-0058
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new Cloud Run revision should receive 10 percent of traffic before full rollout."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Traffic splitting between revisions" }
+  - { id: b, text: "A new project" }
+  - { id: c, text: "A second region" }
+  - { id: d, text: "A budget alert" }
+answer: [a]
+explanation:
+  correct: "Cloud Run can split traffic by percentage between revisions."
+  wrong:
+    b: "Unnecessary."
+    c: "Unrelated to gradual rollout."
+    d: "Unrelated."
+sources:
+  - url: https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+    title: "Rollbacks, gradual rollouts and traffic migration (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["traffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

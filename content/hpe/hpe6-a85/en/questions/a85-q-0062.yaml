@@ -1,0 +1,31 @@
+id: a85-q-0062
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clients have IP addresses but one web application fails; the network seems fine."
+question: "Which OSI approach fits best?"
+options:
+  - { id: a, text: "Bottom-up from cables" }
+  - { id: b, text: "Random changes" }
+  - { id: c, text: "Top-down, starting at the application" }
+  - { id: d, text: "Replace all APs" }
+answer: [c]
+explanation:
+  correct: "Top-down suits problems where the network works but an application fails."
+  wrong:
+    a: "Lower layers appear fine."
+    b: "Not a method."
+    d: "Unjustified."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0050
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某团队将控制措施映射到云安全数据生命周期的各个阶段：创建、存储、使用、共享、归档、销毁。"
+question: "数据最早应在哪个阶段进行分类？"
+options:
+  - { id: a, text: "创建" }
+  - { id: b, text: "存储" }
+  - { id: c, text: "共享" }
+  - { id: d, text: "归档" }
+explanation:
+  correct: "在创建时进行分类，可使后续每个阶段都能应用正确的控制措施。"
+  wrong:
+    b: "数据在存储时应当已经完成分类。"
+    c: "为时已晚；数据可能已经暴露。"
+    d: "在生命周期中过晚。"

@@ -1,0 +1,16 @@
+id: cc-q-0107
+exam: isc2-cc
+lang: es
+scenario: "Un arquitecto diseña un acceso que verifica la identidad y el estado del dispositivo en cada solicitud, sin importar la ubicación en la red."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "Seguridad perimetral" }
+  - { id: b, text: "Confianza cero" }
+  - { id: c, text: "Control de acceso discrecional" }
+  - { id: d, text: "Aislamiento físico (air gap)" }
+explanation:
+  correct: "La confianza cero elimina la confianza implícita basada en la ubicación en la red."
+  wrong:
+    a: "Confía en el interior."
+    c: "Permisos basados en el propietario."
+    d: "Aislamiento físico."

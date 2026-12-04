@@ -1,0 +1,16 @@
+id: sc200-q-0006
+exam: sc-200
+lang: zh-hans
+scenario: "在一次人工操作的勒索软件攻击期间，Defender XDR 检测到受感染帐户正在横向移动，并在几分钟内无需分析人员介入便将其禁用。"
+question: "是哪项功能执行了此操作？"
+options:
+  - { id: a, text: "警报调优 (Alert tuning)" }
+  - { id: b, text: "自定义检测规则" }
+  - { id: c, text: "自动攻击中断 (Automatic attack disruption)" }
+  - { id: d, text: "威胁分析 (Threat analytics)" }
+explanation:
+  correct: "自动攻击中断使用高置信度信号，在活跃攻击期间遏制受感染的用户和设备。"
+  wrong:
+    a: "用于隐藏警报。"
+    b: "可行，但需要事先编写规则。"
+    d: "提供威胁报告；不采取行动。"

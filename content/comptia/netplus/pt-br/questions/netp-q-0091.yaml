@@ -1,0 +1,16 @@
+id: netp-q-0091
+exam: netplus
+lang: pt-br
+scenario: "As tomadas de parede devem dar acesso à rede somente depois que o dispositivo se autentica no RADIUS."
+question: "Qual tecnologia atende a essa necessidade?"
+options:
+  - { id: a, text: "Espelhamento de porta" }
+  - { id: b, text: "DHCP snooping" }
+  - { id: c, text: "IEEE 802.1X" }
+  - { id: d, text: "Spanning tree" }
+explanation:
+  correct: "O controle de acesso por porta do 802.1X bloqueia a porta até que o suplicante se autentique."
+  wrong:
+    a: "Copia o tráfego."
+    b: "Impede DHCP falso."
+    d: "Prevenção de laços."

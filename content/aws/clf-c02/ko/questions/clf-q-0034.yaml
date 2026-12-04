@@ -1,0 +1,16 @@
+id: clf-q-0034
+exam: clf-c02
+lang: ko
+scenario: "제품 카탈로그 페이지는 같은 느린 데이터베이스 쿼리를 분당 수천 번 실행합니다."
+question: "데이터베이스의 부하를 줄이기 위해 결과를 메모리에 보관할 수 있는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "ElastiCache는 인메모리 캐시입니다. 자주 쓰는 쿼리 결과를 여기에 저장하면 응답 시간과 데이터베이스 부하가 줄어듭니다."
+  wrong:
+    b: "EBS는 EC2를 위한 블록 스토리지이며, 쿼리 결과를 위한 캐시 계층이 아닙니다."
+    c: "DMS는 데이터베이스를 마이그레이션합니다."
+    d: "Athena는 S3의 파일에 SQL을 실행합니다."

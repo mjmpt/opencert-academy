@@ -1,0 +1,31 @@
+id: saa-q-0074
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rendering farm can tolerate interruptions and must run at the lowest cost."
+question: "Which option fits?"
+options:
+  - { id: a, text: "On-Demand Instances" }
+  - { id: b, text: "Dedicated Instances" }
+  - { id: c, text: "Spot Instances across several instance types" }
+  - { id: d, text: "Reserved Instances for 3 years" }
+answer: [c]
+explanation:
+  correct: "Spot gives large discounts for interruptible work; diversify types."
+  wrong:
+    a: "No discount."
+    b: "Premium."
+    d: "For steady workloads."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
+    title: "Spot Instances (Amazon EC2)"
+    checked: 2026-11-24
+    expect: ["spot instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

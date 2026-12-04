@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: id
+scenario: "Perusahaan ingin mendeteksi ancaman untuk server, akun penyimpanan, dan basis data SQL di Azure dan AWS."
+question: "Apa yang harus diaktifkan di Microsoft Defender for Cloud?"
+options:
+  - { id: a, text: "CSPM dasar saja" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Paket Defender untuk beban kerja tersebut (cloud workload protection)" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Paket Defender menambahkan perlindungan beban kerja dengan deteksi ancaman dan peringatan untuk server, penyimpanan, basis data, dan lainnya."
+  wrong:
+    a: "Menemukan kesalahan konfigurasi tetapi tidak mendeteksi serangan pada beban kerja."
+    b: "Merekam aktivitas Microsoft 365."
+    d: "Akses admin."

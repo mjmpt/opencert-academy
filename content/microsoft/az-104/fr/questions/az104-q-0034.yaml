@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: fr
+scenario: "Container Apps doit extraire des images depuis un registre Azure Container Registry privé sans utiliser le compte administrateur du registre."
+question: "Quelle approche est recommandée ?"
+options:
+  - { id: a, text: "Activer l'utilisateur administrateur et stocker son mot de passe" }
+  - { id: b, text: "Rendre le registre public" }
+  - { id: c, text: "Attribuer à l'application une identité managée dotée du rôle AcrPull sur le registre" }
+  - { id: d, text: "Copier les images vers un compte de stockage" }
+explanation:
+  correct: "Une identité managée avec AcrPull permet à l'application d'extraire des images en toute sécurité via l'authentification Entra ID."
+  wrong:
+    a: "Déconseillé."
+    b: "Expose les images."
+    d: "Ce n'est pas un registre."

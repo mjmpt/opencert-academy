@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: de
+scenario: "Ein Administrator muss nachweisen, dass VMs in der sekundären Region ausgeführt werden können, ohne die Produktion zu beeinträchtigen."
+question: "Welche Site Recovery-Aktion eignet sich dafür?"
+options:
+  - { id: a, text: "Geplantes Failover" }
+  - { id: b, text: "Testfailover in ein isoliertes virtuelles Netzwerk" }
+  - { id: c, text: "Erneut schützen (Reprotect)" }
+  - { id: d, text: "Commit" }
+explanation:
+  correct: "Ein Testfailover erstellt VMs aus einem Wiederherstellungspunkt in einem isolierten Netzwerk."
+  wrong:
+    a: "Verschiebt die Produktion."
+    c: "Startet die Rückreplikation."
+    d: "Schließt ein Failover endgültig ab."

@@ -1,0 +1,31 @@
+id: cc-q-0079
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A server uses RAID 1 mirroring. Ransomware encrypts its files."
+question: "Why does RAID not help here?"
+options:
+  - { id: a, text: "Mirroring copies the encrypted files to both disks instantly; it is redundancy, not backup" }
+  - { id: b, text: "RAID always fails under ransomware" }
+  - { id: c, text: "RAID only protects network traffic" }
+  - { id: d, text: "RAID 1 has no redundancy" }
+answer: [a]
+explanation:
+  correct: "Redundancy protects against component failure; backups protect against data corruption and loss."
+  wrong:
+    b: "It works as designed."
+    c: "It protects against disk failure."
+    d: "It mirrors data."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/high_availability
+    title: "High availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

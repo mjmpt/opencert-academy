@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: ja
+scenario: "あるスタートアップ企業が、本番ワークロード向けにAWSエンジニアによる24時間365日の技術サポートを必要としていますが、テクニカルアカウントマネージャーは不要です。要件を満たす現行の最下位プランを希望しています。"
+question: "どのサポートプランを選択すべきですか。"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "AWS Business Support+は、AWSエンジニアへのアクセスを含む24時間365日の技術サポートを追加する現行プランです。専任のTAMはAWS Enterprise Supportから含まれます。"
+  wrong:
+    a: "Basicには技術サポートケースは含まれません。"
+    c: "AWS Enterprise Supportには不要なTAMが含まれています。"
+    d: "AWS Unified Operationsは最上位プランであり、要件を大きく超えています。"

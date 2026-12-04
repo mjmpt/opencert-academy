@@ -1,0 +1,16 @@
+id: clf-q-0057
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen verlagert einen selbst verwalteten PostgreSQL-Server auf Amazon RDS for PostgreSQL. Der Anwendungscode bleibt unverändert, nur die Verbindungszeichenfolge ändert sich."
+question: "Um welche Migrationsstrategie handelt es sich?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Refactor" }
+  - { id: c, text: "Repurchase" }
+  - { id: d, text: "Replatform" }
+explanation:
+  correct: "Replatform nimmt kleine Anpassungen vor, um einen verwalteten Service zu nutzen, etwa das Verschieben einer Datenbank nach Amazon RDS, ohne die Anwendung neu zu entwerfen."
+  wrong:
+    a: "Rehost verschiebt den Server unverändert auf EC2, ohne einen verwalteten Service zu nutzen."
+    b: "Refactor entwirft die Anwendung für Cloud-native Funktionen neu."
+    c: "Repurchase ersetzt die Anwendung durch ein SaaS-Produkt."

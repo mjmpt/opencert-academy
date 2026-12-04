@@ -1,0 +1,16 @@
+id: saa-q-0041
+exam: saa-c03
+lang: ja
+scenario: "ある企業は24時間年中無休で安定したコンピュートを稼働させており、来年にはその一部をEC2からFargateおよびLambdaへ移行する予定です。"
+question: "そのような柔軟性を備えつつコスト削減を実現するコミットメントはどれですか。"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "スタンダードリザーブドインスタンス" }
+  - { id: d, text: "スポットインスタンス" }
+explanation:
+  correct: "Compute Savings Plansは、EC2インスタンスファミリー、リージョン、Fargate、Lambdaをまたいで適用されます。"
+  wrong:
+    b: "単一リージョン内の単一インスタンスファミリーに限定されます。"
+    c: "EC2インスタンスの属性に紐づけられます。"
+    d: "コミットメントではなく、中断される可能性があります。"

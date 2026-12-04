@@ -1,0 +1,16 @@
+id: az104-q-0037
+exam: az-104
+lang: fr
+scenario: "Une application App Service doit se connecter à une base de données qui ne possède qu'une IP privée dans un VNet."
+question: "Quelle fonctionnalité permet à l'application d'effectuer un accès sortant vers le VNet ?"
+options:
+  - { id: a, text: "Point de terminaison privé sur l'application" }
+  - { id: b, text: "Intégration VNet" }
+  - { id: c, text: "Restrictions d'accès" }
+  - { id: d, text: "Emplacements de déploiement" }
+explanation:
+  correct: "L'intégration VNet permet à l'application d'effectuer des appels sortants vers un réseau virtuel."
+  wrong:
+    a: "Les points de terminaison privés servent à l'accès entrant vers l'application."
+    c: "Filtrent le trafic entrant."
+    d: "Servent aux mises en production."

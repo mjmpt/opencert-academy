@@ -1,0 +1,19 @@
+id: aif-q-0057
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个智能助手必须基于 9,000 份每月更新的内部手册回答问题，并为每条回答附上来源引用。
+question: >
+  哪种方案最合适？
+options:
+  - { id: a, text: "结合 Amazon Bedrock Knowledge Bases 使用检索增强生成（RAG）" }
+  - { id: b, text: "基于这些手册从零预训练一个新的基础模型" }
+  - { id: c, text: "调高 Temperature 参数" }
+  - { id: d, text: "基于这些手册执行一次性微调" }
+explanation:
+  correct: >
+    RAG 能在请求时动态检索最新的文档片段并支持返回引用来源，而 Bedrock Knowledge Bases 可以托管整个检索与同步流水线。
+  wrong:
+    b: "预训练成本过高，而且手册每月更新时都需要重新训练。"
+    c: "Temperature 无法为模型提供外部知识。"
+    d: "微调只能固化某个时间点的知识快照，无法直接提供引用来源，且每次文档变更都需重新微调。"

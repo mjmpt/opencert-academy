@@ -1,0 +1,17 @@
+id: clf-q-0013
+exam: clf-c02
+lang: zh-hans
+scenario: "一家初创公司在 Amazon EC2 实例上托管其 Web 应用程序。"
+question: "根据 AWS 责任共担模型，哪两项任务属于该初创公司的责任？（选择两项。）"
+options:
+  - { id: a, text: "为来宾操作系统（guest OS）打补丁" }
+  - { id: b, text: "更换物理主机中的故障磁盘" }
+  - { id: c, text: "配置安全组规则" }
+  - { id: d, text: "数据中心的物理访问控制" }
+  - { id: e, text: "维护虚拟机监控程序（hypervisor）" }
+explanation:
+  correct: "使用 EC2 时，客户负责管理来宾操作系统及其补丁，并使用安全组配置网络访问。这属于云中安全（security in the cloud）。"
+  wrong:
+    b: "物理硬件属于云本身的安全（security of the cloud），由 AWS 负责。"
+    d: "数据中心物理安全是 AWS 的职责。"
+    e: "虚拟机监控程序属于模型中 AWS 负责的一侧。"

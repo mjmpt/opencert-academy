@@ -1,0 +1,16 @@
+id: cissp-q-0070
+exam: isc2-cissp
+lang: zh-hans
+scenario: "用户无法更改谁可以读取他们的文件，而是由一套基于标签的集中策略决定。"
+question: "这属于哪种模型？"
+options:
+  - { id: a, text: "强制访问控制" }
+  - { id: b, text: "自主访问控制" }
+  - { id: c, text: "基于规则的访问控制" }
+  - { id: d, text: "基于角色的访问控制" }
+explanation:
+  correct: "MAC 使用由策略设定的标签和许可级别，用户无法覆盖。"
+  wrong:
+    b: "由所有者决定。"
+    c: "使用的是全局规则，而不是标签。"
+    d: "基于工作角色。"

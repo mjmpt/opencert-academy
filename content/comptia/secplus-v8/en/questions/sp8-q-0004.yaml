@@ -1,0 +1,31 @@
+id: sp8-q-0004
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before a firewall upgrade, the change request includes exact steps and a saved configuration to restore the old firmware if the upgrade fails."
+question: "What is this part of the change request called?"
+options:
+  - { id: a, text: "Impact analysis" }
+  - { id: b, text: "Maintenance window" }
+  - { id: c, text: "Stakeholder sign-off" }
+  - { id: d, text: "Backout plan" }
+answer: [d]
+explanation:
+  correct: "A backout plan defines how to return to the previous state if a change fails."
+  wrong:
+    a: "Impact analysis assesses what could be affected."
+    b: "That is the agreed time for the change."
+    c: "That is approval by affected parties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

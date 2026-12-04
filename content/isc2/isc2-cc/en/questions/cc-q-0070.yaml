@@ -1,0 +1,31 @@
+id: cc-q-0070
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager asks a security analyst to mark a failed audit finding as passed before a client visit."
+question: "Under the ISC2 Code of Ethics, what should the analyst do?"
+options:
+  - { id: a, text: "Refuse and give an honest report, because acting honestly outranks service to the employer" }
+  - { id: b, text: "Comply, because service to principals comes first" }
+  - { id: c, text: "Comply and tell the client later" }
+  - { id: d, text: "Resign without saying anything" }
+answer: [a]
+explanation:
+  correct: "Canon 2 (act honorably and honestly) ranks above canon 3 (service to principals)."
+  wrong:
+    b: "It ranks below honesty."
+    c: "Still dishonest."
+    d: "Not required."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-11-24
+    expect: ["code of ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

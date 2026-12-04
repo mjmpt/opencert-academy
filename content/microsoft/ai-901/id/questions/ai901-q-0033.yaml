@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: id
+scenario: "Asisten dukungan menyimpan log obrolan yang mencakup nomor telepon dan alamat pelanggan."
+question: "Apa yang harus dilakukan untuk menghormati privasi?"
+options:
+  - { id: a, text: "Deteksi dan redaksikan data pribadi sebelum menyimpan log, serta tetapkan periode retensi" }
+  - { id: b, text: "Simpan log selamanya untuk pelatihan" }
+  - { id: c, text: "Bagikan log dengan semua staf" }
+  - { id: d, text: "Matikan filter konten" }
+explanation:
+  correct: "Penyuntingan PII dan retensi terbatas mendukung privasi."
+  wrong:
+    b: "Melanggar prinsip minimalisasi data."
+    c: "Meningkatkan paparan."
+    d: "Tidak terkait."

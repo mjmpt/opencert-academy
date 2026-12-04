@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: fr
+scenario: "Des microservices conteneurisés ont besoin d'une mise à zéro, d'une mise à l'échelle sur HTTP et sur les files d'attente, ainsi que de révisions, sans gérer Kubernetes."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "Container Apps fournit des conteneurs sans serveur avec une mise à l'échelle KEDA, la mise à zéro et les révisions."
+  wrong:
+    a: "Exige une exploitation du cluster."
+    c: "Pas de règles de mise à l'échelle ni de révisions."
+    d: "Ce sont des travaux par lots."

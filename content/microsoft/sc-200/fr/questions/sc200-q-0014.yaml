@@ -1,0 +1,16 @@
+id: sc200-q-0014
+exam: sc-200
+lang: fr
+scenario: "Une table de l'espace de travail Sentinel doit conserver les données pendant deux ans. Des requêtes interactives ne sont nécessaires que pendant 90 jours."
+question: "Quel paramètre faut-il utiliser ?"
+options:
+  - { id: a, text: "La plage de temps du classeur" }
+  - { id: b, text: "La période d'analyse rétrospective de la règle d'analyse" }
+  - { id: c, text: "La conservation au niveau de la table : conservation interactive plus conservation totale (à long terme)" }
+  - { id: d, text: "Une transformation de règle de collecte de données" }
+explanation:
+  correct: "Les tables Log Analytics ont une période de conservation interactive et une période de conservation totale ; les données au-delà de la conservation interactive restent en conservation à long terme."
+  wrong:
+    a: "N'affecte que les affichages."
+    b: "Affecte ce qu'une règle interroge."
+    d: "Façonne les données à l'ingestion."

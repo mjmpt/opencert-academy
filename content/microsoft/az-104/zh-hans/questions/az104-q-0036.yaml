@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: zh-hans
+scenario: "Basic 层级的 App Service 计划必须根据 CPU 自动横向扩展。"
+question: "必须进行什么更改？"
+options:
+  - { id: a, text: "添加部署槽" }
+  - { id: b, text: "启用自定义域" }
+  - { id: c, text: "添加 NSG" }
+  - { id: d, text: "将计划升级到 Standard 或更高层级，并配置自动缩放" }
+explanation:
+  correct: "自动缩放需要 Standard 或更高层级；Basic 仅支持手动缩放。"
+  wrong:
+    a: "Basic 层级不支持部署槽，且与缩放无关。"
+    b: "与此无关。"
+    c: "与此无关。"

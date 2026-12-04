@@ -1,0 +1,16 @@
+id: cissp-q-0018
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen schließt eine Cyberversicherung ab, um Kosten eines Sicherheitsvorfalls abzudecken."
+question: "Welche Risikoreaktion ist das?"
+options:
+  - { id: a, text: "Risikominderung (Mitigation)" }
+  - { id: b, text: "Risikoakzeptanz (Acceptance)" }
+  - { id: c, text: "Risikoübertragung (Transference)" }
+  - { id: d, text: "Risikovermeidung (Avoidance)" }
+explanation:
+  correct: "Eine Versicherung überträgt finanzielle Auswirkungen auf einen Dritten. Die Verantwortung für den Schutz der Daten bleibt beim Unternehmen."
+  wrong:
+    a: "Versicherung verringert weder Eintrittswahrscheinlichkeit noch Schadenhöhe."
+    b: "Das Unternehmen ist aktiv geworden, um finanzielle Folgen zu verlagern."
+    d: "Die Aktivität wird fortgeführt."

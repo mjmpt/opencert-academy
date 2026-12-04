@@ -1,0 +1,16 @@
+id: cdl-q-0014
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa quer que os usuários de negócio explorem dados e montem painéis sozinhos, com métricas definidas uma vez para que todos os relatórios concordem."
+question: "Qual produto atende?"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Dataflow" }
+  - { id: c, text: "Looker" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "O Looker é a plataforma de BI do Google Cloud. O modelo semântico define as métricas uma vez, e os usuários exploram e montam painéis sem escrever SQL."
+  wrong:
+    a: "O Pub/Sub recebe eventos; não oferece painéis."
+    b: "O Dataflow processa dados em pipelines."
+    d: "O Cloud Storage guarda objetos."

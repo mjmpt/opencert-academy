@@ -1,0 +1,16 @@
+id: dva-q-0021
+exam: dva-c02
+lang: zh-hans
+scenario: "一个读取频繁的 DynamoDB 产品表需要微秒级的读取延迟且只需进行极少的代码更改。"
+question: "哪个选项最合适？"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "带有自定义缓存层的 ElastiCache" }
+  - { id: c, text: "全球表 (Global table)" }
+  - { id: d, text: "强一致性读取" }
+explanation:
+  correct: "DAX 是 DynamoDB 的内存缓存，它使用与 DynamoDB 兼容的客户端，因此代码更改很小。"
+  wrong:
+    b: "可行，但对于 DynamoDB 读取而言，其所需代码比 DAX 多。"
+    c: "在区域之间进行复制，但不会提供微秒级读取。"
+    d: "比最终一致性读取更慢且更昂贵。"

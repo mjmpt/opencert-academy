@@ -1,0 +1,16 @@
+id: aplus-q-0059
+exam: aplus
+lang: ja
+scenario: "小売業者の Web サーバーがセール期間中に自動でスケールアウトし、終了後にスケールバックしています。"
+question: "これはどのクラウド特性ですか。"
+options:
+  - { id: a, text: "幅広いネットワークアクセス" }
+  - { id: b, text: "リソースプーリング" }
+  - { id: c, text: "迅速な弾力性 (Rapid elasticity)" }
+  - { id: d, text: "コミュニティクラウド" }
+explanation:
+  correct: "弾力性 (Elasticity) とは、需要に応じて迅速にスケーリングする能力です。"
+  wrong:
+    a: "多くのデバイスからアクセスできる特性です。"
+    b: "プロバイダーのリソースを共有する特性です。"
+    d: "デプロイモデルの 1 つです。"

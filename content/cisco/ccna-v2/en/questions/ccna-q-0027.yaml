@@ -1,0 +1,31 @@
+id: ccna-q-0027
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An old access switch with a low MAC address keeps becoming root for several VLANs."
+question: "Which feature on the distribution downlinks prevents this?"
+options:
+  - { id: a, text: "PortFast" }
+  - { id: b, text: "Storm control" }
+  - { id: c, text: "Root guard" }
+  - { id: d, text: "DHCP snooping" }
+answer: [c]
+explanation:
+  correct: "Root guard puts a port into root-inconsistent state if a superior BPDU arrives, so the access switch cannot become root."
+  wrong:
+    a: "PortFast is for host ports."
+    b: "It limits broadcast traffic."
+    d: "It filters DHCP messages."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-22
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

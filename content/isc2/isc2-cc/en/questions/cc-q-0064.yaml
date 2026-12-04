@@ -1,0 +1,31 @@
+id: cc-q-0064
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team reads \"tips for writing memorable passphrases\" on the intranet."
+question: "Which statement is true about this document?"
+options:
+  - { id: a, text: "It is a mandatory standard" }
+  - { id: b, text: "It is a law" }
+  - { id: c, text: "It replaces the password policy" }
+  - { id: d, text: "It is a guideline and is not mandatory" }
+answer: [d]
+explanation:
+  correct: "Guidelines are recommended practices, not mandatory rules."
+  wrong:
+    a: "Tips are advice."
+    b: "Not from government."
+    c: "It supports it."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cdl-q-0002
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa quer evitar depender dos formatos proprietários de um único fabricante para seus dados e aplicações."
+question: "Qual escolha apoia esse objetivo mais diretamente?"
+options:
+  - { id: a, text: "Comprar um contrato maior de capacidade reservada" }
+  - { id: b, text: "Levar todas as cargas para um único produto SaaS" }
+  - { id: c, text: "Usar padrões abertos e tecnologias open source como Kubernetes e SQL" }
+  - { id: d, text: "Rodar todas as cargas em servidores bare metal" }
+explanation:
+  correct: "Padrões abertos e open source mantêm dados e aplicações portáveis entre provedores, o que reduz o aprisionamento. O Google Cloud cita abertura e interoperabilidade entre seus diferenciais."
+  wrong:
+    a: "Um contrato maior aumenta a dependência de um fornecedor."
+    b: "Um único SaaS concentra a dependência no seu fornecedor."
+    d: "Bare metal não muda o aprisionamento de formatos ou interfaces."

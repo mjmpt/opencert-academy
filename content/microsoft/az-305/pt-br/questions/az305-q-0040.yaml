@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: pt-br
+scenario: "Um aplicativo web do App Service precisa continuar disponível se uma zona falhar."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Um plano Premium com redundância de zona habilitada e instâncias suficientes" }
+  - { id: b, text: "Um plano Free" }
+  - { id: c, text: "Uma única instância no Standard" }
+  - { id: d, text: "Somente slots de implantação" }
+explanation:
+  correct: "Os planos Premium do App Service oferecem suporte à redundância de zona, que distribui as instâncias entre as zonas."
+  wrong:
+    b: "Não tem SLA nem redundância de zona."
+    c: "Instância única."
+    d: "Os slots ajudam nas implantações, não nas falhas de zona."

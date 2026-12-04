@@ -1,0 +1,16 @@
+id: cdl-q-0022
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa quer uma plataforma única para acessar o Gemini e outros modelos, construir e avaliar agentes apoiados nos dados da empresa e gerenciar modelos em produção."
+question: "Qual oferta do Google Cloud atende?"
+options:
+  - { id: a, text: "Looker" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Cloud Translation API" }
+  - { id: d, text: "Gemini Enterprise Agent Platform" }
+explanation:
+  correct: "O Gemini Enterprise Agent Platform é a plataforma unificada para construir, implantar e gerenciar aplicações de IA generativa, agentes e modelos de ML."
+  wrong:
+    a: "O Looker é para BI."
+    b: "O Cloud Run hospeda contêineres, mas não é uma plataforma de IA."
+    c: "É uma única API pré-treinada."

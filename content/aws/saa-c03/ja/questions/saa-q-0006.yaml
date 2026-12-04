@@ -1,0 +1,16 @@
+id: saa-q-0006
+exam: saa-c03
+lang: ja
+scenario: "Application Load Balancer の背後に配置された EC サイトが、セール期間中に SQL インジェクションの試行と攻撃的なボットによるアクセスを受けています。"
+question: "どのサービスを追加すべきですか？"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "攻撃者 IP ごとの拒否ルールを設定したネットワーク ACL" }
+  - { id: c, text: "ALB 上でマネージドルールグループとレートベースルールを有効にした AWS WAF" }
+  - { id: d, text: "AWS Shield Standard のみ" }
+explanation:
+  correct: "AWS WAF は HTTP リクエストを検査し、マネージドルールで SQL インジェクションをブロックし、レートベースルールでボットを制限します。"
+  wrong:
+    a: "GuardDuty は脅威を検出しますが、Web リクエストのフィルタリングは行いません。"
+    b: "IP が変化するボットに対して管理しきれず、SQL インジェクションの検査も行いません。"
+    d: "Shield Standard はネットワーク層の DDoS に対処するものであり、アプリケーション層のインジェクションには対応しません。"

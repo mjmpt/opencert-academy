@@ -1,0 +1,16 @@
+id: sc200-q-0033
+exam: sc-200
+lang: de
+scenario: "Defender for Cloud meldet eine Warnung: Auf ein Speicherkonto wurde von einem Tor-Exit-Knoten aus zugegriffen, und große Datenmengen wurden gelesen."
+question: "Woher stammt diese Warnung?"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "Ein Workload-Schutzplan von Defender for Cloud (Defender for Storage)" }
+explanation:
+  correct: "Workload-Schutzpläne von Defender for Cloud erkennen Bedrohungen für Azure-Ressourcen wie Speicher, Server und Datenbanken."
+  wrong:
+    a: "Schutz für E-Mails."
+    b: "Aktivitäten in Microsoft 365."
+    c: "Geräteschutz."

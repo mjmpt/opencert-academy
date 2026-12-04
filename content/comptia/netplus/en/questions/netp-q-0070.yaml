@@ -1,0 +1,31 @@
+id: netp-q-0070
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two firewalls both pass traffic and share the load; if one fails, the other carries everything."
+question: "Which design is this?"
+options:
+  - { id: a, text: "Active-passive" }
+  - { id: b, text: "Active-active" }
+  - { id: c, text: "Cold standby" }
+  - { id: d, text: "Single point of failure" }
+answer: [b]
+explanation:
+  correct: "Active-active nodes all handle traffic and must each be sized for the full load."
+  wrong:
+    a: "Only one passes traffic."
+    c: "Not running."
+    d: "The opposite."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hot_site
+    title: "Hot site (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["hot site"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

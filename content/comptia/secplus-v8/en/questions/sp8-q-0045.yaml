@@ -1,0 +1,31 @@
+id: sp8-q-0045
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automation script removed group memberships from 200 users because of a wrong filter."
+question: "What would most directly have limited the damage?"
+options:
+  - { id: a, text: "More script comments" }
+  - { id: b, text: "Running the script at night" }
+  - { id: c, text: "Removing logging" }
+  - { id: d, text: "Guardrails such as dry-run mode and approval when changes exceed a threshold" }
+answer: [d]
+explanation:
+  correct: "Guardrails limit what automation can do without review, catching logic errors before they run at scale."
+  wrong:
+    a: "Comments do not stop execution."
+    b: "Timing does not prevent errors."
+    c: "Logging helps recovery."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "SP 800-218, Secure Software Development Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["Secure Software Development Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

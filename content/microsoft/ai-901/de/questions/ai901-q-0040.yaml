@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: de
+scenario: "Kundendaten dürfen nur innerhalb der EU verarbeitet werden, die Anwendung benötigt jedoch eine gute Kapazität."
+question: "Welcher Bereitstellungstyp passt dazu?"
+options:
+  - { id: a, text: "Global Standard" }
+  - { id: b, text: "Batch in einer beliebigen Region" }
+  - { id: c, text: "Nur der Entwickler-Playground" }
+  - { id: d, text: "Data Zone Standard in einer EU-Region" }
+explanation:
+  correct: "Data Zone-Bereitstellungen halten die Verarbeitung innerhalb einer geografischen Region wie der EU."
+  wrong:
+    a: "Kann weltweit verarbeitet werden."
+    b: "Der Standort der Datenverarbeitung wird nicht gesteuert."
+    c: "Kein Bereitstellungstyp."

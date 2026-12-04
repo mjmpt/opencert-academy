@@ -1,0 +1,16 @@
+id: aplus-q-0062
+exam: aplus
+lang: de
+scenario: "Ein Techniker installiert eine VM-App auf einem Windows-11-Desktop, um Software zu testen."
+options:
+  - { id: a, text: "Typ 2 (gehostet)" }
+  - { id: b, text: "Typ 1 (Bare-Metal)" }
+  - { id: c, text: "Container-Laufzeitsystem" }
+  - { id: d, text: "Emuliertes BIOS" }
+question: "Welcher Hypervisortyp ist das?"
+explanation:
+  correct: "Typ-2-Hypervisoren laufen auf einem Host-Betriebssystem."
+  wrong:
+    b: "Läuft direkt auf der Hardware."
+    c: "Kein Hypervisor."
+    d: "Kein Hypervisortyp."

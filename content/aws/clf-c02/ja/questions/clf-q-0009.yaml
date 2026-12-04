@@ -1,0 +1,16 @@
+id: clf-q-0009
+exam: clf-c02
+lang: ja
+scenario: "あるチームは、最終的なカットオーバーを行う週末の前にEC2上でテストできるよう、オンプレミスのサーバーをAWSへ継続的にレプリケーションしたいと考えています。"
+question: "このニーズに適したAWSサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Transform MGN (旧 AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS Transform MGNはソースサーバーを継続的にレプリケーションし、テストインスタンスの起動を可能にしたうえでカットオーバーを実行します。リホストにおける主要なツールです。"
+  wrong:
+    b: "AWS DMSはデータベースを移行するサービスであり、サーバー全体を移行するものではありません。"
+    c: "S3 File Gatewayは、オンプレミスからS3へファイル共有としてアクセスする機能を提供します。"
+    d: "AWS BackupはAWSリソースを保護するサービスであり、サーバーを移行するものではありません。"

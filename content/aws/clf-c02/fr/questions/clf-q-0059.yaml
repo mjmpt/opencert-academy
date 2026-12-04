@@ -1,0 +1,16 @@
+id: clf-q-0059
+exam: clf-c02
+lang: fr
+scenario: "Un directeur financier compare un budget de centre de données avec une estimation AWS. L'estimation AWS affiche un prix horaire plus élevé pour une base de données managée que pour le même moteur exécuté sur EC2."
+question: "Quel coût la base de données managée est-elle susceptible de réduire, coût que le prix horaire ne montre pas ?"
+options:
+  - { id: a, text: "Le temps du personnel consacré aux correctifs, aux sauvegardes et à la bascule" }
+  - { id: b, text: "Les frais de transfert de données sortants" }
+  - { id: c, text: "Le besoin de permissions IAM" }
+  - { id: d, text: "Le coût de stockage des données" }
+explanation:
+  correct: "Les services managés transfèrent à AWS les tâches d'exploitation courantes, comme les correctifs et les sauvegardes. Compter le temps du personnel fait partie d'une comparaison du coût total de possession."
+  wrong:
+    b: "Le transfert de données est facturé de la même façon pour les deux options."
+    c: "Le contrôle d'accès reste nécessaire."
+    d: "Le stockage reste facturé."

@@ -1,0 +1,16 @@
+id: aif-q-0005
+exam: aif-c01
+lang: ko
+scenario: "콜센터는 모델을 직접 만들지 않고도, 서면 채팅 기록에서 고객이 화가 났는지 탐지하려고 합니다."
+question: "어떤 AWS 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Comprehend는 텍스트에서 감정, 개체, 핵심 구문을 탐지하는 관리형 NLP 서비스입니다."
+  wrong:
+    a: "Polly는 텍스트를 음성으로 변환합니다."
+    b: "Rekognition은 이미지와 동영상을 분석합니다."
+    d: "Textract는 문서에서 텍스트를 추출합니다."

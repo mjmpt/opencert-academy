@@ -1,0 +1,16 @@
+id: ace-q-0060
+exam: gcp-ace
+lang: ja
+scenario: "アナリストは、BigQuery のクエリを実行する前に、そのクエリがどれだけのデータをスキャンするかを知りたいと考えています。"
+question: "何を使うべきですか。"
+options:
+  - { id: a, text: "Cloud Monitoring" }
+  - { id: b, text: "予算" }
+  - { id: c, text: "Billing のエクスポート" }
+  - { id: d, text: "ドライラン" }
+explanation:
+  correct: "ドライランは、クエリを実行せずに、処理されるバイト数を見積もります。"
+  wrong:
+    a: "後から確認するメトリクスです。"
+    b: "支出に関するアラートです。"
+    c: "過去のコストです。"

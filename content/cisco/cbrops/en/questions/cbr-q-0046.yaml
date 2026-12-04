@@ -1,0 +1,31 @@
+id: cbr-q-0046
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users reach https://shop.example.com and get a name mismatch warning. The certificate's CN is shop.example.com but the subject alternative name lists only www.example.com."
+question: "Why does the browser warn?"
+options:
+  - { id: a, text: "Browsers check the host name against the SAN, and shop.example.com is not in it" }
+  - { id: b, text: "The CN is wrong" }
+  - { id: c, text: "The certificate is self-signed" }
+  - { id: d, text: "The key is too short" }
+answer: [a]
+explanation:
+  correct: "Modern browsers validate the host name against the subject alternative name extension."
+  wrong:
+    b: "Browsers ignore the CN when a SAN exists."
+    c: "Nothing says so."
+    d: "The warning is about the name."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/certificate_authority
+    title: "Certificate authority (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["certificate authority"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

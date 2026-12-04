@@ -1,0 +1,31 @@
+id: aif-q-0069
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A chatbot must block questions about investment advice and mask customers' phone numbers in its responses."
+question: "Which AWS feature provides these controls?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails (denied topics and sensitive information filters)" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+answer: [a]
+explanation:
+  correct: "Bedrock Guardrails supports denied topics to block subjects and sensitive information filters to block or mask PII."
+  wrong:
+    b: "Trusted Advisor checks account best practices."
+    c: "Feature Store stores ML features."
+    d: "Translate converts languages."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Amazon Bedrock Guardrails"
+    checked: 2026-11-24
+    expect: ["denied topics", "sensitive information filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

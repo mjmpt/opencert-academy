@@ -1,0 +1,16 @@
+id: ccna-q-0002
+exam: ccna-v2
+lang: ja
+scenario: "2 km 離れた 2 つの建物を、10 Gbps で接続する必要があります。"
+question: "どの媒体が適していますか。"
+options:
+  - { id: a, text: "Cat 6A のツイストペア" }
+  - { id: b, text: "シングルモード光ファイバ" }
+  - { id: c, text: "Cat 5e のツイストペア" }
+  - { id: d, text: "同軸ケーブル" }
+explanation:
+  correct: "シングルモード光ファイバは、高速で長距離の通信に対応します。"
+  wrong:
+    a: "銅線の Ethernet は約 100 m に制限されます。"
+    c: "100 m に制限され、速度も低くなります。"
+    d: "現代の Ethernet の配線には使われません。"

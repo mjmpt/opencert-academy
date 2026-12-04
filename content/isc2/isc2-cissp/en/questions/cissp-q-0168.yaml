@@ -1,0 +1,31 @@
+id: cissp-q-0168
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The SIEM shows a user downloading ten times their normal volume of files at 03:00 from a new country."
+question: "Which capability is best suited to spot this pattern?"
+options:
+  - { id: a, text: "A static firewall rule" }
+  - { id: b, text: "User and entity behavior analytics" }
+  - { id: c, text: "A file integrity monitor" }
+  - { id: d, text: "Port mirroring" }
+answer: [b]
+explanation:
+  correct: "UEBA builds baselines of normal activity and flags deviations such as unusual time, volume and location."
+  wrong:
+    a: "Cannot judge normal behaviour."
+    c: "Detects changes, not access patterns."
+    d: "Collects traffic, does not analyze it."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/user_and_entity_behavior_analytics
+    title: "User and entity behavior analytics (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["behavior"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

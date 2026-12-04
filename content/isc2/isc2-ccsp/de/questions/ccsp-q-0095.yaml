@@ -1,0 +1,16 @@
+id: ccsp-q-0095
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Richtlinie besagt, dass kein Workload außerhalb zweier freigegebener Regionen laufen darf. Teams legen versehentlich immer wieder Ressourcen in anderen Regionen an."
+question: "Welcher Kontrolltyp wirkt am besten?"
+options:
+  - { id: a, text: "Ein monatlicher Bericht über Ressourcen nach Region" }
+  - { id: b, text: "Eine E-Mail-Erinnerung an Entwickler" }
+  - { id: c, text: "Eine präventive Organisationsrichtlinie, die das Anlegen von Ressourcen außerhalb der freigegebenen Regionen verweigert" }
+  - { id: d, text: "Eine höhere Budgetwarnung" }
+explanation:
+  correct: "Präventive Leitplanken stoppen die Aktion, bevor sie stattfindet, und sind stärker als detektive Berichte."
+  wrong:
+    a: "Erkennt erst spät."
+    b: "Wird nicht erzwungen."
+    d: "Betrifft Kosten, nicht den Standort."

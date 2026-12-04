@@ -1,0 +1,16 @@
+id: dva-q-0065
+exam: dva-c02
+lang: es
+scenario: "La Latency y la IntegrationLatency de API Gateway subieron de forma marcada en una API respaldada por Lambda."
+question: "¿Dónde debe mirar primero el desarrollador?"
+options:
+  - { id: a, text: "Las plantillas de mapeo de API Gateway" }
+  - { id: b, text: "La configuración de red del cliente" }
+  - { id: c, text: "La función de backend y sus llamadas downstream" }
+  - { id: d, text: "La configuración de DNS de Route 53" }
+explanation:
+  correct: "La IntegrationLatency es el tiempo dedicado en el backend. Cuando sube junto con la Latency, el backend es la parte lenta."
+  wrong:
+    a: "Si solo hubiera subido la Latency, la sospechosa sería la capa de API."
+    b: "La subida se mide dentro de AWS."
+    d: "El DNS no afecta la latencia de integración."

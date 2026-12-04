@@ -1,0 +1,31 @@
+id: ai901-q-0038
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs semantic search over 50,000 internal documents to feed a chat assistant."
+question: "Which model type is needed for indexing the documents?"
+options:
+  - { id: a, text: "Image generation model" }
+  - { id: b, text: "Speech model" }
+  - { id: c, text: "Embedding model" }
+  - { id: d, text: "Reasoning model only" }
+answer: [c]
+explanation:
+  correct: "Embedding models create vectors for semantic search and retrieval."
+  wrong:
+    a: "Creates images."
+    b: "Audio."
+    d: "Generates answers, not vectors."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/foundry-models-overview
+    title: "Foundry Models overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

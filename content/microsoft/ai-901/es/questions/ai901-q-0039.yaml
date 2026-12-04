@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: es
+scenario: "Las respuestas de un modelo de chat desplegado suelen cortarse a mitad de frase."
+question: "¿Qué parámetro debe revisarse?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "Máximo de tokens de salida" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "La generación se detiene al alcanzar el límite máximo de tokens."
+  wrong:
+    a: "Controla la aleatoriedad."
+    c: "Reduce la repetición."
+    d: "Controla la selección de tokens."

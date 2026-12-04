@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: de
+scenario: "Fachanalysten benötigen interaktive Dashboards über aufbereitete Verkaufsdaten."
+question: "Was sollte die Lösung enthalten?"
+options:
+  - { id: a, text: "Ein Data Warehouse oder Lakehouse mit einem semantischen Modell und Power-BI-Berichten" }
+  - { id: b, text: "Rohe CSV-Dateien, die wöchentlich per E-Mail verschickt werden" }
+  - { id: c, text: "Event-Grid-Abonnements" }
+  - { id: d, text: "Ein Produkt in API Management" }
+explanation:
+  correct: "Aufbereitete Daten in einem Data Warehouse oder Lakehouse mit einem semantischen Modell unterstützen interaktive BI."
+  wrong:
+    b: "Keine Interaktivität."
+    c: "Ereignisweiterleitung."
+    d: "Veröffentlichung von APIs."

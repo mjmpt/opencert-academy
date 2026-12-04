@@ -1,0 +1,31 @@
+id: jn-q-0004
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A host knows the IPv4 address of its default gateway but not the gateway's MAC address."
+question: "Which protocol does it use to learn the MAC address?"
+options:
+  - { id: a, text: "DNS" }
+  - { id: b, text: "DHCP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "ICMP" }
+answer: [c]
+explanation:
+  correct: "ARP resolves an IPv4 address to a MAC address on the local network."
+  wrong:
+    a: "DNS resolves names to IP addresses."
+    b: "DHCP assigns addresses."
+    d: "ICMP carries error and diagnostic messages."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Address Resolution Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

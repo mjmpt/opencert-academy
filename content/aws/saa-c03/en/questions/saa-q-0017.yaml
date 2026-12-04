@@ -1,0 +1,31 @@
+id: saa-q-0017
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A video processing step takes about 40 minutes per file. The team wants to avoid managing servers."
+question: "Which compute option fits?"
+options:
+  - { id: a, text: "AWS Lambda" }
+  - { id: b, text: "Amazon ECS tasks on AWS Fargate" }
+  - { id: c, text: "Amazon API Gateway" }
+  - { id: d, text: "Amazon SNS" }
+answer: [b]
+explanation:
+  correct: "Fargate runs containers without servers and has no 15-minute limit, so it fits long-running jobs."
+  wrong:
+    a: "Lambda functions run for at most 15 minutes."
+    c: "API Gateway fronts APIs; it does not run long jobs."
+    d: "SNS delivers messages."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-11-22
+    expect: ["fargate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

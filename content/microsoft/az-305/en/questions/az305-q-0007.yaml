@@ -1,0 +1,31 @@
+id: az305-q-0007
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app on Azure VMs must read secrets from Key Vault without storing any credential."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "A service principal secret in an app setting" }
+  - { id: b, text: "A shared access signature" }
+  - { id: c, text: "A managed identity with an RBAC role on the vault" }
+  - { id: d, text: "The administrator's account" }
+answer: [c]
+explanation:
+  correct: "Managed identities give Azure resources an identity in Entra ID without credentials to store; grant them roles such as Key Vault Secrets User."
+  wrong:
+    a: "A stored credential."
+    b: "Not used for Key Vault."
+    d: "Never use personal accounts for apps."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+    title: "What are managed identities for Azure resources? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["managed identit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

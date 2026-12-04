@@ -1,0 +1,16 @@
+id: netp-q-0102
+exam: netplus
+lang: pt-br
+scenario: "Um técnico precisa descobrir a distância até uma interrupção em um cabo de cobre longo dentro da parede."
+question: "Qual ferramenta é adequada?"
+options:
+  - { id: a, text: "Gerador de tom e sonda" }
+  - { id: b, text: "Plugue de loopback" }
+  - { id: c, text: "Reflectômetro no domínio do tempo (TDR)" }
+  - { id: d, text: "Analisador de Wi-Fi" }
+explanation:
+  correct: "Um TDR envia um sinal e mede as reflexões para localizar falhas."
+  wrong:
+    a: "Rastreia cabos, mas não mede a distância até falhas."
+    b: "Testa uma porta."
+    d: "Ferramenta para redes sem fio."

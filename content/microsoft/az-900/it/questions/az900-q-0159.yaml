@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: it
+scenario: "Lo stesso template ARM viene distribuito due volte nello stesso gruppo di risorse senza alcuna modifica."
+question: "Cosa accade?"
+options:
+  - { id: a, text: "Vengono create risorse duplicate" }
+  - { id: b, text: "Le risorse mantengono lo stesso stato; nulla viene duplicato" }
+  - { id: c, text: "Il secondo deployment fallisce sempre" }
+  - { id: d, text: "Tutte le risorse vengono eliminate e ricreate" }
+explanation:
+  correct: "I template ARM sono dichiarativi e idempotenti."
+  wrong:
+    a: "I template sono idempotenti."
+    c: "L'operazione ha successo."
+    d: "Non è richiesto."

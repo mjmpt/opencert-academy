@@ -1,0 +1,16 @@
+id: az104-q-0012
+exam: az-104
+lang: zh-hant
+scenario: "管理員希望取得關閉或調整使用率偏低之 VM 大小的建議，並考慮購買保留執行個體。"
+question: "哪一項服務提供這些建議？"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Microsoft Entra ID" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Azure Advisor 提供成本、可靠性、安全性、效能與作業卓越性方面的建議。"
+  wrong:
+    a: "用於強制執行規則。"
+    b: "用於身分識別。"
+    c: "用於遠端存取。"

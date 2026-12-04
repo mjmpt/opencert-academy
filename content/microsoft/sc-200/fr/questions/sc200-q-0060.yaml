@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: fr
+scenario: "Un chasseur veut utiliser des bibliothèques Python pour regrouper des données de connexion et enrichir les adresses IP, au-delà de ce que le KQL seul permet."
+question: "Quelle fonctionnalité de Sentinel convient ?"
+options:
+  - { id: a, text: "Classeurs" }
+  - { id: b, text: "Règles d'automatisation" }
+  - { id: c, text: "Watchlists" }
+  - { id: d, text: "Notebooks Jupyter" }
+explanation:
+  correct: "Les notebooks Sentinel exécutent du Python avec des bibliothèques comme MSTICPy sur les données Sentinel, pour la chasse avancée et l'analyse."
+  wrong:
+    a: "Visualisation avec KQL."
+    b: "Traitement des incidents."
+    c: "Données de référence."

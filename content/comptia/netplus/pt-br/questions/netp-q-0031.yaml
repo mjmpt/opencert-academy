@@ -1,0 +1,16 @@
+id: netp-q-0031
+exam: netplus
+lang: pt-br
+scenario: "Um PC mostra o endereço 169.254.12.5."
+question: "O que isso indica?"
+options:
+  - { id: a, text: "Um endereço público do provedor" }
+  - { id: b, text: "Um endereço estático definido por um administrador" }
+  - { id: c, text: "Um endereço de loopback" }
+  - { id: d, text: "Um endereço link-local (APIPA) porque o DHCP não respondeu" }
+explanation:
+  correct: "Os hosts atribuem a si mesmos endereços de 169.254.0.0/16 quando nenhum servidor DHCP responde."
+  wrong:
+    a: "Não é uma faixa pública."
+    b: "Possível, mas incomum; a faixa é reservada."
+    c: "O loopback é 127.0.0.0/8."

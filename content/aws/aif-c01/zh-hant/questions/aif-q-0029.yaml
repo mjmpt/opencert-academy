@@ -1,0 +1,16 @@
+id: aif-q-0029
+exam: aif-c01
+lang: zh-hant
+scenario: "一個招募模型在工程職位的排序中，把女性排得較低。其訓練資料是十年來過去的招募決定。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "模型的 temperature 設定太高" }
+  - { id: b, text: "訓練資料反映了歷史偏誤" }
+  - { id: c, text: "模型使用的權杖太少" }
+  - { id: d, text: "端點不是無伺服器架構" }
+explanation:
+  correct: "模型會學習資料中的模式。如果沒有檢查並修正資料與結果，有偏誤的歷史決定就會產生有偏誤的預測。"
+  wrong:
+    a: "Temperature 適用於生成，而不適用於這個排序模型。"
+    c: "權杖與語言模型有關。"
+    d: "託管類型不會造成偏誤。"

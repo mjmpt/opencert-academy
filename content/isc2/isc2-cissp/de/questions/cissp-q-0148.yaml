@@ -1,0 +1,16 @@
+id: cissp-q-0148
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen möchte sich auf Angreifer vorbereiten, die verschlüsselten Datenverkehr heute aufzeichnen und ihn später mit Quantencomputern entschlüsseln."
+question: "Womit sollte es beginnen zu planen?"
+options:
+  - { id: a, text: "Lediglich längere RSA-Schlüssel" }
+  - { id: b, text: "Migration auf Post-Quanten-Schlüsselaustausch wie ML-KEM (FIPS 203)" }
+  - { id: c, text: "Wechsel von AES zu DES" }
+  - { id: d, text: "Deaktivierung von TLS" }
+explanation:
+  correct: "Bedrohungen nach dem Muster „Harvest now, decrypt later“ erfordern Post-Quanten-Schlüsselkapselung. NIST hat ML-KEM in FIPS 203 standardisiert."
+  wrong:
+    a: "Widersteht Quantenangriffen nicht."
+    c: "Schwächer, nicht stärker."
+    d: "Entfernt den Schutz."

@@ -1,0 +1,31 @@
+id: ccsp-q-0091
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Both internet providers and both power feeds of a data center enter through one conduit. A road crew cuts it."
+question: "Which design principle was missing?"
+options:
+  - { id: a, text: "Higher bandwidth links" }
+  - { id: b, text: "More racks" }
+  - { id: c, text: "Physically diverse paths for utilities and carriers" }
+  - { id: d, text: "A bigger UPS only" }
+answer: [c]
+explanation:
+  correct: "Redundancy only helps if feeds take separate physical routes, so one event cannot cut them all."
+  wrong:
+    a: "Bandwidth does not help a cut cable."
+    b: "Unrelated."
+    d: "Covers power briefly but not network loss."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

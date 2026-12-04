@@ -1,0 +1,31 @@
+id: aplus-q-0119
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user signs in with a password and then approves a prompt on an authenticator app."
+question: "Which factors are used?"
+options:
+  - { id: a, text: "Something you know only" }
+  - { id: b, text: "Something you are and somewhere you are" }
+  - { id: c, text: "Something you have only" }
+  - { id: d, text: "Something you know and something you have" }
+answer: [d]
+explanation:
+  correct: "Password (know) plus authenticator device (have) is MFA."
+  wrong:
+    a: "Two factor types are used."
+    b: "No biometric or location."
+    c: "Password is also used."
+sources:
+  - url: https://www.cisa.gov/secure-our-world/require-multifactor-authentication
+    title: "Require multifactor authentication (CISA)"
+    checked: 2026-11-24
+    expect: ["multifactor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a85-q-0063
+exam: hpe6-a85
+lang: ja
+scenario: "認証の失敗が、9:30以降、すべての建物で、生徒のSSIDだけに影響しています。"
+question: "この範囲は何を示唆していますか。"
+options:
+  - { id: a, text: "そのSSIDの共有の構成要素。たとえばそのRADIUSのポリシーや証明書" }
+  - { id: b, text: "1台の故障したAP" }
+  - { id: c, text: "ケーブルの障害" }
+  - { id: d, text: "スイッチのPoEの問題" }
+explanation:
+  correct: "1つのSSIDに限定された広い範囲は、共有のSSIDまたは認証の構成要素を示します。"
+  wrong:
+    b: "1つのエリアに影響します。"
+    c: "局所的になります。"
+    d: "局所的で、すべてのSSIDに影響します。"

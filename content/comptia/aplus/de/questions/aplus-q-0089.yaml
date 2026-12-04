@@ -1,0 +1,16 @@
+id: aplus-q-0089
+exam: aplus
+lang: de
+scenario: "Eine neue Richtlinie zur Laufwerkszuordnung ist auf dem PC eines Benutzers noch nicht erschienen."
+question: "Mit welchem Befehl wird die Richtlinie sofort angewendet?"
+options:
+  - { id: a, text: "gpresult /r" }
+  - { id: b, text: "ipconfig /renew" }
+  - { id: c, text: "gpupdate /force" }
+  - { id: d, text: "net user" }
+explanation:
+  correct: "gpupdate /force wendet alle Richtlinien erneut an."
+  wrong:
+    a: "Zeigt nur Ergebnisse an."
+    b: "Erneuert DHCP."
+    d: "Verwaltet Konten."

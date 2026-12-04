@@ -1,0 +1,16 @@
+id: aif-q-0020
+exam: aif-c01
+lang: zh-hans
+scenario: "一个团队需要为 RAG 应用程序存储嵌入，并且已经在运行 Aurora PostgreSQL。"
+question: "哪个选项允许他们将向量保留在现有数据库中？"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "带有 pgvector 扩展的 Aurora PostgreSQL" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Aurora PostgreSQL 支持通过 pgvector 进行向量存储和相似性搜索，可用作向量存储。"
+  wrong:
+    a: "Polly 用于文本转语音。"
+    c: "CloudTrail 用于记录 API 调用。"
+    d: "Translate 用于语言翻译。"

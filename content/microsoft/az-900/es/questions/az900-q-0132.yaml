@@ -1,0 +1,16 @@
+id: az900-q-0132
+exam: az-900
+lang: es
+scenario: "Un instructor describe cómo funciona el Acceso condicional."
+question: "¿Qué descripción es correcta?"
+options:
+  - { id: a, text: "Analiza el almacenamiento en busca de datos sensibles" }
+  - { id: b, text: "Evalúa señales como el usuario, la ubicación, el dispositivo y la app, y luego permite, exige más o bloquea" }
+  - { id: c, text: "Fija los precios de los recursos" }
+  - { id: d, text: "Reemplaza las contraseñas por etiquetas" }
+explanation:
+  correct: "Las directivas de Acceso condicional son reglas \"si, entonces\" sobre las señales del inicio de sesión."
+  wrong:
+    a: "Eso es Purview."
+    c: "No tiene relación."
+    d: "No tiene sentido."

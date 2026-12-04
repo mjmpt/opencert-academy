@@ -1,0 +1,36 @@
+id: clf-q-0054
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company notices that an EC2 instance in another customer's account is sending spam
+  to its mail servers.
+question: >
+  To whom should the company report this?
+options:
+  - { id: a, text: "The AWS Trust and Safety team" }
+  - { id: b, text: "Its own technical account manager" }
+  - { id: c, text: "AWS Marketplace sellers" }
+  - { id: d, text: "The AWS Partner Network" }
+answer: [a]
+explanation:
+  correct: >
+    The AWS Trust and Safety team handles reports of AWS resources used for abuse, such
+    as spam or attacks.
+  wrong:
+    b: A TAM supports your own account; abuse reports go to Trust and Safety.
+    c: Marketplace sellers offer software; they do not handle abuse.
+    d: The APN is the partner program, not an abuse channel.
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-11-22
+    expect: ["aws trust and safety team"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

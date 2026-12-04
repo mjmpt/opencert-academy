@@ -1,0 +1,16 @@
+id: saa-q-0014
+exam: saa-c03
+lang: pt-br
+scenario: "Nos picos, os pedidos chegam mais rápido do que o serviço de pagamento consegue processar, e pedidos se perdem quando o pagamento fica lento."
+question: "O que o arquiteto deve acrescentar?"
+options:
+  - { id: a, text: "Uma fila do Amazon SQS entre a entrada de pedidos e os workers de pagamento" }
+  - { id: b, text: "Uma instância EC2 maior para o serviço de pagamento" }
+  - { id: c, text: "Amazon SNS com assinaturas por e-mail" }
+  - { id: d, text: "Uma política de roteamento ponderada do Route 53" }
+explanation:
+  correct: "Uma fila desacopla produtores de consumidores e guarda as mensagens até os workers processarem, então os picos são absorvidos e nada se perde."
+  wrong:
+    b: "Aumentar a instância não absorve picos de forma confiável."
+    c: "E-mail não é um buffer de processamento."
+    d: "Roteamento de DNS não amortece trabalho."

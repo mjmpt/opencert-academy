@@ -1,0 +1,16 @@
+id: sc200-q-0055
+exam: sc-200
+lang: de
+scenario: "Ein Hunter hat die Hypothese, dass Angreifer certutil.exe nutzen, um Dateien auf Geräten herunterzuladen."
+question: "Welcher Abfrageansatz prüft das?"
+options:
+  - { id: a, text: "Abfrage von EmailAttachmentInfo nach certutil" }
+  - { id: b, text: "Abfrage von DeviceProcessEvents nach FileName == \"certutil.exe\" mit Befehlszeilen, die URL- oder urlcache-Muster enthalten" }
+  - { id: c, text: "Abfrage von IdentityInfo" }
+  - { id: d, text: "Nur Threat Analytics öffnen" }
+explanation:
+  correct: "Prozessereignisse mit Befehlszeilen zeigen den Missbrauch von Living-off-the-Land-Werkzeugen, etwa Downloads mit certutil."
+  wrong:
+    a: "E-Mail-Daten zeigen keine Prozessausführung."
+    c: "Enthält Kontodetails."
+    d: "Berichte fragen Ihre Geräte nicht ab."

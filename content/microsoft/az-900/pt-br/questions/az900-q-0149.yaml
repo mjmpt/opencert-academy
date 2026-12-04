@@ -1,0 +1,16 @@
+id: az900-q-0149
+exam: az-900
+lang: pt-br
+scenario: "Os engenheiros precisam poder mudar as configurações de um banco de dados de produção, mas nunca apagá-lo por engano."
+question: "Qual bloqueio se encaixa?"
+options:
+  - { id: a, text: "CanNotDelete" }
+  - { id: b, text: "ReadOnly" }
+  - { id: c, text: "Nenhum bloqueio, usar tags" }
+  - { id: d, text: "Um orçamento" }
+explanation:
+  correct: "O CanNotDelete permite leituras e mudanças, mas bloqueia a exclusão."
+  wrong:
+    b: "Também bloqueia as mudanças."
+    c: "As tags não protegem."
+    d: "Controle de custos."

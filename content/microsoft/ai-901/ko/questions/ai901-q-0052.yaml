@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: ko
+scenario: "검사관이 체크리스트와 함께 사진을 멀티모달 모델에 보냅니다. 조명이 나쁠 때 모델이 추측할 때가 있습니다."
+question: "어떤 프롬프트 변경이 도움이 됩니까?"
+options:
+  - { id: a, text: "체크리스트 삭제" }
+  - { id: b, text: "Temperature 높이기" }
+  - { id: c, text: "더 긴 답변 요청" }
+  - { id: d, text: "\"unclear\" 값을 허용하고, 모델이 판단할 수 없을 때 이 값을 사용하도록 지시" }
+explanation:
+  correct: "명시적인 \"unclear\" 옵션은 강제 추측을 줄입니다."
+  wrong:
+    a: "지침이 줄어듭니다."
+    b: "무작위성이 늘어납니다."
+    c: "추측을 멈추지 않습니다."

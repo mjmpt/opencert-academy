@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: de
+scenario: "Eine App liest dieselben Produktdaten tausendfach pro Sekunde aus SQL Database, was eine hohe DTU-Auslastung verursacht."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Nur einen größeren SQL-Tarif" }
+  - { id: b, text: "Azure Cache for Redis mit dem Cache-Aside-Muster" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "Speicherkonto der Archivstufe" }
+explanation:
+  correct: "Cache-Aside mit Redis liefert wiederholte Lesezugriffe aus dem Arbeitsspeicher und senkt die Last der Datenbank."
+  wrong:
+    a: "Erhöht die Kosten, ohne wiederholte Lesezugriffe zu verringern."
+    c: "Kein Cache."
+    d: "Langsamer Abruf."

@@ -1,0 +1,31 @@
+id: jn-q-0051
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A configuration group BRANCH-BASE sets a syslog host, but one branch also has a different syslog host configured directly under system syslog."
+question: "Which value does that branch use?"
+options:
+  - { id: a, text: "Only the group value, because groups override local statements" }
+  - { id: b, text: "Neither, because the commit fails on the conflict" }
+  - { id: c, text: "The locally configured value, because local statements take priority over inherited ones" }
+  - { id: d, text: "Whichever was committed last" }
+answer: [c]
+explanation:
+  correct: "Statements written in the configuration take priority over values inherited from a group; display inheritance shows the result."
+  wrong:
+    a: "Local statements take priority."
+    b: "Inheritance does not cause a commit error here."
+    d: "Commit order does not decide inheritance."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/configuration-groups-usage.html
+    title: "Configuration groups (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["apply-groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

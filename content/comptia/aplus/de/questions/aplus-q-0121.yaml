@@ -1,0 +1,16 @@
+id: aplus-q-0121
+exam: aplus
+lang: de
+scenario: "Ein Büro möchte, dass der WLAN-Zugriff automatisch entzogen wird, sobald ein Mitarbeiterkonto deaktiviert wird."
+question: "Welche Konfiguration ist hierfür geeignet?"
+options:
+  - { id: a, text: "WPA2-Personal mit einem gemeinsamen Schlüssel (PSK)" }
+  - { id: b, text: "Offenes Netzwerk mit Captive Portal" }
+  - { id: c, text: "WPA3-Enterprise mit 802.1X und RADIUS" }
+  - { id: d, text: "WEP mit MAC-Filterung" }
+explanation:
+  correct: "Der Enterprise-Modus authentifiziert jeden Benutzer direkt gegen den Verzeichnisdienst."
+  wrong:
+    a: "Gemeinsames Passwort."
+    b: "Nicht an Benutzerkonten gekoppelt."
+    d: "Unsicher."

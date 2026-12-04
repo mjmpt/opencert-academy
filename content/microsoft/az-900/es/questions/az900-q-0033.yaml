@@ -1,0 +1,22 @@
+id: az900-q-0033
+exam: az-900
+lang: es
+scenario: >
+  Un equipo monta a mano un entorno de pruebas cada trimestre, y cada copia sale un
+  poco distinta de producción. Quiere describir el entorno en un archivo guardado
+  en el control de versiones y desplegarlo siempre de la misma forma.
+question: >
+  ¿Qué debe usar?
+options:
+  - { id: a, text: "Plantillas de ARM o archivos Bicep (infraestructura como código)" }
+  - { id: b, text: "Bloqueos de recursos" }
+  - { id: c, text: "Recomendaciones de Azure Advisor" }
+  - { id: d, text: "Etiquetas en cada recurso" }
+explanation:
+  correct: >
+    Las plantillas de ARM y Bicep declaran en un archivo los recursos que quiere.
+    Azure Resource Manager los despliega de forma coherente y repetible.
+  wrong:
+    b: "Los bloqueos impiden eliminar o cambiar. No crean entornos."
+    c: "Advisor sugiere mejoras para recursos existentes; no despliega nada."
+    d: "Las etiquetas marcan recursos para costes y organización. No describen ni despliegan infraestructura."

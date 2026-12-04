@@ -1,0 +1,31 @@
+id: aif-q-0060
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A prompt asks the model to classify an email and includes five example emails with their correct categories."
+question: "Which technique is this?"
+options:
+  - { id: a, text: "Zero-shot prompting" }
+  - { id: b, text: "Single-shot prompting" }
+  - { id: c, text: "Chain-of-thought prompting" }
+  - { id: d, text: "Few-shot prompting" }
+answer: [d]
+explanation:
+  correct: "Including several input and output examples in the prompt is few-shot prompting."
+  wrong:
+    a: "Zero-shot gives no examples."
+    b: "Single-shot gives exactly one example."
+    c: "Chain-of-thought asks for step-by-step reasoning."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+    title: "Prompt engineering concepts (Amazon Bedrock)"
+    checked: 2026-11-24
+    expect: ["prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

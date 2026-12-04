@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: de
+scenario: "Administratoren brauchen Owner-Rechte auf Produktionsabonnements nur mit Genehmigung, höchstens vier Stunden lang und mit einer Prüfspur."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Dauerhafte Owner-Zuweisungen" }
+  - { id: b, text: "Microsoft Entra Privileged Identity Management mit berechtigter, zeitlich begrenzter Aktivierung und Genehmigung" }
+  - { id: c, text: "Ein gemeinsam genutztes Administratorkonto" }
+  - { id: d, text: "Ressourcensperren" }
+explanation:
+  correct: "PIM bietet eine Aktivierung von Rollen bei Bedarf, mit Genehmigung, zeitlicher Begrenzung und Protokollierung."
+  wrong:
+    a: "Dauerhafter Zugriff ohne Genehmigung."
+    c: "Keine persönliche Verantwortlichkeit."
+    d: "Verhindern Änderungen, gewähren aber keinen Zugriff."

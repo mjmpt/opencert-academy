@@ -1,0 +1,16 @@
+id: aif-q-0027
+exam: aif-c01
+lang: ko
+scenario: "뉴스 통신사는 기계 번역을 기준 번역과 비교하는 자동 지표를 원합니다."
+question: "번역을 위해 설계된 지표는 무엇입니까?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "재현율" }
+  - { id: d, text: "지연 시간" }
+explanation:
+  correct: "BLEU는 출력의 n-gram을 기준 번역과 비교하며, 표준적인 번역 지표입니다."
+  wrong:
+    b: "ROUGE는 주로 요약을 위한 지표입니다."
+    c: "재현율은 분류 지표입니다."
+    d: "지연 시간은 속도입니다."

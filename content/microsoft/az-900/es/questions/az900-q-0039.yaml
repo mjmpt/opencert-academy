@@ -1,0 +1,24 @@
+id: az900-q-0039
+exam: az-900
+lang: es
+scenario: >
+  Un laboratorio de investigación renderiza modelos 3D por la noche. Los trabajos
+  guardan su progreso a menudo, así que pueden parar y reanudarse sin perder nada.
+  El laboratorio quiere el precio de proceso más bajo posible y no le importa que una
+  VM se retire con poco aviso.
+question: >
+  ¿Qué opción de precios encaja mejor?
+options:
+  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: b, text: "Una reserva a tres años" }
+  - { id: c, text: "VM de pago por uso sin descuento" }
+  - { id: d, text: "Ventaja híbrida de Azure" }
+explanation:
+  correct: >
+    Las VM de spot usan capacidad sobrante de Azure con un gran descuento. Azure puede
+    expulsarlas cuando necesita recuperar la capacidad, así que encajan con trabajos
+    interrumpibles, como los trabajos por lotes y de renderizado que pueden reanudarse.
+  wrong:
+    b: "Una reserva es para VM que funcionan todo el tiempo durante años, no para trabajos nocturnos."
+    c: "El pago por uso funciona, pero cuesta más que spot para trabajos que admiten interrupciones."
+    d: "La Ventaja híbrida de Azure reutiliza licencias de Windows Server o SQL Server. El escenario no habla de licencias."

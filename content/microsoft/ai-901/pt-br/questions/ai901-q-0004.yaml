@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: pt-br
+scenario: "Um assistente só por voz funciona bem para a maioria, mas clientes surdos não conseguem usá-lo."
+question: "Qual princípio a equipe de design deve tratar?"
+options:
+  - { id: a, text: "Imparcialidade" }
+  - { id: b, text: "Transparência" }
+  - { id: c, text: "Privacidade e proteção" }
+  - { id: d, text: "Inclusão" }
+explanation:
+  correct: "Inclusão significa projetar para que pessoas de todas as capacidades usem o sistema, por exemplo com alternativas em texto."
+  wrong:
+    a: "Imparcialidade é sobre resultados desiguais para pessoas semelhantes."
+    b: "Trata de entender o sistema."
+    c: "Trata de proteger dados."

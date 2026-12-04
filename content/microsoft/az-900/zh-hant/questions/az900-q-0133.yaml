@@ -1,0 +1,16 @@
+id: az900-q-0133
+exam: az-900
+lang: zh-hant
+scenario: "開發人員必須在某個資源群組中建立和管理資源，但不能授予其他人存取權限。"
+question: "該資源群組上的哪一項內建角色最符合需求？"
+options:
+  - { id: a, text: "貢獻者 (Contributor)" }
+  - { id: b, text: "擁有者 (Owner)" }
+  - { id: c, text: "讀取者 (Reader)" }
+  - { id: d, text: "使用者存取系統管理員" }
+explanation:
+  correct: "貢獻者可以管理資源，但無法指派角色。"
+  wrong:
+    b: "可以授予存取權限。"
+    c: "無法變更資源。"
+    d: "僅管理存取權限。"

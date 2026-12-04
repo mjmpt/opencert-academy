@@ -1,0 +1,16 @@
+id: ace-q-0024
+exam: gcp-ace
+lang: pt-br
+scenario: "Antes de aplicar patches em uma VM de banco, o engenheiro quer um backup rápido do disco permanente dela."
+question: "O que deve ser criado?"
+options:
+  - { id: a, text: "Um snapshot do disco" }
+  - { id: b, text: "Um papel personalizado" }
+  - { id: c, text: "Uma nova VPC" }
+  - { id: d, text: "Um coletor de logs" }
+explanation:
+  correct: "Snapshots fazem backup de discos permanentes e podem ser restaurados em discos novos."
+  wrong:
+    b: "Papéis controlam o acesso."
+    c: "Não tem relação."
+    d: "Logs não são backups de disco."

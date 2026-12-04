@@ -1,0 +1,16 @@
+id: cissp-q-0120
+exam: isc2-cissp
+lang: ja
+scenario: "ある企業は、Webアプリケーションを検証するための標準的なセキュリティ要件を、リスクに応じて段階的に適用したいと考えています。"
+question: "どの資料が適していますか。"
+options:
+  - { id: a, text: "OWASP Top 10 だけ" }
+  - { id: b, text: "ISO 9001" }
+  - { id: c, text: "OWASP ASVS" }
+  - { id: d, text: "RAIDレベル" }
+explanation:
+  correct: "ASVSは、アプリケーションのリスクに合わせたレベルで、検証可能な要件を定義しています。"
+  wrong:
+    a: "リスクを周知するための一覧です。"
+    b: "品質マネジメントの規格です。"
+    d: "ストレージに関するものです。"

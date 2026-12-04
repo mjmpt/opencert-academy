@@ -1,0 +1,16 @@
+id: dva-q-0062
+exam: dva-c02
+lang: zh-hans
+scenario: "新的 Lambda 版本应在 5 分钟内获得 10% 的流量，如果未触发警报，则获取所有流量。"
+question: "哪个 SAM DeploymentPreference 类型符合要求？"
+options:
+  - { id: a, text: "Linear10PercentEvery1Minute" }
+  - { id: b, text: "AllAtOnce" }
+  - { id: c, text: "Canary10Percent5Minutes" }
+  - { id: d, text: "Linear10PercentEvery10Minutes" }
+explanation:
+  correct: "金丝雀类型首先转移一小部分流量，在时间间隔过后转移其余流量；Canary10Percent5Minutes 表示 5 分钟内为 10%。"
+  wrong:
+    a: "分十个步骤，每分钟移动 10%。"
+    b: "一次性移动所有流量。"
+    d: "分多个步骤需要更长时间。"

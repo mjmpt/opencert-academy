@@ -1,0 +1,16 @@
+id: az900-q-0104
+exam: az-900
+lang: zh-hans
+scenario: "团队希望将应用程序及其依赖项打包，以便在笔记本电脑和 Azure 上以相同的方式运行，并在几秒钟内启动。"
+question: "哪种计算类型最合适？"
+options:
+  - { id: a, text: "完整虚拟机" }
+  - { id: b, text: "物理服务器" }
+  - { id: c, text: "容器" }
+  - { id: d, text: "Azure 虚拟桌面" }
+explanation:
+  correct: "容器将应用程序及其依赖项打包在一起，轻量且启动迅速。"
+  wrong:
+    a: "启动较慢且较重。"
+    b: "不可移植。"
+    d: "这是一个桌面服务。"

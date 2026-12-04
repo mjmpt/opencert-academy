@@ -1,0 +1,31 @@
+id: cc-q-0045
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to change a firewall rule on the production network during the day because \"it is a small change\"."
+question: "What should happen first?"
+options:
+  - { id: a, text: "Submit it through change management for review, approval and scheduling" }
+  - { id: b, text: "Make the change and inform the team afterwards" }
+  - { id: c, text: "Ask a colleague to watch while it is done" }
+  - { id: d, text: "Make the change at night without a record" }
+answer: [a]
+explanation:
+  correct: "Change management makes changes reviewed, approved, scheduled, tested and documented, with a rollback plan."
+  wrong:
+    b: "Unapproved changes cause outages and hide attacks."
+    c: "Watching is not approval or risk assessment."
+    d: "Timing does not replace control."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

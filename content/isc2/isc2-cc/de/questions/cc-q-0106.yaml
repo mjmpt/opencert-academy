@@ -1,0 +1,16 @@
+id: cc-q-0106
+exam: isc2-cc
+lang: de
+scenario: "Ein infizierter Studierenden-Laptop erreichte in einem flachen Netzwerk den Gehaltsabrechnungsserver."
+question: "Welche Designänderung begrenzt dieses Risiko am besten?"
+options:
+  - { id: a, text: "Schnellere Switches" }
+  - { id: b, text: "Ein größeres Subnetz" }
+  - { id: c, text: "Segmentierung mit VLANs und Firewall-Regeln zwischen Zonen" }
+  - { id: d, text: "Deaktivieren von DNS" }
+explanation:
+  correct: "Segmentierung begrenzt laterale Bewegungen im Netzwerk."
+  wrong:
+    a: "Schnellere Switches haben keine Sicherheitswirkung."
+    b: "Das Netzwerk bliebe weiterhin flach."
+    d: "Das Deaktivieren von DNS beeinträchtigt die Netzwerkfunktion."

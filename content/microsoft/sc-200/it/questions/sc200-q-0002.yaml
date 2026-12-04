@@ -1,0 +1,16 @@
+id: sc200-q-0002
+exam: sc-200
+lang: it
+scenario: "Un'applicazione di business genera ogni giorno un avviso noto come benigno su 300 dispositivi, e gli analisti perdono tempo a chiuderlo."
+question: "Qual è il modo migliore per ridurre questo rumore senza perdere gli altri avvisi?"
+options:
+  - { id: a, text: "Disattivare Microsoft Defender for Endpoint su quei dispositivi" }
+  - { id: b, text: "Eliminare gli incidenti ogni mattina" }
+  - { id: c, text: "Creare una regola di tuning (soppressione) dell'avviso limitata a quell'avviso e al file o al percorso dell'applicazione" }
+  - { id: d, text: "Abbassare la gravità di tutti gli avvisi" }
+explanation:
+  correct: "Le regole di tuning nascondono o risolvono gli avvisi corrispondenti in base a condizioni precise, lasciando intatti gli altri rilevamenti."
+  wrong:
+    a: "Rimuove la protezione."
+    b: "Il rumore continua a tornare."
+    d: "Nasconde anche le minacce reali."

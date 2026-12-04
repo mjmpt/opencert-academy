@@ -1,0 +1,31 @@
+id: saa-q-0009
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A mobile app needs user sign-up and sign-in with MFA and login with social identity providers."
+question: "Which service fits?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito user pools" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "AWS STS alone" }
+answer: [b]
+explanation:
+  correct: "Cognito user pools provide customer identity: sign-up, sign-in, MFA and federation with social and enterprise providers."
+  wrong:
+    a: "Identity Center is for workforce access to AWS accounts and business apps."
+    c: "That provides Active Directory."
+    d: "STS issues credentials; it does not provide a user directory."
+sources:
+  - url: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
+    title: "What is Amazon Cognito?"
+    checked: 2026-11-22
+    expect: ["cognito"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

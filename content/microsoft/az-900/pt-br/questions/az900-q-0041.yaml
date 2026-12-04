@@ -1,0 +1,24 @@
+id: az900-q-0041
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma arquiteta desenha a recuperação de desastres de uma aplicação em uma região
+  europeia do Azure. Ela quer a cópia secundária em uma região que o Azure liga à
+  primária, para que as atualizações planejadas da plataforma não sejam aplicadas
+  às duas regiões ao mesmo tempo.
+question: >
+  Qual conceito do Azure ela está usando?
+options:
+  - { id: a, text: "Pares de regiões" }
+  - { id: b, text: "Availability sets" }
+  - { id: c, text: "Regiões soberanas" }
+  - { id: d, text: "Grupos de gerenciamento" }
+explanation:
+  correct: >
+    Muitas regiões do Azure formam par com outra região na mesma geografia. As
+    atualizações planejadas são aplicadas a uma região do par por vez, e alguns
+    serviços usam o par para replicação e recuperação.
+  wrong:
+    b: "Availability sets distribuem VMs dentro de um datacenter. Eles não ligam duas regiões."
+    c: "Regiões soberanas são instâncias isoladas do Azure para necessidades específicas de conformidade, como uso governamental."
+    d: "Grupos de gerenciamento organizam assinaturas para governança. Não têm relação com regiões físicas."

@@ -1,0 +1,16 @@
+id: cissp-q-0117
+exam: isc2-cissp
+lang: de
+scenario: "Ein Team möchte verwundbare Open-Source-Bibliotheken in seinen Anwendungen finden."
+question: "Welches Werkzeug passt dazu?"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "Software Composition Analysis (SCA)" }
+  - { id: c, text: "Ein Packet Sniffer" }
+  - { id: d, text: "Ein Honeypot" }
+explanation:
+  correct: "SCA identifiziert Drittanbieterkomponenten und deren bekannte Schwachstellen."
+  wrong:
+    a: "Testet laufende Anwendungen von außen."
+    c: "Zeichnet Netzwerkverkehr auf."
+    d: "Ein Ködersystem."

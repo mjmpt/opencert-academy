@@ -1,0 +1,24 @@
+id: az900-q-0039
+exam: az-900
+lang: pt-br
+scenario: >
+  Um laboratório de pesquisa renderiza modelos 3D durante a madrugada. Os jobs
+  salvam o progresso com frequência, então podem parar e recomeçar sem perder
+  trabalho. O laboratório quer o menor preço de computação possível e não se importa
+  se uma VM for retirada com pouco aviso.
+question: >
+  Qual opção de preço se encaixa melhor?
+options:
+  - { id: a, text: "Máquinas Virtuais Spot do Azure" }
+  - { id: b, text: "Uma reserva de três anos" }
+  - { id: c, text: "VMs pay-as-you-go sem desconto" }
+  - { id: d, text: "Benefício Híbrido do Azure" }
+explanation:
+  correct: >
+    As VMs spot usam capacidade ociosa do Azure com grande desconto. O Azure pode
+    removê-las quando precisar da capacidade de volta, então servem para trabalhos
+    que aceitam interrupção, como jobs em lote e renderização que recomeçam.
+  wrong:
+    b: "Uma reserva serve para VMs que rodam o tempo todo por anos, não para jobs de madrugada."
+    c: "O pay-as-you-go funciona, mas custa mais que o spot para trabalhos que aceitam interrupção."
+    d: "O Benefício Híbrido do Azure reaproveita licenças de Windows Server ou SQL Server. O cenário não fala de licenças."

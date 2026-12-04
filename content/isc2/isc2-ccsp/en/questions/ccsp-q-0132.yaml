@@ -1,0 +1,31 @@
+id: ccsp-q-0132
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst copies a disk snapshot for an investigation that may end in court."
+question: "What should be done at acquisition?"
+options:
+  - { id: a, text: "Compress the image to save space without recording anything" }
+  - { id: b, text: "Open the original to look for evidence" }
+  - { id: c, text: "Store it on a personal laptop" }
+  - { id: d, text: "Calculate and record hashes and start a chain of custody record" }
+answer: [d]
+explanation:
+  correct: "Hashes prove the evidence is unchanged; chain of custody records who handled it and when."
+  wrong:
+    a: "No integrity proof."
+    b: "May alter it."
+    c: "Breaks custody."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

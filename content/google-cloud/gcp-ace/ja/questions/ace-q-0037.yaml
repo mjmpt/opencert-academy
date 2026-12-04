@@ -1,0 +1,16 @@
+id: ace-q-0037
+exam: gcp-ace
+lang: ja
+scenario: "監査人が、過去数か月間にプロジェクトの IAM ポリシーを誰が変更したかを尋ねています。"
+question: "どのログにこの情報が含まれていますか。"
+options:
+  - { id: a, text: "Data Access 監査ログ" }
+  - { id: b, text: "VPC フロー ログ" }
+  - { id: c, text: "ファイアウォール ルール ロギング" }
+  - { id: d, text: "Admin Activity 監査ログ" }
+explanation:
+  correct: "Admin Activity 監査ログは IAM ポリシーの更新などの構成変更を記録し、常に有効になっています。"
+  wrong:
+    a: "データの読み取りや書き込みを記録するものです。"
+    b: "ネットワーク フローを記録するものです。"
+    c: "ファイアウォールの一致を記録するものです。"

@@ -1,0 +1,16 @@
+id: aplus-q-0183
+exam: aplus
+lang: de
+scenario: "Ein PowerShell-Skript muss dieselbe Überprüfung auf jedem Computer in einer Liste wiederholen."
+question: "Welches Konstrukt wird verwendet?"
+options:
+  - { id: a, text: "Ein Kommentar" }
+  - { id: b, text: "Nur eine Variable" }
+  - { id: c, text: "Eine Schleife wie foreach" }
+  - { id: d, text: "Eine Umgebungsvariable" }
+explanation:
+  correct: "Schleifen wiederholen Aktionen für jedes Element."
+  wrong:
+    a: "Erklärt Code."
+    b: "Hält Werte."
+    d: "Systemwert."

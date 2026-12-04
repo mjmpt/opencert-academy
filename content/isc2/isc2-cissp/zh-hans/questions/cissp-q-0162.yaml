@@ -1,0 +1,16 @@
+id: cissp-q-0162
+exam: isc2-cissp
+lang: zh-hans
+scenario: "审计人员希望获得关于云服务商在十二个月期间控制措施的保证，而不仅仅是某一天的情况。"
+question: "应当索取哪一份报告？"
+options:
+  - { id: a, text: "SOC 2 Type II 报告" }
+  - { id: b, text: "SOC 2 Type I 报告" }
+  - { id: c, text: "SOC 1 Type I 报告" }
+  - { id: d, text: "服务商的营销白皮书" }
+explanation:
+  correct: "Type II 报告测试控制措施在一段时期内的运行有效性。Type I 报告则描述某一时间点的控制设计。"
+  wrong:
+    b: "它只涵盖某一时间点。"
+    c: "它针对的是某一时间点的财务控制。"
+    d: "这不是独立的保证。"

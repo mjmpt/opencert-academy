@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: ko
+scenario: "재무팀은 구독의 월간 지출이 예상 금액의 80%에 도달할 때 이메일을 받기를 원합니다."
+question: "무엇을 생성해야 합니까?"
+options:
+  - { id: a, text: "Cost Management에서 경고 임계값이 포함된 예산" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "리소스 잠금" }
+  - { id: d, text: "NSG 규칙" }
+explanation:
+  correct: "Cost Management의 예산은 실제 또는 예측 임계값에 도달할 때 경고를 보냅니다."
+  wrong:
+    b: "정책은 리소스 구성을 제어합니다."
+    c: "변경을 방지합니다."
+    d: "네트워크 필터링에 사용됩니다."

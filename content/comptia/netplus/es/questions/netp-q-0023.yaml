@@ -1,0 +1,16 @@
+id: netp-q-0023
+exam: netplus
+lang: es
+scenario: "Un conmutador tiene una ranura SFP+ libre y necesita una conexión de 10 Gbps de corto alcance sobre fibra multimodo."
+question: "¿Qué transceptor corresponde?"
+options:
+  - { id: a, text: "10GBASE-LR" }
+  - { id: b, text: "10GBASE-SR" }
+  - { id: c, text: "1000BASE-T" }
+  - { id: d, text: "100BASE-FX" }
+explanation:
+  correct: "10GBASE-SR usa fibra multimodo para distancias cortas."
+  wrong:
+    a: "Largo alcance sobre fibra monomodo."
+    c: "Cobre, 1 Gbps."
+    d: "100 Mbps."

@@ -1,0 +1,16 @@
+id: cissp-q-0004
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家医院要确保患者记录准确无误，并防止包括管理员在内的任何人未经授权进行更改。"
+question: "主要关注的是哪项属性？"
+options:
+  - { id: a, text: "机密性" }
+  - { id: b, text: "可用性" }
+  - { id: c, text: "真实性" }
+  - { id: d, text: "完整性" }
+explanation:
+  correct: "完整性用于保护数据不被未经授权或未被发现的修改。"
+  wrong:
+    a: "机密性用于防止未经授权的读取。"
+    b: "可用性用于确保及时访问。"
+    c: "真实性与此相关，但防止更改的属性是完整性。"

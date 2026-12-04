@@ -1,0 +1,16 @@
+id: netp-q-0015
+exam: netplus
+lang: ja
+scenario: "ファイアウォールで、Linux サーバーの安全なリモートコマンドライン管理を許可する必要があります。"
+question: "どのポートを開放する必要がありますか。"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+explanation:
+  correct: "SSH は TCP ポート 22 を使用します。"
+  wrong:
+    a: "平文通信を行う Telnet のポートです。"
+    c: "RDP のポートです。"
+    d: "SNMP のポートです。"

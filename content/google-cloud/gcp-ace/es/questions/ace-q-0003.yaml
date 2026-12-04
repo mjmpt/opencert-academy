@@ -1,0 +1,16 @@
+id: ace-q-0003
+exam: gcp-ace
+lang: es
+scenario: "Una empresa quiere entornos dev y prod separados para cada uno de tres departamentos, con concesiones de IAM para todo el departamento aplicadas una sola vez."
+question: "¿Qué estructura encaja mejor?"
+options:
+  - { id: a, text: "Un proyecto con etiquetas de departamento y entorno" }
+  - { id: b, text: "Una organización por departamento" }
+  - { id: c, text: "Solo cuentas de facturación separadas" }
+  - { id: d, text: "Una carpeta por departamento con proyectos dev y prod, y roles concedidos a nivel de carpeta" }
+explanation:
+  correct: "Las carpetas agrupan proyectos, así que las políticas de IAM y de la organización aplicadas a una carpeta las heredan sus proyectos."
+  wrong:
+    a: "Las etiquetas no separan bien los límites de IAM."
+    b: "Demasiado complejo; las organizaciones corresponden a un dominio."
+    c: "La facturación no estructura el acceso."

@@ -1,0 +1,31 @@
+id: cissp-q-0070
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users cannot change who can read their files; a central policy based on labels decides."
+question: "Which model is this?"
+options:
+  - { id: a, text: "Mandatory access control" }
+  - { id: b, text: "Discretionary access control" }
+  - { id: c, text: "Rule-based access control" }
+  - { id: d, text: "Role-based access control" }
+answer: [a]
+explanation:
+  correct: "MAC uses labels and clearances set by policy; users cannot override it."
+  wrong:
+    b: "Owners would decide."
+    c: "Global rules, not labels."
+    d: "Based on job roles."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/role_based_access_control
+    title: "Role-based access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["role"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

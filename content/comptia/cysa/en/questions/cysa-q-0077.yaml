@@ -1,0 +1,31 @@
+id: cysa-q-0077
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants a probability estimate that a vulnerability will be exploited in the next 30 days."
+question: "Which scoring system provides this?"
+options:
+  - { id: a, text: "CVSS base score" }
+  - { id: b, text: "CWE" }
+  - { id: c, text: "EPSS" }
+  - { id: d, text: "CPE" }
+answer: [c]
+explanation:
+  correct: "EPSS estimates exploitation likelihood."
+  wrong:
+    a: "Severity, not probability."
+    b: "Weakness categories."
+    d: "Product naming."
+sources:
+  - url: https://www.first.org/epss/
+    title: "Exploit Prediction Scoring System (FIRST)"
+    checked: 2026-11-24
+    expect: ["exploit prediction scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

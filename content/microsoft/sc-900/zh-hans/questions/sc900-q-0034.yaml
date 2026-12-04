@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: zh-hans
+scenario: "一位审计员要求提供 Microsoft 针对 Microsoft 365 的 SOC 2 报告。"
+question: "合规团队可以从哪里获取该报告？"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal 发布 Microsoft 的审计报告、认证和合规文档。"
+  wrong:
+    b: "用于跟踪您自己的合规操作。"
+    c: "属于 SIEM。"
+    d: "用于远程访问。"

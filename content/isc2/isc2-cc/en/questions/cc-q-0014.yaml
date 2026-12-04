@@ -1,0 +1,31 @@
+id: cc-q-0014
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An online shop passed its card-data compliance audit, but a week later suffered a breach through an unmonitored test server."
+question: "Which statement best explains this?"
+options:
+  - { id: a, text: "Compliance sets a minimum and does not guarantee security" }
+  - { id: b, text: "The audit must have been fraudulent" }
+  - { id: c, text: "Compliance and risk management are the same thing" }
+  - { id: d, text: "Test servers are outside every security program" }
+answer: [a]
+explanation:
+  correct: "Compliance proves required controls exist. Risk management must still find and treat risks the standard did not cover."
+  wrong:
+    b: "Audits sample controls against a standard; gaps can remain."
+    c: "They are related but different."
+    d: "Every asset should be in scope."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

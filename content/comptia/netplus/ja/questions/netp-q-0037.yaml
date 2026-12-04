@@ -1,0 +1,16 @@
+id: netp-q-0037
+exam: netplus
+lang: ja
+scenario: "ネットワークの変更をバージョン管理されたファイルで定義し、多数のデバイスに自動的に適用する必要があります。"
+question: "これはどのプラクティスですか。"
+options:
+  - { id: a, text: "Infrastructure as Code (IaC)" }
+  - { id: b, text: "手動の変更ウィンドウのみ" }
+  - { id: c, text: "ポートセキュリティ" }
+  - { id: d, text: "アウトオブバンド管理" }
+explanation:
+  correct: "Infrastructure as Code では、設定をファイルとして定義し、ツールを使って一貫して適用します。"
+  wrong:
+    b: "自動化されていません。"
+    c: "ポート上のアクセス制御です。"
+    d: "独立した管理用経路です。"

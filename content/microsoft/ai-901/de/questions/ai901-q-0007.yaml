@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: de
+scenario: "Eine europäische Bank benötigt eine Modellverarbeitung, die innerhalb der EU bleibt, möchte aber dennoch von Microsofts Kapazität über mehrere Rechenzentren hinweg profitieren."
+question: "Welcher Bereitstellungstyp passt dazu?"
+options:
+  - { id: a, text: "Data Zone-Bereitstellung für die EU" }
+  - { id: b, text: "Global Standard-Bereitstellung" }
+  - { id: c, text: "Batch-Bereitstellung" }
+  - { id: d, text: "Jeder beliebige Bereitstellungstyp, da Prompts nie verarbeitet werden" }
+explanation:
+  correct: "Data Zone-Bereitstellungen halten die Verarbeitung innerhalb einer geografischen Region wie der EU."
+  wrong:
+    b: "Global Standard kann Daten in beliebigen Regionen verarbeiten."
+    c: "Batch ist für asynchrone Aufträge gedacht, nicht für Datenresidenz."
+    d: "Prompts werden vom Modell verarbeitet."

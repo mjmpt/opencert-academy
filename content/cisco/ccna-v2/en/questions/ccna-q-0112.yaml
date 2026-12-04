@@ -1,0 +1,31 @@
+id: ccna-q-0112
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Laptops in a library pick up a default gateway from a student's laptop advertising itself as an IPv6 router."
+question: "Which feature prevents this on host-facing ports?"
+options:
+  - { id: a, text: "RA guard" }
+  - { id: b, text: "Port security" }
+  - { id: c, text: "DHCP snooping" }
+  - { id: d, text: "BPDU guard" }
+answer: [a]
+explanation:
+  correct: "RA guard blocks IPv6 Router Advertisements on ports facing hosts, allowing them only from real routers."
+  wrong:
+    b: "Limits MAC addresses, not RA messages."
+    c: "IPv4 DHCP only."
+    d: "Spanning tree protection."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6105
+    title: "RFC 6105, IPv6 Router Advertisement Guard"
+    checked: 2026-11-25
+    expect: ["Router Advertisement Guard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

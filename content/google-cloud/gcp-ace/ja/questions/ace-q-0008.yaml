@@ -1,0 +1,16 @@
+id: ace-q-0008
+exam: gcp-ace
+lang: ja
+scenario: "ステートレスな HTTP API のトラフィックは予測不能で、数時間まったくアクセスがないこともあります。チームはサーバーやクラスタを管理せず、アイドル時の課金をゼロにしたいと考えています。"
+question: "どのプラットフォームが適していますか。"
+options:
+  - { id: a, text: "Compute Engine マネージド インスタンス グループ" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "GKE Standard" }
+  - { id: d, text: "Bare Metal Solution" }
+explanation:
+  correct: "Cloud Run はコンテナをサーバーレスで実行し、トラフィックがないときはゼロにスケールします。"
+  wrong:
+    a: "VM は実行中ずっと課金されます。"
+    c: "ノード プールの管理が必要です。"
+    d: "要件に対して過剰です。"

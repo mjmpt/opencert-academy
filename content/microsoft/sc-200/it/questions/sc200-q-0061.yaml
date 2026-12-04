@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: it
+scenario: "Un analista avvia una sessione di hunting in Sentinel e vuole tenere traccia dell'ipotesi, delle query e dei risultati in un unico posto."
+question: "Quale funzione aiuta?"
+options:
+  - { id: a, text: "Hunts nell'esperienza di hunting di Sentinel" }
+  - { id: b, text: "Modelli di regole di analisi" }
+  - { id: c, text: "Connettori dati" }
+  - { id: d, text: "Playbook" }
+explanation:
+  correct: "L'esperienza Hunts permette di creare un hunt con un'ipotesi, collegare query e segnalibri e registrare i risultati."
+  wrong:
+    b: "Sono rilevamenti, non tracciamento degli hunt."
+    c: "Servono per acquisire dati."
+    d: "Eseguono azioni."

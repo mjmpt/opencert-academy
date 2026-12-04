@@ -1,0 +1,16 @@
+id: cissp-q-0108
+exam: isc2-cissp
+lang: es
+scenario: "Un banco quiere la prueba de DR más realista posible."
+question: "¿Qué prueba es, y cuál es su principal inconveniente?"
+options:
+  - { id: a, text: "Revisión de lectura; demasiado fácil" }
+  - { id: b, text: "Simulación; no cuesta nada" }
+  - { id: c, text: "Interrupción completa; puede alterar operaciones reales" }
+  - { id: d, text: "Ejercicio de mesa; necesita demasiadas personas" }
+explanation:
+  correct: "Una prueba de interrupción completa apaga el sitio principal; es realista, pero arriesgada y necesita aprobación de la dirección."
+  wrong:
+    a: "No es la más realista."
+    b: "No es la más realista."
+    d: "No es la más realista."

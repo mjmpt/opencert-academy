@@ -1,0 +1,31 @@
+id: ccsp-q-0055
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two SaaS providers are listed in the CSA STAR registry. One posted a self-assessment, the other holds a third-party certification."
+question: "What is the main difference in assurance?"
+options:
+  - { id: a, text: "The self-assessment is stronger because it is more detailed" }
+  - { id: b, text: "There is no difference" }
+  - { id: c, text: "The third-party entry was assessed by an independent auditor, which gives higher assurance" }
+  - { id: d, text: "Self-assessments are only for IaaS providers" }
+answer: [c]
+explanation:
+  correct: "STAR Level 1 is a self-assessment; Level 2 adds independent third-party audit or certification."
+  wrong:
+    a: "Detail is not independence."
+    b: "Independence changes the level of assurance."
+    d: "Any provider type can submit one."
+sources:
+  - url: https://cloudsecurityalliance.org/star
+    title: "CSA STAR"
+    checked: 2026-11-24
+    expect: ["star"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cysa-q-0076
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two vulnerabilities have CVSS 9.8. One is on the CISA KEV list and internet-facing; the other is internal with no known exploit."
+question: "Which should be fixed first?"
+options:
+  - { id: a, text: "The KEV-listed, internet-facing one" }
+  - { id: b, text: "The internal one" }
+  - { id: c, text: "Both are equal; pick randomly" }
+  - { id: d, text: "Neither; CVSS is too high to fix" }
+answer: [a]
+explanation:
+  correct: "Known exploitation and exposure raise priority beyond the base score."
+  wrong:
+    b: "Lower exposure and no known exploitation."
+    c: "Context matters."
+    d: "Not a reason."
+sources:
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    title: "Known Exploited Vulnerabilities Catalog (CISA)"
+    checked: 2026-11-24
+    expect: ["known exploited vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

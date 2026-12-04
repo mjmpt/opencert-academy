@@ -1,0 +1,16 @@
+id: ccsp-q-0150
+exam: isc2-ccsp
+lang: de
+scenario: "Ein SaaS-Anbieter nutzt die Rechenzentren eines anderen Unternehmens sowie ein drittes Unternehmen für den Kundensupport, die alle Zugriff auf Kundendaten haben."
+question: "Welches Risiko muss das Risikomanagement des Kunden einbeziehen?"
+options:
+  - { id: a, text: "Keines; nur der direkte Anbieter ist relevant" }
+  - { id: b, text: "Das Risiko vierter Parteien (Fourth-Party Risk) durch die Unterauftragsverarbeiter des Anbieters" }
+  - { id: c, text: "Nur das Wechselkursrisiko" }
+  - { id: d, text: "Nur den Aktienkurs des Anbieters" }
+explanation:
+  correct: "Die Sicherheit in Lieferantenbeziehungen umfasst die gesamte Lieferkette einschließlich der eigenen Unterauftragnehmer des Anbieters."
+  wrong:
+    a: "Unterauftragnehmer können Sicherheitsvorfälle verursachen."
+    c: "Zu eng gefasst."
+    d: "Nicht relevant."

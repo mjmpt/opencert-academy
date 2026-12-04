@@ -1,0 +1,31 @@
+id: ace-q-0062
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Only VMs tagged \"web\" should accept HTTPS from the internet in a VPC."
+question: "How should the firewall rule be scoped?"
+options:
+  - { id: a, text: "Ingress allow TCP 443 from 0.0.0.0/0 with target tag \"web\"" }
+  - { id: b, text: "Egress allow all to 0.0.0.0/0" }
+  - { id: c, text: "Ingress allow all ports to all instances" }
+  - { id: d, text: "Deny all ingress with priority 0" }
+answer: [a]
+explanation:
+  correct: "Target tags or service accounts limit which VMs a rule applies to."
+  wrong:
+    b: "Wrong direction."
+    c: "Too broad."
+    d: "Blocks everything."
+sources:
+  - url: https://cloud.google.com/firewall/docs/firewalls
+    title: "VPC firewall rules (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

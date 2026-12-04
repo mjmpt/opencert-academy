@@ -1,0 +1,31 @@
+id: cysa-q-0038
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "EDR shows ransomware activity on a file server that is still running. Legal expects litigation."
+question: "What should the responder do first to contain it while keeping evidence?"
+options:
+  - { id: a, text: "Isolate the server with EDR network isolation and capture memory" }
+  - { id: b, text: "Pull the power cable at once" }
+  - { id: c, text: "Restore the server from last night's backup" }
+  - { id: d, text: "Run a full antivirus scan and delete detections" }
+answer: [a]
+explanation:
+  correct: "Network isolation stops the spread while keeping the system running for volatile evidence such as memory, which is collected first in order of volatility."
+  wrong:
+    b: "That destroys memory evidence."
+    c: "Restoring before scoping can destroy evidence and reinfect."
+    d: "That changes evidence and may miss persistence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

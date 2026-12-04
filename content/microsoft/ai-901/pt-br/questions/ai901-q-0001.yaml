@@ -1,0 +1,16 @@
+id: ai901-q-0001
+exam: ai-901
+lang: pt-br
+scenario: "Um modelo de aprovação de empréstimos aprova candidatos de um bairro muito menos que candidatos semelhantes de outros lugares."
+question: "Qual princípio de IA responsável está mais em risco?"
+options:
+  - { id: a, text: "Transparência" }
+  - { id: b, text: "Imparcialidade" }
+  - { id: c, text: "Inclusão" }
+  - { id: d, text: "Confiabilidade e segurança" }
+explanation:
+  correct: "Imparcialidade significa tratar pessoas semelhantes de forma semelhante e não prejudicar grupos sem motivo."
+  wrong:
+    a: "Transparência é entender o sistema; o problema são resultados desiguais."
+    c: "Inclusão trata do acesso de pessoas de todas as capacidades e origens."
+    d: "O modelo funciona como foi construído; o resultado é que é desigual."

@@ -1,0 +1,16 @@
+id: netp-q-0050
+exam: netplus
+lang: de
+scenario: "In einem Büro befinden sich viele 2,4-GHz-Access-Points nahe beieinander."
+question: "Welcher Kanalplan reduziert Störungen?"
+options:
+  - { id: a, text: "Kanäle 1, 2 und 3" }
+  - { id: b, text: "Kanäle 1, 6 und 11 mit 20 MHz" }
+  - { id: c, text: "Alle APs auf Kanal 6 mit 40 MHz" }
+  - { id: d, text: "Kanäle 3, 7 und 12 mit 40 MHz" }
+explanation:
+  correct: "Im 2,4-GHz-Band überlappen sich in den meisten Regionen bei 20 MHz Kanalbreite nur die Kanäle 1, 6 und 11 nicht."
+  wrong:
+    a: "Sie überlappen sich."
+    c: "Maximale Überlappung."
+    d: "Überlappend und zu breit."

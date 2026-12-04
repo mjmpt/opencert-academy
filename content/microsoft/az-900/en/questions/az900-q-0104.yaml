@@ -1,0 +1,31 @@
+id: az900-q-0104
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to package an app with its dependencies and run it the same way on a laptop and in Azure, starting in seconds."
+question: "Which compute type fits?"
+options:
+  - { id: a, text: "A full virtual machine" }
+  - { id: b, text: "A physical server" }
+  - { id: c, text: "Containers" }
+  - { id: d, text: "Azure Virtual Desktop" }
+answer: [c]
+explanation:
+  correct: "Containers package an app and its dependencies, are lightweight and start quickly."
+  wrong:
+    a: "Slower to start and heavier."
+    b: "Not portable."
+    d: "A desktop service."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/
+    title: "Describe Azure compute and networking services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["Azure Virtual Desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

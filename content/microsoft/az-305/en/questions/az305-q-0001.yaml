@@ -1,0 +1,31 @@
+id: az305-q-0001
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company has 30 subscriptions. Security wants all VM, firewall and Entra ID sign-in logs in one place for KQL queries and alerts, kept for one year."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "A storage account per subscription" }
+  - { id: b, text: "A central Log Analytics workspace with diagnostic settings and data collection rules sending to it" }
+  - { id: c, text: "An event hub per resource" }
+  - { id: d, text: "Azure Monitor metrics only" }
+answer: [b]
+explanation:
+  correct: "A central Log Analytics workspace gives one place to query and alert with KQL, and retention can be set per table."
+  wrong:
+    a: "Storage is cheap but not queryable with KQL alerts."
+    c: "Event Hubs stream data; they do not store it for queries."
+    d: "Metrics do not hold log records."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings
+    title: "Diagnostic settings in Azure Monitor (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["diagnostic settings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

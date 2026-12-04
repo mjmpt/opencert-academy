@@ -1,0 +1,31 @@
+id: aplus-q-0096
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An old device asks the technician to enable SMB 1.0 in Windows features so it can save scans."
+question: "What is the best response?"
+options:
+  - { id: a, text: "Enable SMB 1.0 on all PCs" }
+  - { id: b, text: "Update or replace the device so it supports a current SMB version" }
+  - { id: c, text: "Disable the firewall" }
+  - { id: d, text: "Share the folder to Everyone" }
+answer: [b]
+explanation:
+  correct: "SMB 1.0 is outdated and insecure."
+  wrong:
+    a: "Insecure protocol."
+    c: "Unrelated and risky."
+    d: "Adds risk."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview
+    title: "SMB overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

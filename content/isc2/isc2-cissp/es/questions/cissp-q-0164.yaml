@@ -1,0 +1,16 @@
+id: cissp-q-0164
+exam: isc2-cissp
+lang: es
+scenario: "El CISO quiere una alerta temprana de que aumenta la probabilidad de un incidente grave, antes de que ocurra."
+question: "¿Qué medida encaja?"
+options:
+  - { id: a, text: "Un indicador clave de rendimiento (KPI) de tickets cerrados" }
+  - { id: b, text: "Un indicador clave de riesgo (KRI), como el número de sistemas expuestos a Internet con fallos críticos sin parchear" }
+  - { id: c, text: "El presupuesto total de seguridad" }
+  - { id: d, text: "Número de políticas publicadas" }
+explanation:
+  correct: "Los indicadores clave de riesgo siguen las condiciones que hacen más probable un incidente, para que la dirección actúe antes de que se produzca el daño."
+  wrong:
+    a: "Mide el rendimiento del trabajo."
+    c: "Es un insumo."
+    d: "Es un resultado."

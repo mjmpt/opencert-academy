@@ -1,0 +1,16 @@
+id: ccsp-q-0029
+exam: isc2-ccsp
+lang: de
+scenario: "Cloud-Administratoren behalten dauerhaften Owner-Zugriff \"für Notfälle\"."
+question: "Was sollte diesen ersetzen?"
+options:
+  - { id: a, text: "Mehr Owner" }
+  - { id: b, text: "Ein geteiltes Administratorkonto" }
+  - { id: c, text: "Dauerhafter Zugriff mit längeren Passwörtern" }
+  - { id: d, text: "Just-in-Time-Rechteausweitung mit Genehmigung sowie überwachte Break-Glass-Konten" }
+explanation:
+  correct: "JIT beseitigt dauerhafte Privilegien; Break-Glass deckt echte Notfälle ab."
+  wrong:
+    a: "Erhöht das Risiko."
+    b: "Keine Rechenschaftspflicht."
+    c: "Weiterhin dauerhafte Privilegien."

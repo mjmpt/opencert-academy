@@ -1,0 +1,16 @@
+id: cc-q-0013
+exam: isc2-cc
+lang: es
+scenario: "Un analista nuevo quiere practicar sus habilidades de escaneo sobre los servidores públicos de una empresa socia durante el fin de semana, sin avisar a nadie."
+question: "¿Cuál es la respuesta más adecuada?"
+options:
+  - { id: a, text: "Está bien si no se causa ningún daño" }
+  - { id: b, text: "Está bien porque los servidores son públicos" }
+  - { id: c, text: "No escanear sin autorización por escrito del dueño del sistema" }
+  - { id: d, text: "Escanear solo en horario laboral" }
+explanation:
+  correct: "Probar sistemas sin autorización no es ético y a menudo es ilegal. Trabaje solo dentro de su autorización."
+  wrong:
+    a: "La intención y el resultado no reemplazan la autorización."
+    b: "Que un sistema sea accesible no equivale a tener permiso."
+    d: "El horario no convierte la acción en autorizada."

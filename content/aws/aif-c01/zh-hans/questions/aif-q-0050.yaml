@@ -1,0 +1,19 @@
+id: aif-q-0050
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个差旅智能体助手需要在相隔数周的多次独立对话中，始终记住某位客户偏好靠过道的座位。
+question: >
+  这需要哪种能力？
+options:
+  - { id: a, text: "短期记忆（Short-term memory）" }
+  - { id: b, text: "仅增大上下文窗口" }
+  - { id: c, text: "长期记忆（Long-term memory），例如 AgentCore Memory 的长期记忆功能" }
+  - { id: d, text: "批量推理（Batch inference）" }
+explanation:
+  correct: >
+    长期记忆能够跨会话提取并保留关键事实和用户偏好。AgentCore Memory 同时提供短期记忆和长期记忆能力。
+  wrong:
+    a: "短期记忆仅在单次会话内保存上下文信息。"
+    b: "上下文窗口仅作用于单次请求，无法跨会话持久化保存信息。"
+    d: "批量推理是一种计费与任务处理模式，不属于记忆机制。"

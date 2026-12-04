@@ -1,0 +1,16 @@
+id: clf-q-0065
+exam: clf-c02
+lang: ja
+scenario: "あるレポートアプリケーションがデータベースパスワードを必要としています。セキュリティチームはパスワードをコードから分離し、30日ごとに自動変更したいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "AWS Secrets Managerはシークレットを安全に保存し、IAMでアクセスを制御でき、自動ローテーションも可能です。"
+  wrong:
+    a: "AWS KMSは暗号化キーを管理するサービスであり、アプリケーションパスワードのローテーション管理ではありません。"
+    b: "AWS Artifactはコンプライアンスレポートを提供するサービスです。"
+    d: "Amazon Cognitoはアプリユーザーのサインインを処理するサービスです。"

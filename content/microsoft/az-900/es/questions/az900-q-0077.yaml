@@ -1,0 +1,16 @@
+id: az900-q-0077
+exam: az-900
+lang: es
+scenario: "Un equipo de finanzas quiere pronosticar el gasto de nube del próximo año y tener un rendimiento constante de las apps."
+question: "¿Qué beneficio de la nube cubre el pronóstico del costo y del rendimiento?"
+options:
+  - { id: a, text: "Previsibilidad" }
+  - { id: b, text: "Agilidad" }
+  - { id: c, text: "Distribución geográfica" }
+  - { id: d, text: "Tolerancia a fallos" }
+explanation:
+  correct: "La previsibilidad cubre tanto el rendimiento previsible como el costo previsible."
+  wrong:
+    b: "Trata de la velocidad del cambio."
+    c: "Trata de la ubicación."
+    d: "Trata de sobrevivir a las fallas."

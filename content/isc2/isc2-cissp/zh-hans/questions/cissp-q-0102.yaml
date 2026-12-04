@@ -1,0 +1,16 @@
+id: cissp-q-0102
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一次严重故障需要在凌晨 02:00 立即进行配置变更。"
+question: "变更管理应如何处理这种情况？"
+options:
+  - { id: a, text: "完全跳过变更管理" }
+  - { id: b, text: "等待每周的变更委员会会议" }
+  - { id: c, text: "由任何工程师自行决定，不做记录" }
+  - { id: d, text: "使用紧急变更流程，并在事后进行审查" }
+explanation:
+  correct: "紧急变更可获得快速审批，并会被记录，事后再进行审查。"
+  wrong:
+    a: "这样不会留下任何记录。"
+    b: "对于一次服务中断而言，这样太慢了。"
+    c: "这样无法追究责任。"

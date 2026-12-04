@@ -1,0 +1,16 @@
+id: ccsp-q-0015
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "调查人员必须在法庭上证明导出的日志在收集之后未曾遭到篡改。"
+question: "这需要具备什么条件？"
+options:
+  - { id: a, text: "收集时生成的哈希值以及记录在案的保管链" }
+  - { id: b, text: "控制台界面截图" }
+  - { id: c, text: "仅延长日志保留期限" }
+  - { id: d, text: "删除重复条目" }
+explanation:
+  correct: "哈希值可证明数据完整性，而保管链记录则展示每一步经手处理过程。"
+  wrong:
+    b: "证明力薄弱且不完整。"
+    c: "无法证明数据完整性。"
+    d: "这会改变原始证据。"

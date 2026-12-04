@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: zh-hant
+scenario: "一個法務團隊希望自動在合約中找出人名、公司名稱、日期與金額。"
+question: "哪一項技術適合？"
+options:
+  - { id: a, text: "命名實體辨識" }
+  - { id: b, text: "摘要" }
+  - { id: c, text: "情感分析" }
+  - { id: d, text: "語音合成" }
+explanation:
+  correct: "命名實體辨識會偵測並分類人物、組織、日期與金額等實體。"
+  wrong:
+    b: "產生較短的文字，而不是標示出的項目。"
+    c: "衡量的是意見。"
+    d: "產生的是音訊。"

@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: zh-hant
+scenario: "公開網站在大量型攻擊期間，需要經過調校的強化緩解、攻擊指標，以及快速回應支援。"
+question: "應該啟用什麼？"
+options:
+  - { id: a, text: "僅基礎基礎結構防護" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection（Network Protection 或 IP Protection 層級）" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "付費的 DDoS Protection 層級提供經過調校的緩解、遙測與警示，以及快速回應支援。"
+  wrong:
+    a: "會自動運作，但沒有經過調校的防護、指標與支援。"
+    b: "用於遠端管理員存取。"
+    d: "用於偵測身分風險。"

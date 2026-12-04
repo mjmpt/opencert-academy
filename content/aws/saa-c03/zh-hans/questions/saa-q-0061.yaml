@@ -1,0 +1,16 @@
+id: saa-q-0061
+exam: saa-c03
+lang: zh-hans
+scenario: "一个数据库在块存储上需要极高且稳定的 IOPS，以及亚毫秒级延迟。"
+question: "哪种 EBS 卷类型最合适？"
+options:
+  - { id: a, text: "io2 Block Express" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "st1" }
+  - { id: d, text: "小容量的 gp2" }
+explanation:
+  correct: "Provisioned IOPS SSD 卷可提供稳定且极高的 IOPS。"
+  wrong:
+    b: "Cold HDD（冷 HDD）。"
+    c: "Throughput Optimized HDD（吞吐量优化 HDD）。"
+    d: "性能与容量大小绑定。"

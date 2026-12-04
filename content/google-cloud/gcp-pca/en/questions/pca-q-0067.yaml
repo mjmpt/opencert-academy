@@ -1,0 +1,31 @@
+id: pca-q-0067
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "8 TB of PostgreSQL must move to AlloyDB with about 30 minutes of downtime."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "A one-time pg_dump at cutover" }
+  - { id: b, text: "Database Migration Service continuous migration" }
+  - { id: c, text: "Transfer Appliance" }
+  - { id: d, text: "Cloud CDN" }
+answer: [b]
+explanation:
+  correct: "DMS replicates continuously and promotes the target at cutover with short downtime."
+  wrong:
+    a: "Downtime equals the dump time."
+    c: "For files."
+    d: "Content delivery."
+sources:
+  - url: https://cloud.google.com/database-migration/docs/overview
+    title: "Database Migration Service overview"
+    checked: 2026-11-24
+    expect: ["database migration service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

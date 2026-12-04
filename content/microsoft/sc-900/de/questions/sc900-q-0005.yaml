@@ -1,0 +1,16 @@
+id: sc900-q-0005
+exam: sc-900
+lang: de
+scenario: "Mitarbeitende eines Partnerunternehmens melden sich mit ihren eigenen Unternehmenskonten bei Ihrer SharePoint-Website an, ohne neue Anmeldedaten von Ihnen zu erhalten."
+question: "Welches Konzept ermöglicht dies?"
+options:
+  - { id: a, text: "Verzeichnissynchronisierung" }
+  - { id: b, text: "Kennworthashsynchronisierung" }
+  - { id: c, text: "Verbund (Federation)" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "Ein Verbund (Federation) stellt eine Vertrauensstellung zwischen Identitätsanbietern her, sodass sich Benutzende bei ihrem Heimatanbieter authentifizieren."
+  wrong:
+    a: "Bei der Synchronisierung werden Konten kopiert; hier werden keine kopiert."
+    b: "Das ist für Ihre eigenen lokalen Konten."
+    d: "Kein Zugriffsmechanismus."

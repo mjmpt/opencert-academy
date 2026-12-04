@@ -1,0 +1,16 @@
+id: cissp-q-0176
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa necesita un sitio de recuperación que pueda asumir la carga en minutos, con datos actuales. El coste es menos importante."
+question: "¿Qué tipo de sitio encaja?"
+options:
+  - { id: a, text: "Sitio frío" }
+  - { id: b, text: "Sitio caliente" }
+  - { id: c, text: "Sitio templado" }
+  - { id: d, text: "Sitio móvil" }
+explanation:
+  correct: "Un sitio caliente está totalmente equipado con datos actuales y puede asumir la carga con rapidez, al coste más alto."
+  wrong:
+    a: "Tarda días o semanas."
+    c: "Tarda horas o días."
+    d: "Necesita entrega y puesta en marcha."

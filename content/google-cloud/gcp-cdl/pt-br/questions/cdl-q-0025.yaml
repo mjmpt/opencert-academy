@@ -1,0 +1,16 @@
+id: cdl-q-0025
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe quer empacotar um aplicativo com todas as bibliotecas para que ele inicie em segundos e rode igual no notebook, nos testes e em produção."
+question: "Qual tecnologia atende?"
+options:
+  - { id: a, text: "Máquinas virtuais" }
+  - { id: b, text: "Spot VMs" }
+  - { id: c, text: "Contêineres" }
+  - { id: d, text: "Data lakes" }
+explanation:
+  correct: "Contêineres empacotam a aplicação com suas dependências e compartilham o kernel do host, então são leves, iniciam rápido e rodam igual em qualquer lugar."
+  wrong:
+    a: "VMs incluem um sistema operacional completo e iniciam mais devagar."
+    b: "Spot é um modelo de preço para VMs."
+    d: "Não é uma tecnologia de computação."

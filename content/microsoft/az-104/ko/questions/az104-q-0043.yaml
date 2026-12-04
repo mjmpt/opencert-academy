@@ -1,0 +1,16 @@
+id: az104-q-0043
+exam: az-104
+lang: ko
+scenario: "관리자는 VM에 공용 IP 주소를 두지 않고 RDP와 SSH로 VM을 관리해야 합니다."
+question: "무엇을 배포해야 합니까?"
+options:
+  - { id: a, text: "AzureBastionSubnet의 Azure Bastion" }
+  - { id: b, text: "NAT 게이트웨이" }
+  - { id: c, text: "NAT 규칙이 있는 공용 로드 밸런서" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Azure Bastion은 VM에 공용 IP 없이 포털이나 기본 클라이언트에서 TLS를 통해 RDP와 SSH를 제공합니다."
+  wrong:
+    b: "아웃바운드 인터넷 트래픽을 위한 기능입니다."
+    c: "여전히 RDP를 공개적으로 노출합니다."
+    d: "이름 확인을 위한 서비스입니다."

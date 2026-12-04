@@ -1,0 +1,16 @@
+id: az104-q-0003
+exam: az-104
+lang: it
+scenario: "Un revisore esterno necessita dell'accesso a un sito SharePoint utilizzando il proprio account aziendale."
+question: "Che cosa deve fare l'amministratore?"
+options:
+  - { id: a, text: "Invitare il revisore come utente guest B2B" }
+  - { id: b, text: "Creare un account membro con una nuova password" }
+  - { id: c, text: "Condividere l'account di un dipendente" }
+  - { id: d, text: "Creare un nuovo tenant per il revisore" }
+explanation:
+  correct: "La collaborazione B2B invita utenti esterni come guest che accedono con la propria identità."
+  wrong:
+    b: "Crea credenziali da gestire e compromette la tracciabilità."
+    c: "Viola le politiche di sicurezza."
+    d: "Non è necessario."

@@ -1,0 +1,16 @@
+id: az305-q-0016
+exam: az-305
+lang: ja
+scenario: "ある会社が、SQL Agent ジョブ、データベース間クエリ、リンク サーバーを使う SQL Server データベースを移行しようとしており、PaaS を求めています。"
+question: "どの移行先が最も適していますか。"
+options:
+  - { id: a, text: "Azure SQL Database の単一データベース" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+explanation:
+  correct: "SQL Managed Instance は、マネージド サービスとしてほぼ完全な SQL Server 互換性を提供します。SQL Agent やデータベース間クエリも含みます。"
+  wrong:
+    a: "SQL Agent とデータベース間クエリがありません。"
+    b: "SQL Server のようなリレーショナル データベースではありません。"
+    d: "別のデータベース エンジンです。"

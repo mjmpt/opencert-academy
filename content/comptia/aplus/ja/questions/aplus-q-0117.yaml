@@ -1,0 +1,16 @@
+id: aplus-q-0117
+exam: aplus
+lang: ja
+scenario: "技術者がLinux上で root に完全に切り替えずに、1つだけ管理用コマンドを実行する必要があります。"
+question: "どのコマンドが適していますか。"
+options:
+  - { id: a, text: "su -" }
+  - { id: b, text: "passwd" }
+  - { id: c, text: "sudo に続けてコマンドを実行する" }
+  - { id: d, text: "whoami" }
+explanation:
+  correct: "sudo は単一のコマンドを root 権限で実行し、その履歴をログに記録します。"
+  wrong:
+    a: "root アカウントに切り替えます。"
+    b: "パスワードを変更します。"
+    d: "現在のユーザーを表示します。"

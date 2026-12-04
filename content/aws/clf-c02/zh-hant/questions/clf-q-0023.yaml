@@ -1,0 +1,16 @@
+id: clf-q-0023
+exam: clf-c02
+lang: zh-hant
+scenario: "一家使用 Basic Support 方案的小公司，希望獲得關於開放的安全群組埠、閒置資源與服務限制的自動化建議。"
+question: "哪一項 AWS 服務提供這些檢查？"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: "Trusted Advisor 會檢查您的環境，並建議節省成本、改善可用性與效能，以及填補安全缺口的方法。Basic Support 包含服務限制檢查與部分安全檢查；較高等級的方案則提供所有檢查。"
+  wrong:
+    b: "Health Dashboard 顯示影響您資源的 AWS 事件。"
+    c: "Detective 協助調查安全發現的根本原因。"
+    d: "Marketplace 銷售第三方軟體。"

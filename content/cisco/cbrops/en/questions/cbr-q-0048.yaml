@@ -1,0 +1,31 @@
+id: cbr-q-0048
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An antimalware engine flags a never-seen file with \"malicious, confidence 91%\" before it runs. No signature exists for it."
+question: "Which method produced this result?"
+options:
+  - { id: a, text: "Hash matching" }
+  - { id: b, text: "Host firewall rules" }
+  - { id: c, text: "File integrity monitoring" }
+  - { id: d, text: "A predictive machine learning model" }
+answer: [d]
+explanation:
+  correct: "Predictive AI models score unknown files from features learned on many samples. The result is a probability, so false positives are possible."
+  wrong:
+    a: "There is no known hash for a new file."
+    b: "They do not score files."
+    c: "That watches changes to known files."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-11-23
+    expect: ["malware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

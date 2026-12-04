@@ -1,0 +1,31 @@
+id: netp-q-0105
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host can ping other hosts in its subnet but nothing beyond it."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "A wrong or missing default gateway" }
+  - { id: b, text: "A bad cable" }
+  - { id: c, text: "DNS failure" }
+  - { id: d, text: "Full duplex" }
+answer: [a]
+explanation:
+  correct: "Without a correct gateway, traffic cannot leave the local subnet."
+  wrong:
+    b: "Local pings would fail too."
+    c: "Pings to IPs would still work."
+    d: "Normal."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

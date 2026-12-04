@@ -1,0 +1,16 @@
+id: az900-q-0159
+exam: az-900
+lang: pt-br
+scenario: "O mesmo template ARM é implantado duas vezes no mesmo grupo de recursos, sem mudanças."
+question: "O que acontece?"
+options:
+  - { id: a, text: "São criados recursos duplicados" }
+  - { id: b, text: "Os recursos terminam no mesmo estado; nada é duplicado" }
+  - { id: c, text: "A segunda implantação sempre falha" }
+  - { id: d, text: "Todos os recursos são apagados e recriados" }
+explanation:
+  correct: "Os templates ARM são declarativos e idempotentes."
+  wrong:
+    a: "Os templates são idempotentes."
+    c: "Ela funciona."
+    d: "Não é necessário."

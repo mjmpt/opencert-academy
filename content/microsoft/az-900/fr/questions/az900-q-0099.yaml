@@ -1,0 +1,16 @@
+id: az900-q-0099
+exam: az-900
+lang: fr
+scenario: "Les développeurs ne doivent jamais pouvoir toucher aux ressources de production."
+options:
+  - { id: a, text: "Une étiquette Environment=Prod" }
+  - { id: b, text: "Une machine virtuelle plus grande" }
+  - { id: c, text: "Un abonnement partagé unique" }
+  - { id: d, text: "Des abonnements séparés pour la production et le développement, avec des attributions de rôles différentes" }
+question: "Quelle limite aide à séparer l'accès le plus clairement ?"
+explanation:
+  correct: "Les abonnements constituent une limite de contrôle d'accès ainsi qu'une limite de facturation."
+  wrong:
+    a: "Les étiquettes ne restreignent pas l'accès."
+    b: "Sans rapport."
+    c: "Mélange les deux."

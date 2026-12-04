@@ -1,0 +1,16 @@
+id: saa-q-0073
+exam: saa-c03
+lang: fr
+scenario: "Une charge de travail régulière s'exécute sur EC2 et Fargate et peut migrer entre familles d'instances et régions."
+question: "Quel engagement offre la plus grande flexibilité ?"
+options:
+  - { id: a, text: "Compute Savings Plan" }
+  - { id: b, text: "Standard Reserved Instances" }
+  - { id: c, text: "EC2 Instance Savings Plan" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Les Compute Savings Plans s'appliquent entre familles, régions, Fargate et Lambda."
+  wrong:
+    b: "Lié aux attributs d'instance."
+    c: "Lié à une famille et à une région."
+    d: "Ce n'est pas un modèle de remise."

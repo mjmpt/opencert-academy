@@ -1,0 +1,16 @@
+id: cissp-q-0112
+exam: isc2-cissp
+lang: zh-hans
+scenario: "员工将自己的门禁卡从闸机上递回去，以便朋友进入。"
+question: "哪种控制措施可以防止这种情况？"
+options:
+  - { id: a, text: "更长的门禁卡编号" }
+  - { id: b, text: "更亮的灯光" }
+  - { id: c, text: "门禁系统上的反潜回功能" }
+  - { id: d, text: "更多的标识牌" }
+explanation:
+  correct: "反潜回功能会拒绝一张未先退出便再次进入的门禁卡。"
+  wrong:
+    a: "与此无关。"
+    b: "只能起到威慑作用，无法阻止。"
+    d: "只能起到威慑作用。"

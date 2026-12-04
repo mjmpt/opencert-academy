@@ -1,0 +1,16 @@
+id: cdl-q-0062
+exam: gcp-cdl
+lang: ja
+scenario: "ある小規模なチームは、コンテナ化された Web API を運用しています。日中はトラフィックが急増しますが、夜間はほとんどありません。チームは、サーバーやクラスターを管理したくないと考えています。"
+question: "最も適したプロダクトはどれですか。"
+options:
+  - { id: a, text: "Compute Engine の VM" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "GKE Standard" }
+  - { id: d, text: "Cloud Interconnect" }
+explanation:
+  correct: "Cloud Run は、コンテナをサーバーレスで実行し、リクエストに応じてスケールし、ゼロまでスケールできます。"
+  wrong:
+    a: "VM の管理が必要で、遊休時間にも料金がかかります。"
+    c: "ノードプールを自分で管理する必要があり、このチームが必要とする以上の作業になります。"
+    d: "ネットワーク接続であり、コンピューティングのプラットフォームではありません。"

@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: zh-hans
+scenario: "攻击者发送大量 MFA 推送请求，希望用户点击批准。"
+question: "哪项 Authenticator 功能有助于防止此类攻击？"
+options:
+  - { id: a, text: "短信回退" }
+  - { id: b, text: "安全问题" }
+  - { id: c, text: "更长的密码" }
+  - { id: d, text: "数字匹配（Number matching）" }
+explanation:
+  correct: "数字匹配要求用户输入登录时显示的数字。"
+  wrong:
+    a: "安全性较弱的方法。"
+    b: "与此无关。"
+    c: "与推送疲劳攻击无关。"

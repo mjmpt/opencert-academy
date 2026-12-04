@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: zh-hans
+scenario: "分析师需要查看客户邮件以了解情绪趋势，但不能看到姓名、电话号码或账号。"
+question: "应首先运行哪项 Azure Language 功能？"
+options:
+  - { id: a, text: "语言检测" }
+  - { id: b, text: "关键短语提取" }
+  - { id: c, text: "带编辑 (遮盖) 的 PII 检测" }
+  - { id: d, text: "摘要" }
+explanation:
+  correct: "PII 检测会在共享文本之前找到并遮盖个人信息。"
+  wrong:
+    a: "不会删除数据。"
+    b: "不会遮盖。"
+    d: "仍可能包含个人数据。"

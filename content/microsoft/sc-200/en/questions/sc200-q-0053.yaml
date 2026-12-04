@@ -1,0 +1,31 @@
+id: sc200-q-0053
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new ransomware campaign is in the news. The SOC wants an analyst report, related indicators and a view of which of its devices are exposed."
+question: "Where should they look?"
+options:
+  - { id: a, text: "Threat analytics in Defender XDR" }
+  - { id: b, text: "Purview Audit" }
+  - { id: c, text: "Azure Policy compliance" }
+  - { id: d, text: "Sentinel automation rules" }
+answer: [a]
+explanation:
+  correct: "Threat analytics provides analyst reports on threats with impacted assets, exposure and recommended actions."
+  wrong:
+    b: "Activity search."
+    c: "Resource policy state."
+    d: "Incident handling."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/threat-analytics
+    title: "Threat analytics in Defender XDR (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["threat analytics", "analyst report"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

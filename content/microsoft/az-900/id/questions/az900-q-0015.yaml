@@ -1,0 +1,19 @@
+id: az900-q-0015
+exam: az-900
+lang: id
+scenario: >
+  Staf klinik masuk ke aplikasi cloud dengan Microsoft Entra ID. Di dalam jaringan klinik, kata sandi sudah cukup. Dari tempat lain, klinik ingin staf juga menyelesaikan autentikasi multifaktor (MFA).
+question: >
+  Fitur mana yang menerapkan aturan ini?
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: >
+    Conditional Access menggunakan sinyal seperti lokasi, perangkat, dan pengguna untuk memutuskan apa yang terjadi saat masuk (sign-in). Kebijakan dapat mewajibkan MFA untuk masuk dari luar lokasi jaringan tepercaya.
+  wrong:
+    b: RBAC memutuskan apa yang dapat dilakukan oleh pengguna yang masuk terhadap sumber daya Azure, bukan cara mereka masuk.
+    c: Domain Services menyediakan fitur domain terkelola seperti Kerberos dan LDAP. Fitur ini tidak menetapkan kondisi masuk.
+    d: Azure Policy mengatur properti sumber daya, bukan masuk pengguna.

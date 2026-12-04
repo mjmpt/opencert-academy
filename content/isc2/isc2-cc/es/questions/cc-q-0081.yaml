@@ -1,0 +1,16 @@
+id: cc-q-0081
+exam: isc2-cc
+lang: es
+scenario: "Un correo dirigido solo al director financiero usa detalles de una adquisición real para pedir una transferencia."
+question: "¿Qué ataque es este?"
+options:
+  - { id: a, text: "Smishing" }
+  - { id: b, text: "Whaling" }
+  - { id: c, text: "Tailgating" }
+  - { id: d, text: "Baiting" }
+explanation:
+  correct: "El whaling es spear phishing dirigido a altos ejecutivos."
+  wrong:
+    a: "Se realiza por SMS."
+    c: "Es un acceso físico."
+    d: "Usa señuelos como memorias USB."

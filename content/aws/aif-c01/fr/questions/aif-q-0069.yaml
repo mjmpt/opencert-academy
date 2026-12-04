@@ -1,0 +1,16 @@
+id: aif-q-0069
+exam: aif-c01
+lang: fr
+scenario: "Un chatbot doit bloquer les questions sur les conseils en investissement et masquer les numéros de téléphone des clients dans ses réponses."
+question: "Quelle fonctionnalité AWS assure ces contrôles ?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails (sujets refusés et filtres d'informations sensibles)" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Bedrock Guardrails prend en charge les sujets refusés, qui bloquent certains thèmes, et les filtres d'informations sensibles, qui bloquent ou masquent les données personnelles."
+  wrong:
+    b: "Trusted Advisor vérifie les bonnes pratiques du compte."
+    c: "Feature Store stocke des caractéristiques (features) de ML."
+    d: "Amazon Translate traduit des textes d'une langue à l'autre."

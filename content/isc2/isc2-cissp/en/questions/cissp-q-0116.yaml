@@ -1,0 +1,31 @@
+id: cissp-q-0116
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants to measure and improve its software security practices over time."
+question: "Which model is designed for this?"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "OWASP SAMM" }
+  - { id: d, text: "CVSS" }
+answer: [c]
+explanation:
+  correct: "SAMM is a maturity model for software security practices."
+  wrong:
+    a: "Access control model."
+    b: "Threat classification."
+    d: "Vulnerability scoring."
+sources:
+  - url: https://owasp.org/www-project-samm/
+    title: "Software Assurance Maturity Model (OWASP SAMM)"
+    checked: 2026-11-23
+    expect: ["samm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

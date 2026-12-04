@@ -1,0 +1,16 @@
+id: cc-q-0012
+exam: isc2-cc
+lang: es
+scenario: "Una profesional de seguridad descubre que el producto de su empleador filtra datos personales de los clientes. Su gerente le pide que no diga nada para proteger una venta."
+question: "Según el orden de los cánones del Código de Ética de ISC2, ¿cuál va primero?"
+options:
+  - { id: a, text: "Servir diligentemente al empleador" }
+  - { id: b, text: "Proteger a la sociedad y el bien común" }
+  - { id: c, text: "Promover la profesión" }
+  - { id: d, text: "Mantener siempre toda la información del empleador en confidencialidad" }
+explanation:
+  correct: "El primer canon es proteger a la sociedad. Cuando los deberes entran en conflicto, el canon anterior generalmente tiene prioridad. Ella debe informar por los canales adecuados."
+  wrong:
+    a: "Ese canon está por debajo de proteger a la sociedad."
+    c: "Ese canon es el último."
+    d: "La confidencialidad no prevalece sobre el deber hacia la sociedad."

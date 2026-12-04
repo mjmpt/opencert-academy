@@ -1,0 +1,16 @@
+id: clf-q-0052
+exam: clf-c02
+lang: zh-hans
+scenario: "一家银行希望拥有一名了解其环境并参与架构评审的指定技术客户经理（TAM）。"
+question: "哪个 AWS Support 计划包含指定的 TAM？"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: "AWS Enterprise Support 包含一名指定的技术客户经理（TAM），更高级别的 AWS Unified Operations 也是如此。"
+  wrong:
+    a: "Basic 仅涵盖账户和账单帮助以及文档。"
+    b: "Business Support+ 提供 7x24 小时技术支持，但不提供指定的 TAM。"
+    d: "re:Post 是一个社区问答网站，而不是支持计划。"

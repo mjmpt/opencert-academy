@@ -1,0 +1,16 @@
+id: clf-q-0053
+exam: clf-c02
+lang: ja
+scenario: "運用エンジニアが、eu-west-1リージョンで発生しているAWSサービスの障害が自社のEC2インスタンスに現在影響しているかどうかを確認したいと考えています。"
+question: "エンジニアはどこを確認すべきですか。"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "AWS Pricing Calculator" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AWS Health Dashboardは、サービス障害や予定されたメンテナンスなど、自分のアカウントのリソースに影響するAWSからのイベントを表示します。"
+  wrong:
+    a: "AWS Trusted Advisorはベストプラクティスのチェックを提供するものであり、リアルタイムのAWSイベントではありません。"
+    c: "AWS Pricing Calculatorはコストを見積もるツールです。"
+    d: "AWS Artifactはコンプライアンスドキュメントを提供するサービスです。"

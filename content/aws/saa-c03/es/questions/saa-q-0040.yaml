@@ -1,0 +1,16 @@
+id: saa-q-0040
+exam: saa-c03
+lang: es
+scenario: "Un trabajo por lotes nocturno puede detenerse y reiniciarse desde puntos de control. La empresa quiere el menor costo de cómputo."
+question: "¿Qué opción de compra encaja?"
+options:
+  - { id: a, text: "Instancias On-Demand" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Instancias Spot" }
+  - { id: d, text: "Una instancia reservada de tres años para la capacidad de pico" }
+explanation:
+  correct: "Las instancias Spot ofrecen grandes descuentos para cargas flexibles e interrumpibles; los puntos de control manejan las interrupciones."
+  wrong:
+    a: "Sin descuento."
+    b: "La más cara; para necesidades de licencias."
+    d: "Un compromiso para un trabajo que solo corre de noche desperdicia dinero."

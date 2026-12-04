@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: zh-hans
+scenario: "一家游戏公司在两个区域运行 UDP 游戏服务器。玩家需要两个固定 IP 地址以在防火墙中放行，且流量应通过 AWS 网络到达最近的健康区域。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53 延迟路由" }
+  - { id: d, text: "VPC 对等连接" }
+explanation:
+  correct: "Global Accelerator 提供静态 IP 地址，并通过 AWS 全球网络将 TCP 和 UDP 流量路由到最近的健康端点。"
+  wrong:
+    a: "CloudFront 缓存 HTTP 内容，不为 UDP 游戏流量提供静态任播 IP。"
+    c: "DNS 路由无法提供位于两个区域前端的固定 IP。"
+    d: "对等连接用于将 VPC 彼此连接起来。"

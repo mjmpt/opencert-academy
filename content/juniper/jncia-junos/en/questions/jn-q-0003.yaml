@@ -1,0 +1,31 @@
+id: jn-q-0003
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network engineer replaces a group of hubs with a router between two departments."
+question: "What does the router create?"
+options:
+  - { id: a, text: "Separate broadcast domains" }
+  - { id: b, text: "One larger broadcast domain" }
+  - { id: c, text: "A single collision domain for both departments" }
+  - { id: d, text: "A new MAC address table for each host" }
+answer: [a]
+explanation:
+  correct: "Routers do not forward Layer 2 broadcasts, so each routed interface is its own broadcast domain."
+  wrong:
+    b: "Routers do not forward broadcasts between networks."
+    c: "Routers separate networks, not join them."
+    d: "That is switch behavior, not routing."
+sources:
+  - url: https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=14354
+    title: "Junos, Associate (JNCIA-Junos) certification overview (Juniper)"
+    checked: 2026-11-22
+    expect: ["collision domains and broadcast domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

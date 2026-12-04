@@ -1,0 +1,16 @@
+id: az900-q-0102
+exam: az-900
+lang: fr
+scenario: "Un formateur énumère la hiérarchie Azure de haut en bas."
+options:
+  - { id: a, text: "Groupes de ressources, abonnements, groupes d'administration, ressources" }
+  - { id: b, text: "Groupes d'administration, abonnements, groupes de ressources, ressources" }
+  - { id: c, text: "Abonnements, groupes d'administration, ressources, groupes de ressources" }
+  - { id: d, text: "Ressources, groupes de ressources, groupes d'administration, abonnements" }
+question: "Quel ordre est correct ?"
+explanation:
+  correct: "Les groupes d'administration contiennent des abonnements, les abonnements contiennent des groupes de ressources, les groupes de ressources contiennent des ressources."
+  wrong:
+    a: "Inversé."
+    c: "Mauvais ordre."
+    d: "Mauvais ordre."

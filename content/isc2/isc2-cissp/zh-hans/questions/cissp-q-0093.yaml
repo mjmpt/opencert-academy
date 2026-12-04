@@ -1,0 +1,16 @@
+id: cissp-q-0093
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司准备转售来自报废笔记本电脑的固态硬盘（SSD）。"
+question: "哪种清除方法是合适的？"
+options:
+  - { id: a, text: "消磁" }
+  - { id: b, text: "快速格式化" }
+  - { id: c, text: "加密擦除或厂商的清除命令，并经过验证和记录" }
+  - { id: d, text: "删除用户文件夹" }
+explanation:
+  correct: "根据 NIST SP 800-88，SSD 需要适用于闪存的清除方法，例如加密擦除或块擦除。"
+  wrong:
+    a: "消磁对 SSD 无效。"
+    b: "数据仍然可以被恢复。"
+    d: "会留下数据残留。"

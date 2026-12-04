@@ -1,0 +1,31 @@
+id: aplus-q-0018
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A clinic wants to keep guest Wi-Fi, cameras and staff PCs on separate logical networks using one switch."
+question: "Which feature is needed?"
+options:
+  - { id: a, text: "An unmanaged switch" }
+  - { id: b, text: "A hub" }
+  - { id: c, text: "VLANs on a managed switch" }
+  - { id: d, text: "A longer cable" }
+answer: [c]
+explanation:
+  correct: "IEEE 802.1Q VLANs split a managed switch into separate broadcast domains."
+  wrong:
+    a: "No VLAN support."
+    b: "No separation."
+    d: "Unrelated."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

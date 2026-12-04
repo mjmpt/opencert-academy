@@ -1,0 +1,31 @@
+id: aif-q-0018
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Internal procedures change every month. Staff need an assistant that answers from the current version and cites it."
+question: "Which approach fits best?"
+options:
+  - { id: a, text: "Retrieval Augmented Generation with a knowledge base" }
+  - { id: b, text: "Fine-tune the model every month" }
+  - { id: c, text: "Pre-train a new model" }
+  - { id: d, text: "Raise the temperature" }
+answer: [a]
+explanation:
+  correct: "RAG retrieves current documents at question time, so answers stay up to date and can cite sources. Amazon Bedrock Knowledge Bases manages this."
+  wrong:
+    b: "Fine-tuning is costly and poor at keeping facts current."
+    c: "Far too costly for this need."
+    d: "That increases randomness, not currency."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Amazon Bedrock Knowledge Bases"
+    checked: 2026-11-22
+    expect: ["knowledge bases"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

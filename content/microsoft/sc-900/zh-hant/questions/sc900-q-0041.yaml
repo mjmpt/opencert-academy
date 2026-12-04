@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: zh-hant
+scenario: "合規分析師想查看上週哪些已標記的檔案被複製到 USB 隨身碟。"
+question: "哪一項工具可以顯示這項資訊？"
+options:
+  - { id: a, text: "內容總管" }
+  - { id: b, text: "活動總管" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Azure Firewall 記錄" }
+explanation:
+  correct: "活動總管會顯示對已標記與敏感內容所採取的操作，例如複製到可移除媒體。"
+  wrong:
+    a: "顯示已標記與敏感項目的儲存位置。"
+    c: "微軟的文件。"
+    d: "網路流量。"

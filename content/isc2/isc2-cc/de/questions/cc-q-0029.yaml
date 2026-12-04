@@ -1,0 +1,16 @@
+id: cc-q-0029
+exam: isc2-cc
+lang: de
+scenario: "In einem Behördensystem tragen Dokumente Kennzeichnungen wie \"Geheim\" und Benutzer verfügen über Sicherheitsfreigaben. Benutzer können nicht selbst ändern, wer ein Dokument lesen darf."
+question: "Um welches Zugriffskontrollmodell handelt es sich?"
+options:
+  - { id: a, text: "Discretionary Access Control" }
+  - { id: b, text: "Role-Based Access Control" }
+  - { id: c, text: "Mandatory Access Control" }
+  - { id: d, text: "Rule-Based Access Control" }
+explanation:
+  correct: "MAC erzwingt vom System festgelegte Kennzeichnungen und Freigaben, die Benutzer nicht außer Kraft setzen können."
+  wrong:
+    a: "Bei DAC entscheidet der Eigentümer über den Zugriff."
+    b: "RBAC basiert auf beruflichen Rollen."
+    d: "Dabei werden Regeln wie etwa Tageszeiten angewendet, nicht Kennzeichnungen und Freigaben."

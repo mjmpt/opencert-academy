@@ -1,0 +1,31 @@
+id: aif-q-0038
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team needs a record of who invoked which model and who changed a guardrail configuration."
+question: "Which service records these API calls?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+answer: [c]
+explanation:
+  correct: "AWS CloudTrail logs API activity in the account, including Bedrock API calls."
+  wrong:
+    a: "Macie finds sensitive data."
+    b: "Polly is text to speech."
+    d: "JumpStart provides models."
+sources:
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What is AWS CloudTrail?"
+    checked: 2026-11-22
+    expect: ["cloudtrail"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

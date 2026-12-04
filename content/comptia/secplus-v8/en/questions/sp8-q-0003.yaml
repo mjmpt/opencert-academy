@@ -1,0 +1,31 @@
+id: sp8-q-0003
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contract system must prove that a specific manager approved a payment so the manager cannot later deny it."
+question: "Which security concept is required?"
+options:
+  - { id: a, text: "Availability" }
+  - { id: b, text: "Non-repudiation" }
+  - { id: c, text: "Least privilege" }
+  - { id: d, text: "Defense in depth" }
+answer: [b]
+explanation:
+  correct: "Non-repudiation gives proof that a person performed an action, usually through digital signatures and reliable logging."
+  wrong:
+    a: "Availability is about systems being usable when needed."
+    c: "Least privilege limits access; it does not prove who acted."
+    d: "Layered controls do not by themselves prove an action."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/non_repudiation
+    title: "Non-repudiation (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["non-repudiation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az900-q-0137
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team adds network security groups to limit traffic between subnets."
+question: "Which defense-in-depth layer is this?"
+options:
+  - { id: a, text: "Network" }
+  - { id: b, text: "Physical security" }
+  - { id: c, text: "Data" }
+  - { id: d, text: "Application" }
+answer: [a]
+explanation:
+  correct: "The network layer limits communication between resources."
+  wrong:
+    b: "Datacenter buildings."
+    c: "Protects the data itself."
+    d: "Secure code."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["passwordless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

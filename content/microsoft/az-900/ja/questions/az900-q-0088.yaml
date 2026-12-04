@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: ja
+scenario: "チームが、毎週カスタムドライバーや特定のOSバージョンをインストールするテストラボを必要としています。"
+question: "最も適しているサービスの種類はどれですか。"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "サーバーレス関数" }
+explanation:
+  correct: "IaaSは、オペレーティングシステムの完全な制御を必要とするワークロードに適しています。"
+  wrong:
+    b: "OSへのアクセスがありません。"
+    c: "OSは管理およびロックされています。"
+    d: "OSの制御がありません。"

@@ -1,0 +1,31 @@
+id: cc-q-0059
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company buys cyber insurance to cover losses from a data breach."
+question: "Which risk treatment is this?"
+options:
+  - { id: a, text: "Avoidance" }
+  - { id: b, text: "Acceptance" }
+  - { id: c, text: "Transfer" }
+  - { id: d, text: "Mitigation" }
+answer: [c]
+explanation:
+  correct: "Insurance transfers part of the financial impact to another party."
+  wrong:
+    a: "The activity continues."
+    b: "Action is taken."
+    d: "Likelihood and impact are unchanged."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_assessment
+    title: "Risk assessment (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

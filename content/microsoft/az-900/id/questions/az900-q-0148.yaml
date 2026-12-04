@@ -1,0 +1,16 @@
+id: az900-q-0148
+exam: az-900
+lang: id
+scenario: "Sumber daya hanya boleh dibuat di dua region EU; region lainnya harus diblokir."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Sebuah CanNotDelete lock" }
+  - { id: b, text: "Sebuah tag" }
+  - { id: c, text: "Azure Policy dengan definisi allowed locations dan efek Deny" }
+  - { id: d, text: "Azure RBAC Reader role" }
+explanation:
+  correct: "Azure Policy dapat menolak sumber daya yang melanggar aturan seperti lokasi yang diizinkan."
+  wrong:
+    a: "Mencegah penghapusan saja."
+    b: "Tidak memblokir."
+    d: "Memblokir semua perubahan, bukan hanya region."

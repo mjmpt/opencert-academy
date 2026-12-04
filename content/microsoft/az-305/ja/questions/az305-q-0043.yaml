@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: ja
+scenario: "50,000 個の独立したフレームをレンダリングするジョブが夜間に実行されます。コストはできる限り低く抑える必要があります。"
+question: "何を推奨すべきですか？"
+options:
+  - { id: a, text: "自動スケールするプールの Spot ノードを使う Azure Batch" }
+  - { id: b, text: "従量課金料金で常時稼働させる VM" }
+  - { id: c, text: "Azure Functions の Consumption" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch は、自動スケールするプールで大規模な並列ジョブをスケジュールします。Spot ノードは、中断可能なタスクのコストを下げます。"
+  wrong:
+    b: "アイドル時間にも料金を支払うことになります。"
+    c: "長い GPU または CPU のタスク向けには設計されていません。"
+    d: "Web ホスティング向けです。"

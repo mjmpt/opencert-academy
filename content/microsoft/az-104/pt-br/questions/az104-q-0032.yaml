@@ -1,0 +1,16 @@
+id: az104-q-0032
+exam: az-104
+lang: pt-br
+scenario: "Um job de relatório roda em um contêiner por 20 minutos todas as noites, e não precisa de orquestração nem de escalonamento automático."
+question: "Qual serviço é o mais simples?"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Plano do Azure App Service" }
+  - { id: d, text: "Azure Container Instances" }
+explanation:
+  correct: "O Container Instances executa contêineres sob demanda, sem gerenciar servidores, com cobrança por segundo."
+  wrong:
+    a: "Exige gerenciar um cluster."
+    b: "São VMs para gerenciar."
+    c: "Destinado a aplicativos web."

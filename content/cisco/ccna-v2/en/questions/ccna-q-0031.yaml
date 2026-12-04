@@ -1,0 +1,31 @@
+id: ccna-q-0031
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer configures an IPv6 static route with a link-local next hop: ipv6 route ::/0 fe80::1. The route does not work."
+question: "What is missing?"
+options:
+  - { id: a, text: "The /64 prefix length on the next hop" }
+  - { id: b, text: "ipv6 enable on the loopback" }
+  - { id: c, text: "An administrative distance" }
+  - { id: d, text: "The exit interface, for example ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1" }
+answer: [d]
+explanation:
+  correct: "Link-local addresses are only unique per link, so the route must name the exit interface."
+  wrong:
+    a: "Next hops have no prefix length."
+    b: "Not required."
+    c: "Not required."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8200
+    title: "RFC 8200, IPv6 Specification (IETF)"
+    checked: 2026-11-22
+    expect: ["IPv6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

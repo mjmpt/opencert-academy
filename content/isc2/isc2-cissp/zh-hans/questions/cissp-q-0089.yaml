@@ -1,0 +1,16 @@
+id: cissp-q-0089
+exam: isc2-cissp
+lang: zh-hans
+scenario: "三十台本应完全相同的 Web 服务器，其 TLS 设置却各不相同。"
+question: "什么最能有效防止这种情况？"
+options:
+  - { id: a, text: "每年进行一次人工检查" }
+  - { id: b, text: "自动化配置管理，用于应用并强制执行基线" }
+  - { id: c, text: "让每位管理员自行选择设置" }
+  - { id: d, text: "禁用 TLS" }
+explanation:
+  correct: "自动化配置管理以基线为基础进行部署，并能检测和纠正配置漂移。"
+  wrong:
+    a: "速度慢且容易出错。"
+    c: "这正是造成配置漂移的原因。"
+    d: "这会取消保护。"

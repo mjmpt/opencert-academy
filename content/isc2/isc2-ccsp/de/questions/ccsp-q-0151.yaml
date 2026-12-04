@@ -1,0 +1,16 @@
+id: ccsp-q-0151
+exam: isc2-ccsp
+lang: de
+scenario: "Ein SLA verspricht 99,9 Prozent monatliche Verfügbarkeit für einen Monat mit 30 Tagen."
+question: "Wie viel Ausfallzeit pro Monat erlaubt das SLA ungefähr?"
+options:
+  - { id: a, text: "Etwa 4 Minuten" }
+  - { id: b, text: "Etwa 7 Stunden" }
+  - { id: c, text: "Etwa 43 Minuten" }
+  - { id: d, text: "Etwa 3 Tage" }
+explanation:
+  correct: "0,1 Prozent von 43.200 Minuten in 30 Tagen entsprechen etwa 43 Minuten."
+  wrong:
+    a: "Das entspricht eher 99,99 Prozent."
+    b: "Das entspricht eher 99 Prozent."
+    d: "Viel zu viel."

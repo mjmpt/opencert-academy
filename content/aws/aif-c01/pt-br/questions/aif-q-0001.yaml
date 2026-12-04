@@ -1,0 +1,16 @@
+id: aif-q-0001
+exam: aif-c01
+lang: pt-br
+scenario: "Um varejista tem um modelo que pontua 2 milhões de registros de clientes toda noite. Ninguém precisa dos resultados antes da manhã seguinte, e a empresa não quer um endpoint ligado o dia inteiro."
+question: "Qual opção de inferência se encaixa melhor?"
+options:
+  - { id: a, text: "Inferência em tempo real" }
+  - { id: b, text: "Inferência serverless" }
+  - { id: c, text: "Inferência em lote (batch transform)" }
+  - { id: d, text: "Inferência assíncrona" }
+explanation:
+  correct: "O batch transform pontua um conjunto inteiro offline sem endpoint permanente, o que se encaixa na pontuação noturna."
+  wrong:
+    a: "O tempo real mantém um endpoint ligado para requisições individuais de baixa latência."
+    b: "O serverless serve a tráfego intermitente de requisições, não a um grande conjunto offline."
+    d: "A inferência assíncrona ainda usa um endpoint e serve a requisições individuais grandes."

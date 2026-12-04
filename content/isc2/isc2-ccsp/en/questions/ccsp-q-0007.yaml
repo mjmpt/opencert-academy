@@ -1,0 +1,31 @@
+id: ccsp-q-0007
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulator asks where a person's data is stored. Copies exist in a database, a data lake, backups, logs and a partner system."
+question: "What should the company have maintained?"
+options:
+  - { id: a, text: "A data flow map covering all copies and parties" }
+  - { id: b, text: "A list of database servers only" }
+  - { id: c, text: "A firewall rule base" }
+  - { id: d, text: "A password policy" }
+answer: [a]
+explanation:
+  correct: "Data flow maps record sources, destinations, copies and parties."
+  wrong:
+    b: "Misses copies."
+    c: "Not a data inventory."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

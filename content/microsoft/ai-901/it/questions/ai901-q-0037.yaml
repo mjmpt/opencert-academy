@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: it
+scenario: "Un utente incolla in una chat un documento molto lungo e il modello ignora i primi capitoli."
+question: "Qual è il motivo più probabile?"
+options:
+  - { id: a, text: "L'input ha superato la finestra di contesto del modello, quindi il testo iniziale è stato tagliato" }
+  - { id: b, text: "Il modello era offline" }
+  - { id: c, text: "La temperatura era impostata a zero" }
+  - { id: d, text: "Il modello non ha embedding" }
+explanation:
+  correct: "La finestra di contesto limita il numero di token che il modello può considerare contemporaneamente."
+  wrong:
+    b: "Il modello ha risposto."
+    c: "Non elimina testo."
+    d: "Tutti i modelli li usano internamente."

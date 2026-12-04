@@ -1,0 +1,155 @@
+---
+id: dva-l-1.1b
+exam: dva-c02
+lang: ko
+title: "코드에서 AWS 호출하기: SDK, CLI, 재시도와 복원력"
+summary: "SDK와 CLI가 요청에 서명하고 전송하는 방식, 지수 백오프와 지터를 사용한 재시도 방식, 그리고 AWS와 외부 서비스를 호출할 때 복원력 있게 만드는 방법을 설명합니다."
+---
+
+## 시나리오
+
+팀의 가져오기 작업은 매일 밤 40,000개의 레코드를 Amazon DynamoDB에 복사합니다. 일주일에 두 번은 `ProvisionedThroughputExceededException` 오류와 함께 절반쯤에서 중단되고, 한 번은 파트너 가격 API가 응답을 멈춰서 한 시간 동안 멈춰 있었습니다. 이 작업은 AWS는 SDK로, 파트너는 일반 HTTP로 호출합니다. 이미 힘겨워하는 서비스를 더 몰아붙이지 않으면서, 두 호출 모두 짧은 실패를 견디도록 만들어야 합니다.
+
+## 알아야 할 핵심 내용
+
+### 모든 AWS 서비스는 HTTPS API입니다
+
+모든 AWS 서비스는 HTTPS API를 제공합니다. 요청은 작업 이름(`PutItem`, `SendMessage`)을 지정하고, 매개 변수를 담으며, Signature Version 4를 사용해 자격 증명으로 **서명**합니다. 그래야 서비스가 어떤 주체가 요청했는지 알 수 있습니다. 이 과정을 직접 구현하는 경우는 드뭅니다.
+
+- **AWS SDK**(Python boto3, JavaScript, Java, .NET, Go 등)는 API를 언어의 객체로 감싸고, 요청에 서명하며, 데이터를 직렬화하고, 재시도를 수행합니다.
+- **AWS CLI v2**는 같은 API를 기반으로 한 명령줄 도구입니다. `aws <service> <operation> --parameter value` 형식으로 사용합니다.
+- **인프라 도구**인 AWS SAM과 CloudFormation도 같은 API를 대신 호출합니다.
+
+이 도구들은 모두 **자격 증명 공급자 체인**이라는 고정된 순서에 따라 자격 증명을 찾습니다. 일반적인 체인은 먼저 코드에 명시된 설정을 확인하고, 다음으로 환경 변수, 공유 구성 및 자격 증명 파일, 웹 ID 또는 SSO, 마지막으로 컨테이너나 인스턴스 역할의 자격 증명 순으로 확인합니다. 순서는 SDK마다 조금씩 다릅니다. 그래서 AWS의 표준 원칙은 코드에 키를 넣지 않는 것입니다. 컴퓨팅 서비스에서는 SDK가 Lambda 함수, ECS 작업, EC2 인스턴스의 역할 자격 증명을 자동으로 찾습니다.
+
+### 구별해야 하는 오류
+
+| 분류 | 예시 | 재시도 여부 |
+|---|---|---|
+| 클라이언트 오류(4xx), 요청이 잘못됨 | `ValidationException`, `AccessDeniedException`, `ResourceNotFoundException` | 하지 않습니다. 요청을 고쳐야 합니다. |
+| 스로틀링 | `ThrottlingException`, `ProvisionedThroughputExceededException`, `TooManyRequestsException` | 백오프와 함께 재시도합니다. |
+| 서버 오류(5xx), 일시적 장애 | `InternalServerError`, `ServiceUnavailable` | 백오프와 함께 재시도합니다. |
+| 시간 초과와 연결 재설정 | 읽기 시간 초과, DNS 실패 | 호출을 반복해도 안전하면 재시도합니다. |
+
+절대 성공할 수 없는 요청(권한이 없는 경우)을 재시도하면 시간과 할당량만 낭비합니다.
+
+### 지수 백오프와 지터
+
+많은 클라이언트가 같은 순간에 재시도하면 모두 함께 서비스에 다시 몰립니다. **지수 백오프**는 실패할 때마다 기다리는 시간을 늘립니다(예: 100 ms, 200 ms, 400 ms, 800 ms). **지터**는 각 대기 시간에 무작위성을 더해 클라이언트들이 동시에 재시도하지 않도록 합니다. DynamoDB 문서는 스로틀링된 요청에 지수 백오프를 권장하며, AWS SDK는 이미 이를 자동으로 수행합니다. SDK의 재시도 동작에는 **최대 시도 횟수**, **재시도 모드**(예: `standard` 또는 `adaptive`), 시간 초과 설정이 있습니다. 일부 SDK의 `adaptive` 모드는 스로틀링을 감지하면 클라이언트 쪽 속도도 낮춥니다.
+
+코드를 바꾸지 않고도 이 값을 설정할 수 있습니다. 환경 변수나 공유 구성 파일을 사용하면 됩니다.
+
+```ini
+# ~/.aws/config
+[default]
+region = eu-west-1
+retry_mode = standard
+max_attempts = 5
+```
+
+단일 Python 클라이언트에 설정하는 예는 다음과 같습니다.
+
+```python
+import boto3
+from botocore.config import Config
+
+cfg = Config(
+    retries={"max_attempts": 6, "mode": "standard"},
+    connect_timeout=3,
+    read_timeout=10,
+)
+dynamodb = boto3.client("dynamodb", config=cfg)
+```
+
+**시간 초과**는 항상 설정해야 합니다. 시간 제한이 없는 호출은 아주 오래 멈춰 있으면서 스레드, 연결, 그리고 비용을 지불하는 Lambda 호출을 붙잡아 둘 수 있습니다.
+
+### 외부 서비스 호출의 복원력
+
+SDK는 AWS 호출을 대신 재시도합니다. 그 밖의 HTTP 의존성에는 같은 개념을 직접 적용해야 합니다.
+
+- **지수 백오프와 지터를 사용한 재시도**. 일시적 실패에만 적용하고, 최대 횟수는 작게 둡니다.
+- **연결과 읽기에 대한 시간 초과**.
+- **서킷 브레이커**. 연속으로 일정 횟수 실패하면 브레이커가 "열리고", 쿨다운 기간 동안 호출은 즉시 실패합니다. 이렇게 하면 내 스레드와 실패 중인 서비스를 모두 보호할 수 있습니다. 쿨다운이 끝나면 시험 호출 한 번을 보내고(반열림 상태), 성공하면 다시 닫힙니다.
+- **멱등성**. 재시도 때문에 카드 결제나 주문이 두 번 생기면 안 됩니다. 수신 측이 반복 요청을 무시하는 데 사용하는 멱등성 키를 보내거나, 조건부 쓰기를 사용해야 합니다.
+- **대체 수단**. 의존성이 다운되면 캐시된 데이터나 기본값을 제공하고, 지금 처리할 수 없는 작업은 큐에 넣습니다.
+- **데드레터 처리**. 재시도 횟수를 모두 쓴 실패는 사람이나 작업이 확인할 수 있는 곳으로 보냅니다.
+
+### 페이지네이션과 배치 처리
+
+목록 조회와 스캔 작업은 결과를 페이지 단위로 반환합니다. 응답에는 다음 페이지를 위한 연속 토큰(`NextToken`, `LastEvaluatedKey`, `NextContinuationToken`)이 포함될 수 있습니다. 이를 무시하는 반복문은 첫 페이지만 조용히 처리합니다. SDK는 페이지네이터를 제공합니다. `BatchWriteItem`(최대 25개 항목)이나 SQS `SendMessageBatch`(최대 10개 메시지) 같은 배치 작업은 왕복 횟수를 줄여 주지만, **일부만 실패할 수** 있습니다. 응답에 처리되지 않은 항목이 나열되므로, 그 항목만 다시 재시도해야 합니다.
+
+## 실무 작동 방식
+
+매일 밤 실행되는 가져오기 작업을 세 단계로 고칩니다.
+
+1. **스로틀링은 SDK가 재시도하게 합니다.** `max_attempts`를 늘리고 `standard` 모드를 사용합니다. 그 뒤에도 DynamoDB가 계속 스로틀링한다면, 진짜 해결책은 재시도를 늘리는 것이 아니라 용량입니다(DynamoDB 관련 강의를 참고하십시오).
+2. **배치의 부분 실패를 처리합니다.** `BatchWriteItem`은 `UnprocessedItems`를 반환할 수 있습니다. 목록이 빌 때까지 백오프를 두고 반복합니다.
+
+```python
+import random
+import time
+
+def write_all(client, table, items):
+    request = {table: [{"PutRequest": {"Item": i}} for i in items]}
+    delay = 0.1
+    while request:
+        resp = client.batch_write_item(RequestItems=request)
+        request = resp.get("UnprocessedItems") or {}
+        if request:
+            time.sleep(delay + random.uniform(0, delay))  # jitter
+            delay = min(delay * 2, 5)                      # exponential, capped
+```
+
+3. **파트너 호출을 보호합니다.** HTTP 요청을 시간 초과, 제한된 재시도, 서킷 브레이커로 감쌉니다. 최소한의 브레이커는 실패 카운터와 타임스탬프만 있으면 됩니다.
+
+```python
+import time
+import requests
+
+class Breaker:
+    def __init__(self, limit=5, cooldown=30):
+        self.limit, self.cooldown = limit, cooldown
+        self.failures, self.opened_at = 0, 0.0
+
+    def call(self, url):
+        if self.failures >= self.limit and time.time() - self.opened_at < self.cooldown:
+            raise RuntimeError("circuit open: skipping call")
+        try:
+            r = requests.get(url, timeout=(3, 10))
+            r.raise_for_status()
+            self.failures = 0
+            return r.json()
+        except requests.RequestException:
+            self.failures += 1
+            self.opened_at = time.time()
+            raise
+```
+
+서킷이 열려 있으면 작업은 기다리지 않고 레코드를 "나중에 재시도" 큐에 넣습니다. 가져오기는 끝나고, 실패한 가격 정보는 다음 날 아침 처리됩니다.
+
+스크립트에서 "access denied" 문제를 디버깅할 때 CLI가 어떤 자격 증명을 사용하는지 확인하려면 `aws sts get-caller-identity`를 실행합니다. 계정과, SDK 체인이 찾은 주체의 ARN을 출력하므로, 작업이 의도한 역할로 실행되는지 가장 빠르게 확인할 수 있습니다.
+
+## 흔한 실수
+
+- **모든 오류를 재시도하는 것.** `AccessDeniedException`과 `ValidationException`은 다시 시도해도 계속 실패합니다. 스로틀링, 5xx, 네트워크 오류에만 재시도해야 합니다.
+- **백오프 없이 재시도하는 것.** 촘촘한 재시도 반복문은 모든 클라이언트가 한꺼번에 서비스를 두드리게 만들어, 짧은 지연을 장애로 바꿉니다.
+- **시간 초과를 설정하지 않는 것.** 멈춘 의존성은 Lambda를 전체 제한 시간 동안 붙잡아 두고, 그 대기 시간에 대한 비용이 청구됩니다.
+- **`UnprocessedItems`나 페이지네이션 토큰을 무시하는 것.** 데이터가 빠진 채로 작업은 성공이라고 보고합니다.
+- **코드나 컨테이너 이미지에 액세스 키를 하드코딩하는 것.** 역할과 자격 증명 체인을 사용하고, 로컬 키는 `~/.aws/credentials` 프로필에 보관해야 합니다.
+- **멱등하지 않은 호출을 무턱대고 재시도하는 것.** 재시도된 "카드 결제"는 두 번 결제될 수 있습니다. 멱등성 키를 사용해야 합니다.
+
+## 시험 핵심 포인트
+
+- 스로틀링에는 지터를 포함한 지수 백오프를 선택하고, SDK가 기본적으로 이미 재시도한다는 점을 알고 있어야 합니다.
+- 재시도해야 하는 오류(스로틀링, 5xx)와 고쳐야 하는 오류(4xx 권한 및 검증 오류)를 구별합니다.
+- 실패하는 외부 의존성의 패턴으로 서킷 브레이커를, 계속 실패하는 작업의 패턴으로 데드레터 큐를 알아봅니다.
+- 자격 증명 공급자 체인을 설명하고, 역할이 내장된 키보다 나은 이유를 설명합니다.
+- 코드에서 페이지네이션과 배치의 부분 실패를 올바르게 처리합니다.
+
+## 요약
+
+- SDK와 CLI는 API 호출에 서명하고, 공급자 체인을 통해 자격 증명을 찾습니다.
+- 스로틀링과 일시적 오류는 지수 백오프와 지터로 재시도합니다. 권한 및 검증 오류는 재시도하지 않습니다.
+- 모든 클라이언트에 시간 초과와 최대 시도 횟수를 설정합니다.
+- 외부 호출에는 서킷 브레이커, 대체 수단, 멱등성 키를 사용합니다.
+- 페이지네이션 토큰과 배치 호출의 `UnprocessedItems`를 반복해서 처리합니다.

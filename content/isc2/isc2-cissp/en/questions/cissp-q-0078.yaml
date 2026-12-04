@@ -1,0 +1,31 @@
+id: cissp-q-0078
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script logs in to the web shop every five minutes, adds an item to the cart and checks out with a test card, alerting if any step fails."
+question: "What is this?"
+options:
+  - { id: a, text: "Real user monitoring" }
+  - { id: b, text: "Fuzzing" }
+  - { id: c, text: "A synthetic transaction" }
+  - { id: d, text: "A penetration test" }
+answer: [c]
+explanation:
+  correct: "Synthetic transactions are scripted actions that test function and availability proactively."
+  wrong:
+    a: "That observes real users passively."
+    b: "That sends random input."
+    d: "Not an attack."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

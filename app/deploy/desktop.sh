@@ -1,0 +1,81 @@
+#!/bin/sh
+# Builds the offline desktop packages of OpenCert Academy: one archive per
+# operating system and CPU, each holding the oca binary, the course content,
+# the exam data, the licenses and a start script. Pure Go (no cgo), so every
+# target builds from one Linux or macOS machine.
+#
+#   sh app/deploy/desktop.sh            all targets
+#   VERSION=1.0.0 sh app/deploy/desktop.sh
+#
+# Output: app/dist/desktop/OpenCertAcademy-<version>-<os>-<cpu>.zip|.tar.gz
+# and SHA256SUMS. Windows gets a .zip; macOS and Linux get .tar.gz, which keeps
+# the executable bit.
+set -eu
+export PATH=/usr/local/go/bin:$PATH
+cd "$(dirname "$0")/../.."
+ROOT=$(pwd)
+VERSION=${VERSION:-$(date -u +%Y.%m.%d)}
+OUT="$ROOT/app/dist/desktop"
+TARGETS=${TARGETS:-"windows/amd64 windows/arm64 darwin/arm64 darwin/amd64 linux/amd64 linux/arm64"}
+
+rm -rf "$OUT"
+mkdir -p "$OUT/stage"
+
+for target in $TARGETS; do
+	os=${target%/*}
+	arch=${target#*/}
+	case $os in
+	windows) label=windows exe=OpenCertAcademy.exe ;;
+	darwin) label=macos exe=opencert-academy ;;
+	linux) label=linux exe=opencert-academy ;;
+	*) echo "unknown OS $os" >&2; exit 1 ;;
+	esac
+	case $arch in
+	amd64) cpu=x64 ;;
+	arm64) cpu=arm64 ;;
+	*) echo "unknown CPU $arch" >&2; exit 1 ;;
+	esac
+	name="OpenCertAcademy-$VERSION-$label-$cpu"
+	dir="$OUT/stage/$name/OpenCertAcademy"
+	mkdir -p "$dir/data"
+	echo "building $name"
+	(cd app && CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$dir/$exe" ./cmd/oca)
+
+	# Only what the app reads: the registry, the exam files, the paths and the
+	# content tree (lesson and question templates excluded).
+	cp data/exam-registry.yaml data/paths.yaml "$dir/data/"
+	cp -R data/exams "$dir/data/"
+	mkdir -p "$dir/content"
+	for d in content/*/; do
+		case $(basename "$d") in _*) continue ;; esac
+		cp -R "$d" "$dir/content/"
+	done
+	cp LICENSE "$dir/LICENSE.txt"
+	cp content/LICENSE "$dir/CONTENT-LICENSE.txt"
+	cp app/deploy/desktop/README.txt "$dir/README.txt"
+
+	case $os in
+	windows)
+		(cd "$OUT/stage/$name" && python3 -m zipfile -c "$OUT/$name.zip" OpenCertAcademy/)
+		;;
+	darwin)
+		cp app/deploy/desktop/start.sh "$dir/Start OpenCert Academy.command"
+		chmod 755 "$dir/$exe" "$dir/Start OpenCert Academy.command"
+		tar -C "$OUT/stage/$name" -czf "$OUT/$name.tar.gz" OpenCertAcademy
+		;;
+	linux)
+		cp app/deploy/desktop/start.sh "$dir/start.sh"
+		chmod 755 "$dir/$exe" "$dir/start.sh"
+		tar -C "$OUT/stage/$name" -czf "$OUT/$name.tar.gz" OpenCertAcademy
+		;;
+	esac
+done
+
+rm -rf "$OUT/stage"
+cd "$OUT"
+if command -v sha256sum >/dev/null; then
+	sha256sum OpenCertAcademy-* >SHA256SUMS
+else
+	shasum -a 256 OpenCertAcademy-* >SHA256SUMS
+fi
+ls -l

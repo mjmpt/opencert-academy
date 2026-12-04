@@ -1,0 +1,31 @@
+id: az305-q-0045
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function handles blob uploads, must reach a storage account through a private endpoint and should scale to zero."
+question: "Which hosting plan fits?"
+options:
+  - { id: a, text: "Consumption plan" }
+  - { id: b, text: "Flex Consumption plan" }
+  - { id: c, text: "A dedicated App Service plan at minimum size" }
+  - { id: d, text: "Container Instances" }
+answer: [b]
+explanation:
+  correct: "Flex Consumption supports VNet integration and event-driven scale including to zero."
+  wrong:
+    a: "No VNet integration."
+    c: "Does not scale to zero."
+    d: "Not a Functions hosting plan."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+    title: "Azure Functions hosting options (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["premium"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

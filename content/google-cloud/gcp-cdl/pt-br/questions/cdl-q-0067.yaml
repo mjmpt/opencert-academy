@@ -1,0 +1,16 @@
+id: cdl-q-0067
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um job de analytics precisa processar dados de saúde de modo que os dados continuem criptografados mesmo enquanto estão na memória."
+question: "Qual recurso do Google Cloud serve?"
+options:
+  - { id: a, text: "Criptografia em repouso padrão" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Cloud CDN" }
+explanation:
+  correct: "O Confidential Computing protege dados em uso, mantendo-os criptografados enquanto são processados."
+  wrong:
+    a: "Protege dados armazenados, não dados sendo processados."
+    c: "Protege dados em trânsito entre redes."
+    d: "Faz cache de conteúdo; não é um controle de criptografia."

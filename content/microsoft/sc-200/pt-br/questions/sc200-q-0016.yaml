@@ -1,0 +1,16 @@
+id: sc200-q-0016
+exam: sc-200
+lang: pt-br
+scenario: "Controladores de domínio devem enviar apenas IDs de eventos de segurança selecionados para o Sentinel, para controlar o custo."
+question: "Qual método se encaixa?"
+options:
+  - { id: a, text: "O agente legado do Log Analytics com todos os eventos" }
+  - { id: b, text: "Eventos de segurança do Windows via AMA, com uma regra de coleta de dados que filtra IDs de eventos com XPath" }
+  - { id: c, text: "Conector de logs de atividade do Azure" }
+  - { id: d, text: "Syslog via AMA" }
+explanation:
+  correct: "O conector AMA usa regras de coleta de dados, que podem selecionar eventos específicos com consultas XPath."
+  wrong:
+    a: "Agente aposentado e sem filtragem refinada."
+    c: "Coleta a atividade do plano de controle do Azure, e não eventos do Windows."
+    d: "Serve para syslog do Linux."

@@ -1,0 +1,16 @@
+id: aplus-q-0101
+exam: aplus
+lang: de
+scenario: "Ein Büro-PC kann die freigegebenen Ordner anderer PCs im Netzwerk nicht sehen. Das Netzwerkprofil steht auf Öffentlich."
+question: "Was sollten Sie ändern?"
+options:
+  - { id: a, text: "WLAN ausschalten" }
+  - { id: b, text: "Eine neue Netzwerkkarte (NIC) installieren" }
+  - { id: c, text: "Das Netzwerkprofil auf Privat stellen (oder die Domänenerkennung korrigieren)" }
+  - { id: d, text: "Eine getaktete Verbindung aktivieren" }
+explanation:
+  correct: "Öffentliche Profile schalten die Netzwerkerkennung und Freigabe aus."
+  wrong:
+    a: "Unzusammenhängend."
+    b: "Nicht erforderlich."
+    d: "Schränkt nur den Datenverkehr ein."

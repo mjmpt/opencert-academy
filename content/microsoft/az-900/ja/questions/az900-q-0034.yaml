@@ -1,0 +1,16 @@
+id: az900-q-0034
+exam: az-900
+lang: ja
+scenario: "開発者は、顧客向け Web アプリの応答時間、障害発生率、低速なデータベース呼び出しを確認し、どのページで最も頻繁に障害が発生しているかを追跡したいと考えています。"
+question: "Azure Monitor のどの機能が最も適していますか。"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: "Application Insights は、リクエスト率、応答時間、障害発生率、データベース呼び出しなどの依存関係、例外などのアプリケーションのパフォーマンスを監視します。"
+  wrong:
+    b: "Service Health は Azure プラットフォームのインシデントやメンテナンスを報告しますが、アプリの動作は報告しません。"
+    c: "Advisor は構成の推奨事項を提供し、リクエスト レベルのテレメトリは提供しません。"
+    d: "Resource Health は Azure リソースが利用可能かどうかを示し、アプリのどのページが失敗するかは示しません。"

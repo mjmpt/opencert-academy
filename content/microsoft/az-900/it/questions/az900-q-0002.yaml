@@ -1,0 +1,17 @@
+id: az900-q-0002
+exam: az-900
+lang: it
+scenario: "Un studio legale sostituisce il proprio server di posta locale con Microsoft 365, un'offerta di software as a service (SaaS). Il socio amministratore chiede quali doveri rimangono a carico dello studio dopo il trasferimento."
+question: "Quali due responsabilità rimangono allo studio legale? Scegli due opzioni."
+options:
+  - { id: a, text: "La sicurezza fisica del datacenter" }
+  - { id: b, text: "Le informazioni e i dati memorizzati nel servizio" }
+  - { id: c, text: "Gli account utente e le identità" }
+  - { id: d, text: "L'applicazione delle patch al sistema operativo del server di posta" }
+  - { id: e, text: "La manutenzione degli switch di rete" }
+explanation:
+  correct: "Indipendentemente dal tipo di servizio, il cliente mantiene sempre la responsabilità delle informazioni e dei dati, dei dispositivi e degli account e delle identità."
+  wrong:
+    a: La sicurezza fisica del datacenter è sempre compito di Microsoft.
+    d: Nel SaaS il fornitore gestisce e aggiorna il sistema operativo.
+    e: L'hardware di rete nel datacenter appartiene al fornitore.

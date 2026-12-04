@@ -1,0 +1,19 @@
+id: az900-q-0043
+exam: az-900
+lang: id
+scenario: >
+  Divisi riset dan divisi penjualan sebuah perusahaan sama-sama menggunakan Azure. Setiap divisi memiliki anggarannya sendiri dan harus menerima faktur (invoice) sendiri. Masing-masing juga menginginkan administrator sendiri, tanpa akses ke sumber daya divisi lain.
+question: >
+  Apa cara paling sederhana untuk memisahkan penagihan dan akses antara kedua divisi tersebut?
+options:
+  - { id: a, text: "Membuat langganan (subscription) terpisah untuk setiap divisi" }
+  - { id: b, text: "Membuat satu resource group per divisi dalam langganan bersama" }
+  - { id: c, text: "Menyebarkan setiap divisi di region yang berbeda" }
+  - { id: d, text: "Menerapkan tag yang berbeda ke sumber daya setiap divisi" }
+explanation:
+  correct: >
+    Langganan adalah batas penagihan sekaligus batas kontrol akses. Langganan terpisah memberi setiap divisi faktur sendiri dan administrator mereka sendiri.
+  wrong:
+    b: Resource groups membantu dengan akses, tetapi biaya tetap mendarat pada satu faktur langganan.
+    c: Region adalah lokasi fisik. Region tidak membuat faktur terpisah atau batas akses.
+    d: Tags dapat memisahkan laporan biaya, tetapi tidak membuat faktur terpisah atau memblokir akses.

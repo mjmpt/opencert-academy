@@ -1,0 +1,16 @@
+id: ace-q-0024
+exam: gcp-ace
+lang: es
+scenario: "Antes de aplicar parches a una VM de base de datos, el ingeniero quiere una copia de seguridad rápida de su disco persistente."
+question: "¿Qué debe crearse?"
+options:
+  - { id: a, text: "Una instantánea del disco" }
+  - { id: b, text: "Un rol personalizado" }
+  - { id: c, text: "Una nueva VPC" }
+  - { id: d, text: "Un receptor de registros" }
+explanation:
+  correct: "Las instantáneas respaldan discos persistentes y se pueden restaurar en discos nuevos."
+  wrong:
+    b: "Los roles controlan el acceso."
+    c: "No tiene relación."
+    d: "Los registros no son copias de disco."

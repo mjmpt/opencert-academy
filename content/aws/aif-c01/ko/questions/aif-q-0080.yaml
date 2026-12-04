@@ -1,0 +1,16 @@
+id: aif-q-0080
+exam: aif-c01
+lang: ko
+scenario: "회사는 Amazon Bedrock에서 파운데이션 모델을 자체 데이터로 미세 조정하고, 그 위에 앱을 만듭니다. 거버넌스 팀은 이 솔루션을 Generative AI Security Scoping Matrix로 분류하려고 합니다."
+question: "어떤 범위가 적용됩니까?"
+options:
+  - { id: a, text: "소비자 앱" }
+  - { id: b, text: "미세 조정 모델" }
+  - { id: c, text: "기업용 앱" }
+  - { id: d, text: "자체 학습 모델" }
+explanation:
+  correct: "기존 FM을 자체 데이터로 맞춤 설정하면 솔루션은 미세 조정 모델 범위에 놓입니다. 이 범위에서는 학습 데이터와 맞춤 모델에 대한 책임이 추가됩니다."
+  wrong:
+    a: "공개 GenAI 서비스를 사용하는 경우입니다."
+    c: "GenAI 기능이 있는 제3자 업무 앱을 사용하는 경우입니다."
+    d: "모델을 처음부터 학습시키는 경우입니다."

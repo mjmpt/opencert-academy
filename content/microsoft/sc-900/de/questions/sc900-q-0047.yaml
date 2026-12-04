@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: de
+scenario: "Ein Einkaufsteam benötigt den aktuellen SOC 2-Bericht von Microsoft für Microsoft 365, um es als Anbieter zu genehmigen."
+question: "Wo sollte das Einkaufsteam danach suchen?"
+options:
+  - { id: a, text: "Im Microsoft Service Trust Portal" }
+  - { id: b, text: "In Microsoft Sentinel" }
+  - { id: c, text: "In Defender for Cloud Apps" }
+  - { id: d, text: "In Azure Bastion" }
+explanation:
+  correct: "Das Service Trust Portal veröffentlicht Microsofts Prüfberichte und Zertifizierungen."
+  wrong:
+    b: "Ein SIEM."
+    c: "Ein CASB."
+    d: "Sicherer VM-Zugriff."

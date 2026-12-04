@@ -1,0 +1,31 @@
+id: dva-q-0024
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cache in front of a product database must return data that is never stale after an update, and writes are infrequent."
+question: "Which caching strategy fits?"
+options:
+  - { id: a, text: "Lazy loading with a long TTL only" }
+  - { id: b, text: "No cache" }
+  - { id: c, text: "Cache only on read misses and never invalidate" }
+  - { id: d, text: "Write-through: update the cache whenever the database is written" }
+answer: [d]
+explanation:
+  correct: "Write-through keeps the cache in step with each write, which suits infrequent writes and a no-stale-data rule."
+  wrong:
+    a: "Data can be stale until the TTL ends."
+    b: "Fresh but loses the performance benefit."
+    c: "Stale data after updates."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+    title: "Caching strategies (ElastiCache)"
+    checked: 2026-11-24
+    expect: ["write-through", "lazy loading"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

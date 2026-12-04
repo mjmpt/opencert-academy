@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: it
+scenario: "Un team di sviluppo vuole caricare il codice della propria applicazione web e far sì che AWS predisponga le istanze, il load balancer e la scalabilità, potendo comunque vedere queste risorse."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk distribuisce e gestisce la piattaforma per il codice caricato, incluse la capacità, il bilanciamento del carico e la scalabilità."
+  wrong:
+    a: "CloudTrail registra l'attività delle API."
+    c: "EKS esegue Kubernetes; il team dovrebbe gestire i carichi di lavoro del cluster."
+    d: "Batch esegue job di calcolo batch."

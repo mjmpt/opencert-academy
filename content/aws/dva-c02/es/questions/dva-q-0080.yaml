@@ -1,0 +1,17 @@
+id: dva-q-0080
+exam: dva-c02
+lang: es
+scenario: "Un desarrollador escribe un cliente para una API de terceros que a veces devuelve errores 503. El cliente se invoca desde una función Lambda con un timeout de 10 segundos."
+question: "¿Qué dos prácticas hacen más resiliente al cliente? (Elija dos.)"
+options:
+  - { id: a, text: "Reintentar con backoff exponencial y jitter, con un número limitado de intentos" }
+  - { id: b, text: "Reintentar de inmediato e indefinidamente hasta tener éxito" }
+  - { id: c, text: "Definir el timeout del cliente HTTP por debajo del timeout de la función" }
+  - { id: d, text: "Aumentar el timeout de la función a 15 minutos" }
+  - { id: e, text: "Desactivar TLS para acelerar las llamadas" }
+explanation:
+  correct: "Los reintentos acotados con backoff manejan los errores transitorios, y un timeout del cliente menor que el de la función deja tiempo para fallar de forma limpia."
+  wrong:
+    b: "Agota el timeout de la función y aumenta la carga."
+    d: "Oculta el problema y hace que los usuarios esperen."
+    e: "Es inseguro y no tiene relación con los errores 503."

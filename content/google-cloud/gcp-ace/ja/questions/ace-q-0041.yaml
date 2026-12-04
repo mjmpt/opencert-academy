@@ -1,0 +1,16 @@
+id: ace-q-0041
+exam: gcp-ace
+lang: ja
+scenario: "GitHub Actions パイプラインが、シークレットとして保存されたダウンロード済みのサービス アカウント キーを使って Google Cloud にデプロイしています。"
+question: "推奨されるキーレスの代替手段は何ですか。"
+options:
+  - { id: a, text: "プライベート リポジトリにキーを保存する" }
+  - { id: b, text: "ユーザー アカウントのパスワードを使う" }
+  - { id: c, text: "キーを毎月ローテーションする" }
+  - { id: d, text: "GitHub OIDC プロバイダーを使用した Workload Identity Federation" }
+explanation:
+  correct: "Workload Identity Federation により、外部ワークロードは自身のトークンを有効期間の短い Google Cloud 認証情報と交換できます。"
+  wrong:
+    a: "依然として長期有効なキーが残ります。"
+    b: "個人の認証情報でパイプラインを実行すべきではありません。"
+    c: "リスクは軽減されますが、根本的には解消されません。"

@@ -1,0 +1,31 @@
+id: ace-q-0043
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Cloud Run service needs to read from one Cloud Storage bucket and nothing else."
+question: "How should its identity be set up?"
+options:
+  - { id: a, text: "Use the default compute service account" }
+  - { id: b, text: "Embed a service account key in the container" }
+  - { id: c, text: "Create a dedicated service account with read access to that bucket and deploy the service with it" }
+  - { id: d, text: "Grant the Editor role to allUsers" }
+answer: [c]
+explanation:
+  correct: "A dedicated, least-privilege service account attached to the service gets short-lived credentials automatically."
+  wrong:
+    a: "Often has broad permissions."
+    b: "Keys in images can leak."
+    d: "Exposes everything."
+sources:
+  - url: https://cloud.google.com/iam/docs/best-practices-service-accounts
+    title: "Best practices for using service accounts securely"
+    checked: 2026-11-22
+    expect: ["service account keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

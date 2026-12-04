@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: zh-hans
+scenario: "财务部门需要按成本中心生成成本报告，并且每个资源都必须带有 CostCenter 标记。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "要求各团队添加标记" }
+  - { id: b, text: "资源锁" }
+  - { id: c, text: "一个要求或继承 CostCenter 标记的 Azure Policy，并按标记对成本分析进行分组" }
+  - { id: d, text: "仅为每个成本中心设置一个单独的订阅" }
+explanation:
+  correct: "Azure Policy 可以拒绝没有标记的资源，或从资源组继承标记，而成本管理可以按标记对成本进行分组。"
+  wrong:
+    a: "无法强制执行。"
+    b: "防止删除，而不是防止缺少标记。"
+    d: "可以实现，但无法在资源上强制执行标记。"

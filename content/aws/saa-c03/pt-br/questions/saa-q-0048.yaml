@@ -1,0 +1,16 @@
+id: saa-q-0048
+exam: saa-c03
+lang: pt-br
+scenario: "Uma política do IAM permite s3:DeleteObject, mas uma SCP da conta nega essa ação."
+question: "Qual é o resultado para um usuário dessa conta?"
+options:
+  - { id: a, text: "Permitido, porque a política do IAM permite" }
+  - { id: b, text: "Permitido apenas para o usuário root" }
+  - { id: c, text: "Depende da Região do bucket" }
+  - { id: d, text: "Negado" }
+explanation:
+  correct: "Uma negação explícita, inclusive uma definida em uma SCP, vence as permissões de Allow."
+  wrong:
+    a: "As SCPs definem o máximo de permissões."
+    b: "As SCPs também restringem o usuário root da conta-membro."
+    c: "Não é relevante."

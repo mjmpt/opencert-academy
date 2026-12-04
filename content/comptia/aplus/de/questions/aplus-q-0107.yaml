@@ -1,0 +1,16 @@
+id: aplus-q-0107
+exam: aplus
+lang: de
+scenario: "Ein Android-Tablet erhält keine Sicherheitsupdates mehr."
+question: "Was bedeutet dies?"
+options:
+  - { id: a, text: "Es ist vollständig geschützt" }
+  - { id: b, text: "Google wird es direkt patchen" }
+  - { id: c, text: "Installieren Sie ein Antivirenprogramm als Ersatz für Updates" }
+  - { id: d, text: "Das Support-Ende ist erreicht und das Gerät sollte ersetzt werden" }
+explanation:
+  correct: "Geräte außerhalb des Unterstützungszeitraums des Herstellers erhalten keine Sicherheitsupdates mehr."
+  wrong:
+    a: "Wird nicht mehr gepatcht."
+    b: "Der Hersteller steuert die Updates."
+    c: "Behebt keine Betriebssystem-Schwachstellen."

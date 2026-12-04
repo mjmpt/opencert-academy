@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司拥有按物理 CPU 插槽数计费的数据库许可证，并希望在迁移到 AWS 后继续使用这些许可证。"
+question: "哪个 EC2 选项允许其查看并使用物理插槽和核心？"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Dedicated Hosts 为您提供具有插槽和核心可见性的物理服务器，这通常是与硬件绑定的自带许可证（BYOL）条款所要求的。"
+  wrong:
+    a: "Spot Instances 是共享的空闲容量，AWS 可以随时收回。"
+    b: "Savings Plans 是一种定价承诺，而不是硬件放置选项。"
+    d: "Capacity Reservations 仅预留容量，不提供插槽级别的控制。"

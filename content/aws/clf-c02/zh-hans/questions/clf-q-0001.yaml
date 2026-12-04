@@ -1,0 +1,16 @@
+id: clf-q-0001
+exam: clf-c02
+lang: zh-hans
+scenario: "一家零售商每四年购买一次足够应对假日高峰的服务器。在一年中的大部分时间里，这些服务器的负载仅为 15%。"
+question: "云计算的哪项优势最直接地解决了这种浪费？"
+options:
+  - { id: a, text: "几分钟内实现全球部署（Go global in minutes）" }
+  - { id: b, text: "受益于巨大的规模经济（Benefit from massive economies of scale）" }
+  - { id: c, text: "停止猜测容量（Stop guessing capacity）" }
+  - { id: d, text: "停止在运行和维护数据中心上花钱（Stop spending money running and maintaining data centers）" }
+explanation:
+  correct: "为峰值购买资源却让容量闲置，正是\"停止猜测容量（Stop guessing capacity）\"所描述的问题。在 AWS 上，该零售商可以在假日期间增加容量，并在之后移除。"
+  wrong:
+    a: "全球覆盖是指在更多地区部署资源，而不是解决闲置容量问题。"
+    b: "规模经济降低了 AWS 的单价，但本身不会阻止零售商过度购买。"
+    d: "这项优势关注的是数据中心运维工作，而不是按峰值规划容量。"

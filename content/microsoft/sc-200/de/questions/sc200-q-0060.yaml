@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: de
+scenario: "Ein Hunter möchte mit Python-Bibliotheken Anmeldedaten gruppieren und IPs anreichern. Das geht über das hinaus, was KQL allein leisten kann."
+question: "Welche Sentinel-Funktion passt?"
+options:
+  - { id: a, text: "Arbeitsmappen" }
+  - { id: b, text: "Automatisierungsregeln" }
+  - { id: c, text: "Watchlists" }
+  - { id: d, text: "Jupyter-Notebooks" }
+explanation:
+  correct: "Sentinel-Notebooks führen Python mit Bibliotheken wie MSTICPy auf Sentinel-Daten aus, für fortgeschrittenes Hunting und Analysen."
+  wrong:
+    a: "Visualisierung mit KQL."
+    b: "Bearbeitung von Vorfällen."
+    c: "Referenzdaten."

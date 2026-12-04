@@ -1,0 +1,31 @@
+id: cysa-q-0071
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An external scan of the company's web application is planned against production."
+question: "What must be in place first?"
+options:
+  - { id: a, text: "A new firewall" }
+  - { id: b, text: "A larger server" }
+  - { id: c, text: "Disabling all logging" }
+  - { id: d, text: "Written authorization, defined scope and timing agreed with the owners" }
+answer: [d]
+explanation:
+  correct: "Testing needs authorization and rules of engagement."
+  wrong:
+    a: "Not a prerequisite."
+    b: "Not a prerequisite."
+    c: "Wrong."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115 Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-24
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

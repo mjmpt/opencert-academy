@@ -1,0 +1,31 @@
+id: ccsp-q-0124
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical OS patch is released. The application runs on 40 VMs behind a load balancer."
+question: "Which patching approach balances risk and availability?"
+options:
+  - { id: a, text: "Patch all 40 at once in production" }
+  - { id: b, text: "Test in staging, then roll out in batches behind the load balancer with rollback ready" }
+  - { id: c, text: "Wait for the next annual maintenance window" }
+  - { id: d, text: "Skip patching because the VMs are behind a load balancer" }
+answer: [b]
+explanation:
+  correct: "Staged, rolling deployment keeps service available and limits the impact of a faulty patch."
+  wrong:
+    a: "A bad patch would take everything down."
+    c: "Too long for a critical flaw."
+    d: "Still exploitable."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

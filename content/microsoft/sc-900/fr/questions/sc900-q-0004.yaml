@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: fr
+scenario: "Une réglementation exige que les données personnelles collectées dans un pays soient soumises aux lois de ce pays, où qu'elles soient traitées."
+question: "Quel concept cela décrit-il ?"
+options:
+  - { id: a, text: "Résidence des données" }
+  - { id: b, text: "Souveraineté des données" }
+  - { id: c, text: "Classification des données" }
+  - { id: d, text: "Défense en profondeur" }
+explanation:
+  correct: "La souveraineté des données signifie que les données sont soumises aux lois du pays dans lequel elles sont collectées ou stockées."
+  wrong:
+    a: "La résidence désigne l'endroit où les données sont physiquement stockées."
+    c: "Cela consiste à étiqueter les données selon leur sensibilité."
+    d: "Une approche de sécurité par couches."

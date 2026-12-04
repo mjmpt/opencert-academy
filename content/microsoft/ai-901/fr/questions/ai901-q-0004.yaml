@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: fr
+scenario: "Un assistant vocal uniquement fonctionne bien pour la plupart des utilisateurs, mais il est inutilisable pour les clients sourds."
+question: "Quel principe l'équipe de conception doit-elle traiter ?"
+options:
+  - { id: a, text: "Équité" }
+  - { id: b, text: "Transparence" }
+  - { id: c, text: "Confidentialité et sécurité" }
+  - { id: d, text: "Inclusion" }
+explanation:
+  correct: "L'inclusion signifie concevoir un système utilisable par des personnes de toutes capacités, par exemple grâce à des alternatives textuelles."
+  wrong:
+    a: "L'équité concerne des résultats inégaux pour des personnes comparables."
+    b: "Cela concerne la compréhension du système."
+    c: "Cela concerne la protection des données."

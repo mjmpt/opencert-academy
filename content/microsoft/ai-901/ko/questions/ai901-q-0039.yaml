@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: ko
+scenario: "배포된 채팅 모델의 답변이 문장 중간에 자주 끊깁니다."
+question: "어떤 매개변수를 확인해야 합니까?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "최대 출력 토큰 수" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "최대 토큰 한도에 도달하면 생성이 멈춥니다."
+  wrong:
+    a: "무작위성을 제어합니다."
+    c: "반복을 줄입니다."
+    d: "토큰 선택을 제어합니다."

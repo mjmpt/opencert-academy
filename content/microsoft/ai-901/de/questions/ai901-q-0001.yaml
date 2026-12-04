@@ -1,0 +1,16 @@
+id: ai901-q-0001
+exam: ai-901
+lang: de
+scenario: "Ein Modell zur Kreditgenehmigung bewilligt Anträge aus einem bestimmten Postleitzahlenbezirk deutlich seltener als Anträge vergleichbarer Antragsteller aus anderen Bezirken."
+question: "Welches Prinzip für verantwortungsvolle KI ist am stärksten gefährdet?"
+options:
+  - { id: a, text: "Transparenz" }
+  - { id: b, text: "Fairness" }
+  - { id: c, text: "Inklusivität" }
+  - { id: d, text: "Zuverlässigkeit und Sicherheit" }
+explanation:
+  correct: "Fairness bedeutet, dass vergleichbare Personen gleich behandelt und Gruppen nicht ohne sachlichen Grund benachteiligt werden."
+  wrong:
+    a: "Transparenz betrifft das Verständnis des Systems; das Problem hier sind ungleiche Ergebnisse."
+    c: "Inklusivität betrifft den Zugang für Menschen aller Fähigkeiten und Hintergründe."
+    d: "Das Modell funktioniert technisch wie entworfen, liefert aber ungleiche Ergebnisse."

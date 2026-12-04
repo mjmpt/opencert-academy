@@ -1,0 +1,16 @@
+id: cissp-q-0065
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema de huella dactilar deja pasar a algunas personas no autorizadas."
+question: "¿Qué error es este y por qué importa más para la seguridad?"
+options:
+  - { id: a, text: "Tipo II, aceptación falsa, porque entran impostores" }
+  - { id: b, text: "Tipo I, rechazo falso, porque los usuarios se molestan" }
+  - { id: c, text: "Error de cruce, porque es el error más alto" }
+  - { id: d, text: "Error de inscripción, porque faltan plantillas" }
+explanation:
+  correct: "La aceptación falsa deja entrar a la persona equivocada; es el principal riesgo de seguridad de la biometría."
+  wrong:
+    b: "Eso afecta a la usabilidad, no a la seguridad."
+    c: "El CER es el punto en que ambas tasas son iguales."
+    d: "No es el problema descrito."

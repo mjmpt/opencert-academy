@@ -1,0 +1,16 @@
+id: cc-q-0079
+exam: isc2-cc
+lang: zh-hans
+scenario: "一台服务器使用了 RAID 1 镜像。勒索软件加密了服务器上的文件。"
+question: "为什么此时 RAID 无法起到保护作用？"
+options:
+  - { id: a, text: "镜像会立即将加密后的文件同步写入两块磁盘；RAID 提供的是冗余，而非备份" }
+  - { id: b, text: "RAID 在遭遇勒索软件时总是会发生硬件故障" }
+  - { id: c, text: "RAID 仅用于保护网络流量" }
+  - { id: d, text: "RAID 1 不具备冗余能力" }
+explanation:
+  correct: "冗余用于防范硬件组件故障，而备份用于防范数据损坏和丢失。"
+  wrong:
+    b: "RAID 此时仍按预期正常运行，只是同步了受损数据。"
+    c: "RAID 防范的是磁盘故障，而非网络流量问题。"
+    d: "RAID 1 通过镜像数据提供了磁盘冗余。"

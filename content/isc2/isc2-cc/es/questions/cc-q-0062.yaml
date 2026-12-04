@@ -1,0 +1,16 @@
+id: cc-q-0062
+exam: isc2-cc
+lang: es
+scenario: "Un documento dice: \"Todo acceso remoto debe usar autenticación multifactor.\" Está firmado por el CEO."
+question: "¿Qué tipo de documento es?"
+options:
+  - { id: a, text: "Procedimiento" }
+  - { id: b, text: "Guía" }
+  - { id: c, text: "Política" }
+  - { id: d, text: "Línea base" }
+explanation:
+  correct: "Las políticas son declaraciones obligatorias de alto nivel aprobadas por la dirección."
+  wrong:
+    a: "Daría pasos concretos."
+    b: "Sería opcional."
+    d: "Enumeraría configuraciones."

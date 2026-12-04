@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: es
+scenario: "Un equipo necesita un laboratorio de pruebas donde instala controladores personalizados y versiones específicas del sistema operativo cada semana."
+question: "¿Qué tipo de servicio encaja mejor?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Funciones serverless" }
+explanation:
+  correct: "IaaS conviene a las cargas de trabajo que necesitan control total del sistema operativo."
+  wrong:
+    b: "No da acceso al sistema operativo."
+    c: "El sistema operativo está administrado y bloqueado."
+    d: "No hay control del sistema operativo."

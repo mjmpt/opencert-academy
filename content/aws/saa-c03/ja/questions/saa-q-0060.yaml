@@ -1,0 +1,16 @@
+id: saa-q-0060
+exam: saa-c03
+lang: ja
+scenario: "数百台のLinuxインスタンスが、自動的に拡張する共有POSIXファイルシステムを必要としています。"
+question: "適したサービスはどれですか。"
+options:
+  - { id: a, text: "EBS gp3" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "インスタンスストア" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "EFSは共有型の伸縮自在なNFSファイルシステムです。"
+  wrong:
+    a: "ほとんどのケースで単一のインスタンスにアタッチされます。"
+    b: "アーカイブ用のストレージです。"
+    c: "エフェメラル（一時的）でありローカルディスクです。"

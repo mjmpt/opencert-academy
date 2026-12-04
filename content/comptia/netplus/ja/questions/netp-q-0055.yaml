@@ -1,0 +1,16 @@
+id: netp-q-0055
+exam: netplus
+lang: ja
+scenario: "42U のラックに技術者が 2U のスイッチを取り付ける必要があります。"
+question: "スイッチの高さはどれくらいですか。"
+options:
+  - { id: a, text: "3.5 インチ (88.9 mm)" }
+  - { id: b, text: "1.75 インチ" }
+  - { id: c, text: "7 インチ" }
+  - { id: d, text: "19 インチ" }
+explanation:
+  correct: "1 ラックユニットは 1.75 インチであるため、2U は 3.5 インチになります。"
+  wrong:
+    b: "これは 1U の高さです。"
+    c: "4U の高さです。"
+    d: "高さではなくラックの幅です。"

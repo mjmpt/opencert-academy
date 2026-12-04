@@ -1,0 +1,16 @@
+id: aplus-q-0104
+exam: aplus
+lang: de
+scenario: "Ein Software-Anbieter sendet Installationsdateien im ISO-Format."
+question: "Wie können diese unter Windows geöffnet werden, ohne eine Disc zu brennen?"
+options:
+  - { id: a, text: "Die Datei in .zip umbenennen" }
+  - { id: b, text: "Das ISO-Image im Datei-Explorer bereitstellen (Mounten)" }
+  - { id: c, text: "In Notepad öffnen" }
+  - { id: d, text: "Mit diskpart konvertieren" }
+explanation:
+  correct: "Windows kann ISO-Dateien als virtuelle Laufwerke einbinden."
+  wrong:
+    a: "Nicht zuverlässig."
+    c: "Nicht nützlich."
+    d: "Keine Aufgabe für diskpart."

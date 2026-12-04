@@ -1,0 +1,31 @@
+id: cissp-q-0172
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ransomware is spreading from one infected file server to others."
+question: "What should the incident team do first?"
+options:
+  - { id: a, text: "Restore all servers from backup immediately" }
+  - { id: b, text: "Contain the spread by isolating the infected systems" }
+  - { id: c, text: "Hold a lessons learned meeting" }
+  - { id: d, text: "Pay the ransom" }
+answer: [b]
+explanation:
+  correct: "Containment stops further damage. Eradication and recovery follow, then lessons learned."
+  wrong:
+    a: "Backups may be reinfected while spread continues."
+    c: "Comes at the end."
+    d: "Not the first step and not advised."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)"
+    checked: 2026-11-26
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dva-q-0019
+exam: dva-c02
+lang: pt-br
+scenario: "Dois clientes atualizam ao mesmo tempo a contagem de estoque do mesmo item, e uma atualização sobrescreve a outra."
+question: "Como o desenvolvedor pode evitar atualizações perdidas?"
+options:
+  - { id: a, text: "Usar leituras eventualmente consistentes" }
+  - { id: b, text: "Usar uma escrita condicional ou uma expressão de atualização atômica (ADD) no atributo" }
+  - { id: c, text: "Aumentar a capacidade de escrita" }
+  - { id: d, text: "Ativar o DynamoDB Streams" }
+explanation:
+  correct: "Expressões condicionais e contadores atômicos fazem a escrita falhar ou ser aplicada sobre o valor atual, então atualizações concorrentes não se perdem."
+  wrong:
+    a: "Leituras não evitam conflitos de escrita."
+    c: "A taxa de transferência não impede sobrescritas."
+    d: "Os streams registram as mudanças depois que elas acontecem."

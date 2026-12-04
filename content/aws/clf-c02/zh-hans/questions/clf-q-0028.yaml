@@ -1,0 +1,16 @@
+id: clf-q-0028
+exam: clf-c02
+lang: zh-hans
+scenario: "一个托管在欧洲某个 AWS 区域的视频平台，对于澳大利亚用户来说加载速度较慢。"
+question: "哪项服务可以通过将内容缓存在更靠近这些用户的位置来降低延迟？"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "CloudFront 是一个内容分发网络（CDN），可将内容缓存在全球各地靠近观看者的边缘站点中。"
+  wrong:
+    a: "Direct Connect 用于将您自己的网络连接到 AWS。"
+    c: "Outposts 将 AWS 机架部署在您自己的数据中心中。"
+    d: "Route 53 Resolver 用于解析 VPC 内的 DNS 查询，不会缓存视频。"

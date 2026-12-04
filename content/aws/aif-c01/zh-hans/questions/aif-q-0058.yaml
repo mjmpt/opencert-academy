@@ -1,0 +1,19 @@
+id: aif-q-0058
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某团队需要为 RAG 应用提供向量检索能力，同时还需要回答实体关系类问题，例如查询哪些零件与某个故障组件共用同一家供应商。
+question: >
+  哪项 AWS 服务专为支持向量检索的图数据而设计？
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: >
+    Amazon Neptune Analytics 是一款支持向量搜索索引的图分析引擎，Amazon Bedrock Knowledge Bases 可将其用于实现 GraphRAG。
+  wrong:
+    a: "Amazon S3 Glacier 是归档存储服务，不支持向量检索。"
+    b: "Amazon Polly 是文本转语音服务。"
+    d: "AWS Config 用于记录和评估资源配置。"

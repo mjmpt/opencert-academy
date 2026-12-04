@@ -1,0 +1,16 @@
+id: sc200-q-0055
+exam: sc-200
+lang: pt-br
+scenario: "Um caçador de ameaças tem a hipótese de que invasores usam o certutil.exe para baixar arquivos nos dispositivos."
+question: "Qual abordagem de consulta testa isso?"
+options:
+  - { id: a, text: "Consultar EmailAttachmentInfo por certutil" }
+  - { id: b, text: "Consultar DeviceProcessEvents por FileName == \"certutil.exe\" com linhas de comando que contenham padrões de URL ou urlcache" }
+  - { id: c, text: "Consultar IdentityInfo" }
+  - { id: d, text: "Abrir apenas o Threat analytics" }
+explanation:
+  correct: "Eventos de processo com linhas de comando mostram o abuso de ferramentas nativas do sistema (living-off-the-land), como downloads feitos com certutil."
+  wrong:
+    a: "Dados de e-mail não mostram a execução de processos."
+    c: "Guarda detalhes de contas."
+    d: "Os relatórios não consultam os seus dispositivos."

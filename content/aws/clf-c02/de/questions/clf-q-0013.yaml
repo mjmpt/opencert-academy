@@ -1,0 +1,17 @@
+id: clf-q-0013
+exam: clf-c02
+lang: de
+scenario: "Ein Startup hostet seine Webanwendung auf Amazon EC2-Instanzen."
+question: "Welche beiden Aufgaben liegen gemäß dem AWS Shared Responsibility Model in der Verantwortung des Startups? (Wählen Sie zwei Antworten.)"
+options:
+  - { id: a, text: "Patchen des Gastbetriebssystems" }
+  - { id: b, text: "Austausch defekter Festplatten im physischen Host" }
+  - { id: c, text: "Konfigurieren von Security-Group-Regeln" }
+  - { id: d, text: "Physische Zutrittskontrolle zum Rechenzentrum" }
+  - { id: e, text: "Wartung des Hypervisors" }
+explanation:
+  correct: "Bei EC2 verwaltet der Kunde das Gastbetriebssystem samt Patches und konfiguriert den Netzwerkzugriff über Security Groups. Dies gehört zur Sicherheit in der Cloud."
+  wrong:
+    b: "Physische Hardware gehört zur Sicherheit der Cloud, für die AWS zuständig ist."
+    d: "Die physische Sicherheit des Rechenzentrums ist Aufgabe von AWS."
+    e: "Der Hypervisor gehört zur Verantwortungsseite von AWS."

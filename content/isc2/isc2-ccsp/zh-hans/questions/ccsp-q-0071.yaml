@@ -1,0 +1,16 @@
+id: ccsp-q-0071
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一套新的人力资源数据集正在迁移到 SaaS 平台。团队询问应由谁来决定其分类级别。"
+question: "谁对此负有最终责任？"
+options:
+  - { id: a, text: "云服务提供商" }
+  - { id: b, text: "业务部门的数据所有者" }
+  - { id: c, text: "数据库管理员" }
+  - { id: d, text: "团队中最新入职的员工" }
+explanation:
+  correct: "数据所有者对分类负有最终责任；数据保管人和提供商负责实施相应的控制措施。"
+  wrong:
+    a: "提供商并不拥有客户数据。"
+    c: "属于负责落实控制措施的数据保管人。"
+    d: "问责责任在于数据所有者。"

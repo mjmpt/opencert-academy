@@ -1,0 +1,16 @@
+id: cc-q-0076
+exam: isc2-cc
+lang: zh-hans
+scenario: "一位董事会成员询问“GRC”代表什么。"
+question: "哪项回答是正确的？"
+options:
+  - { id: a, text: "网关、路由与布线（Gateway, routing and cabling）" }
+  - { id: b, text: "指南、规则与控制（Guidelines, rules and controls）" }
+  - { id: c, text: "政府、法规与认证（Government, regulation and certification）" }
+  - { id: d, text: "治理、风险与合规（Governance, risk and compliance）" }
+explanation:
+  correct: "GRC 结合了治理（Governance）、风险管理（Risk）与合规（Compliance）。"
+  wrong:
+    a: "这些属于网络术语。"
+    b: "这并非 GRC 的含义。"
+    c: "这并非 GRC 的含义。"

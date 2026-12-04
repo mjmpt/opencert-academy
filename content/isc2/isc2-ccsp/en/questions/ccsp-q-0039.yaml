@@ -1,0 +1,31 @@
+id: ccsp-q-0039
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk committee wants to know whether cloud risk is rising."
+question: "What should the security manager provide?"
+options:
+  - { id: a, text: "A list of all cloud resources" }
+  - { id: b, text: "Vendor marketing material" }
+  - { id: c, text: "Key risk indicators with thresholds and trends" }
+  - { id: d, text: "One-time penetration test results" }
+answer: [c]
+explanation:
+  correct: "KRIs with thresholds show risk direction and trigger action."
+  wrong:
+    a: "Not a risk measure."
+    b: "Not evidence."
+    d: "Point in time."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "NIST SP 800-37 Rev. 2"
+    checked: 2026-11-24
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

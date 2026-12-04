@@ -1,0 +1,31 @@
+id: ai901-q-0052
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Inspectors send photos with a checklist to a multimodal model. Sometimes the model guesses when lighting is poor."
+question: "What prompt change helps?"
+options:
+  - { id: a, text: "Remove the checklist" }
+  - { id: b, text: "Raise the temperature" }
+  - { id: c, text: "Ask for longer answers" }
+  - { id: d, text: "Allow an \"unclear\" value and tell the model to use it when it cannot judge" }
+answer: [d]
+explanation:
+  correct: "Explicit \"unclear\" options reduce forced guesses."
+  wrong:
+    a: "Less guidance."
+    b: "More randomness."
+    c: "Does not stop guessing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/gpt-with-vision
+    title: "Use vision-enabled chat models (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["vision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

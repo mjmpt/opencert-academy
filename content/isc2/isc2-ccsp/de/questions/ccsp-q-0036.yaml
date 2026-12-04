@@ -1,0 +1,16 @@
+id: ccsp-q-0036
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen befürchtet, dass eine ausländische Behörde seinen SaaS-Anbieter zur Herausgabe gespeicherter Daten zwingen könnte."
+question: "Welche technische Maßnahme verringert die praktischen Auswirkungen am stärksten?"
+options:
+  - { id: a, text: "Längere Aufbewahrung" }
+  - { id: b, text: "Vom Kunden gehaltene Verschlüsselungsschlüssel außerhalb des Anbieters" }
+  - { id: c, text: "Eine höhere SLA-Gutschrift" }
+  - { id: d, text: "Weitere Zertifizierungen des Anbieters" }
+explanation:
+  correct: "Daten, die ohne die Schlüssel des Kunden herausgegeben werden, sind nicht lesbar."
+  wrong:
+    a: "Erhöht die Exposition."
+    c: "Finanziell, nicht schützend."
+    d: "Verhindern keine erzwungene Herausgabe."

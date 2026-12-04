@@ -1,0 +1,16 @@
+id: cdl-q-0024
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise déplace une application web vers le cloud et, dans la même étape, remplace sa base de données auto-gérée par un service de base de données géré. Le code de l'application ne change pas."
+question: "Quelle approche de migration est-ce ?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Replatform (déplacer et améliorer)" }
+  - { id: c, text: "Retire" }
+  - { id: d, text: "Reimagine" }
+explanation:
+  correct: "Le replatforming déplace la charge de travail avec de petites modifications qui utilisent des services gérés."
+  wrong:
+    a: "Le rehost déplace la charge sans aucune modification."
+    c: "Le retire arrête l'application."
+    d: "Le reimagine redessine la solution."

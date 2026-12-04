@@ -1,0 +1,31 @@
+id: ccsp-q-0010
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to reduce the number of systems in scope for payment card compliance."
+question: "Which technique fits best?"
+options:
+  - { id: a, text: "Dynamic masking in reports" }
+  - { id: b, text: "Longer retention" }
+  - { id: c, text: "Tokenization so most systems store only tokens" }
+  - { id: d, text: "Backups in another region" }
+answer: [c]
+explanation:
+  correct: "Systems that only handle tokens and cannot detokenize can fall outside most PCI DSS requirements."
+  wrong:
+    a: "Real card numbers still stored."
+    b: "Increases risk."
+    d: "Unrelated."
+sources:
+  - url: https://www.pcisecuritystandards.org/standards/
+    title: "PCI Security Standards"
+    checked: 2026-11-24
+    expect: ["pci dss"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

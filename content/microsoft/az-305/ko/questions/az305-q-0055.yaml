@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: ko
+scenario: "부서별 파일 공유를 사용자가 계속 작업하는 동안 Azure로 옮겨야 하며, 한 번의 전환 주말로 끝낼 수 없습니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "robocopy로 한 번 복사한 뒤 사용자 전환" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "기존 파일 서버와 Azure Files를 사용하는 Azure File Sync" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync는 온프레미스 서버와 Azure 파일 공유를 동기화된 상태로 유지하므로, 전환 기간에도 사용자가 계속 작업할 수 있습니다."
+  wrong:
+    a: "복사하는 동안 생긴 변경 사항이 사라집니다."
+    b: "오프라인 방식이며 지속적이지 않습니다."
+    d: "보호 솔루션이며 마이그레이션 도구가 아닙니다."

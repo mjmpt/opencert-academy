@@ -1,0 +1,31 @@
+id: aif-q-0078
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An auditor wants evidence that S3 buckets holding AI training data have stayed encrypted and private over the past year, and to be alerted when one changes."
+question: "Which AWS service fits?"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Lex" }
+answer: [c]
+explanation:
+  correct: "AWS Config records resource configurations over time and evaluates them against rules, flagging non-compliant changes."
+  wrong:
+    a: "Comprehend analyzes text."
+    b: "Artifact provides AWS's own compliance reports, not your resource history."
+    d: "Lex builds chatbots."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What is AWS Config?"
+    checked: 2026-11-24
+    expect: ["aws config"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

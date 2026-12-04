@@ -1,0 +1,16 @@
+id: sc200-q-0003
+exam: sc-200
+lang: de
+scenario: "Bevor eine ASR-Regel durchgesetzt wird, die Office-Anwendungen daran hindert, untergeordnete Prozesse zu erstellen, möchte das Team wissen, welche geschäftlichen Makros sie unterbrechen würde."
+question: "Welchen Modus sollte das Team zuerst verwenden?"
+options:
+  - { id: a, text: "Auditmodus" }
+  - { id: b, text: "Blockiermodus" }
+  - { id: c, text: "Deaktiviert" }
+  - { id: d, text: "Warnmodus für alle Benutzer ohne Prüfung" }
+explanation:
+  correct: "Im Auditmodus protokolliert die Regel, was sie blockiert hätte. So kann das Team die Auswirkungen prüfen und Ausnahmen hinzufügen, bevor es blockiert."
+  wrong:
+    b: "Würde Prozesse unterbrechen, bevor die Auswirkungen bekannt sind."
+    c: "Es wird nichts protokolliert."
+    d: "Benutzer können die Regel umgehen, und eine Prüfung der Auswirkungen fehlt weiterhin."

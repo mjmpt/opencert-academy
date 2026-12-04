@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: fr
+scenario: "La conformité exige de conserver les journaux de pare-feu pendant sept ans, mais les analystes n'interrogent que les 90 derniers jours, et le coût du niveau Analytics est trop élevé."
+question: "Quelle approche est la plus rentable ?"
+options:
+  - { id: a, text: "Conserver 90 jours dans le niveau Analytics et la conservation complète dans le niveau Data lake" }
+  - { id: b, text: "Conserver sept ans dans le niveau Analytics" }
+  - { id: c, text: "Supprimer les journaux de pare-feu après 90 jours" }
+  - { id: d, text: "Exporter les journaux vers un classeur" }
+explanation:
+  correct: "Le niveau Data lake de Sentinel stocke les données à faible coût pour une longue conservation (jusqu'à 12 ans), tandis que le niveau Analytics conserve les données récentes pour les détections."
+  wrong:
+    b: "Coût le plus élevé."
+    c: "Non conforme aux exigences."
+    d: "Les classeurs ne stockent pas de données."

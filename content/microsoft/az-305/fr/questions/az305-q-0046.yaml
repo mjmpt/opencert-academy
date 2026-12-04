@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: fr
+scenario: "Les commandes doivent être traitées en séquence pour chaque client, avec détection des doublons et placement en lettres mortes."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Azure Service Bus avec sessions" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Les sessions Service Bus assurent un traitement ordonné par clé, avec détection des doublons et files de lettres mortes."
+  wrong:
+    b: "Routage d'événements sans sessions ordonnées par clé."
+    c: "Pas de sessions ni de détection des doublons."
+    d: "Streaming, sans placement en lettres mortes message par message."

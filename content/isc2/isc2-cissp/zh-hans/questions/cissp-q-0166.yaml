@@ -1,0 +1,16 @@
+id: cissp-q-0166
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司聘请外部机构审计其控制措施，以便将结果与客户和监管机构共享。"
+question: "这属于哪一种审计？"
+options:
+  - { id: a, text: "外部（第三方）审计" }
+  - { id: b, text: "内部审计" }
+  - { id: c, text: "自我评估" }
+  - { id: d, text: "代码审查" }
+explanation:
+  correct: "第三方审计由独立机构执行，能够向外部各方提供最高程度的保证。"
+  wrong:
+    b: "由公司自己的员工执行。"
+    c: "这是独立性最低的选项。"
+    d: "这是一种技术测试，而不是审计。"

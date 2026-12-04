@@ -1,0 +1,16 @@
+id: az900-q-0080
+exam: az-900
+lang: de
+scenario: "Ein Administrator möchte Ressourcen über das Portal, die CLI, APIs oder Vorlagen bereitstellen und verwalten sowie Warnungen zu Metriken erhalten."
+question: "Welcher Cloud-Vorteil ist dies?"
+options:
+  - { id: a, text: "Verwaltbarkeit" }
+  - { id: b, text: "Zuverlässigkeit" }
+  - { id: c, text: "Vorhersehbarkeit" }
+  - { id: d, text: "Skalierbarkeit" }
+explanation:
+  correct: "Verwaltbarkeit deckt die Verwaltung der Cloud (Skalierung, Überwachung, Vorlagen) und die Verwaltung in der Cloud (Portal, CLI, APIs) ab."
+  wrong:
+    b: "Betrifft die Wiederherstellung nach Ausfällen."
+    c: "Betrifft Prognosen."
+    d: "Betrifft Kapazität."

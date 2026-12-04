@@ -1,0 +1,31 @@
+id: cbr-q-0072
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Packet captures are kept for 5 days; flow records for 13 months. Legal asks whether a host sent large volumes to a rival company eight months ago."
+question: "What can the SOC answer?"
+options:
+  - { id: a, text: "Nothing, because the packets are gone" }
+  - { id: b, text: "The exact files sent" }
+  - { id: c, text: "The passwords used" }
+  - { id: d, text: "Whether and when the host sent data, and how much" }
+answer: [d]
+explanation:
+  correct: "Flow records keep endpoints, times and volume for long periods, even without payload."
+  wrong:
+    a: "Flow data still exists."
+    b: "That needs payload."
+    c: "Flow data holds no credentials."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

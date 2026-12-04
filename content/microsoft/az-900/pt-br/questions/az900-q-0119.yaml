@@ -1,0 +1,16 @@
+id: az900-q-0119
+exam: az-900
+lang: pt-br
+scenario: "Um administrador tenta dar a uma conta de armazenamento o nome \"Finance-Data-2026\"."
+question: "Por que falha?"
+options:
+  - { id: a, text: "Os nomes precisam começar com \"st\"" }
+  - { id: b, text: "Os nomes precisam ter mais de 30 caracteres" }
+  - { id: c, text: "Os nomes só podem ter letras maiúsculas" }
+  - { id: d, text: "Os nomes só permitem letras minúsculas e números, de 3 a 24 caracteres, únicos em todo o Azure" }
+explanation:
+  correct: "Os nomes de contas de armazenamento têm de 3 a 24 letras minúsculas e números e precisam ser únicos globalmente."
+  wrong:
+    a: "É uma convenção, não uma regra."
+    b: "O máximo é 24."
+    c: "É o contrário."

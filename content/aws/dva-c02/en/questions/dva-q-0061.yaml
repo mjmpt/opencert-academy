@@ -1,0 +1,31 @@
+id: dva-q-0061
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A pipeline in a tools account deploys to a prod account. The deploy action fails because it cannot read artifacts from the artifact bucket."
+question: "What is the most likely fix?"
+options:
+  - { id: a, text: "Make the artifact bucket public" }
+  - { id: b, text: "Encrypt artifacts with a customer managed KMS key whose policy allows the prod account role, and allow that role in the bucket policy" }
+  - { id: c, text: "Use the AWS managed S3 key" }
+  - { id: d, text: "Disable artifact encryption" }
+answer: [b]
+explanation:
+  correct: "Cross-account pipelines need a customer managed key and bucket permissions for the role assumed in the target account."
+  wrong:
+    a: "Exposes build artifacts."
+    c: "It cannot be shared across accounts."
+    d: "Not allowed for pipeline artifact stores and unsafe."
+sources:
+  - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+    title: "What is AWS CodePipeline?"
+    checked: 2026-11-24
+    expect: ["pipeline", "stage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: ko
+scenario: "카드 결제는 초당 수천 건의 스트림으로 들어오며, 결제 직후 몇 초 이내에 사기 여부를 점수화해야 합니다."
+question: "어떤 수집 서비스가 적합합니까?"
+options:
+  - { id: a, text: "야간에 실행되는 Data Factory 파이프라인" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "스트림 처리 엔진에 데이터를 전달하는 Azure Event Hubs" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Event Hubs는 대용량 이벤트 스트림을 수집하며, 스트림 프로세서가 이를 거의 실시간으로 읽습니다."
+  wrong:
+    a: "일괄 처리이므로 초 단위 응답이 불가능합니다."
+    b: "스트리밍 분석 기능이 없습니다."
+    d: "파일 스토리지입니다."

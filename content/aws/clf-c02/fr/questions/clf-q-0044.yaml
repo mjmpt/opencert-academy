@@ -1,0 +1,16 @@
+id: clf-q-0044
+exam: clf-c02
+lang: fr
+scenario: "Un service de commandes envoie chaque commande à un service de facturation. Quand la facturation est lente, des commandes se perdent. L'équipe veut que les commandes attendent en sécurité que la facturation puisse les traiter."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: "SQS est une file de messages. Les commandes attendent dans la file jusqu'à ce que le service de facturation les récupère, ce qui découple les deux services."
+  wrong:
+    a: "SNS pousse immédiatement les messages vers les abonnés et ne les conserve pas pour un consommateur lent."
+    b: "SES envoie des e-mails."
+    c: "X-Ray trace les requêtes pour trouver les composants lents ; il ne conserve pas de messages."

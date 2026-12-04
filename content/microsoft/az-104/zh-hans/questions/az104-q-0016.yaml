@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: zh-hans
+scenario: "存储账户应只接受来自 VNet 中某一个应用子网的流量。"
+question: "应配置什么？"
+options:
+  - { id: a, text: "容器上的公共访问级别" }
+  - { id: b, text: "资源锁" }
+  - { id: c, text: "警报规则" }
+  - { id: d, text: "将存储防火墙设置为选定网络，并添加该子网（使用 Microsoft.Storage 服务终结点）" }
+explanation:
+  correct: "存储防火墙可以将访问限制在选定的 VNet 和 IP 范围内。"
+  wrong:
+    a: "控制的是匿名访问，而不是网络。"
+    b: "无关。"
+    c: "仅用于监控。"

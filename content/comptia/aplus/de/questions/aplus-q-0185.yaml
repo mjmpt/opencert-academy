@@ -1,0 +1,16 @@
+id: aplus-q-0185
+exam: aplus
+lang: de
+scenario: "Der Helpdesk muss den Bildschirm eines Remotebenutzers sehen, während der Benutzer anwesend ist und zustimmt."
+question: "Welches Tool passt dazu?"
+options:
+  - { id: a, text: "SSH" }
+  - { id: b, text: "SFTP" }
+  - { id: c, text: "Nur VPN" }
+  - { id: d, text: "Ein Remote-Assistenz-Tool wie Quick Assist" }
+explanation:
+  correct: "Remote-Assistenz-Tools teilen den Bildschirm mit Zustimmung des Benutzers."
+  wrong:
+    a: "Befehlszeile."
+    b: "Dateiübertragung."
+    c: "Netzwerkzugriff, keine Bildschirmfreigabe."

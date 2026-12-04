@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: ko
+scenario: "Basic 계층의 App Service 플랜이 CPU를 기준으로 자동으로 확장되어야 합니다."
+question: "무엇을 변경해야 합니까?"
+options:
+  - { id: a, text: "배포 슬롯 추가" }
+  - { id: b, text: "사용자 지정 도메인 사용" }
+  - { id: c, text: "NSG 추가" }
+  - { id: d, text: "요금제를 Standard 계층 이상으로 변경하고 자동 크기 조정 구성" }
+explanation:
+  correct: "자동 크기 조정에는 Standard 계층 이상이 필요합니다. Basic은 수동 크기 조정만 지원합니다."
+  wrong:
+    a: "Basic에서는 불가능하며 크기 조정과도 관련이 없습니다."
+    b: "관련이 없습니다."
+    c: "관련이 없습니다."

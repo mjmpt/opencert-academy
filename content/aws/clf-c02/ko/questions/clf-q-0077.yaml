@@ -1,0 +1,16 @@
+id: clf-q-0077
+exam: clf-c02
+lang: ko
+scenario: "고객지원팀은 고객 이메일을 자동으로 읽고, 부정적인 감정이 담긴 이메일에 표시를 해서 사람이 먼저 처리하도록 하려고 합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+explanation:
+  correct: "Amazon Comprehend는 자연어 처리를 사용해 텍스트에서 감정, 개체, 핵심 구문을 찾아냅니다."
+  wrong:
+    a: "Textract는 문서에서 텍스트를 추출할 뿐, 감정을 판단하지는 않습니다."
+    b: "Polly는 텍스트를 음성으로 바꿉니다."
+    c: "Rekognition은 이미지와 동영상을 분석합니다."

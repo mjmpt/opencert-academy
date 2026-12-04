@@ -1,0 +1,16 @@
+id: pca-q-0050
+exam: gcp-pca
+lang: ja
+scenario: "GitHub Actionsのパイプラインは、リポジトリのシークレットとして保存されたサービスアカウントのキーを使ってデプロイしています。"
+question: "このキーの代わりに何を使うべきですか。"
+options:
+  - { id: a, text: "より長いキー" }
+  - { id: b, text: "利用者のパスワード" }
+  - { id: c, text: "リポジトリとブランチに対する条件付きのWorkload Identity Federation" }
+  - { id: d, text: "公開されたデプロイの権限" }
+explanation:
+  correct: "Federationは、CIシステムのOIDCトークンを、保存されたキーなしで短期の認証情報と交換します。"
+  wrong:
+    a: "やはりキーです。"
+    b: "さらに悪い方法です。"
+    d: "安全ではありません。"

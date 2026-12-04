@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: de
+scenario: "Ein Trainer erläutert Kontrollen, bei denen ein Teil von AWS und ein anderer Teil vom Kunden übernommen wird."
+question: "Welche Kontrolle ist ein Beispiel für eine geteilte Kontrolle (Shared Control)?"
+options:
+  - { id: a, text: "Physische Sicherheit des Rechenzentrums" }
+  - { id: b, text: "Patch-Management" }
+  - { id: c, text: "Klassifizierung von Kundendaten" }
+  - { id: d, text: "Vernichtung defekter Festplatten" }
+explanation:
+  correct: "Beim Patch-Management patcht AWS die Infrastruktur, während der Kunde seine Gastbetriebssysteme und Anwendungen patcht."
+  wrong:
+    a: "Dies liegt vollständig in der Verantwortung von AWS."
+    c: "Dies liegt vollständig in der Verantwortung des Kunden."
+    d: "Dies ist Teil der Infrastrukturverantwortung von AWS."

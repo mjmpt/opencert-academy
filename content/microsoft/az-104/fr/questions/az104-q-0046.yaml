@@ -1,0 +1,16 @@
+id: az104-q-0046
+exam: az-104
+lang: fr
+scenario: "L'équipe ne souhaite aucune notification d'alerte pendant une fenêtre de maintenance planifiée le dimanche, sans modifier chaque règle d'alerte."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Supprimer les groupes d'actions" }
+  - { id: b, text: "Désactiver les paramètres de diagnostic" }
+  - { id: c, text: "Une règle de traitement des alertes qui supprime les notifications pendant la fenêtre" }
+  - { id: d, text: "Un verrou de ressource" }
+explanation:
+  correct: "Les règles de traitement des alertes peuvent supprimer les actions sur les alertes déclenchées pour une portée et une planification données."
+  wrong:
+    a: "Supprime les notifications de façon permanente."
+    b: "Arrête la collecte des données."
+    d: "Sans rapport avec les alertes."

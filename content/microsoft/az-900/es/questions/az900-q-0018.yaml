@@ -1,0 +1,23 @@
+id: az900-q-0018
+exam: az-900
+lang: es
+scenario: >
+  Una empresa de medios tiene recursos de sus departamentos de ventas, redacción y
+  RR. HH. Los recursos de cada departamento están repartidos entre varios grupos de
+  recursos. Finanzas quiere un informe mensual de costes desglosado por
+  departamento.
+question: >
+  ¿Cuál es la forma más sencilla de hacerlo posible?
+options:
+  - { id: a, text: "Aplicar una etiqueta como department=sales a cada recurso" }
+  - { id: b, text: "Mover todos los recursos a un único grupo de recursos" }
+  - { id: c, text: "Crear una región de Azure distinta para cada departamento" }
+  - { id: d, text: "Aplicar un bloqueo ReadOnly por departamento" }
+explanation:
+  correct: >
+    Las etiquetas son pares de nombre y valor en los recursos. Cost Management puede
+    agrupar y filtrar costes por etiqueta, entre grupos de recursos y suscripciones.
+  wrong:
+    b: "Un único grupo de recursos mezcla todos los departamentos, lo que complica el desglose."
+    c: "Los clientes no pueden crear regiones de Azure."
+    d: "Los bloqueos impiden cambios. No intervienen en los informes de costes."

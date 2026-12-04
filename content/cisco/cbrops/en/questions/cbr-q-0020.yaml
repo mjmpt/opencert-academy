@@ -1,0 +1,31 @@
+id: cbr-q-0020
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An alert shows TCP 203.0.113.10:51544 to 198.51.100.77:443, where 203.0.113.10 is the company's public address shared by 900 users."
+question: "How do you find the internal host?"
+options:
+  - { id: a, text: "Look up 203.0.113.10 in the DHCP log" }
+  - { id: b, text: "Block 203.0.113.10 at the firewall" }
+  - { id: c, text: "Search the proxy log for any request to port 443" }
+  - { id: d, text: "Find the NAT translation for that public port, destination and time" }
+answer: [d]
+explanation:
+  correct: "The NAT log maps the public source port and time to the internal address and port. Then DHCP or EDR data names the host."
+  wrong:
+    a: "DHCP assigns internal addresses; the public address is shared."
+    b: "That would cut off every user."
+    c: "Thousands of requests match."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

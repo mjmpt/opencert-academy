@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: ko
+scenario: "사용자가 로그인에 성공했지만 앱에 \"You do not have permission to approve invoices.\"라고 표시됩니다."
+question: "어떤 프로세스가 이 작업을 거부했습니까?"
+options:
+  - { id: a, text: "인증" }
+  - { id: b, text: "권한 부여" }
+  - { id: c, text: "페더레이션" }
+  - { id: d, text: "감사" }
+explanation:
+  correct: "권한 부여는 인증된 사용자가 무엇을 할 수 있는지 결정합니다."
+  wrong:
+    a: "신원 확인에는 성공했습니다."
+    c: "조직 간의 신뢰 관계입니다."
+    d: "활동을 기록하는 기능입니다."

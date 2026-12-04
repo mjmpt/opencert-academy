@@ -1,0 +1,16 @@
+id: aif-q-0072
+exam: aif-c01
+lang: zh-hant
+scenario: "模型風險團隊需要一個地方，記錄模型的預期用途、風險評等、訓練細節、評估結果與核准資訊。"
+question: "哪個 AWS 功能符合需求？"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink" }
+  - { id: c, text: "Amazon Bedrock Provisioned Throughput" }
+  - { id: d, text: "Amazon SageMaker Model Cards" }
+explanation:
+  correct: "SageMaker Model Cards 可以在同一處記錄模型的用途、訓練、評估、風險與核准資訊。"
+  wrong:
+    a: "Macie 在 S3 中探索敏感資料。"
+    b: "PrivateLink 提供私有連線。"
+    c: "Provisioned Throughput 是購買容量。"

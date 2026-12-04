@@ -1,0 +1,31 @@
+id: az305-q-0034
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Azure SQL Database backups must be kept for 10 years for an audit."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Point-in-time restore retention of 10 years" }
+  - { id: b, text: "Long-term retention (LTR) policy" }
+  - { id: c, text: "Geo-replication" }
+  - { id: d, text: "Export a BACPAC weekly by hand" }
+answer: [b]
+explanation:
+  correct: "LTR keeps weekly, monthly or yearly backups for up to 10 years."
+  wrong:
+    a: "PITR retention is limited to a short window."
+    c: "Replication is not backup retention."
+    d: "Manual and error-prone."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview
+    title: "Long-term retention (Azure SQL Database)"
+    checked: 2026-11-24
+    expect: ["long-term retention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

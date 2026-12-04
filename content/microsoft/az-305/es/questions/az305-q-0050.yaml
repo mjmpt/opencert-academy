@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: es
+scenario: "Doce instancias de la aplicación necesitan configuración compartida e indicadores de características que puedan cambiar sin volver a desplegar, y los secretos deben permanecer en Key Vault."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Azure App Configuration con referencias a Key Vault" }
+  - { id: b, text: "appsettings.json en cada despliegue" }
+  - { id: c, text: "Solo variables de entorno" }
+  - { id: d, text: "Una tabla de una cuenta de almacenamiento" }
+explanation:
+  correct: "App Configuration centraliza la configuración y los indicadores de características, y puede hacer referencia a secretos de Key Vault."
+  wrong:
+    b: "Los cambios requieren volver a desplegar."
+    c: "No son compartidas ni se gestionan de forma centralizada."
+    d: "No admite indicadores de características."

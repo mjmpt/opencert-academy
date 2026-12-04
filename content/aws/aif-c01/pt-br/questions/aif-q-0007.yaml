@@ -1,0 +1,16 @@
+id: aif-q-0007
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa precisa extrair números de nota, totais e itens de milhares de notas fiscais digitalizadas em PDF."
+question: "Qual serviço da AWS foi feito para isso?"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "O Amazon Textract extrai texto, formulários e tabelas de documentos digitalizados."
+  wrong:
+    a: "O Translate converte texto entre idiomas."
+    b: "O Lex constrói bots de conversa."
+    c: "O Personalize gera recomendações."

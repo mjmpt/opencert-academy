@@ -1,0 +1,16 @@
+id: az305-q-0021
+exam: az-305
+lang: de
+scenario: "Eine globale App speichert JSON-Dokumente eines Produktkatalogs und braucht Lesezugriffe im einstelligen Millisekundenbereich in mehreren Regionen."
+question: "Welcher Datenspeicher passt?"
+options:
+  - { id: a, text: "Azure Cosmos DB mit mehreren Regionen" }
+  - { id: b, text: "Azure SQL Database in einer einzigen Region" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+explanation:
+  correct: "Cosmos DB ist eine weltweit verteilte NoSQL-Datenbank mit Lese- und Schreibzugriffen mit niedriger Latenz in jeder Region, die Sie hinzufügen."
+  wrong:
+    b: "Nicht für Dokumentenlesezugriffe mit niedriger Latenz über mehrere Regionen gebaut."
+    c: "Dateifreigaben."
+    d: "Nachrichtenübermittlung."

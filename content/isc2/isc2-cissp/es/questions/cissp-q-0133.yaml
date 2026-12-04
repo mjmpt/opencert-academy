@@ -1,0 +1,16 @@
+id: cissp-q-0133
+exam: isc2-cissp
+lang: es
+scenario: "La dirección decide contratar un seguro de ciberriesgos para cubrir las pérdidas de un evento de ransomware."
+question: "¿Qué respuesta al riesgo es esta?"
+options:
+  - { id: a, text: "Evitación" }
+  - { id: b, text: "Transferencia" }
+  - { id: c, text: "Mitigación" }
+  - { id: d, text: "Aceptación" }
+explanation:
+  correct: "El seguro transfiere el impacto económico a un tercero. La organización sigue siendo responsable del riesgo para su reputación y sus operaciones."
+  wrong:
+    a: "La actividad continúa."
+    c: "El seguro no reduce la probabilidad."
+    d: "El riesgo se traslada, no simplemente se acepta."

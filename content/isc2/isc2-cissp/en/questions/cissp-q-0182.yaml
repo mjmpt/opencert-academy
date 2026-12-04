@@ -1,0 +1,31 @@
+id: cissp-q-0182
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants to measure how mature its software security practices are and plan improvements by business function."
+question: "Which model is designed for this?"
+options:
+  - { id: a, text: "OWASP SAMM" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "CVSS" }
+  - { id: d, text: "The OSI model" }
+answer: [a]
+explanation:
+  correct: "SAMM is a maturity model for software assurance, with practices grouped by business function and maturity levels for each."
+  wrong:
+    b: "A threat classification."
+    c: "Scores vulnerabilities."
+    d: "Networking layers."
+sources:
+  - url: https://owasp.org/www-project-samm/
+    title: "Software Assurance Maturity Model (OWASP SAMM)"
+    checked: 2026-11-26
+    expect: ["samm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

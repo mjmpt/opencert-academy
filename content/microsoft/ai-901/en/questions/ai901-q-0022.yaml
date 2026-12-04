@@ -1,0 +1,31 @@
+id: ai901-q-0022
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts must see customer emails for sentiment trends, but not names, phone numbers or account numbers."
+question: "Which Azure Language feature should run first?"
+options:
+  - { id: a, text: "Language detection" }
+  - { id: b, text: "Key phrase extraction" }
+  - { id: c, text: "PII detection with redaction" }
+  - { id: d, text: "Summarization" }
+answer: [c]
+explanation:
+  correct: "PII detection finds and redacts personal information before text is shared."
+  wrong:
+    a: "Does not remove data."
+    b: "Does not redact."
+    d: "May still include personal data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/overview
+    title: "PII detection (Azure Language)"
+    checked: 2026-11-22
+    expect: ["personally identifiable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

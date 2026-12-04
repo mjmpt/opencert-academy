@@ -1,0 +1,16 @@
+id: cissp-q-0151
+exam: isc2-cissp
+lang: de
+scenario: "Eine Brandlöschanlage für einen Serverraum muss die Geräte schützen und Wasserschäden vermeiden. Im Raum halten sich gelegentlich Mitarbeitende auf."
+question: "Welche Option wird üblicherweise bevorzugt?"
+options:
+  - { id: a, text: "Nasssprinkleranlagen" }
+  - { id: b, text: "Halon" }
+  - { id: c, text: "Eine saubere Gaslöschanlage (Clean Agent) mit Alarmen und Räumungszeit für Mitarbeitende" }
+  - { id: d, text: "Nur tragbare Feuerlöscher der Brandklasse A" }
+explanation:
+  correct: "Clean-Agent-Systeme löschen Brände ohne Wasserrückstände. Voralarme vor der Auslösung ermöglichen es dem Personal, den Raum rechtzeitig zu verlassen."
+  wrong:
+    a: "Wasserschäden an der Hardware."
+    b: "Für Neuanlagen in den meisten Ländern verboten."
+    d: "Für den Raum nicht ausreichend."

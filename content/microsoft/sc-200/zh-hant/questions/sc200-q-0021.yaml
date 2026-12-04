@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: zh-hant
+scenario: "某個內部應用程式透過 Logs Ingestion API 傳送 JSON 事件，且該資料在工作區中需要專屬的資料表。"
+question: "資料表名稱的格式為何？"
+options:
+  - { id: a, text: "名稱必須以 Microsoft 開頭" }
+  - { id: b, text: "任何不含尾碼的名稱皆可" }
+  - { id: c, text: "名稱必須以 _LOG 結尾" }
+  - { id: d, text: "名稱以 _CL 結尾的自訂資料表" }
+explanation:
+  correct: "Log Analytics 工作區中的自訂記錄資料表會使用 _CL 尾碼。"
+  wrong:
+    a: "保留給內建資料表使用。"
+    b: "自訂資料表必須加上尾碼。"
+    c: "並非正確的命名慣例。"

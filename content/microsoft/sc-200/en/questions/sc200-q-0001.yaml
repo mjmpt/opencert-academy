@@ -1,0 +1,31 @@
+id: sc200-q-0001
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The SOC lead wants an email to the on-call mailbox whenever a high-severity incident is created in Microsoft Defender XDR."
+question: "What should the analyst configure?"
+options:
+  - { id: a, text: "A Microsoft Sentinel workbook" }
+  - { id: b, text: "An incident email notification rule in the Defender portal settings" }
+  - { id: c, text: "An attack surface reduction rule" }
+  - { id: d, text: "A device group" }
+answer: [b]
+explanation:
+  correct: "Defender XDR email notification rules send emails for new incidents filtered by severity and other conditions."
+  wrong:
+    a: "Workbooks visualize data; they do not send incident emails."
+    c: "ASR rules block behaviors on endpoints."
+    d: "Device groups scope permissions and automation."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/configure-email-notifications
+    title: "Configure email notifications for incidents (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["email notification"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

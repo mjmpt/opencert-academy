@@ -1,0 +1,16 @@
+id: cc-q-0043
+exam: isc2-cc
+lang: es
+scenario: "Un servidor fue comprometido a través de una vulnerabilidad que el fabricante había corregido ocho meses antes."
+question: "¿Qué proceso falló?"
+options:
+  - { id: a, text: "Gestión de cambios" }
+  - { id: b, text: "Continuidad del negocio" }
+  - { id: c, text: "Gestión de parches" }
+  - { id: d, text: "Gestión de identidades" }
+explanation:
+  correct: "La gestión de parches registra, prioriza, prueba y aplica las correcciones del fabricante dentro de los plazos acordados."
+  wrong:
+    a: "La gestión de cambios controla los cambios; el paso que faltó fue aplicar la corrección."
+    b: "La continuidad del negocio mantiene el negocio en marcha tras una interrupción."
+    d: "La identidad no fue el punto de entrada."

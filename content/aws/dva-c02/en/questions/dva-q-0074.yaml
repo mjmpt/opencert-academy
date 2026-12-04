@@ -1,0 +1,31 @@
+id: dva-q-0074
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An alarm on a failure rate fires for single short spikes and pages the team at night for nothing."
+question: "Which change reduces false alarms while still catching real problems?"
+options:
+  - { id: a, text: "Remove the alarm" }
+  - { id: b, text: "Alarm when 2 out of 3 datapoints breach, using metric math for the rate" }
+  - { id: c, text: "Use a 1-day period" }
+  - { id: d, text: "Treat missing data as breaching" }
+answer: [b]
+explanation:
+  correct: "Datapoints-to-alarm (M out of N) ignores single spikes, and metric math alarms on the rate users feel."
+  wrong:
+    a: "Real problems would be missed."
+    c: "Too slow to detect incidents."
+    d: "Increases false alarms."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+    title: "Using Amazon CloudWatch alarms"
+    checked: 2026-11-24
+    expect: ["alarm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

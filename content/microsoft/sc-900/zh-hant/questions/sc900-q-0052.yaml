@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: zh-hant
+scenario: "一個公開網站遭到 SQL 注入與跨網站指令碼攻擊的嘗試。"
+question: "哪一項 Azure 服務專門設計來在 HTTP 層阻擋這些攻擊？"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "網路安全性群組" }
+  - { id: c, text: "Application Gateway 或 Front Door 上的 Web Application Firewall" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "WAF 使用受管規則來防禦常見的網頁攻擊。"
+  wrong:
+    a: "用於阻擋大量流量與通訊協定洪水攻擊。"
+    b: "用於第 3 層與第 4 層的篩選。"
+    d: "用於管理員存取。"

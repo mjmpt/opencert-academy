@@ -1,0 +1,16 @@
+id: aplus-q-0027
+exam: aplus
+lang: de
+scenario: "Ein neuer SOHO-Router wird installiert."
+question: "Was sollte zuerst getan werden?"
+options:
+  - { id: a, text: "Das Standard-Administratorpasswort ändern und die Firmware aktualisieren" }
+  - { id: b, text: "Die Remote-Administration über das WAN aktivieren" }
+  - { id: c, text: "WPS für eine einfache Kopplung aktivieren" }
+  - { id: d, text: "Die Standard-SSID beibehalten" }
+explanation:
+  correct: "Standard-Zugangsdaten und alte Firmware sind die Hauptrisiken zu Beginn."
+  wrong:
+    b: "Setzt die Admin-Seite frei."
+    c: "Schwache PIN-Methode."
+    d: "Verrät das Routermodell."

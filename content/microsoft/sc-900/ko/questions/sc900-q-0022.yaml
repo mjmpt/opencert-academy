@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: ko
+scenario: "공용 웹사이트에는 볼류메트릭 공격 중에 향상된 조정형 완화, 공격 지표, 신속 대응 지원이 필요합니다."
+question: "무엇을 켜야 합니까?"
+options:
+  - { id: a, text: "기본 인프라 보호만" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection(Network Protection 또는 IP Protection 계층)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "유료 DDoS Protection 계층은 조정형 완화, 텔레메트리와 알림, 신속 대응 지원을 추가합니다."
+  wrong:
+    a: "자동으로 적용되지만 조정형 보호, 지표, 지원은 없습니다."
+    b: "원격 관리자 액세스용입니다."
+    d: "ID 위험 탐지입니다."

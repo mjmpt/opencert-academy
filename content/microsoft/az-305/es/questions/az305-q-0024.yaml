@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: es
+scenario: "Los documentos deben sobrevivir a una caída completa de una región, y la aplicación debe poder leerlos incluso antes de una conmutación por error."
+question: "¿Qué opción de redundancia es la más adecuada?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "GRS sin acceso de lectura" }
+explanation:
+  correct: "RA-GZRS replica entre zonas y hacia una región secundaria, y permite leer desde el punto de conexión secundario en cualquier momento."
+  wrong:
+    a: "Un único centro de datos."
+    b: "Solo zonas dentro de una misma región."
+    d: "La secundaria no se puede leer antes de la conmutación por error."

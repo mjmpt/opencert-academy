@@ -1,0 +1,16 @@
+id: cissp-q-0054
+exam: isc2-cissp
+lang: zh-hans
+scenario: "有人在未刷卡的情况下，紧随获得授权的员工通过数据中心的门。"
+question: "哪种控制措施最能阻止这种行为？"
+options:
+  - { id: a, text: "增设更多标识牌" }
+  - { id: b, text: "仅使用闭路电视监控" }
+  - { id: c, text: "防尾随门禁（门禁缓冲间，即 mantrap）" }
+  - { id: d, text: "延长门的开启计时器" }
+explanation:
+  correct: "防尾随门禁在身份验证后，每次只允许一人通过，从而阻止尾随进入。"
+  wrong:
+    a: "标识牌只能起威慑作用，无法阻止行为。"
+    b: "监控只能发现行为，无法阻止行为。"
+    d: "这会使情况变得更糟。"

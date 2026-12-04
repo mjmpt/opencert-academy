@@ -1,0 +1,16 @@
+id: az900-q-0119
+exam: az-900
+lang: id
+scenario: "Seorang admin mencoba memberi nama akun penyimpanan \"Finance-Data-2026\"."
+question: "Mengapa penamaan tersebut gagal?"
+options:
+  - { id: a, text: "Nama harus diawali dengan \"st\"" }
+  - { id: b, text: "Nama harus lebih dari 30 karakter" }
+  - { id: c, text: "Nama hanya boleh berisi huruf besar" }
+  - { id: d, text: "Nama hanya memperbolehkan huruf kecil dan angka, 3 hingga 24 karakter, serta unik di seluruh Azure" }
+explanation:
+  correct: "Nama akun penyimpanan terdiri dari 3 hingga 24 huruf kecil dan angka serta harus unik secara global."
+  wrong:
+    a: "Sebuah konvensi, bukan aturan."
+    b: "Maksimum adalah 24."
+    c: "Kebalikannya."

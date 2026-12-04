@@ -1,0 +1,31 @@
+id: cissp-q-0099
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor releases a fix for an actively exploited flaw on internet-facing servers."
+question: "What is the BEST approach?"
+options:
+  - { id: a, text: "Use the emergency change path: quick testing, staged deployment, then verify" }
+  - { id: b, text: "Wait for the normal monthly window" }
+  - { id: c, text: "Deploy to all servers without any testing" }
+  - { id: d, text: "Ignore it if the firewall is on" }
+answer: [a]
+explanation:
+  correct: "Emergency patching keeps essential testing, staged rollout and verification while moving fast."
+  wrong:
+    b: "Too long for active exploitation."
+    c: "Risks outages without a rollback plan."
+    d: "The service is exposed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-23
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

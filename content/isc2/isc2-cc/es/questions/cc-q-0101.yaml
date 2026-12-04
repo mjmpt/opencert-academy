@@ -1,0 +1,16 @@
+id: cc-q-0101
+exam: isc2-cc
+lang: es
+scenario: "Miles de dispositivos infectados envían tráfico al sitio web de una tienda hasta que deja de responder."
+question: "¿Qué ataque es este?"
+options:
+  - { id: a, text: "Denegación de servicio distribuida (DDoS)" }
+  - { id: b, text: "Hombre en el medio" }
+  - { id: c, text: "Phishing" }
+  - { id: d, text: "Escalada de privilegios" }
+explanation:
+  correct: "El DDoS usa muchas fuentes para saturar la disponibilidad."
+  wrong:
+    b: "Intercepta el tráfico."
+    c: "Engaña a los usuarios."
+    d: "Obtiene derechos más altos."

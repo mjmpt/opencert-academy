@@ -1,0 +1,16 @@
+id: cissp-q-0073
+exam: isc2-cissp
+lang: de
+scenario: "Benutzer können plötzlich keine Kerberos-Tickets mehr erhalten; außer einem ausgefallenen NTP-Server hat sich nichts geändert."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Zeitabweichung zwischen Clients und dem KDC" }
+  - { id: b, text: "Abgelaufene TLS-Zertifikate" }
+  - { id: c, text: "Ein RADIUS-Ausfall" }
+  - { id: d, text: "Zu viele SAML-Assertions" }
+explanation:
+  correct: "Kerberos verwendet Zeitstempel; Uhren, die über die Toleranz (häufig 5 Minuten) hinaus abweichen, führen zu Fehlern."
+  wrong:
+    b: "Kerberos hängt standardmäßig nicht davon ab."
+    c: "Steht in keinem Zusammenhang."
+    d: "Steht in keinem Zusammenhang."

@@ -1,0 +1,122 @@
+# Certification paths (goals 10 and 11, built 2026-11-23).
+#
+# certs: every certification that appears on the public path graph. Names and
+#   levels were read on each vendor's own certification page on the date in
+#   `checked` (rule 3). `level` maps the vendor's own tiers to four columns:
+#   1 foundational or entry, 2 associate, 3 professional or specialty, 4 expert.
+#   `exam` links to our course when we have one (registry id).
+# short: label for the map when the name is too long (full name in the tooltip).
+# next: OUR suggested order of study, shown as arrows. It is editorial, not a
+#   vendor prerequisite. Real prerequisites are stated in `prereq` only when the
+#   vendor page says so.
+# Retired or retiring certifications are left out: Microsoft AZ-500 (retired
+#   2026-08-31), AI-102 (retired), AZ-400 (retires 2027-02-01).
+checked: 2026-11-23
+sources:
+  Microsoft: https://learn.microsoft.com/en-us/credentials/browse/
+  AWS: https://aws.amazon.com/certification/
+  Google Cloud: https://cloud.google.com/learn/certification
+  Cisco: https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html
+  CompTIA: https://www.comptia.org/en-us/certifications/
+  ISC2: https://www.isc2.org/certifications
+  Juniper Networks (HPE Juniper Networking): https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html
+  HPE Aruba Networking: https://certification-learning.hpe.com/tr/certifications
+
+# Domains: cloud, networking, security, ai.
+roles:
+  - { id: cloud, domains: [cloud], adjacent: [security, networking] }
+  - { id: network, domains: [networking], adjacent: [security, cloud] }
+  - { id: soc, domains: [security], adjacent: [networking, cloud] }
+  - { id: secarch, domains: [security], adjacent: [cloud, ai] }
+  - { id: ai, domains: [ai], adjacent: [cloud, security] }
+
+# Adjacent skills: why a second area helps, and good first certifications in it.
+adjacent:
+  - { from: cloud, to: security, certs: [ms-sc900, isc2-ccsp, aws-scs, g-sec] }
+  - { from: cloud, to: networking, certs: [ct-net, c-ccna, aws-ans, g-net] }
+  - { from: networking, to: security, certs: [ct-sec, c-cbrops, h-aca-ns, c-ccnp-sec] }
+  - { from: networking, to: cloud, certs: [ms-az900, aws-clf, g-cdl, aws-ans] }
+  - { from: security, to: networking, certs: [ct-net, c-ccna, c-cbrops] }
+  - { from: security, to: cloud, certs: [ms-sc900, aws-clf, isc2-ccsp, aws-scs] }
+  - { from: security, to: ai, certs: [aws-aif, ms-ai901, g-genai] }
+  - { from: ai, to: cloud, certs: [aws-clf, ms-az900, g-ace] }
+  - { from: ai, to: security, certs: [ms-sc900, ct-sec, isc2-cc] }
+
+certs:
+  # Microsoft (role-based: fundamentals, associate, expert)
+  - { id: ms-az900, vendor: Microsoft, code: AZ-900, name: "Azure Fundamentals", level: 1, domains: [cloud], exam: az-900, next: [ms-az104, ms-sc900], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" }
+  - { id: ms-az104, vendor: Microsoft, code: AZ-104, name: "Azure Administrator Associate", level: 2, domains: [cloud], exam: az-104, next: [ms-az305, ms-sc300], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" }
+  - { id: ms-az305, vendor: Microsoft, code: AZ-305, name: "Azure Solutions Architect Expert", level: 4, domains: [cloud], exam: az-305, prereq: "Microsoft lists one prerequisite certification.", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/" }
+  - { id: ms-sc900, vendor: Microsoft, code: SC-900, name: "Security, Compliance, and Identity Fundamentals", level: 1, domains: [security], exam: sc-900, next: [ms-sc200, ms-sc300], url: "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/" }
+  - { id: ms-sc200, vendor: Microsoft, code: SC-200, name: "Security Operations Analyst Associate", level: 2, domains: [security], exam: sc-200, next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" }
+  - { id: ms-sc300, vendor: Microsoft, code: SC-300, name: "Identity and Access Administrator Associate", level: 2, domains: [security], next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/" }
+  - { id: ms-sc100, vendor: Microsoft, code: SC-100, name: "Cybersecurity Architect Expert", level: 4, domains: [security], url: "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/" }
+  - { id: ms-ai901, vendor: Microsoft, code: AI-901, name: "Azure AI Fundamentals", level: 1, domains: [ai], exam: ai-901, url: "https://learn.microsoft.com/en-us/credentials/browse/" }
+
+  # AWS (foundational, associate, professional, specialty)
+  - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
+  - { id: aws-aif, vendor: AWS, code: AIF-C01, name: "AI Practitioner", level: 1, domains: [ai], exam: aif-c01, next: [aws-mla, aws-dea], url: "https://aws.amazon.com/certification/certified-ai-practitioner/" }
+  - { id: aws-saa, vendor: AWS, code: SAA-C03, name: "Solutions Architect Associate", level: 2, domains: [cloud], exam: saa-c03, next: [aws-sap, aws-scs, aws-ans], url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" }
+  - { id: aws-cloudops, short: "CloudOps Engineer", vendor: AWS, name: "CloudOps Engineer Associate", level: 2, domains: [cloud], next: [aws-dop], url: "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" }
+  - { id: aws-dev, short: "Developer", vendor: AWS, name: "Developer Associate", level: 2, domains: [cloud], exam: dva-c02, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-developer-associate/" }
+  - { id: aws-dea, short: "Data Engineer", vendor: AWS, name: "Data Engineer Associate", level: 2, domains: [ai], url: "https://aws.amazon.com/certification/certified-data-engineer-associate/" }
+  - { id: aws-mla, short: "ML Engineer", vendor: AWS, name: "Machine Learning Engineer Associate", level: 2, domains: [ai], next: [aws-genai], url: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/" }
+  - { id: aws-sap, short: "Solutions Architect Pro", vendor: AWS, name: "Solutions Architect Professional", level: 3, domains: [cloud], url: "https://aws.amazon.com/certification/certified-solutions-architect-professional/" }
+  - { id: aws-dop, short: "DevOps Engineer Pro", vendor: AWS, name: "DevOps Engineer Professional", level: 3, domains: [cloud], url: "https://aws.amazon.com/certification/certified-devops-engineer-professional/" }
+  - { id: aws-genai, short: "GenAI Developer Pro", vendor: AWS, name: "Generative AI Developer Professional", level: 3, domains: [ai], url: "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/" }
+  - { id: aws-scs, short: "Security Specialty", vendor: AWS, name: "Security Specialty", level: 3, domains: [security, cloud], url: "https://aws.amazon.com/certification/certified-security-specialty/" }
+  - { id: aws-ans, short: "Advanced Networking", vendor: AWS, name: "Advanced Networking Specialty", level: 3, domains: [networking, cloud], url: "https://aws.amazon.com/certification/certified-advanced-networking-specialty/" }
+
+  # Google Cloud (foundational, associate, professional)
+  - { id: g-cdl, vendor: Google Cloud, name: "Cloud Digital Leader", level: 1, domains: [cloud], exam: gcp-cdl, next: [g-ace], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-genai, short: "Generative AI Leader", vendor: Google Cloud, name: "Generative AI Leader", level: 1, domains: [ai], next: [g-data], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-ace, short: "Associate Cloud Engineer", vendor: Google Cloud, name: "Associate Cloud Engineer", level: 2, domains: [cloud], exam: gcp-ace, next: [g-arch, g-devops, g-sec, g-net], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-data, short: "Data Practitioner", vendor: Google Cloud, name: "Associate Data Practitioner", level: 2, domains: [ai], next: [g-de, g-mle], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-arch, short: "Cloud Architect", vendor: Google Cloud, name: "Professional Cloud Architect", level: 3, domains: [cloud], exam: gcp-pca, url: "https://cloud.google.com/learn/certification" }
+  - { id: g-devops, short: "Cloud DevOps Engineer", vendor: Google Cloud, name: "Professional Cloud DevOps Engineer", level: 3, domains: [cloud], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-sec, short: "Cloud Security Engineer", vendor: Google Cloud, name: "Professional Cloud Security Engineer", level: 3, domains: [security, cloud], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-secops, short: "Security Operations Eng.", vendor: Google Cloud, name: "Professional Security Operations Engineer", level: 3, domains: [security], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-net, short: "Cloud Network Engineer", vendor: Google Cloud, name: "Professional Cloud Network Engineer", level: 3, domains: [networking, cloud], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-de, short: "Data Engineer", vendor: Google Cloud, name: "Professional Data Engineer", level: 3, domains: [ai], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-mle, short: "ML Engineer", vendor: Google Cloud, name: "Professional Machine Learning Engineer", level: 3, domains: [ai], url: "https://cloud.google.com/learn/certification" }
+
+  # Cisco (support technician, associate, professional, expert)
+  - { id: c-ccst-net, vendor: Cisco, code: CCST, name: "CCST Networking", level: 1, domains: [networking], next: [c-ccna], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccst-cyber, vendor: Cisco, code: CCST, name: "CCST Cybersecurity", level: 1, domains: [security], next: [c-cbrops], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccna, vendor: Cisco, code: "200-301", name: "CCNA", level: 2, domains: [networking], exam: ccna-v2, next: [c-ccnp-ent, c-ccnp-sec], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html" }
+  - { id: c-cbrops, vendor: Cisco, code: "200-201", name: "CCNA Cybersecurity", level: 2, domains: [security], exam: cbrops, next: [c-ccnp-cyber], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccnp-ent, vendor: Cisco, name: "CCNP Enterprise", level: 3, domains: [networking], next: [c-ccie-ent], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html" }
+  - { id: c-ccnp-sec, vendor: Cisco, name: "CCNP Security", level: 3, domains: [security, networking], next: [c-ccie-sec], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccnp-cyber, short: "CCNP Cybersecurity", vendor: Cisco, name: "CCNP Cybersecurity", level: 3, domains: [security], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccie-ent, short: "CCIE Enterprise Infra.", vendor: Cisco, name: "CCIE Enterprise Infrastructure", level: 4, domains: [networking], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccie-sec, vendor: Cisco, name: "CCIE Security", level: 4, domains: [security], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+
+  # CompTIA (core and cybersecurity pathway)
+  - { id: ct-a, vendor: CompTIA, name: "A+", level: 1, domains: [networking], exam: aplus, next: [ct-net], url: "https://www.comptia.org/en-us/certifications/a/" }
+  - { id: ct-net, vendor: CompTIA, name: "Network+", level: 1, domains: [networking], exam: netplus, next: [ct-sec], url: "https://www.comptia.org/en-us/certifications/network/" }
+  - { id: ct-sec, vendor: CompTIA, code: SY0-801, name: "Security+", level: 2, domains: [security], exam: secplus-v8, next: [ct-cysa, ct-pentest], url: "https://www.comptia.org/en-us/certifications/" }
+  - { id: ct-cysa, vendor: CompTIA, name: "CySA+", level: 3, domains: [security], exam: cysa, next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/" }
+  - { id: ct-pentest, vendor: CompTIA, name: "PenTest+", level: 3, domains: [security], next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/pentest/" }
+  - { id: ct-secx, vendor: CompTIA, name: "SecurityX", level: 4, domains: [security], url: "https://www.comptia.org/en-us/certifications/securityx/" }
+
+  # ISC2
+  - { id: isc2-cc, vendor: ISC2, code: CC, name: "Certified in Cybersecurity", level: 1, domains: [security], exam: isc2-cc, next: [isc2-sscp], url: "https://www.isc2.org/certifications" }
+  - { id: isc2-sscp, vendor: ISC2, code: SSCP, name: "Systems Security Certified Practitioner", level: 2, domains: [security], next: [isc2-cissp], url: "https://www.isc2.org/certifications/sscp" }
+  - { id: isc2-cissp, vendor: ISC2, code: CISSP, name: "Certified Information Systems Security Professional", level: 3, domains: [security], exam: isc2-cissp, next: [isc2-issap, isc2-issmp, isc2-ccsp], url: "https://www.isc2.org/certifications/cissp" }
+  - { id: isc2-ccsp, vendor: ISC2, code: CCSP, name: "Certified Cloud Security Professional", level: 3, domains: [security, cloud], exam: isc2-ccsp, url: "https://www.isc2.org/certifications/ccsp" }
+  - { id: isc2-issap, vendor: ISC2, code: ISSAP, name: "CISSP concentration: Architecture", level: 4, domains: [security], url: "https://www.isc2.org/certifications/cissp-concentrations" }
+  - { id: isc2-issmp, vendor: ISC2, code: ISSMP, name: "CISSP concentration: Management", level: 4, domains: [security], url: "https://www.isc2.org/certifications/cissp-concentrations" }
+
+  # Juniper (associate, specialist, professional, expert)
+  - { id: j-jncia, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIA-Junos, name: "Junos, Associate", level: 1, domains: [networking], exam: jncia-junos, next: [j-jncis], url: "https://www.juniper.net/us/en/training/certification/tracks/junos.html" }
+  - { id: j-jncis, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIS-ENT, name: "Enterprise Routing and Switching, Specialist", level: 2, domains: [networking], next: [j-jncip], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
+  - { id: j-jncip, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIP-ENT, name: "Enterprise Routing and Switching, Professional", level: 3, domains: [networking], next: [j-jncie], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
+  - { id: j-jncie, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIE-ENT, name: "Enterprise Routing and Switching, Expert", level: 4, domains: [networking], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
+
+  # HPE Aruba Networking (associate, professional, expert)
+  - { id: h-aca, vendor: HPE Aruba Networking, code: HPE6-A85, name: "Certified Associate, Campus Access", level: 2, domains: [networking], exam: hpe6-a85, next: [h-acp], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACA-CamAcss" }
+  - { id: h-acp, short: "ACP Campus Access", vendor: HPE Aruba Networking, name: "Certified Professional, Campus Access", level: 3, domains: [networking], next: [h-acx], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACP-CamAcss" }
+  - { id: h-acx, short: "ACX Campus Switching", vendor: HPE Aruba Networking, name: "Certified Expert, Campus Access Switching", level: 4, domains: [networking], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACX-CAS" }
+  - { id: h-aca-ns, short: "ACA Network Security", vendor: HPE Aruba Networking, name: "Certified Associate, Network Security", level: 2, domains: [security, networking], next: [h-acp-ns], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACA-NS" }
+  - { id: h-acp-ns, short: "ACP Network Security", vendor: HPE Aruba Networking, name: "Certified Professional, Network Security", level: 3, domains: [security, networking], next: [h-acx-ns], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACP-NS" }
+  - { id: h-acx-ns, short: "ACX Network Security", vendor: HPE Aruba Networking, name: "Certified Expert, Network Security", level: 4, domains: [security, networking], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACX-NS" }

@@ -1,0 +1,16 @@
+id: cc-q-0092
+exam: isc2-cc
+lang: es
+scenario: "Cada trimestre, los gerentes confirman si cada miembro del equipo todavía necesita su acceso a los sistemas."
+question: "¿Qué proceso es este?"
+options:
+  - { id: a, text: "Verificación de identidad" }
+  - { id: b, text: "Revisión de acceso (recertificación)" }
+  - { id: c, text: "Prueba de penetración" }
+  - { id: d, text: "Gestión de parches" }
+explanation:
+  correct: "Las revisiones periódicas de acceso detectan accesos que ya no se necesitan."
+  wrong:
+    a: "Se hace al incorporarse."
+    c: "Es una simulación de ataque."
+    d: "Trata sobre actualizaciones."

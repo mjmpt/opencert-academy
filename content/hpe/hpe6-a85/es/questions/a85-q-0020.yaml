@@ -1,0 +1,16 @@
+id: a85-q-0020
+exam: hpe6-a85
+lang: es
+scenario: "¿Qué práctica acorta más las caídas?"
+question: "Elija una."
+options:
+  - { id: a, text: "Guardar los diagramas solo en el portátil de un ingeniero" }
+  - { id: b, text: "Actualizar la documentación una vez al año" }
+  - { id: c, text: "Copias automáticas de la configuración y documentación actualizada en cada cambio" }
+  - { id: d, text: "Borrar los registros de cambios antiguos" }
+explanation:
+  correct: "Copias y documentación al día permiten a la guardia restaurar y rastrear rápido."
+  wrong:
+    a: "No están disponibles cuando hacen falta."
+    b: "Queda desfasada."
+    d: "Se pierde el historial."

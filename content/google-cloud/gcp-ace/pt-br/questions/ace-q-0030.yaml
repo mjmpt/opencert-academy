@@ -1,0 +1,16 @@
+id: ace-q-0030
+exam: gcp-ace
+lang: pt-br
+scenario: "Um banco Cloud SQL precisa poder ser restaurado ao estado de ontem às 14:32, antes de uma atualização em lote com defeito."
+question: "Qual recurso torna isso possível?"
+options:
+  - { id: a, text: "Réplicas de leitura" }
+  - { id: b, text: "Recuperação até um ponto no tempo" }
+  - { id: c, text: "Regras de ciclo de vida do Cloud Storage" }
+  - { id: d, text: "Janelas de manutenção" }
+explanation:
+  correct: "A recuperação até um ponto no tempo usa backups mais logs para restaurar um momento específico."
+  wrong:
+    a: "As réplicas também copiam a atualização com defeito."
+    c: "Não têm relação com bancos de dados."
+    d: "Controlam o horário das atualizações."

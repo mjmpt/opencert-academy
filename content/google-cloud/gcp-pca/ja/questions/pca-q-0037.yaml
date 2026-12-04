@@ -1,0 +1,16 @@
+id: pca-q-0037
+exam: gcp-pca
+lang: ja
+scenario: "GKEのポッドは、サービスアカウントのキーを使わずに、Google APIを呼び出さなければなりません。"
+question: "何を構成すべきですか。"
+options:
+  - { id: a, text: "JSONキーをシークレットとしてマウントする" }
+  - { id: b, text: "すべてのポッドでノードの既定のサービスアカウントを使う" }
+  - { id: c, text: "環境変数にキーを保存する" }
+  - { id: d, text: "GKE向けWorkload Identity Federation" }
+explanation:
+  correct: "GKE向けWorkload Identity Federationは、キーなしでKubernetesのサービスアカウントをIAMのプリンシパルに対応づけます。"
+  wrong:
+    a: "キーを使います。"
+    b: "範囲が広すぎます。"
+    c: "キーを使います。"

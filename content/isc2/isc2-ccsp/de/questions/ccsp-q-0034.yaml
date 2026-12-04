@@ -1,0 +1,16 @@
+id: ccsp-q-0034
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Cloud-Auftragsverarbeiter erleidet eine Datenschutzverletzung, von der personenbezogene Daten von Kunden betroffen sind."
+question: "Was muss der Auftragsverarbeiter tun?"
+options:
+  - { id: a, text: "Seine Kunden (Verantwortliche) unverzüglich informieren, damit diese ihre Pflichten erfüllen können" }
+  - { id: b, text: "Nur die Medien benachrichtigen" }
+  - { id: c, text: "Warten, bis die Untersuchung abgeschlossen ist" }
+  - { id: d, text: "Niemanden benachrichtigen, wenn die Daten mit Anbieterschlüsseln verschlüsselt waren" }
+explanation:
+  correct: "Auftragsverarbeiter müssen Verantwortliche umgehend informieren; Verantwortliche übernehmen die Meldungen an Behörden und Betroffene."
+  wrong:
+    b: "Nicht die bestehende Pflicht."
+    c: "Verzögert die Pflichten der Verantwortlichen."
+    d: "Keine sichere Annahme."

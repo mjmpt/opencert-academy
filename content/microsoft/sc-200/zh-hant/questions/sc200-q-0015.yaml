@@ -1,0 +1,16 @@
+id: sc200-q-0015
+exam: sc-200
+lang: zh-hant
+scenario: "一家託管安全性服務供應商（MSSP）為位於不同租用戶中的多位客戶管理 Sentinel，並希望分析師能從單一位置作業。"
+question: "建議的做法為何？"
+options:
+  - { id: a, text: "使用 Azure Lighthouse，並將工作區保留在各自的客戶租用戶中" }
+  - { id: b, text: "將所有客戶記錄複製到單一 MSSP 工作區" }
+  - { id: c, text: "在每個租用戶中授予分析師來賓 Owner 帳戶" }
+  - { id: d, text: "所有租用戶共用同一組密碼" }
+explanation:
+  correct: "Azure Lighthouse 可委派對客戶工作區的存取權限，讓分析師在不移動資料的情況下從 MSSP 租用戶進行管理。"
+  wrong:
+    b: "會將客戶資料移出其租用戶，並引發成本與隱私問題。"
+    c: "屬於過度授與權限。"
+    d: "不安全。"

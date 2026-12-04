@@ -1,0 +1,31 @@
+id: cissp-q-0065
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fingerprint system lets in some unauthorized people."
+question: "Which error is this, and why does it matter most for security?"
+options:
+  - { id: a, text: "Type II, false acceptance, because impostors get in" }
+  - { id: b, text: "Type I, false rejection, because users are annoyed" }
+  - { id: c, text: "Crossover error, because it is the highest error" }
+  - { id: d, text: "Enrollment error, because templates are missing" }
+answer: [a]
+explanation:
+  correct: "False acceptance lets the wrong person in; it is the main security risk of biometrics."
+  wrong:
+    b: "That affects usability, not security."
+    c: "CER is where both rates are equal."
+    d: "Not the described problem."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/biometrics
+    title: "Biometrics (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["biometric"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

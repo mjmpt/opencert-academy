@@ -1,0 +1,16 @@
+id: cissp-q-0069
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家保险公司的 RBAC 角色数量已经超过员工人数，因为每一项例外都会新建一个角色。"
+question: "最佳的改进方案是什么？"
+options:
+  - { id: a, text: "授予所有人管理员权限" }
+  - { id: b, text: "改用自主访问控制" }
+  - { id: c, text: "使用基于属性的规则处理情境和例外情况，同时保留较少的角色集合" }
+  - { id: d, text: "停止访问审查" }
+explanation:
+  correct: "ABAC 可以在不造成角色数量爆炸的前提下，处理细粒度和依情境而定的决策。"
+  wrong:
+    a: "违反了最小权限原则。"
+    b: "更难进行集中管理。"
+    d: "取消了监督机制。"

@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: de
+scenario: "Insider Risk Management in Microsoft Purview meldet eine Warnung zu einem ausscheidenden Mitarbeiter, der viele sensible Dateien heruntergeladen hat."
+question: "Wo wird das untersucht?"
+options:
+  - { id: a, text: "In einem Fall von Insider Risk Management mit dem Activity Explorer, wobei Personal- und Rechtsabteilung einbezogen werden, wie es die Richtlinie vorschreibt" }
+  - { id: b, text: "Nur in Defender for Identity" }
+  - { id: c, text: "In Azure Policy" }
+  - { id: d, text: "Nur in einer Live-Response-Sitzung" }
+explanation:
+  correct: "Warnungen zu Insider-Risiken werden in Purview in Fälle sortiert. Dort prüfen Analysten die Aktivitäten der Benutzer und eskalieren gemäß der Richtlinie."
+  wrong:
+    b: "Konzentriert sich auf AD-Angriffe."
+    c: "Steuerung von Ressourcen."
+    d: "Geräteaktion, kein Fall-Workflow."

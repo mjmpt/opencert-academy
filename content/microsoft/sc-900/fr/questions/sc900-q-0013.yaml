@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: fr
+scenario: "Un administrateur veut voir l'effet d'une nouvelle politique Conditional Access sur de vraies connexions avant de l'appliquer."
+question: "Que doit-il utiliser ?"
+options:
+  - { id: a, text: "Désactiver la politique et attendre" }
+  - { id: b, text: "L'appliquer immédiatement à tous les utilisateurs" }
+  - { id: c, text: "Utiliser Azure Bastion" }
+  - { id: d, text: "Le mode rapport seul" }
+explanation:
+  correct: "Le mode rapport seul évalue les politiques et journalise les résultats, sans les appliquer."
+  wrong:
+    a: "Ne fournit aucune information."
+    b: "Risqué."
+    c: "Sans rapport avec le besoin."

@@ -1,0 +1,16 @@
+id: cc-q-0089
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名护士从急诊科调至放射科，但同时保留了对两个科室病历系统的访问权限。"
+question: "这属于什么问题？"
+options:
+  - { id: a, text: "身份核验失败" }
+  - { id: b, text: "职责分离" }
+  - { id: c, text: "权限蔓延（Privilege creep）" }
+  - { id: d, text: "不可否认性" }
+explanation:
+  correct: "员工调岗后仍保留原有权限会导致权限不断累积。"
+  wrong:
+    a: "身份核验是在入职时确认个人身份的过程。"
+    b: "职责分离是指拆分敏感任务以防舞弊。"
+    d: "不可否认性涉及证明特定主体执行了某项操作。"

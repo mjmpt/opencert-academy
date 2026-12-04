@@ -1,0 +1,17 @@
+id: sc900-q-0007
+exam: sc-900
+lang: ar
+scenario: "يجب على تطبيق ويب على Azure قراءة الأسرار من Key Vault دون تخزين أي بيانات اعتماد في الكود البرمجي أو التكوين."
+question: "ما هي الهوية التي يجب أن يستخدمها؟"
+options:
+  - { id: a, text: "هوية مُدارة (Managed identity)" }
+  - { id: b, text: "حساب ضيف (Guest user)" }
+  - { id: c, text: "حساب مسؤول مشترك (Shared administrator account)" }
+  - { id: d, text: "هوية جهاز (Device identity)" }
+answer: [a]
+explanation:
+  correct: "الهويات المُدارة هي هويات أحمال عمل تُدار بواسطة Azure؛ ويحصل التطبيق على الرموز المميزة (tokens) دون تخزين الأسرار."
+  wrong:
+    b: "مخصص للأشخاص الخارجيين."
+    c: "غير آمن وليس مخصصاً للتطبيقات."
+    d: "للأجهزة."

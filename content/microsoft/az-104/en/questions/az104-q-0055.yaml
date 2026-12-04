@@ -1,0 +1,31 @@
+id: az104-q-0055
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A route table on a subnet has a user-defined route 0.0.0.0/0 to a firewall. A VM in the subnet still reaches another VM in the same VNet directly."
+question: "Why?"
+options:
+  - { id: a, text: "User-defined routes never apply to VMs" }
+  - { id: b, text: "The firewall is down" }
+  - { id: c, text: "The system route for the VNet address space is more specific than 0.0.0.0/0" }
+  - { id: d, text: "Peering overrides routes" }
+answer: [c]
+explanation:
+  correct: "Azure uses longest prefix match; the VNet route wins for local traffic."
+  wrong:
+    a: "They do."
+    b: "Traffic does not try the firewall."
+    d: "No peering is involved."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+    title: "Virtual network traffic routing (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["user-defined"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

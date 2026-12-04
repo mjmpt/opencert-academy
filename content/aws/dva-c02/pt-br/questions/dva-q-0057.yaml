@@ -1,0 +1,16 @@
+id: dva-q-0057
+exam: dva-c02
+lang: pt-br
+scenario: "Uma equipe quer que a implantação de uma nova versão do Lambda sofra rollback automaticamente se a taxa de erros subir durante a troca de tráfego."
+question: "O que eles devem configurar?"
+options:
+  - { id: a, text: "Apenas um intervalo de canário maior" }
+  - { id: b, text: "Alarmes do CloudWatch no DeploymentPreference do SAM ou no grupo de implantação do CodeDeploy" }
+  - { id: c, text: "Uma fila de mensagens mortas (dead-letter queue)" }
+  - { id: d, text: "Concorrência reservada" }
+explanation:
+  correct: "O CodeDeploy monitora os alarmes listados durante a implantação e faz rollback se algum entrar no estado ALARM."
+  wrong:
+    a: "Dá mais tempo, mas não toma a decisão automaticamente."
+    c: "Captura eventos assíncronos com falha, não faz rollback de implantações."
+    d: "Não tem relação com rollback."

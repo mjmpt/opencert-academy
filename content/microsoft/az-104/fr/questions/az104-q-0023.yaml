@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: fr
+scenario: "Un script a écrasé des centaines de photos dans un conteneur Blob."
+question: "Quelle fonctionnalité, si elle a été activée au préalable, permet de restaurer le contenu précédent ?"
+options:
+  - { id: a, text: "Le contrôle de version des blobs" }
+  - { id: b, text: "Le niveau Archive" }
+  - { id: c, text: "Le pare-feu de stockage" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "Le contrôle de version des blobs conserve automatiquement les versions précédentes lorsque des blobs sont écrasés."
+  wrong:
+    b: "Un niveau de tarification."
+    c: "Contrôle réseau."
+    d: "Pour les partages de fichiers."

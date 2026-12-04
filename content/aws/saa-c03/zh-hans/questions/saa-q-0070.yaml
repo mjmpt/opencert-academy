@@ -1,0 +1,16 @@
+id: saa-q-0070
+exam: saa-c03
+lang: zh-hans
+scenario: "日志文件在 30 天内经常被读取，随后一年内极少读取，然后被删除。"
+question: "什么方式可以自动控制存储成本？"
+options:
+  - { id: a, text: "每月手动迁移" }
+  - { id: b, text: "版本控制" }
+  - { id: c, text: "配置包含转换和过期操作的 S3 Lifecycle 规则" }
+  - { id: d, text: "跨区域复制" }
+explanation:
+  correct: "生命周期规则可根据对象年龄在不同存储类别之间移动对象并删除对象。"
+  wrong:
+    a: "容易出错。"
+    b: "会保留旧版本。"
+    d: "会增加成本。"

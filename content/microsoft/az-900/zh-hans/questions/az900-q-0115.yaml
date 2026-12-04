@@ -1,0 +1,16 @@
+id: az900-q-0115
+exam: az-900
+lang: zh-hans
+scenario: "当主区域关闭时，应用程序必须能够继续从第二个区域读取数据，而无需等待故障转移。"
+question: "哪个选项符合要求？"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "GRS" }
+  - { id: d, text: "RA-GRS 或 RA-GZRS" }
+explanation:
+  correct: "具备读取访问权限的地缘冗余选项允许随时从次要区域进行读取。"
+  wrong:
+    a: "单个数据中心。"
+    b: "单个区域。"
+    c: "在发生故障转移之前，次要区域不可读。"

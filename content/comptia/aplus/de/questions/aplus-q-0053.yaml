@@ -1,0 +1,16 @@
+id: aplus-q-0053
+exam: aplus
+lang: de
+scenario: "Patientendokumente liegen im Druckerausgabefach, bis jemand sie abholt."
+options:
+  - { id: a, text: "Duplexdruck" }
+  - { id: b, text: "Sicheres Drucken, das Aufträge per PIN oder Ausweis am Gerät freigibt" }
+  - { id: c, text: "Standardmäßig Graustufen" }
+  - { id: d, text: "Wi-Fi Direct" }
+question: "Welches Feature verhindert dies?"
+explanation:
+  correct: "Zurückgehaltene Aufträge werden erst gedruckt, wenn der Benutzer anwesend ist."
+  wrong:
+    a: "Druckt beide Seiten."
+    c: "Kosteneinsparung."
+    d: "Verbindungsoption."

@@ -1,0 +1,31 @@
+id: saa-q-0026
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HPC simulation needs the lowest possible network latency and highest throughput between its instances."
+question: "How should the instances be placed?"
+options:
+  - { id: a, text: "Spread placement group across AZs" }
+  - { id: b, text: "Partition placement group" }
+  - { id: c, text: "Cluster placement group in one AZ" }
+  - { id: d, text: "Default placement in several Regions" }
+answer: [c]
+explanation:
+  correct: "A cluster placement group packs instances close together in one AZ for low latency and high throughput."
+  wrong:
+    a: "Spread maximizes separation, not low latency."
+    b: "Partitions separate racks for distributed systems."
+    d: "Cross-Region latency is high."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html
+    title: "Placement groups (Amazon EC2)"
+    checked: 2026-11-22
+    expect: ["cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aplus-q-0178
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician will be 25 minutes late to a user's appointment."
+question: "What should the technician do?"
+options:
+  - { id: a, text: "Contact the user before the agreed time with a new arrival estimate" }
+  - { id: b, text: "Arrive late without comment" }
+  - { id: c, text: "Skip the appointment" }
+  - { id: d, text: "Send a colleague without telling the user" }
+answer: [a]
+explanation:
+  correct: "Set and manage expectations proactively."
+  wrong:
+    b: "Unprofessional."
+    c: "Unprofessional."
+    d: "Confusing."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-2-v15/
+    title: "CompTIA A+ Core 2 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1202"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

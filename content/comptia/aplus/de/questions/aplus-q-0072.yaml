@@ -1,0 +1,16 @@
+id: aplus-q-0072
+exam: aplus
+lang: de
+scenario: "Nach einem Stromausfall meldet ein PC \"No bootable device\". Die Firmware listet die SSD auf, aber der Boot-Modus hat sich auf Legacy geändert."
+question: "Was behebt das Problem?"
+options:
+  - { id: a, text: "Die SSD austauschen" }
+  - { id: b, text: "diskpart clean ausführen" }
+  - { id: c, text: "Den Boot-Modus wieder auf UEFI stellen und die SSD in der Boot-Reihenfolge an die erste Stelle setzen" }
+  - { id: d, text: "Den Grafiktreiber neu installieren" }
+explanation:
+  correct: "Eine Inkompatibilität des Boot-Modus verhindert das Starten einer GPT/UEFI-Installation."
+  wrong:
+    a: "Sie wird erkannt."
+    b: "Zerstört Daten."
+    d: "Steht in keinem Zusammenhang."

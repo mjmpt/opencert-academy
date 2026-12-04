@@ -1,0 +1,31 @@
+id: sp8-q-0009
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team wants a shared, unique name for a specific publicly known software flaw so vendors and scanners refer to the same issue."
+question: "Which system provides this identifier?"
+options:
+  - { id: a, text: "Common Vulnerabilities and Exposures (CVE)" }
+  - { id: b, text: "Common Vulnerability Scoring System (CVSS)" }
+  - { id: c, text: "Security Content Automation Protocol (SCAP)" }
+  - { id: d, text: "MITRE ATT&CK" }
+answer: [a]
+explanation:
+  correct: "A CVE ID is a unique identifier for a publicly known vulnerability."
+  wrong:
+    b: "CVSS scores severity; it does not name flaws."
+    c: "SCAP is a set of standards for automated checks."
+    d: "ATT&CK catalogs attacker techniques, not individual vulnerabilities."
+sources:
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-11-22
+    expect: ["Common Vulnerability Scoring System"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

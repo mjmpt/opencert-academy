@@ -1,0 +1,16 @@
+id: netp-q-0045
+exam: netplus
+lang: de
+scenario: "Ein IP-Telefon und ein PC teilen sich eine Netzwerkdose, und ihr Datenverkehr muss sich in unterschiedlichen VLANs befinden."
+question: "Was sollte auf dem Switch-Port konfiguriert werden?"
+options:
+  - { id: a, text: "Ein Trunk zum PC" }
+  - { id: b, text: "Port Mirroring" }
+  - { id: c, text: "Ein Access-VLAN für Daten und ein Voice-VLAN für das Telefon" }
+  - { id: d, text: "Link Aggregation" }
+explanation:
+  correct: "Voice-VLAN ermöglicht es dem Telefon, Sprachverkehr zu taggen, während der PC das ungetaggte Access-VLAN nutzt."
+  wrong:
+    a: "PCs verwenden normalerweise keine Trunks."
+    b: "Kopiert Datenverkehr."
+    d: "Bündelt Verbindungen."

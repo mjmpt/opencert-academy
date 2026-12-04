@@ -1,0 +1,31 @@
+id: aplus-q-0164
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A change request describes how to undo the change if it fails."
+question: "What is this part called?"
+options:
+  - { id: a, text: "Scope" }
+  - { id: b, text: "Rollback plan" }
+  - { id: c, text: "Purpose" }
+  - { id: d, text: "End-user acceptance" }
+answer: [b]
+explanation:
+  correct: "A rollback plan returns the system to its previous state."
+  wrong:
+    a: "What is affected."
+    c: "Why it is needed."
+    d: "Users confirm it works."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5 Security and Privacy Controls"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

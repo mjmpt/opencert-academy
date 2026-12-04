@@ -1,0 +1,16 @@
+id: sc200-q-0023
+exam: sc-200
+lang: it
+scenario: "Una query di advanced hunting in Defender XDR individua dispositivi che hanno eseguito una copia rinominata di uno strumento di amministrazione remota. Il SOC desidera eseguirla regolarmente, generare avvisi e isolare il dispositivo."
+question: "Cosa dovrebbe creare l'analista?"
+options:
+  - { id: a, text: "Un workbook di Sentinel" }
+  - { id: b, text: "Una custom detection rule dalla query, con un'azione di risposta per isolare il dispositivo" }
+  - { id: c, text: "Una regola ASR" }
+  - { id: d, text: "Un gruppo di dispositivi" }
+explanation:
+  correct: "Le custom detection rule eseguono query di advanced hunting in modo pianificato, creano avvisi e possono intraprendere azioni di risposta come l'isolamento."
+  wrong:
+    a: "Visualizza solo i dati."
+    c: "Le regole ASR sono comportamenti predefiniti, non query personalizzate."
+    d: "Delimita l'ambito dei dispositivi; non esegue rilevamenti."

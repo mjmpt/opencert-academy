@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: pt-br
+scenario: "Uma equipe de ciência de dados quer notebooks Spark sobre o data lake para treinar modelos de previsão de cancelamento de clientes."
+question: "Qual recurso atende?"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "Um serviço de análise baseado em Spark, como o Azure Databricks ou os notebooks do Fabric" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Os notebooks Spark executam preparação de dados e machine learning em larga escala sobre os dados do lake."
+  wrong:
+    a: "Fluxos de integração."
+    c: "Roteamento de DNS."
+    d: "Acesso administrativo."

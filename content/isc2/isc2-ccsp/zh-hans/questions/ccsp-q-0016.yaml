@@ -1,0 +1,16 @@
+id: ccsp-q-0016
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "欺诈检测模型的训练数据来自一条多个团队均可修改的数据流水线。"
+question: "哪一项威胁会最直接地增加？"
+options:
+  - { id: a, text: "DDoS" }
+  - { id: b, text: "虚拟机管理程序逃逸" }
+  - { id: c, text: "肩窥" }
+  - { id: d, text: "数据投毒" }
+explanation:
+  correct: "被篡改的训练数据会改变模型行为；必须保护流水线并追踪数据血缘。"
+  wrong:
+    a: "属于针对服务的可用性攻击。"
+    b: "属于基础设施攻击。"
+    c: "属于物理窥视。"

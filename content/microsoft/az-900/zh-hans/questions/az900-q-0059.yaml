@@ -1,0 +1,16 @@
+id: az900-q-0059
+exam: az-900
+lang: zh-hans
+scenario: "一位工程师在 Azure 门户中创建了一个存储账户，另一位工程师使用 Azure PowerShell，第三位工程师使用 Bicep 文件。所有三个请求都针对相同的 RBAC 权限和 Azure Policy 规则进行了检查。"
+question: "哪个 Azure 服务接收并处理所有三个请求？"
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: "Azure Resource Manager 是 Azure 的部署和管理层。门户、PowerShell、CLI、REST API 和模板都将请求发送到该层，因此无论使用什么工具，结果和访问检查都是一致的。"
+  wrong:
+    b: "Azure Monitor 收集指标和日志。它不处理部署请求。"
+    c: "Domain Services 提供托管域功能，而不是资源部署。"
+    d: "Service Health 报告 Azure 事件。它不处理请求。"

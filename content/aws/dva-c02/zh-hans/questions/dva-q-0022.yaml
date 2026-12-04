@@ -1,0 +1,16 @@
+id: dva-q-0022
+exam: dva-c02
+lang: zh-hans
+scenario: "用户从浏览器上传最大 2 GB 的文件。由于有效负载限制，通过 API Gateway 和 Lambda 的上传失败。"
+question: "推荐的设计是什么？"
+options:
+  - { id: a, text: "提高 API Gateway 有效负载限制" }
+  - { id: b, text: "在请求中对文件进行 Base64 编码" }
+  - { id: c, text: "返回预签名的 S3 URL 并让浏览器直接上传到 S3" }
+  - { id: d, text: "将文件存储在 DynamoDB 中" }
+explanation:
+  correct: "预签名 URL 允许客户端在有限时间内无需 AWS 凭证即可将一个对象直接上传到 S3。"
+  wrong:
+    a: "无法将限制提高到该大小。"
+    b: "使有效负载变得更大。"
+    d: "项目大小限制远低于 2 GB。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0002
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Kunde muss einen SaaS-Anbieter verlassen können und dabei alle seine Daten in einem nutzbaren Format sowie anschließend eine bestätigte Löschung erhalten."
+question: "Welchen Cloud-Aspekt beschreibt dies?"
+options:
+  - { id: a, text: "Interoperabilität" }
+  - { id: b, text: "Elastizität" }
+  - { id: c, text: "Reversibilität" }
+  - { id: d, text: "Mandantenfähigkeit" }
+explanation:
+  correct: "Reversibilität umfasst den Abruf von Daten und deren Entfernung vom Anbieter am Ende des Dienstes."
+  wrong:
+    a: "Zusammenarbeit mit anderen Systemen."
+    b: "Skalierung von Kapazität."
+    d: "Gemeinsam genutzte Infrastruktur."

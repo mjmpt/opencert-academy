@@ -1,0 +1,16 @@
+id: ccsp-q-0009
+exam: isc2-ccsp
+lang: de
+scenario: "Auditoren verlangen einen Nachweis, dass archivierte Aufzeichnungen nicht verändert wurden und dass das Unternehmen nicht abstreiten kann, sie erstellt zu haben."
+question: "Welche Kontrolle bietet beides?"
+options:
+  - { id: a, text: "Nur Hashing der Aufzeichnungen" }
+  - { id: b, text: "Hashing der Aufzeichnungen und Signieren der Hashes mit einem geschützten privaten Schlüssel" }
+  - { id: c, text: "Verschlüsseln der Aufzeichnungen" }
+  - { id: d, text: "Speichern der Aufzeichnungen in zwei Regionen" }
+explanation:
+  correct: "Signaturen über Hashes gewährleisten Integrität und Nichtabstreitbarkeit (Non-Repudiation)."
+  wrong:
+    a: "Jeder kann einen Hash neu berechnen; keine Nichtabstreitbarkeit."
+    c: "Vertraulichkeit, kein Herkunftsnachweis."
+    d: "Verfügbarkeit."

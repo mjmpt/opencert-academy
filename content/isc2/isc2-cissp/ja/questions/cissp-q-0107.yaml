@@ -1,0 +1,16 @@
+id: cissp-q-0107
+exam: isc2-cissp
+lang: ja
+scenario: "代替サイトでシステムを起動し、プライマリサイトを稼働させたまま実際のトランザクションを処理します。"
+question: "これはどのDRテストですか。"
+options:
+  - { id: a, text: "並行テスト（Parallel test）" }
+  - { id: b, text: "全面中断テスト（Full interruption test）" }
+  - { id: c, text: "机上演習（Tabletop exercise）" }
+  - { id: d, text: "読み合わせ（Read-through）" }
+explanation:
+  correct: "並行テストは本番環境を中断させることなく、代替サイトを並行稼働させて検証します。"
+  wrong:
+    b: "プライマリサイトをシャットダウンすることになります。"
+    c: "議論のみを行います。"
+    d: "文書の確認のみを行います。"

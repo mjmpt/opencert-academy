@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: zh-hant
+scenario: "針對高風險系統管理員動作的 Sentinel 偵測，必須在事件發生後約一分鐘內觸發。"
+question: "哪種分析規則類型最合適？"
+options:
+  - { id: a, text: "近乎即時 (NRT) 規則" }
+  - { id: b, text: "每日執行的排程規則" }
+  - { id: c, text: "僅使用 Fusion" }
+  - { id: d, text: "Microsoft 安全性事件建立規則" }
+explanation:
+  correct: "NRT 規則每分鐘針對最新資料執行一次，可提供最快速的自訂偵測。"
+  wrong:
+    b: "執行頻率太慢。"
+    c: "用於關聯多階段攻擊，並非每分鐘執行的自訂規則。"
+    d: "用於從其他 Microsoft 產品的警示建立事件。"

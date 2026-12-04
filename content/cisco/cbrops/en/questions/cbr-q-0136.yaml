@@ -1,0 +1,31 @@
+id: cbr-q-0136
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The SOC has detailed procedures for malware cleanup, but during an incident nobody knows who may take a production system offline."
+question: "Which plan element is missing?"
+options:
+  - { id: a, text: "Metrics" }
+  - { id: b, text: "Roadmap" }
+  - { id: c, text: "Senior management approval and defined authority" }
+  - { id: d, text: "Tool list" }
+answer: [c]
+explanation:
+  correct: "The plan must carry management approval and state who has authority to act, or the team stalls when decisions are needed."
+  wrong:
+    a: "Measure performance."
+    b: "Future maturity."
+    d: "Not the issue."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST, withdrawn)"
+    checked: 2026-11-25
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: netp-q-0017
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new DNS server answers small queries, but zone transfers to the secondary fail."
+question: "What should the firewall allow?"
+options:
+  - { id: a, text: "Only UDP 53" }
+  - { id: b, text: "TCP 853 only" }
+  - { id: c, text: "UDP 67" }
+  - { id: d, text: "TCP 53 in addition to UDP 53" }
+answer: [d]
+explanation:
+  correct: "DNS uses UDP 53 for most queries and TCP 53 for zone transfers and large responses."
+  wrong:
+    a: "Zone transfers use TCP."
+    b: "DNS over TLS, not zone transfers."
+    c: "DHCP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain names: implementation and specification"
+    checked: 2026-11-24
+    expect: ["domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0018
+exam: clf-c02
+lang: fr
+scenario: "Une application sur une instance EC2 doit lire des objets d'un bucket S3. Un développeur propose de stocker une clé d'accès dans le fichier de configuration de l'application."
+question: "Quelle approche recommandée faut-il retenir à la place ?"
+options:
+  - { id: a, text: "Utiliser la clé d'accès de l'utilisateur root, protégée par la MFA" }
+  - { id: b, text: "Créer un utilisateur IAM pour l'application et envoyer sa clé par e-mail au développeur" }
+  - { id: c, text: "Attacher à l'instance un rôle IAM avec un accès en lecture à ce bucket" }
+  - { id: d, text: "Rendre le bucket public pour ne plus avoir besoin d'identifiants" }
+explanation:
+  correct: "Un rôle IAM donne à l'instance des identifiants temporaires qui sont renouvelés automatiquement. Accorder un accès en lecture à un seul bucket respecte le moindre privilège."
+  wrong:
+    a: "Les clés d'accès root ne devraient pas exister, et root a bien plus d'accès que l'application n'en a besoin."
+    b: "Les clés de longue durée stockées dans des fichiers peuvent fuir. Les rôles sont la méthode recommandée pour les charges de travail."
+    d: "Un bucket public expose les données à tout le monde."

@@ -1,0 +1,16 @@
+id: sc900-q-0018
+exam: sc-900
+lang: ko
+scenario: "Azure Application Gateway 뒤에 호스팅된 웹 앱이 SQL 인젝션 시도를 받고 있습니다."
+question: "이를 막아 주는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "네트워크 보안 그룹" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "WAF는 HTTP 트래픽을 검사하고, SQL 인젝션이나 크로스 사이트 스크립팅 같은 일반적인 공격을 차단합니다."
+  wrong:
+    b: "IP, 포트, 프로토콜로만 필터링합니다."
+    c: "VM에 대한 관리자 접근용입니다."
+    d: "비밀을 저장합니다."

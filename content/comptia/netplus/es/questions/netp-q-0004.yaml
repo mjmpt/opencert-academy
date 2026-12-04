@@ -1,0 +1,16 @@
+id: netp-q-0004
+exam: netplus
+lang: es
+scenario: "Una aplicación de streaming de video tolera algunos paquetes perdidos, pero no el retraso, así que sus desarrolladores eligieron un transporte sin conexión."
+question: "¿Qué protocolo eligieron?"
+options:
+  - { id: a, text: "TCP" }
+  - { id: b, text: "UDP" }
+  - { id: c, text: "ICMP" }
+  - { id: d, text: "ARP" }
+explanation:
+  correct: "UDP envía datagramas sin configuración de conexión ni retransmisión, lo que se adapta a los medios en tiempo real."
+  wrong:
+    a: "Está orientado a conexión y con retransmisiones."
+    c: "Se usa para diagnósticos y errores."
+    d: "Resuelve direcciones en una LAN."

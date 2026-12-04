@@ -1,0 +1,16 @@
+id: az900-q-0081
+exam: az-900
+lang: pt-br
+scenario: "Um web app substitui automaticamente uma instância com falha e envia um alerta à equipe, sem nenhum passo manual."
+question: "Qual parte da capacidade de gerenciamento isso mostra?"
+options:
+  - { id: a, text: "Gerenciamento na nuvem pelo portal" }
+  - { id: b, text: "Governança com políticas" }
+  - { id: c, text: "Preço baseado em consumo" }
+  - { id: d, text: "Gerenciamento da nuvem: monitoramento automático e autorrecuperação" }
+explanation:
+  correct: "O gerenciamento da nuvem inclui o autoscale, a substituição de recursos com falha e os alertas sobre métricas."
+  wrong:
+    a: "É o uso manual de ferramentas."
+    b: "Trata da conformidade."
+    c: "Trata do custo."

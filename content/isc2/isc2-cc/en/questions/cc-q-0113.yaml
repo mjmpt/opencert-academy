@@ -1,0 +1,31 @@
+id: cc-q-0113
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to encrypt large backups quickly with one shared key."
+question: "Which type of encryption fits?"
+options:
+  - { id: a, text: "Asymmetric" }
+  - { id: b, text: "Symmetric, such as AES" }
+  - { id: c, text: "Hashing" }
+  - { id: d, text: "Encoding" }
+answer: [b]
+explanation:
+  correct: "Symmetric encryption is fast for bulk data."
+  wrong:
+    a: "Slower, uses key pairs."
+    c: "One-way, not encryption."
+    d: "Not security."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/encryption
+    title: "Encryption (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

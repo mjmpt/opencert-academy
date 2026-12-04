@@ -1,0 +1,16 @@
+id: aplus-q-0059
+exam: aplus
+lang: de
+scenario: "Die Webserver eines Einzelhändlers skalieren während eines Verkaufs automatisch hoch und danach wieder herunterskalieren."
+options:
+  - { id: a, text: "Breiter Netzwerkzugriff" }
+  - { id: b, text: "Ressourcen-Pooling" }
+  - { id: c, text: "Schnelle Elastizität" }
+  - { id: d, text: "Community Cloud" }
+question: "Welches Cloud-Merkmal ist das?"
+explanation:
+  correct: "Elastizität ist die schnelle Skalierung entsprechend der Nachfrage."
+  wrong:
+    a: "Zugriff von vielen Geräten."
+    b: "Gemeinsentlich genutzte Anbieterressourcen."
+    d: "Ein Bereitstellungsmodell."

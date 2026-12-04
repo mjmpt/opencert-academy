@@ -1,0 +1,16 @@
+id: pca-q-0042
+exam: gcp-pca
+lang: ja
+scenario: "ある会社は、モデルを学習させずに、スキャンされた20,000件のリース契約から日付と賃料を抽出しなければなりません。"
+question: "最初に適しているのはどの選択肢ですか。"
+options:
+  - { id: a, text: "GPUでのカスタム学習" }
+  - { id: b, text: "Speech-to-Text" }
+  - { id: c, text: "事前構築済みのドキュメント処理API" }
+  - { id: d, text: "Bigtable" }
+explanation:
+  correct: "事前構築済みのドキュメント処理は、MLの学習なしで、ドキュメントから構造化データを抽出します。"
+  wrong:
+    a: "不要です。"
+    b: "音声向けです。"
+    d: "データベースです。"

@@ -1,0 +1,16 @@
+id: cissp-q-0146
+exam: isc2-cissp
+lang: es
+scenario: "Un portátil no debe liberar la clave de cifrado de su disco si el cargador de arranque ha sido modificado."
+question: "¿Qué capacidad lo respalda?"
+options:
+  - { id: a, text: "Un Trusted Platform Module (TPM) que sella la clave a los valores de arranque medido" }
+  - { id: b, text: "Un cortafuegos del equipo" }
+  - { id: c, text: "Firmas antivirus" }
+  - { id: d, text: "Un filtro de privacidad de pantalla" }
+explanation:
+  correct: "El TPM mide los componentes de arranque en sus registros y libera las claves selladas solo cuando las mediciones coinciden con los valores esperados."
+  wrong:
+    b: "Es un control de red."
+    c: "Se ejecuta demasiado tarde en el arranque."
+    d: "Solo protege la privacidad física."

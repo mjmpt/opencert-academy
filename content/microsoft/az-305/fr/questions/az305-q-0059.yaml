@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: fr
+scenario: "Un site web fonctionne dans deux régions et doit basculer en quelques secondes, avec un WAF et une mise en cache en périphérie."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "Application Gateway dans une seule région" }
+explanation:
+  correct: "Front Door est un service mondial de couche 7 avec anycast, bascule rapide, mise en cache et WAF."
+  wrong:
+    a: "Il repose sur le DNS ; la bascule dépend du TTL, et il n'a pas de WAF."
+    b: "Couche 4 régionale."
+    d: "Régional uniquement."

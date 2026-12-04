@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: zh-hans
+scenario: "一起诉讼要求公司保留并提交与某个项目相关的所有电子邮件和 Teams 消息。"
+question: "哪项解决方案最合适？"
+options:
+  - { id: a, text: "包含案件、保留和搜索的 eDiscovery" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "eDiscovery 案件使用保留来保存内容，并使用搜索来收集和导出内容。"
+  wrong:
+    b: "用于记录活动，而非为法律案件保留内容。"
+    c: "用于防止共享。"
+    d: "用于设备保护。"

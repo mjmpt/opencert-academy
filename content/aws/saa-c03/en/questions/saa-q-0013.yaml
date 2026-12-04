@@ -1,0 +1,31 @@
+id: saa-q-0013
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs one place to define backup schedules and retention for EC2, EBS, RDS, DynamoDB and EFS, with copies to another Region."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon S3 Cross-Region Replication" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "Amazon Data Lifecycle Manager only" }
+  - { id: d, text: "AWS DataSync" }
+answer: [b]
+explanation:
+  correct: "AWS Backup centralizes backup plans across many services, including cross-Region and cross-account copies and retention."
+  wrong:
+    a: "That covers S3 objects only."
+    c: "DLM covers EBS snapshots and AMIs, not all services."
+    d: "DataSync transfers data; it is not a backup policy manager."
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup?"
+    checked: 2026-11-22
+    expect: ["aws backup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

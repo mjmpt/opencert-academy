@@ -1,0 +1,31 @@
+id: sc200-q-0036
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst wants a natural-language summary of a complex incident and a suggested KQL query, inside the Defender portal."
+question: "Which capability provides this?"
+options:
+  - { id: a, text: "Threat analytics" }
+  - { id: b, text: "Microsoft Security Copilot embedded in Defender XDR" }
+  - { id: c, text: "Secure Score" }
+  - { id: d, text: "A workbook" }
+answer: [b]
+explanation:
+  correct: "Security Copilot embedded in Defender XDR can summarize incidents, guide response and generate KQL from natural language."
+  wrong:
+    a: "Reports on threat campaigns."
+    c: "Posture score."
+    d: "Visualizations."
+sources:
+  - url: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+    title: "What is Microsoft Security Copilot? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["security copilot", "embedded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

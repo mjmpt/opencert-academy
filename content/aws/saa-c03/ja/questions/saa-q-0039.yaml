@@ -1,0 +1,16 @@
+id: saa-q-0039
+exam: saa-c03
+lang: ja
+scenario: "あるデータレイクにはアクセスパターンが予測できないオブジェクトが含まれています。チームはパターンの分析や取得料金の支払いを避けたいと考えています。"
+question: "どのストレージクラスが適していますか。"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 Glacier Deep Archive" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "Intelligent-Tieringは、わずかなモニタリング料金で、取得料金なしにアクセス階層間でオブジェクトを自動的に移動します。"
+  wrong:
+    a: "取得料金が発生し、既知の低頻度アクセスに適しています。"
+    c: "取得に数時間かかります。"
+    d: "単一AZであり、取得料金が発生します。"

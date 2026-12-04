@@ -1,0 +1,31 @@
+id: aif-q-0036
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor asks a bank for AWS's own SOC and ISO compliance reports."
+question: "Where can the bank download them?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Artifact" }
+answer: [d]
+explanation:
+  correct: "AWS Artifact provides on-demand access to AWS compliance reports and agreements."
+  wrong:
+    a: "CloudTrail logs API calls in the bank's account."
+    b: "Config records resource configurations."
+    c: "Inspector scans for vulnerabilities."
+sources:
+  - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+    title: "What is AWS Artifact?"
+    checked: 2026-11-22
+    expect: ["artifact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

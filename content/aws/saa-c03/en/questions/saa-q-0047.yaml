@@ -1,0 +1,31 @@
+id: saa-q-0047
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application on EC2 needs to read objects from one S3 bucket."
+question: "What is the most secure way to grant access?"
+options:
+  - { id: a, text: "Store an IAM user's access keys on the instance" }
+  - { id: b, text: "Attach an IAM role with a policy allowing read on that bucket" }
+  - { id: c, text: "Make the bucket public" }
+  - { id: d, text: "Use the root account keys" }
+answer: [b]
+explanation:
+  correct: "Instance roles provide temporary credentials scoped by policy."
+  wrong:
+    a: "Long-lived credentials on disk."
+    c: "Exposes data."
+    d: "Never for applications."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+    title: "IAM roles"
+    checked: 2026-11-24
+    expect: ["role"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

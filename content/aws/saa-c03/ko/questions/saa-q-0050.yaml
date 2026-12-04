@@ -1,0 +1,16 @@
+id: saa-q-0050
+exam: saa-c03
+lang: ko
+scenario: "Application Load Balancer 뒤에 있는 퍼블릭 웹 애플리케이션이 SQL 인젝션 시도의 표적이 되고 있습니다."
+question: "이러한 요청을 필터링하는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "네트워크 ACL(Network ACLs)" }
+  - { id: b, text: "보안 그룹(Security groups)" }
+  - { id: c, text: "로드 밸런서에 연결된 AWS WAF" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS WAF는 SQL 인젝션 보호와 같은 규칙을 사용하여 HTTP 요청을 검사합니다."
+  wrong:
+    a: "IP와 포트로만 필터링합니다."
+    b: "IP와 포트로만 필터링합니다."
+    d: "백업 서비스입니다."

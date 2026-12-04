@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: zh-hans
+scenario: "一位团队负责人必须能够在某个资源组中创建和管理所有资源，但不能将访问权限授予其他任何人。"
+question: "哪个内置角色符合要求？"
+options:
+  - { id: a, text: "所有者" }
+  - { id: b, text: "参与者" }
+  - { id: c, text: "读者" }
+  - { id: d, text: "用户访问管理员" }
+explanation:
+  correct: "参与者可以管理所有资源，但不能分配角色。"
+  wrong:
+    a: "所有者也可以分配角色。"
+    c: "只读。"
+    d: "只能管理访问权限。"

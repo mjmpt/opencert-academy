@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: ja
+scenario: "どのオンプレミスのサーバーが互いに通信しているかは誰にも分からず、チームはそれらを移行のウェーブにまとめなければなりません。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "依存関係分析を伴う Azure Migrate の検出" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "オンプレミス向けの Network Watcher" }
+  - { id: d, text: "サーバー名から推測する" }
+explanation:
+  correct: "Azure Migrate はサーバーを検出し、依存関係を対応付けるため、関連するサーバーをまとめて移行できます。"
+  wrong:
+    b: "Azure のリソースに対して動作します。"
+    c: "Network Watcher は Azure 内で動作します。"
+    d: "信頼できません。"

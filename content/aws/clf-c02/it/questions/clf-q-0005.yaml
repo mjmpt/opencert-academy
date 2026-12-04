@@ -1,0 +1,16 @@
+id: clf-q-0005
+exam: clf-c02
+lang: it
+scenario: "Un sistema di ordini gira su una sola istanza di database. Quando si è guastata il mese scorso, il negozio è rimasto fermo per quattro ore, finché qualcuno non ha ripristinato un backup."
+question: "Quale pilastro è in gioco, e quale modifica suggerisce?"
+options:
+  - { id: a, text: "Sicurezza: crittografare il database a riposo" }
+  - { id: b, text: "Affidabilità: attivare uno standby in una seconda Availability Zone con failover automatico" }
+  - { id: c, text: "Efficienza delle prestazioni: passare a un tipo di istanza più grande" }
+  - { id: d, text: "Ottimizzazione dei costi: acquistare un Savings Plan per il database" }
+explanation:
+  correct: "Il ripristino automatico dopo un guasto è il pilastro dell'affidabilità. Uno standby Multi-AZ elimina il singolo punto di guasto."
+  wrong:
+    a: "La crittografia protegge i dati, ma non tiene aperto il negozio quando l'istanza si guasta."
+    c: "Un'istanza più grande resta comunque una singola istanza e può ancora guastarsi."
+    d: "Un Savings Plan abbassa il prezzo, non i tempi di fermo."

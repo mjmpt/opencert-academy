@@ -1,0 +1,31 @@
+id: sp8-q-0028
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A payment system replaces card numbers with random reference values; the real numbers are stored in a separate secured vault."
+question: "Which data protection method is this?"
+options:
+  - { id: a, text: "Tokenization" }
+  - { id: b, text: "Masking" }
+  - { id: c, text: "Hashing" }
+  - { id: d, text: "Data transpose" }
+answer: [a]
+explanation:
+  correct: "Tokenization substitutes a token for the sensitive value and keeps the mapping in a protected vault."
+  wrong:
+    b: "Masking hides part of a value for display."
+    c: "Hashing is one-way and has no vault to map back."
+    d: "That rearranges data values."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of PII (NIST)"
+    checked: 2026-11-22
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

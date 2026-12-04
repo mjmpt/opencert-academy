@@ -1,0 +1,31 @@
+id: netp-q-0095
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician has confirmed the cause of an outage."
+question: "What is the next step in the troubleshooting methodology?"
+options:
+  - { id: a, text: "Document findings" }
+  - { id: b, text: "Establish a plan of action and identify potential effects" }
+  - { id: c, text: "Question the users again" }
+  - { id: d, text: "Verify full system functionality" }
+answer: [b]
+explanation:
+  correct: "After testing the theory, plan the fix and consider its effects."
+  wrong:
+    a: "That is the last step."
+    c: "That was the first step."
+    d: "After implementing."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

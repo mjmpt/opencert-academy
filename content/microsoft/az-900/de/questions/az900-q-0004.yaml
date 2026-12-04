@@ -1,0 +1,16 @@
+id: az900-q-0004
+exam: az-900
+lang: de
+scenario: "Die Entwickler einer Marketingagentur möchten ein in .NET geschriebenes Kundenportal veröffentlichen. Sie möchten kein Betriebssystem installieren, patchen oder sichern müssen."
+question: "Welcher Diensttyp entspricht dieser Anforderung?"
+options:
+  - { id: a, text: "Infrastructure as a Service unter Verwendung eines Windows-basierten virtuellen Computers" }
+  - { id: b, text: "Platform as a Service unter Verwendung von Azure App Service" }
+  - { id: c, text: "Lokales Hosting auf einem Server im Büro der Agentur" }
+  - { id: d, text: "Infrastructure as a Service unter Verwendung von Azure Virtual Desktop" }
+explanation:
+  correct: "Platform as a Service führt das Betriebssystem und die Laufzeitumgebung für Sie aus. Azure App Service gehostet Web-Apps, ohne dass der Kunde das zugrundeliegende Betriebssystem verwalten muss."
+  wrong:
+    a: Ein virtueller Computer ist IaaS, sodass die Entwickler das Betriebssystem selbst installieren und patchen müssten.
+    c: Lokales Hosting belässt jede Schicht einschließlich des Betriebssystems bei der Agentur.
+    d: Azure Virtual Desktop stellt Benutzeroberflächen für Desktops bereit. Dies ist keine Methode zum Hosting einer Web-App.

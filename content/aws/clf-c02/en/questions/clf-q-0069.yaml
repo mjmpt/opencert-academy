@@ -1,0 +1,31 @@
+id: clf-q-0069
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail chain keeps its point-of-sale systems in each store and its ordering application on AWS, connected over a VPN."
+question: "Which deployment model is this?"
+options:
+  - { id: a, text: "Cloud" }
+  - { id: b, text: "On-premises" }
+  - { id: c, text: "Hybrid" }
+  - { id: d, text: "Software as a service" }
+answer: [c]
+explanation:
+  correct: "A hybrid deployment connects cloud resources to existing systems that stay on premises."
+  wrong:
+    a: "In a cloud deployment all parts run in the cloud."
+    b: "On-premises keeps everything in the company's own datacenter."
+    d: "SaaS is a service model, not a deployment model."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["hybrid deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

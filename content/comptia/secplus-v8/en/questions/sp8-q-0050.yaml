@@ -1,0 +1,31 @@
+id: sp8-q-0050
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigator needs the running processes, open network connections and encryption keys from a suspect server before it is shut down."
+question: "What should be collected?"
+options:
+  - { id: a, text: "A bit-level disk image only" }
+  - { id: b, text: "Firewall logs only" }
+  - { id: c, text: "A VM template" }
+  - { id: d, text: "A memory dump" }
+answer: [d]
+explanation:
+  correct: "A memory dump captures volatile data such as processes, connections and keys, which disappear at shutdown."
+  wrong:
+    a: "Disk images do not include volatile memory."
+    b: "These do not show processes or keys."
+    c: "Templates do not hold current state."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-22
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: it
+scenario: "4 TB di dati SQL Server devono passare ad Azure SQL Managed Instance con un'interruzione di soli pochi minuti."
+question: "Quale approccio è adatto?"
+options:
+  - { id: a, text: "Backup e ripristino offline nel fine settimana" }
+  - { id: b, text: "Esportazione BACPAC" }
+  - { id: c, text: "AzCopy dei file MDF" }
+  - { id: d, text: "Una migrazione online con Azure Database Migration Service o il Managed Instance link" }
+explanation:
+  correct: "Le migrazioni online mantengono la destinazione sincronizzata e passano al nuovo ambiente con un'interruzione minima."
+  wrong:
+    a: "L'interruzione coincide con il tempo di copia."
+    b: "Lento per database di grandi dimensioni."
+    c: "Non è un metodo di migrazione supportato per i database."

@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: zh-hant
+scenario: "資源記錄必須傳送到第三方 SIEM，該 SIEM 會從與 Kafka 相容的串流擷取資料，同時還要傳送到 Azure 以進行為期 30 天的疑難排解。"
+question: "診斷設定應使用哪些目的地？"
+options:
+  - { id: a, text: "僅使用 Log Analytics 工作區" }
+  - { id: b, text: "僅使用儲存體帳戶" }
+  - { id: c, text: "Azure Monitor 指標" }
+  - { id: d, text: "供 SIEM 使用的事件中樞，以及供疑難排解使用的 Log Analytics 工作區" }
+explanation:
+  correct: "診斷設定可以將相同的記錄傳送到多個目的地；事件中樞會將記錄串流到外部工具。"
+  wrong:
+    a: "SIEM 無法接收到這個串流。"
+    b: "記錄不會串流到 SIEM。"
+    c: "記錄無法以指標的形式傳送。"

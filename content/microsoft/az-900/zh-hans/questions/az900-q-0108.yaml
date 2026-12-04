@@ -1,0 +1,16 @@
+id: az900-q-0108
+exam: az-900
+lang: zh-hans
+scenario: "虚拟机已被删除，但账单上仍继续产生费用。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "已删除的虚拟机在 30 天内会继续计费" }
+  - { id: b, text: "该区域收取了额外费用" }
+  - { id: c, text: "托管磁盘或公共 IP 等相关资源未被删除" }
+  - { id: d, text: "订阅已升级" }
+explanation:
+  correct: "磁盘、IP 地址和其他虚拟机资源是独立的，在被删除之前会一直计费。"
+  wrong:
+    a: "虚拟机计费方式并非如此。"
+    b: "没有这种规定。"
+    d: "与此无关。"

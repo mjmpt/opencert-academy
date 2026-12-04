@@ -1,0 +1,31 @@
+id: ccna-q-0003
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hypervisor is installed directly on server hardware without an underlying operating system."
+question: "What type of hypervisor is it?"
+options:
+  - { id: a, text: "Type 1" }
+  - { id: b, text: "Type 2" }
+  - { id: c, text: "Container runtime" }
+  - { id: d, text: "Virtual switch" }
+answer: [a]
+explanation:
+  correct: "A type 1 (bare-metal) hypervisor runs directly on the hardware."
+  wrong:
+    b: "Type 2 runs on top of a host operating system."
+    c: "Containers share a kernel; this is not a hypervisor type."
+    d: "A virtual switch connects VMs; it is not a hypervisor."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "SP 800-125, Guide to Security for Full Virtualization Technologies (NIST)"
+    checked: 2026-11-22
+    expect: ["hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

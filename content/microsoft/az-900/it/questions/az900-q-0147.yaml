@@ -1,0 +1,16 @@
+id: az900-q-0147
+exam: az-900
+lang: it
+scenario: "Un analista desidera visualizzare il percorso dei dati da un database di origine attraverso le pipeline fino a una dashboard."
+question: "Quale funzionalità di Purview mostra questo flusso?"
+options:
+  - { id: a, text: "Blocchi delle risorse" }
+  - { id: b, text: "Lineage dei dati (Data lineage)" }
+  - { id: c, text: "Secure score" }
+  - { id: d, text: "Calcolatore dei prezzi" }
+explanation:
+  correct: "Il lineage in Purview mostra l'origine dei dati e il loro percorso di spostamento."
+  wrong:
+    a: "Non correlato."
+    c: "Defender per il cloud."
+    d: "Stime dei costi."

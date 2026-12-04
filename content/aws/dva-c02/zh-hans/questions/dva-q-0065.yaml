@@ -1,0 +1,16 @@
+id: dva-q-0065
+exam: dva-c02
+lang: zh-hans
+scenario: "对于由 Lambda 支撑的 API，API Gateway 的 Latency（延迟）和 IntegrationLatency（集成延迟）都急剧上升。"
+question: "开发人员应该首先查看哪里？"
+options:
+  - { id: a, text: "API Gateway 映射模板" }
+  - { id: b, text: "客户端网络设置" }
+  - { id: c, text: "后端函数及其下游调用" }
+  - { id: d, text: "Route 53 DNS 设置" }
+explanation:
+  correct: "IntegrationLatency 是后端花费的时间。当它随 Latency 一起上升时，说明后端是缓慢的部分。"
+  wrong:
+    a: "如果只有 Latency 上升，API 层将是可疑对象。"
+    b: "上升是在 AWS 内部测量的。"
+    d: "DNS 不会影响集成延迟。"

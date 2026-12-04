@@ -1,0 +1,16 @@
+id: cc-q-0050
+exam: isc2-cc
+lang: es
+scenario: "La entrada de un centro de datos usa dos puertas: la segunda solo se abre cuando la primera se ha cerrado y la persona ha sido identificada."
+question: "¿Qué control físico es este y qué impide?"
+options:
+  - { id: a, text: "Un torniquete que impide el robo de equipos" }
+  - { id: b, text: "Una cerca que impide que se acerquen vehículos" }
+  - { id: c, text: "Una esclusa de acceso (mantrap) que impide el tailgating" }
+  - { id: d, text: "Un lector de credenciales que impide el phishing" }
+explanation:
+  correct: "Una esclusa (vestíbulo de control de acceso) deja pasar a una persona a la vez, lo que detiene el tailgating."
+  wrong:
+    a: "Controla a las personas que entran, no a los equipos que salen."
+    b: "Es un control de entrada, no una barrera perimetral."
+    d: "El phishing no es un ataque físico."

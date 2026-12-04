@@ -1,0 +1,21 @@
+id: clf-q-0037
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa quer registrar um domínio, hospedar os registros DNS e mandar os usuários para
+  um site reserva se o site principal falhar numa verificação de saúde.
+question: >
+  Qual serviço da AWS faz as três coisas?
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: >
+    O Route 53 oferece registro de domínios, roteamento DNS e verificações de saúde,
+    incluindo roteamento de failover para um endpoint reserva.
+  wrong:
+    a: "O CloudFront é uma CDN; ele não registra domínios."
+    b: "O Global Accelerator dá IPs estáticos e roteia pela rede da AWS, mas não hospeda DNS nem registra domínios."
+    d: "Load balancers distribuem tráfego dentro de uma Região; eles não registram domínios."

@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: id
+scenario: "Meja bantuan (help desk) menghabiskan waktu berJam-jam untuk mereset kata sandi yang lupa."
+question: "Fitur manakah yang memungkinkan pengguna mereset kata sandi mereka sendiri setelah memverifikasi identitas mereka?"
+options:
+  - { id: a, text: "Self-service password reset (SSPR)" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR memungkinkan pengguna mereset kata sandi mereka atau menghapus penguncian akun menggunakan metode verifikasi yang terdaftar."
+  wrong:
+    b: "Mengelola peran istimewa."
+    c: "Sebuah SIEM."
+    d: "Melacak kepatuhan."

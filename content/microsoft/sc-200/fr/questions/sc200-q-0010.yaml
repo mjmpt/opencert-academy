@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: fr
+scenario: "Un analyste de niveau 1 doit consulter les incidents et modifier leur statut et leur attribution dans Sentinel, mais ne doit pas créer ni modifier les règles d'analyse."
+question: "Quel rôle convient, selon le principe du moindre privilège ?"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "Owner sur l'abonnement" }
+explanation:
+  correct: "Responder ajoute la gestion des incidents (statut, attribution, commentaires) aux permissions de Reader, sans création de contenu."
+  wrong:
+    a: "Peut créer et modifier des règles."
+    b: "Ne peut pas modifier les incidents."
+    d: "Bien plus que ce dont il a besoin."

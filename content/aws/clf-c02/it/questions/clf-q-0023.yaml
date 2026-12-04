@@ -1,0 +1,16 @@
+id: clf-q-0023
+exam: clf-c02
+lang: it
+scenario: "Una piccola azienda con Basic Support vuole raccomandazioni automatiche su porte aperte, risorse inattive e limiti dei servizi."
+question: "Quale servizio AWS fornisce questi controlli?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: "Trusted Advisor analizza l'ambiente e propone come risparmiare, migliorare le prestazioni e chiudere lacune di sicurezza. Basic Support ha solo alcuni controlli."
+  wrong:
+    b: "Health Dashboard mostra gli eventi AWS che riguardano le risorse del cliente."
+    c: "Detective aiuta a indagare sulla causa di fondo dei risultati di sicurezza."
+    d: "Marketplace vende software di terze parti."

@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: id
+scenario: "Sebuah agen harus menjawab pertanyaan dari sekumpulan dokumen PDF garansi."
+question: "Alat bawaan manakah yang sesuai?"
+options:
+  - { id: a, text: "Interpreter kode saja" }
+  - { id: b, text: "Teks ke suara" }
+  - { id: c, text: "Pembuatan gambar" }
+  - { id: d, text: "Pencarian file atas dokumen yang diunggah" }
+explanation:
+  correct: "Pencarian file memungkinkan agen mengambil bagian yang relevan dari dokumen yang diunggah untuk mendasari jawabannya."
+  wrong:
+    a: "Menjalankan kode, bukan pencarian dokumen."
+    b: "Menghasilkan audio."
+    c: "Membuat gambar."

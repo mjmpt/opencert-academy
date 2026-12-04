@@ -1,0 +1,31 @@
+id: cissp-q-0169
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several web servers that started from the same image now have different settings after months of manual fixes."
+question: "What is the best long-term fix?"
+options:
+  - { id: a, text: "Document each difference in a spreadsheet" }
+  - { id: b, text: "Rebuild only when a breach happens" }
+  - { id: c, text: "Give more admins write access" }
+  - { id: d, text: "Automate configuration from an approved baseline and monitor for drift" }
+answer: [d]
+explanation:
+  correct: "Configuration management keeps systems at the approved baseline, detects drift and routes changes through control."
+  wrong:
+    a: "Records drift, does not fix it."
+    b: "Too late."
+    c: "Makes drift worse."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-26
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

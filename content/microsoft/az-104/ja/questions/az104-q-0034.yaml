@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: ja
+scenario: "Container Apps は、レジストリの管理者アカウントを使用せずに、プライベートな Azure Container Registry からイメージをプルする必要があります。"
+question: "推奨される方法は何ですか。"
+options:
+  - { id: a, text: "管理者ユーザーを有効にしてそのパスワードを保存する" }
+  - { id: b, text: "レジストリを公開する" }
+  - { id: c, text: "レジストリに対する AcrPull ロールを持つマネージド ID をアプリに付与する" }
+  - { id: d, text: "イメージをストレージアカウントにコピーする" }
+explanation:
+  correct: "AcrPull ロールを持つマネージド ID を使用すると、アプリは Entra ID 認証によって安全にイメージをプルできます。"
+  wrong:
+    a: "推奨されません。"
+    b: "イメージが公開されてしまいます。"
+    d: "レジストリではありません。"

@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: de
+scenario: "Eine Auditsuche liefert keine Ergebnisse für eine Aktivität, die vor 15 Minuten stattgefunden hat."
+question: "Was ist der wahrscheinlichste Grund?"
+options:
+  - { id: a, text: "Auditereignisse brauchen nach der Aktivität etwas Zeit, bis sie durchsuchbar sind" }
+  - { id: b, text: "Das Audit ist standardmäßig für alle Mandanten deaktiviert" }
+  - { id: c, text: "Der Benutzer wurde gelöscht" }
+  - { id: d, text: "Das Audit erfasst nur Azure-Ressourcen" }
+explanation:
+  correct: "Auditdatensätze erscheinen nicht sofort. Geben Sie den Ereignissen Zeit, bevor Sie annehmen, dass sie fehlen."
+  wrong:
+    b: "Das Audit ist in den meisten Organisationen standardmäßig aktiviert."
+    c: "Die Ereignisse bleiben erhalten."
+    d: "Es erfasst Microsoft 365."

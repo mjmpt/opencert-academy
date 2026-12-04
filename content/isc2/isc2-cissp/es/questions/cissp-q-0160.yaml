@@ -1,0 +1,16 @@
+id: cissp-q-0160
+exam: isc2-cissp
+lang: es
+scenario: "Una revisión de accesos detecta que una persona que pasó de finanzas a marketing sigue teniendo derechos del sistema de finanzas."
+question: "¿Qué problema muestra esto?"
+options:
+  - { id: a, text: "Bloqueo de cuenta" }
+  - { id: b, text: "Acumulación de privilegios por un proceso de traslado incompleto" }
+  - { id: c, text: "Fallo de federación" }
+  - { id: d, text: "Relleno de credenciales (credential stuffing)" }
+explanation:
+  correct: "Cuando las personas cambian de puesto, hay que retirar los derechos antiguos. Las revisiones periódicas de acceso detectan lo que el proceso de traslado no captura."
+  wrong:
+    a: "No tiene relación."
+    c: "No es un problema de federación."
+    d: "Es un ataque externo."

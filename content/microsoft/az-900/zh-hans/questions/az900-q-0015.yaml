@@ -1,0 +1,21 @@
+id: az900-q-0015
+exam: az-900
+lang: zh-hans
+scenario: >
+  诊所员工使用 Microsoft Entra ID 登录云应用。在诊所网络内部，密码就足够了。
+  从其他任何地方登录时，诊所希望员工还要完成多重身份验证。
+question: >
+  哪个功能应用了此规则？
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Azure 基于角色的访问控制" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: >
+    条件访问 (Conditional Access) 使用位置、设备和用户等信号来决定登录时发生的情况。
+    策略可以要求对来自受信任网络位置外部的登录进行多重身份验证。
+  wrong:
+    b: RBAC 决定已登录用户对 Azure 资源可以做什么，而不是他们如何登录。
+    c: 域服务提供托管域功能，例如 Kerberos 和 LDAP。它不设置登录条件。
+    d: Azure Policy 管理资源属性，而不是用户登录。

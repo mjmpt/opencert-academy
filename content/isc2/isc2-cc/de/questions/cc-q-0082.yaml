@@ -1,0 +1,16 @@
+id: cc-q-0082
+exam: isc2-cc
+lang: de
+scenario: "Ein Anrufer, der wie der CEO klingt, bittet die Finanzabteilung um eine dringende geheime Zahlung."
+question: "Welche Kontrolle schützt am besten davor?"
+options:
+  - { id: a, text: "Stärkere Passwörter" }
+  - { id: b, text: "Ein Webfilter" }
+  - { id: c, text: "Ein Verfahren zur Überprüfung von Zahlungsanforderungen per Rückruf unter einer bekannten Nummer" }
+  - { id: d, text: "Vollständige Festplattenverschlüsselung" }
+explanation:
+  correct: "Eine Out-of-Band-Verifizierung vereitelt Vishing und Stimmenklone."
+  wrong:
+    a: "Der Angriff erfolgt telefonisch."
+    b: "Der Angriff erfolgt per Sprachanruf."
+    d: "Festplattenverschlüsselung schützt ruhende Daten."

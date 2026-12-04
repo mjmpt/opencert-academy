@@ -1,0 +1,21 @@
+id: clf-q-0029
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Sempre que um usuário envia uma foto de perfil para o S3, uma miniatura precisa ser
+  criada. Os envios acontecem algumas centenas de vezes por dia, em horários aleatórios.
+question: >
+  Qual opção de computação exige menos gestão e não custa nada enquanto está ociosa?
+options:
+  - { id: a, text: "Uma instância EC2 que verifica o bucket a cada minuto" }
+  - { id: b, text: "Um cluster Amazon EKS" }
+  - { id: c, text: "AWS Lambda disparado pelo evento de upload do S3" }
+  - { id: d, text: "Um Dedicated Host" }
+explanation:
+  correct: >
+    O Lambda roda código em eventos sem servidores para gerenciar, e você paga só enquanto o
+    código roda.
+  wrong:
+    a: "Uma instância EC2 consultando o bucket roda e custa dinheiro o dia todo."
+    b: "Um cluster EKS é muito mais do que uma pequena função precisa."
+    d: "Um Dedicated Host é um servidor físico inteiro."

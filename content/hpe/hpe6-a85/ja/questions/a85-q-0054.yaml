@@ -1,0 +1,16 @@
+id: a85-q-0054
+exam: hpe6-a85
+lang: ja
+scenario: "監視システムは、コミュニティ文字列「public」を使ってスイッチのカウンターをポーリングしています。"
+question: "推奨される改善は何ですか。"
+options:
+  - { id: a, text: "「private」に変更する" }
+  - { id: b, text: "認証と暗号化を伴うSNMPv3を使う" }
+  - { id: c, text: "監視をやめる" }
+  - { id: d, text: "代わりにTelnetを使う" }
+explanation:
+  correct: "SNMPv3は認証と暗号化を加えます。"
+  wrong:
+    a: "それでも平文です。"
+    c: "可視性を失います。"
+    d: "安全ではありません。"

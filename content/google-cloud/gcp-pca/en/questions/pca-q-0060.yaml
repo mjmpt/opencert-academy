@@ -1,0 +1,31 @@
+id: pca-q-0060
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An outage repeats because the team restarted pods each time without finding the cause."
+question: "What practice should be introduced?"
+options:
+  - { id: a, text: "Restart faster" }
+  - { id: b, text: "Disable alerts" }
+  - { id: c, text: "Blame the on-call engineer" }
+  - { id: d, text: "Blameless postmortems with root cause analysis and tracked actions" }
+answer: [d]
+explanation:
+  correct: "Postmortems find root causes and produce owned actions that prevent recurrence."
+  wrong:
+    a: "Treats the symptom."
+    b: "Hides problems."
+    c: "Discourages honest reporting."
+sources:
+  - url: https://cloud.google.com/logging/docs/overview
+    title: "Cloud Logging overview"
+    checked: 2026-11-24
+    expect: ["cloud logging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pca-q-0054
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "All resources for EU customers must be created only in EU locations."
+question: "What enforces this?"
+options:
+  - { id: a, text: "A wiki page asking engineers" }
+  - { id: b, text: "Labels" }
+  - { id: c, text: "The resource locations organization policy (or Assured Workloads) on the EU folder" }
+  - { id: d, text: "Cloud CDN" }
+answer: [c]
+explanation:
+  correct: "Location restrictions and Assured Workloads enforce data residency."
+  wrong:
+    a: "Not enforced."
+    b: "Not enforcement."
+    d: "Caching."
+sources:
+  - url: https://cloud.google.com/assured-workloads/docs/overview
+    title: "Assured Workloads overview"
+    checked: 2026-11-24
+    expect: ["assured workloads"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

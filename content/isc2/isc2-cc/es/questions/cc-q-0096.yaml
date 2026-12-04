@@ -1,0 +1,16 @@
+id: cc-q-0096
+exam: isc2-cc
+lang: es
+scenario: "El creador de un archivo lo comparte con \"Todos\" en el servidor de archivos."
+question: "¿Qué modelo lo permite?"
+options:
+  - { id: a, text: "Control de acceso obligatorio" }
+  - { id: b, text: "Control de acceso basado en reglas" }
+  - { id: c, text: "Confianza cero" }
+  - { id: d, text: "Control de acceso discrecional" }
+explanation:
+  correct: "En el DAC, el propietario decide quién puede acceder a un recurso."
+  wrong:
+    a: "Los usuarios no pueden cambiar los permisos."
+    b: "Son reglas de todo el sistema."
+    c: "Es una arquitectura."

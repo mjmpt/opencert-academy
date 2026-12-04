@@ -1,0 +1,16 @@
+id: aif-q-0066
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe precisa pontuar resumos gerados por IA contra resumos de referência escritos pelos editores, usando uma métrica padrão baseada em palavras sobrepostas."
+question: "Qual métrica se encaixa?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "Pontuação F1 para classificação" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "Custo por interação" }
+explanation:
+  correct: "O ROUGE mede a sobreposição de palavras e sequências de palavras entre um resumo gerado e uma referência, e é comumente usado para sumarização."
+  wrong:
+    a: "O BLEU foi projetado para tradução automática."
+    b: "A F1 mede resultados de classificação, não a sobreposição em resumos."
+    d: "Essa é uma métrica de negócio."

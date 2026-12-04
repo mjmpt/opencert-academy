@@ -1,0 +1,16 @@
+id: az900-q-0158
+exam: az-900
+lang: fr
+scenario: "Un architecte énumère les avantages de l'infrastructure as code."
+question: "Lequel est un avantage ?"
+options:
+  - { id: a, text: "Elle supprime le besoin de contrôle d'accès" }
+  - { id: b, text: "Elle rend chaque déploiement gratuit" }
+  - { id: c, text: "Elle empêche l'application des stratégies" }
+  - { id: d, text: "Des déploiements reproductibles et cohérents sous contrôle de version" }
+explanation:
+  correct: "L'IaC offre la reproductibilité, la cohérence et l'historique des modifications."
+  wrong:
+    a: "ARM applique toujours RBAC."
+    b: "Les ressources coûtent toujours de l'argent."
+    c: "Les stratégies s'appliquent toujours."

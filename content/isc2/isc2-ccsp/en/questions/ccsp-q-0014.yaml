@@ -1,0 +1,31 @@
+id: ccsp-q-0014
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lifecycle rule is about to delete support recordings that are relevant to pending litigation."
+question: "What must happen?"
+options:
+  - { id: a, text: "Let the rule run" }
+  - { id: b, text: "Copy the recordings to a laptop" }
+  - { id: c, text: "Apply a legal hold that overrides deletion until legal releases it" }
+  - { id: d, text: "Destroy the encryption keys" }
+answer: [c]
+explanation:
+  correct: "Legal holds suspend normal deletion for relevant data."
+  wrong:
+    a: "Destroys evidence."
+    b: "Uncontrolled."
+    d: "Makes evidence unreadable."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "NIST SP 800-88 Rev. 1"
+    checked: 2026-11-24
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

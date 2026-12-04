@@ -1,0 +1,16 @@
+id: clf-q-0037
+exam: clf-c02
+lang: ja
+scenario: "ある企業は、ドメイン名の登録、DNSレコードのホスティング、およびメインサイトがヘルスチェックに失敗した際にユーザーをバックアップサイトへ誘導する仕組みを求めています。"
+question: "これら3つすべてを実行するAWSサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: "Route 53は、ドメイン登録、DNSルーティング、およびバックアップエンドポイントへのフェイルオーバールーティングを含むヘルスチェック機能を提供します。"
+  wrong:
+    a: "CloudFrontはCDNであり、ドメイン登録は行いません。"
+    b: "Global Acceleratorは静的IPを提供してAWSネットワーク経由でルーティングしますが、DNSのホスティングやドメイン登録は行いません。"
+    d: "ロードバランサーはリージョン内でトラフィックを分散しますが、ドメイン登録は行いません。"

@@ -1,0 +1,16 @@
+id: saa-q-0048
+exam: saa-c03
+lang: zh-hant
+scenario: "某個 IAM 政策允許 s3:DeleteObject，但該帳戶上的 SCP 明確拒絕了此操作。"
+question: "對於該帳戶中的使用者而言，結果為何？"
+options:
+  - { id: a, text: "允許，因為 IAM 政策允許該操作" }
+  - { id: b, text: "僅允許根使用者執行" }
+  - { id: c, text: "取決於儲存貯體所在的區域" }
+  - { id: d, text: "拒絕" }
+explanation:
+  correct: "明確拒絕（包含在 SCP 中的拒絕）會覆寫所有允許設定。"
+  wrong:
+    a: "SCP 設定了權限的上限。"
+    b: "SCP 同樣會限制成員帳戶的根使用者。"
+    c: "不相關。"

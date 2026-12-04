@@ -1,0 +1,31 @@
+id: cissp-q-0038
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architecture trusts any request from inside the corporate network without checking identity."
+question: "Which model would remove this implicit trust?"
+options:
+  - { id: a, text: "Perimeter-only security" }
+  - { id: b, text: "Security through obscurity" }
+  - { id: c, text: "Zero trust" }
+  - { id: d, text: "Open access" }
+answer: [c]
+explanation:
+  correct: "Zero trust authenticates and authorizes every request regardless of network location."
+  wrong:
+    a: "That is the current problem."
+    b: "Hiding design does not verify requests."
+    d: "The opposite."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-11-23
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

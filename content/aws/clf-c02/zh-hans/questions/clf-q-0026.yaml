@@ -1,0 +1,16 @@
+id: clf-q-0026
+exam: clf-c02
+lang: zh-hans
+scenario: "当 AWS 区域中的一个数据中心断电时，Web 应用程序必须保持运行。"
+question: "满足这一要求的最简单设计是什么？"
+options:
+  - { id: a, text: "在负载均衡器后方的两个或更多可用区中运行实例" }
+  - { id: b, text: "运行一台内存更大的大型实例" }
+  - { id: c, text: "使用 Amazon CloudFront 边缘站点运行应用程序代码" }
+  - { id: d, text: "在同一可用区的第二个 AWS 账户中部署副本" }
+explanation:
+  correct: "可用区拥有独立的电力和网络。将实例分布在两个或更多可用区中，可在其中一个可用区发生故障时保持应用程序正常运行。"
+  wrong:
+    b: "位于单一位置的单个实例仍然是单点故障。"
+    c: "CloudFront 用于缓存内容，不能替代应用服务器。"
+    d: "同一可用区中的第二个账户共享同一个故障域。"

@@ -1,0 +1,16 @@
+id: dva-q-0068
+exam: dva-c02
+lang: ja
+scenario: "リクエストは、API Gateway、2つの Lambda 関数、DynamoDB、外部の HTTP API を通ります。一部のリクエストは8秒かかり、チームはどの呼び出しが遅いのかを見つける必要があります。"
+question: "1つのリクエストについて、各呼び出しで費やされた時間を示すツールはどれですか？"
+options:
+  - { id: a, text: "CloudWatch Logs のメトリクスフィルター" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "VPC フローログ" }
+  - { id: d, text: "セグメントとサブセグメントを含む AWS X-Ray のトレース" }
+explanation:
+  correct: "X-Ray のトレースは、1つのリクエストをサービスをまたいで追跡します。サブセグメントは、下流の各呼び出しの時間を示します。"
+  wrong:
+    a: "ログのパターンを数えるもので、呼び出しごとの時間は示しません。"
+    b: "設定を追跡するものです。"
+    c: "ネットワークのフローを示すもので、サービスごとのリクエストの時間は示しません。"

@@ -1,0 +1,21 @@
+id: clf-q-0035
+exam: clf-c02
+lang: es
+scenario: >
+  Un servidor de base de datos debe aceptar conexiones en el puerto 5432 solo desde los
+  servidores web. El tráfico de retorno debe permitirse automáticamente.
+question: >
+  ¿Qué control está pensado para esto?
+options:
+  - { id: a, text: "Una network ACL en la subred de la base de datos" }
+  - { id: b, text: "Una entrada en la tabla de rutas" }
+  - { id: c, text: "Un internet gateway" }
+  - { id: d, text: "Un security group en el servidor de base de datos" }
+explanation:
+  correct: >
+    Los security groups tienen estado y se asocian a instancias. Una regla puede permitir el
+    puerto 5432 desde el security group de los servidores web, y las respuestas se permiten solas.
+  wrong:
+    a: "Las network ACLs no tienen estado, así que el retorno necesita reglas aparte, y se aplican a toda la subred."
+    b: "Las tablas de rutas deciden adónde va el tráfico, no qué puertos se permiten."
+    c: "Un internet gateway conecta la VPC con internet."

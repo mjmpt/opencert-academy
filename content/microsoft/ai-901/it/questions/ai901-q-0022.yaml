@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: it
+scenario: "Gli analisti devono vedere le email dei clienti per le tendenze del sentiment, ma non i nomi, i numeri di telefono o i numeri di conto."
+question: "Quale funzionalità di Azure Language dovrebbe essere eseguita per prima?"
+options:
+  - { id: a, text: "Rilevamento della lingua" }
+  - { id: b, text: "Estrazione delle frasi chiave" }
+  - { id: c, text: "Rilevamento di PII con oscuramento" }
+  - { id: d, text: "Riepilogo" }
+explanation:
+  correct: "Il rilevamento di PII individua e oscura le informazioni personali prima che il testo venga condiviso."
+  wrong:
+    a: "Non rimuove dati."
+    b: "Non oscura."
+    d: "Può ancora includere dati personali."

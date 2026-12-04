@@ -1,0 +1,16 @@
+id: netp-q-0057
+exam: netplus
+lang: pt-br
+scenario: "Servidores em uma sala superaquecem mesmo com o ar-condicionado funcionando, porque o ar quente de exaustão é puxado de volta para a frente de outros racks."
+question: "Qual projeto resolve isso?"
+options:
+  - { id: a, text: "Mais patch panels" }
+  - { id: b, text: "Remover os painéis cegos" }
+  - { id: c, text: "Virar todos os racks em direções aleatórias" }
+  - { id: d, text: "Layout de corredor quente e corredor frio com painéis cegos" }
+explanation:
+  correct: "Corredores quente e frio separam o ar de admissão do ar de exaustão, e os painéis cegos impedem a recirculação."
+  wrong:
+    a: "Não tem relação com o caso."
+    b: "Piora a recirculação."
+    c: "Mistura o ar quente com o frio."

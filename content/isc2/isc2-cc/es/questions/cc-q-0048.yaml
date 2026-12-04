@@ -1,0 +1,16 @@
+id: cc-q-0048
+exam: isc2-cc
+lang: es
+scenario: "Un investigador copia el disco de una laptop sospechosa y registra quién manejó la copia, cuándo y cómo en cada paso."
+question: "¿Cómo se llama este registro?"
+options:
+  - { id: a, text: "Registro de riesgos" }
+  - { id: b, text: "Registro de cambios" }
+  - { id: c, text: "Análisis de impacto en el negocio" }
+  - { id: d, text: "Cadena de custodia" }
+explanation:
+  correct: "La cadena de custodia documenta el manejo de la evidencia para que pueda confiarse en ella más adelante, incluso en un tribunal."
+  wrong:
+    a: "Eso registra riesgos."
+    b: "Eso registra cambios en los sistemas."
+    c: "Eso ordena los procesos críticos."

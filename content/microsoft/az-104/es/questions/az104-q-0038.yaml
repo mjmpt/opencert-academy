@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: es
+scenario: "La red virtual A está emparejada con la red virtual B, y la red virtual B está emparejada con la red virtual C. Las VM de A no pueden llegar a las VM de C."
+question: "¿Por qué?"
+options:
+  - { id: a, text: "El emparejamiento solo funciona dentro de una suscripción" }
+  - { id: b, text: "Los NSG siempre bloquean el tráfico emparejado" }
+  - { id: c, text: "El emparejamiento no es transitivo" }
+  - { id: d, text: "Se requiere emparejamiento global" }
+explanation:
+  correct: "El emparejamiento conecta solo las dos redes virtuales implicadas; A y C necesitan su propio emparejamiento o enrutamiento a través de un dispositivo."
+  wrong:
+    a: "Funciona entre suscripciones."
+    b: "Las reglas predeterminadas permiten el tráfico de la red virtual."
+    d: "La región no es el problema."

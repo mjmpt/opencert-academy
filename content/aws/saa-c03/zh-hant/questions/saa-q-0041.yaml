@@ -1,0 +1,16 @@
+id: saa-q-0041
+exam: saa-c03
+lang: zh-hant
+scenario: "某公司全天候 24/7 執行穩定的運算工作負載，並計畫明年將部分工作負載從 EC2 遷移至 Fargate 與 Lambda。"
+question: "哪一種承諾方案能提供上述彈性並節省費用？"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "Standard Reserved Instances" }
+  - { id: d, text: "Spot Instances" }
+explanation:
+  correct: "Compute Savings Plans 適用於跨 EC2 執行個體系列、區域、Fargate 與 Lambda。"
+  wrong:
+    b: "僅限於單一區域內的單一執行個體系列。"
+    c: "綁定特定的 EC2 執行個體屬性。"
+    d: "並非承諾方案，且可能會遭到中斷。"

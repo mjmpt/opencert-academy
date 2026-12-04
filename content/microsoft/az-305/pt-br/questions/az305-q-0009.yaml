@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: pt-br
+scenario: "Aplicações web locais antigas usam Kerberos e precisam ser publicadas para usuários remotos com login do Microsoft Entra ID e Acesso Condicional, sem VPN."
+question: "Qual solução atende a esse cenário?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Somente Azure Front Door" }
+  - { id: c, text: "Uma VPN site a site para cada usuário" }
+  - { id: d, text: "Microsoft Entra application proxy (ou Private Access) com delegação restrita baseada em Kerberos" }
+explanation:
+  correct: "O Entra application proxy publica aplicações locais com autenticação do Entra e pode usar delegação restrita baseada em Kerberos para autenticar os usuários na aplicação."
+  wrong:
+    a: "O Azure Bastion serve para acessar VMs por RDP e SSH."
+    b: "O Azure Front Door não faz delegação Kerberos para aplicações locais."
+    c: "Os usuários continuariam precisando de VPN."

@@ -1,0 +1,16 @@
+id: ccsp-q-0005
+exam: isc2-ccsp
+lang: de
+scenario: "Ein SaaS-Anbieter legt ein ISO/IEC 27001-Zertifikat vor, doch der Geltungsbereich schließt das Rechenzentrum aus, das die Daten des Kunden hosten würde."
+question: "Was sollte der Sicherheitsmanager tun?"
+options:
+  - { id: a, text: "Das Zertifikat als vollständigen Nachweis akzeptieren" }
+  - { id: b, text: "Nachweise für den tatsächlichen Dienst und Standort anfordern oder dies als Lücke behandeln" }
+  - { id: c, text: "Stattdessen ein FIPS 140-Zertifikat verlangen" }
+  - { id: d, text: "Zertifizierungen ignorieren" }
+explanation:
+  correct: "Ein Nachweis ist nur innerhalb seines Geltungsbereichs aussagekräftig; prüfen Sie Dienste, Standorte und Daten."
+  wrong:
+    a: "Der Geltungsbereich deckt den genutzten Dienst nicht ab."
+    c: "Deckt kryptografische Module ab, nicht den Betrieb."
+    d: "Unabhängige Nachweise sind wertvoll."

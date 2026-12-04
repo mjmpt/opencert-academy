@@ -1,0 +1,17 @@
+id: aif-q-0031
+exam: aif-c01
+lang: ar
+scenario: "يطلب مدقق حسابات مستنداً واحداً يصف الاستخدام المقصود لنموذج الائتمان، وبيانات التدريب، ونتائج التقييم، وتصنيف المخاطر."
+question: "ما هي ميزة AWS المناسبة؟"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+answer: [a]
+explanation:
+  correct: "توثق بطاقات نماذج ساجميكر (SageMaker Model Cards) غرض النموذج، وبياناته، وتقييمه، ومخاطره في مكان واحد لأغراض الحوكمة."
+  wrong:
+    b: "يسجل CloudTrail نشاط واجهة برمجة التطبيقات."
+    c: "تزود قواعد المعرفة تقنية التوليد المعزز بالاسترجاع (RAG)."
+    d: "يحول Polly النص إلى كلام."

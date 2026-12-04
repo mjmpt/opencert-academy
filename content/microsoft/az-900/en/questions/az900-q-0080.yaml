@@ -1,0 +1,31 @@
+id: az900-q-0080
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An admin wants to deploy and manage resources from the portal, CLI, APIs or templates, and get alerts on metrics."
+question: "Which cloud benefit is this?"
+options:
+  - { id: a, text: "Manageability" }
+  - { id: b, text: "Reliability" }
+  - { id: c, text: "Predictability" }
+  - { id: d, text: "Scalability" }
+answer: [a]
+explanation:
+  correct: "Manageability covers management of the cloud (scaling, monitoring, templates) and management in the cloud (portal, CLI, APIs)."
+  wrong:
+    b: "About recovery from failure."
+    c: "About forecasting."
+    d: "About capacity."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

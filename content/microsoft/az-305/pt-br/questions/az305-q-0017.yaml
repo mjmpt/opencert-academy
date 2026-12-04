@@ -1,0 +1,16 @@
+id: az305-q-0017
+exam: az-305
+lang: pt-br
+scenario: "Um fornecedor de SaaS hospeda 200 bancos de dados pequenos de clientes, com picos de uso imprevisíveis e que não se sobrepõem."
+question: "Qual opção minimiza o custo?"
+options:
+  - { id: a, text: "Um pool elástico do Azure SQL Database" }
+  - { id: b, text: "200 bancos únicos dimensionados para o pico" }
+  - { id: c, text: "Uma VM com SQL Server para cada cliente" }
+  - { id: d, text: "Hyperscale para cada cliente" }
+explanation:
+  correct: "Os pools elásticos compartilham recursos entre bancos com uso variável, o que reduz o custo."
+  wrong:
+    b: "Paga o pico 200 vezes."
+    c: "Custo alto e muita operação."
+    d: "Foi feito para bancos de dados grandes."

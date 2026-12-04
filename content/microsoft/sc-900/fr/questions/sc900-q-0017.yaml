@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: fr
+scenario: "Un utilisateur se connecte depuis Lisbonne, puis, 20 minutes plus tard, depuis Singapour."
+question: "Quelle fonctionnalité détecte cela et peut exiger automatiquement le MFA ?"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection avec une politique Conditional Access fondée sur le risque" }
+explanation:
+  correct: "ID Protection détecte les risques de connexion, comme les déplacements impossibles, et les politiques fondées sur le risque peuvent exiger le MFA ou bloquer l'accès."
+  wrong:
+    a: "Journalise l'activité mais n'applique pas de politique de connexion."
+    b: "Suit les actions de conformité."
+    c: "Filtrage réseau."

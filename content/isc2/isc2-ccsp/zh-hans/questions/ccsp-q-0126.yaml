@@ -1,0 +1,16 @@
+id: ccsp-q-0126
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "云服务提供商必须在不停止客户 VM 的情况下，对运行这些 VM 的宿主机固件进行修补。"
+question: "哪项能力使这成为可能？"
+options:
+  - { id: a, text: "删除这些 VM 并在稍后重新创建" }
+  - { id: b, text: "仅使用快照" }
+  - { id: c, text: "在维护期间将客户机在线迁移至集群中的其他宿主机" }
+  - { id: d, text: "增加 VM 内存" }
+explanation:
+  correct: "在线迁移可在宿主机之间移动正在运行的客户机，从而在不造成客户机停机的情况下对宿主机进行维护。"
+  wrong:
+    a: "会导致停机。"
+    b: "快照无法保持工作负载持续运行。"
+    d: "与该需求无关。"

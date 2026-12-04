@@ -1,0 +1,31 @@
+id: ace-q-0044
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to stop any project in its organization from creating external IP addresses on VMs."
+question: "What should the administrator use?"
+options:
+  - { id: a, text: "A firewall rule in each project" }
+  - { id: b, text: "An organization policy constraint applied at the organization node" }
+  - { id: c, text: "A billing budget" }
+  - { id: d, text: "A custom IAM role" }
+answer: [b]
+explanation:
+  correct: "Organization policy constraints restrict resource configuration across the hierarchy."
+  wrong:
+    a: "Per-project and does not stop IP creation."
+    c: "Controls spend alerts, not resources."
+    d: "Roles grant permissions; they do not enforce a ban for owners."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy Service overview (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["constraints"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

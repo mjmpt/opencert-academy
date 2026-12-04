@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: pt-br
+scenario: "Os dados precisam sobreviver a uma queda regional completa, e as aplicações precisam conseguir ler os dados na região secundária durante a queda."
+question: "Qual opção de redundância se encaixa?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS ou RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "GRS sem acesso de leitura" }
+explanation:
+  correct: "As opções geo-redundantes com acesso de leitura replicam para uma região pareada e permitem leituras na secundária."
+  wrong:
+    a: "Válida só em uma região."
+    c: "Válida só em um datacenter."
+    d: "A secundária não é legível até o failover."

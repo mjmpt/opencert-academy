@@ -1,0 +1,16 @@
+id: cissp-q-0078
+exam: isc2-cissp
+lang: de
+scenario: "Ein Skript meldet sich alle fünf Minuten im Webshop an, legt einen Artikel in den Warenkorb, schließt den Kauf mit einer Testkarte ab und alarmiert, falls ein Schritt fehlschlägt."
+question: "Worum handelt es sich hierbei?"
+options:
+  - { id: a, text: "Real User Monitoring" }
+  - { id: b, text: "Fuzzing" }
+  - { id: c, text: "Eine synthetische Transaktion" }
+  - { id: d, text: "Ein Penetrationstest" }
+explanation:
+  correct: "Synthetische Transaktionen sind skriptgesteuerte Aktionen, die Funktion und Verfügbarkeit proaktiv testen."
+  wrong:
+    a: "Das beobachtet echte Benutzer passiv."
+    b: "Dabei werden zufällige Eingaben gesendet."
+    d: "Kein Angriff."

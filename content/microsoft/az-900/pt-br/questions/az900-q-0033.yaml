@@ -1,0 +1,22 @@
+id: az900-q-0033
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma equipe monta um ambiente de testes à mão a cada trimestre, e cada cópia sai
+  um pouco diferente da produção. Ela quer descrever o ambiente em um arquivo
+  guardado no controle de versão e implantá-lo sempre do mesmo jeito.
+question: >
+  O que a equipe deve usar?
+options:
+  - { id: a, text: "Modelos do ARM ou arquivos Bicep (infraestrutura como código)" }
+  - { id: b, text: "Bloqueios de recursos" }
+  - { id: c, text: "Recomendações do Azure Advisor" }
+  - { id: d, text: "Marcas em cada recurso" }
+explanation:
+  correct: >
+    Modelos do ARM e Bicep declaram em um arquivo os recursos que você quer. O Azure
+    Resource Manager os implanta de forma consistente e repetível.
+  wrong:
+    b: "Bloqueios impedem exclusão ou alteração. Eles não montam ambientes."
+    c: "O Advisor sugere melhorias para recursos existentes; ele não implanta nada."
+    d: "Marcas rotulam recursos para custo e organização. Elas não descrevem nem implantam infraestrutura."

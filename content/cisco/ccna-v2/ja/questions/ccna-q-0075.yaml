@@ -1,0 +1,16 @@
+id: ccna-q-0075
+exam: ccna-v2
+lang: ja
+scenario: "オフィスの SSID が WPA2-Personal から WPA3-Personal のみに変更された後、古いノート PC 2 台には SSID が見えますが、接続できません。新しいノート PC は動いています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "DHCP のスコープが一杯である" }
+  - { id: b, text: "SSID が隠されている" }
+  - { id: c, text: "古いノート PC、またはそのドライバが WPA3 に対応していない" }
+  - { id: d, text: "AP が誤ったチャネルを使っている" }
+explanation:
+  correct: "WPA3-Personal は SAE を使います。WPA3 に対応していないクライアントは、WPA3 のみの SSID に参加できません。移行モードか、ドライバの更新が必要です。"
+  wrong:
+    a: "ノート PC はアドレスを得る前に失敗しています。"
+    b: "それらは SSID を見ることができています。"
+    d: "新しいノート PC は問題なく接続しています。"

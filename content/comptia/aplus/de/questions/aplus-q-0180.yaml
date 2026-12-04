@@ -1,0 +1,16 @@
+id: aplus-q-0180
+exam: aplus
+lang: de
+scenario: "Ein Techniker erklärt eine Lösung: \"Ihr DHCP-Lease ist fehlgeschlagen, also habe ich es freigegeben und erneuert.\""
+question: "Wie könnte dies verbessert werden?"
+options:
+  - { id: a, text: "Mehr Akronyme verwenden" }
+  - { id: b, text: "Einfache Sprache verwenden, zum Beispiel \"Ihr Laptop konnte keine Netzwerkadresse abrufen, daher habe ich diese Einstellung zurückgesetzt\"" }
+  - { id: c, text: "Nichts sagen" }
+  - { id: d, text: "Ein langes technisches Dokument senden" }
+explanation:
+  correct: "Fachjargon im Gespräch mit Benutzern vermeiden."
+  wrong:
+    a: "Weniger verständlich."
+    c: "Benutzer sollten wissen, was passiert ist."
+    d: "Überwältigend."

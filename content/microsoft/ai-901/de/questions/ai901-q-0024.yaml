@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: de
+scenario: "Eine Navigations-App muss Wegbeschreibungen mit einer natürlichen Stimme vorlesen sowie Pausen und die Aussprache von Straßennamen steuern."
+question: "Welche Funktion passt dazu?"
+options:
+  - { id: a, text: "Speech to Text" }
+  - { id: b, text: "Stimmungsanalyse" }
+  - { id: c, text: "Objekterkennung" }
+  - { id: d, text: "Text to Speech mit SSML" }
+explanation:
+  correct: "Azure Speech Text to Speech erzeugt neuronale Stimmen, und SSML steuert Pausen, Sprechgeschwindigkeit und Aussprache."
+  wrong:
+    a: "Wandelt Audio in Text um."
+    b: "Analysiert Meinungen."
+    c: "Findet Objekte in Bildern."

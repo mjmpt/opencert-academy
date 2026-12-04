@@ -1,0 +1,21 @@
+id: clf-q-0020
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa tem 40 contas da AWS. A equipe entra com as contas do Microsoft Entra ID e
+  precisa de permissões diferentes em cada conta da AWS.
+question: >
+  Qual serviço é o recomendado para esse acesso da equipe?
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "Um usuário IAM por pessoa em cada conta" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: >
+    O IAM Identity Center se conecta a um provedor de identidade externo, oferece login
+    único e atribui permission sets por conta.
+  wrong:
+    b: "O Cognito cuida do login dos clientes das suas aplicações, não do acesso da equipe às contas."
+    c: "Usuários IAM separados em 40 contas significam 40 conjuntos de credenciais de longo prazo por pessoa."
+    d: "O Simple AD é um diretório básico e não atribui permissões entre contas da AWS."

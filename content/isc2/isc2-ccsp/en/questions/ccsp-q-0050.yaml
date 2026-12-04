@@ -1,0 +1,31 @@
+id: ccsp-q-0050
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team maps controls to each phase of the cloud secure data lifecycle: create, store, use, share, archive, destroy."
+question: "In which phase should data first be classified?"
+options:
+  - { id: a, text: "Create" }
+  - { id: b, text: "Store" }
+  - { id: c, text: "Share" }
+  - { id: d, text: "Archive" }
+answer: [a]
+explanation:
+  correct: "Classifying at creation lets the right controls apply in every later phase."
+  wrong:
+    b: "Classification should already exist when data is stored."
+    c: "Too late; data may already be exposed."
+    d: "Far too late in the lifecycle."
+sources:
+  - url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+    title: "CSA Cloud Controls Matrix"
+    checked: 2026-11-24
+    expect: ["cloud controls matrix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

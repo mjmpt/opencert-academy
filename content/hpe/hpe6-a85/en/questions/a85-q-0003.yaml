@@ -1,0 +1,31 @@
+id: a85-q-0003
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The architect's design states \"two-tier campus with a collapsed core\"."
+question: "What does this mean for the implementer?"
+options:
+  - { id: a, text: "Access switches connect to a core layer that also performs aggregation and routing" }
+  - { id: b, text: "There is no Layer 3 routing in the campus" }
+  - { id: c, text: "Every access switch routes between all VLANs" }
+  - { id: d, text: "Three separate layers of switches are required" }
+answer: [a]
+explanation:
+  correct: "A collapsed core combines the core and aggregation layers; access switches uplink to it."
+  wrong:
+    b: "Routing happens on the collapsed core."
+    c: "That is not implied."
+    d: "That is a three-tier design."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q"
+    checked: 2026-11-22
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

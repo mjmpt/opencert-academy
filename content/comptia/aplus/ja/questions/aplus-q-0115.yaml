@@ -1,0 +1,16 @@
+id: aplus-q-0115
+exam: aplus
+lang: ja
+scenario: "Linuxスクリプトを ./build.sh として実行すると「Permission denied」というエラーで失敗します。"
+question: "所有者が実行できるように修正するコマンドはどれですか。"
+options:
+  - { id: a, text: "grep build.sh" }
+  - { id: b, text: "df -h" }
+  - { id: c, text: "ps aux" }
+  - { id: d, text: "chmod u+x build.sh" }
+explanation:
+  correct: "スクリプトを実行するには実行権限が必要です。"
+  wrong:
+    a: "テキストを検索します。"
+    b: "ディスク容量を表示します。"
+    c: "プロセスを表示します。"

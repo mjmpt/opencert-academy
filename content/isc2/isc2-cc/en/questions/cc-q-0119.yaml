@@ -1,0 +1,31 @@
+id: cc-q-0119
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Logs from servers, firewalls and identity systems are collected and correlated to raise alerts."
+question: "Which system does this?"
+options:
+  - { id: a, text: "SIEM" }
+  - { id: b, text: "DLP" }
+  - { id: c, text: "NAC" }
+  - { id: d, text: "CMDB" }
+answer: [a]
+explanation:
+  correct: "A SIEM collects, correlates and alerts on log data."
+  wrong:
+    b: "Blocks data leaving."
+    c: "Device admission."
+    d: "Asset records."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+    title: "Security information and event management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["security information and event management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

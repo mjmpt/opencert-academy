@@ -1,0 +1,16 @@
+id: ccna-q-0018
+exam: ccna-v2
+lang: ja
+scenario: "CDP が、2 台のスイッチ間のトランクでネイティブ VLAN の不一致を報告しています。"
+question: "何を修正しなければなりませんか。"
+options:
+  - { id: a, text: "トランクの両端でネイティブ VLAN を一致させる" }
+  - { id: b, text: "両端をアクセスポートにする" }
+  - { id: c, text: "許可する VLAN のリストを空にする" }
+  - { id: d, text: "LACP を passive に設定する" }
+explanation:
+  correct: "タグのないフレームはネイティブ VLAN に入ります。両端は同じネイティブ VLAN を使う必要があります。"
+  wrong:
+    b: "このリンクはトランクとして意図されています。"
+    c: "それでは VLAN を 1 つも運べません。"
+    d: "ネイティブ VLAN とは無関係です。"

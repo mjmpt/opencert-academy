@@ -1,0 +1,31 @@
+id: ace-q-0050
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company must keep compliance archives for 7 years and expects to read them less than once a year."
+question: "Which Cloud Storage class is the most cost-effective?"
+options:
+  - { id: a, text: "Archive" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Nearline" }
+  - { id: d, text: "Coldline" }
+answer: [a]
+explanation:
+  correct: "Archive storage has the lowest storage cost for data accessed less than once a year."
+  wrong:
+    b: "Highest storage cost."
+    c: "For roughly monthly access."
+    d: "For roughly quarterly access."
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

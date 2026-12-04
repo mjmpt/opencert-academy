@@ -1,0 +1,31 @@
+id: ace-q-0021
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Environments must be created identically in several regions, reviewed in pull requests, and deployed with managed state and history."
+question: "Which approach fits best?"
+options:
+  - { id: a, text: "Terraform configurations deployed with Infrastructure Manager" }
+  - { id: b, text: "Clicking in the console with a checklist" }
+  - { id: c, text: "Copying gcloud commands from a wiki" }
+  - { id: d, text: "Cloud Shell history" }
+answer: [a]
+explanation:
+  correct: "Infrastructure Manager runs Terraform deployments as a managed service with state and history, and the code lives in version control."
+  wrong:
+    b: "Not repeatable."
+    c: "Error-prone and not stateful."
+    d: "Not infrastructure as code."
+sources:
+  - url: https://cloud.google.com/infrastructure-manager/docs/overview
+    title: "Infrastructure Manager overview"
+    checked: 2026-11-22
+    expect: ["infrastructure manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

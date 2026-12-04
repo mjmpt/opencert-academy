@@ -1,0 +1,17 @@
+id: clf-q-0028
+exam: clf-c02
+lang: ar
+scenario: "تعاني منصة فيديو مستضافة في AWS Region واحدة في أوروبا من بطء أوقات التحميل للمستخدمين في أستراليا."
+question: "أي خدمة تقلل زمن الاستجابة عبر تخزين المحتوى مؤقتا بشكل أقرب إلى هؤلاء المستخدمين؟"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+answer: [b]
+explanation:
+  correct: "CloudFront هي شبكة توصيل محتوى (CDN) تخزن المحتوى مؤقتا في مواقع الحافة حول العالم بالقرب من المشاهدين."
+  wrong:
+    a: "تربط Direct Connect شبكتك الخاصة بـ AWS."
+    c: "تضع Outposts رفوف AWS داخل مركز بياناتك الخاص."
+    d: "يجيب Route 53 Resolver على استعلامات DNS داخل شبكات VPC ولا يخزن الفيديو مؤقتا."

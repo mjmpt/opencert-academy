@@ -1,0 +1,31 @@
+id: aplus-q-0053
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Patient documents sit in the printer tray until someone collects them."
+question: "Which feature prevents this?"
+options:
+  - { id: a, text: "Duplex printing" }
+  - { id: b, text: "Secure print that releases jobs with a PIN or badge at the device" }
+  - { id: c, text: "Grayscale default" }
+  - { id: d, text: "Wi-Fi Direct" }
+answer: [b]
+explanation:
+  correct: "Held jobs print only when the user is present."
+  wrong:
+    a: "Prints both sides."
+    c: "Cost saving."
+    d: "Connection option."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/
+    title: "Printing (Windows drivers, Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["print"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0092
+exam: netplus
+lang: es
+scenario: "Un portal web público debe ser accesible desde internet, pero no debe estar en la red interna."
+question: "¿Dónde debe colocarse?"
+options:
+  - { id: a, text: "En la VLAN del personal" }
+  - { id: b, text: "En una laptop de recepción" }
+  - { id: c, text: "En la VLAN de gestión del conmutador núcleo" }
+  - { id: d, text: "En una subred perimetral (DMZ) con reglas estrictas de firewall" }
+explanation:
+  correct: "Una subred perimetral aísla los servicios públicos de la red interna."
+  wrong:
+    a: "Expone los hosts internos."
+    b: "No es seguro."
+    c: "Expone la gestión de la red."

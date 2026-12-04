@@ -1,0 +1,31 @@
+id: cdl-q-0058
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A warehouse team wants to read printed labels on parcel photos within two weeks. It has no ML engineers."
+question: "Which option fits best?"
+options:
+  - { id: a, text: "Train a custom image model from scratch on TPUs" }
+  - { id: b, text: "Use the Vision API text detection" }
+  - { id: c, text: "Use BigQuery ML linear regression" }
+  - { id: d, text: "Use Cloud Translation API" }
+answer: [b]
+explanation:
+  correct: "The pre-trained Vision API reads text in images with no training, which suits a fast, common, non-differentiating task."
+  wrong:
+    a: "Too much effort for a common task."
+    c: "Regression predicts numbers from tables, not text in images."
+    d: "Translation converts text between languages; it does not read images."
+sources:
+  - url: https://cloud.google.com/vision/docs/features-list
+    title: "Cloud Vision API features (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["text"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: ko
+scenario: "창고 피커들이 자주 잘못 인식되는 통로 코드에 대해 말합니다."
+question: "Azure Speech 앱에서 가장 빠르게 개선할 방법은 무엇입니까?"
+options:
+  - { id: a, text: "이미지 분석으로 전환" }
+  - { id: b, text: "코드와 용어가 담긴 구문 목록(phrase list) 추가" }
+  - { id: c, text: "볼륨 낮추기" }
+  - { id: d, text: "텍스트 음성 변환 사용" }
+explanation:
+  correct: "구문 목록은 특정 단어의 인식률을 높입니다."
+  wrong:
+    a: "잘못된 입력 방식입니다."
+    c: "더 나빠집니다."
+    d: "입력이 아니라 출력입니다."

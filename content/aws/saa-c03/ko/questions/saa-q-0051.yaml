@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: ko
+scenario: "모바일 앱 사용자는 회원가입과 로그인을 수행하고, 사진을 S3에 업로드하기 위한 임시 AWS 자격 증명을 받아야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "고객별 IAM 사용자" }
+  - { id: b, text: "Amazon Cognito 사용자 풀 및 자격 증명 풀" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "AWS Directory Service만 사용" }
+explanation:
+  correct: "Cognito는 앱 로그인 기능과 임시 AWS 자격 증명을 제공합니다."
+  wrong:
+    a: "확장되지 않으며 앱 사용자용으로 설계되지 않았습니다."
+    c: "계정 관리 서비스입니다."
+    d: "기업용 디렉터리 서비스입니다."

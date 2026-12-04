@@ -1,0 +1,31 @@
+id: ccna-q-0115
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company starts a pilot of an AI agent that will investigate alerts on production routers."
+question: "Which access model is the safest start?"
+options:
+  - { id: a, text: "Full write access so it can fix issues at once" }
+  - { id: b, text: "The shared admin account" }
+  - { id: c, text: "A dedicated read-only account, with human approval required for any change" }
+  - { id: d, text: "No logging, to protect privacy" }
+answer: [c]
+explanation:
+  correct: "Least privilege and human approval limit the damage from wrong recommendations, and logging records every action."
+  wrong:
+    a: "High risk before trust is built."
+    b: "No accountability, full privilege."
+    d: "Logging is needed for audit."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-25
+    expect: ["AI RMF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

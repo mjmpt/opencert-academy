@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: fr
+scenario: "Un niveau web sur des VM Azure doit continuer à fonctionner si tout un centre de données de la région tombe en panne."
+question: "Quelle option offre cette protection ?"
+options:
+  - { id: a, text: "Un groupe à haute disponibilité (availability set)" }
+  - { id: b, text: "Une taille de VM plus grande" }
+  - { id: c, text: "Une VM unique avec Premium SSD" }
+  - { id: d, text: "Déployer les VM sur plusieurs zones de disponibilité" }
+explanation:
+  correct: "Les zones de disponibilité sont des centres de données physiquement distincts au sein d'une même région."
+  wrong:
+    a: "Protège à l'intérieur d'un seul centre de données."
+    b: "Aucune redondance."
+    c: "Instance unique."

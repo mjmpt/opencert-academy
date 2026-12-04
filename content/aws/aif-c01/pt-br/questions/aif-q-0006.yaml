@@ -1,0 +1,16 @@
+id: aif-q-0006
+exam: aif-c01
+lang: pt-br
+scenario: "Uma imobiliária quer estimar o preço de venda de casas a partir do tamanho, da localização e da idade."
+question: "Qual técnica de ML se encaixa?"
+options:
+  - { id: a, text: "Regressão" }
+  - { id: b, text: "Classificação" }
+  - { id: c, text: "Agrupamento (clustering)" }
+  - { id: d, text: "Redução de dimensionalidade" }
+explanation:
+  correct: "Prever um valor numérico contínuo é regressão."
+  wrong:
+    b: "A classificação prevê categorias, não um número contínuo."
+    c: "O agrupamento organiza dados não rotulados em grupos."
+    d: "Ela reduz atributos; não prevê preços."

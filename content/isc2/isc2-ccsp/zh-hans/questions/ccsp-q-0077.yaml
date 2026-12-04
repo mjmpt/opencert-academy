@@ -1,0 +1,16 @@
+id: ccsp-q-0077
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "法务部门预计会因一次产品召回面临诉讼。而保留策略将在下周删除相关电子邮件。"
+question: "应当采取什么措施？"
+options:
+  - { id: a, text: "对相关数据施加诉讼保全（legal hold），使其不受预定删除策略影响而得以保留" }
+  - { id: b, text: "让计划中的删除照常执行" }
+  - { id: c, text: "立即删除这些邮件以降低风险" }
+  - { id: d, text: "将邮件转移到个人邮箱" }
+explanation:
+  correct: "诉讼保全会暂停对预期诉讼相关数据的常规删除，直到法务部门解除保全为止。"
+  wrong:
+    b: "销毁相关证据可能会招致法律制裁。"
+    c: "这属于毁灭证据行为（spoliation）。"
+    d: "会削弱控制力和监管链完整性。"

@@ -1,0 +1,31 @@
+id: sc200-q-0012
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The CISO wants a dashboard showing sign-in failures by country and incident counts by severity over the last 30 days in Sentinel."
+question: "What should the analyst build?"
+options:
+  - { id: a, text: "An automation rule" }
+  - { id: b, text: "A playbook" }
+  - { id: c, text: "A watchlist" }
+  - { id: d, text: "A workbook, starting from a template if one fits" }
+answer: [d]
+explanation:
+  correct: "Workbooks visualize Sentinel data with queries and charts, and templates provide ready-made dashboards."
+  wrong:
+    a: "Automates incident handling."
+    b: "Runs actions."
+    c: "Stores reference data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/monitor-your-data
+    title: "Visualize and monitor your data with workbooks (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["workbooks", "templates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

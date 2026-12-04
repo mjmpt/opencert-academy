@@ -1,0 +1,16 @@
+id: az104-q-0046
+exam: az-104
+lang: it
+scenario: "Il team non vuole ricevere notifiche di avviso durante una finestra di manutenzione pianificata la domenica, senza modificare ogni regola di avviso."
+question: "Che cosa occorre configurare?"
+options:
+  - { id: a, text: "Eliminare i gruppi di azioni" }
+  - { id: b, text: "Disabilitare le impostazioni di diagnostica" }
+  - { id: c, text: "Una regola di elaborazione avvisi che elimini le notifiche durante la finestra" }
+  - { id: d, text: "Un blocco delle risorse" }
+explanation:
+  correct: "Le regole di elaborazione avvisi possono eliminare le azioni sugli avvisi attivati per un determinato ambito e una pianificazione."
+  wrong:
+    a: "Rimuove le notifiche in modo permanente."
+    b: "Interrompe la raccolta dei dati."
+    d: "Non è correlato agli avvisi."

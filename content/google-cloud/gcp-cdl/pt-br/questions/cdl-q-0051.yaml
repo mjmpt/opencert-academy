@@ -1,0 +1,16 @@
+id: cdl-q-0051
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa de viagens precisa de um único banco de dados relacional para reservas em muitos países, com consistência forte e escala horizontal."
+question: "Qual produto serve melhor?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "O Spanner é um banco de dados relacional que escala horizontalmente entre regiões mantendo consistência forte."
+  wrong:
+    b: "O Cloud SQL serve a cargas regionais padrão, não a escala horizontal global."
+    c: "O Bigtable é NoSQL, não relacional com transações SQL."
+    d: "O Firestore é um banco de dados NoSQL de documentos para apps."

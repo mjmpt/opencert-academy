@@ -1,0 +1,16 @@
+id: netp-q-0018
+exam: netplus
+lang: ja
+scenario: "監視サーバーは、インターフェースがダウンしたときにスイッチから送信されるアラートを受信する必要があります。"
+question: "監視サーバーで開放する必要があるポートはどれですか。"
+options:
+  - { id: a, text: "SNMP トラップ用の UDP 162" }
+  - { id: b, text: "UDP 161" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "UDP 123" }
+explanation:
+  correct: "SNMP マネージャは UDP 162 でトラップを受信し、エージェントは UDP 161 でクエリに応答します。"
+  wrong:
+    b: "エージェントがクエリを待ち受けるポートです。"
+    c: "SMB 用のポートです。"
+    d: "NTP 用のポートです。"

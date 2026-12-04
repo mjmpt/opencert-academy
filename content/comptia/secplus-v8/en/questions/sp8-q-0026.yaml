@@ -1,0 +1,31 @@
+id: sp8-q-0026
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows service runs under a domain account whose password has not changed in years. The team wants passwords rotated automatically without breaking the service."
+question: "What should it use?"
+options:
+  - { id: a, text: "A shared local administrator account" }
+  - { id: b, text: "An emergency access account" }
+  - { id: c, text: "A group Managed Service Account (gMSA)" }
+  - { id: d, text: "A password written in the service configuration" }
+answer: [c]
+explanation:
+  correct: "A gMSA has a long password that Active Directory manages and rotates automatically for the allowed servers."
+  wrong:
+    a: "That increases risk."
+    b: "That is for break-glass access."
+    d: "That is a hardcoded secret."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+    title: "Group Managed Service Accounts overview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["group Managed Service Accounts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

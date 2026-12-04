@@ -1,0 +1,23 @@
+id: az900-q-0014
+exam: az-900
+lang: es
+scenario: >
+  Un contratista entra en una cadena de tiendas para ajustar las VM de su sistema de
+  almacén. Todas esas VM están en el grupo de recursos rg-warehouse. El contratista
+  no debe ver ni cambiar nada más de la suscripción.
+question: >
+  ¿Qué debe hacer el administrador?
+options:
+  - { id: a, text: "Asignar al contratista el rol Owner en el ámbito de la suscripción" }
+  - { id: b, text: "Asignar al contratista el rol Virtual Machine Contributor en el ámbito de rg-warehouse" }
+  - { id: c, text: "Crear una directiva de Azure Policy que permita al contratista cambiar VM" }
+  - { id: d, text: "Poner un bloqueo ReadOnly en todos los demás grupos de recursos" }
+explanation:
+  correct: >
+    El control de acceso basado en roles de Azure concede un rol en un ámbito. Un rol
+    asignado en un grupo de recursos se aplica solo a ese grupo y sus recursos.
+    Virtual Machine Contributor permite gestionar VM sin control total.
+  wrong:
+    a: "Owner en la suscripción da control total sobre todo lo que contiene, lo contrario del privilegio mínimo."
+    c: "Azure Policy evalúa propiedades de los recursos. No concede acceso a las personas."
+    d: "Los bloqueos restringen a todos, incluidos los administradores de la propia empresa, y no conceden nada al contratista."

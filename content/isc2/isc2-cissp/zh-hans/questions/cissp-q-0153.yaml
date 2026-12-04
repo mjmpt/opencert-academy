@@ -1,0 +1,16 @@
+id: cissp-q-0153
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某组织希望从中央控制器快速更改网络路径和分段，而不必逐台登录交换机。"
+question: "哪种架构可以支持这一需求？"
+options:
+  - { id: a, text: "只有一个 VLAN 的扁平网络" }
+  - { id: b, text: "令牌环（Token ring）" }
+  - { id: c, text: "双归属主机（Dual-homed hosts）" }
+  - { id: d, text: "软件定义网络（Software-defined networking）" }
+explanation:
+  correct: "SDN 将控制平面与数据平面分离，使策略可以集中编程。此时，控制器本身就成为必须加以保护的关键资产。"
+  wrong:
+    a: "这与网络分段的目标相反。"
+    b: "这是已过时的局域网技术。"
+    c: "它并不是集中控制的。"

@@ -1,0 +1,16 @@
+id: sc200-q-0056
+exam: sc-200
+lang: zh-hant
+scenario: "一名搜捕人員在 Sentinel 中發現三個可疑的登入事件，希望將其連同實體資訊保留作為日後資安事件的證據。"
+question: "該搜捕人員應該怎麼做？"
+options:
+  - { id: a, text: "擷取螢幕截圖" }
+  - { id: b, text: "立即建立分析規則" }
+  - { id: c, text: "僅將結果匯出為 CSV" }
+  - { id: d, text: "將結果新增為書籤，並對應實體" }
+explanation:
+  correct: "書籤會儲存查詢結果並附上實體與備註，且可新增至資安事件中。"
+  wrong:
+    a: "無法連結至原始資料。"
+    b: "偵測邏輯尚未準備就緒。"
+    c: "會失去與 Sentinel 的關聯。"

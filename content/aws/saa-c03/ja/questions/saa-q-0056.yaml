@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: ja
+scenario: "あるチームは、EC2インスタンスを管理することなくECS上でコンテナを実行したいと考えています。"
+question: "適した起動タイプはどれですか。"
+options:
+  - { id: a, text: "EC2起動タイプ" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "Fargateはサーバーをプロビジョニングせずにコンテナを実行します。"
+  wrong:
+    a: "インスタンスを自分で管理する必要があります。"
+    b: "物理サーバーを占有する方式です。"
+    c: "別のサービスです。"

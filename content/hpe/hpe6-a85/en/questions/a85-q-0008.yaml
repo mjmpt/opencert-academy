@@ -1,0 +1,31 @@
+id: a85-q-0008
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three new switches do not appear in the cloud management platform. Others on the same core do."
+question: "What is a likely cause?"
+options:
+  - { id: a, text: "The switches have too many VLANs" }
+  - { id: b, text: "The APs are on 2.4 GHz" }
+  - { id: c, text: "Their uplink ports are in a VLAN without DHCP, so they get no IP address" }
+  - { id: d, text: "SNMP is disabled" }
+answer: [c]
+explanation:
+  correct: "Zero-touch onboarding needs DHCP, DNS, time and outbound HTTPS; without an address the device cannot reach the cloud."
+  wrong:
+    a: "Not related to onboarding."
+    b: "Unrelated."
+    d: "Cloud onboarding does not need SNMP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131 (IETF)"
+    checked: 2026-11-22
+    expect: ["Dynamic Host Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

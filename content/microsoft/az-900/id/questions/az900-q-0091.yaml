@@ -1,0 +1,16 @@
+id: az900-q-0091
+exam: az-900
+lang: id
+scenario: "Sebuah aplikasi harus bertahan dari kegagalan satu pusat data di wilayahnya tanpa waktu henti (downtime)."
+question: "Apa yang harus digunakan oleh arsitek?"
+options:
+  - { id: a, text: "Satu VM dengan disk premium" }
+  - { id: b, text: "Instans yang tersebar di availability zones" }
+  - { id: c, text: "Kunci sumber daya (resource lock)" }
+  - { id: d, text: "Ukuran VM yang lebih besar" }
+explanation:
+  correct: "Availability zones adalah pusat data terpisah di suatu wilayah dengan daya, pendinginan, dan jaringan yang independen."
+  wrong:
+    a: "Satu pusat data."
+    c: "Mencegah penghapusan, bukan pemadaman."
+    d: "Masih satu lokasi."

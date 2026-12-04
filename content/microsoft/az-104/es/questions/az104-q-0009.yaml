@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: es
+scenario: "Una base de datos de producción debe protegerse frente a eliminaciones accidentales, pero los administradores deben poder seguir cambiando su configuración."
+question: "¿Qué bloqueo es el adecuado?"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "Ningún bloqueo, confiar solo en el rol Propietario" }
+  - { id: d, text: "Una etiqueta llamada \"do-not-delete\"" }
+explanation:
+  correct: "Un bloqueo CanNotDelete permite leer y modificar, pero impide eliminar a todos hasta que se quite."
+  wrong:
+    a: "También impide los cambios."
+    c: "Los propietarios pueden seguir eliminando por error."
+    d: "Las etiquetas no impiden eliminar."

@@ -1,0 +1,19 @@
+id: az900-q-0018
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan media menjalankan sumber daya untuk departemen penjualan, editorial, dan SDM (HR). Sumber daya setiap departemen tersebar di beberapa resource group. Keuangan ingin laporan biaya bulanan yang dirinci berdasarkan departemen.
+question: >
+  Apa cara paling sederhana untuk memungkinkan hal ini?
+options:
+  - { id: a, text: "Menerapkan tag seperti department=sales pada setiap sumber daya" }
+  - { id: b, text: "Memindahkan setiap sumber daya ke dalam satu resource group" }
+  - { id: c, text: "Membuat region Azure terpisah untuk setiap departemen" }
+  - { id: d, text: "Menerapkan kunci ReadOnly per departemen" }
+explanation:
+  correct: >
+    Tag adalah pasangan nama dan nilai pada sumber daya. Cost Management dapat mengelompokkan dan memfilter biaya berdasarkan tag, di berbagai resource group dan langganan.
+  wrong:
+    b: Satu resource group mencampur semua departemen menjadi satu, yang membuat perincian menjadi lebih sulit.
+    c: Pelanggan tidak dapat membuat region Azure.
+    d: Kunci mencegah perubahan. Kunci tidak berperan dalam pelaporan biaya.

@@ -1,0 +1,31 @@
+id: saa-q-0059
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Traffic should go to a primary site and switch to a standby site only when health checks fail."
+question: "Which Route 53 routing policy fits?"
+options:
+  - { id: a, text: "Weighted" }
+  - { id: b, text: "Failover" }
+  - { id: c, text: "Geolocation" }
+  - { id: d, text: "Multivalue answer" }
+answer: [b]
+explanation:
+  correct: "Failover routing sends traffic to the secondary when the primary is unhealthy."
+  wrong:
+    a: "Splits traffic by weight."
+    c: "Routes by user location."
+    d: "Returns several healthy records."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy (Route 53)"
+    checked: 2026-11-24
+    expect: ["failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

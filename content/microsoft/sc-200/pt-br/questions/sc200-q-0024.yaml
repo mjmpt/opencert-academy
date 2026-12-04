@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: pt-br
+scenario: "Uma regra de detecção personalizada não consegue ser salva porque a saída da consulta não tem as colunas obrigatórias."
+question: "Quais colunas uma consulta de detecção personalizada normalmente precisa retornar?"
+options:
+  - { id: a, text: "Apenas Timestamp" }
+  - { id: b, text: "Apenas AccountName" }
+  - { id: c, text: "Quaisquer colunas, desde que a consulta seja executada" }
+  - { id: d, text: "Timestamp e ReportId (ou IDs de evento equivalentes), além de uma coluna de entidade como DeviceId" }
+explanation:
+  correct: "As detecções personalizadas precisam de colunas que identifiquem o evento e as entidades afetadas, para que alertas e ações possam ser criados."
+  wrong:
+    a: "Não bastam para identificar o evento e a entidade."
+    b: "Faltam identificadores do evento."
+    c: "A regra precisa de colunas específicas."

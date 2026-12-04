@@ -1,0 +1,16 @@
+id: aplus-q-0135
+exam: aplus
+lang: de
+scenario: "Auf jedem PC ist dasselbe lokale Administratorpasswort eingerichtet, das vor Jahren festgelegt wurde."
+question: "Was ist die beste Behebung?"
+options:
+  - { id: a, text: "Das Passwort auf jedem PC aufschreiben" }
+  - { id: b, text: "Alle Administratorkonten ohne Alternative deaktivieren" }
+  - { id: c, text: "Ein Tool wie LAPS verwenden, um eindeutige, rotierende lokale Administratorpasswörter festzulegen" }
+  - { id: d, text: "Das Passwort an das gesamte Personal weitergeben" }
+explanation:
+  correct: "Eindeutige, verwaltete Passwörter verhindern, dass ein einzelnes Datenleck alle PCs gefährdet."
+  wrong:
+    a: "Gibt das Passwort preis."
+    b: "Blockiert den Support."
+    d: "Verschlechtert die Sicherheit."

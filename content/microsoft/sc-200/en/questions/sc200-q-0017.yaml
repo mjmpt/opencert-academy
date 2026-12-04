@@ -1,0 +1,31 @@
+id: sc200-q-0017
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "2,000 workstations cannot get an agent installed, but the company already uses Group Policy, and security events must reach Sentinel."
+question: "What should the team plan?"
+options:
+  - { id: a, text: "Install AMA on every workstation anyway" }
+  - { id: b, text: "Use Syslog via AMA" }
+  - { id: c, text: "Query workstations from a notebook" }
+  - { id: d, text: "Windows Event Forwarding to collector servers that run AMA" }
+answer: [d]
+explanation:
+  correct: "WEF forwards events from many clients to collectors via subscriptions; AMA on the collectors sends the forwarded events to Sentinel."
+  wrong:
+    a: "Not allowed in this scenario."
+    b: "Windows does not send syslog natively."
+    c: "Not a collection method."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection
+    title: "Use Windows Event Forwarding (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows event forwarding", "subscription"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

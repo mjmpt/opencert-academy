@@ -1,0 +1,16 @@
+id: cissp-q-0073
+exam: isc2-cissp
+lang: zh-hans
+scenario: "用户突然无法获取 Kerberos 票据，除了一台 NTP 服务器出现故障之外，没有其他任何变化。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "客户端与 KDC 之间的时钟偏差" }
+  - { id: b, text: "TLS 证书过期" }
+  - { id: c, text: "RADIUS 服务中断" }
+  - { id: d, text: "SAML 断言过多" }
+explanation:
+  correct: "Kerberos 依赖时间戳；时钟漂移超出容许范围（通常为 5 分钟）就会导致失败。"
+  wrong:
+    b: "Kerberos 默认并不依赖 TLS 证书。"
+    c: "与此无关。"
+    d: "与此无关。"

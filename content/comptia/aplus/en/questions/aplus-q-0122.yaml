@@ -1,0 +1,31 @@
+id: aplus-q-0122
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Network administrators need per-command authorization and full payload encryption when signing in to switches."
+question: "Which AAA protocol fits?"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "Kerberos" }
+  - { id: d, text: "WPS" }
+answer: [a]
+explanation:
+  correct: "TACACS+ uses TCP, encrypts the payload and separates AAA functions."
+  wrong:
+    b: "Encrypts only the password and combines AuthN and AuthZ."
+    c: "Domain sign-in."
+    d: "Wi-Fi pairing."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2865
+    title: "RFC 2865 Remote Authentication Dial In User Service (RADIUS)"
+    checked: 2026-11-24
+    expect: ["radius"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

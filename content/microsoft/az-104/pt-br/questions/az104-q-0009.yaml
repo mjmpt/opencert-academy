@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: pt-br
+scenario: "Um banco de dados de produção precisa ser protegido contra exclusão acidental, mas os administradores ainda precisam conseguir alterar as configurações dele."
+question: "Qual bloqueio se encaixa?"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "Nenhum bloqueio, confiar somente na função Proprietário" }
+  - { id: d, text: "Uma tag chamada \"do-not-delete\"" }
+explanation:
+  correct: "Um bloqueio CanNotDelete permite leituras e alterações, mas impede a exclusão para todos até que seja removido."
+  wrong:
+    a: "Também impede alterações."
+    c: "Proprietários ainda podem excluir por engano."
+    d: "Tags não impedem a exclusão."

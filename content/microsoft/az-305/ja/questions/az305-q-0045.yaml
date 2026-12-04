@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: ja
+scenario: "関数は Blob のアップロードを処理します。プライベート エンドポイント経由でストレージ アカウントに到達する必要があり、ゼロへスケールできることが望ましいです。"
+question: "どのホスティング プランが適していますか？"
+options:
+  - { id: a, text: "Consumption プラン" }
+  - { id: b, text: "Flex Consumption プラン" }
+  - { id: c, text: "最小サイズの専用 App Service プラン" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption は、VNet 統合と、ゼロへのスケールを含むイベント駆動のスケールをサポートします。"
+  wrong:
+    a: "VNet 統合がありません。"
+    c: "ゼロへのスケールはできません。"
+    d: "Functions のホスティング プランではありません。"

@@ -1,0 +1,16 @@
+id: netp-q-0044
+exam: netplus
+lang: pt-br
+scenario: "Usuários da VLAN 20 em um switch de acesso não conseguem alcançar o gateway no switch de núcleo. As outras VLANs funcionam."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "A VLAN 20 não é permitida no trunk entre os switches" }
+  - { id: b, text: "O spanning tree está em modo rápido" }
+  - { id: c, text: "As portas de acesso estão em full duplex" }
+  - { id: d, text: "O PoE está desativado" }
+explanation:
+  correct: "Se uma VLAN está fora da lista permitida do trunk, o tráfego dela não atravessa o trunk."
+  wrong:
+    b: "Não é a causa."
+    c: "Configuração normal."
+    d: "Não tem relação com o alcance da VLAN."

@@ -1,0 +1,16 @@
+id: cdl-q-0039
+exam: gcp-cdl
+lang: es
+scenario: "El responsable de un proyecto quiere un correo cuando el gasto llegue al 50, 90 y 100 % del importe mensual."
+question: "¿Qué hay que configurar?"
+options:
+  - { id: a, text: "Una cuota de recursos" }
+  - { id: b, text: "Una Spot VM" }
+  - { id: c, text: "Un presupuesto con reglas de umbral en Cloud Billing" }
+  - { id: d, text: "Cloud Trace" }
+explanation:
+  correct: "Los presupuestos de Cloud Billing envían avisos cuando el gasto real o previsto supera las reglas de umbral que define."
+  wrong:
+    a: "Las cuotas limitan el uso; no envían avisos de gasto."
+    b: "Spot es un modelo de precios."
+    d: "Trace mide la latencia."

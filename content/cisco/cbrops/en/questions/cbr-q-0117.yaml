@@ -1,0 +1,31 @@
+id: cbr-q-0117
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst wants to know which hosts talked to a known bad IP over the last 60 days. Full packet captures are kept for only 3 days."
+question: "Which data type is best suited?"
+options:
+  - { id: a, text: "Full packet data" }
+  - { id: b, text: "Session data such as NetFlow records" }
+  - { id: c, text: "Alert data from the IDS only" }
+  - { id: d, text: "Statistical data of total bandwidth" }
+answer: [b]
+explanation:
+  correct: "Session data is small enough to keep for months and records who talked to whom, when and how much."
+  wrong:
+    a: "Not kept long enough."
+    c: "Shows only alerts that fired."
+    d: "Too aggregated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems"
+    checked: 2026-11-25
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

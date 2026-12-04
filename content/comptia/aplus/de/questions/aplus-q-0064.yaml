@@ -1,0 +1,16 @@
+id: aplus-q-0064
+exam: aplus
+lang: de
+scenario: "Ein Techniker hat die Fehlertheorie bestätigt."
+question: "Was ist der nächste Schritt in der Fehlerbehebungsmethodik?"
+options:
+  - { id: a, text: "Ergebnisse dokumentieren" }
+  - { id: b, text: "Einen Aktionsplan erstellen und mögliche Auswirkungen identifizieren" }
+  - { id: c, text: "Das Problem identifizieren" }
+  - { id: d, text: "Die vollständige Systemfunktionalität überprüfen" }
+explanation:
+  correct: "Nach Bestätigung der Ursache planen Sie die Behebung und deren Auswirkungen."
+  wrong:
+    a: "Letzter Schritt."
+    c: "Erster Schritt."
+    d: "Erfolgt nach der Umsetzung."

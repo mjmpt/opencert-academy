@@ -1,0 +1,16 @@
+id: ccsp-q-0002
+exam: isc2-ccsp
+lang: ja
+scenario: "カスタマーは、SaaS プロバイダーから利用可能な形式ですべてのデータを持ち出して離脱でき、その後に削除の確認を受け取れる必要があります。"
+question: "これはどのクラウドの考慮事項を説明していますか。"
+options:
+  - { id: a, text: "相互運用性（Interoperability）" }
+  - { id: b, text: "弾力性（Elasticity）" }
+  - { id: c, text: "可逆性（Reversibility）" }
+  - { id: d, text: "マルチテナンシー（Multi-tenancy）" }
+explanation:
+  correct: "可逆性（Reversibility）は、サービス終了時にデータを回収してプロバイダーから削除することをカバーします。"
+  wrong:
+    a: "他のシステムと連携して動作することです。"
+    b: "キャパシティをスケーリングすることです。"
+    d: "共有インフラストラクチャのことです。"

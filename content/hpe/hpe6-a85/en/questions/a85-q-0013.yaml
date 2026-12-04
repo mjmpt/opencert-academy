@@ -1,0 +1,31 @@
+id: a85-q-0013
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "To validate redundancy after deployment, what should the engineer do?"
+question: "Choose the best test."
+options:
+  - { id: a, text: "Check that both uplinks are green on the dashboard only" }
+  - { id: b, text: "Disconnect one uplink in a planned window and confirm traffic continues" }
+  - { id: c, text: "Reboot all switches at once" }
+  - { id: d, text: "Ask users if the network works" }
+answer: [b]
+explanation:
+  correct: "Planned failover tests prove redundancy works as designed."
+  wrong:
+    a: "That does not prove failover."
+    c: "That tests nothing useful and causes an outage."
+    d: "Not sufficient evidence."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792 (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

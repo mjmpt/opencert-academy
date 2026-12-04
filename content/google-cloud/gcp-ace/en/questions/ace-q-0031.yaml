@@ -1,0 +1,31 @@
+id: ace-q-0031
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A GKE cluster's subnet is running out of IP addresses."
+question: "What can be done without downtime?"
+options:
+  - { id: a, text: "Shrink and recreate the subnet" }
+  - { id: b, text: "Delete the VPC" }
+  - { id: c, text: "Expand the subnet's IP range" }
+  - { id: d, text: "Switch the VPC to auto mode" }
+answer: [c]
+explanation:
+  correct: "A subnet's primary range can be expanded in place; it cannot be shrunk."
+  wrong:
+    a: "Shrinking is not supported."
+    b: "Destroys everything."
+    d: "Does not add addresses to this subnet."
+sources:
+  - url: https://cloud.google.com/vpc/docs/create-modify-vpc-networks
+    title: "Create and manage VPC networks (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["subnet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

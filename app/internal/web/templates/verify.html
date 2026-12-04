@@ -1,0 +1,9 @@
+{{define "content"}}
+<div class="narrow">
+<h1>{{.Title}}</h1>
+<form method="post" action="{{.L (print "/verify/" .D.token "/")}}" class="stack">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <button class="btn">{{.T "verify.button"}}</button>
+</form>
+</div>
+{{end}}

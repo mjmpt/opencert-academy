@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: id
+scenario: "Inspektur mengirim foto dengan daftar periksa ke model multimodal. Terkadang model menebak ketika pencahayaan buruk."
+question: "Perubahan prompt apa yang membantu?"
+options:
+  - { id: a, text: "Hapus daftar periksa" }
+  - { id: b, text: "Naikkan temperatur" }
+  - { id: c, text: "Minta jawaban yang lebih panjang" }
+  - { id: d, text: "Izinkan nilai \"unclear\" dan beritahu model untuk menggunakannya saat tidak dapat menilai" }
+explanation:
+  correct: "Opsi \"unclear\" yang eksplisit mengurangi tebakan paksa."
+  wrong:
+    a: "Kurang panduan."
+    b: "Lebih banyak keacakan."
+    c: "Tidak menghentikan tebakan."

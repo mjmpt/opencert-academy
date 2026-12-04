@@ -1,0 +1,30 @@
+id: cdl-q-0049
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A grocery chain buys demographic data from an outside data broker to improve store location planning."
+question: "What kind of data is this?"
+options:
+  - { id: a, text: "First-party data" }
+  - { id: b, text: "Second-party data" }
+  - { id: c, text: "Third-party data" }
+  - { id: d, text: "Unstructured data" }
+answer: [c]
+explanation:
+  correct: "Third-party data comes from an outside party that is not the original collector, such as a broker."
+  wrong:
+    a: "First-party data is collected by the chain itself."
+    b: "Second-party data is shared directly by the organization that collected it."
+    d: "The question is about source, and demographic tables are usually structured."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

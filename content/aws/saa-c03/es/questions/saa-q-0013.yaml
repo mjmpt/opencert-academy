@@ -1,0 +1,16 @@
+id: saa-q-0013
+exam: saa-c03
+lang: es
+scenario: "Una empresa necesita un único lugar para definir calendarios y retención de copias de seguridad para EC2, EBS, RDS, DynamoDB y EFS, con copias a otra Región."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Cross-Region Replication de Amazon S3" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "Solo Amazon Data Lifecycle Manager" }
+  - { id: d, text: "AWS DataSync" }
+explanation:
+  correct: "AWS Backup centraliza planes de copia de seguridad de muchos servicios, incluidas las copias entre Regiones y entre cuentas y la retención."
+  wrong:
+    a: "Cubre solo objetos de S3."
+    c: "DLM cubre instantáneas de EBS y AMI, no todos los servicios."
+    d: "DataSync transfiere datos; no administra políticas de copia de seguridad."

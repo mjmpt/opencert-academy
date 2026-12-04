@@ -1,0 +1,16 @@
+id: ccsp-q-0130
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名调查人员正在响应一台仍在运行中的受攻陷 VM。"
+question: "遵循易失性顺序，应当最先收集什么？"
+options:
+  - { id: a, text: "已归档的备份" }
+  - { id: b, text: "磁盘镜像" }
+  - { id: c, text: "内存内容与正在运行的进程状态" }
+  - { id: d, text: "打印出来的文档" }
+explanation:
+  correct: "应最先收集易失性最高的数据，因为系统发生变化或停止运行时这些数据就会丢失。"
+  wrong:
+    a: "易失性最低。"
+    b: "易失性低于内存。"
+    d: "完全不具有易失性。"

@@ -1,0 +1,31 @@
+id: az900-q-0154
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin with many existing Windows PowerShell scripts wants to manage Azure in the same style."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "The portal" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure PowerShell (Az module)" }
+answer: [d]
+explanation:
+  correct: "Azure PowerShell provides verb-noun cmdlets for Azure."
+  wrong:
+    a: "Works, but uses az commands, not cmdlets."
+    b: "Not scripted."
+    c: "Recommendations."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-shell/overview
+    title: "What is Azure Cloud Shell? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Cloud Shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

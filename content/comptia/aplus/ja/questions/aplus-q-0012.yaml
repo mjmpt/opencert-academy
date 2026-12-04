@@ -1,0 +1,16 @@
+id: aplus-q-0012
+exam: aplus
+lang: ja
+scenario: "技術者がデスクでスマートフォンを充電したまま、そのデータ通信をノート PC で共有する必要があります。"
+question: "どの方法が最も適していますか。"
+options:
+  - { id: a, text: "Bluetooth テザリング" }
+  - { id: b, text: "Wi-Fi ホットスポット" }
+  - { id: c, text: "USB テザリング" }
+  - { id: d, text: "NFC" }
+explanation:
+  correct: "USB テザリングはケーブル経由でデータ通信を共有し、同時にスマートフォンを充電できます。"
+  wrong:
+    a: "低速であり、充電もされません。"
+    b: "バッテリーを消耗します。"
+    d: "インターネット共有用ではありません。"

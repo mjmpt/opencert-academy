@@ -1,0 +1,31 @@
+id: aplus-q-0085
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Five new laptops running Windows 11 Home cannot join the company domain."
+question: "What is the fix?"
+options:
+  - { id: a, text: "Install more RAM" }
+  - { id: b, text: "Enable Wi-Fi 6" }
+  - { id: c, text: "Upgrade them to Windows 11 Pro" }
+  - { id: d, text: "Use a local account" }
+answer: [c]
+explanation:
+  correct: "Domain join needs Pro, Enterprise or Education."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Does not enable domain join."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements
+    title: "Windows 11 requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows 11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

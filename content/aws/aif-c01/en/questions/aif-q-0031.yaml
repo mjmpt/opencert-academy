@@ -1,0 +1,31 @@
+id: aif-q-0031
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor asks for one document describing a credit model's intended use, training data, evaluation results and risk rating."
+question: "Which AWS feature fits?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+answer: [a]
+explanation:
+  correct: "SageMaker Model Cards document a model's purpose, data, evaluation and risk in one place for governance."
+  wrong:
+    b: "CloudTrail logs API activity."
+    c: "Knowledge Bases power RAG."
+    d: "Polly is text to speech."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+    title: "Amazon SageMaker Model Cards"
+    checked: 2026-11-22
+    expect: ["model cards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

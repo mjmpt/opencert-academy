@@ -1,0 +1,16 @@
+id: az900-q-0115
+exam: az-900
+lang: it
+scenario: "Un'applicazione deve continuare a leggere i propri dati da una seconda regione mentre la regione primaria non è disponibile, senza attendere il failover."
+question: "Quale opzione è adatta?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "GRS" }
+  - { id: d, text: "RA-GRS o RA-GZRS" }
+explanation:
+  correct: "Le opzioni geo-ridondanti con accesso in lettura consentono letture dalla regione secondaria in qualsiasi momento."
+  wrong:
+    a: "Un singolo data center."
+    b: "Una singola regione."
+    c: "La regione secondaria non è leggibile fino al failover."

@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: ko
+scenario: "분석가는 Defender XDR이 경고를 자동으로 조사하고 Action center에 표시되는 수정 작업을 제안하기를 원합니다."
+question: "이는 어떤 기능입니까?"
+options:
+  - { id: a, text: "고급 헌팅(Advanced hunting)" }
+  - { id: b, text: "자동화된 조사 및 대응(AIR)" }
+  - { id: c, text: "위협 분석(Threat analytics)" }
+  - { id: d, text: "보안 점수(Secure Score)" }
+explanation:
+  correct: "AIR은 경고를 조사하고 증거를 수집하며 수정 작업을 권장하거나 실행하고, 이러한 작업은 Action center에서 검토합니다."
+  wrong:
+    a: "수동 쿼리 도구입니다."
+    c: "위협 보고서입니다."
+    d: "보안 태세를 측정합니다."

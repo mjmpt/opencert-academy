@@ -1,0 +1,31 @@
+id: aplus-q-0139
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Old SSDs with patient data must be sanitized before the PCs are donated."
+question: "Which method is appropriate?"
+options:
+  - { id: a, text: "Quick format" }
+  - { id: b, text: "Degaussing" }
+  - { id: c, text: "The drive's secure erase or cryptographic erase" }
+  - { id: d, text: "Delete the files" }
+answer: [c]
+explanation:
+  correct: "Purge-level methods suit media leaving the organization."
+  wrong:
+    a: "Data recoverable."
+    b: "Does not work on flash."
+    d: "Data recoverable."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "NIST SP 800-88 Rev. 1 Guidelines for Media Sanitization"
+    checked: 2026-11-24
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

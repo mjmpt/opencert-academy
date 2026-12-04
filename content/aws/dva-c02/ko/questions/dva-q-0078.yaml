@@ -1,0 +1,16 @@
+id: dva-q-0078
+exam: dva-c02
+lang: ko
+scenario: "팀이 함수에 가장 적합한 비용 효율적인 메모리 크기를 확신하지 못하고 있으며, 2주의 사용 이력을 가지고 있습니다."
+question: "해당 이력에서 메모리 크기를 추천해 줄 수 있는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Trusted Advisor 보안 검사" }
+  - { id: b, text: "AWS Compute Optimizer" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "Compute Optimizer는 Lambda 사용률을 분석하고 메모리 설정을 추천합니다."
+  wrong:
+    a: "보안 검사는 Lambda 메모리 크기를 조절하지 않습니다."
+    c: "구성을 기록합니다."
+    d: "취약성을 검사합니다."

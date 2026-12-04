@@ -1,0 +1,16 @@
+id: az104-q-0030
+exam: az-104
+lang: it
+scenario: "Una VM deve essere spostata da un gruppo di risorse a un altro nella stessa sottoscrizione e nella stessa area."
+question: "Che cosa è vero riguardo a questo spostamento?"
+options:
+  - { id: a, text: "La VM deve essere ricreata da zero" }
+  - { id: b, text: "La VM si sposta automaticamente in una nuova area" }
+  - { id: c, text: "Le risorse dipendenti come dischi e NIC si spostano con essa e gli ID risorsa cambiano" }
+  - { id: d, text: "Gli spostamenti tra gruppi di risorse non sono supportati per le VM" }
+explanation:
+  correct: "Lo spostamento di risorse tra gruppi o sottoscrizioni mantiene l'area; gli ID risorsa cambiano e le dipendenze devono essere spostate insieme."
+  wrong:
+    a: "Le risorse possono essere spostate."
+    b: "L'area non cambia."
+    d: "Sono supportati."

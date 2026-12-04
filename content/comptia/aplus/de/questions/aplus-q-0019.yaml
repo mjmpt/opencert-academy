@@ -1,0 +1,16 @@
+id: aplus-q-0019
+exam: aplus
+lang: de
+scenario: "Drei Access-Points im 2,4-GHz-Bereich verwenden alle Kanal 6 und Clients melden langsames WLAN."
+question: "Welcher Kanalplan ist am besten?"
+options:
+  - { id: a, text: "Kanäle 1, 6 und 11" }
+  - { id: b, text: "Kanäle 1, 2 und 3" }
+  - { id: c, text: "Alle auf Kanal 11" }
+  - { id: d, text: "2,4 GHz auf allen Access-Points sofort ausschalten" }
+explanation:
+  correct: "In den meisten Regionen sind 1, 6 und 11 die überschneidungsfreien 20-MHz-Kanäle im 2,4-GHz-Bereich."
+  wrong:
+    b: "Diese überschneiden sich."
+    c: "Dasselbe Problem."
+    d: "Ältere Clients benötigen diesen möglicherweise."

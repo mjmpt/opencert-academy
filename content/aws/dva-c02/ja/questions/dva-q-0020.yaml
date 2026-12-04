@@ -1,0 +1,16 @@
+id: dva-q-0020
+exam: dva-c02
+lang: ja
+scenario: "DynamoDB のセッションレコードは、作成から 24 時間後に自動的に削除される必要があります。追加の書き込み費用はかけられません。"
+question: "開発者はどの機能を使うべきですか。"
+options:
+  - { id: a, text: "毎晩の Scan と DeleteItem のジョブ" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "ポイントインタイムリカバリ" }
+  - { id: d, text: "有効期限のタイムスタンプ属性を指定した Time to Live" }
+explanation:
+  correct: "TTL は、選んだ属性のエポックタイムスタンプを過ぎた項目を削除します。書き込みキャパシティは消費しません。"
+  wrong:
+    a: "読み取りと書き込みの費用がかかり、コードも必要です。"
+    b: "変更を記録するだけで、項目は削除しません。"
+    c: "バックアップの機能です。"

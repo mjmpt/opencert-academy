@@ -1,0 +1,31 @@
+id: ccna-q-0104
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a migration, IPv4-only users reach the new website, but users on dual-stack networks still reach the old server."
+question: "Which record is most likely stale?"
+options:
+  - { id: a, text: "MX" }
+  - { id: b, text: "PTR" }
+  - { id: c, text: "NS" }
+  - { id: d, text: "AAAA" }
+answer: [d]
+explanation:
+  correct: "Dual-stack clients usually prefer IPv6. If the AAAA record still points to the old server, they reach it while IPv4-only clients use the updated A record."
+  wrong:
+    a: "Mail routing."
+    b: "Reverse lookups."
+    c: "Delegation would break everyone."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3596
+    title: "RFC 3596, DNS Extensions to Support IP Version 6"
+    checked: 2026-11-25
+    expect: ["AAAA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

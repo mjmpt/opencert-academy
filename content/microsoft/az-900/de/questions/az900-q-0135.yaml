@@ -1,0 +1,16 @@
+id: az900-q-0135
+exam: az-900
+lang: de
+scenario: "Ein Sicherheitsteam verfolgt ein Modell, das einer Anfrage niemals allein deshalb vertraut, weil sie aus dem internen Netzwerk stammt."
+question: "Um welches Modell handelt es sich?"
+options:
+  - { id: a, text: "Nur Tiefenverteidigung (Defense in depth)" }
+  - { id: b, text: "Perimetersicherheit" }
+  - { id: c, text: "Zero Trust" }
+  - { id: d, text: "Geteilte Verantwortung (Shared responsibility)" }
+explanation:
+  correct: "Zero Trust verifiziert jede Anfrage explizit, anstatt dem Netzwerkstandort zu vertrauen."
+  wrong:
+    a: "Ebenen, nicht dieses spezifische Prinzip."
+    b: "Vertraut dem Inneren."
+    d: "Teilt Aufgaben mit dem Anbieter."

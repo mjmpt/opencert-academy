@@ -1,0 +1,16 @@
+id: cissp-q-0136
+exam: isc2-cissp
+lang: de
+scenario: "Das Awareness-Team möchte wissen, ob seine neue Schulung riskantes Verhalten verringert hat, und nicht nur, ob Mitarbeitende sie abgeschlossen haben."
+question: "Welche Kennzahl ist am nützlichsten?"
+options:
+  - { id: a, text: "Abschlussquote des Kurses" }
+  - { id: b, text: "Anzahl gedruckter Poster" }
+  - { id: c, text: "Testergebnisse direkt nach dem Kurs" }
+  - { id: d, text: "Entwicklung der Melde- und Klickraten bei Phishing-Simulationen über mehrere Monate" }
+explanation:
+  correct: "Verhaltensmetriken über die Zeit hinweg, wie mehr Meldungen und weniger Klicks, zeigen, ob das Programm das Verhalten der Menschen verändert."
+  wrong:
+    a: "Der Abschluss zeigt Aktivität, nicht Wirkung."
+    b: "Ein Output, kein Ergebnis (Outcome)."
+    c: "Nur kurzfristige Erinnerung."

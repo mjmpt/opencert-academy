@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: zh-hans
+scenario: "一个网站运行在两个区域中，必须能够在数秒内完成故障转移，并且需要在边缘提供 WAF 和缓存。"
+question: "哪项服务适合？"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "单个区域中的 Application Gateway" }
+explanation:
+  correct: "Front Door 是全球第 7 层服务，具有 Anycast、快速故障转移、缓存和 WAF 功能。"
+  wrong:
+    a: "它基于 DNS 工作；故障转移取决于 TTL，而且不提供 WAF。"
+    b: "它是区域第 4 层服务。"
+    d: "它只能在区域内工作。"

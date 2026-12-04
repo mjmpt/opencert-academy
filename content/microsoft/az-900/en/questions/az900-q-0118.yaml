@@ -1,0 +1,31 @@
+id: az900-q-0118
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin needs a general storage account for blobs, files, queues and tables with all redundancy options."
+question: "Which account type is recommended?"
+options:
+  - { id: a, text: "Standard general-purpose v2" }
+  - { id: b, text: "Premium page blobs" }
+  - { id: c, text: "Premium file shares" }
+  - { id: d, text: "Premium block blobs" }
+answer: [a]
+explanation:
+  correct: "Standard general-purpose v2 supports all core storage services and is the usual choice."
+  wrong:
+    b: "Page blobs only."
+    c: "Files only."
+    d: "Block blobs only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview
+    title: "Storage account overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["storage account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

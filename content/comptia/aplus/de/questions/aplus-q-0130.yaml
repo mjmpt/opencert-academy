@@ -1,0 +1,16 @@
+id: aplus-q-0130
+exam: aplus
+lang: de
+scenario: "Der Echtzeitschutz von Defender wurde auf einem PC deaktiviert, \"weil er langsam war\"."
+question: "Was sollte der Techniker tun?"
+options:
+  - { id: a, text: "Ihn wieder einschalten, den Tamper Protection (Manipulationsschutz) aktivieren und bei Bedarf nur dokumentierte, eingeschränkte Ausnahmen hinzufügen" }
+  - { id: b, text: "Ihn zugunsten der Leistung ausgeschaltet lassen" }
+  - { id: c, text: "Ein zweites Antivirenprogramm parallel installieren" }
+  - { id: d, text: "Auch die Firewall deaktivieren" }
+explanation:
+  correct: "Lassen Sie den Schutz eingeschaltet; verwenden Sie vom Hersteller dokumentierte Ausnahmen nur sparsam."
+  wrong:
+    b: "Lässt den PC ungeschützt."
+    c: "Kann zu Konflikten führen."
+    d: "Erhöht das Risiko."

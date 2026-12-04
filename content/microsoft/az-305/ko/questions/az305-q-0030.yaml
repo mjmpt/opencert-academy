@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: ko
+scenario: "데이터 과학 팀은 이탈 모델을 학습하기 위해 데이터 레이크를 대상으로 Spark 노트북을 사용하려고 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "Azure Databricks 또는 Fabric 노트북과 같은 Spark 기반 분석 서비스" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Spark 노트북은 레이크 데이터에 대해 대규모 데이터 준비와 머신 러닝을 실행합니다."
+  wrong:
+    a: "통합 워크플로 서비스입니다."
+    c: "DNS 라우팅 서비스입니다."
+    d: "관리자 액세스 서비스입니다."

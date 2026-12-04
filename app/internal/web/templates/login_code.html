@@ -1,0 +1,13 @@
+{{define "content"}}
+<div class="narrow">
+<h1>{{.Title}}</h1>
+<p>{{.T "mfa.prompt"}}</p>
+<form method="post" action="{{.L "/login/code/"}}" class="stack">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <input type="hidden" name="next" value="{{.D.next}}">
+  <label>{{.T "mfa.code"}} <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="20" autofocus></label>
+  <button class="btn">{{.T "mfa.verify"}}</button>
+</form>
+<p class="muted small">{{.T "mfa.recovery_hint"}}</p>
+</div>
+{{end}}

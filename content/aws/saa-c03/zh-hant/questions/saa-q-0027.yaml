@@ -1,0 +1,16 @@
+id: saa-q-0027
+exam: saa-c03
+lang: zh-hant
+scenario: "一個 Web 應用程式應該自動將其 Auto Scaling 群組的平均 CPU 使用率維持在 50% 附近。"
+question: "哪一種擴展政策最為簡單？"
+options:
+  - { id: a, text: "目標追蹤擴展（Target tracking scaling）" }
+  - { id: b, text: "排程擴展（Scheduled scaling）" }
+  - { id: c, text: "手動擴展（Manual scaling）" }
+  - { id: d, text: "搭配單一警示的簡易擴展（Simple scaling）" }
+explanation:
+  correct: "目標追蹤會自動調整容量，將指標維持在目標值附近。"
+  wrong:
+    b: "排程擴展是在固定時間執行動作，而非依據 CPU 使用率。"
+    c: "這不是自動擴展。"
+    d: "雖然可行，但相較目標追蹤需要更多的微調設定。"

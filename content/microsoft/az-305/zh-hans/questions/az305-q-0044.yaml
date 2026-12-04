@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: zh-hans
+scenario: "许可规则要求 VM 运行在不与其他客户共享的物理服务器上。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "Spot VM" }
+  - { id: b, text: "近置放置组" }
+  - { id: c, text: "Azure 专用主机" }
+  - { id: d, text: "可用性集" }
+explanation:
+  correct: "专用主机提供专门供一个组织使用的物理服务器。"
+  wrong:
+    a: "这是共享容量。"
+    b: "它用于放置，而不是隔离。"
+    d: "它用于分散部署，而不是隔离。"

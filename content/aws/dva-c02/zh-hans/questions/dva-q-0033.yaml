@@ -1,0 +1,17 @@
+id: dva-q-0033
+exam: dva-c02
+lang: zh-hans
+scenario: "团队需要对保护存储桶中对象的密钥每次使用情况进行审计跟踪，并控制谁可以使用该密钥。"
+question: "哪个 S3 加密选项合适？"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "没有加密且使用存储桶策略" }
+  - { id: c, text: "使用硬编码密钥的客户端加密" }
+  - { id: d, text: "使用客户托管密钥的 SSE-KMS" }
+answer: [d]
+explanation:
+  correct: "使用客户托管密钥的 SSE-KMS 提供您控制的密钥策略，并且 CloudTrail 记录每次密钥使用情况。"
+  wrong:
+    a: "密钥由 S3 管理，团队没有针对每个密钥的策略。"
+    b: "未加密。"
+    c: "代码中的密钥存在密钥泄漏风险。"

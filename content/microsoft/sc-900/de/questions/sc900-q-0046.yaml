@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: de
+scenario: "Eine Web-App in Azure App Service muss ohne gespeicherte Anmeldedaten Geheimnisse aus Key Vault lesen."
+question: "Welchen Identitätstyp sollte sie verwenden?"
+options:
+  - { id: a, text: "Ein Gastbenutzerkonto" }
+  - { id: b, text: "Ein gemeinsames Administratorkonto" }
+  - { id: c, text: "Eine B2B-Direktverbindungsidentität" }
+  - { id: d, text: "Eine verwaltete Identität" }
+explanation:
+  correct: "Verwaltete Identitäten ermöglichen Azure-Ressourcen die Authentifizierung ohne Geheimnisse im Code."
+  wrong:
+    a: "Für externe Personen."
+    b: "Verletzt das Prinzip der minimalen Rechte."
+    c: "Für mandantenübergreifende Zusammenarbeit."

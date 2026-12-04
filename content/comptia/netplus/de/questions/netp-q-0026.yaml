@@ -1,0 +1,16 @@
+id: netp-q-0026
+exam: netplus
+lang: de
+scenario: "Zweigstellen verbinden sich nur mit der Zentrale, und der gesamte Datenverkehr zwischen den Zweigstellen läuft über sie."
+question: "Welche Topologie ist das?"
+options:
+  - { id: a, text: "Full Mesh" }
+  - { id: b, text: "Punkt-zu-Punkt zwischen allen Zweigstellen" }
+  - { id: c, text: "Hub-and-Spoke" }
+  - { id: d, text: "Bus" }
+explanation:
+  correct: "Bei Hub-and-Spoke verbinden sich die Außenstellen (Spokes) mit einem zentralen Hub."
+  wrong:
+    a: "Jeder Standort verbindet sich mit jedem anderen."
+    b: "Dasselbe wie Full Mesh."
+    d: "Geteiltes Medium."

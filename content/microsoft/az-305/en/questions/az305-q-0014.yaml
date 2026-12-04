@@ -1,0 +1,31 @@
+id: az305-q-0014
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Guest users from partners keep access long after projects end."
+question: "Which identity governance feature should you recommend?"
+options:
+  - { id: a, text: "Conditional Access location policies" }
+  - { id: b, text: "Password protection" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Access reviews (and entitlement management with expiring access packages)" }
+answer: [d]
+explanation:
+  correct: "Access reviews let owners confirm or remove access regularly; access packages can grant time-limited access."
+  wrong:
+    a: "Control sign-in, not access lifecycle."
+    b: "Unrelated."
+    c: "Governs resources, not identities."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+    title: "What are access reviews? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["access review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

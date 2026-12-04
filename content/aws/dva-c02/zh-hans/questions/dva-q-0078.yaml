@@ -1,0 +1,16 @@
+id: dva-q-0078
+exam: dva-c02
+lang: zh-hans
+scenario: "团队不确定哪种内存大小可以为某个函数带来最佳成本，并且拥有两周的使用历史记录。"
+question: "哪个服务可以根据该历史记录推荐内存大小？"
+options:
+  - { id: a, text: "AWS Trusted Advisor 安全检查" }
+  - { id: b, text: "AWS Compute Optimizer" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "Compute Optimizer 分析 Lambda 利用率并推荐内存设置。"
+  wrong:
+    a: "安全检查不会调整 Lambda 内存大小。"
+    c: "记录配置。"
+    d: "扫描漏洞。"

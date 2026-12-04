@@ -1,0 +1,16 @@
+id: aplus-q-0043
+exam: aplus
+lang: ja
+scenario: "ファイルサーバーが同時に 2 台のドライブ故障に耐えられる必要があります。"
+question: "どの RAID レベルが適していますか。"
+options:
+  - { id: a, text: "RAID 6" }
+  - { id: b, text: "RAID 0" }
+  - { id: c, text: "2 台構成の RAID 1" }
+  - { id: d, text: "RAID 5" }
+explanation:
+  correct: "RAID 6 は二重パリティを使用します。"
+  wrong:
+    b: "冗長性がありません。"
+    c: "1 台の故障にしか耐えられません。"
+    d: "1 台の故障にしか耐えられません。"

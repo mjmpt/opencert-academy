@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: zh-hant
+scenario: "代理必須根據商店上傳的 40 頁維修手冊回答問題。"
+question: "應該為代理新增哪一項工具？"
+options:
+  - { id: a, text: "Code interpreter（程式碼解譯器）" }
+  - { id: b, text: "影像生成" }
+  - { id: c, text: "語音轉文字" }
+  - { id: d, text: "File search（檔案搜尋）" }
+explanation:
+  correct: "File search 會讓代理的回答以上傳的文件為依據。"
+  wrong:
+    a: "用於執行程式碼。"
+    b: "用於建立圖片。"
+    c: "用於處理音訊。"

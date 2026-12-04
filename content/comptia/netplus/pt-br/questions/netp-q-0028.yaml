@@ -1,0 +1,16 @@
+id: netp-q-0028
+exam: netplus
+lang: pt-br
+scenario: "Uma rede cobre um campus de uma única cidade, com vários prédios."
+question: "Qual tipo de rede é este?"
+options:
+  - { id: a, text: "PAN" }
+  - { id: b, text: "MAN ou rede de área de campus" }
+  - { id: c, text: "WAN" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "Uma rede metropolitana ou de campus cobre uma cidade ou um campus."
+  wrong:
+    a: "Rede pessoal."
+    c: "Abrange regiões ou países."
+    d: "Rede de armazenamento."

@@ -1,0 +1,16 @@
+id: saa-q-0077
+exam: saa-c03
+lang: zh-hant
+scenario: "私有執行個體每天透過 NAT 閘道向 S3 傳送數 TB 的資料。"
+question: "什麼作法最能降低成本？"
+options:
+  - { id: a, text: "新增 S3 閘道 VPC 端點並將私有子網路路由至該端點" }
+  - { id: b, text: "新增更多 NAT 閘道" }
+  - { id: c, text: "將執行個體移至公有子網路" }
+  - { id: d, text: "啟用 Transfer Acceleration" }
+explanation:
+  correct: "S3 閘道端點可避免 NAT 處理費用。"
+  wrong:
+    b: "更多成本。"
+    c: "增加暴露風險。"
+    d: "增加成本。"

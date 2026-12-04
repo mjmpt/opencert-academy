@@ -1,0 +1,16 @@
+id: clf-q-0021
+exam: clf-c02
+lang: it
+scenario: "Un negozio online dietro un Application Load Balancer riceve molte richieste che tentano una SQL injection nel campo di ricerca."
+question: "Quale servizio può bloccare queste richieste prima che raggiungano l'applicazione?"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "AWS Shield Standard" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS WAF" }
+explanation:
+  correct: "AWS WAF è un firewall per applicazioni web. Le sue regole ispezionano le richieste HTTP al load balancer e bloccano schemi come la SQL injection."
+  wrong:
+    a: "GuardDuty rileva minacce e genera risultati. Non filtra le richieste HTTP."
+    b: "Shield Standard protegge dagli attacchi DDoS a livello di rete e di trasporto."
+    c: "Inspector esegue scansioni alla ricerca di vulnerabilità nel software."

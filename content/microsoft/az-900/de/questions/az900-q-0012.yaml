@@ -1,0 +1,16 @@
+id: az900-q-0012
+exam: az-900
+lang: de
+scenario: "Ein Wetterdienst speichert Radarbilder in Azure Storage. Die Daten müssen einen vollständigen regionalen Ausfall überstehen, und ein Berichterstattungstool in einer anderen Region muss die Bilder jederzeit lesen können, ohne auf ein Failover zu warten."
+question: "Welche Redundanzoption erfüllt beide Anforderungen?"
+options:
+  - { id: a, text: "Lokal redundanter Speicher (LRS)" }
+  - { id: b, text: "Zonenredundanter Speicher (ZRS)" }
+  - { id: c, text: "Georedundanter Speicher (GRS)" }
+  - { id: d, text: "Georedundanter Speicher mit Lesezugriff (RA-GRS)" }
+explanation:
+  correct: "RA-GRS kopiert Daten in eine sekundäre Region, sodass sie einen regionalen Ausfall überstehen, und ermöglicht jederzeit Lesevorgänge aus der sekundären Region."
+  wrong:
+    a: LRS speichert alle Kopien in einem einzigen Rechenzentrum, sodass ein regionaler Ausfall alle betrifft.
+    b: ZRS verteilt Kopien nur auf Zonen einer einzigen Region.
+    c: GRS repliziert in eine sekundäre Region, aber die sekundäre Region kann erst nach einem Failover gelesen werden.

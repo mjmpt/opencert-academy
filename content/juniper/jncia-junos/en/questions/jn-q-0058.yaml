@@ -1,0 +1,31 @@
+id: jn-q-0058
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before an upgrade, an engineer finds that /var is almost full and wants to see which old files would be removed before deleting anything."
+question: "Which command fits?"
+options:
+  - { id: a, text: "request system zeroize" }
+  - { id: b, text: "file delete /var" }
+  - { id: c, text: "request system storage cleanup dry-run" }
+  - { id: d, text: "show system storage cleanup" }
+answer: [c]
+explanation:
+  correct: "request system storage cleanup frees space; dry-run lists the files it would remove first."
+  wrong:
+    a: "This erases the whole device."
+    b: "This is not a safe or valid way to clean storage."
+    d: "This is not the cleanup command."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-install-upgrade/topics/concept/overview-junos-os-upgrade.html
+    title: "Junos OS upgrade overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["upgrade"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

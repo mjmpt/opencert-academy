@@ -1,0 +1,16 @@
+id: netp-q-0023
+exam: netplus
+lang: de
+scenario: "Ein Switch hat einen freien SFP+-Steckplatz und benötigt eine 10-Gbps-Kurzstreckenverbindung über Multimode-Glasfaser."
+question: "Welcher Transceiver passt?"
+options:
+  - { id: a, text: "10GBASE-LR" }
+  - { id: b, text: "10GBASE-SR" }
+  - { id: c, text: "1000BASE-T" }
+  - { id: d, text: "100BASE-FX" }
+explanation:
+  correct: "10GBASE-SR verwendet Multimode-Glasfaser für kurze Distanzen."
+  wrong:
+    a: "Lange Distanz über Singlemode-Glasfaser."
+    c: "Kupfer, 1 Gbps."
+    d: "100 Mbps."

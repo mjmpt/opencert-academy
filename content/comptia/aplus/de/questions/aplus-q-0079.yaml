@@ -1,0 +1,16 @@
+id: aplus-q-0079
+exam: aplus
+lang: de
+scenario: "Laserausdrucke weisen Toner auf, der beim Berühren verwischt."
+question: "Welches Bauteil versagt am wahrscheinlichsten?"
+options:
+  - { id: a, text: "Einzugswalze" }
+  - { id: b, text: "Fixiereinheit (Fuser)" }
+  - { id: c, text: "Transferband" }
+  - { id: d, text: "Trennstreifen (Separation pad)" }
+explanation:
+  correct: "Toner, der sich abwischen lässt, wurde nicht fixiert."
+  wrong:
+    a: "Verursacht Einzugsprobleme."
+    c: "Verursacht blasse oder fehlende Bilder."
+    d: "Verursacht Mehrfacheinzüge."

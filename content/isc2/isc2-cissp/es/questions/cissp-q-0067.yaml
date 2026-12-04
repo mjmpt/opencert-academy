@@ -1,0 +1,16 @@
+id: cissp-q-0067
+exam: isc2-cissp
+lang: es
+scenario: "Una aplicación móvil necesita permiso para leer el calendario de un usuario en un proveedor de nube sin recibir la contraseña del usuario."
+question: "¿Qué protocolo está diseñado para esto?"
+options:
+  - { id: a, text: "SAML" }
+  - { id: b, text: "Kerberos" }
+  - { id: c, text: "RADIUS" }
+  - { id: d, text: "OAuth 2.0" }
+explanation:
+  correct: "OAuth 2.0 delega la autorización mediante tokens de acceso, así que la aplicación nunca ve la contraseña."
+  wrong:
+    a: "Se usa principalmente para afirmaciones de inicio de sesión único en el navegador."
+    b: "Es autenticación empresarial basada en tickets."
+    c: "Es AAA para el acceso a la red."

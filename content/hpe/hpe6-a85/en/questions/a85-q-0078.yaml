@@ -1,0 +1,31 @@
+id: a85-q-0078
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The baseline was taken in a normal week; the comparison data is from exam week."
+question: "What is the problem?"
+options:
+  - { id: a, text: "None; any week works" }
+  - { id: b, text: "The tools are too new" }
+  - { id: c, text: "The conditions are not comparable, so differences may not come from the change" }
+  - { id: d, text: "Exam week always has less traffic" }
+answer: [c]
+explanation:
+  correct: "Comparisons need comparable conditions."
+  wrong:
+    a: "Conditions differ."
+    b: "Not the issue."
+    d: "Not guaranteed, and still not comparable."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Frameworks (IETF)"
+    checked: 2026-11-25
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

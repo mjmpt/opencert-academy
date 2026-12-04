@@ -1,0 +1,31 @@
+id: cc-q-0004
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company decides to buy cyber insurance to cover the costs of a possible data breach."
+question: "Which risk treatment is this?"
+options:
+  - { id: a, text: "Mitigation" }
+  - { id: b, text: "Avoidance" }
+  - { id: c, text: "Acceptance" }
+  - { id: d, text: "Transference" }
+answer: [d]
+explanation:
+  correct: "Insurance transfers part of the financial impact to another party. Accountability stays with the company."
+  wrong:
+    a: "Mitigation adds controls to reduce likelihood or impact."
+    b: "Avoidance stops the risky activity."
+    c: "Acceptance keeps the risk with no action."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-22
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

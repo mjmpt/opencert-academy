@@ -1,0 +1,16 @@
+id: az104-q-0037
+exam: az-104
+lang: es
+scenario: "Una aplicación de App Service debe conectarse a una base de datos que solo tiene una IP privada en una red virtual."
+question: "¿Qué función permite el acceso saliente de la aplicación a la red virtual?"
+options:
+  - { id: a, text: "Punto de conexión privado en la aplicación" }
+  - { id: b, text: "Integración de red virtual" }
+  - { id: c, text: "Restricciones de acceso" }
+  - { id: d, text: "Ranuras de implementación" }
+explanation:
+  correct: "La integración de red virtual permite a la aplicación hacer llamadas salientes hacia una red virtual."
+  wrong:
+    a: "Los puntos de conexión privados son para el acceso entrante a la aplicación."
+    c: "Filtran el tráfico entrante."
+    d: "Son para lanzamientos."

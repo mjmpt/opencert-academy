@@ -1,0 +1,31 @@
+id: cbr-q-0002
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A storage controller failure takes the email service offline for six hours. No data was lost or exposed."
+question: "Which part of the CIA triad was affected?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Integrity" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Authentication" }
+answer: [c]
+explanation:
+  correct: "Users could not reach the service when they needed it, which is a loss of availability. Redundancy and recovery planning protect it."
+  wrong:
+    a: "No data was exposed."
+    b: "No data was changed."
+    d: "Authentication is not part of the CIA triad."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

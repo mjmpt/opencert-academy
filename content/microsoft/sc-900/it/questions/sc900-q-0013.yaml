@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: it
+scenario: "Un amministratore vuole vedere l'effetto di un nuovo criterio di Accesso condizionale sugli accessi reali prima di applicarlo."
+question: "Che cosa bisogna usare?"
+options:
+  - { id: a, text: "Disabilitare il criterio e aspettare" }
+  - { id: b, text: "Applicarlo subito a tutti gli utenti" }
+  - { id: c, text: "Usare Azure Bastion" }
+  - { id: d, text: "Modalità solo report" }
+explanation:
+  correct: "La modalità solo report valuta i criteri e registra i risultati senza applicarli."
+  wrong:
+    a: "Non fornisce alcuna informazione."
+    b: "È rischioso."
+    c: "Non c'entra."

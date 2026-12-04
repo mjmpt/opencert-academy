@@ -1,0 +1,16 @@
+id: cdl-q-0041
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo acuerda el objetivo interno de que el 99,9 % de las solicitudes tengan éxito en 30 días. Los clientes tienen un contrato que promete el 99,5 % con créditos de servicio."
+question: "¿Cómo se llaman el objetivo interno y el contrato?"
+options:
+  - { id: a, text: "SLI y SLO" }
+  - { id: b, text: "SLO y SLA" }
+  - { id: c, text: "SLA y SLI" }
+  - { id: d, text: "KPI y RPO" }
+explanation:
+  correct: "El SLO es el objetivo interno para un SLI. El SLA es el contrato con el cliente, con consecuencias, normalmente más holgado que el SLO."
+  wrong:
+    a: "El SLI es la medida, no el objetivo."
+    c: "El orden y los significados son incorrectos."
+    d: "No son los términos de SRE."

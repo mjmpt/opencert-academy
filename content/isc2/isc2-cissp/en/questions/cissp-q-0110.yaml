@@ -1,0 +1,31 @@
+id: cissp-q-0110
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.13]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a continuity exercise, staff switch to remote work and start sending customer files to personal email because VPN capacity runs out."
+question: "What is security's main lesson?"
+options:
+  - { id: a, text: "Ban remote work" }
+  - { id: b, text: "Ignore it because it was an exercise" }
+  - { id: c, text: "Remove email from the plan" }
+  - { id: d, text: "Plan security controls that scale in continuity mode, such as remote access capacity and approved channels" }
+answer: [d]
+explanation:
+  correct: "BC plans must keep security working under continuity conditions."
+  wrong:
+    a: "Not practical for continuity."
+    b: "Exercises exist to find such gaps."
+    c: "Does not solve capacity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/84/final
+    title: "SP 800-84, Guide to Test, Training, and Exercise Programs (NIST)"
+    checked: 2026-11-23
+    expect: ["exercise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

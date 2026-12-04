@@ -1,0 +1,17 @@
+id: clf-q-0050
+exam: clf-c02
+lang: ar
+scenario: "تمتلك شركة 12 حساب AWS تصدر عنها 12 فاتورة منفصلة. ويريد قسم المالية فاتورة واحدة والاستفادة من الاستخدام المجمع للحصول على خصومات الحجم."
+question: "ما الذي يجب على الشركة إعداده؟"
+options:
+  - { id: a, text: "AWS Organizations مع الفوترة الموحدة (consolidated billing)" }
+  - { id: b, text: "وسوم توزيع التكلفة (cost allocation tags) في كل حساب" }
+  - { id: c, text: "ميزانية AWS Budget لكل حساب" }
+  - { id: d, text: "IAM Identity Center" }
+answer: [a]
+explanation:
+  correct: "توفر الفوترة الموحدة في AWS Organizations فاتورة واحدة لجميع الحسابات الأعضاء وتجمع استخدامها للاستفادة من شرائح تسعير الحجم."
+  wrong:
+    b: "تساعد الوسوم في تقسيم التكاليف لكنها لا تدمج الفواتير."
+    c: "ترسل Budgets تنبيهات حول الإنفاق ولا تدمج الفواتير."
+    d: "تدير Identity Center تسجيل الدخول وليس الفوترة."

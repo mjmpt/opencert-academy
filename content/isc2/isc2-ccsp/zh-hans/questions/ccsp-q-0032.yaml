@@ -1,0 +1,16 @@
+id: ccsp-q-0032
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家上市公司的审计人员正在测试其云总账系统上与财务报告相关的内部控制。"
+question: "这些控制通常采用哪个框架？"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "COSO" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "ISO/IEC 27018" }
+explanation:
+  correct: "COSO 是 SOX 评估背后常用的内部控制框架。"
+  wrong:
+    a: "用于应用安全。"
+    c: "用于威胁建模。"
+    d: "用于云隐私保护。"

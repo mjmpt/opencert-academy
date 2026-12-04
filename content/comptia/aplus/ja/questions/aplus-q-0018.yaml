@@ -1,0 +1,16 @@
+id: aplus-q-0018
+exam: aplus
+lang: ja
+scenario: "ある診療所では、1 台のスイッチを使ってゲスト用 Wi-Fi、監視カメラ、スタッフ用 PC を別々の論理ネットワークに分離したいと考えています。"
+question: "どの機能が必要ですか。"
+options:
+  - { id: a, text: "アンマネージドスイッチ" }
+  - { id: b, text: "ハブ" }
+  - { id: c, text: "マネージドスイッチ上の VLAN" }
+  - { id: d, text: "より長いケーブル" }
+explanation:
+  correct: "IEEE 802.1Q VLAN はマネージドスイッチを独立したブロードキャストドメインに分割します。"
+  wrong:
+    a: "VLAN に対応していません。"
+    b: "分離機能がありません。"
+    d: "無関係です。"

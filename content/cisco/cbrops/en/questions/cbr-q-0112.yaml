@@ -1,0 +1,31 @@
+id: cbr-q-0112
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An alert shows a C2 connection. The analyst has the source IP, source port, destination IP, destination port and protocol."
+question: "What is this set of values called, and what does it help do?"
+options:
+  - { id: a, text: "The CIA triad; classify data" }
+  - { id: b, text: "A hash; identify files" }
+  - { id: c, text: "The 5-tuple; identify the exact flow and the internal host to isolate" }
+  - { id: d, text: "A certificate; verify identity" }
+answer: [c]
+explanation:
+  correct: "The 5-tuple identifies a connection uniquely and lets analysts find and isolate the host involved."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) protocol"
+    checked: 2026-11-25
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

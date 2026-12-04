@@ -1,0 +1,16 @@
+id: saa-q-0078
+exam: saa-c03
+lang: fr
+scenario: "Des clients du monde entier téléchargent de volumineux rapports directement depuis un compartiment S3 dans une seule région."
+question: "Quel service réduit le coût de transfert de données et la latence ?"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "Amazon CloudFront devant le compartiment" }
+  - { id: d, text: "Une passerelle NAT" }
+explanation:
+  correct: "CloudFront met en cache à la périphérie et réduit la sortie depuis l'origine."
+  wrong:
+    a: "Transfère entre systèmes de stockage."
+    b: "Archivage."
+    d: "Sortie pour les sous-réseaux privés."

@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: ja
+scenario: "入居者がメーターの写真をアップロードします。会社は、検針値とメーターのシリアル番号を自社のシステムに取り込む必要があります。"
+question: "適切な方法はどれですか。"
+options:
+  - { id: a, text: "画像生成" }
+  - { id: b, text: "音声合成" }
+  - { id: c, text: "検針値とシリアル番号の抽出フィールドを持つ、画像用の Content Understanding アナライザー" }
+  - { id: d, text: "感情分析" }
+explanation:
+  correct: "Content Understanding は画像から構造化されたフィールドを抽出します。"
+  wrong:
+    a: "画像を作成します。"
+    b: "音声を生成します。"
+    d: "テキストの論調を扱います。"

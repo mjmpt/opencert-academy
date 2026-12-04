@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: de
+scenario: "Ressourcen dürfen in allen Abonnements ausschließlich in Westeuropa und Nordeuropa erstellt werden."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Ressourcensperren" }
+  - { id: b, text: "Tags" }
+  - { id: c, text: "RBAC-Rollen" }
+  - { id: d, text: "Eine Azure Policy-Zuweisung von „Allowed locations“ mit dem Effekt Deny auf einer Verwaltungsgruppe" }
+explanation:
+  correct: "Azure Policy mit Deny blockiert nicht konforme Ressourcenerstellungen im gesamten zugewiesenen Bereich."
+  wrong:
+    a: "Verhindern Änderungen oder Löschungen, keine Standortregeln."
+    b: "Kennzeichnungen; sie blockieren keine Erstellung."
+    c: "Steuern, wer handelt, nicht wo."

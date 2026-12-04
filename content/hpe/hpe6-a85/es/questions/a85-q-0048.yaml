@@ -1,0 +1,16 @@
+id: a85-q-0048
+exam: hpe6-a85
+lang: es
+scenario: "El personal se conecta al SSID de personal, pero cae en la VLAN 1. Los registros de RADIUS muestran el rol de personal y ningún atributo de VLAN."
+question: "¿Qué hay que corregir?"
+options:
+  - { id: a, text: "La política de RADIUS debe devolver el atributo de VLAN (o el rol debe asignar la VLAN)" }
+  - { id: b, text: "El ancho de canal del AP" }
+  - { id: c, text: "La clase PoE" }
+  - { id: d, text: "El nombre del SSID" }
+explanation:
+  correct: "La asignación dinámica de VLAN necesita el atributo de RADIUS o una asignación por rol."
+  wrong:
+    b: "No tiene relación."
+    c: "No tiene relación."
+    d: "No tiene relación."

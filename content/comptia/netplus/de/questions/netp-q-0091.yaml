@@ -1,0 +1,16 @@
+id: netp-q-0091
+exam: netplus
+lang: de
+scenario: "Wanddosen dürfen erst dann Netzzugriff gewähren, nachdem sich das Gerät gegen RADIUS authentifiziert hat."
+question: "Welche Technologie passt dazu?"
+options:
+  - { id: a, text: "Port Mirroring" }
+  - { id: b, text: "DHCP-Snooping" }
+  - { id: c, text: "IEEE 802.1X" }
+  - { id: d, text: "Spanning Tree" }
+explanation:
+  correct: "Die portbasierte Zugriffskontrolle nach 802.1X blockiert den Port, bis sich der Supplicant authentifiziert hat."
+  wrong:
+    a: "Kopiert Datenverkehr."
+    b: "Stoppt Rogue-DHCP-Server."
+    d: "Schleifenvermeidung."

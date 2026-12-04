@@ -1,0 +1,31 @@
+id: cissp-q-0017
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server worth 100,000 suffers 40 percent damage in each flood, and floods happen once every four years."
+question: "What is the annualized loss expectancy?"
+options:
+  - { id: a, text: "40,000" }
+  - { id: b, text: "10,000" }
+  - { id: c, text: "25,000" }
+  - { id: d, text: "160,000" }
+answer: [b]
+explanation:
+  correct: "SLE = 100,000 × 0.4 = 40,000. ARO = 0.25. ALE = 40,000 × 0.25 = 10,000."
+  wrong:
+    a: "That is the single loss expectancy."
+    c: "That uses the wrong values."
+    d: "That multiplies instead of dividing by four years."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-23
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

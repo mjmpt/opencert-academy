@@ -1,0 +1,16 @@
+id: aplus-q-0038
+exam: aplus
+lang: de
+scenario: "Eine Verbindung zwischen zwei 2 km entfernten Gebäuden erfordert ein Glasfaserkabel."
+options:
+  - { id: a, text: "Multimode" }
+  - { id: b, text: "Cat 6A" }
+  - { id: c, text: "Singlemode" }
+  - { id: d, text: "RG-6" }
+question: "Welcher Glasfasertyp passt?"
+explanation:
+  correct: "Singlemode-Glasfaser besitzt einen dünnen Kern, der für große Entfernungen geeignet ist."
+  wrong:
+    a: "Kürzere Entfernungen."
+    b: "Kupfer, 100-Meter-Limit."
+    d: "Koaxialkabel."

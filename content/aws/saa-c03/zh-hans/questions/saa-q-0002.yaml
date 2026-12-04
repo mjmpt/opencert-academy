@@ -1,0 +1,16 @@
+id: saa-q-0002
+exam: saa-c03
+lang: zh-hans
+scenario: "一家公司使用 AWS Organizations。安全团队希望确保任何成员账户中的任何人（包括账户管理员）都无法停止 CloudTrail 日志记录。"
+question: "架构师应该使用什么？"
+options:
+  - { id: a, text: "附加到每位管理员的 IAM 策略" }
+  - { id: b, text: "附加到每个角色的权限边界" }
+  - { id: c, text: "拒绝 cloudtrail:StopLogging 并附加到组织单位的服务控制策略" }
+  - { id: d, text: "在跟踪停止时发出告警的 AWS Config 规则" }
+explanation:
+  correct: "SCP 为组织中的账户设置最大权限，且显式拒绝适用于这些账户中的每一个主体。"
+  wrong:
+    a: "管理员可以更改或移除该策略。"
+    b: "权限边界针对单个身份配置，容易遗漏。"
+    d: "这只能检测，而不能阻止操作。"

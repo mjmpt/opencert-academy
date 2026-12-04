@@ -1,0 +1,31 @@
+id: a85-q-0023
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A printer, a laptop and a phone in building C fail at the same time. All connect to the same access switch."
+question: "What does the scope suggest?"
+options:
+  - { id: a, text: "A single problem on that switch or its uplink" }
+  - { id: b, text: "Three unrelated client problems" }
+  - { id: c, text: "A global DNS outage" }
+  - { id: d, text: "A RADIUS policy for one role" }
+answer: [a]
+explanation:
+  correct: "Affected clients sharing one switch point to that switch, its power or its uplink."
+  wrong:
+    b: "The common element suggests one cause."
+    c: "Only devices on one switch are affected, not the whole network."
+    d: "Different device types are affected."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424 (IETF)"
+    checked: 2026-11-22
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

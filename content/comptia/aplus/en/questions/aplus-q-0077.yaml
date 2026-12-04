@@ -1,0 +1,31 @@
+id: aplus-q-0077
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phone was dropped in water a minute ago and still works."
+question: "What should the user do?"
+options:
+  - { id: a, text: "Power it off, do not charge it, remove the case and SIM tray and let it dry" }
+  - { id: b, text: "Charge it to check it works" }
+  - { id: c, text: "Dry it with a hot hair dryer" }
+  - { id: d, text: "Keep using it normally" }
+answer: [a]
+explanation:
+  correct: "Power off and dry before any charging."
+  wrong:
+    b: "Can short circuits."
+    c: "Heat can damage it."
+    d: "Risks damage."
+sources:
+  - url: https://support.apple.com/guide/iphone/welcome/ios
+    title: "iPhone User Guide (Apple Support)"
+    checked: 2026-11-24
+    expect: ["iphone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

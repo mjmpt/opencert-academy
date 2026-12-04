@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: pt-br
+scenario: "Um novo administrador quer uma forma gráfica, baseada no navegador, de criar recursos e montar painéis."
+question: "Qual ferramenta se encaixa?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "O portal do Azure" }
+  - { id: c, text: "JSON de template ARM" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "O portal do Azure é um console gráfico baseado na web, com painéis."
+  wrong:
+    a: "Linha de comando."
+    c: "Código."
+    d: "Cópia de dados."

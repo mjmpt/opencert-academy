@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: de
+scenario: "Ein Benutzer hat eine einzelne Datei auf einer VM gelöscht, und die VM wird täglich mit Azure Backup gesichert."
+question: "Welche Wiederherstellungsoption ist am schnellsten?"
+options:
+  - { id: a, text: "Alle Datenträger ersetzen" }
+  - { id: b, text: "Wiederherstellung auf Dateiebene aus einem Wiederherstellungspunkt" }
+  - { id: c, text: "Site Recovery-Failover" }
+  - { id: d, text: "Eine neue VM erstellen" }
+explanation:
+  correct: "Die Wiederherstellung auf Dateiebene bindet einen Wiederherstellungspunkt ein, sodass einzelne Dateien zurückkopiert werden können."
+  wrong:
+    a: "Überschreibt alles."
+    c: "Für regionale Katastrophen."
+    d: "Für eine einzelne Datei unnötig."

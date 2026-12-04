@@ -1,0 +1,16 @@
+id: clf-q-0037
+exam: clf-c02
+lang: it
+scenario: "Un'azienda vuole registrare un nome di dominio, ospitare i propri record DNS e indirizzare gli utenti a un sito di backup se il sito principale non supera un controllo di integrità."
+question: "Quale servizio AWS fa tutte e tre le cose?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: "Route 53 offre la registrazione dei domini, l'instradamento DNS e i controlli di integrità, incluso l'instradamento di failover verso un endpoint di backup."
+  wrong:
+    a: "CloudFront è una CDN; non registra domini."
+    b: "Global Accelerator fornisce IP statici e instrada sulla rete AWS, ma non ospita DNS né registra domini."
+    d: "I load balancer distribuiscono il traffico all'interno di una Regione; non registrano domini."

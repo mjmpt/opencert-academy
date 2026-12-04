@@ -1,0 +1,31 @@
+id: a85-q-0048
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff connect to the staff SSID but land in VLAN 1. RADIUS logs show the staff role and no VLAN attribute."
+question: "What should be fixed?"
+options:
+  - { id: a, text: "The RADIUS policy should return the VLAN attribute (or the role should set the VLAN)" }
+  - { id: b, text: "The AP channel width" }
+  - { id: c, text: "The PoE class" }
+  - { id: d, text: "The SSID name" }
+answer: [a]
+explanation:
+  correct: "Dynamic VLAN assignment needs the attribute from RADIUS or a role mapping."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3580
+    title: "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines (IETF)"
+    checked: 2026-11-25
+    expect: ["802.1X"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

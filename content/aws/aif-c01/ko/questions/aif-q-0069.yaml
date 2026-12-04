@@ -1,0 +1,16 @@
+id: aif-q-0069
+exam: aif-c01
+lang: ko
+scenario: "챗봇은 투자 조언에 관한 질문을 차단하고, 응답에서 고객의 전화번호를 마스킹해야 합니다."
+question: "어떤 AWS 기능이 이러한 통제를 제공합니까?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails(거부 주제와 민감 정보 필터)" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Bedrock Guardrails는 거부 주제(denied topics)로 특정 주제를 차단하고, 민감 정보 필터(sensitive information filters)로 PII를 차단하거나 마스킹합니다."
+  wrong:
+    b: "Trusted Advisor는 계정의 모범 사례를 점검합니다."
+    c: "Feature Store는 ML 피처를 저장합니다."
+    d: "Translate는 언어를 번역합니다."

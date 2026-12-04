@@ -1,0 +1,31 @@
+id: sp8-q-0031
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ransomware encrypted a company's backups because they sat on the same domain with the same admin accounts."
+question: "Which backup property most directly prevents this next time?"
+options:
+  - { id: a, text: "Larger retention period" }
+  - { id: b, text: "Immutability with isolation from production credentials" }
+  - { id: c, text: "More frequent incremental backups" }
+  - { id: d, text: "Faster backup storage" }
+answer: [b]
+explanation:
+  correct: "Immutable backups cannot be changed or deleted during their lock period, and isolation keeps attackers' stolen admin rights from reaching them."
+  wrong:
+    a: "Longer retention of deletable backups still fails."
+    c: "More copies on the same domain are still exposed."
+    d: "Speed does not prevent encryption."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept
+    title: "Immutable vault for Azure Backup (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

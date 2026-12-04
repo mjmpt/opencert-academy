@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: es
+scenario: "Un desarrollador quiere probar un modelo recién implementado con distintos mensajes del sistema y temperaturas antes de escribir código."
+question: "¿Dónde debe hacerlo?"
+options:
+  - { id: a, text: "En Azure Monitor" }
+  - { id: b, text: "En el playground del portal de Foundry" }
+  - { id: c, text: "En el portal de facturación" }
+  - { id: d, text: "En Azure Storage Explorer" }
+explanation:
+  correct: "El playground del portal de Foundry permite probar los modelos implementados de forma interactiva y obtener código de ejemplo."
+  wrong:
+    a: "Sirve para monitorizar, no para probar prompts."
+    c: "No tiene relación."
+    d: "Es una herramienta de almacenamiento."

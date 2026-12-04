@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: zh-hant
+scenario: "一家保險公司希望把上傳的 PDF 中的發票總額、理賠編號與日期擷取到其系統中。"
+question: "這屬於哪一種工作負載？"
+options:
+  - { id: a, text: "資訊擷取" }
+  - { id: b, text: "影像生成" }
+  - { id: c, text: "語音合成" }
+  - { id: d, text: "僅限 Agentic AI" }
+explanation:
+  correct: "擷取會把非結構化文件轉換為結構化欄位。"
+  wrong:
+    b: "用於建立圖片。"
+    c: "用於產生音訊。"
+    d: "擷取不需要使用此功能。"

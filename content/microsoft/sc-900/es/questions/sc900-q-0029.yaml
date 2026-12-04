@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: es
+scenario: "Una empresa quiere que los enlaces maliciosos del correo se reescriban y se comprueben en el momento en que el usuario hace clic."
+question: "¿Qué producto lo ofrece?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Safe Links de Defender for Office 365 comprueba las URL en el momento del clic."
+  wrong:
+    a: "Supervisa Active Directory."
+    c: "Encuentra debilidades de software."
+    d: "Filtrado de red."

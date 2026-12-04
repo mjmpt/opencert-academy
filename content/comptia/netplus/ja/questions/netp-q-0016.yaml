@@ -1,0 +1,16 @@
+id: netp-q-0016
+exam: netplus
+lang: ja
+scenario: "メールサーバー同士がインターネット経由でメールをやり取りします。"
+question: "どのプロトコルとデフォルトポートを使用しますか。"
+options:
+  - { id: a, text: "143 番ポートの IMAP" }
+  - { id: b, text: "110 番ポートの POP3" }
+  - { id: c, text: "25 番ポートの SMTP" }
+  - { id: d, text: "80 番ポートの HTTP" }
+explanation:
+  correct: "サーバー間のメール転送には TCP 25 番ポートの SMTP が使用され、クライアントからの送信には 587 番ポートが使用されます。"
+  wrong:
+    a: "クライアントからのメールボックスアクセス用です。"
+    b: "クライアントによるメールのダウンロード用です。"
+    d: "Web 用のプロトコルです。"

@@ -1,0 +1,16 @@
+id: saa-q-0036
+exam: saa-c03
+lang: es
+scenario: "Los analistas quieren ejecutar consultas SQL sobre un año de archivos CSV y Parquet en S3 sin administrar servidores."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "Solo AWS Glue DataBrew" }
+explanation:
+  correct: "Athena ejecuta SQL serverless directamente sobre los datos en S3, con cobro por datos escaneados."
+  wrong:
+    a: "Tendrían que cargar los datos en una base de datos."
+    c: "Es una caché, no un motor de consultas para S3."
+    d: "DataBrew prepara datos; no es el motor de consultas SQL."

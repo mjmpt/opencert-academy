@@ -1,0 +1,21 @@
+id: az900-q-0010
+exam: az-900
+lang: zh-hans
+scenario: >
+  一家银行将其数据中心连接到 Azure。监管机构要求流量不得通过公共互联网传输，
+  并且银行需要可预测的高带宽链路。
+question: >
+  哪个 Azure 服务满足该要求？
+options:
+  - { id: a, text: "带有站点到站点连接的 Azure VPN Gateway" }
+  - { id: b, text: "Azure ExpressRoute" }
+  - { id: c, text: "虚拟网络对等互连" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: >
+    ExpressRoute 通过连接提供商在本地网络与 Microsoft 云服务之间提供私有连接。
+    流量不会穿过公共互联网。
+  wrong:
+    a: 站点到站点 VPN 加密流量，但隧道仍然通过公共互联网运行。
+    c: 对等互连将 Azure 虚拟网络彼此连接，而不是将本地数据中心连接到 Azure。
+    d: Azure DNS 解析名称。它不承载银行的流量。

@@ -1,0 +1,31 @@
+id: az900-q-0081
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web app automatically replaces a failed instance and sends the team an alert, with no manual step."
+question: "Which part of manageability does this show?"
+options:
+  - { id: a, text: "Management in the cloud through the portal" }
+  - { id: b, text: "Governance with policy" }
+  - { id: c, text: "Consumption-based pricing" }
+  - { id: d, text: "Management of the cloud: automatic monitoring and self-healing" }
+answer: [d]
+explanation:
+  correct: "Management of the cloud includes auto-scaling, replacing failed resources and alerting on metrics."
+  wrong:
+    a: "Manual tool use."
+    b: "About compliance."
+    c: "About cost."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0087
+exam: isc2-cissp
+lang: de
+scenario: "Ein vertrauenswürdiger Mitarbeiter lädt zu ungewöhnlichen Zeiten große Mengen an Kundendaten herunter. Es schlägt keine Regel an."
+question: "Welche Funktion erkennt dies am EHESTEN?"
+options:
+  - { id: a, text: "User and Entity Behavior Analytics" }
+  - { id: b, text: "Signaturbasierter Virenschutz" }
+  - { id: c, text: "Ein zustandsloser Paketfilter" }
+  - { id: d, text: "Eine Web Application Firewall" }
+explanation:
+  correct: "UEBA erstellt Baselines für normales Verhalten und meldet Abweichungen wie ungewöhnliches Volumen und ungewöhnliche Zeiten."
+  wrong:
+    b: "Datendiebstahl durch einen Benutzer hat keine Malware-Signatur."
+    c: "Keine Verhaltensanalyse."
+    d: "Schützt Webanwendungen vor Angriffen."

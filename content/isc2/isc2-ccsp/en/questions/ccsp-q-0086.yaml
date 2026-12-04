@@ -1,0 +1,31 @@
+id: ccsp-q-0086
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk review ranks cloud components by impact if compromised: a single VM, a storage bucket, the management console and API, and a load balancer."
+question: "Which component has the widest impact?"
+options:
+  - { id: a, text: "A single VM" }
+  - { id: b, text: "The management plane, the console and API that control all resources" }
+  - { id: c, text: "One storage bucket" }
+  - { id: d, text: "The load balancer" }
+answer: [b]
+explanation:
+  correct: "Whoever controls the management plane can create, change or delete every resource, so it needs the strongest access controls."
+  wrong:
+    a: "Limited to one workload."
+    c: "Limited to its contents."
+    d: "Affects one application path."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

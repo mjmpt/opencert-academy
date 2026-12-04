@@ -1,0 +1,31 @@
+id: cc-q-0084
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Developers attend a two-day course on secure coding."
+question: "In the learning continuum, what is this?"
+options:
+  - { id: a, text: "Awareness" }
+  - { id: b, text: "Education" }
+  - { id: c, text: "Certification" }
+  - { id: d, text: "Training" }
+answer: [d]
+explanation:
+  correct: "Training builds role-specific skills."
+  wrong:
+    a: "Short reminders for all."
+    b: "Deeper, longer professional learning."
+    c: "A credential, not a learning type."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-24
+    expect: ["learning program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

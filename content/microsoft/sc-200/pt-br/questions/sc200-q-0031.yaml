@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: pt-br
+scenario: "O Microsoft Entra ID Protection marca um usuário como de alto risco por causa de credenciais vazadas e logins a partir de um IP anônimo."
+question: "Qual é a melhor primeira correção?"
+options:
+  - { id: a, text: "Exigir uma troca segura de senha e revogar as sessões, depois confirmar ou descartar o risco" }
+  - { id: b, text: "Ignorar, porque o MFA está ativado" }
+  - { id: c, text: "Excluir o usuário" }
+  - { id: d, text: "Adicionar o IP a uma pasta de trabalho" }
+explanation:
+  correct: "Para uma identidade comprometida, redefina a senha, revogue os refresh tokens e revise as detecções de risco e os logins."
+  wrong:
+    b: "Credenciais vazadas ainda exigem a troca de senha."
+    c: "Drástico demais e atrapalha a investigação."
+    d: "Não corrige o problema."

@@ -1,0 +1,16 @@
+id: az900-q-0094
+exam: az-900
+lang: pt-br
+scenario: "Um instrutor descreve o menor bloco físico de construção do Azure."
+question: "O que é?"
+options:
+  - { id: a, text: "Um par de regiões" }
+  - { id: b, text: "Uma geografia" }
+  - { id: c, text: "Um grupo de gerenciamento" }
+  - { id: d, text: "Um datacenter com racks de servidores, energia, refrigeração e rede" }
+explanation:
+  correct: "O Azure é construído a partir de datacenters, que são agrupados em zonas de disponibilidade e regiões."
+  wrong:
+    a: "É formado por duas regiões."
+    b: "Contém regiões."
+    c: "É um contêiner lógico."

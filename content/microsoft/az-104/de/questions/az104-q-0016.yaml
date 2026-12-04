@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: de
+scenario: "Ein Speicherkonto darf Datenverkehr nur aus einem Anwendungssubnetz in einem VNet akzeptieren."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Eine öffentliche Zugriffsebene auf dem Container" }
+  - { id: b, text: "Eine Ressourcensperre" }
+  - { id: c, text: "Eine Warnungsregel" }
+  - { id: d, text: "Die Speicherfirewall auf ausgewählte Netzwerke mit dem hinzugefügten Subnetz (mit einem Microsoft.Storage-Dienstendpunkt)" }
+explanation:
+  correct: "Speicherfirewalls können den Zugriff auf ausgewählte VNets und IP-Bereiche beschränken."
+  wrong:
+    a: "Steuert anonymen Zugriff, nicht Netzwerke."
+    b: "Nicht relevant."
+    c: "Nur für Überwachung."

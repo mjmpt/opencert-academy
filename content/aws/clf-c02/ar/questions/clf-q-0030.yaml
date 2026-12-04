@@ -1,0 +1,17 @@
+id: clf-q-0030
+exam: clf-c02
+lang: ar
+scenario: "يشغل فريق حاويات على Amazon ECS. ويريد التوقف عن تصحيح وتوسيع مثيلات EC2 التي تستضيف هذه الحاويات."
+question: "أي خيار يجب عليه استخدامه؟"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+answer: [a]
+explanation:
+  correct: "Fargate هو محرك حوسبة بدون خادم لخدمتي ECS و EKS. تحدد فيه الحاويات وتتولى AWS تشغيلها دون مثيلات تحتاج إلى إدارتها."
+  wrong:
+    b: "تقدم Lightsail خوادم افتراضية بسيطة لكنك تظل مسؤولا عن إدارتها."
+    c: "تخفض Spot Instances السعر لكنها تظل مثيلات تتطلب التصحيح والتوسيع."
+    d: "تدير Elastic Beanstalk المنصة، لكن بيئاتها تظل تعمل على مثيلات EC2 في حسابك."

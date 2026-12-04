@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: ko
+scenario: "라이선스 규칙에 따라 VM은 다른 고객과 공유되지 않는 물리 서버에서 실행되어야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "Spot VM" }
+  - { id: b, text: "근접 배치 그룹" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "가용성 집합" }
+explanation:
+  correct: "Dedicated Host는 한 조직 전용인 물리 서버를 제공합니다."
+  wrong:
+    a: "공유 용량입니다."
+    b: "배치를 위한 기능이며 격리를 위한 기능이 아닙니다."
+    d: "분산을 위한 기능이며 격리를 위한 기능이 아닙니다."

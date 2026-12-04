@@ -1,0 +1,16 @@
+id: az900-q-0121
+exam: az-900
+lang: ar
+scenario: "يريد مسؤول تطبيق سطح مكتب مجاني لتصفح حاويات الكائنات وتحميل مجلد باستخدام واجهة مستسوم رسومية (GUI)."
+question: "ما هي الأداة المناسبة؟"
+options:
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "تعد Storage Explorer أداة رسومية لإدارة بيانات التخزين."
+  wrong:
+    a: "أداة سطر أوامر."
+    b: "مزامنة الخوادم."
+    d: "ترحيل أحمال العمل."

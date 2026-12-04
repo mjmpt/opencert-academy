@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: pt-br
+scenario: "Os usuários precisam conseguir redefinir a própria senha, e as novas senhas de usuários híbridos também devem valer no ambiente local."
+question: "O que precisa estar habilitado além do SSPR?"
+options:
+  - { id: a, text: "Acesso condicional" }
+  - { id: b, text: "Licenciamento baseado em grupo" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Gravação de senha de volta no Microsoft Entra Connect" }
+explanation:
+  correct: "A gravação de senha de volta envia para o AD local as alterações de senha feitas na nuvem."
+  wrong:
+    a: "Controla as condições de entrada."
+    b: "Atribui licenças."
+    c: "Acesso remoto a VMs."

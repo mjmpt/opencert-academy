@@ -1,0 +1,31 @@
+id: aplus-q-0046
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Windows 11 setup says a new PC does not meet requirements. Firmware shows CSM enabled and the firmware TPM off."
+question: "What should be changed?"
+options:
+  - { id: a, text: "Install more RAM" }
+  - { id: b, text: "Change to MBR disks" }
+  - { id: c, text: "Enable UEFI mode with Secure Boot and turn on the TPM" }
+  - { id: d, text: "Disable virtualization" }
+answer: [c]
+explanation:
+  correct: "Windows 11 needs UEFI, Secure Boot capability and TPM 2.0."
+  wrong:
+    a: "Not the issue shown."
+    b: "Wrong direction."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview
+    title: "Trusted Platform Module overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["trusted platform module"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

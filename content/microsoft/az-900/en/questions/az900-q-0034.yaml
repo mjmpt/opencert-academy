@@ -1,0 +1,41 @@
+id: az900-q-0034
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  Developers want to see the response times, failure rates and slow database
+  calls of their customer web app, and to trace which page fails most often.
+question: >
+  Which feature of Azure Monitor fits best?
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+answer: [a]
+explanation:
+  correct: >
+    Application Insights monitors application performance: request rates,
+    response times, failure rates, dependencies such as database calls, and
+    exceptions.
+  wrong:
+    b: Service Health reports Azure platform incidents and maintenance, not your app's behavior.
+    c: Advisor gives configuration recommendations, not request-level telemetry.
+    d: Resource Health shows whether an Azure resource is available, not which pages of your app fail.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: Azure Monitor overview (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Application Insights"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

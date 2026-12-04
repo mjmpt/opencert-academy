@@ -1,0 +1,16 @@
+id: ai901-q-0041
+exam: ai-901
+lang: de
+scenario: "Ein Hotel möchte einen Assistenten, der die Tischverfügbarkeit prüft und eine Reservierung durch den Aufruf der Restaurant-API bucht."
+question: "Um welche KI-Workload handelt es sich?"
+options:
+  - { id: a, text: "Agentic AI" }
+  - { id: b, text: "Textanalyse" }
+  - { id: c, text: "Sprachsynthese" }
+  - { id: d, text: "Bildgenerierung" }
+explanation:
+  correct: "Agenten kombinieren Modelle mit Tools, um Aktionen auszuführen."
+  wrong:
+    b: "Extrahiert Bedeutung, führt aber keine Aktionen aus."
+    c: "Erzeugt Audio."
+    d: "Erstellt Bilder."

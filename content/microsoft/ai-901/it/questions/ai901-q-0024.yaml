@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: it
+scenario: "Un'app di navigazione deve leggere ad alta voce le indicazioni con una voce naturale e controllare le pause e la pronuncia dei nomi delle strade."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Riconoscimento vocale" }
+  - { id: b, text: "Analisi del sentiment" }
+  - { id: c, text: "Rilevamento di oggetti" }
+  - { id: d, text: "Sintesi vocale con SSML" }
+explanation:
+  correct: "La sintesi vocale di Azure Speech produce voci neurali, e SSML controlla pause, velocità e pronuncia."
+  wrong:
+    a: "Converte l'audio in testo."
+    b: "Analizza le opinioni."
+    c: "Individua oggetti nelle immagini."

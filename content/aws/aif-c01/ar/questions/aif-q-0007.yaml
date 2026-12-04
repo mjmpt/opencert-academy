@@ -1,0 +1,17 @@
+id: aif-q-0007
+exam: aif-c01
+lang: ar
+scenario: "تحتاج الشركة إلى استخراج أرقام الفواتير والمجاميع وبنود الفواتير من الآلاف من فواتير PDF الممسوحة ضوئياً."
+question: "ما هي خدمة AWS المصممة لهذا الغرض؟"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+answer: [d]
+explanation:
+  correct: "يستخرج Amazon Textract النصوص والنماذج والجداول من المستندات الممسوحة ضوئياً."
+  wrong:
+    a: "يقوم Translate بترجمة النصوص بين اللغات."
+    b: "يبني Lex روبوتات محادثة تفاعلية."
+    c: "ينشئ Personalize توصيات."

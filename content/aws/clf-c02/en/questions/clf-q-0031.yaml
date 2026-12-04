@@ -1,0 +1,35 @@
+id: clf-q-0031
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A video encoding job runs for several hours each night and is limited by CPU speed.
+question: >
+  Which EC2 instance family fits it best?
+options:
+  - { id: a, text: "Memory optimized" }
+  - { id: b, text: "Storage optimized" }
+  - { id: c, text: "General purpose" }
+  - { id: d, text: "Compute optimized" }
+answer: [d]
+explanation:
+  correct: >
+    Compute optimized instances have high-performance processors for CPU-bound work such
+    as batch processing and media encoding.
+  wrong:
+    a: Memory optimized instances suit large in-memory data sets.
+    b: Storage optimized instances suit high local disk I/O.
+    c: General purpose instances balance resources and are not the best fit for a CPU-bound job.
+sources:
+  - url: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+    title: Amazon EC2 instance types (AWS documentation)
+    checked: 2026-11-22
+    expect: ["Compute optimized"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

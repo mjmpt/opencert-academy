@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: zh-hant
+scenario: "一名搜捕人員希望使用 Python 程式庫對登入資料進行分群並擴充 IP 資訊，超越單靠 KQL 所能達成的範圍。"
+question: "哪項 Sentinel 功能符合此需求？"
+options:
+  - { id: a, text: "活頁簿 (Workbooks)" }
+  - { id: b, text: "自動化規則" }
+  - { id: c, text: "監看清單 (Watchlists)" }
+  - { id: d, text: "Jupyter 筆記本" }
+explanation:
+  correct: "Sentinel 筆記本可搭配 MSTICPy 等程式庫針對 Sentinel 資料執行 Python，以進行進階搜捕與分析。"
+  wrong:
+    a: "使用 KQL 進行視覺化。"
+    b: "用於處理資安事件。"
+    c: "用於存放參考資料。"

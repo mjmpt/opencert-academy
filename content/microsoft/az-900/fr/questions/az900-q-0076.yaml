@@ -1,0 +1,16 @@
+id: az900-q-0076
+exam: az-900
+lang: fr
+scenario: "Une compagnie d'assurance souhaite que son application de gestion des sinistres récupère automatiquement en cas de panne d'un centre de données, en utilisant une seconde région."
+question: "Quel avantage du cloud cela décrit-il ?"
+options:
+  - { id: a, text: "Élasticité" }
+  - { id: b, text: "Fiabilité" }
+  - { id: c, text: "Tarification basée sur la consommation" }
+  - { id: d, text: "Gérabilité" }
+explanation:
+  correct: "La fiabilité est la capacité d'un système à récupérer après des pannes et à continuer de fonctionner."
+  wrong:
+    a: "Concerne l'ajustement à la charge."
+    c: "Un modèle de coût."
+    d: "Concerne les outils de gestion."

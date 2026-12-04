@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: zh-hans
+scenario: "VNet 中的 VM 必须在不使用自定义 DNS 服务器的情况下，解析 internal.contoso 区域中彼此的名称，并且新 VM 应自动注册。"
+question: "应该配置什么？"
+options:
+  - { id: a, text: "带有 A 记录的公共 DNS 区域" }
+  - { id: b, text: "每台 VM 上的 hosts 文件" }
+  - { id: c, text: "区域顶点上的 CNAME" }
+  - { id: d, text: "链接到 VNet 并启用自动注册的专用 DNS 区域" }
+explanation:
+  correct: "专用 DNS 区域可以在链接的 VNet 内解析名称；自动注册会添加 VM 记录。"
+  wrong:
+    a: "这是公共区域。"
+    b: "需要手动维护。"
+    c: "不允许这样做，而且与此无关。"

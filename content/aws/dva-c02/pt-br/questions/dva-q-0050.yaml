@@ -1,0 +1,16 @@
+id: dva-q-0050
+exam: dva-c02
+lang: pt-br
+scenario: "As fontes de eventos chamam hoje o $LATEST de uma função. Uma implantação mudou o comportamento da produção antes de o teste terminar."
+question: "O que a equipe deve fazer?"
+options:
+  - { id: a, text: "Parar de publicar versões" }
+  - { id: b, text: "Usar concorrência reservada" }
+  - { id: c, text: "Apontar as fontes de eventos para um alias que referencie uma versão publicada" }
+  - { id: d, text: "Usar uma imagem de contêiner" }
+explanation:
+  correct: "Um alias aponta para uma versão imutável; a produção só muda quando o alias é atualizado."
+  wrong:
+    a: "São as versões que tornam as liberações seguras."
+    b: "Não tem relação com qual código é executado."
+    d: "O tipo de pacote não muda qual código é invocado."

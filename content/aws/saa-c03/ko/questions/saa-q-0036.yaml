@@ -1,0 +1,16 @@
+id: saa-q-0036
+exam: saa-c03
+lang: ko
+scenario: "분석가들이 서버를 관리하지 않고 S3에 저장된 1년 치 CSV 및 Parquet 파일에 대해 SQL 쿼리를 실행하고자 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "AWS Glue DataBrew만 사용" }
+explanation:
+  correct: "Athena는 S3의 데이터에 대해 서버리스 SQL을 직접 실행하며 스캔한 데이터 양에 따라 요금이 부과됩니다."
+  wrong:
+    a: "데이터베이스로 데이터를 로드해야 합니다."
+    c: "S3용 쿼리 엔진이 아니라 캐시입니다."
+    d: "DataBrew는 데이터를 준비하는 도구이며 SQL 쿼리 엔진이 아닙니다."

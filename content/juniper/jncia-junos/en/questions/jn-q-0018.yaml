@@ -1,0 +1,31 @@
+id: jn-q-0018
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to watch interface traffic and error counters update live every second."
+question: "Which command fits?"
+options:
+  - { id: a, text: "show interfaces terse" }
+  - { id: b, text: "monitor interface ge-0/0/1" }
+  - { id: c, text: "show log messages" }
+  - { id: d, text: "request system snapshot" }
+answer: [b]
+explanation:
+  correct: "monitor interface shows real-time, continuously updated statistics for an interface."
+  wrong:
+    a: "It shows a one-time status summary."
+    c: "It shows the log file."
+    d: "It copies software, not interface stats."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/monitor-interface.html
+    title: "monitor interface (Juniper CLI reference)"
+    checked: 2026-11-22
+    expect: ["monitor interface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

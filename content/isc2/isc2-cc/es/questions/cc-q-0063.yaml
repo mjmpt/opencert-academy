@@ -1,0 +1,16 @@
+id: cc-q-0063
+exam: isc2-cc
+lang: es
+scenario: "Un documento enumera pasos numerados para deshabilitar las cuentas de una persona que se fue."
+question: "¿Qué es?"
+options:
+  - { id: a, text: "Un procedimiento" }
+  - { id: b, text: "Una política" }
+  - { id: c, text: "Una guía" }
+  - { id: d, text: "Una regulación" }
+explanation:
+  correct: "Los procedimientos dan instrucciones obligatorias paso a paso."
+  wrong:
+    b: "Es demasiado detallado."
+    c: "Los pasos aquí son obligatorios."
+    d: "Es una ley externa."

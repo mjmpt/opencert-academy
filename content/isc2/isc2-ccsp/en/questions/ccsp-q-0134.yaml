@@ -1,0 +1,31 @@
+id: ccsp-q-0134
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider detects an incident affecting a customer's tenant but cannot find who to contact there."
+question: "What should the contract and runbooks have defined?"
+options:
+  - { id: a, text: "A higher price" }
+  - { id: b, text: "A longer contract term" }
+  - { id: c, text: "Named security contacts, notification timelines and escalation paths on both sides" }
+  - { id: d, text: "That the provider handles everything alone" }
+answer: [c]
+explanation:
+  correct: "Agreed contacts and timelines make incident communication between customer and provider work."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Customer decisions are still needed."
+sources:
+  - url: https://www.iso.org/standard/82905.html
+    title: "ISO/IEC 27036"
+    checked: 2026-11-24
+    expect: ["27036"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

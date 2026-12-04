@@ -1,0 +1,31 @@
+id: netp-q-0079
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Administrators must connect first to a hardened, logged server with MFA before reaching management interfaces."
+question: "What is this server?"
+options:
+  - { id: a, text: "Proxy server" }
+  - { id: b, text: "DNS server" }
+  - { id: c, text: "Honeypot" }
+  - { id: d, text: "Jump box (bastion host)" }
+answer: [d]
+explanation:
+  correct: "A jump box concentrates and logs administrative access."
+  wrong:
+    a: "Handles user web requests."
+    b: "Name resolution."
+    c: "Decoy for attackers."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/ssh
+    title: "SSH (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["secure shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

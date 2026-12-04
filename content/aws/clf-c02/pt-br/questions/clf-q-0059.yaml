@@ -1,0 +1,16 @@
+id: clf-q-0059
+exam: clf-c02
+lang: pt-br
+scenario: "Um CFO compara o orçamento de um datacenter com uma estimativa da AWS. A estimativa tem um preço por hora mais alto para um banco de dados gerenciado do que para rodar o mesmo motor no EC2."
+question: "Qual custo o banco de dados gerenciado tende a reduzir, custo que o preço por hora não mostra?"
+options:
+  - { id: a, text: "Tempo da equipe gasto com patches, backups e failover" }
+  - { id: b, text: "Cobranças de transferência de dados de saída" }
+  - { id: c, text: "A necessidade de quaisquer permissões do IAM" }
+  - { id: d, text: "O custo de armazenar os dados" }
+explanation:
+  correct: "Serviços gerenciados transferem para a AWS o trabalho operacional rotineiro, como patches e backups. Contar o tempo da equipe faz parte de uma comparação de custo total de propriedade."
+  wrong:
+    b: "A transferência de dados é cobrada da mesma forma nas duas opções."
+    c: "O controle de acesso continua sendo necessário."
+    d: "O armazenamento continua sendo cobrado."

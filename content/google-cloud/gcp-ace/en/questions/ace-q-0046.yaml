@@ -1,0 +1,31 @@
+id: ace-q-0046
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance wants an email when a project reaches 50, 90 and 100 percent of its monthly spend plan."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A budget with threshold rules on the billing account" }
+  - { id: b, text: "A quota on Compute Engine" }
+  - { id: c, text: "An organization policy" }
+  - { id: d, text: "Cloud Logging sinks" }
+answer: [a]
+explanation:
+  correct: "Budgets send alerts at chosen thresholds; they do not stop spending by themselves."
+  wrong:
+    b: "Limits resources, not spend alerts."
+    c: "Controls configuration."
+    d: "Route logs."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit or delete budgets and budget alerts (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["budget"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

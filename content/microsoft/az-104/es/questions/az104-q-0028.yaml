@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: es
+scenario: "Una capa web en VM de Azure debe seguir funcionando si falla un centro de datos completo de la región."
+question: "¿Qué opción lo proporciona?"
+options:
+  - { id: a, text: "Un conjunto de disponibilidad" }
+  - { id: b, text: "Un tamaño de VM más grande" }
+  - { id: c, text: "Una VM única con Premium SSD" }
+  - { id: d, text: "Desplegar las VM en zonas de disponibilidad" }
+explanation:
+  correct: "Las zonas de disponibilidad son centros de datos físicamente separados dentro de una región."
+  wrong:
+    a: "Protege dentro de un solo centro de datos."
+    b: "No aporta redundancia."
+    c: "Es una sola instancia."

@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: de
+scenario: "Eine Azure SQL Database muss mit derselben Verbindungszeichenfolge in eine andere Region umschalten können."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Nur Zonenredundanz" }
+  - { id: b, text: "Manuelle BACPAC-Exporte" }
+  - { id: c, text: "Eine Failover-Gruppe mit ihrem Listener-Endpunkt" }
+  - { id: d, text: "Lesende Skalierung" }
+explanation:
+  correct: "Failover-Gruppen repliziert in eine andere Region und bieten Listener-Endpunkte, die nach dem Failover dem primären Server folgen."
+  wrong:
+    a: "Schützt nur innerhalb einer Region."
+    b: "Langsam und manuell."
+    d: "Für lesende Workloads in derselben Region."

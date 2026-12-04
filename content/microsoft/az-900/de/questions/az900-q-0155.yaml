@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen möchte Azure Policy und Azure Monitor auf physische Server in seinen Zweigstellen anwenden."
+question: "Welcher Dienst macht dies möglich?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Azure Arc projiziert Server außerhalb von Azure zur Verwaltung in Azure."
+  wrong:
+    a: "Verschiebt Server nach Azure."
+    c: "Desktops."
+    d: "Datenübertragung."

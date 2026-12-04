@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: es
+scenario: "Los clientes suben una foto de su salón y preguntan qué tamaño de sofá cabría."
+question: "¿Cómo debe tratarlo la aplicación?"
+options:
+  - { id: a, text: "Ejecutar OCR en la foto" }
+  - { id: b, text: "Enviar la imagen y la pregunta juntas a un modelo de chat con visión" }
+  - { id: c, text: "Generar una imagen nueva de un sofá" }
+  - { id: d, text: "Usar voz a texto" }
+explanation:
+  correct: "Los modelos con visión interpretan las imágenes de los prompts y responden preguntas sobre ellas."
+  wrong:
+    a: "El OCR solo lee texto."
+    c: "No responde a la pregunta."
+    d: "La entrada es una imagen."

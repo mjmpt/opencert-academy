@@ -1,0 +1,16 @@
+id: cissp-q-0147
+exam: isc2-cissp
+lang: es
+scenario: "Por separado, una lista de fechas de envío y una lista de direcciones de almacenes no son sensibles. Juntas revelan planes de despliegue militar."
+question: "¿Qué problema describe esto?"
+options:
+  - { id: a, text: "Canal encubierto" }
+  - { id: b, text: "Polinstanciación" }
+  - { id: c, text: "Agregación" }
+  - { id: d, text: "Condición de carrera" }
+explanation:
+  correct: "La agregación consiste en combinar elementos de baja sensibilidad para obtener información de mayor sensibilidad. La inferencia es un ataque relacionado que deduce el secreto."
+  wrong:
+    a: "Una vía de comunicación oculta."
+    b: "Una defensa que guarda varias versiones de un mismo objeto."
+    d: "Un fallo de temporización."

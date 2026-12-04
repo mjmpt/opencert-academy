@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: ko
+scenario: "공격자가 온프레미스 도메인 컨트롤러에 대해 정찰과 측면 이동을 수행하고 있습니다."
+question: "이를 탐지하도록 설계된 제품은 무엇입니까?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity는 온프레미스 Active Directory의 신호를 사용해 정찰, 자격 증명 침해, 측면 이동을 탐지합니다."
+  wrong:
+    a: "SaaS 앱에 중점을 둡니다."
+    b: "클라우드 로그인 위험에 중점을 둡니다."
+    c: "법적 증거 수집입니다."

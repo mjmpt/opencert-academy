@@ -1,0 +1,16 @@
+id: netp-q-0015
+exam: netplus
+lang: de
+scenario: "Eine Firewall muss eine sichere entfernte Kommandozeilenverwaltung von Linux-Servern zulassen."
+question: "Welcher Port sollte geöffnet sein?"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+explanation:
+  correct: "SSH verwendet TCP-Port 22."
+  wrong:
+    a: "Telnet, Klartext."
+    c: "RDP."
+    d: "SNMP."

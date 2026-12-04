@@ -1,0 +1,31 @@
+id: cc-q-0068
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An old lab PC cannot run encryption, so it is kept offline in a locked room with a usage log."
+question: "What type of control is the locked room and log?"
+options:
+  - { id: a, text: "Deterrent" }
+  - { id: b, text: "Detective only" }
+  - { id: c, text: "Directive" }
+  - { id: d, text: "Compensating" }
+answer: [d]
+explanation:
+  correct: "A compensating control gives similar protection when the primary control is not possible."
+  wrong:
+    a: "Main purpose is substitute protection."
+    b: "It also prevents access."
+    c: "Not the term here."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/compensating_security_control
+    title: "Compensating security control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["compensating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

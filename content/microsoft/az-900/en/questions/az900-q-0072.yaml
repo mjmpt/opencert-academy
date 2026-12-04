@@ -1,0 +1,31 @@
+id: az900-q-0072
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A database server will run 24/7 for at least three years with the same size."
+question: "Which pricing option usually gives the biggest saving over pay-as-you-go?"
+options:
+  - { id: a, text: "Spot pricing" }
+  - { id: b, text: "A three-year reservation" }
+  - { id: c, text: "Pay-as-you-go with manual shutdown" }
+  - { id: d, text: "A free account" }
+answer: [b]
+explanation:
+  correct: "Reservations of one or three years give large discounts for steady, predictable usage."
+  wrong:
+    a: "Can be evicted; unsuitable for a 24/7 database."
+    c: "A 24/7 server cannot be shut down."
+    d: "Limited credits and services."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations
+    title: "What are Azure Reservations? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["one-year or three-year"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

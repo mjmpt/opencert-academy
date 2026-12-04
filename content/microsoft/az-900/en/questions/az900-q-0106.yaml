@@ -1,0 +1,31 @@
+id: az900-q-0106
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "200 call centre staff need Windows desktops they can reach from home, with many users sharing one VM."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Virtual Machine Scale Sets" }
+  - { id: b, text: "Availability sets" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Virtual Desktop with Windows multi-session" }
+answer: [d]
+explanation:
+  correct: "Azure Virtual Desktop delivers virtual desktops and apps, including Windows multi-session."
+  wrong:
+    a: "Server workloads."
+    b: "Resilience for VMs."
+    c: "Serverless code."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-desktop/overview
+    title: "What is Azure Virtual Desktop? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["multi-session"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

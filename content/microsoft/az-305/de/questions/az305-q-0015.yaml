@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: de
+scenario: "Eine neue Azure-Umgebung muss mit Identität, Netzwerk, Richtlinien und Protokollierung starten, und zwar für jede künftige Workload auf dieselbe Weise."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Jedes Workload-Abonnement von Hand einrichten" }
+  - { id: b, text: "Eine Azure Landing Zone auf Basis der Referenzarchitektur des Cloud Adoption Framework" }
+  - { id: c, text: "Ein einziges VNet für alle Workloads" }
+  - { id: d, text: "Warten, bis die Workloads eintreffen" }
+explanation:
+  correct: "Landing Zones bieten eine vorbereitete, verwaltete Umgebung mit Verwaltungsgruppen, Richtlinien, Netzwerk und Überwachung für Workloads."
+  wrong:
+    a: "Uneinheitlich."
+    c: "Keine Grundlage für Governance."
+    d: "Eine nachträgliche Umstellung ist schwieriger."

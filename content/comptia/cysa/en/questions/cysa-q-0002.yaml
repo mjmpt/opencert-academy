@@ -1,0 +1,31 @@
+id: cysa-q-0002
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web application runs in short-lived containers that are replaced several times an hour. After a suspected compromise, the analyst finds that the container that served the malicious request no longer exists."
+question: "What should the team change to support future investigations?"
+options:
+  - { id: a, text: "Disable automatic container replacement" }
+  - { id: b, text: "Send container and application logs to a central platform as they are produced" }
+  - { id: c, text: "Take a full disk image of the container host every night" }
+  - { id: d, text: "Run an agentless vulnerability scan against each container" }
+answer: [b]
+explanation:
+  correct: "Ephemeral workloads disappear with their local data. Shipping logs off the container in near real time keeps the record after the container is gone."
+  wrong:
+    a: "That trades availability for evidence and does not scale."
+    c: "Nightly images miss containers that live for minutes."
+    d: "Scanning finds flaws; it does not keep evidence of activity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+    title: "SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

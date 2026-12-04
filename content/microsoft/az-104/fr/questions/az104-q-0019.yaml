@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: fr
+scenario: "Un régulateur impose à l'entreprise de contrôler et d'effectuer la rotation des clés qui chiffrent ses données de stockage au repos."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Des clés gérées par le client dans Azure Key Vault" }
+  - { id: b, text: "Désactiver le chiffrement" }
+  - { id: c, text: "Des jetons SAS" }
+  - { id: d, text: "Uniquement des clés gérées par Microsoft" }
+explanation:
+  correct: "Les clés gérées par le client stockées dans Key Vault ou Managed HSM permettent à l'entreprise de contrôler et de faire tourner les clés de chiffrement."
+  wrong:
+    b: "Le chiffrement au repos ne peut pas être désactivé et cela enfreindrait l'exigence."
+    c: "Contrôle d'accès, pas chiffrement."
+    d: "Microsoft contrôle ces clés."

@@ -1,0 +1,31 @@
+id: cc-q-0109
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company rents virtual machines and patches their operating systems itself."
+question: "Which cloud service model is this?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Community cloud" }
+answer: [b]
+explanation:
+  correct: "In IaaS the customer manages the OS and above."
+  wrong:
+    a: "Provider runs the app."
+    c: "Provider runs the OS."
+    d: "A deployment model."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "SP 800-145, The NIST Definition of Cloud Computing (NIST)"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az305-q-0040
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An App Service web app must stay available if a zone fails."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "A Premium plan with zone redundancy enabled and enough instances" }
+  - { id: b, text: "A Free plan" }
+  - { id: c, text: "A single instance in Standard" }
+  - { id: d, text: "Deployment slots only" }
+answer: [a]
+explanation:
+  correct: "Premium App Service plans support zone redundancy, which spreads instances across zones."
+  wrong:
+    b: "No SLA or zone redundancy."
+    c: "Single instance."
+    d: "Slots help releases, not zone failures."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/overview
+    title: "App Service overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["app service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccsp-q-0032
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A listed company's auditor tests internal controls over financial reporting for its cloud ledger."
+question: "Which framework is commonly used for these controls?"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "COSO" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "ISO/IEC 27018" }
+answer: [b]
+explanation:
+  correct: "COSO is the common internal control framework behind SOX assessments."
+  wrong:
+    a: "Application security."
+    c: "Threat modeling."
+    d: "Cloud privacy."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

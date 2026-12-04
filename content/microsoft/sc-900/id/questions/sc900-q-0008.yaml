@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: id
+scenario: "Sebuah perusahaan mempertahankan Active Directory lokal tetapi ingin pengguna masuk ke Microsoft 365 dengan kata sandi yang sama, dengan proses masuk ditangani di cloud dan pengaturan yang paling sederhana."
+question: "Opsi identitas hibrid manakah yang sesuai?"
+options:
+  - { id: a, text: "Autentikasi terusan (pass-through authentication)" }
+  - { id: b, text: "Federasi dengan AD FS" }
+  - { id: c, text: "Akun tamu" }
+  - { id: d, text: "Sinkronisasi hash kata sandi" }
+explanation:
+  correct: "Sinkronisasi hash kata sandi menyalin hash dari hash kata sandi, sehingga autentikasi terjadi di Microsoft Entra ID dengan infrastruktur minimal."
+  wrong:
+    a: "Validasi terjadi secara lokal melalui agen."
+    b: "Infrastruktur lebih banyak; proses masuk terjadi secara lokal."
+    c: "Untuk pengguna eksternal."

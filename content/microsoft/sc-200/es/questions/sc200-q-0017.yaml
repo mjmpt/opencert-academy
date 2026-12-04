@@ -1,0 +1,16 @@
+id: sc200-q-0017
+exam: sc-200
+lang: es
+scenario: "No se puede instalar un agente en 2.000 estaciones de trabajo, pero la empresa ya usa Directiva de grupo, y los eventos de seguridad deben llegar a Sentinel."
+question: "¿Qué debe planificar el equipo?"
+options:
+  - { id: a, text: "Instalar AMA en todas las estaciones de trabajo de todos modos" }
+  - { id: b, text: "Usar Syslog mediante AMA" }
+  - { id: c, text: "Consultar las estaciones de trabajo desde un notebook" }
+  - { id: d, text: "Windows Event Forwarding hacia servidores colectores que ejecuten AMA" }
+explanation:
+  correct: "WEF reenvía los eventos de muchos clientes a los colectores mediante suscripciones; AMA en los colectores envía a Sentinel los eventos reenviados."
+  wrong:
+    a: "No está permitido en este escenario."
+    b: "Windows no envía syslog de forma nativa."
+    c: "No es un método de recopilación."

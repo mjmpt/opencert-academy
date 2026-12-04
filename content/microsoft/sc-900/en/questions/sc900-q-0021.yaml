@@ -1,0 +1,31 @@
+id: sc900-q-0021
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to allow HTTPS to web VMs in a subnet and deny all other inbound traffic, using rules by port and source address."
+question: "Which feature is the basic fit?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "Network security groups" }
+answer: [d]
+explanation:
+  correct: "NSGs contain allow and deny rules by source, destination, port and protocol for subnets or network interfaces."
+  wrong:
+    a: "Inspects web content, not general port rules."
+    b: "Data loss prevention."
+    c: "Monitors Active Directory."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+    title: "Network security groups (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["network security group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

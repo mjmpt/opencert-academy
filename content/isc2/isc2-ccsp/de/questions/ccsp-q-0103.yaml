@@ -1,0 +1,16 @@
+id: ccsp-q-0103
+exam: isc2-ccsp
+lang: de
+scenario: "Product Owner schreiben User Stories ohne Sicherheitsanforderungen. Schwachstellen werden erst spät beim Testen gefunden."
+question: "Welche Praxis bringt Sicherheit früher in den Prozess?"
+options:
+  - { id: a, text: "Nur jährliche Penetrationstests" }
+  - { id: b, text: "Sicherheit dem Betrieb überlassen" }
+  - { id: c, text: "Product Owner darin schulen, Sicherheitsanforderungen und Missbrauchsfälle in Stories aufzunehmen" }
+  - { id: d, text: "Mehr Tester einstellen" }
+explanation:
+  correct: "Missbrauchsfälle und Sicherheitsanforderungen in Stories machen Sicherheit anhand von Checklisten wie ASVS zum Bestandteil des Designs."
+  wrong:
+    a: "Spät und selten."
+    b: "Zu spät im Lebenszyklus."
+    d: "Weiterhin zu spät."

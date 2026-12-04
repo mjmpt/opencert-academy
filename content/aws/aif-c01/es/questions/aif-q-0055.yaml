@@ -1,0 +1,16 @@
+id: aif-q-0055
+exam: aif-c01
+lang: es
+scenario: "Una aseguradora debe resumir un backlog único de 200.000 expedientes de siniestros antiguos. Los resultados se necesitan en días, no en segundos."
+question: "¿Qué opción de Amazon Bedrock es la más rentable?"
+options:
+  - { id: a, text: "Llamadas en tiempo real bajo demanda para cada expediente" }
+  - { id: b, text: "Inferencia por lotes" }
+  - { id: c, text: "Rendimiento aprovisionado con un compromiso de 6 meses" }
+  - { id: d, text: "Solo caché de prompts" }
+explanation:
+  correct: "La inferencia por lotes de Bedrock procesa grandes conjuntos de prompts de forma asíncrona a un precio menor que el bajo demanda, lo que encaja con un backlog que puede esperar."
+  wrong:
+    a: "Bajo demanda funciona, pero cuesta más por token que el lote para trabajo sin conexión."
+    c: "Un compromiso largo para un trabajo de una sola vez malgasta dinero cuando termina el backlog."
+    d: "La caché ayuda con prefijos repetidos, pero no abarata este trabajo sin conexión como lo hace el precio por lotes."

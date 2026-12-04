@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: es
+scenario: "Los analistas de negocio necesitan paneles interactivos sobre datos de ventas seleccionados."
+question: "¿Qué debe incluir la solución?"
+options:
+  - { id: a, text: "Un almacén o lakehouse con un modelo semántico e informes de Power BI" }
+  - { id: b, text: "Archivos CSV sin procesar enviados por correo cada semana" }
+  - { id: c, text: "Suscripciones de Event Grid" }
+  - { id: d, text: "Un producto de API Management" }
+explanation:
+  correct: "Los datos seleccionados en un almacén o lakehouse, con un modelo semántico, permiten el análisis interactivo de BI."
+  wrong:
+    b: "No es interactivo."
+    c: "Enrutamiento de eventos."
+    d: "Publicación de APIs."

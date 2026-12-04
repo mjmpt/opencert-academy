@@ -1,0 +1,31 @@
+id: sc900-q-0001
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company moves its email to Microsoft 365, a SaaS service."
+question: "Under the shared responsibility model, which responsibility always stays with the customer?"
+options:
+  - { id: a, text: "Physical datacenter security" }
+  - { id: b, text: "Operating system patching of the mail servers" }
+  - { id: c, text: "Accounts, identities and the data they store" }
+  - { id: d, text: "Physical network" }
+answer: [c]
+explanation:
+  correct: "In every service model the customer keeps responsibility for information and data, devices, and accounts and identities."
+  wrong:
+    a: "Always the provider."
+    b: "The provider handles this in SaaS."
+    d: "Always the provider."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

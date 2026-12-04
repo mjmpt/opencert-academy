@@ -1,0 +1,31 @@
+id: az305-q-0005
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Operations wants an alert when a VM's CPU stays above 90 percent for 15 minutes and a page to the on-call engineer."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "A Log Analytics workbook" }
+  - { id: b, text: "An Azure Monitor metric alert rule with an action group" }
+  - { id: c, text: "An Azure Policy assignment" }
+  - { id: d, text: "A storage lifecycle rule" }
+answer: [b]
+explanation:
+  correct: "Metric alert rules evaluate metrics over a window and call action groups that send SMS, email, push or webhook notifications."
+  wrong:
+    a: "Visualizes; does not page."
+    c: "Governs configuration."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview
+    title: "What are Azure Monitor alerts? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["action group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

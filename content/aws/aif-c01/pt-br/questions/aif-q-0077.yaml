@@ -1,0 +1,16 @@
+id: aif-q-0077
+exam: aif-c01
+lang: pt-br
+scenario: "Um assistente com RAG às vezes acrescenta números de dosagem que não aparecem nos documentos recuperados. A equipe quer bloquear respostas que não são sustentadas pelos trechos de origem."
+question: "Qual controle trata isso de forma mais direta?"
+options:
+  - { id: a, text: "Varredura do bucket S3 com o Amazon Macie" }
+  - { id: b, text: "Uma temperatura mais alta" }
+  - { id: c, text: "Verificações do AWS Trusted Advisor" }
+  - { id: d, text: "Verificação de embasamento contextual no Amazon Bedrock Guardrails com um limite de embasamento" }
+explanation:
+  correct: "As verificações de embasamento contextual pontuam se a resposta é sustentada pela fonte e relevante para a pergunta, e bloqueiam respostas abaixo dos limites configurados."
+  wrong:
+    a: "O Macie encontra dados sensíveis, não respostas sem suporte."
+    b: "Isso aumentaria a variação e o risco."
+    c: "O Trusted Advisor verifica boas práticas da conta."

@@ -1,0 +1,16 @@
+id: ccsp-q-0120
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某应用的数据库密码存放在代码仓库的配置文件中，且已三年未更改。"
+question: "哪项 IAM 改进措施最为理想？"
+options:
+  - { id: a, text: "使用 Base64 对密码进行编码" }
+  - { id: b, text: "将其存储在密钥管理器中，通过工作负载身份访问并实现自动轮换" }
+  - { id: c, text: "将其通过电子邮件发送给团队" }
+  - { id: d, text: "将其改长并继续保留在文件中" }
+explanation:
+  correct: "密钥管理器可将凭据移出代码，控制访问权限并实现自动轮换。"
+  wrong:
+    a: "编码并不等于安全保护。"
+    c: "会扩散密钥。"
+    d: "依然暴露在代码仓库中。"

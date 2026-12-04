@@ -1,0 +1,31 @@
+id: cysa-q-0037
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team updates its incident response program to match NIST SP 800-61 Rev. 3."
+question: "How does Revision 3 frame incident response?"
+options:
+  - { id: a, text: "As a stand-alone process separate from risk management" }
+  - { id: b, text: "As a process that starts only after a breach is confirmed" }
+  - { id: c, text: "As a technical task for the SOC alone" }
+  - { id: d, text: "Within the NIST Cybersecurity Framework 2.0 functions as part of risk management" }
+answer: [d]
+explanation:
+  correct: "Revision 3 maps incident response to the CSF 2.0 functions (Govern, Identify, Protect, Detect, Respond, Recover) so it is part of overall cybersecurity risk management."
+  wrong:
+    a: "Revision 3 does the opposite."
+    b: "Preparation and detection are included."
+    c: "It involves the whole organization."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-23
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

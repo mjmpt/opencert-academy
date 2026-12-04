@@ -1,0 +1,16 @@
+id: saa-q-0061
+exam: saa-c03
+lang: ko
+scenario: "한 데이터베이스가 블록 스토리지에서 1밀리초 미만의 지연 시간으로 매우 높고 일관된 IOPS를 필요로 합니다."
+question: "어떤 EBS 유형이 적합합니까?"
+options:
+  - { id: a, text: "io2 Block Express" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "st1" }
+  - { id: d, text: "작은 크기의 gp2" }
+explanation:
+  correct: "프로비저닝된 IOPS SSD 볼륨은 일관되게 높은 IOPS를 제공합니다."
+  wrong:
+    b: "콜드 HDD입니다."
+    c: "처리량 최적화 HDD입니다."
+    d: "성능이 볼륨 크기에 연동됩니다."

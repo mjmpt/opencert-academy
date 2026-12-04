@@ -1,0 +1,17 @@
+id: az900-q-0120
+exam: az-900
+lang: de
+scenario: "Ein Team moechte georedundanten Speicher fuer ein Premium-Blockblob-Konto."
+question: "Was ist korrekt?"
+options:
+  - { id: a, text: "Premium-Konten unterstuetzen alle Redundanzoptionen" }
+  - { id: b, text: "Premium-Konten unterstuetzen LRS und ZRS, keine Georedundanz" }
+  - { id: c, text: "Premium-Konten unterstuetzen nur GRS" }
+  - { id: d, text: "Redundanz wird nicht fuer Konten festgelegt" }
+answer: [b]
+explanation:
+  correct: "Premium-Speicherkontentypen unterstuetzen ausschliesslich lokal und zonenredundante Optionen."
+  wrong:
+    a: "Das tun sie nicht."
+    c: "Falsch."
+    d: "Es handelt sich um eine kontoweite Einstellung."

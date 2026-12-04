@@ -1,0 +1,16 @@
+id: clf-q-0046
+exam: clf-c02
+lang: ko
+scenario: "렌더링 작업은 프레임을 작은 조각으로 처리하며, 중단된 조각은 언제든 다시 시작할 수 있습니다. 스튜디오는 가장 낮은 컴퓨팅 비용을 원합니다."
+question: "어떤 EC2 구매 옵션이 적합합니까?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Spot Instances는 남는 용량을 큰 할인가에 사용합니다. AWS가 이를 회수할 수 있으므로, 중단을 견딜 수 있는 작업에 적합합니다."
+  wrong:
+    b: "On-Demand도 동작하지만, 중단 가능한 작업에서는 Spot보다 비용이 많이 듭니다."
+    c: "Dedicated Instances는 격리를 더하며 비용이 더 많이 듭니다."
+    d: "Capacity Reservations는 용량을 On-Demand 가격으로 보장합니다."

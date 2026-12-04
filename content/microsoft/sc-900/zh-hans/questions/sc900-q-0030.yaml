@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: zh-hans
+scenario: "攻击者正在针对本地域控制器执行侦察和横向移动。"
+question: "哪款产品专为检测此类活动而设计？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity 使用来自本地 Active Directory 的信号来检测侦察、凭证泄露和横向移动。"
+  wrong:
+    a: "侧重于 SaaS 应用。"
+    b: "侧重于云端登录风险。"
+    c: "用于法律证据收集。"

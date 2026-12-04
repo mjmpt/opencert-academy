@@ -1,0 +1,31 @@
+id: cysa-q-0027
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code review finds that a login form builds its SQL statement by joining user input into the query string."
+question: "Which mitigation addresses the root cause?"
+options:
+  - { id: a, text: "Use parameterized queries" }
+  - { id: b, text: "Add a CAPTCHA to the form" }
+  - { id: c, text: "Encrypt the database at rest" }
+  - { id: d, text: "Hide database errors from users" }
+answer: [a]
+explanation:
+  correct: "Parameterized queries keep user input as data, never as SQL code, which removes the injection flaw. Input validation and least-privilege database accounts add depth."
+  wrong:
+    b: "It slows bots but does not stop injection."
+    c: "Encryption does not prevent injected commands."
+    d: "Helpful but does not stop the injection."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10 (OWASP)"
+    checked: 2026-11-23
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

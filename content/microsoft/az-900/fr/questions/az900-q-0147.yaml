@@ -1,0 +1,16 @@
+id: az900-q-0147
+exam: az-900
+lang: fr
+scenario: "Un analyste souhaite voir comment les données circulent d'une base de données source, via des pipelines, vers un tableau de bord."
+question: "Quelle fonctionnalité de Purview montre cela ?"
+options:
+  - { id: a, text: "Verrous de ressources" }
+  - { id: b, text: "Lignée des données (Data lineage)" }
+  - { id: c, text: "Score de sécurité" }
+  - { id: d, text: "Calculatrice de prix" }
+explanation:
+  correct: "La lignée (lineage) dans Purview montre d'où viennent les données et comment elles se déplacent."
+  wrong:
+    a: "Sans rapport."
+    c: "Defender for Cloud."
+    d: "Estimations de coût."

@@ -1,0 +1,19 @@
+id: az900-q-0026
+exam: az-900
+lang: fr
+scenario: >
+  Un cabinet d'avocats doit déplacer 120 To de fichiers numérisés vers Azure Blob Storage. Sa liaison Internet est de 100 Mbps et est nécessaire pour le travail quotidien.
+question: >
+  Quelle option permet de transférer les données dans les plus brefs délais sans utiliser la liaison Internet ?
+options:
+  - { id: a, text: "AzCopy sur la liaison Internet" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Azure Data Box est un appareil physique qui vous est envoyé. Vous y copiez les données localement et le renvoyez, et Microsoft les charge dans votre compte de stockage. Cette solution est conçue pour les ensembles de données volumineux lorsque le réseau est trop lent.
+  wrong:
+    a: AzCopy est un bon outil, mais sur une liaison de 100 Mbps, 120 To prendraient des mois et satureraient la ligne.
+    c: Azure File Sync maintient un serveur de fichiers synchronisé avec Azure Files ; il envoie toujours des données sur le réseau.
+    d: Storage Explorer est un outil graphique qui utilise également le réseau pour les transferts.

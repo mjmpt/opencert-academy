@@ -1,0 +1,16 @@
+id: a85-q-0009
+exam: hpe6-a85
+lang: ja
+scenario: "スイッチはIPアドレスを取得し、DNSを解決できますが、証明書のエラーでクラウドに接続できません。"
+question: "何を確認すべきですか。"
+options:
+  - { id: a, text: "PoEの予算" }
+  - { id: b, text: "機器の時刻とNTPへの到達性" }
+  - { id: c, text: "スパニングツリーのルート" }
+  - { id: d, text: "SSIDのセキュリティ" }
+explanation:
+  correct: "機器の時計が誤っていると、TLSの証明書の検証に失敗します。"
+  wrong:
+    a: "証明書とは関係ありません。"
+    c: "関係ありません。"
+    d: "スイッチでは使われません。"

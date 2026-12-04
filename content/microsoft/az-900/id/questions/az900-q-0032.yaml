@@ -1,0 +1,19 @@
+id: az900-q-0032
+exam: az-900
+lang: id
+scenario: >
+  Sebuah jaringan retail menjalankan 60 server Linux di toko-tokonya, di luar Azure. Tim ingin melihatnya di portal Azure, memberi tag, dan menerapkan Azure Policy ke server tersebut seperti halnya sumber daya Azure.
+question: >
+  Layanan mana yang harus digunakan oleh tim?
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: >
+    Azure Arc memperluas manajemen Azure ke server, kluster Kubernetes, dan instans SQL Server di luar Azure, sehingga dapat diorganisasikan, dikelola, dan dipantau seperti sumber daya Azure.
+  wrong:
+    b: Azure Virtual Desktop mengirimkan desktop Windows dari Azure. Ini tidak mengelola server toko.
+    c: Azure Migrate memindahkan server ke dalam Azure; server di sini tetap berada di toko.
+    d: Cloud Shell adalah shell berbasis browser untuk menjalankan perintah, bukan cara untuk memproyeksikan server ke dalam Azure.

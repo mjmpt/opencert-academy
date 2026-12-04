@@ -1,0 +1,31 @@
+id: cissp-q-0036
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sensitive files must stay protected even after they are emailed to partners: no printing, and access expires in 30 days."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "Full disk encryption" }
+  - { id: b, text: "TLS" }
+  - { id: c, text: "A stateful firewall" }
+  - { id: d, text: "Digital rights management" }
+answer: [d]
+explanation:
+  correct: "DRM keeps usage rights attached to the file wherever it goes."
+  wrong:
+    a: "It protects data only on the device."
+    b: "It protects data only in transit."
+    c: "It does not control file use."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/digital_rights_management
+    title: "Digital rights management (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

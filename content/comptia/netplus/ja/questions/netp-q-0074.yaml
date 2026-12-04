@@ -1,0 +1,16 @@
+id: netp-q-0074
+exam: netplus
+lang: ja
+scenario: "あるドメインが、どのホストで電子メールを受信するかを他のメールサーバーに知らせる必要があります。"
+question: "どの DNS レコードタイプが使用されますか。"
+options:
+  - { id: a, text: "CNAME" }
+  - { id: b, text: "PTR" }
+  - { id: c, text: "AAAA" }
+  - { id: d, text: "MX" }
+explanation:
+  correct: "MX レコードは、ドメインのメールサーバー名を指定します。"
+  wrong:
+    a: "エイリアスを定義します。"
+    b: "逆引き参照に使用します。"
+    c: "IPv6 アドレスを指定します。"

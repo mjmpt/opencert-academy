@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: es
+scenario: "Un responsable de equipo debe crear y gestionar todos los recursos de un grupo de recursos, pero no debe conceder acceso a nadie más."
+question: "¿Qué rol integrado se ajusta?"
+options:
+  - { id: a, text: "Propietario" }
+  - { id: b, text: "Colaborador" }
+  - { id: c, text: "Lector" }
+  - { id: d, text: "Administrador de acceso de usuarios" }
+explanation:
+  correct: "Colaborador puede gestionar todos los recursos, pero no puede asignar roles."
+  wrong:
+    a: "Propietario también puede asignar roles."
+    c: "Solo permite lectura."
+    d: "Solo gestiona el acceso."

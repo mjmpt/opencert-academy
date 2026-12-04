@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: it
+scenario: "Un'app social vuole suggerire amicizie trovando persone che condividono più connessioni, gruppi ed eventi."
+question: "Quale servizio di database è progettato per questo tipo di query sulle relazioni?"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptune è un database a grafo progettato per dati fortemente connessi, come le reti sociali e le reti di frode."
+  wrong:
+    a: "Accesso per chiave, non attraversamento delle relazioni."
+    b: "Una cache in memoria."
+    d: "I join relazionali diventano lenti e complessi nelle query su relazioni profonde."

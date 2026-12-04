@@ -1,0 +1,16 @@
+id: saa-q-0070
+exam: saa-c03
+lang: zh-hant
+scenario: "日誌檔案在前 30 天經常被讀取，之後一年內極少讀取，然後予以刪除。"
+question: "什麼功能可以自動化控制儲存成本？"
+options:
+  - { id: a, text: "每月手動搬移" }
+  - { id: b, text: "版本控制" }
+  - { id: c, text: "包含轉換與過期設定的 S3 生命週期規則" }
+  - { id: d, text: "跨區域複寫" }
+explanation:
+  correct: "生命週期規則會依據存留天數在不同儲存類別之間移動物件並將其刪除。"
+  wrong:
+    a: "容易出錯。"
+    b: "會保留舊版本。"
+    d: "會增加成本。"

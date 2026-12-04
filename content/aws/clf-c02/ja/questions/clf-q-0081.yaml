@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: ja
+scenario: "ある企業が、2日間のリリースイベント中に特定のアベイラビリティゾーンで特定タイプのインスタンスを20台確実に利用できるようにしたいと考えています。ただし1年間の契約は望んでいません。"
+question: "どのオプションが適していますか。"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "3年契約のReserved Instances" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "On-Demand Capacity Reservationsは、特定のアベイラビリティゾーンのキャパシティを任意の期間予約でき、オンデマンド料金で課金され、いつでもキャンセル可能です。"
+  wrong:
+    a: "Spot Instancesのキャパシティは回収される可能性があります。"
+    b: "3年契約のReserved Instancesは長期コミットメントになります。"
+    c: "Dedicated Hostsはライセンスや物理分離向けであり、短期のキャパシティ予約向けではありません。"

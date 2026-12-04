@@ -1,0 +1,16 @@
+id: cissp-q-0056
+exam: isc2-cissp
+lang: es
+scenario: "Los probadores confirman que el sistema coincide con sus especificaciones. Después, los usuarios confirman que cumple sus necesidades de negocio."
+question: "¿Qué son estas dos actividades?"
+options:
+  - { id: a, text: "Validación y después verificación" }
+  - { id: b, text: "Certificación y después acreditación" }
+  - { id: c, text: "Integración y después transición" }
+  - { id: d, text: "Verificación y después validación" }
+explanation:
+  correct: "La verificación comprueba que se construyó bien; la validación comprueba que es el sistema correcto."
+  wrong:
+    a: "Están al revés."
+    b: "Son conceptos distintos."
+    c: "Son fases distintas."

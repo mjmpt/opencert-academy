@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: de
+scenario: "Prüfer wollen eine fortlaufende Übersicht über die Einhaltung der ISO-27001-Kontrollen in allen Abonnements."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Das Compliance-Dashboard für gesetzliche Vorgaben in Microsoft Defender for Cloud mit zugewiesenem passendem Standard" }
+  - { id: b, text: "Kostenempfehlungen von Azure Advisor" }
+  - { id: c, text: "Eine monatliche Tabelle" }
+  - { id: d, text: "Ressourcensperren" }
+explanation:
+  correct: "Defender for Cloud ordnet integrierte oder eigene Standards den Bewertungen von Azure Policy zu und zeigt die Einhaltung je Kontrolle."
+  wrong:
+    b: "Es geht um Kosten, nicht um Compliance."
+    c: "Nicht fortlaufend."
+    d: "Hat mit der Compliance-Bewertung nichts zu tun."

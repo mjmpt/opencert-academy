@@ -1,0 +1,16 @@
+id: cissp-q-0050
+exam: isc2-cissp
+lang: zh-hans
+scenario: "攻击者在智能卡签名数据时测量其功耗，从而恢复出私钥。"
+question: "这属于哪种攻击类型？"
+options:
+  - { id: a, text: "暴力破解" }
+  - { id: b, text: "已知明文攻击" }
+  - { id: c, text: "侧信道攻击" }
+  - { id: d, text: "生日攻击" }
+explanation:
+  correct: "侧信道攻击利用实现过程中泄漏的物理信息，例如功耗、时间或电磁辐射。"
+  wrong:
+    a: "并非通过猜测密钥实现。"
+    b: "并未使用明文对。"
+    d: "该攻击针对的是哈希碰撞。"

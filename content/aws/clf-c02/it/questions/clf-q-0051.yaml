@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: it
+scenario: "Le risorse sono etichettate con `department=marketing` o `department=sales`, ma Cost Explorer non riesce a raggruppare i costi per reparto."
+question: "Quale passaggio è più probabilmente mancante?"
+options:
+  - { id: a, text: "I tag devono essere scritti in maiuscolo" }
+  - { id: b, text: "La chiave del tag deve essere attivata come tag di allocazione dei costi nella console Billing" }
+  - { id: c, text: "Ogni reparto ha bisogno di una propria Regione AWS" }
+  - { id: d, text: "L'azienda deve prima acquistare un Savings Plan" }
+explanation:
+  correct: "I tag definiti dall'utente compaiono nei report dei costi solo dopo averli attivati come tag di allocazione dei costi nella console Billing and Cost Management."
+  wrong:
+    a: "La differenza tra maiuscole e minuscole non determina se i tag compaiono nella fatturazione."
+    c: "Le Regioni non servono per ripartire i costi per reparto."
+    d: "I Savings Plan non hanno nulla a che fare con i report dei tag."

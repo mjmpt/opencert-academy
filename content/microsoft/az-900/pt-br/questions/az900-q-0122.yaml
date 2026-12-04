@@ -1,0 +1,16 @@
+id: az900-q-0122
+exam: az-900
+lang: pt-br
+scenario: "O servidor de arquivos de uma filial deve manter um cache local enquanto a cópia principal do compartilhamento fica no Azure, sincronizada nas duas direções."
+question: "Qual ferramenta se encaixa?"
+options:
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Storage Explorer" }
+explanation:
+  correct: "O Azure File Sync sincroniza o Windows Server com um compartilhamento de arquivos do Azure e pode levar os arquivos pouco usados para a nuvem."
+  wrong:
+    b: "Cópia numa só direção por execução."
+    c: "Transferência offline."
+    d: "Ferramenta gráfica manual."

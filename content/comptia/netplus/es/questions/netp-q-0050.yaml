@@ -1,0 +1,16 @@
+id: netp-q-0050
+exam: netplus
+lang: es
+scenario: "Una oficina tiene muchos puntos de acceso de 2.4 GHz muy cerca unos de otros."
+question: "¿Qué plan de canales reduce la interferencia?"
+options:
+  - { id: a, text: "Canales 1, 2 y 3" }
+  - { id: b, text: "Canales 1, 6 y 11 con 20 MHz" }
+  - { id: c, text: "Todos los APs en el canal 6 con 40 MHz" }
+  - { id: d, text: "Canales 3, 7 y 12 con 40 MHz" }
+explanation:
+  correct: "En 2.4 GHz, solo los canales 1, 6 y 11 no se solapan con un ancho de 20 MHz en la mayoría de las regiones."
+  wrong:
+    a: "Se solapan."
+    c: "Es el máximo solapamiento."
+    d: "Se solapan y además son anchos."

@@ -1,0 +1,16 @@
+id: dva-q-0052
+exam: dva-c02
+lang: zh-hans
+scenario: "使用阶段变量将 prod 阶段指向 prod 别名后，API 调用返回 500 错误，并显示无效权限消息。"
+question: "缺少了什么？"
+options:
+  - { id: a, text: "必须删除并重新创建该别名" }
+  - { id: b, text: "允许 API Gateway 调用该别名的 Lambda 基于资源的权限" }
+  - { id: c, text: "重新部署一次 Lambda 函数" }
+  - { id: d, text: "Cognito 授权方" }
+explanation:
+  correct: "每个别名都需要各自针对 apigateway.amazonaws.com 的权限；缺少该权限时，API Gateway 无法调用该函数。"
+  wrong:
+    a: "不需要。"
+    c: "代码并未改变。"
+    d: "授权方负责验证调用方，而不是授予调用权限。"

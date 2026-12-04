@@ -1,0 +1,16 @@
+id: saa-q-0016
+exam: saa-c03
+lang: es
+scenario: "Las transacciones bancarias de cada cuenta deben procesarse exactamente una vez y en el orden en que se enviaron."
+question: "¿Qué tipo de cola debe usarse?"
+options:
+  - { id: a, text: "Cola SQS standard" }
+  - { id: b, text: "Tema SNS standard" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "Cola SQS FIFO con el ID de la cuenta como message group ID" }
+explanation:
+  correct: "Las colas FIFO ofrecen procesamiento exactamente una vez y orden estricto dentro de cada grupo de mensajes."
+  wrong:
+    a: "Las colas standard entregan al menos una vez, con orden de mejor esfuerzo."
+    b: "Los temas standard no garantizan el orden."
+    c: "Firehose entrega a destinos; no es una cola de trabajo ordenada."

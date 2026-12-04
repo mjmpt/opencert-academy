@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: zh-hant
+scenario: "子網路中的 VM 必須連到一個只允許少數固定 IP 位址的合作夥伴 API。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "每台 VM 都有公用 IP" }
+  - { id: b, text: "預設對外存取" }
+  - { id: c, text: "私人端點" }
+  - { id: d, text: "子網路上使用公用 IP 前置詞的 NAT Gateway" }
+explanation:
+  correct: "NAT Gateway 透過靜態公用 IP 或前置詞，讓子網路具備對外存取能力。"
+  wrong:
+    a: "位址數量多，暴露面也較大。"
+    b: "沒有固定 IP，且即將淘汰。"
+    c: "用於 PaaS 服務的對內存取。"

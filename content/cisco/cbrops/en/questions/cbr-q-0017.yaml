@@ -1,0 +1,31 @@
+id: cbr-q-0017
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A database server normally receives queries and sends small replies in business hours. Last night it sent 12 GB over HTTPS to a hosting provider in regular 100 MB chunks."
+question: "What does this traffic profile suggest?"
+options:
+  - { id: a, text: "A normal backup job" }
+  - { id: b, text: "A denial of service attack against the server" }
+  - { id: c, text: "Possible data exfiltration" }
+  - { id: d, text: "A failed patch download" }
+answer: [c]
+explanation:
+  correct: "Large outbound volume at an unusual time to a new external destination, in regular chunks, is a classic exfiltration sign."
+  wrong:
+    a: "Backups would go to a known backup target, not a hosting provider."
+    b: "The server sent data; it was not flooded."
+    d: "Downloads would be inbound."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0010/
+    title: "Exfiltration, tactic TA0010 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["exfiltration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

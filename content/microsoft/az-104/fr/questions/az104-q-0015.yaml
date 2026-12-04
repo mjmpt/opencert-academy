@@ -1,0 +1,16 @@
+id: az104-q-0015
+exam: az-104
+lang: fr
+scenario: "Un administrateur régénère key1 d'un compte de stockage."
+question: "Qu'advient-il des jetons SAS signés avec key1 ?"
+options:
+  - { id: a, text: "Ils cessent de fonctionner" }
+  - { id: b, text: "Ils continuent de fonctionner jusqu'à leur expiration" }
+  - { id: c, text: "Ils sont automatiquement signés de nouveau avec key2" }
+  - { id: d, text: "Seules les autorisations d'écriture sont retirées" }
+explanation:
+  correct: "Les jetons SAS signés avec une clé sont invalidés lorsque cette clé est régénérée."
+  wrong:
+    b: "La régénération de la clé de signature les invalide."
+    c: "Ce n'est pas automatique."
+    d: "Tout accès via ces jetons est interrompu."

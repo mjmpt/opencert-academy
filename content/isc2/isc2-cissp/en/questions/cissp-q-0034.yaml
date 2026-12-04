@@ -1,0 +1,31 @@
+id: cissp-q-0034
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Legal informs IT that records relevant to a lawsuit must be preserved."
+question: "What overrides the normal retention schedule?"
+options:
+  - { id: a, text: "The backup rotation" }
+  - { id: b, text: "The storage budget" }
+  - { id: c, text: "A legal hold" }
+  - { id: d, text: "The user's preference" }
+answer: [c]
+explanation:
+  correct: "A legal hold suspends normal deletion for data relevant to litigation."
+  wrong:
+    a: "Rotation follows retention."
+    b: "Cost does not override legal duties."
+    d: "Users cannot decide."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-23
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0021
+exam: az-900
+lang: de
+scenario: "Eine Kliniken-Gruppe muss ihr Patientenakten-System aufgrund behördlicher Auflagen im eigenen Rechenzentrum belassen. Sie möchte eine neue öffentliche Buchungswebsite in Azure betreiben, die mit dem Akten-System verbunden ist."
+question: "Welches Cloud-Modell verwendet die Kliniken-Gruppe?"
+options:
+  - { id: a, text: "Public Cloud" }
+  - { id: b, text: "Private Cloud" }
+  - { id: c, text: "Hybrid Cloud" }
+  - { id: d, text: "Community Cloud" }
+explanation:
+  correct: "Eine Hybrid Cloud kombiniert eine private Umgebung, hier das eigene Rechenzentrum des Krankenhauses, mit der Public Cloud, sodass Workloads miteinander zusammenarbeiten können."
+  wrong:
+    a: Ein Teil des Workloads verbleibt im eigenen Rechenzentrum des Krankenhauses, sodass es sich nicht ausschließlich um eine Public Cloud handelt.
+    b: Die Buchungswebsite läuft in Azure, einer Public Cloud, sodass es sich nicht ausschließlich um eine Private Cloud handelt.
+    d: Community Cloud ist keines der Modelle in der AZ-900-Skill-Übersicht, und nichts im Szenario beschreibt ein gemeinsam genutztes Community-Setup.

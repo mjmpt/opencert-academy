@@ -1,0 +1,16 @@
+id: saa-q-0042
+exam: saa-c03
+lang: pt-br
+scenario: "Muitas instâncias EC2 têm média de 8% de CPU. A equipe quer recomendações baseadas em dados para tipos de instância menores."
+question: "Qual serviço ajuda?"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+explanation:
+  correct: "O Compute Optimizer analisa a utilização e recomenda tipos de instância no tamanho certo."
+  wrong:
+    a: "Relatórios de conformidade."
+    b: "Varredura de vulnerabilidades."
+    c: "Proteção contra DDoS."

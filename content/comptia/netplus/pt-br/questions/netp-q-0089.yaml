@@ -1,0 +1,16 @@
+id: netp-q-0089
+exam: netplus
+lang: pt-br
+scenario: "Uma funcionária recebe uma ligação de alguém que diz ser do suporte de TI e pede a senha dela."
+question: "Que ataque é este?"
+options:
+  - { id: a, text: "Phishing" }
+  - { id: b, text: "Shoulder surfing" }
+  - { id: c, text: "Vishing" }
+  - { id: d, text: "Força bruta" }
+explanation:
+  correct: "Vishing é engenharia social feita por ligação de voz."
+  wrong:
+    a: "Baseado em e-mail."
+    b: "Observar alguém digitando."
+    d: "Tentativas automatizadas de adivinhação."

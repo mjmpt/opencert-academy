@@ -1,0 +1,16 @@
+id: sc200-q-0040
+exam: sc-200
+lang: de
+scenario: "Ein Gerät kommuniziert aktiv mit einem Command-and-Control-Server, die Analysten müssen aber trotzdem Belege von ihm sammeln."
+question: "Welche Aktion stoppt die Ausbreitung des Angriffs und erhält die Verbindung zu Defender?"
+options:
+  - { id: a, text: "Das Gerät ausschalten" }
+  - { id: b, text: "Das Gerät isolieren" }
+  - { id: c, text: "Das Benutzerkonto löschen" }
+  - { id: d, text: "Nur einen vollständigen Virenscan ausführen" }
+explanation:
+  correct: "Die Geräteisolation unterbricht die Netzwerkverbindungen außer zum Dienst Defender for Endpoint. So können Analysten weiter untersuchen und reagieren."
+  wrong:
+    a: "Zerstört flüchtige Belege und beendet die Untersuchung."
+    c: "Beendet nicht die Verbindungen des Geräts."
+    d: "Die Verbindung besteht während des Scans weiter."

@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: pt-br
+scenario: "Um administrador quer ver o efeito de uma nova política de Acesso Condicional nos logons reais antes de impô-la."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Desativar a política e esperar" }
+  - { id: b, text: "Aplicá-la a todos os usuários imediatamente" }
+  - { id: c, text: "Usar o Azure Bastion" }
+  - { id: d, text: "Modo somente relatório" }
+explanation:
+  correct: "O modo somente relatório avalia as políticas e registra os resultados sem impô-las."
+  wrong:
+    a: "Não dá nenhuma informação."
+    b: "Arriscado."
+    c: "Não tem relação."

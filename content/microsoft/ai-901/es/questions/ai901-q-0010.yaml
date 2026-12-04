@@ -1,0 +1,16 @@
+id: ai901-q-0010
+exam: ai-901
+lang: es
+scenario: "Un hotel quiere saber si las reseñas en línea son positivas, negativas o mixtas."
+question: "¿Qué técnica de análisis de texto encaja?"
+options:
+  - { id: a, text: "Detección de entidades" }
+  - { id: b, text: "Extracción de frases clave" }
+  - { id: c, text: "Análisis de sentimiento" }
+  - { id: d, text: "Detección de idioma" }
+explanation:
+  correct: "El análisis de sentimiento clasifica el texto como positivo, negativo, neutro o mixto."
+  wrong:
+    a: "Encuentra nombres, lugares y fechas."
+    b: "Encuentra los temas principales."
+    d: "Identifica el idioma."

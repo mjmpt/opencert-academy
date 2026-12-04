@@ -1,0 +1,31 @@
+id: netp-q-0098
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A fix was applied and users confirm the service works."
+question: "What remains to complete the methodology?"
+options:
+  - { id: a, text: "Implement preventive measures if applicable, then document findings, actions and outcomes" }
+  - { id: b, text: "Nothing" }
+  - { id: c, text: "Restart from step one" }
+  - { id: d, text: "Escalate to the vendor" }
+answer: [a]
+explanation:
+  correct: "Verify, prevent recurrence where possible and document."
+  wrong:
+    b: "Documentation is required."
+    c: "Not needed."
+    d: "Only if unresolved."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

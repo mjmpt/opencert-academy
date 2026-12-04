@@ -1,0 +1,16 @@
+id: az900-q-0140
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen betreibt Workloads in Azure, AWS sowie im eigenen Rechenzentrum und moechte eine einheitliche Ansicht des Sicherheitsstatus."
+question: "Was trifft auf Defender for Cloud zu?"
+options:
+  - { id: a, text: "Es funktioniert nur in Azure" }
+  - { id: b, text: "Es kann Azure, AWS, Google Cloud und lokale Computer abdecken" }
+  - { id: c, text: "Es erfordert das Verschieben aller Workloads nach Azure" }
+  - { id: d, text: "Es ueberwacht ausschliesslich Kosten" }
+explanation:
+  correct: "Defender for Cloud unterstützt Multicloud- und Hybridressourcen, unter anderem ueber Azure Arc."
+  wrong:
+    a: "Es verbindet sich auch mit anderen Clouds."
+    c: "Nein."
+    d: "Es ist ein Sicherheitsdienst."

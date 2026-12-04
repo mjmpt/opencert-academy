@@ -1,0 +1,31 @@
+id: ccna-q-0102
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Dynamic NAT uses a pool of five public addresses without overload. In the morning the first five users browse fine, and everyone else fails."
+question: "How should the configuration change so all users can browse?"
+options:
+  - { id: a, text: "Add a static NAT entry for each user" }
+  - { id: b, text: "Swap ip nat inside and ip nat outside" }
+  - { id: c, text: "Add overload to the ip nat inside source command" }
+  - { id: d, text: "Remove the ACL" }
+answer: [c]
+explanation:
+  correct: "Without overload, each inside host needs its own pool address. Overload (PAT) lets many hosts share addresses using ports."
+  wrong:
+    a: "Not practical and uses more addresses."
+    b: "The first five work, so roles are right."
+    d: "The ACL selects the inside hosts and is needed."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator"
+    checked: 2026-11-25
+    expect: ["Network Address Port Translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

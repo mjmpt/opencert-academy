@@ -1,0 +1,16 @@
+id: az104-q-0032
+exam: az-104
+lang: zh-hans
+scenario: "一个报表作业每晚在容器中运行 20 分钟，不需要编排或自动缩放。"
+question: "哪项服务最简单？"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "虚拟机规模集" }
+  - { id: c, text: "Azure App Service 计划" }
+  - { id: d, text: "Azure Container Instances" }
+explanation:
+  correct: "Container Instances 可按需运行容器，无需管理服务器，并按秒计费。"
+  wrong:
+    a: "需要管理集群。"
+    b: "需要管理 VM。"
+    c: "用于 Web 应用。"

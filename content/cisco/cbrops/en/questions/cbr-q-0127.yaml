@@ -1,0 +1,31 @@
+id: cbr-q-0127
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sandbox report shows that a sample waits 20 minutes before doing anything and checks for virtual machine drivers."
+question: "What does this behaviour suggest?"
+options:
+  - { id: a, text: "The sample tries to evade sandbox analysis" }
+  - { id: b, text: "The sample is harmless" }
+  - { id: c, text: "The sandbox is broken" }
+  - { id: d, text: "The sample is a legitimate installer" }
+answer: [a]
+explanation:
+  correct: "Delays and VM checks are common sandbox evasion tricks. A clean result in that case is not proof of safety."
+  wrong:
+    b: "Evasion is a warning sign."
+    c: "Not implied."
+    d: "Installers do not hide from VMs."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/sandbox
+    title: "Sandbox (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["sandbox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

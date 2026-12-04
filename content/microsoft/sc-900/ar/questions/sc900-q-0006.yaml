@@ -1,0 +1,17 @@
+id: sc900-q-0006
+exam: sc-900
+lang: ar
+scenario: "يقوم المستخدم بتسجيل الدخول بنجاح ولكنه غير مسموح له بفتح مجلد كشوف المرتبات."
+question: "ما هي العملية التي قامت برفض الوصول؟"
+options:
+  - { id: a, text: "المصادقة (Authentication)" }
+  - { id: b, text: "التفويض (Authorization)" }
+  - { id: c, text: "الاتحاد (Federation)" }
+  - { id: d, text: "التجزئة (Hashing)" }
+answer: [b]
+explanation:
+  correct: "يحدد التفويض ما يحق لهوية تمت مصادقتها الوصول إليه."
+  wrong:
+    a: "نجحت المصادقة بنجاح."
+    c: "غير مشاركة في العملية."
+    d: "ليس قرار وصول."

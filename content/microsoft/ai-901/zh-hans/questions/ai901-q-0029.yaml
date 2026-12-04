@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: zh-hans
+scenario: "一家公司希望把每条客户语音留言转换为文字记录、简短摘要和来电者的主要诉求。"
+question: "哪种方法合适？"
+options:
+  - { id: a, text: "Azure Vision 图像分析" }
+  - { id: b, text: "使用音频分析器的 Content Understanding，返回文字记录、摘要和意图字段" }
+  - { id: c, text: "图像生成模型" }
+  - { id: d, text: "直接对音频文件进行关键短语提取" }
+explanation:
+  correct: "Content Understanding 可以分析音频，并返回文字记录和您定义的结构化字段。"
+  wrong:
+    a: "用于图像。"
+    c: "创建图像。"
+    d: "关键短语提取需要文本输入。"

@@ -1,0 +1,26 @@
+{{define "content"}}
+<div class="narrow">
+<h1>{{.T "contact.title"}}</h1>
+<p>{{.T "contact.intro"}}</p>
+{{if .D.sent}}
+<p><a class="btn ghost" href="{{.L "/contact/"}}">{{.T "contact.another"}}</a></p>
+{{else}}
+<form method="post" action="{{.L "/contact/"}}" class="stack contact">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label>{{.T "contact.name"}} <input type="text" name="name" value="{{.D.in.Name}}" autocomplete="name" required maxlength="100"></label>
+  <label>{{.T "contact.email"}} <input type="email" name="email" value="{{.D.in.Email}}" autocomplete="email" required maxlength="254"></label>
+  <label>{{.T "contact.topic"}}
+    <select name="topic">{{range .D.topics}}<option value="{{.}}"{{if eq . $.D.in.Topic}} selected{{end}}>{{$.T (print "contact.topic." .)}}</option>{{end}}</select>
+  </label>
+  <label>{{.T "contact.subject"}} <input type="text" name="subject" value="{{.D.in.Subject}}" required maxlength="150"></label>
+  <label>{{.T "contact.message"}}
+    <textarea name="message" rows="8" required minlength="20" maxlength="5000" aria-describedby="contact-help">{{.D.in.Message}}</textarea>
+    <span id="contact-help" class="small muted help">{{.T "contact.message_help"}}</span>
+  </label>
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="small muted">{{.T "contact.privacy"}}</p>
+  <div><button class="btn">{{.T "contact.submit"}}</button></div>
+</form>
+{{end}}
+</div>
+{{end}}

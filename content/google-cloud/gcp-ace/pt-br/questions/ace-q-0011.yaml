@@ -1,0 +1,16 @@
+id: ace-q-0011
+exam: gcp-ace
+lang: pt-br
+scenario: "Quando um arquivo é enviado a um bucket do Cloud Storage, um pequeno código precisa criar uma miniatura."
+question: "Qual produto é o mais simples para isso?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Uma VM do Compute Engine consultando o bucket" }
+  - { id: c, text: "Consultas agendadas do BigQuery" }
+  - { id: d, text: "Cloud Run functions disparadas pelo evento do Cloud Storage" }
+explanation:
+  correct: "As Cloud Run functions rodam pequenos códigos orientados a eventos, como o envio de objetos."
+  wrong:
+    a: "Infraestrutura demais para um gatilho pequeno."
+    b: "Desperdiça recursos e exige gerenciamento."
+    c: "Não servem para processar imagens."

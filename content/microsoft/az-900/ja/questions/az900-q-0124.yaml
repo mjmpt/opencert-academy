@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: ja
+scenario: "ITマネージャーが、オンプレミスサーバーの検出、Azureに対する準備状況とコストの評価、およびその後の移行を行いたいと考えています。"
+question: "これの中央ハブとなるサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Azure Migrateは、検出、評価、および移行のツールを1つの場所で提供します。"
+  wrong:
+    a: "既存のAzureリソースに対する推奨事項です。"
+    c: "Azure外のリソースを移動せずに管理します。"
+    d: "ガバナンスルールです。"

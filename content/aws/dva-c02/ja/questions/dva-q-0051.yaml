@@ -1,0 +1,16 @@
+id: dva-q-0051
+exam: dva-c02
+lang: ja
+scenario: "1 つの REST API に dev と prod のステージがあります。各ステージは、2 つの API 定義を用意しなくても、対応する Lambda のエイリアスを呼び出さなければなりません。"
+question: "開発者は何を使うべきですか。"
+options:
+  - { id: a, text: "2 つの別々の API" }
+  - { id: b, text: "ステージごとの使用量プラン" }
+  - { id: c, text: "マッピングテンプレート" }
+  - { id: d, text: "統合の関数 ARN にあるステージ変数" }
+explanation:
+  correct: "ステージ変数はステージの環境変数のように働きます。ARN の ${stageVariables.alias} が、ステージごとにエイリアスを選択します。"
+  wrong:
+    a: "動作はしますが、定義が重複します。"
+    b: "クォータを制御するもので、統合は制御しません。"
+    c: "ペイロードを変換するもので、呼び出す先の関数は変えません。"

@@ -1,0 +1,16 @@
+id: aif-q-0065
+exam: aif-c01
+lang: pt-br
+scenario: "Um conjunto de dados de ajuste fino com 3.000 respostas de suporte tem 2.700 exemplos sobre cobrança e apenas 300 sobre todos os outros temas juntos. O modelo ajustado é fraco fora da cobrança."
+question: "Qual problema de preparação de dados causou isso?"
+options:
+  - { id: a, text: "O conjunto de dados não é representativo nem equilibrado entre os temas" }
+  - { id: b, text: "O conjunto de dados é grande demais" }
+  - { id: c, text: "Os rótulos estão ausentes" }
+  - { id: d, text: "Os dados foram criptografados com o AWS KMS" }
+explanation:
+  correct: "Os dados de ajuste fino devem representar a variedade real dos pedidos; um conjunto dominado por um tema produz um modelo fraco nos demais."
+  wrong:
+    b: "3.000 exemplos é um tamanho razoável; o problema é a distribuição."
+    c: "Os exemplos têm respostas; eles estão rotulados."
+    d: "A criptografia em repouso não afeta a qualidade do treinamento."

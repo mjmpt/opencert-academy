@@ -1,0 +1,16 @@
+id: ccsp-q-0041
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Online-Shop fügt während eines Feiertagsverkaufs automatisch Webserver hinzu und entfernt sie am nächsten Morgen, sobald der Datenverkehr sinkt."
+question: "Welches Cloud-Merkmal zeigt sich hier?"
+options:
+  - { id: a, text: "Messbarer Dienst (Measured Service)" }
+  - { id: b, text: "Ressourcen-Pooling (Resource Pooling)" }
+  - { id: c, text: "Schnelle Elastizität (Rapid Elasticity)" }
+  - { id: d, text: "Breiter Netzwerkzugriff (Broad Network Access)" }
+explanation:
+  correct: "Schnelle Elastizität bedeutet, dass Kapazitäten entsprechend der Nachfrage schnell und häufig automatisch wachsen und schrumpfen können."
+  wrong:
+    a: "Messbarer Dienst betrifft Messung und Abrechnung der Nutzung."
+    b: "Pooling betrifft gemeinsam genutzte Anbieterressourcen für viele Kunden."
+    d: "Zugriff über Standardnetzwerke, nicht Skalierung."

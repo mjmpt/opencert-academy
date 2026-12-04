@@ -1,0 +1,16 @@
+id: aplus-q-0090
+exam: aplus
+lang: ja
+scenario: "技術者が C:\\Projects を E:\\Projects へバックアップするために /mir 付きで robocopy を実行しようとしましたが、コピー元とコピー先を逆にしてしまいました。"
+question: "どのようなリスクがありますか。"
+options:
+  - { id: a, text: "C:\\Projects にあるファイルのうち E:\\Projects に存在しないものが削除される" }
+  - { id: b, text: "何も起きない。/mir はコピーのみを行う" }
+  - { id: c, text: "コマンドが安全に失敗する" }
+  - { id: d, text: "タイムスタンプのみが変更される" }
+explanation:
+  correct: "/mir はコピー先をコピー元と完全に一致させるため、余分なファイルを削除します。"
+  wrong:
+    b: "コピー先の余分なファイルも削除されます。"
+    c: "そのまま実行されてしまいます。"
+    d: "データが削除されます。"

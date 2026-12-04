@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: ko
+scenario: "Sentinel 관리자는 작업 영역의 실제 데이터와 규칙을 기반으로 수집 비용을 줄이고 탐지 격차를 해소할 수 있는 권장 사항을 원합니다."
+question: "이 기능을 제공하는 것은 무엇입니까?"
+options:
+  - { id: a, text: "콘텐츠 허브(Content hub)" }
+  - { id: b, text: "SOC 최적화(SOC optimization)" }
+  - { id: c, text: "MITRE ATT&CK 블레이드만 사용" }
+  - { id: d, text: "관심 목록(Watchlists)" }
+explanation:
+  correct: "SOC 최적화는 환경에 맞춘 데이터 가치 및 위협 기반 커버리지 권장 사항을 제공합니다."
+  wrong:
+    a: "솔루션을 설치할 뿐 사용량을 분석하지는 않습니다."
+    c: "커버리지를 보여 줄 뿐 비용 조언은 제공하지 않습니다."
+    d: "참조 데이터를 저장합니다."

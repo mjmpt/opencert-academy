@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: fr
+scenario: "Un compte de stockage ne doit accepter le trafic que depuis un sous-réseau d'application dans un réseau virtuel (VNet)."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Un niveau d'accès public sur le conteneur" }
+  - { id: b, text: "Un verrou de ressource" }
+  - { id: c, text: "Une règle d'alerte" }
+  - { id: d, text: "Le pare-feu de stockage défini sur les réseaux sélectionnés avec le sous-réseau ajouté (avec un point de terminaison de service Microsoft.Storage)" }
+explanation:
+  correct: "Les pare-feux de stockage peuvent restreindre l'accès à des VNet et plages d'adresses IP sélectionnés."
+  wrong:
+    a: "Contrôle l'accès anonyme, pas les réseaux."
+    b: "Sans rapport."
+    c: "Supervision uniquement."

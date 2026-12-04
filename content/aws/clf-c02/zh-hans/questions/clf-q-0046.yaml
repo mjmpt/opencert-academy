@@ -1,0 +1,16 @@
+id: clf-q-0046
+exam: clf-c02
+lang: zh-hans
+scenario: "一个渲染作业以小片段处理帧，并且可以重启任何被中断的片段。工作室希望获得最低的计算成本。"
+question: "哪种 EC2 购买选项符合要求？"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Spot Instances 以大幅折扣使用空闲容量。AWS 可以收回它们，这对于能够容忍中断的工作负载来说完全适用。"
+  wrong:
+    b: "On-Demand 虽然可用，但对于可中断的工作负载来说成本高于 Spot。"
+    c: "Dedicated Instances 增加了硬件隔离性，成本更高。"
+    d: "Capacity Reservations 以 On-Demand 价格保障容量。"

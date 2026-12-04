@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: zh-hans
+scenario: "一款纯语音助手对大多数用户效果良好，但听障客户无法使用。"
+question: "设计团队应解决哪项原则？"
+options:
+  - { id: a, text: "公平性" }
+  - { id: b, text: "透明度" }
+  - { id: c, text: "隐私和安全性" }
+  - { id: d, text: "包容性" }
+explanation:
+  correct: "包容性是指在设计上让各种能力的人都能使用系统，例如提供文本替代方式。"
+  wrong:
+    a: "公平性关注的是相似的人获得不平等的结果。"
+    b: "关注的是理解系统。"
+    c: "关注的是保护数据。"

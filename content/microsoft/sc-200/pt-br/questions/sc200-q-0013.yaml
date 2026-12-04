@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: pt-br
+scenario: "Um administrador do Sentinel quer recomendações para reduzir o custo de ingestão e fechar lacunas de detecção com base nos dados reais do workspace e nas regras."
+question: "Qual recurso oferece isso?"
+options:
+  - { id: a, text: "Hub de conteúdo" }
+  - { id: b, text: "Otimização do SOC" }
+  - { id: c, text: "Somente o painel do MITRE ATT&CK" }
+  - { id: d, text: "Watchlists" }
+explanation:
+  correct: "A Otimização do SOC oferece recomendações de valor dos dados e de cobertura baseada em ameaças, adaptadas ao ambiente."
+  wrong:
+    a: "Instala soluções; não analisa o seu uso."
+    c: "Mostra cobertura, e não conselhos de custo."
+    d: "Guardam dados de referência."

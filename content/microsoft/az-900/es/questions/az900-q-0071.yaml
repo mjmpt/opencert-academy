@@ -1,0 +1,16 @@
+id: az900-q-0071
+exam: az-900
+lang: es
+scenario: "Un CFO quiere dejar de comprar servidores cada cinco años y pasar el gasto a costos operativos mensuales."
+question: "¿Qué tipo de gasto usa principalmente el modelo de consumo de la nube?"
+options:
+  - { id: a, text: "Gasto de capital (CapEx)" }
+  - { id: b, text: "Depreciación del hardware propio" }
+  - { id: c, text: "Gasto operativo (OpEx)" }
+  - { id: d, text: "Mantenimiento diferido" }
+explanation:
+  correct: "Los servicios de nube basados en el consumo son gasto operativo, que se paga a medida que se usa."
+  wrong:
+    a: "Gasto anticipado en activos físicos."
+    b: "Se aplica a los activos comprados."
+    d: "No es un modelo de gasto."

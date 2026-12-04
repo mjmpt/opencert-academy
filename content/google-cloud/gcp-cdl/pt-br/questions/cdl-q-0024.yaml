@@ -1,0 +1,16 @@
+id: cdl-q-0024
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa leva um aplicativo web para a nuvem e, no mesmo passo, troca o banco autogerenciado por um serviço de banco gerenciado. O código do aplicativo não muda."
+question: "Qual abordagem de migração é essa?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Replatform (move and improve)" }
+  - { id: c, text: "Retire" }
+  - { id: d, text: "Reimagine" }
+explanation:
+  correct: "Replatform move a carga com pequenas mudanças que usam serviços gerenciados."
+  wrong:
+    a: "Rehost move sem nenhuma mudança."
+    c: "Retire desliga a aplicação."
+    d: "Reimagine redesenha a solução."

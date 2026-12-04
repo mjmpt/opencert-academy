@@ -1,0 +1,20 @@
+id: clf-q-0049
+exam: clf-c02
+lang: es
+scenario: >
+  Un jefe de proyecto quiere un correo cuando el gasto previsto del proyecto en el mes supere
+  el 80 % de su asignación.
+question: >
+  ¿Qué servicio envía esta alerta?
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: >
+    AWS Budgets envía alertas cuando el costo o el uso real o previsto supera un umbral que usted define.
+  wrong:
+    a: "Pricing Calculator estima costos antes de construir; no vigila el gasto."
+    b: "El Cost and Usage Report son datos de facturación detallados entregados en S3, sin alertas."
+    c: "Trusted Advisor da recomendaciones, no alertas de presupuesto."

@@ -1,0 +1,23 @@
+id: az900-q-0054
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma ONG tem um limite mensal para o Azure definido pelo conselho. O tesoureiro
+  quer um e-mail quando o gasto real chegar a 80 por cento desse limite, e outro
+  quando a previsão indicar que o mês vai estourar.
+question: >
+  O que o administrador deve configurar?
+options:
+  - { id: a, text: "Um orçamento com condições de alerta no Microsoft Cost Management" }
+  - { id: b, text: "Um bloqueio ReadOnly na assinatura" }
+  - { id: c, text: "Um Azure Policy que negue tamanhos de VM caros" }
+  - { id: d, text: "Uma estimativa na calculadora de preços" }
+explanation:
+  correct: >
+    Os orçamentos do Cost Management acompanham o gasto de um escopo e enviam alertas
+    quando o custo real ou previsto passa dos limites definidos, como 80 e 100 por
+    cento.
+  wrong:
+    b: "Um bloqueio ReadOnly impede alterações nos recursos. Ele não acompanha gastos."
+    c: "Uma política pode limitar o que é criado, mas não envia alertas de gasto."
+    d: "A calculadora de preços estima custos antes da implantação. Ela não acompanha o gasto real."

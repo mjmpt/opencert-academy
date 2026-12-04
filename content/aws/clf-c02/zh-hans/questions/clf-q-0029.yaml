@@ -1,0 +1,16 @@
+id: clf-q-0029
+exam: clf-c02
+lang: zh-hans
+scenario: "每次用户将个人头像上传到 S3 时，都必须生成一个缩略图。上传每天在随机时间发生数百次。"
+question: "哪种计算选项需要的管理工作最少且在闲置时零成本？"
+options:
+  - { id: a, text: "每分钟检查一次存储桶的 EC2 实例" }
+  - { id: b, text: "Amazon EKS 集群" }
+  - { id: c, text: "由 S3 上传事件触发的 AWS Lambda" }
+  - { id: d, text: "Dedicated Host" }
+explanation:
+  correct: "Lambda 按事件运行代码，无需管理服务器，并且您只需在代码运行期间付费。"
+  wrong:
+    a: "轮询的 EC2 实例全天都在运行并持续产生费用。"
+    b: "对于这样一个小函数而言，EKS 集群过于复杂。"
+    d: "Dedicated Host 是一整台物理服务器。"

@@ -1,0 +1,19 @@
+id: az900-q-0021
+exam: az-900
+lang: zh-hant
+scenario: >
+  由於法規要求，某個醫院集團必須將其病歷系統保留在自己的資料中心內。它希望在 Azure 中執行一個連接至病歷系統的全新公開預訂網站。
+question: >
+  該醫院集團使用哪一種雲端模型？
+options:
+  - { id: a, text: "公有雲 (Public cloud)" }
+  - { id: b, text: "私有雲 (Private cloud)" }
+  - { id: c, text: "混合雲 (Hybrid cloud)" }
+  - { id: d, text: "社群雲 (Community cloud)" }
+explanation:
+  correct: >
+    混合雲結合了私有環境 (在此例中為醫院自己的資料中心) 與公有雲，並進行連線以便讓工作負載協同運作。
+  wrong:
+    a: 部分工作負載留在醫院自己的資料中心內，因此不純粹是公有雲。
+    b: 預訂網站執行於公有雲 Azure 中，因此不純粹是私有雲。
+    d: 社群雲並非 AZ-900 技能大綱中的模型之一，且情境中的內容並未描述共用的社群設定。

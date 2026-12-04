@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: pt-br
+scenario: "VMs do Azure que executam uma aplicação em três camadas precisam fazer failover para outra região em uma ordem definida, com scripts entre as etapas."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Azure Site Recovery com um plano de recuperação" }
+  - { id: b, text: "Somente o Azure Backup" }
+  - { id: c, text: "Zonas de disponibilidade" }
+  - { id: d, text: "GRS de armazenamento apenas para os discos das VMs" }
+explanation:
+  correct: "O Site Recovery replica as VMs para outra região, e os planos de recuperação ordenam o failover com scripts e etapas manuais."
+  wrong:
+    b: "As restaurações demoram mais e não têm failover orquestrado."
+    c: "Protegem dentro de uma região."
+    d: "Não é um failover de VMs orquestrado."

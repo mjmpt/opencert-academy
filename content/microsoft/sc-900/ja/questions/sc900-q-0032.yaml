@@ -1,0 +1,16 @@
+id: sc900-q-0032
+exam: sc-900
+lang: ja
+scenario: "感染したノートPCを、調査担当者がリモートアクセスを維持したままネットワークから分離する必要があります。"
+question: "デバイス分離とエンドポイントでの検出と応答（EDR）を提供する製品はどれですか？"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "Defender for Endpointは、EDRおよびデバイスの分離などの対応アクションを提供します。"
+  wrong:
+    a: "メールとコラボレーションです。"
+    b: "アクティビティログです。"
+    d: "シークレットの保存です。"

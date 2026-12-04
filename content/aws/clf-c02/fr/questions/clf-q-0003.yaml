@@ -1,0 +1,16 @@
+id: clf-q-0003
+exam: clf-c02
+lang: fr
+scenario: "Un site d'information ajoute automatiquement des serveurs web lorsqu'un article devient viral, puis les retire une heure plus tard, quand le trafic baisse."
+question: "Quel concept du cloud cela décrit-il ?"
+options:
+  - { id: a, text: "Haute disponibilité" }
+  - { id: b, text: "Élasticité" }
+  - { id: c, text: "Isolation des pannes" }
+  - { id: d, text: "Souveraineté des données" }
+explanation:
+  correct: "L'élasticité signifie que la capacité augmente et diminue automatiquement avec la demande. Sur AWS, cela se fait généralement avec Amazon EC2 Auto Scaling."
+  wrong:
+    a: "La haute disponibilité consiste à rester en service quand un composant tombe en panne, et non à suivre la demande."
+    c: "L'isolation des pannes limite la zone touchée par une défaillance. Elle n'ajoute pas de serveurs pour le trafic."
+    d: "La souveraineté des données concerne le lieu de stockage des données imposé par la loi."

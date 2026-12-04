@@ -1,0 +1,16 @@
+id: dva-q-0052
+exam: dva-c02
+lang: es
+scenario: "Tras apuntar la etapa prod al alias prod mediante una variable de etapa, las llamadas a la API devuelven un error 500 con el mensaje de permisos no válidos (invalid permissions)."
+question: "¿Qué falta?"
+options:
+  - { id: a, text: "Hay que borrar el alias y volver a crearlo" }
+  - { id: b, text: "Un permiso basado en recursos de Lambda que permita a API Gateway invocar ese alias" }
+  - { id: c, text: "Un nuevo despliegue de la función de Lambda" }
+  - { id: d, text: "Un authorizer de Cognito" }
+explanation:
+  correct: "Cada alias necesita su propio permiso para apigateway.amazonaws.com; sin él, API Gateway no puede invocar la función."
+  wrong:
+    a: "No es necesario."
+    c: "El código no ha cambiado."
+    d: "Los authorizers gestionan a quien llama, no el permiso de invocación."

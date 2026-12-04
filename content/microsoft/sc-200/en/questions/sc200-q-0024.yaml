@@ -1,0 +1,31 @@
+id: sc200-q-0024
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A custom detection rule fails to save because the query output lacks required columns."
+question: "Which columns must a custom detection query typically return?"
+options:
+  - { id: a, text: "Only Timestamp" }
+  - { id: b, text: "Only AccountName" }
+  - { id: c, text: "Any columns, as long as the query runs" }
+  - { id: d, text: "Timestamp and ReportId (or equivalent event IDs), plus an entity column such as DeviceId" }
+answer: [d]
+explanation:
+  correct: "Custom detections need columns that identify the event and the impacted entities so alerts and actions can be created."
+  wrong:
+    a: "Not enough to identify the event and entity."
+    b: "Missing event identifiers."
+    c: "The rule needs specific columns."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules
+    title: "Create and manage custom detection rules (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["custom detection rules", "advanced hunting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

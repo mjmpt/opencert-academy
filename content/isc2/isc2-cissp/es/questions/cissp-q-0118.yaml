@@ -1,0 +1,16 @@
+id: cissp-q-0118
+exam: isc2-cissp
+lang: es
+scenario: "Unos atacantes modificaron un script de compilación con un token robado del repositorio, y el pipeline distribuyó una versión con puerta trasera."
+question: "¿Qué controles lo habrían evitado MEJOR?"
+options:
+  - { id: a, text: "Un cortafuegos de aplicaciones web más potente" }
+  - { id: b, text: "Más antivirus en los portátiles de los usuarios" }
+  - { id: c, text: "Ciclos de publicación más largos" }
+  - { id: d, text: "MFA y mínimo privilegio en los repositorios, ramas protegidas con revisión y compilaciones firmadas" }
+explanation:
+  correct: "El pipeline de CI/CD y los repositorios forman parte de la superficie de ataque (NIST SP 800-204D)."
+  wrong:
+    a: "El ataque estaba en la cadena de compilación."
+    b: "No era la vía del ataque."
+    c: "No asegura el pipeline."

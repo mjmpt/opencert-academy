@@ -1,0 +1,31 @@
+id: dva-q-0063
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Elastic Beanstalk environment with four instances must deploy without downtime and without reducing capacity, at the lowest extra cost."
+question: "Which deployment policy fits?"
+options:
+  - { id: a, text: "Rolling with additional batch" }
+  - { id: b, text: "All at once" }
+  - { id: c, text: "Rolling" }
+  - { id: d, text: "Immutable" }
+answer: [a]
+explanation:
+  correct: "Rolling with additional batch launches one extra batch so full capacity stays available during the rolling update."
+  wrong:
+    b: "Causes downtime."
+    c: "Reduces capacity during the deployment."
+    d: "Keeps capacity but launches a full new set of instances, which costs more."
+sources:
+  - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html
+    title: "Deployment policies and settings (Elastic Beanstalk)"
+    checked: 2026-11-24
+    expect: ["rolling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

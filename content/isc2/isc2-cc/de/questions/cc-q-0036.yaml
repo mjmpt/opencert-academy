@@ -1,0 +1,16 @@
+id: cc-q-0036
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen wechselt vom Grundsatz \"Vertraue allem im Büronetzwerk\" dazu, bei jedem Anwendungszugriff Benutzer, Gerät und Anfrage erneut zu prüfen."
+question: "Um welchen Ansatz handelt es sich dabei?"
+options:
+  - { id: a, text: "Defense in Depth" }
+  - { id: b, text: "Zero Trust" }
+  - { id: c, text: "Network Address Translation" }
+  - { id: d, text: "Air Gapping" }
+explanation:
+  correct: "Zero Trust beseitigt implizites Vertrauen auf Basis des Netzwerkstandorts und prüft jede einzelne Zugriffsanfrage."
+  wrong:
+    a: "Defense in Depth schichtet Kontrollen, beseitigt aber für sich genommen kein implizites Vertrauen."
+    c: "NAT übersetzt IP-Adressen und ist kein Zugriffskontrollmodell."
+    d: "Air Gapping trennt Systeme physisch voneinander."

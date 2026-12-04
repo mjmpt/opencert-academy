@@ -1,0 +1,16 @@
+id: aif-q-0055
+exam: aif-c01
+lang: pt-br
+scenario: "Uma seguradora precisa resumir um backlog único de 200.000 arquivos antigos de sinistros. Os resultados são necessários em dias, não em segundos."
+question: "Qual opção do Amazon Bedrock é mais econômica?"
+options:
+  - { id: a, text: "Chamadas em tempo real sob demanda para cada arquivo" }
+  - { id: b, text: "Inferência em lote" }
+  - { id: c, text: "Provisioned Throughput com compromisso de 6 meses" }
+  - { id: d, text: "Apenas cache de prompts" }
+explanation:
+  correct: "A inferência em lote do Bedrock processa grandes conjuntos de prompts de forma assíncrona, a um preço menor que o sob demanda, o que serve a um backlog que pode esperar."
+  wrong:
+    a: "O sob demanda funciona, mas custa mais por token do que o lote para trabalho offline."
+    c: "Um compromisso longo para um job único desperdiça dinheiro depois que o backlog termina."
+    d: "O cache ajuda prefixos repetidos, mas não barateia este job offline da forma como o preço de lote faz."

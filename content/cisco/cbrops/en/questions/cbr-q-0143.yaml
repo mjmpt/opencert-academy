@@ -1,0 +1,31 @@
+id: cbr-q-0143
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On a Linux web server, an analyst finds a process running from /tmp as the web server user, restarted every five minutes by that user's crontab."
+question: "Which server profile elements show the problem?"
+options:
+  - { id: a, text: "Running processes and scheduled tasks" }
+  - { id: b, text: "Listening ports only" }
+  - { id: c, text: "Installed applications only" }
+  - { id: d, text: "Network throughput" }
+answer: [a]
+explanation:
+  correct: "An unknown process in a temporary path and a new cron entry for a service account are deviations from the server profile."
+  wrong:
+    b: "No new listener mentioned."
+    c: "Not the evidence given."
+    d: "A network profile element."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/123/final
+    title: "SP 800-123, Guide to General Server Security (NIST)"
+    checked: 2026-11-25
+    expect: ["server security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

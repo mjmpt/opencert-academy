@@ -1,0 +1,16 @@
+id: cc-q-0102
+exam: isc2-cc
+lang: zh-hans
+scenario: "一台设备串接部署在网络边界处，用于阻断与漏洞利用特征相匹配的流量。"
+question: "这台设备是什么？"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "蜜罐" }
+  - { id: c, text: "IPS" }
+  - { id: d, text: "代理缓存" }
+explanation:
+  correct: "入侵防御系统（IPS）串接在网络路径中，能够主动阻断恶意流量。"
+  wrong:
+    a: "IDS 仅发出告警，不会主动阻断流量。"
+    b: "蜜罐是用于诱捕攻击者的诱饵系统。"
+    d: "代理缓存用于加速 Web 访问。"

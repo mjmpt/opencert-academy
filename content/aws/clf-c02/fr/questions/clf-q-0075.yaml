@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise de jeux vidéo exploite des serveurs de jeu UDP dans deux Régions. Les joueurs ont besoin de deux adresses IP fixes à autoriser dans leurs pare-feux, et le trafic doit emprunter le réseau AWS pour rejoindre la Région saine la plus proche."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53 avec routage par latence" }
+  - { id: d, text: "Appairage de VPC" }
+explanation:
+  correct: "Global Accelerator fournit des adresses IP statiques et achemine le trafic TCP et UDP sur le réseau mondial d'AWS vers le point de terminaison sain le plus proche."
+  wrong:
+    a: "CloudFront met en cache le contenu HTTP ; il ne fournit pas d'adresses IP anycast statiques pour le trafic UDP des jeux."
+    c: "Le routage DNS ne fournit pas d'adresses fixes qui desservent les deux Régions."
+    d: "L'appairage relie des VPC entre eux."

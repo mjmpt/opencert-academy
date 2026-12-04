@@ -1,0 +1,16 @@
+id: saa-q-0064
+exam: saa-c03
+lang: zh-hant
+scenario: "Lambda 函式開啟了數千個短暫的資料庫連線，耗盡了 RDS 連線數上限。"
+question: "應新增什麼元件？"
+options:
+  - { id: a, text: "更大的 S3 儲存貯體" }
+  - { id: b, text: "CloudFront" }
+  - { id: c, text: "更多的 Lambda 記憶體" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy 會建立連線集區並共用資料庫連線。"
+  wrong:
+    a: "無關。"
+    b: "無關。"
+    c: "不會集中管理連線。"

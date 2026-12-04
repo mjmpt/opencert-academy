@@ -1,0 +1,16 @@
+id: aif-q-0058
+exam: aif-c01
+lang: ko
+scenario: "팀은 RAG 애플리케이션을 위해 벡터 검색이 필요하고, 고장 난 부품과 공급업체를 공유하는 부품이 무엇인지 같은 관계 질문에도 답해야 합니다."
+question: "그래프 데이터와 벡터 검색을 위해 설계된 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "Neptune Analytics는 벡터 검색 인덱스를 지원하는 그래프 분석 엔진입니다. Bedrock Knowledge Bases는 이를 GraphRAG에 사용할 수 있습니다."
+  wrong:
+    a: "Glacier는 벡터 검색이 없는 아카이브 스토리지입니다."
+    b: "Polly는 텍스트를 음성으로 바꾸는 서비스입니다."
+    d: "Config는 리소스 구성을 기록합니다."

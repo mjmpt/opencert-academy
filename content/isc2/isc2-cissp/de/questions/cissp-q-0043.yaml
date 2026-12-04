@@ -1,0 +1,16 @@
+id: cissp-q-0043
+exam: isc2-cissp
+lang: de
+scenario: "Schlüssel zur Festplattenverschlüsselung sollen nur freigegeben werden, wenn die Boot-Kette nicht manipuliert wurde."
+question: "Welche Komponente stellt dies bereit?"
+options:
+  - { id: a, text: "Ein RAID-Controller" }
+  - { id: b, text: "Das Trusted Platform Module (TPM)" }
+  - { id: c, text: "Die Host-Firewall" }
+  - { id: d, text: "Eine USV" }
+explanation:
+  correct: "Das TPM misst die Boot-Komponenten und versiegelt Schlüssel so, dass sie nur in einem als integer bekannten Zustand freigegeben werden."
+  wrong:
+    a: "Er verwaltet Festplatten, keine Schlüssel."
+    c: "Sie filtert Netzwerkverkehr."
+    d: "Sie liefert Notstrom."

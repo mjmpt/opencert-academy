@@ -1,0 +1,16 @@
+id: az104-q-0059
+exam: az-104
+lang: pt-br
+scenario: "Os alertas disparam todo mês durante a janela planejada de patches e acordam o engenheiro de plantão."
+question: "Qual é a melhor correção?"
+options:
+  - { id: a, text: "Excluir as regras de alerta" }
+  - { id: b, text: "Remover o grupo de ação de todas as regras" }
+  - { id: c, text: "Criar uma regra de processamento de alertas que suprima as notificações durante a janela" }
+  - { id: d, text: "Reduzir a severidade do alerta" }
+explanation:
+  correct: "As regras de processamento de alertas suprimem ou modificam ações em escala, conforme uma programação."
+  wrong:
+    a: "Perde o monitoramento."
+    b: "Silencia os alertas de forma permanente."
+    d: "Continua notificando."

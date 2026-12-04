@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: de
+scenario: "Eine Lager-App muss gedruckte und handgeschriebene Etiketten auf Kartons lesen."
+question: "Welche Funktion von Azure Vision passt dazu?"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "Bildbeschreibung (Image Captioning)" }
+  - { id: c, text: "Gesichtserkennung" }
+  - { id: d, text: "Text to Speech" }
+explanation:
+  correct: "OCR extrahiert gedruckten und handgeschriebenen Text aus Bildern."
+  wrong:
+    b: "Beschreibt die Szene, nicht den genauen Text."
+    c: "Erkennt Gesichter."
+    d: "Erzeugt Audio."

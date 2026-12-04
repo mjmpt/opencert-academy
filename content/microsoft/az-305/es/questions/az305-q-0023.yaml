@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: es
+scenario: "Los registros se escriben una vez, se leen poco después de 30 días y se eliminan a los 7 años."
+question: "¿Qué diseño equilibra el coste?"
+options:
+  - { id: a, text: "Nivel caliente para siempre" }
+  - { id: b, text: "Administración del ciclo de vida de blobs que pasa los datos a cool, luego a cold o archive, y los elimina a los 7 años" }
+  - { id: c, text: "Blobs en bloque premium" }
+  - { id: d, text: "Azure Files premium" }
+explanation:
+  correct: "Las reglas de ciclo de vida mueven los blobs a niveles más baratos a medida que envejecen y los eliminan al final de la retención."
+  wrong:
+    a: "Es la opción más cara."
+    c: "Tiene un coste mayor."
+    d: "Es el precio de los recursos compartidos de archivos."

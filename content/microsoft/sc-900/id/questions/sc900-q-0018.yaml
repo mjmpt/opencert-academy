@@ -1,0 +1,16 @@
+id: sc900-q-0018
+exam: sc-900
+lang: id
+scenario: "Sebuah aplikasi web yang di-host di belakang Azure Application Gateway menerima upaya injeksi SQL."
+question: "Layanan manakah yang melindungi terhadap hal ini?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Network security groups" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "WAF memeriksa lalu lintas HTTP dan memblokir eksploitasi umum seperti injeksi SQL dan cross-site scripting."
+  wrong:
+    b: "Hanya memfilter berdasarkan IP, port, dan protokol."
+    c: "Untuk akses admin ke VM."
+    d: "Menyimpan rahasia."

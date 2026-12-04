@@ -1,0 +1,31 @@
+id: cc-q-0042
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two offices exchange a large daily file. They want fast encryption and already share a secret key securely."
+question: "Which type of encryption fits best?"
+options:
+  - { id: a, text: "Symmetric encryption such as AES" }
+  - { id: b, text: "Hashing with SHA-256" }
+  - { id: c, text: "Asymmetric encryption for the whole file" }
+  - { id: d, text: "Encoding with Base64" }
+answer: [a]
+explanation:
+  correct: "Symmetric encryption is fast and suited to bulk data when both sides hold the key."
+  wrong:
+    b: "Hashing cannot be reversed to recover the file."
+    c: "It is much slower for bulk data."
+    d: "Encoding is not encryption."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/encryption
+    title: "Encryption (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

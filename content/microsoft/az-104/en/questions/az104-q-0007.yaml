@@ -1,0 +1,31 @@
+id: az104-q-0007
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user can see a VM in the portal but cannot start it."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The user has only the Reader role at that scope" }
+  - { id: b, text: "The VM has a CanNotDelete lock" }
+  - { id: c, text: "The user lacks a Microsoft 365 license" }
+  - { id: d, text: "The VM is in an availability set" }
+answer: [a]
+explanation:
+  correct: "Reader allows viewing but no actions; starting a VM needs a role with the start action."
+  wrong:
+    b: "That lock blocks deletion, not start."
+    c: "Unrelated to Azure resource actions."
+    d: "Does not affect permissions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+    title: "What is Azure role-based access control (Azure RBAC)? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["azure rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

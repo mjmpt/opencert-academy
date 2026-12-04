@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: de
+scenario: "Eine öffentliche Website muss über eine erweiterte, abgestimmte Abwehr, Angriffsmetriken und Zugang zu Rapid-Response-Support bei volumetrischen Angriffen verfügen."
+question: "Was sollte aktiviert werden?"
+options:
+  - { id: a, text: "Nur grundlegender Infrastrukturschutz" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection (Tarif Network Protection oder IP Protection)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "Die kostenpflichtigen DDoS Protection-Tarife ergänzen abgestimmte Abwehr, Telemetrie und Warnungen sowie Rapid-Response-Support."
+  wrong:
+    a: "Automatisch, aber ohne abgestimmten Schutz, Metriken und Support."
+    b: "Für den Remote-Administratorzugriff."
+    d: "Erkennung von Identitätsrisiken."

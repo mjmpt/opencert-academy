@@ -1,0 +1,16 @@
+id: netp-q-0067
+exam: netplus
+lang: pt-br
+scenario: "As chamadas de voz estão picotadas. O monitoramento mostra que a latência é estável em média, mas varia entre 5 e 90 ms de pacote para pacote."
+question: "Qual métrica explica o problema?"
+options:
+  - { id: a, text: "Throughput" }
+  - { id: b, text: "Disponibilidade" }
+  - { id: c, text: "Jitter" }
+  - { id: d, text: "MTBF" }
+explanation:
+  correct: "Jitter é a variação do atraso; um jitter alto prejudica a voz em tempo real."
+  wrong:
+    a: "Quantidade entregue."
+    b: "Ativo ou inativo."
+    d: "Confiabilidade do hardware."

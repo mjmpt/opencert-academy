@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: ko
+scenario: "쿼리가 지난 하루 동안 계정별 실패한 로그인 횟수를 집계하고 실패 횟수가 50회를 초과하는 계정만 표시해야 합니다."
+question: "어떤 KQL 패턴이 적합합니까?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "계정별로 summarize count()를 수행하여 행을 그룹화한 다음, 이어지는 where 절로 집계된 횟수를 필터링합니다."
+  wrong:
+    a: "집계 없이 임의의 50개 행만 반환합니다."
+    c: "정렬만 수행하며 실패 횟수를 집계하지 않습니다."
+    d: "디바이스와 조인할 뿐 집계하지 않습니다."

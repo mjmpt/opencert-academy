@@ -1,0 +1,31 @@
+id: dva-q-0079
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An API waits 20 seconds while it generates a PDF report, and users abandon the page."
+question: "Which design improves the user experience most?"
+options:
+  - { id: a, text: "Raise the API timeout" }
+  - { id: b, text: "Add provisioned concurrency" }
+  - { id: c, text: "Accept the request, put a job on SQS, process it asynchronously and notify or let the client poll for the result" }
+  - { id: d, text: "Cache the PDF response for every user" }
+answer: [c]
+explanation:
+  correct: "Moving slow work out of the request path with a queue lets the API answer immediately."
+  wrong:
+    a: "Users still wait."
+    b: "Removes cold starts, not the 20 seconds of work."
+    d: "Reports differ per request."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-11-24
+    expect: ["queue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

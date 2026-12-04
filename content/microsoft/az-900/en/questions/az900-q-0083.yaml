@@ -1,0 +1,31 @@
+id: az900-q-0083
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Under IaaS, a VM's operating system needs a security patch."
+question: "Who applies it?"
+options:
+  - { id: a, text: "Microsoft" }
+  - { id: b, text: "The hardware vendor" }
+  - { id: c, text: "The customer" }
+  - { id: d, text: "Nobody, patches are automatic for all VMs" }
+answer: [c]
+explanation:
+  correct: "In IaaS the customer is responsible for the guest operating system."
+  wrong:
+    a: "Microsoft manages hardware, not the guest OS, in IaaS."
+    b: "Not involved."
+    d: "Not by default in IaaS."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

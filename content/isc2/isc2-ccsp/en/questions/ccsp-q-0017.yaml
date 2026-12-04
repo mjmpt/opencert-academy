@@ -1,0 +1,31 @@
+id: ccsp-q-0017
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker with a stolen administrator credential can change networks, disable logs and delete backups across the tenancy."
+question: "Which component does this credential control?"
+options:
+  - { id: a, text: "The hypervisor" }
+  - { id: b, text: "The management plane" }
+  - { id: c, text: "The physical data center" }
+  - { id: d, text: "A single VM's OS" }
+answer: [b]
+explanation:
+  correct: "The management plane controls all cloud resources and needs the strongest protection."
+  wrong:
+    a: "Operated by the provider."
+    c: "Provider responsibility."
+    d: "Too narrow."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

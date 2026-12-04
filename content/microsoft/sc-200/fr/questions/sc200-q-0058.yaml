@@ -1,0 +1,16 @@
+id: sc200-q-0058
+exam: sc-200
+lang: fr
+scenario: "Une chasse doit rechercher, pour un domaine, 18 mois de journaux de proxy conservés dans le niveau data lake, et enregistrer les lignes correspondantes pour que les analystes puissent les interroger rapidement."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Une règle quasi temps réel" }
+  - { id: b, text: "Une tâche KQL sur le data lake qui écrit les résultats dans une table du niveau d'analyse" }
+  - { id: c, text: "Un livestream" }
+  - { id: d, text: "Une règle d'automatisation" }
+explanation:
+  correct: "Les tâches KQL du data lake exécutent des requêtes sur les données à long terme et peuvent promouvoir les résultats vers des tables d'analyse."
+  wrong:
+    a: "Interroge les données récentes du niveau d'analyse."
+    c: "Surveille uniquement les nouveaux événements."
+    d: "Traite les incidents."

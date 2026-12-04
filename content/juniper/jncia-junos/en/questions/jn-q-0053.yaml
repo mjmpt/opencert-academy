@@ -1,0 +1,31 @@
+id: jn-q-0053
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer adds IPv6 to an existing IPv4 interface ge-0/0/4.110."
+question: "Which command is correct?"
+options:
+  - { id: a, text: "set interfaces ge-0/0/4 family inet6 address 2001:db8:110::1/64" }
+  - { id: b, text: "set interfaces ge-0/0/4 unit 110 family inet address 2001:db8:110::1/64" }
+  - { id: c, text: "set interfaces ge-0/0/4 unit 110 family inet6 address 2001:db8:110::1/64" }
+  - { id: d, text: "set routing-options inet6 address 2001:db8:110::1/64" }
+answer: [c]
+explanation:
+  correct: "IPv6 addresses go under the unit in family inet6; one unit can carry both inet and inet6."
+  wrong:
+    a: "The address must go under a unit."
+    b: "IPv6 addresses belong to family inet6."
+    d: "Interface addresses are configured under interfaces."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-fundamentals/topics/topic-map/logical-interfaces.html
+    title: "Logical interfaces (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

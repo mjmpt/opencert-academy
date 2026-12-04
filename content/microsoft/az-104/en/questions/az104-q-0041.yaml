@@ -1,0 +1,31 @@
+id: az104-q-0041
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Web servers must reach database servers on port 1433, and new servers are added often. The team wants rules without IP addresses."
+question: "What should be used?"
+options:
+  - { id: a, text: "Service endpoints" }
+  - { id: b, text: "Application security groups referenced in NSG rules" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "A public load balancer" }
+answer: [b]
+explanation:
+  correct: "ASGs group NICs by role so NSG rules can reference roles instead of IP addresses."
+  wrong:
+    a: "For PaaS access."
+    c: "Name resolution."
+    d: "Distributes traffic."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+    title: "Application security groups (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["application security group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a85-q-0024
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new AP keeps rebooting under load. Its port is PoE+ (802.3at)."
+question: "What is the likely cause?"
+options:
+  - { id: a, text: "Wrong SSID name" }
+  - { id: b, text: "DNS failure" }
+  - { id: c, text: "The AP needs more power than PoE+ can deliver under load" }
+  - { id: d, text: "The VLAN is not allowed on the uplink" }
+answer: [c]
+explanation:
+  correct: "Newer APs may need 802.3bt power; insufficient PoE causes reboots or reduced function."
+  wrong:
+    a: "Would not cause reboots."
+    b: "Would not cause reboots."
+    d: "Would not cause reboots."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3bt/6749/
+    title: "IEEE 802.3bt"
+    checked: 2026-11-22
+    expect: ["Power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

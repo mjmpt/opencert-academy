@@ -1,0 +1,24 @@
+id: az900-q-0036
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma diretora financeira precisa apresentar à diretoria o orçamento de TI do
+  próximo ano. Com servidores físicos, falhas de hardware inesperadas e compras de
+  emergência dificultavam a previsão. No Azure, ela planeja estimar os custos com a
+  calculadora de preços e acompanhá-los com orçamentos.
+question: >
+  Em qual benefício da nuvem ela está se apoiando?
+options:
+  - { id: a, text: "Previsibilidade de custo" }
+  - { id: b, text: "Elasticidade" }
+  - { id: c, text: "Distribuição geográfica" }
+  - { id: d, text: "Gerenciamento na nuvem" }
+explanation:
+  correct: >
+    A previsibilidade na nuvem tem dois lados: desempenho e custo. Previsibilidade de
+    custo significa prever os gastos com ferramentas como a calculadora de preços e
+    acompanhá-los com o Cost Management e orçamentos.
+  wrong:
+    b: "Elasticidade é a escala automática conforme a demanda. Ela muda a capacidade, não a capacidade de prever um orçamento."
+    c: "Distribuição geográfica trata de rodar em várias regiões perto dos usuários."
+    d: "Gerenciamento na nuvem trata das ferramentas para trabalhar com os recursos, como o portal e a CLI."

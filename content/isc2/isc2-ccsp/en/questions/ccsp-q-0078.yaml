@@ -1,0 +1,31 @@
+id: ccsp-q-0078
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Encrypted records are archived for ten years in a low-cost storage tier. A test restore after six years fails."
+question: "Which archiving requirement was most likely missed?"
+options:
+  - { id: a, text: "Using the cheapest tier" }
+  - { id: b, text: "Labeling the archive bucket" }
+  - { id: c, text: "Keeping the decryption keys and a readable data format for the whole retention period" }
+  - { id: d, text: "Copying the archive twice in the same region" }
+answer: [c]
+explanation:
+  correct: "Archives must stay usable: keys, formats and restore procedures need to last as long as the retention period."
+  wrong:
+    a: "Cost is not the cause."
+    b: "Labels do not make data readable."
+    d: "Copies do not help if keys are lost."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "NIST SP 800-88 Rev. 1"
+    checked: 2026-11-24
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

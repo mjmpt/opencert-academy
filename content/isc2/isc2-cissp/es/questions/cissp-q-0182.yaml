@@ -1,0 +1,16 @@
+id: cissp-q-0182
+exam: isc2-cissp
+lang: es
+scenario: "Una organización quiere medir la madurez de sus prácticas de seguridad del software y planificar mejoras por función de negocio."
+question: "¿Qué modelo está diseñado para esto?"
+options:
+  - { id: a, text: "OWASP SAMM" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "CVSS" }
+  - { id: d, text: "El modelo OSI" }
+explanation:
+  correct: "SAMM es un modelo de madurez para la garantía de seguridad del software, con prácticas agrupadas por función de negocio y niveles de madurez para cada una."
+  wrong:
+    b: "Es una clasificación de amenazas."
+    c: "Puntúa vulnerabilidades."
+    d: "Son las capas de red."

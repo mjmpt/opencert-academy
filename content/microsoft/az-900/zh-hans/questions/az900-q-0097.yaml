@@ -1,0 +1,16 @@
+id: az900-q-0097
+exam: az-900
+lang: zh-hans
+scenario: "一位管理员希望将一个资源组放入另一个资源组中。"
+question: "下列哪项是正确的？"
+options:
+  - { id: a, text: "最多允许嵌套六层" }
+  - { id: b, text: "仅允许在同一个区域内进行嵌套" }
+  - { id: c, text: "资源组不能进行嵌套" }
+  - { id: d, text: "嵌套需要高级订阅" }
+explanation:
+  correct: "一个资源仅属于一个资源组，并且资源组不能包含其他资源组。"
+  wrong:
+    a: "这是管理组的特性。"
+    b: "根本不支持嵌套。"
+    d: "这不是一项功能。"

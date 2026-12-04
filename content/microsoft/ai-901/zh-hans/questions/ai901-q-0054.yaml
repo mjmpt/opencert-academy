@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: zh-hans
+scenario: "租户上传仪表照片。公司需要把读数和仪表序列号录入其系统。"
+question: "哪种方法合适？"
+options:
+  - { id: a, text: "图像生成" }
+  - { id: b, text: "语音合成" }
+  - { id: c, text: "用于图像的 Content Understanding 分析器，设置读数和序列号提取字段" }
+  - { id: d, text: "情绪分析" }
+explanation:
+  correct: "Content Understanding 从图像中提取结构化字段。"
+  wrong:
+    a: "创建图像。"
+    b: "生成音频。"
+    d: "分析文本语气。"

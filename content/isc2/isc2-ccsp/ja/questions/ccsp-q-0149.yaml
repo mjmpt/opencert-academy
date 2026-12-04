@@ -1,0 +1,16 @@
+id: ccsp-q-0149
+exam: isc2-ccsp
+lang: ja
+scenario: "実務上可能な限り停止リスクを低減した後、残る財務的影響に備えて企業はサイバー保険に加入しました。"
+question: "保険はどのリスク対応に該当しますか。"
+options:
+  - { id: a, text: "回避（Avoidance）" }
+  - { id: b, text: "軽減（Mitigation）" }
+  - { id: c, text: "受容（Acceptance）" }
+  - { id: d, text: "移転（Transfer）" }
+explanation:
+  correct: "保険は財務的影響の一部を他者へ移転しますが、説明責任自体は企業にとどまります。"
+  wrong:
+    a: "その活動自体を停止することです。"
+    b: "管理策によって発生可能性や影響度を低減することです。"
+    c: "対策を講じずにリスクを受け入れることです。"

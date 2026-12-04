@@ -1,0 +1,16 @@
+id: dva-q-0035
+exam: dva-c02
+lang: es
+scenario: "Una aplicación cifra registros de muchos inquilinos (tenants) con una sola clave de KMS y quiere que la llamada de descifrado falle si un registro se descifra con el inquilino equivocado."
+question: "¿Qué función de KMS ayuda?"
+options:
+  - { id: a, text: "Alias de clave" }
+  - { id: b, text: "Concesiones (grants)" }
+  - { id: c, text: "Contexto de cifrado con el ID del inquilino" }
+  - { id: d, text: "Claves multi-Región" }
+explanation:
+  correct: "El contexto de cifrado son datos adicionales autenticados. Descifrar debe proporcionar el mismo contexto, así que un ID de inquilino distinto hace que falle."
+  wrong:
+    a: "Son nombres para las claves; no vinculan los datos."
+    b: "Delegan permisos, pero no vinculan el texto cifrado a un inquilino."
+    d: "Replican claves entre Regiones."

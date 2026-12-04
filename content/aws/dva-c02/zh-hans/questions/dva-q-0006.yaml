@@ -1,0 +1,16 @@
+id: dva-q-0006
+exam: dva-c02
+lang: zh-hans
+scenario: "团队根据事件内容将来自多个 SaaS 和 AWS 源的事件路由到目标，并希望在修复 bug 后重放上周的事件。"
+question: "他们应该使用哪项功能？"
+options:
+  - { id: a, text: "带有事件存档和重放功能的 Amazon EventBridge 规则" }
+  - { id: b, text: "Amazon SQS 死信队列" }
+  - { id: c, text: "SNS 消息过滤" }
+  - { id: d, text: "CloudWatch Logs 订阅" }
+explanation:
+  correct: "EventBridge 规则匹配事件模式并路由到目标，而存档可保留事件以便您进行重放。"
+  wrong:
+    b: "DLQ 保存失败的消息，而不是所有事件的可重放历史记录。"
+    c: "过滤投递但不保留要重放的历史记录。"
+    d: "流式传输日志，而不是路由的应用程序事件。"

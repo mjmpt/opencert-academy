@@ -1,0 +1,31 @@
+id: cc-q-0030
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company assigns permissions to job titles such as \"Accounts payable clerk\", and users get access by being added to that job title."
+question: "Which model is this?"
+options:
+  - { id: a, text: "Role-based access control" }
+  - { id: b, text: "Discretionary access control" }
+  - { id: c, text: "Mandatory access control" }
+  - { id: d, text: "Attribute-based access control" }
+answer: [a]
+explanation:
+  correct: "RBAC attaches permissions to roles and assigns users to roles."
+  wrong:
+    b: "In DAC owners grant access directly."
+    c: "MAC uses labels and clearances."
+    d: "ABAC evaluates many attributes and context."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/role_based_access_control
+    title: "Role-based access control (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["role-based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

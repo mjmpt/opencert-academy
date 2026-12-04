@@ -1,0 +1,16 @@
+id: netp-q-0112
+exam: netplus
+lang: de
+scenario: "Ein Team muss den tatsächlichen Durchsatz zwischen zwei eigenen Servern über eine WAN-Verbindung messen."
+question: "Welches Tool eignet sich dafür?"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "Leitungssucher (Toner Probe)" }
+  - { id: c, text: "arp" }
+  - { id: d, text: "iperf" }
+explanation:
+  correct: "iperf erzeugt Datenverkehr zwischen zwei Endpunkten und misst den Durchsatz."
+  wrong:
+    a: "DNS."
+    b: "Kabelverfolgung."
+    c: "Adresszuordnung."

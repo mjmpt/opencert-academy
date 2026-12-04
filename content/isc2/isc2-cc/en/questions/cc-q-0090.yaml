@@ -1,0 +1,31 @@
+id: cc-q-0090
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before issuing an account, HR checks a new hire's passport in person."
+question: "Which step is this?"
+options:
+  - { id: a, text: "Identity proofing" }
+  - { id: b, text: "Authorization" }
+  - { id: c, text: "Deprovisioning" }
+  - { id: d, text: "Accounting" }
+answer: [a]
+explanation:
+  correct: "Identity proofing confirms a person is who they claim."
+  wrong:
+    b: "Decides permissions."
+    c: "Removing access."
+    d: "Recording actions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/identity_proofing
+    title: "Identity proofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["identity proofing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

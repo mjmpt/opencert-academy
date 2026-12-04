@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: zh-hans
+scenario: "SQL 数据库中的卡号即使对 DBA 也必须保持加密，而应用程序需要对其解密。"
+question: "哪个功能适合？"
+options:
+  - { id: a, text: "透明数据加密" }
+  - { id: b, text: "动态数据屏蔽" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "读取横向扩展" }
+explanation:
+  correct: "Always Encrypted 使数据在数据库中保持加密状态，并在传输过程中保持加密，密钥由客户端持有。"
+  wrong:
+    a: "它只对静态数据加密；DBA 在查询中仍然能看到明文。"
+    b: "它只屏蔽输出，数据本身并未加密。"
+    d: "与此无关。"

@@ -1,0 +1,16 @@
+id: cdl-q-0048
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma loja web precisa continuar no ar se uma área de datacenter da sua região do Google Cloud falhar, sem pagar por uma segunda região."
+question: "O que a equipe deve fazer?"
+options:
+  - { id: a, text: "Rodar a aplicação em várias zonas da região" }
+  - { id: b, text: "Rodar todas as instâncias em uma única zona com VMs maiores" }
+  - { id: c, text: "Adicionar mais pontos de borda" }
+  - { id: d, text: "Trocar o provedor de DNS" }
+explanation:
+  correct: "Zonas são áreas isoladas dentro de uma região. Distribuir os recursos entre zonas resiste à perda de uma zona."
+  wrong:
+    b: "Uma única zona é um ponto único de falha."
+    c: "Pontos de borda fazem cache e roteiam tráfego; não rodam o app."
+    d: "O DNS não protege contra a falha de uma zona."

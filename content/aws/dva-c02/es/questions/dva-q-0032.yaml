@@ -1,0 +1,16 @@
+id: dva-q-0032
+exam: dva-c02
+lang: es
+scenario: "Una aplicación debe cifrar archivos de 50 MB con una clave de KMS. La API Encrypt rechaza la solicitud."
+question: "¿Cuál es el enfoque correcto?"
+options:
+  - { id: a, text: "Dividir el archivo en fragmentos de 4 KB y llamar a Encrypt con cada uno" }
+  - { id: b, text: "Usar cifrado de sobre: GenerateDataKey, cifrar localmente con la clave de datos y guardar la clave de datos cifrada junto al archivo" }
+  - { id: c, text: "Usar un tamaño de clave de KMS mayor" }
+  - { id: d, text: "Guardar el archivo en S3 sin cifrar" }
+explanation:
+  correct: "KMS Encrypt gestiona cargas pequeñas. El cifrado de sobre cifra los datos localmente con una clave de datos que KMS genera y protege."
+  wrong:
+    a: "Es lento, caro y no es el patrón previsto."
+    c: "El tamaño de la clave no cambia el límite de tamaño de la solicitud."
+    d: "No cumple el requisito."

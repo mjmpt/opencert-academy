@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: it
+scenario: "Un job di rendering di 50.000 fotogrammi indipendenti viene eseguito di notte e deve costare il meno possibile."
+question: "Che cosa consigliare?"
+options:
+  - { id: a, text: "Azure Batch con un pool di nodi Spot e autoscale" }
+  - { id: b, text: "VM sempre attive a tariffa pay as you go" }
+  - { id: c, text: "Azure Functions a consumo" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch pianifica grandi job paralleli su pool con autoscale, e i nodi Spot riducono il costo dei task interrompibili."
+  wrong:
+    b: "Fa pagare anche il tempo di inattività."
+    c: "Non è pensato per task lunghi di CPU o GPU."
+    d: "È hosting web."

@@ -1,0 +1,19 @@
+id: az900-q-0015
+exam: az-900
+lang: zh-hant
+scenario: >
+  某間診所的員工使用 Microsoft Entra ID 登入雲端應用程式。在診所網路內部，密碼就已足夠。從任何其他地方登入時，診所希望員工同時完成多重要素驗證。
+question: >
+  哪一項功能可以套用此規則？
+options:
+  - { id: a, text: "Microsoft Entra 條件式存取 (Conditional Access)" }
+  - { id: b, text: "Azure 角色型存取控制 (Azure RBAC)" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure 原則 (Azure Policy)" }
+explanation:
+  correct: >
+    條件式存取會使用位置、裝置和使用者等訊號來決定登入時發生的情況。原則可以要求從受信賴的網路位置外部登入時必須進行 MFA。
+  wrong:
+    b: RBAC 決定已登入的使用者可以對 Azure 資源執行什麼操作，而不是他們如何登入。
+    c: Domain Services 提供受管理的網域功能，例如 Kerberos 與 LDAP。它不設定登入條件。
+    d: Azure 原則管轄資源屬性，而非使用者登入。

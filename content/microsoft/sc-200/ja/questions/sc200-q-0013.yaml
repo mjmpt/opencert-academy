@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: ja
+scenario: "Sentinel 管理者は、ワークスペースの実際のデータとルールに基づいて、取り込みコストを削減し検出ギャップを埋めるための推奨事項を取得したいと考えています。"
+question: "これを提供する機能はどれですか？"
+options:
+  - { id: a, text: "Content hub" }
+  - { id: b, text: "SOC optimization" }
+  - { id: c, text: "MITRE ATT&CK ブレードのみ" }
+  - { id: d, text: "ウォッチリスト" }
+explanation:
+  correct: "SOC optimization は、環境に合わせて調整されたデータ価値および脅威ベースのカバレッジに関する推奨事項を提供します。"
+  wrong:
+    a: "ソリューションをインストールしますが、使用状況の分析は行いません。"
+    c: "カバレッジを表示しますが、コストに関する助言はありません。"
+    d: "参照データを保存します。"

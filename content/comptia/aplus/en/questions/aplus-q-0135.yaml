@@ -1,0 +1,31 @@
+id: aplus-q-0135
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every PC has the same local administrator password set years ago."
+question: "What is the best fix?"
+options:
+  - { id: a, text: "Write the password on each PC" }
+  - { id: b, text: "Disable all admin accounts with no alternative" }
+  - { id: c, text: "Use a tool such as LAPS to set unique, rotated local admin passwords" }
+  - { id: d, text: "Share the password with all staff" }
+answer: [c]
+explanation:
+  correct: "Unique managed passwords stop one leak from opening every PC."
+  wrong:
+    a: "Exposes it."
+    b: "Blocks support."
+    d: "Worse."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4 Digital Identity Guidelines"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

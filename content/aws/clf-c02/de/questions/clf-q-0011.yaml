@@ -1,0 +1,17 @@
+id: clf-q-0011
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen vergleicht die Gesamtbetriebskosten (TCO) seines Rechenzentrums mit einer AWS-Kostenschätzung."
+question: "Welche beiden Kosten fallen On-Premises an, erscheinen aber nicht als eigene Posten auf einer AWS-Rechnung? (Wählen Sie zwei Antworten.)"
+options:
+  - { id: a, text: "Strom und Kühlung für den Serverraum" }
+  - { id: b, text: "Ausgehender Datenverkehr ins Internet" }
+  - { id: c, text: "Hardware-Erneuerung alle paar Jahre" }
+  - { id: d, text: "Genutzter Speicher pro GB-Monat" }
+  - { id: e, text: "Rechenzeit pro Sekunde oder Stunde" }
+explanation:
+  correct: "Strom, Kühlung und Hardwarekäufe gehören zum Betrieb eines Rechenzentrums. Bei AWS sind sie in den Servicepreisen enthalten, daher muss ein fairer TCO-Vergleich sie auf der On-Premises-Seite berücksichtigen."
+  wrong:
+    b: "Ausgehender Datenverkehr ist einer der drei Hauptkostentreiber einer AWS-Rechnung."
+    d: "Speicher pro GB-Monat wird bei AWS abgerechnet."
+    e: "Rechenzeit wird bei AWS abgerechnet."

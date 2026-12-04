@@ -1,0 +1,31 @@
+id: ccsp-q-0063
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit found two object storage buckets readable by anyone on the internet. Developers created them for quick file sharing."
+question: "Which control best prevents this across the organization?"
+options:
+  - { id: a, text: "Ask developers to check settings manually" }
+  - { id: b, text: "Encrypt the objects at rest" }
+  - { id: c, text: "Enforce a block-public-access setting at account or organization level and alert on policy changes" }
+  - { id: d, text: "Rename the buckets with random names" }
+answer: [c]
+explanation:
+  correct: "Organization-wide guardrails stop public exposure even when individual bucket settings are wrong."
+  wrong:
+    a: "Unreliable at scale."
+    b: "Public readers still get decrypted data through the service."
+    d: "Obscurity is not access control."
+sources:
+  - url: https://attack.mitre.org/matrices/enterprise/cloud/
+    title: "MITRE ATT&CK Cloud Matrix"
+    checked: 2026-11-24
+    expect: ["cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

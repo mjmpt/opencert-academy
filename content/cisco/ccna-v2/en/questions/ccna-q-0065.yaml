@@ -1,0 +1,31 @@
+id: ccna-q-0065
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch port to a server shows full duplex at 1 Gbps on both ends, no collisions, but input errors and CRC errors rise steadily. The patch cable was crushed under a rack door last week."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "A duplex mismatch" }
+  - { id: b, text: "A damaged cable or other physical layer fault" }
+  - { id: c, text: "A VLAN mismatch" }
+  - { id: d, text: "Spanning tree blocking the port" }
+answer: [b]
+explanation:
+  correct: "CRC errors with matching speed and duplex usually point to the physical layer, such as a damaged cable, connector or optic."
+  wrong:
+    a: "Both ends show full duplex and there are no collisions."
+    c: "VLAN mismatches do not cause CRC errors."
+    d: "A blocked port does not count CRC errors."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-25
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

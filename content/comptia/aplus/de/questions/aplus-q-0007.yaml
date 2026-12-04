@@ -1,0 +1,17 @@
+id: aplus-q-0007
+exam: aplus
+lang: de
+scenario: "Ein Laptop lädt über eine USB-C-Dockingstation, zeigt jedoch kein Bild auf den Monitoren der Station."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Der Anschluss oder das Kabel unterstützt kein DisplayPort Alt Mode oder Thunderbolt" }
+  - { id: b, text: "Die Monitore benötigen neue Netzkabel" }
+  - { id: c, text: "Bluetooth ist deaktiviert" }
+  - { id: d, text: "Der Akku ist verschlissen" }
+answer: [a]
+explanation:
+  correct: "USB-C-Anschlüsse variieren; für Videoübertragung ist Alt Mode, Thunderbolt oder ein DisplayLink-Treiber erforderlich."
+  wrong:
+    b: "Sie schalten sich ein."
+    c: "Steht in keinem Zusammenhang."
+    d: "Das Laden funktioniert ja."

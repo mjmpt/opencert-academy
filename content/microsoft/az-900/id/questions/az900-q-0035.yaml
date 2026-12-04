@@ -1,0 +1,19 @@
+id: az900-q-0035
+exam: az-900
+lang: id
+scenario: >
+  Pemilik jaringan toko roti mendengar bahwa mitra IT ingin "memindahkan segalanya ke cloud". Dia bertanya apa arti sebenarnya dari hal itu bagi server-server di ruang belakang kantor.
+question: >
+  Pernyataan mana yang paling baik mendeskripsikan komputasi cloud?
+options:
+  - { id: a, text: "Penyediaan layanan komputasi, seperti server, penyimpanan, dan database, melalui internet" }
+  - { id: b, text: "Membeli server yang lebih baru dan menempatkannya di rak yang disewa" }
+  - { id: c, text: "Mengganti semua server dengan laptop yang menyinkronkan file satu sama lain" }
+  - { id: d, text: "Menjalankan setiap aplikasi di web browser, tanpa server di mana pun" }
+explanation:
+  correct: >
+    Komputasi cloud adalah penyediaan layanan komputasi melalui internet: server, penyimpanan, database, jaringan, perangkat lunak, dan analitik. Penyedia memiliki dan menjalankan perangkat keras dan Anda menggunakannya sesuai permintaan.
+  wrong:
+    b: Menyewa ruang rak untuk server yang Anda beli adalah colocation. Anda tetap membeli dan menjalankan perangkat keras tersebut.
+    c: Laptop yang menyinkronkan file tidak menyediakan server, database, atau layanan lain yang ditawarkan cloud.
+    d: Layanan cloud tetap berjalan di atas server. Anda hanya tidak memiliki atau mengelolanya.

@@ -1,0 +1,31 @@
+id: cissp-q-0074
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Network engineers need each command they run on routers authorized and logged separately, over an encrypted protocol."
+question: "Which protocol fits?"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "LDAP without TLS" }
+  - { id: c, text: "TACACS+" }
+  - { id: d, text: "SNMPv1" }
+answer: [c]
+explanation:
+  correct: "TACACS+ separates authentication, authorization and accounting and encrypts the whole payload."
+  wrong:
+    a: "Combines authentication and authorization; encrypts only the password."
+    b: "Not encrypted and not a device AAA protocol."
+    d: "A management protocol, not AAA."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc2865
+    title: "RFC 2865, Remote Authentication Dial In User Service (RADIUS) (IETF)"
+    checked: 2026-11-23
+    expect: ["radius"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

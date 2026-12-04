@@ -1,0 +1,31 @@
+id: az305-q-0027
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Card transactions must be scored for fraud within seconds of each payment, from a stream of thousands per second."
+question: "Which ingestion service fits?"
+options:
+  - { id: a, text: "A nightly Data Factory pipeline" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "Azure Event Hubs feeding a stream processing engine" }
+  - { id: d, text: "Azure Files" }
+answer: [c]
+explanation:
+  correct: "Event Hubs ingests high-volume event streams that stream processors read in near real time."
+  wrong:
+    a: "Batch, not seconds."
+    b: "No streaming analytics features."
+    d: "File storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+    title: "What is Azure Event Hubs? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["event hubs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

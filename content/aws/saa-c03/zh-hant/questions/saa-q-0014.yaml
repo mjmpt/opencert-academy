@@ -1,0 +1,16 @@
+id: saa-q-0014
+exam: saa-c03
+lang: zh-hant
+scenario: "在尖峰期間，下單速度超過付款服務的處理能力，且當付款服務變慢時會遺失訂單。"
+question: "架構師應該新增什麼？"
+options:
+  - { id: a, text: "在訂單接收與付款工作者之間新增 Amazon SQS 佇列" }
+  - { id: b, text: "為付款服務使用規格更大的 EC2 執行個體" }
+  - { id: c, text: "搭配電子郵件訂閱的 Amazon SNS" }
+  - { id: d, text: "Route 53 加權路由原則" }
+explanation:
+  correct: "佇列將生產者與消費者解耦，並保留訊息直到工作者處理完成，因此能吸收流量突增且不會遺失任何資料。"
+  wrong:
+    b: "向上擴展無法可靠地吸收突發流量。"
+    c: "電子郵件不是處理緩衝區。"
+    d: "DNS 路由無法緩衝工作負載。"

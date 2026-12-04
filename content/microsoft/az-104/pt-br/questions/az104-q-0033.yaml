@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: pt-br
+scenario: "Uma API HTTP em contêineres precisa escalar para fora conforme a carga de requisições e escalar até zero durante a noite."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Container Apps com regras de escala HTTP e réplicas mínimas em 0" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "O Container Apps escala com regras baseadas em KEDA, incluindo a concorrência HTTP, e pode escalar até zero."
+  wrong:
+    a: "Não tem escalonamento automático integrado."
+    c: "Guarda imagens; não as executa."
+    d: "É armazenamento."

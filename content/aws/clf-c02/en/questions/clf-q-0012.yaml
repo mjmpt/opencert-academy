@@ -1,0 +1,40 @@
+id: clf-q-0012
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A company runs its database on Amazon RDS for PostgreSQL. A new minor version of
+  the database engine fixes a security issue.
+question: >
+  Who applies the engine patch?
+options:
+  - { id: a, text: "The company, by connecting to the database host over SSH" }
+  - { id: b, text: "AWS, during the maintenance window the company chooses" }
+  - { id: c, text: "The PostgreSQL open source community" }
+  - { id: d, text: "The company, by restoring the database from a new snapshot" }
+answer: [b]
+explanation:
+  correct: >
+    Amazon RDS is a managed service. AWS patches the host, the operating system and the
+    database engine, inside the maintenance window you configure.
+  wrong:
+    a: RDS does not give you SSH access to the database host.
+    c: The community publishes PostgreSQL releases but does not operate your RDS instance.
+    d: Restoring a snapshot does not change the engine version.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html
+    title: Shared responsibility model (AWS Risk and Compliance whitepaper)
+    checked: 2026-11-22
+    expect: ["security in the cloud"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: What is Amazon RDS? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["relational database"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

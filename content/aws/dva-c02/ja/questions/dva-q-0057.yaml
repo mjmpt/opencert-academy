@@ -1,0 +1,16 @@
+id: dva-q-0057
+exam: dva-c02
+lang: ja
+scenario: "チームは、トラフィックの切り替え中にエラー率が上がったら、新しい Lambda バージョンのデプロイが自動的にロールバックされるようにしたいと考えています。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "カナリアの間隔を長くすることだけ" }
+  - { id: b, text: "SAM の DeploymentPreference または CodeDeploy のデプロイグループに CloudWatch アラームを設定する" }
+  - { id: c, text: "デッドレターキュー" }
+  - { id: d, text: "予約済みの同時実行数" }
+explanation:
+  correct: "CodeDeploy は、デプロイ中に指定されたアラームを監視し、いずれかが ALARM の状態に入るとロールバックします。"
+  wrong:
+    a: "時間は長くなりますが、自動的な判断は行いません。"
+    c: "失敗した非同期のイベントを捕捉するもので、デプロイをロールバックするものではありません。"
+    d: "ロールバックとは無関係です。"

@@ -1,0 +1,16 @@
+id: ace-q-0046
+exam: gcp-ace
+lang: pt-br
+scenario: "As finanças querem um e-mail quando um projeto atingir 50, 90 e 100 por cento do seu plano mensal de gastos."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Um orçamento com regras de limite na conta de faturamento" }
+  - { id: b, text: "Uma cota no Compute Engine" }
+  - { id: c, text: "Uma política da organização" }
+  - { id: d, text: "Sinks do Cloud Logging" }
+explanation:
+  correct: "Os orçamentos enviam alertas em limites escolhidos; eles não interrompem os gastos sozinhos."
+  wrong:
+    b: "Limita recursos, não alerta sobre gastos."
+    c: "Controla a configuração."
+    d: "Roteiam logs."

@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: zh-hant
+scenario: "來自威脅情報摘要的指標已存在於 Sentinel 中，團隊希望在防火牆或 DNS 記錄中出現任何指標時發出警示。"
+question: "哪種規則類型最合適？"
+options:
+  - { id: a, text: "將指標與記錄資料進行比對的威脅情報分析規則" }
+  - { id: b, text: "包含寫死 IP 的 NRT 規則" }
+  - { id: c, text: "自動化規則" }
+  - { id: d, text: "摘要規則" }
+explanation:
+  correct: "威脅情報規則會將已內嵌的指標與事件資料進行比對，並在符合時觸發警示。"
+  wrong:
+    b: "難以維護，且忽略了指標存放區。"
+    c: "不具備偵測功能。"
+    d: "用於彙總資料。"

@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: zh-hant
+scenario: "系統儲存的是根據每個密碼計算出的固定長度數值，而不是密碼本身。"
+question: "這是哪一種技術？"
+options:
+  - { id: a, text: "對稱式加密" }
+  - { id: b, text: "非對稱式加密" }
+  - { id: c, text: "聯合身分" }
+  - { id: d, text: "雜湊" }
+explanation:
+  correct: "雜湊會產生單向的固定長度數值；密碼通常以加鹽雜湊的方式儲存。"
+  wrong:
+    a: "加密可以透過金鑰還原。"
+    b: "同樣可以透過私密金鑰還原。"
+    c: "這是身分提供者之間的信任關係。"

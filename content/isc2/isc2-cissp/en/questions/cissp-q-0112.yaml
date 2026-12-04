@@ -1,0 +1,31 @@
+id: cissp-q-0112
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.14]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Employees pass their badge back over the turnstile so a friend can enter."
+question: "Which control prevents this?"
+options:
+  - { id: a, text: "Longer badge numbers" }
+  - { id: b, text: "Brighter lights" }
+  - { id: c, text: "Anti-passback on the access control system" }
+  - { id: d, text: "More signs" }
+answer: [c]
+explanation:
+  correct: "Anti-passback refuses a badge that has not exited before entering again."
+  wrong:
+    a: "Not related."
+    b: "Deters but does not prevent."
+    d: "Deter only."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/physical_access_control
+    title: "Physical access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["physical access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

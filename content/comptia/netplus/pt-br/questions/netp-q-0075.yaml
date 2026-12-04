@@ -1,0 +1,16 @@
+id: netp-q-0075
+exam: netplus
+lang: pt-br
+scenario: "Hosts IPv6 precisam montar seus próprios endereços a partir do prefixo do roteador e obter servidores DNS de um servidor."
+question: "Qual método é este?"
+options:
+  - { id: a, text: "Somente DHCPv6 com estado" }
+  - { id: b, text: "SLAAC com DHCPv6 sem estado" }
+  - { id: c, text: "APIPA" }
+  - { id: d, text: "Endereçamento estático" }
+explanation:
+  correct: "O SLAAC monta o endereço a partir dos Router Advertisements; o DHCPv6 sem estado fornece opções como o DNS."
+  wrong:
+    a: "O servidor atribui os endereços."
+    c: "Link-local do IPv4."
+    d: "Manual."

@@ -1,0 +1,31 @@
+id: pca-q-0069
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service calls Google APIs with a downloaded key on Cloud Run."
+question: "How should it authenticate instead?"
+options:
+  - { id: a, text: "Application Default Credentials using the service's attached service account" }
+  - { id: b, text: "Embed the key in the image" }
+  - { id: c, text: "Use a developer's personal credentials" }
+  - { id: d, text: "Disable authentication" }
+answer: [a]
+explanation:
+  correct: "ADC uses the attached service account on Google Cloud, with no key."
+  wrong:
+    b: "Still a key."
+    c: "Inappropriate."
+    d: "Impossible and unsafe."
+sources:
+  - url: https://cloud.google.com/apis/docs/client-libraries-explained
+    title: "Client libraries explained"
+    checked: 2026-11-24
+    expect: ["client libraries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

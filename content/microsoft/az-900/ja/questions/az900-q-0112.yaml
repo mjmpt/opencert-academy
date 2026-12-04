@@ -1,0 +1,16 @@
+id: az900-q-0112
+exam: az-900
+lang: ja
+scenario: "エンジニアリングPCは、SMBを使用してAzureでネットワークドライブをマッピングする必要があります。"
+question: "どのストレージサービスが適合しますか。"
+options:
+  - { id: a, text: "Azure Blobs" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Azure Tables" }
+explanation:
+  correct: "Azure Filesは、SMBおよびNFSを介した管理されたファイル共有を提供します。"
+  wrong:
+    a: "HTTPS経由のオブジェクトストレージです。"
+    c: "メッセージ用です。"
+    d: "NoSQLレコード用です。"

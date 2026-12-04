@@ -1,0 +1,16 @@
+id: ace-q-0046
+exam: gcp-ace
+lang: es
+scenario: "Finanzas quiere recibir un correo cuando un proyecto alcance el 50, 90 y 100 por ciento de su plan de gasto mensual."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Un presupuesto con reglas de umbral en la cuenta de facturación" }
+  - { id: b, text: "Una cuota en Compute Engine" }
+  - { id: c, text: "Una política de organización" }
+  - { id: d, text: "Receptores de Cloud Logging" }
+explanation:
+  correct: "Los presupuestos envían alertas en los umbrales elegidos; por sí solos no detienen el gasto."
+  wrong:
+    b: "Limita los recursos, no las alertas de gasto."
+    c: "Controla la configuración."
+    d: "Enruta registros."

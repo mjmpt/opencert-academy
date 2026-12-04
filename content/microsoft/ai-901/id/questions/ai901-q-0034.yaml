@@ -1,0 +1,16 @@
+id: ai901-q-0034
+exam: ai-901
+lang: id
+scenario: "Asisten layanan publik berfungsi baik untuk tim proyek, tetapi warga lanjut usia dan pengguna pembaca layar mengalami kesulitan menggunakannya."
+question: "Prinsip mana yang harus memandu perbaikan tersebut?"
+options:
+  - { id: a, text: "Akuntabilitas" }
+  - { id: b, text: "Keadilan" }
+  - { id: c, text: "Inklusivitas" }
+  - { id: d, text: "Privasi dan keamanan" }
+explanation:
+  correct: "Desain inklusif membuat AI dapat digunakan dan bermanfaat bagi orang-orang dari segala kemampuan."
+  wrong:
+    a: "Tentang tanggung jawab."
+    b: "Tentang memperlakukan kelompok secara setara dalam hasil."
+    d: "Tentang perlindungan data."

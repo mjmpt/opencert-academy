@@ -1,0 +1,16 @@
+id: cc-q-0042
+exam: isc2-cc
+lang: es
+scenario: "Dos oficinas intercambian a diario un archivo grande. Quieren un cifrado rápido y ya comparten una clave secreta de forma segura."
+question: "¿Qué tipo de cifrado es el más adecuado?"
+options:
+  - { id: a, text: "Cifrado simétrico, como AES" }
+  - { id: b, text: "Hash con SHA-256" }
+  - { id: c, text: "Cifrado asimétrico para todo el archivo" }
+  - { id: d, text: "Codificación con Base64" }
+explanation:
+  correct: "El cifrado simétrico es rápido y adecuado para datos masivos cuando ambas partes poseen la clave."
+  wrong:
+    b: "Un hash no puede revertirse para recuperar el archivo."
+    c: "Es mucho más lento para datos masivos."
+    d: "La codificación no es cifrado."

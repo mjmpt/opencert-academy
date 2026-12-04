@@ -1,0 +1,31 @@
+id: sc900-q-0013
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator wants to see the effect of a new Conditional Access policy on real sign-ins before enforcing it."
+question: "What should be used?"
+options:
+  - { id: a, text: "Disable the policy and wait" }
+  - { id: b, text: "Apply it to all users immediately" }
+  - { id: c, text: "Use Azure Bastion" }
+  - { id: d, text: "Report-only mode" }
+answer: [d]
+explanation:
+  correct: "Report-only mode evaluates policies and logs the results without enforcing them."
+  wrong:
+    a: "Gives no information."
+    b: "Risky."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    title: "What is Conditional Access? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["conditional access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0014
+exam: sc-200
+lang: de
+scenario: "Eine Tabelle im Sentinel-Arbeitsbereich muss Daten zwei Jahre lang behalten. Interaktive Abfragen werden nur 90 Tage benötigt."
+question: "Welche Einstellung wird dafür verwendet?"
+options:
+  - { id: a, text: "Zeitraum der Arbeitsmappe" }
+  - { id: b, text: "Rückblickzeitraum der Analyseregel" }
+  - { id: c, text: "Aufbewahrung auf Tabellenebene: interaktive Aufbewahrung plus Gesamtaufbewahrung (Langzeitaufbewahrung)" }
+  - { id: d, text: "Transformation der Datensammlungsregel" }
+explanation:
+  correct: "Log-Analytics-Tabellen haben einen Zeitraum für die interaktive Aufbewahrung und einen Zeitraum für die Gesamtaufbewahrung. Daten über die interaktive Aufbewahrung hinaus bleiben in der Langzeitaufbewahrung."
+  wrong:
+    a: "Betrifft nur die Anzeige."
+    b: "Bestimmt, was eine Regel abfragt."
+    d: "Formt die Daten bei der Aufnahme."

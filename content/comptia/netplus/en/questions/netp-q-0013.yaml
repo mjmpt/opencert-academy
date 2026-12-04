@@ -1,0 +1,31 @@
+id: netp-q-0013
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a cloud virtual network, the team needs a stateful filter applied to a VM's network interface."
+question: "What is this usually called in cloud platforms?"
+options:
+  - { id: a, text: "A security group" }
+  - { id: b, text: "A NAT gateway" }
+  - { id: c, text: "An internet gateway" }
+  - { id: d, text: "A route table" }
+answer: [a]
+explanation:
+  correct: "Security groups are stateful virtual firewalls on instances or subnets in cloud networks."
+  wrong:
+    b: "Provides outbound address translation."
+    c: "Connects the VNet to the internet."
+    d: "Controls paths, not filtering."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cloud_computing
+    title: "Cloud computing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

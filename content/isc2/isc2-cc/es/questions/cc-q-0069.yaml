@@ -1,0 +1,16 @@
+id: cc-q-0069
+exam: isc2-cc
+lang: es
+scenario: "Una empresa usa juntos MFA, cifrado, capacitación y cerraduras de puertas para proteger los datos de sus clientes."
+question: "¿Qué principio es este?"
+options:
+  - { id: a, text: "Separación de funciones" }
+  - { id: b, text: "Defensa en profundidad" }
+  - { id: c, text: "Necesidad de conocer" }
+  - { id: d, text: "No repudio" }
+explanation:
+  correct: "Superponer controles distintos es la defensa en profundidad."
+  wrong:
+    a: "Trata sobre dividir tareas."
+    c: "Trata sobre el acceso a la información."
+    d: "Trata sobre demostrar acciones."

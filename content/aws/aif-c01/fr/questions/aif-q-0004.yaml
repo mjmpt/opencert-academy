@@ -1,0 +1,16 @@
+id: aif-q-0004
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise de services publics doit calculer des frais de retard exactement selon une formule figurant dans son contrat client."
+question: "Quelle est la meilleure approche ?"
+options:
+  - { id: a, text: "Entraîner un modèle de régression sur les frais passés" }
+  - { id: b, text: "Implémenter la formule dans du code classique" }
+  - { id: c, text: "Utiliser un modèle de fondation pour calculer les frais" }
+  - { id: d, text: "Utiliser le clustering pour regrouper d'abord les clients" }
+explanation:
+  correct: "L'IA n'est pas appropriée lorsqu'un résultat exact fondé sur des règles est requis. Un code déterministe est moins coûteux et exact."
+  wrong:
+    a: "Une règle exacte et connue n'a pas besoin de prédiction."
+    c: "Un modèle de fondation pourrait se tromper et être non déterministe."
+    d: "Le clustering ne calcule pas de frais définis."

@@ -1,0 +1,31 @@
+id: pca-q-0080
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Many production defects come from Terraform misconfigurations, not code."
+question: "Which quality control helps most?"
+options:
+  - { id: a, text: "More unit tests for application code" }
+  - { id: b, text: "Longer release cycles" }
+  - { id: c, text: "Manual console changes" }
+  - { id: d, text: "Reviewed Terraform plans with automated policy checks in the pipeline" }
+answer: [d]
+explanation:
+  correct: "Infrastructure needs review and policy validation like code."
+  wrong:
+    a: "Does not cover infrastructure."
+    b: "Slower, not better."
+    c: "Cause drift."
+sources:
+  - url: https://cloud.google.com/build/docs/overview
+    title: "Cloud Build overview"
+    checked: 2026-11-24
+    expect: ["cloud build"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

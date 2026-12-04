@@ -1,0 +1,16 @@
+id: cdl-q-0070
+exam: gcp-cdl
+lang: es
+scenario: "Unos peritos de siniestros que trabajan desde casa necesitan acceso a una app web interna sin VPN, según quiénes son y si su dispositivo está administrado."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Identity-Aware Proxy" }
+  - { id: b, text: "Cloud Interconnect" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Sensitive Data Protection" }
+explanation:
+  correct: "Identity-Aware Proxy controla el acceso a las aplicaciones según la identidad del usuario y el contexto, una alternativa de confianza cero al acceso por VPN."
+  wrong:
+    b: "Es un enlace privado entre redes, no un acceso por usuario."
+    c: "El objetivo es evitar una VPN."
+    d: "Encuentra y enmascara datos sensibles."

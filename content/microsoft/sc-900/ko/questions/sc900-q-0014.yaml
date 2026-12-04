@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: ko
+scenario: "헬프데스크 직원은 일반 사용자의 비밀번호를 재설정해야 하지만, 테넌트의 다른 설정은 바꿀 수 없어야 합니다."
+question: "최소 권한 원칙을 따르는 방법은 무엇입니까?"
+options:
+  - { id: a, text: "Global Administrator 배정" }
+  - { id: b, text: "Security Administrator 배정" }
+  - { id: c, text: "Helpdesk Administrator 역할 배정" }
+  - { id: d, text: "관리자 계정 공유" }
+explanation:
+  correct: "Microsoft Entra 기본 제공 역할은 필요한 권한만 부여합니다. Helpdesk Administrator는 관리자가 아닌 사용자의 비밀번호를 재설정할 수 있습니다."
+  wrong:
+    a: "지나치게 많은 권한입니다."
+    b: "비밀번호 재설정을 위한 역할이 아닙니다."
+    d: "책임 추적이 불가능해집니다."

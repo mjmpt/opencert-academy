@@ -1,0 +1,31 @@
+id: a85-q-0040
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A low-level wireless design places 6 GHz on the staff SSID."
+question: "Which security setting is required?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Open without encryption" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3 (or Enhanced Open for open networks)" }
+answer: [d]
+explanation:
+  correct: "6 GHz requires WPA3 or Enhanced Open."
+  wrong:
+    a: "Not allowed on 6 GHz."
+    b: "Not allowed on 6 GHz."
+    c: "Obsolete."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-25
+    expect: ["WPA3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

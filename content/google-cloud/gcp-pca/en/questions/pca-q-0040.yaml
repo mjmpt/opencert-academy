@@ -1,0 +1,31 @@
+id: pca-q-0040
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly training job can restart from checkpoints and should cost as little as possible."
+question: "Which accelerator capacity fits?"
+options:
+  - { id: a, text: "On-demand GPUs only" }
+  - { id: b, text: "Reserved capacity all year" }
+  - { id: c, text: "No accelerators" }
+  - { id: d, text: "Spot GPU VMs with checkpointing" }
+answer: [d]
+explanation:
+  correct: "Spot capacity gives large discounts for interruptible work that checkpoints."
+  wrong:
+    a: "Most expensive."
+    b: "Pays for idle time."
+    c: "Too slow for the model."
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs"
+    checked: 2026-11-24
+    expect: ["spot vm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

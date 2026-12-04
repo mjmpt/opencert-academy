@@ -1,0 +1,16 @@
+id: az900-q-0156
+exam: az-900
+lang: es
+scenario: "Un gerente cree que Azure Arc moverá sus clústeres de Kubernetes de AWS a Azure."
+question: "¿Qué es correcto?"
+options:
+  - { id: a, text: "Arc migra los clústeres a AKS" }
+  - { id: b, text: "Arc solo funciona en las instalaciones propias" }
+  - { id: c, text: "Arc administra los clústeres donde se ejecutan, con las herramientas de Azure" }
+  - { id: d, text: "Arc solo admite servidores Windows" }
+explanation:
+  correct: "Arc extiende la administración de Azure a los recursos de otras nubes y de las instalaciones propias sin moverlos."
+  wrong:
+    a: "No migra."
+    b: "También cubre otras nubes."
+    d: "También admite Linux y Kubernetes."

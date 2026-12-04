@@ -1,0 +1,23 @@
+id: az900-q-0001
+exam: az-900
+lang: es
+scenario: >
+  Una empresa de logística traslada su aplicación de planificación de rutas a una
+  máquina virtual de Azure. Un análisis de seguridad detecta una actualización del
+  sistema operativo pendiente en esa VM.
+question: >
+  ¿Quién es responsable de instalar la actualización?
+options:
+  - { id: a, text: "Microsoft, porque la VM se ejecuta en un centro de datos de Azure" }
+  - { id: b, text: "La empresa, porque el sistema operativo invitado de una VM IaaS es responsabilidad del cliente" }
+  - { id: c, text: "Microsoft, porque Azure actualiza todas las VM automáticamente de forma predeterminada" }
+  - { id: d, text: "El fabricante del hardware que suministró el host físico" }
+explanation:
+  correct: >
+    Una máquina virtual es infraestructura como servicio. En IaaS, Microsoft opera los
+    hosts físicos, la red y el centro de datos, y el cliente gestiona el sistema
+    operativo invitado, incluidas las actualizaciones.
+  wrong:
+    a: "Microsoft se encarga de la capa física, no del sistema operativo dentro de una VM IaaS."
+    c: "Azure ofrece herramientas de actualización, pero actualizar el sistema operativo invitado de una VM sigue siendo responsabilidad del cliente."
+    d: "En Azure, los clientes no tienen relación con los fabricantes de hardware. El host físico es de Microsoft."

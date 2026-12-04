@@ -1,0 +1,31 @@
+id: cissp-q-0114
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.15]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Executives travel to a high-risk country for negotiations."
+question: "What is the BEST device practice?"
+options:
+  - { id: a, text: "Take their normal laptops with all files" }
+  - { id: b, text: "Use hotel business center PCs" }
+  - { id: c, text: "Disable encryption for border checks" }
+  - { id: d, text: "Issue clean loaner devices with only needed data and inspect or wipe them on return" }
+answer: [d]
+explanation:
+  correct: "Loaner devices limit what can be lost or compromised abroad."
+  wrong:
+    a: "Maximum exposure."
+    b: "Untrusted."
+    c: "Weakens protection."
+sources:
+  - url: https://www.cisa.gov/topics/physical-security
+    title: "Physical Security (CISA)"
+    checked: 2026-11-23
+    expect: ["physical security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

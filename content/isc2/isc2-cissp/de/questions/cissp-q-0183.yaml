@@ -1,0 +1,16 @@
+id: cissp-q-0183
+exam: isc2-cissp
+lang: de
+scenario: "Eine Build-Pipeline prüft vor einer Veröffentlichung jede Drittanbieter-Bibliothek gegen bekannte Schwachstellendatenbanken und Lizenzregeln."
+question: "Um welchen Tool-Typ handelt es sich?"
+options:
+  - { id: a, text: "Static Application Security Testing (SAST)" }
+  - { id: b, text: "Dynamic Application Security Testing (DAST)" }
+  - { id: c, text: "Software Composition Analysis (SCA)" }
+  - { id: d, text: "Fuzzing" }
+explanation:
+  correct: "SCA inventarisiert Open-Source- und Drittanbieterkomponenten und meldet bekannte Schwachstellen sowie Lizenzprobleme."
+  wrong:
+    a: "Analysiert Ihren eigenen Quellcode."
+    b: "Testet die laufende App."
+    d: "Sendet fehlerhafte Eingaben."

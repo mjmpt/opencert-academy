@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: zh-hans
+scenario: "一个 Azure Web 应用必须从 Key Vault 读取机密，而不能在代码或配置中存储任何凭证。"
+question: "它应该使用哪种身份？"
+options:
+  - { id: a, text: "托管身份（Managed identity）" }
+  - { id: b, text: "来宾用户" }
+  - { id: c, text: "共享管理员账户" }
+  - { id: d, text: "设备身份" }
+explanation:
+  correct: "托管身份是由 Azure 管理的工作负载身份；应用无需存储机密即可获取令牌。"
+  wrong:
+    b: "适用于外部人员。"
+    c: "不安全且不适用于应用程序。"
+    d: "适用于设备。"

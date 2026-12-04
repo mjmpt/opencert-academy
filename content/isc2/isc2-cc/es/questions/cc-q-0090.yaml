@@ -1,0 +1,16 @@
+id: cc-q-0090
+exam: isc2-cc
+lang: es
+scenario: "Antes de crear una cuenta, RR. HH. revisa en persona el pasaporte de una persona de nuevo ingreso."
+question: "¿Qué paso es este?"
+options:
+  - { id: a, text: "Verificación de identidad" }
+  - { id: b, text: "Autorización" }
+  - { id: c, text: "Desaprovisionamiento" }
+  - { id: d, text: "Contabilidad" }
+explanation:
+  correct: "La verificación de identidad confirma que una persona es quien dice ser."
+  wrong:
+    b: "Decide los permisos."
+    c: "Retira el acceso."
+    d: "Registra las acciones."

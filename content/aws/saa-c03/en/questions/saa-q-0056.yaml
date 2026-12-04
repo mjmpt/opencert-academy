@@ -1,0 +1,31 @@
+id: saa-q-0056
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants to run containers on ECS without managing EC2 instances."
+question: "Which launch type fits?"
+options:
+  - { id: a, text: "EC2 launch type" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+answer: [d]
+explanation:
+  correct: "Fargate runs containers without provisioning servers."
+  wrong:
+    a: "You manage instances."
+    b: "Physical servers."
+    c: "Different service."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-11-24
+    expect: ["fargate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

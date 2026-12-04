@@ -1,0 +1,31 @@
+id: cdl-q-0073
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team sets a target that 99.9% of order requests succeed within 500 ms over 30 days."
+question: "What is this target called?"
+options:
+  - { id: a, text: "A service level objective (SLO)" }
+  - { id: b, text: "A service level agreement (SLA)" }
+  - { id: c, text: "A service level indicator (SLI)" }
+  - { id: d, text: "An error report" }
+answer: [a]
+explanation:
+  correct: "An SLO is the target value for an SLI over a period; the gap below 100% is the error budget."
+  wrong:
+    b: "An SLA is a contract with consequences for customers."
+    c: "The SLI is the measurement itself, not the target."
+    d: "Error Reporting groups application errors."
+sources:
+  - url: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+    title: "Concepts in service monitoring (Google Cloud Observability documentation)"
+    checked: 2026-11-24
+    expect: ["slo"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccna-q-0036
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which first hop redundancy protocol is an open standard and has preemption enabled by default?"
+question: "Choose one."
+options:
+  - { id: a, text: "VRRP" }
+  - { id: b, text: "HSRP" }
+  - { id: c, text: "GLBP" }
+  - { id: d, text: "OSPF" }
+answer: [a]
+explanation:
+  correct: "VRRP is an IETF standard, and preemption is on by default."
+  wrong:
+    b: "HSRP is Cisco proprietary with preemption off by default."
+    c: "GLBP is Cisco proprietary."
+    d: "OSPF is a routing protocol, not an FHRP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9568
+    title: "RFC 9568, Virtual Router Redundancy Protocol Version 3 (IETF)"
+    checked: 2026-11-22
+    expect: ["Virtual Router Redundancy Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

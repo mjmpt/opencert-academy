@@ -1,0 +1,16 @@
+id: az900-q-0101
+exam: az-900
+lang: es
+scenario: "Un arquitecto diseña una jerarquía profunda de grupos de administración."
+question: "¿Cuántos niveles de profundidad se admiten, sin contar el nivel raíz ni las suscripciones?"
+options:
+  - { id: a, text: "Dos" }
+  - { id: b, text: "Ilimitados" }
+  - { id: c, text: "Seis" }
+  - { id: d, text: "Doce" }
+explanation:
+  correct: "Un árbol de grupos de administración admite hasta seis niveles de profundidad, sin contar el nivel raíz ni el nivel de las suscripciones."
+  wrong:
+    a: "Demasiado bajo."
+    b: "Hay un límite."
+    d: "Demasiado alto."

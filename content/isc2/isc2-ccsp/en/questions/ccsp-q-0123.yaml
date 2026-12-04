@@ -1,0 +1,31 @@
+id: ccsp-q-0123
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A VM template enables virtual USB, shared clipboard and drag and drop with the management console."
+question: "What should the hardening standard say?"
+options:
+  - { id: a, text: "Keep them for convenience" }
+  - { id: b, text: "Enable more virtual devices" }
+  - { id: c, text: "Only disable them on Fridays" }
+  - { id: d, text: "Disable unused virtual devices and host-guest sharing features" }
+answer: [d]
+explanation:
+  correct: "Removing unneeded virtual hardware reduces paths between guest and host."
+  wrong:
+    a: "Increases attack surface."
+    b: "More attack surface."
+    c: "Not a control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

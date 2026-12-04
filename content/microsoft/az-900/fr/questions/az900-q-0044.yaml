@@ -1,0 +1,20 @@
+id: az900-q-0044
+exam: az-900
+lang: fr
+scenario: >
+  Un administrateur junior supprime une machine virtuelle de test et s'attend à ce que la facture mensuelle correspondante tombe à zéro. La facture suivante montre toujours des frais liés à cette machine virtuelle.
+question: >
+  Quelles sont les deux ressources, créées avec la machine virtuelle et facturées séparément, qui pourraient encore engendrer des frais ? Choisissez deux réponses.
+options:
+  - { id: a, text: "Le disque de système d'exploitation managé" }
+  - { id: b, text: "Une adresse IP publique" }
+  - { id: c, text: "La taille de la machine virtuelle, qui est facturée même après sa suppression" }
+  - { id: d, text: "La région Azure" }
+  - { id: e, text: "L'abonnement lui-même, qui comporte des frais mensuels fixes" }
+explanation:
+  correct: >
+    Une machine virtuelle s'appuie sur d'autres ressources : des disques, une interface réseau dans un réseau virtuel, et souvent une adresse IP publique. Selon les paramètres définis lors de la création, la suppression de la machine virtuelle peut laisser le disque et l'adresse IP publique, qui continuent d'être facturés jusqu'à ce qu'ils soient également supprimés.
+  wrong:
+    c: Les frais de calcul pour la taille d'une machine virtuelle s'arrêtent lorsque la machine virtuelle est supprimée ou désallouée.
+    d: Une région est un emplacement, et non une ressource facturable.
+    e: Les abonnements en paiement à l'utilisation ne comportent pas de frais mensuels fixes. Vous payez pour les ressources qu'ils contiennent.

@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: fr
+scenario: "Un chasseur veut être averti dès que de nouveaux événements correspondent à une requête de chasse pendant une investigation en cours, sans créer de règle."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "Une règle récapitulative" }
+  - { id: c, text: "Un classeur" }
+  - { id: d, text: "Une tâche KQL du data lake" }
+explanation:
+  correct: "Le livestream exécute une requête de chasse en continu et signale les nouvelles correspondances pendant une investigation."
+  wrong:
+    b: "Agrège les données selon un calendrier."
+    c: "Visualise les données."
+    d: "Traitements par lots sur le data lake."

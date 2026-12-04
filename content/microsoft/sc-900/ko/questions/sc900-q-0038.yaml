@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: ko
+scenario: "Highly Confidential로 표시된 문서는 회사 외부로 이메일을 보내더라도 암호화된 상태를 유지하고 워터마크가 표시되어야 합니다."
+question: "어떤 기능이 이 보호를 적용합니까?"
+options:
+  - { id: a, text: "민감도 레이블" }
+  - { id: b, text: "보존 레이블" }
+  - { id: c, text: "액세스 검토" }
+  - { id: d, text: "네트워크 보안 그룹" }
+explanation:
+  correct: "민감도 레이블은 콘텐츠를 분류하고, 파일과 함께 이동하는 암호화와 표시를 적용할 수 있습니다."
+  wrong:
+    b: "보관과 삭제를 제어하는 기능입니다."
+    c: "ID 거버넌스 기능입니다."
+    d: "네트워크 필터링 기능입니다."

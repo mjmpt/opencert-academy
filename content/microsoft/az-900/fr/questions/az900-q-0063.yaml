@@ -1,0 +1,16 @@
+id: az900-q-0063
+exam: az-900
+lang: fr
+scenario: "Un responsable demande une définition en une seule ligne du cloud computing pour une diapositive destinée au conseil d'administration."
+question: "Quelle définition est la plus précise ?"
+options:
+  - { id: a, text: "Hébergement de serveurs dans une baie de colocation louée" }
+  - { id: b, text: "Tout logiciel vendu sous forme de licence annuelle" }
+  - { id: c, text: "Fourniture de services informatiques tels que des serveurs, du stockage, des bases de données et des réseaux via Internet, payés à l'utilisation" }
+  - { id: d, text: "Exécution de machines virtuelles sur votre propre hyperviseur" }
+explanation:
+  correct: "Le cloud computing est la fourniture de services informatiques via Internet, généralement avec une tarification basée sur la consommation."
+  wrong:
+    a: "Le client achète et gère toujours le matériel."
+    b: "Modèle de licence, pas fourniture informatique."
+    d: "Il s'agit de virtualisation sur site."

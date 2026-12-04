@@ -1,0 +1,31 @@
+id: aplus-q-0039
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An old projector has only a VGA input; a laptop has only HDMI."
+question: "What is needed?"
+options:
+  - { id: a, text: "An active HDMI to VGA converter" }
+  - { id: b, text: "A passive HDMI to VGA cable" }
+  - { id: c, text: "A USB-B cable" }
+  - { id: d, text: "An LC fiber patch cord" }
+answer: [a]
+explanation:
+  correct: "Digital to analog conversion needs active electronics."
+  wrong:
+    b: "Cannot convert digital to analog."
+    c: "Printer cable."
+    d: "Network fiber."
+sources:
+  - url: https://www.usb.org/usb4
+    title: "USB4 (USB-IF)"
+    checked: 2026-11-24
+    expect: ["usb4"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

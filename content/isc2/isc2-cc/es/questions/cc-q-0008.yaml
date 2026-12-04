@@ -1,0 +1,16 @@
+id: cc-q-0008
+exam: isc2-cc
+lang: es
+scenario: "Un gerente de seguridad está eligiendo un marco para organizar el programa. La dirección quiere que la rendición de cuentas y la supervisión sean explícitas."
+question: "¿Qué función del Marco de Ciberseguridad 2.0 de NIST aborda esto más directamente?"
+options:
+  - { id: a, text: "Identificar" }
+  - { id: b, text: "Proteger" }
+  - { id: c, text: "Responder" }
+  - { id: d, text: "Gobernar" }
+explanation:
+  correct: "El CSF 2.0 agregó la función Gobernar, que cubre la estrategia, los roles, las políticas y la supervisión."
+  wrong:
+    a: "Identificar cubre la comprensión de los activos y los riesgos."
+    b: "Proteger cubre las salvaguardas."
+    c: "Responder cubre las acciones ante incidentes."

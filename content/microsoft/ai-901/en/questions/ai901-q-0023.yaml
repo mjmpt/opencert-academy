@@ -1,0 +1,31 @@
+id: ai901-q-0023
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phone line should let callers ask questions out loud and hear natural spoken answers, with the model understanding the audio directly."
+question: "What fits best?"
+options:
+  - { id: a, text: "A deployed multimodal model that accepts audio input and returns audio output" }
+  - { id: b, text: "Key phrase extraction" }
+  - { id: c, text: "An image-generation model" }
+  - { id: d, text: "OCR" }
+answer: [a]
+explanation:
+  correct: "Audio-capable multimodal models can take spoken prompts and respond with speech for natural conversations."
+  wrong:
+    b: "Text-only."
+    c: "Produces images."
+    d: "Reads text from images."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+    title: "What is the Speech service? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["speech to text"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

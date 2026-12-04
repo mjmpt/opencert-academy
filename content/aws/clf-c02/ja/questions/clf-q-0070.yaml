@@ -1,0 +1,16 @@
+id: clf-q-0070
+exam: clf-c02
+lang: ja
+scenario: "ロサンゼルスのメディア企業が、オフィスの近くでAWSのコンピューティングを使用する動画編集ワークステーション向けに、1桁ミリ秒の低レイテンシーを必要としています。"
+question: "どのインフラストラクチャオプションが適していますか。"
+options:
+  - { id: a, text: "AWS Local Zones" }
+  - { id: b, text: "AWS Outposts" }
+  - { id: c, text: "遠隔リージョンにある追加のアベイラビリティゾーン" }
+  - { id: d, text: "Amazon CloudFrontのエッジキャッシュのみ" }
+explanation:
+  correct: "AWS Local Zonesは、大都市圏などユーザーに近い場所にAWSのコンピューティングとストレージを配置し、極めて低いレイテンシーを実現します。"
+  wrong:
+    b: "AWS Outpostsは顧客自身のデータセンター内にAWSハードウェアを設置するサービスです。"
+    c: "遠隔リージョンを使用するとレイテンシーが増加します。"
+    d: "Amazon CloudFrontはコンテンツをキャッシュするサービスであり、動画編集のコンピューティングは実行しません。"

@@ -1,0 +1,16 @@
+id: cc-q-0014
+exam: isc2-cc
+lang: de
+scenario: "Ein Onlineshop hat sein Compliance-Audit für Kartendaten bestanden, erlitt jedoch eine Woche später eine Sicherheitsverletzung über einen nicht überwachten Testserver."
+question: "Welche Aussage erklärt dies am besten?"
+options:
+  - { id: a, text: "Compliance legt ein Mindestmaß fest und garantiert keine vollständige Sicherheit" }
+  - { id: b, text: "Das Audit muss betrügerisch gewesen sein" }
+  - { id: c, text: "Compliance und Risikomanagement sind dasselbe" }
+  - { id: d, text: "Testserver liegen außerhalb jedes Sicherheitsprogramms" }
+explanation:
+  correct: "Compliance weist nach, dass geforderte Kontrollen vorhanden sind. Das Risikomanagement muss dennoch Risiken identifizieren und behandeln, die der Standard nicht abgedeckt hat."
+  wrong:
+    b: "Audits prüfen Kontrollen stichprobenartig anhand eines Standards; dabei können Lücken bestehen bleiben."
+    c: "Beide Bereiche hängen zusammen, sind aber unterschiedlich."
+    d: "Jedes Asset sollte im Geltungsbereich berücksichtigt werden."

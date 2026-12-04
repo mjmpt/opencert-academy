@@ -1,0 +1,16 @@
+id: netp-q-0017
+exam: netplus
+lang: es
+scenario: "Un servidor DNS nuevo responde consultas pequeñas, pero las transferencias de zona al servidor secundario fallan."
+question: "¿Qué debe permitir el firewall?"
+options:
+  - { id: a, text: "Solo UDP 53" }
+  - { id: b, text: "Solo TCP 853" }
+  - { id: c, text: "UDP 67" }
+  - { id: d, text: "TCP 53 además de UDP 53" }
+explanation:
+  correct: "DNS usa UDP 53 para la mayoría de las consultas y TCP 53 para las transferencias de zona y las respuestas grandes."
+  wrong:
+    a: "Las transferencias de zona usan TCP."
+    b: "DNS sobre TLS, no transferencias de zona."
+    c: "DHCP."

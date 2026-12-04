@@ -1,0 +1,16 @@
+id: aif-q-0052
+exam: aif-c01
+lang: es
+scenario: "La dirección pregunta si las nuevas descripciones de producto escritas por IA aumentaron las ventas. La mitad de las páginas del catálogo recibió descripciones nuevas; la otra mitad conservó las antiguas."
+question: "¿Qué métrica responde mejor a la pregunta?"
+options:
+  - { id: a, text: "Puntuación ROUGE de las descripciones" }
+  - { id: b, text: "Número de tokens generados" }
+  - { id: c, text: "Número de parámetros del modelo" }
+  - { id: d, text: "Tasa de conversión en las páginas nuevas frente a las antiguas" }
+explanation:
+  correct: "La tasa de conversión comparada con un grupo de control muestra si las descripciones cambiaron el comportamiento de compra, que es el valor de negocio por el que se pregunta."
+  wrong:
+    a: "ROUGE mide el solapamiento de texto con una referencia, no el impacto en las ventas."
+    b: "El volumen de tokens mide los factores de costo, no el valor de negocio."
+    c: "El tamaño del modelo no muestra el valor de negocio."

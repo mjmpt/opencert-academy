@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: zh-hant
+scenario: "某家公司需要將大量的資料從 Azure 匯出至自己的資料中心。"
+question: "哪一項選項可以透過實體方式執行此作業？"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "封存層 (Archive tier)" }
+explanation:
+  correct: "Data Box 支援將資料匯入至 Azure 以及從 Azure 匯出。"
+  wrong:
+    a: "將工作負載移入 Azure。"
+    b: "透過網路進行同步。"
+    d: "這是一個儲存體層級。"

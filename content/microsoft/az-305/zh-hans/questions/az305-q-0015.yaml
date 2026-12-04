@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: zh-hans
+scenario: "新的 Azure 环境必须从一开始就以相同方式设置身份、网络、策略和日志，并且对未来的每个工作负载都适用。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "手动构建每个工作负载订阅" }
+  - { id: b, text: "基于 Cloud Adoption Framework 参考架构的 Azure 登陆区域" }
+  - { id: c, text: "为所有工作负载使用一个 VNet" }
+  - { id: d, text: "等工作负载到来之后再说" }
+explanation:
+  correct: "登陆区域为工作负载提供了一个预先准备好、受治理的环境，其中包括管理组、策略、网络和监控。"
+  wrong:
+    a: "结果不一致。"
+    c: "它不是治理的基础。"
+    d: "事后改造更加困难。"

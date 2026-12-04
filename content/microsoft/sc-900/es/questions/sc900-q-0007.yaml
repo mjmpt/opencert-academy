@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: es
+scenario: "Una aplicación web de Azure debe leer secretos de Key Vault sin guardar credenciales en el código ni en la configuración."
+question: "¿Qué identidad debe usar?"
+options:
+  - { id: a, text: "Una identidad administrada" }
+  - { id: b, text: "Un usuario invitado" }
+  - { id: c, text: "Una cuenta de administrador compartida" }
+  - { id: d, text: "Una identidad de dispositivo" }
+explanation:
+  correct: "Las identidades administradas son identidades de carga de trabajo que gestiona Azure; la aplicación obtiene tokens sin guardar secretos."
+  wrong:
+    b: "Es para personas externas."
+    c: "Insegura y no es para aplicaciones."
+    d: "Es para dispositivos."

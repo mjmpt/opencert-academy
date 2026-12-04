@@ -1,0 +1,16 @@
+id: cissp-q-0016
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa quiere detectar fraudes cometidos por el personal que maneja pagos."
+question: "¿Qué control de personal ayuda a detectar el fraude?"
+options:
+  - { id: a, text: "Vacaciones obligatorias" }
+  - { id: b, text: "Acuerdos de confidencialidad" }
+  - { id: c, text: "Solo verificaciones de antecedentes" }
+  - { id: d, text: "Jornadas laborales más largas" }
+explanation:
+  correct: "Las vacaciones obligatorias obligan a que otra persona haga el trabajo, lo que puede sacar a la luz un fraude oculto."
+  wrong:
+    b: "Los NDA protegen la información, no detectan fraudes."
+    c: "Las verificaciones se hacen antes de la contratación."
+    d: "Eso no tiene ningún valor de detección."

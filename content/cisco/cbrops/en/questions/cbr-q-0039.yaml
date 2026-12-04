@@ -1,0 +1,31 @@
+id: cbr-q-0039
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "EDR on a file server shows vssadmin delete shadows /all /quiet, followed by thousands of files renamed with a new extension per minute."
+question: "What is most likely happening?"
+options:
+  - { id: a, text: "A backup job" }
+  - { id: b, text: "A buffer overflow attempt" }
+  - { id: c, text: "A worm scanning the network" }
+  - { id: d, text: "Ransomware encrypting files" }
+answer: [d]
+explanation:
+  correct: "Deleting shadow copies to prevent recovery and mass file renames are standard ransomware behavior."
+  wrong:
+    a: "Backups do not delete shadow copies and rename files."
+    b: "That targets memory, not files in bulk."
+    c: "The activity is on local files."
+sources:
+  - url: https://www.cisa.gov/stopransomware
+    title: "StopRansomware (CISA)"
+    checked: 2026-11-23
+    expect: ["ransomware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

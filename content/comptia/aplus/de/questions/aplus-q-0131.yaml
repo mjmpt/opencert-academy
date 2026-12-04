@@ -1,0 +1,16 @@
+id: aplus-q-0131
+exam: aplus
+lang: de
+scenario: "Eine Datei wird von einem NTFS-Ordner in einen anderen Ordner auf einem anderen Laufwerk kopiert."
+question: "Welche Berechtigungen hat die Kopie?"
+options:
+  - { id: a, text: "Die expliziten Berechtigungen der Originaldatei" }
+  - { id: b, text: "\"Jeder\" mit Vollzugriff" }
+  - { id: c, text: "Die vom Zielordner geerbten Berechtigungen" }
+  - { id: d, text: "Keine Berechtigungen" }
+explanation:
+  correct: "Kopien sowie Verschiebevorgänge über Laufwerke hinweg erben die Berechtigungen des Ziels."
+  wrong:
+    a: "Gilt nicht für Kopien."
+    b: "Kein Standard."
+    d: "Dateien haben immer eine ACL."

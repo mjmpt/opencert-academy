@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: zh-hans
+scenario: "合作伙伴调用 40 个 API。公司需要一个网关，提供速率限制、JWT 验证、版本管理和开发者门户。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "仅使用 Application Gateway" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management 提供 API 网关，支持策略、产品、订阅、版本管理和开发者门户。"
+  wrong:
+    a: "仅工作在第 4 层。"
+    b: "提供第 7 层路由和 WAF，但不提供 API 产品和门户。"
+    c: "这是 DNS 路由服务。"

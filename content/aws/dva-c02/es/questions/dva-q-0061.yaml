@@ -1,0 +1,16 @@
+id: dva-q-0061
+exam: dva-c02
+lang: es
+scenario: "Un pipeline en una cuenta de herramientas despliega en una cuenta de producción. La acción de deploy falla porque no puede leer los artefactos del bucket de artefactos."
+question: "¿Cuál es la solución más probable?"
+options:
+  - { id: a, text: "Hacer público el bucket de artefactos" }
+  - { id: b, text: "Cifrar los artefactos con una clave KMS administrada por el cliente cuya política permita el rol de la cuenta de producción, y permitir ese rol en la política del bucket" }
+  - { id: c, text: "Usar la clave de S3 administrada por AWS" }
+  - { id: d, text: "Desactivar el cifrado de artefactos" }
+explanation:
+  correct: "Los pipelines entre cuentas necesitan una clave administrada por el cliente y permisos en el bucket para el rol que se asume en la cuenta de destino."
+  wrong:
+    a: "Expone los artefactos de compilación."
+    c: "No puede compartirse entre cuentas."
+    d: "No está permitido para almacenes de artefactos de pipelines y es inseguro."

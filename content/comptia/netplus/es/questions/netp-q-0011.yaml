@@ -1,0 +1,16 @@
+id: netp-q-0011
+exam: netplus
+lang: es
+scenario: "Una empresa alquila máquinas virtuales y gestiona sus sistemas operativos, mientras que el proveedor administra el hardware y la virtualización."
+question: "¿Qué modelo de servicio en la nube es este?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "En las instalaciones (on-premises)" }
+explanation:
+  correct: "En IaaS el cliente administra el sistema operativo y todo lo que está por encima, sobre la infraestructura del proveedor."
+  wrong:
+    a: "El proveedor también administra la aplicación."
+    c: "El proveedor administra el sistema operativo y el entorno de ejecución."
+    d: "No es un modelo de nube."

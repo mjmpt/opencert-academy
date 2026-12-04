@@ -1,0 +1,31 @@
+id: cissp-q-0137
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A system holds public product data (low impact), customer addresses (moderate) and payment records (high confidentiality impact)."
+question: "Using FIPS 199 high-water mark logic, how is the system categorized for confidentiality?"
+options:
+  - { id: a, text: "Low" }
+  - { id: b, text: "High" }
+  - { id: c, text: "Moderate" }
+  - { id: d, text: "It is not categorized until all data is moved" }
+answer: [b]
+explanation:
+  correct: "The system takes the highest impact level of any information type it holds, so confidentiality is high."
+  wrong:
+    a: "The lowest type does not set the level."
+    c: "The highest type wins."
+    d: "Categorization is done on the system as it is."
+sources:
+  - url: https://csrc.nist.gov/pubs/fips/199/final
+    title: "FIPS 199, Standards for Security Categorization (NIST)"
+    checked: 2026-11-26
+    expect: ["security categorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

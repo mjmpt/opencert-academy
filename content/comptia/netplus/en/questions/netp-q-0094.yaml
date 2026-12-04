@@ -1,0 +1,31 @@
+id: netp-q-0094
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "New switches still have default admin passwords and Telnet enabled."
+question: "Which practice addresses this?"
+options:
+  - { id: a, text: "Device hardening" }
+  - { id: b, text: "Link aggregation" }
+  - { id: c, text: "QoS" }
+  - { id: d, text: "VLAN trunking" }
+answer: [a]
+explanation:
+  correct: "Hardening removes defaults, disables insecure services and applies secure settings."
+  wrong:
+    b: "Bundles links."
+    c: "Prioritizes traffic."
+    d: "Carries VLANs."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hardening
+    title: "Hardening (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["hardening"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise dispose de 12 comptes AWS avec 12 factures distinctes. La finance veut une seule facture et le bénéfice de l'usage combiné pour les tarifs dégressifs au volume."
+question: "Que doit configurer l'entreprise ?"
+options:
+  - { id: a, text: "AWS Organizations avec la facturation consolidée" }
+  - { id: b, text: "Des balises de répartition des coûts dans chaque compte" }
+  - { id: c, text: "Un budget AWS par compte" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "La facturation consolidée dans AWS Organizations fournit une seule facture pour tous les comptes membres et combine leur usage pour les paliers tarifaires au volume."
+  wrong:
+    b: "Les balises aident à répartir les coûts, mais ne fusionnent pas les factures."
+    c: "Les budgets alertent sur les dépenses ; ils ne fusionnent pas les factures."
+    d: "Identity Center gère la connexion, et non la facturation."

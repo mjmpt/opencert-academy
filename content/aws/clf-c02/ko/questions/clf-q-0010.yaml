@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: ko
+scenario: "회사는 물리적 CPU 소켓 단위로 세는 데이터베이스 라이선스를 보유하고 있습니다. AWS로 옮긴 뒤에도 이 라이선스를 계속 쓰려고 합니다."
+question: "물리 소켓과 코어를 보고 사용할 수 있게 하는 EC2 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Dedicated Hosts는 소켓과 코어를 볼 수 있는 물리 서버를 제공합니다. 하드웨어에 묶인 BYOL 약관이 보통 요구하는 것이 바로 이것입니다."
+  wrong:
+    a: "Spot Instances는 AWS가 회수할 수 있는 여유 공유 용량입니다."
+    b: "Savings Plans는 가격 약정이지, 하드웨어 배치가 아닙니다."
+    d: "Capacity Reservations는 용량을 예약하지만, 소켓 단위의 통제는 제공하지 않습니다."

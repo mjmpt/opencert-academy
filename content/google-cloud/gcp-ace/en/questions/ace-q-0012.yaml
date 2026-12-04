@@ -1,0 +1,31 @@
+id: ace-q-0012
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Backups must be kept for years and are restored less than once a year."
+question: "Which Cloud Storage class is most cost-effective?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Archive" }
+  - { id: d, text: "Coldline" }
+answer: [c]
+explanation:
+  correct: "Archive has the lowest storage cost for data accessed less than once a year, with a 365-day minimum storage duration."
+  wrong:
+    a: "For frequently accessed data."
+    b: "For roughly monthly access."
+    d: "For roughly quarterly access."
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Cloud Storage)"
+    checked: 2026-11-22
+    expect: ["archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

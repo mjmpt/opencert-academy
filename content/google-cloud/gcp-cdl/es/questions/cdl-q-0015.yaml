@@ -1,0 +1,16 @@
+id: cdl-q-0015
+exam: gcp-cdl
+lang: es
+scenario: "Los camiones de reparto envían eventos GPS cada pocos segundos. La empresa necesita recibirlos de miles de vehículos y entregarlos a servicios de procesamiento."
+question: "¿Qué producto debe recibir los eventos?"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Looker" }
+  - { id: c, text: "Cloud SQL" }
+  - { id: d, text: "Almacenamiento Archive" }
+explanation:
+  correct: "Pub/Sub es un servicio global de mensajería que recibe eventos de muchas fuentes y los entrega a los suscriptores."
+  wrong:
+    b: "Looker es para BI sobre datos almacenados."
+    c: "Una base de datos relacional no es un servicio de recepción de eventos."
+    d: "Archive es para datos que casi no se leen."

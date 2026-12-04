@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: ja
+scenario: "ライセンスの規則により、VM は他の顧客と共有されない物理サーバー上で実行する必要があります。"
+question: "何を推奨すべきですか？"
+options:
+  - { id: a, text: "Spot VM" }
+  - { id: b, text: "近接配置グループ" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "可用性セット" }
+explanation:
+  correct: "Dedicated Host は、1 つの組織専用の物理サーバーを提供します。"
+  wrong:
+    a: "共有の容量を使います。"
+    b: "配置のための機能であり、分離のための機能ではありません。"
+    d: "分散のための機能であり、分離のための機能ではありません。"

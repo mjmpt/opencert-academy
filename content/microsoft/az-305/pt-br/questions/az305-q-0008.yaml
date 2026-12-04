@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: pt-br
+scenario: "Os administradores precisam de direitos de Proprietário nas assinaturas de produção somente quando aprovados, por no máximo quatro horas, com trilha de auditoria."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Atribuições permanentes de Proprietário" }
+  - { id: b, text: "Microsoft Entra Privileged Identity Management com ativação elegível, por tempo limitado e com aprovação" }
+  - { id: c, text: "Uma conta de administrador compartilhada" }
+  - { id: d, text: "Bloqueios de recursos" }
+explanation:
+  correct: "O PIM oferece ativação de funções sob demanda, com aprovação, por tempo limitado e com auditoria."
+  wrong:
+    a: "Acesso permanente, sem aprovação."
+    c: "Não há responsabilização individual."
+    d: "Impedem alterações, mas não concedem acesso."

@@ -1,0 +1,16 @@
+id: netp-q-0114
+exam: netplus
+lang: pt-br
+scenario: "Uma captura de um analisador de protocolos mostra muitas retransmissões TCP entre um cliente e um servidor."
+question: "O que isso sugere?"
+options:
+  - { id: a, text: "O DNS está mal configurado" }
+  - { id: b, text: "O cliente tem um gateway padrão errado" }
+  - { id: c, text: "Perda de pacotes ou congestionamento no caminho" }
+  - { id: d, text: "O servidor tem RAM demais" }
+explanation:
+  correct: "As retransmissões acontecem quando segmentos ou confirmações são perdidos."
+  wrong:
+    a: "Retransmissões são um problema da camada de transporte."
+    b: "Impediria a conexão por completo."
+    d: "Não é uma causa."

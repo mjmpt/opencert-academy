@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: es
+scenario: "Los datos de seguridad de firewalls, AWS, Microsoft 365 y servidores locales deben reunirse en un solo lugar para correlacionarlos y buscar amenazas."
+question: "¿Qué capacidad de Sentinel trae esos datos?"
+options:
+  - { id: a, text: "Playbooks" }
+  - { id: b, text: "Workbooks" }
+  - { id: c, text: "Conectores de datos" }
+  - { id: d, text: "Directivas de retención" }
+explanation:
+  correct: "Los conectores de datos ingieren datos de fuentes de Microsoft y de terceros en Sentinel."
+  wrong:
+    a: "Responden a incidentes."
+    b: "Visualizan datos."
+    d: "Ciclo de vida de datos en Purview."

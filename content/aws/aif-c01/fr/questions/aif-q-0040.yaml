@@ -1,0 +1,16 @@
+id: aif-q-0040
+exam: aif-c01
+lang: fr
+scenario: "Un modèle de traitement de documents met jusqu'à 8 minutes par gros fichier numérisé. Les demandes arrivent tout au long de la journée, et les appelants peuvent récupérer les résultats plus tard depuis Amazon S3."
+question: "Quelle option d'inférence SageMaker AI convient le mieux ?"
+options:
+  - { id: a, text: "Inférence en temps réel" }
+  - { id: b, text: "Inférence par lots (batch transform)" }
+  - { id: c, text: "Inférence sans serveur (serverless)" }
+  - { id: d, text: "Inférence asynchrone" }
+explanation:
+  correct: "L'inférence asynchrone met les demandes en file d'attente, gère les charges utiles volumineuses et les longs temps de traitement, puis écrit les résultats dans Amazon S3 pour une récupération ultérieure."
+  wrong:
+    a: "Les points de terminaison en temps réel conviennent aux réponses à faible latence, pas aux demandes qui prennent plusieurs minutes."
+    b: "La transformation par lots score un jeu de données complet en un seul travail, et non des demandes individuelles qui arrivent au fil de la journée."
+    c: "L'inférence sans serveur convient aux demandes courtes et intermittentes. Les traitements longs et les charges utiles volumineuses relèvent mieux de l'inférence asynchrone."

@@ -1,0 +1,16 @@
+id: aif-q-0035
+exam: aif-c01
+lang: zh-hans
+scenario: "一个 AI 代理可以通过内部 API 更新理赔状态。安全团队希望它仅使用其所服务用户的权限范围进行操作，并使用可审计的凭证。"
+question: "哪项 AWS 功能解决了代理身份及其对工具的访问问题？"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "SageMaker Batch Transform" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AgentCore Identity 管理代理的身份和凭证，以及它们对工具和服务的访问权限。"
+  wrong:
+    b: "Translate 是一项语言服务。"
+    c: "这用于运行离线推理。"
+    d: "Artifact 用于提供合规性文档。"

@@ -1,0 +1,16 @@
+id: netp-q-0032
+exam: netplus
+lang: de
+scenario: "Ein internes Netzwerk benötigt private IPv4-Adressen, die im Internet nicht geroutet werden."
+question: "Welcher Bereich ist privat?"
+options:
+  - { id: a, text: "172.32.0.0/16" }
+  - { id: b, text: "10.0.0.0/8" }
+  - { id: c, text: "100.100.0.0/16" }
+  - { id: d, text: "8.8.8.0/24" }
+explanation:
+  correct: "Private Bereiche nach RFC 1918 sind 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16."
+  wrong:
+    a: "Außerhalb von 172.16.0.0/12."
+    c: "Der gemeinsame Adressraum 100.64.0.0/10 ist für Netzbetreiber vorgesehen."
+    d: "Öffentlich."

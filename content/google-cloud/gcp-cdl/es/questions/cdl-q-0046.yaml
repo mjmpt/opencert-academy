@@ -1,0 +1,16 @@
+id: cdl-q-0046
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa mantiene su ERP en su propio centro de datos y ejecuta nueva analítica en Google Cloud, con una conexión privada entre ambos."
+question: "¿Qué arquitectura de nube es esta?"
+options:
+  - { id: a, text: "Solo nube privada" }
+  - { id: b, text: "Multinube" }
+  - { id: c, text: "Software como servicio" }
+  - { id: d, text: "Nube híbrida" }
+explanation:
+  correct: "La nube híbrida combina infraestructura propia o privada con nube pública, conectadas para que funcionen juntas."
+  wrong:
+    a: "La analítica también se ejecuta en una nube pública."
+    b: "Multinube significa dos o más proveedores de nube pública."
+    c: "SaaS es un modelo de servicio, no una arquitectura de despliegue."

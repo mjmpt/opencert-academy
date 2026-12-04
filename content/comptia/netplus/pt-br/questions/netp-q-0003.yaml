@@ -1,0 +1,16 @@
+id: netp-q-0003
+exam: netplus
+lang: pt-br
+scenario: "Uma captura mostra pacotes SYN, SYN-ACK e ACK antes de qualquer dado ser enviado."
+question: "O que essa sequência representa?"
+options:
+  - { id: a, text: "Início de uma sessão UDP" }
+  - { id: b, text: "Uma requisição e uma resposta ARP" }
+  - { id: c, text: "Uma troca de certificados TLS" }
+  - { id: d, text: "O handshake de três vias do TCP" }
+explanation:
+  correct: "O TCP estabelece uma conexão com SYN, SYN-ACK e ACK antes de enviar dados."
+  wrong:
+    a: "O UDP não tem handshake."
+    b: "O ARP não usa flags SYN."
+    c: "O TLS roda depois que o TCP está estabelecido."

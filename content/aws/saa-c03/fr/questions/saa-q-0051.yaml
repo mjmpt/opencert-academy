@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: fr
+scenario: "Les utilisateurs d'une application mobile doivent s'inscrire, se connecter et recevoir des identifiants AWS temporaires pour envoyer des photos vers S3."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Des utilisateurs IAM par client" }
+  - { id: b, text: "Groupes d'utilisateurs et groupes d'identités Amazon Cognito" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "AWS Directory Service uniquement" }
+explanation:
+  correct: "Cognito fournit la connexion applicative et des informations d'identification temporaires."
+  wrong:
+    a: "Ne passe pas à l'échelle et n'est pas prévu pour les utilisateurs d'une application."
+    c: "Gestion de comptes."
+    d: "Annuaires d'entreprise."

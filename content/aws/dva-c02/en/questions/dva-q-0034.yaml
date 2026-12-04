@@ -1,0 +1,31 @@
+id: dva-q-0034
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Lambda function role has kms:Decrypt in its IAM policy, but decryption with a customer managed key fails with AccessDenied."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The key policy does not allow the account or the role to use the key" }
+  - { id: b, text: "The function timeout is too short" }
+  - { id: c, text: "The key has automatic rotation enabled" }
+  - { id: d, text: "The ciphertext was made with an older key version" }
+answer: [a]
+explanation:
+  correct: "KMS keys are protected by key policies. IAM policies only work if the key policy allows the account (or the role) to use them."
+  wrong:
+    b: "Would cause timeouts, not AccessDenied."
+    c: "Rotation does not block decryption."
+    d: "KMS keeps old key material to decrypt."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-11-24
+    expect: ["key policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

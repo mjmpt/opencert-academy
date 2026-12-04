@@ -1,0 +1,16 @@
+id: dva-q-0015
+exam: dva-c02
+lang: zh-hans
+scenario: "一个函数消费 Kinesis 流。一条格式错误的记录导致函数失败，并且分片停止推进进度。"
+question: "哪项事件源映射设置最有用？"
+options:
+  - { id: a, text: "增加批处理窗口" }
+  - { id: b, text: "启用出错时二分批次 (bisect batch on error)、设置最大重试次数以及失败时目标 (on-failure destination)" }
+  - { id: c, text: "将流切换到按需模式" }
+  - { id: d, text: "禁用增强型扇出" }
+explanation:
+  correct: "二分批次可拆分批次以隔离错误记录，重试限制可阻止无限重试，目标则会保留被跳过内容的记录。"
+  wrong:
+    a: "等待时间更长，但仍重试相同的失败记录。"
+    c: "更改容量，而不是错误处理。"
+    d: "与失败记录无关。"

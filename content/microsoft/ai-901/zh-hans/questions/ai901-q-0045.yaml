@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: zh-hans
+scenario: "一家保险公司希望从上传的 PDF 中提取发票总额、理赔编号和日期，并录入其系统。"
+question: "这属于哪种工作负载？"
+options:
+  - { id: a, text: "信息提取" }
+  - { id: b, text: "图像生成" }
+  - { id: c, text: "语音合成" }
+  - { id: d, text: "仅智能体 AI" }
+explanation:
+  correct: "提取将非结构化文档转换为结构化字段。"
+  wrong:
+    b: "创建图像。"
+    c: "生成音频。"
+    d: "提取不需要它。"

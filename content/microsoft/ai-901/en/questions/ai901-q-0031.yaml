@@ -1,0 +1,31 @@
+id: ai901-q-0031
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A recruiting assistant ranks candidates. Testing shows it ranks women lower for engineering roles with similar qualifications."
+question: "Which responsible AI principle is most affected?"
+options:
+  - { id: a, text: "Transparency" }
+  - { id: b, text: "Fairness" }
+  - { id: c, text: "Inclusiveness" }
+  - { id: d, text: "Reliability and safety" }
+answer: [b]
+explanation:
+  correct: "Treating similar people differently by group is a fairness issue."
+  wrong:
+    a: "About understanding the system."
+    c: "About usability for all people."
+    d: "About correct and safe operation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["responsible ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

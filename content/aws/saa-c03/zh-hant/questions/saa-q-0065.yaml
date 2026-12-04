@@ -1,0 +1,16 @@
+id: saa-q-0065
+exam: saa-c03
+lang: zh-hant
+scenario: "一個以 DynamoDB 為後端的應用程式需要針對熱門項目提供微秒級的讀取延遲。"
+question: "哪一項服務最符合需求？"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "Aurora 複本" }
+  - { id: c, text: "S3 Select" }
+  - { id: d, text: "Athena" }
+explanation:
+  correct: "DAX 是專為 DynamoDB 設計的記憶體內快取。"
+  wrong:
+    b: "關聯式資料庫。"
+    c: "物件查詢。"
+    d: "分析服務。"

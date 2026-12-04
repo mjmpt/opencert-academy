@@ -1,0 +1,16 @@
+id: cissp-q-0104
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen muss nach dem Ausfall eines Standorts innerhalb von Minuten wieder betriebsbereit sein."
+question: "Welcher Ausweichstandort passt dazu?"
+options:
+  - { id: a, text: "Cold Site" }
+  - { id: b, text: "Warm Site" }
+  - { id: c, text: "Hot Site" }
+  - { id: d, text: "Gegenseitige Vereinbarung (Reciprocal Agreement)" }
+explanation:
+  correct: "Eine Hot Site ist vollständig mit aktuellen Daten ausgestattet und ermöglicht eine sehr kurze Wiederherstellung."
+  wrong:
+    a: "Dauert Tage oder Wochen."
+    b: "Dauert Stunden bis Tage."
+    d: "Schwer durchzusetzen und selten sofort verfügbar."

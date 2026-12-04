@@ -1,0 +1,16 @@
+id: cissp-q-0096
+exam: isc2-cissp
+lang: de
+scenario: "Nach der Wiederherstellung patcht das Team die ausgenutzte Schwachstelle und ändert den Prozess, der dazu führte, dass sie ungepatcht blieb."
+question: "Welcher Schritt ist das?"
+options:
+  - { id: a, text: "Erkennung" }
+  - { id: b, text: "Berichterstattung" }
+  - { id: c, text: "Behebung (Remediation)" }
+  - { id: d, text: "Eindämmung von Schäden (Mitigation)" }
+explanation:
+  correct: "Remediation beseitigt Ursachen, sodass sich der Vorfall nicht wiederholt."
+  wrong:
+    a: "Bereits erfolgt."
+    b: "Kommunikation, keine Behebung."
+    d: "Mitigation begrenzt laufenden Schaden."

@@ -1,0 +1,31 @@
+id: jn-q-0015
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants a known-good configuration stored on the device that can be restored quickly if a change breaks access."
+question: "What should it save?"
+options:
+  - { id: a, text: "A traceoptions file" }
+  - { id: b, text: "A configuration group" }
+  - { id: c, text: "A rescue configuration" }
+  - { id: d, text: "A login class" }
+answer: [c]
+explanation:
+  correct: "The rescue configuration is saved with request system configuration rescue save and restored with rollback rescue."
+  wrong:
+    a: "That is debug output."
+    b: "Groups are part of the configuration."
+    d: "That defines permissions."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-rescue-configuration.html
+    title: "Rescue configuration (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["rescue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

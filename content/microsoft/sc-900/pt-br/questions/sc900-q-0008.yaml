@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: pt-br
+scenario: "Uma empresa mantém o Active Directory local, mas quer que os usuários entrem no Microsoft 365 com a mesma senha, com o logon tratado na nuvem e a configuração mais simples."
+question: "Qual opção de identidade híbrida serve?"
+options:
+  - { id: a, text: "Autenticação de passagem" }
+  - { id: b, text: "Federação com AD FS" }
+  - { id: c, text: "Contas de convidado" }
+  - { id: d, text: "Sincronização de hash de senha" }
+explanation:
+  correct: "A sincronização de hash de senha sincroniza um hash do hash da senha, então a autenticação acontece no Microsoft Entra ID com o mínimo de infraestrutura."
+  wrong:
+    a: "A validação acontece no local, por agentes."
+    b: "Mais infraestrutura; o logon acontece no local."
+    c: "Servem para usuários externos."

@@ -1,0 +1,16 @@
+id: cc-q-0062
+exam: isc2-cc
+lang: ja
+scenario: "ある文書には「すべてのリモートアクセスでは多要素認証 (MFA) を使用しなければならない」と記載されており、CEO の署名があります。"
+question: "この文書はどの種類の文書ですか。"
+options:
+  - { id: a, text: "手順 (Procedure)" }
+  - { id: b, text: "ガイドライン (Guideline)" }
+  - { id: c, text: "ポリシー (Policy)" }
+  - { id: d, text: "ベースライン (Baseline)" }
+explanation:
+  correct: "ポリシーは、経営層によって承認される上位の必須方針を示す文書です。"
+  wrong:
+    a: "手順であれば具体的な作業ステップが示されます。"
+    b: "ガイドラインであれば任意 (推奨) の内容になります。"
+    d: "ベースラインであれば具体的な設定値の一覧が示されます。"

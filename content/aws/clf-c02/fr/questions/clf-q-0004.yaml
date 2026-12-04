@@ -1,0 +1,16 @@
+id: clf-q-0004
+exam: clf-c02
+lang: fr
+scenario: "Après une revue, une équipe décide de déployer de petits changements plusieurs fois par jour, via un pipeline automatisé, avec un moyen rapide d'annuler chacun d'eux."
+question: "À quel pilier du Well-Architected Framework d'AWS cette pratique appartient-elle ?"
+options:
+  - { id: a, text: "Efficacité des performances" }
+  - { id: b, text: "Durabilité" }
+  - { id: c, text: "Optimisation des coûts" }
+  - { id: d, text: "Excellence opérationnelle" }
+explanation:
+  correct: "Les changements petits, fréquents et réversibles, ainsi que les opérations automatisées, sont des pratiques centrales du pilier excellence opérationnelle."
+  wrong:
+    a: "L'efficacité des performances consiste à bien choisir et utiliser les ressources quand la demande évolue."
+    b: "La durabilité consiste à réduire l'impact environnemental."
+    c: "L'optimisation des coûts consiste à éviter les dépenses inutiles."

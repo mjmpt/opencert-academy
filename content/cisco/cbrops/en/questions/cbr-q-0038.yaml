@@ -1,0 +1,31 @@
+id: cbr-q-0038
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Proxy logs show a laptop connecting to the same new domain every 60 seconds, with small requests and responses, all night."
+question: "What does this pattern suggest?"
+options:
+  - { id: a, text: "Command and control beaconing" }
+  - { id: b, text: "A software update download" }
+  - { id: c, text: "A SYN flood" }
+  - { id: d, text: "SQL injection" }
+answer: [a]
+explanation:
+  correct: "Regular small connections to a rare or new domain are typical of malware checking in with its C2 server."
+  wrong:
+    b: "Updates are not a steady stream of tiny requests all night."
+    c: "That is many half-open connections to a victim."
+    d: "That is an attack against a web application."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0011/
+    title: "Command and Control, tactic TA0011 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["command and control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

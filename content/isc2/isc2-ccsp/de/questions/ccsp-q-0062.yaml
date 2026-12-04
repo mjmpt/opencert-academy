@@ -1,0 +1,16 @@
+id: ccsp-q-0062
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Ingenieur speicherte Protokolle auf dem lokalen Datenträger einer Instanz. Nachdem die Instanz gestoppt und auf neuer Hardware gestartet wurde, waren die Protokolle verschwunden."
+question: "Welcher Speichertyp wurde verwendet?"
+options:
+  - { id: a, text: "Objektspeicher" }
+  - { id: b, text: "Block-Volume" }
+  - { id: c, text: "Dateifreigabe" }
+  - { id: d, text: "Flüchtiger Instanzspeicher (Ephemeral Instance Storage)" }
+explanation:
+  correct: "Flüchtiger Speicher ist an den Host gebunden und geht verloren, wenn die Instanz verschoben oder gestoppt wird."
+  wrong:
+    a: "Dauerhaft und unabhängig von Instanzen."
+    b: "Bleibt unabhängig von der Instanz erhalten."
+    c: "Bleibt unabhängig von der Instanz erhalten."

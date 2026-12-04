@@ -1,0 +1,16 @@
+id: cissp-q-0048
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个政府机构存储的数据须保持机密 25 年。"
+question: "它现在应当规划什么？"
+options:
+  - { id: a, text: "为提高速度而使用更短的密钥" }
+  - { id: b, text: "只改用对称加密" }
+  - { id: c, text: "从归档数据中移除所有加密" }
+  - { id: d, text: "迁移到抗量子算法，例如 ML-KEM" }
+explanation:
+  correct: "今天被截获的数据，未来的量子计算机可能将其解密。NIST 的后量子标准可以保护长期需要保密的数据。"
+  wrong:
+    a: "这会削弱保护。"
+    b: "密钥交换仍然需要公钥方法。"
+    c: "这会暴露数据。"

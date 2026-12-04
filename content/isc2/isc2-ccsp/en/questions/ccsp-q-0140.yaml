@@ -1,0 +1,31 @@
+id: ccsp-q-0140
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company receives an eDiscovery request for documents stored in several SaaS applications."
+question: "What should the company have ensured beforehand?"
+options:
+  - { id: a, text: "The applications and contracts support search, preservation and export of data with metadata" }
+  - { id: b, text: "Everything is deleted after 30 days" }
+  - { id: c, text: "Only paper copies are kept" }
+  - { id: d, text: "The provider handles legal requests alone" }
+answer: [a]
+explanation:
+  correct: "Cloud eDiscovery depends on tools and contract terms that let the customer find, hold and export data."
+  wrong:
+    b: "May break legal duties."
+    c: "Impractical."
+    d: "The customer remains the responsible party."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

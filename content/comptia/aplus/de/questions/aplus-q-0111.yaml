@@ -1,0 +1,16 @@
+id: aplus-q-0111
+exam: aplus
+lang: de
+scenario: "Eine neue 4-TB-Festplatte soll Windows auf einem UEFI-System aufnehmen."
+question: "Welcher Partitionsstil sollte verwendet werden?"
+options:
+  - { id: a, text: "MBR" }
+  - { id: b, text: "FAT32" }
+  - { id: c, text: "APFS" }
+  - { id: d, text: "GPT" }
+explanation:
+  correct: "GPT ist für UEFI-Boot erforderlich und unterstützt große Festplatten."
+  wrong:
+    a: "Auf 2 TB und Legacy-Boot beschränkt."
+    b: "Ein Dateisystem."
+    c: "macOS-Dateisystem."

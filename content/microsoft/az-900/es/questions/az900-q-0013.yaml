@@ -1,0 +1,24 @@
+id: az900-q-0013
+exam: az-900
+lang: es
+scenario: >
+  Una asesoría debe conservar durante siete años los archivos de auditorías
+  cerradas. Nadie los lee salvo que los pida la administración tributaria, y la
+  asesoría tiene varios días para responder. Quiere el menor coste de
+  almacenamiento.
+question: >
+  ¿Qué nivel de acceso de blobs encaja?
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Cool" }
+  - { id: c, text: "Cold" }
+  - { id: d, text: "Archive" }
+explanation:
+  correct: >
+    El nivel archive tiene el menor coste de almacenamiento y es adecuado para datos
+    que se guardan mucho tiempo y se leen poco. Leer un blob archivado exige
+    rehidratarlo, lo que puede tardar horas, y la asesoría puede esperar días.
+  wrong:
+    a: "Hot tiene el mayor coste de almacenamiento y es para datos que se leen a menudo."
+    b: "Cool es más barato que hot, pero cuesta más almacenar que archive. Es para datos que se leen de vez en cuando."
+    c: "Cold cuesta más almacenar que archive. Es para datos poco leídos que deben seguir en línea."

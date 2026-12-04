@@ -1,0 +1,31 @@
+id: cbr-q-0109
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CVSS vector for a flaw shows that an attacker can exploit it remotely over the internet without any account."
+question: "Which values describe this?"
+options:
+  - { id: a, text: "Attack vector Local, privileges required High" }
+  - { id: b, text: "Attack vector Network, privileges required None" }
+  - { id: c, text: "Attack vector Physical, user interaction Required" }
+  - { id: d, text: "Attack complexity High, scope Unchanged" }
+answer: [b]
+explanation:
+  correct: "AV:N means exploitable over the network; PR:N means no privileges are needed."
+  wrong:
+    a: "The opposite."
+    c: "Needs physical access."
+    d: "Does not describe remote, no-account access."
+sources:
+  - url: https://www.first.org/cvss/v4.0/specification-document
+    title: "CVSS v4.0 specification (FIRST)"
+    checked: 2026-11-25
+    expect: ["attack vector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

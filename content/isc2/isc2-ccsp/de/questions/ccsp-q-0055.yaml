@@ -1,0 +1,16 @@
+id: ccsp-q-0055
+exam: isc2-ccsp
+lang: de
+scenario: "Zwei SaaS-Anbieter sind im CSA-STAR-Register gelistet. Einer hat eine Selbstbewertung veröffentlicht, der andere besitzt eine Zertifizierung durch einen Dritten."
+question: "Worin liegt der wesentliche Unterschied bei der Prüfungssicherheit?"
+options:
+  - { id: a, text: "Die Selbstbewertung ist aussagekräftiger, weil sie detaillierter ist" }
+  - { id: b, text: "Es gibt keinen Unterschied" }
+  - { id: c, text: "Der Eintrag durch einen Dritten wurde von einem unabhängigen Prüfer bewertet, was höhere Prüfungssicherheit bietet" }
+  - { id: d, text: "Selbstbewertungen gelten nur für IaaS-Anbieter" }
+explanation:
+  correct: "STAR Level 1 ist eine Selbstbewertung; Level 2 ergänzt ein unabhängiges Audit oder eine Zertifizierung durch Dritte."
+  wrong:
+    a: "Detailtiefe ersetzt keine Unabhängigkeit."
+    b: "Unabhängigkeit verändert das Maß an Prüfungssicherheit."
+    d: "Jede Anbieterkategorie kann eine einreichen."

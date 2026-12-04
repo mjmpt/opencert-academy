@@ -1,0 +1,16 @@
+id: aif-q-0080
+exam: aif-c01
+lang: ja
+scenario: "ある企業は、Amazon Bedrock上で自社データを用いて基盤モデルをファインチューニングし、それをもとにアプリケーションを構築しました。ガバナンスチームはGenerative AI Security Scoping Matrixを使用してこれを分類しています。"
+question: "どのスコープが適用されますか。"
+options:
+  - { id: a, text: "コンシューマーアプリ (Consumer app)" }
+  - { id: b, text: "ファインチューニング済みモデル (Fine-tuned models)" }
+  - { id: c, text: "エンタープライズアプリ (Enterprise app)" }
+  - { id: d, text: "自社トレーニングモデル (Self-trained models)" }
+explanation:
+  correct: "既存のFMを自社データでカスタマイズすると、ソリューションは「Fine-tuned models」スコープに分類され、トレーニングデータとカスタムモデルに対する責任が追加されます。"
+  wrong:
+    a: "パブリックな生成AIサービスを利用するケースに該当します。"
+    c: "生成AI機能を備えたサードパーティ製のビジネスアプリに該当します。"
+    d: "モデルをゼロからトレーニングするケースに該当します。"

@@ -1,0 +1,31 @@
+id: az900-q-0135
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team adopts a model that never trusts a request just because it comes from the internal network."
+question: "Which model is this?"
+options:
+  - { id: a, text: "Defense in depth only" }
+  - { id: b, text: "Perimeter security" }
+  - { id: c, text: "Zero Trust" }
+  - { id: d, text: "Shared responsibility" }
+answer: [c]
+explanation:
+  correct: "Zero Trust verifies every request explicitly instead of trusting the network location."
+  wrong:
+    a: "Layers, not this specific principle."
+    b: "Trusts the inside."
+    d: "Splits duties with the provider."
+sources:
+  - url: https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview
+    title: "What is Zero Trust? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["verify explicitly"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

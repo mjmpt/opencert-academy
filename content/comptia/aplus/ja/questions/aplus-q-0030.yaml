@@ -1,0 +1,16 @@
+id: aplus-q-0030
+exam: aplus
+lang: ja
+scenario: "新しいフロアのサブネット上のクライアントが、別サブネットにあるサーバーから DHCP アドレスを取得できません。"
+question: "何が不足していますか。"
+options:
+  - { id: a, text: "CNAME レコード" }
+  - { id: b, text: "クライアント上の静的ルート" }
+  - { id: c, text: "ルーター上の DHCP リレー (IP ヘルパー)" }
+  - { id: d, text: "MX レコード" }
+explanation:
+  correct: "DHCP ブロードキャストは、リレーされない限りルーターを越えることができません。"
+  wrong:
+    a: "DNS のエイリアスです。"
+    b: "不要です。"
+    d: "メール用です。"

@@ -1,0 +1,16 @@
+id: clf-q-0037
+exam: clf-c02
+lang: ko
+scenario: "한 회사는 도메인 이름을 등록하고, DNS 레코드를 호스팅하며, 기본 사이트가 상태 확인에 실패하면 사용자를 백업 사이트로 보내려고 합니다."
+question: "이 세 가지를 모두 수행하는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: "Route 53은 도메인 등록, DNS 라우팅, 상태 확인을 제공하며, 여기에는 백업 엔드포인트로의 장애 조치 라우팅도 포함됩니다."
+  wrong:
+    a: "CloudFront는 CDN이며, 도메인을 등록하지 않습니다."
+    b: "Global Accelerator는 고정 IP를 제공하고 AWS 네트워크를 통해 라우팅하지만, DNS를 호스팅하거나 도메인을 등록하지 않습니다."
+    d: "로드 밸런서는 한 리전 안에서 트래픽을 분산하며, 도메인을 등록하지 않습니다."

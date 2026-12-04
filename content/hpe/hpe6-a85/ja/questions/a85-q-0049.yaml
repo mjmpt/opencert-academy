@@ -1,0 +1,16 @@
+id: a85-q-0049
+exam: hpe6-a85
+lang: ja
+scenario: "アクセススイッチのコアへのLAGがダウンのままです。両側ともLACP passiveに設定されています。"
+question: "何が直しますか。"
+options:
+  - { id: a, text: "ネイティブVLANを変更する" }
+  - { id: b, text: "スパニングツリーを無効にする" }
+  - { id: c, text: "少なくとも片側をLACP activeにする" }
+  - { id: d, text: "VLANを追加する" }
+explanation:
+  correct: "passiveのポートは応答するだけです。どちらか一方がLACPの交渉を始めなければなりません。"
+  wrong:
+    a: "ネゴシエーションとは関係ありません。"
+    b: "危険で、関係もありません。"
+    d: "関係ありません。"

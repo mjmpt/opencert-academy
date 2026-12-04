@@ -1,0 +1,16 @@
+id: ccsp-q-0136
+exam: isc2-ccsp
+lang: de
+scenario: "Protokolle von Cloud-Anbieter, Firewalls und Endpunkten werden getrennt gespeichert. Ein langsamer Angriff über alle drei Quellen hinweg blieb unbemerkt."
+question: "Welche Fähigkeit würde helfen, ihn zu erkennen?"
+options:
+  - { id: a, text: "Mehr Speicherplatz pro Protokollquelle" }
+  - { id: b, text: "Löschen von Endpunktprotokollen" }
+  - { id: c, text: "Getrennte Wochenberichte pro Quelle" }
+  - { id: d, text: "Ein SIEM, das Protokolle zentralisiert und Ereignisse über alle Quellen hinweg korreliert" }
+explanation:
+  correct: "Die Korrelation über mehrere Quellen hinweg deckt mehrstufige Angriffe auf, die einzelne Quellen übersehen."
+  wrong:
+    a: "Mehr Volumen verknüpft keine Ereignisse miteinander."
+    b: "Vernichtet Beweismittel."
+    c: "Keine Korrelation."

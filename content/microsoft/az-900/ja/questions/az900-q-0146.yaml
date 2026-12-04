@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: ja
+scenario: "規制当局から、Azure SQL、SharePoint、S3バケットなどにまたがって顧客の個人データがどこに保存されているかを尋ねられました。"
+question: "そのデータの検出と分類に役立つサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Purviewは、Azure、Microsoft 365、オンプレミス、および他のクラウドにわたるデータをスキャンして分類します。"
+  wrong:
+    a: "データの内容ではなくリソース設定を対象とします。"
+    b: "構成に関するアドバイスです。"
+    c: "テレメトリです。"

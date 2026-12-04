@@ -1,0 +1,16 @@
+id: saa-q-0018
+exam: saa-c03
+lang: zh-hans
+scenario: "一个生产 RDS 数据库必须在可用区发生故障时保持可用，并实现自动故障转移且零数据丢失。"
+question: "应该启用什么？"
+options:
+  - { id: a, text: "同一可用区中的只读副本" }
+  - { id: b, text: "仅启用自动备份" }
+  - { id: c, text: "RDS 多可用区（Multi-AZ）部署" }
+  - { id: d, text: "更大的实例规格" }
+explanation:
+  correct: "多可用区部署会在另一个可用区中维护同步备用实例并自动执行故障转移。"
+  wrong:
+    a: "同一可用区无法抵御可用区故障。"
+    b: "从备份恢复需要时间且会丢失近期数据。"
+    d: "增大规格并不会增加冗余。"

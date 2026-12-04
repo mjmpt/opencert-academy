@@ -1,0 +1,16 @@
+id: clf-q-0022
+exam: clf-c02
+lang: ko
+scenario: "보안 팀은 CloudTrail 이벤트, VPC 흐름 로그, DNS 로그를 분석하고, 인스턴스가 알려진 악성 IP 주소와 통신하면 알림을 보내는 서비스를 원합니다."
+question: "팀은 어떤 서비스를 켜야 합니까?"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon GuardDuty" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Firewall Manager" }
+explanation:
+  correct: "GuardDuty는 이러한 로그 소스를 분석하고 의심스러운 활동에 대한 발견 사항을 생성하는 위협 탐지 서비스입니다."
+  wrong:
+    a: "Config는 구성 변경과 규칙 준수를 추적합니다."
+    c: "Artifact는 규정 준수 문서를 제공합니다."
+    d: "Firewall Manager는 여러 계정에 걸쳐 방화벽 규칙을 관리합니다. 위협을 찾기 위해 로그를 분석하지는 않습니다."

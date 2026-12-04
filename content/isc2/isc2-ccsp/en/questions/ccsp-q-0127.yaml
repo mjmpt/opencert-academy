@@ -1,0 +1,31 @@
+id: ccsp-q-0127
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an outage, an engineer changes a firewall rule without approval to restore service."
+question: "What should the change management process require?"
+options:
+  - { id: a, text: "Nothing, since service came back" }
+  - { id: b, text: "Reverse the fix immediately" }
+  - { id: c, text: "Discipline the engineer" }
+  - { id: d, text: "Record it as an emergency change and review and approve it after the fact" }
+answer: [d]
+explanation:
+  correct: "Emergency change procedures allow fast action but still require documentation and retrospective review."
+  wrong:
+    a: "Leaves the change unreviewed."
+    b: "Would cause the outage again."
+    c: "The emergency process allows this."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

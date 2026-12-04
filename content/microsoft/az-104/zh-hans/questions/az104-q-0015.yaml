@@ -1,0 +1,16 @@
+id: az104-q-0015
+exam: az-104
+lang: zh-hans
+scenario: "管理员重新生成了存储账户的 key1。"
+question: "使用 key1 签名的 SAS 令牌会发生什么？"
+options:
+  - { id: a, text: "它们会停止工作" }
+  - { id: b, text: "它们会一直有效，直到过期" }
+  - { id: c, text: "它们会自动用 key2 重新签名" }
+  - { id: d, text: "只会移除写入权限" }
+explanation:
+  correct: "用某个密钥签名的 SAS 令牌在该密钥重新生成时会失效。"
+  wrong:
+    b: "重新生成签名密钥会使它们失效。"
+    c: "不会自动重新签名。"
+    d: "通过它们进行的所有访问都会停止。"

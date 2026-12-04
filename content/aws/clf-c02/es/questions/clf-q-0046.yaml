@@ -1,0 +1,21 @@
+id: clf-q-0046
+exam: clf-c02
+lang: es
+scenario: >
+  Un trabajo de renderizado procesa fotogramas en piezas pequeñas y puede reiniciar cualquier
+  pieza interrumpida. El estudio quiere el menor costo de cómputo.
+question: >
+  ¿Qué opción de compra de EC2 encaja?
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: >
+    Las Spot Instances usan capacidad sobrante con gran descuento. AWS puede recuperarlas, lo que
+    no es problema para un trabajo que tolera interrupciones.
+  wrong:
+    b: "On-Demand funciona pero cuesta más que Spot para trabajo interrumpible."
+    c: "Las Dedicated Instances añaden aislamiento y cuestan más."
+    d: "Las Capacity Reservations garantizan capacidad a precio On-Demand."

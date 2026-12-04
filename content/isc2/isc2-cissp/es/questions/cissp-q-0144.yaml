@@ -1,0 +1,16 @@
+id: cissp-q-0144
+exam: isc2-cissp
+lang: es
+scenario: "Una firma de consultoría debe impedir que un analista que ha visto los planes confidenciales de un banco acceda a los archivos de un banco competidor."
+question: "¿Qué modelo de seguridad encaja con esta necesidad?"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Brewer-Nash (muro chino)" }
+  - { id: c, text: "Biba" }
+  - { id: d, text: "Take-Grant" }
+explanation:
+  correct: "Brewer-Nash cambia el acceso de forma dinámica según lo que un usuario ya ha accedido, para evitar conflictos de interés."
+  wrong:
+    a: "Se centra en los niveles de autorización."
+    c: "Se centra en los niveles de integridad."
+    d: "Trata de la transferencia de derechos."

@@ -1,0 +1,16 @@
+id: clf-q-0032
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise de jeux a besoin d'une base de données pour les sessions des joueurs, avec des réponses en quelques millisecondes à n'importe quelle échelle et sans serveurs à dimensionner."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon RDS for MySQL" }
+  - { id: b, text: "Amazon DynamoDB" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "Amazon Neptune" }
+explanation:
+  correct: "DynamoDB est une base NoSQL serverless clé-valeur et documentaire, avec une performance de l'ordre de la milliseconde à n'importe quelle échelle."
+  wrong:
+    a: "RDS est relationnel et nécessite de dimensionner des instances."
+    c: "Redshift est un entrepôt de données pour l'analytique, pas pour la consultation de sessions."
+    d: "Neptune est une base de données orientée graphe."

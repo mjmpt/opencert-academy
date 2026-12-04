@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: fr
+scenario: "Après une campagne d'hameçonnage, l'analyste doit retrouver chaque boîte aux lettres qui contient encore un message portant un objet et un nom de pièce jointe précis."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Journaux d'activité Graph" }
+  - { id: c, text: "Chronologie de l'appareil" }
+  - { id: d, text: "La recherche de contenu (Content search) dans Microsoft Purview eDiscovery avec une requête par mot-clé" }
+explanation:
+  correct: "La recherche de contenu trouve les éléments dans les boîtes aux lettres et les sites selon des mots-clés et des conditions, et prend en charge les flux d'exportation ou de purge."
+  wrong:
+    a: "Enregistre les actions, pas le contenu des messages."
+    b: "Enregistre les requêtes à l'API Graph."
+    c: "Événements d'appareil."

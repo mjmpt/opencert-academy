@@ -1,0 +1,16 @@
+id: cdl-q-0023
+exam: gcp-cdl
+lang: fr
+scenario: "Un laboratoire de recherche a besoin d'accélérateurs spécialisés, de logiciels optimisés et d'options de consommation flexibles pour entraîner efficacement de grands modèles sur Google Cloud."
+question: "Comment Google Cloud appelle-t-il ce système intégré ?"
+options:
+  - { id: a, text: "AI Hypercomputer" }
+  - { id: b, text: "Security Command Center" }
+  - { id: c, text: "Cloud Interconnect" }
+  - { id: d, text: "DNS dynamique" }
+explanation:
+  correct: "AI Hypercomputer combine des GPU et des TPU, des logiciels ouverts optimisés et des modèles de consommation flexibles pour les charges de travail d'IA."
+  wrong:
+    b: "C'est un service de sécurité."
+    c: "C'est une solution de connectivité réseau."
+    d: "Cela n'a aucun rapport avec les charges de travail d'IA."

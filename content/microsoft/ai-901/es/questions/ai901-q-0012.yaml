@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: es
+scenario: "Un centro de atención necesita transcripciones escritas de las llamadas grabadas, con cada hablante identificado."
+question: "¿Qué capacidad encaja?"
+options:
+  - { id: a, text: "Texto a voz" }
+  - { id: b, text: "Análisis de imágenes" }
+  - { id: c, text: "Extracción de frases clave" }
+  - { id: d, text: "Voz a texto con diarización" }
+explanation:
+  correct: "El reconocimiento de voz transcribe el audio y la diarización separa a los hablantes."
+  wrong:
+    a: "Convierte texto en audio."
+    b: "Trabaja con imágenes."
+    c: "Trabaja con texto que ya existe."

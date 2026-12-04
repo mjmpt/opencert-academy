@@ -1,0 +1,16 @@
+id: ccsp-q-0036
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家公司担心外国主管机关可能会强制其 SaaS 提供商披露所存储的数据。"
+question: "哪项技术措施能最大程度降低实际影响？"
+options:
+  - { id: a, text: "更长的保留期限" }
+  - { id: b, text: "由客户在提供商之外自行持有的加密密钥" }
+  - { id: c, text: "更高额度的 SLA 赔付" }
+  - { id: d, text: "更多云提供商认证" }
+explanation:
+  correct: "在没有客户密钥的情况下披露的数据是不可读的。"
+  wrong:
+    a: "会增加数据暴露面。"
+    c: "属于财务补偿，而非防护措施。"
+    d: "无法阻止强制披露。"

@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: de
+scenario: "Ein Kiosk in einem Museum soll gesprochene Fragen schnell und mit natürlichem Sprecherwechsel beantworten."
+question: "Welche Option passt am besten?"
+options:
+  - { id: a, text: "OCR auf Fotos von Besuchern" }
+  - { id: b, text: "Ein Bildgenerierungsmodell" }
+  - { id: c, text: "Ein audiofähiges multimodales Modell, das in Foundry bereitgestellt ist" }
+  - { id: d, text: "Schlüsselbegriffsextraktion" }
+explanation:
+  correct: "Audiofähige Modelle akzeptieren gesprochene Prompts direkt und reduzieren die Latenz."
+  wrong:
+    a: "Nicht relevant."
+    b: "Nicht relevant."
+    d: "Nur für Text."

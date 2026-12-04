@@ -1,0 +1,16 @@
+id: ccna-q-0011
+exam: ccna-v2
+lang: ja
+scenario: "ある会社が、自宅勤務用の SSID で共有の WPA2 パスフレーズを変更し、オフラインでのパスワード推測に対する保護を求めています。"
+question: "個人向けモードで、これを実現する選択肢はどれですか。"
+options:
+  - { id: a, text: "SAE を使う WPA3-Personal" }
+  - { id: b, text: "より長い鍵を使う WEP" }
+  - { id: c, text: "TKIP を使う WPA" }
+  - { id: d, text: "キャプティブポータル付きの Open ネットワーク" }
+explanation:
+  correct: "WPA3-Personal は Simultaneous Authentication of Equals (SAE) を使います。これはオフラインの辞書攻撃に強いです。"
+  wrong:
+    b: "WEP は破られています。"
+    c: "TKIP は非推奨です。"
+    d: "これは暗号化を提供しません。"

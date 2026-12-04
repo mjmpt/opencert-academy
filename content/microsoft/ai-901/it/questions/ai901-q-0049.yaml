@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: it
+scenario: "Un job notturno invia 3.000 commenti ad Azure Language. Alcuni risultati tornano come errori."
+question: "Come deve gestirli il codice?"
+options:
+  - { id: a, text: "Controllare il risultato di ogni documento per gli errori, registrare o ripetere quei documenti" }
+  - { id: b, text: "Supporre che il batch sia fallito e scartare tutti i risultati" }
+  - { id: c, text: "Ignorare gli errori" }
+  - { id: d, text: "Inviare ogni commento dieci volte" }
+explanation:
+  correct: "Le chiamate in batch restituiscono un risultato per ogni documento, che va verificato."
+  wrong:
+    b: "Spreca risultati validi."
+    c: "Perde dati senza segnalarlo."
+    d: "Inutile e dispendioso."

@@ -1,0 +1,16 @@
+id: ccsp-q-0087
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名学员询问大型云服务提供商直接在服务器硬件上运行哪种类型的虚拟机监控程序（hypervisor）。"
+question: "正确答案是什么？"
+options:
+  - { id: a, text: "Type 1，裸机虚拟机监控程序" }
+  - { id: b, text: "Type 2，宿主型虚拟机监控程序" }
+  - { id: c, text: "仅使用模拟器" }
+  - { id: d, text: "容器运行时" }
+explanation:
+  correct: "Type 1 虚拟机监控程序直接运行在硬件之上，相比宿主型具有更小的攻击面和更高的性能。"
+  wrong:
+    b: "这类监控程序运行在宿主操作系统之上。"
+    c: "对于生产环境来说速度太慢。"
+    d: "容器并非虚拟机监控程序。"

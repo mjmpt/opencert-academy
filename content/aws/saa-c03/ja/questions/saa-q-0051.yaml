@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: ja
+scenario: "モバイルアプリのユーザーは、サインアップおよびサインインを行い、S3へ写真をアップロードするための一時的なAWS認証情報を受け取る必要があります。"
+question: "適したサービスはどれですか。"
+options:
+  - { id: a, text: "顧客ごとのIAMユーザー" }
+  - { id: b, text: "Amazon CognitoユーザープールとIDプール" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "AWS Directory Serviceのみ" }
+explanation:
+  correct: "Cognitoはアプリへのサインインと一時的な認証情報を提供します。"
+  wrong:
+    a: "スケールせず、アプリのエンドユーザー向けには設計されていません。"
+    c: "アカウント管理用のサービスです。"
+    d: "企業向けディレクトリ用のサービスです。"

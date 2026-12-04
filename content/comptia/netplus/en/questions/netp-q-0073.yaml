@@ -1,0 +1,31 @@
+id: netp-q-0073
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A printer must always get the same IP address from DHCP."
+question: "What should be configured?"
+options:
+  - { id: a, text: "An exclusion" }
+  - { id: b, text: "A shorter lease" }
+  - { id: c, text: "A reservation based on the printer's MAC address" }
+  - { id: d, text: "A second scope" }
+answer: [c]
+explanation:
+  correct: "A reservation ties an address to a client identifier such as the MAC address."
+  wrong:
+    a: "Removes addresses from the pool."
+    b: "Does not fix the address."
+    d: "Not needed."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

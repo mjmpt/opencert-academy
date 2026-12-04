@@ -1,0 +1,31 @@
+id: saa-q-0014
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Orders are placed faster than the payment service can process them during peaks, and orders are lost when the payment service is slow."
+question: "What should the architect add?"
+options:
+  - { id: a, text: "An Amazon SQS queue between order intake and the payment workers" }
+  - { id: b, text: "A larger EC2 instance for the payment service" }
+  - { id: c, text: "Amazon SNS with email subscriptions" }
+  - { id: d, text: "A Route 53 weighted routing policy" }
+answer: [a]
+explanation:
+  correct: "A queue decouples producers from consumers and holds messages until workers process them, so bursts are absorbed and nothing is lost."
+  wrong:
+    b: "Scaling up does not absorb bursts reliably."
+    c: "Email is not a processing buffer."
+    d: "DNS routing does not buffer work."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-11-22
+    expect: ["amazon sqs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

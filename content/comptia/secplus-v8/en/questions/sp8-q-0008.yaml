@@ -1,0 +1,31 @@
+id: sp8-q-0008
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A software company wants customers to verify that its installer came from the company and was not modified."
+question: "What should the company use?"
+options:
+  - { id: a, text: "Symmetric encryption of the installer" }
+  - { id: b, text: "A wildcard certificate on its website" }
+  - { id: c, text: "Full disk encryption on build servers" }
+  - { id: d, text: "A digital signature (code signing) with the company's private key" }
+answer: [d]
+explanation:
+  correct: "A digital signature created with the private key lets anyone verify origin and integrity with the public key."
+  wrong:
+    a: "Encryption hides content; it does not prove origin."
+    b: "That secures the site, not the file."
+    c: "That protects stored data on the servers."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+    title: "SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)"
+    checked: 2026-11-22
+    expect: ["key management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

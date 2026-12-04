@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: ko
+scenario: "사용자는 Microsoft 365와 Azure 앱에 로그인합니다. 보안팀은 모든 사용자에게 MFA를 요구하되, 위험이 감지되었을 때나 관리 포털에 접근할 때만 요구하기를 원합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "위험과 앱 조건이 포함된 Microsoft Entra 조건부 액세스 정책" }
+  - { id: b, text: "모든 사용자에게 언제나 사용자별 MFA 적용" }
+  - { id: c, text: "30일마다 암호 만료" }
+  - { id: d, text: "보안 기본값만 사용" }
+explanation:
+  correct: "조건부 액세스는 로그인 위험, 애플리케이션, 위치 같은 조건을 기준으로 MFA 같은 통제를 적용합니다."
+  wrong:
+    b: "동작은 하지만 조건 기반 요구 사항을 무시합니다."
+    c: "MFA를 제공하지 않습니다."
+    d: "조건별로 구성할 수 없습니다."

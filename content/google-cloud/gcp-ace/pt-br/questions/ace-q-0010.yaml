@@ -1,0 +1,16 @@
+id: ace-q-0010
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma equipe quer rodar contêineres no Kubernetes sem gerenciar nós, pagando pelos recursos que os pods solicitam."
+question: "Qual opção se encaixa?"
+options:
+  - { id: a, text: "GKE Autopilot" }
+  - { id: b, text: "GKE Standard" }
+  - { id: c, text: "Compute Engine com Docker instalado" }
+  - { id: d, text: "Cloud Run functions" }
+explanation:
+  correct: "No Autopilot, o Google gerencia os nós e você paga pelos recursos solicitados pelos pods."
+  wrong:
+    b: "O Standard exige gerenciar node pools."
+    c: "Não é gerenciado pelo Kubernetes."
+    d: "Funções rodam trechos de código, não cargas do Kubernetes."

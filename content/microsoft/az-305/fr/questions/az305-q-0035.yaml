@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: fr
+scenario: "Des utilisateurs écrasent ou suppriment parfois des blobs par erreur, et doivent pouvoir les restaurer dans un délai de 14 jours."
+question: "Quelles fonctions devez-vous recommander ?"
+options:
+  - { id: a, text: "Le niveau archive" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "La suppression réversible des blobs et le versioning, ou une sauvegarde opérationnelle des blobs" }
+  - { id: d, text: "Un CDN" }
+explanation:
+  correct: "La suppression réversible et le versioning conservent les données supprimées ou écrasées pendant une durée de rétention, et la sauvegarde opérationnelle s'appuie sur eux."
+  wrong:
+    a: "Un niveau de coût, et non une protection."
+    b: "Protège contre la panne d'une zone, et non contre les erreurs des utilisateurs."
+    d: "Distribution de contenu."

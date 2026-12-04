@@ -1,0 +1,31 @@
+id: aplus-q-0015
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users want mail folders to stay in sync on their phone, laptop and webmail."
+question: "Which protocol should the mail client use to retrieve mail?"
+options:
+  - { id: a, text: "POP3" }
+  - { id: b, text: "SMTP" }
+  - { id: c, text: "IMAP" }
+  - { id: d, text: "SNMP" }
+answer: [c]
+explanation:
+  correct: "IMAP keeps mail and folders on the server and syncs all clients."
+  wrong:
+    a: "Usually downloads mail to one device."
+    b: "Sends mail."
+    d: "Device monitoring."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5321
+    title: "RFC 5321 Simple Mail Transfer Protocol"
+    checked: 2026-11-24
+    expect: ["simple mail transfer protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

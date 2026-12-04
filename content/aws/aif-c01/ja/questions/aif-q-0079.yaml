@@ -1,0 +1,16 @@
+id: aif-q-0079
+exam: aif-c01
+lang: ja
+scenario: "企業のAIアプリケーションはコンテナとLambda関数で稼働しています。セキュリティチームは、それらに含まれるソフトウェア脆弱性の自動検出を必要としています。"
+question: "どのAWSサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Inspectorは、EC2、コンテナイメージ、およびLambda関数を対象とした自動脆弱性管理サービスです。"
+  wrong:
+    b: "CloudTrailはAPIアクティビティを記録するサービスであり、パッケージの脆弱性は検出しません。"
+    c: "Guardrailsはモデルの入出力をフィルタリングします。"
+    d: "AWS Artifactはコンプライアンスレポートを提供します。"

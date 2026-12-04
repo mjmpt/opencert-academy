@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: pt-br
+scenario: "Uma aplicação precisa ler o texto impresso em fotos de fachadas de lojas."
+question: "Qual capacidade atende?"
+options:
+  - { id: a, text: "Geração de imagens" }
+  - { id: b, text: "Tradução de fala" }
+  - { id: c, text: "Análise de sentimento" }
+  - { id: d, text: "Reconhecimento óptico de caracteres (OCR)" }
+explanation:
+  correct: "O OCR lê texto impresso e manuscrito em imagens."
+  wrong:
+    a: "Cria imagens."
+    b: "Áudio."
+    c: "Tom do texto."

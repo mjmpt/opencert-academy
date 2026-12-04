@@ -1,0 +1,16 @@
+id: az900-q-0075
+exam: az-900
+lang: pt-br
+scenario: "O tráfego de um site de ingressos cresce dez vezes no dia em que começam as vendas de um show."
+question: "Qual benefício da nuvem lida com isso?"
+options:
+  - { id: a, text: "Previsibilidade de custo" }
+  - { id: b, text: "Governança" }
+  - { id: c, text: "Capacidade de gerenciamento" }
+  - { id: d, text: "Escalabilidade" }
+explanation:
+  correct: "A escalabilidade acrescenta ou remove recursos para acompanhar a demanda."
+  wrong:
+    a: "Não trata de lidar com a carga."
+    b: "Trata de regras e conformidade."
+    c: "Trata de como os recursos são gerenciados."

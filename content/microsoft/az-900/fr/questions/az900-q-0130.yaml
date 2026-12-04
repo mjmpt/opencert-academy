@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: fr
+scenario: "Une application d'achat souhaite que les clients s'inscrivent avec leur e-mail ou un compte de réseau social sur une page personnalisée."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Identités externes pour les clients (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "Groupes d'administration" }
+explanation:
+  correct: "External ID pour les clients permet l'inscription et la connexion des clients."
+  wrong:
+    b: "Pour les fonctionnalités de domaine héritées."
+    c: "Accès aux ressources."
+    d: "Organisation des abonnements."

@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: zh-hant
+scenario: "一家公司希望只在使用者從辦公室網路以外登入時才要求 MFA，並封鎖不合規裝置存取薪資應用程式。"
+question: "哪一項功能符合需求？"
+options:
+  - { id: a, text: "安全性預設值" }
+  - { id: b, text: "Microsoft Entra 條件式存取" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "密碼保護" }
+explanation:
+  correct: "條件式存取原則會運用位置、裝置合規性與應用程式等訊號，決定授與或封鎖存取，並可要求 MFA 等條件。"
+  wrong:
+    a: "安全性預設值只套用一套基準設定；無法依此方式針對位置與應用程式進行設定。"
+    c: "這是用於過濾網路流量的服務。"
+    d: "這是用於控制密碼強度的功能。"

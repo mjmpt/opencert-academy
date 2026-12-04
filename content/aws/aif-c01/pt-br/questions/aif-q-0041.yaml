@@ -1,0 +1,16 @@
+id: aif-q-0041
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo atinge 99% de acurácia nos seus dados de treinamento, mas apenas 71% em dados novos que ele nunca viu."
+question: "Qual é o problema mais provável?"
+options:
+  - { id: a, text: "Overfitting (sobreajuste)" }
+  - { id: b, text: "Underfitting (subajuste)" }
+  - { id: c, text: "Data drift (desvio de dados)" }
+  - { id: d, text: "Alucinação" }
+explanation:
+  correct: "Desempenho alto no treinamento com desempenho bem menor em dados não vistos significa que o modelo memorizou os dados de treinamento em vez de generalizar: overfitting."
+  wrong:
+    b: "Um modelo com underfitting também vai mal nos dados de treinamento."
+    c: "O drift acontece depois da implantação, quando os dados de produção mudam; esta diferença aparece na avaliação."
+    d: "Alucinação descreve modelos generativos que produzem conteúdo sem base, não uma diferença em classificação."

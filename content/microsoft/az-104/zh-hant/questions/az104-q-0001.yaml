@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: zh-hant
+scenario: "系統管理員嘗試將 Microsoft 365 授權指派給一位新使用者，但收到錯誤訊息。"
+question: "在指派授權之前，必須設定哪一個使用者屬性？"
+options:
+  - { id: a, text: "職稱" }
+  - { id: b, text: "使用位置" }
+  - { id: c, text: "管理員" }
+  - { id: d, text: "部門" }
+explanation:
+  correct: "必須設定使用位置，因為授權的可用性取決於國家或地區。"
+  wrong:
+    a: "授權不需要此屬性。"
+    c: "授權不需要此屬性。"
+    d: "授權不需要此屬性。"

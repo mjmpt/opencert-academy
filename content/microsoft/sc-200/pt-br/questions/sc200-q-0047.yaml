@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: pt-br
+scenario: "Depois de uma campanha de phishing, o analista precisa encontrar todas as caixas de correio que ainda guardam uma mensagem com um assunto e um nome de anexo específicos."
+question: "Qual ferramenta se encaixa?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Logs de atividade do Graph" }
+  - { id: c, text: "Linha do tempo do dispositivo" }
+  - { id: d, text: "Pesquisa de conteúdo no eDiscovery do Microsoft Purview com uma consulta por palavra-chave" }
+explanation:
+  correct: "A Pesquisa de conteúdo encontra itens em caixas de correio e sites por palavras-chave e condições, e oferece fluxos de exportação ou limpeza."
+  wrong:
+    a: "Registra ações, e não o conteúdo das mensagens."
+    b: "Registram requisições da API do Graph."
+    c: "Eventos de dispositivo."

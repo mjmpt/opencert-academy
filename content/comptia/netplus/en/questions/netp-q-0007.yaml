@@ -1,0 +1,31 @@
+id: netp-q-0007
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web farm of six servers must share incoming HTTPS requests and remove failed servers automatically."
+question: "Which appliance fits?"
+options:
+  - { id: a, text: "Proxy server for outbound browsing" }
+  - { id: b, text: "IDS" }
+  - { id: c, text: "Router" }
+  - { id: d, text: "Load balancer with health checks" }
+answer: [d]
+explanation:
+  correct: "Load balancers distribute requests across servers and stop sending to servers that fail health checks."
+  wrong:
+    a: "Handles client requests outward."
+    b: "Detects, does not distribute traffic."
+    c: "Forwards packets between networks."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/router
+    title: "Router (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["router"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

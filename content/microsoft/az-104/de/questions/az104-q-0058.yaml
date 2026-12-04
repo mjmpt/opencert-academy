@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: de
+scenario: "Lese- und Schreibvorgänge des Speicherkontos erscheinen nicht im Log Analytics-Arbeitsbereich."
+question: "Was fehlt?"
+options:
+  - { id: a, text: "Eine Diagnoseeinstellung, die die Speicherressourcenprotokolle an den Arbeitsbereich sendet" }
+  - { id: b, text: "Ein größerer Arbeitsbereich" }
+  - { id: c, text: "Eine Aktionsgruppe" }
+  - { id: d, text: "Eine Metrikwarnung" }
+explanation:
+  correct: "Ressourcenprotokolle werden nur erfasst, wenn eine Diagnoseeinstellung sie weiterleitet."
+  wrong:
+    b: "Die Größe ist nicht das Problem."
+    c: "Wird für Benachrichtigungen verwendet."
+    d: "Metriken, keine Ressourcenprotokolle."

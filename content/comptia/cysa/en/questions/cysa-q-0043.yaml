@@ -1,0 +1,31 @@
+id: cysa-q-0043
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The vulnerability program wants a metric that shows whether teams fix critical issues on time."
+question: "Which metric fits best?"
+options:
+  - { id: a, text: "Total number of scans run" }
+  - { id: b, text: "Number of CVEs published worldwide" }
+  - { id: c, text: "Number of scanner licenses" }
+  - { id: d, text: "Percentage of critical findings fixed within the SLA" }
+answer: [d]
+explanation:
+  correct: "Remediation within SLA measures timeliness against a target and shows trends over time. Mean time to remediate by severity is a related KPI."
+  wrong:
+    a: "Activity, not outcome."
+    b: "Outside the program's control."
+    c: "A cost item."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-23
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

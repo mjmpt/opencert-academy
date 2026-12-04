@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: id
+scenario: "Analis kepatuhan ingin melihat file berlabel mana yang disalin ke drive USB minggu lalu."
+question: "Alat manakah yang menunjukkan hal ini?"
+options:
+  - { id: a, text: "Content explorer" }
+  - { id: b, text: "Activity explorer" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Azure Firewall logs" }
+explanation:
+  correct: "Activity explorer menunjukkan tindakan yang dilakukan pada konten berlabel dan sensitif, seperti penyalinan ke media lepasan."
+  wrong:
+    a: "Menunjukkan tempat penyimpanan item sensitif dan berlabel."
+    c: "Dokumen Microsoft."
+    d: "Lalu lintas jaringan."

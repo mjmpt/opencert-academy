@@ -1,0 +1,17 @@
+id: clf-q-0077
+exam: clf-c02
+lang: ar
+scenario: "يريد فريق دعم قراءة رسائل البريد الإلكتروني للعملاء تلقائيا وتمييز الرسائل ذات المشاعر السلبية ليعالجها موظف الدعم أولا."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+answer: [d]
+explanation:
+  correct: "تستخدم Amazon Comprehend معالجة اللغة الطبيعية لاكتشاف المشاعر والكيانات والعبارات الرئيسية في النصوص."
+  wrong:
+    a: "تستخرج Textract النصوص من المستندات ولا تحلل المشاعر."
+    b: "تحول Polly النص إلى كلام."
+    c: "تحلل Rekognition الصور والفيديو."

@@ -1,0 +1,16 @@
+id: clf-q-0077
+exam: clf-c02
+lang: ja
+scenario: "サポートチームが、顧客からのメールを自動で読み取り、ネガティブな感情を含むメールにフラグを立てて担当者が優先対応できるようにしたいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+explanation:
+  correct: "Amazon Comprehendは自然言語処理を使用して、テキスト内の感情、エンティティ、キーフレーズを分析します。"
+  wrong:
+    a: "Amazon Textractはドキュメントからテキストを抽出するサービスであり、感情の判定は行いません。"
+    b: "Amazon Pollyはテキストを音声に変換するサービスです。"
+    c: "Amazon Rekognitionは画像や動画を分析するサービスです。"

@@ -1,0 +1,16 @@
+id: netp-q-0049
+exam: netplus
+lang: pt-br
+scenario: "Quadros em um trunk chegam na VLAN errada, e os dois switches registram erros sobre isso."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "Prioridades de spanning tree diferentes" }
+  - { id: b, text: "Violações de segurança de porta" }
+  - { id: c, text: "Divergência de VLAN nativa entre as duas pontas do trunk" }
+  - { id: d, text: "Duplex configurado como auto" }
+explanation:
+  correct: "Quadros sem marcação são colocados na VLAN nativa de cada lado; se forem diferentes, o tráfego vaza entre VLANs."
+  wrong:
+    a: "Altera o root, não a pertinência a VLANs."
+    b: "Outra mensagem de log."
+    d: "Configuração normal."

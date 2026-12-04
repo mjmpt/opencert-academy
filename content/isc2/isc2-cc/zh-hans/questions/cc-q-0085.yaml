@@ -1,0 +1,16 @@
+id: cc-q-0085
+exam: isc2-cc
+lang: zh-hans
+scenario: "仪表板显示“存在超过 30 天未修复严重漏洞的面向互联网系统”。"
+question: "这属于哪种类型的指标？"
+options:
+  - { id: a, text: "虚荣指标" }
+  - { id: b, text: "关键风险指标（KRI）" }
+  - { id: c, text: "仅原始度量值" }
+  - { id: d, text: "安全指南" }
+explanation:
+  correct: "关键风险指标（KRI）用于预警风险敞口的上升。"
+  wrong:
+    a: "该指标能够直接驱动修复行动，而非虚荣指标。"
+    c: "该指标包含业务上下文和 30 天阈值，不只是原始数据。"
+    d: "指南是指导性文档，而非指标。"

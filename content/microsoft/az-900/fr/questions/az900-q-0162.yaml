@@ -1,0 +1,16 @@
+id: az900-q-0162
+exam: az-900
+lang: fr
+scenario: "L'équipe des opérations souhaite recevoir une alerte lorsque Microsoft annonce une maintenance planifiée pour les services qu'elle utilise dans ses régions."
+question: "Que doit-elle configurer ?"
+options:
+  - { id: a, text: "Une recommandation Advisor" }
+  - { id: b, text: "Une balise" }
+  - { id: c, text: "Une requête Log Analytics sur les journaux d'application" }
+  - { id: d, text: "Une alerte Service Health" }
+explanation:
+  correct: "Service Health couvre les incidents de service, les maintenances planifiées et les avis, avec des alertes."
+  wrong:
+    a: "Ce n'est pas une alerte de maintenance."
+    b: "Étiquettes uniquement."
+    c: "Télémétrie d'application, pas les annonces Azure."

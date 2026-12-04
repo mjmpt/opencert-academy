@@ -1,0 +1,16 @@
+id: az900-q-0061
+exam: az-900
+lang: ja
+scenario: "セキュリティ アナリストは、過去 24 時間における一連のサーバーへの失敗したすべてのサインインを、アカウントごとにグループ化して検索する必要があります。データはすでに Azure Monitor ログ ワークスペースに収集されています。"
+question: "アナリストはこのクエリを記述するためにどのツールを使用すべきですか。"
+options:
+  - { id: a, text: "Kusto Query Language (KQL) クエリを使用する Log Analytics" }
+  - { id: b, text: "Azure 料金計算ツール" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: "Log Analytics は、Azure ポータルで Azure Monitor ログ内のデータに対してログ クエリを編集および実行するためのツールです。クエリは KQL で記述されます。"
+  wrong:
+    b: "料金計算ツールはコストを見積もるものです。ログをクエリすることはできません。"
+    c: "Service Health は Azure のインシデントを表示し、自身のサインイン イベントは表示しません。"
+    d: "Storage Explorer はストレージ アカウントを閲覧します。ログ クエリを実行するわけではありません。"

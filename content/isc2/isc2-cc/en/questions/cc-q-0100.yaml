@@ -1,0 +1,31 @@
+id: cc-q-0100
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A protocol sets up connections with SYN, SYN-ACK and ACK and resends lost data."
+question: "Which protocol is it?"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "ICMP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "TCP" }
+answer: [d]
+explanation:
+  correct: "TCP uses a three-way handshake and reliable delivery."
+  wrong:
+    a: "Connectionless."
+    b: "Diagnostics."
+    c: "Address resolution."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

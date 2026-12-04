@@ -1,0 +1,16 @@
+id: cc-q-0080
+exam: isc2-cc
+lang: de
+scenario: "Das Team schaltet den Produktivbetrieb ab und führt das Geschäft einen Tag lang vom Ausweichstandort aus."
+question: "Welche Testart ist das?"
+options:
+  - { id: a, text: "Tabletop-Übung" }
+  - { id: b, text: "Checklistenprüfung" }
+  - { id: c, text: "Paralleltest" }
+  - { id: d, text: "Full Interruption Test" }
+explanation:
+  correct: "Bei einem Full Interruption Test wird der Hauptstandort vollständig abgeschaltet."
+  wrong:
+    a: "Eine Tabletop-Übung ist eine reine Diskussionsübung."
+    b: "Eine Checklistenprüfung ist eine theoretische Prüfung auf Papier."
+    c: "Bei einem Paralleltest bleibt der Produktivbetrieb aktiv."

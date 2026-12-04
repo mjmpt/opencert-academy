@@ -1,0 +1,31 @@
+id: cbr-q-0093
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An incident involves an employee who copied customer data before resigning."
+question: "Which internal stakeholders should join the response besides the CSIRT?"
+options:
+  - { id: a, text: "Only the network team" }
+  - { id: b, text: "Only external law enforcement" }
+  - { id: c, text: "Only the help desk" }
+  - { id: d, text: "Human resources and legal" }
+answer: [d]
+explanation:
+  correct: "Insider cases need HR for personnel matters and legal for evidence, privacy and possible action."
+  wrong:
+    a: "Personnel and legal questions are involved."
+    b: "Internal parties are needed first."
+    c: "The help desk has no role in an employee investigation."
+sources:
+  - url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+    title: "CSIRT Services Framework v2.1 (FIRST)"
+    checked: 2026-11-23
+    expect: ["csirt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

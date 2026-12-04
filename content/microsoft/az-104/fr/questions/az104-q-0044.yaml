@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: fr
+scenario: "Une des trois VM derrière un Standard Load Balancer ne reçoit aucun trafic. Les autres fonctionnent."
+question: "Quelle est la cause la plus probable ?"
+options:
+  - { id: a, text: "L'équilibreur de charge est de SKU Basic" }
+  - { id: b, text: "La VM possède un verrou CanNotDelete" }
+  - { id: c, text: "L'IP frontale est privée" }
+  - { id: d, text: "La VM échoue à la sonde d'intégrité" }
+explanation:
+  correct: "Les instances qui échouent à la sonde d'intégrité sont retirées de la rotation ; vérifiez le port ou le chemin de la sonde et les règles NSG."
+  wrong:
+    a: "Le SKU est Standard."
+    b: "Les verrous n'affectent pas le trafic."
+    c: "Cela affecterait toutes les VM."

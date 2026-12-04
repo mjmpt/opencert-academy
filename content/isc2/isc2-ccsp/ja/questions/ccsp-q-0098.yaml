@@ -1,0 +1,16 @@
+id: ccsp-q-0098
+exam: isc2-ccsp
+lang: ja
+scenario: "あるデータベースは 4 時間ごとにバックアップされています。次のバックアップの直前に障害が発生しました。"
+question: "最大データ損失量と、それを表す指標はどれですか。"
+options:
+  - { id: a, text: "ゼロ、RTO" }
+  - { id: b, text: "8 時間、MTD" }
+  - { id: c, text: "4 時間、MTBF" }
+  - { id: d, text: "約 4 時間、目標復旧時点（RPO）" }
+explanation:
+  correct: "RPO は時間で表される許容可能な最大データ損失量であり、バックアップ頻度によって決まります。"
+  wrong:
+    a: "RTO は復旧にかかる時間に関する指標です。"
+    b: "数値も指標も誤りです。"
+    c: "MTBF は信頼性に関する指標です。"

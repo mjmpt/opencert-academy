@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: ja
+scenario: "パブリックWebサイトがSQLインジェクションやクロスサイトスクリプティングの試行に直面しています。"
+question: "HTTP層でこれらをブロックするように設計されているAzureサービスはどれですか？"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "ネットワークセキュリティグループ" }
+  - { id: c, text: "Application GatewayまたはFront Door上のWeb Application Firewall" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "WAFは一般的なWebエクスプロイトに対してマネージドルールを使用します。"
+  wrong:
+    a: "ボリューム攻撃やプロトコルフラッドです。"
+    b: "レイヤー3および4のフィルタリングです。"
+    d: "管理者アクセスです。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0069
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "安全团队怀疑业务团队将客户名单存储在未经 IT 部门批准的 SaaS 应用中。"
+question: "哪种工具有助于发现这些应用以及受批准应用中的数据？"
+options:
+  - { id: a, text: "具备日志发现和 API 连接器功能的云访问安全代理（CASB）" }
+  - { id: b, text: "基于主机的防火墙" }
+  - { id: c, text: "漏洞扫描器" }
+  - { id: d, text: "硬件安全模块" }
+explanation:
+  correct: "CASB 通过流量日志发现影子 IT，并通过 API 扫描受批准 SaaS 中的数据。"
+  wrong:
+    b: "仅过滤单台主机上的流量。"
+    c: "用于发现缺失的补丁。"
+    d: "用于存储密钥。"

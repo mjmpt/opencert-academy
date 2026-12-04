@@ -1,0 +1,16 @@
+id: sc200-q-0034
+exam: sc-200
+lang: es
+scenario: "Un usuario subió 5 GB de archivos de clientes a una aplicación personal de almacenamiento en la nube que no está autorizada."
+question: "¿Qué producto detecta esta actividad y puede controlarla?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Windows Event Forwarding" }
+explanation:
+  correct: "Defender for Cloud Apps descubre el uso de aplicaciones en la nube, detecta actividades de riesgo y puede bloquear o supervisar las aplicaciones no autorizadas."
+  wrong:
+    b: "Vigila el Active Directory local."
+    c: "Gobierna los recursos de Azure."
+    d: "Recopila eventos de Windows."

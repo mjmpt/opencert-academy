@@ -1,0 +1,16 @@
+id: sc200-q-0007
+exam: sc-200
+lang: es
+scenario: "Cada incidente nuevo de Sentinel que procede de una regla de análisis concreta debe asignarse al equipo de identidad y etiquetarse, sin escribir código."
+question: "¿Qué debe crear el analista?"
+options:
+  - { id: a, text: "Una regla de automatización que se active al crearse un incidente" }
+  - { id: b, text: "Un playbook creado en Logic Apps" }
+  - { id: c, text: "Una watchlist" }
+  - { id: d, text: "Un libro de trabajo" }
+explanation:
+  correct: "Las reglas de automatización pueden asignar propietarios, cambiar el estado y añadir etiquetas al crearse un incidente, y pueden llamar a playbooks para tareas más complejas."
+  wrong:
+    b: "Funciona, pero necesita una Logic App para una tarea que las reglas de automatización hacen de forma nativa."
+    c: "Guarda datos de referencia."
+    d: "Visualiza datos."

@@ -1,0 +1,16 @@
+id: dva-q-0066
+exam: dva-c02
+lang: ja
+scenario: "マーケティングキャンペーン中に、REST API のクライアントが突然 429 応答を受け取るようになりました。"
+question: "これらの応答は何を示していますか？"
+options:
+  - { id: a, text: "アカウント、ステージ、メソッド、または利用プランのスロットリング上限を超えたリクエスト" }
+  - { id: b, text: "Lambda 関数が例外をスローした" }
+  - { id: c, text: "呼び出し元に IAM 権限がない" }
+  - { id: d, text: "パスが存在しない" }
+explanation:
+  correct: "API Gateway は、リクエストレートまたはバースト上限を超えると 429 Too Many Requests を返します。"
+  wrong:
+    b: "その場合は通常 5xx を返します。"
+    c: "その場合は 403 を返します。"
+    d: "その場合は 404 または 403 を返します。"

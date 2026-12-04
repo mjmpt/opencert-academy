@@ -1,0 +1,16 @@
+id: az104-q-0039
+exam: az-104
+lang: zh-hans
+scenario: "应用子网中所有离开的流量都必须经过 IP 为 10.0.1.4 的防火墙设备。"
+question: "应该配置什么？"
+options:
+  - { id: a, text: "一个路由表，其中包含下一跳类型为 Virtual appliance、地址为 10.0.1.4 的路由，并与该子网关联" }
+  - { id: b, text: "一条目标为 10.0.1.4 的 NSG 规则" }
+  - { id: c, text: "一个专用 DNS 区域" }
+  - { id: d, text: "仅在防火墙上配置公共 IP" }
+explanation:
+  correct: "用户定义路由会覆盖系统路由；虚拟设备下一跳会将流量引导至防火墙。"
+  wrong:
+    b: "NSG 用于过滤，它们不负责路由。"
+    c: "仅用于名称解析。"
+    d: "它不能引导流量。"

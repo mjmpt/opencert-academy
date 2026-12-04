@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: pt-br
+scenario: "Um administrador precisa provar que as VMs podem rodar na região secundária sem afetar a produção."
+question: "Qual ação do Site Recovery se encaixa?"
+options:
+  - { id: a, text: "Failover planejado" }
+  - { id: b, text: "Failover de teste para uma rede virtual isolada" }
+  - { id: c, text: "Reproteção" }
+  - { id: d, text: "Confirmação" }
+explanation:
+  correct: "O failover de teste cria VMs a partir de um ponto de recuperação em uma rede isolada."
+  wrong:
+    a: "Move a produção."
+    c: "Inicia a replicação reversa."
+    d: "Finaliza um failover."

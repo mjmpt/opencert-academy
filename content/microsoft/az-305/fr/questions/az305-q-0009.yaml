@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: fr
+scenario: "Des applications web anciennes hébergées sur site utilisent Kerberos et doivent être publiées auprès des utilisateurs distants, avec une connexion Entra ID et l'accès conditionnel, sans VPN."
+question: "Quelle solution convient ?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Front Door uniquement" }
+  - { id: c, text: "Un VPN site à site pour chaque utilisateur" }
+  - { id: d, text: "Microsoft Entra Application Proxy (ou Private Access) avec la délégation contrainte Kerberos" }
+explanation:
+  correct: "Entra Application Proxy publie les applications sur site avec une authentification Entra, et peut utiliser la délégation contrainte Kerberos pour connecter l'utilisateur à l'application."
+  wrong:
+    a: "Il sert à accéder en RDP et SSH aux machines virtuelles."
+    b: "Il n'effectue pas de délégation Kerberos vers des applications sur site."
+    c: "Les utilisateurs auraient encore besoin d'un VPN."

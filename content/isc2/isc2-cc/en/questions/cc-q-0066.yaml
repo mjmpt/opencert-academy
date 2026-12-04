@@ -1,0 +1,31 @@
+id: cc-q-0066
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An office installs badge readers on the server room door."
+question: "Which control category is this?"
+options:
+  - { id: a, text: "Physical" }
+  - { id: b, text: "Technical" }
+  - { id: c, text: "Administrative" }
+  - { id: d, text: "Corrective" }
+answer: [a]
+explanation:
+  correct: "Locks and badge readers protect physical access."
+  wrong:
+    b: "Not software or logical access."
+    c: "Not a policy or procedure."
+    d: "A function, not a category."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_control
+    title: "Security control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["security control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

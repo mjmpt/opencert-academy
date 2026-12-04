@@ -1,0 +1,16 @@
+id: sc900-q-0023
+exam: sc-900
+lang: ja
+scenario: "CTOは、クラウド環境がセキュリティの推奨事項にどの程度従っているかを示す単一のパーセンテージを求めています。"
+question: "これを提供するDefender for Cloudの機能はどれですか？"
+options:
+  - { id: a, text: "セキュアスコア" }
+  - { id: b, text: "コンプライアンススコア" }
+  - { id: c, text: "インシデントの重大度" }
+  - { id: d, text: "保持ラベル" }
+explanation:
+  correct: "Defender for Cloudのセキュアスコアはセキュリティ態勢を要約したものであり、推奨事項を修正するとスコアが上がります。"
+  wrong:
+    b: "コンプライアンスアクションに関するPurviewの指標です。"
+    c: "アラートに適用されます。"
+    d: "Purviewのデータライフサイクルです。"

@@ -1,0 +1,31 @@
+id: ai901-q-0011
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legal team wants to automatically find names of people, companies, dates and amounts in contracts."
+question: "Which technique fits?"
+options:
+  - { id: a, text: "Named entity recognition" }
+  - { id: b, text: "Summarization" }
+  - { id: c, text: "Sentiment analysis" }
+  - { id: d, text: "Speech synthesis" }
+answer: [a]
+explanation:
+  correct: "Named entity recognition detects and categorizes entities such as people, organizations, dates and amounts."
+  wrong:
+    b: "Produces shorter text, not labeled items."
+    c: "Measures opinion."
+    d: "Produces audio."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/named-entity-recognition/overview
+    title: "Named entity recognition (Azure Language)"
+    checked: 2026-11-22
+    expect: ["entit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

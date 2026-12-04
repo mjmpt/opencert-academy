@@ -1,0 +1,16 @@
+id: cissp-q-0092
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名持有机密级别许可的分析师，要求阅读一份与其工作无关的机密项目文件。"
+question: "为什么应当拒绝其访问？"
+options:
+  - { id: a, text: "其许可级别不够" }
+  - { id: b, text: "其不具备按需知悉的必要性" }
+  - { id: c, text: "该文件未加标签" }
+  - { id: d, text: "职责分离禁止阅读" }
+explanation:
+  correct: "许可级别是必要条件，但不是充分条件；按需知悉将访问限制在工作所需的范围之内。"
+  wrong:
+    a: "其许可级别与文件密级相符。"
+    c: "该文件已加标签。"
+    d: "与此无关。"

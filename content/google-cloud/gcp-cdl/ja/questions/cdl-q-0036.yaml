@@ -1,0 +1,16 @@
+id: cdl-q-0036
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業が、大規模言語モデルを基盤とする顧客向けチャットボットを公開します。企業は、プロンプトインジェクションや機密データの漏えいがないか、プロンプトと応答を審査したいと考えています。"
+question: "この目的のために設計されたプロダクトはどれですか。"
+options:
+  - { id: a, text: "Cloud Armor" }
+  - { id: b, text: "Identity-Aware Proxy" }
+  - { id: c, text: "Model Armor" }
+  - { id: d, text: "Cloud Interconnect" }
+explanation:
+  correct: "Model Armor は、プロンプトインジェクション、有害なコンテンツ、データ漏えいなどのリスクについて、LLM のプロンプトと応答を審査します。"
+  wrong:
+    a: "Cloud Armor はエッジで Web トラフィックをフィルタリングするものであり、LLM のプロンプトや応答を審査するものではありません。"
+    b: "IAP は、誰がアプリにアクセスできるかを制御します。"
+    d: "Interconnect はネットワーク接続です。"

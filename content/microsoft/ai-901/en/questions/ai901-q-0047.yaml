@@ -1,0 +1,31 @@
+id: ai901-q-0047
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A chat client must call a Foundry deployment without storing API keys."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Hard-code the key in the source" }
+  - { id: b, text: "Use DefaultAzureCredential with a managed identity that has a project role" }
+  - { id: c, text: "Email the key to developers" }
+  - { id: d, text: "Store the key in a public repository" }
+answer: [b]
+explanation:
+  correct: "Entra ID with managed identities removes the need for keys."
+  wrong:
+    a: "Insecure."
+    c: "Insecure."
+    d: "Insecure."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/quickstarts/get-started-code
+    title: "Get started with Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

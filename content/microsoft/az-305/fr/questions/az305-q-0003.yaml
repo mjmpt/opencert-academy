@@ -1,0 +1,16 @@
+id: az305-q-0003
+exam: az-305
+lang: fr
+scenario: "Les développeurs veulent les taux de requêtes, les échecs, les appels de dépendances et les transactions de bout en bout pour une application web."
+question: "Quelle solution de supervision convient ?"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+explanation:
+  correct: "Application Insights, qui fait partie d'Azure Monitor, collecte la télémétrie applicative comme les requêtes, les dépendances et les exceptions."
+  wrong:
+    b: "Il fournit des recommandations, pas de la télémétrie applicative."
+    c: "Il gouverne les ressources."
+    d: "Il sert aux diagnostics réseau."

@@ -1,0 +1,16 @@
+id: cissp-q-0142
+exam: isc2-cissp
+lang: es
+scenario: "Una organización adopta una línea base de controles, pero elimina los controles que no se aplican a su entorno solo en la nube y añade dos para su sector."
+question: "¿Cómo se llama este proceso?"
+options:
+  - { id: a, text: "Adaptación (tailoring)" }
+  - { id: b, text: "Solo definición del alcance" }
+  - { id: c, text: "Tokenización" }
+  - { id: d, text: "Acreditación" }
+explanation:
+  correct: "La adaptación modifica una línea base para ajustarla a la organización: excluye lo que no aplica, fija parámetros y añade controles compensatorios o adicionales."
+  wrong:
+    b: "El alcance elimina; la adaptación también ajusta y añade."
+    c: "Es un método de protección de datos."
+    d: "Es un paso de aprobación formal."

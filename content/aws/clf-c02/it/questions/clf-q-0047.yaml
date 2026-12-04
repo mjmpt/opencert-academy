@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: it
+scenario: "Un'azienda ha un utilizzo costante di calcolo ventiquattro ore su ventiquattro. Prevede di spostare nel prossimo anno alcuni carichi di lavoro da EC2 a Fargate e Lambda, e di cambiare famiglie di istanze."
+question: "Quale opzione offre uno sconto e copre comunque questi cambiamenti?"
+options:
+  - { id: a, text: "Standard Reserved Instances per il tipo di istanza attuale" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "I Compute Savings Plans si applicano a EC2 indipendentemente da famiglia, dimensione o Regione d'istanza, e anche a Fargate e Lambda, in cambio di un impegno di uno o tre anni."
+  wrong:
+    a: "Le Standard RI sono legate a una specifica configurazione di istanza."
+    b: "Spot può essere interrotto e non è uno sconto con impegno per un utilizzo costante."
+    d: "I Dedicated Hosts sono server fisici, non uno sconto flessibile."

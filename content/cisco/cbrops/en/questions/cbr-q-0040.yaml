@@ -1,0 +1,31 @@
+id: cbr-q-0040
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network service crashes several times after receiving very long input strings. After the last crash, the service process starts a shell."
+question: "Which attack fits?"
+options:
+  - { id: a, text: "Cross-site scripting" }
+  - { id: b, text: "Buffer overflow" }
+  - { id: c, text: "Phishing" }
+  - { id: d, text: "DNS spoofing" }
+answer: [b]
+explanation:
+  correct: "Overlong input that overwrites memory and leads to code execution is a buffer overflow."
+  wrong:
+    a: "That runs in a browser."
+    c: "No user was tricked."
+    d: "No name resolution is involved."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/buffer_overflow
+    title: "Buffer overflow (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["buffer overflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

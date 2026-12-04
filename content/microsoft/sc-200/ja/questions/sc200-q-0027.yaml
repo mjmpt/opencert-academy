@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: ja
+scenario: "経営陣から、現在の Sentinel ルールがどの攻撃者の手法をカバーしており、どこにギャップがあるのかを尋ねられました。"
+question: "アナリストは何を使うべきですか。"
+options:
+  - { id: a, text: "SOC の最適化のコスト ビューのみ" }
+  - { id: b, text: "Sentinel の MITRE ATT&CK カバレッジ ビュー" }
+  - { id: c, text: "Purview 監査" }
+  - { id: d, text: "ブック ギャラリーのみ" }
+explanation:
+  correct: "Sentinel の MITRE ATT&CK ページは、アクティブなルールおよび利用可能なルールを戦術と手法に対応づけ、ギャップを表示します。"
+  wrong:
+    a: "データの価値に焦点を当てた機能です。"
+    c: "Microsoft 365 のアクティビティ検索です。"
+    d: "カバレッジ マトリックスではありません。"

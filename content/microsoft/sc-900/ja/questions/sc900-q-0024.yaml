@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: ja
+scenario: "ある企業は、AzureおよびAWS上のサーバー、ストレージアカウント、SQLデータベースに対する脅威検出を求めています。"
+question: "Microsoft Defender for Cloudで何を有効にする必要がありますか？"
+options:
+  - { id: a, text: "基盤となるCSPMのみ" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "それらのワークロード向けのDefenderプラン（クラウドワークロード保護）" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Defenderプランは、サーバー、ストレージ、データベースなどに対する脅威検出とアラートを備えたワークロード保護を追加します。"
+  wrong:
+    a: "誤構成は検出しますが、ワークロードへの攻撃は検出しません。"
+    b: "Microsoft 365のアクティビティを記録します。"
+    d: "管理者アクセスです。"

@@ -1,0 +1,16 @@
+id: cc-q-0008
+exam: isc2-cc
+lang: de
+scenario: "Ein Sicherheitsmanager wählt ein Framework aus, um das Sicherheitsprogramm zu strukturieren. Die Geschäftsleitung möchte, dass Verantwortlichkeiten und Aufsicht ausdrücklich verankert sind."
+question: "Welche Funktion des NIST Cybersecurity Framework 2.0 adressiert dies am direktesten?"
+options:
+  - { id: a, text: "Identify" }
+  - { id: b, text: "Protect" }
+  - { id: c, text: "Respond" }
+  - { id: d, text: "Govern" }
+explanation:
+  correct: "CSF 2.0 hat die Funktion Govern hinzugefügt, die Strategie, Rollen, Richtlinien und Aufsicht umfasst."
+  wrong:
+    a: "Identify umfasst das Verständnis von Assets und Risiken."
+    b: "Protect umfasst Schutzmaßnahmen."
+    c: "Respond umfasst Maßnahmen bei Sicherheitsvorfällen."

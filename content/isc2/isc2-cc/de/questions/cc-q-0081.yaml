@@ -1,0 +1,16 @@
+id: cc-q-0081
+exam: isc2-cc
+lang: de
+scenario: "Eine E-Mail richtet sich gezielt nur an den CFO und nutzt Details einer echten Übernahme, um eine Überweisung anzufordern."
+question: "Um welchen Angriff handelt es sich?"
+options:
+  - { id: a, text: "Smishing" }
+  - { id: b, text: "Whaling" }
+  - { id: c, text: "Tailgating" }
+  - { id: d, text: "Baiting" }
+explanation:
+  correct: "Whaling ist Spear-Phishing, das sich gezielt an hochrangige Führungskräfte richtet."
+  wrong:
+    a: "Smishing erfolgt per SMS."
+    c: "Tailgating ist das unbefugte physische Mitbetreten von Räumen."
+    d: "Baiting nutzt Köder wie manipulierte USB-Sticks."

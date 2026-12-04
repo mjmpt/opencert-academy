@@ -1,0 +1,16 @@
+id: cissp-q-0010
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa demanda a un proveedor por incumplimiento de contrato tras una filtración de datos."
+question: "¿Qué nivel de prueba suele aplicarse?"
+options:
+  - { id: a, text: "Preponderancia de la prueba" }
+  - { id: b, text: "Más allá de toda duda razonable" }
+  - { id: c, text: "Certeza absoluta" }
+  - { id: d, text: "No se necesita ninguna prueba" }
+explanation:
+  correct: "Los casos civiles se deciden por preponderancia de la prueba: es más probable que no. Los casos penales exigen una prueba más allá de toda duda razonable."
+  wrong:
+    b: "Ese es el nivel de prueba penal."
+    c: "Ninguna norma legal exige certeza absoluta."
+    d: "Los casos civiles necesitan pruebas."

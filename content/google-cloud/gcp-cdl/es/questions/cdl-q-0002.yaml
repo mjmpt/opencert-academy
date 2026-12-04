@@ -1,0 +1,16 @@
+id: cdl-q-0002
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa quiere evitar depender de los formatos propietarios de un solo fabricante para sus datos y aplicaciones."
+question: "¿Qué opción apoya más directamente ese objetivo?"
+options:
+  - { id: a, text: "Comprar un contrato mayor de capacidad reservada" }
+  - { id: b, text: "Mover todas las cargas a un único producto SaaS" }
+  - { id: c, text: "Usar estándares abiertos y tecnologías de código abierto como Kubernetes y SQL" }
+  - { id: d, text: "Ejecutar todas las cargas en servidores bare metal" }
+explanation:
+  correct: "Los estándares abiertos y el código abierto mantienen los datos y las aplicaciones portables entre proveedores, lo que reduce la dependencia. Google Cloud cita la apertura y la interoperabilidad entre sus diferenciadores."
+  wrong:
+    a: "Un contrato mayor aumenta la dependencia de un proveedor."
+    b: "Un único SaaS concentra la dependencia en su proveedor."
+    d: "El bare metal no cambia la dependencia de formatos o interfaces."

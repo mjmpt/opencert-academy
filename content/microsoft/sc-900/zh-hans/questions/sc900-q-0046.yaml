@@ -1,0 +1,16 @@
+id: sc900-q-0046
+exam: sc-900
+lang: zh-hans
+scenario: "Azure App Service 上的一个 Web 应用必须从 Key Vault 读取机密，而不能存储任何凭证。"
+question: "它应该使用哪种身份类型？"
+options:
+  - { id: a, text: "来宾用户账户" }
+  - { id: b, text: "共享管理员账户" }
+  - { id: c, text: "B2B 直接连接身份" }
+  - { id: d, text: "托管身份（Managed identity）" }
+explanation:
+  correct: "托管身份允许 Azure 资源无需在代码中存储机密即可进行身份验证。"
+  wrong:
+    a: "适用于外部人员。"
+    b: "违反最小权限原则。"
+    c: "适用于跨租户协作。"

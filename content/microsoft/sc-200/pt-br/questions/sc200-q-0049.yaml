@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: pt-br
+scenario: "Uma pesquisa no log de auditoria não retorna resultados para uma atividade que aconteceu há 15 minutos."
+question: "Qual é o motivo mais provável?"
+options:
+  - { id: a, text: "Os eventos de auditoria podem levar algum tempo para ficar pesquisáveis depois da atividade" }
+  - { id: b, text: "A auditoria está desativada para todos os locatários por padrão" }
+  - { id: c, text: "O usuário foi excluído" }
+  - { id: d, text: "A auditoria cobre apenas recursos do Azure" }
+explanation:
+  correct: "Os registros de auditoria não são instantâneos. Aguarde o tempo necessário para que os eventos apareçam antes de concluir que estão ausentes."
+  wrong:
+    b: "A auditoria está ativada por padrão na maioria das organizações."
+    c: "Os eventos permanecem."
+    d: "Ela cobre o Microsoft 365."

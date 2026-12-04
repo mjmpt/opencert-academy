@@ -1,0 +1,16 @@
+id: cc-q-0064
+exam: isc2-cc
+lang: de
+scenario: "Ein Team liest im Intranet \"Tipps zum Erstellen einprägsamer Passphrasen\"."
+question: "Welche Aussage trifft auf dieses Dokument zu?"
+options:
+  - { id: a, text: "Es ist ein verbindlicher Standard" }
+  - { id: b, text: "Es ist ein Gesetz" }
+  - { id: c, text: "Es ersetzt die Passwortrichtlinie" }
+  - { id: d, text: "Es ist eine Leitlinie (Guideline) und nicht verbindlich" }
+explanation:
+  correct: "Leitlinien sind empfohlene Vorgehensweisen und keine verbindlichen Vorschriften."
+  wrong:
+    a: "Tipps sind Empfehlungen, kein verbindlicher Standard."
+    b: "Das Dokument stammt nicht vom Gesetzgeber."
+    c: "Es unterstützt die Passwortrichtlinie, ersetzt sie aber nicht."

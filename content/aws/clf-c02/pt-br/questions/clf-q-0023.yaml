@@ -1,0 +1,22 @@
+id: clf-q-0023
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma pequena empresa no plano Basic Support quer recomendações automáticas sobre portas
+  abertas em security groups, recursos ociosos e limites de serviço.
+question: >
+  Qual serviço da AWS faz essas verificações?
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: >
+    O Trusted Advisor inspeciona o ambiente e recomenda formas de economizar, melhorar
+    disponibilidade e desempenho e fechar brechas de segurança. O Basic recebe as
+    verificações de limites de serviço e algumas de segurança; planos superiores recebem todas.
+  wrong:
+    b: "O Health Dashboard mostra eventos da AWS que afetam os seus recursos."
+    c: "O Detective ajuda a investigar a causa raiz de achados de segurança."
+    d: "O Marketplace vende software de terceiros."

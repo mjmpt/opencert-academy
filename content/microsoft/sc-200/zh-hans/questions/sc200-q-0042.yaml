@@ -1,0 +1,16 @@
+id: sc200-q-0042
+exam: sc-200
+lang: zh-hans
+scenario: "在实时响应期间，分析师必须运行一个经过批准的 PowerShell 脚本来收集可疑文件的详细信息。"
+question: "需要满足什么条件？"
+options:
+  - { id: a, text: "将脚本上传到实时响应库并使用 run 命令运行；未签名脚本需要开启允许运行未签名脚本的高级设置" }
+  - { id: b, text: "将该脚本通过电子邮件发送给用户" }
+  - { id: c, text: "从 Sentinel 工作簿中运行它" }
+  - { id: d, text: "使用一条 ASR 规则" }
+explanation:
+  correct: "实时响应只能从库中运行脚本；若要运行未签名脚本，必须在高级功能中启用相应设置。"
+  wrong:
+    b: "不属于实时响应方法。"
+    c: "工作簿无法在设备上运行脚本。"
+    d: "ASR 规则不会运行脚本。"

@@ -1,0 +1,16 @@
+id: az900-q-0080
+exam: az-900
+lang: zh-hant
+scenario: "管理員想要從入口網站、CLI、API 或範本部署與管理資源，並接收指標警示。"
+question: "這是哪一項雲端好處？"
+options:
+  - { id: a, text: "可管理性 (Manageability)" }
+  - { id: b, text: "可靠性" }
+  - { id: c, text: "可預測性" }
+  - { id: d, text: "可擴展性" }
+explanation:
+  correct: "可管理性涵蓋雲端的管理（擴展、監控、範本）以及雲端中的管理（入口網站、CLI、API）。"
+  wrong:
+    b: "關於從故障中恢復。"
+    c: "關於預測。"
+    d: "關於容量。"

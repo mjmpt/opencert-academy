@@ -1,0 +1,31 @@
+id: cissp-q-0021
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hardware vendor's firmware update is found to contain a backdoor inserted at the vendor's factory."
+question: "Which risk area does this show?"
+options:
+  - { id: a, text: "Physical security of the customer site" }
+  - { id: b, text: "Supply chain risk" }
+  - { id: c, text: "Social engineering of users" }
+  - { id: d, text: "Insider threat at the customer" }
+answer: [b]
+explanation:
+  correct: "Supply chain risk covers threats introduced by suppliers, manufacturers and service providers."
+  wrong:
+    a: "The compromise happened upstream."
+    c: "Users were not tricked."
+    d: "The insider was at the supplier."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices (NIST)"
+    checked: 2026-11-23
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

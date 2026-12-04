@@ -1,0 +1,16 @@
+id: ace-q-0058
+exam: gcp-ace
+lang: ja
+scenario: "新しい Cloud Run のリビジョンには、全面的な展開の前に、トラフィックの10%を流す必要があります。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "リビジョン間のトラフィック分割" }
+  - { id: b, text: "新しいプロジェクト" }
+  - { id: c, text: "2つ目のリージョン" }
+  - { id: d, text: "予算のアラート" }
+explanation:
+  correct: "Cloud Run は、リビジョン間で割合に基づいてトラフィックを分割できます。"
+  wrong:
+    b: "不要です。"
+    c: "段階的な展開とは関係ありません。"
+    d: "関係ありません。"

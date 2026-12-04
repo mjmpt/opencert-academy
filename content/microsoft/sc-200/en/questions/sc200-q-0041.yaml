@@ -1,0 +1,31 @@
+id: sc200-q-0041
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst needs a forensic set of data from a device, including autoruns, installed programs, network connections and event logs."
+question: "Which action provides this in one step?"
+options:
+  - { id: a, text: "Restrict app execution" }
+  - { id: b, text: "Run antivirus scan" }
+  - { id: c, text: "Initiate automated investigation" }
+  - { id: d, text: "Collect investigation package" }
+answer: [d]
+explanation:
+  correct: "The investigation package gathers forensic data from the device into a downloadable file."
+  wrong:
+    a: "Blocks unsigned apps."
+    b: "Scans files."
+    c: "Runs AIR; not a collection package."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts
+    title: "Take response actions on a device (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["investigation package", "live response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

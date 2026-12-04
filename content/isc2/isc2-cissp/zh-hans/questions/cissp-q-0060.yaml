@@ -1,0 +1,16 @@
+id: cissp-q-0060
+exam: isc2-cissp
+lang: zh-hans
+scenario: "连接两栋建筑的线路靠近大型机械设备，并且必须能够抵抗窃听。"
+question: "哪种传输介质最合适？"
+options:
+  - { id: a, text: "非屏蔽双绞线" }
+  - { id: b, text: "同轴电缆" }
+  - { id: c, text: "Wi-Fi" }
+  - { id: d, text: "光纤电缆" }
+explanation:
+  correct: "光纤不受电磁干扰影响，且很难被窃听。"
+  wrong:
+    a: "容易受到干扰，也容易被窃听。"
+    b: "同样是电信号传输。"
+    c: "采用广播方式，容易被截获。"

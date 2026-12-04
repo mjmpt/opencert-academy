@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: fr
+scenario: "Une entreprise veut que les liens malveillants des courriels soient réécrits et vérifiés au moment où les utilisateurs cliquent dessus."
+question: "Quel produit assure cette fonction ?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Safe Links de Defender for Office 365 vérifie les URL au moment du clic."
+  wrong:
+    a: "Surveille Active Directory."
+    c: "Repère les faiblesses des logiciels."
+    d: "Filtrage réseau."

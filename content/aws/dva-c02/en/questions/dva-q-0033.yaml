@@ -1,0 +1,31 @@
+id: dva-q-0033
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs an audit trail of each use of the key that protects objects in a bucket, and control over who can use the key."
+question: "Which S3 encryption option fits?"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "No encryption with bucket policies" }
+  - { id: c, text: "Client-side encryption with a hard-coded key" }
+  - { id: d, text: "SSE-KMS with a customer managed key" }
+answer: [d]
+explanation:
+  correct: "SSE-KMS with a customer managed key gives a key policy you control and CloudTrail records of each key use."
+  wrong:
+    a: "Keys are managed by S3 with no per-key policy for the team."
+    b: "Does not encrypt."
+    c: "Key in code is a secret leak risk."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html
+    title: "Protecting data with server-side encryption"
+    checked: 2026-11-24
+    expect: ["sse-s3", "sse-kms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: it
+scenario: "Un responsabile di team deve creare e gestire tutte le risorse in un gruppo di risorse, ma non deve concedere l'accesso a nessun altro."
+question: "Quale ruolo predefinito è adatto?"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Contributor" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Contributor può gestire tutte le risorse ma non può assegnare ruoli."
+  wrong:
+    a: "Owner può anche assegnare ruoli."
+    c: "Consente solo la lettura."
+    d: "Gestisce solo gli accessi."

@@ -1,0 +1,16 @@
+id: aplus-q-0070
+exam: aplus
+lang: ja
+scenario: "ノートPCのHDDからカチカチという異音がし、S.M.A.R.T.が警告を報告しています。ユーザーはバックアップを持っていません。"
+question: "最初に何を行うべきですか。"
+options:
+  - { id: a, text: "chkdsk /r を実行する" }
+  - { id: b, text: "ドライブをデフラグする" }
+  - { id: c, text: "Windowsを再インストールする" }
+  - { id: d, text: "ユーザーの重要なデータを直ちに別の場所へコピーする" }
+explanation:
+  correct: "故障しつつあるドライブでは、まずデータの保護を最優先します。"
+  wrong:
+    a: "故障しつつあるドライブに負荷をかけます。"
+    b: "さらに負荷をかけてしまいます。"
+    c: "データが失われます。"

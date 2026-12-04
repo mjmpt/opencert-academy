@@ -1,0 +1,16 @@
+id: a85-q-0066
+exam: hpe6-a85
+lang: es
+scenario: "Un AP muestra muchos reintentos y ruido; el análisis de espectro detecta energía que no es Wi-Fi en su canal."
+question: "¿Cuál es la mejor acción?"
+options:
+  - { id: a, text: "Subir la potencia del AP al máximo" }
+  - { id: b, text: "Reiniciar el AP" }
+  - { id: c, text: "Mover el AP fuera de los canales afectados y buscar la fuente de interferencia" }
+  - { id: d, text: "Ampliar el canal a 160 MHz" }
+explanation:
+  correct: "Evitar o eliminar las fuentes de interferencia que no son Wi-Fi."
+  wrong:
+    a: "Aumenta la interferencia en otras zonas."
+    b: "No elimina la fuente de interferencia."
+    d: "Empeora la situación."

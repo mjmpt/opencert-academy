@@ -1,0 +1,74 @@
+# Google Cloud Professional Cloud Architect. Facts read on Google's certification page in the browser on 2026-11-24
+# (length, fee, languages, format, case studies, validity) and in the standard exam guide PDF read on 2026-11-23.
+# Objective titles only; the "considerations" bullets of the guide are explained in our own words in the lessons.
+checked: 2026-11-24
+
+exams:
+  - id: gcp-pca
+    vendor: Google Cloud
+    name: Professional Cloud Architect
+    code: not stated
+    version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "Each exam includes 2 case studies; case study questions make up 20-30% of the exam. A shorter renewal exam is available."
+    question_count: "50-60 multiple choice and multiple select"
+    duration_minutes: 120
+    passing_score: not stated
+    aliases: ["Professional Cloud Architect", "Google PCA", "PCA", "Google Cloud Architect", "GCP Architect"]
+    practice: { questions: 60, minutes: 120, percent: true, pass: 70, estimated: [pass], note: "Google states 50 to 60 questions and does not publish a passing score." }
+    price_usd: "200 plus tax where applicable"
+    retirement: not stated
+    delivery: "Online-proctored or onsite-proctored"
+    validity: "2 years"
+    prerequisites: "None (3+ years of industry experience, including 1+ years designing and managing solutions on Google Cloud, recommended)"
+    sources:
+      - https://cloud.google.com/learn/certification/cloud-architect
+      - https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf
+    domains:
+      - id: pca-1
+        name: Designing and planning a cloud solution architecture
+        weight: "~25%"
+        objectives:
+          - { id: pca-1.1, name: Designing a cloud solution infrastructure that meets business requirements }
+          - { id: pca-1.2, name: Designing a cloud solution infrastructure that meets technical requirements }
+          - { id: pca-1.3, name: "Designing network, storage, and compute resources" }
+          - { id: pca-1.4, name: Creating a migration plan }
+          - { id: pca-1.5, name: Envisioning future solution improvements }
+      - id: pca-2
+        name: Managing and provisioning a cloud solution infrastructure
+        weight: "~17.5%"
+        objectives:
+          - { id: pca-2.1, name: Configuring network topologies }
+          - { id: pca-2.2, name: Configuring individual storage systems }
+          - { id: pca-2.3, name: Configuring compute systems }
+          - { id: pca-2.4, name: Leveraging Gemini Enterprise Agent Platform for end-to-end ML workflows }
+          - { id: pca-2.5, name: Configuring prebuilt solutions or APIs with Agent Platform }
+      - id: pca-3
+        name: Designing for security and compliance
+        weight: "~17.5%"
+        objectives:
+          - { id: pca-3.1, name: Designing for security }
+          - { id: pca-3.2, name: Designing for compliance }
+      - id: pca-4
+        name: Analyzing and optimizing technical and business processes
+        weight: "~15%"
+        objectives:
+          - { id: pca-4.1, name: Analyzing and defining technical processes }
+          - { id: pca-4.2, name: Analyzing and defining business processes }
+      - id: pca-5
+        name: Managing implementation
+        weight: "~12.5%"
+        objectives:
+          - { id: pca-5.1, name: Advising development and operation teams to ensure the successful deployment of the solution }
+          - { id: pca-5.2, name: Interacting with Google Cloud programmatically }
+      - id: pca-6
+        name: Ensuring solution and operations excellence
+        weight: "~12.5%"
+        objectives:
+          - { id: pca-6.1, name: Understanding the principles and recommendations of the operational excellence pillar of the Google Cloud Well-Architected Framework }
+          - { id: pca-6.2, name: Familiarity with Google Cloud Observability solutions }
+          - { id: pca-6.3, name: Deployment and release management }
+          - { id: pca-6.4, name: Assisting with the support of deployed solutions }
+          - { id: pca-6.5, name: Evaluating quality control measures }
+          - { id: pca-6.6, name: Ensuring the reliability of solutions in production }

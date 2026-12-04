@@ -1,0 +1,16 @@
+id: cissp-q-0178
+exam: isc2-cissp
+lang: zh-hans
+scenario: "灾备团队希望在生产系统继续运行的同时，在备用站点启动各系统，以测试其计划。"
+question: "这是哪种测试类型？"
+options:
+  - { id: a, text: "并行测试" }
+  - { id: b, text: "完全中断测试" }
+  - { id: c, text: "通读检查" }
+  - { id: d, text: "桌面演练" }
+explanation:
+  correct: "并行测试会让恢复系统与生产系统同时运行，从而在不影响运营的前提下测试真实的恢复能力。"
+  wrong:
+    b: "生产系统会被关闭。"
+    c: "仅是纸面审查。"
+    d: "以讨论为基础。"

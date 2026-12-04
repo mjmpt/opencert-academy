@@ -1,0 +1,16 @@
+id: az900-q-0136
+exam: az-900
+lang: it
+scenario: "Gli amministratori ottengono i diritti di accesso amministrativo esclusivamente per l'ora in cui ne hanno bisogno per effettuare una modifica."
+question: "Quale principio di Zero Trust viene applicato?"
+options:
+  - { id: a, text: "Verifica esplicitamente" }
+  - { id: b, text: "Usa l'accesso con privilegi minimi" }
+  - { id: c, text: "Presumi una violazione" }
+  - { id: d, text: "Modello basato sul consumo" }
+explanation:
+  correct: "Il principio dei privilegi minimi include l'accesso just-in-time e just-enough."
+  wrong:
+    a: "Riguarda l'autenticazione basata su tutti i segnali."
+    c: "Riguarda la limitazione del raggio d'azione e il rilevamento delle minacce."
+    d: "Un modello di prezzo."

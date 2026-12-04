@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: id
+scenario: "Asisten khusus suara berfungsi dengan baik bagi sebagian besar pengguna tetapi tidak dapat digunakan oleh pelanggan tunarungu."
+question: "Prinsip manakah yang harus ditangani oleh tim desain?"
+options:
+  - { id: a, text: "Keadilan" }
+  - { id: b, text: "Transparansi" }
+  - { id: c, text: "Privasi dan keamanan" }
+  - { id: d, text: "Inklusivitas" }
+explanation:
+  correct: "Inklusivitas berarti merancang agar orang dari segala kemampuan dapat menggunakan sistem, misalnya dengan alternatif teks."
+  wrong:
+    a: "Keadilan adalah tentang hasil yang tidak setara bagi orang yang serupa."
+    b: "Tentang pemahaman sistem."
+    c: "Tentang perlindungan data."

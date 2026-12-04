@@ -1,0 +1,16 @@
+id: cdl-q-0039
+exam: gcp-cdl
+lang: fr
+scenario: "Un propriétaire de projet veut recevoir un courriel lorsque les dépenses atteignent 50, 90 et 100 pour cent du montant mensuel."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Un quota de ressources" }
+  - { id: b, text: "Une Spot VM" }
+  - { id: c, text: "Un budget avec des règles de seuil dans Cloud Billing" }
+  - { id: d, text: "Cloud Trace" }
+explanation:
+  correct: "Les budgets Cloud Billing envoient des alertes lorsque les dépenses réelles ou prévisionnelles franchissent les règles de seuil que vous avez définies."
+  wrong:
+    a: "Les quotas limitent l'usage des ressources ; ils n'envoient pas d'alertes de dépenses."
+    b: "Spot est un modèle de tarification."
+    d: "Trace mesure la latence."

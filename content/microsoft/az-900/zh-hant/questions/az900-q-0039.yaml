@@ -1,0 +1,19 @@
+id: az900-q-0039
+exam: az-900
+lang: zh-hant
+scenario: >
+  一個研究實驗室在夜間算繪 3D 模型。這些工作經常儲存其進度，因此它們可以停止和重新啟動而不會遺失工作。該實驗室希望獲得盡可能最低的計算價格，並且不介意在短時間內收回 VM。
+question: >
+  哪一種定價選項最適合？
+options:
+  - { id: a, text: "Azure Spot 虛擬機器" }
+  - { id: b, text: "三年期保留" }
+  - { id: c, text: "無折扣的隨用隨付 VM" }
+  - { id: d, text: "Azure Hybrid Benefit" }
+explanation:
+  correct: >
+    Spot VM 以大幅折扣使用閒置的 Azure 容量。當 Azure 需要取回容量時可以將其收回，因此它們非常適合可中斷的工作，例如可以重新啟動的批次和算繪工作。
+  wrong:
+    b: 保留適用於全天候執行多年的 VM，而非夜間工作。
+    c: 隨用隨付可行，但對於可中斷的工作而言，其成本高於 Spot。
+    d: Azure Hybrid Benefit 可重複使用現有的 Windows Server 或 SQL Server 授權。情境中未提及授權。

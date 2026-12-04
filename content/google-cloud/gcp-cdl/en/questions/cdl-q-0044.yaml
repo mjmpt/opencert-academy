@@ -1,0 +1,31 @@
+id: cdl-q-0044
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An insurer's board asks what \"digital transformation\" means for its claims process."
+question: "Which statement best describes digital transformation?"
+options:
+  - { id: a, text: "Replacing old servers with newer servers in the same datacenter" }
+  - { id: b, text: "Moving every application to virtual machines in the cloud without changes" }
+  - { id: c, text: "Using modern digital technology to change processes, culture and how value reaches customers" }
+  - { id: d, text: "Buying a single software package for all departments" }
+answer: [c]
+explanation:
+  correct: "Digital transformation uses technology to change how the organization works and serves customers, not just where its servers run."
+  wrong:
+    a: "A hardware refresh does not change how the business works."
+    b: "That is a migration step, not the full transformation."
+    d: "One purchase does not change processes and culture by itself."
+sources:
+  - url: https://cloud.google.com/learn/what-is-digital-transformation
+    title: "What is digital transformation? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["digital transformation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

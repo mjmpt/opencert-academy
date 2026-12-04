@@ -1,0 +1,16 @@
+id: dva-q-0049
+exam: dva-c02
+lang: ko
+scenario: "개발자가 코드를 푸시하기 전에 샘플 S3 이벤트로 하나의 Lambda 함수를 로컬에서 실행하고자 합니다."
+question: "어떤 명령어가 적합합니까?"
+options:
+  - { id: a, text: "sam local generate-event s3 put 실행 후 -e와 함께 sam local invoke 실행" }
+  - { id: b, text: "sam deploy --guided" }
+  - { id: c, text: "$LATEST에 대한 aws lambda invoke" }
+  - { id: d, text: "sam package" }
+explanation:
+  correct: "generate-event는 샘플 이벤트를 생성하고 sam local invoke는 로컬 Lambda 유사 컨테이너에서 함수를 한 번 실행합니다."
+  wrong:
+    b: "AWS에 배포합니다."
+    c: "로컬이 아니라 AWS에서 실행됩니다."
+    d: "아티팩트를 업로드합니다."

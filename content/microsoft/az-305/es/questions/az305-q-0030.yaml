@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: es
+scenario: "Un equipo de ciencia de datos quiere cuadernos Spark sobre el data lake para entrenar modelos de abandono de clientes."
+question: "¿Qué capacidad es la adecuada?"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "Un servicio de análisis basado en Spark, como Azure Databricks o los cuadernos de Fabric" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Los cuadernos Spark ejecutan preparación de datos y aprendizaje automático a gran escala sobre los datos del lake."
+  wrong:
+    a: "Flujos de integración."
+    c: "Enrutamiento DNS."
+    d: "Acceso de administración."

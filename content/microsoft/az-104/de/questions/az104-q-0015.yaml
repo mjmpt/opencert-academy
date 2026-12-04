@@ -1,0 +1,16 @@
+id: az104-q-0015
+exam: az-104
+lang: de
+scenario: "Ein Administrator generiert key1 eines Speicherkontos neu."
+question: "Was passiert mit SAS-Token, die mit key1 signiert wurden?"
+options:
+  - { id: a, text: "Sie funktionieren nicht mehr" }
+  - { id: b, text: "Sie funktionieren weiter, bis sie ablaufen" }
+  - { id: c, text: "Sie werden automatisch mit key2 neu signiert" }
+  - { id: d, text: "Nur Schreibberechtigungen werden entfernt" }
+explanation:
+  correct: "Mit einem Schlüssel signierte SAS-Token werden ungültig, sobald dieser Schlüssel neu generiert wird."
+  wrong:
+    b: "Die Neugenerierung des Signaturschlüssels macht sie ungültig."
+    c: "Erfolgt nicht automatisch."
+    d: "Jeglicher Zugriff über diese Token endet."

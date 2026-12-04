@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: pt-br
+scenario: "Servidores web precisam alcançar servidores de banco de dados na porta 1433, e novos servidores são adicionados com frequência. A equipe quer regras sem endereços IP."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Endpoints de serviço" }
+  - { id: b, text: "Grupos de segurança de aplicativo referenciados nas regras do NSG" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Um balanceador de carga público" }
+explanation:
+  correct: "Os ASGs agrupam NICs por função, para que as regras do NSG façam referência a funções em vez de endereços IP."
+  wrong:
+    a: "Para acesso a PaaS."
+    c: "Resolução de nomes."
+    d: "Distribui o tráfego."

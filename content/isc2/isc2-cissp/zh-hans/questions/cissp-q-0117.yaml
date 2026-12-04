@@ -1,0 +1,16 @@
+id: cissp-q-0117
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个团队希望找出其应用程序中存在漏洞的开源库。"
+question: "哪种工具适用？"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "软件成分分析（SCA）" }
+  - { id: c, text: "数据包嗅探器" }
+  - { id: d, text: "蜜罐" }
+explanation:
+  correct: "SCA 用于识别第三方组件及其已知漏洞。"
+  wrong:
+    a: "从外部测试正在运行的应用程序。"
+    c: "用于捕获流量。"
+    d: "这是一个诱饵系统。"

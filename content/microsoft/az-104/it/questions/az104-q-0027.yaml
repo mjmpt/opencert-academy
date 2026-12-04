@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: it
+scenario: "Un modello deve distribuire lo stesso account di archiviazione in più ambienti, ogni volta con un nome diverso."
+question: "Dove deve essere definito il nome?"
+options:
+  - { id: a, text: "Come parametro fornito al momento della distribuzione" }
+  - { id: b, text: "Come valore hardcoded nella sezione resources" }
+  - { id: c, text: "Come output" }
+  - { id: d, text: "Nel campo $schema" }
+explanation:
+  correct: "I parametri forniscono i valori che variano per ogni distribuzione, spesso tramite file dei parametri."
+  wrong:
+    b: "Richiederebbe una modifica per ciascun ambiente."
+    c: "Gli output restituiscono valori al termine della distribuzione."
+    d: "Definisce lo schema del modello."

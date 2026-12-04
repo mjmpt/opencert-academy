@@ -1,0 +1,23 @@
+id: az900-q-0060
+exam: az-900
+lang: it
+scenario: >
+  Il team di reperibilità di un negozio online desidera ricevere un messaggio di
+  testo e un'email ogni volta che la CPU media delle VM di pagamento rimane
+  superiore al 90 percento per 10 minuti.
+question: >
+  Cosa deve configurare il team in Azure Monitor?
+options:
+  - { id: a, text: "Una regola di avviso metrica che utilizza un gruppo di azione" }
+  - { id: b, text: "Un blocco di risorsa sulle VM di pagamento" }
+  - { id: c, text: "Una raccomandazione di Azure Advisor" }
+  - { id: d, text: "Un tag denominato alert=cpu sulle VM" }
+explanation:
+  correct: >
+    Gli avvisi di Azure Monitor valutano le regole su metriche o log. Quando la
+    regola si attiva, un gruppo di azione invia le notifiche, come SMS ed email,
+    oppure avvia un'azione automatizzata.
+  wrong:
+    b: Un blocco impedisce l'eliminazione o le modifiche. Non monitora la CPU.
+    c: Advisor fornisce raccomandazioni periodiche, non notifiche in tempo reale.
+    d: Un tag è un'etichetta. Non attiva notifiche autonomamente.

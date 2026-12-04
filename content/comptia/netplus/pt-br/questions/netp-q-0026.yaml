@@ -1,0 +1,16 @@
+id: netp-q-0026
+exam: netplus
+lang: pt-br
+scenario: "Filiais se conectam somente à sede, e todo o tráfego entre as filiais passa por ela."
+question: "Qual topologia é esta?"
+options:
+  - { id: a, text: "Malha completa" }
+  - { id: b, text: "Ponto a ponto entre todas as filiais" }
+  - { id: c, text: "Estrela com concentrador (hub and spoke)" }
+  - { id: d, text: "Barramento" }
+explanation:
+  correct: "Na topologia hub and spoke, os ramos se conectam a um concentrador central."
+  wrong:
+    a: "Cada site se conecta a todos os outros."
+    b: "Igual à malha completa."
+    d: "Meio compartilhado."

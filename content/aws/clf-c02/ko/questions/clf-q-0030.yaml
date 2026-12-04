@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: ko
+scenario: "한 팀이 Amazon ECS에서 컨테이너를 실행합니다. 컨테이너를 호스팅하는 EC2 인스턴스의 패치와 확장을 그만 관리하고 싶어 합니다."
+question: "어떤 옵션을 사용해야 합니까?"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "Fargate는 ECS와 EKS를 위한 서버리스 컴퓨팅 엔진입니다. 여러분이 컨테이너를 정의하면 AWS가 여러분이 관리할 인스턴스 없이 컨테이너를 실행합니다."
+  wrong:
+    b: "Lightsail은 여전히 여러분이 관리하는 단순한 가상 서버를 제공합니다."
+    c: "Spot Instances는 가격을 낮추지만, 여전히 패치하고 확장해야 하는 인스턴스입니다."
+    d: "Elastic Beanstalk은 플랫폼을 관리하지만, 그 환경은 여러분의 계정에 있는 EC2 인스턴스에서 실행됩니다."

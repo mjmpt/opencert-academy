@@ -1,0 +1,31 @@
+id: pca-q-0032
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "400 TB must move from an on-premises data center in three weeks over a busy 1 Gbps link."
+question: "Which option fits?"
+options:
+  - { id: a, text: "gcloud storage cp over the link" }
+  - { id: b, text: "Transfer Appliance" }
+  - { id: c, text: "Storage Transfer Service over the internet only" }
+  - { id: d, text: "Email" }
+answer: [b]
+explanation:
+  correct: "Transfer Appliance ships data offline when network transfer cannot meet the deadline."
+  wrong:
+    a: "Would take far too long."
+    c: "Bandwidth too low."
+    d: "Not viable."
+sources:
+  - url: https://cloud.google.com/transfer-appliance/docs/4.0/overview
+    title: "Transfer Appliance overview"
+    checked: 2026-11-24
+    expect: ["transfer appliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

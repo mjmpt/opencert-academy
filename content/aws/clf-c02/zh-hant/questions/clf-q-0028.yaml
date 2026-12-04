@@ -1,0 +1,16 @@
+id: clf-q-0028
+exam: clf-c02
+lang: zh-hant
+scenario: "一個託管在歐洲某個 AWS Region 的影音平台，對於澳洲的使用者載入速度很慢。"
+question: "哪一項服務會透過把內容快取到更靠近這些使用者的位置，來降低延遲？"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "CloudFront 是內容傳遞網路，會把內容快取在全球各地的邊緣位置，靠近觀看者。"
+  wrong:
+    a: "Direct Connect 把您自己的網路連到 AWS。"
+    c: "Outposts 是把 AWS 機櫃放進您自己的資料中心。"
+    d: "Route 53 Resolver 回應 VPC 內的 DNS 查詢；它不會快取影片。"

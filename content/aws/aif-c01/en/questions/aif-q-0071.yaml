@@ -1,0 +1,31 @@
+id: aif-q-0071
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two models meet a team's quality bar for a classification task. One is a very large model; the other is much smaller and uses far less compute per request."
+question: "From a responsible model selection view, which is preferable?"
+options:
+  - { id: a, text: "The large model, because bigger is safer" }
+  - { id: b, text: "The smaller model, because it meets the need with lower energy use" }
+  - { id: c, text: "Either, because sustainability is not a selection factor" }
+  - { id: d, text: "Neither; build a rules engine" }
+answer: [b]
+explanation:
+  correct: "Responsible selection includes environmental impact; when quality is equal, the smaller, more efficient model is the more sustainable choice."
+  wrong:
+    a: "Size does not make a model more responsible."
+    c: "The exam guide lists environmental considerations and sustainability as selection factors."
+    d: "The task is suited to ML and both models meet the bar."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+    title: "AIF-C01 exam guide, Domain 4 (AWS)"
+    checked: 2026-11-24
+    expect: ["sustainability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

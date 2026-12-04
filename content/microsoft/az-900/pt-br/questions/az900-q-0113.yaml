@@ -1,0 +1,16 @@
+id: az900-q-0113
+exam: az-900
+lang: pt-br
+scenario: "Um front end web precisa repassar trabalhos de pedidos a um worker em segundo plano sem esperar por ele."
+question: "Qual serviço de armazenamento se encaixa?"
+options:
+  - { id: a, text: "Azure Disks" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Blobs na camada Archive" }
+explanation:
+  correct: "O Queue Storage guarda mensagens para que os componentes trabalhem de forma assíncrona."
+  wrong:
+    a: "Armazenamento em bloco para VMs."
+    b: "Compartilhamentos de arquivos."
+    d: "Armazenamento offline."

@@ -1,0 +1,16 @@
+id: clf-q-0034
+exam: clf-c02
+lang: it
+scenario: "Una pagina del catalogo prodotti esegue la stessa query lenta sul database migliaia di volte al minuto."
+question: "Quale servizio può mantenere i risultati in memoria per ridurre il carico sul database?"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "ElastiCache è una cache in memoria. Memorizzarvi i risultati delle query frequenti riduce il tempo di risposta e il carico sul database."
+  wrong:
+    b: "EBS è storage a blocchi per EC2, non uno strato di cache per i risultati delle query."
+    c: "DMS migra i database."
+    d: "Athena esegue SQL su file in S3."

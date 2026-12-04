@@ -1,0 +1,31 @@
+id: aplus-q-0024
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An old PC runs a school bell system on an unsupported OS that cannot be upgraded yet."
+question: "What is the best interim protection?"
+options:
+  - { id: a, text: "Connect it directly to the internet for updates" }
+  - { id: b, text: "Install more RAM" }
+  - { id: c, text: "Give all staff remote access to it" }
+  - { id: d, text: "Isolate it on its own network segment with only required traffic allowed" }
+answer: [d]
+explanation:
+  correct: "Segmentation limits exposure of legacy and embedded systems."
+  wrong:
+    a: "No updates exist."
+    b: "Unrelated."
+    c: "Increases risk."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424 The Syslog Protocol"
+    checked: 2026-11-24
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

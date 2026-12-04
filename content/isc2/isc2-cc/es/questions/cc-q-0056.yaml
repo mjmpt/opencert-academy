@@ -1,0 +1,16 @@
+id: cc-q-0056
+exam: isc2-cc
+lang: es
+scenario: "Un gerente niega haber aprobado un pago, pero el sistema muestra una firma digital hecha con su clave privada."
+question: "¿Qué propiedad aporta la firma?"
+options:
+  - { id: a, text: "No repudio" }
+  - { id: b, text: "Disponibilidad" }
+  - { id: c, text: "Anonimato" }
+  - { id: d, text: "Confidencialidad" }
+explanation:
+  correct: "Una firma vinculada a la clave de una sola persona, junto con un registro a prueba de manipulaciones, respalda el no repudio."
+  wrong:
+    b: "Se refiere al acceso cuando se necesita."
+    c: "Es lo contrario."
+    d: "Una firma no oculta el contenido."

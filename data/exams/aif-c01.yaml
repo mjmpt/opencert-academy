@@ -1,0 +1,59 @@
+# AWS Certified AI Practitioner. Facts read on 2026-11-22 from the AWS certification
+# page and the exam guide on docs.aws.amazon.com (AIF-C01 is still current).
+exams:
+  - id: aif-c01
+    vendor: AWS
+    name: "AWS Certified AI Practitioner"
+    code: AIF-C01
+    version: "exam guide revision 1.2 (2026-10-29)"
+    target_for_content: true
+    exam_languages: [ar, en, fr-FR, ja, ko, pt-BR, es-419, es-ES, zh-Hans, zh-Hant]
+    language_notes: "The certification page still lists Italian and German, with a note that both retire after 2026-10-15 (a date already past on 2026-11-22)."
+    question_count: "65 (50 scored, 15 unscored)"
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 90
+    passing_score: "700 on a 100-1000 scale, compensatory"
+    aliases: ["AWS AI Practitioner", "AI Practitioner", "AIFC01"]
+    practice: { questions: 65, minutes: 90, scale_min: 100, scale_max: 1000, pass: 700 }
+    price_usd: 100
+    retirement: not stated
+    checked: 2026-11-22
+    sources:
+      - https://aws.amazon.com/certification/certified-ai-practitioner/
+      - https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html
+      - https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html
+    domains:
+      - id: aif-1
+        name: Fundamentals of AI and ML
+        weight: "20%"
+        objectives:
+          - { id: aif-1.1, name: Explain basic AI concepts and terminologies }
+          - { id: aif-1.2, name: Identify practical use cases for AI }
+          - { id: aif-1.3, name: Describe the AI/ML development lifecycle }
+      - id: aif-2
+        name: Fundamentals of GenAI
+        weight: "24%"
+        objectives:
+          - { id: aif-2.1, name: Explain the basic concepts of generative AI (GenAI) }
+          - { id: aif-2.2, name: Understand the capabilities and limitations of GenAI for solving business problems }
+          - { id: aif-2.3, name: Describe AWS infrastructure and technologies for building GenAI applications }
+      - id: aif-3
+        name: Applications of Foundation Models
+        weight: "28%"
+        objectives:
+          - { id: aif-3.1, name: Describe design considerations for applications that use foundation models (FMs) }
+          - { id: aif-3.2, name: Choose effective prompt engineering techniques }
+          - { id: aif-3.3, name: Describe the training and fine-tuning process for FMs }
+          - { id: aif-3.4, name: Describe methods to evaluate FM performance }
+      - id: aif-4
+        name: Guidelines for Responsible AI
+        weight: "14%"
+        objectives:
+          - { id: aif-4.1, name: Explain the development of AI systems that are responsible }
+          - { id: aif-4.2, name: Recognize the importance of transparent and explainable models }
+      - id: aif-5
+        name: "Security, Compliance, and Governance for AI Solutions"
+        weight: "14%"
+        objectives:
+          - { id: aif-5.1, name: Explain methods to secure AI systems }
+          - { id: aif-5.2, name: Recognize governance and compliance regulations for AI systems }

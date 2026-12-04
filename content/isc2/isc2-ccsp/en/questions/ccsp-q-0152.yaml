@@ -1,0 +1,31 @@
+id: ccsp-q-0152
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated bank's contract with a SaaS provider gives no way to check the provider's controls."
+question: "Which clause should be negotiated?"
+options:
+  - { id: a, text: "A right to audit, satisfied by on-site audits or independent reports" }
+  - { id: b, text: "A marketing clause" }
+  - { id: c, text: "A lower price" }
+  - { id: d, text: "Automatic renewal" }
+answer: [a]
+explanation:
+  correct: "Right-to-audit clauses give the customer and its regulators a way to verify controls."
+  wrong:
+    b: "Unrelated."
+    c: "Does not give assurance."
+    d: "Increases lock-in."
+sources:
+  - url: https://www.iso.org/standard/82905.html
+    title: "ISO/IEC 27036"
+    checked: 2026-11-24
+    expect: ["27036"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

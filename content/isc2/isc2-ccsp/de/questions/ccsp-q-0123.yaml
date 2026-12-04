@@ -1,0 +1,16 @@
+id: ccsp-q-0123
+exam: isc2-ccsp
+lang: de
+scenario: "Eine VM-Vorlage aktiviert virtuelles USB, gemeinsame Zwischenablage sowie Drag-and-Drop mit der Verwaltungskonsole."
+question: "Was sollte der Härtungsstandard vorgeben?"
+options:
+  - { id: a, text: "Aus Bequemlichkeit beibehalten" }
+  - { id: b, text: "Weitere virtuelle Geräte aktivieren" }
+  - { id: c, text: "Sie nur freitags deaktivieren" }
+  - { id: d, text: "Ungenutzte virtuelle Geräte und Host-Gast-Freigabefunktionen deaktivieren" }
+explanation:
+  correct: "Das Entfernen nicht benötigter virtueller Hardware verringert Pfade zwischen Gast und Host."
+  wrong:
+    a: "Vergrößert die Angriffsfläche."
+    b: "Noch größere Angriffsfläche."
+    c: "Keine wirksame Kontrolle."

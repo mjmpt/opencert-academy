@@ -1,0 +1,16 @@
+id: clf-q-0043
+exam: clf-c02
+lang: ja
+scenario: "あるデータサイエンスチームが、自社データを使って独自の機械学習モデルを構築、トレーニング、デプロイするためのマネージドサービスを求めています。"
+question: "どのサービスを使用すべきですか。"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "Amazon SageMaker AI" }
+  - { id: c, text: "Amazon Quick" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "Amazon SageMaker AIは、カスタムの機械学習モデルを構築、トレーニング、デプロイするためのフルマネージドサービスです。"
+  wrong:
+    a: "Amazon Comprehendは事前構築済みの自然言語処理サービスであり、独自モデルを構築するプラットフォームではありません。"
+    c: "Amazon Quickはビジネスインテリジェンスのダッシュボードや分析のためのサービスです。"
+    d: "AWS Glueはデータの準備やカタログ化を行うサービスです。"

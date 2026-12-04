@@ -1,0 +1,16 @@
+id: sc200-q-0054
+exam: sc-200
+lang: fr
+scenario: "Après la compromission d'un appareil, l'analyste veut voir quels autres appareils, comptes et ressources un attaquant pourrait atteindre à partir de celui-ci."
+question: "Quelle fonctionnalité permet de voir cela ?"
+options:
+  - { id: a, text: "Une watchlist Sentinel" }
+  - { id: b, text: "La chronologie de l'appareil" }
+  - { id: c, text: "Un graphe de chasse montrant le rayon d'impact" }
+  - { id: d, text: "L'historique du Secure Score" }
+explanation:
+  correct: "Les graphes de chasse visualisent les relations et les chemins entre entités, y compris le rayon d'impact depuis un actif compromis."
+  wrong:
+    a: "Données de référence."
+    b: "Événements d'un seul appareil."
+    d: "Tendance de la posture de sécurité."

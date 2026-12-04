@@ -1,0 +1,16 @@
+id: az104-q-0013
+exam: az-104
+lang: pt-br
+scenario: "Um parceiro de impressão precisa de acesso somente leitura a um contêiner de blobs por sete dias, sem receber nenhuma chave de conta."
+question: "O que deve ser fornecido?"
+options:
+  - { id: a, text: "A chave de acesso da conta de armazenamento" }
+  - { id: b, text: "Um token SAS com permissão de leitura e validade de sete dias" }
+  - { id: c, text: "A função Proprietário na assinatura" }
+  - { id: d, text: "Acesso anônimo público na conta" }
+explanation:
+  correct: "Uma assinatura de acesso compartilhado concede permissões limitadas a recursos específicos, por um tempo definido."
+  wrong:
+    a: "Concede acesso total à conta."
+    c: "Muito amplo."
+    d: "Expõe os dados a qualquer pessoa."

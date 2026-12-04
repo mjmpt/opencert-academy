@@ -1,0 +1,16 @@
+id: ccna-q-0045
+exam: ccna-v2
+lang: ja
+scenario: "ある会社は、20 台の店舗ルータと本社の間で、店舗の PC には VPN ソフトウェアを入れずに、常時の暗号化接続を求めています。"
+question: "どの VPN の種類が適していますか。"
+options:
+  - { id: a, text: "リモートアクセス VPN" }
+  - { id: b, text: "各 PC からの SSH トンネル" }
+  - { id: c, text: "拠点間 IPsec VPN" }
+  - { id: d, text: "IPsec なしの GRE" }
+explanation:
+  correct: "拠点間 VPN はゲートウェイ同士を接続するため、その背後のホストにはクライアントソフトウェアが必要ありません。"
+  wrong:
+    a: "それは個々のユーザーの機器向けです。"
+    b: "拡張性がなく、適していません。"
+    d: "GRE だけでは暗号化されません。"

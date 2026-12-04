@@ -1,0 +1,31 @@
+id: ccsp-q-0147
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants ISO/IEC 27001 certification next year and does not know how far its current controls are from the standard."
+question: "What should it do first?"
+options:
+  - { id: a, text: "Book the certification audit immediately" }
+  - { id: b, text: "Buy new tools" }
+  - { id: c, text: "Perform a gap analysis against the standard's requirements" }
+  - { id: d, text: "Write a press release" }
+answer: [c]
+explanation:
+  correct: "A gap analysis compares current practice with the requirements and drives the improvement plan."
+  wrong:
+    a: "Likely to fail."
+    b: "Without knowing the gaps."
+    d: "Premature."
+sources:
+  - url: https://www.iso.org/standard/27001
+    title: "ISO/IEC 27001"
+    checked: 2026-11-24
+    expect: ["27001"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0058
+exam: sc-200
+lang: de
+scenario: "Ein Hunt muss 18 Monate Proxy-Logs durchsuchen, die in der Lake-Ebene des Data Lake liegen, und zwar nach einer Domain. Die passenden Zeilen sollen für Analysten zum schnellen Abfragen gespeichert werden."
+question: "Welcher Ansatz passt?"
+options:
+  - { id: a, text: "Eine nahezu echtzeitnahe Regel" }
+  - { id: b, text: "Ein KQL-Auftrag im Data Lake, der die Ergebnisse in eine Tabelle der Analyseebene schreibt" }
+  - { id: c, text: "Ein Livestream" }
+  - { id: d, text: "Eine Automatisierungsregel" }
+explanation:
+  correct: "KQL-Aufträge im Data Lake führen Abfragen über langfristige Daten aus und können Ergebnisse in Tabellen der Analyseebene übernehmen."
+  wrong:
+    a: "Fragt aktuelle Daten der Analyseebene ab."
+    c: "Beobachtet nur neue Ereignisse."
+    d: "Bearbeitet Vorfälle."

@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: ko
+scenario: "분석가가 디바이스에서 라이브 응답(live response) 세션을 실행할 수 있어야 하지만 디바이스 페이지에 해당 옵션이 표시되지 않습니다."
+question: "무엇을 켜야 합니까?"
+options:
+  - { id: a, text: "변조 보호(Tamper protection)" }
+  - { id: b, text: "ASR 규칙" }
+  - { id: c, text: "Sentinel 플레이북" }
+  - { id: d, text: "Defender for Endpoint 고급 기능의 라이브 응답" }
+explanation:
+  correct: "라이브 응답은 Settings > Endpoints > Advanced features에서 활성화하며, 서명되지 않은 스크립트 실행은 별도 설정입니다."
+  wrong:
+    a: "설정을 보호하지만 라이브 응답을 활성화하지는 않습니다."
+    b: "관련이 없습니다."
+    c: "디바이스가 아니라 Sentinel에서 실행됩니다."

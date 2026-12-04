@@ -1,0 +1,16 @@
+id: cc-q-0052
+exam: isc2-cc
+lang: es
+scenario: "Una firma de pruebas de penetración está lista para empezar a probar la red de producción de un cliente la próxima semana."
+question: "¿Qué debe existir antes de que empiecen las pruebas?"
+options:
+  - { id: a, text: "Un acuerdo verbal con la mesa de ayuda de TI" }
+  - { id: b, text: "El cortafuegos del cliente apagado" }
+  - { id: c, text: "Una lista de todas las vulnerabilidades ya conocidas" }
+  - { id: d, text: "Una autorización por escrito con un alcance acordado y reglas de compromiso" }
+explanation:
+  correct: "Las pruebas necesitan permiso por escrito de alguien con autoridad, además de alcance, fechas, métodos y contactos. Sin eso, las pruebas pueden ser ilegales."
+  wrong:
+    a: "La aprobación verbal de la persona equivocada no basta."
+    b: "Las pruebas deben reflejar las condiciones reales, salvo que se acuerde otra cosa."
+    c: "Es útil, pero no es la condición previa."

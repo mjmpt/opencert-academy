@@ -1,0 +1,16 @@
+id: aplus-q-0159
+exam: aplus
+lang: de
+scenario: "Ein Smartphone-Browser zeigt \"Ihr Telefon ist infiziert, installieren Sie jetzt Cleaner Pro\" an."
+question: "Was sollte die Benutzerin tun?"
+options:
+  - { id: a, text: "Cleaner Pro installieren" }
+  - { id: b, text: "Sofort auf die Werkseinstellungen zurücksetzen" }
+  - { id: c, text: "Die Seite schließen, Benachrichtigungen der Website blockieren und die App nicht installieren" }
+  - { id: d, text: "Das Telefon für einen Tag ausschalten" }
+explanation:
+  correct: "Gefälschte Warnungen stammen von Websites, um Schad-Apps zu verbreiten."
+  wrong:
+    a: "Vermutlich schädlich."
+    b: "Nicht erforderlich."
+    d: "Nicht erforderlich."

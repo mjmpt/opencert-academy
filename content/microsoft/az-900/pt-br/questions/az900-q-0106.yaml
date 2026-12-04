@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: pt-br
+scenario: "200 atendentes de call center precisam de desktops Windows que possam acessar de casa, com muitos usuários compartilhando uma VM."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Virtual Machine Scale Sets" }
+  - { id: b, text: "Conjuntos de disponibilidade" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Virtual Desktop com Windows multissessão" }
+explanation:
+  correct: "O Azure Virtual Desktop entrega desktops e apps virtuais, incluindo o Windows multissessão."
+  wrong:
+    a: "Cargas de servidor."
+    b: "Resiliência para VMs."
+    c: "Código serverless."

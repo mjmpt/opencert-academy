@@ -1,0 +1,16 @@
+id: aif-q-0016
+exam: aif-c01
+lang: zh-hans
+scenario: "一个数据科学团队希望选择一个开源预训练模型，并通过几个步骤将其部署到自己的账户中。"
+question: "哪项 AWS 功能最合适？"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+explanation:
+  correct: "SageMaker JumpStart 提供可在 SageMaker AI 中部署和微调的预训练和开源模型。"
+  wrong:
+    a: "Guardrails 用于过滤输入和输出。"
+    c: "Trusted Advisor 用于检查最佳实践。"
+    d: "Quick 用于分析和仪表板。"

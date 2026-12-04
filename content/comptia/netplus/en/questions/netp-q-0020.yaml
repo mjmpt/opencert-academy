@@ -1,0 +1,31 @@
+id: netp-q-0020
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A single packet is sent from one host to all hosts on the local subnet, such as an ARP request."
+question: "What traffic type is this?"
+options:
+  - { id: a, text: "Unicast" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Anycast" }
+answer: [b]
+explanation:
+  correct: "Broadcast traffic goes to every host in the broadcast domain."
+  wrong:
+    a: "One to one."
+    c: "One to a group that joined."
+    d: "One to the nearest of several."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

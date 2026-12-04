@@ -1,0 +1,16 @@
+id: aplus-q-0172
+exam: aplus
+lang: de
+scenario: "Ein Serverraum erreicht im Sommer 35 C und das NAS ist zweimal ausgefallen."
+question: "Was sollten Sie als Erstes tun?"
+options:
+  - { id: a, text: "Weitere Server hinzufügen" }
+  - { id: b, text: "Eine dedizierte Klimatisierung und Temperaturüberwachung mit Benachrichtigungen einrichten" }
+  - { id: c, text: "Ein Fenster öffnen" }
+  - { id: d, text: "Die Bildschirmhelligkeit erhöhen" }
+explanation:
+  correct: "Geräte benötigen eine kontrollierte Temperatur und Überwachung."
+  wrong:
+    a: "Mehr Hitze."
+    c: "Bringt Staub und Feuchtigkeitsschwankungen hinein."
+    d: "Unrelevant."

@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: zh-hans
+scenario: "用户将一份很长的文档粘贴到聊天中，模型忽略了前几章。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "输入超出了模型的上下文窗口，因此前面的文本被截掉了" }
+  - { id: b, text: "模型处于离线状态" }
+  - { id: c, text: "temperature 被设置为零" }
+  - { id: d, text: "模型没有嵌入" }
+explanation:
+  correct: "上下文窗口限制了模型一次能够考虑的 token 数量。"
+  wrong:
+    b: "它给出了回答。"
+    c: "不会丢弃文本。"
+    d: "所有模型在内部都会使用嵌入。"

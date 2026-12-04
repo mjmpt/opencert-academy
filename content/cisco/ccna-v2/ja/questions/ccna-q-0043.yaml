@@ -1,0 +1,16 @@
+id: ccna-q-0043
+exam: ccna-v2
+lang: ja
+scenario: "サーバの移行の後、あるドメインへのメールが届かなくなりました。"
+question: "最初に確認すべき DNS のレコードの種類はどれですか。"
+options:
+  - { id: a, text: "PTR" }
+  - { id: b, text: "AAAA" }
+  - { id: c, text: "CNAME" }
+  - { id: d, text: "MX" }
+explanation:
+  correct: "MX レコードは、そのドメインのメールを受け付けるサーバを送信者に示します。"
+  wrong:
+    a: "PTR は逆引きに使われます。"
+    b: "AAAA は名前を IPv6 アドレスに対応付けます。"
+    c: "CNAME はエイリアスを作ります。"

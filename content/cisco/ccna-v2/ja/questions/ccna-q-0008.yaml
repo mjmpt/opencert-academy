@@ -1,0 +1,16 @@
+id: ccna-q-0008
+exam: ccna-v2
+lang: ja
+scenario: "MAC アドレス 00:1A:2B:3C:4D:5E のルータインターフェイスが、プレフィックス 2001:db8:acad:10::/64 で Modified EUI-64 を使います。"
+question: "インターフェイス ID はどれですか。"
+options:
+  - { id: a, text: "001A:2BFF:FE3C:4D5E" }
+  - { id: b, text: "021A:2B3C:4D5E:FFFE" }
+  - { id: c, text: "001A:2B3C:4D5E:0000" }
+  - { id: d, text: "021A:2BFF:FE3C:4D5E" }
+explanation:
+  correct: "MAC の両半分の間に FFFE を挿入し (001A:2BFF:FE3C:4D5E)、最初のバイトの 7 ビット目を反転します (00 は 02 になります)。"
+  wrong:
+    a: "universal/local ビットが反転されていません。"
+    b: "FFFE は途中に入ります。"
+    c: "これは EUI-64 ではありません。"

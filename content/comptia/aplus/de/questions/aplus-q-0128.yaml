@@ -1,0 +1,16 @@
+id: aplus-q-0128
+exam: aplus
+lang: de
+scenario: "Der Finanzvorstand erhält eine E-Mail, die vom CEO zu stammen scheint und eine dringende Überweisung auf ein neues Lieferantenkonto fordert."
+question: "Wie sollten Sie am besten reagieren?"
+options:
+  - { id: a, text: "Schnell bezahlen, um Verzögerungen zu vermeiden" }
+  - { id: b, text: "Die Anfrage verifizieren, indem Sie den CEO unter einer bekannten Nummer anrufen" }
+  - { id: c, text: "Auf die E-Mail antworten, um dies zu bestätigen" }
+  - { id: d, text: "Die E-Mail an den Lieferanten weiterleiten" }
+explanation:
+  correct: "Zahlungsänderungen erfordern eine Überprüfung über einen anderen Kommunikationsweg."
+  wrong:
+    a: "Klassischer CEO-Betrug (BEC)."
+    c: "Geht an den Angreifer."
+    d: "Verbreitet den Angriff."

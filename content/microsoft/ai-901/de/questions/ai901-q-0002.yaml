@@ -1,0 +1,16 @@
+id: ai901-q-0002
+exam: ai-901
+lang: de
+scenario: "Der Chatbot einer Gemeinde weist Einwohner zu Beginn jedes Gesprächs darauf hin, dass sie mit einer KI sprechen, und erklärt, welche Daten verwendet werden."
+question: "Welches Prinzip wird dadurch unterstützt?"
+options:
+  - { id: a, text: "Verantwortlichkeit" }
+  - { id: b, text: "Datenschutz und Sicherheit" }
+  - { id: c, text: "Transparenz" }
+  - { id: d, text: "Fairness" }
+explanation:
+  correct: "Transparenz bedeutet, dass Menschen verstehen, dass KI eingesetzt wird, was sie leistet und wo ihre Grenzen liegen."
+  wrong:
+    a: "Verantwortlichkeit betrifft die Frage, wer für die Ergebnisse verantwortlich ist."
+    b: "Datenschutz ist verwandt, aber Nutzern zu erklären, wie das System arbeitet, ist Transparenz."
+    d: "Fairness betrifft die Gleichbehandlung."

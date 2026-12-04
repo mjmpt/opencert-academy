@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: zh-hans
+scenario: "管理员只有在获得批准后才需要在生产订阅上拥有所有者权限，且最长不超过四小时，并需要保留审计记录。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "永久所有者分配" }
+  - { id: b, text: "Microsoft Entra 特权身份管理，使用符合条件的、有时限的激活并需要审批" }
+  - { id: c, text: "共享的管理员账户" }
+  - { id: d, text: "资源锁" }
+explanation:
+  correct: "PIM 提供即时的、基于审批的、有时限的角色激活，并包含审计功能。"
+  wrong:
+    a: "长期访问权限，没有审批。"
+    c: "无法追溯到个人责任。"
+    d: "阻止更改，但不授予访问权限。"

@@ -1,0 +1,31 @@
+id: ccna-q-0091
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The primary path to 10.50.0.0/16 is learned by OSPF. A static backup route via another link must be used only when the OSPF route is lost."
+question: "Which administrative distance should the static route use?"
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "90" }
+  - { id: c, text: "Any value above 110, such as 120" }
+  - { id: d, text: "0" }
+answer: [c]
+explanation:
+  correct: "A floating static must have a higher AD than the primary source. OSPF uses 110, so a value above 110 keeps the static route out until OSPF loses the route."
+  wrong:
+    a: "It would replace the OSPF route."
+    b: "Still lower than OSPF's 110."
+    d: "Reserved for connected routes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR)"
+    checked: 2026-11-25
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cysa-q-0066
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI tool recommends closing alerts automatically. Some recommendations have been wrong."
+question: "What is the best control?"
+options:
+  - { id: a, text: "Let the tool close all alerts" }
+  - { id: b, text: "Keep a human review for closures and track the tool's accuracy" }
+  - { id: c, text: "Disable logging of AI actions" }
+  - { id: d, text: "Train it on unlabeled data only" }
+answer: [b]
+explanation:
+  correct: "Human oversight and measurement manage AI risk in operations."
+  wrong:
+    a: "Risk of missed incidents."
+    c: "Loses accountability."
+    d: "Worse quality."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "NIST AI RMF"
+    checked: 2026-11-24
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

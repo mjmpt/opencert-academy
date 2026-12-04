@@ -1,0 +1,16 @@
+id: cissp-q-0109
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen beginnt mit der Planung der Business Continuity."
+question: "Welche Analyse legt Wiederherstellungsprioritäten für Geschäftsprozesse fest?"
+options:
+  - { id: a, text: "Penetrationstest" }
+  - { id: b, text: "Business Impact Analysis (BIA)" }
+  - { id: c, text: "Code-Review" }
+  - { id: d, text: "Schwachstellen-Scan" }
+explanation:
+  correct: "Die BIA identifiziert kritische Prozesse, Abhängigkeiten und zeitliche Grenzen."
+  wrong:
+    a: "Testet Sicherheitskontrollen."
+    c: "Testet Software."
+    d: "Findet technische Schwachstellen."

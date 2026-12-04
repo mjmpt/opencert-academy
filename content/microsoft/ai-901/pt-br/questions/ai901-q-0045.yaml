@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: pt-br
+scenario: "Uma seguradora quer que os totais das notas, os números dos sinistros e as datas dos PDFs enviados entrem no seu sistema."
+question: "Que carga de trabalho é essa?"
+options:
+  - { id: a, text: "Extração de informações" }
+  - { id: b, text: "Geração de imagens" }
+  - { id: c, text: "Síntese de fala" }
+  - { id: d, text: "Apenas IA agêntica" }
+explanation:
+  correct: "A extração transforma documentos não estruturados em campos estruturados."
+  wrong:
+    b: "Cria imagens."
+    c: "Gera áudio."
+    d: "Não é necessária para a extração."

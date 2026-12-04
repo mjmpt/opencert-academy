@@ -1,0 +1,31 @@
+id: cysa-q-0079
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A CVSS vector includes AV:N/AC:L/PR:N/UI:N."
+question: "What does this tell the analyst?"
+options:
+  - { id: a, text: "Physical access is required" }
+  - { id: b, text: "The attacker needs admin rights" }
+  - { id: c, text: "The user must click a link" }
+  - { id: d, text: "It is remotely exploitable over the network with low complexity, no privileges and no user interaction" }
+answer: [d]
+explanation:
+  correct: "These base metrics indicate an easily exploitable remote flaw."
+  wrong:
+    a: "AV:N means network."
+    b: "PR:N means none."
+    c: "UI:N means none."
+sources:
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-11-24
+    expect: ["common vulnerability scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

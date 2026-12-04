@@ -1,0 +1,16 @@
+id: cissp-q-0157
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema biométrico está ajustado de modo que casi nunca acepta a la persona equivocada, pero a menudo rechaza a usuarios legítimos."
+question: "¿Qué ha pasado con las tasas de error?"
+options:
+  - { id: a, text: "La tasa de falsa aceptación ha subido" }
+  - { id: b, text: "La tasa de error cruzado ha bajado a cero" }
+  - { id: c, text: "Ambas tasas de error han bajado" }
+  - { id: d, text: "La tasa de falso rechazo ha subido mientras la tasa de falsa aceptación ha bajado" }
+explanation:
+  correct: "Subir la sensibilidad reduce la falsa aceptación (tipo II) y aumenta el falso rechazo (tipo I). La tasa de error cruzado es el punto en el que ambas son iguales."
+  wrong:
+    a: "Ha bajado."
+    b: "No es posible solo con el ajuste."
+    c: "Se mueven en direcciones opuestas."

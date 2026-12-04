@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: zh-hans
+scenario: "用户登录 Microsoft 365 和 Azure 应用。安全团队希望所有用户都启用 MFA，但仅在检测到登录风险或访问管理门户时才要求 MFA。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "带有风险和应用条件的 Microsoft Entra 条件访问策略" }
+  - { id: b, text: "对所有人始终启用按用户的 MFA" }
+  - { id: c, text: "每 30 天要求更改一次密码" }
+  - { id: d, text: "仅使用安全默认值" }
+explanation:
+  correct: "条件访问会根据登录风险、应用和位置等条件应用 MFA 等控制措施。"
+  wrong:
+    b: "可以运行，但忽略了基于条件的要求。"
+    c: "不提供 MFA。"
+    d: "无法按条件进行配置。"

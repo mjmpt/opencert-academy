@@ -1,0 +1,16 @@
+id: clf-q-0038
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise doit conserver des registres fiscaux pendant dix ans. Ils sont presque jamais lus, et un délai de récupération de plusieurs heures est acceptable."
+question: "Quelle classe de stockage S3 a le coût de stockage le plus bas pour ces données ?"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Glacier Deep Archive" }
+  - { id: c, text: "S3 Intelligent-Tiering" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "S3 Glacier Deep Archive est la classe la moins chère, conçue pour la conservation à long terme de données rarement lues, avec une récupération en quelques heures."
+  wrong:
+    a: "Standard-IA offre un accès rapide et coûte plus cher par Go que Deep Archive."
+    c: "Intelligent-Tiering convient à des modèles d'accès inconnus ; pour des données d'archive connues, Deep Archive est moins cher."
+    d: "One Zone-IA stocke les données dans une seule AZ et coûte plus cher par Go que Deep Archive."

@@ -1,0 +1,16 @@
+id: cissp-q-0140
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一位业务部门负责人决定谁可以访问销售数据，以及如何对其进行分类。IT 团队负责备份和访问控制。"
+question: "他们分别承担什么角色？"
+options:
+  - { id: a, text: "两者都是数据保管人（custodian）" }
+  - { id: b, text: "IT 团队是数据所有者" }
+  - { id: c, text: "业务负责人是数据处理者" }
+  - { id: d, text: "业务负责人是数据所有者；IT 是数据保管人" }
+explanation:
+  correct: "所有者承担问责，并制定分类和访问规则。保管人则在日常工作中实施并维护这些控制措施。"
+  wrong:
+    a: "业务负责人作出决定，IT 负责执行。"
+    b: "IT 不负责设定分类。"
+    c: "在隐私法律中，处理者代表控制者行事。"

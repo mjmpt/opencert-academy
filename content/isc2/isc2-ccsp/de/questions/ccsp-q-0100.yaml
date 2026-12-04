@@ -1,0 +1,16 @@
+id: ccsp-q-0100
+exam: isc2-ccsp
+lang: de
+scenario: "Während eines regionalen Ausfalls schlug das Failover in die Sekundärregion fehl, weil das Konto dort nicht genügend Instanzen starten konnte."
+question: "Welche Lehre sollte in den DR-Plan aufgenommen werden?"
+options:
+  - { id: a, text: "DR deaktivieren, da es nicht funktioniert" }
+  - { id: b, text: "Kapazität und Kontingente in der Wiederherstellungsregion prüfen und reservieren sowie Failover regelmäßig testen" }
+  - { id: c, text: "Einen größeren Instanztyp in der Primärregion verwenden" }
+  - { id: d, text: "Backups in dieselbe Region verschieben" }
+explanation:
+  correct: "Wiederherstellungsregionen brauchen ausreichende Kontingente und Kapazität; regelmäßige Failover-Tests decken solche Lücken vor einem Ernstfall auf."
+  wrong:
+    a: "Entfernt die Wiederherstellungsfähigkeit."
+    c: "Die Primärregion ist ausgefallen."
+    d: "Dieselbe Fehlerdomäne."

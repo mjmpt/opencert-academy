@@ -1,0 +1,31 @@
+id: aif-q-0076
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI agent can call a tool that returns patient contact details. The team needs deterministic rules, outside the agent's code, that allow the call only for patients on the caller's own schedule."
+question: "Which AWS capability fits?"
+options:
+  - { id: a, text: "Policy in Amazon Bedrock AgentCore with AgentCore Gateway" }
+  - { id: b, text: "A stronger system prompt" }
+  - { id: c, text: "Amazon Bedrock batch inference" }
+  - { id: d, text: "SageMaker Model Monitor" }
+answer: [a]
+explanation:
+  correct: "Policy in AgentCore intercepts agent tool calls through AgentCore Gateway and evaluates them against Cedar policies before allowing access."
+  wrong:
+    b: "Prompts guide the model but are not deterministic enforcement."
+    c: "Batch inference is a processing mode."
+    d: "Model Monitor watches data and model quality."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html
+    title: "Policy in Amazon Bedrock AgentCore"
+    checked: 2026-11-24
+    expect: ["cedar"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

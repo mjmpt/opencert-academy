@@ -1,0 +1,16 @@
+id: cissp-q-0115
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某团队每两周发布一次版本；安全审查每年进行一次。"
+question: "最佳的改进方法是什么？"
+options:
+  - { id: a, text: "在每个迭代和流水线中集成自动化安全测试与安全用户故事" }
+  - { id: b, text: "将发布频率放缓为每年一次" }
+  - { id: c, text: "取消安全审查" }
+  - { id: d, text: "只在发生数据泄露之后才进行测试" }
+explanation:
+  correct: "DevSecOps 将安全检查纳入每一次迭代和构建流水线。"
+  wrong:
+    b: "会损害业务。"
+    c: "会增加风险。"
+    d: "这是被动应对。"

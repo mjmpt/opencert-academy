@@ -1,0 +1,16 @@
+id: saa-q-0034
+exam: saa-c03
+lang: ko
+scenario: "본사에서 매일 수 테라바이트의 데이터를 AWS로 전송하며 일관된 대역폭과 지연 시간이 필요합니다. 전송 중 암호화도 요구됩니다."
+question: "어떤 설계가 적합합니까?"
+options:
+  - { id: a, text: "AWS Direct Connect와 그 위에 구성된 Site-to-Site VPN" }
+  - { id: b, text: "인터넷만을 통한 Site-to-Site VPN" }
+  - { id: c, text: "VPC 피어링" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Direct Connect는 전용의 일관된 링크를 제공하며, 그 위에서 IPsec VPN을 실행하면 암호화가 추가됩니다."
+  wrong:
+    b: "인터넷 상태에 따라 성능이 달라집니다."
+    c: "피어링은 온프레미스 사이트가 아니라 VPC를 연결합니다."
+    d: "CloudFront는 사용자에게 콘텐츠를 전송합니다."

@@ -1,0 +1,16 @@
+id: cc-q-0100
+exam: isc2-cc
+lang: es
+scenario: "Un protocolo establece conexiones con SYN, SYN-ACK y ACK, y reenvía los datos perdidos."
+question: "¿Qué protocolo es?"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "ICMP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "TCP" }
+explanation:
+  correct: "TCP usa un triple saludo y entrega confiable."
+  wrong:
+    a: "No orientado a conexión."
+    b: "Diagnóstico."
+    c: "Resolución de direcciones."

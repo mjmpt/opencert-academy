@@ -1,0 +1,16 @@
+id: clf-q-0021
+exam: clf-c02
+lang: zh-hant
+scenario: "一個位於 Application Load Balancer 後方的網路商店，發現許多請求在搜尋欄位中嘗試 SQL 注入。"
+question: "哪一項服務可以在這些請求到達應用程式之前就加以阻擋？"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "AWS Shield Standard" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS WAF" }
+explanation:
+  correct: "AWS WAF 是網頁應用程式防火牆。它的規則會在負載平衡器上檢查 HTTP 請求，並阻擋 SQL 注入等模式。"
+  wrong:
+    a: "GuardDuty 偵測威脅並產生發現，但它不會過濾 HTTP 請求。"
+    b: "Shield Standard 防護的是網路層與傳輸層的 DDoS 攻擊。"
+    c: "Inspector 掃描您軟體中的弱點。"

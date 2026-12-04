@@ -1,0 +1,16 @@
+id: ccsp-q-0098
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某数据库每四小时备份一次。它在下一次备份即将开始前发生故障。"
+question: "最大数据丢失量是多少，这对应哪项指标？"
+options:
+  - { id: a, text: "零；RTO" }
+  - { id: b, text: "八小时；MTD" }
+  - { id: c, text: "四小时；MTBF" }
+  - { id: d, text: "约四小时；恢复点目标（RPO）" }
+explanation:
+  correct: "RPO 是以时间衡量的可接受最大数据丢失量，由备份频率决定。"
+  wrong:
+    a: "RTO 衡量的是恢复所需的时间。"
+    b: "数值和指标均不正确。"
+    c: "MTBF 衡量的是可靠性。"

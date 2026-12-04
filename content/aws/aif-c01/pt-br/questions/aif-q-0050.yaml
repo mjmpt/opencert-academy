@@ -1,0 +1,16 @@
+id: aif-q-0050
+exam: aif-c01
+lang: pt-br
+scenario: "Um assistente de agências de viagem deve lembrar, entre conversas separadas por semanas, que um cliente prefere assento no corredor."
+question: "Qual capacidade é necessária?"
+options:
+  - { id: a, text: "Memória de curto prazo" }
+  - { id: b, text: "Apenas uma janela de contexto maior" }
+  - { id: c, text: "Memória de longo prazo, como a memória de longo prazo do AgentCore Memory" }
+  - { id: d, text: "Inferência em lote" }
+explanation:
+  correct: "A memória de longo prazo extrai e mantém fatos e preferências importantes entre sessões; o AgentCore Memory oferece memória de curto e de longo prazo."
+  wrong:
+    a: "A memória de curto prazo guarda o contexto dentro de uma única sessão."
+    b: "A janela de contexto cobre uma solicitação; ela não persiste entre sessões."
+    d: "A inferência em lote é um modo de preço e de processamento, não memória."

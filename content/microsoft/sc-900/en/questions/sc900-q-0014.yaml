@@ -1,0 +1,31 @@
+id: sc900-q-0014
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Help desk staff must reset passwords for regular users but should not be able to change other tenant settings."
+question: "Which approach follows least privilege?"
+options:
+  - { id: a, text: "Assign Global Administrator" }
+  - { id: b, text: "Assign Security Administrator" }
+  - { id: c, text: "Assign the Helpdesk Administrator role" }
+  - { id: d, text: "Share an administrator account" }
+answer: [c]
+explanation:
+  correct: "Microsoft Entra built-in roles grant only the permissions needed; Helpdesk Administrator can reset passwords for non-administrators."
+  wrong:
+    a: "Far too much access."
+    b: "Not intended for password resets."
+    d: "Breaks accountability."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-overview
+    title: "Overview of role-based access control in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["role-based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

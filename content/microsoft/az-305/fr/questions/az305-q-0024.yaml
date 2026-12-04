@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: fr
+scenario: "Les documents doivent survivre à une panne complète de région, et l'application doit pouvoir les lire même avant un basculement."
+question: "Quelle option de redondance convient le mieux ?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "GRS sans accès en lecture" }
+explanation:
+  correct: "RA-GZRS réplique entre zones et vers une région secondaire, et permet de lire à tout moment depuis le point de terminaison secondaire."
+  wrong:
+    a: "Un seul centre de données."
+    b: "Zones d'une seule région uniquement."
+    d: "Secondaire non lisible avant le basculement."

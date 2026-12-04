@@ -1,0 +1,31 @@
+id: cdl-q-0030
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A weather data company wants partners' apps to pull forecasts automatically and to charge per use."
+question: "What should the company offer?"
+options:
+  - { id: a, text: "A shared spreadsheet" }
+  - { id: b, text: "A weekly PDF report" }
+  - { id: c, text: "Direct database access for partners" }
+  - { id: d, text: "A public API, managed and monetized with an API management platform" }
+answer: [d]
+explanation:
+  correct: "A public API lets partner software request data programmatically. An API management platform such as Apigee secures, meters and monetizes it."
+  wrong:
+    a: "Not secure or automated."
+    b: "Not machine-readable or real time."
+    c: "This exposes internal systems."
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee? (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Apigee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

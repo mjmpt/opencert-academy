@@ -1,0 +1,16 @@
+id: aplus-q-0118
+exam: aplus
+lang: de
+scenario: "Ein Besucher ist einem Mitarbeiter durch eine chipkarten-gesicherte Tür gefolgt."
+question: "Welche physische Sicherheitsmaßnahme verhindert dies am besten?"
+options:
+  - { id: a, text: "Eine Sicherheitsschleuse (Mantrap)" }
+  - { id: b, text: "Ein stärkeres WLAN-Passwort" }
+  - { id: c, text: "Festplattenverschlüsselung" }
+  - { id: d, text: "Eine Firewall-Regel" }
+explanation:
+  correct: "Schleusen lassen immer nur eine Person einzeln passieren."
+  wrong:
+    b: "Logische Kontrolle."
+    c: "Datenschutz."
+    d: "Netzwerkkontrolle."

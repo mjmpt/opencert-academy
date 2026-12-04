@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: zh-hans
+scenario: "Blob 应在最后一次修改后 30 天转为冷层，180 天后转为归档层，并在七年后删除。"
+question: "应配置什么？"
+options:
+  - { id: a, text: "存储访问策略" }
+  - { id: b, text: "对象复制" }
+  - { id: c, text: "生命周期管理策略" }
+  - { id: d, text: "资源锁" }
+explanation:
+  correct: "生命周期管理规则会根据时间在层级之间移动 Blob，并在到期后删除它们。"
+  wrong:
+    a: "用于控制 SAS。"
+    b: "用于复制 Blob。"
+    d: "用于阻止更改。"

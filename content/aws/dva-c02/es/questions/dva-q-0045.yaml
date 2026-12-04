@@ -1,0 +1,16 @@
+id: dva-q-0045
+exam: dva-c02
+lang: es
+scenario: "Cinco funciones de Lambda comparten la misma biblioteca interna de utilidades, y el equipo quiere actualizarla una sola vez para todas las funciones empaquetadas en zip."
+question: "¿Qué deben usar?"
+options:
+  - { id: a, text: "Imágenes de contenedor para cada función" }
+  - { id: b, text: "Un bucket de S3 del que las funciones descargan la biblioteca al arrancar" }
+  - { id: c, text: "Variables de entorno" }
+  - { id: d, text: "Una capa de Lambda (Lambda layer)" }
+explanation:
+  correct: "Una capa es un archivo versionado que se monta en las funciones, y así comparte código entre las funciones empaquetadas en zip."
+  wrong:
+    a: "Es posible, pero más pesado de lo necesario, y las capas no se aplicarían."
+    b: "Añade tiempo a los arranques en frío y puntos de fallo."
+    c: "Guardan configuración, no código."

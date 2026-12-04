@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: it
+scenario: "Un'azienda vuole un assistente che possa aprire un ticket di assistenza, verificare lo stato di un ordine in un altro sistema e inviare un'email al cliente, il tutto in autonomia."
+question: "Di quale carico di lavoro dell'AI si tratta?"
+options:
+  - { id: a, text: "Analisi del testo" }
+  - { id: b, text: "AI agentica" }
+  - { id: c, text: "Visione artificiale" }
+  - { id: d, text: "Sintesi vocale" }
+explanation:
+  correct: "L'AI agentica pianifica i passaggi e usa strumenti per compiere azioni verso un obiettivo."
+  wrong:
+    a: "Questo estrae significato dal testo."
+    c: "Questo lavora con le immagini."
+    d: "Questo produce audio parlato."

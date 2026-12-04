@@ -1,0 +1,17 @@
+id: clf-q-0038
+exam: clf-c02
+lang: ar
+scenario: "يجب على شركة الاحتفاظ بالسجلات الضريبية لمدة عشر سنوات. ولا تكاد هذه السجلات تقرأ أبدا، كما أن وقت استرجاع يستغرق عدة ساعات مقبول."
+question: "أي فئة تخزين في S3 توفر أقل تكلفة تخزين لهذه البيانات؟"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Glacier Deep Archive" }
+  - { id: c, text: "S3 Intelligent-Tiering" }
+  - { id: d, text: "S3 One Zone-IA" }
+answer: [b]
+explanation:
+  correct: "S3 Glacier Deep Archive هي الفئة الأقل تكلفة، وهي مخصصة للاحتفاظ طويل الأمد بالبيانات التي نادرا ما تقرأ، مع استرجاع يستغرق ساعات."
+  wrong:
+    a: "توفر Standard-IA وصولا سريعا وتكلف أكثر لكل جيجابايت مقارنة بـ Deep Archive."
+    c: "تناسب Intelligent-Tiering أنماط الوصول غير المعروفة، أما للبيانات المؤرشفة المعروفة فتكون Deep Archive أرخص."
+    d: "تخزن One Zone-IA البيانات في منطقة توفر واحدة وتكلف أكثر لكل جيجابايت من Deep Archive."

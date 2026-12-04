@@ -1,0 +1,31 @@
+id: aif-q-0011
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A pilot assistant's bill grew sharply after developers started pasting entire product manuals into every request."
+question: "What explains the higher cost?"
+options:
+  - { id: a, text: "Embedding models are billed per document page" }
+  - { id: b, text: "Larger prompts reduce output quality and trigger retries" }
+  - { id: c, text: "Managed FMs charge per input and output token, so long prompts cost more" }
+  - { id: d, text: "Bedrock charges per user seat" }
+answer: [c]
+explanation:
+  correct: "Token-based pricing charges for every input token. Sending only relevant chunks (RAG) cuts tokens and cost."
+  wrong:
+    a: "The cost grew from what was sent to the model."
+    b: "Not the main cause stated."
+    d: "Pricing is token-based for on-demand use."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-22
+    expect: ["token-based pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

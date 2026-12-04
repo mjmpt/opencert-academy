@@ -1,0 +1,16 @@
+id: aif-q-0057
+exam: aif-c01
+lang: pt-br
+scenario: "Um assistente precisa responder perguntas a partir de 9.000 manuais internos que mudam todo mês, e citar a fonte de cada resposta."
+question: "Qual abordagem se encaixa melhor?"
+options:
+  - { id: a, text: "Geração aumentada por recuperação (RAG) com o Amazon Bedrock Knowledge Bases" }
+  - { id: b, text: "Pré-treinar um novo modelo de fundação com os manuais" }
+  - { id: c, text: "Aumentar a temperatura" }
+  - { id: d, text: "Fazer fine-tuning uma única vez com os manuais" }
+explanation:
+  correct: "O RAG recupera os trechos atuais no momento da solicitação e pode devolver citações; o Bedrock Knowledge Bases gerencia o pipeline."
+  wrong:
+    b: "Custo muito alto, e cada mudança mensal exigiria retreinamento."
+    c: "A temperatura não fornece conhecimento."
+    d: "O fine-tuning fixa um retrato do momento, não cita fontes e precisaria ser repetido a cada mudança."

@@ -1,0 +1,41 @@
+id: az900-q-0030
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.2, az900-3.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  Before signing a contract, a project manager needs a monthly cost estimate for
+  two VMs, a storage account and outbound traffic in West Europe. Nothing is
+  deployed yet.
+question: >
+  Which tool should the project manager use?
+options:
+  - { id: a, text: "The Azure pricing calculator" }
+  - { id: b, text: "Cost analysis in Microsoft Cost Management" }
+  - { id: c, text: "A budget with alerts" }
+  - { id: d, text: "Azure Advisor" }
+answer: [a]
+explanation:
+  correct: >
+    The pricing calculator estimates the cost of resources before they are
+    deployed, using the region, tier and usage you enter.
+  wrong:
+    b: Cost analysis shows spending on resources that already exist. With nothing deployed there is nothing to analyze.
+    c: Budgets alert on actual or forecast spend of deployed resources; they do not estimate a design.
+    d: Advisor gives recommendations about resources you already run.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/
+    title: "Describe cost management in Azure (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["pricing calculator"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,16 @@
+id: saa-q-0014
+exam: saa-c03
+lang: es
+scenario: "En los picos, los pedidos llegan más rápido de lo que el servicio de pagos puede procesarlos, y se pierden pedidos cuando el servicio de pagos va lento."
+question: "¿Qué debe añadir el arquitecto?"
+options:
+  - { id: a, text: "Una cola de Amazon SQS entre la recepción de pedidos y los workers de pago" }
+  - { id: b, text: "Una instancia EC2 más grande para el servicio de pagos" }
+  - { id: c, text: "Amazon SNS con suscripciones por correo" }
+  - { id: d, text: "Una política de enrutamiento ponderada de Route 53" }
+explanation:
+  correct: "Una cola desacopla a productores y consumidores y guarda los mensajes hasta que los workers los procesan, así se absorben los picos y no se pierde nada."
+  wrong:
+    b: "Agrandar la instancia no absorbe los picos de forma confiable."
+    c: "El correo no es un búfer de procesamiento."
+    d: "El enrutamiento DNS no amortigua el trabajo."

@@ -1,0 +1,31 @@
+id: sp8-q-0017
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer commits a cloud access key to a public Git repository and deletes it in the next commit an hour later."
+question: "What is the most important next step?"
+options:
+  - { id: a, text: "Revoke and rotate the exposed key" }
+  - { id: b, text: "Rewrite the Git history only" }
+  - { id: c, text: "Make the repository private only" }
+  - { id: d, text: "Wait to see if the key is misused" }
+answer: [a]
+explanation:
+  correct: "Public repositories are scraped quickly. The exposed key must be revoked and replaced; cleaning history is secondary."
+  wrong:
+    b: "Copies may already exist; the key stays valid."
+    c: "The key may already be harvested."
+    d: "Waiting gives attackers time."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top Ten"
+    checked: 2026-11-22
+    expect: ["Top 10"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

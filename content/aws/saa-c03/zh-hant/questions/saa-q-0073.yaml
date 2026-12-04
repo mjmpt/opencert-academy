@@ -1,0 +1,16 @@
+id: saa-q-0073
+exam: saa-c03
+lang: zh-hant
+scenario: "一個穩定的工作負載在 EC2 與 Fargate 上執行，且可能會在執行個體系列與區域之間遷移。"
+question: "哪一種承諾方案提供最高的彈性？"
+options:
+  - { id: a, text: "Compute Savings Plan" }
+  - { id: b, text: "Standard 保留執行個體" }
+  - { id: c, text: "EC2 Instance Savings Plan" }
+  - { id: d, text: "專用主機（Dedicated Hosts）" }
+explanation:
+  correct: "Compute Savings Plans 可跨系列、區域、Fargate 與 Lambda 套用。"
+  wrong:
+    b: "綁定執行個體屬性。"
+    c: "綁定特定系列與區域。"
+    d: "非折扣模型。"

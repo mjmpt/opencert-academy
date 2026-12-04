@@ -1,0 +1,16 @@
+id: cissp-q-0074
+exam: isc2-cissp
+lang: de
+scenario: "Netzwerkingenieure müssen jeden Befehl, den sie auf Routern ausführen, getrennt autorisiert und protokolliert haben, und zwar über ein verschlüsseltes Protokoll."
+question: "Welches Protokoll passt?"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "LDAP ohne TLS" }
+  - { id: c, text: "TACACS+" }
+  - { id: d, text: "SNMPv1" }
+explanation:
+  correct: "TACACS+ trennt Authentifizierung, Autorisierung und Accounting und verschlüsselt die gesamte Nutzlast."
+  wrong:
+    a: "Kombiniert Authentifizierung und Autorisierung; verschlüsselt nur das Passwort."
+    b: "Nicht verschlüsselt und kein AAA-Protokoll für Geräte."
+    d: "Ein Verwaltungsprotokoll, kein AAA."

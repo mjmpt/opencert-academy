@@ -1,0 +1,16 @@
+id: ace-q-0001
+exam: gcp-ace
+lang: es
+scenario: "Seguridad exige que ninguna VM de Compute Engine en ningún proyecto de producción pueda tener una dirección IP externa, sin importar quién la cree."
+question: "¿Qué debe configurar el ingeniero de nube?"
+options:
+  - { id: a, text: "Una regla de firewall que deniegue toda la entrada" }
+  - { id: b, text: "Roles de IAM sin compute.instances.create" }
+  - { id: c, text: "La restricción de política de la organización compute.vmExternalIpAccess en la carpeta de producción" }
+  - { id: d, text: "Una alerta de presupuesto" }
+explanation:
+  correct: "Las restricciones de políticas de la organización limitan la configuración de todos los recursos bajo el nodo donde se definen, sin importar lo que permita IAM."
+  wrong:
+    a: "Las reglas de firewall no impiden que se asignen IP externas."
+    b: "Eso bloquea por completo la creación de VM."
+    d: "Los presupuestos solo envían notificaciones sobre costos."

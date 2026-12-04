@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: fr
+scenario: "Des préparateurs de commandes disent que les codes d'allée sont souvent mal reconnus."
+question: "Quelle est l'amélioration la plus rapide dans l'application Azure Speech ?"
+options:
+  - { id: a, text: "Passer à l'analyse d'image" }
+  - { id: b, text: "Ajouter une liste de phrases avec les codes et les termes" }
+  - { id: c, text: "Baisser le volume" }
+  - { id: d, text: "Utiliser la synthèse vocale" }
+explanation:
+  correct: "Les listes de phrases renforcent la reconnaissance de mots précis."
+  wrong:
+    a: "Mauvaise modalité."
+    c: "Aggrave le problème."
+    d: "Il s'agit d'une sortie, pas d'une entrée."

@@ -1,0 +1,16 @@
+id: cissp-q-0075
+exam: isc2-cissp
+lang: es
+scenario: "Los clientes quieren una opinión independiente sobre los controles de un proveedor SaaS."
+question: "¿Qué evaluación ofrece MÁS independencia?"
+options:
+  - { id: a, text: "Autoevaluación interna" }
+  - { id: b, text: "La revisión del propio equipo de seguridad del proveedor" }
+  - { id: c, text: "Una revisión informal entre pares" }
+  - { id: d, text: "Una auditoría de terceros" }
+explanation:
+  correct: "Las auditorías de terceros las realizan partes independientes para quienes dependen de ellas."
+  wrong:
+    a: "Es la menos independiente."
+    b: "No es independiente."
+    c: "No es independiente ni formal."

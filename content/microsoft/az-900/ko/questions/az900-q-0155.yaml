@@ -1,0 +1,17 @@
+id: az900-q-0155
+exam: az-900
+lang: ko
+scenario: "회사는 지사의 물리적 서버에 Azure Policy와 Azure Monitor를 적용하고자 합니다."
+question: "어떤 서비스가 이를 가능하게 합니까?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+answer: [b]
+explanation:
+  correct: "Azure Arc는 Azure 외부의 서버를 Azure로 투영하여 관리할 수 있게 해줍니다."
+  wrong:
+    a: "서버를 Azure로 마이그레이션합니다."
+    c: "가상 데스크톱용입니다."
+    d: "데이터 전송용입니다."

@@ -1,0 +1,16 @@
+id: cissp-q-0117
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo quiere encontrar bibliotecas de código abierto vulnerables en sus aplicaciones."
+question: "¿Qué herramienta encaja?"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "Análisis de composición de software" }
+  - { id: c, text: "Un analizador de paquetes" }
+  - { id: d, text: "Un honeypot" }
+explanation:
+  correct: "El análisis de composición de software (SCA) identifica los componentes de terceros y sus vulnerabilidades conocidas."
+  wrong:
+    a: "Prueba las aplicaciones en ejecución desde fuera."
+    c: "Captura el tráfico."
+    d: "Es un sistema señuelo."

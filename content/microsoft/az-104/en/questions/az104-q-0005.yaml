@@ -1,0 +1,31 @@
+id: az104-q-0005
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team lead must create and manage all resources in a resource group but must not grant access to anyone else."
+question: "Which built-in role fits?"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Contributor" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+answer: [b]
+explanation:
+  correct: "Contributor can manage all resources but cannot assign roles."
+  wrong:
+    a: "Owner can also assign roles."
+    c: "Read-only."
+    d: "Manages access only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles
+    title: "Azure built-in roles (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["contributor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

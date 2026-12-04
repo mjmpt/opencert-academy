@@ -1,0 +1,16 @@
+id: cissp-q-0083
+exam: isc2-cissp
+lang: ja
+scenario: "ある顧客が、プロバイダーのセキュリティ統制が設計されているだけでなく、過去 1 年間にわたって実際に機能していた証拠を求めています。"
+question: "適している報告書はどれですか。"
+options:
+  - { id: a, text: "SOC 2 Type II" }
+  - { id: b, text: "SOC 2 Type I" }
+  - { id: c, text: "SOC 1 Type I" }
+  - { id: d, text: "SOC 3 マーケティングレターのみ" }
+explanation:
+  correct: "Type II 報告書は一定期間にわたる運用の有効性を検証し、SOC 2 はセキュリティ基準を対象としています。"
+  wrong:
+    b: "特定時点における設計のみを対象としています。"
+    c: "財務報告を対象としており、特定時点のみです。"
+    d: "要約版であり、詳細が不足しています。"

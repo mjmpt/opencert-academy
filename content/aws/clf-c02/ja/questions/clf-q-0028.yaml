@@ -1,0 +1,16 @@
+id: clf-q-0028
+exam: clf-c02
+lang: ja
+scenario: "ヨーロッパの1つのAWSリージョンでホストされている動画プラットフォームでは、オーストラリアのユーザーからの読み込み時間が遅くなっています。"
+question: "これらのユーザーに近い場所でコンテンツをキャッシュし、レイテンシーを低減するサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "CloudFrontは、世界中のエッジロケーションにコンテンツをキャッシュして視聴者の近くから配信するコンテンツ配信ネットワーク (CDN) です。"
+  wrong:
+    a: "Direct Connectは自社ネットワークをAWSに接続するサービスです。"
+    c: "OutpostsはAWSのラックを自社データセンターに設置するサービスです。"
+    d: "Route 53 ResolverはVPC内のDNSクエリに応答する機能であり、動画をキャッシュするものではありません。"

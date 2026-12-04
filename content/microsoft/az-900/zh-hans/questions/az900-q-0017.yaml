@@ -1,0 +1,21 @@
+id: az900-q-0017
+exam: az-900
+lang: zh-hans
+scenario: >
+  一家软件公司必须将其所有 Azure 资源保留在欧盟区域内。
+  一名开发人员最近在美洲区域创建了三个虚拟机用于演示。管理层希望从现在开始 Azure 拒绝欧盟以外的任何新资源。
+question: >
+  哪个服务应强制执行此操作？
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure 基于角色的访问控制" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Policy 根据规则评估资源。具有拒绝效果的位置策略会拒绝在不允许的区域中创建请求，
+    并且合规性视图会列出违反规则的现有资源。
+  wrong:
+    b: RBAC 控制谁可以对资源采取行动，而不是资源可以使用哪些区域。
+    c: Defender for Cloud 评估安全态势和威胁。它不是区域规则的工具。
+    d: Service Health 报告 Azure 事件和维护。它不执行任何强制操作。

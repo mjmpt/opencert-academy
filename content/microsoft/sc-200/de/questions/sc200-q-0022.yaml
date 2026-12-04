@@ -1,0 +1,16 @@
+id: sc200-q-0022
+exam: sc-200
+lang: de
+scenario: "Eine SaaS-Anwendung soll mit Sentinel verbunden werden. Das Team fragt sich, wo sich ein Connector findet."
+question: "Wo sollten sie zuerst suchen?"
+options:
+  - { id: a, text: "Bei den Lösungen im Content Hub und in der Connector-Galerie von Sentinel" }
+  - { id: b, text: "Bei den erweiterten Funktionen von Defender for Endpoint" }
+  - { id: c, text: "Bei Microsoft Purview Audit" }
+  - { id: d, text: "Bei den Azure-Monitor-Warnungen" }
+explanation:
+  correct: "Datenconnectors von Sentinel werden über Lösungen im Content Hub installiert und in der Connector-Galerie aufgeführt."
+  wrong:
+    b: "Nur Einstellungen für Endgeräte."
+    c: "Suche im Microsoft-365-Überwachungsprotokoll."
+    d: "Warnungen, keine Connectors."

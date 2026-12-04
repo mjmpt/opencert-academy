@@ -1,0 +1,16 @@
+id: ccna-q-0079
+exam: ccna-v2
+lang: ja
+scenario: "ルーターはスイッチのトランクに接続し、1 つの物理インターフェイスを使って VLAN 20 (10.0.20.0/24) のルーティングを行う必要があります。"
+question: "どの設定が適切ですか？"
+options:
+  - { id: a, text: "switchport access vlan 20 を設定したインターフェイス Gi0/0/0" }
+  - { id: b, text: "ルーター上のインターフェイス Vlan20" }
+  - { id: c, text: "encapsulation dot1Q 20 と ip address 10.0.20.1 255.255.255.0 を設定したインターフェイス Gi0/0/0.20" }
+  - { id: d, text: "channel-group 20 を設定したインターフェイス Gi0/0/0" }
+explanation:
+  correct: "ルーター オン ア スティックでは、VLAN ごとにサブインターフェイスを 1 つ使います。各サブインターフェイスは、その VLAN 用の dot1Q カプセル化と、そのサブネット内の IP アドレスを持ちます。"
+  wrong:
+    a: "ルーターは switchport コマンドを使いません。"
+    b: "これはマルチレイヤー スイッチの SVI です。"
+    d: "これはリンクをまとめるものです。"

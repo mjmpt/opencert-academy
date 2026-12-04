@@ -1,0 +1,16 @@
+id: aif-q-0010
+exam: aif-c01
+lang: fr
+scenario: "Une équipe souhaite une fonction de recherche capable de trouver des sections de manuel ayant un sens similaire, même lorsqu'elles utilisent des mots différents de ceux de la question."
+question: "Quel concept rend cela possible ?"
+options:
+  - { id: a, text: "Des plongements (embeddings) stockés sous forme de vecteurs" }
+  - { id: b, text: "Une température plus élevée" }
+  - { id: c, text: "Des limites de jetons par minute" }
+  - { id: d, text: "Des modèles de diffusion" }
+explanation:
+  correct: "Les embeddings représentent le sens sous forme de vecteurs ; les sens similaires sont proches les uns des autres, ce qui permet la recherche sémantique."
+  wrong:
+    b: "La température influe sur le caractère aléatoire des sorties, pas sur la recherche."
+    c: "Les limites de débit ne créent pas de recherche fondée sur le sens."
+    d: "Les modèles de diffusion génèrent des images."

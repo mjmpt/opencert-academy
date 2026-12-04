@@ -1,0 +1,16 @@
+id: az900-q-0029
+exam: az-900
+lang: ar
+scenario: "يريد مسؤول أمن معلومات (CISO) نتيجة أمنية واحدة وقائمة مرتبة الأولوية لتوصيات الأمان تغطي اشتراكات Azure، وخوادم محلية، وحساب AWS."
+question: "أي خدمة توفر هذا؟"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "يقيم Defender for Cloud الوضع الأمني، ويعطي نتيجة أمنية مع توصيات، ويحمي أحمال العمل في Azure والمحليات والسحب الأخرى مثل AWS و Google Cloud."
+  wrong:
+    b: يقدم Advisor توصيات، بما في ذلك بعض التوصيات الأمنية، ولكنه يغطي موارد Azure وليس لديه نتيجة أمنية متعددة السحب.
+    c: يبلغ Service Health عن حوادث وصيانة Azure، وليس وضعك الأمني.
+    d: "يقوم Purview بحوكمة وحماية البيانات، مثل التصنيف ومنع فقدان البيانات، وليس وضع أمان حمل العمل."

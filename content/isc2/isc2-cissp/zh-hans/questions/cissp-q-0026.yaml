@@ -1,0 +1,16 @@
+id: cissp-q-0026
+exam: isc2-cissp
+lang: zh-hans
+scenario: "根据 FIPS 199，某系统的机密性影响为低，完整性影响为高，可用性影响为中等。"
+question: "其总体安全类别是什么？"
+options:
+  - { id: a, text: "低" }
+  - { id: b, text: "中等" }
+  - { id: c, text: "高" }
+  - { id: d, text: "无法分类" }
+explanation:
+  correct: "高水位标记规则取三个安全目标中最高的影响级别。"
+  wrong:
+    a: "最高的影响级别决定类别。"
+    b: "完整性的影响为高。"
+    d: "可以分类。"

@@ -1,0 +1,16 @@
+id: cdl-q-0029
+exam: gcp-cdl
+lang: pt-br
+scenario: "A controladora de uma empresa guarda dados em outro provedor de nuvem. Os analistas querem consultá-los com o BigQuery sem copiá-los para o Google Cloud."
+question: "Qual produto atende?"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "Database Migration Service" }
+  - { id: c, text: "BigQuery Omni" }
+  - { id: d, text: "Cloud Storage Autoclass" }
+explanation:
+  correct: "O BigQuery Omni permite consultar com o BigQuery dados guardados em outras nuvens, sem movê-los."
+  wrong:
+    a: "O AlloyDB Omni é um motor de banco para rodar em qualquer lugar, não uma camada de consulta para outras nuvens."
+    b: "Ele move bancos de dados."
+    d: "Ele gerencia classes de armazenamento."

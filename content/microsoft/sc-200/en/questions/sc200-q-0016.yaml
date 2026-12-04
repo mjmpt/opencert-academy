@@ -1,0 +1,31 @@
+id: sc200-q-0016
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Domain controllers must send only selected security event IDs to Sentinel to control cost."
+question: "Which method fits?"
+options:
+  - { id: a, text: "The legacy Log Analytics agent with all events" }
+  - { id: b, text: "Windows Security Events via AMA with a data collection rule that filters event IDs with XPath" }
+  - { id: c, text: "Azure activity logs connector" }
+  - { id: d, text: "Syslog via AMA" }
+answer: [b]
+explanation:
+  correct: "The AMA connector uses data collection rules, which can select specific events with XPath queries."
+  wrong:
+    a: "Retired agent and no fine filtering."
+    c: "Collects Azure control-plane activity, not Windows events."
+    d: "For Linux syslog."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/connect-windows-security-events
+    title: "Windows Security Events via AMA (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["azure monitor agent", "data collection rule", "security events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

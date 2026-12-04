@@ -1,0 +1,31 @@
+id: aplus-q-0062
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician installs a VM app on top of a Windows 11 desktop to test software."
+question: "Which hypervisor type is this?"
+options:
+  - { id: a, text: "Type 2 (hosted)" }
+  - { id: b, text: "Type 1 (bare metal)" }
+  - { id: c, text: "Container runtime" }
+  - { id: d, text: "Emulated BIOS" }
+answer: [a]
+explanation:
+  correct: "Type 2 hypervisors run on a host operating system."
+  wrong:
+    b: "Runs directly on hardware."
+    c: "Not a hypervisor."
+    d: "Not a hypervisor type."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125 Guide to Security for Full Virtualization Technologies"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

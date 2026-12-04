@@ -1,0 +1,16 @@
+id: dva-q-0068
+exam: dva-c02
+lang: es
+scenario: "Una solicitud pasa por API Gateway, dos funciones Lambda, DynamoDB y una API HTTP externa. Algunas solicitudes tardan 8 segundos y el equipo debe encontrar qué llamada es lenta."
+question: "¿Qué herramienta muestra el tiempo dedicado a cada llamada de una solicitud?"
+options:
+  - { id: a, text: "Métricas basadas en filtros de CloudWatch Logs" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "VPC Flow Logs" }
+  - { id: d, text: "Trazas de AWS X-Ray con segments y subsegments" }
+explanation:
+  correct: "Las trazas de X-Ray siguen una solicitud entre servicios, y los subsegments muestran el tiempo de cada llamada downstream."
+  wrong:
+    a: "Cuentan patrones de logs, no el tiempo por llamada."
+    b: "Hace seguimiento de la configuración."
+    c: "Muestran flujos de red, no el tiempo de la solicitud por servicio."

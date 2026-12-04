@@ -1,0 +1,16 @@
+id: a85-q-0050
+exam: hpe6-a85
+lang: es
+scenario: "Un colegio quiere desplegar 802.1X sin bloquear a nadie el primer día."
+question: "¿Cuál es el primer paso recomendado?"
+options:
+  - { id: a, text: "Aplicar en todos los puertos de inmediato" }
+  - { id: b, text: "Ejecutar en modo monitor y corregir los fallos antes de aplicar" }
+  - { id: c, text: "Desactivar RADIUS" }
+  - { id: d, text: "Usar solo autenticación MAC para los portátiles" }
+explanation:
+  correct: "El modo monitor registra los resultados sin bloquear, así que los fallos se pueden corregir antes."
+  wrong:
+    a: "Arriesgado."
+    c: "Anula el NAC."
+    d: "Es más débil y no es necesario."

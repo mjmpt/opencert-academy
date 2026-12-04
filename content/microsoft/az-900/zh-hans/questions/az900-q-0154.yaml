@@ -1,0 +1,16 @@
+id: az900-q-0154
+exam: az-900
+lang: zh-hans
+scenario: "拥有许多现有 Windows PowerShell 脚本的管理员希望以相同风格管理 Azure。"
+question: "哪种工具符合要求？"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "portal" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure PowerShell (Az 模块)" }
+explanation:
+  correct: "Azure PowerShell 提供了用于 Azure 的动词-名词格式的 cmdlet。"
+  wrong:
+    a: "可行，但使用的是 az 命令，而非 cmdlet。"
+    b: "不可编写脚本。"
+    c: "提供建议。"

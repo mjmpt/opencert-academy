@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: pt-br
+scenario: "A diretoria vê uma pontuação de conformidade de 78% no Compliance Manager."
+question: "O que essa pontuação significa?"
+options:
+  - { id: a, text: "A organização está certificada como em conformidade com a regulação" }
+  - { id: b, text: "Ela mede o progresso na conclusão das ações de melhoria" }
+  - { id: c, text: "78% dos usuários concluíram o treinamento" }
+  - { id: d, text: "78% dos dispositivos estão íntegros" }
+explanation:
+  correct: "A pontuação de conformidade reflete o progresso nas ações de melhoria, ponderado por tipo; não garante conformidade legal."
+  wrong:
+    a: "A pontuação não é uma certificação."
+    c: "Não é o que ela mede."
+    d: "Isso seria uma métrica de dispositivos."

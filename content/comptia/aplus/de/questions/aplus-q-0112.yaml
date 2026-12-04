@@ -1,0 +1,16 @@
+id: aplus-q-0112
+exam: aplus
+lang: de
+scenario: "Eine Designerin benötigt stündliche Backups ihres gesamten Mac auf ein externes Laufwerk."
+question: "Welches integrierte Werkzeug sollte verwendet werden?"
+options:
+  - { id: a, text: "FileVault" }
+  - { id: b, text: "Time Machine" }
+  - { id: c, text: "Festplattendienstprogramm" }
+  - { id: d, text: "Spotlight" }
+explanation:
+  correct: "Time Machine erstellt stündliche, tägliche und wöchentliche Backups."
+  wrong:
+    a: "Verschlüsselung."
+    c: "Festplattenverwaltung."
+    d: "Suche."

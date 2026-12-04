@@ -1,0 +1,16 @@
+id: netp-q-0092
+exam: netplus
+lang: pt-br
+scenario: "Um portal web público precisa ser acessível pela internet, mas não pode ficar na rede interna."
+question: "Onde ele deve ser colocado?"
+options:
+  - { id: a, text: "Na VLAN dos funcionários" }
+  - { id: b, text: "Em um notebook na recepção" }
+  - { id: c, text: "Na VLAN de gerenciamento do switch de núcleo" }
+  - { id: d, text: "Em uma sub-rede protegida (DMZ) com regras rígidas de firewall" }
+explanation:
+  correct: "Uma sub-rede protegida isola os serviços públicos da rede interna."
+  wrong:
+    a: "Expõe hosts internos."
+    b: "Não é seguro."
+    c: "Expõe o gerenciamento."

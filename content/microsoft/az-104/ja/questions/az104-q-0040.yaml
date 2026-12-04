@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: ja
+scenario: "ある VM がポート 443 で別の VM に接続できず、管理者はどの NSG ルールが接続をブロックしているかを知りたいと考えています。"
+question: "この質問に直接答えるツールはどれですか。"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "コスト分析" }
+  - { id: c, text: "アクティビティ ログ" }
+  - { id: d, text: "Network Watcher の IP フローの確認" }
+explanation:
+  correct: "IP フローの確認はパケットが許可されるか拒否されるかをチェックし、該当するルール名を報告します。"
+  wrong:
+    a: "推奨事項を提供します。"
+    b: "コストを分析します。"
+    c: "コントロール プレーンのイベントを記録します。"

@@ -1,0 +1,31 @@
+id: az900-q-0124
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An IT manager wants to discover on-premises servers, assess their readiness and cost for Azure, then migrate them."
+question: "Which service is the central hub for this?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+answer: [b]
+explanation:
+  correct: "Azure Migrate provides discovery, assessment and migration tools in one place."
+  wrong:
+    a: "Recommendations for existing Azure resources."
+    c: "Manages resources outside Azure without moving them."
+    d: "Governance rules."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
+    title: "Describe Azure storage services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

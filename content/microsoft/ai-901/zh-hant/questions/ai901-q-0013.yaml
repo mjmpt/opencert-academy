@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: zh-hant
+scenario: "一個倉儲應用程式必須在照片中找出每個箱子的位置，並為每個箱子畫出矩形框。"
+question: "哪一種電腦視覺技術適合？"
+options:
+  - { id: a, text: "圖像分類" }
+  - { id: b, text: "物件偵測" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "圖像生成" }
+explanation:
+  correct: "物件偵測會以邊界框找出物件及其位置。"
+  wrong:
+    a: "它會對整張圖像進行分類，但不提供位置。"
+    c: "它讀取的是文字。"
+    d: "它會建立新的圖像。"

@@ -1,0 +1,31 @@
+id: cc-q-0104
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Malware spreads across the network to other PCs without any user opening a file."
+question: "What type of malware is this?"
+options:
+  - { id: a, text: "Trojan" }
+  - { id: b, text: "Virus" }
+  - { id: c, text: "Spyware" }
+  - { id: d, text: "Worm" }
+answer: [d]
+explanation:
+  correct: "Worms self-propagate across networks."
+  wrong:
+    a: "Needs a user to run it."
+    b: "Needs a host file to be executed."
+    c: "Collects information."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+    title: "Intrusion detection system (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["intrusion detection system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

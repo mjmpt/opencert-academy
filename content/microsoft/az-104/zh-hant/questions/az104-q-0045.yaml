@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: zh-hant
+scenario: "兩個 VNet 中的 VM 必須在沒有公用 DNS 的情況下解析 db01.corp.internal 之類的名稱。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "Azure DNS 中的公用 DNS 區域" }
+  - { id: b, text: "連結到兩個 VNet 的 Azure 私人 DNS 區域" }
+  - { id: c, text: "為每台 VM 配置公用 IP" }
+  - { id: d, text: "服務端點" }
+explanation:
+  correct: "私人 DNS 區域會在已連結的 VNet 內解析名稱；自動註冊可以新增 VM 記錄。"
+  wrong:
+    a: "會在網際網路上公開可見。"
+    c: "與私人名稱解析無關。"
+    d: "用於 PaaS 存取。"

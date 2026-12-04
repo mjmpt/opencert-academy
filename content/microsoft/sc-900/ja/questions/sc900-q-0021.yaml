@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: ja
+scenario: "あるチームは、ポートと送信元アドレスによるルールを使用して、サブネット内のWeb VMへのHTTPSを許可し、他のすべての受信トラフィックを拒否する必要があります。"
+question: "基本的な適合機能はどれですか？"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "ネットワークセキュリティグループ（NSG）" }
+explanation:
+  correct: "NSGには、サブネットまたはネットワークインターフェイスに対する送信元、宛先、ポート、プロトコル別の許可および拒否ルールが含まれます。"
+  wrong:
+    a: "一般的なポートルールではなく、Webコンテンツを検査します。"
+    b: "データ損失防止です。"
+    c: "Active Directoryを監視します。"

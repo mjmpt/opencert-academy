@@ -1,0 +1,31 @@
+id: jn-q-0078
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall filter already ends with a term OTHER that counts and discards everything. An engineer adds a new term BGP with set, and BGP sessions still fail."
+question: "How should the engineer fix the order?"
+options:
+  - { id: a, text: "Delete the filter and recreate it" }
+  - { id: b, text: "Rename term BGP to AAA so it sorts first" }
+  - { id: c, text: "insert term BGP before term OTHER" }
+  - { id: d, text: "Apply the filter as output instead of input" }
+answer: [c]
+explanation:
+  correct: "New terms are added at the end. insert moves the term before the catch-all term so it can match."
+  wrong:
+    a: "This works but is slower and riskier than needed."
+    b: "Terms are evaluated in configured order, not alphabetically."
+    d: "That changes which traffic is filtered, not the term order."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["firewall filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

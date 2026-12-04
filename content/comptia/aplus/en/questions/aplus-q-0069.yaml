@@ -1,0 +1,31 @@
+id: aplus-q-0069
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PC shows no lights and no fans when the button is pressed."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "The outlet, power cable and PSU switch" }
+  - { id: b, text: "The RAM" }
+  - { id: c, text: "The graphics driver" }
+  - { id: d, text: "The CMOS battery" }
+answer: [a]
+explanation:
+  correct: "Start with power: outlet, cable, switch, then PSU."
+  wrong:
+    b: "Fans would still spin."
+    c: "PC is not running."
+    d: "Does not stop power-on."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/uninterruptible_power_supply
+    title: "Uninterruptible power supply (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["uninterruptible power supply"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

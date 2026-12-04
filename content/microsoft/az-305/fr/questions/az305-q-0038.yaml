@@ -1,0 +1,16 @@
+id: az305-q-0038
+exam: az-305
+lang: fr
+scenario: "Une application mondiale doit accepter les écritures dans chaque région, même pendant une panne régionale."
+question: "Quelle configuration Cosmos DB convient ?"
+options:
+  - { id: a, text: "Une seule région d'écriture avec une cohérence forte" }
+  - { id: b, text: "Plusieurs régions avec les écritures multirégionales activées" }
+  - { id: c, text: "Une seule région avec des zones" }
+  - { id: d, text: "Une cohérence forte avec des écritures multirégionales" }
+explanation:
+  correct: "Les écritures multirégionales permettent à chaque région d'accepter des écritures, ce qui offre la plus haute disponibilité en écriture."
+  wrong:
+    a: "Les écritures s'arrêtent dans les autres régions si la région d'écriture tombe en panne."
+    c: "Ne survit pas à une panne régionale."
+    d: "Ce n'est pas une combinaison prise en charge."

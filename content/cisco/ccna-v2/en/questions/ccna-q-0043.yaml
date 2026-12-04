@@ -1,0 +1,31 @@
+id: ccna-q-0043
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Email for a domain stopped arriving after a server migration."
+question: "Which DNS record type should be checked first?"
+options:
+  - { id: a, text: "PTR" }
+  - { id: b, text: "AAAA" }
+  - { id: c, text: "CNAME" }
+  - { id: d, text: "MX" }
+answer: [d]
+explanation:
+  correct: "MX records tell senders which servers accept mail for the domain."
+  wrong:
+    a: "PTR is for reverse lookups."
+    b: "AAAA maps names to IPv6 addresses."
+    c: "CNAME creates aliases."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain Names: Implementation and Specification (IETF)"
+    checked: 2026-11-22
+    expect: ["MX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

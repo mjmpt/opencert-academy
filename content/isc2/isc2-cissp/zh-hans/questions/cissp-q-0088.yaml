@@ -1,0 +1,16 @@
+id: cissp-q-0088
+exam: isc2-cissp
+lang: zh-hans
+scenario: "由于时间戳不一致，调查人员无法对多个系统中的事件进行排序。"
+question: "缺失的是哪项日志控制措施？"
+options:
+  - { id: a, text: "更长的保留期限" }
+  - { id: b, text: "调试日志级别" }
+  - { id: c, text: "日志加密" }
+  - { id: d, text: "跨系统的时间同步" }
+explanation:
+  correct: "事件关联和证据质量都依赖于时钟的同步。"
+  wrong:
+    a: "延长保留期限无法解决事件排序问题。"
+    b: "只是增加了细节，问题依然存在。"
+    c: "日志加密保护的是机密性。"

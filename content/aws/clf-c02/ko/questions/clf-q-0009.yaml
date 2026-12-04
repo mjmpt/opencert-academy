@@ -1,0 +1,16 @@
+id: clf-q-0009
+exam: clf-c02
+lang: ko
+scenario: "팀은 최종 전환 주말 전에 EC2에서 테스트할 수 있도록, 온프레미스 서버를 AWS로 지속적으로 복제하기를 원합니다."
+question: "이 요구에 맞는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Transform MGN(이전 이름: AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS Transform MGN은 원본 서버를 지속적으로 복제하고, 테스트 인스턴스를 시작하게 한 뒤 전환을 수행합니다. 주요 Rehost 도구입니다."
+  wrong:
+    b: "AWS DMS는 서버 전체가 아니라 데이터베이스를 옮깁니다."
+    c: "S3 File Gateway는 온프레미스에서 S3를 파일 공유처럼 접근하게 합니다."
+    d: "AWS Backup은 AWS 리소스를 보호합니다. 서버를 마이그레이션하지는 않습니다."

@@ -1,0 +1,16 @@
+id: aplus-q-0094
+exam: aplus
+lang: de
+scenario: "Ein Benutzer möchte wissen, ob ein Anhang mit dem Namen invoice.pdf.exe tatsächlich eine PDF-Datei ist."
+question: "Welche Einstellung hilft dabei?"
+options:
+  - { id: a, text: "Dateierweiterungen in den Datei-Explorer-Optionen anzeigen" }
+  - { id: b, text: "Indizierungsoptionen" }
+  - { id: c, text: "Energieoptionen" }
+  - { id: d, text: "Sound" }
+explanation:
+  correct: "Das Anzeigen von Erweiterungen deckt doppelte Erweiterungen auf."
+  wrong:
+    b: "Suche."
+    c: "Energiechemas."
+    d: "Audiogeräte."

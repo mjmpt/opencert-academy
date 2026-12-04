@@ -1,0 +1,16 @@
+id: clf-q-0067
+exam: clf-c02
+lang: ja
+scenario: "ある小売業者がセール日に大量のトラフィックを見込んでおり、大規模なDDoS攻撃からの保護、攻撃発生時のAWS対応チームへのアクセス、さらに攻撃によるスケーリング料金からの保護を求めています。"
+question: "何を使用すべきですか。"
+options:
+  - { id: a, text: "AWS Shield Standardのみ" }
+  - { id: b, text: "AWS WAFのみ" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+explanation:
+  correct: "AWS Shield Advancedは有料プランであり、強化されたDDoS保護、AWS Shield Response Team (SRT) へのアクセス、およびコスト保護を提供します。"
+  wrong:
+    a: "AWS Shield Standardは自動で有効になりますが、対応チームへのアクセスやコスト保護は含まれません。"
+    b: "AWS WAFはリクエストをフィルタリングするサービスであり、DDoS対応チームやコスト保護は提供しません。"
+    c: "Amazon GuardDutyは脅威を検出するサービスであり、DDoS攻撃を緩和しません。"

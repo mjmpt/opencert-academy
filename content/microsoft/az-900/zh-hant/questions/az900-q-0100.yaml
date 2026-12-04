@@ -1,0 +1,16 @@
+id: az900-q-0100
+exam: az-900
+lang: zh-hant
+scenario: "擁有 30 個訂閱的公司希望將一個原則同時套用到所有訂閱。"
+question: "應該在哪裡指派該原則？"
+options:
+  - { id: a, text: "包含這些訂閱的管理群組" }
+  - { id: b, text: "分別對每個資源進行指派" }
+  - { id: c, text: "資源群組" }
+  - { id: d, text: "可用性區域" }
+explanation:
+  correct: "管理群組上的原則與角色會由其下的所有訂閱繼承。"
+  wrong:
+    b: "工作量太大。"
+    c: "僅涵蓋一個群組。"
+    d: "這不是管理範圍。"

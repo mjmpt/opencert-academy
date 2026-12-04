@@ -1,0 +1,16 @@
+id: cdl-q-0044
+exam: gcp-cdl
+lang: es
+scenario: "El consejo de una aseguradora pregunta qué significa la \"transformación digital\" para su proceso de siniestros."
+question: "¿Qué afirmación describe mejor la transformación digital?"
+options:
+  - { id: a, text: "Reemplazar servidores viejos por servidores más nuevos en el mismo centro de datos" }
+  - { id: b, text: "Mover todas las aplicaciones a máquinas virtuales en la nube sin cambios" }
+  - { id: c, text: "Usar tecnología digital moderna para cambiar los procesos, la cultura y la forma en que el valor llega a los clientes" }
+  - { id: d, text: "Comprar un único paquete de software para todos los departamentos" }
+explanation:
+  correct: "La transformación digital usa la tecnología para cambiar cómo trabaja la organización y cómo atiende a los clientes, no solo dónde se ejecutan sus servidores."
+  wrong:
+    a: "Renovar el hardware no cambia la forma en que funciona el negocio."
+    b: "Eso es un paso de migración, no la transformación completa."
+    d: "Una compra, por sí sola, no cambia los procesos ni la cultura."

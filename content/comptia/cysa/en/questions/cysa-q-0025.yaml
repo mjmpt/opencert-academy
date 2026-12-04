@@ -1,0 +1,31 @@
+id: cysa-q-0025
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The team can fix one item this week. A: CVSS 9.8 on an isolated test server. B: CVSS 7.5 on the internet-facing VPN, listed in the CISA KEV catalog. C: CVSS 8.1 in an internal library with an EPSS of 0.02."
+question: "Which should be fixed first?"
+options:
+  - { id: a, text: "A, because it has the highest CVSS score" }
+  - { id: b, text: "B, because it is exposed to the internet and known to be exploited" }
+  - { id: c, text: "C, because it is in a library used by many apps" }
+  - { id: d, text: "None until the next quarterly window" }
+answer: [b]
+explanation:
+  correct: "Exposure and evidence of active exploitation outweigh a higher base score. KEV listing plus internet exposure makes B the most urgent."
+  wrong:
+    a: "The server is isolated and exploitation is not reported."
+    c: "The low EPSS shows exploitation is unlikely soon."
+    d: "Known exploitation of an exposed system needs fast action."
+sources:
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    title: "Known Exploited Vulnerabilities Catalog (CISA)"
+    checked: 2026-11-23
+    expect: ["known exploited vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

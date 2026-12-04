@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: zh-hans
+scenario: "一家零售连锁企业将销售点（POS）系统保留在每家门店内，并将订购应用程序运行在 AWS 上，两者通过 VPN 连接。"
+question: "这属于哪种部署模型？"
+options:
+  - { id: a, text: "云部署（Cloud）" }
+  - { id: b, text: "本地部署（On-premises）" }
+  - { id: c, text: "混合部署（Hybrid）" }
+  - { id: d, text: "软件即服务（Software as a service）" }
+explanation:
+  correct: "混合部署（Hybrid deployment）将云资源与保留在本地的现有系统连接起来。"
+  wrong:
+    a: "在云部署中，所有部分都运行在云端。"
+    b: "本地部署将所有内容保留在公司自己的数据中心中。"
+    d: "SaaS 是一种服务模型，而不是部署模型。"

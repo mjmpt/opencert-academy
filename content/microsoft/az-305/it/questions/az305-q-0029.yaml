@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: it
+scenario: "Gli ingegneri devono esplorare miliardi di righe di telemetria con query ad hoc su serie temporali, in pochi secondi."
+question: "Quale servizio analitico è la scelta migliore?"
+options:
+  - { id: a, text: "Azure SQL Database, livello Basic" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Azure Data Explorer (o il motore di analisi in tempo reale di Fabric) con KQL" }
+explanation:
+  correct: "Azure Data Explorer è progettato per query ad hoc veloci su grandi insiemi di dati di log e telemetria."
+  wrong:
+    a: "Non è adatto a questo volume di dati."
+    b: "Non è un motore di analisi."
+    c: "È un servizio di messaggistica."

@@ -1,0 +1,16 @@
+id: aplus-q-0020
+exam: aplus
+lang: de
+scenario: "Ein Benutzer fragt, welche WLAN-Generation das 6-GHz-Band hinzufügt."
+question: "Wie lautet die Antwort?"
+options:
+  - { id: a, text: "Wi-Fi 4" }
+  - { id: b, text: "Wi-Fi 5" }
+  - { id: c, text: "Wi-Fi 6" }
+  - { id: d, text: "Wi-Fi 6E" }
+explanation:
+  correct: "Wi-Fi 6E erweitert 802.11ax auf 6 GHz; Wi-Fi 7 verwendet es ebenfalls."
+  wrong:
+    a: "2,4 und 5 GHz."
+    b: "5 GHz."
+    c: "2,4 und 5 GHz."

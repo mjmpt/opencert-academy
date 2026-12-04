@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: de
+scenario: "Eine Anwendung auf Azure-VMs muss Geheimnisse aus Key Vault lesen, ohne irgendeine Anmeldeinformation zu speichern."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Ein Geheimnis eines Dienstprinzipals in einer App-Einstellung" }
+  - { id: b, text: "Eine Shared Access Signature" }
+  - { id: c, text: "Eine verwaltete Identität mit einer RBAC-Rolle auf dem Tresor" }
+  - { id: d, text: "Das Konto des Administrators" }
+explanation:
+  correct: "Verwaltete Identitäten geben Azure-Ressourcen eine Identität in Entra ID, ohne dass Anmeldedaten gespeichert werden müssen. Weisen Sie ihnen Rollen wie Key Vault Secrets User zu."
+  wrong:
+    a: "Eine gespeicherte Anmeldeinformation."
+    b: "Wird für Key Vault nicht verwendet."
+    d: "Verwenden Sie für Anwendungen niemals persönliche Konten."

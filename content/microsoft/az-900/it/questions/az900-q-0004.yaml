@@ -1,0 +1,16 @@
+id: az900-q-0004
+exam: az-900
+lang: it
+scenario: "Gli sviluppatori di un'agenzia di marketing vogliono pubblicare un portale clienti scritto in .NET. Non vogliono installare, aggiornare o eseguire il backup di alcun sistema operativo."
+question: "Quale tipo di servizio si adatta a questo requisito?"
+options:
+  - { id: a, text: "Infrastructure as a service, utilizzando una virtual machine Windows" }
+  - { id: b, text: "Platform as a service, utilizzando Azure App Service" }
+  - { id: c, text: "Hosting on-premises su un server nell'ufficio dell'agenzia" }
+  - { id: d, text: "Infrastructure as a service, utilizzando Azure Virtual Desktop" }
+explanation:
+  correct: "Platform as a service esegue il sistema operativo e il runtime per conto dell'utente. Azure App Service ospita applicazioni Web senza che il cliente debba gestire il sistema operativo sottostante."
+  wrong:
+    a: Una VM è IaaS, quindi gli sviluppatori installerebbero e aggiornerebbero il sistema operativo.
+    c: L'hosting on-premises lascia ogni livello, compreso il sistema operativo, all'agenzia.
+    d: Azure Virtual Desktop fornisce desktop agli utenti. Non è un modo per ospitare un'applicazione Web.

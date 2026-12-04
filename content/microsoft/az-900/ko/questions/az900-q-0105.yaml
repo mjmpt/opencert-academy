@@ -1,0 +1,16 @@
+id: az900-q-0105
+exam: az-900
+lang: ko
+scenario: "웹 계층은 CPU 사용량이 높을 때 자동으로 VM을 추가하고 낮아질 때 제거해야 하며, 동일한 VM들을 사용해야 합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "가용성 집합" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "단일 대형 VM" }
+explanation:
+  correct: "확장 집합(Scale Sets)은 동일하며 부하 분산된 VM 그룹을 관리하고 자동으로 확장합니다."
+  wrong:
+    a: "VM을 분산시키지만 자동 확장은 지원하지 않습니다."
+    c: "사용자를 위한 데스크톱입니다."
+    d: "수평 확장이 되지 않습니다."

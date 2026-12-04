@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: ko
+scenario: "회사가 SaaS 이메일 서비스를 사용합니다."
+question: "고객이 항상 책임지는 것은 무엇입니까?"
+options:
+  - { id: a, text: "물리적 데이터 센터 보안" }
+  - { id: b, text: "계정, ID, 서비스에 저장된 데이터" }
+  - { id: c, text: "이메일 서버 패치" }
+  - { id: d, text: "공급자 데이터 센터의 네트워크 통제" }
+explanation:
+  correct: "고객은 항상 정보, 장치, ID에 대한 책임을 집니다."
+  wrong:
+    a: "공급자의 책임입니다."
+    c: "SaaS에서는 공급자의 책임입니다."
+    d: "공급자의 책임입니다."

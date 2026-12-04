@@ -1,0 +1,31 @@
+id: sp8-q-0010
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scan finds an internal flaw scored 9.1 and an internet-facing VPN flaw scored 8.1 that CISA lists as actively exploited."
+question: "Which should be fixed first, and why?"
+options:
+  - { id: a, text: "The 9.1 flaw, because the highest score always goes first" }
+  - { id: b, text: "Both at the same time, because both are above 8" }
+  - { id: c, text: "The VPN flaw, because it is exposed to the internet and known to be exploited" }
+  - { id: d, text: "Neither, until the next quarterly window" }
+answer: [c]
+explanation:
+  correct: "Prioritization combines severity with exposure and known exploitation. An exploited, internet-facing flaw carries the highest real risk."
+  wrong:
+    a: "Score alone ignores exploitation and exposure."
+    b: "Limited capacity means an order is needed."
+    d: "Actively exploited exposed flaws need urgent action."
+sources:
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    title: "Known Exploited Vulnerabilities Catalog (CISA)"
+    checked: 2026-11-22
+    expect: ["Known Exploited Vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

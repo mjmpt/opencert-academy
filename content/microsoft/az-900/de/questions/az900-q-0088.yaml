@@ -1,0 +1,16 @@
+id: az900-q-0088
+exam: az-900
+lang: de
+scenario: "Ein Team benötigt ein Testlabor, in dem es jede Woche eigene Treiber und spezifische Betriebssystemversionen installiert."
+question: "Welcher Diensttyp passt am besten?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless Functions" }
+explanation:
+  correct: "IaaS eignet sich für Workloads, die die vollständige Kontrolle über das Betriebssystem erfordern."
+  wrong:
+    b: "Kein Betriebssystem-Zugriff."
+    c: "Das Betriebssystem wird verwaltet und ist gesperrt."
+    d: "Keine Betriebssystem-Kontrolle."

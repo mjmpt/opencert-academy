@@ -1,0 +1,16 @@
+id: clf-q-0031
+exam: clf-c02
+lang: ja
+scenario: "動画エンコードジョブが毎晩数時間実行されており、CPU速度がボトルネックになっています。"
+question: "これに最も適したEC2インスタンスファミリーはどれですか。"
+options:
+  - { id: a, text: "メモリ最適化 (Memory optimized)" }
+  - { id: b, text: "ストレージ最適化 (Storage optimized)" }
+  - { id: c, text: "汎用 (General purpose)" }
+  - { id: d, text: "コンピューティング最適化 (Compute optimized)" }
+explanation:
+  correct: "コンピューティング最適化インスタンスは高性能プロセッサを搭載しており、バッチ処理やメディアエンコードなどのCPU負荷が高いワークロードに適しています。"
+  wrong:
+    a: "メモリ最適化インスタンスは、大規模なインメモリデータセットに適しています。"
+    b: "ストレージ最適化インスタンスは、高いローカルディスクI/Oを必要とする処理に適しています。"
+    c: "汎用インスタンスはリソースのバランスが取れていますが、CPU負荷の高いジョブに最適ではありません。"

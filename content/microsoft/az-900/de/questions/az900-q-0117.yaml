@@ -1,0 +1,17 @@
+id: az900-q-0117
+exam: az-900
+lang: de
+scenario: "Ein Blob wird in die Cool-Ebene verschoben und nach 10 Tagen geloescht."
+question: "Was geschieht mit der Abrechnung?"
+options:
+  - { id: a, text: "Nichts zusaetzlich; Cool hat kein Minimum" }
+  - { id: b, text: "Der Blob wird automatisch wiederhergestellt" }
+  - { id: c, text: "Es wird eine Gebuehr fuer vorzeitige Loeschung fuer die verbleibenden Tage des 30-Tage-Minimums erhoben" }
+  - { id: d, text: "Das Konto wird in Hot umgewandelt" }
+answer: [c]
+explanation:
+  correct: "Cool, Cold und Archive haben Mindestzeitraeume von 30, 90 bzw. 180 Tagen, bei vorzeitiger Loeschung fallen Gebuehren an."
+  wrong:
+    a: "Cool hat ein Minimum."
+    b: "Keine Abrechnungsregel."
+    d: "So funktionieren Ebenen nicht."

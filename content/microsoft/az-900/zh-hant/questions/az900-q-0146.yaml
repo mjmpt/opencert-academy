@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: zh-hant
+scenario: "監管機構詢問客戶的個人資料跨 Azure SQL、SharePoint 與 S3 儲存體儲存在何處。"
+question: "哪一項服務有助於探索與分類該資料？"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Purview 會掃描並分類跨 Azure、Microsoft 365、內部部署與其他雲端的資料。"
+  wrong:
+    a: "資源設定，非資料內容。"
+    b: "組態建議。"
+    c: "遙測資料。"

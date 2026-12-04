@@ -1,0 +1,16 @@
+id: az104-q-0030
+exam: az-104
+lang: pt-br
+scenario: "Uma VM precisa ser movida de um grupo de recursos para outro, na mesma assinatura e na mesma região."
+question: "O que é verdade sobre essa movimentação?"
+options:
+  - { id: a, text: "A VM precisa ser recriada do zero" }
+  - { id: b, text: "A VM muda automaticamente para uma nova região" }
+  - { id: c, text: "Recursos dependentes, como discos e NICs, se movem junto, e os IDs dos recursos mudam" }
+  - { id: d, text: "Movimentações entre grupos de recursos não são suportadas para VMs" }
+explanation:
+  correct: "Mover recursos entre grupos ou assinaturas mantém a região; os IDs dos recursos mudam e as dependências precisam ser movidas juntas."
+  wrong:
+    a: "Os recursos podem ser movidos."
+    b: "A região não muda."
+    d: "Elas são suportadas."

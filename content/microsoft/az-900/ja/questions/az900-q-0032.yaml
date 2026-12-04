@@ -1,0 +1,16 @@
+id: az900-q-0032
+exam: az-900
+lang: ja
+scenario: "ある小売チェーンが、Azure外の店舗で60台のLinuxサーバーを実行しています。チームは、それらをAzureポータルで表示し、タグ付けし、AzureリソースのようにAzureポリシーを適用したいと考えています。"
+question: "チームはどのサービスを使用すべきですか。"
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: "Azure Arcは、Azure管理をAzure外のサーバー、Kubernetesクラスター、およびSQL Serverインスタンスに拡張し、Azureリソースのように整理、ガバナンス、監視できるようにします。"
+  wrong:
+    b: "Azure Virtual DesktopはAzureからWindowsデスクトップを提供するものであり、店舗のサーバーを管理するものではありません。"
+    c: "Azure MigrateはサーバーをAzureに移行するものであり、ここのサーバーは店舗にとどまります。"
+    d: "Cloud Shellはコマンドを実行するためのブラウザーベースのシェルであり、サーバーをAzureに投影する方法ではありません。"

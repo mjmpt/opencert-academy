@@ -1,0 +1,16 @@
+id: ace-q-0061
+exam: gcp-ace
+lang: pt-br
+scenario: "O IP externo de uma VM precisa permanecer o mesmo depois que a VM é parada e iniciada novamente."
+question: "O que deve ser feito?"
+options:
+  - { id: a, text: "Usar um IP efêmero" }
+  - { id: b, text: "Reservar um endereço IP externo estático e atribuí-lo" }
+  - { id: c, text: "Criar apenas uma zona do Cloud DNS" }
+  - { id: d, text: "Usar o Cloud NAT" }
+explanation:
+  correct: "Os IPs externos estáticos persistem até serem liberados."
+  wrong:
+    a: "Ele pode mudar."
+    c: "Nomes, e não endereços."
+    d: "Apenas saída."

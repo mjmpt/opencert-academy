@@ -1,0 +1,21 @@
+id: az900-q-0060
+exam: az-900
+lang: de
+scenario: >
+  Das Rufbereitschaftsteam eines Online-Shops möchte eine Textnachricht und eine E-Mail erhalten,
+  wenn die durchschnittliche CPU der Checkout-VMs 10 Minuten lang über 90 Prozent bleibt.
+question: >
+  Was sollte das Team in Azure Monitor konfigurieren?
+options:
+  - { id: a, text: "Eine Metrikwarnungsregel, die eine Aktionstruppe (Action Group) verwendet" }
+  - { id: b, text: "Eine Ressourcensperre für die Checkout-VMs" }
+  - { id: c, text: "Eine Azure Advisor-Empfehlung" }
+  - { id: d, text: "Ein Tag namens alert=cpu auf den VMs" }
+explanation:
+  correct: >
+    Azure Monitor-Warnungen werten Regeln für Metriken oder Protokolle aus. Wenn die Regel auslöst,
+    sendet eine Aktionstruppe (Action Group) die Benachrichtigungen wie SMS und E-Mail oder startet eine automatisierte Aktion.
+  wrong:
+    b: Eine Sperre verhindert das Löschen oder Ändern. Sie überwacht keine CPU.
+    c: Advisor gibt periodische Empfehlungen ab, keine Benachrichtigungen in Echtzeit.
+    d: Ein Tag ist ein Etikett. Es löst von sich aus keine Benachrichtigungen aus.

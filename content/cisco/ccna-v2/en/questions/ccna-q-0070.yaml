@@ -1,0 +1,31 @@
+id: ccna-q-0070
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A designer needs a subnet for a VLAN with up to 28 hosts and wants the smallest suitable prefix."
+question: "Which prefix fits?"
+options:
+  - { id: a, text: "/27" }
+  - { id: b, text: "/28" }
+  - { id: c, text: "/26" }
+  - { id: d, text: "/29" }
+answer: [a]
+explanation:
+  correct: "A /27 has 32 addresses and 30 usable host addresses, the smallest that holds 28 hosts."
+  wrong:
+    b: "14 usable hosts."
+    c: "62 usable hosts, larger than needed."
+    d: "6 usable hosts."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR)"
+    checked: 2026-11-25
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

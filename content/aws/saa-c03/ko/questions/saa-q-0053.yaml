@@ -1,0 +1,16 @@
+id: saa-q-0053
+exam: saa-c03
+lang: ko
+scenario: "감사자는 회사가 S3 데이터의 암호화 키를 직접 제어하고 키의 모든 사용 내역을 확인할 수 있어야 한다고 요구합니다."
+question: "어떤 옵션이 적합합니까?"
+options:
+  - { id: a, text: "고객 관리형 키와 CloudTrail 로깅을 사용한 SSE-KMS" }
+  - { id: b, text: "암호화 미적용" }
+  - { id: c, text: "SSE-S3만 사용" }
+  - { id: d, text: "클라이언트 측 Base64 인코딩" }
+explanation:
+  correct: "고객 관리형 KMS 키는 키 제어권과 키 사용에 대한 감사 로그를 제공합니다."
+  wrong:
+    b: "요구 사항을 충족하지 못합니다."
+    c: "키를 S3가 관리하므로 제어권이 적습니다."
+    d: "암호화가 아닙니다."

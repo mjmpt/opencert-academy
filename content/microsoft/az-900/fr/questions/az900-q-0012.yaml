@@ -1,0 +1,19 @@
+id: az900-q-0012
+exam: az-900
+lang: fr
+scenario: >
+  Un service météorologique stocke des images radar dans le stockage Azure. Les données doivent survivre à une panne régionale complète, et un outil de reporting situé dans une autre région doit pouvoir lire les images à tout moment, sans attendre de basculement.
+question: >
+  Quelle option de redondance répond à ces deux besoins ?
+options:
+  - { id: a, text: "Stockage redondant localement (LRS)" }
+  - { id: b, text: "Stockage redondant inter zones (ZRS)" }
+  - { id: c, text: "Stockage géo-redondant (GRS)" }
+  - { id: d, text: "Stockage géo-redondant avec accès en lecture (RA-GRS)" }
+explanation:
+  correct: >
+    Le stockage RA-GRS copie les données dans une région secondaire, ce qui leur permet de survivre à une panne régionale, et autorise les lectures à partir de la région secondaire à tout moment.
+  wrong:
+    a: Le stockage LRS conserve toutes les copies dans un seul centre de données, de sorte qu'une panne régionale les détruit toutes.
+    b: Le stockage ZRS répartit les copies sur les zones d'une seule région.
+    c: Le stockage GRS se réplique vers une région secondaire, mais cette dernière ne peut être lue qu'après un basculement.

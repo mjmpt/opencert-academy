@@ -1,0 +1,31 @@
+id: az900-q-0071
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CFO wants to stop buying servers every five years and move spending into monthly operating costs."
+question: "Which expense type does the cloud's consumption-based model mainly use?"
+options:
+  - { id: a, text: "Capital expenditure (CapEx)" }
+  - { id: b, text: "Depreciation of owned hardware" }
+  - { id: c, text: "Operational expenditure (OpEx)" }
+  - { id: d, text: "Deferred maintenance" }
+answer: [c]
+explanation:
+  correct: "Consumption-based cloud services are operational expenditure, paid as you use them."
+  wrong:
+    a: "Upfront spend on physical assets."
+    b: "Applies to bought assets."
+    d: "Not an expense model."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
+    title: "Describe cloud computing (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["consumption-based model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

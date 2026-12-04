@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: de
+scenario: "Ein Telefonmenü muss Produktcodes deutlich aussprechen und zwischen den Optionen pausieren."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Speech to Text mit Diarisierung" }
+  - { id: b, text: "Text to Speech mit SSML" }
+  - { id: c, text: "Schlüsselbegriffsextraktion" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML steuert Aussprache, Pausen und Sprechstil."
+  wrong:
+    a: "Transkription."
+    c: "Textanalyse."
+    d: "Liest Text aus Bildern."

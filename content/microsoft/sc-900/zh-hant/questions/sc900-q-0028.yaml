@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: zh-hant
+scenario: "來自防火牆、AWS、Microsoft 365 與地端伺服器的資安資料，必須集中到同一處，以便進行關聯分析與獵捕。"
+question: "哪一項 Sentinel 功能能將這些資料導入？"
+options:
+  - { id: a, text: "Playbook" }
+  - { id: b, text: "活頁簿" }
+  - { id: c, text: "資料連接器" }
+  - { id: d, text: "保留原則" }
+explanation:
+  correct: "資料連接器會把 Microsoft 與第三方來源的資料擷取到 Sentinel 中。"
+  wrong:
+    a: "用於回應事件。"
+    b: "用於視覺化資料。"
+    d: "屬於 Purview 的資料生命週期。"

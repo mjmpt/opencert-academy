@@ -1,0 +1,16 @@
+id: az900-q-0126
+exam: az-900
+lang: id
+scenario: "Sebuah perusahaan menginginkan layanan cloud untuk menyimpan pengguna dan grup serta mengotentikasi mereka ke Microsoft 365 dan aplikasi SaaS."
+question: "Layanan manakah yang sesuai?"
+options:
+  - { id: a, text: "Microsoft Entra ID" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Microsoft Entra ID adalah layanan manajemen identitas dan akses cloud dari Microsoft."
+  wrong:
+    b: "Menyimpan rahasia (secrets)."
+    c: "Aturan sumber daya."
+    d: "Resolusi nama."

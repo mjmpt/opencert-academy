@@ -1,0 +1,16 @@
+id: az305-q-0056
+exam: az-305
+lang: fr
+scenario: "Un siège a besoin d'une connexion privée et prévisible de 1 Gbit/s vers Azure, qui ne passe pas par Internet public."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "ExpressRoute" }
+  - { id: b, text: "VPN point à site" }
+  - { id: c, text: "VPN site à site" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "ExpressRoute fournit des connexions privées via un fournisseur de connectivité, avec une bande passante prévisible."
+  wrong:
+    b: "Par appareil, sur Internet."
+    c: "Passe par Internet."
+    d: "Accès d'administration aux machines virtuelles."

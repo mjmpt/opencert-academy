@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: es
+scenario: "Una empresa necesita tener seguridad de que 20 instancias de un tipo concreto estarán disponibles en una zona de disponibilidad durante un evento de lanzamiento de dos días. No quiere un compromiso de un año."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "Instancias Spot" }
+  - { id: b, text: "Una instancia reservada de tres años" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "Reservas de capacidad On-Demand" }
+explanation:
+  correct: "Las reservas de capacidad On-Demand reservan capacidad en una zona de disponibilidad concreta durante el tiempo que haga falta, se facturan a tarifa On-Demand y pueden cancelarse."
+  wrong:
+    a: "La capacidad Spot puede ser recuperada por AWS."
+    b: "Es un compromiso largo."
+    c: "Sirven para licencias y aislamiento, no para capacidad a corto plazo."

@@ -1,0 +1,16 @@
+id: netp-q-0071
+exam: netplus
+lang: es
+scenario: "El equipo de recuperación quiere revisar el plan sin tocar los sistemas de producción."
+question: "¿Qué prueba encaja?"
+options:
+  - { id: a, text: "Conmutación completa (failover)" }
+  - { id: b, text: "Apagar el centro de datos principal" }
+  - { id: c, text: "Borrar los respaldos para probar la recuperación" }
+  - { id: d, text: "Un ejercicio de mesa (tabletop)" }
+explanation:
+  correct: "Los ejercicios de mesa recorren escenarios en papel o en una reunión, sin impacto en los sistemas."
+  wrong:
+    a: "Mueve la producción."
+    b: "Es disruptivo."
+    c: "Es destructivo."

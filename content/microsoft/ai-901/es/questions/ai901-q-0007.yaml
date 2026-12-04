@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: es
+scenario: "Un banco europeo necesita que el procesamiento del modelo se quede en la UE, aprovechando a la vez la capacidad de Microsoft en varios centros de datos."
+question: "¿Qué tipo de implementación encaja?"
+options:
+  - { id: a, text: "Implementación data zone para la UE" }
+  - { id: b, text: "Implementación global standard" }
+  - { id: c, text: "Implementación batch" }
+  - { id: d, text: "Cualquiera, porque los prompts nunca se procesan" }
+explanation:
+  correct: "Las implementaciones data zone mantienen el procesamiento dentro de una zona geográfica como la UE."
+  wrong:
+    b: "La global puede procesar datos en cualquier región."
+    c: "Batch trata de trabajos asíncronos, no de residencia."
+    d: "El modelo procesa los prompts."

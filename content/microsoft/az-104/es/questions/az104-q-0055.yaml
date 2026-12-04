@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: es
+scenario: "La tabla de rutas de una subred tiene una ruta definida por el usuario 0.0.0.0/0 hacia un firewall. Una VM de la subred sigue llegando directamente a otra VM de la misma red virtual."
+question: "¿Por qué?"
+options:
+  - { id: a, text: "Las rutas definidas por el usuario nunca se aplican a las VM" }
+  - { id: b, text: "El firewall está caído" }
+  - { id: c, text: "La ruta del sistema para el espacio de direcciones de la red virtual es más específica que 0.0.0.0/0" }
+  - { id: d, text: "El emparejamiento sustituye a las rutas" }
+explanation:
+  correct: "Azure usa la coincidencia de prefijo más largo; la ruta de la red virtual gana para el tráfico local."
+  wrong:
+    a: "Sí se aplican."
+    b: "El tráfico no intenta pasar por el firewall."
+    d: "No interviene ningún emparejamiento."

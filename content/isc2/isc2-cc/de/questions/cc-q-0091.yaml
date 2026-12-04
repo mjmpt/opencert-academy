@@ -1,0 +1,16 @@
+id: cc-q-0091
+exam: isc2-cc
+lang: de
+scenario: "Das VPN-Konto eines externen Dienstleisters ist drei Monate nach Vertragsende noch aktiv."
+question: "Welche Kontrolle hätte dies am besten verhindert?"
+options:
+  - { id: a, text: "Längere Passwörter" }
+  - { id: b, text: "Antivirensoftware" }
+  - { id: c, text: "Verpflichtender Urlaub" }
+  - { id: d, text: "Ein bei der Kontoerstellung festgelegtes Ablaufdatum und eine HR-gesteuerte Deprovisionierung" }
+explanation:
+  correct: "Ein geregelter Austrittsprozess und Ablaufdaten entziehen Berechtigungen zeitnah."
+  wrong:
+    a: "Das Konto würde dennoch weiter bestehen."
+    b: "Antivirensoftware steht in keinem Zusammenhang mit der Kontoverwaltung."
+    c: "Verpflichtender Urlaub dient der Betrugserkennung."

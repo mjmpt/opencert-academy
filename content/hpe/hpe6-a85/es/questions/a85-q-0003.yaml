@@ -1,0 +1,16 @@
+id: a85-q-0003
+exam: hpe6-a85
+lang: es
+scenario: "El diseño del arquitecto indica \"campus de dos niveles con núcleo colapsado\"."
+question: "¿Qué significa esto para quien implementa?"
+options:
+  - { id: a, text: "Los switches de acceso se conectan a un núcleo que también hace agregación y enrutamiento" }
+  - { id: b, text: "No hay enrutamiento de capa 3 en el campus" }
+  - { id: c, text: "Cada switch de acceso enruta entre todas las VLAN" }
+  - { id: d, text: "Se necesitan tres capas separadas de switches" }
+explanation:
+  correct: "Un núcleo colapsado combina las capas de núcleo y agregación; los switches de acceso suben a él."
+  wrong:
+    b: "El enrutamiento se hace en el núcleo colapsado."
+    c: "No se deduce del diseño."
+    d: "Eso es un diseño de tres niveles."

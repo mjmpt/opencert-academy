@@ -1,0 +1,31 @@
+id: cissp-q-0119
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer disabled an authorization check to fix a bug, and nobody noticed for months."
+question: "What would MOST likely have caught it?"
+options:
+  - { id: a, text: "Logged, reviewed code changes with security tests in the pipeline" }
+  - { id: b, text: "A yearly penetration test only" }
+  - { id: c, text: "More network bandwidth" }
+  - { id: d, text: "Longer passwords" }
+answer: [a]
+explanation:
+  correct: "Continuous review of changes and automated security tests catch regressions quickly."
+  wrong:
+    b: "Too infrequent."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://owasp.org/www-project-application-security-verification-standard/
+    title: "Application Security Verification Standard (OWASP ASVS)"
+    checked: 2026-11-23
+    expect: ["verification standard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

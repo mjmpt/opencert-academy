@@ -1,0 +1,31 @@
+id: cbr-q-0049
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "EDR shows winword.exe as the parent of powershell.exe, which connects to the internet."
+question: "Why is this suspicious?"
+options:
+  - { id: a, text: "Office documents should not normally start PowerShell" }
+  - { id: b, text: "PowerShell can never connect to the internet" }
+  - { id: c, text: "winword.exe is not a real Windows process" }
+  - { id: d, text: "Every child process of Word is malware" }
+answer: [a]
+explanation:
+  correct: "Unusual parent and child pairs, such as Office starting a shell, are a common sign of a malicious macro."
+  wrong:
+    b: "Admins use it for downloads legitimately."
+    c: "It is Microsoft Word."
+    d: "Some children, such as print helpers, are normal."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads
+    title: "About processes and threads (Microsoft Learn)"
+    checked: 2026-11-23
+    expect: ["thread"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

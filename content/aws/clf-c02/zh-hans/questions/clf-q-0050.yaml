@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司有 12 个 AWS 账户和 12 份独立账单。财务部门希望只收到一份发票，并享受合并用量带来的阶梯定价优惠。"
+question: "该公司应设置什么？"
+options:
+  - { id: a, text: "启用合并账单（consolidated billing）的 AWS Organizations" }
+  - { id: b, text: "在每个账户中设置成本分配标签" }
+  - { id: c, text: "为每个账户创建一个 AWS Budget" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "AWS Organizations 中的合并账单为所有成员账户提供一份统一账单，并将它们的使用量合并以享受阶梯用量定价。"
+  wrong:
+    b: "标签有助于拆分成本，但不会合并账单。"
+    c: "Budgets 用于对支出发出告警，不会合并账单。"
+    d: "Identity Center 管理登录，不管理账单。"

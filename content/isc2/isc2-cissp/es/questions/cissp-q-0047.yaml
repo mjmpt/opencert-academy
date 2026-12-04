@@ -1,0 +1,16 @@
+id: cissp-q-0047
+exam: isc2-cissp
+lang: es
+scenario: "Alicia quiere enviar a Beto un mensaje que solo Beto pueda leer."
+question: "¿Con qué clave cifra Alicia el mensaje?"
+options:
+  - { id: a, text: "La clave privada de Alicia" }
+  - { id: b, text: "La clave pública de Beto" }
+  - { id: c, text: "La clave privada de Beto" }
+  - { id: d, text: "La clave pública de Alicia" }
+explanation:
+  correct: "Cifrar con la clave pública del destinatario significa que solo la clave privada correspondiente, que tiene Beto, puede descifrarlo."
+  wrong:
+    a: "Eso crearía una firma, legible por cualquiera."
+    c: "Alicia no la tiene."
+    d: "Solo Alicia podría descifrarlo."

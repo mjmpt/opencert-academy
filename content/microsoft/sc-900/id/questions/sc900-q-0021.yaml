@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: id
+scenario: "Tim perlu mengizinkan HTTPS ke VM web di dalam sebuah subnet dan menolak semua lalu lintas masuk lainnya, menggunakan aturan berdasarkan port dan alamat sumber."
+question: "Fitur manakah yang menjadi pilihan dasar yang sesuai?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "Network security groups" }
+explanation:
+  correct: "NSG berisi aturan izin dan penolakan berdasarkan sumber, tujuan, port, dan protokol untuk subnet atau antarmuka jaringan."
+  wrong:
+    a: "Memeriksa konten web, bukan aturan port umum."
+    b: "Pencegahan kehilangan data."
+    c: "Memantau Active Directory."

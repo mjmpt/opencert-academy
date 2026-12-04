@@ -1,0 +1,31 @@
+id: ccna-q-0094
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "show ip ospf neighbor shows a neighbor stuck in EXSTART. Area, subnet and timers match on both sides."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "An MTU mismatch between the interfaces" }
+  - { id: b, text: "Duplicate area IDs" }
+  - { id: c, text: "A missing default route" }
+  - { id: d, text: "Different OSPF process IDs" }
+answer: [a]
+explanation:
+  correct: "Neighbors that pass hello checks but cannot exchange database descriptions often have mismatched interface MTU."
+  wrong:
+    b: "Both being in the same area is required."
+    c: "Not needed for adjacency."
+    d: "Process IDs are local and need not match."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2"
+    checked: 2026-11-25
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

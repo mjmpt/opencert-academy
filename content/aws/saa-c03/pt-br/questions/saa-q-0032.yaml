@@ -1,0 +1,16 @@
+id: saa-q-0032
+exam: saa-c03
+lang: pt-br
+scenario: "Um jogo multijogador usa UDP e roda em duas Regiões. Os jogadores precisam de endereços IP estáticos e de failover automático para a Região saudável."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Roteamento simples do Route 53" }
+  - { id: d, text: "VPC peering" }
+explanation:
+  correct: "O Global Accelerator oferece IPs anycast estáticos e roteia tráfego TCP e UDP pela rede da AWS até endpoints saudáveis."
+  wrong:
+    a: "O CloudFront é para entrega e cache de conteúdo HTTP."
+    c: "Sem failover por saúde e sem IPs anycast estáticos."
+    d: "O peering conecta VPCs, não usuários."

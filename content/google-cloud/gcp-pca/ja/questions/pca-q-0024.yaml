@@ -1,0 +1,16 @@
+id: pca-q-0024
+exam: gcp-pca
+lang: ja
+scenario: "ある会社は、データセンターとGoogle Cloudの間のプライベート接続に、20 Gbpsで99.99 %の可用性が必要です。"
+question: "どの設計がこれを満たしますか。"
+options:
+  - { id: a, text: "Dedicated Interconnectの接続を1つ" }
+  - { id: b, text: "2つのメトロにある冗長なDedicated Interconnectの接続と、複数のリージョンにまたがるCloud Router" }
+  - { id: c, text: "Classic VPN" }
+  - { id: d, text: "パブリックインターネット" }
+explanation:
+  correct: "99.99 %のSLAには、メトロとリージョンをまたぐ、文書化された冗長なトポロジーが必要です。"
+  wrong:
+    a: "99.99 %のSLAはありません。"
+    c: "旧式で、容量も小さいです。"
+    d: "プライベートではありません。"

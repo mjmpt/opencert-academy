@@ -1,0 +1,16 @@
+id: cc-q-0084
+exam: isc2-cc
+lang: zh-hans
+scenario: "开发人员参加了一门为期两天的安全编码课程。"
+question: "在安全学习体系中，这属于哪一类？"
+options:
+  - { id: a, text: "安全意识宣传（Awareness）" }
+  - { id: b, text: "安全教育（Education）" }
+  - { id: c, text: "专业认证（Certification）" }
+  - { id: d, text: "安全培训（Training）" }
+explanation:
+  correct: "安全培训（Training）旨在培养特定岗位所需的专业技能。"
+  wrong:
+    a: "安全意识宣传面向全体人员提供简短提醒。"
+    b: "安全教育侧重于更深入、周期更长的学科专业学习。"
+    c: "认证是一种资质凭证，而非学习类型。"

@@ -1,0 +1,16 @@
+id: ai901-q-0010
+exam: ai-901
+lang: zh-hans
+scenario: "一家酒店想知道在线评论是正面、负面还是混合的。"
+question: "哪种文本分析技术合适？"
+options:
+  - { id: a, text: "实体检测" }
+  - { id: b, text: "关键短语提取" }
+  - { id: c, text: "情绪分析" }
+  - { id: d, text: "语言检测" }
+explanation:
+  correct: "情绪分析将文本分类为正面、负面、中性或混合。"
+  wrong:
+    a: "查找人名、地点和日期。"
+    b: "查找主要话题。"
+    d: "识别语言。"

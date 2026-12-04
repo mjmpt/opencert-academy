@@ -1,0 +1,16 @@
+id: cdl-q-0045
+exam: gcp-cdl
+lang: fr
+scenario: "Un distributeur retarde son programme cloud pendant trois ans, alors que ses concurrents lancent des applications de personnalisation par l'IA et de livraison le jour même."
+question: "Quel est le principal risque métier de ne pas adopter le cloud dans ce cas ?"
+options:
+  - { id: a, text: "Perdre en compétitivité et en agilité, car les rivaux livrent de nouveaux services plus vite" }
+  - { id: b, text: "Ne plus pouvoir utiliser le courriel" }
+  - { id: c, text: "La perte automatique de toutes les données sur site" }
+  - { id: d, text: "Payer des factures cloud plus élevées" }
+explanation:
+  correct: "Le risque de ne pas migrer est de prendre du retard sur des concurrents qui exploitent la rapidité, l'échelle, les données et l'IA du cloud."
+  wrong:
+    b: "Le courriel fonctionne sans programme cloud."
+    c: "Rester sur site ne supprime pas les données."
+    d: "Le distributeur n'utilise pas le cloud, il n'a donc pas de facture cloud."

@@ -1,0 +1,25 @@
+id: az900-q-0044
+exam: az-900
+lang: es
+scenario: >
+  Un administrador júnior elimina una VM de prueba y espera que su factura mensual
+  baje a cero. La factura siguiente todavía muestra cargos relacionados con esa VM.
+question: >
+  ¿Qué dos recursos, creados con la VM y facturados por separado, podrían seguir
+  generando cargos? Elija dos.
+options:
+  - { id: a, text: "El disco administrado del sistema operativo" }
+  - { id: b, text: "Una dirección IP pública" }
+  - { id: c, text: "El tamaño de la VM, que se factura incluso después de eliminarla" }
+  - { id: d, text: "La región de Azure" }
+  - { id: e, text: "La propia suscripción, que tiene una cuota mensual fija" }
+explanation:
+  correct: >
+    Una VM depende de otros recursos: discos, una interfaz de red en una red virtual
+    y, a menudo, una IP pública. Según las opciones elegidas al crearla, eliminar la
+    VM puede dejar atrás el disco y la IP pública, y ambos siguen facturando hasta que
+    también se eliminan.
+  wrong:
+    c: "Los cargos de proceso de un tamaño de VM se detienen cuando la VM se elimina o se desasigna."
+    d: "Una región es una ubicación, no un recurso facturable."
+    e: "Las suscripciones de pago por uso no tienen cuota mensual fija. Paga los recursos que contienen."

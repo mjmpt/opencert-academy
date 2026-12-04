@@ -1,0 +1,31 @@
+id: netp-q-0083
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company stops trusting devices just because they are on the internal network, and checks user, device and context for each access."
+question: "Which model is this?"
+options:
+  - { id: a, text: "Defense in depth only" }
+  - { id: b, text: "Perimeter security" }
+  - { id: c, text: "Implicit trust" }
+  - { id: d, text: "Zero trust" }
+answer: [d]
+explanation:
+  correct: "Zero trust verifies every request instead of trusting network location."
+  wrong:
+    a: "Layers of controls; not the same principle."
+    b: "Trusts the inside."
+    c: "The opposite."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

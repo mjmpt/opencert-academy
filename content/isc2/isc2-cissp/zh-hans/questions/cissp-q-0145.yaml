@@ -1,0 +1,16 @@
+id: cissp-q-0145
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某政府机构需要一位高级官员正式决定，在新系统上线之前，其剩余风险是否可以接受。"
+question: "这项决定称为什么？"
+options:
+  - { id: a, text: "认证（Certification）" }
+  - { id: b, text: "通用准则评估（Common Criteria evaluation）" }
+  - { id: c, text: "认可基线（Accreditation baseline）" }
+  - { id: d, text: "运行授权（Authorization to operate）" }
+explanation:
+  correct: "授权官员在审查评估结果和剩余风险之后，授予运行授权。"
+  wrong:
+    a: "认证是技术评估。"
+    b: "这是产品评估，而不是系统批准。"
+    c: "这不是该决定的正式术语。"

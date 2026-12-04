@@ -1,0 +1,16 @@
+id: netp-q-0020
+exam: netplus
+lang: es
+scenario: "Un único paquete se envía desde un host a todos los hosts de la subred local, como una solicitud ARP."
+question: "¿Qué tipo de tráfico es este?"
+options:
+  - { id: a, text: "Unicast" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Anycast" }
+explanation:
+  correct: "El tráfico broadcast llega a todos los hosts del dominio de broadcast."
+  wrong:
+    a: "De uno a uno."
+    c: "De uno a un grupo que se ha unido."
+    d: "De uno al más cercano de varios."

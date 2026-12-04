@@ -1,0 +1,83 @@
+{{define "content"}}{{$e := .D.exam}}{{$a := .D.attempt}}
+<p class="crumb"><a href="{{.L (print "/exams/" $e.ID "/")}}">{{.T "lesson.back" $e.Name}}</a></p>
+<h1>{{.T "result.title"}}{{if .D.learn}} <span class="tag brand">{{.T "sim.mode_learn"}}</span>{{else}} <span class="tag">{{.T "sim.mode_exam"}}</span>{{end}}</h1>
+{{$s := .D.scaled}}
+<section class="verdict {{if $s.Passed}}pass{{else}}fail{{end}}">
+  <div class="vscore">
+    <span class="big">{{$s.Score}}{{if $s.Percent}}%{{end}}</span>
+    <span class="muted">{{if $s.Percent}}{{.T "result.scale_pct"}}{{else}}{{.T "result.scale" $s.Min $s.Max}}{{end}}</span>
+  </div>
+  <div>
+    <p class="vline"><strong>{{if $s.Passed}}{{.T "result.pass"}}{{else}}{{.T "result.fail"}}{{end}}</strong> · {{if $s.Percent}}{{.T "result.pass_mark_pct" $s.Pass}}{{else}}{{.T "result.pass_mark" $s.Pass}}{{end}}{{if $s.PassEst}} ({{.T "result.estimate"}}){{end}}</p>
+    <p class="score">{{.T "result.score" $a.Correct .D.total (pct $a.Correct .D.total)}} · {{.T "result.wrong_n" .D.wrong}}</p>
+    <p class="target">{{template "icon" "target"}} {{if $s.Percent}}{{.T "result.target_pct" $s.Target}}{{else}}{{.T "result.target" $s.Target}}{{end}}{{if ge $s.Score $s.Target}} <b>{{.T "result.target_met"}}</b>{{end}}</p>
+    <p class="muted small">{{.T "result.target_why"}}</p>
+  </div>
+</section>
+{{if .D.late}}<p class="notice warn">{{.T "result.late"}}</p>{{end}}
+<p class="muted">{{.T "result.note"}} {{.T "result.scale_note"}}</p>
+{{template "studyaid" .}}
+
+<h2>{{.T "result.by_domain"}}</h2>
+<table class="domains">
+  <tbody>
+  {{range .D.domains}}{{if .Total}}
+  <tr>
+    <th scope="row">{{.Name}}</th>
+    <td class="num">{{.Correct}}/{{.Total}}</td>
+    <td class="barcell"><meter min="0" max="100" low="60" high="80" optimum="100" value="{{.Percent}}">{{.Percent}}%</meter></td>
+    <td class="num">{{.Percent}}%</td>
+  </tr>
+  {{end}}{{end}}
+  </tbody>
+</table>
+
+<form method="post" action="{{.L (print "/exams/" $e.ID "/simulations/")}}" class="again">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <button class="btn" name="mode" value="exam">{{.T "sim.start_exam"}}</button>
+  <button class="btn ghost" name="mode" value="learn">{{.T "sim.start_learn"}}</button>
+</form>
+{{if .Support}}<p class="supportline">{{template "icon" "heart"}}<span>{{.T "support.result"}}</span> <a class="textlink" href="{{.Support}}" rel="noopener noreferrer" target="_blank">{{.T "support.link"}}</a></p>{{end}}
+
+<h2>{{.T "result.review"}}</h2>
+{{if .D.wrong}}<p class="reviewfilter"><a href="#review-wrong" class="btn ghost small">{{.T "result.only_wrong"}}</a> <a href="#review-all" class="btn ghost small">{{.T "result.show_all"}}</a></p>{{end}}
+<div id="review-wrong" class="review-wrap"><div id="review-all" class="review-list">
+{{range .D.items}}{{$q := .Q}}{{$picked := .Picked}}
+<article class="q review {{if .Correct}}right{{else}}wrong{{end}}" id="{{$q.ID}}">
+  <p class="qn">{{$.T "sim.question" .N $.D.total}} · <strong>{{if .Correct}}{{$.T "result.right"}}{{else}}{{$.T "result.wrong"}}{{end}}</strong>
+    <span class="oid">{{range $q.ObjectiveIDs}}{{.}} {{end}}</span></p>
+  {{if $q.Scenario}}<p class="scenario"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Scenario}}</p>{{end}}
+  <p class="stem"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Question}}</p>
+  <ul class="opts"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>
+  {{range $q.Options}}
+    <li class="{{if has $q.Answer .ID}}is-answer{{end}} {{if has $picked .ID}}is-picked{{end}}">
+      <span class="mark-col">{{if has $q.Answer .ID}}✓{{else if has $picked .ID}}✗{{end}}</span> {{.Text}}
+      {{if has $picked .ID}}<em class="muted"{{if ne $q.Lang $.Lang}} lang="{{$.HTMLLang}}" dir="{{$.Dir}}"{{end}}>({{$.T "result.your_answer"}})</em>{{end}}
+    </li>
+  {{end}}
+  </ul>
+  {{if not $picked}}<p class="muted">{{$.T "result.your_answer"}}: {{$.T "result.none"}}</p>{{end}}
+  <div class="explain">
+    <p{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Explanation.Correct}}</p>
+    {{if $q.Explanation.Wrong}}
+    <p class="muted small">{{$.T "result.why_wrong"}}</p>
+    <ul class="small"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{range $q.Options}}{{if index $q.Explanation.Wrong .ID}}<li>{{.Text}}: {{index $q.Explanation.Wrong .ID}}</li>{{end}}{{end}}</ul>
+    {{end}}
+    <ul class="sources small"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{range $q.Sources}}<li><a href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{.Title}}</a></li>{{end}}</ul>
+  </div>
+  {{if eq $.D.reported $q.ID}}<p class="notice ok">{{$.T "report.thanks"}}</p>{{else}}
+  <details class="report">
+    <summary>{{$.T "report.summary"}}</summary>
+    <form method="post" action="{{$.L "/report/"}}">
+      <input type="hidden" name="csrf" value="{{$.CSRF}}">
+      <input type="hidden" name="item" value="{{$q.ID}}">
+      <input type="hidden" name="next" value="{{$.L (print "/sim/" $a.ID "/result/")}}">
+      <textarea name="message" rows="3" maxlength="2000" required placeholder="{{$.T "report.placeholder"}}"></textarea>
+      <button class="btn small">{{$.T "report.send"}}</button>
+    </form>
+  </details>
+  {{end}}
+</article>
+{{end}}
+</div></div>
+{{end}}

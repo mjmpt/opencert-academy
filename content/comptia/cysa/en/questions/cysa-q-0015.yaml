@@ -1,0 +1,31 @@
+id: cysa-q-0015
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOC manager wants one number that shows whether automation shortened the time from alert to containment."
+question: "Which metric fits best?"
+options:
+  - { id: a, text: "Number of SIEM rules" }
+  - { id: b, text: "Mean time to respond" }
+  - { id: c, text: "Number of vulnerabilities found" }
+  - { id: d, text: "Total log volume per day" }
+answer: [b]
+explanation:
+  correct: "Mean time to respond measures how long it takes to act after detection. Comparing it before and after automation shows the effect."
+  wrong:
+    a: "The count says nothing about speed."
+    c: "That measures vulnerability scanning, not response speed."
+    d: "Volume is not a speed measure."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cc-q-0023
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The security team reports \"1.2 million attacks blocked by the firewall this month\" to the board."
+question: "Why is this a weak effectiveness metric?"
+options:
+  - { id: a, text: "Firewalls do not log blocked traffic" }
+  - { id: b, text: "It counts activity, not whether controls achieve their goal" }
+  - { id: c, text: "Boards prefer technical detail" }
+  - { id: d, text: "Monthly reporting is too frequent" }
+answer: [b]
+explanation:
+  correct: "Effectiveness metrics show whether a control works against a target, such as critical patches applied on time. Raw block counts can rise or fall for many reasons."
+  wrong:
+    a: "They do."
+    c: "Boards need business meaning."
+    d: "Frequency is not the issue."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+    title: "SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)"
+    checked: 2026-11-22
+    expect: ["measurement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

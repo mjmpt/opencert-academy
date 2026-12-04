@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: id
+scenario: "Sebuah sistem menyimpan nilai dengan panjang tetap yang dihitung dari setiap kata sandi alih-alih kata sandi itu sendiri."
+question: "Teknik apakah ini?"
+options:
+  - { id: a, text: "Enkripsi simetris" }
+  - { id: b, text: "Enkripsi asimetris" }
+  - { id: c, text: "Federasi" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "Hashing menghasilkan nilai satu arah dengan panjang tetap; kata sandi disimpan sebagai hash dengan garam (salted hashes)."
+  wrong:
+    a: "Enkripsi dapat dibalikkan dengan kunci."
+    b: "Juga dapat dibalikkan dengan kunci privat."
+    c: "Kepercayaan antara penyedia identitas."

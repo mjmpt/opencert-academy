@@ -1,0 +1,31 @@
+id: netp-q-0104
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clients in a conference room get addresses in 192.168.0.x, which is not a company subnet."
+question: "What is the likely cause?"
+options:
+  - { id: a, text: "DNS misconfiguration" }
+  - { id: b, text: "Spanning tree loop" }
+  - { id: c, text: "NTP drift" }
+  - { id: d, text: "A rogue DHCP server on the network" }
+answer: [d]
+explanation:
+  correct: "An unauthorized DHCP server hands out wrong addresses; DHCP snooping prevents this."
+  wrong:
+    a: "Would not hand out addresses."
+    b: "Different symptoms."
+    c: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

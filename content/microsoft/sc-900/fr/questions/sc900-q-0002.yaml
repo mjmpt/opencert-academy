@@ -1,0 +1,16 @@
+id: sc900-q-0002
+exam: sc-900
+lang: fr
+scenario: "Une équipe de sécurité décide d'évaluer chaque demande d'accès à partir de l'identité, de l'état de santé de l'appareil et de l'emplacement, au lieu de faire confiance à tout ce qui se trouve à l'intérieur du réseau de l'entreprise."
+question: "Quel principe Zero Trust est appliqué ici ?"
+options:
+  - { id: a, text: "Vérifier explicitement" }
+  - { id: b, text: "Utiliser un accès au moindre privilège" }
+  - { id: c, text: "Partir du principe d'une compromission" }
+  - { id: d, text: "Défense en profondeur" }
+explanation:
+  correct: "Vérifier explicitement signifie toujours authentifier et autoriser en se fondant sur tous les signaux disponibles."
+  wrong:
+    b: "Ce principe limite ce qui est accordé, et non la manière dont les demandes sont vérifiées."
+    c: "Ce principe porte sur la limitation du rayon d'impact et sur la détection."
+    d: "Il s'agit d'une stratégie par couches, et non du nom d'un principe Zero Trust."

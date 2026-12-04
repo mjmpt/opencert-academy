@@ -1,0 +1,16 @@
+id: clf-q-0020
+exam: clf-c02
+lang: ko
+scenario: "회사는 AWS 계정 40개를 가지고 있습니다. 직원들은 Microsoft Entra ID 계정으로 로그인하며, 계정마다 다른 권한이 필요합니다."
+question: "이 직원 접근에 권장되는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "사람마다 모든 계정에 IAM 사용자 하나씩" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: "IAM Identity Center는 외부 ID 공급자와 연결하고, 단일 로그인을 제공하며, 계정마다 권한 세트를 할당합니다."
+  wrong:
+    b: "Cognito는 여러분의 애플리케이션 고객을 위한 로그인을 처리하며, 계정에 대한 직원 접근을 위한 것이 아닙니다."
+    c: "40개 계정에 따로 IAM 사용자를 만들면, 사람 한 명당 장기 자격 증명이 40벌이 됩니다."
+    d: "Simple AD는 기본적인 디렉터리이며, AWS 계정 전반에 권한을 할당하지 않습니다."

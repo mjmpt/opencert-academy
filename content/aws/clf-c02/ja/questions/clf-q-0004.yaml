@@ -1,0 +1,16 @@
+id: clf-q-0004
+exam: clf-c02
+lang: ja
+scenario: "レビューの結果、あるチームは自動化されたパイプラインを通じて1日に数回、小さな変更をデプロイし、各変更を迅速にロールバックできる仕組みを導入することにしました。"
+question: "このプラクティスはAWS Well-Architectedフレームワークのどの柱に属しますか。"
+options:
+  - { id: a, text: "パフォーマンス効率 (Performance efficiency)" }
+  - { id: b, text: "持続可能性 (Sustainability)" }
+  - { id: c, text: "コスト最適化 (Cost optimization)" }
+  - { id: d, text: "運用上の優秀性 (Operational excellence)" }
+explanation:
+  correct: "小規模で頻繁かつ元に戻せる変更と、自動化された運用は、運用上の優秀性の柱における中核的なプラクティスです。"
+  wrong:
+    a: "パフォーマンス効率は、需要の変化に応じてリソースを適切に選択し効率的に使用することに関する柱です。"
+    b: "持続可能性は、環境への影響を低減することに関する柱です。"
+    c: "コスト最適化は、不要な支出を避けることに関する柱です。"

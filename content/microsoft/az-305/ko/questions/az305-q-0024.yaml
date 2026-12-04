@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: ko
+scenario: "문서는 리전 전체 중단에서도 살아남아야 하며, 장애 조치 전에도 앱이 문서를 읽을 수 있어야 합니다."
+question: "어떤 중복 옵션이 가장 적합합니까?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "읽기 액세스가 없는 GRS" }
+explanation:
+  correct: "RA-GZRS는 영역 간과 보조 리전으로 복제하며, 보조 엔드포인트에서 언제든지 읽기를 허용합니다."
+  wrong:
+    a: "데이터센터 하나에 머무릅니다."
+    b: "한 리전 안의 영역에만 복제합니다."
+    d: "장애 조치 전에는 보조 리전을 읽을 수 없습니다."

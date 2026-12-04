@@ -1,0 +1,16 @@
+id: az900-q-0078
+exam: az-900
+lang: es
+scenario: "Una empresa debe asegurarse de que cada recurso nuevo cumpla automáticamente los estándares corporativos y las reglas regulatorias."
+question: "¿Qué beneficio de la nube es este?"
+options:
+  - { id: a, text: "Escalabilidad" }
+  - { id: b, text: "Alta disponibilidad" }
+  - { id: c, text: "Gobernanza" }
+  - { id: d, text: "Elasticidad" }
+explanation:
+  correct: "Las funciones de gobernanza de la nube, como las plantillas y las directivas, ayudan a que los despliegues cumplan los estándares y las reglas de cumplimiento."
+  wrong:
+    a: "Trata de la capacidad."
+    b: "Trata del tiempo en funcionamiento."
+    d: "Trata del cambio automático de capacidad."

@@ -1,0 +1,16 @@
+id: dva-q-0056
+exam: dva-c02
+lang: ko
+scenario: "CodeDeploy Lambda 배포가 약 1시간 동안 실패할 때까지 중단되어 있습니다. 사전 트래픽 훅 함수는 로그에 따르면 성공적으로 실행되었습니다."
+question: "가장 유력한 원인은 무엇입니까?"
+options:
+  - { id: a, text: "별칭 가중치(weight)가 너무 낮았습니다." }
+  - { id: b, text: "함수 메모리가 너무 낮았습니다." }
+  - { id: c, text: "배포 그룹에 경보가 없습니다." }
+  - { id: d, text: "훅이 PutLifecycleEventHookExecutionStatus를 호출하지 않았습니다." }
+explanation:
+  correct: "CodeDeploy는 훅의 상태 보고를 기다리며, 그렇지 않으면 수명 주기 이벤트 시간이 초과되어 배포가 실패합니다."
+  wrong:
+    a: "가중치는 훅 완료를 차단하지 않습니다."
+    b: "훅이 성공적으로 실행되었습니다."
+    c: "경보는 선택 사항입니다."

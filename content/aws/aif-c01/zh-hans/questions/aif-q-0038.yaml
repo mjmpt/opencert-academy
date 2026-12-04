@@ -1,0 +1,16 @@
+id: aif-q-0038
+exam: aif-c01
+lang: zh-hans
+scenario: "一个安全团队需要记录谁调用了哪个模型以及谁更改了护栏配置。"
+question: "哪项服务会记录这些 API 调用？"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "AWS CloudTrail 记录账户中的 API 活动，包括 Bedrock API 调用。"
+  wrong:
+    a: "Macie 用于发现敏感数据。"
+    b: "Polly 用于文本转语音。"
+    d: "JumpStart 提供模型。"

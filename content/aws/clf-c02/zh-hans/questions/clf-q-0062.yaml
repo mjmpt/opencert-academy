@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: zh-hans
+scenario: "一位安全负责人希望持续记录每个 EBS 卷是否已加密，并保留显示卷何时更改状态的历史记录。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Config 记录资源配置历史记录，并根据规则（例如要求加密卷）评估资源合规性。"
+  wrong:
+    a: "CloudTrail 记录 API 调用，而不记录由此产生的配置状态和规则合规性。"
+    b: "CloudWatch 处理指标、日志和告警。"
+    c: "Artifact 提供 AWS 合规性报告。"

@@ -1,0 +1,31 @@
+id: ccsp-q-0093
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An inventory finds 300 stopped virtual machines and old images that nobody owns. Many have not been patched in two years."
+question: "Which risk is this?"
+options:
+  - { id: a, text: "VM sprawl, where dormant unpatched images can be started with old vulnerabilities" }
+  - { id: b, text: "Rapid elasticity" }
+  - { id: c, text: "Data dispersion" }
+  - { id: d, text: "Federation failure" }
+answer: [a]
+explanation:
+  correct: "Unmanaged VMs and images miss patches and monitoring; lifecycle management and ownership tags reduce sprawl."
+  wrong:
+    b: "A normal cloud characteristic."
+    c: "Unrelated."
+    d: "Unrelated to identities."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

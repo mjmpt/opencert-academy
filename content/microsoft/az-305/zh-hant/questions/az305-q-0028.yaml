@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: zh-hant
+scenario: "商業分析師需要根據已整理的銷售資料，使用互動式儀表板。"
+question: "解決方案應包含什麼？"
+options:
+  - { id: a, text: "具有語意模型與 Power BI 報表的倉儲或湖倉" }
+  - { id: b, text: "每週以電子郵件寄送的原始 CSV 檔案" }
+  - { id: c, text: "Event Grid 訂閱" }
+  - { id: d, text: "API Management 產品" }
+explanation:
+  correct: "經整理的資料若存放在具有語意模型的倉儲或湖倉中，即可支援互動式 BI。"
+  wrong:
+    b: "這種方式無法互動。"
+    c: "這是事件路由。"
+    d: "這是 API 發佈。"

@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: ja
+scenario: "開発者は、コードを書く前に、新しくデプロイしたモデルをさまざまなシステム メッセージと temperature で試したいと考えています。"
+question: "どこで行うべきですか。"
+options:
+  - { id: a, text: "Azure Monitor" }
+  - { id: b, text: "Foundry ポータルのプレイグラウンド" }
+  - { id: c, text: "課金ポータル" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: "Foundry ポータルのプレイグラウンドでは、デプロイしたモデルを対話的にテストし、サンプル コードを取得できます。"
+  wrong:
+    a: "監視用で、プロンプトのテスト用ではありません。"
+    c: "関係ありません。"
+    d: "ストレージ用のツールです。"

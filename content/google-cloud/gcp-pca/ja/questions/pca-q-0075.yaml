@@ -1,0 +1,16 @@
+id: pca-q-0075
+exam: gcp-pca
+lang: ja
+scenario: "あるサービスのCPU使用率が高くなっています。チームは、本番でどの関数がCPUを消費しているかを知りたいと考えています。"
+question: "どのツールが適切ですか。"
+options:
+  - { id: a, text: "Cloud Trace" }
+  - { id: b, text: "Cloud Profiler" }
+  - { id: c, text: "アップタイムチェック" }
+  - { id: d, text: "請求データのエクスポート" }
+explanation:
+  correct: "Cloud Profilerは、本番のコードのCPUとメモリの使用を関数ごとにサンプリングします。"
+  wrong:
+    a: "スパンごとのリクエストの遅延を示すもので、関数ごとのCPUは示しません。"
+    c: "可用性のためのものです。"
+    d: "費用のデータです。"

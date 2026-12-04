@@ -1,0 +1,16 @@
+id: ai901-q-0012
+exam: ai-901
+lang: fr
+scenario: "Un centre d'appels a besoin de transcriptions écrites d'appels enregistrés, avec l'identification de chaque interlocuteur."
+question: "Quelle fonction convient ?"
+options:
+  - { id: a, text: "Synthèse vocale" }
+  - { id: b, text: "Analyse d'images" }
+  - { id: c, text: "Extraction d'expressions clés" }
+  - { id: d, text: "Parole vers texte avec diarisation" }
+explanation:
+  correct: "La reconnaissance vocale transcrit l'audio, et la diarisation sépare les interlocuteurs."
+  wrong:
+    a: "Elle convertit du texte en audio."
+    b: "Elle travaille sur des images."
+    c: "Elle travaille sur un texte déjà existant."

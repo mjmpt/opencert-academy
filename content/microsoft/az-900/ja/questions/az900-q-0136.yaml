@@ -1,0 +1,16 @@
+id: az900-q-0136
+exam: az-900
+lang: ja
+scenario: "管理者は、変更作業に必要な1時間の間のみ管理者権限が付与されます。"
+question: "どのZero Trust原則が適用されていますか。"
+options:
+  - { id: a, text: "明示的な検証" }
+  - { id: b, text: "最小特権アクセスの使用" }
+  - { id: c, text: "侵害の想定" }
+  - { id: d, text: "従量課金モデル" }
+explanation:
+  correct: "最小特権には、Just-In-TimeおよびJust-Enoughアクセスが含まれます。"
+  wrong:
+    a: "すべてのシグナルによる認証に関するものです。"
+    c: "影響範囲の制限と脅威の検出に関するものです。"
+    d: "価格モデルです。"

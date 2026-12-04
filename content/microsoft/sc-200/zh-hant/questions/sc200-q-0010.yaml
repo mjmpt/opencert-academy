@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: zh-hant
+scenario: "第一線分析師必須在 Sentinel 中檢視事件並變更其狀態與指派對象，但不得建立或編輯分析規則。"
+question: "哪一個角色符合最小權限原則？"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "訂閱上的 Owner" }
+explanation:
+  correct: "Responder 在 Reader 權限之外增加了事件管理（狀態、指派、註解）權限，且不含內容建立權限。"
+  wrong:
+    a: "可以建立與編輯規則。"
+    b: "無法變更事件。"
+    d: "權限遠超出實際需求。"

@@ -1,0 +1,16 @@
+id: cissp-q-0186
+exam: isc2-cissp
+lang: es
+scenario: "Un formulario de inicio de sesión construye una consulta SQL uniendo la entrada del usuario a la cadena de la consulta."
+question: "¿Cuál es la mejor solución?"
+options:
+  - { id: a, text: "Usar consultas parametrizadas" }
+  - { id: b, text: "Ocultar solo los mensajes de error" }
+  - { id: c, text: "Bloquear las comillas simples con una lista de denegados" }
+  - { id: d, text: "Mover la base de datos a otro servidor" }
+explanation:
+  correct: "Las consultas parametrizadas mantienen los datos separados del comando SQL, lo que impide la inyección."
+  wrong:
+    b: "Oculta los síntomas, no el fallo."
+    c: "Es fácil de saltar."
+    d: "No corrige la inyección."

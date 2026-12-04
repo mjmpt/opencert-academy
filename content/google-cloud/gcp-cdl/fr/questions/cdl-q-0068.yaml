@@ -1,0 +1,16 @@
+id: cdl-q-0068
+exam: gcp-cdl
+lang: fr
+scenario: "Un auditeur demande à une équipe de montrer qui a supprimé une sauvegarde de base de données le mois dernier, depuis quel compte et à quelle heure."
+question: "Quel concept de sécurité cette demande teste-t-elle ?"
+options:
+  - { id: a, text: "Authentification" }
+  - { id: b, text: "Autorisation" }
+  - { id: c, text: "Audit" }
+  - { id: d, text: "Chiffrement" }
+explanation:
+  correct: "L'audit enregistre qui a fait quoi et quand. Sur Google Cloud, les Cloud Audit Logs, comme les journaux Admin Activity, fournissent cette preuve."
+  wrong:
+    a: "L'authentification vérifie l'identité lors de la connexion."
+    b: "L'autorisation décide de ce qu'une identité peut faire."
+    d: "Le chiffrement protège la confidentialité des données."

@@ -1,0 +1,16 @@
+id: aif-q-0010
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe quer uma busca que encontre seções de manuais com significado parecido, mesmo quando usam palavras diferentes das da pergunta."
+question: "Qual conceito torna isso possível?"
+options:
+  - { id: a, text: "Embeddings guardados como vetores" }
+  - { id: b, text: "Temperatura mais alta" }
+  - { id: c, text: "Limites de tokens por minuto" }
+  - { id: d, text: "Modelos de difusão" }
+explanation:
+  correct: "Embeddings representam significado como vetores; significados parecidos ficam próximos, o que permite a busca semântica."
+  wrong:
+    b: "A temperatura afeta a aleatoriedade da saída, não a busca."
+    c: "Limites de vazão não criam busca por significado."
+    d: "Modelos de difusão geram imagens."

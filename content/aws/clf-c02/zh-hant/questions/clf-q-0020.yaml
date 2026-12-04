@@ -1,0 +1,16 @@
+id: clf-q-0020
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司擁有 40 個 AWS 帳戶。員工以 Microsoft Entra ID 帳戶登入，並且在每個 AWS 帳戶中需要不同的權限。"
+question: "這種員工存取情境建議使用哪一項服務？"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "每個帳戶中為每個人建立一個 IAM 使用者" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: "IAM Identity Center 會連接外部身分提供者、提供單一登入，並為每個帳戶指派權限集。"
+  wrong:
+    b: "Cognito 負責您應用程式客戶的登入，而不是員工對 AWS 帳戶的存取。"
+    c: "在 40 個帳戶中各自建立 IAM 使用者，代表每個人都要有 40 組長期憑證。"
+    d: "Simple AD 是基本的目錄服務，無法跨 AWS 帳戶指派權限。"

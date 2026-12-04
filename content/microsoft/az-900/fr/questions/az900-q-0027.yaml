@@ -1,0 +1,19 @@
+id: az900-q-0027
+exam: az-900
+lang: fr
+scenario: >
+  Un cabinet d'audit externe a besoin d'accéder à un site SharePoint pendant trois mois. Les auditeurs souhaitent se connecter avec leurs propres comptes d'entreprise au lieu de nouveaux comptes créés pour eux.
+question: >
+  Quelle fonctionnalité prend en charge cela ?
+options:
+  - { id: a, text: "Microsoft Entra B2B collaboration (External ID)" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Le contrôle d'accès en fonction du rôle Azure (Azure RBAC) sur l'abonnement" }
+  - { id: d, text: "Un VPN de site à site" }
+explanation:
+  correct: >
+    La collaboration B2B permet aux utilisateurs externes de se connecter avec leurs propres identités et d'apparaître en tant qu'invités dans votre annuaire, avec un accès que vous contrôlez et pouvez supprimer.
+  wrong:
+    b: Domain Services fournit la jonction de domaine gérée, LDAP et Kerberos. Ce n'est pas destiné à inviter des utilisateurs externes.
+    c: RBAC sur un abonnement contrôle la gestion des ressources Azure, et non l'accès à un site SharePoint, et il ne résout pas la connexion avec des comptes externes.
+    d: Un VPN connecte des réseaux. Il ne fait rien concernant les identités des auditeurs.

@@ -1,0 +1,16 @@
+id: az900-q-0048
+exam: az-900
+lang: it
+scenario: "Il personale di uno studio di ingegneria apre le cartelle dei progetti da un'unità di rete mappata sui propri PC Windows. Lo studio vuole dismettere il proprio file server e mantenere la stessa esperienza di unità di rete, senza server da aggiornare."
+question: "Quale servizio di archiviazione di Azure si adatta meglio?"
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: "Azure Files offre condivisioni file completamente gestite che i client montano tramite SMB o NFS, proprio come una condivisione su un file server, anche come unità mappata su Windows."
+  wrong:
+    b: Queue Storage contiene messaggi tra parti di un'applicazione, non file degli utenti.
+    c: Table Storage contiene dati NoSQL di tipo chiave e attributo, non file e cartelle.
+    d: "I dischi gestiti si collegano a una singola VM. Un'unità condivisa avrebbe comunque bisogno di un server su cui essere eseguita."

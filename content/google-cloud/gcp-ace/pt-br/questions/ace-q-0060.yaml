@@ -1,0 +1,16 @@
+id: ace-q-0060
+exam: gcp-ace
+lang: pt-br
+scenario: "Um analista quer saber quantos dados uma consulta do BigQuery vai varrer antes de executá-la."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Cloud Monitoring" }
+  - { id: b, text: "Um orçamento" }
+  - { id: c, text: "Exportação de faturamento" }
+  - { id: d, text: "Uma execução de teste (dry run)" }
+explanation:
+  correct: "Uma execução de teste estima os bytes processados sem executar a consulta."
+  wrong:
+    a: "Métricas depois do fato."
+    b: "Alertas sobre gastos."
+    c: "Custos históricos."

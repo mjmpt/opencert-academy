@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: de
+scenario: "Eine benutzende Person meldet sich aus Lissabon und 20 Minuten später aus Singapur an."
+question: "Welche Funktion erkennt dies und kann automatisch MFA verlangen?"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection mit einer risikobasierten Richtlinie für bedingten Zugriff" }
+explanation:
+  correct: "ID Protection erkennt Anmelderisiken wie atypische Reisen, und risikobasierte Richtlinien können MFA verlangen oder den Zugriff blockieren."
+  wrong:
+    a: "Protokolliert Aktivitäten, erzwingt aber keine Anmelderichtlinie."
+    b: "Verfolgt Compliance-Aktionen."
+    c: "Netzwerkfilterung."

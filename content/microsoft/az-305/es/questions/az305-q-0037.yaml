@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: es
+scenario: "Una base de datos de Azure SQL Database debe conmutar por error a otra región con la misma cadena de conexión."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Solo redundancia de zona" }
+  - { id: b, text: "Exportaciones manuales de BACPAC" }
+  - { id: c, text: "Un grupo de conmutación por error con su punto de conexión de escucha" }
+  - { id: d, text: "Escalado horizontal de lectura" }
+explanation:
+  correct: "Los grupos de conmutación por error replican datos en otra región y ofrecen puntos de conexión de escucha que siguen a la base principal tras la conmutación."
+  wrong:
+    a: "Protege solo dentro de una región."
+    b: "Es lento y manual."
+    d: "Es para cargas de lectura dentro de la misma región."

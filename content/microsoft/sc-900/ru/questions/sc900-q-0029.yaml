@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: ru
+scenario: "Компания хочет, чтобы вредоносные ссылки в электронной почте перезаписывались и проверялись в момент их нажатия пользователями."
+question: "Какой продукт обеспечивает эту функциональность?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365 (Safe Links)" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Функция Safe Links в Microsoft Defender for Office 365 проверяет URL-адреса в момент перехода по ним."
+  wrong:
+    a: "Мониторит Active Directory."
+    c: "Находит уязвимости в программном обеспечении."
+    d: "Осуществляет сетевую фильтрацию."

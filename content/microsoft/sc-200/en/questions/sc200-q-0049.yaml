@@ -1,0 +1,31 @@
+id: sc200-q-0049
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Audit search returns no results for an activity that happened 15 minutes ago."
+question: "What is the most likely reason?"
+options:
+  - { id: a, text: "Audit events can take time to become searchable after the activity" }
+  - { id: b, text: "Audit is disabled for all tenants by default" }
+  - { id: c, text: "The user was deleted" }
+  - { id: d, text: "Audit only covers Azure resources" }
+answer: [a]
+explanation:
+  correct: "Audit records are not instant; allow time for events to appear before concluding they are missing."
+  wrong:
+    b: "Auditing is on by default for most organizations."
+    c: "Events remain."
+    d: "It covers Microsoft 365."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/audit-search
+    title: "Search the audit log (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["audit log", "search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

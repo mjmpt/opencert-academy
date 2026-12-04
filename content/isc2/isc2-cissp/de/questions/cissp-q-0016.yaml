@@ -1,0 +1,16 @@
+id: cissp-q-0016
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen möchte Betrug durch Mitarbeitende aufdecken, die Zahlungen bearbeiten."
+question: "Welche personelle Kontrolle hilft, Betrug aufzudecken?"
+options:
+  - { id: a, text: "Pflichturlaub (Mandatory Vacations)" }
+  - { id: b, text: "Geheimhaltungsvereinbarungen (NDAs)" }
+  - { id: c, text: "Ausschließlich Hintergrundprüfungen" }
+  - { id: d, text: "Längere Arbeitszeiten" }
+explanation:
+  correct: "Pflichturlaub zwingt eine andere Person dazu, die Aufgaben zu übernehmen, wodurch verdeckter Betrug sichtbar werden kann."
+  wrong:
+    b: "NDAs schützen Informationen, decken aber keinen Betrug auf."
+    c: "Prüfungen finden vor der Einstellung statt."
+    d: "Das hat keinen aufdeckenden Wert."

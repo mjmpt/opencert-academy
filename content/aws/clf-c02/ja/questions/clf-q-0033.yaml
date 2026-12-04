@@ -1,0 +1,16 @@
+id: clf-q-0033
+exam: clf-c02
+lang: ja
+scenario: "ある企業はEC2上でSQL Serverを実行しており、パッチ適用、バックアップ、およびスタンバイの構築に毎月何時間も費やしています。SQL Server自体は継続して使用したいと考えています。"
+question: "この作業の大部分を取り除く変更はどれですか。"
+options:
+  - { id: a, text: "より多くのストレージを備えた大きなEC2インスタンスに移行する" }
+  - { id: b, text: "データをAmazon DynamoDBに移行する" }
+  - { id: c, text: "Multi-AZ構成のAmazon RDS for SQL Serverに移行する" }
+  - { id: d, text: "データベースファイルをAmazon S3に移行する" }
+explanation:
+  correct: "RDSはマネージド型のリレーショナルデータベースです。AWSがパッチ適用、自動バックアップ、およびMulti-AZスタンバイを管理し、SQL Serverもサポート対象エンジンです。"
+  wrong:
+    a: "大きなEC2インスタンスにしても、運用作業はすべて残ります。"
+    b: "DynamoDBはNoSQLであり、アプリケーションの書き換えが必要になります。"
+    d: "S3はオブジェクトストレージであり、SQL Serverデータベースを実行することはできません。"

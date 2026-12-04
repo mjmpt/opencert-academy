@@ -1,0 +1,31 @@
+id: netp-q-0047
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two 1 Gbps links between switches must act as one 2 Gbps link with redundancy."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "Spanning tree alone" }
+  - { id: b, text: "Link aggregation with LACP" }
+  - { id: c, text: "VLAN trunking" }
+  - { id: d, text: "Port security" }
+answer: [b]
+explanation:
+  correct: "LACP bundles physical links into one logical link for bandwidth and redundancy."
+  wrong:
+    a: "Would block one link."
+    c: "Carries VLANs, does not bundle links."
+    d: "Limits MACs."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

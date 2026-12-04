@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: es
+scenario: "Un gerente de TI quiere descubrir los servidores locales, evaluar su preparación y su costo para Azure y luego migrarlos."
+question: "¿Qué servicio es el centro único para esto?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Azure Migrate ofrece herramientas de descubrimiento, evaluación y migración en un solo lugar."
+  wrong:
+    a: "Recomendaciones para los recursos de Azure existentes."
+    c: "Administra recursos fuera de Azure sin moverlos."
+    d: "Reglas de gobernanza."

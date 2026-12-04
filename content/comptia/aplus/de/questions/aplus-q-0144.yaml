@@ -1,0 +1,16 @@
+id: aplus-q-0144
+exam: aplus
+lang: de
+scenario: "Ein kleines Büro möchte bekannte bösartige Webseiten ohne neue Hardware blockieren."
+question: "Welche Router-Einstellung hilft hierbei?"
+options:
+  - { id: a, text: "MAC-Filterung" }
+  - { id: b, text: "Einen filternden DNS-Dienst als Upstream-DNS des Routers verwenden" }
+  - { id: c, text: "Ein kürzerer DHCP-Lease" }
+  - { id: d, text: "Höhere Sendeleistung" }
+explanation:
+  correct: "DNS-Filterung blockiert bekannte schädliche Domains für alle Clients."
+  wrong:
+    a: "Kontrolliert, wer sich verbindet."
+    c: "Unzusammenhängend."
+    d: "Unzusammenhängend."

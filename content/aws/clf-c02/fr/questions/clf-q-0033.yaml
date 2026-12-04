@@ -1,0 +1,16 @@
+id: clf-q-0033
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise fait tourner SQL Server sur EC2 et passe des heures chaque mois à appliquer des correctifs, à gérer les sauvegardes et à mettre en place la veille. Elle veut garder SQL Server."
+question: "Quel changement supprime l'essentiel de ce travail ?"
+options:
+  - { id: a, text: "Passer à une instance EC2 plus grande avec plus de stockage" }
+  - { id: b, text: "Déplacer les données vers Amazon DynamoDB" }
+  - { id: c, text: "Passer à Amazon RDS for SQL Server avec Multi-AZ" }
+  - { id: d, text: "Déplacer les fichiers de base de données vers Amazon S3" }
+explanation:
+  correct: "RDS est une base de données relationnelle managée. AWS prend en charge les correctifs, les sauvegardes automatisées et la veille Multi-AZ, et SQL Server est un moteur pris en charge."
+  wrong:
+    a: "Une instance EC2 plus grande conserve tout le travail d'exploitation."
+    b: "DynamoDB est NoSQL et obligerait à réécrire l'application."
+    d: "S3 est un stockage d'objets ; il ne peut pas faire tourner une base SQL Server."

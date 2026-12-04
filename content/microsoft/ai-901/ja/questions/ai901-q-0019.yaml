@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: ja
+scenario: "アシスタントは顧客に回答する前に、店舗のシステムで修理状況を調べる必要があります。"
+question: "開発者は Foundry で何を構築すべきですか。"
+options:
+  - { id: a, text: "修理状況 API を呼び出すツールを持つ、Foundry Agent Service のプロンプト エージェント" }
+  - { id: b, text: "より長いシステム メッセージを持つチャット デプロイ" }
+  - { id: c, text: "埋め込みモデル" }
+  - { id: d, text: "Batch デプロイ" }
+explanation:
+  correct: "エージェントは、カスタム関数、OpenAPI、MCP ツールなどのツールを使ってアクションを実行し、データを取得します。"
+  wrong:
+    b: "テキストだけではシステムに問い合わせできません。"
+    c: "埋め込みは API を呼び出しません。"
+    d: "Batch はオフライン ジョブ用です。"

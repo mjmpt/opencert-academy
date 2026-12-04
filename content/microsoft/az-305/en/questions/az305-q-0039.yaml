@@ -1,0 +1,31 @@
+id: az305-q-0039
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PostgreSQL flexible server must keep running automatically if its zone fails, with no data loss."
+question: "Which option fits?"
+options:
+  - { id: a, text: "Read replica in the same zone" }
+  - { id: b, text: "Geo-redundant backup only" }
+  - { id: c, text: "Burstable tier" }
+  - { id: d, text: "Zone-redundant high availability" }
+answer: [d]
+explanation:
+  correct: "Zone-redundant HA keeps a synchronous standby in another zone with automatic failover."
+  wrong:
+    a: "Asynchronous and same zone."
+    b: "Restore is slow."
+    c: "Performance tier, not HA."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/postgresql/high-availability/concepts-high-availability
+    title: "High availability (Azure Database for PostgreSQL)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

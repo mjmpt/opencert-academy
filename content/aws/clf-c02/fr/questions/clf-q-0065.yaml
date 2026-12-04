@@ -1,0 +1,16 @@
+id: clf-q-0065
+exam: clf-c02
+lang: fr
+scenario: "Une application de reporting a besoin d'un mot de passe de base de données. L'équipe sécurité veut sortir ce mot de passe du code et le faire changer automatiquement tous les 30 jours."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "Secrets Manager stocke les secrets, contrôle l'accès à ces secrets avec IAM et peut les faire tourner automatiquement."
+  wrong:
+    a: "KMS gère les clés de chiffrement, et non les mots de passe d'application avec rotation."
+    b: "Artifact fournit des rapports de conformité."
+    d: "Cognito gère la connexion des utilisateurs des applications."

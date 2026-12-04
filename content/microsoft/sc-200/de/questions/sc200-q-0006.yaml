@@ -1,0 +1,16 @@
+id: sc200-q-0006
+exam: sc-200
+lang: de
+scenario: "Während eines von Menschen gesteuerten Ransomware-Angriffs erkannte Defender XDR ein kompromittiertes Konto, das sich seitlich bewegte, und deaktivierte es innerhalb von Minuten, ohne dass ein Analyst eingriff."
+question: "Welche Funktion hat das getan?"
+options:
+  - { id: a, text: "Abstimmung von Warnungen" }
+  - { id: b, text: "Eine benutzerdefinierte Erkennungsregel" }
+  - { id: c, text: "Automatische Angriffsunterbrechung" }
+  - { id: d, text: "Bedrohungsanalysen" }
+explanation:
+  correct: "Die automatische Angriffsunterbrechung nutzt Signale mit hoher Sicherheit, um kompromittierte Benutzer und Geräte während laufender Angriffe einzudämmen."
+  wrong:
+    a: "Blendet Warnungen aus."
+    b: "Denkbar, aber dafür müsste vorab eine Regel geschrieben worden sein."
+    d: "Berichtet über Bedrohungen und unternimmt keine Aktion."

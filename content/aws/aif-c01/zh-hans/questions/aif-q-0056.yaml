@@ -1,0 +1,19 @@
+id: aif-q-0056
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某数据科学团队希望在自己的 SageMaker AI 环境中部署并微调一个开放权重模型，同时保留对终端节点实例的完全控制权。
+question: >
+  哪项 AWS 功能最合适？
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: >
+    SageMaker JumpStart 提供多种预训练模型和开放模型，您可在自己掌控的 SageMaker AI 终端节点上进行部署和微调。
+  wrong:
+    a: "Amazon Polly 是文本转语音服务。"
+    b: "AWS Artifact 用于获取合规性报告。"
+    c: "Amazon Bedrock Guardrails 用于过滤内容，不负责模型部署。"

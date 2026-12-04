@@ -1,0 +1,31 @@
+id: sp8-q-0025
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall protecting a payment database loses power to its inspection engine. Policy says confidentiality comes before availability."
+question: "How should the firewall behave?"
+options:
+  - { id: a, text: "Fail closed and block traffic" }
+  - { id: b, text: "Fail open and pass traffic" }
+  - { id: c, text: "Switch to a deny list only" }
+  - { id: d, text: "Disable logging to save resources" }
+answer: [a]
+explanation:
+  correct: "Fail-closed behavior blocks traffic when a control fails, protecting confidentiality at the cost of availability."
+  wrong:
+    b: "That favors availability over confidentiality."
+    c: "Deny lists still allow unknown traffic."
+    d: "Logging does not decide traffic flow."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-11-22
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ai901-q-0034
+exam: ai-901
+lang: zh-hans
+scenario: "一个公共服务助手对项目团队来说很好用，但老年居民和屏幕阅读器用户使用起来很困难。"
+question: "应以哪项原则指导改进？"
+options:
+  - { id: a, text: "问责制" }
+  - { id: b, text: "公平性" }
+  - { id: c, text: "包容性" }
+  - { id: d, text: "隐私和安全性" }
+explanation:
+  correct: "包容性设计让 AI 对各种能力的人都可用且有益。"
+  wrong:
+    a: "关注责任归属。"
+    b: "关注各群体在结果上得到平等对待。"
+    d: "关注数据保护。"

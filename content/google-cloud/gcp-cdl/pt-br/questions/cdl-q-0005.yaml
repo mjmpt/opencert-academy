@@ -1,0 +1,16 @@
+id: cdl-q-0005
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um aplicativo precisa continuar disponível mesmo que uma zona do Google Cloud falhe."
+question: "Qual é o desenho mais simples que atende a isso?"
+options:
+  - { id: a, text: "Rodar numa VM maior numa única zona" }
+  - { id: b, text: "Guardar backups na mesma zona" }
+  - { id: c, text: "Usar um único local de borda" }
+  - { id: d, text: "Rodar instâncias em mais de uma zona da região atrás de um balanceador de carga" }
+explanation:
+  correct: "Zonas são áreas de implantação separadas dentro de uma região. Espalhar instâncias por zonas mantém o aplicativo no ar quando uma zona falha."
+  wrong:
+    a: "Uma zona continua sendo um ponto único de falha."
+    b: "Backups na zona com falha também ficam indisponíveis."
+    c: "Locais de borda guardam conteúdo em cache; não rodam o aplicativo."

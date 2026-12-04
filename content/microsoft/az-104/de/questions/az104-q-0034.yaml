@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: de
+scenario: "Container Apps muss Images aus einer privaten Azure Container Registry pullen, ohne das Administratorkonto der Registry zu verwenden."
+question: "Was wird empfohlen?"
+options:
+  - { id: a, text: "Den Administratorbenutzer aktivieren und sein Kennwort speichern" }
+  - { id: b, text: "Die Registry öffentlich machen" }
+  - { id: c, text: "Der App eine verwaltete Identität mit der Rolle AcrPull auf der Registry zuweisen" }
+  - { id: d, text: "Images in ein Speicherkonto kopieren" }
+explanation:
+  correct: "Eine verwaltete Identität mit AcrPull ermöglicht der App das sichere Pullen von Images über Entra ID-Authentifizierung."
+  wrong:
+    a: "Nicht empfohlen."
+    b: "Legt Images öffentlich offen."
+    d: "Kein Container-Registry-Dienst."

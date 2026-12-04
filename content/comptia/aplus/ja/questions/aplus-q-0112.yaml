@@ -1,0 +1,16 @@
+id: aplus-q-0112
+exam: aplus
+lang: ja
+scenario: "デザイナーがMac全体を外付けドライブへ1時間ごとにバックアップする必要があります。"
+question: "どの組み込みツールを使用すべきですか。"
+options:
+  - { id: a, text: "FileVault" }
+  - { id: b, text: "Time Machine" }
+  - { id: c, text: "Disk Utility" }
+  - { id: d, text: "Spotlight" }
+explanation:
+  correct: "Time Machine は毎時、毎日、毎週のバックアップを提供します。"
+  wrong:
+    a: "暗号化機能です。"
+    c: "ディスク管理ツールです。"
+    d: "検索機能です。"

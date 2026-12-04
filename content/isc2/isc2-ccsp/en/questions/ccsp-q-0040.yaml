@@ -1,0 +1,31 @@
+id: ccsp-q-0040
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS contract states data will be returned \"on request\", with no format or deadline."
+question: "What should be negotiated?"
+options:
+  - { id: a, text: "A higher service credit" }
+  - { id: b, text: "Export in agreed formats within a set time, transition help and certified deletion" }
+  - { id: c, text: "A longer contract term" }
+  - { id: d, text: "Removal of the SLA" }
+answer: [b]
+explanation:
+  correct: "Exit terms with formats, timelines and deletion protect against lock-in."
+  wrong:
+    a: "Does not fix exit."
+    c: "Increases lock-in."
+    d: "Weakens protection."
+sources:
+  - url: https://www.iso.org/standard/82905.html
+    title: "ISO/IEC 27036"
+    checked: 2026-11-24
+    expect: ["27036"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

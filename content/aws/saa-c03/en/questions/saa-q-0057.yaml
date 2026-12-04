@@ -1,0 +1,31 @@
+id: saa-q-0057
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A production RDS database must fail over automatically if its Availability Zone fails."
+question: "What should be enabled?"
+options:
+  - { id: a, text: "Multi-AZ deployment" }
+  - { id: b, text: "A read replica in the same AZ" }
+  - { id: c, text: "Larger instance size" }
+  - { id: d, text: "Manual snapshots only" }
+answer: [a]
+explanation:
+  correct: "Multi-AZ keeps a standby in another AZ with automatic failover."
+  wrong:
+    b: "Same failure domain."
+    c: "Not resilience."
+    d: "Slow recovery."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+    title: "Multi-AZ DB instance deployments (Amazon RDS)"
+    checked: 2026-11-24
+    expect: ["multi-az"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

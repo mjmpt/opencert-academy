@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: zh-hant
+scenario: "評論寫著：\"房間很棒，但早餐是冷的。\"飯店希望分別取得房間與早餐的情緒分析。"
+question: "哪一種技術適合？"
+options:
+  - { id: a, text: "語言偵測" }
+  - { id: b, text: "僅擷取關鍵片語" }
+  - { id: c, text: "意見挖掘（以面向為基礎的情緒分析）" }
+  - { id: d, text: "翻譯" }
+explanation:
+  correct: "意見挖掘會把情緒與特定面向連結起來。"
+  wrong:
+    a: "用於辨識語言。"
+    b: "只有主題，沒有情緒。"
+    d: "用於改變語言。"

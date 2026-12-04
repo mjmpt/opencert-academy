@@ -1,0 +1,31 @@
+id: aplus-q-0123
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Domain users cannot sign in on several PCs whose clocks are 15 minutes off."
+question: "Which protocol is affected?"
+options:
+  - { id: a, text: "SMTP" }
+  - { id: b, text: "DHCP" }
+  - { id: c, text: "SNMP" }
+  - { id: d, text: "Kerberos" }
+answer: [d]
+explanation:
+  correct: "Kerberos tickets depend on synchronized clocks."
+  wrong:
+    a: "Mail."
+    b: "Addressing."
+    c: "Monitoring."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4120
+    title: "RFC 4120 The Kerberos Network Authentication Service (V5)"
+    checked: 2026-11-24
+    expect: ["kerberos"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

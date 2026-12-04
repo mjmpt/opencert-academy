@@ -1,0 +1,31 @@
+id: cissp-q-0083
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer wants evidence that a provider's security controls worked over the past year, not only that they were designed."
+question: "Which report fits?"
+options:
+  - { id: a, text: "SOC 2 Type II" }
+  - { id: b, text: "SOC 2 Type I" }
+  - { id: c, text: "SOC 1 Type I" }
+  - { id: d, text: "SOC 3 marketing letter only" }
+answer: [a]
+explanation:
+  correct: "Type II reports test operating effectiveness over a period; SOC 2 covers security criteria."
+  wrong:
+    b: "Point in time, design only."
+    c: "Financial reporting, point in time."
+    d: "Summary, less detail."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/audit
+    title: "Audit (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["audit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

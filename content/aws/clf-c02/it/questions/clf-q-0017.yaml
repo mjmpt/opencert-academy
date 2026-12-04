@@ -1,0 +1,16 @@
+id: clf-q-0017
+exam: clf-c02
+lang: it
+scenario: "Un'azienda deve creare, ruotare e controllare l'accesso alle chiavi usate per crittografare i dati in S3 e EBS."
+question: "Quale servizio AWS è progettato per questo scopo?"
+options:
+  - { id: a, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+explanation:
+  correct: "AWS KMS crea e controlla le chiavi usate per crittografare e firmare i dati, e le sue key policy decidono chi può usare ciascuna chiave. La crittografia di S3 ed EBS usa chiavi KMS."
+  wrong:
+    b: "Secrets Manager memorizza segreti come password e chiavi API, non le chiavi di crittografia dei servizi di storage."
+    c: "Certificate Manager emette e gestisce certificati TLS."
+    d: "IAM Identity Center gestisce l'accesso del personale agli account e alle applicazioni."

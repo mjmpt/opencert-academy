@@ -1,0 +1,16 @@
+id: saa-q-0023
+exam: saa-c03
+lang: zh-hans
+scenario: "跨两个可用区的五十个 Linux 渲染节点必须同时读写相同的项目文件。"
+question: "哪种存储方案符合要求？"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "将一个 EBS gp3 卷附加到所有节点" }
+  - { id: c, text: "实例存储卷" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+explanation:
+  correct: "EFS 是一种托管的 NFS 文件系统，可供跨可用区的大量 Linux 实例同时挂载。"
+  wrong:
+    b: "EBS 卷只能附加到同一可用区中的实例，且多挂载功能受限。"
+    c: "属于本地临时存储。"
+    d: "这是面向 Windows 客户端的 SMB 文件服务。"

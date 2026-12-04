@@ -1,0 +1,16 @@
+id: aplus-q-0139
+exam: aplus
+lang: de
+scenario: "Alte SSDs mit Patientendaten müssen vor der Spende der PCs bereinigt werden."
+question: "Welche Methode ist geeignet?"
+options:
+  - { id: a, text: "Schnellformatierung" }
+  - { id: b, text: "Entmagnetisierung (Degaussing)" }
+  - { id: c, text: "Das sichere Löschen (Secure Erase) oder kryptografische Löschen des Laufwerks" }
+  - { id: d, text: "Die Dateien löschen" }
+explanation:
+  correct: "Methoden auf Bereinigungsstufe (Purge) eignen sich für Datenträger, die das Unternehmen verlassen."
+  wrong:
+    a: "Daten sind wiederherstellbar."
+    b: "Funktioniert nicht bei Flash-Speicher."
+    d: "Daten sind wiederherstellbar."

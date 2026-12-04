@@ -1,0 +1,16 @@
+id: saa-q-0046
+exam: saa-c03
+lang: pt-br
+scenario: "Clientes no mundo todo baixam relatórios direto de um bucket S3; as cobranças de saída de dados estão altas e os downloads são lentos longe da Região."
+question: "O que o arquiteto deve acrescentar?"
+options:
+  - { id: a, text: "Cross-Region Replication do S3 para todas as Regiões" }
+  - { id: b, text: "Um NAT gateway maior" }
+  - { id: c, text: "VPC peering com as redes dos clientes" }
+  - { id: d, text: "Amazon CloudFront na frente do bucket" }
+explanation:
+  correct: "O CloudFront guarda conteúdo em cache nos pontos de presença; a transferência do S3 para o CloudFront é gratuita e a entrega é mais rápida para usuários distantes."
+  wrong:
+    a: "Multiplica o custo de armazenamento."
+    b: "Não tem relação com downloads públicos."
+    c: "Não é prático nem relevante."

@@ -1,0 +1,31 @@
+id: ai901-q-0017
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer wants to try a newly deployed model with different system messages and temperatures before writing any code."
+question: "Where should this be done?"
+options:
+  - { id: a, text: "In Azure Monitor" }
+  - { id: b, text: "In the playground in the Foundry portal" }
+  - { id: c, text: "In the billing portal" }
+  - { id: d, text: "In Azure Storage Explorer" }
+answer: [b]
+explanation:
+  correct: "The Foundry portal playground lets you test deployed models interactively and get sample code."
+  wrong:
+    a: "Monitoring, not testing prompts."
+    c: "Unrelated."
+    d: "A storage tool."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry
+    title: "What is Microsoft Foundry? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

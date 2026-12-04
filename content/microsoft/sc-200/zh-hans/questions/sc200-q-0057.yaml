@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: zh-hans
+scenario: "一名搜寻人员希望在主动调查期间，只要有新事件匹配搜寻查询就立即收到通知，而无需创建规则。"
+question: "哪项功能符合需求？"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "汇总规则" }
+  - { id: c, text: "工作簿" }
+  - { id: d, text: "数据湖 KQL 作业" }
+explanation:
+  correct: "Livestream 持续运行搜寻查询，并在调查期间出现新匹配项时发出通知。"
+  wrong:
+    b: "汇总规则用于按计划聚合数据。"
+    c: "工作簿用于数据可视化。"
+    d: "数据湖 KQL 作业用于在数据湖上执行批处理查询。"

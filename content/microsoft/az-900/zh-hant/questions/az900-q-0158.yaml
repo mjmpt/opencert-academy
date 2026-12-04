@@ -1,0 +1,16 @@
+id: az900-q-0158
+exam: az-900
+lang: zh-hant
+scenario: "架構師列出基礎結構即程式碼的好處。"
+question: "下列何者為其中一項好處？"
+options:
+  - { id: a, text: "它消除了對存取控制的需求" }
+  - { id: b, text: "它使每次部署都免費" }
+  - { id: c, text: "它會阻止套用原則" }
+  - { id: d, text: "在版本控制下可重複且一致的部署" }
+explanation:
+  correct: "IaC 提供了可重複性、一致性與變更歷史紀錄。"
+  wrong:
+    a: "ARM 仍然會套用 RBAC。"
+    b: "資源仍然需要花費成本。"
+    c: "原則依然適用。"

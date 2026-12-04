@@ -1,0 +1,16 @@
+id: cdl-q-0034
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma política de segurança diz que nenhum usuário ou dispositivo é confiável por estar na rede corporativa; toda requisição é verificada pela identidade e pelo contexto."
+question: "Como se chama esse modelo?"
+options:
+  - { id: a, text: "Segurança de perímetro" }
+  - { id: b, text: "Defesa por obscuridade" }
+  - { id: c, text: "Menor privilégio" }
+  - { id: d, text: "Zero trust" }
+explanation:
+  correct: "O zero trust elimina a confiança implícita baseada na localização na rede e verifica cada requisição."
+  wrong:
+    a: "A segurança de perímetro confia no lado de dentro da rede."
+    b: "Não é um modelo reconhecido."
+    c: "O menor privilégio limita permissões, mas não é o modelo de confiança na rede."

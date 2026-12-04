@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: zh-hant
+scenario: "App Service 上的網頁應用程式每次發行都會造成短暫中斷。"
+question: "應該使用什麼方式，才能在不中斷服務的情況下部署？"
+options:
+  - { id: a, text: "預備部署位置加上交換（swap）" }
+  - { id: b, text: "向上擴充方案" }
+  - { id: c, text: "資源鎖定" }
+  - { id: d, text: "每次發行都建立新的 App Service 方案" }
+explanation:
+  correct: "部署到預備位置、先暖機，再進行交換，即可達成零停機發行，並且容易回復。"
+  wrong:
+    b: "增加容量無法消除部署造成的停機。"
+    c: "鎖定用來防止變更。"
+    d: "這沒有必要。"

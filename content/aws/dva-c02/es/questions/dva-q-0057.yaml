@@ -1,0 +1,16 @@
+id: dva-q-0057
+exam: dva-c02
+lang: es
+scenario: "Un equipo quiere que el despliegue de una nueva versión de Lambda se revierta automáticamente si la tasa de errores sube durante el desplazamiento del tráfico."
+question: "¿Qué debe configurar?"
+options:
+  - { id: a, text: "Solo un intervalo de canary más largo" }
+  - { id: b, text: "Alarmas de CloudWatch en el DeploymentPreference de SAM o en el grupo de despliegue de CodeDeploy" }
+  - { id: c, text: "Una cola de mensajes fallidos" }
+  - { id: d, text: "Concurrencia reservada" }
+explanation:
+  correct: "CodeDeploy supervisa las alarmas indicadas durante el despliegue y revierte si una de ellas pasa al estado ALARM."
+  wrong:
+    a: "Da más tiempo, pero no toma una decisión automática."
+    c: "Captura eventos asíncronos fallidos, no revierte despliegues."
+    d: "No tiene relación con la reversión."

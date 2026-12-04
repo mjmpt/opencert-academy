@@ -1,0 +1,19 @@
+id: az900-q-0016
+exam: az-900
+lang: fr
+scenario: >
+  Lors d'un nettoyage, un ingénieur a supprimé le réseau virtuel de production d'une entreprise de paiement, provoquant une panne de deux heures. L'entreprise souhaite bloquer la suppression des ressources réseau de production, tout en autorisant les modifications telles que l'ajout d'un sous-réseau.
+question: >
+  Que doit appliquer l'entreprise au groupe de ressources du réseau de production ?
+options:
+  - { id: a, text: "Un verrou de ressource CanNotDelete" }
+  - { id: b, text: "Un verrou de ressource ReadOnly" }
+  - { id: c, text: "Une balise nommée environment=production" }
+  - { id: d, text: "Une recommandation Azure Advisor" }
+explanation:
+  correct: >
+    Un verrou CanNotDelete permet aux utilisateurs autorisés de lire et de modifier une ressource mais pas de la supprimer. Un verrou sur un groupe de ressources est hérité par les ressources qu'il contient.
+  wrong:
+    b: Le verrou ReadOnly bloque également les modifications, de sorte que l'équipe ne pourrait pas ajouter de sous-réseau.
+    c: Une balise est une étiquette d'organisation et de reporting. Elle ne bloque rien.
+    d: Advisor fournit des recommandations. Il n'empêche pas la suppression.

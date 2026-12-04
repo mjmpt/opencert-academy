@@ -1,0 +1,16 @@
+id: cissp-q-0078
+exam: isc2-cissp
+lang: es
+scenario: "Un script inicia sesión en la tienda web cada cinco minutos, añade un artículo al carrito y paga con una tarjeta de prueba, y avisa si falla algún paso."
+question: "¿Qué es esto?"
+options:
+  - { id: a, text: "Monitorización de usuarios reales" }
+  - { id: b, text: "Fuzzing" }
+  - { id: c, text: "Una transacción sintética" }
+  - { id: d, text: "Una prueba de penetración" }
+explanation:
+  correct: "Las transacciones sintéticas son acciones programadas que prueban de forma proactiva la función y la disponibilidad."
+  wrong:
+    a: "Eso observa a usuarios reales de forma pasiva."
+    b: "Eso envía entradas aleatorias."
+    d: "No es un ataque."

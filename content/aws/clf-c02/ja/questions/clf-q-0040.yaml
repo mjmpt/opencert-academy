@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: ja
+scenario: "あるITチームは、複数アカウントにわたるEBSボリューム、RDSデータベース、およびEFSファイルシステムのバックアップスケジュールと保持期間を1か所で定義したいと考えています。"
+question: "どのサービスを使用すべきですか。"
+options:
+  - { id: a, text: "S3ライフサイクルルール" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backupは、バックアッププランと保持ルールを使用して、多くのAWSサービスにわたるバックアップを一元化および自動化します。"
+  wrong:
+    a: "ライフサイクルルールはS3オブジェクトの移行や期限切れを管理するものであり、EBSやRDSをバックアップするものではありません。"
+    b: "Storage Gatewayはオンプレミスシステムをクラウドストレージに接続するサービスです。"
+    d: "Configは設定を記録するサービスであり、バックアップを取得するものではありません。"

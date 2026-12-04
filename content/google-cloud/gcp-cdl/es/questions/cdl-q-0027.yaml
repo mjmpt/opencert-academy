@@ -1,0 +1,16 @@
+id: cdl-q-0027
+exam: gcp-cdl
+lang: es
+scenario: "Un gestor de activos con licencia exige una configuración concreta de Windows Server y control total del sistema operativo."
+question: "¿Qué producto de Google Cloud encaja?"
+options:
+  - { id: a, text: "Compute Engine" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Firestore" }
+  - { id: d, text: "Looker" }
+explanation:
+  correct: "Compute Engine ejecuta máquinas virtuales con control total sobre el sistema operativo y el software."
+  wrong:
+    b: "Cloud Run ejecuta contenedores sin control del sistema operativo."
+    c: "Firestore es una base de datos."
+    d: "Looker es BI."

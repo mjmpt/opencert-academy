@@ -1,0 +1,31 @@
+id: a85-q-0054
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring system polls switch counters using community string \"public\"."
+question: "What is the recommended improvement?"
+options:
+  - { id: a, text: "Change it to \"private\"" }
+  - { id: b, text: "Use SNMPv3 with authentication and encryption" }
+  - { id: c, text: "Stop monitoring" }
+  - { id: d, text: "Use Telnet instead" }
+answer: [b]
+explanation:
+  correct: "SNMPv3 adds authentication and encryption."
+  wrong:
+    a: "Still clear text."
+    c: "Loses visibility."
+    d: "Insecure."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP Management Frameworks (IETF)"
+    checked: 2026-11-25
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

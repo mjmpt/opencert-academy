@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: zh-hant
+scenario: "攻擊者正對地端網域控制站進行偵察與橫向移動。"
+question: "哪一項產品是用來偵測這類行為的？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity 利用地端 Active Directory 的訊號，偵測偵察、遭入侵的認證與橫向移動。"
+  wrong:
+    a: "專注於 SaaS 應用程式。"
+    b: "專注於雲端登入風險。"
+    c: "蒐集法律證據。"

@@ -1,0 +1,16 @@
+id: cc-q-0104
+exam: isc2-cc
+lang: de
+scenario: "Malware verbreitet sich über das Netzwerk auf andere PCs, ohne dass ein Benutzer eine Datei öffnet."
+question: "Welche Art von Malware ist das?"
+options:
+  - { id: a, text: "Trojaner" }
+  - { id: b, text: "Virus" }
+  - { id: c, text: "Spyware" }
+  - { id: d, text: "Wurm" }
+explanation:
+  correct: "Würmer verbreiten sich eigenständig über Netzwerke."
+  wrong:
+    a: "Ein Trojaner muss von einem Benutzer ausgeführt werden."
+    b: "Ein Virus erfordert die Ausführung einer Wirtsdatei."
+    c: "Spyware sammelt unbemerkt Informationen."

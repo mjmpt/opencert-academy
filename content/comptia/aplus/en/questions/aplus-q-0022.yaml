@@ -1,0 +1,31 @@
+id: aplus-q-0022
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "New PCs on a subnet get 169.254.x.x addresses, while existing PCs work."
+question: "Which server should be checked first?"
+options:
+  - { id: a, text: "Syslog server" }
+  - { id: b, text: "Web server" }
+  - { id: c, text: "DHCP server" }
+  - { id: d, text: "Print server" }
+answer: [c]
+explanation:
+  correct: "APIPA addresses mean the client could not get a DHCP lease."
+  wrong:
+    a: "Collects logs."
+    b: "Hosts sites."
+    d: "Shares printers."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131 Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: az900-q-0100
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen mit 30 Abonnements moechte eine Richtlinie auf alle gleichzeitig anwenden."
+question: "Wo sollte die Richtlinie zugewiesen werden?"
+options:
+  - { id: a, text: "Einer Verwaltungsgruppe, die die Abonnements enthaelt" }
+  - { id: b, text: "Jeder Ressource einzeln" }
+  - { id: c, text: "Einer Ressourcengruppe" }
+  - { id: d, text: "Einer Verfuegbarkeitszone" }
+answer: [a]
+explanation:
+  correct: "Richtlinien und Rollen fuer eine Verwaltungsgruppe werden von allen darunter liegenden Abonnements geerbt."
+  wrong:
+    b: "Zu viel Aufwand."
+    c: "Deckt nur eine Gruppe ab."
+    d: "Kein Verwaltungsumfang."

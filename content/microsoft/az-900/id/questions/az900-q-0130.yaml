@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: id
+scenario: "Sebuah aplikasi belanja ingin agar pelanggan mendaftar menggunakan email atau akun sosial pada halaman dengan branding kustom."
+question: "Kemampuan manakah yang sesuai?"
+options:
+  - { id: a, text: "External identities untuk pelanggan (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "Management groups" }
+explanation:
+  correct: "External ID untuk pelanggan menyediakan pendaftaran dan masuk yang berorientasi pada pelanggan."
+  wrong:
+    b: "Untuk fitur domain lama."
+    c: "Akses sumber daya."
+    d: "Organisasi subscription."

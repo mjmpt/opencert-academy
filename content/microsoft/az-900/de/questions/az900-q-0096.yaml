@@ -1,0 +1,16 @@
+id: az900-q-0096
+exam: az-900
+lang: de
+scenario: "Die VM, der Datenträger und das Netzwerk einer Testumgebung sollen am Ende eines Projekts alle zusammen gelöscht werden."
+question: "Wie sollten sie organisiert werden?"
+options:
+  - { id: a, text: "In einer Ressourcengruppe, die auf einmal gelöscht werden kann" }
+  - { id: b, text: "In drei Abonnements (Subscriptions)" }
+  - { id: c, text: "In einer Verwaltungsgruppe (Management Group)" }
+  - { id: d, text: "Mit einer ReadOnly-Sperre" }
+explanation:
+  correct: "Ressourcen mit demselben Lebenszyklus gehören in eine Ressourcengruppe; das Löschen der Gruppe löscht alle darin enthaltenen Ressourcen."
+  wrong:
+    b: "Zu kompliziert."
+    c: "Enthält Abonnements, keine Ressourcen."
+    d: "Verhindert das Löschen."

@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: fr
+scenario: "Les utilisateurs se connectent aux applications Microsoft 365 et Azure. La sécurité veut la MFA pour tous les utilisateurs, mais seulement lorsqu'un risque est détecté ou lorsqu'ils accèdent aux portails d'administration."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Des stratégies d'accès conditionnel Microsoft Entra avec des conditions de risque et d'application" }
+  - { id: b, text: "La MFA par utilisateur pour tout le monde, en permanence" }
+  - { id: c, text: "Une expiration du mot de passe tous les 30 jours" }
+  - { id: d, text: "Uniquement les valeurs de sécurité par défaut" }
+explanation:
+  correct: "L'accès conditionnel applique des contrôles comme la MFA selon des conditions telles que le risque de connexion, l'application et l'emplacement."
+  wrong:
+    b: "Cela fonctionne, mais ignore l'exigence fondée sur des conditions."
+    c: "Cela n'apporte pas de MFA."
+    d: "Cela n'est pas configurable selon une condition."

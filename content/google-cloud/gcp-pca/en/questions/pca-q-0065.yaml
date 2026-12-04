@@ -1,0 +1,31 @@
+id: pca-q-0065
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Partners will call open banking APIs and need OAuth, quotas, analytics and a developer portal."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Apigee" }
+  - { id: b, text: "Cloud NAT" }
+  - { id: c, text: "Cloud Scheduler" }
+  - { id: d, text: "Memorystore" }
+answer: [a]
+explanation:
+  correct: "Apigee manages APIs with security, quotas, analytics and developer portals."
+  wrong:
+    b: "Outbound networking."
+    c: "Scheduled jobs."
+    d: "Cache."
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee?"
+    checked: 2026-11-24
+    expect: ["apigee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

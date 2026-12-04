@@ -1,0 +1,16 @@
+id: az900-q-0049
+exam: az-900
+lang: it
+scenario: "Una scuola mantiene un file server Windows in ciascuno dei suoi tre campus. Vuole che tutti i file siano archiviati centralmente in Azure, mentre ciascun server di campus mantiene localmente solo i file più utilizzati per motivi di velocità. Gli insegnanti devono continuare ad aprire i file dallo stesso server di oggi."
+question: "Quale servizio soddisfa queste esigenze?"
+options:
+  - { id: a, text: "Azure File Sync con cloud tiering" }
+  - { id: b, text: "AzCopy eseguito una volta da ciascun campus" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: "Azure File Sync mantiene i file server Windows sincronizzati con una condivisione file di Azure. Il cloud tiering mantiene i file usati di frequente sul server locale e lascia il resto solo in Azure, mentre gli utenti mantengono il server familiare."
+  wrong:
+    b: AzCopy copia i dati, ma una copia una tantum non mantiene sincronizzati tre server.
+    c: Data Box trasferisce i dati offline una sola volta. Non mantiene i server sincronizzati in seguito.
+    d: "Storage Explorer è uno strumento grafico per la gestione dell'archiviazione. Non sincronizza i file server."

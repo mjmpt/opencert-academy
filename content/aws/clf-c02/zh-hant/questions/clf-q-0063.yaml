@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: zh-hant
+scenario: "一家醫療公司每季都必須向稽核人員提出數十項控制措施的證據。目前員工都是手動收集截圖。"
+question: "哪一項服務會持續收集證據，並將其對應到合規框架？"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager 會自動收集證據，並依框架控制項為稽核整理。"
+  wrong:
+    b: "Artifact 提供 AWS 自身的報告，而不是您控制措施的證據。"
+    c: "Inspector 用來找出軟體漏洞。"
+    d: "Trusted Advisor 提供最佳實務建議，而不是稽核證據。"

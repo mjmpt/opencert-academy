@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: ko
+scenario: "App Service 웹 앱은 영역이 장애를 일으켜도 계속 사용할 수 있어야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "영역 중복이 활성화되고 인스턴스가 충분한 Premium 요금제" }
+  - { id: b, text: "Free 요금제" }
+  - { id: c, text: "Standard의 단일 인스턴스" }
+  - { id: d, text: "배포 슬롯만" }
+explanation:
+  correct: "Premium App Service 요금제는 인스턴스를 영역에 걸쳐 분산하는 영역 중복을 지원합니다."
+  wrong:
+    b: "SLA와 영역 중복이 없습니다."
+    c: "인스턴스가 하나뿐입니다."
+    d: "슬롯은 릴리스에 도움이 되며, 영역 장애에는 도움이 되지 않습니다."

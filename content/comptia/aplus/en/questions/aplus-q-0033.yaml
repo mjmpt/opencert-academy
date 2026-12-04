@@ -1,0 +1,31 @@
+id: aplus-q-0033
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A clinic's only internet line was cut by roadworks for a day."
+question: "What is the best improvement?"
+options:
+  - { id: a, text: "A faster plan on the same line" }
+  - { id: b, text: "A second connection of a different type, such as 5G, with automatic failover" }
+  - { id: c, text: "A second line in the same trench" }
+  - { id: d, text: "Larger Wi-Fi APs" }
+answer: [b]
+explanation:
+  correct: "Diverse links from different providers or paths provide redundancy."
+  wrong:
+    a: "Same single point of failure."
+    c: "Fails together."
+    d: "Unrelated."
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

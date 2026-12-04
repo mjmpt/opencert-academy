@@ -1,0 +1,16 @@
+id: pca-q-0053
+exam: gcp-pca
+lang: ja
+scenario: "データベースのパスワードが、リポジトリ内のアプリケーションの構成ファイルに保存されています。"
+question: "アーキテクトは何を推奨すべきですか。"
+options:
+  - { id: a, text: "Secret Managerに保存し、サービスアカウントで実行時に読み込む" }
+  - { id: b, text: "Base64でエンコードする" }
+  - { id: c, text: "VMのメタデータに置く" }
+  - { id: d, text: "チーム全員にメールで送る" }
+explanation:
+  correct: "Secret Managerは、IAM、バージョン管理、監査ログを伴ってシークレットを保存します。"
+  wrong:
+    b: "保護にはなりません。"
+    c: "多くの人に見えてしまいます。"
+    d: "安全ではありません。"

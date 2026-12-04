@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen lässt seine Entwicklungsserver auf AWS jede Nacht und jedes Wochenende laufen, obwohl die Entwickler nur werktags von 8 bis 18 Uhr arbeiten."
+question: "Welche Änderung senkt die Kosten am direktesten?"
+options:
+  - { id: a, text: "Für jeden Server eine Reserved Instance mit dreijähriger Laufzeit kaufen" }
+  - { id: b, text: "Die Server per Zeitplan außerhalb der Arbeitszeiten stoppen" }
+  - { id: c, text: "Die Server auf Dedicated Hosts verschieben" }
+  - { id: d, text: "AWS Shield Advanced aktivieren" }
+explanation:
+  correct: "Bei nutzungsbasierter Abrechnung beseitigt das Stoppen von Instanzen, wenn sie niemand nutzt, den Großteil ihrer Compute-Kosten. Automatisierung ist ein zentraler Bestandteil der Cloud-Wirtschaftlichkeit."
+  wrong:
+    a: "Eine Verpflichtung rabattiert Stunden, die Sie möglicherweise gar nicht benötigen."
+    c: "Dedicated Hosts dienen der Lizenzierung und Compliance und kosten mehr."
+    d: "Shield Advanced ist DDoS-Schutz, keine Kosteneinsparung."

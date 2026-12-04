@@ -1,0 +1,21 @@
+id: clf-q-0001
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma varejista compra servidores a cada quatro anos para aguentar o pico de fim de ano.
+  Na maior parte do ano esses servidores rodam com 15% de carga.
+question: >
+  Qual vantagem da computação em nuvem resolve esse desperdício mais diretamente?
+options:
+  - { id: a, text: "Ficar global em minutos" }
+  - { id: b, text: "Aproveitar a enorme economia de escala" }
+  - { id: c, text: "Parar de adivinhar capacidade" }
+  - { id: d, text: "Parar de gastar para operar e manter datacenters" }
+explanation:
+  correct: >
+    Comprar para o pico e deixar capacidade ociosa é o problema que "parar de adivinhar
+    capacidade" descreve. Na AWS a varejista adiciona capacidade no fim de ano e remove depois.
+  wrong:
+    a: "Alcance global trata de implantar em mais lugares, não de capacidade ociosa."
+    b: "A economia de escala reduz os preços unitários da AWS. Ela não impede a varejista de comprar demais."
+    d: "Essa vantagem trata do trabalho de manter datacenter, não de dimensionar para o pico."

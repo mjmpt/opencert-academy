@@ -1,0 +1,16 @@
+id: cc-q-0019
+exam: isc2-cc
+lang: de
+scenario: "Ein Team möchte seinen Disaster-Recovery-Plan ohne jedes Risiko für die Produktionsumgebung testen."
+question: "Welche Testart ist am sichersten?"
+options:
+  - { id: a, text: "Full-Interruption-Test" }
+  - { id: b, text: "Paralleltest" }
+  - { id: c, text: "Live-Failover während der Geschäftszeiten" }
+  - { id: d, text: "Tabletop-Übung" }
+explanation:
+  correct: "Bei einer Tabletop-Übung wird der Plan in einer Besprechung durchgesprochen, sodass in der Produktionsumgebung nichts verändert wird."
+  wrong:
+    a: "Dabei wird die Produktion abgeschaltet; dies ist der riskanteste Test."
+    b: "Dabei laufen Wiederherstellungssysteme parallel zur Produktion und beanspruchen reale Ressourcen."
+    c: "Dies birgt das Risiko realer Ausfälle."

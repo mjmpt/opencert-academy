@@ -1,0 +1,31 @@
+id: aplus-q-0052
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An MFP must scan documents to a shared folder."
+question: "Which account should it use?"
+options:
+  - { id: a, text: "A domain admin account" }
+  - { id: b, text: "The receptionist's personal account" }
+  - { id: c, text: "An anonymous guest login" }
+  - { id: d, text: "A dedicated service account with write access to that folder only" }
+answer: [d]
+explanation:
+  correct: "Least privilege limits the damage if the printer is compromised."
+  wrong:
+    a: "Too much privilege."
+    b: "Breaks when the password changes."
+    c: "No control."
+sources:
+  - url: https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis
+    title: "What is Universal Print (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["universal print"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

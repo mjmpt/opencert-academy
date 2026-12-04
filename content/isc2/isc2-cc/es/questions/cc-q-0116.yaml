@@ -1,0 +1,16 @@
+id: cc-q-0116
+exam: isc2-cc
+lang: es
+scenario: "Una herramienta bloquea el envío a una dirección externa de un correo que contiene números de tarjeta."
+question: "¿Qué herramienta es esta?"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "Prevención de pérdida de datos (DLP)" }
+explanation:
+  correct: "La DLP detecta y bloquea los datos sensibles que salen."
+  wrong:
+    a: "Alertas de intrusiones en la red."
+    b: "Correlación de registros."
+    c: "Túnel cifrado."

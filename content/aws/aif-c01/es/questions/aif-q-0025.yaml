@@ -1,0 +1,16 @@
+id: aif-q-0025
+exam: aif-c01
+lang: es
+scenario: "Un despacho de abogados tiene 2.000 prompts acompañados de cláusulas ideales escritas con el estilo de la firma y quiere que un modelo imite ese estilo."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Preentrenamiento continuo con contratos no etiquetados" }
+  - { id: b, text: "Ajuste fino con los pares etiquetados de prompt y cláusula" }
+  - { id: c, text: "Subir la temperatura" }
+  - { id: d, text: "RAG solo sobre las cláusulas" }
+explanation:
+  correct: "El ajuste fino entrena con pares etiquetados de entrada y salida para enseñar una tarea o un estilo."
+  wrong:
+    a: "Eso enseña vocabulario, no un estilo a partir de pares etiquetados."
+    c: "Eso añade aleatoriedad."
+    d: "RAG añade hechos al momento de la consulta; un estilo consistente se enseña mejor con ajuste fino."

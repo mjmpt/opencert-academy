@@ -1,0 +1,31 @@
+id: sc900-q-0007
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Azure web app must read secrets from Key Vault without storing any credentials in code or configuration."
+question: "Which identity should it use?"
+options:
+  - { id: a, text: "A managed identity" }
+  - { id: b, text: "A guest user" }
+  - { id: c, text: "A shared administrator account" }
+  - { id: d, text: "A device identity" }
+answer: [a]
+explanation:
+  correct: "Managed identities are workload identities managed by Azure; the app gets tokens without storing secrets."
+  wrong:
+    b: "For external people."
+    c: "Insecure and not for apps."
+    d: "For devices."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview
+    title: "What are workload identities? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["workload identit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

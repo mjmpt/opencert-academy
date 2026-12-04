@@ -1,0 +1,31 @@
+id: ccna-q-0026
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user connects an unmanaged switch to a PortFast access port, and the network team wants such ports shut down automatically."
+question: "Which feature does this?"
+options:
+  - { id: a, text: "BPDU guard" }
+  - { id: b, text: "Root guard" }
+  - { id: c, text: "Loop guard" }
+  - { id: d, text: "PortFast alone" }
+answer: [a]
+explanation:
+  correct: "BPDU guard err-disables a PortFast port when it receives a BPDU."
+  wrong:
+    b: "Root guard blocks superior BPDUs on designated ports but does not err-disable access ports."
+    c: "Loop guard reacts to missing BPDUs."
+    d: "PortFast makes the port forward faster and offers no protection."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-22
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0032
+exam: clf-c02
+lang: zh-hans
+scenario: "一家游戏公司需要一个用于玩家会话的数据库，要求在任意规模下都能实现个位数毫秒级响应，并且无需调整服务器大小。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Amazon RDS for MySQL" }
+  - { id: b, text: "Amazon DynamoDB" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "Amazon Neptune" }
+explanation:
+  correct: "DynamoDB 是一款无服务器 NoSQL 键值和文档数据库，可在任意规模下提供个位数毫秒级性能。"
+  wrong:
+    a: "RDS 是关系型数据库，需要调整实例规格。"
+    c: "Redshift 是用于分析的数据仓库，不适合会话查询。"
+    d: "Neptune 是图数据库。"

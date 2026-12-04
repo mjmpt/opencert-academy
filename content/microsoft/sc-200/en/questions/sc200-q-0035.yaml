@@ -1,0 +1,31 @@
+id: sc200-q-0035
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An incident shows a phishing email, a malicious process on one laptop, a suspicious Kerberos request and a new mailbox forwarding rule, across several hours."
+question: "How should the analyst approach it?"
+options:
+  - { id: a, text: "Close each alert separately" }
+  - { id: b, text: "Investigate only the laptop" }
+  - { id: c, text: "Treat it as a multi-stage attack: build the timeline across email, endpoint, identity and mailbox, scope all entities, then contain" }
+  - { id: d, text: "Wait for more alerts" }
+answer: [c]
+explanation:
+  correct: "Defender XDR correlates alerts across domains into one incident; analysts follow the kill chain and contain all affected entities."
+  wrong:
+    a: "Loses the attack story."
+    b: "Misses identity and email steps."
+    d: "Lets the attacker continue."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts
+    title: "Investigate alerts in Defender XDR (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["alert", "investigat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

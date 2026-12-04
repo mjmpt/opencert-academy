@@ -1,0 +1,16 @@
+id: pca-q-0043
+exam: gcp-pca
+lang: ja
+scenario: "電話の通話は文字起こしされ、トピックと緊急度を含む固定の構造に要約される必要があります。"
+question: "どの組み合わせが適切ですか。"
+options:
+  - { id: a, text: "Vision APIとBigQuery" }
+  - { id: b, text: "Speech-to-Textと、構造化出力を使うGeminiモデル" }
+  - { id: c, text: "Translation APIのみ" }
+  - { id: d, text: "ゼロからのカスタムモデル学習" }
+explanation:
+  correct: "Speech-to-Textが文字起こしを行い、応答スキーマを使うGeminiが構造化された要約を生成します。"
+  wrong:
+    a: "Visionは画像を扱うものです。"
+    c: "文字起こしも要約もできません。"
+    d: "不要です。"

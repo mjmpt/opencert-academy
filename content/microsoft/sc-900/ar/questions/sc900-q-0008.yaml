@@ -1,0 +1,17 @@
+id: sc900-q-0008
+exam: sc-900
+lang: ar
+scenario: "تحتفظ شركة بخدمة Active Directory المحلية الخاصة بها ولكنها تريد من المستخدمين تسجيل الدخول إلى Microsoft 365 بنفس كلمة المرور، مع معالجة تسجيل الدخول في السحابة وبأبسط إعداد ممكن."
+question: "ما هو خيار الهوية الهجينة المناسب؟"
+options:
+  - { id: a, text: "المصادقة المرورلية (Pass-through authentication)" }
+  - { id: b, text: "الاتحاد مع AD FS (Federation with AD FS)" }
+  - { id: c, text: "حسابات الضيوف (Guest accounts)" }
+  - { id: d, text: "مزامنة تجزئة كلمة المرور (Password hash synchronization)" }
+answer: [d]
+explanation:
+  correct: "تعمل مزامنة تجزئة كلمة المرور على مزامنة تجزئة كلمة المرور، لذا تتم المصادقة في Microsoft Entra ID بحد أدنى من البنية الأساسية."
+  wrong:
+    a: "تتم عملية التحقق محلياً من خلال وكلاء (agents)."
+    b: "بنية أساسية أكثر تعقيداً؛ وتتم عملية تسجيل الدخول محلياً."
+    c: "للمستخدمين الخارجيين."

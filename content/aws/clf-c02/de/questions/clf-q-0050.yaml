@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen hat 12 AWS-Konten mit 12 separaten Rechnungen. Die Finanzabteilung möchte eine einzige Rechnung und den Vorteil einer kombinierten Nutzung für Mengenrabatte."
+question: "Was sollte das Unternehmen einrichten?"
+options:
+  - { id: a, text: "AWS Organizations mit konsolidierter Abrechnung" }
+  - { id: b, text: "Cost Allocation Tags in jedem Konto" }
+  - { id: c, text: "Ein AWS Budget pro Konto" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "Die konsolidierte Abrechnung in AWS Organizations erstellt eine gemeinsame Rechnung für alle Mitgliedskonten und fasst deren Nutzung für Mengenrabattstufen zusammen."
+  wrong:
+    b: "Tags helfen bei der Kostenaufteilung, führen aber keine Rechnungen zusammen."
+    c: "Budgets warnen bei Ausgaben; sie führen keine Rechnungen zusammen."
+    d: "Identity Center verwaltet Anmeldungen, nicht die Abrechnung."

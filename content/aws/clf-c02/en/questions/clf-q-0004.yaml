@@ -1,0 +1,36 @@
+id: clf-q-0004
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  After a review, a team decides to deploy small changes several times a day through
+  an automated pipeline, with a quick way to roll back each one.
+question: >
+  Which pillar of the AWS Well-Architected Framework does this practice belong to?
+options:
+  - { id: a, text: "Performance efficiency" }
+  - { id: b, text: "Sustainability" }
+  - { id: c, text: "Cost optimization" }
+  - { id: d, text: "Operational excellence" }
+answer: [d]
+explanation:
+  correct: >
+    Small, frequent, reversible changes and automated operations are core practices of
+    the operational excellence pillar.
+  wrong:
+    a: Performance efficiency is about choosing and using resources well as demand changes.
+    b: Sustainability is about reducing environmental impact.
+    c: Cost optimization is about avoiding unnecessary spend.
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: AWS Well-Architected Framework (AWS documentation)
+    checked: 2026-11-22
+    expect: ["secure, reliable, efficient, cost-effective, and sustainable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

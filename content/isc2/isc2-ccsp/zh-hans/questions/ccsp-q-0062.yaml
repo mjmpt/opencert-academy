@@ -1,0 +1,16 @@
+id: ccsp-q-0062
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名工程师将日志保存在实例的本地磁盘上。当该实例停止并在新硬件上启动后，日志消失了。"
+question: "此前使用的是哪种存储类型？"
+options:
+  - { id: a, text: "对象存储" }
+  - { id: b, text: "块存储卷" }
+  - { id: c, text: "文件共享" }
+  - { id: d, text: "临时实例存储" }
+explanation:
+  correct: "临时存储与宿主机绑定，当实例迁移或停止时数据会丢失。"
+  wrong:
+    a: "具备持久性，且独立于实例生命周期。"
+    b: "独立于实例持久保存。"
+    c: "独立于实例持久保存。"

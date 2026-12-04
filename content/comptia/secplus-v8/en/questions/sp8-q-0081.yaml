@@ -1,0 +1,31 @@
+id: sp8-q-0081
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A site manager approved a fake invoice that changed a supplier's bank details. The company wants to stop this even when someone is fooled again."
+question: "Which measure is most effective?"
+options:
+  - { id: a, text: "Longer yearly training video" }
+  - { id: b, text: "Stricter password complexity rules" }
+  - { id: c, text: "Role-based training plus a mandatory callback to a known number for any bank detail change" }
+  - { id: d, text: "Blocking all external email" }
+answer: [c]
+explanation:
+  correct: "A process control such as a callback, taught to the roles that approve payments, stops business email compromise even when the message is convincing."
+  wrong:
+    a: "Completion does not change the payment process."
+    b: "Passwords are not involved."
+    d: "Not practical and suppliers must email."
+sources:
+  - url: https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one
+    title: "Phishing Guidance: Stopping the Attack Cycle at Phase One (CISA)"
+    checked: 2026-11-25
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

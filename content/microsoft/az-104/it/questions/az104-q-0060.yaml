@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: it
+scenario: "Un amministratore deve dimostrare che le VM possono funzionare nella regione secondaria senza influire sulla produzione."
+question: "Quale azione di Site Recovery è adatta?"
+options:
+  - { id: a, text: "Failover pianificato" }
+  - { id: b, text: "Test failover verso una rete virtuale isolata" }
+  - { id: c, text: "Reprotect" }
+  - { id: d, text: "Commit" }
+explanation:
+  correct: "Il test failover crea le VM da un punto di ripristino in una rete isolata."
+  wrong:
+    a: "Sposta la produzione."
+    c: "Avvia la replica inversa."
+    d: "Finalizza un failover."

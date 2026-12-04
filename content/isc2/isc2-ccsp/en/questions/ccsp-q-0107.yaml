@@ -1,0 +1,31 @@
+id: ccsp-q-0107
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a threat model, an attacker edits the role claim in a token to gain admin rights."
+question: "Which STRIDE category is this?"
+options:
+  - { id: a, text: "Spoofing" }
+  - { id: b, text: "Repudiation" }
+  - { id: c, text: "Tampering" }
+  - { id: d, text: "Denial of service" }
+answer: [c]
+explanation:
+  correct: "Changing data, such as token claims, is tampering; signature checks counter it. The gained rights also touch elevation of privilege."
+  wrong:
+    a: "Pretending to be another identity."
+    b: "Denying an action."
+    d: "Making a service unavailable."
+sources:
+  - url: https://owasp.org/www-community/Threat_Modeling
+    title: "OWASP Threat Modeling"
+    checked: 2026-11-24
+    expect: ["threat model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

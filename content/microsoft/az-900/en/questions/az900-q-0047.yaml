@@ -1,0 +1,41 @@
+id: az900-q-0047
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A database administrator works from home a few days a month. She needs an
+  encrypted connection from her laptop to a virtual network in Azure. The
+  company does not want to change its office firewall for this.
+question: >
+  Which connection type fits?
+options:
+  - { id: a, text: "A point-to-site VPN through Azure VPN Gateway" }
+  - { id: b, text: "A site-to-site VPN through Azure VPN Gateway" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Virtual network peering" }
+answer: [a]
+explanation:
+  correct: >
+    A point-to-site VPN creates an encrypted tunnel from a single device to an
+    Azure virtual network. It suits individual remote users and needs no on-premises
+    VPN device.
+  wrong:
+    b: Site-to-site connects a whole network through an on-premises VPN device, such as the office firewall.
+    c: ExpressRoute is a private circuit through a connectivity provider, far more than one laptop needs.
+    d: Peering connects Azure virtual networks to each other, not a laptop to Azure.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
+    title: What is Azure VPN Gateway? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["point-to-site"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

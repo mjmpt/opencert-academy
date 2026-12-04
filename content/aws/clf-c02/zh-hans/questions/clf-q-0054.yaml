@@ -1,0 +1,16 @@
+id: clf-q-0054
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司发现另一个客户账户中的 EC2 实例正在向其邮件服务器发送垃圾邮件。"
+question: "该公司应向谁报告此事？"
+options:
+  - { id: a, text: "AWS Trust and Safety 团队" }
+  - { id: b, text: "其自己的技术客户经理" }
+  - { id: c, text: "AWS Marketplace 卖家" }
+  - { id: d, text: "AWS Partner Network" }
+explanation:
+  correct: "AWS Trust and Safety 团队负责处理有关 AWS 资源被用于滥用行为（例如垃圾邮件或攻击）的报告。"
+  wrong:
+    b: "TAM 负责支持您自己的账户；滥用报告应提交给 Trust and Safety。"
+    c: "Marketplace 卖家提供软件，不负责处理滥用行为。"
+    d: "APN 是合作伙伴计划，不是滥用举报渠道。"

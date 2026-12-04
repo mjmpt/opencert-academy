@@ -1,0 +1,31 @@
+id: aplus-q-0180
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician explains a fix: \"Your DHCP lease failed, so I released and renewed it.\""
+question: "How could this be improved?"
+options:
+  - { id: a, text: "Use more acronyms" }
+  - { id: b, text: "Use plain language, such as \"your laptop could not get a network address, so I reset that setting\"" }
+  - { id: c, text: "Say nothing" }
+  - { id: d, text: "Send a long technical document" }
+answer: [b]
+explanation:
+  correct: "Avoid jargon when talking to users."
+  wrong:
+    a: "Less clear."
+    c: "Users should know what happened."
+    d: "Overwhelming."
+sources:
+  - url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+    title: "Recognize and report phishing (CISA)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

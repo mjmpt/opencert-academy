@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: fr
+scenario: "Un chef de projet veut recevoir un e-mail lorsque la dépense prévisionnelle du mois pour le projet dépasse 80 pour cent de son enveloppe."
+question: "Quel service envoie cette alerte ?"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgets envoie des alertes lorsque le coût ou l'usage réel ou prévisionnel dépasse un seuil que vous avez défini."
+  wrong:
+    a: "Pricing Calculator estime les coûts avant la construction ; il ne surveille pas les dépenses."
+    b: "Le Cost and Usage Report fournit des données de facturation détaillées livrées dans S3, sans alertes."
+    c: "Trusted Advisor fournit des recommandations, et non des alertes budgétaires."

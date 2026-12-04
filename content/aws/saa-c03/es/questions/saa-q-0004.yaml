@@ -1,0 +1,16 @@
+id: saa-q-0004
+exam: saa-c03
+lang: es
+scenario: "La política basada en identidad de un usuario permite s3:GetObject en un bucket. La bucket policy contiene un deny explícito para ese usuario."
+question: "¿Cuál es el resultado de una solicitud GetObject?"
+options:
+  - { id: a, text: "Permitida, porque las políticas de identidad tienen prioridad" }
+  - { id: b, text: "Permitida, porque la solicitud es en la misma cuenta" }
+  - { id: c, text: "Depende de qué política se creó al final" }
+  - { id: d, text: "Denegada, porque un deny explícito siempre gana" }
+explanation:
+  correct: "En la evaluación de políticas de IAM, un deny explícito en cualquier política aplicable anula cualquier allow."
+  wrong:
+    a: "Ningún tipo de política anula un deny explícito."
+    b: "La cuenta no anula un deny."
+    c: "El orden de creación no importa."

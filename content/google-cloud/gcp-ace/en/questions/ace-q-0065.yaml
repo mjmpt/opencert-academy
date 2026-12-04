@@ -1,0 +1,31 @@
+id: ace-q-0065
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer needs to deploy to Cloud Run in one project but should not manage IAM or billing."
+question: "Which role choice follows least privilege?"
+options:
+  - { id: a, text: "A predefined Cloud Run role such as Cloud Run Developer on that project" }
+  - { id: b, text: "Owner on the organization" }
+  - { id: c, text: "Editor on all projects" }
+  - { id: d, text: "Billing Account Administrator" }
+answer: [a]
+explanation:
+  correct: "Predefined roles grant service-specific permissions at the right level."
+  wrong:
+    b: "Far too broad."
+    c: "Too broad."
+    d: "Unrelated."
+sources:
+  - url: https://cloud.google.com/iam/docs/roles-overview
+    title: "Roles and permissions (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["predefined roles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

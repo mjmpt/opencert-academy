@@ -1,0 +1,16 @@
+id: cissp-q-0023
+exam: isc2-cissp
+lang: es
+scenario: "Las tasas de clic en las pruebas de phishing se mantienen en un 25 por ciento tras una charla anual de una hora."
+question: "¿Cuál es la MEJOR mejora?"
+options:
+  - { id: a, text: "Dejar de formar, porque no funciona" }
+  - { id: b, text: "Despedir a quien haga clic" }
+  - { id: c, text: "Comprar solo un filtro de correo mejor" }
+  - { id: d, text: "Formación breve y frecuente, por roles, con simulaciones y notificación fácil, medida a lo largo del tiempo" }
+explanation:
+  correct: "Los programas eficaces son continuos, relevantes y medidos, y recompensan la notificación."
+  wrong:
+    a: "La formación funciona cuando está bien diseñada."
+    b: "El miedo reduce la notificación."
+    c: "Los filtros ayudan, pero las personas siguen siendo un objetivo."

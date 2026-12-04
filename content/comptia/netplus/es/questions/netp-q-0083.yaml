@@ -1,0 +1,16 @@
+id: netp-q-0083
+exam: netplus
+lang: es
+scenario: "Una empresa deja de confiar en los dispositivos solo porque están en la red interna, y verifica el usuario, el dispositivo y el contexto en cada acceso."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "Solo defensa en profundidad" }
+  - { id: b, text: "Seguridad perimetral" }
+  - { id: c, text: "Confianza implícita" }
+  - { id: d, text: "Confianza cero (zero trust)" }
+explanation:
+  correct: "La confianza cero verifica cada solicitud en lugar de confiar en la ubicación de la red."
+  wrong:
+    a: "Son capas de controles; no es el mismo principio."
+    b: "Confía en el interior de la red."
+    c: "Es lo contrario."

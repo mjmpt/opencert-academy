@@ -1,0 +1,16 @@
+id: aif-q-0059
+exam: aif-c01
+lang: es
+scenario: "Cada solicitud a un asistente empieza con el mismo prompt de sistema de 4.000 tokens con la guía del producto, seguido de una pregunta corta del usuario. El costo y la latencia son demasiado altos."
+question: "¿Qué función reduce ambos para la parte repetida?"
+options:
+  - { id: a, text: "Aumentar el máximo de tokens" }
+  - { id: b, text: "Caché de prompts con un punto de control de caché después del prefijo estático" }
+  - { id: c, text: "Subir el top P" }
+  - { id: d, text: "Mover la pregunta del usuario al inicio del prompt" }
+explanation:
+  correct: "La caché de prompts reutiliza un prefijo de prompt estable entre solicitudes, lo que reduce el costo de los tokens de entrada y la latencia; el contenido estático debe ir primero."
+  wrong:
+    a: "Eso permite respuestas más largas y sube el costo."
+    c: "El top P cambia la selección de tokens, no el costo de procesar la entrada."
+    d: "Poner primero el contenido variable rompe la reutilización del prefijo."

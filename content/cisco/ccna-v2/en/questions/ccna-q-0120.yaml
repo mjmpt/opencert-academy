@@ -1,0 +1,31 @@
+id: ccna-q-0120
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring team wants link-down notifications that the device resends if the monitoring server does not confirm them."
+question: "What should be configured?"
+options:
+  - { id: a, text: "SNMP informs" }
+  - { id: b, text: "SNMP traps" }
+  - { id: c, text: "SNMP Get polling every hour" }
+  - { id: d, text: "SNMP Set" }
+answer: [a]
+explanation:
+  correct: "Informs are acknowledged by the manager and resent if no acknowledgment arrives."
+  wrong:
+    b: "Traps are not acknowledged."
+    c: "Too slow and not a notification."
+    d: "Changes values on the device."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks"
+    checked: 2026-11-25
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

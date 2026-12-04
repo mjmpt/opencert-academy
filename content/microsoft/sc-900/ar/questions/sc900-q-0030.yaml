@@ -1,0 +1,17 @@
+id: sc900-q-0030
+exam: sc-900
+lang: ar
+scenario: "يقوم المهاجمون بعمليات استطلاع وحركة جانبية ضد وحدات تحكم المجال المحلية (domain controllers)."
+question: "ما هو المنتج المصمم لتكتشف ذلك؟"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+answer: [d]
+explanation:
+  correct: "يستخدم Defender for Identity الإشارات من Active Directory المحلي اكتشاف الاستطلاع وبيانات الاعتماد المخترقة والحركة الجانبية."
+  wrong:
+    a: "يركز على تطبيقات SaaS."
+    b: "يركز على مخاطر تسجيل الدخول السحابي."
+    c: "جمع الأدلة القانونية."

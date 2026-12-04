@@ -1,0 +1,16 @@
+id: dva-q-0049
+exam: dva-c02
+lang: zh-hans
+scenario: "一位开发人员希望在推送代码前，使用示例 S3 事件在本地运行一个 Lambda 函数。"
+question: "哪些命令适合此场景？"
+options:
+  - { id: a, text: "先运行 sam local generate-event s3 put，然后使用带 -e 的 sam local invoke" }
+  - { id: b, text: "sam deploy --guided" }
+  - { id: c, text: "对 $LATEST 执行 aws lambda invoke" }
+  - { id: d, text: "sam package" }
+explanation:
+  correct: "generate-event 创建示例事件，sam local invoke 在类似 Lambda 的本地容器中运行一次该函数。"
+  wrong:
+    b: "部署到 AWS。"
+    c: "在 AWS 中运行，而不是在本地。"
+    d: "上传产物。"

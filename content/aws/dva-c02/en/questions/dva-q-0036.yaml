@@ -1,0 +1,31 @@
+id: dva-q-0036
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A public website needs a TLS certificate for an Application Load Balancer, renewed automatically."
+question: "Which service provides this?"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Certificate Manager" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+answer: [b]
+explanation:
+  correct: "ACM issues public TLS certificates for integrated services such as load balancers and CloudFront and renews them automatically."
+  wrong:
+    a: "Manages encryption keys, not TLS certificates."
+    c: "Stores secrets, does not issue public certificates."
+    d: "Identity service."
+sources:
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+    title: "What is AWS Certificate Manager?"
+    checked: 2026-11-24
+    expect: ["certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

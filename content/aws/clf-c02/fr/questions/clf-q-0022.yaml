@@ -1,0 +1,16 @@
+id: clf-q-0022
+exam: clf-c02
+lang: fr
+scenario: "L'équipe sécurité veut un service qui analyse les événements CloudTrail, les journaux de flux VPC et les journaux DNS, et qui alerte lorsqu'une instance communique avec une adresse IP malveillante connue."
+question: "Quel service doit-elle activer ?"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon GuardDuty" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Firewall Manager" }
+explanation:
+  correct: "GuardDuty est un service de détection des menaces. Il analyse ces sources de journaux et émet des constats pour les activités suspectes."
+  wrong:
+    a: "Config suit les modifications de configuration et la conformité aux règles."
+    c: "Artifact fournit des documents de conformité."
+    d: "Firewall Manager gère les règles de pare-feu sur plusieurs comptes. Il n'analyse pas les journaux pour détecter les menaces."

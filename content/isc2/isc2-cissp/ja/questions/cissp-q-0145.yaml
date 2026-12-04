@@ -1,0 +1,16 @@
+id: cissp-q-0145
+exam: isc2-cissp
+lang: ja
+scenario: "政府機関では、新しいシステムを稼働させる前に、上級の責任者がそのシステムの残余リスクを許容できると正式に判断する必要があります。"
+question: "この判断は何と呼ばれますか。"
+options:
+  - { id: a, text: "Certification (認定)" }
+  - { id: b, text: "Common Criteria evaluation (Common Criteria評価)" }
+  - { id: c, text: "Accreditation baseline (認可ベースライン)" }
+  - { id: d, text: "Authorization to operate (運用認可)" }
+explanation:
+  correct: "権限を持つ承認者は、評価結果と残余リスクを確認したうえで、運用認可を与えます。"
+  wrong:
+    a: "Certificationは技術的な評価です。"
+    b: "製品の評価であり、システムの承認ではありません。"
+    c: "この判断を表す正式な用語ではありません。"

@@ -1,0 +1,31 @@
+id: aif-q-0051
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A chatbot confidently quotes a return policy clause that does not exist in the company's policies."
+question: "What is this limitation called?"
+options:
+  - { id: a, text: "Nondeterminism" }
+  - { id: b, text: "Hallucination" }
+  - { id: c, text: "Underfitting" }
+  - { id: d, text: "Latency" }
+answer: [b]
+explanation:
+  correct: "A hallucination is fluent, confident output that is not supported by facts or sources."
+  wrong:
+    a: "Nondeterminism is variation between runs; the issue here is invented content."
+    c: "Underfitting is a training problem of models that are too simple."
+    d: "Latency is response time."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-24
+    expect: ["hallucinations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

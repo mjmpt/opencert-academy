@@ -1,0 +1,16 @@
+id: ai901-q-0010
+exam: ai-901
+lang: fr
+scenario: "Un hôtel souhaite savoir si les avis en ligne sont positifs, négatifs ou mitigés."
+question: "Quelle technique d'analyse de texte convient ?"
+options:
+  - { id: a, text: "Détection d'entités" }
+  - { id: b, text: "Extraction d'expressions clés" }
+  - { id: c, text: "Analyse de sentiment" }
+  - { id: d, text: "Détection de langue" }
+explanation:
+  correct: "L'analyse de sentiment classe un texte comme positif, négatif, neutre ou mitigé."
+  wrong:
+    a: "Elle repère les noms, les lieux et les dates."
+    b: "Elle repère les principaux sujets."
+    d: "Elle identifie la langue."

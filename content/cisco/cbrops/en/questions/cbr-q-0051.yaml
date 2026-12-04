@@ -1,0 +1,31 @@
+id: cbr-q-0051
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An attacker wants a program to start every time a user logs on to Windows."
+question: "Which component is commonly changed for this?"
+options:
+  - { id: a, text: "The Linux crontab" }
+  - { id: b, text: "A Run key in the registry" }
+  - { id: c, text: "The TCP window size" }
+  - { id: d, text: "The page file" }
+answer: [b]
+explanation:
+  correct: "Registry Run keys list programs to start at logon and are a classic persistence location."
+  wrong:
+    a: "The target is Windows."
+    c: "That is a network setting."
+    d: "It holds memory pages, not startup items."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry
+    title: "Registry (Microsoft Learn)"
+    checked: 2026-11-23
+    expect: ["registry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

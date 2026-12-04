@@ -1,0 +1,31 @@
+id: cc-q-0038
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company uses a SaaS email and file-sharing service. A user shares a folder of contracts publicly by mistake."
+question: "Under the shared responsibility model, who is responsible for this exposure?"
+options:
+  - { id: a, text: "The SaaS provider, because it runs the service" }
+  - { id: b, text: "Nobody, because SaaS is fully managed" }
+  - { id: c, text: "The customer, who controls data, access and sharing settings" }
+  - { id: d, text: "The internet service provider" }
+answer: [c]
+explanation:
+  correct: "In every cloud model the customer is responsible for its data, identities and configuration, including sharing settings."
+  wrong:
+    a: "The provider secures the platform, not your sharing choices."
+    b: "Customers always keep some duties."
+    d: "The ISP has no role here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "SP 800-145, The NIST Definition of Cloud Computing (NIST)"
+    checked: 2026-11-22
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

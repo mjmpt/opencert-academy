@@ -1,0 +1,31 @@
+id: clf-q-0067
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer expects heavy traffic on sale days and wants protection against large DDoS attacks, access to an AWS response team during an attack, and protection from scaling charges caused by the attack."
+question: "What should it use?"
+options:
+  - { id: a, text: "Shield Standard only" }
+  - { id: b, text: "AWS WAF alone" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+answer: [d]
+explanation:
+  correct: "Shield Advanced is the paid tier that adds enhanced DDoS protection, access to the Shield Response Team and cost protection."
+  wrong:
+    a: "Standard is automatic but lacks the response team and cost protection."
+    b: "WAF filters requests; it does not provide DDoS response or cost protection."
+    c: "GuardDuty detects threats; it does not mitigate DDoS."
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html
+    title: "AWS Shield (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DDoS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

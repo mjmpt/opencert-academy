@@ -1,0 +1,16 @@
+id: clf-q-0074
+exam: clf-c02
+lang: es
+scenario: "El equipo de seguridad debe bloquear el acceso a cualquier instancia de una subred pública desde un rango de direcciones IP concreto."
+question: "¿Qué debe usar?"
+options:
+  - { id: a, text: "Una regla de denegación en la ACL de red de la subred" }
+  - { id: b, text: "Una regla de denegación en un grupo de seguridad" }
+  - { id: c, text: "Una puerta de enlace NAT" }
+  - { id: d, text: "Una ruta hacia la puerta de enlace de internet" }
+explanation:
+  correct: "Las ACL de red son reglas sin estado a nivel de subred que admiten permitir y denegar, así que pueden bloquear un rango para toda la subred."
+  wrong:
+    b: "Los grupos de seguridad solo admiten reglas de permiso."
+    c: "Las puertas NAT permiten conexiones salientes desde subredes privadas."
+    d: "Las rutas no filtran por dirección de origen."

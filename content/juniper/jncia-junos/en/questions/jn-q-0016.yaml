@@ -1,0 +1,31 @@
+id: jn-q-0016
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer configures a factory-default router and tries to commit without setting anything else first."
+question: "What must be configured before the first commit succeeds?"
+options:
+  - { id: a, text: "Root authentication" }
+  - { id: b, text: "An OSPF area" }
+  - { id: c, text: "SNMP communities" }
+  - { id: d, text: "A routing instance" }
+answer: [a]
+explanation:
+  correct: "Junos requires a root password (root-authentication) before the first commit on a factory-default device."
+  wrong:
+    b: "Routing protocols are optional."
+    c: "SNMP is optional."
+    d: "Instances are optional."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-factory-default.html
+    title: "Factory default configuration (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["load factory-default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

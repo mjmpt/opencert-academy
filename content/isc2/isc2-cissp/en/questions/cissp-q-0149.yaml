@@ -1,0 +1,31 @@
+id: cissp-q-0149
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker measures how long a smart card takes to perform each signing operation and recovers the private key from the timing differences."
+question: "Which attack type is this?"
+options:
+  - { id: a, text: "Brute force" }
+  - { id: b, text: "Birthday attack" }
+  - { id: c, text: "Replay attack" }
+  - { id: d, text: "Side-channel attack" }
+answer: [d]
+explanation:
+  correct: "Side-channel attacks use physical effects such as time, power or radiation, not weaknesses in the algorithm's math."
+  wrong:
+    a: "Not trying every key."
+    b: "Hash collision attack."
+    c: "Reuses captured messages."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/side_channel_attack
+    title: "Side-channel attack (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["side-channel"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

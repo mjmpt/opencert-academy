@@ -1,0 +1,16 @@
+id: saa-q-0072
+exam: saa-c03
+lang: ko
+scenario: "EC2 볼륨이 10,000 IOPS가 프로비저닝된 io1이지만 CloudWatch에는 최대 1,500 IOPS로 표시됩니다."
+question: "비용 최적화된 변경 사항은 무엇입니까?"
+options:
+  - { id: a, text: "프로비저닝된 IOPS 증가" }
+  - { id: b, text: "인스턴스 스토어로 이동" }
+  - { id: c, text: "io1을 유지하고 스냅샷 추가" }
+  - { id: d, text: "기본 성능이 포함된 gp3로 변경" }
+explanation:
+  correct: "gp3는 더 낮은 가격에 기본 IOPS와 처리량을 포함합니다."
+  wrong:
+    a: "낭비가 더 커집니다."
+    b: "임시 데이터용입니다."
+    c: "비용 절감이 없습니다."

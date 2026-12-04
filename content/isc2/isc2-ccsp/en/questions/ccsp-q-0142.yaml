@@ -1,0 +1,31 @@
+id: ccsp-q-0142
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A payroll SaaS provider processes employee data only on its customer's documented instructions."
+question: "Under GDPR, what is the provider?"
+options:
+  - { id: a, text: "The controller" }
+  - { id: b, text: "The processor" }
+  - { id: c, text: "The data subject" }
+  - { id: d, text: "The supervisory authority" }
+answer: [b]
+explanation:
+  correct: "A processor handles personal data on behalf of the controller."
+  wrong:
+    a: "The customer decides purposes and means."
+    c: "Employees are the data subjects."
+    d: "A public regulator."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-24
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

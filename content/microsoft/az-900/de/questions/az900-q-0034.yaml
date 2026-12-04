@@ -1,0 +1,21 @@
+id: az900-q-0034
+exam: az-900
+lang: de
+scenario: >
+  Entwickler möchten die Antwortzeiten, Ausfallraten und langsamen Datenbankaufrufe
+  ihrer Kunden-Web-App einsehen und nachverfolgen, welche Seite am häufigsten fehlschlägt.
+question: >
+  Welches Feature von Azure Monitor passt am besten?
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: >
+    Application Insights überwacht die Anwendungsleistung: Anforderungsraten, Antwortzeiten,
+    Ausfallraten, Abhängigkeiten wie Datenbankaufrufe und Ausnahmen.
+  wrong:
+    b: Service Health meldet Vorfälle und Wartungen der Azure-Plattform, nicht das Verhalten Ihrer App.
+    c: Advisor gibt Konfigurationsempfehlungen, keine Telemetriedaten auf Anforderungsebene.
+    d: Resource Health zeigt an, ob eine Azure-Ressource verfügbar ist, nicht, welche Seiten Ihrer App fehlschlagen.

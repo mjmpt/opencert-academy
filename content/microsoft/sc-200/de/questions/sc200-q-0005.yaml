@@ -1,0 +1,16 @@
+id: sc200-q-0005
+exam: sc-200
+lang: de
+scenario: "Server in der Finanzgruppe dürfen nie ohne Genehmigung durch einen Analysten behoben werden, während Laptops automatisch bereinigt werden können."
+question: "Wie sollte der Analyst das konfigurieren?"
+options:
+  - { id: a, text: "Die automatisierte Untersuchung für den Mandanten ausschalten" }
+  - { id: b, text: "Gerätegruppen mit unterschiedlichen Automatisierungsstufen anlegen: halbautomatisch für die Finanzserver, voll für die Laptops" }
+  - { id: c, text: "Eine einzige Gerätegruppe verwenden und die Analysten schulen" }
+  - { id: d, text: "Eine ASR-Regel verwenden" }
+explanation:
+  correct: "Gerätegruppen in Defender for Endpoint haben jeweils eine eigene Automatisierungsstufe für die Behebung und können die Berechtigungen der Analysten begrenzen."
+  wrong:
+    a: "Wirkt sich auf alle Geräte aus."
+    c: "Setzt die Regel nicht durch."
+    d: "ASR steuert nicht die Genehmigung von Behebungen."

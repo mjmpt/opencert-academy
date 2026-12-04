@@ -1,0 +1,16 @@
+id: cissp-q-0055
+exam: isc2-cissp
+lang: de
+scenario: "Ein System wird außer Betrieb genommen."
+question: "Welche Aufgaben gehören zu dieser Phase?"
+options:
+  - { id: a, text: "Anforderungen schreiben und Kontrollen entwerfen" }
+  - { id: b, text: "Daten archivieren oder migrieren, Konten und Zertifikate widerrufen, Medien bereinigen, Inventar aktualisieren" }
+  - { id: c, text: "Penetrationstests für den Produktivstart" }
+  - { id: d, text: "Ein Projektteam zusammenstellen" }
+explanation:
+  correct: "Die Außerbetriebnahme umfasst Daten, Zugriffe und Medien, nicht nur das Abschalten von Hardware."
+  wrong:
+    a: "Diese stehen am Anfang."
+    c: "Das geschieht vor dem Deployment."
+    d: "Planungsphase."

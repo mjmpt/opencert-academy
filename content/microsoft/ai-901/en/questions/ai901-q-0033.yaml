@@ -1,0 +1,31 @@
+id: ai901-q-0033
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support assistant stores chat logs that include customers' phone numbers and addresses."
+question: "What should be done to respect privacy?"
+options:
+  - { id: a, text: "Detect and redact personal data before storing logs, and set a retention period" }
+  - { id: b, text: "Store logs forever for training" }
+  - { id: c, text: "Share logs with all staff" }
+  - { id: d, text: "Turn off content filters" }
+answer: [a]
+explanation:
+  correct: "PII redaction and limited retention support privacy."
+  wrong:
+    b: "Breaks data minimization."
+    c: "Increases exposure."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/overview
+    title: "PII detection in Azure Language (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

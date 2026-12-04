@@ -1,0 +1,16 @@
+id: pca-q-0067
+exam: gcp-pca
+lang: ja
+scenario: "8 TBのPostgreSQLを、約30分のダウンタイムでAlloyDBへ移す必要があります。"
+question: "どのツールが適切ですか。"
+options:
+  - { id: a, text: "カットオーバーの時に1回だけ行う pg_dump" }
+  - { id: b, text: "Database Migration Serviceの継続的な移行" }
+  - { id: c, text: "Transfer Appliance" }
+  - { id: d, text: "Cloud CDN" }
+explanation:
+  correct: "DMSは継続的にレプリケーションし、カットオーバーでターゲットを昇格させるため、ダウンタイムは短くなります。"
+  wrong:
+    a: "ダウンタイムはダンプの時間と同じになります。"
+    c: "ファイル向けのものです。"
+    d: "コンテンツ配信のサービスです。"

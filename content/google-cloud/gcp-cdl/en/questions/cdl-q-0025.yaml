@@ -1,0 +1,31 @@
+id: cdl-q-0025
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to package an app with all its libraries so it starts in seconds and runs the same on a laptop, in testing and in production."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "Virtual machines" }
+  - { id: b, text: "Spot VMs" }
+  - { id: c, text: "Containers" }
+  - { id: d, text: "Data lakes" }
+answer: [c]
+explanation:
+  correct: "Containers package an app with its dependencies and share the host kernel, so they are light, start fast and run consistently everywhere."
+  wrong:
+    a: "VMs include a full OS and start more slowly."
+    b: "Spot is a pricing model for VMs."
+    d: "Not a compute technology."
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+    title: "GKE overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Kubernetes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0171
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen gibt geleaste Laptops mit selbstverschlüsselnden Laufwerken zurück. Es sucht eine schnelle, überprüfbare Methode, um die Daten unwiederbringlich zu machen."
+question: "Welche Methode eignet sich?"
+options:
+  - { id: a, text: "Dateien löschen und den Papierkorb leeren" }
+  - { id: b, text: "Das Laufwerk einmal formatieren" }
+  - { id: c, text: "Kryptografisches Löschen (Cryptographic Erase) des Medienverschlüsselungsschlüssels" }
+  - { id: d, text: "Entmagnetisieren (Degaussing) der SSDs" }
+explanation:
+  correct: "Kryptografisches Löschen vernichtet den Schlüssel, sodass die verschlüsselten Daten nicht mehr gelesen werden können. SP 800-88 führt es als Purge-Methode für unterstützte Medien auf."
+  wrong:
+    a: "Daten bleiben wiederherstellbar."
+    b: "Keine Bereinigung (Sanitization)."
+    d: "Funktioniert bei Flash-Speichern nicht."

@@ -1,0 +1,16 @@
+id: aif-q-0050
+exam: aif-c01
+lang: ja
+scenario: "旅行代理店のアシスタントは、数週間隔てた別々の会話にまたがって、顧客が通路側の座席を好むことを記憶している必要があります。"
+question: "どの機能が必要ですか。"
+options:
+  - { id: a, text: "短期記憶 (Short-term memory)" }
+  - { id: b, text: "より大きなコンテキストウィンドウのみ" }
+  - { id: c, text: "AgentCore Memoryの長期記憶などの長期記憶 (Long-term memory)" }
+  - { id: d, text: "バッチ推論 (Batch inference)" }
+explanation:
+  correct: "長期記憶は、セッションをまたいで重要な事実や好みを抽出し保持します。AgentCore Memoryは短期記憶と長期記憶の両方を提供します。"
+  wrong:
+    a: "短期記憶は単一のセッション内でのみコンテキストを保持します。"
+    b: "コンテキストウィンドウは1回のリクエストの範囲をカバーするだけであり、セッション間で永続化されません。"
+    d: "バッチ推論は料金および処理モードであり、記憶機能ではありません。"

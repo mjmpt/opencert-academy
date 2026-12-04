@@ -1,0 +1,31 @@
+id: cysa-q-0044
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A reporter calls a SOC analyst to ask about rumors of a customer data breach."
+question: "What should the analyst do?"
+options:
+  - { id: a, text: "Confirm the facts that are already known" }
+  - { id: b, text: "Decline to comment and pass the request to the communications team" }
+  - { id: c, text: "Deny that any breach happened" }
+  - { id: d, text: "Send the reporter the incident timeline" }
+answer: [b]
+explanation:
+  correct: "Only authorized roles, usually communications with legal, speak to media. Analysts route requests and provide facts internally."
+  wrong:
+    a: "Analysts are not authorized spokespeople."
+    c: "Wrong and harmful."
+    d: "That leaks confidential information."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

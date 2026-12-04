@@ -1,0 +1,16 @@
+id: ace-q-0048
+exam: gcp-ace
+lang: pt-br
+scenario: "Um job em lote roda toda noite, tolera interrupções e precisa custar o mínimo possível no Compute Engine."
+question: "Qual opção de VM se encaixa?"
+options:
+  - { id: a, text: "Nós sole-tenant" }
+  - { id: b, text: "VMs padrão com compromisso de uso para um job curto" }
+  - { id: c, text: "Somente VMs Shielded" }
+  - { id: d, text: "VMs Spot" }
+explanation:
+  correct: "As VMs Spot são bem mais baratas, mas podem ser interrompidas."
+  wrong:
+    a: "Hardware dedicado, custo mais alto."
+    b: "Compromissos servem para uso constante."
+    c: "É um recurso de segurança, não um modelo de custo."

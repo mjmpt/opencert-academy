@@ -1,0 +1,16 @@
+id: ccsp-q-0080
+exam: isc2-ccsp
+lang: de
+scenario: "Nach einem Sicherheitsvorfall stellten Ermittler fest, dass der Angreifer Cloud-Audit-Logs mit derselben Admin-Rolle gelöscht hat, die auch die Ressourcen verändert hatte."
+question: "Welches Design hätte die Protokolle geschützt?"
+options:
+  - { id: a, text: "Weniger protokollieren, um Speicherplatz zu sparen" }
+  - { id: b, text: "Protokolle auf der lokalen Festplatte jeder VM aufbewahren" }
+  - { id: c, text: "Protokolle per E-Mail versenden" }
+  - { id: d, text: "Protokolle in ein separates Konto mit unveränderlichem Write-Once-Speicher und eingeschränktem Zugriff senden" }
+explanation:
+  correct: "Die Trennung der Protokollspeicherung und deren Unveränderlichkeit erhalten Beweismittel selbst dann, wenn ein Workload-Konto kompromittiert wird."
+  wrong:
+    a: "Führt zum Verlust von Beweismitteln."
+    b: "Für den Angreifer leicht veränderbar."
+    c: "Nicht manipulationssicher."

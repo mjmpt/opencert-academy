@@ -1,0 +1,16 @@
+id: netp-q-0088
+exam: netplus
+lang: de
+scenario: "Ein Angreifer an einem Access-Port sendet Frames mit zwei 802.1Q-Tags, um ein VLAN zu erreichen, dem er nicht angehört."
+question: "Welche Abwehrmaßnahme verhindert dies?"
+options:
+  - { id: a, text: "Automatische DTP-Aushandlung aktivieren" }
+  - { id: b, text: "Ein ungenutztes Native VLAN verwenden, dieses taggen und Access-Ports statisch festlegen" }
+  - { id: c, text: "Jumbo Frames aktivieren" }
+  - { id: d, text: "Die Größe der MAC-Tabelle erhöhen" }
+explanation:
+  correct: "Double Tagging missbraucht das Native VLAN; das Ändern und Taggen dieses VLANs sowie das Deaktivieren der Trunk-Aushandlung blockiert VLAN-Hopping."
+  wrong:
+    a: "Erleichtert Switch Spoofing."
+    c: "Nicht relevant."
+    d: "Nicht relevant."

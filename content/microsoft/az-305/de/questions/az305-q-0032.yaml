@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: de
+scenario: "Azure-VMs mit einer dreistufigen Anwendung müssen in einer festgelegten Reihenfolge auf eine andere Region umschalten, mit Skripten zwischen den Schritten."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Azure Site Recovery mit einem Wiederherstellungsplan" }
+  - { id: b, text: "Nur Azure Backup" }
+  - { id: c, text: "Verfügbarkeitszonen" }
+  - { id: d, text: "GRS-Speicher nur für die VM-Datenträger" }
+explanation:
+  correct: "Site Recovery repliziert VMs in eine andere Region, und Wiederherstellungspläne ordnen das Failover mit Skripten und manuellen Schritten."
+  wrong:
+    b: "Wiederherstellungen dauern länger und bieten kein gesteuertes Failover."
+    c: "Schützen nur innerhalb einer Region."
+    d: "Kein gesteuertes VM-Failover."

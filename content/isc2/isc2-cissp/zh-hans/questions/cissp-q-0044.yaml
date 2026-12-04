@@ -1,0 +1,16 @@
+id: cissp-q-0044
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家支付处理商必须每秒生成并使用数千个密钥，并且密钥绝不能以明文形式存在于受保护的硬件之外。"
+question: "它应当使用什么？"
+options:
+  - { id: a, text: "保存在配置文件中的密钥" }
+  - { id: b, text: "仅在每台服务器中使用 TPM" }
+  - { id: c, text: "密码管理器" }
+  - { id: d, text: "硬件安全模块（HSM）" }
+explanation:
+  correct: "HSM 在防篡改的硬件内部生成、存储并大量使用密钥。"
+  wrong:
+    a: "这些密钥会以明文形式暴露。"
+    b: "TPM 并非为大规模的共享密钥操作而设计。"
+    c: "它并非为大规模的密码学运算而设计。"

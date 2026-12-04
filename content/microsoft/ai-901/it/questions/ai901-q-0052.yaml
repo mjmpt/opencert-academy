@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: it
+scenario: "Gli ispettori inviano foto con una checklist a un modello multimodale. A volte il modello indovina quando l'illuminazione è scarsa."
+question: "Quale modifica al prompt aiuta?"
+options:
+  - { id: a, text: "Eliminare la checklist" }
+  - { id: b, text: "Aumentare la temperatura" }
+  - { id: c, text: "Chiedere risposte più lunghe" }
+  - { id: d, text: "Consentire un valore \"non chiaro\" e indicare al modello di usarlo quando non può giudicare" }
+explanation:
+  correct: "Le opzioni esplicite \"non chiaro\" riducono le ipotesi forzate."
+  wrong:
+    a: "Meno indicazioni."
+    b: "Più casualità."
+    c: "Non impedisce di indovinare."

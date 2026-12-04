@@ -1,0 +1,16 @@
+id: az104-q-0020
+exam: az-104
+lang: zh-hant
+scenario: "管理員必須使用可撰寫指令碼的命令列工具，將 2 TB 的檔案從內部部署伺服器上傳到 Blob 儲存體。"
+question: "哪一種工具符合需求？"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "AzCopy 是一種命令列工具，可在 Blob 儲存體與 Azure Files 之間複製資料。"
+  wrong:
+    a: "用於遠端存取 VM。"
+    b: "用於提供建議。"
+    c: "用於治理。"

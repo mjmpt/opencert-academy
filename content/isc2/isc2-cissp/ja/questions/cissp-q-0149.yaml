@@ -1,0 +1,16 @@
+id: cissp-q-0149
+exam: isc2-cissp
+lang: ja
+scenario: "攻撃者がスマートカードの各署名処理にかかる時間を測定し、その時間差から秘密鍵を復元します。"
+question: "これはどの種類の攻撃ですか。"
+options:
+  - { id: a, text: "総当たり攻撃 (Brute force)" }
+  - { id: b, text: "誕生日攻撃 (Birthday attack)" }
+  - { id: c, text: "リプレイ攻撃 (Replay attack)" }
+  - { id: d, text: "サイドチャネル攻撃 (Side-channel attack)" }
+explanation:
+  correct: "サイドチャネル攻撃は、アルゴリズムの数学的な弱点ではなく、時間、電力、放射などの物理的な現象を利用します。"
+  wrong:
+    a: "すべての鍵を試す攻撃ではありません。"
+    b: "ハッシュの衝突を狙う攻撃です。"
+    c: "取得したメッセージを再利用する攻撃です。"

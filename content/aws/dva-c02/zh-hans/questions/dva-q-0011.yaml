@@ -1,0 +1,16 @@
+id: dva-q-0011
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 CPU 密集的图像函数在 512 MB 内存下运行 3 秒。团队希望它运行更快且成本不增加。"
+question: "他们应该首先尝试什么？"
+options:
+  - { id: a, text: "将内存降至 256 MB" }
+  - { id: b, text: "提高内存设置并测量执行时间和成本" }
+  - { id: c, text: "添加预置并发 (provisioned concurrency)" }
+  - { id: d, text: "增加超时时间" }
+explanation:
+  correct: "Lambda 按内存比例分配 CPU。更多的内存通常会将 CPU 密集型工作的运行时间缩短足够多，以至于总成本保持不变或下降。"
+  wrong:
+    a: "也会将 CPU 减半，使函数更慢。"
+    c: "消除了冷启动，但没有加快 CPU 密集型工作的速度。"
+    d: "更改限制，而不是速度。"

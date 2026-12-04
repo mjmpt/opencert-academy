@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: de
+scenario: "Der SOC-Leiter möchte für jeden neu erstellten Vorfall mit hohem Schweregrad in Microsoft Defender XDR eine E-Mail an das Bereitschaftspostfach erhalten."
+question: "Was sollte der Analyst konfigurieren?"
+options:
+  - { id: a, text: "Eine Arbeitsmappe in Microsoft Sentinel" }
+  - { id: b, text: "Eine E-Mail-Benachrichtigungsregel für Vorfälle in den Einstellungen des Defender-Portals" }
+  - { id: c, text: "Eine Regel zur Reduzierung der Angriffsfläche" }
+  - { id: d, text: "Eine Gerätegruppe" }
+explanation:
+  correct: "E-Mail-Benachrichtigungsregeln in Defender XDR senden E-Mails zu neuen Vorfällen, gefiltert nach Schweregrad und weiteren Bedingungen."
+  wrong:
+    a: "Arbeitsmappen visualisieren Daten. Sie senden keine E-Mails zu Vorfällen."
+    c: "ASR-Regeln blockieren Verhaltensweisen auf Endgeräten."
+    d: "Gerätegruppen begrenzen Berechtigungen und Automatisierung."

@@ -1,0 +1,16 @@
+id: cissp-q-0093
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen möchte SSDs aus ausgemusterten Laptops weiterverkaufen."
+question: "Welche Bereinigungsmethode ist angemessen?"
+options:
+  - { id: a, text: "Entmagnetisieren (Degaussing)" }
+  - { id: b, text: "Schnellformatierung" }
+  - { id: c, text: "Cryptographic Erase oder der Sanitize-Befehl des Herstellers, überprüft und dokumentiert" }
+  - { id: d, text: "Löschen der Benutzerordner" }
+explanation:
+  correct: "SSDs benötigen für Flash-Speicher geeignete Purge-Verfahren wie Cryptographic Erase oder Block Erase gemäß NIST SP 800-88."
+  wrong:
+    a: "Funktioniert bei SSDs nicht."
+    b: "Lässt Daten wiederherstellbar."
+    d: "Hinterlässt Datenreste."

@@ -1,0 +1,31 @@
+id: cbr-q-0140
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst images a seized drive and wants to prove the image is identical to the original."
+question: "What should be done?"
+options:
+  - { id: a, text: "Compare the file counts" }
+  - { id: b, text: "Open the original to check it boots" }
+  - { id: c, text: "Calculate and compare cryptographic hashes of the original and the image" }
+  - { id: d, text: "Print the directory listing" }
+answer: [c]
+explanation:
+  correct: "Matching hashes, taken with a write blocker in place, show the image is a bit-for-bit copy."
+  wrong:
+    a: "Not a proof of identity."
+    b: "Changes the evidence."
+    d: "Not sufficient."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-25
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

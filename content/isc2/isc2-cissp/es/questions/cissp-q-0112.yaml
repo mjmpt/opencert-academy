@@ -1,0 +1,16 @@
+id: cissp-q-0112
+exam: isc2-cissp
+lang: es
+scenario: "Los empleados pasan su credencial por encima del torniquete para que un amigo pueda entrar."
+question: "¿Qué control lo evita?"
+options:
+  - { id: a, text: "Números de credencial más largos" }
+  - { id: b, text: "Luces más brillantes" }
+  - { id: c, text: "Antipassback en el sistema de control de acceso" }
+  - { id: d, text: "Más carteles" }
+explanation:
+  correct: "El antipassback rechaza una credencial que no ha registrado su salida antes de volver a entrar."
+  wrong:
+    a: "No tiene relación."
+    b: "Disuade, pero no evita."
+    d: "Solo disuade."

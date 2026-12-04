@@ -1,0 +1,16 @@
+id: az900-q-0116
+exam: az-900
+lang: pt-br
+scenario: "Os logs de auditoria precisam ser guardados por sete anos e quase nunca são lidos; quando são, uma espera de horas é aceitável."
+question: "Qual camada de acesso é a mais barata para armazená-los?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "A Archive tem o menor custo de armazenamento, mas fica offline e precisa de reidratação."
+  wrong:
+    a: "O maior custo de armazenamento."
+    c: "Mais barata que a Hot, mas não a mais barata."
+    d: "É para desempenho."

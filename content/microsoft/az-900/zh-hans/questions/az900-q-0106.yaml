@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: zh-hans
+scenario: "200 名呼叫中心员工需要能够在家访问的 Windows 桌面，且许多用户共享一个虚拟机。"
+question: "哪种服务最合适？"
+options:
+  - { id: a, text: "虚拟机规模集" }
+  - { id: b, text: "可用性集" }
+  - { id: c, text: "Azure 函数" }
+  - { id: d, text: "支持 Windows 多会话的 Azure 虚拟桌面" }
+explanation:
+  correct: "Azure 虚拟桌面提供虚拟桌面和应用程序，包括 Windows 多会话功能。"
+  wrong:
+    a: "服务器工作负载。"
+    b: "虚拟机的弹性保障。"
+    c: "无服务器代码。"

@@ -1,0 +1,16 @@
+id: dva-q-0030
+exam: dva-c02
+lang: ko
+scenario: "개발자가 AWS SDK가 없는 언어에서 일반 HTTP 요청으로 AWS API를 호출합니다."
+question: "각 요청에 반드시 포함해야 하는 것은 무엇입니까?"
+options:
+  - { id: a, text: "계정의 루트 암호" }
+  - { id: b, text: "API Gateway API 키" }
+  - { id: c, text: "유효한 자격 증명으로 만든 Signature Version 4 서명" }
+  - { id: d, text: "Cognito ID 토큰" }
+explanation:
+  correct: "AWS API는 액세스 키와 시크릿(임시 자격 증명이면 세션 토큰도 함께)으로 만든 Signature Version 4 서명 요청을 인증합니다."
+  wrong:
+    a: "API 호출에는 사용되지 않습니다."
+    b: "AWS 서비스 API에는 사용되지 않습니다."
+    d: "AWS 서비스 API는 이를 직접 받아들이지 않습니다."

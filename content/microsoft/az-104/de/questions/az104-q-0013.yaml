@@ -1,0 +1,16 @@
+id: az104-q-0013
+exam: az-104
+lang: de
+scenario: "Ein Druckpartner benötigt für sieben Tage schreibgeschützten Zugriff auf einen Blob-Container, ohne einen Kontoschlüssel zu erhalten."
+question: "Was sollte bereitgestellt werden?"
+options:
+  - { id: a, text: "Zugriffsschlüssel des Speicherkontos" }
+  - { id: b, text: "Ein SAS-Token mit Leseberechtigung und siebentägiger Ablaufzeit" }
+  - { id: c, text: "Rolle Owner für das Abonnement" }
+  - { id: d, text: "Öffentlicher anonymer Zugriff auf das Konto" }
+explanation:
+  correct: "Eine Shared Access Signature gewährt eingeschränkte Berechtigungen für bestimmte Ressourcen für einen definierten Zeitraum."
+  wrong:
+    a: "Gewährt Vollzugriff auf das gesamte Konto."
+    c: "Viel zu weit gefasst."
+    d: "Macht Daten für jedermann zugänglich."

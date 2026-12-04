@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: pt-br
+scenario: "O líder do SOC quer receber um e-mail na caixa de plantão sempre que um incidente de alta gravidade for criado no Microsoft Defender XDR."
+question: "O que o analista deve configurar?"
+options:
+  - { id: a, text: "Uma pasta de trabalho do Microsoft Sentinel" }
+  - { id: b, text: "Uma regra de notificação por e-mail de incidentes nas configurações do portal do Defender" }
+  - { id: c, text: "Uma regra de redução da superfície de ataque" }
+  - { id: d, text: "Um grupo de dispositivos" }
+explanation:
+  correct: "As regras de notificação por e-mail do Defender XDR enviam e-mails para novos incidentes filtrados por gravidade e outras condições."
+  wrong:
+    a: "Pastas de trabalho visualizam dados; elas não enviam e-mails de incidentes."
+    c: "Regras ASR bloqueiam comportamentos nos endpoints."
+    d: "Grupos de dispositivos definem o escopo de permissões e automações."

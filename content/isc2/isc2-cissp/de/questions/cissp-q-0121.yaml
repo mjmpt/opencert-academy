@@ -1,0 +1,16 @@
+id: cissp-q-0121
+exam: isc2-cissp
+lang: de
+scenario: "Ein Krankenhaus erwägt den Kauf einer Software von einem kleinen Anbieter."
+question: "Was sollte es anfordern, um die Drittanbieterkomponenten innerhalb des Produkts zu verstehen?"
+options:
+  - { id: a, text: "Ein Marketingvideo" }
+  - { id: b, text: "Eine Software Bill of Materials (SBOM)" }
+  - { id: c, text: "Den Grundriss des Büros des Anbieters" }
+  - { id: d, text: "Den Aktienkurs des Anbieters" }
+explanation:
+  correct: "Eine SBOM listet Komponenten und Versionen auf, sodass der Käufer Schwachstellen verfolgen kann."
+  wrong:
+    a: "Nicht technisch."
+    c: "Ohne Bezug zum Thema."
+    d: "Ohne Bezug zum Thema."

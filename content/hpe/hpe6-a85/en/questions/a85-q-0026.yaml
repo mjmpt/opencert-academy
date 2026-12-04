@@ -1,0 +1,31 @@
+id: a85-q-0026
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff authenticate successfully with 802.1X but land in the guest role."
+question: "Where should the engineer look first?"
+options:
+  - { id: a, text: "The PoE budget" }
+  - { id: b, text: "The spanning tree root" }
+  - { id: c, text: "The optical transceiver" }
+  - { id: d, text: "The RADIUS server's policy match and returned attributes for those users" }
+answer: [d]
+explanation:
+  correct: "The role is assigned by the authentication server's policy; a wrong rule or attribute gives the wrong role."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2865
+    title: "RFC 2865 (IETF)"
+    checked: 2026-11-22
+    expect: ["RADIUS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

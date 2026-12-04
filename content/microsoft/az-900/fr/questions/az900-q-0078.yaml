@@ -1,0 +1,16 @@
+id: az900-q-0078
+exam: az-900
+lang: fr
+scenario: "Une entreprise doit s'assurer que chaque nouvelle ressource répond automatiquement aux normes de l'entreprise et aux règles réglementaires."
+question: "Quel est cet avantage du cloud ?"
+options:
+  - { id: a, text: "Évolutivité" }
+  - { id: b, text: "Haute disponibilité" }
+  - { id: c, text: "Gouvernance" }
+  - { id: d, text: "Élasticité" }
+explanation:
+  correct: "Les fonctionnalités de gouvernance du cloud, telles que les modèles et les stratégies, aident les déploiements à respecter les normes et les règles de conformité."
+  wrong:
+    a: "Concerne la capacité."
+    b: "Concerne la disponibilité."
+    d: "Concerne le changement automatique de capacité."

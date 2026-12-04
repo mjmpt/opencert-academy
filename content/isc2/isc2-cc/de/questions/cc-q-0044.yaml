@@ -1,0 +1,16 @@
+id: cc-q-0044
+exam: isc2-cc
+lang: de
+scenario: "Nach einem Sicherheitsvorfall stellen Ermittler fest, dass der Angreifer die Protokolle auf dem kompromittierten Server gelöscht hat."
+question: "Welche Maßnahme hätte die Beweise gesichert?"
+options:
+  - { id: a, text: "Protokolle für einen kürzeren Zeitraum aufbewahren" }
+  - { id: b, text: "Protokolle an ein zentrales, geschütztes System wie ein SIEM weiterleiten" }
+  - { id: c, text: "Die Protokollierung deaktivieren, um Speicherplatz zu sparen" }
+  - { id: d, text: "Server täglich neu starten" }
+explanation:
+  correct: "Eine zentrale, geschützte Protokollerfassung hält Aufzeichnungen außerhalb der Reichweite eines Angreifers und ermöglicht eine Korrelation."
+  wrong:
+    a: "Dadurch gehen noch mehr Beweise verloren."
+    c: "Dadurch werden Beweise vollständig verhindert."
+    d: "Neustarts schützen keine Protokolle."

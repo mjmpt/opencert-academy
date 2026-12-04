@@ -1,0 +1,16 @@
+id: az305-q-0019
+exam: az-305
+lang: fr
+scenario: "Une base OLTP de 60 To continue de croître et a besoin d'une mise à l'échelle rapide du stockage et de la capacité de lecture."
+question: "Quel niveau de service convient ?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "Hyperscale" }
+  - { id: c, text: "General Purpose avec une limite de 4 To" }
+  - { id: d, text: "Standard DTU" }
+explanation:
+  correct: "Hyperscale prend en charge les très grandes bases avec une mise à l'échelle rapide et des réplicas en lecture."
+  wrong:
+    a: "Trop petit."
+    c: "Limite de stockage trop basse."
+    d: "Non conçu pour cette taille."

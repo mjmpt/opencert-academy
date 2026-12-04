@@ -1,0 +1,16 @@
+id: ace-q-0051
+exam: gcp-ace
+lang: es
+scenario: "Una aplicación global necesita una base de datos relacional con consistencia fuerte y escala horizontal entre regiones."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Cloud SQL" }
+  - { id: b, text: "Bigtable" }
+  - { id: c, text: "Spanner" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner es una base de datos relacional distribuida globalmente con consistencia fuerte."
+  wrong:
+    a: "Es una base de datos relacional regional."
+    b: "Es NoSQL de columnas anchas."
+    d: "Es una base de datos de documentos."

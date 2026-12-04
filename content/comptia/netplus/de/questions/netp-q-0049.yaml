@@ -1,0 +1,16 @@
+id: netp-q-0049
+exam: netplus
+lang: de
+scenario: "Frames auf einem Trunk kommen im falschen VLAN an, und beide Switches protokollieren entsprechende Fehler."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Unterschiedliche Spanning-Tree-Prioritäten" }
+  - { id: b, text: "Verstöße gegen die Port-Sicherheit" }
+  - { id: c, text: "Eine Abweichung des Native VLAN zwischen beiden Enden des Trunks" }
+  - { id: d, text: "Duplex auf Auto eingestellt" }
+explanation:
+  correct: "Ungetaggte Frames werden in das Native VLAN der jeweiligen Seite gelegt; weichen sie voneinander ab, gelangt Datenverkehr in das falsche VLAN."
+  wrong:
+    a: "Ändert die Root-Bridge, nicht die VLAN-Zugehörigkeit."
+    b: "Andere Protokollmeldung."
+    d: "Normal."

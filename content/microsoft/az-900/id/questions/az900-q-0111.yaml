@@ -1,0 +1,16 @@
+id: az900-q-0111
+exam: az-900
+lang: id
+scenario: "Seorang trainer membandingkan public dan private endpoint."
+question: "Pernyataan manakah yang benar?"
+options:
+  - { id: a, text: "Public endpoint dapat diakses melalui internet; private endpoint menggunakan IP privat di dalam virtual network" }
+  - { id: b, text: "Keduanya hanya dapat diakses dari internet" }
+  - { id: c, text: "Private endpoint hanya untuk VM" }
+  - { id: d, text: "Public endpoint tidak dapat menggunakan HTTPS" }
+explanation:
+  correct: "Private endpoint membawa layanan PaaS ke dalam virtual network Anda dengan alamat IP privat."
+  wrong:
+    b: "Private endpoint tidak demikian."
+    c: "Mereka juga untuk layanan PaaS."
+    d: "Mereka dapat menggunakannya."

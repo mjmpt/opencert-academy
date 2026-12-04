@@ -1,0 +1,16 @@
+id: aif-q-0022
+exam: aif-c01
+lang: zh-hant
+scenario: "一個支援團隊在分類提示中加入五封已標記的範例電子郵件，每一封都附上正確的類別。"
+question: "這是哪一種技術？"
+options:
+  - { id: a, text: "零樣本提示" }
+  - { id: b, text: "少樣本提示" }
+  - { id: c, text: "微調" }
+  - { id: d, text: "思維鏈提示" }
+explanation:
+  correct: "在提示中納入數個範例，就是少樣本提示。"
+  wrong:
+    a: "零樣本提示沒有任何範例。"
+    c: "微調是透過訓練來改變模型權重。"
+    d: "思維鏈提示要求模型逐步推理。"

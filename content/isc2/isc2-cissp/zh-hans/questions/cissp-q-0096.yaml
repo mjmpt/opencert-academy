@@ -1,0 +1,16 @@
+id: cissp-q-0096
+exam: isc2-cissp
+lang: zh-hans
+scenario: "恢复之后，团队修补了被利用的漏洞，并修改了导致该漏洞未被修补的流程。"
+question: "这属于哪一个步骤？"
+options:
+  - { id: a, text: "检测" }
+  - { id: b, text: "报告" }
+  - { id: c, text: "整改（根除）" }
+  - { id: d, text: "缓解" }
+explanation:
+  correct: "整改会消除根本原因，使事件不再重演。"
+  wrong:
+    a: "这一步已经完成。"
+    b: "这是沟通工作，而不是修复问题。"
+    d: "缓解用于限制持续的损害。"

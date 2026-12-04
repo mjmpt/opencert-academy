@@ -1,0 +1,31 @@
+id: a85-q-0049
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access switch LAG to the core stays down. Both sides are configured with LACP passive."
+question: "What fixes it?"
+options:
+  - { id: a, text: "Change the native VLAN" }
+  - { id: b, text: "Disable spanning tree" }
+  - { id: c, text: "Set at least one side to LACP active" }
+  - { id: d, text: "Add more VLANs" }
+answer: [c]
+explanation:
+  correct: "Passive ports only answer; one side must start LACP negotiation."
+  wrong:
+    a: "Unrelated to negotiation."
+    b: "Dangerous and unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation"
+    checked: 2026-11-25
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

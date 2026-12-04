@@ -1,0 +1,16 @@
+id: aif-q-0035
+exam: aif-c01
+lang: es
+scenario: "Un agente de IA puede actualizar el estado de siniestros mediante una API interna. El equipo de seguridad quiere que actúe solo con permisos acotados al usuario que atiende, con credenciales auditables."
+question: "¿Qué capacidad de AWS aborda la identidad del agente y su acceso a herramientas?"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "SageMaker batch transform" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AgentCore Identity administra las identidades y credenciales de los agentes y su acceso a herramientas y servicios."
+  wrong:
+    b: "Translate es un servicio de idiomas."
+    c: "Ejecuta inferencia sin conexión."
+    d: "Artifact entrega documentos de cumplimiento."

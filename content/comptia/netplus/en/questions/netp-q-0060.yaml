@@ -1,0 +1,31 @@
+id: netp-q-0060
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team needs to know which VLANs, subnets and routing paths connect its sites."
+question: "Which document shows this?"
+options:
+  - { id: a, text: "Rack diagram" }
+  - { id: b, text: "Physical cabling diagram" }
+  - { id: c, text: "Logical network diagram" }
+  - { id: d, text: "Asset inventory" }
+answer: [c]
+explanation:
+  correct: "Logical diagrams show VLANs, subnets, routing and traffic flows."
+  wrong:
+    a: "Physical placement in racks."
+    b: "Cables and ports."
+    d: "Lists hardware."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/final
+    title: "NIST SP 800-128"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

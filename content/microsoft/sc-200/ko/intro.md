@@ -1,0 +1,16 @@
+---
+exam: sc-200
+lang: ko
+level: 중급
+summary: "Microsoft Defender XDR 및 Microsoft Sentinel로 보안 운영을 수행하여 위협을 탐지, 조사, 대응 및 헌팅합니다."
+audience: "SC-900 이후 Microsoft 보안 도구를 다루는 SOC 분석가 및 인시던트 대응 담당자를 대상으로 합니다."
+goal: "Microsoft 보안 제품으로 탐지 및 자동화를 구성하고 인시던트에 대응하며 위협을 헌팅할 수 있음을 입증합니다."
+topics: ["Defender XDR 및 Defender for Endpoint 설정과 자동화", "Microsoft Sentinel 데이터, 커넥터 및 보존", "분석 규칙 및 사용자 지정 탐지", "이메일, ID, 클라우드 및 디바이스 전반의 인시던트 대응", "KQL, 노트북 및 데이터 레이크를 사용한 위협 헌팅"]
+origin: ai-draft
+status: draft
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200
+    title: "Exam SC-200 학습 가이드 (Microsoft Learn)"
+    checked: 2026-11-24
+---
+레슨은 학습 가이드의 세 영역을 따릅니다. 각 레슨은 SOC 티켓이나 인시던트에서 시작해 분석가가 사용하는 포털 경로, KQL 쿼리 및 설정을 보여 줍니다. 평가판 테넌트나 고급 헌팅 샘플 데이터에서 쿼리를 직접 실행해 보십시오. Microsoft는 문항 수를 공개하지 않으므로 모의시험에는 추정치가 사용됩니다.

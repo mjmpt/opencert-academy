@@ -1,0 +1,22 @@
+id: clf-q-0011
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa compara el costo total de propiedad de su centro de datos con una estimación de AWS.
+question: >
+  ¿Qué dos costos existen en local pero no aparecen como líneas separadas en una factura de AWS? (Elija dos.)
+options:
+  - { id: a, text: "Energía y refrigeración de la sala de servidores" }
+  - { id: b, text: "Transferencia de datos de salida a internet" }
+  - { id: c, text: "Renovación del hardware cada pocos años" }
+  - { id: d, text: "Almacenamiento usado por GB-mes" }
+  - { id: e, text: "Tiempo de cómputo por segundo u hora" }
+explanation:
+  correct: >
+    La energía, la refrigeración y la compra de hardware son parte de operar un centro de
+    datos. En AWS están incluidos en los precios de los servicios, así que una comparación
+    justa del TCO debe contarlos en el lado local.
+  wrong:
+    b: "La transferencia de salida es uno de los tres factores principales de una factura de AWS."
+    d: "El almacenamiento por GB-mes se cobra en AWS."
+    e: "El tiempo de cómputo se cobra en AWS."

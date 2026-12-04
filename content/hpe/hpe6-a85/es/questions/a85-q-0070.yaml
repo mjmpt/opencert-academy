@@ -1,0 +1,16 @@
+id: a85-q-0070
+exam: hpe6-a85
+lang: es
+scenario: "El problema solo ocurría durante el pico de la tarde. La corrección se aplicó a las 10:00."
+question: "¿Cuándo se puede dar por validada la corrección?"
+options:
+  - { id: a, text: "Inmediatamente, a las 10:01" }
+  - { id: b, text: "Cuando el ingeniero se vaya a casa" }
+  - { id: c, text: "Cuando pase el pico de la tarde sin que aparezca el problema" }
+  - { id: d, text: "Después de cerrar el ticket" }
+explanation:
+  correct: "Hay que validar en las mismas condiciones que causaron el problema."
+  wrong:
+    a: "Aún no se han repetido las condiciones."
+    b: "No es un criterio válido."
+    d: "Orden incorrecto."

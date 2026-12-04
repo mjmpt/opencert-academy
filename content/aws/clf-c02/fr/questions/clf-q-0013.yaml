@@ -1,0 +1,17 @@
+id: clf-q-0013
+exam: clf-c02
+lang: fr
+scenario: "Une jeune entreprise héberge son application web sur des instances Amazon EC2."
+question: "Quelles deux tâches relèvent de la responsabilité de la jeune entreprise dans le modèle de responsabilité partagée d'AWS ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Appliquer les correctifs du système d'exploitation invité" }
+  - { id: b, text: "Remplacer les disques défaillants de l'hôte physique" }
+  - { id: c, text: "Configurer les règles des groupes de sécurité" }
+  - { id: d, text: "Contrôler l'accès physique au centre de données" }
+  - { id: e, text: "Maintenir l'hyperviseur" }
+explanation:
+  correct: "Avec EC2, le client gère le système d'exploitation invité et ses correctifs, et configure l'accès réseau avec des groupes de sécurité. C'est la sécurité dans le cloud."
+  wrong:
+    b: "Le matériel physique relève de la sécurité du cloud, dont AWS se charge."
+    d: "La sécurité physique du centre de données est du ressort d'AWS."
+    e: "L'hyperviseur relève de la part d'AWS dans le modèle."

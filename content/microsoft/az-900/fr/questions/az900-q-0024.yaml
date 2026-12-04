@@ -1,0 +1,19 @@
+id: az900-q-0024
+exam: az-900
+lang: fr
+scenario: >
+  Une nouvelle équipe commerciale de 15 personnes a besoin d'e-mails, de calendriers et de réunions vidéo dès la semaine prochaine. L'entreprise ne dispose d'aucun personnel informatique pour installer ou maintenir des serveurs.
+question: >
+  Quel type de service cloud convient le mieux ?
+options:
+  - { id: a, text: "Infrastructure en tant que service (IaaS)" }
+  - { id: b, text: "Plateforme en tant que service (PaaS)" }
+  - { id: c, text: "Logiciel en tant que service (SaaS)" }
+  - { id: d, text: "Un cloud privé" }
+explanation:
+  correct: >
+    Le modèle SaaS fournit une application prête à l'emploi, telle que les e-mails et les réunions Microsoft 365, à laquelle les utilisateurs se connectent. Le fournisseur gère tout le reste.
+  wrong:
+    a: Le modèle IaaS signifierait l'installation et la correction de serveurs de messagerie sur des machines virtuelles, ce que l'équipe ne peut pas faire.
+    b: Le modèle PaaS est destiné à l'exécution de votre propre code sur une plateforme gérée, et non à l'achat d'un service de messagerie prêt à l'emploi.
+    d: Un cloud privé est un modèle de déploiement, et il nécessiterait le plus de gestion interne.

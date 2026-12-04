@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: pt-br
+scenario: "Um funcionário tenta enviar por e-mail uma planilha com números de cartão de crédito para um endereço pessoal."
+question: "Qual recurso pode bloquear isso e mostrar uma dica de política ao usuário?"
+options:
+  - { id: a, text: "Políticas de retenção" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Políticas de prevenção contra perda de dados (DLP)" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "As políticas de DLP detectam informações sensíveis e podem bloquear, avisar com dicas de política ou permitir exceção com justificativa."
+  wrong:
+    a: "Controlam o ciclo de vida."
+    b: "Detecta ameaças depois do fato."
+    d: "Mostra onde estão os dados."

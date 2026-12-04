@@ -1,0 +1,31 @@
+id: a85-q-0053
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team needs to know which users consumed internet bandwidth on Thursday afternoon."
+question: "Which data source answers this?"
+options:
+  - { id: a, text: "Syslog" }
+  - { id: b, text: "SNMP interface counters" }
+  - { id: c, text: "Flow export such as IPFIX" }
+  - { id: d, text: "LLDP" }
+answer: [c]
+explanation:
+  correct: "Flow records show source, destination and bytes per conversation."
+  wrong:
+    a: "Events, not traffic volumes per conversation."
+    b: "Totals per interface, not per conversation."
+    d: "Neighbour discovery."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IETF)"
+    checked: 2026-11-25
+    expect: ["IP Flow Information Export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

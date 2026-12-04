@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: it
+scenario: "I dati di sicurezza di firewall, AWS, Microsoft 365 e server on-premises devono essere raccolti in un unico punto per la correlazione e il threat hunting."
+question: "Quale funzionalità di Sentinel acquisisce questi dati?"
+options:
+  - { id: a, text: "Playbook" }
+  - { id: b, text: "Cartelle di lavoro" }
+  - { id: c, text: "Connettori dati" }
+  - { id: d, text: "Criteri di conservazione" }
+explanation:
+  correct: "I connettori dati acquisiscono i dati da fonti Microsoft e di terze parti in Sentinel."
+  wrong:
+    a: "Rispondono agli incidenti."
+    b: "Visualizzano i dati."
+    d: "Ciclo di vita dei dati di Purview."

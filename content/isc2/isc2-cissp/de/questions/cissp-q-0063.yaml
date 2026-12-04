@@ -1,0 +1,16 @@
+id: cissp-q-0063
+exam: isc2-cissp
+lang: de
+scenario: "Ein externer Mitarbeiter hat das Unternehmen vor einem Monat verlassen. Sein VPN-Konto wurde deaktiviert, aber sein Ausweis öffnet noch immer das Gebäude."
+question: "Was ist die BESTE langfristige Lösung?"
+options:
+  - { id: a, text: "Den Sicherheitsdienst bitten, sich ehemalige Externe zu merken" }
+  - { id: b, text: "Physische und logische Zugriffe über einen einzigen Identitätslebenszyklus steuern, der mit den HR-Daten verknüpft ist" }
+  - { id: c, text: "Alle Türschlösser monatlich austauschen" }
+  - { id: d, text: "Ausweise nur einmal im Jahr deaktivieren" }
+explanation:
+  correct: "Die Zusammenführung physischer und logischer Zugriffe in einem einheitlichen Joiner-Mover-Leaver-Prozess entzieht alle Zugriffsrechte gemeinsam."
+  wrong:
+    a: "Nicht zuverlässig."
+    c: "Kostspielig und behebt den Prozess nicht."
+    d: "Hinterlässt lange Sicherheitslücken."

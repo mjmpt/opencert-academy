@@ -1,0 +1,16 @@
+id: cissp-q-0097
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen richtet einen Köder-Server mit gefälschten Daten ein, um Angreifer zu erkennen. Die Rechtsabteilung fragt nach dem Risiko."
+question: "Welche Vorgehensweise ist zulässig?"
+options:
+  - { id: a, text: "Personen aktiv zum Einbruch verleiten" }
+  - { id: b, text: "Den Köder bereitstellen und überwachen, wer ihn angreift" }
+  - { id: c, text: "Echte Kundendaten darauf speichern" }
+  - { id: d, text: "Die Systeme der Angreifer zurückhacken" }
+explanation:
+  correct: "Honeypots, die passiv ein Ziel anbieten (Enticement), sind grundsätzlich zulässig; zu einer Straftat anzustiften (Entrapment) dagegen nicht."
+  wrong:
+    a: "Das ist unzulässige Tatprovokation (Entrapment)."
+    c: "Schafft ein reales Datenrisiko."
+    d: "In der Regel illegal."

@@ -1,0 +1,16 @@
+id: cissp-q-0143
+exam: isc2-cissp
+lang: de
+scenario: "Eine Ausweiskarten-Türsteuerung verliert den Strom. Das Designteam muss entscheiden, ob die Türen verriegelt bleiben oder freigegeben werden. Die Türen liegen auf einem Fluchtweg."
+question: "Welches Prinzip sollte hier Vorrang haben?"
+options:
+  - { id: a, text: "Fail Secure, weil Sicherheit an erster Stelle steht" }
+  - { id: b, text: "Defense in Depth" }
+  - { id: c, text: "Fail Safe, damit Personen das Gebäude verlassen können" }
+  - { id: d, text: "Minimalprinzip (Least Privilege)" }
+explanation:
+  correct: "Die Sicherheit von Menschenleben hat stets Vorrang. Fluchtwege schalten Fail Safe (offen), während Türen zu einem Serverraum Fail Secure schalten können, sofern sie keine Fluchtwege sind."
+  wrong:
+    a: "Menschenleben gehen auf Fluchtwegen vor."
+    b: "Nicht das entscheidende Prinzip."
+    d: "Betrifft nicht das Ausfallverhalten von Türen."

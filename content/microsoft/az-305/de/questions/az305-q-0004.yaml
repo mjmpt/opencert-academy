@@ -1,0 +1,16 @@
+id: az305-q-0004
+exam: az-305
+lang: de
+scenario: "Die Aufnahmekosten ausführlicher Firewall-Protokolle sind hoch. Analysten brauchen volle Details für 7 Tage und danach nur Zusammenfassungen."
+question: "Welches Design senkt die Kosten und behält die benötigten Daten?"
+options:
+  - { id: a, text: "Firewall-Protokolle deaktivieren" }
+  - { id: b, text: "Alles ein Jahr lang in Analytics-Tabellen senden" }
+  - { id: c, text: "Transformationen von Datensammlungsregeln verwenden, um nicht benötigte Spalten zu entfernen, und für ausführliche Daten einen günstigeren Tabellenplan nutzen, während Zusammenfassungen länger aufbewahrt werden" }
+  - { id: d, text: "Metriken statt Protokolle verwenden" }
+explanation:
+  correct: "Transformationen filtern die Daten bei der Aufnahme. Günstigere Tabellenpläne senken den Preis für umfangreiche Protokolle, die selten abgefragt werden."
+  wrong:
+    a: "Sicherheitsdaten gehen verloren."
+    b: "Die höchsten Kosten."
+    d: "Metriken haben keine Details pro Datenfluss."

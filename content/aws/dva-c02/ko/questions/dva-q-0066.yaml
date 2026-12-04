@@ -1,0 +1,16 @@
+id: dva-q-0066
+exam: dva-c02
+lang: ko
+scenario: "마케팅 캠페인 중 REST API의 클라이언트들이 갑자기 429 응답을 받기 시작했습니다."
+question: "이 응답은 무엇을 의미합니까?"
+options:
+  - { id: a, text: "요청이 계정, 스테이지, 메서드 또는 사용량 계획의 제한(throttling) 한도를 초과했다" }
+  - { id: b, text: "Lambda 함수가 예외를 던졌다" }
+  - { id: c, text: "호출자에게 IAM 권한이 없다" }
+  - { id: d, text: "해당 경로가 존재하지 않는다" }
+explanation:
+  correct: "API Gateway는 요청 속도나 버스트 한도를 넘으면 429 Too Many Requests를 반환합니다."
+  wrong:
+    b: "이 경우에는 보통 5xx가 반환됩니다."
+    c: "이 경우에는 403이 반환됩니다."
+    d: "이 경우에는 404 또는 403이 반환됩니다."

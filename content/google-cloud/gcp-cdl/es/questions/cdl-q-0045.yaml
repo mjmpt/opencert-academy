@@ -1,0 +1,16 @@
+id: cdl-q-0045
+exam: gcp-cdl
+lang: es
+scenario: "Un minorista retrasa su programa de nube tres años mientras sus competidores lanzan personalización basada en IA y apps de entrega el mismo día."
+question: "¿Cuál es el principal riesgo de negocio de no adoptar la nube en este caso?"
+options:
+  - { id: a, text: "Perder competitividad y agilidad porque los rivales lanzan nuevos servicios más rápido" }
+  - { id: b, text: "No poder usar el correo electrónico" }
+  - { id: c, text: "Perder automáticamente todos los datos de las instalaciones propias" }
+  - { id: d, text: "Pagar facturas de nube más altas" }
+explanation:
+  correct: "El riesgo de no moverse es quedarse atrás frente a competidores que aprovechan la velocidad, la escala, los datos y la IA de la nube."
+  wrong:
+    b: "El correo funciona sin un programa de nube."
+    c: "Quedarse en las instalaciones propias no borra los datos."
+    d: "El minorista no usa la nube, así que no tiene factura de nube."

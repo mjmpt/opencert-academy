@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: pt-br
+scenario: "Uma camada web em VMs do Azure precisa continuar em execução se um datacenter inteiro da região falhar."
+question: "Qual opção oferece isso?"
+options:
+  - { id: a, text: "Um conjunto de disponibilidade" }
+  - { id: b, text: "Um tamanho de VM maior" }
+  - { id: c, text: "Uma VM única com Premium SSD" }
+  - { id: d, text: "Implantar as VMs em zonas de disponibilidade" }
+explanation:
+  correct: "As zonas de disponibilidade são datacenters fisicamente separados dentro de uma região."
+  wrong:
+    a: "Protege dentro de um único datacenter."
+    b: "Não há redundância."
+    c: "Instância única."

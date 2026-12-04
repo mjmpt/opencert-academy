@@ -1,0 +1,31 @@
+id: ccna-q-0030
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backup static default route via LTE should be used only when the primary static default via fiber is gone."
+question: "Which command creates the backup?"
+options:
+  - { id: a, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1" }
+  - { id: b, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1 0" }
+  - { id: c, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1 5" }
+  - { id: d, text: "ip default-gateway 198.51.100.1" }
+answer: [c]
+explanation:
+  correct: "A floating static route has a higher administrative distance than the primary (static default is 1), so it is installed only when the primary disappears."
+  wrong:
+    a: "Same AD as the primary, so it would load-balance."
+    b: "AD 0 is not valid for this purpose and would not float."
+    d: "That is for devices with routing disabled."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (IETF)"
+    checked: 2026-11-22
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

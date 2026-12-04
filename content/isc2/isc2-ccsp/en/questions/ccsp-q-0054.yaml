@@ -1,0 +1,31 @@
+id: ccsp-q-0054
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A US federal agency requires that encryption used by a cloud service runs in validated cryptographic modules."
+question: "Which evidence should the agency ask for?"
+options:
+  - { id: a, text: "FIPS 140 validation certificates from the Cryptographic Module Validation Program" }
+  - { id: b, text: "A SOC 2 Type 1 report" }
+  - { id: c, text: "The provider's ISO 9001 certificate" }
+  - { id: d, text: "A CSA STAR self-assessment" }
+answer: [a]
+explanation:
+  correct: "NIST's CMVP validates cryptographic modules against FIPS 140; certificates are listed publicly."
+  wrong:
+    b: "Covers control design, not module validation."
+    c: "Quality management, not cryptography."
+    d: "Self-declared, not module validation."
+sources:
+  - url: https://csrc.nist.gov/projects/cryptographic-module-validation-program
+    title: "NIST Cryptographic Module Validation Program"
+    checked: 2026-11-24
+    expect: ["cryptographic module validation program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

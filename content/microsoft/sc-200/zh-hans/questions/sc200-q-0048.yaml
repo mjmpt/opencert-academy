@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: zh-hans
+scenario: "攻击者使用窃取的应用令牌调用 Microsoft Graph 并读取了多名用户的邮件。分析师需要每一条 Graph API 请求的记录。"
+question: "应启用并查询什么？"
+options:
+  - { id: a, text: "Sentinel 工作簿" }
+  - { id: b, text: "通过诊断设置发送到 Log Analytics 工作区的 Microsoft Graph 活动日志" }
+  - { id: c, text: "Windows 事件转发（Windows Event Forwarding）" }
+  - { id: d, text: "仅 Audit (Standard)" }
+explanation:
+  correct: "Graph 活动日志记录发往 Microsoft Graph 的 HTTP 请求，并通过 Entra 诊断设置导出。"
+  wrong:
+    a: "不会记录 API 请求。"
+    c: "收集的是 Windows 事件。"
+    d: "不会记录每一条 Graph API 请求。"

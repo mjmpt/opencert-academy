@@ -1,0 +1,31 @@
+id: cc-q-0086
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "\"Percentage of laptops with full-disk encryption\" is reported each month."
+question: "Which type of measure is this?"
+options:
+  - { id: a, text: "Impact measure" }
+  - { id: b, text: "Efficiency measure" }
+  - { id: c, text: "Implementation measure" }
+  - { id: d, text: "Risk appetite" }
+answer: [c]
+explanation:
+  correct: "Implementation measures show whether a control is in place."
+  wrong:
+    a: "Business effect."
+    b: "Cost vs output."
+    d: "A leadership statement."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+    title: "SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)"
+    checked: 2026-11-24
+    expect: ["measurement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

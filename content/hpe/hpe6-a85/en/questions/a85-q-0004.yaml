@@ -1,0 +1,31 @@
+id: a85-q-0004
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The HLD requires 802.1X but does not say what happens when the RADIUS servers are unreachable."
+question: "What should the implementer do?"
+options:
+  - { id: a, text: "Choose fail-open silently" }
+  - { id: b, text: "Choose fail-closed silently" }
+  - { id: c, text: "Raise it as an open question for the architect before the LLD" }
+  - { id: d, text: "Disable 802.1X" }
+answer: [c]
+explanation:
+  correct: "Gaps in the HLD are clarified with the architect, not guessed."
+  wrong:
+    a: "A design decision should not be guessed."
+    b: "Same problem."
+    d: "That ignores the design."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1X/7345/
+    title: "IEEE 802.1X"
+    checked: 2026-11-22
+    expect: ["Port-Based Network Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

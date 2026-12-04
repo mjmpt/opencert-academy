@@ -1,0 +1,16 @@
+id: az305-q-0016
+exam: az-305
+lang: es
+scenario: "Una empresa migra bases de datos de SQL Server que usan trabajos de SQL Agent, consultas entre bases de datos y servidores vinculados, y quiere PaaS."
+question: "¿Qué destino es el más adecuado?"
+options:
+  - { id: a, text: "Bases de datos individuales de Azure SQL Database" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+explanation:
+  correct: "SQL Managed Instance ofrece una compatibilidad casi total con SQL Server como servicio administrado, incluidos SQL Agent y las consultas entre bases de datos."
+  wrong:
+    a: "No incluye SQL Agent ni las consultas entre bases de datos."
+    b: "No es SQL Server relacional."
+    d: "Es un motor distinto."

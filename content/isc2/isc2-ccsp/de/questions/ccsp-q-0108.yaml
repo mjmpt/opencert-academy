@@ -1,0 +1,16 @@
+id: ccsp-q-0108
+exam: isc2-ccsp
+lang: de
+scenario: "Der Code erstellt SQL-Anweisungen, indem Benutzereingaben zu Zeichenketten zusammengefügt werden."
+question: "Welche Maßnahme zur sicheren Programmierung ist am besten?"
+options:
+  - { id: a, text: "Nur Fehlermeldungen ausblenden" }
+  - { id: b, text: "Parametrisierte Abfragen verwenden" }
+  - { id: c, text: "Die Datenbank hinter ein CDN stellen" }
+  - { id: d, text: "Die Datenbank verschlüsseln" }
+explanation:
+  correct: "Parametrisierte Abfragen halten Daten von Code getrennt und verhindern so SQL-Injection."
+  wrong:
+    a: "Die Schwachstelle bleibt bestehen."
+    c: "Nicht relevant."
+    d: "Verhindert keine Injection."

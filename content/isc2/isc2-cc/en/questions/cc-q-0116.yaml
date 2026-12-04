@@ -1,0 +1,31 @@
+id: cc-q-0116
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tool blocks an email containing card numbers from being sent to an external address."
+question: "What is this tool?"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "Data loss prevention (DLP)" }
+answer: [d]
+explanation:
+  correct: "DLP detects and blocks sensitive data leaving."
+  wrong:
+    a: "Network intrusion alerts."
+    b: "Log correlation."
+    c: "Encrypted tunnel."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/data_loss_prevention
+    title: "Data loss prevention (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["data loss prevention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0054
+exam: sc-200
+lang: zh-hant
+scenario: "某台裝置遭到入侵後，分析師想查看攻擊者能從該裝置觸及哪些其他裝置、帳號與資源。"
+question: "哪項功能可以顯示這些資訊？"
+options:
+  - { id: a, text: "Sentinel 監看清單" }
+  - { id: b, text: "裝置時間軸 (Device timeline)" }
+  - { id: c, text: "顯示爆炸半徑的搜捕圖表" }
+  - { id: d, text: "Secure Score 歷程記錄" }
+explanation:
+  correct: "搜捕圖表可視覺化實體關聯性與路徑，包含從已遭入侵資產向外延伸的爆炸半徑。"
+  wrong:
+    a: "用於存放參考資料。"
+    b: "僅顯示單一裝置上的事件。"
+    d: "顯示安全性態勢趨勢。"

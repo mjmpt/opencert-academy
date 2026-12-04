@@ -1,0 +1,16 @@
+id: ace-q-0042
+exam: gcp-ace
+lang: es
+scenario: "Los administradores comparten un archivo de clave de cuenta de servicio para ejecutar Terraform en producción."
+question: "¿Cuál es el mejor enfoque?"
+options:
+  - { id: a, text: "Dar a cada administrador su propia clave" }
+  - { id: b, text: "Dar a los administradores permiso para suplantar la cuenta de servicio de Terraform y usar credenciales de corta duración" }
+  - { id: c, text: "Ejecutar Terraform con el rol Owner permanente en la cuenta de cada persona" }
+  - { id: d, text: "Guardar la clave en Cloud Storage" }
+explanation:
+  correct: "La suplantación emite tokens de corta duración y es auditable, lo que elimina la necesidad de archivos de clave."
+  wrong:
+    a: "Más claves, más riesgo."
+    c: "Acceso permanente excesivo."
+    d: "Sigue siendo una clave compartida de larga duración."

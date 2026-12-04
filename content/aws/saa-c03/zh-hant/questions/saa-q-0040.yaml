@@ -1,0 +1,16 @@
+id: saa-q-0040
+exam: saa-c03
+lang: zh-hant
+scenario: "一個每日夜間執行的批次作業可以中斷並從檢查點（checkpoints）重新啟動。該公司希望獲得最低的運算成本。"
+question: "哪一種購買選項符合需求？"
+options:
+  - { id: a, text: "隨需執行個體（On-Demand Instances）" }
+  - { id: b, text: "專屬主機（Dedicated Hosts）" }
+  - { id: c, text: "Spot 執行個體（Spot Instances）" }
+  - { id: d, text: "為尖峰容量購買三年期預留執行個體（Reserved Instance）" }
+explanation:
+  correct: "Spot 執行個體為可中斷且具彈性的工作負載提供大幅折扣；檢查點機制可妥善處理中斷情況。"
+  wrong:
+    a: "沒有折扣優惠。"
+    b: "成本最高；適用於軟體授權合規需求。"
+    d: "為僅在夜間執行的作業簽訂長期承諾會浪費資金。"

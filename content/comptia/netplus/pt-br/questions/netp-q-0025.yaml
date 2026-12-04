@@ -1,0 +1,16 @@
+id: netp-q-0025
+exam: netplus
+lang: pt-br
+scenario: "Um data center usa um projeto em que cada switch leaf se conecta a todos os switches spine."
+question: "Qual arquitetura é esta?"
+options:
+  - { id: a, text: "Spine e leaf" }
+  - { id: b, text: "Três camadas: núcleo, distribuição e acesso" }
+  - { id: c, text: "Barramento" }
+  - { id: d, text: "Anel" }
+explanation:
+  correct: "No spine e leaf, cada leaf se conecta a todos os spines, o que dá latência previsível no tráfego leste-oeste."
+  wrong:
+    b: "É hierárquica, não uma malha completa de leaf para spine."
+    c: "Meio compartilhado legado."
+    d: "Os dispositivos se conectam em um laço."

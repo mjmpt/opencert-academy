@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: zh-hans
+scenario: "一个智能体必须根据一组保修 PDF 文档回答问题。"
+question: "哪个内置工具合适？"
+options:
+  - { id: a, text: "仅 Code interpreter" }
+  - { id: b, text: "文本转语音" }
+  - { id: c, text: "图像生成" }
+  - { id: d, text: "对上传文档进行 File search" }
+explanation:
+  correct: "File search 让智能体从上传的文档中检索相关段落，为回答提供依据。"
+  wrong:
+    a: "运行代码，而不是搜索文档。"
+    b: "生成音频。"
+    c: "创建图像。"

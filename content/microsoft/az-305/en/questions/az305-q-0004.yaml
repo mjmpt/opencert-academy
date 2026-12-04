@@ -1,0 +1,31 @@
+id: az305-q-0004
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Ingestion cost of verbose firewall logs is high. Analysts need full detail for 7 days and only summaries afterward."
+question: "Which design lowers cost while keeping the needed data?"
+options:
+  - { id: a, text: "Disable firewall logs" }
+  - { id: b, text: "Send everything to Analytics tables for one year" }
+  - { id: c, text: "Use data collection rule transformations to drop unneeded columns and a cheaper table plan for verbose data, with summaries kept longer" }
+  - { id: d, text: "Use metrics instead of logs" }
+answer: [c]
+explanation:
+  correct: "Transformations filter data at ingestion, and lower-cost table plans reduce the price of high-volume logs that are rarely queried."
+  wrong:
+    a: "Loses security data."
+    b: "Highest cost."
+    d: "Metrics lack per-flow detail."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-transformations
+    title: "Data collection transformations in Azure Monitor (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["transformation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

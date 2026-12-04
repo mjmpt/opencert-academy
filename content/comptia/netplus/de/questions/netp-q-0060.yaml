@@ -1,0 +1,16 @@
+id: netp-q-0060
+exam: netplus
+lang: de
+scenario: "Ein Team muss wissen, welche VLANs, Subnetze und Routing-Pfade seine Standorte verbinden."
+question: "Welches Dokument zeigt dies?"
+options:
+  - { id: a, text: "Rack-Diagramm" }
+  - { id: b, text: "Physisches Verkabelungsdiagramm" }
+  - { id: c, text: "Logisches Netzwerkdiagramm" }
+  - { id: d, text: "Asset-Inventar" }
+explanation:
+  correct: "Logische Diagramme zeigen VLANs, Subnetze, Routing und Datenflüsse."
+  wrong:
+    a: "Physische Platzierung in Racks."
+    b: "Kabel und Ports."
+    d: "Listet Hardware auf."

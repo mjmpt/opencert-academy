@@ -1,0 +1,16 @@
+id: ccsp-q-0104
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Projektmanager fragt, wann Sicherheitsanforderungen für eine neue Cloud-Anwendung definiert werden sollten."
+question: "Was ist die beste Antwort?"
+options:
+  - { id: a, text: "Nach der Bereitstellung" }
+  - { id: b, text: "Während der Anforderungs- und Designphase, vor der Programmierung" }
+  - { id: c, text: "In der letzten Testwoche" }
+  - { id: d, text: "Nur wenn ein Prüfer danach fragt" }
+explanation:
+  correct: "Anforderungen frühzeitig festzulegen ist günstiger und ein Grundgedanke des sicheren SDLC."
+  wrong:
+    a: "Korrekturen sind dann am teuersten."
+    c: "Spät, mit kostspieliger Nacharbeit."
+    d: "Rein reaktiv."

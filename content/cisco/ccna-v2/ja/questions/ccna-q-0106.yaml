@@ -1,0 +1,16 @@
+id: ccna-q-0106
+exam: ccna-v2
+lang: ja
+scenario: "サイト間トンネルは、2 つのゲートウェイの間の経路上で NAT を行う機器を通過しなければなりません。"
+question: "この設計では使用できない IPsec プロトコルはどれですか？"
+options:
+  - { id: a, text: "NAT トラバーサル付きの ESP" }
+  - { id: b, text: "AH" }
+  - { id: c, text: "IKEv2" }
+  - { id: d, text: "AES 暗号化" }
+explanation:
+  correct: "AH は IP ヘッダーのフィールドを認証するため、NAT がアドレスを変更すると、その完全性チェックが壊れます。"
+  wrong:
+    a: "ESP は UDP 4500 を使う NAT トラバーサルで動作します。"
+    c: "IKE は NAT トラバーサルで動作します。"
+    d: "これはアルゴリズムであり、NAT を壊すプロトコルの選択ではありません。"

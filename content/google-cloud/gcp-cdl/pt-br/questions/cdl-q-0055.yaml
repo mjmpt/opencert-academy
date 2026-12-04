@@ -1,0 +1,16 @@
+id: cdl-q-0055
+exam: gcp-cdl
+lang: pt-br
+scenario: "Cada gerente de cidade define \"passageiro ativo\" de um jeito nas suas planilhas, e os números nunca batem."
+question: "Como o Looker ajuda a resolver isso?"
+options:
+  - { id: a, text: "Ele guarda todos os eventos brutos em um data lake" }
+  - { id: b, text: "Ele substitui o BigQuery como banco de dados" }
+  - { id: c, text: "Ele elimina a necessidade de qualquer definição de dados" }
+  - { id: d, text: "Ele define as métricas uma vez em um modelo semântico LookML que os relatórios de todos reutilizam" }
+explanation:
+  correct: "A camada semântica do Looker, escrita em LookML, dá a todos as mesmas definições de métricas governadas para análise self-service."
+  wrong:
+    a: "O Looker é BI, não uma camada de armazenamento."
+    b: "O Looker consulta os dados onde estão."
+    c: "O Looker depende de definições compartilhadas."

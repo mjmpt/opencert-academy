@@ -1,0 +1,31 @@
+id: netp-q-0040
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two companies exchange routes between their own autonomous systems on the internet."
+question: "Which protocol is used?"
+options:
+  - { id: a, text: "RIP" }
+  - { id: b, text: "OSPF" }
+  - { id: c, text: "EIGRP" }
+  - { id: d, text: "BGP" }
+answer: [d]
+explanation:
+  correct: "BGP is the exterior gateway protocol that exchanges routes between autonomous systems."
+  wrong:
+    a: "Small internal networks."
+    b: "Interior gateway protocol."
+    c: "Interior protocol."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, Border Gateway Protocol 4"
+    checked: 2026-11-24
+    expect: ["autonomous system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

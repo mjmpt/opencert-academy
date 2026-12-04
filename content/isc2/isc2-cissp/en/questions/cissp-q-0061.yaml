@@ -1,0 +1,31 @@
+id: cissp-q-0061
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two offices need an encrypted tunnel that protects entire IP packets between their gateways."
+question: "Which IPsec configuration fits?"
+options:
+  - { id: a, text: "ESP in tunnel mode" }
+  - { id: b, text: "AH in transport mode" }
+  - { id: c, text: "AH in tunnel mode" }
+  - { id: d, text: "ESP in transport mode only between two laptops" }
+answer: [a]
+explanation:
+  correct: "ESP provides confidentiality and integrity; tunnel mode wraps the whole packet between gateways."
+  wrong:
+    b: "AH gives no confidentiality."
+    c: "Still no confidentiality."
+    d: "Transport mode protects the payload host to host."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+    title: "SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)"
+    checked: 2026-11-23
+    expect: ["ipsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

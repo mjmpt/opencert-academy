@@ -1,0 +1,31 @@
+id: jn-q-0011
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to replace the whole configuration with a file stored on the device."
+question: "Which load option does this?"
+options:
+  - { id: a, text: "load merge" }
+  - { id: b, text: "load set" }
+  - { id: c, text: "load override" }
+  - { id: d, text: "load factory-default" }
+answer: [c]
+explanation:
+  correct: "load override discards the current candidate and replaces it with the file's contents."
+  wrong:
+    a: "Merge combines the file with the existing configuration."
+    b: "Load set applies set commands from a file."
+    d: "That loads the factory-default configuration."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-config-files-loading.html
+    title: "Load configuration files (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["load override"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

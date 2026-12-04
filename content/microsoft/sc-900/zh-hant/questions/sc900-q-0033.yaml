@@ -1,0 +1,16 @@
+id: sc900-q-0033
+exam: sc-900
+lang: zh-hant
+scenario: "一封網路釣魚郵件、一次可疑的雲端登入，以及筆電上的一個惡意程序，都屬於同一次攻擊。"
+question: "Microsoft Defender XDR 會如何處理這些訊號？"
+options:
+  - { id: a, text: "在不同入口網站中分別保留為獨立警示" }
+  - { id: b, text: "將它們關聯成單一事件，並呈現完整的攻擊經過" }
+  - { id: c, text: "刪除低嚴重性的警示" }
+  - { id: d, text: "轉換為敏感度標籤" }
+explanation:
+  correct: "Defender XDR 會將電子郵件、身分、端點與應用程式的訊號關聯成事件，並支援自動化回應。"
+  wrong:
+    a: "XDR 的作用正是將它們關聯起來。"
+    c: "這不是它的用途。"
+    d: "這些與標籤無關。"

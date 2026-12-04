@@ -1,0 +1,31 @@
+id: cbr-q-0014
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A flaw in a hypervisor lets code in a guest virtual machine take over the host and other guests."
+question: "Which CVSS v3.1 metric captures that the impact crosses into other components?"
+options:
+  - { id: a, text: "Attack complexity" }
+  - { id: b, text: "User interaction" }
+  - { id: c, text: "Scope (changed)" }
+  - { id: d, text: "Privileges required" }
+answer: [c]
+explanation:
+  correct: "Scope changed means the impact reaches components beyond the vulnerable one, such as a VM escape. CVSS v4.0 expresses this with subsequent system impact metrics."
+  wrong:
+    a: "That describes conditions needed for the attack."
+    b: "That describes whether a user must act."
+    d: "That describes the rights needed before the attack."
+sources:
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-11-23
+    expect: ["common vulnerability scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

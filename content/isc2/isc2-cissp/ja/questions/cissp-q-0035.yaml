@@ -1,0 +1,16 @@
+id: cissp-q-0035
+exam: isc2-cissp
+lang: ja
+scenario: "ある企業が管理策ベースラインを採用し、自社が保有していない無線ネットワークに関する管理策を削除しました。"
+question: "このステップは何と呼ばれますか。"
+options:
+  - { id: a, text: "テーラリング（Tailoring）" }
+  - { id: b, text: "スコーピング（Scoping）" }
+  - { id: c, text: "ハードニング（Hardening）" }
+  - { id: d, text: "認定（Accreditation）" }
+explanation:
+  correct: "スコーピングはどのベースライン管理策が適用されるかを決定し、その後のテーラリングで残った管理策を調整します。"
+  wrong:
+    a: "テーラリングは適用対象となる管理策を調整する作業です。"
+    c: "ハードニングはシステムを構成する作業です。"
+    d: "認定は正式なリスク受容です。"

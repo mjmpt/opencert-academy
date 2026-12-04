@@ -1,0 +1,16 @@
+id: az900-q-0092
+exam: az-900
+lang: zh-hant
+scenario: "某學生詢問支援區域的 Azure 區域具備多少個可用性區域。"
+question: "正確答案是什麼？"
+options:
+  - { id: a, text: "最少三個" }
+  - { id: b, text: "剛好一個" }
+  - { id: c, text: "剛好兩個" }
+  - { id: d, text: "永遠是十個" }
+explanation:
+  correct: "支援區域的區域至少具備三個獨立的可用性區域。"
+  wrong:
+    b: "這樣就沒有區域備援能力。"
+    c: "數量太少。"
+    d: "沒有這項規定。"

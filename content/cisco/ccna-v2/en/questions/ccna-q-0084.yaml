@@ -1,0 +1,31 @@
+id: ccna-q-0084
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer needs the management IP address and software version of a directly connected Cisco switch."
+question: "Which command shows them?"
+options:
+  - { id: a, text: "show cdp neighbors" }
+  - { id: b, text: "show interfaces status" }
+  - { id: c, text: "show cdp neighbors detail" }
+  - { id: d, text: "show mac address-table" }
+answer: [c]
+explanation:
+  correct: "The detail output lists each neighbor's addresses, platform, capabilities and software version."
+  wrong:
+    a: "The brief list does not include addresses and versions."
+    b: "Local port status only."
+    d: "MAC addresses only."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, Station and Media Access Control Connectivity Discovery"
+    checked: 2026-11-25
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

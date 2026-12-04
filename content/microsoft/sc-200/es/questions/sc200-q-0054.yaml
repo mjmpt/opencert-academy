@@ -1,0 +1,16 @@
+id: sc200-q-0054
+exam: sc-200
+lang: es
+scenario: "Después de que un dispositivo se compromete, el analista quiere ver qué otros dispositivos, cuentas y recursos podría alcanzar un atacante desde él."
+question: "¿Qué capacidad muestra esto?"
+options:
+  - { id: a, text: "Una watchlist de Sentinel" }
+  - { id: b, text: "Línea de tiempo del dispositivo" }
+  - { id: c, text: "Un grafo de hunting que muestra el radio de impacto" }
+  - { id: d, text: "Historial de Secure Score" }
+explanation:
+  correct: "Los grafos de hunting visualizan las relaciones y rutas entre entidades, incluido el radio de impacto desde un activo comprometido."
+  wrong:
+    a: "Datos de referencia."
+    b: "Eventos de un solo dispositivo."
+    d: "Tendencia de postura."

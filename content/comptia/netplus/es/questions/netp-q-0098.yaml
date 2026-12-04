@@ -1,0 +1,16 @@
+id: netp-q-0098
+exam: netplus
+lang: es
+scenario: "Se aplicó una solución y los usuarios confirman que el servicio funciona."
+question: "¿Qué falta para completar la metodología?"
+options:
+  - { id: a, text: "Implementar medidas preventivas si aplica, y luego documentar los hallazgos, las acciones y los resultados" }
+  - { id: b, text: "Nada" }
+  - { id: c, text: "Volver a empezar desde el primer paso" }
+  - { id: d, text: "Escalar al fabricante" }
+explanation:
+  correct: "Verificar, prevenir la recurrencia cuando sea posible y documentar."
+  wrong:
+    b: "La documentación es obligatoria."
+    c: "No hace falta."
+    d: "Solo si el problema no se resuelve."

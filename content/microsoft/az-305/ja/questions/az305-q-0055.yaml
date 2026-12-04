@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: ja
+scenario: "部門のファイル共有を、利用者が使い続けたまま Azure に移す必要があり、移行のための単一の切り替えの週末は設けられません。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "robocopy による 1 回限りのコピーの後、利用者を切り替える" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "既存のファイルサーバーと Azure Files を使う Azure File Sync" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync はオンプレミスのサーバーと Azure のファイル共有を同期し続けるため、移行期間中も利用者は作業を続けられます。"
+  wrong:
+    a: "コピー中の変更は失われます。"
+    b: "継続的ではなく、オフラインの方法です。"
+    d: "保護のための仕組みであり、移行の手段ではありません。"

@@ -1,0 +1,16 @@
+id: saa-q-0033
+exam: saa-c03
+lang: ko
+scenario: "여러 계정의 VPC 40개와 온프레미스 데이터 센터 2개가 중앙 라우팅 제어를 통해 모두 통신해야 합니다."
+question: "가장 확장성이 뛰어난 설계는 무엇입니까?"
+options:
+  - { id: a, text: "VPC 피어링 연결의 풀 메시 구성" }
+  - { id: b, text: "모든 VPC가 공유하는 단일 NAT 게이트웨이" }
+  - { id: c, text: "허브로서의 AWS Transit Gateway" }
+  - { id: d, text: "각 VPC의 인터넷 게이트웨이" }
+explanation:
+  correct: "Transit Gateway는 라우팅 테이블이 있는 하나의 허브를 통해 많은 VPC와 온프레미스 네트워크를 연결합니다."
+  wrong:
+    a: "수백 개의 피어링이 필요하며 전이적 라우팅이 지원되지 않습니다."
+    b: "NAT는 아웃바운드 인터넷 액세스용입니다."
+    d: "트래픽이 인터넷을 통해 이동하게 됩니다."

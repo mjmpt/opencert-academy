@@ -1,0 +1,31 @@
+id: aplus-q-0184
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company left RDP open to the internet and an attacker got in."
+question: "What is the best replacement design?"
+options:
+  - { id: a, text: "Change the RDP port to 3390" }
+  - { id: b, text: "Require a VPN or RD gateway with MFA and block 3389 from the internet" }
+  - { id: c, text: "Use VNC instead, open to the internet" }
+  - { id: d, text: "Use Telnet" }
+answer: [b]
+explanation:
+  correct: "Remote desktop should sit behind a VPN or gateway with MFA."
+  wrong:
+    a: "Obscurity only."
+    c: "Also exposed and often unencrypted."
+    d: "Insecure."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-clients
+    title: "Remote Desktop clients (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["remote desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

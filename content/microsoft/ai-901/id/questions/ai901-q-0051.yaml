@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: id
+scenario: "Petugas pemilih gudang menyebutkan kode lorong yang sering salah dikenali."
+question: "Apa peningkatan tercepat dalam aplikasi Azure Speech?"
+options:
+  - { id: a, text: "Beralih ke analisis gambar" }
+  - { id: b, text: "Tambahkan daftar frasa dengan kode dan istilah tersebut" }
+  - { id: c, text: "Turunkan volume" }
+  - { id: d, text: "Gunakan text to speech" }
+explanation:
+  correct: "Daftar frasa meningkatkan pengenalan kata-kata tertentu."
+  wrong:
+    a: "Modalitas salah."
+    c: "Lebih buruk."
+    d: "Output, bukan input."

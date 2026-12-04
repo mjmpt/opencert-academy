@@ -1,0 +1,19 @@
+id: az900-q-0054
+exam: az-900
+lang: zh-hant
+scenario: >
+  一家非營利組織有董事會設定的每月 Azure 限制。財務主管希望在實際支出達到該限制的 80% 時收到電子郵件，並在預測顯示本月將超出預算時收到另一封郵件。
+question: >
+  管理員應該設定什麼？
+options:
+  - { id: a, text: "在 Microsoft Cost Management 中具有警示條件的預算" }
+  - { id: b, text: "訂用帳戶上的 ReadOnly 鎖定" }
+  - { id: c, text: "拒絕昂貴 VM 大小的 Azure Policy" }
+  - { id: d, text: "價格計算機中的估算" }
+explanation:
+  correct: >
+    Cost Management 中的預算會追蹤範圍內的支出，並在實際或預測成本跨越您設定的閾值（例如 80% 和 100%）時發送警示。
+  wrong:
+    b: ReadOnly 鎖定可防止對資源進行變更，它不會監視支出。
+    c: 原則可以限制建立的內容，但它不會發送支出警示。
+    d: 價格計算機在部署前估算成本，它不會追蹤實際支出。

@@ -1,0 +1,16 @@
+id: cdl-q-0072
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa quiere que una política definida una sola vez se aplique a todos los proyectos de su departamento de finanzas."
+question: "¿Dónde de la jerarquía de recursos debería definir la política?"
+options:
+  - { id: a, text: "En cada VM del departamento" }
+  - { id: b, text: "Solo en un proyecto" }
+  - { id: c, text: "En la carpeta de finanzas que contiene los proyectos del departamento" }
+  - { id: d, text: "En un bucket de Cloud Storage" }
+explanation:
+  correct: "Las políticas definidas en una carpeta las heredan los proyectos y recursos que están debajo."
+  wrong:
+    a: "Por recurso es lo más difícil de mantener coherente."
+    b: "Los otros proyectos no la heredarían."
+    d: "Los buckets son recursos, no contenedores de proyectos."

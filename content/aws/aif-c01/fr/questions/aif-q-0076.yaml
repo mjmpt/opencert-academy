@@ -1,0 +1,16 @@
+id: aif-q-0076
+exam: aif-c01
+lang: fr
+scenario: "Un agent d'IA peut appeler un outil qui renvoie les coordonnées de patients. L'équipe a besoin de règles déterministes, situées hors du code de l'agent, qui n'autorisent l'appel que pour les patients figurant dans le planning de l'appelant."
+question: "Quelle capacité AWS convient ?"
+options:
+  - { id: a, text: "Policy dans Amazon Bedrock AgentCore avec AgentCore Gateway" }
+  - { id: b, text: "Un prompt système plus strict" }
+  - { id: c, text: "Inférence par lots Amazon Bedrock" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Policy dans AgentCore intercepte les appels d'outils de l'agent via AgentCore Gateway et les évalue selon des politiques Cedar avant d'autoriser l'accès."
+  wrong:
+    b: "Les prompts orientent le modèle, mais n'imposent pas de règles déterministes."
+    c: "L'inférence par lots est un mode de traitement."
+    d: "Model Monitor surveille la qualité des données et des modèles."

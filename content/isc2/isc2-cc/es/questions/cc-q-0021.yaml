@@ -1,0 +1,16 @@
+id: cc-q-0021
+exam: isc2-cc
+lang: es
+scenario: "La simulación de phishing de una empresa muestra que las tasas de clic están bajando, pero hay menos personas que reportan correos sospechosos desde que los gerentes empezaron a nombrar en las reuniones a quienes hacen clic repetidamente."
+question: "¿Cuál es el mejor cambio para el programa?"
+options:
+  - { id: a, text: "Aumentar la exposición pública para subir la presión" }
+  - { id: b, text: "Suspender las simulaciones por completo" }
+  - { id: c, text: "Dar retroalimentación privada y de apoyo, y premiar el reporte" }
+  - { id: d, text: "Capacitar solo a los empleados nuevos" }
+explanation:
+  correct: "Reportar es el comportamiento más valioso. La culpa lo desalienta; la retroalimentación de apoyo y un canal de reporte fácil lo fomentan."
+  wrong:
+    a: "Avergonzar a las personas reduce los reportes."
+    b: "Las simulaciones son útiles con buena retroalimentación."
+    d: "Todos necesitan concienciación."

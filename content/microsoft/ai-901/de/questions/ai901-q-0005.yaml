@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: de
+scenario: "Ein Kundenservice-Assistent formuliert Antworten jedes Mal etwas anders und fügt gelegentlich kreative Details hinzu, die das Unternehmen nicht wünscht."
+question: "Welche Parameteränderung hilft am meisten?"
+options:
+  - { id: a, text: "Max Tokens erhöhen" }
+  - { id: b, text: "Temperature senken" }
+  - { id: c, text: "Nur die Frequency Penalty erhöhen" }
+  - { id: d, text: "Die Systemmeldung entfernen" }
+explanation:
+  correct: "Eine niedrigere Temperature macht die Ausgaben fokussierter und konsistenter."
+  wrong:
+    a: "Das erlaubt lediglich längere Antworten."
+    c: "Das verringert Wiederholungen, nicht die Kreativität."
+    d: "Dadurch werden die Regeln entfernt, denen das Modell folgen soll."

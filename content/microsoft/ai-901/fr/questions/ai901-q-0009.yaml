@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: fr
+scenario: "Une entreprise souhaite un assistant capable d'ouvrir seul un ticket de support, de vérifier l'état d'une commande dans un autre système et d'envoyer un courriel au client."
+question: "Quelle charge de travail d'IA est-ce ?"
+options:
+  - { id: a, text: "Analyse de texte" }
+  - { id: b, text: "IA agentique" }
+  - { id: c, text: "Vision par ordinateur" }
+  - { id: d, text: "Synthèse vocale" }
+explanation:
+  correct: "L'IA agentique planifie des étapes et utilise des outils pour agir en vue d'un objectif."
+  wrong:
+    a: "Cela extrait le sens d'un texte."
+    c: "Cela travaille sur des images."
+    d: "Cela produit une parole audible."

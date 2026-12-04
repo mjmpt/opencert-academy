@@ -1,0 +1,31 @@
+id: cissp-q-0031
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer decides why and how customer data is processed; a cloud email provider sends newsletters on its instructions."
+question: "What is the cloud email provider under GDPR terms?"
+options:
+  - { id: a, text: "Data controller" }
+  - { id: b, text: "Data processor" }
+  - { id: c, text: "Data subject" }
+  - { id: d, text: "Data owner" }
+answer: [b]
+explanation:
+  correct: "A processor handles personal data on behalf of and under instructions from the controller."
+  wrong:
+    a: "The retailer decides purpose and means."
+    c: "That is the customer."
+    d: "A business role inside the retailer."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/data_steward
+    title: "Data steward (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["steward"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0030
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa quer que seu assistente de GenAI bloqueie conteúdo de ódio, recuse perguntas sobre concorrentes e oculte números de telefone de clientes."
+question: "Qual recurso da AWS oferece esses controles?"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "O Bedrock Guardrails oferece filtros de conteúdo, tópicos negados e filtros de informações sensíveis com ocultação."
+  wrong:
+    a: "O Config acompanha a configuração dos recursos."
+    b: "O Inspector procura vulnerabilidades de software."
+    d: "O JumpStart oferece modelos para implantar."

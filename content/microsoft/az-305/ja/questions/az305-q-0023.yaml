@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: ja
+scenario: "ログは一度だけ書き込まれ、30 日を過ぎるとほとんど読まれず、7 年後に削除されます。"
+question: "どの設計がコストのバランスを取りますか。"
+options:
+  - { id: a, text: "ずっとホット階層に置く" }
+  - { id: b, text: "Blob のライフサイクル管理で、データを経過に応じてクール、次にコールドまたはアーカイブへ移し、7 年後に削除する" }
+  - { id: c, text: "Premium のブロック BLOB" }
+  - { id: d, text: "Azure Files Premium" }
+explanation:
+  correct: "ライフサイクル ルールは、BLOB の経過に応じて安価な階層へ移し、保持期間の終わりに削除します。"
+  wrong:
+    a: "最も高くなります。"
+    c: "コストが高くなります。"
+    d: "ファイル共有の料金です。"

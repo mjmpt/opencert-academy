@@ -1,0 +1,16 @@
+id: cdl-q-0067
+exam: gcp-cdl
+lang: ja
+scenario: "分析ジョブは、健康データを処理しなければならず、そのデータはメモリ内にあるときでも暗号化されたままでなければなりません。"
+question: "どの Google Cloud の機能が適していますか。"
+options:
+  - { id: a, text: "保存時のデフォルト暗号化" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Cloud CDN" }
+explanation:
+  correct: "Confidential Computing は、処理されている間もデータを暗号化された状態に保つことで、使用中のデータを保護します。"
+  wrong:
+    a: "保存されているデータを保護するものであり、処理中のデータを保護するものではありません。"
+    c: "ネットワーク間で転送中のデータを保護します。"
+    d: "コンテンツをキャッシュするものであり、暗号化の制御ではありません。"

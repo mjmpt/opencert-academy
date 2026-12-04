@@ -1,0 +1,16 @@
+id: cdl-q-0033
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um usuário entra com senha e um código de um aplicativo no celular, e então o IAM decide que esse usuário só pode ler objetos de um bucket."
+question: "Quais dois conceitos aparecem, nessa ordem?"
+options:
+  - { id: a, text: "Auditoria, depois autenticação" }
+  - { id: b, text: "Autorização, depois auditoria" }
+  - { id: c, text: "Autenticação com 2SV, depois autorização" }
+  - { id: d, text: "Criptografia, depois descriptografia" }
+explanation:
+  correct: "Provar a identidade com senha e um segundo fator é autenticação com verificação em duas etapas. Decidir o que o usuário pode fazer é autorização."
+  wrong:
+    a: "Auditoria registra ações; entrar no sistema é autenticação."
+    b: "A etapa de entrada é autenticação."
+    d: "Elas protegem dados, não identidade."

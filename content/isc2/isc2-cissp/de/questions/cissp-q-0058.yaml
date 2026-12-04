@@ -1,0 +1,16 @@
+id: cissp-q-0058
+exam: isc2-cissp
+lang: de
+scenario: "Ein SQL-Injection-Angriff zielt auf ein Webformular ab."
+question: "Auf welcher OSI-Schicht arbeitet dieser Angriff?"
+options:
+  - { id: a, text: "Schicht 2 (Layer 2)" }
+  - { id: b, text: "Schicht 3 (Layer 3)" }
+  - { id: c, text: "Schicht 7 (Layer 7)" }
+  - { id: d, text: "Schicht 4 (Layer 4)" }
+explanation:
+  correct: "Injection-Angriffe zielen auf die Anwendungsschicht."
+  wrong:
+    a: "Angriffe auf die Sicherungsschicht umfassen ARP-Spoofing."
+    b: "Angriffe auf die Vermittlungsschicht umfassen IP-Spoofing."
+    d: "Angriffe auf die Transportschicht umfassen SYN-Floods."

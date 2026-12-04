@@ -1,0 +1,16 @@
+id: saa-q-0034
+exam: saa-c03
+lang: pt-br
+scenario: "Uma sede envia vários terabytes para a AWS todo dia e precisa de banda e latência consistentes. A criptografia em trânsito também é obrigatória."
+question: "Qual projeto se encaixa?"
+options:
+  - { id: a, text: "AWS Direct Connect com uma Site-to-Site VPN sobre ele" }
+  - { id: b, text: "Apenas Site-to-Site VPN pela internet" }
+  - { id: c, text: "VPC peering" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "O Direct Connect dá um link dedicado e consistente; rodar uma VPN IPsec sobre ele acrescenta criptografia."
+  wrong:
+    b: "O desempenho varia com as condições da internet."
+    c: "O peering conecta VPCs, não locais físicos."
+    d: "O CloudFront entrega conteúdo aos usuários."

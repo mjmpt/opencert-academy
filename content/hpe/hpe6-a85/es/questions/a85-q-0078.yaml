@@ -1,0 +1,16 @@
+id: a85-q-0078
+exam: hpe6-a85
+lang: es
+scenario: "La línea base se tomó en una semana normal; los datos de comparación son de la semana de exámenes."
+question: "¿Cuál es el problema?"
+options:
+  - { id: a, text: "Ninguno; cualquier semana sirve" }
+  - { id: b, text: "Las herramientas son demasiado nuevas" }
+  - { id: c, text: "Las condiciones no son comparables, así que las diferencias pueden no deberse al cambio" }
+  - { id: d, text: "La semana de exámenes siempre tiene menos tráfico" }
+explanation:
+  correct: "Las comparaciones necesitan condiciones comparables."
+  wrong:
+    a: "Las condiciones son distintas."
+    b: "No es el problema."
+    d: "No está garantizado y, aun así, las semanas no son comparables."

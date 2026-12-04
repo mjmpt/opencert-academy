@@ -1,0 +1,16 @@
+id: netp-q-0011
+exam: netplus
+lang: ja
+scenario: "ある企業が仮想マシンをレンタルして OS を自社で管理し、ハードウェアと仮想化基盤はプロバイダが管理しています。"
+question: "これはどのクラウドサービスモデルですか。"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "オンプレミス" }
+explanation:
+  correct: "IaaS では、プロバイダが提供するインフラ上で顧客が OS 以上のレイヤを管理します。"
+  wrong:
+    a: "アプリケーションもプロバイダが管理します。"
+    c: "OS とランタイムもプロバイダが管理します。"
+    d: "クラウドモデルではありません。"

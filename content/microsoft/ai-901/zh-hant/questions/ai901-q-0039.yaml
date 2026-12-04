@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: zh-hant
+scenario: "已部署的聊天模型回答時，常常在句子中間停止。"
+question: "應該檢查哪一個參數？"
+options:
+  - { id: a, text: "Temperature（溫度）" }
+  - { id: b, text: "Maximum output tokens（最大輸出權杖數）" }
+  - { id: c, text: "Frequency penalty（頻率懲罰）" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "達到最大權杖限制時，生成就會停止。"
+  wrong:
+    a: "控制隨機性。"
+    c: "減少重複。"
+    d: "控制權杖的選擇。"

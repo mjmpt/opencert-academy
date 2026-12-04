@@ -1,0 +1,31 @@
+id: sp8-q-0075
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Proxy logs show an upload from IP 10.4.2.17 at 19:47. Laptops get addresses dynamically."
+question: "Which source links that IP to a specific device at that time?"
+options:
+  - { id: a, text: "Firewall rule base" }
+  - { id: b, text: "Vulnerability scan report" }
+  - { id: c, text: "Packet capture from today" }
+  - { id: d, text: "DHCP server logs" }
+answer: [d]
+explanation:
+  correct: "DHCP logs record which device held which address and when, linking the IP to a host."
+  wrong:
+    a: "Rules show policy, not address leases."
+    b: "Scans run at other times."
+    c: "Today's capture does not cover last night."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-11-25
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

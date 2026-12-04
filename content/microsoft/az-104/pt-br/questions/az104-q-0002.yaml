@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: pt-br
+scenario: "Todo funcionário cujo atributo de departamento seja \"Warehouse\" deve ser adicionado automaticamente a um grupo e removido quando o departamento mudar."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Um grupo de segurança atribuído, atualizado semanalmente" }
+  - { id: b, text: "Um grupo do Microsoft 365 com proprietários que gerenciam os membros" }
+  - { id: c, text: "Um grupo de segurança com associação dinâmica baseada no atributo de departamento" }
+  - { id: d, text: "Uma unidade administrativa" }
+explanation:
+  correct: "As regras de associação dinâmica adicionam e removem usuários automaticamente com base em atributos; isso exige o Microsoft Entra ID P1."
+  wrong:
+    a: "Manual e sujeito a erros."
+    b: "Continua sendo manual."
+    d: "Define o escopo da administração, não a associação."

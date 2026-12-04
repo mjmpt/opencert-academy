@@ -1,0 +1,16 @@
+id: dva-q-0049
+exam: dva-c02
+lang: es
+scenario: "Un desarrollador quiere ejecutar una función de Lambda en local con un evento de S3 de ejemplo antes de subir el código."
+question: "¿Qué comandos encajan?"
+options:
+  - { id: a, text: "sam local generate-event s3 put, y después sam local invoke con -e" }
+  - { id: b, text: "sam deploy --guided" }
+  - { id: c, text: "aws lambda invoke sobre $LATEST" }
+  - { id: d, text: "sam package" }
+explanation:
+  correct: "generate-event crea un evento de ejemplo y sam local invoke ejecuta la función una vez en un contenedor local similar a Lambda."
+  wrong:
+    b: "Despliega en AWS."
+    c: "Se ejecuta en AWS, no en local."
+    d: "Sube artefactos."

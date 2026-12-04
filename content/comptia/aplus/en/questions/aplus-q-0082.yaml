@@ -1,0 +1,31 @@
+id: aplus-q-0082
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop with a strong Wi-Fi signal gets a 169.254.x.x address. Other laptops on the same SSID work."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Wrong wireless channel" }
+  - { id: b, text: "Faulty Wi-Fi antenna" }
+  - { id: c, text: "DNS server down" }
+  - { id: d, text: "The DHCP scope is exhausted or the lease failed" }
+answer: [d]
+explanation:
+  correct: "APIPA means DHCP failed; check the scope and lease."
+  wrong:
+    a: "Signal is strong."
+    b: "Signal is strong."
+    c: "Would not cause APIPA."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

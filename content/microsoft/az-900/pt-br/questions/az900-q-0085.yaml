@@ -1,0 +1,16 @@
+id: az900-q-0085
+exam: az-900
+lang: pt-br
+scenario: "Uma equipe usa o Azure SQL Database."
+question: "Qual tarefa continua com a equipe?"
+options:
+  - { id: a, text: "Instalar as atualizações do mecanismo de banco de dados" }
+  - { id: b, text: "Substituir discos com falha" }
+  - { id: c, text: "Aplicar patches no sistema operacional do servidor" }
+  - { id: d, text: "Projetar o esquema e controlar quem pode acessar os dados" }
+explanation:
+  correct: "No PaaS, o cliente continua dono dos dados, do acesso e do design da aplicação."
+  wrong:
+    a: "Gerenciado pelo Azure no PaaS."
+    b: "Trabalho do provedor."
+    c: "Trabalho do provedor."

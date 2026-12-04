@@ -1,0 +1,16 @@
+id: az305-q-0056
+exam: az-305
+lang: ko
+scenario: "본사에는 공용 인터넷을 거치지 않고, 예측 가능한 1Gbps의 프라이빗 Azure 연결이 필요합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "ExpressRoute" }
+  - { id: b, text: "포인트 투 사이트 VPN" }
+  - { id: c, text: "사이트 간 VPN" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "ExpressRoute는 연결 공급자를 통해 예측 가능한 대역폭을 갖춘 프라이빗 연결을 제공합니다."
+  wrong:
+    b: "장치마다 인터넷을 통해 연결합니다."
+    c: "인터넷을 통해 연결합니다."
+    d: "VM에 대한 관리 접근용입니다."

@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: it
+scenario: "Un utente riesce a vedere una VM nel portale ma non riesce ad avviarla."
+question: "Qual è la causa più probabile?"
+options:
+  - { id: a, text: "L'utente dispone solo del ruolo Reader a quell'ambito" }
+  - { id: b, text: "La VM ha un blocco CanNotDelete" }
+  - { id: c, text: "L'utente non possiede una licenza Microsoft 365" }
+  - { id: d, text: "La VM si trova in un gruppo di disponibilità" }
+explanation:
+  correct: "Reader consente la visualizzazione ma nessuna azione; avviare una VM richiede un ruolo che includa l'azione di avvio."
+  wrong:
+    b: "Quel blocco impedisce l'eliminazione, non l'avvio."
+    c: "Non è correlato alle azioni sulle risorse di Azure."
+    d: "Non influisce sulle autorizzazioni."

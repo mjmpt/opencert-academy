@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: ja
+scenario: "IT部門は、先月誰が機密SharePointサイトからファイルを開いてダウンロードしたかを調べる必要があります。"
+question: "この記録を提供するソリューションはどれですか？"
+options:
+  - { id: a, text: "コンプライアンススコア" }
+  - { id: b, text: "秘密度ラベル" }
+  - { id: c, text: "条件付きアクセス" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Auditはファイルアクセスやダウンロードなどのユーザーおよび管理者のアクティビティを統合監査ログに記録します。"
+  wrong:
+    a: "進捗の指標です。"
+    b: "コンテンツを分類します。"
+    c: "サインイン時のアクセス決定です。"

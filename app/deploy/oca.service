@@ -1,0 +1,61 @@
+# systemd unit for OpenCert Academy. Install to /etc/systemd/system/oca.service.
+# Layout on the VM:
+#   /opt/oca/current            symlink to the live release (deploy/install.sh)
+#   /opt/oca/current/bin/oca    the binary
+#   /opt/oca/current/site/      data/, content/, tools/style from the repository (read-only)
+#   /var/lib/oca/               database, outbox (writable, owned by user oca)
+#   /etc/oca/oca.env            secrets and settings, mode 0600, owned by root
+[Unit]
+Description=OpenCert Academy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=oca
+Group=oca
+EnvironmentFile=/etc/oca/oca.env
+Environment=OCA_ROOT=/opt/oca/current/site
+Environment=OCA_VAR=/var/lib/oca
+ExecStart=/opt/oca/current/bin/oca serve
+Restart=on-failure
+RestartSec=2s
+
+# Sandboxing (launch checklist S7)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+# Return EPERM instead of killing the process on a filtered call. (Do not filter
+# @resources: the Go runtime raises RLIMIT_NOFILE at startup.)
+SystemCallErrorNumber=EPERM
+ReadWritePaths=/var/lib/oca
+UMask=0077
+
+# Memory budget for a 2 GB VM: the app idles near 30 MB; argon2id uses about
+# 20 MB per concurrent sign-in.
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

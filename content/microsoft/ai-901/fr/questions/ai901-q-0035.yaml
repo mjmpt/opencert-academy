@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: fr
+scenario: "Les clients reçoivent des courriers rédigés par l'IA et relus par le personnel."
+question: "Quelle pratique favorise la transparence ?"
+options:
+  - { id: a, text: "Supprimer toute mention de l'IA" }
+  - { id: b, text: "Indiquer aux clients que l'IA a aidé et qu'une personne a relu le courrier" }
+  - { id: c, text: "Utiliser un modèle plus grand" }
+  - { id: d, text: "Désactiver la journalisation" }
+explanation:
+  correct: "La divulgation aide les personnes à comprendre comment l'IA est utilisée."
+  wrong:
+    a: "Cache l'utilisation de l'IA."
+    c: "Sans rapport."
+    d: "Réduit la responsabilité."

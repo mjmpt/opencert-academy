@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: zh-hant
+scenario: "團隊需要允許子網路中的網站 VM 接收 HTTPS 流量，並以連接埠與來源位址規則拒絕所有其他傳入流量。"
+question: "哪一項功能最符合這項基本需求？"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "網路安全群組" }
+explanation:
+  correct: "NSG 包含依來源、目的地、連接埠與通訊協定設定的允許與拒絕規則，可套用於子網路或網路介面。"
+  wrong:
+    a: "檢查網頁內容，而不是一般的連接埠規則。"
+    b: "這是資料外洩防護。"
+    c: "這是監控 Active Directory。"

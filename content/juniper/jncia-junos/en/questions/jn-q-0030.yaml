@@ -1,0 +1,31 @@
+id: jn-q-0030
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customer-facing interfaces receive packets with forged source addresses that are not reachable back through those interfaces."
+question: "Which feature drops them?"
+options:
+  - { id: a, text: "Route preference" }
+  - { id: b, text: "Configuration archival" }
+  - { id: c, text: "Unicast reverse-path forwarding (uRPF)" }
+  - { id: d, text: "Commit confirmed" }
+answer: [c]
+explanation:
+  correct: "uRPF checks that the source address is reachable through the arrival interface and drops spoofed packets that fail."
+  wrong:
+    a: "It selects routes, not packets."
+    b: "It stores configurations."
+    d: "It protects configuration changes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3704
+    title: "RFC 3704, Ingress Filtering for Multihomed Networks (IETF)"
+    checked: 2026-11-22
+    expect: ["Reverse Path Forwarding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

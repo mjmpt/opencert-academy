@@ -1,0 +1,31 @@
+id: ccna-q-0052
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Port security is configured with default settings, and an unknown MAC address appears on the port."
+question: "What happens?"
+options:
+  - { id: a, text: "The port is err-disabled (shutdown mode)" }
+  - { id: b, text: "The frame is dropped silently and the port stays up" }
+  - { id: c, text: "The frame is dropped and logged, port stays up" }
+  - { id: d, text: "The new MAC replaces the old one" }
+answer: [a]
+explanation:
+  correct: "The default violation mode is shutdown, which err-disables the port."
+  wrong:
+    b: "That is protect mode."
+    c: "That is restrict mode."
+    d: "Not the default behavior."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/concept/port-security-mac-limiting-and-mac-move-limiting.html
+    title: "MAC limiting (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["MAC limiting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

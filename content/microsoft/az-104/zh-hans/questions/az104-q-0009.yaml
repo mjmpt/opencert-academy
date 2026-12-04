@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: zh-hans
+scenario: "生产数据库必须受到保护，防止被意外删除，但管理员仍需能够更改其设置。"
+question: "哪种锁合适？"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "不加锁，仅依赖所有者角色" }
+  - { id: d, text: "名为“do-not-delete”的标记" }
+explanation:
+  correct: "CanNotDelete 锁允许读取和修改，但在锁被移除之前，任何人都无法删除资源。"
+  wrong:
+    a: "同样会阻止更改。"
+    c: "所有者仍可能误删资源。"
+    d: "标记无法阻止删除。"

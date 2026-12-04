@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: pt-br
+scenario: "As respostas de um modelo de chat implantado muitas vezes param no meio da frase."
+question: "Qual parâmetro deve ser conferido?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "Máximo de tokens de saída" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "A geração para quando o limite máximo de tokens é atingido."
+  wrong:
+    a: "Controla a aleatoriedade."
+    c: "Reduz a repetição."
+    d: "Controla a seleção de tokens."

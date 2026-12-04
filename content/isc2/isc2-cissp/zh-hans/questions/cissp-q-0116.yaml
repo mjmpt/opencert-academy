@@ -1,0 +1,16 @@
+id: cissp-q-0116
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司希望随时间衡量并改进其软件安全实践。"
+question: "哪种模型专为此设计？"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "OWASP SAMM" }
+  - { id: d, text: "CVSS" }
+explanation:
+  correct: "SAMM 是针对软件安全实践的成熟度模型。"
+  wrong:
+    a: "这是一种访问控制模型。"
+    b: "这是一种威胁分类方法。"
+    d: "这是一种漏洞评分体系。"

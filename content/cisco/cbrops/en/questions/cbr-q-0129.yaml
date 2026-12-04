@@ -1,0 +1,31 @@
+id: cbr-q-0129
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to monitor traffic without any risk that the sensor causes an outage if it fails."
+question: "Which deployment fits?"
+options:
+  - { id: a, text: "An inline IPS in fail-closed mode" }
+  - { id: b, text: "A passive network tap feeding an IDS" }
+  - { id: c, text: "A proxy that all users must pass through" }
+  - { id: d, text: "A firewall in routed mode" }
+answer: [b]
+explanation:
+  correct: "A tap copies traffic out of band. If the sensor fails, production traffic is not affected, but the sensor cannot block."
+  wrong:
+    a: "Can block traffic if it fails."
+    c: "Inline."
+    d: "Inline."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems"
+    checked: 2026-11-25
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

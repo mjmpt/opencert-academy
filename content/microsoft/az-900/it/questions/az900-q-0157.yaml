@@ -1,0 +1,16 @@
+id: az900-q-0157
+exam: az-900
+lang: it
+scenario: "Un team desidera che ogni ambiente venga creato a partire da file sottoposti a revisione in git anziché tramite clic nel portale."
+question: "A quale pratica corrisponde?"
+options:
+  - { id: a, text: "Infrastructure as code" }
+  - { id: b, text: "Responsabilità condivisa" }
+  - { id: c, text: "Serverless" }
+  - { id: d, text: "Difesa in profondità" }
+explanation:
+  correct: "Infrastructure as code definisce l'infrastruttura all'interno di file che gli strumenti provvedono a distribuire."
+  wrong:
+    b: "Riguarda i compiti del provider e del cliente."
+    c: "Un modello di calcolo."
+    d: "Un modello di sicurezza."

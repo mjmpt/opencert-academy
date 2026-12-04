@@ -1,0 +1,31 @@
+id: sc900-q-0004
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulation requires that personal data collected in a country is subject to that country's laws, wherever it is processed."
+question: "Which concept does this describe?"
+options:
+  - { id: a, text: "Data residency" }
+  - { id: b, text: "Data sovereignty" }
+  - { id: c, text: "Data classification" }
+  - { id: d, text: "Defense in depth" }
+answer: [b]
+explanation:
+  correct: "Data sovereignty means data is subject to the laws of the country in which it is collected or stored."
+  wrong:
+    a: "Residency is where data is physically stored."
+    c: "That labels data by sensitivity."
+    d: "A layered security approach."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

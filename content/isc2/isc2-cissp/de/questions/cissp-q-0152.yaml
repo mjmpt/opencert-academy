@@ -1,0 +1,16 @@
+id: cissp-q-0152
+exam: isc2-cissp
+lang: de
+scenario: "Ein System wird außer Betrieb genommen. Der Projektleiter möchte es diesen Freitag abschalten."
+question: "Was muss vor der Entsorgung geschehen?"
+options:
+  - { id: a, text: "Nichts; abschalten und die Hardware recyceln" }
+  - { id: b, text: "Daten gemäß Aufbewahrungsregeln migrieren oder archivieren, Datenträger bereinigen sowie Inventar und Freigabeunterlagen aktualisieren" }
+  - { id: c, text: "Nur Benutzerkonten löschen" }
+  - { id: d, text: "Es ungepatcht weiterlaufen lassen, falls es doch noch gebraucht wird" }
+explanation:
+  correct: "Die Entsorgungsphase des Lebenszyklus umfasst Datenaufbewahrung, Medienbereinigung, Aktualisierung der Nachweise und Trennung von Verbindungen."
+  wrong:
+    a: "Daten und Aufzeichnungen wären gefährdet."
+    c: "Die Daten bleiben erhalten."
+    d: "Schafft zusätzliche Risiken."

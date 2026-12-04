@@ -1,0 +1,38 @@
+{{define "content"}}
+<header class="simhead"><h1>{{.T "my.title"}}</h1></header>
+{{if .D.courses}}
+<ul class="mycourses">
+{{range .D.courses}}{{$pct := pct .Done .Total}}
+  <li>
+    <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="val" cx="18" cy="18" r="15.9155" stroke-dasharray="{{$pct}} 100"/></svg><span>{{$pct}}%</span></div>
+    <div class="mc-body">
+      <p class="vendor">{{.Exam.Vendor}} · {{.Info.Level}}</p>
+      <h2><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a></h2>
+      <p class="muted small">{{$.T "course.done_of" .Done .Total}}</p>
+      {{if .Next}}<a class="textlink" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Next.ID "/")}}">{{template "icon" "play"}}{{$.T "course.continue"}}: <span{{if ne .Next.Lang $.Lang}} lang="{{htmllang .Next.Lang}}" dir="{{langdir .Next.Lang}}"{{end}}>{{.Next.Title}}</span></a>{{else}}<p><b>{{$.T "course.all_done"}}</b></p>{{end}}
+    </div>
+  </li>
+{{end}}
+</ul>
+{{else}}
+<p>{{.T "my.empty"}}</p>
+<p><a class="btn" href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a></p>
+{{end}}
+
+{{if .D.attempts}}
+<h2>{{.T "my.sims"}}</h2>
+<table class="sims">
+  <thead><tr><th scope="col">{{.T "my.when"}}</th><th scope="col">{{.T "my.course"}}</th><th scope="col">{{.T "my.mode"}}</th><th scope="col">{{.T "my.score"}}</th></tr></thead>
+  <tbody>
+  {{range .D.attempts}}
+  <tr>
+    <td>{{day .StartedAt}}</td>
+    <td>{{index $.D.names .Exam}}</td>
+    <td>{{if .Learning}}{{$.T "sim.mode_learn"}}{{else}}{{$.T "sim.mode_exam"}}{{end}}</td>
+    <td>{{if .Finished}}<a href="{{$.L (print "/sim/" .ID "/result/")}}">{{.Correct}}/{{len .QuestionIDs}}</a>{{else}}<a href="{{$.L (print "/sim/" .ID "/")}}">{{$.T "my.open"}}</a>{{end}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+{{end}}
+{{end}}

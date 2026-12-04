@@ -1,0 +1,16 @@
+id: cissp-q-0023
+exam: isc2-cissp
+lang: de
+scenario: "Die Klickraten bei Phishing-Tests bleiben nach einem jährlichen einstündigen Vortrag bei 25 Prozent."
+question: "Was ist die BESTE Verbesserung?"
+options:
+  - { id: a, text: "Die Schulung einstellen, da sie nicht wirkt" }
+  - { id: b, text: "Jeden Klick mit Entlassung bestrafen" }
+  - { id: c, text: "Lediglich einen besseren E-Mail-Filter kaufen" }
+  - { id: d, text: "Kurzes, häufiges, rollenbasiertes Training mit Simulationen und einfacher Meldefunktion, im Zeitverlauf gemessen" }
+explanation:
+  correct: "Wirksame Programme sind kontinuierlich, relevant und messbar und belohnen das Melden."
+  wrong:
+    a: "Schulung wirkt, wenn sie gut gestaltet ist."
+    b: "Angst verringert die Meldebereitschaft."
+    c: "Filter helfen, aber Menschen bleiben ein Ziel."

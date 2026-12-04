@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: id
+scenario: "Aplikasi ekstraksi mengirimkan hasil langsung ke sistem klaim. Beberapa jumlah klaim salah pada pindaian yang buram."
+question: "Apa yang harus ditambahkan oleh aplikasi tersebut?"
+options:
+  - { id: a, text: "Temperatur yang lebih tinggi" }
+  - { id: b, text: "Penghapusan deskripsi skema" }
+  - { id: c, text: "Aturan validasi dan peninjauan manusia untuk hasil dengan tingkat keyakinan rendah" }
+  - { id: d, text: "Text to speech untuk setiap hasil" }
+explanation:
+  correct: "Ekstraksi bisa salah; validasi dan perutean hasil dengan tingkat keyakinan rendah ke manusia menjaga data buruk agar tidak masuk ke sistem bisnis."
+  wrong:
+    a: "Tidak relevan dengan akurasi ekstraksi."
+    b: "Deskripsi meningkatkan ekstraksi."
+    d: "Tidak terkait."

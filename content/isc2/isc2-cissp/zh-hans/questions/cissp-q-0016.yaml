@@ -1,0 +1,16 @@
+id: cissp-q-0016
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司希望发现负责处理付款的员工是否存在舞弊行为。"
+question: "哪一种人员控制措施有助于发现舞弊？"
+options:
+  - { id: a, text: "强制休假" }
+  - { id: b, text: "保密协议" }
+  - { id: c, text: "仅进行背景调查" }
+  - { id: d, text: "延长工作时间" }
+explanation:
+  correct: "强制休假会由他人接手其工作，从而可能暴露隐藏的舞弊行为。"
+  wrong:
+    b: "保密协议用于保护信息，而不是用于发现舞弊。"
+    c: "背景调查发生在录用之前。"
+    d: "延长工作时间对发现舞弊没有任何侦查作用。"

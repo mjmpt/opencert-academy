@@ -1,0 +1,16 @@
+id: cissp-q-0041
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某款防火墙产品持有 Common Criteria EAL4 认证证书。"
+question: "这对买方说明了什么？"
+options:
+  - { id: a, text: "该产品在任何环境中都是安全的" }
+  - { id: b, text: "该产品已获准在买方的网络中运行" }
+  - { id: c, text: "该产品已按照其安全目标，在既定的保证级别上通过了评估" }
+  - { id: d, text: "永远不会发现任何漏洞" }
+explanation:
+  correct: "EAL 表明产品接受评估的严格程度。组织仍需对其自身系统进行评估并授权。"
+  wrong:
+    a: "评估针对的是特定的安全目标，而不是所有用途。"
+    b: "授权是买方的决定。"
+    d: "新的缺陷仍可能出现。"

@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: zh-hant
+scenario: "使用 Kerberos 的舊有內部部署網頁應用程式，必須在不使用 VPN 的情況下，以 Entra ID 登入與條件式存取發布給遠端使用者。"
+question: "哪一種解決方案符合需求？"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "僅使用 Azure Front Door" }
+  - { id: c, text: "為每位使用者建立站對站 VPN" }
+  - { id: d, text: "Microsoft Entra application proxy（或 Private Access），搭配 Kerberos 受限委派" }
+explanation:
+  correct: "Entra application proxy 會以 Entra 驗證發布內部部署應用程式，並可使用 Kerberos 受限委派，讓使用者登入該應用程式。"
+  wrong:
+    a: "用於透過 RDP 與 SSH 連到 VM。"
+    b: "不支援對內部部署應用程式進行 Kerberos 委派。"
+    c: "使用者仍然需要 VPN。"

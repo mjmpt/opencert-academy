@@ -1,0 +1,31 @@
+id: pca-q-0037
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pods on GKE must call Google APIs without service account keys."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Mount a JSON key as a secret" }
+  - { id: b, text: "Use the node's default service account for all pods" }
+  - { id: c, text: "Store a key in an environment variable" }
+  - { id: d, text: "Workload Identity Federation for GKE" }
+answer: [d]
+explanation:
+  correct: "Workload Identity Federation for GKE maps Kubernetes service accounts to IAM principals without keys."
+  wrong:
+    a: "Uses keys."
+    b: "Too broad."
+    c: "Uses keys."
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation"
+    checked: 2026-11-24
+    expect: ["workload identity federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

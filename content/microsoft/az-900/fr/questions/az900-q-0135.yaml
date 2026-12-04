@@ -1,0 +1,16 @@
+id: az900-q-0135
+exam: az-900
+lang: fr
+scenario: "Une équipe de sécurité adopte un modèle qui ne fait jamais confiance à une requête simplement parce qu'elle provient du réseau interne."
+question: "Quel est ce modèle ?"
+options:
+  - { id: a, text: "Défense en profondeur uniquement" }
+  - { id: b, text: "Sécurité périmétrique" }
+  - { id: c, text: "Zero Trust" }
+  - { id: d, text: "Responsabilité partagée" }
+explanation:
+  correct: "Zero Trust vérifie explicitement chaque requête au lieu de faire confiance à l'emplacement réseau."
+  wrong:
+    a: "Couches, et non ce principe spécifique."
+    b: "Fait confiance à l'intérieur."
+    d: "Partage les tâches avec le fournisseur."

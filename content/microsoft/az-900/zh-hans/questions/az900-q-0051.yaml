@@ -1,0 +1,18 @@
+id: az900-q-0051
+exam: az-900
+lang: zh-hans
+scenario: "在经历了几次网络钓鱼事件后，某银行希望员工在登录 Microsoft Entra ID 时完全停止输入密码。"
+question: "哪两个选项是无密码登录方法？请选择两个。"
+options:
+  - { id: a, text: "Windows Hello for Business" }
+  - { id: b, text: "FIDO2 安全密钥" }
+  - { id: c, text: "每 30 天更改一次的更长密码" }
+  - { id: d, text: "自助密码重置" }
+  - { id: e, text: "安全问题" }
+answer: [a, b]
+explanation:
+  correct: "无密码方法用用户拥有的物品（例如设备或安全密钥）以及生物识别或 PIN 码来替代密码。Windows Hello for Business 和 FIDO2 security keys 都是 Microsoft Entra ID 中的无密码选项。"
+  wrong:
+    c: "更长的密码仍然是密码，并且仍然可能遭到网络钓鱼。"
+    d: "Self-service password reset 帮助用户更改密码。它不会删除密码。"
+    e: "安全问题是弱知识因素，而不是无密码登录方法。"

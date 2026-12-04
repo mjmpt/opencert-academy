@@ -1,0 +1,31 @@
+id: cdl-q-0039
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project owner wants an email when spending reaches 50, 90 and 100 percent of the monthly amount."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A resource quota" }
+  - { id: b, text: "A Spot VM" }
+  - { id: c, text: "A budget with threshold rules in Cloud Billing" }
+  - { id: d, text: "Cloud Trace" }
+answer: [c]
+explanation:
+  correct: "Cloud Billing budgets send alerts when actual or forecast spend crosses the threshold rules you set."
+  wrong:
+    a: "Quotas cap resource use; they do not send spend alerts."
+    b: "Spot is a pricing model."
+    d: "Trace measures latency."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Cloud Billing documentation)"
+    checked: 2026-11-22
+    expect: ["threshold"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

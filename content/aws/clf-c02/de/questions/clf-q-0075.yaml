@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: de
+scenario: "Ein Spieleunternehmen betreibt UDP-Gameserver in zwei Regionen. Spieler benötigen zwei feste IP-Adressen zur Freigabe in ihren Firewalls, und der Datenverkehr soll über das AWS-Netzwerk zur nächstgelegenen fehlerfreien Region geleitet werden."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53 Latenz-Routing" }
+  - { id: d, text: "VPC-Peering" }
+explanation:
+  correct: "Global Accelerator stellt statische IP-Adressen bereit und leitet TCP- und UDP-Datenverkehr über das globale AWS-Netzwerk zum nächstgelegenen fehlerfreien Endpunkt."
+  wrong:
+    a: "CloudFront speichert HTTP-Inhalte zwischen; es bietet keine statischen Anycast-IPs für UDP-Spieledatenverkehr."
+    c: "DNS-Routing stellt keine festen IP-Adressen bereit, die vor beiden Regionen liegen."
+    d: "Peering verbindet VPCs miteinander."

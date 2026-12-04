@@ -1,0 +1,21 @@
+id: clf-q-0030
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma equipe roda contêineres no Amazon ECS. Ela quer parar de atualizar e escalar as
+  instâncias EC2 que hospedam os contêineres.
+question: >
+  Qual opção ela deve usar?
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: >
+    O Fargate é um motor de computação serverless para ECS e EKS. Você define os contêineres
+    e a AWS os executa sem instâncias para você gerenciar.
+  wrong:
+    b: "O Lightsail oferece servidores virtuais simples que você continua gerenciando."
+    c: "Spot reduz o preço, mas continua sendo instância para atualizar e escalar."
+    d: "O Elastic Beanstalk gerencia uma plataforma, mas os ambientes dele continuam rodando em instâncias EC2 na sua conta."

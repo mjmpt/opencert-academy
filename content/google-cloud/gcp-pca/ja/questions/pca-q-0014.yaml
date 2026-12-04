@@ -1,0 +1,16 @@
+id: pca-q-0014
+exam: gcp-pca
+lang: ja
+scenario: "グローバルな部品発注システムには、3大陸にまたがる在庫に対する強く一貫したトランザクションが必要で、リージョンの障害を乗り越えなければなりません。"
+question: "どのデータベースが適していますか。"
+options:
+  - { id: a, text: "Spannerのマルチリージョン" }
+  - { id: b, text: "読み取りレプリカを備えたCloud SQL" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "Spannerは、リージョンをまたいで、水平にスケールし、強く一貫したトランザクションを提供します。"
+  wrong:
+    b: "書き込みは1つのリージョンで行われ、レプリカは非同期です。"
+    c: "キャッシュです。"
+    d: "オブジェクトであり、トランザクションではありません。"

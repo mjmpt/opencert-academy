@@ -1,0 +1,16 @@
+id: ccsp-q-0017
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "持有被盗管理员凭据的攻击者能够在整个租户范围内更改网络、禁用日志并删除备份。"
+question: "该凭据控制的是哪个组件？"
+options:
+  - { id: a, text: "虚拟机管理程序" }
+  - { id: b, text: "管理平面" }
+  - { id: c, text: "物理数据中心" }
+  - { id: d, text: "单个虚拟机的操作系统" }
+explanation:
+  correct: "管理平面控制所有云资源，因此需要最高级别的保护。"
+  wrong:
+    a: "由提供商运维。"
+    c: "属于提供商职责。"
+    d: "范围过于狭窄。"

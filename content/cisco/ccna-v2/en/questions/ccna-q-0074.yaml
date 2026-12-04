@@ -1,0 +1,31 @@
+id: ccna-q-0074
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A wireless survey tool lists the same SSID several times, each with a different MAC address."
+question: "What does each MAC address represent?"
+options:
+  - { id: a, text: "A different client" }
+  - { id: b, text: "The BSSID of a radio advertising that SSID" }
+  - { id: c, text: "A different VLAN" }
+  - { id: d, text: "The DHCP server" }
+answer: [b]
+explanation:
+  correct: "The BSSID identifies the basic service set of one AP radio. One SSID served by several APs shows several BSSIDs."
+  wrong:
+    a: "Clients are not listed as SSIDs."
+    c: "VLANs are not shown as MAC addresses."
+    d: "Unrelated."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN"
+    checked: 2026-11-25
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

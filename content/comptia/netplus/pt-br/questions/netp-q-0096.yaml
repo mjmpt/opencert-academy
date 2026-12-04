@@ -1,0 +1,16 @@
+id: netp-q-0096
+exam: netplus
+lang: pt-br
+scenario: "Um chamado diz \"a internet está lenta\". O técnico pergunta quem é afetado, desde quando, e se algo mudou."
+question: "Qual etapa é esta?"
+options:
+  - { id: a, text: "Testar a teoria" }
+  - { id: b, text: "Implementar a solução" }
+  - { id: c, text: "Documentar as conclusões" }
+  - { id: d, text: "Identificar o problema" }
+explanation:
+  correct: "Coletar informações, questionar os usuários e descobrir mudanças fazem parte da identificação do problema."
+  wrong:
+    a: "Vem depois."
+    b: "Vem depois."
+    c: "Último passo."

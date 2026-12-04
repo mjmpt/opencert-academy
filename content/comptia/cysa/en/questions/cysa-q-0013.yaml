@@ -1,0 +1,31 @@
+id: cysa-q-0013
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts spend 15 minutes per phishing report copying URLs into reputation sites, searching the mail gateway and deleting copies. The steps are the same every time."
+question: "What is the best improvement?"
+options:
+  - { id: a, text: "A SOAR playbook that enriches the report, finds copies and quarantines them after analyst approval" }
+  - { id: b, text: "Hiring another analyst for the night shift" }
+  - { id: c, text: "Disabling the phishing report button" }
+  - { id: d, text: "Raising the severity of every phishing report" }
+answer: [a]
+explanation:
+  correct: "Repetitive, well-defined steps are ideal for SOAR automation. Keeping a human approval for the final action balances speed and control."
+  wrong:
+    b: "That adds cost without fixing the repetitive process."
+    c: "That hides threats."
+    d: "Severity changes do not reduce the work."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "Security orchestration, automation, and response (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["orchestration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

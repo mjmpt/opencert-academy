@@ -1,0 +1,16 @@
+id: ccsp-q-0107
+exam: isc2-ccsp
+lang: ja
+scenario: "脅威モデルにおいて、攻撃者がトークン内のロールクレームを書き換えて管理者権限を取得しようとしています。"
+question: "これは STRIDE のどのカテゴリに該当しますか。"
+options:
+  - { id: a, text: "なりすまし（Spoofing）" }
+  - { id: b, text: "否認（Repudiation）" }
+  - { id: c, text: "改ざん（Tampering）" }
+  - { id: d, text: "サービス拒否（Denial of service）" }
+explanation:
+  correct: "トークンのクレームなどのデータを書き換える行為は改ざん（Tampering）であり、署名検証によって対抗します。なお、権限を取得する点は特権昇格にも関わります。"
+  wrong:
+    a: "別の ID になりすます行為です。"
+    b: "操作を行った事実を否認する行為です。"
+    d: "サービスを利用不能にする行為です。"

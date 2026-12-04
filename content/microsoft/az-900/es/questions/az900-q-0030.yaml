@@ -1,0 +1,22 @@
+id: az900-q-0030
+exam: az-900
+lang: es
+scenario: >
+  Antes de firmar un contrato, un jefe de proyecto necesita una estimación de coste
+  mensual para dos VM, una cuenta de almacenamiento y tráfico saliente en West
+  Europe. Todavía no hay nada desplegado.
+question: >
+  ¿Qué herramienta debe usar el jefe de proyecto?
+options:
+  - { id: a, text: "La calculadora de precios de Azure" }
+  - { id: b, text: "El análisis de costes de Microsoft Cost Management" }
+  - { id: c, text: "Un presupuesto con alertas" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: >
+    La calculadora de precios estima el coste de los recursos antes de desplegarlos,
+    con la región, el nivel y el uso que indique.
+  wrong:
+    b: "El análisis de costes muestra el gasto de recursos que ya existen. Sin nada desplegado, no hay nada que analizar."
+    c: "Los presupuestos avisan del gasto real o previsto de recursos desplegados; no estiman un diseño."
+    d: "Advisor da recomendaciones sobre recursos que ya ejecuta."

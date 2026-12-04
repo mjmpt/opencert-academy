@@ -1,0 +1,16 @@
+id: dva-q-0066
+exam: dva-c02
+lang: zh-hans
+scenario: "在营销活动期间，REST API 的客户端突然收到 429 响应。"
+question: "这些响应表明什么？"
+options:
+  - { id: a, text: "请求超出了账户、阶段、方法或使用计划的节流（throttling）限制" }
+  - { id: b, text: "Lambda 函数抛出了异常" }
+  - { id: c, text: "调用者缺乏 IAM 权限" }
+  - { id: d, text: "路径不存在" }
+explanation:
+  correct: "当超出请求速率或突发限制时，API Gateway 会返回 429 Too Many Requests。"
+  wrong:
+    b: "通常会返回 5xx。"
+    c: "会返回 403。"
+    d: "会返回 404 或 403。"

@@ -1,0 +1,16 @@
+id: dva-q-0041
+exam: dva-c02
+lang: zh-hans
+scenario: "一个团队希望无需部署代码即可为所有用户逐步开启新的结账功能，并在错误率上升时自动回滚。"
+question: "哪项服务适合此需求？"
+options:
+  - { id: a, text: "Parameter Store 标准层级" }
+  - { id: b, text: "Lambda 环境变量" }
+  - { id: c, text: "CloudFormation 参数" }
+  - { id: d, text: "带部署策略和 CloudWatch 告警的 AWS AppConfig 功能标志" }
+explanation:
+  correct: "AppConfig 使用部署策略、验证和基于告警的回滚来部署配置与功能标志。"
+  wrong:
+    a: "可以存储值，但不支持逐步推出或告警回滚。"
+    b: "修改环境变量属于对函数进行配置部署。"
+    c: "需要执行堆栈更新。"

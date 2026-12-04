@@ -1,0 +1,31 @@
+id: ace-q-0045
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new project must use the Cloud Run API, which is not yet available in it."
+question: "What is needed first?"
+options:
+  - { id: a, text: "Create a new billing account" }
+  - { id: b, text: "Create a VPC network" }
+  - { id: c, text: "Grant the Owner role to all developers" }
+  - { id: d, text: "Enable the API for the project" }
+answer: [d]
+explanation:
+  correct: "APIs must be enabled per project before they can be used."
+  wrong:
+    a: "Not required to enable an API."
+    b: "Unrelated."
+    c: "Too broad."
+sources:
+  - url: https://cloud.google.com/service-usage/docs/enable-disable
+    title: "Enabling and disabling services (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["enable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

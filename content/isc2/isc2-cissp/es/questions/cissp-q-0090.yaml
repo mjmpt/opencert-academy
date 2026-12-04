@@ -1,0 +1,16 @@
+id: cissp-q-0090
+exam: isc2-cissp
+lang: es
+scenario: "Un monitor de integridad de archivos informa de cambios en los binarios del sistema de un servidor sin ningún cambio aprobado."
+question: "¿Qué indica esto?"
+options:
+  - { id: a, text: "Comportamiento normal" }
+  - { id: b, text: "Una copia de seguridad completada" }
+  - { id: c, text: "Deriva de configuración o un posible compromiso que requiere investigación" }
+  - { id: d, text: "Una caída de DNS" }
+explanation:
+  correct: "Las desviaciones no aprobadas de la línea base deben investigarse como posibles incidentes."
+  wrong:
+    a: "Los cambios no aprobados no son normales."
+    b: "Las copias de seguridad no cambian binarios."
+    d: "No tiene relación."

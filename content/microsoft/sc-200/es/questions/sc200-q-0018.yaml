@@ -1,0 +1,16 @@
+id: sc200-q-0018
+exam: sc-200
+lang: es
+scenario: "Un dispositivo cortafuegos solo puede enviar mensajes CEF mediante syslog. No puede ejecutar un agente."
+question: "¿Cómo debe conectarse a Sentinel?"
+options:
+  - { id: a, text: "Enviar CEF a un reenviador de registros Linux que ejecute AMA, configurado con el conector CEF via AMA y una regla de recopilación de datos" }
+  - { id: b, text: "Instalar AMA en el cortafuegos" }
+  - { id: c, text: "Usar el conector de eventos de seguridad de Windows" }
+  - { id: d, text: "Subir archivos CSV cada semana" }
+explanation:
+  correct: "CEF via AMA usa un reenviador Linux con Azure Monitor Agent que recibe syslog y CEF y los envía al espacio de trabajo."
+  wrong:
+    b: "El dispositivo no puede ejecutar un agente."
+    c: "Es para eventos de Windows."
+    d: "No es casi en tiempo real."

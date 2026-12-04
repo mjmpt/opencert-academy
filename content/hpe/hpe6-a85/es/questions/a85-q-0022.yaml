@@ -1,0 +1,16 @@
+id: a85-q-0022
+exam: hpe6-a85
+lang: es
+scenario: "Un ingeniero hace ping al gateway desde un cliente afectado para decidir si mirar más arriba o más abajo en la pila."
+question: "¿Qué enfoque es este?"
+options:
+  - { id: a, text: "De arriba abajo" }
+  - { id: b, text: "De abajo arriba" }
+  - { id: c, text: "Seguir el camino" }
+  - { id: d, text: "Divide y vencerás" }
+explanation:
+  correct: "Divide y vencerás empieza en el centro de la pila y sube o baja según el resultado."
+  wrong:
+    a: "Empieza por la aplicación."
+    b: "Empieza por la capa física."
+    c: "Rastrea cada salto."

@@ -1,0 +1,16 @@
+id: saa-q-0060
+exam: saa-c03
+lang: zh-hans
+scenario: "数百台 Linux 实例需要一个能够自动扩展容量的共享 POSIX 文件系统。"
+question: "哪项服务适用？"
+options:
+  - { id: a, text: "EBS gp3" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "实例存储" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "EFS 是一种共享、弹性的 NFS 文件系统。"
+  wrong:
+    a: "在大多数情况下只能挂载到单个实例。"
+    b: "用于归档存储。"
+    c: "具有临时性且仅限本地主机。"

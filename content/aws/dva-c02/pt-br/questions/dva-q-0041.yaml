@@ -1,0 +1,16 @@
+id: dva-q-0041
+exam: dva-c02
+lang: pt-br
+scenario: "Uma equipe quer ativar uma nova funcionalidade de checkout de forma gradual para todos os usuários, e revertê-la automaticamente se os erros subirem, sem uma implantação de código."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Parameter Store no nível Standard" }
+  - { id: b, text: "Variáveis de ambiente do Lambda" }
+  - { id: c, text: "Parâmetros do CloudFormation" }
+  - { id: d, text: "Chaves de funcionalidade do AWS AppConfig com uma estratégia de implantação e um alarme do CloudWatch" }
+explanation:
+  correct: "O AppConfig implanta configurações e chaves de funcionalidade com estratégias de implantação, validação e reversão baseada em alarme."
+  wrong:
+    a: "Guarda valores, mas não tem liberação gradual nem reversão por alarme."
+    b: "Alterá-las é uma implantação de configuração da função."
+    c: "Exigem uma atualização da stack."

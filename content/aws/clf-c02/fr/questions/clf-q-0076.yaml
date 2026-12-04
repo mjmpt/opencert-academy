@@ -1,0 +1,16 @@
+id: clf-q-0076
+exam: clf-c02
+lang: fr
+scenario: "Une instance EC2 utilise le stockage d'instance pour un cache et un volume EBS pour sa base de données. L'instance est arrêtée pour une maintenance, puis redémarrée."
+question: "Que devient ce qui est stocké ?"
+options:
+  - { id: a, text: "Les deux conservent leurs données" }
+  - { id: b, text: "Les deux perdent leurs données" }
+  - { id: c, text: "Les données EBS subsistent ; les données du stockage d'instance sont perdues" }
+  - { id: d, text: "Les données du stockage d'instance sont copiées automatiquement vers S3" }
+explanation:
+  correct: "Le stockage d'instance est un stockage temporaire sur l'hôte. Les volumes EBS conservent leurs données quand l'instance s'arrête."
+  wrong:
+    a: "Les données du stockage d'instance sont perdues quand l'instance s'arrête."
+    b: "Les volumes EBS persistent indépendamment de l'instance."
+    d: "Aucune copie automatique n'a lieu."

@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: it
+scenario: "I log vengono scritti una sola volta, letti raramente dopo 30 giorni ed eliminati dopo 7 anni."
+question: "Quale progettazione bilancia il costo?"
+options:
+  - { id: a, text: "Livello hot per sempre" }
+  - { id: b, text: "Gestione del ciclo di vita dei blob che sposta i dati nel livello cool, poi cold o archive, ed elimina dopo 7 anni" }
+  - { id: c, text: "Blob a blocchi premium" }
+  - { id: d, text: "Azure Files premium" }
+explanation:
+  correct: "Le regole del ciclo di vita spostano i blob in livelli più economici man mano che invecchiano, ed eliminano i dati alla fine del periodo di conservazione."
+  wrong:
+    a: "È la soluzione più costosa."
+    c: "Costo più elevato."
+    d: "Prezzi delle condivisioni file."

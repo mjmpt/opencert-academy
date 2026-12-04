@@ -1,0 +1,16 @@
+id: clf-q-0048
+exam: clf-c02
+lang: de
+scenario: "Ein Team überprüft seine Datenübertragungskosten auf AWS."
+question: "Welche Aussage trifft in den meisten Fällen zu?"
+options:
+  - { id: a, text: "Eingehende Daten aus dem Internet sind kostenlos, ausgehende Daten ins Internet werden berechnet" }
+  - { id: b, text: "Ausgehende Daten ins Internet sind kostenlos, eingehende Daten werden berechnet" }
+  - { id: c, text: "Jegliche Datenübertragung innerhalb und außerhalb von AWS ist kostenlos" }
+  - { id: d, text: "Die Datenübertragung wird in beiden Richtungen gleich berechnet" }
+explanation:
+  correct: "AWS berechnet in der Regel keine Gebühren für eingehende Datenübertragungen. Ausgehende Datenübertragungen ins Internet werden pro GB abgerechnet und zählen zu den wichtigsten Kostentreibern."
+  wrong:
+    b: "Die Richtungen sind vertauscht."
+    c: "Ausgehende Übertragungen und Übertragungen zwischen Regionen werden berechnet."
+    d: "Eingehender Verkehr ist normalerweise kostenlos, daher werden beide Richtungen nicht gleich bepreist."

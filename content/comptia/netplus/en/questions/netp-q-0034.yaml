@@ -1,0 +1,31 @@
+id: netp-q-0034
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer needs four subnets from 10.20.0.0/24 of equal size."
+question: "Which prefix gives four equal subnets?"
+options:
+  - { id: a, text: "/26" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/27" }
+  - { id: d, text: "/23" }
+answer: [a]
+explanation:
+  correct: "Borrowing two bits from a /24 gives four /26 subnets of 64 addresses each."
+  wrong:
+    b: "Two subnets."
+    c: "Eight subnets."
+    d: "Larger than the original."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, CIDR"
+    checked: 2026-11-24
+    expect: ["prefix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

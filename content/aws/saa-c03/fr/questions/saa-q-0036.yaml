@@ -1,0 +1,16 @@
+id: saa-q-0036
+exam: saa-c03
+lang: fr
+scenario: "Des analystes souhaitent exécuter des requêtes SQL sur une année de fichiers CSV et Parquet dans S3 sans gérer de serveurs."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "AWS Glue DataBrew uniquement" }
+explanation:
+  correct: "Athena exécute des requêtes SQL sans serveur directement sur les données dans S3, facturées selon le volume de données analysées."
+  wrong:
+    a: "Il faudrait charger les données dans une base de données."
+    c: "Un cache, pas un moteur de requêtes pour S3."
+    d: "DataBrew prépare les données ; ce n'est pas le moteur de requêtes SQL."

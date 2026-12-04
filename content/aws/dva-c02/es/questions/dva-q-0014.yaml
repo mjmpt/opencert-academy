@@ -1,0 +1,16 @@
+id: dva-q-0014
+exam: dva-c02
+lang: es
+scenario: "Una función de API sensible a la latencia tiene primeras solicitudes lentas tras cada despliegue y al comienzo de la jornada laboral."
+question: "¿Qué ajuste elimina los arranques en frío para el tráfico previsto?"
+options:
+  - { id: a, text: "Concurrencia reservada" }
+  - { id: b, text: "Un tiempo de espera más largo" }
+  - { id: c, text: "Concurrencia aprovisionada en el alias de la función" }
+  - { id: d, text: "Invocación asíncrona" }
+explanation:
+  correct: "La concurrencia aprovisionada mantiene listo un número de entornos de ejecución inicializados en una versión o en un alias."
+  wrong:
+    a: "Garantiza y limita la capacidad, pero no inicializa entornos por adelantado."
+    b: "No afecta a la inicialización."
+    d: "Cambia la forma de invocar la función, no los arranques en frío."

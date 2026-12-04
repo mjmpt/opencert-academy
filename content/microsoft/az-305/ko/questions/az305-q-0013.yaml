@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: ko
+scenario: "감사인은 여러 구독에 걸쳐 ISO 27001 통제 항목의 규정 준수를 지속적으로 보고 싶어 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "해당 표준을 할당한 Microsoft Defender for Cloud 규제 준수 대시보드" }
+  - { id: b, text: "Azure Advisor 비용 권장 사항" }
+  - { id: c, text: "월별 스프레드시트" }
+  - { id: d, text: "리소스 잠금" }
+explanation:
+  correct: "Defender for Cloud는 내장 표준 또는 사용자 지정 표준을 Azure Policy 평가에 대응시키고, 통제 항목별 규정 준수를 보여줍니다."
+  wrong:
+    b: "비용에 관한 내용이지 규정 준수에 관한 내용이 아닙니다."
+    c: "지속적이지 않습니다."
+    d: "규정 준수 평가와 관련이 없습니다."

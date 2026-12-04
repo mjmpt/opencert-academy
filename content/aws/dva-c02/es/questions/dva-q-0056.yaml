@@ -1,0 +1,16 @@
+id: dva-q-0056
+exam: dva-c02
+lang: es
+scenario: "Un despliegue de Lambda con CodeDeploy se queda bloqueado hasta que falla después de cerca de una hora. Según sus registros, la función de hook previa al tráfico se ejecutó correctamente."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "El peso del alias era demasiado bajo" }
+  - { id: b, text: "La memoria de la función era demasiado baja" }
+  - { id: c, text: "El grupo de despliegue no tiene alarmas" }
+  - { id: d, text: "El hook nunca llamó a PutLifecycleEventHookExecutionStatus" }
+explanation:
+  correct: "CodeDeploy espera el informe de estado del hook. Sin él, el evento del ciclo de vida expira y el despliegue falla."
+  wrong:
+    a: "Los pesos no bloquean la finalización del hook."
+    b: "El hook se ejecutó correctamente."
+    c: "Las alarmas son opcionales."

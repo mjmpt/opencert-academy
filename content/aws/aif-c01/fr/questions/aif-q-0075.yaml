@@ -1,0 +1,16 @@
+id: aif-q-0075
+exam: aif-c01
+lang: fr
+scenario: "La politique de l'entreprise indique que les appels qu'une application située dans un VPC adresse à Amazon Bedrock ne doivent pas transiter par l'internet public."
+question: "Que doit utiliser l'équipe ?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "Points de terminaison VPC d'interface avec AWS PrivateLink" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "Les points de terminaison d'interface AWS PrivateLink assurent une connectivité privée entre un VPC et Amazon Bedrock, sans passer par l'internet public."
+  wrong:
+    a: "Inspector détecte les vulnérabilités logicielles."
+    c: "Artifact fournit des rapports de conformité."
+    d: "Polly est un service de synthèse vocale."

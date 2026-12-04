@@ -1,0 +1,142 @@
+# Microsoft Security, Compliance, and Identity Fundamentals, exam SC-900.
+# Facts read on Microsoft Learn on 2026-11-22 (certification page and study guide).
+# Skills copied from the study guide (Microsoft Learn, CC BY 4.0).
+checked: 2026-11-22
+
+exams:
+  - id: sc-900
+    vendor: Microsoft
+    name: "Microsoft Certified: Security, Compliance, and Identity Fundamentals"
+    code: SC-900
+    version: "skills measured as of 2026-10-21"
+    target_for_content: true
+    exam_languages: [en, ja, zh-Hans, ko, fr, es, pt-BR, ru, ar-SA, id, de, zh-Hant, it]
+    language_notes: "Localized versions are updated about eight weeks after the English version. Candidates can request 30 extra minutes if their language is not offered."
+    question_count: not stated
+    duration_minutes: 45
+    passing_score: "700"
+    aliases: ["Security, Compliance, and Identity Fundamentals", "SC900", "Microsoft Security Fundamentals"]
+    practice: { questions: 45, minutes: 45, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; fundamentals exams usually have 40 to 60 questions." }
+    price_usd: "not stated (based on the country or region where the exam is proctored)"
+    retirement: not stated
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900
+    skills_checked: 2026-11-22
+    domains:
+      - id: sc900-1
+        name: "Describe the concepts of security, compliance, and identity"
+        weight: "10-15%"
+        objectives:
+          - id: sc900-1.1
+            name: Describe security and compliance concepts
+            skills:
+              - { id: sc900-1.1.1, name: Describe the shared responsibility model }
+              - { id: sc900-1.1.2, name: Describe defense-in-depth }
+              - { id: sc900-1.1.3, name: Describe the Zero Trust model }
+              - { id: sc900-1.1.4, name: Describe encryption and hashing }
+              - { id: sc900-1.1.5, name: "Describe Governance, Risk, and Compliance (GRC) concepts" }
+          - id: sc900-1.2
+            name: Define identity concepts
+            skills:
+              - { id: sc900-1.2.1, name: Define identity as the primary security perimeter }
+              - { id: sc900-1.2.2, name: Define authentication }
+              - { id: sc900-1.2.3, name: Define authorization }
+              - { id: sc900-1.2.4, name: Describe identity providers }
+              - { id: sc900-1.2.5, name: Describe the concept of directory services and Active Directory }
+              - { id: sc900-1.2.6, name: Describe the concept of federation }
+      - id: sc900-2
+        name: Describe the capabilities of Microsoft Entra
+        weight: "25-30%"
+        objectives:
+          - id: sc900-2.1
+            name: Describe function and identity types of Microsoft Entra ID
+            skills:
+              - { id: sc900-2.1.1, name: Describe Microsoft Entra ID }
+              - { id: sc900-2.1.2, name: "Describe types of identities, including workload identities" }
+              - { id: sc900-2.1.3, name: Describe hybrid identity }
+          - id: sc900-2.2
+            name: Describe authentication capabilities of Microsoft Entra ID
+            skills:
+              - { id: sc900-2.2.1, name: Describe the authentication methods }
+              - { id: sc900-2.2.2, name: Describe multifactor authentication (MFA) }
+              - { id: sc900-2.2.3, name: Describe password protection and management capabilities }
+          - id: sc900-2.3
+            name: Describe access management capabilities of Microsoft Entra ID
+            skills:
+              - { id: sc900-2.3.1, name: Describe Microsoft Entra Conditional Access }
+              - { id: sc900-2.3.2, name: Describe Microsoft Entra roles and role-based access control (RBAC) }
+          - id: sc900-2.4
+            name: Describe identity protection and governance capabilities of Microsoft Entra
+            skills:
+              - { id: sc900-2.4.1, name: Describe Microsoft Entra ID Governance }
+              - { id: sc900-2.4.2, name: Describe access reviews }
+              - { id: sc900-2.4.3, name: Describe the capabilities of Microsoft Entra Privileged Identity Management }
+              - { id: sc900-2.4.4, name: Describe Microsoft Entra ID Protection }
+      - id: sc900-3
+        name: Describe the capabilities of Microsoft security solutions
+        weight: "35-40%"
+        objectives:
+          - id: sc900-3.1
+            name: Describe core infrastructure security services in Azure
+            skills:
+              - { id: sc900-3.1.1, name: Describe Azure DDoS Protection }
+              - { id: sc900-3.1.2, name: Describe Azure Firewall }
+              - { id: sc900-3.1.3, name: Describe Azure Web Application Firewall (WAF) }
+              - { id: sc900-3.1.4, name: Describe network segmentation with Azure virtual networks }
+              - { id: sc900-3.1.5, name: Describe network security groups (NSGs) }
+              - { id: sc900-3.1.6, name: Describe Azure Bastion }
+              - { id: sc900-3.1.7, name: Describe Azure Key Vault }
+          - id: sc900-3.2
+            name: Describe security management capabilities of Azure
+            skills:
+              - { id: sc900-3.2.1, name: Describe Microsoft Defender for Cloud }
+              - { id: sc900-3.2.2, name: Describe Cloud Security Posture Management (CSPM) }
+              - { id: sc900-3.2.3, name: "Describe how security policies, standards, and recommendations improve the cloud security posture" }
+              - { id: sc900-3.2.4, name: Describe enhanced security features provided by cloud workload protection }
+          - id: sc900-3.3
+            name: Describe capabilities of Microsoft Sentinel
+            skills:
+              - { id: sc900-3.3.1, name: "Define the concepts of security information and event management (SIEM) and security orchestration automated response (SOAR)" }
+              - { id: sc900-3.3.2, name: Describe threat detection and mitigation capabilities in Microsoft Sentinel }
+          - id: sc900-3.4
+            name: Describe threat protection with Microsoft Defender XDR
+            skills:
+              - { id: sc900-3.4.1, name: Describe Microsoft Defender XDR services }
+              - { id: sc900-3.4.2, name: Describe Microsoft Defender for Office 365 }
+              - { id: sc900-3.4.3, name: Describe Microsoft Defender for Endpoint }
+              - { id: sc900-3.4.4, name: Describe Microsoft Defender for Cloud Apps }
+              - { id: sc900-3.4.5, name: Describe Microsoft Defender for Identity }
+              - { id: sc900-3.4.6, name: Describe Microsoft Defender Vulnerability Management }
+              - { id: sc900-3.4.7, name: Describe Microsoft Threat Intelligence }
+              - { id: sc900-3.4.8, name: Describe the Microsoft Defender portal }
+      - id: sc900-4
+        name: Describe the capabilities of Microsoft compliance solutions
+        weight: "20-25%"
+        objectives:
+          - id: sc900-4.1
+            name: Describe Microsoft Service Trust Portal and privacy principles
+            skills:
+              - { id: sc900-4.1.1, name: Describe the Service Trust Portal offerings }
+              - { id: sc900-4.1.2, name: Describe the privacy principles of Microsoft }
+          - id: sc900-4.2
+            name: Describe compliance management capabilities of Microsoft Purview
+            skills:
+              - { id: sc900-4.2.1, name: Describe the Microsoft Purview portal }
+              - { id: sc900-4.2.2, name: Describe Compliance Manager }
+              - { id: sc900-4.2.3, name: Describe the uses and benefits of compliance score }
+          - id: sc900-4.3
+            name: "Describe information protection, data lifecycle management, and data governance capabilities of Microsoft Purview"
+            skills:
+              - { id: sc900-4.3.1, name: Describe the data classification capabilities }
+              - { id: sc900-4.3.2, name: Describe the benefits of Content explorer and Activity explorer }
+              - { id: sc900-4.3.3, name: Describe sensitivity labels and sensitivity label policies }
+              - { id: sc900-4.3.4, name: Describe data loss prevention (DLP) }
+              - { id: sc900-4.3.5, name: Describe records management }
+              - { id: sc900-4.3.6, name: "Describe retention policies, retention labels, and retention label policies" }
+          - id: sc900-4.4
+            name: "Describe insider risk, eDiscovery, and audit capabilities in Microsoft Purview"
+            skills:
+              - { id: sc900-4.4.1, name: Describe insider risk management }
+              - { id: sc900-4.4.2, name: Describe eDiscovery solutions in Microsoft Purview }
+              - { id: sc900-4.4.3, name: Describe audit solutions in Microsoft Purview }

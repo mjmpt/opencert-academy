@@ -1,0 +1,16 @@
+id: pca-q-0084
+exam: gcp-pca
+lang: ja
+scenario: "顧客は、会社のGoogle Cloud上のアプリケーションについて、最近のペネトレーションテストを求めています。"
+question: "Google Cloudでのペネトレーションテストには、何が当てはまりますか。"
+options:
+  - { id: a, text: "禁止されている" }
+  - { id: b, text: "到達できるGoogle Cloudのプロジェクトなら、どれでもテストしてよい" }
+  - { id: c, text: "テストできるのはGoogleだけ" }
+  - { id: d, text: "顧客は、Google Cloudの利用規約と利用ポリシーに従えば、自分のプロジェクトをテストできる" }
+explanation:
+  correct: "規約の範囲内で、自分のリソースをテストできます。範囲と遂行のルールは合意しなければなりません。"
+  wrong:
+    a: "顧客は自分のリソースをテストできます。"
+    b: "テストしてよいのは自分のリソースだけです。"
+    c: "顧客が自分でテストを依頼します。"

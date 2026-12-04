@@ -1,0 +1,31 @@
+id: cissp-q-0073
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users suddenly cannot get Kerberos tickets; nothing else changed except a failed NTP server."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Clock skew between clients and the KDC" }
+  - { id: b, text: "Expired TLS certificates" }
+  - { id: c, text: "A RADIUS outage" }
+  - { id: d, text: "Too many SAML assertions" }
+answer: [a]
+explanation:
+  correct: "Kerberos uses timestamps; clocks that drift beyond the tolerance (often 5 minutes) cause failures."
+  wrong:
+    b: "Kerberos does not depend on them by default."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc4120
+    title: "RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)"
+    checked: 2026-11-23
+    expect: ["kerberos"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

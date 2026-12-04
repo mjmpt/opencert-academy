@@ -1,0 +1,31 @@
+id: cc-q-0043
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server was compromised through a vulnerability that the vendor had fixed eight months earlier."
+question: "Which process failed?"
+options:
+  - { id: a, text: "Change management" }
+  - { id: b, text: "Business continuity" }
+  - { id: c, text: "Patch management" }
+  - { id: d, text: "Identity management" }
+answer: [c]
+explanation:
+  correct: "Patch management tracks, prioritizes, tests and applies vendor fixes within agreed times."
+  wrong:
+    a: "Change management controls changes; the missing step was applying a fix."
+    b: "BC keeps the business running after disruption."
+    d: "Identity was not the entry point."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/patch_management
+    title: "Patch management (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aplus-q-0100
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC cannot join the domain. ipconfig shows DNS server 8.8.8.8."
+question: "What is the fix?"
+options:
+  - { id: a, text: "Change the computer name" }
+  - { id: b, text: "Point DNS to the internal DNS servers that host the domain" }
+  - { id: c, text: "Disable the firewall" }
+  - { id: d, text: "Use a static public IP" }
+answer: [b]
+explanation:
+  correct: "Domain clients must use DNS that can locate domain controllers."
+  wrong:
+    a: "Not the cause."
+    c: "Not the cause."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+    title: "Active Directory Domain Services overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["active directory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

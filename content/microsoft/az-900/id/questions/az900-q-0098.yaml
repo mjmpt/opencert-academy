@@ -1,0 +1,16 @@
+id: az900-q-0098
+exam: az-900
+lang: id
+scenario: "Perusahaan menginginkan tagihan terpisah untuk divisi ritel dan grosirnya di Azure."
+question: "Apa cara paling sederhana?"
+options:
+  - { id: a, text: "Kunci sumber daya terpisah" }
+  - { id: b, text: "Langganan terpisah untuk setiap divisi" }
+  - { id: c, text: "Availability zones terpisah" }
+  - { id: d, text: "Tenant Entra ID terpisah untuk setiap VM" }
+explanation:
+  correct: "Langganan adalah batas penagihan; masing-masing mendapatkan faktur dan laporan biaya sendiri."
+  wrong:
+    a: "Kunci tidak memengaruhi penagihan."
+    c: "Ketahanan fisik, bukan penagihan."
+    d: "Tidak perlu dan tingkat yang salah."

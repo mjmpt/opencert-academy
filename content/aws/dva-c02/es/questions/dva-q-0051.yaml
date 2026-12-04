@@ -1,0 +1,16 @@
+id: dva-q-0051
+exam: dva-c02
+lang: es
+scenario: "Una misma REST API tiene las etapas dev y prod. Cada etapa debe llamar al alias de Lambda correspondiente sin tener dos definiciones de API."
+question: "¿Qué debe usar el desarrollador?"
+options:
+  - { id: a, text: "Dos APIs separadas" }
+  - { id: b, text: "Un plan de uso por etapa" }
+  - { id: c, text: "Una plantilla de mapeo" }
+  - { id: d, text: "Una variable de etapa en el ARN de la función de la integración" }
+explanation:
+  correct: "Las variables de etapa actúan como variables de entorno de una etapa; ${stageVariables.alias} en el ARN selecciona el alias de cada etapa."
+  wrong:
+    a: "Funciona, pero duplica las definiciones."
+    b: "Controla cuotas, no integraciones."
+    c: "Transforma cargas, no la función de destino."

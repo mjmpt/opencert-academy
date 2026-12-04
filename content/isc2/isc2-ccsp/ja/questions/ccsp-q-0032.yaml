@@ -1,0 +1,16 @@
+id: ccsp-q-0032
+exam: isc2-ccsp
+lang: ja
+scenario: "ある上場企業の監査人が、クラウド上の会計元帳に関する財務報告に係る内部統制をテストしています。"
+question: "これらの統制に一般的に用いられるフレームワークはどれですか。"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "COSO" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "ISO/IEC 27018" }
+explanation:
+  correct: "COSOは、SOX法評価の背景にある一般的な内部統制フレームワークです。"
+  wrong:
+    a: "アプリケーションセキュリティのフレームワークです。"
+    c: "脅威モデリングの手法です。"
+    d: "クラウドプライバシーの規格です。"

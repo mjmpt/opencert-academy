@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: fr
+scenario: "Un formateur explique des contrôles dont une partie est assurée par AWS et une autre partie par le client."
+question: "Quel contrôle est un exemple de contrôle partagé ?"
+options:
+  - { id: a, text: "La sécurité physique du centre de données" }
+  - { id: b, text: "La gestion des correctifs" }
+  - { id: c, text: "La classification des données clients" }
+  - { id: d, text: "La destruction des disques défaillants" }
+explanation:
+  correct: "Dans la gestion des correctifs, AWS corrige l'infrastructure, tandis que le client corrige ses systèmes d'exploitation invités et ses applications."
+  wrong:
+    a: "Cela relève entièrement de la responsabilité d'AWS."
+    c: "Cela relève entièrement de la responsabilité du client."
+    d: "Cela fait partie de la responsabilité d'AWS sur l'infrastructure."

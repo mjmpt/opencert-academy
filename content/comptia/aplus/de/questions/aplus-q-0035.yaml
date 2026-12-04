@@ -1,0 +1,16 @@
+id: aplus-q-0035
+exam: aplus
+lang: de
+scenario: "Ein PC kann 1.1.1.1 anpingen, aber keine Website über ihren Namen öffnen."
+question: "Welcher Befehl bestätigt die Ursache am besten?"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "tracert" }
+  - { id: c, text: "chkdsk" }
+  - { id: d, text: "netstat" }
+explanation:
+  correct: "Wenn die Namensauflösung fehlschlägt, während IP funktioniert, deutet dies auf DNS hin; nslookup testet dies."
+  wrong:
+    b: "Zeigt den Pfad an, der bereits funktioniert."
+    c: "Datenträgerprüfung."
+    d: "Zeigt Verbindungen an."

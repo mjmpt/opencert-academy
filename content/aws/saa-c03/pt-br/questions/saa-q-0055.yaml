@@ -1,0 +1,16 @@
+id: saa-q-0055
+exam: saa-c03
+lang: pt-br
+scenario: "Um evento precisa chegar ao mesmo tempo a três serviços independentes: e-mail, análise e estoque."
+question: "Qual padrão atende a essa necessidade?"
+options:
+  - { id: a, text: "Uma fila SQS lida pelos três" }
+  - { id: b, text: "Um tópico do SNS com uma fila SQS assinada para cada serviço" }
+  - { id: c, text: "Uma tarefa cron em uma EC2" }
+  - { id: d, text: "Consulta direta e repetida ao banco de dados" }
+explanation:
+  correct: "O fan-out do SNS entrega cada mensagem a todos os assinantes."
+  wrong:
+    a: "Cada mensagem vai para um único consumidor."
+    c: "Não é orientado a eventos."
+    d: "Ineficiente."

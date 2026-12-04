@@ -1,0 +1,16 @@
+id: az900-q-0068
+exam: az-900
+lang: de
+scenario: "Ein Verteidigungsauftragnehmer muss klassifizierte Workloads auf vollständig kontrollierter Hardware ohne gemeinsame Mandantenfähigkeit (Tenancy) betreiben."
+question: "Welches Cloud-Modell passt am besten?"
+options:
+  - { id: a, text: "Public Cloud" }
+  - { id: b, text: "Private Cloud" }
+  - { id: c, text: "Nur SaaS" }
+  - { id: d, text: "Serverless Public Cloud" }
+explanation:
+  correct: "Eine Private Cloud wird von einer einzigen Organisation genutzt und bietet die größte Kontrolle über die Hardware."
+  wrong:
+    a: "Die Hardware wird gemeinsam genutzt und vom Anbieter betrieben."
+    c: "Bereitstellungsart, kein Bereitstellungsmodell, und vom Anbieter betrieben."
+    d: "Weiterhin gemeinsam genutzte Anbieter-Hardware."

@@ -1,0 +1,31 @@
+id: cbr-q-0064
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An attacker exfiltrates data over a channel that no rule covers. No alert is raised."
+question: "How is this outcome classified?"
+options:
+  - { id: a, text: "True positive" }
+  - { id: b, text: "False positive" }
+  - { id: c, text: "True negative" }
+  - { id: d, text: "False negative" }
+answer: [d]
+explanation:
+  correct: "A real attack with no alert is a false negative, the most dangerous outcome because nobody knows."
+  wrong:
+    a: "No alert was raised."
+    b: "There was a real attack."
+    c: "A true negative means there was no attack."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_negative
+    title: "False negative (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["false negative"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

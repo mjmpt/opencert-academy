@@ -1,0 +1,31 @@
+id: sp8-q-0065
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scan shows two findings. Finding 1 has CVSS 7.4, is listed in the CISA Known Exploited Vulnerabilities catalog and affects an internet-facing VPN. Finding 2 has CVSS 9.6 on an isolated test server with no known exploitation."
+question: "Which should the team fix first?"
+options:
+  - { id: a, text: "Finding 1, because it is exploited in the wild on an exposed system" }
+  - { id: b, text: "Finding 2, because the highest CVSS score always goes first" }
+  - { id: c, text: "Both at the same time, because CVSS scores above 7 are equal" }
+  - { id: d, text: "Neither until the vendor raises the scores" }
+answer: [a]
+explanation:
+  correct: "Known exploitation on an internet-facing system makes the likelihood of attack much higher than a higher base score on an isolated host."
+  wrong:
+    b: "Base scores ignore exploitation and exposure."
+    c: "Scores and risk differ; prioritization is needed."
+    d: "Waiting leaves an exploited flaw open."
+sources:
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    title: "Known Exploited Vulnerabilities Catalog (CISA)"
+    checked: 2026-11-25
+    expect: ["Known Exploited Vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

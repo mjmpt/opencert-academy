@@ -1,0 +1,16 @@
+id: ccna-q-0052
+exam: ccna-v2
+lang: ja
+scenario: "ポートセキュリティが既定の設定で構成されており、そのポートに未知の MAC アドレスが現れました。"
+question: "何が起きますか。"
+options:
+  - { id: a, text: "ポートが err-disabled になる (shutdown モード)" }
+  - { id: b, text: "フレームは静かに破棄され、ポートは up のままになる" }
+  - { id: c, text: "フレームは破棄されてログに記録され、ポートは up のままになる" }
+  - { id: d, text: "新しい MAC が古いものに置き換わる" }
+explanation:
+  correct: "既定の違反モードは shutdown で、これによりポートが err-disabled になります。"
+  wrong:
+    b: "それは protect モードです。"
+    c: "それは restrict モードです。"
+    d: "既定の動作ではありません。"

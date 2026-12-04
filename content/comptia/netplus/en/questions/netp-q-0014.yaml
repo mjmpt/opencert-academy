@@ -1,0 +1,31 @@
+id: netp-q-0014
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Private cloud instances need to download updates from the internet without accepting inbound connections from it."
+question: "What should be configured?"
+options:
+  - { id: a, text: "An internet gateway with public IPs on each instance" }
+  - { id: b, text: "A VPN gateway" }
+  - { id: c, text: "A NAT gateway for outbound traffic" }
+  - { id: d, text: "A load balancer" }
+answer: [c]
+explanation:
+  correct: "NAT gateways let private instances start outbound connections while blocking unsolicited inbound traffic."
+  wrong:
+    a: "Exposes instances."
+    b: "Connects to other networks privately."
+    d: "For inbound distribution."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets"
+    checked: 2026-11-24
+    expect: ["private internets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

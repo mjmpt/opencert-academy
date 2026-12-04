@@ -1,0 +1,16 @@
+id: dva-q-0064
+exam: dva-c02
+lang: pt-br
+scenario: "Um serviço do ECS atrás de um Application Load Balancer precisa de releases que possam ser revertidas em segundos."
+question: "Qual abordagem de implantação se encaixa melhor?"
+options:
+  - { id: a, text: "Atualização rolling no local, sem tarefas extras" }
+  - { id: b, text: "Blue/green do CodeDeploy com dois target groups" }
+  - { id: c, text: "Tudo de uma vez no EC2" }
+  - { id: d, text: "Substituição manual de tarefas" }
+explanation:
+  correct: "O blue/green do ECS mantém o conjunto original de tarefas atrás do seu target group, então o rollback é apenas uma troca de tráfego."
+  wrong:
+    a: "O rollback exige outra atualização rolling."
+    c: "Não é uma estratégia do ECS e causa tempo de inatividade."
+    d: "Lenta e sujeita a erros."

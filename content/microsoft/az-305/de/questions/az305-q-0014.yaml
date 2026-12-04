@@ -1,0 +1,16 @@
+id: az305-q-0014
+exam: az-305
+lang: de
+scenario: "Gastbenutzer von Partnern behalten ihren Zugriff lange nach dem Ende der Projekte."
+question: "Welche Funktion der Identitätsgovernance sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Standortrichtlinien für Bedingten Zugriff" }
+  - { id: b, text: "Kennwortschutz" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Zugriffsüberprüfungen (und Entitlement Management mit ablaufenden Zugriffspaketen)" }
+explanation:
+  correct: "Zugriffsüberprüfungen lassen Eigentümer den Zugriff regelmäßig bestätigen oder entfernen. Zugriffspakete können zeitlich begrenzten Zugriff gewähren."
+  wrong:
+    a: "Steuert die Anmeldung, nicht den Lebenszyklus des Zugriffs."
+    b: "Hat damit nichts zu tun."
+    c: "Steuert Ressourcen, nicht Identitäten."

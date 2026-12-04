@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: pt-br
+scenario: "Um analista quer que o Defender XDR investigue alertas automaticamente e proponha ações de correção que apareçam na Action center."
+question: "Qual recurso é este?"
+options:
+  - { id: a, text: "Caça avançada" }
+  - { id: b, text: "Investigação e resposta automatizadas (AIR)" }
+  - { id: c, text: "Threat analytics" }
+  - { id: d, text: "Secure Score" }
+explanation:
+  correct: "O AIR investiga alertas, reúne evidências e recomenda ou executa ações de correção, que são revisadas na Action center."
+  wrong:
+    a: "Ferramenta de consulta manual."
+    c: "Relatórios sobre ameaças."
+    d: "Mede a postura de segurança."

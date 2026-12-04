@@ -1,0 +1,16 @@
+id: clf-q-0074
+exam: clf-c02
+lang: pt-br
+scenario: "A equipe de segurança precisa bloquear uma faixa de endereços IP de alcançar qualquer instância em uma sub-rede pública."
+question: "O que ela deve usar?"
+options:
+  - { id: a, text: "Uma regra de negação na network ACL da sub-rede" }
+  - { id: b, text: "Uma regra de negação em um security group" }
+  - { id: c, text: "Um NAT gateway" }
+  - { id: d, text: "Uma rota para o internet gateway" }
+explanation:
+  correct: "As network ACLs são regras sem estado no nível da sub-rede que aceitam permissão e negação, então podem bloquear uma faixa para a sub-rede inteira."
+  wrong:
+    b: "Os security groups aceitam apenas regras de permissão."
+    c: "Os NAT gateways permitem conexões de saída a partir de sub-redes privadas."
+    d: "As rotas não filtram por endereço de origem."

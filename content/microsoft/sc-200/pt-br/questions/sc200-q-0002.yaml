@@ -1,0 +1,16 @@
+id: sc200-q-0002
+exam: sc-200
+lang: pt-br
+scenario: "Um aplicativo de negócio dispara um alerta benigno conhecido em 300 dispositivos todos os dias, e os analistas perdem tempo fechando esse alerta."
+question: "Qual é a melhor forma de reduzir esse ruído sem perder os outros alertas?"
+options:
+  - { id: a, text: "Desabilitar o Microsoft Defender for Endpoint nesses dispositivos" }
+  - { id: b, text: "Excluir os incidentes todas as manhãs" }
+  - { id: c, text: "Criar uma regra de ajuste (supressão) de alertas limitada a esse alerta e ao arquivo ou caminho do aplicativo" }
+  - { id: d, text: "Reduzir a gravidade de todos os alertas" }
+explanation:
+  correct: "As regras de ajuste de alertas ocultam ou resolvem alertas correspondentes com base em condições precisas, mantendo as outras detecções intactas."
+  wrong:
+    a: "Remove a proteção."
+    b: "O ruído continua voltando."
+    d: "Também oculta ameaças reais."

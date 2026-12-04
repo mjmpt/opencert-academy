@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: es
+scenario: "Unos atacantes hacen reconocimiento y movimiento lateral contra controladores de dominio locales."
+question: "¿Qué producto está diseñado para detectarlo?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity usa señales del Active Directory local para detectar reconocimiento, credenciales comprometidas y movimiento lateral."
+  wrong:
+    a: "Se centra en aplicaciones SaaS."
+    b: "Se centra en el riesgo de inicio de sesión en la nube."
+    c: "Recopilación de pruebas legales."

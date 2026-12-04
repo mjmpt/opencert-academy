@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: zh-hant
+scenario: "博物館的服務機台應能快速回答口語問題，並自然地輪流對話。"
+question: "哪一個選項最適合？"
+options:
+  - { id: a, text: "對參觀者的照片進行 OCR" }
+  - { id: b, text: "影像生成模型" }
+  - { id: c, text: "在 Foundry 中部署的支援音訊的多模態模型" }
+  - { id: d, text: "關鍵片語擷取" }
+explanation:
+  correct: "支援音訊的模型可以直接接受語音提示，並降低延遲。"
+  wrong:
+    a: "與此無關。"
+    b: "與此無關。"
+    d: "僅處理文字。"

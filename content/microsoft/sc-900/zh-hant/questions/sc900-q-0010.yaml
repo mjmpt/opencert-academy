@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: zh-hant
+scenario: "使用者一再選擇包含公司名稱的密碼。"
+question: "哪一項功能可以封鎖這些密碼？"
+options:
+  - { id: a, text: "條件式存取" }
+  - { id: b, text: "存取審查" }
+  - { id: c, text: "Microsoft Entra 密碼保護，搭配自訂禁用密碼清單" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "密碼保護會結合全域清單與自訂字詞清單，封鎖弱密碼。"
+  wrong:
+    a: "條件式存取控制的是存取決策，而不是密碼的選擇。"
+    b: "存取審查檢視的是存取權，而不是密碼。"
+    d: "這是用於虛擬機器的遠端存取服務。"

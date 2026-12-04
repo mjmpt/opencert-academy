@@ -1,0 +1,31 @@
+id: netp-q-0021
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two buildings 2 km apart need a 10 Gbps link with no electrical interference."
+question: "Which medium fits?"
+options:
+  - { id: a, text: "Cat 6A copper" }
+  - { id: b, text: "Coaxial cable" }
+  - { id: c, text: "Multimode fiber OM3" }
+  - { id: d, text: "Single-mode fiber" }
+answer: [d]
+explanation:
+  correct: "Single-mode fiber covers kilometers at high speeds and is immune to electrical interference."
+  wrong:
+    a: "Limited to 100 m."
+    b: "Not suitable for 10 Gbps Ethernet at 2 km."
+    c: "Reach for 10 Gbps is a few hundred meters."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

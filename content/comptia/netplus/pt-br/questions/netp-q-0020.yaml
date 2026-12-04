@@ -1,0 +1,16 @@
+id: netp-q-0020
+exam: netplus
+lang: pt-br
+scenario: "Um único pacote é enviado de um host para todos os hosts da sub-rede local, como uma requisição ARP."
+question: "Que tipo de tráfego é este?"
+options:
+  - { id: a, text: "Unicast" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Anycast" }
+explanation:
+  correct: "Tráfego broadcast vai para todos os hosts do domínio de broadcast."
+  wrong:
+    a: "Um para um."
+    c: "Um para um grupo que se inscreveu."
+    d: "Um para o mais próximo entre vários."

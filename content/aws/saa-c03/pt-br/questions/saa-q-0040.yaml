@@ -1,0 +1,16 @@
+id: saa-q-0040
+exam: saa-c03
+lang: pt-br
+scenario: "Um job em lote noturno pode ser parado e reiniciado a partir de checkpoints. A empresa quer o menor custo de computação."
+question: "Qual opção de compra se encaixa?"
+options:
+  - { id: a, text: "Instâncias On-Demand" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Instâncias Spot" }
+  - { id: d, text: "Uma instância reservada de três anos para a capacidade de pico" }
+explanation:
+  correct: "Instâncias Spot oferecem grandes descontos para cargas flexíveis e interrompíveis; os checkpoints lidam com as interrupções."
+  wrong:
+    a: "Sem desconto."
+    b: "A mais cara; serve a necessidades de licenciamento."
+    d: "Um compromisso para um job que só roda à noite desperdiça dinheiro."

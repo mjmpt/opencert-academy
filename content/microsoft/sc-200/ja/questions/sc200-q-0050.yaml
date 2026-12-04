@@ -1,0 +1,16 @@
+id: sc200-q-0050
+exam: sc-200
+lang: ja
+scenario: "ハンターが、デバイスから不審な IP アドレスへの送信接続を調べたいと考えています。"
+question: "クエリではどの高度なハンティングテーブルを使用する必要がありますか？"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+explanation:
+  correct: "DeviceNetworkEvents には、Defender for Endpoint デバイスからのネットワーク接続（リモート IP やポートを含む）が保持されます。"
+  wrong:
+    a: "メール配信データです。"
+    b: "ID サインインデータです。"
+    d: "クラウドアプリのアクティビティです。"

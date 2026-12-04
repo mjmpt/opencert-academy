@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: id
+scenario: "Pengguna terus memilih kata sandi yang menyertakan nama perusahaan."
+question: "Fitur manakah yang dapat memblokir kata sandi tersebut?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Access reviews" }
+  - { id: c, text: "Microsoft Entra Password Protection dengan daftar kata sandi terlarang kustom" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Password Protection memblokir kata sandi lemah menggunakan daftar global ditambah daftar istilah kustom."
+  wrong:
+    a: "Mengontrol keputusan akses, bukan pilihan kata sandi."
+    b: "Meninjau akses, bukan kata sandi."
+    d: "Akses jarak jauh ke VM."

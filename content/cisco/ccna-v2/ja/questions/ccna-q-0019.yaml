@@ -1,0 +1,16 @@
+id: ccna-q-0019
+exam: ccna-v2
+lang: ja
+scenario: "デスクのポートに、IP 電話が接続され、その電話に PC がつながっています。"
+question: "どの設定が適していますか。"
+options:
+  - { id: a, text: "すべての VLAN を許可した switchport mode trunk" }
+  - { id: b, text: "switchport access vlan 10 のみ" }
+  - { id: c, text: "switchport access vlan 10 と switchport voice vlan 110" }
+  - { id: d, text: "no switchport" }
+explanation:
+  correct: "PC はタグのないアクセス VLAN を使い、電話は自身のトラフィックを音声 VLAN でタグ付けします。どちらも 1 つのアクセスポートで行われます。"
+  wrong:
+    a: "電話と PC には不要です。"
+    b: "電話には音声 VLAN が必要です。"
+    d: "これはルーテッドポートになります。"

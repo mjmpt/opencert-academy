@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: zh-hans
+scenario: "一名分析人员希望 Defender XDR 自动调查警报，并提出显示在操作中心中的修复操作建议。"
+question: "这是哪项功能？"
+options:
+  - { id: a, text: "高级狩猎 (Advanced hunting)" }
+  - { id: b, text: "自动调查与响应 (AIR)" }
+  - { id: c, text: "威胁分析 (Threat analytics)" }
+  - { id: d, text: "安全分数 (Secure Score)" }
+explanation:
+  correct: "AIR 会调查警报、收集证据并建议或执行修复操作，这些操作可在操作中心中审阅。"
+  wrong:
+    a: "手动查询工具。"
+    c: "威胁报告。"
+    d: "衡量安全态势。"

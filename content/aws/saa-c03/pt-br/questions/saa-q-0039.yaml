@@ -1,0 +1,16 @@
+id: saa-q-0039
+exam: saa-c03
+lang: pt-br
+scenario: "Um data lake tem objetos com padrões de acesso imprevisíveis. A equipe não quer analisar padrões nem pagar taxas de recuperação."
+question: "Qual classe de armazenamento se encaixa?"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 Glacier Deep Archive" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "O Intelligent-Tiering move objetos entre camadas de acesso automaticamente, sem taxa de recuperação, por uma pequena cobrança de monitoramento."
+  wrong:
+    a: "Tem taxa de recuperação e serve a acesso raro conhecido."
+    c: "A recuperação leva horas."
+    d: "Uma única AZ, com taxa de recuperação."

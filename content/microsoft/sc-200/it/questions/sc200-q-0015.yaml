@@ -1,0 +1,16 @@
+id: sc200-q-0015
+exam: sc-200
+lang: it
+scenario: "Un MSSP gestisce Sentinel per diversi clienti in tenant separati e desidera che gli analisti lavorino da un'unica posizione."
+question: "Qual è l'approccio consigliato?"
+options:
+  - { id: a, text: "Utilizzare Azure Lighthouse mantenendo le aree di lavoro nel tenant di ciascun cliente" }
+  - { id: b, text: "Copiare tutti i log dei clienti in un'unica area di lavoro dell'MSSP" }
+  - { id: c, text: "Assegnare agli analisti account guest con ruolo Owner in ogni tenant" }
+  - { id: d, text: "Utilizzare una password condivisa per tutti i tenant" }
+explanation:
+  correct: "Azure Lighthouse delega l'accesso alle aree di lavoro dei clienti in modo che gli analisti possano gestirle dal tenant dell'MSSP senza spostare i dati."
+  wrong:
+    b: "Sposta i dati dei clienti al di fuori del loro tenant e comporta problemi di costi e privacy."
+    c: "Privilegi eccessivi."
+    d: "Non sicuro."

@@ -1,0 +1,16 @@
+id: ccsp-q-0148
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名 CISO 询问在将系统迁移至云端时，由谁决定公司愿意接受多大程度的风险。"
+question: "由谁设定风险偏好？"
+options:
+  - { id: a, text: "高级管理层与董事会" }
+  - { id: b, text: "云服务提供商" }
+  - { id: c, text: "每位开发人员" }
+  - { id: d, text: "外部审计师" }
+explanation:
+  correct: "风险偏好由最高管理层设定，并用于指导较低层级的决策。"
+  wrong:
+    b: "提供商的风险并非客户的风险。"
+    c: "决策层级不合适。"
+    d: "审计师提供的是鉴证，而非设定风险偏好。"

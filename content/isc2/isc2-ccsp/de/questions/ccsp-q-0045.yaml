@@ -1,0 +1,16 @@
+id: ccsp-q-0045
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Team betreibt Linux-VMs auf einer IaaS-Plattform. Eine kritische Kernel-Schwachstelle wird bekannt gegeben."
+question: "Wer ist für das Patchen des Gastbetriebssystems verantwortlich?"
+options:
+  - { id: a, text: "Der Anbieter, da ihm die Hardware gehört" }
+  - { id: b, text: "Niemand, bis der Anbieter eine Sicherheitsempfehlung veröffentlicht" }
+  - { id: c, text: "Der Hardwarehersteller" }
+  - { id: d, text: "Der Kunde" }
+explanation:
+  correct: "Bei IaaS verwaltet der Kunde das Gastbetriebssystem, die Anwendungen und die Daten; der Anbieter verwaltet die physischen Hosts und die Virtualisierungsschicht."
+  wrong:
+    a: "Der Anbieter patcht den Hypervisor und die physische Schicht."
+    b: "Abwarten lässt das System ungeschützt."
+    c: "An Aktualisierungen des Gastbetriebssystems nicht beteiligt."

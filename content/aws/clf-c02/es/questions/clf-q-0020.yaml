@@ -1,0 +1,21 @@
+id: clf-q-0020
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa tiene 40 cuentas de AWS. El personal inicia sesión con sus cuentas de Microsoft
+  Entra ID y necesita permisos distintos en cada cuenta de AWS.
+question: >
+  ¿Qué servicio se recomienda para este acceso de la plantilla?
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "Un usuario de IAM por persona en cada cuenta" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: >
+    IAM Identity Center se conecta a un proveedor de identidad externo, ofrece inicio de sesión
+    único y asigna permission sets por cuenta.
+  wrong:
+    b: "Cognito gestiona el inicio de sesión de los clientes de sus aplicaciones, no el acceso de la plantilla a las cuentas."
+    c: "Usuarios de IAM separados en 40 cuentas son 40 juegos de credenciales de larga duración por persona."
+    d: "Simple AD es un directorio básico y no asigna permisos entre cuentas de AWS."

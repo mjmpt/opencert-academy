@@ -1,0 +1,31 @@
+id: ai901-q-0003
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company names an owner for its AI hiring tool, keeps audit logs, and lets candidates appeal decisions to a human panel."
+question: "Which principle do these measures mainly address?"
+options:
+  - { id: a, text: "Accountability" }
+  - { id: b, text: "Inclusiveness" }
+  - { id: c, text: "Reliability and safety" }
+  - { id: d, text: "Transparency" }
+answer: [a]
+explanation:
+  correct: "Accountability means people are responsible for AI systems and their outcomes, with oversight and recourse."
+  wrong:
+    b: "Inclusiveness is about designing for all users."
+    c: "That concerns consistent and safe behavior."
+    d: "Explanations help transparency; ownership and appeals are accountability."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["accountability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

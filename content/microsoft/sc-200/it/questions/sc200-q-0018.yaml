@@ -1,0 +1,16 @@
+id: sc200-q-0018
+exam: sc-200
+lang: it
+scenario: "Un'appliance firewall può inviare solo messaggi CEF tramite syslog. Non può eseguire un agent."
+question: "Come va collegata a Sentinel?"
+options:
+  - { id: a, text: "Inviare il CEF a un log forwarder Linux che esegue AMA, configurato dal connector CEF via AMA e da una data collection rule" }
+  - { id: b, text: "Installare AMA sul firewall" }
+  - { id: c, text: "Usare il connector Windows Security Events" }
+  - { id: d, text: "Caricare file CSV ogni settimana" }
+explanation:
+  correct: "CEF via AMA usa un forwarder Linux con Azure Monitor Agent che riceve syslog e CEF e li invia al workspace."
+  wrong:
+    b: "L'appliance non può eseguire un agent."
+    c: "Serve per gli eventi Windows."
+    d: "Non avviene in tempo quasi reale."

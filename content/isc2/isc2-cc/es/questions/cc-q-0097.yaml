@@ -1,0 +1,16 @@
+id: cc-q-0097
+exam: isc2-cc
+lang: es
+scenario: "Un agente de mesa de ayuda puede restablecer contraseñas, pero no puede cambiar las reglas del cortafuegos."
+question: "¿Qué principio se aplica?"
+options:
+  - { id: a, text: "Mínimo privilegio" }
+  - { id: b, text: "Control dual" }
+  - { id: c, text: "Rotación de puestos" }
+  - { id: d, text: "Disponibilidad" }
+explanation:
+  correct: "El mínimo privilegio otorga solo los derechos necesarios para la tarea."
+  wrong:
+    b: "Necesita a dos personas."
+    c: "Consiste en mover funciones."
+    d: "Es un objetivo de seguridad."

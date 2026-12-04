@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: es
+scenario: "Un equipo quiere ejecutar contenedores en ECS sin gestionar instancias EC2."
+question: "¿Qué tipo de lanzamiento encaja?"
+options:
+  - { id: a, text: "Tipo de lanzamiento EC2" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "Fargate ejecuta contenedores sin aprovisionar servidores."
+  wrong:
+    a: "Usted gestiona las instancias."
+    b: "Servidores físicos."
+    c: "Es otro servicio."

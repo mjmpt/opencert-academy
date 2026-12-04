@@ -1,0 +1,31 @@
+id: cysa-q-0047
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company moves from a flat network to an architecture where every access request is verified, regardless of network location."
+question: "Which model is this?"
+options:
+  - { id: a, text: "Defense in depth only" }
+  - { id: b, text: "Zero trust" }
+  - { id: c, text: "Perimeter security" }
+  - { id: d, text: "Air gap" }
+answer: [b]
+explanation:
+  correct: "Zero trust continuously verifies identity, device and context for each access."
+  wrong:
+    a: "Layers controls but does not define per-request verification."
+    c: "Trusts the inside network."
+    d: "Physical isolation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207 Zero Trust Architecture (NIST)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

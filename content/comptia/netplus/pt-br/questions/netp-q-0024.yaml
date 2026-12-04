@@ -1,0 +1,16 @@
+id: netp-q-0024
+exam: netplus
+lang: pt-br
+scenario: "Um técnico crimpa as duas pontas de um cabo de rede com o mesmo padrão de fiação."
+question: "Qual é o resultado?"
+options:
+  - { id: a, text: "Um cabo crossover" }
+  - { id: b, text: "Um cabo rollover" }
+  - { id: c, text: "Um cabo direto (straight-through)" }
+  - { id: d, text: "Um plugue de loopback" }
+explanation:
+  correct: "Usar T568A ou T568B nas duas pontas cria um cabo direto."
+  wrong:
+    a: "Exige padrões diferentes em cada ponta."
+    b: "Cabo de console com pinos invertidos."
+    d: "Dispositivo de teste de um único conector."

@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: pt-br
+scenario: "Uma de três VMs atrás de um Standard Load Balancer não recebe tráfego. As outras funcionam."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "O balanceador de carga é do SKU Basic" }
+  - { id: b, text: "A VM tem um bloqueio CanNotDelete" }
+  - { id: c, text: "O IP de front end é privado" }
+  - { id: d, text: "A VM está falhando na sondagem de integridade" }
+explanation:
+  correct: "Instâncias que falham na sondagem de integridade são retiradas da rotação; verifique a porta ou o caminho da sondagem e as regras do NSG."
+  wrong:
+    a: "O SKU é Standard."
+    b: "Bloqueios não afetam o tráfego."
+    c: "Isso afetaria todas as VMs."

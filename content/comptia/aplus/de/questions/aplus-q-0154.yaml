@@ -1,0 +1,16 @@
+id: aplus-q-0154
+exam: aplus
+lang: de
+scenario: "Der Bildschirm eines iPad dreht sich in keiner App."
+question: "Was sollten Sie als Erstes überprüfen?"
+options:
+  - { id: a, text: "Die Ausrichtungssperre im Kontrollzentrum" }
+  - { id: b, text: "Die WLAN-Einstellungen" }
+  - { id: c, text: "Den Batteriezustand" }
+  - { id: d, text: "Die App-Berechtigungen für die Kamera" }
+explanation:
+  correct: "Die Ausrichtungssperre ist die häufigste Ursache."
+  wrong:
+    b: "Unrelevant."
+    c: "Unrelevant."
+    d: "Unrelevant."

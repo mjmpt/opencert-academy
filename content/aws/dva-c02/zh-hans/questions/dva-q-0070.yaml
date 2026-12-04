@@ -1,0 +1,16 @@
+id: dva-q-0070
+exam: dva-c02
+lang: zh-hans
+scenario: "Lambda 函数必须为每个请求发布自定义业务指标，且不能增加额外的 API 调用延迟。"
+question: "哪种方法最合适？"
+options:
+  - { id: a, text: "在每次调用时调用 PutMetricData" }
+  - { id: b, text: "CloudWatch Embedded Metric Format（嵌入式指标格式）日志行" }
+  - { id: c, text: "统计每条日志行的指标筛选条件" }
+  - { id: d, text: "X-Ray 元数据" }
+explanation:
+  correct: "EMF 在结构化日志行中写入指标；CloudWatch 会异步提取它们。"
+  wrong:
+    a: "为每个请求增加同步 API 调用。"
+    c: "可以计算行数，但无法轻松按维度发布任意值。"
+    d: "不是 CloudWatch 指标。"

@@ -1,0 +1,31 @@
+id: ccna-q-0033
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On a shared Ethernet segment, the HQ router must never lose the DR role to branch routers."
+question: "What should be configured on the branch routers' segment interfaces?"
+options:
+  - { id: a, text: "ip ospf priority 255" }
+  - { id: b, text: "ip ospf priority 0" }
+  - { id: c, text: "ip ospf network broadcast" }
+  - { id: d, text: "router-id 0.0.0.0" }
+answer: [b]
+explanation:
+  correct: "Priority 0 makes a router ineligible to become DR or BDR."
+  wrong:
+    a: "That makes them preferred for DR."
+    c: "Broadcast is already the default and elects a DR."
+    d: "Not a valid way to influence DR election."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-22
+    expect: ["Designated Router"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

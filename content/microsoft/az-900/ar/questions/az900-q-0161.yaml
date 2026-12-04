@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: ar
+scenario: "توصي خدمة Advisor بإيقاف تشغيل جهاز ظاهري بلغ متوسط استخدامه للمعالج (CPU) 2% لمدة أسبوعين."
+question: "ما هي فئة Advisor التي تنتمي إليها هذه التوصية؟"
+options:
+  - { id: a, text: "التكلفة (Cost)" }
+  - { id: b, text: "الموثوقية (Reliability)" }
+  - { id: c, text: "الأمان (Security)" }
+  - { id: d, text: "التميز التشغيلي (Operational excellence)" }
+explanation:
+  correct: "ضبط الحجم المناسب أو إيقاف الموارد ضعيفة الاستخدام تعتبر توصية تخص التكلفة."
+  wrong:
+    b: "تتعلق بالاستمرارية."
+    c: "تتعلق بالتهديدات."
+    d: "تتعلق بكفاءة العمليات."

@@ -1,0 +1,31 @@
+id: netp-q-0096
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ticket says \"the internet is slow\". The technician asks who is affected, since when, and whether anything changed."
+question: "Which step is this?"
+options:
+  - { id: a, text: "Test the theory" }
+  - { id: b, text: "Implement the solution" }
+  - { id: c, text: "Document findings" }
+  - { id: d, text: "Identify the problem" }
+answer: [d]
+explanation:
+  correct: "Gathering information, questioning users and finding changes are part of identifying the problem."
+  wrong:
+    a: "Comes later."
+    b: "Comes later."
+    c: "Last step."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

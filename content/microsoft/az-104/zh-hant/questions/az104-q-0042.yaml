@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: zh-hant
+scenario: "應用程式必須透過 VNet 中的私人 IP 連到 Azure SQL 資料庫，並且必須停用該資料庫的公用端點。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "服務端點" }
+  - { id: b, text: "VNet 對等互連" }
+  - { id: c, text: "搭配私人 DNS 區域的私人端點" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "私人端點會為服務在 VNet 中提供私人 IP；私人 DNS 則讓名稱解析到該 IP。"
+  wrong:
+    a: "流量使用骨幹網路，但服務仍保有公用端點。"
+    b: "連接的是 VNet，而不是 PaaS 服務。"
+    d: "用於遠端 VM 存取。"

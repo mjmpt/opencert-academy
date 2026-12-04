@@ -1,0 +1,16 @@
+id: cissp-q-0034
+exam: isc2-cissp
+lang: zh-hans
+scenario: "法务部门通知 IT 部门，与一起诉讼相关的记录必须予以保全。"
+question: "什么可以凌驾于正常的保留计划之上？"
+options:
+  - { id: a, text: "备份轮换" }
+  - { id: b, text: "存储预算" }
+  - { id: c, text: "法律保全" }
+  - { id: d, text: "用户的偏好" }
+explanation:
+  correct: "法律保全会暂停与诉讼相关数据的正常删除。"
+  wrong:
+    a: "轮换遵循保留计划。"
+    b: "成本不能凌驾于法律义务之上。"
+    d: "用户无权作出这一决定。"

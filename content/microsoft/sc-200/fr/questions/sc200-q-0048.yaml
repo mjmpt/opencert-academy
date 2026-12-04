@@ -1,0 +1,16 @@
+id: sc200-q-0048
+exam: sc-200
+lang: fr
+scenario: "Un attaquant a utilisé un jeton d'application volé pour appeler Microsoft Graph et lire les e-mails de nombreux utilisateurs. L'analyste a besoin d'un enregistrement de chaque requête à l'API Graph."
+question: "Que faut-il activer et interroger ?"
+options:
+  - { id: a, text: "Les classeurs Sentinel" }
+  - { id: b, text: "Les journaux d'activité Microsoft Graph envoyés via les paramètres de diagnostic vers un espace de travail Log Analytics" }
+  - { id: c, text: "Windows Event Forwarding" }
+  - { id: d, text: "Audit (Standard) uniquement" }
+explanation:
+  correct: "Les journaux d'activité Graph enregistrent les requêtes HTTP vers Microsoft Graph et sont exportés à l'aide des paramètres de diagnostic Entra."
+  wrong:
+    a: "N'enregistrent pas les requêtes."
+    c: "Collecte les événements Windows."
+    d: "N'enregistre pas chaque requête à l'API Graph."

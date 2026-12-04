@@ -1,0 +1,16 @@
+id: cissp-q-0006
+exam: isc2-cissp
+lang: zh-hans
+scenario: "高级管理层批准安全计划，设定风险偏好，并为该计划提供资金。"
+question: "谁对保护组织资产负有最终问责？"
+options:
+  - { id: a, text: "当班的安全分析师" }
+  - { id: b, text: "外部审计人员" }
+  - { id: c, text: "高级管理层" }
+  - { id: d, text: "IT 服务台" }
+explanation:
+  correct: "高级管理层最终对安全负责；他们可以委派任务，但不能委派问责。"
+  wrong:
+    a: "分析师负责具体任务，但并不对整个计划承担问责。"
+    b: "审计人员提供保证，但不承担问责。"
+    d: "服务台为用户提供支持。"

@@ -1,0 +1,16 @@
+id: clf-q-0024
+exam: clf-c02
+lang: de
+scenario: "Ein Team baut für jeden neuen Kunden dasselbe Netzwerk, denselben Load Balancer und dieselbe Datenbank neu auf und möchte, dass jede Bereitstellung identisch und als Code überprüfbar ist."
+question: "Welcher Ansatz passt am besten?"
+options:
+  - { id: a, text: "Die Ressourcen jedes Mal manuell in der AWS Management Console erstellen" }
+  - { id: b, text: "Die Ressourcen in einer AWS CloudFormation-Vorlage beschreiben und pro Kunden einen Stack bereitstellen" }
+  - { id: c, text: "Screenshots der Konsoleneinstellungen in ein Runbook kopieren" }
+  - { id: d, text: "Ein AMI einer einzelnen EC2-Instanz erstellen und teilen" }
+explanation:
+  correct: "CloudFormation ist Infrastructure as Code. Eine Vorlage erstellt identische Stacks, und die Vorlage kann wie jeder andere Code überprüft und versioniert werden."
+  wrong:
+    a: "Manuelle Arbeit in der Konsole ist langsam und führt zu Abweichungen zwischen den Bereitstellungen."
+    c: "Ein Runbook beruht weiterhin auf manuellen Schritten."
+    d: "Ein AMI erfasst nur einen Server, nicht das Netzwerk, den Load Balancer und die Datenbank."

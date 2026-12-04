@@ -1,0 +1,31 @@
+id: az104-q-0038
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "VNet A is peered with VNet B, and VNet B is peered with VNet C. VMs in A cannot reach VMs in C."
+question: "Why?"
+options:
+  - { id: a, text: "Peering only works within one subscription" }
+  - { id: b, text: "NSGs always block peered traffic" }
+  - { id: c, text: "Peering is not transitive" }
+  - { id: d, text: "Global peering is required" }
+answer: [c]
+explanation:
+  correct: "Peering connects only the two VNets involved; A and C need their own peering or routing through an appliance."
+  wrong:
+    a: "It works across subscriptions."
+    b: "Default rules allow VNet traffic."
+    d: "Region is not the issue."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+    title: "Virtual network peering (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["peering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

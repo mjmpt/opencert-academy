@@ -1,0 +1,16 @@
+id: aplus-q-0077
+exam: aplus
+lang: de
+scenario: "Ein Telefon ist vor einer Minute ins Wasser gefallen und funktioniert noch."
+question: "Was sollte der Benutzer tun?"
+options:
+  - { id: a, text: "Ausschalten, nicht laden, Hülle und SIM-Schlauch entfernen und trocknen lassen" }
+  - { id: b, text: "Laden, um zu prüfen, ob es funktioniert" }
+  - { id: c, text: "Mit einem heißen Föhn trocknen" }
+  - { id: d, text: "Normal weiterverwenden" }
+explanation:
+  correct: "Vor dem Laden ausschalten und trocknen lassen."
+  wrong:
+    b: "Kann Kurzschlüsse verursachen."
+    c: "Hitze kann das Gerät beschädigen."
+    d: "Riskiert Beschädigung."

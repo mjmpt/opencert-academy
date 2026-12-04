@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: de
+scenario: "Eine Website läuft in zwei Regionen und muss innerhalb von Sekunden umschalten, mit WAF und Caching am Rand."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "Application Gateway in einer Region" }
+explanation:
+  correct: "Front Door ist ein globaler Dienst der Schicht 7 mit Anycast, schnellem Failover, Caching und WAF."
+  wrong:
+    a: "Basiert auf DNS, das Failover hängt von der TTL ab, und es gibt keine WAF."
+    b: "Regionaler Dienst der Schicht 4."
+    d: "Nur regional."

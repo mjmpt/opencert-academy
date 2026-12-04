@@ -1,0 +1,31 @@
+id: cysa-q-0011
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two analysts disagree about whether to block a domain mentioned in a free threat feed. The feed marks the entry as low confidence, and the domain belongs to a payment provider your company uses."
+question: "What should guide the decision?"
+options:
+  - { id: a, text: "Always block any domain listed in a feed" }
+  - { id: b, text: "The confidence level and relevance of the intelligence, checked against internal evidence" }
+  - { id: c, text: "The number of feeds the team subscribes to" }
+  - { id: d, text: "Whether the feed is free or paid" }
+answer: [b]
+explanation:
+  correct: "Intelligence quality depends on timeliness, relevance, accuracy and confidence. Low-confidence intelligence should trigger checks in your own data before any disruptive block."
+  wrong:
+    a: "Low-confidence blocks can stop business processes."
+    c: "Volume does not measure quality."
+    d: "Cost does not decide accuracy."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["threat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

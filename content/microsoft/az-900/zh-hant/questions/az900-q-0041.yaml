@@ -1,0 +1,19 @@
+id: az900-q-0041
+exam: az-900
+lang: zh-hant
+scenario: >
+  一位架構師正在為歐洲 Azure 區域中的應用程式設計災害復原。她希望次要複本位於 Azure 連結至主要區域的區域中，以便計畫中的平台更新不會同時套用到這兩個區域。
+question: >
+  她使用的是哪一個 Azure 概念？
+options:
+  - { id: a, text: "區域配對 (Region pairs)" }
+  - { id: b, text: "可用性設定集" }
+  - { id: c, text: "主權區域 (Sovereign regions)" }
+  - { id: d, text: "管理群組" }
+explanation:
+  correct: >
+    許多 Azure 區域都與同一地理位置中的另一個區域配對。計畫中的更新一次會推出給配對中的一個區域，且某些服務會使用該配對進行複寫與復原。
+  wrong:
+    b: 可用性設定集分佈在單一資料中心內的 VM，它們不會連結兩個區域。
+    c: 主權區域是用於特定法規遵循需求（例如政府用途）的隔離 Azure 執行個體。
+    d: 管理群組用於組織訂用帳戶以進行治理，與實體區域無關。

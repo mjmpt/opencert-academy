@@ -1,0 +1,16 @@
+id: saa-q-0065
+exam: saa-c03
+lang: ja
+scenario: "DynamoDBをバックエンドとするアプリが、ホットアイテムに対してマイクロ秒単位の読み取りレイテンシを必要としています。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "Aurora レプリカ" }
+  - { id: c, text: "S3 Select" }
+  - { id: d, text: "Athena" }
+explanation:
+  correct: "DAXはDynamoDB向けのインメモリキャッシュです。"
+  wrong:
+    b: "リレーショナル向けです。"
+    c: "オブジェクトクエリ用です。"
+    d: "分析用です。"

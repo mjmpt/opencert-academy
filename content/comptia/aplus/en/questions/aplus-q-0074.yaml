@@ -1,0 +1,31 @@
+id: aplus-q-0074
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A projector turns itself off after 20 minutes; its menu shows a temperature warning."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Wrong resolution" }
+  - { id: b, text: "HDMI cable fault" }
+  - { id: c, text: "Old graphics driver" }
+  - { id: d, text: "Clogged air filter or blocked vents" }
+answer: [d]
+explanation:
+  correct: "Lamp projectors overheat when airflow is blocked."
+  wrong:
+    a: "Would not cause shutdowns."
+    b: "Would cause signal loss."
+    c: "Unrelated to temperature."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

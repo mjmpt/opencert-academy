@@ -1,0 +1,31 @@
+id: ccsp-q-0106
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team deploys to production twenty times a day. Security reviews happen once a quarter."
+question: "How should security fit this pace?"
+options:
+  - { id: a, text: "Automate security tests in the CI/CD pipeline and keep manual review for high-risk changes" }
+  - { id: b, text: "Slow releases to quarterly" }
+  - { id: c, text: "Skip security for small changes" }
+  - { id: d, text: "Review only the first release" }
+answer: [a]
+explanation:
+  correct: "DevSecOps builds automated checks into each pipeline run."
+  wrong:
+    b: "Loses the business benefit."
+    c: "Small changes can add serious flaws."
+    d: "Later changes go unchecked."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

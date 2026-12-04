@@ -1,0 +1,16 @@
+id: netp-q-0100
+exam: netplus
+lang: es
+scenario: "Un nuevo enlace de fibra no levanta. Ambos módulos SFP muestran luz en la transmisión, pero no hay luz de recepción en ninguno de los dos extremos."
+question: "¿Qué debe revisar primero el técnico?"
+options:
+  - { id: a, text: "El servidor DHCP" }
+  - { id: b, text: "Los registros DNS" }
+  - { id: c, text: "La base de datos de VLAN" }
+  - { id: d, text: "Que los hilos TX y RX no estén cruzados de forma incorrecta y que los conectores estén limpios" }
+explanation:
+  correct: "Los hilos intercambiados y los conectores sucios son causas comunes de un enlace de fibra apagado."
+  wrong:
+    a: "No tiene relación con que el enlace levante."
+    b: "No tiene relación."
+    c: "No tiene relación."

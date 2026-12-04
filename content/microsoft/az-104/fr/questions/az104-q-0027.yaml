@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: fr
+scenario: "Un modèle doit déployer le même compte de stockage dans plusieurs environnements, avec un nom différent à chaque fois."
+question: "Où ce nom doit-il être défini ?"
+options:
+  - { id: a, text: "Comme paramètre fourni au moment du déploiement" }
+  - { id: b, text: "Comme valeur codée en dur dans la section resources" }
+  - { id: c, text: "Comme sortie (output)" }
+  - { id: d, text: "Dans le champ $schema" }
+explanation:
+  correct: "Les paramètres fournissent des valeurs qui changent selon le déploiement, souvent via des fichiers de paramètres."
+  wrong:
+    b: "Obligerait à modifier le modèle pour chaque environnement."
+    c: "Les sorties renvoient des valeurs après le déploiement."
+    d: "Définit le schéma du modèle."

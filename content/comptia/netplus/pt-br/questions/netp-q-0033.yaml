@@ -1,0 +1,16 @@
+id: netp-q-0033
+exam: netplus
+lang: pt-br
+scenario: "Um roteador traduz 200 endereços internos para um único endereço público usando portas de origem diferentes."
+question: "O que é isso?"
+options:
+  - { id: a, text: "NAT estático" }
+  - { id: b, text: "NAT dinâmico com um pool" }
+  - { id: c, text: "Tradução de endereço e porta (PAT, sobrecarga de NAT)" }
+  - { id: d, text: "SLAAC do IPv6" }
+explanation:
+  correct: "O PAT mapeia muitos endereços privados para um único endereço público, controlando as portas."
+  wrong:
+    a: "Um para um."
+    b: "Muitos para muitos, a partir de um pool."
+    d: "Autoconfiguração de endereços."

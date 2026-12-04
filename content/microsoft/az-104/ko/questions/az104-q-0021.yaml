@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: ko
+scenario: "오래된 프로젝트 아카이브는 거의 읽히지 않으며, 회사는 이를 가져오는 데 몇 시간이 걸리는 것을 받아들일 수 있습니다."
+question: "스토리지 비용이 가장 저렴한 Blob 액세스 계층은 무엇입니까?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Archive 계층의 저장 비용이 가장 낮습니다. 읽기 전에 Blob을 다시 하이드레이션해야 하며, 몇 시간이 걸릴 수 있습니다."
+  wrong:
+    a: "자주 액세스하는 데이터용입니다."
+    c: "저장 비용이 Archive보다 높습니다."
+    d: "비용이 가장 높습니다."

@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: ja
+scenario: "ヘルプデスクが忘れたパスワードのリセットに何時間も費やしています。"
+question: "ユーザーが本人確認を行った後、自分でパスワードをリセットできる機能はどれですか？"
+options:
+  - { id: a, text: "セルフサービスパスワードリセット（SSPR）" }
+  - { id: b, text: "Privileged Identity Management" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPRにより、ユーザーは登録済みの検証方法を使用してパスワードをリセットしたり、アカウントロックアウトを解除したりできます。"
+  wrong:
+    b: "特権ロールを管理します。"
+    c: "SIEMです。"
+    d: "コンプライアンスを追跡します。"

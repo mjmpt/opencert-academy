@@ -1,0 +1,16 @@
+id: cissp-q-0180
+exam: isc2-cissp
+lang: de
+scenario: "Sicherheitskräfte melden, dass die mit einem Ausweisleser gesicherte Tür an der Laderampe oft mit einem Keil offengehalten wird."
+question: "Welche zusätzliche Kontrolle ist am besten geeignet?"
+options:
+  - { id: a, text: "Ein Schild mit der Bitte an die Mitarbeitenden, die Tür geschlossen zu halten" }
+  - { id: b, text: "Ein Alarm für zu lange geöffnete Türen (Door-Held-Open-Alarm), der von der Sicherheitszentrale überwacht wird" }
+  - { id: c, text: "Den Ausweisleser entfernen" }
+  - { id: d, text: "Längere Ausweis-PINs" }
+explanation:
+  correct: "Türpositionssensoren mit Alarm bei offengehaltener Tür erkennen, wenn eine gesicherte Tür offen bleibt, und alarmieren die Sicherheitskräfte zum Eingreifen."
+  wrong:
+    a: "Für sich allein zu schwach."
+    c: "Verringert die Sicherheit."
+    d: "Löst das Problem der offenen Tür nicht."

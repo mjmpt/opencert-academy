@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: it
+scenario: "Un account di archiviazione deve accettare traffico solo da una subnet applicativa in una VNet."
+question: "Che cosa occorre configurare?"
+options:
+  - { id: a, text: "Un livello di accesso pubblico sul contenitore" }
+  - { id: b, text: "Un blocco della risorsa" }
+  - { id: c, text: "Una regola di avviso" }
+  - { id: d, text: "Il firewall di archiviazione impostato su reti selezionate con la subnet aggiunta (con un endpoint di servizio Microsoft.Storage)" }
+explanation:
+  correct: "I firewall di archiviazione possono limitare l'accesso a VNet e intervalli IP selezionati."
+  wrong:
+    a: "Controlla l'accesso anonimo, non le reti."
+    b: "Non pertinente."
+    c: "Solo monitoraggio."

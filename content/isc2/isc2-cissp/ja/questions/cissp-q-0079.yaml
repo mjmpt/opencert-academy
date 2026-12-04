@@ -1,0 +1,16 @@
+id: cissp-q-0079
+exam: isc2-cissp
+lang: ja
+scenario: "CISO は「未パッチの重大な脆弱性があるインターネット公開システムの数」を追跡し、増加した際に報告しています。"
+question: "これはどの種類の指標ですか。"
+options:
+  - { id: a, text: "主要リスク指標（KRI）" }
+  - { id: b, text: "サービスレベル合意（SLA）" }
+  - { id: c, text: "目標復旧時点（RPO）" }
+  - { id: d, text: "年間発生率（ARO）" }
+explanation:
+  correct: "KRI はリスクの上昇を警告する指標であり、KPI はプロセスがどれだけ適切に機能しているかを測定する指標です。"
+  wrong:
+    b: "契約上の条項です。"
+    c: "データ損失の許容目標です。"
+    d: "リスク分析の入力値です。"

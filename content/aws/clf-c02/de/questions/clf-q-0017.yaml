@@ -1,0 +1,16 @@
+id: clf-q-0017
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen muss die Schlüssel zur Verschlüsselung von Daten in S3 und EBS erstellen, rotieren und den Zugriff darauf steuern."
+question: "Welcher AWS-Service ist dafür vorgesehen?"
+options:
+  - { id: a, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+explanation:
+  correct: "AWS KMS erstellt und steuert die Schlüssel zum Verschlüsseln und Signieren von Daten, und seine Schlüsselrichtlinien legen fest, wer welchen Schlüssel nutzen darf. Die S3- und EBS-Verschlüsselung nutzt KMS-Schlüssel."
+  wrong:
+    b: "Secrets Manager speichert Geheimnisse wie Passwörter und API-Schlüssel, keine Verschlüsselungsschlüssel für Speicherservices."
+    c: "Certificate Manager stellt TLS-Zertifikate aus und verwaltet sie."
+    d: "IAM Identity Center verwaltet die Anmeldung von Mitarbeitenden an Konten und Anwendungen."

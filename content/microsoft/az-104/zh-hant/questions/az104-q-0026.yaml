@@ -1,0 +1,16 @@
+id: az104-q-0026
+exam: az-104
+lang: zh-hant
+scenario: "某個團隊已有一份可正常運作的 JSON 格式 ARM 範本，並希望改以 Bicep 維護它。"
+question: "哪一個命令可以進行轉換？"
+options:
+  - { id: a, text: "az bicep build" }
+  - { id: b, text: "az deployment group what-if" }
+  - { id: c, text: "az bicep decompile" }
+  - { id: d, text: "az group export" }
+explanation:
+  correct: "反編譯會把 ARM JSON 轉換為 Bicep 檔案，作為起點。"
+  wrong:
+    a: "這會把 Bicep 轉換為 JSON。"
+    b: "這會預覽變更。"
+    d: "這會匯出現有資源。"

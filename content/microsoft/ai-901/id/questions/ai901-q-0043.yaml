@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: id
+scenario: "Menu telepon harus mengucapkan kode produk dengan jelas dan berhenti sejenak di antara opsi."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Speech to text dengan diarisasi" }
+  - { id: b, text: "Text to speech dengan SSML" }
+  - { id: c, text: "Ekstraksi frasa kunci" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML mengontrol pelafalan, jeda, dan gaya berbicara."
+  wrong:
+    a: "Transkripsi."
+    c: "Analisis teks."
+    d: "Membaca gambar."

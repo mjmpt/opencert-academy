@@ -1,0 +1,16 @@
+id: az900-q-0111
+exam: az-900
+lang: zh-hans
+scenario: "培训师对比了公共端点和专用端点。"
+question: "哪项陈述是正确的？"
+options:
+  - { id: a, text: "公共端点可通过互联网访问；专用端点使用虚拟网络内部的专用 IP" }
+  - { id: b, text: "两者都只能从互联网访问" }
+  - { id: c, text: "专用端点仅适用于虚拟机" }
+  - { id: d, text: "公共端点无法使用 HTTPS" }
+explanation:
+  correct: "专用端点通过专用 IP 地址将 PaaS 服务引入您的虚拟网络中。"
+  wrong:
+    b: "专用端点并非如此。"
+    c: "它们也适用于 PaaS 服务。"
+    d: "它们可以使用 HTTPS。"

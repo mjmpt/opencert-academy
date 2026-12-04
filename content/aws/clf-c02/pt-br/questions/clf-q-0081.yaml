@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: pt-br
+scenario: "Uma empresa precisa ter certeza de que 20 instâncias de um tipo específico estarão disponíveis em uma Zona de Disponibilidade durante um evento de lançamento de dois dias. Ela não quer um compromisso de um ano."
+question: "Qual opção se aplica?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Uma Reserved Instance de três anos" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "As On-Demand Capacity Reservations reservam capacidade em uma Zona de Disponibilidade específica por qualquer período, cobradas pela tarifa On-Demand, e podem ser canceladas."
+  wrong:
+    a: "A capacidade Spot pode ser recuperada."
+    b: "É um compromisso longo."
+    c: "Servem para licenciamento e isolamento, não para capacidade de curto prazo."

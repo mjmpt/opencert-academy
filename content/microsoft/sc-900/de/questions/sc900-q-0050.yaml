@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: de
+scenario: "Angreifende senden viele MFA-Push-Anfragen in der Hoffnung, dass eine benutzende Person auf Genehmigen tippt."
+question: "Welche Authenticator-Funktion hilft, dies zu verhindern?"
+options:
+  - { id: a, text: "SMS-Fallback" }
+  - { id: b, text: "Sicherheitsfragen" }
+  - { id: c, text: "Längere Passwörter" }
+  - { id: d, text: "Nummernübereinstimmung (Number Matching)" }
+explanation:
+  correct: "Die Nummernübereinstimmung erfordert die Eingabe der bei der Anmeldung angezeigten Zahl."
+  wrong:
+    a: "Schwächere Methode."
+    b: "Nicht relevant."
+    c: "Steht nicht im Zusammenhang mit Push-Müdigkeit."

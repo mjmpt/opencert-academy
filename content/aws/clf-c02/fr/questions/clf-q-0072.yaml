@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: fr
+scenario: "Une équipe de développement veut téléverser le code de son application web, et qu'AWS provisionne les instances, l'équilibreur de charge et la mise à l'échelle, tout en lui permettant de voir ces ressources."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk déploie et gère la plateforme du code téléversé, y compris la capacité, l'équilibrage de charge et la mise à l'échelle."
+  wrong:
+    a: "CloudTrail enregistre l'activité des API."
+    c: "EKS exécute Kubernetes ; l'équipe devrait gérer elle-même les charges de travail du cluster."
+    d: "Batch exécute des tâches de calcul par lots."

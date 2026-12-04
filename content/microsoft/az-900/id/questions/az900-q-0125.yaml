@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: id
+scenario: "Sebuah perusahaan perlu mengekspor data dalam jumlah besar keluar dari Azure ke datacenter mereka sendiri."
+question: "Opsi manakah yang dapat melakukan ini secara fisik?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Archive tier" }
+explanation:
+  correct: "Data Box mendukung impor ke dan ekspor dari Azure."
+  wrong:
+    a: "Memindahkan beban kerja ke dalam Azure."
+    b: "Sinkronisasi melalui jaringan."
+    d: "Sebuah tier penyimpanan."

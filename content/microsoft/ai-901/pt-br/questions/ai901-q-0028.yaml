@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: pt-br
+scenario: "Uma equipe quer o número do sinistro, o número da apólice e o valor total de formulários digitalizados, com layouts diferentes de vários parceiros."
+question: "O que deve ser definido no Content Understanding?"
+options:
+  - { id: a, text: "Uma voz de texto para fala" }
+  - { id: b, text: "Uma implantação com temperatura mais alta" }
+  - { id: c, text: "Um índice de embeddings" }
+  - { id: d, text: "Um analisador com um esquema que lista os campos e suas descrições" }
+explanation:
+  correct: "Os analisadores do Content Understanding usam esquemas de campos com nome, tipo e descrição para extrair dados estruturados."
+  wrong:
+    a: "Não tem relação."
+    b: "Não é uma configuração de extração."
+    c: "Serve para busca."

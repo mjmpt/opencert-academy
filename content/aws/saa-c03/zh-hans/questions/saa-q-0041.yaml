@@ -1,0 +1,16 @@
+id: saa-q-0041
+exam: saa-c03
+lang: zh-hans
+scenario: "一家公司全天候（24/7）运行稳定计算负载，并计划明年将其中一部分从 EC2 迁移至 Fargate 和 Lambda。"
+question: "哪种承诺方式可以在具备这种灵活性的同时提供费用节省？"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "Standard Reserved Instances" }
+  - { id: d, text: "Spot Instances" }
+explanation:
+  correct: "Compute Savings Plans 跨 EC2 实例系列、Region、Fargate 和 Lambda 适用。"
+  wrong:
+    b: "仅限于单个 Region 内的单一实例系列。"
+    c: "绑定于特定的 EC2 实例属性。"
+    d: "不属于承诺方式，且可能会被中断。"

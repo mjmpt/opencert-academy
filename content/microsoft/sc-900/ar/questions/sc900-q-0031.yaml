@@ -1,0 +1,17 @@
+id: sc900-q-0031
+exam: sc-900
+lang: ar
+scenario: "يكشف قسم تكنولوجيا المعلومات أن الموظفين يستخدمون العشرات من تطبيقات السحابة غير المعتمدة ويريدون رؤيتها وتقييم مخاطرها والتحكم في الجلسات."
+question: "ما هو المنتج المناسب؟"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+answer: [a]
+explanation:
+  correct: "Defender for Cloud Apps هو وسيط أمان الوصول إلى السحابة الذي يكتشف تكنولوجيا الظل (shadow IT)، ويقيم المخاطر، ويتحكم في الجلسات."
+  wrong:
+    b: "يحمي الأجهزة."
+    c: "هجمات الشبكة."
+    d: "تتبع الامتثال."

@@ -1,0 +1,16 @@
+id: pca-q-0017
+exam: gcp-pca
+lang: ja
+scenario: "ある会社は、900台のVMを棚卸しし、実際の使用率を測定し、依存関係を把握し、Google Cloudのコストを見積もらなければなりません。"
+question: "どのツールを使うべきですか。"
+options:
+  - { id: a, text: "Cloud Deploy" }
+  - { id: b, text: "Artifact Registry" }
+  - { id: c, text: "Cloud Armor" }
+  - { id: d, text: "Migration Center" }
+explanation:
+  correct: "Migration Centerは、棚卸しと性能のデータを収集し、資産をグループ化して、コストの見積もりを作成します。"
+  wrong:
+    a: "デリバリーのパイプラインです。"
+    b: "アーティファクトを保存します。"
+    c: "エッジのセキュリティです。"

@@ -1,0 +1,16 @@
+id: dva-q-0058
+exam: dva-c02
+lang: es
+scenario: "El equipo de una REST API quiere que el 5 por ciento del tráfico del stage prod use un nuevo despliegue de la API y comparar sus métricas antes del lanzamiento completo."
+question: "¿Qué función encaja?"
+options:
+  - { id: a, text: "Un segundo stage llamado prod2" }
+  - { id: b, text: "Configuración de throttling" }
+  - { id: c, text: "Un release canary en el stage prod" }
+  - { id: d, text: "Validación de solicitudes" }
+explanation:
+  correct: "Un canary de stage envía un porcentaje del tráfico del stage a un nuevo despliegue, con métricas separadas. Después, lo promueve o lo elimina."
+  wrong:
+    a: "Los clientes necesitarían una nueva URL."
+    b: "Limita el tráfico, no lo divide."
+    d: "Valida la entrada."

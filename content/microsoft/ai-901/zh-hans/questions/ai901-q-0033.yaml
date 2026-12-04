@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: zh-hans
+scenario: "一个支持助手保存的聊天日志中包含客户的电话号码和地址。"
+question: "应采取什么措施来尊重隐私？"
+options:
+  - { id: a, text: "在存储日志之前检测并遮盖个人数据，并设置保留期限" }
+  - { id: b, text: "为训练而永久保存日志" }
+  - { id: c, text: "与所有员工共享日志" }
+  - { id: d, text: "关闭内容筛选器" }
+explanation:
+  correct: "遮盖 PII 和限制保留期限有助于保护隐私。"
+  wrong:
+    b: "违反数据最小化原则。"
+    c: "增加暴露风险。"
+    d: "无关。"

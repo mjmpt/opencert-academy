@@ -1,0 +1,16 @@
+id: aif-q-0038
+exam: aif-c01
+lang: ko
+scenario: "보안 팀은 누가 어떤 모델을 호출했는지, 누가 가드레일 구성을 바꾸었는지에 대한 기록이 필요합니다."
+question: "어떤 서비스가 이런 API 호출을 기록합니까?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "AWS CloudTrail은 Bedrock API 호출을 포함해 계정 안의 API 활동을 기록합니다."
+  wrong:
+    a: "Macie는 민감한 데이터를 찾아냅니다."
+    b: "Polly는 텍스트를 음성으로 변환합니다."
+    d: "JumpStart는 모델을 제공합니다."

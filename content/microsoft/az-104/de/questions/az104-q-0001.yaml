@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: de
+scenario: "Ein Administrator versucht, einem neuen Benutzer eine Microsoft 365-Lizenz zuzuweisen, und erhält eine Fehlermeldung."
+question: "Welche Benutzereigenschaft muss festgelegt werden, bevor eine Lizenz zugewiesen werden kann?"
+options:
+  - { id: a, text: "Position" }
+  - { id: b, text: "Verwendungsstandort" }
+  - { id: c, text: "Vorgesetzter" }
+  - { id: d, text: "Abteilung" }
+explanation:
+  correct: "Ein Verwendungsstandort ist erforderlich, weil die Lizenzverfügbarkeit vom jeweiligen Land abhängt."
+  wrong:
+    a: "Für die Lizenzierung nicht erforderlich."
+    c: "Für die Lizenzierung nicht erforderlich."
+    d: "Für die Lizenzierung nicht erforderlich."

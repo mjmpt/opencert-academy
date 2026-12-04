@@ -1,0 +1,16 @@
+id: cissp-q-0026
+exam: isc2-cissp
+lang: es
+scenario: "Según la FIPS 199, un sistema tiene un impacto bajo en confidencialidad, alto en integridad y moderado en disponibilidad."
+question: "¿Cuál es su categoría de seguridad global?"
+options:
+  - { id: a, text: "Baja" }
+  - { id: b, text: "Moderada" }
+  - { id: c, text: "Alta" }
+  - { id: d, text: "No puede categorizarse" }
+explanation:
+  correct: "La regla del nivel más alto toma el nivel de impacto más alto entre los tres objetivos."
+  wrong:
+    a: "El impacto más alto fija la categoría."
+    b: "La integridad es alta."
+    d: "Sí puede categorizarse."

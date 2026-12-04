@@ -1,0 +1,16 @@
+id: cissp-q-0122
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa pasa de ejecutar su propio CRM sobre IaaS a un CRM en modo SaaS."
+question: "¿Cómo cambia su responsabilidad de seguridad?"
+options:
+  - { id: a, text: "Pasa a responder del hardware del proveedor" }
+  - { id: b, text: "Deja de responder de sus datos" }
+  - { id: c, text: "No cambia nada" }
+  - { id: d, text: "Gestiona menos de la pila, pero sigue siendo responsable de los datos, los usuarios y la configuración" }
+explanation:
+  correct: "En SaaS, el proveedor gestiona casi todo; el cliente sigue siendo responsable de los datos, las identidades y los ajustes."
+  wrong:
+    a: "Lo gestiona el proveedor."
+    b: "La responsabilidad sobre los datos sigue siendo del cliente."
+    c: "Cambia el reparto de responsabilidades."

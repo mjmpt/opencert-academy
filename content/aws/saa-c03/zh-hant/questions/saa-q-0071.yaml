@@ -1,0 +1,16 @@
+id: saa-q-0071
+exam: saa-c03
+lang: zh-hant
+scenario: "一個儲存貯體存放存取模式無法預測的資料，且團隊無法進行分析。"
+question: "哪一種儲存類別能在沒有擷取費用的情況下將成本降至最低？"
+options:
+  - { id: a, text: "S3 Glacier Deep Archive" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 One Zone-IA" }
+  - { id: d, text: "僅使用 S3 Standard" }
+explanation:
+  correct: "Intelligent-Tiering 會自動在不同存取層之間移動物件。"
+  wrong:
+    a: "擷取需要數小時。"
+    c: "有擷取費用且韌性較低。"
+    d: "儲存價格最高。"

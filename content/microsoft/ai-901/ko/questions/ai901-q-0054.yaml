@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: ko
+scenario: "세입자들이 계량기 사진을 업로드합니다. 회사는 시스템에 계량 수치와 계량기 일련번호가 필요합니다."
+question: "어떤 방식이 적합합니까?"
+options:
+  - { id: a, text: "이미지 생성" }
+  - { id: b, text: "음성 합성" }
+  - { id: c, text: "수치와 일련번호를 추출 필드로 두는 이미지용 Content Understanding 분석기" }
+  - { id: d, text: "감정 분석" }
+explanation:
+  correct: "Content Understanding은 이미지에서 구조화된 필드를 추출합니다."
+  wrong:
+    a: "이미지를 만듭니다."
+    b: "오디오를 생성합니다."
+    d: "텍스트의 어조입니다."

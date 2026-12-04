@@ -1,0 +1,16 @@
+id: ccsp-q-0049
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一次风险研讨会正在列出专门针对多租户虚拟化的威胁。"
+question: "哪种威胁可能使一个租户影响同一主机上的其他租户？"
+options:
+  - { id: a, text: "针对该租户员工的网络钓鱼" }
+  - { id: b, text: "SaaS 账户使用弱密码" }
+  - { id: c, text: "TLS 证书过期" }
+  - { id: d, text: "导致 Hypervisor 失陷的虚拟机逃逸" }
+explanation:
+  correct: "如果攻击者从虚拟机逃逸至 Hypervisor，同一主机上的所有虚拟机都会面临暴露风险；Hypervisor 加固和打补丁可应对该风险。"
+  wrong:
+    a: "并非虚拟化特有的威胁。"
+    b: "并非共享主机特有的威胁。"
+    c: "属于可用性问题，而非跨租户威胁。"

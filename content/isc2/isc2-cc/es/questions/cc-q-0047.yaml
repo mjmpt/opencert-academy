@@ -1,0 +1,16 @@
+id: cc-q-0047
+exam: isc2-cc
+lang: es
+scenario: "Un cortafuegos registra durante la noche 300 intentos de conexión bloqueados desde una dirección desconocida. No pasó nada más."
+question: "¿Cómo debe clasificarse?"
+options:
+  - { id: a, text: "Un incidente confirmado que requiere una respuesta completa" }
+  - { id: b, text: "Eventos de seguridad para revisar, todavía no un incidente" }
+  - { id: c, text: "Una filtración de datos" }
+  - { id: d, text: "Un desastre" }
+explanation:
+  correct: "Un evento es cualquier suceso observable. Se convierte en incidente solo cuando daña, o probablemente dañe, la seguridad o incumple la política."
+  wrong:
+    a: "Los intentos bloqueados sin daño son eventos."
+    c: "No se accedió a ningún dato."
+    d: "Un desastre es una interrupción grave."

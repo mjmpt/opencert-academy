@@ -1,0 +1,16 @@
+id: sc900-q-0033
+exam: sc-900
+lang: id
+scenario: "Email phishing, masuk log cloud yang mencurigakan, dan proses berbahaya pada laptop semuanya merupakan bagian dari satu serangan."
+question: "Apa yang dilakukan Microsoft Defender XDR terhadap sinyal-sinyal ini?"
+options:
+  - { id: a, text: "Menyimpannya sebagai peringatan terpisah di portal terpisah" }
+  - { id: b, text: "Mengorelasikannya ke dalam satu insiden dengan riwayat serangan penuh" }
+  - { id: c, text: "Menghapus peringatan keparahan rendah" }
+  - { id: d, text: "Mengubahnya menjadi label sensitivitas" }
+explanation:
+  correct: "Defender XDR mengorelasikan sinyal di seluruh email, identitas, endpoint, dan aplikasi ke dalam insiden serta mendukung respons otomatis."
+  wrong:
+    a: "XDR mengorelasikannya."
+    c: "Bukan tujuannya."
+    d: "Tidak terkait."

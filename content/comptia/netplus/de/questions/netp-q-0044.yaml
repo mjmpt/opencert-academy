@@ -1,0 +1,16 @@
+id: netp-q-0044
+exam: netplus
+lang: de
+scenario: "Benutzer in VLAN 20 an einem Access-Switch können ihr Gateway auf dem Core-Switch nicht erreichen. Andere VLANs funktionieren."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "VLAN 20 ist auf dem Trunk zwischen den Switches nicht zugelassen" }
+  - { id: b, text: "Spanning Tree befindet sich im Rapid-Modus" }
+  - { id: c, text: "Die Access-Ports laufen im Vollduplex-Modus" }
+  - { id: d, text: "PoE ist deaktiviert" }
+explanation:
+  correct: "Wenn ein VLAN in der Liste der zugelassenen VLANs eines Trunks fehlt, kann sein Datenverkehr den Trunk nicht passieren."
+  wrong:
+    b: "Keine Ursache."
+    c: "Normal."
+    d: "Steht nicht im Zusammenhang mit der VLAN-Erreichbarkeit."

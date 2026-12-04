@@ -1,0 +1,16 @@
+id: aplus-q-0083
+exam: aplus
+lang: de
+scenario: "Anrufe brechen jeden Nachmittag ab. pathping zeigt Paketverlust, der am ISP-Rand beginnt."
+question: "Was sollte als Nächstes geschehen?"
+options:
+  - { id: a, text: "Alle PCs austauschen" }
+  - { id: b, text: "Einen Fall beim ISP mit den pathping-Nachweisen eröffnen und QoS für Sprache anwenden" }
+  - { id: c, text: "Das WLAN-Passwort ändern" }
+  - { id: d, text: "Die Softphone-App neu installieren" }
+explanation:
+  correct: "Ermitteln Sie, wo der Verlust beginnt, und eskalieren Sie an den Eigentümer dieses Segments."
+  wrong:
+    a: "Steht in keinem Zusammenhang."
+    c: "Steht in keinem Zusammenhang."
+    d: "Der Verlust liegt im ISP-Netzwerk."

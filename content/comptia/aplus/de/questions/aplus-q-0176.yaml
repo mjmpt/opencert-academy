@@ -1,0 +1,16 @@
+id: aplus-q-0176
+exam: aplus
+lang: de
+scenario: "Ein Vorgesetzter bittet die IT, Software von einer CD zu installieren, die für einen früheren Arbeitgeber lizenziert ist."
+question: "Wie lautet die richtige Reaktion?"
+options:
+  - { id: a, text: "Installieren; die CD ist original" }
+  - { id: b, text: "Ablehnen und eine ordnungsgemäße Lizenz oder eine genehmigte Alternative organisieren" }
+  - { id: c, text: "Nur auf einem PC installieren" }
+  - { id: d, text: "Den Schlüssel aus dem Internet kopieren" }
+explanation:
+  correct: "Software muss für das nutzende Unternehmen lizenziert sein."
+  wrong:
+    a: "Die Lizenz gehört dem anderen Unternehmen."
+    c: "Trotzdem unlizenziert."
+    d: "Illegal."

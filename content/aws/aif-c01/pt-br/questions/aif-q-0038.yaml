@@ -1,0 +1,16 @@
+id: aif-q-0038
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe de segurança precisa de um registro de quem invocou qual modelo e de quem alterou a configuração de um guardrail."
+question: "Qual serviço registra essas chamadas de API?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "O AWS CloudTrail registra a atividade de API na conta, inclusive as chamadas de API do Bedrock."
+  wrong:
+    a: "O Macie encontra dados sensíveis."
+    b: "O Polly converte texto em fala."
+    d: "O JumpStart oferece modelos."

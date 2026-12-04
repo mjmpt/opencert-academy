@@ -1,0 +1,16 @@
+id: sc200-q-0022
+exam: sc-200
+lang: zh-hant
+scenario: "某個 SaaS 應用程式需要連線至 Sentinel。團隊不確定該去哪裡尋找連接器。"
+question: "他們首先應該查看何處？"
+options:
+  - { id: a, text: "Sentinel 中的內容中樞 (Content hub) 解決方案與資料連接器庫" }
+  - { id: b, text: "Defender for Endpoint 進階功能" }
+  - { id: c, text: "Microsoft Purview Audit" }
+  - { id: d, text: "Azure Monitor 警示" }
+explanation:
+  correct: "Sentinel 資料連接器會隨內容中樞解決方案一併安裝，並顯示於連接器庫中。"
+  wrong:
+    b: "僅為端點相關設定。"
+    c: "為 Microsoft 365 稽核搜尋功能。"
+    d: "屬於警示機制，而非連接器。"

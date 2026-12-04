@@ -1,0 +1,31 @@
+id: cissp-q-0008
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A software company's source code is copied by a former employee and sold to a rival. The company never filed for a patent and kept the code confidential under NDAs."
+question: "Which intellectual property protection most likely applies?"
+options:
+  - { id: a, text: "Trademark" }
+  - { id: b, text: "Patent" }
+  - { id: c, text: "Copyright only, which prevents any use of ideas" }
+  - { id: d, text: "Trade secret" }
+answer: [d]
+explanation:
+  correct: "Information kept confidential with reasonable measures, such as NDAs, can be protected as a trade secret."
+  wrong:
+    a: "That protects brand names and logos."
+    b: "None was filed."
+    c: "Copyright protects expression, not ideas."
+sources:
+  - url: https://single-market-economy.ec.europa.eu/industry/strategy/intellectual-property/trade-secrets_en
+    title: "Trade secrets (European Commission)"
+    checked: 2026-11-23
+    expect: ["trade secret"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

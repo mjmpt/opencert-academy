@@ -1,0 +1,16 @@
+id: sc900-q-0042
+exam: sc-900
+lang: zh-hans
+scenario: "HR 报告一名工程师已经辞职。公司希望检测该工程师在离职前是否下载或复制了大量敏感文件。"
+question: "哪项 Purview 解决方案最合适？"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "带有“离职用户数据窃取”策略的内部风险管理" }
+  - { id: d, text: "敏感度标签" }
+explanation:
+  correct: "内部风险管理可检测高风险活动（例如离职用户窃取数据），并具备假名化等隐私保护措施。"
+  wrong:
+    a: "用于为案件收集证据，但不检测行为。"
+    b: "用于跟踪合规操作。"
+    d: "用于对内容进行分类。"

@@ -1,0 +1,16 @@
+id: clf-q-0064
+exam: clf-c02
+lang: fr
+scenario: "Une politique IAM autorise un utilisateur à supprimer des objets d'un bucket. Une seconde politique, rattachée au même utilisateur, interdit explicitement de supprimer des objets de ce bucket."
+question: "Que se passe-t-il quand l'utilisateur tente de supprimer un objet ?"
+options:
+  - { id: a, text: "La suppression réussit, car une autorisation existe" }
+  - { id: b, text: "La suppression est refusée" }
+  - { id: c, text: "La politique la plus récente l'emporte" }
+  - { id: d, text: "AWS demande à l'utilisateur root de décider" }
+explanation:
+  correct: "Dans IAM, les requêtes sont refusées par défaut, une autorisation accorde l'accès, et un refus explicite l'emporte toujours sur une autorisation."
+  wrong:
+    a: "Un refus explicite l'emporte sur toute autorisation."
+    c: "L'ancienneté de la politique n'a pas d'importance."
+    d: "Il n'existe aucune invite de ce type."

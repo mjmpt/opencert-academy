@@ -1,0 +1,16 @@
+id: cc-q-0032
+exam: isc2-cc
+lang: es
+scenario: "Un administrador necesita gestionar un servidor Linux de forma remota y segura."
+question: "¿Qué protocolo y puerto predeterminado debe usar?"
+options:
+  - { id: a, text: "Telnet en el puerto 23" }
+  - { id: b, text: "SSH en el puerto 22" }
+  - { id: c, text: "HTTP en el puerto 80" }
+  - { id: d, text: "FTP en el puerto 21" }
+explanation:
+  correct: "SSH ofrece administración remota cifrada y usa el puerto 22 por defecto."
+  wrong:
+    a: "Telnet envía las credenciales en texto claro."
+    c: "HTTP no es un protocolo de consola remota y no está cifrado."
+    d: "FTP transfiere archivos en texto claro."

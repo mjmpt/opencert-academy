@@ -1,0 +1,16 @@
+id: az305-q-0010
+exam: az-305
+lang: it
+scenario: "I certificati TLS di 40 web app scadono in date diverse, e si sono verificate interruzioni quando un rinnovo è stato dimenticato."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Memorizzare i certificati in Azure Key Vault con rinnovo automatico da una CA integrata e farvi riferimento dalle app" }
+  - { id: b, text: "Promemoria via email agli amministratori" }
+  - { id: c, text: "Memorizzare i certificati in una condivisione di file" }
+  - { id: d, text: "Usare certificati autofirmati" }
+explanation:
+  correct: "Key Vault gestisce il ciclo di vita dei certificati, incluso il rinnovo automatico con le CA integrate, e servizi come App Service possono usarli."
+  wrong:
+    b: "È un processo manuale e soggetto a errori."
+    c: "Non offre alcuna gestione del ciclo di vita."
+    d: "Non sono considerati attendibili dai browser."

@@ -1,0 +1,31 @@
+id: ccsp-q-0136
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Logs from the cloud provider, firewalls and endpoints are stored separately. A slow attack across all three went unnoticed."
+question: "Which capability would help detect it?"
+options:
+  - { id: a, text: "More storage per log source" }
+  - { id: b, text: "Deleting endpoint logs" }
+  - { id: c, text: "Separate weekly reports per source" }
+  - { id: d, text: "A SIEM that centralizes logs and correlates events across sources" }
+answer: [d]
+explanation:
+  correct: "Correlation across sources reveals multi-stage attacks that single sources miss."
+  wrong:
+    a: "Volume does not connect events."
+    b: "Loses evidence."
+    c: "No correlation."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

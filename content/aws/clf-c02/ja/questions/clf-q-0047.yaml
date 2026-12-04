@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: ja
+scenario: "ある企業は24時間安定したコンピューティング使用量があります。来年、一部のワークロードをAmazon EC2からAWS FargateやAWS Lambdaへ移行し、インスタンスファミリーも変更する予定です。"
+question: "割引を受けつつ、これらの変更にも対応できるオプションはどれですか。"
+options:
+  - { id: a, text: "現在のインスタンスタイプに対するStandard Reserved Instances" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Compute Savings Plansは1年または3年のコミットメントと引き換えに、インスタンスファミリー、サイズ、リージョンを問わずEC2に適用され、さらにAWS FargateやAWS Lambdaにも適用されます。"
+  wrong:
+    a: "Standard Reserved Instancesは特定のインスタンス構成に紐づきます。"
+    b: "Spot Instancesは中断される可能性があり、安定した利用に対するコミットメント割引ではありません。"
+    d: "Dedicated Hostsは物理サーバーであり、柔軟な割引オプションではありません。"

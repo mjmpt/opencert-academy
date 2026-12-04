@@ -1,0 +1,16 @@
+id: netp-q-0018
+exam: netplus
+lang: pt-br
+scenario: "Um servidor de monitoramento precisa receber alertas enviados pelos switches quando uma interface cai."
+question: "Qual porta deve estar aberta no servidor de monitoramento?"
+options:
+  - { id: a, text: "UDP 162 para traps SNMP" }
+  - { id: b, text: "UDP 161" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "UDP 123" }
+explanation:
+  correct: "Gerentes SNMP recebem traps na UDP 162; os agentes respondem consultas na UDP 161."
+  wrong:
+    b: "Os agentes escutam consultas na 161."
+    c: "SMB."
+    d: "NTP."

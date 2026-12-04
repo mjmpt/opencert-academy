@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen hat rund um die Uhr eine gleichmäßige Compute-Nutzung. Es erwartet, im nächsten Jahr einige Workloads von EC2 auf Fargate und Lambda zu verlagern sowie Instanzfamilien zu wechseln."
+question: "Welche Option bietet einen Rabatt und deckt dennoch diese Änderungen ab?"
+options:
+  - { id: a, text: "Standard Reserved Instances für den aktuellen Instanztyp" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Compute Savings Plans gelten für EC2 unabhängig von Instanzfamilie, Größe oder Region sowie für Fargate und Lambda im Austausch für eine Verpflichtung von einem oder drei Jahren."
+  wrong:
+    a: "Standard RIs sind an eine bestimmte Instanzkonfiguration gebunden."
+    b: "Spot kann unterbrochen werden und ist kein Verpflichtungsrabatt für gleichmäßige Nutzung."
+    d: "Dedicated Hosts sind physische Server, kein flexibler Rabatt."

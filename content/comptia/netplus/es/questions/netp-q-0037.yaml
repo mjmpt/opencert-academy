@@ -1,0 +1,16 @@
+id: netp-q-0037
+exam: netplus
+lang: es
+scenario: "Los cambios de red deben definirse en archivos con control de versiones y aplicarse automáticamente a muchos dispositivos."
+question: "¿Qué práctica es esta?"
+options:
+  - { id: a, text: "Infraestructura como código" }
+  - { id: b, text: "Solo ventanas de cambio manuales" }
+  - { id: c, text: "Seguridad de puertos" }
+  - { id: d, text: "Gestión fuera de banda" }
+explanation:
+  correct: "La infraestructura como código define las configuraciones como archivos que las herramientas aplican de forma consistente."
+  wrong:
+    b: "No está automatizada."
+    c: "Es control de acceso en los puertos."
+    d: "Es una ruta de gestión separada."

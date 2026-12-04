@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: pt-br
+scenario: "Uma VM não consegue se conectar a outra VM na porta 443, e o administrador quer saber qual regra de NSG está bloqueando."
+question: "Qual ferramenta responde isso diretamente?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Análise de custos" }
+  - { id: c, text: "Log de atividades" }
+  - { id: d, text: "Verificação de fluxo IP do Network Watcher" }
+explanation:
+  correct: "A verificação de fluxo IP checa se um pacote é permitido ou negado e informa a regra responsável."
+  wrong:
+    a: "Recomendações."
+    b: "Custos."
+    c: "Eventos do plano de controle."

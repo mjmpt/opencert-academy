@@ -1,0 +1,16 @@
+id: ace-q-0050
+exam: gcp-ace
+lang: ja
+scenario: "ある企業は、コンプライアンスのためのアーカイブを7年間保存しなければならず、年に1回未満しか読み取らないと見込んでいます。"
+question: "最も費用対効果が高い Cloud Storage のクラスはどれですか。"
+options:
+  - { id: a, text: "Archive" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Nearline" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "Archive ストレージは、年に1回未満しかアクセスされないデータに対して、最も低いストレージ費用を提供します。"
+  wrong:
+    b: "ストレージ費用が最も高くなります。"
+    c: "月に1回程度のアクセス向けです。"
+    d: "四半期に1回程度のアクセス向けです。"

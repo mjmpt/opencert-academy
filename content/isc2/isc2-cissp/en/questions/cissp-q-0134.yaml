@@ -1,0 +1,31 @@
+id: cissp-q-0134
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a design review, the team asks of each data flow whether someone could pretend to be another user, change data, deny actions, read data, stop the service or gain more rights."
+question: "Which method are they using?"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "Attack trees" }
+answer: [c]
+explanation:
+  correct: "STRIDE stands for spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege."
+  wrong:
+    a: "PASTA is a seven-stage risk-centric process."
+    b: "DREAD rates threats rather than finding them."
+    d: "Trees decompose one goal."
+sources:
+  - url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    title: "Threat Modeling Cheat Sheet (OWASP)"
+    checked: 2026-11-26
+    expect: ["threat modeling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

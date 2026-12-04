@@ -1,0 +1,16 @@
+id: az900-q-0112
+exam: az-900
+lang: es
+scenario: "Las PCs de ingeniería deben asignar una unidad de red en Azure usando SMB."
+question: "¿Qué servicio de almacenamiento encaja?"
+options:
+  - { id: a, text: "Azure Blobs" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Azure Tables" }
+explanation:
+  correct: "Azure Files ofrece recursos compartidos de archivos administrados por SMB y NFS."
+  wrong:
+    a: "Almacenamiento de objetos por HTTPS."
+    c: "Mensajes."
+    d: "Registros NoSQL."

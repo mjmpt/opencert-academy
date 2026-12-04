@@ -1,0 +1,16 @@
+id: ccsp-q-0108
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "代码通过将用户输入拼接到字符串中来构造 SQL 语句。"
+question: "最佳的安全编码修复方法是什么？"
+options:
+  - { id: a, text: "仅隐藏错误消息" }
+  - { id: b, text: "使用参数化查询" }
+  - { id: c, text: "将数据库置于 CDN 之后" }
+  - { id: d, text: "对数据库进行加密" }
+explanation:
+  correct: "参数化查询将数据与代码分离，从而防止 SQL 注入。"
+  wrong:
+    a: "缺陷依然存在。"
+    c: "与此无关。"
+    d: "无法阻止注入攻击。"

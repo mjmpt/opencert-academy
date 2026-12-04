@@ -1,0 +1,31 @@
+id: cc-q-0006
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team rates a risk as low because the server is rarely targeted. They do nothing and record nothing."
+question: "What is wrong with how this risk was handled?"
+options:
+  - { id: a, text: "Low risks must always be mitigated" }
+  - { id: b, text: "The team should have transferred it" }
+  - { id: c, text: "Acceptance must be a documented decision by someone with authority" }
+  - { id: d, text: "Risks can only be rated with quantitative methods" }
+answer: [c]
+explanation:
+  correct: "Accepting a risk is a formal decision recorded by an authorized owner, checked against risk tolerance. Silence is not acceptance."
+  wrong:
+    a: "Low risks can be accepted."
+    b: "Transfer is one option, not a requirement."
+    d: "Qualitative ratings are valid."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_tolerance
+    title: "Risk tolerance (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["risk tolerance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

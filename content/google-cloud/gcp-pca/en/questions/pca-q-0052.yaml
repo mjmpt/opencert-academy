@@ -1,0 +1,31 @@
+id: pca-q-0052
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer chatbot must be protected against prompt injection and must not return sensitive data."
+question: "Which control fits?"
+options:
+  - { id: a, text: "A larger model" }
+  - { id: b, text: "Cloud NAT" }
+  - { id: c, text: "More logging only" }
+  - { id: d, text: "Model Armor screening of prompts and responses" }
+answer: [d]
+explanation:
+  correct: "Model Armor screens for prompt injection, jailbreaks, sensitive data and harmful content."
+  wrong:
+    a: "Does not add screening."
+    b: "Network egress."
+    c: "Detects later, does not screen."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview"
+    checked: 2026-11-24
+    expect: ["model armor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

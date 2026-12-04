@@ -1,0 +1,31 @@
+id: sc200-q-0019
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Azure activity logs from 40 subscriptions must reach the Sentinel workspace, including subscriptions created later."
+question: "What is the best method?"
+options:
+  - { id: a, text: "Configure each subscription by hand" }
+  - { id: b, text: "Use a workbook" }
+  - { id: c, text: "Assign an Azure Policy that deploys diagnostic settings to send activity logs to the workspace" }
+  - { id: d, text: "Install AMA on a VM" }
+answer: [c]
+explanation:
+  correct: "Diagnostic settings send activity logs to the workspace, and Azure Policy applies them at scale, including to new subscriptions."
+  wrong:
+    a: "Misses new subscriptions."
+    b: "Does not collect data."
+    d: "Activity logs are not collected by an agent."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings
+    title: "Diagnostic settings in Azure Monitor (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["diagnostic settings", "activity log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

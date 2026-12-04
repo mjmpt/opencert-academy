@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: zh-hans
+scenario: "公司政策要求托管磁盘必须使用公司在 Key Vault 中控制的密钥进行加密。"
+question: "应配置什么？"
+options:
+  - { id: a, text: "通过磁盘加密集使用客户管理密钥的服务器端加密" }
+  - { id: b, text: "仅使用平台托管密钥" }
+  - { id: c, text: "子网上的 NSG" }
+  - { id: d, text: "ReadOnly 锁" }
+explanation:
+  correct: "磁盘加密集会将托管磁盘与 Key Vault 中的客户管理密钥关联起来。"
+  wrong:
+    b: "这些密钥由 Microsoft 控制。"
+    c: "NSG 用于网络流量过滤。"
+    d: "ReadOnly 锁用于阻止更改。"

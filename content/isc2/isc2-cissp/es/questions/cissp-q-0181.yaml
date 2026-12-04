@@ -1,0 +1,16 @@
+id: cissp-q-0181
+exam: isc2-cissp
+lang: es
+scenario: "El personal viajará a una región con alta criminalidad y agitación política para un proyecto."
+question: "¿Qué medida es la más adecuada?"
+options:
+  - { id: a, text: "Darles derechos de administrador para trabajar sin conexión" }
+  - { id: b, text: "Cancelar toda la formación de seguridad para el viaje" }
+  - { id: c, text: "Dejar que cada viajero decida por su cuenta" }
+  - { id: d, text: "Ofrecer un informe de seguridad para el viaje, dispositivos de préstamo y un plan de contacto de emergencia" }
+explanation:
+  correct: "La seguridad del personal cubre los viajes: informes previos, dispositivos limpios, procedimientos de registro y apoyo en emergencias."
+  wrong:
+    a: "Aumenta el riesgo."
+    b: "Se necesita justo lo contrario."
+    c: "No cumple el deber de protección de la organización con su personal."

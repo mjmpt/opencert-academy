@@ -1,0 +1,16 @@
+id: netp-q-0080
+exam: netplus
+lang: es
+scenario: "Dos oficinas deben conectarse de forma permanente por internet, con cifrado y sin software en los dispositivos de los usuarios."
+question: "¿Qué solución encaja?"
+options:
+  - { id: a, text: "SSL VPN de cliente a sitio" }
+  - { id: b, text: "VPN IPsec de sitio a sitio" }
+  - { id: c, text: "RDP a cada PC" }
+  - { id: d, text: "Túnel Telnet" }
+explanation:
+  correct: "Las VPN de sitio a sitio conectan redes mediante pasarelas; los usuarios no necesitan un cliente."
+  wrong:
+    a: "Es por dispositivo de usuario."
+    c: "No es una conexión de red."
+    d: "Es inseguro y no es una VPN."

@@ -1,0 +1,155 @@
+{{define "content"}}
+<h1>{{if .User.Name}}{{.T "account.hello" .User.Name}}{{else}}{{.T "account.title"}}{{end}}</h1>
+{{if .Local}}<p class="muted">{{.T "profiles.account_note"}}</p>{{else}}
+<p>{{.T "account.email"}}: <strong>{{.User.Email}}</strong></p>
+{{end}}
+{{if and (not .Local) (not .User.EmailVerified)}}
+<div class="notice warn">
+  {{.T "account.unverified"}}
+  <form method="post" action="{{.L "/account/resend/"}}" class="inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="link">{{.T "account.resend"}}</button></form>
+</div>
+{{end}}
+
+<section>
+<h2>{{.T "account.history"}}</h2>
+{{if .D.attempts}}
+<table class="list">
+  <thead><tr><th>{{.T "account.exam"}}</th><th>{{.T "account.started"}}</th><th>{{.T "account.score"}}</th><th></th></tr></thead>
+  <tbody>
+  {{range .D.attempts}}
+  <tr>
+    <td>{{index $.D.examNames .Exam}}</td>
+    <td>{{date .StartedAt}}</td>
+    <td>{{if .Finished}}{{.Correct}}/{{len .QuestionIDs}} ({{pct .Correct (len .QuestionIDs)}}%){{else}}{{$.T "account.in_progress"}}{{end}}</td>
+    <td><a href="{{$.L (print "/sim/" .ID "/")}}">{{$.T "account.open"}}</a></td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}<p class="muted">{{.T "account.no_history"}}</p>{{end}}
+</section>
+
+<section>
+<h2>{{.T "prefs.section"}}</h2>
+<form method="post" action="{{.L "/account/prefs/"}}" class="stack narrow">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label>{{.T "prefs.name"}} <input type="text" name="name" value="{{.User.Name}}" maxlength="80" autocomplete="name"></label>
+  <p class="muted small">{{.T "prefs.name_hint"}}</p>
+  <fieldset class="choices">
+    <legend>{{.T "theme.label"}}</legend>
+    {{range $t := themes}}<label><input type="radio" name="theme" value="{{$t}}" {{if eq $t $.User.Theme}}checked{{end}}> {{if eq $t "light"}}{{template "icon" "sun"}}{{else if eq $t "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}{{$.T (print "theme." $t)}}</label>{{end}}
+  </fieldset>
+  {{if not .Local}}<p class="muted small">{{.T "prefs.theme_hint"}}</p>{{end}}
+  <button class="btn">{{.T "prefs.save"}}</button>
+</form>
+</section>
+
+{{/* Browser storage on this device. The button needs app.js; without it
+     there is nothing to clear from the page anyway. */}}
+<section class="device" data-device hidden>
+<h2>{{.T "device.h"}}</h2>
+{{if not .Local}}<p class="muted">{{.T "device.p"}}</p>{{end}}
+<p><button type="button" class="btn ghost" data-clear-local data-t-done="{{.T "device.done"}}" data-t-empty="{{.T "device.empty"}}">{{template "icon" "trash"}}{{.T "device.clear"}}</button> <span class="muted small" data-clear-out role="status"></span></p>
+</section>
+
+{{if .Support}}<section>
+<h2>{{.T "support.link"}}</h2>
+<p class="muted">{{.T "support.p"}}</p>
+<p><a class="btn ghost" href="{{.Support}}" rel="noopener noreferrer" target="_blank">{{template "icon" "heart"}}{{.T "support.go"}}</a></p>
+</section>{{end}}
+
+{{if not .Local}}
+<section>
+<h2>{{.T "account.sessions"}}</h2>
+<table class="list">
+  <tbody>
+  {{range .D.sessions}}
+  <tr>
+    <td><span title="{{.UserAgent}}">{{device .UserAgent}}</span>{{if eq .IDHash $.D.current}} <span class="tag">{{$.T "account.this_device"}}</span>{{end}}</td>
+    <td>{{$.T "account.last_seen"}}: {{date .LastSeenAt}}</td>
+    <td>{{if ne .IDHash $.D.current}}<form method="post" action="{{$.L "/account/sessions/end/"}}" class="inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="session" value="{{.IDHash}}"><button class="link">{{$.T "account.end"}}</button></form>{{end}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</section>
+
+<section>
+<h2>{{.T "mfa.section"}}</h2>
+{{if .User.TOTPEnabled}}
+<p><span class="tag ok">{{.T "mfa.on"}}</span> {{.T "mfa.codes_left" .D.codesLeft}}</p>
+<div class="cols">
+  <form method="post" action="{{.L "/account/2fa/codes/"}}" class="stack">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label>{{.T "account.current"}} <input type="password" name="current" autocomplete="current-password" required maxlength="256"></label>
+    <button class="btn ghost">{{.T "mfa.new_codes"}}</button>
+  </form>
+  <form method="post" action="{{.L "/account/2fa/disable/"}}" class="stack">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label>{{.T "account.current"}} <input type="password" name="current" autocomplete="current-password" required maxlength="256"></label>
+    <label>{{.T "mfa.code"}} <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="20"></label>
+    <button class="btn danger">{{.T "mfa.turn_off"}}</button>
+  </form>
+</div>
+{{else}}
+<p class="muted">{{.T "mfa.explain"}}</p>
+<form method="post" action="{{.L "/account/2fa/setup/"}}" class="stack narrow">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label>{{.T "account.current"}} <input type="password" name="current" autocomplete="current-password" required maxlength="256"></label>
+  <button class="btn">{{.T "mfa.set_up"}}</button>
+</form>
+{{end}}
+</section>
+
+<section>
+<h2>{{.T "account.agreements"}}</h2>
+{{if .D.consents}}
+<table class="list">
+  <thead><tr><th>{{.T "account.agreement_doc"}}</th><th>{{.T "account.agreement_version"}}</th><th>{{.T "account.agreement_date"}}</th><th>{{.T "account.agreement_how"}}</th></tr></thead>
+  <tbody>
+  {{range .D.consents}}
+  <tr>
+    <td>{{if eq .Document "terms"}}<a href="{{$.L "/terms/"}}">{{$.T "footer.terms"}}</a>{{else}}<a href="{{$.L "/privacy/"}}">{{$.T "footer.privacy"}}</a>{{end}}</td>
+    <td>{{.DocVersion}}</td>
+    <td>{{date .Time}}</td>
+    <td>{{$.T (print "consent." .Event)}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+<p class="muted small">{{.T "account.agreements_note"}}</p>
+{{else}}<p class="muted">{{.T "account.agreements_none"}}</p>{{end}}
+</section>
+
+{{end}}{{/* not .Local: sessions, two-step, agreements */}}
+
+<div class="cols">
+{{if not .Local}}
+<section>
+<h2>{{.T "account.password"}}</h2>
+<form method="post" action="{{.L "/account/password/"}}" class="stack">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label>{{.T "account.current"}} <input type="password" name="current" autocomplete="current-password" required maxlength="256"></label>
+  <label>{{.T "reset.new"}} <input type="password" name="password" autocomplete="new-password" required minlength="12" maxlength="256" aria-describedby="pwrules" data-pwcheck></label>
+  {{template "pwrules" .}}
+  <button class="btn">{{.T "account.password"}}</button>
+</form>
+</section>
+{{end}}
+
+<section>
+<h2>{{.T "account.export"}}</h2>
+<p class="muted">{{.T "account.export_note"}}</p>
+<p><a class="btn ghost" href="{{.L "/account/export/"}}">{{.T "account.export"}}</a></p>
+
+<h2>{{.T "account.delete"}}</h2>
+<p class="muted">{{if .Local}}{{.T "profiles.delete_note"}}{{else}}{{.T "account.delete_note"}}{{end}}</p>
+<form method="post" action="{{.L "/account/delete/"}}" class="stack">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  {{if not .Local}}<label>{{.T "account.current"}} <input type="password" name="current" autocomplete="current-password" required maxlength="256"></label>{{end}}
+  <label>{{.T "account.delete_confirm"}} <input type="text" name="confirm" required pattern="DELETE" autocomplete="off"></label>
+  <button class="btn danger">{{.T "account.delete"}}</button>
+</form>
+</section>
+</div>
+{{end}}

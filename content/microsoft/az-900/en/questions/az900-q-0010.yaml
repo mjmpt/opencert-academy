@@ -1,0 +1,42 @@
+id: az900-q-0010
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A bank connects its datacenter to Azure. The regulator requires that the
+  traffic does not travel over the public internet, and the bank wants a
+  predictable, high-bandwidth link.
+question: >
+  Which Azure service meets the requirement?
+options:
+  - { id: a, text: "Azure VPN Gateway with a site-to-site connection" }
+  - { id: b, text: "Azure ExpressRoute" }
+  - { id: c, text: "Virtual network peering" }
+  - { id: d, text: "Azure DNS" }
+answer: [b]
+explanation:
+  correct: >
+    ExpressRoute provides a private connection between on-premises networks and
+    Microsoft cloud services through a connectivity provider. The traffic does not
+    cross the public internet.
+  wrong:
+    a: A site-to-site VPN encrypts traffic, but the tunnel still runs over the public internet.
+    c: Peering connects Azure virtual networks to each other, not an on-premises datacenter to Azure.
+    d: Azure DNS resolves names. It does not carry the bank's traffic.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+    title: What is Azure ExpressRoute? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["public internet"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

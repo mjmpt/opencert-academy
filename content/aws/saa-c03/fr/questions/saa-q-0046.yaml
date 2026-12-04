@@ -1,0 +1,16 @@
+id: saa-q-0046
+exam: saa-c03
+lang: fr
+scenario: "Des clients du monde entier téléchargent des rapports directement depuis un compartiment S3 ; les frais de transfert de données sortant sont élevés et les téléchargements sont lents loin de la Région."
+question: "Que doit ajouter l'architecte ?"
+options:
+  - { id: a, text: "S3 Cross-Region Replication vers chaque Région" }
+  - { id: b, text: "Une passerelle NAT plus grande" }
+  - { id: c, text: "Un appairage VPC avec les réseaux des clients" }
+  - { id: d, text: "Amazon CloudFront devant le compartiment" }
+explanation:
+  correct: "CloudFront met le contenu en cache aux emplacements périphériques ; le transfert de S3 vers CloudFront est gratuit et la diffusion est plus rapide pour les utilisateurs distants."
+  wrong:
+    a: "Multiplie le coût du stockage."
+    b: "Sans rapport avec les téléchargements publics."
+    c: "Ni pratique ni pertinent."

@@ -1,0 +1,16 @@
+id: dva-q-0044
+exam: dva-c02
+lang: es
+scenario: "Una función en Python depende de una biblioteca con código nativo. Funciona en el Mac del desarrollador, pero falla en Lambda con un error de importación."
+question: "¿Cuál es la mejor solución?"
+options:
+  - { id: a, text: "Aumentar la memoria de la función" }
+  - { id: b, text: "Compilar las dependencias en un entorno similar a Lambda, por ejemplo con sam build --use-container" }
+  - { id: c, text: "Cambiar a invocación asíncrona" }
+  - { id: d, text: "Guardar la biblioteca en una variable de entorno" }
+explanation:
+  correct: "Las bibliotecas nativas deben compilarse para el sistema operativo y la arquitectura del runtime de Lambda; compilar en un contenedor que coincida con Lambda lo consigue."
+  wrong:
+    a: "La memoria no arregla un binario compilado para otra plataforma."
+    c: "El tipo de invocación no tiene relación con el problema."
+    d: "No es posible con binarios."

@@ -1,0 +1,16 @@
+id: cdl-q-0050
+exam: gcp-cdl
+lang: fr
+scenario: "Une équipe data stocke à faible coût des milliards d'événements de navigation bruts, des images et des fichiers journaux, pour que les data scientists puissent les explorer plus tard."
+question: "Quel type de stockage convient à cet usage ?"
+options:
+  - { id: a, text: "Une base de données opérationnelle" }
+  - { id: b, text: "Un lac de données" }
+  - { id: c, text: "Un tableur" }
+  - { id: d, text: "Un tableau de bord BI" }
+explanation:
+  correct: "Un lac de données conserve de grands volumes de données brutes de tout type, dans leur format d'origine et à faible coût, pour un traitement ultérieur."
+  wrong:
+    a: "Les bases de données servent aux transactions courantes des applications, et non au stockage bon marché de données brutes de tout type."
+    c: "Un tableur ne convient pas à des milliards d'enregistrements ni à des images."
+    d: "Les tableaux de bord affichent des données ; ils ne stockent pas de données brutes."

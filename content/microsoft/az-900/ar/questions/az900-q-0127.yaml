@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: ar
+scenario: "تطبيق قديم تم نقله إلى جهاز ظاهري في Azure يحتاج إلى الانضمام إلى المجال (Domain join) وبروتوكولي LDAP وKerberos، ولكن الفريق لا يريد تشغيل وحدات تحكم المجال."
+question: "ما الذي ينبغي عليهم استخدامه؟"
+options:
+  - { id: a, text: "الوصول المشروط (Conditional Access)" }
+  - { id: b, text: "ميزة Entra B2B" }
+  - { id: c, text: "خدمات Microsoft Entra Domain Services" }
+  - { id: d, text: "التحكم في الوصول استناداً إلى الدور في Azure (Azure RBAC)" }
+explanation:
+  correct: "توفّر Entra Domain Services مجلداً مُداراً يحتوي على ميزات Active Directory الكلاسيكية."
+  wrong:
+    a: "سياسات تسجيل الدخول."
+    b: "المستخدمون الخارجيون."
+    d: "صلاحيات الموارد."

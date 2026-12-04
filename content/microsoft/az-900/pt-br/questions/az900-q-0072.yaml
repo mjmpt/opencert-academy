@@ -1,0 +1,16 @@
+id: az900-q-0072
+exam: az-900
+lang: pt-br
+scenario: "Um servidor de banco de dados vai rodar 24 horas por dia, 7 dias por semana, por pelo menos três anos, sempre com o mesmo tamanho."
+question: "Qual opção de preço geralmente dá a maior economia em relação ao pagamento conforme o uso?"
+options:
+  - { id: a, text: "Preço Spot" }
+  - { id: b, text: "Uma reserva de três anos" }
+  - { id: c, text: "Pagamento conforme o uso com desligamento manual" }
+  - { id: d, text: "Uma conta gratuita" }
+explanation:
+  correct: "As reservas de um ou três anos dão grandes descontos para um uso estável e previsível."
+  wrong:
+    a: "Pode ser despejado; não serve para um banco de dados 24 horas por dia."
+    c: "Um servidor 24 horas por dia não pode ser desligado."
+    d: "Créditos e serviços limitados."

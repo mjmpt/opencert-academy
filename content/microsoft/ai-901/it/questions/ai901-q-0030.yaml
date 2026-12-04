@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: it
+scenario: "Un'app di estrazione invia i risultati direttamente al sistema dei sinistri. Su scansioni sfocate alcuni importi dei sinistri risultano errati."
+question: "Che cosa dovrebbe aggiungere l'app?"
+options:
+  - { id: a, text: "Una temperatura più alta" }
+  - { id: b, text: "La rimozione delle descrizioni dello schema" }
+  - { id: c, text: "Regole di convalida e revisione umana per i risultati a bassa confidenza" }
+  - { id: d, text: "La sintesi vocale per ogni risultato" }
+explanation:
+  correct: "L'estrazione può sbagliare; la convalida e l'invio dei risultati a bassa confidenza a una persona impediscono che dati errati arrivino ai sistemi aziendali."
+  wrong:
+    a: "Non pertinente all'accuratezza dell'estrazione."
+    b: "Le descrizioni migliorano l'estrazione."
+    d: "Non pertinente."

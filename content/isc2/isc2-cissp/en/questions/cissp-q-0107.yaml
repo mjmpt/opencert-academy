@@ -1,0 +1,31 @@
+id: cissp-q-0107
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.12]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Systems are brought up at the alternate site and process real transactions while the primary site keeps running."
+question: "Which DR test is this?"
+options:
+  - { id: a, text: "Parallel test" }
+  - { id: b, text: "Full interruption test" }
+  - { id: c, text: "Tabletop exercise" }
+  - { id: d, text: "Read-through" }
+answer: [a]
+explanation:
+  correct: "A parallel test runs the alternate site alongside production without disrupting it."
+  wrong:
+    b: "The primary would be shut down."
+    c: "Discussion only."
+    d: "Document review only."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/84/final
+    title: "SP 800-84, Guide to Test, Training, and Exercise Programs (NIST)"
+    checked: 2026-11-23
+    expect: ["exercise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

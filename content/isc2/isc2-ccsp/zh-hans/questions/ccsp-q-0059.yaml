@@ -1,0 +1,16 @@
+id: ccsp-q-0059
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某存储服务将每个文件拆分为带有校验数据的碎片，并将它们分散存储在多个位置，因此没有任何单一位置持有完整可读的副本。"
+question: "这属于哪个概念？"
+options:
+  - { id: a, text: "令牌化" }
+  - { id: b, text: "数据脱敏" }
+  - { id: c, text: "数据分散（Data dispersion）" }
+  - { id: d, text: "数据去重" }
+explanation:
+  correct: "数据分散（也称为结合纠删码的位拆分）能够提升韧性，并使窃取单个碎片毫无用处。"
+  wrong:
+    a: "用令牌替换真实值。"
+    b: "向查看者隐藏真实值。"
+    d: "移除重复数据块以节省空间。"

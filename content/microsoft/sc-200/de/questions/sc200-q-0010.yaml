@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: de
+scenario: "Ein Analyst der Stufe 1 muss Vorfälle in Sentinel anzeigen und ihren Status und ihre Zuweisung ändern, darf aber keine Analyseregeln erstellen oder bearbeiten."
+question: "Welche Rolle passt nach dem Prinzip der minimalen Berechtigung?"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "Owner auf dem Abonnement" }
+explanation:
+  correct: "Responder ergänzt die Berechtigungen von Reader um die Verwaltung von Vorfällen (Status, Zuweisung, Kommentare), ohne das Erstellen von Inhalten."
+  wrong:
+    a: "Kann Regeln erstellen und bearbeiten."
+    b: "Kann Vorfälle nicht ändern."
+    d: "Weit mehr als nötig."

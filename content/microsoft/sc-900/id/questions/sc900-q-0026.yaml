@@ -1,0 +1,16 @@
+id: sc900-q-0026
+exam: sc-900
+lang: id
+scenario: "Tim keamanan menginginkan alat yang secara otomatis menjalankan langkah respons, seperti menonaktifkan akun, ketika peringatan tertentu muncul."
+question: "Konsep manakah yang menggambarkan hal ini?"
+options:
+  - { id: a, text: "SIEM saja" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+explanation:
+  correct: "Security orchestration, automation, and response menjalankan playbook otomatis pada peringatan."
+  wrong:
+    a: "SIEM mengumpulkan dan mendeteksi; otomatisasi adalah SOAR."
+    b: "Manajemen postur."
+    c: "Pencegahan kehilangan data."

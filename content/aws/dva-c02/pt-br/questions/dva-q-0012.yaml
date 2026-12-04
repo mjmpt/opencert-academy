@@ -1,0 +1,16 @@
+id: dva-q-0012
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função Lambda em uma sub-rede privada de uma VPC precisa chamar uma API pública de terceiros e o DynamoDB. As chamadas para os dois estão expirando."
+question: "Qual mudança corrige as duas chamadas com a menor exposição pública?"
+options:
+  - { id: a, text: "Atribuir um IP público à função" }
+  - { id: b, text: "Mover a função para uma sub-rede pública" }
+  - { id: c, text: "Adicionar uma regra de grupo de segurança liberando a entrada na porta 443" }
+  - { id: d, text: "Adicionar uma rota para um NAT gateway para o tráfego de internet e um endpoint de gateway para o DynamoDB" }
+explanation:
+  correct: "Uma função em VPC só alcança a internet por meio de um NAT gateway; um endpoint de gateway mantém o tráfego do DynamoDB privado e evita as cobranças do NAT."
+  wrong:
+    a: "Funções Lambda em uma VPC não podem receber IPs públicos."
+    b: "As ENIs do Lambda em uma sub-rede pública ainda não têm IP público."
+    c: "Chamadas de saída precisam de caminhos de saída, não de regras de entrada."

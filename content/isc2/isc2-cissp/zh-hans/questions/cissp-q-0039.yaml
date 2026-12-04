@@ -1,0 +1,16 @@
+id: cissp-q-0039
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在一个涉密系统中，获得“秘密”级许可的用户尝试将摘要保存到一个“非密”文件夹中。"
+question: "Bell-LaPadula 模型的哪条规则可以阻止这种操作？"
+options:
+  - { id: a, text: "简单安全属性（不得向上读）" }
+  - { id: b, text: "星属性（不得向下写）" }
+  - { id: c, text: "Biba 简单完整性" }
+  - { id: d, text: "Clark-Wilson 职责分离" }
+explanation:
+  correct: "星属性禁止向较低的密级写入信息，从而防止泄露。"
+  wrong:
+    a: "这一规则针对的是读取。"
+    c: "Biba 模型关注的是完整性。"
+    d: "这是另一种模型。"

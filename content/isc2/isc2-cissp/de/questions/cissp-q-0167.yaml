@@ -1,0 +1,16 @@
+id: cissp-q-0167
+exam: isc2-cissp
+lang: de
+scenario: "Während einer Untersuchung muss ein Analyst Beweise von einem laufenden Server sichern, bei dem der Verdacht besteht, dass sich Malware im Arbeitsspeicher befindet."
+question: "Was sollte zuerst gesichert werden?"
+options:
+  - { id: a, text: "Das Festplatten-Image nach dem Herunterfahren" }
+  - { id: b, text: "Gedruckte Kopien der Protokolle" }
+  - { id: c, text: "Der Inhalt des Arbeitsspeichers gemäß der Flüchtigkeitsreihenfolge (Order of Volatility)" }
+  - { id: d, text: "Sicherungsbänder vom letzten Monat" }
+explanation:
+  correct: "Beweise werden vom flüchtigsten zum am wenigsten flüchtigen Medium gesichert, daher kommt der Arbeitsspeicher vor der Festplatte."
+  wrong:
+    a: "Der Arbeitsspeicher geht beim Herunterfahren verloren."
+    b: "Niedrige Priorität."
+    d: "Am wenigsten flüchtig."

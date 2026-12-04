@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: fr
+scenario: "Des documents financiers dans Blob Storage ne doivent pas être modifiés ni supprimés pendant 7 ans, même par les administrateurs."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Stockage immuable avec une stratégie de conservation basée sur le temps verrouillée" }
+  - { id: b, text: "Suppression réversible pendant 7 jours" }
+  - { id: c, text: "Un verrou de ressource" }
+  - { id: d, text: "RBAC Reader pour tout le monde" }
+explanation:
+  correct: "Une stratégie de conservation basée sur le temps verrouillée rend les blobs à écriture unique et à lectures multiples pendant la période définie."
+  wrong:
+    b: "La durée est courte, et les administrateurs peuvent toujours supprimer les données."
+    c: "Le verrou protège la ressource du compte, pas le contenu des blobs."
+    d: "Les administrateurs peuvent toujours modifier les données."

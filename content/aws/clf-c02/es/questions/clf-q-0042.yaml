@@ -1,0 +1,20 @@
+id: clf-q-0042
+exam: clf-c02
+lang: es
+scenario: >
+  Los analistas quieren ejecutar consultas SQL sobre archivos CSV y Parquet que ya están en
+  Amazon S3, sin cargarlos en una base de datos ni administrar servidores.
+question: >
+  ¿Qué servicio encaja?
+options:
+  - { id: a, text: "Amazon Redshift" }
+  - { id: b, text: "Amazon Kinesis" }
+  - { id: c, text: "Amazon Athena" }
+  - { id: d, text: "Amazon RDS" }
+explanation:
+  correct: >
+    Athena ejecuta SQL estándar directamente sobre datos en S3. Es serverless y paga por consulta.
+  wrong:
+    a: "Redshift es un almacén de datos; normalmente los datos se cargan en él primero."
+    b: "Kinesis recoge y procesa datos en streaming."
+    d: "RDS es una base de datos relacional que exige cargar los datos en ella."

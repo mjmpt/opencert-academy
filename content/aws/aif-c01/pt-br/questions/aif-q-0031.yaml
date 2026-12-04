@@ -1,0 +1,16 @@
+id: aif-q-0031
+exam: aif-c01
+lang: pt-br
+scenario: "Um auditor pede um documento único que descreva o uso pretendido, os dados de treino, os resultados de avaliação e a classificação de risco de um modelo de crédito."
+question: "Qual recurso da AWS se encaixa?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "Os SageMaker Model Cards documentam em um só lugar o propósito, os dados, a avaliação e o risco de um modelo, para a governança."
+  wrong:
+    b: "O CloudTrail registra a atividade de API."
+    c: "As Knowledge Bases servem ao RAG."
+    d: "O Polly converte texto em fala."

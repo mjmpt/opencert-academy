@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: ko
+scenario: "앱은 사진으로 찍은 가게 간판의 인쇄된 텍스트를 읽어야 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "이미지 생성" }
+  - { id: b, text: "음성 번역" }
+  - { id: c, text: "감정 분석" }
+  - { id: d, text: "광학 문자 인식(OCR)" }
+explanation:
+  correct: "OCR은 이미지 속 인쇄 텍스트와 손글씨를 읽습니다."
+  wrong:
+    a: "이미지를 만듭니다."
+    b: "오디오용입니다."
+    c: "텍스트의 어조를 분석합니다."

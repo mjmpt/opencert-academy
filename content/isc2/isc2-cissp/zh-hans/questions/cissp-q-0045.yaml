@@ -1,0 +1,16 @@
+id: cissp-q-0045
+exam: isc2-cissp
+lang: zh-hans
+scenario: "每家门店的单独销售数据是公开的，但将它们合并之后，却能推断出一项尚未宣布的门店关闭计划。"
+question: "这属于哪种数据库风险？"
+options:
+  - { id: a, text: "聚合" }
+  - { id: b, text: "SQL 注入" }
+  - { id: c, text: "死锁" }
+  - { id: d, text: "多实例化" }
+explanation:
+  correct: "聚合是指将敏感度较低的数据项组合成敏感信息。"
+  wrong:
+    b: "并没有篡改任何查询。"
+    c: "这是一个并发问题。"
+    d: "这是一种防护措施。"

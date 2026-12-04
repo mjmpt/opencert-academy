@@ -1,0 +1,16 @@
+id: dva-q-0038
+exam: dva-c02
+lang: pt-br
+scenario: "A senha de banco de dados do RDS precisa ser rotacionada automaticamente a cada 30 dias, e as aplicações devem sempre ler o valor atual."
+question: "Qual serviço se encaixa melhor?"
+options:
+  - { id: a, text: "AWS Secrets Manager com rotação" }
+  - { id: b, text: "Um parâmetro String no Parameter Store" }
+  - { id: c, text: "Uma variável de ambiente do Lambda" }
+  - { id: d, text: "Um objeto do S3" }
+explanation:
+  correct: "O Secrets Manager rotaciona segredos com uma função Lambda de rotação ou rotação gerenciada, e os clientes leem a versão AWSCURRENT."
+  wrong:
+    b: "Não tem rotação e não é criptografado."
+    c: "Não tem rotação e fica visível para quem puder ler a configuração."
+    d: "Não tem rotação e exige trabalho extra de controle de acesso."

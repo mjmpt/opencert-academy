@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: ko
+scenario: "팀 리더는 리소스 그룹의 모든 리소스를 생성하고 관리할 수 있어야 하지만 다른 사람에게 액세스 권한을 부여할 수는 없어야 합니다."
+question: "어느 기본 제공 역할이 적합합니까?"
+options:
+  - { id: a, text: "소유자(Owner)" }
+  - { id: b, text: "기여자(Contributor)" }
+  - { id: c, text: "읽기 권한자(Reader)" }
+  - { id: d, text: "사용자 액세스 관리자(User Access Administrator)" }
+explanation:
+  correct: "기여자(Contributor)는 모든 리소스를 관리할 수 있지만 역할을 할당할 수는 없습니다."
+  wrong:
+    a: "소유자는 역할도 할당할 수 있습니다."
+    c: "읽기 전용 권한만 가집니다."
+    d: "액세스 권한만 관리합니다."

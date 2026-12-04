@@ -1,0 +1,16 @@
+id: dva-q-0065
+exam: dva-c02
+lang: ko
+scenario: "Lambda 기반 API에서 API Gateway의 Latency와 IntegrationLatency가 모두 크게 올랐습니다."
+question: "개발자는 어디를 먼저 확인해야 합니까?"
+options:
+  - { id: a, text: "API Gateway 매핑 템플릿" }
+  - { id: b, text: "클라이언트 네트워크 설정" }
+  - { id: c, text: "백엔드 함수와 그 하위 호출" }
+  - { id: d, text: "Route 53 DNS 설정" }
+explanation:
+  correct: "IntegrationLatency는 백엔드에서 소요된 시간입니다. Latency와 함께 올랐다면, 느린 부분은 백엔드입니다."
+  wrong:
+    a: "Latency만 올랐다면 API 계층을 의심해야 합니다."
+    b: "이 증가는 AWS 내부에서 측정된 값입니다."
+    d: "DNS는 통합 지연 시간에 영향을 주지 않습니다."

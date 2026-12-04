@@ -1,0 +1,16 @@
+id: netp-q-0054
+exam: netplus
+lang: de
+scenario: "Besucher benötigen Internetzugang, dürfen aber keine internen Systeme erreichen."
+question: "Was sollte das Gäste-WLAN verwenden?"
+options:
+  - { id: a, text: "Das Mitarbeiter-VLAN mit einer eigenen SSID" }
+  - { id: b, text: "Ein separates VLAN mit reinem Internetzugang, Client-Isolation und einem Captive Portal" }
+  - { id: c, text: "WPS für einfaches Verbinden" }
+  - { id: d, text: "Dieselbe SSID wie Mitarbeitende mit einem anderen Passwort" }
+explanation:
+  correct: "Gästenetzwerke gehören in ein eigenes VLAN mit Isolation und Regeln für reinen Internetzugang."
+  wrong:
+    a: "Besucher könnten interne Hosts erreichen."
+    c: "Unsicher."
+    d: "Für eine Trennung nicht unterstützt."

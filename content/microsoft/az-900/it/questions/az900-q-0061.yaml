@@ -1,0 +1,23 @@
+id: az900-q-0061
+exam: az-900
+lang: it
+scenario: >
+  Un analista della sicurezza deve trovare ogni accesso non riuscito a un gruppo
+  di server nelle ultime 24 ore, raggruppato per account. I dati sono già raccolti
+  in un'area di lavoro di Azure Monitor Logs.
+question: >
+  Quale strumento deve utilizzare l'analista per scrivere questa query?
+options:
+  - { id: a, text: "Log Analytics, con una query Kusto Query Language (KQL)" }
+  - { id: b, text: "Il calcolatore dei prezzi di Azure" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Log Analytics è lo strumento nel portale di Azure per la modifica e l'esecuzione
+    di query sui log rispetto ai dati in Azure Monitor Logs. Le query sono scritte
+    in KQL.
+  wrong:
+    b: Il calcolatore dei prezzi stima i costi. Non può interrogare i log.
+    c: Service Health mostra gli incidenti di Azure, non i tuoi eventi di accesso personali.
+    d: Storage Explorer esplora gli account di archiviazione. Non esegue query sui log.

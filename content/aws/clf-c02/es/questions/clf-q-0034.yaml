@@ -1,0 +1,20 @@
+id: clf-q-0034
+exam: clf-c02
+lang: es
+scenario: >
+  Una página de catálogo de productos ejecuta la misma consulta lenta a la base de datos miles de veces por minuto.
+question: >
+  ¿Qué servicio puede guardar los resultados en memoria para reducir la carga de la base de datos?
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: >
+    ElastiCache es una caché en memoria. Guardar allí los resultados frecuentes reduce el tiempo
+    de respuesta y la carga de la base de datos.
+  wrong:
+    b: "EBS es almacenamiento en bloques para EC2, no una capa de caché para resultados de consultas."
+    c: "DMS migra bases de datos."
+    d: "Athena ejecuta SQL sobre archivos en S3."

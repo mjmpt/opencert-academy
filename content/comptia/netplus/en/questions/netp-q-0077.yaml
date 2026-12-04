@@ -1,0 +1,31 @@
+id: netp-q-0077
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Remote employees need access to internal apps, and security wants all their internet traffic filtered by the company."
+question: "Which VPN setting fits?"
+options:
+  - { id: a, text: "Full tunnel" }
+  - { id: b, text: "Split tunnel" }
+  - { id: c, text: "Site-to-site VPN" }
+  - { id: d, text: "No VPN" }
+answer: [a]
+explanation:
+  correct: "Full tunnel sends all traffic through the VPN, so company controls apply."
+  wrong:
+    b: "Internet traffic would bypass company filtering."
+    c: "Connects networks, not individual laptops."
+    d: "No access to internal apps."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["virtual private network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

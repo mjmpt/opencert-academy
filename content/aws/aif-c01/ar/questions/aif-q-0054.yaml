@@ -1,0 +1,17 @@
+id: aif-q-0054
+exam: aif-c01
+lang: ar
+scenario: "تريد شركة استخدام نماذج الأساس من عدة مزودين من خلال واجهة برمجة تطبيقات واحدة، دون الحاجة إلى إدارة خوادم أو وحدات معالجة رسومية (GPUs)."
+question: "ما هي خدمة AWS المناسبة؟"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "Amazon EC2 مع نماذج مثبتة ذاتياً" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock هي خدمة مُدارة بالكامل توفر نماذج أساس من AWS ومزودين آخرين من خلال واجهة برمجة تطبيقات واحدة."
+  wrong:
+    a: "يقوم Ground Truth بتسمية بيانات التدريب."
+    b: "يتطلب ذلك إدارة البنية التحتية، وهو ما تريد الشركة تجنبه."
+    d: "يتحقق Trusted Advisor من أفضل ممارسات الحساب."

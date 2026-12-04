@@ -1,0 +1,16 @@
+id: clf-q-0032
+exam: clf-c02
+lang: de
+scenario: "Ein Spieleunternehmen benötigt eine Datenbank für Spielersitzungen mit Antwortzeiten im einstelligen Millisekundenbereich in beliebiger Größenordnung und ohne Serverdimensionierung."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "Amazon RDS for MySQL" }
+  - { id: b, text: "Amazon DynamoDB" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "Amazon Neptune" }
+explanation:
+  correct: "DynamoDB ist eine serverlose NoSQL-Schlüssel-Wert- und Dokumentendatenbank mit Leistung im einstelligen Millisekundenbereich in jeder Größenordnung."
+  wrong:
+    a: "RDS ist relational und erfordert die Dimensionierung von Instanzen."
+    c: "Redshift ist ein Data Warehouse für Analysen, nicht für Sitzungsabfragen."
+    d: "Neptune ist eine Graphdatenbank."

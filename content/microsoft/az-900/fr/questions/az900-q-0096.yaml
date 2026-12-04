@@ -1,0 +1,16 @@
+id: az900-q-0096
+exam: az-900
+lang: fr
+scenario: "La machine virtuelle, le disque et le réseau d'un environnement de test doivent tous être supprimés ensemble à la fin d'un projet."
+options:
+  - { id: a, text: "Dans un groupe de ressources unique qui peut être supprimé en une seule fois" }
+  - { id: b, text: "Dans trois abonnements" }
+  - { id: c, text: "Dans un groupe d'administration" }
+  - { id: d, text: "Avec un verrou ReadOnly" }
+question: "Comment doivent-ils être organisés ?"
+explanation:
+  correct: "Les ressources ayant le même cycle de vie vont dans un seul groupe de ressources ; la suppression du groupe les supprime toutes."
+  wrong:
+    b: "Trop compliqué."
+    c: "Contient des abonnements, pas des ressources."
+    d: "Empêche la suppression."

@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: es
+scenario: "Un delegado de protección de datos pregunta si Microsoft usa el contenido de los correos de la empresa para dirigir publicidad."
+question: "¿Qué principio de privacidad de Microsoft responde a esto?"
+options:
+  - { id: a, text: "Transparencia" }
+  - { id: b, text: "Beneficios para usted" }
+  - { id: c, text: "Sin segmentación basada en el contenido" }
+  - { id: d, text: "Protecciones legales sólidas" }
+explanation:
+  correct: "Según el principio de no segmentación basada en el contenido, Microsoft no usa contenido del cliente, como el correo o el chat, para publicidad."
+  wrong:
+    a: "Trata de explicar con claridad el uso de los datos."
+    b: "Trata de que el uso de los datos beneficie al cliente."
+    d: "Trata de respetar las leyes de privacidad."

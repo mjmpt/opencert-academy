@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: es
+scenario: "Una empresa de videojuegos ejecuta servidores de juego UDP en dos Regiones. Los jugadores necesitan dos direcciones IP fijas para permitirlas en sus cortafuegos, y el tráfico debe usar la red de AWS para llegar a la Región sana más cercana."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Enrutamiento por latencia de Amazon Route 53" }
+  - { id: d, text: "Emparejamiento de VPC" }
+explanation:
+  correct: "Global Accelerator ofrece direcciones IP estáticas y enruta el tráfico TCP y UDP por la red global de AWS hasta el punto de conexión sano más cercano."
+  wrong:
+    a: "CloudFront guarda en caché contenido HTTP; no ofrece IP anycast estáticas para el tráfico UDP de juegos."
+    c: "El enrutamiento DNS no da IP fijas que den entrada a ambas Regiones."
+    d: "El emparejamiento conecta VPC entre sí."

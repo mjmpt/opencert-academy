@@ -1,0 +1,31 @@
+id: az900-q-0073
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer writes code that resizes images each time a file lands in storage, and does not want to manage any servers."
+question: "Which compute model fits?"
+options:
+  - { id: a, text: "Serverless, such as Azure Functions" }
+  - { id: b, text: "A dedicated physical server" }
+  - { id: c, text: "An availability set of VMs" }
+  - { id: d, text: "A private cloud cluster" }
+answer: [a]
+explanation:
+  correct: "Serverless runs code on events without server management, billed per execution."
+  wrong:
+    b: "Must be managed and paid for when idle."
+    c: "Still VMs to manage."
+    d: "Heavy and server-based."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+    title: "Azure Functions overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["serverless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,40 @@
+id: az900-q-0061
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A security analyst needs to find every failed sign-in to a group of servers in
+  the last 24 hours, grouped by account. The data is already collected in an
+  Azure Monitor Logs workspace.
+question: >
+  Which tool should the analyst use to write this query?
+options:
+  - { id: a, text: "Log Analytics, with a Kusto Query Language (KQL) query" }
+  - { id: b, text: "The Azure pricing calculator" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+answer: [a]
+explanation:
+  correct: >
+    Log Analytics is the tool in the Azure portal for editing and running log
+    queries against data in Azure Monitor Logs. Queries are written in KQL.
+  wrong:
+    b: The pricing calculator estimates costs. It cannot query logs.
+    c: Service Health shows Azure incidents, not your own sign-in events.
+    d: Storage Explorer browses storage accounts. It does not run log queries.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview
+    title: Overview of Log Analytics in Azure Monitor (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Log Analytics", "KQL"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

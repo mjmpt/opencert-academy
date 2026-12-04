@@ -1,0 +1,31 @@
+id: cissp-q-0062
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor needs remote access to maintain one application server."
+question: "What is the BEST design?"
+options:
+  - { id: a, text: "A site-to-site VPN with full network access" }
+  - { id: b, text: "Shared admin password emailed to the vendor" }
+  - { id: c, text: "Per-application access with MFA, logging and time limits" }
+  - { id: d, text: "Open RDP to the internet" }
+answer: [c]
+explanation:
+  correct: "Third parties get least privilege, strongly authenticated, logged and time-limited access."
+  wrong:
+    a: "More access than needed."
+    b: "Weak and unaccountable."
+    d: "High exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+    title: "SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)"
+    checked: 2026-11-23
+    expect: ["telework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

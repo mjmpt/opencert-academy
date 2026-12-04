@@ -1,0 +1,16 @@
+id: clf-q-0007
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen muss sein Rechenzentrum in sechs Monaten verlassen. Es plant, 80 Linux-Server ohne Änderungen an den Anwendungen auf Amazon EC2 zu verschieben."
+question: "Um welche Migrationsstrategie handelt es sich?"
+options:
+  - { id: a, text: "Refactor" }
+  - { id: b, text: "Repurchase" }
+  - { id: c, text: "Replatform" }
+  - { id: d, text: "Rehost" }
+explanation:
+  correct: "Server unverändert auf EC2 zu verschieben ist Rehost, auch Lift and Shift genannt. Dies ist der schnellste Weg, wenn eine feste Frist die Migration bestimmt."
+  wrong:
+    a: "Refactor bedeutet eine Neuarchitektur der Anwendung, was länger dauert."
+    b: "Repurchase bedeutet, die Anwendung durch ein anderes Produkt zu ersetzen, meistens SaaS."
+    c: "Replatform umfasst kleinere Anpassungen, etwa die Verlagerung der Datenbank zu einem verwalteten Service."

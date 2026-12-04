@@ -1,0 +1,31 @@
+id: netp-q-0043
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A small branch has one path to the head office and the admin wants no routing protocol overhead."
+question: "What fits best?"
+options:
+  - { id: a, text: "BGP" }
+  - { id: b, text: "A static default route" }
+  - { id: c, text: "OSPF with multiple areas" }
+  - { id: d, text: "RIP with split horizon" }
+answer: [b]
+explanation:
+  correct: "A single static default route is simple and enough for one path."
+  wrong:
+    a: "Overkill for one path."
+    c: "Unnecessary complexity."
+    d: "Still a protocol to run."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1812
+    title: "RFC 1812, Requirements for IP Version 4 Routers"
+    checked: 2026-11-24
+    expect: ["router"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

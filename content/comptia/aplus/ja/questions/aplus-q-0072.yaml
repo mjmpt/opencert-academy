@@ -1,0 +1,16 @@
+id: aplus-q-0072
+exam: aplus
+lang: ja
+scenario: "停電後、PCに「No bootable device」と表示されます。ファームウェア上ではSSDが認識されていますが、ブートモードがLegacyに変更されています。"
+question: "この問題を解決する方法は何ですか。"
+options:
+  - { id: a, text: "SSDを交換する" }
+  - { id: b, text: "diskpart clean を実行する" }
+  - { id: c, text: "ブートモードをUEFIに戻し、起動順位の先頭にSSDを設定する" }
+  - { id: d, text: "GPUドライバーを再インストールする" }
+explanation:
+  correct: "ブートモードの不一致があると、GPTおよびUEFI環境としてインストールされたOSを起動できません。"
+  wrong:
+    a: "ドライブ自体は認識されています。"
+    b: "データが失われます。"
+    d: "無関係です。"

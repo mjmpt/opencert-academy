@@ -1,0 +1,31 @@
+id: aif-q-0032
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulator requires a lender to explain every credit decision. A deep neural network is 1% more accurate than a small decision tree."
+question: "Which consideration is most relevant?"
+options:
+  - { id: a, text: "Deep networks are always illegal for credit" }
+  - { id: b, text: "Accuracy always outweighs explainability" }
+  - { id: c, text: "Decision trees cannot be used in production" }
+  - { id: d, text: "The tradeoff between interpretability and performance" }
+answer: [d]
+explanation:
+  correct: "Transparent models are easier to explain; complex models may perform slightly better. In regulated decisions, interpretability can outweigh small accuracy gains."
+  wrong:
+    a: "Not true; they need explanation and oversight."
+    b: "Not in regulated decisions."
+    c: "They can."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+    title: "AIF-C01 exam guide, Domain 4 (AWS)"
+    checked: 2026-11-22
+    expect: ["sagemaker model cards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

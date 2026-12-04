@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: pt-br
+scenario: "Usuários às vezes sobrescrevem ou excluem blobs por engano e precisam restaurá-los em até 14 dias."
+question: "Quais recursos você deve recomendar?"
+options:
+  - { id: a, text: "Camada Archive" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Exclusão reversível (soft delete) e versionamento de blobs, ou backup operacional para blobs" }
+  - { id: d, text: "Uma CDN" }
+explanation:
+  correct: "O soft delete e o versionamento mantêm os dados excluídos ou sobrescritos durante um período de retenção, e o backup operacional se apoia neles."
+  wrong:
+    a: "É uma camada de custo, não de proteção."
+    b: "Protege contra falhas de zona, não contra erros de usuários."
+    d: "Entrega de conteúdo."

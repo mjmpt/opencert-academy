@@ -1,0 +1,16 @@
+id: aif-q-0049
+exam: aif-c01
+lang: fr
+scenario: "Un agent doit appeler un système de billetterie, un CRM et un calendrier. L'équipe souhaite que chaque intégration soit écrite une seule fois et utilisable par n'importe quel framework d'agents compatible."
+question: "Que doit-elle utiliser ?"
+options:
+  - { id: a, text: "Le protocole Model Context Protocol (MCP) pour exposer les systèmes en tant qu'outils" }
+  - { id: b, text: "Un réglage de température plus élevé" }
+  - { id: c, text: "Un pré-entraînement continu sur la documentation des API" }
+  - { id: d, text: "Un modèle de diffusion" }
+explanation:
+  correct: "MCP est un protocole ouvert qui standardise la façon dont les agents se connectent aux outils et données externes, de sorte qu'un seul serveur MCP peut desservir de nombreux agents compatibles MCP."
+  wrong:
+    b: "Les paramètres d'inférence ne connectent pas les agents aux systèmes."
+    c: "L'entraînement ne fournit pas à l'agent une connexion fonctionnelle aux systèmes en direct."
+    d: "Les modèles de diffusion génèrent des images."

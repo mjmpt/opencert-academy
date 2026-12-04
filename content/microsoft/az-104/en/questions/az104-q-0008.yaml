@@ -1,0 +1,31 @@
+id: az104-q-0008
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Resources must only be created in West Europe and North Europe, across all subscriptions."
+question: "What should be used?"
+options:
+  - { id: a, text: "Resource locks" }
+  - { id: b, text: "Tags" }
+  - { id: c, text: "RBAC roles" }
+  - { id: d, text: "An Azure Policy assignment of Allowed locations with the Deny effect at a management group" }
+answer: [d]
+explanation:
+  correct: "Azure Policy with Deny blocks non-compliant resource creation across the assigned scope."
+  wrong:
+    a: "Prevent changes or deletion; not location rules."
+    b: "Labels; they do not block creation."
+    c: "Control who acts, not where."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    title: "Overview of Azure Policy (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["azure policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

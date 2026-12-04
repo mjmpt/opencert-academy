@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: it
+scenario: "Un sito web pubblico deve disporre di una mitigazione avanzata e calibrata, di metriche sugli attacchi e dell'accesso al supporto di risposta rapida durante gli attacchi volumetrici."
+question: "Che cosa dovrebbe essere attivato?"
+options:
+  - { id: a, text: "Solo la protezione di infrastruttura di base" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection (piano Network Protection o IP Protection)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "I piani a pagamento di DDoS Protection aggiungono mitigazione calibrata, telemetria e alert, e supporto di risposta rapida."
+  wrong:
+    a: "Automatica, ma senza protezione calibrata, metriche e supporto."
+    b: "Serve per l'accesso amministrativo remoto."
+    d: "Rilevamento del rischio sulle identità."

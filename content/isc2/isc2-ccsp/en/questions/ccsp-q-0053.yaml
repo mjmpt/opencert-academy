@@ -1,0 +1,31 @@
+id: ccsp-q-0053
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider shows its ISO/IEC 27001 certificate. The auditor wants to see which Annex A controls the provider applies and why others are excluded."
+question: "Which document should the auditor request?"
+options:
+  - { id: a, text: "The penetration test report" }
+  - { id: b, text: "The provider's marketing white paper" }
+  - { id: c, text: "The provider's price list" }
+  - { id: d, text: "The Statement of Applicability" }
+answer: [d]
+explanation:
+  correct: "The Statement of Applicability lists the controls chosen, their status and the justification for exclusions."
+  wrong:
+    a: "Lists findings, not control selection."
+    b: "Not audited evidence."
+    c: "Unrelated."
+sources:
+  - url: https://www.iso.org/standard/27001
+    title: "ISO/IEC 27001"
+    checked: 2026-11-24
+    expect: ["27001"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

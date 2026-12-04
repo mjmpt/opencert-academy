@@ -1,0 +1,31 @@
+id: aplus-q-0010
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A driver's company email syncs on depot Wi-Fi but never on mobile data."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Wrong Wi-Fi password" }
+  - { id: b, text: "Expired SIM" }
+  - { id: c, text: "The mail server is down" }
+  - { id: d, text: "Mobile data is turned off for the mail app" }
+answer: [d]
+explanation:
+  correct: "Per-app mobile data permissions often block sync off Wi-Fi."
+  wrong:
+    a: "Wi-Fi works."
+    b: "Other apps would fail too."
+    c: "It works on Wi-Fi."
+sources:
+  - url: https://support.apple.com/guide/iphone/welcome/ios
+    title: "iPhone User Guide (Apple Support)"
+    checked: 2026-11-24
+    expect: ["iphone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

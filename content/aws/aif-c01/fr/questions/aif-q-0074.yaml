@@ -1,0 +1,16 @@
+id: aif-q-0074
+exam: aif-c01
+lang: fr
+scenario: "Pour une décision réglementée, un modèle de régression logistique transparent obtient une AUC de 0,78, et un modèle profond opaque obtient une AUC de 0,79. Les deux ont été testés sur l'équité."
+question: "Quelle affirmation reflète le compromis entre interprétabilité et performance ?"
+options:
+  - { id: a, text: "Toujours retenir le modèle à AUC la plus élevée" }
+  - { id: b, text: "Les modèles transparents sont toujours plus précis" }
+  - { id: c, text: "Le faible gain ne justifie peut-être pas la perte de transparence : le modèle transparent peut donc être le meilleur choix" }
+  - { id: d, text: "L'AUC ne permet pas de comparer les modèles entre eux" }
+explanation:
+  correct: "Mesurez à la fois l'interprétabilité et la performance. Lorsque le gain apporté par un modèle opaque est faible, un modèle transparent sert mieux les décisions réglementées et explicables."
+  wrong:
+    a: "Cela ignore les exigences d'explicabilité des décisions réglementées."
+    b: "Les modèles transparents sont souvent moins précis sur des données complexes."
+    d: "L'AUC est une méthode standard pour comparer des classifieurs."

@@ -1,0 +1,16 @@
+id: saa-q-0009
+exam: saa-c03
+lang: ko
+scenario: "한 모바일 앱에 MFA가 적용된 사용자 가입 및 로그인과 소셜 자격 증명 공급자를 통한 로그인이 필요합니다."
+question: "어느 서비스가 적합합니까?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito 사용자 풀" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "AWS STS 단독 사용" }
+explanation:
+  correct: "Cognito 사용자 풀은 가입, 로그인, MFA 및 소셜·엔터프라이즈 공급자와의 페더레이션 같은 고객 자격 증명 기능을 제공합니다."
+  wrong:
+    a: "Identity Center는 직원이 AWS 계정과 비즈니스 앱에 액세스하기 위한 서비스입니다."
+    c: "해당 서비스는 Active Directory를 제공합니다."
+    d: "STS는 자격 증명을 발급할 뿐 사용자 디렉터리를 제공하지 않습니다."

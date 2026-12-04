@@ -1,0 +1,31 @@
+id: ccsp-q-0046
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Developers upload application code to a managed runtime. The provider handles the operating system, scaling and runtime patches."
+question: "Which service category is this?"
+options:
+  - { id: a, text: "Platform as a Service" }
+  - { id: b, text: "Infrastructure as a Service" }
+  - { id: c, text: "Software as a Service" }
+  - { id: d, text: "Desktop as a Service" }
+answer: [a]
+explanation:
+  correct: "In PaaS the customer controls the deployed application and some configuration; the provider manages the platform beneath it."
+  wrong:
+    b: "In IaaS the customer manages the operating system."
+    c: "In SaaS the customer uses a finished application and deploys no code."
+    d: "Provides virtual desktops."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: netp-q-0107
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Large file uploads hang while small web pages load fine, after a change to a PPPoE internet link. The firewall blocks all ICMP."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "DNS failure" }
+  - { id: b, text: "An MTU problem with path MTU discovery broken by blocked ICMP" }
+  - { id: c, text: "A duplex mismatch" }
+  - { id: d, text: "DHCP exhaustion" }
+answer: [b]
+explanation:
+  correct: "Blocking ICMP \"fragmentation needed\" breaks PMTUD, so large packets are dropped silently."
+  wrong:
+    a: "Pages would not load."
+    c: "Would affect all traffic."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1191
+    title: "RFC 1191, Path MTU Discovery"
+    checked: 2026-11-24
+    expect: ["path mtu"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccsp-q-0139
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A provider headquartered in country A receives a lawful order to hand over customer data stored in its data center in country B, where local law restricts such disclosure."
+question: "Which cloud-specific legal risk is this?"
+options:
+  - { id: a, text: "Data remanence" }
+  - { id: b, text: "Vendor lock-in" }
+  - { id: c, text: "Conflicting laws across jurisdictions" }
+  - { id: d, text: "Service level breach" }
+answer: [c]
+explanation:
+  correct: "Cloud data can fall under several jurisdictions at once, and their laws can conflict."
+  wrong:
+    a: "Leftover data on media."
+    b: "About exit costs."
+    d: "About performance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

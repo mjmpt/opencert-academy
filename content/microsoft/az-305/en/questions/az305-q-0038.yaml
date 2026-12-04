@@ -1,0 +1,31 @@
+id: az305-q-0038
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A global app needs writes accepted in every region even during a regional outage."
+question: "Which Cosmos DB configuration fits?"
+options:
+  - { id: a, text: "Single write region with strong consistency" }
+  - { id: b, text: "Multiple regions with multi-region writes enabled" }
+  - { id: c, text: "One region with zones" }
+  - { id: d, text: "Strong consistency with multi-region writes" }
+answer: [b]
+explanation:
+  correct: "Multi-region writes let every region accept writes, giving the highest write availability."
+  wrong:
+    a: "Writes stop in other regions if the write region fails."
+    c: "Does not survive a regional outage."
+    d: "Not a supported combination."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/high-availability
+    title: "High availability in Azure Cosmos DB (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

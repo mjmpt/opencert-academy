@@ -1,0 +1,16 @@
+id: netp-q-0087
+exam: netplus
+lang: es
+scenario: "Los usuarios de una cafetería se conectan a un punto de acceso con el SSID de la cafetería, que instaló un atacante."
+question: "¿Qué ataque es este?"
+options:
+  - { id: a, text: "Servidor DHCP no autorizado" }
+  - { id: b, text: "Tailgating" }
+  - { id: c, text: "Smishing" }
+  - { id: d, text: "Gemelo malvado (evil twin)" }
+explanation:
+  correct: "Un evil twin se hace pasar por un SSID legítimo para interceptar el tráfico."
+  wrong:
+    a: "Es un ataque distinto."
+    b: "Es un ataque físico."
+    c: "Es phishing por SMS."

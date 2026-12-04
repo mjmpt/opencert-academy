@@ -1,0 +1,31 @@
+id: cbr-q-0147
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst records an event's adversary, the malware used, the attacker's domains and the targeted user."
+question: "Which model is the analyst using?"
+options:
+  - { id: a, text: "The Diamond Model of Intrusion Analysis" }
+  - { id: b, text: "The Cyber Kill Chain" }
+  - { id: c, text: "The CIA triad" }
+  - { id: d, text: "The OSI model" }
+answer: [a]
+explanation:
+  correct: "The Diamond Model's four core features are adversary, capability, infrastructure and victim."
+  wrong:
+    b: "Describes phases."
+    c: "Security goals."
+    d: "Network layers."
+sources:
+  - url: https://attack.mitre.org/resources/faq/
+    title: "ATT&CK FAQ (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["kill chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

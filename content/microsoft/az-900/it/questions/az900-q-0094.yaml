@@ -1,0 +1,16 @@
+id: az900-q-0094
+exam: az-900
+lang: it
+scenario: "Un formatore descrive il blocco di costruzione fisico più piccolo di Azure."
+question: "Di cosa si tratta?"
+options:
+  - { id: a, text: "Una coppia di aree geografiche" }
+  - { id: b, text: "Una geografia" }
+  - { id: c, text: "Un gruppo di gestione" }
+  - { id: d, text: "Un datacenter con rack di server, alimentazione, raffreddamento e reti" }
+explanation:
+  correct: "Azure è costituito da datacenter, che vengono raggruppati in zone di disponibilità e aree geografiche."
+  wrong:
+    a: "Costituito da due aree geografiche."
+    b: "Contiene aree geografiche."
+    c: "Un contenitore logico."

@@ -1,0 +1,16 @@
+id: saa-q-0061
+exam: saa-c03
+lang: pt-br
+scenario: "Um banco de dados precisa de IOPS muito alto e constante, com latência de submilissegundos, em armazenamento de bloco."
+question: "Qual tipo de EBS se encaixa?"
+options:
+  - { id: a, text: "io2 Block Express" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "st1" }
+  - { id: d, text: "gp2 em tamanho pequeno" }
+explanation:
+  correct: "Os volumes SSD de IOPS provisionado entregam IOPS alto e constante."
+  wrong:
+    b: "HDD frio."
+    c: "HDD otimizado para throughput."
+    d: "O desempenho está ligado ao tamanho."

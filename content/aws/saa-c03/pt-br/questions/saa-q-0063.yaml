@@ -1,0 +1,16 @@
+id: saa-q-0063
+exam: saa-c03
+lang: pt-br
+scenario: "Um grupo do Auto Scaling deve manter a CPU média próxima de 50%."
+question: "Qual política de escalonamento se encaixa?"
+options:
+  - { id: a, text: "Escalonamento programado" }
+  - { id: b, text: "Escalonamento por rastreamento de alvo" }
+  - { id: c, text: "Escalonamento manual" }
+  - { id: d, text: "Somente escalonamento por etapas, sem alarmes" }
+explanation:
+  correct: "O rastreamento de alvo ajusta a capacidade para manter uma métrica em um valor alvo."
+  wrong:
+    a: "Baseado em horário."
+    c: "Não é automático."
+    d: "Precisa de alarmes."

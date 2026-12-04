@@ -1,0 +1,31 @@
+id: ccsp-q-0110
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security team must test a third-party web application in staging. It has no access to the source code."
+question: "Which testing approach fits?"
+options:
+  - { id: a, text: "Dynamic application security testing against the running application" }
+  - { id: b, text: "Static analysis of the source" }
+  - { id: c, text: "Code review" }
+  - { id: d, text: "Unit tests" }
+answer: [a]
+explanation:
+  correct: "DAST tests a running application from outside and needs no source code."
+  wrong:
+    b: "No source available."
+    c: "No source available."
+    d: "Written by the developers with the code."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

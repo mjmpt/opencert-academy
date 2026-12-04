@@ -1,0 +1,31 @@
+id: az104-q-0052
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Web VMs behind a Standard public load balancer show as unhealthy, although the website works when browsed directly on each VM."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The load balancer uses the Basic SKU" }
+  - { id: b, text: "An NSG rule denies traffic from the AzureLoadBalancer service tag" }
+  - { id: c, text: "The public IP is static" }
+  - { id: d, text: "The VMs have no public IP addresses" }
+answer: [b]
+explanation:
+  correct: "Health probes come from the AzureLoadBalancer tag; a broad deny rule can block them."
+  wrong:
+    a: "The scenario says Standard."
+    c: "Static is expected for Standard."
+    d: "Not needed behind a load balancer."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+    title: "What is Azure Load Balancer? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

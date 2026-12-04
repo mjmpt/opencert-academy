@@ -1,0 +1,16 @@
+id: az900-q-0132
+exam: az-900
+lang: it
+scenario: "Un formatore descrive il funzionamento dell'accesso condizionale."
+question: "Quale descrizione è corretta?"
+options:
+  - { id: a, text: "Analizza l'archiviazione alla ricerca di dati sensibili" }
+  - { id: b, text: "Valuta segnali come utente, posizione, dispositivo e applicazione, consentendo l'accesso, richiedendo ulteriori verifiche o bloccandolo" }
+  - { id: c, text: "Definisce i prezzi delle risorse" }
+  - { id: d, text: "Sostituisce le password con dei tag" }
+explanation:
+  correct: "I criteri di accesso condizionale sono regole basate su condizioni e segnali di accesso."
+  wrong:
+    a: "Questo è il compito di Purview."
+    c: "Non correlato."
+    d: "Privo di senso."

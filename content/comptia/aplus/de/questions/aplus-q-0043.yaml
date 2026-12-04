@@ -1,0 +1,16 @@
+id: aplus-q-0043
+exam: aplus
+lang: de
+scenario: "Ein Dateiserver muss den gleichzeitigen Ausfall von zwei Laufwerken überstehen."
+options:
+  - { id: a, text: "RAID 6" }
+  - { id: b, text: "RAID 0" }
+  - { id: c, text: "RAID 1 mit zwei Laufwerken" }
+  - { id: d, text: "RAID 5" }
+question: "Welches RAID-Level passt?"
+explanation:
+  correct: "RAID 6 verwendet doppelte Parität."
+  wrong:
+    b: "Keine Redundanz."
+    c: "Übersteht einen Ausfall."
+    d: "Übersteht einen Ausfall."

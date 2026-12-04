@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: it
+scenario: "Insider Risk Management in Microsoft Purview segnala un dipendente in uscita che ha scaricato molti file sensibili."
+question: "Dove viene indagato?"
+options:
+  - { id: a, text: "In un caso di Insider Risk Management, con activity explorer, coinvolgendo risorse umane e ufficio legale come richiesto dalla policy" }
+  - { id: b, text: "Solo in Defender for Identity" }
+  - { id: c, text: "In Azure Policy" }
+  - { id: d, text: "Solo in una sessione di live response" }
+explanation:
+  correct: "Gli avvisi di rischio interno vengono smistati in casi in Purview, dove gli analisti esaminano l'attività dell'utente e la escalano secondo le policy."
+  wrong:
+    b: "Si concentra sugli attacchi ad AD."
+    c: "Governance delle risorse."
+    d: "È un'azione sul dispositivo, non il flusso di lavoro dei casi."

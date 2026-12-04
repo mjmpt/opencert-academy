@@ -1,0 +1,31 @@
+id: cissp-q-0088
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Investigators cannot order events from several systems because timestamps disagree."
+question: "Which logging control was missing?"
+options:
+  - { id: a, text: "Longer retention" }
+  - { id: b, text: "Debug log levels" }
+  - { id: c, text: "Log encryption" }
+  - { id: d, text: "Time synchronization across systems" }
+answer: [d]
+explanation:
+  correct: "Correlation and evidence quality depend on synchronized clocks."
+  wrong:
+    a: "Does not fix order."
+    b: "More detail, same problem."
+    c: "Protects confidentiality."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+    title: "SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

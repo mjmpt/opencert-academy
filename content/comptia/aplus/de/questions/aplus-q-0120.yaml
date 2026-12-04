@@ -1,0 +1,16 @@
+id: aplus-q-0120
+exam: aplus
+lang: de
+scenario: "Ein HR-Mitarbeiter hat „vorsichtshalber“ Schreibzugriff auf alle Finanzordner."
+question: "Welcher Sicherheitsgrundsatz wird hierbei verletzt?"
+options:
+  - { id: a, text: "Defense in depth (Tiefenverteidigung)" }
+  - { id: b, text: "Least privilege (Prinzip der minimalen Rechtevergabe)" }
+  - { id: c, text: "Single Sign-On" }
+  - { id: d, text: "Data Loss Prevention" }
+explanation:
+  correct: "Benutzer sollten nur die Zugriffsrechte erhalten, die sie für ihre Arbeit unbedingt benötigen."
+  wrong:
+    a: "Mehrschichtige Absicherung."
+    c: "Anmeldemethode."
+    d: "Kontrolle von Datenabfluss."

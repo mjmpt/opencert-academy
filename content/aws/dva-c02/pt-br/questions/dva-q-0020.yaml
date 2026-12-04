@@ -1,0 +1,16 @@
+id: dva-q-0020
+exam: dva-c02
+lang: pt-br
+scenario: "Registros de sessão no DynamoDB devem ser apagados automaticamente 24 horas após a criação, sem custo extra de escrita."
+question: "Qual recurso o desenvolvedor deve usar?"
+options:
+  - { id: a, text: "Um job noturno com Scan e DeleteItem" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "Point-in-time recovery" }
+  - { id: d, text: "Time to Live com um atributo de timestamp de expiração" }
+explanation:
+  correct: "O TTL apaga os itens cujo timestamp, no atributo escolhido, já passou, sem consumir capacidade de escrita."
+  wrong:
+    a: "Gera custo de leituras e escritas e exige código."
+    b: "Registra mudanças; não apaga itens."
+    c: "É um recurso de backup."

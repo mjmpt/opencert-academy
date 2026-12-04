@@ -1,0 +1,56 @@
+{{define "mainclass"}}full{{end}}
+{{define "content"}}
+<div class="auth">
+  {{template "authside" .}}
+  <div class="auth-form">
+    <div class="auth-card">
+      <div class="tabs"><a href="{{.L "/login/"}}">{{.T "nav.login"}}</a><a href="{{.L "/signup/"}}" aria-current="page">{{.T "nav.signup"}}</a></div>
+      <h1>{{.T "signup.title"}}</h1>
+      <p class="sub">{{.T "signup.sub"}}</p>
+      {{if .Private}}<p class="notice warn small">{{.T "signup.not_allowed"}}</p>{{end}}
+      <form method="post" action="{{.L "/signup/"}}" class="stack" data-consent>
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label>{{.T "login.email"}} <input type="email" name="email" autocomplete="email" required maxlength="254" value="{{.D.email}}" placeholder="you@example.com"></label>
+        <label>{{.T "login.password"}} <input type="password" name="password" autocomplete="new-password" required minlength="12" maxlength="256" aria-describedby="pwrules" data-pwcheck></label>
+        {{template "pwrules" .}}
+        {{template "agreement" .}}
+        <label class="check"><input type="checkbox" name="terms" value="yes" required data-consent-box> <span>{{template "acceptline" .}}</span></label>
+        <label class="check"><input type="checkbox" name="age" value="yes" required data-consent-box> <span>{{.T "signup.age"}}</span></label>
+        <p id="consent-hint" class="muted small">{{.T "signup.consent_hint"}}</p>
+        <button class="btn" aria-describedby="consent-hint" data-consent-submit>{{.T "signup.submit"}} {{template "icon" "arrow"}}</button>
+      </form>
+      <p class="alt">{{.T "signup.have_account"}} <a href="{{.L "/login/"}}">{{.T "nav.login"}}</a></p>
+    </div>
+  </div>
+</div>
+{{end}}
+
+{{define "agreement"}}
+<div class="consent" id="agreement">
+  <h2>{{.T "signup.before_h"}}</h2>
+  <ul>
+    <li>{{.T "signup.before1"}}</li>
+    <li>{{.T "signup.before2"}}</li>
+    <li>{{.T "signup.before3"}}</li>
+    <li>{{.T "signup.before4"}}</li>
+    <li>{{.T "signup.before5"}}</li>
+  </ul>
+</div>
+{{end}}
+
+{{define "acceptline"}}{{.T "signup.accept_a"}} <a href="{{.L "/terms/"}}" target="_blank" rel="noopener">{{.T "footer.terms"}}</a> {{.T "signup.accept_and"}} <a href="{{.L "/privacy/"}}" target="_blank" rel="noopener">{{.T "footer.privacy"}}</a>{{.T "signup.accept_b"}}{{end}}
+
+{{define "authside"}}
+<div class="feature auth-side">
+  <p class="eyebrow">{{.T "site.name"}}</p>
+  <h2>{{.T "auth.h"}}</h2>
+  <p>{{.T "auth.p"}}</p>
+  <ul class="auth-list">
+    <li><span class="ico">{{template "icon" "layers"}}</span><div><b>{{.T "auth.l1_h"}}</b><span>{{.T "auth.l1"}}</span></div></li>
+    <li><span class="ico">{{template "icon" "check"}}</span><div><b>{{.T "auth.l2_h"}}</b><span>{{.T "auth.l2"}}</span></div></li>
+    <li><span class="ico">{{template "icon" "chart"}}</span><div><b>{{.T "auth.l3_h"}}</b><span>{{.T "auth.l3"}}</span></div></li>
+    <li><span class="ico">{{template "icon" "shield"}}</span><div><b>{{.T "auth.l4_h"}}</b><span>{{.T "auth.l4"}}</span></div></li>
+  </ul>
+  <p class="auth-quote">{{.T "auth.note"}} <a href="{{.L "/"}}">{{.T "auth.tour"}}</a></p>
+</div>
+{{end}}

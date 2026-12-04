@@ -1,0 +1,16 @@
+id: ai901-q-0023
+exam: ai-901
+lang: pt-br
+scenario: "Uma linha telefônica deve permitir que os clientes perguntem em voz alta e ouçam respostas faladas naturais, com o modelo entendendo o áudio diretamente."
+question: "O que serve melhor?"
+options:
+  - { id: a, text: "Um modelo multimodal implantado que aceita entrada de áudio e devolve saída de áudio" }
+  - { id: b, text: "Extração de frases-chave" }
+  - { id: c, text: "Um modelo de geração de imagens" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "Modelos multimodais com áudio recebem perguntas faladas e respondem com fala, em conversas naturais."
+  wrong:
+    b: "Só texto."
+    c: "Produz imagens."
+    d: "Lê texto em imagens."

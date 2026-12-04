@@ -1,0 +1,16 @@
+id: saa-q-0036
+exam: saa-c03
+lang: zh-hans
+scenario: "分析师希望在不管理服务器的情况下，对 S3 中一年的 CSV 和 Parquet 文件运行 SQL 查询。"
+question: "哪种服务符合要求？"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "仅使用 AWS Glue DataBrew" }
+explanation:
+  correct: "Athena 直接对 S3 中的数据运行无服务器 SQL 查询，并按扫描的数据量计费。"
+  wrong:
+    a: "他们必须先将数据加载到数据库中。"
+    c: "这是一个缓存服务，而非面向 S3 的查询引擎。"
+    d: "DataBrew 用于数据准备，而非 SQL 查询引擎。"

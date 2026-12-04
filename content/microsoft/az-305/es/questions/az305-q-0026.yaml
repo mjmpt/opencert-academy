@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: es
+scenario: "Cada noche, los datos de un SQL Server local, de un CRM SaaS y de archivos CSV deben copiarse y transformarse en un data lake."
+question: "¿Qué servicio es el adecuado?"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory (o las canalizaciones de Fabric)" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Las canalizaciones de Data Factory copian y transforman datos según una programación, con muchos conectores y un entorno de integración autohospedado para los orígenes locales."
+  wrong:
+    a: "Enrutamiento de eventos."
+    c: "Mensajería."
+    d: "Acceso de administración."

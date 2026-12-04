@@ -1,0 +1,31 @@
+id: az900-q-0116
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Audit logs must be kept for seven years and are almost never read; a delay of hours is fine when they are."
+question: "Which access tier is cheapest to store them?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+answer: [b]
+explanation:
+  correct: "Archive has the lowest storage cost but is offline and needs rehydration."
+  wrong:
+    a: "Highest storage cost."
+    c: "Cheaper than hot, not cheapest."
+    d: "For performance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+    title: "Access tiers for blob data (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["archive tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

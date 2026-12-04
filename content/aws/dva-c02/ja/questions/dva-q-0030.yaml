@@ -1,0 +1,16 @@
+id: dva-q-0030
+exam: dva-c02
+lang: ja
+scenario: "開発者は、AWS SDKのない言語から、素のHTTPリクエストでAWS APIを呼び出します。"
+question: "各リクエストには何を含めなければなりませんか。"
+options:
+  - { id: a, text: "アカウントのルートのパスワード" }
+  - { id: b, text: "API GatewayのAPIキー" }
+  - { id: c, text: "有効な認証情報で作成されたSignature Version 4の署名" }
+  - { id: d, text: "CognitoのIDトークン" }
+explanation:
+  correct: "AWSのAPIは、アクセスキーとシークレット(一時的な認証情報の場合はセッショントークンも)を使ってSignature Version 4で署名されたリクエストを認証します。"
+  wrong:
+    a: "APIの呼び出しには決して使われません。"
+    b: "AWSのサービスAPIでは使われません。"
+    d: "AWSのサービスAPIでは、直接は受け付けられません。"

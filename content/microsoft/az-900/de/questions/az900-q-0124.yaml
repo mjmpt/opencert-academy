@@ -1,0 +1,17 @@
+id: az900-q-0124
+exam: az-900
+lang: de
+scenario: "Ein IT-Manager moechte lokale Server entdecken, deren Bereitschaft und Kosten fuer Azure bewerten und sie anschliessend migrieren."
+question: "Welcher Dienst ist die zentrale Anlaufstelle hierfue?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+answer: [b]
+explanation:
+  correct: "Azure Migrate bietet Erkennungs-, Bewertungs- und Migrationstools an einem Ort."
+  wrong:
+    a: "Empfehlungen fuer bestehende Azure-Ressourcen."
+    c: "Verwaltet Ressourcen ausserhalb von Azure, ohne sie zu verschieben."
+    d: "Governance-Regeln."

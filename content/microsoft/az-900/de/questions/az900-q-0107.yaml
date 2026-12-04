@@ -1,0 +1,17 @@
+id: az900-q-0107
+exam: az-900
+lang: de
+scenario: "Ein Administrator erstellt eine VM im Portal."
+question: "Welche Ressourcen werden typischerweise zusammen damit erstellt?"
+options:
+  - { id: a, text: "Ein Datentraeger, eine Netzwerkschnittstelle und ein virtuelles Netzwerk mit Subnetz sowie haeufig eine oeffentliche IP-Adresse und eine NSG" }
+  - { id: b, text: "Nur die VM, sonst nichts" }
+  - { id: c, text: "Eine Verwaltungsgruppe" }
+  - { id: d, text: "Ein neuer Entra ID-Mandant" }
+answer: [a]
+explanation:
+  correct: "Eine VM benoetigt Speicher (Datentraeger) und Netzwerke (Netzwerkschnittstelle, virtuelles Netzwerk, Subnetz) sowie optional eine oeffentliche IP-Adresse und NSG."
+  wrong:
+    b: "Eine VM benoetigt unterstuetzende Ressourcen."
+    c: "Wird nicht pro VM erstellt."
+    d: "Wird nicht pro VM erstellt."

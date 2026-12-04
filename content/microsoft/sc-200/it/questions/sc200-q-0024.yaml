@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: it
+scenario: "Una custom detection rule non riesce a essere salvata perché l'output della query non contiene le colonne richieste."
+question: "Quali colonne deve restituire in genere una query di rilevamento personalizzato?"
+options:
+  - { id: a, text: "Solo Timestamp" }
+  - { id: b, text: "Solo AccountName" }
+  - { id: c, text: "Qualsiasi colonna, purché la query venga eseguita" }
+  - { id: d, text: "Timestamp e ReportId (o ID evento equivalenti), oltre a una colonna di entità come DeviceId" }
+explanation:
+  correct: "I rilevamenti personalizzati necessitano di colonne che identifichino l'evento e le entità interessate affinché possano essere creati avvisi e azioni."
+  wrong:
+    a: "Non è sufficiente per identificare l'evento e l'entità."
+    b: "Mancano gli identificatori dell'evento."
+    c: "La regola richiede colonne specifiche."

@@ -1,0 +1,16 @@
+id: saa-q-0050
+exam: saa-c03
+lang: pt-br
+scenario: "Uma aplicação web pública atrás de um Application Load Balancer recebe tentativas de SQL injection."
+question: "Qual serviço filtra essas requisições?"
+options:
+  - { id: a, text: "ACLs de rede" }
+  - { id: b, text: "Grupos de segurança" }
+  - { id: c, text: "AWS WAF no balanceador de carga" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "O AWS WAF inspeciona requisições HTTP com regras como a proteção contra SQL injection."
+  wrong:
+    a: "Filtra apenas por IP e porta."
+    b: "Filtra apenas por IP e porta."
+    d: "É um serviço de backup."

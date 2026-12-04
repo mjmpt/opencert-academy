@@ -1,0 +1,16 @@
+id: az305-q-0017
+exam: az-305
+lang: ko
+scenario: "SaaS 공급업체는 예측하기 어렵고 겹치지 않는 사용량 피크를 가진 작은 테넌트 데이터베이스 200개를 호스팅합니다."
+question: "비용을 가장 낮추는 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "Azure SQL Database 탄력적 풀" }
+  - { id: b, text: "피크에 맞춘 단일 데이터베이스 200개" }
+  - { id: c, text: "테넌트마다 SQL Server가 설치된 VM 하나" }
+  - { id: d, text: "테넌트마다 Hyperscale" }
+explanation:
+  correct: "탄력적 풀은 사용량이 다른 데이터베이스들 사이에서 리소스를 공유하므로 비용이 낮아집니다."
+  wrong:
+    b: "피크 용량에 대해 200번 비용을 내게 됩니다."
+    c: "비용과 운영 부담이 큽니다."
+    d: "대규모 데이터베이스를 위해 설계된 계층입니다."

@@ -1,0 +1,16 @@
+id: sc200-q-0041
+exam: sc-200
+lang: de
+scenario: "Ein Analyst benötigt einen forensischen Datensatz von einem Gerät, einschließlich Autoruns, installierter Programme, Netzwerkverbindungen und Ereignisprotokolle."
+question: "Welche Aktion liefert dies in einem Schritt?"
+options:
+  - { id: a, text: "App-Ausführung einschränken" }
+  - { id: b, text: "Virenscan ausführen" }
+  - { id: c, text: "Automatisierte Untersuchung starten" }
+  - { id: d, text: "Untersuchungspaket sammeln" }
+explanation:
+  correct: "Das Untersuchungspaket sammelt forensische Daten vom Gerät in einer herunterladbaren Datei."
+  wrong:
+    a: "Blockiert unsignierte Apps."
+    b: "Scannt Dateien."
+    c: "Startet AIR; kein Sammlungspaket."

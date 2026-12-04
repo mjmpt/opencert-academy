@@ -1,0 +1,31 @@
+id: sp8-q-0052
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document states that all passwords must be at least 15 characters and stored with a slow salted hash."
+question: "What type of document is this?"
+options:
+  - { id: a, text: "Guideline" }
+  - { id: b, text: "Policy" }
+  - { id: c, text: "Standard" }
+  - { id: d, text: "Runbook" }
+answer: [c]
+explanation:
+  correct: "A standard sets specific, mandatory, measurable requirements that support a policy."
+  wrong:
+    a: "Guidelines are recommendations."
+    b: "Policies state high-level intent."
+    d: "Runbooks are operational step lists."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["Cybersecurity Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

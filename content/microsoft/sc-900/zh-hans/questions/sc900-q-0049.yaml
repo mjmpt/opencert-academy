@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: zh-hans
+scenario: "一家公司使用 SaaS 电子邮件服务。"
+question: "哪项责任始终由客户承担？"
+options:
+  - { id: a, text: "物理数据中心安全" }
+  - { id: b, text: "账户、身份以及存储在服务中的数据" }
+  - { id: c, text: "修补电子邮件服务器" }
+  - { id: d, text: "提供商数据中心中的网络控制" }
+explanation:
+  correct: "客户始终拥有信息、设备和身份。"
+  wrong:
+    a: "属于提供商责任。"
+    c: "在 SaaS 中属于提供商责任。"
+    d: "属于提供商责任。"

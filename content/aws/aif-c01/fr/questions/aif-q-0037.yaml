@@ -1,0 +1,16 @@
+id: aif-q-0037
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise entraîne son propre modèle de détection de fraude à partir de zéro, sur des données de transactions."
+question: "Où se situe ce cas dans la matrice de cadrage de la sécurité de l'IA générative, et que signifie-t-il pour l'entreprise ?"
+options:
+  - { id: a, text: "Périmètre 1, application grand public ; le fournisseur gère l'essentiel de la sécurité" }
+  - { id: b, text: "Périmètre 5, modèles entraînés en interne ; l'entreprise porte la plus grande part de la responsabilité en matière de sécurité et de gouvernance" }
+  - { id: c, text: "Périmètre 3, modèles pré-entraînés ; la responsabilité est partagée à parts égales" }
+  - { id: d, text: "La matrice ne s'applique pas à l'entraînement" }
+explanation:
+  correct: "La matrice va des applications grand public (périmètre 1) aux modèles entraînés en interne (périmètre 5). La responsabilité du client augmente avec le périmètre."
+  wrong:
+    a: "Ce périmètre correspond à l'utilisation d'un service public d'IA générative."
+    c: "Le périmètre 3 s'appuie sur un modèle existant."
+    d: "La matrice couvre les modèles entraînés en interne."

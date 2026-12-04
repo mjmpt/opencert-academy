@@ -1,0 +1,16 @@
+id: aif-q-0056
+exam: aif-c01
+lang: ja
+scenario: "データサイエンスチームは、エンドポイントインスタンスを制御しながら、自社のSageMaker AI環境内でオープンウェイトモデルをデプロイおよびファインチューニングしたいと考えています。"
+question: "どのAWS機能が適していますか。"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "SageMaker JumpStartは、自社で制御できるSageMaker AIエンドポイント上でデプロイおよびファインチューニングが可能な事前トレーニング済みモデルやオープンモデルを提供します。"
+  wrong:
+    a: "Amazon Pollyはテキスト読み上げサービスです。"
+    b: "AWS Artifactはコンプライアンスレポートを提供します。"
+    c: "Guardrailsはコンテンツをフィルタリングする機能であり、モデルをデプロイするものではありません。"

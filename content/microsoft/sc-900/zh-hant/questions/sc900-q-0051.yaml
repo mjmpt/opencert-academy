@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: zh-hant
+scenario: "管理員必須只在需要時啟用全域管理員角色，且需要經過核准，並且只能在限定時間內使用。"
+question: "哪一項功能適用？"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "自助式密碼重設" }
+  - { id: c, text: "僅限存取套件" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIM 提供即時、經核准且有時間限制的角色啟用。"
+  wrong:
+    b: "用於重設密碼。"
+    c: "用於資源組合。"
+    d: "用於衡量安全態勢。"

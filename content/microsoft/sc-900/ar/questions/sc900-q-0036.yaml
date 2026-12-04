@@ -1,0 +1,17 @@
+id: sc900-q-0036
+exam: sc-900
+lang: ar
+scenario: "يريد مسؤول الامتثال تتبع متطلبات اللائحة العامة لحماية البيانات (GDPR)، وتعيين المهام للمالكين، وتحميل الأدلة ومعرفة الضوابط التي تديرها Microsoft."
+question: "ما هي الأداة المناسبة؟"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud secure score" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+answer: [d]
+explanation:
+  correct: "يستخدم Compliance Manager التقييمات والضوابط وإجراءات التحسين لإدارة الامتثال، مع فصل الضوابط التي تدار بواسطة Microsoft وتلك الخاصة بالعميل."
+  wrong:
+    a: "يوفر مستندات Microsoft فقط."
+    b: "عمليات الأمان."
+    c: "وضعية أمان السحابة."

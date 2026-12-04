@@ -1,0 +1,16 @@
+id: aplus-q-0123
+exam: aplus
+lang: ja
+scenario: "時刻が15分ずれている複数のPCで、ドメインユーザーがサインインできません。"
+question: "どのプロトコルが影響を受けていますか。"
+options:
+  - { id: a, text: "SMTP" }
+  - { id: b, text: "DHCP" }
+  - { id: c, text: "SNMP" }
+  - { id: d, text: "Kerberos" }
+explanation:
+  correct: "Kerberos チケットは同期された時刻に依存しています。"
+  wrong:
+    a: "メール送信プロトコルです。"
+    b: "IPアドレスの割り当てに使用されます。"
+    c: "監視用プロトコルです。"

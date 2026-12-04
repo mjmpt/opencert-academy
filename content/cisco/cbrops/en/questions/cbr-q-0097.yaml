@@ -1,0 +1,31 @@
+id: cbr-q-0097
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database server's profile lists ports 22 and 5432. A check shows a new listener on TCP 31337 owned by a process in /dev/shm."
+question: "Which server profiling element flagged this?"
+options:
+  - { id: a, text: "Session duration" }
+  - { id: b, text: "Total throughput" }
+  - { id: c, text: "Application versions" }
+  - { id: d, text: "Listening ports" }
+answer: [d]
+explanation:
+  correct: "Comparing listening ports with the profile shows an unexpected service, possibly a backdoor."
+  wrong:
+    a: "That is a network profiling element."
+    b: "That is a network profiling element."
+    c: "The new item is a port."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/123/final
+    title: "SP 800-123, Guide to General Server Security (NIST)"
+    checked: 2026-11-23
+    expect: ["server security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

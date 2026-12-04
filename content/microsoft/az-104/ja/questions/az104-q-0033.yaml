@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: ja
+scenario: "コンテナー内の HTTP API は、リクエスト負荷に応じてスケールアウトし、夜間はゼロにスケールインする必要があります。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "HTTP スケールルールと最小レプリカ数 0 を設定した Azure Container Apps" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Container Apps は HTTP 同時実行数を含む KEDA ベースのルールでスケールし、ゼロにスケールすることもできます。"
+  wrong:
+    a: "組み込みの自動スケーリングがありません。"
+    c: "イメージを保存するだけで、実行はしません。"
+    d: "ストレージサービスです。"

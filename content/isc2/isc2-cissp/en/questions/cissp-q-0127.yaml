@@ -1,0 +1,31 @@
+id: cissp-q-0127
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a breach, regulators find that the company had a written patch policy and had assessed its risks, but nobody had checked for a year whether patches were actually applied."
+question: "Which concept was the company weakest on?"
+options:
+  - { id: a, text: "Due diligence, the ongoing verification that controls work" }
+  - { id: b, text: "Due care, because no policy existed" }
+  - { id: c, text: "Data sovereignty" }
+  - { id: d, text: "Separation of duties" }
+answer: [a]
+explanation:
+  correct: "Due care is doing what a reasonable organization would do (having the policy). Due diligence is the continuing investigation and verification that it is being followed."
+  wrong:
+    b: "A policy did exist."
+    c: "Not a jurisdiction issue."
+    d: "Not the gap described."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/39/final
+    title: "SP 800-39, Managing Information Security Risk (NIST)"
+    checked: 2026-11-26
+    expect: ["managing information security risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

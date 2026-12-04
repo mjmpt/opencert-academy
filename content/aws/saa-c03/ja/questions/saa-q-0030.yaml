@@ -1,0 +1,16 @@
+id: saa-q-0030
+exam: saa-c03
+lang: ja
+scenario: "リーダーボードを提供するDynamoDBテーブルは、ホットアイテムに対してマイクロ秒単位の読み取りレイテンシーを必要としています。"
+question: "何を追加すべきですか。"
+options:
+  - { id: a, text: "DynamoDB Accelerator（DAX）" }
+  - { id: b, text: "RDSリードレプリカ" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "S3 Transfer Acceleration" }
+explanation:
+  correct: "DAXはDynamoDB用のインメモリキャッシュであり、マイクロ秒単位の読み取りを提供します。"
+  wrong:
+    b: "DynamoDBには適用できません。"
+    c: "データウェアハウスであり、読み取りキャッシュではありません。"
+    d: "S3へのアップロードを高速化する機能です。"

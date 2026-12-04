@@ -1,0 +1,16 @@
+id: ccsp-q-0004
+exam: isc2-ccsp
+lang: de
+scenario: "Eine zweite Cloud-Region für die Schadenaufnahme kostet 180.000 EUR pro Jahr; die BIA schätzt 50.000 EUR Verlust pro Ausfallstunde."
+question: "Welche Analyse stützt die Entscheidung?"
+options:
+  - { id: a, text: "Penetrationstest" }
+  - { id: b, text: "Datenklassifizierung" }
+  - { id: c, text: "Bedrohungsmodellierung" }
+  - { id: d, text: "Kosten-Nutzen-Analyse auf Grundlage der Business Impact Analysis" }
+explanation:
+  correct: "Eine Kosten-Nutzen-Analyse (CBA) vergleicht die Kosten einer Kontrolle mit den Verlusten, die sie verhindert, und nutzt dabei die Auswirkungszahlen der BIA."
+  wrong:
+    a: "Findet Schwachstellen, liefert aber keine Kostenbegründung."
+    b: "Kennzeichnet Daten."
+    c: "Identifiziert Bedrohungen."

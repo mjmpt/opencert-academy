@@ -1,0 +1,16 @@
+id: cissp-q-0097
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa instala un servidor señuelo con datos falsos para detectar atacantes. El área jurídica pregunta por los riesgos."
+question: "¿Qué práctica es aceptable?"
+options:
+  - { id: a, text: "Animar activamente a las personas a entrar" }
+  - { id: b, text: "Poner el señuelo disponible y monitorizar quién lo ataca" }
+  - { id: c, text: "Guardar datos reales de clientes en él" }
+  - { id: d, text: "Contraatacar los sistemas de los atacantes" }
+explanation:
+  correct: "Los honeypots que ofrecen pasivamente un objetivo (atracción) suelen ser aceptables; inducir al delito (trampa, entrapment) no lo es."
+  wrong:
+    a: "Eso es trampa (entrapment)."
+    c: "Crea exposición real."
+    d: "Normalmente es ilegal."

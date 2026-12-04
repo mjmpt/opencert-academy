@@ -1,0 +1,16 @@
+id: az900-q-0107
+exam: az-900
+lang: it
+scenario: "Un amministratore crea una VM nel portale."
+question: "Quali risorse vengono generalmente create insieme ad essa?"
+options:
+  - { id: a, text: "Un disco, un'interfaccia di rete e una rete virtuale (con subnet), e spesso un IP pubblico e un gruppo di sicurezza di rete (NSG)" }
+  - { id: b, text: "Solo la VM, nient'altro" }
+  - { id: c, text: "Un gruppo di gestione" }
+  - { id: d, text: "Un nuovo tenant Entra ID" }
+explanation:
+  correct: "Una VM richiede archiviazione (dischi) e reti (NIC, rete virtuale, subnet), oltre a un IP pubblico opzionale e a un gruppo NSG."
+  wrong:
+    b: "Una VM richiede risorse di supporto."
+    c: "Non viene creato per singola VM."
+    d: "Non viene creato per singola VM."

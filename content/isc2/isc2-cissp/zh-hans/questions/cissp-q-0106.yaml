@@ -1,0 +1,16 @@
+id: cissp-q-0106
+exam: isc2-cissp
+lang: zh-hans
+scenario: "灾难发生后，运营在备用站点持续了两周。主站点现已修复。"
+question: "哪些系统应当最先切换回主站点？"
+options:
+  - { id: a, text: "最关键的系统" }
+  - { id: b, text: "所有系统同时切换" }
+  - { id: c, text: "随机选择的系统" }
+  - { id: d, text: "最不关键的系统" }
+explanation:
+  correct: "先切换最不关键的系统，可以在不危及关键功能的前提下检验主站点。"
+  wrong:
+    a: "在确认主站点可靠之前，它们应留在正常运行的站点。"
+    b: "风险很高。"
+    c: "这样做不正确。"

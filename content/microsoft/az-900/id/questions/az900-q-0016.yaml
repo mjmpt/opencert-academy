@@ -1,0 +1,19 @@
+id: az900-q-0016
+exam: az-900
+lang: id
+scenario: >
+  Selama pembersihan, seorang insinyur menghapus virtual network produksi dari perusahaan pembayaran, yang menyebabkan pemadaman selama dua jam. Perusahaan ingin memblokir penghapusan sumber daya jaringan produksi, namun tetap mengizinkan perubahan seperti penambahan subnet.
+question: >
+  Apa yang harus diterapkan oleh perusahaan pada resource group jaringan produksi tersebut?
+options:
+  - { id: a, text: "Resource lock CanNotDelete" }
+  - { id: b, text: "Resource lock ReadOnly" }
+  - { id: c, text: "Tag bernama environment=production" }
+  - { id: d, text: "Rekomendasi Azure Advisor" }
+explanation:
+  correct: >
+    Kunci CanNotDelete memungkinkan pengguna yang berwenang membaca dan memodifikasi sumber daya tetapi tidak menghapusnya. Kunci pada resource group diwarisi oleh sumber daya di dalamnya.
+  wrong:
+    b: ReadOnly juga memblokir perubahan, sehingga tim tidak dapat menambahkan subnet.
+    c: Tag adalah label untuk pengorganisasian dan pelaporan. Ini tidak memblokir apa pun.
+    d: Advisor memberikan rekomendasi. Ini tidak mencegah penghapusan.

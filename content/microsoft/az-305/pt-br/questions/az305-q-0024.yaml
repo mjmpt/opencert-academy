@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: pt-br
+scenario: "Os documentos devem sobreviver à queda completa de uma região, e a aplicação precisa conseguir lê-los mesmo antes de um failover."
+question: "Qual opção de redundância atende melhor?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "GRS sem acesso de leitura" }
+explanation:
+  correct: "O RA-GZRS replica entre zonas e para uma região secundária, e permite leituras no endpoint secundário a qualquer momento."
+  wrong:
+    a: "Usa um único datacenter."
+    b: "Usa zonas de apenas uma região."
+    d: "O secundário não pode ser lido antes do failover."

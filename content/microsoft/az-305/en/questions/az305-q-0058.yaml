@@ -1,0 +1,31 @@
+id: az305-q-0058
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A storage account and SQL database must be reachable only from the company VNets and on-premises, never from the internet."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Service endpoints only" }
+  - { id: b, text: "Private endpoints with private DNS zones, and public network access disabled" }
+  - { id: c, text: "NSG rules on the storage account" }
+  - { id: d, text: "A WAF policy" }
+answer: [b]
+explanation:
+  correct: "Private endpoints give PaaS resources private IPs; with DNS set up and public access disabled, they are not reachable from the internet."
+  wrong:
+    a: "The services keep public endpoints."
+    c: "NSGs do not apply to PaaS services."
+    d: "Protects web apps, not data services."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    title: "What is a private endpoint? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["private endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

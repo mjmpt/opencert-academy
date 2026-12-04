@@ -1,0 +1,16 @@
+id: cissp-q-0165
+exam: isc2-cissp
+lang: es
+scenario: "Un informe de escaneo de vulnerabilidades lista 400 hallazgos, incluidos algunos en servidores que se dieron de baja el mes pasado."
+question: "¿Qué debe hacer el analista antes de informar?"
+options:
+  - { id: a, text: "Enviar los 400 hallazgos a todos los propietarios de sistemas" }
+  - { id: b, text: "Borrar el informe y volver a escanear el año que viene" }
+  - { id: c, text: "Informar solo de los hallazgos críticos sin comprobarlos" }
+  - { id: d, text: "Validar los hallazgos, eliminar los falsos positivos y los activos obsoletos, y priorizar según el riesgo" }
+explanation:
+  correct: "Los resultados de las pruebas deben analizarse y validarse antes de informar, para que los propietarios reciban acciones exactas y priorizadas."
+  wrong:
+    a: "El exceso de ruido hace que los propietarios ignoren el informe."
+    b: "Se pierden datos útiles."
+    c: "Los resultados sin comprobar pueden ser falsos positivos."

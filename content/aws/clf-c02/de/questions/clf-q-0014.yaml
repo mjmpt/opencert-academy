@@ -1,0 +1,16 @@
+id: clf-q-0014
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen verlagert eine Bildverarbeitungsaufgabe von EC2 auf AWS Lambda."
+question: "Welche Verantwortung geht mit dieser Änderung vom Unternehmen auf AWS über?"
+options:
+  - { id: a, text: "Festlegen, welche IAM-Berechtigungen die Funktion erhält" }
+  - { id: b, text: "Schutz der Kundenbilder, die die Funktion verarbeitet" }
+  - { id: c, text: "Schreiben von sicherem Funktionscode" }
+  - { id: d, text: "Patchen des Betriebssystems und der Laufzeitumgebung, auf der der Code ausgeführt wird" }
+explanation:
+  correct: "Bei Lambda verwaltet AWS die Server sowie Patches für Betriebssystem und Laufzeitumgebung. Der Kunde bleibt für den Code, dessen Berechtigungen und die Daten verantwortlich."
+  wrong:
+    a: "IAM-Berechtigungen sind immer Entscheidung des Kunden."
+    b: "Kundendaten bleiben bei jedem Service in der Verantwortung des Kunden."
+    c: "Der Code ist der Kundenanteil einer serverlosen Anwendung."

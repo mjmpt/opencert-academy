@@ -1,0 +1,16 @@
+id: netp-q-0010
+exam: netplus
+lang: de
+scenario: "Alle Server und Switches müssen für Protokolle und Authentifizierung dieselbe genaue Uhrzeit verwenden."
+question: "Welcher Dienst stellt dies bereit?"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "DHCP" }
+  - { id: d, text: "LDAP" }
+explanation:
+  correct: "NTP synchronisiert Uhren über Geräte hinweg mithilfe von Stratum-Ebenen."
+  wrong:
+    b: "Überwachung."
+    c: "Adresszuweisung."
+    d: "Verzeichnisabfragen."

@@ -1,0 +1,31 @@
+id: ccna-q-0103
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web server at 192.168.1.10 must be reachable from the internet on TCP 443 using the router's only public address, 203.0.113.5, which PAT also uses."
+question: "Which command fits?"
+options:
+  - { id: a, text: "ip nat inside source static 192.168.1.10 203.0.113.5" }
+  - { id: b, text: "ip nat inside source static tcp 192.168.1.10 443 203.0.113.5 443" }
+  - { id: c, text: "ip nat outside source static 192.168.1.10 203.0.113.5" }
+  - { id: d, text: "ip nat pool WEB 192.168.1.10 192.168.1.10 netmask 255.255.255.0" }
+answer: [b]
+explanation:
+  correct: "Static PAT maps one public address and port to one inside address and port, so the server is reachable while PAT keeps working for other hosts."
+  wrong:
+    a: "Maps all ports and conflicts with PAT on the interface address."
+    c: "Wrong direction."
+    d: "A pool alone does not publish a server."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator"
+    checked: 2026-11-25
+    expect: ["Network Address Port Translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

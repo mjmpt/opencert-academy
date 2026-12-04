@@ -1,0 +1,16 @@
+id: netp-q-0074
+exam: netplus
+lang: es
+scenario: "Un dominio necesita indicar a otros servidores de correo qué hosts reciben su correo electrónico."
+question: "¿Qué tipo de registro DNS se usa?"
+options:
+  - { id: a, text: "CNAME" }
+  - { id: b, text: "PTR" }
+  - { id: c, text: "AAAA" }
+  - { id: d, text: "MX" }
+explanation:
+  correct: "Los registros MX nombran los servidores de correo de un dominio."
+  wrong:
+    a: "Es un alias."
+    b: "Es una búsqueda inversa."
+    c: "Es una dirección IPv6."

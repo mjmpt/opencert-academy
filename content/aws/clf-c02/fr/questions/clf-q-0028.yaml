@@ -1,0 +1,16 @@
+id: clf-q-0028
+exam: clf-c02
+lang: fr
+scenario: "Une plateforme vidéo hébergée dans une Région AWS en Europe a des temps de chargement lents pour les utilisateurs en Australie."
+question: "Quel service réduit la latence en mettant le contenu en cache plus près de ces utilisateurs ?"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "CloudFront est un réseau de diffusion de contenu qui met le contenu en cache sur des points de présence répartis dans le monde, près des spectateurs."
+  wrong:
+    a: "Direct Connect relie votre propre réseau à AWS."
+    c: "Outposts installe des baies AWS dans votre propre centre de données."
+    d: "Route 53 Resolver répond aux requêtes DNS à l'intérieur des VPC ; il ne met pas de vidéo en cache."

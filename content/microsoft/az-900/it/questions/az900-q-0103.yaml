@@ -1,0 +1,16 @@
+id: az900-q-0103
+exam: az-900
+lang: it
+scenario: "Un ruolo Reader viene assegnato a livello di sottoscrizione."
+question: "Dove viene applicato?"
+options:
+  - { id: a, text: "Alla sottoscrizione e a ogni gruppo di risorse e risorsa in essa contenuti" }
+  - { id: b, text: "Solo all'oggetto sottoscrizione" }
+  - { id: c, text: "Solo alle nuove risorse" }
+  - { id: d, text: "Al gruppo di gestione padre" }
+explanation:
+  correct: "Le assegnazioni di ruoli e criteri si propagano verso il basso nella gerarchia a tutti gli ambiti figlio."
+  wrong:
+    b: "Le assegnazioni si ereditano verso il basso."
+    c: "Si applica anche a quelle esistenti."
+    d: "L'ereditarietà non procede verso l'alto."

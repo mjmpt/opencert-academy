@@ -1,0 +1,31 @@
+id: aif-q-0075
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Policy says calls from an application in a VPC to Amazon Bedrock must not traverse the public internet."
+question: "What should the team use?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "Interface VPC endpoints with AWS PrivateLink" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+answer: [b]
+explanation:
+  correct: "AWS PrivateLink interface endpoints give private connectivity from a VPC to Amazon Bedrock without using the public internet."
+  wrong:
+    a: "Inspector finds software vulnerabilities."
+    c: "Artifact provides compliance reports."
+    d: "Polly is text to speech."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
+    title: "Protect jobs using a VPC and AWS PrivateLink (Amazon Bedrock)"
+    checked: 2026-11-24
+    expect: ["privatelink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

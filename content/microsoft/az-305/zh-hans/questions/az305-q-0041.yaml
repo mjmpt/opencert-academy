@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: zh-hans
+scenario: "容器化的微服务需要能够缩减到零、支持基于 HTTP 和队列的扩展以及修订版本，并且无需管理 Kubernetes。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "Container Apps 提供无服务器容器，支持 KEDA 扩展、缩减到零和修订版本。"
+  wrong:
+    a: "需要进行集群运维。"
+    c: "没有扩展规则，也不支持修订版本。"
+    d: "这是批处理作业服务。"

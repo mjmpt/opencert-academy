@@ -1,0 +1,16 @@
+id: cc-q-0122
+exam: isc2-cc
+lang: es
+scenario: "Un auditor pregunta cuántas laptops contienen datos de proyectos y dónde están."
+question: "¿Qué control responde esta pregunta?"
+options:
+  - { id: a, text: "Un cortafuegos" }
+  - { id: b, text: "Una guía" }
+  - { id: c, text: "Un inventario de activos preciso, con responsables y ubicaciones" }
+  - { id: d, text: "Un ejercicio de mesa" }
+explanation:
+  correct: "El inventario de activos es la base de la protección de activos."
+  wrong:
+    a: "Es un control de red."
+    b: "Es una recomendación."
+    d: "Es una práctica de respuesta a incidentes."

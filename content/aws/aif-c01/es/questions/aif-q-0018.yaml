@@ -1,0 +1,16 @@
+id: aif-q-0018
+exam: aif-c01
+lang: es
+scenario: "Los procedimientos internos cambian cada mes. El personal necesita un asistente que responda con la versión vigente y la cite."
+question: "¿Qué enfoque encaja mejor?"
+options:
+  - { id: a, text: "Retrieval Augmented Generation con una base de conocimiento" }
+  - { id: b, text: "Hacer ajuste fino del modelo cada mes" }
+  - { id: c, text: "Preentrenar un modelo nuevo" }
+  - { id: d, text: "Subir la temperatura" }
+explanation:
+  correct: "RAG recupera documentos actuales en el momento de la pregunta, así que las respuestas se mantienen al día y pueden citar fuentes. Amazon Bedrock Knowledge Bases lo administra."
+  wrong:
+    b: "El ajuste fino es caro y malo para mantener los hechos al día."
+    c: "Demasiado caro para esta necesidad."
+    d: "Eso aumenta la aleatoriedad, no la actualidad."

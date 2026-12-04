@@ -1,0 +1,16 @@
+id: cissp-q-0167
+exam: isc2-cissp
+lang: es
+scenario: "Durante una investigación, un analista debe capturar evidencias de un servidor en funcionamiento que se sospecha que tiene malware en memoria."
+question: "¿Qué se debe recoger primero?"
+options:
+  - { id: a, text: "La imagen del disco duro tras apagar el equipo" }
+  - { id: b, text: "Copias impresas de los registros" }
+  - { id: c, text: "El contenido de la memoria, siguiendo el orden de volatilidad" }
+  - { id: d, text: "Las cintas de copia de seguridad del mes pasado" }
+explanation:
+  correct: "Las evidencias se recogen de la más volátil a la menos volátil, así que la memoria va antes que el disco."
+  wrong:
+    a: "La memoria se pierde al apagar el equipo."
+    b: "Es de prioridad baja."
+    d: "Es lo menos volátil."

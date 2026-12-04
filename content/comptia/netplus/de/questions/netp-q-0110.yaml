@@ -1,0 +1,16 @@
+id: netp-q-0110
+exam: netplus
+lang: de
+scenario: "Ein Techniker muss jeden Hop auf dem Pfad zu einem entfernten Server sehen und erkennen, wo der Pfad endet."
+question: "Welcher Befehl passt unter Windows?"
+options:
+  - { id: a, text: "ipconfig" }
+  - { id: b, text: "arp -a" }
+  - { id: c, text: "tracert" }
+  - { id: d, text: "hostname" }
+explanation:
+  correct: "tracert listet jeden Router-Hop auf dem Pfad auf."
+  wrong:
+    a: "Lokale Einstellungen."
+    b: "Lokale IP-zu-MAC-Tabelle."
+    d: "Zeigt den Computernamen an."

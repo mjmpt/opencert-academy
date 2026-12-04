@@ -1,0 +1,41 @@
+id: az900-q-0042
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A United States federal agency wants to use Azure. Its rules require a cloud
+  that is physically and logically separated from the commercial cloud and
+  operated by screened US personnel.
+question: >
+  Which option meets these requirements?
+options:
+  - { id: a, text: "Azure Government, a sovereign cloud" }
+  - { id: b, text: "Any public Azure region in the United States" }
+  - { id: c, text: "Two availability zones in East US" }
+  - { id: d, text: "A dedicated subscription in the commercial cloud" }
+answer: [a]
+explanation:
+  correct: >
+    Sovereign regions are separate instances of Azure for specific compliance
+    needs. Azure Government is isolated from commercial Azure and serves US
+    government agencies and their partners.
+  wrong:
+    b: Commercial US regions are not physically separated from the rest of global Azure.
+    c: Availability zones improve resilience inside a commercial region. They are not a separate cloud.
+    d: A subscription is a billing and access boundary, not an isolated cloud environment.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome
+    title: What is Azure Government? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Azure Government", "physically isolated"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,31 @@
+id: jn-q-0008
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer edits an interface address in configuration mode and closes the session without committing."
+question: "What happens to the active configuration?"
+options:
+  - { id: a, text: "The change is active immediately" }
+  - { id: b, text: "The change becomes active at the next reboot" }
+  - { id: c, text: "Nothing changes, because the edit stayed in the candidate configuration" }
+  - { id: d, text: "The device rolls back to rescue" }
+answer: [c]
+explanation:
+  correct: "Junos edits the candidate configuration. Only commit activates changes."
+  wrong:
+    a: "Changes apply only at commit."
+    b: "Uncommitted changes are not activated by reboot."
+    d: "Rescue is used only when requested."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html
+    title: "Commit a configuration (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["commit confirmed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

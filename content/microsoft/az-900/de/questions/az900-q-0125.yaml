@@ -1,0 +1,17 @@
+id: az900-q-0125
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen muss eine grosse Menge Daten aus Azure in sein eigenes Rechenzentrum exportieren."
+question: "Welche Option kann dies auf physischem Weg tun?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Archivstufe" }
+answer: [c]
+explanation:
+  correct: "Data Box unterstuetzt sowohl den Import nach als auch den Export aus Azure."
+  wrong:
+    a: "Verschiebt Workloads nach Azure."
+    b: "Synchronisierung ueber das Netzwerk."
+    d: "Eine Speicherstufe."

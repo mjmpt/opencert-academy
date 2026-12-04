@@ -1,0 +1,16 @@
+id: ccsp-q-0114
+exam: isc2-ccsp
+lang: de
+scenario: "Eine App integriert sich mit einem Partner, indem sie einen undokumentierten API-Endpunkt aufruft, der in Netzwerk-Traces gefunden wurde."
+question: "Was ist die Hauptsorge?"
+options:
+  - { id: a, text: "Undokumentierte APIs verfügen möglicherweise über keine Authentifizierung, keine Rate Limits und keinen Support und können sich unangekündigt ändern" }
+  - { id: b, text: "Dokumentierte APIs sind immer langsamer" }
+  - { id: c, text: "Undokumentierte APIs sind kostenlos" }
+  - { id: d, text: "Dadurch verringert sich die Angriffsfläche" }
+explanation:
+  correct: "Nutzen Sie freigegebene, dokumentierte APIs mit bekannten Sicherheitskontrollen, wie im OWASP-API-Security-Projekt beschrieben."
+  wrong:
+    b: "Trifft nicht zu."
+    c: "Kosten sind nicht das Problem."
+    d: "Es bewirkt das Gegenteil."

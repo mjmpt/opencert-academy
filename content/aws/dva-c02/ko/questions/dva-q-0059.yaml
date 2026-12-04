@@ -1,0 +1,16 @@
+id: dva-q-0059
+exam: dva-c02
+lang: ko
+scenario: "프로덕션 릴리스는 승인된 승인자와 코멘트가 기록된 상태로 제품 책임자의 승인을 기다려야 합니다."
+question: "파이프라인에 무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "SNS 알림이 포함된 수동 승인 작업(manual approval action)" }
+  - { id: b, text: "대기하는 CodeBuild 작업" }
+  - { id: c, text: "S3 소스 작업" }
+  - { id: d, text: "두 번째 파이프라인" }
+explanation:
+  correct: "승인 작업은 권한이 있는 사용자가 승인 또는 거부할 때까지 스테이지를 일시 중지하며, 사용자와 코멘트를 기록합니다."
+  wrong:
+    b: "승인을 기록하지 않습니다."
+    c: "파이프라인을 시작할 뿐 관문 역할을 하지 않습니다."
+    d: "승인 기록 없이 작업만 추가됩니다."

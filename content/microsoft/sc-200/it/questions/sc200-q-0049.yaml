@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: it
+scenario: "La ricerca nel registro di audit non restituisce risultati per un'attività avvenuta 15 minuti fa."
+question: "Qual è il motivo più probabile?"
+options:
+  - { id: a, text: "Gli eventi di audit possono richiedere tempo prima di diventare ricercabili dopo l'attività" }
+  - { id: b, text: "L'audit è disattivato per tutti i tenant per impostazione predefinita" }
+  - { id: c, text: "L'utente è stato eliminato" }
+  - { id: d, text: "L'audit copre solo le risorse di Azure" }
+explanation:
+  correct: "I record di audit non sono immediati. Attenda che gli eventi compaiano prima di concludere che siano mancanti."
+  wrong:
+    b: "L'audit è attivo per impostazione predefinita nella maggior parte delle organizzazioni."
+    c: "Gli eventi restano."
+    d: "Copre anche Microsoft 365."

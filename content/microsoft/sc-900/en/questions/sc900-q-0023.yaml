@@ -1,0 +1,31 @@
+id: sc900-q-0023
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CTO wants a single percentage showing how well the cloud environment follows security recommendations."
+question: "Which Defender for Cloud feature provides this?"
+options:
+  - { id: a, text: "Secure score" }
+  - { id: b, text: "Compliance score" }
+  - { id: c, text: "Incident severity" }
+  - { id: d, text: "Retention label" }
+answer: [a]
+explanation:
+  correct: "Defender for Cloud's secure score summarizes security posture; fixing recommendations raises it."
+  wrong:
+    b: "A Purview measure of compliance actions."
+    c: "Applies to alerts."
+    d: "Purview data lifecycle."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management
+    title: "Cloud security posture management (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["posture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

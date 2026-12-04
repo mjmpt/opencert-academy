@@ -1,0 +1,16 @@
+id: ai901-q-0001
+exam: ai-901
+lang: id
+scenario: "Model persetujuan pinjaman menyetujui pemohon dari satu distrik kode pos jauh lebih sedikit daripada pemohon serupa di tempat lain."
+question: "Prinsip AI yang bertanggung jawab manakah yang paling berisiko?"
+options:
+  - { id: a, text: "Transparansi" }
+  - { id: b, text: "Keadilan" }
+  - { id: c, text: "Inklusivitas" }
+  - { id: d, text: "Keandalan dan keamanan" }
+explanation:
+  correct: "Keadilan berarti orang yang serupa diperlakukan secara serupa dan kelompok tidak dirugikan tanpa alasan."
+  wrong:
+    a: "Transparansi berkaitan dengan pemahaman sistem; masalahnya adalah hasil yang tidak setara."
+    c: "Inklusivitas berkaitan dengan akses bagi orang dari segala kemampuan dan latar belakang."
+    d: "Model berfungsi seperti yang dibangun; hasilnya tidak setara."

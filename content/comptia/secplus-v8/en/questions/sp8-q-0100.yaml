@@ -1,0 +1,31 @@
+id: sp8-q-0100
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A disposal vendor shreds 200 drives for a hospital."
+question: "What should the hospital receive and keep as evidence?"
+options:
+  - { id: a, text: "A certificate listing the drives by serial number and the method used" }
+  - { id: b, text: "The vendor's marketing brochure" }
+  - { id: c, text: "A purchase order for new drives" }
+  - { id: d, text: "A copy of the drives' data" }
+answer: [a]
+explanation:
+  correct: "A certificate of sanitization or destruction proves which assets were handled and how."
+  wrong:
+    b: "No evidence of what was done."
+    c: "Unrelated to disposal."
+    d: "That defeats the purpose of disposal."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-25
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az104-q-0021
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Old project archives are almost never read and the company accepts waiting hours to retrieve them."
+question: "Which blob access tier is cheapest for storage?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+answer: [b]
+explanation:
+  correct: "Archive has the lowest storage cost; blobs must be rehydrated, which can take hours, before reading."
+  wrong:
+    a: "For frequent access."
+    c: "Higher storage cost than archive."
+    d: "Highest cost."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+    title: "Access tiers for blob data (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

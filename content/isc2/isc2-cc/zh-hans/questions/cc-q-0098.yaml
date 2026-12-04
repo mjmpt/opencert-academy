@@ -1,0 +1,16 @@
+id: cc-q-0098
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名分析师观察到 TCP 22 端口上存在流量。"
+question: "最有可能正在使用的是哪种协议？"
+options:
+  - { id: a, text: "Telnet" }
+  - { id: b, text: "HTTP" }
+  - { id: c, text: "SSH" }
+  - { id: d, text: "DNS" }
+explanation:
+  correct: "SSH 使用 22 端口提供加密的远程访问。"
+  wrong:
+    a: "Telnet 使用 23 端口。"
+    b: "HTTP 使用 80 端口。"
+    d: "DNS 使用 53 端口。"

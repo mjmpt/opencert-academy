@@ -1,0 +1,16 @@
+id: az305-q-0017
+exam: az-305
+lang: de
+scenario: "Ein SaaS-Anbieter hostet 200 kleine Mandantendatenbanken mit unvorhersehbaren, sich nicht überschneidenden Nutzungsspitzen."
+question: "Welche Option minimiert die Kosten?"
+options:
+  - { id: a, text: "Ein elastischer Pool in Azure SQL Database" }
+  - { id: b, text: "200 Einzeldatenbanken, dimensioniert für die Spitze" }
+  - { id: c, text: "Eine VM mit SQL Server pro Mandant" }
+  - { id: d, text: "Hyperscale für jeden Mandanten" }
+explanation:
+  correct: "Elastische Pools teilen Ressourcen zwischen Datenbanken mit unterschiedlicher Nutzung und senken so die Kosten."
+  wrong:
+    b: "Zahlt die Spitze 200-mal."
+    c: "Hohe Kosten und hoher Betriebsaufwand."
+    d: "Für große Datenbanken gebaut."

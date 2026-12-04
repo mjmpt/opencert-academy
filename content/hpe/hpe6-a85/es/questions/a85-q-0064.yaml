@@ -1,0 +1,16 @@
+id: a85-q-0064
+exam: hpe6-a85
+lang: es
+scenario: "El portátil de un docente se desconecta constantemente; los demás clientes de los mismos AP están estables."
+question: "¿Cuáles son el alcance y la zona probable?"
+options:
+  - { id: a, text: "Todo el edificio; switch de core" }
+  - { id: b, text: "Todo el SSID; RADIUS" }
+  - { id: c, text: "Todo el campus; internet" }
+  - { id: d, text: "Un solo cliente; el driver o la configuración del dispositivo" }
+explanation:
+  correct: "Un único cliente afectado suele apuntar a ese cliente."
+  wrong:
+    a: "Los demás funcionan bien."
+    b: "Los demás funcionan bien."
+    c: "Los demás funcionan bien."

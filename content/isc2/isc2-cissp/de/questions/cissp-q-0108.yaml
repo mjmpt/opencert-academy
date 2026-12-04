@@ -1,0 +1,16 @@
+id: cissp-q-0108
+exam: isc2-cissp
+lang: de
+scenario: "Eine Bank möchte den realistischsten möglichen DR-Test durchführen."
+question: "Welcher Test ist das, und was ist sein Hauptnachteil?"
+options:
+  - { id: a, text: "Read-through; zu einfach" }
+  - { id: b, text: "Simulation; kostet nichts" }
+  - { id: c, text: "Full Interruption; er kann den realen Betrieb stören" }
+  - { id: d, text: "Tabletop; benötigt zu viele Personen" }
+explanation:
+  correct: "Ein Full-Interruption-Test schaltet den Hauptstandort ab, was realistisch, aber riskant ist und eine Freigabe der Geschäftsleitung erfordert."
+  wrong:
+    a: "Nicht am realistischsten."
+    b: "Nicht am realistischsten."
+    d: "Nicht am realistischsten."

@@ -1,0 +1,16 @@
+id: ace-q-0028
+exam: gcp-ace
+lang: es
+scenario: "Un desarrollador sobrescribió por accidente archivos importantes en un bucket."
+question: "¿Qué función habría permitido restaurar los archivos anteriores?"
+options:
+  - { id: a, text: "Object Versioning" }
+  - { id: b, text: "Acceso uniforme a nivel de bucket" }
+  - { id: c, text: "URL firmadas" }
+  - { id: d, text: "Autoclass" }
+explanation:
+  correct: "Con Object Versioning, los objetos sobrescritos y borrados se conservan como versiones no actuales y se pueden restaurar."
+  wrong:
+    b: "Controla los permisos."
+    c: "Enlaces de acceso temporal."
+    d: "Mueve objetos entre clases."

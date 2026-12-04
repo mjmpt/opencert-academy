@@ -1,0 +1,16 @@
+id: a85-q-0008
+exam: hpe6-a85
+lang: es
+scenario: "Tres switches nuevos no aparecen en la plataforma de gestión en la nube. Otros del mismo núcleo sí."
+question: "¿Cuál es una causa probable?"
+options:
+  - { id: a, text: "Los switches tienen demasiadas VLAN" }
+  - { id: b, text: "Los AP están en 2,4 GHz" }
+  - { id: c, text: "Sus puertos de uplink están en una VLAN sin DHCP, así que no obtienen dirección IP" }
+  - { id: d, text: "SNMP está desactivado" }
+explanation:
+  correct: "El alta sin intervención necesita DHCP, DNS, hora correcta y HTTPS de salida; sin dirección el equipo no llega a la nube."
+  wrong:
+    a: "No tiene que ver con el alta."
+    b: "No tiene relación."
+    d: "El alta en la nube no necesita SNMP."

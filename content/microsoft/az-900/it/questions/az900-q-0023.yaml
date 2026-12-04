@@ -1,0 +1,16 @@
+id: az900-q-0023
+exam: az-900
+lang: it
+scenario: "Un amministratore elenca i modi in cui il team lavora con Azure: il portale Web, gli script di Azure CLI, Azure PowerShell e le chiamate all'API REST."
+question: "Quale vantaggio del cloud illustrano questi strumenti?"
+options:
+  - { id: a, text: "Management in the cloud" }
+  - { id: b, text: "Management of the cloud" }
+  - { id: c, text: "Elasticity" }
+  - { id: d, text: "Geo-distribution" }
+explanation:
+  correct: "Il management in the cloud riguarda il modo in cui si lavora con le risorse cloud: il portale Web, la riga di comando, le API e PowerShell."
+  wrong:
+    b: Il management of the cloud riguarda la gestione delle risorse stesse, come l'autoscaling, i modelli e il monitoraggio dello stato.
+    c: L'elasticità è il ridimensionamento automatico con la domanda, non un insieme di strumenti di gestione.
+    d: La geodistribuzione riguarda la distribuzione in più aree, non gli strumenti utilizzati.

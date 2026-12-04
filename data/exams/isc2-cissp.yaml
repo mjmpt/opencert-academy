@@ -1,0 +1,120 @@
+exams:
+  - id: isc2-cissp
+    vendor: ISC2
+    name: "CISSP: Certified Information Systems Security Professional"
+    code: CISSP
+    version: "Exam outline effective 2024-04-15"
+    target_for_content: true
+    version_notes: "ISC2 states that from 2027-04-15 the CISSP exam will be based on a new exam outline. Content is built for the outline effective 2024-04-15. Re-check before 2027-04-15."
+    exam_languages: [en, zh, de, ja, es]
+    language_notes: "Languages listed on the outline page: Chinese, English, German, Japanese, Spanish."
+    exam_format: "Computerized Adaptive Testing (CAT)"
+    question_count: "100 to 150 items"
+    question_types: not stated
+    duration_minutes: 180
+    passing_score: "700 out of 1000 points"
+    aliases: ["CISSP", "Certified Information Systems Security Professional"]
+    practice: { questions: 125, minutes: 180, scale_min: 0, scale_max: 1000, pass: 700, note: "The real exam is adaptive with 100 to 150 items; the simulation uses a fixed 125." }
+    price_usd: not stated
+    retirement: "outline replaced on 2027-04-15"
+    checked: 2026-11-22
+    sources:
+      - https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline
+      - https://www.isc2.org/certifications/cissp
+    objectives_note: "Objectives are the numbered sub-domain titles from the ISC2 exam outline. The bullets under each sub-domain are not copied."
+    domains:
+      - id: cissp-1
+        name: Security and Risk Management
+        weight: "16%"
+        objectives:
+          - { id: cissp-1.1, name: "Understand, adhere to, and promote professional ethics" }
+          - { id: cissp-1.2, name: "Understand and apply security concepts" }
+          - { id: cissp-1.3, name: "Evaluate and apply security governance principles" }
+          - { id: cissp-1.4, name: "Understand legal, regulatory, and compliance issues that pertain to information security in a holistic context" }
+          - { id: cissp-1.5, name: "Understand requirements for investigation types (i.e., administrative, criminal, civil, regulatory, industry standards)" }
+          - { id: cissp-1.6, name: "Develop, document, and implement security policy, standards, procedures, and guidelines" }
+          - { id: cissp-1.7, name: "Identify, analyze, assess, prioritize, and implement Business Continuity (BC) requirements" }
+          - { id: cissp-1.8, name: "Contribute to and enforce personnel security policies and procedures" }
+          - { id: cissp-1.9, name: "Understand and apply risk management concepts" }
+          - { id: cissp-1.10, name: "Understand and apply threat modeling concepts and methodologies" }
+          - { id: cissp-1.11, name: "Apply Supply Chain Risk Management (SCRM) concepts" }
+          - { id: cissp-1.12, name: "Establish and maintain a security awareness, education, and training program" }
+      - id: cissp-2
+        name: Asset Security
+        weight: "10%"
+        objectives:
+          - { id: cissp-2.1, name: "Identify and classify information and assets" }
+          - { id: cissp-2.2, name: "Establish information and asset handling requirements" }
+          - { id: cissp-2.3, name: "Provision information and assets securely" }
+          - { id: cissp-2.4, name: "Manage data lifecycle" }
+          - { id: cissp-2.5, name: "Ensure appropriate asset retention (e.g., End of Life (EOL), End of Support)" }
+          - { id: cissp-2.6, name: "Determine data security controls and compliance requirements" }
+      - id: cissp-3
+        name: Security Architecture and Engineering
+        weight: "13%"
+        objectives:
+          - { id: cissp-3.1, name: "Research, implement and manage engineering processes using secure design principles" }
+          - { id: cissp-3.2, name: "Understand the fundamental concepts of security models (e.g., Biba, Star Model, Bell-LaPadula)" }
+          - { id: cissp-3.3, name: "Select controls based upon systems security requirements" }
+          - { id: cissp-3.4, name: "Understand security capabilities of Information Systems (IS) (e.g., memory protection, Trusted Platform Module (TPM), encryption/decryption)" }
+          - { id: cissp-3.5, name: "Assess and mitigate the vulnerabilities of security architectures, designs, and solution elements" }
+          - { id: cissp-3.6, name: "Select and determine cryptographic solutions" }
+          - { id: cissp-3.7, name: "Understand methods of cryptanalytic attacks" }
+          - { id: cissp-3.8, name: "Apply security principles to site and facility design" }
+          - { id: cissp-3.9, name: "Design site and facility security controls" }
+          - { id: cissp-3.10, name: "Manage the information system lifecycle" }
+      - id: cissp-4
+        name: Communication and Network Security
+        weight: "13%"
+        objectives:
+          - { id: cissp-4.1, name: "Apply secure design principles in network architectures" }
+          - { id: cissp-4.2, name: "Secure network components" }
+          - { id: cissp-4.3, name: "Implement secure communication channels according to design" }
+      - id: cissp-5
+        name: Identity and Access Management (IAM)
+        weight: "13%"
+        objectives:
+          - { id: cissp-5.1, name: "Control physical and logical access to assets" }
+          - { id: cissp-5.2, name: "Design identification and authentication strategy (e.g., people, devices, and services)" }
+          - { id: cissp-5.3, name: "Federated identity with a third-party service" }
+          - { id: cissp-5.4, name: "Implement and manage authorization mechanisms" }
+          - { id: cissp-5.5, name: "Manage the identity and access provisioning lifecycle" }
+          - { id: cissp-5.6, name: "Implement authentication systems" }
+      - id: cissp-6
+        name: Security Assessment and Testing
+        weight: "12%"
+        objectives:
+          - { id: cissp-6.1, name: "Design and validate assessment, test, and audit strategies" }
+          - { id: cissp-6.2, name: "Conduct security control testing" }
+          - { id: cissp-6.3, name: "Collect security process data (e.g., technical and administrative)" }
+          - { id: cissp-6.4, name: "Analyze test output and generate report" }
+          - { id: cissp-6.5, name: "Conduct or facilitate security audits" }
+      - id: cissp-7
+        name: Security Operations
+        weight: "13%"
+        objectives:
+          - { id: cissp-7.1, name: "Understand and comply with investigations" }
+          - { id: cissp-7.2, name: "Conduct logging and monitoring activities" }
+          - { id: cissp-7.3, name: "Perform Configuration Management (CM) (e.g., provisioning, baselining, automation)" }
+          - { id: cissp-7.4, name: "Apply foundational security operations concepts" }
+          - { id: cissp-7.5, name: "Apply resource protection" }
+          - { id: cissp-7.6, name: "Conduct incident management" }
+          - { id: cissp-7.7, name: "Operate and maintain detection and preventative measures" }
+          - { id: cissp-7.8, name: "Implement and support patch and vulnerability management" }
+          - { id: cissp-7.9, name: "Understand and participate in change management processes" }
+          - { id: cissp-7.10, name: "Implement recovery strategies" }
+          - { id: cissp-7.11, name: "Implement Disaster Recovery (DR) processes" }
+          - { id: cissp-7.12, name: "Test Disaster Recovery Plans (DRP)" }
+          - { id: cissp-7.13, name: "Participate in Business Continuity (BC) planning and exercises" }
+          - { id: cissp-7.14, name: "Implement and manage physical security" }
+          - { id: cissp-7.15, name: "Address personnel safety and security concerns" }
+      - id: cissp-8
+        name: Software Development Security
+        weight: "10%"
+        objectives:
+          - { id: cissp-8.1, name: "Understand and integrate security in the Software Development Life Cycle (SDLC)" }
+          - { id: cissp-8.2, name: "Identify and apply security controls in software development ecosystems" }
+          - { id: cissp-8.3, name: "Assess the effectiveness of software security" }
+          - { id: cissp-8.4, name: "Assess security impact of acquired software" }
+          - { id: cissp-8.5, name: "Define and apply secure coding guidelines and standards" }
+    notes: "ISC2 publishes average domain weights. ISC2 forbids reproducing its exam outline, so only sub-domain titles are stored; lessons are written in our own words."

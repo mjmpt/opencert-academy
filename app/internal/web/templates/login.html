@@ -1,0 +1,37 @@
+{{define "mainclass"}}full{{end}}
+{{define "content"}}
+<div class="auth">
+  {{template "authside" .}}
+  <div class="auth-form">
+    <div class="auth-card">
+      <div class="tabs"><a href="{{.L "/login/"}}" aria-current="page">{{.T "nav.login"}}</a><a href="{{.L "/signup/"}}">{{.T "nav.signup"}}</a></div>
+      <h1>{{.T "login.welcome"}}</h1>
+      <p class="sub">{{.T "login.sub"}}</p>
+      <form method="post" action="{{.L "/login/"}}" class="stack">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <input type="hidden" name="next" value="{{.D.next}}">
+        <label>{{.T "login.email"}} <input type="email" name="email" autocomplete="username" required value="{{.D.email}}" placeholder="you@example.com"></label>
+        <label>{{.T "login.password"}} <input type="password" name="password" autocomplete="current-password" required maxlength="256"></label>
+        <p class="row"><a href="{{.L "/reset/"}}">{{.T "login.forgot"}}</a></p>
+        <button class="btn">{{.T "login.submit"}} {{template "icon" "arrow"}}</button>
+      </form>
+      <p class="alt">{{.T "login.no_account"}} <a href="{{.L "/signup/"}}">{{.T "nav.signup"}}</a></p>
+    </div>
+  </div>
+</div>
+{{end}}
+
+{{define "authside"}}
+<div class="feature auth-side">
+  <p class="eyebrow">{{.T "site.name"}}</p>
+  <h2>{{.T "auth.h"}}</h2>
+  <p>{{.T "auth.p"}}</p>
+  <ul class="auth-list">
+    <li><span class="ico">{{template "icon" "layers"}}</span><div><b>{{.T "auth.l1_h"}}</b><span>{{.T "auth.l1"}}</span></div></li>
+    <li><span class="ico">{{template "icon" "check"}}</span><div><b>{{.T "auth.l2_h"}}</b><span>{{.T "auth.l2"}}</span></div></li>
+    <li><span class="ico">{{template "icon" "chart"}}</span><div><b>{{.T "auth.l3_h"}}</b><span>{{.T "auth.l3"}}</span></div></li>
+    <li><span class="ico">{{template "icon" "shield"}}</span><div><b>{{.T "auth.l4_h"}}</b><span>{{.T "auth.l4"}}</span></div></li>
+  </ul>
+  <p class="auth-quote">{{.T "auth.note"}} <a href="{{.L "/"}}">{{.T "auth.tour"}}</a></p>
+</div>
+{{end}}

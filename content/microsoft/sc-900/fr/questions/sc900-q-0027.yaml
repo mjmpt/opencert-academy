@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: fr
+scenario: "Dans Microsoft Sentinel, un analyste veut un flux de travail qui prévient l'équipe réseau et bloque un utilisateur chaque fois qu'un incident d'hameçonnage de gravité élevée est créé."
+question: "Que faut-il créer ?"
+options:
+  - { id: a, text: "Un playbook fondé sur Azure Logic Apps, déclenché par une règle d'automatisation" }
+  - { id: b, text: "Un classeur" }
+  - { id: c, text: "Un connecteur de données" }
+  - { id: d, text: "Une étiquette de sensibilité" }
+explanation:
+  correct: "Les playbooks de Sentinel sont des flux de travail Logic Apps, et les règles d'automatisation peuvent les exécuter lorsque des incidents sont créés."
+  wrong:
+    b: "Les classeurs sont des tableaux de bord."
+    c: "Les connecteurs ingèrent des données."
+    d: "Classification Purview."

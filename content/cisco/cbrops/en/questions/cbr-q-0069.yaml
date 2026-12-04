@@ -1,0 +1,31 @@
+id: cbr-q-0069
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer cannot accept any risk of a security device stopping store traffic, but wants alerts on attacks."
+question: "Which deployment fits?"
+options:
+  - { id: a, text: "An IDS fed by a network tap" }
+  - { id: b, text: "An inline IPS with no bypass" }
+  - { id: c, text: "An inline NGFW in blocking mode" }
+  - { id: d, text: "A proxy that all traffic must pass through" }
+answer: [a]
+explanation:
+  correct: "A tap copies traffic to a passive sensor, so the sensor cannot affect production traffic."
+  wrong:
+    b: "A failure could stop traffic."
+    c: "It sits in the path."
+    d: "It is also in the path."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-11-23
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

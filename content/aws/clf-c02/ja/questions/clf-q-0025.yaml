@@ -1,0 +1,16 @@
+id: clf-q-0025
+exam: clf-c02
+lang: ja
+scenario: "ある工場は、毎日の大容量データ転送のために一貫したレイテンシーを持つVPCへのプライベート接続を必要としています。トラフィックはパブリックインターネットを経由してはなりません。"
+question: "これらの要件を満たすオプションはどれですか。"
+options:
+  - { id: a, text: "AWS Site-to-Site VPN" }
+  - { id: b, text: "AWS Client VPN" }
+  - { id: c, text: "AWS Direct Connect" }
+  - { id: d, text: "パブリックIPを備えたインターネットゲートウェイ" }
+explanation:
+  correct: "Direct ConnectはAWSへの専用のプライベートネットワーク接続であり、安定した帯域幅とレイテンシーを提供し、パブリックインターネットを使用しません。"
+  wrong:
+    a: "Site-to-Site VPNは暗号化されますがインターネット経由で通信するため、パフォーマンスが変動します。"
+    b: "Client VPNは個人のデバイスから接続するためのサービスです。"
+    d: "インターネットゲートウェイはパブリックインターネットを使用します。"

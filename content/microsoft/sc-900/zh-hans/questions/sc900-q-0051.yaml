@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: zh-hans
+scenario: "管理员必须仅在需要时激活 Global Administrator 角色，且需要经过审批并有时间限制。"
+question: "哪项功能最合适？"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "自助密码重置" }
+  - { id: c, text: "仅访问包（Access packages）" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIM 提供即时、经过审批且限时的角色激活。"
+  wrong:
+    b: "用于密码重置。"
+    c: "用于资源包。"
+    d: "用于态势衡量。"

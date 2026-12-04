@@ -1,0 +1,16 @@
+id: ai901-q-0026
+exam: ai-901
+lang: de
+scenario: "Das Marketing benötigt neue Bilder eines Produkts in verschiedenen Wohnstilen für eine Kampagne."
+question: "Welcher Ansatz passt, und welche Vorsichtsmaßnahme ist wichtig?"
+options:
+  - { id: a, text: "OCR mit Konfidenzwerten" }
+  - { id: b, text: "Objekterkennung mit Begrenzungsrahmen" }
+  - { id: c, text: "Ein Bildgenerierungsmodell mit Inhaltsfiltern und menschlicher Prüfung vor der Veröffentlichung" }
+  - { id: d, text: "Ein reines Textmodell mit längeren Prompts" }
+explanation:
+  correct: "Bildgenerierungsmodelle erstellen neue Bilder aus Prompts; Filter und eine menschliche Prüfung schützen vor schädlichen oder ungenauen Ergebnissen."
+  wrong:
+    a: "OCR liest Text, erstellt aber keine Bilder."
+    b: "Erkennt Objekte, erstellt aber keine Bilder."
+    d: "Kann keine Bilder erzeugen."

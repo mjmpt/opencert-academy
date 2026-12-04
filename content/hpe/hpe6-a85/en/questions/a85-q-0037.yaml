@@ -1,0 +1,31 @@
+id: a85-q-0037
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HLD shows two core switches acting as one LACP partner for every access switch."
+question: "What does this design provide?"
+options:
+  - { id: a, text: "Both uplinks forwarding, with resilience if one core fails" }
+  - { id: b, text: "One uplink blocked by spanning tree" }
+  - { id: c, text: "Wireless roaming" }
+  - { id: d, text: "Guest isolation" }
+answer: [a]
+explanation:
+  correct: "A multi-chassis LAG (such as VSX) lets both links forward and survive one core failure."
+  wrong:
+    b: "Multi-chassis LAG avoids that."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation"
+    checked: 2026-11-25
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

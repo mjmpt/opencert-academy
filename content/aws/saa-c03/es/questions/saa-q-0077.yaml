@@ -1,0 +1,16 @@
+id: saa-q-0077
+exam: saa-c03
+lang: es
+scenario: "Instancias privadas envían terabytes al día a S3 a través de puertas de enlace NAT."
+question: "¿Qué reduce más el coste?"
+options:
+  - { id: a, text: "Añadir un endpoint de puerta de enlace de S3 en la VPC y enrutar las subredes privadas a través de él" }
+  - { id: b, text: "Añadir más puertas de enlace NAT" }
+  - { id: c, text: "Mover las instancias a subredes públicas" }
+  - { id: d, text: "Activar Transfer Acceleration" }
+explanation:
+  correct: "Los endpoints de puerta de enlace para S3 evitan los cargos de procesamiento de NAT."
+  wrong:
+    b: "Más coste."
+    c: "Añade exposición."
+    d: "Añade coste."

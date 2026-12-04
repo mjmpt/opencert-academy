@@ -1,0 +1,31 @@
+id: saa-q-0062
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HPC job needs the lowest possible network latency between instances."
+question: "Which placement strategy fits?"
+options:
+  - { id: a, text: "Spread" }
+  - { id: b, text: "Partition" }
+  - { id: c, text: "Cluster" }
+  - { id: d, text: "No placement group" }
+answer: [c]
+explanation:
+  correct: "Cluster placement groups pack instances close together in one AZ."
+  wrong:
+    a: "Separates instances on different hardware."
+    b: "Groups across partitions for large distributed systems."
+    d: "No latency guarantee."
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html
+    title: "Placement groups (Amazon EC2)"
+    checked: 2026-11-24
+    expect: ["cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

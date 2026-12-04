@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: de
+scenario: "Daten müssen einen vollständigen regionalen Ausfall überstehen, und Anwendungen müssen während des Ausfalls Daten aus der sekundären Region lesen können."
+question: "Welche Redundanzoption passt?"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS oder RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "GRS ohne Lesezugriff" }
+explanation:
+  correct: "Georedundante Optionen mit Lesezugriff replizieren in eine gekoppelte Region und erlauben Lesevorgänge aus der sekundären Region."
+  wrong:
+    a: "Nur eine Region."
+    c: "Nur ein Rechenzentrum."
+    d: "Die sekundäre Region ist bis zu einem Failover nicht lesbar."

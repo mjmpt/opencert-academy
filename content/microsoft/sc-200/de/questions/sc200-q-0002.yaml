@@ -1,0 +1,16 @@
+id: sc200-q-0002
+exam: sc-200
+lang: de
+scenario: "Eine Fachanwendung löst jeden Tag auf 300 Geräten eine bekannte, harmlose Warnung aus, und Analysten verlieren Zeit beim Schließen."
+question: "Was ist der beste Weg, dieses Rauschen zu verringern, ohne andere Warnungen zu verlieren?"
+options:
+  - { id: a, text: "Microsoft Defender for Endpoint auf diesen Geräten deaktivieren" }
+  - { id: b, text: "Die Vorfälle jeden Morgen löschen" }
+  - { id: c, text: "Eine Regel zur Abstimmung (Unterdrückung) erstellen, die auf diese Warnung und die Datei oder den Pfad der App begrenzt ist" }
+  - { id: d, text: "Den Schweregrad aller Warnungen senken" }
+explanation:
+  correct: "Abstimmungsregeln blenden passende Warnungen aus oder schließen sie anhand präziser Bedingungen und lassen andere Erkennungen unberührt."
+  wrong:
+    a: "Dadurch geht der Schutz verloren."
+    b: "Das Rauschen kehrt immer wieder zurück."
+    d: "Auch echte Bedrohungen würden ausgeblendet."

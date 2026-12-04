@@ -1,0 +1,31 @@
+id: aplus-q-0151
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Colleagues receive invoice emails from a user's account that she did not send. A mailbox rule forwards all mail externally."
+question: "What has happened?"
+options:
+  - { id: a, text: "A printer driver problem" }
+  - { id: b, text: "A DNS outage" }
+  - { id: c, text: "The user's account is compromised" }
+  - { id: d, text: "A full disk" }
+answer: [c]
+explanation:
+  correct: "Unexpected sent mail and forwarding rules indicate account compromise."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3 Incident Response Recommendations"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

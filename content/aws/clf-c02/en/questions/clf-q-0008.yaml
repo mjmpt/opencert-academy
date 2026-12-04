@@ -1,0 +1,35 @@
+id: clf-q-0008
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  During a cloud adoption plan, a company worries that its operations staff lack cloud
+  skills and that job roles will change.
+question: >
+  Which perspective of the AWS Cloud Adoption Framework (AWS CAF) covers this concern?
+options:
+  - { id: a, text: "Governance" }
+  - { id: b, text: "People" }
+  - { id: c, text: "Platform" }
+  - { id: d, text: "Operations" }
+answer: [b]
+explanation:
+  correct: >
+    The People perspective covers training, new roles, organizational change and culture.
+  wrong:
+    a: Governance covers portfolio, budgets, risk and compliance.
+    c: Platform covers the technical foundation, such as the landing zone and network.
+    d: Operations covers how services are run and supported, not staff skills and roles.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html
+    title: An Overview of the AWS Cloud Adoption Framework (AWS whitepaper)
+    checked: 2026-11-22
+    expect: ["AWS Cloud Adoption Framework (AWS CAF)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0071
+exam: az-900
+lang: it
+scenario: "Un CFO desidera smettere di acquistare server ogni cinque anni e spostare la spesa sui costi operativi mensili."
+question: "A quale tipo di spesa corrisponde principalmente il modello basato sul consumo del cloud?"
+options:
+  - { id: a, text: "Spesa in conto capitale (CapEx)" }
+  - { id: b, text: "Ammortamento dell'hardware di proprietà" }
+  - { id: c, text: "Spesa operativa (OpEx)" }
+  - { id: d, text: "Manutenzione differita" }
+explanation:
+  correct: "I servizi cloud basati sul consumo costituiscono una spesa operativa, pagata mano a mano che vengono utilizzati."
+  wrong:
+    a: "Spesa anticipata per beni materiali."
+    b: "Si applica ai beni acquistati."
+    d: "Non è un modello di spesa."

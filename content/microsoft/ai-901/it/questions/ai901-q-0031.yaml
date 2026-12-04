@@ -1,0 +1,16 @@
+id: ai901-q-0031
+exam: ai-901
+lang: it
+scenario: "Un assistente per la selezione del personale classifica i candidati. I test mostrano che assegna punteggi più bassi alle donne per i ruoli di ingegneria, a parità di qualifiche."
+question: "Quale principio di IA responsabile è più interessato?"
+options:
+  - { id: a, text: "Trasparenza" }
+  - { id: b, text: "Equità" }
+  - { id: c, text: "Inclusività" }
+  - { id: d, text: "Affidabilità e sicurezza" }
+explanation:
+  correct: "Trattare in modo diverso persone simili in base al gruppo di appartenenza è un problema di equità."
+  wrong:
+    a: "Riguarda la comprensione del sistema."
+    c: "Riguarda l'utilizzabilità per tutte le persone."
+    d: "Riguarda il funzionamento corretto e sicuro."

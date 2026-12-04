@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: pt-br
+scenario: "Os números de cartão em um banco SQL devem permanecer criptografados até mesmo para os DBAs, e a aplicação é quem os descriptografa."
+question: "Qual recurso atende?"
+options:
+  - { id: a, text: "Transparent data encryption" }
+  - { id: b, text: "Dynamic data masking" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "Read scale-out" }
+explanation:
+  correct: "O Always Encrypted mantém os dados criptografados no banco e em trânsito, com as chaves mantidas pelo cliente."
+  wrong:
+    a: "Criptografa os dados em repouso, mas os DBAs ainda veem o texto claro nas consultas."
+    b: "Mascara a saída, mas os dados não são criptografados."
+    d: "Não tem relação com o problema."

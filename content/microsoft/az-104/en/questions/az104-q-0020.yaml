@@ -1,0 +1,31 @@
+id: az104-q-0020
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator must upload 2 TB of files from an on-premises server to Blob Storage with a scriptable command-line tool."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "AzCopy" }
+answer: [d]
+explanation:
+  correct: "AzCopy is a command-line tool for copying data to and from Blob Storage and Azure Files."
+  wrong:
+    a: "Remote access to VMs."
+    b: "Recommendations."
+    c: "Governance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10
+    title: "Get started with AzCopy (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["azcopy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

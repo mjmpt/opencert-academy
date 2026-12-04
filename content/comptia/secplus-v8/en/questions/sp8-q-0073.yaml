@@ -1,0 +1,31 @@
+id: sp8-q-0073
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst needs to know which internal host sent 40 GB to an outside address last night. Full packet captures are not kept."
+question: "Which data source answers this best?"
+options:
+  - { id: a, text: "SNMP traps" }
+  - { id: b, text: "Antivirus logs" }
+  - { id: c, text: "NetFlow or IPFIX records" }
+  - { id: d, text: "Syslog severity counts" }
+answer: [c]
+explanation:
+  correct: "Flow records summarize source, destination, ports and bytes for each conversation, without payloads."
+  wrong:
+    a: "Traps report device state changes."
+    b: "They report malware detections, not traffic volume."
+    d: "Counts do not show conversations."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) (IETF)"
+    checked: 2026-11-25
+    expect: ["IP Flow Information Export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

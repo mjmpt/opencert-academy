@@ -1,0 +1,16 @@
+id: ace-q-0052
+exam: gcp-ace
+lang: es
+scenario: "Las VM sin direcciones IP externas deben descargar actualizaciones del sistema operativo desde internet."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Una IP externa estática en cada VM" }
+  - { id: b, text: "Un balanceador de carga interno" }
+  - { id: c, text: "Cloud DNS" }
+  - { id: d, text: "Cloud NAT en la región de la subred" }
+explanation:
+  correct: "Cloud NAT da acceso saliente a internet a las VM sin IP externas."
+  wrong:
+    a: "Añade exposición a internet."
+    b: "Solo gestiona tráfico interno."
+    c: "Es para la resolución de nombres."

@@ -1,0 +1,16 @@
+id: az900-q-0118
+exam: az-900
+lang: id
+scenario: "Seorang admin memerlukan akun penyimpanan umum untuk blobs, files, queues, dan tables dengan semua opsi redundansi."
+question: "Jenis akun manakah yang direkomendasikan?"
+options:
+  - { id: a, text: "Standard general-purpose v2" }
+  - { id: b, text: "Premium page blobs" }
+  - { id: c, text: "Premium file shares" }
+  - { id: d, text: "Premium block blobs" }
+explanation:
+  correct: "Standard general-purpose v2 mendukung semua layanan penyimpanan inti dan merupakan pilihan umum."
+  wrong:
+    b: "Hanya page blobs."
+    c: "Hanya files."
+    d: "Hanya block blobs."

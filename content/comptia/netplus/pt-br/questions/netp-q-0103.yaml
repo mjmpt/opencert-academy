@@ -1,0 +1,16 @@
+id: netp-q-0103
+exam: netplus
+lang: pt-br
+scenario: "Os usuários conseguem alcançar os servidores pelo endereço IP, mas não pelo nome."
+question: "Qual serviço deve ser investigado?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "DNS" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "Falhas de resolução de nomes com conectividade IP funcionando apontam para o DNS."
+  wrong:
+    a: "Os endereços estão funcionando."
+    c: "Trata de horário."
+    d: "Trata de monitoramento."

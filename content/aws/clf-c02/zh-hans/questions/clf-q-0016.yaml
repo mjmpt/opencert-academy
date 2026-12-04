@@ -1,0 +1,16 @@
+id: clf-q-0016
+exam: clf-c02
+lang: zh-hans
+scenario: "一个生产 S3 存储桶在周六被删除。安全团队需要知道是哪个身份执行了该调用以及来自哪个 IP 地址。"
+question: "哪项 AWS 服务会记录这些信息？"
+options:
+  - { id: a, text: "Amazon CloudWatch 指标" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "CloudTrail 会记录 API 调用及其身份、时间、源 IP 和参数，这正是调查删除操作所需的信息。"
+  wrong:
+    a: "CloudWatch 指标衡量性能，而不是记录谁调用了 API。"
+    b: "AWS Config 记录资源配置历史记录和规则合规性。"
+    d: "Inspector 用于扫描软件漏洞。"

@@ -1,0 +1,16 @@
+id: sc200-q-0043
+exam: sc-200
+lang: fr
+scenario: "Un incident portant l'étiquette \"Attack Disruption\" indique qu'un appareil a été confiné automatiquement. L'investigation confirme que l'appareil était sain et qu'il s'agissait d'un faux positif."
+question: "Que doit faire l'analyste ?"
+options:
+  - { id: a, text: "Laisser l'appareil confiné indéfiniment" }
+  - { id: b, text: "Réinstaller l'image de l'appareil" }
+  - { id: c, text: "Libérer l'appareil du confinement et classer l'incident comme faux positif" }
+  - { id: d, text: "Supprimer l'incident" }
+explanation:
+  correct: "Les analystes peuvent annuler les actions de perturbation, par exemple libérer un appareil confiné, et classer l'incident pour améliorer l'affinage."
+  wrong:
+    a: "Bloque le travail de l'utilisateur."
+    b: "Inutile pour un faux positif confirmé."
+    d: "Fait perdre la trace de l'incident."

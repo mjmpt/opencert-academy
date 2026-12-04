@@ -1,0 +1,31 @@
+id: cc-q-0056
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager denies approving a payment, but the system shows a digital signature with their private key."
+question: "Which property does the signature provide?"
+options:
+  - { id: a, text: "Non-repudiation" }
+  - { id: b, text: "Availability" }
+  - { id: c, text: "Anonymity" }
+  - { id: d, text: "Confidentiality" }
+answer: [a]
+explanation:
+  correct: "A signature tied to one person's key plus a tamper-evident record supports non-repudiation."
+  wrong:
+    b: "About access when needed."
+    c: "The opposite."
+    d: "A signature does not hide content."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/non_repudiation
+    title: "Non-repudiation (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["non-repudiation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: fr
+scenario: "Quand une commande part, un même message doit atteindre en même temps le client par e-mail, un système antifraude en HTTPS et une file d'attente d'analytique."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon SQS seul" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SES seul" }
+explanation:
+  correct: "Amazon SNS publie un message dans une rubrique et en pousse une copie vers tous les abonnés, comme l'e-mail, HTTPS et SQS."
+  wrong:
+    a: "Une file d'attente remet chaque message à un seul consommateur."
+    c: "X-Ray trace les requêtes."
+    d: "SES envoie des e-mails, mais ne diffuse pas vers HTTPS ni vers des files d'attente."

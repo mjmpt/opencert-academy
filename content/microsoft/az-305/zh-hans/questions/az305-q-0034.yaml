@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: zh-hans
+scenario: "出于审计需要，Azure SQL Database 的备份必须保留 10 年。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "保留期为 10 年的时间点还原" }
+  - { id: b, text: "长期保留（LTR）策略" }
+  - { id: c, text: "异地复制" }
+  - { id: d, text: "每周手动导出一次 BACPAC" }
+explanation:
+  correct: "LTR 最长可保留 10 年的每周、每月或每年备份。"
+  wrong:
+    a: "PITR 的保留期仅限于较短的时间窗口。"
+    c: "复制不是备份保留。"
+    d: "手动操作且容易出错。"

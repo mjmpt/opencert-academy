@@ -1,0 +1,16 @@
+id: aif-q-0006
+exam: aif-c01
+lang: fr
+scenario: "Une agence immobilière souhaite estimer le prix de vente de maisons à partir de leur superficie, de leur emplacement et de leur âge."
+question: "Quelle technique de ML convient ?"
+options:
+  - { id: a, text: "Régression" }
+  - { id: b, text: "Classification" }
+  - { id: c, text: "Clustering" }
+  - { id: d, text: "Réduction de dimensionnalité" }
+explanation:
+  correct: "Prédire une valeur numérique continue relève de la régression."
+  wrong:
+    b: "La classification prédit des catégories, pas un nombre continu."
+    c: "Le clustering regroupe des données non étiquetées."
+    d: "Cela réduit le nombre de caractéristiques ; cela ne prédit pas de prix."

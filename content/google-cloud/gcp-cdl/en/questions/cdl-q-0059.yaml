@@ -1,0 +1,31 @@
+id: cdl-q-0059
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "SQL analysts want to predict member churn from data already in BigQuery, without exporting data or learning a new language."
+question: "Which option fits best?"
+options:
+  - { id: a, text: "Cloud Translation API" }
+  - { id: b, text: "Dynamic Workload Scheduler" }
+  - { id: c, text: "Fully custom training code on GPUs" }
+  - { id: d, text: "BigQuery ML" }
+answer: [d]
+explanation:
+  correct: "BigQuery ML lets users create and run ML models with standard SQL inside BigQuery, where the data already lives."
+  wrong:
+    a: "Not a prediction tool for tabular data."
+    b: "It obtains GPU and TPU capacity; it does not build models."
+    c: "Requires ML engineering skills the analysts lack."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/bqml-introduction
+    title: "Introduction to AI and ML in BigQuery (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["BigQuery ML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

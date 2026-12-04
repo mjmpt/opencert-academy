@@ -1,0 +1,31 @@
+id: cysa-q-0022
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scanner reports an outdated OpenSSH version on a Linux server based on its banner. The admin shows the distribution's advisory: the fix was backported and the package is current, but the version string did not change."
+question: "How should the analyst classify the finding?"
+options:
+  - { id: a, text: "True positive" }
+  - { id: b, text: "False negative" }
+  - { id: c, text: "True negative" }
+  - { id: d, text: "False positive" }
+answer: [d]
+explanation:
+  correct: "The scanner reported a vulnerability that does not exist, because it relied on the banner. Document it as a false positive with the evidence."
+  wrong:
+    a: "The flaw is fixed in the installed package."
+    b: "A false negative is a missed real issue."
+    c: "The scanner did report something, so it is not a negative."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["false positive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

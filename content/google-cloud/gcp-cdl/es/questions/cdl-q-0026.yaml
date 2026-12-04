@@ -1,0 +1,16 @@
+id: cdl-q-0026
+exam: gcp-cdl
+lang: es
+scenario: "Un grupo de investigación ejecuta simulaciones nocturnas que pueden reiniciarse si se interrumpen y quiere el menor costo de cómputo."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "VM bajo demanda estándar" }
+  - { id: b, text: "Nodos de un solo inquilino" }
+  - { id: c, text: "Una única VM más grande" }
+  - { id: d, text: "Spot VMs" }
+explanation:
+  correct: "Las Spot VMs usan capacidad sobrante con gran descuento y pueden recuperarse, lo que encaja con trabajo por lotes tolerante a fallos."
+  wrong:
+    a: "Cuestan más que Spot para trabajo interrumpible."
+    b: "Añaden aislamiento y cuestan más."
+    c: "El tamaño no reduce el costo."

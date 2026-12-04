@@ -1,0 +1,16 @@
+id: az900-q-0003
+exam: az-900
+lang: it
+scenario: "Una startup ha bisogno di server per il lancio di un prodotto ma ha poca liquidità. Il responsabile finanziario non vuole un grande acquisto di hardware che rimarrebbe inutilizzato se il lancio fallisse."
+question: "Quale caratteristica del cloud risponde alla preoccupazione del responsabile finanziario?"
+options:
+  - { id: a, text: "Il modello basato sui consumi, che trasforma la spesa in conto capitale anticipata in spesa operativa" }
+  - { id: b, text: "Le coppie di aree geografiche, che dimezzano il costo di un secondo datacenter" }
+  - { id: c, text: "La capacità riservata acquistata con tre anni di anticipo" }
+  - { id: d, text: "Un cloud privato realizzato nell'ufficio della startup" }
+explanation:
+  correct: "Con il modello basato sui consumi si pagano le risorse utilizzate, senza acquisti di hardware anticipati. La spesa diventa una spesa operativa che diminuisce quando l'utilizzo diminuisce."
+  wrong:
+    b: Le coppie di aree geografiche riguardano la resilienza e l'ordine degli aggiornamenti, non l'evitare un acquisto di hardware.
+    c: Un impegno triennale è il tipo di obbligo anticipato che il responsabile finanziario vuole evitare.
+    d: Un cloud privato on-premises richiede l'acquisto di hardware che la startup non può permettersi.

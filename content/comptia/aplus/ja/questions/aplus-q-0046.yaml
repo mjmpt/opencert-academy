@@ -1,0 +1,16 @@
+id: aplus-q-0046
+exam: aplus
+lang: ja
+scenario: "Windows 11 のセットアップで、新しい PC が要件を満たしていないと表示されました。ファームウェアを確認すると、CSM が有効で、ファームウェア TPM がオフになっています。"
+question: "何を変更すべきですか。"
+options:
+  - { id: a, text: "RAM をさらに増設する" }
+  - { id: b, text: "MBR ディスクに変更する" }
+  - { id: c, text: "Secure Boot 対応の UEFI モードを有効にし、TPM をオンにする" }
+  - { id: d, text: "仮想化を無効にする" }
+explanation:
+  correct: "Windows 11 には UEFI、Secure Boot 機能、および TPM 2.0 が必要です。"
+  wrong:
+    a: "表示されている問題ではありません。"
+    b: "逆方向の変更です。"
+    d: "無関係です。"

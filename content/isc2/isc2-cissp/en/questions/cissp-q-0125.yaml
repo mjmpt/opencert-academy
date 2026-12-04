@@ -1,0 +1,31 @@
+id: cissp-q-0125
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A consultant learns that a former client is running an unpatched system exposed to the internet. The client asks the consultant to say nothing so the issue stays out of an upcoming audit."
+question: "Under the ISC2 Code of Ethics, what should guide the consultant first?"
+options:
+  - { id: a, text: "Loyalty to the client who pays the fees" }
+  - { id: b, text: "Advancing the profession by publishing the flaw" }
+  - { id: c, text: "Protecting society, the common good and the infrastructure" }
+  - { id: d, text: "Avoiding any action that could cost future business" }
+answer: [c]
+explanation:
+  correct: "The first canon is to protect society, the common good, necessary public trust and confidence, and the infrastructure. Conflicts between canons are resolved in their order."
+  wrong:
+    a: "The canons put society first, not the client."
+    b: "Public disclosure is not the first duty here."
+    d: "Commercial interest is not a canon."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-11-26
+    expect: ["code of ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

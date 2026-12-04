@@ -1,0 +1,31 @@
+id: cissp-q-0200
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital will connect its network to a laboratory partner so test orders and results flow between the two systems. The network teams already agreed on the firewall rules by email."
+question: "What should be in place BEFORE the connection goes live?"
+options:
+  - { id: a, text: "Only the firewall change ticket" }
+  - { id: b, text: "A written agreement that defines the data exchanged, security controls, contacts, incident reporting and how the link is ended" }
+  - { id: c, text: "A shared administrator account on both sides" }
+  - { id: d, text: "A press release announcing the partnership" }
+answer: [b]
+explanation:
+  correct: "Third-party connections need a formal agreement (for example an interconnection security agreement or a memorandum of understanding) that sets each side's duties for protecting the exchange, reporting incidents and disconnecting."
+  wrong:
+    a: "A technical record does not set responsibilities between organizations."
+    c: "Unaccountable and against least privilege."
+    d: "Says nothing about security obligations."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/47/r1/final
+    title: "SP 800-47 Rev. 1, Managing the Security of Information Exchanges (NIST)"
+    checked: 2026-12-02
+    expect: ["information exchange"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

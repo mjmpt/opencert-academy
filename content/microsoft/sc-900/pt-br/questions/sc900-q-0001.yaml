@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: pt-br
+scenario: "Uma empresa leva o e-mail para o Microsoft 365, um serviço SaaS."
+question: "No modelo de responsabilidade compartilhada, qual responsabilidade fica sempre com o cliente?"
+options:
+  - { id: a, text: "Segurança física do datacenter" }
+  - { id: b, text: "Aplicar patches no sistema operacional dos servidores de e-mail" }
+  - { id: c, text: "Contas, identidades e os dados que elas guardam" }
+  - { id: d, text: "Rede física" }
+explanation:
+  correct: "Em todo modelo de serviço o cliente continua responsável por informações e dados, dispositivos, contas e identidades."
+  wrong:
+    a: "Sempre do provedor."
+    b: "No SaaS isso é do provedor."
+    d: "Sempre do provedor."

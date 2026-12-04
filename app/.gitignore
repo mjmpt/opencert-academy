@@ -1,0 +1,7 @@
+var/
+dist/
+*.exe
+*.db
+*.db-wal
+*.db-shm
+oca.env

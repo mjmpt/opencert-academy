@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: zh-hans
+scenario: "检测规则需要按小时统计高容量网络日志的计数，但每次直接查询原始冗长表既缓慢又昂贵。"
+question: "团队应该使用什么？"
+options:
+  - { id: a, text: "更大的工作区" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "按计划将数据聚合到汇总表中的汇总规则" }
+  - { id: d, text: "书签" }
+explanation:
+  correct: "汇总规则按计划将数据聚合到自定义 _CL 表中，供查询和规则以低成本使用。"
+  wrong:
+    a: "工作区并没有针对此类场景的规格区分。"
+    b: "Livestream 用于搜寻期间的实时通知。"
+    d: "书签用于保存单条或少量结果。"

@@ -1,0 +1,16 @@
+id: saa-q-0041
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise exécute du calcul stable 24 h/24 et 7 j/7 et prévoit d'en déplacer une partie d'EC2 vers Fargate et Lambda l'année prochaine."
+question: "Quel engagement offre des économies avec cette flexibilité ?"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "Instances réservées standard" }
+  - { id: d, text: "Instances Spot" }
+explanation:
+  correct: "Les Compute Savings Plans s'appliquent à toutes les familles d'instances EC2, aux Régions, à Fargate et à Lambda."
+  wrong:
+    b: "Limité à une seule famille d'instances dans une seule Région."
+    c: "Lié aux attributs d'instance EC2."
+    d: "Ce n'est pas un engagement et elles peuvent être interrompues."

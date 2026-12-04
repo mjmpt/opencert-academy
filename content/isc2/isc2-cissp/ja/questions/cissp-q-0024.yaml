@@ -1,0 +1,16 @@
+id: cissp-q-0024
+exam: isc2-cissp
+lang: ja
+scenario: "ある企業では、全従業員向けの意識向上（awareness）、特定役割向けの訓練（training）、専門家向けの教育（education）を区別しています。"
+question: "訓練（training）に該当する活動はどれですか？"
+options:
+  - { id: a, text: "ロビーに掲示した共連れ防止のポスター" }
+  - { id: b, text: "開発者向けのセキュアコーディング講座" }
+  - { id: c, text: "大学でのセキュリティ学位課程" }
+  - { id: d, text: "月刊ニュースレター" }
+explanation:
+  correct: "訓練は役割に応じた具体的スキルを育成します。意識向上は注意を喚起し、教育は深い知識を構築します。"
+  wrong:
+    a: "これは意識向上です。"
+    c: "これは教育です。"
+    d: "これは意識向上です。"

@@ -1,0 +1,16 @@
+id: az900-q-0016
+exam: az-900
+lang: it
+scenario: "Durante una pulizia, un ingegnere ha eliminato la rete virtuale di produzione di un'azienda di pagamenti, causando un'interruzione di due ore. L'azienda vuole bloccare l'eliminazione delle risorse di rete di produzione, pur consentendo modifiche come l'aggiunta di una subnet."
+question: "Cosa dovrebbe applicare l'azienda al resource group della rete di produzione?"
+options:
+  - { id: a, text: "Un blocco di risorse CanNotDelete" }
+  - { id: b, text: "Un blocco di risorse ReadOnly" }
+  - { id: c, text: "Un tag denominato environment=production" }
+  - { id: d, text: "Una raccomandazione di Azure Advisor" }
+explanation:
+  correct: "Un blocco CanNotDelete consente agli utenti autorizzati di leggere e modificare una risorsa ma non di eliminarla. Un blocco su un resource group viene ereditato dalle risorse in esso contenute."
+  wrong:
+    b: ReadOnly blocca anche le modifiche, quindi il team non potrebbe aggiungere una subnet.
+    c: Un tag è un'etichetta per l'organizzazione e il reporting. Non blocca nulla.
+    d: "Advisor fornisce raccomandazioni. Non impedisce l'eliminazione."

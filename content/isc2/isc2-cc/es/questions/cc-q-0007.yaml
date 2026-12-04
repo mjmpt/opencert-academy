@@ -1,0 +1,16 @@
+id: cc-q-0007
+exam: isc2-cc
+lang: es
+scenario: "Un documento dice: \"Las contraseñas de las cuentas de la empresa deben tener al menos 15 caracteres y todas las cuentas deben usar MFA mediante una aplicación de autenticación.\""
+question: "¿Qué tipo de documento es más probable que sea?"
+options:
+  - { id: a, text: "Un estándar" }
+  - { id: b, text: "Una guía" }
+  - { id: c, text: "Un procedimiento" }
+  - { id: d, text: "Una regulación" }
+explanation:
+  correct: "Un estándar fija requisitos específicos, medibles y obligatorios que respaldan una política."
+  wrong:
+    b: "Las guías son recomendaciones; este texto dice \"deben\"."
+    c: "Un procedimiento da instrucciones paso a paso."
+    d: "Las regulaciones provienen del gobierno, no de la empresa."

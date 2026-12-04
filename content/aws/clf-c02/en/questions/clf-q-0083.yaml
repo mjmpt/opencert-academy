@@ -1,0 +1,31 @@
+id: clf-q-0083
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A startup needs 24x7 technical support from AWS engineers for its production workload but does not need a technical account manager. It wants the lowest current plan that fits."
+question: "Which support plan should it choose?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+answer: [b]
+explanation:
+  correct: "Business Support+ is the current plan that adds 24x7 technical support with access to AWS engineers. A designated TAM starts with Enterprise Support."
+  wrong:
+    a: "Basic does not include technical support cases."
+    c: "Includes a TAM, which is more than needed."
+    d: "The highest tier, far more than needed."
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: "AWS Support plans (AWS Support User Guide)"
+    checked: 2026-11-24
+    expect: ["basic aws business support+ aws enterprise support aws unified operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

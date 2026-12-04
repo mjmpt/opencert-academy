@@ -1,0 +1,31 @@
+id: ccsp-q-0121
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every team builds its own VM images by hand. Audits find different settings, extra services and missing agents."
+question: "Which practice gives consistent, secure builds?"
+options:
+  - { id: a, text: "Let each team keep its own process" }
+  - { id: b, text: "Use the provider's default images without changes" }
+  - { id: c, text: "Hardened golden images built from a benchmark, versioned and rebuilt regularly" }
+  - { id: d, text: "Disable the security agents to save CPU" }
+answer: [c]
+explanation:
+  correct: "Golden images built from a hardening benchmark such as CIS give every deployment the same secure baseline."
+  wrong:
+    a: "Causes the drift found."
+    b: "Defaults are not hardened to company policy."
+    d: "Removes visibility."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

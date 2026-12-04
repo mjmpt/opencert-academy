@@ -1,0 +1,31 @@
+id: sc900-q-0049
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company uses a SaaS email service."
+question: "Which responsibility always stays with the customer?"
+options:
+  - { id: a, text: "Physical datacenter security" }
+  - { id: b, text: "Accounts, identities and the data stored in the service" }
+  - { id: c, text: "Patching the email servers" }
+  - { id: d, text: "Network controls in the provider's datacenter" }
+answer: [b]
+explanation:
+  correct: "Customers always own information, devices and identities."
+  wrong:
+    a: "Provider responsibility."
+    c: "Provider responsibility in SaaS."
+    d: "Provider responsibility."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0042
+exam: netplus
+lang: pt-br
+scenario: "Dois roteadores compartilham um endereço IP virtual, para que os hosts mantenham o mesmo gateway padrão se um dos roteadores falhar."
+question: "Qual tecnologia é esta?"
+options:
+  - { id: a, text: "NAT" }
+  - { id: b, text: "STP" }
+  - { id: c, text: "Um protocolo de redundância de primeiro salto, como o VRRP" }
+  - { id: d, text: "Relay DHCP" }
+explanation:
+  correct: "O VRRP e protocolos semelhantes oferecem um endereço de gateway virtual compartilhado, com failover automático."
+  wrong:
+    a: "Tradução de endereços."
+    b: "Prevenção de laços na camada 2."
+    d: "Encaminha requisições DHCP."

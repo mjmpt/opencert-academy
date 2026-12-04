@@ -1,0 +1,16 @@
+id: netp-q-0040
+exam: netplus
+lang: es
+scenario: "Dos empresas intercambian rutas entre sus propios sistemas autónomos en internet."
+question: "¿Qué protocolo se usa?"
+options:
+  - { id: a, text: "RIP" }
+  - { id: b, text: "OSPF" }
+  - { id: c, text: "EIGRP" }
+  - { id: d, text: "BGP" }
+explanation:
+  correct: "BGP es el protocolo de pasarela exterior que intercambia rutas entre sistemas autónomos."
+  wrong:
+    a: "Es para redes internas pequeñas."
+    b: "Es un protocolo de pasarela interior."
+    c: "Es un protocolo interior."

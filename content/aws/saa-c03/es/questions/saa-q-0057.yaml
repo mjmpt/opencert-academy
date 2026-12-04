@@ -1,0 +1,16 @@
+id: saa-q-0057
+exam: saa-c03
+lang: es
+scenario: "Una base de datos RDS de producción debe hacer conmutación por error automáticamente si falla su zona de disponibilidad."
+question: "¿Qué debe activarse?"
+options:
+  - { id: a, text: "Despliegue Multi-AZ" }
+  - { id: b, text: "Una réplica de lectura en la misma zona de disponibilidad" }
+  - { id: c, text: "Un tamaño de instancia mayor" }
+  - { id: d, text: "Solo instantáneas manuales" }
+explanation:
+  correct: "Multi-AZ mantiene un nodo en espera en otra zona de disponibilidad con conmutación automática."
+  wrong:
+    b: "Mismo dominio de fallo."
+    c: "No es resiliencia."
+    d: "Recuperación lenta."

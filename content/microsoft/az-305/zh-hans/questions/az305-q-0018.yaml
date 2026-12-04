@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: zh-hans
+scenario: "一个开发数据库每天只使用几个小时，闲置时成本应接近于零。"
+question: "哪个计算层级适合？"
+options:
+  - { id: a, text: "预配的业务关键" }
+  - { id: b, text: "设置了最大 vCore 数的预配常规用途" }
+  - { id: c, text: "持续运行的虚拟机上的 SQL Server" }
+  - { id: d, text: "带自动暂停的无服务器计算层级" }
+explanation:
+  correct: "无服务器层级会根据需求扩展计算资源，并可自动暂停，暂停期间只对存储计费。"
+  wrong:
+    a: "始终计费，成本高。"
+    b: "始终计费。"
+    c: "始终计费。"

@@ -1,0 +1,19 @@
+id: aif-q-0072
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某模型风险管理团队需要一个集中位置，用于记录模型的预期用途、风险评级、训练详情、评估结果以及审批记录。
+question: >
+  哪项 AWS 功能最合适？
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink" }
+  - { id: c, text: "Amazon Bedrock Provisioned Throughput" }
+  - { id: d, text: "Amazon SageMaker Model Cards" }
+explanation:
+  correct: >
+    Amazon SageMaker Model Cards 可在一个集中位置统一记录模型的预期用途、训练细节、评估结果、风险评级和审批信息。
+  wrong:
+    a: "Amazon Macie 用于发现和保护 Amazon S3 中的敏感数据。"
+    b: "AWS PrivateLink 用于提供私有网络连接。"
+    c: "Provisioned Throughput 用于购买模型预置吞吐容量。"

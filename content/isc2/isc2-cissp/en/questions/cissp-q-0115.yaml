@@ -1,0 +1,31 @@
+id: cissp-q-0115
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team releases every two weeks; security reviews happen once a year."
+question: "What is the BEST improvement?"
+options:
+  - { id: a, text: "Integrate automated security tests and security stories into each sprint and the pipeline" }
+  - { id: b, text: "Slow releases to once a year" }
+  - { id: c, text: "Remove security reviews" }
+  - { id: d, text: "Only test after breaches" }
+answer: [a]
+explanation:
+  correct: "DevSecOps puts security checks into every iteration and the build pipeline."
+  wrong:
+    b: "Hurts the business."
+    c: "Increases risk."
+    d: "Reactive."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/devsecops
+    title: "DevSecOps (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["devsecops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

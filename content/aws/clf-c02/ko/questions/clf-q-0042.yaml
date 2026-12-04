@@ -1,0 +1,16 @@
+id: clf-q-0042
+exam: clf-c02
+lang: ko
+scenario: "분석가들은 데이터베이스에 적재하거나 서버를 관리하지 않고, Amazon S3에 이미 있는 CSV와 Parquet 파일에 SQL 쿼리를 실행하려고 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon Redshift" }
+  - { id: b, text: "Amazon Kinesis" }
+  - { id: c, text: "Amazon Athena" }
+  - { id: d, text: "Amazon RDS" }
+explanation:
+  correct: "Athena는 S3의 데이터에 표준 SQL을 직접 실행합니다. 서버리스이며, 쿼리당 요금을 냅니다."
+  wrong:
+    a: "Redshift는 데이터 웨어하우스이며, 보통 데이터를 먼저 적재해야 합니다."
+    b: "Kinesis는 스트리밍 데이터를 수집하고 처리합니다."
+    d: "RDS는 관계형 데이터베이스이며, 데이터를 그 안에 적재해야 합니다."

@@ -1,0 +1,16 @@
+id: cissp-q-0058
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一次 SQL 注入攻击针对某个网页表单。"
+question: "该攻击作用于 OSI 模型的哪一层？"
+options:
+  - { id: a, text: "第 2 层" }
+  - { id: b, text: "第 3 层" }
+  - { id: c, text: "第 7 层" }
+  - { id: d, text: "第 4 层" }
+explanation:
+  correct: "注入攻击针对的是应用层。"
+  wrong:
+    a: "数据链路层攻击包括 ARP 欺骗。"
+    b: "网络层攻击包括 IP 欺骗。"
+    d: "传输层攻击包括 SYN 洪泛。"

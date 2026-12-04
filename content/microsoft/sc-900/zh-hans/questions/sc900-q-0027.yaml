@@ -1,0 +1,16 @@
+id: sc900-q-0027
+exam: sc-900
+lang: zh-hans
+scenario: "在 Microsoft Sentinel 中，一位分析师希望构建一个工作流，每当创建高严重性网络钓鱼事件时，就通知网络团队并阻止用户。"
+question: "应该构建什么？"
+options:
+  - { id: a, text: "基于 Azure Logic Apps 的剧本（Playbook），由自动化规则触发" }
+  - { id: b, text: "工作簿（Workbook）" }
+  - { id: c, text: "数据连接器" }
+  - { id: d, text: "敏感度标签" }
+explanation:
+  correct: "Sentinel 剧本是 Logic Apps 工作流，自动化规则可以在创建事件时运行它们。"
+  wrong:
+    b: "工作簿是仪表板。"
+    c: "连接器用于引入数据。"
+    d: "属于 Purview 分类。"

@@ -1,0 +1,31 @@
+id: sp8-q-0038
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company has 30 cloud accounts and wants continuous detection of misconfigurations such as public storage and disabled logging."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Cloud security posture management (CSPM)" }
+  - { id: b, text: "IP address management (IPAM)" }
+  - { id: c, text: "Packet analyzer" }
+  - { id: d, text: "Static code analysis" }
+answer: [a]
+explanation:
+  correct: "CSPM continuously checks cloud configurations against benchmarks and policies."
+  wrong:
+    b: "IPAM tracks address assignments."
+    c: "It inspects traffic, not cloud settings."
+    d: "It reviews code, not live accounts."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management
+    title: "Cloud security posture management (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["posture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

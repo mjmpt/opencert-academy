@@ -1,0 +1,31 @@
+id: ccsp-q-0036
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company fears that a foreign authority could compel its SaaS provider to disclose stored data."
+question: "Which technical measure reduces the practical impact most?"
+options:
+  - { id: a, text: "Longer retention" }
+  - { id: b, text: "Customer-held encryption keys outside the provider" }
+  - { id: c, text: "A larger SLA credit" }
+  - { id: d, text: "More provider certifications" }
+answer: [b]
+explanation:
+  correct: "Data disclosed without the customer's keys is unreadable."
+  wrong:
+    a: "Increases exposure."
+    c: "Financial, not protective."
+    d: "Do not prevent compelled disclosure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

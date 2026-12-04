@@ -1,0 +1,16 @@
+id: clf-q-0012
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司把資料庫運行在 Amazon RDS for PostgreSQL 上。資料庫引擎的新次要版本修正了一個安全性問題。"
+question: "由誰套用引擎修補程式？"
+options:
+  - { id: a, text: "公司透過 SSH 連線到資料庫主機來套用" }
+  - { id: b, text: "AWS 在公司所選擇的維護時段內套用" }
+  - { id: c, text: "PostgreSQL 開源社群" }
+  - { id: d, text: "公司從新的快照還原資料庫來套用" }
+explanation:
+  correct: "Amazon RDS 是受管服務。AWS 會在您設定的維護時段內，修補主機、作業系統與資料庫引擎。"
+  wrong:
+    a: "RDS 不提供您對資料庫主機的 SSH 存取權。"
+    c: "社群會發布 PostgreSQL 版本，但不會營運您的 RDS 執行個體。"
+    d: "還原快照並不會改變引擎版本。"

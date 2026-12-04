@@ -1,0 +1,16 @@
+id: netp-q-0091
+exam: netplus
+lang: es
+scenario: "Los puertos de pared deben dar acceso a la red solo después de que el dispositivo se autentique contra RADIUS."
+question: "¿Qué tecnología encaja?"
+options:
+  - { id: a, text: "Espejo de puertos" }
+  - { id: b, text: "DHCP snooping" }
+  - { id: c, text: "IEEE 802.1X" }
+  - { id: d, text: "Spanning tree" }
+explanation:
+  correct: "El control de acceso por puerto 802.1X bloquea el puerto hasta que el suplicante se autentica."
+  wrong:
+    a: "Copia el tráfico."
+    b: "Detiene los DHCP no autorizados."
+    d: "Es prevención de bucles."

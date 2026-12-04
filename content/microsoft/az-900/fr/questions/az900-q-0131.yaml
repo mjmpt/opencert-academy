@@ -1,0 +1,16 @@
+id: az900-q-0131
+exam: az-900
+lang: fr
+scenario: "Les connexions provenant de l'extérieur du réseau de bureau doivent exiger l'authentification multifacteur (MFA), mais pas celles provenant de l'intérieur."
+question: "Quelle fonctionnalité prend cette décision ?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Accès conditionnel" }
+  - { id: d, text: "Pare-feu de stockage" }
+explanation:
+  correct: "L'accès conditionnel utilise des signaux tels que l'emplacement pour exiger la MFA ou bloquer l'accès."
+  wrong:
+    a: "Gère les ressources."
+    b: "État des ressources."
+    d: "Protège le stockage."

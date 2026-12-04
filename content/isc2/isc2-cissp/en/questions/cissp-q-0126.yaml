@@ -1,0 +1,31 @@
+id: cissp-q-0126
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payments platform signs every transfer instruction with the sender's private key so that the sender cannot later claim they never sent it."
+question: "Which security property does this mainly provide?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Nonrepudiation" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Anonymity" }
+answer: [b]
+explanation:
+  correct: "A digital signature with a private key held only by the sender gives proof of origin that the sender cannot credibly deny."
+  wrong:
+    a: "Signing does not hide the content."
+    c: "Unrelated to signatures."
+    d: "The opposite: the sender is bound to the message."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/non_repudiation
+    title: "Non-repudiation, glossary (NIST CSRC)"
+    checked: 2026-11-26
+    expect: ["non-repudiation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

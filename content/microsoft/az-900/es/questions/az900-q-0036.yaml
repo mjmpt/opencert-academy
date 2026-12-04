@@ -1,0 +1,24 @@
+id: az900-q-0036
+exam: az-900
+lang: es
+scenario: >
+  Una directora financiera debe presentar a la dirección el presupuesto de TI del año
+  que viene. Con servidores físicos, las averías inesperadas y las compras de
+  urgencia hacían difícil prever el gasto. En Azure, piensa estimar los costes con la
+  calculadora de precios y seguirlos con presupuestos.
+question: >
+  ¿En qué ventaja de la nube se apoya?
+options:
+  - { id: a, text: "Previsibilidad de los costes" }
+  - { id: b, text: "Elasticidad" }
+  - { id: c, text: "Distribución geográfica" }
+  - { id: d, text: "Administración en la nube" }
+explanation:
+  correct: >
+    La previsibilidad en la nube tiene dos caras: rendimiento y coste. La
+    previsibilidad de los costes significa poder prever el gasto con herramientas
+    como la calculadora de precios y seguirlo con Cost Management y presupuestos.
+  wrong:
+    b: "La elasticidad es el escalado automático según la demanda. Cambia la capacidad, no la capacidad de prever un presupuesto."
+    c: "La distribución geográfica trata de ejecutar en varias regiones cerca de los usuarios."
+    d: "La administración en la nube trata de las herramientas para trabajar con los recursos, como el portal y la CLI."

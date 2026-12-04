@@ -1,0 +1,31 @@
+id: aplus-q-0083
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Calls break up every afternoon. pathping shows packet loss starting at the ISP edge."
+question: "What should happen next?"
+options:
+  - { id: a, text: "Replace all PCs" }
+  - { id: b, text: "Open a case with the ISP with the pathping evidence and apply QoS for voice" }
+  - { id: c, text: "Change the Wi-Fi password" }
+  - { id: d, text: "Reinstall the softphone app" }
+answer: [b]
+explanation:
+  correct: "Locate where loss starts and escalate to the owner of that segment."
+  wrong:
+    a: "Not related."
+    c: "Unrelated."
+    d: "Loss is in the ISP network."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/pathping
+    title: "pathping (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["pathping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

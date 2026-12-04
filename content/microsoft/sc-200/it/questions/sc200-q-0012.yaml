@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: it
+scenario: "Il CISO desidera un dashboard che mostri gli accessi non riusciti per paese e il conteggio degli incidenti per gravità negli ultimi 30 giorni in Sentinel."
+question: "Che cosa deve creare l'analista?"
+options:
+  - { id: a, text: "Una regola di automazione" }
+  - { id: b, text: "Un playbook" }
+  - { id: c, text: "Una watchlist" }
+  - { id: d, text: "Un workbook, partendo da un modello se disponibile e adatto" }
+explanation:
+  correct: "I workbook visualizzano i dati di Sentinel tramite query e grafici, e i modelli forniscono dashboard pronti all'uso."
+  wrong:
+    a: "Automatizza la gestione degli incidenti."
+    b: "Esegue azioni."
+    c: "Archivia dati di riferimento."

@@ -1,0 +1,31 @@
+id: jn-q-0007
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router learns three routes to 10.1.0.0/16 from different protocols."
+question: "Which routes are installed in the forwarding table?"
+options:
+  - { id: a, text: "Only the active route" }
+  - { id: b, text: "All three routes" }
+  - { id: c, text: "The route with the highest preference value" }
+  - { id: d, text: "None until an export policy is applied" }
+answer: [a]
+explanation:
+  correct: "The Routing Engine selects the active route and installs only active routes in the forwarding table used by the PFE."
+  wrong:
+    b: "Only active routes go to the forwarding table."
+    c: "Lower preference wins."
+    d: "Forwarding does not depend on export policy."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-routing-forwarding-table-overview.html
+    title: "Routing and forwarding tables overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["forwarding table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

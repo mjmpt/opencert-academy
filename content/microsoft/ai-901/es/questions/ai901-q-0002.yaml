@@ -1,0 +1,16 @@
+id: ai901-q-0002
+exam: ai-901
+lang: es
+scenario: "El chatbot de un ayuntamiento avisa a los vecinos, al inicio de cada conversación, de que hablan con una IA y explica qué datos usa."
+question: "¿Qué principio apoya esto?"
+options:
+  - { id: a, text: "Responsabilidad" }
+  - { id: b, text: "Privacidad y protección" }
+  - { id: c, text: "Transparencia" }
+  - { id: d, text: "Equidad" }
+explanation:
+  correct: "Transparencia significa que las personas entienden que se usa IA, qué hace y cuáles son sus límites."
+  wrong:
+    a: "La responsabilidad trata de quién responde por los resultados."
+    b: "La protección de datos está relacionada, pero explicar cómo funciona el sistema es transparencia."
+    d: "La equidad trata del trato igual."

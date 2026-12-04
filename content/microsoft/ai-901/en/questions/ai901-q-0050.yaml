@@ -1,0 +1,31 @@
+id: ai901-q-0050
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A museum kiosk should answer spoken questions quickly with natural turn-taking."
+question: "Which option fits best?"
+options:
+  - { id: a, text: "OCR on photos of visitors" }
+  - { id: b, text: "Image generation model" }
+  - { id: c, text: "An audio-capable multimodal model deployed in Foundry" }
+  - { id: d, text: "Key phrase extraction" }
+answer: [c]
+explanation:
+  correct: "Audio-capable models accept spoken prompts directly and reduce latency."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    d: "Text only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+    title: "What is the Speech service? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["speech"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

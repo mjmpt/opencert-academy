@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: zh-hant
+scenario: "另一家公司遭受勒索軟體攻擊後，董事會要求任何人，包括已遭入侵的管理員，都不能在未經第二個人核准的情況下刪除備份。"
+question: "您應該建議什麼方案？"
+options:
+  - { id: a, text: "使用 LRS 的儲存帳戶進行備份" }
+  - { id: b, text: "為節省成本而停用軟刪除" }
+  - { id: c, text: "增加備份頻率" }
+  - { id: d, text: "搭配 Resource Guard 的多使用者授權，並加上軟刪除與不可變保存庫" }
+explanation:
+  correct: "Resource Guard 會要求另一個租用戶或團隊核准關鍵作業；軟刪除與不可變性則保護復原點。"
+  wrong:
+    a: "這無法防止刪除。"
+    b: "這會移除保護功能。"
+    c: "這無法阻止刪除。"

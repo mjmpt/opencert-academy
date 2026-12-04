@@ -1,0 +1,16 @@
+id: az900-q-0113
+exam: az-900
+lang: ko
+scenario: "웹 프런트 엔드는 백그라운드 작업자가 완료될 때까지 기다리지 않고 주문 작업을 전달해야 합니다."
+question: "어떤 스토리지 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Azure Disks" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "아카이브 계층 블롭" }
+explanation:
+  correct: "큐 스토리지(Queue Storage)는 컴포넌트들이 비동기적으로 작업할 수 있도록 메시지를 보관합니다."
+  wrong:
+    a: "VM용 블록 스토리지입니다."
+    b: "파일 공유용입니다."
+    d: "오프라인 스토리지입니다."

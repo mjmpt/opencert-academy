@@ -1,0 +1,16 @@
+id: cissp-q-0162
+exam: isc2-cissp
+lang: ja
+scenario: "監査人は、ある1日だけでなく、12か月の期間にわたるクラウド事業者の統制について保証を得たいと考えています。"
+question: "どのレポートを依頼すべきですか。"
+options:
+  - { id: a, text: "SOC 2 Type II レポート" }
+  - { id: b, text: "SOC 2 Type I レポート" }
+  - { id: c, text: "SOC 1 Type I レポート" }
+  - { id: d, text: "事業者のマーケティング用ホワイトペーパー" }
+explanation:
+  correct: "Type II レポートは、一定期間にわたる統制の運用の有効性を検証します。Type I は、ある時点の設計を記述します。"
+  wrong:
+    b: "ある時点のみを対象としています。"
+    c: "ある時点における財務統制を対象としています。"
+    d: "独立した保証ではありません。"

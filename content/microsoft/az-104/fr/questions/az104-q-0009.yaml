@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: fr
+scenario: "Une base de données de production doit être protégée contre toute suppression accidentelle, mais les administrateurs doivent toujours pouvoir modifier ses paramètres."
+question: "Quel verrou convient ?"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "Aucun verrou, s'appuyer uniquement sur le rôle Owner" }
+  - { id: d, text: "Une balise nommée \"do-not-delete\"" }
+explanation:
+  correct: "Un verrou CanNotDelete autorise la lecture et les modifications, mais bloque la suppression pour tout le monde tant qu'il n'est pas retiré."
+  wrong:
+    a: "Bloque aussi les modifications."
+    c: "Les propriétaires peuvent quand même supprimer par erreur."
+    d: "Les balises n'empêchent pas la suppression."

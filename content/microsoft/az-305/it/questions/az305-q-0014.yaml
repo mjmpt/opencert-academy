@@ -1,0 +1,16 @@
+id: az305-q-0014
+exam: az-305
+lang: it
+scenario: "Gli utenti ospiti dei partner mantengono l'accesso per molto tempo dopo la fine dei progetti."
+question: "Quale funzione di governance delle identità dovrebbe consigliare?"
+options:
+  - { id: a, text: "Criteri di posizione dell'Accesso condizionale" }
+  - { id: b, text: "Protezione delle password" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Revisioni degli accessi (e gestione delle entitlement con pacchetti di accesso a scadenza)" }
+explanation:
+  correct: "Le revisioni degli accessi permettono ai proprietari di confermare o rimuovere l'accesso con regolarità, e i pacchetti di accesso possono concedere un accesso a tempo."
+  wrong:
+    a: "Controlla l'accesso, non il ciclo di vita dell'accesso."
+    b: "Non pertinente."
+    c: "Governa le risorse, non le identità."

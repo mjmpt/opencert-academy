@@ -1,0 +1,16 @@
+id: ccsp-q-0013
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "共享给分包商的工程图纸必须在下载后依然受到保护，并在合同结束时变为不可读取。"
+question: "哪种技术最为合适？"
+options:
+  - { id: a, text: "仅依赖存储库访问控制" }
+  - { id: b, text: "信息权限管理（IRM）" }
+  - { id: c, text: "全盘加密" }
+  - { id: d, text: "仅部署数据防泄漏（DLP）" }
+explanation:
+  correct: "IRM 对内容提供持续保护，并支持吊销权限与设置过期时间。"
+  wrong:
+    a: "控制止步于下载环节。"
+    c: "仅保护设备本身，而非已共享的文件。"
+    d: "仅监控外发出口，无法吊销已打开的文件。"

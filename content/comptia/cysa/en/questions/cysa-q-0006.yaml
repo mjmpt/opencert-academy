@@ -1,0 +1,31 @@
+id: cysa-q-0006
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "EDR shows a process named scvhost.exe running from a user's AppData folder and starting at every logon through a new registry run key."
+question: "Which two host indicators are present?"
+options:
+  - { id: a, text: "Bandwidth spike and rogue device" }
+  - { id: b, text: "A process disguised with a look-alike name and persistence through a registry change" }
+  - { id: c, text: "Memory overflow and service interruption" }
+  - { id: d, text: "Drive capacity loss and privilege escalation" }
+answer: [b]
+explanation:
+  correct: "The name copies svchost.exe with a typo and runs from a user-writable folder, and the new run key gives persistence at logon. Both are common host indicators."
+  wrong:
+    a: "Neither is shown in the EDR data."
+    c: "No crash or outage is described."
+    d: "Nothing indicates disk growth or new rights."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

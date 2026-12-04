@@ -1,0 +1,17 @@
+id: clf-q-0047
+exam: clf-c02
+lang: ar
+scenario: "لدى شركة استخدام حوسبة مستقر على مدار الساعة. وتتوقع نقل بعض أعباء العمل من EC2 إلى Fargate و Lambda العام المقبل، مع تغيير عائلات المثيلات."
+question: "أي خيار يمنح خصما ويستمر في تغطية هذه التغييرات؟"
+options:
+  - { id: a, text: "Standard Reserved Instances لنوع المثيل الحالي" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+answer: [c]
+explanation:
+  correct: "تنطبق Compute Savings Plans على EC2 بغض النظر عن عائلة المثيل أو الحجم أو المنطقة، كما تنطبق على Fargate و Lambda مقابل التزام لمدة سنة أو ثلاث سنوات."
+  wrong:
+    a: "ترتبط Standard RIs بتهيئة مثيل محددة."
+    b: "يمكن مقاطعة Spot وليست خصما بالتزام للاستخدام المستقر."
+    d: "Dedicated Hosts هي خوادم فيزيائية وليست خصما مرنا."

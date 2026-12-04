@@ -1,0 +1,16 @@
+id: clf-q-0082
+exam: clf-c02
+lang: fr
+scenario: "Avant qu'un projet soit approuvé, un responsable a besoin d'une estimation de coût mensuel pour une architecture qui n'existe pas encore."
+question: "Quel outil convient ?"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost Explorer" }
+  - { id: c, text: "AWS Cost and Usage Report" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Pricing Calculator établit des estimations pour des architectures planifiées, avant la création de la moindre ressource."
+  wrong:
+    b: "Cost Explorer analyse des coûts qui ont déjà été engagés."
+    c: "Données détaillées ligne par ligne de l'usage réel."
+    d: "Recommandations pour des ressources existantes."

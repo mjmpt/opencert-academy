@@ -1,0 +1,16 @@
+id: ccsp-q-0073
+exam: isc2-ccsp
+lang: de
+scenario: "Quartalsergebnisse sind bis zur öffentlichen Bekanntgabe als Confidential klassifiziert. Nach der Bekanntgabe werden die Dateien weiterhin als Confidential behandelt."
+question: "Was fehlt im Klassifizierungsprogramm?"
+options:
+  - { id: a, text: "Ein Überprüfungs- und Herabstufungsprozess, wenn sich die Sensitivität ändert" }
+  - { id: b, text: "Stärkere Verschlüsselung" }
+  - { id: c, text: "Eine längere Aufbewahrungsfrist" }
+  - { id: d, text: "Mehr Klassifizierungsstufen" }
+explanation:
+  correct: "Klassifizierung ist nicht dauerhaft; die Überprüfung von Labels vermeidet Überprotektion von Daten und die damit verbundenen Kosten."
+  wrong:
+    b: "Die Daten sind nicht mehr sensibel."
+    c: "Steht nicht im Zusammenhang mit der Sensitivität."
+    d: "Das Problem ist die Überprüfung, nicht die Anzahl der Stufen."

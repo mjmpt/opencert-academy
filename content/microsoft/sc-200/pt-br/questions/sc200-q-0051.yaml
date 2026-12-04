@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: pt-br
+scenario: "Uma consulta precisa contar as falhas de logon por conta no último dia e mostrar apenas as contas com mais de 50 falhas."
+question: "Qual padrão de KQL se encaixa?"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "summarize count() by agrupa as linhas por conta, e um where em seguida filtra a contagem agregada."
+  wrong:
+    a: "Retorna quaisquer 50 linhas sem contar."
+    c: "Ordena; não conta as falhas."
+    d: "Faz join com dispositivos; não conta."

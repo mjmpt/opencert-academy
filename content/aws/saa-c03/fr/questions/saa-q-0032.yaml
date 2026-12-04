@@ -1,0 +1,16 @@
+id: saa-q-0032
+exam: saa-c03
+lang: fr
+scenario: "Un jeu multijoueur utilise UDP et s'exécute dans deux Régions. Les joueurs ont besoin d'adresses IP statiques et d'un basculement automatique vers la Région saine."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Routage simple Route 53" }
+  - { id: d, text: "Appairage VPC" }
+explanation:
+  correct: "Global Accelerator fournit des adresses IP anycast statiques et achemine le trafic TCP et UDP sur le réseau AWS vers des points de terminaison sains."
+  wrong:
+    a: "CloudFront est destiné à la diffusion et à la mise en cache de contenu HTTP."
+    c: "Aucun basculement basé sur l'intégrité et aucune adresse IP anycast statique."
+    d: "L'appairage relie des VPC, pas des utilisateurs."

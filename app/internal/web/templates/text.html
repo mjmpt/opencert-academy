@@ -1,0 +1,6 @@
+{{define "content"}}
+<article class="narrow prose">
+<h1>{{.Title}}</h1>
+{{range paras .D.body}}<p>{{.}}</p>{{end}}
+</article>
+{{end}}

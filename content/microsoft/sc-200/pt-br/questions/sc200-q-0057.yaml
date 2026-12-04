@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: pt-br
+scenario: "Um caçador de ameaças quer ser notificado assim que novos eventos corresponderem a uma consulta de hunting durante uma investigação ativa, sem criar uma regra."
+question: "Qual recurso se encaixa?"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "Uma regra de resumo" }
+  - { id: c, text: "Uma pasta de trabalho" }
+  - { id: d, text: "Tarefa KQL do data lake" }
+explanation:
+  correct: "O livestream executa uma consulta de hunting continuamente e notifica sobre novas correspondências durante uma investigação."
+  wrong:
+    b: "Agrega dados em uma programação."
+    c: "Visualiza dados."
+    d: "Tarefas em lote sobre o data lake."

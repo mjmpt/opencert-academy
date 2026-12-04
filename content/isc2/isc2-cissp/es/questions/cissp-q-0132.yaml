@@ -1,0 +1,16 @@
+id: cissp-q-0132
+exam: isc2-cissp
+lang: es
+scenario: "Un administrador de bases de datos va a ser despedido por mala conducta. La reunión con RR. HH. es a las 10:00."
+question: "¿Cuándo deben desactivarse sus accesos?"
+options:
+  - { id: a, text: "Al final de su periodo de preaviso" }
+  - { id: b, text: "El siguiente día laborable" }
+  - { id: c, text: "Después de devolver su credencial" }
+  - { id: d, text: "Durante la reunión o justo antes" }
+explanation:
+  correct: "En un despido no voluntario, el acceso se retira en el momento en que se comunica a la persona, para que no pueda actuar tras conocer la noticia. Después vienen la devolución de la credencial y la entrevista de salida."
+  wrong:
+    a: "Llega demasiado tarde en un despido hostil."
+    b: "Deja una ventana peligrosa."
+    c: "El acceso lógico es el riesgo mayor."

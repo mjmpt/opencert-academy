@@ -1,0 +1,16 @@
+id: ccsp-q-0143
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家零售商计划在门店摄像头上使用基于云的人脸识别技术。"
+question: "在开始处理数据之前应当完成什么？"
+options:
+  - { id: a, text: "仅开展一次渗透测试" }
+  - { id: b, text: "开展一次市场营销活动" }
+  - { id: c, text: "开展数据保护影响评估" }
+  - { id: d, text: "只要提供商拥有认证便无需任何操作" }
+explanation:
+  correct: "GDPR 要求针对可能带来高风险的处理活动（例如大规模生物特征数据处理）开展 DPIA。"
+  wrong:
+    a: "渗透测试无法评估隐私风险。"
+    b: "与此无关。"
+    d: "数据控制者仍须承担相应责任。"

@@ -1,0 +1,16 @@
+id: az104-q-0026
+exam: az-104
+lang: ja
+scenario: "あるチームが JSON 形式で動作する ARM テンプレートを持っており、今後は Bicep で保守したいと考えています。"
+question: "テンプレートを変換するコマンドはどれですか。"
+options:
+  - { id: a, text: "az bicep build" }
+  - { id: b, text: "az deployment group what-if" }
+  - { id: c, text: "az bicep decompile" }
+  - { id: d, text: "az group export" }
+explanation:
+  correct: "デコンパイルは、ARM JSON を出発点となる Bicep ファイルに変換します。"
+  wrong:
+    a: "Bicep を JSON に変換します。"
+    b: "変更内容をプレビューします。"
+    d: "既存のリソースをエクスポートします。"

@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: de
+scenario: "Ein System speichert einen aus jedem Passwort berechneten Wert fester Länge anstelle des Passworts selbst."
+question: "Welche Technik ist das?"
+options:
+  - { id: a, text: "Symmetrische Verschlüsselung" }
+  - { id: b, text: "Asymmetrische Verschlüsselung" }
+  - { id: c, text: "Verbund (Federation)" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "Hashing erzeugt einen unidirektionalen Wert fester Länge; Passwörter werden als gesalzene Hashes gespeichert."
+  wrong:
+    a: "Verschlüsselung kann mit einem Schlüssel rückgängig gemacht werden."
+    b: "Ebenfalls mit dem privaten Schlüssel umkehrbar."
+    c: "Eine Vertrauensstellung zwischen Identitätsanbietern."

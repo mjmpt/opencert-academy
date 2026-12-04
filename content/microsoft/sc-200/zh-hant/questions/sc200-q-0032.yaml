@@ -1,0 +1,16 @@
+id: sc200-q-0032
+exam: sc-200
+lang: zh-hant
+scenario: "Microsoft Defender for Identity 針對來自工作站的疑似 DCSync 攻擊發出警示。"
+question: "此警示代表什麼？"
+options:
+  - { id: a, text: "使用者從新的國家/地區登入" }
+  - { id: b, text: "非網域控制站的裝置要求目錄複寫以擷取認證" }
+  - { id: c, text: "一封網路釣魚電子郵件已傳遞" }
+  - { id: d, text: "某個儲存體帳戶被設為公開" }
+explanation:
+  correct: "DCSync 會濫用複寫要求來取得密碼雜湊；Defender for Identity 會監看地端 Active Directory 流量以偵測此行為。"
+  wrong:
+    a: "這屬於雲端登入風險。"
+    c: "屬於電子郵件威脅。"
+    d: "屬於雲端態勢偵測結果。"

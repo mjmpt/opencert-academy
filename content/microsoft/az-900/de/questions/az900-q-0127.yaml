@@ -1,0 +1,17 @@
+id: az900-q-0127
+exam: az-900
+lang: de
+scenario: "Eine aeltere App, die auf eine Azure-VM verschoben wurde, benoetigt Domänenbeitritt, LDAP und Kerberos, aber das Team moechte keine Domaenencontroller betreiben."
+question: "Was sollten sie verwenden?"
+options:
+  - { id: a, text: "Bedingter Zugriff" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+answer: [c]
+explanation:
+  correct: "Entra Domain Services stellt eine verwaltete Domaene mit klassischen AD-Funktionen bereit."
+  wrong:
+    a: "Anmelderichtlinien."
+    b: "Externe Benutzer."
+    d: "Ressourcenberechtigungen."

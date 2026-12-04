@@ -1,0 +1,16 @@
+id: cissp-q-0118
+exam: isc2-cissp
+lang: zh-hans
+scenario: "攻击者通过窃取的代码库令牌修改了构建脚本，流水线随之发布了一个带有后门的版本。"
+question: "哪些控制措施最能防止这种情况？"
+options:
+  - { id: a, text: "更强的 Web 应用防火墙" }
+  - { id: b, text: "在用户笔记本电脑上增加杀毒软件" }
+  - { id: c, text: "延长发布周期" }
+  - { id: d, text: "对代码库启用 MFA 并实施最小权限，对受保护分支进行审查，并对构建进行签名" }
+explanation:
+  correct: "CI/CD 流水线和代码库本身也属于攻击面的一部分（NIST SP 800-204D）。"
+  wrong:
+    a: "攻击发生在构建链中。"
+    b: "这不是攻击路径。"
+    c: "这无法保护流水线。"

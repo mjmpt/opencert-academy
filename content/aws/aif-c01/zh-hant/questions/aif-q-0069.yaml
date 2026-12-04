@@ -1,0 +1,16 @@
+id: aif-q-0069
+exam: aif-c01
+lang: zh-hant
+scenario: "一個聊天機器人必須封鎖投資建議相關的問題，並在回應中遮罩客戶的電話號碼。"
+question: "哪個 AWS 功能提供這些控制？"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails（禁止主題與敏感資訊過濾器）" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Bedrock Guardrails 支援禁止主題，用來封鎖特定主題；也支援敏感資訊過濾器，用來封鎖或遮罩 PII。"
+  wrong:
+    b: "Trusted Advisor 檢查帳戶的最佳實務。"
+    c: "Feature Store 儲存機器學習特徵。"
+    d: "Translate 用來轉換語言。"

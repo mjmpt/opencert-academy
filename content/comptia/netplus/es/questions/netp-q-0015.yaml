@@ -1,0 +1,16 @@
+id: netp-q-0015
+exam: netplus
+lang: es
+scenario: "Un firewall debe permitir la administración remota segura por línea de comandos de servidores Linux."
+question: "¿Qué puerto debe estar abierto?"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+explanation:
+  correct: "SSH usa el puerto TCP 22."
+  wrong:
+    a: "Telnet, con texto sin cifrar."
+    c: "RDP."
+    d: "SNMP."

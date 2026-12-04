@@ -1,0 +1,16 @@
+id: ace-q-0067
+exam: gcp-ace
+lang: es
+scenario: "Un pipeline de CI que se ejecuta fuera de Google Cloud necesita desplegar sin almacenar una clave de cuenta de servicio."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Guardar una clave JSON en las variables del pipeline" }
+  - { id: b, text: "Workload Identity Federation con los tokens de identidad del proveedor de CI" }
+  - { id: c, text: "Usar una cuenta de usuario personal" }
+  - { id: d, text: "Conceder el rol de desplegador a allUsers" }
+explanation:
+  correct: "La federación intercambia tokens externos por credenciales de Google de corta duración."
+  wrong:
+    a: "Es un secreto de larga duración."
+    c: "No es apropiado para la automatización."
+    d: "Es acceso público."

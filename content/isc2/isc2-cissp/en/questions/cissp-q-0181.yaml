@@ -1,0 +1,31 @@
+id: cissp-q-0181
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.15]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Staff will travel to a region with high crime and political unrest for a project."
+question: "Which measure is most appropriate?"
+options:
+  - { id: a, text: "Give them admin rights for offline work" }
+  - { id: b, text: "Cancel all security training for the trip" }
+  - { id: c, text: "Let each traveller decide on their own" }
+  - { id: d, text: "Provide a travel security briefing, loaner devices and an emergency contact plan" }
+answer: [d]
+explanation:
+  correct: "Personnel safety covers travel: briefings, clean devices, check-in procedures and emergency support."
+  wrong:
+    a: "Increases risk."
+    b: "The opposite is needed."
+    c: "No duty of care."
+sources:
+  - url: https://www.cisa.gov/topics/physical-security
+    title: "Physical Security (CISA)"
+    checked: 2026-11-26
+    expect: ["physical security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

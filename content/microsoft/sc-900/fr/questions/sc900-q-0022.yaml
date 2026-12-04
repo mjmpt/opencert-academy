@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: fr
+scenario: "Un site web public doit disposer d'une atténuation renforcée et réglée, de métriques d'attaque et d'un accès au support de réponse rapide lors des attaques volumétriques."
+question: "Que faut-il activer ?"
+options:
+  - { id: a, text: "La protection d'infrastructure de base uniquement" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection (niveau Network Protection ou IP Protection)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "Les niveaux payants de DDoS Protection ajoutent une atténuation réglée, la télémétrie, des alertes et le support de réponse rapide."
+  wrong:
+    a: "Automatique, mais sans protection réglée, sans métriques et sans support."
+    b: "Pour l'accès d'administration à distance."
+    d: "Détection du risque lié aux identités."

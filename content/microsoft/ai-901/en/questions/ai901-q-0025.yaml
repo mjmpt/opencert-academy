@@ -1,0 +1,31 @@
+id: ai901-q-0025
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customers upload a photo of their room and ask which sofa size would fit."
+question: "How should the app handle this?"
+options:
+  - { id: a, text: "Run OCR on the photo" }
+  - { id: b, text: "Send the image and the question together to a vision-capable chat model" }
+  - { id: c, text: "Generate a new image of a sofa" }
+  - { id: d, text: "Use speech to text" }
+answer: [b]
+explanation:
+  correct: "Vision-capable models interpret images in prompts and answer questions about them."
+  wrong:
+    a: "OCR only reads text."
+    c: "Does not answer the question."
+    d: "The input is an image."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/gpt-with-vision
+    title: "Use vision-enabled chat models (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["image"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

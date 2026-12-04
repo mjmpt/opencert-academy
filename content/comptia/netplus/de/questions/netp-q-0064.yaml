@@ -1,0 +1,16 @@
+id: netp-q-0064
+exam: netplus
+lang: de
+scenario: "Techniker müssen sehen, welche Hosts über das WAN die meiste Bandbreite auf welchen Ports nutzen, ohne Nutzdaten aufzuzeichnen."
+question: "Welche Technologie eignet sich dafür?"
+options:
+  - { id: a, text: "Flow-Daten über NetFlow oder IPFIX" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "SNMP-Traps" }
+  - { id: d, text: "Vollständige Paketaufzeichnung" }
+explanation:
+  correct: "Flow-Datensätze fassen Verbindungen mit Adressen, Ports und Byte-Zählern zusammen."
+  wrong:
+    b: "Ereignismeldungen."
+    c: "Warnmeldungen bei Ereignissen."
+    d: "Zeichnet Nutzdaten auf und benötigt mehr Speicherplatz."

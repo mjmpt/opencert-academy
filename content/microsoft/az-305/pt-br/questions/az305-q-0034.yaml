@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: pt-br
+scenario: "Os backups do Azure SQL Database precisam ser mantidos por 10 anos para uma auditoria."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Retenção de restauração pontual (point-in-time) de 10 anos" }
+  - { id: b, text: "Política de retenção de longo prazo (LTR)" }
+  - { id: c, text: "Geo-replicação" }
+  - { id: d, text: "Exportar um BACPAC por semana, manualmente" }
+explanation:
+  correct: "A LTR mantém backups semanais, mensais ou anuais por até 10 anos."
+  wrong:
+    a: "A retenção da restauração pontual tem um prazo curto."
+    c: "A replicação não é retenção de backup."
+    d: "Processo manual e sujeito a erros."

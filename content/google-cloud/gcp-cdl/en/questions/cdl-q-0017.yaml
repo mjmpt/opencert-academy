@@ -1,0 +1,31 @@
+id: cdl-q-0017
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bank replaces hundreds of hand-written fraud rules with a system that learns patterns from past transactions."
+question: "Which technology is this?"
+options:
+  - { id: a, text: "Business intelligence" }
+  - { id: b, text: "Data warehousing" }
+  - { id: c, text: "Rule-based expert system" }
+  - { id: d, text: "Machine learning" }
+answer: [d]
+explanation:
+  correct: "Machine learning learns patterns from data instead of following fixed rules, which is how it replaces or simplifies rule-based systems."
+  wrong:
+    a: "BI reports on data; it does not learn patterns to decide."
+    b: "A warehouse stores data."
+    c: "That is what is being replaced."
+sources:
+  - url: https://cloud.google.com/learn/what-is-artificial-intelligence
+    title: "What is artificial intelligence (AI)? (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["machine learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

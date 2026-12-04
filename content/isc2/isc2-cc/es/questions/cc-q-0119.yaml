@@ -1,0 +1,16 @@
+id: cc-q-0119
+exam: isc2-cc
+lang: es
+scenario: "Los registros de servidores, cortafuegos y sistemas de identidad se recolectan y se correlacionan para generar alertas."
+question: "¿Qué sistema hace esto?"
+options:
+  - { id: a, text: "SIEM" }
+  - { id: b, text: "DLP" }
+  - { id: c, text: "NAC" }
+  - { id: d, text: "CMDB" }
+explanation:
+  correct: "Un SIEM recoge, correlaciona y genera alertas a partir de los datos de registros."
+  wrong:
+    b: "Bloquea datos que salen."
+    c: "Admisión de dispositivos."
+    d: "Registros de activos."

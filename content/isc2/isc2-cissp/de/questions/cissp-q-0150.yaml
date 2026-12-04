@@ -1,0 +1,16 @@
+id: cissp-q-0150
+exam: isc2-cissp
+lang: de
+scenario: "Ein neuer Rechenzentrumsentwurf platziert das Gebäude hinter Bepflanzung und niedrigen Mauern mit einem einzigen gut sichtbaren Eingang sowie guter Beleuchtung entlang der Wege."
+question: "Welchen Ansatz wendet die planende Person an?"
+options:
+  - { id: a, text: "Crime Prevention Through Environmental Design (CPTED)" }
+  - { id: b, text: "TEMPEST-Abschirmung" }
+  - { id: c, text: "Warm- und Kaltgänge" }
+  - { id: d, text: "Fail-Secure-Design" }
+explanation:
+  correct: "CPTED nutzt natürliche Überwachung, natürliche Zutrittskontrolle und territoriale Verstärkung, um Eindringlinge abzuschrecken."
+  wrong:
+    b: "Betrifft elektromagnetische Abstrahlung."
+    c: "Betrifft die Kühlung."
+    d: "Betrifft Türen bei Stromausfall."

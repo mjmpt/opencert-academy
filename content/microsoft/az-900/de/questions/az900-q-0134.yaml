@@ -1,0 +1,16 @@
+id: az900-q-0134
+exam: az-900
+lang: de
+scenario: "Ein Trainer listet die drei Teile einer Azure-Rollenzuweisung auf."
+question: "Welche Zusammenstellung ist korrekt?"
+options:
+  - { id: a, text: "Region, Zone und Rechenzentrum" }
+  - { id: b, text: "Tag, Sperre (Lock) und Richtlinie" }
+  - { id: c, text: "Budget, Warnung und Prognose" }
+  - { id: d, text: "Sicherheitsprinzipal (Security Principal), Rollendefinition und Bereich (Scope)" }
+explanation:
+  correct: "Eine Rollenzuweisung verbindet das Wer (Prinzipal) mit dem Was (Rolle) an welchem Ort (Bereich)."
+  wrong:
+    a: "Physische Infrastruktur."
+    b: "Governance-Tools."
+    c: "Kosten-Tools."

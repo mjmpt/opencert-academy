@@ -1,0 +1,31 @@
+id: ccsp-q-0024
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to systematically find threats per component by category: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege."
+question: "Which method is this?"
+options:
+  - { id: a, text: "DREAD" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "PASTA" }
+  - { id: d, text: "CVSS" }
+answer: [b]
+explanation:
+  correct: "STRIDE categorizes threats for each element and data flow."
+  wrong:
+    a: "A rating model."
+    c: "A seven-stage risk-centric process."
+    d: "Vulnerability scoring."
+sources:
+  - url: https://owasp.org/www-community/Threat_Modeling
+    title: "OWASP Threat Modeling"
+    checked: 2026-11-24
+    expect: ["threat model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

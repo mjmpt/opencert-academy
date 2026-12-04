@@ -1,0 +1,16 @@
+id: sc900-q-0005
+exam: sc-900
+lang: it
+scenario: "I dipendenti di un'azienda partner accedono al sito SharePoint dell'organizzazione con i propri account aziendali, senza nuove credenziali da parte dell'organizzazione."
+question: "Quale concetto rende possibile questo scenario?"
+options:
+  - { id: a, text: "Sincronizzazione della directory" }
+  - { id: b, text: "Sincronizzazione dell'hash della password" }
+  - { id: c, text: "Federazione" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "La federazione stabilisce una relazione di fiducia tra provider di identità, così che gli utenti si autentichino presso il proprio provider."
+  wrong:
+    a: "La sincronizzazione copia gli account; qui non viene copiato nulla."
+    b: "Serve per gli account on-premises dell'organizzazione."
+    d: "Non è un meccanismo di accesso."

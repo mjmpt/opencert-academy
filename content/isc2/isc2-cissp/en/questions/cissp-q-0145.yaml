@@ -1,0 +1,31 @@
+id: cissp-q-0145
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A government agency needs a formal decision by a senior official that the residual risk of a new system is acceptable before it goes live."
+question: "What is this decision called?"
+options:
+  - { id: a, text: "Certification" }
+  - { id: b, text: "Common Criteria evaluation" }
+  - { id: c, text: "Accreditation baseline" }
+  - { id: d, text: "Authorization to operate" }
+answer: [d]
+explanation:
+  correct: "An authorizing official grants an authorization to operate after reviewing the assessment results and the residual risk."
+  wrong:
+    a: "Certification is the technical assessment."
+    b: "Product evaluation, not system approval."
+    c: "Not a formal term for the decision."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/authorization_to_operate
+    title: "Authorization to operate (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["authorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: zh-hans
+scenario: "数据必须能在整个区域中断中幸存，并且应用程序必须能够在中断期间从次要区域读取数据。"
+question: "哪种冗余选项符合要求？"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS 或 RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "不带读取访问的 GRS" }
+explanation:
+  correct: "具有读取访问权限的异地冗余选项会复制到配对区域，并允许从次要区域读取。"
+  wrong:
+    a: "仅限单个区域。"
+    c: "仅限单个数据中心。"
+    d: "在故障转移之前，次要区域不可读取。"

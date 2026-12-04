@@ -1,0 +1,16 @@
+id: sc900-q-0005
+exam: sc-900
+lang: id
+scenario: "Karyawan dari perusahaan mitra masuk ke situs SharePoint Anda menggunakan akun perusahaan mereka sendiri, tanpa kredensial baru dari Anda."
+question: "Konsep manakah yang memungkinkan hal ini?"
+options:
+  - { id: a, text: "Sinkronisasi direktori" }
+  - { id: b, text: "Sinkronisasi hash kata sandi" }
+  - { id: c, text: "Federasi" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "Federasi membangun kepercayaan antara penyedia identitas sehingga pengguna melakukan autentikasi dengan penyedia asal mereka."
+  wrong:
+    a: "Sinkronisasi menyalin akun; dalam kasus ini tidak ada yang disalin."
+    b: "Itu untuk akun lokal (on-premises) Anda sendiri."
+    d: "Bukan mekanisme akses."

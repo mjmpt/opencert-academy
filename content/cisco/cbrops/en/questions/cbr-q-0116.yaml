@@ -1,0 +1,31 @@
+id: cbr-q-0116
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Many internal hosts reach the internet through one public IP. The web server log of an external victim shows only that public IP."
+question: "What does the SOC need to identify the internal host?"
+options:
+  - { id: a, text: "The DNS server logs only" }
+  - { id: b, text: "The host's certificate" }
+  - { id: c, text: "The NAT translation logs with time and port" }
+  - { id: d, text: "The SNMP traps" }
+answer: [c]
+explanation:
+  correct: "NAT hides internal addresses. Translation logs with timestamps and source ports map the public address back to the internal host."
+  wrong:
+    a: "Do not show the translation."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/network_address_translation
+    title: "Network address translation (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["network address translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

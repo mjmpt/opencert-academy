@@ -1,0 +1,31 @@
+id: dva-q-0013
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function processes an SQS queue in batches of 10. When one message fails, the other nine are processed again."
+question: "What should the developer enable?"
+options:
+  - { id: a, text: "Partial batch responses with ReportBatchItemFailures" }
+  - { id: b, text: "A larger batch size" }
+  - { id: c, text: "FIFO queue ordering" }
+  - { id: d, text: "Long polling" }
+answer: [a]
+explanation:
+  correct: "With ReportBatchItemFailures, the function returns only the failed message IDs, so successful messages are deleted and not retried."
+  wrong:
+    b: "More messages would be retried on each failure."
+    c: "Ordering does not stop whole-batch retries."
+    d: "Affects receive behavior, not retries."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+    title: "Handling errors for an SQS event source in Lambda"
+    checked: 2026-11-24
+    expect: ["partial batch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: ko
+scenario: "헬프데스크가 잊어버린 비밀번호를 재설정하느라 여러 시간을 씁니다."
+question: "본인 확인을 거친 뒤 사용자가 스스로 비밀번호를 재설정하도록 하는 기능은 무엇입니까?"
+options:
+  - { id: a, text: "셀프 서비스 비밀번호 재설정(SSPR)" }
+  - { id: b, text: "권한 있는 ID 관리(PIM)" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR은 등록된 확인 방법을 사용해 사용자가 비밀번호를 재설정하거나 계정 잠금을 해제하게 합니다."
+  wrong:
+    b: "권한 있는 역할을 관리합니다."
+    c: "SIEM입니다."
+    d: "규정 준수를 추적합니다."

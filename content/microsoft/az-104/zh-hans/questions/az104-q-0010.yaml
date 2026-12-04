@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: zh-hans
+scenario: "某个资源组带有标记 CostCenter=4410，但其资源在成本报告中未显示该标记。"
+question: "原因是什么？"
+options:
+  - { id: a, text: "标记只适用于订阅" }
+  - { id: b, text: "成本报告会忽略所有标记" }
+  - { id: c, text: "除非应用了策略，否则资源不会从资源组继承标记" }
+  - { id: d, text: "标记值是数字" }
+explanation:
+  correct: "资源不会自动继承标记；请使用 Azure Policy（例如使用 Modify 效果继承标记），或直接为资源添加标记。"
+  wrong:
+    a: "标记同样适用于资源。"
+    b: "成本报告支持标记。"
+    d: "标记值可以是数字。"

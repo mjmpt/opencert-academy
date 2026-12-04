@@ -1,0 +1,16 @@
+id: ai901-q-0015
+exam: ai-901
+lang: de
+scenario: "Der Chat-Assistent eines Geschäfts muss höflich bleiben, nur Fragen zum Geschäft beantworten und die Telefonnummer angeben, wenn er eine Antwort nicht kennt."
+question: "Wo sollten diese Regeln hinterlegt werden?"
+options:
+  - { id: a, text: "In der Systemmeldung (System Message)" }
+  - { id: b, text: "Im Benutzer-Prompt jedes einzelnen Kunden" }
+  - { id: c, text: "Im Bereitstellungsnamen" }
+  - { id: d, text: "Ausschließlich in der Konfiguration der Inhaltsfilter" }
+explanation:
+  correct: "Die Systemmeldung legt Rolle, Ton, Themenbereich und Regeln des Assistenten für die gesamte Unterhaltung fest."
+  wrong:
+    b: "Kunden sollten die Regeln nicht selbst schreiben müssen."
+    c: "Namen ändern das Verhalten nicht."
+    d: "Filter blockieren schädliche Inhalte, definieren aber weder Themenbereich noch Ton."

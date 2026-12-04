@@ -1,0 +1,16 @@
+id: az305-q-0003
+exam: az-305
+lang: it
+scenario: "Gli sviluppatori vogliono il numero di richieste, gli errori, le chiamate alle dipendenze e le transazioni end-to-end di una web app."
+question: "Quale soluzione di monitoraggio è adatta?"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+explanation:
+  correct: "Application Insights, parte di Azure Monitor, raccoglie la telemetria applicativa come richieste, dipendenze ed eccezioni."
+  wrong:
+    b: "Fornisce raccomandazioni, non telemetria applicativa."
+    c: "Governa le risorse."
+    d: "Serve per la diagnostica di rete."

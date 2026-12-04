@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: zh-hans
+scenario: "来自威胁情报源的指标已进入 Sentinel，团队希望在任何指标出现在防火墙或 DNS 日志中时收到警报。"
+question: "哪种规则类型合适？"
+options:
+  - { id: a, text: "将指标与日志数据进行匹配的威胁情报分析规则" }
+  - { id: b, text: "包含硬编码 IP 的 NRT 规则" }
+  - { id: c, text: "自动化规则" }
+  - { id: d, text: "摘要规则" }
+explanation:
+  correct: "威胁情报规则会将已摄取的指标与事件数据进行匹配，并在匹配时触发警报。"
+  wrong:
+    b: "难以维护，且忽略了指标存储。"
+    c: "不负责检测。"
+    d: "用于聚合数据。"

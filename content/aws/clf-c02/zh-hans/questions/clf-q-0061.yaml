@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: zh-hans
+scenario: "一位培训师正在解释一部分由 AWS 处理、另一部分由客户处理的控制措施。"
+question: "哪项控制措施是共享控制（shared control）的示例？"
+options:
+  - { id: a, text: "数据中心的物理安全" }
+  - { id: b, text: "补丁管理（Patch management）" }
+  - { id: c, text: "对客户数据进行分类" }
+  - { id: d, text: "销毁故障磁盘" }
+explanation:
+  correct: "在补丁管理中，AWS 负责为底层基础设施打补丁，而客户负责为其来宾操作系统和应用程序打补丁。"
+  wrong:
+    a: "这完全是 AWS 的责任。"
+    c: "这完全是客户的责任。"
+    d: "这属于 AWS 基础设施责任的一部分。"

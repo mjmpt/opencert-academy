@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: ja
+scenario: "会社の方針により、マネージドディスクを Key Vault 内で自社が管理するキーで暗号化することが義務付けられています。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "Disk Encryption Set を通じたカスタマーマネージドキーによるサーバー側暗号化" }
+  - { id: b, text: "プラットフォームマネージドキーのみ" }
+  - { id: c, text: "サブネット上の NSG" }
+  - { id: d, text: "ReadOnly ロック" }
+explanation:
+  correct: "Disk Encryption Set は、マネージドディスクを Key Vault 内のカスタマーマネージドキーにリンクします。"
+  wrong:
+    b: "Microsoft がキーを管理します。"
+    c: "ネットワークフィルタリング用です。"
+    d: "変更を防止する機能です。"

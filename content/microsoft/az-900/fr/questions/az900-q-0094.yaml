@@ -1,0 +1,16 @@
+id: az900-q-0094
+exam: az-900
+lang: fr
+scenario: "Un formateur décrit la plus petite unité de construction physique d'Azure."
+options:
+  - { id: a, text: "Une paire de régions" }
+  - { id: b, text: "Une zone géographique" }
+  - { id: c, text: "Un groupe d'administration" }
+  - { id: d, text: "Un centre de données avec des racks de serveurs, de l'alimentation, du refroidissement et du réseau" }
+question: "De quoi s'agit-il ?"
+explanation:
+  correct: "Azure est construit à partir de centres de données, qui sont regroupés en zones de disponibilité et en régions."
+  wrong:
+    a: "Composé de deux régions."
+    b: "Contient des régions."
+    c: "Un conteneur logique."

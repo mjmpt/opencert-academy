@@ -1,0 +1,31 @@
+id: netp-q-0005
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Data passes down the stack from application to physical layer."
+question: "What is the correct order of protocol data units from layer 4 to layer 2?"
+options:
+  - { id: a, text: "Packet, segment, frame" }
+  - { id: b, text: "Frame, packet, segment" }
+  - { id: c, text: "Segment, packet, frame" }
+  - { id: d, text: "Bit, frame, packet" }
+answer: [c]
+explanation:
+  correct: "Layer 4 creates segments (or datagrams), layer 3 packets, layer 2 frames."
+  wrong:
+    a: "Packet is layer 3."
+    b: "Reversed."
+    d: "Bits are layer 1."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol"
+    checked: 2026-11-24
+    expect: ["internet protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

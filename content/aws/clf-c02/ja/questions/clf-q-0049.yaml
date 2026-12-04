@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: ja
+scenario: "あるプロジェクトマネージャーが、当月の予測支出が予算枠の80パーセントを超えたときにメール通知を受け取りたいと考えています。"
+question: "このアラートを送信するサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgetsは、実績または予測のコストや使用量が設定したしきい値を超えたときにアラートを送信します。"
+  wrong:
+    a: "AWS Pricing Calculatorは構築前にコストを見積もるツールであり、支出を監視しません。"
+    b: "AWS Cost and Usage ReportはAmazon S3に配信される詳細な請求データであり、アラート機能はありません。"
+    c: "AWS Trusted Advisorはベストプラクティスの推奨事項を提供するものであり、予算アラートではありません。"

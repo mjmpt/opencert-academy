@@ -1,0 +1,31 @@
+id: cysa-q-0095
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud VM is suspected compromised. The team needs evidence and to stop the attack."
+question: "What is the best sequence?"
+options:
+  - { id: a, text: "Terminate the instance immediately" }
+  - { id: b, text: "Reboot it to clear memory" }
+  - { id: c, text: "Change its instance type" }
+  - { id: d, text: "Snapshot its volumes, export logs, then isolate it with restrictive security groups" }
+answer: [d]
+explanation:
+  correct: "Preserve evidence, then contain."
+  wrong:
+    a: "Destroys evidence."
+    b: "Loses evidence."
+    c: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

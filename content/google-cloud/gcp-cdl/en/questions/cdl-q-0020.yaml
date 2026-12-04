@@ -1,0 +1,31 @@
+id: cdl-q-0020
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hotel group needs to translate guest reviews from 20 languages and has no ML team."
+question: "What is the fastest option?"
+options:
+  - { id: a, text: "Train a custom translation model with AutoML" }
+  - { id: b, text: "Build a model with BigQuery ML" }
+  - { id: c, text: "Use the Cloud Translation API" }
+  - { id: d, text: "Buy GPUs and train a model from scratch" }
+answer: [c]
+explanation:
+  correct: "The Cloud Translation API is a pre-trained service. It is the fastest to implement and needs no ML expertise."
+  wrong:
+    a: "Custom training takes effort the group does not need."
+    b: "BigQuery ML is for models over tabular data in BigQuery."
+    d: "This is the slowest and most expensive path."
+sources:
+  - url: https://cloud.google.com/translate/docs/overview
+    title: "Cloud Translation overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

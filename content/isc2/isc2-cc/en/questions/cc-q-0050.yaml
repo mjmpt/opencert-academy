@@ -1,0 +1,31 @@
+id: cc-q-0050
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center entrance uses two doors where the second opens only after the first has closed and the person is identified."
+question: "Which physical control is this and what does it prevent?"
+options:
+  - { id: a, text: "A turnstile that prevents theft of equipment" }
+  - { id: b, text: "A fence that prevents vehicles approaching" }
+  - { id: c, text: "A mantrap that prevents tailgating" }
+  - { id: d, text: "A badge reader that prevents phishing" }
+answer: [c]
+explanation:
+  correct: "A mantrap (access control vestibule) lets one person through at a time, which stops tailgating."
+  wrong:
+    a: "It controls people entering, not equipment leaving."
+    b: "It is an entry control, not a perimeter barrier."
+    d: "Phishing is not a physical attack."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/asset
+    title: "Asset (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["asset"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

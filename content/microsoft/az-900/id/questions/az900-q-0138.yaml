@@ -1,0 +1,16 @@
+id: az900-q-0138
+exam: az-900
+lang: id
+scenario: "Seorang manajer bertanya mengapa defense in depth menggunakan beberapa lapisan."
+question: "Apa tujuan utamanya?"
+options:
+  - { id: a, text: "Untuk menurunkan tagihan" }
+  - { id: b, text: "Untuk menggantikan kontrol identitas" }
+  - { id: c, text: "Untuk membuat satu firewall menjadi cukup" }
+  - { id: d, text: "Untuk memperlambat atau menghentikan penyerang jika satu lapisan gagal" }
+explanation:
+  correct: "Setiap lapisan melindungi lapisan berikutnya, sehingga satu kegagalan tidak langsung mengekspos data."
+  wrong:
+    a: "Bukan tujuannya."
+    b: "Identitas adalah salah satu lapisan."
+    c: "Kebalikannya."

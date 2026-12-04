@@ -1,0 +1,16 @@
+id: ccsp-q-0097
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Anwendung greift auf ihre verwaltete Datenbank über deren öffentlichen Endpunkt zu, geschützt nur durch ein Passwort."
+question: "Welche Netzwerkkontrolle reduziert die Angriffsfläche am stärksten?"
+options:
+  - { id: a, text: "Private Endpunkte, sodass die Datenbank nur aus dem virtuellen Netzwerk erreichbar ist" }
+  - { id: b, text: "Nur ein längeres Datenbankpasswort" }
+  - { id: c, text: "Ein CDN vor der Datenbank" }
+  - { id: d, text: "Ändern des Datenbank-Ports" }
+explanation:
+  correct: "Private Konnektivität entfernt die öffentliche Angriffsfläche von PaaS-Diensten."
+  wrong:
+    b: "Weiterhin dem Internet ausgesetzt."
+    c: "CDNs liefern Webinhalte aus."
+    d: "Nur Verschleierung."

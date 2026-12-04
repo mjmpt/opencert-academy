@@ -1,0 +1,16 @@
+id: ai901-q-0036
+exam: ai-901
+lang: fr
+scenario: "Les utilisateurs signalent les erreurs d'un système d'IA, mais personne ne sait quelle équipe doit les corriger."
+question: "Quel principe fait défaut dans la pratique ?"
+options:
+  - { id: a, text: "Inclusion" }
+  - { id: b, text: "Transparence" }
+  - { id: c, text: "Équité" }
+  - { id: d, text: "Responsabilité" }
+explanation:
+  correct: "La responsabilité suppose des propriétaires désignés, une gouvernance et une gestion des incidents."
+  wrong:
+    a: "Utilisabilité pour tous."
+    b: "Compréhension du système."
+    c: "Traitement égal."

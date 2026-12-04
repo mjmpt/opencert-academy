@@ -1,0 +1,16 @@
+id: az900-q-0152
+exam: az-900
+lang: zh-hans
+scenario: "管理员在 portal 中创建了一个虚拟机，随后使用 Azure PowerShell 对其进行了更改。"
+question: "为什么这可行？"
+options:
+  - { id: a, text: "portal 会自动导出脚本" }
+  - { id: b, text: "PowerShell 会复制虚拟机" }
+  - { id: c, text: "这两种工具都通过 Azure Resource Manager 发送请求" }
+  - { id: d, text: "在 portal 中创建的虚拟机在其他地方是只读的" }
+explanation:
+  correct: "所有工具都使用相同的 ARM 管理层，因此各个工具的结果是一致的。"
+  wrong:
+    a: "并非此原因。"
+    b: "不是。"
+    d: "错误。"

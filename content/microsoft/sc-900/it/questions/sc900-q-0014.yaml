@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: it
+scenario: "Il personale dell'help desk deve reimpostare le password degli utenti normali, ma non deve poter modificare altre impostazioni del tenant."
+question: "Quale approccio rispetta il minimo privilegio?"
+options:
+  - { id: a, text: "Assegnare Global Administrator" }
+  - { id: b, text: "Assegnare Security Administrator" }
+  - { id: c, text: "Assegnare il ruolo Helpdesk Administrator" }
+  - { id: d, text: "Condividere un account amministratore" }
+explanation:
+  correct: "I ruoli predefiniti di Microsoft Entra concedono solo i permessi necessari; Helpdesk Administrator può reimpostare le password dei non amministratori."
+  wrong:
+    a: "Accesso decisamente eccessivo."
+    b: "Non pensato per la reimpostazione delle password."
+    d: "Elimina la responsabilità individuale."

@@ -1,0 +1,16 @@
+id: clf-q-0077
+exam: clf-c02
+lang: zh-hant
+scenario: "客服團隊希望自動讀取客戶電子郵件，並標記出情緒為負面的郵件，讓人員優先處理。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+explanation:
+  correct: "Amazon Comprehend 使用自然語言處理，找出文字中的情緒、實體與關鍵片語。"
+  wrong:
+    a: "Textract 從文件中擷取文字，但不會判斷情緒。"
+    b: "Polly 將文字轉換為語音。"
+    c: "Rekognition 分析影像與影片。"

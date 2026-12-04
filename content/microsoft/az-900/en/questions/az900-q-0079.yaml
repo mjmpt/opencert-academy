@@ -1,0 +1,31 @@
+id: az900-q-0079
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small business lacks staff to patch servers and protect against network attacks."
+question: "Which cloud security benefit helps most?"
+options:
+  - { id: a, text: "The provider takes over responsibility for the business's data" }
+  - { id: b, text: "PaaS and SaaS move patching to the provider, and the provider offers built-in protections such as DDoS protection" }
+  - { id: c, text: "Security is no longer needed in the cloud" }
+  - { id: d, text: "Cloud resources cannot be attacked" }
+answer: [b]
+explanation:
+  correct: "With PaaS and SaaS the provider patches more of the stack, and the cloud offers platform security tools."
+  wrong:
+    a: "Data stays the customer's responsibility."
+    c: "Security is always shared."
+    d: "They can."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

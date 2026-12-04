@@ -1,0 +1,16 @@
+id: clf-q-0056
+exam: clf-c02
+lang: it
+scenario: "Una revisione Well-Architected rileva che le istanze di produzione del team sono tre volte più grandi del carico misurato, e nessuno è responsabile della fattura mensile."
+question: "A quale pilastro appartengono questi risultati?"
+options:
+  - { id: a, text: "Ottimizzazione dei costi" }
+  - { id: b, text: "Affidabilità" }
+  - { id: c, text: "Sicurezza" }
+  - { id: d, text: "Eccellenza operativa" }
+explanation:
+  correct: "Risorse sovradimensionate e la mancanza di un responsabile dei costi sono risultati di ottimizzazione dei costi: pagare solo ciò che produce valore e assegnare i costi ai responsabili."
+  wrong:
+    b: "L'affidabilità riguarda il ripristino dopo un guasto e il soddisfacimento della domanda."
+    c: "La sicurezza copre identità, protezione dei dati e tracciabilità."
+    d: "Quel pilastro riguarda come vengono gestiti modifiche e operazioni, non la responsabilità della spesa."

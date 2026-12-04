@@ -1,0 +1,19 @@
+id: aif-q-0045
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个生产环境中的模型已上线运行一年。其输入数据分布发生了变化，准确率也随之下降，但直到用户投诉才被发现。
+question: >
+  哪项 AWS 功能本可以更早检测到这一问题？
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: >
+    SageMaker Model Monitor 会将生产输入数据和预测结果与基线进行持续对比，并在发生数据质量或模型质量漂移时发出告警。
+  wrong:
+    b: "SageMaker Ground Truth 用于在训练前进行数据标注，不会监控已部署的模型。"
+    c: "SageMaker JumpStart 提供可供部署的预训练模型，不提供生产环境监控。"
+    d: "AWS Artifact 用于提供 AWS 合规性报告。"

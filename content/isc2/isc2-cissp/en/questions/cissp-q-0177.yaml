@@ -1,0 +1,31 @@
+id: cissp-q-0177
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a flood, the DR team has restored systems at the alternate site."
+question: "When moving back to the primary site, what is usually restored first?"
+options:
+  - { id: a, text: "The most critical systems first" }
+  - { id: b, text: "All systems at once" }
+  - { id: c, text: "Whatever is easiest" }
+  - { id: d, text: "The least critical systems first, to prove the site works before moving critical ones" }
+answer: [d]
+explanation:
+  correct: "When returning to normal operations, less critical systems move first so the primary site is proven before critical services return."
+  wrong:
+    a: "That is the order at the alternate site."
+    b: "Risky and hard to verify."
+    c: "Not a planned approach."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (NIST)"
+    checked: 2026-11-26
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

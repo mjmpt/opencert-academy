@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: ja
+scenario: "チームは Azure Backup を使用して Azure Blobs と Azure Disks をバックアップする必要があります。"
+question: "これらのワークロードに使用されるコンテナーの種類はどれですか。"
+options:
+  - { id: a, text: "Backup コンテナー" }
+  - { id: b, text: "Recovery Services コンテナーのみ" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "ストレージアカウント" }
+explanation:
+  correct: "Backup コンテナーは、Azure Blobs、Azure Disks、Azure Database for PostgreSQL などの新しいワークロードをサポートしています。"
+  wrong:
+    b: "VM、ファイル、VM 内の SQL に使用されます。Blob とディスクには Backup コンテナーを使用します。"
+    c: "シークレットを格納するサービスです。"
+    d: "バックアップコンテナーではありません。"

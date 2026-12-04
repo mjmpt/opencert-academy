@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: ko
+scenario: "공개 코드 저장소에서 데이터베이스 연결 문자열이 발견되었습니다."
+question: "이와 같은 비밀 정보는 어디에 저장해야 합니까?"
+options:
+  - { id: a, text: "애플리케이션 설정 파일에" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "네트워크 보안 그룹" }
+explanation:
+  correct: "Key Vault는 액세스 제어와 로깅을 갖춘 상태로 비밀 정보, 키, 인증서를 저장합니다."
+  wrong:
+    a: "쉽게 유출됩니다."
+    c: "원격 액세스 서비스입니다."
+    d: "네트워크 필터링입니다."

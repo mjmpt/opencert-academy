@@ -1,0 +1,31 @@
+id: netp-q-0022
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A run of 85 m must carry 10 Gbps copper Ethernet."
+question: "Which cable category is required?"
+options:
+  - { id: a, text: "Cat 6A" }
+  - { id: b, text: "Cat 5e" }
+  - { id: c, text: "Cat 6" }
+  - { id: d, text: "Cat 3" }
+answer: [a]
+explanation:
+  correct: "Cat 6A supports 10GBASE-T up to 100 m."
+  wrong:
+    b: "Supports 1 Gbps."
+    c: "10 Gbps only up to about 55 m."
+    d: "Voice-grade."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

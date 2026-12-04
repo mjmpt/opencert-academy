@@ -1,0 +1,16 @@
+id: saa-q-0025
+exam: saa-c03
+lang: ko
+scenario: "Windows 데스크톱 사용자에게 회사의 Active Directory와 통합된 SMB 기반 공유 폴더가 필요합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "Amazon FSx for Windows File Server" }
+  - { id: c, text: "정적 웹사이트 호스팅이 적용된 Amazon S3" }
+  - { id: d, text: "Amazon FSx for Lustre" }
+explanation:
+  correct: "FSx for Windows File Server는 Active Directory 통합과 함께 SMB 공유를 제공합니다."
+  wrong:
+    a: "EFS는 Linux용 NFS입니다."
+    c: "SMB 파일 공유가 아닙니다."
+    d: "Lustre는 Linux 기반 HPC용입니다."

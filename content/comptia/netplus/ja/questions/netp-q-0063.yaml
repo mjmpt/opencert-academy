@@ -1,0 +1,16 @@
+id: netp-q-0063
+exam: netplus
+lang: ja
+scenario: "チームは、認証と暗号化を用いてスイッチからインターフェースカウンターを安全に読み取る必要があります。"
+question: "どのプロトコルバージョンを使用すべきですか。"
+options:
+  - { id: a, text: "SNMPv1" }
+  - { id: b, text: "SNMPv2c" }
+  - { id: c, text: "SNMPv3" }
+  - { id: d, text: "Telnet" }
+explanation:
+  correct: "SNMPv3 は、ユーザーベースセキュリティモデルによって認証と暗号化を追加します。"
+  wrong:
+    a: "コミュニティ文字列が平文で送信されます。"
+    b: "コミュニティ文字列が平文で送信されます。"
+    d: "監視プロトコルではなく、安全ではありません。"

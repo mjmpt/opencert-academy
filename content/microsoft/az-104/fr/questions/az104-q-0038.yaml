@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: fr
+scenario: "Le VNet A est appairé au VNet B, et le VNet B est appairé au VNet C. Les VM dans A ne peuvent pas atteindre les VM dans C."
+question: "Pourquoi ?"
+options:
+  - { id: a, text: "Le peering ne fonctionne qu'au sein d'un seul abonnement" }
+  - { id: b, text: "Les NSG bloquent toujours le trafic appairé" }
+  - { id: c, text: "Le peering n'est pas transitif" }
+  - { id: d, text: "Un peering global est requis" }
+explanation:
+  correct: "Le peering ne connecte que les deux VNets concernés ; A et C ont besoin de leur propre peering ou d'un routage via une appliance."
+  wrong:
+    a: "Il fonctionne entre abonnements."
+    b: "Les règles par défaut autorisent le trafic du VNet."
+    d: "La région n'est pas en cause."

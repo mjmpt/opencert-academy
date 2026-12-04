@@ -1,0 +1,21 @@
+id: clf-q-0010
+exam: clf-c02
+lang: es
+scenario: >
+  Una empresa tiene licencias de base de datos que se cuentan por socket físico de CPU. Quiere
+  seguir usándolas después de pasar a AWS.
+question: >
+  ¿Qué opción de EC2 le permite ver y usar sockets y núcleos físicos?
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: >
+    Los Dedicated Hosts le dan un servidor físico con visibilidad de sockets y núcleos, que es
+    lo que suelen exigir las condiciones de licencia propia ligadas al hardware.
+  wrong:
+    a: "Las Spot Instances son capacidad sobrante compartida que AWS puede recuperar."
+    b: "Los Savings Plans son un compromiso de precio, no una ubicación de hardware."
+    d: "Las Capacity Reservations reservan capacidad pero no dan control a nivel de socket."

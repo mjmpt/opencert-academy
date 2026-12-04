@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: ko
+scenario: "개발용 데이터베이스는 하루에 몇 시간만 사용되며, 유휴 상태일 때 비용이 거의 들지 않아야 합니다."
+question: "어떤 컴퓨팅 계층이 적합합니까?"
+options:
+  - { id: a, text: "프로비저닝된 Business Critical" }
+  - { id: b, text: "최대 vCore를 지정한 프로비저닝된 General Purpose" }
+  - { id: c, text: "계속 실행 중인 VM의 SQL Server" }
+  - { id: d, text: "자동 일시 중지가 있는 서버리스 컴퓨팅 계층" }
+explanation:
+  correct: "서버리스 계층은 수요에 맞게 컴퓨팅을 조정하고 자동으로 일시 중지할 수 있으며, 일시 중지된 동안에는 스토리지 비용만 청구됩니다."
+  wrong:
+    a: "항상 과금되며 비용이 높습니다."
+    b: "항상 과금됩니다."
+    c: "항상 과금됩니다."

@@ -1,0 +1,16 @@
+id: clf-q-0019
+exam: clf-c02
+lang: zh-hans
+scenario: "一个独立的 AWS 账户（不在 AWS Organizations 中）必须在项目结束时关闭。"
+question: "必须由哪个身份执行此任务？"
+options:
+  - { id: a, text: "任何具有 AdministratorAccess 策略的 IAM 用户" }
+  - { id: b, text: "AWS 账户根用户（root user）" }
+  - { id: c, text: "由账单团队代入的 IAM 角色" }
+  - { id: d, text: "开立工单后的 AWS Support" }
+explanation:
+  correct: "关闭独立账户是需要根用户凭证的任务之一。"
+  wrong:
+    a: "AdministratorAccess 不包含独立账户中为根用户保留的任务。"
+    c: "角色无法关闭独立账户。在 AWS Organizations 中，管理账户可以关闭成员账户。"
+    d: "AWS Support 不会代客户关闭账户。"

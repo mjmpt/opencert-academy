@@ -1,0 +1,16 @@
+id: cc-q-0119
+exam: isc2-cc
+lang: zh-hans
+scenario: "来自服务器、防火墙和身份系统的日志被集中收集并关联分析，以触发安全告警。"
+question: "这是哪种系统的功能？"
+options:
+  - { id: a, text: "SIEM" }
+  - { id: b, text: "DLP" }
+  - { id: c, text: "NAC" }
+  - { id: d, text: "CMDB" }
+explanation:
+  correct: "SIEM 系统负责收集日志数据、进行关联分析并生成告警。"
+  wrong:
+    b: "DLP 用于阻止敏感数据外泄。"
+    c: "NAC 用于控制设备的网络准入。"
+    d: "CMDB 用于记录 IT 资产与配置项信息。"

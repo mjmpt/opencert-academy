@@ -1,0 +1,31 @@
+id: ccna-q-0075
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After the office SSID is changed from WPA2-Personal to WPA3-Personal only, two older laptops see the SSID but cannot join it. Newer laptops work."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "The DHCP scope is full" }
+  - { id: b, text: "The SSID is hidden" }
+  - { id: c, text: "The older laptops or their drivers do not support WPA3" }
+  - { id: d, text: "The APs are on the wrong channel" }
+answer: [c]
+explanation:
+  correct: "WPA3-Personal uses SAE. Clients without WPA3 support cannot join a WPA3-only SSID; a transition mode or updated drivers are needed."
+  wrong:
+    a: "The laptops fail before getting an address."
+    b: "They can see it."
+    d: "Newer laptops connect fine."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi Alliance, Security"
+    checked: 2026-11-25
+    expect: ["WPA3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

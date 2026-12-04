@@ -1,0 +1,31 @@
+id: sp8-q-0111
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer wants to know what an attacker with one stolen customer login could do to its payment portal. Testers receive one customer account and the API documentation."
+question: "Which test environment is this?"
+options:
+  - { id: a, text: "Unknown environment" }
+  - { id: b, text: "Known environment" }
+  - { id: c, text: "Partially known environment" }
+  - { id: d, text: "Defensive exercise" }
+answer: [c]
+explanation:
+  correct: "Giving testers limited information, such as one account and documentation, is a partially known test."
+  wrong:
+    a: "Testers would get no details."
+    b: "Testers would get full details and diagrams."
+    d: "That focuses on detection and response."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-25
+    expect: ["testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

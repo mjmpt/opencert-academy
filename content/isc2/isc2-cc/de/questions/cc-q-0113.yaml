@@ -1,0 +1,16 @@
+id: cc-q-0113
+exam: isc2-cc
+lang: de
+scenario: "Ein Team muss große Backups schnell mit einem einzigen gemeinsamen Schlüssel verschlüsseln."
+question: "Welche Art der Verschlüsselung eignet sich dafür?"
+options:
+  - { id: a, text: "Asymmetrisch" }
+  - { id: b, text: "Symmetrisch, wie AES" }
+  - { id: c, text: "Hashing" }
+  - { id: d, text: "Kodierung" }
+explanation:
+  correct: "Symmetrische Verschlüsselung ist schnell und ideal für große Datenmengen."
+  wrong:
+    a: "Asymmetrische Verschlüsselung ist langsamer und nutzt Schlüsselpaare."
+    c: "Hashing ist eine Einwegfunktion und keine Verschlüsselung."
+    d: "Kodierung dient nicht der Datensicherheit."

@@ -1,0 +1,16 @@
+id: sc200-q-0040
+exam: sc-200
+lang: pt-br
+scenario: "Um dispositivo está se comunicando ativamente com um servidor de comando e controle, mas os analistas ainda precisam coletar evidências dele."
+question: "Qual ação interrompe a propagação do ataque e mantém a conectividade com o Defender?"
+options:
+  - { id: a, text: "Desligar o dispositivo" }
+  - { id: b, text: "Isolar o dispositivo" }
+  - { id: c, text: "Excluir a conta do usuário" }
+  - { id: d, text: "Executar apenas uma verificação antivírus completa" }
+explanation:
+  correct: "O isolamento do dispositivo corta as conexões de rede, exceto com o serviço do Defender for Endpoint, para que os analistas ainda possam investigar e responder."
+  wrong:
+    a: "Destrói evidências voláteis e interrompe a investigação."
+    c: "Não interrompe as conexões do dispositivo."
+    d: "A conexão continua durante a verificação."

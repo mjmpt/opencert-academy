@@ -1,0 +1,40 @@
+id: az900-q-0023
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  An administrator lists the ways the team works with Azure: the web portal,
+  Azure CLI scripts, Azure PowerShell and calls to the REST API.
+question: >
+  Which cloud benefit do these tools illustrate?
+options:
+  - { id: a, text: "Management in the cloud" }
+  - { id: b, text: "Management of the cloud" }
+  - { id: c, text: "Elasticity" }
+  - { id: d, text: "Geo-distribution" }
+answer: [a]
+explanation:
+  correct: >
+    Management in the cloud is about how you work with your cloud resources:
+    the web portal, the command line, APIs and PowerShell.
+  wrong:
+    b: Management of the cloud is about managing the resources themselves, such as autoscaling, templates and health monitoring.
+    c: Elasticity is automatic scaling with demand, not a set of management tools.
+    d: Geo-distribution is about deploying to several regions, not about the tools used.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["manageability"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

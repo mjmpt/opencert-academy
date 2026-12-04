@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: es
+scenario: "El personal de soporte debe restablecer contraseñas de usuarios normales, pero no debe poder cambiar otras opciones del tenant."
+question: "¿Qué enfoque sigue el privilegio mínimo?"
+options:
+  - { id: a, text: "Asignar el rol de administrador global" }
+  - { id: b, text: "Asignar el rol de administrador de seguridad" }
+  - { id: c, text: "Asignar el rol de administrador del departamento de soporte técnico" }
+  - { id: d, text: "Compartir una cuenta de administrador" }
+explanation:
+  correct: "Los roles integrados de Microsoft Entra conceden solo los permisos necesarios; el administrador del departamento de soporte técnico puede restablecer contraseñas de no administradores."
+  wrong:
+    a: "Demasiado acceso."
+    b: "No está pensado para restablecer contraseñas."
+    d: "Rompe la trazabilidad."

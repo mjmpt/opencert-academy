@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: zh-hant
+scenario: "分析人員需要查看客戶電子郵件以掌握情感趨勢，但不能看到姓名、電話號碼或帳號。"
+question: "哪一項 Azure Language 功能應先執行？"
+options:
+  - { id: a, text: "語言偵測" }
+  - { id: b, text: "關鍵片語擷取" }
+  - { id: c, text: "含遮蔽功能的 PII 偵測" }
+  - { id: d, text: "摘要" }
+explanation:
+  correct: "PII 偵測會在文字分享之前，找出並遮蔽個人資訊。"
+  wrong:
+    a: "語言偵測不會移除資料。"
+    b: "關鍵片語擷取不會遮蔽內容。"
+    d: "摘要仍可能包含個人資料。"

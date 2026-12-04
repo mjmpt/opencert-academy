@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: es
+scenario: "Una cuenta de almacenamiento y una base de datos SQL deben ser accesibles solo desde las VNet de la empresa y desde las instalaciones locales, nunca desde internet."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Solo puntos de conexión de servicio" }
+  - { id: b, text: "Puntos de conexión privados con zonas DNS privadas, y acceso de red público deshabilitado" }
+  - { id: c, text: "Reglas de NSG en la cuenta de almacenamiento" }
+  - { id: d, text: "Una directiva de WAF" }
+explanation:
+  correct: "Los puntos de conexión privados dan a los recursos PaaS direcciones IP privadas; con el DNS configurado y el acceso público deshabilitado, no son accesibles desde internet."
+  wrong:
+    a: "Los servicios mantienen sus puntos de conexión públicos."
+    c: "Los NSG no se aplican a los servicios PaaS."
+    d: "Protege las aplicaciones web, no los servicios de datos."

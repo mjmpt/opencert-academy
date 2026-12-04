@@ -1,0 +1,31 @@
+id: ai901-q-0029
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants each customer voicemail turned into a transcript, a short summary and the caller's main request."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Azure Vision image analysis" }
+  - { id: b, text: "Content Understanding with an audio analyzer that returns transcript, summary and intent fields" }
+  - { id: c, text: "An image-generation model" }
+  - { id: d, text: "Key phrase extraction on the audio file directly" }
+answer: [b]
+explanation:
+  correct: "Content Understanding can analyze audio and return transcripts and structured fields you define."
+  wrong:
+    a: "For images."
+    c: "Creates images."
+    d: "Key phrase extraction needs text input."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+    title: "What is Azure Content Understanding? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["content understanding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

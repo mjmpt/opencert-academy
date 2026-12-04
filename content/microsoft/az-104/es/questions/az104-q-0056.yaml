@@ -1,0 +1,16 @@
+id: az104-q-0056
+exam: az-104
+lang: es
+scenario: "Una cuenta de almacenamiento debe ser accesible solo mediante una IP privada desde la red virtual y desde el entorno local por VPN, con el acceso público deshabilitado."
+question: "¿Qué se debe usar?"
+options:
+  - { id: a, text: "Un punto de conexión de servicio" }
+  - { id: b, text: "Un punto de conexión privado con una zona DNS privada" }
+  - { id: c, text: "Una puerta de enlace NAT" }
+  - { id: d, text: "Un grupo de seguridad de aplicaciones" }
+explanation:
+  correct: "Los puntos de conexión privados dan una IP privada y permiten deshabilitar el acceso público."
+  wrong:
+    a: "Usa el punto de conexión público y, por defecto, no da servicio al entorno local."
+    c: "Solo sirve para el tráfico saliente a internet."
+    d: "Agrupa las NIC para las reglas de NSG."

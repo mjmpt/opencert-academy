@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: pt-br
+scenario: "Um administrador implanta um modelo em um grupo de recursos no modo Completo. O grupo contém uma conta de armazenamento que não está no modelo."
+question: "O que acontece com a conta de armazenamento?"
+options:
+  - { id: a, text: "Ela é mantida" }
+  - { id: b, text: "Ela é excluída" }
+  - { id: c, text: "Ela é movida para outro grupo" }
+  - { id: d, text: "Ela é bloqueada" }
+explanation:
+  correct: "O modo Completo exclui os recursos do grupo de recursos que não estão definidos no modelo."
+  wrong:
+    a: "É o comportamento do modo Incremental."
+    c: "As implantações não movem recursos."
+    d: "Modelos não adicionam bloqueios, a não ser que estejam definidos."

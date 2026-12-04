@@ -1,0 +1,16 @@
+id: sc200-q-0006
+exam: sc-200
+lang: it
+scenario: "Durante un attacco ransomware gestito da operatori umani, Defender XDR ha rilevato un account compromesso che si spostava lateralmente e lo ha disabilitato in pochi minuti, senza l'intervento di un analista."
+question: "Quale funzionalità ha eseguito questa azione?"
+options:
+  - { id: a, text: "Ottimizzazione degli avvisi" }
+  - { id: b, text: "Una regola di rilevamento personalizzata" }
+  - { id: c, text: "Automatic attack disruption" }
+  - { id: d, text: "Threat analytics" }
+explanation:
+  correct: "Automatic attack disruption utilizza segnali ad alta affidabilità per contenere utenti e dispositivi compromessi durante gli attacchi attivi."
+  wrong:
+    a: "Nasconde gli avvisi."
+    b: "È possibile, ma richiede una regola scritta in anticipo."
+    d: "Fornisce report sulle minacce; non intraprende alcuna azione."

@@ -1,0 +1,31 @@
+id: aif-q-0072
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A model risk team needs one place to document a model's intended use, risk rating, training details, evaluation results and approvals."
+question: "Which AWS feature fits?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink" }
+  - { id: c, text: "Amazon Bedrock Provisioned Throughput" }
+  - { id: d, text: "Amazon SageMaker Model Cards" }
+answer: [d]
+explanation:
+  correct: "SageMaker Model Cards document a model's purpose, training, evaluation, risk and approvals in one place."
+  wrong:
+    a: "Macie discovers sensitive data in S3."
+    b: "PrivateLink provides private connectivity."
+    c: "Provisioned Throughput buys capacity."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+    title: "Amazon SageMaker Model Cards"
+    checked: 2026-11-24
+    expect: ["model cards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

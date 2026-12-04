@@ -1,0 +1,31 @@
+id: cc-q-0009
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company posts \"This area is monitored by CCTV\" signs at the entrance of its warehouse."
+question: "What is the main purpose of the sign itself?"
+options:
+  - { id: a, text: "Detective" }
+  - { id: b, text: "Corrective" }
+  - { id: c, text: "Deterrent" }
+  - { id: d, text: "Compensating" }
+answer: [c]
+explanation:
+  correct: "A warning sign discourages people from trying. That is a deterrent purpose."
+  wrong:
+    a: "The camera detects; the sign does not record anything."
+    b: "Corrective controls fix damage."
+    d: "Compensating controls replace an unavailable control."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_control
+    title: "Security control (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["security control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0012
+exam: aif-c01
+lang: es
+scenario: "Un arquitecto quiere que agentes de distintos equipos se conecten a las mismas herramientas de CRM y de tickets mediante una única integración estándar."
+question: "¿Qué concepto aborda esto?"
+options:
+  - { id: a, text: "Prompt con cadena de razonamiento" }
+  - { id: b, text: "Preentrenamiento continuo" }
+  - { id: c, text: "Caché de prompts" }
+  - { id: d, text: "Model Context Protocol (MCP)" }
+explanation:
+  correct: "MCP es un protocolo abierto que estandariza cómo los agentes se conectan a herramientas y fuentes de datos externas."
+  wrong:
+    a: "Es una técnica de razonamiento."
+    b: "Entrena un modelo con datos del dominio."
+    c: "Reutiliza prefijos de prompt repetidos."

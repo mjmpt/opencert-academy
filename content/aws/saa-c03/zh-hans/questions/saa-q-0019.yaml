@@ -1,0 +1,16 @@
+id: saa-q-0019
+exam: saa-c03
+lang: zh-hans
+scenario: "一家公司需要在 30 分钟内从区域故障中恢复，且数据丢失最少，同时成本低于在两个区域运行完整容量。"
+question: "哪种灾难恢复策略合适？"
+options:
+  - { id: a, text: "温备（Warm standby）" }
+  - { id: b, text: "备份与恢复（Backup and restore）" }
+  - { id: c, text: "多站点双活（Multi-site active/active）" }
+  - { id: d, text: "不配置灾难恢复，仅依赖多可用区" }
+explanation:
+  correct: "温备在另一个区域保留一个缩减规模但持续运行的副本，可快速扩展，从而以适中成本满足数十分钟级的 RTO。"
+  wrong:
+    b: "RTO 通常需要数小时。"
+    c: "虽然满足目标，但成本最高。"
+    d: "多可用区无法抵御区域级故障。"

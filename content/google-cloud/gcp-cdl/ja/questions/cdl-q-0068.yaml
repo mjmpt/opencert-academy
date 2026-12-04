@@ -1,0 +1,16 @@
+id: cdl-q-0068
+exam: gcp-cdl
+lang: ja
+scenario: "監査人が、先月誰がどのアカウントから、いつデータベースのバックアップを削除したのかを示すよう、チームに求めています。"
+question: "この要求は、どのセキュリティの概念を問うものですか。"
+options:
+  - { id: a, text: "認証" }
+  - { id: b, text: "認可" }
+  - { id: c, text: "監査" }
+  - { id: d, text: "暗号化" }
+explanation:
+  correct: "監査は、誰が何をいつしたかを記録します。Google Cloud では、管理アクティビティのログなどの Cloud Audit Logs がこの証拠を提供します。"
+  wrong:
+    a: "認証は、サインインの時点で ID を検証します。"
+    b: "認可は、ある ID が何をしてよいかを決めます。"
+    d: "暗号化はデータの機密性を保護します。"

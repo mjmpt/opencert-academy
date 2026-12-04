@@ -1,0 +1,31 @@
+id: ccsp-q-0069
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security suspects business teams store customer lists in SaaS apps that IT never approved."
+question: "Which tool helps discover these apps and the data in sanctioned ones?"
+options:
+  - { id: a, text: "A cloud access security broker with log discovery and API connectors" }
+  - { id: b, text: "A host-based firewall" }
+  - { id: c, text: "A vulnerability scanner" }
+  - { id: d, text: "A hardware security module" }
+answer: [a]
+explanation:
+  correct: "CASBs discover shadow IT from traffic logs and scan sanctioned SaaS data through APIs."
+  wrong:
+    b: "Filters traffic on one host."
+    c: "Finds missing patches."
+    d: "Stores keys."
+sources:
+  - url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+    title: "CSA Cloud Controls Matrix"
+    checked: 2026-11-24
+    expect: ["cloud controls matrix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0049
+exam: saa-c03
+lang: pt-br
+scenario: "A senha do banco de dados de uma aplicação web precisa ser rotacionada automaticamente a cada 30 dias."
+question: "Qual serviço atende a essa necessidade?"
+options:
+  - { id: a, text: "AWS Secrets Manager com rotação ativada" }
+  - { id: b, text: "Uma variável de ambiente na EC2" }
+  - { id: c, text: "Um objeto no S3 que guarda a senha" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "O Secrets Manager armazena segredos e pode rotacioná-los em um cronograma."
+  wrong:
+    b: "Não há rotação."
+    c: "Não é um armazenamento de segredos."
+    d: "Não tem relação com o caso."

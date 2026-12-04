@@ -1,0 +1,24 @@
+id: az900-q-0015
+exam: az-900
+lang: es
+scenario: >
+  El personal de una clínica inicia sesión en aplicaciones en la nube con Microsoft
+  Entra ID. Dentro de la red de la clínica basta con la contraseña. Desde cualquier
+  otro lugar, la clínica quiere que el personal complete también la autenticación
+  multifactor.
+question: >
+  ¿Qué característica aplica esta regla?
+options:
+  - { id: a, text: "Acceso condicional de Microsoft Entra" }
+  - { id: b, text: "Control de acceso basado en roles de Azure" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: >
+    El acceso condicional usa señales como la ubicación, el dispositivo y el usuario
+    para decidir qué ocurre al iniciar sesión. Una directiva puede exigir MFA en los
+    inicios de sesión desde fuera de las ubicaciones de red de confianza.
+  wrong:
+    b: "RBAC decide qué puede hacer un usuario ya autenticado con los recursos de Azure, no cómo inicia sesión."
+    c: "Domain Services ofrece funciones de dominio administrado, como Kerberos y LDAP. No fija condiciones de inicio de sesión."
+    d: "Azure Policy gobierna las propiedades de los recursos, no el inicio de sesión de los usuarios."

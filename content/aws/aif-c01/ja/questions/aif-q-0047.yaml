@@ -1,0 +1,16 @@
+id: aif-q-0047
+exam: aif-c01
+lang: ja
+scenario: "あるデータサイエンスチームは、ノートブックから手動でモデルを再トレーニングしています。本番環境でどのモデルバージョンが稼働しているかを誰も把握できず、前四半期のトレーニング実行を再現することもできません。"
+question: "この課題を解決する組み合わせはどれですか。"
+options:
+  - { id: a, text: "Amazon PollyとAmazon Lex" }
+  - { id: b, text: "トレーニングを自動化するSageMaker Pipelinesと、モデルのバージョン管理と承認を行うSageMaker Model Registry" }
+  - { id: c, text: "Amazon MacieとAWS PrivateLink" }
+  - { id: d, text: "Amazon BedrockのProvisioned Throughput" }
+explanation:
+  correct: "MLOpsでは再現可能なパイプラインとバージョン管理・承認されたモデルが求められます。SageMaker Pipelinesはワークフローを自動化し、Model Registryはバージョンと承認を追跡します。"
+  wrong:
+    a: "これらは音声およびチャットインターフェースを構築するサービスであり、MLワークフロー用ではありません。"
+    c: "これらはデータ保護とネットワークアクセス用であり、モデルのバージョン管理を行うものではありません。"
+    d: "Provisioned Throughputはモデルのキャパシティを確保する仕組みであり、モデルのバージョン管理は行いません。"

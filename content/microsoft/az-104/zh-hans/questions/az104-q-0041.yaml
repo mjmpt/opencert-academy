@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: zh-hans
+scenario: "Web 服务器必须通过 1433 端口访问数据库服务器，而且经常添加新服务器。团队希望使用不依赖 IP 地址的规则。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "服务终结点" }
+  - { id: b, text: "在 NSG 规则中引用的应用安全组" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "公共负载均衡器" }
+explanation:
+  correct: "应用安全组按角色对 NIC 进行分组，因此 NSG 规则可以引用角色，而不是 IP 地址。"
+  wrong:
+    a: "用于访问 PaaS 服务。"
+    c: "用于名称解析。"
+    d: "用于分发流量。"

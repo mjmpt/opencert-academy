@@ -1,0 +1,16 @@
+id: sc200-q-0008
+exam: sc-200
+lang: zh-hant
+scenario: "當網路釣魚事件建立時，SOC 希望在 Teams 頻道發布訊息，並在第三方郵件閘道器中封鎖寄件者的網域。"
+question: "哪一項 Sentinel 功能可執行這些動作？"
+options:
+  - { id: a, text: "分析規則" }
+  - { id: b, text: "活頁簿" }
+  - { id: c, text: "搜捕查詢" }
+  - { id: d, text: "由自動化規則執行的劇本（Logic Apps 工作流程）" }
+explanation:
+  correct: "劇本是可呼叫 Teams 與第三方 API 等連接器的 Logic Apps 工作流程；自動化規則可用來觸發劇本。"
+  wrong:
+    a: "用於建立警示與事件。"
+    b: "用於資料視覺化。"
+    c: "用於搜尋資料。"

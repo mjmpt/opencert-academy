@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: de
+scenario: "Ein Agent muss Fragen aus einem 40-seitigen Servicehandbuch beantworten, das vom Geschäft hochgeladen wurde."
+question: "Welches Tool sollte dem Agenten hinzugefügt werden?"
+options:
+  - { id: a, text: "Code Interpreter" }
+  - { id: b, text: "Bildgenerierung" }
+  - { id: c, text: "Speech to Text" }
+  - { id: d, text: "File Search" }
+explanation:
+  correct: "File Search stützt die Antworten des Agenten auf hochgeladene Dokumente."
+  wrong:
+    a: "Führt Code aus."
+    b: "Erstellt Bilder."
+    c: "Verarbeitet Audio."

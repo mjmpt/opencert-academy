@@ -1,0 +1,16 @@
+id: aif-q-0013
+exam: aif-c01
+lang: zh-hans
+scenario: "一个旅行助手自信地陈述了一条并不存在的签证规定。"
+question: "这种局限性称为什么？"
+options:
+  - { id: a, text: "过拟合" }
+  - { id: b, text: "幻觉（Hallucination）" }
+  - { id: c, text: "延迟" }
+  - { id: d, text: "分词（Tokenization）" }
+explanation:
+  correct: "幻觉是指流畅、自信但虚假或不受来源支持的输出。"
+  wrong:
+    a: "过拟合是训练过程中面对新数据时出现的问题。"
+    c: "延迟是指响应时间。"
+    d: "分词是指将文本拆分为令牌。"

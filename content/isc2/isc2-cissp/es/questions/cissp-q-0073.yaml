@@ -1,0 +1,16 @@
+id: cissp-q-0073
+exam: isc2-cissp
+lang: es
+scenario: "Los usuarios no pueden obtener tickets de Kerberos de repente; no ha cambiado nada salvo un fallo del servidor NTP."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Desfase de reloj entre los clientes y el KDC" }
+  - { id: b, text: "Certificados TLS caducados" }
+  - { id: c, text: "Una caída de RADIUS" }
+  - { id: d, text: "Demasiadas afirmaciones SAML" }
+explanation:
+  correct: "Kerberos usa marcas de tiempo; los relojes que se desvían más allá de la tolerancia (a menudo 5 minutos) provocan fallos."
+  wrong:
+    b: "Kerberos no depende de ellos por defecto."
+    c: "No tiene relación."
+    d: "No tiene relación."

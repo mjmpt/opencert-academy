@@ -1,0 +1,16 @@
+id: az900-q-0158
+exam: az-900
+lang: es
+scenario: "Un arquitecto lista los beneficios de la infraestructura como código."
+question: "¿Cuál es un beneficio?"
+options:
+  - { id: a, text: "Elimina la necesidad del control de acceso" }
+  - { id: b, text: "Hace que cada despliegue sea gratis" }
+  - { id: c, text: "Impide que se apliquen las directivas" }
+  - { id: d, text: "Despliegues repetibles y coherentes bajo control de versiones" }
+explanation:
+  correct: "La IaC da repetibilidad, coherencia e historial de cambios."
+  wrong:
+    a: "ARM sigue aplicando RBAC."
+    b: "Los recursos siguen costando dinero."
+    c: "Las directivas se siguen aplicando."

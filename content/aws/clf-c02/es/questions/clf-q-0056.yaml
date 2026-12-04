@@ -1,0 +1,16 @@
+id: clf-q-0056
+exam: clf-c02
+lang: es
+scenario: "Una revisión Well-Architected detecta que las instancias de producción del equipo son tres veces más grandes que su carga medida, y nadie es responsable de la factura mensual."
+question: "¿A qué pilar pertenecen estos hallazgos?"
+options:
+  - { id: a, text: "Optimización de costos" }
+  - { id: b, text: "Fiabilidad" }
+  - { id: c, text: "Seguridad" }
+  - { id: d, text: "Excelencia operativa" }
+explanation:
+  correct: "Los recursos sobredimensionados y la falta de responsables del costo son hallazgos de optimización de costos: pagar solo por lo que aporta valor y asignar los costos a sus responsables."
+  wrong:
+    b: "La fiabilidad trata de recuperarse de fallos y atender la demanda."
+    c: "La seguridad cubre identidades, protección de datos y trazabilidad."
+    d: "Ese pilar cubre cómo se ejecutan los cambios y las operaciones, no la responsabilidad sobre el gasto."

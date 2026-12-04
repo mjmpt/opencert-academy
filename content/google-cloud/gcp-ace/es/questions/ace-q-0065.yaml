@@ -1,0 +1,16 @@
+id: ace-q-0065
+exam: gcp-ace
+lang: es
+scenario: "Un desarrollador necesita desplegar en Cloud Run en un proyecto, pero no debe gestionar IAM ni la facturación."
+question: "¿Qué elección de rol cumple el mínimo privilegio?"
+options:
+  - { id: a, text: "Un rol predefinido de Cloud Run, como Cloud Run Developer, en ese proyecto" }
+  - { id: b, text: "Propietario en la organización" }
+  - { id: c, text: "Editor en todos los proyectos" }
+  - { id: d, text: "Billing Account Administrator" }
+explanation:
+  correct: "Los roles predefinidos conceden permisos específicos de un servicio al nivel adecuado."
+  wrong:
+    b: "Es demasiado amplio."
+    c: "Es demasiado amplio."
+    d: "No tiene relación con el despliegue."

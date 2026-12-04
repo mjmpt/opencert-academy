@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: id
+scenario: "Staf meja bantuan harus mereset kata sandi untuk pengguna biasa tetapi tidak boleh dapat mengubah pengaturan penyewa (tenant) lainnya."
+question: "Pendekatan manakah yang mengikuti prinsip hak istimewa paling sedikit (least privilege)?"
+options:
+  - { id: a, text: "Tetapkan Global Administrator" }
+  - { id: b, text: "Tetapkan Security Administrator" }
+  - { id: c, text: "Tetapkan peran Helpdesk Administrator" }
+  - { id: d, text: "Bagikan satu akun administrator" }
+explanation:
+  correct: "Peran bawaan Microsoft Entra hanya memberikan izin yang diperlukan; Helpdesk Administrator dapat mereset kata sandi untuk pengguna non-administrator."
+  wrong:
+    a: "Akses yang diberikan terlalu berlebihan."
+    b: "Tidak dimaksudkan untuk reset kata sandi."
+    d: "Merusak akuntabilitas."

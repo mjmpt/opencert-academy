@@ -1,0 +1,31 @@
+id: az900-q-0092
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A student asks how many availability zones a zone-enabled Azure region has."
+question: "What is the correct answer?"
+options:
+  - { id: a, text: "A minimum of three" }
+  - { id: b, text: "Exactly one" }
+  - { id: c, text: "Exactly two" }
+  - { id: d, text: "Always ten" }
+answer: [a]
+explanation:
+  correct: "Zone-enabled regions have a minimum of three separate availability zones."
+  wrong:
+    b: "Then there is no zone redundancy."
+    c: "Too few."
+    d: "No such rule."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure
+    title: "Describe Azure physical infrastructure (Microsoft Learn training unit)"
+    checked: 2026-11-24
+    expect: ["minimum of three separate availability zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

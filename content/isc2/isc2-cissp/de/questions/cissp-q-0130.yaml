@@ -1,0 +1,16 @@
+id: cissp-q-0130
+exam: isc2-cissp
+lang: de
+scenario: "Ein Dokument besagt, dass auf allen Windows-Servern SMBv1 deaktiviert, die Firewall aktiviert und ein bestimmter Satz an Audit-Einstellungen gesetzt sein muss."
+question: "Um welchen Dokumenttyp handelt es sich?"
+options:
+  - { id: a, text: "Richtlinie (Policy)" }
+  - { id: b, text: "Leitlinie (Guideline)" }
+  - { id: c, text: "Baseline" }
+  - { id: d, text: "Verfahren (Procedure)" }
+explanation:
+  correct: "Eine Baseline ist die verbindliche Mindestkonfiguration für eine Systemklasse. Verfahren beschreiben anschließend die Schritte zur Umsetzung."
+  wrong:
+    a: "Richtlinien legen übergeordnete Absichten fest, keine Einstellungen."
+    b: "Leitlinien sind optionale Empfehlungen."
+    d: "Verfahren sind Schritt-für-Schritt-Anleitungen."

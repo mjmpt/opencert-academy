@@ -1,0 +1,31 @@
+id: aplus-q-0071
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A NAS reports its RAID 5 array as degraded with one failed drive."
+question: "What is the correct action?"
+options:
+  - { id: a, text: "Remove another drive to test it" }
+  - { id: b, text: "Confirm backups, replace the failed drive with a compatible one and monitor the rebuild" }
+  - { id: c, text: "Ignore it; RAID 5 still works" }
+  - { id: d, text: "Reformat the array" }
+answer: [b]
+explanation:
+  correct: "Degraded arrays need prompt replacement and a careful rebuild."
+  wrong:
+    a: "Could fail the array."
+    c: "One more failure loses data."
+    d: "Destroys data."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview
+    title: "Storage Spaces overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["storage spaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

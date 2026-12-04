@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: it
+scenario: "I log delle risorse devono essere inviati a un SIEM di terze parti che acquisisce dati da flussi compatibili con Kafka, e ad Azure per la risoluzione dei problemi a 30 giorni."
+question: "Quali destinazioni dovrebbero usare le impostazioni di diagnostica?"
+options:
+  - { id: a, text: "Solo un Log Analytics workspace" }
+  - { id: b, text: "Solo un account di archiviazione" }
+  - { id: c, text: "Le metriche di Azure Monitor" }
+  - { id: d, text: "Un event hub per il SIEM e un Log Analytics workspace per la risoluzione dei problemi" }
+explanation:
+  correct: "Le impostazioni di diagnostica possono inviare gli stessi log a più destinazioni. Gli Event Hubs li trasmettono agli strumenti esterni."
+  wrong:
+    a: "Il SIEM non riceverebbe il flusso."
+    b: "I dati non sarebbero trasmessi al SIEM."
+    c: "I log non si possono inviare come metriche."

@@ -1,0 +1,16 @@
+id: az900-q-0144
+exam: az-900
+lang: ja
+scenario: "財務部門は、部門ごとにAzureの請求書を分割したいと考えています。"
+question: "リソースに何を適用すべきですか。"
+options:
+  - { id: a, text: "リソースロック" }
+  - { id: b, text: "Department=Salesなどのタグ" }
+  - { id: c, text: "可用性ゾーン" }
+  - { id: d, text: "プライベートエンドポイント" }
+explanation:
+  correct: "タグは、コスト分析でグループ化できる名前と値のペアです。"
+  wrong:
+    a: "レポートへの影響はありません。"
+    c: "耐障害性に関するものです。"
+    d: "ネットワークに関するものです。"

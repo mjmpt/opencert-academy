@@ -1,0 +1,31 @@
+id: cc-q-0018
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs a recovery site that can take over within minutes, with data already replicated."
+question: "Which type of site fits?"
+options:
+  - { id: a, text: "Hot site" }
+  - { id: b, text: "Warm site" }
+  - { id: c, text: "Cold site" }
+  - { id: d, text: "Mobile site" }
+answer: [a]
+explanation:
+  correct: "A hot site has systems running and data replicated, so it can take over quickly, at the highest cost."
+  wrong:
+    b: "A warm site needs hours to days."
+    c: "A cold site provides space and power only."
+    d: "Mobile sites must be shipped and set up."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/disaster_recovery_plan
+    title: "Disaster recovery plan (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["disaster recovery plan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

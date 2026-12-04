@@ -1,0 +1,36 @@
+id: clf-q-0024
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A team rebuilds the same network, load balancer and database for every new customer
+  and wants each build to be identical and reviewable as code.
+question: >
+  Which approach fits best?
+options:
+  - { id: a, text: "Create the resources by hand in the AWS Management Console each time" }
+  - { id: b, text: "Describe the resources in an AWS CloudFormation template and deploy a stack per customer" }
+  - { id: c, text: "Copy screenshots of the console settings into a runbook" }
+  - { id: d, text: "Take an AMI of one EC2 instance and share it" }
+answer: [b]
+explanation:
+  correct: >
+    CloudFormation is infrastructure as code. One template builds identical stacks, and
+    the template can be reviewed and versioned like any code.
+  wrong:
+    a: Manual console work is slow and drifts between builds.
+    c: A runbook still relies on manual steps.
+    d: An AMI captures one server, not the network, load balancer and database.
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+    title: What is CloudFormation? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["you create a template that describes all the aws resources that you want"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

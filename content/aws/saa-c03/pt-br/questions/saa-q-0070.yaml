@@ -1,0 +1,16 @@
+id: saa-q-0070
+exam: saa-c03
+lang: pt-br
+scenario: "Arquivos de log são lidos com frequência durante 30 dias, raramente durante um ano, e depois são excluídos."
+question: "O que automatiza o controle de custo de armazenamento?"
+options:
+  - { id: a, text: "Movimentações manuais todo mês" }
+  - { id: b, text: "Versionamento" }
+  - { id: c, text: "Regras de ciclo de vida do S3 com transições e expiração" }
+  - { id: d, text: "Replicação entre Regiões" }
+explanation:
+  correct: "As regras de ciclo de vida movem os objetos entre classes e os excluem por idade."
+  wrong:
+    a: "Sujeito a erros."
+    b: "Mantém versões antigas."
+    d: "Aumenta o custo."

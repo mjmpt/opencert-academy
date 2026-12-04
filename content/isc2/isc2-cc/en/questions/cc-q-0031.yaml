@@ -1,0 +1,31 @@
+id: cc-q-0031
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A user signs in with a password and an authenticator app, then tries to open the payroll folder and is denied."
+question: "Which step denied access?"
+options:
+  - { id: a, text: "Identification" }
+  - { id: b, text: "Authentication" }
+  - { id: c, text: "Accountability" }
+  - { id: d, text: "Authorization" }
+answer: [d]
+explanation:
+  correct: "Authorization decides what an authenticated identity may do. Proving identity does not grant every permission."
+  wrong:
+    a: "Identification is claiming the username."
+    b: "Authentication succeeded."
+    c: "Accountability is logging actions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: id
+scenario: "Auditor meminta laporan SOC 2 Microsoft untuk Microsoft 365."
+question: "Di mana tim kepatuhan dapat memperolehnya?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal mempublikasikan laporan audit, sertifikasi, dan dokumen kepatuhan Microsoft."
+  wrong:
+    b: "Melacak tindakan kepatuhan Anda sendiri."
+    c: "Sebuah SIEM."
+    d: "Akses jarak jauh."

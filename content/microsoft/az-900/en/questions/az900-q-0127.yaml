@@ -1,0 +1,31 @@
+id: az900-q-0127
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An old app moved to an Azure VM needs domain join, LDAP and Kerberos, but the team does not want to run domain controllers."
+question: "What should they use?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+answer: [c]
+explanation:
+  correct: "Entra Domain Services provides a managed domain with classic AD features."
+  wrong:
+    a: "Sign-in policies."
+    b: "External users."
+    d: "Resource permissions."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["passwordless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

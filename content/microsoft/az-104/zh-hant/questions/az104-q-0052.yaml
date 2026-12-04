@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: zh-hant
+scenario: "位於 Standard 公用負載平衡器後方的網頁 VM 顯示為不正常，但直接在每部 VM 上瀏覽網站都能正常運作。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "負載平衡器使用 Basic SKU" }
+  - { id: b, text: "NSG 規則拒絕來自 AzureLoadBalancer 服務標籤的流量" }
+  - { id: c, text: "公用 IP 是靜態的" }
+  - { id: d, text: "VM 沒有公用 IP 位址" }
+explanation:
+  correct: "健康狀態探查來自 AzureLoadBalancer 標籤；範圍過大的拒絕規則可能會把它們擋下。"
+  wrong:
+    a: "情境中說明使用的是 Standard。"
+    c: "Standard 本來就預期使用靜態 IP。"
+    d: "位於負載平衡器後方時不需要公用 IP。"

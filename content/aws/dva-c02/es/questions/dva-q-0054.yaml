@@ -1,0 +1,16 @@
+id: dva-q-0054
+exam: dva-c02
+lang: es
+scenario: "Los resultados de las pruebas unitarias deben aparecer en la consola con el número de pruebas aprobadas y fallidas en cada compilación del pipeline."
+question: "¿Qué debe agregar el desarrollador?"
+options:
+  - { id: a, text: "Un dashboard de CloudWatch" }
+  - { id: b, text: "Una acción de aprobación manual" }
+  - { id: c, text: "Una sección reports en el buildspec de CodeBuild con archivos JUnit XML" }
+  - { id: d, text: "Trazado con X-Ray en CodeBuild" }
+explanation:
+  correct: "Los informes de pruebas de CodeBuild leen archivos de resultados, como JUnit XML, desde la sección reports del buildspec."
+  wrong:
+    a: "Muestra métricas, no resultados de pruebas por compilación."
+    b: "Solo pausa el pipeline."
+    d: "No se usa para resultados de pruebas."

@@ -1,0 +1,40 @@
+id: az900-q-0012
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+
+scenario: >
+  Um serviço de meteorologia guarda imagens de radar no Azure Storage. Os dados
+  precisam sobreviver a uma pane regional completa, e uma ferramenta de relatórios
+  em outra região precisa ler as imagens a qualquer momento, sem esperar um failover.
+question: >
+  Qual opção de redundância atende às duas necessidades?
+options:
+  - { id: a, text: "Armazenamento com redundância local (LRS)" }
+  - { id: b, text: "Armazenamento com redundância de zona (ZRS)" }
+  - { id: c, text: "Armazenamento com redundância geográfica (GRS)" }
+  - { id: d, text: "Armazenamento com redundância geográfica e acesso de leitura (RA-GRS)" }
+answer: [d]
+explanation:
+  correct: >
+    O RA-GRS copia os dados para uma região secundária, então sobrevive a uma pane
+    regional, e permite leitura na região secundária a qualquer momento.
+  wrong:
+    a: O LRS guarda todas as cópias em um único datacenter, então uma pane regional leva todas.
+    b: O ZRS distribui as cópias entre zonas de uma única região.
+    c: O GRS replica para uma região secundária, mas ela só pode ser lida depois de um failover.
+
+sources:
+  - url: https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy
+    title: Redundância do Armazenamento do Azure (Microsoft Learn)
+    checked: 2026-11-21
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

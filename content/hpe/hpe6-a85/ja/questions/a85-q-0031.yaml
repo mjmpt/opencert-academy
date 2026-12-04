@@ -1,0 +1,16 @@
+id: a85-q-0031
+exam: hpe6-a85
+lang: ja
+scenario: "新しい6 GHzのSSIDが計画されています。"
+question: "どのセキュリティが必要ですか。"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "暗号化のないオープン" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3（オープンネットワークでは拡張オープン）" }
+explanation:
+  correct: "6 GHzの運用には、WPA3のセキュリティ、またはオープンネットワーク向けの拡張オープン（OWE）が必要です。"
+  wrong:
+    a: "6 GHzでは許可されていません。"
+    b: "許可されていません。代わりに拡張オープンを使います。"
+    c: "すでに時代遅れです。"

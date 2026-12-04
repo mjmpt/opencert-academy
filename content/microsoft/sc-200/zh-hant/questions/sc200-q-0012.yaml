@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: zh-hant
+scenario: "CISO 希望在 Sentinel 中有一個儀表板，顯示過去 30 天依國家/地區分類的登入失敗次數，以及依嚴重性分類的事件數量。"
+question: "分析師應該建置哪一個項目？"
+options:
+  - { id: a, text: "自動化規則" }
+  - { id: b, text: "劇本" }
+  - { id: c, text: "監看清單（Watchlist）" }
+  - { id: d, text: "活頁簿，若有合適的範本則可從範本開始" }
+explanation:
+  correct: "活頁簿可透過查詢與圖表將 Sentinel 資料視覺化，而範本則提供現成的儀表板。"
+  wrong:
+    a: "用於自動化事件處理。"
+    b: "用於執行動作。"
+    c: "用於儲存參考資料。"

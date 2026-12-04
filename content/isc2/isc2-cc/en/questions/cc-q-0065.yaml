@@ -1,0 +1,31 @@
+id: cc-q-0065
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants a voluntary structure of outcomes under Govern, Identify, Protect, Detect, Respond and Recover."
+question: "What should it use?"
+options:
+  - { id: a, text: "A regulation" }
+  - { id: b, text: "The NIST Cybersecurity Framework" }
+  - { id: c, text: "A procedure" }
+  - { id: d, text: "An access control list" }
+answer: [b]
+explanation:
+  correct: "NIST CSF organizes cybersecurity outcomes into six functions."
+  wrong:
+    a: "Mandatory law."
+    c: "Task steps."
+    d: "Permissions on objects."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

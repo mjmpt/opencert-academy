@@ -1,0 +1,16 @@
+id: a85-q-0018
+exam: hpe6-a85
+lang: ja
+scenario: "新しいVLANは1階では動いていますが、2階のクライアントがアドレスを取得できません。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "SSIDのパスワードが間違っている" }
+  - { id: b, text: "SSIDが多すぎる" }
+  - { id: c, text: "PoEの予算が少ない" }
+  - { id: d, text: "2階のアップリンクのトランクでそのVLANが許可されていない" }
+explanation:
+  correct: "あるVLANがある場所で動いていて、別の場所で動かない場合は、各トランクでのVLANの経路を確認します。"
+  wrong:
+    a: "問題は1階全体のVLANに関わるものです。"
+    b: "関係ありません。"
+    c: "すべてのポートでDHCPが失敗する原因にはなりません。"

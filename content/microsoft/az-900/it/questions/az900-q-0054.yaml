@@ -1,0 +1,16 @@
+id: az900-q-0054
+exam: az-900
+lang: it
+scenario: "Un'organizzazione no-profit ha un limite mensile di Azure stabilito dal proprio consiglio di amministrazione. Il tesoriere vuole ricevere un'email quando la spesa effettiva raggiunge l'80% di tale limite e un'altra quando le previsioni indicano che il mese lo supererà."
+question: "Cosa deve configurare l'amministratore?"
+options:
+  - { id: a, text: "Un budget con condizioni di avviso in Microsoft Cost Management" }
+  - { id: b, text: "Un blocco ReadOnly sulla sottoscrizione" }
+  - { id: c, text: "Un criterio di Azure (Azure Policy) che nega dimensioni di VM costose" }
+  - { id: d, text: "Una stima nel calcolatore dei prezzi" }
+explanation:
+  correct: "I budget in Cost Management tengono traccia della spesa per un ambito e inviano avvisi quando i costi effettivi o previsti superano le soglie impostate, ad esempio l'80% e il 100%."
+  wrong:
+    b: Un blocco ReadOnly impedisce le modifiche alle risorse. Non monitora la spesa.
+    c: Un criterio può limitare ciò che viene creato, ma non invia avvisi di spesa.
+    d: "Il calcolatore dei prezzi stima i costi prima della distribuzione. Non tiene traccia della spesa effettiva."

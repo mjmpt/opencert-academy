@@ -1,0 +1,16 @@
+id: ace-q-0055
+exam: gcp-ace
+lang: es
+scenario: "Un equipo quiere desplegar configuraciones de Terraform como servicio gestionado de Google Cloud, con el estado guardado por ese servicio."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Solo activadores de Cloud Build" }
+  - { id: b, text: "El editor de Cloud Shell" }
+  - { id: c, text: "Infrastructure Manager" }
+  - { id: d, text: "Presupuestos de despliegue" }
+explanation:
+  correct: "Infrastructure Manager ejecuta despliegues de Terraform y gestiona su estado."
+  wrong:
+    a: "Compila, pero no gestiona despliegues de Terraform como producto."
+    b: "Es un editor, no un servicio de despliegue."
+    d: "No es un servicio."

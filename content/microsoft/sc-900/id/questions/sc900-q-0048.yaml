@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: id
+scenario: "Manajer kepatuhan ingin melacak persyaratan perlindungan data, menetapkan tindakan kepada pemilik, dan melihat kemajuan sebagai sebuah skor."
+question: "Alat manakah yang sesuai?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Manager menggunakan penilaian, tindakan peningkatan, dan skor kepatuhan."
+  wrong:
+    a: "Kelemahan perangkat."
+    b: "Kebijakan firewall."
+    d: "Risiko identitas."

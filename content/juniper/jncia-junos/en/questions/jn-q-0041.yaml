@@ -1,0 +1,31 @@
+id: jn-q-0041
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A flood of packets sent to a router's interface addresses causes OSPF adjacencies to flap, while transit traffic is fine."
+question: "What best explains the OSPF problem?"
+options:
+  - { id: a, text: "The flood fills the forwarding table" }
+  - { id: b, text: "The PFE drops OSPF because it treats it as transit traffic" }
+  - { id: c, text: "The rate-limited path from the PFE to the Routing Engine is filled with junk, so OSPF hellos are dropped too" }
+  - { id: d, text: "OSPF stops when CPU on the PFE is high" }
+answer: [c]
+explanation:
+  correct: "Host-bound traffic shares a rate-limited path to the RE. A flood can push legitimate control traffic out, which is why a filter on lo0 should drop unwanted traffic first."
+  wrong:
+    a: "Packets do not add entries to the forwarding table."
+    b: "OSPF packets to the router are host-bound, not transit."
+    d: "The PFE does not run OSPF."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["firewall filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0006
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司希望減少其工作負載所用的能源。它把批次作業移到受管服務，並將伺服器的平均使用率從 20% 提高到 60%。"
+question: "哪一個 Well-Architected 支柱專注於這個目標？"
+options:
+  - { id: a, text: "永續性" }
+  - { id: b, text: "可靠性" }
+  - { id: c, text: "卓越營運" }
+  - { id: d, text: "安全" }
+explanation:
+  correct: "永續性支柱關注降低工作負載對環境的影響，例如提高使用率並使用受管服務。"
+  wrong:
+    b: "可靠性關乎從故障中復原並滿足需求。"
+    c: "卓越營運關乎運行與改善營運流程。"
+    d: "安全關乎保護資料與系統。"

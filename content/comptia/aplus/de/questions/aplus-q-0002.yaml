@@ -1,0 +1,16 @@
+id: aplus-q-0002
+exam: aplus
+lang: de
+scenario: "Ein Techniker muss den Arbeitsspeicher eines Business-Laptops erweitern. Laut Servicehandbuch ist ein Steckplatz frei."
+question: "Welcher Modulformfaktor wird benötigt?"
+options:
+  - { id: a, text: "DIMM" }
+  - { id: b, text: "M.2 2280" }
+  - { id: c, text: "mSATA" }
+  - { id: d, text: "SODIMM passend zur installierten DDR-Generation" }
+explanation:
+  correct: "Laptops verwenden kleine Small-Outline-DIMMs. Die DDR-Generation muss zum Steckplatz passen."
+  wrong:
+    a: "Formfaktor für Desktop-PCs."
+    b: "Formfaktor für Speicherlaufwerke."
+    c: "Veralteter Formfaktor für SSDs."

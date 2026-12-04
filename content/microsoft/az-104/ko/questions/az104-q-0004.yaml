@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: ko
+scenario: "사용자가 자신의 암호를 직접 재설정할 수 있어야 하며, 하이브리드 사용자의 새 암호는 온프레미스에도 적용되어야 합니다."
+question: "SSPR 외에 무엇을 추가로 사용하도록 설정해야 합니까?"
+options:
+  - { id: a, text: "조건부 액세스(Conditional Access)" }
+  - { id: b, text: "그룹 기반 라이선스" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Entra Connect의 암호 쓰기 저장(Password writeback)" }
+explanation:
+  correct: "암호 쓰기 저장은 클라우드에서 이루어진 암호 변경 사항을 온프레미스 AD로 다시 전송합니다."
+  wrong:
+    a: "로그인 조건을 제어합니다."
+    b: "라이선스를 할당합니다."
+    c: "VM에 대한 원격 액세스를 제공합니다."

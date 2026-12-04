@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: id
+scenario: "Lima orang memiliki hak Global Administrator permanen. Tim keamanan ingin mereka mengaktifkan peran tersebut hanya saat diperlukan, dengan persetujuan dan batasan waktu."
+question: "Kemampuan manakah yang sesuai?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Access reviews saja" }
+  - { id: c, text: "Self-service password reset" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "PIM menyediakan aktivasi peran istimewa yang tepat waktu (just-in-time), dibatasi waktu, dan berbasis persetujuan."
+  wrong:
+    b: "Tinjauan memeriksa akses secara berkala; fitur tersebut tidak menyediakan aktivasi tepat waktu."
+    c: "Tidak terkait."
+    d: "Alat Purview."

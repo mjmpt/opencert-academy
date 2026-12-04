@@ -1,0 +1,16 @@
+id: az900-q-0050
+exam: az-900
+lang: ja
+scenario: "ある企業が、古い人事アプリケーションを Azure VM に移行します。アプリケーションは Kerberos でユーザーを認証し、グループ ポリシーを使用してドメインに参加しているサーバーが必要です。企業は、Azure でドメイン コントローラーをデプロイ、パッチ適用、またはバックアップしたくありません。"
+question: "企業はどのサービスを使用すべきですか。"
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Microsoft Entra 条件付きアクセス" }
+  - { id: c, text: "Azure ロールベースのアクセス制御" }
+  - { id: d, text: "Microsoft Entra B2B コラボレーション" }
+explanation:
+  correct: "Microsoft Entra Domain Services は、独自のドメイン コントローラーを実行することなく、ドメインに参加、グループ ポリシー、LDAP、Kerberos または NTLM 認証などの管理対象ドメイン サービスを提供します。"
+  wrong:
+    b: "条件付きアクセスはサインイン条件を設定します。ドメインや Kerberos を提供するわけではありません。"
+    c: "Azure RBAC は、Azure リソースを管理できる人を制御します。ドメイン サービスではありません。"
+    d: "B2B コラボレーションは、外部ユーザーをゲストとして招待します。サーバーをドメインに参加させるわけではありません。"

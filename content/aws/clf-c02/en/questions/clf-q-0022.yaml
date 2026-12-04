@@ -1,0 +1,36 @@
+id: clf-q-0022
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  The security team wants a service that analyzes CloudTrail events, VPC flow logs and
+  DNS logs and alerts when an instance talks to a known malicious IP address.
+question: >
+  Which service should it turn on?
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon GuardDuty" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Firewall Manager" }
+answer: [b]
+explanation:
+  correct: >
+    GuardDuty is a threat detection service that analyzes these log sources and raises
+    findings for suspicious activity.
+  wrong:
+    a: Config tracks configuration changes and rule compliance.
+    c: Artifact provides compliance documents.
+    d: Firewall Manager manages firewall rules across accounts. It does not analyze logs for threats.
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: What is Amazon GuardDuty? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["threat detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

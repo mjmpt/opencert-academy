@@ -1,0 +1,16 @@
+id: sc200-q-0023
+exam: sc-200
+lang: zh-hant
+scenario: "Defender XDR 中的進階獵捕查詢找出了執行更名後遠端管理工具複本的裝置。SOC 希望定期執行此查詢、觸發警示並隔離該裝置。"
+question: "分析師應該建立什麼？"
+options:
+  - { id: a, text: "Sentinel 活頁簿" }
+  - { id: b, text: "從該查詢建立自訂偵測規則，並設定隔離裝置的回應動作" }
+  - { id: c, text: "ASR 規則" }
+  - { id: d, text: "裝置群組" }
+explanation:
+  correct: "自訂偵測規則會依排程執行進階獵捕查詢、建立警示，並可採取隔離裝置等回應動作。"
+  wrong:
+    a: "僅用於將資料視覺化。"
+    c: "ASR 規則是固定的行為限制，而非自訂查詢。"
+    d: "用於界定裝置範圍，不會進行偵測。"

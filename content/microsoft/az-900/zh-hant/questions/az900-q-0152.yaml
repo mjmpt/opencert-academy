@@ -1,0 +1,16 @@
+id: az900-q-0152
+exam: az-900
+lang: zh-hant
+scenario: "管理員在入口網站中建立虛擬機器，隨後使用 Azure PowerShell 進行變更。"
+question: "為什麼這樣可行？"
+options:
+  - { id: a, text: "入口網站會自動匯出指令碼" }
+  - { id: b, text: "PowerShell 會複製虛擬機器" }
+  - { id: c, text: "這兩種工具皆透過 Azure Resource Manager 傳送要求" }
+  - { id: d, text: "在入口網站中建立的虛擬機器在其他地方是唯讀的" }
+explanation:
+  correct: "所有工具都使用相同的 ARM 管理層，因此不同工具之間的結果保持一致。"
+  wrong:
+    a: "這不是原因。"
+    b: "不會。"
+    d: "錯誤。"

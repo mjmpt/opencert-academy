@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: zh-hans
+scenario: "位于 Standard 公共负载均衡器后的 Web VM 显示为不健康，但直接访问每台 VM 时网站都能正常工作。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "负载均衡器使用 Basic SKU" }
+  - { id: b, text: "NSG 规则拒绝了来自 AzureLoadBalancer 服务标记的流量" }
+  - { id: c, text: "公共 IP 是静态的" }
+  - { id: d, text: "VM 没有公共 IP 地址" }
+explanation:
+  correct: "运行状况探测来自 AzureLoadBalancer 标记；过于宽泛的拒绝规则可能会阻止这些探测。"
+  wrong:
+    a: "场景中说明使用的是 Standard。"
+    c: "Standard 预期使用静态 IP。"
+    d: "位于负载均衡器后面时不需要公共 IP。"

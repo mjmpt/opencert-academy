@@ -1,0 +1,31 @@
+id: cissp-q-0047
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Alice wants to send Bob a message that only Bob can read."
+question: "Which key does Alice use to encrypt it?"
+options:
+  - { id: a, text: "Alice's private key" }
+  - { id: b, text: "Bob's public key" }
+  - { id: c, text: "Bob's private key" }
+  - { id: d, text: "Alice's public key" }
+answer: [b]
+explanation:
+  correct: "Encrypting with the recipient's public key means only the matching private key, held by Bob, can decrypt."
+  wrong:
+    a: "That would create a signature, readable by anyone."
+    c: "Alice does not have it."
+    d: "Only Alice could decrypt."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+    title: "Public key infrastructure (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["public key infrastructure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

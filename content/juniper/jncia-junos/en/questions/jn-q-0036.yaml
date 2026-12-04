@@ -1,0 +1,31 @@
+id: jn-q-0036
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer must summarize 10.20.30.0/24 and 10.20.31.0/24 into a single route toward the core."
+question: "Which summary covers exactly these two networks?"
+options:
+  - { id: a, text: "10.20.30.0/22" }
+  - { id: b, text: "10.20.31.0/23" }
+  - { id: c, text: "10.20.0.0/16" }
+  - { id: d, text: "10.20.30.0/23" }
+answer: [d]
+explanation:
+  correct: "30 is even, so 10.20.30.0 starts a /23 that covers 10.20.30.0/24 and 10.20.31.0/24 and nothing else."
+  wrong:
+    a: "A /22 would cover four /24 networks, from 10.20.28.0 to 10.20.31.255."
+    b: "10.20.31.0 is not on a /23 boundary; the /23 that contains it starts at 10.20.30.0."
+    c: "A /16 covers 256 /24 networks, far more than the two required."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (IETF)"
+    checked: 2026-11-24
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

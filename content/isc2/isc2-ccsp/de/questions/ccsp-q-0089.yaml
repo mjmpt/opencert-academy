@@ -1,0 +1,16 @@
+id: ccsp-q-0089
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Rechenzentrum verfügt genau über die Anzahl an Kühleinheiten, die es benötigt. Die Wartung einer beliebigen Einheit erzwingt ein geplantes Herunterfahren."
+question: "Welche Designänderung behebt dies?"
+options:
+  - { id: a, text: "Die Raumtemperatur erhöhen" }
+  - { id: b, text: "Schnellere Server kaufen" }
+  - { id: c, text: "Backups an einen externen Standort verlagern" }
+  - { id: d, text: "Redundante Kapazität hinzufügen, mindestens N+1, damit eine Einheit gewartet werden kann, während die anderen die Last tragen" }
+explanation:
+  correct: "Redundante Komponenten ermöglichen Wartung und einzelne Ausfälle ohne Ausfallzeit."
+  wrong:
+    a: "Gefährdet die Geräte."
+    b: "Erzeugt zusätzliche Wärme."
+    c: "Hat keinen Bezug zur Kühlung."

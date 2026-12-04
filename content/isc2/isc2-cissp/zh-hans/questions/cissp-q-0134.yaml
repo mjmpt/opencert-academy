@@ -1,0 +1,16 @@
+id: cissp-q-0134
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在设计评审中，团队逐一询问每个数据流：是否有人可能冒充其他用户、篡改数据、否认操作、读取数据、使服务中断，或获取更多权限。"
+question: "他们使用的是哪种方法？"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "攻击树" }
+explanation:
+  correct: "STRIDE 分别代表欺骗（Spoofing）、篡改（Tampering）、抵赖（Repudiation）、信息泄露（Information disclosure）、拒绝服务（Denial of service）和权限提升（Elevation of privilege）。"
+  wrong:
+    a: "PASTA 是一个包含七个阶段、以风险为中心的流程。"
+    b: "DREAD 用于对威胁进行评级，而不是发现威胁。"
+    d: "攻击树用于分解某一个目标。"

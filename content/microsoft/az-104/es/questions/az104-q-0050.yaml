@@ -1,0 +1,16 @@
+id: az104-q-0050
+exam: az-104
+lang: es
+scenario: "Una empresa quiere ensayar una conmutación por error regional de sus VM replicadas sin afectar a producción."
+question: "¿Qué debe ejecutar?"
+options:
+  - { id: a, text: "Una conmutación por error completa" }
+  - { id: b, text: "Un trabajo de copia de seguridad" }
+  - { id: c, text: "Una conmutación de prueba en Site Recovery hacia una red aislada" }
+  - { id: d, text: "Un cambio de tamaño de la VM" }
+explanation:
+  correct: "La conmutación de prueba en Site Recovery levanta las réplicas en una red aislada sin afectar a la replicación de producción."
+  wrong:
+    a: "Afecta a producción."
+    b: "No es un ensayo de conmutación por error."
+    d: "No tiene relación."

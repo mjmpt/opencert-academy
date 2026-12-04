@@ -1,0 +1,17 @@
+id: clf-q-0041
+exam: clf-c02
+lang: ar
+scenario: "تتلقى شركة محاسبة آلاف الفواتير الممسوحة ضوئيا وتريد استخراج اسم المورد والمجاميع وجداول البنود تلقائيا."
+question: "أي خدمة في AWS مصممة لهذا الغرض؟"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Lex" }
+answer: [a]
+explanation:
+  correct: "تستخرج Textract النصوص والنماذج والجداول من المستندات الممسوحة ضوئيا."
+  wrong:
+    b: "تحول Polly النص إلى كلام."
+    c: "تحلل Rekognition الصور والفيديو لاكتشاف الأجسام والوجوه والمشاهد، وليس بنية المستندات."
+    d: "تبني Lex روبوتات المحادثة."

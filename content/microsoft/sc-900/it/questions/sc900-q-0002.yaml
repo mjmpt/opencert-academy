@@ -1,0 +1,16 @@
+id: sc900-q-0002
+exam: sc-900
+lang: it
+scenario: "Il team di sicurezza decide di valutare ogni richiesta di accesso in base a identità, stato di salute del dispositivo e posizione, invece di fidarsi di tutto ciò che si trova nella rete aziendale."
+question: "Quale principio Zero Trust è questo?"
+options:
+  - { id: a, text: "Verifica esplicita" }
+  - { id: b, text: "Usare l'accesso con privilegio minimo" }
+  - { id: c, text: "Presupporre la violazione" }
+  - { id: d, text: "Difesa in profondità" }
+explanation:
+  correct: "La verifica esplicita significa autenticare e autorizzare sempre in base a tutti i segnali disponibili."
+  wrong:
+    b: "Questo limita ciò che viene concesso, non il modo in cui le richieste vengono verificate."
+    c: "Questo riguarda la riduzione del raggio d'azione e il rilevamento."
+    d: "È una strategia a livelli, non il nome di un principio Zero Trust."

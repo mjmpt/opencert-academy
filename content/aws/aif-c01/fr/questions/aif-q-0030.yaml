@@ -1,0 +1,16 @@
+id: aif-q-0030
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise veut que son assistant d'IA générative bloque les contenus haineux, refuse les questions sur ses concurrents et masque les numéros de téléphone des clients."
+question: "Quelle fonctionnalité AWS fournit ces contrôles ?"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "Bedrock Guardrails fournit des filtres de contenu, des sujets interdits et des filtres d'informations sensibles avec masquage."
+  wrong:
+    a: "Config suit la configuration des ressources."
+    b: "Inspector recherche les vulnérabilités logicielles."
+    d: "JumpStart propose des modèles à déployer."

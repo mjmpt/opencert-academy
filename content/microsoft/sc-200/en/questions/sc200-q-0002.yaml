@@ -1,0 +1,31 @@
+id: sc200-q-0002
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A line-of-business app triggers a known benign alert on 300 devices every day, and analysts waste time closing it."
+question: "What is the best way to reduce this noise without losing other alerts?"
+options:
+  - { id: a, text: "Disable Microsoft Defender for Endpoint on those devices" }
+  - { id: b, text: "Delete the incidents every morning" }
+  - { id: c, text: "Create an alert tuning (suppression) rule scoped to that alert and the app's file or path" }
+  - { id: d, text: "Lower the severity of all alerts" }
+answer: [c]
+explanation:
+  correct: "Alert tuning rules hide or resolve matching alerts based on precise conditions, keeping other detections intact."
+  wrong:
+    a: "Removes protection."
+    b: "The noise keeps returning."
+    d: "Hides real threats too."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/alerts-incidents-correlation
+    title: "Alerts, incidents and correlation in Defender XDR (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["incident", "correlation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

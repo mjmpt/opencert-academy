@@ -1,0 +1,16 @@
+id: saa-q-0020
+exam: saa-c03
+lang: es
+scenario: "Un sitio web funciona en dos Regiones. El tráfico debe ir a la Región principal y pasar a la secundaria solo cuando la principal falle las comprobaciones de estado."
+question: "¿Qué política de enrutamiento de Route 53 encaja?"
+options:
+  - { id: a, text: "Ponderada" }
+  - { id: b, text: "Latencia" }
+  - { id: c, text: "Geolocalización" }
+  - { id: d, text: "Failover" }
+explanation:
+  correct: "El enrutamiento de failover envía el tráfico a la principal mientras está sana y a la secundaria cuando fallan las comprobaciones de estado."
+  wrong:
+    a: "La ponderada reparte el tráfico por porcentaje."
+    b: "La de latencia envía a los usuarios a la Región más rápida, no es activo-pasivo."
+    c: "Enruta según la ubicación del usuario."

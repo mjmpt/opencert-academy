@@ -1,0 +1,16 @@
+id: netp-q-0032
+exam: netplus
+lang: es
+scenario: "Una red interna necesita direcciones IPv4 privadas que no se enruten en internet."
+question: "¿Qué rango es privado?"
+options:
+  - { id: a, text: "172.32.0.0/16" }
+  - { id: b, text: "10.0.0.0/8" }
+  - { id: c, text: "100.100.0.0/16" }
+  - { id: d, text: "8.8.8.0/24" }
+explanation:
+  correct: "Los rangos privados de la RFC 1918 son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16."
+  wrong:
+    a: "Está fuera de 172.16.0.0/12."
+    c: "El espacio de direcciones compartido 100.64.0.0/10 es para operadores."
+    d: "Es un rango público."

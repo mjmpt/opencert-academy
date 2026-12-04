@@ -1,0 +1,16 @@
+id: clf-q-0023
+exam: clf-c02
+lang: ko
+scenario: "Basic Support 플랜을 쓰는 작은 회사는 열린 보안 그룹 포트, 유휴 리소스, 서비스 한도에 대한 자동 권장 사항을 원합니다."
+question: "이 점검을 제공하는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: "Trusted Advisor는 환경을 점검하고, 비용을 절감하고, 가용성과 성능을 개선하고, 보안 공백을 메우는 방법을 권장합니다. Basic Support는 서비스 한도 점검과 일부 보안 점검을 받으며, 상위 플랜은 모든 점검을 받습니다."
+  wrong:
+    b: "Health Dashboard는 여러분의 리소스에 영향을 주는 AWS 이벤트를 보여 줍니다."
+    c: "Detective는 보안 발견 사항의 근본 원인을 조사하도록 돕습니다."
+    d: "Marketplace는 서드파티 소프트웨어를 판매합니다."

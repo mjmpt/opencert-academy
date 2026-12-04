@@ -1,0 +1,16 @@
+id: netp-q-0027
+exam: netplus
+lang: pt-br
+scenario: "A maior parte do tráfego em um data center circula entre servidores, e não com a internet."
+question: "Como se chama este padrão de tráfego?"
+options:
+  - { id: a, text: "Norte-sul" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Leste-oeste" }
+explanation:
+  correct: "O tráfego leste-oeste circula entre sistemas dentro do data center."
+  wrong:
+    a: "Tráfego que entra e sai do data center."
+    b: "É um tipo de tráfego, não uma direção de fluxo."
+    c: "É um tipo de tráfego."

@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: de
+scenario: "Eine Compliance-analysierende Person möchte sehen, welche bezeichneten Dateien letzte Woche auf USB-Laufwerke kopiert wurden."
+question: "Welches Tool zeigt dies an?"
+options:
+  - { id: a, text: "Inhalts-Explorer (Content Explorer)" }
+  - { id: b, text: "Aktivitäts-Explorer (Activity Explorer)" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Azure Firewall-Protokolle" }
+explanation:
+  correct: "Der Aktivitäts-Explorer zeigt Aktionen an, die an bezeichneten und vertraulichen Inhalten vorgenommen wurden, etwa Kopien auf Wechselmedien."
+  wrong:
+    a: "Zeigt, wo vertrauliche und bezeichnete Elemente gespeichert sind."
+    c: "Dokumente von Microsoft."
+    d: "Netzwerkverkehr."

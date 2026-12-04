@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: es
+scenario: "Se emitieron varios tokens SAS de servicio para un contenedor, y la empresa debe poder revocarlos rápidamente sin rotar las claves de cuenta."
+question: "¿En qué deben basarse los tokens?"
+options:
+  - { id: a, text: "En un SAS de cuenta" }
+  - { id: b, text: "Directamente en la clave de acceso" }
+  - { id: c, text: "En una directiva de acceso almacenada en el contenedor" }
+  - { id: d, text: "En un bloqueo de recurso" }
+explanation:
+  correct: "Un SAS de servicio vinculado a una directiva de acceso almacenada puede revocarse cambiando o eliminando la directiva."
+  wrong:
+    a: "El SAS de cuenta no puede usar directivas de acceso almacenadas."
+    b: "La revocación requeriría rotar la clave."
+    d: "Los bloqueos no afectan a los SAS."

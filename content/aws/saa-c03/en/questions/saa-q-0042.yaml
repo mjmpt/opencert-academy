@@ -1,0 +1,31 @@
+id: saa-q-0042
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Many EC2 instances average 8% CPU. The team wants data-based recommendations for smaller instance types."
+question: "Which service helps?"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+answer: [d]
+explanation:
+  correct: "Compute Optimizer analyzes utilization and recommends right-sized instance types."
+  wrong:
+    a: "Compliance reports."
+    b: "Vulnerability scanning."
+    c: "DDoS protection."
+sources:
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-11-22
+    expect: ["compute optimizer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

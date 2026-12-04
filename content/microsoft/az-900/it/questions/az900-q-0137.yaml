@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: it
+scenario: "Un team aggiunge gruppi di sicurezza di rete (NSG) per limitare il traffico tra le subnet."
+question: "A quale livello della difesa in profondità corrisponde?"
+options:
+  - { id: a, text: "Rete" }
+  - { id: b, text: "Sicurezza fisica" }
+  - { id: c, text: "Dati" }
+  - { id: d, text: "Applicazione" }
+explanation:
+  correct: "Il livello di rete limita la comunicazione tra le risorse."
+  wrong:
+    b: "Edifici dei data center."
+    c: "Protegge i dati stessi."
+    d: "Codice sicuro."

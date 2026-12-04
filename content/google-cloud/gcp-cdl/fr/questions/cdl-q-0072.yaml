@@ -1,0 +1,16 @@
+id: cdl-q-0072
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise veut qu'une politique définie une seule fois s'applique à chaque projet de son service finance."
+question: "Où dans la hiérarchie des ressources doit-elle définir la politique ?"
+options:
+  - { id: a, text: "Sur chaque VM du service" }
+  - { id: b, text: "Sur un seul projet uniquement" }
+  - { id: c, text: "Sur le dossier finance qui contient les projets du service" }
+  - { id: d, text: "Sur un bucket Cloud Storage" }
+explanation:
+  correct: "Les politiques définies sur un dossier sont héritées par les projets et ressources qui se trouvent en dessous."
+  wrong:
+    a: "Une application ressource par ressource est la plus difficile à maintenir cohérente."
+    b: "Les autres projets n'hériteraient pas de la politique."
+    d: "Les buckets sont des ressources, et non des conteneurs de projets."

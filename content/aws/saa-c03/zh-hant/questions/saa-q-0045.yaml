@@ -1,0 +1,16 @@
+id: saa-q-0045
+exam: saa-c03
+lang: zh-hant
+scenario: "位於私有子網路中的 EC2 執行個體每天透過 NAT 閘道從 S3 下載數 TB 的資料，導致 NAT 資料處理費用相當高昂。"
+question: "最具成本效益的變更方式為何？"
+options:
+  - { id: a, text: "為 S3 新增閘道 VPC 端點並更新路由表" }
+  - { id: b, text: "新增第二個 NAT 閘道" }
+  - { id: c, text: "將執行個體移至公有子網路" }
+  - { id: d, text: "使用 S3 Transfer Acceleration" }
+explanation:
+  correct: "S3 與 DynamoDB 的閘道端點為免費服務，並可讓流量繞過 NAT 閘道。"
+  wrong:
+    b: "增加 NAT 容量反而會增加成本。"
+    c: "會削弱安全性。"
+    d: "該功能用於加速長距離上傳，且會產生額外費用。"

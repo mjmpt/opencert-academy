@@ -1,0 +1,16 @@
+id: clf-q-0023
+exam: clf-c02
+lang: fr
+scenario: "Une petite entreprise qui a souscrit l'offre Basic Support souhaite obtenir automatiquement des recommandations sur les ports ouverts des groupes de sécurité, les ressources inactives et les limites de service."
+question: "Quel service AWS fournit ces contrôles ?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: "Trusted Advisor inspecte votre environnement et recommande des moyens de réduire les coûts, d'améliorer la disponibilité et les performances, et de combler les lacunes de sécurité. L'offre Basic Support donne accès aux contrôles des limites de service et à certains contrôles de sécurité ; les offres supérieures donnent accès à tous les contrôles."
+  wrong:
+    b: "Le Health Dashboard affiche les événements AWS qui touchent vos ressources."
+    c: "Detective aide à investiguer la cause profonde des constats de sécurité."
+    d: "Marketplace vend des logiciels tiers."

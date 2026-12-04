@@ -1,0 +1,17 @@
+id: az900-q-0130
+exam: az-900
+lang: ko
+scenario: "쇼핑 앱에서 고객이 브랜딩된 페이지에서 이메일이나 소셜 계정으로 회원가입을 하기를 원합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "고객용 외부 ID (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "관리 그룹" }
+answer: [a]
+explanation:
+  correct: "고객용 외부 ID는 고객 중심의 회원가입 및 로그인을 제공합니다."
+  wrong:
+    b: "레거시 도메인 기능용입니다."
+    c: "리소스 액세스용입니다."
+    d: "구독 조직화용입니다."

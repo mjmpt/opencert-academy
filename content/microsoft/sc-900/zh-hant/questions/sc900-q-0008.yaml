@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: zh-hant
+scenario: "一家公司保留內部部署的 Active Directory，但希望使用者以相同的密碼登入 Microsoft 365，驗證在雲端進行，並採用最簡單的設定。"
+question: "哪一個混合式身分選項最適合？"
+options:
+  - { id: a, text: "直通驗證" }
+  - { id: b, text: "搭配 AD FS 的聯合身分" }
+  - { id: c, text: "來賓帳戶" }
+  - { id: d, text: "密碼雜湊同步" }
+explanation:
+  correct: "密碼雜湊同步會同步密碼雜湊的雜湊值，因此驗證發生在 Microsoft Entra ID 中，所需的基礎結構也最少。"
+  wrong:
+    a: "驗證會透過代理程式在內部部署環境中進行。"
+    b: "需要更多基礎結構，而且登入仍在內部部署環境中進行。"
+    c: "這是供外部使用者使用的。"

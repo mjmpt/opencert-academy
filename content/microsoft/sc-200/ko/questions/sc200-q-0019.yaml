@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: ko
+scenario: "40개 구독의 Azure 활동 로그가 나중에 생성되는 구독을 포함하여 Microsoft Sentinel 작업 영역에 도달해야 합니다."
+question: "가장 좋은 방법은 무엇입니까?"
+options:
+  - { id: a, text: "각 구독을 수동으로 구성" }
+  - { id: b, text: "통합 문서 사용" }
+  - { id: c, text: "활동 로그를 작업 영역으로 보내는 진단 설정을 배포하는 Azure Policy 할당" }
+  - { id: d, text: "VM에 AMA 설치" }
+explanation:
+  correct: "진단 설정은 활동 로그를 작업 영역으로 전송하며, Azure Policy는 새 구독을 포함하여 대규모로 이를 적용합니다."
+  wrong:
+    a: "새 구독을 놓치게 됩니다."
+    b: "데이터를 수집하지 않습니다."
+    d: "활동 로그는 에이전트로 수집되지 않습니다."

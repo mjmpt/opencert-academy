@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: pt-br
+scenario: "Cada versão de um aplicativo web no App Service causa uma breve indisponibilidade."
+question: "O que deve ser usado para implantar sem tempo de inatividade?"
+options:
+  - { id: a, text: "Um slot de implantação de homologação e uma troca" }
+  - { id: b, text: "Aumentar a escala vertical do plano" }
+  - { id: c, text: "Um bloqueio de recurso" }
+  - { id: d, text: "Um novo plano do App Service a cada versão" }
+explanation:
+  correct: "Implantar em um slot de homologação, aquecê-lo e fazer a troca gera lançamentos sem tempo de inatividade e reversão fácil."
+  wrong:
+    b: "Mais capacidade não elimina o tempo de inatividade da implantação."
+    c: "Impede alterações."
+    d: "Desnecessário."

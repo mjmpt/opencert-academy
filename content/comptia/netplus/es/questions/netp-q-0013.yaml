@@ -1,0 +1,16 @@
+id: netp-q-0013
+exam: netplus
+lang: es
+scenario: "En una red virtual en la nube, el equipo necesita un filtro con estado aplicado a la interfaz de red de una VM."
+question: "¿Cómo se llama normalmente esto en las plataformas de nube?"
+options:
+  - { id: a, text: "Un grupo de seguridad" }
+  - { id: b, text: "Una puerta de enlace NAT" }
+  - { id: c, text: "Una puerta de enlace de internet" }
+  - { id: d, text: "Una tabla de rutas" }
+explanation:
+  correct: "Los grupos de seguridad son firewalls virtuales con estado en las instancias o subredes de las redes en la nube."
+  wrong:
+    b: "Ofrece traducción de direcciones de salida."
+    c: "Conecta la VNet con internet."
+    d: "Controla las rutas, no el filtrado."

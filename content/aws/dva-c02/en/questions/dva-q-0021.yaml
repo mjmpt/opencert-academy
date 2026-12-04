@@ -1,0 +1,31 @@
+id: dva-q-0021
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A read-heavy DynamoDB product table needs microsecond read latency with minimal code changes."
+question: "Which option fits best?"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "ElastiCache with a custom caching layer" }
+  - { id: c, text: "A global table" }
+  - { id: d, text: "Strongly consistent reads" }
+answer: [a]
+explanation:
+  correct: "DAX is an in-memory cache for DynamoDB that uses a DynamoDB-compatible client, so code changes are small."
+  wrong:
+    b: "Works but needs more code than DAX for DynamoDB reads."
+    c: "Replicates across Regions; does not give microsecond reads."
+    d: "Slower and more expensive than eventually consistent reads."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html
+    title: "In-memory acceleration with DynamoDB Accelerator (DAX)"
+    checked: 2026-11-24
+    expect: ["microsecond"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

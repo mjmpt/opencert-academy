@@ -1,0 +1,31 @@
+id: cdl-q-0038
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants a security policy to apply automatically to every project in its finance department."
+question: "Where should the policy be set?"
+options:
+  - { id: a, text: "On the folder that holds the finance projects, so it is inherited" }
+  - { id: b, text: "On each VM separately" }
+  - { id: c, text: "In a Cloud Billing report" }
+  - { id: d, text: "On a single project only" }
+answer: [a]
+explanation:
+  correct: "In the resource hierarchy, policies set on a folder are inherited by all projects and resources below it."
+  wrong:
+    b: "This does not scale and misses new resources."
+    c: "Reports show cost; they do not enforce policy."
+    d: "Other finance projects would not get it."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Resource Manager documentation)"
+    checked: 2026-11-22
+    expect: ["folders", "projects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

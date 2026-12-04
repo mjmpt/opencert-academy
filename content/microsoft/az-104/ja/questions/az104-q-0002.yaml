@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: ja
+scenario: "department 属性が \"Warehouse\" であるすべての従業員を自動的にグループに追加し、部署が変更されたときにはグループから削除する必要があります。"
+question: "何を構成する必要がありますか。"
+options:
+  - { id: a, text: "毎週更新される割り当て済みセキュリティ グループ" }
+  - { id: b, text: "所有者がメンバーを管理する Microsoft 365 グループ" }
+  - { id: c, text: "department 属性に基づく動的メンバーシップを持つセキュリティ グループ" }
+  - { id: d, text: "管理単位 (Administrative unit)" }
+explanation:
+  correct: "動的メンバーシップ ルールは、属性に基づいてユーザーを自動的に追加および削除します。これには Microsoft Entra ID P1 が必要です。"
+  wrong:
+    a: "手動操作となり、ミスが発生しやすくなります。"
+    b: "依然として手動管理になります。"
+    d: "メンバーシップではなく管理権限のスコープを区切る機能です。"

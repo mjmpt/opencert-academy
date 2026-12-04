@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: zh-hans
+scenario: "一个 IT 团队希望在一个位置为其多个账户中的 EBS 卷、RDS 数据库和 EFS 文件系统定义备份计划和保留策略。"
+question: "应该使用哪项服务？"
+options:
+  - { id: a, text: "S3 Lifecycle 规则" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backup 通过备份计划和保留规则，集中并自动化管理多项 AWS 服务的备份。"
+  wrong:
+    a: "Lifecycle 规则用于移动或过期 S3 对象，不会备份 EBS 或 RDS。"
+    b: "Storage Gateway 将本地系统连接到云存储。"
+    d: "Config 记录配置状态，不执行备份。"

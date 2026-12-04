@@ -1,0 +1,16 @@
+id: az900-q-0140
+exam: az-900
+lang: es
+scenario: "Una empresa ejecuta cargas de trabajo en Azure, en AWS y en su propio centro de datos y quiere una sola vista de la postura de seguridad."
+question: "¿Qué es cierto sobre Defender for Cloud?"
+options:
+  - { id: a, text: "Solo funciona en Azure" }
+  - { id: b, text: "Puede cubrir Azure, AWS, Google Cloud y máquinas locales" }
+  - { id: c, text: "Exige mover todas las cargas de trabajo a Azure" }
+  - { id: d, text: "Solo monitorea los costos" }
+explanation:
+  correct: "Defender for Cloud admite recursos multinube e híbridos, incluso mediante Azure Arc."
+  wrong:
+    a: "También se conecta a otras nubes."
+    c: "No."
+    d: "Es un servicio de seguridad."

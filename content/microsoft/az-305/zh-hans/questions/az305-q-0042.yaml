@@ -1,0 +1,16 @@
+id: az305-q-0042
+exam: az-305
+lang: zh-hans
+scenario: "一个团队需要在 30 个微服务中使用自定义 Kubernetes Operator 和服务网格。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Container Apps" }
+  - { id: b, text: "App Service" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Kubernetes Service" }
+explanation:
+  correct: "AKS 提供托管的控制平面和完整的 Kubernetes API，可用于 Operator 和服务网格。"
+  wrong:
+    a: "它不向用户开放用于自定义 Operator 的 Kubernetes API。"
+    b: "它不是容器编排器。"
+    c: "这是事件驱动的代码执行服务。"

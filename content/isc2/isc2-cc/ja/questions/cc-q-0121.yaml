@@ -1,0 +1,16 @@
+id: cc-q-0121
+exam: isc2-cc
+lang: ja
+scenario: "インシデント中に収集されたディスクイメージが裁判で使用される可能性があります。"
+question: "何を維持する必要がありますか。"
+options:
+  - { id: a, text: "リスク登録簿" }
+  - { id: b, text: "証拠保全の連鎖 (Chain of custody) の記録" }
+  - { id: c, text: "変更チケット" }
+  - { id: d, text: "フィッシング訓練" }
+explanation:
+  correct: "証拠保全の連鎖は、誰がいつ証拠を取り扱ったかを記録します。"
+  wrong:
+    a: "証拠の取り扱いに関するものではありません。"
+    c: "証拠管理のためのものではありません。"
+    d: "無関係です。"

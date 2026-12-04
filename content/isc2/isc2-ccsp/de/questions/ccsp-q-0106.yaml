@@ -1,0 +1,16 @@
+id: ccsp-q-0106
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Team stellt zwanzigmal am Tag in die Produktion bereit. Sicherheitsprüfungen finden einmal im Quartal statt."
+question: "Wie sollte Sicherheit zu diesem Tempo passen?"
+options:
+  - { id: a, text: "Sicherheitstests in der CI/CD-Pipeline automatisieren und manuelle Prüfungen für risikoreiche Änderungen beibehalten" }
+  - { id: b, text: "Releases auf vierteljährlich verlangsamen" }
+  - { id: c, text: "Sicherheit bei kleinen Änderungen überspringen" }
+  - { id: d, text: "Nur das erste Release prüfen" }
+explanation:
+  correct: "DevSecOps integriert automatisierte Prüfungen in jeden Pipeline-Lauf."
+  wrong:
+    b: "Verliert den geschäftlichen Nutzen."
+    c: "Auch kleine Änderungen können gravierende Fehler einbringen."
+    d: "Spätere Änderungen bleiben ungeprüft."

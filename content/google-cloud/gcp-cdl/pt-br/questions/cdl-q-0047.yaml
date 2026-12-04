@@ -1,0 +1,16 @@
+id: cdl-q-0047
+exam: gcp-cdl
+lang: pt-br
+scenario: "Clientes na Europa acham uma loja online lenta porque os servidores estão na América do Sul. O link tem largura de banda de sobra."
+question: "Qual fator causa principalmente a lentidão?"
+options:
+  - { id: a, text: "Falta de largura de banda" }
+  - { id: b, text: "Latência causada pela distância que as requisições precisam percorrer" }
+  - { id: c, text: "Registros DNS com o tipo errado" }
+  - { id: d, text: "Zonas demais na região" }
+explanation:
+  correct: "Latência é o tempo que uma requisição leva para ir e voltar; a distância a determina. Servir de uma região mais próxima ou usar cache na borda a reduz."
+  wrong:
+    a: "O cenário diz que há largura de banda de sobra."
+    c: "Um problema de DNS impediria a resolução, não apenas deixaria as páginas lentas."
+    d: "Zonas acrescentam disponibilidade, não atraso."

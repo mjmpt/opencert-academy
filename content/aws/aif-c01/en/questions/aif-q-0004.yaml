@@ -1,0 +1,31 @@
+id: aif-q-0004
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A utility company must calculate late-payment fees exactly as a formula in its customer contract states."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Train a regression model on past fees" }
+  - { id: b, text: "Implement the formula in ordinary code" }
+  - { id: c, text: "Use a foundation model to compute the fee" }
+  - { id: d, text: "Use clustering to group customers first" }
+answer: [b]
+explanation:
+  correct: "AI is not appropriate when a specific, rule-based outcome is required. Deterministic code is cheaper and exact."
+  wrong:
+    a: "A known exact rule does not need a prediction."
+    c: "An FM could be wrong and nondeterministic."
+    d: "Clustering does not compute a defined fee."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-22
+    expect: ["agentic ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

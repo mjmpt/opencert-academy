@@ -1,0 +1,16 @@
+id: ace-q-0023
+exam: gcp-ace
+lang: pt-br
+scenario: "Um grupo gerenciado de instâncias precisa passar para uma nova versão do aplicativo sem queda de capacidade."
+question: "O que o engenheiro deve fazer?"
+options:
+  - { id: a, text: "Editar o modelo de instância existente" }
+  - { id: b, text: "Excluir e recriar o grupo" }
+  - { id: c, text: "Criar um modelo de instância novo e iniciar uma atualização gradual com max unavailable em 0" }
+  - { id: d, text: "Entrar por SSH em cada VM e atualizar manualmente" }
+explanation:
+  correct: "Uma atualização gradual substitui as VMs pelo novo modelo aos poucos; max unavailable 0 com surge mantém a capacidade."
+  wrong:
+    a: "Modelos de instância são imutáveis."
+    b: "Causa indisponibilidade."
+    d: "Não é gerenciado nem repetível."

@@ -1,0 +1,16 @@
+id: dva-q-0059
+exam: dva-c02
+lang: pt-br
+scenario: "As liberações de produção precisam esperar a aprovação do product owner, com um aprovador e um comentário registrados."
+question: "O que deve ser adicionado ao pipeline?"
+options:
+  - { id: a, text: "Uma ação de aprovação manual com uma notificação SNS" }
+  - { id: b, text: "Uma ação do CodeBuild que espera um tempo fixo" }
+  - { id: c, text: "Uma ação de origem do S3" }
+  - { id: d, text: "Um segundo pipeline" }
+explanation:
+  correct: "As ações de aprovação pausam o estágio até que um usuário autorizado aprove ou rejeite, e registram o usuário e o comentário."
+  wrong:
+    b: "Não registra aprovações."
+    c: "Inicia pipelines, não controla a passagem entre estágios."
+    d: "Adiciona trabalho sem um registro de aprovação."

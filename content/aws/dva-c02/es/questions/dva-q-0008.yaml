@@ -1,0 +1,16 @@
+id: dva-q-0008
+exam: dva-c02
+lang: es
+scenario: "Los registros de navegación de miles de dispositivos deben procesarse en orden por dispositivo, con varias aplicaciones consumidoras que leen los mismos datos y con reproducción durante 24 horas."
+question: "¿Qué servicio encaja mejor?"
+options:
+  - { id: a, text: "Una cola estándar de Amazon SQS" }
+  - { id: b, text: "Amazon Kinesis Data Streams con el ID del dispositivo como clave de partición" }
+  - { id: c, text: "Un tema estándar de Amazon SNS" }
+  - { id: d, text: "Notificaciones de eventos de Amazon S3" }
+explanation:
+  correct: "Kinesis mantiene los registros ordenados por shard (según la clave de partición), los conserva para poder reproducirlos y permite que varios consumidores lean el mismo flujo."
+  wrong:
+    a: "No garantiza el orden y cada mensaje va a un único consumidor."
+    c: "No ofrece orden ni reproducción."
+    d: "Son eventos por objeto, no flujos ordenados."

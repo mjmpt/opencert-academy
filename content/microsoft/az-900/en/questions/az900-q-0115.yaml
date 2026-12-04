@@ -1,0 +1,31 @@
+id: az900-q-0115
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app must keep reading its data from a second region while the primary region is down, without waiting for failover."
+question: "Which option fits?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "GRS" }
+  - { id: d, text: "RA-GRS or RA-GZRS" }
+answer: [d]
+explanation:
+  correct: "Read-access geo-redundant options allow reads from the secondary region at any time."
+  wrong:
+    a: "One datacenter."
+    b: "One region."
+    c: "Secondary not readable until failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+    title: "Azure Storage redundancy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["geo-redundant storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

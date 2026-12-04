@@ -1,0 +1,16 @@
+id: az900-q-0149
+exam: az-900
+lang: id
+scenario: "Engineer harus dapat mengubah pengaturan pada database produksi tetapi tidak boleh menghapusnya secara tidak sengaja."
+question: "Lock manakah yang sesuai?"
+options:
+  - { id: a, text: "CanNotDelete" }
+  - { id: b, text: "ReadOnly" }
+  - { id: c, text: "Tanpa lock, gunakan tag" }
+  - { id: d, text: "Sebuah budget" }
+explanation:
+  correct: "CanNotDelete mengizinkan pembacaan dan perubahan tetapi memblokir penghapusan."
+  wrong:
+    b: "Juga memblokir perubahan."
+    c: "Tag tidak memberikan perlindungan."
+    d: "Kontrol biaya."

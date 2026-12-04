@@ -1,0 +1,16 @@
+id: clf-q-0014
+exam: clf-c02
+lang: it
+scenario: "Un'azienda sposta un'attività di elaborazione di immagini da EC2 a AWS Lambda."
+question: "Quale responsabilità passa dall'azienda ad AWS con questo cambiamento?"
+options:
+  - { id: a, text: "Decidere quali permessi IAM ha la funzione" }
+  - { id: b, text: "Proteggere le immagini del cliente che la funzione elabora" }
+  - { id: c, text: "Scrivere codice sicuro per la funzione" }
+  - { id: d, text: "Applicare le patch al sistema operativo e al runtime su cui gira il codice" }
+explanation:
+  correct: "Con Lambda, AWS gestisce i server, le patch del sistema operativo e del runtime. Il cliente conserva il codice, i suoi permessi e i dati."
+  wrong:
+    a: "I permessi IAM sono sempre una decisione del cliente."
+    b: "I dati del cliente restano responsabilità del cliente in ogni servizio."
+    c: "Il codice è la parte del cliente in un'applicazione serverless."

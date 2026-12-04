@@ -1,0 +1,16 @@
+id: netp-q-0001
+exam: netplus
+lang: de
+scenario: "Ein Techniker bestätigt, dass ein PC eine Link-LED und eine korrekte IP-Adresse hat, aber eine Webanwendung lädt nicht, weil der Dienst auf dem Server gestoppt ist."
+question: "Auf welcher OSI-Schicht liegt das Problem?"
+options:
+  - { id: a, text: "Schicht 1" }
+  - { id: b, text: "Schicht 3" }
+  - { id: c, text: "Schicht 7" }
+  - { id: d, text: "Schicht 2" }
+explanation:
+  correct: "Der Anwendungsdienst selbst ist ausgefallen, was zur Anwendungsschicht gehört."
+  wrong:
+    a: "Die Link-LED zeigt, dass die Bitübertragungsschicht funktioniert."
+    b: "Die Adressierung ist korrekt."
+    d: "Frames erreichen den Switch."

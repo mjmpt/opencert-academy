@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: es
+scenario: "Un usuario pega un documento muy largo en un chat y el modelo ignora los primeros capítulos."
+question: "¿Cuál es el motivo más probable?"
+options:
+  - { id: a, text: "La entrada superó la ventana de contexto del modelo, así que se recortó el texto inicial" }
+  - { id: b, text: "El modelo estaba fuera de servicio" }
+  - { id: c, text: "La temperatura estaba en cero" }
+  - { id: d, text: "El modelo no tiene embeddings" }
+explanation:
+  correct: "La ventana de contexto limita cuántos tokens puede considerar el modelo a la vez."
+  wrong:
+    b: "Respondió."
+    c: "No descarta texto."
+    d: "Todos los modelos los usan internamente."

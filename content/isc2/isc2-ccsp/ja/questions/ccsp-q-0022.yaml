@@ -1,0 +1,16 @@
+id: ccsp-q-0022
+exam: isc2-ccsp
+lang: ja
+scenario: "ユーザーが URL 内のアカウント ID を変更すると、API が別の顧客のデータを返します。"
+question: "これはどの OWASP API Security のリスクですか。"
+options:
+  - { id: a, text: "セキュリティの設定ミス（Security misconfiguration）" }
+  - { id: b, text: "無制限のリソース消費（Unrestricted resource consumption）" }
+  - { id: c, text: "オブジェクトレベルの認可不備（Broken object level authorization）" }
+  - { id: d, text: "サーバーサイドリクエストフォージェリ（SSRF）" }
+explanation:
+  correct: "API が、呼び出し元に特定のオブジェクトへアクセスする権限があるかどうかを確認していません。"
+  wrong:
+    a: "その可能性はありますが、この特定のリスクではありません。"
+    b: "リソースの悪用です。"
+    d: "別の種類の攻撃です。"

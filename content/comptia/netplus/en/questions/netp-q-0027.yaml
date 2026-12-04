@@ -1,0 +1,31 @@
+id: netp-q-0027
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Most traffic in a data center flows between servers, not to the internet."
+question: "What is this traffic pattern called?"
+options:
+  - { id: a, text: "North-south" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "East-west" }
+answer: [d]
+explanation:
+  correct: "East-west traffic flows between systems inside the data center."
+  wrong:
+    a: "Traffic in and out of the data center."
+    b: "A traffic type, not a flow direction."
+    c: "A traffic type."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "RFC 7348, VXLAN"
+    checked: 2026-11-24
+    expect: ["virtual extensible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

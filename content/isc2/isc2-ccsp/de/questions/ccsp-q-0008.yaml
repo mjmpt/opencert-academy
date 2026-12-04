@@ -1,0 +1,16 @@
+id: ccsp-q-0008
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Posture-Scan findet Object-Storage-Buckets, die für jeden im Internet lesbar sind."
+question: "Welche präventive Kontrolle ist am wirksamsten?"
+options:
+  - { id: a, text: "Die Buckets umbenennen" }
+  - { id: b, text: "Die Objekte mit Anbieterschlüsseln verschlüsseln" }
+  - { id: c, text: "Wöchentliche manuelle Überprüfungen" }
+  - { id: d, text: "Öffentlichen Zugriff auf Organisationsebene blockieren und nur genehmigte Ausnahmen zulassen" }
+explanation:
+  correct: "Richtlinien auf Organisationsebene verhindern Fehlkonfigurationen über alle Konten hinweg."
+  wrong:
+    a: "Sicherheit durch Verschleierung."
+    b: "Öffentliche Leser erhalten dennoch entschlüsselte Daten über den Dienst."
+    c: "Erkennt Probleme zu spät."

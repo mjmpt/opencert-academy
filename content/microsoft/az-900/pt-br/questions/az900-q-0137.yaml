@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: pt-br
+scenario: "Uma equipe acrescenta grupos de segurança de rede para limitar o tráfego entre sub-redes."
+question: "Qual camada da defesa em profundidade é essa?"
+options:
+  - { id: a, text: "Rede" }
+  - { id: b, text: "Segurança física" }
+  - { id: c, text: "Dados" }
+  - { id: d, text: "Aplicação" }
+explanation:
+  correct: "A camada de rede limita a comunicação entre os recursos."
+  wrong:
+    b: "Prédios dos datacenters."
+    c: "Protege os próprios dados."
+    d: "Código seguro."

@@ -1,0 +1,31 @@
+id: aplus-q-0104
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A vendor sends software as an ISO file."
+question: "How can it be opened on Windows without burning a disc?"
+options:
+  - { id: a, text: "Rename it to .zip" }
+  - { id: b, text: "Mount the ISO in File Explorer" }
+  - { id: c, text: "Open it in Notepad" }
+  - { id: d, text: "Convert it with diskpart" }
+answer: [b]
+explanation:
+  correct: "Windows mounts ISO files as virtual drives."
+  wrong:
+    a: "Not reliable."
+    c: "Not useful."
+    d: "Not a diskpart task."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/deployment/windows-deployment-scenarios-and-tools
+    title: "Windows deployment scenarios and tools (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

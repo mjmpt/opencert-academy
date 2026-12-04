@@ -1,0 +1,16 @@
+id: ace-q-0009
+exam: gcp-ace
+lang: es
+scenario: "Un trabajo de renderizado por lotes dura horas, puede reanudarse desde puntos de control y debe costar lo menos posible."
+question: "¿Qué opción de Compute Engine encaja?"
+options:
+  - { id: a, text: "Nodos de un solo inquilino (sole-tenant)" }
+  - { id: b, text: "Descuentos por compromiso de uso de tres años" }
+  - { id: c, text: "Spot VM" }
+  - { id: d, text: "Tipos de máquina optimizados para memoria" }
+explanation:
+  correct: "Las Spot VM ofrecen grandes descuentos para cargas que toleran interrupciones."
+  wrong:
+    a: "Más caros; para necesidades de aislamiento."
+    b: "Un compromiso para trabajos intermitentes puede desperdiciar dinero."
+    d: "La familia de máquinas no resuelve el precio del trabajo interrumpible."

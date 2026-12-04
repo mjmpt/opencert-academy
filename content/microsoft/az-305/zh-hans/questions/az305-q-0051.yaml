@@ -1,0 +1,16 @@
+id: az305-q-0051
+exam: az-305
+lang: zh-hans
+scenario: "一家公司必须为 300 个工作负载逐一决定是停用、重新托管、重新平台化还是替换。"
+question: "哪个框架可以指导这项工作？"
+options:
+  - { id: a, text: "仅 Azure Well-Architected Framework" }
+  - { id: b, text: "ITIL" }
+  - { id: c, text: "Microsoft Azure Cloud Adoption Framework（迁移方法论）" }
+  - { id: d, text: "OWASP Top 10" }
+explanation:
+  correct: "CAF 涵盖策略、规划、就绪和针对整个资产的迁移方法。"
+  wrong:
+    a: "它评估工作负载质量，而不是每个工作负载的迁移策略。"
+    b: "这是服务管理框架。"
+    d: "这是 Web 安全风险清单。"

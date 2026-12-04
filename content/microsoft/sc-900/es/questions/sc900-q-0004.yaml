@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: es
+scenario: "Una norma exige que los datos personales recogidos en un país estén sujetos a las leyes de ese país, se procesen donde se procesen."
+question: "¿Qué concepto describe esto?"
+options:
+  - { id: a, text: "Residencia de datos" }
+  - { id: b, text: "Soberanía de datos" }
+  - { id: c, text: "Clasificación de datos" }
+  - { id: d, text: "Defensa en profundidad" }
+explanation:
+  correct: "La soberanía de datos significa que los datos están sujetos a las leyes del país donde se recogen o almacenan."
+  wrong:
+    a: "La residencia es dónde se guardan físicamente."
+    c: "Etiqueta los datos según su sensibilidad."
+    d: "Un enfoque de seguridad por capas."

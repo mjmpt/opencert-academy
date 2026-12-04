@@ -1,0 +1,16 @@
+id: netp-q-0071
+exam: netplus
+lang: pt-br
+scenario: "A equipe de recuperação de desastres quer verificar o plano sem tocar nos sistemas de produção."
+question: "Qual teste atende a essa necessidade?"
+options:
+  - { id: a, text: "Failover completo" }
+  - { id: b, text: "Desligar o data center principal" }
+  - { id: c, text: "Apagar os backups para testar a recuperação" }
+  - { id: d, text: "Um exercício de mesa (tabletop)" }
+explanation:
+  correct: "Exercícios de mesa percorrem os cenários no papel ou em uma reunião, sem impacto nos sistemas."
+  wrong:
+    a: "Move a produção."
+    b: "Causa interrupção."
+    c: "Destrutivo."

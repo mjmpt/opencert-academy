@@ -1,0 +1,16 @@
+id: ccsp-q-0027
+exam: isc2-ccsp
+lang: de
+scenario: "Eine aus dem Internet erreichbare Anwendung benötigt eine Filterung von Injection- und Cross-Site-Scripting-Versuchen sowie von Bot-Datenverkehr."
+question: "Welche Komponente passt dazu?"
+options:
+  - { id: a, text: "Database Activity Monitoring" }
+  - { id: b, text: "XML-Gateway" }
+  - { id: c, text: "Web Application Firewall" }
+  - { id: d, text: "Service Mesh" }
+explanation:
+  correct: "Eine WAF untersucht HTTP-Datenverkehr auf gängige Webangriffe; sie ergänzt sicheren Code."
+  wrong:
+    a: "Überwacht Datenbanken."
+    b: "XML-Dienste."
+    d: "Interner Dienstverkehr."

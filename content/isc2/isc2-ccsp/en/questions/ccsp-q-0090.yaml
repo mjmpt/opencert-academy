@@ -1,0 +1,31 @@
+id: ccsp-q-0090
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data center wants to stop a visitor from following an employee through the secure door."
+question: "Which physical control addresses tailgating?"
+options:
+  - { id: a, text: "A mantrap or interlocking doors that admit one person at a time" }
+  - { id: b, text: "A CCTV notice at reception" }
+  - { id: c, text: "A higher fence around the parking lot" }
+  - { id: d, text: "Stronger Wi-Fi passwords" }
+answer: [a]
+explanation:
+  correct: "Mantraps and turnstiles enforce single-person entry at sensitive doors."
+  wrong:
+    b: "Deters but does not prevent."
+    c: "Outer perimeter only."
+    d: "Logical control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

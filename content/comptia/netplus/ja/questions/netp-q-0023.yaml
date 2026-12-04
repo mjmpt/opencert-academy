@@ -1,0 +1,16 @@
+id: netp-q-0023
+exam: netplus
+lang: ja
+scenario: "スイッチに空きの SFP+ スロットがあり、マルチモード光ファイバ上で 10 Gbps の短距離接続を行う必要があります。"
+question: "どのトランシーバが適していますか。"
+options:
+  - { id: a, text: "10GBASE-LR" }
+  - { id: b, text: "10GBASE-SR" }
+  - { id: c, text: "1000BASE-T" }
+  - { id: d, text: "100BASE-FX" }
+explanation:
+  correct: "10GBASE-SR は短距離伝送にマルチモード光ファイバを使用します。"
+  wrong:
+    a: "シングルモード光ファイバによる長距離用です。"
+    c: "銅線、1 Gbps 用です。"
+    d: "100 Mbps 用です。"

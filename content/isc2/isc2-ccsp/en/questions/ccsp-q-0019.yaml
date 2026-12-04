@@ -1,0 +1,31 @@
+id: ccsp-q-0019
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Exposure costs about 400,000 EUR per event and is expected 0.3 times per year."
+question: "What is the annualized loss expectancy?"
+options:
+  - { id: a, text: "120,000 EUR" }
+  - { id: b, text: "400,000 EUR" }
+  - { id: c, text: "1,333,333 EUR" }
+  - { id: d, text: "40,000 EUR" }
+answer: [a]
+explanation:
+  correct: "ALE = SLE x ARO = 400,000 x 0.3."
+  wrong:
+    b: "That is the SLE."
+    c: "Division instead of multiplication."
+    d: "Wrong calculation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "NIST SP 800-30 Rev. 1"
+    checked: 2026-11-24
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

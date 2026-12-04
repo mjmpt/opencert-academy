@@ -1,0 +1,16 @@
+id: az900-q-0136
+exam: az-900
+lang: de
+scenario: "Administratoren erhalten Administratorrechte nur fuer die Stunde, in der sie diese fuer eine Aenderung benoetigen."
+question: "Welches Zero Trust-Prinzip wird angewendet?"
+options:
+  - { id: a, text: "Explicitly verify (Explizit verifizieren)" }
+  - { id: b, text: "Use least privilege access (Zugriff mit den geringsten Rechten nutzen)" }
+  - { id: c, text: "Assume breach (Von einem Sicherheitsverstoss ausgehen)" }
+  - { id: d, text: "Verbrauchsbasiertes Modell" }
+explanation:
+  correct: "Das Prinzip der geringsten Rechte umfasst Just-in-Time- und Just-Enough-Zugriff."
+  wrong:
+    a: "Bezieht sich auf die Authentifizierung mit allen Signalen."
+    c: "Bezieht sich auf die Begrenzung des Schadensradius und Bedrohungserkennung."
+    d: "Ein Preismodell."

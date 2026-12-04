@@ -1,0 +1,16 @@
+id: ai901-q-0034
+exam: ai-901
+lang: pt-br
+scenario: "Um assistente de serviço público funciona bem para a equipe do projeto, mas moradores idosos e usuários de leitores de tela têm dificuldade com ele."
+question: "Qual princípio deve orientar a correção?"
+options:
+  - { id: a, text: "Responsabilização" }
+  - { id: b, text: "Equidade" }
+  - { id: c, text: "Inclusão" }
+  - { id: d, text: "Privacidade e proteção" }
+explanation:
+  correct: "O design inclusivo torna a IA utilizável e útil para pessoas de todas as capacidades."
+  wrong:
+    a: "Trata de quem responde pelo sistema."
+    b: "Trata de resultados iguais entre grupos."
+    d: "Trata da proteção de dados."

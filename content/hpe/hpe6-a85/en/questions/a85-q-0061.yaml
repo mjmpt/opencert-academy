@@ -1,0 +1,31 @@
+id: a85-q-0061
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users report \"no internet\". The technician wants to reboot the access switch immediately."
+question: "According to a structured method, what comes first?"
+options:
+  - { id: a, text: "Reboot to clear the fault" }
+  - { id: b, text: "Define the problem and gather information such as client IP settings and recent changes" }
+  - { id: c, text: "Replace the switch" }
+  - { id: d, text: "Close the ticket" }
+answer: [b]
+explanation:
+  correct: "Define, gather and scope before changing anything."
+  wrong:
+    a: "Destroys evidence and may widen impact."
+    c: "Premature."
+    d: "Nothing fixed."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

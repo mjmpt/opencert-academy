@@ -1,0 +1,16 @@
+id: cissp-q-0138
+exam: isc2-cissp
+lang: zh-hans
+scenario: "每天都有机密纸质报告被遗留在共享打印机上。"
+question: "哪一项处理控制最能解决这一问题？"
+options:
+  - { id: a, text: "安全打印释放：只有用户在打印机旁刷卡后才会打印" }
+  - { id: b, text: "加密文件共享" }
+  - { id: c, text: "延长保留期限" }
+  - { id: d, text: "去除报告上的标签" }
+explanation:
+  correct: "处理要求同样适用于打印输出。拉取式打印会将文件保留在队列中，直到所有者到场。"
+  wrong:
+    b: "问题出在纸质输出上。"
+    c: "与此无关。"
+    d: "标签有助于处理。"

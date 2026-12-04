@@ -1,0 +1,16 @@
+id: az900-q-0077
+exam: az-900
+lang: zh-hans
+scenario: "财务团队希望预测明年的云支出并获得一致的应用程序性能。"
+question: "哪个云优势同时涵盖了成本和性能预测？"
+options:
+  - { id: a, text: "可预测性" }
+  - { id: b, text: "敏捷性" }
+  - { id: c, text: "地理分布" }
+  - { id: d, text: "容错能力" }
+explanation:
+  correct: "可预测性既涵盖了可预测的性能，又涵盖了可预测的成本。"
+  wrong:
+    b: "关于变化的速度。"
+    c: "关于位置。"
+    d: "关于应对故障。"

@@ -1,0 +1,16 @@
+id: az305-q-0039
+exam: az-305
+lang: de
+scenario: "Ein flexibler PostgreSQL-Server muss bei einem Ausfall seiner Zone automatisch weiterlaufen, ohne Datenverlust."
+question: "Welche Option passt?"
+options:
+  - { id: a, text: "Lesereplikat in derselben Zone" }
+  - { id: b, text: "Nur geo-redundante Sicherung" }
+  - { id: c, text: "Burstable-Tarif" }
+  - { id: d, text: "Zonenredundante Hochverfügbarkeit" }
+explanation:
+  correct: "Die zonenredundante Hochverfügbarkeit hält einen synchronen Standby in einer anderen Zone vor, mit automatischem Failover."
+  wrong:
+    a: "Asynchron und in derselben Zone."
+    b: "Die Wiederherstellung ist langsam."
+    c: "Ein Leistungstarif, keine Hochverfügbarkeit."

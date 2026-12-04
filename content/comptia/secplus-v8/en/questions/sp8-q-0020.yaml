@@ -1,0 +1,31 @@
+id: sp8-q-0020
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web server log contains the request /download?file=../../../../etc/passwd."
+question: "Which attack was attempted?"
+options:
+  - { id: a, text: "SQL injection" }
+  - { id: b, text: "Cross-site scripting" }
+  - { id: c, text: "Buffer overflow" }
+  - { id: d, text: "Directory traversal" }
+answer: [d]
+explanation:
+  correct: "Sequences of ../ try to climb out of the intended directory to reach other files, which is directory traversal."
+  wrong:
+    a: "No SQL syntax is present."
+    b: "No script content is present."
+    c: "No oversized input is present."
+sources:
+  - url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+    title: "Input Validation Cheat Sheet (OWASP)"
+    checked: 2026-11-22
+    expect: ["input validation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

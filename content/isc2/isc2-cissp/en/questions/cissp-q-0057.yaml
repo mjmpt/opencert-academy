@@ -1,0 +1,31 @@
+id: cissp-q-0057
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "IoT cameras, building controls and finance PCs share one flat network."
+question: "What is the BEST first architectural step?"
+options:
+  - { id: a, text: "Segment the network by function and trust level" }
+  - { id: b, text: "Buy faster switches" }
+  - { id: c, text: "Disable logging to reduce noise" }
+  - { id: d, text: "Give all devices public IP addresses" }
+answer: [a]
+explanation:
+  correct: "Segmentation limits lateral movement and lets each zone get suitable controls."
+  wrong:
+    b: "Speed does not add security."
+    c: "Removes visibility."
+    d: "Increases exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/215/final
+    title: "SP 800-215, Guide to a Secure Enterprise Network Landscape (NIST)"
+    checked: 2026-11-23
+    expect: ["enterprise network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

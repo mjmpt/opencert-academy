@@ -1,0 +1,16 @@
+id: cissp-q-0170
+exam: isc2-cissp
+lang: zh-hans
+scenario: "财务团队要求一个人创建供应商付款，另一个人批准该付款。"
+question: "这里应用的是哪一项原则？"
+options:
+  - { id: a, text: "职责分离" }
+  - { id: b, text: "需要知道" }
+  - { id: c, text: "岗位轮换" }
+  - { id: d, text: "仅适用最小权限" }
+explanation:
+  correct: "职责分离将敏感任务拆分开，使任何一个人都无法单独完成欺诈行为。"
+  wrong:
+    b: "与信息访问有关。"
+    c: "指将人员在不同岗位之间调动。"
+    d: "两者相关，但任务拆分才是关键。"

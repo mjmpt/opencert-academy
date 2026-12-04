@@ -1,0 +1,16 @@
+id: dva-q-0054
+exam: dva-c02
+lang: zh-hans
+scenario: "希望在控制台中显示每次流水线构建的单元测试结果以及通过和失败计数。"
+question: "开发人员应当添加什么？"
+options:
+  - { id: a, text: "CloudWatch 控制面板" }
+  - { id: b, text: "人工审批操作" }
+  - { id: c, text: "在 CodeBuild buildspec 中添加包含 JUnit XML 文件的 reports 部分" }
+  - { id: d, text: "在 CodeBuild 上启用 X-Ray 跟踪" }
+explanation:
+  correct: "CodeBuild 测试报告会从 buildspec 的 reports 部分读取诸如 JUnit XML 之类的结果文件。"
+  wrong:
+    a: "显示的是指标，而不是每次构建的测试结果。"
+    b: "仅用于暂停流水线。"
+    d: "不用于展示测试结果。"

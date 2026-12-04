@@ -1,0 +1,16 @@
+id: az900-q-0118
+exam: az-900
+lang: fr
+scenario: "Un administrateur a besoin d'un compte de stockage général pour les objets blob, les fichiers, les files d'attente et les tables avec toutes les options de redondance."
+question: "Quel type de compte est recommandé ?"
+options:
+  - { id: a, text: "Standard d'usage général v2" }
+  - { id: b, text: "Blobs de pages Premium" }
+  - { id: c, text: "Partages de fichiers Premium" }
+  - { id: d, text: "Blobs de blocs Premium" }
+explanation:
+  correct: "Le compte standard d'usage général v2 prend en charge tous les services de stockage principaux et constitue le choix habituel."
+  wrong:
+    b: "Blobs de pages uniquement."
+    c: "Fichiers uniquement."
+    d: "Blobs de blocs uniquement."

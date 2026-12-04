@@ -1,0 +1,16 @@
+id: netp-q-0099
+exam: netplus
+lang: ja
+scenario: "スイッチポートで CRC エラーが増加しており、ケーブルは大型モーターのすぐ横を通っています。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "DNS 障害" }
+  - { id: b, text: "電磁干渉 (EMI) によるフレームの破損" }
+  - { id: c, text: "DHCP スコープの枯渇" }
+  - { id: d, text: "VLAN の設定誤り" }
+explanation:
+  correct: "EMI は信号を破損させ、CRC/FCS エラーとして現れます。ケーブルを経路変更するかシールドしてください。"
+  wrong:
+    a: "レイヤー 1 の問題ではありません。"
+    c: "CRC エラーとは無関係です。"
+    d: "CRC エラーの原因にはなりません。"

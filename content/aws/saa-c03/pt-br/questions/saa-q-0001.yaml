@@ -1,0 +1,16 @@
+id: saa-q-0001
+exam: saa-c03
+lang: pt-br
+scenario: "Um aplicativo no EC2 lê objetos de um bucket S3. Hoje a access key e a secret key ficam em um arquivo de configuração na instância."
+question: "Qual é a forma mais segura de dar acesso ao aplicativo?"
+options:
+  - { id: a, text: "Guardar as chaves no user data da instância" }
+  - { id: b, text: "Anexar uma função do IAM à instância por um perfil de instância" }
+  - { id: c, text: "Tornar o bucket público e restringir por IP" }
+  - { id: d, text: "Criar um usuário do IAM por instância" }
+explanation:
+  correct: "Uma função de instância dá ao aplicativo credenciais temporárias que se renovam sozinhas, sem chaves guardadas na instância."
+  wrong:
+    a: "O user data pode ser lido e continua sendo uma chave permanente."
+    c: "Buckets públicos são desnecessários e arriscados."
+    d: "Continuam sendo chaves permanentes para gerenciar."

@@ -1,0 +1,31 @@
+id: ccna-q-0017
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multilayer switch must route between VLANs 10 and 20."
+question: "What is required?"
+options:
+  - { id: a, text: "Two physical routed ports and a trunk" }
+  - { id: b, text: "A native VLAN on each access port" }
+  - { id: c, text: "An EtherChannel" }
+  - { id: d, text: "SVIs for VLAN 10 and 20 with IP addresses, and ip routing enabled" }
+answer: [d]
+explanation:
+  correct: "Switch virtual interfaces give each VLAN a Layer 3 gateway, and ip routing enables routing between them."
+  wrong:
+    a: "SVIs are the usual method."
+    b: "Native VLANs apply to trunks."
+    c: "Bundling links does not route."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-22
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

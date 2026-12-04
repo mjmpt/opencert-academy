@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: ja
+scenario: "Standard パブリックロードバランサーの背後にある Web VM が異常として表示されていますが、各 VM に直接アクセスすると Web サイトは正常に動作します。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "ロードバランサーが Basic SKU を使用している" }
+  - { id: b, text: "NSG ルールが AzureLoadBalancer サービスタグからのトラフィックを拒否している" }
+  - { id: c, text: "パブリック IP が静的である" }
+  - { id: d, text: "VM にパブリック IP アドレスがない" }
+explanation:
+  correct: "正常性プローブは AzureLoadBalancer タグから送信されるため、広範な拒否ルールによってブロックされることがあります。"
+  wrong:
+    a: "シナリオでは Standard であると明記されています。"
+    c: "Standard では静的 IP が前提です。"
+    d: "ロードバランサーの背後では不要です。"

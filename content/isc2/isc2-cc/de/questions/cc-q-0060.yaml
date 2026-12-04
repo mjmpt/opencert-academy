@@ -1,0 +1,16 @@
+id: cc-q-0060
+exam: isc2-cc
+lang: de
+scenario: "Ein Geschäft speichert keine Kundenkartennummern mehr und nutzt stattdessen eine gehostete Zahlungsseite."
+question: "Um welche Risikobehandlung handelt es sich?"
+options:
+  - { id: a, text: "Übertragung" }
+  - { id: b, text: "Vermeidung" }
+  - { id: c, text: "Akzeptanz" }
+  - { id: d, text: "Abschreckung" }
+explanation:
+  correct: "Das Einstellen der Aktivität, die das Risiko verursacht, ist Risikovermeidung."
+  wrong:
+    a: "Es handelt sich nicht um eine Versicherung oder vertragliche Verlustverlagerung."
+    c: "Das Risiko wird nicht unverändert getragen."
+    d: "Abschreckung ist eine Kontrollfunktion, keine Risikobehandlung."

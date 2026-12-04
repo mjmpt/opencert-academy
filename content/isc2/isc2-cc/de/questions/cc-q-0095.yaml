@@ -1,0 +1,16 @@
+id: cc-q-0095
+exam: isc2-cc
+lang: de
+scenario: "Berechtigungen werden Arbeitsfunktionen wie \"Kreditorenbuchhaltung\" zugewiesen, und Benutzer werden diesen Funktionen zugeordnet."
+question: "Welches Modell ist das?"
+options:
+  - { id: a, text: "DAC" }
+  - { id: b, text: "RBAC" }
+  - { id: c, text: "MAC" }
+  - { id: d, text: "ABAC" }
+explanation:
+  correct: "RBAC weist Berechtigungen Rollen zu und ordnet Benutzer diesen Rollen zu."
+  wrong:
+    a: "DAC ist eigentümerbasiert."
+    c: "MAC ist kennzeichnungsbasiert."
+    d: "ABAC ist attributbasiert."

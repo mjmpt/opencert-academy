@@ -1,0 +1,16 @@
+id: cc-q-0111
+exam: isc2-cc
+lang: es
+scenario: "Los recursos se escalan automáticamente en los días de mayor carga y luego vuelven a reducirse."
+question: "¿Qué característica esencial de la nube de NIST es esta?"
+options:
+  - { id: a, text: "Servicio medido" }
+  - { id: b, text: "Acceso amplio a la red" }
+  - { id: c, text: "Elasticidad rápida" }
+  - { id: d, text: "Agrupación de recursos" }
+explanation:
+  correct: "La elasticidad rápida permite que la capacidad crezca y disminuya con rapidez."
+  wrong:
+    a: "Trata sobre la medición del uso."
+    b: "Trata sobre la accesibilidad."
+    d: "Trata sobre el multiinquilino."

@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: pt-br
+scenario: "Uma empresa quer um assistente que abra um chamado de suporte, consulte o status do pedido em outro sistema e mande e-mail ao cliente, tudo sozinho."
+question: "Qual carga de trabalho de IA é essa?"
+options:
+  - { id: a, text: "Análise de texto" }
+  - { id: b, text: "IA agêntica" }
+  - { id: c, text: "Visão computacional" }
+  - { id: d, text: "Síntese de fala" }
+explanation:
+  correct: "A IA agêntica planeja etapas e usa ferramentas para agir rumo a um objetivo."
+  wrong:
+    a: "Extrai significado de texto."
+    c: "Trabalha com imagens."
+    d: "Produz áudio falado."

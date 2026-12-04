@@ -1,0 +1,16 @@
+id: clf-q-0064
+exam: clf-c02
+lang: pt-br
+scenario: "Uma política do IAM permite que um usuário exclua objetos em um bucket. Uma segunda política anexada ao mesmo usuário nega explicitamente a exclusão de objetos nesse bucket."
+question: "O que acontece quando o usuário tenta excluir um objeto?"
+options:
+  - { id: a, text: "A exclusão tem sucesso, porque existe um Allow" }
+  - { id: b, text: "A exclusão é negada" }
+  - { id: c, text: "A política mais recente vence" }
+  - { id: d, text: "A AWS pede ao usuário root que decida" }
+explanation:
+  correct: "No IAM, as requisições são negadas por padrão, um Allow concede acesso e um Deny explícito sempre prevalece sobre um Allow."
+  wrong:
+    a: "Um Deny explícito prevalece sobre qualquer Allow."
+    c: "A idade da política não importa."
+    d: "Não existe esse pedido."

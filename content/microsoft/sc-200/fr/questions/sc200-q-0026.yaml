@@ -1,0 +1,16 @@
+id: sc200-q-0026
+exam: sc-200
+lang: fr
+scenario: "Une règle d'analyse planifiée crée un incident par alerte, et les analystes obtiennent 200 incidents quasi identiques pour une même attaque."
+question: "Quel paramètre réduit ce phénomène ?"
+options:
+  - { id: a, text: "Abaisser la gravité de la règle" }
+  - { id: b, text: "Supprimer la règle" }
+  - { id: c, text: "Le regroupement des alertes dans les paramètres d'incident de la règle" }
+  - { id: d, text: "Augmenter la période de recherche de la requête" }
+explanation:
+  correct: "Le regroupement des alertes combine les alertes liées en un seul incident, par exemple en faisant correspondre les entités dans une fenêtre temporelle."
+  wrong:
+    a: "Le nombre d'incidents ne change pas."
+    b: "Vous perdez la détection."
+    d: "Peut produire davantage de correspondances."

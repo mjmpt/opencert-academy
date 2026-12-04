@@ -1,0 +1,31 @@
+id: cc-q-0005
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst notes that a file server runs an operating system that no longer receives security updates."
+question: "In risk terms, what is the unsupported operating system?"
+options:
+  - { id: a, text: "A threat" }
+  - { id: b, text: "A vulnerability" }
+  - { id: c, text: "An impact" }
+  - { id: d, text: "A control" }
+answer: [b]
+explanation:
+  correct: "A vulnerability is a weakness that a threat can use. The unsupported OS is a weakness."
+  wrong:
+    a: "A threat is something that could exploit the weakness, such as an attacker."
+    c: "Impact is the harm that results."
+    d: "A control reduces risk; this increases it."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk
+    title: "Risk (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

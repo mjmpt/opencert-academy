@@ -1,0 +1,17 @@
+id: az900-q-0023
+exam: az-900
+lang: zh-hans
+scenario: "管理员列出了团队使用 Azure 的方式：Web 门户、Azure CLI 脚本、Azure PowerShell 和对 REST API 的调用。"
+question: "这些工具说明了哪个云优势？"
+options:
+  - { id: a, text: "云中管理 (Management in the cloud)" }
+  - { id: b, text: "云的管理 (Management of the cloud)" }
+  - { id: c, text: "弹性 (Elasticity)" }
+  - { id: d, text: "地理分发 (Geo-distribution)" }
+explanation:
+  correct: >
+    云中管理是指您如何使用云资源：Web 门户、命令行、API 和 PowerShell。
+  wrong:
+    b: 云的管理是指管理资源本身，例如自动缩放、模板和运行状况监视。
+    c: 弹性是随需求自动缩放，而不是一组管理工具。
+    d: 地理分发是关于部署到多个区域，而不是所使用的工具。

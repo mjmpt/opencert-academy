@@ -1,0 +1,16 @@
+id: cissp-q-0048
+exam: isc2-cissp
+lang: de
+scenario: "Eine Regierungsbehörde speichert Daten, die 25 Jahre lang vertraulich bleiben müssen."
+question: "Worauf sollte sie jetzt schon hinarbeiten?"
+options:
+  - { id: a, text: "Kürzere Schlüssel für höhere Geschwindigkeit" }
+  - { id: b, text: "Umstellung ausschließlich auf symmetrische Verschlüsselung" }
+  - { id: c, text: "Entfernen jeglicher Verschlüsselung aus Archiven" }
+  - { id: d, text: "Migration auf quantenresistente Algorithmen wie ML-KEM" }
+explanation:
+  correct: "Heute abgefangene Daten könnten von künftigen Quantencomputern entschlüsselt werden. Die Post-Quanten-Standards des NIST schützen langlebige Daten."
+  wrong:
+    a: "Schwächt den Schutz."
+    b: "Der Schlüsselaustausch erfordert weiterhin Public-Key-Verfahren."
+    c: "Legt die Daten offen."

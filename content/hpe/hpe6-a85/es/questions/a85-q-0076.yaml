@@ -1,0 +1,16 @@
+id: a85-q-0076
+exam: hpe6-a85
+lang: es
+scenario: "Un PC de laboratorio empieza a repartir direcciones IP incorrectas a los clientes de su VLAN."
+question: "¿Qué función del switch lo bloquea?"
+options:
+  - { id: a, text: "Storm control" }
+  - { id: b, text: "Spanning tree" }
+  - { id: c, text: "LACP" }
+  - { id: d, text: "DHCP snooping con solo los uplinks marcados como confiables" }
+explanation:
+  correct: "DHCP snooping descarta las respuestas del servidor en los puertos no confiables."
+  wrong:
+    a: "Solo limita la tasa de tráfico."
+    b: "Previene bucles."
+    c: "Es agregación de enlaces."

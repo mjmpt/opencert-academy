@@ -1,0 +1,31 @@
+id: pca-q-0024
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs 99.99 % availability for private connectivity between its data centers and Google Cloud at 20 Gbps."
+question: "Which design meets this?"
+options:
+  - { id: a, text: "One Dedicated Interconnect connection" }
+  - { id: b, text: "Redundant Dedicated Interconnect connections in two metros with Cloud Routers in more than one region" }
+  - { id: c, text: "Classic VPN" }
+  - { id: d, text: "Public internet" }
+answer: [b]
+explanation:
+  correct: "The 99.99 % SLA requires the documented redundant topology across metros and regions."
+  wrong:
+    a: "No 99.99 % SLA."
+    c: "Legacy and lower capacity."
+    d: "Not private."
+sources:
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview"
+    checked: 2026-11-24
+    expect: ["interconnect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

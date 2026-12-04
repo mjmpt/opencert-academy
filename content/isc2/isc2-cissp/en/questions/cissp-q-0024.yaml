@@ -1,0 +1,31 @@
+id: cissp-q-0024
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.12]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company distinguishes between awareness for all staff, training for specific roles and education for specialists."
+question: "Which activity is training?"
+options:
+  - { id: a, text: "Posters about tailgating in the lobby" }
+  - { id: b, text: "A secure coding course for developers" }
+  - { id: c, text: "A university degree in security" }
+  - { id: d, text: "A monthly newsletter" }
+answer: [b]
+explanation:
+  correct: "Training builds role-specific skills; awareness changes attention; education builds deep knowledge."
+  wrong:
+    a: "That is awareness."
+    c: "That is education."
+    d: "That is awareness."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-23
+    expect: ["learning program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

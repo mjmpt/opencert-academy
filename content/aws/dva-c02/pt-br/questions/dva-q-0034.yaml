@@ -1,0 +1,16 @@
+id: dva-q-0034
+exam: dva-c02
+lang: pt-br
+scenario: "O perfil de uma função Lambda tem kms:Decrypt na política do IAM, mas a descriptografia com uma chave gerenciada pelo cliente falha com AccessDenied."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "A política da chave não permite que a conta ou o perfil use a chave" }
+  - { id: b, text: "O tempo limite da função é curto demais" }
+  - { id: c, text: "A chave tem a rotação automática ativada" }
+  - { id: d, text: "O texto cifrado foi criado com uma versão anterior da chave" }
+explanation:
+  correct: "As chaves do KMS são protegidas por políticas de chave. As políticas do IAM só funcionam se a política da chave permitir que a conta (ou o perfil) use a chave."
+  wrong:
+    b: "Causaria timeouts, não AccessDenied."
+    c: "A rotação não impede a descriptografia."
+    d: "O KMS mantém o material de chaves antigo para descriptografar."

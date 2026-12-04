@@ -1,0 +1,36 @@
+id: clf-q-0040
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An IT team wants one place to define backup schedules and retention for EBS volumes,
+  RDS databases and EFS file systems across its accounts.
+question: >
+  Which service should it use?
+options:
+  - { id: a, text: "S3 Lifecycle rules" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+answer: [c]
+explanation:
+  correct: >
+    AWS Backup centralizes and automates backups across many AWS services, with backup
+    plans and retention rules.
+  wrong:
+    a: Lifecycle rules move or expire S3 objects; they do not back up EBS or RDS.
+    b: Storage Gateway connects on-premises systems to cloud storage.
+    d: Config records configuration; it does not take backups.
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: What is AWS Backup? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["centralize"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

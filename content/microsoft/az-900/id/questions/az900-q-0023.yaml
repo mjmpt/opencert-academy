@@ -1,0 +1,19 @@
+id: az900-q-0023
+exam: az-900
+lang: id
+scenario: >
+  Seorang administrator mencantumkan cara tim bekerja dengan Azure: portal web, skrip Azure CLI, Azure PowerShell, dan panggilan ke REST API.
+question: >
+  Manfaat cloud manakah yang diilustrasikan oleh alat-alat ini?
+options:
+  - { id: a, text: "Management in the cloud" }
+  - { id: b, text: "Management of the cloud" }
+  - { id: c, text: "Elasticity" }
+  - { id: d, text: "Geo-distribution" }
+explanation:
+  correct: >
+    Management in the cloud berkaitan dengan cara Anda bekerja dengan sumber daya cloud Anda: portal web, command line, API, dan PowerShell.
+  wrong:
+    b: Management of the cloud berkaitan dengan pengelolaan sumber daya itu sendiri, seperti autoscaling, template, dan pemantauan kesehatan.
+    c: Elasticity adalah penskalaan otomatis dengan permintaan, bukan sekumpulan alat manajemen.
+    d: Geo-distribution adalah tentang menerapkan ke beberapa region, bukan tentang alat yang digunakan.

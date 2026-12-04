@@ -1,0 +1,31 @@
+id: az104-q-0036
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An App Service plan in the Basic tier must scale out automatically based on CPU."
+question: "What must change?"
+options:
+  - { id: a, text: "Add a deployment slot" }
+  - { id: b, text: "Enable a custom domain" }
+  - { id: c, text: "Add an NSG" }
+  - { id: d, text: "Move the plan to Standard tier or higher and configure autoscale" }
+answer: [d]
+explanation:
+  correct: "Autoscale requires Standard tier or above; Basic supports manual scale only."
+  wrong:
+    a: "Not possible in Basic and not related to scaling."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans
+    title: "Azure App Service plans (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["app service plan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

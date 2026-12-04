@@ -1,0 +1,16 @@
+id: cc-q-0062
+exam: isc2-cc
+lang: de
+scenario: "In einem Dokument heißt es: \"Jeder Fernzugriff muss Multi-Faktor-Authentifizierung verwenden.\" Es ist vom CEO unterzeichnet."
+question: "Um welche Art von Dokument handelt es sich?"
+options:
+  - { id: a, text: "Verfahren" }
+  - { id: b, text: "Leitlinie" }
+  - { id: c, text: "Richtlinie" }
+  - { id: d, text: "Baseline" }
+explanation:
+  correct: "Richtlinien sind übergeordnete, verbindliche Grundsatzerklärungen, die von der Geschäftsleitung genehmigt werden."
+  wrong:
+    a: "Ein Verfahren würde konkrete Arbeitsschritte beschreiben."
+    b: "Eine Leitlinie wäre unverbindlich."
+    d: "Eine Baseline würde konkrete Konfigurationseinstellungen auflisten."

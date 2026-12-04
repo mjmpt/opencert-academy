@@ -1,0 +1,16 @@
+id: netp-q-0094
+exam: netplus
+lang: pt-br
+scenario: "Switches novos ainda têm as senhas de administrador padrão e o Telnet habilitado."
+question: "Qual prática resolve isso?"
+options:
+  - { id: a, text: "Hardening do dispositivo" }
+  - { id: b, text: "Agregação de links" }
+  - { id: c, text: "QoS" }
+  - { id: d, text: "Troncalização de VLAN" }
+explanation:
+  correct: "O hardening remove os padrões, desativa serviços inseguros e aplica configurações seguras."
+  wrong:
+    b: "Agrupa links."
+    c: "Prioriza o tráfego."
+    d: "Transporta VLANs."

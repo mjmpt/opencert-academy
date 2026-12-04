@@ -1,0 +1,31 @@
+id: az900-q-0129
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Contractors from a partner firm need access to one SharePoint site using their own company accounts."
+question: "What should be used?"
+options:
+  - { id: a, text: "A shared generic account" }
+  - { id: b, text: "New full employee accounts" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "B2B collaboration with guest users" }
+answer: [d]
+explanation:
+  correct: "External identities B2B collaboration lets partners sign in with their own credentials."
+  wrong:
+    a: "Insecure and untraceable."
+    b: "Unnecessary overhead."
+    c: "For servers."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["passwordless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0066
+exam: isc2-cc
+lang: es
+scenario: "Una oficina instala lectores de credenciales en la puerta de la sala de servidores."
+question: "¿A qué categoría de control pertenece?"
+options:
+  - { id: a, text: "Físico" }
+  - { id: b, text: "Técnico" }
+  - { id: c, text: "Administrativo" }
+  - { id: d, text: "Correctivo" }
+explanation:
+  correct: "Las cerraduras y los lectores de credenciales protegen el acceso físico."
+  wrong:
+    b: "No es software ni acceso lógico."
+    c: "No es una política ni un procedimiento."
+    d: "Es una función, no una categoría."

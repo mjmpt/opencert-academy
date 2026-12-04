@@ -1,0 +1,31 @@
+id: ccsp-q-0143
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer plans to use cloud-based facial recognition on store cameras."
+question: "What should it complete before processing starts?"
+options:
+  - { id: a, text: "A penetration test only" }
+  - { id: b, text: "A marketing campaign" }
+  - { id: c, text: "A data protection impact assessment" }
+  - { id: d, text: "Nothing if the provider is certified" }
+answer: [c]
+explanation:
+  correct: "GDPR requires a DPIA for processing likely to result in high risk, such as large-scale biometric processing."
+  wrong:
+    a: "Does not assess privacy risk."
+    b: "Unrelated."
+    d: "The controller remains responsible."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-24
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

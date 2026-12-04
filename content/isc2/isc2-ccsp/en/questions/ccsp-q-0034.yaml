@@ -1,0 +1,31 @@
+id: ccsp-q-0034
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud processor suffers a breach affecting customers' personal data."
+question: "What must the processor do?"
+options:
+  - { id: a, text: "Inform its customers (controllers) without undue delay so they can meet their duties" }
+  - { id: b, text: "Notify only the media" }
+  - { id: c, text: "Wait until the investigation is complete" }
+  - { id: d, text: "Notify nobody if data was encrypted with provider keys" }
+answer: [a]
+explanation:
+  correct: "Processors must inform controllers promptly; controllers handle authority and individual notifications."
+  wrong:
+    b: "Not the obligation."
+    c: "Delays controllers' obligations."
+    d: "Not a safe assumption."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-24
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

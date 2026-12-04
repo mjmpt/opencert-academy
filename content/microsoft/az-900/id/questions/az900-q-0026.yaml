@@ -1,0 +1,19 @@
+id: az900-q-0026
+exam: az-900
+lang: id
+scenario: >
+  Sebuah firma hukum harus memindahkan 120 TB file yang dipindai ke Azure Blob Storage. Tautan internetnya adalah 100 Mbps dan diperlukan untuk pekerjaan sehari-hari.
+question: >
+  Opsi mana yang memindahkan data dalam waktu terpendek tanpa menggunakan tautan tersebut?
+options:
+  - { id: a, text: "AzCopy melalui tautan internet" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Azure Data Box adalah perangkat fisik yang dikirimkan kepada Anda. Anda menyalin data secara lokal dan mengirimkannya kembali, lalu Microsoft memuatnya ke akun penyimpanan Anda. Ini dimaksudkan untuk kumpulan data besar ketika jaringan terlalu lambat.
+  wrong:
+    a: AzCopy adalah alat yang bagus, tetapi melalui tautan 100 Mbps, 120 TB akan memakan waktu berbulan-bulan dan memenuhi jalur tersebut.
+    c: Azure File Sync menyelaraskan file server dengan Azure Files; ini tetap mengirim data melalui jaringan.
+    d: Storage Explorer adalah alat grafis yang menggunakan jaringan untuk transfer juga.

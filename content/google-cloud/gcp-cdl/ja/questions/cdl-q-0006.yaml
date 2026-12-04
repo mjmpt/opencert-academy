@@ -1,0 +1,16 @@
+id: cdl-q-0006
+exam: gcp-cdl
+lang: ja
+scenario: "あるチームは、クラウド上のサーバーのオペレーティングシステムとインストール済みソフトウェアを、完全に制御したいと考えています。"
+question: "この制御を与えるサービスモデルはどれですか。"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "サーバーレス関数" }
+explanation:
+  correct: "Infrastructure as a service（IaaS）では、仮想マシンを使い、OS、ランタイム、アプリを自分で管理します。そのため、最大の制御が得られます。"
+  wrong:
+    a: "SaaS では、自社のデータと設定を除き、提供者がすべてを運用します。"
+    c: "PaaS では、提供者が OS とランタイムを管理します。"
+    d: "提供者がサーバーとランタイムを管理します。"

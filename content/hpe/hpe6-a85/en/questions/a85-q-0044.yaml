@@ -1,0 +1,31 @@
+id: a85-q-0044
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new switch gets an IP address and DNS works, but the platform shows TLS certificate errors."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Wrong VLAN on access ports" }
+  - { id: b, text: "PoE budget" }
+  - { id: c, text: "The switch clock is wrong (time not synchronized)" }
+  - { id: d, text: "Too many SSIDs" }
+answer: [c]
+explanation:
+  correct: "Certificate validation needs correct time."
+  wrong:
+    a: "Unrelated to TLS."
+    b: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+    checked: 2026-11-25
+    expect: ["Network Time Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

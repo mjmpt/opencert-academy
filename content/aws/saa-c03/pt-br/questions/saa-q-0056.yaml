@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: pt-br
+scenario: "Uma equipe quer executar contêineres no ECS sem gerenciar instâncias EC2."
+question: "Qual tipo de execução atende a essa necessidade?"
+options:
+  - { id: a, text: "Tipo de execução EC2" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "O Fargate executa contêineres sem que você provisione servidores."
+  wrong:
+    a: "Você gerencia as instâncias."
+    b: "São servidores físicos."
+    c: "É outro serviço."

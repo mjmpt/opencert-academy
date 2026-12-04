@@ -1,0 +1,31 @@
+id: cissp-q-0151
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server room fire suppression system must protect equipment and avoid water damage. The room is staffed occasionally."
+question: "Which option is usually preferred?"
+options:
+  - { id: a, text: "Wet pipe sprinklers" }
+  - { id: b, text: "Halon" }
+  - { id: c, text: "A clean agent gas system, with alarms and evacuation time for staff" }
+  - { id: d, text: "Portable class A extinguishers only" }
+answer: [c]
+explanation:
+  correct: "Clean agent systems suppress fire without water residue. Pre-discharge alarms let staff leave first."
+  wrong:
+    a: "Water damage to equipment."
+    b: "Banned for new systems in most places."
+    d: "Not enough for the room."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-26
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

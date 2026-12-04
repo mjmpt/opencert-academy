@@ -1,0 +1,16 @@
+id: cissp-q-0096
+exam: isc2-cissp
+lang: es
+scenario: "Tras la recuperación, el equipo parchea la vulnerabilidad explotada y cambia el proceso que la dejó sin parchear."
+question: "¿Qué paso es este?"
+options:
+  - { id: a, text: "Detección" }
+  - { id: b, text: "Notificación" }
+  - { id: c, text: "Remediación" }
+  - { id: d, text: "Mitigación" }
+explanation:
+  correct: "La remediación elimina las causas raíz para que el incidente no vuelva a producirse."
+  wrong:
+    a: "Ya se hizo."
+    b: "Es comunicación, no corrección."
+    d: "La mitigación limita el daño en curso."

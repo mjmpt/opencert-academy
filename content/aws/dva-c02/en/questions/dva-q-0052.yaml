@@ -1,0 +1,31 @@
+id: dva-q-0052
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After pointing the prod stage at the prod alias with a stage variable, API calls return 500 with an invalid permissions message."
+question: "What is missing?"
+options:
+  - { id: a, text: "The alias must be deleted and recreated" }
+  - { id: b, text: "A Lambda resource-based permission that allows API Gateway to invoke that alias" }
+  - { id: c, text: "A new deployment of the Lambda function" }
+  - { id: d, text: "A Cognito authorizer" }
+answer: [b]
+explanation:
+  correct: "Each alias needs its own permission for apigateway.amazonaws.com; without it API Gateway cannot invoke the function."
+  wrong:
+    a: "Not needed."
+    c: "Code is unchanged."
+    d: "Authorizers handle callers, not invoke permission."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html
+    title: "Create an alias for a Lambda function"
+    checked: 2026-11-24
+    expect: ["alias", "weight"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

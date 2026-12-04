@@ -1,0 +1,16 @@
+id: cissp-q-0168
+exam: isc2-cissp
+lang: de
+scenario: "Das SIEM zeigt einen Benutzer, der um 03:00 Uhr aus einem neuen Land das Zehnfache seines normalen Dateivolumens herunterlädt."
+question: "Welche Fähigkeit eignet sich am besten, um dieses Muster zu erkennen?"
+options:
+  - { id: a, text: "Eine statische Firewall-Regel" }
+  - { id: b, text: "User and Entity Behavior Analytics (UEBA)" }
+  - { id: c, text: "Ein File Integrity Monitor (FIM)" }
+  - { id: d, text: "Port-Spiegelung (Port Mirroring)" }
+explanation:
+  correct: "UEBA erstellt Baselines für normales Verhalten und meldet Abweichungen wie ungewöhnliche Uhrzeiten, Volumina und Standorte."
+  wrong:
+    a: "Kann normales Verhalten nicht beurteilen."
+    c: "Erkennt Dateiänderungen, keine Zugriffsmuster."
+    d: "Sammelt Datenverkehr, analysiert ihn aber nicht."

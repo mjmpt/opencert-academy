@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: zh-hans
+scenario: "IT 部门必须查明上个月谁从某个敏感 SharePoint 网站打开并下载了文件。"
+question: "哪项解决方案提供此记录？"
+options:
+  - { id: a, text: "合规分数" }
+  - { id: b, text: "敏感度标签" }
+  - { id: c, text: "条件访问" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Audit 在统一审计日志中记录用户和管理员活动，例如文件访问和下载。"
+  wrong:
+    a: "属于进度衡量指标。"
+    b: "用于对内容进行分类。"
+    c: "用于在登录时做出访问决策。"

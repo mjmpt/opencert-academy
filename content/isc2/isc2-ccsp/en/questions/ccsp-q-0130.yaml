@@ -1,0 +1,31 @@
+id: ccsp-q-0130
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigator responds to a compromised VM that is still running."
+question: "Following the order of volatility, what should be collected first?"
+options:
+  - { id: a, text: "Archived backups" }
+  - { id: b, text: "The disk image" }
+  - { id: c, text: "Memory contents and running process state" }
+  - { id: d, text: "Printed documentation" }
+answer: [c]
+explanation:
+  correct: "Collect the most volatile data first because it is lost when the system changes or stops."
+  wrong:
+    a: "Least volatile."
+    b: "Less volatile than memory."
+    d: "Not volatile at all."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86"
+    checked: 2026-11-24
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

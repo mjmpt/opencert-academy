@@ -1,0 +1,16 @@
+id: saa-q-0062
+exam: saa-c03
+lang: ko
+scenario: "한 HPC 작업이 인스턴스 간에 가능한 가장 낮은 네트워크 지연 시간을 필요로 합니다."
+question: "어떤 배치 전략이 적합합니까?"
+options:
+  - { id: a, text: "분산(Spread)" }
+  - { id: b, text: "파티션(Partition)" }
+  - { id: c, text: "클러스터(Cluster)" }
+  - { id: d, text: "배치 그룹 미사용" }
+explanation:
+  correct: "클러스터 배치 그룹은 단일 AZ 내에 인스턴스를 서로 가깝게 배치합니다."
+  wrong:
+    a: "인스턴스를 서로 다른 하드웨어에 분리하여 배치합니다."
+    b: "대규모 분산 시스템을 위해 여러 파티션에 걸쳐 그룹화합니다."
+    d: "지연 시간 보장이 없습니다."

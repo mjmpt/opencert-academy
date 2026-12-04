@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: de
+scenario: "Eine Lager-App muss jeden Karton auf einem Foto lokalisieren und ein Rechteck um jeden einzelnen zeichnen."
+question: "Welche Computer-Vision-Technik passt dazu?"
+options:
+  - { id: a, text: "Bildklassifizierung" }
+  - { id: b, text: "Objekterkennung (Object Detection)" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "Bildgenerierung" }
+explanation:
+  correct: "Die Objekterkennung identifiziert Objekte und bestimmt deren Position mithilfe von Begrenzungsrahmen (Bounding Boxes)."
+  wrong:
+    a: "Klassifiziert das gesamte Bild ohne Positionsangaben."
+    c: "Liest Text."
+    d: "Erzeugt neue Bilder."

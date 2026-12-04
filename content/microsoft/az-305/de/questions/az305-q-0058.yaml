@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: de
+scenario: "Ein Speicherkonto und eine SQL-Datenbank dürfen nur aus den Firmen-VNets und von lokalen Standorten erreichbar sein, niemals aus dem Internet."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Nur Dienstendpunkte" }
+  - { id: b, text: "Private Endpunkte mit privaten DNS-Zonen, und der öffentliche Netzwerkzugriff ist deaktiviert" }
+  - { id: c, text: "NSG-Regeln am Speicherkonto" }
+  - { id: d, text: "Eine WAF-Richtlinie" }
+explanation:
+  correct: "Private Endpunkte geben PaaS-Ressourcen private IPs. Wenn DNS eingerichtet und der öffentliche Zugriff deaktiviert ist, sind sie aus dem Internet nicht erreichbar."
+  wrong:
+    a: "Die Dienste behalten ihre öffentlichen Endpunkte."
+    c: "NSGs gelten nicht für PaaS-Dienste."
+    d: "Schützt Webanwendungen, nicht Datendienste."

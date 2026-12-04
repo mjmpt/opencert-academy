@@ -1,0 +1,31 @@
+id: ccsp-q-0144
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A former customer asks a company to erase all personal data about them. Data sits in a CRM, a marketing SaaS tool and backups."
+question: "What makes this request hard to fulfill?"
+options:
+  - { id: a, text: "Not knowing every system and copy that holds the person's data" }
+  - { id: b, text: "The request is not valid in any law" }
+  - { id: c, text: "Cloud data cannot be deleted" }
+  - { id: d, text: "Only paper records count" }
+answer: [a]
+explanation:
+  correct: "Data subject requests need a current data inventory across SaaS tools and copies."
+  wrong:
+    b: "Erasure rights exist under GDPR."
+    c: "It can, through provider tools and processes."
+    d: "Digital records count."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-24
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

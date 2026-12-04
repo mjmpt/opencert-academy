@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: es
+scenario: "Un grupo de recursos tiene la etiqueta CostCenter=4410, pero sus recursos no muestran la etiqueta en los informes de coste."
+question: "¿Por qué?"
+options:
+  - { id: a, text: "Las etiquetas solo funcionan en suscripciones" }
+  - { id: b, text: "Los informes de coste ignoran todas las etiquetas" }
+  - { id: c, text: "Las etiquetas no se heredan de los grupos de recursos salvo que una directiva las aplique" }
+  - { id: d, text: "El valor de la etiqueta es numérico" }
+explanation:
+  correct: "Los recursos no heredan etiquetas automáticamente; use Azure Policy (por ejemplo, Modify para heredar una etiqueta) o etiquete los recursos directamente."
+  wrong:
+    a: "Las etiquetas también se aplican a los recursos."
+    b: "Sí admiten etiquetas."
+    d: "Los valores pueden ser números."

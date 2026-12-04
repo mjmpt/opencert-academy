@@ -1,0 +1,16 @@
+id: aplus-q-0140
+exam: aplus
+lang: de
+scenario: "Ein Entsorgungsdienstleister hat 40 Festplatten geschreddert."
+question: "Welches Dokument sollte das Unternehmen aufbewahren?"
+options:
+  - { id: a, text: "Die Broschüre des Dienstleisters" }
+  - { id: b, text: "Ein Vernichtungsnachweis (Zertifikat), der Seriennummern, Methode und Datum aufführt" }
+  - { id: c, text: "Ein Foto des Lastwagens" }
+  - { id: d, text: "Nichts" }
+explanation:
+  correct: "Zertifikate mit Seriennummern belegen, dass die Laufwerke vernichtet wurden."
+  wrong:
+    a: "Kein Nachweis."
+    c: "Kein Nachweis."
+    d: "Aufzeichnungen sind erforderlich."

@@ -1,0 +1,16 @@
+id: sc900-q-0026
+exam: sc-900
+lang: pt-br
+scenario: "Uma equipe de segurança quer uma ferramenta que execute automaticamente passos de resposta, como desativar uma conta, quando certos alertas aparecerem."
+question: "Qual conceito descreve isso?"
+options:
+  - { id: a, text: "Somente SIEM" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+explanation:
+  correct: "A orquestração, automação e resposta de segurança executa playbooks automáticos sobre os alertas."
+  wrong:
+    a: "O SIEM coleta e detecta; a automação é SOAR."
+    b: "Gestão de postura."
+    c: "Prevenção contra perda de dados."

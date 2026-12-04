@@ -1,0 +1,16 @@
+id: saa-q-0059
+exam: saa-c03
+lang: pt-br
+scenario: "O tráfego deve ir para um site principal e migrar para um site de standby somente quando as verificações de integridade falharem."
+question: "Qual política de roteamento do Route 53 se encaixa?"
+options:
+  - { id: a, text: "Ponderada" }
+  - { id: b, text: "Failover" }
+  - { id: c, text: "Geolocalização" }
+  - { id: d, text: "Resposta com múltiplos valores" }
+explanation:
+  correct: "O roteamento de failover envia o tráfego para o secundário quando o primário não está saudável."
+  wrong:
+    a: "Divide o tráfego por peso."
+    c: "Roteia pela localização do usuário."
+    d: "Devolve vários registros saudáveis."

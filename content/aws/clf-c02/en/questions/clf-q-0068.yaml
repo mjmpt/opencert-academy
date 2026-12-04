@@ -1,0 +1,31 @@
+id: clf-q-0068
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator on a borrowed laptop needs to run a few AWS CLI commands right away and cannot install software."
+question: "Which option fits?"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "AWS CloudFormation change sets" }
+  - { id: d, text: "An AWS SDK" }
+answer: [b]
+explanation:
+  correct: "AWS CloudShell is a browser-based shell with the AWS CLI already available and signed in as the console user."
+  wrong:
+    a: "A network connection, not a command line."
+    c: "Change sets preview stack updates."
+    d: "SDKs are libraries for application code."
+sources:
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
+    title: "What is the AWS CLI? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["command line"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

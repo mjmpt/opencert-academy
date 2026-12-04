@@ -1,0 +1,31 @@
+id: cissp-q-0188
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network team says the company runs IPv4 only. A threat hunt finds hosts talking to each other over IPv6 link-local addresses, and the firewall and IDS rules cover IPv4 alone."
+question: "What is the BEST response?"
+options:
+  - { id: a, text: "Ignore it, because link-local traffic cannot leave the subnet" }
+  - { id: b, text: "Block UDP port 53 on all hosts" }
+  - { id: c, text: "Replace the IDS with a newer model" }
+  - { id: d, text: "Either disable IPv6 where it is not needed or bring it under the same filtering and monitoring as IPv4" }
+answer: [d]
+explanation:
+  correct: "Modern operating systems enable IPv6 by default. Traffic the security tools do not inspect is a blind spot, so IPv6 must be either turned off by policy or managed with equal controls."
+  wrong:
+    a: "Attackers use link-local IPv6 for lateral movement and rogue router advertisements inside the subnet."
+    b: "That breaks DNS and does not address IPv6 visibility."
+    c: "The gap is in policy and rules, not in the age of the device."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/119/final
+    title: "SP 800-119, Guidelines for the Secure Deployment of IPv6 (NIST)"
+    checked: 2026-12-02
+    expect: ["ipv6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

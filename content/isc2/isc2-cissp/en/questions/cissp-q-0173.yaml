@@ -1,0 +1,31 @@
+id: cissp-q-0173
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team deploys a fake database server with no real data to see who tries to connect to it."
+question: "What is this system?"
+options:
+  - { id: a, text: "A bastion host" }
+  - { id: b, text: "A jump box" }
+  - { id: c, text: "A sandbox" }
+  - { id: d, text: "A honeypot" }
+answer: [d]
+explanation:
+  correct: "A honeypot is a decoy that attracts attackers so their activity can be detected and studied. Any connection to it is suspicious."
+  wrong:
+    a: "A hardened access point."
+    b: "An admin entry point."
+    c: "Runs suspicious code safely."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/honeypot
+    title: "Honeypot (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["honeypot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

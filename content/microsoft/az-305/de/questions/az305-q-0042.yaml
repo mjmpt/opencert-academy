@@ -1,0 +1,16 @@
+id: az305-q-0042
+exam: az-305
+lang: de
+scenario: "Ein Team benötigt eigene Kubernetes-Operatoren und ein Service Mesh über 30 Microservices hinweg."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "Container Apps" }
+  - { id: b, text: "App Service" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Kubernetes Service" }
+explanation:
+  correct: "AKS bietet eine verwaltete Steuerungsebene mit der vollen Kubernetes-API für Operatoren und Service Meshes."
+  wrong:
+    a: "Stellt die Kubernetes-API für eigene Operatoren nicht bereit."
+    b: "Kein Container-Orchestrator."
+    c: "Für ereignisgesteuerten Code."

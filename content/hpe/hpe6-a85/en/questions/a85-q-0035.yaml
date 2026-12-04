@@ -1,0 +1,31 @@
+id: a85-q-0035
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer must draw the real physical topology of an old campus with no reliable diagrams."
+question: "Which data source is most useful?"
+options:
+  - { id: a, text: "DHCP lease tables" }
+  - { id: b, text: "LLDP neighbour tables on each switch" }
+  - { id: c, text: "Firewall logs" }
+  - { id: d, text: "The purchase order list" }
+answer: [b]
+explanation:
+  correct: "LLDP shows the device and port at the other end of each link."
+  wrong:
+    a: "Show clients, not links."
+    c: "Show traffic, not cabling."
+    d: "Shows what was bought, not how it is connected."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, Station and Media Access Control Connectivity Discovery (LLDP)"
+    checked: 2026-11-25
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

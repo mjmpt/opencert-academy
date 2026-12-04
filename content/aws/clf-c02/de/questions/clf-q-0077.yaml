@@ -1,0 +1,16 @@
+id: clf-q-0077
+exam: clf-c02
+lang: de
+scenario: "Ein Support-Team möchte Kunden-E-Mails automatisch auswerten und solche mit negativer Stimmung markieren, damit ein Mitarbeiter sie zuerst bearbeitet."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+explanation:
+  correct: "Amazon Comprehend nutzt Natural Language Processing, um Stimmung, Entitäten und Schlüsselphrasen in Texten zu erkennen."
+  wrong:
+    a: "Textract extrahiert Text aus Dokumenten; es bewertet keine Stimmung."
+    b: "Polly wandelt Text in Sprache um."
+    c: "Rekognition analysiert Bilder und Videos."

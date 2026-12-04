@@ -1,0 +1,16 @@
+id: cissp-q-0030
+exam: isc2-cissp
+lang: de
+scenario: "Die Finanzabteilung bittet die IT, einem neuen Analysten Zugriff auf die Lohnabrechnungsdatenbank zu erteilen."
+question: "Wer sollte den Zugriff genehmigen?"
+options:
+  - { id: a, text: "Der Dateneigentümer auf Grundlage der Rolle des Analysten und des Need-to-know-Prinzips" }
+  - { id: b, text: "Ein beliebiger Datenbankadministrator" }
+  - { id: c, text: "Der Analyst selbst" }
+  - { id: d, text: "Der Hersteller der Datenbank" }
+explanation:
+  correct: "Der Eigentümer genehmigt den Zugriff auf Informationen; die IT setzt ihn um."
+  wrong:
+    b: "Verwalter setzen um, treffen aber nicht die Freigabeentscheidung."
+    c: "Selbstgenehmigung unterläuft die Kontrolle."
+    d: "Das liegt nicht in dessen Entscheidungsbefugnis."

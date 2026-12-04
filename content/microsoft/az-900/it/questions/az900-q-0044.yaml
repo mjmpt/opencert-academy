@@ -1,0 +1,17 @@
+id: az900-q-0044
+exam: az-900
+lang: it
+scenario: "Un amministratore junior elimina una VM di test e si aspetta che la relativa bolletta mensile scenda a zero. La fattura successiva mostra ancora costi collegati a quella VM."
+question: "Quali due risorse, create con la VM e fatturate separatamente, potrebbero causare ancora costi? Scegli due opzioni."
+options:
+  - { id: a, text: "Il disco del sistema operativo gestito (managed OS disk)" }
+  - { id: b, text: "Un indirizzo IP pubblico" }
+  - { id: c, text: "Le dimensioni della VM, che vengono fatturate anche dopo l'eliminazione" }
+  - { id: d, text: "L'area di Azure" }
+  - { id: e, text: "La sottoscrizione stessa, che ha una quota mensile fissa" }
+explanation:
+  correct: "Una VM si basa su altre risorse: dischi, un'interfaccia di rete in una rete virtuale e spesso un indirizzo IP pubblico. A seconda delle impostazioni al momento della creazione, l'eliminazione della VM può lasciare il disco e l'IP pubblico, ed entrambi continuano a essere fatturati finché non vengono eliminati a loro volta."
+  wrong:
+    c: I costi di calcolo per le dimensioni di una VM si interrompono quando la VM viene eliminata o deallocata.
+    d: Un'area è una posizione, non una risorsa fatturabile.
+    e: "Le sottoscrizioni pay-as-you-go non hanno una tariffa mensile fissa. Si pagano le risorse in esse contenute."

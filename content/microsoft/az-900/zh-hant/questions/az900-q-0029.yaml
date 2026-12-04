@@ -1,0 +1,19 @@
+id: az900-q-0029
+exam: az-900
+lang: zh-hant
+scenario: >
+  CISO 希望有一個安全分數以及涵蓋 Azure 訂用帳戶、內部部署伺服器與 AWS 帳戶的優先順序安全性建議事項清單。
+question: >
+  哪一項服務提供此功能？
+options:
+  - { id: a, text: "Microsoft Defender 雲端安全中心 (Microsoft Defender for Cloud)" }
+  - { id: b, text: "Azure 建議 (Azure Advisor)" }
+  - { id: c, text: "Azure 服務健康狀態 (Azure Service Health)" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    Defender 雲端安全中心評估安全性狀態、提供附帶建議事項的安全分數，並保護 Azure、內部部署以及 AWS 與 Google Cloud 等其他雲端中的工作負載。
+  wrong:
+    b: Advisor 提供建議事項 (包含部分安全性建議)，但它涵蓋 Azure 資源且沒有多雲安全分數。
+    c: 服務健康狀態回報 Azure incident 與維護，而非您的安全性狀態。
+    d: Purview 管轄與保護資料 (例如分類與資料外洩防護)，而非工作負載安全性狀態。

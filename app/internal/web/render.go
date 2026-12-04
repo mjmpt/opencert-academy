@@ -1,0 +1,197 @@
+package web
+
+import (
+	"bytes"
+	"fmt"
+	"html/template"
+	"io/fs"
+	"net/http"
+	"net/url"
+	"strings"
+	"time"
+
+	"opencertacademy.com/oca/internal/auth"
+	"opencertacademy.com/oca/internal/i18n"
+	"opencertacademy.com/oca/internal/store"
+)
+
+// Page is what every template receives.
+type Page struct {
+	Lang    string
+	Title   string
+	User    *store.User
+	CSRF    string
+	Path    string // current path without the language prefix
+	Private bool
+	Theme   string // "system", "light" or "dark"
+	Admin   bool   // signed-in user may open /admin/
+	Flash   string // translated notice shown above the content
+	Error   string // translated error shown above the content
+	// Support is the donation page (Config.SupportURL); empty hides every
+	// support link. SupportPop lets app.js show the support reminder on this
+	// page (set in render for reading pages only, never during a simulation).
+	Support    string
+	SupportPop bool
+	Local      bool // offline desktop app: profiles instead of accounts (Config.Local)
+	D          map[string]any
+}
+
+// supportPages are the templates on which the support reminder may appear:
+// pages where someone is browsing or reading, not filling in a form or
+// sitting a simulation.
+var supportPages = map[string]bool{"home": true, "exam": true, "lesson": true, "result": true, "paths": true, "search": true, "my": true}
+
+// SupportURL returns the donation page address when it is a plain https URL
+// with a host, and "" otherwise.
+func SupportURL(raw string) string {
+	raw = strings.TrimSpace(raw)
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+		return ""
+	}
+	return u.String()
+}
+
+func (p *Page) T(key string, args ...any) string { return i18n.T(p.Lang, key, args...) }
+
+// TN formats a count, using the key's "_one" variant for exactly one when the
+// catalog has it ("1 lesson" rather than "1 lessons").
+func (p *Page) TN(key string, n int) string {
+	if n == 1 {
+		if s := i18n.T(p.Lang, key+"_one", n); s != key+"_one" {
+			return s
+		}
+	}
+	return i18n.T(p.Lang, key, n)
+}
+func (p *Page) Dir() string          { return i18n.Dir(p.Lang) }
+func (p *Page) HTMLLang() string     { return i18n.HTMLLang(p.Lang) }
+func (p *Page) Langs() []string      { return i18n.Supported }
+func (p *Page) L(path string) string { return "/" + p.Lang + path }
+
+// Fact shows a registry value. The registry marks unknown values with English
+// placeholders ("not stated ...", "to confirm"); those are shown translated.
+func (p *Page) Fact(v fmt.Stringer) string {
+	s := strings.TrimSpace(v.String())
+	switch {
+	case s == "", strings.HasPrefix(s, "not stated"):
+		return p.T("exam.not_stated")
+	case strings.HasPrefix(s, "to confirm"):
+		return p.T("exam.to_confirm")
+	}
+	return s
+}
+
+// Known reports whether a registry value is a real value, not a placeholder.
+func Known(v fmt.Stringer) bool {
+	s := strings.TrimSpace(v.String())
+	return s != "" && !strings.HasPrefix(s, "not stated") && !strings.HasPrefix(s, "to confirm")
+}
+
+func (s *Server) page(r *http.Request, titleKey string) *Page {
+	l := langFrom(r)
+	csrf, _ := r.Context().Value(keyCSRF).(string)
+	p := &Page{
+		Lang: l, User: userFrom(r), CSRF: csrf, Path: stripLang(r.URL.Path),
+		Private: s.cfg.Private, Support: s.cfg.SupportURL, Local: s.cfg.Local, D: map[string]any{},
+	}
+	p.Admin = s.isAdmin(p.User)
+	p.Theme = s.themeFor(r)
+	if titleKey != "" {
+		p.Title = i18n.T(l, titleKey)
+	}
+	return p
+}
+
+func (s *Server) parseTemplates() error {
+	funcs := template.FuncMap{
+		"asset":   s.asset,
+		"objName": s.lib.ObjectiveName,
+		"add":     func(a, b int) int { return a + b },
+		"pct": func(a, b int) int {
+			if b == 0 {
+				return 0
+			}
+			return (200*a + b) / (2 * b)
+		},
+		"has": func(list []string, v string) bool {
+			for _, x := range list {
+				if x == v {
+					return true
+				}
+			}
+			return false
+		},
+		"paras":   func(s string) []string { return strings.Split(s, "\n\n") },
+		"date":    func(t time.Time) string { return t.UTC().Format("2006-01-02 15:04 UTC") },
+		"day":     func(t time.Time) string { return t.UTC().Format("2006-01-02") },
+		"unixms":  func(t time.Time) int64 { return t.UnixMilli() },
+		"upper":   strings.ToUpper,
+		"known":   Known,
+		"device":  Device,
+		"themes":  func() []string { return store.Themes },
+		"pwrules": func() []string { return auth.PasswordRules },
+		// dict2 passes the page and one item to a sub-template.
+		"dict2": func(p *Page, x any) map[string]any { return map[string]any{"P": p, "X": x} },
+		// Language helpers: BCP 47 tag, native name and header label.
+		"htmllang":  i18n.HTMLLang,
+		"langname":  i18n.Name,
+		"langshort": i18n.Short,
+		"langdir":   i18n.Dir,
+	}
+	pages, err := fs.Glob(templateFS, "templates/*.html")
+	if err != nil {
+		return err
+	}
+	s.tmpl = map[string]*template.Template{}
+	for _, p := range pages {
+		name := strings.TrimSuffix(strings.TrimPrefix(p, "templates/"), ".html")
+		if name == "layout" {
+			continue
+		}
+		t, err := template.New("").Funcs(funcs).ParseFS(templateFS, "templates/layout.html", p)
+		if err != nil {
+			return err
+		}
+		s.tmpl[name] = t
+	}
+	return nil
+}
+
+func (s *Server) render(w http.ResponseWriter, status int, name string, p *Page) {
+	t, ok := s.tmpl[name]
+	if !ok {
+		s.log.Error("missing template", "name", name)
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	p.SupportPop = p.Support != "" && status == http.StatusOK && supportPages[name]
+	var buf bytes.Buffer
+	if err := t.ExecuteTemplate(&buf, "layout", p); err != nil {
+		s.log.Error("template", "name", name, "err", err)
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	h := w.Header()
+	h.Set("Content-Type", "text/html; charset=utf-8")
+	h.Set("Cache-Control", "no-store")
+	h.Set("Content-Language", i18n.HTMLLang(p.Lang))
+	w.WriteHeader(status)
+	w.Write(buf.Bytes())
+}
+
+// message renders a short page with a title and one paragraph.
+func (s *Server) message(w http.ResponseWriter, r *http.Request, status int, titleKey, msgKey string, args ...any) {
+	p := s.page(r, titleKey)
+	p.D["msg"] = i18n.T(p.Lang, msgKey, args...)
+	s.render(w, status, "message", p)
+}
+
+func (s *Server) notFound(w http.ResponseWriter, r *http.Request) {
+	s.message(w, r, http.StatusNotFound, "error.title", "error.not_found")
+}
+
+func (s *Server) serverError(w http.ResponseWriter, r *http.Request, err error) {
+	s.log.Error("server error", "path", r.URL.Path, "err", err)
+	s.message(w, r, http.StatusInternalServerError, "error.title", "error.server")
+}

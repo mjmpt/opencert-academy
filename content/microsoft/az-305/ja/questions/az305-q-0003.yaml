@@ -1,0 +1,16 @@
+id: az305-q-0003
+exam: az-305
+lang: ja
+scenario: "開発者は、Web アプリのリクエスト率、失敗、依存関係の呼び出し、エンドツーエンドのトランザクションを確認したいと考えています。"
+question: "どの監視ソリューションが適していますか?"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+explanation:
+  correct: "Azure Monitor の一部である Application Insights は、要求、依存関係、例外などのアプリケーション テレメトリを収集します。"
+  wrong:
+    b: "推奨事項を提示するものであり、アプリケーションのテレメトリは扱いません。"
+    c: "リソースを統制するものです。"
+    d: "ネットワークの診断を行うものです。"

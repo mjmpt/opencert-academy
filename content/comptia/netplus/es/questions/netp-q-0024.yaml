@@ -1,0 +1,16 @@
+id: netp-q-0024
+exam: netplus
+lang: es
+scenario: "Un técnico termina los dos extremos de un cable de parcheo con el mismo estándar de cableado."
+question: "¿Cuál es el resultado?"
+options:
+  - { id: a, text: "Un cable cruzado (crossover)" }
+  - { id: b, text: "Un cable rollover" }
+  - { id: c, text: "Un cable directo (straight-through)" }
+  - { id: d, text: "Un conector de bucle (loopback)" }
+explanation:
+  correct: "Usar T568A o T568B en ambos extremos crea un cable directo."
+  wrong:
+    a: "Requiere estándares distintos en cada extremo."
+    b: "Es un cable de consola con los pines invertidos."
+    d: "Es un dispositivo de prueba de un solo conector."

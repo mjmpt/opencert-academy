@@ -1,0 +1,16 @@
+id: ccsp-q-0040
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一份 SaaS 合同规定数据将“按请求”退还，但未说明格式或期限。"
+question: "应当在谈判中争取什么条款？"
+options:
+  - { id: a, text: "更高额度的服务赔付" }
+  - { id: b, text: "在规定期限内按约定格式导出数据、提供过渡协助以及经证明的删除" }
+  - { id: c, text: "更长的合同期限" }
+  - { id: d, text: "移除 SLA 条款" }
+explanation:
+  correct: "明确格式、时间表和删除要求的退出条款有助于防范供应商锁定。"
+  wrong:
+    a: "无法解决退出问题。"
+    c: "会加重供应商锁定。"
+    d: "会削弱保障力度。"

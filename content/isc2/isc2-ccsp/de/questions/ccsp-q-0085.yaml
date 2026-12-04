@@ -1,0 +1,16 @@
+id: ccsp-q-0085
+exam: isc2-ccsp
+lang: de
+scenario: "Beschäftigte fügen Vertragstexte in einen KI-Assistenten eines Drittanbieters ein. Die Rechtsabteilung befürchtet, dass der Anbieter Prompts speichert und zum Training künftiger Modelle verwendet."
+question: "Was sollte die Organisation zuerst tun?"
+options:
+  - { id: a, text: "Alle KI-Tools ohne Prüfung verbieten" }
+  - { id: b, text: "Der Marketing-Seite des Anbieters vertrauen" }
+  - { id: c, text: "Die Prompts vor dem Senden verschlüsseln" }
+  - { id: d, text: "Ein freigegebenes Angebot nutzen, dessen Vertrag und Einstellungen Training auf Kundendaten ausschließen und die Aufbewahrung begrenzen" }
+explanation:
+  correct: "Vertragsbedingungen und Konfiguration bestimmen, wie ein Anbieter Prompt-Daten speichern und verwenden darf."
+  wrong:
+    a: "Verschenkt Nutzen und fördert Schattennutzung."
+    b: "Keine verbindliche Zusage."
+    c: "Der Dienst kann verschlüsselten Text nicht verarbeiten."

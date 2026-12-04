@@ -1,0 +1,16 @@
+id: ace-q-0031
+exam: gcp-ace
+lang: pt-br
+scenario: "A sub-rede de um cluster GKE está ficando sem endereços IP."
+question: "O que pode ser feito sem indisponibilidade?"
+options:
+  - { id: a, text: "Reduzir e recriar a sub-rede" }
+  - { id: b, text: "Excluir a VPC" }
+  - { id: c, text: "Ampliar a faixa IP da sub-rede" }
+  - { id: d, text: "Mudar a VPC para modo automático" }
+explanation:
+  correct: "A faixa primária de uma sub-rede pode ser ampliada no lugar; não pode ser reduzida."
+  wrong:
+    a: "A redução não é suportada."
+    b: "Destrói tudo."
+    d: "Não acrescenta endereços a esta sub-rede."

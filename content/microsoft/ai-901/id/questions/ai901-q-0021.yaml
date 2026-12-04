@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: id
+scenario: "Tim membangun aplikasi klien untuk agen mereka dan ingin menghindari penyimpanan kunci API di dalam aplikasi."
+question: "Apa pendekatan autentikasi yang direkomendasikan?"
+options:
+  - { id: a, text: "Tuliskan kunci secara langsung di dalam kode sumber" }
+  - { id: b, text: "Autentikasi Microsoft Entra ID dengan akses berbasis peran" }
+  - { id: c, text: "Bagikan satu kunci di repositori publik" }
+  - { id: d, text: "Nonaktifkan autentikasi" }
+explanation:
+  correct: "Autentikasi Entra ID dengan RBAC menghindari kunci berumur panjang dan mengikat akses ke identitas."
+  wrong:
+    a: "Tidak aman."
+    c: "Tidak aman."
+    d: "Tidak dapat diterima."

@@ -1,0 +1,16 @@
+id: aif-q-0066
+exam: aif-c01
+lang: es
+scenario: "Un equipo necesita puntuar resúmenes generados por IA frente a resúmenes de referencia escritos por editores, usando una métrica estándar basada en el solapamiento de palabras."
+question: "¿Qué métrica encaja?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "Puntuación F1 para clasificación" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "Costo por interacción" }
+explanation:
+  correct: "ROUGE mide el solapamiento de palabras y de secuencias de palabras entre un resumen generado y una referencia, y se usa habitualmente para resumir."
+  wrong:
+    a: "BLEU está diseñado para la traducción automática."
+    b: "La F1 mide resultados de clasificación, no el solapamiento de resúmenes."
+    d: "Es una métrica de negocio."

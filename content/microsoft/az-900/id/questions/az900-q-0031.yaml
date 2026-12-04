@@ -1,0 +1,19 @@
+id: az900-q-0031
+exam: az-900
+lang: id
+scenario: >
+  Seorang petugas perlindungan data meminta daftar setiap lokasi yang menyimpan ID pajak pelanggan: database Azure SQL, akun penyimpanan, SQL Server on-premises, dan bucket Amazon S3.
+question: >
+  Layanan mana yang dapat memindai dan mengklasifikasikan data di semua sumber tersebut?
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Resource locks" }
+  - { id: d, text: "Azure Monitor" }
+explanation:
+  correct: >
+    Microsoft Purview membangun peta data dengan memindai sumber di Azure, on-premises, dan cloud lain, serta mengklasifikasikan data sensitif seperti ID nasional.
+  wrong:
+    b: Azure Policy memeriksa pengaturan sumber daya, seperti region atau SKU yang diizinkan. Ini tidak melihat ke dalam data.
+    c: Resource locks mencegah penghapusan atau perubahan pada sumber daya. Ini tidak menemukan data.
+    d: Azure Monitor mengumpulkan metrik dan log tentang kinerja dan kesehatan, bukan klasifikasi data.

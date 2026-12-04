@@ -1,0 +1,16 @@
+id: saa-q-0008
+exam: saa-c03
+lang: pt-br
+scenario: "Uma equipe precisa bloquear, no nível da sub-rede, o tráfego de uma faixa de IP maliciosa específica."
+question: "Qual controle consegue fazer isso?"
+options:
+  - { id: a, text: "Uma regra deny em security group" }
+  - { id: b, text: "Uma política do IAM" }
+  - { id: c, text: "Amazon Cognito" }
+  - { id: d, text: "Uma regra deny em network ACL" }
+explanation:
+  correct: "Network ACLs aceitam regras deny explícitas no nível da sub-rede, avaliadas pela ordem do número da regra."
+  wrong:
+    a: "Security groups só aceitam regras allow."
+    b: "O IAM controla o acesso a APIs, não pacotes de rede."
+    c: "O Cognito cuida do login de usuários."

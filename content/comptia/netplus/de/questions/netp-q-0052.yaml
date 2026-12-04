@@ -1,0 +1,16 @@
+id: netp-q-0052
+exam: netplus
+lang: de
+scenario: "Ein Lagerhaus benötigt WLAN-Abdeckung entlang eines langen, schmalen Gangs zwischen Metallregalen."
+question: "Welcher Antennentyp passt am besten?"
+options:
+  - { id: a, text: "Richtantenne, die den Gang entlang ausgerichtet ist" }
+  - { id: b, text: "Rundstrahlantenne im Büro" }
+  - { id: c, text: "Keine Antenne" }
+  - { id: d, text: "Ein Bluetooth-Beacon" }
+explanation:
+  correct: "Richtantennen bündeln das Signal in eine Richtung und eignen sich für lange Gänge oder Korridore."
+  wrong:
+    b: "Verteilt das Signal in alle Richtungen."
+    c: "Nicht möglich."
+    d: "Keine WLAN-Abdeckung."

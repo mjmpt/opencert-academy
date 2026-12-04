@@ -1,0 +1,16 @@
+id: az900-q-0133
+exam: az-900
+lang: id
+scenario: "Seorang developer harus membuat dan mengelola sumber daya dalam satu resource group tetapi tidak boleh memberikan akses kepada orang lain."
+question: "Peran bawaan (built-in role) manakah pada resource group tersebut yang sesuai?"
+options:
+  - { id: a, text: "Contributor" }
+  - { id: b, text: "Owner" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Contributor dapat mengelola sumber daya tetapi tidak dapat menetapkan peran."
+  wrong:
+    b: "Dapat memberikan akses."
+    c: "Tidak dapat mengubah sumber daya."
+    d: "Mengelola akses saja."

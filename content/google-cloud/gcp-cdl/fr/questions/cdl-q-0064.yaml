@@ -1,0 +1,16 @@
+id: cdl-q-0064
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise de données météo veut que les partenaires obtiennent les prévisions dans leurs propres applications, et qu'ils paient selon l'usage."
+question: "Que doit exposer l'entreprise ?"
+options:
+  - { id: a, text: "Un tableur partagé" }
+  - { id: b, text: "Des identifiants de base de données directs pour chaque partenaire" }
+  - { id: c, text: "Une API publique avec monétisation" }
+  - { id: d, text: "Un courriel quotidien avec des fichiers" }
+explanation:
+  correct: "Une API permet aux logiciels des partenaires de demander des données, et la monétisation facture les partenaires selon leur usage."
+  wrong:
+    a: "Ce n'est pas une interface programmatique et mesurée."
+    b: "Peu sûr et difficile à mesurer."
+    d: "Ce n'est ni en direct ni fondé sur l'usage."

@@ -1,0 +1,16 @@
+id: dva-q-0013
+exam: dva-c02
+lang: ko
+scenario: "함수가 10개씩 묶인 배치로 SQS 큐를 처리합니다. 메시지 하나가 실패하면, 나머지 아홉 개도 다시 처리됩니다."
+question: "개발자는 무엇을 켜야 합니까?"
+options:
+  - { id: a, text: "ReportBatchItemFailures를 사용하는 부분 배치 응답" }
+  - { id: b, text: "더 큰 배치 크기" }
+  - { id: c, text: "FIFO 큐 순서 보장" }
+  - { id: d, text: "롱 폴링" }
+explanation:
+  correct: "ReportBatchItemFailures를 사용하면 함수는 실패한 메시지 ID만 반환하므로, 성공한 메시지는 삭제되고 다시 재시도되지 않습니다."
+  wrong:
+    b: "실패할 때마다 더 많은 메시지가 재시도됩니다."
+    c: "순서를 보장해도 배치 전체의 재시도는 멈추지 않습니다."
+    d: "메시지를 받는 방식에 영향을 줄 뿐, 재시도를 바꾸지 않습니다."

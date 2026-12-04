@@ -1,0 +1,31 @@
+id: cbr-q-0054
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A disk image is passed from the analyst to the forensic lab and then to outside counsel. Nobody wrote down when or to whom."
+question: "What problem does this create?"
+options:
+  - { id: a, text: "The image hash changes automatically" }
+  - { id: b, text: "The threat actor cannot be attributed" }
+  - { id: c, text: "The chain of custody is broken, which weakens the evidence" }
+  - { id: d, text: "The image becomes indirect evidence" }
+answer: [c]
+explanation:
+  correct: "Chain of custody documents every transfer. Gaps let the other side argue the evidence could have been altered."
+  wrong:
+    a: "Handoffs do not change the hash."
+    b: "Attribution is a separate question."
+    d: "The type of evidence does not change."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["chain of custody"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

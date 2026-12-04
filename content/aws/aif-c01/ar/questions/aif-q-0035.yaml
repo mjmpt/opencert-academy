@@ -1,0 +1,17 @@
+id: aif-q-0035
+exam: aif-c01
+lang: ar
+scenario: "يمكن لوكيل ذكاء اصطناعي تحديث حالة المطالبات من خلال واجهة برمجة تطبيقات داخلية. يريد فريق الأمان أن يعمل الوكيل فقط بصلاحيات محددة النطاق للمستخدم الذي يخدمه، مع بيانات اعتماد قابلة للمراجعة."
+question: "ما هي مقدرة AWS التي تعالج هوية الوكيل ووصوله إلى الأدوات؟"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "SageMaker batch transform" }
+  - { id: d, text: "AWS Artifact" }
+answer: [a]
+explanation:
+  correct: "تدير AgentCore Identity الهويات وبيانات الاعتماد للوكلاء ووصولهم إلى الأدوات والخدمات."
+  wrong:
+    b: "Translate هي خدمة لغة."
+    c: "يقوم ذلك بتشغيل الاستدلال دون اتصال."
+    d: "يوفر Artifact مستندات الامتثال."

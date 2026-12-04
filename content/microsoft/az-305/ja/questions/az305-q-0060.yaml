@@ -1,0 +1,16 @@
+id: az305-q-0060
+exam: az-305
+lang: ja
+scenario: "あるリージョンの内部 TCP キャッシュ階層では、非常に低い遅延で、ゾーン冗長のインスタンスにトラフィックを分散する必要があります。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "内部の Standard Azure Load Balancer" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+explanation:
+  correct: "内部の Standard Load Balancer は、リージョン内で TCP トラフィックを分散し、ゾーン冗長をサポートします。"
+  wrong:
+    b: "グローバルな HTTP サービスです。"
+    c: "DNS によるルーティングです。"
+    d: "HTTP 向けの API ゲートウェイです。"

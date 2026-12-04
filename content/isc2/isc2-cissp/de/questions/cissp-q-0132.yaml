@@ -1,0 +1,16 @@
+id: cissp-q-0132
+exam: isc2-cissp
+lang: de
+scenario: "Ein Datenbankadministrator wird wegen Fehlverhaltens entlassen. Das Gespräch mit HR findet um 10:00 Uhr statt."
+question: "Wann sollte sein Zugriff deaktiviert werden?"
+options:
+  - { id: a, text: "Am Ende seiner Kündigungsfrist" }
+  - { id: b, text: "Am nächsten Werktag" }
+  - { id: c, text: "Nachdem er seinen Ausweis zurückgegeben hat" }
+  - { id: d, text: "Während oder unmittelbar vor dem Gespräch" }
+explanation:
+  correct: "Bei einer unfreiwilligen Kündigung wird der Zugriff genau dann entzogen, wenn die Person informiert wird, damit sie nicht auf die Nachricht reagieren kann. Ausweisrückgabe und Austrittsgespräche folgen danach."
+  wrong:
+    a: "Viel zu spät für eine konfliktreiche Entlassung."
+    b: "Lässt ein gefährliches Zeitfenster offen."
+    c: "Der logische Zugriff ist das größere Risiko."

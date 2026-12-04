@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: it
+scenario: "Una stringa di connessione a un database è stata trovata in un repository di codice pubblico."
+question: "Dove dovrebbero essere archiviati segreti come questo?"
+options:
+  - { id: a, text: "Nei file di impostazioni dell'applicazione" }
+  - { id: b, text: "In Azure Key Vault" }
+  - { id: c, text: "In Azure Bastion" }
+  - { id: d, text: "Nei gruppi di sicurezza di rete" }
+explanation:
+  correct: "Key Vault archivia segreti, chiavi e certificati con controllo degli accessi e registrazione."
+  wrong:
+    a: "Facilmente esposti."
+    c: "È un servizio di accesso remoto."
+    d: "Filtraggio di rete."

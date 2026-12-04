@@ -1,0 +1,16 @@
+id: ai901-q-0023
+exam: ai-901
+lang: zh-hans
+scenario: "一条电话热线应让来电者大声提问，并听到自然的语音回答，模型需直接理解音频。"
+question: "哪种方案最合适？"
+options:
+  - { id: a, text: "已部署的、接受音频输入并返回音频输出的多模态模型" }
+  - { id: b, text: "关键短语提取" }
+  - { id: c, text: "图像生成模型" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "支持音频的多模态模型可以接收语音提示并以语音回复，实现自然对话。"
+  wrong:
+    b: "仅限文本。"
+    c: "生成图像。"
+    d: "从图像中读取文本。"

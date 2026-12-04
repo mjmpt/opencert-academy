@@ -1,0 +1,16 @@
+id: cc-q-0118
+exam: isc2-cc
+lang: de
+scenario: "Ein Werkzeug meldet, dass die Einstellungen eines Servers nicht mehr mit seiner freigegebenen Baseline übereinstimmen."
+question: "Zu welcher Praxis gehört dies?"
+options:
+  - { id: a, text: "Wiederherstellung nach Vorfällen" }
+  - { id: b, text: "Identitätsprüfung" }
+  - { id: c, text: "Konfigurationsmanagement (Drift-Erkennung)" }
+  - { id: d, text: "Datenklassifizierung" }
+explanation:
+  correct: "Konfigurationsmanagement stellt sicher, dass Systeme ihren freigegebenen Baselines entsprechen."
+  wrong:
+    a: "Die Wiederherstellung erfolgt erst nach einem Sicherheitsvorfall."
+    b: "Die Identitätsprüfung betrifft Personen."
+    d: "Die Datenklassifizierung betrifft die Schutzbedürftigkeit von Daten."

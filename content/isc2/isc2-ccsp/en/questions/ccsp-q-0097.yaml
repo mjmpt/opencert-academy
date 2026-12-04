@@ -1,0 +1,31 @@
+id: ccsp-q-0097
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application reaches its managed database over the database's public endpoint, protected only by a password."
+question: "Which network control reduces exposure most?"
+options:
+  - { id: a, text: "Private endpoints so the database is reachable only from the virtual network" }
+  - { id: b, text: "A longer database password only" }
+  - { id: c, text: "A CDN in front of the database" }
+  - { id: d, text: "Changing the database port" }
+answer: [a]
+explanation:
+  correct: "Private connectivity removes the public attack surface of PaaS services."
+  wrong:
+    b: "Still exposed to the internet."
+    c: "CDNs serve web content."
+    d: "Obscurity only."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

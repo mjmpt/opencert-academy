@@ -1,0 +1,31 @@
+id: saa-q-0037
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to move 400 TB from an on-premises NAS to Amazon S3 over its existing network, with scheduling and data verification."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "AWS Transfer Family" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Athena" }
+answer: [c]
+explanation:
+  correct: "DataSync automates online transfers from NFS, SMB and other storage to AWS with scheduling and integrity checks."
+  wrong:
+    a: "That is for streaming records."
+    b: "That provides SFTP endpoints for partners."
+    d: "That queries data."
+sources:
+  - url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+    title: "What is AWS DataSync?"
+    checked: 2026-11-22
+    expect: ["datasync"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

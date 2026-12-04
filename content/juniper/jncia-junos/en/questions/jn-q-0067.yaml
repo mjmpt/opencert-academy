@@ -1,0 +1,31 @@
+id: jn-q-0067
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer configures a guest network in a routing instance named GUEST of type virtual-router."
+question: "Where are the guest IPv4 routes stored?"
+options:
+  - { id: a, text: "inet.0" }
+  - { id: b, text: "inet.3" }
+  - { id: c, text: "guest.inet6.0" }
+  - { id: d, text: "GUEST.inet.0" }
+answer: [d]
+explanation:
+  correct: "Each routing instance has its own tables, named after the instance, such as GUEST.inet.0 for IPv4."
+  wrong:
+    a: "inet.0 is the master instance IPv4 table."
+    b: "inet.3 holds MPLS next hops."
+    c: "That would be an IPv6 table, and names are case sensitive."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-protocols-routing-databases-overview.html
+    title: "Routing databases overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["inet.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

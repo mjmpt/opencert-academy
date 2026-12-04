@@ -1,0 +1,31 @@
+id: sc200-q-0008
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When a phishing incident is created, the SOC wants to post a message to a Teams channel and block the sender's domain in a third-party mail gateway."
+question: "Which Sentinel feature performs these actions?"
+options:
+  - { id: a, text: "An analytics rule" }
+  - { id: b, text: "A workbook" }
+  - { id: c, text: "A hunting query" }
+  - { id: d, text: "A playbook (Logic Apps workflow) run by an automation rule" }
+answer: [d]
+explanation:
+  correct: "Playbooks are Logic Apps workflows that call connectors such as Teams and third-party APIs; automation rules can trigger them."
+  wrong:
+    a: "Creates alerts and incidents."
+    b: "Visualizes data."
+    c: "Searches data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/automate-responses-with-playbooks
+    title: "Automate threat response with playbooks (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["playbooks", "logic apps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

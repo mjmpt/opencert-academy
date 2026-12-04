@@ -1,0 +1,16 @@
+id: aif-q-0072
+exam: aif-c01
+lang: ja
+scenario: "モデルリスク管理チームは、モデルの想定用途、リスク評価、トレーニング詳細、評価結果、および承認記録を1か所に文書化する必要があります。"
+question: "どのAWS機能が適していますか。"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink" }
+  - { id: c, text: "Amazon Bedrock Provisioned Throughput" }
+  - { id: d, text: "Amazon SageMaker Model Cards" }
+explanation:
+  correct: "SageMaker Model Cardsは、モデルの目的、トレーニング、評価、リスク、および承認情報を1か所にまとめて文書化します。"
+  wrong:
+    a: "Amazon MacieはS3内の機密データを検出します。"
+    b: "AWS PrivateLinkはプライベート接続を提供します。"
+    c: "Provisioned Throughputはキャパシティを購入する仕組みです。"

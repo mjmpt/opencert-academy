@@ -1,0 +1,31 @@
+id: netp-q-0101
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security camera on a switch port does not power on. The port provides 15.4 W and the camera needs about 25 W."
+question: "What is the cause?"
+options:
+  - { id: a, text: "The port provides 802.3af power but the camera needs PoE+ (802.3at) or higher" }
+  - { id: b, text: "Wrong VLAN" }
+  - { id: c, text: "DNS failure" }
+  - { id: d, text: "Duplex mismatch" }
+answer: [a]
+explanation:
+  correct: "The camera needs a higher PoE class than the port's standard supplies."
+  wrong:
+    b: "Would not stop power."
+    c: "Unrelated."
+    d: "Does not stop power."
+sources:
+  - url: https://www.ieee802.org/3/bt/
+    title: "IEEE 802.3bt 4-Pair Power"
+    checked: 2026-11-24
+    expect: ["4-pair"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

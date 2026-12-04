@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: zh-hans
+scenario: "一名搜寻人员开始了 Sentinel 搜寻会话，并希望在一个位置跟踪假设、查询和发现结果。"
+question: "哪项功能对此有帮助？"
+options:
+  - { id: a, text: "Sentinel 搜寻体验中的 Hunts" }
+  - { id: b, text: "分析规则模板" }
+  - { id: c, text: "数据连接器" }
+  - { id: d, text: "Playbooks" }
+explanation:
+  correct: "Hunts 体验允许分析人员创建带有假设的搜寻，附加查询和书签，并记录发现结果。"
+  wrong:
+    b: "分析规则模板用于检测，而非跟踪搜寻。"
+    c: "数据连接器用于引入数据。"
+    d: "Playbooks 用于运行自动化操作。"

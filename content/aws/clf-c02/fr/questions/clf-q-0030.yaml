@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: fr
+scenario: "Une équipe fait tourner des conteneurs sur Amazon ECS. Elle veut cesser d'appliquer des correctifs et de mettre à l'échelle les instances EC2 qui hébergent les conteneurs."
+question: "Quelle option doit-elle utiliser ?"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "Instances Spot EC2" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "Fargate est un moteur de calcul serverless pour ECS et EKS. Vous définissez les conteneurs, et AWS les exécute sans instances à gérer pour vous."
+  wrong:
+    b: "Lightsail propose des serveurs virtuels simples que vous gérez encore."
+    c: "Les instances Spot réduisent le prix, mais restent des instances à corriger et à mettre à l'échelle."
+    d: "Elastic Beanstalk gère une plateforme, mais ses environnements tournent encore sur des instances EC2 de votre compte."

@@ -1,0 +1,16 @@
+id: dva-q-0070
+exam: dva-c02
+lang: ja
+scenario: "Lambda 関数は、リクエストごとにカスタムのビジネスメトリクスを、API 呼び出しによる遅延を加えずに発行する必要があります。"
+question: "どの方法が最も適していますか？"
+options:
+  - { id: a, text: "呼び出しごとに PutMetricData を使う" }
+  - { id: b, text: "CloudWatch Embedded Metric Format のログ行" }
+  - { id: c, text: "すべてのログ行を数えるメトリクスフィルター" }
+  - { id: d, text: "X-Ray のメタデータ" }
+explanation:
+  correct: "EMF は、構造化されたログ行の中にメトリクスを書き込みます。CloudWatch がそれを非同期に抽出します。"
+  wrong:
+    a: "リクエストごとに同期的な API 呼び出しが加わります。"
+    c: "行は数えられますが、ディメンションごとに任意の値を簡単に発行することはできません。"
+    d: "CloudWatch のメトリクスではありません。"

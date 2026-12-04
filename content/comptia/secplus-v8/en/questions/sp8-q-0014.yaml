@@ -1,0 +1,31 @@
+id: sp8-q-0014
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After initial access, an attacker uses PowerShell and WMI already present on Windows systems to move laterally, avoiding new malware files."
+question: "What is this technique called?"
+options:
+  - { id: a, text: "Watering hole" }
+  - { id: b, text: "Typosquatting" }
+  - { id: c, text: "Living off the land" }
+  - { id: d, text: "Credential stuffing" }
+answer: [c]
+explanation:
+  correct: "Living off the land means using built-in tools of the operating system to avoid detection."
+  wrong:
+    a: "That targets websites the victims visit."
+    b: "That uses look-alike domains."
+    d: "That reuses leaked passwords."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-22
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

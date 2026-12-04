@@ -1,0 +1,16 @@
+id: cdl-q-0037
+exam: gcp-cdl
+lang: fr
+scenario: "Un RSSI demande d'où Google Threat Intelligence tire ses informations sur les attaquants."
+question: "Quel ensemble de sources est correct ?"
+options:
+  - { id: a, text: "Données de facturation des clients et tickets de support" }
+  - { id: b, text: "La visibilité mondiale de Google, l'expertise de réponse à incident de Mandiant et les données participatives de VirusTotal" }
+  - { id: c, text: "Uniquement les publications sur les réseaux sociaux publics" }
+  - { id: d, text: "Les données des machines virtuelles privées de chaque client" }
+explanation:
+  correct: "Google Threat Intelligence combine la visibilité mondiale de Google, la réponse à incident de première ligne de Mandiant et les données de menaces participatives de VirusTotal."
+  wrong:
+    a: "Ce ne sont pas des sources de renseignement sur les menaces."
+    c: "Cet ensemble est trop étroit et ne correspond pas aux sources citées."
+    d: "Google ne lit pas les VM des clients pour produire du renseignement."

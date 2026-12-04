@@ -1,0 +1,16 @@
+id: netp-q-0051
+exam: netplus
+lang: ja
+scenario: "社員用 Wi-Fi では、共有パスワードを使わず、各ユーザーにディレクトリで照合される個別の認証情報を付与する必要があります。"
+question: "どのセキュリティモードが適していますか。"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "キャプティブポータル付きのオープン接続" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3-Enterprise (RADIUS を使用した 802.1X)" }
+explanation:
+  correct: "Enterprise モードでは 802.1X を使用するため、各ユーザーまたはデバイスが個別に認証されます。"
+  wrong:
+    a: "事前共有キー方式です。"
+    b: "それ自体では暗号化が行われません。"
+    c: "脆弱性が確認されており破られています。"

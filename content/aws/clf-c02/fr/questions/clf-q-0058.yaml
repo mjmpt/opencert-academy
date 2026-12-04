@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise laisse ses serveurs de développement tourner sur AWS toute la nuit et chaque week-end, alors que les développeurs ne travaillent que de 8 h à 18 h en semaine."
+question: "Quel changement réduit le plus directement les coûts ?"
+options:
+  - { id: a, text: "Acheter une instance réservée de trois ans pour chaque serveur" }
+  - { id: b, text: "Programmer l'arrêt des serveurs en dehors des heures de travail" }
+  - { id: c, text: "Déplacer les serveurs sur des hôtes dédiés" }
+  - { id: d, text: "Activer AWS Shield Advanced" }
+explanation:
+  correct: "Avec une tarification à l'usage, arrêter les instances quand personne ne s'en sert supprime l'essentiel de leur coût de calcul. L'automatisation fait partie du cœur de l'économie du cloud."
+  wrong:
+    a: "Un engagement réduit le prix d'heures que vous pourriez ne pas utiliser du tout."
+    c: "Les hôtes dédiés servent aux licences et à la conformité, et coûtent plus cher."
+    d: "Shield Advanced est une protection contre les attaques DDoS, et non une économie de coûts."

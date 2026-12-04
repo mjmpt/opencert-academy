@@ -1,0 +1,31 @@
+id: sp8-q-0015
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A store manager buys a consumer wireless access point and connects it to the corporate network without IT approval."
+question: "What is this device?"
+options:
+  - { id: a, text: "A honeypot" }
+  - { id: b, text: "A rogue device" }
+  - { id: c, text: "A jump server" }
+  - { id: d, text: "An air-gapped system" }
+answer: [b]
+explanation:
+  correct: "An unauthorized device connected to the network is a rogue device, which adds attack surface outside IT control."
+  wrong:
+    a: "Honeypots are deliberate decoys set up by security teams."
+    c: "Jump servers are approved administrative hosts."
+    d: "It is connected, not isolated."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top Ten"
+    checked: 2026-11-22
+    expect: ["Top 10"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

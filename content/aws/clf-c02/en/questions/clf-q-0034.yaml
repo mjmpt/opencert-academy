@@ -1,0 +1,35 @@
+id: clf-q-0034
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A product catalog page runs the same slow database query thousands of times a minute.
+question: >
+  Which service can hold the results in memory to reduce the load on the database?
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+answer: [a]
+explanation:
+  correct: >
+    ElastiCache is an in-memory cache. Storing frequent query results there cuts
+    response time and database load.
+  wrong:
+    b: EBS is block storage for EC2, not a cache layer for query results.
+    c: DMS migrates databases.
+    d: Athena runs SQL on files in S3.
+sources:
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: What is Amazon ElastiCache? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["cache"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

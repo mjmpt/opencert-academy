@@ -1,0 +1,31 @@
+id: jn-q-0045
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer ran rollback 2 in configuration mode to undo a bad change and then checked the device behavior, which has not changed."
+question: "What is missing?"
+options:
+  - { id: a, text: "A commit, because rollback only loads the older configuration into the candidate" }
+  - { id: b, text: "A reboot, because rollbacks apply at boot" }
+  - { id: c, text: "The keyword now, as in rollback 2 now" }
+  - { id: d, text: "Nothing; rollback takes effect after 10 minutes" }
+answer: [a]
+explanation:
+  correct: "rollback n replaces the candidate with an earlier configuration. It takes effect only when committed."
+  wrong:
+    b: "No reboot is needed."
+    c: "There is no such keyword."
+    d: "That is the commit confirmed timer, not rollback behavior."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-managing.html
+    title: "Manage configurations (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["rollback"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

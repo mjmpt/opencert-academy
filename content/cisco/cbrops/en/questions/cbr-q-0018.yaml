@@ -1,0 +1,31 @@
+id: cbr-q-0018
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A workstation sends thousands of DNS TXT queries per hour to one domain, each with a long random subdomain. Total DNS volume from the host is 200 times its baseline."
+question: "Which explanation fits best?"
+options:
+  - { id: a, text: "The host has a wrong DNS server configured" }
+  - { id: b, text: "Data is leaving through DNS queries" }
+  - { id: c, text: "The host is downloading updates" }
+  - { id: d, text: "The DNS resolver cache was cleared" }
+answer: [b]
+explanation:
+  correct: "Long random labels and high TXT volume to one domain are signs of DNS tunneling used for exfiltration."
+  wrong:
+    a: "A wrong server would cause failures, not random long names."
+    c: "Updates do not use TXT queries with random names."
+    d: "That causes a short rise in normal lookups, not random names."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0010/
+    title: "Exfiltration, tactic TA0010 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["exfiltration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

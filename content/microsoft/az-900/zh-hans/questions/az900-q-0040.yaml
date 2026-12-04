@@ -1,0 +1,16 @@
+id: az900-q-0040
+exam: az-900
+lang: zh-hans
+scenario: "某支付公司正在为其结算 API 比较两个 Azure 设计。与其最大客户签订的合同要求云提供商提供以百分比表示的书面正常运行时间承诺。"
+question: "微软发布什么来声明对每项服务的这一承诺？"
+options:
+  - { id: a, text: "服务级别协议 (SLA)" }
+  - { id: b, text: "Azure Advisor 建议" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "定价计算器估算" }
+explanation:
+  correct: "Service level agreement 说明了微软对服务承诺的正常运行时间（例如 99.9% 或更高），以及如果未达到承诺时的服务信用额度。高可用性设计旨在达到或超过该目标。"
+  wrong:
+    b: "Advisor 提供有关您资源的建议。这不是合同承诺。"
+    c: "Resource lock 可防止删除或更改。它没有说明正常运行时间。"
+    d: "Pricing calculator 估算成本，而不是可用性。"

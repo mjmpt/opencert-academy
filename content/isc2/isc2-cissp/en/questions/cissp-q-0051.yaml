@@ -1,0 +1,31 @@
+id: cissp-q-0051
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new office uses landscaping and lighting to guide visitors to one monitored entrance and keeps clear sightlines around the building."
+question: "Which approach is this?"
+options:
+  - { id: a, text: "Defense through obscurity" }
+  - { id: b, text: "Crime Prevention Through Environmental Design" }
+  - { id: c, text: "Mandatory access control" }
+  - { id: d, text: "Zero trust" }
+answer: [b]
+explanation:
+  correct: "CPTED uses design to provide natural access control, surveillance and territorial reinforcement."
+  wrong:
+    a: "Nothing is hidden."
+    c: "That is a logical model."
+    d: "That is a network model."
+sources:
+  - url: https://www.cisa.gov/topics/physical-security
+    title: "Physical Security (CISA)"
+    checked: 2026-11-23
+    expect: ["physical security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0081
+exam: isc2-cissp
+lang: de
+scenario: "Eine kritische Feststellung kann aufgrund einer Herstellerabhängigkeit erst im nächsten Quartal behoben werden."
+question: "Was ist die BESTE Vorgehensweise?"
+options:
+  - { id: a, text: "Sie aus dem Bericht entfernen" }
+  - { id: b, text: "Formale Ausnahme mit kompensierenden Kontrollen, Risikoakzeptanz durch den Risikoeigentümer und Ablaufdatum" }
+  - { id: c, text: "Sie als behoben markieren" }
+  - { id: d, text: "Den Tester entscheiden lassen" }
+explanation:
+  correct: "Ausnahmen erfordern ein dokumentiertes Risiko, kompensierende Kontrollen, die Akzeptanz durch den Eigentümer und Überprüfungsdaten."
+  wrong:
+    a: "Unethisch und gefährlich."
+    c: "Falsche Berichterstattung."
+    d: "Nicht in dessen Befugnis."

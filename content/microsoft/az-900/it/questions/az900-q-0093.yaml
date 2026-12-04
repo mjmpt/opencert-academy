@@ -1,0 +1,16 @@
+id: az900-q-0093
+exam: az-900
+lang: it
+scenario: "Un cliente chiede se può scegliere in quale edificio datacenter di Azure verrà eseguita la propria VM."
+question: "Quale affermazione è vera?"
+options:
+  - { id: a, text: "Sì, tramite il nome del datacenter nel portale" }
+  - { id: b, text: "Sì, contattando il supporto Microsoft" }
+  - { id: c, text: "No, i clienti scelgono un'area geografica (e facoltativamente una zona), non un datacenter specifico" }
+  - { id: d, text: "No, Azure sceglie anche l'area geografica" }
+explanation:
+  correct: "I datacenter non sono direttamente selezionabili; sono raggruppati in aree geografiche e zone."
+  wrong:
+    a: "Non esposto all'utente."
+    b: "Non previsto."
+    d: "I clienti scelgono l'area geografica."

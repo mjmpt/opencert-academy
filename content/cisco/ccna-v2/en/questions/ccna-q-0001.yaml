@@ -1,0 +1,31 @@
+id: ccna-q-0001
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch port connected to a printer shows late collisions and slow throughput. The printer is hard-set to 100 Mbps full duplex and the switch port is on auto."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "A bad fiber optic transceiver" }
+  - { id: b, text: "An STP loop" }
+  - { id: c, text: "A duplex mismatch" }
+  - { id: d, text: "A native VLAN mismatch" }
+answer: [c]
+explanation:
+  correct: "When one side is fixed to full duplex and the other autonegotiates, the auto side often falls back to half duplex, producing late collisions."
+  wrong:
+    a: "The link is copper to a printer."
+    b: "A loop causes broadcast storms, not late collisions on one port."
+    d: "That affects trunks, not access ports to printers."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-22
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pca-q-0070
+exam: gcp-pca
+lang: ja
+scenario: "エンジニアは、gcloud、kubectl、Terraformがあらかじめ入っている、ブラウザで使えるターミナルが必要です。"
+question: "何を使うべきですか。"
+options:
+  - { id: a, text: "Cloud CDN" }
+  - { id: b, text: "Cloud Armor" }
+  - { id: c, text: "Cloud Shell" }
+  - { id: d, text: "Artifact Registry" }
+explanation:
+  correct: "Cloud Shellは、よく使うツールがあらかじめ入った、認証済みのシェルを提供します。"
+  wrong:
+    a: "ターミナルではありません。"
+    b: "セキュリティのサービスです。"
+    d: "アーティファクトを保存します。"

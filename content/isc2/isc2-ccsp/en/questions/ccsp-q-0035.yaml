@@ -1,0 +1,31 @@
+id: ccsp-q-0035
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The SOC wants a high-fidelity alert if an attacker uses credentials found in a code repository."
+question: "What should be deployed?"
+options:
+  - { id: a, text: "A larger SIEM" }
+  - { id: b, text: "More firewall rules" }
+  - { id: c, text: "Honeytokens such as fake access keys that no legitimate user uses" }
+  - { id: d, text: "Longer log retention" }
+answer: [c]
+explanation:
+  correct: "Any use of a honeytoken indicates malicious activity."
+  wrong:
+    a: "Does not create the signal."
+    b: "Unrelated."
+    d: "Does not create the signal."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/honeypot
+    title: "Honeypot (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["honeypot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

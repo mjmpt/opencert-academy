@@ -1,0 +1,19 @@
+id: az900-q-0052
+exam: az-900
+lang: id
+scenario: >
+  Seorang arsitek keamanan menjelaskan desain perusahaan kepada staf baru. "Jika penyerang melewati firewall kami, network security groups tetap membatasi lalu lintas antar-subnet. Jika mereka mencapai VM, VM tersebut ditambal dan menjalankan perlindungan endpoint. Jika mereka mencapai database, data tersebut dienkripsi."
+question: >
+  Pendekatan mana yang sedang dijelaskan oleh arsitek tersebut?
+options:
+  - { id: a, text: "Defense in depth" }
+  - { id: b, text: "Model tanggung jawab bersama (shared responsibility model)" }
+  - { id: c, text: "Model berbasis konsumsi" }
+  - { id: d, text: "Single sign-on" }
+explanation:
+  correct: >
+    Defense in depth menggunakan beberapa lapisan perlindungan, seperti perimeter, jaringan, komputasi, aplikasi, dan data, sehingga jika satu lapisan dibobol, lapisan berikutnya tetap melindungi data.
+  wrong:
+    b: Model tanggung jawab bersama membagi tugas antara Microsoft dan pelanggan. Ini bukan desain keamanan berlapis.
+    c: Model berbasis konsumsi adalah tentang membayar apa yang Anda gunakan.
+    d: Single sign-on adalah satu fitur identitas, bukan desain berlapis.

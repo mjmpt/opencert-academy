@@ -1,0 +1,16 @@
+id: netp-q-0076
+exam: netplus
+lang: pt-br
+scenario: "Usuários não conseguem entrar no domínio a partir das redes de gerenciamento de alguns switches, e o Kerberos informa erros de horário."
+question: "Qual serviço deve ser verificado?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "O Kerberos exige relógios sincronizados; o NTP mantém o horário alinhado."
+  wrong:
+    a: "Endereçamento."
+    b: "Monitoramento."
+    d: "Transferência de arquivos."

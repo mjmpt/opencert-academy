@@ -1,0 +1,16 @@
+id: netp-q-0018
+exam: netplus
+lang: de
+scenario: "Ein Überwachungsserver muss Warnmeldungen empfangen, die Switches senden, wenn eine Schnittstelle ausfällt."
+question: "Welcher Port muss auf dem Überwachungsserver geöffnet sein?"
+options:
+  - { id: a, text: "UDP 162 für SNMP-Traps" }
+  - { id: b, text: "UDP 161" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "UDP 123" }
+explanation:
+  correct: "SNMP-Manager empfangen Traps auf UDP 162; Agenten beantworten Abfragen auf UDP 161."
+  wrong:
+    b: "Agenten lauschen auf 161 für Abfragen."
+    c: "SMB."
+    d: "NTP."

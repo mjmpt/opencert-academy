@@ -1,0 +1,16 @@
+id: cissp-q-0092
+exam: isc2-cissp
+lang: es
+scenario: "Un analista con habilitación Secreto pide leer un archivo Secreto sobre un proyecto en el que no trabaja."
+question: "¿Por qué debe denegarse el acceso?"
+options:
+  - { id: a, text: "Su habilitación es demasiado baja" }
+  - { id: b, text: "No tiene necesidad de conocer" }
+  - { id: c, text: "El archivo no está etiquetado" }
+  - { id: d, text: "La separación de funciones prohíbe la lectura" }
+explanation:
+  correct: "La habilitación es necesaria, pero no suficiente; la necesidad de conocer limita el acceso a lo que exige el puesto."
+  wrong:
+    a: "La habilitación coincide con el nivel del archivo."
+    c: "El archivo sí está etiquetado."
+    d: "No es relevante."

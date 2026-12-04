@@ -1,0 +1,16 @@
+id: cissp-q-0087
+exam: isc2-cissp
+lang: es
+scenario: "Un empleado de confianza descarga grandes volúmenes de datos de clientes a horas inusuales. No se activa ninguna regla."
+question: "¿Qué capacidad es MÁS probable que lo detecte?"
+options:
+  - { id: a, text: "Analítica de comportamiento de usuarios y entidades (UEBA)" }
+  - { id: b, text: "Antivirus basado en firmas" }
+  - { id: c, text: "Un filtro de paquetes sin estado" }
+  - { id: d, text: "Un cortafuegos de aplicaciones web" }
+explanation:
+  correct: "UEBA establece una línea base del comportamiento normal y marca las desviaciones, como un volumen o una hora inusuales."
+  wrong:
+    b: "El robo de datos por un usuario no tiene una firma de malware."
+    c: "No analiza el comportamiento."
+    d: "Protege las aplicaciones web de ataques."

@@ -1,0 +1,16 @@
+id: aif-q-0017
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司每天都會向模型送出穩定且大量的請求，並且需要可預測的效能。"
+question: "哪一個 Amazon Bedrock 選項最適合？"
+options:
+  - { id: a, text: "僅限隨選計價" }
+  - { id: b, text: "批次推論" }
+  - { id: c, text: "較小的上下文視窗" }
+  - { id: d, text: "Provisioned Throughput" }
+explanation:
+  correct: "Provisioned Throughput 會在一段期間內保留模型容量，為穩定的大量流量提供可預測的效能。"
+  wrong:
+    a: "隨選方案適合用量不固定或較少、不做承諾的情況。"
+    b: "批次適合離線作業，而不是即時請求。"
+    c: "這並不會保留容量。"

@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: ja
+scenario: "コンテナー化されたマイクロサービスには、Kubernetes を管理せずに、ゼロへのスケール、HTTP とキューに基づくスケール、リビジョンが必要です。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "Container Apps は、KEDA によるスケーリング、ゼロへのスケール、リビジョンを備えたサーバーレス コンテナーを提供します。"
+  wrong:
+    a: "クラスターの運用が必要です。"
+    c: "スケール ルールもリビジョンもありません。"
+    d: "バッチ ジョブ向けです。"

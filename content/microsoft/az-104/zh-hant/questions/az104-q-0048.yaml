@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: zh-hant
+scenario: "團隊希望追蹤網頁層與內部部署付款服務之間隨時間變化的延遲與封包遺失情況，並在異常時發出警示。"
+question: "哪個功能符合這個需求？"
+options:
+  - { id: a, text: "活動記錄" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP 流量驗證" }
+  - { id: d, text: "Network Watcher 中的連線監視器" }
+explanation:
+  correct: "連線監視器會持續測試端點之間的連線能力、延遲與封包遺失，並可發出警示。"
+  wrong:
+    a: "控制平面事件。"
+    b: "建議項目。"
+    c: "一次性的 NSG 檢查。"

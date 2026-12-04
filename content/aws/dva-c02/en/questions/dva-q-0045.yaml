@@ -1,0 +1,31 @@
+id: dva-q-0045
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Five Lambda functions share the same internal utility library and the team wants to update it once for all zip-packaged functions."
+question: "What should they use?"
+options:
+  - { id: a, text: "Container images for each function" }
+  - { id: b, text: "An S3 bucket the functions download from at startup" }
+  - { id: c, text: "Environment variables" }
+  - { id: d, text: "A Lambda layer" }
+answer: [d]
+explanation:
+  correct: "A layer is a versioned archive mounted into functions, which shares code across zip-packaged functions."
+  wrong:
+    a: "Possible, but heavier than needed and layers would not apply."
+    b: "Adds cold-start time and failure points."
+    c: "Hold configuration, not code."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+    title: "Deploying Lambda functions as .zip file archives"
+    checked: 2026-11-24
+    expect: ["deployment package", "zip"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

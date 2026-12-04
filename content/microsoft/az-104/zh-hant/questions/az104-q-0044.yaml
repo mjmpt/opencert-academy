@@ -1,0 +1,16 @@
+id: az104-q-0044
+exam: az-104
+lang: zh-hant
+scenario: "Standard 負載平衡器後方的三台 VM 中，有一台收不到任何流量，其他兩台運作正常。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "負載平衡器是 Basic SKU" }
+  - { id: b, text: "該 VM 有 CanNotDelete 鎖定" }
+  - { id: c, text: "前端 IP 是私人 IP" }
+  - { id: d, text: "該 VM 未通過健康探測" }
+explanation:
+  correct: "未通過健康探測的執行個體會被移出輪替；請檢查探測連接埠或路徑，以及 NSG 規則。"
+  wrong:
+    a: "此 SKU 為 Standard。"
+    b: "鎖定不會影響流量。"
+    c: "這會影響所有 VM。"

@@ -1,0 +1,16 @@
+id: dva-q-0005
+exam: dva-c02
+lang: zh-hans
+scenario: "工作流必须扣除卡费、预留库存并发送确认，每个步骤都有重试机制，如果库存预留失败则进行补偿性退款。团队希望查看每次执行的状态。"
+question: "哪项服务最契合？"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "AWS Step Functions" }
+  - { id: c, text: "Amazon Kinesis Data Streams" }
+  - { id: d, text: "带有 sleep 调用的单个 Lambda 函数" }
+explanation:
+  correct: "Step Functions 状态机对步骤、重试、错误捕获和补偿进行建模，并显示每次执行的历史记录。"
+  wrong:
+    a: "传递消息，但不跟踪多步骤状态或补偿。"
+    c: "专为有序数据流构建，而非编排。"
+    d: "会遇到超时、为闲置时间付费并隐藏状态。"

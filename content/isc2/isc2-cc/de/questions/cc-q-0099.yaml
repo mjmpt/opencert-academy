@@ -1,0 +1,16 @@
+id: cc-q-0099
+exam: isc2-cc
+lang: de
+scenario: "Welche Adresse ist eine private IPv4-Adresse, die im Internet nicht geroutet wird?"
+question: "Wählen Sie die richtige Adresse aus."
+options:
+  - { id: a, text: "8.8.8.8" }
+  - { id: b, text: "172.20.5.10" }
+  - { id: c, text: "203.0.113.50" }
+  - { id: d, text: "151.101.1.69" }
+explanation:
+  correct: "172.16.0.0/12 ist ein privater Adressbereich, zu dem auch 172.20.x.x gehört."
+  wrong:
+    a: "Das ist eine öffentliche IP-Adresse."
+    c: "Das gehört zum Dokumentationsbereich und ist kein privater Adressbereich nach RFC 1918."
+    d: "Das ist eine öffentliche IP-Adresse."

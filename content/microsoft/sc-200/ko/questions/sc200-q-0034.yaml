@@ -1,0 +1,16 @@
+id: sc200-q-0034
+exam: sc-200
+lang: ko
+scenario: "한 사용자가 승인되지 않은 개인용 클라우드 스토리지 앱에 고객 파일 5 GB를 업로드했습니다."
+question: "이 활동을 탐지하고 제어할 수 있는 제품은 무엇입니까?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Windows Event Forwarding" }
+explanation:
+  correct: "Defender for Cloud Apps는 클라우드 앱 사용을 검색하고 위험한 활동을 탐지하며 승인되지 않은 앱을 차단하거나 모니터링할 수 있습니다."
+  wrong:
+    b: "온프레미스 AD를 모니터링합니다."
+    c: "Azure 리소스를 거버넌스합니다."
+    d: "Windows 이벤트를 수집합니다."

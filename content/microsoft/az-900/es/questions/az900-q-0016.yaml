@@ -1,0 +1,24 @@
+id: az900-q-0016
+exam: az-900
+lang: es
+scenario: >
+  Durante una limpieza, un ingeniero eliminó la red virtual de producción de una
+  empresa de pagos y provocó dos horas de caída. La empresa quiere impedir que se
+  eliminen los recursos de red de producción, pero seguir permitiendo cambios como
+  añadir una subred.
+question: >
+  ¿Qué debe aplicar la empresa al grupo de recursos de la red de producción?
+options:
+  - { id: a, text: "Un bloqueo de recurso CanNotDelete" }
+  - { id: b, text: "Un bloqueo de recurso ReadOnly" }
+  - { id: c, text: "Una etiqueta environment=production" }
+  - { id: d, text: "Una recomendación de Azure Advisor" }
+explanation:
+  correct: >
+    Un bloqueo CanNotDelete permite a los usuarios autorizados leer y modificar un
+    recurso, pero no eliminarlo. Un bloqueo en un grupo de recursos lo heredan los
+    recursos que contiene.
+  wrong:
+    b: "ReadOnly también bloquea los cambios, así que el equipo no podría añadir una subred."
+    c: "Una etiqueta sirve para organizar e informar. No bloquea nada."
+    d: "Advisor da recomendaciones. No impide eliminaciones."

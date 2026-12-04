@@ -1,0 +1,16 @@
+id: cdl-q-0009
+exam: gcp-cdl
+lang: pt-br
+scenario: "Cada departamento mantém a própria cópia dos dados de clientes, com definições e regras de acesso diferentes, e ninguém confia nos totais."
+question: "O que ataca a raiz desse problema?"
+options:
+  - { id: a, text: "Comprar mais armazenamento" }
+  - { id: b, text: "Gerar relatórios com mais frequência" }
+  - { id: c, text: "Mover cada cópia para um disco mais rápido" }
+  - { id: d, text: "Governança de dados com donos claros, regras de acesso e padrões de qualidade, em plataformas abertas e interoperáveis" }
+explanation:
+  correct: "A governança de dados define propriedade, acesso e qualidade. Com plataformas abertas e interoperáveis, ela quebra os silos para que todos trabalhem com dados confiáveis."
+  wrong:
+    a: "Mais armazenamento cria mais cópias, não dados confiáveis."
+    b: "A frequência não corrige definições inconsistentes."
+    c: "Velocidade não resolve propriedade nem qualidade."

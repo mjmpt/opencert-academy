@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: es
+scenario: "Una empresa sanitaria debe mostrar a su auditor evidencias de decenas de controles cada trimestre. Hoy el personal recoge capturas de pantalla a mano."
+question: "¿Qué servicio recoge evidencias de forma continua y las asocia a un marco de cumplimiento?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager automatiza la recogida de evidencias y las organiza según los controles del marco para las auditorías."
+  wrong:
+    b: "Artifact ofrece los informes propios de AWS, no evidencias sobre sus controles."
+    c: "Inspector encuentra vulnerabilidades de software."
+    d: "Trusted Advisor ofrece recomendaciones de buenas prácticas, no evidencias de auditoría."

@@ -1,0 +1,31 @@
+id: saa-q-0032
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multiplayer game uses UDP and runs in two Regions. Players need static IP addresses and automatic failover to the healthy Region."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 simple routing" }
+  - { id: d, text: "VPC peering" }
+answer: [b]
+explanation:
+  correct: "Global Accelerator provides static anycast IPs and routes TCP and UDP traffic over the AWS network to healthy endpoints."
+  wrong:
+    a: "CloudFront is for HTTP content delivery and caching."
+    c: "No health-based failover and no static anycast IPs."
+    d: "Peering connects VPCs, not users."
+sources:
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator?"
+    checked: 2026-11-22
+    expect: ["global accelerator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

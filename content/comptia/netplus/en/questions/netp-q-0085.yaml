@@ -1,0 +1,31 @@
+id: netp-q-0085
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Thousands of compromised IoT devices flood a website with traffic."
+question: "What attack is this?"
+options:
+  - { id: a, text: "Phishing" }
+  - { id: b, text: "ARP poisoning" }
+  - { id: c, text: "DDoS from a botnet" }
+  - { id: d, text: "VLAN hopping" }
+answer: [c]
+explanation:
+  correct: "A distributed denial of service uses many sources, often a botnet, to overwhelm a target."
+  wrong:
+    a: "Social engineering."
+    b: "LAN on-path attack."
+    d: "Switch attack."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/denial_of_service
+    title: "Denial of service (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["denial"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

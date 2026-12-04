@@ -1,0 +1,16 @@
+id: ccsp-q-0023
+exam: isc2-ccsp
+lang: ja
+scenario: "委託先企業が市民向けポータルを構築しており、行政機関はテスト可能なセキュリティ要件を必要としています。"
+question: "それらを定義するのに役立つ規格はどれですか。"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "ISO/IEC 20000-1" }
+  - { id: c, text: "COSO" }
+  - { id: d, text: "FIPS 140-3" }
+explanation:
+  correct: "ASVS は、契約書やテストに盛り込めるレベル別の検証要件を提供します。"
+  wrong:
+    b: "サービスマネジメントに関する規格です。"
+    c: "財務報告に関する内部統制フレームワークです。"
+    d: "暗号モジュールに関する規格です。"

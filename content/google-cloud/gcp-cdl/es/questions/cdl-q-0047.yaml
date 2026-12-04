@@ -1,0 +1,16 @@
+id: cdl-q-0047
+exam: gcp-cdl
+lang: es
+scenario: "Los clientes en Europa notan lenta una tienda en línea porque sus servidores están en Sudamérica. El enlace tiene ancho de banda de sobra."
+question: "¿Qué factor causa principalmente la lentitud?"
+options:
+  - { id: a, text: "Falta de ancho de banda" }
+  - { id: b, text: "La latencia causada por la distancia que deben recorrer las solicitudes" }
+  - { id: c, text: "Registros DNS del tipo equivocado" }
+  - { id: d, text: "Demasiadas zonas en la región" }
+explanation:
+  correct: "La latencia es el tiempo que tarda una solicitud en ir y volver; la distancia la determina. Servir desde una región más cercana o usar caché en el borde la reduce."
+  wrong:
+    a: "El escenario dice que sobra ancho de banda."
+    c: "Un problema de DNS impediría la resolución, no solo haría lentas las páginas."
+    d: "Las zonas agregan disponibilidad, no demora."

@@ -1,0 +1,16 @@
+id: cdl-q-0004
+exam: gcp-cdl
+lang: es
+scenario: "Un banco mantiene su sistema central en su propio centro de datos y ejecuta análisis en Google Cloud, con ambos conectados."
+question: "¿Qué arquitectura de nube es esta?"
+options:
+  - { id: a, text: "Solo nube privada" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Nube híbrida" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "La nube híbrida conecta infraestructura local o privada con una nube pública."
+  wrong:
+    a: "Parte de la carga se ejecuta en una nube pública."
+    b: "Multicloud significa más de un proveedor de nube pública; aquí solo hay uno."
+    d: "SaaS es un modelo de servicio, no una arquitectura que combina ubicaciones."

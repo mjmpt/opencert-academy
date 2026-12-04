@@ -1,0 +1,16 @@
+id: netp-q-0028
+exam: netplus
+lang: de
+scenario: "Ein Netzwerk deckt einen einzelnen Stadtcampus mit mehreren Gebäuden ab."
+question: "Um welchen Netzwerktyp handelt es sich?"
+options:
+  - { id: a, text: "PAN" }
+  - { id: b, text: "MAN oder Campus Area Network" }
+  - { id: c, text: "WAN" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "Ein Metropolitan oder Campus Area Network deckt eine Stadt oder einen Campus ab."
+  wrong:
+    a: "Persönliches Netzwerk (Personal Area Network)."
+    c: "Erstreckt sich über Regionen oder Länder."
+    d: "Speichernetzwerk (Storage Area Network)."

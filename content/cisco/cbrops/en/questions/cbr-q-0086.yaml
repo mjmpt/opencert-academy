@@ -1,0 +1,31 @@
+id: cbr-q-0086
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a ransomware night the on-call analyst does not know who may approve disconnecting a site or whom to call at the insurer."
+question: "Which incident response plan elements are missing or unknown?"
+options:
+  - { id: a, text: "Patch schedules and backup scripts" }
+  - { id: b, text: "Senior management approval of authority and the communication plan with contacts" }
+  - { id: c, text: "Firewall rule documentation" }
+  - { id: d, text: "The CVSS scores of open findings" }
+answer: [b]
+explanation:
+  correct: "An IR plan includes management approval (authority to act) and communication paths with internal and external contacts."
+  wrong:
+    a: "These are operational details, not plan elements."
+    c: "That is configuration documentation."
+    d: "That belongs to vulnerability management."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

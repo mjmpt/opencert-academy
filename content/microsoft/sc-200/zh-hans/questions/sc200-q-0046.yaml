@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: zh-hans
+scenario: "一项调查需要获取邮箱访问事件（MailItemsAccessed）以确定攻击者读取了哪些内容，并需要保留一年的日志。"
+question: "哪种审核解决方案提供此能力？"
+options:
+  - { id: a, text: "采用默认保留期的 Audit (Standard)" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "eDiscovery 保留" }
+explanation:
+  correct: "Audit (Premium) 增加了更长的保留期，并提供 MailItemsAccessed 等用于取证调查的重要事件。"
+  wrong:
+    a: "默认保留期较短，且缺少部分关键智能事件。"
+    b: "面向本地 Active Directory。"
+    d: "用于保留内容，而非审核事件。"

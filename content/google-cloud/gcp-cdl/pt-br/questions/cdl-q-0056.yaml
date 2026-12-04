@@ -1,0 +1,16 @@
+id: cdl-q-0056
+exam: gcp-cdl
+lang: pt-br
+scenario: "O conjunto de dados de empréstimos de um banco tem muitos registros com o campo de faturamento anual vazio."
+question: "Qual dimensão de qualidade de dados é afetada?"
+options:
+  - { id: a, text: "Completude" }
+  - { id: b, text: "Unicidade" }
+  - { id: c, text: "Atualidade" }
+  - { id: d, text: "Consistência" }
+explanation:
+  correct: "A completude pergunta se todos os dados necessários estão presentes. Campos faltando reduzem a qualidade do modelo."
+  wrong:
+    b: "Unicidade trata de registros duplicados."
+    c: "Atualidade trata de quão recentes os dados são."
+    d: "Consistência trata da concordância entre sistemas."

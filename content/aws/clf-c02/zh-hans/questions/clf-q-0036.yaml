@@ -1,0 +1,16 @@
+id: clf-q-0036
+exam: clf-c02
+lang: zh-hans
+scenario: "私有子网中的应用服务器需要从互联网下载操作系统更新，但不得接受来自互联网的连接。"
+question: "应向 VPC 添加什么？"
+options:
+  - { id: a, text: "在公有子网中放置 NAT 网关，并配置来自私有子网的路由" }
+  - { id: b, text: "为应用服务器分配公有 IP 地址" }
+  - { id: c, text: "AWS Direct Connect 连接" }
+  - { id: d, text: "VPC 对等连接" }
+explanation:
+  correct: "NAT 网关允许私有子网中的实例发起出站连接，同时保持无法从互联网直接访问的状态。"
+  wrong:
+    b: "公有 IP 会使服务器可以从互联网访问。"
+    c: "Direct Connect 连接到您自己的网络，而不是互联网。"
+    d: "对等连接连接两个 VPC，而不是将 VPC 连接到互联网。"

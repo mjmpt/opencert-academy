@@ -1,0 +1,16 @@
+id: aif-q-0024
+exam: aif-c01
+lang: es
+scenario: "Un equipo cambia a menudo su prompt de producción y quiere saber qué versión produjo qué respuestas, y revertir rápido."
+question: "¿Qué función de AWS ayuda?"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Bedrock Prompt Management guarda prompts con variables y versiones para que los equipos prueben, sigan y reviertan."
+  wrong:
+    b: "Artifact entrega informes de cumplimiento."
+    c: "Macie encuentra datos sensibles."
+    d: "Model Monitor sigue la calidad del modelo y de los datos."

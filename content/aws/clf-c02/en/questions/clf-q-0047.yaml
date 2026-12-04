@@ -1,0 +1,36 @@
+id: clf-q-0047
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company has steady compute use around the clock. It expects to move some workloads
+  from EC2 to Fargate and Lambda next year and to change instance families.
+question: >
+  Which option gives a discount and still covers those changes?
+options:
+  - { id: a, text: "Standard Reserved Instances for the current instance type" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+answer: [c]
+explanation:
+  correct: >
+    Compute Savings Plans apply to EC2 regardless of instance family, size or Region, and
+    also to Fargate and Lambda, in exchange for a one or three year commitment.
+  wrong:
+    a: Standard RIs are tied to a specific instance configuration.
+    b: Spot can be interrupted and is not a commitment discount for steady use.
+    d: Dedicated Hosts are physical servers, not a flexible discount.
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+    title: What are Savings Plans? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["Compute Savings Plans", "aws fargate and aws lambda"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

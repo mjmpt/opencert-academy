@@ -1,0 +1,31 @@
+id: cissp-q-0032
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company moves out of an IaaS provider and must make sure its data on the provider's disks cannot be recovered."
+question: "What is the MOST practical method?"
+options:
+  - { id: a, text: "Degaussing the provider's disks" }
+  - { id: b, text: "Deleting the files" }
+  - { id: c, text: "Shredding the disks" }
+  - { id: d, text: "Cryptographic erase by destroying the encryption keys" }
+answer: [d]
+explanation:
+  correct: "When data is encrypted, destroying the keys makes it unreadable; this is the standard purge method in the cloud."
+  wrong:
+    a: "The customer has no physical access, and degaussing does not work on SSDs."
+    b: "Deletion leaves remanence."
+    c: "Not possible for the customer."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-23
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

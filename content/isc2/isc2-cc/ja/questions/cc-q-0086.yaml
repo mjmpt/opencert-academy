@@ -1,0 +1,16 @@
+id: cc-q-0086
+exam: isc2-cc
+lang: ja
+scenario: "「フルディスク暗号化が有効なノートPCの割合」が毎月報告されています。"
+question: "これはどの種類の測定指標ですか。"
+options:
+  - { id: a, text: "影響指標 (Impact measure)" }
+  - { id: b, text: "効率指標 (Efficiency measure)" }
+  - { id: c, text: "実装指標 (Implementation measure)" }
+  - { id: d, text: "リスク選好" }
+explanation:
+  correct: "実装指標は、管理策が導入されているかどうかを示します。"
+  wrong:
+    a: "ビジネスへの影響を示す指標です。"
+    b: "コストと成果を比較する指標です。"
+    d: "経営層による方針表明です。"

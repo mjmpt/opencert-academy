@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: zh-hans
+scenario: "如果某个可用性区域发生故障，App Service Web 应用必须保持可用。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "启用区域冗余并拥有足够实例数的高级计划" }
+  - { id: b, text: "免费计划" }
+  - { id: c, text: "标准层级中的单个实例" }
+  - { id: d, text: "仅使用部署槽" }
+explanation:
+  correct: "高级 App Service 计划支持区域冗余，可将实例分布到多个可用性区域。"
+  wrong:
+    b: "没有 SLA，也不支持区域冗余。"
+    c: "单个实例无法提供冗余。"
+    d: "部署槽有助于发布，但无法应对可用性区域故障。"

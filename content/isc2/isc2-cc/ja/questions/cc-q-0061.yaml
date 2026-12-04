@@ -1,0 +1,16 @@
+id: cc-q-0061
+exam: isc2-cc
+lang: ja
+scenario: "パッチ適用とバックアップを実施した後も一定のランサムウェアリスクが残っており、責任者は許容範囲内である旨に署名しました。"
+question: "この残っているリスクは何と呼ばれますか。"
+options:
+  - { id: a, text: "固有リスク (Inherent risk)" }
+  - { id: b, text: "総リスク (Total risk)" }
+  - { id: c, text: "脅威" }
+  - { id: d, text: "残留リスク (Residual risk)" }
+explanation:
+  correct: "残留リスクとはリスク処置の後に残るリスクであり、許容範囲内 (リスク許容度以内) である必要があります。"
+  wrong:
+    a: "固有リスクは管理策を講じる前のリスクを指します。"
+    b: "この状況を表す用語ではありません。"
+    c: "脅威は損害の発生源を指します。"

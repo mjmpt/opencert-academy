@@ -1,0 +1,16 @@
+id: ccna-q-0080
+exam: ccna-v2
+lang: ja
+scenario: "マルチレイヤー スイッチのポートを、アドレス 10.255.0.1/30 のポイントツーポイントのレイヤー 3 リンクとして、ルーターに接続する必要があります。"
+question: "スイッチのポートに必要なコマンドはどれですか？"
+options:
+  - { id: a, text: "no switchport を設定してから ip address 10.255.0.1 255.255.255.252" }
+  - { id: b, text: "switchport mode trunk を設定してから ip address" }
+  - { id: c, text: "switchport access vlan 1 を設定してから ip address" }
+  - { id: d, text: "spanning-tree portfast を設定してから ip address" }
+explanation:
+  correct: "no switchport により、インターフェイスは独自の IP アドレスを持てるルーテッド ポートになります。"
+  wrong:
+    b: "トランク ポートは IP アドレスを持てません。"
+    c: "アクセス ポートは IP アドレスを持ちません。"
+    d: "PortFast によって、ルーテッド ポートになるわけではありません。"

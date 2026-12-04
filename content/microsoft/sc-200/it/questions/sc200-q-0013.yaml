@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: it
+scenario: "Un amministratore di Sentinel desidera ricevere raccomandazioni per ridurre i costi di inserimento e colmare le lacune di rilevamento in base ai dati e alle regole effettivi dell'area di lavoro."
+question: "Quale funzionalità fornisce questo supporto?"
+options:
+  - { id: a, text: "Content hub" }
+  - { id: b, text: "SOC optimization" }
+  - { id: c, text: "Solo la sezione MITRE ATT&CK" }
+  - { id: d, text: "Watchlist" }
+explanation:
+  correct: "SOC optimization fornisce raccomandazioni basate sul valore dei dati e sulla copertura delle minacce, personalizzate in base all'ambiente."
+  wrong:
+    a: "Installa soluzioni; non analizza l'utilizzo effettivo."
+    c: "Mostra la copertura, non suggerimenti sui costi."
+    d: "Archiviano dati di riferimento."

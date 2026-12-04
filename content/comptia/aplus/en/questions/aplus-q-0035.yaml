@@ -1,0 +1,31 @@
+id: aplus-q-0035
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC can ping 1.1.1.1 but cannot open any website by name."
+question: "Which command best confirms the cause?"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "tracert" }
+  - { id: c, text: "chkdsk" }
+  - { id: d, text: "netstat" }
+answer: [a]
+explanation:
+  correct: "Name resolution failing while IP works points to DNS; nslookup tests it."
+  wrong:
+    b: "Shows the path, already working."
+    c: "Disk check."
+    d: "Shows connections."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+    title: "nslookup (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["nslookup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

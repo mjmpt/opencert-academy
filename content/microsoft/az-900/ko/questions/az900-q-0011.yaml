@@ -1,0 +1,16 @@
+id: az900-q-0011
+exam: az-900
+lang: ko
+scenario: "뉴스 사이트가 부하 분산 장치 뒤의 동일한 Windows 가상 머신에서 API를 실행합니다. 속보가 발생하는 동안 가상 머신의 CPU가 90퍼센트에 도달합니다. 팀은 CPU가 높을 때 Azure가 자동으로 가상 머신을 추가하고 떨어질 때 제거하기를 원합니다."
+question: "팀이 사용해야 하는 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "가용성 집합" }
+  - { id: b, text: "Azure Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "기존 각 가상 머신에 대한 더 큰 가상 머신 크기" }
+explanation:
+  correct: "Virtual Machine Scale Sets는 부하가 분산된 가상 머신 그룹을 관리하며 수요나 일정에 따라 인스턴스 수를 자동으로 늘리거나 줄일 수 있습니다."
+  wrong:
+    a: "가용성 집합은 장애 도메인과 업데이트 도정에 가상 머신을 분산하지만 가상 머신을 추가하거나 제거하지는 않습니다."
+    c: "Azure Virtual Desktop은 사용자에게 데스크톱과 앱을 제공합니다. API 계층의 규모를 조정하지 않습니다."
+    d: "크기 조정은 각 가상 머신을 더 크게 만듭니다. 인스턴스를 추가하지 않으며 재시작이 필요합니다."

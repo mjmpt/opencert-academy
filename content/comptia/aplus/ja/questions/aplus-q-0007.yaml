@@ -1,0 +1,16 @@
+id: aplus-q-0007
+exam: aplus
+lang: ja
+scenario: "ノート PC は USB-C ドックから充電できていますが、ドックに接続されたモニターに映像が表示されません。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "ポートまたはケーブルが DisplayPort Alt Mode または Thunderbolt に対応していない" }
+  - { id: b, text: "モニターに新しい電源ケーブルが必要である" }
+  - { id: c, text: "Bluetooth がオフになっている" }
+  - { id: d, text: "バッテリーが劣化している" }
+explanation:
+  correct: "USB-C ポートの仕様はさまざまであり、映像出力には DisplayPort Alt Mode、Thunderbolt、または DisplayLink ドライバーが必要です。"
+  wrong:
+    b: "モニターの電源は入っています。"
+    c: "無関係です。"
+    d: "充電は機能しています。"

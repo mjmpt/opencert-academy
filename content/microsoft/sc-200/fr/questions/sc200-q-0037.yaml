@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: fr
+scenario: "Une investigation porte sur plusieurs incidents qui appartiennent à la même intrusion, et le SOC souhaite un enregistrement unique regroupant les tâches, le propriétaire et les preuves."
+question: "Que doit utiliser l'analyste ?"
+options:
+  - { id: a, text: "Une liste de surveillance (watchlist)" }
+  - { id: b, text: "Une règle de synthèse" }
+  - { id: c, text: "Une règle analytique" }
+  - { id: d, text: "La gestion des dossiers (Case management), en regroupant les incidents dans un dossier" }
+explanation:
+  correct: "La gestion des dossiers permet aux analystes de lier des incidents connexes dans un même dossier et de suivre les tâches, les propriétaires et les preuves."
+  wrong:
+    a: "Données de référence."
+    b: "Agrégation de données."
+    c: "Détection."

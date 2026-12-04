@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: es
+scenario: "Un usuario inicia sesión correctamente, pero no puede abrir la carpeta de nóminas."
+question: "¿Qué proceso denegó el acceso?"
+options:
+  - { id: a, text: "Autenticación" }
+  - { id: b, text: "Autorización" }
+  - { id: c, text: "Federación" }
+  - { id: d, text: "Hash" }
+explanation:
+  correct: "La autorización decide a qué puede acceder una identidad autenticada."
+  wrong:
+    a: "La autenticación funcionó."
+    c: "No interviene."
+    d: "No es una decisión de acceso."

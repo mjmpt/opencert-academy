@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: id
+scenario: "Sebuah tim ingin mendapatkan nomor klaim, nomor polis, dan jumlah total dari formulir klaim yang dipindai, dengan tata letak yang berbeda dari beberapa mitra."
+question: "Apa yang harus ditentukan dalam Content Understanding?"
+options:
+  - { id: a, text: "Suara text-to-speech" }
+  - { id: b, text: "Deployment dengan temperatur yang lebih tinggi" }
+  - { id: c, text: "Indeks embedding" }
+  - { id: d, text: "Analyzer dengan skema yang mencantumkan kolom beserta deskripsinya" }
+explanation:
+  correct: "Analyzer Content Understanding menggunakan skema kolom yang diberi nama, diberi tipe, dan dideskripsikan untuk mengekstrak data terstruktur."
+  wrong:
+    a: "Tidak terkait."
+    b: "Bukan pengaturan ekstraksi."
+    c: "Untuk pencarian."

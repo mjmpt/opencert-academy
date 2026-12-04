@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: zh-hans
+scenario: "部门属性为“Warehouse”的每位员工都必须自动加入某个组，并在其部门更改时自动移出该组。"
+question: "应该配置什么？"
+options:
+  - { id: a, text: "每周更新一次的已分配安全组" }
+  - { id: b, text: "由所有者管理成员的 Microsoft 365 组" }
+  - { id: c, text: "基于部门属性的动态成员身份安全组" }
+  - { id: d, text: "管理单元" }
+explanation:
+  correct: "动态成员身份规则会根据属性自动添加和移除用户，这需要 Microsoft Entra ID P1。"
+  wrong:
+    a: "需要手动操作，容易出错。"
+    b: "仍然需要手动操作。"
+    d: "用于划分管理范围，不用于管理成员身份。"

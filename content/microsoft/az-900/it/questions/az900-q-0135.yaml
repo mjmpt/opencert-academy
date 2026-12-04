@@ -1,0 +1,16 @@
+id: az900-q-0135
+exam: az-900
+lang: it
+scenario: "Un team di sicurezza adotta un modello che non considera mai attendibile una richiesta solo perché proviene dalla rete interna."
+question: "A quale modello si fa riferimento?"
+options:
+  - { id: a, text: "Solo difesa in profondità" }
+  - { id: b, text: "Sicurezza perimetrale" }
+  - { id: c, text: "Zero Trust" }
+  - { id: d, text: "Responsabilità condivisa" }
+explanation:
+  correct: "Il modello Zero Trust verifica esplicitamente ogni richiesta invece di fidarsi della posizione di rete."
+  wrong:
+    a: "Strati di sicurezza, non questo principio specifico."
+    b: "Considera sicuro l'interno."
+    d: "Suddivide i compiti con il provider."

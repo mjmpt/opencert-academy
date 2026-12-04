@@ -1,0 +1,16 @@
+id: netp-q-0003
+exam: netplus
+lang: es
+scenario: "Una captura muestra paquetes SYN, SYN-ACK y ACK antes de que se envíen datos."
+question: "¿Qué representa esta secuencia?"
+options:
+  - { id: a, text: "El inicio de una sesión UDP" }
+  - { id: b, text: "Una solicitud y respuesta ARP" }
+  - { id: c, text: "Un intercambio de certificados TLS" }
+  - { id: d, text: "El saludo de tres vías de TCP" }
+explanation:
+  correct: "TCP establece una conexión con SYN, SYN-ACK y ACK antes de enviar datos."
+  wrong:
+    a: "UDP no tiene saludo."
+    b: "ARP no usa banderas SYN."
+    c: "TLS se ejecuta después de que TCP está establecido."

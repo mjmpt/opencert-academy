@@ -1,0 +1,16 @@
+id: aif-q-0072
+exam: aif-c01
+lang: fr
+scenario: "Une équipe chargée du risque lié aux modèles a besoin d'un seul endroit pour documenter l'usage prévu d'un modèle, son niveau de risque, les détails de son entraînement, les résultats de son évaluation et ses approbations."
+question: "Quelle fonctionnalité AWS convient ?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink" }
+  - { id: c, text: "Amazon Bedrock Provisioned Throughput" }
+  - { id: d, text: "Amazon SageMaker Model Cards" }
+explanation:
+  correct: "Les SageMaker Model Cards documentent au même endroit la finalité d'un modèle, son entraînement, son évaluation, ses risques et ses approbations."
+  wrong:
+    a: "Macie découvre des données sensibles dans Amazon S3."
+    b: "PrivateLink assure une connectivité privée."
+    c: "Provisioned Throughput achète de la capacité de traitement."

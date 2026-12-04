@@ -1,0 +1,16 @@
+id: saa-q-0002
+exam: saa-c03
+lang: es
+scenario: "Una empresa usa AWS Organizations. Seguridad quiere asegurarse de que nadie en ninguna cuenta miembro, ni siquiera los administradores de las cuentas, pueda detener el registro de CloudTrail."
+question: "¿Qué debe usar el arquitecto?"
+options:
+  - { id: a, text: "Una política de IAM asociada a cada administrador" }
+  - { id: b, text: "Un límite de permisos en cada rol" }
+  - { id: c, text: "Una política de control de servicios que deniegue cloudtrail:StopLogging, asociada a las unidades organizativas" }
+  - { id: d, text: "Una regla de AWS Config que avise de registros detenidos" }
+explanation:
+  correct: "Las SCP fijan el máximo de permisos de las cuentas de la organización, y un deny explícito se aplica a todas las entidades de esas cuentas."
+  wrong:
+    a: "Los administradores podrían cambiarla o quitarla."
+    b: "Los límites son por identidad y fáciles de olvidar."
+    d: "Detecta, pero no impide."

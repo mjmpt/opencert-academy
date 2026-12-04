@@ -1,0 +1,16 @@
+id: ai901-q-0014
+exam: ai-901
+lang: de
+scenario: "Ein Versicherer möchte Schadensnummern, Daten und Beträge aus gescannten Formularen, Schadensfotos, Sprachnachrichten und Dashcam-Videos in ein einheitliches strukturiertes Format extrahieren."
+question: "Welcher Dienst ist für alle diese Inhaltstypen ausgelegt?"
+options:
+  - { id: a, text: "Azure Speech" }
+  - { id: b, text: "Azure Vision OCR" }
+  - { id: c, text: "Azure Content Understanding" }
+  - { id: d, text: "Ein Embedding-Modell" }
+explanation:
+  correct: "Azure Content Understanding extrahiert mithilfe von Schemas strukturierte Felder aus Dokumenten, Bildern, Audio und Video."
+  wrong:
+    a: "Verarbeitet nur Audio."
+    b: "Liest Text aus Bildern, ordnet aber keine Felder über Audio und Video hinweg zu."
+    d: "Embeddings unterstützen die Suche, nicht die Feldextraktion."

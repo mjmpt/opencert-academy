@@ -1,0 +1,16 @@
+id: dva-q-0015
+exam: dva-c02
+lang: es
+scenario: "Una función consume un flujo de Kinesis. Un registro mal formado hace que la función falle, y el shard deja de avanzar."
+question: "¿Qué ajustes del mapeo de origen de eventos ayudan más?"
+options:
+  - { id: a, text: "Aumentar la ventana de lote" }
+  - { id: b, text: "Habilitar la división del lote en caso de error (bisect batch on error), definir un número máximo de reintentos y un destino en caso de fallo" }
+  - { id: c, text: "Cambiar el flujo al modo bajo demanda" }
+  - { id: d, text: "Deshabilitar el fan-out mejorado" }
+explanation:
+  correct: "La división dividirá el lote para aislar el registro defectuoso, los límites de reintentos evitan reintentos interminables y el destino guarda un registro de lo que se omitió."
+  wrong:
+    a: "Espera más, pero vuelve a reintentar el mismo registro que falla."
+    c: "Cambia la capacidad, no el manejo de errores."
+    d: "No tiene relación con los registros fallidos."

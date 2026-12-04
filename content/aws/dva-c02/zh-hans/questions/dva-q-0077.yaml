@@ -1,0 +1,16 @@
+id: dva-q-0077
+exam: dva-c02
+lang: zh-hans
+scenario: "API 的 CloudFront 缓存命中率接近零。缓存策略在缓存键中包含了所有标头、cookie 和查询字符串。"
+question: "开发人员应该更改什么？"
+options:
+  - { id: a, text: "降低 TTL" }
+  - { id: b, text: "关闭压缩" }
+  - { id: c, text: "添加更多源站" }
+  - { id: d, text: "仅将更改响应的标头、cookie 和查询字符串包含在缓存键中" }
+explanation:
+  correct: "缓存键中的每个值都会创建单独的缓存条目；更小的键可使相同的请求共享条目。"
+  wrong:
+    a: "会使命中变得更少。"
+    b: "与缓存键无关。"
+    c: "不会改变缓存。"

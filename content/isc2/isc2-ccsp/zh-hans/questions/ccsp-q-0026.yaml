@@ -1,0 +1,16 @@
+id: ccsp-q-0026
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "漏洞披露后，公司必须在数小时内查明哪些产品包含特定组件。"
+question: "公司应当维护什么？"
+options:
+  - { id: a, text: "其产品的软件物料清单（SBOM）" }
+  - { id: b, text: "开发人员名单" }
+  - { id: c, text: "防火墙日志" }
+  - { id: d, text: "网络拓扑图" }
+explanation:
+  correct: "SBOM 列出组件及其版本，支持快速开展影响分析。"
+  wrong:
+    b: "不包含组件数据。"
+    c: "与问题无关。"
+    d: "与问题无关。"

@@ -1,0 +1,16 @@
+id: aif-q-0034
+exam: aif-c01
+lang: zh-hant
+scenario: "在用數千份 S3 文件建立知識庫之前，團隊想找出含有個人資料的檔案。"
+question: "哪一項服務可以協助？"
+options:
+  - { id: a, text: "Amazon Lex" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "Amazon Rekognition" }
+explanation:
+  correct: "Amazon Macie 能在 Amazon S3 中探索個人資訊等敏感資料。"
+  wrong:
+    a: "Lex 用於建構聊天機器人。"
+    b: "Trusted Advisor 檢查最佳實務。"
+    d: "Rekognition 用於分析圖片。"

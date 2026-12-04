@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: id
+scenario: "Analis harus melihat email pelanggan untuk tren sentimen, tetapi bukan nama, nomor telepon, atau nomor akun."
+question: "Fitur Azure Language manakah yang harus dijalankan terlebih dahulu?"
+options:
+  - { id: a, text: "Deteksi bahasa" }
+  - { id: b, text: "Ekstraksi frasa kunci" }
+  - { id: c, text: "Deteksi PII dengan redaksi" }
+  - { id: d, text: "Peringkasan" }
+explanation:
+  correct: "Deteksi PII menemukan dan meredaksi informasi pribadi sebelum teks dibagikan."
+  wrong:
+    a: "Tidak menghapus data."
+    b: "Tidak meredaksi."
+    d: "Mungkin masih menyertakan data pribadi."

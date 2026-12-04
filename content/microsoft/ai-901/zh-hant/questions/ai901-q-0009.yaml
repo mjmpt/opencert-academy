@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: zh-hant
+scenario: "一家公司希望有一個助理能夠獨自完成以下工作：開立支援工單、在另一個系統中查詢訂單狀態，並寄電子郵件給客戶。"
+question: "這屬於哪一種 AI 工作負載？"
+options:
+  - { id: a, text: "文字分析" }
+  - { id: b, text: "代理式 AI" }
+  - { id: c, text: "電腦視覺" }
+  - { id: d, text: "語音合成" }
+explanation:
+  correct: "代理式 AI 會規劃步驟，並使用工具採取行動以達成目標。"
+  wrong:
+    a: "這是從文字中擷取意義。"
+    c: "這是處理圖像。"
+    d: "這是產生語音輸出。"

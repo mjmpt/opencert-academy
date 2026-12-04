@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: ko
+scenario: "컨테이너화된 마이크로서비스는 Kubernetes를 직접 관리하지 않고, 0으로 축소, HTTP 및 큐 기반 크기 조정, 수정 버전이 필요합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "Container Apps는 KEDA 크기 조정, 0으로 축소, 수정 버전을 갖춘 서버리스 컨테이너를 제공합니다."
+  wrong:
+    a: "클러스터 운영이 필요합니다."
+    c: "크기 조정 규칙이나 수정 버전이 없습니다."
+    d: "배치 작업용입니다."

@@ -1,0 +1,16 @@
+id: cissp-q-0134
+exam: isc2-cissp
+lang: es
+scenario: "Durante una revisión de diseño, el equipo pregunta de cada flujo de datos si alguien podría hacerse pasar por otro usuario, modificar datos, negar acciones, leer datos, detener el servicio o ganar más privilegios."
+question: "¿Qué método están usando?"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "Árboles de ataque" }
+explanation:
+  correct: "STRIDE corresponde a suplantación de identidad (spoofing), manipulación (tampering), repudio, revelación de información, denegación de servicio y elevación de privilegios."
+  wrong:
+    a: "PASTA es un proceso de siete etapas centrado en el riesgo."
+    b: "DREAD puntúa amenazas en lugar de encontrarlas."
+    d: "Los árboles descomponen un objetivo."

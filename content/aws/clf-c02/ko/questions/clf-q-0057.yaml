@@ -1,0 +1,16 @@
+id: clf-q-0057
+exam: clf-c02
+lang: ko
+scenario: "한 회사가 자체 관리하는 PostgreSQL 서버를 Amazon RDS for PostgreSQL로 옮깁니다. 애플리케이션 코드는 그대로 두고 연결 문자열만 바꿉니다."
+question: "이것은 어떤 마이그레이션 전략입니까?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Refactor" }
+  - { id: c, text: "Repurchase" }
+  - { id: d, text: "Replatform" }
+explanation:
+  correct: "Replatform은 애플리케이션을 다시 설계하지 않고, 데이터베이스를 Amazon RDS로 옮기는 것처럼 관리형 서비스를 쓰도록 작은 변경만 가합니다."
+  wrong:
+    a: "Rehost는 관리형 서비스를 쓰지 않고 서버를 그대로 EC2로 옮깁니다."
+    b: "Refactor는 클라우드 네이티브 기능을 쓰도록 애플리케이션을 다시 설계합니다."
+    c: "Repurchase는 애플리케이션을 SaaS 제품으로 대체합니다."

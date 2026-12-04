@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: it
+scenario: "Un piano App Service nel livello Basic deve eseguire lo scale out automatico in base alla CPU."
+question: "Che cosa deve cambiare?"
+options:
+  - { id: a, text: "Aggiungere uno slot di distribuzione" }
+  - { id: b, text: "Abilitare un dominio personalizzato" }
+  - { id: c, text: "Aggiungere un NSG" }
+  - { id: d, text: "Passare il piano al livello Standard o superiore e configurare la scalabilità automatica" }
+explanation:
+  correct: "La scalabilità automatica richiede il livello Standard o superiore; Basic supporta solo la scalabilità manuale."
+  wrong:
+    a: "Non possibile in Basic e non correlato alla scalabilità."
+    b: "Non pertinente."
+    c: "Non pertinente."

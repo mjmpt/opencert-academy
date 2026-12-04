@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: pt-br
+scenario: "Um app de extração envia os resultados direto ao sistema de sinistros. Alguns valores saem errados em digitalizações borradas."
+question: "O que o app deve adicionar?"
+options:
+  - { id: a, text: "Uma temperatura mais alta" }
+  - { id: b, text: "Remover as descrições do esquema" }
+  - { id: c, text: "Regras de validação e revisão humana para resultados de baixa confiança" }
+  - { id: d, text: "Texto para fala para cada resultado" }
+explanation:
+  correct: "A extração pode errar; validar e encaminhar resultados de baixa confiança a pessoas evita dados ruins nos sistemas de negócio."
+  wrong:
+    a: "Não afeta a precisão da extração."
+    b: "As descrições melhoram a extração."
+    d: "Não tem relação."

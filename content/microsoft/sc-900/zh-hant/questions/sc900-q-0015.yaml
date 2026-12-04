@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: zh-hant
+scenario: "有五個人永久持有 Global Administrator 權限。資安團隊希望他們只在需要時才啟用此角色，並需要核准且有時間限制。"
+question: "哪一項功能符合需求？"
+options:
+  - { id: a, text: "Microsoft Entra 特殊權限身分管理（PIM）" }
+  - { id: b, text: "僅靠存取審查" }
+  - { id: c, text: "自助式密碼重設" }
+  - { id: d, text: "內容總管" }
+explanation:
+  correct: "PIM 提供特殊權限角色的即需即用、有時間限制，並以核准為基礎的啟用機制。"
+  wrong:
+    b: "存取審查會定期檢查存取權，但不提供即需即用的啟用機制。"
+    c: "這與本情境無關。"
+    d: "這是 Purview 的工具。"

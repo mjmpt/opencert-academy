@@ -1,0 +1,16 @@
+id: saa-q-0044
+exam: saa-c03
+lang: ko
+scenario: "한 관계형 데이터베이스는 업무 시간에는 바쁘지만 야간과 주말에는 거의 유휴 상태입니다."
+question: "부하에 따라 자동으로 확장되면서 비용을 절감하는 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "3년 예약을 적용한 더 큰 프로비저닝된 인스턴스" }
+  - { id: b, text: "RDS Multi-AZ" }
+  - { id: c, text: "Amazon Aurora Serverless v2" }
+  - { id: d, text: "스팟 인스턴스(Spot Instances)에서 데이터베이스 실행" }
+explanation:
+  correct: "Aurora Serverless v2는 수요에 따라 작은 단위로 용량을 조정하여 유휴 시간 동안 비용을 절감합니다."
+  wrong:
+    a: "유휴 용량에 대해서도 비용을 지불합니다."
+    b: "가용성을 높여 주지만 비용이 증가합니다."
+    d: "인스턴스 중단 위험이 있어 기본 데이터베이스에는 적합하지 않습니다."

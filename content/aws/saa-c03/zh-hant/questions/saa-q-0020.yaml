@@ -1,0 +1,16 @@
+id: saa-q-0020
+exam: saa-c03
+lang: zh-hant
+scenario: "一個網站在兩個區域中執行。流量應該導向主要區域，且僅在主要區域健康檢查失敗時才切換至次要區域。"
+question: "哪一種 Route 53 路由原則最合適？"
+options:
+  - { id: a, text: "加權（Weighted）" }
+  - { id: b, text: "延遲（Latency）" }
+  - { id: c, text: "地理位置（Geolocation）" }
+  - { id: d, text: "故障轉移（Failover）" }
+explanation:
+  correct: "故障轉移路由會在主要區域健康時將流量導向主要區域，並在健康檢查失敗時導向次要區域。"
+  wrong:
+    a: "加權路由依百分比分配流量。"
+    b: "延遲路由將使用者導向最快的區域，而非主動被動架構。"
+    c: "依使用者地理位置進行路由。"

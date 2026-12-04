@@ -1,0 +1,16 @@
+id: pca-q-0008
+exam: gcp-pca
+lang: ja
+scenario: "アーキテクトは、運用、セキュリティ、信頼性、コスト、性能、サステナビリティにわたって、Googleが推奨するベストプラクティスに照らして設計をレビューしなければなりません。"
+question: "どのフレームワークを使うべきですか。"
+options:
+  - { id: a, text: "ITIL" }
+  - { id: b, text: "OWASP Top 10" }
+  - { id: c, text: "TOGAFだけ" }
+  - { id: d, text: "Google Cloud Well-Architected Framework" }
+explanation:
+  correct: "Well-Architected Frameworkは、Google Cloudの設計のためにこれらの柱を定義しています。"
+  wrong:
+    a: "サービス管理のフレームワークであり、Googleのクラウド設計の柱ではありません。"
+    b: "Webのセキュリティリスクを扱うものです。"
+    c: "企業アーキテクチャの手法です。"

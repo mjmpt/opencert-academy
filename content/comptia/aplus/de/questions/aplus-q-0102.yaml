@@ -1,0 +1,16 @@
+id: aplus-q-0102
+exam: aplus
+lang: de
+scenario: "Eine Freigabe gewährt der Gruppe „Jeder“ Vollzugriff, und die NTFS-Berechtigungen des Ordners geben dem Benutzer Lesezugriff."
+question: "Welchen Zugriff hat der Benutzer über das Netzwerk?"
+options:
+  - { id: a, text: "Lesen" }
+  - { id: b, text: "Vollzugriff" }
+  - { id: c, text: "Ändern" }
+  - { id: d, text: "Kein Zugriff" }
+explanation:
+  correct: "Der effektive Netzwerkzugriff entspricht immer der restriktiveren Berechtigung aus Freigabe und NTFS."
+  wrong:
+    b: "Die restriktivere Berechtigung greift."
+    c: "Wird von NTFS nicht gewährt."
+    d: "Lesen ist erlaubt."

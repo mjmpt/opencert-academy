@@ -1,0 +1,16 @@
+id: netp-q-0013
+exam: netplus
+lang: de
+scenario: "In einem virtuellen Cloud-Netzwerk benötigt das Team einen zustandsbehafteten Filter für die Netzwerkschnittstelle einer VM."
+question: "Wie wird dies in Cloud-Plattformen üblicherweise genannt?"
+options:
+  - { id: a, text: "Eine Sicherheitsgruppe (Security Group)" }
+  - { id: b, text: "Ein NAT-Gateway" }
+  - { id: c, text: "Ein Internet-Gateway" }
+  - { id: d, text: "Eine Routing-Tabelle" }
+explanation:
+  correct: "Sicherheitsgruppen sind zustandsbehaftete virtuelle Firewalls auf Instanzen oder Subnetzen in Cloud-Netzwerken."
+  wrong:
+    b: "Stellt ausgehende Adressübersetzung bereit."
+    c: "Verbindet das virtuelle Netzwerk mit dem Internet."
+    d: "Steuert Pfade, filtert aber nicht."

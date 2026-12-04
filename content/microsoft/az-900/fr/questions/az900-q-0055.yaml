@@ -1,0 +1,16 @@
+id: az900-q-0055
+exam: az-900
+lang: fr
+scenario: "Un architecte évalue le même type de machine virtuelle, le même disque et le même nombre d'heures dans la calculatrice de prix pour deux régions. L'estimation mensuelle dans une région est nettement supérieure à l'autre, bien que rien d'autre n'ait changé."
+question: "Qu'est-ce qui explique cette différence ?"
+options:
+  - { id: a, text: "Géographie : les prix d'un même service peuvent différer selon les régions" }
+  - { id: b, text: "La calculatrice de prix ajoute une marge aléatoire à chaque estimation" }
+  - { id: c, text: "Une région facture les données entrantes et l'autre non" }
+  - { id: d, text: "Les groupes de ressources de certaines régions comportent des frais mensuels" }
+explanation:
+  correct: "La géographie est l'un des facteurs qui influencent les coûts. L'électricité, la main-d'œuvre, les taxes et la demande varient selon les emplacements, de sorte qu'une même ressource peut coûter plus cher dans une région que dans une autre."
+  wrong:
+    b: "La calculatrice utilise les prix publiés et n'ajoute pas de marges aléatoires."
+    c: "Le transfert de données entrantes est généralement gratuit dans toutes les régions."
+    d: "Les groupes de ressources sont des conteneurs gratuits dans toutes les régions."

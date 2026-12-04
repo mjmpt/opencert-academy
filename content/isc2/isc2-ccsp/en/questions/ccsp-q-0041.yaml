@@ -1,0 +1,31 @@
+id: ccsp-q-0041
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An online shop adds web servers automatically during a holiday sale and removes them when traffic drops the next morning."
+question: "Which cloud characteristic does this show?"
+options:
+  - { id: a, text: "Measured service" }
+  - { id: b, text: "Resource pooling" }
+  - { id: c, text: "Rapid elasticity" }
+  - { id: d, text: "Broad network access" }
+answer: [c]
+explanation:
+  correct: "Rapid elasticity means capacity can grow and shrink quickly, often automatically, in line with demand."
+  wrong:
+    a: "Measured service is about metering and billing usage."
+    b: "Pooling is about shared provider resources serving many customers."
+    d: "Access over standard networks, not scaling."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

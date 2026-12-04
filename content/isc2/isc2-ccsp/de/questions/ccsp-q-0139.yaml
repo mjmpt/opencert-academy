@@ -1,0 +1,16 @@
+id: ccsp-q-0139
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Anbieter mit Hauptsitz in Land A erhält eine rechtmäßige Anordnung zur Herausgabe von Kundendaten, die in seinem Rechenzentrum in Land B gespeichert sind, wo lokales Recht eine solche Offenlegung einschränkt."
+question: "Welches cloud-spezifische rechtliche Risiko liegt hier vor?"
+options:
+  - { id: a, text: "Datenremanenz (Data Remanence)" }
+  - { id: b, text: "Vendor Lock-in" }
+  - { id: c, text: "Widersprüchliche Gesetze über mehrere Rechtsräume hinweg" }
+  - { id: d, text: "Verstoß gegen das Service Level Agreement" }
+explanation:
+  correct: "Cloud-Daten können gleichzeitig mehreren Rechtsordnungen unterliegen, deren Gesetze einander widersprechen können."
+  wrong:
+    a: "Betrifft verbleibende Daten auf Datenträgern."
+    b: "Betrifft Wechselkosten."
+    d: "Betrifft die Dienstleistungserbringung."

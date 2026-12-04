@@ -1,0 +1,16 @@
+id: dva-q-0007
+exam: dva-c02
+lang: zh-hans
+scenario: "API Gateway 中的 REST API 必须在调用后端 Lambda 函数之前拒绝不包含必需 JSON 字段的请求，以节省成本。"
+question: "开发人员应配置什么？"
+options:
+  - { id: a, text: "解析请求体的 Lambda 授权方" }
+  - { id: b, text: "带有 API 密钥的使用计划" }
+  - { id: c, text: "在方法上使用模型的请求验证" }
+  - { id: d, text: "CloudFront 函数" }
+explanation:
+  correct: "API Gateway 请求验证器根据 JSON schema 模型检查必需参数和请求体，返回 400 错误而不调用后端。"
+  wrong:
+    a: "授权方处理身份验证，且仍然会产生调用成本。"
+    b: "控制访问和配额，而不是请求体内容。"
+    d: "不属于 API Gateway 方法，并会增加另一个服务。"

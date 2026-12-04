@@ -1,0 +1,19 @@
+id: aif-q-0075
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  安全策略要求，位于 VPC 内的应用程序调用 Amazon Bedrock 时，流量不得经过公共互联网。
+question: >
+  团队应该使用什么？
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "结合 AWS PrivateLink 使用接口 VPC 终端节点" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: >
+    基于 AWS PrivateLink 的接口 VPC 终端节点可提供从 VPC 到 Amazon Bedrock 的私有连接，使调用流量完全不经过公共互联网。
+  wrong:
+    a: "Amazon Inspector 用于发现软件漏洞。"
+    c: "AWS Artifact 用于提供 AWS 合规性报告。"
+    d: "Amazon Polly 是文本转语音服务。"

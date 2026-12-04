@@ -1,0 +1,16 @@
+id: cc-q-0032
+exam: isc2-cc
+lang: ja
+scenario: "ある管理者が、Linux サーバーをリモートから安全に管理する必要があります。"
+question: "どのプロトコルとデフォルトポートを使用すべきですか。"
+options:
+  - { id: a, text: "ポート 23 を使用する Telnet" }
+  - { id: b, text: "ポート 22 を使用する SSH" }
+  - { id: c, text: "ポート 80 を使用する HTTP" }
+  - { id: d, text: "ポート 21 を使用する FTP" }
+explanation:
+  correct: "SSH は暗号化されたリモート管理機能を提供し、デフォルトでポート 22 を使用します。"
+  wrong:
+    a: "Telnet は認証情報を平文で送信します。"
+    c: "HTTP はリモートシェルプロトコルではなく、暗号化もされていません。"
+    d: "FTP はファイルを平文で転送します。"

@@ -1,0 +1,16 @@
+id: cc-q-0102
+exam: isc2-cc
+lang: ja
+scenario: "あるデバイスがネットワーク境界にインラインで配置され、エクスプロイトのシグネチャに一致するトラフィックをブロックしています。"
+question: "これは何ですか。"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "ハニーポット" }
+  - { id: c, text: "IPS" }
+  - { id: d, text: "プロキシキャッシュ" }
+explanation:
+  correct: "侵入防止システム (IPS) は、悪意のあるトラフィックをインラインでブロックします。"
+  wrong:
+    a: "IDSはアラートを出すのみです。"
+    b: "おとりシステムです。"
+    d: "Webアクセスを高速化する仕組みです。"

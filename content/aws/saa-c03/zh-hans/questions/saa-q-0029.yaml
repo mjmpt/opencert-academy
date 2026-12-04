@@ -1,0 +1,16 @@
+id: saa-q-0029
+exam: saa-c03
+lang: zh-hans
+scenario: "数百个并发 Lambda 函数在高峰期向 RDS PostgreSQL 数据库打开连接，耗尽了其连接数限制。"
+question: "应当添加什么组件？"
+options:
+  - { id: a, text: "更高的 Lambda 内存设置" }
+  - { id: b, text: "DynamoDB Accelerator (DAX)" }
+  - { id: c, text: "仅添加一个只读副本" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy 对数据库连接进行池化和共享，保护数据库免受连接风暴冲击。"
+  wrong:
+    a: "增加内存不会减少连接数。"
+    b: "DAX 是用于 DynamoDB 的。"
+    c: "只读副本有助于分担读取负载，但来自众多函数的连接依然会堆积。"

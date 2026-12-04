@@ -1,0 +1,16 @@
+id: cissp-q-0020
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo de producto quiere encontrar problemas de seguridad al menor coste."
+question: "¿Cuándo debe hacerse el modelado de amenazas?"
+options:
+  - { id: a, text: "Al principio del diseño, y actualizarlo a medida que cambia el sistema" }
+  - { id: b, text: "Solo después de una brecha" }
+  - { id: c, text: "Solo antes de dar de baja el sistema" }
+  - { id: d, text: "Nunca, si se hacen pruebas de penetración" }
+explanation:
+  correct: "El modelado de amenazas es más eficaz durante el diseño, cuando los cambios son más baratos."
+  wrong:
+    b: "Llega demasiado tarde y es costoso."
+    c: "Ya es demasiado tarde para influir en el diseño."
+    d: "Las pruebas detectan problemas más tarde y cuestan más de corregir."

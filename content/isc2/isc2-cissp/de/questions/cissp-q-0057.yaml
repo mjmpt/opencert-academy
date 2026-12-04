@@ -1,0 +1,16 @@
+id: cissp-q-0057
+exam: isc2-cissp
+lang: de
+scenario: "IoT-Kameras, Gebäudesteuerungen und PCs der Finanzabteilung teilen sich ein einziges flaches Netzwerk."
+question: "Was ist der BESTE erste Architekturschritt?"
+options:
+  - { id: a, text: "Das Netzwerk nach Funktion und Vertrauensstufe segmentieren" }
+  - { id: b, text: "Schnellere Switches kaufen" }
+  - { id: c, text: "Protokollierung deaktivieren, um Störgeräusche zu verringern" }
+  - { id: d, text: "Allen Geräten öffentliche IP-Adressen zuweisen" }
+explanation:
+  correct: "Segmentierung begrenzt Lateral Movement und ermöglicht jeder Zone passende Kontrollen."
+  wrong:
+    b: "Geschwindigkeit erhöht nicht die Sicherheit."
+    c: "Nimmt die Sichtbarkeit."
+    d: "Erhöht die Angriffsfläche."

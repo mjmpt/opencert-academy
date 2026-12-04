@@ -1,0 +1,16 @@
+id: dva-q-0019
+exam: dva-c02
+lang: zh-hans
+scenario: "两个客户端同时更新同一项目的库存计数，其中一个更新覆盖了另一个。"
+question: "开发人员如何防止更新丢失？"
+options:
+  - { id: a, text: "使用最终一致性读取" }
+  - { id: b, text: "对属性使用条件写入或原子更新表达式 (ADD)" }
+  - { id: c, text: "增加写入容量" }
+  - { id: d, text: "启用 DynamoDB Streams" }
+explanation:
+  correct: "条件表达式和原子计数器使写入基于当前值失败或应用，从而不会丢失并发更新。"
+  wrong:
+    a: "读取不会阻止写入冲突。"
+    c: "吞吐量不会阻止覆盖。"
+    d: "流在变更发生后记录它们。"

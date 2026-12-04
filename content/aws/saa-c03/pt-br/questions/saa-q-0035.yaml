@@ -1,0 +1,16 @@
+id: saa-q-0035
+exam: saa-c03
+lang: pt-br
+scenario: "Eventos de GPS de milhares de veículos precisam ser processados por um aplicativo de detecção de fraude em segundos, em ordem por veículo, com a possibilidade de reprocessar o último dia."
+question: "Qual serviço se encaixa?"
+options:
+  - { id: a, text: "Amazon Data Firehose" }
+  - { id: b, text: "Fila SQS standard" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Kinesis Data Streams" }
+explanation:
+  correct: "O Kinesis Data Streams oferece registros ordenados por shard, consumidores em tempo real e retenção configurável para reprocessar."
+  wrong:
+    a: "O Firehose entrega a destinos; não suporta consumidores próprios ordenados com reprocessamento."
+    b: "Sem garantia de ordem e sem reprocessamento."
+    c: "O DataSync transfere arquivos."

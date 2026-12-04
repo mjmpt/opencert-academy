@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: zh-hant
+scenario: "Azure SQL Database 必須以相同的連線字串容錯移轉到另一個區域。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "僅使用區域備援" }
+  - { id: b, text: "手動匯出 BACPAC" }
+  - { id: c, text: "具有接聽程式端點的容錯移轉群組" }
+  - { id: d, text: "唯讀擴充" }
+explanation:
+  correct: "容錯移轉群組會複寫到另一個區域，並提供接聽程式端點，在容錯移轉後仍會指向新的主要資料庫。"
+  wrong:
+    a: "只在區域內提供保護。"
+    b: "速度慢且需要手動操作。"
+    d: "適用於同一區域中的讀取工作負載。"

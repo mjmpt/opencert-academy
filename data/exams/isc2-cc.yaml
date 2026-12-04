@@ -1,0 +1,67 @@
+# ISC2 Certified in Cybersecurity (CC). Facts read on the ISC2 exam outline page on 2026-11-22.
+# ISC2 outlines are copyrighted: only domain and objective titles are stored here.
+# Lessons and questions explain the sub-topics in our own words.
+exams:
+  - id: isc2-cc
+    vendor: ISC2
+    name: "Certified in Cybersecurity (CC)"
+    code: CC
+    version: "exam outline effective 2026-09-01"
+    target_for_content: true
+    version_notes: "The outline effective 2026-09-01 renamed and reordered the domains (Security Governance, IAM Concepts, Networking and Cloud Security Concepts) and spreads AI security topics across all five domains. Content is built for this outline only."
+    exam_languages: [en, zh-Hans, ja, de, es]
+    language_notes: "ISC2 lists English, Chinese, Japanese, German and Spanish. Chinese exams run only in select appointment windows."
+    question_count: "100-125 (computerized adaptive testing)"
+    question_types: [multiple choice, advanced item types]
+    duration_minutes: 120
+    passing_score: "700 out of 1000"
+    aliases: ["Certified in Cybersecurity", "ISC2 CC", "CC"]
+    practice: { questions: 100, minutes: 120, scale_min: 0, scale_max: 1000, pass: 700, note: "The real exam is adaptive with 100 to 125 items; the simulation uses a fixed 100." }
+    price_usd: not stated
+    retirement: not stated
+    test_delivery: "Pearson testing center"
+    sources:
+      - https://www.isc2.org/certifications/cc/cc-certification-exam-outline
+    outline_pdf: https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2026/EXAMS-CC_Exam_Outline-English-Revised-01-2026-Final.pdf
+    objectives_checked: 2026-11-22
+    domains:
+      - id: cc-1
+        name: Security Principles
+        weight: "24%"
+        objectives:
+          - { id: cc-1.1, name: Understand cybersecurity concepts }
+          - { id: cc-1.2, name: Understand risk management concepts }
+          - { id: cc-1.3, name: Understand governance concepts }
+          - { id: cc-1.4, name: Understand cybersecurity controls }
+          - { id: cc-1.5, name: Maintain professional and ethical conduct }
+      - id: cc-2
+        name: Security Governance
+        weight: "17.3%"
+        objectives:
+          - { id: cc-2.1, name: "Plan Governance, Risk, and Compliance (GRC)" }
+          - { id: cc-2.2, name: Understand redundancy }
+          - { id: cc-2.3, name: Understand security awareness }
+          - { id: cc-2.4, name: Measure cybersecurity effectiveness }
+      - id: cc-3
+        name: "Identity And Access Management (IAM) Concepts"
+        weight: "20%"
+        objectives:
+          - { id: cc-3.1, name: Understand identity life cycle management }
+          - { id: cc-3.2, name: Understand logical access controls }
+      - id: cc-4
+        name: Networking and Cloud Security Concepts
+        weight: "21.3%"
+        objectives:
+          - { id: cc-4.1, name: Understand network security }
+          - { id: cc-4.2, name: Understand network security architecture }
+          - { id: cc-4.3, name: Understand cloud security }
+      - id: cc-5
+        name: Security Operations and Incident Response
+        weight: "17.3%"
+        objectives:
+          - { id: cc-5.1, name: Understand data security }
+          - { id: cc-5.2, name: Understand security operations }
+          - { id: cc-5.3, name: "Understand Incident Response (IR)" }
+          - { id: cc-5.4, name: Understand asset protection }
+          - { id: cc-5.5, name: Understand security testing }
+    notes: "ISC2 publishes average weights. Annual availability windows and the Chinese-language appointment windows are listed on the outline page."

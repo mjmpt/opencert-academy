@@ -1,0 +1,31 @@
+id: ccsp-q-0058
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A support team sends customer tickets to a provider's hosted large language model API to draft replies."
+question: "Under shared responsibility, what remains the customer's job?"
+options:
+  - { id: a, text: "Deciding what data is sent, who can call the API, and how outputs are checked before use" }
+  - { id: b, text: "Patching the GPU servers" }
+  - { id: c, text: "Training the base model" }
+  - { id: d, text: "Nothing, the provider is responsible for all AI risk" }
+answer: [a]
+explanation:
+  correct: "The customer keeps responsibility for its data, identities and the use of model outputs, including checks for unsafe output."
+  wrong:
+    b: "The provider runs the infrastructure."
+    c: "The provider trains the foundation model."
+    d: "Data and use stay with the customer."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-24
+    expect: ["llm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

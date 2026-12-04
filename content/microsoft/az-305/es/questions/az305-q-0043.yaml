@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: es
+scenario: "Un trabajo de renderizado de 50.000 fotogramas independientes se ejecuta por la noche y debe costar lo menos posible."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Azure Batch con un grupo de nodos Spot y escalado automático" }
+  - { id: b, text: "VM siempre encendidas a tarifa de pago por uso" }
+  - { id: c, text: "Azure Functions plan Consumption" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch programa trabajos paralelos grandes en grupos con escalado automático, y los nodos Spot reducen el coste de las tareas que pueden interrumpirse."
+  wrong:
+    b: "Paga por el tiempo inactivo."
+    c: "No está diseñado para tareas largas de GPU o CPU."
+    d: "Es alojamiento web."

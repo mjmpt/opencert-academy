@@ -1,0 +1,31 @@
+id: a85-q-0027
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users can reach a server by IP address but not by its name."
+question: "Which service is failing?"
+options:
+  - { id: a, text: "DNS" }
+  - { id: b, text: "DHCP" }
+  - { id: c, text: "PoE" }
+  - { id: d, text: "LACP" }
+answer: [a]
+explanation:
+  correct: "Name resolution failure with working IP connectivity points to DNS."
+  wrong:
+    b: "Users already have addresses."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131 (IETF)"
+    checked: 2026-11-22
+    expect: ["Dynamic Host Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: it
+scenario: "La VNet A è in peering con la VNet B e la VNet B è in peering con la VNet C. Le VM in A non riescono a raggiungere le VM in C."
+question: "Perché?"
+options:
+  - { id: a, text: "Il peering funziona solo all'interno di una singola sottoscrizione" }
+  - { id: b, text: "Gli NSG bloccano sempre il traffico in peering" }
+  - { id: c, text: "Il peering non è transitivo" }
+  - { id: d, text: "È richiesto il peering globale" }
+explanation:
+  correct: "Il peering collega solo le due VNet coinvolte; A e C necessitano di un proprio peering o di un routing tramite un'appliance."
+  wrong:
+    a: "Funziona anche tra sottoscrizioni diverse."
+    b: "Le regole predefinite consentono il traffico della VNet."
+    d: "L'area non è il problema."

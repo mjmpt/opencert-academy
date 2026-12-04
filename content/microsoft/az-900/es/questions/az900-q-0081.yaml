@@ -1,0 +1,16 @@
+id: az900-q-0081
+exam: az-900
+lang: es
+scenario: "Una app web reemplaza automáticamente una instancia que falló y envía una alerta al equipo, sin ningún paso manual."
+question: "¿Qué parte de la capacidad de administración muestra esto?"
+options:
+  - { id: a, text: "La administración en la nube desde el portal" }
+  - { id: b, text: "La gobernanza con directivas" }
+  - { id: c, text: "Los precios basados en el consumo" }
+  - { id: d, text: "La administración de la nube: monitoreo automático y autorreparación" }
+explanation:
+  correct: "La administración de la nube incluye el autoescalado, el reemplazo de recursos con fallas y las alertas sobre métricas."
+  wrong:
+    a: "Es el uso manual de herramientas."
+    b: "Trata del cumplimiento."
+    c: "Trata del costo."

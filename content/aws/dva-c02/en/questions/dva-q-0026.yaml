@@ -1,0 +1,31 @@
+id: dva-q-0026
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An identity policy allows s3:GetObject on a bucket, but the bucket policy has an explicit Deny for the same principal."
+question: "What is the result of a GetObject request?"
+options:
+  - { id: a, text: "Denied, because an explicit deny overrides any allow" }
+  - { id: b, text: "Allowed, because identity policies take precedence" }
+  - { id: c, text: "Allowed only from the console" }
+  - { id: d, text: "Denied only if the object is encrypted" }
+answer: [a]
+explanation:
+  correct: "In IAM policy evaluation, an explicit deny in any applicable policy always wins over allows."
+  wrong:
+    b: "No policy type overrides an explicit deny."
+    c: "The evaluation is the same for all access methods."
+    d: "Encryption is not the reason here."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "Policy evaluation logic (IAM)"
+    checked: 2026-11-24
+    expect: ["explicit deny"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

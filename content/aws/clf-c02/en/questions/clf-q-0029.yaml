@@ -1,0 +1,36 @@
+id: clf-q-0029
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Every time a user uploads a profile photo to S3, a thumbnail must be created. Uploads
+  happen a few hundred times a day at random times.
+question: >
+  Which compute option needs the least management and costs nothing while idle?
+options:
+  - { id: a, text: "An EC2 instance that checks the bucket every minute" }
+  - { id: b, text: "An Amazon EKS cluster" }
+  - { id: c, text: "AWS Lambda triggered by the S3 upload event" }
+  - { id: d, text: "A Dedicated Host" }
+answer: [c]
+explanation:
+  correct: >
+    Lambda runs code on events without servers to manage, and you pay only while the
+    code runs.
+  wrong:
+    a: A polling EC2 instance runs and costs money all day.
+    b: An EKS cluster is far more than one small function needs.
+    d: A Dedicated Host is a whole physical server.
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+    title: What is AWS Lambda? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["without provisioning or managing servers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

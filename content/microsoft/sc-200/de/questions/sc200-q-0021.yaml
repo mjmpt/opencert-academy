@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: de
+scenario: "Eine hauseigene Anwendung sendet JSON-Ereignisse über die Logs Ingestion API, und die Daten brauchen eine eigene Tabelle im Arbeitsbereich."
+question: "Wie lautet das Namensformat der Tabelle?"
+options:
+  - { id: a, text: "Der Name muss mit Microsoft beginnen" }
+  - { id: b, text: "Jeder Name ohne Suffix" }
+  - { id: c, text: "Der Name muss auf _LOG enden" }
+  - { id: d, text: "Eine benutzerdefinierte Tabelle, deren Name auf _CL endet" }
+explanation:
+  correct: "Benutzerdefinierte Logtabellen in einem Log-Analytics-Arbeitsbereich verwenden das Suffix _CL."
+  wrong:
+    a: "Den integrierten Tabellen vorbehalten."
+    b: "Benutzerdefinierte Tabellen brauchen ein Suffix."
+    c: "Nicht die übliche Konvention."

@@ -1,0 +1,16 @@
+id: saa-q-0017
+exam: saa-c03
+lang: ja
+scenario: "動画処理のステップには 1 ファイルあたり約 40 分かかります。チームはサーバーの管理を避けたいと考えています。"
+question: "どのコンピューティングオプションが適していますか？"
+options:
+  - { id: a, text: "AWS Lambda" }
+  - { id: b, text: "AWS Fargate 上の Amazon ECS タスク" }
+  - { id: c, text: "Amazon API Gateway" }
+  - { id: d, text: "Amazon SNS" }
+explanation:
+  correct: "Fargate はサーバーなしでコンテナを実行でき、15 分の上限がないため、長時間実行されるジョブに適しています。"
+  wrong:
+    a: "Lambda 関数の最大実行時間は 15 分です。"
+    c: "API Gateway は API のフロントエンドであり、長時間ジョブは実行しません。"
+    d: "SNS はメッセージを配信するサービスです。"

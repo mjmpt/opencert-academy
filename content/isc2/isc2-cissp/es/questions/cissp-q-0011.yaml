@@ -1,0 +1,16 @@
+id: cissp-q-0011
+exam: isc2-cissp
+lang: es
+scenario: "Un documento dice \"Todos los portátiles deben usar cifrado de disco completo.\" Otro dice \"Use AES-256 con TPM y PIN mediante la herramienta de endpoint.\""
+question: "¿Qué son estos dos documentos?"
+options:
+  - { id: a, text: "Una directriz y un procedimiento" }
+  - { id: b, text: "Un procedimiento y una política" }
+  - { id: c, text: "Una línea base y una directriz" }
+  - { id: d, text: "Un enunciado de política y un estándar" }
+explanation:
+  correct: "Una política enuncia una intención obligatoria de alto nivel; un estándar fija las tecnologías o los ajustes concretos y obligatorios para cumplirla."
+  wrong:
+    a: "El primero es obligatorio, así que no es una directriz."
+    b: "El orden está invertido."
+    c: "Ninguna de las dos encaja."

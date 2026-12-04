@@ -1,0 +1,31 @@
+id: sp8-q-0032
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs a recovery site that is ready within minutes, with data already replicated."
+question: "Which site type fits?"
+options:
+  - { id: a, text: "Hot site" }
+  - { id: b, text: "Warm site" }
+  - { id: c, text: "Cold site" }
+  - { id: d, text: "Mobile site with no equipment" }
+answer: [a]
+explanation:
+  correct: "A hot site is fully equipped with current data and can take over almost immediately."
+  wrong:
+    b: "A warm site needs data restored first."
+    c: "A cold site has only space and power."
+    d: "It would not be ready in minutes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-22
+    expect: ["contingency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

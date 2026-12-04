@@ -1,0 +1,16 @@
+id: saa-q-0033
+exam: saa-c03
+lang: zh-hans
+scenario: "跨多个账户的四十个 VPC 以及两个本地数据中心都需要相互通信，并需要集中式路由控制。"
+question: "哪种设计扩展性最好？"
+options:
+  - { id: a, text: "VPC 对等连接的全网状结构" }
+  - { id: b, text: "所有 VPC 共享一个 NAT 网关" }
+  - { id: c, text: "将 AWS Transit Gateway 作为中心枢纽" }
+  - { id: d, text: "在每个 VPC 中使用互联网网关" }
+explanation:
+  correct: "Transit Gateway 通过带有路由表的单一中心枢纽连接大量 VPC 和本地网络。"
+  wrong:
+    a: "会产生数百个对等连接，且不支持传递路由。"
+    b: "NAT 用于出站互联网访问。"
+    d: "流量将通过公共互联网传输。"

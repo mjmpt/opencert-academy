@@ -1,0 +1,31 @@
+id: sp8-q-0023
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A utility keeps its plant control network with no connection to any other network. Updates arrive on approved USB drives."
+question: "What is this architecture, and what is its main residual risk?"
+options:
+  - { id: a, text: "Hybrid cloud; misconfigured cloud storage" }
+  - { id: b, text: "Air-gapped network; malicious or infected removable media" }
+  - { id: c, text: "Microservices; API abuse" }
+  - { id: d, text: "Serverless; function permissions" }
+answer: [b]
+explanation:
+  correct: "An air gap isolates the network, so removable media used to move data becomes the main path for attack."
+  wrong:
+    a: "The network has no cloud connection."
+    c: "This is not a microservices design."
+    d: "No serverless components are involved."
+sources:
+  - url: https://www.cisa.gov/topics/industrial-control-systems
+    title: "Industrial Control Systems (CISA)"
+    checked: 2026-11-22
+    expect: ["industrial control systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0073
+exam: az-900
+lang: it
+scenario: "Uno sviluppatore scrive codice che ridimensiona le immagini ogni volta che un file viene salvato nello storage, senza voler gestire alcun server."
+question: "Quale modello di calcolo risulta adatto?"
+options:
+  - { id: a, text: "Serverless, come Azure Functions" }
+  - { id: b, text: "Un server fisico dedicato" }
+  - { id: c, text: "Un set di disponibilità di macchine virtuali" }
+  - { id: d, text: "Un cluster di cloud privato" }
+explanation:
+  correct: "Il modello serverless esegue il codice in risposta a eventi senza gestione dei server, con fatturazione per esecuzione."
+  wrong:
+    b: "Deve essere gestito e pagato anche quando è inattivo."
+    c: "Sono comunque VM da gestire."
+    d: "Complesso e basato su server."

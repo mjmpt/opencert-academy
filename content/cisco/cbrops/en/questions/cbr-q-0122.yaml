@@ -1,0 +1,31 @@
+id: cbr-q-0122
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A browser warns that a certificate for shop.example.com does not match, although the subject CN is correct."
+question: "Which field do modern browsers use to match the host name?"
+options:
+  - { id: a, text: "Issuer" }
+  - { id: b, text: "Serial number" }
+  - { id: c, text: "Signature algorithm" }
+  - { id: d, text: "Subject Alternative Name" }
+answer: [d]
+explanation:
+  correct: "Browsers match the host against the SAN extension; the CN alone is no longer used for this."
+  wrong:
+    a: "Names the CA."
+    b: "Identifies the certificate."
+    c: "How it was signed."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc5280
+    title: "RFC 5280, Internet X.509 PKI Certificate and CRL Profile"
+    checked: 2026-11-25
+    expect: ["certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0017
+exam: netplus
+lang: de
+scenario: "Ein neuer DNS-Server beantwortet kleine Abfragen, aber Zonentransfers zum sekundären Server schlagen fehl."
+question: "Was sollte die Firewall zulassen?"
+options:
+  - { id: a, text: "Nur UDP 53" }
+  - { id: b, text: "Nur TCP 853" }
+  - { id: c, text: "UDP 67" }
+  - { id: d, text: "TCP 53 zusätzlich zu UDP 53" }
+explanation:
+  correct: "DNS verwendet UDP 53 für die meisten Abfragen und TCP 53 für Zonentransfers sowie große Antworten."
+  wrong:
+    a: "Zonentransfers verwenden TCP."
+    b: "DNS over TLS, nicht für Zonentransfers."
+    c: "DHCP."

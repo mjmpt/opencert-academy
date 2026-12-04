@@ -1,0 +1,31 @@
+id: netp-q-0091
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Wall ports must give network access only after the device authenticates against RADIUS."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "Port mirroring" }
+  - { id: b, text: "DHCP snooping" }
+  - { id: c, text: "IEEE 802.1X" }
+  - { id: d, text: "Spanning tree" }
+answer: [c]
+explanation:
+  correct: "802.1X port-based access control blocks the port until the supplicant authenticates."
+  wrong:
+    a: "Copies traffic."
+    b: "Stops rogue DHCP."
+    d: "Loop prevention."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1x-2010.html
+    title: "IEEE 802.1X Port-Based Network Access Control"
+    checked: 2026-11-24
+    expect: ["port-based network access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

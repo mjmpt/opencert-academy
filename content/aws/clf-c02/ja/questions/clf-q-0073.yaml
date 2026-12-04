@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: ja
+scenario: "あるソーシャルアプリが、共通のつながり、グループ、イベントを複数持つ人物を見つけ出して友達をおすすめしたいと考えています。"
+question: "このような関係性のクエリに特化して構築されたデータベースサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptuneは、ソーシャルネットワークや不正検出ネットワークなど高度に結びついたデータ向けに設計されたグラフデータベースです。"
+  wrong:
+    a: "Amazon DynamoDBはキーによるキーバリューアクセス向けであり、関係性の探索には向いていません。"
+    b: "Amazon ElastiCacheはインメモリキャッシュサービスです。"
+    d: "リレーショナルデータベースの結合処理は、深い関係性クエリでは遅く複雑になります。"

@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: es
+scenario: "Tras un ataque de ransomware en otra empresa, el consejo pide que nadie, ni siquiera un administrador comprometido, pueda eliminar copias de seguridad sin la aprobación de una segunda persona."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Copia de seguridad en una cuenta de almacenamiento con LRS" }
+  - { id: b, text: "Desactivar la eliminación temporal para ahorrar costes" }
+  - { id: c, text: "Copias de seguridad más frecuentes" }
+  - { id: d, text: "Autorización de varios usuarios con un Resource Guard, además de eliminación temporal y bóvedas inmutables" }
+explanation:
+  correct: "Resource Guard exige la aprobación de otro inquilino o equipo para las operaciones críticas, y la eliminación temporal y la inmutabilidad protegen los puntos de recuperación."
+  wrong:
+    a: "No ofrece protección contra la eliminación."
+    b: "Elimina una protección."
+    c: "No impide la eliminación."

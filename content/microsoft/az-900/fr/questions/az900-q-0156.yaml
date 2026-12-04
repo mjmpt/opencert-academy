@@ -1,0 +1,16 @@
+id: az900-q-0156
+exam: az-900
+lang: fr
+scenario: "Un responsable pense qu'Azure Arc va déplacer ses clusters Kubernetes AWS vers Azure."
+question: "Quelle affirmation est correcte ?"
+options:
+  - { id: a, text: "Arc migre les clusters vers AKS" }
+  - { id: b, text: "Arc ne fonctionne qu'en local" }
+  - { id: c, text: "Arc gère les clusters là où ils s'exécutent, en utilisant les outils Azure" }
+  - { id: d, text: "Arc ne prend en charge que les serveurs Windows" }
+explanation:
+  correct: "Arc étend la gestion Azure aux ressources situées dans d'autres clouds et en local sans les déplacer."
+  wrong:
+    a: "Il n'effectue pas de migration."
+    b: "Il couvre également d'autres clouds."
+    d: "Il prend également en charge Linux et Kubernetes."

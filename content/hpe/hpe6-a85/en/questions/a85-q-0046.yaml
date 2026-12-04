@@ -1,0 +1,31 @@
+id: a85-q-0046
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants all access switches to share VLANs, port profiles and management settings."
+question: "What platform construct holds shared configuration?"
+options:
+  - { id: a, text: "A site" }
+  - { id: b, text: "A group" }
+  - { id: c, text: "A label" }
+  - { id: d, text: "A floor plan" }
+answer: [b]
+explanation:
+  correct: "Groups hold configuration; sites describe location."
+  wrong:
+    a: "Location, not configuration."
+    c: "Not a configuration container."
+    d: "Location view."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-25
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

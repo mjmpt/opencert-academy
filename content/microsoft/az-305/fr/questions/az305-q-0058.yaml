@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: fr
+scenario: "Un compte de stockage et une base SQL doivent être accessibles uniquement depuis les réseaux virtuels de l'entreprise et depuis le sur site, jamais depuis Internet."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Uniquement des points de terminaison de service" }
+  - { id: b, text: "Des points de terminaison privés avec des zones DNS privées, et l'accès réseau public désactivé" }
+  - { id: c, text: "Des règles NSG sur le compte de stockage" }
+  - { id: d, text: "Une stratégie WAF" }
+explanation:
+  correct: "Les points de terminaison privés donnent aux ressources PaaS des adresses IP privées ; avec le DNS configuré et l'accès public désactivé, elles ne sont pas accessibles depuis Internet."
+  wrong:
+    a: "Les services conservent leurs points de terminaison publics."
+    c: "Les NSG ne s'appliquent pas aux services PaaS."
+    d: "Il protège les applications web, non les services de données."

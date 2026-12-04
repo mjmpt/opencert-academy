@@ -1,0 +1,42 @@
+id: az900-q-0007
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  An online retailer's two web VMs run in the same Azure datacenter. A cooling
+  failure in that building stops both. The retailer wants the site to keep
+  running if one datacenter fails, while staying in the same region for latency.
+question: >
+  What should the retailer use?
+options:
+  - { id: a, text: "Place the VMs in different availability zones in the region" }
+  - { id: b, text: "Move both VMs to a sovereign region" }
+  - { id: c, text: "Put both VMs in a new resource group" }
+  - { id: d, text: "Add a resource lock to both VMs" }
+answer: [a]
+explanation:
+  correct: >
+    Availability zones are physically separate locations within a region, each with
+    independent power, cooling and networking. VMs in different zones survive the
+    loss of one datacenter without leaving the region.
+  wrong:
+    b: Sovereign regions serve specific compliance needs. They do not spread VMs across buildings.
+    c: A resource group is a management container and says nothing about physical placement.
+    d: A resource lock prevents deletion or changes. It does not protect against a facility failure.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
+    title: What are availability zones? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["availability zone"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,16 @@
+id: ace-q-0062
+exam: gcp-ace
+lang: es
+scenario: "Solo las VM etiquetadas como \"web\" deben aceptar HTTPS desde internet en una VPC."
+question: "¿Cómo se debe acotar la regla de cortafuegos?"
+options:
+  - { id: a, text: "Entrada: permitir TCP 443 desde 0.0.0.0/0 con la etiqueta de destino \"web\"" }
+  - { id: b, text: "Salida: permitir todo hacia 0.0.0.0/0" }
+  - { id: c, text: "Entrada: permitir todos los puertos en todas las instancias" }
+  - { id: d, text: "Denegar toda la entrada con prioridad 0" }
+explanation:
+  correct: "Las etiquetas de destino o las cuentas de servicio limitan a qué VM se aplica una regla."
+  wrong:
+    b: "La dirección es incorrecta."
+    c: "Es demasiado amplia."
+    d: "Bloquea todo."

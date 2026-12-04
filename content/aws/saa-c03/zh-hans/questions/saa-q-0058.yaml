@@ -1,0 +1,16 @@
+id: saa-q-0058
+exam: saa-c03
+lang: zh-hans
+scenario: "一家企业需要在数分钟内恢复至另一个 Region，且始终保持一个缩容版的生产环境副本处于运行状态。"
+question: "这是哪种灾备策略？"
+options:
+  - { id: a, text: "备份与恢复（Backup and restore）" }
+  - { id: b, text: "指示灯（Pilot light）" }
+  - { id: c, text: "温备用（Warm standby）" }
+  - { id: d, text: "多站点双活（Multi-site active/active）" }
+explanation:
+  correct: "温备用始终运行着一个规模较小但功能完整的副本，并在故障转移时进行扩容。"
+  wrong:
+    a: "恢复耗时数小时。"
+    b: "仅保留核心数据，故障转移时需要更多配置步骤。"
+    d: "在两个 Region 中均运行全量容量。"

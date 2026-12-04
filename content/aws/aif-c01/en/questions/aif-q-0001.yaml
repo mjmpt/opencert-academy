@@ -1,0 +1,31 @@
+id: aif-q-0001
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer has a model that scores 2 million customer records every night. Nobody needs results until the next morning, and the company does not want an endpoint running all day."
+question: "Which inference option fits best?"
+options:
+  - { id: a, text: "Real-time inference" }
+  - { id: b, text: "Serverless inference" }
+  - { id: c, text: "Batch inference (batch transform)" }
+  - { id: d, text: "Asynchronous inference" }
+answer: [c]
+explanation:
+  correct: "Batch transform scores a whole dataset offline without a persistent endpoint, which fits nightly scoring."
+  wrong:
+    a: "Real-time keeps an endpoint running for low-latency single requests."
+    b: "Serverless suits intermittent request traffic, not one large offline dataset."
+    d: "Asynchronous inference still uses an endpoint and suits individual large requests."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+    title: "Batch transform (Amazon SageMaker AI)"
+    checked: 2026-11-22
+    expect: ["batch transform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

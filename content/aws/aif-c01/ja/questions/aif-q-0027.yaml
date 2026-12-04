@@ -1,0 +1,16 @@
+id: aif-q-0027
+exam: aif-c01
+lang: ja
+scenario: "ある報道機関は、機械翻訳の結果と参照訳を比較するための自動メトリクスを求めています。"
+question: "翻訳向けに設計されたメトリクスはどれですか。"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "再現率 (Recall)" }
+  - { id: d, text: "レイテンシ" }
+explanation:
+  correct: "BLEUは出力内のn-gramを参照訳と比較する標準的な翻訳評価メトリクスです。"
+  wrong:
+    b: "ROUGEは主に要約の評価に使用されます。"
+    c: "再現率は分類の評価メトリクスです。"
+    d: "レイテンシは速度の指標です。"

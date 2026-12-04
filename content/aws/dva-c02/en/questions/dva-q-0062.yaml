@@ -1,0 +1,31 @@
+id: dva-q-0062
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new Lambda version should get 10 percent of traffic for 5 minutes, then all traffic if no alarm fires."
+question: "Which SAM DeploymentPreference type matches?"
+options:
+  - { id: a, text: "Linear10PercentEvery1Minute" }
+  - { id: b, text: "AllAtOnce" }
+  - { id: c, text: "Canary10Percent5Minutes" }
+  - { id: d, text: "Linear10PercentEvery10Minutes" }
+answer: [c]
+explanation:
+  correct: "Canary types shift a small share first and the rest after the interval; Canary10Percent5Minutes is 10 percent for 5 minutes."
+  wrong:
+    a: "Moves 10 percent each minute over ten steps."
+    b: "Moves all traffic at once."
+    d: "Takes much longer in many steps."
+sources:
+  - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+    title: "Deployment configurations in CodeDeploy"
+    checked: 2026-11-24
+    expect: ["canary", "linear"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

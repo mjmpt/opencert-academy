@@ -1,0 +1,31 @@
+id: dva-q-0019
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two clients update the same item's stock count at the same time and one update overwrites the other."
+question: "How can the developer prevent lost updates?"
+options:
+  - { id: a, text: "Use eventually consistent reads" }
+  - { id: b, text: "Use a conditional write or an atomic update expression (ADD) on the attribute" }
+  - { id: c, text: "Increase write capacity" }
+  - { id: d, text: "Enable DynamoDB Streams" }
+answer: [b]
+explanation:
+  correct: "Conditional expressions and atomic counters make the write fail or apply on the current value, so concurrent updates are not lost."
+  wrong:
+    a: "Reads do not stop write conflicts."
+    c: "Throughput does not prevent overwrites."
+    d: "Streams record changes after they happen."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
+    title: "DynamoDB condition expressions"
+    checked: 2026-11-24
+    expect: ["condition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

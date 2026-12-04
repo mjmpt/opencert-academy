@@ -1,0 +1,16 @@
+id: netp-q-0011
+exam: netplus
+lang: pt-br
+scenario: "Uma empresa aluga máquinas virtuais e gerencia os sistemas operacionais delas, enquanto o provedor gerencia o hardware e a virtualização."
+question: "Qual modelo de serviço em nuvem é este?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-premises" }
+explanation:
+  correct: "No IaaS, o cliente gerencia o SO e tudo acima dele, sobre a infraestrutura do provedor."
+  wrong:
+    a: "O provedor gerencia também a aplicação."
+    c: "O provedor gerencia o SO e o ambiente de execução."
+    d: "Não é um modelo de nuvem."

@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: ja
+scenario: "ヘルプデスクスタッフは一般ユーザーのパスワードをリセットする必要がありますが、他のテナント設定を変更できてはなりません。"
+question: "最小特権に従っているアプローチはどれですか？"
+options:
+  - { id: a, text: "Global Administratorを割り当てる" }
+  - { id: b, text: "Security Administratorを割り当てる" }
+  - { id: c, text: "Helpdesk Administratorロールを割り当てる" }
+  - { id: d, text: "管理者アカウントを共有する" }
+explanation:
+  correct: "Microsoft Entraの組み込みロールは必要なアクセス許可のみを付与します。Helpdesk Administratorは非管理者のパスワードをリセットできます。"
+  wrong:
+    a: "アクセス権が過剰です。"
+    b: "パスワードリセット用ではありません。"
+    d: "説明責任が損なわれます。"

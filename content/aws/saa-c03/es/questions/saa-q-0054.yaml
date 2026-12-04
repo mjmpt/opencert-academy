@@ -1,0 +1,16 @@
+id: saa-q-0054
+exam: saa-c03
+lang: es
+scenario: "Un servicio de pedidos no debe perder pedidos cuando el servicio de facturación posterior va lento o está caído."
+question: "¿Qué diseño los desacopla?"
+options:
+  - { id: a, text: "Llamadas HTTP síncronas con reintentos en el navegador" }
+  - { id: b, text: "Una instancia EC2 más grande para facturación" }
+  - { id: c, text: "Poner los pedidos en una cola de Amazon SQS que consume facturación" }
+  - { id: d, text: "Guardar los pedidos en la memoria de la instancia" }
+explanation:
+  correct: "Las colas almacenan los mensajes en búfer hasta que los consumidores pueden procesarlos."
+  wrong:
+    a: "Es frágil."
+    b: "No desacopla."
+    d: "Se pierden si falla."

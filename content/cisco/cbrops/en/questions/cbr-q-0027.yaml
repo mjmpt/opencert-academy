@@ -1,0 +1,31 @@
+id: cbr-q-0027
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An external sensor sees an attack coming from the company's single public IP address. 800 employees share it."
+question: "Which technology hides the real internal source?"
+options:
+  - { id: a, text: "NAT or PAT" }
+  - { id: b, text: "TLS encryption" }
+  - { id: c, text: "Load balancing" }
+  - { id: d, text: "A host firewall" }
+answer: [a]
+explanation:
+  correct: "NAT and PAT translate many internal addresses to one public address. NAT logs are needed to find the real host."
+  wrong:
+    b: "Encryption hides payload, not the source address."
+    c: "It distributes inbound traffic to servers."
+    d: "It filters traffic on one host."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/network_address_translation
+    title: "Network address translation (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["network address translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0032
+exam: aplus
+lang: de
+scenario: "Smartwatch, Kopfhörer und Smartphone eines Benutzers kommunizieren um dessen Körper herum."
+question: "Um welche Art von Netzwerk handelt es sich?"
+options:
+  - { id: a, text: "LAN" }
+  - { id: b, text: "WAN" }
+  - { id: c, text: "SAN" }
+  - { id: d, text: "PAN" }
+explanation:
+  correct: "Ein Personal Area Network deckt Geräte im direkten Umkreis einer Person ab."
+  wrong:
+    a: "Gebäudemaßstab."
+    b: "Weitverkehrsnetz."
+    c: "Speichernetzwerk."

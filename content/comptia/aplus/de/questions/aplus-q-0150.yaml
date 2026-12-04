@@ -1,0 +1,16 @@
+id: aplus-q-0150
+exam: aplus
+lang: de
+scenario: "Mehrere Domänen-PCs zeigen die falsche Uhrzeit an und Benutzer können das Intranet nicht erreichen."
+question: "Welcher Befehl hilft bei der Behebung der Zeitsynchronisation?"
+options:
+  - { id: a, text: "w32tm /resync" }
+  - { id: b, text: "sfc /scannow" }
+  - { id: c, text: "chkdsk /f" }
+  - { id: d, text: "netstat -ano" }
+explanation:
+  correct: "Der Windows-Zeitdienst synchronisiert die Uhrzeit mit der entsprechenden Quelle."
+  wrong:
+    b: "Systemdateien."
+    c: "Festplattenprüfung."
+    d: "Verbindungen."

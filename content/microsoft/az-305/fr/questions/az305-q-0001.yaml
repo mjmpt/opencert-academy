@@ -1,0 +1,16 @@
+id: az305-q-0001
+exam: az-305
+lang: fr
+scenario: "Une entreprise dispose de 30 abonnements. La sécurité veut regrouper au même endroit les journaux des machines virtuelles, du pare-feu et des connexions Entra ID pour des requêtes KQL et des alertes, conservés pendant un an."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Un compte de stockage par abonnement" }
+  - { id: b, text: "Un espace de travail Log Analytics central, alimenté par des paramètres de diagnostic et des règles de collecte de données" }
+  - { id: c, text: "Un event hub par ressource" }
+  - { id: d, text: "Uniquement les métriques Azure Monitor" }
+explanation:
+  correct: "Un espace de travail Log Analytics central permet d'interroger et d'alerter avec KQL en un seul endroit, et la rétention peut être définie table par table."
+  wrong:
+    a: "Le stockage est peu coûteux, mais il ne permet pas les requêtes KQL ni les alertes."
+    c: "Event Hubs diffuse les données ; il ne les conserve pas pour les requêtes."
+    d: "Les métriques ne contiennent pas d'enregistrements de journaux."

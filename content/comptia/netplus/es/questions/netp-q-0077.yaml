@@ -1,0 +1,16 @@
+id: netp-q-0077
+exam: netplus
+lang: es
+scenario: "Los empleados remotos necesitan acceso a aplicaciones internas, y seguridad quiere que todo su tráfico de internet pase por los filtros de la empresa."
+question: "¿Qué configuración de VPN encaja?"
+options:
+  - { id: a, text: "Túnel completo (full tunnel)" }
+  - { id: b, text: "Túnel dividido (split tunnel)" }
+  - { id: c, text: "VPN de sitio a sitio" }
+  - { id: d, text: "Sin VPN" }
+explanation:
+  correct: "El túnel completo envía todo el tráfico por la VPN, así que se aplican los controles de la empresa."
+  wrong:
+    b: "El tráfico de internet evitaría los filtros de la empresa."
+    c: "Conecta redes, no laptops individuales."
+    d: "No hay acceso a las aplicaciones internas."

@@ -1,0 +1,19 @@
+id: az900-q-0058
+exam: az-900
+lang: zh-hant
+scenario: >
+  某 Linux 維運團隊將其所有自動化作業寫成 Bash 指令碼。它需要一個可在 Linux、macOS 和 Windows 上執行，且能自然融入這些指令碼的 Azure 命令列工具。
+question: >
+  哪一個工具是最自然的選擇？
+options:
+  - { id: a, text: "Azure CLI，其命令以 az 開頭" }
+  - { id: b, text: "Azure 入口網站" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    Azure CLI 是一個跨平台的命令列工具。其 az 命令可直接融入 Bash 指令碼中。Azure PowerShell 也能執行相同的任務，但 CLI 是 Bash 團隊的自然選擇。
+  wrong:
+    b: 入口網站是圖形網頁主控台，而非指令碼工具。
+    c: Azure Arc 將 Azure 外部的伺服器納入 Azure 管理之下，它不是命令列工具。
+    d: Purview 用於治理資料，不用於編寫資源管理的指令碼。

@@ -1,0 +1,31 @@
+id: cbr-q-0138
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst records that an incident stopped the online shop for all customers, exposed customer addresses, and can be fixed with existing staff."
+question: "Which three NIST prioritization factors are being recorded?"
+options:
+  - { id: a, text: "Likelihood, cost and duration" }
+  - { id: b, text: "Confidentiality, integrity and availability" }
+  - { id: c, text: "Vector, complexity and privileges" }
+  - { id: d, text: "Functional impact, information impact and recoverability" }
+answer: [d]
+explanation:
+  correct: "NIST SP 800-61 prioritizes incidents by functional impact, information impact and recoverability."
+  wrong:
+    a: "Not the NIST factors."
+    b: "Security goals, not priority factors."
+    c: "CVSS terms."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST, withdrawn)"
+    checked: 2026-11-25
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

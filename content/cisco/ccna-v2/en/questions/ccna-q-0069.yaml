@@ -1,0 +1,31 @@
+id: ccna-q-0069
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC is configured with 10.1.1.130/25 and default gateway 10.1.1.1. It can reach local hosts but nothing outside its subnet."
+question: "What is wrong?"
+options:
+  - { id: a, text: "10.1.1.130 is a broadcast address" }
+  - { id: b, text: "The gateway is not in the PC's subnet, which is 10.1.1.128/25" }
+  - { id: c, text: "The mask should be /24 for all 10.x networks" }
+  - { id: d, text: "Private addresses cannot use a gateway" }
+answer: [b]
+explanation:
+  correct: "10.1.1.130/25 belongs to 10.1.1.128 to 10.1.1.255. A gateway of 10.1.1.1 is in another subnet, so the PC cannot reach it."
+  wrong:
+    a: "The /25 broadcast is 10.1.1.255."
+    c: "Masks follow the design, not the first octet."
+    d: "They can."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR)"
+    checked: 2026-11-25
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

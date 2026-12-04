@@ -1,0 +1,31 @@
+id: pca-q-0005
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A claims platform must exchange data with partners that only upload CSV files at night and with a fraud vendor that must answer in under a second."
+question: "Which integration choice fits?"
+options:
+  - { id: a, text: "Synchronous API calls for both" }
+  - { id: b, text: "Batch file ingestion via Cloud Storage for partners, a synchronous API with timeout for the fraud vendor" }
+  - { id: c, text: "Pub/Sub for the fraud score with no timeout" }
+  - { id: d, text: "Email attachments" }
+answer: [b]
+explanation:
+  correct: "Choose the pattern from the interaction: batch for nightly files, synchronous with fallback for real-time scoring."
+  wrong:
+    a: "Partners cannot provide APIs."
+    c: "The caller needs a fast answer."
+    d: "Not reliable integration."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "What is Pub/Sub?"
+    checked: 2026-11-24
+    expect: ["pub/sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

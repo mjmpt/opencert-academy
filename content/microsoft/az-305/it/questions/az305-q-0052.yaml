@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: it
+scenario: "Nessuno sa quali server on-premises comunicano tra loro, e il team deve raggrupparli in ondate di migrazione."
+question: "Cosa consigliare?"
+options:
+  - { id: a, text: "Scoperta con Azure Migrate e analisi delle dipendenze" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Network Watcher on-premises" }
+  - { id: d, text: "Indovinare in base ai nomi dei server" }
+explanation:
+  correct: "Azure Migrate individua i server e mappa le dipendenze, così i server correlati si spostano insieme."
+  wrong:
+    b: "Opera sulle risorse di Azure."
+    c: "Network Watcher funziona in Azure."
+    d: "Non affidabile."

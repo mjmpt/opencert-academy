@@ -1,0 +1,31 @@
+id: aif-q-0030
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants its GenAI assistant to block hateful content, refuse questions about competitors and redact customer phone numbers."
+question: "Which AWS feature provides these controls?"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+answer: [c]
+explanation:
+  correct: "Bedrock Guardrails provides content filters, denied topics and sensitive information filters with redaction."
+  wrong:
+    a: "Config tracks resource configuration."
+    b: "Inspector scans for software vulnerabilities."
+    d: "JumpStart offers models to deploy."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Amazon Bedrock Guardrails"
+    checked: 2026-11-22
+    expect: ["guardrails"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

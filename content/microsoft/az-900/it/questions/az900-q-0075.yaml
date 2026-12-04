@@ -1,0 +1,16 @@
+id: az900-q-0075
+exam: az-900
+lang: it
+scenario: "Il traffico di un sito di biglietteria aumenta di dieci volte nel giorno in cui vengono messi in vendita i biglietti per un concerto."
+question: "Quale vantaggio del cloud consente di gestire questa situazione?"
+options:
+  - { id: a, text: "Prevedibilità dei costi" }
+  - { id: b, text: "Governance" }
+  - { id: c, text: "Gestibilità" }
+  - { id: d, text: "Scalabilità" }
+explanation:
+  correct: "La scalabilità aggiunge o rimuove risorse per far fronte alla domanda."
+  wrong:
+    a: "Non riguarda la gestione del carico."
+    b: "Riguarda le regole e la conformità."
+    c: "Riguarda le modalità di gestione delle risorse."

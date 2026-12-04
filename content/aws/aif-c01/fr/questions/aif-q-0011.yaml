@@ -1,0 +1,16 @@
+id: aif-q-0011
+exam: aif-c01
+lang: fr
+scenario: "La facture d'un assistant pilote a fortement augmenté après que les développeurs ont commencé à coller des manuels produits entiers dans chaque requête."
+question: "Qu'est-ce qui explique l'augmentation du coût ?"
+options:
+  - { id: a, text: "Les modèles d'embedding sont facturés par page de document" }
+  - { id: b, text: "Des prompts plus longs réduisent la qualité des sorties et déclenchent des relances" }
+  - { id: c, text: "Les modèles de fondation managés facturent par jeton d'entrée et de sortie, donc les prompts longs coûtent plus cher" }
+  - { id: d, text: "Bedrock facture par poste utilisateur" }
+explanation:
+  correct: "La tarification basée sur les jetons (tokens) facture chaque jeton d'entrée. N'envoyer que les fragments pertinents (RAG) réduit le nombre de jetons et le coût."
+  wrong:
+    a: "Le coût a augmenté à cause de ce qui a été envoyé au modèle."
+    b: "Ce n'est pas la cause principale indiquée."
+    d: "La tarification est basée sur les jetons pour l'utilisation à la demande."

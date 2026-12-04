@@ -1,0 +1,31 @@
+id: ai901-q-0040
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customer data must be processed only within the EU, but the app needs good capacity."
+question: "Which deployment type fits?"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "Batch in any region" }
+  - { id: c, text: "Developer playground only" }
+  - { id: d, text: "Data zone standard in an EU region" }
+answer: [d]
+explanation:
+  correct: "Data zone deployments keep processing within a geography such as the EU."
+  wrong:
+    a: "May process anywhere."
+    b: "Data location not controlled."
+    c: "Not a deployment type."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview
+    title: "Deploy models in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

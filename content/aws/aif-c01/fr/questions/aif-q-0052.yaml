@@ -1,0 +1,16 @@
+id: aif-q-0052
+exam: aif-c01
+lang: fr
+scenario: "La direction demande si les nouvelles descriptions de produits rédigées par l'IA ont augmenté les ventes. La moitié des pages du catalogue a reçu les nouvelles descriptions ; l'autre moitié a conservé les anciennes."
+question: "Quelle métrique répond le mieux à cette question ?"
+options:
+  - { id: a, text: "Le score ROUGE des descriptions" }
+  - { id: b, text: "Le nombre de tokens générés" }
+  - { id: c, text: "Le nombre de paramètres du modèle" }
+  - { id: d, text: "Le taux de conversion sur les nouvelles pages par rapport aux anciennes" }
+explanation:
+  correct: "Le taux de conversion comparé à un groupe témoin montre si les descriptions ont modifié le comportement d'achat, ce qui correspond à la valeur métier recherchée."
+  wrong:
+    a: "ROUGE mesure le chevauchement de texte avec une référence, et non l'impact sur les ventes."
+    b: "Le volume de tokens mesure des facteurs de coût, et non la valeur métier."
+    c: "La taille du modèle ne reflète pas la valeur métier."

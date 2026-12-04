@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: fr
+scenario: "Une chaîne de magasins garde ses systèmes de caisse dans chaque magasin et son application de commandes sur AWS, reliés par un VPN."
+question: "Quel modèle de déploiement est-ce ?"
+options:
+  - { id: a, text: "Cloud" }
+  - { id: b, text: "Sur site" }
+  - { id: c, text: "Hybride" }
+  - { id: d, text: "Logiciel en tant que service" }
+explanation:
+  correct: "Un déploiement hybride relie des ressources cloud à des systèmes existants qui restent sur site."
+  wrong:
+    a: "Dans un déploiement cloud, toutes les parties fonctionnent dans le cloud."
+    b: "Le modèle sur site garde tout dans le centre de données propre de l'entreprise."
+    d: "Le SaaS est un modèle de service, et non un modèle de déploiement."

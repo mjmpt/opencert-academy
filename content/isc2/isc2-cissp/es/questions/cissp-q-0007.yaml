@@ -1,0 +1,16 @@
+id: cissp-q-0007
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa europea envía datos personales de clientes a un encargado situado fuera de la UE."
+question: "¿Qué debe existir según el RGPD?"
+options:
+  - { id: a, text: "Nada, si el encargado es una empresa grande" }
+  - { id: b, text: "Un mecanismo de transferencia válido, como una decisión de adecuación o cláusulas contractuales tipo" }
+  - { id: c, text: "Solo el cifrado de los datos" }
+  - { id: d, text: "El consentimiento escrito de los clientes para cada transferencia, siempre" }
+explanation:
+  correct: "El RGPD permite transferencias fuera de la UE con decisiones de adecuación, garantías adecuadas como las cláusulas contractuales tipo, o excepciones específicas."
+  wrong:
+    a: "El tamaño de la empresa no crea un mecanismo de transferencia."
+    c: "El cifrado ayuda, pero no cumple por sí solo las normas de transferencia."
+    d: "El consentimiento es una opción, no la única ni la habitual."

@@ -1,0 +1,31 @@
+id: az900-q-0161
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Advisor recommends shutting down a VM that has averaged 2% CPU for two weeks."
+question: "Which Advisor category is this?"
+options:
+  - { id: a, text: "Cost" }
+  - { id: b, text: "Reliability" }
+  - { id: c, text: "Security" }
+  - { id: d, text: "Operational excellence" }
+answer: [a]
+explanation:
+  correct: "Right-sizing or shutting down underused resources is a cost recommendation."
+  wrong:
+    b: "About continuity."
+    c: "About threats."
+    d: "About process efficiency."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
+    title: "Introduction to Azure Advisor (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Advisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

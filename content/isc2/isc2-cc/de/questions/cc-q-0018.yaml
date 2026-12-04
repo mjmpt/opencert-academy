@@ -1,0 +1,16 @@
+id: cc-q-0018
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen benötigt einen Ausweichstandort, der innerhalb von Minuten übernehmen kann und bereits über replizierte Daten verfügt."
+question: "Welche Art von Standort passt zu dieser Anforderung?"
+options:
+  - { id: a, text: "Hot Site" }
+  - { id: b, text: "Warm Site" }
+  - { id: c, text: "Cold Site" }
+  - { id: d, text: "Mobile Site" }
+explanation:
+  correct: "Eine Hot Site verfügt über laufende Systeme und replizierte Daten, sodass sie sehr schnell übernehmen kann, allerdings zu den höchsten Kosten."
+  wrong:
+    b: "Eine Warm Site benötigt Stunden bis Tage für die Inbetriebnahme."
+    c: "Eine Cold Site stellt lediglich Räume und Stromversorgung bereit."
+    d: "Mobile Sites müssen erst geliefert und eingerichtet werden."

@@ -1,0 +1,31 @@
+id: az900-q-0103
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Reader role is assigned at a subscription."
+question: "Where does it apply?"
+options:
+  - { id: a, text: "To the subscription and every resource group and resource in it" }
+  - { id: b, text: "Only to the subscription object" }
+  - { id: c, text: "Only to new resources" }
+  - { id: d, text: "To the parent management group" }
+answer: [a]
+explanation:
+  correct: "Role and policy assignments flow down the hierarchy to all child scopes."
+  wrong:
+    b: "Assignments inherit downward."
+    c: "Applies to existing ones too."
+    d: "Inheritance does not go up."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: "What is Azure Resource Manager? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["resource group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

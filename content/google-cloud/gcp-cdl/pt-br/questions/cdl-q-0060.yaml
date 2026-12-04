@@ -1,0 +1,16 @@
+id: cdl-q-0060
+exam: gcp-cdl
+lang: pt-br
+scenario: "A descoberta mostra um servidor de relatórios que ninguém usa há um ano."
+question: "Qual abordagem de migração serve a essa carga?"
+options:
+  - { id: a, text: "Retire" }
+  - { id: b, text: "Rehost" }
+  - { id: c, text: "Refactor" }
+  - { id: d, text: "Reimagine" }
+explanation:
+  correct: "Retire significa desligar cargas que não são mais necessárias, o que economiza custo na hora."
+  wrong:
+    b: "Mover software sem uso desperdiça dinheiro."
+    c: "Reescrever uma ferramenta sem uso não traz valor."
+    d: "Redesenho é para processos importantes, não para ferramentas sem uso."

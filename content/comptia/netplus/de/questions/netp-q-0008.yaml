@@ -1,0 +1,16 @@
+id: netp-q-0008
+exam: netplus
+lang: de
+scenario: "Sprachanrufe sind abgehackt, wenn große Downloads über dieselbe Verbindung laufen."
+question: "Welche Netzwerkfunktion hilft am meisten?"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "Quality of Service mit DSCP-Markierung und Prioritätswarteschlangen" }
+  - { id: c, text: "Ein Content Delivery Network" }
+  - { id: d, text: "Port Mirroring" }
+explanation:
+  correct: "QoS markiert und priorisiert Echtzeitverkehr, damit dieser nicht hinter Massendaten verzögert wird."
+  wrong:
+    a: "Zeitsynchronisation."
+    c: "Beschleunigt Webinhalte, priorisiert aber keine Sprache auf der Leitung."
+    d: "Kopiert Datenverkehr zur Analyse."

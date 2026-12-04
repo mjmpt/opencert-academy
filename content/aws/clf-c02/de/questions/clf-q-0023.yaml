@@ -1,0 +1,16 @@
+id: clf-q-0023
+exam: clf-c02
+lang: de
+scenario: "Ein kleines Unternehmen mit dem Basic Support-Plan wünscht automatisierte Empfehlungen zu offenen Security-Group-Ports, ungenutzten Ressourcen und Servicelimits."
+question: "Welcher AWS-Service bietet diese Prüfungen?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: "Trusted Advisor prüft Ihre Umgebung und empfiehlt Maßnahmen zur Kosteneinsparung, zur Verbesserung von Verfügbarkeit und Leistung sowie zum Schließen von Sicherheitslücken. Basic Support umfasst Prüfungen zu Servicelimits und einige Sicherheitsprüfungen; höhere Pläne enthalten alle Prüfungen."
+  wrong:
+    b: "Das Health Dashboard zeigt AWS-Ereignisse an, die Ihre Ressourcen betreffen."
+    c: "Detective hilft bei der Ursachenanalyse von Sicherheitsbefunden."
+    d: "Marketplace bietet Software von Drittanbietern zum Kauf an."

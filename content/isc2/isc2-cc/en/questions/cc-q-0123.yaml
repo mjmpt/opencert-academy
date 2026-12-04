@@ -1,0 +1,31 @@
+id: cc-q-0123
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A test proves an attacker could chain an exposed admin panel and a weak API rule to reach the database."
+question: "What kind of test shows this?"
+options:
+  - { id: a, text: "A penetration test" }
+  - { id: b, text: "A vulnerability scan only" }
+  - { id: c, text: "A policy review" }
+  - { id: d, text: "A business impact analysis" }
+answer: [a]
+explanation:
+  correct: "Penetration tests exploit and chain weaknesses to prove impact."
+  wrong:
+    b: "Finds issues but does not exploit or chain them."
+    c: "Documents only."
+    d: "About downtime impact."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "Penetration testing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["penetration testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

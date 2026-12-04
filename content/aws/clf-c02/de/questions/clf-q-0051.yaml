@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: de
+scenario: "Ressourcen sind mit `department=marketing` oder `department=sales` getaggt, aber Cost Explorer kann die Kosten nicht nach Abteilung gruppieren."
+question: "Welcher Schritt fehlt höchstwahrscheinlich?"
+options:
+  - { id: a, text: "Die Tags müssen in Großbuchstaben geschrieben werden" }
+  - { id: b, text: "Der Tag-Schlüssel muss in der Billing-Konsole als Cost Allocation Tag aktiviert werden" }
+  - { id: c, text: "Jede Abteilung benötigt eine eigene AWS-Region" }
+  - { id: d, text: "Das Unternehmen muss zuerst einen Savings Plan kaufen" }
+explanation:
+  correct: "Benutzerdefinierte Tags erscheinen erst in Kostenberichten, nachdem Sie sie in der Billing and Cost Management-Konsole als Cost Allocation Tags aktiviert haben."
+  wrong:
+    a: "Die Groß- oder Kleinschreibung steuert nicht, ob Tags in der Abrechnung erscheinen."
+    c: "Für die Aufteilung von Kosten nach Abteilung sind keine eigenen Regionen erforderlich."
+    d: "Savings Plans stehen in keinem Zusammenhang mit der Tag-Berichterstattung."

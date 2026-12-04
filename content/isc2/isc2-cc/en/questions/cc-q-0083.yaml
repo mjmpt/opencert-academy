@@ -1,0 +1,31 @@
+id: cc-q-0083
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a year of phishing simulations, a company wants the best sign that staff are becoming a detection layer."
+question: "Which metric is most useful?"
+options:
+  - { id: a, text: "A rising report rate" }
+  - { id: b, text: "Number of emails sent" }
+  - { id: c, text: "Number of posters printed" }
+  - { id: d, text: "Firewall rule count" }
+answer: [a]
+explanation:
+  correct: "Reporting shows staff are detecting and escalating threats."
+  wrong:
+    b: "Activity, not outcome."
+    c: "Activity."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-24
+    expect: ["learning program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

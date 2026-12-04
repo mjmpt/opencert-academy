@@ -1,0 +1,16 @@
+id: sc200-q-0020
+exam: sc-200
+lang: zh-hans
+scenario: "威胁情报平台必须自动将 STIX 指标推送到 Sentinel。"
+question: "哪种方法合适？"
+options:
+  - { id: a, text: "在监视列表中手动输入指标" }
+  - { id: b, text: "威胁情报 Upload API 连接器" }
+  - { id: c, text: "Windows Security Events 连接器" }
+  - { id: d, text: "工作簿" }
+explanation:
+  correct: "Upload API 允许 TI 平台将诸如指标之类的 STIX 对象发送到 Sentinel。"
+  wrong:
+    a: "需要手动操作，且并非预期的指标存储方式。"
+    c: "不相关。"
+    d: "不负责摄取数据。"

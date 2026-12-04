@@ -1,0 +1,24 @@
+id: az900-q-0055
+exam: az-900
+lang: de
+scenario: >
+  Ein Architekt berechnet dieselbe VM-Größe, denselben Datenträger und dieselben Stunden im Preisrechner
+  für zwei Regionen. Die monatliche Schätzung in einer Region ist merklich höher als in der anderen,
+  obwohl sich sonst nichts geändert hat.
+question: >
+  Was erklärt den Unterschied?
+options:
+  - { id: a, text: "Geografie: Preise für denselben Dienst können zwischen Regionen variieren" }
+  - { id: b, text: "Der Preisrechner fügt jeder Schätzung eine zufällige Marge hinzu" }
+  - { id: c, text: "Eine Region berechnet Gebühren für eingehende Daten und die andere nicht" }
+  - { id: d, text: "Ressourcengruppen haben in einigen Regionen eine monatliche Gebühr" }
+answer: [a]
+explanation:
+  correct: >
+    Geografie ist einer der Faktoren, die sich auf die Kosten auswirken. Energie, Arbeit, Steuern
+    und Nachfrage unterscheiden sich zwischen Standorten, sodass dieselbe Ressource in einer Region
+    mehr kosten kann als in einer anderen.
+  wrong:
+    b: Der Rechner verwendet veröffentlichte Preise. Er fügt keine zufälligen Margen hinzu.
+    c: Eingehende Datenübertragung ist in allen Regionen im Allgemeinen kostenlos.
+    d: Ressourcengruppen sind in jeder Region kostenlose Container.

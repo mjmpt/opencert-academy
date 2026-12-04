@@ -1,0 +1,31 @@
+id: sp8-q-0012
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Investigators find quiet, long-term access to a power company's control network using custom tools, with no ransom demand."
+question: "Which actor and motivation fit best?"
+options:
+  - { id: a, text: "Unskilled attacker seeking notoriety" }
+  - { id: b, text: "Hacktivist seeking publicity" }
+  - { id: c, text: "Organized crime seeking extortion" }
+  - { id: d, text: "State-sponsored actor seeking espionage or disruption capability" }
+answer: [d]
+explanation:
+  correct: "Long-term stealthy access with custom tooling against critical infrastructure points to a well-funded state-sponsored group."
+  wrong:
+    a: "Custom tools and patience show high capability."
+    b: "Nothing was made public."
+    c: "No ransom was demanded."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-22
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

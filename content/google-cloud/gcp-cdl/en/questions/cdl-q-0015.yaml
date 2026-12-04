@@ -1,0 +1,31 @@
+id: cdl-q-0015
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Delivery trucks send GPS events every few seconds. The company needs to ingest them from thousands of vehicles and deliver them to processing services."
+question: "Which product should receive the events?"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Looker" }
+  - { id: c, text: "Cloud SQL" }
+  - { id: d, text: "Archive storage" }
+answer: [a]
+explanation:
+  correct: "Pub/Sub is a global messaging service that ingests events from many sources and delivers them to subscribers."
+  wrong:
+    b: "Looker is for BI on stored data."
+    c: "A relational database is not an event ingestion service."
+    d: "Archive storage is for rarely read data."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "What is Pub/Sub? (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Pub/Sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

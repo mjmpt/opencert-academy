@@ -1,0 +1,16 @@
+id: cdl-q-0065
+exam: gcp-cdl
+lang: pt-br
+scenario: "Depois de abrir sua API, uma empresa vê o app de um parceiro enviando rajadas de milhares de chamadas por segundo que deixam o back-end lento."
+question: "Qual recurso do Apigee resolve isso mais diretamente?"
+options:
+  - { id: a, text: "Portal do desenvolvedor" }
+  - { id: b, text: "Planos de tarifas de monetização" }
+  - { id: c, text: "Dashboards de analytics" }
+  - { id: d, text: "Gestão de tráfego, como cotas e spike arrest" }
+explanation:
+  correct: "As políticas de gestão de tráfego do Apigee limitam as chamadas por app e suavizam picos, protegendo o back-end."
+  wrong:
+    a: "Ajuda os parceiros a encontrar documentação e chaves, não limita tráfego."
+    b: "Cobra pelo uso, mas não impede rajadas sozinho."
+    c: "Mostram o problema, mas não o evitam."

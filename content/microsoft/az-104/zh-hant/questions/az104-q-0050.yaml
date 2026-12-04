@@ -1,0 +1,16 @@
+id: az104-q-0050
+exam: az-104
+lang: zh-hant
+scenario: "公司想在不影響正式環境的情況下，演練已複寫 VM 的區域性容錯移轉。"
+question: "應該執行什麼？"
+options:
+  - { id: a, text: "完整容錯移轉" }
+  - { id: b, text: "備份作業" }
+  - { id: c, text: "在 Site Recovery 中，容錯移轉到隔離網路的測試容錯移轉" }
+  - { id: d, text: "調整 VM 大小" }
+explanation:
+  correct: "Site Recovery 的測試容錯移轉會在隔離網路中啟動複本，不影響正式環境的複寫。"
+  wrong:
+    a: "會影響正式環境。"
+    b: "這不是容錯移轉演練。"
+    d: "與此無關。"

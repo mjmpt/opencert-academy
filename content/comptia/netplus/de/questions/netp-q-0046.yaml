@@ -1,0 +1,16 @@
+id: netp-q-0046
+exam: netplus
+lang: de
+scenario: "Jemand hat zwei Netzwerkdosen mit einem Kabel verbunden, und das Netzwerk auf der Etage ist durch einen Broadcast-Sturm ausgefallen."
+question: "Welche Funktion hätte dies verhindern sollen?"
+options:
+  - { id: a, text: "DHCP Snooping" }
+  - { id: b, text: "Port Mirroring" }
+  - { id: c, text: "Jumbo Frames" }
+  - { id: d, text: "Spanning Tree mit BPDU Guard auf Edge-Ports" }
+explanation:
+  correct: "STP blockiert redundante Pfade, und BPDU Guard schaltet Ports ab, die Switch-Nachrichten empfangen."
+  wrong:
+    a: "Stoppt unberechtigte DHCP-Server."
+    b: "Kopiert Datenverkehr."
+    c: "Größere MTU."

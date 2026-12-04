@@ -1,0 +1,16 @@
+id: az900-q-0162
+exam: az-900
+lang: it
+scenario: "Il team operativo desidera ricevere un avviso quando Microsoft annuncia una manutenzione pianificata per i servizi utilizzati nelle proprie regioni."
+question: "Cosa dovrebbero configurare?"
+options:
+  - { id: a, text: "Una raccomandazione di Advisor" }
+  - { id: b, text: "Un tag" }
+  - { id: c, text: "Una query di Log Analytics sui log delle applicazioni" }
+  - { id: d, text: "Un avviso di Service Health" }
+explanation:
+  correct: "Service Health copre i problemi del servizio, la manutenzione pianificata e gli avvisi, offrendo funzionalità di notifica."
+  wrong:
+    a: "Non è un avviso per la manutenzione."
+    b: "Solo etichette."
+    c: "Telemetria delle app, non annunci di Azure."

@@ -1,0 +1,16 @@
+id: ccna-q-0087
+exam: ccna-v2
+lang: ja
+scenario: "Rapid PVST+ のネットワークで、スイッチが VLAN 10 のルート ブリッジになる必要があります。"
+question: "どのコマンドが適切ですか？"
+options:
+  - { id: a, text: "spanning-tree vlan 10 root primary" }
+  - { id: b, text: "spanning-tree portfast" }
+  - { id: c, text: "spanning-tree mode mst" }
+  - { id: d, text: "spanning-tree bpduguard enable" }
+explanation:
+  correct: "root primary は、その VLAN のブリッジ プライオリティを下げ、スイッチがルート選出に勝つようにします。プライオリティの低い値を直接設定する方法も使えます。"
+  wrong:
+    b: "エッジ ポートの設定であり、ルート選出とは関係ありません。"
+    c: "STP のモードを変更します。"
+    d: "エッジ ポートを保護します。"

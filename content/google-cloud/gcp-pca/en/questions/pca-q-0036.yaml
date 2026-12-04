@@ -1,0 +1,31 @@
+id: pca-q-0036
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A release day needs guaranteed capacity of a specific machine type in two zones."
+question: "What should be used?"
+options:
+  - { id: a, text: "Hope capacity exists" }
+  - { id: b, text: "Reservations (future reservations) in those zones" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Smaller machine types" }
+answer: [b]
+explanation:
+  correct: "Reservations guarantee capacity for planned events."
+  wrong:
+    a: "Risky."
+    c: "Can be stopped and are not guaranteed."
+    d: "Does not guarantee capacity."
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/committed-use-discounts-overview
+    title: "Committed use discounts overview"
+    checked: 2026-11-24
+    expect: ["committed use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

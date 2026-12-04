@@ -1,0 +1,16 @@
+id: aplus-q-0096
+exam: aplus
+lang: ja
+scenario: "古い機器がスキャンを保存できるように、技術者に対してWindowsの機能で SMB 1.0 を有効にするよう求められました。"
+question: "最も適切な対応はどれですか。"
+options:
+  - { id: a, text: "すべてのPCで SMB 1.0 を有効にする" }
+  - { id: b, text: "現行のSMBバージョンに対応できるよう機器を更新または交換する" }
+  - { id: c, text: "ファイアウォールを無効にする" }
+  - { id: d, text: "フォルダーを Everyone に共有する" }
+explanation:
+  correct: "SMB 1.0 は時代遅れであり安全ではありません。"
+  wrong:
+    a: "安全ではないプロトコルです。"
+    c: "無関係であり危険です。"
+    d: "リスクを増大させます。"

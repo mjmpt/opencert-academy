@@ -1,0 +1,16 @@
+id: cc-q-0115
+exam: isc2-cc
+lang: es
+scenario: "Unos SSD antiguos con datos de clientes deben reutilizarse dentro de la empresa."
+question: "¿Qué método de sanitización corresponde, manteniendo las unidades utilizables?"
+options:
+  - { id: a, text: "Purga, como el borrado criptográfico" }
+  - { id: b, text: "Desmagnetización" }
+  - { id: c, text: "Borrar archivos" }
+  - { id: d, text: "Triturado" }
+explanation:
+  correct: "Los métodos de purga hacen que los datos sean irrecuperables y permiten reutilizar el medio."
+  wrong:
+    b: "No es eficaz en los SSD y puede dañarlos."
+    c: "Los datos siguen siendo recuperables."
+    d: "Las unidades ya no pueden reutilizarse."

@@ -1,0 +1,16 @@
+id: aplus-q-0100
+exam: aplus
+lang: ja
+scenario: "PCがドメインに参加できません。ipconfig を確認するとDNSサーバーが 8.8.8.8 になっています。"
+question: "解決策は何ですか。"
+options:
+  - { id: a, text: "コンピューター名を変更する" }
+  - { id: b, text: "ドメインをホストしている内部DNSサーバーにDNSを向ける" }
+  - { id: c, text: "ファイアウォールを無効にする" }
+  - { id: d, text: "静的パブリックIPを使用する" }
+explanation:
+  correct: "ドメインクライアントは、ドメインコントローラーを特定できるDNSサーバーを使用する必要があります。"
+  wrong:
+    a: "原因ではありません。"
+    c: "原因ではありません。"
+    d: "無関係です。"

@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen besitzt Datenbanklizenzen, die pro physischem CPU-Sockel gezählt werden. Es möchte diese nach dem Umzug zu AWS weiterverwenden."
+question: "Welche EC2-Option ermöglicht die Sichtbarkeit und Nutzung physischer Sockel und Kerne?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Dedicated Hosts bieten Ihnen einen physischen Server mit Sichtbarkeit von Sockeln und Kernen, was hardwaregebundene Bring-Your-Own-License-Bedingungen üblicherweise erfordern."
+  wrong:
+    a: "Spot Instances sind freie, gemeinsam genutzte Kapazitäten, die AWS wieder zurückfordern kann."
+    b: "Savings Plans sind eine Preisbindung, keine Hardware-Platzierung."
+    d: "Capacity Reservations reservieren Kapazität, bieten aber keine Kontrolle auf Sockelebene."

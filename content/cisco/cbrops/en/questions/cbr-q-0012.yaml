@@ -1,0 +1,31 @@
+id: cbr-q-0012
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "On a shared drive, the creator of each folder decides who else may read or change it."
+question: "Which model is in use?"
+options:
+  - { id: a, text: "Discretionary access control" }
+  - { id: b, text: "Mandatory access control" }
+  - { id: c, text: "Rule-based access control" }
+  - { id: d, text: "Time-based access control" }
+answer: [a]
+explanation:
+  correct: "In DAC the owner of an object sets its permissions."
+  wrong:
+    b: "A central authority would decide."
+    c: "No system-wide rule decides."
+    d: "Time is not a factor here."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/discretionary_access_control
+    title: "Discretionary access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["discretionary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

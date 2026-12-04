@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: de
+scenario: "Ein Team muss Azure Blobs und Azure Disks mit Azure Backup sichern."
+question: "Welcher Tresortyp wird für diese Workloads verwendet?"
+options:
+  - { id: a, text: "Backup-Tresor" }
+  - { id: b, text: "Nur Recovery Services-Tresor" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "Speicherkonto" }
+explanation:
+  correct: "Backup-Tresore unterstützen neuere Workloads wie Azure Blobs, Azure Disks und Azure Database for PostgreSQL."
+  wrong:
+    b: "Wird für VMs, Dateien und SQL auf VMs verwendet; Blobs und Datenträger nutzen Backup-Tresore."
+    c: "Speichert Geheimnisse."
+    d: "Kein Sicherungstresor."

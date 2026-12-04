@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: ja
+scenario: "アプリが VNet 内のプライベート IP 経由で Azure SQL Database に到達する必要があり、データベースのパブリック エンドポイントは無効にする必要があります。"
+question: "何を構成する必要がありますか。"
+options:
+  - { id: a, text: "サービス エンドポイント" }
+  - { id: b, text: "VNet ピアリング" }
+  - { id: c, text: "プライベート DNS ゾーンを伴うプライベート エンドポイント" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "プライベート エンドポイントはサービスに VNet 内のプライベート IP を付与し、プライベート DNS は名前をその IP に解決します。"
+  wrong:
+    a: "トラフィックはバックボーンを使用しますが、サービスはパブリック エンドポイントを保持します。"
+    b: "PaaS サービスではなく VNet 同士を接続します。"
+    d: "リモート VM アクセス用です。"

@@ -1,0 +1,16 @@
+id: clf-q-0056
+exam: clf-c02
+lang: pt-br
+scenario: "Uma revisão Well-Architected constata que as instâncias de produção da equipe são três vezes maiores do que a carga medida, e ninguém é responsável pela conta mensal."
+question: "A qual pilar pertencem esses achados?"
+options:
+  - { id: a, text: "Otimização de custos" }
+  - { id: b, text: "Confiabilidade" }
+  - { id: c, text: "Segurança" }
+  - { id: d, text: "Excelência operacional" }
+explanation:
+  correct: "Recursos superdimensionados e a falta de um responsável pelo custo são achados de otimização de custos: pague apenas pelo que entrega valor e atribua os custos a responsáveis."
+  wrong:
+    b: "Confiabilidade trata de recuperar-se de falhas e atender à demanda."
+    c: "Segurança cobre identidades, proteção de dados e rastreabilidade."
+    d: "Esse pilar cobre como mudanças e operações são executadas, não quem responde pelos gastos."

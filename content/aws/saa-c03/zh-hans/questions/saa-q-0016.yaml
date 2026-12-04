@@ -1,0 +1,16 @@
+id: saa-q-0016
+exam: saa-c03
+lang: zh-hans
+scenario: "每个账户的银行交易必须严格按照发送顺序被精确处理一次。"
+question: "应该使用哪种队列类型？"
+options:
+  - { id: a, text: "SQS 标准队列" }
+  - { id: b, text: "SNS 标准主题" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "以账户 ID 作为消息组 ID 的 SQS FIFO 队列" }
+explanation:
+  correct: "FIFO 队列在每个消息组内提供精确一次处理和严格有序性。"
+  wrong:
+    a: "标准队列提供至少一次投递和尽力而为的排序。"
+    b: "标准主题不保证顺序。"
+    c: "Firehose 用于将数据投递到目标位置，而非有序工作队列。"

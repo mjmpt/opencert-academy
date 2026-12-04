@@ -1,0 +1,31 @@
+id: cbr-q-0115
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst needs the actual payload bytes of a suspicious session, not just the connection summary."
+question: "Which data source provides this?"
+options:
+  - { id: a, text: "A full packet capture with tcpdump" }
+  - { id: b, text: "NetFlow records" }
+  - { id: c, text: "Firewall allow and deny logs" }
+  - { id: d, text: "DHCP logs" }
+answer: [a]
+explanation:
+  correct: "tcpdump captures whole packets including payloads, while NetFlow and firewall logs record only metadata."
+  wrong:
+    b: "Metadata only."
+    c: "No payload."
+    d: "Address leases only."
+sources:
+  - url: https://www.tcpdump.org/manpages/tcpdump.1.html
+    title: "tcpdump manual page (tcpdump.org)"
+    checked: 2026-11-25
+    expect: ["tcpdump"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

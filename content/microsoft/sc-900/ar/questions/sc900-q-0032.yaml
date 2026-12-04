@@ -1,0 +1,17 @@
+id: sc900-q-0032
+exam: sc-900
+lang: ar
+scenario: "يجب عزل جهاز محمول مصاب عن الشبكة بينما يحتفظ المحققون بالوصول عن بعد إليه."
+question: "ما هو المنتج الذي يوفر عزل الجهاز والكشف عن نقاط النهاية والاستجابة لها؟"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+answer: [c]
+explanation:
+  correct: "يوفر Defender for Endpoint نظام EDR وإجراءات الاستجابة مثل عزل الجهاز."
+  wrong:
+    a: "البريد الإلكتروني والتعاون."
+    b: "سجلات النشاط."
+    d: "تخزين الأسرار."

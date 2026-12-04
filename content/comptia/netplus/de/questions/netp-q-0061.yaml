@@ -1,0 +1,16 @@
+id: netp-q-0061
+exam: netplus
+lang: de
+scenario: "Ein Monitoring-Diagramm zeigt eine Leitungsauslastung von 60 Prozent, und das Team fragt sich, ob dies ungewöhnlich ist."
+question: "Womit muss dieser Wert verglichen werden?"
+options:
+  - { id: a, text: "Mit dem SLA-Dokument" }
+  - { id: b, text: "Mit der Richtlinie zur akzeptablen Nutzung (AUP)" }
+  - { id: c, text: "Mit dem Datenblatt des Herstellers" }
+  - { id: d, text: "Mit einer Leistungs-Baseline" }
+explanation:
+  correct: "Eine Baseline erfasst die normale Leistung, sodass Abweichungen erkannt werden können."
+  wrong:
+    a: "Definiert Zusagen, nicht das normale Verhalten."
+    b: "Regeln für Benutzer."
+    c: "Zeigt die maximale Kapazität."

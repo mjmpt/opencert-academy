@@ -1,0 +1,31 @@
+id: cysa-q-0056
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An email claims to come from the company's CEO, but the receiving server reports a DMARC failure."
+question: "What does this tell the analyst?"
+options:
+  - { id: a, text: "The message failed domain authentication checks and is likely spoofed" }
+  - { id: b, text: "The mailbox is full" }
+  - { id: c, text: "The message is encrypted" }
+  - { id: d, text: "The sender used a VPN" }
+answer: [a]
+explanation:
+  correct: "DMARC builds on SPF and DKIM to verify the sending domain."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Not shown."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7489
+    title: "RFC 7489 DMARC"
+    checked: 2026-11-24
+    expect: ["dmarc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

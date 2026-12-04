@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: ja
+scenario: "コンプライアンスマネージャーがデータ保護要件を追跡し、担当者にアクションを割り当てて、進捗をスコアとして確認したいと考えています。"
+question: "どのツールが適していますか？"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Managerは評価、改善アクション、コンプライアンススコアを使用します。"
+  wrong:
+    a: "デバイスの脆弱性です。"
+    b: "ファイアウォールポリシーです。"
+    d: "IDリスクです。"

@@ -1,0 +1,16 @@
+id: cc-q-0002
+exam: isc2-cc
+lang: es
+scenario: "Un portal web pide al usuario una contraseña y luego el nombre de su primera mascota antes de concederle el acceso."
+question: "¿Por qué esto no es autenticación multifactor?"
+options:
+  - { id: a, text: "Porque el nombre de la mascota no es lo bastante secreto" }
+  - { id: b, text: "Porque la MFA requiere un token de hardware" }
+  - { id: c, text: "Porque ambas respuestas son algo que sabe" }
+  - { id: d, text: "Porque el segundo paso ocurre después de la contraseña" }
+explanation:
+  correct: "La MFA necesita al menos dos tipos de factor distintos: saber, tener o ser. Una contraseña y una respuesta de seguridad son ambas factores de conocimiento."
+  wrong:
+    a: "El punto no es qué tan débil es, sino el tipo de factor."
+    b: "La MFA puede usar aplicaciones, llaves o biometría, no solo tokens."
+    d: "El orden no importa."

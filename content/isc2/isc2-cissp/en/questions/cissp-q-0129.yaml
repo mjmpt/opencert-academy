@@ -1,0 +1,31 @@
+id: cissp-q-0129
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The security team investigates an employee who used a company laptop to run a personal cryptocurrency miner. No law appears broken, and HR will decide on discipline."
+question: "Which investigation type is this?"
+options:
+  - { id: a, text: "Criminal" }
+  - { id: b, text: "Administrative" }
+  - { id: c, text: "Civil" }
+  - { id: d, text: "Regulatory" }
+answer: [b]
+explanation:
+  correct: "Administrative investigations deal with internal policy violations and lead to internal outcomes. The standard of proof is set by the organization, but evidence handling should still be careful in case the matter escalates."
+  wrong:
+    a: "No crime is alleged."
+    c: "No lawsuit between parties."
+    d: "No regulator is involved."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-26
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: es
+scenario: "Los archivos antiguos de proyectos casi nunca se leen, y la empresa acepta esperar horas para recuperarlos."
+question: "¿Qué nivel de acceso de blobs es el más barato en almacenamiento?"
+options:
+  - { id: a, text: "Frecuente" }
+  - { id: b, text: "Archivo" }
+  - { id: c, text: "Esporádico" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Archivo tiene el coste de almacenamiento más bajo; los blobs deben rehidratarse, lo que puede tardar horas, antes de leerse."
+  wrong:
+    a: "Es para acceso frecuente."
+    c: "Tiene un coste de almacenamiento mayor que Archivo."
+    d: "Es el coste más alto."

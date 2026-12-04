@@ -1,0 +1,16 @@
+id: saa-q-0057
+exam: saa-c03
+lang: fr
+scenario: "Une base de données RDS de production doit basculer automatiquement si sa zone de disponibilité tombe en panne."
+question: "Que faut-il activer ?"
+options:
+  - { id: a, text: "Déploiement Multi-AZ" }
+  - { id: b, text: "Un réplica en lecture dans la même AZ" }
+  - { id: c, text: "Une taille d'instance plus grande" }
+  - { id: d, text: "Des instantanés manuels uniquement" }
+explanation:
+  correct: "Multi-AZ maintient une instance de secours dans une autre AZ avec basculement automatique."
+  wrong:
+    b: "Même domaine de défaillance."
+    c: "N'assure pas la résilience."
+    d: "Récupération lente."

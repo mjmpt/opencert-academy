@@ -1,0 +1,16 @@
+id: dva-q-0040
+exam: dva-c02
+lang: ja
+scenario: "Lambda関数が呼び出されるたびにGetSecretValueを呼び出しており、チームはレイテンシとコストの増加に気づいています。"
+question: "チームは何をすべきですか。"
+options:
+  - { id: a, text: "シークレットの値を環境変数に入れる" }
+  - { id: b, text: "AWS Parameters and Secrets Lambda Extensionか、SDKのキャッシュを使って、シークレットをキャッシュする" }
+  - { id: c, text: "メモリを増やす" }
+  - { id: d, text: "ローテーションの間隔を長くする" }
+explanation:
+  correct: "Lambdaの拡張機能またはSDKのキャッシュライブラリは、シークレットをメモリに保持して更新するため、ほとんどの呼び出しでAPIを呼び出す必要がありません。"
+  wrong:
+    a: "設定の中でシークレットが露出します。"
+    c: "APIの呼び出しはなくなりません。"
+    d: "呼び出しごとのAPI呼び出しは変わりません。"

@@ -1,0 +1,16 @@
+id: clf-q-0014
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司将图像处理任务从 EC2 迁移到 AWS Lambda。"
+question: "随着这一变更，哪项责任从公司转移到了 AWS？"
+options:
+  - { id: a, text: "决定函数拥有哪些 IAM 权限" }
+  - { id: b, text: "保护函数处理的客户图像" }
+  - { id: c, text: "编写安全的函数代码" }
+  - { id: d, text: "为代码运行的操作系统和运行时打补丁" }
+explanation:
+  correct: "使用 Lambda 时，AWS 负责管理服务器、操作系统和运行时补丁。客户则保留对代码、其权限以及数据的管理责任。"
+  wrong:
+    a: "IAM 权限始终由客户决定。"
+    b: "在每项服务中，客户数据始终是客户的责任。"
+    c: "在无服务器应用程序中，代码属于客户负责的部分。"

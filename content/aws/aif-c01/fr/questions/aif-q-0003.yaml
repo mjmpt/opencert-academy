@@ -1,0 +1,16 @@
+id: aif-q-0003
+exam: aif-c01
+lang: fr
+scenario: "Un modèle obtient un score de 99 % sur ses données d'entraînement, mais seulement 70 % sur de nouvelles données."
+question: "Quel est le problème le plus probable ?"
+options:
+  - { id: a, text: "Sous-apprentissage (underfitting)" }
+  - { id: b, text: "Dérive des données en production" }
+  - { id: c, text: "Une température trop basse" }
+  - { id: d, text: "Surapprentissage (overfitting)" }
+explanation:
+  correct: "Un écart important entre les performances sur les données d'entraînement et sur de nouvelles données signifie que le modèle a mémorisé le bruit des données d'entraînement : il s'agit de surapprentissage."
+  wrong:
+    a: "Le sous-apprentissage donne également de mauvais résultats sur les données d'entraînement."
+    b: "La dérive survient au fil du temps après le déploiement ; ici, l'écart apparaît immédiatement."
+    c: "La température s'applique à l'échantillonnage génératif."

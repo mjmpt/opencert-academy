@@ -1,0 +1,16 @@
+id: dva-q-0031
+exam: dva-c02
+lang: es
+scenario: "El portátil de un desarrollador tiene un perfil por defecto y un perfil llamado audit que asume un rol. Un script debe usar el rol audit."
+question: "¿Cómo debe seleccionarlo el script con la CLI de AWS?"
+options:
+  - { id: a, text: "Pasar --profile audit o definir AWS_PROFILE=audit" }
+  - { id: b, text: "Copiar las claves del rol en el perfil por defecto" }
+  - { id: c, text: "Definir AWS_REGION=audit" }
+  - { id: d, text: "Editar la política de confianza del rol para permitir el portátil" }
+explanation:
+  correct: "Los perfiles con nombre de la configuración de la CLI pueden usar role_arn y source_profile; --profile o AWS_PROFILE los seleccionan."
+  wrong:
+    b: "Los roles no tienen claves de larga duración."
+    c: "La Región no es un ajuste de credenciales."
+    d: "Las políticas de confianza nombran principales, no máquinas."

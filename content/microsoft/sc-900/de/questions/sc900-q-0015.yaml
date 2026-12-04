@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: de
+scenario: "Fünf Personen verfügen über dauerhafte Global Administrator-Rechte. Die Sicherheitsabteilung möchte, dass sie die Rolle nur bei Bedarf mit Genehmigung und zeitlicher Begrenzung aktivieren."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Nur Zugriffsüberprüfungen" }
+  - { id: c, text: "Self-Service-Passwortzurücksetzung" }
+  - { id: d, text: "Inhalts-Explorer" }
+explanation:
+  correct: "PIM bietet eine Just-in-Time-Aktivierung privilegierter Rollen mit Zeitbegrenzung und Genehmigung."
+  wrong:
+    b: "Überprüfungen prüfen den Zugriff regelmäßig; sie bieten keine Just-in-Time-Aktivierung."
+    c: "Nicht relevant."
+    d: "Ein Purview-Tool."

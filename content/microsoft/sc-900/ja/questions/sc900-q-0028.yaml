@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: ja
+scenario: "ファイアウォール、AWS、Microsoft 365、オンプレミスサーバーからのセキュリティデータを、相関分析とハンティングのために一か所に収集する必要があります。"
+question: "データを取り込むSentinelの機能はどれですか？"
+options:
+  - { id: a, text: "プレイブック" }
+  - { id: b, text: "ブック（Workbooks）" }
+  - { id: c, text: "データコネクタ" }
+  - { id: d, text: "保持ポリシー" }
+explanation:
+  correct: "データコネクタはMicrosoftおよびサードパーティのソースからSentinelにデータを取り込みます。"
+  wrong:
+    a: "インシデントに対応します。"
+    b: "データを可視化します。"
+    d: "Purviewのデータライフサイクルです。"

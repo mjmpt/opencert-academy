@@ -1,0 +1,16 @@
+id: az900-q-0144
+exam: az-900
+lang: it
+scenario: "Il reparto finanziario desidera suddividere la fattura di Azure per dipartimento."
+question: "Cosa deve essere applicato alle risorse?"
+options:
+  - { id: a, text: "Blocchi delle risorse" }
+  - { id: b, text: "Tag come Department=Sales" }
+  - { id: c, text: "Zone di disponibilità" }
+  - { id: d, text: "Endpoint privati" }
+explanation:
+  correct: "I tag sono coppie di nome e valore che l'analisi dei costi può utilizzare per raggruppare i dati."
+  wrong:
+    a: "Nessun effetto sui report."
+    c: "Resilienza."
+    d: "Networking."

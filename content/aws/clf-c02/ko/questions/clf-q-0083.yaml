@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: ko
+scenario: "한 스타트업은 운영 워크로드를 위해 AWS 엔지니어의 24시간 기술 지원이 필요하지만, 기술 계정 관리자(TAM)는 필요하지 않습니다. 현재 플랜 중 요구를 충족하는 가장 낮은 플랜을 원합니다."
+question: "어떤 지원 플랜을 선택해야 합니까?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "Business Support+는 AWS 엔지니어 접근을 포함한 24시간 기술 지원을 추가하는 현재 플랜입니다. 지정된 TAM은 Enterprise Support부터 제공됩니다."
+  wrong:
+    a: "Basic에는 기술 지원 케이스가 포함되지 않습니다."
+    c: "TAM이 포함되지만, 이 요구에는 필요한 것보다 많습니다."
+    d: "최상위 등급이며, 이 요구에는 필요한 것보다 훨씬 많습니다."

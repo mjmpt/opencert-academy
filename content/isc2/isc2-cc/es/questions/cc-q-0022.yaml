@@ -1,0 +1,16 @@
+id: cc-q-0022
+exam: isc2-cc
+lang: es
+scenario: "Alguien sin credencial sigue a un empleado a través de una puerta segura cargando cajas y pidiéndole que la sostenga abierta."
+question: "¿Cómo se llama esto?"
+options:
+  - { id: a, text: "Tailgating (seguimiento sin credencial)" }
+  - { id: b, text: "Vishing" }
+  - { id: c, text: "Smishing" }
+  - { id: d, text: "Suplantación (spoofing)" }
+explanation:
+  correct: "El tailgating (o piggybacking) consiste en seguir a una persona autorizada a través de una entrada controlada."
+  wrong:
+    b: "El vishing es phishing por voz."
+    c: "El smishing es phishing por mensaje de texto."
+    d: "La suplantación falsifica una dirección o una identidad en los datos."

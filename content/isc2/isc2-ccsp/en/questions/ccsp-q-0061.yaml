@@ -1,0 +1,31 @@
+id: ccsp-q-0061
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Data is encrypted at rest and in transit. A risk review notes the data is plaintext in memory while the VM processes it, and the host is run by the provider."
+question: "Which technology addresses data in use?"
+options:
+  - { id: a, text: "Confidential computing with hardware trusted execution environments" }
+  - { id: b, text: "TLS 1.3" }
+  - { id: c, text: "Disk encryption with provider-managed keys" }
+  - { id: d, text: "Object versioning" }
+answer: [a]
+explanation:
+  correct: "Trusted execution environments keep data encrypted in memory and isolated from the host operator."
+  wrong:
+    b: "Protects data in transit only."
+    c: "Protects data at rest only."
+    d: "Protects against deletion, not exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

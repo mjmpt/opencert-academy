@@ -1,0 +1,16 @@
+id: clf-q-0032
+exam: clf-c02
+lang: ko
+scenario: "한 게임 회사는 규모와 관계없이 한 자릿수 밀리초로 응답하고, 크기를 정할 서버가 없는 플레이어 세션용 데이터베이스가 필요합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon RDS for MySQL" }
+  - { id: b, text: "Amazon DynamoDB" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "Amazon Neptune" }
+explanation:
+  correct: "DynamoDB는 서버리스 NoSQL 키-값 및 문서 데이터베이스이며, 규모와 관계없이 한 자릿수 밀리초 성능을 제공합니다."
+  wrong:
+    a: "RDS는 관계형이며 인스턴스 크기를 정해야 합니다."
+    c: "Redshift는 분석을 위한 데이터 웨어하우스이며, 세션 조회용이 아닙니다."
+    d: "Neptune은 그래프 데이터베이스입니다."

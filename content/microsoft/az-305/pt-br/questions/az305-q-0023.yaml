@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: pt-br
+scenario: "Os logs são gravados uma vez, raramente são lidos depois de 30 dias e são excluídos após 7 anos."
+question: "Qual projeto equilibra o custo?"
+options:
+  - { id: a, text: "Camada quente para sempre" }
+  - { id: b, text: "Gerenciamento de ciclo de vida de blobs, movendo os dados para a camada cool e depois para cold ou archive, e excluindo após 7 anos" }
+  - { id: c, text: "Blobs em blocos Premium" }
+  - { id: d, text: "Azure Files Premium" }
+explanation:
+  correct: "As regras de ciclo de vida movem os blobs para camadas mais baratas conforme envelhecem e os excluem ao fim do período de retenção."
+  wrong:
+    a: "É a opção mais cara."
+    c: "Custo mais alto."
+    d: "Preço de compartilhamento de arquivos."

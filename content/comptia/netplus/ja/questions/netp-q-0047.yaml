@@ -1,0 +1,16 @@
+id: netp-q-0047
+exam: netplus
+lang: ja
+scenario: "スイッチ間の 2 本の 1 Gbps リンクを、冗長性を備えた 1 本の 2 Gbps リンクとして動作させる必要があります。"
+question: "どの技術が適していますか。"
+options:
+  - { id: a, text: "スパニングツリーのみ" }
+  - { id: b, text: "LACP によるリンクアグリゲーション" }
+  - { id: c, text: "VLAN トランキング" }
+  - { id: d, text: "ポートセキュリティ" }
+explanation:
+  correct: "LACP は複数の物理リンクを 1 つの論理リンクに束ね、帯域幅の拡大と冗長性を実現します。"
+  wrong:
+    a: "一方のリンクがブロックされてしまいます。"
+    c: "VLAN を伝送するものであり、リンクを束ねるものではありません。"
+    d: "MAC アドレス数を制限します。"

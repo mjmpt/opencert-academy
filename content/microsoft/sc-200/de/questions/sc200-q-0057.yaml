@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: de
+scenario: "Ein Hunter möchte während einer laufenden Untersuchung benachrichtigt werden, sobald neue Ereignisse zu einer Hunting-Abfrage passen, ohne eine Regel zu erstellen."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "Eine Übersichtsregel" }
+  - { id: c, text: "Eine Arbeitsmappe" }
+  - { id: d, text: "Ein KQL-Auftrag im Data Lake" }
+explanation:
+  correct: "Ein Livestream führt eine Hunting-Abfrage fortlaufend aus und benachrichtigt bei neuen Treffern während einer Untersuchung."
+  wrong:
+    b: "Fasst Daten nach einem Zeitplan zusammen."
+    c: "Visualisiert Daten."
+    d: "Stapelaufträge über den Lake."

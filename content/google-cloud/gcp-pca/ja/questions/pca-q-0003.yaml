@@ -1,0 +1,16 @@
+id: pca-q-0003
+exam: gcp-pca
+lang: ja
+scenario: "事業部門は、新しいプラットフォームが投資に見合うかどうかを知りたいと考えています。"
+question: "どの指標が最も直接的に答えますか。"
+options:
+  - { id: a, text: "便益と構築・運用のコストを比較する投資収益率" }
+  - { id: b, text: "CPU使用率" }
+  - { id: c, text: "VMの数" }
+  - { id: d, text: "コードの行数" }
+explanation:
+  correct: "ROIは事業上の便益と総投資を比較します。KPIは成果を追跡します。"
+  wrong:
+    b: "技術指標です。"
+    c: "価値を示すものではありません。"
+    d: "価値を示すものではありません。"

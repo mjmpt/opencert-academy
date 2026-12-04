@@ -1,0 +1,16 @@
+id: saa-q-0034
+exam: saa-c03
+lang: ja
+scenario: "ある本社は毎日数テラバイトをAWSへ送信しており、安定した帯域幅とレイテンシーを必要としています。転送中の暗号化も必要です。"
+question: "どの設計が適していますか。"
+options:
+  - { id: a, text: "AWS Direct Connectとその上で動作するSite-to-Site VPN" }
+  - { id: b, text: "インターネット経由のみのSite-to-Site VPN" }
+  - { id: c, text: "VPCピアリング" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Direct Connectは専用の安定した回線を提供し、その上でIPsec VPNを実行することで暗号化が追加されます。"
+  wrong:
+    b: "パフォーマンスがインターネットの状態に左右されます。"
+    c: "ピアリングはオンプレミス拠点ではなくVPC同士を接続します。"
+    d: "CloudFrontはユーザーへコンテンツを配信します。"

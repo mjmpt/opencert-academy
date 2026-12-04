@@ -1,0 +1,16 @@
+id: saa-q-0018
+exam: saa-c03
+lang: zh-hant
+scenario: "正式環境的 RDS 資料庫必須在可用區域發生故障時存活，具備自動故障轉移且不遺失任何資料。"
+question: "應該啟用什麼？"
+options:
+  - { id: a, text: "位於同一 AZ 中的唯讀複本" }
+  - { id: b, text: "僅使用自動備份" }
+  - { id: c, text: "RDS 多可用區域（Multi-AZ）部署" }
+  - { id: d, text: "規格更大的執行個體類別" }
+explanation:
+  correct: "Multi-AZ 會在另一個 AZ 中維護同步待命執行個體並自動進行故障轉移。"
+  wrong:
+    a: "位於同一 AZ 無法防止 AZ 故障。"
+    b: "從備份還原需要時間，且會遺失最近的資料。"
+    d: "提升規格無法增加備援能力。"

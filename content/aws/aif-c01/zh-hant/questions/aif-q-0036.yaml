@@ -1,0 +1,16 @@
+id: aif-q-0036
+exam: aif-c01
+lang: zh-hant
+scenario: "稽核人員向一家銀行索取 AWS 自身的 SOC 與 ISO 合規報告。"
+question: "銀行可以在哪裡下載這些報告？"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AWS Artifact 提供隨需取得 AWS 合規報告與協議的管道。"
+  wrong:
+    a: "CloudTrail 記錄銀行帳戶中的 API 呼叫。"
+    b: "Config 記錄資源設定。"
+    c: "Inspector 掃描弱點。"

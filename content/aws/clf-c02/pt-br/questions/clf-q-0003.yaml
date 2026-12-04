@@ -1,0 +1,21 @@
+id: clf-q-0003
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Um site de notícias adiciona servidores web automaticamente quando uma matéria viraliza
+  e os remove uma hora depois, quando o tráfego cai.
+question: >
+  Qual conceito de nuvem isso descreve?
+options:
+  - { id: a, text: "Alta disponibilidade" }
+  - { id: b, text: "Elasticidade" }
+  - { id: c, text: "Isolamento de falhas" }
+  - { id: d, text: "Soberania de dados" }
+explanation:
+  correct: >
+    Elasticidade significa que a capacidade cresce e diminui com a demanda automaticamente.
+    Na AWS isso costuma ser feito com o EC2 Auto Scaling.
+  wrong:
+    a: "Alta disponibilidade é continuar no ar quando um componente falha, não acompanhar a demanda."
+    c: "Isolamento de falhas limita o alcance de uma falha. Não adiciona servidores por causa do tráfego."
+    d: "Soberania de dados trata de onde os dados ficam guardados por lei."

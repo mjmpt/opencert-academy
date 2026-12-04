@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: it
+scenario: "Un'azienda usa un servizio di posta elettronica SaaS."
+question: "Quale responsabilità resta sempre a carico del cliente?"
+options:
+  - { id: a, text: "Sicurezza fisica dei data center" }
+  - { id: b, text: "Account, identità e dati conservati nel servizio" }
+  - { id: c, text: "Applicazione delle patch ai server di posta" }
+  - { id: d, text: "Controlli di rete nel data center del fornitore" }
+explanation:
+  correct: "Il cliente è sempre proprietario delle informazioni, dei dispositivi e delle identità."
+  wrong:
+    a: "Responsabilità del fornitore."
+    c: "Responsabilità del fornitore in un modello SaaS."
+    d: "Responsabilità del fornitore."

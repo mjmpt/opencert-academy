@@ -1,0 +1,16 @@
+id: cc-q-0048
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名调查员复制了嫌疑笔记本电脑的磁盘，并在每一步都记录了由谁经手、何时以及如何处理该副本。"
+question: "这份记录称为什么？"
+options:
+  - { id: a, text: "风险登记册" }
+  - { id: b, text: "变更日志" }
+  - { id: c, text: "业务影响分析" }
+  - { id: d, text: "监管链（Chain of custody）" }
+explanation:
+  correct: "监管链详细记录证据的经手与流转过程，使其在后续（包括法庭审理中）具有可信度。"
+  wrong:
+    a: "风险登记册用于跟踪风险。"
+    b: "变更日志用于记录系统变更。"
+    c: "业务影响分析用于对关键业务流程进行优先级排序。"

@@ -1,0 +1,16 @@
+id: ace-q-0053
+exam: gcp-ace
+lang: pt-br
+scenario: "Vários projetos de serviço precisam usar sub-redes que uma equipe central de rede gerencia."
+question: "Qual desenho se encaixa?"
+options:
+  - { id: a, text: "Peering de VPC entre todos os projetos" }
+  - { id: b, text: "VPC compartilhada com um projeto host e projetos de serviço vinculados" }
+  - { id: c, text: "Um único projeto para tudo" }
+  - { id: d, text: "Cloud VPN entre projetos" }
+explanation:
+  correct: "A VPC compartilhada permite que um projeto host compartilhe sub-redes com projetos de serviço."
+  wrong:
+    a: "Gestão descentralizada."
+    c: "Perde a separação."
+    d: "Desnecessário dentro do Google Cloud."

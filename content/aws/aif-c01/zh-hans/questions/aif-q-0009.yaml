@@ -1,0 +1,16 @@
+id: aif-q-0009
+exam: aif-c01
+lang: zh-hans
+scenario: "由于新产品发布后客户行为发生变化，一个模型的预测在六个月内逐渐变差。"
+question: "哪项 MLOps 实践可以解决此问题？"
+options:
+  - { id: a, text: "增大模型规模" }
+  - { id: b, text: "降低推理成本" }
+  - { id: c, text: "监控数据漂移并在出现漂移时重新训练" }
+  - { id: d, text: "删除旧的训练数据" }
+explanation:
+  correct: "MLOps 包括生产环境监控（例如 SageMaker Model Monitor）以及在数据或质量发生漂移时重新训练。"
+  wrong:
+    a: "增大模型规模无法跟踪不断变化的数据。"
+    b: "成本不是这里的问题所在。"
+    d: "仅删除旧数据无法检测或修复漂移。"

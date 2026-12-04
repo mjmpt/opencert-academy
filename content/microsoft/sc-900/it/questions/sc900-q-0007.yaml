@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: it
+scenario: "Una web app di Azure deve leggere segreti da Key Vault senza memorizzare alcuna credenziale nel codice o nella configurazione."
+question: "Quale identità dovrebbe usare?"
+options:
+  - { id: a, text: "Un'identità gestita" }
+  - { id: b, text: "Un utente ospite" }
+  - { id: c, text: "Un account amministratore condiviso" }
+  - { id: d, text: "Un'identità di dispositivo" }
+explanation:
+  correct: "Le identità gestite sono identità dei carichi di lavoro gestite da Azure; l'app ottiene i token senza memorizzare segreti."
+  wrong:
+    b: "Serve per le persone esterne."
+    c: "Non sicuro e non destinato alle app."
+    d: "Serve per i dispositivi."

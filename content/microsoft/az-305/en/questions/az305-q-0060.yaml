@@ -1,0 +1,31 @@
+id: az305-q-0060
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal TCP cache tier in one region needs traffic spread across zone-redundant instances with very low latency."
+question: "Which service fits?"
+options:
+  - { id: a, text: "An internal Standard Azure Load Balancer" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+answer: [a]
+explanation:
+  correct: "An internal Standard Load Balancer distributes TCP traffic within a region and supports zone redundancy."
+  wrong:
+    b: "Global HTTP service."
+    c: "DNS routing."
+    d: "API gateway for HTTP."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+    title: "What is Azure Load Balancer? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

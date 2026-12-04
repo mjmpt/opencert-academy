@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: zh-hans
+scenario: "针对高风险管理员操作的 Sentinel 检测必须在事件发生后约一分钟内触发。"
+question: "哪种分析规则类型最合适？"
+options:
+  - { id: a, text: "近实时 (NRT) 规则" }
+  - { id: b, text: "每日运行的计划规则" }
+  - { id: c, text: "仅使用 Fusion" }
+  - { id: d, text: "Microsoft 安全事件创建规则" }
+explanation:
+  correct: "NRT 规则每分钟基于最新数据运行一次，提供最快的自定义检测。"
+  wrong:
+    b: "速度太慢。"
+    c: "用于关联多阶段攻击，并非自定义的分钟级规则。"
+    d: "用于根据其他 Microsoft 产品的警报创建事件。"

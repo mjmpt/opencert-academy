@@ -1,0 +1,31 @@
+id: cbr-q-0066
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every Tuesday the security team's own vulnerability scanner triggers 200 IPS alerts for exploit attempts against internal servers."
+question: "How are these alerts best described?"
+options:
+  - { id: a, text: "False negatives" }
+  - { id: b, text: "Successful attacks" }
+  - { id: c, text: "Benign: the rule matched correctly, but the activity is authorized" }
+  - { id: d, text: "True negatives" }
+answer: [c]
+explanation:
+  correct: "The activity matched the rules, but it is approved scanning with no harmful intent. Many SOCs record this as benign and tune or schedule exceptions."
+  wrong:
+    a: "Alerts were raised."
+    b: "The scanner is authorized."
+    d: "Alerts were raised."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["false positive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

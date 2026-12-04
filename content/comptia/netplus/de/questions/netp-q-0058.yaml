@@ -1,0 +1,16 @@
+id: netp-q-0058
+exam: netplus
+lang: de
+scenario: "Ein Gebäude verfügt über einen Hauptraum mit Core-Switches und kleinere Verteilerschränke auf jeder Etage."
+question: "Wie werden die Verteilerschränke auf den Etagen bezeichnet?"
+options:
+  - { id: a, text: "MDF" }
+  - { id: b, text: "IDF" }
+  - { id: c, text: "Demarc" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "Intermediate Distribution Frames (IDFs) versorgen einzelne Etagen und sind mit dem MDF verbunden."
+  wrong:
+    a: "Der Hauptverteiler (Main Distribution Frame)."
+    c: "Übergabepunkt des Providers."
+    d: "Speichernetzwerk."

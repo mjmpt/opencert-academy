@@ -1,0 +1,16 @@
+id: ccna-q-0097
+exam: ccna-v2
+lang: ja
+scenario: "無線チームは 802.1X に RADIUS を使っています。スイッチと RADIUS サーバーの間にあるファイアウォールで、そのトラフィックを許可する必要があります。"
+question: "RADIUS の認証とアカウンティングに標準的に使われるポートはどれですか？"
+options:
+  - { id: a, text: "TCP 49" }
+  - { id: b, text: "UDP 1812 と UDP 1813" }
+  - { id: c, text: "TCP 22" }
+  - { id: d, text: "UDP 161 と 162" }
+explanation:
+  correct: "RADIUS は、認証に UDP 1812、アカウンティングに 1813 を使います。古い一部のシステムでは 1645 と 1646 を使います。"
+  wrong:
+    a: "それは TACACS+ のポートです。"
+    c: "SSH のポートです。"
+    d: "SNMP のポートです。"

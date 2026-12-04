@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: zh-hans
+scenario: "一家医疗保健公司必须每季度向其审计人员展示数十项控制措施的证据。目前员工需要手动收集截图。"
+question: "哪项服务可以持续收集证据并将其映射到合规框架？"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager 自动化证据收集过程，并按框架控制项对证据进行组织以供审计。"
+  wrong:
+    b: "Artifact 提供的是 AWS 自身的报告，而不是有关您自己控制措施的证据。"
+    c: "Inspector 用于发现软件漏洞。"
+    d: "Trusted Advisor 提供最佳实践建议，而不是审计证据。"

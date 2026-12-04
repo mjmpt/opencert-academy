@@ -1,0 +1,36 @@
+id: clf-q-0009
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A team wants continuous replication of on-premises servers to AWS so it can test
+  them on EC2 before a final cutover weekend.
+question: >
+  Which AWS service fits this need?
+options:
+  - { id: a, text: "AWS Transform MGN (formerly AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+answer: [a]
+explanation:
+  correct: >
+    AWS Transform MGN replicates source servers continuously, lets you
+    launch test instances, then performs the cutover. It is the main rehost tool.
+  wrong:
+    b: AWS DMS moves databases, not whole servers.
+    c: S3 File Gateway gives on-premises access to S3 as a file share.
+    d: AWS Backup protects AWS resources. It does not migrate servers.
+sources:
+  - url: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html
+    title: What is AWS Transform MGN? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["continuous block-level replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

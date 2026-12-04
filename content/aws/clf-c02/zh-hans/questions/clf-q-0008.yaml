@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: zh-hans
+scenario: "在制定云采用计划期间，一家公司担心其运维人员缺乏云技能，且工作职责将发生变化。"
+question: "AWS Cloud Adoption Framework (AWS CAF) 的哪个视角涵盖了这一关切？"
+options:
+  - { id: a, text: "Governance（治理）" }
+  - { id: b, text: "People（人员）" }
+  - { id: c, text: "Platform（平台）" }
+  - { id: d, text: "Operations（运营）" }
+explanation:
+  correct: "People（人员）视角涵盖培训、新角色、组织变革以及企业文化。"
+  wrong:
+    a: "Governance 视角涵盖投资组合、预算、风险和合规性。"
+    c: "Platform 视角涵盖技术基础架构，例如着陆区和网络。"
+    d: "Operations 视角涵盖服务的运行与支持方式，而不是员工技能和角色。"

@@ -1,0 +1,16 @@
+id: dva-q-0008
+exam: dva-c02
+lang: pt-br
+scenario: "Registros de cliques de milhares de dispositivos precisam ser processados em ordem por dispositivo, com várias aplicações consumidoras lendo os mesmos dados e possibilidade de reprocessamento por 24 horas."
+question: "Qual serviço se encaixa melhor?"
+options:
+  - { id: a, text: "Fila padrão do Amazon SQS" }
+  - { id: b, text: "Amazon Kinesis Data Streams com o ID do dispositivo como chave de partição" }
+  - { id: c, text: "Tópico padrão do Amazon SNS" }
+  - { id: d, text: "Notificações de eventos do Amazon S3" }
+explanation:
+  correct: "O Kinesis mantém os registros ordenados por shard (pela chave de partição), guarda-os para reprocessamento e permite que vários consumidores leiam o mesmo stream."
+  wrong:
+    a: "Não garante ordem, e cada mensagem vai para um único consumidor."
+    c: "Sem ordem nem reprocessamento."
+    d: "Eventos por objeto, não streams ordenados."

@@ -1,0 +1,16 @@
+id: ccsp-q-0007
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Aufsichtsbehörde fragt, wo die Daten einer Person gespeichert sind. Kopien liegen in einer Datenbank, einem Data Lake, Backups, Protokollen und einem Partnersystem."
+question: "Was hätte das Unternehmen pflegen sollen?"
+options:
+  - { id: a, text: "Eine Datenflusskarte, die alle Kopien und beteiligten Parteien abdeckt" }
+  - { id: b, text: "Nur eine Liste der Datenbankserver" }
+  - { id: c, text: "Ein Firewall-Regelwerk" }
+  - { id: d, text: "Eine Passwortrichtlinie" }
+explanation:
+  correct: "Datenflusskarten erfassen Quellen, Ziele, Kopien und Parteien."
+  wrong:
+    b: "Übersieht Kopien."
+    c: "Kein Dateninventar."
+    d: "Nicht zutreffend."

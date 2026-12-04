@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: zh-hans
+scenario: "旧项目归档几乎从不被读取，公司可以接受等待数小时后再取回这些归档。"
+question: "哪个 Blob 访问层的存储成本最低？"
+options:
+  - { id: a, text: "热" }
+  - { id: b, text: "归档" }
+  - { id: c, text: "冷" }
+  - { id: d, text: "高级" }
+explanation:
+  correct: "归档层的存储成本最低；在读取之前，Blob 必须重新水合，这可能需要数小时。"
+  wrong:
+    a: "适用于频繁访问。"
+    c: "存储成本高于归档层。"
+    d: "成本最高。"

@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: de
+scenario: "Ein Unternehmen möchte MFA nur dann verlangen, wenn sich Benutzende von außerhalb des Büronetzwerks anmelden, und den Zugriff auf eine Gehaltsabrechnungs-App von nicht konformen Geräten blockieren."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Sicherheitsstandards (Security Defaults)" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+explanation:
+  correct: "Richtlinien für bedingten Zugriff nutzen Signale wie Standort, Gerätekonformität und Anwendung, um über Gewährung oder Blockierung zu entscheiden, einschließlich Anforderungen wie MFA."
+  wrong:
+    a: "Wenden eine einheitliche Basislinie an; sie können Standorte und Apps nicht auf diese Weise gezielt ansprechen."
+    c: "Filtert Netzwerkverkehr."
+    d: "Steuert die Passwortstärke."

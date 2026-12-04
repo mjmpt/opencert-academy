@@ -1,0 +1,46 @@
+id: az900-q-0041
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  An architect designs disaster recovery for an app in a European Azure region.
+  She wants the secondary copy in a region that Azure links to the primary one,
+  so that planned platform updates are not applied to both regions at the same
+  time.
+question: >
+  Which Azure concept is she using?
+options:
+  - { id: a, text: "Region pairs" }
+  - { id: b, text: "Availability sets" }
+  - { id: c, text: "Sovereign regions" }
+  - { id: d, text: "Management groups" }
+answer: [a]
+explanation:
+  correct: >
+    Many Azure regions are paired with another region in the same geography.
+    Planned updates roll out to one region of a pair at a time, and some services
+    use the pair for replication and recovery.
+  wrong:
+    b: Availability sets spread VMs inside one datacenter. They do not link two regions.
+    c: Sovereign regions are isolated Azure instances for specific compliance needs, such as government use.
+    d: Management groups organize subscriptions for governance. They have nothing to do with physical regions.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/reliability/cross-region-replication-azure
+    title: Azure region pairs and nonpaired regions (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["paired"]
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure
+    title: "Describe Azure physical infrastructure (Microsoft Learn training unit)"
+    checked: 2026-11-21
+    expect: ["one region at a time"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

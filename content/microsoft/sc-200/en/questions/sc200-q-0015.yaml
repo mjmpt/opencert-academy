@@ -1,0 +1,31 @@
+id: sc200-q-0015
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An MSSP manages Sentinel for several customers in separate tenants and wants analysts to work from one place."
+question: "What is the recommended approach?"
+options:
+  - { id: a, text: "Use Azure Lighthouse with workspaces kept in each customer tenant" }
+  - { id: b, text: "Copy all customer logs into one MSSP workspace" }
+  - { id: c, text: "Give analysts guest Owner accounts in every tenant" }
+  - { id: d, text: "Use one shared password for all tenants" }
+answer: [a]
+explanation:
+  correct: "Azure Lighthouse delegates access to customer workspaces so analysts can manage them from the MSSP tenant without moving data."
+  wrong:
+    b: "Moves customer data out of their tenant and raises cost and privacy issues."
+    c: "Excessive privileges."
+    d: "Insecure."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/lighthouse/how-to/manage-sentinel-workspaces
+    title: "Manage Microsoft Sentinel workspaces at scale (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["lighthouse"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

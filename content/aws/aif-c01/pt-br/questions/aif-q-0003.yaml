@@ -1,0 +1,16 @@
+id: aif-q-0003
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo marca 99% nos dados de treino, mas só 70% em dados novos."
+question: "Qual é o problema mais provável?"
+options:
+  - { id: a, text: "Underfitting" }
+  - { id: b, text: "Desvio de dados (drift) em produção" }
+  - { id: c, text: "Temperatura baixa demais" }
+  - { id: d, text: "Overfitting" }
+explanation:
+  correct: "Uma grande diferença entre o desempenho no treino e em dados novos significa que o modelo decorou o ruído dos dados de treino: overfitting."
+  wrong:
+    a: "O underfitting também tem desempenho ruim nos dados de treino."
+    b: "O drift acontece com o tempo, depois da implantação; essa diferença aparece logo."
+    c: "A temperatura se aplica à amostragem generativa."

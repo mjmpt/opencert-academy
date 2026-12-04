@@ -1,0 +1,31 @@
+id: aplus-q-0027
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new SOHO router is being installed."
+question: "Which should be done first?"
+options:
+  - { id: a, text: "Change the default admin password and update firmware" }
+  - { id: b, text: "Enable remote administration from the WAN" }
+  - { id: c, text: "Enable WPS for easy pairing" }
+  - { id: d, text: "Leave the default SSID" }
+answer: [a]
+explanation:
+  correct: "Default credentials and old firmware are the main early risks."
+  wrong:
+    b: "Exposes the admin page."
+    c: "Weak PIN method."
+    d: "Reveals the router model."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security, WPA3 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

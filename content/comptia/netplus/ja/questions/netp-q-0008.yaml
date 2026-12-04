@@ -1,0 +1,16 @@
+id: netp-q-0008
+exam: netplus
+lang: ja
+scenario: "同じリンク上で大容量のダウンロードを実行すると、音声通話が途切れます。"
+question: "最も有効なネットワーク機能はどれですか。"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "DSCP マーキングと優先キューイングによる QoS (Quality of Service)" }
+  - { id: c, text: "コンテンツデリバリーネットワーク (CDN)" }
+  - { id: d, text: "ポートミラーリング" }
+explanation:
+  correct: "QoS はリアルタイムトラフィックにマークを付けて優先処理するため、バルクデータの後ろで遅延するのを防ぎます。"
+  wrong:
+    a: "時刻同期を行う機能です。"
+    c: "Web コンテンツの配信を高速化しますが、リンク上の音声を優先するわけではありません。"
+    d: "分析のためにトラフィックを複製します。"

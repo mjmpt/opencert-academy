@@ -1,0 +1,31 @@
+id: az900-q-0094
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainer describes the smallest physical building block of Azure."
+question: "What is it?"
+options:
+  - { id: a, text: "A region pair" }
+  - { id: b, text: "A geography" }
+  - { id: c, text: "A management group" }
+  - { id: d, text: "A datacenter with racks of servers, power, cooling and networking" }
+answer: [d]
+explanation:
+  correct: "Azure is built from datacenters, which are grouped into availability zones and regions."
+  wrong:
+    a: "Made of two regions."
+    b: "Contains regions."
+    c: "A logical container."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure
+    title: "Describe Azure physical infrastructure (Microsoft Learn training unit)"
+    checked: 2026-11-24
+    expect: ["one region at a time"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

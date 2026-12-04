@@ -1,0 +1,16 @@
+id: ace-q-0013
+exam: gcp-ace
+lang: pt-br
+scenario: "Um sistema de pagamentos precisa de um banco relacional com consistência forte entre regiões de vários continentes e escala horizontal."
+question: "Qual produto se encaixa?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "O Spanner é um banco relacional distribuído globalmente, com consistência forte e escala horizontal."
+  wrong:
+    b: "O Cloud SQL é regional e escala verticalmente."
+    c: "Não é relacional."
+    d: "É um banco de documentos."

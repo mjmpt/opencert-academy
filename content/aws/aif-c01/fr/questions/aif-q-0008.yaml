@@ -1,0 +1,16 @@
+id: aif-q-0008
+exam: aif-c01
+lang: fr
+scenario: "Un modèle de détection de fraude affiche une exactitude (accuracy) de 98 %. La fraude ne représente que 2 % des transactions, et les enquêteurs constatent que le modèle manque la plupart des fraudes."
+question: "Quelle métrique l'équipe doit-elle examiner pour voir quelle part des fraudes réelles le modèle détecte ?"
+options:
+  - { id: a, text: "Exactitude (accuracy)" }
+  - { id: b, text: "Rappel (recall)" }
+  - { id: c, text: "Perte d'entraînement (training loss)" }
+  - { id: d, text: "Latence" }
+explanation:
+  correct: "Le rappel (recall) correspond à la part des cas positifs réels détectés par le modèle. Sur des données déséquilibrées, l'exactitude peut être élevée alors que le rappel est faible."
+  wrong:
+    a: "L'exactitude est artificiellement gonflée par le grand nombre de transactions légitimes."
+    c: "Cela mesure l'ajustement pendant l'entraînement, pas la détection en utilisation."
+    d: "La latence mesure la rapidité, pas la détection."

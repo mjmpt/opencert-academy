@@ -1,0 +1,31 @@
+id: cissp-q-0109
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.13]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company is starting business continuity planning."
+question: "Which analysis sets recovery priorities for business processes?"
+options:
+  - { id: a, text: "Penetration test" }
+  - { id: b, text: "Business impact analysis" }
+  - { id: c, text: "Code review" }
+  - { id: d, text: "Vulnerability scan" }
+answer: [b]
+explanation:
+  correct: "The BIA identifies critical processes, dependencies and time limits."
+  wrong:
+    a: "Tests security controls."
+    c: "Tests software."
+    d: "Finds technical flaws."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+    title: "Business impact analysis (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["business impact analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

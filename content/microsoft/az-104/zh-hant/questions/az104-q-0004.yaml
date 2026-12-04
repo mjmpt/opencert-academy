@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: zh-hant
+scenario: "使用者必須能自行重設密碼，而混合式使用者的新密碼也必須同步套用到內部部署環境。"
+question: "除了 SSPR 之外，還必須啟用什麼？"
+options:
+  - { id: a, text: "條件式存取" }
+  - { id: b, text: "以群組為基礎的授權" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Entra Connect 中的密碼回寫" }
+explanation:
+  correct: "密碼回寫會把在雲端變更的密碼，回寫到內部部署的 AD。"
+  wrong:
+    a: "用於控制登入條件。"
+    b: "用於指派授權。"
+    c: "用於遠端存取 VM。"

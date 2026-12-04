@@ -1,0 +1,16 @@
+id: cissp-q-0156
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名访客没有刷卡，直接跟随一名员工通过了工作证门。"
+question: "哪种控制措施最能阻止这种情况？"
+options:
+  - { id: a, text: "闭路电视录像" }
+  - { id: b, text: "门禁前厅或旋转门，每刷一张工作证只允许一人通过" }
+  - { id: c, text: "更长的密码" }
+  - { id: d, text: "带照片的访客证" }
+explanation:
+  correct: "门禁前厅和旋转门以物理方式确保每次身份验证只允许一人通过。"
+  wrong:
+    a: "它能够检测，但无法阻止。"
+    c: "这是逻辑控制。"
+    d: "它有助于识别身份，但无法阻止尾随。"

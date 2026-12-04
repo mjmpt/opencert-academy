@@ -1,0 +1,31 @@
+id: cbr-q-0042
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host sends ICMP echo requests every second to an external address, each with a 1,200-byte payload of random-looking data. Normal pings carry small fixed patterns."
+question: "What is the likely purpose?"
+options:
+  - { id: a, text: "Tunneling data or commands inside ICMP" }
+  - { id: b, text: "Measuring latency for a monitoring tool" }
+  - { id: c, text: "A DNS cache poisoning attempt" }
+  - { id: d, text: "Path MTU discovery" }
+answer: [a]
+explanation:
+  correct: "Large, varying ICMP payloads in a steady stream are a sign of ICMP tunneling."
+  wrong:
+    b: "Monitoring pings do not need large random payloads."
+    c: "DNS is not involved."
+    d: "That uses a few probes, not a constant random stream."
+sources:
+  - url: https://attack.mitre.org/techniques/T1572/
+    title: "Protocol Tunneling, technique T1572 (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["protocol tunneling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

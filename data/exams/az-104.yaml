@@ -1,0 +1,175 @@
+# Microsoft Azure Administrator, exam AZ-104. Facts read on Microsoft Learn on 2026-11-23 (skills as of 2026-04-17; replaced the 2023-10-26 outline)
+# (certification page and study guide; the study guide page was last updated 2026-10-30 and
+# still lists "skills measured as of October 26, 2023" as the current version).
+# Skills copied from the study guide (Microsoft Learn, CC BY 4.0).
+checked: 2026-11-23
+
+exams:
+  - id: az-104
+    vendor: Microsoft
+    name: "Microsoft Certified: Azure Administrator Associate"
+    code: AZ-104
+    version: "skills measured as of 2026-04-17"
+    target_for_content: true
+    exam_languages: [en, zh-Hans, ko, ja, fr, es, de, pt-BR, zh-Hant, it]
+    language_notes: "Localized versions are updated about eight weeks after the English version. Candidates can request 30 extra minutes if their language is not offered."
+    question_count: not stated
+    duration_minutes: 100
+    passing_score: "700"
+    aliases: ["Azure Administrator", "Azure Administrator Associate", "AZ104"]
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; associate exams usually have 40 to 60 questions." }
+    price_usd: "not stated (based on the country or region where the exam is proctored)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104
+    skills_checked: 2026-11-23
+    domains:
+      - id: az104-1
+        name: Manage Azure identities and governance
+        weight: "20-25%"
+        objectives:
+          - id: az104-1.1
+            name: Manage Microsoft Entra users and groups
+            skills:
+              - { id: az104-1.1.1, name: Create users and groups }
+              - { id: az104-1.1.2, name: Manage user and group properties }
+              - { id: az104-1.1.3, name: Manage licenses in Microsoft Entra ID }
+              - { id: az104-1.1.4, name: Manage external users }
+              - { id: az104-1.1.5, name: Configure self-service password reset (SSPR) }
+          - id: az104-1.2
+            name: Manage access to Azure resources
+            skills:
+              - { id: az104-1.2.1, name: Manage built-in Azure roles }
+              - { id: az104-1.2.2, name: Assign roles at different scopes }
+              - { id: az104-1.2.3, name: Interpret access assignments }
+          - id: az104-1.3
+            name: Manage Azure subscriptions and governance
+            skills:
+              - { id: az104-1.3.1, name: Implement and manage Azure Policy }
+              - { id: az104-1.3.2, name: Configure resource locks }
+              - { id: az104-1.3.3, name: Apply and manage tags on resources }
+              - { id: az104-1.3.4, name: Manage resource groups }
+              - { id: az104-1.3.5, name: Manage subscriptions }
+              - { id: az104-1.3.6, name: "Manage costs by using alerts, budgets, and Azure Advisor recommendations" }
+              - { id: az104-1.3.7, name: Configure management groups }
+      - id: az104-2
+        name: Implement and manage storage
+        weight: "15-20%"
+        objectives:
+          - id: az104-2.1
+            name: Configure access to storage
+            skills:
+              - { id: az104-2.1.1, name: Configure Azure Storage firewalls and virtual networks }
+              - { id: az104-2.1.2, name: Create and use shared access signature (SAS) tokens }
+              - { id: az104-2.1.3, name: Configure stored access policies }
+              - { id: az104-2.1.4, name: Manage access keys }
+              - { id: az104-2.1.5, name: Configure identity-based access for Azure Files }
+          - id: az104-2.2
+            name: Configure and manage storage accounts
+            skills:
+              - { id: az104-2.2.1, name: Create and configure storage accounts }
+              - { id: az104-2.2.2, name: Configure Azure Storage redundancy }
+              - { id: az104-2.2.3, name: Configure object replication }
+              - { id: az104-2.2.4, name: Configure storage account encryption }
+              - { id: az104-2.2.5, name: Manage data by using Azure Storage Explorer and AzCopy }
+          - id: az104-2.3
+            name: Configure Azure Files and Azure Blob Storage
+            skills:
+              - { id: az104-2.3.1, name: Create and configure a file share in Azure Files }
+              - { id: az104-2.3.2, name: Create and configure a container in Azure Blob Storage }
+              - { id: az104-2.3.3, name: Configure storage tiers }
+              - { id: az104-2.3.4, name: Configure soft delete for blobs and containers }
+              - { id: az104-2.3.7, name: Configure snapshots and soft delete for Azure Files }
+              - { id: az104-2.3.5, name: Configure blob lifecycle management }
+              - { id: az104-2.3.6, name: Configure blob versioning }
+      - id: az104-3
+        name: Deploy and manage Azure compute resources
+        weight: "20-25%"
+        objectives:
+          - id: az104-3.1
+            name: Automate deployment of resources by using Azure Resource Manager (ARM) templates or Bicep files
+            skills:
+              - { id: az104-3.1.1, name: Interpret an Azure Resource Manager template or a Bicep file }
+              - { id: az104-3.1.2, name: Modify an existing Azure Resource Manager template }
+              - { id: az104-3.1.3, name: Modify an existing Bicep file }
+              - { id: az104-3.1.4, name: Deploy resources by using an Azure Resource Manager template or a Bicep file }
+              - { id: az104-3.1.5, name: Export a deployment as an Azure Resource Manager template or convert an Azure Resource Manager template to a Bicep file }
+          - id: az104-3.2
+            name: Create and configure virtual machines
+            skills:
+              - { id: az104-3.2.1, name: Create a virtual machine }
+              - { id: az104-3.2.2, name: Configure encryption at host for Azure virtual machines }
+              - { id: az104-3.2.3, name: "Move a virtual machine to another resource group, subscription, or region" }
+              - { id: az104-3.2.4, name: Manage virtual machine sizes }
+              - { id: az104-3.2.5, name: Manage virtual machine disks }
+              - { id: az104-3.2.6, name: Deploy virtual machines to availability zones and availability sets }
+              - { id: az104-3.2.7, name: Deploy and configure an Azure Virtual Machine Scale Sets }
+          - id: az104-3.3
+            name: Provision and manage containers in the Azure portal
+            skills:
+              - { id: az104-3.3.1, name: Create and manage an Azure Container Registry }
+              - { id: az104-3.3.2, name: Provision a container by using Azure Container Instances }
+              - { id: az104-3.3.3, name: Provision a container by using Azure Container Apps }
+              - { id: az104-3.3.4, name: "Manage sizing and scaling for containers, including Azure Container Instances and Azure Container Apps" }
+          - id: az104-3.4
+            name: Create and configure Azure App Service
+            skills:
+              - { id: az104-3.4.1, name: Provision an App Service plan }
+              - { id: az104-3.4.2, name: Configure scaling for an App Service plan }
+              - { id: az104-3.4.3, name: Create an App Service }
+              - { id: az104-3.4.4, name: Configure certificates and Transport Layer Security (TLS) for an App Service }
+              - { id: az104-3.4.5, name: Map an existing custom DNS name to an App Service }
+              - { id: az104-3.4.6, name: Configure backup for an App Service }
+              - { id: az104-3.4.7, name: Configure networking settings for an App Service }
+              - { id: az104-3.4.8, name: Configure deployment slots for an App Service }
+      - id: az104-4
+        name: Implement and manage virtual networking
+        weight: "15-20%"
+        objectives:
+          - id: az104-4.1
+            name: Configure and manage virtual networks in Azure
+            skills:
+              - { id: az104-4.1.1, name: Create and configure virtual networks and subnets }
+              - { id: az104-4.1.2, name: Create and configure virtual network peering }
+              - { id: az104-4.1.3, name: Configure public IP addresses }
+              - { id: az104-4.1.4, name: Configure user-defined routes }
+              - { id: az104-4.1.5, name: Troubleshoot network connectivity }
+          - id: az104-4.2
+            name: Configure secure access to virtual networks
+            skills:
+              - { id: az104-4.2.1, name: Create and configure network security groups (NSGs) and application security groups }
+              - { id: az104-4.2.2, name: Evaluate effective security rules in NSGs }
+              - { id: az104-4.2.3, name: Implement Azure Bastion }
+              - { id: az104-4.2.4, name: Configure service endpoints for Azure platform as a service (PaaS) }
+              - { id: az104-4.2.5, name: Configure private endpoints for Azure PaaS }
+          - id: az104-4.3
+            name: Configure name resolution and load balancing
+            skills:
+              - { id: az104-4.3.1, name: Configure Azure DNS }
+              - { id: az104-4.3.2, name: Configure an internal or public load balancer }
+              - { id: az104-4.3.3, name: Troubleshoot load balancing }
+      - id: az104-5
+        name: Monitor and maintain Azure resources
+        weight: "10-15%"
+        objectives:
+          - id: az104-5.1
+            name: Monitor resources in Azure
+            skills:
+              - { id: az104-5.1.1, name: Interpret metrics in Azure Monitor }
+              - { id: az104-5.1.2, name: Configure log settings in Azure Monitor }
+              - { id: az104-5.1.3, name: Query and analyze logs in Azure Monitor }
+              - { id: az104-5.1.4, name: "Set up alert rules, action groups, and alert processing rules in Azure Monitor" }
+              - { id: az104-5.1.5, name: "Configure and interpret monitoring of virtual machines, storage accounts, and networks by using Azure Monitor Insights" }
+              - { id: az104-5.1.6, name: Use Azure Network Watcher and Connection monitor }
+          - id: az104-5.2
+            name: Implement backup and recovery
+            skills:
+              - { id: az104-5.2.1, name: Create a Recovery Services vault }
+              - { id: az104-5.2.2, name: Create an Azure Backup vault }
+              - { id: az104-5.2.3, name: Create and configure a backup policy }
+              - { id: az104-5.2.4, name: Perform backup and restore operations by using Azure Backup }
+              - { id: az104-5.2.5, name: Configure Azure Site Recovery for Azure resources }
+              - { id: az104-5.2.6, name: Perform a failover to a secondary region by using Site Recovery }
+              - { id: az104-5.2.7, name: Configure and interpret reports and alerts for backups }

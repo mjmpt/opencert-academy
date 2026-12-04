@@ -1,0 +1,31 @@
+id: jn-q-0009
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants a change to be reverted automatically if they lose access after committing."
+question: "Which command fits?"
+options:
+  - { id: a, text: "commit check" }
+  - { id: b, text: "commit confirmed" }
+  - { id: c, text: "commit and-quit" }
+  - { id: d, text: "rollback 0" }
+answer: [b]
+explanation:
+  correct: "commit confirmed activates the change and rolls back automatically unless it is confirmed with another commit."
+  wrong:
+    a: "It only validates syntax."
+    c: "It commits and exits configuration mode."
+    d: "That loads the active configuration into the candidate."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html
+    title: "Commit a configuration (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["commit confirmed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

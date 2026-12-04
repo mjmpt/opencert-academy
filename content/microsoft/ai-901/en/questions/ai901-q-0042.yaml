@@ -1,0 +1,31 @@
+id: ai901-q-0042
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Reviews say \"The room was lovely but breakfast was cold.\" The hotel wants sentiment for room and breakfast separately."
+question: "Which technique fits?"
+options:
+  - { id: a, text: "Language detection" }
+  - { id: b, text: "Key phrase extraction only" }
+  - { id: c, text: "Opinion mining (aspect-based sentiment)" }
+  - { id: d, text: "Translation" }
+answer: [c]
+explanation:
+  correct: "Opinion mining links sentiment to specific aspects."
+  wrong:
+    a: "Identifies the language."
+    b: "Topics without sentiment."
+    d: "Changes language."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/overview
+    title: "Sentiment analysis and opinion mining (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["sentiment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

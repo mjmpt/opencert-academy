@@ -1,0 +1,31 @@
+id: cbr-q-0137
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team isolates infected hosts and blocks the attacker's IP. Malware is still present on the hosts."
+question: "Which phase has the team just completed?"
+options:
+  - { id: a, text: "Preparation" }
+  - { id: b, text: "Containment" }
+  - { id: c, text: "Eradication" }
+  - { id: d, text: "Post-incident activity" }
+answer: [b]
+explanation:
+  correct: "Containment limits damage and spread. Eradication, which removes the cause, comes next."
+  wrong:
+    a: "Before the incident."
+    c: "Removes the malware."
+    d: "After recovery."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST, withdrawn)"
+    checked: 2026-11-25
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

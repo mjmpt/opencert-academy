@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: es
+scenario: "Una organización usa Azure para algunas cargas de trabajo y AWS para otras, administradas por separado por dos equipos."
+question: "¿Qué término describe esto?"
+options:
+  - { id: a, text: "Nube privada" }
+  - { id: b, text: "Nube híbrida" }
+  - { id: c, text: "Multinube" }
+  - { id: d, text: "Computación en el borde" }
+explanation:
+  correct: "Multinube significa usar más de un proveedor de nube pública."
+  wrong:
+    a: "Ninguna de las dos es infraestructura propia de la organización."
+    b: "Híbrida significa pública más privada."
+    d: "Trata de dónde se procesa, no de los proveedores."

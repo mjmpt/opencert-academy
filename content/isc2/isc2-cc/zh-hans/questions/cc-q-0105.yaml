@@ -1,0 +1,16 @@
+id: cc-q-0105
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司将其面向公众的 Web 服务器部署在互联网与内部局域网之间的独立网络区域中。"
+question: "这个网络分段称为什么？"
+options:
+  - { id: a, text: "DMZ（屏蔽子网）" }
+  - { id: b, text: "VLAN 中继（Trunk）" }
+  - { id: c, text: "物理隔离（气隙）" }
+  - { id: d, text: "蜜网" }
+explanation:
+  correct: "DMZ 用于托管面向公众的服务，并将其与内部网络隔离开来。"
+  wrong:
+    b: "VLAN 中继是交换机之间传输多个 VLAN 流量的链路。"
+    c: "物理隔离是指网络之间完全断开连接。"
+    d: "蜜网是由多个蜜罐组成的诱饵网络。"

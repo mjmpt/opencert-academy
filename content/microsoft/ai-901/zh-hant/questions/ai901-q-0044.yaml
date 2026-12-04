@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: zh-hant
+scenario: "一個應用程式必須讀取拍下的商店招牌上的印刷文字。"
+question: "哪一種功能適合？"
+options:
+  - { id: a, text: "影像生成" }
+  - { id: b, text: "語音翻譯" }
+  - { id: c, text: "情緒分析" }
+  - { id: d, text: "光學字元辨識（OCR）" }
+explanation:
+  correct: "OCR 可以讀取影像中的印刷與手寫文字。"
+  wrong:
+    a: "用於建立圖片。"
+    b: "用於處理音訊。"
+    c: "用於判斷文字語氣。"

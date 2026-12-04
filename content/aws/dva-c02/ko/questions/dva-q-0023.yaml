@@ -1,0 +1,16 @@
+id: dva-q-0023
+exam: dva-c02
+lang: ko
+scenario: "수백 개의 동시 Lambda 실행 환경이 Aurora PostgreSQL 클러스터에 연결하여 연결 한도를 모두 소진합니다."
+question: "개발자가 무엇을 써야 합니까?"
+options:
+  - { id: a, text: "더 큰 Lambda 메모리 설정" }
+  - { id: b, text: "Amazon RDS Proxy" }
+  - { id: c, text: "Aurora 읽기 복제본만" }
+  - { id: d, text: "DynamoDB Streams" }
+explanation:
+  correct: "RDS Proxy는 많은 클라이언트의 데이터베이스 연결을 풀링하고 공유하여, 연결 폭주로부터 데이터베이스를 보호합니다."
+  wrong:
+    a: "연결 수를 줄이지 못합니다."
+    c: "읽기에는 도움이 되지만, 각 실행 환경은 여전히 자기 연결을 엽니다."
+    d: "관계형 연결과는 관련이 없습니다."

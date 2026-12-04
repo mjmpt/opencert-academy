@@ -1,0 +1,31 @@
+id: clf-q-0058
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company leaves its development servers on AWS running all night and every weekend, although developers only work 8 a.m. to 6 p.m. on weekdays."
+question: "Which change lowers cost most directly?"
+options:
+  - { id: a, text: "Buy a three-year Reserved Instance for each server" }
+  - { id: b, text: "Schedule the servers to stop outside working hours" }
+  - { id: c, text: "Move the servers to Dedicated Hosts" }
+  - { id: d, text: "Enable AWS Shield Advanced" }
+answer: [b]
+explanation:
+  correct: "With pay-as-you-go pricing, stopping instances when nobody uses them removes most of their compute cost. Automation is a core part of cloud economics."
+  wrong:
+    a: "A commitment discounts hours you may not need at all."
+    c: "Dedicated Hosts are for licensing and compliance and cost more."
+    d: "Shield Advanced is DDoS protection, not a cost saving."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

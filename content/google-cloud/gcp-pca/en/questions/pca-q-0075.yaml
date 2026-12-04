@@ -1,0 +1,31 @@
+id: pca-q-0075
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service uses high CPU; the team wants to know which functions consume it in production."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Cloud Trace" }
+  - { id: b, text: "Cloud Profiler" }
+  - { id: c, text: "Uptime checks" }
+  - { id: d, text: "Billing export" }
+answer: [b]
+explanation:
+  correct: "Cloud Profiler samples CPU and memory use of production code by function."
+  wrong:
+    a: "Shows request latency per span, not CPU per function."
+    c: "Availability."
+    d: "Cost data."
+sources:
+  - url: https://cloud.google.com/profiler/docs/about-profiler
+    title: "About Cloud Profiler"
+    checked: 2026-11-24
+    expect: ["profiler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

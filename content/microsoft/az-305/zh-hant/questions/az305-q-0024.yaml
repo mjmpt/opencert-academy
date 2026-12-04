@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: zh-hant
+scenario: "文件必須能在整個區域中斷後保存，而且應用程式即使在容錯移轉前也必須能讀取它們。"
+question: "哪一種備援選項最適合？"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "沒有讀取存取權的 GRS" }
+explanation:
+  correct: "RA-GZRS 會跨可用性區域並複寫到次要區域，且隨時允許從次要端點讀取。"
+  wrong:
+    a: "只有一個資料中心。"
+    b: "只在單一區域內跨可用性區域。"
+    d: "次要區域在容錯移轉前無法讀取。"

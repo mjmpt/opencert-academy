@@ -1,0 +1,31 @@
+id: cissp-q-0180
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.14]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Guards report that the badge reader at the loading dock is often propped open with a wedge."
+question: "What is the best control to add?"
+options:
+  - { id: a, text: "A sign asking staff to keep the door closed" }
+  - { id: b, text: "A door-held-open alarm monitored by the security desk" }
+  - { id: c, text: "Removing the badge reader" }
+  - { id: d, text: "Longer badge PINs" }
+answer: [b]
+explanation:
+  correct: "Door position sensors with held-open alarms detect when a secured door stays open and alert guards to respond."
+  wrong:
+    a: "Weak on its own."
+    c: "Lowers security."
+    d: "Does not address the open door."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/physical_access_control
+    title: "Physical access control (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["physical access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

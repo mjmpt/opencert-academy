@@ -1,0 +1,16 @@
+id: cc-q-0009
+exam: isc2-cc
+lang: es
+scenario: "Una empresa coloca letreros de \"Esta zona está vigilada por CCTV\" en la entrada de su almacén."
+question: "¿Cuál es el propósito principal del letrero en sí?"
+options:
+  - { id: a, text: "Detectivo" }
+  - { id: b, text: "Correctivo" }
+  - { id: c, text: "Disuasivo" }
+  - { id: d, text: "Compensatorio" }
+explanation:
+  correct: "Un letrero de advertencia desalienta a las personas a intentarlo. Ese es un propósito disuasivo."
+  wrong:
+    a: "La cámara detecta; el letrero no registra nada."
+    b: "Los controles correctivos reparan daños."
+    d: "Los controles compensatorios reemplazan un control que no está disponible."

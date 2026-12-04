@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: es
+scenario: "Los usuarios deben poder restablecer su propia contraseña, y las nuevas contraseñas de los usuarios híbridos también deben aplicarse en el entorno local."
+question: "¿Qué debe habilitarse además de SSPR?"
+options:
+  - { id: a, text: "Acceso condicional" }
+  - { id: b, text: "Licencias basadas en grupos" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Escritura de retorno de contraseñas en Microsoft Entra Connect" }
+explanation:
+  correct: "La escritura de retorno de contraseñas envía al AD local los cambios de contraseña hechos en la nube."
+  wrong:
+    a: "Controla las condiciones de inicio de sesión."
+    b: "Asigna licencias."
+    c: "Acceso remoto a las VM."

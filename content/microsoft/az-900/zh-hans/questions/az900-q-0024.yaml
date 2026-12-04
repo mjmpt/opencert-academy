@@ -1,0 +1,21 @@
+id: az900-q-0024
+exam: az-900
+lang: zh-hans
+scenario: >
+  一个由 15 人组成的新销售团队下周需要电子邮件、日历和视频会议。
+  公司没有 IT 员工来安装或维护服务器。
+question: >
+  哪种云服务类型最合适？
+options:
+  - { id: a, text: "基础设施即服务 (IaaS)" }
+  - { id: b, text: "平台即服务 (PaaS)" }
+  - { id: c, text: "软件即服务 (SaaS)" }
+  - { id: d, text: "私有云" }
+explanation:
+  correct: >
+    SaaS 提供现成的应用程序（例如 Microsoft 365 电子邮件和会议），用户可登录使用。
+    提供商负责运行其他所有内容。
+  wrong:
+    a: IaaS 意味着在虚拟机上安装和修补邮件服务器，团队无法做到这一点。
+    b: PaaS 用于在托管平台上运行您自己的代码，而不是购买现成的电子邮件。
+    d: 私有云是一种部署模型，它需要最多的内部管理。

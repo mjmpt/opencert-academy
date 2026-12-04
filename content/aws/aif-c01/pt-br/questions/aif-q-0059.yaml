@@ -1,0 +1,16 @@
+id: aif-q-0059
+exam: aif-c01
+lang: pt-br
+scenario: "Toda solicitação a um assistente começa com o mesmo prompt de sistema e guia de produto de 4.000 tokens, seguido de uma pergunta curta do usuário. O custo e a latência estão altos demais."
+question: "Qual recurso reduz os dois para a parte repetida?"
+options:
+  - { id: a, text: "Aumentar o máximo de tokens" }
+  - { id: b, text: "Cache de prompts com um ponto de cache depois do prefixo estático" }
+  - { id: c, text: "Aumentar o top P" }
+  - { id: d, text: "Mover a pergunta do usuário para o início do prompt" }
+explanation:
+  correct: "O cache de prompts reaproveita um prefixo estável do prompt entre as solicitações, reduzindo o custo dos tokens de entrada e a latência; o conteúdo estático deve vir primeiro."
+  wrong:
+    a: "Isso permite saídas mais longas e aumenta o custo."
+    c: "O top P altera a seleção de tokens, não o custo de processamento da entrada."
+    d: "Colocar conteúdo variável primeiro quebra o reaproveitamento do prefixo."

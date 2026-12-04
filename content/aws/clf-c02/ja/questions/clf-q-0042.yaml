@@ -1,0 +1,16 @@
+id: clf-q-0042
+exam: clf-c02
+lang: ja
+scenario: "アナリストは、すでにAmazon S3に保存されているCSVファイルおよびParquetファイルに対して、データベースへのロードやサーバー管理を行わずにSQLクエリを実行したいと考えています。"
+question: "適したサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon Redshift" }
+  - { id: b, text: "Amazon Kinesis" }
+  - { id: c, text: "Amazon Athena" }
+  - { id: d, text: "Amazon RDS" }
+explanation:
+  correct: "AthenaはS3内のデータに対して標準SQLを直接実行します。サーバーレスであり、実行したクエリごとに課金されます。"
+  wrong:
+    a: "Redshiftはデータウェアハウスであり、通常は事前にデータをロードする必要があります。"
+    b: "Kinesisはストリーミングデータを収集および処理するサービスです。"
+    d: "RDSはリレーショナルデータベースであり、データをロードする必要があります。"

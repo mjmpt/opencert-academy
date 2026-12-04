@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: fr
+scenario: "Une couche web doit ajouter des instances quand le CPU est élevé, en retirer quand la charge baisse, et remplacer toute instance qui échoue à un contrôle de santé."
+question: "Quel service assure cela ?"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Un groupe Auto Scaling maintient un nombre défini d'instances saines et les adapte à l'aide de politiques."
+  wrong:
+    a: "ELB répartit le trafic ; il n'ajoute ni ne remplace d'instances."
+    b: "Lambda exécute des fonctions, et non des parcs EC2."
+    c: "Lightsail propose des formules fixes et simples."

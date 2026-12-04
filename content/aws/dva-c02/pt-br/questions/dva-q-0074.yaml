@@ -1,0 +1,16 @@
+id: dva-q-0074
+exam: dva-c02
+lang: pt-br
+scenario: "Um alarme sobre a taxa de falhas dispara por picos curtos isolados e acorda a equipe à noite sem motivo."
+question: "Qual mudança reduz os alarmes falsos e ainda detecta problemas reais?"
+options:
+  - { id: a, text: "Remover o alarme" }
+  - { id: b, text: "Disparar quando 2 de 3 pontos de dados ultrapassarem o limite, usando metric math para a taxa" }
+  - { id: c, text: "Usar um período de 1 dia" }
+  - { id: d, text: "Tratar dados ausentes como violação" }
+explanation:
+  correct: "O datapoints to alarm (M de N) ignora picos isolados, e o metric math permite alarmar sobre a taxa que os usuários percebem."
+  wrong:
+    a: "Problemas reais seriam perdidos."
+    c: "Lento demais para detectar incidentes."
+    d: "Aumenta os alarmes falsos."

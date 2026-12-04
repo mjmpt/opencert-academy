@@ -1,0 +1,31 @@
+id: pca-q-0025
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "40 factories with internet lines need encrypted connections to Google Cloud and to reach each other without hairpinning through the data center."
+question: "Which design fits?"
+options:
+  - { id: a, text: "Dedicated Interconnect at every factory" }
+  - { id: b, text: "Public IPs on all VMs" }
+  - { id: c, text: "Classic VPN to the data center only" }
+  - { id: d, text: "HA VPN from each factory as spokes in Network Connectivity Center" }
+answer: [d]
+explanation:
+  correct: "HA VPN provides encrypted links and NCC connects spokes in a hub-and-spoke model."
+  wrong:
+    a: "Impractical for small sites."
+    b: "Insecure."
+    c: "Hairpins traffic."
+sources:
+  - url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+    title: "Network Connectivity Center overview"
+    checked: 2026-11-24
+    expect: ["network connectivity center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

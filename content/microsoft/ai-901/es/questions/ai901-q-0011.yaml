@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: es
+scenario: "Un equipo jurídico quiere encontrar automáticamente nombres de personas, empresas, fechas e importes en contratos."
+question: "¿Qué técnica encaja?"
+options:
+  - { id: a, text: "Reconocimiento de entidades con nombre" }
+  - { id: b, text: "Resumen" }
+  - { id: c, text: "Análisis de sentimiento" }
+  - { id: d, text: "Síntesis de voz" }
+explanation:
+  correct: "El reconocimiento de entidades con nombre detecta y clasifica entidades como personas, organizaciones, fechas e importes."
+  wrong:
+    b: "Produce texto más corto, no elementos etiquetados."
+    c: "Mide opiniones."
+    d: "Produce audio."

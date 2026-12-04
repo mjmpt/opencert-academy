@@ -1,0 +1,31 @@
+id: aif-q-0005
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A call center wants to detect whether customers are angry in written chat transcripts, without building a model."
+question: "Which AWS service fits?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+answer: [c]
+explanation:
+  correct: "Amazon Comprehend is a managed NLP service that detects sentiment, entities and key phrases in text."
+  wrong:
+    a: "Polly converts text to speech."
+    b: "Rekognition analyzes images and video."
+    d: "Textract extracts text from documents."
+sources:
+  - url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+    title: "What is Amazon Comprehend?"
+    checked: 2026-11-22
+    expect: ["comprehend"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: fr
+scenario: "Des VM Azure qui exécutent une application à trois niveaux doivent basculer vers une autre région dans un ordre défini, avec des scripts entre les étapes."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Azure Site Recovery avec un plan de reprise" }
+  - { id: b, text: "Azure Backup seul" }
+  - { id: c, text: "Zones de disponibilité" }
+  - { id: d, text: "Stockage GRS pour les disques des VM uniquement" }
+explanation:
+  correct: "Site Recovery réplique les VM vers une autre région, et les plans de reprise ordonnent la bascule avec des scripts et des étapes manuelles."
+  wrong:
+    b: "Les restaurations sont plus longues et n'offrent pas de bascule orchestrée."
+    c: "Elles protègent au sein d'une même région."
+    d: "Ce n'est pas une bascule orchestrée des VM."

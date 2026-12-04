@@ -1,0 +1,16 @@
+id: cissp-q-0012
+exam: isc2-cissp
+lang: es
+scenario: "Un documento ofrece consejos recomendados para elegir frases de contraseña fáciles de recordar. Seguirlos es opcional."
+question: "¿Qué tipo de documento es?"
+options:
+  - { id: a, text: "Estándar" }
+  - { id: b, text: "Directriz" }
+  - { id: c, text: "Política" }
+  - { id: d, text: "Procedimiento" }
+explanation:
+  correct: "Las directrices son recomendaciones, no requisitos."
+  wrong:
+    a: "Los estándares son obligatorios."
+    c: "Las políticas son obligatorias."
+    d: "Los procedimientos son instrucciones paso a paso obligatorias."

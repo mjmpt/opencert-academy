@@ -1,0 +1,16 @@
+id: az900-q-0109
+exam: az-900
+lang: es
+scenario: "Una empresa quiere alojar una app web .NET con autoescalado integrado, slots de despliegue y parches administrados."
+question: "¿Qué opción de alojamiento encaja?"
+options:
+  - { id: a, text: "Una VM con IIS" }
+  - { id: b, text: "Azure App Service" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "App Service es una plataforma PaaS administrada para apps web y APIs."
+  wrong:
+    a: "El cliente aplica los parches al sistema operativo."
+    c: "Escritorios."
+    d: "Transferencia de datos."

@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: it
+scenario: "Ogni rilascio di una web app su App Service provoca una breve interruzione del servizio."
+question: "Che cosa occorre usare per distribuire senza tempi di inattività?"
+options:
+  - { id: a, text: "Uno slot di distribuzione di staging e uno swap" }
+  - { id: b, text: "Eseguire lo scale up del piano" }
+  - { id: c, text: "Un blocco delle risorse" }
+  - { id: d, text: "Un nuovo piano App Service per ogni rilascio" }
+explanation:
+  correct: "Distribuire in uno slot di staging, riscaldarlo ed eseguire lo swap garantisce rilasci senza tempi di inattività e un rollback agevole."
+  wrong:
+    b: "Una maggiore capacità non elimina il tempo di inattività dovuto alla distribuzione."
+    c: "Impedisce le modifiche."
+    d: "Non necessario."

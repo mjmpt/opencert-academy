@@ -1,0 +1,16 @@
+id: aif-q-0039
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe treina um modelo com 50.000 chamados de suporte, cada um marcado com o departamento correto. Depois, o modelo encaminha chamados novos."
+question: "Que tipo de aprendizado é este?"
+options:
+  - { id: a, text: "Aprendizado não supervisionado" }
+  - { id: b, text: "Aprendizado supervisionado" }
+  - { id: c, text: "Aprendizado por reforço" }
+  - { id: d, text: "Agrupamento (clustering)" }
+explanation:
+  correct: "Cada exemplo de treinamento tem a resposta correta (o departamento), então o modelo aprende a partir de dados rotulados, o que é aprendizado supervisionado."
+  wrong:
+    a: "O aprendizado não supervisionado funciona sem rótulos; estes chamados já têm o departamento correto anexado."
+    c: "O aprendizado por reforço aprende com recompensas por ações, não com exemplos rotulados."
+    d: "O agrupamento é uma técnica não supervisionada que encontra grupos sem rótulos."

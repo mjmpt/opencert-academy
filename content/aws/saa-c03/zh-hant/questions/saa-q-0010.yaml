@@ -1,0 +1,16 @@
+id: saa-q-0010
+exam: saa-c03
+lang: zh-hant
+scenario: "監管機構要求公司必須能控制 S3 資料的加密金鑰、能夠停用金鑰，並保有每次金鑰使用的稽核軌跡。"
+question: "哪一個加密選項最合適？"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "不加密並僅使用儲存貯體原則" }
+  - { id: c, text: "搭配客戶受管金鑰的 SSE-KMS" }
+  - { id: d, text: "將金鑰寫在程式碼中的用戶端加密" }
+explanation:
+  correct: "客戶受管 KMS 金鑰可讓公司控制金鑰原則、輪換與停用，且每次使用都會記錄在 CloudTrail 中。"
+  wrong:
+    a: "金鑰由 S3 管理，沒有獨立的金鑰控制或每次使用稽核。"
+    b: "不符合加密要求。"
+    d: "將金鑰寫在程式碼中既不安全也無法稽核。"

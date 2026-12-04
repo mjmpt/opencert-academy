@@ -1,0 +1,17 @@
+id: clf-q-0045
+exam: clf-c02
+lang: ar
+scenario: "يحتاج متعاقدون في بلد آخر إلى سطح مكتب Windows كامل يحتوي على تطبيقات الشركة دون استلام أجهزة حاسوب محمولة من الشركة."
+question: "أي خدمة في AWS توفر ذلك؟"
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+answer: [b]
+explanation:
+  correct: "توفر WorkSpaces أسطح مكتب افتراضية يصل إليها المستخدمون من أجهزتهم الخاصة."
+  wrong:
+    a: "تبني Amplify تطبيقات الويب والهواتف المحمولة وتستضيفها."
+    c: "Connect هي خدمة مركز اتصال."
+    d: "تربط IoT Core الأجهزة مثل المستشعرات."

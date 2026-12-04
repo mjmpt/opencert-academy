@@ -1,0 +1,16 @@
+id: netp-q-0064
+exam: netplus
+lang: pt-br
+scenario: "Engenheiros precisam ver quais hosts usam mais largura de banda no WAN e em quais portas, sem capturar o conteúdo dos pacotes."
+question: "Qual tecnologia atende a essa necessidade?"
+options:
+  - { id: a, text: "Dados de fluxo NetFlow ou IPFIX" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "Traps SNMP" }
+  - { id: d, text: "Captura completa de pacotes" }
+explanation:
+  correct: "Registros de fluxo resumem as conversas com endereços, portas e contagens de bytes."
+  wrong:
+    b: "Mensagens de eventos."
+    c: "Alertas sobre eventos."
+    d: "Captura o conteúdo e usa mais armazenamento."

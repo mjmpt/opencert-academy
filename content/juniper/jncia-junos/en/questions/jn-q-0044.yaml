@@ -1,0 +1,31 @@
+id: jn-q-0044
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer must hand over the interface configuration in a format that can be pasted into another device as commands."
+question: "Which pipe option produces this?"
+options:
+  - { id: a, text: "match set" }
+  - { id: b, text: "count" }
+  - { id: c, text: "no-more" }
+  - { id: d, text: "display set" }
+answer: [d]
+explanation:
+  correct: "The display set pipe shows configuration as set commands, which can be reused on another device."
+  wrong:
+    a: "This filters lines that contain the word set."
+    b: "This counts lines."
+    c: "This only disables paging."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/filtering-operational-command.html
+    title: "Filtering operational mode command output (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["match"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ai901-q-0032
+exam: ai-901
+lang: zh-hans
+scenario: "一个聊天机器人有时会编造并不存在的公司政策。"
+question: "哪项缓解措施最能提高可靠性？"
+options:
+  - { id: a, text: "提高 temperature" }
+  - { id: b, text: "删除系统消息" }
+  - { id: c, text: "隐瞒机器人使用 AI 的事实" }
+  - { id: d, text: "以已批准的政策文档为依据回答，并让模型在不知道时明确说明" }
+explanation:
+  correct: "以资料为依据并设置明确的后备规则，可以减少编造。"
+  wrong:
+    a: "会增加随机性。"
+    b: "会去掉指导。"
+    c: "这是透明度问题。"

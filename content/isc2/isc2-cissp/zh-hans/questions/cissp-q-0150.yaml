@@ -1,0 +1,16 @@
+id: cissp-q-0150
+exam: isc2-cissp
+lang: zh-hans
+scenario: "新的数据中心设计将建筑置于景观绿化和矮墙之后，只保留一个可见的入口，并且沿通道设置了良好的照明。"
+question: "设计者采用的是哪种方法？"
+options:
+  - { id: a, text: "环境设计预防犯罪（Crime prevention through environmental design）" }
+  - { id: b, text: "Tempest 屏蔽（Tempest shielding）" }
+  - { id: c, text: "冷热通道（Hot and cold aisles）" }
+  - { id: d, text: "故障保险设计（Fail secure design）" }
+explanation:
+  correct: "CPTED 利用自然监视、自然访问控制和领地强化来阻止入侵者。"
+  wrong:
+    b: "它与电磁辐射泄漏有关。"
+    c: "它与冷却有关。"
+    d: "它与断电时门的状态有关。"

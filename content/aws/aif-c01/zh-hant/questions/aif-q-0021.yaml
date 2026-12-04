@@ -1,0 +1,16 @@
+id: aif-q-0021
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司希望為某一項狹窄的任務，降低推論的成本並提升速度。它對大型模型的品質很滿意，但不滿意其成本。"
+question: "哪一種客製化方法針對這項需求？"
+options:
+  - { id: a, text: "從零開始預訓練" }
+  - { id: b, text: "提高 Provisioned Throughput" }
+  - { id: c, text: "以較長的提示進行少樣本提示" }
+  - { id: d, text: "模型蒸餾" }
+explanation:
+  correct: "蒸餾會以大型教師模型的輸出訓練較小的學生模型，在維持任務品質的同時，讓推論更便宜、更快速。"
+  wrong:
+    a: "成本最高，且不針對這項需求。"
+    b: "這是增加容量，而不是得到較便宜的模型。"
+    c: "較長的提示會提高成本。"

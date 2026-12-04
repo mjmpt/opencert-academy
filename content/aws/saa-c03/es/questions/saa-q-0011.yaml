@@ -1,0 +1,16 @@
+id: saa-q-0011
+exam: saa-c03
+lang: es
+scenario: "Los registros financieros en S3 no pueden ser modificados ni borrados por nadie, incluidos los administradores, durante siete años."
+question: "¿Qué función cumple esto?"
+options:
+  - { id: a, text: "S3 Object Lock en modo compliance con un período de retención de siete años" }
+  - { id: b, text: "Solo el control de versiones de S3" }
+  - { id: c, text: "Reglas de ciclo de vida de S3" }
+  - { id: d, text: "Cifrado SSE-KMS" }
+explanation:
+  correct: "Object Lock en modo compliance vuelve los objetos WORM; ningún usuario puede borrarlos ni sobrescribirlos hasta que termine la retención."
+  wrong:
+    b: "Los usuarios autorizados aún pueden borrar versiones."
+    c: "El ciclo de vida mueve o borra objetos; no impide el borrado."
+    d: "El cifrado no impide el borrado."

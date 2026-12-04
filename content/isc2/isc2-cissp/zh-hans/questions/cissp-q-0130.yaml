@@ -1,0 +1,16 @@
+id: cissp-q-0130
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某份文件规定，所有 Windows 服务器必须禁用 SMBv1、开启防火墙，并启用一组特定的审计设置。"
+question: "这是哪一类文件？"
+options:
+  - { id: a, text: "政策" }
+  - { id: b, text: "指南" }
+  - { id: c, text: "基线" }
+  - { id: d, text: "程序" }
+explanation:
+  correct: "基线是某类系统必须满足的最低强制配置。随后，程序会描述应用基线的具体步骤。"
+  wrong:
+    a: "政策规定的是高层意图，而非具体设置。"
+    b: "指南是可选的建议。"
+    d: "程序是逐步操作说明。"

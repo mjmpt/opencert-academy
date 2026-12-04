@@ -1,0 +1,16 @@
+id: aif-q-0047
+exam: aif-c01
+lang: ko
+scenario: "데이터 사이언스 팀이 노트북에서 모델을 수작업으로 다시 학습시킵니다. 현재 운영 중인 모델 버전이 무엇인지 아무도 말할 수 없고, 지난 분기의 학습 실행을 재현할 수도 없습니다."
+question: "이 문제를 해결하는 조합은 무엇입니까?"
+options:
+  - { id: a, text: "Amazon Polly와 Amazon Lex" }
+  - { id: b, text: "학습을 자동화하는 SageMaker Pipelines와 모델을 버전 관리하고 승인하는 SageMaker Model Registry" }
+  - { id: c, text: "Amazon Macie와 AWS PrivateLink" }
+  - { id: d, text: "Amazon Bedrock의 Provisioned Throughput" }
+explanation:
+  correct: "MLOps에는 반복 가능한 파이프라인과 버전 관리되고 승인된 모델이 필요합니다. SageMaker Pipelines는 워크플로를 자동화하고, Model Registry는 버전과 승인을 추적합니다."
+  wrong:
+    a: "이 서비스들은 ML 워크플로가 아니라 음성 및 채팅 인터페이스를 만듭니다."
+    c: "이 서비스들은 데이터와 네트워크 접근을 보호하며, 모델 버전 관리를 하지 않습니다."
+    d: "Provisioned Throughput은 모델 처리 용량을 확보하는 기능이며, 모델의 버전을 관리하지 않습니다."

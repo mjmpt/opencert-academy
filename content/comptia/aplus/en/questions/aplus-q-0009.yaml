@@ -1,0 +1,31 @@
+id: aplus-q-0009
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A phone will not pay at a contactless terminal. The card is set up in the wallet app."
+question: "Which setting should be checked?"
+options:
+  - { id: a, text: "Airplane mode only" }
+  - { id: b, text: "NFC is turned on" }
+  - { id: c, text: "Bluetooth visibility" }
+  - { id: d, text: "Hotspot" }
+answer: [b]
+explanation:
+  correct: "Contactless payments use NFC at a few centimeters."
+  wrong:
+    a: "Not the main payment setting."
+    c: "Not used for payment."
+    d: "Unrelated."
+sources:
+  - url: https://support.google.com/android/answer/9059108
+    title: "Share a mobile connection by hotspot or tethering on Android (Google)"
+    checked: 2026-11-24
+    expect: ["hotspot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

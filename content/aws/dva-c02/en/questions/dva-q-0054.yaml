@@ -1,0 +1,31 @@
+id: dva-q-0054
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Unit test results should appear in the console with pass and fail counts for each pipeline build."
+question: "What should the developer add?"
+options:
+  - { id: a, text: "A CloudWatch dashboard" }
+  - { id: b, text: "A manual approval action" }
+  - { id: c, text: "A reports section in the CodeBuild buildspec with JUnit XML files" }
+  - { id: d, text: "X-Ray tracing on CodeBuild" }
+answer: [c]
+explanation:
+  correct: "CodeBuild test reports read result files such as JUnit XML from the buildspec reports section."
+  wrong:
+    a: "Shows metrics, not test results per build."
+    b: "Pauses the pipeline only."
+    d: "Not used for test results."
+sources:
+  - url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+    title: "Test reports in AWS CodeBuild"
+    checked: 2026-11-24
+    expect: ["test report"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

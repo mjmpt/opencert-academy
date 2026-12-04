@@ -1,0 +1,253 @@
+package content
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func projectRoot(t *testing.T) string {
+	t.Helper()
+	root, err := filepath.Abs(filepath.Join("..", "..", ".."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(root, "data", "exam-registry.yaml")); err != nil {
+		t.Skip("project root not found")
+	}
+	return root
+}
+
+// The real content in the repository must pass every rule.
+func TestRepositoryContentIsClean(t *testing.T) {
+	lib, err := Load(projectRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(lib.Registry.Exams) < 7 {
+		t.Errorf("registry has %d exams, want at least 7", len(lib.Registry.Exams))
+	}
+	for _, p := range lib.Check() {
+		t.Errorf("%s", p)
+	}
+}
+
+func TestRegistryIndex(t *testing.T) {
+	lib, err := Load(projectRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := lib.DomainOf("az900-2.3.3"); got != "az900-2" {
+		t.Errorf("DomainOf(az900-2.3.3) = %q", got)
+	}
+	if got := lib.DomainOf("clf-4.1"); got != "clf-4" {
+		t.Errorf("DomainOf(clf-4.1) = %q", got)
+	}
+	if lib.ObjectiveName("az900-3.2.3") != "Describe the purpose of resource locks" {
+		t.Errorf("unexpected objective name %q", lib.ObjectiveName("az900-3.2.3"))
+	}
+}
+
+func TestWeightValue(t *testing.T) {
+	cases := map[string]float64{"25-30%": 27.5, "~18%": 18, "24%": 24, "not stated": 0, "": 0}
+	for in, want := range cases {
+		if got := (Domain{Weight: Text(in)}).WeightValue(); got != want {
+			t.Errorf("WeightValue(%q) = %v, want %v", in, got, want)
+		}
+	}
+}
+
+func TestTextInt(t *testing.T) {
+	cases := map[string]int{"65 (50 scored, 15 unscored)": 65, "90": 90, "not stated": 0, "maximum 90": 0}
+	for in, want := range cases {
+		if got := Text(in).Int(); got != want {
+			t.Errorf("Int(%q) = %d, want %d", in, got, want)
+		}
+	}
+}
+
+func TestNaturalLess(t *testing.T) {
+	if !naturalLess("az900-l-1.9", "az900-l-1.10") || naturalLess("az900-l-2.1", "az900-l-1.10") {
+		t.Error("natural sort is wrong")
+	}
+}
+
+// writeLib builds a tiny project with one exam and the given content files.
+func writeLib(t *testing.T, files map[string]string) *Library {
+	t.Helper()
+	dir := t.TempDir()
+	reg := `exams:
+  - id: ex-1
+    vendor: V
+    name: Example
+    version: "v1"
+    domains:
+      - id: ex1-1
+        name: One
+        weight: "60%"
+        objectives:
+          - { id: ex1-1.1, name: First }
+      - id: ex1-2
+        name: Two
+        weight: "40%"
+        objectives:
+          - { id: ex1-2.1, name: Second }
+`
+	must := func(err error) {
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	must(os.MkdirAll(filepath.Join(dir, "data"), 0o755))
+	must(os.WriteFile(filepath.Join(dir, "data", "exam-registry.yaml"), []byte(reg), 0o644))
+	for name, body := range files {
+		p := filepath.Join(dir, "content", filepath.FromSlash(name))
+		must(os.MkdirAll(filepath.Dir(p), 0o755))
+		must(os.WriteFile(p, []byte(body), 0o644))
+	}
+	lib, err := Load(dir)
+	must(err)
+	return lib
+}
+
+const goodQ = `id: ex-q-1
+exam: ex-1
+exam_version: "v1"
+objective_ids: [ex1-1.1]
+type: single
+origin: human
+lang: en
+question: What?
+options:
+  - { id: a, text: "A" }
+  - { id: b, text: "B" }
+  - { id: c, text: "C" }
+answer: [a]
+explanation:
+  correct: Because.
+  wrong: { b: No., c: No. }
+sources:
+  - { url: "https://learn.microsoft.com/x", title: "T", checked: 2026-11-21 }
+status: draft
+`
+
+func TestCheckAcceptsGoodItem(t *testing.T) {
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": goodQ})
+	if p := lib.Check(); len(p) != 0 {
+		t.Fatalf("unexpected problems: %v", p)
+	}
+}
+
+func TestCheckRejectsBadItems(t *testing.T) {
+	cases := map[string]struct{ from, to, want string }{
+		"unknown objective": {"[ex1-1.1]", "[ex1-9.9]", "not in the registry"},
+		"no objective":      {"[ex1-1.1]", "[]", "at least one objective"},
+		"bad domain":        {"learn.microsoft.com/x", "example.com/x", "allowed vendor list"},
+		"http source":       {"https://learn", "http://learn", "https"},
+		"answer not option": {"answer: [a]", "answer: [z]", "not an option"},
+		"two answers":       {"answer: [a]", "answer: [a, b]", "has 2 answers"},
+		"missing wrong":     {"{ b: No., c: No. }", "{ b: No. }", `"c" has no explanation`},
+		"version mismatch":  {`exam_version: "v1"`, `exam_version: "v0"`, "does not match"},
+		"bad status":        {"status: draft", "status: live", "not valid"},
+		"published alone":   {"status: draft", "status: published", "expert and a second"},
+	}
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			body := strings.Replace(goodQ, c.from, c.to, 1)
+			lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": body})
+			probs := lib.Check()
+			found := false
+			for _, p := range probs {
+				if strings.Contains(p.Msg, c.want) {
+					found = true
+				}
+			}
+			if !found {
+				t.Errorf("want a problem containing %q, got %v", c.want, probs)
+			}
+		})
+	}
+}
+
+func TestCheckTranslationMustMatchAnswer(t *testing.T) {
+	pt := strings.Replace(strings.Replace(goodQ, "lang: en", "lang: pt-br", 1), "answer: [a]", "answer: [b]", 1)
+	pt = strings.Replace(pt, "{ b: No., c: No. }", "{ a: No., c: No. }", 1)
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": goodQ, "v/ex/pt-br/q1.yaml": pt})
+	probs := lib.Check()
+	if len(probs) != 1 || !strings.Contains(probs[0].Msg, "differ") {
+		t.Fatalf("want one translation mismatch problem, got %v", probs)
+	}
+}
+
+// A translation file may carry only the translated text; the facts that do
+// not change with the language come from the English item.
+func TestTranslationInheritsFromEnglish(t *testing.T) {
+	pt := `id: ex-q-1
+exam: ex-1
+lang: pt-br
+question: O quê?
+options:
+  - { id: a, text: "A" }
+  - { id: b, text: "B" }
+  - { id: c, text: "C" }
+explanation:
+  correct: Porque.
+  wrong: { b: Não., c: Não. }
+`
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": goodQ, "v/ex/pt-br/q1.yaml": pt})
+	if p := lib.Check(); len(p) != 0 {
+		t.Fatalf("unexpected problems: %v", p)
+	}
+	q := lib.Question("ex-q-1", "pt-br")
+	if q.Lang != "pt-br" || q.Question != "O quê?" || len(q.Answer) != 1 || q.Answer[0] != "a" || q.Status != "draft" || len(q.Sources) != 1 {
+		t.Fatalf("translation did not inherit from English: %+v", q)
+	}
+}
+
+func TestUnknownFieldRejected(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, "q.yaml")
+	os.WriteFile(p, []byte(goodQ+"answr: [b]\n"), 0o644)
+	if _, err := loadQuestion(p); err == nil {
+		t.Fatal("a misspelled field should fail to load")
+	}
+}
+
+func TestLessonHTMLEscapesRawHTML(t *testing.T) {
+	lesson := "---\nid: ex-l-1\nexam: ex-1\nexam_version: \"v1\"\nobjective_ids: [ex1-1.1]\nlang: en\ntitle: T\norigin: human\nsources:\n  - { url: \"https://learn.microsoft.com/x\", title: \"T\", checked: 2026-11-21 }\nstatus: draft\n---\n\n## Hi\n\n<script>alert(1)</script>\n\n[click](javascript:alert(1))\n"
+	lib := writeLib(t, map[string]string{"v/ex/en/l1.md": lesson})
+	if len(lib.Lessons) != 1 {
+		t.Fatal("lesson not loaded")
+	}
+	if h := string(lib.Lessons[0].HTML); strings.Contains(h, "<script>") || strings.Contains(h, "javascript:") {
+		t.Fatalf("raw HTML or script links in a lesson must not pass through: %s", h)
+	}
+	if p := lib.Check(); len(p) != 0 {
+		t.Fatalf("unexpected problems: %v", p)
+	}
+}
+
+func TestQuestionPoolExcludesRecheck(t *testing.T) {
+	q2 := strings.Replace(strings.Replace(goodQ, "ex-q-1", "ex-q-2", 1), "status: draft", "status: needs-recheck", 1)
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": goodQ, "v/ex/en/q2.yaml": q2})
+	if n := len(lib.QuestionPool("ex-1", true)); n != 1 {
+		t.Errorf("pool with drafts = %d, want 1", n)
+	}
+	if n := len(lib.QuestionPool("ex-1", false)); n != 0 {
+		t.Errorf("pool without drafts = %d, want 0", n)
+	}
+}
+
+func TestIsCorrect(t *testing.T) {
+	q := &Question{Answer: []string{"a", "c"}}
+	if !q.IsCorrect([]string{"c", "a"}) || q.IsCorrect([]string{"a"}) || q.IsCorrect([]string{"a", "b"}) || q.IsCorrect([]string{"a", "a"}) {
+		t.Error("IsCorrect is wrong")
+	}
+}
+
+func TestNormalize(t *testing.T) {
+	if normalize("  Read-Access&nbsp;Geo\n Redundant  ") != "read-access geo redundant" {
+		t.Errorf("normalize: %q", normalize("  Read-Access&nbsp;Geo\n Redundant  "))
+	}
+}

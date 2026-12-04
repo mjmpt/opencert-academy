@@ -1,0 +1,16 @@
+id: ai901-q-0032
+exam: ai-901
+lang: fr
+scenario: "Un chatbot invente parfois des règles de l'entreprise qui n'existent pas."
+question: "Quelle mesure d'atténuation améliore le mieux la fiabilité ?"
+options:
+  - { id: a, text: "Augmenter la température" }
+  - { id: b, text: "Supprimer le message système" }
+  - { id: c, text: "Cacher que le bot utilise l'IA" }
+  - { id: d, text: "Ancrer les réponses dans les documents de règles approuvés et demander au modèle de dire quand il ne sait pas" }
+explanation:
+  correct: "L'ancrage et des règles de repli explicites réduisent les inventions."
+  wrong:
+    a: "Augmente le caractère aléatoire."
+    b: "Supprime les consignes."
+    c: "Problème de transparence."

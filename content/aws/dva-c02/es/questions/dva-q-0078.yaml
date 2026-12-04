@@ -1,0 +1,16 @@
+id: dva-q-0078
+exam: dva-c02
+lang: es
+scenario: "Un equipo no sabe qué tamaño de memoria da el mejor costo para una función y tiene dos semanas de historial de uso."
+question: "¿Qué servicio puede recomendar un tamaño de memoria a partir de ese historial?"
+options:
+  - { id: a, text: "Verificaciones de seguridad de AWS Trusted Advisor" }
+  - { id: b, text: "AWS Compute Optimizer" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "Compute Optimizer analiza la utilización de Lambda y recomienda configuraciones de memoria."
+  wrong:
+    a: "Las verificaciones de seguridad no dimensionan la memoria de Lambda."
+    c: "Registra configuraciones."
+    d: "Busca vulnerabilidades."

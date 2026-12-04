@@ -1,0 +1,16 @@
+id: aif-q-0045
+exam: aif-c01
+lang: ko
+scenario: "운영 중인 모델이 1년 동안 서비스되었습니다. 입력 데이터의 분포가 바뀌면서 정확도가 떨어졌지만, 사용자가 불만을 제기하기 전까지 아무도 이를 알아차리지 못했습니다."
+question: "이 상황을 더 일찍 감지할 수 있었던 AWS 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "SageMaker Model Monitor는 운영 데이터와 예측 결과를 기준선과 비교하고, 데이터 품질과 모델 품질의 드리프트를 알려 줍니다."
+  wrong:
+    b: "Ground Truth는 학습 전에 데이터에 레이블을 붙입니다. 배포된 모델을 감시하지 않습니다."
+    c: "JumpStart는 배포할 수 있는 사전 학습 모델을 제공합니다. 운영 모니터링 기능은 아닙니다."
+    d: "Artifact는 AWS 규정 준수 보고서를 제공합니다."

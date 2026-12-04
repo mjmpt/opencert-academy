@@ -1,0 +1,31 @@
+id: ccsp-q-0150
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SaaS provider uses another company's data centers and a third company for customer support, all with access to customer data."
+question: "Which risk must the customer's risk management include?"
+options:
+  - { id: a, text: "None; only the direct provider matters" }
+  - { id: b, text: "Fourth-party risk from the provider's subprocessors" }
+  - { id: c, text: "Only currency exchange risk" }
+  - { id: d, text: "Only the provider's stock price" }
+answer: [b]
+explanation:
+  correct: "Supplier relationship security covers the supply chain, including the provider's own subcontractors."
+  wrong:
+    a: "Subcontractors can cause breaches."
+    c: "Too narrow."
+    d: "Unrelated."
+sources:
+  - url: https://www.iso.org/standard/82905.html
+    title: "ISO/IEC 27036"
+    checked: 2026-11-24
+    expect: ["27036"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

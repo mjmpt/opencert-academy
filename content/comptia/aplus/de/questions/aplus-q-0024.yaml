@@ -1,0 +1,16 @@
+id: aplus-q-0024
+exam: aplus
+lang: de
+scenario: "Ein alter PC betreibt ein Schulgelläutsystem mit einem nicht unterstützten Betriebssystem, das noch nicht aktualisiert werden kann."
+question: "Was ist der beste vorläufige Schutz?"
+options:
+  - { id: a, text: "Schließen Sie ihn für Updates direkt an das Internet an" }
+  - { id: b, text: "Installieren Sie mehr RAM" }
+  - { id: c, text: "Geben Sie allen Mitarbeitern Remote-Zugriff darauf" }
+  - { id: d, text: "Isolieren Sie ihn in einem eigenen Netzwerksegment, in dem nur der erforderliche Datenverkehr erlaubt ist" }
+explanation:
+  correct: "Segmentierung begrenzt die Gefährdung älterer und eingebetteter Systeme."
+  wrong:
+    a: "Es sind keine Updates vorhanden."
+    b: "Nicht relevant."
+    c: "Erhöht das Risiko."

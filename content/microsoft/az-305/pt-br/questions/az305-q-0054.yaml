@@ -1,0 +1,16 @@
+id: az305-q-0054
+exam: az-305
+lang: pt-br
+scenario: "400 TB de dados de arquivo precisam chegar ao Azure Blob Storage, mas o link de internet é de 500 Mbps e está congestionado."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "AzCopy pela internet" }
+  - { id: b, text: "Dispositivos Azure Data Box" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "VPN site a site" }
+explanation:
+  correct: "O Data Box envia dispositivos criptografados para transferências offline de grande volume, quando a rede é lenta demais."
+  wrong:
+    a: "Levaria meses."
+    c: "Sincroniza compartilhamentos, não faz uma transferência offline em massa."
+    d: "Tem o mesmo limite de largura de banda."

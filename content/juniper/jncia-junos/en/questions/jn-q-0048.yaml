@@ -1,0 +1,31 @@
+id: jn-q-0048
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ticket lists interface xe-1/2/3 on a router."
+question: "What does the name tell you?"
+options:
+  - { id: a, text: "10-Gigabit Ethernet, FPC 1, PIC 2, port 3" }
+  - { id: b, text: "Gigabit Ethernet, port 1, VLAN 2, unit 3" }
+  - { id: c, text: "10-Gigabit Ethernet, port 1 on slot 2, logical unit 3" }
+  - { id: d, text: "Aggregated Ethernet bundle 1 with three members" }
+answer: [a]
+explanation:
+  correct: "Junos names physical interfaces type-fpc/pic/port; xe is 10-Gigabit Ethernet."
+  wrong:
+    b: "ge is Gigabit Ethernet, and the numbers are FPC, PIC and port."
+    c: "The logical unit follows a dot, such as .0."
+    d: "Aggregated Ethernet interfaces are named ae."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-fundamentals/topics/topic-map/device-interfaces.html
+    title: "Device interfaces (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["ge-"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

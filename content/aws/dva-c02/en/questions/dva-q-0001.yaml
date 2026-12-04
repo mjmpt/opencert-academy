@@ -1,0 +1,31 @@
+id: dva-q-0001
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An order API calls a shipping service synchronously. When the shipping service is slow, checkout requests time out, even though shipping labels can be created a few minutes later."
+question: "Which change best decouples checkout from the shipping service?"
+options:
+  - { id: a, text: "Increase the API Gateway integration timeout" }
+  - { id: b, text: "Send a message to an Amazon SQS queue and process shipping labels asynchronously" }
+  - { id: c, text: "Call the shipping service twice in parallel" }
+  - { id: d, text: "Move the shipping service into the same Lambda function" }
+answer: [b]
+explanation:
+  correct: "A queue lets checkout return immediately while a consumer creates labels at its own pace, so a slow dependency no longer fails the user request."
+  wrong:
+    a: "Users still wait on the slow service, and the coupling remains."
+    c: "Doubles load on a slow service without removing the dependency."
+    d: "Keeps the work in the request path and makes the function larger."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-11-24
+    expect: ["queue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

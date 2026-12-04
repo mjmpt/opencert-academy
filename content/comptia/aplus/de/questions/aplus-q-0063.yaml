@@ -1,0 +1,16 @@
+id: aplus-q-0063
+exam: aplus
+lang: de
+scenario: "Eine ältere, ungepatchte VM betreibt ein altes Tool. Sie darf andere Systeme nicht erreichen."
+options:
+  - { id: a, text: "Externer/gebrückter Switch" }
+  - { id: b, text: "NAT mit Portweiterleitung" }
+  - { id: c, text: "Interner oder Host-only-Switch" }
+  - { id: d, text: "Gebrückt mit einer statischen Public-IP" }
+question: "Welche virtuelle Netzwerkeinstellung passt?"
+explanation:
+  correct: "Interne Netzwerke isolieren die VM vom physischen Netzwerk."
+  wrong:
+    a: "Platziert sie im physischen Netzwerk."
+    b: "Stellt Dienste bereit."
+    d: "Stellt sie dem Internet aus."

@@ -1,0 +1,31 @@
+id: cdl-q-0024
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company moves a web app to the cloud and, in the same step, switches its self-managed database to a managed database service. The app code is unchanged."
+question: "Which migration approach is this?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Replatform (move and improve)" }
+  - { id: c, text: "Retire" }
+  - { id: d, text: "Reimagine" }
+answer: [b]
+explanation:
+  correct: "Replatform moves the workload with small changes that use managed services."
+  wrong:
+    a: "Rehost moves without any change."
+    c: "Retire switches the app off."
+    d: "Reimagine redesigns the solution."
+sources:
+  - url: https://cloud.google.com/architecture/migration-to-gcp-getting-started
+    title: "Migrate to Google Cloud: Get started (Cloud Architecture Center)"
+    checked: 2026-11-22
+    expect: ["replatform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

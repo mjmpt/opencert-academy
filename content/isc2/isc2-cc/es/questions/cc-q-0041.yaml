@@ -1,0 +1,16 @@
+id: cc-q-0041
+exam: isc2-cc
+lang: es
+scenario: "Un despacho de abogados quiere donar laptops antiguas. El asistente de TI sugiere borrar las carpetas de clientes y vaciar la papelera de reciclaje."
+question: "¿Qué debe hacer el despacho en su lugar?"
+options:
+  - { id: a, text: "Formatear las unidades rápidamente" }
+  - { id: b, text: "Llevar una lista de lo que se borró" }
+  - { id: c, text: "Renombrar las carpetas" }
+  - { id: d, text: "Sanitizar las unidades (por ejemplo, purgarlas con borrado criptográfico) o destruirlas, y conservar un certificado" }
+explanation:
+  correct: "Borrar o formatear no elimina los datos. NIST SP 800-88 describe la limpieza, la purga y la destrucción; los medios que salen de la organización necesitan purga o destrucción."
+  wrong:
+    a: "Un formateo rápido deja los datos recuperables."
+    b: "Llevar registros no elimina los datos."
+    c: "Renombrar no cambia nada."

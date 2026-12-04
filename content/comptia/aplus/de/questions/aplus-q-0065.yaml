@@ -1,0 +1,16 @@
+id: aplus-q-0065
+exam: aplus
+lang: de
+scenario: "Bevor Sie das Betriebssystem zur Behebung eines Problems neu installieren, haben Sie noch nicht mit dem Benutzer gesprochen."
+question: "Was sollte als Erstes geschehen?"
+options:
+  - { id: a, text: "Sofort neu installieren" }
+  - { id: b, text: "Die Festplatte austauschen" }
+  - { id: c, text: "An den Hersteller eskalieren" }
+  - { id: d, text: "Den Benutzer befragen, herausfinden, was sich geändert hat, und Daten sichern" }
+explanation:
+  correct: "Die Identifizierung des Problems umfasst das Befragen der Benutzer und den Schutz von Daten."
+  wrong:
+    a: "Gefährdet Daten und ist möglicherweise unnötig."
+    b: "Noch nicht gerechtfertigt."
+    c: "Zu früh."

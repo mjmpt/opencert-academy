@@ -1,0 +1,16 @@
+id: ace-q-0045
+exam: gcp-ace
+lang: ja
+scenario: "新しいプロジェクトで Cloud Run API を使用する必要がありますが、そのプロジェクトではまだ利用できません。"
+question: "最初に何が必要ですか。"
+options:
+  - { id: a, text: "新しい請求先アカウントを作成する" }
+  - { id: b, text: "VPC ネットワークを作成する" }
+  - { id: c, text: "すべての開発者に Owner ロールを付与する" }
+  - { id: d, text: "そのプロジェクトで API を有効にする" }
+explanation:
+  correct: "API は使用する前にプロジェクトごとに有効にする必要があります。"
+  wrong:
+    a: "API を有効にするのに必須ではありません。"
+    b: "無関係です。"
+    c: "権限が広すぎます。"

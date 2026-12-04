@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: fr
+scenario: "Une application lit les mêmes données produit des milliers de fois par seconde dans SQL Database, ce qui consomme beaucoup de DTU."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Uniquement un niveau SQL supérieur" }
+  - { id: b, text: "Azure Cache for Redis avec le modèle cache-aside" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "Stockage de niveau Archive" }
+explanation:
+  correct: "Cache-aside avec Redis sert les lectures répétées depuis la mémoire et réduit la charge sur la base de données."
+  wrong:
+    a: "Augmente le coût sans réduire les lectures répétées."
+    c: "Ce n'est pas un cache."
+    d: "Récupération lente."

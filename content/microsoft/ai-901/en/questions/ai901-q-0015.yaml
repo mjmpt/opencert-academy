@@ -1,0 +1,31 @@
+id: ai901-q-0015
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A shop's chat assistant must stay polite, answer only about the shop, and give the phone number when it does not know."
+question: "Where should these rules go?"
+options:
+  - { id: a, text: "In the system message" }
+  - { id: b, text: "In each customer's user prompt" }
+  - { id: c, text: "In the deployment name" }
+  - { id: d, text: "In the content filter configuration only" }
+answer: [a]
+explanation:
+  correct: "The system message sets the assistant's role, tone, scope and rules for the whole conversation."
+  wrong:
+    b: "Customers should not have to write the rules."
+    c: "Names do not change behavior."
+    d: "Filters block harmful content; they do not define scope and tone."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering
+    title: "Prompt engineering techniques (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["system message"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0076
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个安全团队计划对生产系统进行渗透测试。"
+question: "在测试开始之前，必须具备什么？"
+options:
+  - { id: a, text: "书面授权，并明确范围和交战规则" }
+  - { id: b, text: "已完成的整改计划" }
+  - { id: c, text: "新闻稿" }
+  - { id: d, text: "新的防火墙硬件" }
+explanation:
+  correct: "未经书面许可且未约定范围的测试可能违法，并带来危险。"
+  wrong:
+    b: "整改计划是在测试之后才制定的。"
+    c: "不需要。"
+    d: "这不是前提条件。"

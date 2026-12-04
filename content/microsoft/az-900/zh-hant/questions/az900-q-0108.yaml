@@ -1,0 +1,16 @@
+id: az900-q-0108
+exam: az-900
+lang: zh-hant
+scenario: "某部虛擬機器已被刪除，但帳單上仍持續產生費用。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "已刪除的虛擬機器會繼續計費 30 天" }
+  - { id: b, text: "區域會收取額外費用" }
+  - { id: c, text: "例如受管理磁碟或公用 IP 等相關資源未被刪除" }
+  - { id: d, text: "訂閱已升級" }
+explanation:
+  correct: "磁碟、IP 位址與其他虛擬機器資源都是獨立的，會持續計費直到被刪除為止。"
+  wrong:
+    a: "虛擬機器計費方式並非如此。"
+    b: "沒有這種事。"
+    d: "無關。"

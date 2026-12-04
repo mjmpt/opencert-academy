@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: de
+scenario: "Ein Unternehmen behält sein lokales Active Directory bei, möchte aber, dass sich Benutzende mit demselben Passwort bei Microsoft 365 anmelden, wobei die Anmeldung in der Cloud und mit der einfachsten Einrichtung erfolgt."
+question: "Welche Option für hybride Identitäten passt?"
+options:
+  - { id: a, text: "Pass-Through-Authentifizierung" }
+  - { id: b, text: "Verbund mit AD FS" }
+  - { id: c, text: "Gastkonten" }
+  - { id: d, text: "Kennworthashsynchronisierung" }
+explanation:
+  correct: "Die Kennworthashsynchronisierung synchronisiert einen Hash des Kennworthashes, sodass die Authentifizierung in Microsoft Entra ID mit minimaler Infrastruktur erfolgt."
+  wrong:
+    a: "Die Überprüfung erfolgt lokal über Agents."
+    b: "Mehr Infrastruktur; die Anmeldung erfolgt lokal."
+    c: "Für externe Benutzende."

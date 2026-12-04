@@ -1,0 +1,16 @@
+id: aplus-q-0124
+exam: aplus
+lang: de
+scenario: "Ein Techniker bestätigt Malware auf einem PC."
+question: "Was ist der nächste Schritt im Malware-Entfernungsprozess?"
+options:
+  - { id: a, text: "Den Benutzer schulen" }
+  - { id: b, text: "Das System unter Quarantäne stellen, indem es vom Netzwerk getrennt wird" }
+  - { id: c, text: "Die Systemwiederherstellung wieder aktivieren" }
+  - { id: d, text: "Scans planen" }
+explanation:
+  correct: "Die Quarantäne stoppt die Verbreitung vor der Bereinigung."
+  wrong:
+    a: "Letzter Schritt."
+    c: "Kommt später."
+    d: "Nach der Bereinigung."

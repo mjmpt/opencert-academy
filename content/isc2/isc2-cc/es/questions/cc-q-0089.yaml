@@ -1,0 +1,16 @@
+id: cc-q-0089
+exam: isc2-cc
+lang: es
+scenario: "Una enfermera pasa de urgencias a radiología y conserva el acceso a los registros de ambos departamentos."
+question: "¿Qué problema es este?"
+options:
+  - { id: a, text: "Fallo en la verificación de identidad" }
+  - { id: b, text: "Separación de funciones" }
+  - { id: c, text: "Acumulación de privilegios" }
+  - { id: d, text: "No repudio" }
+explanation:
+  correct: "Las personas que cambian de puesto y conservan el acceso anterior acumulan privilegios."
+  wrong:
+    a: "Trata sobre verificar la identidad al incorporarse."
+    b: "Trata sobre dividir tareas."
+    d: "Trata sobre demostrar acciones."

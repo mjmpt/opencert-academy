@@ -1,0 +1,16 @@
+id: cissp-q-0111
+exam: isc2-cissp
+lang: es
+scenario: "Hay cámaras que cubren la entrada, pero nadie las vigila, y las grabaciones duran 48 horas."
+question: "¿Qué aportan las cámaras en esta configuración?"
+options:
+  - { id: a, text: "Disuasión y detección posterior, pero no prevención" }
+  - { id: b, text: "Prevención de la entrada" }
+  - { id: c, text: "Autenticación de visitantes" }
+  - { id: d, text: "Extinción de incendios" }
+explanation:
+  correct: "Las cámaras disuaden y apoyan la detección y la investigación; la retención y la monitorización determinan su valor."
+  wrong:
+    b: "Las cámaras no detienen físicamente la entrada."
+    c: "No autentican a nadie."
+    d: "No tiene relación."

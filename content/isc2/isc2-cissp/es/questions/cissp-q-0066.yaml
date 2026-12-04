@@ -1,0 +1,16 @@
+id: cissp-q-0066
+exam: isc2-cissp
+lang: es
+scenario: "Un inicio de sesión requiere una contraseña y una pregunta de seguridad."
+question: "¿Es esto autenticación multifactor?"
+options:
+  - { id: a, text: "Sí, porque hay dos pasos" }
+  - { id: b, text: "Sí, si la respuesta es larga" }
+  - { id: c, text: "No, ambos son algo que se sabe" }
+  - { id: d, text: "No, porque las preguntas de seguridad son biometría" }
+explanation:
+  correct: "La MFA necesita factores de categorías distintas: algo que se sabe, algo que se tiene y algo que se es."
+  wrong:
+    a: "Los pasos no son factores."
+    b: "La longitud no cambia el tipo de factor."
+    d: "Son conocimiento, no biometría."

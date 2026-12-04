@@ -1,0 +1,17 @@
+id: aif-q-0061
+exam: aif-c01
+lang: ar
+scenario: "يحتفظ ثلاثة مطورين كل بنسخته الخاصة من موجه الإنتاج في التعليمات البرمجية. يريد الفريق موجهًا واحدًا مخزنًا به متغيرات، ومتغيرات مُختبرة، وإصدارات مرقمة يمكن للتطبيق استدعاؤها."
+question: "ما هي ميزة AWS التي تتطابق مع هذا المتطلب؟"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Bedrock Provisioned Throughput" }
+answer: [a]
+explanation:
+  correct: "تقوم إدارة الموجهات (Prompt Management) بتخزين الموجهات القابلة لإعادة الاستخدام مع المتغيرات، وتتيح لك مقارنة البدائل وحفظ الإصدارات لتستخدمها التطبيقات."
+  wrong:
+    b: "يسجل CloudTrail استدعاءات واجهة برمجة التطبيقات ولا يخزن الموجهات."
+    c: "يخزن Feature Store ميزات تعلم الآلة وليس الموجهات."
+    d: "تشتري الإنتاجية المخصصة السعة."

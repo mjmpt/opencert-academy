@@ -1,0 +1,16 @@
+id: az900-q-0065
+exam: az-900
+lang: es
+scenario: "Una empresa mueve su app de RR. HH. de VMs de Azure a un producto SaaS de RR. HH."
+question: "En el modelo de responsabilidad compartida, ¿qué responsabilidad queda siempre en manos de la empresa?"
+options:
+  - { id: a, text: "Aplicar parches al sistema operativo" }
+  - { id: b, text: "La seguridad física del centro de datos" }
+  - { id: c, text: "Mantener el código de la aplicación" }
+  - { id: d, text: "Los datos, dispositivos, cuentas e identidades que usa" }
+explanation:
+  correct: "La información y los datos, los dispositivos, las cuentas y las identidades quedan en manos del cliente en todos los modelos."
+  wrong:
+    a: "El proveedor de SaaS opera el sistema operativo."
+    b: "Siempre es trabajo del proveedor."
+    c: "Lo mantiene el proveedor de SaaS."

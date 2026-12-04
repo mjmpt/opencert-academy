@@ -1,0 +1,19 @@
+id: az900-q-0039
+exam: az-900
+lang: ko
+scenario: >
+  연구실에서는 야간에 3D 모델을 렌더링합니다. 작업이 진행 상황을 자주 저장하므로 작업을 잃지 않고 중지했다가 다시 시작할 수 있습니다. 연구실은 가능한 가장 낮은 컴퓨팅 가격을 원하며 짧은 통지로 VM이 회수되어도 상관하지 않습니다.
+question: >
+  어떤 가격 책정 옵션이 가장 적합합니까?
+options:
+  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: b, text: "3년 예약" }
+  - { id: c, text: "할인이 없는 종량제 VM" }
+  - { id: d, text: "Azure Hybrid Benefit" }
+explanation:
+  correct: >
+    Spot VM은 저렴한 할인율로 유휴 Azure 용량을 사용합니다. Azure는 용량이 다시 필요할 때 이를 회수할 수 있으므로, 다시 시작할 수 있는 일괄 처리 및 렌더링 작업 같은 중단 가능한 작업에 적합합니다.
+  wrong:
+    b: 예약은 야간 작업이 아니라 몇 년 동안 계속 실행되는 VM에 적합합니다.
+    c: 종량제도 작동하지만 중단 가능한 작업의 경우 Spot보다 비용이 더 많이 듭니다.
+    d: Azure Hybrid Benefit은 기존 Windows Server 또는 SQL Server 라이선스를 재사용합니다. 시나리오에서는 라이선스를 언급하지 않습니다.

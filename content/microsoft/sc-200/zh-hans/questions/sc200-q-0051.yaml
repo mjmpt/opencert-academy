@@ -1,0 +1,16 @@
+id: sc200-q-0051
+exam: sc-200
+lang: zh-hans
+scenario: "一个查询需要统计过去一天内每个账户的失败登录次数，并仅显示失败次数超过 50 次的账户。"
+question: "哪个 KQL 模式符合要求？"
+options:
+  - { id: a, text: "project AccountName | take 50" }
+  - { id: b, text: "where Timestamp > ago(1d) | summarize Failures = count() by AccountName | where Failures > 50" }
+  - { id: c, text: "sort by AccountName | top 50" }
+  - { id: d, text: "join with DeviceInfo" }
+explanation:
+  correct: "按账户使用 summarize count() 进行分组统计，随后的 where 语句则根据聚合后的计数进行筛选。"
+  wrong:
+    a: "该语句仅返回任意 50 行，而不会进行计数。"
+    c: "该语句仅进行排序，不会统计失败次数。"
+    d: "该语句仅与设备表连接，不会进行计数。"

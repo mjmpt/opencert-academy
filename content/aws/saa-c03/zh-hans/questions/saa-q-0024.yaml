@@ -1,0 +1,16 @@
+id: saa-q-0024
+exam: saa-c03
+lang: zh-hans
+scenario: "EC2 上的一个关键数据库需要极高且稳定的 IOPS，以及最高的 EBS 持久性。"
+question: "哪种 EBS 卷类型符合要求？"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+explanation:
+  correct: "io2 Block Express 为关键数据库提供最高的预配置 IOPS 和持久性。"
+  wrong:
+    a: "吞吐量优化型 HDD 适用于顺序工作负载。"
+    b: "Cold HDD 适用于不常访问的数据。"
+    c: "通用型 SSD 性能良好，但并非最高 IOPS 和持久性层级。"

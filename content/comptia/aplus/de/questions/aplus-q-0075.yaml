@@ -1,0 +1,16 @@
+id: aplus-q-0075
+exam: aplus
+lang: de
+scenario: "Ein 4K-Monitor läuft mit 1920 x 1080 und wirkt unscharf. Der Adapter ist HDMI 1.4."
+question: "Was behebt das Problem?"
+options:
+  - { id: a, text: "Die Helligkeit verringern" }
+  - { id: b, text: "Ein Kabel und einen Anschluss verwenden, die 4K bei 60 Hz unterstützen, und dann die native Auflösung einstellen" }
+  - { id: c, text: "Den Nachtmodus einschalten" }
+  - { id: d, text: "Den Monitor austauschen" }
+explanation:
+  correct: "Monitore sehen bei nativer Auflösung mit einer passenden Verbindung am besten aus."
+  wrong:
+    a: "Steht in keinem Zusammenhang."
+    c: "Ändert nur die Farben."
+    d: "Er funktioniert mit der richtigen Verbindung bei nativer Auflösung."

@@ -1,0 +1,31 @@
+id: jn-q-0001
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A customer subnet needs 50 usable IPv4 host addresses, carved from 10.20.30.0/24 with as little waste as possible."
+question: "Which prefix length should be used?"
+options:
+  - { id: a, text: "/25" }
+  - { id: b, text: "/26" }
+  - { id: c, text: "/27" }
+  - { id: d, text: "/28" }
+answer: [b]
+explanation:
+  correct: "A /26 leaves 6 host bits: 2^6 minus 2 = 62 usable addresses, the smallest subnet that fits 50 hosts."
+  wrong:
+    a: "A /25 gives 126 hosts, more than needed."
+    c: "A /27 gives only 30 usable hosts."
+    d: "A /28 gives only 14 usable hosts."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (IETF)"
+    checked: 2026-11-22
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

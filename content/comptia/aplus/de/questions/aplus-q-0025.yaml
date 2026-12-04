@@ -1,0 +1,16 @@
+id: aplus-q-0025
+exam: aplus
+lang: de
+scenario: "Ein kleines Büro möchte von zu Hause aus Remote-Zugriff auf sein NAS haben."
+options:
+  - { id: a, text: "TCP 443 vom Router zum NAS weiterleiten" }
+  - { id: b, text: "Ein VPN in das Büronetzwerk mit MFA verwenden" }
+  - { id: c, text: "Das NAS in die DMZ des Routers stellen" }
+  - { id: d, text: "UPnP aktivieren" }
+question: "Welche Option ist am sichersten?"
+explanation:
+  correct: "Ein VPN vermeidet es, das NAS direkt dem Internet auszusetzen."
+  wrong:
+    a: "Setzt das NAS dem Internet aus."
+    c: "Öffnet alle Ports."
+    d: "Lässt Geräte selbst Ports öffnen."

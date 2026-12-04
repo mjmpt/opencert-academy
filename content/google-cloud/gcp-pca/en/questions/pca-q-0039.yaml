@@ -1,0 +1,31 @@
+id: pca-q-0039
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Data scientists retrain a fraud model by hand in notebooks and cannot reproduce last quarter's model."
+question: "What should the architect recommend?"
+options:
+  - { id: a, text: "Keep notebooks but add comments" }
+  - { id: b, text: "Automated ML pipelines with lineage, evaluation gates and a model registry" }
+  - { id: c, text: "Train only once a year" }
+  - { id: d, text: "Store models on a laptop" }
+answer: [b]
+explanation:
+  correct: "Pipelines record lineage and gate promotion on evaluation, making models reproducible."
+  wrong:
+    a: "Still manual and not reproducible."
+    c: "Does not solve reproducibility."
+    d: "Not managed."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction
+    title: "Introduction to pipelines"
+    checked: 2026-11-24
+    expect: ["pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

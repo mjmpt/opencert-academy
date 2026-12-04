@@ -1,0 +1,16 @@
+id: cissp-q-0028
+exam: isc2-cissp
+lang: zh-hans
+scenario: "DLP 规则无法找到员工在共享云盘中创建的机密文档。"
+question: "什么最有助于实现自动化处理？"
+options:
+  - { id: a, text: "增购 DLP 许可证" }
+  - { id: b, text: "延长保留期限" }
+  - { id: c, text: "禁用共享云盘" }
+  - { id: d, text: "为文档应用机器可读的分类标签" }
+explanation:
+  correct: "元数据标签使 DLP、访问控制和加密工具能够自动执行正确的处理措施。"
+  wrong:
+    a: "许可证无法告诉工具哪些内容是敏感的。"
+    b: "保留期限并不能识别数据。"
+    c: "这会中断工作，但无法解决标签问题。"

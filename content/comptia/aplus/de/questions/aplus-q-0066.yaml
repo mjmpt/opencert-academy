@@ -1,0 +1,16 @@
+id: aplus-q-0066
+exam: aplus
+lang: de
+scenario: "Die Theorie eines Technikers war falsch und keine andere Theorie passt zu seinen Fähigkeiten."
+question: "Was sollten Sie tun?"
+options:
+  - { id: a, text: "Eskalieren Sie mit Notizen darüber, was getestet wurde" }
+  - { id: b, text: "Tauschen Sie zufällige Teile aus" }
+  - { id: c, text: "Schließen Sie das Ticket" }
+  - { id: d, text: "Sagen Sie dem Benutzer, dass es nicht repariert werden kann" }
+explanation:
+  correct: "Die Eskalation gibt das Problem mitsamt Nachweisen weiter."
+  wrong:
+    b: "Verschwenderisch und riskant."
+    c: "Problem nicht gelöst."
+    d: "Voreilig."

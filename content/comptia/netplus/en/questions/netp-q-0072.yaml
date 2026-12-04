@@ -1,0 +1,31 @@
+id: netp-q-0072
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clients in a new VLAN get 169.254.x.x addresses. The DHCP server is in another subnet and has a scope for that VLAN."
+question: "What is missing?"
+options:
+  - { id: a, text: "A DHCP relay (IP helper) on the VLAN's gateway interface" }
+  - { id: b, text: "A DNS A record" }
+  - { id: c, text: "An NTP server" }
+  - { id: d, text: "A larger lease time" }
+answer: [a]
+explanation:
+  correct: "DHCP broadcasts do not cross routers; a relay forwards them to the server."
+  wrong:
+    b: "Not related to address assignment."
+    c: "Not related."
+    d: "Clients get no lease at all."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0074
+exam: isc2-cc
+lang: de
+scenario: "Ein Prüfer fordert ein Unternehmen auf nachzuweisen, dass die Zugriffsüberprüfungen im letzten Quartal tatsächlich stattgefunden haben."
+question: "Was benötigt das Unternehmen dafür?"
+options:
+  - { id: a, text: "Eine neue Richtlinie" }
+  - { id: b, text: "Eine Erklärung zur Risikobereitschaft" }
+  - { id: c, text: "Nachweise wie unterzeichnete Prüfprotokolle" }
+  - { id: d, text: "Eine Framework-Lizenz" }
+explanation:
+  correct: "Compliance muss durch Nachweise über die tatsächliche Wirksamkeit und Durchführung von Kontrollen belegt werden."
+  wrong:
+    a: "Eine neue Richtlinie beweist keine vergangenen Aktivitäten."
+    b: "Eine Erklärung zur Risikobereitschaft ist kein Nachweis über durchgeführte Kontrollen."
+    d: "Frameworks stellen selbst keine Nachweise dar."

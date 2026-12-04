@@ -1,0 +1,16 @@
+id: aplus-q-0099
+exam: aplus
+lang: de
+scenario: "Eine Benutzerin möchte sich künftig anstelle eines Kennworts mit ihrem Gesicht anmelden."
+question: "Wo wird dies eingerichtet?"
+options:
+  - { id: a, text: "Zeit und Sprache" }
+  - { id: b, text: "Personalisierung" }
+  - { id: c, text: "Netzwerk und Internet" }
+  - { id: d, text: "Konten > Anmeldeoptionen > Gesichtserkennung (Windows Hello)" }
+explanation:
+  correct: "Die Windows Hello Gesichtserkennung erfordert eine kompatible Infrarotkamera."
+  wrong:
+    a: "Unzusammenhängend."
+    b: "Erscheinungsbild."
+    c: "Unzusammenhängend."

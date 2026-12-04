@@ -1,0 +1,16 @@
+id: ccsp-q-0105
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家公司建立了一套流程，用于接收外部安全研究人员提交的报告、开展分诊评估并发布修复补丁。"
+question: "这属于哪一个 SSDF 实践分组？"
+options:
+  - { id: a, text: "组织准备（Prepare the Organization）" }
+  - { id: b, text: "保护软件（Protect the Software）" }
+  - { id: c, text: "开发高安全性软件（Produce Well-Secured Software）" }
+  - { id: d, text: "响应漏洞（Respond to Vulnerabilities）" }
+explanation:
+  correct: "SSDF 的“响应漏洞”分组涵盖了在软件发布后识别、分析和修复漏洞的活动。"
+  wrong:
+    a: "涵盖角色、工具和需求。"
+    b: "涵盖保护代码和发布物免遭篡改。"
+    c: "涵盖设计、编码和测试。"

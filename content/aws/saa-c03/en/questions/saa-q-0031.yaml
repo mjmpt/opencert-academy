@@ -1,0 +1,31 @@
+id: saa-q-0031
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product catalog on RDS MySQL is overloaded by read queries, while writes are light."
+question: "What is the most direct fix?"
+options:
+  - { id: a, text: "Enable Multi-AZ" }
+  - { id: b, text: "Increase storage size" }
+  - { id: c, text: "Add read replicas and send read traffic to them" }
+  - { id: d, text: "Switch to Glacier storage" }
+answer: [c]
+explanation:
+  correct: "Read replicas offload read traffic from the primary instance."
+  wrong:
+    a: "The Multi-AZ standby of a single instance does not serve reads."
+    b: "Storage size does not add read capacity."
+    d: "Not a database option."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with DB instance read replicas (Amazon RDS)"
+    checked: 2026-11-22
+    expect: ["read replica"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

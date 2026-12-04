@@ -1,0 +1,16 @@
+id: az305-q-0058
+exam: az-305
+lang: pt-br
+scenario: "Uma conta de armazenamento e um banco SQL devem ser acessíveis somente a partir das VNets da empresa e do ambiente local, nunca pela internet."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Somente service endpoints" }
+  - { id: b, text: "Endpoints privados com zonas DNS privadas, e acesso de rede público desabilitado" }
+  - { id: c, text: "Regras de NSG na conta de armazenamento" }
+  - { id: d, text: "Uma política de WAF" }
+explanation:
+  correct: "Os endpoints privados dão aos recursos PaaS IPs privados. Com o DNS configurado e o acesso público desabilitado, eles não ficam acessíveis pela internet."
+  wrong:
+    a: "Os serviços mantêm endpoints públicos."
+    c: "Os NSGs não se aplicam a serviços PaaS."
+    d: "Protege aplicações web, não serviços de dados."

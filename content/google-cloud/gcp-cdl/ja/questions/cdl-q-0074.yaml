@@ -1,0 +1,16 @@
+id: cdl-q-0074
+exam: gcp-cdl
+lang: ja
+scenario: "インシデントの最中に、エンジニアは、マイクロサービスの連鎖の中で、どのサービスがチェックアウトのリクエストの遅延の大部分を生んでいるかを確認する必要があります。"
+question: "どのツールが適していますか。"
+options:
+  - { id: a, text: "Cloud Billing のレポート" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Profiler" }
+  - { id: d, text: "Cloud Trace" }
+explanation:
+  correct: "Cloud Trace は、サービスをまたいでリクエストを追跡し、どこでレイテンシが生じているかを示します。"
+  wrong:
+    a: "リクエストの遅延ではなく、コストを示します。"
+    b: "エラーをグループ化するものであり、サービスをまたぐタイミングを示すものではありません。"
+    c: "コード内の CPU やメモリの使用状況を示すものであり、サービスをまたいだリクエストごとの経路を示すものではありません。"

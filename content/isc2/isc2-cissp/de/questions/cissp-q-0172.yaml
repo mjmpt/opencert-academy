@@ -1,0 +1,16 @@
+id: cissp-q-0172
+exam: isc2-cissp
+lang: de
+scenario: "Ransomware breitet sich von einem infizierten Dateiserver auf weitere aus."
+question: "Was sollte das Incident-Team zuerst tun?"
+options:
+  - { id: a, text: "Sofort alle Server aus dem Backup wiederherstellen" }
+  - { id: b, text: "Die Ausbreitung eindämmen, indem die infizierten Systeme isoliert werden" }
+  - { id: c, text: "Ein Lessons-Learned-Meeting abhalten" }
+  - { id: d, text: "Das Lösegeld zahlen" }
+explanation:
+  correct: "Eindämmung (Containment) stoppt weiteren Schaden. Beseitigung und Wiederherstellung folgen danach, anschließend Lessons Learned."
+  wrong:
+    a: "Backups können erneut infiziert werden, solange die Ausbreitung anhält."
+    c: "Kommt erst am Ende."
+    d: "Nicht der erste Schritt und nicht empfohlen."

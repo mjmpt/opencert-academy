@@ -1,0 +1,16 @@
+id: cc-q-0100
+exam: isc2-cc
+lang: ja
+scenario: "あるプロトコルは、SYN、SYN-ACK、ACKで接続を確立し、失われたデータを再送します。"
+question: "これはどのプロトコルですか。"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "ICMP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "TCP" }
+explanation:
+  correct: "TCPは3ウェイハンドシェイクと信頼性のある配信を使用します。"
+  wrong:
+    a: "コネクションレス型のプロトコルです。"
+    b: "診断用のプロトコルです。"
+    c: "アドレス解決用のプロトコルです。"

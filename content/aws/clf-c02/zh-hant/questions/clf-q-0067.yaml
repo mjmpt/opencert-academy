@@ -1,0 +1,16 @@
+id: clf-q-0067
+exam: clf-c02
+lang: zh-hant
+scenario: "一家零售商預期在特價日會有大量流量，希望防禦大規模 DDoS 攻擊，在攻擊期間能聯絡 AWS 應變團隊，並避免因攻擊引起的擴充費用。"
+question: "它應該使用哪一項方案？"
+options:
+  - { id: a, text: "僅使用 Shield Standard" }
+  - { id: b, text: "僅使用 AWS WAF" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+explanation:
+  correct: "Shield Advanced 是付費等級，提供加強的 DDoS 防護、Shield Response Team 支援，以及成本保護。"
+  wrong:
+    a: "Standard 會自動提供防護，但沒有應變團隊支援，也沒有成本保護。"
+    b: "WAF 會過濾請求，但不提供 DDoS 應變或成本保護。"
+    c: "GuardDuty 偵測威脅，但不會緩解 DDoS 攻擊。"

@@ -1,0 +1,31 @@
+id: jn-q-0074
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A policy term uses route-filter 203.0.113.0/24 upto /26."
+question: "Which route does it match?"
+options:
+  - { id: a, text: "203.0.113.0/27" }
+  - { id: b, text: "203.0.112.0/23" }
+  - { id: c, text: "203.0.113.64/26" }
+  - { id: d, text: "198.51.100.0/24" }
+answer: [c]
+explanation:
+  correct: "upto /26 matches prefixes inside 203.0.113.0/24 with lengths from /24 through /26."
+  wrong:
+    a: "/27 is longer than the upto limit."
+    b: "This is shorter than /24 and outside the match."
+    d: "This is outside the prefix."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/policy-routing-policies-overview.html
+    title: "Routing policies overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["import"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

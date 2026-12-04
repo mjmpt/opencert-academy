@@ -1,0 +1,16 @@
+id: cc-q-0057
+exam: isc2-cc
+lang: de
+scenario: "Ein Einzelhändler verlangt für die Anmeldung zu einem Newsletter das Geburtsdatum und die Wohnadresse der Kunden."
+question: "Welches Konzept ist hier am stärksten gefährdet?"
+options:
+  - { id: a, text: "Verfügbarkeit" }
+  - { id: b, text: "Integrität" }
+  - { id: c, text: "Datenschutz, da mehr personenbezogene Daten erhoben werden als erforderlich" }
+  - { id: d, text: "Nichtabstreitbarkeit" }
+explanation:
+  correct: "Datenschutz umfasst das Prinzip der Datenminimierung: Erheben Sie nur die Daten, die für den jeweiligen Zweck erforderlich sind."
+  wrong:
+    a: "Es geht nicht um Betriebszeit oder Erreichbarkeit."
+    b: "Die Daten werden nicht verändert."
+    d: "Es geht nicht um den Nachweis von Aktionen."

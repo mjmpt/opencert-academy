@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: pt-br
+scenario: "Um gerente de TI quer descobrir os servidores locais, avaliar sua prontidão e custo para o Azure e depois migrá-los."
+question: "Qual serviço é o hub central para isso?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "O Azure Migrate oferece ferramentas de descoberta, avaliação e migração num só lugar."
+  wrong:
+    a: "Recomendações para recursos existentes do Azure."
+    c: "Gerencia recursos fora do Azure sem movê-los."
+    d: "Regras de governança."

@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: ja
+scenario: "ビジネスアナリストは、整理された売上データに対して、対話的なダッシュボードを必要としています。"
+question: "ソリューションには何を含めるべきですか？"
+options:
+  - { id: a, text: "セマンティックモデルと Power BI レポートを備えたウェアハウスまたは lakehouse" }
+  - { id: b, text: "毎週メールで送られる生の CSV ファイル" }
+  - { id: c, text: "Event Grid のサブスクリプション" }
+  - { id: d, text: "API Management の製品" }
+explanation:
+  correct: "セマンティックモデルを備えた、整理済みデータのウェアハウスまたは lakehouse が、対話的な BI をサポートします。"
+  wrong:
+    b: "対話性がありません。"
+    c: "イベントのルーティングです。"
+    d: "API の公開です。"

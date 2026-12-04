@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: ko
+scenario: "보안 책임자는 모든 EBS 볼륨이 암호화되어 있는지에 대한 지속적인 기록을 원하며, 볼륨 상태가 언제 바뀌었는지 보여 주는 이력도 필요합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Config는 리소스 구성 이력을 기록하고, 암호화된 볼륨을 요구하는 것 같은 규칙에 따라 리소스를 평가합니다."
+  wrong:
+    a: "CloudTrail은 API 호출을 기록하며, 그 결과로 생긴 구성 상태와 규칙 준수 여부는 기록하지 않습니다."
+    b: "CloudWatch는 지표, 로그, 경보를 다룹니다."
+    c: "Artifact는 AWS 규정 준수 보고서를 제공합니다."

@@ -1,0 +1,16 @@
+id: sc900-q-0026
+exam: sc-900
+lang: de
+scenario: "Ein Sicherheitsteam möchte ein Tool, das automatisch Reaktionsschritte wie das Deaktivieren eines Kontos ausführt, wenn bestimmte Warnungen erscheinen."
+question: "Welches Konzept beschreibt dies?"
+options:
+  - { id: a, text: "Nur SIEM" }
+  - { id: b, text: "CSPM" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "SOAR" }
+explanation:
+  correct: "Security Orchestration, Automation and Response führt automatisierte Playbooks bei Warnungen aus."
+  wrong:
+    a: "SIEM sammelt und erkennt; Automatisierung ist SOAR."
+    b: "Verwaltung der Sicherheitslage."
+    c: "Verhinderung von Datenverlust."

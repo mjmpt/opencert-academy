@@ -1,0 +1,16 @@
+id: az900-q-0126
+exam: az-900
+lang: ar
+scenario: "تريد شركة خدمة سحابية لتخزين المستخدمين والمجموعات وتسجيل دخولهم إلى Microsoft 365 وتطبيقات SaaS."
+question: "ما هي الخدمة المناسبة؟"
+options:
+  - { id: a, text: "Microsoft Entra ID" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Microsoft Entra ID هي خدمة إدارة الهوية والوصول السحابية من Microsoft."
+  wrong:
+    b: "تخزن الأسرار."
+    c: "قواعد الموارد."
+    d: "حل الأسماء."

@@ -1,0 +1,16 @@
+id: aplus-q-0129
+exam: aplus
+lang: de
+scenario: "Ein Angreifer nutzt eine Schwachstelle aus, für die der Hersteller noch kein Update veröffentlicht hat."
+question: "Wie wird dies bezeichnet?"
+options:
+  - { id: a, text: "Brute Force" }
+  - { id: b, text: "SQL Injection" }
+  - { id: c, text: "Zero-Day-Angriff" }
+  - { id: d, text: "Evil Twin" }
+explanation:
+  correct: "Ein Zero-Day-Angriff nutzt eine Sicherheitslücke aus, für die es noch keine Behebung gibt."
+  wrong:
+    a: "Passwort-Raten."
+    b: "Angriff über Datenbankeingaben."
+    d: "Gefälschter Access Point."

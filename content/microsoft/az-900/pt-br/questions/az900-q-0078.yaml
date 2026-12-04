@@ -1,0 +1,16 @@
+id: az900-q-0078
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa precisa garantir que todo recurso novo cumpra automaticamente os padrões corporativos e as regras regulatórias."
+question: "Qual benefício da nuvem é esse?"
+options:
+  - { id: a, text: "Escalabilidade" }
+  - { id: b, text: "Alta disponibilidade" }
+  - { id: c, text: "Governança" }
+  - { id: d, text: "Elasticidade" }
+explanation:
+  correct: "Os recursos de governança da nuvem, como templates e políticas, ajudam as implantações a cumprir os padrões e as regras de conformidade."
+  wrong:
+    a: "Trata da capacidade."
+    b: "Trata do tempo no ar."
+    d: "Trata da mudança automática de capacidade."

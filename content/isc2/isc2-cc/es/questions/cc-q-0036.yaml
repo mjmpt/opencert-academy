@@ -1,0 +1,16 @@
+id: cc-q-0036
+exam: isc2-cc
+lang: es
+scenario: "Una empresa pasa de \"confiar en todo lo que hay dentro de la red de la oficina\" a verificar al usuario, al dispositivo y la solicitud cada vez que alguien accede a una aplicación."
+question: "¿Qué enfoque es este?"
+options:
+  - { id: a, text: "Defensa en profundidad" }
+  - { id: b, text: "Confianza cero" }
+  - { id: c, text: "Traducción de direcciones de red" }
+  - { id: d, text: "Aislamiento físico (air gap)" }
+explanation:
+  correct: "La confianza cero elimina la confianza implícita basada en la ubicación de la red y evalúa cada solicitud de acceso."
+  wrong:
+    a: "La defensa en profundidad superpone controles; por sí sola no elimina la confianza implícita."
+    c: "La NAT traduce direcciones; no es un modelo de acceso."
+    d: "El aislamiento físico separa los sistemas por completo."

@@ -1,0 +1,16 @@
+id: cdl-q-0029
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業の親グループは、データを別のクラウドプロバイダーに保存しています。アナリストは、Google Cloud にコピーせずに、そのデータを BigQuery でクエリしたいと考えています。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "Database Migration Service" }
+  - { id: c, text: "BigQuery Omni" }
+  - { id: d, text: "Cloud Storage Autoclass" }
+explanation:
+  correct: "BigQuery Omni を使うと、他のクラウドに保存されたデータを、移動させずに BigQuery でクエリできます。"
+  wrong:
+    a: "AlloyDB Omni は、どこでも実行できるデータベースエンジンであり、他のクラウドのデータに対するクエリの層ではありません。"
+    b: "これはデータベースを移動させるものです。"
+    d: "これはストレージクラスを管理するものです。"

@@ -1,0 +1,17 @@
+id: az900-q-0139
+exam: az-900
+lang: ko
+scenario: "CISO가 우선순위가 지정된 권장 사항과 함께 Azure 보안 태세 점수를 원합니다."
+question: "어떤 서비스가 이를 제공합니까?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Monitor 경고" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+answer: [c]
+explanation:
+  correct: "Defender for Cloud는 보안 점수와 보안 권장 사항을 보여줍니다."
+  wrong:
+    a: "플랫폼 상태입니다."
+    b: "메트릭 및 로그 경고입니다."
+    d: "마이그레이션 도구입니다."

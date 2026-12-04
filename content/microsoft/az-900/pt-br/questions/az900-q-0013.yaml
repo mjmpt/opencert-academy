@@ -1,0 +1,24 @@
+id: az900-q-0013
+exam: az-900
+lang: pt-br
+scenario: >
+  Um escritório de contabilidade precisa guardar arquivos de auditorias encerradas
+  por sete anos. Ninguém os lê, a menos que o fisco peça, e o escritório tem vários
+  dias para responder a esse pedido. O escritório quer o menor custo de
+  armazenamento.
+question: >
+  Qual camada de acesso de blob se encaixa?
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Cool" }
+  - { id: c, text: "Cold" }
+  - { id: d, text: "Archive" }
+explanation:
+  correct: >
+    A camada archive tem o menor custo de armazenamento e serve para dados guardados
+    por muito tempo e lidos raramente. Ler um blob arquivado exige reidratação, que
+    pode levar horas, e o escritório pode esperar dias.
+  wrong:
+    a: "Hot tem o maior custo de armazenamento e serve para dados lidos com frequência."
+    b: "Cool é mais barata que hot, mas custa mais para armazenar que archive. Serve para dados lidos de vez em quando."
+    c: "Cold custa mais para armazenar que archive. Serve para dados pouco lidos que precisam ficar online."

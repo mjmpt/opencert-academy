@@ -1,0 +1,16 @@
+id: sc900-q-0054
+exam: sc-900
+lang: de
+scenario: "Aufzeichnungen klinischer Studien müssen nach Abschluss einer Studie 25 Jahre lang aufbewahrt werden und dürfen weder bearbeitet noch gelöscht werden."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Eine DLP-Richtlinie" }
+  - { id: b, text: "Eine Richtlinie für bedingten Zugriff" }
+  - { id: c, text: "Eine Vertraulichkeitsbezeichnung nur mit Wasserzeichen" }
+  - { id: d, text: "Eine Aufbewahrungsbezeichnung, die Elemente als Datensätze (Records) mit ereignisbasierter Aufbewahrung deklariert" }
+explanation:
+  correct: "Datensatzbezeichnungen mit ereignisbasierter Aufbewahrung sperren Elemente und bewahren sie für den erforderlichen Zeitraum auf."
+  wrong:
+    a: "Verhindert das Teilen, keine Aufbewahrung."
+    b: "Steuert die Anmeldung."
+    c: "Markiert Inhalte, keine Aufbewahrung."

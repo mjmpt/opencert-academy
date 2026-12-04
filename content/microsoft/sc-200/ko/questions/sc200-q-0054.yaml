@@ -1,0 +1,16 @@
+id: sc200-q-0054
+exam: sc-200
+lang: ko
+scenario: "디바이스가 손상된 후 분석가는 공격자가 해당 디바이스에서 어떤 다른 디바이스, 계정 및 리소스에 도달할 수 있는지 확인하고자 합니다."
+question: "어떤 기능이 이를 보여 줍니까?"
+options:
+  - { id: a, text: "Sentinel 관심 목록(watchlist)" }
+  - { id: b, text: "디바이스 타임라인" }
+  - { id: c, text: "영향 반경(blast radius)을 보여 주는 헌팅 그래프" }
+  - { id: d, text: "보안 점수(Secure Score) 기록" }
+explanation:
+  correct: "헌팅 그래프는 손상된 자산으로부터의 영향 반경을 포함하여 엔터티 간의 관계와 경로를 시각화합니다."
+  wrong:
+    a: "참조 데이터입니다."
+    b: "단일 디바이스의 이벤트만 보여 줍니다."
+    d: "보안 태세 추세입니다."

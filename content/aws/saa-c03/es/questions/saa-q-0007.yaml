@@ -1,0 +1,16 @@
+id: saa-q-0007
+exam: saa-c03
+lang: es
+scenario: "Una aplicación guarda la contraseña de su base de datos RDS en el código fuente. Seguridad exige rotación automática de la contraseña sin cambiar el código tras cada rotación."
+question: "¿Qué solución encaja?"
+options:
+  - { id: a, text: "Guardar la credencial en AWS Secrets Manager con la rotación activada y leerla en tiempo de ejecución" }
+  - { id: b, text: "Cifrar la contraseña en el código con KMS" }
+  - { id: c, text: "Poner la contraseña en una variable de entorno en cada instancia" }
+  - { id: d, text: "Usar un usuario de IAM para la base de datos" }
+explanation:
+  correct: "Secrets Manager guarda secretos de forma segura y puede rotar automáticamente las credenciales de RDS; la aplicación obtiene el valor actual con su rol de IAM."
+  wrong:
+    b: "Sigue en el código; la rotación exigiría volver a implementar."
+    c: "Sin rotación."
+    d: "Las credenciales de la base de datos siguen necesitando gestión; Secrets Manager se encarga de la rotación."

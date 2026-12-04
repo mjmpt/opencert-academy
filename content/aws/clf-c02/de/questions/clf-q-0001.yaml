@@ -1,0 +1,16 @@
+id: clf-q-0001
+exam: clf-c02
+lang: de
+scenario: "Ein Einzelhändler kauft alle vier Jahre genügend Server, um seine Spitzenlast während der Feiertage abzudecken. Die meiste Zeit des Jahres laufen diese Server mit 15 Prozent Auslastung."
+question: "Welcher Vorteil des Cloud Computing adressiert diese Verschwendung am direktesten?"
+options:
+  - { id: a, text: "In wenigen Minuten global verfügbar sein" }
+  - { id: b, text: "Von massiven Skaleneffekten profitieren" }
+  - { id: c, text: "Kapazitäten nicht mehr schätzen müssen" }
+  - { id: d, text: "Kein Geld mehr für Betrieb und Wartung von Rechenzentren ausgeben" }
+explanation:
+  correct: "Für Spitzenlasten einzukaufen und Kapazitäten ungenutzt zu lassen, ist genau das Problem, das \"Kapazitäten nicht mehr schätzen müssen\" beschreibt. Auf AWS fügt der Einzelhändler Kapazitäten für die Feiertage hinzu und entfernt sie danach wieder."
+  wrong:
+    a: "Globale Reichweite bezieht sich auf die Bereitstellung an mehr Standorten, nicht auf ungenutzte Kapazitäten."
+    b: "Skaleneffekte senken die Stückpreise von AWS. Sie verhindern nicht, dass der Einzelhändler zu viel einkauft."
+    d: "Dieser Vorteil betrifft den Wartungsaufwand von Rechenzentren, nicht die Dimensionierung für eine Spitzenlast."

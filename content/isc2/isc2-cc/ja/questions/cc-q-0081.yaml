@@ -1,0 +1,16 @@
+id: cc-q-0081
+exam: isc2-cc
+lang: ja
+scenario: "CFOのみを標的にし、実際の買収に関する詳細情報を使って送金を要求するメールが届きました。"
+question: "これはどの攻撃ですか。"
+options:
+  - { id: a, text: "スミッシング" }
+  - { id: b, text: "ホエーリング" }
+  - { id: c, text: "テールゲーティング" }
+  - { id: d, text: "ベイティング" }
+explanation:
+  correct: "ホエーリングは、経営幹部を狙ったスピアフィッシングです。"
+  wrong:
+    a: "SMSを用いた攻撃です。"
+    c: "物理的な侵入手法です。"
+    d: "USBドライブなどの罠を用いる手法です。"

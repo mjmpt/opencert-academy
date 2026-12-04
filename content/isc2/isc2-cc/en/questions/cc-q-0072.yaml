@@ -1,0 +1,31 @@
+id: cc-q-0072
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst is asked to choose between suppliers, one of which is owned by their spouse."
+question: "What is the ethical action?"
+options:
+  - { id: a, text: "Choose the spouse's firm if it is cheapest" }
+  - { id: b, text: "Choose the other firm silently" }
+  - { id: c, text: "Ask the spouse for a discount" }
+  - { id: d, text: "Disclose the conflict and step back from the decision" }
+answer: [d]
+explanation:
+  correct: "Conflicts of interest must be disclosed to act honorably."
+  wrong:
+    a: "Still a hidden conflict."
+    b: "Conflict still undisclosed."
+    c: "Worse."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-11-24
+    expect: ["code of ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

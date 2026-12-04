@@ -1,0 +1,31 @@
+id: a85-q-0043
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Switches of the same model arrive with three different firmware versions."
+question: "What should happen during staging?"
+options:
+  - { id: a, text: "Leave them; versions do not matter" }
+  - { id: b, text: "Align them to one approved firmware version" }
+  - { id: c, text: "Use the oldest version" }
+  - { id: d, text: "Downgrade all to factory defaults only" }
+answer: [b]
+explanation:
+  correct: "Staging aligns firmware so behaviour is consistent and supported."
+  wrong:
+    a: "Mixed versions cause inconsistent behaviour."
+    c: "Not a selection rule."
+    d: "Does not align versions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-25
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

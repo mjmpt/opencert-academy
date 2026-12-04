@@ -1,0 +1,16 @@
+id: aif-q-0061
+exam: aif-c01
+lang: ko
+scenario: "개발자 세 명이 각자 코드에 운영용 프롬프트 사본을 따로 보관하고 있습니다. 팀은 변수를 가진 저장된 프롬프트 하나, 테스트한 변형들, 번호가 매겨진 버전을 두고 앱이 이를 호출하기를 원합니다."
+question: "어떤 AWS 기능이 적합합니까?"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Bedrock Provisioned Throughput" }
+explanation:
+  correct: "Prompt Management는 변수를 가진 재사용 가능한 프롬프트를 저장하고, 변형을 비교하며, 앱이 사용할 수 있도록 버전을 저장하게 합니다."
+  wrong:
+    b: "CloudTrail은 API 호출을 기록하며, 프롬프트를 저장하지 않습니다."
+    c: "Feature Store는 ML 피처를 저장하며, 프롬프트를 저장하지 않습니다."
+    d: "Provisioned Throughput은 처리 용량을 확보하는 기능입니다."

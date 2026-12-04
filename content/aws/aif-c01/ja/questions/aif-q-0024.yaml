@@ -1,0 +1,16 @@
+id: aif-q-0024
+exam: aif-c01
+lang: ja
+scenario: "あるチームは本番環境のプロンプトを頻繁に変更しており、どのバージョンがどの回答を生成したかを把握し、迅速にロールバックできるようにしたいと考えています。"
+question: "役立つAWS機能はどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Amazon Bedrock Prompt Managementは、変数やバージョンとともにプロンプトを保存し、チームがテスト、追跡、ロールバックを行えるようにします。"
+  wrong:
+    b: "AWS Artifactはコンプライアンスレポートを提供します。"
+    c: "Amazon Macieは機密データを検出します。"
+    d: "SageMaker Model Monitorはモデルとデータの品質を追跡します。"

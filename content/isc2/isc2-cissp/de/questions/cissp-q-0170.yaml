@@ -1,0 +1,16 @@
+id: cissp-q-0170
+exam: isc2-cissp
+lang: de
+scenario: "Ein Treasury-Team verlangt, dass eine Person eine Lieferantenzahlung erstellt und eine andere Person sie freigibt."
+question: "Welches Prinzip wird angewendet?"
+options:
+  - { id: a, text: "Funktionstrennung (Separation of Duties)" }
+  - { id: b, text: "Need to know" }
+  - { id: c, text: "Job Rotation" }
+  - { id: d, text: "Nur Least Privilege" }
+explanation:
+  correct: "Funktionstrennung teilt eine sensible Aufgabe auf, sodass keine einzelne Person allein einen Betrug durchführen kann."
+  wrong:
+    b: "Betrifft den Zugriff auf Informationen."
+    c: "Wechsel von Personen zwischen Rollen."
+    d: "Verwandt, aber die Aufteilung der Aufgaben ist entscheidend."

@@ -1,0 +1,31 @@
+id: cc-q-0078
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A recovery site has power, cooling and network links, but no servers or data loaded."
+question: "Which type of site is it?"
+options:
+  - { id: a, text: "Hot site" }
+  - { id: b, text: "Warm site" }
+  - { id: c, text: "Cold site" }
+  - { id: d, text: "Mirror site" }
+answer: [c]
+explanation:
+  correct: "A cold site offers space and utilities only."
+  wrong:
+    a: "Would be ready to run."
+    b: "Would have equipment."
+    d: "Fully duplicated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/disaster_recovery_plan
+    title: "Disaster recovery plan (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["disaster recovery plan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

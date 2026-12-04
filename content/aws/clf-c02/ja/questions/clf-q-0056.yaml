@@ -1,0 +1,16 @@
+id: clf-q-0056
+exam: clf-c02
+lang: ja
+scenario: "AWS Well-Architectedレビューの結果、チームの本番インスタンスが実測負荷の3倍のサイズになっており、毎月の請求書の責任者も決まっていないことが判明しました。"
+question: "これらの指摘事項はどの柱に該当しますか。"
+options:
+  - { id: a, text: "コスト最適化 (Cost optimization)" }
+  - { id: b, text: "信頼性 (Reliability)" }
+  - { id: c, text: "セキュリティ (Security)" }
+  - { id: d, text: "運用上の優秀性 (Operational excellence)" }
+explanation:
+  correct: "過剰なサイズのリソースやコスト責任者の不在はコスト最適化の指摘事項です。価値を生むものだけに支払い、コストを責任者に割り当てることが求められます。"
+  wrong:
+    b: "信頼性は障害からの復旧や需要への対応に関する柱です。"
+    c: "セキュリティはアイデンティティ、データ保護、追跡可能性を扱います。"
+    d: "運用上の優秀性は変更管理や運用の進め方を扱う柱であり、支出の責任管理ではありません。"

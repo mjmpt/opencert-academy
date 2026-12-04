@@ -1,0 +1,16 @@
+id: netp-q-0004
+exam: netplus
+lang: ja
+scenario: "ある動画ストリーミングアプリは一部のパケット損失は許容できますが遅延は許容できないため、開発者はコネクションレス型のトランスポートを選択しました。"
+question: "どのプロトコルを選択しましたか。"
+options:
+  - { id: a, text: "TCP" }
+  - { id: b, text: "UDP" }
+  - { id: c, text: "ICMP" }
+  - { id: d, text: "ARP" }
+explanation:
+  correct: "UDP は接続の確立や再送を行わずにデータグラムを送信するため、リアルタイムメディアに適しています。"
+  wrong:
+    a: "再送機能を備えたコネクション型プロトコルです。"
+    c: "診断やエラー通知に使用されます。"
+    d: "LAN 上でアドレスを解決します。"

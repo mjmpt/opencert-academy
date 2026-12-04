@@ -1,0 +1,31 @@
+id: dva-q-0076
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function writes to a database that can handle only 50 concurrent connections. During spikes, Lambda scales far beyond that."
+question: "Which setting protects the database?"
+options:
+  - { id: a, text: "Reserved concurrency of 50 on the function" }
+  - { id: b, text: "Provisioned concurrency of 50" }
+  - { id: c, text: "A longer timeout" }
+  - { id: d, text: "Larger memory" }
+answer: [a]
+explanation:
+  correct: "Reserved concurrency caps the function's concurrent executions, which limits parallel database connections."
+  wrong:
+    b: "Pre-initializes environments but does not cap scaling above 50."
+    c: "Increases connection hold time."
+    d: "Does not limit concurrency."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+    title: "Configuring reserved concurrency"
+    checked: 2026-11-24
+    expect: ["provisioned concurrency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

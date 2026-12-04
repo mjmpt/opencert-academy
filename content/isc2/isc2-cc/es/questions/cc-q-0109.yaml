@@ -1,0 +1,16 @@
+id: cc-q-0109
+exam: isc2-cc
+lang: es
+scenario: "Una empresa alquila máquinas virtuales y aplica ella misma los parches de sus sistemas operativos."
+question: "¿Qué modelo de servicio en la nube es este?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Nube comunitaria" }
+explanation:
+  correct: "En IaaS el cliente administra el sistema operativo y lo que está por encima."
+  wrong:
+    a: "El proveedor ejecuta la aplicación."
+    c: "El proveedor ejecuta el sistema operativo."
+    d: "Es un modelo de despliegue."

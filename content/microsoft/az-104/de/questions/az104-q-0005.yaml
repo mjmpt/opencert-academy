@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: de
+scenario: "Eine Teamleitung muss alle Ressourcen in einer Ressourcengruppe erstellen und verwalten können, darf aber niemand anderem Zugriff gewähren."
+question: "Welche integrierte Rolle passt?"
+options:
+  - { id: a, text: "Besitzer (Owner)" }
+  - { id: b, text: "Mitwirkender (Contributor)" }
+  - { id: c, text: "Leser (Reader)" }
+  - { id: d, text: "Benutzerzugriffsadministrator (User Access Administrator)" }
+explanation:
+  correct: "Mitwirkender kann alle Ressourcen verwalten, jedoch keine Rollen zuweisen."
+  wrong:
+    a: "Besitzer kann auch Rollen zuweisen."
+    c: "Nur Lesezugriff."
+    d: "Verwaltet ausschließlich den Zugriff."

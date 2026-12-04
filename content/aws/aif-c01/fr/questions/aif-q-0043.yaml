@@ -1,0 +1,16 @@
+id: aif-q-0043
+exam: aif-c01
+lang: fr
+scenario: "Une banque doit expliquer chaque décision de crédit au régulateur et traiter 2 millions de demandes par an sur des données tabulaires, avec des résultats qui restent identiques pour une même entrée."
+question: "Quelle approche convient le mieux ?"
+options:
+  - { id: a, text: "Utiliser un grand modèle de fondation via un prompt pour évaluer le risque de crédit" }
+  - { id: b, text: "Un modèle de ML traditionnel entraîné sur des données de demandes étiquetées, avec attribution des caractéristiques" }
+  - { id: c, text: "Un modèle de clustering non supervisé" }
+  - { id: d, text: "Un service de synthèse vocale (text-to-speech)" }
+explanation:
+  correct: "Les exigences réglementaires et d'explicabilité, les données structurées et le volume élevé orientent vers un modèle de ML supervisé traditionnel qui fournit des scores stables et explicables."
+  wrong:
+    a: "La sortie d'un modèle de fondation peut varier d'une exécution à l'autre, est difficile à expliquer et coûte plus cher par décision à ce volume."
+    c: "Le clustering ne prédit pas un résultat étiqueté tel qu'un défaut de paiement."
+    d: "Amazon Polly convertit du texte en parole ; il n'évalue pas les demandes de crédit."

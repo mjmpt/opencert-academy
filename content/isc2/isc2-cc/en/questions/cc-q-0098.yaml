@@ -1,0 +1,31 @@
+id: cc-q-0098
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst sees traffic on TCP port 22."
+question: "Which protocol is most likely in use?"
+options:
+  - { id: a, text: "Telnet" }
+  - { id: b, text: "HTTP" }
+  - { id: c, text: "SSH" }
+  - { id: d, text: "DNS" }
+answer: [c]
+explanation:
+  correct: "SSH uses port 22 for encrypted remote access."
+  wrong:
+    a: "Port 23."
+    b: "Port 80."
+    d: "Port 53."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

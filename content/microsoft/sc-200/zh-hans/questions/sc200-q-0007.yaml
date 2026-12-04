@@ -1,0 +1,16 @@
+id: sc200-q-0007
+exam: sc-200
+lang: zh-hans
+scenario: "来自特定分析规则的每个新 Sentinel 事件都必须以无代码方式分配给身份团队并添加标记。"
+question: "分析人员应创建什么？"
+options:
+  - { id: a, text: "在创建事件时触发的自动化规则" }
+  - { id: b, text: "在 Logic Apps 中构建的剧本" }
+  - { id: c, text: "监视列表 (Watchlist)" }
+  - { id: d, text: "工作簿" }
+explanation:
+  correct: "自动化规则可以在创建事件时分配所有者、更改状态和添加标记，并可调用剧本以执行更复杂的工作。"
+  wrong:
+    b: "可行，但针对自动化规则原生即可完成的任务额外需要一个 Logic App。"
+    c: "用于存储参考数据。"
+    d: "用于可视化数据。"

@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: zh-hant
+scenario: "一個純語音助理對大多數使用者都運作良好，但聽障客戶無法使用。"
+question: "設計團隊應該處理哪一項原則？"
+options:
+  - { id: a, text: "公平性" }
+  - { id: b, text: "透明度" }
+  - { id: c, text: "隱私與安全" }
+  - { id: d, text: "包容性" }
+explanation:
+  correct: "包容性代表設計時要讓各種能力的人都能使用系統，例如提供文字替代方式。"
+  wrong:
+    a: "公平性關乎相似的人得到不平等的結果。"
+    b: "這關乎理解系統。"
+    c: "這關乎保護資料。"

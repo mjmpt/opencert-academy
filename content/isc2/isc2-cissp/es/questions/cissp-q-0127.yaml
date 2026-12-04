@@ -1,0 +1,16 @@
+id: cissp-q-0127
+exam: isc2-cissp
+lang: es
+scenario: "Tras una brecha, los reguladores comprueban que la empresa tenía una política escrita de parches y había evaluado sus riesgos, pero nadie había comprobado durante un año si los parches se aplicaban realmente."
+question: "¿En qué concepto era más débil la empresa?"
+options:
+  - { id: a, text: "Diligencia debida, es decir, la verificación continua de que los controles funcionan" }
+  - { id: b, text: "Debido cuidado, porque no existía ninguna política" }
+  - { id: c, text: "Soberanía de los datos" }
+  - { id: d, text: "Separación de funciones" }
+explanation:
+  correct: "El debido cuidado consiste en hacer lo que haría una organización razonable (tener la política). La diligencia debida es la investigación y la verificación continuas de que la política se cumple."
+  wrong:
+    b: "Sí existía una política."
+    c: "No es una cuestión de jurisdicción."
+    d: "No es el hueco que se describe."

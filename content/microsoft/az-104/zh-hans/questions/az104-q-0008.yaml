@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: zh-hans
+scenario: "所有订阅中的资源都只能创建在西欧和北欧。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "资源锁" }
+  - { id: b, text: "标记" }
+  - { id: c, text: "RBAC 角色" }
+  - { id: d, text: "在管理组上分配“允许的位置”策略，效果为 Deny" }
+explanation:
+  correct: "带有 Deny 效果的 Azure Policy 会阻止在所分配作用域内创建不合规的资源。"
+  wrong:
+    a: "用于阻止更改或删除，不用于位置规则。"
+    b: "只是标签，不能阻止创建。"
+    c: "控制谁可以执行操作，而不是控制在哪里执行。"

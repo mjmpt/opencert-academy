@@ -1,0 +1,16 @@
+id: az305-q-0047
+exam: az-305
+lang: ko
+scenario: "함수는 스토리지 계정에 Blob이 생성될 때마다 실행되어야 하며, 경로로 필터링해야 합니다."
+question: "어떤 서비스가 알림을 전달해야 합니까?"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Service Bus 토픽" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+explanation:
+  correct: "Event Grid는 주제 필터링과 함께 Blob Storage 이벤트를 핸들러에 전달합니다."
+  wrong:
+    a: "스트림용이며 기본 Blob 이벤트 라우터가 아닙니다."
+    b: "메시지를 보낼 생산자가 필요합니다."
+    d: "DNS 라우팅용입니다."

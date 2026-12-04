@@ -1,0 +1,31 @@
+id: cissp-q-0174
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor releases an emergency patch for a flaw that is being exploited in the wild on internet-facing VPN gateways."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Use the emergency change process: test quickly, deploy, and apply mitigations until patched" }
+  - { id: b, text: "Wait for the next quarterly patch window" }
+  - { id: c, text: "Patch without any change record" }
+  - { id: d, text: "Ignore it because the gateways have a firewall" }
+answer: [a]
+explanation:
+  correct: "Actively exploited flaws on exposed systems justify an emergency change with fast testing, deployment and documentation."
+  wrong:
+    b: "Too slow for active exploitation."
+    c: "Bypasses control."
+    d: "Gateways are the exposed target."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-26
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

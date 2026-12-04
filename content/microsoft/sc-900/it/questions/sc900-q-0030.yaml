@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: it
+scenario: "Gli attaccanti stanno svolgendo ricognizione e movimento laterale contro i domain controller on-premises."
+question: "Quale prodotto è progettato per rilevare questa attività?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity usa i segnali di Active Directory on-premises per rilevare ricognizione, credenziali compromesse e movimento laterale."
+  wrong:
+    a: "Si concentra sulle app SaaS."
+    b: "Si concentra sul rischio degli accessi al cloud."
+    c: "Raccolta di prove legali."

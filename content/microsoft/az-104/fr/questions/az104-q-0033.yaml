@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: fr
+scenario: "Une API HTTP en conteneurs doit monter en charge selon le trafic de requêtes et redescendre à zéro la nuit."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Container Apps avec des règles de mise à l'échelle HTTP et un minimum de 0 réplica" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Container Apps met à l'échelle via des règles basées sur KEDA, y compris la concurrence HTTP, et peut descendre à zéro."
+  wrong:
+    a: "Aucune mise à l'échelle automatique intégrée."
+    c: "Stocke les images ; ne les exécute pas."
+    d: "Stockage."

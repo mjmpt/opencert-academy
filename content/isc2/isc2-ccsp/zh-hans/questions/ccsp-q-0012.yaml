@@ -1,0 +1,16 @@
+id: ccsp-q-0012
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某公司希望云策略能够自动要求对其最敏感的数据使用客户管理密钥。"
+question: "是什么使这成为可能？"
+options:
+  - { id: a, text: "仅依靠用户培训" }
+  - { id: b, text: "数据保留策略" }
+  - { id: c, text: "防火墙策略" }
+  - { id: d, text: "资源上可供策略评估的分类标签" }
+explanation:
+  correct: "标签与标记使策略即代码能够按分类级别强制实施控制措施。"
+  wrong:
+    a: "无法强制执行。"
+    b: "用途不同。"
+    c: "这属于网络控制。"

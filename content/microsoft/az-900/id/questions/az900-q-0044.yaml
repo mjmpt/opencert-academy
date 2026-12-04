@@ -1,0 +1,20 @@
+id: az900-q-0044
+exam: az-900
+lang: id
+scenario: >
+  Seorang administrator junior menghapus VM uji dan memperkirakan tagihan bulanan untuk VM tersebut akan turun menjadi nol. Faktur berikutnya masih menunjukkan biaya yang tertaut ke VM tersebut.
+question: >
+  Dua sumber daya manakah, yang dibuat bersama VM dan ditagih secara terpisah, yang mungkin masih menyebabkan biaya? Pilih dua.
+options:
+  - { id: a, text: "Managed OS disk" }
+  - { id: b, text: "Alamat IP publik" }
+  - { id: c, text: "Ukuran VM, yang ditagih bahkan setelah dihapus" }
+  - { id: d, text: "Region Azure" }
+  - { id: e, text: "Langganan itu sendiri, yang memiliki biaya bulanan tetap" }
+explanation:
+  correct: >
+    Sebuah VM bergantung pada sumber daya lain: disk, antarmuka jaringan di virtual network, dan sering kali alamat IP publik. Tergantung pada pengaturannya saat pembuatan, menghapus VM dapat meninggalkan disk dan IP publik tersebut, dan keduanya terus ditagih hingga dihapus juga.
+  wrong:
+    c: Biaya komputasi untuk ukuran VM berhenti saat VM dihapus atau dialokasikan ulang (deallocated).
+    d: Region adalah lokasi, bukan sumber daya yang dapat ditagih.
+    e: Langganan pay-as-you-go tidak memiliki biaya bulanan tetap. Anda membayar sumber daya di dalamnya.

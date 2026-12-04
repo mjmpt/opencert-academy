@@ -1,0 +1,31 @@
+id: ccna-q-0085
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch router can ping a data center server from its WAN interface, but the ping fails when the engineer sets the source to the LAN interface address."
+question: "What does this suggest?"
+options:
+  - { id: a, text: "The server is down" }
+  - { id: b, text: "The data center has no return route to the branch LAN subnet" }
+  - { id: c, text: "The LAN interface is shut down" }
+  - { id: d, text: "ICMP is blocked everywhere" }
+answer: [b]
+explanation:
+  correct: "Extended ping with a LAN source tests the return path to that subnet. A failure means replies to the LAN subnet are not routed back."
+  wrong:
+    a: "The first ping succeeded."
+    c: "The router could not use it as a source if it were."
+    d: "The first ping worked."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol"
+    checked: 2026-11-25
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

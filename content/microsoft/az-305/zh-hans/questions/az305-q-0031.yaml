@@ -1,0 +1,16 @@
+id: az305-q-0031
+exam: az-305
+lang: zh-hans
+scenario: "某业务部门表示，其订单系统最多只能丢失 15 分钟的数据，并且在区域性中断后必须在 2 小时内恢复运行。"
+question: "这些数字定义的是什么？"
+options:
+  - { id: a, text: "SLA 和 SLO" }
+  - { id: b, text: "MTBF 和 MTTR" }
+  - { id: c, text: "15 分钟的 RPO 和 2 小时的 RTO" }
+  - { id: d, text: "备份频率和保留期" }
+explanation:
+  correct: "RPO 是可接受的最大数据丢失量；RTO 是可接受的恢复服务的最长时间。"
+  wrong:
+    a: "这是服务级别，而不是恢复目标。"
+    b: "这是可靠性指标，而不是既定目标。"
+    d: "保留期与这些数字无关。"

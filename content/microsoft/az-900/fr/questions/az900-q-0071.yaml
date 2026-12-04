@@ -1,0 +1,16 @@
+id: az900-q-0071
+exam: az-900
+lang: fr
+scenario: "Un directeur financier souhaite cesser d'acheter des serveurs tous les cinq ans et transformer les dépenses en coûts d'exploitation mensuels."
+question: "Quel type de dépenses le modèle basé sur la consommation du cloud utilise-t-il principalement ?"
+options:
+  - { id: a, text: "Dépenses d'investissement (CapEx)" }
+  - { id: b, text: "Amortissement du matériel possédé" }
+  - { id: c, text: "Dépenses d'exploitation (OpEx)" }
+  - { id: d, text: "Maintenance différée" }
+explanation:
+  correct: "Les services cloud basés sur la consommation constituent des dépenses d'exploitation, payées au fur et à mesure de leur utilisation."
+  wrong:
+    a: "Dépenses initiales en actifs physiques."
+    b: "S'applique aux actifs achetés."
+    d: "Ce n'est pas un modèle de dépenses."

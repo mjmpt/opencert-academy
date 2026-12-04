@@ -1,0 +1,16 @@
+id: ccsp-q-0075
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家公司部署 IRM 以保护共享给使用个人平板电脑的外部董事的董事会文件。"
+question: "最可能出现的部署挑战是什么？"
+options:
+  - { id: a, text: "IRM 无法加密文件" }
+  - { id: b, text: "外部用户需要受支持的客户端应用以及 IRM 服务能够验证的身份" }
+  - { id: c, text: "IRM 仅适用于纸质文档" }
+  - { id: d, text: "IRM 消除了对数据分类的需求" }
+explanation:
+  correct: "IRM 依赖客户端支持和身份验证，因此外部用户和未受管设备需要提前规划。"
+  wrong:
+    a: "IRM 本身使用了加密技术。"
+    c: "IRM 面向数字文件。"
+    d: "策略依然依赖数据分类。"

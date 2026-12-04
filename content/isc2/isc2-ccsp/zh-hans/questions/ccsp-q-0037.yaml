@@ -1,0 +1,16 @@
+id: ccsp-q-0037
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家云提供商代表一家应用公司处理个人数据。"
+question: "该云提供商的角色是什么？"
+options:
+  - { id: a, text: "数据控制者" }
+  - { id: b, text: "数据主体" }
+  - { id: c, text: "监管机构" }
+  - { id: d, text: "数据处理者" }
+explanation:
+  correct: "数据处理者根据数据处理协议按照数据控制者的指示行事。"
+  wrong:
+    a: "负责决定处理目的和方式。"
+    b: "指数据所涉及的个人。"
+    c: "负责执法监管。"

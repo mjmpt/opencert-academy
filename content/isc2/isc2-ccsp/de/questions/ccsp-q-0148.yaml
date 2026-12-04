@@ -1,0 +1,16 @@
+id: ccsp-q-0148
+exam: isc2-ccsp
+lang: de
+scenario: "Ein CISO fragt, wer entscheidet, wie viel Risiko das Unternehmen bei der Verlagerung von Systemen in die Cloud zu akzeptieren bereit ist."
+question: "Wer legt den Risikoappetit fest?"
+options:
+  - { id: a, text: "Die Unternehmensleitung und der Vorstand" }
+  - { id: b, text: "Der Cloud-Anbieter" }
+  - { id: c, text: "Jeder einzelne Entwickler" }
+  - { id: d, text: "Der externe Prüfer" }
+explanation:
+  correct: "Der Risikoappetit wird von der obersten Leitung festgelegt und leitet Entscheidungen auf nachgelagerten Ebenen."
+  wrong:
+    b: "Sein Risiko ist nicht das Risiko des Kunden."
+    c: "Nicht die richtige Ebene."
+    d: "Prüfer liefern Bestätigungen, legen aber keinen Risikoappetit fest."

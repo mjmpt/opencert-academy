@@ -1,0 +1,16 @@
+id: az900-q-0120
+exam: az-900
+lang: pt-br
+scenario: "Uma equipe quer armazenamento com redundância geográfica para uma conta premium block blob."
+question: "O que é verdade?"
+options:
+  - { id: a, text: "As contas premium suportam todas as opções de redundância" }
+  - { id: b, text: "As contas premium suportam LRS e ZRS, não a redundância geográfica" }
+  - { id: c, text: "As contas premium suportam só GRS" }
+  - { id: d, text: "A redundância não é definida nas contas" }
+explanation:
+  correct: "Os tipos de conta de armazenamento premium suportam só as opções com redundância local e de zona."
+  wrong:
+    a: "Não suportam."
+    c: "Errado."
+    d: "É uma configuração da conta."

@@ -1,0 +1,31 @@
+id: cissp-q-0052
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A design team must decide whether a server room door stays locked or opens during a fire alarm, where people may be trapped."
+question: "What takes priority?"
+options:
+  - { id: a, text: "Asset protection" }
+  - { id: b, text: "Cost" }
+  - { id: c, text: "Audit findings" }
+  - { id: d, text: "Life safety" }
+answer: [d]
+explanation:
+  correct: "Human safety is always the top priority in facility design."
+  wrong:
+    a: "Not over human life."
+    b: "Not over human life."
+    c: "Not over human life."
+sources:
+  - url: https://www.cisa.gov/topics/physical-security
+    title: "Physical Security (CISA)"
+    checked: 2026-11-23
+    expect: ["physical security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

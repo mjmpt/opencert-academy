@@ -1,0 +1,19 @@
+id: az900-q-0041
+exam: az-900
+lang: id
+scenario: >
+  Seorang arsitek merancang pemulihan bencana (disaster recovery) untuk sebuah aplikasi di region Azure Eropa. Ia menginginkan salinan sekunder berada di region yang ditautkan oleh Azure ke region primer, sehingga pembaruan platform terencana tidak diterapkan ke kedua region pada waktu yang sama.
+question: >
+  Konsep Azure manakah yang sedang ia gunakan?
+options:
+  - { id: a, text: "Region pairs" }
+  - { id: b, text: "Availability sets" }
+  - { id: c, text: "Sovereign regions" }
+  - { id: d, text: "Management groups" }
+explanation:
+  correct: >
+    Banyak region Azure yang dipasangkan dengan region lain dalam geografi yang sama. Pembaruan terencana diluncurkan ke satu region dari suatu pasangan dalam satu waktu, dan beberapa layanan menggunakan pasangan tersebut untuk replikasi dan pemulihan.
+  wrong:
+    b: Availability sets menyebarkan VM di dalam satu pusat data. Kumpulan ini tidak menautkan dua region.
+    c: Sovereign regions adalah instans Azure yang terisolasi untuk kebutuhan kepatuhan tertentu, seperti penggunaan pemerintah.
+    d: Management groups mengorganisasikan langganan untuk tata kelola. Kelompok ini tidak ada hubungannya dengan region fisik.

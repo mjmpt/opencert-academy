@@ -1,0 +1,16 @@
+id: aplus-q-0010
+exam: aplus
+lang: de
+scenario: "Die geschäftliche E-Mail eines Fahrers synchronisiert sich im WLAN des Depots, aber niemals über mobile Daten."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Falsches WLAN-Passwort" }
+  - { id: b, text: "Abgelaufene SIM-Karte" }
+  - { id: c, text: "Der E-Mail-Server ist ausgefallen" }
+  - { id: d, text: "Mobile Daten sind für die E-Mail-App deaktiviert" }
+explanation:
+  correct: "Berechtigungen für mobile Daten pro App blockieren häufig die Synchronisierung außerhalb des WLANs."
+  wrong:
+    a: "WLAN funktioniert."
+    b: "Andere Apps würden ebenfalls fehlschlagen."
+    c: "Es funktioniert im WLAN."

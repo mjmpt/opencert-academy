@@ -1,0 +1,16 @@
+id: saa-q-0039
+exam: saa-c03
+lang: fr
+scenario: "Un lac de données contient des objets aux schémas d'accès imprévisibles. L'équipe ne veut ni analyser ces schémas ni payer de frais de récupération."
+question: "Quelle classe de stockage convient ?"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 Glacier Deep Archive" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "Intelligent-Tiering déplace automatiquement les objets entre niveaux d'accès, sans frais de récupération, moyennant de faibles frais de surveillance."
+  wrong:
+    a: "Comporte des frais de récupération et convient aux accès peu fréquents connus."
+    c: "La récupération prend des heures."
+    d: "Une seule zone de disponibilité avec frais de récupération."

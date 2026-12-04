@@ -1,0 +1,16 @@
+id: az104-q-0012
+exam: az-104
+lang: de
+scenario: "Ein Administrator möchte Empfehlungen zum Herunterfahren oder Verkleinern nicht ausgelasteter VMs sowie zum Kauf von Reservierungen erhalten."
+question: "Welcher Dienst stellt diese bereit?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Microsoft Entra ID" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Azure Advisor liefert Empfehlungen zu Kosten, Zuverlässigkeit, Sicherheit, Leistung und Betriebsabläufen."
+  wrong:
+    a: "Setzt Regeln durch."
+    b: "Identitätsverwaltung."
+    c: "Fernzugriff."

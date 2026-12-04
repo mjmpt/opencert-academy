@@ -1,0 +1,31 @@
+id: cissp-q-0136
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.12]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The awareness team wants to know if its new training reduced risky behaviour, not only whether staff completed it."
+question: "Which measure is most useful?"
+options:
+  - { id: a, text: "Course completion rate" }
+  - { id: b, text: "Number of posters printed" }
+  - { id: c, text: "Quiz scores right after the course" }
+  - { id: d, text: "Trend in phishing simulation reporting and click rates over months" }
+answer: [d]
+explanation:
+  correct: "Behaviour metrics over time, such as more reports and fewer clicks, show whether the program changes what people do."
+  wrong:
+    a: "Completion shows activity, not effect."
+    b: "An output, not an outcome."
+    c: "Short-term recall only."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-26
+    expect: ["learning program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

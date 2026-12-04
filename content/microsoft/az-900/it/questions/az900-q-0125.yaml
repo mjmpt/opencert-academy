@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: it
+scenario: "Un'azienda deve esportare una grande quantità di dati da Azure verso il proprio data center."
+question: "Quale opzione consente di farlo fisicamente?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Livello Archive" }
+explanation:
+  correct: "Data Box supporta sia l'importazione che l'esportazione da e verso Azure."
+  wrong:
+    a: "Sposta i carichi di lavoro in Azure."
+    b: "Sincronizzazione tramite rete."
+    d: "Un livello di archiviazione."

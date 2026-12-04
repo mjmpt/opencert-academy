@@ -1,0 +1,16 @@
+id: az900-q-0071
+exam: az-900
+lang: id
+scenario: "Seorang CFO ingin berhenti membeli server setiap lima tahun dan memindahkan pengeluaran ke biaya operasional bulanan."
+question: "Jenis pengeluaran mana yang terutama digunakan oleh model berbasis konsumsi di awan?"
+options:
+  - { id: a, text: "Pengeluaran modal (CapEx)" }
+  - { id: b, text: "Penyusutan perangkat keras yang dimiliki" }
+  - { id: c, text: "Pengeluaran operasional (OpEx)" }
+  - { id: d, text: "Pemeliharaan yang ditangguhkan" }
+explanation:
+  correct: "Layanan awan berbasis konsumsi adalah pengeluaran operasional, dibayar saat Anda menggunakannya."
+  wrong:
+    a: "Pengeluaran di muka untuk aset fisik."
+    b: "Berlaku untuk aset yang dibeli."
+    d: "Bukan model pengeluaran."

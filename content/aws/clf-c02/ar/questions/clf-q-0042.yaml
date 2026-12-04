@@ -1,0 +1,17 @@
+id: clf-q-0042
+exam: clf-c02
+lang: ar
+scenario: "يريد المحللون تشغيل استعلامات SQL على ملفات CSV و Parquet الموجودة بالفعل في Amazon S3، دون تحميلها في قاعدة بيانات أو إدارة خوادم."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "Amazon Redshift" }
+  - { id: b, text: "Amazon Kinesis" }
+  - { id: c, text: "Amazon Athena" }
+  - { id: d, text: "Amazon RDS" }
+answer: [c]
+explanation:
+  correct: "تنفذ Athena استعلامات SQL القياسية مباشرة على البيانات في S3، وهي خدمة بدون خادم تدفع فيها مقابل كل استعلام."
+  wrong:
+    a: "Redshift مستودع بيانات وعادة ما يتم تحميل البيانات إليه أولا."
+    b: "تجمع Kinesis بيانات التدفق وتعالجها."
+    d: "RDS قاعدة بيانات علائقية تتطلب تحميل البيانات إليها."

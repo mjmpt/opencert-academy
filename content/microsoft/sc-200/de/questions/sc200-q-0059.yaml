@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: de
+scenario: "Erkennungen brauchen stündliche Zählungen von Netzwerklogs mit hohem Volumen. Die ausführliche Rohtabelle jedes Mal abzufragen, ist aber langsam und teuer."
+question: "Was sollte das Team verwenden?"
+options:
+  - { id: a, text: "Einen größeren Arbeitsbereich" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "Übersichtsregeln, die die Daten planmäßig in eine Übersichtstabelle zusammenfassen" }
+  - { id: d, text: "Lesezeichen" }
+explanation:
+  correct: "Übersichtsregeln fassen Daten planmäßig in benutzerdefinierte _CL-Tabellen zusammen, die Abfragen und Regeln günstig nutzen können."
+  wrong:
+    a: "Arbeitsbereiche haben dafür keine Größen."
+    b: "Für Benachrichtigungen während Hunts."
+    d: "Speichern einzelner Ergebnisse."

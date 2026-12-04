@@ -1,0 +1,16 @@
+id: az305-q-0021
+exam: az-305
+lang: ja
+scenario: "グローバルなアプリが、製品カタログの JSON ドキュメントを保存しており、複数のリージョンで一桁ミリ秒の読み取りが必要です。"
+question: "どのデータ ストアが適していますか。"
+options:
+  - { id: a, text: "複数リージョンを使う Azure Cosmos DB" }
+  - { id: b, text: "単一リージョンの Azure SQL Database" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+explanation:
+  correct: "Cosmos DB は、追加したどのリージョンでも低レイテンシーの読み取りと書き込みを提供する、グローバルに分散された NoSQL データベースです。"
+  wrong:
+    b: "複数リージョンでの低レイテンシーのドキュメント読み取り向けではありません。"
+    c: "ファイル共有です。"
+    d: "メッセージングのサービスです。"

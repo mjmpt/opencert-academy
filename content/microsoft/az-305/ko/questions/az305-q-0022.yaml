@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: ko
+scenario: "userId를 파티션 키로 쓰는 Cosmos DB 컨테이너에서 소수의 기업 사용자가 대부분의 쓰기를 발생시켜 핫 파티션이 나타납니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "강력 일관성 사용" }
+  - { id: b, text: "리전만 더 추가" }
+  - { id: c, text: "Queue Storage로 전환" }
+  - { id: d, text: "계층형 또는 합성 키처럼 카디널리티가 더 높은 파티션 키 선택" }
+explanation:
+  correct: "고르게 분산되려면 고유 값이 많고 접근이 균형 잡힌 파티션 키가 필요합니다."
+  wrong:
+    a: "부하를 분산하지 못합니다."
+    b: "핫 키 문제를 해결하지 못합니다."
+    c: "다른 서비스입니다."

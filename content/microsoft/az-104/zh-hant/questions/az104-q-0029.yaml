@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: zh-hant
+scenario: "執行於虛擬機器上的網頁應用程式，必須在平均 CPU 偏高時自動新增執行個體，並在負載下降時移除它們。"
+question: "應該使用什麼？"
+options:
+  - { id: a, text: "可用性集" }
+  - { id: b, text: "搭配自動調整規則的虛擬機器擴展集" }
+  - { id: c, text: "資源鎖定" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "擴展集會管理一組相同的虛擬機器，並依指標或排程自動調整。"
+  wrong:
+    a: "可用性集不提供自動調整。"
+    c: "鎖定用來防止變更。"
+    d: "Bastion 用於遠端存取。"

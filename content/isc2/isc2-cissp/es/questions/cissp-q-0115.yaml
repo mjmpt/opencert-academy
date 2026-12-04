@@ -1,0 +1,16 @@
+id: cissp-q-0115
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo publica cada dos semanas; las revisiones de seguridad se hacen una vez al año."
+question: "¿Cuál es la MEJOR mejora?"
+options:
+  - { id: a, text: "Integrar pruebas de seguridad automatizadas e historias de seguridad en cada sprint y en el pipeline" }
+  - { id: b, text: "Reducir las publicaciones a una vez al año" }
+  - { id: c, text: "Eliminar las revisiones de seguridad" }
+  - { id: d, text: "Probar solo después de las brechas" }
+explanation:
+  correct: "DevSecOps incorpora comprobaciones de seguridad en cada iteración y en el pipeline de compilación."
+  wrong:
+    b: "Perjudica al negocio."
+    c: "Aumenta el riesgo."
+    d: "Es reactivo."

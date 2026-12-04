@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: es
+scenario: "Un cazador de amenazas quiere usar bibliotecas de Python para agrupar datos de inicio de sesión y enriquecer IP, más allá de lo que KQL puede hacer por sí solo."
+question: "¿Qué función de Sentinel encaja?"
+options:
+  - { id: a, text: "Workbooks" }
+  - { id: b, text: "Reglas de automatización" }
+  - { id: c, text: "Watchlists" }
+  - { id: d, text: "Cuadernos Jupyter" }
+explanation:
+  correct: "Los cuadernos de Sentinel ejecutan Python con bibliotecas como MSTICPy sobre los datos de Sentinel, para hunting avanzado y análisis."
+  wrong:
+    a: "Visualización con KQL."
+    b: "Gestión de incidentes."
+    c: "Datos de referencia."

@@ -1,0 +1,16 @@
+id: dva-q-0017
+exam: dva-c02
+lang: pt-br
+scenario: "Uma tabela do DynamoDB guarda pedidos com a chave de partição customerId e a chave de classificação orderDate. A aplicação precisa listar os pedidos de um cliente dos últimos 30 dias."
+question: "Qual operação é a mais eficiente?"
+options:
+  - { id: a, text: "Query com uma condição de chave em customerId e orderDate" }
+  - { id: b, text: "Scan com uma expressão de filtro" }
+  - { id: c, text: "GetItem para cada data possível" }
+  - { id: d, text: "BatchGetItem para todos os clientes" }
+explanation:
+  correct: "A Query lê apenas os itens de uma chave de partição, e a condição sobre a chave de classificação os restringe ao intervalo de datas."
+  wrong:
+    b: "Lê a tabela inteira e filtra depois da leitura."
+    c: "Exige muitas chamadas e precisa de chaves exatas."
+    d: "Exige chaves exatas e lê itens desnecessários."

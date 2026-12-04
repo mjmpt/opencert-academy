@@ -1,0 +1,16 @@
+id: cissp-q-0170
+exam: isc2-cissp
+lang: es
+scenario: "El equipo de tesorería exige que una persona cree un pago a un proveedor y que otra persona distinta lo apruebe."
+question: "¿Qué principio se aplica?"
+options:
+  - { id: a, text: "Separación de funciones" }
+  - { id: b, text: "Necesidad de conocer" }
+  - { id: c, text: "Rotación de puestos" }
+  - { id: d, text: "Solo mínimo privilegio" }
+explanation:
+  correct: "La separación de funciones divide una tarea sensible para que ninguna persona pueda completar un fraude por sí sola."
+  wrong:
+    b: "Trata del acceso a la información."
+    c: "Consiste en trasladar a las personas entre roles."
+    d: "Está relacionado, pero la clave es la división de tareas."

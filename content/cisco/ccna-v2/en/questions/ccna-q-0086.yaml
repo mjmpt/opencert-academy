@@ -1,0 +1,31 @@
+id: ccna-q-0086
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A traceroute from a PC shows replies from hops 1 to 3, then only asterisks until it times out, and the application at the destination does not work."
+question: "What is the best next step?"
+options:
+  - { id: a, text: "Replace the PC's cable" }
+  - { id: b, text: "Conclude the destination server is down" }
+  - { id: c, text: "Change the PC's DNS server" }
+  - { id: d, text: "Check routing and filters on hop 3 and the next device toward the destination" }
+answer: [d]
+explanation:
+  correct: "The path stops responding after hop 3. That device's route to the destination, the next hop and any ACLs are the next things to check."
+  wrong:
+    a: "Hops 1 to 3 respond, so the PC link works."
+    b: "The path may break before it."
+    c: "Traceroute by IP does not need DNS."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792, Internet Control Message Protocol"
+    checked: 2026-11-25
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,22 @@
+id: az900-q-0021
+exam: az-900
+lang: es
+scenario: >
+  Un grupo hospitalario debe mantener su sistema de historias clínicas en su propio
+  centro de datos por exigencia de un regulador. Quiere ejecutar en Azure un nuevo
+  sitio público de citas, conectado al sistema de historias clínicas.
+question: >
+  ¿Qué modelo de nube usa el grupo hospitalario?
+options:
+  - { id: a, text: "Nube pública" }
+  - { id: b, text: "Nube privada" }
+  - { id: c, text: "Nube híbrida" }
+  - { id: d, text: "Nube comunitaria" }
+explanation:
+  correct: >
+    Una nube híbrida combina un entorno privado, aquí el centro de datos del propio
+    hospital, con la nube pública, conectados para que las cargas trabajen juntas.
+  wrong:
+    a: "Parte de la carga se queda en el centro de datos del hospital, así que no es solo nube pública."
+    b: "El sitio de citas se ejecuta en Azure, una nube pública, así que no es solo nube privada."
+    d: "La nube comunitaria no está entre los modelos del temario de AZ-900, y nada en el escenario describe un entorno comunitario compartido."

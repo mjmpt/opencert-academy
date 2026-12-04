@@ -1,0 +1,19 @@
+id: az900-q-0018
+exam: az-900
+lang: zh-hant
+scenario: >
+  某家媒體公司為其業務、編輯和 HR 部門執行資源。每個部門的資源都分散在多個資源群組中。財務部門希望有一份按部門細分的每月成本報表。
+question: >
+  使這項功能成為可能的最簡單方法是什麼？
+options:
+  - { id: a, text: "在每個資源上套用諸如 department=sales 的標籤" }
+  - { id: b, text: "將每個資源移至同一個資源群組中" }
+  - { id: c, text: "為每個部門建立一個獨立的 Azure 區域" }
+  - { id: d, text: "為每個部門套用 ReadOnly 鎖定" }
+explanation:
+  correct: >
+    標籤是資源上的名稱與值對。成本管理 (Cost Management) 可以跨資源群組與訂用帳戶依標籤分組和篩選成本。
+  wrong:
+    b: 單一資源群組會將所有部門混在一起，這會使細分變得更加困難。
+    c: 客戶無法建立 Azure 區域。
+    d: 鎖定可防止變更。它們在成本報表中沒有任何作用。

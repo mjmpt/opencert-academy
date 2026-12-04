@@ -1,0 +1,16 @@
+id: cissp-q-0075
+exam: isc2-cissp
+lang: de
+scenario: "Kunden wünschen eine unabhängige Einschätzung zu den Kontrollen eines SaaS-Anbieters."
+question: "Welche Prüfung bietet das HÖCHSTE Maß an Unabhängigkeit?"
+options:
+  - { id: a, text: "Interne Selbstbewertung" }
+  - { id: b, text: "Überprüfung durch das eigene Sicherheitsteam des Anbieters" }
+  - { id: c, text: "Ein informelles Peer-Review" }
+  - { id: d, text: "Ein Audit durch Dritte" }
+explanation:
+  correct: "Audits durch Dritte werden von unabhängigen Parteien für diejenigen durchgeführt, die sich darauf verlassen."
+  wrong:
+    a: "Am wenigsten unabhängig."
+    b: "Nicht unabhängig."
+    c: "Weder unabhängig noch formell."

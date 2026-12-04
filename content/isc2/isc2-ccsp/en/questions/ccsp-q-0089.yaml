@@ -1,0 +1,31 @@
+id: ccsp-q-0089
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center has exactly the cooling units it needs. Maintenance on any unit forces a planned shutdown."
+question: "Which design change fixes this?"
+options:
+  - { id: a, text: "Raise the room temperature" }
+  - { id: b, text: "Buy faster servers" }
+  - { id: c, text: "Move backups offsite" }
+  - { id: d, text: "Add redundant capacity, at least N+1, so one unit can be serviced while the others carry the load" }
+answer: [d]
+explanation:
+  correct: "Redundant components allow maintenance and single failures without downtime."
+  wrong:
+    a: "Risks equipment."
+    b: "Adds heat."
+    c: "Unrelated to cooling."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

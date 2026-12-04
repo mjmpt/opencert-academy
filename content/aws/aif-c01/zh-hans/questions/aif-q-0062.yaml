@@ -1,0 +1,19 @@
+id: aif-q-0062
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一名攻击者向公司 RAG 知识库对应的数据目录上传了一份包含隐藏虚假指令的文档，导致助手在回答时开始推荐一个虚假的客服电话号码。
+question: >
+  这属于哪种提示工程安全风险？
+options:
+  - { id: a, text: "提示词泄露（Exposure / Prompt leaking）" }
+  - { id: b, text: "越狱（Jailbreaking）" }
+  - { id: c, text: "数据投毒（Poisoning）" }
+  - { id: d, text: "欠拟合（Underfitting）" }
+explanation:
+  correct: >
+    数据投毒是指将恶意或虚假内容植入模型依赖的数据源（如训练数据或检索文档）中，从而操控模型的输出结果。
+  wrong:
+    a: "提示词泄露是指暴露系统提示词内容，而本场景是通过虚假文档内容误导回答。"
+    b: "越狱是指攻击者构造恶意用户提示词以绕过模型的安全护栏。"
+    d: "欠拟合属于模型训练阶段的性能问题。"

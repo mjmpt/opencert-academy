@@ -1,0 +1,16 @@
+id: clf-q-0052
+exam: clf-c02
+lang: ko
+scenario: "한 은행은 자사 환경을 잘 알고 아키텍처 검토에 참여하는 지정 기술 계정 관리자(TAM)를 원합니다."
+question: "지정 TAM을 포함하는 AWS Support 플랜은 무엇입니까?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: "AWS Enterprise Support에는 지정 기술 계정 관리자가 포함되며, 더 높은 AWS Unified Operations 등급에도 포함됩니다."
+  wrong:
+    a: "Basic은 계정과 결제 도움말 및 문서만 제공합니다."
+    b: "Business Support+는 24x7 기술 지원을 제공하지만, 지정 TAM은 없습니다."
+    d: "re:Post는 커뮤니티 질의응답 사이트이며, 지원 플랜이 아닙니다."

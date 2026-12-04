@@ -1,0 +1,16 @@
+id: clf-q-0046
+exam: clf-c02
+lang: zh-hant
+scenario: "一項轉譯工作會把影格切成小段處理，而且任何被中斷的段落都可以重新執行。工作室希望運算成本盡可能低。"
+question: "哪一種 EC2 採購選項符合需求？"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Spot Instances 使用閒置的運算容量，價格有大幅折扣。AWS 可能會收回這些執行個體，對於能容忍中斷的工作來說，這樣是可以接受的。"
+  wrong:
+    b: "隨需執行個體可以運作，但對於可以中斷的工作而言，成本高於 Spot。"
+    c: "Dedicated Instances 提供額外的隔離，成本也較高。"
+    d: "容量預留以隨需價格保證容量。"

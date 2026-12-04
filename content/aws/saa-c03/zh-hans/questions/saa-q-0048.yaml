@@ -1,0 +1,16 @@
+id: saa-q-0048
+exam: saa-c03
+lang: zh-hans
+scenario: "某 IAM 策略允许 s3:DeleteObject，但该账户上的 SCP 拒绝了该操作。"
+question: "对于该账户中的用户而言，最终结果是什么？"
+options:
+  - { id: a, text: "允许，因为 IAM 策略允许该操作" }
+  - { id: b, text: "仅允许根用户执行" }
+  - { id: c, text: "取决于存储桶所在的 Region" }
+  - { id: d, text: "拒绝" }
+explanation:
+  correct: "显式拒绝（包括 SCP 中的显式拒绝）会覆盖所有允许策略。"
+  wrong:
+    a: "SCP 设定了权限上限。"
+    b: "SCP 同样会限制成员账户的根用户。"
+    c: "与此无关。"

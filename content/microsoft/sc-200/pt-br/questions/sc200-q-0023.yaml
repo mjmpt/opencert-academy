@@ -1,0 +1,16 @@
+id: sc200-q-0023
+exam: sc-200
+lang: pt-br
+scenario: "Uma consulta de caça avançada no Defender XDR encontra dispositivos que executaram uma cópia renomeada de uma ferramenta de administração remota. O SOC quer que ela rode regularmente, gere alertas e isole o dispositivo."
+question: "O que o analista deve criar?"
+options:
+  - { id: a, text: "Uma pasta de trabalho do Sentinel" }
+  - { id: b, text: "Uma regra de detecção personalizada a partir da consulta, com uma ação de resposta para isolar o dispositivo" }
+  - { id: c, text: "Uma regra ASR" }
+  - { id: d, text: "Um grupo de dispositivos" }
+explanation:
+  correct: "As regras de detecção personalizadas executam consultas de caça avançada em uma programação, criam alertas e podem executar ações de resposta, como o isolamento."
+  wrong:
+    a: "Apenas visualiza dados."
+    c: "Regras ASR são comportamentos fixos, e não consultas personalizadas."
+    d: "Define o escopo de dispositivos; não detecta nada."

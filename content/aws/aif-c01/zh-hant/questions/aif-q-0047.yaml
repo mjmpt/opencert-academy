@@ -1,0 +1,16 @@
+id: aif-q-0047
+exam: aif-c01
+lang: zh-hant
+scenario: "資料科學團隊從筆記本手動重新訓練模型。沒有人能說出正式環境中是哪個模型版本，也無法重現上一季的訓練作業。"
+question: "哪一種組合可以解決這個問題？"
+options:
+  - { id: a, text: "Amazon Polly 與 Amazon Lex" }
+  - { id: b, text: "使用 SageMaker Pipelines 自動化訓練，並以 SageMaker Model Registry 管理模型版本與核准" }
+  - { id: c, text: "Amazon Macie 與 AWS PrivateLink" }
+  - { id: d, text: "Amazon Bedrock 的 Provisioned Throughput" }
+explanation:
+  correct: "MLOps 需要可重複的管線，以及有版本且經過核准的模型；SageMaker Pipelines 將工作流程自動化，Model Registry 則追蹤版本與核准狀態。"
+  wrong:
+    a: "這些服務用於建構語音與聊天介面，而非機器學習工作流程。"
+    c: "這些服務用於保護資料與網路存取，而非模型版本管理。"
+    d: "Provisioned Throughput 購買的是模型容量，並不會為模型做版本管理。"

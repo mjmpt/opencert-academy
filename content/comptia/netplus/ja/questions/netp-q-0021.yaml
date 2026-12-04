@@ -1,0 +1,16 @@
+id: netp-q-0021
+exam: netplus
+lang: ja
+scenario: "2 km 離れた 2 つの建物を、電磁干渉を受けない 10 Gbps のリンクで接続する必要があります。"
+question: "どの媒体が適していますか。"
+options:
+  - { id: a, text: "Cat 6A 銅線ケーブル" }
+  - { id: b, text: "同軸ケーブル" }
+  - { id: c, text: "マルチモード光ファイバ OM3" }
+  - { id: d, text: "シングルモード光ファイバ" }
+explanation:
+  correct: "シングルモード光ファイバは高速で数キロメートルの距離をカバーでき、電気的干渉の影響を受けません。"
+  wrong:
+    a: "100 m までに制限されます。"
+    b: "2 km の 10 Gbps Ethernet には適していません。"
+    c: "10 Gbps での伝送距離は数百メートル程度です。"

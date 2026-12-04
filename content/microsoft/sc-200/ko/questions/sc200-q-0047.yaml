@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: ko
+scenario: "피싱 캠페인 이후 분석가는 특정 제목과 첨부 파일 이름을 가진 메시지를 아직 보유하고 있는 모든 사서함을 찾아야 합니다."
+question: "어떤 도구가 적합합니까?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Graph 활동 로그" }
+  - { id: c, text: "디바이스 타임라인" }
+  - { id: d, text: "키워드 쿼리를 사용하는 Microsoft Purview eDiscovery의 콘텐츠 검색" }
+explanation:
+  correct: "콘텐츠 검색은 키워드와 조건으로 사서함과 사이트에서 항목을 찾으며, 내보내기 또는 제거 워크플로를 지원합니다."
+  wrong:
+    a: "메시지 콘텐츠가 아니라 작업을 기록합니다."
+    b: "Graph API 요청을 기록합니다."
+    c: "디바이스 이벤트입니다."

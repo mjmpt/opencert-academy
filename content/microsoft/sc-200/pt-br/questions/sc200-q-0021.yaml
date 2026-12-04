@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: pt-br
+scenario: "Um aplicativo interno envia eventos JSON pela API de Ingestão de Logs, e os dados precisam de uma tabela própria no workspace."
+question: "Qual é o formato do nome da tabela?"
+options:
+  - { id: a, text: "O nome deve começar com Microsoft" }
+  - { id: b, text: "Qualquer nome, sem sufixo" }
+  - { id: c, text: "O nome deve terminar em _LOG" }
+  - { id: d, text: "Uma tabela personalizada cujo nome termina em _CL" }
+explanation:
+  correct: "As tabelas de log personalizadas em um workspace do Log Analytics usam o sufixo _CL."
+  wrong:
+    a: "Reservado para as tabelas integradas."
+    b: "Tabelas personalizadas precisam de um sufixo."
+    c: "Não é a convenção."

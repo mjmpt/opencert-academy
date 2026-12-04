@@ -1,0 +1,16 @@
+id: aif-q-0068
+exam: aif-c01
+lang: es
+scenario: "Un asistente RAG da respuestas incorrectas. El equipo sospecha que la base de conocimiento devuelve pasajes irrelevantes y quiere probar solo la recuperación antes de mirar el generador."
+question: "¿Qué tipo de evaluación de Bedrock encaja?"
+options:
+  - { id: a, text: "Evaluación programática de modelo sobre un conjunto de datos integrado" }
+  - { id: b, text: "Solo evaluación RAG de recuperar y generar" }
+  - { id: c, text: "Evaluación humana del tono del generador" }
+  - { id: d, text: "Trabajo de evaluación RAG de solo recuperación" }
+explanation:
+  correct: "Un trabajo de evaluación RAG de solo recuperación informa sobre los datos recuperados de la base de conocimiento, aislando la calidad de la recuperación."
+  wrong:
+    a: "Eso evalúa un modelo, no la recuperación de la base de conocimiento."
+    b: "Eso mezcla recuperación y generación; el equipo quiere primero la recuperación sola."
+    c: "El tono no prueba la recuperación."

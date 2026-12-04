@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: ja
+scenario: "パブリックWebサイトには、強化され調整された軽減策、攻撃メトリクス、およびボリューム攻撃中の迅速な対応サポートへのアクセスが必要です。"
+question: "何を有効にする必要がありますか？"
+options:
+  - { id: a, text: "基本的なインフラストラクチャ保護のみ" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection（Network ProtectionまたはIP Protectionレベル）" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "有料のDDoS Protectionレベルでは、調整された軽減策、テレメトリとアラート、迅速な対応サポートが追加されます。"
+  wrong:
+    a: "自動ですが、調整された保護、メトリクス、サポートはありません。"
+    b: "リモート管理者アクセス用です。"
+    d: "IDリスクの検出です。"

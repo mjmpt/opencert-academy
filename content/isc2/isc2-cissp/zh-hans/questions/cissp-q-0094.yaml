@@ -1,0 +1,16 @@
+id: cissp-q-0094
+exam: isc2-cissp
+lang: zh-hans
+scenario: "备份磁带由快递员运送到场外保险库。"
+question: "最重要的保护措施是什么？"
+options:
+  - { id: a, text: "醒目的内容标签" }
+  - { id: b, text: "更快的快递服务" }
+  - { id: c, text: "改为存放在办公室内" }
+  - { id: d, text: "对磁带加密，并记录监管权的转移" }
+explanation:
+  correct: "一旦磁带丢失或被盗，加密的介质和可追踪的监管记录可以保护数据。"
+  wrong:
+    a: "标签会向窃贼暴露数据的价值。"
+    b: "速度本身不构成保护。"
+    c: "这会使异地保护失去意义。"

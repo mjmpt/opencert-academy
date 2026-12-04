@@ -1,0 +1,16 @@
+id: cissp-q-0084
+exam: isc2-cissp
+lang: es
+scenario: "Un informe SOC 2 enumera controles complementarios de la entidad usuaria."
+question: "¿Qué significan para el cliente?"
+options:
+  - { id: a, text: "El proveedor los realizará" }
+  - { id: b, text: "Son sugerencias opcionales" }
+  - { id: c, text: "Sustituyen a la auditoría" }
+  - { id: d, text: "El cliente debe implementarlos para que se cumplan los objetivos de control globales" }
+explanation:
+  correct: "El informe asume que el cliente realiza estos controles, como gestionar sus propios usuarios."
+  wrong:
+    a: "Es lo contrario."
+    b: "Son necesarios para que los controles funcionen."
+    c: "No."

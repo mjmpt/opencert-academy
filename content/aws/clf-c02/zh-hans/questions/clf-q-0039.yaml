@@ -1,0 +1,16 @@
+id: clf-q-0039
+exam: clf-c02
+lang: zh-hans
+scenario: "位于不同可用区的十台 Linux Web 服务器必须同时读取和写入同一组文件。"
+question: "哪项存储服务符合要求？"
+options:
+  - { id: a, text: "Amazon EBS" }
+  - { id: b, text: "EC2 实例存储（instance store）" }
+  - { id: c, text: "Amazon S3 Glacier Flexible Retrieval" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "Amazon EFS 是一种共享文件系统（NFS），可由跨可用区的多个 Linux 实例同时挂载。"
+  wrong:
+    a: "EBS 卷是块磁盘，通常附加到单个可用区中的单个实例。"
+    b: "实例存储是位于单个主机本地的临时磁盘。"
+    c: "Glacier Flexible Retrieval 是归档存储，不是可挂载的文件系统。"

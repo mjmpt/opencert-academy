@@ -1,0 +1,16 @@
+id: cissp-q-0131
+exam: isc2-cissp
+lang: es
+scenario: "El análisis de impacto en el negocio concluye que el sistema de pedidos puede estar caído como máximo 8 horas antes de que la empresa sufra un daño grave. Restaurarlo con el diseño actual de copias tarda 12 horas."
+question: "¿Qué significa este resultado?"
+options:
+  - { id: a, text: "El tiempo de recuperación es mayor que el tiempo máximo tolerable de inactividad, así que la estrategia de recuperación debe cambiar" }
+  - { id: b, text: "El RPO debe aumentar a 12 horas" }
+  - { id: c, text: "El MTD debe subir para igualar el tiempo de restauración" }
+  - { id: d, text: "Nada, porque el RTO siempre es mayor que el MTD" }
+explanation:
+  correct: "El RTO debe caber dentro del MTD. Una restauración de 12 horas frente a un MTD de 8 horas significa que la empresa necesita una opción de recuperación más rápida."
+  wrong:
+    b: "El RPO trata de la pérdida de datos, no del tiempo de restauración."
+    c: "El MTD procede del daño al negocio, no de la capacidad de TI."
+    d: "El RTO debe ser más corto que el MTD."

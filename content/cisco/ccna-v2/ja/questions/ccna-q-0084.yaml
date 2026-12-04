@@ -1,0 +1,16 @@
+id: ccna-q-0084
+exam: ccna-v2
+lang: ja
+scenario: "エンジニアは、直接接続された Cisco スイッチの管理 IP アドレスとソフトウェア バージョンを確認する必要があります。"
+question: "どのコマンドで確認できますか？"
+options:
+  - { id: a, text: "show cdp neighbors" }
+  - { id: b, text: "show interfaces status" }
+  - { id: c, text: "show cdp neighbors detail" }
+  - { id: d, text: "show mac address-table" }
+explanation:
+  correct: "detail の出力には、各隣接機器のアドレス、プラットフォーム、機能、ソフトウェア バージョンが表示されます。"
+  wrong:
+    a: "簡易的な一覧には、アドレスとバージョンが含まれません。"
+    b: "ローカル ポートの状態だけを表示します。"
+    d: "MAC アドレスだけを表示します。"

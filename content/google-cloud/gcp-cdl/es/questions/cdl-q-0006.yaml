@@ -1,0 +1,16 @@
+id: cdl-q-0006
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo quiere control total sobre el sistema operativo y el software instalado en sus servidores en la nube."
+question: "¿Qué modelo de servicio da ese control?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Funciones serverless" }
+explanation:
+  correct: "La infraestructura como servicio le da máquinas virtuales en las que usted administra el sistema operativo, el runtime y las aplicaciones, es decir, el mayor control."
+  wrong:
+    a: "Con SaaS el proveedor lo gestiona todo salvo sus datos y su configuración."
+    c: "Con PaaS el proveedor administra el sistema operativo y el runtime."
+    d: "El proveedor administra los servidores y el runtime."

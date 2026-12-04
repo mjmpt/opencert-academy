@@ -1,0 +1,16 @@
+id: ace-q-0035
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma equipe quer alertas sobre o uso de memória das VMs, mas a métrica não aparece no Cloud Monitoring."
+question: "O que está faltando?"
+options:
+  - { id: a, text: "Um coletor de logs" }
+  - { id: b, text: "Um orçamento" }
+  - { id: c, text: "O Ops Agent instalado na VM" }
+  - { id: d, text: "Uma VPC compartilhada" }
+explanation:
+  correct: "O uso de memória e de disco dentro do sistema operacional convidado exige o Ops Agent; por padrão, o Compute Engine só informa métricas no nível do hipervisor."
+  wrong:
+    a: "Coletores roteiam logs."
+    b: "Orçamentos acompanham custo."
+    d: "Não tem relação com métricas."

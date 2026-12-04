@@ -1,0 +1,31 @@
+id: cc-q-0032
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator needs to manage a Linux server remotely and securely."
+question: "Which protocol and default port should be used?"
+options:
+  - { id: a, text: "Telnet on port 23" }
+  - { id: b, text: "SSH on port 22" }
+  - { id: c, text: "HTTP on port 80" }
+  - { id: d, text: "FTP on port 21" }
+answer: [b]
+explanation:
+  correct: "SSH provides encrypted remote administration and uses port 22 by default."
+  wrong:
+    a: "Telnet sends credentials in clear text."
+    c: "HTTP is not a remote shell protocol and is unencrypted."
+    d: "FTP transfers files in clear text."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["virtual private network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

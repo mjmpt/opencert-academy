@@ -1,0 +1,16 @@
+id: aplus-q-0178
+exam: aplus
+lang: de
+scenario: "Ein Techniker wird 25 Minuten zu spät zu einem Termin mit einem Benutzer kommen."
+question: "Was sollte der Techniker tun?"
+options:
+  - { id: a, text: "Den Benutzer vor der vereinbarten Zeit mit einer neuen Ankunftsschätzung kontaktieren" }
+  - { id: b, text: "Unkommentiert zu spät kommen" }
+  - { id: c, text: "Den Termin ausfallen lassen" }
+  - { id: d, text: "Einen Kollegen schicken, ohne den Benutzer zu informieren" }
+explanation:
+  correct: "Erwartungen proaktiv setzen und verwalten."
+  wrong:
+    b: "Unprofessionell."
+    c: "Unprofessionell."
+    d: "Verwirrend."

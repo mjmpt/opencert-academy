@@ -1,0 +1,31 @@
+id: dva-q-0046
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CloudFormation template creates a DynamoDB table and a Lambda function. The function needs the table's stream ARN."
+question: "Which intrinsic function returns it?"
+options:
+  - { id: a, text: "Fn::GetAtt on the table with the StreamArn attribute" }
+  - { id: b, text: "Ref on the table" }
+  - { id: c, text: "Fn::ImportValue" }
+  - { id: d, text: "Fn::FindInMap" }
+answer: [a]
+explanation:
+  correct: "Fn::GetAtt returns resource attributes such as a table's StreamArn; Ref returns the main identifier."
+  wrong:
+    b: "Returns the table name."
+    c: "Imports exports from other stacks."
+    d: "Reads values from a Mappings section."
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html
+    title: "Intrinsic function reference (CloudFormation)"
+    checked: 2026-11-24
+    expect: ["fn::getatt", "ref"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

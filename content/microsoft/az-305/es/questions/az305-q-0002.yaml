@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: es
+scenario: "Los registros de recursos deben enviarse a un SIEM de terceros que ingiere datos desde flujos compatibles con Kafka, y a Azure para la resolución de problemas durante 30 días."
+question: "¿A qué destinos deben enviar los datos las configuraciones de diagnóstico?"
+options:
+  - { id: a, text: "Solo a un workspace de Log Analytics" }
+  - { id: b, text: "Solo a una cuenta de almacenamiento" }
+  - { id: c, text: "Métricas de Azure Monitor" }
+  - { id: d, text: "Un event hub para el SIEM y un workspace de Log Analytics para la resolución de problemas" }
+explanation:
+  correct: "Las configuraciones de diagnóstico pueden enviar los mismos registros a varios destinos; Event Hubs los transmite a herramientas externas."
+  wrong:
+    a: "El SIEM no recibiría el flujo."
+    b: "No se transmite al SIEM."
+    c: "Los registros no se pueden enviar como métricas."

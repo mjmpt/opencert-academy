@@ -1,0 +1,16 @@
+id: az900-q-0065
+exam: az-900
+lang: zh-hans
+scenario: "一家公司将其 HR 应用程序从 Azure 虚拟机迁移到 SaaS HR 产品。"
+question: "在共享责任模型下，哪项责任始终由公司承担？"
+options:
+  - { id: a, text: "修补操作系统" }
+  - { id: b, text: "数据中心的物理安全性" }
+  - { id: c, text: "维护应用程序代码" }
+  - { id: d, text: "其使用的数据、设备、帐户和身份" }
+explanation:
+  correct: "信息和数据、设备、帐户和身份在所有模型中始终由客户负责。"
+  wrong:
+    a: "SaaS 提供商负责运行操作系统。"
+    b: "这始终是提供商的工作。"
+    c: "SaaS 提供商负责维护它。"

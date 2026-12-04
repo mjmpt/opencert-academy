@@ -1,0 +1,19 @@
+id: az900-q-0004
+exam: az-900
+lang: fr
+scenario: >
+  Les développeurs d'une agence marketing souhaitent publier un portail client développé en .NET. Ils ne veulent ni installer, ni corriger, ni sauvegarder de système d'exploitation.
+question: >
+  Quel type de service correspond à ce besoin ?
+options:
+  - { id: a, text: "Infrastructure en tant que service, en utilisant une machine virtuelle Windows" }
+  - { id: b, text: "Plateforme en tant que service, en utilisant Azure App Service" }
+  - { id: c, text: "Hébergement sur site sur un serveur dans les bureaux de l'agence" }
+  - { id: d, text: "Infrastructure en tant que service, en utilisant Azure Virtual Desktop" }
+explanation:
+  correct: >
+    La plateforme en tant que service (PaaS) gère le système d'exploitation et l'environnement d'exécution à votre place. Azure App Service héberge des applications Web sans que le client ait à gérer le système d'exploitation sous-jacent.
+  wrong:
+    a: Une machine virtuelle est une IaaS, les développeurs devraient donc installer et corriger le système d'exploitation.
+    c: L'hébergement sur site laisse chaque couche, y compris le système d'exploitation, sous la responsabilité de l'agence.
+    d: Azure Virtual Desktop fournit des bureaux aux utilisateurs. Ce n'est pas un moyen d'héberger une application Web.

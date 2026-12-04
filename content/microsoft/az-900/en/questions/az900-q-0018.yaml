@@ -1,0 +1,41 @@
+id: az900-q-0018
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A media company runs resources for its sales, editorial and HR departments.
+  Each department's resources are spread across several resource groups. Finance
+  wants a monthly cost report broken down by department.
+question: >
+  What is the simplest way to make this possible?
+options:
+  - { id: a, text: "Apply a tag such as department=sales to each resource" }
+  - { id: b, text: "Move every resource into one resource group" }
+  - { id: c, text: "Create a separate Azure region for each department" }
+  - { id: d, text: "Apply a ReadOnly lock per department" }
+answer: [a]
+explanation:
+  correct: >
+    Tags are name and value pairs on resources. Cost Management can group and
+    filter costs by tag, across resource groups and subscriptions.
+  wrong:
+    b: One resource group mixes all departments together, which makes the breakdown harder.
+    c: Customers cannot create Azure regions.
+    d: Locks prevent changes. They play no part in cost reporting.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources
+    title: Use tags to organize your Azure resources and management hierarchy (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["tags"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,17 @@
+id: sc900-q-0027
+exam: sc-900
+lang: ar
+scenario: "في Microsoft Sentinel، يريد المحلل سير عمل (workflow) يُشعر فريق الشبكة ويحظر مستخدماً كلما تم إنشاء حادث تصيد احتيالي عالي الخطورة."
+question: "ما الذي يجب إنشاؤه؟"
+options:
+  - { id: a, text: "كتيب تشغيل (Playbook) يعتمد على Azure Logic Apps، يتم تشغيله بواسطة قاعدة أتمتة (automation rule)" }
+  - { id: b, text: "مصنف (Workbook)" }
+  - { id: c, text: "موصل بيانات (Data connector)" }
+  - { id: d, text: "تصنيف حساسية (Sensitivity label)" }
+answer: [a]
+explanation:
+  correct: "كتيبات التشغيل في Sentinel هي مهام عمل Azure Logic Apps، ويمكن لقواعد الأتمتة تشغيلها عند إنشاء الحوادث."
+  wrong:
+    b: "المصنفات هي لوحات معلومات عرض."
+    c: "الموصلات تقوم بجمع البيانات."
+    d: "تصنيف Purview."

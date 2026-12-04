@@ -1,0 +1,16 @@
+id: netp-q-0029
+exam: netplus
+lang: pt-br
+scenario: "Uma sub-rede precisa comportar 50 hosts com o menor bloco possível."
+question: "Qual prefixo deve ser usado?"
+options:
+  - { id: a, text: "/27" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/26" }
+  - { id: d, text: "/28" }
+explanation:
+  correct: "Um /26 tem 64 endereços e 62 hosts utilizáveis, o menor bloco para 50 hosts."
+  wrong:
+    a: "30 hosts utilizáveis."
+    b: "126 hosts utilizáveis, mais do que o necessário."
+    d: "14 hosts utilizáveis."

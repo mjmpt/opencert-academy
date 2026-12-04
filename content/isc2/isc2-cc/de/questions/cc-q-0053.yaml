@@ -1,0 +1,16 @@
+id: cc-q-0053
+exam: isc2-cc
+lang: de
+scenario: "Eine Bank integriert einen KI-Chat-Assistenten in ihre App. Das Sicherheitsteam möchte prüfen, ob ein Benutzer ihn dazu verleiten kann, Daten anderer Kunden preiszugeben."
+question: "Welche Testaktivität adressiert dies am besten?"
+options:
+  - { id: a, text: "KI-Red-Teaming, das Prompt Injection und Datenextraktion erprobt" }
+  - { id: b, text: "Ein nicht authentifizierter Netzwerkscan" }
+  - { id: c, text: "Eine Überprüfung der Firewall-Regeln" }
+  - { id: d, text: "Ein Disaster-Recovery-Test" }
+explanation:
+  correct: "Red Teaming für KI-Funktionen prüft Prompt Injection, Jailbreaks und die Offenlegung sensibler Informationen, also Risiken aus den OWASP Top 10 for LLM Applications."
+  wrong:
+    b: "Ein Netzwerkscan kann das Verhalten eines Modells nicht testen."
+    c: "Firewall-Regeln steuern nicht, welche Ausgaben das Modell erzeugt."
+    d: "Disaster-Recovery-Tests prüfen die Wiederherstellung von Diensten, nicht die Modellsicherheit."

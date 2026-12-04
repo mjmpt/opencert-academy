@@ -1,0 +1,16 @@
+id: sc200-q-0031
+exam: sc-200
+lang: ko
+scenario: "Microsoft Entra ID Protection이 유출된 자격 증명과 익명 IP에서의 로그인 때문에 한 사용자를 고위험으로 표시했습니다."
+question: "가장 좋은 첫 번째 수정 조치는 무엇입니까?"
+options:
+  - { id: a, text: "보안 암호 변경을 요구하고 세션을 해지한 뒤 위험을 확인 또는 해제" }
+  - { id: b, text: "MFA가 활성화되어 있으므로 무시" }
+  - { id: c, text: "사용자 삭제" }
+  - { id: d, text: "통합 문서에 IP 추가" }
+explanation:
+  correct: "손상된 ID의 경우 암호를 재설정하고 새로 고침 토큰을 해지하며 위험 탐지 및 로그인을 검토해야 합니다."
+  wrong:
+    b: "유출된 자격 증명은 여전히 암호 변경이 필요합니다."
+    c: "너무 극단적이며 조사를 방해합니다."
+    d: "수정 조치를 수행하지 않습니다."

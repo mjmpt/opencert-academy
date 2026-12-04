@@ -1,0 +1,31 @@
+id: cysa-q-0020
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Sales laptops are rarely connected to the office network or VPN, so the weekly network scan misses most of them."
+question: "Which scanning approach solves this?"
+options:
+  - { id: a, text: "Agent-based scanning that reports from the laptop wherever it is" }
+  - { id: b, text: "External scans from the internet" }
+  - { id: c, text: "More frequent agentless internal scans" }
+  - { id: d, text: "Passive monitoring at the data center" }
+answer: [a]
+explanation:
+  correct: "An agent runs on the endpoint and reports results to the console over the internet, so coverage does not depend on network location."
+  wrong:
+    b: "Home routers hide the laptops."
+    c: "The laptops are still not on the network."
+    d: "The laptops do not send traffic there."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

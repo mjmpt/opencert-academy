@@ -1,0 +1,16 @@
+id: netp-q-0010
+exam: netplus
+lang: ja
+scenario: "ログ記録や認証のために、すべてのサーバーとスイッチが同じ正確な時刻を使用する必要があります。"
+question: "この機能を提供するサービスはどれですか。"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "DHCP" }
+  - { id: d, text: "LDAP" }
+explanation:
+  correct: "NTP は Stratum レベルを用いてデバイス間の時刻を同期します。"
+  wrong:
+    b: "監視用プロトコルです。"
+    c: "アドレスの割り当てを行います。"
+    d: "ディレクトリのクエリに使用されます。"

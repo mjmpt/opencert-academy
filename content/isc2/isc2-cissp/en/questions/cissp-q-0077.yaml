@@ -1,0 +1,31 @@
+id: cissp-q-0077
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants to know whether a known flaw can actually be used to reach customer data."
+question: "Which test answers this?"
+options:
+  - { id: a, text: "Vulnerability scan" }
+  - { id: b, text: "Penetration test" }
+  - { id: c, text: "Log review" }
+  - { id: d, text: "Code coverage analysis" }
+answer: [b]
+explanation:
+  correct: "Penetration testing exploits weaknesses to demonstrate real impact."
+  wrong:
+    a: "It identifies, but does not exploit."
+    c: "It shows past events."
+    d: "It measures test reach."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "Penetration testing (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["penetration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

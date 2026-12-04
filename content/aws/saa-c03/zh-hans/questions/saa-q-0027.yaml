@@ -1,0 +1,16 @@
+id: saa-q-0027
+exam: saa-c03
+lang: zh-hans
+scenario: "一个 Web 应用程序应自动将其 Auto Scaling 组的平均 CPU 利用率保持在 50% 附近。"
+question: "哪种扩展策略最简单？"
+options:
+  - { id: a, text: "目标跟踪扩展" }
+  - { id: b, text: "计划扩展" }
+  - { id: c, text: "手动扩展" }
+  - { id: d, text: "带有一个告警的简单扩展" }
+explanation:
+  correct: "目标跟踪扩展会自动调整容量，使指标保持在目标值附近。"
+  wrong:
+    b: "计划扩展在固定时间执行，不依据 CPU 指标。"
+    c: "不是自动化的。"
+    d: "虽然有效，但比目标跟踪扩展需要更多的调优工作。"

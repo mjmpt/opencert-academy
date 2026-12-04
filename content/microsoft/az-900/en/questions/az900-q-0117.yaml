@@ -1,0 +1,31 @@
+id: az900-q-0117
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A blob is moved to the cool tier and deleted after 10 days."
+question: "What happens to billing?"
+options:
+  - { id: a, text: "Nothing extra; cool has no minimum" }
+  - { id: b, text: "The blob is restored automatically" }
+  - { id: c, text: "An early deletion charge applies for the remaining days of the 30-day minimum" }
+  - { id: d, text: "The account is converted to hot" }
+answer: [c]
+explanation:
+  correct: "Cool, cold and archive have minimum periods of 30, 90 and 180 days, with early deletion charges."
+  wrong:
+    a: "Cool has a minimum."
+    b: "Not a billing rule."
+    d: "Not how tiers work."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+    title: "Access tiers for blob data (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["30 days"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0056
+exam: netplus
+lang: pt-br
+scenario: "Switches em um armário de telecom desligam durante quedas rápidas de energia."
+question: "O que deve ser adicionado?"
+options:
+  - { id: a, text: "Somente uma PDU gerenciável" }
+  - { id: b, text: "Um cabo de rede mais longo" }
+  - { id: c, text: "Um no-break (UPS) dimensionado para a carga e o tempo de autonomia" }
+  - { id: d, text: "Somente um protetor contra surtos" }
+explanation:
+  correct: "Um UPS fornece energia de bateria durante as quedas e permite desligamentos limpos."
+  wrong:
+    a: "Distribui energia, mas não cobre as quedas."
+    b: "Não tem relação com o caso."
+    d: "Não fornece energia durante as quedas."

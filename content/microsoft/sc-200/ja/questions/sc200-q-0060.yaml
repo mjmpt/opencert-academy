@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: ja
+scenario: "ハンターが、KQL だけでは実現できない範囲として、Python ライブラリを使用してサインインデータをクラスタリングし IP をエンリッチしたいと考えています。"
+question: "どの Sentinel 機能が適していますか？"
+options:
+  - { id: a, text: "ブック" }
+  - { id: b, text: "オートメーションルール" }
+  - { id: c, text: "ウォッチリスト" }
+  - { id: d, text: "Jupyter ノートブック" }
+explanation:
+  correct: "Sentinel のノートブックは、高度なハンティングと分析のために Sentinel データ上で MSTICPy などのライブラリを使った Python を実行します。"
+  wrong:
+    a: "KQL を使用した可視化機能です。"
+    b: "インシデント処理機能です。"
+    c: "参照用データです。"

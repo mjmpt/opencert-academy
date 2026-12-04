@@ -1,0 +1,16 @@
+id: az305-q-0021
+exam: az-305
+lang: es
+scenario: "Una aplicación global almacena documentos JSON de catálogo de productos y necesita lecturas en pocos milisegundos en varias regiones."
+question: "¿Qué almacén de datos es el adecuado?"
+options:
+  - { id: a, text: "Azure Cosmos DB con varias regiones" }
+  - { id: b, text: "Azure SQL Database en una sola región" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+explanation:
+  correct: "Cosmos DB es una base de datos NoSQL distribuida globalmente, con lecturas y escrituras de baja latencia en cualquier región que añada."
+  wrong:
+    b: "No está pensada para lecturas de documentos de baja latencia en varias regiones."
+    c: "Son recursos compartidos de archivos."
+    d: "Es un servicio de mensajería."

@@ -1,0 +1,16 @@
+id: ace-q-0065
+exam: gcp-ace
+lang: ja
+scenario: "開発者は、あるプロジェクトの Cloud Run にデプロイする必要がありますが、IAM や課金を管理すべきではありません。"
+question: "最小権限の原則に従うロールの選択はどれですか。"
+options:
+  - { id: a, text: "そのプロジェクトでの Cloud Run Developer のような、事前定義の Cloud Run ロール" }
+  - { id: b, text: "組織の Owner" }
+  - { id: c, text: "すべてのプロジェクトの Editor" }
+  - { id: d, text: "Billing Account Administrator" }
+explanation:
+  correct: "事前定義のロールは、適切なレベルで、サービス固有の権限を付与します。"
+  wrong:
+    b: "範囲が広すぎます。"
+    c: "範囲が広すぎます。"
+    d: "関係ありません。"

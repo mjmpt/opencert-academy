@@ -1,0 +1,16 @@
+id: clf-q-0039
+exam: clf-c02
+lang: it
+scenario: "Dieci server web Linux in diverse Availability Zone devono leggere e scrivere contemporaneamente lo stesso insieme di file."
+question: "Quale servizio di storage è adatto?"
+options:
+  - { id: a, text: "Amazon EBS" }
+  - { id: b, text: "Instance store di EC2" }
+  - { id: c, text: "Amazon S3 Glacier Flexible Retrieval" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "Amazon EFS è un file system condiviso (NFS) che molte istanze Linux in diverse AZ possono montare contemporaneamente."
+  wrong:
+    a: "Un volume EBS è un disco a blocchi, di norma collegato a una sola istanza in una AZ."
+    b: "L'instance store è un disco temporaneo locale a un solo host."
+    c: "Glacier Flexible Retrieval è storage d'archivio, non un file system montabile."

@@ -1,0 +1,31 @@
+id: ccsp-q-0076
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manager asks why IRM is needed when the document library already has strict access permissions."
+question: "What does IRM add?"
+options:
+  - { id: a, text: "Faster file downloads" }
+  - { id: b, text: "Cheaper storage" }
+  - { id: c, text: "Automatic backups" }
+  - { id: d, text: "Protection that travels with the file after it leaves the library" }
+answer: [d]
+explanation:
+  correct: "Library permissions stop at the library; IRM policies stay attached to the file wherever it is copied."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/digital_rights_management
+    title: "Digital rights management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0020
+exam: az-305
+lang: it
+scenario: "I numeri delle carte in un database SQL devono restare cifrati anche per i DBA, e l'app li decifra."
+question: "Quale funzione è adatta?"
+options:
+  - { id: a, text: "Transparent data encryption" }
+  - { id: b, text: "Dynamic data masking" }
+  - { id: c, text: "Always Encrypted" }
+  - { id: d, text: "Read scale-out" }
+explanation:
+  correct: "Always Encrypted mantiene i dati cifrati nel database e durante il trasferimento, con chiavi custodite dal client."
+  wrong:
+    a: "Cifra a riposo; i DBA vedono comunque il testo in chiaro nelle query."
+    b: "Maschera l'output, ma i dati non sono cifrati."
+    d: "Non pertinente."

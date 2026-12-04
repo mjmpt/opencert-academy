@@ -1,0 +1,16 @@
+id: ccsp-q-0029
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "云管理员“为了应对紧急情况”而长期保留所有者访问权限。"
+question: "应当用什么替代这种方式？"
+options:
+  - { id: a, text: "增加更多所有者账户" }
+  - { id: b, text: "共享管理员账户" }
+  - { id: c, text: "采用更长密码的永久访问权限" }
+  - { id: d, text: "带审批的即时权限提升，并辅以受监控的应急破窗账户" }
+explanation:
+  correct: "即时权限（JIT）消除了常驻特权，而应急破窗账户用于应对真正的紧急情况。"
+  wrong:
+    a: "会增加风险。"
+    b: "缺乏问责机制。"
+    c: "仍然属于常驻特权。"

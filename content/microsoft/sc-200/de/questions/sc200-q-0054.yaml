@@ -1,0 +1,16 @@
+id: sc200-q-0054
+exam: sc-200
+lang: de
+scenario: "Nachdem ein Gerät kompromittiert wurde, möchte der Analyst sehen, welche anderen Geräte, Konten und Ressourcen ein Angreifer von dort aus erreichen könnte."
+question: "Welche Funktion zeigt das?"
+options:
+  - { id: a, text: "Eine Watchlist in Sentinel" }
+  - { id: b, text: "Die Geräte-Zeitleiste" }
+  - { id: c, text: "Ein Hunting-Graph, der den Wirkungsradius zeigt" }
+  - { id: d, text: "Der Verlauf des Secure Score" }
+explanation:
+  correct: "Hunting-Graphen visualisieren Entitätsbeziehungen und Pfade, einschließlich des Wirkungsradius ausgehend von einer kompromittierten Ressource."
+  wrong:
+    a: "Referenzdaten."
+    b: "Ereignisse auf einem Gerät."
+    d: "Entwicklung der Sicherheitslage."

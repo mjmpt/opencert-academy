@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: ja
+scenario: "CISOが、優先順位付けされた推奨事項とともにAzureのセキュリティ体制のスコアを把握したいと考えています。"
+question: "これを提供するサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Monitor alerts" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender for Cloudは、セキュアスコアとセキュリティの推奨事項を表示します。"
+  wrong:
+    a: "プラットフォームの状態を示します。"
+    b: "メトリックとログのアラートです。"
+    d: "移行に関するサービスです。"

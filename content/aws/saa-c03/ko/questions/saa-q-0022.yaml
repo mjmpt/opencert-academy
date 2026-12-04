@@ -1,0 +1,16 @@
+id: saa-q-0022
+exam: saa-c03
+lang: ko
+scenario: "웹 계층이 로드 밸런서 없이 단일 AZ의 EC2 인스턴스 두 대에서 실행되고 있습니다. 인스턴스 한 대에 장애가 발생하면 누군가 복구할 때까지 용량이 절반으로 줄어듭니다."
+question: "가용성을 가장 크게 높이는 방법은 무엇입니까?"
+options:
+  - { id: a, text: "더 큰 인스턴스 사용" }
+  - { id: b, text: "동일한 AZ에 더 많은 인스턴스 배치" }
+  - { id: c, text: "상태 검사가 있는 로드 밸런서 뒤에 여러 AZ에 걸쳐 Auto Scaling 그룹 구성" }
+  - { id: d, text: "각 인스턴스에 Elastic IP 주소 할당" }
+explanation:
+  correct: "여러 AZ에 걸친 Auto Scaling 그룹은 비정상 인스턴스를 자동으로 교체하고, 로드 밸런서는 정상 대상으로만 라우팅합니다."
+  wrong:
+    a: "여전히 단일 AZ이며 수동 복구가 필요합니다."
+    b: "여전히 AZ 장애에 취약합니다."
+    d: "고정 IP는 이중화를 추가하지 않습니다."

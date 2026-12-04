@@ -1,0 +1,19 @@
+id: az900-q-0060
+exam: az-900
+lang: zh-hant
+scenario: >
+  線上商店的值班團隊希望在結帳 VM 的平均 CPU 連續 10 分鐘保持在 90% 以上時，能收到簡訊和電子郵件。
+question: >
+  團隊應該在 Azure Monitor 中設定什麼？
+options:
+  - { id: a, text: "使用動作群組的計量警示規則" }
+  - { id: b, text: "結帳 VM 上的資源鎖定" }
+  - { id: c, text: "Azure Advisor 建議" }
+  - { id: d, text: "VM 上名為 alert=cpu 的標籤" }
+explanation:
+  correct: >
+    Azure Monitor 警示會評估計量或記錄上的規則。當規則引發時，動作群組會發送通知（例如簡訊和電子郵件）或啟動自動化動作。
+  wrong:
+    b: 鎖定可防止刪除或變更，它不會監視 CPU。
+    c: Advisor 提供定期建議，而非即時通知。
+    d: 標籤是一個標籤，它本身不會觸發通知。

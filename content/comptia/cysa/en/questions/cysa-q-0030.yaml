@@ -1,0 +1,31 @@
+id: cysa-q-0030
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The business owner of a payroll system decides that a medium-risk flaw will not be fixed this quarter. The decision, the reason and a review date are recorded."
+question: "Which risk treatment is this?"
+options:
+  - { id: a, text: "Transfer" }
+  - { id: b, text: "Avoidance" }
+  - { id: c, text: "Acceptance" }
+  - { id: d, text: "Mitigation" }
+answer: [c]
+explanation:
+  correct: "Risk acceptance is a documented decision by someone with authority to live with a risk for a time. It needs an owner and a review date."
+  wrong:
+    a: "No other party takes on the impact."
+    b: "The activity continues."
+    d: "No control is added."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-23
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

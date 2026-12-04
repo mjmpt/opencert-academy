@@ -1,0 +1,16 @@
+id: az900-q-0134
+exam: az-900
+lang: es
+scenario: "Un instructor lista las tres partes de una asignación de rol de Azure."
+question: "¿Qué conjunto es correcto?"
+options:
+  - { id: a, text: "Región, zona y centro de datos" }
+  - { id: b, text: "Etiqueta, bloqueo y directiva" }
+  - { id: c, text: "Presupuesto, alerta y pronóstico" }
+  - { id: d, text: "Entidad de seguridad, definición de rol y ámbito" }
+explanation:
+  correct: "Una asignación de rol vincula quién (entidad) con qué (rol) y dónde (ámbito)."
+  wrong:
+    a: "Infraestructura física."
+    b: "Herramientas de gobernanza."
+    c: "Herramientas de costos."

@@ -1,0 +1,16 @@
+id: az900-q-0129
+exam: az-900
+lang: id
+scenario: "Kontraktor dari perusahaan mitra memerlukan akses ke satu situs SharePoint menggunakan akun perusahaan mereka sendiri."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Sebuah akun generik bersama" }
+  - { id: b, text: "Akun karyawan penuh yang baru" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "B2B collaboration dengan guest users" }
+explanation:
+  correct: "Kolaborasi B2B external identities memungkinkan mitra masuk menggunakan kredensial mereka sendiri."
+  wrong:
+    a: "Tidak aman dan tidak dapat dilacak."
+    b: "Beban kerja yang tidak perlu."
+    c: "Untuk server."

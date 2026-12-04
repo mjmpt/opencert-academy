@@ -1,0 +1,16 @@
+id: saa-q-0053
+exam: saa-c03
+lang: pt-br
+scenario: "Os auditores exigem que a empresa controle as chaves de criptografia dos dados do S3 e consiga ver cada uso delas."
+question: "Qual opção atende a essa exigência?"
+options:
+  - { id: a, text: "SSE-KMS com uma chave gerenciada pelo cliente e registro no CloudTrail" }
+  - { id: b, text: "Sem criptografia" }
+  - { id: c, text: "Somente SSE-S3" }
+  - { id: d, text: "Codificação Base64 no lado do cliente" }
+explanation:
+  correct: "As chaves do KMS gerenciadas pelo cliente dão controle e auditoria do uso das chaves."
+  wrong:
+    b: "Não atende à exigência."
+    c: "As chaves são gerenciadas pelo S3, com menos controle."
+    d: "Não é criptografia."

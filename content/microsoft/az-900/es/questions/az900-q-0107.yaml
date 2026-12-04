@@ -1,0 +1,16 @@
+id: az900-q-0107
+exam: az-900
+lang: es
+scenario: "Un administrador crea una VM en el portal."
+question: "¿Qué recursos se crean normalmente junto con ella?"
+options:
+  - { id: a, text: "Un disco, una interfaz de red y una red virtual (con subred), y a menudo una IP pública y un NSG" }
+  - { id: b, text: "Solo la VM, nada más" }
+  - { id: c, text: "Un grupo de administración" }
+  - { id: d, text: "Un nuevo tenant de Entra ID" }
+explanation:
+  correct: "Una VM necesita almacenamiento (discos) y red (NIC, red virtual, subred), además de una IP pública y un NSG opcionales."
+  wrong:
+    b: "Una VM necesita recursos de apoyo."
+    c: "No se crea por VM."
+    d: "No se crea por VM."

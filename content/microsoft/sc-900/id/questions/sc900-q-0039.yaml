@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: id
+scenario: "Seorang karyawan mencoba mengirim email berisi spreadsheet nomor kartu kredit ke alamat pribadi."
+question: "Fitur manakah yang dapat memblokir hal ini dan menampilkan kiat kebijakan kepada pengguna?"
+options:
+  - { id: a, text: "Retention policies" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Data loss prevention (DLP) policies" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "Kebijakan DLP mendeteksi informasi sensitif dan dapat memblokir, memperingatkan dengan kiat kebijakan, atau mengizinkan pengabaian dengan pembenaran."
+  wrong:
+    a: "Mengontrol siklus hidup."
+    b: "Mendeteksi ancaman setelah kejadian."
+    d: "Menunjukkan letak data."

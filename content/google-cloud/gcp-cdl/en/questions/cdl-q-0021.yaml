@@ -1,0 +1,31 @@
+id: cdl-q-0021
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two data analysts who know SQL want to train a model that predicts booking cancellations using data already in BigQuery."
+question: "Which option lets them do this with the least new tooling?"
+options:
+  - { id: a, text: "Cloud Vision API" }
+  - { id: b, text: "BigQuery ML" }
+  - { id: c, text: "Managed Service for Apache Spark" }
+  - { id: d, text: "Apigee" }
+answer: [b]
+explanation:
+  correct: "BigQuery ML creates and runs models inside BigQuery using standard SQL, so the data does not move and the analysts use skills they have."
+  wrong:
+    a: "Vision is for images."
+    c: "Spark requires new code and tooling."
+    d: "Apigee manages APIs."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/bqml-introduction
+    title: "Introduction to AI and ML in BigQuery (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["SQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

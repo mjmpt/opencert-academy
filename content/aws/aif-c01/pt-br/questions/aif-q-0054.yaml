@@ -1,0 +1,16 @@
+id: aif-q-0054
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa quer usar modelos de fundação de vários provedores por meio de uma única API, sem servidores nem GPUs para gerenciar."
+question: "Qual serviço da AWS se encaixa?"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "Amazon EC2 com modelos instalados por conta própria" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "O Amazon Bedrock é um serviço totalmente gerenciado que oferece modelos de fundação da AWS e de outros provedores por meio de uma única API."
+  wrong:
+    a: "O Ground Truth rotula dados de treinamento."
+    b: "Isso exige gerenciar infraestrutura, que a empresa quer evitar."
+    d: "O Trusted Advisor verifica boas práticas da conta."

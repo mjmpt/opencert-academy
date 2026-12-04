@@ -1,0 +1,19 @@
+id: aif-q-0076
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个 AI 智能体可以调用返回患者联系方式的工具。团队希望在智能体代码之外实施确定性规则，仅允许查询位于调用者本人排班表中的患者信息。
+question: >
+  哪项 AWS 功能最合适？
+options:
+  - { id: a, text: "在 Amazon Bedrock AgentCore 中结合 AgentCore Gateway 使用 Policy 功能" }
+  - { id: b, text: "编写更严格的系统提示词" }
+  - { id: c, text: "Amazon Bedrock 批量推理" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: >
+    AgentCore 中的 Policy 功能会通过 AgentCore Gateway 拦截智能体的工具调用，并在放行访问前依据 Cedar 策略执行确定性评估。
+  wrong:
+    b: "系统提示词只能引导模型行为，无法提供确定性的强制访问控制。"
+    c: "批量推理是一种异步任务处理模式。"
+    d: "SageMaker Model Monitor 用于监控数据质量与模型质量。"

@@ -1,0 +1,16 @@
+id: clf-q-0055
+exam: clf-c02
+lang: fr
+scenario: "Une boutique en ligne fait tourner un serveur dans chacune de deux zones de disponibilité, derrière un équilibreur de charge. Quand une des zones a eu un problème d'alimentation, les clients ont continué leurs achats sans s'en apercevoir."
+question: "Quel avantage du cloud ce design illustre-t-il ?"
+options:
+  - { id: a, text: "Élasticité" }
+  - { id: b, text: "Économies d'échelle" }
+  - { id: c, text: "Haute disponibilité" }
+  - { id: d, text: "Agilité" }
+explanation:
+  correct: "Faire tourner des copies dans plus d'une zone de disponibilité maintient la charge de travail en service lorsqu'un composant ou une zone tombe en panne : c'est la haute disponibilité."
+  wrong:
+    a: "L'élasticité consiste à adapter la capacité à la demande, et non à survivre à une panne."
+    b: "Cela concerne les prix unitaires plus bas d'AWS."
+    d: "L'agilité désigne le court délai entre une idée et un essai en fonctionnement."

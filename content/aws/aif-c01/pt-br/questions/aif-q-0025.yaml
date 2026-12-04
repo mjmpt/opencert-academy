@@ -1,0 +1,16 @@
+id: aif-q-0025
+exam: aif-c01
+lang: pt-br
+scenario: "Um escritório de advocacia tem 2.000 prompts acompanhados de cláusulas ideais escritas no estilo da casa e quer que um modelo imite esse estilo."
+question: "Qual abordagem se encaixa?"
+options:
+  - { id: a, text: "Pré-treinamento continuado com contratos não rotulados" }
+  - { id: b, text: "Ajuste fino com os pares rotulados de prompt e cláusula" }
+  - { id: c, text: "Aumentar a temperatura" }
+  - { id: d, text: "RAG apenas sobre as cláusulas" }
+explanation:
+  correct: "O ajuste fino treina com pares rotulados de entrada e saída para ensinar uma tarefa ou um estilo."
+  wrong:
+    a: "Isso ensina vocabulário, não um estilo a partir de pares rotulados."
+    c: "Isso acrescenta aleatoriedade."
+    d: "O RAG acrescenta fatos na hora da pergunta; um estilo consistente se ensina melhor com ajuste fino."

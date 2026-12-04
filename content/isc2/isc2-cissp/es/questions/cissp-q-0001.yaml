@@ -1,0 +1,16 @@
+id: cissp-q-0001
+exam: isc2-cissp
+lang: es
+scenario: "Un titular de CISSP descubre que un colega, también certificado, falsificó pruebas de auditoría para superar una revisión de un cliente."
+question: "¿Qué espera primero el Código de Ética de ISC2?"
+options:
+  - { id: a, text: "Ignorarlo, porque es asunto del empleador" }
+  - { id: b, text: "Publicar los detalles en redes sociales" }
+  - { id: c, text: "Informarlo por los canales adecuados, incluidos el empleador y, cuando corresponda, ISC2" }
+  - { id: d, text: "Confrontar en privado al colega y mantenerlo en secreto" }
+explanation:
+  correct: "Los cánones piden a los miembros actuar con honor, honestidad, justicia, responsabilidad y legalidad, y promover y proteger la profesión. Informar por los canales adecuados cumple con eso."
+  wrong:
+    a: "Los cánones exigen actuar con honor y proteger la profesión."
+    b: "Eso puede perjudicar a personas y no es el canal adecuado."
+    d: "El silencio no protege a nadie y no cumple los cánones."

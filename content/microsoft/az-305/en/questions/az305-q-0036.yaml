@@ -1,0 +1,31 @@
+id: az305-q-0036
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web tier on VMs must survive the loss of a whole datacenter in the region."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "VMs across availability zones behind a zone-redundant Standard load balancer" }
+  - { id: b, text: "An availability set" }
+  - { id: c, text: "One larger VM" }
+  - { id: d, text: "A proximity placement group" }
+answer: [a]
+explanation:
+  correct: "Availability zones are separate datacenters in a region; spreading VMs across them survives a datacenter loss."
+  wrong:
+    b: "Protects within one datacenter only."
+    c: "Single point of failure."
+    d: "Keeps VMs close, not spread."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
+    title: "What are availability zones? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["availability zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

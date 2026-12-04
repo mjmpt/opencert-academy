@@ -1,0 +1,16 @@
+id: aplus-q-0017
+exam: aplus
+lang: de
+scenario: "Decken-Access-Points und IP-Telefone müssen ohne separate Netzteile mit Strom versorgt werden."
+question: "Was sollte der Switch bereitstellen?"
+options:
+  - { id: a, text: "Link Aggregation" }
+  - { id: b, text: "Power over Ethernet mit ausreichendem Gesamtbudget" }
+  - { id: c, text: "Spanning Tree" }
+  - { id: d, text: "Port Mirroring" }
+explanation:
+  correct: "PoE liefert Strom über das Datenkabel im Rahmen des Strombudgets des Switches."
+  wrong:
+    a: "Kombiniert Verbindungen."
+    c: "Verhindert Schleifen."
+    d: "Kopiert Datenverkehr."

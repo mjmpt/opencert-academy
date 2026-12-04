@@ -1,0 +1,16 @@
+id: aif-q-0068
+exam: aif-c01
+lang: fr
+scenario: "Un assistant RAG donne de mauvaises réponses. L'équipe soupçonne que la base de connaissances renvoie des passages non pertinents et veut tester la récupération seule avant d'examiner le générateur."
+question: "Quel type d'évaluation Bedrock convient ?"
+options:
+  - { id: a, text: "Évaluation programmatique d'un modèle sur un jeu de données intégré" }
+  - { id: b, text: "Évaluation RAG en mode récupération et génération uniquement" }
+  - { id: c, text: "Évaluation humaine du ton du générateur" }
+  - { id: d, text: "Tâche d'évaluation RAG en mode récupération seule" }
+explanation:
+  correct: "Une tâche d'évaluation RAG en mode récupération seule porte sur les données extraites de la base de connaissances. Elle isole ainsi la qualité de la récupération."
+  wrong:
+    a: "Cette évaluation porte sur un modèle, et non sur la récupération dans la base de connaissances."
+    b: "Cette évaluation mélange récupération et génération. L'équipe veut d'abord tester la récupération seule."
+    c: "Le ton ne permet pas de tester la récupération."

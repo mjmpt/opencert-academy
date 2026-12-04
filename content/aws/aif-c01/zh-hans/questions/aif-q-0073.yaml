@@ -1,0 +1,19 @@
+id: aif-q-0073
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一家放贷机构必须向每一位被拒申请人说明，在梯度提升树模型做出的决策中，哪些因素产生了最大影响。
+question: >
+  哪种技术能够提供单次决策级别的解释？
+options:
+  - { id: a, text: "基于 SHAP（Shapley 值）的特征归因" }
+  - { id: b, text: "调高 Temperature 参数" }
+  - { id: c, text: "BLEU 分数" }
+  - { id: d, text: "批量推理（Batch inference）" }
+explanation:
+  correct: >
+    SHAP 为单次具体预测中的每个特征分配重要性分值，从而为复杂模型提供单次决策级别的可解释性。
+  wrong:
+    b: "Temperature 用于控制生成式模型的采样随机性。"
+    c: "BLEU 用于衡量机器翻译结果的重叠度。"
+    d: "批量推理是一种任务处理模式，不属于模型解释方法。"

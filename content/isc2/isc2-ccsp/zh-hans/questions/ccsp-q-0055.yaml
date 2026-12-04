@@ -1,0 +1,16 @@
+id: ccsp-q-0055
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "两家 SaaS 提供商均列于 CSA STAR 注册表中。一家发布了自我评估，另一家持有第三方认证。"
+question: "两者在鉴证力度上的主要区别是什么？"
+options:
+  - { id: a, text: "自我评估更可靠，因为它更加详细" }
+  - { id: b, text: "没有任何区别" }
+  - { id: c, text: "第三方认证条目经过独立审计员评估，提供更高的鉴证级别" }
+  - { id: d, text: "自我评估仅适用于 IaaS 提供商" }
+explanation:
+  correct: "STAR Level 1 是自我评估；Level 2 增加了独立第三方审计或认证。"
+  wrong:
+    a: "详细程度并不等同于独立性。"
+    b: "独立性决定了鉴证级别的高低。"
+    d: "任何类型的云提供商均可提交自我评估。"

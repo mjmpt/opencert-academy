@@ -1,0 +1,16 @@
+id: az900-q-0022
+exam: az-900
+lang: it
+scenario: "Un'azienda esegue una VM con un server di database 24 ore al giorno, tutti i giorni, e prevede di mantenerla per almeno altri tre anni. La finanza desidera il prezzo più basso per questa VM senza modificarla."
+question: "Quale opzione di prezzo si adatta meglio?"
+options:
+  - { id: a, text: "Pay-as-you-go" }
+  - { id: b, text: "Un abbonamento con una durata di tre anni (reservation)" }
+  - { id: c, text: "Spot pricing" }
+  - { id: d, text: "Un account gratuito" }
+explanation:
+  correct: "Le prenotazioni (reservations) offrono un prezzo inferiore in cambio di un impegno di uno o tre anni. Una VM eseguita tutto il tempo per anni è il caso tipico."
+  wrong:
+    a: Il modello pay-as-you-go non prevede alcun impegno, il che significa anche nessuno sconto per impegno.
+    c: La capacità spot può essere rimossa con breve preavviso, il che non si adatta a un database che deve rimanere attivo.
+    d: Un account gratuito offre crediti e servizi limitati per un breve periodo, non un utilizzo di produzione a lungo termine.

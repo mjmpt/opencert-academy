@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: zh-hans
+scenario: "技术支持部门花费大量时间重置忘记的密码。"
+question: "哪项功能允许用户在验证身份后自行重置密码？"
+options:
+  - { id: a, text: "自助密码重置 (SSPR)" }
+  - { id: b, text: "特权身份管理 (Privileged Identity Management)" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR 允许用户使用已注册的验证方法重置密码或解除账户锁定。"
+  wrong:
+    b: "用于管理特权角色。"
+    c: "属于 SIEM。"
+    d: "用于跟踪合规性。"

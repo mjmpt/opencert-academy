@@ -1,0 +1,31 @@
+id: a85-q-0069
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "APs reboot each afternoon because PoE budget is exceeded. A new power supply arrives in three days."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Do nothing until the power supply arrives" }
+  - { id: b, text: "Apply a workaround now (priorities, injectors) and the permanent fix in a planned change" }
+  - { id: c, text: "Disable PoE" }
+  - { id: d, text: "Replace all APs" }
+answer: [b]
+explanation:
+  correct: "Use a workaround to restore service and a planned permanent fix."
+  wrong:
+    a: "Users suffer meanwhile."
+    c: "Breaks devices."
+    d: "Unnecessary."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

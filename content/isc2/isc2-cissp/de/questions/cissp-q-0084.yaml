@@ -1,0 +1,16 @@
+id: cissp-q-0084
+exam: isc2-cissp
+lang: de
+scenario: "Ein SOC-2-Bericht führt ergänzende Kontrollen auf Kundenseite (Complementary User Entity Controls) auf."
+question: "Was bedeuten diese für den Kunden?"
+options:
+  - { id: a, text: "Der Anbieter wird sie durchführen" }
+  - { id: b, text: "Es handelt sich um optionale Vorschläge" }
+  - { id: c, text: "Sie ersetzen das Audit" }
+  - { id: d, text: "Der Kunde muss sie umsetzen, damit die gesamten Kontrollziele erreicht werden" }
+explanation:
+  correct: "Der Bericht setzt voraus, dass der Kunde diese Kontrollen ausführt, etwa die Verwaltung seiner eigenen Benutzer."
+  wrong:
+    a: "Das Gegenteil."
+    b: "Sie sind nötig, damit die Kontrollen wirken."
+    c: "Nein."

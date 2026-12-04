@@ -1,0 +1,31 @@
+id: aplus-q-0133
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Reception PCs use one shared \"office\" account and stay signed in all day."
+question: "What should change?"
+options:
+  - { id: a, text: "Make the shared password longer" }
+  - { id: b, text: "Turn off the screen lock" }
+  - { id: c, text: "Give the shared account admin rights" }
+  - { id: d, text: "Named accounts per person, quick sign-in with a PIN, and an automatic screen lock" }
+answer: [d]
+explanation:
+  correct: "Individual accounts give accountability; screen locks protect idle PCs."
+  wrong:
+    a: "Still shared."
+    b: "Worse."
+    c: "Worse."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

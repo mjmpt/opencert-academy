@@ -1,0 +1,16 @@
+id: az900-q-0149
+exam: az-900
+lang: it
+scenario: "I tecnici devono poter modificare le impostazioni di un database di produzione, ma non devono mai poterlo eliminare per errore."
+question: "Quale blocco è adatto?"
+options:
+  - { id: a, text: "CanNotDelete" }
+  - { id: b, text: "ReadOnly" }
+  - { id: c, text: "Nessun blocco, utilizzare i tag" }
+  - { id: d, text: "Un budget" }
+explanation:
+  correct: "CanNotDelete consente la lettura e la modifica, ma blocca l'eliminazione."
+  wrong:
+    b: "Blocca anche le modifiche."
+    c: "I tag non offrono protezione."
+    d: "Controllo dei costi."

@@ -1,0 +1,31 @@
+id: cissp-q-0037
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When a payment service cannot reach its authorization server, it allows all transactions."
+question: "Which principle is violated?"
+options:
+  - { id: a, text: "Fail securely" }
+  - { id: b, text: "Least privilege" }
+  - { id: c, text: "Separation of duties" }
+  - { id: d, text: "Keep it simple" }
+answer: [a]
+explanation:
+  correct: "On failure, a system protecting assets should deny access, not allow it."
+  wrong:
+    b: "Rights are not the issue."
+    c: "No duties are combined."
+    d: "Simplicity is not the issue."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/fail_safe
+    title: "Fail safe (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["fail"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

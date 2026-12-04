@@ -1,0 +1,21 @@
+id: clf-q-0018
+exam: clf-c02
+lang: es
+scenario: >
+  Una aplicación en una instancia EC2 necesita leer objetos de un bucket de S3. Un desarrollador
+  propone guardar una clave de acceso en el archivo de configuración de la aplicación.
+question: >
+  ¿Cuál es el enfoque recomendado en su lugar?
+options:
+  - { id: a, text: "Usar la clave de acceso del usuario raíz, protegida con MFA" }
+  - { id: b, text: "Crear un usuario de IAM para la aplicación y enviar su clave por correo al desarrollador" }
+  - { id: c, text: "Asociar a la instancia un rol de IAM con lectura de ese bucket" }
+  - { id: d, text: "Hacer público el bucket para no necesitar credenciales" }
+explanation:
+  correct: >
+    Un rol de IAM da a la instancia credenciales temporales que rotan solas. Conceder lectura
+    sobre un solo bucket sigue el mínimo privilegio.
+  wrong:
+    a: "No deberían existir claves de acceso del raíz, y el raíz tiene mucho más acceso del que necesita la aplicación."
+    b: "Las claves de larga duración en archivos pueden filtrarse. Los roles son la forma recomendada para las cargas de trabajo."
+    d: "Un bucket público expone los datos a todo el mundo."

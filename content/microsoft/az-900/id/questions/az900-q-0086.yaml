@@ -1,0 +1,16 @@
+id: az900-q-0086
+exam: az-900
+lang: id
+scenario: "Sebuah perusahaan mendaftar Microsoft 365 untuk email dan dokumen."
+question: "Jenis layanan apakah ini?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "Private cloud" }
+explanation:
+  correct: "SaaS menyediakan aplikasi lengkap yang dikelola oleh penyedia."
+  wrong:
+    a: "Tidak ada VM untuk dikelola."
+    b: "Tidak ada platform kode."
+    d: "Model penyebaran."

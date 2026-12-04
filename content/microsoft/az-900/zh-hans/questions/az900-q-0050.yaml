@@ -1,0 +1,16 @@
+id: az900-q-0050
+exam: az-900
+lang: zh-hans
+scenario: "某公司将旧的 HR 应用程序迁移到 Azure 虚拟机。该应用程序使用 Kerberos 对用户进行身份验证，并且需要将服务器加入具有组策略的域。该公司不希望在 Azure 中部署、修补或备份域控制器。"
+question: "该公司应当使用哪个服务？"
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure role-based access control" }
+  - { id: d, text: "Microsoft Entra B2B collaboration" }
+explanation:
+  correct: "Microsoft Entra Domain Services 提供托管域服务，例如域加入、组策略、LDAP 以及 Kerberos 或 NTLM 身份验证，而无需运行您自己的域控制器。"
+  wrong:
+    b: "Conditional Access 设置登录条件。它不提供域或 Kerberos。"
+    c: "Azure RBAC 控制谁可以管理 Azure 资源。它不是域服务。"
+    d: "B2B collaboration 将外部用户邀请为来宾。它不将服务器加入域。"

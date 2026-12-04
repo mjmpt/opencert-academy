@@ -1,0 +1,31 @@
+id: cc-q-0057
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer asks for customers' birth dates and home addresses to sign up for a newsletter."
+question: "Which concept is most at risk?"
+options:
+  - { id: a, text: "Availability" }
+  - { id: b, text: "Integrity" }
+  - { id: c, text: "Privacy, through collecting more personal data than needed" }
+  - { id: d, text: "Non-repudiation" }
+answer: [c]
+explanation:
+  correct: "Privacy includes data minimization: collect only what the purpose needs."
+  wrong:
+    a: "Not about uptime."
+    b: "Data is not being altered."
+    d: "Not about proving actions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "Confidentiality (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["authorized restrictions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

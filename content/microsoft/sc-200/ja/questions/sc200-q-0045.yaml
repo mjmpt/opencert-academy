@@ -1,0 +1,16 @@
+id: sc200-q-0045
+exam: sc-200
+lang: ja
+scenario: "アナリストは、先週の火曜日に SharePoint サイトライブラリを誰が削除したかを特定する必要があります。"
+question: "アナリストはどのツールを使用すべきですか？"
+options:
+  - { id: a, text: "Microsoft Purview Audit の検索" }
+  - { id: b, text: "Defender for Endpoint のデバイスタイムライン" }
+  - { id: c, text: "Azure アクティビティログ" }
+  - { id: d, text: "コンテンツ検索（Content search）" }
+explanation:
+  correct: "Purview Audit は Microsoft 365 全体のユーザーおよび管理者のアクティビティを記録し、アクティビティ、ユーザー、日付で検索できます。"
+  wrong:
+    b: "デバイスイベントであり、SharePoint アクションではありません。"
+    c: "Azure コントロールプレーンであり、Microsoft 365 ではありません。"
+    d: "コンテンツを検索するものであり、誰がアクションを実行したかではありません。"

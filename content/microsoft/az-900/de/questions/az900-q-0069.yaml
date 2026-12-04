@@ -1,0 +1,16 @@
+id: az900-q-0069
+exam: az-900
+lang: de
+scenario: "Ein Einzelhändler verfügt über ein stabiles lokales System, benötigt jedoch während der Feiertagsspitze zusätzliche Kapazitäten in Azure."
+question: "Welches Modell unterstützt dieses Muster des Ausbrechens in die Cloud (Burst to the Cloud)?"
+options:
+  - { id: a, text: "Hybrid-Cloud" }
+  - { id: b, text: "Nur Private Cloud" }
+  - { id: c, text: "Nur Public Cloud" }
+  - { id: d, text: "Lokale Systeme mit für die Spitzenlast zusätzlich gekauften Servern" }
+explanation:
+  correct: "Eine Hybrid-Cloud ermöglicht es lokalen Systemen, bei steigender Nachfrage Public-Cloud-Kapazitäten zu nutzen."
+  wrong:
+    b: "Kein Zugriff auf zusätzliche öffentliche Kapazitäten."
+    c: "Das Basissystem verbleibt lokal."
+    d: "Kapitalausgabe, kein Cloud-Modell."

@@ -1,0 +1,16 @@
+id: cissp-q-0134
+exam: isc2-cissp
+lang: ja
+scenario: "設計レビューで、チームは各データフローについて、他のユーザーになりすまされないか、データを改ざんされないか、操作を否認されないか、データを読み取られないか、サービスを停止させられないか、より高い権限を取得されないかを確認しています。"
+question: "チームはどの手法を使っていますか。"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "攻撃ツリー" }
+explanation:
+  correct: "STRIDEは、なりすまし（Spoofing）、改ざん（Tampering）、否認（Repudiation）、情報漏えい（Information disclosure）、サービス拒否（Denial of service）、権限昇格（Elevation of privilege）の頭文字です。"
+  wrong:
+    a: "PASTAは、リスク中心の7段階のプロセスです。"
+    b: "DREADは、脅威を見つけるのではなく、脅威を評価するものです。"
+    d: "ツリーは、1つの目標を分解するものです。"

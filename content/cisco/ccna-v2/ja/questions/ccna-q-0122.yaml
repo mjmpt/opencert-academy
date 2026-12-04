@@ -1,0 +1,16 @@
+id: ccna-q-0122
+exam: ccna-v2
+lang: ja
+scenario: "ルーターで logging trap errors を使っています。syslog サーバーには %LINK-3-UPDOWN のメッセージが表示されますが、%OSPF-5-ADJCHG のメッセージは一度も表示されません。"
+question: "なぜですか？"
+options:
+  - { id: a, text: "OSPF は syslog メッセージを送らない" }
+  - { id: b, text: "logging trap errors は重大度 0 から 3 だけを送り、OSPF の隣接関係の変化はレベル 5 である" }
+  - { id: c, text: "サーバーが OSPF のメッセージを拒否している" }
+  - { id: d, text: "syslog は TCP を使い、長いメッセージを破棄する" }
+explanation:
+  correct: "設定したレベルは、そのレベルとそれより重大なレベルを送ります。notifications (5) を設定すると、OSPF のメッセージも含まれます。"
+  wrong:
+    a: "レベル 5 で送ります。"
+    c: "そのことは示されていません。"
+    d: "syslog は既定で UDP 514 を使います。"

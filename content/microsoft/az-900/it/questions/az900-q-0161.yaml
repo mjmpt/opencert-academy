@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: it
+scenario: "Advisor raccomanda di arrestare una VM che ha registrato una CPU media del 2% per due settimane."
+question: "A quale categoria di Advisor appartiene questa raccomandazione?"
+options:
+  - { id: a, text: "Costi (Cost)" }
+  - { id: b, text: "Affidabilità" }
+  - { id: c, text: "Sicurezza" }
+  - { id: d, text: "Eccellenza operativa" }
+explanation:
+  correct: "Il dimensionamento corretto o l'arresto di risorse sottoutilizzate rientra nelle raccomandazioni sui costi."
+  wrong:
+    b: "Riguarda la continuità."
+    c: "Riguarda le minacce."
+    d: "Riguarda l'efficienza dei processi."

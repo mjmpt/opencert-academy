@@ -1,0 +1,17 @@
+id: clf-q-0010
+exam: clf-c02
+lang: ar
+scenario: "تمتلك شركة تراخيص قواعد بيانات تحسب حسب مقبس المعالج الفيزيائي (physical CPU socket). وتريد الاستمرار في استخدامها بعد الانتقال إلى AWS."
+question: "أي خيار في EC2 يتيح لها رؤية واستخدام المقابس والنوى الفيزيائية؟"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+answer: [c]
+explanation:
+  correct: "توفر Dedicated Hosts خادما فيزيائيا مع إمكانية رؤية المقابس والنوى، وهو ما تتطلبه عادة شروط إحضار التراخيص الخاصة بك (BYOL) المرتبطة بالعتاد."
+  wrong:
+    a: "Spot Instances هي سعة فائضة مشتركة يمكن لـ AWS استردادها."
+    b: "Savings Plans هي التزام تسعيري وليست تخصيصا للعتاد."
+    d: "تحجز Capacity Reservations السعة لكنها لا تمنح تحكما على مستوى المقابس الفيزيائية."

@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: es
+scenario: "Las VM de dos redes virtuales deben resolver nombres como db01.corp.internal sin usar DNS público."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Una zona DNS pública en Azure DNS" }
+  - { id: b, text: "Una zona DNS privada de Azure vinculada a las dos redes virtuales" }
+  - { id: c, text: "Una IP pública para cada VM" }
+  - { id: d, text: "Puntos de conexión de servicio" }
+explanation:
+  correct: "Las zonas DNS privadas resuelven nombres dentro de las redes virtuales vinculadas; el registro automático puede añadir registros de VM."
+  wrong:
+    a: "Es visible en internet."
+    c: "No tiene relación con la resolución de nombres privados."
+    d: "Son para acceso a servicios PaaS."

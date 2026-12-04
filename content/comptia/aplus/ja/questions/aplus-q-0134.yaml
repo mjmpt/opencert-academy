@@ -1,0 +1,16 @@
+id: aplus-q-0134
+exam: aplus
+lang: ja
+scenario: "PCにUSBメモリを挿入すると、プログラムが自動的に起動してしまいます。"
+question: "これを防ぐ設定はどれですか。"
+options:
+  - { id: a, text: "リムーバブルメディアのAutoPlay/AutoRunを無効化する" }
+  - { id: b, text: "高速スタートアップを有効にする" }
+  - { id: c, text: "夜間モードをオンにする" }
+  - { id: d, text: "SMB 1.0を有効化する" }
+explanation:
+  correct: "AutoPlayを無効にすることで、メディア挿入時にコンテンツが自動起動するのを防げます。"
+  wrong:
+    b: "無関係です。"
+    c: "無関係です。"
+    d: "無関係であり、安全ではありません。"

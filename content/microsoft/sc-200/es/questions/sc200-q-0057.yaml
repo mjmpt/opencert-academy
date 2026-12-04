@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: es
+scenario: "Un cazador de amenazas quiere recibir una notificación en cuanto nuevos eventos coincidan con una consulta de hunting durante una investigación activa, sin crear una regla."
+question: "¿Qué función encaja?"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "Una regla de resumen" }
+  - { id: c, text: "Un libro de trabajo (workbook)" }
+  - { id: d, text: "Trabajo KQL del data lake" }
+explanation:
+  correct: "Livestream ejecuta una consulta de hunting de forma continua y notifica las nuevas coincidencias durante una investigación."
+  wrong:
+    b: "Agrega datos según una programación."
+    c: "Visualiza datos."
+    d: "Trabajos por lotes sobre el lake."

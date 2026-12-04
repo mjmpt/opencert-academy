@@ -1,0 +1,31 @@
+id: a85-q-0018
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new VLAN works on floor 1 but clients on floor 2 get no address."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Wrong SSID password" }
+  - { id: b, text: "Too many SSIDs" }
+  - { id: c, text: "Low PoE budget" }
+  - { id: d, text: "The VLAN is not allowed on the floor 2 uplink trunk" }
+answer: [d]
+explanation:
+  correct: "When a VLAN works in one place but not another, check the VLAN path on each trunk."
+  wrong:
+    a: "The issue is VLAN-wide on one floor."
+    b: "Unrelated."
+    c: "Would not cause DHCP failure on all ports."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q"
+    checked: 2026-11-22
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

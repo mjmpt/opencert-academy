@@ -1,0 +1,16 @@
+id: cissp-q-0070
+exam: isc2-cissp
+lang: de
+scenario: "Benutzer können nicht ändern, wer ihre Dateien lesen darf; eine zentrale Richtlinie auf Basis von Labels entscheidet."
+question: "Um welches Modell handelt es sich?"
+options:
+  - { id: a, text: "Mandatory Access Control (MAC)" }
+  - { id: b, text: "Discretionary Access Control (DAC)" }
+  - { id: c, text: "Rule-based Access Control" }
+  - { id: d, text: "Role-based Access Control (RBAC)" }
+explanation:
+  correct: "MAC nutzt Labels und Freigaben, die per Richtlinie festgelegt sind; Benutzer können diese nicht außer Kraft setzen."
+  wrong:
+    b: "Hier würden die Eigentümer entscheiden."
+    c: "Globale Regeln, keine Labels."
+    d: "Basiert auf beruflichen Rollen."

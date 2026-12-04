@@ -1,0 +1,16 @@
+id: cdl-q-0028
+exam: gcp-cdl
+lang: ja
+scenario: "あるスタートアップは、サーバーを管理せずにコンテナ化された API を実行したいと考えています。トラフィックがないときは、料金がかからないことを求めています。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Compute Engine" }
+  - { id: d, text: "Bigtable" }
+explanation:
+  correct: "Cloud Run はコンテナをサーバーレスで実行し、自動的にスケールし、アイドル時にはゼロまでスケールできます。"
+  wrong:
+    a: "GKE Standard はクラスターを実行するもので、アイドル時でもノードの料金がかかります。"
+    c: "VM は、アイドル時にも実行され、料金がかかります。"
+    d: "Bigtable はデータベースです。"

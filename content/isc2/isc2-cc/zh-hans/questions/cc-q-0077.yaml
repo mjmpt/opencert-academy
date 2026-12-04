@@ -1,0 +1,16 @@
+id: cc-q-0077
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家企业在发生故障后，最多只能容忍丢失 15 分钟的订单数据。"
+question: "这指的是哪项指标？"
+options:
+  - { id: a, text: "恢复时间目标（RTO）" }
+  - { id: b, text: "恢复点目标（RPO）" }
+  - { id: c, text: "最大可容忍停机时间（MTD）" }
+  - { id: d, text: "平均故障间隔时间（MTBF）" }
+explanation:
+  correct: "RPO 是以时间衡量的最大可接受数据丢失量。"
+  wrong:
+    a: "RTO 衡量的是系统恢复所需的时间。"
+    c: "MTD 衡量的是业务可承受的总停机时间上限。"
+    d: "这是衡量设备可靠性的指标。"

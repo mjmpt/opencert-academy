@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: id
+scenario: "Klien obrolan harus memanggil deployment Foundry tanpa menyimpan kunci API."
+question: "Pendekatan mana yang sesuai?"
+options:
+  - { id: a, text: "Hardcode kunci dalam kode sumber" }
+  - { id: b, text: "Gunakan DefaultAzureCredential dengan managed identity yang memiliki peran proyek" }
+  - { id: c, text: "Kirim kunci melalui email ke pengembang" }
+  - { id: d, text: "Simpan kunci dalam repositori publik" }
+explanation:
+  correct: "Entra ID dengan managed identity menghilangkan kebutuhan akan kunci."
+  wrong:
+    a: "Tidak aman."
+    c: "Tidak aman."
+    d: "Tidak aman."

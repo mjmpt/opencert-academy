@@ -1,0 +1,16 @@
+id: aif-q-0054
+exam: aif-c01
+lang: ko
+scenario: "회사는 서버나 GPU를 관리하지 않고, 하나의 API로 여러 제공자의 파운데이션 모델을 사용하려고 합니다."
+question: "어떤 AWS 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon SageMaker Ground Truth" }
+  - { id: b, text: "직접 설치한 모델을 실행하는 Amazon EC2" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "Amazon Bedrock은 AWS와 다른 제공자의 파운데이션 모델을 단일 API로 제공하는 완전 관리형 서비스입니다."
+  wrong:
+    a: "Ground Truth는 학습 데이터에 레이블을 붙입니다."
+    b: "인프라를 직접 관리해야 하므로, 이 회사가 피하려는 방식입니다."
+    d: "Trusted Advisor는 계정의 모범 사례를 점검합니다."

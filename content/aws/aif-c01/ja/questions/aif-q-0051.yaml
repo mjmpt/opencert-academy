@@ -1,0 +1,16 @@
+id: aif-q-0051
+exam: aif-c01
+lang: ja
+scenario: "チャットボットが、会社の規定には存在しない返品ポリシーの条項を自信満々に引用しました。"
+question: "この制約は何と呼ばれますか。"
+options:
+  - { id: a, text: "非決定論性 (Nondeterminism)" }
+  - { id: b, text: "ハルシネーション (Hallucination)" }
+  - { id: c, text: "未学習 (Underfitting)" }
+  - { id: d, text: "レイテンシ (Latency)" }
+explanation:
+  correct: "ハルシネーションとは、事実や情報源に裏付けられていない内容を、流暢かつ自信ありげに出力する現象です。"
+  wrong:
+    a: "非決定論性は実行ごとの出力のばらつきを指します。ここでの問題は作り上げられた内容です。"
+    c: "未学習はモデルが単純すぎることに起因するトレーニング上の問題です。"
+    d: "レイテンシは応答時間のことです。"

@@ -1,0 +1,16 @@
+id: ai901-q-0003
+exam: ai-901
+lang: id
+scenario: "Sebuah perusahaan menunjuk pemilik untuk alat perekrutan AI miliknya, menyimpan log audit, dan mengizinkan kandidat mengajukan banding atas keputusan kepada panel manusia."
+question: "Prinsip manakah yang terutama ditangani oleh tindakan-tindakan ini?"
+options:
+  - { id: a, text: "Akuntabilitas" }
+  - { id: b, text: "Inklusivitas" }
+  - { id: c, text: "Keandalan dan keamanan" }
+  - { id: d, text: "Transparansi" }
+explanation:
+  correct: "Akuntabilitas berarti orang bertanggung jawab atas sistem AI dan hasilnya, dengan pengawasan dan upaya banding."
+  wrong:
+    b: "Inklusivitas adalah tentang perancangan untuk semua pengguna."
+    c: "Hal itu menyangkut perilaku yang konsisten dan aman."
+    d: "Penjelasan membantu transparansi; kepemilikan dan banding adalah akuntabilitas."

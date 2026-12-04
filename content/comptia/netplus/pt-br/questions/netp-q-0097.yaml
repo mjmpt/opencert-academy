@@ -1,0 +1,16 @@
+id: netp-q-0097
+exam: netplus
+lang: pt-br
+scenario: "Um técnico começa fazendo ping em um servidor remoto; se funciona, ele verifica as camadas superiores; se não funciona, verifica as camadas inferiores."
+question: "Qual é esta abordagem?"
+options:
+  - { id: a, text: "De cima para baixo" }
+  - { id: b, text: "De baixo para cima" }
+  - { id: c, text: "Dividir para conquistar" }
+  - { id: d, text: "Escalação" }
+explanation:
+  correct: "Dividir para conquistar começa no meio da pilha e sobe ou desce conforme os resultados."
+  wrong:
+    a: "Começa na camada 7."
+    b: "Começa na camada 1."
+    d: "Repassar para outra equipe."

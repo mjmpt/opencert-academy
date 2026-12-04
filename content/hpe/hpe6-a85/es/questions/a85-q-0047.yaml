@@ -1,0 +1,16 @@
+id: a85-q-0047
+exam: hpe6-a85
+lang: es
+scenario: "Una plantilla se aplica a 12 switches; un modelo usa números de puerto de uplink distintos."
+question: "¿Cuál es el mejor enfoque?"
+options:
+  - { id: a, text: "Configurar ese switch a mano" }
+  - { id: b, text: "Usar un segundo conjunto de VLANs" }
+  - { id: c, text: "Dejar el switch sin uplinks" }
+  - { id: d, text: "Usar una variable por dispositivo para los puertos de uplink" }
+explanation:
+  correct: "Las variables de plantilla gestionan las diferencias por dispositivo y mantienen una sola plantilla."
+  wrong:
+    a: "Provoca desviaciones de configuración."
+    b: "No tiene relación."
+    c: "Lo rompe."

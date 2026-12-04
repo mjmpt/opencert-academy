@@ -1,0 +1,31 @@
+id: cdl-q-0043
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An SRE team picks signals to monitor a web service's performance and reliability."
+question: "Which two are among the four golden signals? (Choose two.)"
+options:
+  - { id: a, text: "Latency" }
+  - { id: b, text: "Number of developers" }
+  - { id: c, text: "Monthly cost" }
+  - { id: d, text: "Saturation" }
+  - { id: e, text: "Lines of code" }
+answer: [a, d]
+explanation:
+  correct: "The four golden signals are latency, traffic, errors and saturation."
+  wrong:
+    b: "Not a service signal."
+    c: "Cost is not a golden signal."
+    e: "Not a service signal."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

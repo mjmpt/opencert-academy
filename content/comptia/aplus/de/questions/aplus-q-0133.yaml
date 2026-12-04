@@ -1,0 +1,16 @@
+id: aplus-q-0133
+exam: aplus
+lang: de
+scenario: "Empfangs-PCs verwenden ein einziges gemeinsames \"Büro\"-Konto und bleiben den ganzen Tag angemeldet."
+question: "Was sollte geändert werden?"
+options:
+  - { id: a, text: "Das gemeinsame Passwort verlängern" }
+  - { id: b, text: "Die Bildschirmsperre deaktivieren" }
+  - { id: c, text: "Dem gemeinsamen Konto Administratorrechte zuweisen" }
+  - { id: d, text: "Personenbezogene Konten, schnelle Anmeldung mit PIN und eine automatische Bildschirmsperre einrichten" }
+explanation:
+  correct: "Individuelle Konten schaffen Verantwortlichkeit; Bildschirmsperren schützen ungenutzte PCs."
+  wrong:
+    a: "Bleibt dennoch gemeinsam genutzt."
+    b: "Verschlechtert die Sicherheit."
+    c: "Verschlechtert die Sicherheit."

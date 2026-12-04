@@ -1,0 +1,16 @@
+id: cissp-q-0155
+exam: isc2-cissp
+lang: es
+scenario: "Dos oficinas necesitan una conexión cifrada a través de Internet que proteja todo el tráfico IP entre sus redes."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "TLS en un único servidor web" }
+  - { id: b, text: "SSH a un único router" }
+  - { id: c, text: "Una VPN IPsec sitio a sitio en modo túnel" }
+  - { id: d, text: "SNMPv1" }
+explanation:
+  correct: "El modo túnel de IPsec cifra paquetes IP completos entre pasarelas, así que todas las aplicaciones entre los dos sitios quedan protegidas."
+  wrong:
+    a: "Protege una sola aplicación."
+    b: "Es acceso de administración, no tráfico entre sedes."
+    d: "Es de monitorización, no de cifrado."

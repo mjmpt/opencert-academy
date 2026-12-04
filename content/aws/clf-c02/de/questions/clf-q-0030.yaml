@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: de
+scenario: "Ein Team betreibt Container auf Amazon ECS. Es möchte das Patchen und Skalieren der EC2-Instanzen, auf denen die Container laufen, nicht mehr selbst übernehmen."
+question: "Welche Option sollte es verwenden?"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "Fargate ist eine serverlose Compute-Engine für ECS und EKS. Sie definieren die Container, und AWS führt sie aus, ohne dass Sie Instanzen verwalten müssen."
+  wrong:
+    b: "Lightsail bietet einfache virtuelle Server, die Sie weiterhin selbst verwalten."
+    c: "Spot Instances senken den Preis, sind aber dennoch Instanzen, die gepatcht und skaliert werden müssen."
+    d: "Elastic Beanstalk verwaltet eine Plattform, aber seine Umgebungen laufen weiterhin auf EC2-Instanzen in Ihrem Konto."

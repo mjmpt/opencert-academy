@@ -1,0 +1,19 @@
+id: az900-q-0031
+exam: az-900
+lang: zh-hant
+scenario: >
+  資料保護官要求提供一份儲存客戶稅號的所有位置清單：Azure SQL 資料庫、儲存體帳戶、內部部署 SQL Server 以及 Amazon S3 儲存體貯體。
+question: >
+  哪一項服務可以掃描並分類所有這些來源中的資料？
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure 原則 (Azure Policy)" }
+  - { id: c, text: "資源鎖定" }
+  - { id: d, text: "Azure 監視器 (Azure Monitor)" }
+explanation:
+  correct: >
+    Microsoft Purview 透過掃描 Azure、內部部署與其他雲端中的來源來建立資料對應，並對諸如國民身分證等敏感資料進行分類。
+  wrong:
+    b: Azure 原則檢查資源設定，例如允許的區域或 SKU。它不會查看資料內部。
+    c: 資源鎖定可防止刪除或變更資源。它們不會探索資料。
+    d: Azure Monitor 收集關於效能與健康狀態的計量與記錄，而不是資料分類。

@@ -1,0 +1,31 @@
+id: netp-q-0056
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Switches in a closet shut down during short power cuts."
+question: "What should be added?"
+options:
+  - { id: a, text: "A managed PDU only" }
+  - { id: b, text: "A longer patch cord" }
+  - { id: c, text: "A UPS sized for the load and runtime" }
+  - { id: d, text: "A surge protector only" }
+answer: [c]
+explanation:
+  correct: "A UPS supplies battery power during outages and allows clean shutdowns."
+  wrong:
+    a: "Distributes power but does not bridge outages."
+    b: "Unrelated."
+    d: "Does not supply power during outages."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/uninterruptible_power_supply
+    title: "Uninterruptible power supply (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

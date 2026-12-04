@@ -1,0 +1,16 @@
+id: sc900-q-0023
+exam: sc-900
+lang: id
+scenario: "Seorang CTO menginginkan satu persentase tunggal yang menunjukkan seberapa baik lingkungan cloud mengikuti rekomendasi keamanan."
+question: "Fitur Defender for Cloud manakah yang menyediakan hal ini?"
+options:
+  - { id: a, text: "Secure score" }
+  - { id: b, text: "Compliance score" }
+  - { id: c, text: "Incident severity" }
+  - { id: d, text: "Retention label" }
+explanation:
+  correct: "Secure score Defender for Cloud merangkum postur keamanan; memperbaiki rekomendasi akan menaikkan skor tersebut."
+  wrong:
+    b: "Ukuran Purview untuk tindakan kepatuhan."
+    c: "Berlaku untuk peringatan."
+    d: "Siklus hidup data Purview."

@@ -1,0 +1,16 @@
+id: cissp-q-0175
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名工程师在周五晚上未经批准修改了防火墙规则，周一的故障花了数小时才查明原因。"
+question: "哪个流程可以防止这种情况发生？"
+options:
+  - { id: a, text: "事件响应" }
+  - { id: b, text: "漏洞扫描" }
+  - { id: c, text: "包含提出、审查、批准和记录的变更管理" }
+  - { id: d, text: "资产清单" }
+explanation:
+  correct: "变更管理要求变更经过提出、评估、批准、测试和记录，并附有回滚计划。"
+  wrong:
+    a: "只能在事后进行响应。"
+    b: "与此无关。"
+    d: "记录的是资产，而不是变更。"

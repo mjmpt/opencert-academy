@@ -1,0 +1,16 @@
+id: aif-q-0060
+exam: aif-c01
+lang: es
+scenario: "Un prompt pide al modelo que clasifique un correo e incluye cinco correos de ejemplo con sus categorías correctas."
+question: "¿Qué técnica es esta?"
+options:
+  - { id: a, text: "Prompting zero-shot" }
+  - { id: b, text: "Prompting single-shot" }
+  - { id: c, text: "Prompting de cadena de pensamiento" }
+  - { id: d, text: "Prompting few-shot" }
+explanation:
+  correct: "Incluir varios ejemplos de entrada y de salida en el prompt es prompting few-shot."
+  wrong:
+    a: "Zero-shot no incluye ejemplos."
+    b: "Single-shot incluye exactamente un ejemplo."
+    c: "La cadena de pensamiento pide un razonamiento paso a paso."

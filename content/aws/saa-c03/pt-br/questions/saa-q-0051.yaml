@@ -1,0 +1,16 @@
+id: saa-q-0051
+exam: saa-c03
+lang: pt-br
+scenario: "Usuários de um aplicativo móvel precisam se cadastrar e fazer login, e receber credenciais temporárias da AWS para enviar fotos ao S3."
+question: "Qual serviço atende a essa necessidade?"
+options:
+  - { id: a, text: "Usuários do IAM para cada cliente" }
+  - { id: b, text: "Pools de usuários e pools de identidades do Amazon Cognito" }
+  - { id: c, text: "AWS Organizations" }
+  - { id: d, text: "Somente o AWS Directory Service" }
+explanation:
+  correct: "O Cognito oferece login para aplicativos e credenciais temporárias."
+  wrong:
+    a: "Não escala e não se destina a usuários de aplicativos."
+    c: "Serve à gestão de contas."
+    d: "Serve a diretórios corporativos."

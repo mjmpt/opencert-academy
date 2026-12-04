@@ -1,0 +1,16 @@
+id: cc-q-0064
+exam: isc2-cc
+lang: zh-hans
+scenario: "一个团队在内网上阅读了“编写易记密码短语的技巧”。"
+question: "关于该文档，哪项表述是正确的？"
+options:
+  - { id: a, text: "它是一项强制性标准" }
+  - { id: b, text: "它是一项法律" }
+  - { id: c, text: "它取代了密码策略" }
+  - { id: d, text: "它是一项指南，不具有强制性" }
+explanation:
+  correct: "指南属于推荐做法，而非强制性规则。"
+  wrong:
+    a: "技巧属于建议性质。"
+    b: "该文档并非由政府颁布。"
+    c: "它对密码策略起补充支持作用，而非取代。"

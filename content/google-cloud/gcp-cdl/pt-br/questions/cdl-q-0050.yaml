@@ -1,0 +1,16 @@
+id: cdl-q-0050
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe de dados guarda bilhões de eventos brutos de cliques, imagens e arquivos de log a baixo custo para que cientistas de dados os explorem depois."
+question: "Qual repositório serve a esse propósito?"
+options:
+  - { id: a, text: "Um banco de dados operacional" }
+  - { id: b, text: "Um data lake" }
+  - { id: c, text: "Uma planilha" }
+  - { id: d, text: "Um dashboard de BI" }
+explanation:
+  correct: "Um data lake guarda grandes volumes de dados brutos de qualquer tipo em formato nativo, a baixo custo, para processamento posterior."
+  wrong:
+    a: "Bancos de dados atendem transações atuais de apps, não armazenamento barato de dados brutos de qualquer tipo."
+    c: "Não serve para bilhões de registros nem para imagens."
+    d: "Dashboards exibem dados; não armazenam dados brutos."

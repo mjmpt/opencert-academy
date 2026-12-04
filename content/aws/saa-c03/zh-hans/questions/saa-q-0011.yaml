@@ -1,0 +1,16 @@
+id: saa-q-0011
+exam: saa-c03
+lang: zh-hans
+scenario: "S3 中的财务记录必须在七年内不得被任何人（包括管理员）更改或删除。"
+question: "哪项功能满足此要求？"
+options:
+  - { id: a, text: "采用合规模式并设置七年保留期的 S3 对象锁定（S3 Object Lock）" }
+  - { id: b, text: "仅启用 S3 版本控制" }
+  - { id: c, text: "S3 生命周期规则" }
+  - { id: d, text: "SSE-KMS 加密" }
+explanation:
+  correct: "处于合规模式的对象锁定使对象成为 WORM（一次写入多次读取）；在保留期结束前，任何用户都无法删除或覆盖它们。"
+  wrong:
+    b: "拥有权限的用户仍然可以删除版本。"
+    c: "生命周期规则用于移动或删除对象，并不能防止删除。"
+    d: "加密无法阻止删除操作。"

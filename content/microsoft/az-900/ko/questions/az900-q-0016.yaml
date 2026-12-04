@@ -1,0 +1,16 @@
+id: az900-q-0016
+exam: az-900
+lang: ko
+scenario: "정리 작업 중 엔지니어가 결제 회사의 프로덕션 가상 네트워크를 삭제하여 2시간 동안 중단이 발생했습니다. 회사는 서브넷 추가와 같은 변경은 계속 허용하면서 프로덕션 네트워킹 리소스의 삭제를 차단하려고 합니다."
+question: "회사는 프로덕션 네트워크 리소스 그룹에 무엇을 적용해야 합니까?"
+options:
+  - { id: a, text: "CanNotDelete 리소스 잠금" }
+  - { id: b, text: "ReadOnly 리소스 잠금" }
+  - { id: c, text: "environment=production 태그" }
+  - { id: d, text: "Azure Advisor 권장 사항" }
+explanation:
+  correct: "CanNotDelete 잠금을 사용하면 권한 있는 사용자가 리스를 읽고 수정할 수는 있지만 삭제할 수는 없습니다. 리소스 그룹의 잠금은 그 안에 있는 리소스에 상속됩니다."
+  wrong:
+    b: "ReadOnly도 변경을 차단하므로 팀이 서브넷을 추가할 수 없습니다."
+    c: "태그는 구성 및 보고용 레이블입니다. 아무것도 차단하지 않습니다."
+    d: "Advisor는 권장 사항을 제공합니다. 삭제를 방지하지 않습니다."

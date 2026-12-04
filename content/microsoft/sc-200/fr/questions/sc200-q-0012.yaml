@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: fr
+scenario: "Le RSSI souhaite un tableau de bord présentant, sur les 30 derniers jours dans Sentinel, les échecs de connexion par pays et le nombre d'incidents par gravité."
+question: "Que doit construire l'analyste ?"
+options:
+  - { id: a, text: "Une règle d'automatisation" }
+  - { id: b, text: "Un playbook" }
+  - { id: c, text: "Une liste de surveillance (watchlist)" }
+  - { id: d, text: "Un classeur, en partant d'un modèle si un modèle convient" }
+explanation:
+  correct: "Les classeurs visualisent les données de Sentinel à l'aide de requêtes et de graphiques, et les modèles fournissent des tableaux de bord prêts à l'emploi."
+  wrong:
+    a: "Automatise le traitement des incidents."
+    b: "Exécute des actions."
+    c: "Stocke des données de référence."

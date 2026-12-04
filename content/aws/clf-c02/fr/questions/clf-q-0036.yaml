@@ -1,0 +1,16 @@
+id: clf-q-0036
+exam: clf-c02
+lang: fr
+scenario: "Des serveurs d'application dans un sous-réseau privé doivent télécharger les mises à jour du système d'exploitation depuis internet, mais ne doivent accepter aucune connexion venant d'internet."
+question: "Que faut-il ajouter au VPC ?"
+options:
+  - { id: a, text: "Une passerelle NAT dans un sous-réseau public, avec une route depuis le sous-réseau privé" }
+  - { id: b, text: "Des adresses IP publiques sur les serveurs d'application" }
+  - { id: c, text: "Une connexion AWS Direct Connect" }
+  - { id: d, text: "Une connexion de peering VPC" }
+explanation:
+  correct: "Une passerelle NAT permet aux instances des sous-réseaux privés d'ouvrir des connexions sortantes tout en restant injoignables depuis internet."
+  wrong:
+    b: "Des IP publiques rendraient les serveurs accessibles depuis internet."
+    c: "Direct Connect relie votre propre réseau, et non internet."
+    d: "Le peering relie deux VPC, et non un VPC à internet."

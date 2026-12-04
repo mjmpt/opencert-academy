@@ -1,0 +1,16 @@
+id: netp-q-0041
+exam: netplus
+lang: es
+scenario: "Un router tiene rutas a 10.1.0.0/16 y 10.1.5.0/24 y recibe un paquete para 10.1.5.20."
+question: "¿Qué ruta usa?"
+options:
+  - { id: a, text: "10.1.5.0/24, por la coincidencia de prefijo más largo" }
+  - { id: b, text: "10.1.0.0/16, porque se aprendió primero" }
+  - { id: c, text: "La ruta predeterminada" }
+  - { id: d, text: "Ambas, alternando" }
+explanation:
+  correct: "Los routers eligen el prefijo coincidente más específico."
+  wrong:
+    b: "El orden no decide."
+    c: "Solo se usa cuando ninguna ruta más específica coincide."
+    d: "No es así como funciona el reenvío."

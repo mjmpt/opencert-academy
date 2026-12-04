@@ -1,0 +1,31 @@
+id: cbr-q-0053
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "EDR detects a process reading lsass.exe memory and then logging on to three servers with remote services, in that order, from a tool never seen before."
+question: "Which kind of indicator is this behavior?"
+options:
+  - { id: a, text: "Indicator of attack" }
+  - { id: b, text: "Indicator of compromise only" }
+  - { id: c, text: "Chain of custody" }
+  - { id: d, text: "Attribution to a named group" }
+answer: [a]
+explanation:
+  correct: "Indicators of attack describe attacker behavior while it happens, independent of the specific tool."
+  wrong:
+    b: "An IoC is an artifact left behind; this is behavior in progress."
+    c: "That is an evidence record."
+    d: "Nothing names a group."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

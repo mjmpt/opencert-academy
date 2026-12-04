@@ -1,0 +1,16 @@
+id: cc-q-0061
+exam: isc2-cc
+lang: es
+scenario: "Tras parchear y hacer copias de seguridad, queda cierto riesgo de ransomware, y el director firma que está dentro de los límites."
+question: "¿Cómo se llama este riesgo que permanece?"
+options:
+  - { id: a, text: "Riesgo inherente" }
+  - { id: b, text: "Riesgo total" }
+  - { id: c, text: "Amenaza" }
+  - { id: d, text: "Riesgo residual" }
+explanation:
+  correct: "El riesgo residual permanece después del tratamiento y debe estar dentro de la tolerancia."
+  wrong:
+    a: "Es el riesgo antes de los controles."
+    b: "No es el término correcto."
+    c: "Es una fuente de daño."

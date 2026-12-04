@@ -1,0 +1,16 @@
+id: saa-q-0078
+exam: saa-c03
+lang: ko
+scenario: "전 세계 고객이 단일 리전의 S3 버킷에서 직접 대용량 보고서를 다운로드합니다."
+question: "데이터 전송 비용과 지연 시간을 줄이는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "버킷 앞단의 Amazon CloudFront" }
+  - { id: d, text: "NAT 게이트웨이" }
+explanation:
+  correct: "CloudFront는 엣지에서 캐시하여 오리진 송신 비용을 낮춥니다."
+  wrong:
+    a: "스토리지 시스템 간에 데이터를 전송합니다."
+    b: "아카이브 스토리지 클래스입니다."
+    d: "프라이빗 서브넷의 아웃바운드 연결용입니다."

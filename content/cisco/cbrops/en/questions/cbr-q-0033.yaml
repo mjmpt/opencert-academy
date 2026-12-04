@@ -1,0 +1,31 @@
+id: cbr-q-0033
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A web log shows: GET /item?id=7%20UNION%20SELECT%20username,password%20FROM%20users--"
+question: "Which attack is this?"
+options:
+  - { id: a, text: "Cross-site scripting" }
+  - { id: b, text: "SQL injection" }
+  - { id: c, text: "Command injection" }
+  - { id: d, text: "Directory traversal" }
+answer: [b]
+explanation:
+  correct: "UNION SELECT and a comment marker in a parameter try to change the database query: SQL injection."
+  wrong:
+    a: "No script is injected."
+    c: "No operating system command is present."
+    d: "No ../ sequences appear."
+sources:
+  - url: https://owasp.org/www-community/attacks/SQL_Injection
+    title: "SQL Injection (OWASP)"
+    checked: 2026-11-23
+    expect: ["sql injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

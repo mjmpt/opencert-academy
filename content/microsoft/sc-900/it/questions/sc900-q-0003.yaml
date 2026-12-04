@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: it
+scenario: "Un sistema memorizza, per ogni password, un valore di lunghezza fissa calcolato a partire dalla password, invece della password stessa."
+question: "Di quale tecnica si tratta?"
+options:
+  - { id: a, text: "Cifratura simmetrica" }
+  - { id: b, text: "Cifratura asimmetrica" }
+  - { id: c, text: "Federazione" }
+  - { id: d, text: "Hashing" }
+explanation:
+  correct: "L'hashing produce un valore unidirezionale di lunghezza fissa; le password vengono memorizzate come hash con salt."
+  wrong:
+    a: "La cifratura può essere invertita con una chiave."
+    b: "Anche questa è reversibile con la chiave privata."
+    c: "È una relazione di fiducia tra provider di identità."

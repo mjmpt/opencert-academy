@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: es
+scenario: "Los inquilinos suben fotos de los contadores. La empresa necesita en su sistema la lectura y el número de serie del contador."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Generación de imágenes" }
+  - { id: b, text: "Síntesis de voz" }
+  - { id: c, text: "Un analizador de Content Understanding para imágenes con campos extract para la lectura y el número de serie" }
+  - { id: d, text: "Análisis de sentimiento" }
+explanation:
+  correct: "Content Understanding extrae campos estructurados de las imágenes."
+  wrong:
+    a: "Crea imágenes."
+    b: "Genera audio."
+    d: "Tono del texto."

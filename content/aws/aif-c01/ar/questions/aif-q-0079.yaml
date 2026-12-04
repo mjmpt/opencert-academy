@@ -1,0 +1,17 @@
+id: aif-q-0079
+exam: aif-c01
+lang: ar
+scenario: "يعمل تطبيق الذكاء الاصطناعي للشركة في حاويات ووظائف Lambda. يحتاج فريق الأمان إلى اكتشاف تلقائي لثغرات البرمجيات فيها."
+question: "ما هي خدمة AWS المناسبة لذلك؟"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "AWS Artifact" }
+answer: [a]
+explanation:
+  correct: "Amazon Inspector هي خدمة إدارة ثغرات أمنية تلقائية لـ EC2 وصور الحاويات ووظائف Lambda."
+  wrong:
+    b: "يسجل CloudTrail نشاط واجهة برمجة التطبيقات وليس ثغرات الحزم."
+    c: "تقوم حواجز الحماية بتصفية مدخلات ومخرجات النماذج."
+    d: "يوفر Artifact تقارير الامتثال."

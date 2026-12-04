@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: it
+scenario: "Diversi utenti hanno fatto clic su un collegamento in un'email di phishing passata attraverso Microsoft 365. L'analista deve trovare tutti i destinatari e rimuovere il messaggio dalle cassette postali."
+question: "Quale strumento dovrebbe utilizzare l'analista in Defender for Office 365?"
+options:
+  - { id: a, text: "Live response di Defender for Endpoint" }
+  - { id: b, text: "Purview Insider Risk Management" }
+  - { id: c, text: "Threat Explorer (o Real-time detections) con un'azione di correzione soft delete" }
+  - { id: d, text: "Un workbook di Sentinel" }
+explanation:
+  correct: "Threat Explorer individua i messaggi per mittente, URL o oggetto e può eseguire azioni di correzione come il soft delete nelle cassette postali."
+  wrong:
+    a: "Opera sui dispositivi, non sulle cassette postali."
+    b: "Per i casi di rischio interno."
+    d: "Visualizza solo i dati."

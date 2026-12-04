@@ -1,0 +1,31 @@
+id: aplus-q-0076
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A phone charges only when the cable is held at an angle."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "A failed battery" }
+  - { id: b, text: "A software bug" }
+  - { id: c, text: "Lint in the port or a worn cable" }
+  - { id: d, text: "Wrong APN" }
+answer: [c]
+explanation:
+  correct: "Debris and worn cables cause poor connections."
+  wrong:
+    a: "Would not depend on angle."
+    b: "Unlikely."
+    d: "Mobile data setting."
+sources:
+  - url: https://www.usb.org/usb-charger-pd
+    title: "USB Charger (USB Power Delivery), USB-IF"
+    checked: 2026-11-24
+    expect: ["power delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

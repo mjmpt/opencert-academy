@@ -1,0 +1,31 @@
+id: ai901-q-0004
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A voice-only assistant works well for most users but cannot be used by deaf customers."
+question: "Which principle should the design team address?"
+options:
+  - { id: a, text: "Fairness" }
+  - { id: b, text: "Transparency" }
+  - { id: c, text: "Privacy and security" }
+  - { id: d, text: "Inclusiveness" }
+answer: [d]
+explanation:
+  correct: "Inclusiveness means designing so people of all abilities can use the system, for example with text alternatives."
+  wrong:
+    a: "Fairness is about unequal outcomes for similar people."
+    b: "About understanding the system."
+    c: "About protecting data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["fairness"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0120
+exam: isc2-cc
+lang: ja
+scenario: "ランサムウェア対応中に、チームが感染したPCをネットワークから隔離しました。"
+question: "これはインシデント対応のどのフェーズですか。"
+options:
+  - { id: a, text: "準備" }
+  - { id: b, text: "教訓の抽出" }
+  - { id: c, text: "復旧" }
+  - { id: d, text: "封じ込め" }
+explanation:
+  correct: "封じ込めは、被害の拡大を食い止めます。"
+  wrong:
+    a: "インシデント発生前のフェーズです。"
+    b: "復旧後のフェーズです。"
+    c: "業務を復元するフェーズです。"

@@ -1,0 +1,31 @@
+id: a85-q-0034
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After an optimization, the team compares results measured during exam week with a baseline taken during normal teaching weeks."
+question: "What is wrong with this comparison?"
+options:
+  - { id: a, text: "Nothing, any period works" }
+  - { id: b, text: "Exam week always has more traffic" }
+  - { id: c, text: "Baselines cannot be compared" }
+  - { id: d, text: "The conditions differ, so results are not comparable; measure in similar periods" }
+answer: [d]
+explanation:
+  correct: "Comparisons need the same metrics, tools and similar conditions as the baseline."
+  wrong:
+    a: "Conditions differ."
+    b: "Not necessarily, but conditions differ."
+    c: "They are meant to be compared."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411 (IETF)"
+    checked: 2026-11-22
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

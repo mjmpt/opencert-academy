@@ -1,0 +1,16 @@
+id: cc-q-0063
+exam: isc2-cc
+lang: ja
+scenario: "ある文書に、退職者のアカウントを無効化するための番号付きの手順が記載されています。"
+question: "これは何に該当しますか。"
+options:
+  - { id: a, text: "手順 (Procedure)" }
+  - { id: b, text: "ポリシー (Policy)" }
+  - { id: c, text: "ガイドライン (Guideline)" }
+  - { id: d, text: "規制 (Regulation)" }
+explanation:
+  correct: "手順は、必須の段階的な作業指示を示します。"
+  wrong:
+    b: "ポリシーとしては詳細すぎます。"
+    c: "ここでのステップは必須の作業であり、推奨事項ではありません。"
+    d: "規制は外部の法令を指します。"

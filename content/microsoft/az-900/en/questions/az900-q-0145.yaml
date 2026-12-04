@@ -1,0 +1,31 @@
+id: az900-q-0145
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tag CostCenter=4410 is set on a resource group, but its VMs do not show the tag."
+question: "Why?"
+options:
+  - { id: a, text: "Tags are not inherited by resources automatically" }
+  - { id: b, text: "VMs cannot have tags" }
+  - { id: c, text: "Tags only work on subscriptions" }
+  - { id: d, text: "The tag value must be text, not numbers" }
+answer: [a]
+explanation:
+  correct: "Tags do not inherit by default; Azure Policy can add or inherit them."
+  wrong:
+    b: "They can."
+    c: "They work on resources and groups too."
+    d: "Numbers are fine."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources
+    title: "Use tags to organize your Azure resources (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["tags"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

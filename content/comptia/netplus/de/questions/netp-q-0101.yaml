@@ -1,0 +1,16 @@
+id: netp-q-0101
+exam: netplus
+lang: de
+scenario: "Eine Sicherheitskamera an einem Switch-Port schaltet sich nicht ein. Der Port liefert 15,4 W, und die Kamera benötigt etwa 25 W."
+question: "Was ist die Ursache?"
+options:
+  - { id: a, text: "Der Port liefert Leistung nach 802.3af, aber die Kamera benötigt PoE+ (802.3at) oder höher" }
+  - { id: b, text: "Falsches VLAN" }
+  - { id: c, text: "DNS-Ausfall" }
+  - { id: d, text: "Duplex-Mismatch" }
+explanation:
+  correct: "Die Kamera benötigt eine höhere PoE-Klasse, als der Standard des Ports bereitstellt."
+  wrong:
+    b: "Würde die Stromversorgung nicht verhindern."
+    c: "Nicht relevant."
+    d: "Verhindert die Stromversorgung nicht."

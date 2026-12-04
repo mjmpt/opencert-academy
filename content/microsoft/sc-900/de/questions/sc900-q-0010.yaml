@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: de
+scenario: "Benutzende wählen immer wieder Passwörter, die den Namen des Unternehmens enthalten."
+question: "Welche Funktion kann diese Passwörter blockieren?"
+options:
+  - { id: a, text: "Bedingter Zugriff (Conditional Access)" }
+  - { id: b, text: "Zugriffsüberprüfungen" }
+  - { id: c, text: "Microsoft Entra Password Protection mit einer benutzerdefinierten Liste gesperrter Passwörter" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Password Protection blockiert schwache Passwörter mithilfe einer globalen Liste sowie einer benutzerdefinierten Liste von Begriffen."
+  wrong:
+    a: "Steuert Zugriffsentscheidungen, nicht die Passwortwahl."
+    b: "Überprüfen den Zugriff, nicht Passwörter."
+    d: "Remotezugriff auf VMs."

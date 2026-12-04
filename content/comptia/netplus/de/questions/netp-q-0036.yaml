@@ -1,0 +1,16 @@
+id: netp-q-0036
+exam: netplus
+lang: de
+scenario: "Eine verteilte Belegschaft benötigt aus der Cloud bereitgestellte Sicherheit (Secure Web Gateway, ZTNA, CASB) kombiniert mit WAN-Optimierung."
+question: "Welches Modell beschreibt dies?"
+options:
+  - { id: a, text: "Dreistufige Architektur" }
+  - { id: b, text: "NAT" }
+  - { id: c, text: "VLAN-Trunking" }
+  - { id: d, text: "SASE (Secure Access Service Edge)" }
+explanation:
+  correct: "SASE kombiniert Netzwerk- und Sicherheitsdienste, die nahe bei den Benutzern aus der Cloud bereitgestellt werden."
+  wrong:
+    a: "Campus-Design."
+    b: "Adressübersetzung."
+    c: "Tagging auf Schicht 2."

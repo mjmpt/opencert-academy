@@ -1,0 +1,16 @@
+id: clf-q-0052
+exam: clf-c02
+lang: de
+scenario: "Eine Bank wünscht einen fest zugewiesenen Technical Account Manager (TAM), der ihre Umgebung kennt und an Architekturprüfungen teilnimmt."
+question: "Welcher AWS Support-Plan umfasst einen fest zugewiesenen TAM?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: "AWS Enterprise Support umfasst einen fest zugewiesenen Technical Account Manager, ebenso wie die höhere Stufe AWS Unified Operations."
+  wrong:
+    a: "Basic umfasst nur Hilfe zu Konto und Abrechnung sowie Dokumentation."
+    b: "Business Support+ bietet technischen Support rund um die Uhr, aber keinen fest zugewiesenen TAM."
+    d: "re:Post ist ein Community-Frage-und-Antwort-Portal, kein Support-Plan."

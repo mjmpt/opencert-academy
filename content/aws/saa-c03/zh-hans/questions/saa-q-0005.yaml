@@ -1,0 +1,16 @@
+id: saa-q-0005
+exam: saa-c03
+lang: zh-hans
+scenario: "私有子网中的 Web 服务器必须仅接受来自 Application Load Balancer 的流量。"
+question: "应如何配置 Web 服务器的安全组？"
+options:
+  - { id: a, text: "允许来自 0.0.0.0/0 的 443 端口流量" }
+  - { id: b, text: "允许来自负载均衡器安全组的应用端口流量" }
+  - { id: c, text: "仅使用网络 ACL 拒绝规则拦截所有其他流量" }
+  - { id: d, text: "允许来自整个 VPC CIDR 的所有流量" }
+explanation:
+  correct: "引用负载均衡器的安全组可确保只有来自 ALB 的流量能够到达实例，即使 IP 地址发生变化也是如此。"
+  wrong:
+    a: "这会允许整个互联网访问。"
+    c: "NACL 粒度较粗且无状态；安全组应引用 ALB。"
+    d: "范围超出了实际需要。"

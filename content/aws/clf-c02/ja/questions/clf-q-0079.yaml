@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: ja
+scenario: "注文が出荷された際、1つのメッセージを同時に顧客へのメール、HTTPS経由の不正検知システム、および分析用キューのすべてに届ける必要があります。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon SQSのみ" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SESのみ" }
+explanation:
+  correct: "Amazon SNSは1つのメッセージをトピックに発行し、メール、HTTPS、Amazon SQSなどのすべてのサブスクライバーにコピーをプッシュ配信します。"
+  wrong:
+    a: "キューは各メッセージを1つのコンシューマーにのみ配信します。"
+    c: "AWS X-Rayはリクエストをトレースするサービスです。"
+    d: "Amazon SESはメールを送信しますが、HTTPSやキューへのファンアウトは行いません。"

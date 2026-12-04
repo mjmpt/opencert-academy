@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: de
+scenario: "Nach einer Phishing-Kampagne muss der Analyst jedes Postfach finden, das noch eine Nachricht mit einem bestimmten Betreff und Dateinamen des Anhangs enthält."
+question: "Welches Werkzeug passt hierfür?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Graph-Aktivitätsprotokolle" }
+  - { id: c, text: "Gerätezeitachse" }
+  - { id: d, text: "Inhaltssuche in Microsoft Purview eDiscovery mit einer Schlüsselwortabfrage" }
+explanation:
+  correct: "Die Inhaltssuche findet Elemente in Postfächern und Websites anhand von Schlüsselwörtern und Bedingungen und unterstützt Export- oder Bereinigungsabläufe."
+  wrong:
+    a: "Zeichnet Aktionen auf, keine Nachrichteninhalte."
+    b: "Zeichnen Graph-API-Anfragen auf."
+    c: "Geräteereignisse."

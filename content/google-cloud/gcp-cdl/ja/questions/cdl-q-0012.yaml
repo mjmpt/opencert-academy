@@ -1,0 +1,16 @@
+id: cdl-q-0012
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は、年に1回未満しか読み取られないコンプライアンス文書を、7年間保存しなければなりません。ストレージ料金は最も低く抑えたいと考えています。"
+question: "どの Cloud Storage のクラスが適していますか。"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Nearline" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "Archive は、年に1回未満しかアクセスされないデータにとって、最も低コストのクラスです。"
+  wrong:
+    a: "Standard は頻繁にアクセスされるデータ向けで、保存料金が最も高くなります。"
+    c: "Nearline は、月に1回程度読み取られるデータ向けです。"
+    d: "Coldline は、四半期に1回程度読み取られるデータ向けです。年に1回のアクセスなら、Archive の方が安価です。"

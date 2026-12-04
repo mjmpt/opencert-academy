@@ -1,0 +1,16 @@
+id: clf-q-0007
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司必须在六个月内撤出其数据中心。它计划在不修改应用程序的情况下，将 80 台 Linux 服务器迁移到 Amazon EC2。"
+question: "这属于哪种迁移策略？"
+options:
+  - { id: a, text: "Refactor" }
+  - { id: b, text: "Repurchase" }
+  - { id: c, text: "Replatform" }
+  - { id: d, text: "Rehost" }
+explanation:
+  correct: "将服务器原封不动地迁移到 EC2 称为 Rehost（也称作直接迁移 / lift and shift）。当存在紧迫期限时，这是最快的迁移路径。"
+  wrong:
+    a: "Refactor 意味着重新架构应用程序，这需要更长时间。"
+    b: "Repurchase 意味着用另一款产品（通常是 SaaS）替换现有应用程序。"
+    c: "Replatform 包含小幅调整，例如将数据库迁移到托管服务。"

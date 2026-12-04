@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: es
+scenario: "Un usuario inicia sesión correctamente, pero la aplicación muestra \"No tiene permiso para aprobar facturas.\""
+question: "¿Qué proceso denegó la acción?"
+options:
+  - { id: a, text: "Autenticación" }
+  - { id: b, text: "Autorización" }
+  - { id: c, text: "Federación" }
+  - { id: d, text: "Auditoría" }
+explanation:
+  correct: "La autorización decide qué puede hacer un usuario autenticado."
+  wrong:
+    a: "La demostración de identidad funcionó."
+    c: "Confianza entre organizaciones."
+    d: "Registra la actividad."

@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: it
+scenario: "Un utente accede da Lisbona e, 20 minuti dopo, da Singapore."
+question: "Quale funzionalità rileva questo caso e può richiedere automaticamente l'MFA?"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection con un criterio di Accesso condizionale basato sul rischio" }
+explanation:
+  correct: "ID Protection rileva rischi di accesso come i viaggi atipici, e i criteri basati sul rischio possono richiedere l'MFA o bloccare l'accesso."
+  wrong:
+    a: "Registra le attività ma non applica criteri di accesso."
+    b: "Tiene traccia delle azioni di conformità."
+    c: "Filtraggio della rete."

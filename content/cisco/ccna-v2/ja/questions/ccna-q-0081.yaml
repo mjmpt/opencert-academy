@@ -1,0 +1,16 @@
+id: ccna-q-0081
+exam: ccna-v2
+lang: ja
+scenario: "新しい Wi-Fi 7 アクセス ポイントは、802.3at (PoE+) のスイッチ ポートが供給できる電力より多くの電力を必要とします。"
+question: "スイッチはどの規格をサポートすべきですか？"
+options:
+  - { id: a, text: "802.3af" }
+  - { id: b, text: "802.3bt" }
+  - { id: c, text: "802.1Q" }
+  - { id: d, text: "802.1AB" }
+explanation:
+  correct: "IEEE 802.3bt (Type 3 および Type 4) は、802.3at よりポートあたりの供給電力が大きく、高性能の AP などの機器に対応します。"
+  wrong:
+    a: "802.3at より供給電力が小さい規格です。"
+    c: "VLAN タグ付けの規格です。"
+    d: "LLDP の規格です。"

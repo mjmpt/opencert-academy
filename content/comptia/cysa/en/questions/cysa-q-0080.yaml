@@ -1,0 +1,31 @@
+id: cysa-q-0080
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A firewall rule that blocks a vulnerable service is used because the server cannot be patched yet."
+question: "Which control type is this?"
+options:
+  - { id: a, text: "Detective" }
+  - { id: b, text: "Deterrent" }
+  - { id: c, text: "Compensating" }
+  - { id: d, text: "Corrective" }
+answer: [c]
+explanation:
+  correct: "Compensating controls reduce risk when the primary control is not possible."
+  wrong:
+    a: "Finds events."
+    b: "Discourages."
+    d: "Fixes after an event."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/compensating_controls
+    title: "Compensating controls (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["compensating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

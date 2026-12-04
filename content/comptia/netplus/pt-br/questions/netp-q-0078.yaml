@@ -1,0 +1,16 @@
+id: netp-q-0078
+exam: netplus
+lang: pt-br
+scenario: "Os engenheiros ainda precisam alcançar os consoles dos dispositivos quando a rede de produção está fora do ar."
+question: "O que deve ser implementado?"
+options:
+  - { id: a, text: "Gerenciamento in-band pela VLAN de produção" }
+  - { id: b, text: "Acesso Telnet" }
+  - { id: c, text: "Gerenciamento out-of-band com servidores de console em um caminho separado" }
+  - { id: d, text: "Traps SNMP" }
+explanation:
+  correct: "O gerenciamento out-of-band usa um caminho separado, então o acesso continua funcionando durante as falhas da produção."
+  wrong:
+    a: "Falha junto com a rede."
+    b: "Inseguro e ainda in-band."
+    d: "Apenas alertas."

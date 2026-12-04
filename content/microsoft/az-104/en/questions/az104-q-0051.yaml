@@ -1,0 +1,31 @@
+id: az104-q-0051
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to back up Azure Blobs and Azure Disks with Azure Backup."
+question: "Which vault type is used for these workloads?"
+options:
+  - { id: a, text: "Backup vault" }
+  - { id: b, text: "Recovery Services vault only" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "Storage account" }
+answer: [a]
+explanation:
+  correct: "Backup vaults support newer workloads such as Azure Blobs, Azure Disks and Azure Database for PostgreSQL."
+  wrong:
+    b: "Used for VMs, files and SQL in VMs; blobs and disks use Backup vaults."
+    c: "Stores secrets."
+    d: "Not a backup vault."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview
+    title: "Backup vaults overview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["backup vault"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

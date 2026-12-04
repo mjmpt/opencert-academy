@@ -1,0 +1,31 @@
+id: sc900-q-0045
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user signs in successfully, but the app shows \"You do not have permission to approve invoices.\""
+question: "Which process denied the action?"
+options:
+  - { id: a, text: "Authentication" }
+  - { id: b, text: "Authorization" }
+  - { id: c, text: "Federation" }
+  - { id: d, text: "Auditing" }
+answer: [b]
+explanation:
+  correct: "Authorization decides what an authenticated user may do."
+  wrong:
+    a: "Proving identity succeeded."
+    c: "Trust between organizations."
+    d: "Records activity."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+    title: "What is Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["microsoft entra id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

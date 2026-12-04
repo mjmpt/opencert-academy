@@ -1,0 +1,31 @@
+id: netp-q-0055
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rack has 42U and a technician needs to install a 2U switch."
+question: "How tall is the switch?"
+options:
+  - { id: a, text: "3.5 inches (88.9 mm)" }
+  - { id: b, text: "1.75 inches" }
+  - { id: c, text: "7 inches" }
+  - { id: d, text: "19 inches" }
+answer: [a]
+explanation:
+  correct: "One rack unit is 1.75 inches, so 2U is 3.5 inches."
+  wrong:
+    b: "That is 1U."
+    c: "4U."
+    d: "Rack width, not height."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0054
+exam: netplus
+lang: es
+scenario: "Los visitantes necesitan acceso a internet, pero no deben llegar a los sistemas internos."
+question: "¿Qué debe usar el Wi-Fi de invitados?"
+options:
+  - { id: a, text: "La VLAN del personal con un SSID separado" }
+  - { id: b, text: "Una VLAN separada con acceso solo a internet, aislamiento de clientes y portal cautivo" }
+  - { id: c, text: "WPS para conectarse fácilmente" }
+  - { id: d, text: "El mismo SSID del personal con otra contraseña" }
+explanation:
+  correct: "Las redes de invitados deben estar en su propia VLAN, con aislamiento y reglas de solo internet."
+  wrong:
+    a: "Los visitantes podrían alcanzar hosts internos."
+    c: "Es inseguro."
+    d: "No es una forma válida de separar las redes."

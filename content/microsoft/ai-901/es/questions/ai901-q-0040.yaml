@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: es
+scenario: "Los datos de los clientes solo pueden procesarse dentro de la UE, pero la aplicación necesita buena capacidad."
+question: "¿Qué tipo de despliegue encaja?"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "Batch en cualquier región" }
+  - { id: c, text: "Solo el playground de desarrollo" }
+  - { id: d, text: "Data zone standard en una región de la UE" }
+explanation:
+  correct: "Los despliegues data zone mantienen el procesamiento dentro de una geografía como la UE."
+  wrong:
+    a: "Puede procesar en cualquier lugar."
+    b: "No controla la ubicación de los datos."
+    c: "No es un tipo de despliegue."

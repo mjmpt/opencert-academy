@@ -1,0 +1,31 @@
+id: ace-q-0005
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team set a budget alert on a sandbox project, but spending continued past 100% over a weekend."
+question: "How can spending be stopped automatically when the budget is exceeded?"
+options:
+  - { id: a, text: "Set the budget threshold to 200%" }
+  - { id: b, text: "Remove all IAM roles" }
+  - { id: c, text: "Send budget notifications to Pub/Sub and trigger a function that disables billing or stops resources" }
+  - { id: d, text: "Delete the billing account" }
+answer: [c]
+explanation:
+  correct: "Budgets only notify; programmatic notifications through Pub/Sub can trigger automation that caps spending."
+  wrong:
+    a: "Budgets never stop spending on their own."
+    b: "Running resources keep billing."
+    d: "Affects every linked project."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["threshold"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: pt-br
+scenario: "Ex-terceirizados continuam em grupos de projeto meses depois do fim do trabalho."
+question: "Qual recurso ajuda os donos a confirmar regularmente e remover acessos que não são mais necessários?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Revisões de acesso" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Rótulos de confidencialidade" }
+explanation:
+  correct: "As revisões de acesso permitem recertificar associações e remover automaticamente acessos negados ou não revisados."
+  wrong:
+    a: "Detecta logons arriscados."
+    c: "Proteção de rede."
+    d: "Classificam conteúdo."

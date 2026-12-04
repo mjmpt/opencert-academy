@@ -1,0 +1,16 @@
+id: cissp-q-0107
+exam: isc2-cissp
+lang: es
+scenario: "Los sistemas se levantan en el sitio alternativo y procesan transacciones reales mientras el sitio principal sigue funcionando."
+question: "¿Qué prueba de DR es esta?"
+options:
+  - { id: a, text: "Prueba paralela" }
+  - { id: b, text: "Prueba de interrupción completa" }
+  - { id: c, text: "Ejercicio de mesa" }
+  - { id: d, text: "Revisión de lectura" }
+explanation:
+  correct: "Una prueba paralela ejecuta el sitio alternativo junto a producción sin interrumpirla."
+  wrong:
+    b: "Se apagaría el sitio principal."
+    c: "Solo es discusión."
+    d: "Solo es una revisión del documento."

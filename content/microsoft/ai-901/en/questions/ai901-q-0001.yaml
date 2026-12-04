@@ -1,0 +1,31 @@
+id: ai901-q-0001
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A loan approval model approves applicants from one postal district far less often than similar applicants elsewhere."
+question: "Which responsible AI principle is most at risk?"
+options:
+  - { id: a, text: "Transparency" }
+  - { id: b, text: "Fairness" }
+  - { id: c, text: "Inclusiveness" }
+  - { id: d, text: "Reliability and safety" }
+answer: [b]
+explanation:
+  correct: "Fairness means similar people are treated similarly and groups are not disadvantaged without reason."
+  wrong:
+    a: "Transparency is about understanding the system; the problem is unequal outcomes."
+    c: "Inclusiveness is about access for people of all abilities and backgrounds."
+    d: "The model works as built; the outcome is unequal."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["fairness"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

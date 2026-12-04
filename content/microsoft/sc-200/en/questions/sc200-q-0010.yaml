@@ -1,0 +1,31 @@
+id: sc200-q-0010
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tier-1 analyst must view incidents and change their status and assignment in Sentinel, but must not create or edit analytics rules."
+question: "Which role fits with least privilege?"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "Owner on the subscription" }
+answer: [c]
+explanation:
+  correct: "Responder adds incident management (status, assignment, comments) to Reader permissions, without content creation."
+  wrong:
+    a: "Can create and edit rules."
+    b: "Cannot change incidents."
+    d: "Far more than needed."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/roles
+    title: "Roles and permissions in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["microsoft sentinel reader", "responder"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

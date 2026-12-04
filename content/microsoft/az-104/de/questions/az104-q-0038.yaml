@@ -1,0 +1,16 @@
+id: az104-q-0038
+exam: az-104
+lang: de
+scenario: "VNet A ist mit VNet B per Peering verbunden, und VNet B ist mit VNet C per Peering verbunden. VMs in A können VMs in C nicht erreichen."
+question: "Warum?"
+options:
+  - { id: a, text: "Peering funktioniert nur innerhalb eines Abonnements" }
+  - { id: b, text: "NSGs blockieren per Peering verbundenen Datenverkehr immer" }
+  - { id: c, text: "Peering ist nicht transitiv" }
+  - { id: d, text: "Globales Peering ist erforderlich" }
+explanation:
+  correct: "Peering verbindet nur die beiden beteiligten VNets; A und C benötigen ein eigenes Peering oder ein Routing über eine Appliance."
+  wrong:
+    a: "Es funktioniert auch abonnementübergreifend."
+    b: "Standardregeln lassen VNet-Datenverkehr zu."
+    d: "Die Region ist nicht die Ursache."

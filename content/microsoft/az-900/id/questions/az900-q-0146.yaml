@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: id
+scenario: "Regulator bertanya di mana data pribadi pelanggan disimpan di Azure SQL, SharePoint, dan S3 bucket."
+question: "Layanan manakah yang membantu menemukan dan mengklasifikasikan data tersebut?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Purview memindai dan mengklasifikasikan data di Azure, Microsoft 365, on-premises, dan cloud lainnya."
+  wrong:
+    a: "Pengaturan sumber daya, bukan isi data."
+    b: "Saran konfigurasi."
+    c: "Telemetri."

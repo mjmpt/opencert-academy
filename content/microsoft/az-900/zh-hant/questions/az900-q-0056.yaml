@@ -1,0 +1,19 @@
+id: az900-q-0056
+exam: az-900
+lang: zh-hant
+scenario: >
+  醫療保健提供者必須針對法規套用約 20 個相關的原則定義：允許的區域、規定的加密、規定的標籤等。合規團隊希望將它們指派並作為一個單元一起追蹤。
+question: >
+  團隊應該建立什麼？
+options:
+  - { id: a, text: "Azure Policy 綱要 (Initiative)" }
+  - { id: b, text: "每個原則一個管理群組" }
+  - { id: c, text: "自訂 RBAC 角色" }
+  - { id: d, text: "CanNotDelete 鎖定" }
+explanation:
+  correct: >
+    綱要（Initiative）是朝著一個目標分組的原則定義集合。您只需指派一次，合規性檢視就會一起追蹤其所有原則。
+  wrong:
+    b: 管理群組用於組織訂用帳戶。每個原則一個會增加工作量，而不是減少。
+    c: 自訂角色控制人們可以做什麼，而不是資源必須遵循哪些規則。
+    d: 鎖定可防止刪除，它不會評估加密、區域或標籤。

@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: fr
+scenario: "Une alerte sur un appareil signale une commande PowerShell suspecte. L'analyste doit voir ce qui s'est passé sur l'appareil au cours des 30 minutes précédentes."
+question: "Quelle vue l'analyste doit-il ouvrir ?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Threat analytics" }
+  - { id: c, text: "La chronologie de l'appareil dans Defender for Endpoint" }
+  - { id: d, text: "La page d'optimisation du SOC" }
+explanation:
+  correct: "La chronologie de l'appareil répertorie les événements de processus, de fichiers, de réseau et de registre dans l'ordre, avec des filtres par heure et par type."
+  wrong:
+    a: "Posture."
+    b: "Rapports sur les campagnes."
+    d: "Recommandations d'espace de travail."

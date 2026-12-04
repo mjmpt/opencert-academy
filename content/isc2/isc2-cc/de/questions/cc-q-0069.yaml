@@ -1,0 +1,16 @@
+id: cc-q-0069
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen kombiniert MFA, Verschlüsselung, Schulungen und Türschlösser zum Schutz von Kundendaten."
+question: "Welches Prinzip zeigt sich hier?"
+options:
+  - { id: a, text: "Funktionstrennung" }
+  - { id: b, text: "Defense in Depth" }
+  - { id: c, text: "Need-to-know-Prinzip" }
+  - { id: d, text: "Nichtabstreitbarkeit" }
+explanation:
+  correct: "Die Kombination mehrerer gestaffelter Sicherheitskontrollen bezeichnet man als Defense in Depth."
+  wrong:
+    a: "Funktionstrennung betrifft die Aufteilung von Aufgaben auf mehrere Personen."
+    c: "Need-to-know betrifft den bedarfsorientierten Zugriff auf Informationen."
+    d: "Nichtabstreitbarkeit betrifft die Nachweisbarkeit von Handlungen."

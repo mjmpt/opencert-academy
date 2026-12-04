@@ -1,0 +1,16 @@
+id: cc-q-0022
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名没有门禁卡的人抱着箱子跟在员工身后，请员工帮忙扶着安全门以便进入受控区域。"
+question: "这种行为称为什么？"
+options:
+  - { id: a, text: "尾随（Tailgating）" }
+  - { id: b, text: "语音钓鱼（Vishing）" }
+  - { id: c, text: "短信钓鱼（Smishing）" }
+  - { id: d, text: "欺骗伪造（Spoofing）" }
+explanation:
+  correct: "尾随（Tailgating，又称 piggybacking）是指紧跟在获得授权的人员身后通过受控出入口。"
+  wrong:
+    b: "语音钓鱼是通过语音电话进行的网络钓鱼。"
+    c: "短信钓鱼是通过短信进行的网络钓鱼。"
+    d: "欺骗伪造是指在数据中伪造地址或身份。"

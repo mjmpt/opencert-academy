@@ -1,0 +1,31 @@
+id: cissp-q-0030
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance asks IT to grant a new analyst access to the payroll database."
+question: "Who should approve the access?"
+options:
+  - { id: a, text: "The data owner, based on the analyst's role and need to know" }
+  - { id: b, text: "Any database administrator" }
+  - { id: c, text: "The analyst" }
+  - { id: d, text: "The vendor of the database" }
+answer: [a]
+explanation:
+  correct: "The owner approves access to information; IT implements it."
+  wrong:
+    b: "Custodians implement but do not decide."
+    c: "Self-approval breaks control."
+    d: "Not their decision."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls (CIS)"
+    checked: 2026-11-23
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

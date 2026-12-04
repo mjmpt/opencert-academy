@@ -1,0 +1,16 @@
+id: netp-q-0006
+exam: netplus
+lang: pt-br
+scenario: "Uma empresa precisa de um dispositivo que filtre o tráfego entre a rede interna e a internet por regras de endereços, portas e aplicações."
+question: "Qual dispositivo atende a essa necessidade?"
+options:
+  - { id: a, text: "Firewall" }
+  - { id: b, text: "Switch não gerenciado" }
+  - { id: c, text: "Ponto de acesso sem fio" }
+  - { id: d, text: "Conversor de mídia" }
+explanation:
+  correct: "Firewalls aplicam regras de tráfego entre redes; firewalls de próxima geração acrescentam reconhecimento de aplicações."
+  wrong:
+    b: "Não faz filtragem."
+    c: "Fornece acesso Wi-Fi."
+    d: "Converte entre tipos de mídia."

@@ -1,0 +1,16 @@
+id: netp-q-0009
+exam: netplus
+lang: es
+scenario: "Los usuarios navegan a través de un servidor que almacena en caché el contenido web y aplica reglas de filtrado."
+question: "¿Qué es este servidor?"
+options:
+  - { id: a, text: "Proxy inverso" }
+  - { id: b, text: "Servidor DNS" }
+  - { id: c, text: "Proxy directo" }
+  - { id: d, text: "NAS" }
+explanation:
+  correct: "Un proxy directo hace las solicitudes en nombre de los clientes y puede almacenar en caché y filtrar."
+  wrong:
+    a: "Se ubica delante de los servidores para las solicitudes entrantes."
+    b: "Resuelve nombres."
+    d: "Almacena archivos."

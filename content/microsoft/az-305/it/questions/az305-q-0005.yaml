@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: it
+scenario: "Le operazioni vogliono un avviso quando la CPU di una VM resta sopra il 90 percento per 15 minuti, con una notifica al reperibile."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Un workbook di Log Analytics" }
+  - { id: b, text: "Una regola di avviso su metrica di Azure Monitor con un action group" }
+  - { id: c, text: "Un'assegnazione di Azure Policy" }
+  - { id: d, text: "Una regola di lifecycle dello storage" }
+explanation:
+  correct: "Le regole di avviso su metrica valutano le metriche su una finestra temporale e richiamano gli action group, che inviano notifiche via SMS, email, push o webhook."
+  wrong:
+    a: "Visualizza i dati, ma non avvisa il reperibile."
+    c: "Governa la configurazione."
+    d: "Non c'entra con il problema."

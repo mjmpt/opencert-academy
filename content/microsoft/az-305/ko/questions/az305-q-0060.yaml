@@ -1,0 +1,16 @@
+id: az305-q-0060
+exam: az-305
+lang: ko
+scenario: "한 리전의 내부 TCP 캐시 계층은 매우 낮은 지연 시간으로 영역 중복 인스턴스에 트래픽을 분산해야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "내부 Standard Azure Load Balancer" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+explanation:
+  correct: "내부 Standard Load Balancer는 리전 안에서 TCP 트래픽을 분산하며 영역 중복을 지원합니다."
+  wrong:
+    b: "전역 HTTP 서비스입니다."
+    c: "DNS 라우팅입니다."
+    d: "HTTP용 API 게이트웨이입니다."

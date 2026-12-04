@@ -1,0 +1,16 @@
+id: sc200-q-0017
+exam: sc-200
+lang: zh-hans
+scenario: "有 2,000 台工作站无法安装代理，但公司已经在使用组策略，且必须将安全事件发送到 Sentinel。"
+question: "团队应当如何规划？"
+options:
+  - { id: a, text: "无论如何都在每台工作站上安装 AMA" }
+  - { id: b, text: "使用 Syslog via AMA" }
+  - { id: c, text: "从笔记本电脑查询工作站" }
+  - { id: d, text: "通过 Windows Event Forwarding 将事件发送到运行 AMA 的收集器服务器" }
+explanation:
+  correct: "WEF 通过订阅将事件从众多客户端转发到收集器；收集器上的 AMA 会将转发的事件发送到 Sentinel。"
+  wrong:
+    a: "在此场景中不被允许。"
+    b: "Windows 默认不原生发送 syslog。"
+    c: "这不是一种日志收集方法。"

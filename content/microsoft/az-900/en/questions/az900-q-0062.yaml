@@ -1,0 +1,41 @@
+id: az900-q-0062
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  One specific VM of a payroll system became unreachable for 20 minutes last
+  night. Azure status shows no incident. The administrator wants to know whether
+  the platform reported a problem with that particular VM, and when.
+question: >
+  Where should the administrator look?
+options:
+  - { id: a, text: "Resource Health for that VM" }
+  - { id: b, text: "The public Azure status page" }
+  - { id: c, text: "Azure Advisor cost recommendations" }
+  - { id: d, text: "Microsoft Purview data map" }
+answer: [a]
+explanation:
+  correct: >
+    Resource Health, part of Azure Service Health, shows the current and past
+    health of your individual resources, such as one VM, including events caused by
+    the platform.
+  wrong:
+    b: The status page shows wide incidents across regions, not the health of one of your VMs.
+    c: Cost recommendations are about spending, not availability events.
+    d: The Purview data map describes data sources and their classification, not VM health.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/service-health/resource-health-overview
+    title: Resource Health overview (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Resource Health"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

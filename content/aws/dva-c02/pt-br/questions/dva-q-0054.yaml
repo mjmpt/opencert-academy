@@ -1,0 +1,16 @@
+id: dva-q-0054
+exam: dva-c02
+lang: pt-br
+scenario: "Os resultados dos testes unitários devem aparecer no console com a contagem de aprovações e falhas de cada build do pipeline."
+question: "O que o desenvolvedor deve adicionar?"
+options:
+  - { id: a, text: "Um dashboard do CloudWatch" }
+  - { id: b, text: "Uma ação de aprovação manual" }
+  - { id: c, text: "Uma seção reports no buildspec do CodeBuild com arquivos JUnit XML" }
+  - { id: d, text: "Rastreamento do X-Ray no CodeBuild" }
+explanation:
+  correct: "Os relatórios de teste do CodeBuild leem arquivos de resultado, como JUnit XML, definidos na seção reports do buildspec."
+  wrong:
+    a: "Mostra métricas, não resultados de testes por build."
+    b: "Apenas pausa o pipeline."
+    d: "Não é usado para resultados de teste."

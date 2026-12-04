@@ -1,0 +1,16 @@
+id: sc900-q-0011
+exam: sc-900
+lang: zh-hant
+scenario: "服務台花費大量時間重設遺忘的密碼。"
+question: "哪一項功能讓使用者在完成身分驗證後，可以自行重設密碼？"
+options:
+  - { id: a, text: "自助式密碼重設（SSPR）" }
+  - { id: b, text: "特殊權限身分管理" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "SSPR 讓使用者使用已註冊的驗證方法，重設密碼或解除帳戶鎖定。"
+  wrong:
+    b: "管理特殊權限角色。"
+    c: "這是 SIEM 解決方案。"
+    d: "追蹤法遵狀況。"

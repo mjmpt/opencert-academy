@@ -1,0 +1,16 @@
+id: dva-q-0007
+exam: dva-c02
+lang: ja
+scenario: "API Gateway の REST API は、コストを抑えるため、バックエンドの Lambda 関数を呼び出す前に、必須の JSON フィールドを含まないリクエストを拒否する必要があります。"
+question: "開発者は何を設定すべきですか。"
+options:
+  - { id: a, text: "本文を解析する Lambda オーソライザー" }
+  - { id: b, text: "API キーを使う使用量プラン" }
+  - { id: c, text: "メソッドにモデルを設定したリクエストの検証" }
+  - { id: d, text: "CloudFront 関数" }
+explanation:
+  correct: "API Gateway のリクエストバリデーターは、必須のパラメーターと本文を JSON スキーマのモデルで検査し、バックエンドを呼び出さずに 400 を返します。"
+  wrong:
+    a: "オーソライザーは ID を扱い、それでも呼び出しの料金が発生します。"
+    b: "アクセスとクォータを制御するもので、本文の内容は見ません。"
+    d: "API Gateway のメソッドの一部ではなく、別のサービスを追加することになります。"

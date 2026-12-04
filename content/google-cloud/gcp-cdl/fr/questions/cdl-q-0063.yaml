@@ -1,0 +1,16 @@
+id: cdl-q-0063
+exam: gcp-cdl
+lang: fr
+scenario: "Une banque doit garder les données clients essentielles dans son propre centre de données, mais veut une base compatible PostgreSQL et évolutive, avec les performances d'AlloyDB."
+question: "Quel produit convient ?"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "BigQuery Omni" }
+  - { id: c, text: "Firestore" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "AlloyDB Omni est une édition compatible PostgreSQL d'AlloyDB qui fonctionne partout, y compris sur site pour des raisons réglementaires."
+  wrong:
+    b: "BigQuery Omni analyse les données stockées dans AWS et Azure ; ce n'est pas une base de données opérationnelle."
+    c: "Une base NoSQL orientée document dans Google Cloud."
+    d: "Stockage d'objets, et non une base relationnelle."

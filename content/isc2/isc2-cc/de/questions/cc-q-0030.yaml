@@ -1,0 +1,16 @@
+id: cc-q-0030
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen weist Berechtigungen bestimmten Stellenbezeichnungen wie \"Kreditorenbuchhalter\" zu, und Benutzer erhalten Zugriff, indem sie dieser Stellenbezeichnung zugeordnet werden."
+question: "Welches Modell wird hier eingesetzt?"
+options:
+  - { id: a, text: "Role-Based Access Control" }
+  - { id: b, text: "Discretionary Access Control" }
+  - { id: c, text: "Mandatory Access Control" }
+  - { id: d, text: "Attribute-Based Access Control" }
+explanation:
+  correct: "RBAC verknüpft Berechtigungen mit Rollen und weist Benutzer diesen Rollen zu."
+  wrong:
+    b: "Bei DAC erteilen Eigentümer den Zugriff direkt."
+    c: "MAC verwendet Kennzeichnungen und Sicherheitsfreigaben."
+    d: "ABAC wertet mehrere Attribute und den Kontext aus."

@@ -1,0 +1,16 @@
+id: ccsp-q-0047
+exam: isc2-ccsp
+lang: de
+scenario: "Die Richtlinie einer Bank besagt, dass Verschlüsselungsschlüssel für Kundendatensätze niemals beim Cloud-Anbieter gespeichert werden dürfen, auch nicht im Schlüsselverwaltungsdienst des Anbieters."
+question: "Welcher Ansatz zur Schlüsselverwaltung erfüllt diese Richtlinie?"
+options:
+  - { id: a, text: "Anbieterverwaltete Schlüssel" }
+  - { id: b, text: "Bring Your Own Key, importiert in das KMS des Anbieters" }
+  - { id: c, text: "Schlüssel in einem externen Schlüsselmanager oder HSM unter Kontrolle der Bank, den der Dienst bei Bedarf aufruft" }
+  - { id: d, text: "Schlüssel im selben Bucket wie die Daten gespeichert, mit eingeschränkten Berechtigungen" }
+explanation:
+  correct: "Hold-Your-Own-Key-Konzepte belassen das Schlüsselmaterial in Systemen unter Kundenkontrolle; der Preis dafür sind höhere Latenz und ein Verfügbarkeitsrisiko."
+  wrong:
+    a: "Der Anbieter hält die Schlüssel."
+    b: "Der importierte Schlüssel liegt anschließend im Dienst des Anbieters."
+    d: "Der Anbieter hält den Schlüssel weiterhin direkt neben den Daten."

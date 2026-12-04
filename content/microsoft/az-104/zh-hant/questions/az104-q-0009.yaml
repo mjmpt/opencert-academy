@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: zh-hant
+scenario: "正式環境的資料庫必須防止意外刪除，但管理員仍然必須能夠變更其設定。"
+question: "哪一種鎖定最合適？"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "不設定鎖定，只依賴 Owner 角色" }
+  - { id: d, text: "名為「do-not-delete」的標籤" }
+explanation:
+  correct: "CanNotDelete 鎖定允許讀取與修改，但在移除之前會阻止所有人刪除。"
+  wrong:
+    a: "同時也會阻止變更。"
+    c: "Owner 仍然可能誤刪。"
+    d: "標籤無法防止刪除。"

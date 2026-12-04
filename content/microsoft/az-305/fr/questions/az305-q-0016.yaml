@@ -1,0 +1,16 @@
+id: az305-q-0016
+exam: az-305
+lang: fr
+scenario: "Une entreprise migre des bases SQL Server qui utilisent des tâches SQL Agent, des requêtes inter-bases et des serveurs liés, et souhaite un PaaS."
+question: "Quelle cible convient le mieux ?"
+options:
+  - { id: a, text: "Bases uniques Azure SQL Database" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+explanation:
+  correct: "SQL Managed Instance offre une compatibilité presque complète avec SQL Server en tant que service géré, y compris SQL Agent et les requêtes inter-bases."
+  wrong:
+    a: "Ne dispose pas de SQL Agent ni des requêtes inter-bases."
+    b: "Ce n'est pas SQL Server relationnel."
+    d: "Moteur différent."

@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: pt-br
+scenario: "Registros financeiros no Blob Storage não podem ser alterados nem excluídos por 7 anos, nem mesmo por administradores."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Armazenamento imutável com uma política de retenção baseada em tempo e bloqueada" }
+  - { id: b, text: "Exclusão reversível (soft delete) por 7 dias" }
+  - { id: c, text: "Um bloqueio de recurso" }
+  - { id: d, text: "RBAC com a função Reader para todos" }
+explanation:
+  correct: "Uma política de retenção baseada em tempo e bloqueada torna os blobs de gravação única e leitura múltipla durante o período definido."
+  wrong:
+    b: "O prazo é curto e os administradores ainda podem excluir os dados."
+    c: "Protege o recurso da conta, não o conteúdo dos blobs."
+    d: "Os administradores ainda podem alterar os dados."

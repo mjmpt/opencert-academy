@@ -1,0 +1,31 @@
+id: netp-q-0111
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin wants to see which processes listen on which TCP and UDP ports on a Linux server."
+question: "Which command fits?"
+options:
+  - { id: a, text: "ip route" }
+  - { id: b, text: "ss -tulpn" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "dig" }
+answer: [b]
+explanation:
+  correct: "ss shows sockets, listening ports and owning processes."
+  wrong:
+    a: "Routing table."
+    c: "Reachability."
+    d: "DNS queries."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/ss.8.html
+    title: "ss(8), Linux manual page"
+    checked: 2026-11-24
+    expect: ["socket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

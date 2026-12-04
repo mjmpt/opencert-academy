@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: it
+scenario: "Un'app su VM Azure deve leggere i segreti da Key Vault senza memorizzare alcuna credenziale."
+question: "Cosa si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Un segreto di un service principal in un'impostazione dell'app" }
+  - { id: b, text: "Una shared access signature" }
+  - { id: c, text: "Una managed identity con un ruolo RBAC sul vault" }
+  - { id: d, text: "L'account dell'amministratore" }
+explanation:
+  correct: "Le managed identity danno alle risorse Azure un'identità in Entra ID, senza credenziali da memorizzare. Si assegnano ruoli come Key Vault Secrets User."
+  wrong:
+    a: "È una credenziale memorizzata."
+    b: "Non si usa per Key Vault."
+    d: "Le applicazioni non devono mai usare account personali."

@@ -1,0 +1,16 @@
+id: az900-q-0145
+exam: az-900
+lang: id
+scenario: "Sebuah tag CostCenter=4410 diatur pada resource group, tetapi VM di dalamnya tidak menampilkan tag tersebut."
+question: "Mengapa demikian?"
+options:
+  - { id: a, text: "Tag tidak diwarisi oleh sumber daya secara otomatis" }
+  - { id: b, text: "VM tidak dapat memiliki tag" }
+  - { id: c, text: "Tag hanya berfungsi pada subscription" }
+  - { id: d, text: "Nilai tag harus berupa teks, bukan angka" }
+explanation:
+  correct: "Tag tidak diwarisi secara default; Azure Policy dapat menambahkan atau mewariskannya."
+  wrong:
+    b: "VM dapat memilikinya."
+    c: "Tag juga berfungsi pada sumber daya dan grup."
+    d: "Angka diperbolehkan."

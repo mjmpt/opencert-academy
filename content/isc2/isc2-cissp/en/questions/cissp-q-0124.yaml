@@ -1,0 +1,31 @@
+id: cissp-q-0124
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Any API caller can change the customer ID in the URL and read another customer's orders."
+question: "Which weakness is this?"
+options:
+  - { id: a, text: "Cross-site scripting" }
+  - { id: b, text: "Buffer overflow" }
+  - { id: c, text: "Broken object level authorization" }
+  - { id: d, text: "Weak TLS configuration" }
+answer: [c]
+explanation:
+  correct: "APIs must check that the caller may access each requested object (OWASP API Security Top 10)."
+  wrong:
+    a: "Browser script injection."
+    b: "Memory corruption."
+    d: "Transport issue."
+sources:
+  - url: https://owasp.org/API-Security/
+    title: "OWASP API Security Project (OWASP)"
+    checked: 2026-11-23
+    expect: ["api security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

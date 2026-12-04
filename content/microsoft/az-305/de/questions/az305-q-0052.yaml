@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: de
+scenario: "Niemand weiß, welche lokalen Server miteinander kommunizieren, und das Team muss sie in Migrationswellen gruppieren."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Azure-Migrate-Erkennung mit Abhängigkeitsanalyse" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Network Watcher vor Ort" }
+  - { id: d, text: "Raten anhand der Servernamen" }
+explanation:
+  correct: "Azure Migrate erkennt Server und bildet Abhängigkeiten ab, damit zusammengehörige Server gemeinsam umziehen."
+  wrong:
+    b: "Arbeitet auf Azure-Ressourcen."
+    c: "Network Watcher arbeitet in Azure."
+    d: "Nicht zuverlässig."

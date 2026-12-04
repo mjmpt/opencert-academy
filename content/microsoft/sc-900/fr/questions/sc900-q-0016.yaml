@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: fr
+scenario: "D'anciens prestataires restent membres de groupes de projet plusieurs mois après la fin de leur mission."
+question: "Quelle fonctionnalité aide les responsables à confirmer régulièrement et à retirer les accès devenus inutiles ?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Revues d'accès" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Étiquettes de sensibilité" }
+explanation:
+  correct: "Les revues d'accès permettent aux réviseurs de recertifier les appartenances et retirent automatiquement les accès refusés ou non examinés."
+  wrong:
+    a: "Détecte les connexions à risque."
+    c: "Protection du réseau."
+    d: "Classer le contenu."

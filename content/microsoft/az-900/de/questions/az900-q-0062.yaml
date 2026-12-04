@@ -1,0 +1,22 @@
+id: az900-q-0062
+exam: az-900
+lang: de
+scenario: >
+  Eine bestimmte VM eines Gehaltssystems war letzte Nacht 20 Minuten lang unerreichbar. Der
+  Azure-Status zeigt keinen Vorfall an. Der Administrator möchte wissen, ob die Plattform ein Problem
+  mit genau dieser VM gemeldet hat und wann.
+question: >
+  Wo sollte der Administrator nachsehen?
+options:
+  - { id: a, text: "Resource Health für diese VM" }
+  - { id: b, text: "Die öffentliche Azure-Statusseite" }
+  - { id: c, text: "Azure Advisor-Kostenempfehlungen" }
+  - { id: d, text: "Microsoft Purview-Datenzuordnung" }
+explanation:
+  correct: >
+    Resource Health, ein Teil von Azure Service Health, zeigt den aktuellen und vergangenen Zustand
+    Ihrer einzelnen Ressourcen wie einer VM, einschließlich durch die Plattform verursachter Ereignisse.
+  wrong:
+    b: Die Statusseite zeigt breite Vorfälle über Regionen hinweg, nicht den Zustand einer Ihrer VMs.
+    c: Kostenempfehlungen drehen sich um Ausgaben, nicht um Verfügbarkeitsereignisse.
+    d: Die Purview-Datenzuordnung beschreibt Datenquellen und deren Klassifizierung, nicht den VM-Zustand.

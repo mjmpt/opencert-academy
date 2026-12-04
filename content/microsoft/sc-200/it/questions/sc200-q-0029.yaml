@@ -1,0 +1,16 @@
+id: sc200-q-0029
+exam: sc-200
+lang: it
+scenario: "Gli indicatori provenienti dai feed di threat intelligence si trovano in Sentinel e il team desidera ricevere avvisi quando qualsiasi indicatore compare nei log del firewall o DNS."
+question: "Quale tipo di regola è adatto?"
+options:
+  - { id: a, text: "Una regola di analisi di threat intelligence che confronta gli indicatori con i dati di log" }
+  - { id: b, text: "Una regola NRT con indirizzi IP hard-coded" }
+  - { id: c, text: "Una regola di automazione" }
+  - { id: d, text: "Una regola di riepilogo" }
+explanation:
+  correct: "Le regole di threat intelligence confrontano gli indicatori acquisiti con i dati degli eventi e generano avvisi in caso di corrispondenza."
+  wrong:
+    b: "Difficile da mantenere; ignora l'archivio degli indicatori."
+    c: "Non esegue rilevamenti."
+    d: "Aggrega i dati."

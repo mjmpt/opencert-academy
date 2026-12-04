@@ -1,0 +1,16 @@
+id: netp-q-0058
+exam: netplus
+lang: es
+scenario: "Un edificio tiene una sala principal con conmutadores de núcleo y armarios de cableado más pequeños en cada piso."
+question: "¿Cómo se llaman los armarios de cada piso?"
+options:
+  - { id: a, text: "MDF" }
+  - { id: b, text: "IDF" }
+  - { id: c, text: "Demarc" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "Los marcos de distribución intermedia atienden a los pisos y se conectan con el MDF."
+  wrong:
+    a: "Es el marco de distribución principal."
+    c: "Es el punto de entrega del proveedor."
+    d: "Es una red de almacenamiento."

@@ -1,0 +1,16 @@
+id: dva-q-0051
+exam: dva-c02
+lang: ko
+scenario: "하나의 REST API에 dev 및 prod 스테이지가 있습니다. 각 스테이지는 두 개의 API 정의 없이 일치하는 Lambda 별칭을 호출해야 합니다."
+question: "개발자는 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "별도의 API 두 개" }
+  - { id: b, text: "스테이지당 사용 계획(usage plan)" }
+  - { id: c, text: "매핑 템플릿" }
+  - { id: d, text: "통합 함수의 ARN에 있는 스테이지 변수(stage variable)" }
+explanation:
+  correct: "스테이지 변수는 스테이지의 환경 변수처럼 작동하며, ARN의 ${stageVariables.alias}는 스테이지별로 별칭을 선택합니다."
+  wrong:
+    a: "작동하지만 정의가 중복됩니다."
+    b: "통합이 아니라 할당량을 제어합니다."
+    c: "대상 함수가 아니라 페이로드를 변환합니다."

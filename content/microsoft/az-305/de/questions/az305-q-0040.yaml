@@ -1,0 +1,16 @@
+id: az305-q-0040
+exam: az-305
+lang: de
+scenario: "Eine Web-App in App Service muss verfügbar bleiben, wenn eine Zone ausfällt."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Einen Premium-Tarif mit aktivierter Zonenredundanz und genügend Instanzen" }
+  - { id: b, text: "Einen kostenlosen Tarif" }
+  - { id: c, text: "Eine einzelne Instanz im Standard-Tarif" }
+  - { id: d, text: "Nur Bereitstellungsslots" }
+explanation:
+  correct: "Premium-Tarife von App Service unterstützen Zonenredundanz. Dabei verteilen sich die Instanzen über mehrere Zonen."
+  wrong:
+    b: "Kein SLA und keine Zonenredundanz."
+    c: "Einzelne Instanz."
+    d: "Slots helfen bei Releases, nicht bei Zonenausfällen."

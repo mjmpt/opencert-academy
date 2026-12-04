@@ -1,0 +1,16 @@
+id: pca-q-0054
+exam: gcp-pca
+lang: ja
+scenario: "EUの顧客向けのすべてのリソースは、EUのロケーションにだけ作成しなければなりません。"
+question: "何がこれを強制しますか。"
+options:
+  - { id: a, text: "エンジニアに依頼するWikiのページ" }
+  - { id: b, text: "ラベル" }
+  - { id: c, text: "EUのフォルダに設定したリソースロケーションの組織のポリシー(またはAssured Workloads)" }
+  - { id: d, text: "Cloud CDN" }
+explanation:
+  correct: "ロケーションの制限とAssured Workloadsが、データのリージョンを強制します。"
+  wrong:
+    a: "強制されていません。"
+    b: "強制する仕組みではありません。"
+    d: "キャッシュのサービスです。"

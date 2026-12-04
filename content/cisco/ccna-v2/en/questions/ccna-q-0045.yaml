@@ -1,0 +1,31 @@
+id: ccna-q-0045
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants permanent encrypted connections between 20 store routers and HQ, with no VPN software on store PCs."
+question: "Which VPN type fits?"
+options:
+  - { id: a, text: "Remote access VPN" }
+  - { id: b, text: "SSH tunnels from each PC" }
+  - { id: c, text: "Site-to-site IPsec VPN" }
+  - { id: d, text: "GRE without IPsec" }
+answer: [c]
+explanation:
+  correct: "Site-to-site VPNs connect gateways, so hosts behind them need no client software."
+  wrong:
+    a: "That is for individual users' devices."
+    b: "Not scalable or appropriate."
+    d: "GRE alone does not encrypt."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["IPsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

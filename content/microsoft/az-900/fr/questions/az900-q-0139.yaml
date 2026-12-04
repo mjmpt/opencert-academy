@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: fr
+scenario: "Un RSSI souhaite obtenir un score de la posture de sécurité Azure avec des recommandations priorisées."
+question: "Quel service fournit cela ?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Alertes Azure Monitor" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender for Cloud affiche un score de sécurité (secure score) et des recommandations de sécurité."
+  wrong:
+    a: "État de la plateforme."
+    b: "Alertes sur les métriques et les journaux."
+    d: "Migration."

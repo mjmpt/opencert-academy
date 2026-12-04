@@ -1,0 +1,31 @@
+id: cissp-q-0154
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital wants to stop unknown devices plugged into wall ports from reaching the clinical network."
+question: "Which control fits best?"
+options:
+  - { id: a, text: "Network access control with 802.1X authentication" }
+  - { id: b, text: "A stronger perimeter firewall" }
+  - { id: c, text: "An IDS in monitor mode only" }
+  - { id: d, text: "Longer DHCP leases" }
+answer: [a]
+explanation:
+  correct: "NAC checks the identity and posture of a device before granting network access, and can place unknown devices in a guest or quarantine VLAN."
+  wrong:
+    b: "Internal ports are the issue."
+    c: "Detects but does not block."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/network_access_control
+    title: "Network access control (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["network access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

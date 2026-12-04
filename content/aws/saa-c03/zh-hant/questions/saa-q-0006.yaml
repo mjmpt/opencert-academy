@@ -1,0 +1,16 @@
+id: saa-q-0006
+exam: saa-c03
+lang: zh-hant
+scenario: "一個位於 Application Load Balancer 後方的電子商務網站，在促銷期間遭到 SQL 插入攻擊與大量惡意機器人流量攻擊。"
+question: "應該新增哪一項服務？"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "為每個攻擊者 IP 設定拒絕規則的網路 ACL" }
+  - { id: c, text: "在 ALB 上搭配受管規則群組與速率型規則的 AWS WAF" }
+  - { id: d, text: "僅使用 AWS Shield Standard" }
+explanation:
+  correct: "AWS WAF 可檢查 HTTP 請求；受管規則可阻擋 SQL 插入攻擊，而速率型規則可限制機器人流量。"
+  wrong:
+    a: "GuardDuty 用於偵測威脅，不會過濾 Web 請求。"
+    b: "對於不斷變換 IP 的機器人無法管理，且無法檢查 SQL 插入攻擊。"
+    d: "Shield Standard 處理網路層 DDoS，而非應用層插入攻擊。"

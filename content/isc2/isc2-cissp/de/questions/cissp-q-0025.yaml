@@ -1,0 +1,16 @@
+id: cissp-q-0025
+exam: isc2-cissp
+lang: de
+scenario: "Ein neuer Datensatz mit Kundenverträgen wird erstellt."
+question: "Wer sollte über seine Klassifizierung entscheiden?"
+options:
+  - { id: a, text: "Der Dateneigentümer (Data Owner)" }
+  - { id: b, text: "Der Datenverwalter (Data Custodian)" }
+  - { id: c, text: "Der Helpdesk" }
+  - { id: d, text: "Jeder Nutzer, der darauf zugreift" }
+explanation:
+  correct: "Der Dateneigentümer, eine für die Daten rechenschaftspflichtige Geschäftsrolle, legt deren Klassifizierung fest."
+  wrong:
+    b: "Verwalter setzen Kontrollen um."
+    c: "Das gehört nicht zu seiner Rolle."
+    d: "Nutzende befolgen die Klassifizierung."

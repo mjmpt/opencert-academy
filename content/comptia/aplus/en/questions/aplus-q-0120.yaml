@@ -1,0 +1,31 @@
+id: aplus-q-0120
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HR clerk has write access to all finance folders \"just in case\"."
+question: "Which principle is violated?"
+options:
+  - { id: a, text: "Defense in depth" }
+  - { id: b, text: "Least privilege" }
+  - { id: c, text: "Single sign-on" }
+  - { id: d, text: "Data loss prevention" }
+answer: [b]
+explanation:
+  correct: "Users should have only the access their job needs."
+  wrong:
+    a: "Layering controls."
+    c: "Sign-in method."
+    d: "Data leaving controls."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

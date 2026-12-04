@@ -1,0 +1,31 @@
+id: ccna-q-0117
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A prompt to an approved AI tool must include show output that contains the company's public IP addresses and customer site names. Policy classifies them as confidential."
+question: "What should the engineer do?"
+options:
+  - { id: a, text: "Replace them with placeholders such as PUBLIC_IP_1 and SITE_A before sending" }
+  - { id: b, text: "Send everything, since the tool is approved" }
+  - { id: c, text: "Remove the show output and ask a general question" }
+  - { id: d, text: "Add the enable secret so the AI can verify the config" }
+answer: [a]
+explanation:
+  correct: "Masking keeps the structure the AI needs while removing confidential identifiers."
+  wrong:
+    b: "Policy classifies the data as confidential."
+    c: "Loses the needed context."
+    d: "Secrets never go into prompts."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-25
+    expect: ["AI RMF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

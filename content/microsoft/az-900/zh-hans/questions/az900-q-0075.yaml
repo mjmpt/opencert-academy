@@ -1,0 +1,16 @@
+id: az900-q-0075
+exam: az-900
+lang: zh-hans
+scenario: "在门票开售当天，售票网站的流量增长了十倍。"
+question: "哪个云优势可以处理这种情况？"
+options:
+  - { id: a, text: "成本的可预测性" }
+  - { id: b, text: "治理" }
+  - { id: c, text: "可管理性" }
+  - { id: d, text: "可伸缩性" }
+explanation:
+  correct: "可伸缩性能够增加或减少资源以匹配需求。"
+  wrong:
+    a: "与处理负载无关。"
+    b: "关于规则和合规性。"
+    c: "关于如何管理资源。"

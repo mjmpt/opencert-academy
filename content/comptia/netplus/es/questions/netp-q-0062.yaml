@@ -1,0 +1,16 @@
+id: netp-q-0062
+exam: netplus
+lang: es
+scenario: "Un proveedor promete 99.9 por ciento de disponibilidad mensual y una respuesta de 4 horas para fallas críticas."
+question: "¿Dónde están escritos estos compromisos?"
+options:
+  - { id: a, text: "Acuerdo de confidencialidad (NDA)" }
+  - { id: b, text: "Acuerdo de nivel de servicio (SLA)" }
+  - { id: c, text: "Política de uso aceptable" }
+  - { id: d, text: "Solicitud de cambio" }
+explanation:
+  correct: "Un SLA define compromisos de servicio medibles."
+  wrong:
+    a: "Trata sobre confidencialidad."
+    c: "Trata sobre la conducta de los usuarios."
+    d: "Se refiere a un solo cambio."

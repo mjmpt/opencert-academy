@@ -1,0 +1,16 @@
+id: dva-q-0079
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 API 在生成 PDF 报告时需要等待 20 秒，导致用户离开页面。"
+question: "哪种设计最能改善用户体验？"
+options:
+  - { id: a, text: "提高 API 超时时间" }
+  - { id: b, text: "添加配置并发量" }
+  - { id: c, text: "接受请求，将作业放入 SQS，进行异步处理，然后通知客户端或让客户端轮询结果" }
+  - { id: d, text: "为每个用户缓存 PDF 响应" }
+explanation:
+  correct: "使用队列将缓慢的工作移出请求路径，使 API 能够立即响应。"
+  wrong:
+    a: "用户仍然需要等待。"
+    b: "消除了冷启动，但没有消除 20 秒的工作量。"
+    d: "报告因请求而异。"

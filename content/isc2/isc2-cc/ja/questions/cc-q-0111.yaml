@@ -1,0 +1,16 @@
+id: cc-q-0111
+exam: isc2-cc
+lang: ja
+scenario: "繁忙日にはリソースが自動的にスケールアウトし、その後スケールバックします。"
+question: "これはNISTが定義するクラウドのどの特性ですか。"
+options:
+  - { id: a, text: "計測されたサービス (Measured service)" }
+  - { id: b, text: "広範なネットワークアクセス (Broad network access)" }
+  - { id: c, text: "迅速な弾力性 (Rapid elasticity)" }
+  - { id: d, text: "リソースの共有 (Resource pooling)" }
+explanation:
+  correct: "迅速な弾力性により、容量を素早く拡張および縮小できます。"
+  wrong:
+    a: "使用量の計測に関する特性です。"
+    b: "到達性に関する特性です。"
+    d: "マルチテナンシーに関する特性です。"

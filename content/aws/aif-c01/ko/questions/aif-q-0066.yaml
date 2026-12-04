@@ -1,0 +1,16 @@
+id: aif-q-0066
+exam: aif-c01
+lang: ko
+scenario: "팀은 AI가 생성한 요약문을 편집자가 쓴 기준 요약문과 비교해 점수를 매겨야 합니다. 단어 중복을 기반으로 한 표준 지표를 사용하려고 합니다."
+question: "어떤 지표가 적합합니까?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "분류용 F1 점수" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "상호 작용당 비용" }
+explanation:
+  correct: "ROUGE는 생성된 요약문과 기준 문장 사이의 단어와 단어 순서의 중복을 측정하며, 요약 평가에 흔히 쓰입니다."
+  wrong:
+    a: "BLEU는 기계 번역을 위해 설계되었습니다."
+    b: "F1은 분류 결과를 측정하며, 요약문의 중복을 측정하지 않습니다."
+    d: "이것은 비즈니스 지표입니다."

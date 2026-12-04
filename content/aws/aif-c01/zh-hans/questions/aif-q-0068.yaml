@@ -1,0 +1,19 @@
+id: aif-q-0068
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个 RAG 助手经常给出错误答案。团队怀疑是知识库返回了不相关的文档片段，希望在排查生成模型之前先单独测试检索环节的效果。
+question: >
+  哪项 Bedrock 评估类型最合适？
+options:
+  - { id: a, text: "基于内置数据集的程序化模型评估" }
+  - { id: b, text: "仅执行检索并生成（Retrieve-and-generate）RAG 评估" }
+  - { id: c, text: "对生成模型语气进行人工评估" }
+  - { id: d, text: "仅检索（Retrieve-only）RAG 评估作业" }
+explanation:
+  correct: >
+    仅检索（Retrieve-only）RAG 评估作业专门评估从知识库中检索到的数据质量，从而将检索环节与生成环节隔离开来分析。
+  wrong:
+    a: "程序化模型评估衡量的是基础模型本身，而不是知识库的检索效果。"
+    b: "检索并生成评估会将检索与生成混合在一起，而团队希望先单独验证检索质量。"
+    c: "评估生成语气无法测试知识库检索的准确性。"

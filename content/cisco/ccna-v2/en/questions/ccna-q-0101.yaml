@@ -1,0 +1,31 @@
+id: ccna-q-0101
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC with address 192.168.1.40 browses the web through PAT. The router translates it to 203.0.113.5."
+question: "In NAT terms, what is 203.0.113.5?"
+options:
+  - { id: a, text: "Inside global" }
+  - { id: b, text: "Inside local" }
+  - { id: c, text: "Outside local" }
+  - { id: d, text: "Outside global" }
+answer: [a]
+explanation:
+  correct: "The inside global address is the public address that represents an inside host to the outside world."
+  wrong:
+    b: "That is 192.168.1.40."
+    c: "That describes the outside host as seen inside."
+    d: "That is the web server's real address."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator"
+    checked: 2026-11-25
+    expect: ["Network Address Port Translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

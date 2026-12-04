@@ -1,0 +1,16 @@
+id: sc200-q-0033
+exam: sc-200
+lang: ja
+scenario: "Defender for Cloud で、ストレージアカウントに Tor 出口ノードからアクセスがあり、大量のデータが読み取られたというアラートが発生しました。"
+question: "このアラートはどこから発行されていますか？"
+options:
+  - { id: a, text: "Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Defender for Endpoint" }
+  - { id: d, text: "Defender for Cloud のワークロード保護プラン（Defender for Storage）" }
+explanation:
+  correct: "Defender for Cloud のワークロード保護プランは、ストレージ、サーバー、データベースなどの Azure リソースに対する脅威を検出します。"
+  wrong:
+    a: "メール保護です。"
+    b: "Microsoft 365 のアクティビティです。"
+    c: "デバイス保護です。"

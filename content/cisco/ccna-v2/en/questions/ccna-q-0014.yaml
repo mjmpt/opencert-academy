@@ -1,0 +1,31 @@
+id: ccna-q-0014
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Clients in VLAN 30 get no address. The DHCP server is in another subnet and the VLAN 30 SVI has an IP address."
+question: "What is missing on the SVI?"
+options:
+  - { id: a, text: "ip helper-address pointing to the DHCP server" }
+  - { id: b, text: "ip dhcp excluded-address" }
+  - { id: c, text: "ip nat inside" }
+  - { id: d, text: "spanning-tree portfast" }
+answer: [a]
+explanation:
+  correct: "DHCP Discover is a broadcast; the relay (ip helper-address) forwards it as unicast to the server in another subnet."
+  wrong:
+    b: "That excludes addresses on an IOS DHCP server."
+    c: "NAT is unrelated."
+    d: "That speeds up host ports, not DHCP across subnets."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["DHCPDISCOVER"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

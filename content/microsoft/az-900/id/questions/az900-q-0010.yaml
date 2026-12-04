@@ -1,0 +1,19 @@
+id: az900-q-0010
+exam: az-900
+lang: id
+scenario: >
+  Sebuah bank menghubungkan pusat datanya ke Azure. Regulator mengharuskan lalu lintas tidak melewati internet publik, dan bank menginginkan tautan bandwidth tinggi yang dapat diprediksi.
+question: >
+  Layanan Azure mana yang memenuhi persyaratan tersebut?
+options:
+  - { id: a, text: "Azure VPN Gateway dengan koneksi site-to-site" }
+  - { id: b, text: "Azure ExpressRoute" }
+  - { id: c, text: "Virtual network peering" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: >
+    ExpressRoute menyediakan koneksi privat antara jaringan on-premises dan layanan cloud Microsoft melalui penyedia konektivitas. Lalu lintas tidak melintasi internet publik.
+  wrong:
+    a: VPN site-to-site mengenkripsi lalu lintas, tetapi terowongan tersebut tetap berjalan melalui internet publik.
+    c: Peering menghubungkan virtual network Azure satu sama lain, bukan pusat data on-premises ke Azure.
+    d: Azure DNS menyelesaikan nama. Ini tidak membawa lalu lintas bank.

@@ -1,0 +1,16 @@
+id: cissp-q-0069
+exam: isc2-cissp
+lang: es
+scenario: "El RBAC de una aseguradora ha crecido hasta tener más roles que empleados, porque cada excepción creó un rol."
+question: "¿Cuál es la MEJOR mejora?"
+options:
+  - { id: a, text: "Dar a todos derechos de administrador" }
+  - { id: b, text: "Pasar al control de acceso discrecional" }
+  - { id: c, text: "Usar reglas basadas en atributos para el contexto y las excepciones, manteniendo un conjunto menor de roles" }
+  - { id: d, text: "Dejar de hacer revisiones de acceso" }
+explanation:
+  correct: "ABAC gestiona las decisiones detalladas y contextuales sin que se multipliquen los roles."
+  wrong:
+    a: "Viola el mínimo privilegio."
+    b: "Es más difícil de gestionar de forma centralizada."
+    d: "Elimina la supervisión."

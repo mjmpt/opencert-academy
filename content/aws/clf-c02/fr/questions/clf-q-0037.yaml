@@ -1,0 +1,16 @@
+id: clf-q-0037
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise veut enregistrer un nom de domaine, héberger ses enregistrements DNS et envoyer les utilisateurs vers un site de secours si le site principal échoue à un contrôle de santé."
+question: "Quel service AWS assure ces trois fonctions ?"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: "Route 53 assure l'enregistrement de domaines, le routage DNS et les contrôles de santé, y compris le routage de basculement vers un point de terminaison de secours."
+  wrong:
+    a: "CloudFront est un CDN ; il n'enregistre pas de domaines."
+    b: "Global Accelerator fournit des IP statiques et route le trafic sur le réseau AWS, mais n'héberge pas le DNS et n'enregistre pas de domaines."
+    d: "Les équilibreurs de charge répartissent le trafic dans une Région ; ils n'enregistrent pas de domaines."

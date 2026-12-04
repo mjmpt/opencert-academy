@@ -1,0 +1,16 @@
+id: saa-q-0003
+exam: saa-c03
+lang: pt-br
+scenario: "A conta da AWS de uma empresa parceira precisa de acesso de leitura a um bucket S3 da sua conta."
+question: "Qual é a abordagem recomendada?"
+options:
+  - { id: a, text: "Criar na sua conta uma função que a conta do parceiro possa assumir, com external ID e permissões de privilégio mínimo" }
+  - { id: b, text: "Criar um usuário do IAM e mandar as chaves de acesso por e-mail ao parceiro" }
+  - { id: c, text: "Tornar o bucket público por uma semana" }
+  - { id: d, text: "Adicionar os usuários do parceiro aos seus grupos do IAM" }
+explanation:
+  correct: "O acesso entre contas usa uma função com política de confiança para a outra conta; o external ID protege contra o problema do confused deputy com terceiros."
+  wrong:
+    b: "Chaves permanentes compartilhadas são arriscadas e difíceis de renovar."
+    c: "Expõe os dados a todo mundo."
+    d: "Usuários de outra conta não podem entrar nos seus grupos."

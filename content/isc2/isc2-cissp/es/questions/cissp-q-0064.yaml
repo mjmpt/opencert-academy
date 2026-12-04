@@ -1,0 +1,16 @@
+id: cissp-q-0064
+exam: isc2-cissp
+lang: es
+scenario: "Cada acción de los usuarios en un sistema financiero debe poder atribuirse a una sola persona."
+question: "¿Qué se necesita para la rendición de cuentas?"
+options:
+  - { id: a, text: "Cuentas de administrador compartidas" }
+  - { id: b, text: "Inicios de sesión anónimos" }
+  - { id: c, text: "Solo contraseñas más largas" }
+  - { id: d, text: "Identidades únicas más registro de auditoría" }
+explanation:
+  correct: "La rendición de cuentas necesita identificación única y registros que documenten las acciones."
+  wrong:
+    a: "Impiden la atribución."
+    b: "Es lo contrario de la rendición de cuentas."
+    c: "La fortaleza no da atribución."

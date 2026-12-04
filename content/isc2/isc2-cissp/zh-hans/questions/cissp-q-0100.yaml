@@ -1,0 +1,16 @@
+id: cissp-q-0100
+exam: isc2-cissp
+lang: zh-hans
+scenario: "上周已部署了补丁。"
+question: "您如何确认漏洞已被修复？"
+options:
+  - { id: a, text: "相信部署工具显示的成功消息" }
+  - { id: b, text: "询问用户" }
+  - { id: c, text: "重新扫描系统" }
+  - { id: d, text: "等待事件发生" }
+explanation:
+  correct: "通过重新扫描进行验证，可以确认修复已经生效。"
+  wrong:
+    a: "安装可能失败，或者未能生效。"
+    b: "用户无法判断。"
+    d: "为时已晚。"

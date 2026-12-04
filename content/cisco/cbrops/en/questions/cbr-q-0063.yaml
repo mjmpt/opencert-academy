@@ -1,0 +1,31 @@
+id: cbr-q-0063
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two events mention the same traffic: one says \"signature 2024217 matched, alert only\", the other says \"signature 2024217 matched, packet dropped\"."
+question: "Which devices most likely wrote them?"
+options:
+  - { id: a, text: "Two firewalls with different ACLs" }
+  - { id: b, text: "An IDS (alert only) and an IPS (dropped)" }
+  - { id: c, text: "Two NetFlow collectors" }
+  - { id: d, text: "A proxy and an antivirus" }
+answer: [b]
+explanation:
+  correct: "An IDS watches and alerts; an IPS sits inline and can drop matching traffic."
+  wrong:
+    a: "ACLs do not use signatures."
+    c: "Flow data has no signatures."
+    d: "Neither matches network signatures this way."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-11-23
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

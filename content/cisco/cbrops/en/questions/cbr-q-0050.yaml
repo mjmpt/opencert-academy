@@ -1,0 +1,31 @@
+id: cbr-q-0050
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On a Linux web server, the process tree shows apache2 (user www-data) as the parent of /bin/sh, which runs wget."
+question: "What does this most likely indicate?"
+options:
+  - { id: a, text: "A normal Apache restart" }
+  - { id: b, text: "A cron job running as root" }
+  - { id: c, text: "A web shell or exploited web application forking a shell" }
+  - { id: d, text: "A symbolic link problem" }
+answer: [c]
+explanation:
+  correct: "A web server process forking a shell that downloads files is a typical sign of a web shell or remote code execution."
+  wrong:
+    a: "Restarts do not spawn shells that download files."
+    b: "The parent is the web server."
+    d: "Symlinks do not create processes."
+sources:
+  - url: https://man7.org/linux/man-pages/man2/fork.2.html
+    title: "fork(2), Linux manual page (man7.org)"
+    checked: 2026-11-23
+    expect: ["fork"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0093
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Bestandsaufnahme findet 300 gestoppte virtuelle Maschinen und alte Images, für die niemand verantwortlich ist. Viele wurden seit zwei Jahren nicht gepatcht."
+question: "Welches Risiko ist dies?"
+options:
+  - { id: a, text: "VM Sprawl, bei dem ruhende, ungepatchte Images mit alten Schwachstellen gestartet werden können" }
+  - { id: b, text: "Rapid Elasticity" }
+  - { id: c, text: "Data Dispersion" }
+  - { id: d, text: "Föderationsfehler" }
+explanation:
+  correct: "Unverwaltete VMs und Images verpassen Patches und Monitoring; Lebenszyklusmanagement und Eigentümer-Tags reduzieren Sprawl."
+  wrong:
+    b: "Eine normale Cloud-Eigenschaft."
+    c: "Nicht zutreffend."
+    d: "Kein Bezug zu Identitäten."

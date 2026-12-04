@@ -1,0 +1,16 @@
+id: aif-q-0038
+exam: aif-c01
+lang: zh-hant
+scenario: "資安團隊需要一份紀錄，說明誰呼叫了哪個模型，以及誰修改了防護機制的設定。"
+question: "哪一項服務記錄這些 API 呼叫？"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "AWS CloudTrail 記錄帳戶中的 API 活動，包括 Bedrock API 呼叫。"
+  wrong:
+    a: "Macie 用來尋找敏感資料。"
+    b: "Polly 是文字轉語音服務。"
+    d: "JumpStart 提供模型。"

@@ -1,0 +1,19 @@
+id: az900-q-0045
+exam: az-900
+lang: id
+scenario: >
+  Tim data memiliki citra kontainer (container image) yang mengonversi file sekali semalam dan berjalan selama sekitar 20 menit. Mereka ingin menjalankannya di Azure tanpa mengelola virtual machine dan tanpa menyiapkan orkestrator seperti Kubernetes.
+question: >
+  Layanan mana yang paling sesuai?
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Kubernetes Service (AKS)" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Availability set dengan dua VM" }
+explanation:
+  correct: >
+    Azure Container Instances menjalankan kontainer sesuai permintaan tanpa mengelola server atau orkestrator. Layanan ini cocok untuk kontainer dan pekerjaan terisolasi yang sederhana, dan Anda membayar saat kontainer berjalan.
+  wrong:
+    b: AKS mengoordinasikan banyak kontainer di dalam sebuah kluster. Ini lebih dari yang dibutuhkan oleh satu pekerjaan ini.
+    c: Azure Virtual Desktop mengirimkan desktop dan aplikasi ke pengguna. Ini tidak menjalankan kontainer batch.
+    d: VM dalam availability set harus dikelola dan dibayar sepanjang hari.

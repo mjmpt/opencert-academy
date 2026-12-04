@@ -1,0 +1,16 @@
+id: dva-q-0042
+exam: dva-c02
+lang: pt-br
+scenario: "Um desenvolvedor encontra uma chave de API que foi confirmada em um repositório Git no ano passado e apagada em um commit posterior."
+question: "O que deve acontecer primeiro?"
+options:
+  - { id: a, text: "Rotacionar ou revogar a chave, porque ela continua no histórico do repositório" }
+  - { id: b, text: "Nada, já que um commit posterior a apagou" }
+  - { id: c, text: "Tornar o repositório privado" }
+  - { id: d, text: "Criptografar o repositório" }
+explanation:
+  correct: "Um segredo vazado deve ser tratado como comprometido e rotacionado; depois, ele deve ser movido para um armazenamento de segredos."
+  wrong:
+    b: "A chave ainda está no histórico e pode ter sido copiada."
+    c: "Não desfaz a exposição passada."
+    d: "Não revoga uma chave vazada."

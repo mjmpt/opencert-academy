@@ -1,0 +1,16 @@
+id: sc200-q-0020
+exam: sc-200
+lang: zh-hant
+scenario: "某個威脅情報平台必須自動將 STIX 指標推送至 Sentinel。"
+question: "哪種方法最合適？"
+options:
+  - { id: a, text: "在監看清單中手動輸入指標" }
+  - { id: b, text: "威脅情報上傳 API (Upload indicators API) 連接器" }
+  - { id: c, text: "Windows Security Events 連接器" }
+  - { id: d, text: "活頁簿" }
+explanation:
+  correct: "上傳 API 可讓威脅情報平台將諸如指標等 STIX 物件傳送至 Sentinel。"
+  wrong:
+    a: "屬於手動操作，且並非預期的指標存放區。"
+    c: "與此需求無關。"
+    d: "無法用於內嵌資料。"

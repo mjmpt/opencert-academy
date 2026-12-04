@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: ko
+scenario: "기업이 CRM을 위해 IaaS, PaaS, SaaS를 비교합니다."
+question: "관리 노력이 가장 적고 제어권도 가장 적은 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "온프레미스" }
+explanation:
+  correct: "SaaS는 고객 관리 노력이 가장 적고 유연성도 가장 낮습니다."
+  wrong:
+    a: "가장 높은 제어권과 가장 많은 노력이 필요합니다."
+    c: "중간 단계입니다."
+    d: "가장 많은 노력이 필요합니다."

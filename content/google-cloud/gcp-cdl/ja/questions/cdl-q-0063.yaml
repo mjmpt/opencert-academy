@@ -1,0 +1,16 @@
+id: cdl-q-0063
+exam: gcp-cdl
+lang: ja
+scenario: "ある銀行は、中核となる顧客データを自社のデータセンターに置かなければなりませんが、AlloyDB の性能を備えた、拡張可能で PostgreSQL 互換のデータベースを求めています。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "AlloyDB Omni" }
+  - { id: b, text: "BigQuery Omni" }
+  - { id: c, text: "Firestore" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "AlloyDB Omni は、AlloyDB の PostgreSQL 互換のエディションで、規制上の理由からオンプレミスを含め、どこでも実行できます。"
+  wrong:
+    b: "BigQuery Omni は、AWS と Azure のストレージにあるデータを分析するものであり、業務用のデータベースではありません。"
+    c: "Google Cloud の NoSQL ドキュメントデータベースです。"
+    d: "オブジェクトストレージであり、リレーショナルデータベースではありません。"

@@ -1,0 +1,19 @@
+id: az900-q-0030
+exam: az-900
+lang: id
+scenario: >
+  Sebelum menandatangani kontrak, seorang manajer proyek memerlukan perkiraan biaya bulanan untuk dua VM, akun penyimpanan, dan lalu lintas keluar di West Europe. Belum ada yang disebarkan (deployed).
+question: >
+  Alat mana yang harus digunakan oleh manajer proyek tersebut?
+options:
+  - { id: a, text: "Kalkulator harga Azure (pricing calculator)" }
+  - { id: b, text: "Analisis biaya di Microsoft Cost Management" }
+  - { id: c, text: "Anggaran (budget) dengan peringatan (alerts)" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: >
+    Kalkulator harga memperkirakan biaya sumber daya sebelum disebarkan, menggunakan region, tier, dan penggunaan yang Anda masukkan.
+  wrong:
+    b: Analisis biaya menunjukkan pengeluaran pada sumber daya yang sudah ada. Tanpa adanya sumber daya yang disebarkan, tidak ada yang dapat dianalisis.
+    c: Anggaran memberi peringatan tentang pengeluaran aktual atau perkiraan dari sumber daya yang disebarkan; ini tidak memperkirakan suatu desain.
+    d: Advisor memberikan rekomendasi tentang sumber daya yang sudah Anda jalankan.

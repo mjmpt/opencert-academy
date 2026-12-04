@@ -1,0 +1,16 @@
+id: az900-q-0006
+exam: az-900
+lang: it
+scenario: "Un sito di vendita di biglietti è eseguito su quattro Web server identici. Quando vengono messi in vendita i biglietti per un concerto, il traffico aumenta di dieci volte per due ore. Il team vuole più server durante il picco e meno dopo."
+question: "Come viene chiamato questo tipo di scalabilità?"
+options:
+  - { id: a, text: "Scaling up, aumentando la CPU e la memoria di ciascun server" }
+  - { id: b, text: "Scaling out, aggiungendo ulteriori istanze di server" }
+  - { id: c, text: "Geo-replication, copiando il sito in un'altra area geografica" }
+  - { id: d, text: "High availability, inserendo i server in zone di disponibilità" }
+explanation:
+  correct: "L'aggiunta o la rimozione di istanze per adattarsi alla domanda è la scalabilità orizzontale, chiamata anche scaling out e in. È uno dei vantaggi di scalabilità del cloud."
+  wrong:
+    a: Lo scaling up (scalabilità verticale) modifica le dimensioni di ciascun server, non il numero di server.
+    c: La copia in un'altra area riguarda la resilienza e la latenza, non la gestione di un picco di due ore.
+    d: Le zone di disponibilità proteggono dai guasti del datacenter. Non aggiungono capacità durante un picco.

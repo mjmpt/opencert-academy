@@ -1,0 +1,17 @@
+id: clf-q-0067
+exam: clf-c02
+lang: ar
+scenario: "تتوقع شركة تجزئة حركة مرور كثيفة في أيام التخفيضات وتريد حماية ضد هجمات DDoS الكبيرة، والوصول إلى فريق استجابة من AWS أثناء الهجوم، وحماية من رسوم التوسع الناتجة عن الهجوم."
+question: "ما الذي يجب عليها استخدامه؟"
+options:
+  - { id: a, text: "Shield Standard فقط" }
+  - { id: b, text: "AWS WAF وحدها" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+answer: [d]
+explanation:
+  correct: "Shield Advanced هي الفئة المدفوعة التي تضيف حماية معززة ضد DDoS، والوصول إلى فريق Shield Response Team، وحماية من التكاليف."
+  wrong:
+    a: "Shield Standard تلقائية لكنها تفتقر إلى فريق الاستجابة وحماية التكاليف."
+    b: "تصفي WAF الطلبات ولا توفر فريق استجابة لـ DDoS أو حماية للتكاليف."
+    c: "تكتشف GuardDuty التهديدات ولا تتصدى لهجمات DDoS."

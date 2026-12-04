@@ -1,0 +1,31 @@
+id: cbr-q-0036
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An accounts payable clerk gets a call in the CFO's voice asking for an urgent transfer to a new supplier account. The CFO is on a flight."
+question: "What is the best control against this attack?"
+options:
+  - { id: a, text: "Check the email for spelling errors" }
+  - { id: b, text: "Block all calls from abroad" }
+  - { id: c, text: "Verify the request through a separate known channel before paying" }
+  - { id: d, text: "Rely on the caller ID" }
+answer: [c]
+explanation:
+  correct: "Voice cloning makes calls convincing. Out-of-band verification on a known number is the reliable control."
+  wrong:
+    a: "The request came by voice, and AI-made content rarely has errors."
+    b: "Attackers can call from anywhere."
+    d: "Caller ID can be spoofed."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["social engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

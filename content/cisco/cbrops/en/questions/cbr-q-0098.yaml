@@ -1,0 +1,31 @@
+id: cbr-q-0098
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A leaked file holds patient names with diagnoses and treatment dates from a clinic."
+question: "Which category of protected data is this?"
+options:
+  - { id: a, text: "Intellectual property" }
+  - { id: b, text: "Protected health information (PHI)" }
+  - { id: c, text: "Personal security information only" }
+  - { id: d, text: "Public data" }
+answer: [b]
+explanation:
+  correct: "Health information linked to identifiable patients and held by a provider is PHI."
+  wrong:
+    a: "It is not a creation of the organization."
+    c: "No credentials or account numbers are included."
+    d: "Health records are sensitive."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/protected_health_information
+    title: "Protected health information (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["health"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

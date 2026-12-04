@@ -1,0 +1,16 @@
+id: ccsp-q-0057
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家贷款机构使用机器学习模型审批贷款。监管机构要求向被拒申请人说明拒绝的主要原因。"
+question: "该设计必须支持哪项 AI 属性？"
+options:
+  - { id: a, text: "弹性" }
+  - { id: b, text: "低延迟" }
+  - { id: c, text: "多租户" }
+  - { id: d, text: "可解释性" }
+explanation:
+  correct: "可解释和可说明的 AI 是 NIST AI RMF 中的可信特征之一。"
+  wrong:
+    a: "属于云计算属性，而非 AI 属性。"
+    b: "属于性能指标，而非决策依据说明。"
+    c: "与此无关。"

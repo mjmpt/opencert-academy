@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: ko
+scenario: "VM이 다른 VM의 포트 443에 연결하지 못하고 있으며, 관리자는 어떤 NSG 규칙이 이를 차단하는지 알고 싶어 합니다."
+question: "이 질문에 직접 답하는 도구는 무엇입니까?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "비용 분석" }
+  - { id: c, text: "활동 로그" }
+  - { id: d, text: "Network Watcher의 IP 흐름 확인" }
+explanation:
+  correct: "IP 흐름 확인은 패킷이 허용되었는지 거부되었는지 검사하고, 그 원인이 된 규칙의 이름을 알려 줍니다."
+  wrong:
+    a: "권장 사항을 제공하는 도구입니다."
+    b: "비용을 분석하는 도구입니다."
+    c: "제어 평면 이벤트를 기록하는 로그입니다."

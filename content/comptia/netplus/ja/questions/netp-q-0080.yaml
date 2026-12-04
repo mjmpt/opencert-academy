@@ -1,0 +1,16 @@
+id: netp-q-0080
+exam: netplus
+lang: ja
+scenario: "ユーザーデバイスにソフトウェアをインストールせずに、2 つのオフィスをインターネット経由で暗号化して常時接続する必要があります。"
+question: "この要件に適したソリューションはどれですか。"
+options:
+  - { id: a, text: "クライアント・サイト間 SSL VPN" }
+  - { id: b, text: "サイト間 IPsec VPN" }
+  - { id: c, text: "各 PC への RDP" }
+  - { id: d, text: "Telnet トンネル" }
+explanation:
+  correct: "サイト間 VPN はゲートウェイを介してネットワーク同士を接続するため、ユーザー側にクライアントソフトは不要です。"
+  wrong:
+    a: "ユーザーデバイスごとに構成します。"
+    c: "ネットワーク間の接続ではありません。"
+    d: "安全ではなく、VPN ではありません。"

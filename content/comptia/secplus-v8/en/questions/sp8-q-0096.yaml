@@ -1,0 +1,31 @@
+id: sp8-q-0096
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company sells old laptops with SSDs that held confidential data. It wants protection against laboratory recovery while reusing the drives."
+question: "Which sanitization level fits?"
+options:
+  - { id: a, text: "Clear" }
+  - { id: b, text: "Destroy" }
+  - { id: c, text: "Purge, for example cryptographic erase" }
+  - { id: d, text: "Deleting files and emptying the recycle bin" }
+answer: [c]
+explanation:
+  correct: "Purge protects against laboratory recovery while the media can still be reused."
+  wrong:
+    a: "Clear protects only against simple recovery."
+    b: "Destruction prevents reuse."
+    d: "Deleted data is easy to recover."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-25
+    expect: ["sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

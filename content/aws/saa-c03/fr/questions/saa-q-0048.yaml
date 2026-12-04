@@ -1,0 +1,16 @@
+id: saa-q-0048
+exam: saa-c03
+lang: fr
+scenario: "Une politique IAM autorise s3:DeleteObject, mais une SCP sur le compte le refuse."
+question: "Quel est le résultat pour un utilisateur de ce compte ?"
+options:
+  - { id: a, text: "Autorisé, car la politique IAM l'autorise" }
+  - { id: b, text: "Autorisé uniquement pour l'utilisateur racine" }
+  - { id: c, text: "Cela dépend de la Région du compartiment" }
+  - { id: d, text: "Refusé" }
+explanation:
+  correct: "Un refus explicite, y compris dans une SCP, prévaut sur les autorisations."
+  wrong:
+    a: "Les SCP définissent les autorisations maximales."
+    b: "Les SCP restreignent également l'utilisateur racine du compte membre."
+    c: "Sans pertinence."

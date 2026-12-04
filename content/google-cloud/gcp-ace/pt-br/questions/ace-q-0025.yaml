@@ -1,0 +1,16 @@
+id: ace-q-0025
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma equipe quer mandar 10% dos usuários para uma nova revisão do Cloud Run e reverter na hora se os erros subirem."
+question: "Como isso deve ser feito?"
+options:
+  - { id: a, text: "Implantar um novo serviço com outra URL" }
+  - { id: b, text: "Aumentar o mínimo de instâncias" }
+  - { id: c, text: "Excluir a revisão antiga" }
+  - { id: d, text: "Dividir o tráfego entre revisões, 90% para a atual e 10% para a nova" }
+explanation:
+  correct: "A divisão de tráfego do Cloud Run envia porcentagens para as revisões; reverter significa mover o tráfego de volta."
+  wrong:
+    a: "Divide os clientes, não o tráfego."
+    b: "Não é um controle de tráfego."
+    c: "Impede a reversão."

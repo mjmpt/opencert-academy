@@ -1,0 +1,31 @@
+id: a85-q-0025
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A gigabit copper link keeps negotiating at 100 Mbps."
+question: "What should be suspected first?"
+options:
+  - { id: a, text: "A wrong VLAN" }
+  - { id: b, text: "A damaged cable pair" }
+  - { id: c, text: "DHCP exhaustion" }
+  - { id: d, text: "RADIUS failure" }
+answer: [b]
+explanation:
+  correct: "Gigabit Ethernet uses all four pairs; a broken pair often forces 100 Mbps."
+  wrong:
+    a: "VLANs do not affect speed."
+    c: "Unrelated to link speed."
+    d: "Unrelated to link speed."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3"
+    checked: 2026-11-22
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

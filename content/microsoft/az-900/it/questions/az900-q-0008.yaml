@@ -1,0 +1,16 @@
+id: az900-q-0008
+exam: az-900
+lang: it
+scenario: "Un team di ricerca universitario realizza un progetto a breve termine con una VM, un account di archiviazione e una rete virtuale. Alla fine della sovvenzione, l'ufficio IT vuole rimuovere ogni risorsa del progetto in un unico passaggio, senza toccare altri progetti."
+question: "Come dovrebbe organizzare il team le risorse fin dall'inizio?"
+options:
+  - { id: a, text: "Inserire tutte le risorse del progetto in un unico resource group, quindi eliminare il resource group" }
+  - { id: b, text: "Inserire le risorse nella stessa area, quindi eliminare l'area" }
+  - { id: c, text: "Applicare lo stesso tag alle risorse, quindi eliminare il tag" }
+  - { id: d, text: "Creare un management group per il progetto, quindi eliminare il management group" }
+explanation:
+  correct: "Un resource group contiene risorse che condividono un ciclo di vita. L'eliminazione di un resource group elimina tutte le risorse al suo interno."
+  wrong:
+    b: Non è possibile eliminare un'area di Azure e le risorse di altri clienti la condividono.
+    c: L'eliminazione di un tag rimuove solo l'etichetta. Le risorse rimangono.
+    d: I management group contengono sottoscrizioni, non singole risorse, e l'eliminazione di uno di essi non elimina le risorse.

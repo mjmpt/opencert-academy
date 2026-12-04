@@ -1,0 +1,16 @@
+id: sc900-q-0051
+exam: sc-900
+lang: it
+scenario: "Gli amministratori devono attivare il ruolo Global Administrator solo quando serve, con approvazione e per un periodo limitato."
+question: "Quale funzione è adatta?"
+options:
+  - { id: a, text: "Privileged Identity Management" }
+  - { id: b, text: "Reimpostazione self-service della password" }
+  - { id: c, text: "Solo pacchetti di accesso" }
+  - { id: d, text: "Microsoft Secure Score" }
+explanation:
+  correct: "PIM offre l'attivazione dei ruoli just-in-time, approvata e limitata nel tempo."
+  wrong:
+    b: "Reimpostazione delle password."
+    c: "Per insiemi di risorse."
+    d: "Misurazione della postura di sicurezza."

@@ -1,0 +1,31 @@
+id: az104-q-0037
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An App Service app must connect to a database that has only a private IP in a VNet."
+question: "Which feature allows outbound access from the app into the VNet?"
+options:
+  - { id: a, text: "Private endpoint on the app" }
+  - { id: b, text: "VNet integration" }
+  - { id: c, text: "Access restrictions" }
+  - { id: d, text: "Deployment slots" }
+answer: [b]
+explanation:
+  correct: "VNet integration lets the app make outbound calls into a virtual network."
+  wrong:
+    a: "Private endpoints are for inbound access to the app."
+    c: "Filter inbound traffic."
+    d: "For releases."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/networking-features
+    title: "App Service networking features (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

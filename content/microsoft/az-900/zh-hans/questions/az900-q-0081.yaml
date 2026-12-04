@@ -1,0 +1,16 @@
+id: az900-q-0081
+exam: az-900
+lang: zh-hans
+scenario: "Web 应用程序自动替换故障实例并向团队发送警报，无需人工干预。"
+question: "这体现了可管理性的哪一部分？"
+options:
+  - { id: a, text: "通过门户在云中进行管理" }
+  - { id: b, text: "通过策略进行治理" }
+  - { id: c, text: "基于消耗的定价" }
+  - { id: d, text: "云的管理：自动监控和自我修复" }
+explanation:
+  correct: "云的管理包括自动扩展、替换故障资源以及对指标发出警报。"
+  wrong:
+    a: "手动使用工具。"
+    b: "关于合规性。"
+    c: "关于成本。"

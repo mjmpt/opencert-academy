@@ -1,0 +1,31 @@
+id: cbr-q-0022
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rule alerts when a user's outbound bytes in a 15-minute window exceed the 30-day average by three standard deviations."
+question: "What kind of detection is this?"
+options:
+  - { id: a, text: "Signature-based" }
+  - { id: b, text: "Rule-based ACL" }
+  - { id: c, text: "Statistical anomaly detection" }
+  - { id: d, text: "Reputation-based" }
+answer: [c]
+explanation:
+  correct: "Comparing current values with a statistical baseline in a sliding window is statistical anomaly detection."
+  wrong:
+    a: "No known pattern is matched."
+    b: "ACLs allow or deny traffic; they do not compare baselines."
+    d: "No reputation list is used."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["false positive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

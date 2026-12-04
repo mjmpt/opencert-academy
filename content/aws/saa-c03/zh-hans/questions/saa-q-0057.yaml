@@ -1,0 +1,16 @@
+id: saa-q-0057
+exam: saa-c03
+lang: zh-hans
+scenario: "生产环境 RDS 数据库在所属可用区发生故障时必须能够自动执行故障转移。"
+question: "应当启用哪项功能？"
+options:
+  - { id: a, text: "Multi-AZ 部署" }
+  - { id: b, text: "位于同一 AZ 的只读副本" }
+  - { id: c, text: "更大的实例规格" }
+  - { id: d, text: "仅使用手动快照" }
+explanation:
+  correct: "Multi-AZ 在另一个 AZ 中保留备用实例并支持自动故障转移。"
+  wrong:
+    b: "位于同一个故障域。"
+    c: "不提供弹性容错能力。"
+    d: "恢复速度慢。"

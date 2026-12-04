@@ -1,0 +1,16 @@
+id: netp-q-0011
+exam: netplus
+lang: de
+scenario: "Ein Unternehmen mietet virtuelle Maschinen und verwaltet deren Betriebssysteme, während der Anbieter Hardware und Virtualisierung verwaltet."
+question: "Um welches Cloud-Servicemodell handelt es sich?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-Premises" }
+explanation:
+  correct: "Bei IaaS verwaltet der Kunde das Betriebssystem und alles darüber auf der Infrastruktur des Anbieters."
+  wrong:
+    a: "Der Anbieter verwaltet auch die Anwendung."
+    c: "Der Anbieter verwaltet das Betriebssystem und die Laufzeitumgebung."
+    d: "Kein Cloud-Modell."

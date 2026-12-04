@@ -1,0 +1,20 @@
+id: az900-q-0011
+exam: az-900
+lang: zh-hans
+scenario: >
+  一个新闻网站将其 API 运行在负载均衡器后面的相同 Windows 虚拟机上。
+  在突发新闻期间，虚拟机上的 CPU 达到 90%。团队希望 Azure 在 CPU 高时自动添加虚拟机并在其下降时删除它们。
+question: >
+  团队应使用哪个选项？
+options:
+  - { id: a, text: "可用性集" }
+  - { id: b, text: "Azure Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "为每个现有虚拟机选择更大的虚拟机大小" }
+explanation:
+  correct: >
+    虚拟机规模集管理一组负载均衡的虚拟机，并可以根据需求或计划自动增加或减少实例数量。
+  wrong:
+    a: 可用性集跨故障域和更新域分发虚拟机，但它不会添加或删除虚拟机。
+    c: Azure Virtual Desktop 向用户交付桌面和应用。它不会缩放 API 层。
+    d: 调整大小会使每个虚拟机变大。它不会添加实例，并且需要重新启动。

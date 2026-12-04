@@ -1,0 +1,16 @@
+id: ccna-q-0059
+exam: ccna-v2
+lang: ja
+scenario: "インターフェイスがダウンしたとき、スイッチは直ちに監視サーバに通知しなければならず、サーバはその通知を確認応答しなければなりません。"
+question: "どの SNMP のメッセージが適していますか。"
+options:
+  - { id: a, text: "Get" }
+  - { id: b, text: "Set" }
+  - { id: c, text: "Trap" }
+  - { id: d, text: "Inform" }
+explanation:
+  correct: "Inform は、マネージャによって確認応答され、確認されなければ再送されます。"
+  wrong:
+    a: "Get はマネージャからの要求です。"
+    b: "Set は値を変更します。"
+    c: "Trap は確認応答されません。"

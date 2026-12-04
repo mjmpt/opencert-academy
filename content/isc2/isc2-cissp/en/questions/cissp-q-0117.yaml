@@ -1,0 +1,31 @@
+id: cissp-q-0117
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to find vulnerable open source libraries in its applications."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "Software composition analysis" }
+  - { id: c, text: "A packet sniffer" }
+  - { id: d, text: "A honeypot" }
+answer: [b]
+explanation:
+  correct: "SCA identifies third-party components and their known vulnerabilities."
+  wrong:
+    a: "Tests running apps from outside."
+    c: "Captures traffic."
+    d: "Decoy system."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/software_composition_analysis
+    title: "Software composition analysis (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["composition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

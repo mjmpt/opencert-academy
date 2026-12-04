@@ -1,0 +1,31 @@
+id: netp-q-0011
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company rents virtual machines and manages their operating systems, while the provider manages hardware and virtualization."
+question: "Which cloud service model is this?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-premises" }
+answer: [b]
+explanation:
+  correct: "In IaaS the customer manages the OS and above on provider infrastructure."
+  wrong:
+    a: "Provider manages the application too."
+    c: "Provider manages the OS and runtime."
+    d: "Not a cloud model."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cloud_computing
+    title: "Cloud computing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

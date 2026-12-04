@@ -1,0 +1,31 @@
+id: pca-q-0022
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company adopts a policy that new systems use managed or serverless services unless a requirement justifies otherwise."
+question: "What is this approach called?"
+options:
+  - { id: a, text: "Cloud-first design" }
+  - { id: b, text: "Lift and shift" }
+  - { id: c, text: "Retain" }
+  - { id: d, text: "Big-bang migration" }
+answer: [a]
+explanation:
+  correct: "Cloud-first makes the cloud-native option the default with justified exceptions."
+  wrong:
+    b: "Moving as-is."
+    c: "Keep on-premises."
+    d: "A cutover pattern."
+sources:
+  - url: https://cloud.google.com/architecture/framework
+    title: "Google Cloud Well-Architected Framework"
+    checked: 2026-11-24
+    expect: ["well-architected framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

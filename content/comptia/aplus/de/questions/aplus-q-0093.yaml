@@ -1,0 +1,16 @@
+id: aplus-q-0093
+exam: aplus
+lang: de
+scenario: "Ein Techniker muss bestätigen, dass ein PC im UEFI-Modus mit aktiviertem Secure Boot startet."
+question: "Welches Tool zeigt dies schnell an?"
+options:
+  - { id: a, text: "Task-Manager Registerkarte Prozesse" }
+  - { id: b, text: "Datenträgerbereinigung" }
+  - { id: c, text: "Systeminformationen (msinfo32)" }
+  - { id: d, text: "Ressourcenmonitor" }
+explanation:
+  correct: "msinfo32 listet den BIOS-Modus und den Status von Secure Boot auf."
+  wrong:
+    a: "Zeigt Apps an."
+    b: "Gibt Speicherplatz frei."
+    d: "Zeigt die Ressourcennutzung an."

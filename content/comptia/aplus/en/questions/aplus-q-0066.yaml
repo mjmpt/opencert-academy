@@ -1,0 +1,31 @@
+id: aplus-q-0066
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician's theory was wrong and no other theory fits within their skills."
+question: "What should they do?"
+options:
+  - { id: a, text: "Escalate with notes on what was tested" }
+  - { id: b, text: "Replace random parts" }
+  - { id: c, text: "Close the ticket" }
+  - { id: d, text: "Tell the user it cannot be fixed" }
+answer: [a]
+explanation:
+  correct: "Escalation passes the problem on with evidence."
+  wrong:
+    b: "Wasteful and risky."
+    c: "Problem not solved."
+    d: "Premature."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/eventlog/event-logging
+    title: "Event Logging (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["event logging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

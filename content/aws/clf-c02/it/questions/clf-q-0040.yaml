@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: it
+scenario: "Un team IT vuole un unico punto in cui definire pianificazioni e conservazione dei backup per volumi EBS, database RDS e file system EFS in tutti i propri account."
+question: "Quale servizio dovrebbe usare?"
+options:
+  - { id: a, text: "Regole di ciclo di vita di S3" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backup centralizza e automatizza i backup di molti servizi AWS, con piani di backup e regole di conservazione."
+  wrong:
+    a: "Le regole di ciclo di vita spostano o fanno scadere gli oggetti S3; non effettuano il backup di EBS o RDS."
+    b: "Storage Gateway collega i sistemi on-premises allo storage cloud."
+    d: "Config registra le configurazioni; non esegue backup."

@@ -1,0 +1,16 @@
+id: clf-q-0051
+exam: clf-c02
+lang: zh-hans
+scenario: "资源已标有 `department=marketing` 或 `department=sales`，但 Cost Explorer 无法按部门对成本进行分组。"
+question: "最有可能遗漏了哪一步？"
+options:
+  - { id: a, text: "标签必须全部使用大写字母书写" }
+  - { id: b, text: "必须在 Billing 控制台中将该标签键激活为成本分配标签" }
+  - { id: c, text: "每个部门都需要拥有自己的 AWS 区域" }
+  - { id: d, text: "公司必须先购买 Savings Plan" }
+explanation:
+  correct: "用户定义的标签只有在 Billing and Cost Management 控制台中激活为成本分配标签后，才会出现在成本报告中。"
+  wrong:
+    a: "标签的大小写不会控制标签是否出现在账单中。"
+    c: "按部门拆分成本不需要使用不同的区域。"
+    d: "Savings Plans 与标签报告无关。"

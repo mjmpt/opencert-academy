@@ -1,0 +1,16 @@
+id: netp-q-0087
+exam: netplus
+lang: pt-br
+scenario: "Clientes de um café se conectam a um ponto de acesso com o SSID do café, que foi montado por um atacante."
+question: "Que ataque é este?"
+options:
+  - { id: a, text: "Servidor DHCP falso" }
+  - { id: b, text: "Tailgating" }
+  - { id: c, text: "Smishing" }
+  - { id: d, text: "Evil twin" }
+explanation:
+  correct: "Um evil twin se passa por um SSID legítimo para interceptar o tráfego."
+  wrong:
+    a: "Outro ataque."
+    b: "Ataque físico."
+    c: "Phishing por SMS."

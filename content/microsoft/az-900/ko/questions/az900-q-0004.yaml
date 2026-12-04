@@ -1,0 +1,16 @@
+id: az900-q-0004
+exam: az-900
+lang: ko
+scenario: ".NET으로 작성된 고객 포털을 게시하고자 하는 마케팅 대행사의 개발자들은 운영 체제를 직접 설치, 패치 또는 백업하고 싶지 않습니다."
+question: "이 요구 사항에 맞는 서비스 유형은 무엇입니까?"
+options:
+  - { id: a, text: "Windows 가상 머신을 사용하는 IaaS(Infrastructure as a Service)" }
+  - { id: b, text: "Azure App Service를 사용하는 PaaS(Platform as a Service)" }
+  - { id: c, text: "대행사 사무실의 서버에서의 온프레미스 호스팅" }
+  - { id: d, text: "Azure Virtual Desktop을 사용하는 IaaS(Infrastructure as a Service)" }
+explanation:
+  correct: "PaaS는 사용자를 위해 운영 체제와 런타임을 실행합니다. Azure App Service는 고객이 기본 OS를 관리하지 않고도 웹 앱을 호스팅합니다."
+  wrong:
+    a: "가상 머신은 IaaS이므로 개발자가 운영 체제를 직접 설치하고 패치해야 합니다."
+    c: "온프레미스 호스팅은 OS를 포함한 모든 계층을 대행사에 남깁니다."
+    d: "Azure Virtual Desktop은 사용자에게 데스크톱을 제공합니다. 웹 앱을 호스팅하는 방법이 아닙니다."

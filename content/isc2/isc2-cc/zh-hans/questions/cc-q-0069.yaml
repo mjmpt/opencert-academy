@@ -1,0 +1,16 @@
+id: cc-q-0069
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司同时使用 MFA、加密、安全培训和门锁来保护客户数据。"
+question: "这体现了哪项原则？"
+options:
+  - { id: a, text: "职责分离" }
+  - { id: b, text: "纵深防御" }
+  - { id: c, text: "按需知密" }
+  - { id: d, text: "不可否认性" }
+explanation:
+  correct: "将多种不同的控制措施分层部署即为纵深防御。"
+  wrong:
+    a: "职责分离涉及拆分关键任务。"
+    c: "按需知密涉及限制对信息的访问范围。"
+    d: "不可否认性涉及证明行为的发生。"

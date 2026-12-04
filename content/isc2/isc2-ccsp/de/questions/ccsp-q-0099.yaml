@@ -1,0 +1,16 @@
+id: ccsp-q-0099
+exam: isc2-ccsp
+lang: de
+scenario: "Ein neuer DR-Plan braucht seinen ersten Test. Das Unternehmen möchte kein Risiko für die Produktion eingehen und zugleich prüfen, ob die Beteiligten ihre Rollen kennen."
+question: "Welcher Test passt dazu?"
+options:
+  - { id: a, text: "Vollständiger Unterbrechungstest" }
+  - { id: b, text: "Paralleltest" }
+  - { id: c, text: "Tabletop-Übung" }
+  - { id: d, text: "Kein Test bis zu einem echten Vorfall" }
+explanation:
+  correct: "Tabletop-Übungen gehen den Plan mit den Teilnehmenden durch und haben keine Auswirkung auf Systeme."
+  wrong:
+    a: "Höchstes Risiko für die Produktion."
+    b: "Betreibt Systeme, höherer Aufwand und höheres Risiko."
+    d: "Lässt den Plan unbewiesen."

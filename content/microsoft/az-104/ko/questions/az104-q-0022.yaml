@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: ko
+scenario: "Blob은 마지막 수정 후 30일이 지나면 Cool로, 180일이 지나면 Archive로 이동하고, 7년 후에는 삭제되어야 합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "저장된 액세스 정책" }
+  - { id: b, text: "개체 복제" }
+  - { id: c, text: "수명 주기 관리 정책" }
+  - { id: d, text: "리소스 잠금" }
+explanation:
+  correct: "수명 주기 관리 규칙은 기간에 따라 Blob을 계층 간에 이동하고 삭제합니다."
+  wrong:
+    a: "SAS를 제어합니다."
+    b: "Blob을 복사합니다."
+    d: "변경을 방지합니다."

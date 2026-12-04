@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: zh-hant
+scenario: "Azure 檔案共用的使用者希望透過 Windows 的「舊版本」，還原文件昨天的版本。"
+question: "必須先設定什麼？"
+options:
+  - { id: a, text: "Blob 版本控制" }
+  - { id: b, text: "生命週期管理" }
+  - { id: c, text: "SAS 權杖" }
+  - { id: d, text: "Azure 檔案共用的共用快照" }
+explanation:
+  correct: "共用快照提供時間點的唯讀副本，使用者可以透過「舊版本」瀏覽。"
+  wrong:
+    a: "適用於 Blob。"
+    b: "會移動或刪除資料。"
+    c: "用於存取控制。"

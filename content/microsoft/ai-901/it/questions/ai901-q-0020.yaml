@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: it
+scenario: "Un agente deve rispondere alle domande partendo da un insieme di documenti PDF sulle garanzie."
+question: "Quale strumento integrato è adatto?"
+options:
+  - { id: a, text: "Solo l'interprete di codice" }
+  - { id: b, text: "Sintesi vocale" }
+  - { id: c, text: "Generazione di immagini" }
+  - { id: d, text: "Ricerca nei file sui documenti caricati" }
+explanation:
+  correct: "La ricerca nei file permette all'agente di recuperare i passaggi pertinenti dai documenti caricati per basare le sue risposte su di essi."
+  wrong:
+    a: "Esegue codice, non la ricerca nei documenti."
+    b: "Produce audio."
+    c: "Crea immagini."

@@ -1,0 +1,16 @@
+id: aplus-q-0081
+exam: aplus
+lang: de
+scenario: "Druckaufträge stecken in einer Windows-Warteschlange fest und können nicht gelöscht werden."
+question: "Was sollte der Techniker tun?"
+options:
+  - { id: a, text: "Den Dienst Druckwarteschlange (Print Spooler) anhalten, den Spool-Ordner leeren und den Dienst starten" }
+  - { id: b, text: "Windows neu installieren" }
+  - { id: c, text: "Den Drucker austauschen" }
+  - { id: d, text: "Den Papiertyp ändern" }
+explanation:
+  correct: "Das Neustarten der Warteschlange entfernt hängende Aufträge."
+  wrong:
+    b: "Zu drastisch."
+    c: "Nicht angezeigt."
+    d: "Steht in keinem Zusammenhang."

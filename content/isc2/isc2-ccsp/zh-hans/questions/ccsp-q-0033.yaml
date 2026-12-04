@@ -1,0 +1,16 @@
+id: ccsp-q-0033
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一台遭入侵的 VM 属于一个每隔数小时便会替换实例的自动扩缩容组。"
+question: "响应人员首先应当做什么？"
+options:
+  - { id: a, text: "终止该实例" }
+  - { id: b, text: "重启该实例" }
+  - { id: c, text: "等待下一次缩容" }
+  - { id: d, text: "隔离该实例，暂停该组的扩缩容，然后采集内存和磁盘" }
+explanation:
+  correct: "必须在自动化操作或关机销毁证据之前保留证据。"
+  wrong:
+    a: "会销毁易失性证据。"
+    b: "会丢失内存中的数据。"
+    c: "证据将会消失。"

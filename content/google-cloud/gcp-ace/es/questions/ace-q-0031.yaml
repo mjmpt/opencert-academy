@@ -1,0 +1,16 @@
+id: ace-q-0031
+exam: gcp-ace
+lang: es
+scenario: "La subred de un clúster de GKE se está quedando sin direcciones IP."
+question: "¿Qué se puede hacer sin interrupción?"
+options:
+  - { id: a, text: "Reducir y volver a crear la subred" }
+  - { id: b, text: "Borrar la VPC" }
+  - { id: c, text: "Ampliar el rango de IP de la subred" }
+  - { id: d, text: "Pasar la VPC a modo automático" }
+explanation:
+  correct: "El rango principal de una subred se puede ampliar en el lugar; no se puede reducir."
+  wrong:
+    a: "No se admite la reducción."
+    b: "Destruye todo."
+    d: "No añade direcciones a esta subred."

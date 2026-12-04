@@ -1,0 +1,16 @@
+id: aplus-q-0096
+exam: aplus
+lang: de
+scenario: "Ein älteres Gerät fordert den Techniker auf, SMB 1.0 in den Windows-Features zu aktivieren, damit Scans gespeichert werden können."
+question: "Wie sollten Sie am besten reagieren?"
+options:
+  - { id: a, text: "SMB 1.0 auf allen PCs aktivieren" }
+  - { id: b, text: "Das Gerät aktualisieren oder ersetzen, sodass es eine aktuelle SMB-Version unterstützt" }
+  - { id: c, text: "Die Firewall deaktivieren" }
+  - { id: d, text: "Den Ordner für „Jeder“ freigeben" }
+explanation:
+  correct: "SMB 1.0 ist veraltet und unsicher."
+  wrong:
+    a: "Unsicheres Protokoll."
+    c: "Unzusammenhängend und riskant."
+    d: "Erhöht das Risiko."

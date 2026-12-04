@@ -1,0 +1,16 @@
+id: az900-q-0138
+exam: az-900
+lang: de
+scenario: "Ein Manager fragt, warum die Tiefenverteidigung (Defense in depth) mehrere Schichten verwendet."
+question: "Was ist der Hauptzweck?"
+options:
+  - { id: a, text: "Die Rechnung zu senken" }
+  - { id: b, text: "Identitätskontrollen zu ersetzen" }
+  - { id: c, text: "Eine Firewall ausreichen zu lassen" }
+  - { id: d, text: "Einen Angreifer zu verlangsamen oder aufzuhalten, falls eine Schicht versagt" }
+explanation:
+  correct: "Jede Schicht schuetzt die naechste, sodass ein einzelner Ausfall die Daten nicht preisgibt."
+  wrong:
+    a: "Nicht das Ziel."
+    b: "Identität ist eine der Schichten."
+    c: "Das Gegenteil."

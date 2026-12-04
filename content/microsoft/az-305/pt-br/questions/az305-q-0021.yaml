@@ -1,0 +1,16 @@
+id: az305-q-0021
+exam: az-305
+lang: pt-br
+scenario: "Um aplicativo global armazena documentos JSON de catálogo de produtos e precisa de leituras com latência de um dígito em milissegundos em várias regiões."
+question: "Qual armazenamento de dados atende?"
+options:
+  - { id: a, text: "Azure Cosmos DB com várias regiões" }
+  - { id: b, text: "Azure SQL Database em uma única região" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+explanation:
+  correct: "O Cosmos DB é um banco NoSQL distribuído globalmente, com leituras e gravações de baixa latência em qualquer região que você adicionar."
+  wrong:
+    b: "Não foi feito para leituras de documentos com baixa latência em várias regiões."
+    c: "Compartilhamentos de arquivos."
+    d: "Mensageria."

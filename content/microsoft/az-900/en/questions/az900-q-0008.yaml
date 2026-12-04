@@ -1,0 +1,41 @@
+id: az900-q-0008
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A university research team builds a short project with a VM, a storage account
+  and a virtual network. When the grant ends, the IT office wants to remove every
+  resource of the project in one step, without touching other projects.
+question: >
+  How should the team organize the resources from the start?
+options:
+  - { id: a, text: "Put all project resources in one resource group, then delete the resource group" }
+  - { id: b, text: "Put the resources in the same region, then delete the region" }
+  - { id: c, text: "Apply the same tag to the resources, then delete the tag" }
+  - { id: d, text: "Create a management group for the project, then delete the management group" }
+answer: [a]
+explanation:
+  correct: >
+    A resource group holds resources that share a lifecycle. Deleting a resource
+    group deletes all the resources inside it.
+  wrong:
+    b: You cannot delete an Azure region, and other customers' resources share it.
+    c: Deleting a tag removes the label only. The resources stay.
+    d: Management groups hold subscriptions, not individual resources, and deleting one does not delete resources.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: What is Azure Resource Manager? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["resource group"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

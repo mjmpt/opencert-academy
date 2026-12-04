@@ -1,0 +1,16 @@
+id: saa-q-0032
+exam: saa-c03
+lang: ja
+scenario: "あるマルチプレイヤーゲームはUDPを使用し、2つのリージョンで稼働しています。プレイヤーは固定IPアドレスと、正常なリージョンへの自動フェイルオーバーを必要としています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53シンプルルーティング" }
+  - { id: d, text: "VPCピアリング" }
+explanation:
+  correct: "Global Acceleratorは固定のエニーキャストIPを提供し、AWSネットワーク経由で正常なエンドポイントへTCPおよびUDPトラフィックをルーティングします。"
+  wrong:
+    a: "CloudFrontはHTTPコンテンツの配信とキャッシュ向けです。"
+    c: "ヘルスベースのフェイルオーバーや固定エニーキャストIPがありません。"
+    d: "ピアリングはユーザーではなくVPC同士を接続します。"

@@ -1,0 +1,16 @@
+id: az104-q-0043
+exam: az-104
+lang: ja
+scenario: "管理者は VM にパブリック IP アドレスを付けずに、RDP および SSH 経由で VM を管理する必要があります。"
+question: "何をデプロイする必要がありますか。"
+options:
+  - { id: a, text: "AzureBastionSubnet 内の Azure Bastion" }
+  - { id: b, text: "NAT ゲートウェイ" }
+  - { id: c, text: "NAT ルールを備えたパブリック ロード バランサー" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Azure Bastion は、VM のパブリック IP なしでポータルまたはネイティブ クライアントから TLS 経由の RDP および SSH を提供します。"
+  wrong:
+    b: "送信インターネット トラフィック用です。"
+    c: "引き続き RDP をパブリックに公開してしまいます。"
+    d: "名前解決用です。"

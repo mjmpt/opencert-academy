@@ -1,0 +1,16 @@
+id: az305-q-0012
+exam: az-305
+lang: ko
+scenario: "재무팀은 비용 센터별 비용 보고서가 필요하며, 모든 리소스에는 CostCenter 태그가 있어야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "팀에 태그를 추가해 달라고 요청" }
+  - { id: b, text: "리소스 잠금" }
+  - { id: c, text: "CostCenter 태그를 요구하거나 상속하는 Azure Policy와, 태그별로 묶은 비용 분석" }
+  - { id: d, text: "비용 센터마다 구독을 따로 만들기만 함" }
+explanation:
+  correct: "Azure Policy는 태그가 없는 리소스를 거부하거나 리소스 그룹에서 태그를 상속하게 할 수 있으며, Cost Management는 태그 기준으로 비용을 묶습니다."
+  wrong:
+    a: "강제되지 않습니다."
+    b: "삭제를 막을 뿐, 태그 누락은 막지 못합니다."
+    d: "가능하지만, 리소스에 태그를 강제하지는 않습니다."

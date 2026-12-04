@@ -1,0 +1,31 @@
+id: dva-q-0015
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function consumes a Kinesis stream. One malformed record causes the function to fail, and the shard stops making progress."
+question: "Which event source mapping settings help most?"
+options:
+  - { id: a, text: "Increase the batch window" }
+  - { id: b, text: "Enable bisect batch on error, set maximum retry attempts and an on-failure destination" }
+  - { id: c, text: "Switch the stream to on-demand mode" }
+  - { id: d, text: "Disable enhanced fan-out" }
+answer: [b]
+explanation:
+  correct: "Bisecting splits the batch to isolate the bad record, retry limits stop endless retries, and the destination keeps a record of what was skipped."
+  wrong:
+    a: "Waits longer but retries the same failing record."
+    c: "Changes capacity, not error handling."
+    d: "Unrelated to failed records."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-create.html
+    title: "Process Kinesis records with Lambda"
+    checked: 2026-11-24
+    expect: ["kinesis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

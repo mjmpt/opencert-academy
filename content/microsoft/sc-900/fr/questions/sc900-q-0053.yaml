@@ -1,0 +1,16 @@
+id: sc900-q-0053
+exam: sc-900
+lang: fr
+scenario: "Le personnel utilise des dizaines d'applications de partage de fichiers cloud non approuvées, et la sécurité veut découvrir et bloquer celles qui sont risquées."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Cloud Apps" }
+  - { id: c, text: "Azure Key Vault" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps découvre le shadow IT et contrôle l'usage des applications cloud."
+  wrong:
+    a: "Il traite les attaques contre l'Active Directory local."
+    c: "Il gère les secrets."
+    d: "Il suit la conformité."

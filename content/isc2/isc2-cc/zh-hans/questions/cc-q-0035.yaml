@@ -1,0 +1,16 @@
+id: cc-q-0035
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家酒店希望其公共网站服务器能够从互联网访问，同时与内部预订数据库隔离开来。"
+question: "应当将该 Web 服务器部署在何处？"
+options:
+  - { id: a, text: "与数据库位于同一 VLAN 中" }
+  - { id: b, text: "位于访客 Wi-Fi 网络中" }
+  - { id: c, text: "位于员工笔记本电脑网络内部" }
+  - { id: d, text: "位于 DMZ（隔离区/屏蔽子网）中" }
+explanation:
+  correct: "DMZ 用于放置面向互联网的服务，并通过防火墙将其与内部区域隔离。"
+  wrong:
+    a: "这会使 Web 服务器紧邻最敏感的系统。"
+    b: "访客网络属于不受信任网络，不适合放置服务器。"
+    c: "这会使员工设备暴露于风险之中。"

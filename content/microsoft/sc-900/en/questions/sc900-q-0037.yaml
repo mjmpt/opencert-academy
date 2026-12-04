@@ -1,0 +1,31 @@
+id: sc900-q-0037
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A board sees a compliance score of 78% in Compliance Manager."
+question: "What does the score mean?"
+options:
+  - { id: a, text: "The organization is certified compliant with the regulation" }
+  - { id: b, text: "It measures progress on completing improvement actions" }
+  - { id: c, text: "78% of users completed training" }
+  - { id: d, text: "78% of devices are healthy" }
+answer: [b]
+explanation:
+  correct: "Compliance score reflects progress on improvement actions, weighted by type; it does not guarantee legal compliance."
+  wrong:
+    a: "The score is not a certification."
+    c: "Not what it measures."
+    d: "That would be a device metric."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/compliance-score-calculation
+    title: "Compliance score calculation (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["compliance score"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

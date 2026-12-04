@@ -1,0 +1,16 @@
+id: saa-q-0042
+exam: saa-c03
+lang: ja
+scenario: "多くのEC2インスタンスでCPU使用率が平均8%になっています。チームはデータに基づいた、より小さなインスタンスタイプへの推奨事項を求めています。"
+question: "この要件に役立つサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+explanation:
+  correct: "Compute Optimizerは使用状況を分析し、適切なサイズに調整されたインスタンスタイプを推奨します。"
+  wrong:
+    a: "コンプライアンスレポートを提供します。"
+    b: "脆弱性スキャンを行います。"
+    c: "DDoS保護を提供します。"

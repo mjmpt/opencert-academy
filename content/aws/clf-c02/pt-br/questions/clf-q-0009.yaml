@@ -1,0 +1,21 @@
+id: clf-q-0009
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma equipe quer replicação contínua de servidores locais para a AWS para poder testá-los
+  no EC2 antes de um fim de semana de virada final.
+question: >
+  Qual serviço da AWS atende a essa necessidade?
+options:
+  - { id: a, text: "AWS Transform MGN (antes AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: >
+    O AWS Transform MGN replica os servidores de origem continuamente, permite iniciar
+    instâncias de teste e depois faz a virada. É a principal ferramenta de rehost.
+  wrong:
+    b: "O AWS DMS move bancos de dados, não servidores inteiros."
+    c: "O S3 File Gateway dá acesso local ao S3 como pasta compartilhada."
+    d: "O AWS Backup protege recursos da AWS. Ele não migra servidores."

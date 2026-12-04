@@ -1,0 +1,31 @@
+id: dva-q-0031
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer's laptop has a default profile and a profile named audit that assumes a role. A script must use the audit role."
+question: "How should the script select it with the AWS CLI?"
+options:
+  - { id: a, text: "Pass --profile audit or set AWS_PROFILE=audit" }
+  - { id: b, text: "Copy the role's keys into the default profile" }
+  - { id: c, text: "Set AWS_REGION=audit" }
+  - { id: d, text: "Edit the role's trust policy to allow the laptop" }
+answer: [a]
+explanation:
+  correct: "Named profiles in the CLI config can use role_arn and source_profile; --profile or AWS_PROFILE selects them."
+  wrong:
+    b: "Roles do not have long-term keys."
+    c: "Region is not a credential setting."
+    d: "Trust policies name principals, not machines."
+sources:
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html
+    title: "Use an IAM role in the AWS CLI"
+    checked: 2026-11-24
+    expect: ["role_arn", "source_profile"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

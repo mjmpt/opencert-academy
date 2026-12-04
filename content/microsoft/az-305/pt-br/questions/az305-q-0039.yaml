@@ -1,0 +1,16 @@
+id: az305-q-0039
+exam: az-305
+lang: pt-br
+scenario: "Um servidor flexível do PostgreSQL precisa continuar funcionando automaticamente se a zona dele falhar, sem perda de dados."
+question: "Qual opção atende?"
+options:
+  - { id: a, text: "Réplica de leitura na mesma zona" }
+  - { id: b, text: "Somente backup com redundância geográfica" }
+  - { id: c, text: "Camada Burstable" }
+  - { id: d, text: "Alta disponibilidade com redundância de zona" }
+explanation:
+  correct: "A alta disponibilidade com redundância de zona mantém um standby síncrono em outra zona, com failover automático."
+  wrong:
+    a: "É assíncrona e fica na mesma zona."
+    b: "A restauração é lenta."
+    c: "É uma camada de desempenho, não de alta disponibilidade."

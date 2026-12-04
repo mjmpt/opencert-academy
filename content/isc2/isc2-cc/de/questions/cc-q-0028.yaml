@@ -1,0 +1,16 @@
+id: cc-q-0028
+exam: isc2-cc
+lang: de
+scenario: "In einem Unternehmen kann dieselbe Person einen neuen Lieferanten im System anlegen und Zahlungen an diesen Lieferanten freigeben."
+question: "Welches Prinzip wird verletzt?"
+options:
+  - { id: a, text: "Prinzip der geringsten Rechte" }
+  - { id: b, text: "Funktionstrennung" }
+  - { id: c, text: "Defense in Depth" }
+  - { id: d, text: "Mandatory Access Control" }
+explanation:
+  correct: "Die Funktionstrennung teilt kritische Aufgaben auf mehrere Personen auf, sodass eine einzelne Person keinen Betrug allein durchführen kann."
+  wrong:
+    a: "Das Prinzip der geringsten Rechte begrenzt Berechtigungen; hier besteht das Problem darin, dass eine Person einen sensiblen Prozess allein abschließen kann."
+    c: "Dabei geht es um mehrschichtige Sicherheitskontrollen."
+    d: "Das ist ein Zugriffskontrollmodell und kein Prinzip."

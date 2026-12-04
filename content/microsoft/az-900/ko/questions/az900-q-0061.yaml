@@ -1,0 +1,19 @@
+id: az900-q-0061
+exam: az-900
+lang: ko
+scenario: >
+  보안 분석가는 지난 24시간 동안 계정별로 그룹화된 서버 그룹에 대한 모든 실패한 로그인 시도를 찾아야 합니다. 데이터는 이미 Azure Monitor Logs 워크스페이스에 수집되어 있습니다.
+question: >
+  분석가는 이 쿼리를 작성하기 위해 어떤 도구를 사용해야 합니까?
+options:
+  - { id: a, text: "KQL (Kusto Query Language) 쿼리를 사용하는 Log Analytics" }
+  - { id: b, text: "Azure 가격 계산기" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Log Analytics는 Azure Monitor Logs의 데이터에 대해 로그 쿼리를 편집하고 실행하기 위한 Azure 포털의 도구입니다. 쿼리는 KQL로 작성됩니다.
+  wrong:
+    b: 가격 계산기는 비용을 추정합니다. 로그를 쿼리할 수 없습니다.
+    c: Service Health는 사용자의 로그인 이벤트가 아니라 Azure 인시던트를 보여줍니다.
+    d: Storage Explorer는 스토리지 계정을 탐색합니다. 로그 쿼리를 실행하지 않습니다.

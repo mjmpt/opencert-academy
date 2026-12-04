@@ -1,0 +1,16 @@
+id: ccsp-q-0117
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "多个微服务向移动客户端暴露 API。每个团队对身份认证和速率限制的实现方式各不相同。"
+question: "哪个组件可以集中实施这些控制措施？"
+options:
+  - { id: a, text: "DNS 服务器" }
+  - { id: b, text: "消息队列" }
+  - { id: c, text: "对象存储" }
+  - { id: d, text: "API 网关" }
+explanation:
+  correct: "API 网关在服务前方一致地强制执行身份认证、限流和日志记录。"
+  wrong:
+    a: "用于解析名称。"
+    b: "用于在服务之间传递消息。"
+    c: "用于存储数据。"

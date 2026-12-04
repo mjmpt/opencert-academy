@@ -1,0 +1,16 @@
+id: cdl-q-0051
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise de voyages a besoin d'une seule base relationnelle pour les réservations dans de nombreux pays, avec une forte cohérence et une mise à l'échelle horizontale."
+question: "Quel produit convient le mieux ?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner est une base relationnelle qui passe à l'échelle horizontalement entre régions tout en gardant une forte cohérence."
+  wrong:
+    b: "Cloud SQL convient aux charges régionales standard, et non à une montée en charge horizontale mondiale."
+    c: "Bigtable est une base NoSQL, et non une base relationnelle avec des transactions SQL."
+    d: "Firestore est une base NoSQL orientée document pour les applications."

@@ -1,0 +1,16 @@
+id: a85-q-0051
+exam: hpe6-a85
+lang: es
+scenario: "Una red nueva superó las pruebas de ping, pero el cliente quiere pruebas de resiliencia."
+question: "¿Qué prueba la aporta?"
+options:
+  - { id: a, text: "Más pruebas de ping" }
+  - { id: b, text: "Un inventario de nombres de SSID" }
+  - { id: c, text: "Revisar las versiones de firmware" }
+  - { id: d, text: "Pruebas de conmutación controlada, como apagar un switch de core durante una ventana de mantenimiento" }
+explanation:
+  correct: "Las pruebas de conmutación demuestran que la redundancia funciona."
+  wrong:
+    a: "No demuestran la conmutación."
+    b: "No tiene relación."
+    c: "No es resiliencia."

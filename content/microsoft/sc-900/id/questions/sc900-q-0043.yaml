@@ -1,0 +1,16 @@
+id: sc900-q-0043
+exam: sc-900
+lang: id
+scenario: "Sebuah tuntutan hukum mengharuskan perusahaan untuk mempertahankan dan menyerahkan semua email serta pesan Teams mengenai satu proyek."
+question: "Solusi manakah yang sesuai?"
+options:
+  - { id: a, text: "eDiscovery dengan kasus, tahanan (holds), dan pencarian" }
+  - { id: b, text: "Audit (Standard)" }
+  - { id: c, text: "DLP" }
+  - { id: d, text: "Defender for Endpoint" }
+explanation:
+  correct: "Kasus eDiscovery menggunakan penahanan (holds) untuk mempertahankan konten dan pencarian untuk mengumpulkan serta mengekspornya."
+  wrong:
+    b: "Merekam aktivitas, bukan penyimpanan konten untuk kasus hukum."
+    c: "Mencegah berbagi."
+    d: "Perlindungan perangkat."

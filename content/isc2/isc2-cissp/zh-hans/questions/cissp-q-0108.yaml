@@ -1,0 +1,16 @@
+id: cissp-q-0108
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家银行希望进行尽可能贴近真实的灾备测试。"
+question: "这是哪种测试，其主要缺点是什么？"
+options:
+  - { id: a, text: "逐项审读；过于简单" }
+  - { id: b, text: "模拟测试；不产生任何成本" }
+  - { id: c, text: "完全中断测试；可能干扰真实运营" }
+  - { id: d, text: "桌面推演；需要太多人员" }
+explanation:
+  correct: "完全中断测试会关闭主站点，最贴近真实情况，但风险较高，需要高层批准。"
+  wrong:
+    a: "它并非最贴近真实的测试。"
+    b: "它并非最贴近真实的测试。"
+    d: "它并非最贴近真实的测试。"

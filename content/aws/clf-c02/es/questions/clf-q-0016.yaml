@@ -1,0 +1,21 @@
+id: clf-q-0016
+exam: clf-c02
+lang: es
+scenario: >
+  Un bucket de S3 de producción se borró el sábado. El equipo de seguridad necesita saber qué
+  identidad hizo la llamada y desde qué dirección IP.
+question: >
+  ¿Qué servicio de AWS registra esta información?
+options:
+  - { id: a, text: "Métricas de Amazon CloudWatch" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: >
+    CloudTrail registra las llamadas a la API con la identidad, la hora, la IP de origen y los
+    parámetros, que es lo que necesita la investigación de un borrado.
+  wrong:
+    a: "Las métricas de CloudWatch miden el rendimiento, no quién llamó a una API."
+    b: "AWS Config registra el historial de configuración de los recursos y el cumplimiento de reglas."
+    d: "Inspector busca vulnerabilidades de software."

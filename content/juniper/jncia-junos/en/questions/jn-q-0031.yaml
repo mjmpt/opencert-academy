@@ -1,0 +1,31 @@
+id: jn-q-0031
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A filter named PROTECT-RE should protect the Routing Engine from unwanted traffic sent to the router."
+question: "Where should it be applied?"
+options:
+  - { id: a, text: "As an output filter on every physical interface" }
+  - { id: b, text: "As an input filter on the loopback interface lo0" }
+  - { id: c, text: "Under protocols ospf export" }
+  - { id: d, text: "Under system login" }
+answer: [b]
+explanation:
+  correct: "Traffic to the Routing Engine is filtered by applying an input filter to lo0."
+  wrong:
+    a: "Output filters do not protect the RE from inbound traffic."
+    c: "That is for routing policy."
+    d: "That is for user accounts."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["firewall filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

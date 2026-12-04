@@ -1,0 +1,16 @@
+id: sc200-q-0050
+exam: sc-200
+lang: it
+scenario: "Un analista vuole trovare le connessioni in uscita dai dispositivi verso un indirizzo IP sospetto."
+question: "Quale tabella dell'advanced hunting deve usare la query?"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+explanation:
+  correct: "DeviceNetworkEvents contiene le connessioni di rete dei dispositivi di Defender for Endpoint, con IP remoto e porta."
+  wrong:
+    a: "Dati di recapito delle email."
+    b: "Accessi di identità."
+    d: "Attività delle app cloud."

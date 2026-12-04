@@ -1,0 +1,16 @@
+id: cissp-q-0148
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa quiere prepararse para atacantes que hoy registran el tráfico cifrado y lo descifrarán más adelante con ordenadores cuánticos."
+question: "¿Qué debe empezar a planificar?"
+options:
+  - { id: a, text: "Solo claves RSA más largas" }
+  - { id: b, text: "Migración a un establecimiento de claves poscuántico, como ML-KEM (FIPS 203)" }
+  - { id: c, text: "Pasar de AES a DES" }
+  - { id: d, text: "Desactivar TLS" }
+explanation:
+  correct: "Las amenazas de 'capturar ahora, descifrar después' exigen una encapsulación de claves poscuántica. NIST estandarizó ML-KEM en FIPS 203."
+  wrong:
+    a: "No resiste los ataques cuánticos."
+    c: "Es más débil, no más fuerte."
+    d: "Elimina la protección."

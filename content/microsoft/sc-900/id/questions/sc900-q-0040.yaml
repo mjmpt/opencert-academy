@@ -1,0 +1,16 @@
+id: sc900-q-0040
+exam: sc-900
+lang: id
+scenario: "Kontrak harus disimpan selama tujuh tahun setelah dibuat dan kemudian dihapus, sementara formulir persetujuan yang ditandatangani tidak boleh diedit."
+question: "Pendekatan manakah yang sesuai?"
+options:
+  - { id: a, text: "Sensitivity labels untuk keduanya" }
+  - { id: b, text: "DLP policies untuk keduanya" }
+  - { id: c, text: "Menghapus kontrak secara manual setiap tahun" }
+  - { id: d, text: "Retention labels dengan pengaturan tujuh tahun untuk kontrak, dan label yang mendeklarasikan formulir persetujuan sebagai record" }
+explanation:
+  correct: "Retention labels mengontrol penyimpanan dan penghapusan per item; mendeklarasikan item sebagai record akan membatasi pengeditan dan penghapusan."
+  wrong:
+    a: "Label melindungi konten; label tidak mengelola retensi."
+    b: "DLP mencegah berbagi."
+    c: "Rentan kesalahan dan tidak ditegakkan."

@@ -1,0 +1,16 @@
+id: cissp-q-0051
+exam: isc2-cissp
+lang: ja
+scenario: "新しいオフィスでは、植栽と照明を用いて来訪者を監視された1つの入口へ誘導し、建物周囲の見通しを良好に保っています。"
+question: "これはどのアプローチに該当しますか。"
+options:
+  - { id: a, text: "隠蔽による防御（Defense through obscurity）" }
+  - { id: b, text: "環境設計による犯罪予防（CPTED）" }
+  - { id: c, text: "強制アクセス制御（MAC）" }
+  - { id: d, text: "ゼロトラスト" }
+explanation:
+  correct: "CPTEDは環境設計を用いて、自然なアクセス制御、自然な監視、および領域性の強化を提供します。"
+  wrong:
+    a: "何も隠されていません。"
+    c: "それは論理アクセス制御モデルです。"
+    d: "それはネットワークおよびアクセスのモデルです。"

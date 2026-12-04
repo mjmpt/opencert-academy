@@ -1,0 +1,16 @@
+id: cissp-q-0163
+exam: isc2-cissp
+lang: es
+scenario: "Antes de una prueba de penetración, a los evaluadores se les entregan diagramas completos de la red, código fuente y cuentas de administrador."
+question: "¿Qué tipo de prueba es esta?"
+options:
+  - { id: a, text: "Caja negra" }
+  - { id: b, text: "Caja gris" }
+  - { id: c, text: "Caja blanca" }
+  - { id: d, text: "Equipo rojo ciego" }
+explanation:
+  correct: "En una prueba de caja blanca (conocimiento completo), los evaluadores reciben toda la información, lo que ofrece la cobertura más exhaustiva en el tiempo disponible."
+  wrong:
+    a: "Los evaluadores empiezan sin ningún conocimiento."
+    b: "Solo tienen conocimiento parcial."
+    d: "Los defensores y los evaluadores tienen poca información."

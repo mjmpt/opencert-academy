@@ -1,0 +1,16 @@
+id: saa-q-0060
+exam: saa-c03
+lang: zh-hant
+scenario: "數百台 Linux 執行個體需要一個可自動擴展的共用 POSIX 檔案系統。"
+question: "哪一項服務符合此需求？"
+options:
+  - { id: a, text: "EBS gp3" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "執行個體儲存體" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "EFS 是一種共用的彈性 NFS 檔案系統。"
+  wrong:
+    a: "在大多數情況下僅能附加至單一執行個體。"
+    b: "用於資料封存。"
+    c: "屬於暫時性且僅限本機存取。"

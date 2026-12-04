@@ -1,0 +1,16 @@
+id: cdl-q-0047
+exam: gcp-cdl
+lang: fr
+scenario: "Des clients en Europe trouvent une boutique en ligne lente, parce que ses serveurs se trouvent en Amérique du Sud. La liaison dispose d'une large bande passante."
+question: "Quel facteur cause principalement la lenteur ?"
+options:
+  - { id: a, text: "Une bande passante insuffisante" }
+  - { id: b, text: "La latence due à la distance que les requêtes doivent parcourir" }
+  - { id: c, text: "Des enregistrements DNS d'un mauvais type" }
+  - { id: d, text: "Trop de zones dans la région" }
+explanation:
+  correct: "La latence est le temps mis par une requête pour aller et revenir ; la distance en est la cause principale. Servir depuis une région plus proche ou mettre en cache en périphérie la réduit."
+  wrong:
+    a: "L'énoncé indique que la bande passante est abondante."
+    c: "Le DNS bloquerait la résolution, et ne ralentirait pas seulement les pages."
+    d: "Les zones ajoutent de la disponibilité, et non du délai."

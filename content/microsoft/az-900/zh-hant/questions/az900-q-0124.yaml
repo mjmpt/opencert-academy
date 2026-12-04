@@ -1,0 +1,16 @@
+id: az900-q-0124
+exam: az-900
+lang: zh-hant
+scenario: "IT 經理想要發掘內部部署伺服器、評估其對 Azure 的就緒性與成本，然後將其遷移。"
+question: "哪一項服務是此作業的中央中樞？"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Migrate" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Azure Migrate 在一個地方提供了探索、評估和遷移工具。"
+  wrong:
+    a: "提供現有 Azure 資源的建議。"
+    c: "在不移動資源的情況下管理 Azure 外部的資源。"
+    d: "用於治理規則。"

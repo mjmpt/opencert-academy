@@ -1,0 +1,16 @@
+id: cc-q-0101
+exam: isc2-cc
+lang: ja
+scenario: "感染した数千台のデバイスが、ショップのWebサイトが応答しなくなるまでトラフィックを送信し続けました。"
+question: "これはどの攻撃ですか。"
+options:
+  - { id: a, text: "分散型サービス妨害攻撃 (DDoS)" }
+  - { id: b, text: "中間者攻撃" }
+  - { id: c, text: "フィッシング" }
+  - { id: d, text: "権限昇格" }
+explanation:
+  correct: "DDoSは多数の送信元を使って可用性を圧倒します。"
+  wrong:
+    b: "トラフィックを傍受する攻撃です。"
+    c: "ユーザーを欺く攻撃です。"
+    d: "より高い権限を取得する攻撃です。"

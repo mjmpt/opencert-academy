@@ -1,0 +1,23 @@
+id: az900-q-0049
+exam: az-900
+lang: de
+scenario: >
+  Eine Schule betreibt an jedem ihrer drei Standorte einen Windows-Dateiserver. Sie möchte alle Dateien
+  zentral in Azure speichern, während jeder Standiserver nur die am häufigsten verwendeten Dateien lokal zur
+  Beschleunigung behält. Lehrer sollen Dateien weiterhin vom selben Server wie bisher öffnen.
+question: >
+  Welcher Dienst erfüllt diese Anforderungen?
+options:
+  - { id: a, text: "Azure File Sync mit Cloudtiering" }
+  - { id: b, text: "AzCopy einmalig von jedem Standort aus ausgeführt" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Azure File Sync hält Windows-Dateiserver mit einer Azure-Dateifreigabe synchron. Cloudtiering hält
+    häufig verwendete Dateien auf dem lokalen Server und belässt den Rest nur in Azure, während Benutzer
+    den vertrauten Server behalten.
+  wrong:
+    b: AzCopy kopiert Daten, aber eine einmalige Kopie hält drei Server nicht synchron.
+    c: Data Box versendet Daten einmalig offline. Es hält Server danach nicht synchron.
+    d: Storage Explorer ist ein grafisches Tool zur Verwaltung von Speicher. Es synchronisiert keine Dateiserver.

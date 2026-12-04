@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: zh-hant
+scenario: "一個指令碼覆寫了 Blob 容器中數百張照片。"
+question: "如果事先已啟用，哪一項功能可以還原先前的內容？"
+options:
+  - { id: a, text: "Blob 版本控制" }
+  - { id: b, text: "封存層" }
+  - { id: c, text: "儲存體防火牆" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "Blob 版本控制會在 Blob 被覆寫時自動保留先前的版本。"
+  wrong:
+    b: "這是一種價格層級。"
+    c: "這是網路控制。"
+    d: "用於檔案共用。"

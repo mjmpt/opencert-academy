@@ -1,0 +1,24 @@
+id: az900-q-0048
+exam: az-900
+lang: pt-br
+scenario: >
+  Os funcionários de uma empresa de engenharia abrem as pastas dos projetos em uma
+  unidade de rede mapeada nos PCs Windows. A empresa quer desligar o servidor de
+  arquivos e manter a mesma experiência de letra de unidade, sem servidor para
+  atualizar.
+question: >
+  Qual serviço de armazenamento do Azure se encaixa melhor?
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: >
+    O Azure Files oferece compartilhamentos de arquivos totalmente gerenciados, que
+    os clientes montam via SMB ou NFS, como um compartilhamento de servidor de
+    arquivos, inclusive como unidade mapeada no Windows.
+  wrong:
+    b: "O Queue Storage guarda mensagens entre partes de uma aplicação, não arquivos de usuários."
+    c: "O Table Storage guarda dados NoSQL de chave e atributo, não arquivos e pastas."
+    d: "Discos gerenciados se ligam a uma única VM. Uma unidade compartilhada ainda precisaria de um servidor."

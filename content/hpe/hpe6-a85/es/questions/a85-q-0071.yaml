@@ -1,0 +1,16 @@
+id: a85-q-0071
+exam: hpe6-a85
+lang: es
+scenario: "El equipo quiere saber si un uso del 70% del uplink a las 09:00 es normal."
+question: "¿Qué necesitan?"
+options:
+  - { id: a, text: "Una línea base de uso normal durante un periodo típico" }
+  - { id: b, text: "Un SSID nuevo" }
+  - { id: c, text: "Una actualización de firmware" }
+  - { id: d, text: "Una prueba de cable" }
+explanation:
+  correct: "Una línea base muestra los valores normales y los picos."
+  wrong:
+    b: "No tiene relación."
+    c: "No tiene relación."
+    d: "No tiene relación."

@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: zh-hant
+scenario: "授權規定 VM 必須執行在不與其他客戶共用的實體伺服器上。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "Spot VM" }
+  - { id: b, text: "近接置放群組" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "可用性設定組" }
+explanation:
+  correct: "Dedicated Host 提供專供單一組織使用的實體伺服器。"
+  wrong:
+    a: "使用的是共用容量。"
+    b: "提供的是放置配置，而不是隔離。"
+    d: "提供的是分散配置，而不是隔離。"

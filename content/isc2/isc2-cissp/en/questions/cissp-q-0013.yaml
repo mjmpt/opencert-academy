@@ -1,0 +1,31 @@
+id: cissp-q-0013
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company starts a business continuity program."
+question: "What should be done FIRST after getting management support and defining scope?"
+options:
+  - { id: a, text: "Conduct a business impact analysis" }
+  - { id: b, text: "Buy a hot site" }
+  - { id: c, text: "Run a full interruption test" }
+  - { id: d, text: "Write recovery procedures for every server" }
+answer: [a]
+explanation:
+  correct: "The BIA identifies critical functions, impacts and time limits (MTD, RTO, RPO) that drive every later choice."
+  wrong:
+    b: "Strategy comes after the BIA shows needs."
+    c: "There is no plan to test yet."
+    d: "Priorities come from the BIA."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

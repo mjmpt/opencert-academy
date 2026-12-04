@@ -1,0 +1,31 @@
+id: aplus-q-0081
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Print jobs are stuck in a Windows queue and cannot be deleted."
+question: "What should the technician do?"
+options:
+  - { id: a, text: "Stop the Print Spooler service, clear the spool folder and start the service" }
+  - { id: b, text: "Reinstall Windows" }
+  - { id: c, text: "Replace the printer" }
+  - { id: d, text: "Change the paper type" }
+answer: [a]
+explanation:
+  correct: "Restarting the spooler clears stuck jobs."
+  wrong:
+    b: "Too drastic."
+    c: "Not indicated."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis
+    title: "What is Universal Print (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["universal print"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

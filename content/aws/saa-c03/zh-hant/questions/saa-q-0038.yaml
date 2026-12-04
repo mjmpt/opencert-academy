@@ -1,0 +1,16 @@
+id: saa-q-0038
+exam: saa-c03
+lang: zh-hant
+scenario: "日誌檔案在最初 30 天內經常被讀取，接下來一年內很少被讀取，之後必須再保留七年且幾乎不會被讀取，並可接受 48 小時內的擷取時間。"
+question: "最具成本效益的作法為何？"
+options:
+  - { id: a, text: "設定生命週期規則：先存於 Standard，30 天後轉至 Standard-IA，一年後轉至 Glacier Deep Archive，八年後過期刪除" }
+  - { id: b, text: "將所有檔案維持在 S3 Standard" }
+  - { id: c, text: "從第一天起就將所有檔案儲存於 Glacier Deep Archive" }
+  - { id: d, text: "使用 EBS 磁碟區存放封存資料" }
+explanation:
+  correct: "生命週期轉換會在存取頻率下降時將資料移至更便宜的儲存類別；當可接受數小時的擷取時間時，Deep Archive 是成本最低的類別。"
+  wrong:
+    b: "對於冷資料而言儲存成本最高。"
+    c: "第一個月內的頻繁讀取將會相當緩慢且昂貴。"
+    d: "遠比 S3 封存儲存類別昂貴。"

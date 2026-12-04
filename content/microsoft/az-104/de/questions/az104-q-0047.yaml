@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: de
+scenario: "Ressourcenprotokolle aus einem Schlüsseltresor sind in Log Analytics nicht sichtbar."
+question: "Was fehlt?"
+options:
+  - { id: a, text: "Eine Diagnoseeinstellung, die die Protokolle an den Arbeitsbereich sendet" }
+  - { id: b, text: "Eine Aktionsgruppe" }
+  - { id: c, text: "Ein Budget" }
+  - { id: d, text: "Ein Bereitstellungsslot" }
+explanation:
+  correct: "Ressourcenprotokolle werden erst erfasst, nachdem Diagnoseeinstellungen sie an ein Ziel weiterleiten."
+  wrong:
+    b: "Nur Benachrichtigungen."
+    c: "Kostenwarnungen."
+    d: "App Service-Funktion."

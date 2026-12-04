@@ -1,0 +1,31 @@
+id: az305-q-0052
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Nobody knows which on-premises servers talk to each other, and the team must group them into migration waves."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Azure Migrate discovery with dependency analysis" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Network Watcher on-premises" }
+  - { id: d, text: "Guess from server names" }
+answer: [a]
+explanation:
+  correct: "Azure Migrate discovers servers and maps dependencies so related servers move together."
+  wrong:
+    b: "Works on Azure resources."
+    c: "Network Watcher works in Azure."
+    d: "Unreliable."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview
+    title: "About Azure Migrate (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["azure migrate", "assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

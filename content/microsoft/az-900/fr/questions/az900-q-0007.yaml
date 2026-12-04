@@ -1,0 +1,19 @@
+id: az900-q-0007
+exam: az-900
+lang: fr
+scenario: >
+  Les deux machines virtuelles Web d'un détaillant en ligne s'exécutent dans le même centre de données Azure. Une panne de climatisation dans ce bâtiment met les deux hors service. Le détaillant souhaite que le site continue de fonctionner en cas de panne d'un centre de données, tout en restant dans la même région pour des raisons de latence.
+question: >
+  Que doit utiliser le détaillant ?
+options:
+  - { id: a, text: "Placer les machines virtuelles dans différentes zones de disponibilité de la région" }
+  - { id: b, text: "Déplacer les deux machines virtuelles vers une région souveraine" }
+  - { id: c, text: "Placer les deux machines virtuelles dans un nouveau groupe de ressources" }
+  - { id: d, text: "Ajouter un verrou de ressource aux deux machines virtuelles" }
+explanation:
+  correct: >
+    Les zones de disponibilité sont des emplacements physiquement séparés au sein d'une région, disposant chacun d'une alimentation, d'un système de refroidissement et d'un réseau indépendants. Les machines virtuelles situées dans des zones différentes survivent à la perte d'un centre de données sans quitter la région.
+  wrong:
+    b: Les régions souveraines répondent à des besoins de conformité spécifiques. Elles ne répartissent pas les machines virtuelles entre différents bâtiments.
+    c: Un groupe de ressources est un conteneur de gestion qui n'indique rien sur l'emplacement physique.
+    d: Un verrou de ressource empêche la suppression ou la modification, mais ne protège pas contre une panne d'infrastructure.

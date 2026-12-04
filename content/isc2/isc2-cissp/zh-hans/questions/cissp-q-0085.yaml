@@ -1,0 +1,16 @@
+id: cissp-q-0085
+exam: isc2-cissp
+lang: zh-hans
+scenario: "调查人员必须从一台疑似存在驻留内存后门的正在运行的服务器上收集证据。"
+question: "应该首先收集什么？"
+options:
+  - { id: a, text: "硬盘镜像" }
+  - { id: b, text: "内存内容" }
+  - { id: c, text: "归档备份" }
+  - { id: d, text: "打印的报告" }
+explanation:
+  correct: "应遵循易失性顺序：先收集内存和网络状态，再收集磁盘。"
+  wrong:
+    a: "其易失性较低。"
+    c: "其易失性最低。"
+    d: "其不具有易失性。"

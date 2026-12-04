@@ -1,0 +1,17 @@
+id: aif-q-0069
+exam: aif-c01
+lang: ar
+scenario: "يجب على روبوت محادثة حظر الأسئلة حول النصائح الاستثمارية وإخفاء أرقام هواتف العملاء في استجاباته."
+question: "ما هي ميزة AWS التي توفر هذه الضوابط؟"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails (المواضيع المرفوضة ومرشحات المعلومات الحساسة)" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+answer: [a]
+explanation:
+  correct: "تدعم حواجز الحماية في Bedrock المواضيع المرفوضة لحظر الموضوعات ومرشحات المعلومات الحساسة لحظر أو إخفاء معلومات التعريف الشخصية (PII)."
+  wrong:
+    b: "يتحقق Trusted Advisor من أفضل ممارسات الحساب."
+    c: "يخزن Feature Store ميزات تعلم الآلة."
+    d: "يترجم Translate اللغات."

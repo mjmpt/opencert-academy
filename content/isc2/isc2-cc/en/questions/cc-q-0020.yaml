@@ -1,0 +1,31 @@
+id: cc-q-0020
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An accounts clerk receives a phone call that sounds exactly like the CEO, asking for an urgent transfer to a new supplier."
+question: "What should the clerk do first?"
+options:
+  - { id: a, text: "Pay quickly, because the voice matches" }
+  - { id: b, text: "Verify the request through a known, independent channel" }
+  - { id: c, text: "Call back the number that called them" }
+  - { id: d, text: "Ask the caller a question only the CEO would know" }
+answer: [b]
+explanation:
+  correct: "Payment and bank detail changes must be confirmed through a channel already on file, not the one the request came from. AI voice cloning makes voice alone unreliable."
+  wrong:
+    a: "Voices can be cloned with AI."
+    c: "The attacker may control that number."
+    d: "A well-prepared attacker may know the answer; use an independent channel."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["social engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

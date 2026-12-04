@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: pt-br
+scenario: "Um app de depósito precisa localizar cada caixa em uma foto e desenhar um retângulo em volta de cada uma."
+question: "Qual técnica de visão computacional serve?"
+options:
+  - { id: a, text: "Classificação de imagens" }
+  - { id: b, text: "Detecção de objetos" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "Geração de imagens" }
+explanation:
+  correct: "A detecção de objetos identifica objetos e suas posições com caixas delimitadoras."
+  wrong:
+    a: "Classifica a imagem inteira, sem posições."
+    c: "Lê texto."
+    d: "Cria imagens novas."

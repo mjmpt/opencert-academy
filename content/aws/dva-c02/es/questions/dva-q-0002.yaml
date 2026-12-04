@@ -1,0 +1,16 @@
+id: dva-q-0002
+exam: dva-c02
+lang: es
+scenario: "Un consumidor lee mensajes de una cola estándar de SQS. El procesamiento tarda hasta 90 segundos y algunos mensajes son procesados dos veces por consumidores distintos."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "El sondeo largo (long polling) está deshabilitado" }
+  - { id: b, text: "La cola no está cifrada" }
+  - { id: c, text: "El tiempo de visibilidad es más corto que el tiempo de procesamiento" }
+  - { id: d, text: "El periodo de retención de los mensajes es demasiado largo" }
+explanation:
+  correct: "Si el procesamiento tarda más que el tiempo de visibilidad, el mensaje vuelve a ser visible y otro consumidor lo recibe. Configure el tiempo de visibilidad por encima del tiempo de procesamiento."
+  wrong:
+    a: "El sondeo largo afecta a las respuestas vacías y al coste, no al procesamiento duplicado."
+    b: "El cifrado no cambia la entrega de los mensajes."
+    d: "La retención controla cuánto tiempo permanecen los mensajes no procesados, no la reentrega durante el procesamiento."

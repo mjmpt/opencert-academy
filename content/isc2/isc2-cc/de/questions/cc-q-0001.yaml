@@ -1,0 +1,16 @@
+id: cc-q-0001
+exam: isc2-cc
+lang: de
+scenario: "Eine Empfangskraft sendet eine Tabelle mit Patientennamen und Telefonnummern per E-Mail an eine falsche externe Adresse."
+question: "Welches Sicherheitsziel wurde verletzt?"
+options:
+  - { id: a, text: "Integrität" }
+  - { id: b, text: "Vertraulichkeit" }
+  - { id: c, text: "Verfügbarkeit" }
+  - { id: d, text: "Nichtabstreitbarkeit" }
+explanation:
+  correct: "Vertraulichkeit bedeutet, dass nur autorisierte Personen Informationen lesen können. Durch den Versand an den falschen Empfänger wurden die Daten offengelegt."
+  wrong:
+    a: "Die Daten wurden nicht verändert, sondern offengelegt."
+    c: "Die Daten blieben für die Klinik weiterhin verfügbar."
+    d: "Niemand streitet den Versand ab; das Problem ist, wer die Daten lesen konnte."

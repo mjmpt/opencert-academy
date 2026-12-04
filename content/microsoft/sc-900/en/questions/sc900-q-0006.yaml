@@ -1,0 +1,31 @@
+id: sc900-q-0006
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user signs in successfully but is not allowed to open the payroll folder."
+question: "Which process denied access?"
+options:
+  - { id: a, text: "Authentication" }
+  - { id: b, text: "Authorization" }
+  - { id: c, text: "Federation" }
+  - { id: d, text: "Hashing" }
+answer: [b]
+explanation:
+  correct: "Authorization decides what an authenticated identity may access."
+  wrong:
+    a: "Authentication succeeded."
+    c: "Not involved."
+    d: "Not an access decision."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+    title: "What is Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["microsoft entra id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

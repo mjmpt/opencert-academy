@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: zh-hans
+scenario: "一个模板必须在多个环境中部署同一个存储帐户，且每次使用的名称都不同。"
+question: "应在哪里定义该名称？"
+options:
+  - { id: a, text: "作为部署时提供的参数" }
+  - { id: b, text: "作为 resources 部分中的硬编码值" }
+  - { id: c, text: "作为输出" }
+  - { id: d, text: "在 $schema 字段中" }
+explanation:
+  correct: "参数用于提供每次部署时可能变化的值，通常来自参数文件。"
+  wrong:
+    b: "这需要针对每个环境手动编辑。"
+    c: "输出用于在部署后返回值。"
+    d: "$schema 用于定义模板的架构。"

@@ -1,0 +1,21 @@
+id: az900-q-0020
+exam: az-900
+lang: zh-hans
+scenario: >
+  旅游预订应用的用户在周一早上报告错误。
+  运维团队希望快速了解 Azure 事件是否正在影响其自身订阅使用的服务和区域。
+question: >
+  团队首先应在哪里查看？
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure 定价计算器" }
+  - { id: d, text: "Azure Policy 合规性" }
+explanation:
+  correct: >
+    Azure Service Health 提供您使用的服务和区域的服务事件、计划维护和运行状况建议的个性化视图，
+    并且可以发送警报。
+  wrong:
+    b: Advisor 提供最佳做法建议，而不是实时事件状态。
+    c: 定价计算器估算成本。它没有健康信息。
+    d: Policy compliance 显示哪些资源违反了您的规则，而不是 Azure 中断。

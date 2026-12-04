@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: zh-hant
+scenario: "沒有人知道哪些內部部署伺服器彼此通訊，團隊必須將它們分組為遷移批次。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "Azure Migrate 探索搭配相依性分析" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "內部部署的 Network Watcher" }
+  - { id: d, text: "依伺服器名稱猜測" }
+explanation:
+  correct: "Azure Migrate 會探索伺服器並對應相依性，讓相關的伺服器能一起遷移。"
+  wrong:
+    b: "僅適用於 Azure 資源。"
+    c: "Network Watcher 僅適用於 Azure。"
+    d: "不可靠。"

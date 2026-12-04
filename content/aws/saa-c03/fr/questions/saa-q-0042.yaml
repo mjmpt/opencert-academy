@@ -1,0 +1,16 @@
+id: saa-q-0042
+exam: saa-c03
+lang: fr
+scenario: "De nombreuses instances EC2 affichent une moyenne de 8 % de CPU. L'équipe souhaite des recommandations fondées sur les données pour des types d'instances plus petits."
+question: "Quel service permet de répondre à ce besoin ?"
+options:
+  - { id: a, text: "AWS Artifact" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "AWS Shield" }
+  - { id: d, text: "AWS Compute Optimizer" }
+explanation:
+  correct: "Compute Optimizer analyse l'utilisation et recommande des types d'instances correctement dimensionnés."
+  wrong:
+    a: "Rapports de conformité."
+    b: "Analyse de vulnérabilités."
+    c: "Protection contre les attaques DDoS."

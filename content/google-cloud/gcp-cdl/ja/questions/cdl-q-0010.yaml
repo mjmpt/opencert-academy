@@ -1,0 +1,16 @@
+id: cdl-q-0010
+exam: gcp-cdl
+lang: ja
+scenario: "世界規模のチケット販売会社は、大陸をまたいで強い整合性を保ち、非常に多いトランザクション量に水平方向にスケールできるリレーショナルデータベースを必要としています。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner は、リージョンをまたぐ場合も含めて、強い整合性を保ったまま水平方向にスケールするリレーショナルデータベースです。"
+  wrong:
+    b: "Cloud SQL は標準的なリレーショナルのワークロードに適していますが、グローバルな水平スケールには適していません。"
+    c: "Bigtable は NoSQL のワイド列データベースであり、SQL のトランザクションを持つリレーショナルデータベースではありません。"
+    d: "Firestore はアプリのデータ向けの NoSQL ドキュメントデータベースです。"

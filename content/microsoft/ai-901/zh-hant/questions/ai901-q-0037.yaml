@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: zh-hant
+scenario: "使用者將一份很長的文件貼到聊天中，模型卻忽略了前面的章節。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "輸入超過模型的內容視窗，因此前段文字被截掉" }
+  - { id: b, text: "模型離線" }
+  - { id: c, text: "溫度設定為零" }
+  - { id: d, text: "模型沒有嵌入功能" }
+explanation:
+  correct: "內容視窗限制模型一次可以考慮的權杖數量。"
+  wrong:
+    b: "它已經回答了。"
+    c: "這不會捨棄文字。"
+    d: "所有模型在內部都會使用嵌入。"

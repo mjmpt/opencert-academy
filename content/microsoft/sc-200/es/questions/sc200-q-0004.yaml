@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: es
+scenario: "Los analistas necesitan ejecutar sesiones de live response en los dispositivos, pero la opción no aparece en la página del dispositivo."
+question: "¿Qué hay que activar?"
+options:
+  - { id: a, text: "Protección contra alteraciones (tamper protection)" }
+  - { id: b, text: "Una regla ASR" }
+  - { id: c, text: "Un playbook de Sentinel" }
+  - { id: d, text: "Live response en las funciones avanzadas de Defender for Endpoint" }
+explanation:
+  correct: "Live response se activa en Settings > Endpoints > Advanced features; la ejecución de scripts sin firmar es una opción aparte."
+  wrong:
+    a: "Protege la configuración, pero no activa live response."
+    b: "No tiene relación con el problema."
+    c: "Se ejecuta en Sentinel, no en los dispositivos."

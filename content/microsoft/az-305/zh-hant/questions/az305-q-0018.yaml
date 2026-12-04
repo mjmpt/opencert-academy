@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: zh-hant
+scenario: "開發資料庫每天只使用幾個小時，閒置時的成本應該幾乎為零。"
+question: "哪一種計算層級適合？"
+options:
+  - { id: a, text: "佈建的 Business Critical" }
+  - { id: b, text: "佈建的 General Purpose，並設定最大 vCore" }
+  - { id: c, text: "持續執行的虛擬機器上的 SQL Server" }
+  - { id: d, text: "具有自動暫停功能的無伺服器計算層級" }
+explanation:
+  correct: "無伺服器計算層級會隨需求調整計算資源，並可自動暫停，暫停時只收取儲存費用。"
+  wrong:
+    a: "一律計費，成本高。"
+    b: "一律計費。"
+    c: "一律計費。"

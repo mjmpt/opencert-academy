@@ -1,0 +1,16 @@
+id: aplus-q-0046
+exam: aplus
+lang: de
+scenario: "Das Windows-11-Setup meldet, dass ein neuer PC die Anforderungen nicht erfüllt. Die Firmware zeigt, dass CSM aktiviert und das Firmware-TPM ausgeschaltet ist."
+options:
+  - { id: a, text: "Mehr RAM installieren" }
+  - { id: b, text: "Zu MBR-Datenträgern wechseln" }
+  - { id: c, text: "UEFI-Modus mit Secure Boot aktivieren und das TPM einschalten" }
+  - { id: d, text: "Virtualisierung deaktivieren" }
+question: "Was sollte geändert werden?"
+explanation:
+  correct: "Windows 11 benötigt UEFI, Secure-Boot-Fähigkeit und TPM 2.0."
+  wrong:
+    a: "Nicht das gezeigte Problem."
+    b: "Falsche Richtung."
+    d: "Unerheblich."

@@ -1,0 +1,31 @@
+id: aplus-q-0161
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The same Wi-Fi problem was solved four times by four different technicians."
+question: "What would help most?"
+options:
+  - { id: a, text: "More technicians" }
+  - { id: b, text: "Longer tickets" }
+  - { id: c, text: "Remove Wi-Fi" }
+  - { id: d, text: "A knowledge base article linked to the tickets, and a problem record for the root cause" }
+answer: [d]
+explanation:
+  correct: "KB articles reuse fixes; problem management removes the cause."
+  wrong:
+    a: "Does not share the fix."
+    b: "Not the issue."
+    c: "Unrealistic."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-2-v15/
+    title: "CompTIA A+ Core 2 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1202"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cysa-q-0088
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The team updates contact lists, tests backups and runs a tabletop exercise."
+question: "Which incident response phase is this?"
+options:
+  - { id: a, text: "Preparation" }
+  - { id: b, text: "Containment" }
+  - { id: c, text: "Eradication" }
+  - { id: d, text: "Recovery" }
+answer: [a]
+explanation:
+  correct: "Preparation builds readiness before incidents."
+  wrong:
+    b: "During an incident."
+    c: "Removing the cause."
+    d: "Restoring operations."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3 Incident Response Recommendations (NIST)"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

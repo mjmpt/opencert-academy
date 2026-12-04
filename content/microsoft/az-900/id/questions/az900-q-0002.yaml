@@ -1,0 +1,20 @@
+id: az900-q-0002
+exam: az-900
+lang: id
+scenario: >
+  Sebuah firma hukum mengganti server email on-premises miliknya dengan Microsoft 365, penawaran software as a service (SaaS). Mitra pengelola bertanya tugas mana yang tetap menjadi tanggung jawab firma setelah pemindahan tersebut.
+question: >
+  Dua tanggung jawab manakah yang tetap berada pada firma hukum tersebut? Pilih dua.
+options:
+  - { id: a, text: "Keamanan fisik pusat data" }
+  - { id: b, text: "Informasi dan data yang disimpan dalam layanan" }
+  - { id: c, text: "Akun dan identitas pengguna" }
+  - { id: d, text: "Menambal sistem operasi server email" }
+  - { id: e, text: "Memelihara switch jaringan" }
+explanation:
+  correct: >
+    Apa pun jenis layanannya, pelanggan selalu mempertahankan tanggung jawab atas informasi dan datanya, perangkatnya, serta akun dan identitasnya.
+  wrong:
+    a: Keamanan fisik pusat data selalu menjadi tugas Microsoft.
+    d: Pada SaaS, penyedia menjalankan dan menambal sistem operasi.
+    e: Perangkat keras jaringan di pusat data adalah milik penyedia.

@@ -1,0 +1,31 @@
+id: aif-q-0024
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team changes its production prompt often and wants to know which version produced which answers, and to roll back quickly."
+question: "Which AWS feature helps?"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+answer: [a]
+explanation:
+  correct: "Bedrock Prompt Management stores prompts with variables and versions so teams can test, track and roll back."
+  wrong:
+    b: "Artifact provides compliance reports."
+    c: "Macie finds sensitive data."
+    d: "Model Monitor tracks model and data quality."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html
+    title: "Prompt Management (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["prompt management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

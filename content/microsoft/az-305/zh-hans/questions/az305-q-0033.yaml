@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: zh-hans
+scenario: "另一家公司遭遇勒索软件攻击后，董事会要求：即使是被入侵的管理员，也不能在没有第二人批准的情况下删除备份。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "使用 LRS 存储帐户进行备份" }
+  - { id: b, text: "为节省成本而禁用软删除" }
+  - { id: c, text: "更频繁地进行备份" }
+  - { id: d, text: "带 Resource Guard 的多用户授权，并结合软删除和不可变保管库" }
+explanation:
+  correct: "Resource Guard 要求关键操作获得另一个租户或团队的批准，而软删除和不可变性可保护恢复点。"
+  wrong:
+    a: "无法防止删除。"
+    b: "这会移除保护。"
+    c: "无法阻止删除。"

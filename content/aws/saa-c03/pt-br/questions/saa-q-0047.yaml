@@ -1,0 +1,16 @@
+id: saa-q-0047
+exam: saa-c03
+lang: pt-br
+scenario: "Uma aplicação no EC2 precisa ler objetos de um bucket do S3."
+question: "Qual é a forma mais segura de conceder esse acesso?"
+options:
+  - { id: a, text: "Guardar as chaves de acesso de um usuário do IAM na instância" }
+  - { id: b, text: "Anexar uma função do IAM com uma política que permita leitura desse bucket" }
+  - { id: c, text: "Tornar o bucket público" }
+  - { id: d, text: "Usar as chaves da conta root" }
+explanation:
+  correct: "As funções de instância fornecem credenciais temporárias, limitadas pela política."
+  wrong:
+    a: "Credenciais de longo prazo gravadas no disco."
+    c: "Expõe os dados."
+    d: "Nunca para aplicações."

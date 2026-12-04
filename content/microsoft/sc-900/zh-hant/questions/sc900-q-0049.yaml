@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: zh-hant
+scenario: "公司使用一項 SaaS 電子郵件服務。"
+question: "哪一項責任始終由客戶承擔？"
+options:
+  - { id: a, text: "實體資料中心安全" }
+  - { id: b, text: "帳戶、身分以及儲存在服務中的資料" }
+  - { id: c, text: "修補電子郵件伺服器" }
+  - { id: d, text: "供應商資料中心的網路控制" }
+explanation:
+  correct: "客戶始終擁有資訊、裝置與身分。"
+  wrong:
+    a: "由供應商負責。"
+    c: "在 SaaS 中由供應商負責。"
+    d: "由供應商負責。"

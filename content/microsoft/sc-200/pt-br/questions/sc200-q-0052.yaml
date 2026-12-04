@@ -1,0 +1,16 @@
+id: sc200-q-0052
+exam: sc-200
+lang: pt-br
+scenario: "Uma consulta de hunting faz join entre uma tabela grande de processos e uma tabela grande de rede e expira por tempo limite."
+question: "Qual é a melhor otimização?"
+options:
+  - { id: a, text: "Remover o filtro de tempo" }
+  - { id: b, text: "Usar search *" }
+  - { id: c, text: "Adicionar mais colunas dos dois lados" }
+  - { id: d, text: "Filtrar os dois lados por tempo e condições e projetar as colunas necessárias antes do join" }
+explanation:
+  correct: "Reduzir linhas e colunas antes de um join deixa as consultas mais rápidas e evita os limites."
+  wrong:
+    a: "Faz a consulta varrer mais dados."
+    b: "Varre tudo."
+    c: "Deixa o join mais pesado."

@@ -1,0 +1,16 @@
+id: az900-q-0131
+exam: az-900
+lang: ja
+scenario: "オフィスネットワーク外からのサインインにはMFAを要求し、内部からのサインインには要求しないようにする必要があります。"
+question: "この判定を行う機能はどれですか。"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Conditional Access" }
+  - { id: d, text: "ストレージファイアウォール" }
+explanation:
+  correct: "Conditional Accessは、場所などのシグナルを使用してMFAの要求やブロックを行います。"
+  wrong:
+    a: "リソースをガバナンスします。"
+    b: "リソースの状態を把握します。"
+    d: "ストレージを保護します。"

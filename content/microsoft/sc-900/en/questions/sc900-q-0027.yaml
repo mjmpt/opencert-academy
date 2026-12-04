@@ -1,0 +1,31 @@
+id: sc900-q-0027
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In Microsoft Sentinel, an analyst wants a workflow that notifies the network team and blocks a user whenever a high-severity phishing incident is created."
+question: "What should be built?"
+options:
+  - { id: a, text: "A playbook based on Azure Logic Apps, triggered by an automation rule" }
+  - { id: b, text: "A workbook" }
+  - { id: c, text: "A data connector" }
+  - { id: d, text: "A sensitivity label" }
+answer: [a]
+explanation:
+  correct: "Sentinel playbooks are Logic Apps workflows, and automation rules can run them when incidents are created."
+  wrong:
+    b: "Workbooks are dashboards."
+    c: "Connectors ingest data."
+    d: "Purview classification."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    title: "What is Microsoft Sentinel? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["microsoft sentinel"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0082
+exam: netplus
+lang: pt-br
+scenario: "Os comandos dos engenheiros de rede nos roteadores precisam ser autorizados comando a comando e registrados de forma centralizada."
+question: "Qual protocolo AAA atende melhor?"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "LDAP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "O TACACS+ separa autenticação, autorização e contabilização, e oferece autorização por comando."
+  wrong:
+    b: "Combina autenticação e autorização, e é comum no acesso à rede, não no controle de comandos do equipamento."
+    c: "Consultas a diretório."
+    d: "Monitoramento."

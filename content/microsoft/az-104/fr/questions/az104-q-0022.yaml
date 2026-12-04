@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: fr
+scenario: "Les blobs doivent passer au niveau Froid 30 jours après la dernière modification, vers Archive après 180 jours, et être supprimés après sept ans."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Une stratégie d'accès stockée" }
+  - { id: b, text: "La réplication d'objet" }
+  - { id: c, text: "Une stratégie de gestion du cycle de vie" }
+  - { id: d, text: "Un verrou de ressource" }
+explanation:
+  correct: "Les règles de gestion du cycle de vie déplacent les blobs entre niveaux et les suppriment selon leur ancienneté."
+  wrong:
+    a: "Contrôle les SAS."
+    b: "Copie des blobs."
+    d: "Empêche les modifications."

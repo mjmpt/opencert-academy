@@ -1,0 +1,16 @@
+id: ccsp-q-0042
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "四家区域性医院共享同一个云平台，该平台受它们共同的合规与安全要求约束。没有其他客户使用该平台。"
+question: "这属于哪种部署模型？"
+options:
+  - { id: a, text: "社区云" }
+  - { id: b, text: "公有云" }
+  - { id: c, text: "混合云" }
+  - { id: d, text: "私有云" }
+explanation:
+  correct: "NIST SP 800-145 将社区云定义为专为具有共同关切点的特定组织社区配置的云基础设施。"
+  wrong:
+    b: "公有云面向普通公众开放。"
+    c: "混合云结合了两个或多个不同的基础设施。"
+    d: "私有云仅服务于单一组织。"

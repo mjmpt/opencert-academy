@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: pt-br
+scenario: "As VMs de uma sub-rede precisam acessar uma API de parceiro que só autoriza alguns endereços IP fixos."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "IPs públicos em cada VM" }
+  - { id: b, text: "Acesso de saída padrão" }
+  - { id: c, text: "Um endpoint privado" }
+  - { id: d, text: "Um NAT Gateway com um prefixo de IP público na sub-rede" }
+explanation:
+  correct: "O NAT Gateway dá às sub-redes acesso de saída por meio de IPs públicos estáticos ou de um prefixo."
+  wrong:
+    a: "Muitos endereços, com mais exposição."
+    b: "Não tem IP fixo e está sendo desativado."
+    c: "Serve para acesso de entrada aos serviços PaaS."

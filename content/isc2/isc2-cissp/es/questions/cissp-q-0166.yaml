@@ -1,0 +1,16 @@
+id: cissp-q-0166
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa contrata a una firma externa para auditar sus controles, de modo que los resultados puedan compartirse con clientes y reguladores."
+question: "¿Qué tipo de auditoría es?"
+options:
+  - { id: a, text: "Auditoría externa (de terceros)" }
+  - { id: b, text: "Auditoría interna" }
+  - { id: c, text: "Autoevaluación" }
+  - { id: d, text: "Revisión de código" }
+explanation:
+  correct: "Las auditorías de terceros las realiza una firma independiente y ofrecen la mayor garantía a las partes externas."
+  wrong:
+    b: "La realiza el propio personal de la empresa."
+    c: "Es la opción menos independiente."
+    d: "Es una prueba técnica, no una auditoría."

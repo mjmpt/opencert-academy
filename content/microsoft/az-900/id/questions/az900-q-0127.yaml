@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: id
+scenario: "Aplikasi lama yang dipindahkan ke Azure VM memerlukan domain join, LDAP, dan Kerberos, tetapi tim tidak ingin menjalankan domain controller."
+question: "Apa yang harus mereka gunakan?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra Domain Services menyediakan domain terkelola dengan fitur AD klasik."
+  wrong:
+    a: "Kebijakan masuk (sign-in)."
+    b: "Pengguna eksternal."
+    d: "Izin sumber daya."

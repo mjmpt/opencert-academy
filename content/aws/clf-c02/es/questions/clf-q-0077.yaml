@@ -1,0 +1,16 @@
+id: clf-q-0077
+exam: clf-c02
+lang: es
+scenario: "Un equipo de soporte quiere leer automáticamente los correos de los clientes y marcar los que tienen un sentimiento negativo para que una persona los atienda primero."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+explanation:
+  correct: "Amazon Comprehend usa procesamiento de lenguaje natural para encontrar el sentimiento, las entidades y las frases clave del texto."
+  wrong:
+    a: "Textract extrae texto de documentos; no evalúa el sentimiento."
+    b: "Polly convierte texto en voz."
+    c: "Rekognition analiza imágenes y vídeo."

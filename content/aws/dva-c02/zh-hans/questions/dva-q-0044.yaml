@@ -1,0 +1,16 @@
+id: dva-q-0044
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 Python 函数依赖包含原生代码的库。它在开发人员的 Mac 上运行正常，但在 Lambda 中因导入错误而失败。"
+question: "最佳修复方法是什么？"
+options:
+  - { id: a, text: "增加函数内存" }
+  - { id: b, text: "在类似 Lambda 的环境中构建依赖，例如使用 sam build --use-container" }
+  - { id: c, text: "改用异步调用" }
+  - { id: d, text: "将该库保存在环境变量中" }
+explanation:
+  correct: "原生库必须针对 Lambda 运行时的操作系统和架构进行编译；在与 Lambda 匹配的容器中构建即可实现这一点。"
+  wrong:
+    a: "增加内存无法修复为其他平台构建的二进制文件。"
+    c: "调用类型与此无关。"
+    d: "无法用于存储二进制文件。"

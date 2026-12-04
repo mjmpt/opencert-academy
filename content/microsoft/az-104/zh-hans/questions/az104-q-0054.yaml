@@ -1,0 +1,16 @@
+id: az104-q-0054
+exam: az-104
+lang: zh-hans
+scenario: "Spoke A 和 Spoke B 各自与中心 VNet 对等互连。Spoke A 中的 VM 无法访问 Spoke B 中的 VM。"
+question: "原因是什么？"
+options:
+  - { id: a, text: "对等互连不具有传递性" }
+  - { id: b, text: "对等互连需要公共 IP" }
+  - { id: c, text: "Spoke 必须位于不同区域" }
+  - { id: d, text: "NSG 默认会阻止所有对等互连流量" }
+explanation:
+  correct: "Spoke 到 Spoke 的流量需要直接对等互连，或者通过中心中的网络设备进行路由。"
+  wrong:
+    b: "对等互连使用的是专用 IP。"
+    c: "这不是必需的。"
+    d: "AllowVnetInBound 包括对等互连的 VNet。"

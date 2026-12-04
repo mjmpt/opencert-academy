@@ -1,0 +1,16 @@
+id: cissp-q-0145
+exam: isc2-cissp
+lang: es
+scenario: "Una agencia pública necesita que un alto cargo decida formalmente que el riesgo residual de un sistema nuevo es aceptable antes de que entre en funcionamiento."
+question: "¿Cómo se llama esta decisión?"
+options:
+  - { id: a, text: "Certificación" }
+  - { id: b, text: "Evaluación Common Criteria" }
+  - { id: c, text: "Línea base de acreditación" }
+  - { id: d, text: "Autorización para operar (ATO)" }
+explanation:
+  correct: "Un responsable autorizador concede la autorización para operar tras revisar los resultados de la evaluación y el riesgo residual."
+  wrong:
+    a: "La certificación es la evaluación técnica."
+    b: "Es una evaluación de producto, no la aprobación de un sistema."
+    c: "No es un término formal para esa decisión."

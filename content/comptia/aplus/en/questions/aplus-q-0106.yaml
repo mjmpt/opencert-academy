@@ -1,0 +1,31 @@
+id: aplus-q-0106
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A school needs low-maintenance shared laptops with cloud sign-in and automatic updates."
+question: "Which OS fits best?"
+options:
+  - { id: a, text: "ChromeOS" }
+  - { id: b, text: "Windows Server" }
+  - { id: c, text: "A Linux server distribution" }
+  - { id: d, text: "iPadOS on desktops" }
+answer: [a]
+explanation:
+  correct: "ChromeOS is simple, cloud-centric and updates automatically."
+  wrong:
+    b: "Server OS."
+    c: "Not a desktop fit."
+    d: "Not a laptop OS."
+sources:
+  - url: https://documentation.ubuntu.com/server/how-to/software/package-management/
+    title: "Package management (Ubuntu Server documentation)"
+    checked: 2026-11-24
+    expect: ["apt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

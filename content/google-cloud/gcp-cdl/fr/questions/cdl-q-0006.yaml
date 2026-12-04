@@ -1,0 +1,16 @@
+id: cdl-q-0006
+exam: gcp-cdl
+lang: fr
+scenario: "Une équipe veut un contrôle total sur le système d'exploitation et les logiciels installés de ses serveurs dans le cloud."
+question: "Quel modèle de service offre ce contrôle ?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Fonctions serverless" }
+explanation:
+  correct: "L'infrastructure en tant que service vous donne des machines virtuelles dont vous gérez le système d'exploitation, l'environnement d'exécution et les applications, ce qui offre le plus de contrôle."
+  wrong:
+    a: "Avec le SaaS, le fournisseur gère tout, sauf vos données et vos paramètres."
+    c: "Avec le PaaS, le fournisseur gère le système d'exploitation et l'environnement d'exécution."
+    d: "Le fournisseur gère les serveurs et l'environnement d'exécution."

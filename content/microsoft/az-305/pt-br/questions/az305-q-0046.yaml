@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: pt-br
+scenario: "Os pedidos precisam ser processados em sequência para cada cliente, com detecção de duplicidade e envio para a fila de mensagens mortas (dead-letter)."
+question: "Qual serviço atende?"
+options:
+  - { id: a, text: "Azure Service Bus com sessões" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "As sessões do Service Bus garantem o processamento ordenado por chave, com detecção de duplicidade e filas de mensagens mortas."
+  wrong:
+    b: "Roteamento de eventos, sem sessões ordenadas por chave."
+    c: "Não tem sessões nem detecção de duplicidade."
+    d: "É um serviço de streaming, sem dead-lettering por mensagem."

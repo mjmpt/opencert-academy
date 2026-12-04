@@ -1,0 +1,16 @@
+id: dva-q-0067
+exam: dva-c02
+lang: pt-br
+scenario: "Um desenvolvedor de plantão precisa das invocações mais lentas de uma função Lambda na última hora, agrupadas em intervalos de cinco minutos."
+question: "Qual ferramenta e qual consulta se encaixam?"
+options:
+  - { id: a, text: "Histórico de eventos do CloudTrail" }
+  - { id: b, text: "CloudWatch Logs Insights com stats max(@duration) by bin(5m)" }
+  - { id: c, text: "S3 Select no bucket de logs" }
+  - { id: d, text: "Regras do AWS Config" }
+explanation:
+  correct: "O Logs Insights lê campos do REPORT do Lambda, como @duration, e pode agregá-los com stats e bin."
+  wrong:
+    a: "Registra chamadas de API sobre recursos, não durações de invocação."
+    c: "Os logs do Lambda vão para o CloudWatch Logs por padrão."
+    d: "Avaliam a configuração dos recursos."

@@ -1,0 +1,31 @@
+id: cissp-q-0058
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An SQL injection attack targets a web form."
+question: "At which OSI layer does it operate?"
+options:
+  - { id: a, text: "Layer 2" }
+  - { id: b, text: "Layer 3" }
+  - { id: c, text: "Layer 7" }
+  - { id: d, text: "Layer 4" }
+answer: [c]
+explanation:
+  correct: "Injection attacks target the application layer."
+  wrong:
+    a: "Data link attacks include ARP spoofing."
+    b: "Network attacks include IP spoofing."
+    d: "Transport attacks include SYN floods."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/215/final
+    title: "SP 800-215, Guide to a Secure Enterprise Network Landscape (NIST)"
+    checked: 2026-11-23
+    expect: ["enterprise network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

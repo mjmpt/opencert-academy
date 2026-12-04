@@ -1,0 +1,31 @@
+id: sc200-q-0005
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Servers in the finance group must never have remediation actions taken without analyst approval, while laptops can be remediated automatically."
+question: "How should the analyst configure this?"
+options:
+  - { id: a, text: "Turn off automated investigation for the tenant" }
+  - { id: b, text: "Create device groups with different automation levels: semi-automated for finance servers, full for laptops" }
+  - { id: c, text: "Use one device group and train analysts" }
+  - { id: d, text: "Use an ASR rule" }
+answer: [b]
+explanation:
+  correct: "Device groups in Defender for Endpoint each have their own automation (remediation) level and can scope analyst permissions."
+  wrong:
+    a: "Affects all devices."
+    c: "Does not enforce the rule."
+    d: "ASR does not control remediation approval."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/machine-groups
+    title: "Create and manage device groups (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["device group", "remediation level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

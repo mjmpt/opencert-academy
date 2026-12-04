@@ -1,0 +1,31 @@
+id: cc-q-0081
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An email targets only the CFO, using details of a real acquisition to request a transfer."
+question: "What is this attack?"
+options:
+  - { id: a, text: "Smishing" }
+  - { id: b, text: "Whaling" }
+  - { id: c, text: "Tailgating" }
+  - { id: d, text: "Baiting" }
+answer: [b]
+explanation:
+  correct: "Whaling is spear phishing aimed at senior executives."
+  wrong:
+    a: "By SMS."
+    c: "Physical entry."
+    d: "Lures like USB drives."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/phishing
+    title: "Phishing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

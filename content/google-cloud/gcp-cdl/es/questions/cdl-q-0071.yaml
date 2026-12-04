@@ -1,0 +1,16 @@
+id: cdl-q-0071
+exam: gcp-cdl
+lang: es
+scenario: "Un equipo de finanzas quiere recibir un correo cuando el gasto pronosticado del mes de un proyecto vaya a superar su presupuesto."
+question: "¿Qué función encaja?"
+options:
+  - { id: a, text: "Cuotas de recursos" }
+  - { id: b, text: "Presupuestos de Cloud Billing con reglas de umbral sobre el costo pronosticado" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Carpetas de la organización" }
+explanation:
+  correct: "Los presupuestos envían alertas cuando los costos reales o pronosticados cruzan las reglas de umbral que define."
+  wrong:
+    a: "Las cuotas limitan el uso de recursos; no envían pronósticos de gasto."
+    c: "Es un modelo de precios para VMs, no una alerta."
+    d: "Las carpetas agrupan proyectos; no alertan sobre el gasto."

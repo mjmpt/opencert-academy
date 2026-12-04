@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: zh-hant
+scenario: "新的 Azure 環境必須從一開始就以相同方式設定身分識別、網路、原則與記錄，並且之後每個工作負載都要沿用。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "逐一手動建立每個工作負載訂用帳戶" }
+  - { id: b, text: "以 Cloud Adoption Framework 參考架構為基礎的 Azure landing zone" }
+  - { id: c, text: "所有工作負載共用一個 VNet" }
+  - { id: d, text: "等工作負載出現後再處理" }
+explanation:
+  correct: "Landing zone 提供事先準備好、受治理的環境，其中包含管理群組、原則、網路與監控，供工作負載使用。"
+  wrong:
+    a: "做法不一致。"
+    c: "它不是治理基礎。"
+    d: "事後補設定比較困難。"

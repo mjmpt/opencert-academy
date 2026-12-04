@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: ko
+scenario: "Standard 공용 부하 분산 장치 뒤에 있는 웹 VM이 비정상 상태로 표시되지만, 각 VM에 직접 연결하면 웹사이트가 정상 작동합니다."
+question: "가장 가능성이 높은 원인은 무엇입니까?"
+options:
+  - { id: a, text: "부하 분산 장치가 Basic SKU를 사용함" }
+  - { id: b, text: "NSG 규칙이 AzureLoadBalancer 서비스 태그의 트래픽을 거부함" }
+  - { id: c, text: "공용 IP가 정적임" }
+  - { id: d, text: "VM에 공용 IP 주소가 없음" }
+explanation:
+  correct: "상태 프로브는 AzureLoadBalancer 태그에서 전송되므로, 광범위한 거부 규칙이 이를 차단할 수 있습니다."
+  wrong:
+    a: "시나리오에서는 Standard를 사용한다고 명시되어 있습니다."
+    c: "Standard SKU에서는 정적 할당이 정상적인 구성입니다."
+    d: "부하 분산 장치 뒤의 VM에는 공용 IP가 필요하지 않습니다."

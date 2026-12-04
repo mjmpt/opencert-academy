@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: es
+scenario: "Las VM web detrás de un equilibrador de carga público Standard aparecen como no sanas, aunque el sitio web funciona al abrirlo directamente en cada VM."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "El equilibrador de carga usa el SKU Básico" }
+  - { id: b, text: "Una regla de NSG deniega el tráfico de la etiqueta de servicio AzureLoadBalancer" }
+  - { id: c, text: "La IP pública es estática" }
+  - { id: d, text: "Las VM no tienen direcciones IP públicas" }
+explanation:
+  correct: "Las sondas de estado proceden de la etiqueta AzureLoadBalancer; una regla de denegación demasiado amplia puede bloquearlas."
+  wrong:
+    a: "El escenario indica Standard."
+    c: "Lo esperado en Standard es que sea estática."
+    d: "No es necesario tenerlas detrás de un equilibrador de carga."

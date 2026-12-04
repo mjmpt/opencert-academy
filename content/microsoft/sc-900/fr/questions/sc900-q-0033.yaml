@@ -1,0 +1,16 @@
+id: sc900-q-0033
+exam: sc-900
+lang: fr
+scenario: "Un courriel d'hameçonnage, une connexion cloud suspecte et un processus malveillant sur un ordinateur portable font partie d'une même attaque."
+question: "Que fait Microsoft Defender XDR de ces signaux ?"
+options:
+  - { id: a, text: "Il les conserve comme des alertes distinctes dans des portails séparés" }
+  - { id: b, text: "Il les corrèle en un seul incident avec le récit complet de l'attaque" }
+  - { id: c, text: "Il supprime les alertes de faible gravité" }
+  - { id: d, text: "Il les transforme en étiquettes de sensibilité" }
+explanation:
+  correct: "Defender XDR corrèle les signaux du courriel, de l'identité, des points de terminaison et des applications en incidents, et prend en charge la réponse automatisée."
+  wrong:
+    a: "XDR les corrèle."
+    c: "Ce n'est pas son rôle."
+    d: "Sans rapport."

@@ -1,0 +1,31 @@
+id: a85-q-0063
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Authentication failures affect only the student SSID, in all buildings, since 09:30."
+question: "What does this scope suggest?"
+options:
+  - { id: a, text: "A shared component for that SSID, such as its RADIUS policy or certificate" }
+  - { id: b, text: "One faulty AP" }
+  - { id: c, text: "A cable fault" }
+  - { id: d, text: "A switch PoE problem" }
+answer: [a]
+explanation:
+  correct: "Wide scope limited to one SSID points to a shared SSID or authentication component."
+  wrong:
+    b: "Would affect one area."
+    c: "Would be local."
+    d: "Would be local and affect all SSIDs."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

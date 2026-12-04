@@ -1,0 +1,120 @@
+# Microsoft Security Operations Analyst, exam SC-200. Facts read on Microsoft Learn on 2026-11-23
+# (certification page and study guide; study guide lists skills measured as of October 21, 2026).
+# Skills copied from the study guide (Microsoft Learn, CC BY 4.0).
+checked: 2026-11-23
+
+exams:
+  - id: sc-200
+    vendor: Microsoft
+    name: "Microsoft Certified: Security Operations Analyst Associate"
+    code: SC-200
+    version: "skills measured as of 2026-10-21"
+    target_for_content: true
+    exam_languages: [en, ja, zh-Hans, ko, fr, de, es, pt-BR, zh-Hant, it]
+    language_notes: "Localized versions are updated about eight weeks after the English version. Candidates can request 30 extra minutes if their language is not offered."
+    question_count: not stated
+    duration_minutes: 100
+    passing_score: "700"
+    aliases: ["Security Operations Analyst", "Security Operations Analyst Associate", "SC200", "Microsoft SOC Analyst"]
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; associate exams usually have 40 to 60 questions." }
+    price_usd: "not stated (based on the country or region where the exam is proctored)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200
+    skills_checked: 2026-11-23
+    domains:
+      - id: sc200-1
+        name: Manage a security operations environment
+        weight: "40-45%"
+        objectives:
+          - id: sc200-1.1
+            name: Configure automation for Microsoft Defender XDR and Microsoft Sentinel
+            skills:
+              - { id: sc200-1.1.1, name: Configure email notifications in Microsoft Defender XDR, including incidents, actions, and threat analytics }
+              - { id: sc200-1.1.2, name: "Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation" }
+              - { id: sc200-1.1.3, name: Configure Microsoft Defender for Endpoint advanced features }
+              - { id: sc200-1.1.4, name: Configure rules settings in Microsoft Defender for Endpoint }
+              - { id: sc200-1.1.5, name: Configure custom data collection in Microsoft Defender for Endpoint }
+              - { id: sc200-1.1.6, name: "Configure security policies for Microsoft Defender for Endpoint, including attack surface reduction (ASR) rules" }
+              - { id: sc200-1.1.7, name: Manage automated investigation and response capabilities in Microsoft Defender XDR }
+              - { id: sc200-1.1.8, name: Configure automatic attack disruption in Microsoft Defender XDR }
+              - { id: sc200-1.1.9, name: "Configure and manage device groups, permissions, and automation levels in Microsoft Defender for Endpoint" }
+              - { id: sc200-1.1.10, name: Create and configure automation rules in Microsoft Sentinel }
+              - { id: sc200-1.1.11, name: Create and configure Microsoft Sentinel playbooks }
+          - id: sc200-1.2
+            name: Configure the Microsoft Sentinel SIEM and platform
+            skills:
+              - { id: sc200-1.2.1, name: Specify Microsoft Sentinel roles }
+              - { id: sc200-1.2.2, name: "Manage data retention for XDR and Microsoft Sentinel tables, including Analytics, Data lake, and XDR tiers" }
+              - { id: sc200-1.2.3, name: Create and configure Microsoft Sentinel workbooks }
+              - { id: sc200-1.2.4, name: "Optimize the Microsoft Sentinel platform, including SOC optimization recommendations" }
+          - id: sc200-1.3
+            name: Ingest data into the Microsoft Sentinel SIEM and platform
+            skills:
+              - { id: sc200-1.3.1, name: "Select data connectors based on data source requirements, including Windows logs and security events" }
+              - { id: sc200-1.3.2, name: "Configure collection of Windows Security events by using Windows Security Events via AMA, including data collection rules" }
+              - { id: sc200-1.3.3, name: Plan and configure collection of Windows Security events by using Windows Event Forwarding (WEF) }
+              - { id: sc200-1.3.4, name: Plan and configure Syslog via AMA and Common Event Format (CEF) via AMA connectors }
+              - { id: sc200-1.3.5, name: Configure collection of Azure activity logs by using Azure Policy and resource diagnostic settings }
+              - { id: sc200-1.3.6, name: Ingest threat indicators into Microsoft Sentinel }
+              - { id: sc200-1.3.7, name: Create custom log tables in the workspace to store ingested data }
+          - id: sc200-1.4
+            name: Configure detections
+            skills:
+              - { id: sc200-1.4.1, name: Create custom detection rules by using Advanced Hunting in Microsoft Defender XDR }
+              - { id: sc200-1.4.2, name: Manage custom detection rules in Microsoft Defender XDR }
+              - { id: sc200-1.4.3, name: "Configure and manage analytics rules in Microsoft Sentinel SIEM, including scheduled, near-real time (NRT), threat intelligence, and machine learning" }
+              - { id: sc200-1.4.4, name: Analyze attack vector coverage by using the MITRE ATT&CK matrix }
+              - { id: sc200-1.4.5, name: Configure anomalies in Microsoft Sentinel }
+      - id: sc200-2
+        name: Respond to security incidents
+        weight: "35-40%"
+        objectives:
+          - id: sc200-2.1
+            name: Respond to alerts and incidents in Microsoft Defender XDR
+            skills:
+              - { id: sc200-2.1.1, name: "Investigate and remediate threats by using Microsoft Defender for Office 365, including automatic attack disruption" }
+              - { id: sc200-2.1.2, name: Investigate and remediate threats or compromised entities identified by Microsoft Purview }
+              - { id: sc200-2.1.3, name: Investigate and remediate alerts and incidents identified by Microsoft Defender for Cloud workload protections }
+              - { id: sc200-2.1.4, name: Investigate and remediate security risks identified by Microsoft Defender for Cloud Apps }
+              - { id: sc200-2.1.5, name: Investigate and remediate compromised identities that are identified by Microsoft Entra ID }
+              - { id: sc200-2.1.6, name: Investigate and remediate security alerts from Microsoft Defender for Identity }
+              - { id: sc200-2.1.7, name: Investigate and remediate alerts and incidents identified by Microsoft Sentinel }
+              - { id: sc200-2.1.8, name: "Investigate incidents by using agentic AI, including embedded Microsoft Security Copilot" }
+              - { id: sc200-2.1.9, name: "Investigate complex attacks, such as multi-stage, multi-domain, and lateral movement" }
+              - { id: sc200-2.1.10, name: Manage security incidents by using case management }
+          - id: sc200-2.2
+            name: Respond to alerts and incidents in Microsoft Defender for Endpoint
+            skills:
+              - { id: sc200-2.2.1, name: Investigate device timelines }
+              - { id: sc200-2.2.2, name: "Perform actions on the device, including live response and collecting investigation packages" }
+              - { id: sc200-2.2.3, name: Perform evidence and entity investigation }
+              - { id: sc200-2.2.4, name: Investigate and remediate incidents identified by automatic attack disruption }
+          - id: sc200-2.3
+            name: Investigate Microsoft 365 activities to identify threats
+            skills:
+              - { id: sc200-2.3.1, name: Investigate threats by using Microsoft Purview Audit }
+              - { id: sc200-2.3.2, name: Investigate threats by using Content search in Microsoft Purview eDiscovery }
+              - { id: sc200-2.3.3, name: Investigate threats by using Microsoft Graph activity logs }
+      - id: sc200-3
+        name: Perform threat hunting
+        weight: "20-25%"
+        objectives:
+          - id: sc200-3.1
+            name: Detect threats by using Microsoft Defender XDR
+            skills:
+              - { id: sc200-3.1.1, name: Identify the appropriate table to use in a KQL query }
+              - { id: sc200-3.1.2, name: Identify threats by using Kusto Query Language (KQL) }
+              - { id: sc200-3.1.3, name: Create Advanced Hunting queries }
+              - { id: sc200-3.1.4, name: Interpret threat analytics in Microsoft Defender XDR }
+              - { id: sc200-3.1.5, name: "Create hunting graphs, including blast radius" }
+              - { id: sc200-3.1.6, name: Analyze relationships between entities by using Sentinel Graph }
+          - id: sc200-3.2
+            name: Detect threats by using the Microsoft Sentinel platform
+            skills:
+              - { id: sc200-3.2.1, name: Create and monitor hunting queries }
+              - { id: sc200-3.2.2, name: Create and manage KQL jobs in Data lake }
+              - { id: sc200-3.2.3, name: Create and manage Summary rule tables for querying }
+              - { id: sc200-3.2.4, name: "Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server" }

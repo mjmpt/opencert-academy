@@ -1,0 +1,16 @@
+id: sc200-q-0016
+exam: sc-200
+lang: zh-hans
+scenario: "域控制器必须仅向 Sentinel 发送选定的安全事件 ID，以控制成本。"
+question: "哪种方法符合要求？"
+options:
+  - { id: a, text: "使用旧版 Log Analytics 代理收集所有事件" }
+  - { id: b, text: "使用 Windows Security Events via AMA，并配置使用 XPath 筛选事件 ID 的数据收集规则" }
+  - { id: c, text: "Azure 活动日志连接器" }
+  - { id: d, text: "Syslog via AMA" }
+explanation:
+  correct: "AMA 连接器使用数据收集规则，可通过 XPath 查询选择特定事件。"
+  wrong:
+    a: "代理已停用且无法进行精细筛选。"
+    c: "用于收集 Azure 控制平面活动，而非 Windows 事件。"
+    d: "用于 Linux syslog。"

@@ -1,0 +1,16 @@
+id: cissp-q-0168
+exam: isc2-cissp
+lang: zh-hans
+scenario: "SIEM 显示某用户在凌晨 03:00 从一个新国家下载的文件量是其平时的十倍。"
+question: "哪种能力最适合发现这种模式？"
+options:
+  - { id: a, text: "静态防火墙规则" }
+  - { id: b, text: "用户和实体行为分析（UEBA）" }
+  - { id: c, text: "文件完整性监控" }
+  - { id: d, text: "端口镜像" }
+explanation:
+  correct: "UEBA 为正常活动建立基线，并标记异常时间、流量和位置等偏差。"
+  wrong:
+    a: "它无法判断什么是正常行为。"
+    c: "它检测的是变更，而不是访问模式。"
+    d: "它收集流量，但不对其进行分析。"

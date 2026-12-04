@@ -1,0 +1,16 @@
+id: az900-q-0144
+exam: az-900
+lang: de
+scenario: "Die Finanzabteilung moechte die Azure-Rechnung nach Abteilung aufteilen."
+question: "Was sollte auf die Ressourcen angewendet werden?"
+options:
+  - { id: a, text: "Ressourcensperren" }
+  - { id: b, text: "Tags wie Department=Sales" }
+  - { id: c, text: "Verfügbarkeitszonen" }
+  - { id: d, text: "Private Endpunkte" }
+explanation:
+  correct: "Tags sind Name-Wert-Paare, nach denen die Kostenanalyse gruppieren kann."
+  wrong:
+    a: "Keine Auswirkung auf Berichte."
+    c: "Resilienz."
+    d: "Netzwerk."

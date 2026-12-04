@@ -1,0 +1,16 @@
+id: ccsp-q-0004
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "为理赔受理系统部署第二个云区域每年耗费 180,000 欧元；BIA 估算每停机一小时损失 50,000 欧元。"
+question: "哪一项分析能够支撑该项决策？"
+options:
+  - { id: a, text: "渗透测试" }
+  - { id: b, text: "数据分类" }
+  - { id: c, text: "威胁建模" }
+  - { id: d, text: "基于业务影响分析的成本效益分析" }
+explanation:
+  correct: "成本效益分析（CBA）利用 BIA 的影响数据，将控制措施的成本与其所能避免的损失加以比较。"
+  wrong:
+    a: "用于发现漏洞，而非提供成本论证。"
+    b: "用于为数据打标。"
+    c: "用于识别威胁。"

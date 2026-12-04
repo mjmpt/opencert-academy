@@ -1,0 +1,16 @@
+id: ccsp-q-0065
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Händler möchte die Anzahl der Systeme im Geltungsbereich von PCI DSS verringern. Kartennummern werden nur vom Zahlungsdienst benötigt."
+question: "Welche Technologie eignet sich am besten für die übrigen Systeme?"
+options:
+  - { id: a, text: "Tokenisierung, wobei die Kartennummern nur in einem gesicherten Token-Vault aufbewahrt werden" }
+  - { id: b, text: "Base64-Kodierung" }
+  - { id: c, text: "Hashing der Kartennummern ohne Salt in jedem System" }
+  - { id: d, text: "Speicherung der Kartennummern in einer versteckten Datenbankspalte" }
+explanation:
+  correct: "Systeme, die nur Tokens sehen, können außerhalb der Karteninhaberdaten-Umgebung liegen, wenn sie die echten Nummern nicht abrufen können."
+  wrong:
+    b: "Kodierung lässt sich von jedem umkehren."
+    c: "Kurze Kartennummern lassen sich per Brute-Force ermitteln."
+    d: "Es bleiben gespeicherte Daten im Geltungsbereich."

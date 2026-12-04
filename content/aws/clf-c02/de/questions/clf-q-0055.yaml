@@ -1,0 +1,16 @@
+id: clf-q-0055
+exam: clf-c02
+lang: de
+scenario: "Ein Webshop betreibt je einen Server in zwei Availability Zones hinter einem Load Balancer. Als eine Zone ein Stromproblem hatte, konnten Kunden unbemerkt weiter einkaufen."
+question: "Welchen Cloud-Vorteil zeigt dieses Design?"
+options:
+  - { id: a, text: "Elastizität" }
+  - { id: b, text: "Skaleneffekte" }
+  - { id: c, text: "Hochverfügbarkeit" }
+  - { id: d, text: "Agilität" }
+explanation:
+  correct: "Das Betreiben von Kopien in mehr als einer Availability Zone hält den Workload am Laufen, wenn eine Komponente oder Zone ausfällt; das ist Hochverfügbarkeit."
+  wrong:
+    a: "Elastizität bedeutet, dass Kapazität der Nachfrage folgt, nicht dass ein Ausfall überstanden wird."
+    b: "Dies bezieht sich auf die niedrigeren Stückpreise von AWS."
+    d: "Agilität ist die kurze Zeit von der Idee bis zum laufenden Experiment."

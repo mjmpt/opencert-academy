@@ -1,0 +1,16 @@
+id: aif-q-0036
+exam: aif-c01
+lang: ja
+scenario: "監査人が銀行に対して、AWS自身のSOCおよびISOコンプライアンスレポートの提出を求めています。"
+question: "銀行はどこからそれらをダウンロードできますか。"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AWS Artifactは、AWSのコンプライアンスレポートおよび契約へのオンデマンドアクセスを提供します。"
+  wrong:
+    a: "AWS CloudTrailは銀行のアカウント内のAPI呼び出しを記録します。"
+    b: "AWS Configはリソースの設定を記録します。"
+    c: "Amazon Inspectorは脆弱性をスキャンします。"

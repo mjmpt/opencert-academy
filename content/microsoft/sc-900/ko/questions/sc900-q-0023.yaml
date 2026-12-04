@@ -1,0 +1,16 @@
+id: sc900-q-0023
+exam: sc-900
+lang: ko
+scenario: "CTO는 클라우드 환경이 보안 권장 사항을 얼마나 잘 따르는지 하나의 백분율로 보고 싶어 합니다."
+question: "이를 제공하는 Defender for Cloud 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "규정 준수 점수" }
+  - { id: c, text: "인시던트 심각도" }
+  - { id: d, text: "보존 레이블" }
+explanation:
+  correct: "Defender for Cloud의 Secure Score는 보안 상태를 요약하며, 권장 사항을 해결하면 점수가 올라갑니다."
+  wrong:
+    b: "Purview의 규정 준수 조치 측정 항목입니다."
+    c: "경고에 적용됩니다."
+    d: "Purview 데이터 수명 주기입니다."

@@ -1,0 +1,31 @@
+id: jn-q-0035
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A voice gateway sends real-time media where a late packet is useless and retransmission would only add delay."
+question: "Which transport protocol type fits this traffic best?"
+options:
+  - { id: a, text: "Connectionless transport such as UDP" }
+  - { id: b, text: "Connection-oriented transport such as TCP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "ICMP" }
+answer: [a]
+explanation:
+  correct: "UDP sends datagrams without setup or retransmission, which suits real-time media that prefers skipping lost packets over waiting."
+  wrong:
+    b: "TCP retransmits lost data and waits, which adds delay that real-time media cannot use."
+    c: "ARP resolves IPv4 addresses to MAC addresses; it is not a transport protocol."
+    d: "ICMP carries error and diagnostic messages, not application media."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-24
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccna-q-0017
+exam: ccna-v2
+lang: ja
+scenario: "マルチレイヤスイッチが、VLAN 10 と 20 の間でルーティングを行う必要があります。"
+question: "何が必要ですか。"
+options:
+  - { id: a, text: "2 つの物理ルーテッドポートとトランク" }
+  - { id: b, text: "各アクセスポートのネイティブ VLAN" }
+  - { id: c, text: "EtherChannel" }
+  - { id: d, text: "IP アドレスを持つ VLAN 10 と 20 の SVI、および ip routing の有効化" }
+explanation:
+  correct: "スイッチ仮想インターフェイス (SVI) は、各 VLAN にレイヤ3のゲートウェイを与えます。ip routing を有効にすると、それらの間でルーティングできます。"
+  wrong:
+    a: "SVI が一般的な方法です。"
+    b: "ネイティブ VLAN はトランクに適用されます。"
+    c: "リンクをまとめても、ルーティングはできません。"

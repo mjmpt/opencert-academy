@@ -1,0 +1,16 @@
+id: saa-q-0070
+exam: saa-c03
+lang: es
+scenario: "Los archivos de registro se leen con frecuencia durante 30 días, rara vez durante un año, y después se borran."
+question: "¿Qué automatiza el control de costes de almacenamiento?"
+options:
+  - { id: a, text: "Traslados manuales cada mes" }
+  - { id: b, text: "Versionado" }
+  - { id: c, text: "Reglas de ciclo de vida de S3 con transiciones y caducidad" }
+  - { id: d, text: "Replicación entre Regiones" }
+explanation:
+  correct: "Las reglas de ciclo de vida mueven los objetos entre clases y los borran según su antigüedad."
+  wrong:
+    a: "Propenso a errores."
+    b: "Conserva las versiones antiguas."
+    d: "Añade coste."

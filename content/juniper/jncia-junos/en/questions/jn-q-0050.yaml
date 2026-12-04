@@ -1,0 +1,31 @@
+id: jn-q-0050
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Engineers authenticate through TACACS+. The team wants the device to try TACACS+ first and the local database after it."
+question: "Which statement does this?"
+options:
+  - { id: a, text: "set system authentication-order [ password tacplus ]" }
+  - { id: b, text: "set system authentication-order [ tacplus password ]" }
+  - { id: c, text: "set system login class tacplus" }
+  - { id: d, text: "set system services tacplus" }
+answer: [b]
+explanation:
+  correct: "authentication-order lists methods in the order Junos tries them; tacplus first, then password."
+  wrong:
+    a: "This tries the local database first."
+    c: "Login classes set permissions, not authentication order."
+    d: "This is not the statement for authentication order."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-user-accounts.html
+    title: "User accounts (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["user account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

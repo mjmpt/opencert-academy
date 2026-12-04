@@ -1,0 +1,16 @@
+id: cc-q-0090
+exam: isc2-cc
+lang: zh-hans
+scenario: "在签发账户之前，人力资源部门现场核验了新员工的护照原件。"
+question: "这属于哪一步骤？"
+options:
+  - { id: a, text: "身份核验（Identity proofing）" }
+  - { id: b, text: "授权" }
+  - { id: c, text: "权限撤销" }
+  - { id: d, text: "审计记账" }
+explanation:
+  correct: "身份核验用于确认申请者确为其所声称的本人。"
+  wrong:
+    b: "授权用于决定用户拥有的访问权限。"
+    c: "权限撤销用于移除不再需要的账户和访问权限。"
+    d: "审计记账用于记录用户的操作活动。"

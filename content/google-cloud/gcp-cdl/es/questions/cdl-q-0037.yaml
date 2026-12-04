@@ -1,0 +1,16 @@
+id: cdl-q-0037
+exam: gcp-cdl
+lang: es
+scenario: "Un CISO pregunta de dónde obtiene Google Threat Intelligence su información sobre los atacantes."
+question: "¿Qué conjunto de fuentes es correcto?"
+options:
+  - { id: a, text: "Datos de facturación y casos de soporte de los clientes" }
+  - { id: b, text: "La visibilidad global de Google, la experiencia en respuesta a incidentes de Mandiant y los datos colaborativos de VirusTotal" }
+  - { id: c, text: "Solo publicaciones públicas en redes sociales" }
+  - { id: d, text: "Datos de las VM privadas de cada cliente" }
+explanation:
+  correct: "Google Threat Intelligence combina la visibilidad global de Google, la respuesta a incidentes de primera línea de Mandiant y los datos colaborativos de amenazas de VirusTotal."
+  wrong:
+    a: "No son fuentes de inteligencia de amenazas."
+    c: "Demasiado limitado y no son las fuentes citadas."
+    d: "Google no lee las VM de los clientes para elaborar inteligencia."

@@ -1,0 +1,16 @@
+id: az900-q-0097
+exam: az-900
+lang: es
+scenario: "Un administrador quiere poner un grupo de recursos dentro de otro."
+question: "¿Qué es cierto?"
+options:
+  - { id: a, text: "Se permite anidar hasta seis niveles" }
+  - { id: b, text: "Solo se permite anidar dentro de una región" }
+  - { id: c, text: "Los grupos de recursos no se pueden anidar" }
+  - { id: d, text: "Anidar requiere una suscripción premium" }
+explanation:
+  correct: "Un recurso pertenece a un solo grupo de recursos, y los grupos de recursos no pueden contener otros grupos de recursos."
+  wrong:
+    a: "Eso vale para los grupos de administración."
+    b: "No hay ningún anidamiento."
+    d: "No es una función."

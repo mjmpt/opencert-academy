@@ -1,0 +1,16 @@
+id: az900-q-0060
+exam: az-900
+lang: id
+scenario: "Tim siaga toko online ingin menerima pesan teks dan email setiap kali CPU rata-rata VM checkout tetap di atas 90 persen selama 10 menit."
+question: "Apa yang harus dikonfigurasi oleh tim di Azure Monitor?"
+options:
+  - { id: a, text: "Aturan peringatan metrik yang menggunakan action group" }
+  - { id: b, text: "Kunci sumber daya pada VM checkout" }
+  - { id: c, text: "Rekomendasi Azure Advisor" }
+  - { id: d, text: "Tag bernama alert=cpu pada VM" }
+explanation:
+  correct: "Peringatan Azure Monitor mengevaluasi aturan pada metrik atau log. Ketika aturan memicu, action group mengirimkan pemberitahuan, seperti SMS dan email, atau memulai tindakan otomatis."
+  wrong:
+    b: "Kunci mencegah penghapusan atau perubahan. Kunci tidak memantau CPU."
+    c: "Advisor memberikan rekomendasi berkala, bukan pemberitahuan waktu nyata."
+    d: "Tag adalah label. Tag tidak memicu pemberitahuan dengan sendirinya."

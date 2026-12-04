@@ -1,0 +1,24 @@
+id: az900-q-0002
+exam: az-900
+lang: pt-br
+scenario: >
+  Um escritório de advocacia troca o servidor de e-mail local pelo Microsoft 365,
+  uma oferta de software como serviço (SaaS). O sócio-gestor pergunta quais tarefas
+  continuam com o escritório depois da mudança.
+question: >
+  Quais duas responsabilidades continuam com o escritório? Escolha duas.
+options:
+  - { id: a, text: "Segurança física do datacenter" }
+  - { id: b, text: "As informações e os dados guardados no serviço" }
+  - { id: c, text: "Contas e identidades dos usuários" }
+  - { id: d, text: "Atualizar o sistema operacional do servidor de e-mail" }
+  - { id: e, text: "Manter os switches de rede" }
+explanation:
+  correct: >
+    Qualquer que seja o tipo de serviço, o cliente sempre mantém a responsabilidade
+    pelas suas informações e dados, pelos seus dispositivos e pelas suas contas e
+    identidades.
+  wrong:
+    a: "A segurança física do datacenter é sempre da Microsoft."
+    d: "Em SaaS, o provedor opera e atualiza o sistema operacional."
+    e: "O hardware de rede do datacenter pertence ao provedor."

@@ -1,0 +1,16 @@
+id: ccsp-q-0082
+exam: isc2-ccsp
+lang: de
+scenario: "Während einer Untersuchung lassen sich Ereignisse aus drei Regionen und einer On-Premises-Firewall nicht in eine Reihenfolge bringen, weil die Zeitstempel um Minuten abweichen."
+question: "Was hätte dies verhindert?"
+options:
+  - { id: a, text: "Speicherung der Protokolle als Klartext" }
+  - { id: b, text: "Größere Protokollmengen" }
+  - { id: c, text: "Synchronisation aller Uhren mit einer vertrauenswürdigen Zeitquelle und Protokollierung in UTC" }
+  - { id: d, text: "Schnelleres Löschen alter Protokolle" }
+explanation:
+  correct: "Genaue, synchronisierte Zeitstempel sind erforderlich, um Ereignisse systemübergreifend zu korrelieren."
+  wrong:
+    a: "Das Format korrigiert keine Zeitabweichungen."
+    b: "Die Größe korrigiert keine Zeitabweichungen."
+    d: "Nicht zutreffend."

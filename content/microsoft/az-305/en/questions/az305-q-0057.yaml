@@ -1,0 +1,31 @@
+id: az305-q-0057
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "VMs in a subnet must reach a partner API that allowlists only a few fixed IP addresses."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Public IPs on each VM" }
+  - { id: b, text: "Default outbound access" }
+  - { id: c, text: "A private endpoint" }
+  - { id: d, text: "A NAT Gateway with a public IP prefix on the subnet" }
+answer: [d]
+explanation:
+  correct: "NAT Gateway gives subnets outbound access through static public IPs or a prefix."
+  wrong:
+    a: "Many addresses, more exposure."
+    b: "No fixed IP and being retired."
+    c: "For inbound access to PaaS services."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview
+    title: "What is Azure NAT Gateway? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["nat gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

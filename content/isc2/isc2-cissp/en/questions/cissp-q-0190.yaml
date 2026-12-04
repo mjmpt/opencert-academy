@@ -1,0 +1,31 @@
+id: cissp-q-0190
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The corporate Wi-Fi uses WPA2 with one pre-shared key printed on a card in the break room. A contractor who left last year still knows the key."
+question: "Which change BEST fixes the underlying weakness?"
+options:
+  - { id: a, text: "Hide the SSID" }
+  - { id: b, text: "Change the pre-shared key every quarter" }
+  - { id: c, text: "Use WPA3-Enterprise with 802.1X so each user or device authenticates with its own credentials" }
+  - { id: d, text: "Filter clients by MAC address" }
+answer: [c]
+explanation:
+  correct: "Enterprise mode ties access to individual identities through a RADIUS server, so one account can be revoked without changing anything for everyone else. WPA3 also adds stronger protection for the handshake."
+  wrong:
+    a: "Hidden SSIDs are still visible in probe traffic."
+    b: "Still a shared secret, and it leaks again with every departure."
+    d: "MAC addresses are easy to spoof."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/153/final
+    title: "SP 800-153, Guidelines for Securing Wireless Local Area Networks (NIST)"
+    checked: 2026-12-02
+    expect: ["wireless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

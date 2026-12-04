@@ -1,0 +1,16 @@
+id: a85-q-0033
+exam: hpe6-a85
+lang: es
+scenario: "Un estudiante conecta un router doméstico a una toma de pared y los clientes empiezan a recibir direcciones erróneas."
+question: "¿Qué buena práctica de LAN lo evita?"
+options:
+  - { id: a, text: "Mayor prioridad PoE" }
+  - { id: b, text: "Más SSID" }
+  - { id: c, text: "DHCP snooping con solo los uplinks como confiables" }
+  - { id: d, text: "Menor potencia de transmisión" }
+explanation:
+  correct: "DHCP snooping descarta los mensajes de servidor DHCP que llegan por puertos de acceso no confiables."
+  wrong:
+    a: "No tiene relación."
+    b: "No tiene relación."
+    d: "No tiene relación."

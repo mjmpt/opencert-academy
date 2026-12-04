@@ -1,0 +1,16 @@
+id: cc-q-0027
+exam: isc2-cc
+lang: es
+scenario: "Un auditor encuentra una cuenta \"scanner\" que usan varios empleados, con una contraseña sin cambiar desde hace cinco años."
+question: "¿Cuál es la principal preocupación de seguridad?"
+options:
+  - { id: a, text: "La cuenta usa demasiado almacenamiento" }
+  - { id: b, text: "Los escáneres no necesitan cuentas" }
+  - { id: c, text: "La contraseña es demasiado corta" }
+  - { id: d, text: "Las acciones no pueden rastrearse hasta una sola persona" }
+explanation:
+  correct: "Las cuentas compartidas rompen la rendición de cuentas. Reemplácelas por cuentas individuales o por una cuenta en bóveda con registro de préstamos."
+  wrong:
+    a: "El almacenamiento no es una preocupación de seguridad aquí."
+    b: "Muchos dispositivos sí las necesitan; el problema es compartirlas."
+    c: "Se desconoce la longitud; el problema planteado es compartir la cuenta."

@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: it
+scenario: "Una catena di negozi al dettaglio mantiene i sistemi di cassa in ogni negozio e l'applicazione per gli ordini su AWS, collegati tramite una VPN."
+question: "Di quale modello di deployment si tratta?"
+options:
+  - { id: a, text: "Cloud" }
+  - { id: b, text: "On-premises" }
+  - { id: c, text: "Ibrido" }
+  - { id: d, text: "Software as a service" }
+explanation:
+  correct: "Un deployment ibrido collega le risorse cloud ai sistemi esistenti che restano in sede."
+  wrong:
+    a: "In un deployment cloud tutte le parti girano nel cloud."
+    b: "On-premises mantiene tutto nel data center dell'azienda."
+    d: "SaaS è un modello di servizio, non un modello di deployment."

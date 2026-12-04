@@ -1,0 +1,16 @@
+id: cc-q-0030
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司将权限分配给“应付账款专员”等职位名称，用户被添加到对应职位后即可获得相应访问权限。"
+question: "这属于哪种访问控制模型？"
+options:
+  - { id: a, text: "基于角色的访问控制（RBAC）" }
+  - { id: b, text: "自主访问控制（DAC）" }
+  - { id: c, text: "强制访问控制（MAC）" }
+  - { id: d, text: "基于属性的访问控制（ABAC）" }
+explanation:
+  correct: "RBAC 将权限绑定到角色，并将用户分配到相应角色。"
+  wrong:
+    b: "在 DAC 中，由资源所有者直接授予访问权限。"
+    c: "MAC 使用安全标签和许可级别。"
+    d: "ABAC 会综合评估多种属性和上下文条件。"

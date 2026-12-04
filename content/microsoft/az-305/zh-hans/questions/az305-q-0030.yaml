@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: zh-hans
+scenario: "数据科学团队希望在数据湖之上使用 Spark 笔记本训练客户流失模型。"
+question: "哪项功能最适合？"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "基于 Spark 的分析服务，例如 Azure Databricks 或 Fabric 笔记本" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Spark 笔记本可以对湖中的数据进行大规模数据准备和机器学习。"
+  wrong:
+    a: "用于集成工作流。"
+    c: "用于 DNS 路由。"
+    d: "用于管理访问。"

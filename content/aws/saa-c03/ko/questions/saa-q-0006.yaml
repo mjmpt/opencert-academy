@@ -1,0 +1,16 @@
+id: saa-q-0006
+exam: saa-c03
+lang: ko
+scenario: "Application Load Balancer 뒤에 있는 전자상거래 사이트가 세일 기간 동안 SQL 인젝션 시도와 공격적인 봇의 표적이 되었습니다."
+question: "어떤 서비스를 추가해야 합니까?"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "공격자 IP당 거부 규칙이 포함된 네트워크 ACL" }
+  - { id: c, text: "ALB에 관리형 규칙 그룹과 속도 기반 규칙이 적용된 AWS WAF" }
+  - { id: d, text: "AWS Shield Standard만 단독 사용" }
+explanation:
+  correct: "AWS WAF는 HTTP 요청을 검사하며, 관리형 규칙은 SQL 인젝션을 차단하고 속도 기반 규칙은 봇을 제한합니다."
+  wrong:
+    a: "GuardDuty는 위협을 탐지할 뿐 웹 요청을 필터링하지 않습니다."
+    b: "IP가 바뀌는 봇에 대응하기 어렵고 SQL 인젝션을 검사하지 못합니다."
+    d: "Shield Standard는 네트워크 DDoS만 처리하며 애플리케이션 계층 인젝션은 처리하지 않습니다."

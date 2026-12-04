@@ -1,0 +1,33 @@
+# Build artifacts and runtime data
+app/dist/
+app/var/
+*.exe
+*.db
+*.db-wal
+*.db-shm
+
+# Local secrets and environment files
+*.env
+!*.env.example
+*.key
+*.pem
+
+# Scratch files
+_scratch*
+*.tmp
+
+# The maintainer's local working files: AI session notes, local preview
+# settings, the internal plan and the vendor-page snapshots of the weekly
+# freshness run (copies of third-party pages, never published).
+/CLAUDE.md
+/MEMORY.md
+/.claude/
+/docs/plan.md
+/docs/freshness-agent.md
+/data/freshness/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

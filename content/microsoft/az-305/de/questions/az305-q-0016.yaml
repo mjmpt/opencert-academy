@@ -1,0 +1,16 @@
+id: az305-q-0016
+exam: az-305
+lang: de
+scenario: "Ein Unternehmen migriert SQL-Server-Datenbanken, die SQL-Agent-Aufträge, datenbankübergreifende Abfragen und Linked Server nutzen, und möchte PaaS."
+question: "Welches Ziel passt am besten?"
+options:
+  - { id: a, text: "Einzeldatenbanken in Azure SQL Database" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+explanation:
+  correct: "SQL Managed Instance bietet als verwalteter Dienst nahezu vollständige Kompatibilität mit SQL Server, einschließlich SQL Agent und datenbankübergreifender Abfragen."
+  wrong:
+    a: "Es fehlen SQL Agent und datenbankübergreifende Abfragen."
+    b: "Kein relationaler SQL Server."
+    d: "Andere Engine."

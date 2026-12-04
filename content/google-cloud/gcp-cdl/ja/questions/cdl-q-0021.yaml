@@ -1,0 +1,16 @@
+id: cdl-q-0021
+exam: gcp-cdl
+lang: ja
+scenario: "SQL に精通した2人のデータアナリストが、BigQuery にすでにあるデータを使って、予約のキャンセルを予測するモデルを学習させたいと考えています。"
+question: "新しいツールを最も少なくして、これを実現できる選択肢はどれですか。"
+options:
+  - { id: a, text: "Cloud Vision API" }
+  - { id: b, text: "BigQuery ML" }
+  - { id: c, text: "Managed Service for Apache Spark" }
+  - { id: d, text: "Apigee" }
+explanation:
+  correct: "BigQuery ML は、標準の SQL を使って BigQuery の中でモデルを作成し、実行します。そのためデータは移動せず、アナリストは既存のスキルを使えます。"
+  wrong:
+    a: "Vision は画像向けです。"
+    c: "Spark には、新しいコードとツールが必要です。"
+    d: "Apigee は API を管理します。"

@@ -1,0 +1,16 @@
+id: sc900-q-0040
+exam: sc-900
+lang: de
+scenario: "Verträge müssen sieben Jahre nach ihrer Erstellung aufbewahrt und dann gelöscht werden, während unterzeichnete Einwilligungserklärungen nicht bearbeitet werden dürfen."
+question: "Welcher Ansatz passt?"
+options:
+  - { id: a, text: "Vertraulichkeitsbezeichnungen für beides" }
+  - { id: b, text: "DLP-Richtlinien für beides" }
+  - { id: c, text: "Verträge jedes Jahr manuell löschen" }
+  - { id: d, text: "Aufbewahrungsbezeichnungen mit Sieben-Jahres-Einstellungen für Verträge und eine Bezeichnung, die Einwilligungserklärungen als Datensätze (Records) deklariert" }
+explanation:
+  correct: "Aufbewahrungsbezeichnungen steuern Aufbewahrung und Löschung pro Element; das Deklarieren von Elementen als Datensätze schränkt Bearbeitungen und Löschung ein."
+  wrong:
+    a: "Bezeichnungen schützen Inhalte; sie verwalten keine Aufbewahrung."
+    b: "DLP verhindert das Teilen."
+    c: "Fehleranfällig und nicht durchgesetzt."

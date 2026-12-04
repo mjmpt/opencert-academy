@@ -1,0 +1,16 @@
+id: cdl-q-0004
+exam: gcp-cdl
+lang: fr
+scenario: "Une banque conserve son système bancaire central dans son propre centre de données et exécute ses analyses sur Google Cloud, les deux étant reliés."
+question: "Quelle architecture cloud est-ce ?"
+options:
+  - { id: a, text: "Cloud privé uniquement" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Cloud hybride" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "Le cloud hybride relie une infrastructure sur site ou privée à un cloud public."
+  wrong:
+    a: "Une partie de la charge de travail s'exécute dans un cloud public."
+    b: "Le multicloud désigne plus d'un fournisseur de cloud public ; un seul est nommé ici."
+    d: "Le SaaS est un modèle de service, et non une architecture qui mélange des lieux."

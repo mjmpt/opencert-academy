@@ -1,0 +1,17 @@
+id: az900-q-0152
+exam: az-900
+lang: ko
+scenario: "관리자가 포털에서 VM을 생성한 후 Azure PowerShell을 사용하여 이를 변경합니다."
+question: "이것이 가능한 이유는 무엇입니까?"
+options:
+  - { id: a, text: "포털이 자동으로 스크립트를 내보냅니다." }
+  - { id: b, text: "PowerShell이 VM을 복사합니다." }
+  - { id: c, text: "두 도구 모두 Azure Resource Manager를 통해 요청을 보냅니다." }
+  - { id: d, text: "포털에서 생성된 VM은 다른 곳에서는 읽기 전용입니다." }
+answer: [c]
+explanation:
+  correct: "모든 도구가 동일한 ARM 관리 계층을 사용하므로 도구 간에 결과가 일관됩니다."
+  wrong:
+    a: "이유가 아닙니다."
+    b: "아닙니다."
+    d: "거짓입니다."

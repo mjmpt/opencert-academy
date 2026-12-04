@@ -1,0 +1,31 @@
+id: cysa-q-0042
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical patch for an ERP server is delayed because the contract with the ERP vendor says the vendor must certify any OS change first, which takes 60 days."
+question: "How should this be described in the vulnerability report?"
+options:
+  - { id: a, text: "As a false positive" }
+  - { id: b, text: "As a closed item" }
+  - { id: c, text: "As an inhibitor to remediation caused by a vendor agreement, with a compensating control proposed" }
+  - { id: d, text: "As a risk transfer to the vendor" }
+answer: [c]
+explanation:
+  correct: "Agreements such as SLAs and MOUs can slow remediation. Reports should name the inhibitor, propose compensating controls and escalate to the decision owner."
+  wrong:
+    a: "The vulnerability is real."
+    b: "Nothing has been fixed."
+    d: "The contract delays the fix; it does not move the impact."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/service_level_agreement
+    title: "Service level agreement (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["service level agreement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

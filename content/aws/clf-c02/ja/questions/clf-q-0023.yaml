@@ -1,0 +1,16 @@
+id: clf-q-0023
+exam: clf-c02
+lang: ja
+scenario: "Basicサポートプランを利用している小規模企業が、開放されているセキュリティグループポート、遊休リソース、およびサービスクォータに関する自動推奨事項を受け取りたいと考えています。"
+question: "これらのチェックを提供するAWSサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+explanation:
+  correct: "Trusted Advisorは環境を検査し、コスト削減、可用性とパフォーマンスの向上、セキュリティ上の不備の解消に関する推奨事項を提供します。Basicサポートではサービスクォータのチェックと一部のセキュリティチェックが利用でき、上位プランではすべてのチェックが利用できます。"
+  wrong:
+    b: "Health Dashboardは、顧客のリソースに影響を与えるAWSのイベントを表示します。"
+    c: "Detectiveはセキュリティ検出結果の根本原因を調査するのに役立ちます。"
+    d: "Marketplaceはサードパーティ製ソフトウェアを販売しています。"

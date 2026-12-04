@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: zh-hant
+scenario: "工程師需要在數秒內，對數十億筆遙測資料列執行臨機性的時間序列查詢。"
+question: "哪一項分析服務最適合？"
+options:
+  - { id: a, text: "Azure SQL Database 基本層" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Azure Data Explorer（或 Fabric 中的即時分析引擎），搭配 KQL" }
+explanation:
+  correct: "Azure Data Explorer 專為大型記錄與遙測資料集上的快速臨機性查詢而設計。"
+  wrong:
+    a: "這個基本層不適用於此資料量。"
+    b: "它不是分析引擎。"
+    c: "這是訊息傳遞服務。"

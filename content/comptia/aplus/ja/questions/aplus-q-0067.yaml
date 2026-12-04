@@ -1,0 +1,16 @@
+id: aplus-q-0067
+exam: aplus
+lang: ja
+scenario: "PCの電源が入り、ファンは回転していますが、画面は真っ暗で、マザーボードのDRAM LEDが点灯したままです。"
+question: "最初に何を確認すべきですか。"
+options:
+  - { id: a, text: "モニターケーブル" }
+  - { id: b, text: "ハードドライブ" }
+  - { id: c, text: "メモリを差し直し、1枚ずつテストする" }
+  - { id: d, text: "Windowsを再インストールする" }
+explanation:
+  correct: "診断用LEDは、失敗しているPOSTの段階を示します。"
+  wrong:
+    a: "LEDはメモリを示しています。"
+    b: "POSTがメモリのテストを通過していません。"
+    d: "PCがPOSTを完了していません。"

@@ -1,0 +1,31 @@
+id: pca-q-0001
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer asks for a delivery platform \"as available as possible\". The architect needs a requirement the engineers can design and test against."
+question: "What should the architect do first?"
+options:
+  - { id: a, text: "Deploy to three regions to be safe" }
+  - { id: b, text: "Agree a measurable availability target and recovery objectives with the business owner" }
+  - { id: c, text: "Choose the most expensive database tier" }
+  - { id: d, text: "Ask engineers to guess" }
+answer: [b]
+explanation:
+  correct: "Non-functional requirements need numbers, such as 99.9 % availability, RTO and RPO, before they drive design."
+  wrong:
+    a: "Chooses a design before agreeing on the requirement."
+    c: "Cost without a requirement."
+    d: "Not a requirement."
+sources:
+  - url: https://cloud.google.com/architecture/framework/reliability
+    title: "Well-Architected Framework: reliability pillar"
+    checked: 2026-11-24
+    expect: ["reliability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

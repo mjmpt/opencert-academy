@@ -1,0 +1,16 @@
+id: cdl-q-0004
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um banco mantém o sistema central no próprio datacenter e roda análises no Google Cloud, com os dois conectados."
+question: "Que arquitetura de nuvem é essa?"
+options:
+  - { id: a, text: "Só nuvem privada" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Nuvem híbrida" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "A nuvem híbrida conecta infraestrutura local ou privada a uma nuvem pública."
+  wrong:
+    a: "Parte da carga roda numa nuvem pública."
+    b: "Multicloud significa mais de um provedor de nuvem pública; aqui só há um."
+    d: "SaaS é um modelo de serviço, não uma arquitetura que combina locais."

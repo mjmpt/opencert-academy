@@ -1,0 +1,17 @@
+id: dva-q-0036
+exam: dva-c02
+lang: zh-hans
+scenario: "公共网站需要用于应用程序负载均衡器 (ALB) 的 TLS 证书，并且需要自动续订。"
+question: "哪个服务提供此功能？"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Certificate Manager (ACM)" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+answer: [b]
+explanation:
+  correct: "ACM 为负载均衡器和 CloudFront 等集成服务颁发公共 TLS 证书并自动续订。"
+  wrong:
+    a: "管理加密密钥，而不是 TLS 证书。"
+    c: "存储密文，不颁发公共证书。"
+    d: "身份服务。"

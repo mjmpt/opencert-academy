@@ -1,0 +1,31 @@
+id: ccsp-q-0064
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customer data must stay in the EU by contract. The storage service has geo-replication enabled to a US region for resilience."
+question: "What should the architect do?"
+options:
+  - { id: a, text: "Keep the replication because resilience comes first" }
+  - { id: b, text: "Restrict replication to approved EU regions and enforce allowed locations by policy" }
+  - { id: c, text: "Encrypt the replica so location no longer matters" }
+  - { id: d, text: "Disable all backups" }
+answer: [b]
+explanation:
+  correct: "Storage architecture must respect residency; region restrictions and location policies keep copies where they are allowed."
+  wrong:
+    a: "Breaks the residency requirement."
+    c: "Location rules still apply to encrypted data in most contracts."
+    d: "Removes resilience entirely."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

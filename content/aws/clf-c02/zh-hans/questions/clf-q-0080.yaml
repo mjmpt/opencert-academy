@@ -1,0 +1,16 @@
+id: clf-q-0080
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司希望获得一个支持语音和聊天的云端联络中心，按使用量付费，且无需购买电话硬件。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+explanation:
+  correct: "Amazon Connect 是一个支持语音和聊天的云端联络中心，采用按使用量付费的定价模式。"
+  wrong:
+    a: "提供虚拟桌面。"
+    b: "用于连接设备。"
+    d: "用于路由事件。"

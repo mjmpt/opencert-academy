@@ -1,0 +1,17 @@
+id: clf-q-0080
+exam: clf-c02
+lang: ar
+scenario: "تريد شركة مركز اتصال سحابيا للصوت والدردشة تدفع مقابله حسب الاستخدام، دون شراء أجهزة هواتف."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+answer: [c]
+explanation:
+  correct: "Amazon Connect هي مركز اتصال سحابي للصوت والدردشة بتسعير الدفع حسب الاستخدام."
+  wrong:
+    a: "توفر أسطح مكتب افتراضية."
+    b: "تربط الأجهزة المتصلة بالإنترنت."
+    d: "توجه الأحداث بين الخدمات."

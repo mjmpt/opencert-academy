@@ -1,0 +1,16 @@
+id: aif-q-0050
+exam: aif-c01
+lang: zh-hant
+scenario: "旅遊代理人助理應該能在相隔數週的不同對話中記得，某位客戶偏好靠走道的座位。"
+question: "需要哪一種能力？"
+options:
+  - { id: a, text: "短期記憶" }
+  - { id: b, text: "僅靠更大的上下文視窗" }
+  - { id: c, text: "長期記憶，例如 AgentCore Memory 的長期記憶" }
+  - { id: d, text: "批次推論" }
+explanation:
+  correct: "長期記憶會擷取關鍵事實與偏好，並在工作階段之間保留；AgentCore Memory 同時提供短期與長期記憶。"
+  wrong:
+    a: "短期記憶只保留單一工作階段內的上下文。"
+    b: "上下文視窗只涵蓋一次請求，不會在工作階段之間保留。"
+    d: "批次推論是計價與處理模式，不是記憶功能。"

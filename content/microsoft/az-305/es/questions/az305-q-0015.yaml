@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: es
+scenario: "Un nuevo entorno de Azure debe empezar con la identidad, la red, las políticas y los registros configurados de la misma forma para cada carga de trabajo futura."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Crear cada suscripción de carga de trabajo a mano" }
+  - { id: b, text: "Una zona de aterrizaje de Azure basada en la arquitectura de referencia del Cloud Adoption Framework" }
+  - { id: c, text: "Una única VNet para todas las cargas de trabajo" }
+  - { id: d, text: "Esperar a que lleguen las cargas de trabajo" }
+explanation:
+  correct: "Una zona de aterrizaje ofrece un entorno preparado y gobernado, con grupos de administración, políticas, red y monitorización para las cargas de trabajo."
+  wrong:
+    a: "Resulta inconsistente."
+    c: "No es una base de gobernanza."
+    d: "Adaptarlo después es más difícil."

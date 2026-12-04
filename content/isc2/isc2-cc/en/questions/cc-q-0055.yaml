@@ -1,0 +1,31 @@
+id: cc-q-0055
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user signs in with a password and a code from a hardware token."
+question: "Why is this multi-factor authentication?"
+options:
+  - { id: a, text: "It uses two passwords" }
+  - { id: b, text: "It uses two devices" }
+  - { id: c, text: "It uses encryption" }
+  - { id: d, text: "It combines something you know with something you have" }
+answer: [d]
+explanation:
+  correct: "MFA needs at least two different factor types."
+  wrong:
+    a: "Same factor type."
+    b: "Not the rule."
+    c: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+    title: "Multi-factor authentication (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["multi-factor authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

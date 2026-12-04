@@ -1,0 +1,16 @@
+id: ccna-q-0038
+exam: ccna-v2
+lang: ja
+scenario: "ログイン方式のリストは aaa authentication login default group ADMIN-AAA local です。TACACS+ サーバがあるユーザーのパスワードを拒否します。"
+question: "何が起きますか。"
+options:
+  - { id: a, text: "ルーターは次にローカルデータベースを試す" }
+  - { id: b, text: "ユーザーは特権レベル 1 でログインされる" }
+  - { id: c, text: "ログインは拒否される" }
+  - { id: d, text: "ルーターは RADIUS を試す" }
+explanation:
+  correct: "次の方式へのフォールバックは、エラーまたは応答がない場合にだけ起きます。明示的な拒否は認証を終了させます。"
+  wrong:
+    a: "ローカルが使われるのは、サーバが応答しない場合だけです。"
+    b: "拒否されるとアクセスは拒否されます。"
+    d: "RADIUS はそのリストに含まれていません。"

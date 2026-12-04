@@ -1,0 +1,16 @@
+id: ccsp-q-0016
+exam: isc2-ccsp
+lang: de
+scenario: "Trainingsdaten für ein Betrugsmodell werden aus einer Pipeline eingespeist, die mehrere Teams ändern können."
+question: "Welche Bedrohung wird am unmittelbarsten erhöht?"
+options:
+  - { id: a, text: "DDoS" }
+  - { id: b, text: "Hypervisor-Escape" }
+  - { id: c, text: "Shoulder Surfing" }
+  - { id: d, text: "Data Poisoning" }
+explanation:
+  correct: "Manipulierte Trainingsdaten verändern das Verhalten des Modells; schützen Sie Pipelines und verfolgen Sie die Datenherkunft (Lineage)."
+  wrong:
+    a: "Verfügbarkeitsangriff auf Dienste."
+    b: "Infrastrukturangriff."
+    c: "Physisches Ausspähen."

@@ -1,0 +1,16 @@
+id: ai901-q-0006
+exam: ai-901
+lang: zh-hans
+scenario: "一个应用必须回答有关客户上传照片的问题。"
+question: "应部署哪种类型的模型？"
+options:
+  - { id: a, text: "嵌入模型" }
+  - { id: b, text: "纯文本小型语言模型" }
+  - { id: c, text: "具备视觉能力的多模态模型" }
+  - { id: d, text: "文本转语音模型" }
+explanation:
+  correct: "多模态模型可以在提示中接收图像，并回答有关图像的问题。"
+  wrong:
+    a: "嵌入用于为搜索表示语义，而不是图像问答。"
+    b: "无法读取图像。"
+    d: "根据文本生成音频。"

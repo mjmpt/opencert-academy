@@ -1,0 +1,31 @@
+id: ace-q-0034
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall rule allows SSH from anywhere at priority 1000. The engineer adds a deny rule for SSH from anywhere except the VPN range at priority 900."
+question: "Which rule takes effect for traffic from the internet?"
+options:
+  - { id: a, text: "The allow rule, because allows win" }
+  - { id: b, text: "The deny rule, because its priority number is lower" }
+  - { id: c, text: "Both are ignored" }
+  - { id: d, text: "The newest rule" }
+answer: [b]
+explanation:
+  correct: "VPC firewall rules are evaluated by priority; the lower number wins."
+  wrong:
+    a: "Priority decides, not the action."
+    c: "One of them matches."
+    d: "Creation time does not matter."
+sources:
+  - url: https://cloud.google.com/firewall/docs/firewalls
+    title: "Cloud NGFW overview (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

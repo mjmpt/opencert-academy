@@ -1,0 +1,16 @@
+id: dva-q-0013
+exam: dva-c02
+lang: es
+scenario: "Una función procesa una cola de SQS en lotes de 10 mensajes. Cuando falla un mensaje, los otros nueve se vuelven a procesar."
+question: "¿Qué debe habilitar el desarrollador?"
+options:
+  - { id: a, text: "Respuestas de lote parcial con ReportBatchItemFailures" }
+  - { id: b, text: "Un tamaño de lote mayor" }
+  - { id: c, text: "Orden de cola FIFO" }
+  - { id: d, text: "Sondeo largo (long polling)" }
+explanation:
+  correct: "Con ReportBatchItemFailures, la función devuelve solo los ID de los mensajes fallidos, así que los mensajes correctos se eliminan y no se reintentan."
+  wrong:
+    b: "Se reintentarían más mensajes en cada fallo."
+    c: "El orden no evita los reintentos de lotes completos."
+    d: "Afecta a la recepción de mensajes, no a los reintentos."

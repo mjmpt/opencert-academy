@@ -1,0 +1,16 @@
+id: dva-q-0039
+exam: dva-c02
+lang: ja
+scenario: "アプリがSecureStringパラメーターを読み取りますが、平文の値ではなく暗号文を受け取ります。"
+question: "何が足りていませんか。"
+options:
+  - { id: a, text: "パラメーターがアドバンスドティアでなければならない" }
+  - { id: b, text: "代わりにアプリがSecrets Managerを使わなければならない" }
+  - { id: c, text: "GetParameterのWithDecryptionオプションと、kms:Decryptの権限" }
+  - { id: d, text: "パラメーターに対するリソースポリシー" }
+explanation:
+  correct: "SecureStringの値は、リクエストでWithDecryptionが設定され、呼び出し元がKMSキーで復号できる場合にのみ、復号された状態で返されます。"
+  wrong:
+    a: "ティアは復号を制御しません。"
+    b: "Parameter Storeでも、復号された値を返せます。"
+    d: "パラメーターはIAMの権限を使います。"

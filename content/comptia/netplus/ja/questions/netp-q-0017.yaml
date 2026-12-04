@@ -1,0 +1,16 @@
+id: netp-q-0017
+exam: netplus
+lang: ja
+scenario: "新しい DNS サーバーは小さなクエリには応答しますが、セカンダリサーバーへのゾーン転送に失敗します。"
+question: "ファイアウォールで何を許可する必要がありますか。"
+options:
+  - { id: a, text: "UDP 53 のみ" }
+  - { id: b, text: "TCP 853 のみ" }
+  - { id: c, text: "UDP 67" }
+  - { id: d, text: "UDP 53 に加えて TCP 53" }
+explanation:
+  correct: "DNS はほとんどのクエリに UDP 53 を使用し、ゾーン転送や大きな応答には TCP 53 を使用します。"
+  wrong:
+    a: "ゾーン転送には TCP を使用します。"
+    b: "DNS over TLS 用であり、ゾーン転送には使われません。"
+    c: "DHCP 用のポートです。"

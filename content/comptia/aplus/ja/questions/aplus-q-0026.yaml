@@ -1,0 +1,16 @@
+id: aplus-q-0026
+exam: aplus
+lang: ja
+scenario: "停電のたびにプリンタの IP アドレスが変わり、PC から印刷できなくなります。"
+question: "SOHO ルーターで行う最適な修正は何ですか。"
+options:
+  - { id: a, text: "DHCP のリース期間を短くする" }
+  - { id: b, text: "すべてのデバイスで DHCP を無効にする" }
+  - { id: c, text: "プリンタの MAC アドレスに対して DHCP 予約を作成する" }
+  - { id: d, text: "WPS をオンにする" }
+explanation:
+  correct: "DHCP 予約を設定すると、毎回同じ IP アドレスが割り当てられます。"
+  wrong:
+    a: "変更がさらに頻繁になります。"
+    b: "クライアントの接続に支障が出ます。"
+    d: "無関係です。"

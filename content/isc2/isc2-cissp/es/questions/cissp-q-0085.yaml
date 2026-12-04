@@ -1,0 +1,16 @@
+id: cissp-q-0085
+exam: isc2-cissp
+lang: es
+scenario: "Un investigador debe recoger pruebas de un servidor en funcionamiento sospechoso de tener una puerta trasera residente en memoria."
+question: "¿Qué debe recogerse PRIMERO?"
+options:
+  - { id: a, text: "La imagen del disco duro" }
+  - { id: b, text: "El contenido de la memoria" }
+  - { id: c, text: "Las copias de seguridad archivadas" }
+  - { id: d, text: "Los informes impresos" }
+explanation:
+  correct: "Siga el orden de volatilidad: primero la memoria y el estado de la red, y después el disco."
+  wrong:
+    a: "Es menos volátil."
+    c: "Es lo menos volátil."
+    d: "No es volátil."

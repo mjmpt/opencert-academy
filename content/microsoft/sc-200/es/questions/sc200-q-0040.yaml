@@ -1,0 +1,16 @@
+id: sc200-q-0040
+exam: sc-200
+lang: es
+scenario: "Un dispositivo se comunica activamente con un servidor de comando y control, pero los analistas aún necesitan recopilar evidencias de él."
+question: "¿Qué acción detiene la propagación del ataque manteniendo la conectividad con Defender?"
+options:
+  - { id: a, text: "Apagar el dispositivo" }
+  - { id: b, text: "Aislar el dispositivo" }
+  - { id: c, text: "Eliminar la cuenta del usuario" }
+  - { id: d, text: "Ejecutar solo un análisis antivirus completo" }
+explanation:
+  correct: "El aislamiento del dispositivo corta las conexiones de red salvo con el servicio de Defender for Endpoint, de modo que los analistas pueden seguir investigando y respondiendo."
+  wrong:
+    a: "Destruye las evidencias volátiles e impide la investigación."
+    c: "No detiene las conexiones del dispositivo."
+    d: "La conexión continúa durante el análisis."

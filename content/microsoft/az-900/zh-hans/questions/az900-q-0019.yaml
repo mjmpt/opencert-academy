@@ -1,0 +1,21 @@
+id: az900-q-0019
+exam: az-900
+lang: zh-hans
+scenario: >
+  一个学区的 Azure 账单在一个季度内上涨了 30%。
+  IT 经理怀疑虚拟机尺寸过大且处于闲置状态，但没有时间手动检查每个虚拟机。
+question: >
+  哪个 Azure 服务提供个性化建议来降低此成本？
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    Azure Advisor 分析您的资源配置和使用情况并提供建议，包括成本建议，
+    例如调整大小或关闭利用率过低的虚拟机。
+  wrong:
+    b: Service Health 报告 Azure 事件和计划维护，而不是成本节约。
+    c: Azure Arc 将 Azure 管理扩展到 Azure 之外的资源。
+    d: Microsoft Purview 处理数据治理和合规性，而不是虚拟机大小调整。

@@ -1,0 +1,19 @@
+id: az900-q-0005
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan asuransi menerima formulir klaim yang dipindai beberapa ratus kali sehari, pada jam acak. Setiap unggahan harus memicu skrip pendek yang mengekstrak nomor klaim. Tim tidak ingin membayar server yang menunggu dalam keadaan menganggur.
+question: >
+  Layanan Azure mana yang harus menjalankan skrip tersebut?
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "Virtual machine yang berjalan sepanjang hari" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: >
+    Azure Functions adalah layanan komputasi serverless. Kode berjalan sebagai respons terhadap suatu peristiwa, seperti blob baru, dan pada paket konsumsi Anda membayar eksekusi alih-alih server yang menganggur.
+  wrong:
+    b: VM yang berjalan sepanjang hari mengenakan biaya komputasi bahkan ketika tidak ada formulir yang tiba.
+    c: Scale sets menambah dan menghapus VM, tetapi masih ada setidaknya satu VM yang harus dibayar dan dikelola.
+    d: ExpressRoute adalah koneksi jaringan privat, bukan tempat untuk menjalankan kode.

@@ -1,0 +1,31 @@
+id: netp-q-0112
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team must measure actual throughput between two of its own servers across a WAN link."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "Toner probe" }
+  - { id: c, text: "arp" }
+  - { id: d, text: "iperf" }
+answer: [d]
+explanation:
+  correct: "iperf generates traffic between two endpoints and measures throughput."
+  wrong:
+    a: "DNS."
+    b: "Cable tracing."
+    c: "Address mapping."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6349
+    title: "RFC 6349, Framework for TCP Throughput Testing"
+    checked: 2026-11-24
+    expect: ["throughput"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

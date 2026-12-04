@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: es
+scenario: "Una empresa quiere convertir cada mensaje de voz de cliente en una transcripción, un resumen breve y la petición principal de quien llama."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Análisis de imágenes de Azure Vision" }
+  - { id: b, text: "Content Understanding con un analizador de audio que devuelve campos de transcripción, resumen e intención" }
+  - { id: c, text: "Un modelo de generación de imágenes" }
+  - { id: d, text: "Extracción de frases clave directamente sobre el archivo de audio" }
+explanation:
+  correct: "Content Understanding analiza audio y devuelve transcripciones y los campos estructurados que define."
+  wrong:
+    a: "Es para imágenes."
+    c: "Crea imágenes."
+    d: "La extracción de frases clave necesita texto."

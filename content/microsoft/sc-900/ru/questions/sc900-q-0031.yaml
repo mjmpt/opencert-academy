@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: ru
+scenario: "ИТ-отдел обнаруживает, что сотрудники используют десятки неутвержденных облачных приложений, и хочет выявить их, оценить их риски и контролировать сеансы."
+question: "Какой продукт подходит для этой задачи?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Microsoft Defender for Cloud Apps представляет собой брокер безопасности облачного доступа (CASB), который обнаруживает теневые ИТ (shadow IT), оценивает риски и контролирует сеансы."
+  wrong:
+    b: "Защищает устройства."
+    c: "Защищает от сетевых атак."
+    d: "Отслеживает соответствие нормативным требованиям."

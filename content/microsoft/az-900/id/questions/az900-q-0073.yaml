@@ -1,0 +1,16 @@
+id: az900-q-0073
+exam: az-900
+lang: id
+scenario: "Seorang pengembang menulis kode yang mengubah ukuran gambar setiap kali file masuk ke penyimpanan, dan tidak ingin mengelola server apa pun."
+question: "Model komputasi mana yang cocok?"
+options:
+  - { id: a, text: "Serverless, seperti Azure Functions" }
+  - { id: b, text: "Server fisik khusus" }
+  - { id: c, text: "Availability set dari VM" }
+  - { id: d, text: "Kluster private cloud" }
+explanation:
+  correct: "Serverless menjalankan kode pada peristiwa tanpa manajemen server, ditagih per eksekusi."
+  wrong:
+    b: "Harus dikelola dan dibayar saat menganggur."
+    c: "Masih berupa VM yang harus dikelola."
+    d: "Berat dan berbasis server."

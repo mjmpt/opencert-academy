@@ -1,0 +1,16 @@
+id: netp-q-0081
+exam: netplus
+lang: de
+scenario: "Eine Anmeldung erfordert ein Passwort und einen Code aus einer Authenticator-App."
+question: "Welche Faktoren werden verwendet?"
+options:
+  - { id: a, text: "Zwei Faktoren, die Sie wissen" }
+  - { id: b, text: "Etwas, das Sie sind, und etwas, das Sie wissen" }
+  - { id: c, text: "Etwas, das Sie wissen, und etwas, das Sie besitzen" }
+  - { id: d, text: "Nur ein Faktor" }
+explanation:
+  correct: "Ein Passwort ist Wissen; die Smartphone-App weist Besitz nach."
+  wrong:
+    a: "Der App-Code gehört zu etwas, das Sie besitzen."
+    b: "Hier wird keine Biometrie verwendet."
+    d: "Es werden zwei verschiedene Faktoren verwendet."

@@ -1,0 +1,16 @@
+id: saa-q-0078
+exam: saa-c03
+lang: zh-hans
+scenario: "全球客户直接从单个区域中的 S3 存储桶下载大型报表。"
+question: "哪项服务可以同时降低数据传输成本和延迟？"
+options:
+  - { id: a, text: "AWS DataSync" }
+  - { id: b, text: "S3 Glacier" }
+  - { id: c, text: "在存储桶前部署 Amazon CloudFront" }
+  - { id: d, text: "NAT 网关" }
+explanation:
+  correct: "CloudFront 在边缘节点缓存内容并降低源站传出流量成本。"
+  wrong:
+    a: "用于在存储系统之间传输数据。"
+    b: "属于归档存储。"
+    d: "用于私有子网的出站连接。"

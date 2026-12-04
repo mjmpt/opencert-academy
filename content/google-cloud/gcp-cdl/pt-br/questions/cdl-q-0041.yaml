@@ -1,0 +1,16 @@
+id: cdl-q-0041
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe combina a meta interna de que 99,9% das requisições tenham sucesso em 30 dias. Os clientes têm um contrato que promete 99,5% com créditos de serviço."
+question: "Como se chamam a meta interna e o contrato?"
+options:
+  - { id: a, text: "SLI e SLO" }
+  - { id: b, text: "SLO e SLA" }
+  - { id: c, text: "SLA e SLI" }
+  - { id: d, text: "KPI e RPO" }
+explanation:
+  correct: "O SLO é o objetivo interno para um SLI. O SLA é o contrato com o cliente, com consequências, normalmente mais folgado que o SLO."
+  wrong:
+    a: "O SLI é a medida, não a meta."
+    c: "A ordem e os significados estão errados."
+    d: "Não são os termos de SRE."

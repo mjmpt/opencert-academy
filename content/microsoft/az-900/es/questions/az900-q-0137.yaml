@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: es
+scenario: "Un equipo agrega grupos de seguridad de red para limitar el tráfico entre subredes."
+question: "¿Qué capa de la defensa en profundidad es esta?"
+options:
+  - { id: a, text: "Red" }
+  - { id: b, text: "Seguridad física" }
+  - { id: c, text: "Datos" }
+  - { id: d, text: "Aplicación" }
+explanation:
+  correct: "La capa de red limita la comunicación entre los recursos."
+  wrong:
+    b: "Los edificios de los centros de datos."
+    c: "Protege los propios datos."
+    d: "Código seguro."

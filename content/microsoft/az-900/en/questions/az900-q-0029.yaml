@@ -1,0 +1,42 @@
+id: az900-q-0029
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A CISO wants one secure score and a prioritized list of security
+  recommendations covering Azure subscriptions, on-premises servers and an AWS
+  account.
+question: >
+  Which service provides this?
+options:
+  - { id: a, text: "Microsoft Defender for Cloud" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Microsoft Purview" }
+answer: [a]
+explanation:
+  correct: >
+    Defender for Cloud assesses security posture, gives a secure score with
+    recommendations, and protects workloads in Azure, on-premises and other
+    clouds such as AWS and Google Cloud.
+  wrong:
+    b: Advisor gives recommendations, including some on security, but it covers Azure resources and has no multicloud secure score.
+    c: Service Health reports Azure incidents and maintenance, not your security posture.
+    d: Purview governs and protects data, such as classification and data loss prevention, not workload security posture.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    title: What is Microsoft Defender for Cloud? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Defender for Cloud"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

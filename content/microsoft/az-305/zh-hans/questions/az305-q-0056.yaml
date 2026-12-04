@@ -1,0 +1,16 @@
+id: az305-q-0056
+exam: az-305
+lang: zh-hans
+scenario: "总部需要一条通往 Azure 的私有、可预测的 1 Gbps 连接，并且该连接不能经过公共互联网。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "ExpressRoute" }
+  - { id: b, text: "点到站点 VPN" }
+  - { id: c, text: "站点到站点 VPN" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "ExpressRoute 通过连接提供商提供私有连接，并具有可预测的带宽。"
+  wrong:
+    b: "它按设备建立连接，并通过互联网传输。"
+    c: "它通过互联网传输。"
+    d: "它用于管理员访问 VM。"

@@ -1,0 +1,31 @@
+id: az900-q-0138
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager asks why defense in depth uses several layers."
+question: "What is the main purpose?"
+options:
+  - { id: a, text: "To lower the bill" }
+  - { id: b, text: "To replace identity controls" }
+  - { id: c, text: "To make one firewall enough" }
+  - { id: d, text: "To slow or stop an attacker if one layer fails" }
+answer: [d]
+explanation:
+  correct: "Each layer protects the next, so one failure does not expose the data."
+  wrong:
+    a: "Not the goal."
+    b: "Identity is one of the layers."
+    c: "The opposite."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["passwordless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

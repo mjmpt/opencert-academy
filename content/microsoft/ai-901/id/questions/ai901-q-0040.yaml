@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: id
+scenario: "Data pelanggan harus diproses hanya di dalam Uni Eropa (EU), tetapi aplikasi memerlukan kapasitas yang baik."
+question: "Jenis deployment mana yang sesuai?"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "Batch di wilayah mana pun" }
+  - { id: c, text: "Developer playground saja" }
+  - { id: d, text: "Data zone standard di wilayah EU" }
+explanation:
+  correct: "Deployment zona data menjaga pemrosesan tetap berada di dalam wilayah geografis seperti EU."
+  wrong:
+    a: "Dapat diproses di mana saja."
+    b: "Lokasi data tidak dikontrol."
+    c: "Bukan jenis deployment."

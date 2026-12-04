@@ -1,0 +1,17 @@
+id: aif-q-0016
+exam: aif-c01
+lang: ar
+scenario: "يريد فريق علم البيانات اختيار نموذج مفتوح المصدر مدرب مسبقاً ونشره في حسابه الخاص في خطوات قليلة."
+question: "ما هي ميزة AWS المناسبة؟"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+answer: [b]
+explanation:
+  correct: "يوفر SageMaker JumpStart نماذج مدربة مسبقاً ومفتوحة المصدر يمكن نشرها وضبطها بدقة في SageMaker AI."
+  wrong:
+    a: "تقوم Guardrails بتصفية المدخلات والمخرجات."
+    c: "يتحقق Trusted Advisor من أفضل الممارسات."
+    d: "Quick مخصص للتحليلات ولوحات المعلومات."

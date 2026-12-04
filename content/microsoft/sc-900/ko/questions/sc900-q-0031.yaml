@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: ko
+scenario: "IT 부서는 직원들이 승인되지 않은 클라우드 앱을 수십 개 사용하고 있음을 발견했습니다. 부서는 이 앱을 확인하고, 위험을 평가하며, 세션을 제어하려고 합니다."
+question: "어떤 제품이 적합합니까?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps는 섀도 IT를 발견하고, 위험을 평가하며, 세션을 제어하는 클라우드 액세스 보안 브로커입니다."
+  wrong:
+    b: "장치를 보호합니다."
+    c: "네트워크 공격용입니다."
+    d: "규정 준수 추적용입니다."

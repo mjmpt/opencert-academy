@@ -1,0 +1,31 @@
+id: aplus-q-0086
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "IT needs to connect to a Windows 11 Home PC with Remote Desktop to fix it."
+question: "Why does this fail?"
+options:
+  - { id: a, text: "Home edition cannot host Remote Desktop sessions" }
+  - { id: b, text: "Home cannot run RDP client" }
+  - { id: c, text: "RDP needs Linux" }
+  - { id: d, text: "The PC needs a static public IP" }
+answer: [a]
+explanation:
+  correct: "Only Pro and higher accept incoming RDP connections."
+  wrong:
+    b: "It can connect out."
+    c: "Not true."
+    d: "Not the reason."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-clients
+    title: "Remote Desktop clients (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["remote desktop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

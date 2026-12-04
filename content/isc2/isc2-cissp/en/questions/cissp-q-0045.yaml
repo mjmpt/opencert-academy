@@ -1,0 +1,31 @@
+id: cissp-q-0045
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Individual sales figures per store are public, but combined they reveal an unannounced store closure plan."
+question: "What database risk is this?"
+options:
+  - { id: a, text: "Aggregation" }
+  - { id: b, text: "SQL injection" }
+  - { id: c, text: "Deadlock" }
+  - { id: d, text: "Polyinstantiation" }
+answer: [a]
+explanation:
+  correct: "Aggregation combines low-sensitivity items into sensitive information."
+  wrong:
+    b: "No query is manipulated."
+    c: "That is a concurrency problem."
+    d: "That is a countermeasure."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/aggregation
+    title: "Aggregation (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

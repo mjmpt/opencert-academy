@@ -1,0 +1,16 @@
+id: aif-q-0075
+exam: aif-c01
+lang: ko
+scenario: "정책에 따르면, VPC 안의 애플리케이션에서 Amazon Bedrock으로 가는 호출은 공용 인터넷을 거치면 안 됩니다."
+question: "팀은 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "AWS PrivateLink 기반의 인터페이스 VPC 엔드포인트" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "AWS PrivateLink 인터페이스 엔드포인트는 공용 인터넷을 사용하지 않고, VPC에서 Amazon Bedrock으로 가는 비공개 연결을 제공합니다."
+  wrong:
+    a: "Inspector는 소프트웨어 취약점을 찾습니다."
+    c: "Artifact는 규정 준수 보고서를 제공합니다."
+    d: "Polly는 텍스트를 음성으로 바꾸는 서비스입니다."

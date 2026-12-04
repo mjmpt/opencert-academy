@@ -1,0 +1,31 @@
+id: cissp-q-0113
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.15]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank employee is forced at night by criminals to open the vault area."
+question: "Which control protects the employee while alerting security?"
+options:
+  - { id: a, text: "Instruct staff to refuse at all costs" }
+  - { id: b, text: "A duress code that opens the door and silently raises an alarm" }
+  - { id: c, text: "Removing all locks" }
+  - { id: d, text: "Disabling cameras at night" }
+answer: [b]
+explanation:
+  correct: "Duress codes let staff comply safely while silently alerting responders; life safety comes first."
+  wrong:
+    a: "Endangers life."
+    c: "No protection."
+    d: "Removes evidence."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/insider_threat
+    title: "Insider threat (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["insider threat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

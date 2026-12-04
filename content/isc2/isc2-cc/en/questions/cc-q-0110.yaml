@@ -1,0 +1,31 @@
+id: cc-q-0110
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud storage bucket with customer files was left open to the internet."
+question: "Under shared responsibility, who is responsible?"
+options:
+  - { id: a, text: "The customer, because configuration and data are always the customer's" }
+  - { id: b, text: "The provider, always" }
+  - { id: c, text: "Nobody" }
+  - { id: d, text: "The internet provider" }
+answer: [a]
+explanation:
+  correct: "Customers always own their data, access and configuration."
+  wrong:
+    b: "The provider secures the platform, not customer settings."
+    c: "Responsibility is shared, not absent."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cloud_computing
+    title: "Cloud computing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

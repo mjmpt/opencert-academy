@@ -1,0 +1,16 @@
+id: clf-q-0016
+exam: clf-c02
+lang: de
+scenario: "Ein produktiver S3-Bucket wurde am Samstag gelöscht. Das Sicherheitsteam muss herausfinden, welche Identität den Aufruf ausgeführt hat und von welcher IP-Adresse."
+question: "Welcher AWS-Service protokolliert diese Informationen?"
+options:
+  - { id: a, text: "Amazon CloudWatch-Metriken" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "CloudTrail protokolliert API-Aufrufe einschließlich Identität, Zeitpunkt, Quell-IP und Parametern, was für die Untersuchung einer Löschung benötigt wird."
+  wrong:
+    a: "CloudWatch-Metriken messen Leistungskennzahlen, nicht wer eine API aufgerufen hat."
+    b: "AWS Config erfasst den Konfigurationsverlauf von Ressourcen und die Einhaltung von Regeln."
+    d: "Inspector sucht nach Sicherheitslücken in Software."

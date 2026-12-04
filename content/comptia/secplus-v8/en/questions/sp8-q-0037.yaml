@@ -1,0 +1,31 @@
+id: sp8-q-0037
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new vulnerability is announced in a common library. The security team cannot tell which systems use it."
+question: "Which gap does this reveal?"
+options:
+  - { id: a, text: "Missing honeypots" }
+  - { id: b, text: "Weak password policy" }
+  - { id: c, text: "Incomplete hardware and software asset tracking" }
+  - { id: d, text: "No backout plan" }
+answer: [c]
+explanation:
+  correct: "Asset management with software inventory lets you answer which systems are affected when a flaw is announced."
+  wrong:
+    a: "Decoys do not inventory software."
+    b: "Not related to software inventory."
+    d: "That is a change management item."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

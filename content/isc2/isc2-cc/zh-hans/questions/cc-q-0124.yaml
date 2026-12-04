@@ -1,0 +1,16 @@
+id: cc-q-0124
+exam: isc2-cc
+lang: zh-hans
+scenario: "一个聊天机器人被用户的输入信息诱导，从而无视自身规则并显示了其他客户的数据。"
+question: "这属于哪种 AI 安全风险？"
+options:
+  - { id: a, text: "过度代理（Excessive agency）" }
+  - { id: b, text: "模型窃取（Model theft）" }
+  - { id: c, text: "提示词注入（Prompt injection）" }
+  - { id: d, text: "拒绝服务（Denial of service）" }
+explanation:
+  correct: "提示词注入通过构造特殊输入来覆盖系统原有指令。"
+  wrong:
+    a: "过度代理是指 AI 被赋予了过多的操作权限。"
+    b: "模型窃取是指非法获取模型参数或功能副本。"
+    d: "拒绝服务属于破坏系统可用性的攻击。"

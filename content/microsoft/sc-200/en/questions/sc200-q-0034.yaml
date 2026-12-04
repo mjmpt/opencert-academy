@@ -1,0 +1,31 @@
+id: sc200-q-0034
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user uploaded 5 GB of customer files to a personal cloud storage app that is not sanctioned."
+question: "Which product detects and can control this activity?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Windows Event Forwarding" }
+answer: [a]
+explanation:
+  correct: "Defender for Cloud Apps discovers cloud app use, detects risky activity and can block or monitor unsanctioned apps."
+  wrong:
+    b: "Watches on-premises AD."
+    c: "Governs Azure resources."
+    d: "Collects Windows events."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps
+    title: "What is Defender for Cloud Apps? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["defender for cloud apps", "cloud app"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

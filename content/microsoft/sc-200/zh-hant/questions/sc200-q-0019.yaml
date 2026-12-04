@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: zh-hant
+scenario: "來自 40 個訂用帳戶（包含日後新建的訂用帳戶）的 Azure 活動記錄必須送達 Sentinel 工作區。"
+question: "最佳的方法為何？"
+options:
+  - { id: a, text: "手動設定每個訂用帳戶" }
+  - { id: b, text: "使用活頁簿" }
+  - { id: c, text: "指派一個 Azure Policy，自動部署將活動記錄傳送至工作區的診斷設定" }
+  - { id: d, text: "在 VM 上安裝 AMA" }
+explanation:
+  correct: "診斷設定會將活動記錄傳送至工作區，而 Azure Policy 能大規模套用這些設定，並涵蓋新建的訂用帳戶。"
+  wrong:
+    a: "會遺漏新建的訂用帳戶。"
+    b: "無法用於收集資料。"
+    d: "活動記錄並非透過代理程式收集。"

@@ -1,0 +1,16 @@
+id: aif-q-0028
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe quer dar nota rapidamente à utilidade de milhares de respostas de chatbot usando um modelo forte como avaliador, e depois conferir uma amostra com pessoas."
+question: "Como se chama essa abordagem?"
+options:
+  - { id: a, text: "Apenas benchmarking" }
+  - { id: b, text: "Cache de prompts" }
+  - { id: c, text: "LLM como juiz" }
+  - { id: d, text: "Linhagem de dados" }
+explanation:
+  correct: "O LLM como juiz usa um modelo para avaliar saídas segundo critérios; as avaliações do Amazon Bedrock o suportam junto com a avaliação humana."
+  wrong:
+    a: "Benchmarks são conjuntos padronizados, não um método de avaliação."
+    b: "Ele reaproveita prefixos de prompt."
+    d: "Ela rastreia a origem dos dados."

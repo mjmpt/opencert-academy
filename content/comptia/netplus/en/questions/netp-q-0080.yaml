@@ -1,0 +1,31 @@
+id: netp-q-0080
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two offices must be connected permanently over the internet with encryption, without software on user devices."
+question: "Which solution fits?"
+options:
+  - { id: a, text: "Client-to-site SSL VPN" }
+  - { id: b, text: "Site-to-site IPsec VPN" }
+  - { id: c, text: "RDP to each PC" }
+  - { id: d, text: "Telnet tunnel" }
+answer: [b]
+explanation:
+  correct: "Site-to-site VPNs connect networks through gateways; users need no client."
+  wrong:
+    a: "Per user device."
+    c: "Not a network connection."
+    d: "Insecure and not a VPN."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+    title: "NIST SP 800-77 Rev. 1, Guide to IPsec VPNs"
+    checked: 2026-11-24
+    expect: ["ipsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

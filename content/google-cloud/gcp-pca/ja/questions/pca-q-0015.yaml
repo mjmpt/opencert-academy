@@ -1,0 +1,16 @@
+id: pca-q-0015
+exam: gcp-pca
+lang: ja
+scenario: "Kubernetesの経験がないチームが、夜間にゼロまで縮小する、ステートレスなHTTPコンテナを動かさなければなりません。"
+question: "どのコンピュートの選択肢が適していますか。"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Compute Engineのマネージドインスタンスグループ" }
+  - { id: c, text: "Cloud Run" }
+  - { id: d, text: "VMware Engine" }
+explanation:
+  correct: "Cloud Runは、リクエストに応じたスケーリング（ゼロまでの縮小を含む）を備えたコンテナをサーバーレスで実行します。"
+  wrong:
+    a: "ノードの管理が必要です。"
+    b: "VMはゼロまで簡単には縮小できません。"
+    d: "VMwareのワークロード向けです。"

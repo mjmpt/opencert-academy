@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: it
+scenario: "Un'indagine automatica su un dispositivo elenca un file sospetto come prova con verdetto \"suspicious\" e un'azione in sospeso."
+question: "Dove approva o rifiuta la bonifica l'analista?"
+options:
+  - { id: a, text: "Nei Criteri di gruppo del dispositivo" }
+  - { id: b, text: "Nel Centro azioni" }
+  - { id: c, text: "In Purview Audit" }
+  - { id: d, text: "Nella raccolta dei workbook" }
+explanation:
+  correct: "Le azioni di bonifica in sospeso delle indagini automatiche vengono approvate o rifiutate nel Centro azioni."
+  wrong:
+    a: "Non pertinente."
+    c: "Ricerca delle attività."
+    d: "Visualizzazioni."

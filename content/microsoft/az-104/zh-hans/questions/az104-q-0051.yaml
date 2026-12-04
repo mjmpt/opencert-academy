@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: zh-hans
+scenario: "一个团队需要使用 Azure Backup 备份 Azure Blob 和 Azure 磁盘。"
+question: "这些工作负载使用哪种保管库类型？"
+options:
+  - { id: a, text: "Backup 保管库" }
+  - { id: b, text: "仅 Recovery Services 保管库" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "存储帐户" }
+explanation:
+  correct: "Backup 保管库支持 Azure Blob、Azure 磁盘和 Azure Database for PostgreSQL 等较新的工作负载。"
+  wrong:
+    b: "Recovery Services 保管库用于 VM、文件和 VM 中的 SQL；Blob 和磁盘使用 Backup 保管库。"
+    c: "用于存储机密。"
+    d: "它不是备份保管库。"

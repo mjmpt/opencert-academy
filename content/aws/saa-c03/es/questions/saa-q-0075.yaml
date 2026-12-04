@@ -1,0 +1,16 @@
+id: saa-q-0075
+exam: saa-c03
+lang: es
+scenario: "Una tabla de DynamoDB tiene un tráfico constante y predecible las 24 horas."
+question: "¿Qué elección de capacidad suele ser la más barata?"
+options:
+  - { id: a, text: "Modo bajo demanda" }
+  - { id: b, text: "Capacidad aprovisionada con escalado automático, más capacidad reservada" }
+  - { id: c, text: "Una clase de tabla más grande" }
+  - { id: d, text: "Solo DAX" }
+explanation:
+  correct: "La capacidad aprovisionada es más barata para una carga predecible."
+  wrong:
+    a: "Mejor para tráfico impredecible."
+    c: "No es un modo de capacidad."
+    d: "Es una caché, no capacidad."

@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: fr
+scenario: "Advisor recommande d'arrêter une machine virtuelle dont l'utilisation moyenne du processeur est de 2 % depuis deux semaines."
+question: "À quelle catégorie d'Advisor cela appartient-il ?"
+options:
+  - { id: a, text: "Coût (Cost)" }
+  - { id: b, text: "Fiabilité (Reliability)" }
+  - { id: c, text: "Sécurité (Security)" }
+  - { id: d, text: "Excellence opérationnelle (Operational excellence)" }
+explanation:
+  correct: "Le redimensionnement ou l'arrêt des ressources sous-utilisées relève des recommandations de coût."
+  wrong:
+    b: "Concerne la continuité."
+    c: "Concerne les menaces."
+    d: "Concerne l'efficacité des processus."

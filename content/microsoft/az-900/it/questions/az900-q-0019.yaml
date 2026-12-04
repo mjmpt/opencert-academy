@@ -1,0 +1,16 @@
+id: az900-q-0019
+exam: az-900
+lang: it
+scenario: "La bolletta di Azure di un distretto scolastico è aumentata del 30% in un trimestre. Il responsabile IT sospetta VM sovradimensionate e inattive, ma non ha tempo di esaminarle ciascuna manualmente."
+question: "Quale servizio di Azure fornisce raccomandazioni personalizzate per ridurre questo costo?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Azure Advisor analizza la configurazione e l'utilizzo delle risorse e fornisce raccomandazioni, comprese raccomandazioni sui costi come il ridimensionamento o lo spegnimento di VM sottoutilizzate."
+  wrong:
+    b: Service Health segnala gli incidenti e la manutenzione pianificata di Azure, non il risparmio sui costi.
+    c: Azure Arc estende la gestione di Azure alle risorse esterne ad Azure.
+    d: "Microsoft Purview gestisce la governance e la conformità dei dati, non il dimensionamento delle VM."

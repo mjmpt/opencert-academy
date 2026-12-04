@@ -1,0 +1,16 @@
+id: aplus-q-0038
+exam: aplus
+lang: ja
+scenario: "2 km 離れた 2 つの建物を結ぶリンクに光ファイバケーブルが必要です。"
+question: "どの光ファイバ種別が適していますか。"
+options:
+  - { id: a, text: "マルチモード" }
+  - { id: b, text: "Cat 6A" }
+  - { id: c, text: "シングルモード" }
+  - { id: d, text: "RG-6" }
+explanation:
+  correct: "シングルモード光ファイバはコア径が細く、長距離伝送に適しています。"
+  wrong:
+    a: "より短距離向けです。"
+    b: "銅線であり、上限は 100 m です。"
+    d: "同軸ケーブルです。"

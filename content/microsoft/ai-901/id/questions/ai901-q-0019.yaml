@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: id
+scenario: "Asisten harus mencari status perbaikan dalam sistem toko sebelum menjawab pelanggan."
+question: "Apa yang harus dibangun oleh pengembang di Foundry?"
+options:
+  - { id: a, text: "Agen prompt di Foundry Agent Service dengan alat yang memanggil API status perbaikan" }
+  - { id: b, text: "Deployment obrolan dengan pesan sistem yang lebih panjang" }
+  - { id: c, text: "Model embedding" }
+  - { id: d, text: "Deployment batch" }
+explanation:
+  correct: "Agen menggunakan alat seperti fungsi kustom, OpenAPI, atau alat MCP untuk mengambil tindakan dan mengambil data."
+  wrong:
+    b: "Teks saja tidak dapat menanyai sistem."
+    c: "Embedding tidak memanggil API."
+    d: "Batch adalah untuk pekerjaan luring."

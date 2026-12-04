@@ -1,0 +1,16 @@
+id: aif-q-0005
+exam: aif-c01
+lang: fr
+scenario: "Un centre d'appels souhaite détecter si les clients sont en colère dans des transcriptions écrites de chat, sans construire de modèle."
+question: "Quel service AWS convient ?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Comprehend est un service managé de traitement du langage naturel qui détecte le sentiment, les entités et les expressions clés dans du texte."
+  wrong:
+    a: "Polly convertit du texte en parole."
+    b: "Rekognition analyse des images et des vidéos."
+    d: "Textract extrait du texte à partir de documents."

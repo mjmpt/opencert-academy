@@ -1,0 +1,16 @@
+id: aif-q-0021
+exam: aif-c01
+lang: zh-hans
+scenario: "一家公司希望针对某项特定任务实现更便宜、更快速的推理。它对大型模型的输出质量很满意，但对其成本不满意。"
+question: "哪种定制方法针对这一需求？"
+options:
+  - { id: a, text: "从头开始预训练" }
+  - { id: b, text: "提高预置吞吐量（Provisioned Throughput）" }
+  - { id: c, text: "使用更长提示词的少样本提示" }
+  - { id: d, text: "模型蒸馏（Model distillation）" }
+explanation:
+  correct: "蒸馏使用较大教师模型的输出训练较小的学生模型，在保持任务质量的同时实现更便宜、更快速的推理。"
+  wrong:
+    a: "成本最高，并不针对这一需求。"
+    b: "这会增加容量，而不是提供更便宜的模型。"
+    c: "更长的提示词会增加成本。"

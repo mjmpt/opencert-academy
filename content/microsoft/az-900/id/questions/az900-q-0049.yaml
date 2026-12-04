@@ -1,0 +1,19 @@
+id: az900-q-0049
+exam: az-900
+lang: id
+scenario: >
+  Sebuah sekolah menyimpan Windows file server di masing-masing dari tiga kampusnya. Sekolah ingin semua file disimpan secara terpusat di Azure, sementara setiap server kampus hanya menyimpan file yang paling sering digunakan secara lokal untuk kecepatan. Para guru harus tetap membuka file dari server yang sama seperti hari ini.
+question: >
+  Layanan mana yang memenuhi kebutuhan ini?
+options:
+  - { id: a, text: "Azure File Sync dengan cloud tiering" }
+  - { id: b, text: "AzCopy yang dijalankan sekali dari setiap kampus" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Azure File Sync menjaga Windows file servers tetap sinkron dengan Azure file share. Cloud tiering menyimpan file yang sering digunakan di server lokal dan meninggalkan sisanya hanya di Azure, sementara pengguna tetap menggunakan server yang akrab bagi mereka.
+  wrong:
+    b: AzCopy menyalin data, tetapi salinan satu kali tidak menjaga tiga server tetap sinkron.
+    c: Data Box mengirimkan data secara offline sekali. Ini tidak menjaga server tetap sinkron sesudahnya.
+    d: Storage Explorer adalah alat grafis untuk mengelola penyimpanan. Ini tidak menyelaraskan file server.

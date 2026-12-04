@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: zh-hans
+scenario: "一台 VM 无法通过 443 端口连接到另一台 VM，管理员想知道是哪条 NSG 规则阻止了连接。"
+question: "哪个工具可以直接回答这个问题？"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "成本分析" }
+  - { id: c, text: "活动日志" }
+  - { id: d, text: "Network Watcher 的 IP flow verify" }
+explanation:
+  correct: "IP flow verify 会检查数据包是被允许还是被拒绝，并指出负责的规则。"
+  wrong:
+    a: "这是建议功能。"
+    b: "这是费用功能。"
+    c: "这是控制平面事件。"

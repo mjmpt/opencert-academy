@@ -1,0 +1,31 @@
+id: aplus-q-0087
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A 32-bit Windows 10 PC with 8 GB RAM uses only about 4 GB."
+question: "What is required to use all the memory?"
+options:
+  - { id: a, text: "An in-place upgrade to 64-bit" }
+  - { id: b, text: "A BIOS update" }
+  - { id: c, text: "More page file" }
+  - { id: d, text: "A clean install of a 64-bit edition" }
+answer: [d]
+explanation:
+  correct: "32-bit Windows is limited to about 4 GB; moving to 64-bit needs a clean install."
+  wrong:
+    a: "Not supported."
+    b: "Not the cause."
+    c: "Does not change the limit."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/
+    title: "BitLocker overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["bitlocker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

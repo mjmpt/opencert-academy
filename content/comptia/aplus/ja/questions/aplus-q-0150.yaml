@@ -1,0 +1,16 @@
+id: aplus-q-0150
+exam: aplus
+lang: ja
+scenario: "ドメイン参加している複数台のPCで時刻がずれており、ユーザーがイントラネットに接続できなくなっています。"
+question: "時刻同期の修復に役立つコマンドはどれですか。"
+options:
+  - { id: a, text: "w32tm /resync" }
+  - { id: b, text: "sfc /scannow" }
+  - { id: c, text: "chkdsk /f" }
+  - { id: d, text: "netstat -ano" }
+explanation:
+  correct: "Windows Timeサービスにより、時刻同期元と時計を再同期します。"
+  wrong:
+    b: "システムファイルを検査します。"
+    c: "ディスクを検査します。"
+    d: "ネットワーク接続を確認します。"

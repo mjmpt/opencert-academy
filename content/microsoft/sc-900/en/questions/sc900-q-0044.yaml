@@ -1,0 +1,31 @@
+id: sc900-q-0044
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "IT must find out who opened and downloaded files from a sensitive SharePoint site last month."
+question: "Which solution provides this record?"
+options:
+  - { id: a, text: "Compliance score" }
+  - { id: b, text: "Sensitivity labels" }
+  - { id: c, text: "Conditional Access" }
+  - { id: d, text: "Microsoft Purview Audit" }
+answer: [d]
+explanation:
+  correct: "Audit records user and admin activities, such as file access and downloads, in the unified audit log."
+  wrong:
+    a: "A progress measure."
+    b: "Classify content."
+    c: "Access decisions at sign-in."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+    title: "Learn about auditing solutions in Microsoft Purview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["audit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

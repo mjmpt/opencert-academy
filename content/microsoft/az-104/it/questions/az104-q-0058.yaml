@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: it
+scenario: "Le operazioni di lettura e scrittura dell'account di archiviazione non compaiono nell'area di lavoro Log Analytics."
+question: "Cosa manca?"
+options:
+  - { id: a, text: "Un'impostazione di diagnostica che invii i log delle risorse di archiviazione all'area di lavoro" }
+  - { id: b, text: "Un'area di lavoro più grande" }
+  - { id: c, text: "Un gruppo di azioni" }
+  - { id: d, text: "Un avviso sulle metriche" }
+explanation:
+  correct: "I log delle risorse vengono raccolti solo quando un'impostazione di diagnostica li instrada."
+  wrong:
+    b: "La dimensione non è il problema."
+    c: "Viene usato per le notifiche."
+    d: "Riguarda le metriche, non i log delle risorse."

@@ -1,0 +1,16 @@
+id: cissp-q-0160
+exam: isc2-cissp
+lang: de
+scenario: "Eine Zugriffsüberprüfung ergibt, dass ein Mitarbeiter, der von der Finanzabteilung ins Marketing gewechselt ist, weiterhin Rechte im Finanzsystem besitzt."
+question: "Welches Problem zeigt dies?"
+options:
+  - { id: a, text: "Kontosperrung (Account Lockout)" }
+  - { id: b, text: "Berechtigungszuwachs (Privilege Creep) durch einen versäumten Wechselprozess" }
+  - { id: c, text: "Ausfall der Föderation" }
+  - { id: d, text: "Credential Stuffing" }
+explanation:
+  correct: "Wenn Personen ihre Rolle wechseln, müssen alte Rechte entfernt werden. Regelmäßige Zugriffsüberprüfungen entdecken, was der Wechselprozess übersehen hat."
+  wrong:
+    a: "Kein Zusammenhang."
+    c: "Kein Föderationsproblem."
+    d: "Ein externer Angriff."

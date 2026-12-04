@@ -1,0 +1,31 @@
+id: netp-q-0054
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Visitors need internet access but must not reach internal systems."
+question: "What should the guest Wi-Fi use?"
+options:
+  - { id: a, text: "The staff VLAN with a separate SSID" }
+  - { id: b, text: "A separate VLAN with internet-only access, client isolation and a captive portal" }
+  - { id: c, text: "WPS for easy joining" }
+  - { id: d, text: "The same SSID as staff with a different password" }
+answer: [b]
+explanation:
+  correct: "Guest networks belong in their own VLAN with isolation and internet-only rules."
+  wrong:
+    a: "Visitors could reach internal hosts."
+    c: "Insecure."
+    d: "Not supported for separation."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

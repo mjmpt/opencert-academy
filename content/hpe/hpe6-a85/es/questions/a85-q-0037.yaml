@@ -1,0 +1,16 @@
+id: a85-q-0037
+exam: hpe6-a85
+lang: es
+scenario: "Un HLD muestra dos switches de core actuando como un único socio LACP para cada switch de acceso."
+question: "¿Qué aporta este diseño?"
+options:
+  - { id: a, text: "Ambos uplinks reenviando tráfico, con resiliencia si falla un core" }
+  - { id: b, text: "Un uplink bloqueado por spanning tree" }
+  - { id: c, text: "Roaming inalámbrico" }
+  - { id: d, text: "Aislamiento de invitados" }
+explanation:
+  correct: "Un LAG multichasis (como VSX) permite que ambos enlaces reenvíen tráfico y sobrevivan al fallo de un core."
+  wrong:
+    b: "Un LAG multichasis evita eso."
+    c: "No está relacionado."
+    d: "No está relacionado."

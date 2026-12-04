@@ -1,0 +1,31 @@
+id: ai901-q-0037
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user pastes a very long document into a chat and the model ignores the first chapters."
+question: "What is the most likely reason?"
+options:
+  - { id: a, text: "The input exceeded the model's context window, so early text was cut" }
+  - { id: b, text: "The model was offline" }
+  - { id: c, text: "Temperature was set to zero" }
+  - { id: d, text: "The model has no embeddings" }
+answer: [a]
+explanation:
+  correct: "Context windows limit how many tokens the model can consider at once."
+  wrong:
+    b: "It answered."
+    c: "Does not drop text."
+    d: "All models use them internally."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+    title: "Azure OpenAI in Foundry Models (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

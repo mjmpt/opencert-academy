@@ -1,0 +1,31 @@
+id: sp8-q-0053
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Every employee must sign a document describing permitted and forbidden uses of company computers and internet access."
+question: "Which policy is this?"
+options:
+  - { id: a, text: "Acceptable use policy (AUP)" }
+  - { id: b, text: "Data retention policy" }
+  - { id: c, text: "Vulnerability disclosure policy" }
+  - { id: d, text: "Business continuity plan" }
+answer: [a]
+explanation:
+  correct: "An AUP defines acceptable and unacceptable use of company systems."
+  wrong:
+    b: "That covers how long data is kept."
+    c: "That covers outside reports of flaws."
+    d: "That covers continued operations."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["Cybersecurity Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

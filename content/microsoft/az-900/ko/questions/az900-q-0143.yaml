@@ -1,0 +1,17 @@
+id: az900-q-0143
+exam: az-900
+lang: ko
+scenario: "재무 팀은 구독이 월간 지출 한도의 80%에 도달할 때 이메일을 받기를 원합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "리소스 잠금" }
+  - { id: b, text: "태그" }
+  - { id: c, text: "비용 관리의 경고 임계값이 포함된 예산" }
+  - { id: d, text: "Azure Arc" }
+answer: [c]
+explanation:
+  correct: "비용 관리의 예산은 설정한 임계값에서 경고를 발생시킵니다."
+  wrong:
+    a: "삭제를 방지합니다."
+    b: "리소스에 레이블을 지정합니다."
+    d: "하이브리드 관리 도구입니다."

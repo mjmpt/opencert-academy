@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: it
+scenario: "I vecchi archivi di progetto non vengono quasi mai letti e l'azienda accetta di attendere ore per recuperarli."
+question: "Quale livello di accesso blob è il più economico per l'archiviazione?"
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Cool" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Archive ha il costo di archiviazione più basso; i blob devono essere riidratati, operazione che può richiedere ore, prima della lettura."
+  wrong:
+    a: "Per accesso frequente."
+    c: "Costo di archiviazione più alto rispetto ad Archive."
+    d: "Costo più alto."

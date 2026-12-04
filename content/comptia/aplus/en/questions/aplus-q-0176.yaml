@@ -1,0 +1,31 @@
+id: aplus-q-0176
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manager asks IT to install software from a disc licensed to a previous employer."
+question: "What is the correct response?"
+options:
+  - { id: a, text: "Install it; the disc is genuine" }
+  - { id: b, text: "Decline and arrange a proper license or an approved alternative" }
+  - { id: c, text: "Install it on one PC only" }
+  - { id: d, text: "Copy the key from the internet" }
+answer: [b]
+explanation:
+  correct: "Software must be licensed for the organization using it."
+  wrong:
+    a: "The license belongs to the other company."
+    c: "Still unlicensed."
+    d: "Illegal."
+sources:
+  - url: https://www.microsoft.com/en-us/licensing/default
+    title: "Microsoft Licensing"
+    checked: 2026-11-24
+    expect: ["licensing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

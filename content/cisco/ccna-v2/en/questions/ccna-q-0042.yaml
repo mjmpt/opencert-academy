@@ -1,0 +1,31 @@
+id: ccna-q-0042
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In show ip nat translations, a line shows Inside global 203.0.113.5 and Inside local 192.168.1.25."
+question: "What is 192.168.1.25?"
+options:
+  - { id: a, text: "The public address of the inside host" }
+  - { id: b, text: "The real private address of the inside host" }
+  - { id: c, text: "The address of the outside server" }
+  - { id: d, text: "The ISP gateway" }
+answer: [b]
+explanation:
+  correct: "Inside local is the actual address configured on the inside host."
+  wrong:
+    a: "That is the inside global address."
+    c: "That would be outside global or local."
+    d: "Not shown as inside local."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-11-22
+    expect: ["Network Address Port Translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

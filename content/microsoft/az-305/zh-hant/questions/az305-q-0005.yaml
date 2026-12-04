@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: zh-hant
+scenario: "維運團隊希望當 VM 的 CPU 持續 15 分鐘高於 90% 時發出警示，並通知值班工程師。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "Log Analytics 活頁簿" }
+  - { id: b, text: "搭配動作群組的 Azure Monitor 指標警示規則" }
+  - { id: c, text: "Azure Policy 指派" }
+  - { id: d, text: "儲存體生命週期規則" }
+explanation:
+  correct: "指標警示規則會在某個時間範圍內評估指標，並呼叫動作群組，以傳送 SMS、電子郵件、推播或 Webhook 通知。"
+  wrong:
+    a: "用於視覺化，不會發出通知。"
+    c: "用於管理設定。"
+    d: "與此需求無關。"

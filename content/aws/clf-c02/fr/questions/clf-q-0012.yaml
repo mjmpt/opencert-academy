@@ -1,0 +1,16 @@
+id: clf-q-0012
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise fait fonctionner sa base de données sur Amazon RDS pour PostgreSQL. Une nouvelle version mineure du moteur de base de données corrige un problème de sécurité."
+question: "Qui applique le correctif du moteur ?"
+options:
+  - { id: a, text: "L'entreprise, en se connectant à l'hôte de la base de données en SSH" }
+  - { id: b, text: "AWS, pendant la fenêtre de maintenance choisie par l'entreprise" }
+  - { id: c, text: "La communauté open source de PostgreSQL" }
+  - { id: d, text: "L'entreprise, en restaurant la base de données à partir d'un nouveau snapshot" }
+explanation:
+  correct: "Amazon RDS est un service managé. AWS applique les correctifs de l'hôte, du système d'exploitation et du moteur de base de données, dans la fenêtre de maintenance que vous configurez."
+  wrong:
+    a: "RDS ne vous donne pas d'accès SSH à l'hôte de la base de données."
+    c: "La communauté publie les versions de PostgreSQL, mais elle n'exploite pas votre instance RDS."
+    d: "La restauration d'un snapshot ne modifie pas la version du moteur."

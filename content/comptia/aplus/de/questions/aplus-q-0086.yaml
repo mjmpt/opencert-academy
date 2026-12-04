@@ -1,0 +1,16 @@
+id: aplus-q-0086
+exam: aplus
+lang: de
+scenario: "Die IT muss sich zur Fehlerbehebung über Remotedesktop mit einem Windows-11-Home-PC verbinden."
+question: "Warum schlägt dies fehl?"
+options:
+  - { id: a, text: "Die Home-Edition kann keine Remotedesktop-Sitzungen hosten" }
+  - { id: b, text: "Home kann den RDP-Client nicht ausführen" }
+  - { id: c, text: "RDP erfordert Linux" }
+  - { id: d, text: "Der PC benötigt eine statische öffentliche IP-Adresse" }
+explanation:
+  correct: "Nur Pro und höher akzeptieren eingehende RDP-Verbindungen."
+  wrong:
+    b: "Es kann ausgehend verbunden werden."
+    c: "Nicht wahr."
+    d: "Nicht der Grund."

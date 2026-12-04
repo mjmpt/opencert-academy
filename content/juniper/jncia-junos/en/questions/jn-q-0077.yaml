@@ -1,0 +1,31 @@
+id: jn-q-0077
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A customer is dual-homed, and return traffic toward the customer often uses a different link from the one the customer's packets arrive on. The team still wants to drop packets from unrouted sources."
+question: "Which uRPF mode fits?"
+options:
+  - { id: a, text: "Loose mode, which only requires that a route to the source exists" }
+  - { id: b, text: "Strict mode on both links" }
+  - { id: c, text: "No uRPF, only an output filter" }
+  - { id: d, text: "Strict mode with a discard route for the customer" }
+answer: [a]
+explanation:
+  correct: "Loose uRPF checks that the source is in the forwarding table on any interface, which tolerates asymmetric routing."
+  wrong:
+    b: "Strict mode would drop legitimate packets on the asymmetric path."
+    c: "An output filter does not check source reachability on input."
+    d: "This does not fix the asymmetric path problem."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3704
+    title: "RFC 3704, Ingress Filtering for Multihomed Networks (IETF)"
+    checked: 2026-11-24
+    expect: ["Reverse Path Forwarding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

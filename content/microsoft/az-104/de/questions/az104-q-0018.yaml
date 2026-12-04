@@ -1,0 +1,16 @@
+id: az104-q-0018
+exam: az-104
+lang: de
+scenario: "Neue Block-Blobs in einem Speicherkonto müssen automatisch in einen Container in einem anderen Konto in einer anderen Region kopiert werden."
+question: "Was sollte konfiguriert werden, und was ist erforderlich?"
+options:
+  - { id: a, text: "AzCopy jede Minute geplant" }
+  - { id: b, text: "GRS" }
+  - { id: c, text: "Objektreplikation mit Blob-Versionierung auf beiden Konten und Änderungsfeed auf der Quelle" }
+  - { id: d, text: "Storage Explorer-Synchronisierung" }
+explanation:
+  correct: "Die Objektreplikation kopiert Block-Blobs asynchron zwischen Konten und benötigt Versionierung sowie Änderungsfeed."
+  wrong:
+    a: "Manuelles Werkzeug, keine verwaltete Replikation."
+    b: "Repliziert das gesamte Konto in die gekoppelte Region, nicht in ein gewähltes Konto."
+    d: "Keine automatische Replikationsfunktion."

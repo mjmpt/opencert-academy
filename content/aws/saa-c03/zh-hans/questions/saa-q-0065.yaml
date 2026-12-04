@@ -1,0 +1,16 @@
+id: saa-q-0065
+exam: saa-c03
+lang: zh-hans
+scenario: "一个由 DynamoDB 支撑的应用需要为热点项目提供微秒级读取延迟。"
+question: "哪项服务最合适？"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "Aurora 只读副本" }
+  - { id: c, text: "S3 Select" }
+  - { id: d, text: "Athena" }
+explanation:
+  correct: "DAX 是适用于 DynamoDB 的内存缓存。"
+  wrong:
+    b: "面向关系型数据库。"
+    c: "用于对象查询。"
+    d: "用于数据分析。"

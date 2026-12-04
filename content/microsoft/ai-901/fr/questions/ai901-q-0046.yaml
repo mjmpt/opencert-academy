@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: fr
+scenario: "Le chatbot d'une boutique répond aux questions sur les concurrents et invente des conditions de garantie."
+question: "Quel changement du message système aide le plus ?"
+options:
+  - { id: a, text: "« Vous êtes un assistant utile. »" }
+  - { id: b, text: "Supprimer le message système" }
+  - { id: c, text: "Limiter le champ d'action à la boutique, fournir les informations sur la garantie et indiquer quelle réponse donner lorsque l'information manque" }
+  - { id: d, text: "Augmenter le nombre maximal de tokens" }
+explanation:
+  correct: "Un message système précis, avec un champ d'action, des faits et des règles de repli, réduit les erreurs."
+  wrong:
+    a: "Trop générique."
+    b: "Moins de contrôle."
+    d: "Des réponses plus longues, avec les mêmes problèmes."

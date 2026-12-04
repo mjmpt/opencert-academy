@@ -1,0 +1,16 @@
+id: az104-q-0003
+exam: az-104
+lang: zh-hant
+scenario: "一位外部稽核人員需要使用其公司帳戶存取一個 SharePoint 網站。"
+question: "系統管理員應該怎麼做？"
+options:
+  - { id: a, text: "以 B2B 來賓使用者的身分邀請該稽核人員" }
+  - { id: b, text: "建立一個具有新密碼的成員帳戶" }
+  - { id: c, text: "共用某位員工的帳戶" }
+  - { id: d, text: "為該稽核人員建立新的租用戶" }
+explanation:
+  correct: "B2B 協作會以來賓身分邀請外部使用者，而他們使用自己的身分識別登入。"
+  wrong:
+    b: "這會建立需要管理的憑證，並破壞問責性。"
+    c: "違反政策。"
+    d: "沒有必要。"

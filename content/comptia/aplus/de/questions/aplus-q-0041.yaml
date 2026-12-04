@@ -1,0 +1,16 @@
+id: aplus-q-0041
+exam: aplus
+lang: de
+scenario: "Ein Server muss Einzelfehler im Speicher erkennen und korrigieren."
+options:
+  - { id: a, text: "XMP-Profil" }
+  - { id: b, text: "ECC" }
+  - { id: c, text: "SODIMM" }
+  - { id: d, text: "Dual-Channel" }
+question: "Welches Speicherfeature ist erforderlich?"
+explanation:
+  correct: "ECC-Speicher (Error-Correcting Code) korrigiert Einzelfehler."
+  wrong:
+    a: "Übertaktung."
+    c: "Laptop-Formfaktor."
+    d: "Bandbreite, keine Korrektur."

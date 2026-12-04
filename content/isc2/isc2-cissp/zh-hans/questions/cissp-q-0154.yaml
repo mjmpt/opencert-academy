@@ -1,0 +1,16 @@
+id: cissp-q-0154
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某医院希望阻止接入墙上端口的未知设备访问临床网络。"
+question: "哪种控制措施最为合适？"
+options:
+  - { id: a, text: "采用 802.1X 身份验证的网络访问控制（NAC）" }
+  - { id: b, text: "更强的边界防火墙" }
+  - { id: c, text: "仅以监控模式运行的 IDS" }
+  - { id: d, text: "更长的 DHCP 租约时间" }
+explanation:
+  correct: "NAC 在授予网络访问权限之前检查设备的身份和安全状态，并可以将未知设备放入访客 VLAN 或隔离 VLAN。"
+  wrong:
+    b: "问题出在内部端口上。"
+    c: "它只能检测，无法阻断。"
+    d: "这与此无关。"

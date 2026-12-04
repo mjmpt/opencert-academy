@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: zh-hans
+scenario: "合规要求将防火墙日志保留七年，但分析人员仅查询最近 90 天的数据，且 Analytics 层的成本过高。"
+question: "最具成本效益的方案是什么？"
+options:
+  - { id: a, text: "在 Analytics 层保留 90 天，并在 Data lake 层保留完整保留期" }
+  - { id: b, text: "在 Analytics 层保留七年" }
+  - { id: c, text: "在 90 天后丢弃防火墙日志" }
+  - { id: d, text: "将日志导出到工作簿" }
+explanation:
+  correct: "Sentinel Data lake 层可以低成本长期存储数据（最长 12 年），而 Analytics 层则保留最近的数据用于检测。"
+  wrong:
+    b: "成本最高。"
+    c: "不符合合规要求。"
+    d: "工作簿不存储数据。"

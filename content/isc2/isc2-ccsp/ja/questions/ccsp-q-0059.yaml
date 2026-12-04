@@ -1,0 +1,16 @@
+id: ccsp-q-0059
+exam: isc2-ccsp
+lang: ja
+scenario: "あるストレージサービスは、各ファイルをパリティデータ付きの断片に分割して複数の場所に分散配置するため、単一の場所だけでは読み取り可能な完全なコピーを保持しません。"
+question: "これはどの概念ですか。"
+options:
+  - { id: a, text: "トークン化（Tokenization）" }
+  - { id: b, text: "データマスキング（Data masking）" }
+  - { id: c, text: "データ分散（Data dispersion）" }
+  - { id: d, text: "データ重複排除（Data deduplication）" }
+explanation:
+  correct: "データ分散（イレイジャーコーディングを用いたビット分割とも呼ばれます）は回復力を高め、1つの断片が盗まれても悪用できないようにします。"
+  wrong:
+    a: "値をトークンに置き換える手法です。"
+    b: "閲覧者から値を隠す手法です。"
+    d: "容量を節約するために重複ブロックを削除する手法です。"

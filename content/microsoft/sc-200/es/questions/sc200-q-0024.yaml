@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: es
+scenario: "Una regla de detección personalizada no se guarda porque el resultado de la consulta no tiene las columnas obligatorias."
+question: "¿Qué columnas debe devolver normalmente una consulta de detección personalizada?"
+options:
+  - { id: a, text: "Solo Timestamp" }
+  - { id: b, text: "Solo AccountName" }
+  - { id: c, text: "Cualquier columna, siempre que la consulta se ejecute" }
+  - { id: d, text: "Timestamp y ReportId (o los ID de evento equivalentes), además de una columna de entidad como DeviceId" }
+explanation:
+  correct: "Las detecciones personalizadas necesitan columnas que identifiquen el evento y las entidades afectadas, para que se puedan crear alertas y acciones."
+  wrong:
+    a: "No basta para identificar el evento y la entidad."
+    b: "Faltan los identificadores del evento."
+    c: "La regla necesita columnas concretas."

@@ -1,0 +1,16 @@
+id: saa-q-0064
+exam: saa-c03
+lang: fr
+scenario: "Des fonctions Lambda ouvrent des milliers de courtes connexions à la base de données et épuisent la limite de connexions RDS."
+question: "Que faut-il ajouter ?"
+options:
+  - { id: a, text: "Un compartiment S3 plus grand" }
+  - { id: b, text: "CloudFront" }
+  - { id: c, text: "Plus de mémoire Lambda" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy regroupe et partage les connexions à la base de données."
+  wrong:
+    a: "Sans rapport."
+    b: "Sans rapport."
+    c: "Ne regroupe pas les connexions."

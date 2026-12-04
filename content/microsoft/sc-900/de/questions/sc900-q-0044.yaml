@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: de
+scenario: "Die IT muss herausfinden, wer letzten Monat Dateien auf einer vertraulichen SharePoint-Website geöffnet und heruntergeladen hat."
+question: "Welche Lösung liefert diese Aufzeichnung?"
+options:
+  - { id: a, text: "Compliance-Bewertung" }
+  - { id: b, text: "Vertraulichkeitsbezeichnungen" }
+  - { id: c, text: "Bedingter Zugriff (Conditional Access)" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Audit protokolliert Benutzer- und Administratoraktivitäten, wie Dateizugriffe und Downloads, im einheitlichen Überwachungsprotokoll."
+  wrong:
+    a: "Eine Fortschrittskennzahl."
+    b: "Klassifizieren Inhalte."
+    c: "Zugriffsentscheidungen bei der Anmeldung."

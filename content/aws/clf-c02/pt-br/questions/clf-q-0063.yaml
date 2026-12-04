@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: pt-br
+scenario: "Uma empresa de saúde precisa mostrar ao auditor evidências de dezenas de controles a cada trimestre. Hoje a equipe coleta capturas de tela manualmente."
+question: "Qual serviço coleta evidências continuamente e as mapeia para um framework de conformidade?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "O AWS Audit Manager automatiza a coleta de evidências e as organiza por controles do framework para auditorias."
+  wrong:
+    b: "O Artifact fornece os relatórios próprios da AWS, não evidências sobre os seus controles."
+    c: "O Inspector encontra vulnerabilidades de software."
+    d: "O Trusted Advisor dá recomendações de boas práticas, não evidências de auditoria."

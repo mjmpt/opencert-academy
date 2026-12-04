@@ -1,0 +1,16 @@
+id: az900-q-0064
+exam: az-900
+lang: fr
+scenario: "Une startup a besoin de 50 serveurs pour un test de lancement de produit de deux semaines, puis de plus rien."
+question: "Quelle caractéristique du cloud est la plus utile ?"
+options:
+  - { id: a, text: "Baux matériels fixes de trois ans" }
+  - { id: b, text: "Mise en service et libération rapides des ressources à la demande" }
+  - { id: c, text: "Accès physique obligatoire au centre de données" }
+  - { id: d, text: "Planification manuelle de la capacité un an à l'avance" }
+explanation:
+  correct: "Le cloud vous permet de provisionner des ressources en quelques minutes et de les libérer lorsqu'elles ne sont plus nécessaires."
+  wrong:
+    a: "L'opposé d'une utilisation à court terme."
+    c: "Ce n'est pas une caractéristique du cloud."
+    d: "Nécessaire sur site, pas dans le cloud."

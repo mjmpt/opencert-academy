@@ -1,0 +1,31 @@
+id: jn-q-0065
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router has a static route for 10.70.0.0/16 and an OSPF external route for 10.70.1.0/24. A packet arrives for 10.70.1.5."
+question: "Which route is used?"
+options:
+  - { id: a, text: "The static route, because preference 5 is lower than 150" }
+  - { id: b, text: "The OSPF route only if its metric is lower" }
+  - { id: c, text: "The OSPF route, because the /24 is the longest match" }
+  - { id: d, text: "Both, alternating packets" }
+answer: [c]
+explanation:
+  correct: "Longest match is applied first. The /24 is more specific than the /16, so it is used regardless of preference."
+  wrong:
+    a: "Preference is only compared between routes for the same prefix."
+    b: "Metrics are not compared across prefixes either."
+    d: "Longest match picks one route."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-protocols-route-preferences-overview.html
+    title: "Route preferences overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["preference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

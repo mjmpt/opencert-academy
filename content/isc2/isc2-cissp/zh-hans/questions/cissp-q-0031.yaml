@@ -1,0 +1,16 @@
+id: cissp-q-0031
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家零售商决定为何以及如何处理客户数据；一家云邮件服务提供商依照其指示发送新闻通讯。"
+question: "根据 GDPR 的术语，这家云邮件服务提供商是什么角色？"
+options:
+  - { id: a, text: "数据控制者" }
+  - { id: b, text: "数据处理者" }
+  - { id: c, text: "数据主体" }
+  - { id: d, text: "数据所有者" }
+explanation:
+  correct: "处理者代表控制者并依据其指示处理个人数据。"
+  wrong:
+    a: "零售商决定处理的目的和方式。"
+    c: "数据主体是客户本人。"
+    d: "这是零售商内部的一个业务角色。"

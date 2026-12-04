@@ -1,0 +1,31 @@
+id: aplus-q-0116
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Linux admin needs to install a package on Ubuntu."
+question: "Which command sequence is correct?"
+options:
+  - { id: a, text: "dnf install package" }
+  - { id: b, text: "sudo apt update, then sudo apt install package" }
+  - { id: c, text: "chmod 777 package" }
+  - { id: d, text: "systemctl install package" }
+answer: [b]
+explanation:
+  correct: "apt installs packages on Debian and Ubuntu; update refreshes the list."
+  wrong:
+    a: "Red Hat family."
+    c: "Permissions, not install."
+    d: "Not valid."
+sources:
+  - url: https://documentation.ubuntu.com/server/how-to/software/package-management/
+    title: "Package management (Ubuntu Server documentation)"
+    checked: 2026-11-24
+    expect: ["apt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: ja
+scenario: "すべてのサブスクリプションにまたがり、リソースは West Europe と North Europe にのみ作成できるようにする必要があります。"
+question: "何を使用する必要がありますか。"
+options:
+  - { id: a, text: "リソース ロック" }
+  - { id: b, text: "タグ" }
+  - { id: c, text: "RBAC ロール" }
+  - { id: d, text: "管理グループに対する Deny 効果を持つ「許可されている場所 (Allowed locations)」の Azure Policy 割り当て" }
+explanation:
+  correct: "Deny 効果を持つ Azure Policy は、割り当てられたスコープ全体で非準拠のリソース作成をブロックします。"
+  wrong:
+    a: "変更や削除を防ぐものであり、場所のルールには使いません。"
+    b: "ラベルであり、作成をブロックしません。"
+    c: "誰が操作できるかを制御するものであり、どこに作成するかは制御しません。"

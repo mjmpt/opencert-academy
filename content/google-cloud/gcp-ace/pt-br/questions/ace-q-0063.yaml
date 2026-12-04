@@ -1,0 +1,16 @@
+id: ace-q-0063
+exam: gcp-ace
+lang: pt-br
+scenario: "As métricas de memória e de uso de disco da VM não aparecem no Cloud Monitoring."
+question: "O que deve ser instalado?"
+options:
+  - { id: a, text: "Cloud SDK na VM" }
+  - { id: b, text: "Um gateway Cloud NAT" }
+  - { id: c, text: "O Ops Agent" }
+  - { id: d, text: "Um alerta de orçamento" }
+explanation:
+  correct: "O Ops Agent coleta métricas e logs do sistema operacional convidado."
+  wrong:
+    a: "É a CLI, não coleta métricas."
+    b: "Rede."
+    d: "Faturamento."

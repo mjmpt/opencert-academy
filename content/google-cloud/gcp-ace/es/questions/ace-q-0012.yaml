@@ -1,0 +1,16 @@
+id: ace-q-0012
+exam: gcp-ace
+lang: es
+scenario: "Las copias de seguridad deben conservarse durante años y se restauran menos de una vez al año."
+question: "¿Qué clase de Cloud Storage es la más rentable?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Archive" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "Archive tiene el menor costo de almacenamiento para datos a los que se accede menos de una vez al año, con una duración mínima de 365 días."
+  wrong:
+    a: "Para datos de acceso frecuente."
+    b: "Para acceso de más o menos una vez al mes."
+    d: "Para acceso de más o menos una vez por trimestre."

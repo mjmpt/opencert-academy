@@ -1,0 +1,16 @@
+id: cissp-q-0040
+exam: isc2-cissp
+lang: es
+scenario: "Un consultor que ha leído los archivos de fusión del Banco A queda bloqueado automáticamente en los archivos del Banco B."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Biba" }
+  - { id: c, text: "Take-Grant" }
+  - { id: d, text: "Brewer-Nash (muro chino)" }
+explanation:
+  correct: "Brewer-Nash cambia el acceso de forma dinámica para prevenir los conflictos de intereses."
+  wrong:
+    a: "Usa niveles fijos, no conflictos."
+    b: "Protege los niveles de integridad."
+    c: "Modela la transferencia de derechos."

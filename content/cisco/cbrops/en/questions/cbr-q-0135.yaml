@@ -1,0 +1,31 @@
+id: cbr-q-0135
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A breach started on a server that was never scanned or patched because nobody knew it existed."
+question: "Which program failed first?"
+options:
+  - { id: a, text: "Asset management" }
+  - { id: b, text: "Mobile device management" }
+  - { id: c, text: "Patch management only" }
+  - { id: d, text: "Incident response" }
+answer: [a]
+explanation:
+  correct: "Asset management sets the scope for scanning, patching and monitoring. An unknown asset falls outside every program."
+  wrong:
+    b: "Unrelated."
+    c: "It depends on the inventory."
+    d: "Came later."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability_management
+    title: "Vulnerability management (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

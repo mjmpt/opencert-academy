@@ -1,0 +1,16 @@
+id: az900-q-0112
+exam: az-900
+lang: ar
+scenario: "تحتاج أجهزة الهندسة إلى تعيين محرك أقراص شبكي في Azure باستخدام بروتوكول SMB."
+question: "ما هي خدمة التخزين المناسبة؟"
+options:
+  - { id: a, text: "خدمة Azure Blobs" }
+  - { id: b, text: "خدمة Azure Files" }
+  - { id: c, text: "خدمة Azure Queues" }
+  - { id: d, text: "خدمة Azure Tables" }
+explanation:
+  correct: "توفر Azure Files مشاركات ملفات مُدارة عبر بروتوكولي SMB وNFS."
+  wrong:
+    a: "تخزين الكائنات عبر HTTPS."
+    c: "للرسائل."
+    d: "لسجلات NoSQL."

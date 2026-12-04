@@ -1,0 +1,16 @@
+id: saa-q-0023
+exam: saa-c03
+lang: zh-hant
+scenario: "分佈於兩個可用區域的五十個 Linux 算圖節點必須同時讀取並寫入相同的專案檔案。"
+question: "哪一項儲存服務符合需求？"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "將單一 EBS gp3 磁碟區掛載至所有節點" }
+  - { id: c, text: "執行個體儲存（Instance store）磁碟區" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+explanation:
+  correct: "EFS 是受管的 NFS 檔案系統，可讓跨可用區域的多部 Linux 執行個體同時掛載。"
+  wrong:
+    b: "EBS 磁碟區僅能掛載至單一可用區域的執行個體，且 Multi-Attach 功能有所限制。"
+    c: "屬於本機且暫時性的儲存空間。"
+    d: "該服務是為 Windows 用戶端提供 SMB 協定。"

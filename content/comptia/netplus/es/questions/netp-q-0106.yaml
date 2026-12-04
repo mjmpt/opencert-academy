@@ -1,0 +1,16 @@
+id: netp-q-0106
+exam: netplus
+lang: es
+scenario: "Un traceroute muestra los mismos dos saltos de router repitiéndose hasta que el TTL expira."
+question: "¿Qué indica esto?"
+options:
+  - { id: a, text: "Un bucle de DNS" }
+  - { id: b, text: "Una incompatibilidad de dúplex" }
+  - { id: c, text: "Un bucle de enrutamiento" }
+  - { id: d, text: "Un conflicto de DHCP" }
+explanation:
+  correct: "Los paquetes que rebotan entre routers hasta que expira el TTL indican un bucle de enrutamiento."
+  wrong:
+    a: "El DNS no afecta a los saltos de traceroute de esta manera."
+    b: "Son problemas de las capas 1 y 2."
+    d: "Es un problema de direccionamiento."

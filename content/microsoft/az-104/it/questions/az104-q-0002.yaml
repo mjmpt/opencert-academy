@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: it
+scenario: "Ogni dipendente il cui attributo department è \"Warehouse\" deve essere aggiunto automaticamente a un gruppo e rimosso quando il reparto cambia."
+question: "Che cosa occorre configurare?"
+options:
+  - { id: a, text: "Un gruppo di sicurezza assegnato aggiornato settimanalmente" }
+  - { id: b, text: "Un gruppo Microsoft 365 con proprietari che gestiscono i membri" }
+  - { id: c, text: "Un gruppo di sicurezza con appartenenza dinamica basata sull'attributo department" }
+  - { id: d, text: "Un'unità amministrativa (administrative unit)" }
+explanation:
+  correct: "Le regole di appartenenza dinamica aggiungono e rimuovono automaticamente gli utenti in base agli attributi; ciò richiede Microsoft Entra ID P1."
+  wrong:
+    a: "È manuale e soggetto a errori."
+    b: "Rimane comunque manuale."
+    d: "Definisce l'ambito amministrativo, non l'appartenenza."

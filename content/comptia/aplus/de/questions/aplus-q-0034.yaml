@@ -1,0 +1,16 @@
+id: aplus-q-0034
+exam: aplus
+lang: de
+scenario: "Ein Techniker muss herausfinden, welcher Patchpanel-Port zu einer unbeschrifteten Wanddose führt."
+question: "Welches Werkzeug hilft dabei am meisten?"
+options:
+  - { id: a, text: "Crimpzange" }
+  - { id: b, text: "Loopback-Stecker" }
+  - { id: c, text: "Leitungssucher (Toner und Probe)" }
+  - { id: d, text: "Nur ein Multimeter" }
+explanation:
+  correct: "Der Tongenerator an der Wanddose wird mit dem Empfänger (Probe) am Patchpanel verfolgt."
+  wrong:
+    a: "Bringt Stecker an."
+    b: "Testet einen Port."
+    d: "Weniger praktikabel."

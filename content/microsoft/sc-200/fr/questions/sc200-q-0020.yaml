@@ -1,0 +1,16 @@
+id: sc200-q-0020
+exam: sc-200
+lang: fr
+scenario: "Une plateforme de renseignement sur les menaces doit transmettre automatiquement des indicateurs STIX à Sentinel."
+question: "Quelle méthode convient ?"
+options:
+  - { id: a, text: "Saisir les indicateurs dans une watchlist" }
+  - { id: b, text: "Le connecteur d'API d'upload de renseignements sur les menaces" }
+  - { id: c, text: "Le connecteur Windows Security Events" }
+  - { id: d, text: "Un workbook" }
+explanation:
+  correct: "L'API d'upload permet aux plateformes de renseignement sur les menaces d'envoyer à Sentinel des objets STIX, comme des indicateurs."
+  wrong:
+    a: "Saisie manuelle, et ce n'est pas le magasin d'indicateurs prévu."
+    c: "Sans rapport."
+    d: "N'ingère pas de données."

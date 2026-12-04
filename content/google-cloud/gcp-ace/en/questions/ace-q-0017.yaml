@@ -1,0 +1,31 @@
+id: ace-q-0017
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A central network team must manage one network while five application teams deploy resources in their own projects."
+question: "Which design fits?"
+options:
+  - { id: a, text: "Shared VPC with a host project and service projects" }
+  - { id: b, text: "VPC Network Peering between six separate networks" }
+  - { id: c, text: "One project for all teams" }
+  - { id: d, text: "Cloud VPN between projects" }
+answer: [a]
+explanation:
+  correct: "Shared VPC lets a host project own the network while service projects use its subnets."
+  wrong:
+    b: "Each team would own its network; no central control."
+    c: "Loses project separation."
+    d: "Not needed inside Google Cloud for this."
+sources:
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["host project"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

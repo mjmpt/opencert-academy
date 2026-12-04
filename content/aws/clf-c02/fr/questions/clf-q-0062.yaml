@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: fr
+scenario: "Un responsable de la sécurité veut un enregistrement continu indiquant si chaque volume EBS est chiffré, avec un historique montrant à quel moment un volume a changé d'état."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Config enregistre l'historique de configuration des ressources et évalue les ressources par rapport à des règles, comme l'exigence de volumes chiffrés."
+  wrong:
+    a: "CloudTrail enregistre les appels d'API, et non l'état de configuration qui en résulte ni la conformité aux règles."
+    b: "CloudWatch gère les métriques, les journaux et les alarmes."
+    c: "Artifact fournit les rapports de conformité d'AWS."

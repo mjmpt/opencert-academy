@@ -1,0 +1,16 @@
+id: ai901-q-0032
+exam: ai-901
+lang: it
+scenario: "Un chatbot a volte inventa politiche aziendali che non esistono."
+question: "Quale misura migliora di più l'affidabilità?"
+options:
+  - { id: a, text: "Aumentare la temperatura" }
+  - { id: b, text: "Rimuovere il messaggio di sistema" }
+  - { id: c, text: "Nascondere che il bot usa l'IA" }
+  - { id: d, text: "Basare le risposte su documenti di politica approvati e chiedere al modello di dichiarare quando non sa" }
+explanation:
+  correct: "L'ancoraggio ai dati e regole di ripiego esplicite riducono le invenzioni."
+  wrong:
+    a: "Aumenta la casualità."
+    b: "Elimina le indicazioni."
+    c: "Problema di trasparenza."

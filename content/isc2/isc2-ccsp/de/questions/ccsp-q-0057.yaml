@@ -1,0 +1,16 @@
+id: ccsp-q-0057
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Kreditgeber nutzt ein Machine-Learning-Modell zur Kreditgenehmigung. Regulierungsbehörden verlangen, dass Antragsteller die Hauptgründe für eine Ablehnung erhalten."
+question: "Welche KI-Eigenschaft muss der Entwurf unterstützen?"
+options:
+  - { id: a, text: "Elastizität" }
+  - { id: b, text: "Geringe Latenz" }
+  - { id: c, text: "Mandantenfähigkeit" }
+  - { id: d, text: "Erklärbarkeit (Explainability)" }
+explanation:
+  correct: "Erklärbare und interpretierbare KI ist eines der Vertrauenswürdigkeitsmerkmale im NIST AI RMF."
+  wrong:
+    a: "Eine Cloud-Eigenschaft, keine KI-Eigenschaft."
+    b: "Leistung, keine Begründung."
+    c: "Nicht relevant."

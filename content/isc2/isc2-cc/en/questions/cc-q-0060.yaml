@@ -1,0 +1,31 @@
+id: cc-q-0060
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A shop stops storing customer card numbers and uses a hosted payment page instead."
+question: "Which risk treatment is this?"
+options:
+  - { id: a, text: "Transfer" }
+  - { id: b, text: "Avoidance" }
+  - { id: c, text: "Acceptance" }
+  - { id: d, text: "Deterrence" }
+answer: [b]
+explanation:
+  correct: "Stopping the activity that creates the risk is avoidance."
+  wrong:
+    a: "Not insurance or contract shift of loss."
+    c: "The risk is not kept."
+    d: "A control function, not a treatment."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_assessment
+    title: "Risk assessment (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

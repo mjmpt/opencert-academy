@@ -1,0 +1,16 @@
+id: netp-q-0007
+exam: netplus
+lang: de
+scenario: "Eine Webfarm aus sechs Servern muss eingehende HTTPS-Anfragen verteilen und ausgefallene Server automatisch entfernen."
+question: "Welche Appliance passt?"
+options:
+  - { id: a, text: "Proxyserver für ausgehendes Browsen" }
+  - { id: b, text: "IDS" }
+  - { id: c, text: "Router" }
+  - { id: d, text: "Load Balancer mit Integritätsprüfungen" }
+explanation:
+  correct: "Load Balancer verteilen Anfragen auf Server und senden keinen Datenverkehr mehr an Server, deren Integritätsprüfung fehlschlägt."
+  wrong:
+    a: "Bearbeitet Client-Anfragen nach außen."
+    b: "Erkennt Vorfälle, verteilt aber keinen Datenverkehr."
+    c: "Leitet Pakete zwischen Netzwerken weiter."

@@ -1,0 +1,31 @@
+id: aplus-q-0019
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three APs on 2.4 GHz all use channel 6 and clients report slow Wi-Fi."
+question: "What channel plan is best?"
+options:
+  - { id: a, text: "Channels 1, 6 and 11" }
+  - { id: b, text: "Channels 1, 2 and 3" }
+  - { id: c, text: "All on channel 11" }
+  - { id: d, text: "Turn off 2.4 GHz on all APs immediately" }
+answer: [a]
+explanation:
+  correct: "In most regions 1, 6 and 11 are the non-overlapping 20 MHz channels on 2.4 GHz."
+  wrong:
+    b: "These overlap."
+    c: "Same problem."
+    d: "Older clients may need it."
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0075
+exam: saa-c03
+lang: fr
+scenario: "Une table DynamoDB connaît un trafic régulier et prévisible 24 heures sur 24."
+question: "Quel choix de capacité est généralement le moins cher ?"
+options:
+  - { id: a, text: "Mode à la demande (On-demand)" }
+  - { id: b, text: "Capacité provisionnée avec auto scaling, plus capacité réservée" }
+  - { id: c, text: "Une classe de table supérieure" }
+  - { id: d, text: "DAX uniquement" }
+explanation:
+  correct: "La capacité provisionnée coûte moins cher pour une charge prévisible."
+  wrong:
+    a: "Mieux adapté au trafic imprévisible."
+    c: "Ce n'est pas un mode de capacité."
+    d: "Un cache, pas de la capacité."

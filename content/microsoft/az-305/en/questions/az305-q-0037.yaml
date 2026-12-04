@@ -1,0 +1,31 @@
+id: az305-q-0037
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Azure SQL Database must fail over to another region with the same connection string."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Zone redundancy only" }
+  - { id: b, text: "Manual BACPAC exports" }
+  - { id: c, text: "A failover group with its listener endpoint" }
+  - { id: d, text: "Read scale-out" }
+answer: [c]
+explanation:
+  correct: "Failover groups replicate to another region and provide listener endpoints that follow the primary after failover."
+  wrong:
+    a: "Protects within a region."
+    b: "Slow and manual."
+    d: "For read workloads in the same region."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/auto-failover-group-sql-db
+    title: "Failover groups overview (Azure SQL Database)"
+    checked: 2026-11-24
+    expect: ["failover group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ace-q-0004
+exam: gcp-ace
+lang: es
+scenario: "Finanzas quiere un correo cuando el gasto mensual de un departamento llegue al 50%, 90% y 100% del importe previsto."
+question: "¿Qué debe configurarse?"
+options:
+  - { id: a, text: "Una cuota en el proyecto" }
+  - { id: b, text: "Un presupuesto con umbrales de alerta, filtrado por los proyectos del departamento" }
+  - { id: c, text: "Una exportación de facturación a Cloud Storage" }
+  - { id: d, text: "Una política de la organización" }
+explanation:
+  correct: "Los presupuestos con umbrales envían notificaciones cuando el gasto real o previsto supera cada porcentaje."
+  wrong:
+    a: "Las cuotas limitan el uso de recursos, no notifican el gasto."
+    c: "Las exportaciones guardan datos; no alertan."
+    d: "Las políticas restringen configuraciones."

@@ -1,0 +1,31 @@
+id: sp8-q-0098
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch replaces a shared Wi-Fi password with individual authentication for each staff member through a RADIUS server."
+question: "Which configuration is this?"
+options:
+  - { id: a, text: "WPA3-Personal with SAE" }
+  - { id: b, text: "WPA3-Enterprise with 802.1X" }
+  - { id: c, text: "Open network with captive portal" }
+  - { id: d, text: "MAC address filtering" }
+answer: [b]
+explanation:
+  correct: "Enterprise mode with 802.1X and RADIUS authenticates each user or device individually."
+  wrong:
+    a: "Personal mode uses one shared password."
+    c: "No encryption or per-user authentication."
+    d: "MACs can be spoofed and do not authenticate users."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-25
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

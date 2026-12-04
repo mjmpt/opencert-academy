@@ -1,0 +1,31 @@
+id: az900-q-0148
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Resources must only be created in two EU regions; any other region must be blocked."
+question: "What should be used?"
+options:
+  - { id: a, text: "A CanNotDelete lock" }
+  - { id: b, text: "A tag" }
+  - { id: c, text: "Azure Policy with the allowed locations definition and Deny effect" }
+  - { id: d, text: "Azure RBAC Reader role" }
+answer: [c]
+explanation:
+  correct: "Azure Policy can deny resources that break rules such as allowed locations."
+  wrong:
+    a: "Prevents deletion only."
+    b: "Does not block."
+    d: "Blocks all changes, not just regions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    title: "What is Azure Policy? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["initiative"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

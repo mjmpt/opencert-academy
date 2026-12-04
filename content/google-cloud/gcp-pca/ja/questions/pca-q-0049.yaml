@@ -1,0 +1,16 @@
+id: pca-q-0049
+exam: gcp-pca
+lang: ja
+scenario: "BigQueryの有効な読み取り権限を持つ内部の人が、あるデータセットを個人のプロジェクトにコピーしました。"
+question: "どの管理策がこれを防ぎますか。"
+options:
+  - { id: a, text: "データのプロジェクトの周囲に置く、VPC Service Controlsのサービス境界" }
+  - { id: b, text: "IAMロールを追加する" }
+  - { id: c, text: "Cloud NAT" }
+  - { id: d, text: "均一なバケットレベルのアクセス" }
+explanation:
+  correct: "サービス境界は、有効な認証情報があっても、境界の外のリソースへのデータの移動をブロックします。"
+  wrong:
+    b: "その利用者はすでに有効なアクセス権を持っていました。"
+    c: "VMからの送信トラフィックを扱うもので、サービスレベルのコピーは対象外です。"
+    d: "Cloud Storageのアクセスモデルにだけ適用されます。"

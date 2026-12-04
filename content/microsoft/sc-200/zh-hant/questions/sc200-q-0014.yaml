@@ -1,0 +1,16 @@
+id: sc200-q-0014
+exam: sc-200
+lang: zh-hant
+scenario: "Sentinel 工作區中的某張資料表必須將資料保留兩年，但互動式查詢僅需 90 天。"
+question: "應使用哪一項設定？"
+options:
+  - { id: a, text: "活頁簿時間範圍" }
+  - { id: b, text: "分析規則回溯期間" }
+  - { id: c, text: "資料表層級保留：互動式保留加上總（長期）保留" }
+  - { id: d, text: "資料收集規則轉換" }
+explanation:
+  correct: "Log Analytics 資料表具備互動式保留期間與總保留期間；超過互動式保留期間的資料會留在長期保留中。"
+  wrong:
+    a: "僅影響顯示內容。"
+    b: "僅影響規則查詢的範圍。"
+    d: "用於在擷取時重塑資料。"

@@ -1,0 +1,16 @@
+id: dva-q-0013
+exam: dva-c02
+lang: ja
+scenario: "関数が SQS キューを 10 件ずつのバッチで処理しています。1 件のメッセージが失敗すると、残りの 9 件が再び処理されます。"
+question: "開発者は何を有効にすべきですか。"
+options:
+  - { id: a, text: "ReportBatchItemFailures による部分的なバッチ応答" }
+  - { id: b, text: "より大きなバッチサイズ" }
+  - { id: c, text: "FIFO キューの順序" }
+  - { id: d, text: "ロングポーリング" }
+explanation:
+  correct: "ReportBatchItemFailures を使うと、関数は失敗したメッセージの ID だけを返します。そのため、成功したメッセージは削除され、再試行されません。"
+  wrong:
+    b: "失敗のたびに、より多くのメッセージが再試行されます。"
+    c: "順序を保っても、バッチ全体の再試行は止まりません。"
+    d: "受信の動作には影響しますが、再試行には影響しません。"

@@ -1,0 +1,16 @@
+id: az900-q-0154
+exam: az-900
+lang: ja
+scenario: "既存のWindows PowerShellスクリプトを多く持っている管理者が、同じスタイルでAzureを管理したいと考えています。"
+question: "どのツールが適していますか。"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Azureポータル" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure PowerShell (Azモジュール)" }
+explanation:
+  correct: "Azure PowerShellは、Azure用の動詞-名詞の形式のコマンドレットを提供します。"
+  wrong:
+    a: "機能しますが、コマンドレットではなくazコマンドを使用します。"
+    b: "スクリプト化されていません。"
+    c: "推奨事項を提供するサービスです。"

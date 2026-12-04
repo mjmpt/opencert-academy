@@ -1,0 +1,16 @@
+id: clf-q-0044
+exam: clf-c02
+lang: zh-hans
+scenario: "订单服务将每笔订单发送到计费服务。当计费服务较慢时，订单会丢失。团队希望订单能够安全等待，直到计费服务能够处理它们。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: "SQS 是一个消息队列。订单会在队列中等待，直到计费服务将其拉取，从而实现两个服务之间的解耦。"
+  wrong:
+    a: "SNS 会立即将消息推送给订阅者，不会为较慢的消费者保留消息。"
+    b: "SES 用于发送电子邮件。"
+    c: "X-Ray 用于追踪请求以查找慢速组件，不会暂存消息。"

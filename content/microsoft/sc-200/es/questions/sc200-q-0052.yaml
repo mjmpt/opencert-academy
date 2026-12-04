@@ -1,0 +1,16 @@
+id: sc200-q-0052
+exam: sc-200
+lang: es
+scenario: "Una consulta de caza hace un join entre una tabla grande de procesos y otra tabla grande de red, y se agota el tiempo de espera."
+question: "¿Cuál es la mejor optimización?"
+options:
+  - { id: a, text: "Quitar el filtro de tiempo" }
+  - { id: b, text: "Usar search *" }
+  - { id: c, text: "Añadir más columnas a ambos lados" }
+  - { id: d, text: "Filtrar ambos lados por tiempo y condiciones, y proyectar las columnas necesarias antes del join" }
+explanation:
+  correct: "Reducir las filas y las columnas antes de un join hace que las consultas sean más rápidas y evita los límites."
+  wrong:
+    a: "Hace que la consulta analice más datos."
+    b: "Analiza todo."
+    c: "Hace el join más pesado."

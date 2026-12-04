@@ -1,0 +1,16 @@
+id: ace-q-0049
+exam: gcp-ace
+lang: ja
+scenario: "あるチームは、サーバーやクラスターを管理せずにコンテナを実行し、アイドル時にはゼロまでスケールさせたいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Compute Engine のマネージドインスタンスグループ" }
+  - { id: d, text: "Bare Metal Solution" }
+explanation:
+  correct: "Cloud Run はコンテナをサーバーレスで実行し、ゼロまでスケールできます。"
+  wrong:
+    a: "ノードプールは自分で管理します。"
+    c: "管理すべき VM があります。"
+    d: "専用のサーバーです。"

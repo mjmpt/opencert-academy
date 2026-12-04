@@ -1,0 +1,16 @@
+id: saa-q-0008
+exam: saa-c03
+lang: zh-hans
+scenario: "某个团队必须在子网级别阻止来自特定恶意 IP 范围的流量。"
+question: "哪种控制措施可以实现这一点？"
+options:
+  - { id: a, text: "安全组拒绝规则" }
+  - { id: b, text: "IAM 策略" }
+  - { id: c, text: "Amazon Cognito" }
+  - { id: d, text: "网络 ACL 拒绝规则" }
+explanation:
+  correct: "网络 ACL 在子网级别支持显式拒绝规则，并按规则编号顺序进行评估。"
+  wrong:
+    a: "安全组仅支持允许规则。"
+    b: "IAM 控制 API 访问，而非网络数据包。"
+    c: "Cognito 处理用户登录。"

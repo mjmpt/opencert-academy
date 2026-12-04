@@ -1,0 +1,16 @@
+id: netp-q-0039
+exam: netplus
+lang: pt-br
+scenario: "Um roteador aprende a mesma rede por OSPF e por uma rota estática."
+question: "Qual valor decide qual rota é instalada?"
+options:
+  - { id: a, text: "Contagem de saltos" }
+  - { id: b, text: "Distância administrativa" }
+  - { id: c, text: "Endereço MAC" }
+  - { id: d, text: "TTL" }
+explanation:
+  correct: "A distância administrativa classifica as fontes de rota; o valor menor vence, e rotas estáticas normalmente superam o OSPF."
+  wrong:
+    a: "Uma métrica do RIP, que não serve para comparar fontes diferentes."
+    c: "Camada 2."
+    d: "Tempo de vida do pacote."

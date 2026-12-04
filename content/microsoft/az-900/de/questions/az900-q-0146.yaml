@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: de
+scenario: "Ein Prüfer fragt, wo persönliche Kundendaten über Azure SQL, SharePoint und einen S3-Bucket hinweg gespeichert sind."
+question: "Welcher Dienst hilft dabei, diese Daten zu entdecken und zu klassifizieren?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Purview durchsucht und klassifiziert Daten in Azure, Microsoft 365, lokalen Systemen und anderen Clouds."
+  wrong:
+    a: "Ressourceneinstellungen, nicht Dateninhalte."
+    b: "Konfigurationsberatung."
+    c: "Telemetrie."

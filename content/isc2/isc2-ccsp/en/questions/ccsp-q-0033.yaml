@@ -1,0 +1,31 @@
+id: ccsp-q-0033
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compromised VM belongs to an autoscaling group that replaces instances every few hours."
+question: "What should the responder do first?"
+options:
+  - { id: a, text: "Terminate the instance" }
+  - { id: b, text: "Reboot it" }
+  - { id: c, text: "Wait for the next scale-in" }
+  - { id: d, text: "Isolate the instance, suspend scaling for the group, then capture memory and disks" }
+answer: [d]
+explanation:
+  correct: "Preserve evidence before automation or shutdown destroys it."
+  wrong:
+    a: "Destroys volatile evidence."
+    b: "Loses memory."
+    c: "Evidence disappears."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86"
+    checked: 2026-11-24
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

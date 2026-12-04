@@ -1,0 +1,16 @@
+id: saa-q-0074
+exam: saa-c03
+lang: fr
+scenario: "Une ferme de rendu tolère les interruptions et doit fonctionner au coût le plus bas."
+question: "Quelle option convient ?"
+options:
+  - { id: a, text: "Instances On-Demand" }
+  - { id: b, text: "Dedicated Instances" }
+  - { id: c, text: "Spot Instances sur plusieurs types d'instances" }
+  - { id: d, text: "Reserved Instances pour 3 ans" }
+explanation:
+  correct: "Spot offre d'importantes remises pour les travaux interruptibles ; diversifiez les types."
+  wrong:
+    a: "Aucune remise."
+    b: "Supplément tarifaire."
+    d: "Pour les charges de travail régulières."

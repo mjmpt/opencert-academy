@@ -1,0 +1,31 @@
+id: clf-q-0061
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainer explains controls that have one part handled by AWS and another part handled by the customer."
+question: "Which control is an example of a shared control?"
+options:
+  - { id: a, text: "Physical security of the datacenter" }
+  - { id: b, text: "Patch management" }
+  - { id: c, text: "Classifying customer data" }
+  - { id: d, text: "Destruction of failed disks" }
+answer: [b]
+explanation:
+  correct: "In patch management AWS patches the infrastructure, while the customer patches its guest operating systems and applications."
+  wrong:
+    a: "That is fully AWS's responsibility."
+    c: "That is fully the customer's responsibility."
+    d: "That is part of AWS's infrastructure responsibility."
+sources:
+  - url: https://aws.amazon.com/compliance/shared-responsibility-model/
+    title: "Shared Responsibility Model (AWS compliance page)"
+    checked: 2026-11-24
+    expect: ["Security in the Cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

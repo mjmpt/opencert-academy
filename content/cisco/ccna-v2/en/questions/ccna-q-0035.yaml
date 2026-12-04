@@ -1,0 +1,31 @@
+id: ccna-q-0035
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "show standby brief on DS1 shows priority 110, no P flag, state Standby. DS2 shows priority 100, state Active. DS1 recently rebooted."
+question: "Why is DS1 not Active?"
+options:
+  - { id: a, text: "Its priority is lower than DS2" }
+  - { id: b, text: "HSRP always prefers the router with the lowest IP" }
+  - { id: c, text: "The virtual IP is wrong" }
+  - { id: d, text: "Preemption is not enabled on DS1" }
+answer: [d]
+explanation:
+  correct: "HSRP preemption is off by default, so a returning higher-priority router does not take back the Active role."
+  wrong:
+    a: "110 is higher than 100."
+    b: "Priority is compared first."
+    c: "Both show the same group behavior."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2281
+    title: "RFC 2281, Cisco Hot Standby Router Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Hot Standby Router Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

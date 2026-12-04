@@ -1,0 +1,31 @@
+id: sc900-q-0022
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public website must have enhanced, tuned mitigation, attack metrics and access to rapid response support during volumetric attacks."
+question: "What should be enabled?"
+options:
+  - { id: a, text: "Basic infrastructure protection only" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection (Network Protection or IP Protection tier)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+answer: [c]
+explanation:
+  correct: "The paid DDoS Protection tiers add tuned mitigation, telemetry and alerts, and rapid response support."
+  wrong:
+    a: "Automatic but without tuned protection, metrics and support."
+    b: "For remote admin access."
+    d: "Identity risk detection."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+    title: "Azure DDoS Protection overview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["ddos protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

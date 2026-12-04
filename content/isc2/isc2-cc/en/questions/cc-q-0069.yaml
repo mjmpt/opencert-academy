@@ -1,0 +1,31 @@
+id: cc-q-0069
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company uses MFA, encryption, training and door locks together to protect customer data."
+question: "Which principle is this?"
+options:
+  - { id: a, text: "Separation of duties" }
+  - { id: b, text: "Defense in depth" }
+  - { id: c, text: "Need to know" }
+  - { id: d, text: "Non-repudiation" }
+answer: [b]
+explanation:
+  correct: "Layering different controls is defense in depth."
+  wrong:
+    a: "About splitting tasks."
+    c: "About information access."
+    d: "About proving actions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defense_in_depth
+    title: "Defense-in-depth (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["defense"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

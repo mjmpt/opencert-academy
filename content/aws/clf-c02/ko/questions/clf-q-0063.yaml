@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: ko
+scenario: "한 의료 회사는 분기마다 수십 개 통제에 대한 증거를 감사인에게 보여 줘야 합니다. 현재는 직원들이 화면 캡처를 손으로 모읍니다."
+question: "어떤 서비스가 증거를 지속적으로 수집하고 규정 준수 프레임워크에 맞춰 정리합니까?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager는 증거 수집을 자동화하고, 감사를 위해 프레임워크 통제 항목별로 정리합니다."
+  wrong:
+    b: "Artifact는 AWS 자체 보고서를 제공하며, 고객의 통제에 대한 증거는 제공하지 않습니다."
+    c: "Inspector는 소프트웨어 취약점을 찾습니다."
+    d: "Trusted Advisor는 모범 사례 권장 사항을 제공하며, 감사 증거는 제공하지 않습니다."

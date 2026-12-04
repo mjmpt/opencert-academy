@@ -1,0 +1,16 @@
+id: sc200-q-0035
+exam: sc-200
+lang: it
+scenario: "Un incidente mostra un'email di phishing, un processo malevolo su un portatile, una richiesta Kerberos sospetta e una nuova regola di inoltro della casella di posta, nell'arco di diverse ore."
+question: "Come deve affrontarlo l'analista?"
+options:
+  - { id: a, text: "Chiudere ogni avviso separatamente" }
+  - { id: b, text: "Indagare solo sul portatile" }
+  - { id: c, text: "Trattarlo come un attacco a più fasi: costruire la timeline tra posta, endpoint, identità e casella di posta, definire il perimetro di tutte le entità, poi contenere" }
+  - { id: d, text: "Attendere altri avvisi" }
+explanation:
+  correct: "Defender XDR correla gli avvisi tra domini in un unico incidente. Gli analisti seguono la kill chain e contengono tutte le entità coinvolte."
+  wrong:
+    a: "Fa perdere la storia dell'attacco."
+    b: "Non vede i passaggi su identità ed email."
+    d: "Lascia continuare l'attaccante."

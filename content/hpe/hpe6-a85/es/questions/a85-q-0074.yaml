@@ -1,0 +1,16 @@
+id: a85-q-0074
+exam: hpe6-a85
+lang: es
+scenario: "Los sensores IoT no pueden usar 802.1X, y el equipo quiere revocar claves por grupo de dispositivos."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "Una contraseña WPA2 compartida" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "MPSK (múltiples claves precompartidas)" }
+  - { id: d, text: "Red abierta" }
+explanation:
+  correct: "MPSK da a cada grupo de dispositivos su propia clave dentro de un mismo SSID."
+  wrong:
+    a: "No permite revocar claves por grupo."
+    b: "Es inseguro."
+    d: "No ofrece protección."

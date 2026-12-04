@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise possède des licences de base de données comptées par socket de processeur physique. Elle souhaite continuer à les utiliser après son passage sur AWS."
+question: "Quelle option d'EC2 lui permet de voir et d'utiliser les sockets et les cœurs physiques ?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Les Dedicated Hosts donnent un serveur physique avec la visibilité des sockets et des cœurs, ce qu'exigent en général les conditions des licences apportées par le client (BYOL) liées au matériel."
+  wrong:
+    a: "Les Spot Instances sont une capacité partagée excédentaire qu'AWS peut reprendre."
+    b: "Les Savings Plans sont un engagement tarifaire, et non un placement sur du matériel."
+    d: "Les réservations de capacité réservent de la capacité, mais n'offrent pas de contrôle au niveau du socket."

@@ -1,0 +1,31 @@
+id: pca-q-0038
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal Cloud Run API must not be reachable from the internet and must be callable only by specific services."
+question: "Which settings fit?"
+options:
+  - { id: a, text: "Internal ingress and IAM invoker restricted to approved service accounts" }
+  - { id: b, text: "Allow unauthenticated invocations" }
+  - { id: c, text: "Ingress all with an obscure URL" }
+  - { id: d, text: "A public load balancer without auth" }
+answer: [a]
+explanation:
+  correct: "Ingress settings limit network paths and IAM invoker limits callers."
+  wrong:
+    b: "Open to anyone who can reach it."
+    c: "Security by obscurity."
+    d: "Exposed."
+sources:
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run"
+    checked: 2026-11-24
+    expect: ["cloud run"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

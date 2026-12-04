@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: es
+scenario: "Un CISO quiere una puntuación de la postura de seguridad de Azure con recomendaciones priorizadas."
+question: "¿Qué servicio ofrece esto?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Alertas de Azure Monitor" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender for Cloud muestra una puntuación de seguridad y recomendaciones de seguridad."
+  wrong:
+    a: "Salud de la plataforma."
+    b: "Alertas de métricas y registros."
+    d: "Migración."

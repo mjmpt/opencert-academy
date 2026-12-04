@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: ko
+scenario: "전화 메뉴는 제품 코드를 또렷하게 발음하고 옵션 사이에 잠시 멈춰야 합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "화자 분리를 포함한 음성 텍스트 변환" }
+  - { id: b, text: "SSML을 사용한 텍스트 음성 변환" }
+  - { id: c, text: "핵심 구문 추출" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML은 발음, 멈춤, 말하기 스타일을 제어합니다."
+  wrong:
+    a: "전사입니다."
+    c: "텍스트 분석입니다."
+    d: "이미지를 읽습니다."

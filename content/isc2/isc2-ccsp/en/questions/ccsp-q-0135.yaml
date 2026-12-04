@@ -1,0 +1,31 @@
+id: ccsp-q-0135
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A provider outage takes a company's customer portal offline for three hours."
+question: "Who should inform the company's own customers?"
+options:
+  - { id: a, text: "The provider, directly to each customer" }
+  - { id: b, text: "The company, through its own status page and support channels" }
+  - { id: c, text: "Nobody" }
+  - { id: d, text: "The regulator" }
+answer: [b]
+explanation:
+  correct: "The cloud service customer owns communication with its users, using provider updates as input."
+  wrong:
+    a: "The provider has no relationship with them."
+    c: "Customers need updates."
+    d: "Not their role."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

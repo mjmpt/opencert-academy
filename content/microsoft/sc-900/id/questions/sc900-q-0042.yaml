@@ -1,0 +1,16 @@
+id: sc900-q-0042
+exam: sc-900
+lang: id
+scenario: "HR melaporkan bahwa seorang insinyur telah mengundurkan diri. Perusahaan ingin mendeteksi apakah mereka mengunduh atau menyalin file sensitif dalam jumlah besar sebelum pergi."
+question: "Solusi Purview manakah yang sesuai?"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Insider risk management dengan kebijakan pencurian data oleh pengguna yang akan pergi" }
+  - { id: d, text: "Sensitivity labels" }
+explanation:
+  correct: "Insider risk management mendeteksi aktivitas berisiko seperti pencurian data oleh pengguna yang keluar, dengan perlindungan privasi seperti pseudonimisasi."
+  wrong:
+    a: "Mengumpulkan bukti untuk kasus; tidak mendeteksi perilaku."
+    b: "Melacak tindakan kepatuhan."
+    d: "Mengklasifikasikan konten."

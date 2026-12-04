@@ -1,0 +1,31 @@
+id: aif-q-0073
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A lender must tell each declined applicant which factors most influenced the decision made by a gradient-boosted tree model."
+question: "Which technique provides per-decision explanations?"
+options:
+  - { id: a, text: "Feature attributions based on SHAP (Shapley values)" }
+  - { id: b, text: "A higher temperature" }
+  - { id: c, text: "BLEU scores" }
+  - { id: d, text: "Batch inference" }
+answer: [a]
+explanation:
+  correct: "SHAP assigns each feature an importance value for a specific prediction, giving per-decision explanations of complex models."
+  wrong:
+    b: "Temperature applies to generative sampling."
+    c: "BLEU measures translation overlap."
+    d: "Batch inference is a processing mode, not an explanation method."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html
+    title: "Model explainability (Amazon SageMaker Clarify)"
+    checked: 2026-11-24
+    expect: ["shap"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

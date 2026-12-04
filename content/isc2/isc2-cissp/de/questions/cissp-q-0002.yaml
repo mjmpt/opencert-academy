@@ -1,0 +1,16 @@
+id: cissp-q-0002
+exam: isc2-cissp
+lang: de
+scenario: "Der ISC2 Code of Ethics umfasst vier Grundsätze in einer festgelegten Reihenfolge."
+question: "Welcher Grundsatz steht an erster Stelle?"
+options:
+  - { id: a, text: "Schutz der Gesellschaft, des Gemeinwohls, des notwendigen öffentlichen Vertrauens sowie der Infrastruktur" }
+  - { id: b, text: "Sorgfältige und kompetente Leistungserbringung für Auftraggeber" }
+  - { id: c, text: "Weiterentwicklung und Schutz des Berufsstands" }
+  - { id: d, text: "Ehrenhaftes, ehrliches, gerechtes, verantwortungsvolles und rechtmäßiges Handeln" }
+explanation:
+  correct: "Der erste Grundsatz verlangt den Schutz der Gesellschaft und der Infrastruktur. Bei Konflikten zwischen Grundsätzen haben frühere Grundsätze Vorrang."
+  wrong:
+    b: "Dies ist der dritte Grundsatz."
+    c: "Dies ist der vierte Grundsatz."
+    d: "Dies ist der zweite Grundsatz."

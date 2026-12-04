@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: fr
+scenario: "Une application web hébergée sur des VM doit ajouter automatiquement des instances lorsque le CPU moyen est élevé et en retirer lorsque la charge diminue."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Des groupes à haute disponibilité" }
+  - { id: b, text: "Des Virtual Machine Scale Sets avec des règles d'autoscale" }
+  - { id: c, text: "Des verrous de ressources" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Les groupes de machines virtuelles identiques gèrent des ensembles de VM identiques et ajustent la capacité automatiquement selon des métriques ou des planifications."
+  wrong:
+    a: "Pas de mise à l'échelle automatique."
+    c: "Empêchent les modifications."
+    d: "Accès à distance."

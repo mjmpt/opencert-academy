@@ -1,0 +1,19 @@
+id: az900-q-0008
+exam: az-900
+lang: id
+scenario: >
+  Tim riset universitas membangun proyek pendek dengan sebuah VM, akun penyimpanan, dan virtual network. Ketika hibah berakhir, kantor IT ingin menghapus setiap sumber daya proyek dalam satu langkah, tanpa menyentuh proyek lain.
+question: >
+  Bagaimana seharusnya tim mengatur sumber daya tersebut sejak awal?
+options:
+  - { id: a, text: "Menempatkan semua sumber daya proyek dalam satu resource group, lalu menghapus resource group tersebut" }
+  - { id: b, text: "Menempatkan sumber daya di region yang sama, lalu menghapus region tersebut" }
+  - { id: c, text: "Menerapkan tag yang sama ke sumber daya, lalu menghapus tag tersebut" }
+  - { id: d, text: "Membuat management group untuk proyek tersebut, lalu menghapus management group tersebut" }
+explanation:
+  correct: >
+    Resource group menampung sumber daya yang berbagi siklus hidup. Menghapus resource group akan menghapus semua sumber daya di dalamnya.
+  wrong:
+    b: Anda tidak dapat menghapus region Azure, dan sumber daya pelanggan lain ikut membagikannya.
+    c: Menghapus tag hanya menghapus labelnya. Sumber dayanya tetap ada.
+    d: Management group menampung langganan, bukan sumber daya individual, dan menghapusnya tidak menghapus sumber daya.

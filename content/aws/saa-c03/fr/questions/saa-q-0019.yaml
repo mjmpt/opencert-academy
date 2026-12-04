@@ -1,0 +1,16 @@
+id: saa-q-0019
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise doit se remettre d'une défaillance de Région en 30 minutes avec une perte de données minimale, à un coût inférieur à l'exécution d'une capacité complète dans deux Régions."
+question: "Quelle stratégie de reprise après sinistre convient?"
+options:
+  - { id: a, text: "Veille active (Warm standby)" }
+  - { id: b, text: "Sauvegarde et restauration" }
+  - { id: c, text: "Multi-site actif/actif" }
+  - { id: d, text: "Aucune reprise après sinistre, s'appuyer sur Multi-AZ" }
+explanation:
+  correct: "Warm standby maintient une copie réduite mais active dans une autre Région qui peut être mise à l'échelle rapidement, atteignant un RTO de quelques dizaines de minutes à coût modéré."
+  wrong:
+    b: "Le RTO serait généralement de plusieurs heures."
+    c: "Atteint l'objectif mais au coût le plus élevé."
+    d: "Multi-AZ ne protège pas contre une défaillance de Région."

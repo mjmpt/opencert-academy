@@ -1,0 +1,16 @@
+id: dva-q-0028
+exam: dva-c02
+lang: ko
+scenario: "API Gateway의 API는 Cognito 사용자 풀에 로그인한 사용자의 요청만 받아야 합니다."
+question: "가장 간단한 권한 부여자 선택은 무엇입니까?"
+options:
+  - { id: a, text: "SigV4를 쓰는 IAM 인증" }
+  - { id: b, text: "JWT를 해독하는 Lambda 권한 부여자" }
+  - { id: c, text: "IP 범위를 쓰는 리소스 정책" }
+  - { id: d, text: "Cognito 사용자 풀 권한 부여자" }
+explanation:
+  correct: "Cognito 사용자 풀 권한 부여자는 사용자 정의 코드 없이 사용자 풀 토큰을 검증합니다."
+  wrong:
+    a: "클라이언트에게 AWS 자격 증명이 필요합니다."
+    b: "동작하지만 사용자 정의 코드가 필요합니다."
+    c: "사용자가 아니라 네트워크 기준으로 제한합니다."

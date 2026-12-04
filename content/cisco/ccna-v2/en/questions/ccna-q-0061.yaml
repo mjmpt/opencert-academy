@@ -1,0 +1,31 @@
+id: ccna-q-0061
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team uses Ansible to check versions on 150 Cisco switches."
+question: "Which statement about Ansible is correct?"
+options:
+  - { id: a, text: "It needs an agent installed on each switch" }
+  - { id: b, text: "It connects over SSH and runs tasks defined in YAML playbooks" }
+  - { id: c, text: "It only works with cloud-managed devices" }
+  - { id: d, text: "It uses SNMP traps to apply configuration" }
+answer: [b]
+explanation:
+  correct: "Ansible is agentless; for network devices it uses SSH (network_cli) or APIs and YAML playbooks."
+  wrong:
+    a: "Ansible is agentless."
+    c: "It works with CLI devices too."
+    d: "Not how Ansible works."
+sources:
+  - url: https://docs.ansible.com/ansible/latest/network/getting_started/index.html
+    title: "Network Getting Started (Ansible documentation)"
+    checked: 2026-11-22
+    expect: ["network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

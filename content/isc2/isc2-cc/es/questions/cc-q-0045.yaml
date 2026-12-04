@@ -1,0 +1,16 @@
+id: cc-q-0045
+exam: isc2-cc
+lang: es
+scenario: "Un ingeniero quiere cambiar una regla del cortafuegos en la red de producción durante el día porque \"es un cambio pequeño\"."
+question: "¿Qué debe ocurrir primero?"
+options:
+  - { id: a, text: "Enviarlo por la gestión de cambios para revisión, aprobación y programación" }
+  - { id: b, text: "Hacer el cambio e informar al equipo después" }
+  - { id: c, text: "Pedirle a un colega que observe mientras se hace" }
+  - { id: d, text: "Hacer el cambio de noche sin registro" }
+explanation:
+  correct: "La gestión de cambios hace que los cambios se revisen, aprueben, programen, prueben y documenten, con un plan de reversión."
+  wrong:
+    b: "Los cambios no aprobados causan caídas y ocultan ataques."
+    c: "Observar no equivale a una aprobación ni a una evaluación de riesgo."
+    d: "El horario no sustituye al control."

@@ -1,0 +1,16 @@
+id: az104-q-0013
+exam: az-104
+lang: es
+scenario: "Un socio de impresión necesita acceso de solo lectura a un contenedor de blobs durante siete días, sin recibir ninguna clave de cuenta."
+question: "¿Qué se le debe proporcionar?"
+options:
+  - { id: a, text: "La clave de acceso de la cuenta de almacenamiento" }
+  - { id: b, text: "Un token SAS con permiso de lectura y caducidad de siete días" }
+  - { id: c, text: "El rol Propietario en la suscripción" }
+  - { id: d, text: "Acceso anónimo público a la cuenta" }
+explanation:
+  correct: "Una firma de acceso compartido concede permisos limitados sobre recursos concretos durante un plazo definido."
+  wrong:
+    a: "Da acceso completo a la cuenta."
+    c: "Es demasiado amplio."
+    d: "Expone los datos a cualquiera."

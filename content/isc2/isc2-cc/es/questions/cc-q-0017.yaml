@@ -1,0 +1,16 @@
+id: cc-q-0017
+exam: isc2-cc
+lang: es
+scenario: "Un servidor de archivos guarda los datos en un arreglo RAID 5. El administrador dice que no se necesitan copias de seguridad porque RAID mantiene copias."
+question: "¿Por qué esto es incorrecto?"
+options:
+  - { id: a, text: "RAID 5 no puede resistir ninguna falla de disco" }
+  - { id: b, text: "RAID solo funciona con almacenamiento en la nube" }
+  - { id: c, text: "RAID replica en todos los discos las eliminaciones y el cifrado por ransomware" }
+  - { id: d, text: "RAID es más lento que las copias de seguridad" }
+explanation:
+  correct: "RAID protege contra fallas de hardware, no contra datos borrados, corruptos o cifrados. Aun así se necesitan copias de seguridad separadas."
+  wrong:
+    a: "RAID 5 resiste la falla de un disco."
+    b: "RAID es una tecnología de discos locales."
+    d: "La velocidad no es el problema."

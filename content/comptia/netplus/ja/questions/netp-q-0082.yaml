@@ -1,0 +1,16 @@
+id: netp-q-0082
+exam: netplus
+lang: ja
+scenario: "ルーター上でのネットワークエンジニアのコマンド実行は、コマンドごとに認可され、一元的にログ記録される必要があります。"
+question: "最も適した AAA プロトコルはどれですか。"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "LDAP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "TACACS+ は認証、認可、アカウンティングを分離しており、コマンド単位の認可に対応しています。"
+  wrong:
+    b: "認証と認可を組み合わせており、ネットワークアクセス制御でよく使われますが、コマンド単位のデバイス制御向けではありません。"
+    c: "ディレクトリクエリに使用します。"
+    d: "監視に使用します。"

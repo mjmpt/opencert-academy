@@ -1,0 +1,31 @@
+id: cbr-q-0044
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A web session uses asymmetric cryptography during the handshake and then switches to another kind of encryption for the page data."
+question: "Which encryption protects the page data, and why?"
+options:
+  - { id: a, text: "Asymmetric, because it is more secure for bulk data" }
+  - { id: b, text: "Hashing, because it hides the content" }
+  - { id: c, text: "The private key, sent to the client" }
+  - { id: d, text: "Symmetric session keys, because they are fast for bulk data" }
+answer: [d]
+explanation:
+  correct: "Asymmetric methods agree on keys and authenticate; symmetric session keys then encrypt the data efficiently."
+  wrong:
+    a: "Asymmetric encryption is slow for bulk data."
+    b: "Hashing is not reversible and is not encryption."
+    c: "The private key is never sent."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/symmetric_key_algorithm
+    title: "Symmetric key algorithm (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["symmetric"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0035
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "SOC 希望在攻击者使用代码仓库中发现的凭据时获得高保真告警。"
+question: "应当部署什么？"
+options:
+  - { id: a, text: "更大规模的 SIEM" }
+  - { id: b, text: "更多防火墙规则" }
+  - { id: c, text: "蜜标（Honeytoken），例如没有任何合法用户会使用的虚假访问密钥" }
+  - { id: d, text: "更长的日志保留期" }
+explanation:
+  correct: "任何对蜜标的使用都表明存在恶意活动。"
+  wrong:
+    a: "不会产生该检测信号。"
+    b: "与此无关。"
+    d: "不会产生该检测信号。"

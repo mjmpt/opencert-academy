@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: ja
+scenario: "ある企業は、メール内の悪意のあるリンクを書き換え、ユーザーがクリックした瞬間にチェックされるようにしたいと考えています。"
+question: "これを提供する製品はどれですか？"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365（安全なリンク）" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Defender for Office 365の安全なリンク（Safe Links）は、クリック時にURLをチェックします。"
+  wrong:
+    a: "Active Directoryを監視します。"
+    c: "ソフトウェアの脆弱性を検出します。"
+    d: "ネットワークフィルタリングです。"

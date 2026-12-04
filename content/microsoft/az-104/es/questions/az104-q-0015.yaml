@@ -1,0 +1,16 @@
+id: az104-q-0015
+exam: az-104
+lang: es
+scenario: "Un administrador regenera key1 de una cuenta de almacenamiento."
+question: "¿Qué ocurre con los tokens SAS firmados con key1?"
+options:
+  - { id: a, text: "Dejan de funcionar" }
+  - { id: b, text: "Siguen funcionando hasta que caduquen" }
+  - { id: c, text: "Se vuelven a firmar automáticamente con key2" }
+  - { id: d, text: "Solo se eliminan los permisos de escritura" }
+explanation:
+  correct: "Los tokens SAS firmados con una clave quedan invalidados cuando esa clave se regenera."
+  wrong:
+    b: "Regenerar la clave de firma los invalida."
+    c: "No ocurre automáticamente."
+    d: "Se detiene todo el acceso a través de ellos."

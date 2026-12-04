@@ -1,0 +1,31 @@
+id: cbr-q-0088
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The SOC isolates three infected laptops with EDR and blocks the C2 domain at the DNS resolver."
+question: "Which incident handling phase is this?"
+options:
+  - { id: a, text: "Containment" }
+  - { id: b, text: "Eradication" }
+  - { id: c, text: "Recovery" }
+  - { id: d, text: "Post-incident activity" }
+answer: [a]
+explanation:
+  correct: "Isolating hosts and blocking C2 stop the spread: containment."
+  wrong:
+    b: "Removing the malware comes next."
+    c: "Restoring service comes later."
+    d: "That is the lessons learned stage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

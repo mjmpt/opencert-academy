@@ -1,0 +1,31 @@
+id: ccna-q-0089
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router has connected routes and OSPF routes for 10.0.0.0/8 subnets, but no default route. A packet arrives for 192.168.50.10."
+question: "What does the router do?"
+options:
+  - { id: a, text: "Forwards it out the interface with the most routes" }
+  - { id: b, text: "Drops it, because no route matches" }
+  - { id: c, text: "Floods it out all interfaces" }
+  - { id: d, text: "Sends it to the OSPF DR" }
+answer: [b]
+explanation:
+  correct: "Without a matching route or gateway of last resort, the router discards the packet and may send an ICMP unreachable message."
+  wrong:
+    a: "Not how lookup works."
+    c: "Routers do not flood unknown unicast."
+    d: "The DR does not act as a default gateway."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR)"
+    checked: 2026-11-25
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

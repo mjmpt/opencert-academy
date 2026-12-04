@@ -1,0 +1,31 @@
+id: pca-q-0082
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design claims the platform survives a zone loss, but it was never tested."
+question: "What should the team do?"
+options:
+  - { id: a, text: "Trust the design" }
+  - { id: b, text: "Wait for a real outage" }
+  - { id: c, text: "Run a planned zone-failure game day in staging with a hypothesis and stop conditions" }
+  - { id: d, text: "Add more regions without testing" }
+answer: [c]
+explanation:
+  correct: "Chaos experiments and game days verify failure handling."
+  wrong:
+    a: "Untested assumptions fail."
+    b: "Too late."
+    d: "Still untested."
+sources:
+  - url: https://cloud.google.com/architecture/infra-reliability-guide
+    title: "Google Cloud infrastructure reliability guide"
+    checked: 2026-11-24
+    expect: ["reliability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

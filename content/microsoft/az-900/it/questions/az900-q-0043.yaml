@@ -1,0 +1,16 @@
+id: az900-q-0043
+exam: az-900
+lang: it
+scenario: "La divisione di ricerca e la divisione vendite di un'azienda utilizzano entrambe Azure. Ciascuna divisione ha il proprio budget e deve ricevere la propria fattura. Ciascuna vuole anche i propri amministratori, senza accesso alle risorse dell'altra divisione."
+question: "Qual è il modo più semplice per separare la fatturazione e l'accesso tra le divisioni?"
+options:
+  - { id: a, text: "Creare una sottoscrizione separata per ciascuna divisione" }
+  - { id: b, text: "Creare un resource group per divisione in una sottoscrizione condivisa" }
+  - { id: c, text: "Distribuire ciascuna divisione in un'area diversa" }
+  - { id: d, text: "Applicare un tag diverso alle risorse di ciascuna divisione" }
+explanation:
+  correct: "Una sottoscrizione è sia un limite di fatturazione che un limite di controllo degli accesso. Sottoscrizioni separate offrono a ciascuna divisione la propria fattura e i propri amministratori."
+  wrong:
+    b: I resource group aiutano con l'accesso, ma i costi finiscono comunque su un'unica fattura di sottoscrizione.
+    c: Le aree sono posizioni fisiche. Non creano fatture separate o limiti di accesso.
+    d: "I tag possono suddividere i report sui costi, ma non creano fatture separate o bloccano l'accesso."

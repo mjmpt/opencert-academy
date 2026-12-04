@@ -1,0 +1,16 @@
+id: dva-q-0072
+exam: dva-c02
+lang: pt-br
+scenario: "A equipe quer filtrar traces do X-Ray por provedor de pagamento no console."
+question: "Onde o nome do provedor deve ser registrado?"
+options:
+  - { id: a, text: "Como anotação no segment" }
+  - { id: b, text: "Como metadado no segment" }
+  - { id: c, text: "Nas variáveis de ambiente da função" }
+  - { id: d, text: "Apenas como dimensão do CloudWatch" }
+explanation:
+  correct: "Anotações são pares chave-valor indexados, que as expressões de filtro podem pesquisar. Metadados não são indexados."
+  wrong:
+    b: "Metadados não são indexados para expressões de filtro."
+    c: "Não faz parte do trace."
+    d: "Não filtra traces."

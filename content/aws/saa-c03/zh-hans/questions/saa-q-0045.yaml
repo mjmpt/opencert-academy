@@ -1,0 +1,16 @@
+id: saa-q-0045
+exam: saa-c03
+lang: zh-hans
+scenario: "私有子网中的 EC2 实例每天通过 NAT 网关从 S3 下载数 TB 数据，导致 NAT 数据处理费用居高不下。"
+question: "最具成本效益的改进方案是什么？"
+options:
+  - { id: a, text: "为 S3 添加网关 VPC 终端节点并更新路由表" }
+  - { id: b, text: "添加第二个 NAT 网关" }
+  - { id: c, text: "将实例迁移到公有子网" }
+  - { id: d, text: "使用 S3 Transfer Acceleration" }
+explanation:
+  correct: "用于 S3 和 DynamoDB 的网关终端节点免费，且能使流量绕开 NAT 网关。"
+  wrong:
+    b: "增加 NAT 容量会增加成本。"
+    c: "会削弱安全性。"
+    d: "该功能用于加速远距离上传，且会增加成本。"

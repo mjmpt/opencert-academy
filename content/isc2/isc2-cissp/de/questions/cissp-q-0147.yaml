@@ -1,0 +1,16 @@
+id: cissp-q-0147
+exam: isc2-cissp
+lang: de
+scenario: "Einzeln betrachtet sind eine Liste von Versanddaten und eine Liste von Lagerhausadressen nicht sensibel. Zusammen offenbaren sie militärische Verlegungspläne."
+question: "Welches Problem beschreibt dies?"
+options:
+  - { id: a, text: "Verdeckter Kanal (Covert Channel)" }
+  - { id: b, text: "Polyinstanziierung" }
+  - { id: c, text: "Aggregation" }
+  - { id: d, text: "Race Condition" }
+explanation:
+  correct: "Aggregation ist das Kombinieren von Elementen geringerer Sensibilität, um Informationen höherer Sensibilität zu erzeugen. Inferenz ist ein verwandter Angriff, bei dem das Geheimnis abgeleitet wird."
+  wrong:
+    a: "Ein versteckter Kommunikationspfad."
+    b: "Eine Schutzmaßnahme, die mehrere Versionen speichert."
+    d: "Ein Timing-Fehler."

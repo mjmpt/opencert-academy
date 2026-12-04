@@ -1,0 +1,16 @@
+id: az900-q-0068
+exam: az-900
+lang: zh-hans
+scenario: "国防承包商必须将机密工作负载保留在其完全控制的硬件上，且不允许共享租户。"
+question: "哪种云模型最合适？"
+options:
+  - { id: a, text: "公共云" }
+  - { id: b, text: "私有云" }
+  - { id: c, text: "仅 SaaS" }
+  - { id: d, text: "无服务器公共云" }
+explanation:
+  correct: "私有云由单个组织使用，对硬件具有最高控制权。"
+  wrong:
+    a: "硬件由提供商共享和运营。"
+    c: "这是交付类型，而非部署模型，且由提供商运营。"
+    d: "仍然是共享的提供商硬件。"

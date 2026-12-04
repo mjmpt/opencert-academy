@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: it
+scenario: "Un team deve consentire HTTPS verso le VM web in una subnet e negare tutto il resto del traffico in ingresso, usando regole per porta e indirizzo di origine."
+question: "Quale funzionalità è quella di base più adatta?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "Gruppi di sicurezza di rete" }
+explanation:
+  correct: "Gli NSG contengono regole di consenso e di diniego basate su origine, destinazione, porta e protocollo per subnet o interfacce di rete."
+  wrong:
+    a: "Ispeziona il contenuto web, non le regole generali sulle porte."
+    b: "Prevenzione della perdita di dati."
+    c: "Monitora Active Directory."

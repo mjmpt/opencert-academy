@@ -1,0 +1,16 @@
+id: az305-q-0047
+exam: az-305
+lang: ja
+scenario: "Storage アカウントに Blob が作成されるたびに関数を実行する必要があります。パスによるフィルタリングも必要です。"
+question: "どのサービスが通知を配信すべきですか？"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Service Bus のトピック" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+explanation:
+  correct: "Event Grid は、件名によるフィルタリングを使って、Blob Storage のイベントをハンドラーに配信します。"
+  wrong:
+    a: "ストリームであり、ネイティブな Blob イベントのルーターではありません。"
+    b: "メッセージを送信するプロデューサーが必要です。"
+    d: "DNS ルーティングです。"

@@ -1,0 +1,31 @@
+id: az104-q-0054
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Spoke A and spoke B are each peered with a hub VNet. VMs in spoke A cannot reach VMs in spoke B."
+question: "Why?"
+options:
+  - { id: a, text: "Peering is not transitive" }
+  - { id: b, text: "Peering requires public IPs" }
+  - { id: c, text: "Spokes must be in different regions" }
+  - { id: d, text: "NSGs block all peered traffic by default" }
+answer: [a]
+explanation:
+  correct: "Spoke-to-spoke traffic needs direct peering or routing through a hub appliance."
+  wrong:
+    b: "It uses private IPs."
+    c: "Not required."
+    d: "AllowVnetInBound includes peered VNets."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+    title: "Virtual network peering (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["peering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

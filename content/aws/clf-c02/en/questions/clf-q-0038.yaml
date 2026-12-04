@@ -1,0 +1,36 @@
+id: clf-q-0038
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company must keep tax records for ten years. They are almost never read, and a
+  retrieval time of several hours is acceptable.
+question: >
+  Which S3 storage class has the lowest storage cost for this data?
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Glacier Deep Archive" }
+  - { id: c, text: "S3 Intelligent-Tiering" }
+  - { id: d, text: "S3 One Zone-IA" }
+answer: [b]
+explanation:
+  correct: >
+    S3 Glacier Deep Archive is the lowest-cost class, meant for long-term retention of
+    data that is rarely read, with retrieval in hours.
+  wrong:
+    a: Standard-IA gives fast access and costs more per GB than Deep Archive.
+    c: Intelligent-Tiering suits unknown access patterns; for known archive data Deep Archive is cheaper.
+    d: One Zone-IA stores data in one AZ and costs more per GB than Deep Archive.
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: Understanding and managing Amazon S3 storage classes (AWS documentation)
+    checked: 2026-11-22
+    expect: ["S3 Glacier Deep Archive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

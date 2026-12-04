@@ -1,0 +1,16 @@
+id: cc-q-0065
+exam: isc2-cc
+lang: es
+scenario: "Una organización quiere una estructura voluntaria de resultados agrupados en Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar."
+question: "¿Qué debe usar?"
+options:
+  - { id: a, text: "Una regulación" }
+  - { id: b, text: "El Marco de Ciberseguridad de NIST" }
+  - { id: c, text: "Un procedimiento" }
+  - { id: d, text: "Una lista de control de acceso" }
+explanation:
+  correct: "El CSF de NIST organiza los resultados de ciberseguridad en seis funciones."
+  wrong:
+    a: "Es una ley obligatoria."
+    c: "Son pasos de una tarea."
+    d: "Son permisos sobre objetos."

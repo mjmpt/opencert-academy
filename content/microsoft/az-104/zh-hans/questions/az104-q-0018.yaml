@@ -1,0 +1,16 @@
+id: az104-q-0018
+exam: az-104
+lang: zh-hans
+scenario: "一个存储账户中新建的块 Blob 必须自动复制到另一个区域中另一账户的容器里。"
+question: "应配置什么，并且需要满足什么条件？"
+options:
+  - { id: a, text: "每分钟计划运行一次 AzCopy" }
+  - { id: b, text: "GRS" }
+  - { id: c, text: "对象复制，两个账户均启用 Blob 版本控制，源账户启用更改源" }
+  - { id: d, text: "Storage Explorer 同步" }
+explanation:
+  correct: "对象复制会在账户之间异步复制块 Blob，并且需要版本控制和更改源。"
+  wrong:
+    a: "这是手动工具，而不是托管复制。"
+    b: "会将整个账户复制到配对区域，而不是复制到所选的账户。"
+    d: "这不是自动复制功能。"

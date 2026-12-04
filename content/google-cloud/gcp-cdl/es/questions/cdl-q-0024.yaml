@@ -1,0 +1,16 @@
+id: cdl-q-0024
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa lleva una aplicación web a la nube y, en el mismo paso, cambia su base de datos autogestionada por un servicio de base de datos administrado. El código de la aplicación no cambia."
+question: "¿Qué enfoque de migración es?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Replatform (move and improve)" }
+  - { id: c, text: "Retire" }
+  - { id: d, text: "Reimagine" }
+explanation:
+  correct: "Replatform mueve la carga con pequeños cambios que aprovechan servicios administrados."
+  wrong:
+    a: "Rehost mueve sin ningún cambio."
+    c: "Retire apaga la aplicación."
+    d: "Reimagine rediseña la solución."

@@ -1,0 +1,16 @@
+id: az305-q-0010
+exam: az-305
+lang: zh-hant
+scenario: "40 個網路應用程式的 TLS 憑證在不同時間到期，且因為錯過續約而發生過服務中斷。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "將憑證儲存在 Azure Key Vault，透過整合的 CA 自動續約，並讓應用程式參照這些憑證" }
+  - { id: b, text: "以電子郵件提醒系統管理員" }
+  - { id: c, text: "將憑證儲存在檔案共用中" }
+  - { id: d, text: "使用自我簽署憑證" }
+explanation:
+  correct: "Key Vault 會管理憑證的生命週期，包括透過整合的憑證授權單位自動續約，而 App Service 等服務也可以使用這些憑證。"
+  wrong:
+    b: "屬於人工作業，容易出錯。"
+    c: "沒有生命週期管理。"
+    d: "瀏覽器不會信任。"

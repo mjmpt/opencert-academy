@@ -1,0 +1,31 @@
+id: sp8-q-0040
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts receive thousands of low-value alerts a day and miss real incidents."
+question: "What should the team do first?"
+options:
+  - { id: a, text: "Turn off the SIEM" }
+  - { id: b, text: "Tune alerts to reduce noise and add context" }
+  - { id: c, text: "Collect fewer log sources permanently" }
+  - { id: d, text: "Hire more analysts only" }
+answer: [b]
+explanation:
+  correct: "Alert tuning removes noisy rules and adds thresholds and context so analysts see fewer, better alerts."
+  wrong:
+    a: "That removes visibility."
+    c: "Losing sources reduces detection."
+    d: "Volume would still bury real alerts."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-11-22
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

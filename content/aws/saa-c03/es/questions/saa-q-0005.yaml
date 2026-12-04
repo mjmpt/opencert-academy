@@ -1,0 +1,16 @@
+id: saa-q-0005
+exam: saa-c03
+lang: es
+scenario: "Los servidores web de una subred privada deben aceptar tráfico solo del Application Load Balancer."
+question: "¿Cómo debe configurarse el security group de los servidores web?"
+options:
+  - { id: a, text: "Permitir el puerto 443 desde 0.0.0.0/0" }
+  - { id: b, text: "Permitir el puerto de la aplicación desde el security group del balanceador" }
+  - { id: c, text: "Usar solo una regla deny de network ACL para todo lo demás" }
+  - { id: d, text: "Permitir todo el tráfico desde el CIDR de la VPC" }
+explanation:
+  correct: "Referenciar el security group del balanceador deja pasar a las instancias solo el tráfico del ALB, aunque cambien las IP."
+  wrong:
+    a: "Eso permite todo internet."
+    c: "Las NACL son amplias y stateless; el security group debe referenciar el ALB."
+    d: "Más amplio de lo necesario."

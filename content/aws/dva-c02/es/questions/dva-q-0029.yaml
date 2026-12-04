@@ -1,0 +1,16 @@
+id: dva-q-0029
+exam: dva-c02
+lang: es
+scenario: "Una función de Lambda de la cuenta A debe escribir en una tabla de DynamoDB de la cuenta B."
+question: "¿Cuál es la forma estándar de conceder este acceso?"
+options:
+  - { id: a, text: "Compartir las claves de un usuario de IAM de la cuenta B" }
+  - { id: b, text: "Crear un rol en la cuenta B que confíe en el rol de la función de la cuenta A, y que la función llame a sts:AssumeRole" }
+  - { id: c, text: "Añadir la cuenta A como raíz en la política de recursos de la tabla" }
+  - { id: d, text: "Copiar la tabla a la cuenta A" }
+explanation:
+  correct: "Un rol entre cuentas en la cuenta B, con una política de confianza para el llamador y una política de permisos para la tabla, da credenciales temporales mediante AssumeRole."
+  wrong:
+    a: "Claves de larga duración compartidas entre cuentas."
+    c: "Concede más de lo necesario y no es el patrón estándar de roles."
+    d: "No cumple el requisito."

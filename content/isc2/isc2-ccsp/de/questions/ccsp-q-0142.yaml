@@ -1,0 +1,16 @@
+id: ccsp-q-0142
+exam: isc2-ccsp
+lang: de
+scenario: "Ein SaaS-Anbieter für die Lohnabrechnung verarbeitet Mitarbeiterdaten ausschließlich auf dokumentierte Weisung seines Kunden."
+question: "Welche Rolle hat der Anbieter nach DSGVO?"
+options:
+  - { id: a, text: "Verantwortlicher (Controller)" }
+  - { id: b, text: "Auftragsverarbeiter (Processor)" }
+  - { id: c, text: "Betroffene Person (Data Subject)" }
+  - { id: d, text: "Aufsichtsbehörde" }
+explanation:
+  correct: "Ein Auftragsverarbeiter verarbeitet personenbezogene Daten im Auftrag des Verantwortlichen."
+  wrong:
+    a: "Der Kunde bestimmt Zwecke und Mittel."
+    c: "Die Mitarbeitenden sind die betroffenen Personen."
+    d: "Eine staatliche Kontrollbehörde."

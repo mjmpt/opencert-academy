@@ -1,0 +1,31 @@
+id: az104-q-0003
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An external auditor needs access to one SharePoint site using their own company account."
+question: "What should the administrator do?"
+options:
+  - { id: a, text: "Invite the auditor as a B2B guest user" }
+  - { id: b, text: "Create a member account with a new password" }
+  - { id: c, text: "Share an employee's account" }
+  - { id: d, text: "Create a new tenant for the auditor" }
+answer: [a]
+explanation:
+  correct: "B2B collaboration invites external users as guests who sign in with their own identity."
+  wrong:
+    b: "Creates credentials to manage and breaks accountability."
+    c: "Violates policy."
+    d: "Unnecessary."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/external-id/b2b-quickstart-add-guest-users-portal
+    title: "Add B2B collaboration guest users (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["guest"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0001
+exam: clf-c02
+lang: fr
+scenario: "Un détaillant achète tous les quatre ans assez de serveurs pour absorber le pic des fêtes. Pendant la plus grande partie de l'année, ces serveurs tournent à 15 pour cent de leur charge."
+question: "Quel avantage du cloud computing répond le plus directement à ce gaspillage ?"
+options:
+  - { id: a, text: "Être mondial en quelques minutes" }
+  - { id: b, text: "Profiter des économies d'échelle massives" }
+  - { id: c, text: "Ne plus deviner la capacité" }
+  - { id: d, text: "Ne plus dépenser pour faire tourner et entretenir des centres de données" }
+explanation:
+  correct: "Acheter pour le pic et laisser la capacité inactive correspond au problème que décrit « ne plus deviner la capacité ». Sur AWS, le détaillant ajoute de la capacité pour les fêtes, puis la retire ensuite."
+  wrong:
+    a: "La portée mondiale concerne le déploiement dans davantage de lieux, et non la capacité inactive."
+    b: "Les économies d'échelle font baisser les prix unitaires d'AWS. Elles n'empêchent pas le détaillant de surinvestir."
+    d: "Cet avantage concerne le travail d'entretien des centres de données, et non le dimensionnement pour un pic."

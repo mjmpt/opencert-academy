@@ -1,0 +1,16 @@
+id: netp-q-0033
+exam: netplus
+lang: es
+scenario: "Un router traduce 200 direcciones internas a una sola dirección pública usando puertos de origen distintos."
+question: "¿Qué es esto?"
+options:
+  - { id: a, text: "NAT estático" }
+  - { id: b, text: "NAT dinámico con un pool" }
+  - { id: c, text: "Traducción de direcciones por puerto (PAT, sobrecarga de NAT)" }
+  - { id: d, text: "SLAAC de IPv6" }
+explanation:
+  correct: "PAT asigna muchas direcciones privadas a una sola dirección pública, llevando la cuenta de los puertos."
+  wrong:
+    a: "Uno a uno."
+    b: "Muchos a muchos desde un pool."
+    d: "Autoconfiguración de direcciones."

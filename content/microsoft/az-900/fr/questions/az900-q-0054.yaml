@@ -1,0 +1,19 @@
+id: az900-q-0054
+exam: az-900
+lang: fr
+scenario: >
+  Une organisation à but non lucratif dispose d'une limite mensuelle Azure fixée par son conseil d'administration. Le trésorier souhaite recevoir un e-mail lorsque les dépenses réelles atteignent 80 pour cent de cette limite, et un autre lorsque les prévisions indiquent que le mois dépassera ce montant.
+question: >
+  Que doit configurer l'administrateur ?
+options:
+  - { id: a, text: "Un budget avec des conditions d'alerte dans Microsoft Cost Management" }
+  - { id: b, text: "Un verrou ReadOnly sur l'abonnement" }
+  - { id: c, text: "Une stratégie Azure (Azure Policy) qui refuse les tailles de machines virtuelles coûteuses" }
+  - { id: d, text: "Une estimation dans le calculateur de prix" }
+explanation:
+  correct: >
+    Les budgets dans Cost Management suivent les dépenses pour une portée et envoient des alertes lorsque les coûts réels ou prévus dépassent les seuils que vous avez définis (par exemple 80 et 100 pour cent).
+  wrong:
+    b: Un verrou ReadOnly bloque les modifications apportées aux ressources. Il ne surveille pas les dépenses.
+    c: Une stratégie peut limiter ce qui est créé, mais elle n'envoie aucune alerte de dépenses.
+    d: Le calculateur de prix estime les coûts avant le déploiement. Il ne suit pas les dépenses réelles.

@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise a une utilisation de calcul stable jour et nuit. Elle prévoit de déplacer l'an prochain certaines charges de travail d'EC2 vers Fargate et Lambda, et de changer de familles d'instances."
+question: "Quelle option offre une remise tout en couvrant ces changements ?"
+options:
+  - { id: a, text: "Réserved Instances standard pour le type d'instance actuel" }
+  - { id: b, text: "Instances Spot" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Les Compute Savings Plans s'appliquent à EC2 quelle que soit la famille d'instances, la taille ou la Région, ainsi qu'à Fargate et Lambda, en échange d'un engagement d'un an ou de trois ans."
+  wrong:
+    a: "Les Reserved Instances standard sont liées à une configuration d'instance précise."
+    b: "Spot peut être interrompu et n'est pas une remise par engagement pour une utilisation stable."
+    d: "Les Dedicated Hosts sont des serveurs physiques, et non une remise flexible."

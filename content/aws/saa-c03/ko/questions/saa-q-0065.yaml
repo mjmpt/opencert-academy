@@ -1,0 +1,16 @@
+id: saa-q-0065
+exam: saa-c03
+lang: ko
+scenario: "DynamoDB 기반 앱이 자주 액세스되는 항목에 대해 마이크로초 수준의 읽기 지연 시간을 필요로 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "Aurora 복제본" }
+  - { id: c, text: "S3 Select" }
+  - { id: d, text: "Athena" }
+explanation:
+  correct: "DAX는 DynamoDB용 인메모리 캐시입니다."
+  wrong:
+    b: "관계형 데이터베이스용입니다."
+    c: "객체 쿼리 기능입니다."
+    d: "분석 서비스입니다."

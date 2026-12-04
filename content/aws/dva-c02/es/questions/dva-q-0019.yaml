@@ -1,0 +1,16 @@
+id: dva-q-0019
+exam: dva-c02
+lang: es
+scenario: "Dos clientes actualizan al mismo tiempo el recuento de existencias de un mismo elemento, y una actualización sobrescribe a la otra."
+question: "¿Cómo puede el desarrollador evitar las actualizaciones perdidas?"
+options:
+  - { id: a, text: "Usar lecturas eventualmente consistentes" }
+  - { id: b, text: "Usar una escritura condicional o una expresión de actualización atómica (ADD) sobre el atributo" }
+  - { id: c, text: "Aumentar la capacidad de escritura" }
+  - { id: d, text: "Habilitar DynamoDB Streams" }
+explanation:
+  correct: "Las expresiones condicionales y los contadores atómicos hacen que la escritura falle o se aplique sobre el valor actual, así que las actualizaciones concurrentes no se pierden."
+  wrong:
+    a: "Las lecturas no evitan los conflictos de escritura."
+    c: "El rendimiento no impide las sobrescrituras."
+    d: "Los streams registran los cambios después de que ocurran."

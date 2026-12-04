@@ -1,0 +1,31 @@
+id: ace-q-0019
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web application with backends in three regions must be reachable through one global IP address with HTTPS."
+question: "Which load balancer fits?"
+options:
+  - { id: a, text: "Regional internal passthrough Network Load Balancer" }
+  - { id: b, text: "Global external Application Load Balancer" }
+  - { id: c, text: "Cloud NAT" }
+  - { id: d, text: "Regional external passthrough Network Load Balancer" }
+answer: [b]
+explanation:
+  correct: "The global external Application Load Balancer uses a single anycast IP and routes HTTPS to backends in multiple regions."
+  wrong:
+    a: "Internal and regional."
+    c: "Not a load balancer."
+    d: "Regional only."
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview"
+    checked: 2026-11-22
+    expect: ["load balanc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

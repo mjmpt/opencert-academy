@@ -1,0 +1,31 @@
+id: jn-q-0010
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before committing, an engineer wants to see exactly what changed in the candidate compared with the active configuration."
+question: "Which command shows this?"
+options:
+  - { id: a, text: "show configuration" }
+  - { id: b, text: "run show system commit" }
+  - { id: c, text: "rollback 1" }
+  - { id: d, text: "show | compare" }
+answer: [d]
+explanation:
+  correct: "show | compare displays the differences between the candidate and the active configuration."
+  wrong:
+    a: "That shows the active configuration from operational mode."
+    b: "That shows commit history."
+    c: "That loads an older configuration."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-managing.html
+    title: "Manage configurations (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["rollback"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,132 @@
+# Microsoft Azure Solutions Architect Expert, exam AZ-305. Facts read on Microsoft Learn on 2026-11-23
+# (exam page, certification page and study guide; study guide skills measured as of April 17, 2026).
+# Skills copied from the study guide (Microsoft Learn, CC BY 4.0).
+# Microsoft states that the certification also requires the Azure Administrator Associate certification (AZ-104).
+checked: 2026-11-23
+
+exams:
+  - id: az-305
+    vendor: Microsoft
+    name: "Microsoft Certified: Azure Solutions Architect Expert"
+    exam_name: "Designing Microsoft Azure Infrastructure Solutions"
+    code: AZ-305
+    version: "skills measured as of 2026-04-17"
+    target_for_content: true
+    exam_languages: [en, ja, zh-Hans, ko, de, fr, es, pt-BR, zh-Hant, it]
+    language_notes: "Localized versions are updated about eight weeks after the English version. Candidates can request 30 extra minutes if their language is not offered."
+    question_count: not stated
+    duration_minutes: not stated
+    passing_score: "700"
+    aliases: ["Azure Solutions Architect", "Azure Solutions Architect Expert", "AZ305", "Designing Microsoft Azure Infrastructure Solutions"]
+    practice: { questions: 50, minutes: 120, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions, minutes], note: "Microsoft does not publish a question count or time limit for AZ-305; expert exams usually have 40 to 60 questions." }
+    prerequisites: "The certification also requires the Microsoft Certified: Azure Administrator Associate certification (AZ-104), as Microsoft states on the certification page. AZ-305 is the only required exam of this certification."
+    price_usd: "not stated (based on the country or region where the exam is proctored)"
+    retirement: none
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/
+      - https://learn.microsoft.com/en-us/credentials/certifications/exams/az-305/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305
+    skills_checked: 2026-11-23
+    domains:
+      - id: az305-1
+        name: Design identity, governance, and monitoring solutions
+        weight: "25-30%"
+        objectives:
+          - id: az305-1.1
+            name: Design solutions for logging and monitoring
+            skills:
+              - { id: az305-1.1.1, name: "Recommend a logging solution" }
+              - { id: az305-1.1.2, name: "Recommend a solution for routing logs" }
+              - { id: az305-1.1.3, name: "Recommend a monitoring solution" }
+          - id: az305-1.2
+            name: Design authentication and authorization solutions
+            skills:
+              - { id: az305-1.2.1, name: "Recommend an authentication solution" }
+              - { id: az305-1.2.2, name: "Recommend an identity management solution" }
+              - { id: az305-1.2.3, name: "Recommend a solution for authorizing access to Azure resources" }
+              - { id: az305-1.2.4, name: "Recommend a solution for authorizing access to on-premises resources" }
+              - { id: az305-1.2.5, name: "Recommend a solution to manage secrets, certificates, and keys" }
+          - id: az305-1.3
+            name: Design governance
+            skills:
+              - { id: az305-1.3.1, name: "Recommend a structure for management groups, subscriptions, and resource groups, and a strategy for resource tagging" }
+              - { id: az305-1.3.2, name: "Recommend a solution for managing compliance" }
+              - { id: az305-1.3.3, name: "Recommend a solution for identity governance" }
+      - id: az305-2
+        name: Design data storage solutions
+        weight: "20-25%"
+        objectives:
+          - id: az305-2.1
+            name: Design data storage solutions for relational data
+            skills:
+              - { id: az305-2.1.1, name: "Recommend a solution for storing relational data" }
+              - { id: az305-2.1.2, name: "Recommend a database service tier and compute tier" }
+              - { id: az305-2.1.3, name: "Recommend a solution for database scalability" }
+              - { id: az305-2.1.4, name: "Recommend a solution for data protection" }
+          - id: az305-2.2
+            name: Design data storage solutions for semi-structured and unstructured data
+            skills:
+              - { id: az305-2.2.1, name: "Recommend a solution for storing semi-structured data" }
+              - { id: az305-2.2.2, name: "Recommend a solution for storing unstructured data" }
+              - { id: az305-2.2.3, name: "Recommend a data storage solution to balance features, performance, and costs" }
+              - { id: az305-2.2.4, name: "Recommend a data solution for protection and durability" }
+          - id: az305-2.3
+            name: Design data integration
+            skills:
+              - { id: az305-2.3.1, name: "Recommend a solution for data integration" }
+              - { id: az305-2.3.2, name: "Recommend a solution for data analysis" }
+      - id: az305-3
+        name: Design business continuity solutions
+        weight: "15-20%"
+        objectives:
+          - id: az305-3.1
+            name: Design solutions for backup and disaster recovery
+            skills:
+              - { id: az305-3.1.1, name: "Recommend a recovery solution for Azure and hybrid workloads that meets recovery objectives" }
+              - { id: az305-3.1.2, name: "Recommend a backup and recovery solution for compute" }
+              - { id: az305-3.1.3, name: "Recommend a backup and recovery solution for databases" }
+              - { id: az305-3.1.4, name: "Recommend a backup and recovery solution for unstructured data" }
+          - id: az305-3.2
+            name: Design for high availability
+            skills:
+              - { id: az305-3.2.1, name: "Recommend a high availability solution for compute" }
+              - { id: az305-3.2.2, name: "Recommend a high availability solution for relational data" }
+              - { id: az305-3.2.3, name: "Recommend a high availability solution for semi-structured and unstructured data" }
+      - id: az305-4
+        name: Design infrastructure solutions
+        weight: "30-35%"
+        objectives:
+          - id: az305-4.1
+            name: Design compute solutions
+            skills:
+              - { id: az305-4.1.1, name: "Specify components of a compute solution based on workload requirements" }
+              - { id: az305-4.1.2, name: "Recommend a virtual machine-based solution" }
+              - { id: az305-4.1.3, name: "Recommend a container-based solution" }
+              - { id: az305-4.1.4, name: "Recommend a serverless-based solution" }
+              - { id: az305-4.1.5, name: "Recommend a compute solution for batch processing" }
+          - id: az305-4.2
+            name: Design an application architecture
+            skills:
+              - { id: az305-4.2.1, name: "Recommend a messaging architecture" }
+              - { id: az305-4.2.2, name: "Recommend an event-driven architecture" }
+              - { id: az305-4.2.3, name: "Recommend a solution for API integration" }
+              - { id: az305-4.2.4, name: "Recommend a caching solution for applications" }
+              - { id: az305-4.2.5, name: "Recommend an application configuration management solution" }
+              - { id: az305-4.2.6, name: "Recommend an automated deployment solution for applications" }
+          - id: az305-4.3
+            name: Design migrations
+            skills:
+              - { id: az305-4.3.1, name: "Evaluate a migration solution that leverages the Microsoft Cloud Adoption Framework for Azure" }
+              - { id: az305-4.3.2, name: "Evaluate on-premises servers, data, and applications for migration" }
+              - { id: az305-4.3.3, name: "Recommend a solution for migrating workloads to infrastructure as a service (IaaS) and platform as a service (PaaS)" }
+              - { id: az305-4.3.4, name: "Recommend a solution for migrating databases" }
+              - { id: az305-4.3.5, name: "Recommend a solution for migrating unstructured data" }
+          - id: az305-4.4
+            name: Design network solutions
+            skills:
+              - { id: az305-4.4.1, name: "Recommend a connectivity solution that connects Azure resources to the internet" }
+              - { id: az305-4.4.2, name: "Recommend a connectivity solution that connects Azure resources to on-premises networks" }
+              - { id: az305-4.4.3, name: "Recommend a solution to optimize network performance" }
+              - { id: az305-4.4.4, name: "Recommend a solution to optimize network security" }
+              - { id: az305-4.4.5, name: "Recommend a load-balancing and routing solution" }

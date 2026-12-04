@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: pt-br
+scenario: "Um script sobrescreveu centenas de fotos em um contêiner de blobs."
+question: "Qual recurso, se tiver sido habilitado antes, permite restaurar o conteúdo anterior?"
+options:
+  - { id: a, text: "Controle de versões de blob" }
+  - { id: b, text: "Camada Arquivo" }
+  - { id: c, text: "Firewall do armazenamento" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "O controle de versões de blob mantém automaticamente as versões anteriores quando os blobs são sobrescritos."
+  wrong:
+    b: "É uma camada de preço."
+    c: "Controle de rede."
+    d: "Destinado a compartilhamentos de arquivos."

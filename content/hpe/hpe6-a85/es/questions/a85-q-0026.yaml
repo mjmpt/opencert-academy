@@ -1,0 +1,16 @@
+id: a85-q-0026
+exam: hpe6-a85
+lang: es
+scenario: "El personal se autentica bien con 802.1X pero acaba en el rol de invitado."
+question: "¿Dónde debe mirar primero el ingeniero?"
+options:
+  - { id: a, text: "El presupuesto PoE" }
+  - { id: b, text: "La raíz de spanning tree" }
+  - { id: c, text: "El transceptor óptico" }
+  - { id: d, text: "La regla de política que coincide en el servidor RADIUS y los atributos devueltos para esos usuarios" }
+explanation:
+  correct: "El rol lo asigna la política del servidor de autenticación; una regla o un atributo erróneo da un rol equivocado."
+  wrong:
+    a: "No tiene relación."
+    b: "No tiene relación."
+    c: "No tiene relación."

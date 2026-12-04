@@ -1,0 +1,16 @@
+id: cc-q-0089
+exam: isc2-cc
+lang: de
+scenario: "Eine Pflegekraft wechselt von der Notaufnahme in die Radiologie und behält den Zugriff auf die Akten beider Abteilungen."
+question: "Welches Problem liegt hier vor?"
+options:
+  - { id: a, text: "Fehler bei der Identitätsprüfung" }
+  - { id: b, text: "Funktionstrennung" }
+  - { id: c, text: "Privilege Creep" }
+  - { id: d, text: "Nichtabstreitbarkeit" }
+explanation:
+  correct: "Mitarbeitende, die bei einem Abteilungswechsel alte Berechtigungen behalten, sammeln im Laufe der Zeit übermäßige Rechte an."
+  wrong:
+    a: "Die Identitätsprüfung betrifft die Überprüfung der Identität beim Eintritt."
+    b: "Die Funktionstrennung betrifft die Aufteilung kritischer Aufgaben."
+    d: "Nichtabstreitbarkeit betrifft den Nachweis ausgeführter Handlungen."

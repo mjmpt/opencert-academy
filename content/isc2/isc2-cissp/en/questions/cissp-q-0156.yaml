@@ -1,0 +1,31 @@
+id: cissp-q-0156
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A visitor follows an employee through a badge door without badging in."
+question: "Which control prevents this best?"
+options:
+  - { id: a, text: "CCTV recording" }
+  - { id: b, text: "A mantrap or turnstile that admits one person per badge" }
+  - { id: c, text: "Longer passwords" }
+  - { id: d, text: "Visitor badges with photos" }
+answer: [b]
+explanation:
+  correct: "Mantraps and turnstiles physically enforce one person per authentication."
+  wrong:
+    a: "Detects but does not stop."
+    c: "Logical control."
+    d: "Helps identify, does not stop tailgating."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/physical_access_control
+    title: "Physical access control (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["physical access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

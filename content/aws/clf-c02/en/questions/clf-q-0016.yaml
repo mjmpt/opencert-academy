@@ -1,0 +1,36 @@
+id: clf-q-0016
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A production S3 bucket was deleted on Saturday. The security team needs to know which
+  identity made the call and from which IP address.
+question: >
+  Which AWS service records this information?
+options:
+  - { id: a, text: "Amazon CloudWatch metrics" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+answer: [c]
+explanation:
+  correct: >
+    CloudTrail records API calls with the identity, time, source IP and parameters, which
+    is what an investigation of a deletion needs.
+  wrong:
+    a: CloudWatch metrics measure performance, not who called an API.
+    b: AWS Config records resource configuration history and compliance with rules.
+    d: Inspector scans for software vulnerabilities.
+sources:
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: What Is AWS CloudTrail? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["auditing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

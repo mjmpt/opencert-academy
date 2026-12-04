@@ -1,0 +1,17 @@
+id: clf-q-0082
+exam: clf-c02
+lang: ar
+scenario: "قبل الموافقة على مشروع، يحتاج مدير إلى تقدير للتكلفة الشهرية لبنية معمارية لم تنشأ بعد."
+question: "أي أداة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost Explorer" }
+  - { id: c, text: "AWS Cost and Usage Report" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [a]
+explanation:
+  correct: "تنشئ AWS Pricing Calculator تقديرات للبنى المعمارية المخطط لها قبل إنشاء أي مورد."
+  wrong:
+    b: "تحلل Cost Explorer التكاليف التي حدثت بالفعل."
+    c: "تقدم بيانات تفصيلية للاستخدام الفعلي."
+    d: "تقدم توصيات للموارد القائمة."

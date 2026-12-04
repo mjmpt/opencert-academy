@@ -1,0 +1,31 @@
+id: sc200-q-0023
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An advanced hunting query in Defender XDR finds devices that ran a renamed copy of a remote admin tool. The SOC wants it to run regularly, raise alerts and isolate the device."
+question: "What should the analyst create?"
+options:
+  - { id: a, text: "A Sentinel workbook" }
+  - { id: b, text: "A custom detection rule from the query, with a response action to isolate the device" }
+  - { id: c, text: "An ASR rule" }
+  - { id: d, text: "A device group" }
+answer: [b]
+explanation:
+  correct: "Custom detection rules run advanced hunting queries on a schedule, create alerts and can take response actions such as isolation."
+  wrong:
+    a: "Visualizes data only."
+    c: "ASR rules are fixed behaviors, not custom queries."
+    d: "Scopes devices; does not detect."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules
+    title: "Create and manage custom detection rules (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["custom detection rules", "advanced hunting", "response actions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

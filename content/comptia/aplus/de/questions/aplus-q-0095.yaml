@@ -1,0 +1,16 @@
+id: aplus-q-0095
+exam: aplus
+lang: de
+scenario: "Ein Laptop geht während langer Präsentationen im Netzbetrieb in den Energiesparmodus."
+question: "Welches Applet in der Systemsteuerung ändert dieses Verhalten?"
+options:
+  - { id: a, text: "Internetoptionen" }
+  - { id: b, text: "Programme und Features" }
+  - { id: c, text: "Mail" }
+  - { id: d, text: "Energieoptionen" }
+explanation:
+  correct: "Die Energieoptionen legen fest, wann das Gerät in den Energiesparmodus wechselt, das Display abdunkelt oder beim Schließen des Deckels reagiert."
+  wrong:
+    a: "Browsereinstellungen."
+    b: "Installierte Apps."
+    c: "Outlook-Profile."

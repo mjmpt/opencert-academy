@@ -1,0 +1,16 @@
+id: aif-q-0071
+exam: aif-c01
+lang: pt-br
+scenario: "Dois modelos atingem o padrão de qualidade de uma equipe para uma tarefa de classificação. Um é um modelo muito grande; o outro é bem menor e usa muito menos computação por solicitação."
+question: "Do ponto de vista de uma seleção responsável de modelo, qual é preferível?"
+options:
+  - { id: a, text: "O modelo grande, porque maior é mais seguro" }
+  - { id: b, text: "O modelo menor, porque atende à necessidade com menor consumo de energia" }
+  - { id: c, text: "Tanto faz, porque a sustentabilidade não é um critério de seleção" }
+  - { id: d, text: "Nenhum; construir um motor de regras" }
+explanation:
+  correct: "A seleção responsável inclui o impacto ambiental; quando a qualidade é igual, o modelo menor e mais eficiente é a escolha mais sustentável."
+  wrong:
+    a: "O tamanho não torna um modelo mais responsável."
+    c: "O guia da prova lista considerações ambientais e de sustentabilidade como critérios de seleção."
+    d: "A tarefa se adequa a ML e os dois modelos atingem o padrão."

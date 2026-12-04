@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: ja
+scenario: "エージェントは、保証に関する一連の PDF ドキュメントに基づいて質問に答える必要があります。"
+question: "適切な組み込みツールはどれですか。"
+options:
+  - { id: a, text: "Code interpreter のみ" }
+  - { id: b, text: "テキスト読み上げ" }
+  - { id: c, text: "画像生成" }
+  - { id: d, text: "アップロードしたドキュメントに対する File search" }
+explanation:
+  correct: "File search により、エージェントはアップロードされたドキュメントから関連する箇所を取得し、回答の根拠にできます。"
+  wrong:
+    a: "コードを実行するもので、ドキュメントは検索しません。"
+    b: "音声を生成します。"
+    c: "画像を作成します。"

@@ -1,0 +1,16 @@
+id: clf-q-0057
+exam: clf-c02
+lang: es
+scenario: "Una empresa traslada un servidor de PostgreSQL autoadministrado a Amazon RDS para PostgreSQL. El código de la aplicación sigue igual, y solo cambia la cadena de conexión."
+question: "¿Qué estrategia de migración es esta?"
+options:
+  - { id: a, text: "Rehospedar" }
+  - { id: b, text: "Refactorizar" }
+  - { id: c, text: "Recomprar" }
+  - { id: d, text: "Replataformar" }
+explanation:
+  correct: "Replataformar introduce cambios pequeños para usar un servicio administrado, como mover una base de datos a Amazon RDS, sin rediseñar la aplicación."
+  wrong:
+    a: "Rehospedar mueve el servidor tal como está a EC2 sin usar un servicio administrado."
+    b: "Refactorizar rediseña la aplicación para aprovechar funciones nativas de la nube."
+    c: "Recomprar reemplaza la aplicación por un producto SaaS."

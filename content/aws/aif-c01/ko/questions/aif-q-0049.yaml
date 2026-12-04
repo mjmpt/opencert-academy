@@ -1,0 +1,16 @@
+id: aif-q-0049
+exam: aif-c01
+lang: ko
+scenario: "에이전트가 티켓 시스템, CRM, 캘린더를 호출해야 합니다. 팀은 각 연동을 한 번만 작성하고, 호환되는 모든 에이전트 프레임워크에서 쓸 수 있기를 원합니다."
+question: "무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "시스템을 도구로 노출하는 Model Context Protocol(MCP)" }
+  - { id: b, text: "더 높은 temperature 설정" }
+  - { id: c, text: "API 문서로 계속 사전 학습(continued pre-training)" }
+  - { id: d, text: "확산 모델(diffusion model)" }
+explanation:
+  correct: "MCP는 에이전트가 외부 도구와 데이터에 연결하는 방식을 표준화한 개방형 프로토콜입니다. 따라서 하나의 MCP 서버가 여러 MCP 호환 에이전트에 서비스를 제공할 수 있습니다."
+  wrong:
+    b: "추론 파라미터는 에이전트를 시스템에 연결하지 않습니다."
+    c: "학습으로는 에이전트가 실제 시스템에 동작하는 연결을 갖지 못합니다."
+    d: "확산 모델은 이미지를 생성합니다."

@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: pt-br
+scenario: "Os compartilhamentos de arquivos dos departamentos precisam migrar para o Azure enquanto os usuários continuam trabalhando neles, sem um fim de semana único de troca."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Uma cópia única com robocopy, depois trocar os usuários" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync com o Azure Files e os servidores de arquivos existentes" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "O File Sync mantém sincronizados os servidores locais e os compartilhamentos do Azure Files, então os usuários continuam trabalhando durante a transição."
+  wrong:
+    a: "As alterações feitas durante a cópia se perdem."
+    b: "É offline, não contínuo."
+    d: "Serve para proteção, não para migração."

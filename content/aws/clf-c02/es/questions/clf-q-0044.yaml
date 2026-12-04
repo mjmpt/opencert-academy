@@ -1,0 +1,22 @@
+id: clf-q-0044
+exam: clf-c02
+lang: es
+scenario: >
+  Un servicio de pedidos envía cada pedido a un servicio de facturación. Cuando la facturación
+  va lenta, se pierden pedidos. El equipo quiere que los pedidos esperen de forma segura hasta
+  que la facturación pueda procesarlos.
+question: >
+  ¿Qué servicio encaja?
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: >
+    SQS es una cola de mensajes. Los pedidos esperan en la cola hasta que el servicio de
+    facturación los recoge, lo que desacopla los dos servicios.
+  wrong:
+    a: "SNS envía los mensajes a los suscriptores al momento y no los guarda para un consumidor lento."
+    b: "SES envía correos."
+    c: "X-Ray sigue solicitudes para encontrar componentes lentos; no guarda mensajes."

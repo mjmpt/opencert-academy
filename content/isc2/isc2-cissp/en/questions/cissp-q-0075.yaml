@@ -1,0 +1,31 @@
+id: cissp-q-0075
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Customers want an independent opinion on a SaaS provider's controls."
+question: "Which assessment gives the MOST independence?"
+options:
+  - { id: a, text: "Internal self-assessment" }
+  - { id: b, text: "The provider's own security team review" }
+  - { id: c, text: "An informal peer review" }
+  - { id: d, text: "A third-party audit" }
+answer: [d]
+explanation:
+  correct: "Third-party audits are performed by independent parties for those who rely on them."
+  wrong:
+    a: "Least independent."
+    b: "Not independent."
+    c: "Not independent or formal."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

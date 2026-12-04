@@ -1,0 +1,17 @@
+id: ai901-q-0027
+exam: ai-901
+lang: ar
+scenario: "يجب أن يقرأ تطبيق المستودع الملصقات المطبوعة والمكتوبة بخط اليد على الصناديق."
+question: "ما هي ميزة Azure Vision المناسبة؟"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "تسميات الصور (Image captioning)" }
+  - { id: c, text: "اكتشاف الوجوه" }
+  - { id: d, text: "تحويل النص إلى كلام" }
+answer: [a]
+explanation:
+  correct: "OCR يستخرج النص المطبوع والمكتوب بخط اليد من الصور."
+  wrong:
+    b: "يصف المشهد، وليس النص الدقيق."
+    c: "يكشف الوجوه."
+    d: "ينتج صوتًا."

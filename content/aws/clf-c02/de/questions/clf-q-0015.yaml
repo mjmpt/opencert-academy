@@ -1,0 +1,16 @@
+id: clf-q-0015
+exam: clf-c02
+lang: de
+scenario: "Ein Prüfer verlangt von einer Bank den neuesten SOC-2-Bericht und das ISO-27001-Zertifikat von AWS."
+question: "Wo kann die Bank diese Dokumente herunterladen?"
+options:
+  - { id: a, text: "AWS Security Hub" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Audit Manager" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Artifact bietet On-Demand-Downloads von AWS-Sicherheits- und Compliance-Dokumenten, wie SOC-Berichten und ISO-Zertifizierungen."
+  wrong:
+    a: "Security Hub zeigt Sicherheitsbefunde in Ihren Konten an, nicht die eigenen Berichte von AWS."
+    c: "Audit Manager sammelt Nachweise über Ihre eigenen Ressourcen für Ihre Audits."
+    d: "Trusted Advisor liefert Best-Practice-Empfehlungen für Ihre Umgebung."

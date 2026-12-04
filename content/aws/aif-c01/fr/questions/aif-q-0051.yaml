@@ -1,0 +1,16 @@
+id: aif-q-0051
+exam: aif-c01
+lang: fr
+scenario: "Un chatbot cite avec assurance une clause de politique de retour qui n'existe pas dans les politiques de l'entreprise."
+question: "Comment appelle-t-on cette limitation ?"
+options:
+  - { id: a, text: "Le non-déterminisme" }
+  - { id: b, text: "L'hallucination" }
+  - { id: c, text: "Le sous-apprentissage" }
+  - { id: d, text: "La latence" }
+explanation:
+  correct: "Une hallucination est une sortie fluide et formulée avec assurance qui n'est pas étayée par des faits ou des sources."
+  wrong:
+    a: "Le non-déterminisme désigne la variation entre les exécutions ; le problème ici est un contenu inventé."
+    c: "Le sous-apprentissage est un problème d'entraînement de modèles trop simples."
+    d: "La latence est le temps de réponse."

@@ -1,0 +1,16 @@
+id: netp-q-0038
+exam: netplus
+lang: de
+scenario: "Eine Fabrik fügt Tausende von stromsparenden Sensoren hinzu, die Temperaturen über das Netzwerk melden."
+question: "Welcher Aspekt ist bei deren Planung am wichtigsten?"
+options:
+  - { id: a, text: "Bildschirmauflösung von Desktop-PCs" }
+  - { id: b, text: "E-Mail-Aufbewahrung" }
+  - { id: c, text: "Segmentierung von IoT-Geräten und Einschränkung ihres Zugriffs" }
+  - { id: d, text: "Deaktivierung von DHCP für alle Geräte" }
+explanation:
+  correct: "IoT-Geräte verfügen oft über schwache Sicherheit und gehören daher in ein eigenes Segment mit eingeschränktem Zugriff."
+  wrong:
+    a: "Ohne Zusammenhang."
+    b: "Ohne Zusammenhang."
+    d: "Keine allgemeine Lösung."

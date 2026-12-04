@@ -1,0 +1,16 @@
+id: saa-q-0017
+exam: saa-c03
+lang: ko
+scenario: "비디오 처리 단계는 파일당 약 40분이 걸립니다. 팀은 서버 관리를 피하고 싶습니다."
+question: "어느 컴퓨팅 옵션이 적합합니까?"
+options:
+  - { id: a, text: "AWS Lambda" }
+  - { id: b, text: "AWS Fargate의 Amazon ECS 태스크" }
+  - { id: c, text: "Amazon API Gateway" }
+  - { id: d, text: "Amazon SNS" }
+explanation:
+  correct: "Fargate는 서버 없이 컨테이너를 실행하며 15분 제한이 없으므로 장기 실행 작업에 적합합니다."
+  wrong:
+    a: "Lambda 함수는 최대 15분 동안만 실행됩니다."
+    c: "API Gateway는 API 앞단에 위치할 뿐 장기 실행 작업을 수행하지 않습니다."
+    d: "SNS는 메시지를 전달합니다."

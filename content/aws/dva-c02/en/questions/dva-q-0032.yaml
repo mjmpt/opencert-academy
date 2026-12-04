@@ -1,0 +1,31 @@
+id: dva-q-0032
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app must encrypt 50 MB files with a KMS key. The Encrypt API rejects the request."
+question: "What is the correct approach?"
+options:
+  - { id: a, text: "Split the file into 4 KB chunks and call Encrypt for each" }
+  - { id: b, text: "Use envelope encryption: GenerateDataKey, encrypt locally with the data key, store the encrypted data key with the file" }
+  - { id: c, text: "Use a larger KMS key size" }
+  - { id: d, text: "Store the file in S3 without encryption" }
+answer: [b]
+explanation:
+  correct: "KMS Encrypt handles small payloads. Envelope encryption encrypts data locally with a data key that KMS generates and protects."
+  wrong:
+    a: "Slow, costly, and not the intended pattern."
+    c: "Key size does not change the request size limit."
+    d: "Does not meet the requirement."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+    title: "AWS KMS concepts"
+    checked: 2026-11-24
+    expect: ["envelope encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

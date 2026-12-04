@@ -1,0 +1,16 @@
+id: netp-q-0103
+exam: netplus
+lang: de
+scenario: "Benutzer können Server über ihre IP-Adresse erreichen, nicht jedoch über ihren Namen."
+question: "Welcher Dienst sollte untersucht werden?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "DNS" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "Fehler bei der Namensauflösung bei funktionierender IP-Konnektivität weisen auf DNS hin."
+  wrong:
+    a: "Adressen funktionieren."
+    c: "Uhrzeit."
+    d: "Monitoring."

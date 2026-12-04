@@ -1,0 +1,16 @@
+id: az104-q-0021
+exam: az-104
+lang: fr
+scenario: "D'anciennes archives de projets ne sont presque jamais lues et l'entreprise accepte d'attendre plusieurs heures pour les récupérer."
+question: "Quel niveau d'accès blob est le moins coûteux pour le stockage ?"
+options:
+  - { id: a, text: "Chaud (Hot)" }
+  - { id: b, text: "Archive" }
+  - { id: c, text: "Froid (Cool)" }
+  - { id: d, text: "Premium" }
+explanation:
+  correct: "Archive offre le coût de stockage le plus bas ; les blobs doivent être réhydratés avant lecture, ce qui peut prendre des heures."
+  wrong:
+    a: "Pour un accès fréquent."
+    c: "Coût de stockage plus élevé qu'Archive."
+    d: "Coût le plus élevé."

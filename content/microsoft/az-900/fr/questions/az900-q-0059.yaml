@@ -1,0 +1,16 @@
+id: az900-q-0059
+exam: az-900
+lang: fr
+scenario: "Un ingénieur crée un compte de stockage dans le portail Azure, un autre avec Azure PowerShell et un troisième à l'aide d'un fichier Bicep. Les trois requêtes sont vérifiées par rapport aux mêmes autorisations RBAC et aux mêmes règles Azure Policy."
+question: "Quel service Azure reçoit et traite ces trois requêtes ?"
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: "Azure Resource Manager est la couche de déploiement et de gestion d'Azure. Le portail, PowerShell, l'interface CLI, les API REST et les modèles envoient tous leurs requêtes à cet outil, garantissant des résultats et des contrôles d'accès cohérents quel que soit l'outil utilisé."
+  wrong:
+    b: "Azure Monitor collecte des métriques et des journaux, il ne traite pas les demandes de déploiement."
+    c: "Domain Services fournit des fonctionnalités de domaine géré, et non le déploiement de ressources."
+    d: "Service Health signale les incidents Azure, il ne gère pas les requêtes."

@@ -1,0 +1,16 @@
+id: clf-q-0066
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen möchte Buckets in Amazon S3 finden, die personenbezogene Daten wie Namen und Reisepassnummern enthalten."
+question: "Welcher Service ist dafür vorgesehen?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+explanation:
+  correct: "Amazon Macie erkennt sensible Daten in Amazon S3 und berichtet über die Sicherheit der Buckets."
+  wrong:
+    b: "Inspector scannt Compute-Ressourcen auf Software-Sicherheitslücken."
+    c: "GuardDuty erkennt Bedrohungen anhand von Protokollen und Aktivitäten."
+    d: "Shield schützt vor DDoS-Angriffen."

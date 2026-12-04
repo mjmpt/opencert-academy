@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: ko
+scenario: "주문이 발송되면, 하나의 메시지가 같은 시점에 이메일로 고객에게, HTTPS로 사기 탐지 시스템에, 그리고 분석 큐에 전달되어야 합니다."
+question: "어떤 서비스가 맞습니까?"
+options:
+  - { id: a, text: "Amazon SQS 단독" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SES 단독" }
+explanation:
+  correct: "Amazon SNS는 주제에 메시지 하나를 게시하고, 이메일, HTTPS, SQS 같은 모든 구독자에게 복사본을 전달합니다."
+  wrong:
+    a: "큐는 각 메시지를 한 명의 소비자에게만 전달합니다."
+    c: "X-Ray는 요청을 추적합니다."
+    d: "SES는 이메일을 보내지만, HTTPS 엔드포인트와 큐로 팬아웃하지는 않습니다."

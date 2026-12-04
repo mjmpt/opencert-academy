@@ -1,0 +1,16 @@
+id: a85-q-0044
+exam: hpe6-a85
+lang: ja
+scenario: "新しいスイッチがIPアドレスを取得し、DNSも動いていますが、プラットフォームにTLS証明書のエラーが表示されます。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "アクセスポートの誤ったVLAN" }
+  - { id: b, text: "PoEの予算" }
+  - { id: c, text: "スイッチの時計が誤っている（時刻が同期していない）" }
+  - { id: d, text: "SSIDが多すぎる" }
+explanation:
+  correct: "証明書の検証には正しい時刻が必要です。"
+  wrong:
+    a: "TLSとは関係ありません。"
+    b: "関係ありません。"
+    d: "関係ありません。"

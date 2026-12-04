@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: pt-br
+scenario: "O totem de um museu deve responder perguntas faladas rapidamente, com alternância natural de turnos."
+question: "Qual opção atende melhor?"
+options:
+  - { id: a, text: "OCR em fotos dos visitantes" }
+  - { id: b, text: "Modelo de geração de imagens" }
+  - { id: c, text: "Um modelo multimodal que aceita áudio, implantado no Foundry" }
+  - { id: d, text: "Extração de frases-chave" }
+explanation:
+  correct: "Os modelos que aceitam áudio recebem prompts falados diretamente e reduzem a latência."
+  wrong:
+    a: "Não tem relação."
+    b: "Não tem relação."
+    d: "Só texto."

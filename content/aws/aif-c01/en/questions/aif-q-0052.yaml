@@ -1,0 +1,31 @@
+id: aif-q-0052
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Leadership asks whether new AI-written product descriptions increased sales. Half the catalog pages got new descriptions; half kept the old ones."
+question: "Which metric best answers the question?"
+options:
+  - { id: a, text: "ROUGE score of the descriptions" }
+  - { id: b, text: "Number of tokens generated" }
+  - { id: c, text: "Model parameter count" }
+  - { id: d, text: "Conversion rate on new versus old pages" }
+answer: [d]
+explanation:
+  correct: "Conversion rate compared against a control group shows whether the descriptions changed buying behavior, which is the business value asked about."
+  wrong:
+    a: "ROUGE measures text overlap with a reference, not sales impact."
+    b: "Token volume measures cost drivers, not business value."
+    c: "Model size does not show business value."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-24
+    expect: ["conversion rate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

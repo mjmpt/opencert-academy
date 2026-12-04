@@ -1,0 +1,16 @@
+id: ai901-q-0025
+exam: ai-901
+lang: fr
+scenario: "Des clients téléchargent une photo de leur pièce et demandent quelle taille de canapé s'y adapterait."
+question: "Comment l'application doit-elle traiter cette demande ?"
+options:
+  - { id: a, text: "Exécuter un OCR sur la photo" }
+  - { id: b, text: "Envoyer l'image et la question ensemble à un modèle de conversation capable de traiter la vision" }
+  - { id: c, text: "Générer une nouvelle image d'un canapé" }
+  - { id: d, text: "Utiliser la reconnaissance vocale" }
+explanation:
+  correct: "Les modèles capables de traiter la vision interprètent les images présentes dans les invites et répondent aux questions à leur sujet."
+  wrong:
+    a: "L'OCR ne fait que lire du texte."
+    c: "Ne répond pas à la question."
+    d: "L'entrée est une image."

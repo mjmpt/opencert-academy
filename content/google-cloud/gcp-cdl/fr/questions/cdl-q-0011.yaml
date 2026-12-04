@@ -1,0 +1,16 @@
+id: cdl-q-0011
+exam: gcp-cdl
+lang: fr
+scenario: "Des analystes veulent exécuter du SQL sur plusieurs pétaoctets d'historique des ventes, sans gérer de serveurs."
+question: "Quel produit convient ?"
+options:
+  - { id: a, text: "Cloud Storage" }
+  - { id: b, text: "Firestore" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Cloud SQL" }
+explanation:
+  correct: "BigQuery est un entrepôt de données sans serveur conçu pour l'analyse SQL sur de très grands jeux de données."
+  wrong:
+    a: "Cloud Storage stocke des objets ; il n'exécute pas seul d'analyses SQL."
+    b: "Firestore est une base d'application, et non un entrepôt analytique."
+    d: "Cloud SQL sert aux bases opérationnelles, et non aux analyses à l'échelle du pétaoctet."

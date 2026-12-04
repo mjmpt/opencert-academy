@@ -1,0 +1,16 @@
+id: ace-q-0042
+exam: gcp-ace
+lang: pt-br
+scenario: "Administradores compartilham um arquivo de chave de conta de serviço para rodar o Terraform em produção."
+question: "Qual é a melhor abordagem?"
+options:
+  - { id: a, text: "Dar a cada administrador a própria chave" }
+  - { id: b, text: "Dar aos administradores permissão para personificar a conta de serviço do Terraform e usar credenciais de curta duração" }
+  - { id: c, text: "Rodar o Terraform com o papel Owner permanente na conta de cada pessoa" }
+  - { id: d, text: "Guardar a chave no Cloud Storage" }
+explanation:
+  correct: "A personificação emite tokens de curta duração e é auditável, o que elimina a necessidade de arquivos de chave."
+  wrong:
+    a: "Mais chaves, mais risco."
+    c: "Acesso permanente excessivo."
+    d: "Continua sendo uma chave compartilhada de longa duração."

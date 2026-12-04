@@ -1,0 +1,16 @@
+id: cdl-q-0028
+exam: gcp-cdl
+lang: fr
+scenario: "Une start-up veut exécuter une API conteneurisée sans gérer de serveurs, et ne payer aucun frais lorsqu'il n'y a pas de trafic."
+question: "Quel produit convient ?"
+options:
+  - { id: a, text: "GKE Standard" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Compute Engine" }
+  - { id: d, text: "Bigtable" }
+explanation:
+  correct: "Cloud Run exécute des conteneurs en mode serverless, se met à l'échelle automatiquement et peut descendre à zéro instance lorsqu'il est inactif."
+  wrong:
+    a: "GKE Standard exécute des clusters dont vous payez les nœuds même lorsqu'ils sont inactifs."
+    c: "Les VM tournent et coûtent de l'argent même à l'arrêt de l'activité."
+    d: "Bigtable est une base de données."

@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: fr
+scenario: "Les administrateurs ont besoin des droits Propriétaire sur les abonnements de production uniquement lorsqu'ils sont approuvés, pendant quatre heures au maximum, avec une piste d'audit."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Des attributions permanentes du rôle Propriétaire" }
+  - { id: b, text: "Microsoft Entra Privileged Identity Management avec activation éligible, limitée dans le temps et soumise à approbation" }
+  - { id: c, text: "Un compte administrateur partagé" }
+  - { id: d, text: "Des verrous de ressources" }
+explanation:
+  correct: "PIM fournit une activation des rôles juste à temps, soumise à approbation, limitée dans le temps et auditée."
+  wrong:
+    a: "Accès permanent, sans approbation."
+    c: "Aucune responsabilité individuelle."
+    d: "Ils empêchent les modifications, ils n'accordent pas d'accès."

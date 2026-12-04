@@ -1,0 +1,16 @@
+id: cissp-q-0131
+exam: isc2-cissp
+lang: zh-hans
+scenario: "业务影响分析发现，在造成严重损害之前，订单系统最多只能停机 8 小时。而按照当前的备份设计，恢复需要 12 小时。"
+question: "这一发现意味着什么？"
+options:
+  - { id: a, text: "恢复时间超过了最大可容忍停机时间，因此恢复策略必须改变" }
+  - { id: b, text: "必须将 RPO 提高到 12 小时" }
+  - { id: c, text: "应将 MTD 提高到与还原时间相同" }
+  - { id: d, text: "什么都不意味着，因为 RTO 总是长于 MTD" }
+explanation:
+  correct: "RTO 必须落在 MTD 之内。对于 MTD 为 8 小时的系统，需要 12 小时的还原意味着公司需要更快的恢复方案。"
+  wrong:
+    b: "RPO 关乎数据丢失，而非还原时间。"
+    c: "MTD 来自业务损害，而非 IT 能力。"
+    d: "RTO 必须短于 MTD。"

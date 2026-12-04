@@ -1,0 +1,16 @@
+id: cc-q-0078
+exam: isc2-cc
+lang: es
+scenario: "Un sitio de recuperación tiene energía, refrigeración y enlaces de red, pero no tiene servidores ni datos cargados."
+question: "¿Qué tipo de sitio es?"
+options:
+  - { id: a, text: "Sitio caliente" }
+  - { id: b, text: "Sitio tibio" }
+  - { id: c, text: "Sitio frío" }
+  - { id: d, text: "Sitio espejo" }
+explanation:
+  correct: "Un sitio frío ofrece solo espacio y servicios básicos."
+  wrong:
+    a: "Estaría listo para operar."
+    b: "Tendría equipos instalados."
+    d: "Estaría completamente duplicado."

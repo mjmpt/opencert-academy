@@ -1,0 +1,31 @@
+id: az900-q-0157
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants every environment built from reviewed files in git instead of portal clicks."
+question: "What practice is this?"
+options:
+  - { id: a, text: "Infrastructure as code" }
+  - { id: b, text: "Shared responsibility" }
+  - { id: c, text: "Serverless" }
+  - { id: d, text: "Defense in depth" }
+answer: [a]
+explanation:
+  correct: "Infrastructure as code defines infrastructure in files that tools deploy."
+  wrong:
+    b: "About provider and customer duties."
+    c: "A compute model."
+    d: "A security model."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: "What are ARM templates? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["infrastructure as code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

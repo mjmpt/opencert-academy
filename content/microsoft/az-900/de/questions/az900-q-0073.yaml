@@ -1,0 +1,16 @@
+id: az900-q-0073
+exam: az-900
+lang: de
+scenario: "Ein Entwickler schreibt Code, der jedes Mal, wenn eine Datei im Speicher abgelegt wird, Bilder skaliert, und möchte keine Server verwalten."
+question: "Welches Compute-Modell passt dazu?"
+options:
+  - { id: a, text: "Serverless, wie zum Beispiel Azure Functions" }
+  - { id: b, text: "Ein dedizierter physischer Server" }
+  - { id: c, text: "Eine Verfügbarkeitsgruppe (Availability Set) von VMs" }
+  - { id: d, text: "Ein Private-Cloud-Cluster" }
+explanation:
+  correct: "Serverless führt Code bei Ereignissen ohne Serververwaltung aus und wird nach Ausführungen abgerechnet."
+  wrong:
+    b: "Muss bei Inaktivität verwaltet und bezahlt werden."
+    c: "Weiterhin VMs, die verwaltet werden müssen."
+    d: "Komplex und serverbasiert."

@@ -1,0 +1,16 @@
+id: cissp-q-0140
+exam: isc2-cissp
+lang: es
+scenario: "El responsable de una unidad de negocio decide quién puede acceder a los datos de ventas y cómo se clasifican. El equipo de TI gestiona las copias de seguridad y los controles de acceso."
+question: "¿Qué funciones tienen?"
+options:
+  - { id: a, text: "Los dos son custodios de los datos" }
+  - { id: b, text: "El equipo de TI es el propietario de los datos" }
+  - { id: c, text: "El responsable de la unidad es el encargado del tratamiento" }
+  - { id: d, text: "El responsable de la unidad es el propietario de los datos; TI es el custodio" }
+explanation:
+  correct: "El propietario rinde cuentas y fija las reglas de clasificación y de acceso. El custodio implementa y mantiene los controles día a día."
+  wrong:
+    a: "El responsable decide; TI ejecuta."
+    b: "TI no fija la clasificación."
+    c: "En la ley de privacidad, el encargado actúa por cuenta del responsable."

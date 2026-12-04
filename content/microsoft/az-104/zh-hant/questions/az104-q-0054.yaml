@@ -1,0 +1,16 @@
+id: az104-q-0054
+exam: az-104
+lang: zh-hant
+scenario: "輻射網路 A 與輻射網路 B 各自與中樞 VNet 對等互連。輻射網路 A 中的 VM 無法連到輻射網路 B 中的 VM。"
+question: "為什麼？"
+options:
+  - { id: a, text: "對等互連不具傳遞性" }
+  - { id: b, text: "對等互連需要公用 IP" }
+  - { id: c, text: "輻射網路必須位於不同區域" }
+  - { id: d, text: "NSG 預設會封鎖所有對等互連流量" }
+explanation:
+  correct: "輻射網路之間的流量需要直接對等互連，或經由中樞的網路設備進行路由。"
+  wrong:
+    b: "對等互連使用的是私人 IP。"
+    c: "這不是必要條件。"
+    d: "AllowVnetInBound 已經包含對等互連的 VNet。"

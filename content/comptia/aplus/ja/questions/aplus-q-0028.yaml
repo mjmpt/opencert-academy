@@ -1,0 +1,16 @@
+id: aplus-q-0028
+exam: aplus
+lang: ja
+scenario: "会社の新しいドメインから送信されたメールが、受信者の迷惑メールフォルダーに入ってしまいます。"
+question: "どの DNS レコードを追加すべきですか。"
+options:
+  - { id: a, text: "www 用の CNAME" }
+  - { id: b, text: "AAAA" }
+  - { id: c, text: "Web サーバー用の PTR" }
+  - { id: d, text: "SPF、DKIM、DMARC 用の TXT レコード" }
+explanation:
+  correct: "TXT レコード内の SPF、DKIM、DMARC により、受信側がそのドメインからのメールを信頼しやすくなります。"
+  wrong:
+    a: "Web サイトのエイリアスです。"
+    b: "IPv6 アドレス用です。"
+    c: "1 台のホストの逆引き参照用です。"

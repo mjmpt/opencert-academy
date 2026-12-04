@@ -1,0 +1,16 @@
+id: saa-q-0068
+exam: saa-c03
+lang: es
+scenario: "Los analistas quieren ejecutar SQL directamente sobre archivos CSV y Parquet de S3 sin cargarlos en una base de datos."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "DynamoDB" }
+  - { id: c, text: "EFS" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "Athena consulta datos de S3 con SQL y cobra por los datos escaneados."
+  wrong:
+    a: "Requiere cargar los datos."
+    b: "Es NoSQL."
+    c: "Es un sistema de archivos."

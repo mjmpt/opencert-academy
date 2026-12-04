@@ -1,0 +1,31 @@
+id: sp8-q-0069
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team moves an application from VMs to a serverless platform run by a cloud provider."
+question: "Which security responsibility does the customer still hold?"
+options:
+  - { id: a, text: "Patching the host operating system" }
+  - { id: b, text: "Physical security of the datacenter" }
+  - { id: c, text: "Function permissions, code and data access" }
+  - { id: d, text: "Hypervisor updates" }
+answer: [c]
+explanation:
+  correct: "In serverless, the provider runs the platform, but the customer owns code, function permissions, identities and data."
+  wrong:
+    a: "The provider runs and patches the platform."
+    b: "The provider owns physical security."
+    d: "The provider manages the hypervisor."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-11-25
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

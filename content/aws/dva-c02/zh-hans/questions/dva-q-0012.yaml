@@ -1,0 +1,16 @@
+id: dva-q-0012
+exam: dva-c02
+lang: zh-hans
+scenario: "VPC 私有子网中的 Lambda 函数必须调用公共第三方 API 和 DynamoDB。对两者的调用都超时了。"
+question: "哪项更改能以最少的公共暴露来修复这两个调用？"
+options:
+  - { id: a, text: "为函数分配公有 IP" }
+  - { id: b, text: "将函数移至公有子网" }
+  - { id: c, text: "添加允许入站 443 的安全组规则" }
+  - { id: d, text: "为互联网流量添加通往 NAT 网关的路由以及 DynamoDB 网关终端节点" }
+explanation:
+  correct: "VPC 函数仅通过 NAT gateway 访问互联网；网关终端节点可保持 DynamoDB 流量私密并避免 NAT 费用。"
+  wrong:
+    a: "VPC 中的 Lambda 函数无法获取公有 IP。"
+    b: "公有子网中的 Lambda ENI 仍然没有公有 IP。"
+    c: "出站调用需要出站路径，而不是入站规则。"

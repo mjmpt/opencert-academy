@@ -1,0 +1,17 @@
+id: az900-q-0113
+exam: az-900
+lang: de
+scenario: "Ein Web-Frontend muss Bestellauftraege an einen Hintergrundarbeiter uebergeben, ohne darauf zu warten."
+question: "Welcher Speicherdienst passt?"
+options:
+  - { id: a, text: "Azure Disks" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Blobs der Archivstufe" }
+answer: [c]
+explanation:
+  correct: "Queue Storage speichert Nachrichten, damit Komponenten asynchron arbeiten koennen."
+  wrong:
+    a: "Blockspeicher fuer VMs."
+    b: "Dateifreigaben."
+    d: "Offlinespeicher."

@@ -1,0 +1,16 @@
+id: cissp-q-0037
+exam: isc2-cissp
+lang: zh-hans
+scenario: "支付服务无法连接到其授权服务器时，会放行所有交易。"
+question: "违反了哪一原则？"
+options:
+  - { id: a, text: "安全失效" }
+  - { id: b, text: "最小权限" }
+  - { id: c, text: "职责分离" }
+  - { id: d, text: "保持简单" }
+explanation:
+  correct: "保护资产的系统在发生故障时应当拒绝访问，而不是允许访问。"
+  wrong:
+    b: "问题不在于权限。"
+    c: "没有将不同的职责合并在一起。"
+    d: "问题不在于是否简单。"

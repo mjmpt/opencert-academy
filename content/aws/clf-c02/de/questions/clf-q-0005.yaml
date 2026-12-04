@@ -1,0 +1,16 @@
+id: clf-q-0005
+exam: clf-c02
+lang: de
+scenario: "Ein Bestellsystem läuft auf einer einzigen Datenbankinstanz. Als diese letzten Monat ausfiel, war der Shop vier Stunden lang nicht erreichbar, bis jemand ein Backup wiederhergestellt hatte."
+question: "Welche Säule des Well-Architected Framework steht hier im Vordergrund, und welche Änderung legt sie nahe?"
+options:
+  - { id: a, text: "Sicherheit: Die Datenbank im Ruhezustand verschlüsseln" }
+  - { id: b, text: "Zuverlässigkeit: Eine Standby-Instanz in einer zweiten Availability Zone mit automatischem Failover betreiben" }
+  - { id: c, text: "Leistungseffizienz: Auf einen größeren Instanztyp wechseln" }
+  - { id: d, text: "Kostenoptimierung: Einen Savings Plan für die Datenbank kaufen" }
+explanation:
+  correct: "Die automatische Wiederherstellung nach einem Ausfall gehört zur Säule Zuverlässigkeit. Eine Multi-AZ-Standby-Instanz beseitigt den Single Point of Failure."
+  wrong:
+    a: "Verschlüsselung schützt Daten, hält den Shop aber bei einem Ausfall der Instanz nicht am Laufen."
+    c: "Eine größere Instanz ist weiterhin eine einzelne Instanz und fällt ebenso aus."
+    d: "Ein Savings Plan senkt den Preis, nicht die Ausfallzeit."

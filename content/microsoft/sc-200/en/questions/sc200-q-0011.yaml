@@ -1,0 +1,31 @@
+id: sc200-q-0011
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Compliance requires keeping firewall logs for seven years, but analysts query only the last 90 days, and analytics tier cost is too high."
+question: "What is the most cost-effective approach?"
+options:
+  - { id: a, text: "Keep 90 days in the analytics tier and the full retention in the data lake tier" }
+  - { id: b, text: "Keep seven years in the analytics tier" }
+  - { id: c, text: "Drop firewall logs after 90 days" }
+  - { id: d, text: "Export logs to a workbook" }
+answer: [a]
+explanation:
+  correct: "The Sentinel data lake tier stores data cheaply for long retention (up to 12 years) while the analytics tier holds recent data for detections."
+  wrong:
+    b: "Highest cost."
+    c: "Fails compliance."
+    d: "Workbooks do not store data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-lake-overview
+    title: "Microsoft Sentinel data lake overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["data lake", "12 years", "analytics tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

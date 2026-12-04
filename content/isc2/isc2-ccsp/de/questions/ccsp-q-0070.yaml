@@ -1,0 +1,16 @@
+id: ccsp-q-0070
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Discovery-Scan hat alle Produktionsdatenbanken abgedeckt und keine ungeschützten personenbezogenen Daten an unerwarteten Orten gefunden."
+question: "Welcher Speicherort wird bei solchen Scans am häufigsten übersehen?"
+options:
+  - { id: a, text: "Die bereits gescannten Produktionstabellen" }
+  - { id: b, text: "Das Quellcode-Repository der Anwendung" }
+  - { id: c, text: "Datenbank-Snapshots, Backups und exportierte Kopien" }
+  - { id: d, text: "Die Konfiguration des Load Balancers" }
+explanation:
+  correct: "Snapshots, Backups und Exporte enthalten dieselben Daten und werden beim Discovery-Geltungsbereich leicht vergessen."
+  wrong:
+    a: "Diese wurden bereits abgedeckt."
+    b: "Möglich, aber ein geringeres Risiko für Massendaten."
+    d: "Enthält keine Kundendaten."

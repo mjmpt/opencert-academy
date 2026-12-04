@@ -1,0 +1,31 @@
+id: sc200-q-0048
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An attacker used a stolen app token to call Microsoft Graph and read many users' mail. The analyst needs a record of each Graph API request."
+question: "What should be enabled and queried?"
+options:
+  - { id: a, text: "Sentinel workbooks" }
+  - { id: b, text: "Microsoft Graph activity logs sent through diagnostic settings to a Log Analytics workspace" }
+  - { id: c, text: "Windows Event Forwarding" }
+  - { id: d, text: "Audit (Standard) only" }
+answer: [b]
+explanation:
+  correct: "Graph activity logs record HTTP requests to Microsoft Graph and are exported with Entra diagnostic settings."
+  wrong:
+    a: "Do not record requests."
+    c: "Collects Windows events."
+    d: "Does not record every Graph API request."
+sources:
+  - url: https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview
+    title: "Microsoft Graph activity logs (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["microsoft graph activity logs", "diagnostic settings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

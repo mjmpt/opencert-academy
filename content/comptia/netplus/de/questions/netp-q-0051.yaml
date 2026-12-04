@@ -1,0 +1,16 @@
+id: netp-q-0051
+exam: netplus
+lang: de
+scenario: "Das WLAN für Mitarbeitende muss jedem Benutzer individuelle Zugangsdaten geben, die gegen ein Verzeichnis geprüft werden, ohne ein gemeinsames Passwort."
+question: "Welcher Sicherheitsmodus passt?"
+options:
+  - { id: a, text: "WPA2-Personal" }
+  - { id: b, text: "Offen mit Captive Portal" }
+  - { id: c, text: "WEP" }
+  - { id: d, text: "WPA3-Enterprise (802.1X mit RADIUS)" }
+explanation:
+  correct: "Der Enterprise-Modus verwendet 802.1X, sodass sich jeder Benutzer oder jedes Gerät einzeln authentifiziert."
+  wrong:
+    a: "Gemeinsamer Schlüssel."
+    b: "Für sich genommen keine Verschlüsselung."
+    c: "Unsicher und gebrochen."

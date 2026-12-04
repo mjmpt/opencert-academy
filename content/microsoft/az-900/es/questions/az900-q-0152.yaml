@@ -1,0 +1,16 @@
+id: az900-q-0152
+exam: az-900
+lang: es
+scenario: "Un administrador crea una VM en el portal y después la cambia con Azure PowerShell."
+question: "¿Por qué funciona esto?"
+options:
+  - { id: a, text: "El portal exporta un script automáticamente" }
+  - { id: b, text: "PowerShell copia la VM" }
+  - { id: c, text: "Ambas herramientas envían las solicitudes a través de Azure Resource Manager" }
+  - { id: d, text: "Las VMs creadas en el portal son de solo lectura en otros lugares" }
+explanation:
+  correct: "Todas las herramientas usan la misma capa de administración de ARM, así que los resultados son coherentes entre ellas."
+  wrong:
+    a: "No es el motivo."
+    b: "No."
+    d: "Falso."

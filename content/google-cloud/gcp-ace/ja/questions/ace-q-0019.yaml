@@ -1,0 +1,16 @@
+id: ace-q-0019
+exam: gcp-ace
+lang: ja
+scenario: "3 つのリージョンにバックエンドがある Web アプリケーションに対し、1 つのグローバル IP アドレスで HTTPS 経由のアクセスを可能にする必要があります。"
+question: "どのロード バランサーが適していますか。"
+options:
+  - { id: a, text: "リージョン内部パススルー ネットワーク ロード バランサー" }
+  - { id: b, text: "グローバル外部 Application Load Balancer" }
+  - { id: c, text: "Cloud NAT" }
+  - { id: d, text: "リージョン外部パススルー ネットワーク ロード バランサー" }
+explanation:
+  correct: "グローバル外部 Application Load Balancer は単一のエニーキャスト IP を使用し、HTTPS トラフィックを複数リージョンのバックエンドへルーティングします。"
+  wrong:
+    a: "内部向けかつリージョナルです。"
+    c: "ロード バランサーではありません。"
+    d: "リージョナル専用です。"

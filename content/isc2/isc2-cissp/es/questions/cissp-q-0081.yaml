@@ -1,0 +1,16 @@
+id: cissp-q-0081
+exam: isc2-cissp
+lang: es
+scenario: "Un hallazgo crítico no puede corregirse hasta el próximo trimestre por una dependencia con un proveedor."
+question: "¿Cuál es el MEJOR tratamiento?"
+options:
+  - { id: a, text: "Ocultarlo del informe" }
+  - { id: b, text: "Una excepción formal con controles compensatorios, aceptación del propietario del riesgo y fecha de caducidad" }
+  - { id: c, text: "Marcarlo como corregido" }
+  - { id: d, text: "Dejar que decida el evaluador" }
+explanation:
+  correct: "Las excepciones necesitan el riesgo documentado, controles compensatorios, aceptación del propietario y fechas de revisión."
+  wrong:
+    a: "Es poco ético y peligroso."
+    c: "Es un informe falso."
+    d: "No es su autoridad."

@@ -1,0 +1,16 @@
+id: a85-q-0002
+exam: hpe6-a85
+lang: es
+scenario: "Durante el análisis, los tickets del servicio de ayuda muestran quejas repetidas de Wi-Fi en dos aulas magnas."
+question: "¿Cómo debe usarse esta información?"
+options:
+  - { id: a, text: "Ignorarla hasta instalar la red nueva" }
+  - { id: b, text: "Sustituir de inmediato todos los AP por el mismo modelo" }
+  - { id: c, text: "Desactivar la banda de 2,4 GHz en todas partes" }
+  - { id: d, text: "Priorizar un estudio inalámbrico de esas aulas y registrar los hallazgos como requisitos" }
+explanation:
+  correct: "Los problemas con ubicación indican dónde hacer el estudio y se convierten en requisitos de diseño."
+  wrong:
+    a: "Indica dónde centrarse."
+    b: "El análisis va antes del diseño."
+    c: "Es un cambio prematuro."

@@ -1,0 +1,16 @@
+id: ai901-q-0036
+exam: ai-901
+lang: de
+scenario: "Benutzer melden Fehler eines KI-Systems, aber niemand weiß, welches Team sie beheben soll."
+question: "Welches Prinzip fehlt in der Praxis?"
+options:
+  - { id: a, text: "Inklusivität" }
+  - { id: b, text: "Transparenz" }
+  - { id: c, text: "Fairness" }
+  - { id: d, text: "Verantwortlichkeit" }
+explanation:
+  correct: "Verantwortlichkeit erfordert benannte Zuständige, Governance und geregelte Vorfallsbehandlung."
+  wrong:
+    a: "Nutzbarkeit für alle."
+    b: "Verständnis des Systems."
+    c: "Gleichbehandlung."

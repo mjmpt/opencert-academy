@@ -1,0 +1,31 @@
+id: az900-q-0063
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manager asks for a one-line definition of cloud computing for a board slide."
+question: "Which definition is most accurate?"
+options:
+  - { id: a, text: "Hosting servers in a rented colocation rack" }
+  - { id: b, text: "Any software sold as a yearly licence" }
+  - { id: c, text: "Delivering computing services such as servers, storage, databases and networking over the internet, paid for as used" }
+  - { id: d, text: "Running virtual machines on your own hypervisor" }
+answer: [c]
+explanation:
+  correct: "Cloud computing is the delivery of computing services over the internet, usually with consumption-based pricing."
+  wrong:
+    a: "The customer still buys and runs the hardware."
+    b: "Licensing model, not delivery of computing."
+    d: "That is on-premises virtualization."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
+    title: "Describe cloud computing (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["consumption-based model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

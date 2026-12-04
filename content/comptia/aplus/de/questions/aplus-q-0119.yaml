@@ -1,0 +1,16 @@
+id: aplus-q-0119
+exam: aplus
+lang: de
+scenario: "Ein Benutzer meldet sich mit einem Kennwort an und genehmigt anschließend eine Aufforderung in einer Authenticator-App."
+question: "Welche Authentifizierungsfaktoren werden verwendet?"
+options:
+  - { id: a, text: "Nur Etwas, das Sie wissen" }
+  - { id: b, text: "Etwas, das Sie sind, und Ein Ort, an dem Sie sich befinden" }
+  - { id: c, text: "Nur Etwas, das Sie haben" }
+  - { id: d, text: "Etwas, das Sie wissen, und Etwas, das Sie haben" }
+explanation:
+  correct: "Kennwort (Wissen) plus Authenticator-Gerät (Besitz) ergibt eine Mehrfaktor-Authentifizierung (MFA)."
+  wrong:
+    a: "Es werden zwei verschiedene Faktorentypen genutzt."
+    b: "Keine Biometrie oder Standorterfassung."
+    c: "Das Kennwort wird ebenfalls verwendet."

@@ -1,0 +1,31 @@
+id: pca-q-0013
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Connected cars send 200,000 telemetry writes per second, read by vehicle and time range."
+question: "Which database fits best?"
+options:
+  - { id: a, text: "Cloud SQL" }
+  - { id: b, text: "Firestore" }
+  - { id: c, text: "BigQuery only" }
+  - { id: d, text: "Bigtable" }
+answer: [d]
+explanation:
+  correct: "Bigtable handles very high throughput key and range access, suited to time series."
+  wrong:
+    a: "Not built for this write throughput."
+    b: "Document app database, not massive time series."
+    c: "Analytics, not low-latency key reads."
+sources:
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview"
+    checked: 2026-11-24
+    expect: ["bigtable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

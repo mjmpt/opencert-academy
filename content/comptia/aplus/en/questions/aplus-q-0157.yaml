@@ -1,0 +1,31 @@
+id: aplus-q-0157
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phone used 8 GB of mobile data in a week. A flashlight app shows most of it and has SMS permissions."
+question: "What should be done?"
+options:
+  - { id: a, text: "Buy a larger data plan" }
+  - { id: b, text: "Turn off Wi-Fi" }
+  - { id: c, text: "Leave the app installed" }
+  - { id: d, text: "Uninstall the app, review permissions, scan and change account passwords" }
+answer: [d]
+explanation:
+  correct: "High data use and odd permissions suggest a malicious app."
+  wrong:
+    a: "Ignores the risk."
+    b: "Unrelated."
+    c: "Risky."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices"
+    checked: 2026-11-24
+    expect: ["mobile devices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

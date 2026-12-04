@@ -1,0 +1,31 @@
+id: cysa-q-0028
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CVSS vector shows AV:N, PR:N and UI:N for a flaw in a public web server."
+question: "What do these base metrics tell the analyst?"
+options:
+  - { id: a, text: "The flaw needs physical access, high privileges and user help" }
+  - { id: b, text: "The flaw affects only availability" }
+  - { id: c, text: "The vendor has released an exploit" }
+  - { id: d, text: "It can be attacked over the network, with no privileges and no user interaction" }
+answer: [d]
+explanation:
+  correct: "Attack Vector Network, Privileges Required None and User Interaction None describe the easiest attack conditions, which raise the score and urgency for exposed systems."
+  wrong:
+    a: "These values mean the opposite."
+    b: "These metrics do not describe impact."
+    c: "Exploit maturity is a threat metric, not these."
+sources:
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-11-23
+    expect: ["common vulnerability scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

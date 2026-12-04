@@ -1,0 +1,16 @@
+id: ace-q-0015
+exam: gcp-ace
+lang: pt-br
+scenario: "Analistas precisam de um data warehouse serverless para rodar SQL sobre terabytes de dados de vendas."
+question: "Qual produto se encaixa?"
+options:
+  - { id: a, text: "Firestore" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "BigQuery" }
+explanation:
+  correct: "O BigQuery é um data warehouse analítico serverless consultado com SQL."
+  wrong:
+    a: "É um banco de documentos para aplicativos."
+    b: "Não foi feito para análises na escala de terabytes."
+    c: "É NoSQL, não um data warehouse SQL."

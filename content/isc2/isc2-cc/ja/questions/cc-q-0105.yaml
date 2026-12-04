@@ -1,0 +1,16 @@
+id: cc-q-0105
+exam: isc2-cc
+lang: ja
+scenario: "ある企業が、インターネットと内部LANの間の独立したネットワークに公開Webサーバーを配置しています。"
+question: "このセグメントは何と呼ばれますか。"
+options:
+  - { id: a, text: "DMZ (非武装地帯 / スクリーンドサブネット)" }
+  - { id: b, text: "VLANトランク" }
+  - { id: c, text: "エアギャップ" }
+  - { id: d, text: "ハニーネット" }
+explanation:
+  correct: "DMZは外部公開サービスをホストし、内部ネットワークから分離します。"
+  wrong:
+    b: "スイッチ間のリンクです。"
+    c: "完全に切断された状態です。"
+    d: "おとりネットワークです。"

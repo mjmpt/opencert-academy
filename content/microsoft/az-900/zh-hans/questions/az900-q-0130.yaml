@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: zh-hans
+scenario: "某购物应用希望客户在品牌页面上使用电子邮件或社交账号进行注册。"
+question: "哪项功能符合要求？"
+options:
+  - { id: a, text: "面向客户的外部标识 (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "管理组" }
+explanation:
+  correct: "面向客户的 External ID 提供了面向客户的注册和登录功能。"
+  wrong:
+    b: "用于旧版域功能。"
+    c: "用于资源访问。"
+    d: "用于订阅组织。"

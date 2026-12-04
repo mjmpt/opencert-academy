@@ -1,0 +1,31 @@
+id: pca-q-0055
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to reduce its payment card compliance scope."
+question: "What should the design do?"
+options:
+  - { id: a, text: "Store full card numbers in Cloud SQL with CMEK" }
+  - { id: b, text: "Use the payment provider's hosted fields or tokenization so card numbers never enter its systems" }
+  - { id: c, text: "Log card numbers for debugging" }
+  - { id: d, text: "Store cards in BigQuery" }
+answer: [b]
+explanation:
+  correct: "Keeping card data out of your systems minimizes PCI DSS scope."
+  wrong:
+    a: "Still in scope."
+    c: "Expands scope and risk."
+    d: "In scope."
+sources:
+  - url: https://cloud.google.com/security/compliance
+    title: "Google Cloud compliance resource center"
+    checked: 2026-11-24
+    expect: ["compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

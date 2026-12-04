@@ -1,0 +1,16 @@
+id: netp-q-0036
+exam: netplus
+lang: ja
+scenario: "分散した従業員向けに、クラウドで提供されるセキュリティ (セキュア Web ゲートウェイ、ZTNA、CASB) と WAN 最適化を組み合わせる必要があります。"
+question: "これを表すモデルはどれですか。"
+options:
+  - { id: a, text: "3 層アーキテクチャ" }
+  - { id: b, text: "NAT" }
+  - { id: c, text: "VLAN トランキング" }
+  - { id: d, text: "SASE (Secure Access Service Edge)" }
+explanation:
+  correct: "SASE は、ネットワーキング機能とセキュリティ機能を組み合わせ、ユーザーに近いクラウドから提供します。"
+  wrong:
+    a: "キャンパスネットワークの設計です。"
+    b: "アドレス変換です。"
+    c: "レイヤ 2 のタグ付けです。"

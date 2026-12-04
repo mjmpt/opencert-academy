@@ -1,0 +1,16 @@
+id: sc900-q-0040
+exam: sc-900
+lang: es
+scenario: "Los contratos deben conservarse siete años desde su creación y luego eliminarse, y los consentimientos firmados no deben poder editarse."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Etiquetas de confidencialidad para ambos" }
+  - { id: b, text: "Directivas de DLP para ambos" }
+  - { id: c, text: "Eliminar los contratos a mano cada año" }
+  - { id: d, text: "Etiquetas de retención de siete años para los contratos y una etiqueta que declara los consentimientos como registros" }
+explanation:
+  correct: "Las etiquetas de retención controlan la conservación y la eliminación por elemento; declarar elementos como registros restringe la edición y el borrado."
+  wrong:
+    a: "Esas etiquetas protegen contenido; no gestionan la retención."
+    b: "La DLP impide compartir."
+    c: "Propenso a errores y sin garantías."

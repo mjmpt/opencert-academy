@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: fr
+scenario: "Le service financier souhaite recevoir un e-mail lorsque les dépenses mensuelles d'un abonnement atteignent 80 % du montant prévu."
+question: "Que faut-il créer ?"
+options:
+  - { id: a, text: "Un budget avec un seuil d'alerte dans Cost Management" }
+  - { id: b, text: "Une stratégie Azure Policy" }
+  - { id: c, text: "Un verrou de ressource" }
+  - { id: d, text: "Une règle NSG" }
+explanation:
+  correct: "Les budgets dans Cost Management envoient des alertes lorsque les seuils réels ou prévus sont atteints."
+  wrong:
+    b: "Les stratégies contrôlent la configuration des ressources."
+    c: "Empêche les modifications."
+    d: "Filtrage réseau."

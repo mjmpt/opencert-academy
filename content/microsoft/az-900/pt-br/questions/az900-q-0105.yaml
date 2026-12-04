@@ -1,0 +1,16 @@
+id: az900-q-0105
+exam: az-900
+lang: pt-br
+scenario: "Uma camada web precisa acrescentar VMs automaticamente quando a CPU está alta e removê-las quando cai, usando VMs idênticas."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Um conjunto de disponibilidade" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Uma única VM maior" }
+explanation:
+  correct: "Os scale sets gerenciam um grupo de VMs idênticas, com balanceamento de carga, que escalam automaticamente."
+  wrong:
+    a: "Distribui as VMs, mas não faz autoscale."
+    c: "Desktops para usuários."
+    d: "Não há escala horizontal."

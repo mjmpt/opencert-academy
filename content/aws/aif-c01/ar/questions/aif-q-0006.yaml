@@ -1,0 +1,17 @@
+id: aif-q-0006
+exam: aif-c01
+lang: ar
+scenario: "تريد شركة عقارات تقدير سعر بيع المنازل بناءً على المساحة والموقع والعمر."
+question: "ما هي تقنية التعلم الآلي المناسبة؟"
+options:
+  - { id: a, text: "الانحدار (Regression)" }
+  - { id: b, text: "التصنيف (Classification)" }
+  - { id: c, text: "التجميع (Clustering)" }
+  - { id: d, text: "تقليل الأبعاد (Dimensionality reduction)" }
+answer: [a]
+explanation:
+  correct: "التنبؤ بقيمة رقمية مستمرة هو الانحدار (Regression)."
+  wrong:
+    b: "يتنبأ التصنيف بالفئات وليس برقم مستمر."
+    c: "يقوم التجميع بتجميع البيانات غير المصنفة."
+    d: "هذا يقلل الميزات؛ ولا يتنبأ بالأسعار."

@@ -1,0 +1,16 @@
+id: az900-q-0084
+exam: az-900
+lang: de
+scenario: "Entwickler möchten Webcode bereitstellen, ohne Betriebssystem-Updates oder Webserver-Software verwalten zu müssen."
+question: "Welcher Diensttyp passt dazu?"
+options:
+  - { id: a, text: "PaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "On-premises" }
+  - { id: d, text: "SaaS" }
+explanation:
+  correct: "PaaS stellt eine verwaltete Plattform bereit, auf der Sie Code bereitstellen und der Anbieter das Betriebssystem sowie die Middleware betreibt."
+  wrong:
+    b: "Sie würden das Betriebssystem selbst verwalten."
+    c: "Sie würden alles selbst verwalten."
+    d: "Eine fertige App, keine Plattform für Ihren eigenen Code."

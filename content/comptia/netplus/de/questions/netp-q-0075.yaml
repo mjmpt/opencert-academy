@@ -1,0 +1,16 @@
+id: netp-q-0075
+exam: netplus
+lang: de
+scenario: "IPv6-Hosts sollen ihre eigenen Adressen aus dem Präfix des Routers bilden und DNS-Server von einem Server erhalten."
+question: "Um welche Methode handelt es sich?"
+options:
+  - { id: a, text: "Nur Stateful DHCPv6" }
+  - { id: b, text: "SLAAC mit Stateless DHCPv6" }
+  - { id: c, text: "APIPA" }
+  - { id: d, text: "Statische Adressierung" }
+explanation:
+  correct: "SLAAC bildet die Adresse aus Router Advertisements; Stateless DHCPv6 liefert Optionen wie DNS."
+  wrong:
+    a: "Der Server weist Adressen zu."
+    c: "IPv4 Link-Local."
+    d: "Manuell."

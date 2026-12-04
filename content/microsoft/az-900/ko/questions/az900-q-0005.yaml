@@ -1,0 +1,16 @@
+id: az900-q-0005
+exam: az-900
+lang: ko
+scenario: "보험 회사가 무작위 시간에 하루에 수백 번 스캔된 청구 양식을 받습니다. 각 업로드 작업은 청구 번호를 추출하는 짧은 스크립트를 트리거해야 합니다. 팀은 유휴 상태로 대기하는 서버 비용을 지불하고 싶지 않습니다."
+question: "스크립트를 실행해야 하는 Azure 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "하루 종일 실행되는 가상 머신" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: "Azure Functions는 서버리스 컴퓨팅 서비스입니다. 새 Blob과 같은 이벤트에 응답하여 코드가 실행되며, 종량제 요금제에서는 유휴 서버가 아닌 실행 횟수에 따라 비용을 지불합니다."
+  wrong:
+    b: "하루 종일 실행되는 가상 머신은 양식이 도착하지 않을 때도 컴퓨팅 비용이 청구됩니다."
+    c: "확장 집합은 가상 머신을 추가 및 제거하지만, 여전히 비용을 지불하고 관리해야 하는 가상 머신이 최소 하나 이상 존재합니다."
+    d: "ExpressRoute는 코드를 실행하는 곳이 아니라 전용 네트워크 연결입니다."

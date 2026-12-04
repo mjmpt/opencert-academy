@@ -1,0 +1,16 @@
+id: saa-q-0062
+exam: saa-c03
+lang: zh-hans
+scenario: "一个高性能计算（HPC）作业要求实例之间的网络延迟尽可能低。"
+question: "哪种置放策略最合适？"
+options:
+  - { id: a, text: "分散置放（Spread）" }
+  - { id: b, text: "分区置放（Partition）" }
+  - { id: c, text: "集群置放（Cluster）" }
+  - { id: d, text: "不使用置放组" }
+explanation:
+  correct: "集群置放组将实例紧密打包在同一个 AZ 中。"
+  wrong:
+    a: "将实例分散在不同的硬件上。"
+    b: "适用于大型分布式系统的跨分区分组。"
+    d: "无法提供延迟保障。"

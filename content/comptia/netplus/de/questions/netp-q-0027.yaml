@@ -1,0 +1,16 @@
+id: netp-q-0027
+exam: netplus
+lang: de
+scenario: "Der meiste Datenverkehr in einem Rechenzentrum fließt zwischen Servern und nicht ins Internet."
+question: "Wie wird dieses Verkehrsmuster genannt?"
+options:
+  - { id: a, text: "Nord-Süd" }
+  - { id: b, text: "Broadcast" }
+  - { id: c, text: "Multicast" }
+  - { id: d, text: "Ost-West" }
+explanation:
+  correct: "Ost-West-Datenverkehr fließt zwischen Systemen innerhalb des Rechenzentrums."
+  wrong:
+    a: "Datenverkehr in das Rechenzentrum hinein und aus ihm heraus."
+    b: "Eine Verkehrsart, keine Flussrichtung."
+    c: "Eine Verkehrsart."

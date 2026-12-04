@@ -1,0 +1,31 @@
+id: sp8-q-0101
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy server cannot receive a patch for six months. The owner wants to keep running it."
+question: "What is the correct response?"
+options:
+  - { id: a, text: "Mark the finding closed" }
+  - { id: b, text: "Apply compensating controls and record a time-limited exception signed by the owner" }
+  - { id: c, text: "Buy cyber insurance and ignore the finding" }
+  - { id: d, text: "Hide the server from the scanner" }
+answer: [b]
+explanation:
+  correct: "When patching is not possible, compensating controls plus a formal, time-limited exception manage the risk."
+  wrong:
+    a: "The flaw still exists."
+    c: "Insurance transfers cost but does not reduce exposure."
+    d: "Hiding findings removes visibility."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-25
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0049
+exam: az-104
+lang: es
+scenario: "Un usuario eliminó un archivo de una VM, y la VM tiene copias diarias con Azure Backup."
+question: "¿Cuál es la opción de restauración más rápida?"
+options:
+  - { id: a, text: "Reemplazar todos los discos" }
+  - { id: b, text: "Recuperación de archivos a nivel de archivo desde un punto de recuperación" }
+  - { id: c, text: "Conmutación por error de Site Recovery" }
+  - { id: d, text: "Crear una VM nueva" }
+explanation:
+  correct: "La recuperación de archivos monta un punto de recuperación para poder copiar de vuelta archivos individuales."
+  wrong:
+    a: "Sobrescribe todo."
+    c: "Es para desastres regionales."
+    d: "No es necesario para un solo archivo."

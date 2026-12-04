@@ -1,0 +1,16 @@
+id: clf-q-0076
+exam: clf-c02
+lang: es
+scenario: "Una instancia de EC2 usa almacenamiento de instancia para una caché y un volumen de EBS para su base de datos. La instancia se detiene por mantenimiento y después se vuelve a iniciar."
+question: "¿Qué ocurre con los datos?"
+options:
+  - { id: a, text: "Ambos conservan sus datos" }
+  - { id: b, text: "Ambos pierden sus datos" }
+  - { id: c, text: "Los datos de EBS permanecen; los datos del almacenamiento de instancia se pierden" }
+  - { id: d, text: "Los datos del almacenamiento de instancia se copian automáticamente a S3" }
+explanation:
+  correct: "El almacenamiento de instancia es temporal y está en el host. Los volúmenes de EBS conservan sus datos cuando la instancia se detiene."
+  wrong:
+    a: "Los datos del almacenamiento de instancia se pierden cuando la instancia se detiene."
+    b: "Los volúmenes de EBS persisten independientemente de la instancia."
+    d: "No se realiza ninguna copia automática."

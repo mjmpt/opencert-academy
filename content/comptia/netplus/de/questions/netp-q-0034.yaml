@@ -1,0 +1,16 @@
+id: netp-q-0034
+exam: netplus
+lang: de
+scenario: "Ein Techniker benötigt vier gleich große Subnetze aus 10.20.0.0/24."
+question: "Welches Präfix ergibt vier gleich große Subnetze?"
+options:
+  - { id: a, text: "/26" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/27" }
+  - { id: d, text: "/23" }
+explanation:
+  correct: "Das Ausleihen von zwei Bits aus einem /24 ergibt vier /26-Subnetze mit jeweils 64 Adressen."
+  wrong:
+    b: "Zwei Subnetze."
+    c: "Acht Subnetze."
+    d: "Größer als das ursprüngliche Netz."

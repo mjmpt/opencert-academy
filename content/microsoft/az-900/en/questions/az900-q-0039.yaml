@@ -1,0 +1,41 @@
+id: az900-q-0039
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A research lab renders 3D models overnight. The jobs save their progress often,
+  so they can stop and restart without losing work. The lab wants the lowest
+  possible compute price and does not mind if a VM is taken away at short notice.
+question: >
+  Which pricing option fits best?
+options:
+  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: b, text: "A three-year reservation" }
+  - { id: c, text: "Pay-as-you-go VMs with no discount" }
+  - { id: d, text: "Azure Hybrid Benefit" }
+answer: [a]
+explanation:
+  correct: >
+    Spot VMs use spare Azure capacity at a large discount. Azure can evict them
+    when it needs the capacity back, so they suit interruptible work such as batch
+    and rendering jobs that can restart.
+  wrong:
+    b: A reservation suits VMs that run all the time for years, not overnight jobs.
+    c: Pay-as-you-go works, but it costs more than spot for work that can be interrupted.
+    d: Azure Hybrid Benefit reuses existing Windows Server or SQL Server licenses. Nothing in the scenario mentions licenses.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms
+    title: Azure Spot Virtual Machines (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["evict", "interruption"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: pt-br
+scenario: "Os logs de recursos de um key vault não aparecem no Log Analytics."
+question: "O que está faltando?"
+options:
+  - { id: a, text: "Uma configuração de diagnóstico que envie os logs para o workspace" }
+  - { id: b, text: "Um grupo de ação" }
+  - { id: c, text: "Um orçamento" }
+  - { id: d, text: "Um slot de implantação" }
+explanation:
+  correct: "Os logs de recursos só são coletados depois que uma configuração de diagnóstico os direciona para um destino."
+  wrong:
+    b: "Servem apenas para notificações."
+    c: "Alertas de custo."
+    d: "Recurso do App Service."

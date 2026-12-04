@@ -1,0 +1,16 @@
+id: ccsp-q-0151
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一份 SLA 承诺在一个 30 天的月份内提供 99.9% 的月度可用性。"
+question: "该 SLA 每月大约允许多少停机时间？"
+options:
+  - { id: a, text: "约 4 分钟" }
+  - { id: b, text: "约 7 小时" }
+  - { id: c, text: "约 43 分钟" }
+  - { id: d, text: "约 3 天" }
+explanation:
+  correct: "30 天共 43,200 分钟，其中的 0.1% 约为 43 分钟。"
+  wrong:
+    a: "这更接近 99.99% 的可用性。"
+    b: "这更接近 99% 的可用性。"
+    d: "时间过长。"

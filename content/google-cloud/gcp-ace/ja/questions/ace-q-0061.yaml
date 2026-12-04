@@ -1,0 +1,16 @@
+id: ace-q-0061
+exam: gcp-ace
+lang: ja
+scenario: "VM の外部 IP は、VM を停止して再起動した後も同じでなければなりません。"
+question: "何をすべきですか。"
+options:
+  - { id: a, text: "エフェメラル IP を使う" }
+  - { id: b, text: "静的な外部 IP アドレスを予約し、割り当てる" }
+  - { id: c, text: "Cloud DNS のゾーンのみを作成する" }
+  - { id: d, text: "Cloud NAT を使う" }
+explanation:
+  correct: "静的な外部 IP は、解放されるまで保持されます。"
+  wrong:
+    a: "変わることがあります。"
+    c: "変わるのは名前であり、アドレスではありません。"
+    d: "送信のみの機能です。"

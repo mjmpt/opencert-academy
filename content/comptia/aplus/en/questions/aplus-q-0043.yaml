@@ -1,0 +1,31 @@
+id: aplus-q-0043
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A file server needs to survive two simultaneous drive failures."
+question: "Which RAID level fits?"
+options:
+  - { id: a, text: "RAID 6" }
+  - { id: b, text: "RAID 0" }
+  - { id: c, text: "RAID 1 with two drives" }
+  - { id: d, text: "RAID 5" }
+answer: [a]
+explanation:
+  correct: "RAID 6 uses double parity."
+  wrong:
+    b: "No redundancy."
+    c: "Survives one failure."
+    d: "Survives one failure."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview
+    title: "Storage Spaces overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["storage spaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

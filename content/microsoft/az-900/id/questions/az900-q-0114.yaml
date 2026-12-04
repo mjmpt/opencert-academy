@@ -1,0 +1,16 @@
+id: az900-q-0114
+exam: az-900
+lang: id
+scenario: "Data harus bertahan dari kegagalan satu datacenter di region primer, tanpa salinan di region lain."
+question: "Opsi redundansi manakah yang merupakan minimum yang memenuhi syarat ini?"
+options:
+  - { id: a, text: "Zone-redundant storage (ZRS)" }
+  - { id: b, text: "Locally redundant storage (LRS)" }
+  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: d, text: "Tanpa redundansi" }
+explanation:
+  correct: "ZRS menyimpan tiga salinan di berbagai availability zone dalam satu region."
+  wrong:
+    b: "Semua salinan berada di satu datacenter."
+    c: "Menambahkan region kedua, lebih dari yang dibutuhkan."
+    d: "Tidak ditawarkan."

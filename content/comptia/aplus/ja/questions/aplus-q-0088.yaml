@@ -1,0 +1,16 @@
+id: aplus-q-0088
+exam: aplus
+lang: ja
+scenario: "sfc /scannow が修復できない破損ファイルを報告しました。"
+question: "次に何を実行すべきですか。"
+options:
+  - { id: a, text: "chkdsk /f のみを実行する" }
+  - { id: b, text: "DISM /Online /Cleanup-Image /RestoreHealth を実行してから、再度 sfc を実行する" }
+  - { id: c, text: "format C: を実行する" }
+  - { id: d, text: "gpupdate /force を実行する" }
+explanation:
+  correct: "DISMは、sfc が参照するコンポーネントストアを修復します。"
+  wrong:
+    a: "コンポーネントストアではなくファイルシステムをチェックします。"
+    c: "データが破壊されます。"
+    d: "ポリシーを適用するコマンドです。"

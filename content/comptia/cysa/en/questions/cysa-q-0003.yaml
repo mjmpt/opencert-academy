@@ -1,0 +1,31 @@
+id: cysa-q-0003
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to stop trusting any device just because it is connected to the office network. Every request to an internal application should be authenticated and authorized based on user, device health and context."
+question: "Which approach describes this goal?"
+options:
+  - { id: a, text: "Defense in depth with a perimeter firewall" }
+  - { id: b, text: "Network access control at the switch port only" }
+  - { id: c, text: "A flat network with host-based firewalls" }
+  - { id: d, text: "Zero trust architecture" }
+answer: [d]
+explanation:
+  correct: "Zero trust removes implicit trust based on network location and checks each access request to each resource, as described in NIST SP 800-207."
+  wrong:
+    a: "A strong perimeter still trusts what is inside."
+    b: "That checks devices once at connection time, not every request."
+    c: "Host firewalls help but do not define per-request authorization."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-11-23
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

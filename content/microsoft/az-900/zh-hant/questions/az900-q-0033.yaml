@@ -1,0 +1,19 @@
+id: az900-q-0033
+exam: az-900
+lang: zh-hant
+scenario: >
+  某個團隊每季手動建置測試環境，且每個複本出來的結果都與生產環境有些許不同。他們希望在版本控制中保留的檔案中描述該環境，並每次都以相同方式進行部署。
+question: >
+  他們應該使用什麼？
+options:
+  - { id: a, text: "ARM 範本或 Bicep 檔案 (基礎設施即程式碼 infrastructure as code)" }
+  - { id: b, text: "資源鎖定" }
+  - { id: c, text: "Azure 建議 (Advisor) 建議事項" }
+  - { id: d, text: "每個資源上的標籤" }
+explanation:
+  correct: >
+    ARM 範本與 Bicep 在檔案中宣告您想要的資源。Azure Resource Manager 會以一致且可重複的方式部署它們。
+  wrong:
+    b: 鎖定停止刪除或變更。它們不建置環境。
+    c: Advisor 建議對現有資源進行改進; 它不部署任何東西。
+    d: 標籤為成本與組織標示資源。它們不描述或部署基礎設施。

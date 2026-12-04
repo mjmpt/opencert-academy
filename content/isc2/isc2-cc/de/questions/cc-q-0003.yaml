@@ -1,0 +1,16 @@
+id: cc-q-0003
+exam: isc2-cc
+lang: de
+scenario: "Eine Führungskraft genehmigt eine hohe Rückerstattung im Finanzsystem und behauptet später, sie habe dies nie getan. Das System verwendet geteilte Konten und führt keine benutzerbezogenen Protokolle."
+question: "Welche Sicherheitseigenschaft fehlt, die diesen Streit klären würde?"
+options:
+  - { id: a, text: "Nichtabstreitbarkeit" }
+  - { id: b, text: "Verfügbarkeit" }
+  - { id: c, text: "Vertraulichkeit" }
+  - { id: d, text: "Datenschutz" }
+explanation:
+  correct: "Nichtabstreitbarkeit bedeutet, dass eine Person eine ausgeführte Aktion nicht glaubhaft abstreiten kann. Dafür sind eine individuelle Authentifizierung und unveränderbare Aufzeichnungen erforderlich."
+  wrong:
+    b: "Das System war verfügbar; das Problem ist der Nachweis, wer gehandelt hat."
+    c: "Es wurden keine Daten offengelegt."
+    d: "Datenschutz betrifft die Verwendung personenbezogener Daten, nicht den Nachweis von Aktionen."

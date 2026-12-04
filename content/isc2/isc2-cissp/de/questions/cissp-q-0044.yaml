@@ -1,0 +1,16 @@
+id: cissp-q-0044
+exam: isc2-cissp
+lang: de
+scenario: "Ein Zahlungsabwickler muss Tausende von Schlüsseln pro Sekunde erzeugen und verwenden, und Schlüssel dürfen niemals im Klartext außerhalb geschützter Hardware existieren."
+question: "Was sollte eingesetzt werden?"
+options:
+  - { id: a, text: "In einer Konfigurationsdatei gespeicherte Schlüssel" }
+  - { id: b, text: "Lediglich ein TPM in jedem Server" }
+  - { id: c, text: "Ein Passwortmanager" }
+  - { id: d, text: "Hardware-Sicherheitsmodule (HSMs)" }
+explanation:
+  correct: "HSMs erzeugen, speichern und verwenden Schlüssel in manipulationssicherer Hardware bei hohem Durchsatz."
+  wrong:
+    a: "Im Klartext offengelegt."
+    b: "TPMs sind nicht für gemeinsam genutzte Schlüsseloperationen mit hohem Durchsatz ausgelegt."
+    c: "Nicht für kryptografische Operationen in großem Maßstab konzipiert."

@@ -1,0 +1,126 @@
+# CompTIA A+ (V15), Core 1 (220-1201) and Core 2 (220-1202). Facts read on the CompTIA Core 1 and Core 2
+# V15 pages on 2026-11-23. Domain names and weights come from those pages. The objectives PDF is behind a
+# login form, so numbered objective titles are `to confirm` against the PDF. Titles only; no bullets copied.
+checked: 2026-11-23
+
+exams:
+  - id: aplus
+    vendor: CompTIA
+    name: "CompTIA A+"
+    code: "220-1201 / 220-1202"
+    version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+    target_for_content: true
+    exam_languages: [en, de, ja]
+    language_notes: "English, German and Japanese per the CompTIA Core 1 and Core 2 pages."
+    question_count: "maximum of 90 per exam (multiple choice and performance-based)"
+    duration_minutes: 90
+    passing_score: "Core 1: 675, Core 2: 700 (scale 100-900)"
+    aliases: ["A+", "A Plus", "220-1201", "220-1202", "Core 1", "Core 2", "CompTIA A+ Core 1", "CompTIA A+ Core 2", "220-1101", "220-1102"]
+    practice: { questions: 90, minutes: 90, scale_min: 100, scale_max: 900, pass: 700, note: "Each core is a separate exam: maximum 90 questions in 90 minutes, passing score 675 for Core 1 (220-1201) and 700 for Core 2 (220-1202), scale 100 to 900. This practice exam mixes both cores in one 90-question run." }
+    price_usd: "not stated on the certification page"
+    retirement: "usually three years after launch; CompTIA estimates 2028 (Core 1 page read 2026-11-24)"
+    renewal: "Valid for three years; renew through CompTIA Continuing Education (page read 2026-11-24)"
+    sources:
+      - https://www.comptia.org/en-us/certifications/a/
+      - https://www.comptia.org/en-us/certifications/a/core-1-v15/
+      - https://www.comptia.org/en-us/certifications/a/core-2-v15/
+      - https://www.comptia.org/en-us/certifications/continuing-education/
+    domains:
+      - id: aplus-c1-1
+        name: "Core 1: Mobile Devices"
+        weight: "13%"
+        objectives:
+          - { id: aplus-c1-1.1, name: "Given a scenario, install and configure laptop hardware and components" }
+          - { id: aplus-c1-1.2, name: "Compare and contrast the display components of mobile devices" }
+          - { id: aplus-c1-1.3, name: "Given a scenario, set up and configure accessories and ports of mobile devices" }
+          - { id: aplus-c1-1.4, name: "Given a scenario, configure basic mobile-device network connectivity and application support" }
+      - id: aplus-c1-2
+        name: "Core 1: Networking"
+        weight: "23%"
+        objectives:
+          - { id: aplus-c1-2.1, name: "Compare and contrast Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) ports, protocols, and their purposes" }
+          - { id: aplus-c1-2.2, name: "Compare and contrast common networking hardware" }
+          - { id: aplus-c1-2.3, name: "Compare and contrast protocols for wireless networking" }
+          - { id: aplus-c1-2.4, name: "Summarize services provided by networked hosts" }
+          - { id: aplus-c1-2.5, name: "Given a scenario, install and configure basic wired/wireless small office/home office (SOHO) networks" }
+          - { id: aplus-c1-2.6, name: "Compare and contrast common network configuration concepts" }
+          - { id: aplus-c1-2.7, name: "Compare and contrast Internet connection types, network types, and their features" }
+          - { id: aplus-c1-2.8, name: "Given a scenario, use networking tools" }
+      - id: aplus-c1-3
+        name: "Core 1: Hardware"
+        weight: "25%"
+        objectives:
+          - { id: aplus-c1-3.1, name: "Explain basic cable types and their connectors, features, and purposes" }
+          - { id: aplus-c1-3.2, name: "Given a scenario, install the appropriate RAM" }
+          - { id: aplus-c1-3.3, name: "Given a scenario, select and install storage devices" }
+          - { id: aplus-c1-3.4, name: "Given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards" }
+          - { id: aplus-c1-3.5, name: "Given a scenario, install or replace the appropriate power supply" }
+          - { id: aplus-c1-3.6, name: "Given a scenario, deploy and configure multifunction devices/printers and settings" }
+          - { id: aplus-c1-3.7, name: "Given a scenario, install and replace printer consumables" }
+      - id: aplus-c1-4
+        name: "Core 1: Virtualization and Cloud Computing"
+        weight: "11%"
+        objectives:
+          - { id: aplus-c1-4.1, name: "Summarize cloud computing concepts" }
+          - { id: aplus-c1-4.2, name: "Summarize aspects of client-side virtualization" }
+      - id: aplus-c1-5
+        name: "Core 1: Hardware and Network Troubleshooting"
+        weight: "28%"
+        objectives:
+          - { id: aplus-c1-5.1, name: "Given a scenario, apply the best practice methodology to resolve problems" }
+          - { id: aplus-c1-5.2, name: "Given a scenario, troubleshoot problems related to motherboards, RAM, CPU, and power" }
+          - { id: aplus-c1-5.3, name: "Given a scenario, troubleshoot and diagnose problems with storage drives and RAID arrays" }
+          - { id: aplus-c1-5.4, name: "Given a scenario, troubleshoot video, projector, and display issues" }
+          - { id: aplus-c1-5.5, name: "Given a scenario, troubleshoot common issues with mobile devices" }
+          - { id: aplus-c1-5.6, name: "Given a scenario, troubleshoot and resolve printer issues" }
+          - { id: aplus-c1-5.7, name: "Given a scenario, troubleshoot problems with wired and wireless networks" }
+      - id: aplus-c2-1
+        name: "Core 2: Operating Systems"
+        weight: "28%"
+        objectives:
+          - { id: aplus-c2-1.1, name: "Identify basic features of Microsoft Windows editions" }
+          - { id: aplus-c2-1.2, name: "Given a scenario, use the appropriate Microsoft command-line tool" }
+          - { id: aplus-c2-1.3, name: "Given a scenario, use features and tools of the Microsoft Windows 10/11 operating system (OS)" }
+          - { id: aplus-c2-1.4, name: "Given a scenario, use the appropriate Microsoft Windows 10/11 Control Panel utility" }
+          - { id: aplus-c2-1.5, name: "Given a scenario, use the appropriate Windows settings" }
+          - { id: aplus-c2-1.6, name: "Given a scenario, configure Microsoft Windows networking features on a client/desktop" }
+          - { id: aplus-c2-1.7, name: "Given a scenario, apply application installation and configuration concepts" }
+          - { id: aplus-c2-1.8, name: "Explain common OS types and their purposes" }
+          - { id: aplus-c2-1.9, name: "Given a scenario, perform OS installations and upgrades in a diverse OS environment" }
+          - { id: aplus-c2-1.10, name: "Identify common features and tools of the macOS/desktop OS" }
+          - { id: aplus-c2-1.11, name: "Identify common features and tools of the Linux client/desktop OS" }
+      - id: aplus-c2-2
+        name: "Core 2: Security"
+        weight: "28%"
+        objectives:
+          - { id: aplus-c2-2.1, name: "Summarize various security measures and their purposes" }
+          - { id: aplus-c2-2.2, name: "Compare and contrast wireless security protocols and authentication methods" }
+          - { id: aplus-c2-2.3, name: "Given a scenario, detect, remove, and prevent malware using the appropriate tools and methods" }
+          - { id: aplus-c2-2.4, name: "Explain common social-engineering attacks, threats, and vulnerabilities" }
+          - { id: aplus-c2-2.5, name: "Given a scenario, manage and configure basic security settings in the Microsoft Windows OS" }
+          - { id: aplus-c2-2.6, name: "Given a scenario, configure a workstation to meet best practices for security" }
+          - { id: aplus-c2-2.7, name: "Explain common methods for securing mobile and embedded devices" }
+          - { id: aplus-c2-2.8, name: "Given a scenario, use common data destruction and disposal methods" }
+          - { id: aplus-c2-2.9, name: "Given a scenario, configure appropriate security settings on small office/home office (SOHO) networks" }
+          - { id: aplus-c2-2.10, name: "Given a scenario, install and configure browsers and relevant security settings" }
+      - id: aplus-c2-3
+        name: "Core 2: Software Troubleshooting"
+        weight: "23%"
+        objectives:
+          - { id: aplus-c2-3.1, name: "Given a scenario, troubleshoot common Windows OS problems" }
+          - { id: aplus-c2-3.2, name: "Given a scenario, troubleshoot common personal computer (PC) security issues" }
+          - { id: aplus-c2-3.3, name: "Given a scenario, troubleshoot common mobile OS and application issues" }
+          - { id: aplus-c2-3.4, name: "Given a scenario, troubleshoot common mobile OS and application security issues" }
+      - id: aplus-c2-4
+        name: "Core 2: Operational Procedures"
+        weight: "21%"
+        objectives:
+          - { id: aplus-c2-4.1, name: "Given a scenario, implement best practices associated with documentation and support systems information management" }
+          - { id: aplus-c2-4.2, name: "Explain basic change-management best practices" }
+          - { id: aplus-c2-4.3, name: "Given a scenario, implement workstation backup and recovery methods" }
+          - { id: aplus-c2-4.4, name: "Given a scenario, use common safety procedures" }
+          - { id: aplus-c2-4.5, name: "Summarize environmental impacts and local environmental controls" }
+          - { id: aplus-c2-4.6, name: "Explain the importance of prohibited content/activity and privacy, licensing, and policy concepts" }
+          - { id: aplus-c2-4.7, name: "Given a scenario, use proper communication techniques and professionalism" }
+          - { id: aplus-c2-4.8, name: "Identify the basics of scripting" }
+          - { id: aplus-c2-4.9, name: "Given a scenario, use remote access technologies" }

@@ -1,0 +1,16 @@
+id: saa-q-0015
+exam: saa-c03
+lang: pt-br
+scenario: "Quando um pedido é feito, um serviço de estoque, um de envio e um de análise precisam receber o evento e processá-lo de forma independente."
+question: "Qual padrão se encaixa melhor?"
+options:
+  - { id: a, text: "Uma fila SQS lida pelos três serviços" }
+  - { id: b, text: "Um fluxo do Step Functions chamando os serviços em sequência" }
+  - { id: c, text: "Um tópico SNS que distribui para uma fila SQS por serviço" }
+  - { id: d, text: "Chamadas HTTP diretas do serviço de pedidos para cada serviço" }
+explanation:
+  correct: "O fan-out do SNS para filas SQS entrega uma cópia a cada serviço, e cada fila amortece o próprio trabalho."
+  wrong:
+    a: "Cada mensagem seria processada por só um consumidor."
+    b: "Isso os acopla em um fluxo; qualquer falha bloqueia os outros."
+    d: "Acoplamento forte."

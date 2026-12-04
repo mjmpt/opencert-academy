@@ -1,0 +1,31 @@
+id: a85-q-0070
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A problem only happened during the afternoon peak. A fix was applied at 10:00."
+question: "When can the fix be called validated?"
+options:
+  - { id: a, text: "Immediately at 10:01" }
+  - { id: b, text: "When the engineer goes home" }
+  - { id: c, text: "After the afternoon peak passes without the problem" }
+  - { id: d, text: "After closing the ticket" }
+answer: [c]
+explanation:
+  correct: "Validate under the conditions that caused the problem."
+  wrong:
+    a: "Conditions not yet repeated."
+    b: "Not a criterion."
+    d: "Wrong order."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

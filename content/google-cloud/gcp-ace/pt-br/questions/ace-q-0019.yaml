@@ -1,0 +1,16 @@
+id: ace-q-0019
+exam: gcp-ace
+lang: pt-br
+scenario: "Um aplicativo web com back-ends em três regiões precisa ser acessado por um único IP global com HTTPS."
+question: "Qual load balancer se encaixa?"
+options:
+  - { id: a, text: "Network Load Balancer interno de passagem regional" }
+  - { id: b, text: "Application Load Balancer externo global" }
+  - { id: c, text: "Cloud NAT" }
+  - { id: d, text: "Network Load Balancer externo de passagem regional" }
+explanation:
+  correct: "O Application Load Balancer externo global usa um único IP anycast e roteia HTTPS para back-ends em várias regiões."
+  wrong:
+    a: "Interno e regional."
+    c: "Não é um load balancer."
+    d: "Só regional."

@@ -1,0 +1,16 @@
+id: saa-q-0010
+exam: saa-c03
+lang: fr
+scenario: "Un régulateur exige que l'entreprise contrôle les clés de chiffrement des données S3, puisse les désactiver et dispose d'une piste d'audit de chaque utilisation de clé."
+question: "Quelle option de chiffrement convient?"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "Aucun chiffrement avec des politiques de compartiment" }
+  - { id: c, text: "SSE-KMS avec une clé gérée par le client" }
+  - { id: d, text: "Chiffrement côté client avec une clé dans le code" }
+explanation:
+  correct: "Les clés KMS gérées par le client permettent à l'entreprise de contrôler la politique de clé, la rotation et la désactivation, et chaque utilisation est journalisée dans CloudTrail."
+  wrong:
+    a: "Les clés sont gérées par S3 sans contrôle de clé distinct ni audit par utilisation."
+    b: "Ne répond pas à l'exigence de chiffrement."
+    d: "Une clé dans le code est non sécurisée et non auditable."

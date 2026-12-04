@@ -1,0 +1,16 @@
+id: netp-q-0058
+exam: netplus
+lang: ja
+scenario: "ある建物には、コアスイッチが設置されたメインルームと、各フロアに設けられた小規模な配線クローゼットがあります。"
+question: "各フロアの配線クローゼットは何と呼ばれますか。"
+options:
+  - { id: a, text: "MDF" }
+  - { id: b, text: "IDF" }
+  - { id: c, text: "Demarc" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "IDF (中間配線盤) は各フロアにサービスを提供し、MDF に接続されます。"
+  wrong:
+    a: "主配線盤 (Main Distribution Frame) を指します。"
+    c: "通信事業者との責任分界点を指します。"
+    d: "ストレージネットワークを指します。"

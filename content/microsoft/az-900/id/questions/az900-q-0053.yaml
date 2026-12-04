@@ -1,0 +1,19 @@
+id: az900-q-0053
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan video mengunggah 5 TB rekaman mentah ke Azure setiap bulan dan membiarkan pelanggan mengunduh 40 TB video jadi dari Azure setiap bulan. CFO bertanya bagian mana dari lalu lintas ini yang kemungkinan besar akan muncul di tagihan.
+question: >
+  Pernyataan mana yang benar?
+options:
+  - { id: a, text: "Data yang keluar dari Azure ditagih, sementara data yang masuk ke Azure umumnya gratis" }
+  - { id: b, text: "Data yang masuk ke Azure ditagih, sementara data yang keluar gratis" }
+  - { id: c, text: "Semua lalu lintas jaringan sudah termasuk dalam harga akun penyimpanan" }
+  - { id: d, text: "Lalu lintas ditagih hanya ketika melintasi availability zone" }
+explanation:
+  correct: >
+    Lalu lintas jaringan adalah salah satu faktor yang memengaruhi biaya. Transfer data masuk (inbound) umumnya gratis, sementara transfer data keluar (outbound) dari Azure ditagih. Di sini 40 TB unduhan mendorong biaya bandwidth.
+  wrong:
+    b: Kebalikannya. Ingress umumnya gratis dan egress ditagih.
+    c: Kapasitas penyimpanan dan transfer data ditagih secara terpisah.
+    d: Beberapa lalu lintas antar-zona dan region ditagih, tetapi lalu lintas internet keluar adalah biaya utama di sini.

@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: it
+scenario: "Gli inquilini caricano foto dei contatori. L'azienda ha bisogno della lettura e del numero di serie del contatore nel proprio sistema."
+question: "Quale approccio è adatto?"
+options:
+  - { id: a, text: "Generazione di immagini" }
+  - { id: b, text: "Sintesi vocale" }
+  - { id: c, text: "Un analyzer di Content Understanding per le immagini con campi extract per la lettura e il numero di serie" }
+  - { id: d, text: "Analisi del sentiment" }
+explanation:
+  correct: "Content Understanding estrae campi strutturati dalle immagini."
+  wrong:
+    a: "Crea immagini."
+    b: "Genera audio."
+    d: "Tono del testo."

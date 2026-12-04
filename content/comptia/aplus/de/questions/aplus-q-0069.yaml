@@ -1,0 +1,16 @@
+id: aplus-q-0069
+exam: aplus
+lang: de
+scenario: "Ein PC zeigt keine Lichter und keine Lüfteraktivität, wenn der Einschaltknopf gedrückt wird."
+question: "Was sollte zuerst überprüft werden?"
+options:
+  - { id: a, text: "Die Steckdose, das Netzkabel und den Netzteilschalter" }
+  - { id: b, text: "Den Arbeitsspeicher" }
+  - { id: c, text: "Den Grafiktreiber" }
+  - { id: d, text: "Die CMOS-Batterie" }
+explanation:
+  correct: "Beginnen Sie mit der Stromversorgung: Steckdose, Kabel, Schalter, dann Netzteil."
+  wrong:
+    b: "Die Lüfter würden sich trotzdem drehen."
+    c: "Der PC läuft nicht."
+    d: "Verhindert nicht das Einschalten."

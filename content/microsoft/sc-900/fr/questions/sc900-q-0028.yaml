@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: fr
+scenario: "Les données de sécurité provenant des pare-feu, d'AWS, de Microsoft 365 et des serveurs sur site doivent être collectées au même endroit pour la corrélation et la chasse."
+question: "Quelle capacité de Sentinel permet d'importer ces données ?"
+options:
+  - { id: a, text: "Playbooks" }
+  - { id: b, text: "Classeurs" }
+  - { id: c, text: "Connecteurs de données" }
+  - { id: d, text: "Stratégies de conservation" }
+explanation:
+  correct: "Les connecteurs de données ingèrent les données des sources Microsoft et tierces dans Sentinel."
+  wrong:
+    a: "Répondent aux incidents."
+    b: "Visualisent les données."
+    d: "Cycle de vie des données Purview."

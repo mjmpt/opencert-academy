@@ -1,0 +1,16 @@
+id: az900-q-0149
+exam: az-900
+lang: zh-hans
+scenario: "工程师必须能够更改生产数据库上的设置，但绝不能因失误而删除它。"
+question: "哪个锁符合要求？"
+options:
+  - { id: a, text: "CanNotDelete" }
+  - { id: b, text: "ReadOnly" }
+  - { id: c, text: "不使用锁，使用标记" }
+  - { id: d, text: "预算" }
+explanation:
+  correct: "CanNotDelete 允许读取和更改，但会阻止删除。"
+  wrong:
+    b: "也会阻止更改。"
+    c: "标记不具备保护作用。"
+    d: "用于成本控制。"

@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: ko
+scenario: "사용자들이 계속해서 회사 이름이 들어간 비밀번호를 고릅니다."
+question: "어떤 기능이 이런 비밀번호를 차단할 수 있습니까?"
+options:
+  - { id: a, text: "조건부 액세스" }
+  - { id: b, text: "액세스 검토" }
+  - { id: c, text: "사용자 지정 금지 비밀번호 목록을 사용하는 Microsoft Entra 비밀번호 보호" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "비밀번호 보호는 전역 목록과 용어의 사용자 지정 목록을 함께 사용해 취약한 비밀번호를 차단합니다."
+  wrong:
+    a: "액세스 결정을 통제하며, 비밀번호 선택을 통제하지 않습니다."
+    b: "비밀번호가 아니라 액세스를 검토합니다."
+    d: "VM에 대한 원격 접근 서비스입니다."

@@ -1,0 +1,31 @@
+id: netp-q-0068
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The business accepts losing at most one hour of order data."
+question: "Which metric is this?"
+options:
+  - { id: a, text: "RPO" }
+  - { id: b, text: "RTO" }
+  - { id: c, text: "MTTR" }
+  - { id: d, text: "MTBF" }
+answer: [a]
+explanation:
+  correct: "The recovery point objective is the maximum acceptable data loss measured in time."
+  wrong:
+    b: "Time to restore."
+    c: "Average repair time."
+    d: "Time between failures."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/recovery_point_objective
+    title: "Recovery point objective (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["recovery point objective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

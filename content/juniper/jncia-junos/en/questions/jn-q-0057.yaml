@@ -1,0 +1,31 @@
+id: jn-q-0057
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer runs monitor traffic interface ge-0/0/1 and sees SSH and OSPF packets, but none of the user traffic that crosses the router."
+question: "Why?"
+options:
+  - { id: a, text: "monitor traffic shows traffic to and from the Routing Engine, not transit traffic" }
+  - { id: b, text: "User traffic is encrypted and hidden" }
+  - { id: c, text: "The interface is in a routing instance" }
+  - { id: d, text: "monitor traffic only shows OSPF by default" }
+answer: [a]
+explanation:
+  correct: "Transit packets stay in the PFE, so monitor traffic interface captures only host-bound and RE-generated traffic."
+  wrong:
+    b: "Encryption does not hide packets from a capture."
+    c: "Instances do not hide traffic from monitor traffic."
+    d: "It shows host-bound packets of any protocol."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/monitor-interface.html
+    title: "monitor interface (Juniper CLI reference)"
+    checked: 2026-11-24
+    expect: ["monitor interface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

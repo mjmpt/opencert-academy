@@ -1,0 +1,31 @@
+id: az900-q-0096
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A test environment's VM, disk and network should all be deleted together at the end of a project."
+question: "How should they be organized?"
+options:
+  - { id: a, text: "In one resource group that can be deleted at once" }
+  - { id: b, text: "In three subscriptions" }
+  - { id: c, text: "In a management group" }
+  - { id: d, text: "With a ReadOnly lock" }
+answer: [a]
+explanation:
+  correct: "Resources with the same lifecycle go in one resource group; deleting the group deletes them all."
+  wrong:
+    b: "Overcomplicated."
+    c: "Contains subscriptions, not resources."
+    d: "Prevents deletion."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: "What is Azure Resource Manager? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["resource group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

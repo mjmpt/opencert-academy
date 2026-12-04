@@ -1,0 +1,16 @@
+id: dva-q-0056
+exam: dva-c02
+lang: zh-hans
+scenario: "一次 CodeDeploy Lambda 部署一直卡住，大约一小时后才失败。根据日志记录，流量前钩子函数已成功运行。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "别名权重设置过低" }
+  - { id: b, text: "函数内存设置过低" }
+  - { id: c, text: "部署组没有配置告警" }
+  - { id: d, text: "钩子从未调用 PutLifecycleEventHookExecutionStatus" }
+explanation:
+  correct: "CodeDeploy 会等待钩子报告状态；如果不报告，生命周期事件会超时并导致部署失败。"
+  wrong:
+    a: "权重不会阻塞钩子完成。"
+    b: "该钩子已经成功运行。"
+    c: "告警是可选的。"

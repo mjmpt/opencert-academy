@@ -1,0 +1,16 @@
+id: sc200-q-0036
+exam: sc-200
+lang: ko
+scenario: "한 분석가가 Defender 포털 내부에서 복잡한 인시던트에 대한 자연어 요약과 추천 KQL 쿼리를 원합니다."
+question: "이 기능을 제공하는 것은 무엇입니까?"
+options:
+  - { id: a, text: "위협 분석(Threat analytics)" }
+  - { id: b, text: "Defender XDR에 포함된 Microsoft Security Copilot" }
+  - { id: c, text: "보안 점수(Secure Score)" }
+  - { id: d, text: "통합 문서(Workbook)" }
+explanation:
+  correct: "Defender XDR에 포함된 Security Copilot은 인시던트를 요약하고 대응을 안내하며 자연어로부터 KQL을 생성할 수 있습니다."
+  wrong:
+    a: "위협 캠페인에 대한 보고서를 제공합니다."
+    c: "보안 태세 점수입니다."
+    d: "데이터 시각화 도구입니다."

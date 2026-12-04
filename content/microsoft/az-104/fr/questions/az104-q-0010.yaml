@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: fr
+scenario: "Un groupe de ressources porte la balise CostCenter=4410, mais ses ressources n'affichent pas cette balise dans les rapports de coûts."
+question: "Pourquoi ?"
+options:
+  - { id: a, text: "Les balises ne fonctionnent que sur les abonnements" }
+  - { id: b, text: "Les rapports de coûts ignorent toutes les balises" }
+  - { id: c, text: "Les balises ne sont pas héritées des groupes de ressources, sauf si une stratégie les applique" }
+  - { id: d, text: "La valeur de la balise est numérique" }
+explanation:
+  correct: "Les ressources n'héritent pas automatiquement des balises ; utilisez Azure Policy (par exemple Modify pour hériter d'une balise) ou balisez directement les ressources."
+  wrong:
+    a: "Les balises s'appliquent aussi aux ressources."
+    b: "Ils prennent en charge les balises."
+    d: "Les valeurs peuvent être des nombres."

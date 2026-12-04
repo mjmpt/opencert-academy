@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: es
+scenario: "Los registros financieros en Blob Storage no pueden modificarse ni eliminarse durante 7 años, ni siquiera por los administradores."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Almacenamiento inmutable con una directiva de retención basada en tiempo bloqueada" }
+  - { id: b, text: "Eliminación temporal (soft delete) durante 7 días" }
+  - { id: c, text: "Un bloqueo de recursos" }
+  - { id: d, text: "RBAC con el rol Reader para todos" }
+explanation:
+  correct: "Una directiva de retención basada en tiempo bloqueada hace que los blobs se escriban una vez y se lean muchas veces durante el periodo indicado."
+  wrong:
+    b: "El periodo es corto y los administradores aún pueden eliminar los datos."
+    c: "Protege el recurso de la cuenta, no el contenido de los blobs."
+    d: "Los administradores aún pueden modificar los datos."

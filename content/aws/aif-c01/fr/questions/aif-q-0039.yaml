@@ -1,0 +1,16 @@
+id: aif-q-0039
+exam: aif-c01
+lang: fr
+scenario: "Une équipe entraîne un modèle sur 50 000 tickets de support, chacun étiqueté avec le service correct. Le modèle achemine ensuite les nouveaux tickets."
+question: "De quel type d'apprentissage s'agit-il ?"
+options:
+  - { id: a, text: "Apprentissage non supervisé" }
+  - { id: b, text: "Apprentissage supervisé" }
+  - { id: c, text: "Apprentissage par renforcement" }
+  - { id: d, text: "Clustering" }
+explanation:
+  correct: "Chaque exemple d'entraînement comporte la bonne réponse (le service). Le modèle apprend donc à partir de données étiquetées : c'est de l'apprentissage supervisé."
+  wrong:
+    a: "L'apprentissage non supervisé fonctionne sans étiquettes. Ici, chaque ticket porte déjà le bon service."
+    c: "L'apprentissage par renforcement apprend à partir de récompenses liées à des actions, et non à partir d'exemples étiquetés."
+    d: "Le clustering est une technique non supervisée qui trouve des groupes sans étiquettes."

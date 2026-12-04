@@ -1,0 +1,31 @@
+id: aplus-q-0137
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Smart thermostats and IP cameras need network access in an office."
+question: "What is the best practice?"
+options:
+  - { id: a, text: "Put them on the staff Wi-Fi" }
+  - { id: b, text: "Leave default passwords for vendor support" }
+  - { id: c, text: "Give them public IP addresses" }
+  - { id: d, text: "Place them on a separate IoT network with restricted access and changed defaults" }
+answer: [d]
+explanation:
+  correct: "Segmentation and changed defaults reduce IoT risk."
+  wrong:
+    a: "Exposes staff systems."
+    b: "Weak."
+    c: "Exposes them."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices"
+    checked: 2026-11-24
+    expect: ["mobile devices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

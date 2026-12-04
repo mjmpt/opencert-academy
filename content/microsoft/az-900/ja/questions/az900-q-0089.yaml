@@ -1,0 +1,16 @@
+id: az900-q-0089
+exam: az-900
+lang: ja
+scenario: "開発チームが新しいWeb APIのコードだけに集中したいと考えており、スケーリングをプロバイダーに処理させたいと思っています。"
+question: "最も適しているサービスの種類はどれですか。"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "オンプレミス" }
+explanation:
+  correct: "PaaSは、プラットフォームがプロバイダーによって管理される開発に適しています。"
+  wrong:
+    a: "顧客がVMを管理することになります。"
+    b: "独自のアプリを構築しています。"
+    d: "最も労力がかかります。"

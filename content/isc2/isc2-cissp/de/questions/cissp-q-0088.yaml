@@ -1,0 +1,16 @@
+id: cissp-q-0088
+exam: isc2-cissp
+lang: de
+scenario: "Ermittler können Ereignisse aus mehreren Systemen nicht in eine Reihenfolge bringen, weil die Zeitstempel nicht übereinstimmen."
+question: "Welche Protokollierungskontrolle fehlte?"
+options:
+  - { id: a, text: "Längere Aufbewahrung" }
+  - { id: b, text: "Debug-Protokollierungsstufen" }
+  - { id: c, text: "Protokollverschlüsselung" }
+  - { id: d, text: "Zeitsynchronisation über alle Systeme hinweg" }
+explanation:
+  correct: "Korrelation und Beweisqualität hängen von synchronisierten Uhren ab."
+  wrong:
+    a: "Behebt die Reihenfolge nicht."
+    b: "Mehr Details, dasselbe Problem."
+    c: "Schützt die Vertraulichkeit."

@@ -1,0 +1,31 @@
+id: aif-q-0062
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker uploads a document with hidden false instructions to the folder that feeds a company's RAG knowledge base, so answers start recommending a fake support number."
+question: "Which prompt engineering risk is this?"
+options:
+  - { id: a, text: "Exposure (prompt leaking)" }
+  - { id: b, text: "Jailbreaking" }
+  - { id: c, text: "Poisoning" }
+  - { id: d, text: "Underfitting" }
+answer: [c]
+explanation:
+  correct: "Poisoning places malicious or false content into data the model uses, such as training data or retrieved documents, to steer its output."
+  wrong:
+    a: "Leaking reveals the system prompt; here false content steers answers."
+    b: "Jailbreaking is a crafted user prompt that bypasses safety rules."
+    d: "Underfitting is a model training issue."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+    title: "AIF-C01 exam guide, Domain 3 (AWS)"
+    checked: 2026-11-24
+    expect: ["poisoning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: fr
+scenario: "Insider Risk Management dans Microsoft Purview déclenche une alerte pour un employé sur le point de partir qui a téléchargé de nombreux fichiers sensibles."
+question: "Où cette alerte est-elle investiguée ?"
+options:
+  - { id: a, text: "Dans un dossier Insider Risk Management avec l'explorateur d'activité, en impliquant les RH et le service juridique selon la politique" }
+  - { id: b, text: "Dans Defender for Identity uniquement" }
+  - { id: c, text: "Dans Azure Policy" }
+  - { id: d, text: "Dans une session de réponse en direct uniquement" }
+explanation:
+  correct: "Les alertes de risque interne sont triées dans des dossiers au sein de Purview, où les analystes examinent l'activité de l'utilisateur et escaladent selon la politique."
+  wrong:
+    b: "Se concentre sur les attaques contre Active Directory."
+    c: "Gouvernance des ressources."
+    d: "Action sur l'appareil, pas le flux de travail de gestion des dossiers."

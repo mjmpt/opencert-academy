@@ -1,0 +1,31 @@
+id: ccsp-q-0103
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Product owners write user stories without security requirements. Flaws are found late in testing."
+question: "Which practice brings security in earlier?"
+options:
+  - { id: a, text: "Annual penetration tests only" }
+  - { id: b, text: "Leaving security to operations" }
+  - { id: c, text: "Training product owners to add security requirements and abuse cases to stories" }
+  - { id: d, text: "Hiring more testers" }
+answer: [c]
+explanation:
+  correct: "Abuse cases and security requirements in stories make security part of the design, using checklists such as ASVS."
+  wrong:
+    a: "Late and infrequent."
+    b: "Too late in the lifecycle."
+    d: "Still late."
+sources:
+  - url: https://owasp.org/www-project-application-security-verification-standard/
+    title: "OWASP ASVS"
+    checked: 2026-11-24
+    expect: ["asvs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

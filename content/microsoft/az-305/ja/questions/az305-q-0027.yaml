@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: ja
+scenario: "カード決済のたびに、毎秒数千件のストリームから、数秒以内に不正検知のスコアを付ける必要があります。"
+question: "どの取り込みサービスが適していますか？"
+options:
+  - { id: a, text: "夜間に実行する Data Factory のパイプライン" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "ストリーム処理エンジンにデータを供給する Azure Event Hubs" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Event Hubs は大量のイベントストリームを取り込みます。ストリームプロセッサーは、それらをほぼリアルタイムで読み取ります。"
+  wrong:
+    a: "バッチであり、数秒単位の処理には向きません。"
+    b: "ストリーム分析の機能がありません。"
+    d: "ファイルストレージです。"

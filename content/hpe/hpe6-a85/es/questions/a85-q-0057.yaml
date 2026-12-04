@@ -1,0 +1,16 @@
+id: a85-q-0057
+exam: hpe6-a85
+lang: es
+scenario: "Un ingeniero debe añadir la VLAN 45 a todos los troncales del edificio C."
+question: "¿Qué enfoque es el más seguro?"
+options:
+  - { id: a, text: "Editar cada switch a mano durante las horas de clase" }
+  - { id: b, text: "Cambiar la configuración del grupo en una ventana de mantenimiento, aplicarla a un switch, verificar y luego al resto" }
+  - { id: c, text: "Añadirla a la VLAN nativa" }
+  - { id: d, text: "Reiniciar primero los switches" }
+explanation:
+  correct: "Los cambios por grupo, el despliegue por fases y la verificación limitan el impacto."
+  wrong:
+    a: "Es arriesgado y propenso a desviaciones de configuración."
+    c: "Es incorrecto."
+    d: "No es necesario."

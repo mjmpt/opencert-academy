@@ -1,0 +1,31 @@
+id: ccna-q-0012
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user can open an intranet site by IP address but not by its name."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "The default gateway" }
+  - { id: b, text: "The DNS server settings and name resolution" }
+  - { id: c, text: "The Wi-Fi channel" }
+  - { id: d, text: "The switch port duplex" }
+answer: [b]
+explanation:
+  correct: "If access by IP works but by name fails, name resolution (DNS) is the problem."
+  wrong:
+    a: "Reaching the site by IP shows routing works."
+    c: "The connection works by IP."
+    d: "Connectivity by IP works."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain Names: Implementation and Specification (IETF)"
+    checked: 2026-11-22
+    expect: ["CNAME"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

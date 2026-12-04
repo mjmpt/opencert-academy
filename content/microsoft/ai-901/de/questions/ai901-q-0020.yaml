@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: de
+scenario: "Ein Agent muss Fragen anhand einer Sammlung von Garantie-PDF-Dokumenten beantworten."
+question: "Welches integrierte Tool passt dazu?"
+options:
+  - { id: a, text: "Nur Code Interpreter" }
+  - { id: b, text: "Text to Speech" }
+  - { id: c, text: "Bildgenerierung" }
+  - { id: d, text: "File Search über die hochgeladenen Dokumente" }
+explanation:
+  correct: "Mit File Search kann der Agent relevante Textstellen aus hochgeladenen Dokumenten abrufen, um seine Antworten zu fundieren."
+  wrong:
+    a: "Führt Code aus, durchsucht aber keine Dokumente."
+    b: "Erzeugt Audio."
+    c: "Erstellt Bilder."

@@ -1,0 +1,16 @@
+id: sc900-q-0025
+exam: sc-900
+lang: zh-hant
+scenario: "某組織想了解其 Azure 資源對照 ISO 27001 控制項的表現。"
+question: "在 Defender for Cloud 中，可以在哪裡追蹤這項結果？"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "已指派 ISO 27001 標準的法規遵循儀表板" }
+  - { id: c, text: "僅限 Microsoft Sentinel 活頁簿" }
+  - { id: d, text: "存取審查" }
+explanation:
+  correct: "在 Defender for Cloud 中指派資安標準後，法規遵循儀表板會逐項顯示控制項的狀態。"
+  wrong:
+    a: "存放的是 Microsoft 自己的報告。"
+    c: "不是針對標準的態勢檢視。"
+    d: "屬於身分治理。"

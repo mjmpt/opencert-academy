@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: ko
+scenario: "클라우드 도입 계획 중 회사는 운영 직원에게 클라우드 기술이 부족하며 직무 역할이 바뀔 것이라는 점을 걱정합니다."
+question: "AWS Cloud Adoption Framework(AWS CAF)의 어느 관점이 이 우려를 다룹니까?"
+options:
+  - { id: a, text: "거버넌스" }
+  - { id: b, text: "사람" }
+  - { id: c, text: "플랫폼" }
+  - { id: d, text: "운영" }
+explanation:
+  correct: "사람 관점은 교육, 새로운 역할, 조직 변화와 문화를 다룹니다."
+  wrong:
+    a: "거버넌스는 포트폴리오, 예산, 위험, 규정 준수를 다룹니다."
+    c: "플랫폼은 랜딩 존과 네트워크 같은 기술 기반을 다룹니다."
+    d: "운영은 서비스가 어떻게 실행되고 지원되는지를 다루며, 직원의 기술과 역할은 다루지 않습니다."

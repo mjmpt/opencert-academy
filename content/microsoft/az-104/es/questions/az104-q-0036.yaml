@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: es
+scenario: "Un plan de App Service en el nivel Básico debe escalar hacia fuera automáticamente según la CPU."
+question: "¿Qué debe cambiar?"
+options:
+  - { id: a, text: "Añadir una ranura de implementación" }
+  - { id: b, text: "Habilitar un dominio personalizado" }
+  - { id: c, text: "Añadir un NSG" }
+  - { id: d, text: "Pasar el plan al nivel Estándar o superior y configurar el autoescalado" }
+explanation:
+  correct: "El autoescalado requiere el nivel Estándar o superior; Básico solo admite escalado manual."
+  wrong:
+    a: "No es posible en Básico y no tiene relación con el escalado."
+    b: "No tiene relación."
+    c: "No tiene relación."

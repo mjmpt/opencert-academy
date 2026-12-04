@@ -1,0 +1,16 @@
+id: ace-q-0010
+exam: gcp-ace
+lang: ja
+scenario: "あるチームは、ノードを管理せずに Kubernetes 上でコンテナを実行し、Pod がリクエストしたリソースに対してのみ課金されるようにしたいと考えています。"
+question: "どのオプションが適していますか。"
+options:
+  - { id: a, text: "GKE Autopilot" }
+  - { id: b, text: "GKE Standard" }
+  - { id: c, text: "Docker をインストールした Compute Engine" }
+  - { id: d, text: "Cloud Run functions" }
+explanation:
+  correct: "Autopilot では Google がノードを管理し、Pod のリソース リクエストに対して課金されます。"
+  wrong:
+    b: "Standard ではノード プールの管理が必要です。"
+    c: "マネージドな Kubernetes ではありません。"
+    d: "Cloud Run functions は Kubernetes ワークロードではなくコード スニペットを実行します。"

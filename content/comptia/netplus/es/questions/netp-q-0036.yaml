@@ -1,0 +1,16 @@
+id: netp-q-0036
+exam: netplus
+lang: es
+scenario: "Una fuerza laboral distribuida necesita seguridad entregada desde la nube (secure web gateway, ZTNA, CASB) combinada con optimización de WAN."
+question: "¿Qué modelo describe esto?"
+options:
+  - { id: a, text: "Arquitectura de tres capas" }
+  - { id: b, text: "NAT" }
+  - { id: c, text: "Troncalización de VLAN" }
+  - { id: d, text: "SASE (secure access service edge)" }
+explanation:
+  correct: "SASE combina servicios de red y de seguridad entregados desde la nube, cerca de los usuarios."
+  wrong:
+    a: "Es un diseño de campus."
+    b: "Es la traducción de direcciones."
+    c: "Es el etiquetado de capa 2."

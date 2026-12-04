@@ -1,0 +1,16 @@
+id: cdl-q-0060
+exam: gcp-cdl
+lang: fr
+scenario: "La découverte révèle un serveur de reporting que personne n'a utilisé depuis un an."
+question: "Quelle approche de migration convient à cette charge de travail ?"
+options:
+  - { id: a, text: "Retire" }
+  - { id: b, text: "Rehost" }
+  - { id: c, text: "Refactor" }
+  - { id: d, text: "Reimagine" }
+explanation:
+  correct: "Retire consiste à arrêter les charges de travail qui ne sont plus nécessaires, ce qui fait économiser des coûts immédiatement."
+  wrong:
+    b: "Migrer un logiciel inutilisé gaspille de l'argent."
+    c: "Réécrire un outil inutilisé n'apporte aucune valeur."
+    d: "La refonte concerne les processus importants, et non les outils inutilisés."

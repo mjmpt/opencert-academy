@@ -1,0 +1,16 @@
+id: az900-q-0158
+exam: az-900
+lang: id
+scenario: "Seorang arsitek mencantumkan manfaat dari infrastructure as code."
+question: "Manakah yang merupakan manfaatnya?"
+options:
+  - { id: a, text: "Menghilangkan kebutuhan akan kontrol akses" }
+  - { id: b, text: "Membuat setiap deployment menjadi gratis" }
+  - { id: c, text: "Menghentikan penerapan policy" }
+  - { id: d, text: "Deployment yang dapat diulang dan konsisten di bawah kontrol versi" }
+explanation:
+  correct: "IaC memberikan kemampuan pengulangan (repeatability), konsistensi, dan riwayat perubahan."
+  wrong:
+    a: "ARM tetap menerapkan RBAC."
+    b: "Sumber daya tetap berbayar."
+    c: "Policy tetap berlaku."

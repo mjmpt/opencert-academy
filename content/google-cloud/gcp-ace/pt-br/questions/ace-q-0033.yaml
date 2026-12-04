@@ -1,0 +1,16 @@
+id: ace-q-0033
+exam: gcp-ace
+lang: pt-br
+scenario: "Serviços internos precisam de nomes DNS que só resolvam dentro da rede VPC da empresa."
+question: "O que deve ser criado?"
+options:
+  - { id: a, text: "Uma zona pública do Cloud DNS" }
+  - { id: b, text: "IPs externos estáticos" }
+  - { id: c, text: "Regras de firewall" }
+  - { id: d, text: "Uma zona privada do Cloud DNS autorizada para a rede VPC" }
+explanation:
+  correct: "Zonas privadas só resolvem para as redes VPC às quais estão ligadas."
+  wrong:
+    a: "Visível na internet."
+    b: "Não têm relação com nomes privados."
+    c: "Não fazem resolução de nomes."

@@ -1,0 +1,16 @@
+id: cdl-q-0003
+exam: gcp-cdl
+lang: es
+scenario: "Una aseguradora despliega un sistema de IA que lee un siniestro entrante, consulta las condiciones de la póliza en otro sistema y redacta y envía una respuesta para que una persona la apruebe."
+question: "¿Qué tipo de IA es?"
+options:
+  - { id: a, text: "IA agéntica" }
+  - { id: b, text: "Inteligencia de negocio" }
+  - { id: c, text: "Automatización basada en reglas" }
+  - { id: d, text: "Almacén de datos" }
+explanation:
+  correct: "La IA agéntica planifica pasos y ejecuta acciones con herramientas hacia un objetivo, como leer un siniestro, consultar la póliza y redactar la respuesta."
+  wrong:
+    b: "La BI produce informes y paneles; no planifica ni ejecuta acciones."
+    c: "Las reglas fijas no planifican pasos ni usan herramientas entre sistemas hacia un objetivo."
+    d: "Un almacén de datos guarda datos para el análisis."

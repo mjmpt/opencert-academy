@@ -1,0 +1,16 @@
+id: az305-q-0011
+exam: az-305
+lang: fr
+scenario: "Une entreprise veut appliquer des stratégies et du RBAC à tous ses abonnements de production en une seule fois, et un autre ensemble à ses abonnements de bac à sable."
+question: "Quelle structure devez-vous recommander ?"
+options:
+  - { id: a, text: "Un groupe de ressources par environnement" }
+  - { id: b, text: "Des groupes d'administration pour la production et le bac à sable, avec des stratégies et des rôles affectés à chaque groupe d'administration" }
+  - { id: c, text: "Uniquement des balises" }
+  - { id: d, text: "Un seul abonnement pour tout" }
+explanation:
+  correct: "Les groupes d'administration organisent les abonnements ; les stratégies et les attributions de rôles au niveau d'un groupe d'administration sont héritées par tous les abonnements qu'il contient."
+  wrong:
+    a: "Les groupes de ressources ne peuvent pas s'étendre sur plusieurs abonnements."
+    c: "Les balises n'appliquent pas de stratégie et n'accordent pas d'accès."
+    d: "Cela mélange les environnements et restreint la gestion."

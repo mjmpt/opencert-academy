@@ -1,0 +1,16 @@
+id: cc-q-0021
+exam: isc2-cc
+lang: de
+scenario: "Die Phishing-Simulation eines Unternehmens zeigt, dass die Klickraten sinken, aber weniger Personen verdächtige E-Mails melden, seit Führungskräfte wiederholte Klicker in Meetings namentlich nennen."
+question: "Welche Änderung am Programm ist am sinnvollsten?"
+options:
+  - { id: a, text: "Das öffentliche Benennen verstärken, um den Druck zu erhöhen" }
+  - { id: b, text: "Simulationen vollständig einstellen" }
+  - { id: c, text: "Vertrauliches, unterstützendes Feedback geben und das Melden belohnen" }
+  - { id: d, text: "Nur neue Mitarbeitende schulen" }
+explanation:
+  correct: "Das Melden ist das wertvollste Verhalten. Schuldzuweisungen schrecken davon ab, während unterstützendes Feedback und ein einfacher Meldeweg es fördern."
+  wrong:
+    a: "Bloßstellen senkt die Meldebereitschaft."
+    b: "Simulationen sind mit gutem Feedback durchaus nützlich."
+    d: "Alle Mitarbeitenden benötigen Sicherheitsbewusstsein."

@@ -1,0 +1,31 @@
+id: cissp-q-0164
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The CISO wants an early warning that the chance of a serious incident is rising, before one happens."
+question: "Which measure fits?"
+options:
+  - { id: a, text: "A key performance indicator of tickets closed" }
+  - { id: b, text: "A key risk indicator such as the number of internet-facing systems with critical unpatched flaws" }
+  - { id: c, text: "Total security budget" }
+  - { id: d, text: "Number of policies published" }
+answer: [b]
+explanation:
+  correct: "Key risk indicators track conditions that make an incident more likely, so leaders can act before harm occurs."
+  wrong:
+    a: "Measures throughput."
+    c: "An input."
+    d: "An output."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+    title: "Key risk indicator (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["risk indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cc-q-0070
+exam: isc2-cc
+lang: de
+scenario: "Ein Vorgesetzter bittet einen Sicherheitsanalysten, einen nicht bestandenen Auditbefund vor einem Kundenbesuch als bestanden zu markieren."
+question: "Wie sollte der Analyst gemäß dem ISC2 Code of Ethics handeln?"
+options:
+  - { id: a, text: "Ablehnen und einen ehrlichen Bericht vorlegen, da ehrliches Handeln Vorrang vor dem Dienst am Arbeitgeber hat" }
+  - { id: b, text: "Zustimmen, da der Dienst an Auftraggebern an erster Stelle steht" }
+  - { id: c, text: "Zustimmen und den Kunden später informieren" }
+  - { id: d, text: "Kündigen, ohne etwas zu sagen" }
+explanation:
+  correct: "Kanon 2 (ehrenhaft und ehrlich handeln) steht über Kanon 3 (Dienst an Auftraggebern)."
+  wrong:
+    b: "Der Dienst an Auftraggebern steht unter dem Gebot der Ehrlichkeit."
+    c: "Das wäre dennoch unehrlich."
+    d: "Eine Kündigung ist nicht erforderlich."

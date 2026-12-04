@@ -1,0 +1,16 @@
+id: sc200-q-0011
+exam: sc-200
+lang: es
+scenario: "El cumplimiento normativo exige conservar los registros del cortafuegos durante siete años, pero los analistas solo consultan los últimos 90 días, y el coste del nivel de análisis es demasiado alto."
+question: "¿Cuál es el enfoque más rentable?"
+options:
+  - { id: a, text: "Conservar 90 días en el nivel de análisis y la retención completa en el nivel del data lake" }
+  - { id: b, text: "Conservar siete años en el nivel de análisis" }
+  - { id: c, text: "Eliminar los registros del cortafuegos después de 90 días" }
+  - { id: d, text: "Exportar los registros a un libro de trabajo" }
+explanation:
+  correct: "El nivel del data lake de Sentinel almacena los datos a bajo coste para una retención larga (hasta 12 años), mientras que el nivel de análisis mantiene los datos recientes para las detecciones."
+  wrong:
+    b: "Es el coste más alto."
+    c: "No cumple la normativa."
+    d: "Los libros de trabajo no almacenan datos."

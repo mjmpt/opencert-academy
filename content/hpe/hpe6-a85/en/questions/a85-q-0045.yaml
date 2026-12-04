@@ -1,0 +1,31 @@
+id: a85-q-0045
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A site has no DHCP on the management network and strict outbound firewall rules."
+question: "How can switches be onboarded?"
+options:
+  - { id: a, text: "Set a static management IP and platform address through the console or local setup" }
+  - { id: b, text: "ZTP will still work unchanged" }
+  - { id: c, text: "Use 802.1X on the uplink" }
+  - { id: d, text: "Enable Telnet" }
+answer: [a]
+explanation:
+  correct: "Local or console onboarding is the fallback when ZTP prerequisites are missing."
+  wrong:
+    b: "It needs DHCP and outbound access."
+    c: "Unrelated."
+    d: "Insecure and unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["Dynamic Host Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

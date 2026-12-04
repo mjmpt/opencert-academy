@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: id
+scenario: "Pelanggan menerima surat yang disusun oleh AI dan ditinjau oleh staf."
+question: "Praktik mana yang mendukung transparansi?"
+options:
+  - { id: a, text: "Menghapus semua penyebutan tentang AI" }
+  - { id: b, text: "Memberitahu pelanggan bahwa AI membantu dan seseorang meninjau surat tersebut" }
+  - { id: c, text: "Menggunakan model yang lebih besar" }
+  - { id: d, text: "Menonaktifkan pencatatan log" }
+explanation:
+  correct: "Pengungkapan membantu orang memahami bagaimana AI digunakan."
+  wrong:
+    a: "Menyembunyikan penggunaan AI."
+    c: "Tidak terkait."
+    d: "Mengurangi akuntabilitas."

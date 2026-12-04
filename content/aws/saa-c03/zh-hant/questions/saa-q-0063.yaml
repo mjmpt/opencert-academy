@@ -1,0 +1,16 @@
+id: saa-q-0063
+exam: saa-c03
+lang: zh-hant
+scenario: "一個 Auto Scaling 群組應將平均 CPU 使用率維持在接近 50%。"
+question: "哪一種擴展原則最符合需求？"
+options:
+  - { id: a, text: "排程擴展（Scheduled scaling）" }
+  - { id: b, text: "目標追蹤擴展（Target tracking scaling）" }
+  - { id: c, text: "手動擴展（Manual scaling）" }
+  - { id: d, text: "僅使用不含警示的步驟擴展" }
+explanation:
+  correct: "目標追蹤會調整容量，以將指標維持在目標值。"
+  wrong:
+    a: "以時間為基準。"
+    c: "非自動化。"
+    d: "需要設定警示。"

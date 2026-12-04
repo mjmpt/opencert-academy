@@ -1,0 +1,16 @@
+id: az104-q-0028
+exam: az-104
+lang: zh-hans
+scenario: "部署在 Azure VM 上的 Web 层必须在区域中的整个数据中心发生故障时仍能继续运行。"
+question: "哪个选项可以提供这种保护？"
+options:
+  - { id: a, text: "可用性集" }
+  - { id: b, text: "更大的 VM 大小" }
+  - { id: c, text: "使用 Premium SSD 的单个 VM" }
+  - { id: d, text: "将 VM 部署在多个可用性区域中" }
+explanation:
+  correct: "可用性区域是同一区域内物理上相互独立的数据中心。"
+  wrong:
+    a: "可用性集仅在单个数据中心内提供保护。"
+    b: "这不提供任何冗余。"
+    c: "这是单个实例。"

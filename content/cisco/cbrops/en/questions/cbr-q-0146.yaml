@@ -1,0 +1,31 @@
+id: cbr-q-0146
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A clinic's exposed backup contains patient names with lab results."
+question: "How is this data classified, and which US rule applies?"
+options:
+  - { id: a, text: "PII under PCI DSS" }
+  - { id: b, text: "PSI under GDPR" }
+  - { id: c, text: "Intellectual property under copyright law" }
+  - { id: d, text: "PHI under HIPAA" }
+answer: [d]
+explanation:
+  correct: "Identifiable health information held by a covered entity is PHI, governed by HIPAA, including its breach notification rule."
+  wrong:
+    a: "PCI covers card data."
+    b: "Not security data."
+    c: "Not applicable."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/protected_health_information
+    title: "Protected health information (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["health"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

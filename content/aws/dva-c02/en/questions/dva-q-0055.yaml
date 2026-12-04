@@ -1,0 +1,31 @@
+id: dva-q-0055
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Lambda deployment with CodeDeploy must invoke the new version with a test event and stop the deployment if the result is wrong, before customers get traffic."
+question: "Where should this check run?"
+options:
+  - { id: a, text: "In a BeforeAllowTraffic hook function that reports Succeeded or Failed" }
+  - { id: b, text: "In an AfterAllowTraffic hook" }
+  - { id: c, text: "In the CodeBuild install phase" }
+  - { id: d, text: "In an ApplicationStart hook" }
+answer: [a]
+explanation:
+  correct: "BeforeAllowTraffic runs before traffic moves to the new version, and the hook must call PutLifecycleEventHookExecutionStatus."
+  wrong:
+    b: "Runs after all traffic has shifted."
+    c: "Runs before deployment, against no deployed version."
+    d: "That hook is for EC2 and on-premises deployments."
+sources:
+  - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+    title: "AppSpec hooks section"
+    checked: 2026-11-24
+    expect: ["beforeallowtraffic", "afterallowtraffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

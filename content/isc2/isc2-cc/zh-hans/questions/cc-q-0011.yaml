@@ -1,0 +1,16 @@
+id: cc-q-0011
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家组织要求所有员工每年参加一次安全培训。"
+question: "安全培训属于哪一类控制措施？"
+options:
+  - { id: a, text: "管理性" }
+  - { id: b, text: "技术性" }
+  - { id: c, text: "物理性" }
+  - { id: d, text: "纠正性" }
+explanation:
+  correct: "培训是面向人员和流程的控制措施，因此属于管理性控制措施。"
+  wrong:
+    b: "技术性控制措施由技术手段强制执行。"
+    c: "物理性控制措施用于保护场所和实体物品。"
+    d: "培训主要是预防性的，其控制类别为管理性。"

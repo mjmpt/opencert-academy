@@ -1,0 +1,31 @@
+id: ccna-q-0064
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router is configured with logging trap warnings."
+question: "Which severities are sent to the syslog server?"
+options:
+  - { id: a, text: "Only level 4" }
+  - { id: b, text: "Levels 4 to 7" }
+  - { id: c, text: "Levels 5 to 7" }
+  - { id: d, text: "Levels 0 to 4" }
+answer: [d]
+explanation:
+  correct: "Setting warnings (4) sends level 4 and all more severe levels, 0 to 4."
+  wrong:
+    a: "A level includes all more severe levels."
+    b: "Higher numbers are less severe and excluded."
+    c: "Those are less severe."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Emergency", "Debug"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

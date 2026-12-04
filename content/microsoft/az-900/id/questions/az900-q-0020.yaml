@@ -1,0 +1,19 @@
+id: az900-q-0020
+exam: az-900
+lang: id
+scenario: >
+  Pengguna aplikasi pemesanan perjalanan melaporkan kesalahan pada Senin pagi. Tim operasional ingin mengetahui dengan cepat apakah insiden Azure sedang memengaruhi layanan dan region yang digunakan oleh langganan mereka sendiri.
+question: >
+  Di mana tim harus melihat terlebih dahulu?
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Kalkulator harga Azure (pricing calculator)" }
+  - { id: d, text: "Kepatuhan Azure Policy (policy compliance)" }
+explanation:
+  correct: >
+    Azure Service Health memberikan tampilan yang dipersonalisasi mengenai insiden layanan, pemeliharaan terencana, dan penasihat kesehatan untuk layanan serta region yang Anda gunakan, serta dapat mengirimkan peringatan (alerts).
+  wrong:
+    b: Advisor memberikan rekomendasi praktik terbaik, bukan status insiden langsung.
+    c: Kalkulator harga memperkirakan biaya. Ini tidak memiliki informasi kesehatan layanan.
+    d: Kepatuhan kebijakan menunjukkan sumber daya mana yang melanggar aturan Anda, bukan pemadaman Azure.

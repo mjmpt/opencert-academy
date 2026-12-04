@@ -1,0 +1,16 @@
+id: az900-q-0005
+exam: az-900
+lang: de
+scenario: "Ein Versicherungsunternehmen erhält einige Hundert Male pro Tag zu zufälligen Zeiten gescannte Schadensformulare. Jeder Upload muss ein kurzes Skript auslösen, das die Schadensnummer extrahiert. Das Team möchte nicht für einen Server bezahlen, der im Leerlauf wartet."
+question: "Welcher Azure-Dienst soll das Skript ausführen?"
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "Ein den ganzen Tag über ausgeführter virtueller Computer" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: "Azure Functions ist ein serverloser Computerdienst. Code wird als Reaktion auf ein Ereignis wie ein neues Blob ausgeführt, und im Verbrauchsplan bezahlen Sie für Ausführungen statt für im Leerlauf befindliche Server."
+  wrong:
+    b: Ein den ganzen Tag laufender virtueller Computer berechnet Rechenleistung, auch wenn keine Formulare eingehen.
+    c: Skalierungsgruppe fügen virtuelle Computer hinzu und entfernen sie, aber es gibt immer noch mindestens einen virtuellen Computer zu bezahlen und zu verwalten.
+    d: ExpressRoute ist eine private Netzwerkverbindung und kein Ort zum Ausführen von Code.

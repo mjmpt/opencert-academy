@@ -1,0 +1,16 @@
+id: sc900-q-0032
+exam: sc-900
+lang: ko
+scenario: "감염된 노트북은 네트워크에서 격리해야 하지만, 조사관은 원격 액세스를 계속 유지해야 합니다."
+question: "장치 격리와 엔드포인트 탐지 및 대응을 제공하는 제품은 무엇입니까?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "Defender for Endpoint는 EDR과 장치 격리 같은 대응 조치를 제공합니다."
+  wrong:
+    a: "이메일과 협업 도구용입니다."
+    b: "활동 로그입니다."
+    d: "비밀 정보 저장소입니다."

@@ -1,0 +1,16 @@
+id: ai901-q-0006
+exam: ai-901
+lang: de
+scenario: "Eine Anwendung muss Fragen zu Fotos beantworten, die Kunden hochladen."
+question: "Welcher Modelltyp sollte bereitgestellt werden?"
+options:
+  - { id: a, text: "Ein Embedding-Modell" }
+  - { id: b, text: "Ein reines Textmodell (Small Language Model)" }
+  - { id: c, text: "Ein multimodales, bildfähiges Modell" }
+  - { id: d, text: "Ein Text-to-Speech-Modell" }
+explanation:
+  correct: "Multimodale Modelle akzeptieren Bilder in Prompts und können Fragen dazu beantworten."
+  wrong:
+    a: "Embeddings repräsentieren Bedeutungen für die Suche, nicht für Fragen und Antworten zu Bildern."
+    b: "Kann keine Bilder verarbeiten."
+    d: "Erzeugt Audio aus Text."

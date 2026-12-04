@@ -1,0 +1,16 @@
+id: az305-q-0031
+exam: az-305
+lang: de
+scenario: "Ein Unternehmen gibt an, dass sein Bestellsystem höchstens 15 Minuten Daten verlieren darf und nach einem regionalen Ausfall innerhalb von 2 Stunden wieder laufen muss."
+question: "Was definieren diese Werte?"
+options:
+  - { id: a, text: "SLA und SLO" }
+  - { id: b, text: "MTBF und MTTR" }
+  - { id: c, text: "RPO von 15 Minuten und RTO von 2 Stunden" }
+  - { id: d, text: "Backuphäufigkeit und Aufbewahrung" }
+explanation:
+  correct: "Der RPO ist der maximal akzeptable Datenverlust, der RTO die maximal akzeptable Zeit bis zur Wiederherstellung des Dienstes."
+  wrong:
+    a: "Dienstgüteziele, keine Wiederherstellungsziele."
+    b: "Zuverlässigkeitskennzahlen, keine festgelegten Ziele."
+    d: "Die Aufbewahrung hat mit diesen Werten nichts zu tun."

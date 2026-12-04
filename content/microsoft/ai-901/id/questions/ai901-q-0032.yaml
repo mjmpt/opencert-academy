@@ -1,0 +1,16 @@
+id: ai901-q-0032
+exam: ai-901
+lang: id
+scenario: "Sebuah chatbot terkadang menciptakan kebijakan perusahaan yang tidak ada."
+question: "Mitigasi mana yang paling baik meningkatkan keandalan?"
+options:
+  - { id: a, text: "Naikkan temperatur" }
+  - { id: b, text: "Hapus pesan sistem" }
+  - { id: c, text: "Sembunyikan bahwa bot menggunakan AI" }
+  - { id: d, text: "Dasarkan jawaban pada dokumen kebijakan yang disetujui dan instruksikan model untuk mengatakan saat tidak tahu" }
+explanation:
+  correct: "Landasan data dan aturan fallback yang eksplisit mengurangi fabrikasi."
+  wrong:
+    a: "Meningkatkan keacakan."
+    b: "Menghilangkan panduan."
+    c: "Masalah transparansi."

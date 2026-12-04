@@ -1,0 +1,16 @@
+id: ai901-q-0017
+exam: ai-901
+lang: zh-hant
+scenario: "開發人員希望在撰寫任何程式碼之前，先以不同的系統訊息與溫度測試一個新部署的模型。"
+question: "應該在哪裡進行這項測試？"
+options:
+  - { id: a, text: "在 Azure Monitor 中" }
+  - { id: b, text: "在 Foundry 入口網站的 Playground 中" }
+  - { id: c, text: "在帳單入口網站中" }
+  - { id: d, text: "在 Azure 儲存體總管中" }
+explanation:
+  correct: "Foundry 入口網站的 Playground 讓您以互動方式測試已部署的模型，並取得範例程式碼。"
+  wrong:
+    a: "這是監控工具，不是用來測試提示。"
+    c: "這與此無關。"
+    d: "這是儲存工具。"

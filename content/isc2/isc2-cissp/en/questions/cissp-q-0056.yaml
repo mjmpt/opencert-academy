@@ -1,0 +1,31 @@
+id: cissp-q-0056
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Testers confirm the system matches its specifications. Users then confirm it meets their business needs."
+question: "What are these two activities?"
+options:
+  - { id: a, text: "Validation, then verification" }
+  - { id: b, text: "Certification, then accreditation" }
+  - { id: c, text: "Integration, then transition" }
+  - { id: d, text: "Verification, then validation" }
+answer: [d]
+explanation:
+  correct: "Verification checks it was built right; validation checks it is the right system."
+  wrong:
+    a: "Reversed."
+    b: "Different concepts."
+    c: "Different phases."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework (NIST)"
+    checked: 2026-11-23
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

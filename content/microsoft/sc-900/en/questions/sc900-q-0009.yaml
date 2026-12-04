@@ -1,0 +1,31 @@
+id: sc900-q-0009
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank wants sign-in methods that resist phishing and remove passwords for employees."
+question: "Which option fits best?"
+options:
+  - { id: a, text: "SMS codes" }
+  - { id: b, text: "Passkeys (FIDO2) or Windows Hello for Business" }
+  - { id: c, text: "Security questions" }
+  - { id: d, text: "Longer passwords" }
+answer: [b]
+explanation:
+  correct: "Passkeys and Windows Hello for Business are passwordless and phishing-resistant."
+  wrong:
+    a: "Exposed to SIM swapping and phishing."
+    c: "Knowledge-based and phishable."
+    d: "Still phishable."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods
+    title: "Authentication methods in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["authentication methods"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

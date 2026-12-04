@@ -1,0 +1,16 @@
+id: clf-q-0032
+exam: clf-c02
+lang: ja
+scenario: "あるゲーム会社は、プレイヤーセッション用に、あらゆる規模で1桁ミリ秒の応答時間を実現し、サーバーのサイジングが不要なデータベースを必要としています。"
+question: "適したサービスはどれですか。"
+options:
+  - { id: a, text: "Amazon RDS for MySQL" }
+  - { id: b, text: "Amazon DynamoDB" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "Amazon Neptune" }
+explanation:
+  correct: "DynamoDBは、あらゆる規模で1桁ミリ秒のパフォーマンスを提供するサーバーレスのNoSQLキーバリューおよびドキュメントデータベースです。"
+  wrong:
+    a: "RDSはリレーショナルデータベースであり、インスタンスのサイジングが必要です。"
+    c: "Redshiftは分析用のデータウェアハウスであり、セッションの参照用途には向きません。"
+    d: "Neptuneはグラフデータベースです。"

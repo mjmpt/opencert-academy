@@ -1,0 +1,16 @@
+id: sc900-q-0023
+exam: sc-900
+lang: it
+scenario: "Un CTO vuole una sola percentuale che mostri quanto bene l'ambiente cloud segue le raccomandazioni di sicurezza."
+question: "Quale funzionalità di Defender for Cloud fornisce questo dato?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Punteggio di conformità" }
+  - { id: c, text: "Gravità degli incidenti" }
+  - { id: d, text: "Etichetta di conservazione" }
+explanation:
+  correct: "Il secure score di Defender for Cloud riassume la postura di sicurezza; correggere le raccomandazioni lo aumenta."
+  wrong:
+    b: "Una misura di Purview sulle azioni di conformità."
+    c: "Riguarda gli alert."
+    d: "Ciclo di vita dei dati di Purview."

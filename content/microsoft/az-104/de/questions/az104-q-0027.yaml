@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: de
+scenario: "Eine Vorlage muss dasselbe Speicherkonto in mehreren Umgebungen bereitstellen, jeweils mit einem anderen Namen."
+question: "Wo sollte der Name definiert werden?"
+options:
+  - { id: a, text: "Als Parameter, der bei der Bereitstellung übergeben wird" }
+  - { id: b, text: "Als fest codierter Wert im Abschnitt resources" }
+  - { id: c, text: "Als Ausgabe (output)" }
+  - { id: d, text: "Im Feld $schema" }
+explanation:
+  correct: "Parameter liefern Werte, die sich je nach Bereitstellung ändern, häufig über Parameterdateien."
+  wrong:
+    b: "Würde Änderungen für jede Umgebung erfordern."
+    c: "Ausgaben geben Werte nach der Bereitstellung zurück."
+    d: "Legt das Vorlagenschema fest."

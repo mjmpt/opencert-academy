@@ -1,0 +1,17 @@
+id: dva-q-0030
+exam: dva-c02
+lang: zh-hans
+scenario: "开发人员从没有 AWS SDK 的语言使用纯 HTTP 请求调用 AWS API。"
+question: "每个请求必须包含什么？"
+options:
+  - { id: a, text: "账户的 root 密码" }
+  - { id: b, text: "API Gateway API 密钥" }
+  - { id: c, text: "使用有效凭证制作的签名版本 4 (Signature Version 4) 签名" }
+  - { id: d, text: "Cognito ID 令牌" }
+answer: [c]
+explanation:
+  correct: "AWS API 对使用访问密钥和秘密密钥（以及临时凭证的会话令牌）按签名版本 4 签名的请求进行身份验证。"
+  wrong:
+    a: "从不用于 API 调用。"
+    b: "不用于 AWS 服务 API。"
+    d: "AWS 服务 API 不直接接受。"

@@ -1,0 +1,31 @@
+id: aplus-q-0183
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PowerShell script must repeat the same check on each computer in a list."
+question: "Which construct is used?"
+options:
+  - { id: a, text: "A comment" }
+  - { id: b, text: "A variable only" }
+  - { id: c, text: "A loop such as foreach" }
+  - { id: d, text: "An environment variable" }
+answer: [c]
+explanation:
+  correct: "Loops repeat actions for each item."
+  wrong:
+    a: "Explains code."
+    b: "Holds values."
+    d: "System value."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/scripting/overview
+    title: "What is PowerShell (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["powershell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

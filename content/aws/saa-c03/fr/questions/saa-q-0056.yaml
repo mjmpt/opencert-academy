@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: fr
+scenario: "Une équipe souhaite exécuter des conteneurs sur ECS sans gérer d'instances EC2."
+question: "Quel type de lancement convient ?"
+options:
+  - { id: a, text: "Type de lancement EC2" }
+  - { id: b, text: "Hôtes dédiés" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "Fargate exécute des conteneurs sans provisionner de serveurs."
+  wrong:
+    a: "Vous gérez les instances."
+    b: "Serveurs physiques."
+    c: "Service différent."

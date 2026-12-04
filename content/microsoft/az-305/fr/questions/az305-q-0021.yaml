@@ -1,0 +1,16 @@
+id: az305-q-0021
+exam: az-305
+lang: fr
+scenario: "Une application mondiale stocke des documents JSON de catalogue produits et a besoin de lectures en quelques millisecondes dans plusieurs régions."
+question: "Quel magasin de données convient ?"
+options:
+  - { id: a, text: "Azure Cosmos DB multirégion" }
+  - { id: b, text: "Azure SQL Database dans une seule région" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+explanation:
+  correct: "Cosmos DB est une base NoSQL distribuée à l'échelle mondiale, avec des lectures et écritures à faible latence dans chaque région ajoutée."
+  wrong:
+    b: "Non conçue pour des lectures de documents multirégion à faible latence."
+    c: "Partages de fichiers."
+    d: "Messagerie."

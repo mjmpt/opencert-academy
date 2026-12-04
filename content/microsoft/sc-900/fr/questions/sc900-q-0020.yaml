@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: fr
+scenario: "Une chaîne de connexion à une base de données a été trouvée dans un dépôt de code public."
+question: "Où faut-il stocker des secrets de ce type ?"
+options:
+  - { id: a, text: "Dans des fichiers de paramètres d'application" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Groupes de sécurité réseau" }
+explanation:
+  correct: "Key Vault stocke les secrets, les clés et les certificats avec un contrôle d'accès et une journalisation."
+  wrong:
+    a: "Facilement divulgués."
+    c: "Service d'accès à distance."
+    d: "Filtrage réseau."

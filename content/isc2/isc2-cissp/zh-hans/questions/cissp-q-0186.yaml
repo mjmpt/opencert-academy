@@ -1,0 +1,16 @@
+id: cissp-q-0186
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个登录表单通过将用户输入拼接到查询字符串中来构造 SQL 查询。"
+question: "最佳修复方法是什么？"
+options:
+  - { id: a, text: "使用参数化查询" }
+  - { id: b, text: "只隐藏错误信息" }
+  - { id: c, text: "在拒绝列表中屏蔽单引号" }
+  - { id: d, text: "将数据库迁移到另一台服务器" }
+explanation:
+  correct: "参数化查询使数据与 SQL 命令分离，从而防止注入。"
+  wrong:
+    b: "只是掩盖了症状，并没有消除缺陷。"
+    c: "很容易被绕过。"
+    d: "无法修复注入问题。"

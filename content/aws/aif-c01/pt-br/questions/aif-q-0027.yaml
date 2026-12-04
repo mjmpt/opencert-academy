@@ -1,0 +1,16 @@
+id: aif-q-0027
+exam: aif-c01
+lang: pt-br
+scenario: "Uma agência de notícias quer uma métrica automática para comparar traduções de máquina com traduções de referência."
+question: "Qual métrica foi feita para tradução?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "Recall" }
+  - { id: d, text: "Latência" }
+explanation:
+  correct: "O BLEU compara os n-gramas da saída com traduções de referência e é uma métrica padrão de tradução."
+  wrong:
+    b: "O ROUGE é principalmente para resumo."
+    c: "Recall é uma métrica de classificação."
+    d: "Latência é velocidade."

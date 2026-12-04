@@ -1,0 +1,16 @@
+id: cc-q-0058
+exam: isc2-cc
+lang: zh-hans
+scenario: "一台文件服务器没有任何备份。勒索软件在该行业十分常见。"
+question: "在风险术语中，缺少备份属于什么？"
+options:
+  - { id: a, text: "漏洞" }
+  - { id: b, text: "威胁" }
+  - { id: c, text: "资产" }
+  - { id: d, text: "控制措施" }
+explanation:
+  correct: "漏洞是指可能被威胁利用的弱点。"
+  wrong:
+    b: "勒索软件才是威胁。"
+    c: "服务器和数据属于资产。"
+    d: "缺少备份恰恰意味着缺乏控制措施。"

@@ -1,0 +1,16 @@
+id: cissp-q-0073
+exam: isc2-cissp
+lang: ja
+scenario: "ユーザーが突然 Kerberos チケットを取得できなくなりました。障害を起こした NTP サーバー以外に構成変更はありません。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "クライアントと KDC 間の時刻のずれ" }
+  - { id: b, text: "期限切れの TLS 証明書" }
+  - { id: c, text: "RADIUS の障害" }
+  - { id: d, text: "過剰な SAML アサーション" }
+explanation:
+  correct: "Kerberos はタイムスタンプを使用するため、許容範囲（多くの場合 5 分）を超えて時刻がずれると認証に失敗します。"
+  wrong:
+    b: "Kerberos はデフォルトでは TLS 証明書に依存しません。"
+    c: "本事象とは無関係です。"
+    d: "本事象とは無関係です。"

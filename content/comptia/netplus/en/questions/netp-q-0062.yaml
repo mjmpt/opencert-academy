@@ -1,0 +1,31 @@
+id: netp-q-0062
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider promises 99.9 percent monthly availability and a 4-hour response for critical faults."
+question: "Where are these commitments written?"
+options:
+  - { id: a, text: "NDA" }
+  - { id: b, text: "Service level agreement" }
+  - { id: c, text: "Acceptable use policy" }
+  - { id: d, text: "Change request" }
+answer: [b]
+explanation:
+  correct: "An SLA defines measurable service commitments."
+  wrong:
+    a: "Confidentiality."
+    c: "User behavior."
+    d: "A single change."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/service_level_agreement
+    title: "Service level agreement (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["service level agreement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

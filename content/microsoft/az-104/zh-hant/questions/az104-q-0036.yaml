@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: zh-hant
+scenario: "Basic 層級的 App Service 方案必須依 CPU 自動向外擴充。"
+question: "必須變更什麼？"
+options:
+  - { id: a, text: "新增部署位置" }
+  - { id: b, text: "啟用自訂網域" }
+  - { id: c, text: "新增 NSG" }
+  - { id: d, text: "將方案升級到 Standard 或更高層級，並設定自動調整" }
+explanation:
+  correct: "自動調整需要 Standard 或更高層級；Basic 只支援手動擴充。"
+  wrong:
+    a: "Basic 不支援此功能，而且它與擴展無關。"
+    b: "這與本題無關。"
+    c: "這與本題無關。"

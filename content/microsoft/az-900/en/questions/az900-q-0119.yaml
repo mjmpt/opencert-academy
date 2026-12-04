@@ -1,0 +1,31 @@
+id: az900-q-0119
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin tries to name a storage account \"Finance-Data-2026\"."
+question: "Why does it fail?"
+options:
+  - { id: a, text: "Names must start with \"st\"" }
+  - { id: b, text: "Names must be longer than 30 characters" }
+  - { id: c, text: "Names may contain only uppercase letters" }
+  - { id: d, text: "Names allow only lowercase letters and numbers, 3 to 24 characters, unique across Azure" }
+answer: [d]
+explanation:
+  correct: "Storage account names are 3 to 24 lowercase letters and numbers and must be globally unique."
+  wrong:
+    a: "A convention, not a rule."
+    b: "The maximum is 24."
+    c: "The opposite."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview
+    title: "Storage account overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["between 3 and 24 characters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

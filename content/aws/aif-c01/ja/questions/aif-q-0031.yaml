@@ -1,0 +1,16 @@
+id: aif-q-0031
+exam: aif-c01
+lang: ja
+scenario: "監査人が、与信モデルの想定用途、トレーニングデータ、評価結果、リスク評価をまとめた1つのドキュメントを求めています。"
+question: "適したAWS機能はどれですか。"
+options:
+  - { id: a, text: "Amazon SageMaker Model Cards" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "SageMaker Model Cardsは、ガバナンスのためにモデルの目的、データ、評価、リスクを1か所に文書化します。"
+  wrong:
+    b: "AWS CloudTrailはAPIアクティビティを記録します。"
+    c: "Amazon Bedrock Knowledge BasesはRAGを支える機能です。"
+    d: "Amazon Pollyはテキスト読み上げサービスです。"

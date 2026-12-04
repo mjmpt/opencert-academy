@@ -1,0 +1,16 @@
+id: ccsp-q-0024
+exam: isc2-ccsp
+lang: ja
+scenario: "チームは、なりすまし、改ざん、否認、情報漏洩、サービス拒否、権限昇格というカテゴリーごとに、コンポーネント単位で体系的に脅威を洗い出したいと考えています。"
+question: "これはどの手法ですか。"
+options:
+  - { id: a, text: "DREAD" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "PASTA" }
+  - { id: d, text: "CVSS" }
+explanation:
+  correct: "STRIDE は、各要素およびデータフローに対して脅威を分類します。"
+  wrong:
+    a: "リスク評価（レーティング）モデルです。"
+    c: "7 段階のリスク中心プロセスです。"
+    d: "脆弱性のスコアリング手法です。"

@@ -1,0 +1,16 @@
+id: cc-q-0120
+exam: isc2-cc
+lang: es
+scenario: "Durante la respuesta a un ransomware, el equipo aísla de la red las PC infectadas."
+question: "¿A qué fase de la respuesta a incidentes corresponde esto?"
+options:
+  - { id: a, text: "Preparación" }
+  - { id: b, text: "Lecciones aprendidas" }
+  - { id: c, text: "Recuperación" }
+  - { id: d, text: "Contención" }
+explanation:
+  correct: "La contención detiene la propagación del daño."
+  wrong:
+    a: "Ocurre antes de los incidentes."
+    b: "Ocurre después de la recuperación."
+    c: "Trata sobre restablecer las operaciones."

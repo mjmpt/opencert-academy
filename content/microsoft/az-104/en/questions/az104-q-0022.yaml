@@ -1,0 +1,31 @@
+id: az104-q-0022
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Blobs should move to Cool 30 days after last modification, to Archive after 180 days, and be deleted after seven years."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A stored access policy" }
+  - { id: b, text: "Object replication" }
+  - { id: c, text: "A lifecycle management policy" }
+  - { id: d, text: "A resource lock" }
+answer: [c]
+explanation:
+  correct: "Lifecycle management rules move blobs between tiers and delete them based on age."
+  wrong:
+    a: "Controls SAS."
+    b: "Copies blobs."
+    d: "Prevents changes."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
+    title: "Azure Blob Storage lifecycle management overview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["lifecycle management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

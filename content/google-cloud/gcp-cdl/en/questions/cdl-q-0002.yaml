@@ -1,0 +1,34 @@
+id: cdl-q-0002
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to avoid depending on a single vendor's proprietary formats for its data and applications."
+question: "Which choice supports that goal most directly?"
+options:
+  - { id: a, text: "Buying a larger reserved capacity contract" }
+  - { id: b, text: "Moving every workload to a single SaaS product" }
+  - { id: c, text: "Using open standards and open source technologies such as Kubernetes and SQL" }
+  - { id: d, text: "Running all workloads on bare-metal servers" }
+answer: [c]
+explanation:
+  correct: "Open standards and open source keep data and applications portable between providers, which reduces lock-in. Google Cloud lists openness and interoperability among its differentiators."
+  wrong:
+    a: "A larger contract increases dependence on one vendor."
+    b: "One SaaS product concentrates dependence on its vendor."
+    d: "Bare metal does not change format or interface lock-in."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+  - url: https://cloud.google.com/learn/what-is-multicloud
+    title: "What is multicloud? (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["multicloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

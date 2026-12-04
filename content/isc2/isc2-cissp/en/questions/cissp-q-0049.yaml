@@ -1,0 +1,31 @@
+id: cissp-q-0049
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Attackers use precomputed hash tables to crack a stolen password database quickly."
+question: "What would have defeated this?"
+options:
+  - { id: a, text: "Unique salts per password with a slow hashing function" }
+  - { id: b, text: "Encrypting the database with the same key for all rows" }
+  - { id: c, text: "Longer usernames" }
+  - { id: d, text: "Storing passwords in plain text" }
+answer: [a]
+explanation:
+  correct: "Salts make precomputed tables useless, and slow functions raise the cost of guessing."
+  wrong:
+    b: "Hashes are still the target."
+    c: "Not related."
+    d: "Worse."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/side_channel_attack
+    title: "Side-channel attack (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["side-channel"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

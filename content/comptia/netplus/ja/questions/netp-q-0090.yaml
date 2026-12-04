@@ -1,0 +1,16 @@
+id: netp-q-0090
+exam: netplus
+lang: ja
+scenario: "ある ACL には「permit TCP any host 10.0.5.10 eq 443; deny IP any any」というルールが設定されています。ユーザーが 10.0.5.10 へ SSH 接続を試みました。"
+question: "どのような結果になりますか。"
+options:
+  - { id: a, text: "SSH は拒否される" }
+  - { id: b, text: "ホストが記載されているため SSH は許可される" }
+  - { id: c, text: "ACL は無視される" }
+  - { id: d, text: "暗黙の許可により SSH は許可される" }
+explanation:
+  correct: "そのホストへの HTTPS のみが許可ルールに一致するため、SSH は拒否ルールに該当します。"
+  wrong:
+    b: "ポート 443 のみが許可されています。"
+    c: "ACL は記述順に適用されます。"
+    d: "ACL の末尾には暗黙の拒否があります。"

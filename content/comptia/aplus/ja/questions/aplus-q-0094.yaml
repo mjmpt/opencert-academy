@@ -1,0 +1,16 @@
+id: aplus-q-0094
+exam: aplus
+lang: ja
+scenario: "ユーザーが invoice.pdf.exe という名前の添付ファイルが本当にPDFかどうかを確認したいと考えています。"
+question: "どの設定が役立ちますか。"
+options:
+  - { id: a, text: "エクスプローラーのオプションでファイル拡張子を表示する" }
+  - { id: b, text: "インデックスのオプション" }
+  - { id: c, text: "電源オプション" }
+  - { id: d, text: "サウンド" }
+explanation:
+  correct: "拡張子を表示することで、二重拡張子を見分けることができます。"
+  wrong:
+    b: "検索に関する設定です。"
+    c: "スリープ設定です。"
+    d: "オーディオデバイスの設定です。"

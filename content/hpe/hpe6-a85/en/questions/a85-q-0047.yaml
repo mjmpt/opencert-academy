@@ -1,0 +1,31 @@
+id: a85-q-0047
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A template applies to 12 switches; one model uses different uplink port numbers."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Configure that switch by hand" }
+  - { id: b, text: "Use a second set of VLANs" }
+  - { id: c, text: "Leave the switch without uplinks" }
+  - { id: d, text: "Use a per-device variable for uplink ports" }
+answer: [d]
+explanation:
+  correct: "Template variables handle per-device differences while keeping one template."
+  wrong:
+    a: "Causes drift."
+    b: "Unrelated."
+    c: "Breaks it."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation"
+    checked: 2026-11-25
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

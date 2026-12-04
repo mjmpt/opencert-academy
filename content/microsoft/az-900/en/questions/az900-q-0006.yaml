@@ -1,0 +1,41 @@
+id: az900-q-0006
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A ticket sales site runs on four identical web servers. When a concert goes on
+  sale, traffic jumps tenfold for two hours. The team wants more servers during
+  the peak and fewer afterwards.
+question: >
+  What is this kind of scaling called?
+options:
+  - { id: a, text: "Scaling up, by giving each server more CPU and memory" }
+  - { id: b, text: "Scaling out, by adding more server instances" }
+  - { id: c, text: "Geo-replication, by copying the site to another region" }
+  - { id: d, text: "High availability, by placing servers in availability zones" }
+answer: [b]
+explanation:
+  correct: >
+    Adding or removing instances to match demand is horizontal scaling, also
+    called scaling out and in. It is one of the scalability benefits of the cloud.
+  wrong:
+    a: Scaling up (vertical scaling) changes the size of each server, not the number of servers.
+    c: Copying to another region is about resilience and latency, not about handling a two-hour peak.
+    d: Availability zones protect against datacenter failure. They do not add capacity during a peak.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
+    title: "Describe the benefits of using cloud services (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["scalability"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

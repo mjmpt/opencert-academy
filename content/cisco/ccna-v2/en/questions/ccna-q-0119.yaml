@@ -1,0 +1,31 @@
+id: ccna-q-0119
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script reads interface data from a router as JSON over HTTPS, using YANG-modeled URLs."
+question: "Which protocol is it using?"
+options:
+  - { id: a, text: "NETCONF" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "RESTCONF" }
+  - { id: d, text: "Syslog" }
+answer: [c]
+explanation:
+  correct: "RESTCONF provides REST-style access over HTTPS to YANG-defined data, with JSON or XML encoding."
+  wrong:
+    a: "Uses SSH and XML."
+    b: "Uses UDP and MIBs."
+    d: "Sends log messages."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040
+    title: "RFC 8040, RESTCONF Protocol"
+    checked: 2026-11-25
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

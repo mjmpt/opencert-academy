@@ -1,0 +1,16 @@
+id: cissp-q-0024
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司将面向全体员工的安全意识、面向特定角色的培训，以及面向专业人员的教育区分开来。"
+question: "哪一项活动属于培训？"
+options:
+  - { id: a, text: "大厅里关于尾随进入的海报" }
+  - { id: b, text: "面向开发人员的安全编码课程" }
+  - { id: c, text: "大学的安全学位" }
+  - { id: d, text: "每月一期的通讯简报" }
+explanation:
+  correct: "培训用于培养与角色相关的技能；安全意识用于引起注意；教育则培养深厚的知识。"
+  wrong:
+    a: "这属于安全意识。"
+    c: "这属于教育。"
+    d: "这属于安全意识。"

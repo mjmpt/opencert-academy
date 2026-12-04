@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: fr
+scenario: "Un conseil d'administration voit un score de conformité de 78 % dans Compliance Manager."
+question: "Que signifie ce score ?"
+options:
+  - { id: a, text: "L'organisation est certifiée conforme à la réglementation" }
+  - { id: b, text: "Il mesure la progression dans la réalisation des actions d'amélioration" }
+  - { id: c, text: "78 % des utilisateurs ont suivi la formation" }
+  - { id: d, text: "78 % des appareils sont en bon état" }
+explanation:
+  correct: "Le score de conformité reflète la progression des actions d'amélioration, pondérées selon leur type ; il ne garantit pas la conformité légale."
+  wrong:
+    a: "Le score n'est pas une certification."
+    c: "Ce n'est pas ce qu'il mesure."
+    d: "Ce serait une mesure d'appareils."

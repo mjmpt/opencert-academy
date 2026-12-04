@@ -1,0 +1,23 @@
+id: az900-q-0055
+exam: az-900
+lang: pt-br
+scenario: >
+  Um arquiteto calcula, na calculadora de preços, o mesmo tamanho de VM, disco e
+  horas para duas regiões. A estimativa mensal de uma região é bem maior que a da
+  outra, embora nada mais tenha mudado.
+question: >
+  O que explica a diferença?
+options:
+  - { id: a, text: "Geografia: os preços do mesmo serviço podem variar entre regiões" }
+  - { id: b, text: "A calculadora de preços soma uma margem aleatória a cada estimativa" }
+  - { id: c, text: "Uma região cobra pelos dados de entrada e a outra não" }
+  - { id: d, text: "Grupos de recursos em algumas regiões têm taxa mensal" }
+explanation:
+  correct: >
+    A geografia é um dos fatores que afetam o custo. Energia, mão de obra, impostos e
+    demanda variam entre locais, então o mesmo recurso pode custar mais em uma região
+    do que em outra.
+  wrong:
+    b: "A calculadora usa os preços publicados. Ela não soma margens aleatórias."
+    c: "A transferência de dados de entrada em geral é gratuita em todas as regiões."
+    d: "Grupos de recursos são contêineres gratuitos em todas as regiões."

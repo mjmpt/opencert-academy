@@ -1,0 +1,16 @@
+id: az900-q-0109
+exam: az-900
+lang: zh-hant
+scenario: "一家公司希望代管一個具有內建自動擴展、部署槽和受管理修補程式的 .NET Web 應用程式。"
+question: "哪一項代管選項最符合需求？"
+options:
+  - { id: a, text: "具備 IIS 的虛擬機器" }
+  - { id: b, text: "Azure App Service" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "App Service 是一個針對 Web 應用程式和 API 的受管理 PaaS 平台。"
+  wrong:
+    a: "客戶必須自行修補作業系統。"
+    c: "用於虛擬桌面。"
+    d: "用於資料傳輸。"

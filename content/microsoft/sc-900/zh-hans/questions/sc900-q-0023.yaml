@@ -1,0 +1,16 @@
+id: sc900-q-0023
+exam: sc-900
+lang: zh-hans
+scenario: "一位 CTO 希望看到一个单一百分比，显示云环境遵循安全建议的程度。"
+question: "哪项 Defender for Cloud 功能提供此功能？"
+options:
+  - { id: a, text: "安全分数（Secure score）" }
+  - { id: b, text: "合规分数（Compliance score）" }
+  - { id: c, text: "事件严重性" }
+  - { id: d, text: "保留标签" }
+explanation:
+  correct: "Defender for Cloud 的安全分数总结了安全态势；修复建议项会提高该分数。"
+  wrong:
+    b: "这是 Purview 对合规操作的衡量标准。"
+    c: "适用于警报。"
+    d: "属于 Purview 数据生命周期。"

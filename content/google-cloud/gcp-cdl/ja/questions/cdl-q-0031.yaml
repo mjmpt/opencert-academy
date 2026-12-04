@@ -1,0 +1,16 @@
+id: cdl-q-0031
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は、パートナーに公開している API について、API キー、クォータ、開発者ポータル、利用状況の分析、課金が必要です。"
+question: "これらの機能を提供するプロダクトはどれですか。"
+options:
+  - { id: a, text: "Apigee API Management" }
+  - { id: b, text: "Cloud DNS" }
+  - { id: c, text: "Pub/Sub" }
+  - { id: d, text: "Cloud Armor" }
+explanation:
+  correct: "Apigee は、開発者ポータルと分析機能を備え、API を保護、公開、監視し、収益化します。"
+  wrong:
+    b: "DNS は名前を解決するものです。"
+    c: "Pub/Sub はメッセージングです。"
+    d: "Cloud Armor は DDoS や Web 攻撃から保護しますが、API の管理や収益化は行いません。"

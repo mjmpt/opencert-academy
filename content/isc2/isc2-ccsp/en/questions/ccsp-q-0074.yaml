@@ -1,0 +1,31 @@
+id: ccsp-q-0074
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering drawing protected with IRM was sent to a supplier. The contract ended last week."
+question: "Which IRM capability lets the company stop the supplier from opening the file?"
+options:
+  - { id: a, text: "Watermarking" }
+  - { id: b, text: "Storage encryption on the company's file server" }
+  - { id: c, text: "Central revocation of the usage rights" }
+  - { id: d, text: "Deleting the email from the sent folder" }
+answer: [c]
+explanation:
+  correct: "IRM checks rights with a policy server, so the owner can revoke access to copies stored anywhere."
+  wrong:
+    a: "Marks the file; does not block access."
+    b: "The copy is already at the supplier."
+    d: "The supplier still has the file."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/digital_rights_management
+    title: "Digital rights management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

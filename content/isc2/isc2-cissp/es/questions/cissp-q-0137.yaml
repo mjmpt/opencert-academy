@@ -1,0 +1,16 @@
+id: cissp-q-0137
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema guarda datos públicos de productos (impacto bajo), direcciones de clientes (impacto moderado) y registros de pagos (impacto alto en confidencialidad)."
+question: "Según la lógica del valor máximo de FIPS 199, ¿cómo se categoriza el sistema en cuanto a confidencialidad?"
+options:
+  - { id: a, text: "Bajo" }
+  - { id: b, text: "Alto" }
+  - { id: c, text: "Moderado" }
+  - { id: d, text: "No se categoriza hasta que se trasladen todos los datos" }
+explanation:
+  correct: "El sistema adopta el nivel de impacto más alto de cualquier tipo de información que maneja, así que la confidencialidad es alta."
+  wrong:
+    a: "El tipo de información más bajo no fija el nivel."
+    c: "Gana el tipo de información más alto."
+    d: "La categorización se hace sobre el sistema tal como está."

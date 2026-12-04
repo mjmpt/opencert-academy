@@ -1,0 +1,16 @@
+id: netp-q-0112
+exam: netplus
+lang: ja
+scenario: "チームは、WAN リンクを挟んだ自社の 2 台のサーバー間の実効スループットを測定する必要があります。"
+question: "この目的に適しているツールはどれですか。"
+options:
+  - { id: a, text: "nslookup" }
+  - { id: b, text: "トーナープローブ" }
+  - { id: c, text: "arp" }
+  - { id: d, text: "iperf" }
+explanation:
+  correct: "iperf は 2 つのエンドポイント間でトラフィックを生成し、スループットを測定します。"
+  wrong:
+    a: "DNS の確認に使用します。"
+    b: "ケーブルの追跡に使用します。"
+    c: "アドレスのマッピング確認に使用します。"

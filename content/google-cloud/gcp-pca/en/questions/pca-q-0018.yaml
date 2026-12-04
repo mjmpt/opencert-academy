@@ -1,0 +1,31 @@
+id: pca-q-0018
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center closes in 12 months. 120 vendor appliances are certified only on VMware and cannot be changed."
+question: "Which migration path fits them?"
+options:
+  - { id: a, text: "Google Cloud VMware Engine" }
+  - { id: b, text: "Refactor to Cloud Run" }
+  - { id: c, text: "Rewrite as microservices" }
+  - { id: d, text: "Retire them" }
+answer: [a]
+explanation:
+  correct: "VMware Engine runs VMware workloads without conversion, meeting the deadline."
+  wrong:
+    b: "Not possible for vendor appliances."
+    c: "Not possible."
+    d: "They are still needed."
+sources:
+  - url: https://cloud.google.com/vmware-engine/docs/overview
+    title: "Google Cloud VMware Engine overview"
+    checked: 2026-11-24
+    expect: ["vmware engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

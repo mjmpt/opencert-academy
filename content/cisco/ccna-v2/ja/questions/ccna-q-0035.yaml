@@ -1,0 +1,16 @@
+id: ccna-q-0035
+exam: ccna-v2
+lang: ja
+scenario: "DS1 の show standby brief は、プライオリティ 110、P フラグなし、状態 Standby を表示しています。DS2 はプライオリティ 100、状態 Active を表示しています。DS1 は最近再起動しました。"
+question: "なぜ DS1 は Active ではないのですか。"
+options:
+  - { id: a, text: "そのプライオリティが DS2 より低い" }
+  - { id: b, text: "HSRP は常に最も小さい IP のルータを優先する" }
+  - { id: c, text: "仮想 IP が誤っている" }
+  - { id: d, text: "DS1 でプリエンプトが有効になっていない" }
+explanation:
+  correct: "HSRP のプリエンプトは既定でオフなので、戻ってきた優先度の高いルータは、Active の役割を取り戻しません。"
+  wrong:
+    a: "110 は 100 より高い値です。"
+    b: "まずプライオリティが比較されます。"
+    c: "どちらも同じグループの動作を示しています。"

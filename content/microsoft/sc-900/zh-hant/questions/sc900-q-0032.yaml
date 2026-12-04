@@ -1,0 +1,16 @@
+id: sc900-q-0032
+exam: sc-900
+lang: zh-hant
+scenario: "受感染的筆電必須從網路中隔離，同時調查人員仍需保有對它的遠端存取。"
+question: "哪一項產品提供裝置隔離與端點偵測及回應功能？"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "Defender for Endpoint 提供 EDR 與回應動作，例如隔離裝置。"
+  wrong:
+    a: "負責電子郵件與協作。"
+    b: "負責活動記錄。"
+    d: "負責機密儲存。"

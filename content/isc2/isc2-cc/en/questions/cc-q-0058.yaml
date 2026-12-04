@@ -1,0 +1,31 @@
+id: cc-q-0058
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A file server has no backups. Ransomware is common in the sector."
+question: "In risk terms, what is the missing backup?"
+options:
+  - { id: a, text: "A vulnerability" }
+  - { id: b, text: "A threat" }
+  - { id: c, text: "An asset" }
+  - { id: d, text: "A control" }
+answer: [a]
+explanation:
+  correct: "A vulnerability is a weakness a threat can exploit."
+  wrong:
+    b: "Ransomware is the threat."
+    c: "The server and data are assets."
+    d: "It is the absence of one."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk
+    title: "Risk (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

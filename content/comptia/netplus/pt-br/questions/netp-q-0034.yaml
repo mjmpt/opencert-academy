@@ -1,0 +1,16 @@
+id: netp-q-0034
+exam: netplus
+lang: pt-br
+scenario: "Um engenheiro precisa de quatro sub-redes de mesmo tamanho a partir de 10.20.0.0/24."
+question: "Qual prefixo gera quatro sub-redes iguais?"
+options:
+  - { id: a, text: "/26" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/27" }
+  - { id: d, text: "/23" }
+explanation:
+  correct: "Tomar dois bits de um /24 gera quatro sub-redes /26 de 64 endereços cada."
+  wrong:
+    b: "Duas sub-redes."
+    c: "Oito sub-redes."
+    d: "Maior que a rede original."

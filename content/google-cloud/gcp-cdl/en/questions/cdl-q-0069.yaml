@@ -1,0 +1,31 @@
+id: cdl-q-0069
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small security team wants one service that finds public buckets, overly broad IAM grants and other misconfigurations across its Google Cloud projects and ranks them."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Google Threat Intelligence" }
+  - { id: b, text: "Cloud Armor" }
+  - { id: c, text: "Certificate Manager" }
+  - { id: d, text: "Security Command Center" }
+answer: [d]
+explanation:
+  correct: "Security Command Center discovers, prioritizes and helps remediate risks and misconfigurations across the Google Cloud environment."
+  wrong:
+    a: "Provides insight into attackers, not a list of your misconfigurations."
+    b: "Protects web apps at the edge."
+    c: "Manages TLS certificates."
+sources:
+  - url: https://cloud.google.com/security-command-center/docs/security-command-center-overview
+    title: "Security Command Center overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Security Command Center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sp8-q-0078
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two companies want to record that they intend to cooperate on a research project. They are not ready to commit to binding terms."
+question: "Which document fits?"
+options:
+  - { id: a, text: "Service-level agreement" }
+  - { id: b, text: "Memorandum of understanding" }
+  - { id: c, text: "Statement of work" }
+  - { id: d, text: "Master service agreement" }
+answer: [b]
+explanation:
+  correct: "An MOU states shared intent and is usually not legally binding."
+  wrong:
+    a: "SLAs set measurable service targets."
+    c: "A SOW defines specific deliverables under a contract."
+    d: "An MSA sets binding general terms."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-25
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

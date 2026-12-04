@@ -1,0 +1,36 @@
+id: clf-q-0046
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A rendering job processes frames in small pieces and can restart any piece that is
+  interrupted. The studio wants the lowest compute cost.
+question: >
+  Which EC2 purchasing option fits?
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "On-Demand Instances" }
+  - { id: c, text: "Dedicated Instances" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+answer: [a]
+explanation:
+  correct: >
+    Spot Instances use spare capacity at a large discount. AWS can reclaim them, which is
+    fine for work that tolerates interruption.
+  wrong:
+    b: On-Demand works but costs more than Spot for interruptible work.
+    c: Dedicated Instances add isolation and cost more.
+    d: Capacity Reservations guarantee capacity at On-Demand prices.
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: Amazon EC2 billing and purchasing options (AWS documentation)
+    checked: 2026-11-22
+    expect: ["Spot Instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

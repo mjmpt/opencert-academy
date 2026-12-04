@@ -1,0 +1,31 @@
+id: cbr-q-0065
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The IPS correctly detects a real exploit attempt for a Linux mail server flaw. The target is a Windows web server that does not run that software."
+question: "How should the analyst record it?"
+options:
+  - { id: a, text: "True positive with no impact" }
+  - { id: b, text: "False positive" }
+  - { id: c, text: "False negative" }
+  - { id: d, text: "Confirmed incident with data loss" }
+answer: [a]
+explanation:
+  correct: "The detection was correct, so it is a true positive, but the attack could not succeed against that target: no impact."
+  wrong:
+    b: "The attack was real."
+    c: "An alert was raised."
+    d: "The target was not vulnerable."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["false positive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

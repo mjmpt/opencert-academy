@@ -1,0 +1,16 @@
+id: ace-q-0056
+exam: gcp-ace
+lang: es
+scenario: "Un desarrollador necesita comprobar el efecto de un comando de gcloud en la configuración antes de escribirlo en un script, usando una terminal en el navegador con la CLI ya instalada."
+question: "¿Qué herramienta está disponible?"
+options:
+  - { id: a, text: "Cloud Monitoring" }
+  - { id: b, text: "Cloud Storage FUSE" }
+  - { id: c, text: "Cloud Interconnect" }
+  - { id: d, text: "Cloud Shell" }
+explanation:
+  correct: "Cloud Shell ofrece una terminal en el navegador con gcloud preinstalado."
+  wrong:
+    a: "Es para métricas."
+    b: "Es para acceder a archivos."
+    c: "Es para conexión de red."

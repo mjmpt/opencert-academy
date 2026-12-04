@@ -1,0 +1,16 @@
+id: aif-q-0057
+exam: aif-c01
+lang: es
+scenario: "Un asistente debe responder preguntas a partir de 9.000 manuales internos que cambian cada mes, y citar la fuente de cada respuesta."
+question: "¿Qué enfoque encaja mejor?"
+options:
+  - { id: a, text: "Generación aumentada por recuperación con Amazon Bedrock Knowledge Bases" }
+  - { id: b, text: "Preentrenar un modelo fundacional nuevo con los manuales" }
+  - { id: c, text: "Subir la temperatura" }
+  - { id: d, text: "Ajustar el modelo una sola vez con los manuales" }
+explanation:
+  correct: "RAG recupera los pasajes vigentes en el momento de la solicitud y puede devolver citas; Bedrock Knowledge Bases gestiona el flujo."
+  wrong:
+    b: "Es muchísimo más caro, y cada cambio mensual exigiría reentrenar."
+    c: "La temperatura no aporta conocimiento."
+    d: "El ajuste fino fija una instantánea, no cita fuentes y debe repetirse con cada cambio."

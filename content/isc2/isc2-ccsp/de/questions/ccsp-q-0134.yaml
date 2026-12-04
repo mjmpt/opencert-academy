@@ -1,0 +1,16 @@
+id: ccsp-q-0134
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Anbieter erkennt einen Vorfall, der den Mandanten eines Kunden betrifft, findet dort jedoch keinen Ansprechpartner."
+question: "Was hätten Vertrag und Runbooks definieren müssen?"
+options:
+  - { id: a, text: "Einen höheren Preis" }
+  - { id: b, text: "Eine längere Vertragslaufzeit" }
+  - { id: c, text: "Benannte Sicherheitskontakte, Meldefristen und Eskalationswege auf beiden Seiten" }
+  - { id: d, text: "Dass der Anbieter alles allein übernimmt" }
+explanation:
+  correct: "Vereinbarte Ansprechpartner und Fristen sorgen dafür, dass die Vorfallkommunikation zwischen Kunde und Anbieter funktioniert."
+  wrong:
+    a: "Nicht relevant."
+    b: "Nicht relevant."
+    d: "Entscheidungen des Kunden sind weiterhin erforderlich."

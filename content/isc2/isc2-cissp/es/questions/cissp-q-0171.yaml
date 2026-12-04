@@ -1,0 +1,16 @@
+id: cissp-q-0171
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa devuelve portátiles alquilados con unidades de cifrado automático. Quiere una forma rápida y verificable de hacer los datos irrecuperables."
+question: "¿Qué método encaja?"
+options:
+  - { id: a, text: "Borrar los archivos y vaciar la papelera" }
+  - { id: b, text: "Formatear la unidad una vez" }
+  - { id: c, text: "Borrado criptográfico de la clave de cifrado del soporte" }
+  - { id: d, text: "Desmagnetizar los SSD" }
+explanation:
+  correct: "El borrado criptográfico destruye la clave, de modo que los datos cifrados no pueden leerse. SP 800-88 lo incluye como método de purga para los soportes que lo admiten."
+  wrong:
+    a: "Los datos siguen siendo recuperables."
+    b: "No es sanitización."
+    d: "No funciona en soportes flash."

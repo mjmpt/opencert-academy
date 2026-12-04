@@ -1,0 +1,19 @@
+id: az900-q-0042
+exam: az-900
+lang: fr
+scenario: >
+  Une agence fédérale américaine souhaite utiliser Azure. Ses règles exigent un cloud qui soit physiquement et logiquement séparé du cloud commercial et exploité par du personnel américain habilité.
+question: >
+  Quelle option répond à ces exigences ?
+options:
+  - { id: a, text: "Azure Government, un cloud souverain" }
+  - { id: b, text: "N'importe quelle région Azure publique aux États-Unis" }
+  - { id: c, text: "Deux zones de disponibilité dans East US" }
+  - { id: d, text: "Un abonnement dédié dans le cloud commercial" }
+explanation:
+  correct: >
+    Les régions souveraines sont des instances distinctes d'Azure répondant à des besoins de conformité spécifiques. Azure Government est isolé d'Azure commercial et dessert les agences gouvernementales américaines et leurs partenaires.
+  wrong:
+    b: Les régions américaines commerciales ne sont pas séparées physiquement du reste d'Azure mondial.
+    c: Les zones de disponibilité améliorent la résilience à l'intérieur d'une région commerciale. Il ne s'agit pas d'un cloud séparé.
+    d: Un abonnement est une limite de facturation et d'accès, et non un environnement cloud isolé.

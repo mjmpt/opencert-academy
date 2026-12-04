@@ -1,0 +1,16 @@
+id: cissp-q-0107
+exam: isc2-cissp
+lang: de
+scenario: "Systeme werden am Ausweichstandort hochgefahren und verarbeiten echte Transaktionen, während der Hauptstandort weiterläuft."
+question: "Um welchen DR-Test handelt es sich?"
+options:
+  - { id: a, text: "Paralleltest" }
+  - { id: b, text: "Full-Interruption-Test" }
+  - { id: c, text: "Tabletop-Übung" }
+  - { id: d, text: "Read-through-Prüfung" }
+explanation:
+  correct: "Ein Paralleltest betreibt den Ausweichstandort parallel zum Produktivbetrieb, ohne diesen zu unterbrechen."
+  wrong:
+    b: "Dabei würde der Hauptstandort heruntergefahren."
+    c: "Nur eine Diskussion."
+    d: "Nur eine Dokumentenprüfung."

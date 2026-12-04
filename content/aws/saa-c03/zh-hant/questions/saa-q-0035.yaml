@@ -1,0 +1,16 @@
+id: saa-q-0035
+exam: saa-c03
+lang: zh-hant
+scenario: "來自數千輛汽車的 GPS 事件必須由詐欺偵測應用程式在數秒內依每輛車的順序進行處理，且必須具備重播過去一天資料的能力。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon Data Firehose" }
+  - { id: b, text: "Amazon SQS 標準佇列" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Kinesis Data Streams" }
+explanation:
+  correct: "Kinesis Data Streams 在每個分片（shard）中提供有序記錄、即時消費者以及可設定用於重播的保留期間。"
+  wrong:
+    a: "Firehose 負責將資料傳送至目的地；它不支援具備重播功能的自訂有序消費者。"
+    b: "不保證順序且不支援重播。"
+    c: "DataSync 用於傳輸檔案。"

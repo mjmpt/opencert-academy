@@ -1,0 +1,16 @@
+id: dva-q-0048
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 SAM 模板使用了 AWS::Serverless::Function 资源。"
+question: "模板中的 Transform 行有什么作用？"
+options:
+  - { id: a, text: "将模板从 YAML 转换为 JSON" }
+  - { id: b, text: "指示 CloudFormation 将 SAM 资源类型展开为标准的 CloudFormation 资源" }
+  - { id: c, text: "加密模板" }
+  - { id: d, text: "在部署前运行单元测试" }
+explanation:
+  correct: "Transform AWS::Serverless-2016-10-31 会让 CloudFormation 使用 SAM 处理模板，从而展开简写的无服务器资源类型。"
+  wrong:
+    a: "格式转换不是它的用途。"
+    c: "与此无关。"
+    d: "SAM 不会在部署时运行测试。"

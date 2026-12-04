@@ -1,0 +1,16 @@
+id: ccsp-q-0024
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某团队希望按类别系统性地识别每个组件的威胁：仿冒、篡改、抵赖、信息泄露、拒绝服务与权限提升。"
+question: "这是哪种方法？"
+options:
+  - { id: a, text: "DREAD" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "PASTA" }
+  - { id: d, text: "CVSS" }
+explanation:
+  correct: "STRIDE 为每个系统元素与数据流对威胁进行分类。"
+  wrong:
+    a: "是一种风险评级模型。"
+    c: "是一种七阶段以风险为核心的流程。"
+    d: "用于漏洞评分。"

@@ -1,0 +1,31 @@
+id: cc-q-0010
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy lab instrument cannot run encryption or endpoint software. The team isolates it on its own network segment and monitors all its traffic closely."
+question: "What kind of control is the isolation and monitoring?"
+options:
+  - { id: a, text: "Deterrent" }
+  - { id: b, text: "Compensating" }
+  - { id: c, text: "Corrective" }
+  - { id: d, text: "Administrative only" }
+answer: [b]
+explanation:
+  correct: "A compensating control is an alternative used when the normal control cannot be applied."
+  wrong:
+    a: "It does not discourage attackers; it replaces missing protections."
+    c: "Nothing is being repaired."
+    d: "Network isolation and monitoring are technical."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/compensating_security_control
+    title: "Compensating security control (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["compensating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

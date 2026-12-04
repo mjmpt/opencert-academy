@@ -1,0 +1,16 @@
+id: az900-q-0066
+exam: az-900
+lang: es
+scenario: "Un banco mantiene sus sistemas centrales en su propio centro de datos y ejecuta su sitio web público en Azure, con ambos conectados."
+question: "¿Qué modelo de nube es este?"
+options:
+  - { id: a, text: "Nube híbrida" }
+  - { id: b, text: "Solo nube pública" }
+  - { id: c, text: "Solo nube privada" }
+  - { id: d, text: "Nube comunitaria" }
+explanation:
+  correct: "La nube híbrida combina entornos públicos y privados que funcionan juntos."
+  wrong:
+    b: "Parte del entorno está en las instalaciones propias."
+    c: "El sitio web se ejecuta en una nube pública."
+    d: "La comparten organizaciones con necesidades comunes, lo que no se describe aquí."

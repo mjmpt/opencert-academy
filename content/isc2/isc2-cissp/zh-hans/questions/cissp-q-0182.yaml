@@ -1,0 +1,16 @@
+id: cissp-q-0182
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某组织希望衡量其软件安全实践的成熟度，并按业务职能规划改进工作。"
+question: "哪个模型是为此设计的？"
+options:
+  - { id: a, text: "OWASP SAMM" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "CVSS" }
+  - { id: d, text: "OSI 模型" }
+explanation:
+  correct: "SAMM 是一个软件保障成熟度模型，其实践按业务职能分组，并为每项职能设定成熟度等级。"
+  wrong:
+    b: "一种威胁分类方法。"
+    c: "为漏洞评分。"
+    d: "网络分层。"

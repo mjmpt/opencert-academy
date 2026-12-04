@@ -1,0 +1,16 @@
+id: az900-q-0069
+exam: az-900
+lang: fr
+scenario: "Un détaillant dispose d'un système stable sur site mais a besoin d'une capacité supplémentaire dans Azure lors du pic des fêtes de fin d'année."
+question: "Quel modèle prend en charge ce schéma d'extension vers le cloud (cloud bursting) ?"
+options:
+  - { id: a, text: "Cloud hybride" }
+  - { id: b, text: "Cloud privé uniquement" }
+  - { id: c, text: "Cloud public uniquement" }
+  - { id: d, text: "Sur site avec davantage de serveurs achetés pour le pic" }
+explanation:
+  correct: "Le cloud hybride permet aux systèmes sur site d'utiliser la capacité du cloud public lorsque la demande augmente."
+  wrong:
+    b: "Pas d'accès à une capacité publique supplémentaire."
+    c: "Le système de base reste sur site."
+    d: "Dépense d'investissement, pas un modèle de cloud."

@@ -1,0 +1,16 @@
+id: netp-q-0019
+exam: netplus
+lang: de
+scenario: "Ein Dateiserver gibt Ordner für Windows-Clients frei, und eine Firewall-Regel muss dies zulassen."
+question: "Welcher Port wird verwendet?"
+options:
+  - { id: a, text: "TCP 21" }
+  - { id: b, text: "TCP 389" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "TCP 1433" }
+explanation:
+  correct: "Die SMB-Dateifreigabe verwendet TCP 445."
+  wrong:
+    a: "FTP-Steuerung."
+    b: "LDAP."
+    d: "SQL Server."

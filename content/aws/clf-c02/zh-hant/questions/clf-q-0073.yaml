@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: zh-hant
+scenario: "一款社群應用程式想推薦好友，方法是找出與使用者有多個共同連結、群組與活動的人。"
+question: "哪一項資料庫服務專為這類關係查詢設計？"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptune 是圖形資料庫，專為社群網路與詐欺集團等高度相連的資料設計。"
+  wrong:
+    a: "它依鍵值存取資料，而不是走訪關係。"
+    b: "它是記憶體內快取。"
+    d: "關聯式的 join 在深層關係查詢中會變得緩慢且複雜。"

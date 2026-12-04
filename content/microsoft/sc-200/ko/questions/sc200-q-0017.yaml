@@ -1,0 +1,16 @@
+id: sc200-q-0017
+exam: sc-200
+lang: ko
+scenario: "2,000대의 워크스테이션에 에이전트를 설치할 수 없지만 회사에서 이미 그룹 정책(Group Policy)을 사용하고 있으며, 보안 이벤트가 Microsoft Sentinel에 도달해야 합니다."
+question: "팀은 무엇을 계획해야 합니까?"
+options:
+  - { id: a, text: "어쨌든 모든 워크스테이션에 AMA 설치" }
+  - { id: b, text: "AMA를 통한 Syslog 사용" }
+  - { id: c, text: "노트북에서 워크스테이션 쿼리" }
+  - { id: d, text: "AMA를 실행하는 수집기 서버로의 Windows Event Forwarding 구성" }
+explanation:
+  correct: "WEF는 구독을 통해 여러 클라이언트에서 수집기로 이벤트를 전달하며, 수집기의 AMA가 전달된 이벤트를 Microsoft Sentinel로 전송합니다."
+  wrong:
+    a: "이 시나리오에서는 허용되지 않습니다."
+    b: "Windows는 기본적으로 syslog를 전송하지 않습니다."
+    c: "수집 방법이 아닙니다."

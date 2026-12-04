@@ -1,0 +1,31 @@
+id: cbr-q-0090
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker posts on a forum that they will target the company's web portal next week."
+question: "According to NIST, what is this signal?"
+options:
+  - { id: a, text: "An indicator" }
+  - { id: b, text: "A precursor" }
+  - { id: c, text: "An eradication step" }
+  - { id: d, text: "A true negative" }
+answer: [b]
+explanation:
+  correct: "A precursor is a sign that an incident may occur in the future, such as a threat or a scan of the target."
+  wrong:
+    a: "Indicators show an attack may be happening or happened."
+    c: "That removes the cause of an incident."
+    d: "That classifies detection results."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["incident handling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

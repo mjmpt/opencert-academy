@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: it
+scenario: "Un'azienda sposta la posta elettronica su Microsoft 365, un servizio SaaS."
+question: "Secondo il modello di responsabilità condivisa, quale responsabilità resta sempre a carico del cliente?"
+options:
+  - { id: a, text: "Sicurezza del datacenter fisico" }
+  - { id: b, text: "Applicazione delle patch al sistema operativo dei server di posta" }
+  - { id: c, text: "Account, identità e i dati che conservano" }
+  - { id: d, text: "Rete fisica" }
+explanation:
+  correct: "In ogni modello di servizio il cliente conserva la responsabilità per informazioni e dati, dispositivi, e account e identità."
+  wrong:
+    a: "È sempre a carico del provider."
+    b: "In SaaS se ne occupa il provider."
+    d: "È sempre a carico del provider."

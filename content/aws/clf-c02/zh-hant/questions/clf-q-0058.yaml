@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司的開發伺服器在 AWS 上整夜及每個週末都在執行，但開發人員只在平日上午 8 點到下午 6 點工作。"
+question: "哪一項變更最能直接降低成本？"
+options:
+  - { id: a, text: "為每台伺服器購買三年期的預留執行個體" }
+  - { id: b, text: "排程讓伺服器在工作時間以外停止運作" }
+  - { id: c, text: "將伺服器移到專用主機" }
+  - { id: d, text: "啟用 AWS Shield Advanced" }
+explanation:
+  correct: "採用隨用隨付的定價時，沒有人使用執行個體時將其停止，就能省下大部分的運算成本。自動化是雲端經濟效益的核心部分。"
+  wrong:
+    a: "承諾購買的折扣，適用於您可能根本用不到的時數。"
+    c: "專用主機用於授權與合規需求，成本也較高。"
+    d: "Shield Advanced 是 DDoS 防護，不是節省成本的方案。"

@@ -1,0 +1,16 @@
+id: a85-q-0005
+exam: hpe6-a85
+lang: es
+scenario: "Un switch de 48 puertos alimentará 12 AP de hasta 25,5 W cada uno y 30 teléfonos de unos 6 W. Su presupuesto PoE es de 370 W."
+question: "¿Cuál es la conclusión?"
+options:
+  - { id: a, text: "El presupuesto es suficiente y con margen" }
+  - { id: b, text: "La carga máxima (unos 486 W) supera el presupuesto, así que hace falta más presupuesto o repartir la carga" }
+  - { id: c, text: "El presupuesto PoE no importa para los AP" }
+  - { id: d, text: "Los teléfonos no usan PoE" }
+explanation:
+  correct: "12 x 25,5 W = 306 W más 30 x 6 W = 180 W da unos 486 W, por encima de 370 W. El LLD debe resolverlo."
+  wrong:
+    a: "La carga máxima es de unos 486 W, por encima de 370 W."
+    c: "Sí importa."
+    d: "La mayoría de los teléfonos IP lo usan."

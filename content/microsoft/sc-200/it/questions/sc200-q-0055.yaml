@@ -1,0 +1,16 @@
+id: sc200-q-0055
+exam: sc-200
+lang: it
+scenario: "Un analista ipotizza che gli attaccanti usino certutil.exe per scaricare file sui dispositivi."
+question: "Quale approccio con query verifica l'ipotesi?"
+options:
+  - { id: a, text: "Interrogare EmailAttachmentInfo per certutil" }
+  - { id: b, text: "Interrogare DeviceProcessEvents per FileName == \"certutil.exe\" con righe di comando che contengono URL o pattern urlcache" }
+  - { id: c, text: "Interrogare IdentityInfo" }
+  - { id: d, text: "Aprire solo threat analytics" }
+explanation:
+  correct: "Gli eventi di processo con le righe di comando mostrano l'abuso di strumenti di sistema, come i download con certutil."
+  wrong:
+    a: "I dati delle email non mostrano l'esecuzione dei processi."
+    c: "Contiene i dettagli degli account."
+    d: "I report non interrogano i dispositivi."

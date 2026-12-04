@@ -1,0 +1,16 @@
+id: ace-q-0008
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma API HTTP sem estado tem tráfego imprevisível, às vezes nenhum por horas. A equipe não quer servidores nem clusters para gerenciar e quer não pagar nada quando ociosa."
+question: "Qual plataforma se encaixa?"
+options:
+  - { id: a, text: "Grupo gerenciado de instâncias do Compute Engine" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "GKE Standard" }
+  - { id: d, text: "Bare Metal Solution" }
+explanation:
+  correct: "O Cloud Run roda contêineres de forma serverless e escala a zero quando não há tráfego."
+  wrong:
+    a: "VMs cobram enquanto estão ligadas."
+    c: "Exige gerenciar node pools."
+    d: "Muito além da necessidade."

@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: de
+scenario: "Der Betrieb möchte eine Warnung, wenn die CPU einer VM 15 Minuten lang über 90 Prozent bleibt, und eine Benachrichtigung an den Bereitschaftsingenieur."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Eine Arbeitsmappe in Log Analytics" }
+  - { id: b, text: "Eine Metrikwarnungsregel in Azure Monitor mit einer Aktionsgruppe" }
+  - { id: c, text: "Eine Azure-Policy-Zuweisung" }
+  - { id: d, text: "Eine Lebenszyklusregel für Speicher" }
+explanation:
+  correct: "Metrikwarnungsregeln werten Metriken über ein Zeitfenster aus und rufen Aktionsgruppen auf, die SMS, E-Mail, Push- oder Webhook-Benachrichtigungen senden."
+  wrong:
+    a: "Visualisiert die Daten, löst aber keine Benachrichtigung aus."
+    c: "Regelt die Konfiguration."
+    d: "Hat damit nichts zu tun."

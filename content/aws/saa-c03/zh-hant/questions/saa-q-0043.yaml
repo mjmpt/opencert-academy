@@ -1,0 +1,16 @@
+id: saa-q-0043
+exam: saa-c03
+lang: zh-hant
+scenario: "某個 DynamoDB 資料表在一年中大多數時間幾乎沒有流量，但在考試週期間會出現巨大且不可預測的流量尖峰。"
+question: "哪一種容量模式最具成本效益且最簡單？"
+options:
+  - { id: a, text: "依尖峰流量配置佈建容量" }
+  - { id: b, text: "隨選容量（On-demand capacity）" }
+  - { id: c, text: "依平均負載配置佈建容量" }
+  - { id: d, text: "改用 RDS" }
+explanation:
+  correct: "隨選容量依請求計費，能在無須容量規劃的情況下因應不可預測的流量尖峰。"
+  wrong:
+    a: "全年都在為尖峰容量付費。"
+    c: "在流量尖峰期間會發生節流。"
+    d: "無法解決此流量型態問題，且會改變資料模型。"

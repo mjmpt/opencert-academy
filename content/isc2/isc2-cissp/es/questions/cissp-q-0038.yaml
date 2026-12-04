@@ -1,0 +1,16 @@
+id: cissp-q-0038
+exam: isc2-cissp
+lang: es
+scenario: "Una arquitectura confía en cualquier petición procedente de la red corporativa sin comprobar la identidad."
+question: "¿Qué modelo eliminaría esta confianza implícita?"
+options:
+  - { id: a, text: "Seguridad solo en el perímetro" }
+  - { id: b, text: "Seguridad por oscuridad" }
+  - { id: c, text: "Confianza cero" }
+  - { id: d, text: "Acceso abierto" }
+explanation:
+  correct: "La confianza cero autentica y autoriza cada petición, independientemente de su ubicación en la red."
+  wrong:
+    a: "Ese es el problema actual."
+    b: "Ocultar el diseño no verifica las peticiones."
+    d: "Es lo contrario de lo que se necesita."

@@ -1,0 +1,16 @@
+id: saa-q-0066
+exam: saa-c03
+lang: zh-hant
+scenario: "五十個 VPC 與兩個內部部署站點必須互連，但不希望建立網狀對等互連連結。"
+question: "哪一項服務最符合需求？"
+options:
+  - { id: a, text: "在所有配對之間建立 VPC 對等互連" }
+  - { id: b, text: "網際網路閘道" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "NAT 閘道" }
+explanation:
+  correct: "Transit Gateway 是一個中樞，可連接許多 VPC 與內部部署網路。"
+  wrong:
+    a: "無法擴展；沒有遞移路由。"
+    b: "公網際網路存取。"
+    d: "僅供輸出網際網路使用。"

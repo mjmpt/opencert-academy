@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: de
+scenario: "Zwölf Anwendungsinstanzen brauchen gemeinsame Einstellungen und Feature-Flags, die sich ohne erneute Bereitstellung ändern lassen. Geheimnisse müssen in Key Vault bleiben."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Azure App Configuration mit Key-Vault-Verweisen" }
+  - { id: b, text: "appsettings.json in jeder Bereitstellung" }
+  - { id: c, text: "Nur Umgebungsvariablen" }
+  - { id: d, text: "Eine Tabelle in einem Speicherkonto" }
+explanation:
+  correct: "App Configuration zentralisiert Einstellungen und Feature-Flags und kann auf Geheimnisse in Key Vault verweisen."
+  wrong:
+    b: "Änderungen erfordern eine erneute Bereitstellung."
+    c: "Nicht gemeinsam genutzt und nicht zentral verwaltet."
+    d: "Keine Unterstützung für Feature-Flags."

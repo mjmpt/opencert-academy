@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: pt-br
+scenario: "Microsserviços em contêineres precisam escalar até zero, com escala baseada em HTTP e em filas, e com revisões, sem gerenciar o Kubernetes."
+question: "Qual serviço atende?"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "O Container Apps oferece contêineres sem servidor, com escala pelo KEDA, escala até zero e revisões."
+  wrong:
+    a: "Exige operação de cluster."
+    c: "Não tem regras de escala nem revisões."
+    d: "Serve para trabalhos em lote."

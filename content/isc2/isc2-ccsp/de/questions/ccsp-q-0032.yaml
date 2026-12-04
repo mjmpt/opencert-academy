@@ -1,0 +1,16 @@
+id: ccsp-q-0032
+exam: isc2-ccsp
+lang: de
+scenario: "Der Prüfer eines börsennotierten Unternehmens testet interne Kontrollen über die Finanzberichterstattung für das Cloud-Hauptbuch."
+question: "Welches Rahmenwerk wird für diese Kontrollen üblicherweise eingesetzt?"
+options:
+  - { id: a, text: "OWASP ASVS" }
+  - { id: b, text: "COSO" }
+  - { id: c, text: "STRIDE" }
+  - { id: d, text: "ISO/IEC 27018" }
+explanation:
+  correct: "COSO ist das gängige Rahmenwerk für interne Kontrollen hinter SOX-Prüfungen."
+  wrong:
+    a: "Anwendungssicherheit."
+    c: "Bedrohungsmodellierung."
+    d: "Datenschutz in der Cloud."

@@ -1,0 +1,16 @@
+id: aif-q-0069
+exam: aif-c01
+lang: ja
+scenario: "チャットボットは、投資アドバイスに関する質問をブロックし、応答に含まれる顧客の電話番号をマスクする必要があります。"
+question: "これらの制御を提供するAWS機能はどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails (拒否されたトピックと機密情報フィルター)" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Bedrock Guardrailsは、特定の話題をブロックする拒否されたトピック (denied topics) と、PIIをブロックまたはマスクする機密情報フィルター (sensitive information filters) をサポートしています。"
+  wrong:
+    b: "Trusted Advisorはアカウントのベストプラクティスをチェックします。"
+    c: "Feature StoreはMLの特徴量を保存します。"
+    d: "Amazon Translateは言語を翻訳します。"

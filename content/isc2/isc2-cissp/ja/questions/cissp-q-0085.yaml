@@ -1,0 +1,16 @@
+id: cissp-q-0085
+exam: isc2-cissp
+lang: ja
+scenario: "調査担当者は、メモリ常駐型のバックドアが疑われる稼働中のサーバーから証拠を収集しなければなりません。"
+question: "最初に収集すべきものはどれですか。"
+options:
+  - { id: a, text: "ハードディスクのイメージ" }
+  - { id: b, text: "メモリの内容" }
+  - { id: c, text: "アーカイブされたバックアップ" }
+  - { id: d, text: "印刷されたレポート" }
+explanation:
+  correct: "揮発性の順序（order of volatility）に従い、ディスクより先にメモリとネットワークの状態を収集します。"
+  wrong:
+    a: "揮発性は低い方です。"
+    c: "最も揮発性が低いものです。"
+    d: "揮発性はありません。"

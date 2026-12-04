@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: zh-hant
+scenario: "公司政策要求受控磁碟必須使用公司自行控管、存放於 Key Vault 的金鑰進行加密。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "透過磁碟加密集使用客戶管理金鑰的伺服器端加密" }
+  - { id: b, text: "只使用平台管理的金鑰" }
+  - { id: c, text: "在子網路上設定 NSG" }
+  - { id: d, text: "ReadOnly 鎖定" }
+explanation:
+  correct: "磁碟加密集會把受控磁碟連結到 Key Vault 中的客戶管理金鑰。"
+  wrong:
+    b: "這些金鑰由 Microsoft 控制。"
+    c: "這是網路篩選。"
+    d: "這會防止變更。"

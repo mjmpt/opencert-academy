@@ -1,0 +1,16 @@
+id: dva-q-0072
+exam: dva-c02
+lang: ko
+scenario: "팀은 콘솔에서 결제 제공자별로 X-Ray 트레이스를 필터링하려고 합니다."
+question: "제공자 이름은 어디에 기록해야 합니까?"
+options:
+  - { id: a, text: "세그먼트의 주석(annotation)으로" }
+  - { id: b, text: "세그먼트의 메타데이터(metadata)로" }
+  - { id: c, text: "함수의 환경 변수에" }
+  - { id: d, text: "CloudWatch 차원으로만" }
+explanation:
+  correct: "주석은 필터 식으로 검색할 수 있도록 인덱싱된 키-값 쌍입니다. 메타데이터는 인덱싱되지 않습니다."
+  wrong:
+    b: "메타데이터는 필터 식을 위해 인덱싱되지 않습니다."
+    c: "트레이스의 일부가 아닙니다."
+    d: "트레이스를 필터링하지 않습니다."

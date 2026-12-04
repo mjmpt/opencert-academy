@@ -1,0 +1,16 @@
+id: cissp-q-0045
+exam: isc2-cissp
+lang: de
+scenario: "Einzelne Umsatzzahlen je Filiale sind öffentlich, aber kombiniert legen sie einen unangekündigten Plan zur Filialschließung offen."
+question: "Welches Datenbankrisiko liegt hier vor?"
+options:
+  - { id: a, text: "Aggregation" }
+  - { id: b, text: "SQL-Injection" }
+  - { id: c, text: "Deadlock" }
+  - { id: d, text: "Polyinstantiierung" }
+explanation:
+  correct: "Aggregation kombiniert Elemente geringer Sensibilität zu sensiblen Informationen."
+  wrong:
+    b: "Es wird keine Abfrage manipuliert."
+    c: "Das ist ein Nebenläufigkeitsproblem."
+    d: "Das ist eine Gegenmaßnahme."

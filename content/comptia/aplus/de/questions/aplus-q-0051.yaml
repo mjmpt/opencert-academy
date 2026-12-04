@@ -1,0 +1,16 @@
+id: aplus-q-0051
+exam: aplus
+lang: de
+scenario: "Ein Techniker riecht Brandgeruch aus dem Netzteil eines Desktops."
+options:
+  - { id: a, text: "Das Netzteil öffnen und den Kondensator ersetzen" }
+  - { id: b, text: "Es weiter verwenden, bis es ausfällt" }
+  - { id: c, text: "Ausschalten, den Netzstecker ziehen und das Netzteil ersetzen" }
+  - { id: d, text: "Einen weiteren Lüfter hinzufügen" }
+question: "Was ist die richtige Maßnahme?"
+explanation:
+  correct: "Defekte Netzteile werden ausgetauscht und nicht vor Ort repariert."
+  wrong:
+    a: "Gefährlich; Kondensatoren speichern Ladung."
+    b: "Brandgefahr."
+    d: "Behebt ein ausfallendes Netzteil nicht."

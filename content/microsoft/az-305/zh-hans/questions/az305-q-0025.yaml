@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: zh-hans
+scenario: "Blob 存储中的财务记录在 7 年内不得被修改或删除，即使是管理员也不例外。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "带已锁定基于时间的保留策略的不可变存储" }
+  - { id: b, text: "保留 7 天的软删除" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "为所有人分配 RBAC 读取者角色" }
+explanation:
+  correct: "已锁定的基于时间的保留策略会使 Blob 在该期限内实现一次写入、多次读取。"
+  wrong:
+    b: "保留期较短，而且管理员仍然可以删除数据。"
+    c: "只保护帐户资源，不保护 Blob 内容。"
+    d: "管理员仍然可以更改数据。"

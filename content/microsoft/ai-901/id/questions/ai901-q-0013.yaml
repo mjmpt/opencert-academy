@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: id
+scenario: "Aplikasi gudang harus menemukan setiap kotak dalam foto dan menggambar persegi panjang di sekeliling masing-masing kotak."
+question: "Teknik visi komputer manakah yang sesuai?"
+options:
+  - { id: a, text: "Klasifikasi gambar" }
+  - { id: b, text: "Deteksi objek" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "Pembuatan gambar" }
+explanation:
+  correct: "Deteksi objek mengidentifikasi objek dan posisinya dengan kotak pembatas."
+  wrong:
+    a: "Mengklasifikasikan seluruh gambar, tanpa lokasi."
+    c: "Membaca teks."
+    d: "Membuat gambar baru."

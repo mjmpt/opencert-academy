@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: zh-hant
+scenario: "使用者成功登入，但不被允許開啟薪資資料夾。"
+question: "哪一個流程拒絕了存取？"
+options:
+  - { id: a, text: "驗證" }
+  - { id: b, text: "授權" }
+  - { id: c, text: "聯合身分" }
+  - { id: d, text: "雜湊" }
+explanation:
+  correct: "授權決定已驗證的身分可以存取什麼。"
+  wrong:
+    a: "驗證已經成功。"
+    c: "這與本情境無關。"
+    d: "這不是存取決策。"

@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: fr
+scenario: "Des attaquants envoient de nombreuses demandes d'approbation MFA par notification push, dans l'espoir qu'un utilisateur appuie sur Approuver."
+question: "Quelle fonctionnalité de l'application Authenticator aide à l'empêcher ?"
+options:
+  - { id: a, text: "La solution de secours par SMS" }
+  - { id: b, text: "Les questions de sécurité" }
+  - { id: c, text: "Des mots de passe plus longs" }
+  - { id: d, text: "La correspondance de numéros" }
+explanation:
+  correct: "La correspondance de numéros oblige l'utilisateur à saisir le numéro affiché lors de la connexion."
+  wrong:
+    a: "C'est une méthode moins sûre."
+    b: "Elles n'ont aucun rapport."
+    c: "Elles n'ont aucun rapport avec la fatigue liée aux notifications push."

@@ -1,0 +1,31 @@
+id: aplus-q-0011
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An employee uses a personal phone for work email. The phone is lost."
+question: "Which MDM action is appropriate?"
+options:
+  - { id: a, text: "Selective wipe of company apps and data" }
+  - { id: b, text: "Full factory wipe" }
+  - { id: c, text: "Do nothing" }
+  - { id: d, text: "Disable the user's laptop" }
+answer: [a]
+explanation:
+  correct: "For BYOD, selective wipe removes only managed company data."
+  wrong:
+    b: "Erases personal data on a personal device."
+    c: "Company data is at risk."
+    d: "Not related."
+sources:
+  - url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+    title: "What is Microsoft Intune (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["intune"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

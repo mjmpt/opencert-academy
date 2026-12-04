@@ -1,0 +1,17 @@
+id: clf-q-0040
+exam: clf-c02
+lang: ar
+scenario: "يريد فريق تقنية المعلومات مكانا واحدا لتحديد جداول النسخ الاحتياطي وفترات الاحتفاظ لوحدات تخزين EBS وقواعد بيانات RDS وأنظمة ملفات EFS عبر حساباته."
+question: "أي خدمة يجب عليه استخدامها؟"
+options:
+  - { id: a, text: "قواعد S3 Lifecycle" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+answer: [c]
+explanation:
+  correct: "تعمل AWS Backup على مركزة وأتمتة النسخ الاحتياطي عبر العديد من خدمات AWS باستخدام خطط نسخ احتياطي وقواعد احتفاظ."
+  wrong:
+    a: "تنقل قواعد Lifecycle كائنات S3 أو تنهي صلاحيتها، لكنها لا تنسخ EBS أو RDS احتياطيا."
+    b: "تربط Storage Gateway الأنظمة المحلية بالتخزين السحابي."
+    d: "تسجل Config التهيئة ولا تنشئ نسخا احتياطية."

@@ -1,0 +1,16 @@
+id: saa-q-0006
+exam: saa-c03
+lang: fr
+scenario: "Un site de commerce électronique derrière un Application Load Balancer est ciblé par des tentatives d'injection SQL et des bots agressifs pendant les soldes."
+question: "Quel service doit être ajouté?"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "Des ACL réseau avec des règles de refus par IP attaquante" }
+  - { id: c, text: "AWS WAF avec des groupes de règles gérées et des règles basées sur le débit sur l'ALB" }
+  - { id: d, text: "AWS Shield Standard uniquement" }
+explanation:
+  correct: "AWS WAF inspecte les requêtes HTTP; les règles gérées bloquent l'injection SQL et les règles basées sur le débit limitent les bots."
+  wrong:
+    a: "GuardDuty détecte les menaces; il ne filtre pas les requêtes Web."
+    b: "Ingérable face à des bots changeants et n'inspecte pas l'injection SQL."
+    d: "Shield Standard gère le DDoS réseau, pas l'injection au niveau applicatif."

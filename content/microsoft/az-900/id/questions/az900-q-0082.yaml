@@ -1,0 +1,16 @@
+id: az900-q-0082
+exam: az-900
+lang: id
+scenario: "Perusahaan memindahkan aplikasi lama dan VM Windows Server-nya ke Azure tanpa perubahan dan terus menambal OS sendiri."
+question: "Jenis layanan apakah ini?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless" }
+explanation:
+  correct: "IaaS memberikan kontrol paling besar: pelanggan mengelola OS, runtime, dan aplikasi pada infrastruktur virtual."
+  wrong:
+    a: "Penyedia akan menjalankan aplikasi."
+    c: "Penyedia akan mengelola OS."
+    d: "Tidak ada VM untuk dikelola."

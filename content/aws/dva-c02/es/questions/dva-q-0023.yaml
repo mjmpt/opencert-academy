@@ -1,0 +1,16 @@
+id: dva-q-0023
+exam: dva-c02
+lang: es
+scenario: "Cientos de entornos de ejecución de Lambda simultáneos se conectan a un clúster de Aurora PostgreSQL y agotan su límite de conexiones."
+question: "¿Qué debe usar el desarrollador?"
+options:
+  - { id: a, text: "Un ajuste de memoria de Lambda mayor" }
+  - { id: b, text: "Amazon RDS Proxy" }
+  - { id: c, text: "Solo réplicas de lectura de Aurora" }
+  - { id: d, text: "DynamoDB Streams" }
+explanation:
+  correct: "RDS Proxy agrupa y comparte las conexiones a la base de datos entre muchos clientes, y protege la base de datos de las avalanchas de conexiones."
+  wrong:
+    a: "No reduce el número de conexiones."
+    c: "Ayuda con las lecturas, pero cada entorno sigue abriendo sus propias conexiones."
+    d: "No tiene relación con las conexiones relacionales."

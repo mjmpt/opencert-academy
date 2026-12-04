@@ -1,0 +1,16 @@
+id: cc-q-0113
+exam: isc2-cc
+lang: es
+scenario: "Un equipo necesita cifrar rápido copias de seguridad grandes con una sola clave compartida."
+question: "¿Qué tipo de cifrado corresponde?"
+options:
+  - { id: a, text: "Asimétrico" }
+  - { id: b, text: "Simétrico, como AES" }
+  - { id: c, text: "Hash" }
+  - { id: d, text: "Codificación" }
+explanation:
+  correct: "El cifrado simétrico es rápido para datos masivos."
+  wrong:
+    a: "Es más lento y usa pares de claves."
+    c: "Es unidireccional, no es cifrado."
+    d: "No es seguridad."

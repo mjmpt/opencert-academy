@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: pt-br
+scenario: "Uma aplicação web em VMs precisa adicionar instâncias automaticamente quando a CPU média estiver alta, e removê-las quando a carga cair."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Conjuntos de disponibilidade" }
+  - { id: b, text: "Virtual Machine Scale Sets com regras de escalonamento automático" }
+  - { id: c, text: "Bloqueios de recurso" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Os conjuntos de dimensionamento gerenciam grupos de VMs idênticas e escalam automaticamente com base em métricas ou programações."
+  wrong:
+    a: "Não fazem escalonamento automático."
+    c: "Impedem alterações."
+    d: "Acesso remoto."

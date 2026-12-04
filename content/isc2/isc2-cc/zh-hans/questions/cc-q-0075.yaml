@@ -1,0 +1,16 @@
+id: cc-q-0075
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名 GRC 分析师将每项必需控制措施的当前状态与目标状态进行对比。"
+question: "这项活动称为什么？"
+options:
+  - { id: a, text: "差距评估" }
+  - { id: b, text: "渗透测试" }
+  - { id: c, text: "业务影响分析" }
+  - { id: d, text: "变更管理" }
+explanation:
+  correct: "差距评估能够揭示哪些控制措施缺失、部分实施或已到位。"
+  wrong:
+    b: "渗透测试用于验证漏洞的可利用性。"
+    c: "业务影响分析用于评估停机造成的影响。"
+    d: "变更管理用于管控系统与环境变更。"

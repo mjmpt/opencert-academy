@@ -1,0 +1,31 @@
+id: dva-q-0072
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team wants to filter X-Ray traces by payment provider in the console."
+question: "Where should the provider name be recorded?"
+options:
+  - { id: a, text: "As an annotation on the segment" }
+  - { id: b, text: "As metadata on the segment" }
+  - { id: c, text: "In the function's environment variables" }
+  - { id: d, text: "As a CloudWatch dimension only" }
+answer: [a]
+explanation:
+  correct: "Annotations are indexed key-value pairs that filter expressions can search; metadata is not indexed."
+  wrong:
+    b: "Metadata is not indexed for filter expressions."
+    c: "Not part of the trace."
+    d: "Does not filter traces."
+sources:
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-api-segmentdocuments.html
+    title: "AWS X-Ray segment documents"
+    checked: 2026-11-24
+    expect: ["annotations", "metadata"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

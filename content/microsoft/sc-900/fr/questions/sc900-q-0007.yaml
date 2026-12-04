@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: fr
+scenario: "Une application web Azure doit lire des secrets dans Key Vault sans stocker aucun identifiant dans le code ou la configuration."
+question: "Quelle identité doit-elle utiliser ?"
+options:
+  - { id: a, text: "Une identité managée" }
+  - { id: b, text: "Un utilisateur invité" }
+  - { id: c, text: "Un compte administrateur partagé" }
+  - { id: d, text: "Une identité d'appareil" }
+explanation:
+  correct: "Les identités managées sont des identités de charge de travail gérées par Azure ; l'application obtient des jetons sans stocker de secrets."
+  wrong:
+    b: "Destiné aux personnes externes."
+    c: "Peu sûr et non destiné aux applications."
+    d: "Destiné aux appareils."

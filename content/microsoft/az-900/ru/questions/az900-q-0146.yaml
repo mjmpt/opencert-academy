@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: ru
+scenario: "Регулятор спрашивает, где хранятся личные данные клиентов в Azure SQL, SharePoint и корзине S3."
+question: "Какая служба помогает обнаруживать эти данные и классифицировать их?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Purview сканирует и классифицирует данные в Azure, Microsoft 365, локальных средах и других облаках."
+  wrong:
+    a: "Параметры ресурсов, а не содержимое данных."
+    b: "Советы по конфигурации."
+    c: "Телеметрия."

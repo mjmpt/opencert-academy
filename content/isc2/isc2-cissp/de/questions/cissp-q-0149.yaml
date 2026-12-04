@@ -1,0 +1,16 @@
+id: cissp-q-0149
+exam: isc2-cissp
+lang: de
+scenario: "Ein Angreifer misst, wie lange eine Smartcard für jede Signaturoperation benötigt, und gewinnt aus den Zeitunterschieden den privaten Schlüssel."
+question: "Um welche Angriffsart handelt es sich?"
+options:
+  - { id: a, text: "Brute-Force-Angriff" }
+  - { id: b, text: "Geburtstagsangriff (Birthday Attack)" }
+  - { id: c, text: "Replay-Angriff" }
+  - { id: d, text: "Seitenkanalangriff (Side-Channel Attack)" }
+explanation:
+  correct: "Seitenkanalangriffe nutzen physische Effekte wie Zeit, Stromverbrauch oder Abstrahlung und nicht Schwächen in der Mathematik des Algorithmus."
+  wrong:
+    a: "Nicht das Ausprobieren jedes Schlüssels."
+    b: "Angriff auf Hash-Kollisionen."
+    c: "Verwendet abgefangene Nachrichten erneut."

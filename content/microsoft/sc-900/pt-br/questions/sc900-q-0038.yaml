@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: pt-br
+scenario: "Documentos rotulados como Altamente Confidencial devem continuar criptografados e com marca d'água, mesmo quando enviados por e-mail para fora da empresa."
+question: "Qual recurso aplica essa proteção?"
+options:
+  - { id: a, text: "Rótulos de confidencialidade" }
+  - { id: b, text: "Rótulos de retenção" }
+  - { id: c, text: "Revisões de acesso" }
+  - { id: d, text: "Grupos de segurança de rede" }
+explanation:
+  correct: "Rótulos de confidencialidade classificam o conteúdo e podem aplicar criptografia e marcações que acompanham o arquivo."
+  wrong:
+    b: "Controlam guarda e exclusão."
+    c: "Governança de identidade."
+    d: "Filtragem de rede."

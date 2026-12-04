@@ -1,0 +1,31 @@
+id: ccsp-q-0099
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new DR plan needs its first test. The business wants no risk to production while checking that people know their roles."
+question: "Which test fits?"
+options:
+  - { id: a, text: "Full interruption test" }
+  - { id: b, text: "Parallel test" }
+  - { id: c, text: "Tabletop exercise" }
+  - { id: d, text: "No test until a real incident" }
+answer: [c]
+explanation:
+  correct: "Tabletop exercises walk through the plan with participants and have no impact on systems."
+  wrong:
+    a: "Highest risk to production."
+    b: "Runs systems, more effort and risk."
+    d: "Leaves the plan unproven."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0039
+exam: netplus
+lang: es
+scenario: "Un router aprende la misma red desde OSPF y desde una ruta estática."
+question: "¿Qué valor decide qué ruta se instala?"
+options:
+  - { id: a, text: "Cantidad de saltos" }
+  - { id: b, text: "Distancia administrativa" }
+  - { id: c, text: "Dirección MAC" }
+  - { id: d, text: "TTL" }
+explanation:
+  correct: "La distancia administrativa ordena las fuentes de rutas; gana el valor más bajo, y las rutas estáticas suelen ganar a OSPF."
+  wrong:
+    a: "Es una métrica de RIP, que no se usa para comparar fuentes distintas."
+    c: "Es de capa 2."
+    d: "Es el tiempo de vida del paquete."

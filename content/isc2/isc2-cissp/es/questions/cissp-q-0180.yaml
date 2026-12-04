@@ -1,0 +1,16 @@
+id: cissp-q-0180
+exam: isc2-cissp
+lang: es
+scenario: "Los guardias informan de que el lector de credenciales de la zona de carga suele estar con la puerta sujeta con una cuña."
+question: "¿Qué control conviene añadir?"
+options:
+  - { id: a, text: "Un cartel que pida al personal mantener la puerta cerrada" }
+  - { id: b, text: "Una alarma de puerta sujeta supervisada por el puesto de seguridad" }
+  - { id: c, text: "Retirar el lector de credenciales" }
+  - { id: d, text: "PIN de credencial más largos" }
+explanation:
+  correct: "Los sensores de posición de puerta con alarma de puerta sujeta detectan cuándo una puerta asegurada se queda abierta y avisan a los guardias para que respondan."
+  wrong:
+    a: "Es débil por sí solo."
+    c: "Reduce la seguridad."
+    d: "No resuelve la puerta abierta."

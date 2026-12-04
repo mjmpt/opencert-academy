@@ -1,0 +1,16 @@
+id: cissp-q-0075
+exam: isc2-cissp
+lang: zh-hans
+scenario: "客户希望就某 SaaS 提供商的控制措施获得独立意见。"
+question: "哪种评估的独立性最强？"
+options:
+  - { id: a, text: "内部自我评估" }
+  - { id: b, text: "提供商自身安全团队的审查" }
+  - { id: c, text: "非正式的同行评审" }
+  - { id: d, text: "第三方审计" }
+explanation:
+  correct: "第三方审计由独立方为依赖其结果的各方执行。"
+  wrong:
+    a: "独立性最弱。"
+    b: "不具备独立性。"
+    c: "既不具备独立性，也不够正式。"

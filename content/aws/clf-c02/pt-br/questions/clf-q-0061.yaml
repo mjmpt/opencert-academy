@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: pt-br
+scenario: "Um instrutor explica controles que têm uma parte tratada pela AWS e outra parte tratada pelo cliente."
+question: "Qual controle é um exemplo de controle compartilhado?"
+options:
+  - { id: a, text: "Segurança física do datacenter" }
+  - { id: b, text: "Gestão de patches" }
+  - { id: c, text: "Classificação dos dados do cliente" }
+  - { id: d, text: "Destruição de discos com falha" }
+explanation:
+  correct: "Na gestão de patches, a AWS aplica patches na infraestrutura, enquanto o cliente aplica patches nos seus sistemas operacionais convidados e nas aplicações."
+  wrong:
+    a: "Isso é totalmente responsabilidade da AWS."
+    c: "Isso é totalmente responsabilidade do cliente."
+    d: "Isso faz parte da responsabilidade da AWS pela infraestrutura."

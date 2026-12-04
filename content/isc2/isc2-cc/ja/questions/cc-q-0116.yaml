@@ -1,0 +1,16 @@
+id: cc-q-0116
+exam: isc2-cc
+lang: ja
+scenario: "あるツールが、カード番号を含むメールが外部アドレスへ送信されるのをブロックしました。"
+question: "このツールは何ですか。"
+options:
+  - { id: a, text: "IDS" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "データ損失防止 (DLP)" }
+explanation:
+  correct: "DLPは、機密データが外部へ流出するのを検知してブロックします。"
+  wrong:
+    a: "ネットワーク侵入を検知して警告します。"
+    b: "ログの相関分析を行います。"
+    c: "暗号化トンネルを提供します。"

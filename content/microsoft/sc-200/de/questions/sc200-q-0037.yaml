@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: de
+scenario: "Eine Untersuchung umfasst mehrere Vorfälle, die zu demselben Eindringen gehören. Das SOC möchte einen einzigen Datensatz mit Aufgaben, Verantwortlichem und Belegen."
+question: "Was sollte der Analyst verwenden?"
+options:
+  - { id: a, text: "Eine Watchlist" }
+  - { id: b, text: "Eine Zusammenfassungsregel" }
+  - { id: c, text: "Eine Analyseregel" }
+  - { id: d, text: "Fallverwaltung, bei der die Vorfälle zu einem Fall zusammengefasst werden" }
+explanation:
+  correct: "Die Fallverwaltung erlaubt es Analysten, verwandte Vorfälle zu einem Fall zu verknüpfen und Aufgaben, Verantwortliche und Belege nachzuverfolgen."
+  wrong:
+    a: "Referenzdaten."
+    b: "Datenaggregation."
+    c: "Erkennung."

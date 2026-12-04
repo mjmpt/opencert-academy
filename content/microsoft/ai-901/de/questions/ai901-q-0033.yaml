@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: de
+scenario: "Ein Support-Assistent speichert Chat-Protokolle, die Telefonnummern und Adressen von Kunden enthalten."
+question: "Was sollte getan werden, um den Datenschutz zu wahren?"
+options:
+  - { id: a, text: "Personenbezogene Daten vor dem Speichern der Protokolle erkennen und schwärzen sowie eine Aufbewahrungsfrist festlegen" }
+  - { id: b, text: "Protokolle dauerhaft für das Training speichern" }
+  - { id: c, text: "Protokolle mit allen Mitarbeitenden teilen" }
+  - { id: d, text: "Inhaltsfilter deaktivieren" }
+explanation:
+  correct: "PII-Schwärzung und begrenzte Aufbewahrungsfristen unterstützen den Datenschutz."
+  wrong:
+    b: "Verstößt gegen die Datenminimierung."
+    c: "Erhöht das Risiko der Offenlegung."
+    d: "Nicht relevant."

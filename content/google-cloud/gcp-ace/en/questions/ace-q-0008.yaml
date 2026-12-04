@@ -1,0 +1,31 @@
+id: ace-q-0008
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A stateless HTTP API has unpredictable traffic, sometimes none for hours. The team wants no servers or clusters to manage and to pay nothing when idle."
+question: "Which platform fits?"
+options:
+  - { id: a, text: "Compute Engine managed instance group" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "GKE Standard" }
+  - { id: d, text: "Bare metal solution" }
+answer: [b]
+explanation:
+  correct: "Cloud Run runs containers serverlessly and scales to zero when there is no traffic."
+  wrong:
+    a: "VMs bill while running."
+    c: "Requires managing node pools."
+    d: "Far beyond the need."
+sources:
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["cloud run"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

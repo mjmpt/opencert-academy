@@ -1,0 +1,16 @@
+id: az900-q-0133
+exam: az-900
+lang: de
+scenario: "Ein Entwickler muss Ressourcen in einer Ressourcengruppe erstellen und verwalten, darf aber anderen keinen Zugriff gewaehren."
+question: "Welche integrierte Rolle auf dieser Ressourcengruppenebene passt?"
+options:
+  - { id: a, text: "Mitwirkender (Contributor)" }
+  - { id: b, text: "Besitzer (Owner)" }
+  - { id: c, text: "Leser (Reader)" }
+  - { id: d, text: "Benutzerzugriffsadministrator (User Access Administrator)" }
+explanation:
+  correct: "Mitwirkende koennen Ressourcen verwalten, aber keine Rollen zuweisen."
+  wrong:
+    b: "Kann Zugriff gewaehren."
+    c: "Kann Ressourcen nicht aendern."
+    d: "Verwaltet ausschliesslich den Zugriff."

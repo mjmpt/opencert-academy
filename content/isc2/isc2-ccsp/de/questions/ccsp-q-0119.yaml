@@ -1,0 +1,16 @@
+id: ccsp-q-0119
+exam: isc2-ccsp
+lang: de
+scenario: "Mitarbeitende melden sich an einer neuen SaaS-App mit getrennten Passwörtern an. Das Unternehmen möchte, dass sie ihre Unternehmensidentität und MFA verwenden."
+question: "Welche Lösung passt?"
+options:
+  - { id: a, text: "Geteilte Konten je Abteilung" }
+  - { id: b, text: "Passwortsynchronisierung per Tabellenkalkulation" }
+  - { id: c, text: "Föderation mit dem Unternehmens-Identity-Provider über SAML oder OpenID Connect" }
+  - { id: d, text: "Stärkere Passwörter ausschließlich in der SaaS-App" }
+explanation:
+  correct: "Föderation ermöglicht es dem Identity Provider, Benutzer zu authentifizieren und MFA durchzusetzen, während die SaaS-App dessen Assertions vertraut."
+  wrong:
+    a: "Hebelt die Nachvollziehbarkeit auf."
+    b: "Unsicher."
+    d: "Weiterhin getrennte Identitäten."

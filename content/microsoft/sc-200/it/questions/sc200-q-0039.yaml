@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: it
+scenario: "Un avviso su un dispositivo mostra un comando PowerShell sospetto. L'analista deve vedere cosa è successo sul dispositivo nei 30 minuti precedenti."
+question: "Quale vista deve aprire l'analista?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Threat analytics" }
+  - { id: c, text: "La timeline del dispositivo in Defender for Endpoint" }
+  - { id: d, text: "La pagina di ottimizzazione del SOC" }
+explanation:
+  correct: "La timeline del dispositivo elenca in ordine gli eventi di processo, file, rete e registro, con filtri per orario e tipo."
+  wrong:
+    a: "Postura."
+    b: "Report sulle campagne."
+    d: "Raccomandazioni dell'area di lavoro."

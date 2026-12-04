@@ -1,0 +1,31 @@
+id: cysa-q-0008
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An email claims to come from billing@supplier.example. The header shows SPF pass for a different envelope domain, no DKIM signature, and a From domain that does not match."
+question: "Which check would identify that the visible sender domain is not authenticated?"
+options:
+  - { id: a, text: "SPF alone" }
+  - { id: b, text: "A reverse DNS lookup on the recipient's server" }
+  - { id: c, text: "TLS version used between mail servers" }
+  - { id: d, text: "DMARC alignment" }
+answer: [d]
+explanation:
+  correct: "DMARC checks that the visible From domain aligns with a domain authenticated by SPF or DKIM. Here neither aligns, so DMARC fails and the message is spoofed."
+  wrong:
+    a: "SPF passed for the envelope domain, which is not the visible From domain."
+    b: "The recipient server is not in question."
+    c: "Transport encryption says nothing about sender identity."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7489
+    title: "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC)"
+    checked: 2026-11-23
+    expect: ["dmarc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

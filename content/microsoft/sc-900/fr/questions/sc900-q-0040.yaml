@@ -1,0 +1,16 @@
+id: sc900-q-0040
+exam: sc-900
+lang: fr
+scenario: "Les contrats doivent être conservés sept ans après leur création, puis supprimés, tandis que les formulaires de consentement signés ne doivent pas être modifiés."
+question: "Quelle approche convient ?"
+options:
+  - { id: a, text: "Des étiquettes de sensibilité pour les deux" }
+  - { id: b, text: "Des stratégies DLP pour les deux" }
+  - { id: c, text: "Supprimer manuellement les contrats chaque année" }
+  - { id: d, text: "Des étiquettes de conservation avec un paramètre de sept ans pour les contrats, et une étiquette qui déclare les formulaires de consentement comme enregistrements" }
+explanation:
+  correct: "Les étiquettes de conservation contrôlent la conservation et la suppression élément par élément ; déclarer des éléments comme enregistrements restreint les modifications et la suppression."
+  wrong:
+    a: "Les étiquettes protègent le contenu ; elles ne gèrent pas la conservation."
+    b: "La DLP empêche le partage."
+    c: "C'est source d'erreurs et non appliqué."

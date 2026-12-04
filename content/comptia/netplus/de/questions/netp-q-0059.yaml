@@ -1,0 +1,16 @@
+id: netp-q-0059
+exam: netplus
+lang: de
+scenario: "Ein Techniker möchte während der Geschäftszeiten die Routing-Konfiguration eines Core-Routers ändern, um ein kleineres Problem zu beheben."
+question: "Was sollte zuerst geschehen?"
+options:
+  - { id: a, text: "Einen Änderungsantrag (Change Request) mit Rollback-Plan einreichen und die Änderung für ein Wartungsfenster einplanen" }
+  - { id: b, text: "Die Änderung durchführen und das Team anschließend informieren" }
+  - { id: c, text: "Den Router zum Testen neu starten" }
+  - { id: d, text: "Die alte Konfigurationssicherung löschen" }
+explanation:
+  correct: "Das Change Management erfordert Planung, Genehmigung, ein Wartungsfenster und einen Rollback-Plan."
+  wrong:
+    b: "Risiko einer ungeplanten Änderung."
+    c: "Verursacht einen Ausfall."
+    d: "Entfernt die Möglichkeit zum Zurücksetzen."

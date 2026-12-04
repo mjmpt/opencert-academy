@@ -1,0 +1,34 @@
+id: clf-q-0019
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A standalone AWS account (not in AWS Organizations) must be closed at the end of a project.
+question: >
+  Which identity must perform this task?
+options:
+  - { id: a, text: "Any IAM user with the AdministratorAccess policy" }
+  - { id: b, text: "The AWS account root user" }
+  - { id: c, text: "An IAM role assumed by the billing team" }
+  - { id: d, text: "AWS Support, after a ticket is opened" }
+answer: [b]
+explanation:
+  correct: >
+    Closing a standalone account is one of the tasks that require root user credentials.
+  wrong:
+    a: AdministratorAccess does not cover tasks reserved for the root user in a standalone account.
+    c: Roles cannot close a standalone account. In AWS Organizations, the management account can close member accounts.
+    d: AWS Support does not close accounts on the customer's behalf.
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html
+    title: AWS account root user (AWS documentation)
+    checked: 2026-11-22
+    expect: ["close your aws account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

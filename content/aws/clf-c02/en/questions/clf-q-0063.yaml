@@ -1,0 +1,31 @@
+id: clf-q-0063
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A healthcare company must show its auditor evidence for dozens of controls every quarter. Today staff collect screenshots by hand."
+question: "Which service collects evidence continuously and maps it to a compliance framework?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [a]
+explanation:
+  correct: "AWS Audit Manager automates evidence collection and organizes it by framework controls for audits."
+  wrong:
+    b: "Artifact gives AWS's own reports, not evidence about your controls."
+    c: "Inspector finds software vulnerabilities."
+    d: "Trusted Advisor gives best-practice recommendations, not audit evidence."
+sources:
+  - url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+    title: "What is AWS Audit Manager? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["evidence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

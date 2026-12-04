@@ -1,0 +1,16 @@
+id: dva-q-0033
+exam: dva-c02
+lang: pt-br
+scenario: "Uma equipe precisa de uma trilha de auditoria de cada uso da chave que protege os objetos de um bucket, e de controle sobre quem pode usar a chave."
+question: "Qual opção de criptografia do S3 se encaixa?"
+options:
+  - { id: a, text: "SSE-S3" }
+  - { id: b, text: "Nenhuma criptografia, apenas com políticas de bucket" }
+  - { id: c, text: "Criptografia do lado do cliente com uma chave fixa no código" }
+  - { id: d, text: "SSE-KMS com uma chave gerenciada pelo cliente" }
+explanation:
+  correct: "O SSE-KMS com uma chave gerenciada pelo cliente oferece uma política de chave que você controla e registros no CloudTrail de cada uso da chave."
+  wrong:
+    a: "As chaves são gerenciadas pelo S3, sem política de chave por equipe."
+    b: "Não criptografa."
+    c: "Uma chave no código é um risco de vazamento de segredo."

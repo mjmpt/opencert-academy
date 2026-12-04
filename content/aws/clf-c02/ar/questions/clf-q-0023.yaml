@@ -1,0 +1,17 @@
+id: clf-q-0023
+exam: clf-c02
+lang: ar
+scenario: "تريد شركة صغيرة مشتركة في خطة Basic Support الحصول على توصيات تلقائية حول منافذ مجموعات الأمان المفتوحة والموارد الخاملة وحدود الخدمات."
+question: "أي خدمة في AWS توفر هذه الفحوصات؟"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+answer: [a]
+explanation:
+  correct: "تفحص Trusted Advisor بيئتك وتوصي بطرق لتوفير المال وتحسين التوفر والأداء وإغلاق الثغرات الأمنية. تحصل خطة Basic Support على فحوصات حدود الخدمات وبعض فحوصات الأمان، بينما تحصل الخطط الأعلى على جميع الفحوصات."
+  wrong:
+    b: "تعرض Health Dashboard أحداث AWS التي تؤثر على مواردك."
+    c: "تساعد Detective في التحقيق في السبب الجذري للنتائج الأمنية."
+    d: "يبيع Marketplace برمجيات من أطراف ثالثة."

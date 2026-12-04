@@ -1,0 +1,21 @@
+id: clf-q-0024
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma equipe reconstrói a mesma rede, load balancer e banco para cada novo cliente e quer
+  que cada construção seja idêntica e revisável como código.
+question: >
+  Qual abordagem serve melhor?
+options:
+  - { id: a, text: "Criar os recursos à mão no AWS Management Console a cada vez" }
+  - { id: b, text: "Descrever os recursos num template do AWS CloudFormation e implantar uma stack por cliente" }
+  - { id: c, text: "Copiar capturas de tela das configurações do console num runbook" }
+  - { id: d, text: "Tirar uma AMI de uma instância EC2 e compartilhá-la" }
+explanation:
+  correct: >
+    O CloudFormation é infraestrutura como código. Um template constrói stacks idênticas, e
+    o template pode ser revisado e versionado como qualquer código.
+  wrong:
+    a: "Trabalho manual no console é lento e gera diferenças entre construções."
+    c: "Um runbook continua dependendo de passos manuais."
+    d: "Uma AMI captura um servidor, não a rede, o load balancer e o banco."

@@ -1,0 +1,16 @@
+id: netp-q-0045
+exam: netplus
+lang: es
+scenario: "Un teléfono IP y una PC comparten un mismo puerto de pared, y su tráfico debe estar en VLAN distintas."
+question: "¿Qué debe configurarse en el puerto del conmutador?"
+options:
+  - { id: a, text: "Un troncal hacia la PC" }
+  - { id: b, text: "Espejo de puertos (port mirroring)" }
+  - { id: c, text: "Una VLAN de acceso para los datos y una VLAN de voz para el teléfono" }
+  - { id: d, text: "Agregación de enlaces" }
+explanation:
+  correct: "La VLAN de voz permite que el teléfono etiquete su tráfico de voz, mientras la PC usa la VLAN de acceso sin etiquetar."
+  wrong:
+    a: "Las PC normalmente no usan troncales."
+    b: "Copia el tráfico."
+    d: "Agrupa enlaces."

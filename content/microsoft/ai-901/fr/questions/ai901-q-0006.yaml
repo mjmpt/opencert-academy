@@ -1,0 +1,16 @@
+id: ai901-q-0006
+exam: ai-901
+lang: fr
+scenario: "Une application doit répondre à des questions sur des photos envoyées par des clients."
+question: "Quel type de modèle faut-il déployer ?"
+options:
+  - { id: a, text: "Un modèle de plongement" }
+  - { id: b, text: "Un petit modèle de langage limité au texte" }
+  - { id: c, text: "Un modèle multimodal capable de traiter la vision" }
+  - { id: d, text: "Un modèle de synthèse vocale" }
+explanation:
+  correct: "Les modèles multimodaux acceptent des images dans les invites et peuvent répondre à des questions à leur sujet."
+  wrong:
+    a: "Les plongements représentent le sens pour la recherche, pas pour les questions-réponses sur des images."
+    b: "Il ne peut pas lire les images."
+    d: "Il produit de l'audio à partir de texte."

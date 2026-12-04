@@ -1,0 +1,16 @@
+id: az900-q-0038
+exam: az-900
+lang: it
+scenario: "Una società di distribuzione deve lasciare la propria sala server in sei settimane. Dispone di 25 server che eseguono un mix di vecchie applicazioni line-of-business. Non c'è tempo per riscrivere nulla, quindi i server devono essere trasferiti in Azure con il minor numero possibile di modifiche."
+question: "Quale tipo di servizio cloud si adatta a questa migrazione?"
+options:
+  - { id: a, text: "Infrastructure as a service (IaaS)" }
+  - { id: b, text: "Platform as a service (PaaS)" }
+  - { id: c, text: "Software as a service (SaaS)" }
+  - { id: d, text: "Serverless functions" }
+explanation:
+  correct: "Spostare i server esistenti su virtual machine cloud con poche o nessuna modifica è una migrazione lift-and-shift, un classico caso d'uso IaaS. L'azienda mantiene il controllo dei sistemi operativi e delle app, così come faceva on-premises."
+  wrong:
+    b: Il PaaS richiederebbe l'adattamento delle app a una piattaforma gestita, cosa che non c'è il tempo di fare.
+    c: Il SaaS sostituisce un'app con un prodotto finito. Queste sono le app dell'azienda.
+    d: "Le funzioni serverless eseguono piccoli pezzi di codice guidato da eventi, non interi server esistenti."

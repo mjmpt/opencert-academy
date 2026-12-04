@@ -1,0 +1,16 @@
+id: sc900-q-0054
+exam: sc-900
+lang: fr
+scenario: "Les dossiers d'essais cliniques doivent être conservés 25 ans après la clôture d'un essai, et ne doivent être ni modifiés ni supprimés."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Une stratégie DLP" }
+  - { id: b, text: "Une stratégie d'accès conditionnel" }
+  - { id: c, text: "Une étiquette de sensibilité avec filigrane uniquement" }
+  - { id: d, text: "Une étiquette de conservation qui déclare les éléments comme enregistrements, avec une conservation fondée sur un événement" }
+explanation:
+  correct: "Les étiquettes d'enregistrement avec une conservation fondée sur un événement verrouillent les éléments et les conservent pendant la période requise."
+  wrong:
+    a: "Elle empêche le partage, et non la conservation."
+    b: "Elle contrôle la connexion."
+    c: "Elle marque le contenu, sans conservation."

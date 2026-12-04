@@ -1,0 +1,16 @@
+id: aif-q-0013
+exam: aif-c01
+lang: pt-br
+scenario: "Um assistente de viagens afirma com confiança uma regra de visto que não existe."
+question: "Como se chama essa limitação?"
+options:
+  - { id: a, text: "Overfitting" }
+  - { id: b, text: "Alucinação" }
+  - { id: c, text: "Latência" }
+  - { id: d, text: "Tokenização" }
+explanation:
+  correct: "Uma alucinação é uma saída fluente e confiante que é falsa ou não tem apoio nas fontes."
+  wrong:
+    a: "Overfitting é um problema de treinamento com dados novos."
+    c: "Latência é tempo de resposta."
+    d: "A tokenização divide o texto em tokens."

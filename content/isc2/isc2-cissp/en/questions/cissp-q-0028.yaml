@@ -1,0 +1,31 @@
+id: cissp-q-0028
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "DLP rules cannot find confidential documents that staff created in shared drives."
+question: "What would MOST help automated handling?"
+options:
+  - { id: a, text: "More DLP licenses" }
+  - { id: b, text: "Longer retention" }
+  - { id: c, text: "Disabling the shared drives" }
+  - { id: d, text: "Machine-readable classification labels applied to documents" }
+answer: [d]
+explanation:
+  correct: "Metadata labels let DLP, access control and encryption tools apply the right handling automatically."
+  wrong:
+    a: "Licenses do not tell the tool what is sensitive."
+    b: "Retention does not identify data."
+    c: "Stops work, does not solve labeling."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_label
+    title: "Security label (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["label"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

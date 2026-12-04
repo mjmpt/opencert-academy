@@ -1,0 +1,16 @@
+id: cissp-q-0123
+exam: isc2-cissp
+lang: zh-hans
+scenario: "代码通过将用户输入拼接到字符串中来构造 SQL 查询。"
+question: "最佳的修复方式是什么？"
+options:
+  - { id: a, text: "参数化查询" }
+  - { id: b, text: "只隐藏错误信息" }
+  - { id: c, text: "只做客户端验证" }
+  - { id: d, text: "加密数据库" }
+explanation:
+  correct: "参数化查询将数据与代码分开，从而防止 SQL 注入。"
+  wrong:
+    b: "无法阻止注入。"
+    c: "可以被绕过。"
+    d: "无法阻止注入。"

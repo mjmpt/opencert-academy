@@ -1,0 +1,16 @@
+id: ccsp-q-0029
+exam: isc2-ccsp
+lang: ja
+scenario: "クラウド管理者が「緊急時のため」として常時有効な所有者権限（standing owner access）を保持し続けています。"
+question: "これを何に置き換えるべきですか。"
+options:
+  - { id: a, text: "所有者アカウントを増やす" }
+  - { id: b, text: "共有の管理者アカウント" }
+  - { id: c, text: "より長いパスワードを設定した恒久的なアクセス権" }
+  - { id: d, text: "承認を伴うジャストインタイム（JIT）昇格と、監視された緊急用（break-glass）アカウント" }
+explanation:
+  correct: "JIT は常時付与された特権を排除し、break-glass アカウントが真の緊急時に対応します。"
+  wrong:
+    a: "リスクを高めます。"
+    b: "説明責任が失われます。"
+    c: "依然として常時有効な特権のままです。"

@@ -1,0 +1,16 @@
+id: az305-q-0001
+exam: az-305
+lang: zh-hans
+scenario: "一家公司拥有 30 个订阅。安全团队希望将所有 VM、防火墙和 Entra ID 登录日志集中存放在一处，用于 KQL 查询和告警，并保留一年。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "每个订阅一个存储账户" }
+  - { id: b, text: "一个集中的 Log Analytics 工作区，并通过诊断设置和数据收集规则将数据发送到该工作区" }
+  - { id: c, text: "每个资源一个事件中心" }
+  - { id: d, text: "仅使用 Azure Monitor 指标" }
+explanation:
+  correct: "集中的 Log Analytics 工作区可以提供一个地方，用 KQL 进行查询和告警，并且可以按表设置保留期。"
+  wrong:
+    a: "存储成本较低，但无法用 KQL 进行查询和告警。"
+    c: "事件中心用于流式传输数据，并不为查询而存储数据。"
+    d: "指标不包含日志记录。"

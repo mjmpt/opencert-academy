@@ -1,0 +1,21 @@
+id: clf-q-0012
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma empresa roda o banco no Amazon RDS for PostgreSQL. Uma nova versão secundária do
+  motor de banco corrige uma falha de segurança.
+question: >
+  Quem aplica a atualização do motor?
+options:
+  - { id: a, text: "A empresa, conectando-se ao host do banco por SSH" }
+  - { id: b, text: "A AWS, durante a janela de manutenção que a empresa escolhe" }
+  - { id: c, text: "A comunidade open source do PostgreSQL" }
+  - { id: d, text: "A empresa, restaurando o banco a partir de um novo snapshot" }
+explanation:
+  correct: >
+    O Amazon RDS é um serviço gerenciado. A AWS atualiza o host, o sistema operacional e o
+    motor de banco, dentro da janela de manutenção que você configura.
+  wrong:
+    a: "O RDS não dá acesso SSH ao host do banco."
+    c: "A comunidade publica versões do PostgreSQL, mas não opera a sua instância RDS."
+    d: "Restaurar um snapshot não muda a versão do motor."

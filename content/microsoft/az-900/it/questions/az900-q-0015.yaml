@@ -1,0 +1,16 @@
+id: az900-q-0015
+exam: az-900
+lang: it
+scenario: "Il personale di una clinica accede alle app cloud con Microsoft Entra ID. All'interno della rete della clinica, una password è sufficiente. Da qualsiasi altro luogo, la clinica vuole che il personale completi anche l'autenticazione a più fattori."
+question: "Quale funzionalità applica questa regola?"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "Conditional Access utilizza segnali come posizione, dispositivo e utente per decidere cosa succede durante l'accesso. Un criterio può richiedere l'MFA per gli accessi da posizioni di rete non attendibili o esterne."
+  wrong:
+    b: L'RBAC decide cosa un utente autenticato può fare con le risorse di Azure, non come accede.
+    c: Domain Services fornisce funzionalità di dominio gestito come Kerberos e LDAP. Non imposta le condizioni di accesso.
+    d: "Azure Policy regola le proprietà delle risorse, non gli accessi degli utenti."

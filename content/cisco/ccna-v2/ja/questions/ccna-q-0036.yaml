@@ -1,0 +1,16 @@
+id: ccna-q-0036
+exam: ccna-v2
+lang: ja
+scenario: "オープン標準であり、既定でプリエンプトが有効になっている最初のホップの冗長化プロトコルはどれですか。"
+question: "1 つ選んでください。"
+options:
+  - { id: a, text: "VRRP" }
+  - { id: b, text: "HSRP" }
+  - { id: c, text: "GLBP" }
+  - { id: d, text: "OSPF" }
+explanation:
+  correct: "VRRP は IETF の標準であり、プリエンプトは既定で有効です。"
+  wrong:
+    b: "HSRP は Cisco 独自で、プリエンプトは既定でオフです。"
+    c: "GLBP は Cisco 独自です。"
+    d: "OSPF はルーティングプロトコルであり、FHRP ではありません。"

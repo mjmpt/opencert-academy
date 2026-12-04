@@ -1,0 +1,16 @@
+id: az305-q-0016
+exam: az-305
+lang: zh-hans
+scenario: "某公司要迁移使用 SQL Agent 作业、跨数据库查询和链接服务器的 SQL Server 数据库，并希望使用 PaaS。"
+question: "哪个目标最合适？"
+options:
+  - { id: a, text: "Azure SQL Database 单一数据库" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+explanation:
+  correct: "SQL Managed Instance 作为托管服务，几乎完全兼容 SQL Server，包括 SQL Agent 和跨数据库查询。"
+  wrong:
+    a: "缺少 SQL Agent 和跨数据库查询。"
+    b: "它不是关系型的 SQL Server。"
+    d: "它是不同的数据库引擎。"

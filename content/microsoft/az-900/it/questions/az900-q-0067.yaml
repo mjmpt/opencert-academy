@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: it
+scenario: "Un'organizzazione utilizza Azure per alcuni carichi di lavoro e AWS per altri, gestiti separatamente da due team."
+question: "Quale termine descrive questo scenario?"
+options:
+  - { id: a, text: "Cloud privato" }
+  - { id: b, text: "Cloud ibrido" }
+  - { id: c, text: "Multicloud" }
+  - { id: d, text: "Edge computing" }
+explanation:
+  correct: "Multicloud significa utilizzare più di un provider di cloud pubblico."
+  wrong:
+    a: "Nessuno dei due rappresenta l'infrastruttura propria dell'organizzazione."
+    b: "Il termine ibrido indica la combinazione di cloud pubblico e privato."
+    d: "Riguarda la posizione di elaborazione, non i provider."

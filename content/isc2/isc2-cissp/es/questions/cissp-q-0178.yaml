@@ -1,0 +1,16 @@
+id: cissp-q-0178
+exam: isc2-cissp
+lang: es
+scenario: "El equipo de DR quiere probar su plan levantando sistemas en el sitio alternativo mientras la producción sigue funcionando."
+question: "¿De qué tipo de prueba se trata?"
+options:
+  - { id: a, text: "Prueba paralela" }
+  - { id: b, text: "Prueba de interrupción completa" }
+  - { id: c, text: "Revisión de lectura" }
+  - { id: d, text: "Ejercicio de mesa" }
+explanation:
+  correct: "Una prueba paralela ejecuta los sistemas de recuperación junto a producción, lo que prueba la recuperación real sin arriesgar las operaciones."
+  wrong:
+    b: "Se apaga la producción."
+    c: "Es solo una revisión sobre el papel."
+    d: "Se basa en la discusión."

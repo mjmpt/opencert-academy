@@ -1,0 +1,16 @@
+id: clf-q-0005
+exam: clf-c02
+lang: fr
+scenario: "Un système de commandes fonctionne sur une seule instance de base de données. Quand elle est tombée en panne le mois dernier, la boutique est restée indisponible pendant quatre heures, jusqu'à ce que quelqu'un restaure une sauvegarde."
+question: "Quel pilier du Well-Architected est la préoccupation principale, et quel changement suggère-t-il ?"
+options:
+  - { id: a, text: "Sécurité : chiffrer la base de données au repos" }
+  - { id: b, text: "Fiabilité : exécuter un réplica en veille dans une seconde zone de disponibilité avec bascule automatique" }
+  - { id: c, text: "Efficacité des performances : passer à un type d'instance plus grand" }
+  - { id: d, text: "Optimisation des coûts : acheter un Savings Plan pour la base de données" }
+explanation:
+  correct: "La reprise automatique après une panne relève du pilier fiabilité. Un réplica Multi-AZ supprime le point de défaillance unique."
+  wrong:
+    a: "Le chiffrement protège les données, mais ne maintient pas la boutique en service quand l'instance tombe en panne."
+    c: "Une instance plus grande reste une instance unique, et elle tombe toujours en panne."
+    d: "Un Savings Plan réduit le prix, et non le temps d'indisponibilité."

@@ -1,0 +1,19 @@
+id: aif-q-0078
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  审计人员要求提供证据，证明存放 AI 训练数据的 S3 存储桶在过去一年中始终保持加密且为私有状态，并在配置发生变更时触发告警。
+question: >
+  哪项 AWS 服务最合适？
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Lex" }
+explanation:
+  correct: >
+    AWS Config 会持续记录资源配置的历史变更并依据规则进行合规性评估，在出现不合规变更时发出标记和告警。
+  wrong:
+    a: "Amazon Comprehend 用于分析文本内容。"
+    b: "AWS Artifact 提供的是 AWS 自身的合规报告，而非您账户内的资源配置历史。"
+    d: "Amazon Lex 用于构建对话机器人。"

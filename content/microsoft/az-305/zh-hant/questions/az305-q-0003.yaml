@@ -1,0 +1,16 @@
+id: az305-q-0003
+exam: az-305
+lang: zh-hant
+scenario: "開發人員希望取得網路應用程式的要求速率、失敗次數、相依服務呼叫以及端對端交易。"
+question: "哪一項監控解決方案符合需求？"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+explanation:
+  correct: "Application Insights 是 Azure Monitor 的一部分，可收集應用程式遙測資料，例如要求、相依服務與例外狀況。"
+  wrong:
+    b: "提供建議，但不提供應用程式遙測資料。"
+    c: "用於管理資源的治理。"
+    d: "用於網路診斷。"

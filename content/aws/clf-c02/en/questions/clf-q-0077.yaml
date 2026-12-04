@@ -1,0 +1,31 @@
+id: clf-q-0077
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support team wants to read customer emails automatically and flag the ones with negative sentiment for a person to handle first."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon Textract" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Rekognition" }
+  - { id: d, text: "Amazon Comprehend" }
+answer: [d]
+explanation:
+  correct: "Amazon Comprehend uses natural language processing to find sentiment, entities and key phrases in text."
+  wrong:
+    a: "Textract extracts text from documents; it does not judge sentiment."
+    b: "Polly turns text into speech."
+    c: "Rekognition analyzes images and video."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-11-24
+    expect: ["amazon sagemaker ai, amazon lex"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

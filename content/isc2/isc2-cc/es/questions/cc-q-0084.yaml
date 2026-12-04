@@ -1,0 +1,16 @@
+id: cc-q-0084
+exam: isc2-cc
+lang: es
+scenario: "Los desarrolladores asisten a un curso de dos días sobre programación segura."
+question: "En el continuo de aprendizaje, ¿qué es esto?"
+options:
+  - { id: a, text: "Concienciación" }
+  - { id: b, text: "Educación" }
+  - { id: c, text: "Certificación" }
+  - { id: d, text: "Capacitación" }
+explanation:
+  correct: "La capacitación desarrolla habilidades específicas para un puesto."
+  wrong:
+    a: "Recordatorios breves para todos."
+    b: "Aprendizaje profesional más profundo y prolongado."
+    c: "Una credencial, no un tipo de aprendizaje."

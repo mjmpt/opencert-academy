@@ -1,0 +1,16 @@
+id: ccsp-q-0041
+exam: isc2-ccsp
+lang: ja
+scenario: "あるオンラインショップは、ホリデーセール中にWebサーバーを自動的に追加し、翌朝トラフィックが減少するとそれらを削除します。"
+question: "これはどのクラウド特性を示していますか。"
+options:
+  - { id: a, text: "計測可能なサービス（Measured service）" }
+  - { id: b, text: "リソースのプーリング（Resource pooling）" }
+  - { id: c, text: "迅速な弾力性（Rapid elasticity）" }
+  - { id: d, text: "幅広いネットワークアクセス（Broad network access）" }
+explanation:
+  correct: "迅速な弾力性とは、需要に応じて多くの場合自動的にキャパシティを素早く増減できる特性を意味します。"
+  wrong:
+    a: "計測可能なサービスは使用量の計測と課金に関する特性です。"
+    b: "プーリングは多数の顧客に提供する共有プロバイダーリソースに関する特性です。"
+    d: "スケーリングではなく、標準ネットワーク経由のアクセスに関する特性です。"

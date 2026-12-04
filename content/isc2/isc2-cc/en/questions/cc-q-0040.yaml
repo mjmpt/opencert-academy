@@ -1,0 +1,31 @@
+id: cc-q-0040
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team publishes a SHA-256 value next to a software download so users can check the file."
+question: "Which security goal does the hash support?"
+options:
+  - { id: a, text: "Confidentiality" }
+  - { id: b, text: "Integrity" }
+  - { id: c, text: "Availability" }
+  - { id: d, text: "Authentication of the user" }
+answer: [b]
+explanation:
+  correct: "Any change to the file produces a different hash, so users can detect tampering or corruption."
+  wrong:
+    a: "A hash does not hide the file."
+    c: "The hash does not keep the file reachable."
+    d: "It checks the file, not the user."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hash_function
+    title: "Hash function (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["hash function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

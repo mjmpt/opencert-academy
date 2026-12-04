@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: fr
+scenario: "Une entreprise veut exiger le MFA uniquement lorsque les utilisateurs se connectent depuis l'extérieur du réseau du bureau, et bloquer l'accès à une application de paie depuis des appareils non conformes."
+question: "Quelle fonction convient ?"
+options:
+  - { id: a, text: "Paramètres de sécurité par défaut" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+explanation:
+  correct: "Les politiques Conditional Access utilisent des signaux comme l'emplacement, la conformité de l'appareil et l'application pour décider d'accorder ou de bloquer l'accès, avec des exigences comme le MFA."
+  wrong:
+    a: "Appliquent une base commune ; elles ne peuvent pas cibler les emplacements et les applications de cette manière."
+    c: "Filtre le trafic réseau."
+    d: "Contrôle la solidité des mots de passe."

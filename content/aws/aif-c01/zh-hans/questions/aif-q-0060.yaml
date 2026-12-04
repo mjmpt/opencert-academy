@@ -1,0 +1,19 @@
+id: aif-q-0060
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某提示词要求模型对一封电子邮件进行分类，并在提示词中附带了五封示例邮件及其对应的正确类别。
+question: >
+  这属于哪种提示词技术？
+options:
+  - { id: a, text: "零样本提示（Zero-shot prompting）" }
+  - { id: b, text: "单样本提示（Single-shot prompting）" }
+  - { id: c, text: "思维链提示（Chain-of-thought prompting）" }
+  - { id: d, text: "少样本提示（Few-shot prompting）" }
+explanation:
+  correct: >
+    在提示词中提供多个输入与输出示例的做法称为少样本提示（Few-shot prompting）。
+  wrong:
+    a: "零样本提示不提供任何示例。"
+    b: "单样本提示仅提供一个示例。"
+    c: "思维链提示引导模型逐步展示推理过程。"

@@ -1,0 +1,31 @@
+id: az305-q-0017
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS vendor hosts 200 small tenant databases with unpredictable, non-overlapping usage peaks."
+question: "Which option minimizes cost?"
+options:
+  - { id: a, text: "An Azure SQL Database elastic pool" }
+  - { id: b, text: "200 single databases sized for peak" }
+  - { id: c, text: "One VM with SQL Server per tenant" }
+  - { id: d, text: "Hyperscale for each tenant" }
+answer: [a]
+explanation:
+  correct: "Elastic pools share resources among databases with varying usage, lowering cost."
+  wrong:
+    b: "Pays for peak 200 times."
+    c: "High cost and operations."
+    d: "Built for large databases."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview
+    title: "Elastic pools (Azure SQL Database)"
+    checked: 2026-11-24
+    expect: ["elastic pool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

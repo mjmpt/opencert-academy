@@ -1,0 +1,31 @@
+id: dva-q-0057
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants the deployment of a new Lambda version to roll back automatically if the error rate rises during traffic shifting."
+question: "What should they configure?"
+options:
+  - { id: a, text: "A longer canary interval only" }
+  - { id: b, text: "CloudWatch alarms in the SAM DeploymentPreference or CodeDeploy deployment group" }
+  - { id: c, text: "A dead-letter queue" }
+  - { id: d, text: "Reserved concurrency" }
+answer: [b]
+explanation:
+  correct: "CodeDeploy monitors listed alarms during the deployment and rolls back if one enters the ALARM state."
+  wrong:
+    a: "Gives more time but no automatic decision."
+    c: "Captures failed async events, does not roll back deployments."
+    d: "Unrelated to rollback."
+sources:
+  - url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+    title: "Deploying serverless applications gradually"
+    checked: 2026-11-24
+    expect: ["deploymentpreference", "canary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,23 @@
+id: az900-q-0036
+exam: az-900
+lang: de
+scenario: >
+  Eine Finanzleiterin muss dem Vorstand das IT-Budget für das nächste Jahr vorlegen. Bei physischen
+  Servern machten unerwartete Hardwareausfälle und Notkäufe die Prognose der Ausgaben schwierig.
+  In Azure plant sie, die Kosten mit dem Preisrechner zu schätzen und anhand von Budgets zu verfolgen.
+question: >
+  Auf welchen Cloud-Vorteil stützt sie sich?
+options:
+  - { id: a, text: "Kostenvorhersehbarkeit" }
+  - { id: b, text: "Elastizität" }
+  - { id: c, text: "Geografische Verteilung" }
+  - { id: d, text: "Verwaltung in der Cloud" }
+explanation:
+  correct: >
+    Die Vorhersehbarkeit in der Cloud hat zwei Seiten: Leistung und Kosten. Kostenvorhersehbarkeit
+    bedeutet, dass Sie Ausgaben mit Tools wie dem Preisrechner prognostizieren und mit Cost Management
+    sowie Budgets verfolgen können.
+  wrong:
+    b: Elastizität ist die automatische Skalierung bei Nachfrage. Sie ändert die Kapazität, nicht die Fähigkeit, ein Budget zu prognostizieren.
+    c: Geografische Verteilung bezieht sich auf den Betrieb in mehreren Regionen in der Nähe von Benutzern.
+    d: Verwaltung in der Cloud bezieht sich auf die Tools zur Arbeit mit Ressourcen, wie Portal und CLI.

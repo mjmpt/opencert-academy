@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: de
+scenario: "Eine automatisierte Untersuchung auf einem Gerät führt eine verdächtige Datei als Beleg mit dem Urteil \"suspicious\" und einer ausstehenden Aktion auf."
+question: "Wo genehmigt oder lehnt der Analyst die Behebung ab?"
+options:
+  - { id: a, text: "In der Gruppenrichtlinie des Geräts" }
+  - { id: b, text: "Im Aktionscenter" }
+  - { id: c, text: "In der Purview-Überwachung" }
+  - { id: d, text: "In der Galerie der Arbeitsmappen" }
+explanation:
+  correct: "Ausstehende Behebungsaktionen aus automatisierten Untersuchungen werden im Aktionscenter genehmigt oder abgelehnt."
+  wrong:
+    a: "Steht in keinem Zusammenhang."
+    c: "Aktivitätssuche."
+    d: "Visualisierungen."

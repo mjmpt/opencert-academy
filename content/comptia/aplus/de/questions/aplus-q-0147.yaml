@@ -1,0 +1,16 @@
+id: aplus-q-0147
+exam: aplus
+lang: de
+scenario: "Ein Benutzer glaubt, dass der private Modus seine Aktivitäten vor seinem Arbeitgeber verbirgt."
+question: "Was ist richtig?"
+options:
+  - { id: a, text: "Der private Modus verschlüsselt den gesamten Datenverkehr" }
+  - { id: b, text: "Der private Modus verbirgt Aktivitäten vor dem Netzwerk" }
+  - { id: c, text: "Er verhindert lediglich, dass der Browser nach dem Schließen lokalen Verlauf und Cookies speichert" }
+  - { id: d, text: "Er blockiert sämtliche Malware" }
+explanation:
+  correct: "Netzwerk- und Arbeitgeberüberwachung sehen den Datenverkehr nach wie vor."
+  wrong:
+    a: "Das tut er nicht."
+    b: "Das tut er nicht."
+    d: "Das tut er nicht."

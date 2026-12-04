@@ -1,0 +1,16 @@
+id: cc-q-0108
+exam: isc2-cc
+lang: de
+scenario: "Ein Gerät, das sich mit dem Netzwerk verbindet, besteht eine Zustandsprüfung nicht und wird in ein Quarantäne-VLAN verschoben."
+question: "Welche Technologie übernimmt dies?"
+options:
+  - { id: a, text: "DLP" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "Network Access Control (NAC)" }
+explanation:
+  correct: "NAC prüft Geräte, bevor ihnen der Netzwerkzugriff gewährt wird."
+  wrong:
+    a: "DLP überwacht abfließende Daten."
+    b: "SIEM korreliert Protokolldaten."
+    c: "Ein VPN stellt einen verschlüsselten Tunnel bereit."

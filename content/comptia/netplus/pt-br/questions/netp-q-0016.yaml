@@ -1,0 +1,16 @@
+id: netp-q-0016
+exam: netplus
+lang: pt-br
+scenario: "Servidores de e-mail trocam mensagens entre si pela internet."
+question: "Qual protocolo e porta padrão eles usam?"
+options:
+  - { id: a, text: "IMAP na 143" }
+  - { id: b, text: "POP3 na 110" }
+  - { id: c, text: "SMTP na 25" }
+  - { id: d, text: "HTTP na 80" }
+explanation:
+  correct: "O SMTP na TCP 25 transfere e-mails entre servidores; o envio dos clientes usa a 587."
+  wrong:
+    a: "Acesso à caixa postal pelo cliente."
+    b: "Download pelo cliente."
+    d: "Web."

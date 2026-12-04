@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: zh-hant
+scenario: "一名搜捕人員開始了 Sentinel 搜捕工作階段，希望在單一位置追蹤假設、查詢與調查發現。"
+question: "哪項功能能提供協助？"
+options:
+  - { id: a, text: "Sentinel 搜捕體驗中的 Hunts" }
+  - { id: b, text: "分析規則範本" }
+  - { id: c, text: "資料連接器" }
+  - { id: d, text: "劇本 (Playbooks)" }
+explanation:
+  correct: "Hunts 體驗可讓分析師建立包含假設的搜捕、附加查詢與書籤，並記錄調查發現。"
+  wrong:
+    b: "用於偵測規則，而非追蹤搜捕。"
+    c: "用於內嵌資料。"
+    d: "用於執行自動化動作。"

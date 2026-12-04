@@ -1,0 +1,16 @@
+id: dva-q-0006
+exam: dva-c02
+lang: pt-br
+scenario: "Uma equipe roteia eventos de várias fontes SaaS e da AWS para destinos com base no conteúdo do evento, e quer reprocessar os eventos da semana passada depois de corrigir um bug."
+question: "Qual recurso a equipe deve usar?"
+options:
+  - { id: a, text: "Regras do Amazon EventBridge com um arquivo de eventos (archive) e replay" }
+  - { id: b, text: "Filas de mensagens mortas (dead-letter queues) do Amazon SQS" }
+  - { id: c, text: "Filtragem de mensagens do SNS" }
+  - { id: d, text: "Assinaturas de logs do CloudWatch Logs" }
+explanation:
+  correct: "As regras do EventBridge comparam padrões de eventos e roteiam para os destinos, e os archives guardam os eventos para que você possa reprocessá-los."
+  wrong:
+    b: "As DLQs guardam mensagens com falha, não um histórico reprocessável de todos os eventos."
+    c: "Filtra as entregas, mas não guarda histórico para reprocessar."
+    d: "Transmite logs, não eventos de aplicação roteados."

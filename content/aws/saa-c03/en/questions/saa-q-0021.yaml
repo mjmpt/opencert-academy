@@ -1,0 +1,31 @@
+id: saa-q-0021
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application needs a relational database in two Regions with sub-second replication, and the ability to promote the secondary Region during a regional outage."
+question: "Which solution fits?"
+options:
+  - { id: a, text: "RDS Multi-AZ" }
+  - { id: b, text: "Amazon Aurora Global Database" }
+  - { id: c, text: "DynamoDB global tables" }
+  - { id: d, text: "Nightly snapshots copied to another Region" }
+answer: [b]
+explanation:
+  correct: "Aurora Global Database replicates across Regions with typically sub-second lag and supports promoting a secondary Region."
+  wrong:
+    a: "Multi-AZ is within one Region."
+    c: "That is NoSQL, not relational."
+    d: "RPO would be up to a day."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
+    title: "Aurora global databases"
+    checked: 2026-11-22
+    expect: ["global database"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

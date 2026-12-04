@@ -1,0 +1,16 @@
+id: az900-q-0162
+exam: az-900
+lang: zh-hans
+scenario: "运维团队希望在 Microsoft 宣布对其在各自区域中所用服务进行计划内维护时收到警报。"
+question: "他们应该配置什么？"
+options:
+  - { id: a, text: "Advisor 建议" }
+  - { id: b, text: "标记" }
+  - { id: c, text: "针对应用日志的 Log Analytics 查询" }
+  - { id: d, text: "Service Health 警报" }
+explanation:
+  correct: "Service Health 涵盖服务问题、计划内维护和公告，并带有警报功能。"
+  wrong:
+    a: "并非针对维护的警报。"
+    b: "仅为标签。"
+    c: "属于应用遥测，而非 Azure 公告。"

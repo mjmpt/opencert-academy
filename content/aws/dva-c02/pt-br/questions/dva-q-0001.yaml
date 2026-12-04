@@ -1,0 +1,16 @@
+id: dva-q-0001
+exam: dva-c02
+lang: pt-br
+scenario: "Uma API de pedidos chama um serviço de envio de forma síncrona. Quando o serviço de envio fica lento, as requisições de checkout expiram, mesmo que as etiquetas de envio possam ser criadas alguns minutos depois."
+question: "Qual mudança desacopla melhor o checkout do serviço de envio?"
+options:
+  - { id: a, text: "Aumentar o tempo limite de integração do API Gateway" }
+  - { id: b, text: "Enviar uma mensagem para uma fila do Amazon SQS e processar as etiquetas de envio de forma assíncrona" }
+  - { id: c, text: "Chamar o serviço de envio duas vezes em paralelo" }
+  - { id: d, text: "Mover o serviço de envio para dentro da mesma função Lambda" }
+explanation:
+  correct: "Uma fila permite que o checkout responda de imediato enquanto um consumidor cria as etiquetas no próprio ritmo, então uma dependência lenta não falha mais a requisição do usuário."
+  wrong:
+    a: "Os usuários continuam esperando o serviço lento, e o acoplamento permanece."
+    c: "Dobra a carga sobre um serviço lento sem remover a dependência."
+    d: "Mantém o trabalho no caminho da requisição e deixa a função maior."

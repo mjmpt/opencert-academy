@@ -1,0 +1,16 @@
+id: sc200-q-0008
+exam: sc-200
+lang: it
+scenario: "Quando viene creato un incidente di phishing, il SOC desidera pubblicare un messaggio in un canale Teams e bloccare il dominio del mittente in un gateway di posta elettronica di terze parti."
+question: "Quale funzionalità di Sentinel esegue queste azioni?"
+options:
+  - { id: a, text: "Una regola di analisi" }
+  - { id: b, text: "Un workbook" }
+  - { id: c, text: "Una query di hunting" }
+  - { id: d, text: "Un playbook (flusso di lavoro di Logic Apps) eseguito da una regola di automazione" }
+explanation:
+  correct: "I playbook sono flussi di lavoro di Logic Apps che richiamano connettori come Teams e API di terze parti; le regole di automazione possono attivarli."
+  wrong:
+    a: "Crea avvisi e incidenti."
+    b: "Visualizza i dati."
+    c: "Esegue ricerche nei dati."

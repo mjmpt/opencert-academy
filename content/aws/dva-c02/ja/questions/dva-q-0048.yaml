@@ -1,0 +1,16 @@
+id: dva-q-0048
+exam: dva-c02
+lang: ja
+scenario: "SAM テンプレートでは、AWS::Serverless::Function リソースを使用しています。"
+question: "テンプレートの Transform の行は何をしますか。"
+options:
+  - { id: a, text: "テンプレートを YAML から JSON に変換する" }
+  - { id: b, text: "CloudFormation に、SAM のリソースタイプを標準の CloudFormation のリソースに展開させる" }
+  - { id: c, text: "テンプレートを暗号化する" }
+  - { id: d, text: "デプロイの前にユニットテストを実行する" }
+explanation:
+  correct: "Transform AWS::Serverless-2016-10-31 は、CloudFormation にテンプレートを SAM で処理させ、短いサーバーレスのリソースタイプを展開させます。"
+  wrong:
+    a: "形式の変換が目的ではありません。"
+    c: "関係ありません。"
+    d: "SAM はデプロイ時にテストを実行しません。"

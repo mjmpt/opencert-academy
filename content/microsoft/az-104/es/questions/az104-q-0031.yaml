@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: es
+scenario: "La política de la empresa exige que los discos administrados se cifren con claves que la empresa controla en Key Vault."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Cifrado en el servidor con claves administradas por el cliente a través de un conjunto de cifrado de disco" }
+  - { id: b, text: "Solo claves administradas por la plataforma" }
+  - { id: c, text: "Un NSG en la subred" }
+  - { id: d, text: "Un bloqueo ReadOnly" }
+explanation:
+  correct: "Un conjunto de cifrado de disco vincula los discos administrados a una clave administrada por el cliente en Key Vault."
+  wrong:
+    b: "Microsoft controla esas claves."
+    c: "Es filtrado de red."
+    d: "Impide los cambios."

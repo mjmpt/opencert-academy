@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: de
+scenario: "Analysten müssen Kunden-E-Mails für Stimmungstrends einsehen, dürfen aber keine Namen, Telefonnummern oder Kontonummern sehen."
+question: "Welche Funktion von Azure Language sollte zuerst ausgeführt werden?"
+options:
+  - { id: a, text: "Spracherkennung" }
+  - { id: b, text: "Schlüsselbegriffsextraktion" }
+  - { id: c, text: "PII-Erkennung mit Schwärzung" }
+  - { id: d, text: "Zusammenfassung" }
+explanation:
+  correct: "Die PII-Erkennung findet und schwärzt personenbezogene Daten, bevor der Text weitergegeben wird."
+  wrong:
+    a: "Entfernt keine Daten."
+    b: "Schwärzt keine Daten."
+    d: "Kann weiterhin personenbezogene Daten enthalten."

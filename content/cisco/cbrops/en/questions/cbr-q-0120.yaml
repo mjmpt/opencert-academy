@@ -1,0 +1,31 @@
+id: cbr-q-0120
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker hides C2 traffic inside DNS queries to a domain they control."
+question: "Which technique is this?"
+options:
+  - { id: a, text: "SQL injection" }
+  - { id: b, text: "Privilege escalation" }
+  - { id: c, text: "Protocol tunneling" }
+  - { id: d, text: "Brute force" }
+answer: [c]
+explanation:
+  correct: "Protocol tunneling encapsulates one protocol inside another, such as C2 inside DNS, to evade controls."
+  wrong:
+    a: "Application attack."
+    b: "Gains rights, not hides traffic."
+    d: "Guessing."
+sources:
+  - url: https://attack.mitre.org/techniques/T1572/
+    title: "Protocol Tunneling, technique T1572 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["protocol tunneling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

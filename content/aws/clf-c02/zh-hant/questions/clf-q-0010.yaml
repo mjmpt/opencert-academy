@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司擁有依實體 CPU 插槽計算數量的資料庫授權。它希望在遷移到 AWS 後繼續使用這些授權。"
+question: "哪一種 EC2 選項讓它能看到並使用實體插槽與核心？"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "Dedicated Hosts 提供實體伺服器，並可看到插槽與核心，這通常正是與硬體綁定的自備授權條款所要求的。"
+  wrong:
+    a: "Spot Instances 是 AWS 可以收回的閒置共用容量。"
+    b: "Savings Plans 是一種價格承諾，而不是硬體的放置方式。"
+    d: "Capacity Reservations 會保留容量，但不提供插槽層級的控制。"

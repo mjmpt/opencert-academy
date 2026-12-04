@@ -1,0 +1,31 @@
+id: dva-q-0035
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application encrypts records for many tenants with one KMS key and wants the decrypt call to fail if a record is decrypted under the wrong tenant."
+question: "Which KMS feature helps?"
+options:
+  - { id: a, text: "Key aliases" }
+  - { id: b, text: "Grants" }
+  - { id: c, text: "Encryption context with the tenant ID" }
+  - { id: d, text: "Multi-Region keys" }
+answer: [c]
+explanation:
+  correct: "Encryption context is additional authenticated data. Decrypt must supply the same context, so a mismatched tenant ID fails."
+  wrong:
+    a: "Names for keys; no binding to data."
+    b: "Delegate permissions, but do not bind ciphertext to a tenant."
+    d: "Replicate keys across Regions."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+    title: "Encryption context (AWS KMS)"
+    checked: 2026-11-24
+    expect: ["encryption context"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: fr
+scenario: "Les documents étiquetés Highly Confidential doivent rester chiffrés et afficher un filigrane, même lorsqu'ils sont envoyés par courriel en dehors de l'entreprise."
+question: "Quelle fonctionnalité applique cette protection ?"
+options:
+  - { id: a, text: "Les étiquettes de sensibilité" }
+  - { id: b, text: "Les étiquettes de conservation" }
+  - { id: c, text: "Les revues d'accès" }
+  - { id: d, text: "Les groupes de sécurité réseau" }
+explanation:
+  correct: "Les étiquettes de sensibilité classent le contenu et peuvent appliquer un chiffrement et des marquages qui suivent le fichier."
+  wrong:
+    b: "Elles contrôlent la conservation et la suppression."
+    c: "Elles relèvent de la gouvernance des identités."
+    d: "Elles filtrent le réseau."

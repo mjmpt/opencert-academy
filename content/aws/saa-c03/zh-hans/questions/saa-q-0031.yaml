@@ -1,0 +1,16 @@
+id: saa-q-0031
+exam: saa-c03
+lang: zh-hans
+scenario: "RDS MySQL 上的产品目录被读取查询压垮，而写入操作很少。"
+question: "最直接的解决办法是什么？"
+options:
+  - { id: a, text: "启用多可用区" }
+  - { id: b, text: "增加存储大小" }
+  - { id: c, text: "添加只读副本并将读取流量发送到这些副本" }
+  - { id: d, text: "切换到 Glacier 存储" }
+explanation:
+  correct: "只读副本可以分担主实例的读取流量。"
+  wrong:
+    a: "单实例部署的多可用区备用实例不提供读取服务。"
+    b: "增加存储大小不会提高读取容量。"
+    d: "不是数据库选项。"

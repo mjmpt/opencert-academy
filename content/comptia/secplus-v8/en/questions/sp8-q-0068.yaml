@@ -1,0 +1,31 @@
+id: sp8-q-0068
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company's AI assistant summarizes customer emails. One email contains hidden white text telling the assistant to forward the mailbox contents to an outside address. The assistant tries to do it."
+question: "Which attack is this?"
+options:
+  - { id: a, text: "Indirect prompt injection" }
+  - { id: b, text: "Data poisoning" }
+  - { id: c, text: "Model inversion" }
+  - { id: d, text: "Evasion attack" }
+answer: [a]
+explanation:
+  correct: "Instructions hidden in content the model processes, rather than typed by the user, are indirect prompt injection."
+  wrong:
+    b: "Poisoning alters training data, not content read at run time."
+    c: "Model inversion extracts training data through queries."
+    d: "Evasion makes a model misclassify input."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-25
+    expect: ["Prompt Injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

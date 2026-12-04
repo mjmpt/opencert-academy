@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: zh-hant
+scenario: "網頁層在 CPU 使用率高時需要新增執行個體，在負載下降時移除執行個體，並且取代任何未通過健康狀態檢查的執行個體。"
+question: "哪一項服務能提供這項功能？"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Auto Scaling 群組會維持設定數量的健康執行個體，並依據政策調整規模。"
+  wrong:
+    a: "ELB 負責分配流量，但不會新增或取代執行個體。"
+    b: "Lambda 執行函式，不管理 EC2 機群。"
+    c: "Lightsail 提供簡單的固定方案。"

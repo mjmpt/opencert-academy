@@ -1,0 +1,16 @@
+id: cc-q-0098
+exam: isc2-cc
+lang: ja
+scenario: "アナリストがTCPポート22のトラフィックを確認しました。"
+question: "使用されている可能性が最も高いプロトコルはどれですか。"
+options:
+  - { id: a, text: "Telnet" }
+  - { id: b, text: "HTTP" }
+  - { id: c, text: "SSH" }
+  - { id: d, text: "DNS" }
+explanation:
+  correct: "SSHは、暗号化されたリモートアクセスにポート22を使用します。"
+  wrong:
+    a: "Telnetはポート23です。"
+    b: "HTTPはポート80です。"
+    d: "DNSはポート53です。"

@@ -1,0 +1,16 @@
+id: ccsp-q-0013
+exam: isc2-ccsp
+lang: de
+scenario: "Konstruktionszeichnungen, die mit Subunternehmern geteilt werden, müssen auch nach dem Herunterladen geschützt bleiben und bei Vertragsende unlesbar werden."
+question: "Welche Technologie passt dazu?"
+options:
+  - { id: a, text: "Nur Zugriffskontrolle auf dem Repository" }
+  - { id: b, text: "Information Rights Management" }
+  - { id: c, text: "Vollständige Festplattenverschlüsselung" }
+  - { id: d, text: "Data Loss Prevention allein" }
+explanation:
+  correct: "IRM schützt Inhalte dauerhaft und ermöglicht Widerruf sowie Ablauf."
+  wrong:
+    a: "Endet beim Herunterladen."
+    c: "Schützt Geräte, nicht geteilte Dateien."
+    d: "Überwacht Ausgänge, kann aber bereits geöffnete Dateien nicht widerrufen."

@@ -1,0 +1,31 @@
+id: pca-q-0061
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Errors rise with database connection saturation after a Friday configuration change."
+question: "What is the most effective first mitigation?"
+options:
+  - { id: a, text: "Roll back the configuration change" }
+  - { id: b, text: "Delete the database" }
+  - { id: c, text: "Wait for Monday" }
+  - { id: d, text: "Add more application pods" }
+answer: [a]
+explanation:
+  correct: "Mitigate first by reverting the recent change, then investigate."
+  wrong:
+    b: "Destructive."
+    c: "Prolongs impact."
+    d: "Adds more connections to a saturated pool."
+sources:
+  - url: https://cloud.google.com/monitoring/docs/monitoring-overview
+    title: "Cloud Monitoring overview"
+    checked: 2026-11-24
+    expect: ["cloud monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccna-q-0081
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "New Wi-Fi 7 access points need more power than an 802.3at (PoE+) switch port can deliver."
+question: "Which standard should the switch support?"
+options:
+  - { id: a, text: "802.3af" }
+  - { id: b, text: "802.3bt" }
+  - { id: c, text: "802.1Q" }
+  - { id: d, text: "802.1AB" }
+answer: [b]
+explanation:
+  correct: "IEEE 802.3bt (Type 3 and Type 4) delivers more power per port than 802.3at, for devices such as high-end APs."
+  wrong:
+    a: "Lower power than 802.3at."
+    c: "VLAN tagging."
+    d: "LLDP."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3bt/6749/
+    title: "IEEE 802.3bt, Power over Ethernet"
+    checked: 2026-11-25
+    expect: ["Power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

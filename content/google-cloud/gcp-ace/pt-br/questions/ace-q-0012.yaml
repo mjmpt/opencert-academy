@@ -1,0 +1,16 @@
+id: ace-q-0012
+exam: gcp-ace
+lang: pt-br
+scenario: "Backups precisam ser guardados por anos e são restaurados menos de uma vez por ano."
+question: "Qual classe do Cloud Storage tem o melhor custo?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Archive" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "A Archive tem o menor custo de armazenamento para dados acessados menos de uma vez por ano, com duração mínima de 365 dias."
+  wrong:
+    a: "Para dados acessados com frequência."
+    b: "Para acesso cerca de uma vez por mês."
+    d: "Para acesso cerca de uma vez por trimestre."

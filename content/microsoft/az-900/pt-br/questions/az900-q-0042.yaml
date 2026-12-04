@@ -1,0 +1,23 @@
+id: az900-q-0042
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma agência federal dos Estados Unidos quer usar o Azure. As suas regras exigem
+  uma nuvem física e logicamente separada da nuvem comercial e operada por pessoal
+  americano com triagem de segurança.
+question: >
+  Qual opção atende a esses requisitos?
+options:
+  - { id: a, text: "Azure Government, uma nuvem soberana" }
+  - { id: b, text: "Qualquer região pública do Azure nos Estados Unidos" }
+  - { id: c, text: "Duas zonas de disponibilidade no East US" }
+  - { id: d, text: "Uma assinatura dedicada na nuvem comercial" }
+explanation:
+  correct: >
+    Regiões soberanas são instâncias separadas do Azure para necessidades específicas
+    de conformidade. O Azure Government é isolado do Azure comercial e atende agências
+    do governo americano e os seus parceiros.
+  wrong:
+    b: "As regiões comerciais dos Estados Unidos não são fisicamente separadas do resto do Azure global."
+    c: "Zonas de disponibilidade aumentam a resiliência dentro de uma região comercial. Elas não são uma nuvem separada."
+    d: "Uma assinatura é um limite de cobrança e de acesso, não um ambiente de nuvem isolado."

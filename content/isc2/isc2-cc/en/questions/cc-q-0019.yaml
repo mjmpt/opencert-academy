@@ -1,0 +1,31 @@
+id: cc-q-0019
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants to test its disaster recovery plan without any risk to production."
+question: "Which test is the safest?"
+options:
+  - { id: a, text: "Full interruption test" }
+  - { id: b, text: "Parallel test" }
+  - { id: c, text: "Live failover during business hours" }
+  - { id: d, text: "Tabletop exercise" }
+answer: [d]
+explanation:
+  correct: "A tabletop exercise walks through the plan in a meeting, so nothing in production changes."
+  wrong:
+    a: "It shuts down production; it is the riskiest."
+    b: "It runs recovery systems alongside production and uses real resources."
+    c: "That risks real outages."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-22
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

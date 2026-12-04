@@ -1,0 +1,16 @@
+id: cissp-q-0074
+exam: isc2-cissp
+lang: ja
+scenario: "ネットワークエンジニアがルーター上で実行する各コマンドについて、暗号化されたプロトコル上で個別に認可およびログ記録を行う必要があります。"
+question: "適しているプロトコルはどれですか。"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "TLS なしの LDAP" }
+  - { id: c, text: "TACACS+" }
+  - { id: d, text: "SNMPv1" }
+explanation:
+  correct: "TACACS+ は認証、認可、アカウンティングを分離し、ペイロード全体を暗号化します。"
+  wrong:
+    a: "認証と認可を統合しており、パスワードのみを暗号化します。"
+    b: "暗号化されておらず、機器向けの AAA プロトコルではありません。"
+    d: "管理プロトコルであり、AAA プロトコルではありません。"

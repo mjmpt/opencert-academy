@@ -1,0 +1,16 @@
+id: aplus-q-0109
+exam: aplus
+lang: de
+scenario: "Zwanzig identische Labor-PCs sollen schnell das gleiche Betriebssystem, dieselben Apps und Einstellungen erhalten."
+question: "Welche Installationsmethode eignet sich am besten?"
+options:
+  - { id: a, text: "Manuelle Installation auf jedem PC" }
+  - { id: b, text: "Einsteiger-Upgrade (In-place Upgrade)" }
+  - { id: c, text: "Image-Bereitstellung über das Netzwerk (PXE)" }
+  - { id: d, text: "Reparaturinstallation" }
+explanation:
+  correct: "Images übertragen einen Standard-Build auf viele PCs."
+  wrong:
+    a: "Langsam und fehleranfällig."
+    b: "Behält den alten Zustand bei."
+    d: "Behebt nur Probleme auf einem PC."

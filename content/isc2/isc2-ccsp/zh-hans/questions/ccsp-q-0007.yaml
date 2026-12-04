@@ -1,0 +1,16 @@
+id: ccsp-q-0007
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "监管机构询问某位个人的数据存储在何处。副本分布在数据库、数据湖、备份、日志以及合作伙伴系统中。"
+question: "该公司本应维护什么？"
+options:
+  - { id: a, text: "覆盖所有副本与参与方的数据流地图" }
+  - { id: b, text: "仅包含数据库服务器的清单" }
+  - { id: c, text: "防火墙规则库" }
+  - { id: d, text: "密码策略" }
+explanation:
+  correct: "数据流地图记录数据源端、目的端、副本及参与方。"
+  wrong:
+    b: "会遗漏其他副本。"
+    c: "这并非数据资产清单。"
+    d: "与问题无关。"

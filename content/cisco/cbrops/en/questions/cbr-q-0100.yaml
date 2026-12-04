@@ -1,0 +1,31 @@
+id: cbr-q-0100
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst describes an event as: group X, using a custom loader, over the domain cdn-sync.example, against the finance team."
+question: "Which model uses exactly these four elements?"
+options:
+  - { id: a, text: "Diamond Model: adversary, capability, infrastructure, victim" }
+  - { id: b, text: "CIA triad" }
+  - { id: c, text: "Cyber Kill Chain" }
+  - { id: d, text: "CVSS" }
+answer: [a]
+explanation:
+  correct: "The Diamond Model describes every intrusion event by adversary, capability, infrastructure and victim."
+  wrong:
+    b: "That describes security properties."
+    c: "That describes phases."
+    d: "That scores vulnerabilities."
+sources:
+  - url: https://attack.mitre.org/tactics/enterprise/
+    title: "Enterprise tactics (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["tactics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

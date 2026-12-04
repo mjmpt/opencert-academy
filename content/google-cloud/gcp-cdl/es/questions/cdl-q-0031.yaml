@@ -1,0 +1,16 @@
+id: cdl-q-0031
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa necesita claves de API, cuotas, un portal para desarrolladores, análisis de uso y facturación para las API que expone a sus socios."
+question: "¿Qué producto ofrece estas capacidades?"
+options:
+  - { id: a, text: "Apigee API Management" }
+  - { id: b, text: "Cloud DNS" }
+  - { id: c, text: "Pub/Sub" }
+  - { id: d, text: "Cloud Armor" }
+explanation:
+  correct: "Apigee protege, publica, supervisa y monetiza API, con portal para desarrolladores y análisis."
+  wrong:
+    b: "DNS resuelve nombres."
+    c: "Pub/Sub es mensajería."
+    d: "Cloud Armor protege frente a DDoS y ataques web, pero no gestiona ni monetiza API."

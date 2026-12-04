@@ -1,0 +1,16 @@
+id: cissp-q-0019
+exam: isc2-cissp
+lang: ja
+scenario: "設計レビューの中で、チームが脅威を「なりすまし」「改ざん」「否認」「情報漏えい」「サービス拒否」「権限昇格」として分類・列挙しています。"
+question: "どの手法を使用していますか？"
+options:
+  - { id: a, text: "PASTA" }
+  - { id: b, text: "DREAD" }
+  - { id: c, text: "アタックツリー" }
+  - { id: d, text: "STRIDE" }
+explanation:
+  correct: "STRIDE はこれら 6 つのカテゴリに脅威を分類します。"
+  wrong:
+    a: "PASTA は 7 段階のリスク中心の手法です。"
+    b: "DREAD は脅威をスコアリングする手法です。"
+    c: "アタックツリーは目標に至る攻撃経路をモデル化します。"

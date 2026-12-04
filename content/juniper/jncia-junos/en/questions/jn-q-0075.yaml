@@ -1,0 +1,31 @@
+id: jn-q-0075
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An export policy chain has one policy whose only term matches customer routes and adds a community, with no accept or reject action."
+question: "What decides whether those routes are advertised?"
+options:
+  - { id: a, text: "They are always rejected, because no accept was given" }
+  - { id: b, text: "They are always accepted, because they matched a term" }
+  - { id: c, text: "The commit fails because the term has no terminating action" }
+  - { id: d, text: "The next policy in the chain, or finally the protocol's default policy" }
+answer: [d]
+explanation:
+  correct: "Modifying actions do not end evaluation. If no terminating action is reached, the next policy and then the default policy decide."
+  wrong:
+    a: "Without a terminating action, evaluation continues."
+    b: "Matching alone does not accept the route."
+    c: "The commit succeeds."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/routing-policy-overview.html
+    title: "Routing policy overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

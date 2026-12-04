@@ -1,0 +1,31 @@
+id: ccna-q-0053
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI agent in the NOC proposes \"no spanning-tree vlan 1-4094\" to fix a single flapping port."
+question: "What is the best response?"
+options:
+  - { id: a, text: "Apply it, because the agent analyzed the data" }
+  - { id: b, text: "Ask the agent to apply it at night" }
+  - { id: c, text: "Reject it and verify the cause with device output; prefer a change scoped to the affected port" }
+  - { id: d, text: "Disable logging to stop alerts" }
+answer: [c]
+explanation:
+  correct: "AI recommendations must be checked for evidence and scope. Disabling STP on all VLANs could cause loops network-wide."
+  wrong:
+    a: "Its scope is far too broad and risky."
+    b: "Timing does not reduce the risk."
+    d: "That hides the problem."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["AI RMF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

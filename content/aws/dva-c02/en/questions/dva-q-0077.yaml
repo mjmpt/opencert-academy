@@ -1,0 +1,31 @@
+id: dva-q-0077
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "CloudFront caching for an API shows a hit rate near zero. The cache policy includes all headers, cookies and query strings in the cache key."
+question: "What should the developer change?"
+options:
+  - { id: a, text: "Lower the TTL" }
+  - { id: b, text: "Turn off compression" }
+  - { id: c, text: "Add more origins" }
+  - { id: d, text: "Include only the headers, cookies and query strings that change the response in the cache key" }
+answer: [d]
+explanation:
+  correct: "Every value in the cache key creates separate cache entries; a smaller key makes identical requests share entries."
+  wrong:
+    a: "Makes hits even rarer."
+    b: "Unrelated to the cache key."
+    c: "Does not change caching."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+    title: "Understand the cache key"
+    checked: 2026-11-24
+    expect: ["cache key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0058
+exam: sc-200
+lang: es
+scenario: "Una búsqueda necesita revisar 18 meses de registros de proxy guardados en la capa del data lake para un dominio, y guardar las filas coincidentes para que los analistas las consulten rápidamente."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Una regla casi en tiempo real" }
+  - { id: b, text: "Un trabajo KQL en el data lake que escribe los resultados en una tabla de la capa analítica" }
+  - { id: c, text: "Un livestream" }
+  - { id: d, text: "Una regla de automatización" }
+explanation:
+  correct: "Los trabajos KQL del data lake ejecutan consultas sobre datos a largo plazo y pueden promover los resultados a tablas analíticas."
+  wrong:
+    a: "Consulta datos recientes de la capa analítica."
+    c: "Solo observa eventos nuevos."
+    d: "Gestiona incidentes."

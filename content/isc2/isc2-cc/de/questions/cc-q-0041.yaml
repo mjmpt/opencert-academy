@@ -1,0 +1,16 @@
+id: cc-q-0041
+exam: isc2-cc
+lang: de
+scenario: "Eine Anwaltskanzlei möchte alte Laptops spenden. Der IT-Assistent schlägt vor, die Mandantenordner zu löschen und den Papierkorb zu leeren."
+question: "Was sollte die Kanzlei stattdessen tun?"
+options:
+  - { id: a, text: "Die Laufwerke schnell formatieren" }
+  - { id: b, text: "Eine Liste der gelöschten Dateien aufbewahren" }
+  - { id: c, text: "Die Ordner umbenennen" }
+  - { id: d, text: "Die Laufwerke sicher bereinigen (zum Beispiel Purge mittels kryptografischem Löschen) oder vernichten und einen Nachweis aufbewahren" }
+explanation:
+  correct: "Einfaches Löschen oder Formatieren entfernt Daten nicht zuverlässig. NIST SP 800-88 beschreibt Clear, Purge und Destroy; Datenträger, die die Organisation verlassen, erfordern Purge oder Destroy."
+  wrong:
+    a: "Nach einer Schnellformatierung lassen sich Daten wiederherstellen."
+    b: "Aufzeichnungen entfernen die Daten nicht."
+    c: "Das Umbenennen ändert nichts an den gespeicherten Daten."

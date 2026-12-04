@@ -1,0 +1,16 @@
+id: sc200-q-0058
+exam: sc-200
+lang: pt-br
+scenario: "Uma caça precisa pesquisar 18 meses de logs de proxy guardados na camada do data lake para um domínio, e salvar as linhas correspondentes para que os analistas consultem rapidamente."
+question: "Qual abordagem se encaixa?"
+options:
+  - { id: a, text: "Uma regra quase em tempo real" }
+  - { id: b, text: "Uma tarefa KQL no data lake que grava os resultados em uma tabela na camada de análise" }
+  - { id: c, text: "Um livestream" }
+  - { id: d, text: "Uma regra de automação" }
+explanation:
+  correct: "As tarefas KQL do data lake executam consultas sobre dados de longo prazo e podem promover os resultados para tabelas da camada de análise."
+  wrong:
+    a: "Consulta dados recentes da camada de análise."
+    c: "Observa apenas eventos novos."
+    d: "Trata incidentes."

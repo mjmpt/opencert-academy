@@ -1,0 +1,16 @@
+id: clf-q-0076
+exam: clf-c02
+lang: zh-hans
+scenario: "一台 EC2 实例使用实例存储（instance store）作为缓存，并使用 EBS 卷存储其数据库。该实例因维护而停止，随后重新启动。"
+question: "数据会发生什么变化？"
+options:
+  - { id: a, text: "两者都保留其数据" }
+  - { id: b, text: "两者都丢失其数据" }
+  - { id: c, text: "EBS 数据保留；实例存储数据丢失" }
+  - { id: d, text: "实例存储数据会自动复制到 S3" }
+explanation:
+  correct: "实例存储是主机上的临时存储。当实例停止时，EBS 卷会保留其数据。"
+  wrong:
+    a: "实例停止时，实例存储中的数据会丢失。"
+    b: "EBS 卷独立于实例而持久存在。"
+    d: "不会发生自动复制。"

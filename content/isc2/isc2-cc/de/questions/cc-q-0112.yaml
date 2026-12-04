@@ -1,0 +1,16 @@
+id: cc-q-0112
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen möchte tägliche Warnmeldungen erhalten, sobald eine Cloud-Ressource öffentlich zugänglich ist oder die Protokollierung deaktiviert wurde."
+question: "Welches Werkzeug eignet sich dafür?"
+options:
+  - { id: a, text: "Ein Preisrechner" }
+  - { id: b, text: "Eine Hot Site" }
+  - { id: c, text: "Ein VLAN" }
+  - { id: d, text: "Cloud Security Posture Management (CSPM)" }
+explanation:
+  correct: "CSPM-Werkzeuge erkennen Fehlkonfigurationen in Cloud-Umgebungen kontinuierlich."
+  wrong:
+    a: "Ein Preisrechner dient der Kostenschätzung."
+    b: "Eine Hot Site ist ein Ausweichstandort für die Wiederherstellung."
+    c: "Ein VLAN ist ein logisches Netzwerksegment."

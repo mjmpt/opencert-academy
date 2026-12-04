@@ -1,0 +1,31 @@
+id: cysa-q-0074
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An authenticated scan returns far fewer findings this month, but no patches were applied."
+question: "What is the most likely explanation?"
+options:
+  - { id: a, text: "The vulnerabilities fixed themselves" }
+  - { id: b, text: "Scan credentials failed, so the scan ran unauthenticated" }
+  - { id: c, text: "The servers were rebuilt" }
+  - { id: d, text: "CVSS scores changed" }
+answer: [b]
+explanation:
+  correct: "Check scan authentication status when results drop unexpectedly."
+  wrong:
+    a: "Not possible."
+    c: "Not stated."
+    d: "Would not remove findings."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115 Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-24
+    expect: ["technical guide to information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

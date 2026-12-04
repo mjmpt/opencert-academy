@@ -1,0 +1,31 @@
+id: saa-q-0072
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "EC2 volumes are io1 with 10,000 provisioned IOPS, but CloudWatch shows peaks of 1,500 IOPS."
+question: "What is the cost-optimized change?"
+options:
+  - { id: a, text: "Increase provisioned IOPS" }
+  - { id: b, text: "Move to instance store" }
+  - { id: c, text: "Keep io1 and add snapshots" }
+  - { id: d, text: "Change to gp3 with baseline performance" }
+answer: [d]
+explanation:
+  correct: "gp3 includes baseline IOPS and throughput at a lower price."
+  wrong:
+    a: "More waste."
+    b: "Ephemeral data."
+    c: "No saving."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-11-24
+    expect: ["gp3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0103
+exam: az-900
+lang: fr
+scenario: "Un rôle de lecteur (Reader) est attribué au niveau d'un abonnement."
+options:
+  - { id: a, text: "À l'abonnement et à chaque groupe de ressources et ressource qu'il contient" }
+  - { id: b, text: "Uniquement à l'objet abonnement" }
+  - { id: c, text: "Uniquement aux nouvelles ressources" }
+  - { id: d, text: "Au groupe d'administration parent" }
+question: "Où cela s'applique-t-il ?"
+explanation:
+  correct: "Les attributions de rôles et de stratégies descendent la hiérarchie vers toutes les portées enfants."
+  wrong:
+    b: "Les attributions se propagent vers le bas."
+    c: "S'applique également aux ressources existantes."
+    d: "L'héritage ne remonte pas."

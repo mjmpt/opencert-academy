@@ -1,0 +1,16 @@
+id: netp-q-0028
+exam: netplus
+lang: ja
+scenario: "あるネットワークが、複数の建物を含む単一の都市キャンパスをカバーしています。"
+question: "これはどのネットワーク種別ですか。"
+options:
+  - { id: a, text: "PAN" }
+  - { id: b, text: "MAN またはキャンパスエリアネットワーク (CAN)" }
+  - { id: c, text: "WAN" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "メトロポリタンエリアネットワークまたはキャンパスエリアネットワークは、都市やキャンパスをカバーします。"
+  wrong:
+    a: "パーソナルエリアネットワークです。"
+    c: "地域や国をまたいで広がります。"
+    d: "ストレージネットワークです。"

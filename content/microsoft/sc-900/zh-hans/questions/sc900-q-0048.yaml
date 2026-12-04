@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: zh-hans
+scenario: "一位合规经理希望跟踪数据保护要求、向负责人分配操作并以分数的形式查看进度。"
+question: "哪款工具最合适？"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Manager 使用评估、改进操作和合规分数。"
+  wrong:
+    a: "用于发现设备弱点。"
+    b: "用于管理防火墙策略。"
+    d: "用于检测身份风险。"

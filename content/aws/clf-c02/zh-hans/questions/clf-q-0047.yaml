@@ -1,0 +1,16 @@
+id: clf-q-0047
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司全天候都有稳定的计算使用量。它预计明年会将部分工作负载从 EC2 迁移到 Fargate 和 Lambda，并更改实例系列。"
+question: "哪个选项既能提供折扣，又能涵盖这些变化？"
+options:
+  - { id: a, text: "针对当前实例类型的 Standard Reserved Instances" }
+  - { id: b, text: "Spot Instances" }
+  - { id: c, text: "Compute Savings Plans" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Compute Savings Plans 适用于 EC2（无论实例系列、大小或区域如何），也适用于 Fargate 和 Lambda，以换取一年或三年的承诺。"
+  wrong:
+    a: "Standard RI 绑定于特定的实例配置。"
+    b: "Spot 可能会被中断，不是针对稳定使用量的承诺折扣。"
+    d: "Dedicated Hosts 是物理服务器，而不是灵活的折扣方案。"

@@ -1,0 +1,36 @@
+id: clf-q-0010
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company owns database licenses that are counted per physical CPU socket. It wants
+  to keep using them after moving to AWS.
+question: >
+  Which EC2 option lets it see and use physical sockets and cores?
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+answer: [c]
+explanation:
+  correct: >
+    Dedicated Hosts give you a physical server with visibility of sockets and cores,
+    which is what bring-your-own-license terms tied to hardware usually require.
+  wrong:
+    a: Spot Instances are spare shared capacity that AWS can reclaim.
+    b: Savings Plans are a pricing commitment, not a hardware placement.
+    d: Capacity Reservations reserve capacity but do not give socket-level control.
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: Amazon EC2 billing and purchasing options (AWS documentation)
+    checked: 2026-11-22
+    expect: ["Dedicated Hosts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

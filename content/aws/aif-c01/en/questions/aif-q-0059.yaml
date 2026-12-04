@@ -1,0 +1,31 @@
+id: aif-q-0059
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Every request to an assistant starts with the same 4,000-token system prompt and product guide, followed by a short user question. Cost and latency are too high."
+question: "Which feature reduces both for the repeated part?"
+options:
+  - { id: a, text: "Increasing max tokens" }
+  - { id: b, text: "Prompt caching with a cache checkpoint after the static prefix" }
+  - { id: c, text: "Raising top P" }
+  - { id: d, text: "Moving the user question to the start of the prompt" }
+answer: [b]
+explanation:
+  correct: "Prompt caching reuses a stable prompt prefix across requests, lowering input token cost and latency; static content should come first."
+  wrong:
+    a: "That allows longer outputs and raises cost."
+    c: "Top P changes token selection, not input processing cost."
+    d: "Putting changing content first breaks prefix reuse."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+    title: "Prompt caching (Amazon Bedrock)"
+    checked: 2026-11-24
+    expect: ["cache checkpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

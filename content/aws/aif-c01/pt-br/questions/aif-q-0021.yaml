@@ -1,0 +1,16 @@
+id: aif-q-0021
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa quer inferência mais barata e rápida para uma tarefa estreita. Ela está satisfeita com a qualidade de um modelo grande, mas não com o custo."
+question: "Qual abordagem de personalização mira nisso?"
+options:
+  - { id: a, text: "Pré-treinamento do zero" }
+  - { id: b, text: "Aumentar o Provisioned Throughput" }
+  - { id: c, text: "Prompts few-shot mais longos" }
+  - { id: d, text: "Destilação de modelo" }
+explanation:
+  correct: "A destilação treina um modelo aluno menor com as saídas de um professor maior, mantendo a qualidade na tarefa com inferência mais barata e rápida."
+  wrong:
+    a: "O maior custo, e não mira essa necessidade."
+    b: "Isso acrescenta capacidade, não um modelo mais barato."
+    c: "Prompts mais longos aumentam o custo."

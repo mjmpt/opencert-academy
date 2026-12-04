@@ -1,0 +1,16 @@
+id: cissp-q-0062
+exam: isc2-cissp
+lang: de
+scenario: "Ein Lieferant benötigt Fernzugriff, um einen einzelnen Anwendungsserver zu warten."
+question: "Welches Design ist AM BESTEN?"
+options:
+  - { id: a, text: "Ein Site-to-Site-VPN mit vollem Netzwerkzugriff" }
+  - { id: b, text: "Ein gemeinsames Admin-Passwort, das per E-Mail an den Lieferanten gesendet wird" }
+  - { id: c, text: "Anwendungsbezogener Zugriff mit MFA, Protokollierung und zeitlicher Begrenzung" }
+  - { id: d, text: "Offenes RDP ins Internet" }
+explanation:
+  correct: "Dritte erhalten Zugriff nach Least Privilege, stark authentifiziert, protokolliert und zeitlich begrenzt."
+  wrong:
+    a: "Mehr Zugriff als erforderlich."
+    b: "Schwach und nicht zuordenbar."
+    d: "Hohe Angriffsfläche."

@@ -1,0 +1,16 @@
+id: cissp-q-0107
+exam: isc2-cissp
+lang: zh-hans
+scenario: "系统在备用站点启动，并处理真实交易，而主站点仍在继续运行。"
+question: "这属于哪种灾备测试？"
+options:
+  - { id: a, text: "并行测试" }
+  - { id: b, text: "完全中断测试" }
+  - { id: c, text: "桌面推演" }
+  - { id: d, text: "逐项审读" }
+explanation:
+  correct: "并行测试在不干扰生产环境的前提下，让备用站点与生产环境同时运行。"
+  wrong:
+    b: "主站点将被关闭。"
+    c: "仅进行讨论。"
+    d: "仅进行文档审查。"

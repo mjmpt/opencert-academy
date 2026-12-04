@@ -1,0 +1,16 @@
+id: saa-q-0017
+exam: saa-c03
+lang: es
+scenario: "Un paso de procesamiento de video tarda unos 40 minutos por archivo. El equipo quiere evitar administrar servidores."
+question: "¿Qué opción de cómputo encaja?"
+options:
+  - { id: a, text: "AWS Lambda" }
+  - { id: b, text: "Tareas de Amazon ECS en AWS Fargate" }
+  - { id: c, text: "Amazon API Gateway" }
+  - { id: d, text: "Amazon SNS" }
+explanation:
+  correct: "Fargate ejecuta contenedores sin servidores y no tiene el límite de 15 minutos, así que encaja con trabajos largos."
+  wrong:
+    a: "Las funciones Lambda se ejecutan como máximo 15 minutos."
+    c: "API Gateway se pone delante de las API; no ejecuta trabajos largos."
+    d: "SNS entrega mensajes."

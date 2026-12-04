@@ -1,0 +1,16 @@
+id: az900-q-0103
+exam: az-900
+lang: pt-br
+scenario: "Uma função Reader é atribuída numa assinatura."
+question: "Onde ela se aplica?"
+options:
+  - { id: a, text: "À assinatura e a todos os grupos de recursos e recursos dentro dela" }
+  - { id: b, text: "Só ao objeto da assinatura" }
+  - { id: c, text: "Só aos recursos novos" }
+  - { id: d, text: "Ao grupo de gerenciamento pai" }
+explanation:
+  correct: "As atribuições de função e de política descem pela hierarquia para todos os escopos filhos."
+  wrong:
+    b: "As atribuições são herdadas para baixo."
+    c: "Vale também para os existentes."
+    d: "A herança não sobe."

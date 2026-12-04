@@ -1,0 +1,31 @@
+id: sc900-q-0054
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clinical trial records must be kept for 25 years after a trial closes and must not be edited or deleted."
+question: "What should be used?"
+options:
+  - { id: a, text: "A DLP policy" }
+  - { id: b, text: "A Conditional Access policy" }
+  - { id: c, text: "A sensitivity label with watermark only" }
+  - { id: d, text: "A retention label that declares items as records with event-based retention" }
+answer: [d]
+explanation:
+  correct: "Record labels with event-based retention lock and keep items for the required period."
+  wrong:
+    a: "Prevents sharing, not retention."
+    b: "Controls sign-in."
+    c: "Marks content, no retention."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/records-management
+    title: "Learn about records management (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["records management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

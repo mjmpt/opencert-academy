@@ -1,0 +1,17 @@
+id: sc900-q-0018
+exam: sc-900
+lang: ar
+scenario: "يتلقى تطبيق ويب مستضاف خلف بوابة التطبيق Azure Application Gateway محاولات حقن SQL."
+question: "ما هي الخدمة التي تحمي ضد ذلك؟"
+options:
+  - { id: a, text: "جدار حماية تطبيقات الويب في Azure (Azure Web Application Firewall)" }
+  - { id: b, text: "مجموعات أمان الشبكة (Network security groups)" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+answer: [a]
+explanation:
+  correct: "يقوم WAF بفحص حركة مرور HTTP ويحظر الاستغلال الشائع مثل حقن SQL والبرمجة النصية عبر المواقع (XSS)."
+  wrong:
+    b: "تقوم بالتصفية حسب عنوان IP والمنفذ والبروتوكول فقط."
+    c: "للوصول الإداري إلى الأجهزة الظртуаية."
+    d: "تخزن الأسرار."

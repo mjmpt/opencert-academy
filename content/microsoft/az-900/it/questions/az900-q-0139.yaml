@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: it
+scenario: "Un CISO desidera ottenere un punteggio della situazione di sicurezza in Azure con raccomandazioni prioritarie."
+question: "Quale servizio fornisce questa funzionalità?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Avvisi di Azure Monitor" }
+  - { id: c, text: "Microsoft Defender per il cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender per il cloud mostra un punteggio di sicurezza (secure score) e raccomandazioni di sicurezza."
+  wrong:
+    a: "Stato della piattaforma."
+    b: "Avvisi su metriche e log."
+    d: "Migrazione."

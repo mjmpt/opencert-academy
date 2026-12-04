@@ -1,0 +1,41 @@
+id: az900-q-0031
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A data protection officer asks for a list of every location that stores
+  customer tax IDs: Azure SQL databases, a storage account, an on-premises SQL
+  Server and an Amazon S3 bucket.
+question: >
+  Which service can scan and classify the data in all of these sources?
+options:
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Resource locks" }
+  - { id: d, text: "Azure Monitor" }
+answer: [a]
+explanation:
+  correct: >
+    Microsoft Purview builds a data map by scanning sources in Azure, on-premises
+    and other clouds, and classifies sensitive data such as national IDs.
+  wrong:
+    b: Azure Policy checks resource settings, such as allowed regions or SKUs. It does not look inside the data.
+    c: Resource locks prevent deletion or changes to resources. They do not discover data.
+    d: Azure Monitor collects metrics and logs about performance and health, not data classification.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/purview
+    title: Learn about Microsoft Purview (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Microsoft Purview"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

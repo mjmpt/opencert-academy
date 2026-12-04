@@ -1,0 +1,16 @@
+id: ccsp-q-0075
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen führt IRM ein, um Vorstandsunterlagen zu schützen, die mit externen Verwaltungsratsmitgliedern geteilt werden, welche private Tablets nutzen."
+question: "Was ist die wahrscheinlichste Herausforderung bei der Einführung?"
+options:
+  - { id: a, text: "IRM kann Dateien nicht verschlüsseln" }
+  - { id: b, text: "Externe Benutzer benötigen unterstützte Client-Apps und eine Identität, die der IRM-Dienst verifizieren kann" }
+  - { id: c, text: "IRM funktioniert nur bei Papierdokumenten" }
+  - { id: d, text: "IRM macht eine Klassifizierung überflüssig" }
+explanation:
+  correct: "IRM hängt von Client-Unterstützung und Identität ab, sodass externe Benutzer und nicht verwaltete Geräte eingeplant werden müssen."
+  wrong:
+    a: "IRM nutzt Verschlüsselung."
+    c: "IRM ist für digitale Dateien."
+    d: "Richtlinien hängen weiterhin von der Klassifizierung ab."

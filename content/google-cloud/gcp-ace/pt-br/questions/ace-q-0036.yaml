@@ -1,0 +1,16 @@
+id: ace-q-0036
+exam: gcp-ace
+lang: pt-br
+scenario: "A segurança quer todos os logs de 30 projetos reunidos em um só lugar, sem configurar cada projeto separadamente."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Um coletor de logs agregado no nível da pasta ou da organização para um bucket de log central" }
+  - { id: b, text: "Trinta painéis" }
+  - { id: c, text: "Logs de auditoria de Data Access em cada projeto" }
+  - { id: d, text: "Filtros de exclusão" }
+explanation:
+  correct: "Coletores agregados roteiam os logs de todos os projetos filhos para um destino central."
+  wrong:
+    b: "Painéis não coletam logs."
+    c: "Ativa mais logs, mas não os centraliza."
+    d: "Eles descartam logs."

@@ -1,0 +1,16 @@
+id: aif-q-0028
+exam: aif-c01
+lang: zh-hans
+scenario: "一个团队希望快速对数千条聊天机器人的回答进行有用性评分，使用一个能力较强的模型作为评分者，然后再由人工进行抽查。"
+question: "这种方法称为什么？"
+options:
+  - { id: a, text: "仅基准测试" }
+  - { id: b, text: "提示词缓存" }
+  - { id: c, text: "LLM-as-a-judge" }
+  - { id: d, text: "数据血缘" }
+explanation:
+  correct: "LLM-as-a-judge 使用模型根据标准对输出进行评估；Amazon Bedrock 评估功能支持将其与人工评估结合使用。"
+  wrong:
+    a: "基准测试是标准数据集，而非评分方法。"
+    b: "这用于重用提示词前缀。"
+    d: "这用于跟踪数据来源。"

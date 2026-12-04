@@ -1,0 +1,16 @@
+id: cdl-q-0009
+exam: gcp-cdl
+lang: fr
+scenario: "Chaque service conserve sa propre copie des données clients, avec des définitions et des règles d'accès différentes, et personne ne fait confiance aux totaux."
+question: "Qu'est-ce qui traite la cause profonde de ce problème ?"
+options:
+  - { id: a, text: "Acheter davantage de stockage" }
+  - { id: b, text: "Exécuter les rapports plus souvent" }
+  - { id: c, text: "Déplacer chaque copie vers un disque plus rapide" }
+  - { id: d, text: "La gouvernance des données, avec une propriété claire, des règles d'accès et des normes de qualité, sur des plateformes ouvertes et interopérables" }
+explanation:
+  correct: "La gouvernance des données définit la propriété, l'accès et la qualité. Associée à des plateformes ouvertes et interopérables, elle supprime les silos pour que chacun travaille à partir de données fiables."
+  wrong:
+    a: "Plus de stockage crée plus de copies, et non des données fiables."
+    b: "La fréquence ne corrige pas des définitions incohérentes."
+    c: "La vitesse ne corrige ni la propriété ni la qualité."

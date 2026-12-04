@@ -1,0 +1,16 @@
+id: az900-q-0131
+exam: az-900
+lang: pt-br
+scenario: "Os logins de fora da rede do escritório devem exigir MFA, mas os de dentro não."
+question: "Qual recurso toma essa decisão?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Acesso Condicional" }
+  - { id: d, text: "Firewall do armazenamento" }
+explanation:
+  correct: "O Acesso Condicional usa sinais como a localização para exigir MFA ou bloquear."
+  wrong:
+    a: "Governa os recursos."
+    b: "Estado dos recursos."
+    d: "Protege o armazenamento."

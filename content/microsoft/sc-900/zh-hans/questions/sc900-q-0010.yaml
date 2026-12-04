@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: zh-hans
+scenario: "用户总是选择包含公司名称的密码。"
+question: "哪项功能可以阻止这些密码？"
+options:
+  - { id: a, text: "条件访问（Conditional Access）" }
+  - { id: b, text: "访问评审（Access reviews）" }
+  - { id: c, text: "带有自定义禁用密码列表的 Microsoft Entra Password Protection" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Password Protection 使用全局列表和自定义词汇列表来阻止弱密码。"
+  wrong:
+    a: "用于控制访问决策，而不是密码选择。"
+    b: "用于评审访问权限，而不是密码。"
+    d: "用于远程访问虚拟机。"

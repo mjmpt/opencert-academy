@@ -1,0 +1,16 @@
+id: clf-q-0017
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司必须创建、轮换并控制对用于加密 S3 和 EBS 中数据的密钥的访问权限。"
+question: "哪项 AWS 服务专为此而构建？"
+options:
+  - { id: a, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+explanation:
+  correct: "AWS KMS 创建并控制用于加密和签名数据的密钥，其密钥策略决定谁可以使用每个密钥。S3 和 EBS 加密均使用 KMS 密钥。"
+  wrong:
+    b: "Secrets Manager 存储密码和 API 密钥等机密信息，而不是用于存储服务的加密密钥。"
+    c: "Certificate Manager 颁发并管理 TLS 证书。"
+    d: "IAM Identity Center 管理员工对账户和应用程序的登录。"

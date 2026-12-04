@@ -1,0 +1,16 @@
+id: cissp-q-0020
+exam: isc2-cissp
+lang: de
+scenario: "Ein Produktteam möchte Sicherheitsprobleme zu den geringsten Kosten finden."
+question: "Wann sollte die Bedrohungsmodellierung durchgeführt werden?"
+options:
+  - { id: a, text: "Früh in der Designphase und laufend aktualisiert, wenn sich das System ändert" }
+  - { id: b, text: "Erst nach einem Sicherheitsvorfall" }
+  - { id: c, text: "Erst vor der Außerbetriebnahme" }
+  - { id: d, text: "Nie, sofern Penetrationstests durchgeführt werden" }
+explanation:
+  correct: "Bedrohungsmodellierung ist während der Designphase am wirksamsten, wenn Änderungen am günstigsten sind."
+  wrong:
+    b: "Zu spät und kostspielig."
+    c: "Zu spät, um das Design zu beeinflussen."
+    d: "Tests finden Probleme später und verursachen höhere Behebungskosten."

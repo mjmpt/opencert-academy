@@ -1,0 +1,16 @@
+id: netp-q-0114
+exam: netplus
+lang: de
+scenario: "Die Aufzeichnung eines Protokollanalysators zeigt viele TCP-Retransmissions zwischen einem Client und einem Server."
+question: "Worauf deutet dies hin?"
+options:
+  - { id: a, text: "DNS ist falsch konfiguriert" }
+  - { id: b, text: "Der Client hat ein falsches Standardgateway" }
+  - { id: c, text: "Paketverlust oder Überlastung auf dem Pfad" }
+  - { id: d, text: "Der Server hat zu viel RAM" }
+explanation:
+  correct: "Retransmissions treten auf, wenn Segmente oder Bestätigungen verloren gehen."
+  wrong:
+    a: "Retransmissions sind ein Problem der Transportschicht."
+    b: "Würde die Verbindung vollständig verhindern."
+    d: "Keine Ursache."

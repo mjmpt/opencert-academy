@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: ja
+scenario: "あるユーザーがリスボンからサインインし、20分後にシンガポールからサインインしました。"
+question: "これを検出し、自動的にMFAを要求できる機能はどれですか？"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "リスクベースの条件付きアクセスポリシーを備えたMicrosoft Entra ID Protection" }
+explanation:
+  correct: "ID Protectionは異常な移動などのサインインリスクを検出し、リスクベースのポリシーによってMFAの要求やブロックを行うことができます。"
+  wrong:
+    a: "アクティビティを記録しますが、サインインポリシーは強制適用しません。"
+    b: "コンプライアンスアクションを追跡します。"
+    c: "ネットワークフィルタリングです。"

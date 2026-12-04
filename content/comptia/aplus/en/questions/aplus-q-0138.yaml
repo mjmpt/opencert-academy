@@ -1,0 +1,31 @@
+id: aplus-q-0138
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A phone has no passcode set."
+question: "Why is this a problem beyond someone simply opening it?"
+options:
+  - { id: a, text: "Storage encryption keys are not well protected without a passcode" }
+  - { id: b, text: "The phone cannot make calls" }
+  - { id: c, text: "Apps cannot update" }
+  - { id: d, text: "The battery drains faster" }
+answer: [a]
+explanation:
+  correct: "Mobile encryption depends on the passcode to protect keys."
+  wrong:
+    b: "It can."
+    c: "They can."
+    d: "Unrelated."
+sources:
+  - url: https://source.android.com/docs/security/features/encryption
+    title: "Android encryption (Android Open Source Project)"
+    checked: 2026-11-24
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

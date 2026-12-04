@@ -1,0 +1,16 @@
+id: aif-q-0080
+exam: aif-c01
+lang: fr
+scenario: "Une entreprise affine un modèle de fondation sur ses propres données dans Amazon Bedrock et construit une application dessus. L'équipe de gouvernance utilise la Generative AI Security Scoping Matrix pour le classer."
+question: "Quel périmètre s'applique ?"
+options:
+  - { id: a, text: "Application grand public" }
+  - { id: b, text: "Modèles affinés" }
+  - { id: c, text: "Application d'entreprise" }
+  - { id: d, text: "Modèles entraînés en interne" }
+explanation:
+  correct: "Personnaliser un modèle de fondation existant avec vos propres données place la solution dans le périmètre des modèles affinés, qui ajoute la responsabilité des données d'entraînement et du modèle personnalisé."
+  wrong:
+    a: "Cela revient à utiliser un service public d'IA générative."
+    c: "Il s'agit d'une application métier tierce dotée de fonctionnalités d'IA générative."
+    d: "Cela signifie entraîner un modèle depuis zéro."

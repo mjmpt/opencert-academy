@@ -1,0 +1,16 @@
+id: aplus-q-0111
+exam: aplus
+lang: ja
+scenario: "UEFIシステム上で、新しい4 TBのディスクにWindowsをインストールします。"
+question: "どのパーティションスタイルを使用すべきですか。"
+options:
+  - { id: a, text: "MBR" }
+  - { id: b, text: "FAT32" }
+  - { id: c, text: "APFS" }
+  - { id: d, text: "GPT" }
+explanation:
+  correct: "GPTはUEFIブートに必須であり、大容量ディスクに対応しています。"
+  wrong:
+    a: "2 TBまでおよびレガシーブートに制限されます。"
+    b: "ファイルシステムです。"
+    c: "macOSのファイルシステムです。"

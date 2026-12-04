@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: zh-hant
+scenario: "導航應用程式必須以自然的語音朗讀路線，並控制停頓以及街道名稱的發音。"
+question: "哪一項功能適合？"
+options:
+  - { id: a, text: "語音轉文字" }
+  - { id: b, text: "情感分析" }
+  - { id: c, text: "物件偵測" }
+  - { id: d, text: "搭配 SSML 的文字轉語音" }
+explanation:
+  correct: "Azure Speech 的文字轉語音會產生神經語音，而 SSML 可以控制停頓、語速與發音。"
+  wrong:
+    a: "語音轉文字會將音訊轉換為文字。"
+    b: "情感分析會分析意見。"
+    c: "物件偵測會在圖片中找出物件。"

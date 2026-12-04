@@ -1,0 +1,31 @@
+id: a85-q-0022
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer pings the default gateway from an affected client to decide whether to look higher or lower in the stack."
+question: "Which approach is this?"
+options:
+  - { id: a, text: "Top-down" }
+  - { id: b, text: "Bottom-up" }
+  - { id: c, text: "Follow the path" }
+  - { id: d, text: "Divide and conquer" }
+answer: [d]
+explanation:
+  correct: "Divide and conquer starts in the middle of the stack and moves up or down based on the result."
+  wrong:
+    a: "Top-down starts at the application."
+    b: "Bottom-up starts at the physical layer."
+    c: "That traces each hop."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792
+    title: "RFC 792 (IETF)"
+    checked: 2026-11-22
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0043
+exam: sc-200
+lang: pt-br
+scenario: "Um incidente marcado como \"Attack Disruption\" mostra um dispositivo contido automaticamente. A investigação confirma que o dispositivo estava limpo e que se trata de um falso positivo."
+question: "O que o analista deve fazer?"
+options:
+  - { id: a, text: "Deixar o dispositivo contido para sempre" }
+  - { id: b, text: "Reinstalar o sistema do dispositivo" }
+  - { id: c, text: "Liberar o dispositivo da contenção e classificar o incidente como falso positivo" }
+  - { id: d, text: "Excluir o incidente" }
+explanation:
+  correct: "Os analistas podem desfazer as ações de interrupção, como liberar um dispositivo contido, e classificar o incidente para melhorar os ajustes."
+  wrong:
+    a: "Bloqueia o trabalho do usuário."
+    b: "Não é necessário para um falso positivo confirmado."
+    d: "Perde o registro."

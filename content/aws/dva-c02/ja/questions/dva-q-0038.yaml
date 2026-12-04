@@ -1,0 +1,16 @@
+id: dva-q-0038
+exam: dva-c02
+lang: ja
+scenario: "RDSのデータベースパスワードは30日ごとに自動的にローテーションされなければならず、アプリケーションは常に現在の値を読み取る必要があります。"
+question: "どのサービスが最も適していますか。"
+options:
+  - { id: a, text: "ローテーションを備えたAWS Secrets Manager" }
+  - { id: b, text: "Parameter StoreのString型パラメーター" }
+  - { id: c, text: "Lambdaの環境変数" }
+  - { id: d, text: "S3オブジェクト" }
+explanation:
+  correct: "Secrets Managerは、Lambdaのローテーション関数またはマネージドのローテーションによってシークレットをローテーションし、クライアントはAWSCURRENTバージョンを読み取ります。"
+  wrong:
+    b: "ローテーションがなく、暗号化もされません。"
+    c: "ローテーションがなく、設定を読める人なら誰でも見えてしまいます。"
+    d: "ローテーションがなく、アクセス制御の作業が余分に必要です。"

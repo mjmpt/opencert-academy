@@ -1,0 +1,31 @@
+id: a85-q-0028
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A one-line fix on a core uplink is ready during teaching hours."
+question: "What is the right way to implement it?"
+options:
+  - { id: a, text: "Apply it immediately without telling anyone" }
+  - { id: b, text: "Wait until next semester" }
+  - { id: c, text: "Use the appropriate change process with a rollback step, then validate with users and data" }
+  - { id: d, text: "Reboot the core to apply it" }
+answer: [c]
+explanation:
+  correct: "Even small fixes need change control, a rollback step and validation."
+  wrong:
+    a: "Risky and untracked."
+    b: "Users remain affected."
+    d: "Unnecessary outage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128 (NIST)"
+    checked: 2026-11-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

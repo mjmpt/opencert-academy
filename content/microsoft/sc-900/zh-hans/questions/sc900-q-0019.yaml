@@ -1,0 +1,16 @@
+id: sc900-q-0019
+exam: sc-900
+lang: zh-hans
+scenario: "管理员使用公共 IP 地址通过 RDP 连接到 Azure 虚拟机。"
+question: "哪项服务允许他们通过 TLS 在 Azure 门户中连接，而无需在虚拟机上配置公共 IP？"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+explanation:
+  correct: "Azure Bastion 从门户提供 RDP 和 SSH 访问，而无需公开暴露虚拟机。"
+  wrong:
+    a: "用于过滤流量，而非远程访问网关。"
+    b: "用于缓解攻击。"
+    d: "属于 SIEM。"

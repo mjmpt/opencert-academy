@@ -1,0 +1,16 @@
+id: ccsp-q-0038
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一名财务报表审计人员需要就云提供商与财务报告相关的控制措施获取鉴证。"
+question: "哪份报告最合适？"
+options:
+  - { id: a, text: "SOC 1 Type II" }
+  - { id: b, text: "SOC 3" }
+  - { id: c, text: "ISO/IEC 27018 证书" }
+  - { id: d, text: "CSA STAR 自我评估" }
+explanation:
+  correct: "SOC 1 报告涵盖与财务报告相关的控制措施；Type II 会在一段时期内测试其运行有效性。"
+  wrong:
+    b: "仅为简短的公开摘要。"
+    c: "针对公有云中的隐私保护。"
+    d: "属于自我声明评估。"

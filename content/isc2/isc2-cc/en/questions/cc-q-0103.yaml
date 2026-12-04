@@ -1,0 +1,31 @@
+id: cc-q-0103
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A traveller connects to \"Airport_Free_WiFi\", a fake access point that reads their traffic."
+question: "Which attack is this?"
+options:
+  - { id: a, text: "SYN flood" }
+  - { id: b, text: "Evil twin (on-path attack)" }
+  - { id: c, text: "Worm" }
+  - { id: d, text: "SQL injection" }
+answer: [b]
+explanation:
+  correct: "An evil twin is a fake access point used for man-in-the-middle attacks."
+  wrong:
+    a: "A DoS attack."
+    c: "Self-spreading malware."
+    d: "Web application attack."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["virtual private network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

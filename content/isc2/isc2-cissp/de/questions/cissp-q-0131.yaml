@@ -1,0 +1,16 @@
+id: cissp-q-0131
+exam: isc2-cissp
+lang: de
+scenario: "Eine Business Impact Analysis ergibt, dass das Bestellsystem höchstens 8 Stunden ausfallen darf, bevor das Unternehmen schweren Schaden erleidet. Die Wiederherstellung aus dem aktuellen Backup-Design dauert 12 Stunden."
+question: "Was bedeutet dieses Ergebnis?"
+options:
+  - { id: a, text: "Die Wiederherstellungszeit ist länger als die Maximum Tolerable Downtime, daher muss sich die Wiederherstellungsstrategie ändern" }
+  - { id: b, text: "Die RPO muss auf 12 Stunden erhöht werden" }
+  - { id: c, text: "Die MTD sollte an die Wiederherstellungszeit angepasst werden" }
+  - { id: d, text: "Nichts, da die RTO immer länger als die MTD ist" }
+explanation:
+  correct: "Die RTO muss innerhalb der MTD liegen. Eine 12-stündige Wiederherstellung bei einer 8-stündigen MTD bedeutet, dass das Unternehmen eine schnellere Wiederherstellungsoption benötigt."
+  wrong:
+    b: "RPO betrifft den Datenverlust, nicht die Wiederherstellungszeit."
+    c: "MTD ergibt sich aus dem geschäftlichen Schaden, nicht aus der IT-Fähigkeit."
+    d: "RTO muss kürzer als MTD sein."

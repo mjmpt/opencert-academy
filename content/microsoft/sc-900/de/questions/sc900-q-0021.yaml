@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: de
+scenario: "Ein Team muss HTTPS zu Web-VMs in einem Subnetz zulassen und allen anderen eingehenden Datenverkehr verweigern, unter Verwendung von Regeln nach Port und Quelladresse."
+question: "Welche Funktion ist die grundlegende Lösung?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "Netzwerksicherheitsgruppen (NSGs)" }
+explanation:
+  correct: "NSGs enthalten Zulassungs- und Verweigerungsregeln nach Quelle, Ziel, Port und Protokoll für Subnetze oder Netzwerkschnittstellen."
+  wrong:
+    a: "Untersucht Webinhalte, keine allgemeinen Portregeln."
+    b: "Verhinderung von Datenverlust."
+    c: "Überwacht Active Directory."

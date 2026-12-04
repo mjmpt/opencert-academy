@@ -1,0 +1,16 @@
+id: cc-q-0090
+exam: isc2-cc
+lang: de
+scenario: "Vor der Erstellung eines Benutzerkontos prüft die Personalabteilung persönlich den Reisepass eines neuen Mitarbeiters."
+question: "Welcher Schritt ist das?"
+options:
+  - { id: a, text: "Identitätsprüfung (Identity Proofing)" }
+  - { id: b, text: "Autorisierung" }
+  - { id: c, text: "Deprovisionierung" }
+  - { id: d, text: "Accounting" }
+explanation:
+  correct: "Die Identitätsprüfung bestätigt, dass eine Person tatsächlich diejenige ist, die sie vorgibt zu sein."
+  wrong:
+    b: "Die Autorisierung legt Berechtigungen fest."
+    c: "Die Deprovisionierung entfernt Zugriffsrechte."
+    d: "Accounting protokolliert ausgeführte Aktivitäten."

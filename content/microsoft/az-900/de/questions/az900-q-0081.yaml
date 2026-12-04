@@ -1,0 +1,16 @@
+id: az900-q-0081
+exam: az-900
+lang: de
+scenario: "Eine Web-App ersetzt automatisch eine ausgefallene Instanz und sendet dem Team eine Warnung, ganz ohne manuelle Schritte."
+question: "Welchen Teil der Verwaltbarkeit zeigt dies?"
+options:
+  - { id: a, text: "Verwaltung in der Cloud über das Portal" }
+  - { id: b, text: "Governance mit Richtlinien" }
+  - { id: c, text: "Verbrauchsbasierte Preisgestaltung" }
+  - { id: d, text: "Verwaltung der Cloud: automatische Überwachung und Selbstheilung" }
+explanation:
+  correct: "Die Verwaltung der Cloud umfasst automatische Skalierung, das Ersetzen ausgefallener Ressourcen und Warnungen zu Metriken."
+  wrong:
+    a: "Manuelle Nutzung von Tools."
+    b: "Betrifft Compliance."
+    c: "Betrifft Kosten."

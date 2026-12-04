@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: zh-hant
+scenario: "網頁伺服器必須透過連接埠 1433 連到資料庫伺服器，而且經常有新伺服器加入。團隊希望規則不使用 IP 位址。"
+question: "應該使用什麼？"
+options:
+  - { id: a, text: "服務端點" }
+  - { id: b, text: "在 NSG 規則中參照的應用程式安全性群組" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "公用負載平衡器" }
+explanation:
+  correct: "ASG 依角色將 NIC 分組，因此 NSG 規則可以參照角色，而不必使用 IP 位址。"
+  wrong:
+    a: "用於 PaaS 存取。"
+    c: "用於名稱解析。"
+    d: "用於分配流量。"

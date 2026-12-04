@@ -1,0 +1,16 @@
+id: aplus-q-0157
+exam: aplus
+lang: de
+scenario: "Ein Smartphone hat innerhalb einer Woche 8 GB mobile Daten verbraucht. Eine Taschenlampen-App verbraucht das Meiste davon und verfügt über SMS-Berechtigungen."
+question: "Was sollten Sie tun?"
+options:
+  - { id: a, text: "Einen größeren Datentarif kaufen" }
+  - { id: b, text: "WLAN ausschalten" }
+  - { id: c, text: "Die App installiert lassen" }
+  - { id: d, text: "Die App deinstallieren, Berechtigungen überprüfen, einen Scan durchführen und die Kontopasswörter ändern" }
+explanation:
+  correct: "Hoher Datenverbrauch und ungewöhnliche Berechtigungen deuten auf eine schädliche App hin."
+  wrong:
+    a: "Ignoriert das Risiko."
+    b: "Unrelevant."
+    c: "Risikoreich."

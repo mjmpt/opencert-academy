@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: zh-hant
+scenario: "以容器執行的 HTTP API 必須依要求負載向外擴充，並在夜間縮到零。"
+question: "哪一項服務適合？"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Container Apps，搭配 HTTP 擴展規則且最小副本數為 0" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Container Apps 可依 KEDA 為基礎的規則擴展（包括 HTTP 同時要求數），並且可以縮到零。"
+  wrong:
+    a: "它沒有內建的自動調整。"
+    c: "它用來儲存映像，不會執行映像。"
+    d: "這是儲存體服務。"

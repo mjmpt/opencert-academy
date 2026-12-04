@@ -1,0 +1,16 @@
+id: dva-q-0075
+exam: dva-c02
+lang: pt-br
+scenario: "Um endpoint GET de uma REST API retorna os mesmos dados de produto para milhares de requisições idênticas por minuto, e os dados mudam poucas vezes por dia."
+question: "Qual mudança reduz as chamadas ao backend com o menor código?"
+options:
+  - { id: a, text: "Aumentar a memória do Lambda" }
+  - { id: b, text: "Adicionar uma fila SQS" }
+  - { id: c, text: "Ativar o cache do stage no API Gateway com um TTL adequado e uma chave de cache" }
+  - { id: d, text: "Usar leituras fortemente consistentes do DynamoDB" }
+explanation:
+  correct: "O cache do stage atende respostas GET repetidas a partir do cache durante o TTL (padrão de 300 segundos, máximo de 3600)."
+  wrong:
+    a: "Fica mais rápido, mas cada requisição ainda chama o backend."
+    b: "Não serve para leituras síncronas."
+    d: "Mais custo, mesmo número de chamadas."

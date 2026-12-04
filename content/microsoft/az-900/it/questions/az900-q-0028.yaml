@@ -1,0 +1,15 @@
+id: az900-q-0028
+exam: az-900
+lang: it
+scenario: "Un responsabile della sicurezza spiega al consiglio di amministrazione perché l'azienda sta passando a un modello Zero Trust."
+question: "Quali due affermazioni sono principi guida di Zero Trust?"
+options:
+  - { id: a, text: "Verify explicitly, utilizzando tutti i segnali disponibili" }
+  - { id: b, text: "Fidarsi delle richieste provenienti dalla rete aziendale" }
+  - { id: c, text: "Assume breach" }
+  - { id: d, text: "Concedere agli amministratori l'accesso Owner permanente per evitare ritardi" }
+explanation:
+  correct: "Zero Trust si basa su tre principi: verifica esplicita (verify explicitly), accesso con il minimo privilegio e presupporvi una violazione (assume breach)."
+  wrong:
+    b: Fidarsi della rete aziendale per impostazione predefinita è il vecchio modello perimetrale che Zero Trust sostituisce.
+    d: L'accesso ampio permanente viola il principio del minimo privilegio.

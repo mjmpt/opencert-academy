@@ -1,0 +1,16 @@
+id: az900-q-0110
+exam: az-900
+lang: zh-hant
+scenario: "必須確保儲存體帳戶只能從公司的虛擬網路存取，且不能有任何公開的網際網路路徑。"
+question: "應使用下列哪一項？"
+options:
+  - { id: a, text: "具有強式金鑰的公用端點" }
+  - { id: b, text: "較大的儲存體層級" }
+  - { id: c, text: "Azure DNS 公用區域" }
+  - { id: d, text: "私人端點" }
+explanation:
+  correct: "私人端點會在您的虛擬網路中為服務提供一個私有 IP。"
+  wrong:
+    a: "仍然暴露在網際網路中。"
+    b: "與此需求無關。"
+    c: "僅用於名稱解析。"

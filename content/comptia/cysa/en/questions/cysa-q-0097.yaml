@@ -1,0 +1,31 @@
+id: cysa-q-0097
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor-controlled medical device cannot be patched and the vendor gives no date."
+question: "How should this be handled in vulnerability reporting?"
+options:
+  - { id: a, text: "Remove it from scans" }
+  - { id: b, text: "Mark it fixed" }
+  - { id: c, text: "Record an exception with compensating controls, an owner and an expiry date" }
+  - { id: d, text: "Unplug all devices immediately" }
+answer: [c]
+explanation:
+  correct: "Inhibitors to remediation are managed through documented exceptions."
+  wrong:
+    a: "Hides risk."
+    b: "False."
+    d: "Patient care impact."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4 Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-24
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

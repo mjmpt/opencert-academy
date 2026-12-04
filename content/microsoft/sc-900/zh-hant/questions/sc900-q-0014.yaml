@@ -1,0 +1,16 @@
+id: sc900-q-0014
+exam: sc-900
+lang: zh-hant
+scenario: "服務台人員必須為一般使用者重設密碼，但不應能夠變更租用戶的其他設定。"
+question: "哪一種做法符合最低權限原則？"
+options:
+  - { id: a, text: "指派 Global Administrator" }
+  - { id: b, text: "指派 Security Administrator" }
+  - { id: c, text: "指派 Helpdesk Administrator 角色" }
+  - { id: d, text: "共用一個管理員帳戶" }
+explanation:
+  correct: "Microsoft Entra 內建角色只授予所需的權限；Helpdesk Administrator 可以為非管理員重設密碼。"
+  wrong:
+    a: "權限過大。"
+    b: "並非用於重設密碼。"
+    d: "這會破壞責任歸屬。"

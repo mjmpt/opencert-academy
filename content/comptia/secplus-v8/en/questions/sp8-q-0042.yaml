@@ -1,0 +1,31 @@
+id: sp8-q-0042
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A resource owner decides personally who can read and edit each shared folder."
+question: "Which access control model is this?"
+options:
+  - { id: a, text: "Discretionary access control (DAC)" }
+  - { id: b, text: "Mandatory access control (MAC)" }
+  - { id: c, text: "Role-based access control (RBAC)" }
+  - { id: d, text: "Rule-based access control" }
+answer: [a]
+explanation:
+  correct: "In DAC, the owner of the resource decides who gets access."
+  wrong:
+    b: "MAC uses labels set by policy, not owner choice."
+    c: "RBAC grants by job role."
+    d: "Rule-based applies system-wide rules."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+    title: "SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-11-22
+    expect: ["attribute based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

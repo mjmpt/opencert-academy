@@ -1,0 +1,31 @@
+id: cissp-q-0128
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A European retailer wants to move its customer database to a cloud region in another country outside the European Economic Area."
+question: "What must the security and privacy team confirm first?"
+options:
+  - { id: a, text: "That the cloud provider uses AES-256" }
+  - { id: b, text: "That the data is backed up daily" }
+  - { id: c, text: "That customers have all signed new contracts" }
+  - { id: d, text: "That a lawful transfer mechanism applies to that destination" }
+answer: [d]
+explanation:
+  correct: "Transborder transfers of personal data need a lawful basis such as an adequacy decision or standard contractual clauses. Technical controls support, but do not replace, that basis."
+  wrong:
+    a: "Encryption alone does not make a transfer lawful."
+    b: "Unrelated to the transfer question."
+    c: "Not the usual legal basis."
+sources:
+  - url: https://commission.europa.eu/law/law-topic/data-protection_en
+    title: "Data protection (European Commission)"
+    checked: 2026-11-26
+    expect: ["data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

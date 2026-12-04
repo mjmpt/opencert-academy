@@ -1,0 +1,31 @@
+id: sc900-q-0018
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-3.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web app hosted behind Azure Application Gateway receives SQL injection attempts."
+question: "Which service protects against this?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Network security groups" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+answer: [a]
+explanation:
+  correct: "WAF inspects HTTP traffic and blocks common exploits like SQL injection and cross-site scripting."
+  wrong:
+    b: "Filter by IP, port and protocol only."
+    c: "For admin access to VMs."
+    d: "Stores secrets."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/web-application-firewall/overview
+    title: "What is Azure Web Application Firewall? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["web application firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

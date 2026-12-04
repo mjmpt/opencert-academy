@@ -1,0 +1,16 @@
+id: aif-q-0007
+exam: aif-c01
+lang: es
+scenario: "Una empresa necesita extraer números de factura, totales y partidas de miles de facturas escaneadas en PDF."
+question: "¿Qué servicio de AWS está diseñado para esto?"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract extrae texto, formularios y tablas de documentos escaneados."
+  wrong:
+    a: "Translate convierte texto entre idiomas."
+    b: "Lex construye bots conversacionales."
+    c: "Personalize genera recomendaciones."

@@ -1,0 +1,36 @@
+id: clf-q-0032
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A gaming company needs a database for player sessions with single-digit millisecond
+  responses at any scale and no servers to size.
+question: >
+  Which service fits?
+options:
+  - { id: a, text: "Amazon RDS for MySQL" }
+  - { id: b, text: "Amazon DynamoDB" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "Amazon Neptune" }
+answer: [b]
+explanation:
+  correct: >
+    DynamoDB is a serverless NoSQL key-value and document database with single-digit
+    millisecond performance at any scale.
+  wrong:
+    a: RDS is relational and needs instance sizing.
+    c: Redshift is a data warehouse for analytics, not session lookups.
+    d: Neptune is a graph database.
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: What is Amazon DynamoDB? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["serverless", "NoSQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

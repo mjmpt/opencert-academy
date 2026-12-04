@@ -1,0 +1,16 @@
+id: netp-q-0091
+exam: netplus
+lang: ja
+scenario: "壁面のネットワークポートは、デバイスが RADIUS に対して認証された後にのみネットワークアクセスを許可する必要があります。"
+question: "この要件に適している技術はどれですか。"
+options:
+  - { id: a, text: "ポートミラーリング" }
+  - { id: b, text: "DHCP スヌーピング" }
+  - { id: c, text: "IEEE 802.1X" }
+  - { id: d, text: "スパニングツリー" }
+explanation:
+  correct: "802.1X ポートベースアクセス制御は、サプリカントが認証されるまでポートをブロックします。"
+  wrong:
+    a: "トラフィックをコピーします。"
+    b: "不正 DHCP サーバーを防ぎます。"
+    d: "ループを防止します。"

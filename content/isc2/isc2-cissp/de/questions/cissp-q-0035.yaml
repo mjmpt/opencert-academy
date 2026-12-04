@@ -1,0 +1,16 @@
+id: cissp-q-0035
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen übernimmt eine Kontroll-Baseline und entfernt Kontrollen für ein WLAN, das es gar nicht betreibt."
+question: "Wie nennt man diesen Schritt?"
+options:
+  - { id: a, text: "Tailoring" }
+  - { id: b, text: "Scoping" }
+  - { id: c, text: "Härtung (Hardening)" }
+  - { id: d, text: "Akkreditierung (Accreditation)" }
+explanation:
+  correct: "Scoping legt fest, welche Baseline-Kontrollen anwendbar sind; Tailoring passt anschließend die verbleibenden an."
+  wrong:
+    a: "Tailoring passt anwendbare Kontrollen an."
+    c: "Das betrifft die Systemkonfiguration."
+    d: "Das ist die formale Risikoakzeptanz."

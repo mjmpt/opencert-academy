@@ -1,0 +1,16 @@
+id: cissp-q-0045
+exam: isc2-cissp
+lang: es
+scenario: "Las cifras de ventas individuales por tienda son públicas, pero combinadas revelan un plan no anunciado de cierre de tiendas."
+question: "¿Qué riesgo de bases de datos es este?"
+options:
+  - { id: a, text: "Agregación" }
+  - { id: b, text: "Inyección SQL" }
+  - { id: c, text: "Interbloqueo (deadlock)" }
+  - { id: d, text: "Polinstanciación" }
+explanation:
+  correct: "La agregación combina elementos de baja sensibilidad en información sensible."
+  wrong:
+    b: "No se manipula ninguna consulta."
+    c: "Es un problema de concurrencia."
+    d: "Es una contramedida."

@@ -1,0 +1,31 @@
+id: netp-q-0110
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician must see each hop on the path to a remote server and where it stops."
+question: "Which command fits on Windows?"
+options:
+  - { id: a, text: "ipconfig" }
+  - { id: b, text: "arp -a" }
+  - { id: c, text: "tracert" }
+  - { id: d, text: "hostname" }
+answer: [c]
+explanation:
+  correct: "tracert lists each router hop on the path."
+  wrong:
+    a: "Local settings."
+    b: "Local IP-to-MAC table."
+    d: "Shows the computer name."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+    title: "tracert (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["tracert"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

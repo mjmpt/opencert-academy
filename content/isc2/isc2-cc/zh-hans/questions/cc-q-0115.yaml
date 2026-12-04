@@ -1,0 +1,16 @@
+id: cc-q-0115
+exam: isc2-cc
+lang: zh-hans
+scenario: "存有客户数据的旧固态硬盘（SSD）必须在公司内部重新利用。"
+question: "哪种介质清理方法既合适又能使硬盘继续使用？"
+options:
+  - { id: a, text: "清除（Purge），例如加密擦除" }
+  - { id: b, text: "消磁" }
+  - { id: c, text: "删除文件" }
+  - { id: d, text: "物理粉碎" }
+explanation:
+  correct: "清除（Purge）方法在确保数据无法恢复的同时，允许存储介质继续重复使用。"
+  wrong:
+    b: "消磁对 SSD 无效，且可能损坏存储设备。"
+    c: "仅删除文件仍可通过恢复工具找回数据。"
+    d: "物理粉碎后硬盘将彻底损毁，无法再使用。"

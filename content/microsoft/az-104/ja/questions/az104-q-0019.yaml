@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: ja
+scenario: "規制当局は、保存時にストレージ データを暗号化するキーを企業が管理およびローテーションすることを要求しています。"
+question: "何を構成すべきですか。"
+options:
+  - { id: a, text: "Azure Key Vault 内のカスタマー マネージド キー" }
+  - { id: b, text: "暗号化の無効化" }
+  - { id: c, text: "SAS トークン" }
+  - { id: d, text: "Microsoft マネージド キーのみ" }
+explanation:
+  correct: "Key Vault または Managed HSM に格納されたカスタマー マネージド キーを使用すると、企業は暗号化キーを制御およびローテーションできます。"
+  wrong:
+    b: "保存時の暗号化は無効にできず、要件にも違反します。"
+    c: "暗号化ではなくアクセスの仕組みです。"
+    d: "Microsoft がそれらのキーを管理します。"

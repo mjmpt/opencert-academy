@@ -1,0 +1,16 @@
+id: saa-q-0053
+exam: saa-c03
+lang: zh-hans
+scenario: "审计人员要求公司掌控用于 S3 数据的加密密钥，并能够查看密钥的每一次使用记录。"
+question: "哪项选项适用？"
+options:
+  - { id: a, text: "配合客户托管密钥和 CloudTrail 日志记录的 SSE-KMS" }
+  - { id: b, text: "不加密" }
+  - { id: c, text: "仅使用 SSE-S3" }
+  - { id: d, text: "客户端 Base64 编码" }
+explanation:
+  correct: "客户托管 KMS 密钥提供密钥控制权以及密钥使用的审计记录。"
+  wrong:
+    b: "不符合要求。"
+    c: "密钥由 S3 管理，控制能力较低。"
+    d: "不属于加密。"

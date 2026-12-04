@@ -1,0 +1,16 @@
+id: netp-q-0111
+exam: netplus
+lang: ja
+scenario: "管理者は、Linux サーバー上でどのプロセスがどの TCP および UDP ポートで待ち受けているかを確認したいと考えています。"
+question: "この目的に適しているコマンドはどれですか。"
+options:
+  - { id: a, text: "ip route" }
+  - { id: b, text: "ss -tulpn" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "dig" }
+explanation:
+  correct: "ss はソケット、待ち受けポート、および所有プロセスを表示します。"
+  wrong:
+    a: "ルーティングテーブルを表示します。"
+    c: "到達性を確認します。"
+    d: "DNS クエリを実行します。"

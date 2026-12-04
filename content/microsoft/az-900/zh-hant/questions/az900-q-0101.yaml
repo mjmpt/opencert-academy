@@ -1,0 +1,16 @@
+id: az900-q-0101
+exam: az-900
+lang: zh-hant
+scenario: "某架構師設計了深層的管理群組階層。"
+question: "不計算根層級與訂閱在內，支援多少層深度？"
+options:
+  - { id: a, text: "兩層" }
+  - { id: b, text: "無限制" }
+  - { id: c, text: "六層" }
+  - { id: d, text: "十二層" }
+explanation:
+  correct: "管理群組樹狀結構支援最多六層深度，不包含根層級與訂閱層級。"
+  wrong:
+    a: "層數太少。"
+    b: "有上限限制。"
+    d: "層數太多。"

@@ -1,0 +1,16 @@
+id: ace-q-0020
+exam: gcp-ace
+lang: es
+scenario: "Se crea una nueva red VPC para producción."
+question: "¿Qué modo de subred se recomienda y por qué?"
+options:
+  - { id: a, text: "Modo automático, porque crea subredes en todas las regiones" }
+  - { id: b, text: "Modo heredado, porque es más simple" }
+  - { id: c, text: "Modo personalizado, para elegir regiones y rangos de IP de forma deliberada" }
+  - { id: d, text: "Ninguna subred, porque las VPC son globales" }
+explanation:
+  correct: "El modo personalizado permite planificar rangos y regiones y evitar solapamientos con redes locales y otras redes."
+  wrong:
+    a: "Los rangos automáticos pueden solaparse con otras redes y no los elige usted."
+    b: "No se recomiendan las redes heredadas."
+    d: "Las VM necesitan subredes."

@@ -1,0 +1,16 @@
+id: saa-q-0038
+exam: saa-c03
+lang: pt-br
+scenario: "Arquivos de log são lidos com frequência por 30 dias, raramente no ano seguinte e depois precisam ser guardados por mais sete anos, quase sem leitura, com recuperação em até 48 horas aceitável."
+question: "Qual é a abordagem com melhor custo?"
+options:
+  - { id: a, text: "Regras de ciclo de vida: Standard, depois Standard-IA após 30 dias, depois Glacier Deep Archive após um ano, expirar após oito anos" }
+  - { id: b, text: "Manter tudo no S3 Standard" }
+  - { id: c, text: "Guardar tudo no Glacier Deep Archive desde o primeiro dia" }
+  - { id: d, text: "Usar volumes EBS para os arquivos" }
+explanation:
+  correct: "As transições de ciclo de vida levam os dados para classes mais baratas conforme o acesso cai; o Deep Archive é a classe mais barata quando horas de recuperação são aceitáveis."
+  wrong:
+    b: "O maior custo de armazenamento para dados frios."
+    c: "As leituras frequentes do primeiro mês seriam lentas e caras."
+    d: "Muito mais caro que as classes de arquivamento do S3."

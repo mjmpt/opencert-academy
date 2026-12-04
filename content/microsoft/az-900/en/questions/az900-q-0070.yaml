@@ -1,0 +1,31 @@
+id: az900-q-0070
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance director asks how Azure pay-as-you-go is billed."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "A fixed fee per year regardless of use" }
+  - { id: b, text: "An upfront payment for hardware" }
+  - { id: c, text: "A charge per employee" }
+  - { id: d, text: "You pay for the resources you use, when you use them" }
+answer: [d]
+explanation:
+  correct: "The consumption-based model charges for actual usage with no upfront cost."
+  wrong:
+    a: "That is a subscription licence model."
+    b: "That is capital expenditure on-premises."
+    c: "Not how Azure resources are billed."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
+    title: "Describe cloud computing (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["consumption-based model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

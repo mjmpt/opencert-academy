@@ -1,0 +1,16 @@
+id: aplus-q-0137
+exam: aplus
+lang: de
+scenario: "Smart-Thermostate und IP-Kameras benötigen Netzwerkzugriff in einem Büro."
+question: "Was ist die Best Practice?"
+options:
+  - { id: a, text: "Sie in das Mitarbeiter-WLAN einbinden" }
+  - { id: b, text: "Die Standardpasswörter für den Herstellersupport beibehalten" }
+  - { id: c, text: "Ihnen öffentliche IP-Adressen zuweisen" }
+  - { id: d, text: "Sie in ein separates IoT-Netzwerk mit eingeschränktem Zugriff und geänderten Standardeinstellungen einbinden" }
+explanation:
+  correct: "Segmentierung und geänderte Standardeinstellungen reduzieren das IoT-Risiko."
+  wrong:
+    a: "Gefährdet Mitarbeitersysteme."
+    b: "Schwache Sicherheit."
+    c: "Gefährdet die Geräte."

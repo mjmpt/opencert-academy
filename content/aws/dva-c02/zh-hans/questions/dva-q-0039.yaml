@@ -1,0 +1,17 @@
+id: dva-q-0039
+exam: dva-c02
+lang: zh-hans
+scenario: "应用程序读取 SecureString 参数，但收到密文而不是明文值。"
+question: "缺少了什么？"
+options:
+  - { id: a, text: "参数必须位于高级层 (Advanced tier)" }
+  - { id: b, text: "应用程序必须改用 Secrets Manager" }
+  - { id: c, text: "GetParameter 上的 WithDecryption 选项，以及 kms:Decrypt 权限" }
+  - { id: d, text: "参数上的资源策略" }
+answer: [c]
+explanation:
+  correct: "只有在请求设置了 WithDecryption 且调用者可以使用 KMS 密钥解密时，才会返回解密后的 SecureString 值。"
+  wrong:
+    a: "层级不控制解密。"
+    b: "Parameter Store 可以返回解密后的值。"
+    d: "参数使用 IAM 权限。"

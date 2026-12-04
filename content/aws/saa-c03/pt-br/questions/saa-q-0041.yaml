@@ -1,0 +1,16 @@
+id: saa-q-0041
+exam: saa-c03
+lang: pt-br
+scenario: "Uma empresa roda computação constante 24/7 e planeja levar parte dela do EC2 para Fargate e Lambda no ano que vem."
+question: "Qual compromisso dá economia com essa flexibilidade?"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "Instâncias reservadas standard" }
+  - { id: d, text: "Instâncias Spot" }
+explanation:
+  correct: "Os Compute Savings Plans valem para famílias de instância EC2, Regiões, Fargate e Lambda."
+  wrong:
+    b: "Limitados a uma família de instância em uma Região."
+    c: "Presas aos atributos de instância do EC2."
+    d: "Não são um compromisso e podem ser interrompidas."

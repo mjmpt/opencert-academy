@@ -1,0 +1,17 @@
+id: sc900-q-0045
+exam: sc-900
+lang: ar
+scenario: "يقوم المستخدم بتسجيل الدخول بنجاح، ولكن التطبيق يعرض \"ليس لديك إذن للموافقة على الفواتير.\""
+question: "ما هي العملية التي رفضت هذا الإجراء؟"
+options:
+  - { id: a, text: "المصادقة (Authentication)" }
+  - { id: b, text: "التفويض (Authorization)" }
+  - { id: c, text: "التحالف (Federation)" }
+  - { id: d, text: "التدقيق (Auditing)" }
+answer: [b]
+explanation:
+  correct: "يحدد التفويض ما يمكن للمستخدم المصدق عليه القيام به."
+  wrong:
+    a: "نجاح إثبات الهوية."
+    c: "الثقة بين المنظمات."
+    d: "تسجيل النشاط."

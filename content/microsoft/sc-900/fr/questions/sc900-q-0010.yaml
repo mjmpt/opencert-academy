@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: fr
+scenario: "Des utilisateurs continuent de choisir des mots de passe qui contiennent le nom de l'entreprise."
+question: "Quelle fonction peut bloquer ces mots de passe ?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Revues d'accès" }
+  - { id: c, text: "Microsoft Entra Password Protection avec une liste personnalisée de mots de passe interdits" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Password Protection bloque les mots de passe faibles à l'aide d'une liste mondiale complétée par une liste personnalisée de termes."
+  wrong:
+    a: "Contrôle les décisions d'accès, et non le choix des mots de passe."
+    b: "Examine les accès, et non les mots de passe."
+    d: "Accès à distance aux machines virtuelles."

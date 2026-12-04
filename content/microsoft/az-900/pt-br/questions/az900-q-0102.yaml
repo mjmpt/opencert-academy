@@ -1,0 +1,16 @@
+id: az900-q-0102
+exam: az-900
+lang: pt-br
+scenario: "Um instrutor lista a hierarquia do Azure de cima para baixo."
+question: "Qual ordem está correta?"
+options:
+  - { id: a, text: "Grupos de recursos, assinaturas, grupos de gerenciamento, recursos" }
+  - { id: b, text: "Grupos de gerenciamento, assinaturas, grupos de recursos, recursos" }
+  - { id: c, text: "Assinaturas, grupos de gerenciamento, recursos, grupos de recursos" }
+  - { id: d, text: "Recursos, grupos de recursos, grupos de gerenciamento, assinaturas" }
+explanation:
+  correct: "Os grupos de gerenciamento contêm assinaturas, as assinaturas contêm grupos de recursos e os grupos de recursos contêm recursos."
+  wrong:
+    a: "Invertida."
+    c: "Ordem errada."
+    d: "Ordem errada."

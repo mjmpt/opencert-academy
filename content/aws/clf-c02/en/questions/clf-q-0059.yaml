@@ -1,0 +1,31 @@
+id: clf-q-0059
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CFO compares a datacenter budget with an AWS estimate. The AWS estimate has a higher hourly price for a managed database than for running the same engine on EC2."
+question: "Which cost is the managed database likely to reduce that the hourly price does not show?"
+options:
+  - { id: a, text: "Staff time spent on patching, backups and failover" }
+  - { id: b, text: "Outbound data transfer charges" }
+  - { id: c, text: "The need for any IAM permissions" }
+  - { id: d, text: "The cost of storing data" }
+answer: [a]
+explanation:
+  correct: "Managed services move routine operational work such as patching and backups to AWS. Counting staff time is part of a total cost of ownership comparison."
+  wrong:
+    b: "Data transfer is charged the same way for both options."
+    c: "Access control is still required."
+    d: "Storage is still billed."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

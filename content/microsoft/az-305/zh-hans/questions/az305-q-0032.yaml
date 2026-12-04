@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: zh-hans
+scenario: "运行三层应用的 Azure VM 必须按既定顺序故障转移到另一个区域，并且各步骤之间需要执行脚本。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "带恢复计划的 Azure Site Recovery" }
+  - { id: b, text: "仅使用 Azure Backup" }
+  - { id: c, text: "可用性区域" }
+  - { id: d, text: "仅为 VM 磁盘使用 GRS 存储" }
+explanation:
+  correct: "Site Recovery 可将 VM 复制到另一个区域，恢复计划则通过脚本和手动步骤对故障转移进行排序。"
+  wrong:
+    b: "还原耗时更长，而且没有经过编排的故障转移。"
+    c: "只能在区域内提供保护。"
+    d: "这不是经过编排的 VM 故障转移。"

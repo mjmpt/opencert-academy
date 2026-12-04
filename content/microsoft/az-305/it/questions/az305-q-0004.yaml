@@ -1,0 +1,16 @@
+id: az305-q-0004
+exam: az-305
+lang: it
+scenario: "Il costo di ingestion dei log dettagliati del firewall è elevato. Gli analisti hanno bisogno del dettaglio completo per 7 giorni, e in seguito solo dei riepiloghi."
+question: "Quale progetto riduce i costi mantenendo i dati necessari?"
+options:
+  - { id: a, text: "Disattivare i log del firewall" }
+  - { id: b, text: "Inviare tutto alle tabelle Analytics per un anno" }
+  - { id: c, text: "Usare le trasformazioni delle data collection rule per eliminare le colonne non necessarie e un piano tabella meno costoso per i dati verbosi, conservando più a lungo i riepiloghi" }
+  - { id: d, text: "Usare le metriche al posto dei log" }
+explanation:
+  correct: "Le trasformazioni filtrano i dati in fase di ingestion, e i piani tabella meno costosi riducono il prezzo dei log ad alto volume che si interrogano raramente."
+  wrong:
+    a: "Si perdono dati di sicurezza."
+    b: "È l'opzione più costosa."
+    d: "Le metriche non offrono il dettaglio per singolo flusso."

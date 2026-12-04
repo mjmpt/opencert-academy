@@ -1,0 +1,16 @@
+id: sc900-q-0022
+exam: sc-900
+lang: id
+scenario: "Situs web publik harus memiliki mitigasi yang ditingkatkan dan disetel, metrik serangan, serta akses ke dukungan respons cepat selama serangan volumetrik."
+question: "Apa yang harus diaktifkan?"
+options:
+  - { id: a, text: "Perlindungan infrastruktur dasar saja" }
+  - { id: b, text: "Azure Bastion" }
+  - { id: c, text: "Azure DDoS Protection (tingkat Network Protection atau IP Protection)" }
+  - { id: d, text: "Microsoft Entra ID Protection" }
+explanation:
+  correct: "Tingkat berbayar DDoS Protection menambahkan mitigasi yang disetel, telemetri dan peringatan, serta dukungan respons cepat."
+  wrong:
+    a: "Otomatis tetapi tanpa perlindungan yang disetel, metrik, dan dukungan."
+    b: "Untuk akses admin jarak jauh."
+    d: "Deteksi risiko identitas."

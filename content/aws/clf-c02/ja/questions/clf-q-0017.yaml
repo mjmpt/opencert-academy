@@ -1,0 +1,16 @@
+id: clf-q-0017
+exam: clf-c02
+lang: ja
+scenario: "ある企業は、S3やEBSのデータを暗号化するために使用するキーを作成、ローテーション、およびアクセス制御する必要があります。"
+question: "この目的のために構築されたAWSサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Key Management Service (AWS KMS)" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS Certificate Manager" }
+  - { id: d, text: "AWS IAM Identity Center" }
+explanation:
+  correct: "AWS KMSはデータの暗号化や署名に使用するキーを作成および管理し、キーポリシーによって誰が各キーを使用できるかを制御します。S3やEBSの暗号化にはKMSキーが使用されます。"
+  wrong:
+    b: "Secrets ManagerはパスワードやAPIキーなどのシークレットを保存するサービスであり、ストレージサービスの暗号化キーを管理するものではありません。"
+    c: "Certificate ManagerはTLS証明書の発行と管理を行います。"
+    d: "IAM Identity Centerは従業員によるアカウントやアプリへのサインインを管理します。"

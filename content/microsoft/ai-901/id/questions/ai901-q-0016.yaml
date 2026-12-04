@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: id
+scenario: "Prompt pengklasifikasi memberikan kategori yang tidak konsisten untuk email dukungan."
+question: "Perbaikan prompt manakah yang paling mungkin membantu?"
+options:
+  - { id: a, text: "Naikkan temperatur" }
+  - { id: b, text: "Hapus instruksi format keluaran" }
+  - { id: c, text: "Persingkat instruksi menjadi satu kata" }
+  - { id: d, text: "Tambahkan beberapa contoh email berlabel dan format keluaran yang diperlukan" }
+explanation:
+  correct: "Contoh few-shot dan format yang jelas menunjukkan kepada model secara tepat apa yang diharapkan."
+  wrong:
+    a: "Menambahkan variasi."
+    b: "Membuat keluaran menjadi kurang konsisten."
+    c: "Panduan yang lebih sedikit."

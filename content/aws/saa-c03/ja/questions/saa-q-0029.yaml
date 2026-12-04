@@ -1,0 +1,16 @@
+id: saa-q-0029
+exam: saa-c03
+lang: ja
+scenario: "ピーク時に数百の同時実行Lambda関数がRDS PostgreSQLデータベースへの接続を開き、接続上限を使い果たしてしまいます。"
+question: "何を追加すべきですか。"
+options:
+  - { id: a, text: "より大きなLambdaメモリ設定" }
+  - { id: b, text: "DynamoDB Accelerator（DAX）" }
+  - { id: c, text: "リードレプリカのみ" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxyはデータベース接続をプールして共有し、接続の急増からデータベースを保護します。"
+  wrong:
+    a: "メモリを増やしても接続数は減りません。"
+    b: "DAXはDynamoDB向けです。"
+    c: "レプリカは読み取りには役立ちますが、多数の関数からの接続は依然として積み重なります。"

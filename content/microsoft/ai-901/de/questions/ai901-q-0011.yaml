@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: de
+scenario: "Eine Rechtsabteilung möchte Namen von Personen, Unternehmen, Daten und Beträge automatisch in Verträgen finden."
+question: "Welche Technik passt dazu?"
+options:
+  - { id: a, text: "Named Entity Recognition" }
+  - { id: b, text: "Zusammenfassung" }
+  - { id: c, text: "Stimmungsanalyse" }
+  - { id: d, text: "Sprachsynthese" }
+explanation:
+  correct: "Named Entity Recognition erkennt und kategorisiert Entitäten wie Personen, Organisationen, Daten und Beträge."
+  wrong:
+    b: "Erzeugt kürzeren Text, keine gekennzeichneten Elemente."
+    c: "Misst Meinungen und Stimmungen."
+    d: "Erzeugt Audio."

@@ -1,0 +1,16 @@
+id: ace-q-0001
+exam: gcp-ace
+lang: ja
+scenario: "セキュリティ要件により、本番プロジェクトの Compute Engine VM は、作成者にかかわらず外部 IP アドレスを持てないようにする必要があります。"
+question: "クラウド エンジニアは何を設定すべきですか。"
+options:
+  - { id: a, text: "すべての受信 (Ingress) トラフィックを拒否するファイアウォール ルール" }
+  - { id: b, text: "compute.instances.create を除いた IAM ロール" }
+  - { id: c, text: "本番フォルダーに対する compute.vmExternalIpAccess 組織ポリシー制約" }
+  - { id: d, text: "予算アラート" }
+explanation:
+  correct: "組織ポリシー制約は、設定されたノード配下のすべてのリソースの構成を、IAM で何が許可されているかにかかわらず制限します。"
+  wrong:
+    a: "ファイアウォール ルールでは外部 IP の割り当て自体は防げません。"
+    b: "VM の作成自体が完全にブロックされます。"
+    d: "予算はコストに関する通知を送信するだけです。"

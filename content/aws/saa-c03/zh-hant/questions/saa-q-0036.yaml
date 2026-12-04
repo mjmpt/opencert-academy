@@ -1,0 +1,16 @@
+id: saa-q-0036
+exam: saa-c03
+lang: zh-hant
+scenario: "分析師希望在不管理伺服器的情況下，直接對 S3 中一年份的 CSV 與 Parquet 檔案執行 SQL 查詢。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon RDS" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon ElastiCache" }
+  - { id: d, text: "僅使用 AWS Glue DataBrew" }
+explanation:
+  correct: "Athena 可直接對 S3 中的資料執行無伺服器 SQL 查詢，並依掃描的資料量計費。"
+  wrong:
+    a: "這需要將資料載入資料庫中。"
+    c: "這是快取服務，而非針對 S3 的查詢引擎。"
+    d: "DataBrew 用於資料準備與清理，並非 SQL 查詢引擎。"

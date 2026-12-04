@@ -1,0 +1,16 @@
+id: aplus-q-0016
+exam: aplus
+lang: de
+scenario: "Ein Büro möchte 20 PCs auf einer Etage verbinden und jeden Frame nur an den Port des Zielgeräts senden."
+question: "Welches Gerät tut dies?"
+options:
+  - { id: a, text: "Hub" }
+  - { id: b, text: "Modem" }
+  - { id: c, text: "Patchpanel" }
+  - { id: d, text: "Switch" }
+explanation:
+  correct: "Switches lernen MAC-Adressen und leiten Frames an den richtigen Port weiter."
+  wrong:
+    a: "Leitet Daten an alle Ports weiter."
+    b: "Verbindet mit dem ISP."
+    c: "Passive Terminierung."

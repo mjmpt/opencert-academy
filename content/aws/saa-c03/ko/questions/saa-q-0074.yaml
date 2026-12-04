@@ -1,0 +1,16 @@
+id: saa-q-0074
+exam: saa-c03
+lang: ko
+scenario: "렌더링 팜이 중단을 허용할 수 있으며 가장 낮은 비용으로 실행되어야 합니다."
+question: "어떤 옵션이 적합합니까?"
+options:
+  - { id: a, text: "On-Demand 인스턴스" }
+  - { id: b, text: "전용 인스턴스" }
+  - { id: c, text: "여러 인스턴스 유형에 걸친 Spot 인스턴스" }
+  - { id: d, text: "3년 Reserved Instances" }
+explanation:
+  correct: "Spot은 중단 가능한 작업에 큰 할인을 제공하며 유형을 다양화하는 것이 좋습니다."
+  wrong:
+    a: "할인이 없습니다."
+    b: "프리미엄 요금이 적용됩니다."
+    d: "안정적인 워크로드용입니다."

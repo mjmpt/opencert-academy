@@ -1,0 +1,31 @@
+id: cc-q-0115
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Old SSDs with client data must be reused inside the company."
+question: "Which sanitization approach fits, keeping the drives usable?"
+options:
+  - { id: a, text: "Purge, such as cryptographic erase" }
+  - { id: b, text: "Degaussing" }
+  - { id: c, text: "Deleting files" }
+  - { id: d, text: "Shredding" }
+answer: [a]
+explanation:
+  correct: "Purge methods make data unrecoverable while allowing reuse."
+  wrong:
+    b: "Ineffective on SSDs and may destroy them."
+    c: "Data recoverable."
+    d: "Drives cannot be reused."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-24
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

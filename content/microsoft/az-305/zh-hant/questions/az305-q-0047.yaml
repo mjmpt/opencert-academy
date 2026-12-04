@@ -1,0 +1,16 @@
+id: az305-q-0047
+exam: az-305
+lang: zh-hant
+scenario: "只要在儲存體帳戶中建立 Blob，就必須執行一個函式，並且能依路徑篩選。"
+question: "哪一種服務應該傳遞這則通知？"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Service Bus 主題" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+explanation:
+  correct: "Event Grid 會以主題篩選，將 Blob 儲存體事件傳送給處理常式。"
+  wrong:
+    a: "用於串流；不是原生的 Blob 事件路由器。"
+    b: "需要生產者先傳送訊息。"
+    d: "用於 DNS 路由。"

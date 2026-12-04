@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: it
+scenario: "Cinque persone hanno il diritto permanente di Global Administrator. La sicurezza vuole che attivino il ruolo solo quando serve, con approvazione e un limite di tempo."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Solo le verifiche degli accessi" }
+  - { id: c, text: "Reimpostazione self-service della password" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "PIM offre l'attivazione just-in-time dei ruoli privilegiati, a tempo e con approvazione."
+  wrong:
+    b: "Le verifiche controllano gli accessi periodicamente; non offrono l'attivazione just-in-time."
+    c: "Non c'entra."
+    d: "Uno strumento di Purview."

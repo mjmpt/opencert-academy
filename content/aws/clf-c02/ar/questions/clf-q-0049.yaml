@@ -1,0 +1,17 @@
+id: clf-q-0049
+exam: clf-c02
+lang: ar
+scenario: "يريد مدير مشروع استلام بريد إلكتروني عندما يتجاوز الإنفاق المتوقع للمشروع خلال الشهر 80 بالمائة من الميزانية المخصصة له."
+question: "أي خدمة ترسل هذا التنبيه؟"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+answer: [d]
+explanation:
+  correct: "ترسل AWS Budgets تنبيهات عندما تتجاوز التكلفة أو الاستخدام الفعلي أو المتوقع عتبة تقوم بتحديدها."
+  wrong:
+    a: "تقدر Pricing Calculator التكاليف قبل البناء ولا تراقب الإنفاق."
+    b: "Cost and Usage Report هي بيانات فوترة تفصيلية تسلم إلى S3 دون إرسال تنبيهات."
+    c: "تقدم Trusted Advisor توصيات ولا ترسل تنبيهات ميزانية."

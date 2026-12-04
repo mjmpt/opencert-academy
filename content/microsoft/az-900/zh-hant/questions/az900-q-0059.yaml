@@ -1,0 +1,19 @@
+id: az900-q-0059
+exam: az-900
+lang: zh-hant
+scenario: >
+  一位工程師在 Azure 入口網站中建立儲存體帳戶，另一位使用 Azure PowerShell，第三位使用 Bicep 檔案。這三個要求都會根據相同的 RBAC 權限和 Azure Policy 規則進行檢查。
+question: >
+  哪一項 Azure 服務接收並處理所有這三個要求？
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Resource Manager 是 Azure 的部署與管理層。入口網站、PowerShell、CLI、REST API 和範本全都會將其要求傳送給它，因此無論使用哪種工具，結果與存取檢查都是一致的。
+  wrong:
+    b: Azure Monitor 收集計量與記錄，它不處理部署要求。
+    c: Domain Services 提供受管理的網域功能，而非資源部署。
+    d: Service Health 回報 Azure 事故，它不處理要求。

@@ -1,0 +1,16 @@
+id: clf-q-0010
+exam: clf-c02
+lang: it
+scenario: "Un'azienda possiede licenze di database conteggiate per socket di CPU fisica. Vuole continuare a usarle dopo il passaggio ad AWS."
+question: "Quale opzione di EC2 permette di vedere e usare socket e core fisici?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Compute Savings Plans" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "I Dedicated Host offrono un server fisico con visibilità su socket e core, che è ciò che di solito richiedono i termini del bring-your-own-license legati all'hardware."
+  wrong:
+    a: "Le Spot Instances sono capacità condivisa in eccesso che AWS può riprendersi."
+    b: "I Savings Plan sono un impegno di prezzo, non una collocazione hardware."
+    d: "Le Capacity Reservation riservano capacità ma non danno un controllo a livello di socket."

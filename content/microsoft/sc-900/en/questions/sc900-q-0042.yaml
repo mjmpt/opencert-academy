@@ -1,0 +1,31 @@
+id: sc900-q-0042
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "HR reports that an engineer has resigned. The company wants to detect if they download or copy large amounts of sensitive files before leaving."
+question: "Which Purview solution fits?"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Insider risk management with a data theft by departing users policy" }
+  - { id: d, text: "Sensitivity labels" }
+answer: [c]
+explanation:
+  correct: "Insider risk management detects risky activity such as data theft by departing users, with privacy protections like pseudonymization."
+  wrong:
+    a: "Collects evidence for cases; it does not detect behavior."
+    b: "Tracks compliance actions."
+    d: "Classify content."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/insider-risk-management
+    title: "Learn about insider risk management (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["insider risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

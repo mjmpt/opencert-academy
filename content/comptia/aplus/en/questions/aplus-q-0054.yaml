@@ -1,0 +1,31 @@
+id: aplus-q-0054
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A leased MFP will be returned next week."
+question: "What must be done first?"
+options:
+  - { id: a, text: "Run the vendor's secure erase of its internal storage and record it" }
+  - { id: b, text: "Remove the toner" }
+  - { id: c, text: "Reset only the network settings" }
+  - { id: d, text: "Nothing; leasing companies wipe devices" }
+answer: [a]
+explanation:
+  correct: "MFPs store scanned and printed images on internal storage."
+  wrong:
+    b: "Not a data issue."
+    c: "Data stays."
+    d: "Do not rely on it."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/
+    title: "Printing (Windows drivers, Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["print"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

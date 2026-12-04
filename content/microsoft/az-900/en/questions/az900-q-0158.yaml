@@ -1,0 +1,31 @@
+id: az900-q-0158
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect lists benefits of infrastructure as code."
+question: "Which is a benefit?"
+options:
+  - { id: a, text: "It removes the need for access control" }
+  - { id: b, text: "It makes every deployment free" }
+  - { id: c, text: "It stops policies from applying" }
+  - { id: d, text: "Repeatable, consistent deployments under version control" }
+answer: [d]
+explanation:
+  correct: "IaC gives repeatability, consistency and change history."
+  wrong:
+    a: "ARM still applies RBAC."
+    b: "Resources still cost money."
+    c: "Policies still apply."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: "What are ARM templates? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["infrastructure as code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

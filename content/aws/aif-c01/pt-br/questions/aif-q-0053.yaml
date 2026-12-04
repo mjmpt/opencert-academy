@@ -1,0 +1,16 @@
+id: aif-q-0053
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe escolhe um modelo para um chat de clientes que precisa responder em menos de 2 segundos com alto volume. Um modelo grande atinge 94% no conjunto de teste deles com 6 segundos; um modelo médio atinge 92% com 1,8 segundo e custo menor."
+question: "Qual escolha atende melhor aos requisitos informados?"
+options:
+  - { id: a, text: "O modelo médio, porque atende às necessidades de latência e custo com qualidade quase igual" }
+  - { id: b, text: "O modelo grande, porque a maior qualidade sempre vence" }
+  - { id: c, text: "Nenhum; treinar um novo FM do zero" }
+  - { id: d, text: "O modelo grande com temperatura mais alta" }
+explanation:
+  correct: "A seleção de modelo pesa desempenho contra latência, custo e restrições; o modelo médio atende ao limite rígido de latência com qualidade apenas um pouco menor."
+  wrong:
+    b: "Ele não atende ao requisito de latência de 2 segundos."
+    c: "O pré-treinamento custa muito mais e é desnecessário aqui."
+    d: "A temperatura não reduz a latência e acrescenta aleatoriedade."

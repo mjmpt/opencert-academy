@@ -1,0 +1,16 @@
+id: aif-q-0010
+exam: aif-c01
+lang: es
+scenario: "Un equipo quiere una búsqueda que encuentre secciones de manuales con significado parecido, aunque usen palabras distintas a las de la pregunta."
+question: "¿Qué concepto lo hace posible?"
+options:
+  - { id: a, text: "Embeddings guardados como vectores" }
+  - { id: b, text: "Temperatura más alta" }
+  - { id: c, text: "Límites de tokens por minuto" }
+  - { id: d, text: "Modelos de difusión" }
+explanation:
+  correct: "Los embeddings representan el significado como vectores; los significados parecidos quedan cerca, lo que permite la búsqueda semántica."
+  wrong:
+    b: "La temperatura afecta la aleatoriedad de la salida, no la búsqueda."
+    c: "Los límites de rendimiento no crean búsqueda por significado."
+    d: "Los modelos de difusión generan imágenes."

@@ -1,0 +1,16 @@
+id: cdl-q-0011
+exam: gcp-cdl
+lang: ja
+scenario: "アナリストは、サーバーを管理せずに、数ペタバイトの販売履歴に対して SQL を実行したいと考えています。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "Cloud Storage" }
+  - { id: b, text: "Firestore" }
+  - { id: c, text: "BigQuery" }
+  - { id: d, text: "Cloud SQL" }
+explanation:
+  correct: "BigQuery は、非常に大規模なデータセットに対する SQL 分析のために作られた、サーバーレスのデータウェアハウスです。"
+  wrong:
+    a: "Cloud Storage はオブジェクトを保存するものであり、それ自体では SQL による分析を実行しません。"
+    b: "Firestore はアプリのデータベースであり、分析用のウェアハウスではありません。"
+    d: "Cloud SQL は業務用データベース向けであり、ペタバイト規模の分析向けではありません。"

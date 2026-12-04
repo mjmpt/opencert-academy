@@ -1,0 +1,16 @@
+id: sc900-q-0039
+exam: sc-900
+lang: es
+scenario: "Un empleado intenta enviar por correo una hoja de cálculo con números de tarjetas de crédito a una dirección personal."
+question: "¿Qué función puede bloquearlo y mostrar al usuario una sugerencia de directiva?"
+options:
+  - { id: a, text: "Directivas de retención" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Directivas de prevención de pérdida de datos (DLP)" }
+  - { id: d, text: "Explorador de contenido" }
+explanation:
+  correct: "Las directivas de DLP detectan información sensible y pueden bloquear, avisar con sugerencias de directiva o permitir excepciones con justificación."
+  wrong:
+    a: "Controlan el ciclo de vida."
+    b: "Detecta amenazas a posteriori."
+    d: "Muestra dónde están los datos."

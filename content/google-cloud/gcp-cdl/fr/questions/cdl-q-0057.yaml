@@ -1,0 +1,16 @@
+id: cdl-q-0057
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise remplace un ensemble de 400 règles de détection de fraude écrites à la main par un système qui apprend des régularités à partir des transactions passées et de leurs issues."
+question: "De quelle technologie s'agit-il ?"
+options:
+  - { id: a, text: "Business intelligence" }
+  - { id: b, text: "Un tableau de bord statique" }
+  - { id: c, text: "Apprentissage automatique" }
+  - { id: d, text: "Standard ouvert" }
+explanation:
+  correct: "Les systèmes d'apprentissage automatique apprennent des régularités à partir des données au lieu de suivre des règles écrites par une personne, ce qui convient au remplacement d'ensembles de règles complexes."
+  wrong:
+    a: "La BI produit des rapports sur les données ; elle n'apprend pas de régularités."
+    b: "Un tableau de bord affiche ; il n'apprend pas."
+    d: "Un standard ouvert est une spécification, et non un système d'apprentissage."

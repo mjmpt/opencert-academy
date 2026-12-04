@@ -1,0 +1,16 @@
+id: a85-q-0017
+exam: hpe6-a85
+lang: es
+scenario: "Antes de elegir la versión de firmware objetivo, ¿qué hay que leer primero?"
+question: "Elija uno."
+options:
+  - { id: a, text: "La tabla LLDP del switch" }
+  - { id: b, text: "Las notas de la versión, incluida la ruta de actualización y los problemas conocidos" }
+  - { id: c, text: "El ámbito DHCP" }
+  - { id: d, text: "La página del portal de invitados" }
+explanation:
+  correct: "Las notas de la versión describen correcciones, problemas conocidos y rutas de actualización obligatorias."
+  wrong:
+    a: "No tiene relación."
+    c: "No tiene relación."
+    d: "No tiene relación."

@@ -1,0 +1,16 @@
+id: saa-q-0050
+exam: saa-c03
+lang: zh-hant
+scenario: "位於 Application Load Balancer 後方的公開網頁應用程式遭到 SQL 插入攻擊嘗試。"
+question: "哪一項服務可以過濾這類請求？"
+options:
+  - { id: a, text: "網路 ACL" }
+  - { id: b, text: "安全群組" }
+  - { id: c, text: "配置在負載平衡器上的 AWS WAF" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS WAF 會使用諸如 SQL 插入防護等規則來檢查 HTTP 請求。"
+  wrong:
+    a: "僅能依據 IP 與連接埠過濾。"
+    b: "僅能依據 IP 與連接埠過濾。"
+    d: "用於備份作業。"

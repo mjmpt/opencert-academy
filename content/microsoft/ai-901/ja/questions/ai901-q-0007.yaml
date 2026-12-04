@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: ja
+scenario: "ヨーロッパの銀行は、モデルの処理を EU 内にとどめつつ、複数のデータセンターにわたる Microsoft の処理能力も活用したいと考えています。"
+question: "適切なデプロイの種類はどれですか。"
+options:
+  - { id: a, text: "EU 向けの Data zone デプロイ" }
+  - { id: b, text: "Global standard デプロイ" }
+  - { id: c, text: "Batch デプロイ" }
+  - { id: d, text: "プロンプトは処理されないので、どのデプロイでもよい" }
+explanation:
+  correct: "Data zone デプロイは、EU などの地理的範囲内で処理を行います。"
+  wrong:
+    b: "Global では、どのリージョンでもデータが処理される可能性があります。"
+    c: "Batch は非同期ジョブのためのもので、データの所在地とは関係ありません。"
+    d: "プロンプトはモデルによって処理されます。"

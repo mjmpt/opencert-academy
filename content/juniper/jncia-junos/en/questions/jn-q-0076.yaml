@@ -1,0 +1,31 @@
+id: jn-q-0076
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A filter must drop packets to a blocked port without sending any response, to give attackers no information."
+question: "Which action fits?"
+options:
+  - { id: a, text: "reject" }
+  - { id: b, text: "discard" }
+  - { id: c, text: "count" }
+  - { id: d, text: "next term" }
+answer: [b]
+explanation:
+  correct: "discard drops the packet silently; reject drops it and sends ICMP."
+  wrong:
+    a: "reject sends an ICMP message."
+    c: "count is non-terminating and would let the packet through."
+    d: "This only moves to the next term."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall filter overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["discard", "reject"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

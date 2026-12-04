@@ -1,0 +1,16 @@
+id: aplus-q-0132
+exam: aplus
+lang: de
+scenario: "Ein Laptop enthält Kundendaten und muss geschützt werden, falls er gestohlen wird."
+question: "Welche Windows-Funktion verschlüsselt das gesamte Laufwerk?"
+options:
+  - { id: a, text: "EFS" }
+  - { id: b, text: "BitLocker" }
+  - { id: c, text: "UAC" }
+  - { id: d, text: "SmartScreen" }
+explanation:
+  correct: "BitLocker verschlüsselt ganze Volumes mit TPM-geschützten Schlüsseln."
+  wrong:
+    a: "Verschlüsselt einzelne Dateien."
+    c: "Fordert zur Bestätigung auf."
+    d: "Reputationsprüfungen."

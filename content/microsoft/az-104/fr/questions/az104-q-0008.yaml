@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: fr
+scenario: "Les ressources ne doivent être créées que dans West Europe et North Europe, dans tous les abonnements."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Des verrous de ressources" }
+  - { id: b, text: "Des balises" }
+  - { id: c, text: "Des rôles RBAC" }
+  - { id: d, text: "Une attribution Azure Policy de Allowed locations avec l'effet Deny sur un groupe d'administration" }
+explanation:
+  correct: "Azure Policy avec Deny bloque la création de ressources non conformes sur l'étendue attribuée."
+  wrong:
+    a: "Empêchent les modifications ou suppressions ; pas des règles d'emplacement."
+    b: "Simples libellés ; ne bloquent pas la création."
+    c: "Contrôlent qui agit, pas où."

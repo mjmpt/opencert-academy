@@ -1,0 +1,16 @@
+id: clf-q-0030
+exam: clf-c02
+lang: zh-hans
+scenario: "一个团队在 Amazon ECS 上运行容器。它希望停止为托管这些容器的 EC2 实例打补丁和进行扩缩。"
+question: "应该使用哪个选项？"
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: "Fargate 是适用于 ECS 和 EKS 的无服务器计算引擎。您只需定义容器，AWS 即可运行它们，无需您管理实例。"
+  wrong:
+    b: "Lightsail 提供简单的虚拟服务器，您仍需自行管理。"
+    c: "Spot Instances 降低了价格，但仍是需要您打补丁和扩缩的实例。"
+    d: "Elastic Beanstalk 管理平台环境，但这些环境仍在您账户中的 EC2 实例上运行。"

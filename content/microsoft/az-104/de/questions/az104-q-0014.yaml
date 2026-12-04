@@ -1,0 +1,16 @@
+id: az104-q-0014
+exam: az-104
+lang: de
+scenario: "Mehrere Dienst-SAS-Token wurden für einen Container ausgestellt, und das Unternehmen muss sie schnell widerrufen können, ohne Kontoschlüssel zu rotieren."
+question: "Worauf sollten die Token basieren?"
+options:
+  - { id: a, text: "Einer Konto-SAS" }
+  - { id: b, text: "Direkt auf dem Zugriffsschlüssel" }
+  - { id: c, text: "Einer gespeicherten Zugriffsrichtlinie auf dem Container" }
+  - { id: d, text: "Einer Ressourcensperre" }
+explanation:
+  correct: "Eine Dienst-SAS, die an eine gespeicherte Zugriffsrichtlinie gebunden ist, lässt sich durch Ändern oder Löschen der Richtlinie widerrufen."
+  wrong:
+    a: "Eine Konto-SAS kann keine gespeicherten Zugriffsrichtlinien verwenden."
+    b: "Ein Widerruf würde eine Schlüsselrotation erfordern."
+    d: "Sperren wirken sich nicht auf SAS aus."

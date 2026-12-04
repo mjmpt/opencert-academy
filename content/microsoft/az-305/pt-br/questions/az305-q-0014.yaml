@@ -1,0 +1,16 @@
+id: az305-q-0014
+exam: az-305
+lang: pt-br
+scenario: "Convidados de parceiros mantêm o acesso por muito tempo depois que os projetos terminam."
+question: "Qual recurso de governança de identidades você deve recomendar?"
+options:
+  - { id: a, text: "Políticas de localização do Acesso Condicional" }
+  - { id: b, text: "Proteção de senhas" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Análises de acesso (e o gerenciamento de direitos com pacotes de acesso que expiram)" }
+explanation:
+  correct: "As análises de acesso permitem que os proprietários confirmem ou removam acessos periodicamente, e os pacotes de acesso podem conceder acesso por tempo limitado."
+  wrong:
+    a: "Controlam o login, não o ciclo de vida do acesso."
+    b: "Não tem relação com o problema."
+    c: "Governa recursos, não identidades."

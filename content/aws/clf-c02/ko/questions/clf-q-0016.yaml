@@ -1,0 +1,16 @@
+id: clf-q-0016
+exam: clf-c02
+lang: ko
+scenario: "운영 중인 S3 버킷이 토요일에 삭제되었습니다. 보안 팀은 어떤 ID가 그 호출을 했는지, 그리고 어떤 IP 주소에서 호출했는지 알아야 합니다."
+question: "이 정보를 기록하는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon CloudWatch 지표" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+explanation:
+  correct: "CloudTrail은 ID, 시간, 원본 IP, 파라미터와 함께 API 호출을 기록하며, 삭제를 조사하는 데 필요한 것이 바로 이것입니다."
+  wrong:
+    a: "CloudWatch 지표는 성능을 측정하며, 누가 API를 호출했는지는 측정하지 않습니다."
+    b: "AWS Config는 리소스 구성 이력과 규칙에 따른 준수 상태를 기록합니다."
+    d: "Inspector는 소프트웨어 취약점을 스캔합니다."

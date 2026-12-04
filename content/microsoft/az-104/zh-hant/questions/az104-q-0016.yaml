@@ -1,0 +1,16 @@
+id: az104-q-0016
+exam: az-104
+lang: zh-hant
+scenario: "儲存體帳戶應該只接受來自 VNet 中某一個應用程式子網路的流量。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "容器上的公用存取層級" }
+  - { id: b, text: "資源鎖定" }
+  - { id: c, text: "警示規則" }
+  - { id: d, text: "將防火牆設為選取的網路，並加入該子網路（搭配 Microsoft.Storage 服務端點）" }
+explanation:
+  correct: "儲存體防火牆可以將存取限制在選定的 VNet 與 IP 範圍內。"
+  wrong:
+    a: "控制的是匿名存取，而不是網路。"
+    b: "與此無關。"
+    c: "只提供監控。"

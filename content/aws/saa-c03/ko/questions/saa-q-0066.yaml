@@ -1,0 +1,16 @@
+id: saa-q-0066
+exam: saa-c03
+lang: ko
+scenario: "50개의 VPC와 두 개의 온프레미스 사이트가 피어링 링크 메시 없이 연결되어야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "모든 쌍 간의 VPC 피어링" }
+  - { id: b, text: "인터넷 게이트웨이" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "NAT 게이트웨이" }
+explanation:
+  correct: "Transit Gateway는 여러 VPC와 온프레미스 네트워크를 연결하는 허브입니다."
+  wrong:
+    a: "확장되지 않으며 전이적 라우팅을 지원하지 않습니다."
+    b: "퍼블릭 인터넷 액세스용입니다."
+    d: "아웃바운드 인터넷 전용입니다."

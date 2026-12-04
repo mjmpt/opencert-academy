@@ -1,0 +1,16 @@
+id: a85-q-0029
+exam: hpe6-a85
+lang: es
+scenario: "¿Por qué registrar una línea base antes de optimizar una red?"
+question: "Elija el mejor motivo."
+options:
+  - { id: a, text: "Para sustituir la documentación" }
+  - { id: b, text: "Para comparar resultados después y saber si los cambios ayudaron" }
+  - { id: c, text: "Para evitar la monitorización" }
+  - { id: d, text: "Para acelerar las actualizaciones de firmware" }
+explanation:
+  correct: "Una línea base define lo normal para poder medir mejoras o retrocesos."
+  wrong:
+    a: "La complementa."
+    c: "La línea base usa datos de monitorización."
+    d: "No tiene relación."

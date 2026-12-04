@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: de
+scenario: "Ein Rendering-Auftrag mit 50.000 unabhängigen Bildern läuft über Nacht und soll so wenig wie möglich kosten."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Azure Batch mit einem Pool aus Spot-Knoten und Autoskalierung" }
+  - { id: b, text: "Dauerhaft laufende VMs zu Pay-as-you-go-Preisen" }
+  - { id: c, text: "Azure Functions im Verbrauchstarif" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch plant große parallele Jobs auf autoskalierten Pools, und Spot-Knoten senken die Kosten für unterbrechbare Tasks."
+  wrong:
+    b: "Bezahlt auch Leerlaufzeiten."
+    c: "Nicht für lange GPU- oder CPU-Tasks ausgelegt."
+    d: "Webhosting."

@@ -1,0 +1,16 @@
+id: netp-q-0002
+exam: netplus
+lang: de
+scenario: "Ein Switch leitet Frames anhand der Zieladressen weiter, die er an jedem Port gelernt hat."
+question: "Welche Adresse verwendet er und auf welcher Schicht arbeitet er?"
+options:
+  - { id: a, text: "MAC-Adresse, Schicht 2" }
+  - { id: b, text: "IP-Adresse, Schicht 3" }
+  - { id: c, text: "Portnummer, Schicht 4" }
+  - { id: d, text: "Hostname, Schicht 7" }
+explanation:
+  correct: "Switches lernen und leiten anhand von MAC-Adressen weiter, einer Funktion der Sicherungsschicht."
+  wrong:
+    b: "Router verwenden IP-Adressen."
+    c: "Transportschicht."
+    d: "Anwendungsschicht."

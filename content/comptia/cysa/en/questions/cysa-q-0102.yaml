@@ -1,0 +1,31 @@
+id: cysa-q-0102
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Attackers were in the network for 6 days before detection."
+question: "Which metric describes this?"
+options:
+  - { id: a, text: "Mean time to respond" }
+  - { id: b, text: "Dwell time" }
+  - { id: c, text: "SLA attainment" }
+  - { id: d, text: "False positive rate" }
+answer: [b]
+explanation:
+  correct: "Dwell time measures how long attackers remain undetected."
+  wrong:
+    a: "Detection to containment."
+    c: "Vulnerability management."
+    d: "Alert quality."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+    title: "Key performance indicator (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

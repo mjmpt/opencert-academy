@@ -1,0 +1,16 @@
+id: cc-q-0032
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名管理员需要安全地远程管理一台 Linux 服务器。"
+question: "应当使用哪种协议及其默认端口？"
+options:
+  - { id: a, text: "端口 23 上的 Telnet" }
+  - { id: b, text: "端口 22 上的 SSH" }
+  - { id: c, text: "端口 80 上的 HTTP" }
+  - { id: d, text: "端口 21 上的 FTP" }
+explanation:
+  correct: "SSH 提供加密的远程管理功能，默认使用 22 号端口。"
+  wrong:
+    a: "Telnet 会以明文形式传输凭据。"
+    c: "HTTP 不是远程 Shell 协议，且未加密。"
+    d: "FTP 以明文方式传输文件。"

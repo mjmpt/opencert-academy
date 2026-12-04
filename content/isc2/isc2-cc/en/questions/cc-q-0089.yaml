@@ -1,0 +1,31 @@
+id: cc-q-0089
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A nurse moves from emergency to radiology and keeps access to both departments' records."
+question: "What problem is this?"
+options:
+  - { id: a, text: "Identity proofing failure" }
+  - { id: b, text: "Separation of duties" }
+  - { id: c, text: "Privilege creep" }
+  - { id: d, text: "Non-repudiation" }
+answer: [c]
+explanation:
+  correct: "Movers who keep old access accumulate privileges."
+  wrong:
+    a: "About verifying identity at joining."
+    b: "About splitting tasks."
+    d: "About proving actions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/provisioning
+    title: "Provisioning (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["provisioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cbr-q-0076
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In Wireshark you want only packets that start new TCP connections, to spot a port scan."
+question: "Which display filter fits?"
+options:
+  - { id: a, text: "tcp.flags.fin == 1" }
+  - { id: b, text: "http.request" }
+  - { id: c, text: "udp.port == 53" }
+  - { id: d, text: "tcp.flags.syn == 1 && tcp.flags.ack == 0" }
+answer: [d]
+explanation:
+  correct: "SYN set without ACK marks the first packet of a TCP handshake, so many of them to many ports suggest a scan."
+  wrong:
+    a: "FIN closes connections."
+    b: "That shows HTTP requests only."
+    c: "That shows DNS over UDP."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+    title: "Building display filter expressions (Wireshark User's Guide)"
+    checked: 2026-11-23
+    expect: ["display filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

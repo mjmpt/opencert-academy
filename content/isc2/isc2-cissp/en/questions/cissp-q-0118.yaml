@@ -1,0 +1,31 @@
+id: cissp-q-0118
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Attackers changed a build script through a stolen repository token, and the pipeline shipped a backdoored release."
+question: "Which controls would BEST have prevented this?"
+options:
+  - { id: a, text: "A stronger web application firewall" }
+  - { id: b, text: "More antivirus on user laptops" }
+  - { id: c, text: "Longer release cycles" }
+  - { id: d, text: "MFA and least privilege on repositories, protected branches with review, and signed builds" }
+answer: [d]
+explanation:
+  correct: "The CI/CD pipeline and repositories are part of the attack surface (NIST SP 800-204D)."
+  wrong:
+    a: "The attack was in the build chain."
+    b: "Not the attack path."
+    c: "Does not secure the pipeline."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/204/d/final
+    title: "SP 800-204D, Software Supply Chain Security in DevSecOps CI/CD Pipelines (NIST)"
+    checked: 2026-11-23
+    expect: ["software supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

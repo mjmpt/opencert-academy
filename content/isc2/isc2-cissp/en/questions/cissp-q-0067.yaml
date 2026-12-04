@@ -1,0 +1,31 @@
+id: cissp-q-0067
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile app needs permission to read a user's calendar from a cloud provider without receiving the user's password."
+question: "Which protocol is designed for this?"
+options:
+  - { id: a, text: "SAML" }
+  - { id: b, text: "Kerberos" }
+  - { id: c, text: "RADIUS" }
+  - { id: d, text: "OAuth 2.0" }
+answer: [d]
+explanation:
+  correct: "OAuth 2.0 delegates authorization with access tokens, so the app never sees the password."
+  wrong:
+    a: "Mainly browser SSO assertions."
+    b: "Enterprise ticket-based authentication."
+    c: "Network access AAA."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc6749
+    title: "RFC 6749, The OAuth 2.0 Authorization Framework (IETF)"
+    checked: 2026-11-23
+    expect: ["oauth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

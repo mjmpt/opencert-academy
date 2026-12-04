@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: fr
+scenario: "Les journaux d'activité Azure de 40 abonnements doivent atteindre l'espace de travail Sentinel, y compris pour les abonnements créés ultérieurement."
+question: "Quelle est la meilleure méthode ?"
+options:
+  - { id: a, text: "Configurer chaque abonnement à la main" }
+  - { id: b, text: "Utiliser un workbook" }
+  - { id: c, text: "Attribuer une stratégie Azure Policy qui déploie des paramètres de diagnostic pour envoyer les journaux d'activité à l'espace de travail" }
+  - { id: d, text: "Installer AMA sur une VM" }
+explanation:
+  correct: "Les paramètres de diagnostic envoient les journaux d'activité à l'espace de travail, et Azure Policy les applique à grande échelle, y compris aux nouveaux abonnements."
+  wrong:
+    a: "Ne couvre pas les nouveaux abonnements."
+    b: "Ne collecte aucune donnée."
+    d: "Les journaux d'activité ne sont pas collectés par un agent."

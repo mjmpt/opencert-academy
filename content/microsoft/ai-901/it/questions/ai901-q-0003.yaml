@@ -1,0 +1,16 @@
+id: ai901-q-0003
+exam: ai-901
+lang: it
+scenario: "Un'azienda assegna un responsabile per il proprio strumento AI di selezione del personale, conserva i log di audit e permette ai candidati di presentare ricorso contro le decisioni davanti a un collegio umano."
+question: "Quale principio affrontano principalmente queste misure?"
+options:
+  - { id: a, text: "Responsabilità" }
+  - { id: b, text: "Inclusività" }
+  - { id: c, text: "Affidabilità e sicurezza" }
+  - { id: d, text: "Trasparenza" }
+explanation:
+  correct: "La responsabilità significa che le persone rispondono dei sistemi di AI e dei loro risultati, con supervisione e possibilità di ricorso."
+  wrong:
+    b: "L'inclusività riguarda la progettazione per tutti gli utenti."
+    c: "Riguarda un comportamento coerente e sicuro."
+    d: "Le spiegazioni aiutano la trasparenza; la proprietà e i ricorsi sono responsabilità."

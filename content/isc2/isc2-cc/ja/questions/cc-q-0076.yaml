@@ -1,0 +1,16 @@
+id: cc-q-0076
+exam: isc2-cc
+lang: ja
+scenario: "取締役会のメンバーが「GRC」は何の略か尋ねました。"
+question: "正しいものはどれですか。"
+options:
+  - { id: a, text: "Gateway, routing and cabling" }
+  - { id: b, text: "Guidelines, rules and controls" }
+  - { id: c, text: "Government, regulation and certification" }
+  - { id: d, text: "Governance, risk and compliance (ガバナンス、リスク、コンプライアンス)" }
+explanation:
+  correct: "GRCは、ガバナンス (Governance)、リスク管理 (Risk management)、コンプライアンス (Compliance) を統合した概念です。"
+  wrong:
+    a: "ネットワーク関連の用語です。"
+    b: "本来の意味ではありません。"
+    c: "本来の意味ではありません。"

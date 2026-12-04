@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: ko
+scenario: "소셜 앱은 여러 연결, 그룹, 이벤트를 함께 공유하는 사람을 찾아 친구를 추천하려고 합니다."
+question: "이런 관계 쿼리를 위해 만들어진 데이터베이스 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "Amazon Neptune은 소셜 네트워크와 사기 조직망처럼 촘촘하게 연결된 데이터를 위한 그래프 데이터베이스입니다."
+  wrong:
+    a: "키로 접근하는 키-값 방식이며, 관계를 따라가는 용도가 아닙니다."
+    b: "메모리 내 캐시입니다."
+    d: "깊은 관계 쿼리에서는 관계형 조인이 느리고 복잡해집니다."

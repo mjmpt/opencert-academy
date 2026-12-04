@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: zh-hans
+scenario: "仓库拣货员说出的货道代码经常被识别错误。"
+question: "在 Azure Speech 应用中，最快的改进是什么？"
+options:
+  - { id: a, text: "改用图像分析" }
+  - { id: b, text: "添加包含这些代码和术语的短语列表" }
+  - { id: c, text: "降低音量" }
+  - { id: d, text: "使用文本转语音" }
+explanation:
+  correct: "短语列表可提高特定词语的识别率。"
+  wrong:
+    a: "模态不对。"
+    c: "效果更差。"
+    d: "这是输出，不是输入。"

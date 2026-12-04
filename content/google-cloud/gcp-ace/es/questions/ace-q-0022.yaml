@@ -1,0 +1,16 @@
+id: ace-q-0022
+exam: gcp-ace
+lang: es
+scenario: "Un ingeniero trabaja en dos proyectos y no deja de ejecutar comandos en el proyecto equivocado."
+question: "¿Qué ayuda más?"
+options:
+  - { id: a, text: "Crear una nueva cuenta de Google" }
+  - { id: b, text: "Configuraciones de gcloud separadas por proyecto, con su propio proyecto y región predeterminados" }
+  - { id: c, text: "Desactivar la API de Compute Engine en uno de los proyectos" }
+  - { id: d, text: "Usar solo la consola" }
+explanation:
+  correct: "Las configuraciones de gcloud guardan valores predeterminados como el proyecto y la región, y se pueden cambiar de forma explícita."
+  wrong:
+    a: "Innecesario."
+    c: "Rompe el trabajo."
+    d: "Lo evita, pero no resuelve el problema en la CLI."

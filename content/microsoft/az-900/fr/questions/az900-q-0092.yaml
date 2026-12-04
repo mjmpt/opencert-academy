@@ -1,0 +1,16 @@
+id: az900-q-0092
+exam: az-900
+lang: fr
+scenario: "Un étudiant demande combien de zones de disponibilité possède une région Azure compatible avec les zones."
+options:
+  - { id: a, text: "Un minimum de trois" }
+  - { id: b, text: "Exactement une" }
+  - { id: c, text: "Exactement deux" }
+  - { id: d, text: "Toujours dix" }
+question: "Quelle est la bonne réponse ?"
+explanation:
+  correct: "Les régions prenant en charge les zones disposent d'un minimum de trois zones de disponibilité distinctes."
+  wrong:
+    b: "Il n'y aurait alors aucune redondance de zone."
+    c: "Trop peu."
+    d: "Aucune règle de ce type."

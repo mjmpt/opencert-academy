@@ -1,0 +1,16 @@
+id: aif-q-0018
+exam: aif-c01
+lang: fr
+scenario: "Les procédures internes changent chaque mois. Le personnel a besoin d'un assistant qui répond à partir de la version en vigueur et qui la cite."
+question: "Quelle approche convient le mieux ?"
+options:
+  - { id: a, text: "La génération augmentée par récupération (RAG) avec une base de connaissances" }
+  - { id: b, text: "Affiner le modèle chaque mois" }
+  - { id: c, text: "Pré-entraîner un nouveau modèle" }
+  - { id: d, text: "Augmenter la température" }
+explanation:
+  correct: "Le RAG récupère les documents actuels au moment de la question, de sorte que les réponses restent à jour et peuvent citer leurs sources. Amazon Bedrock Knowledge Bases gère cette approche."
+  wrong:
+    b: "Le réglage fin coûte cher et met mal à jour les faits."
+    c: "Cette solution coûte bien trop cher pour ce besoin."
+    d: "Cela augmente l'aléatoire, pas l'actualité des réponses."

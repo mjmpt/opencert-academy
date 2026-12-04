@@ -1,0 +1,16 @@
+id: cissp-q-0055
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一套系统正在退役。"
+question: "下列哪组任务属于这一阶段？"
+options:
+  - { id: a, text: "编写需求并设计控制措施" }
+  - { id: b, text: "归档或迁移数据，撤销账户和证书，清除存储介质，更新资产清单" }
+  - { id: c, text: "为上线进行渗透测试" }
+  - { id: d, text: "组建项目团队" }
+explanation:
+  correct: "退役涵盖数据、访问权限和存储介质，而不仅仅是关闭硬件。"
+  wrong:
+    a: "这些工作属于更早的阶段。"
+    c: "这属于部署之前的工作。"
+    d: "这属于规划阶段。"

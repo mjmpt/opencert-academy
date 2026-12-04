@@ -1,0 +1,31 @@
+id: sc900-q-0017
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-2.4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user signs in from Lisbon and, 20 minutes later, from Singapore."
+question: "Which feature detects this and can require MFA automatically?"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection with a risk-based Conditional Access policy" }
+answer: [d]
+explanation:
+  correct: "ID Protection detects sign-in risks such as atypical travel, and risk-based policies can require MFA or block."
+  wrong:
+    a: "Records activity but does not enforce sign-in policy."
+    b: "Tracks compliance actions."
+    c: "Network filtering."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection
+    title: "What is Microsoft Entra ID Protection? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

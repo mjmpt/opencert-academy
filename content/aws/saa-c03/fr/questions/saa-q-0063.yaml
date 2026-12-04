@@ -1,0 +1,16 @@
+id: saa-q-0063
+exam: saa-c03
+lang: fr
+scenario: "Un groupe Auto Scaling doit maintenir le CPU moyen autour de 50 %."
+question: "Quelle politique de mise à l'échelle convient ?"
+options:
+  - { id: a, text: "Mise à l'échelle planifiée" }
+  - { id: b, text: "Mise à l'échelle avec suivi de cible" }
+  - { id: c, text: "Mise à l'échelle manuelle" }
+  - { id: d, text: "Mise à l'échelle par étapes uniquement, sans alarmes" }
+explanation:
+  correct: "Le suivi de cible ajuste la capacité afin de maintenir une métrique à une valeur cible."
+  wrong:
+    a: "Basée sur l'heure."
+    c: "Non automatique."
+    d: "Nécessite des alarmes."

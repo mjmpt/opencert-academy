@@ -1,0 +1,16 @@
+id: az305-q-0054
+exam: az-305
+lang: ja
+scenario: "400 TB のアーカイブデータを Azure Blob Storage に移す必要がありますが、インターネット回線は 500 Mbps で、混み合っています。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "インターネット経由の AzCopy" }
+  - { id: b, text: "Azure Data Box デバイス" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "サイト間 VPN" }
+explanation:
+  correct: "ネットワークが遅すぎる場合、Data Box は大量のオフライン転送のために暗号化されたデバイスを配送します。"
+  wrong:
+    a: "数か月かかります。"
+    c: "共有を同期するもので、大量のオフライン転送には向いていません。"
+    d: "帯域幅の上限は同じです。"

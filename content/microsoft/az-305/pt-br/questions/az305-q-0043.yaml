@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: pt-br
+scenario: "Um job de renderização com 50.000 quadros independentes roda durante a noite e precisa custar o mínimo possível."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Azure Batch com um pool de nós Spot e escala automática" }
+  - { id: b, text: "VMs sempre ligadas, com cobrança pay-as-you-go" }
+  - { id: c, text: "Azure Functions no plano Consumption" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "O Batch agenda jobs paralelos grandes em pools com escala automática, e os nós Spot reduzem o custo de tarefas que podem ser interrompidas."
+  wrong:
+    b: "Paga pelo tempo ocioso."
+    c: "Não foi feito para tarefas longas de GPU ou CPU."
+    d: "Hospedagem de sites."

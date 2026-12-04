@@ -1,0 +1,16 @@
+id: saa-q-0024
+exam: saa-c03
+lang: pt-br
+scenario: "Um banco crítico no EC2 precisa de IOPS muito altos e consistentes, com a maior durabilidade do EBS."
+question: "Qual tipo de volume EBS se encaixa?"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+explanation:
+  correct: "O io2 Block Express oferece os maiores IOPS provisionados e a maior durabilidade para bancos críticos."
+  wrong:
+    a: "HDD de vazão é para cargas sequenciais."
+    b: "HDD frio é para acesso raro."
+    c: "Uso geral; bom, mas não é a camada com mais IOPS e durabilidade."

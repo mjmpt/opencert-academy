@@ -1,0 +1,31 @@
+id: ccsp-q-0080
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a breach, investigators found that the attacker deleted cloud audit logs using the same admin role that changed the resources."
+question: "Which design would have protected the logs?"
+options:
+  - { id: a, text: "Logging less to save space" }
+  - { id: b, text: "Keeping logs on each VM's local disk" }
+  - { id: c, text: "Sending logs to email" }
+  - { id: d, text: "Sending logs to a separate account with immutable, write-once storage and restricted access" }
+answer: [d]
+explanation:
+  correct: "Separating log storage and making it immutable keeps evidence intact even if a workload account is compromised."
+  wrong:
+    a: "Loses evidence."
+    b: "Easy to alter by the attacker."
+    c: "Not tamper resistant."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

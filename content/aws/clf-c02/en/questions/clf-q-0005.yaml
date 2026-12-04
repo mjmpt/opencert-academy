@@ -1,0 +1,36 @@
+id: clf-q-0005
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An order system runs on one database instance. When it failed last month, the shop
+  was down for four hours until someone restored a backup.
+question: >
+  Which Well-Architected pillar is the main concern, and what change does it suggest?
+options:
+  - { id: a, text: "Security: encrypt the database at rest" }
+  - { id: b, text: "Reliability: run a standby in a second Availability Zone with automatic failover" }
+  - { id: c, text: "Performance efficiency: move to a larger instance type" }
+  - { id: d, text: "Cost optimization: buy a Savings Plan for the database" }
+answer: [b]
+explanation:
+  correct: >
+    Recovering automatically from failure is the reliability pillar. A Multi-AZ standby
+    removes the single point of failure.
+  wrong:
+    a: Encryption protects data but does not keep the shop running when the instance fails.
+    c: A bigger instance is still a single instance and still fails.
+    d: A Savings Plan lowers the price, not the downtime.
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: AWS Well-Architected Framework (AWS documentation)
+    checked: 2026-11-22
+    expect: ["reliable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

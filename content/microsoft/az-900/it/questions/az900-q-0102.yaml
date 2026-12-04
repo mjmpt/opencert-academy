@@ -1,0 +1,16 @@
+id: az900-q-0102
+exam: az-900
+lang: it
+scenario: "Un formatore elenca la gerarchia di Azure dall'alto verso il basso."
+question: "Quale ordine risulta corretto?"
+options:
+  - { id: a, text: "Gruppi di risorse, sottoscrizioni, gruppi di gestione, risorse" }
+  - { id: b, text: "Gruppi di gestione, sottoscrizioni, gruppi di risorse, risorse" }
+  - { id: c, text: "Sottoscrizioni, gruppi di gestione, risorse, gruppi di risorse" }
+  - { id: d, text: "Risorse, gruppi di risorse, gruppi di gestione, sottoscrizioni" }
+explanation:
+  correct: "I gruppi di gestione contengono le sottoscrizioni, le sottoscrizioni contengono i gruppi di risorse, i gruppi di risorse contengono le risorse."
+  wrong:
+    a: "Invertito."
+    c: "Ordine errato."
+    d: "Ordine errato."

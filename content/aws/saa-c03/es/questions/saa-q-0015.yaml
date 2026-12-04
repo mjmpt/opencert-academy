@@ -1,0 +1,16 @@
+id: saa-q-0015
+exam: saa-c03
+lang: es
+scenario: "Cuando se realiza un pedido, un servicio de inventario, uno de envíos y uno de analítica deben recibir el evento y procesarlo de forma independiente."
+question: "¿Qué patrón encaja mejor?"
+options:
+  - { id: a, text: "Una cola SQS leída por los tres servicios" }
+  - { id: b, text: "Un flujo de Step Functions que llama a los servicios en secuencia" }
+  - { id: c, text: "Un tema de SNS que distribuye a una cola SQS por servicio" }
+  - { id: d, text: "Llamadas HTTP directas del servicio de pedidos a cada servicio" }
+explanation:
+  correct: "El fan-out de SNS a colas SQS entrega una copia a cada servicio, y cada cola amortigua su propio trabajo."
+  wrong:
+    a: "Cada mensaje lo procesaría un solo consumidor."
+    b: "Los acopla en un flujo; cualquier falla bloquea a los demás."
+    d: "Acoplamiento fuerte."

@@ -1,0 +1,16 @@
+id: az104-q-0047
+exam: az-104
+lang: fr
+scenario: "Les journaux de ressources d'un coffre de clés ne sont pas visibles dans Log Analytics."
+question: "Que manque-t-il ?"
+options:
+  - { id: a, text: "Un paramètre de diagnostic envoyant les journaux vers l'espace de travail" }
+  - { id: b, text: "Un groupe d'actions" }
+  - { id: c, text: "Un budget" }
+  - { id: d, text: "Un emplacement de déploiement" }
+explanation:
+  correct: "Les journaux de ressources ne sont collectés qu'après leur acheminement vers une destination par des paramètres de diagnostic."
+  wrong:
+    b: "Sert uniquement aux notifications."
+    c: "Sert aux alertes de coût."
+    d: "Fonctionnalité App Service."

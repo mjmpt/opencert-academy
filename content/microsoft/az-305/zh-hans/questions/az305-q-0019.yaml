@@ -1,0 +1,16 @@
+id: az305-q-0019
+exam: az-305
+lang: zh-hans
+scenario: "一个 60 TB 的 OLTP 数据库持续增长，需要快速扩展存储和读取容量。"
+question: "哪个服务层级适合？"
+options:
+  - { id: a, text: "基本" }
+  - { id: b, text: "超大规模" }
+  - { id: c, text: "常规用途，存储上限为 4 TB" }
+  - { id: d, text: "标准 DTU" }
+explanation:
+  correct: "超大规模支持超大型数据库，可快速扩展并添加只读副本。"
+  wrong:
+    a: "规模太小。"
+    c: "存储上限太低。"
+    d: "它并非为这种规模设计。"

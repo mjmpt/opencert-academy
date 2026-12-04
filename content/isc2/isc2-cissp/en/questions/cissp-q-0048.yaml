@@ -1,0 +1,31 @@
+id: cissp-q-0048
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A government agency stores data that must stay confidential for 25 years."
+question: "What should it plan for now?"
+options:
+  - { id: a, text: "Shorter keys for speed" }
+  - { id: b, text: "Moving to symmetric encryption only" }
+  - { id: c, text: "Removing all encryption from archives" }
+  - { id: d, text: "Migration to quantum-resistant algorithms such as ML-KEM" }
+answer: [d]
+explanation:
+  correct: "Data captured today could be decrypted by future quantum computers. NIST's post-quantum standards protect long-lived data."
+  wrong:
+    a: "Weakens protection."
+    b: "Key exchange still needs public key methods."
+    c: "Exposes data."
+sources:
+  - url: https://csrc.nist.gov/pubs/fips/203/final
+    title: "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (NIST)"
+    checked: 2026-11-23
+    expect: ["module-lattice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0033
+exam: clf-c02
+lang: ko
+scenario: "한 회사는 EC2에서 SQL Server를 운영하며, 패치, 백업, 대기 구성에 매달 몇 시간씩 씁니다. 회사는 SQL Server를 계속 쓰기를 원합니다."
+question: "이 작업의 대부분을 없애는 변경은 무엇입니까?"
+options:
+  - { id: a, text: "스토리지가 더 큰 EC2 인스턴스로 이동" }
+  - { id: b, text: "데이터를 Amazon DynamoDB로 이동" }
+  - { id: c, text: "다중 AZ를 갖춘 SQL Server용 Amazon RDS로 이동" }
+  - { id: d, text: "데이터베이스 파일을 Amazon S3로 이동" }
+explanation:
+  correct: "RDS는 관리형 관계형 데이터베이스입니다. AWS가 패치, 자동 백업, 다중 AZ 대기 인스턴스를 처리하며, SQL Server는 지원되는 엔진입니다."
+  wrong:
+    a: "더 큰 EC2 인스턴스는 모든 운영 작업을 그대로 남겨 둡니다."
+    b: "DynamoDB는 NoSQL이므로 애플리케이션을 다시 작성해야 합니다."
+    d: "S3는 객체 스토리지이며, SQL Server 데이터베이스를 실행할 수 없습니다."

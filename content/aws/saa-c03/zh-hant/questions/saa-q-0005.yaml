@@ -1,0 +1,16 @@
+id: saa-q-0005
+exam: saa-c03
+lang: zh-hant
+scenario: "私有子網路中的 Web 伺服器必須僅接受來自 Application Load Balancer 的流量。"
+question: "應該如何設定 Web 伺服器的安全群組？"
+options:
+  - { id: a, text: "允許來自 0.0.0.0/0 的連接埠 443" }
+  - { id: b, text: "允許來自負載平衡器安全群組的應用程式連接埠" }
+  - { id: c, text: "僅針對所有其他流量使用網路 ACL 拒絕規則" }
+  - { id: d, text: "允許來自 VPC CIDR 的所有流量" }
+explanation:
+  correct: "參考負載平衡器的安全群組可確保即使在 IP 變動時，也只有來自 ALB 的流量能到達執行個體。"
+  wrong:
+    a: "這會允許整個網際網路存取。"
+    c: "NACL 較粗略且無狀態；安全群組應該參考 ALB。"
+    d: "範圍比實際所需更廣。"

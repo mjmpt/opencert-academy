@@ -1,0 +1,16 @@
+id: ace-q-0014
+exam: gcp-ace
+lang: ja
+scenario: "IoT プラットフォームでは、非常に高い書き込みスループットと、デバイスおよび時刻による低レイテンシの検索で数十億件のセンサー読み取り値を保存します。"
+question: "どの製品が適していますか。"
+options:
+  - { id: a, text: "Cloud SQL for MySQL" }
+  - { id: b, text: "Bigtable" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Cloud Storage Nearline" }
+explanation:
+  correct: "Bigtable は、大規模なスループットと時系列データ向けに構築されたワイドカラム NoSQL データベースです。"
+  wrong:
+    a: "この書き込み量にはスケールしません。"
+    c: "キャッシュであり、数十億行を永続的に保存するストアではありません。"
+    d: "低レイテンシの検索には適していません。"

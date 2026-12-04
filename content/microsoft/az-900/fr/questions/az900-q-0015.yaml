@@ -1,0 +1,19 @@
+id: az900-q-0015
+exam: az-900
+lang: fr
+scenario: >
+  Le personnel d'une clinique se connecte aux applications cloud à l'aide de Microsoft Entra ID. À l'intérieur du réseau de la clinique, un mot de passe suffit. Partout ailleurs, la clinique souhaite que le personnel effectue également une authentification multifacteur.
+question: >
+  Quelle fonctionnalité applique cette règle ?
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Le contrôle d'accès en fonction du rôle Azure (Azure RBAC)" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: >
+    L'accès conditionnel (Conditional Access) utilise des signaux tels que l'emplacement, l'appareil et l'utilisateur pour décider de ce qui se passe lors de la connexion. Une stratégie peut exiger une authentification multifacteur pour les connexions provenant d'emplacements réseau non approuvés.
+  wrong:
+    b: RBAC détermine ce qu'un utilisateur connecté peut faire avec les ressources Azure, et non la manière dont il se connecte.
+    c: Domain Services fournit des fonctionnalités de domaine géré telles que Kerberos et LDAP. Il ne définit pas de conditions de connexion.
+    d: Azure Policy régit les propriétés des ressources, et non les connexions des utilisateurs.

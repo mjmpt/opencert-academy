@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen vergleicht IaaS, PaaS und SaaS für ein CRM-System."
+question: "Welche Option bietet den geringsten Verwaltungsaufwand und die geringste Kontrolle?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-premises" }
+explanation:
+  correct: "SaaS erfordert den geringsten Kundenverwaltungsaufwand und bietet die geringste Flexibilität."
+  wrong:
+    a: "Die meiste Kontrolle und der größte Aufwand."
+    c: "Ein Mittelweg."
+    d: "Der größte Aufwand von allen."

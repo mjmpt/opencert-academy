@@ -1,0 +1,16 @@
+id: az900-q-0098
+exam: az-900
+lang: it
+scenario: "Un'azienda desidera fatture separate per le proprie divisioni retail e wholesale in Azure."
+question: "Qual è il modo più semplice per ottenerlo?"
+options:
+  - { id: a, text: "Blocchi di risorsa separati" }
+  - { id: b, text: "Sottoscrizioni separate per ciascuna divisione" }
+  - { id: c, text: "Zone di disponibilità separate" }
+  - { id: d, text: "Tenant Microsoft Entra ID separati per ciascuna VM" }
+explanation:
+  correct: "Le sottoscrizioni costituiscono un confine di fatturazione; ciascuna riceve la propria fattura e i propri report sui costi."
+  wrong:
+    a: "I blocchi non influiscono sulla fatturazione."
+    c: "Resilienza fisica, non fatturazione."
+    d: "Non necessario e livello errato."

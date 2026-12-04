@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: zh-hant
+scenario: "公司希望將 Azure Policy 與 Azure Monitor 套用到其分公司中的實體伺服器。"
+question: "哪一項服務使這成為可能？"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Azure Arc 將 Azure 外部的伺服器投影至 Azure 以進行管理。"
+  wrong:
+    a: "將伺服器移至 Azure。"
+    c: "桌面虛擬化。"
+    d: "資料傳輸。"

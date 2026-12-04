@@ -1,0 +1,16 @@
+id: cissp-q-0088
+exam: isc2-cissp
+lang: es
+scenario: "Los investigadores no pueden ordenar los eventos de varios sistemas porque las marcas de tiempo no coinciden."
+question: "¿Qué control de registro faltaba?"
+options:
+  - { id: a, text: "Retención más larga" }
+  - { id: b, text: "Niveles de registro de depuración" }
+  - { id: c, text: "Cifrado de los registros" }
+  - { id: d, text: "Sincronización horaria entre sistemas" }
+explanation:
+  correct: "La correlación y la calidad de la evidencia dependen de relojes sincronizados."
+  wrong:
+    a: "No corrige el orden."
+    b: "Más detalle, el mismo problema."
+    c: "Protege la confidencialidad."

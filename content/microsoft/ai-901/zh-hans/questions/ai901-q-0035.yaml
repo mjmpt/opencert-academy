@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: zh-hans
+scenario: "客户收到由 AI 起草、并经员工审核的信件。"
+question: "哪种做法支持透明度？"
+options:
+  - { id: a, text: "删除所有关于 AI 的说明" }
+  - { id: b, text: "告知客户信件由 AI 协助起草并经人工审核" }
+  - { id: c, text: "使用更大的模型" }
+  - { id: d, text: "禁用日志记录" }
+explanation:
+  correct: "披露有助于人们了解 AI 的使用方式。"
+  wrong:
+    a: "隐瞒了 AI 的使用。"
+    c: "无关。"
+    d: "会削弱问责制。"

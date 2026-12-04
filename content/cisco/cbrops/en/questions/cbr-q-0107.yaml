@@ -1,0 +1,31 @@
+id: cbr-q-0107
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company relies only on its perimeter firewall. An attacker who phished one user moves freely across the internal network."
+question: "Which strategy would have limited the damage?"
+options:
+  - { id: a, text: "A bigger perimeter firewall" }
+  - { id: b, text: "Removing logging to save cost" }
+  - { id: c, text: "Defense in depth: segmentation, EDR, MFA and monitoring inside the network" }
+  - { id: d, text: "Allowing all internal traffic" }
+answer: [c]
+explanation:
+  correct: "Defense in depth uses several independent layers so the failure of one does not expose everything."
+  wrong:
+    a: "Still one layer."
+    b: "Reduces visibility."
+    d: "The current problem."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defense_in_depth
+    title: "Defense-in-depth (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["defense-in-depth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

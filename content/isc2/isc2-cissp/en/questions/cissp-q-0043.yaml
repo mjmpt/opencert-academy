@@ -1,0 +1,31 @@
+id: cissp-q-0043
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Disk encryption keys should be released only if the boot chain has not been tampered with."
+question: "Which component provides this?"
+options:
+  - { id: a, text: "A RAID controller" }
+  - { id: b, text: "The Trusted Platform Module" }
+  - { id: c, text: "The host firewall" }
+  - { id: d, text: "A UPS" }
+answer: [b]
+explanation:
+  correct: "The TPM measures boot components and seals keys so they are released only in a known good state."
+  wrong:
+    a: "It manages disks, not keys."
+    c: "It filters traffic."
+    d: "It provides power."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/trusted_platform_module
+    title: "Trusted Platform Module (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["trusted platform module"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

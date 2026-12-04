@@ -1,0 +1,16 @@
+id: aplus-q-0069
+exam: aplus
+lang: ja
+scenario: "電源ボタンを押しても、PCのランプが点灯せずファンも回りません。"
+question: "最初に何を確認すべきですか。"
+options:
+  - { id: a, text: "コンセント、電源ケーブル、PSUスイッチ" }
+  - { id: b, text: "RAM" }
+  - { id: c, text: "グラフィックスドライバー" }
+  - { id: d, text: "CMOSバッテリー" }
+explanation:
+  correct: "まず電源周りとして、コンセント、ケーブル、スイッチ、次にPSUを確認します。"
+  wrong:
+    b: "ファンは回転するはずです。"
+    c: "PCが動作していません。"
+    d: "電源が入らない原因にはなりません。"

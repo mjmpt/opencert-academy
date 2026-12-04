@@ -1,0 +1,31 @@
+id: aplus-q-0051
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician smells burning from a desktop power supply."
+question: "What is the correct action?"
+options:
+  - { id: a, text: "Open the PSU and replace the capacitor" }
+  - { id: b, text: "Keep using it until it fails" }
+  - { id: c, text: "Power off, unplug and replace the PSU" }
+  - { id: d, text: "Add another fan" }
+answer: [c]
+explanation:
+  correct: "Failed PSUs are replaced, not repaired in the field."
+  wrong:
+    a: "Dangerous; capacitors hold charge."
+    b: "Fire risk."
+    d: "Does not fix a failing PSU."
+sources:
+  - url: https://www.usb.org/usb-charger-pd
+    title: "USB Charger (USB Power Delivery), USB-IF"
+    checked: 2026-11-24
+    expect: ["power delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

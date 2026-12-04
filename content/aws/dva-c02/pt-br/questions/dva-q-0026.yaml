@@ -1,0 +1,16 @@
+id: dva-q-0026
+exam: dva-c02
+lang: pt-br
+scenario: "Uma política de identidade permite s3:GetObject em um bucket, mas a política do bucket tem um Deny explícito para o mesmo principal."
+question: "Qual é o resultado de uma requisição GetObject?"
+options:
+  - { id: a, text: "Negada, porque um Deny explícito sobrepõe qualquer Allow" }
+  - { id: b, text: "Permitida, porque as políticas de identidade têm precedência" }
+  - { id: c, text: "Permitida somente pelo console" }
+  - { id: d, text: "Negada somente se o objeto estiver criptografado" }
+explanation:
+  correct: "Na avaliação de políticas do IAM, um Deny explícito em qualquer política aplicável sempre vence os Allow."
+  wrong:
+    b: "Nenhum tipo de política sobrepõe um Deny explícito."
+    c: "A avaliação é a mesma para todos os métodos de acesso."
+    d: "A criptografia não é o motivo aqui."

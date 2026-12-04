@@ -1,0 +1,16 @@
+id: az900-q-0119
+exam: az-900
+lang: zh-hans
+scenario: "管理员尝试将存储账户命名为 \"Finance-Data-2026\"。"
+question: "为什么此操作会失败？"
+options:
+  - { id: a, text: "名称必须以 \"st\" 开头" }
+  - { id: b, text: "名称必须长于 30 个字符" }
+  - { id: c, text: "名称只能包含大写字母" }
+  - { id: d, text: "名称只能包含小写字母和数字，长度在 3 到 24 个字符之间，且在整个 Azure 中必须唯一" }
+explanation:
+  correct: "存储账户名称长度为 3 到 24 个字符，只能包含小写字母和数字，并且在全局必须是唯一的。"
+  wrong:
+    a: "这是一种惯例，而不是规则。"
+    b: "最大长度为 24。"
+    c: "刚好相反。"

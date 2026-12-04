@@ -1,0 +1,16 @@
+id: cissp-q-0100
+exam: isc2-cissp
+lang: de
+scenario: "Patches wurden letzte Woche ausgerollt."
+question: "Wie bestätigen Sie, dass die Schwachstellen behoben sind?"
+options:
+  - { id: a, text: "Der Erfolgsmeldung des Deployment-Tools vertrauen" }
+  - { id: b, text: "Die Benutzer fragen" }
+  - { id: c, text: "Die Systeme erneut scannen" }
+  - { id: d, text: "Auf einen Vorfall warten" }
+explanation:
+  correct: "Eine Verifizierung durch erneutes Scannen bestätigt die Behebung."
+  wrong:
+    a: "Installationen können fehlschlagen oder nicht greifen."
+    b: "Benutzer können das nicht beurteilen."
+    d: "Dann ist es zu spät."

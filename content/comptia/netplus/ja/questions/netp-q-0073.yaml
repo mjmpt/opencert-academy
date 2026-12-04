@@ -1,0 +1,16 @@
+id: netp-q-0073
+exam: netplus
+lang: ja
+scenario: "プリンターが常に DHCP から同じ IP アドレスを取得するようにする必要があります。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "除外設定" }
+  - { id: b, text: "より短いリース時間" }
+  - { id: c, text: "プリンターの MAC アドレスに基づく予約" }
+  - { id: d, text: "2 つ目のスコープ" }
+explanation:
+  correct: "予約は、MAC アドレスなどのクライアント識別子に IP アドレスを紐付けます。"
+  wrong:
+    a: "プールからアドレスを除外します。"
+    b: "アドレスを固定しません。"
+    d: "不要です。"

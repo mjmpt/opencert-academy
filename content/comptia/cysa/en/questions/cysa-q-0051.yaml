@@ -1,0 +1,31 @@
+id: cysa-q-0051
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server shows outbound HTTPS connections to a new IP every 5 minutes, with identical packet sizes, at night."
+question: "Which indicator category is this?"
+options:
+  - { id: a, text: "Unexpected port" }
+  - { id: b, text: "Beaconing behavior" }
+  - { id: c, text: "Bandwidth exhaustion" }
+  - { id: d, text: "Unauthorized software install" }
+answer: [b]
+explanation:
+  correct: "Regular, uniform outbound connections are a beaconing indicator."
+  wrong:
+    a: "Port 443 is common."
+    c: "Volumes are small."
+    d: "Not shown by traffic alone."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0011/
+    title: "Command and Control, tactic TA0011 (MITRE ATT&CK)"
+    checked: 2026-11-24
+    expect: ["command and control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

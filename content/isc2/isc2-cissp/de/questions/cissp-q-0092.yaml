@@ -1,0 +1,16 @@
+id: cissp-q-0092
+exam: isc2-cissp
+lang: de
+scenario: "Ein Analyst mit der Sicherheitsfreigabe „Secret“ bittet darum, eine als „Secret“ eingestufte Datei zu einem Projekt zu lesen, an dem er nicht arbeitet."
+question: "Warum sollte der Zugriff verweigert werden?"
+options:
+  - { id: a, text: "Seine Sicherheitsfreigabe ist zu niedrig" }
+  - { id: b, text: "Ihm fehlt das Need to Know" }
+  - { id: c, text: "Die Datei ist nicht gekennzeichnet" }
+  - { id: d, text: "Die Funktionstrennung verbietet das Lesen" }
+explanation:
+  correct: "Eine Freigabe ist notwendig, aber nicht hinreichend; Need to Know beschränkt den Zugriff auf das, was die Aufgabe erfordert."
+  wrong:
+    a: "Die Freigabe passt."
+    c: "Sie ist gekennzeichnet."
+    d: "Nicht relevant."

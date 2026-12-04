@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: pt-br
+scenario: "Um sistema guarda um valor de tamanho fixo calculado a partir de cada senha, em vez da própria senha."
+question: "Que técnica é essa?"
+options:
+  - { id: a, text: "Criptografia simétrica" }
+  - { id: b, text: "Criptografia assimétrica" }
+  - { id: c, text: "Federação" }
+  - { id: d, text: "Hash" }
+explanation:
+  correct: "O hash produz um valor de mão única e tamanho fixo; as senhas são guardadas como hashes com salt."
+  wrong:
+    a: "A criptografia pode ser revertida com uma chave."
+    b: "Também é reversível com a chave privada."
+    c: "É uma confiança entre provedores de identidade."

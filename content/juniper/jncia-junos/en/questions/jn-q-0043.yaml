@@ -1,0 +1,31 @@
+id: jn-q-0043
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A test interface must be taken out of service. Its configuration should stay in the file but be ignored at commit, so it can be restored later with one command."
+question: "Which command fits?"
+options:
+  - { id: a, text: "delete interfaces ge-0/0/9" }
+  - { id: b, text: "set interfaces ge-0/0/9 disable" }
+  - { id: c, text: "deactivate interfaces ge-0/0/9" }
+  - { id: d, text: "rollback interfaces ge-0/0/9" }
+answer: [c]
+explanation:
+  correct: "deactivate marks the statement inactive so it is ignored at commit; activate restores it."
+  wrong:
+    a: "This removes the configuration completely."
+    b: "The configuration stays active; the port is only shut administratively."
+    d: "rollback applies to whole configurations, not one statement."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/cli-overview.html
+    title: "CLI overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["configuration mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

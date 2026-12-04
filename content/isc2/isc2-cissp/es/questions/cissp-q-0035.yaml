@@ -1,0 +1,16 @@
+id: cissp-q-0035
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa adopta una línea base de controles y elimina los controles de una red inalámbrica que no tiene."
+question: "¿Cómo se llama este paso?"
+options:
+  - { id: a, text: "Adaptación (tailoring)" }
+  - { id: b, text: "Delimitación del alcance (scoping)" }
+  - { id: c, text: "Endurecimiento" }
+  - { id: d, text: "Acreditación" }
+explanation:
+  correct: "La delimitación decide qué controles de la línea base se aplican; después, la adaptación ajusta los que quedan."
+  wrong:
+    a: "La adaptación ajusta los controles aplicables."
+    c: "Eso configura los sistemas."
+    d: "Eso es la aceptación formal del riesgo."

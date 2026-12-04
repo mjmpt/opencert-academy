@@ -1,0 +1,16 @@
+id: netp-q-0033
+exam: netplus
+lang: ja
+scenario: "ルータが、異なる送信元ポートを使用して 200 個の内部アドレスを 1 つのパブリックアドレスに変換しています。"
+question: "これは何と呼ばれますか。"
+options:
+  - { id: a, text: "スタティック NAT" }
+  - { id: b, text: "プールを使用したダイナミック NAT" }
+  - { id: c, text: "PAT (Port Address Translation、NAT オーバーロード)" }
+  - { id: d, text: "IPv6 SLAAC" }
+explanation:
+  correct: "PAT はポート番号を追跡することで、多数のプライベートアドレスを 1 つのパブリックアドレスにマッピングします。"
+  wrong:
+    a: "1 対 1 の変換です。"
+    b: "プールを用いた多対多の変換です。"
+    d: "アドレスの自動構成機能です。"

@@ -1,0 +1,16 @@
+id: az104-q-0050
+exam: az-104
+lang: de
+scenario: "Ein Unternehmen möchte ein regionales Failover seiner replizierten VMs proben, ohne die Produktion zu beeinträchtigen."
+question: "Was sollte es ausführen?"
+options:
+  - { id: a, text: "Ein vollständiges Failover" }
+  - { id: b, text: "Einen Sicherungsauftrag" }
+  - { id: c, text: "Ein Testfailover in Site Recovery in ein isoliertes Netzwerk" }
+  - { id: d, text: "Eine Größenänderung der VM" }
+explanation:
+  correct: "Ein Testfailover in Site Recovery startet Replikate in einem isolierten Netzwerk, ohne die Produktionsreplikation zu beeinträchtigen."
+  wrong:
+    a: "Beeinträchtigt die Produktion."
+    b: "Keine Failover-Probe."
+    d: "Ohne Bezug zum Thema."

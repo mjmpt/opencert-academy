@@ -1,0 +1,16 @@
+id: a85-q-0012
+exam: hpe6-a85
+lang: ja
+scenario: "802.1Xにおいて、アクセススイッチはどの役割を果たしますか。"
+question: "1つ選びなさい。"
+options:
+  - { id: a, text: "サプリカント" }
+  - { id: b, text: "認証サーバー" }
+  - { id: c, text: "オーセンティケーター" }
+  - { id: d, text: "証明書認証局" }
+explanation:
+  correct: "スイッチはオーセンティケーターです。サプリカントとRADIUSサーバーの間を中継します。"
+  wrong:
+    a: "それはクライアントです。"
+    b: "それはRADIUSサーバーです。"
+    d: "802.1Xの役割ではありません。"

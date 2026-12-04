@@ -1,0 +1,16 @@
+id: sc900-q-0017
+exam: sc-900
+lang: id
+scenario: "Seorang pengguna masuk dari Lisboa dan, 20 menit kemudian, dari Singapura."
+question: "Fitur manakah yang mendeteksi hal ini dan dapat mewajibkan MFA secara otomatis?"
+options:
+  - { id: a, text: "Microsoft Purview Audit" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Microsoft Entra ID Protection dengan kebijakan Conditional Access berbasis risiko" }
+explanation:
+  correct: "ID Protection mendeteksi risiko masuk seperti perjalananatipikal, dan kebijakan berbasis risiko dapat mewajibkan MFA atau memblokir."
+  wrong:
+    a: "Merekam aktivitas tetapi tidak menegakkan kebijakan masuk."
+    b: "Melacak tindakan kepatuhan."
+    c: "Pemfilteran jaringan."

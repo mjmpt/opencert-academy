@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: ja
+scenario: "チーム リーダーは、リソース グループ内のすべてのリソースを作成および管理できる必要がありますが、他のユーザーにアクセス権を付与できてはなりません。"
+question: "どの組み込みロールが適していますか。"
+options:
+  - { id: a, text: "所有者 (Owner)" }
+  - { id: b, text: "共同作成者 (Contributor)" }
+  - { id: c, text: "閲覧者 (Reader)" }
+  - { id: d, text: "ユーザー アクセス管理者 (User Access Administrator)" }
+explanation:
+  correct: "共同作成者 (Contributor) はすべてのリソースを管理できますが、ロールの割り当てはできません。"
+  wrong:
+    a: "所有者 (Owner) はロールの割り当ても可能です。"
+    c: "読み取り専用です。"
+    d: "アクセスの管理のみを行います。"

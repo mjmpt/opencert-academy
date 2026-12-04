@@ -1,0 +1,31 @@
+id: sp8-q-0011
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A group defaces a company's website with political slogans after the company announces a controversial project."
+question: "Which threat actor is most likely?"
+options:
+  - { id: a, text: "Organized crime" }
+  - { id: b, text: "Hacktivist" }
+  - { id: c, text: "Unintentional insider" }
+  - { id: d, text: "Competitor" }
+answer: [b]
+explanation:
+  correct: "Hacktivists attack to promote a cause, often by defacement or leaks."
+  wrong:
+    a: "Organized crime is driven by profit."
+    c: "That is an accidental mistake by staff."
+    d: "Competitors seek business advantage, not public slogans."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-22
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

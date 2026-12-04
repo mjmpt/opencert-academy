@@ -1,0 +1,16 @@
+id: clf-q-0055
+exam: clf-c02
+lang: zh-hans
+scenario: "一家网上商店在负载均衡器后方的两个可用区中各运行一台服务器。当其中一个可用区发生电力故障时，客户仍继续购物而毫无察觉。"
+question: "这种设计体现了哪项云优势？"
+options:
+  - { id: a, text: "弹性（Elasticity）" }
+  - { id: b, text: "规模经济（Economies of scale）" }
+  - { id: c, text: "高可用性（High availability）" }
+  - { id: d, text: "敏捷性（Agility）" }
+explanation:
+  correct: "在多个可用区中运行副本可在单个组件或可用区发生故障时保持工作负载持续运行，这就是高可用性。"
+  wrong:
+    a: "弹性是指容量随需求变化，而不是在故障中保持运行。"
+    b: "这指的是 AWS 较低的单价。"
+    d: "敏捷性是指从想法到运行实验的时间很短。"

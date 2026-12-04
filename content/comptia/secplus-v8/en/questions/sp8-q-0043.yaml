@@ -1,0 +1,31 @@
+id: sp8-q-0043
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Administrators should hold domain admin rights only for approved tasks, for two hours at a time."
+question: "Which approach is this?"
+options:
+  - { id: a, text: "Discretionary access" }
+  - { id: b, text: "Just-in-time privileged access" }
+  - { id: c, text: "Emergency access account" }
+  - { id: d, text: "Federation" }
+answer: [b]
+explanation:
+  correct: "Just-in-time access grants privileged rights only when needed and for a limited time, often with approval."
+  wrong:
+    a: "Owners do not grant temporary admin rights this way."
+    c: "That is for break-glass use."
+    d: "Federation shares identity between domains."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "SP 800-63-4, Digital Identity Guidelines (NIST)"
+    checked: 2026-11-22
+    expect: ["identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

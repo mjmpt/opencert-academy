@@ -1,0 +1,17 @@
+id: aif-q-0044
+exam: aif-c01
+lang: ar
+scenario: "تتلقى شركة تأمين نماذج مطالبات ممسوحة ضوئياً تحتوي على حقول مطبوعة ومكتوبة بخط اليد والجداول، وتريد قيم الحقول في قاعدة بيانات."
+question: "ما هي خدمة AWS المناسبة؟"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+answer: [d]
+explanation:
+  correct: "يستخرج Amazon Textract النصوص المطبوعة والمكتوبة بخط اليد والنماذج والجداول من المستندات الممسوحة ضوئياً."
+  wrong:
+    a: "يحلل Rekognition الصور والفيديو للأشياء والوجوه والمشاهد وليس حقول النماذج."
+    b: "يحلل Comprehend النص الموجود مسبقاً؛ فهو لا يقرأ المستندات الممسوحة ضوئياً."
+    c: "يحول Polly النص إلى كلام."

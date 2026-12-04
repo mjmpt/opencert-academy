@@ -1,0 +1,16 @@
+id: saa-q-0009
+exam: saa-c03
+lang: zh-hant
+scenario: "一個行動應用程式需要具備 MFA 的使用者註冊與登入功能，並支援使用社交身分識別提供者登入。"
+question: "哪一項服務最合適？"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito 使用者集區" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "單獨使用 AWS STS" }
+explanation:
+  correct: "Cognito 使用者集區提供客戶身分功能：註冊、登入、MFA，以及與社交和企業提供者的聯合身分。"
+  wrong:
+    a: "Identity Center 用於員工存取 AWS 帳戶與企業應用程式。"
+    c: "該服務提供 Active Directory。"
+    d: "STS 核發憑證，並不提供使用者目錄。"

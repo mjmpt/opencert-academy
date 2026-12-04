@@ -1,0 +1,31 @@
+id: ccna-q-0040
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer copied a new IOS XE image to flash and wants to confirm it is not corrupted before installing."
+question: "What should be done?"
+options:
+  - { id: a, text: "Run verify /md5 (or SHA) on the file and compare with the vendor's published hash" }
+  - { id: b, text: "Reload the router immediately" }
+  - { id: c, text: "Run show ip interface brief" }
+  - { id: d, text: "Copy the running configuration to startup" }
+answer: [a]
+explanation:
+  correct: "Hash verification proves the file matches what the vendor published."
+  wrong:
+    b: "Installing a corrupt image risks failure."
+    c: "Unrelated."
+    d: "Unrelated to image integrity."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture (IETF)"
+    checked: 2026-11-22
+    expect: ["SSH"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

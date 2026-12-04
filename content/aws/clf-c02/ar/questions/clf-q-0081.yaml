@@ -1,0 +1,17 @@
+id: clf-q-0081
+exam: clf-c02
+lang: ar
+scenario: "يجب أن تتأكد شركة من توفر 20 مثيلا من نوع محدد في منطقة توفر واحدة خلال حدث إطلاق يستمر يومين، ولا تريد التزاما لمدة عام."
+question: "أي خيار يناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Reserved Instance لمدة ثلاث سنوات" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+answer: [d]
+explanation:
+  correct: "تحجز On-Demand Capacity Reservations السعة في منطقة توفر محددة لأي مدة، وتفوتر بأسعار On-Demand، ويمكن إلغاؤها."
+  wrong:
+    a: "يمكن استرداد سعة Spot."
+    b: "يمثل ذلك التزاما طويل الأمد."
+    c: "تستخدم للتراخيص والعزل وليس لحجز سعة قصيرة الأمد."

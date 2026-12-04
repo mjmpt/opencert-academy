@@ -1,0 +1,16 @@
+id: az104-q-0035
+exam: az-104
+lang: zh-hans
+scenario: "App Service 上的 Web 应用每次发布都会导致短暂的服务中断。"
+question: "应使用什么方式实现无停机部署？"
+options:
+  - { id: a, text: "预发布部署槽和交换（swap）" }
+  - { id: b, text: "纵向扩展计划" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "每次发布都创建新的 App Service 计划" }
+explanation:
+  correct: "先部署到预发布槽，预热后再进行交换，即可实现零停机发布，并且便于回滚。"
+  wrong:
+    b: "增加容量并不能消除部署期间的停机时间。"
+    c: "资源锁用于阻止更改。"
+    d: "这没有必要。"

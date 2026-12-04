@@ -1,0 +1,16 @@
+id: ccsp-q-0144
+exam: isc2-ccsp
+lang: de
+scenario: "Ein ehemaliger Kunde bittet ein Unternehmen, alle personenbezogenen Daten über ihn zu löschen. Daten liegen in einem CRM, einem Marketing-SaaS-Tool und Backups."
+question: "Was erschwert die Erfüllung dieser Anfrage?"
+options:
+  - { id: a, text: "Nicht jedes System und jede Kopie zu kennen, die Daten der Person enthalten" }
+  - { id: b, text: "Die Anfrage ist nach keinem Gesetz gültig" }
+  - { id: c, text: "Cloud-Daten können nicht gelöscht werden" }
+  - { id: d, text: "Es zählen nur Papierakten" }
+explanation:
+  correct: "Anfragen zu Betroffenenrechten erfordern ein aktuelles Datenverzeichnis über alle SaaS-Tools und Kopien hinweg."
+  wrong:
+    b: "Löschrechte bestehen nach der DSGVO."
+    c: "Löschung ist über Anbieter-Tools und Prozesse möglich."
+    d: "Digitale Datensätze zählen ebenfalls."

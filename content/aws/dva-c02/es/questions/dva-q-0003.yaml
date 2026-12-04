@@ -1,0 +1,16 @@
+id: dva-q-0003
+exam: dva-c02
+lang: es
+scenario: "Un evento de pedido debe entregarse a tres servicios independientes: facturación, correo electrónico y analítica. Cada servicio necesita su propio comportamiento de reintentos."
+question: "¿Qué patrón encaja mejor?"
+options:
+  - { id: a, text: "Publicar en un tema de SNS con una cola de SQS suscrita por cada servicio" }
+  - { id: b, text: "Poner los tres servicios detrás de una única cola de SQS" }
+  - { id: c, text: "Llamar a los tres servicios en secuencia desde el productor" }
+  - { id: d, text: "Escribir el evento en un bucket de S3 y consultarlo periódicamente" }
+explanation:
+  correct: "El abanico de SNS a SQS da a cada consumidor su propia cola duradera, de modo que cada uno puede reintentar y escalar por su cuenta."
+  wrong:
+    b: "Cada mensaje lo consumiría solo uno de los servicios."
+    c: "Acopla el productor a todos los consumidores y a sus fallos."
+    d: "Consultar S3 es lento y añade trabajo a cada consumidor."

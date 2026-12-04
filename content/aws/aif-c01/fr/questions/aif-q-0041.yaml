@@ -1,0 +1,16 @@
+id: aif-q-0041
+exam: aif-c01
+lang: fr
+scenario: "Un modèle atteint une exactitude de 99 % sur ses données d'entraînement, mais seulement 71 % sur de nouvelles données qu'il n'a jamais vues."
+question: "Quel est le problème le plus probable ?"
+options:
+  - { id: a, text: "Surapprentissage (overfitting)" }
+  - { id: b, text: "Sous-apprentissage (underfitting)" }
+  - { id: c, text: "Dérive des données (data drift)" }
+  - { id: d, text: "Hallucination" }
+explanation:
+  correct: "Des performances élevées à l'entraînement accompagnées de performances nettement plus faibles sur des données inédites signifient que le modèle a mémorisé les données d'entraînement au lieu de généraliser : il s'agit de surapprentissage."
+  wrong:
+    b: "Un modèle en sous-apprentissage obtient également de faibles performances sur les données d'entraînement."
+    c: "La dérive survient après le déploiement lorsque les données de production changent ; cet écart apparaît ici au moment de l'évaluation."
+    d: "L'hallucination décrit des modèles génératifs produisant du contenu non étayé, et non un écart de classification."

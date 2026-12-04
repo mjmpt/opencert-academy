@@ -1,0 +1,16 @@
+id: cissp-q-0068
+exam: isc2-cissp
+lang: zh-hans
+scenario: "员工使用企业的身份提供方登录一款 SaaS 应用。"
+question: "由哪一方对用户进行身份验证？"
+options:
+  - { id: a, text: "SaaS 应用（依赖方）" }
+  - { id: b, text: "身份提供方" }
+  - { id: c, text: "用户的浏览器" }
+  - { id: d, text: "证书颁发机构" }
+explanation:
+  correct: "在联合身份认证中，身份提供方进行身份验证，并签发依赖方所接受的断言。"
+  wrong:
+    a: "依赖方信任该断言，但并不负责验证身份。"
+    c: "浏览器只负责传递消息。"
+    d: "证书颁发机构签发的是证书，而不是登录凭据。"

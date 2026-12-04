@@ -1,0 +1,17 @@
+id: sc900-q-0015
+exam: sc-900
+lang: ar
+scenario: "يمتلك خمسة أشخاص صلاحيات مسؤول عام دائم (Global Administrator). يريد فريق الأمان منهم تنشيط الدور فقط عند الحاجة، مع موافقة ومدة زمنية محدودة."
+question: "ما هي المقدرة المناسبة لذلك؟"
+options:
+  - { id: a, text: "إدارة الهويات المميزة في Microsoft Entra (Microsoft Entra Privileged Identity Management)" }
+  - { id: b, text: "مراجعات الوصول وحدها (Access reviews alone)" }
+  - { id: c, text: "إعادة تعيين كلمة المرور الذاتية" }
+  - { id: d, text: "مستكشف المحتوى (Content explorer)" }
+answer: [a]
+explanation:
+  correct: "توفّر PIM تنشيطاً للأدوار المميزة في الوقت المناسب (just-in-time)، ومرتبطاً بمدة زمنية وبموافقة مسبقة."
+  wrong:
+    b: "تراجع المراجعات الوصول بشكل دوري؛ ولا توفر تنشيطاً في الوقت المناسب."
+    c: "غير ذات صلة."
+    d: "أداة من أدوات Purview."

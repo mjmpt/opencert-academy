@@ -1,0 +1,16 @@
+id: az305-q-0001
+exam: az-305
+lang: es
+scenario: "Una empresa tiene 30 suscripciones. Seguridad quiere que los registros de inicio de sesión de las VM, del firewall y de Entra ID estén en un único lugar para consultas KQL y alertas, conservados durante un año."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Una cuenta de almacenamiento por suscripción" }
+  - { id: b, text: "Un workspace central de Log Analytics con configuraciones de diagnóstico y reglas de recopilación de datos que envíen a él" }
+  - { id: c, text: "Un event hub por recurso" }
+  - { id: d, text: "Solo métricas de Azure Monitor" }
+explanation:
+  correct: "Un workspace central de Log Analytics ofrece un único lugar para consultar y crear alertas con KQL, y la retención se puede definir por tabla."
+  wrong:
+    a: "El almacenamiento es barato, pero no se puede consultar con alertas KQL."
+    c: "Event Hubs transmite datos; no los almacena para consultas."
+    d: "Las métricas no contienen registros de logs."

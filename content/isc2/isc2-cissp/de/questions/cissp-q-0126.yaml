@@ -1,0 +1,16 @@
+id: cissp-q-0126
+exam: isc2-cissp
+lang: de
+scenario: "Eine Zahlungsplattform signiert jede Überweisungsanweisung mit dem privaten Schlüssel des Absenders, sodass der Absender später nicht behaupten kann, er habe sie nie gesendet."
+question: "Welche Sicherheitseigenschaft wird dadurch hauptsächlich gewährleistet?"
+options:
+  - { id: a, text: "Vertraulichkeit" }
+  - { id: b, text: "Nichtabstreitbarkeit (Nonrepudiation)" }
+  - { id: c, text: "Verfügbarkeit" }
+  - { id: d, text: "Anonymität" }
+explanation:
+  correct: "Eine digitale Signatur mit einem privaten Schlüssel, den nur der Absender besitzt, liefert einen Herkunftsnachweis, den der Absender nicht glaubhaft abstreiten kann."
+  wrong:
+    a: "Signieren verbirgt den Inhalt nicht."
+    c: "Steht in keinem Zusammenhang mit Signaturen."
+    d: "Das Gegenteil: Der Absender wird an die Nachricht gebunden."

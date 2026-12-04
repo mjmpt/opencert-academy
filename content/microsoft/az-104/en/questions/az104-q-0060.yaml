@@ -1,0 +1,31 @@
+id: az104-q-0060
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator must prove that VMs can run in the secondary region without affecting production."
+question: "Which Site Recovery action fits?"
+options:
+  - { id: a, text: "Planned failover" }
+  - { id: b, text: "Test failover to an isolated virtual network" }
+  - { id: c, text: "Reprotect" }
+  - { id: d, text: "Commit" }
+answer: [b]
+explanation:
+  correct: "Test failover creates VMs from a recovery point in an isolated network."
+  wrong:
+    a: "Moves production."
+    c: "Starts reverse replication."
+    d: "Finalizes a failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-failover-failback
+    title: "Fail over and reprotect Azure VMs (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

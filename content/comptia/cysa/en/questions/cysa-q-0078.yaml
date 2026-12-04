@@ -1,0 +1,31 @@
+id: cysa-q-0078
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical vulnerability cannot be patched for 60 days because the vendor fix is not ready."
+question: "What should be done meanwhile?"
+options:
+  - { id: a, text: "Nothing until the patch arrives" }
+  - { id: b, text: "Apply compensating controls such as WAF rules, segmentation and extra monitoring" }
+  - { id: c, text: "Delete the vulnerability record" }
+  - { id: d, text: "Lower the CVSS score" }
+answer: [b]
+explanation:
+  correct: "Compensating controls reduce risk until a fix is available."
+  wrong:
+    a: "Leaves risk open."
+    c: "Hides risk."
+    d: "Not allowed."
+sources:
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-11-24
+    expect: ["common vulnerability scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

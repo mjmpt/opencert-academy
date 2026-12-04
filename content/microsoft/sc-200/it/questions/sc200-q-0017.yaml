@@ -1,0 +1,16 @@
+id: sc200-q-0017
+exam: sc-200
+lang: it
+scenario: "2.000 workstation non possono avere un agent installato, ma l'azienda usa già Group Policy e gli eventi di sicurezza devono arrivare a Sentinel."
+question: "Cosa dovrebbe pianificare il team?"
+options:
+  - { id: a, text: "Installare comunque AMA su ogni workstation" }
+  - { id: b, text: "Usare Syslog via AMA" }
+  - { id: c, text: "Interrogare le workstation da un notebook" }
+  - { id: d, text: "Windows Event Forwarding verso server collector che eseguono AMA" }
+explanation:
+  correct: "WEF inoltra gli eventi da molti client ai collector tramite le subscription; AMA sui collector invia gli eventi inoltrati a Sentinel."
+  wrong:
+    a: "Non consentito in questo scenario."
+    b: "Windows non invia nativamente il syslog."
+    c: "Non è un metodo di raccolta."

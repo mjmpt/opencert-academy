@@ -1,0 +1,31 @@
+id: cissp-q-0044
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payment processor must generate and use thousands of keys per second, and keys must never exist in plain text outside protected hardware."
+question: "What should it use?"
+options:
+  - { id: a, text: "Keys stored in a configuration file" }
+  - { id: b, text: "A TPM in each server only" }
+  - { id: c, text: "A password manager" }
+  - { id: d, text: "Hardware security modules" }
+answer: [d]
+explanation:
+  correct: "HSMs generate, store and use keys inside tamper-resistant hardware at high volume."
+  wrong:
+    a: "Exposed in plain text."
+    b: "TPMs are not built for high-volume shared key operations."
+    c: "Not designed for cryptographic operations at scale."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/trusted_computing_base
+    title: "Trusted computing base (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["trusted computing base"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0151
+exam: isc2-cissp
+lang: es
+scenario: "El sistema de extinción de incendios de una sala de servidores debe proteger los equipos y evitar daños por agua. La sala tiene personal solo de forma ocasional."
+question: "¿Qué opción se prefiere normalmente?"
+options:
+  - { id: a, text: "Rociadores de tubería húmeda" }
+  - { id: b, text: "Halón" }
+  - { id: c, text: "Un sistema de gas agente limpio, con alarmas y tiempo de evacuación para el personal" }
+  - { id: d, text: "Solo extintores portátiles de clase A" }
+explanation:
+  correct: "Los sistemas de agente limpio extinguen el fuego sin dejar residuos de agua. Las alarmas previas a la descarga permiten al personal salir primero."
+  wrong:
+    a: "Daño por agua en los equipos."
+    b: "Está prohibido en nuevos sistemas en la mayoría de lugares."
+    d: "No basta para la sala."

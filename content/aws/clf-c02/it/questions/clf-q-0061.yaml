@@ -1,0 +1,16 @@
+id: clf-q-0061
+exam: clf-c02
+lang: it
+scenario: "Un formatore spiega dei controlli in cui una parte è gestita da AWS e un'altra parte dal cliente."
+question: "Quale controllo è un esempio di controllo condiviso?"
+options:
+  - { id: a, text: "Sicurezza fisica del data center" }
+  - { id: b, text: "Gestione delle patch" }
+  - { id: c, text: "Classificazione dei dati del cliente" }
+  - { id: d, text: "Distruzione dei dischi guasti" }
+explanation:
+  correct: "Nella gestione delle patch AWS applica le patch all'infrastruttura, mentre il cliente applica le patch ai propri sistemi operativi guest e alle applicazioni."
+  wrong:
+    a: "È una responsabilità interamente di AWS."
+    c: "È una responsabilità interamente del cliente."
+    d: "Fa parte della responsabilità di AWS sull'infrastruttura."

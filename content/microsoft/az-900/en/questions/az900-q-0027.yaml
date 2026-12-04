@@ -1,0 +1,41 @@
+id: az900-q-0027
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  An outside auditing firm needs access to one SharePoint site for three months.
+  The auditors want to sign in with their own company accounts instead of new
+  accounts created for them.
+question: >
+  Which capability supports this?
+options:
+  - { id: a, text: "Microsoft Entra B2B collaboration (External ID)" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure role-based access control on the subscription" }
+  - { id: d, text: "A site-to-site VPN" }
+answer: [a]
+explanation:
+  correct: >
+    B2B collaboration lets external users sign in with their own identities and
+    appear as guests in your directory, with access you control and can remove.
+  wrong:
+    b: Domain Services provides managed domain join, LDAP and Kerberos. It is not for inviting external users.
+    c: RBAC on a subscription controls management of Azure resources, not access to a SharePoint site, and it does not solve sign-in with outside accounts.
+    d: A VPN connects networks. It does nothing about the auditors' identities.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
+    title: "Describe Azure identity, access, and security (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["external identities"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

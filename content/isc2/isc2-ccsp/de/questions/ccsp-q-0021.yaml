@@ -1,0 +1,16 @@
+id: ccsp-q-0021
+exam: isc2-ccsp
+lang: de
+scenario: "Ransomware-Akteure löschen häufig Backups mithilfe gestohlener Administratorzugangsdaten."
+question: "Welches Design schützt die Wiederherstellungsfähigkeit am besten?"
+options:
+  - { id: a, text: "Backups im selben Konto mit denselben Administratoren" }
+  - { id: b, text: "Unveränderliche Backups in einem separaten Konto mit anderen Administratoren" }
+  - { id: c, text: "Häufigere Snapshots im selben Projekt" }
+  - { id: d, text: "Backups auf dem Produktionsserver" }
+explanation:
+  correct: "Trennung und Unveränderlichkeit halten Backups auch nach einer Kontokompromittierung verfügbar."
+  wrong:
+    a: "Werden zusammen mit der Produktion gelöscht."
+    c: "Gleiche Gefährdung."
+    d: "Werden gemeinsam verschlüsselt."

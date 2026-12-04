@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: de
+scenario: "Ein Klassifizierungs-Prompt liefert inkonsistente Kategorien für Support-E-Mails."
+question: "Welche Verbesserung des Prompts hilft am wahrscheinlichsten?"
+options:
+  - { id: a, text: "Die Temperature erhöhen" }
+  - { id: b, text: "Die Anweisung zum Ausgabeformat entfernen" }
+  - { id: c, text: "Die Anweisung auf ein einziges Wort kürzen" }
+  - { id: d, text: "Einige beschriftete Beispiel-E-Mails und ein verbindliches Ausgabeformat hinzufügen" }
+explanation:
+  correct: "Few-Shot-Beispiele und ein klares Format zeigen dem Modell genau, was erwartet wird."
+  wrong:
+    a: "Erhöht die Variation."
+    b: "Macht die Ausgaben weniger konsistent."
+    c: "Bietet weniger Orientierung."

@@ -1,0 +1,31 @@
+id: saa-q-0063
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An Auto Scaling group should keep average CPU near 50 percent."
+question: "Which scaling policy fits?"
+options:
+  - { id: a, text: "Scheduled scaling" }
+  - { id: b, text: "Target tracking scaling" }
+  - { id: c, text: "Manual scaling" }
+  - { id: d, text: "Step scaling only with no alarms" }
+answer: [b]
+explanation:
+  correct: "Target tracking adjusts capacity to hold a metric at a target value."
+  wrong:
+    a: "Time-based."
+    c: "Not automatic."
+    d: "Needs alarms."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+    title: "Target tracking scaling policies (EC2 Auto Scaling)"
+    checked: 2026-11-24
+    expect: ["target tracking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

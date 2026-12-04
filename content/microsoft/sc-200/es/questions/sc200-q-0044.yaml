@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: es
+scenario: "Una investigación automatizada en un dispositivo muestra un archivo sospechoso como evidencia con un veredicto de \"suspicious\" y una acción pendiente."
+question: "¿Dónde aprueba o rechaza el analista la remediación?"
+options:
+  - { id: a, text: "En la Directiva de grupo del dispositivo" }
+  - { id: b, text: "En el Action center" }
+  - { id: c, text: "En Purview Audit" }
+  - { id: d, text: "En la galería de libros de trabajo" }
+explanation:
+  correct: "Las acciones de remediación pendientes de las investigaciones automatizadas se aprueban o rechazan en el Action center."
+  wrong:
+    a: "No tiene relación."
+    c: "Es una búsqueda de actividad."
+    d: "Son visualizaciones."

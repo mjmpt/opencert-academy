@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: es
+scenario: "La dirección pregunta qué técnicas de adversario cubren actualmente las reglas de Sentinel y dónde están los huecos."
+question: "¿Qué debe usar el analista?"
+options:
+  - { id: a, text: "Solo la vista de coste de la optimización del SOC" }
+  - { id: b, text: "La vista de cobertura de MITRE ATT&CK en Sentinel" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "Solo la galería de libros de trabajo" }
+explanation:
+  correct: "La página de MITRE ATT&CK en Sentinel asigna las reglas activas y disponibles a tácticas y técnicas, y muestra los huecos."
+  wrong:
+    a: "Se centra en el valor de los datos."
+    c: "Es una búsqueda de actividad de Microsoft 365."
+    d: "No es la matriz de cobertura."

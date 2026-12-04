@@ -1,0 +1,21 @@
+id: clf-q-0024
+exam: clf-c02
+lang: es
+scenario: >
+  Un equipo reconstruye la misma red, balanceador y base de datos para cada cliente nuevo y
+  quiere que cada construcción sea idéntica y revisable como código.
+question: >
+  ¿Qué enfoque encaja mejor?
+options:
+  - { id: a, text: "Crear los recursos a mano en la AWS Management Console cada vez" }
+  - { id: b, text: "Describir los recursos en una plantilla de AWS CloudFormation y desplegar una stack por cliente" }
+  - { id: c, text: "Copiar capturas de pantalla de la consola en un runbook" }
+  - { id: d, text: "Crear una AMI de una instancia EC2 y compartirla" }
+explanation:
+  correct: >
+    CloudFormation es infraestructura como código. Una plantilla construye stacks idénticas, y
+    la plantilla puede revisarse y versionarse como cualquier código.
+  wrong:
+    a: "El trabajo manual en la consola es lento y produce diferencias entre construcciones."
+    c: "Un runbook sigue dependiendo de pasos manuales."
+    d: "Una AMI captura un servidor, no la red, el balanceador y la base de datos."

@@ -1,0 +1,16 @@
+id: cissp-q-0014
+exam: isc2-cissp
+lang: de
+scenario: "Eine BIA ergibt, dass die Auftragsabwicklung nach 8 Stunden Ausfall erheblichen Schaden verursacht."
+question: "Wie hoch muss das Recovery Time Objective (RTO) sein?"
+options:
+  - { id: a, text: "Genau 8 Stunden" }
+  - { id: b, text: "Mehr als 8 Stunden" }
+  - { id: c, text: "Weniger als 8 Stunden" }
+  - { id: d, text: "Unabhängig von den 8 Stunden" }
+explanation:
+  correct: "Die 8 Stunden sind die maximal tolerierbare Ausfallzeit (MTD). Das RTO muss kürzer sein, damit die Wiederherstellung vor dem unzumutbaren Schaden abgeschlossen ist."
+  wrong:
+    a: "Das RTO muss einen Puffer unterhalb der maximal tolerierbaren Ausfallzeit lassen."
+    b: "Das überschreitet die tolerierbare Ausfallzeit."
+    d: "Das RTO wird aus der MTD abgeleitet."

@@ -1,0 +1,31 @@
+id: dva-q-0006
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team routes events from several SaaS and AWS sources to targets based on event content, and wants to replay last week's events after fixing a bug."
+question: "Which feature should they use?"
+options:
+  - { id: a, text: "Amazon EventBridge rules with an event archive and replay" }
+  - { id: b, text: "Amazon SQS dead-letter queues" }
+  - { id: c, text: "SNS message filtering" }
+  - { id: d, text: "CloudWatch Logs subscriptions" }
+answer: [a]
+explanation:
+  correct: "EventBridge rules match event patterns and route to targets, and archives keep events so you can replay them."
+  wrong:
+    b: "DLQs hold failed messages, not a replayable history of all events."
+    c: "Filters deliveries but keeps no history to replay."
+    d: "Streams logs, not routed application events."
+sources:
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html
+    title: "Archiving and replaying events (EventBridge)"
+    checked: 2026-11-24
+    expect: ["archive", "replay"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

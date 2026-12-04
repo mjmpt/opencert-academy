@@ -1,0 +1,16 @@
+id: clf-q-0068
+exam: clf-c02
+lang: ja
+scenario: "借り物のノートPCを使用している管理者が、ソフトウェアをインストールできない状況で、今すぐいくつかAWS CLIコマンドを実行する必要があります。"
+question: "どの選択肢が適していますか。"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "AWS CloudFormation変更セット" }
+  - { id: d, text: "AWS SDK" }
+explanation:
+  correct: "AWS CloudShellはブラウザベースのシェルであり、AWS CLIが最初から利用可能で、コンソールユーザーとしてサインインされた状態で実行できます。"
+  wrong:
+    a: "AWS Direct Connectはネットワーク接続サービスであり、コマンドライン環境ではありません。"
+    c: "変更セットはスタック更新の内容をプレビューするための機能です。"
+    d: "AWS SDKはアプリケーションコード用のライブラリです。"

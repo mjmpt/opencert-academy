@@ -1,0 +1,17 @@
+id: clf-q-0071
+exam: clf-c02
+lang: ar
+scenario: "يجب أن تضيف طبقة الويب مثيلات عند ارتفاع استخدام المعالج، وتزيلها عند انخفاض الحمل، وتستبدل أي مثيل يفشل في فحص السلامة."
+question: "أي خدمة توفر هذه الإمكانية؟"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+answer: [d]
+explanation:
+  correct: "تحافظ مجموعة Auto Scaling على عدد محدد من المثيلات السليمة وتقوم بتوسيعها وتقليصها وفقا للسياسات."
+  wrong:
+    a: "توزع ELB حركة المرور ولا تضيف المثيلات أو تستبدلها."
+    b: "تشغل Lambda الدوال وليس أساطيل EC2."
+    c: "تقدم Lightsail حزما بسيطة وثابتة."

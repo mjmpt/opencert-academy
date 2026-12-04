@@ -1,0 +1,23 @@
+id: az900-q-0025
+exam: az-900
+lang: es
+scenario: >
+  Las VM de una red virtual deben llegar a una base de datos de Azure SQL. Seguridad
+  exige que el tráfico nunca use una dirección IP pública y que se pueda desactivar
+  el acceso público a la base de datos.
+question: >
+  ¿Qué debe añadir el equipo?
+options:
+  - { id: a, text: "Un punto de conexión privado para la base de datos en la red virtual" }
+  - { id: b, text: "Una dirección IP pública en cada VM" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Una segunda red virtual con peering" }
+explanation:
+  correct: >
+    Un punto de conexión privado da a la base de datos una dirección IP privada
+    dentro de la VNet mediante Azure Private Link. El tráfico se queda en la red de
+    Microsoft y se puede desactivar el acceso público.
+  wrong:
+    b: "Las IP públicas en las VM añadirían exposición a internet, lo contrario del requisito."
+    c: "Azure DNS aloja zonas DNS; no crea un camino privado hasta la base de datos."
+    d: "El peering conecta dos redes virtuales. No da una dirección privada a una base de datos PaaS."

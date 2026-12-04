@@ -1,0 +1,16 @@
+id: aif-q-0004
+exam: aif-c01
+lang: pt-br
+scenario: "Uma distribuidora de energia precisa calcular multas por atraso exatamente como diz uma fórmula do contrato com o cliente."
+question: "Qual é a melhor abordagem?"
+options:
+  - { id: a, text: "Treinar um modelo de regressão com multas antigas" }
+  - { id: b, text: "Implementar a fórmula em código comum" }
+  - { id: c, text: "Usar um modelo de fundação para calcular a multa" }
+  - { id: d, text: "Usar agrupamento para separar os clientes antes" }
+explanation:
+  correct: "A IA não é adequada quando se exige um resultado específico baseado em regra. Código determinístico é mais barato e exato."
+  wrong:
+    a: "Uma regra exata e conhecida não precisa de previsão."
+    c: "Um FM pode errar e não é determinístico."
+    d: "O agrupamento não calcula uma multa definida."

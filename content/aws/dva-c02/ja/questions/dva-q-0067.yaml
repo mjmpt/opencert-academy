@@ -1,0 +1,16 @@
+id: dva-q-0067
+exam: dva-c02
+lang: ja
+scenario: "オンコール担当の開発者は、過去1時間の Lambda 関数の最も遅い呼び出しを、5分ごとのビンでまとめて確認する必要があります。"
+question: "どのツールとクエリが適していますか？"
+options:
+  - { id: a, text: "CloudTrail のイベント履歴" }
+  - { id: b, text: "CloudWatch Logs Insights で stats max(@duration) by bin(5m) を実行する" }
+  - { id: c, text: "ログバケットに対する S3 Select" }
+  - { id: d, text: "AWS Config ルール" }
+explanation:
+  correct: "Logs Insights は、@duration などの Lambda の REPORT フィールドを読み取り、stats と bin で集計できます。"
+  wrong:
+    a: "リソースに対する API 呼び出しを記録するもので、呼び出しの所要時間は記録しません。"
+    c: "Lambda のログは既定で CloudWatch Logs に送られます。"
+    d: "リソースの設定を評価するものです。"

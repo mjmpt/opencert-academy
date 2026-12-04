@@ -1,0 +1,31 @@
+id: cysa-q-0029
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy lab system cannot be patched. The team places it on its own VLAN with firewall rules that allow only two admin workstations to reach it."
+question: "What type of control is the isolation?"
+options:
+  - { id: a, text: "Deterrent" }
+  - { id: b, text: "Compensating" }
+  - { id: c, text: "Corrective" }
+  - { id: d, text: "Managerial" }
+answer: [b]
+explanation:
+  correct: "When the normal control (patching) is not possible, an alternative that reduces the same risk is a compensating control. Isolation is also preventive and technical."
+  wrong:
+    a: "Deterrents discourage; this blocks access."
+    c: "Corrective controls fix after an event."
+    d: "This is a technical control."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/compensating_controls
+    title: "Compensating controls (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["compensating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

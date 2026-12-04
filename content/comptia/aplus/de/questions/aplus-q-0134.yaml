@@ -1,0 +1,16 @@
+id: aplus-q-0134
+exam: aplus
+lang: de
+scenario: "Ein USB-Stick, der an einen PC angeschlossen wird, startet automatisch ein Programm."
+question: "Welche Einstellung verhindert dies?"
+options:
+  - { id: a, text: "Automatische Wiedergabe (AutoPlay/AutoRun) für Wechselmedien deaktivieren" }
+  - { id: b, text: "Schnellstart aktivieren" }
+  - { id: c, text: "Nachtmodus einschalten" }
+  - { id: d, text: "SMB 1.0 aktivieren" }
+explanation:
+  correct: "Das Deaktivieren von AutoPlay verhindert, dass Medien Inhalte automatisch starten."
+  wrong:
+    b: "Unzusammenhängend."
+    c: "Unzusammenhängend."
+    d: "Unzusammenhängend und unsicher."

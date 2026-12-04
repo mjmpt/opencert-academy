@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: zh-hant
+scenario: "一個以 userId 作為分割金鑰的 Cosmos DB 容器出現熱點分割區，因為少數企業使用者產生了大部分寫入。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "使用強一致性" }
+  - { id: b, text: "只新增更多區域" }
+  - { id: c, text: "改用 Queue Storage" }
+  - { id: d, text: "選擇基數較高的分割金鑰，例如階層式金鑰或合成金鑰" }
+explanation:
+  correct: "要平均分散負載，分割金鑰需要有大量不同的值，並且存取模式要平衡。"
+  wrong:
+    a: "它無法分散負載。"
+    b: "它無法解決熱點金鑰的問題。"
+    c: "那是不同的服務。"

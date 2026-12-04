@@ -1,0 +1,16 @@
+id: az900-q-0123
+exam: az-900
+lang: fr
+scenario: "Une entreprise doit déplacer 70 To vers Azure depuis un site disposant d'une liaison Internet lente."
+question: "Quelle est la meilleure option ?"
+options:
+  - { id: a, text: "AzCopy sur la liaison existante" }
+  - { id: b, text: "Téléchargements via Storage Explorer" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Data Box expédie un appareil physique pour déplacer de grands volumes de données hors ligne."
+  wrong:
+    a: "Plusieurs semaines ou plus."
+    b: "Même liaison, plus lente."
+    c: "Utilise toujours le réseau."

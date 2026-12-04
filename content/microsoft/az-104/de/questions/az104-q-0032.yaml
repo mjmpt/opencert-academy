@@ -1,0 +1,16 @@
+id: az104-q-0032
+exam: az-104
+lang: de
+scenario: "Ein Berichtsjob läuft jede Nacht 20 Minuten lang in einem Container und benötigt weder Orchestrierung noch Autoskalierung."
+question: "Welcher Dienst ist am einfachsten?"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure App Service-Plan" }
+  - { id: d, text: "Azure Container Instances" }
+explanation:
+  correct: "Container Instances führt Container bei Bedarf ohne Serververwaltung aus und wird sekundengenau abgerechnet."
+  wrong:
+    a: "Erfordert die Verwaltung eines Clusters."
+    b: "Erfordert die Verwaltung von VMs."
+    c: "Für Web-Apps vorgesehen."

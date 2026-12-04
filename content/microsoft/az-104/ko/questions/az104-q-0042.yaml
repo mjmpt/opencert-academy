@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: ko
+scenario: "앱은 VNet의 프라이빗 IP를 통해 Azure SQL 데이터베이스에 접근해야 하며, 데이터베이스의 공용 엔드포인트는 비활성화되어야 합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "서비스 엔드포인트" }
+  - { id: b, text: "VNet 피어링" }
+  - { id: c, text: "프라이빗 DNS 영역이 있는 프라이빗 엔드포인트" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "프라이빗 엔드포인트는 서비스에 VNet 안의 프라이빗 IP를 제공하며, 프라이빗 DNS는 이름이 그 IP로 확인되게 합니다."
+  wrong:
+    a: "트래픽은 백본을 사용하지만, 서비스는 여전히 공용 엔드포인트를 유지합니다."
+    b: "VNet을 연결하며, PaaS 서비스를 연결하지 않습니다."
+    d: "원격 VM 액세스를 위한 기능입니다."

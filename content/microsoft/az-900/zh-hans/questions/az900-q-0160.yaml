@@ -1,0 +1,16 @@
+id: az900-q-0160
+exam: az-900
+lang: zh-hans
+scenario: "团队希望获得关于可靠性、安全性、性能、成本和卓越运营的个性化建议。"
+question: "哪项服务可以提供这些建议？"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Advisor 在五个类别中提供建议。"
+  wrong:
+    a: "针对平台问题。"
+    b: "用于规则。"
+    d: "用于数据治理。"

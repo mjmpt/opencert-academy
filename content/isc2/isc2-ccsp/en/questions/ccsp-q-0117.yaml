@@ -1,0 +1,31 @@
+id: ccsp-q-0117
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several microservices expose APIs to mobile clients. Each team implements authentication and rate limits differently."
+question: "Which component centralizes these controls?"
+options:
+  - { id: a, text: "A DNS server" }
+  - { id: b, text: "A message queue" }
+  - { id: c, text: "An object store" }
+  - { id: d, text: "An API gateway" }
+answer: [d]
+explanation:
+  correct: "API gateways enforce authentication, throttling and logging consistently in front of services."
+  wrong:
+    a: "Resolves names."
+    b: "Moves messages between services."
+    c: "Stores data."
+sources:
+  - url: https://owasp.org/API-Security/
+    title: "OWASP API Security Project"
+    checked: 2026-11-24
+    expect: ["api security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

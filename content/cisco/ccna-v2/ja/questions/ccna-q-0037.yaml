@@ -1,0 +1,16 @@
+id: ccna-q-0037
+exam: ccna-v2
+lang: ja
+scenario: "ある会社が、ルータにログインするエンジニアに対して、コマンドごとの認可と課金を求めており、パケットの本体全体を暗号化したいと考えています。"
+question: "どのプロトコルが適していますか。"
+options:
+  - { id: a, text: "RADIUS" }
+  - { id: b, text: "TACACS+" }
+  - { id: c, text: "SNMPv2c" }
+  - { id: d, text: "UDP 上の LDAP" }
+explanation:
+  correct: "TACACS+ は TCP 49 を使い、パケット全体を暗号化し、認証、認可、課金を分けます。機器の管理に最適です。"
+  wrong:
+    a: "RADIUS はパスワードだけを暗号化し、認証と認可を組み合わせます。"
+    c: "これは AAA のプロトコルではありません。"
+    d: "機器管理の AAA に対する標準的な選択ではありません。"

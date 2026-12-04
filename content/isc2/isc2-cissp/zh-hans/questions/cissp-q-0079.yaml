@@ -1,0 +1,16 @@
+id: cissp-q-0079
+exam: isc2-cissp
+lang: zh-hans
+scenario: "首席信息安全官跟踪“存在严重未修补缺陷的面向互联网系统数量”，并在该数量上升时进行汇报。"
+question: "这属于哪一类指标？"
+options:
+  - { id: a, text: "关键风险指标（KRI）" }
+  - { id: b, text: "服务水平协议（SLA）" }
+  - { id: c, text: "恢复点目标（RPO）" }
+  - { id: d, text: "年化发生率（ARO）" }
+explanation:
+  correct: "KRI 用于预警风险正在上升；KPI 用于衡量流程的执行效果。"
+  wrong:
+    b: "这是合同条款。"
+    c: "这是数据丢失的目标值。"
+    d: "这是风险分析的输入项。"

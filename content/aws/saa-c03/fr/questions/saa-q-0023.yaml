@@ -1,0 +1,16 @@
+id: saa-q-0023
+exam: saa-c03
+lang: fr
+scenario: "Cinquante nœuds de rendu Linux répartis sur deux zones de disponibilité doivent lire et écrire simultanément les mêmes fichiers de projet."
+question: "Quel stockage convient ?"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "Un volume EBS gp3 rattaché à tous les nœuds" }
+  - { id: c, text: "Des volumes de stockage d'instance" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+explanation:
+  correct: "EFS est un système de fichiers NFS géré que de nombreuses instances Linux réparties sur plusieurs zones de disponibilité peuvent monter simultanément."
+  wrong:
+    b: "Les volumes EBS se rattachent à des instances d'une seule zone de disponibilité ; le rattachement multiple est limité."
+    c: "Local et temporaire."
+    d: "Il utilise SMB pour les clients Windows."

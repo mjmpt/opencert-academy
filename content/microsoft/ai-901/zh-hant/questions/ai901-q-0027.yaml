@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: zh-hant
+scenario: "倉儲應用程式必須讀取箱子上印刷與手寫的標籤。"
+question: "哪一項 Azure Vision 功能適合？"
+options:
+  - { id: a, text: "OCR（Read）" }
+  - { id: b, text: "影像說明文字" }
+  - { id: c, text: "人臉偵測" }
+  - { id: d, text: "文字轉語音" }
+explanation:
+  correct: "OCR 可以從圖片中擷取印刷與手寫文字。"
+  wrong:
+    b: "影像說明文字會描述場景，而非精確的文字內容。"
+    c: "人臉偵測會找出人臉。"
+    d: "文字轉語音會產生音訊。"

@@ -1,0 +1,16 @@
+id: aif-q-0020
+exam: aif-c01
+lang: fr
+scenario: "Une équipe doit stocker des embeddings pour une application RAG et utilise déjà Aurora PostgreSQL."
+question: "Quelle option lui permet de conserver les vecteurs dans sa base de données existante ?"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Aurora PostgreSQL avec l'extension pgvector" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: "Aurora PostgreSQL prend en charge le stockage de vecteurs et la recherche de similarité avec pgvector, et peut servir de magasin de vecteurs."
+  wrong:
+    a: "Polly est un service de synthèse vocale."
+    c: "CloudTrail journalise les appels d'API."
+    d: "Translate traduit des langues."

@@ -1,0 +1,31 @@
+id: cc-q-0092
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each quarter, managers confirm whether each team member still needs their system access."
+question: "What is this process?"
+options:
+  - { id: a, text: "Identity proofing" }
+  - { id: b, text: "Access review (recertification)" }
+  - { id: c, text: "Penetration testing" }
+  - { id: d, text: "Patch management" }
+answer: [b]
+explanation:
+  correct: "Periodic access reviews catch access that is no longer needed."
+  wrong:
+    a: "At joining."
+    c: "Attack simulation."
+    d: "Updates."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "SP 800-63-4, Digital Identity Guidelines (NIST)"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

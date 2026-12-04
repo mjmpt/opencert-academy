@@ -1,0 +1,16 @@
+id: cdl-q-0052
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um escritório de advocacia guarda arquivos de processos encerrados por sete anos. Arquivos com mais de três anos quase nunca são lidos."
+question: "Qual classe do Cloud Storage tem o menor preço de armazenamento para esses arquivos antigos?"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Coldline" }
+  - { id: d, text: "Archive" }
+explanation:
+  correct: "O Archive tem o menor preço de armazenamento e duração mínima de 365 dias, para dados lidos menos de uma vez por ano."
+  wrong:
+    a: "O maior preço de armazenamento, para acesso frequente."
+    b: "Para dados lidos cerca de uma vez por mês."
+    c: "Para dados lidos cerca de uma vez por trimestre; ainda custa mais para armazenar que o Archive."

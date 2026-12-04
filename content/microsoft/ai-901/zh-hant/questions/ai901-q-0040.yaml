@@ -1,0 +1,16 @@
+id: ai901-q-0040
+exam: ai-901
+lang: zh-hant
+scenario: "客戶資料只能在歐盟境內處理，但應用程式需要良好的容量。"
+question: "哪一種部署類型適合？"
+options:
+  - { id: a, text: "Global standard" }
+  - { id: b, text: "任何區域的 Batch" }
+  - { id: c, text: "僅供開發人員試用的 playground" }
+  - { id: d, text: "歐盟區域中的 Data zone standard" }
+explanation:
+  correct: "Data zone 部署會讓處理過程維持在例如歐盟等特定地理區域內。"
+  wrong:
+    a: "可能在任何地方處理。"
+    b: "無法控制資料位置。"
+    c: "這不是部署類型。"

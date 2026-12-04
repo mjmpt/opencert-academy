@@ -1,0 +1,16 @@
+id: az900-q-0067
+exam: az-900
+lang: id
+scenario: "Sebuah organisasi menggunakan Azure untuk beberapa beban kerja dan AWS untuk yang lainnya, dikelola secara terpisah oleh dua tim."
+question: "Istilah apa yang mendeskripsikan hal ini?"
+options:
+  - { id: a, text: "Private cloud" }
+  - { id: b, text: "Hybrid cloud" }
+  - { id: c, text: "Multicloud" }
+  - { id: d, text: "Edge computing" }
+explanation:
+  correct: "Multicloud berarti menggunakan lebih dari satu penyedia awan publik."
+  wrong:
+    a: "Bukan infrastruktur milik organisasi sendiri."
+    b: "Hybrid berarti publik ditambah privat."
+    d: "Tentang lokasi pemrosesan, bukan penyedia."

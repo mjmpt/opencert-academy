@@ -1,0 +1,16 @@
+id: az104-q-0046
+exam: az-104
+lang: zh-hant
+scenario: "團隊希望在每週日的計畫性維護期間不發送警示通知，而且不想逐一編輯每條警示規則。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "刪除動作群組" }
+  - { id: b, text: "停用診斷設定" }
+  - { id: c, text: "在維護期間抑制通知的警示處理規則" }
+  - { id: d, text: "資源鎖定" }
+explanation:
+  correct: "警示處理規則可以依範圍與排程，抑制已觸發警示的動作。"
+  wrong:
+    a: "會永久移除通知。"
+    b: "會停止資料收集。"
+    d: "與警示無關。"

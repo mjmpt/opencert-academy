@@ -1,0 +1,16 @@
+id: az305-q-0005
+exam: az-305
+lang: es
+scenario: "Operaciones quiere una alerta cuando la CPU de una VM se mantenga por encima del 90 por ciento durante 15 minutos, y un aviso al ingeniero de guardia."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Un libro de trabajo de Log Analytics" }
+  - { id: b, text: "Una regla de alerta de métrica de Azure Monitor con un grupo de acciones" }
+  - { id: c, text: "Una asignación de Azure Policy" }
+  - { id: d, text: "Una regla de ciclo de vida de almacenamiento" }
+explanation:
+  correct: "Las reglas de alerta de métricas evalúan las métricas en un intervalo de tiempo y llaman a grupos de acciones que envían notificaciones por SMS, correo, push o webhook."
+  wrong:
+    a: "Visualiza datos, pero no avisa."
+    c: "Gobierna la configuración."
+    d: "No tiene relación con el caso."

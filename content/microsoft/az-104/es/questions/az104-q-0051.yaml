@@ -1,0 +1,16 @@
+id: az104-q-0051
+exam: az-104
+lang: es
+scenario: "Un equipo necesita hacer copias de seguridad de Azure Blobs y de discos de Azure con Azure Backup."
+question: "¿Qué tipo de almacén se usa para estas cargas?"
+options:
+  - { id: a, text: "Almacén de copias de seguridad" }
+  - { id: b, text: "Solo almacén de Recovery Services" }
+  - { id: c, text: "Key Vault" }
+  - { id: d, text: "Cuenta de almacenamiento" }
+explanation:
+  correct: "Los almacenes de copias de seguridad admiten cargas más recientes como Azure Blobs, discos de Azure y Azure Database for PostgreSQL."
+  wrong:
+    b: "Se usa para VM, archivos y SQL en VM; los blobs y los discos usan almacenes de copias de seguridad."
+    c: "Guarda secretos."
+    d: "No es un almacén de copias de seguridad."

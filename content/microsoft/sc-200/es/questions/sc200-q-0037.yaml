@@ -1,0 +1,16 @@
+id: sc200-q-0037
+exam: sc-200
+lang: es
+scenario: "Una investigación abarca varios incidentes que pertenecen a una misma intrusión, y el SOC quiere un único registro con tareas, propietario y evidencias."
+question: "¿Qué debe usar el analista?"
+options:
+  - { id: a, text: "Una watchlist" }
+  - { id: b, text: "Una regla de resumen" }
+  - { id: c, text: "Una regla de análisis" }
+  - { id: d, text: "La gestión de casos, agrupando los incidentes en un caso" }
+explanation:
+  correct: "La gestión de casos permite al analista vincular los incidentes relacionados en un caso y seguir las tareas, los propietarios y las evidencias."
+  wrong:
+    a: "Son datos de referencia."
+    b: "Agregación de datos."
+    c: "Detección."

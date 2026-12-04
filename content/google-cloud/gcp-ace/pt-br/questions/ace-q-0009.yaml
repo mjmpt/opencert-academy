@@ -1,0 +1,16 @@
+id: ace-q-0009
+exam: gcp-ace
+lang: pt-br
+scenario: "Um job de renderização em lote roda por horas, pode ser retomado a partir de checkpoints e precisa custar o mínimo possível."
+question: "Qual opção do Compute Engine se encaixa?"
+options:
+  - { id: a, text: "Nós de locatário único (sole-tenant)" }
+  - { id: b, text: "Descontos por compromisso de uso de três anos" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Tipos de máquina otimizados para memória" }
+explanation:
+  correct: "Spot VMs oferecem grandes descontos para cargas que toleram interrupção."
+  wrong:
+    a: "Mais caros; para necessidades de isolamento."
+    b: "Um compromisso para jobs intermitentes pode desperdiçar dinheiro."
+    d: "A família de máquina não resolve o preço do trabalho interrompível."

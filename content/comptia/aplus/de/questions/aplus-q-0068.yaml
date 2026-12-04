@@ -1,0 +1,16 @@
+id: aplus-q-0068
+exam: aplus
+lang: de
+scenario: "Ein PC schaltet sich nach zehn Minuten unter Last ab. Die Firmware zeigt die CPU an ihrer thermischen Grenze."
+question: "Was ist die wahrscheinliche Lösung?"
+options:
+  - { id: a, text: "Arbeitsspeicher hinzufügen" }
+  - { id: b, text: "Kühlkörper und Lüfter reinigen und neue Wärmeleitpaste auftragen" }
+  - { id: c, text: "Die Tastatur austauschen" }
+  - { id: d, text: "Den Druckertreiber aktualisieren" }
+explanation:
+  correct: "Staub und schlechter thermischer Kontakt führen zu hitzebedingten Abschaltungen."
+  wrong:
+    a: "Steht in keinem Zusammenhang mit Hitze."
+    c: "Steht in keinem Zusammenhang."
+    d: "Steht in keinem Zusammenhang."

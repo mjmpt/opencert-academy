@@ -1,0 +1,31 @@
+id: aif-q-0070
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hiring model has good overall accuracy. An audit computes shortlist rates separately by age group and finds applicants over 50 are shortlisted far less often."
+question: "Which method revealed the problem?"
+options:
+  - { id: a, text: "Prompt caching" }
+  - { id: b, text: "Increasing the training epochs" }
+  - { id: c, text: "Subgroup analysis" }
+  - { id: d, text: "Token-based pricing review" }
+answer: [c]
+explanation:
+  correct: "Subgroup analysis computes metrics per group and compares them, revealing bias that overall accuracy hides."
+  wrong:
+    a: "Caching is a cost feature."
+    b: "Training settings do not reveal group disparities."
+    d: "Pricing has nothing to do with fairness."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+    title: "AIF-C01 exam guide, Domain 4 (AWS)"
+    checked: 2026-11-24
+    expect: ["subgroup analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

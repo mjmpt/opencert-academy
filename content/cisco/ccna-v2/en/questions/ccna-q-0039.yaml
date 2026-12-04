@@ -1,0 +1,31 @@
+id: ccna-q-0039
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An audit flags nightly configuration backups sent with TFTP."
+question: "Which replacement encrypts credentials and data?"
+options:
+  - { id: a, text: "FTP" }
+  - { id: b, text: "Telnet" }
+  - { id: c, text: "TFTP with a longer timeout" }
+  - { id: d, text: "SCP or SFTP over SSH" }
+answer: [d]
+explanation:
+  correct: "SCP and SFTP run over SSH, encrypting both credentials and file contents."
+  wrong:
+    a: "FTP sends credentials in clear text."
+    b: "Telnet is not a file transfer protocol and is unencrypted."
+    c: "TFTP has no encryption."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture (IETF)"
+    checked: 2026-11-22
+    expect: ["SSH"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

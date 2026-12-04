@@ -1,0 +1,16 @@
+id: aplus-q-0081
+exam: aplus
+lang: ja
+scenario: "Windowsの印刷キューに印刷ジョブが溜まってしまい、削除できません。"
+question: "技術者はどうすべきですか。"
+options:
+  - { id: a, text: "Print Spoolerサービスを停止し、スプールフォルダーを空にしてからサービスを開始する" }
+  - { id: b, text: "Windowsを再インストールする" }
+  - { id: c, text: "プリンターを交換する" }
+  - { id: d, text: "用紙の種類を変更する" }
+explanation:
+  correct: "スプーラーを再起動することで、スタックしたジョブを消去できます。"
+  wrong:
+    b: "極端すぎます。"
+    c: "原因を示す兆候がありません。"
+    d: "無関係です。"

@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: it
+scenario: "Le recensioni dicono \"La camera era deliziosa, ma la colazione era fredda.\" L'hotel vuole il sentiment separatamente per la camera e per la colazione."
+question: "Quale tecnica è adatta?"
+options:
+  - { id: a, text: "Rilevamento della lingua" }
+  - { id: b, text: "Solo estrazione di frasi chiave" }
+  - { id: c, text: "Opinion mining (sentiment basato sugli aspetti)" }
+  - { id: d, text: "Traduzione" }
+explanation:
+  correct: "L'opinion mining collega il sentiment ad aspetti specifici."
+  wrong:
+    a: "Identifica la lingua."
+    b: "Argomenti senza sentiment."
+    d: "Cambia la lingua."

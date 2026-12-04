@@ -1,0 +1,16 @@
+id: cissp-q-0136
+exam: isc2-cissp
+lang: es
+scenario: "El equipo de concienciación quiere saber si la nueva formación redujo las conductas de riesgo, y no solo si el personal la completó."
+question: "¿Qué medida es la más útil?"
+options:
+  - { id: a, text: "Tasa de finalización del curso" }
+  - { id: b, text: "Número de carteles impresos" }
+  - { id: c, text: "Notas del cuestionario justo después del curso" }
+  - { id: d, text: "Tendencia, a lo largo de los meses, de las notificaciones y de los clics en las simulaciones de phishing" }
+explanation:
+  correct: "Las métricas de conducta a lo largo del tiempo, como más notificaciones y menos clics, muestran si el programa cambia lo que hace la gente."
+  wrong:
+    a: "La finalización muestra actividad, no efecto."
+    b: "Es una salida de actividad, no un efecto."
+    c: "Solo recoge el recuerdo a corto plazo."

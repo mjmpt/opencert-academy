@@ -1,0 +1,16 @@
+id: sc900-q-0008
+exam: sc-900
+lang: it
+scenario: "Un'azienda mantiene il proprio Active Directory on-premises, ma vuole che gli utenti accedano a Microsoft 365 con la stessa password, con l'accesso gestito nel cloud e la configurazione più semplice."
+question: "Quale opzione di identità ibrida è adatta?"
+options:
+  - { id: a, text: "Autenticazione pass-through" }
+  - { id: b, text: "Federazione con AD FS" }
+  - { id: c, text: "Account ospite" }
+  - { id: d, text: "Sincronizzazione dell'hash della password" }
+explanation:
+  correct: "La sincronizzazione dell'hash della password sincronizza un hash dell'hash della password, quindi l'autenticazione avviene in Microsoft Entra ID con un'infrastruttura minima."
+  wrong:
+    a: "La convalida avviene on-premises tramite agenti."
+    b: "Richiede più infrastruttura; l'accesso avviene on-premises."
+    c: "Serve per gli utenti esterni."

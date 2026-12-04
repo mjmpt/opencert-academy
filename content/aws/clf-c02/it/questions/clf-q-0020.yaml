@@ -1,0 +1,16 @@
+id: clf-q-0020
+exam: clf-c02
+lang: it
+scenario: "Un'azienda ha 40 account AWS. Il personale accede con i propri account Microsoft Entra ID e ha bisogno di permessi diversi in ciascun account AWS."
+question: "Quale servizio è raccomandato per questo accesso del personale?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "Un utente IAM per ogni persona in ogni account" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: "IAM Identity Center si collega a un provider di identità esterno, offre il single sign-on e assegna set di autorizzazioni per ogni account."
+  wrong:
+    b: "Cognito gestisce l'accesso dei clienti alle applicazioni, non l'accesso del personale agli account."
+    c: "Utenti IAM separati in 40 account significano 40 serie di credenziali a lungo termine per ogni persona."
+    d: "Simple AD è una directory di base e non assegna permessi tra account AWS."

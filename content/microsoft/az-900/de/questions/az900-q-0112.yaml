@@ -1,0 +1,17 @@
+id: az900-q-0112
+exam: az-900
+lang: de
+scenario: "Engineering-PCs muessen ein Netzlaufwerk in Azure ueber SMB einbinden."
+question: "Welcher Speicherdienst passt?"
+options:
+  - { id: a, text: "Azure Blobs" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Azure Tables" }
+answer: [b]
+explanation:
+  correct: "Azure Files bietet verwaltete Dateifreigaben ueber SMB und NFS."
+  wrong:
+    a: "Objektspeicher ueber HTTPS."
+    c: "Nachrichten."
+    d: "NoSQL-Datensaetze."

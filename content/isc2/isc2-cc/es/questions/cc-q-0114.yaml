@@ -1,0 +1,16 @@
+id: cc-q-0114
+exam: isc2-cc
+lang: es
+scenario: "Una página de descarga publica un valor SHA-256 para un instalador."
+question: "¿Qué demuestra comparar ese valor con el resumen del archivo descargado?"
+options:
+  - { id: a, text: "Que el archivo está cifrado" }
+  - { id: b, text: "Que el archivo está libre de todo malware" }
+  - { id: c, text: "Que el archivo no cambió desde que se publicó el hash" }
+  - { id: d, text: "Que el usuario está autorizado" }
+explanation:
+  correct: "Los hash detectan modificaciones y respaldan la integridad."
+  wrong:
+    a: "Los hash no cifran."
+    b: "Solo demuestra que coincide con el archivo del editor."
+    d: "No tiene relación."

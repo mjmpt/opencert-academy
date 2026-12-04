@@ -1,0 +1,31 @@
+id: netp-q-0103
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users can reach servers by IP address but not by name."
+question: "Which service should be investigated?"
+options:
+  - { id: a, text: "DHCP" }
+  - { id: b, text: "DNS" }
+  - { id: c, text: "NTP" }
+  - { id: d, text: "SNMP" }
+answer: [b]
+explanation:
+  correct: "Name resolution failures with working IP connectivity point to DNS."
+  wrong:
+    a: "Addresses are working."
+    c: "Time."
+    d: "Monitoring."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+    title: "nslookup (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["nslookup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0002
+exam: saa-c03
+lang: zh-hant
+scenario: "一家公司使用 AWS Organizations。安全團隊希望確保任何成員帳戶中的任何人（包括帳戶管理員）都無法停止 CloudTrail 日誌記錄。"
+question: "架構師應該使用什麼？"
+options:
+  - { id: a, text: "附加到每位管理員的 IAM 原則" }
+  - { id: b, text: "附加到每個角色的權限邊界" }
+  - { id: c, text: "拒絕 cloudtrail:StopLogging 的服務控制原則，並附加到組織單位" }
+  - { id: d, text: "針對已停止的追蹤發出警示的 AWS Config 規則" }
+explanation:
+  correct: "SCP 為組織中的帳戶設定最大權限上限，且明確拒絕適用於這些帳戶中的每個主體。"
+  wrong:
+    a: "管理員可以變更或移除它。"
+    b: "權限邊界是針對個別身分設定的，很容易遺漏。"
+    d: "這只能偵測，無法防止。"

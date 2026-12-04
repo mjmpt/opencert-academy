@@ -1,0 +1,16 @@
+id: cc-q-0035
+exam: isc2-cc
+lang: es
+scenario: "Un hotel quiere que su servidor web público sea accesible desde internet, pero separado de la base de datos interna de reservas."
+question: "¿Dónde debe colocarse el servidor web?"
+options:
+  - { id: a, text: "En la misma VLAN que la base de datos" }
+  - { id: b, text: "En la red Wi-Fi de huéspedes" }
+  - { id: c, text: "Dentro de la red de laptops del personal" }
+  - { id: d, text: "En una DMZ (subred filtrada)" }
+explanation:
+  correct: "Una DMZ aloja servicios expuestos a internet, con un cortafuegos entre ellos y las zonas internas."
+  wrong:
+    a: "Eso lo pone junto al sistema más sensible."
+    b: "Las redes de invitados no son confiables y no sirven para servidores."
+    c: "Eso expone los dispositivos del personal."

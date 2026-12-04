@@ -1,0 +1,31 @@
+id: az900-q-0162
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The ops team wants an alert when Microsoft announces planned maintenance for services they use in their regions."
+question: "What should they configure?"
+options:
+  - { id: a, text: "An Advisor recommendation" }
+  - { id: b, text: "A tag" }
+  - { id: c, text: "A Log Analytics query on app logs" }
+  - { id: d, text: "A Service Health alert" }
+answer: [d]
+explanation:
+  correct: "Service Health covers service issues, planned maintenance and advisories, with alerts."
+  wrong:
+    a: "Not an alert for maintenance."
+    b: "Labels only."
+    c: "App telemetry, not Azure announcements."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/service-health/overview
+    title: "Azure Service Health overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Service Health"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

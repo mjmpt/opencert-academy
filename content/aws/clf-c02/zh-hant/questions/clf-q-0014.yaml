@@ -1,0 +1,16 @@
+id: clf-q-0014
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司把影像處理工作從 EC2 移到 AWS Lambda。"
+question: "在這項變更中，哪一項責任從公司轉移給 AWS？"
+options:
+  - { id: a, text: "決定函式擁有哪些 IAM 權限" }
+  - { id: b, text: "保護函式處理的客戶影像" }
+  - { id: c, text: "撰寫安全的函式程式碼" }
+  - { id: d, text: "修補程式碼所運行的作業系統與執行階段" }
+explanation:
+  correct: "使用 Lambda 時，AWS 會管理伺服器、作業系統與執行階段的修補。客戶仍保有程式碼、其權限與資料。"
+  wrong:
+    a: "IAM 權限始終由客戶決定。"
+    b: "在每一項服務中，客戶資料都仍由客戶負責。"
+    c: "程式碼是無伺服器應用程式中屬於客戶的部分。"

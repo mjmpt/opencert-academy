@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: de
+scenario: "Die Leitung fragt, welche Angriffstechniken die Sentinel-Regeln derzeit abdecken und wo die Lücken liegen."
+question: "Was sollte der Analyst verwenden?"
+options:
+  - { id: a, text: "Nur die Kostenansicht der SOC-Optimierung" }
+  - { id: b, text: "Die Ansicht der MITRE-ATT&CK-Abdeckung in Sentinel" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "Nur die Galerie der Arbeitsmappen" }
+explanation:
+  correct: "Die Seite MITRE ATT&CK in Sentinel ordnet aktive und verfügbare Regeln Taktiken und Techniken zu und zeigt Lücken."
+  wrong:
+    a: "Konzentriert sich auf den Datenwert."
+    c: "Suche nach Aktivitäten in Microsoft 365."
+    d: "Nicht die Abdeckungsmatrix."

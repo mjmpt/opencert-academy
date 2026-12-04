@@ -1,0 +1,16 @@
+id: ccsp-q-0011
+exam: isc2-ccsp
+lang: de
+scenario: "Nach einer Übernahme weiß niemand, welche von 900 Buckets Gesundheitsdaten enthalten."
+question: "Was sollte zuerst getan werden?"
+options:
+  - { id: a, text: "Eine Datenerkennung (Data Discovery) durchführen, die Metadaten- und Inhaltsprüfung kombiniert" }
+  - { id: b, text: "Alles mit demselben Schlüssel verschlüsseln" }
+  - { id: c, text: "Unbekannte Buckets löschen" }
+  - { id: d, text: "Alle Buckets als öffentlich klassifizieren" }
+explanation:
+  correct: "Discovery findet sensible Daten vor der Klassifizierung und dem Schutz."
+  wrong:
+    b: "Findet die Daten nicht."
+    c: "Zerstört Daten."
+    d: "Falsch."

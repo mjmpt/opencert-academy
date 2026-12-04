@@ -1,0 +1,16 @@
+id: clf-q-0026
+exam: clf-c02
+lang: de
+scenario: "Eine Webanwendung muss weiterlaufen, wenn in einem Rechenzentrum ihrer AWS-Region der Strom ausfällt."
+question: "Welches ist das einfachste Design, das diese Anforderung erfüllt?"
+options:
+  - { id: a, text: "Instanzen in zwei oder mehr Availability Zones hinter einem Load Balancer betreiben" }
+  - { id: b, text: "Eine einzelne größere Instanz mit mehr Arbeitsspeicher betreiben" }
+  - { id: c, text: "Amazon CloudFront Edge Locations nutzen, um den Anwendungscode auszuführen" }
+  - { id: d, text: "Eine Kopie in einem zweiten AWS-Konto in derselben Availability Zone bereitstellen" }
+explanation:
+  correct: "Availability Zones verfügen über eine unabhängige Stromversorgung und Netzwerkanbindung. Das Verteilen von Instanzen auf zwei oder mehr AZs hält die Anwendung bei Ausfall einer Zone verfügbar."
+  wrong:
+    b: "Eine einzelne Instanz an einem Standort bleibt ein Single Point of Failure."
+    c: "CloudFront speichert Inhalte zwischen; es ersetzt nicht die Anwendungsserver."
+    d: "Ein zweites Konto in derselben AZ teilt dieselbe Fehlerdomäne."

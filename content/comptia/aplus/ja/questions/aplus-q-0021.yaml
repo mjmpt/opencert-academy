@@ -1,0 +1,16 @@
+id: aplus-q-0021
+exam: aplus
+lang: ja
+scenario: "倉庫で、見通し線 (Line of Sight) が不要で、タグ側にバッテリーを持たないタグを使ってパレットを追跡する必要があります。"
+question: "どの技術が適していますか。"
+options:
+  - { id: a, text: "Bluetooth LE" }
+  - { id: b, text: "パッシブ RFID" }
+  - { id: c, text: "NFC" }
+  - { id: d, text: "Wi-Fi 7" }
+explanation:
+  correct: "パッシブ RFID タグはリーダーからの信号によって電力を得ます。"
+  wrong:
+    a: "タグにバッテリーが必要です。"
+    c: "通信距離が数センチメートルしかありません。"
+    d: "タグ付け用途ではありません。"

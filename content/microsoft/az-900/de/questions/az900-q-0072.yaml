@@ -1,0 +1,16 @@
+id: az900-q-0072
+exam: az-900
+lang: de
+scenario: "Ein Datenbankserver soll mindestens drei Jahre lang rund um die Uhr bei gleichbleibender Größe laufen."
+question: "Welche Preisoption bietet im Vergleich zu Pay-As-You-Go normalerweise die größte Einsparung?"
+options:
+  - { id: a, text: "Spot-Preise" }
+  - { id: b, text: "Eine dreijährige Reservierung" }
+  - { id: c, text: "Pay-As-You-Go mit manueller Abschaltung" }
+  - { id: d, text: "Ein kostenloses Konto" }
+explanation:
+  correct: "Reservierungen für ein oder drei Jahre bieten große Rabatte für eine gleichmäßige, vorhersehbare Nutzung."
+  wrong:
+    a: "Kann entzogen werden; ungeeignet für eine Datenbank rund um die Uhr."
+    c: "Ein Server im Dauerbetrieb kann nicht abgeschaltet werden."
+    d: "Begrenzte Guthaben und Dienste."

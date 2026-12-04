@@ -1,0 +1,16 @@
+id: ai901-q-0013
+exam: ai-901
+lang: it
+scenario: "Un'app di magazzino deve individuare ogni scatola in una foto e disegnare un rettangolo intorno a ciascuna."
+question: "Quale tecnica di visione artificiale è adatta?"
+options:
+  - { id: a, text: "Classificazione delle immagini" }
+  - { id: b, text: "Rilevamento di oggetti" }
+  - { id: c, text: "OCR" }
+  - { id: d, text: "Generazione di immagini" }
+explanation:
+  correct: "Il rilevamento di oggetti individua gli oggetti e la loro posizione tramite riquadri di delimitazione."
+  wrong:
+    a: "Classifica l'intera immagine, senza indicare le posizioni."
+    c: "Legge il testo."
+    d: "Crea nuove immagini."

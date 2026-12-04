@@ -1,0 +1,16 @@
+id: cissp-q-0077
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个团队想知道某个已知缺陷是否真的可以被利用来访问客户数据。"
+question: "哪种测试可以回答这个问题？"
+options:
+  - { id: a, text: "漏洞扫描" }
+  - { id: b, text: "渗透测试" }
+  - { id: c, text: "日志审查" }
+  - { id: d, text: "代码覆盖率分析" }
+explanation:
+  correct: "渗透测试通过利用弱点来证明实际影响。"
+  wrong:
+    a: "漏洞扫描只能识别，不会加以利用。"
+    c: "日志审查只能显示过去发生的事件。"
+    d: "代码覆盖率分析衡量的是测试的覆盖范围。"

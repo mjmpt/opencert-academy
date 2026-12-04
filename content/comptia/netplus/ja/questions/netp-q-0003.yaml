@@ -1,0 +1,16 @@
+id: netp-q-0003
+exam: netplus
+lang: ja
+scenario: "パケットキャプチャに、データ送信前の SYN、SYN-ACK、ACK パケットが記録されています。"
+question: "この一連の流れは何を表していますか。"
+options:
+  - { id: a, text: "UDP セッションの開始" }
+  - { id: b, text: "ARP リクエストとリプライ" }
+  - { id: c, text: "TLS 証明書の交換" }
+  - { id: d, text: "TCP スリーウェイハンドシェイク" }
+explanation:
+  correct: "TCP はデータを送信する前に SYN、SYN-ACK、ACK を使って接続を確立します。"
+  wrong:
+    a: "UDP にはハンドシェイクがありません。"
+    b: "ARP は SYN フラグを使用しません。"
+    c: "TLS は TCP の確立後に実行されます。"

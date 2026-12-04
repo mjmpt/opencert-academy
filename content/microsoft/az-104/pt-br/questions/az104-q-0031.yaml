@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: pt-br
+scenario: "A política da empresa exige que os discos gerenciados sejam criptografados com chaves que a própria empresa controla no Key Vault."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Criptografia no lado do servidor com chaves gerenciadas pelo cliente, por meio de um conjunto de criptografia de disco" }
+  - { id: b, text: "Somente chaves gerenciadas pela plataforma" }
+  - { id: c, text: "Um NSG na sub-rede" }
+  - { id: d, text: "Um bloqueio ReadOnly" }
+explanation:
+  correct: "Um conjunto de criptografia de disco vincula os discos gerenciados a uma chave gerenciada pelo cliente no Key Vault."
+  wrong:
+    b: "A Microsoft controla essas chaves."
+    c: "Filtragem de rede."
+    d: "Impede alterações."

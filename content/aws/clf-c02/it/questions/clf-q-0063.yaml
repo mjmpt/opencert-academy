@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: it
+scenario: "Un'azienda sanitaria deve mostrare al proprio revisore le prove di decine di controlli ogni trimestre. Oggi il personale raccoglie a mano gli screenshot."
+question: "Quale servizio raccoglie le prove in modo continuo e le associa a un framework di conformità?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager automatizza la raccolta delle prove e le organizza per controlli del framework, in vista degli audit."
+  wrong:
+    b: "Artifact fornisce i report propri di AWS, non prove sui controlli del cliente."
+    c: "Inspector individua le vulnerabilità del software."
+    d: "Trusted Advisor fornisce raccomandazioni di buone pratiche, non prove per un audit."

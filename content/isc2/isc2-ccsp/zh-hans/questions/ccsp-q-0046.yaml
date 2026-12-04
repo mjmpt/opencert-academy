@@ -1,0 +1,16 @@
+id: ccsp-q-0046
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "开发人员将应用程序代码上传到受管运行时。云提供商负责操作系统、扩缩容以及运行时补丁。"
+question: "这属于哪种服务类别？"
+options:
+  - { id: a, text: "平台即服务（PaaS）" }
+  - { id: b, text: "基础设施即服务（IaaS）" }
+  - { id: c, text: "软件即服务（SaaS）" }
+  - { id: d, text: "桌面即服务（DaaS）" }
+explanation:
+  correct: "在 PaaS 中，客户控制所部署的应用程序和部分配置；云提供商管理其底层的平台。"
+  wrong:
+    b: "在 IaaS 中，客户负责管理操作系统。"
+    c: "在 SaaS 中，客户使用成品应用程序，无需部署代码。"
+    d: "提供的是虚拟桌面。"

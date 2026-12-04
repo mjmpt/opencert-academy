@@ -1,0 +1,31 @@
+id: az900-q-0067
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization uses Azure for some workloads and AWS for others, managed separately by two teams."
+question: "Which term describes this?"
+options:
+  - { id: a, text: "Private cloud" }
+  - { id: b, text: "Hybrid cloud" }
+  - { id: c, text: "Multicloud" }
+  - { id: d, text: "Edge computing" }
+answer: [c]
+explanation:
+  correct: "Multicloud means using more than one public cloud provider."
+  wrong:
+    a: "Neither is the organization's own infrastructure."
+    b: "Hybrid means public plus private."
+    d: "About location of processing, not providers."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
+    title: "Describe cloud computing (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["cloud models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

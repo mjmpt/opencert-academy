@@ -1,0 +1,16 @@
+id: clf-q-0070
+exam: clf-c02
+lang: zh-hant
+scenario: "一家位於洛杉磯的媒體公司，需要為使用 AWS 運算資源的影片剪輯工作站提供個位數毫秒的延遲，且工作站要靠近其辦公室。"
+question: "哪一種基礎設施選項符合需求？"
+options:
+  - { id: a, text: "AWS Local Zones" }
+  - { id: b, text: "AWS Outposts" }
+  - { id: c, text: "位於較遠區域的額外可用區" }
+  - { id: d, text: "僅使用 Amazon CloudFront 邊緣快取" }
+explanation:
+  correct: "Local Zones 會把 AWS 運算與儲存資源放在靠近使用者的大型都會區，以提供極低的延遲。"
+  wrong:
+    b: "Outposts 會把 AWS 硬體安裝在您自己的資料中心。"
+    c: "較遠的區域會增加延遲。"
+    d: "CloudFront 快取內容，但不會執行剪輯所需的運算。"

@@ -1,0 +1,16 @@
+id: netp-q-0072
+exam: netplus
+lang: es
+scenario: "Los clientes de una VLAN nueva reciben direcciones 169.254.x.x. El servidor DHCP está en otra subred y tiene un ámbito para esa VLAN."
+question: "¿Qué falta?"
+options:
+  - { id: a, text: "Un relay de DHCP (IP helper) en la interfaz de puerta de enlace de la VLAN" }
+  - { id: b, text: "Un registro A de DNS" }
+  - { id: c, text: "Un servidor NTP" }
+  - { id: d, text: "Un tiempo de concesión más largo" }
+explanation:
+  correct: "Las difusiones de DHCP no cruzan los routers; un relay las reenvía al servidor."
+  wrong:
+    b: "No tiene relación con la asignación de direcciones."
+    c: "No tiene relación."
+    d: "Los clientes no reciben ninguna concesión."

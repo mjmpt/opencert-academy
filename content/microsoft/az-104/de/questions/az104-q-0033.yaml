@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: de
+scenario: "Eine HTTP-API in Containern muss bei hoher Anforderungslast aufskalieren und nachts auf null herunterskalieren."
+question: "Welcher Dienst passt dazu?"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Container Apps mit HTTP-Skalierungsregeln und Minimum von 0 Replikaten" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Container Apps skaliert mit KEDA-basierten Regeln einschließlich HTTP-Parallelität und kann auf null herunterskalieren."
+  wrong:
+    a: "Keine integrierte Autoskalierung."
+    c: "Speichert Images, führt sie aber nicht aus."
+    d: "Ist ein Speicherdienst."

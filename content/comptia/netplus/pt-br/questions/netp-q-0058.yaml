@@ -1,0 +1,16 @@
+id: netp-q-0058
+exam: netplus
+lang: pt-br
+scenario: "Um prédio tem uma sala principal com switches de núcleo e pequenos armários de cabeamento em cada andar."
+question: "Como se chamam os armários dos andares?"
+options:
+  - { id: a, text: "MDF" }
+  - { id: b, text: "IDF" }
+  - { id: c, text: "Demarc" }
+  - { id: d, text: "SAN" }
+explanation:
+  correct: "Os IDFs (intermediate distribution frames) atendem os andares e se conectam ao MDF."
+  wrong:
+    a: "O distribuidor principal (main distribution frame)."
+    c: "Ponto de entrega da operadora."
+    d: "Rede de armazenamento."

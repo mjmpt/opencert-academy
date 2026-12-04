@@ -1,0 +1,16 @@
+id: az900-q-0089
+exam: az-900
+lang: fr
+scenario: "Une équipe de développement souhaite se concentrer uniquement sur le code d'une nouvelle API Web et confier la mise à l'échelle au fournisseur."
+question: "Quel type de service convient le mieux ?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Sur site" }
+explanation:
+  correct: "Le PaaS est adapté au développement où la plateforme est gérée par le fournisseur."
+  wrong:
+    a: "Ils géreraient des machines virtuelles."
+    b: "Ils construisent leur propre application."
+    d: "Le plus de travail."

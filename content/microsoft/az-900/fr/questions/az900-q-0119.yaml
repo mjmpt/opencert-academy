@@ -1,0 +1,16 @@
+id: az900-q-0119
+exam: az-900
+lang: fr
+scenario: "Un administrateur essaie de nommer un compte de stockage \"Finance-Data-2026\"."
+question: "Pourquoi cela échoue-t-il ?"
+options:
+  - { id: a, text: "Les noms doivent commencer par \"st\"" }
+  - { id: b, text: "Les noms doivent comporter plus de 30 caractères" }
+  - { id: c, text: "Les noms ne peuvent contenir que des lettres majuscules" }
+  - { id: d, text: "Les noms n'autorisent que des lettres minuscules et des chiffres, de 3 à 24 caractères, et doivent être uniques dans tout Azure" }
+explanation:
+  correct: "Les noms de compte de stockage doivent comporter entre 3 et 24 caractères (lettres minuscules et chiffres) et être globalement uniques."
+  wrong:
+    a: "C'est une convention, pas une règle."
+    b: "Le maximum est de 24."
+    c: "C'est l'inverse."

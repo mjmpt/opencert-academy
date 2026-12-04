@@ -1,0 +1,16 @@
+id: ai901-q-0008
+exam: ai-901
+lang: fr
+scenario: "Un stagiaire demande comment un grand modèle de langage produit une réponse."
+question: "Quelle description est la plus exacte ?"
+options:
+  - { id: a, text: "Il recherche sur Internet pour chaque réponse" }
+  - { id: b, text: "Il consulte une réponse enregistrée pour chaque question possible" }
+  - { id: c, text: "Il applique des règles fixes écrites par les développeurs" }
+  - { id: d, text: "Il prédit le jeton suivant de façon répétée, à partir de régularités apprises pendant l'entraînement" }
+explanation:
+  correct: "Les modèles de langage génératifs produisent le texte jeton par jeton, en prédisant ce qui est le plus probable ensuite, compte tenu du contexte."
+  wrong:
+    a: "Les modèles génèrent du texte ; la recherche est un outil distinct."
+    b: "Les modèles ne stockent pas de réponses par question."
+    c: "Cela décrit un système fondé sur des règles."

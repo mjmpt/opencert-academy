@@ -1,0 +1,23 @@
+id: az900-q-0053
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma produtora de vídeo envia 5 TB de material bruto para o Azure por mês e deixa
+  os clientes baixarem 40 TB de vídeos prontos do Azure por mês. O diretor
+  financeiro pergunta qual parte desse tráfego deve aparecer na fatura.
+question: >
+  Qual afirmação está correta?
+options:
+  - { id: a, text: "Os dados que saem do Azure são cobrados, enquanto os que entram no Azure em geral são gratuitos" }
+  - { id: b, text: "Os dados que entram no Azure são cobrados, enquanto os que saem são gratuitos" }
+  - { id: c, text: "Todo o tráfego de rede está incluído no preço da conta de armazenamento" }
+  - { id: d, text: "O tráfego só é cobrado quando atravessa uma zona de disponibilidade" }
+explanation:
+  correct: >
+    O tráfego de rede é um dos fatores que afetam o custo. A transferência de dados
+    de entrada em geral é gratuita, enquanto a de saída do Azure é cobrada. Aqui, os
+    40 TB de downloads é que geram o custo de largura de banda.
+  wrong:
+    b: "É o contrário. A entrada em geral é gratuita e a saída é cobrada."
+    c: "Capacidade de armazenamento e transferência de dados são cobradas separadamente."
+    d: "Parte do tráfego entre zonas e regiões é cobrada, mas aqui a principal cobrança é o tráfego de saída para a internet."

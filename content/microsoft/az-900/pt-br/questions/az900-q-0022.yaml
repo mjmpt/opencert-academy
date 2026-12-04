@@ -1,0 +1,22 @@
+id: az900-q-0022
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma empresa roda uma VM de banco de dados 24 horas por dia, todos os dias, e
+  espera mantê-la por pelo menos mais três anos. O financeiro quer o menor preço
+  para essa VM sem alterá-la.
+question: >
+  Qual opção de preço se encaixa melhor?
+options:
+  - { id: a, text: "Pay-as-you-go" }
+  - { id: b, text: "Uma reserva com prazo de três anos" }
+  - { id: c, text: "Preço spot" }
+  - { id: d, text: "Uma conta gratuita" }
+explanation:
+  correct: >
+    As reservas dão um preço menor em troca de um compromisso de um ou três anos.
+    Uma VM que roda o tempo todo por anos é o caso típico.
+  wrong:
+    a: "O pay-as-you-go não tem compromisso, o que também significa nenhum desconto por compromisso."
+    c: "A capacidade spot pode ser retirada com pouco aviso, o que não serve para um banco de dados que precisa ficar no ar."
+    d: "Uma conta gratuita dá créditos e serviços limitados por pouco tempo, não para produção de longo prazo."

@@ -1,0 +1,16 @@
+id: ace-q-0051
+exam: gcp-ace
+lang: ja
+scenario: "グローバルなアプリケーションには、強い整合性と、リージョンをまたいだ水平方向のスケールを備えたリレーショナルデータベースが必要です。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Cloud SQL" }
+  - { id: b, text: "Bigtable" }
+  - { id: c, text: "Spanner" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner は、強い整合性を備えた、グローバルに分散したリレーショナルデータベースです。"
+  wrong:
+    a: "リージョンのリレーショナルデータベースです。"
+    b: "ワイド列の NoSQL です。"
+    d: "ドキュメントデータベースです。"

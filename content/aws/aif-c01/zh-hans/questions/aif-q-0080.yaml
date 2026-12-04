@@ -1,0 +1,19 @@
+id: aif-q-0080
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一家公司在 Amazon Bedrock 中使用自有数据微调了一个基础模型，并基于该模型构建了应用程序。治理团队使用 Generative AI Security Scoping Matrix 对其进行分类。
+question: >
+  该场景适用哪一范围？
+options:
+  - { id: a, text: "消费级应用（Consumer app）" }
+  - { id: b, text: "微调模型（Fine-tuned models）" }
+  - { id: c, text: "企业级应用（Enterprise app）" }
+  - { id: d, text: "自训练模型（Self-trained models）" }
+explanation:
+  correct: >
+    使用自有数据对现有基础模型进行定制，属于“微调模型（Fine-tuned models）”范围，企业需额外承担训练数据和定制模型相关的安全责任。
+  wrong:
+    a: "消费级应用是指直接使用面向公众的生成式 AI 服务。"
+    c: "企业级应用是指集成了生成式 AI 功能的第三方商业应用。"
+    d: "自训练模型是指从零开始自行训练基础模型。"

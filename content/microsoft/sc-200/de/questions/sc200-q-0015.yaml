@@ -1,0 +1,16 @@
+id: sc200-q-0015
+exam: sc-200
+lang: de
+scenario: "Ein MSSP betreibt Sentinel für mehrere Kunden in getrennten Mandanten und möchte, dass Analysten von einer Stelle aus arbeiten können."
+question: "Was ist der empfohlene Ansatz?"
+options:
+  - { id: a, text: "Azure Lighthouse verwenden, wobei die Arbeitsbereiche in den jeweiligen Kundenmandanten verbleiben" }
+  - { id: b, text: "Alle Kundenprotokolle in einen gemeinsamen Arbeitsbereich des MSSP kopieren" }
+  - { id: c, text: "Analysten in jedem Mandanten Gastkonten mit der Rolle Owner geben" }
+  - { id: d, text: "Ein gemeinsames Passwort für alle Mandanten verwenden" }
+explanation:
+  correct: "Azure Lighthouse delegiert den Zugriff auf Kundenarbeitsbereiche, sodass Analysten sie aus dem Mandanten des MSSP verwalten können, ohne Daten zu verschieben."
+  wrong:
+    b: "Verschiebt Kundendaten aus ihrem Mandanten und wirft Kosten- und Datenschutzfragen auf."
+    c: "Übermäßige Berechtigungen."
+    d: "Unsicher."

@@ -1,0 +1,31 @@
+id: cysa-q-0083
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization buys cyber insurance to cover part of the cost of a breach."
+question: "Which risk response is this?"
+options:
+  - { id: a, text: "Acceptance" }
+  - { id: b, text: "Transfer" }
+  - { id: c, text: "Avoidance" }
+  - { id: d, text: "Mitigation" }
+answer: [b]
+explanation:
+  correct: "Insurance transfers financial impact to another party."
+  wrong:
+    a: "Taking the risk as is."
+    c: "Stopping the activity."
+    d: "Reducing likelihood or impact with controls."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-24
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cdl-q-0071
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe de finanças quer um e-mail quando o gasto previsto de um projeto para o mês for ultrapassar o orçamento."
+question: "Qual recurso serve?"
+options:
+  - { id: a, text: "Cotas de recursos" }
+  - { id: b, text: "Orçamentos do Cloud Billing com regras de limite sobre custo previsto" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Pastas da organização" }
+explanation:
+  correct: "Os orçamentos enviam alertas quando os custos reais ou previstos passam das regras de limite que você define."
+  wrong:
+    a: "Cotas limitam o uso de recursos; não enviam previsões de gasto."
+    c: "Um modelo de preço para VMs, não um alerta."
+    d: "Pastas agrupam projetos; não alertam sobre gastos."

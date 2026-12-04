@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: zh-hant
+scenario: "管理員希望在正式強制執行新的條件式存取原則之前，先查看它對實際登入的影響。"
+question: "應該使用哪一種做法？"
+options:
+  - { id: a, text: "停用原則並等待" }
+  - { id: b, text: "立即套用於所有使用者" }
+  - { id: c, text: "使用 Azure Bastion" }
+  - { id: d, text: "僅報告模式" }
+explanation:
+  correct: "僅報告模式會評估原則並記錄結果，但不會強制執行。"
+  wrong:
+    a: "這樣無法取得任何資訊。"
+    b: "這樣做有風險。"
+    c: "這與本情境無關。"

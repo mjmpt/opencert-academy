@@ -1,0 +1,31 @@
+id: aif-q-0016
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data science team wants to choose an open-source pre-trained model and deploy it into its own account in a few steps."
+question: "Which AWS feature fits?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+answer: [b]
+explanation:
+  correct: "SageMaker JumpStart provides pre-trained and open-source models that can be deployed and fine-tuned in SageMaker AI."
+  wrong:
+    a: "Guardrails filter inputs and outputs."
+    c: "Trusted Advisor checks best practices."
+    d: "Quick is for analytics and dashboards."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+    title: "SageMaker JumpStart (Amazon SageMaker AI)"
+    checked: 2026-11-22
+    expect: ["jumpstart"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

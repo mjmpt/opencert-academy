@@ -1,0 +1,16 @@
+id: cc-q-0009
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen bringt am Eingang seines Lagers Schilder mit der Aufschrift \"Dieser Bereich wird videoüberwacht\" an."
+question: "Was ist der Hauptzweck des Schildes selbst?"
+options:
+  - { id: a, text: "Detektiv" }
+  - { id: b, text: "Korrektiv" }
+  - { id: c, text: "Abschreckend" }
+  - { id: d, text: "Kompensierend" }
+explanation:
+  correct: "Ein Warnschild hält Personen davon ab, einen unbefugten Versuch zu unternehmen. Das entspricht einem abschreckenden Zweck."
+  wrong:
+    a: "Die Kamera wirkt detektiv; das Schild selbst zeichnet nichts auf."
+    b: "Korrektive Kontrollen beheben bereits entstandene Schäden."
+    d: "Kompensierende Kontrollen ersetzen eine nicht verfügbare Kontrolle."

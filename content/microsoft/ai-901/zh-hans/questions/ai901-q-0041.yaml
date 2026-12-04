@@ -1,0 +1,16 @@
+id: ai901-q-0041
+exam: ai-901
+lang: zh-hans
+scenario: "一家酒店想要一个助手，通过调用餐厅的 API 查询餐位空余情况并预订。"
+question: "这属于哪种 AI 工作负载？"
+options:
+  - { id: a, text: "智能体 AI" }
+  - { id: b, text: "文本分析" }
+  - { id: c, text: "语音合成" }
+  - { id: d, text: "图像生成" }
+explanation:
+  correct: "智能体将模型与工具结合使用来执行操作。"
+  wrong:
+    b: "提取含义，不执行操作。"
+    c: "生成音频。"
+    d: "创建图像。"

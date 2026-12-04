@@ -1,0 +1,31 @@
+id: cissp-q-0165
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vulnerability scan report lists 400 findings, including some on servers that were decommissioned last month."
+question: "What should the analyst do before reporting?"
+options:
+  - { id: a, text: "Send all 400 findings to every system owner" }
+  - { id: b, text: "Delete the report and rescan next year" }
+  - { id: c, text: "Report only the critical findings without checking them" }
+  - { id: d, text: "Validate the findings, remove false positives and stale assets, and prioritize by risk" }
+answer: [d]
+explanation:
+  correct: "Test output must be analyzed and validated before it is reported, so owners get accurate, prioritized actions."
+  wrong:
+    a: "Noise causes owners to ignore the report."
+    b: "Loses useful data."
+    c: "Unchecked results may be false positives."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+    title: "Vulnerability assessment (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["vulnerability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

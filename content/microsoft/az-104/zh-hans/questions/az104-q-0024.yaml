@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: zh-hans
+scenario: "Azure 文件共享的用户希望通过 Windows 的“以前的版本”还原某份文档的昨日版本。"
+question: "必须事先具备什么？"
+options:
+  - { id: a, text: "Blob 版本控制" }
+  - { id: b, text: "生命周期管理" }
+  - { id: c, text: "SAS 令牌" }
+  - { id: d, text: "Azure 文件共享的共享快照" }
+explanation:
+  correct: "共享快照提供时间点的只读副本，用户可以通过“以前的版本”进行浏览。"
+  wrong:
+    a: "适用于 Blob。"
+    b: "用于移动或删除数据。"
+    c: "用于访问控制。"

@@ -1,0 +1,16 @@
+id: netp-q-0035
+exam: netplus
+lang: pt-br
+scenario: "Uma empresa quer que os dispositivos de rede sejam configurados a partir de um controlador central que separa o plano de controle do plano de dados."
+question: "Qual conceito é este?"
+options:
+  - { id: a, text: "Espelhamento de porta" }
+  - { id: b, text: "Redes definidas por software (SDN)" }
+  - { id: c, text: "Spanning tree" }
+  - { id: d, text: "Agregação de links" }
+explanation:
+  correct: "A SDN centraliza a lógica de controle em um controlador que programa os dispositivos de encaminhamento."
+  wrong:
+    a: "Cópia de tráfego."
+    c: "Prevenção de laços."
+    d: "Agrupamento de links."

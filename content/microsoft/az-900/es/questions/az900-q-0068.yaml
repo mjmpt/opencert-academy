@@ -1,0 +1,16 @@
+id: az900-q-0068
+exam: az-900
+lang: es
+scenario: "Un contratista de defensa debe mantener cargas de trabajo clasificadas en hardware que controla por completo, sin compartirlo con otros clientes."
+question: "¿Qué modelo de nube encaja mejor?"
+options:
+  - { id: a, text: "Nube pública" }
+  - { id: b, text: "Nube privada" }
+  - { id: c, text: "Solo SaaS" }
+  - { id: d, text: "Nube pública serverless" }
+explanation:
+  correct: "Una nube privada la usa una sola organización y da el mayor control sobre el hardware."
+  wrong:
+    a: "El hardware es compartido y lo opera el proveedor."
+    c: "Es un tipo de entrega, no un modelo de despliegue, y lo opera el proveedor."
+    d: "Sigue siendo hardware compartido del proveedor."

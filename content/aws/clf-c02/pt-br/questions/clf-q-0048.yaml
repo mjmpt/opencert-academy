@@ -1,0 +1,20 @@
+id: clf-q-0048
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma equipe revisa os custos de transferência de dados na AWS.
+question: >
+  Qual afirmação é verdadeira na maioria dos casos?
+options:
+  - { id: a, text: "Dados que chegam da internet são gratuitos, dados que saem para a internet são cobrados" }
+  - { id: b, text: "Dados que saem para a internet são gratuitos, dados que chegam são cobrados" }
+  - { id: c, text: "Toda transferência de dados é gratuita dentro e fora da AWS" }
+  - { id: d, text: "A transferência é cobrada igual nas duas direções" }
+explanation:
+  correct: >
+    A AWS em geral não cobra a transferência de entrada. A saída para a internet é cobrada
+    por GB e é um dos principais fatores de custo.
+  wrong:
+    b: "As direções estão trocadas."
+    c: "A saída e a transferência entre Regiões são cobradas."
+    d: "A entrada costuma ser gratuita, então as direções não têm o mesmo preço."

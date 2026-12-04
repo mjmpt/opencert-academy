@@ -1,0 +1,30 @@
+id: cdl-q-0045
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer delays its cloud program for three years while competitors launch AI-based personalization and same-day delivery apps."
+question: "What is the main business risk of not adopting cloud in this case?"
+options:
+  - { id: a, text: "Losing competitiveness and agility as rivals ship new services faster" }
+  - { id: b, text: "Being unable to use email" }
+  - { id: c, text: "Automatic loss of all on-premises data" }
+  - { id: d, text: "Paying higher cloud bills" }
+answer: [a]
+explanation:
+  correct: "The risk of not moving is falling behind competitors who use cloud speed, scale, data and AI."
+  wrong:
+    b: "Email works without a cloud program."
+    c: "Staying on premises does not delete data."
+    d: "The retailer is not using the cloud, so it has no cloud bill."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0030
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Bank baut Private-Cloud-Server auf und möchte manipulierte Bootloader erkennen."
+question: "Welche Hardware-Funktion hilft dabei?"
+options:
+  - { id: a, text: "TPM mit Secure Boot und Measured Boot" }
+  - { id: b, text: "RAID-Controller" }
+  - { id: c, text: "Größerer CPU-Cache" }
+  - { id: d, text: "Doppelte Netzteile" }
+explanation:
+  correct: "TPMs messen die Boot-Kette und unterstützen Secure Boot."
+  wrong:
+    b: "Speicherredundanz."
+    c: "Leistung."
+    d: "Verfügbarkeit."

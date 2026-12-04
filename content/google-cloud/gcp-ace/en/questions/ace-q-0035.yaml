@@ -1,0 +1,31 @@
+id: ace-q-0035
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants alerts on VM memory usage, but the metric does not appear in Cloud Monitoring."
+question: "What is missing?"
+options:
+  - { id: a, text: "A log sink" }
+  - { id: b, text: "A budget" }
+  - { id: c, text: "The Ops Agent installed on the VM" }
+  - { id: d, text: "A Shared VPC" }
+answer: [c]
+explanation:
+  correct: "Memory and disk usage inside the guest OS need the Ops Agent; Compute Engine reports only hypervisor-level metrics by default."
+  wrong:
+    a: "Sinks route logs."
+    b: "Budgets track cost."
+    d: "Unrelated to metrics."
+sources:
+  - url: https://cloud.google.com/monitoring/agent/ops-agent
+    title: "Ops Agent overview"
+    checked: 2026-11-22
+    expect: ["ops agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

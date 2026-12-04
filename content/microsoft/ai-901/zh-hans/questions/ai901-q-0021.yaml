@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: zh-hans
+scenario: "一个团队为其智能体构建客户端应用程序，并希望避免在应用中存储 API 密钥。"
+question: "推荐的身份验证方式是什么？"
+options:
+  - { id: a, text: "在源代码中硬编码密钥" }
+  - { id: b, text: "使用基于角色的访问的 Microsoft Entra ID 身份验证" }
+  - { id: c, text: "在公共存储库中共享一个密钥" }
+  - { id: d, text: "禁用身份验证" }
+explanation:
+  correct: "结合 RBAC 的 Entra ID 身份验证可避免长期有效的密钥，并将访问权限绑定到身份。"
+  wrong:
+    a: "不安全。"
+    c: "不安全。"
+    d: "不可接受。"

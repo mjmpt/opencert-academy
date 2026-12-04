@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: it
+scenario: "Un assistente solo vocale funziona bene per la maggior parte degli utenti, ma non può essere usato dai clienti sordi."
+question: "Quale principio deve affrontare il team di progettazione?"
+options:
+  - { id: a, text: "Equità" }
+  - { id: b, text: "Trasparenza" }
+  - { id: c, text: "Privacy e sicurezza informatica" }
+  - { id: d, text: "Inclusività" }
+explanation:
+  correct: "L'inclusività significa progettare in modo che persone di ogni capacità possano usare il sistema, per esempio con alternative testuali."
+  wrong:
+    a: "L'equità riguarda esiti disuguali per persone simili."
+    b: "Riguarda la comprensione del sistema."
+    c: "Riguarda la protezione dei dati."

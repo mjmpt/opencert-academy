@@ -1,0 +1,16 @@
+id: ai901-q-0036
+exam: ai-901
+lang: zh-hant
+scenario: "使用者回報 AI 系統的錯誤，但沒有人知道應由哪個團隊負責修正。"
+question: "實務上缺少了哪一項原則？"
+options:
+  - { id: a, text: "包容性" }
+  - { id: b, text: "透明性" }
+  - { id: c, text: "公平性" }
+  - { id: d, text: "問責性" }
+explanation:
+  correct: "問責性需要指定負責人、治理機制與事件處理流程。"
+  wrong:
+    a: "包容性與所有人都能使用有關。"
+    b: "透明性與理解系統有關。"
+    c: "公平性與平等對待有關。"

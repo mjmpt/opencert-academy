@@ -1,0 +1,16 @@
+id: aif-q-0016
+exam: aif-c01
+lang: fr
+scenario: "Une équipe data science souhaite choisir un modèle pré-entraîné open source et le déployer dans son propre compte en quelques étapes."
+question: "Quelle fonctionnalité AWS convient ?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+explanation:
+  correct: "SageMaker JumpStart propose des modèles pré-entraînés et open source, qui peuvent être déployés et affinés dans SageMaker AI."
+  wrong:
+    a: "Guardrails filtre les entrées et les sorties."
+    c: "Trusted Advisor vérifie les bonnes pratiques."
+    d: "Quick sert à l'analyse de données et aux tableaux de bord."

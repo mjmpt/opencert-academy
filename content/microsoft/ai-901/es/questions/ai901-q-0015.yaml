@@ -1,0 +1,16 @@
+id: ai901-q-0015
+exam: ai-901
+lang: es
+scenario: "El asistente de chat de una tienda debe ser educado, responder solo sobre la tienda y dar el teléfono cuando no sepa algo."
+question: "¿Dónde deben ir estas reglas?"
+options:
+  - { id: a, text: "En el mensaje del sistema" }
+  - { id: b, text: "En el prompt de cada cliente" }
+  - { id: c, text: "En el nombre de la implementación" }
+  - { id: d, text: "Solo en la configuración del filtro de contenido" }
+explanation:
+  correct: "El mensaje del sistema fija el papel, el tono, el alcance y las reglas del asistente para toda la conversación."
+  wrong:
+    b: "Los clientes no deberían escribir las reglas."
+    c: "Los nombres no cambian el comportamiento."
+    d: "Los filtros bloquean contenido dañino; no definen alcance ni tono."

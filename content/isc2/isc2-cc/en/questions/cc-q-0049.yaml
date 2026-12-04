@@ -1,0 +1,31 @@
+id: cc-q-0049
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A university cannot say how many cloud subscriptions and AI tools its departments pay for."
+question: "Which practice addresses this first?"
+options:
+  - { id: a, text: "A maintained asset inventory that includes cloud services and software" }
+  - { id: b, text: "More firewalls" }
+  - { id: c, text: "Annual penetration tests" }
+  - { id: d, text: "Stronger passwords" }
+answer: [a]
+explanation:
+  correct: "You cannot protect what you do not know. Asset inventory includes hardware, software, cloud and SaaS services."
+  wrong:
+    b: "Firewalls do not tell you what services exist."
+    c: "Tests need a known scope first."
+    d: "Passwords do not reveal unknown assets."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/asset
+    title: "Asset (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["asset"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

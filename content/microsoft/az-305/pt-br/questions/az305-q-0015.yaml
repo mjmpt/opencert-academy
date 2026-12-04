@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: pt-br
+scenario: "Um novo ambiente do Azure precisa começar com identidade, rede, políticas e logs configurados da mesma forma para toda carga de trabalho futura."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Montar manualmente cada assinatura de carga de trabalho" }
+  - { id: b, text: "Uma zona de destino (landing zone) do Azure baseada na arquitetura de referência do Cloud Adoption Framework" }
+  - { id: c, text: "Uma única VNet para todas as cargas de trabalho" }
+  - { id: d, text: "Esperar até que as cargas de trabalho cheguem" }
+explanation:
+  correct: "As zonas de destino oferecem um ambiente preparado e governado, com grupos de gerenciamento, políticas, rede e monitoramento para as cargas de trabalho."
+  wrong:
+    a: "Resulta em configurações inconsistentes."
+    c: "Não oferece uma base de governança."
+    d: "Ajustar depois é bem mais difícil."

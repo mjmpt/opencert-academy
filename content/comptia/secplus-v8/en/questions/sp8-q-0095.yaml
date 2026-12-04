@@ -1,0 +1,31 @@
+id: sp8-q-0095
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Remote staff use a full-tunnel VPN that gives them access to the whole internal network. The company wants each user to reach only the applications they need, checked per session."
+question: "What should replace the VPN for staff?"
+options:
+  - { id: a, text: "Zero Trust network access" }
+  - { id: b, text: "A larger VPN concentrator" }
+  - { id: c, text: "SD-WAN between home offices" }
+  - { id: d, text: "A screened subnet" }
+answer: [a]
+explanation:
+  correct: "ZTNA publishes individual applications to authenticated users on healthy devices, instead of the whole network."
+  wrong:
+    b: "It keeps network-wide access."
+    c: "SD-WAN connects sites, not per-app user access."
+    d: "A DMZ hosts public services."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access
+    title: "What is Global Secure Access? (Microsoft Learn)"
+    checked: 2026-11-25
+    expect: ["Security Service Edge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

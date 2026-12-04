@@ -1,0 +1,20 @@
+id: az900-q-0001
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan logistik memindahkan aplikasi perencanaan rute ke virtual machine Azure.
+  Pemindaian keamanan menandai adanya pembaruan sistem operasi yang hilang pada VM tersebut.
+question: >
+  Siapa yang bertanggung jawab untuk menginstal pembaruan tersebut?
+options:
+  - { id: a, text: "Microsoft, karena VM berjalan di pusat data Azure" }
+  - { id: b, text: "Perusahaan, karena sistem operasi tamu dari VM IaaS adalah tanggung jawab pelanggan" }
+  - { id: c, text: "Microsoft, karena Azure menambal setiap VM secara otomatis secara default" }
+  - { id: d, text: "Vendor perangkat keras yang memasok host fisik" }
+explanation:
+  correct: >
+    Virtual machine adalah infrastructure as a service. Pada IaaS, Microsoft menjalankan host fisik, jaringan, dan pusat data, sedangkan pelanggan mengelola sistem operasi tamu, termasuk pembaruan.
+  wrong:
+    a: Microsoft memiliki lapisan fisik, bukan sistem operasi di dalam VM IaaS.
+    c: Azure menawarkan alat pembaruan, tetapi menambal OS tamu dari VM tetap menjadi tanggung jawab pelanggan.
+    d: Pelanggan tidak memiliki hubungan dengan vendor perangkat keras di Azure. Microsoft memiliki host fisik.

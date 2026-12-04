@@ -1,0 +1,17 @@
+id: dva-q-0027
+exam: dva-c02
+lang: zh-hans
+scenario: "移动应用需要用户注册和登录，然后使用临时 AWS 凭证将照片直接上传到特定于用户的 S3 前缀。"
+question: "哪种组合合适？"
+options:
+  - { id: a, text: "为每个应用用户创建 IAM 用户" }
+  - { id: b, text: "仅使用 Cognito 用户池 (user pool)" }
+  - { id: c, text: "使用 Cognito 用户池进行登录，并使用身份池 (identity pool) 将令牌交换为临时 AWS 凭证" }
+  - { id: d, text: "在 API Gateway 中为每个用户设置一个 API 密钥" }
+answer: [c]
+explanation:
+  correct: "用户池对用户进行身份验证并签发 JWT；身份池将这些令牌交换为临时的、有范围限制的 AWS 凭证。"
+  wrong:
+    a: "无法扩展且会产生长期凭证。"
+    b: "签发令牌但不分发 AWS 凭证。"
+    d: "API 密钥用于使用计划，而不是用户身份。"

@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: zh-hant
+scenario: "使用者可以在入口網站中看到某台 VM，但無法啟動它。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "該使用者在該範圍只有 Reader 角色" }
+  - { id: b, text: "該 VM 具有 CanNotDelete 鎖定" }
+  - { id: c, text: "該使用者沒有 Microsoft 365 授權" }
+  - { id: d, text: "該 VM 位於可用性集中" }
+explanation:
+  correct: "Reader 只允許檢視，不允許任何動作；啟動 VM 需要具有啟動動作的角色。"
+  wrong:
+    b: "該鎖定阻止的是刪除，而不是啟動。"
+    c: "與 Azure 資源動作無關。"
+    d: "不會影響權限。"

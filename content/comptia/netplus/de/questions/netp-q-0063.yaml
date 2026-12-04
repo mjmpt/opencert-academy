@@ -1,0 +1,16 @@
+id: netp-q-0063
+exam: netplus
+lang: de
+scenario: "Ein Team muss Schnittstellenzähler sicher sowie mit Authentifizierung und Verschlüsselung von Switches auslesen."
+question: "Welche Protokollversion sollte verwendet werden?"
+options:
+  - { id: a, text: "SNMPv1" }
+  - { id: b, text: "SNMPv2c" }
+  - { id: c, text: "SNMPv3" }
+  - { id: d, text: "Telnet" }
+explanation:
+  correct: "SNMPv3 ergänzt Authentifizierung und Verschlüsselung über das User-based Security Model."
+  wrong:
+    a: "Community-Strings im Klartext."
+    b: "Community-Strings im Klartext."
+    d: "Kein Monitoring-Protokoll und unsicher."

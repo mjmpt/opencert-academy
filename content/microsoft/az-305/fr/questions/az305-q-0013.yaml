@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: fr
+scenario: "Les auditeurs veulent une vue continue de la conformité aux contrôles ISO 27001 sur l'ensemble des abonnements."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Le tableau de bord de conformité réglementaire de Microsoft Defender for Cloud, avec la norme correspondante attribuée" }
+  - { id: b, text: "Les recommandations de coût d'Azure Advisor" }
+  - { id: c, text: "Un tableur mensuel" }
+  - { id: d, text: "Les verrous de ressources" }
+explanation:
+  correct: "Defender for Cloud associe les normes intégrées ou personnalisées aux évaluations d'Azure Policy et affiche la conformité par contrôle."
+  wrong:
+    b: "Il s'agit du coût, pas de la conformité."
+    c: "Ce n'est pas continu."
+    d: "Sans rapport avec l'évaluation de la conformité."

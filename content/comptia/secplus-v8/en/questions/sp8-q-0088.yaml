@@ -1,0 +1,31 @@
+id: sp8-q-0088
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Attackers breach a managed service provider and use its remote management tool to reach dozens of its customers."
+question: "Which threat vector does this describe?"
+options:
+  - { id: a, text: "Watering hole" }
+  - { id: b, text: "Typosquatting" }
+  - { id: c, text: "Supply chain through a managed service provider" }
+  - { id: d, text: "Bluetooth attack" }
+answer: [c]
+explanation:
+  correct: "The attackers reach victims through a trusted provider with privileged access, which is a supply chain vector."
+  wrong:
+    a: "That compromises a website visited by targets."
+    b: "That uses look-alike domains."
+    d: "No wireless proximity is involved."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    title: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)"
+    checked: 2026-11-25
+    expect: ["supply chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

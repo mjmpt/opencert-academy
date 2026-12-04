@@ -1,0 +1,16 @@
+id: az900-q-0122
+exam: az-900
+lang: ja
+scenario: "ブランチのファイルサーバーは、共有のマスターコピーがAzureに存在する状態でローカルキャッシュを維持し、双方向で同期する必要があります。"
+question: "どのツールが適合しますか。"
+options:
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Storage Explorer" }
+explanation:
+  correct: "Azure File Syncは、Windows ServerをAzureファイル共有と同期させ、コールドファイルをクラウドに階層化できます。"
+  wrong:
+    b: "実行ごとの一方向のコピーです。"
+    c: "オフライン転送です。"
+    d: "手動のGUIツールです。"

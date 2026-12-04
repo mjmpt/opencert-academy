@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: de
+scenario: "Jeder Mitarbeitende, dessen Abteilungsattribut \"Warehouse\" lautet, soll automatisch zu einer Gruppe hinzugefügt und bei Änderung der Abteilung wieder entfernt werden."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Eine zugewiesene Sicherheitsgruppe, die wöchentlich aktualisiert wird" }
+  - { id: b, text: "Eine Microsoft 365-Gruppe, bei der Besitzer die Mitglieder verwalten" }
+  - { id: c, text: "Eine Sicherheitsgruppe mit dynamischer Mitgliedschaft auf Basis des Abteilungsattributs" }
+  - { id: d, text: "Eine Verwaltungseinheit" }
+explanation:
+  correct: "Dynamische Mitgliedschaftsregeln fügen Benutzer anhand von Attributen automatisch hinzu und entfernen sie wieder; dies erfordert Microsoft Entra ID P1."
+  wrong:
+    a: "Manuell und fehleranfällig."
+    b: "Ebenfalls manuell."
+    d: "Begrenzt den Verwaltungsbereich, nicht die Mitgliedschaft."

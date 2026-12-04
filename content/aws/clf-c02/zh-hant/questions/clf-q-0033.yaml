@@ -1,0 +1,16 @@
+id: clf-q-0033
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司在 EC2 上執行 SQL Server，每個月都要花好幾個小時在修補、備份與備援設定上。它希望保留 SQL Server。"
+question: "哪一項變更能免除大部分的這些工作？"
+options:
+  - { id: a, text: "改用容量更大、儲存空間更多的 EC2 執行個體" }
+  - { id: b, text: "把資料遷移到 Amazon DynamoDB" }
+  - { id: c, text: "改用具多可用區的 Amazon RDS for SQL Server" }
+  - { id: d, text: "把資料庫檔案移到 Amazon S3" }
+explanation:
+  correct: "RDS 是受管的關聯式資料庫。AWS 會處理修補、自動備份與多可用區備援執行個體，而 SQL Server 也是其支援的引擎。"
+  wrong:
+    a: "更大的 EC2 執行個體仍然保留所有的營運工作。"
+    b: "DynamoDB 是 NoSQL，這意味著必須重寫應用程式。"
+    d: "S3 是物件儲存，無法執行 SQL Server 資料庫。"

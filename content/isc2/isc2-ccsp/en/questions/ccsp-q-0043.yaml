@@ -1,0 +1,31 @@
+id: ccsp-q-0043
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance wants to charge each business unit for the exact compute hours and storage it used last month."
+question: "Which cloud characteristic makes this chargeback possible?"
+options:
+  - { id: a, text: "On-demand self-service" }
+  - { id: b, text: "Rapid elasticity" }
+  - { id: c, text: "Multi-tenancy" }
+  - { id: d, text: "Measured service" }
+answer: [d]
+explanation:
+  correct: "Measured service means resource use is monitored, controlled and reported, which supports chargeback and showback."
+  wrong:
+    a: "Lets users provision without human interaction."
+    b: "About scaling capacity."
+    c: "About sharing infrastructure between tenants."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

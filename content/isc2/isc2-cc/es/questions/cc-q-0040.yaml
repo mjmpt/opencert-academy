@@ -1,0 +1,16 @@
+id: cc-q-0040
+exam: isc2-cc
+lang: es
+scenario: "Un equipo publica un valor SHA-256 junto a una descarga de software para que los usuarios puedan verificar el archivo."
+question: "¿Qué objetivo de seguridad respalda el hash?"
+options:
+  - { id: a, text: "Confidencialidad" }
+  - { id: b, text: "Integridad" }
+  - { id: c, text: "Disponibilidad" }
+  - { id: d, text: "Autenticación del usuario" }
+explanation:
+  correct: "Cualquier cambio en el archivo produce un hash distinto, así que los usuarios pueden detectar una manipulación o una corrupción."
+  wrong:
+    a: "Un hash no oculta el archivo."
+    c: "El hash no mantiene el archivo accesible."
+    d: "Verifica el archivo, no al usuario."

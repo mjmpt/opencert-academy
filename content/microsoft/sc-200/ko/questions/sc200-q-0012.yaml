@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: ko
+scenario: "CISO는 Sentinel에서 지난 30일 동안 국가별 로그인 실패와 심각도별 인시던트 수를 보여 주는 대시보드를 원합니다."
+question: "분석가는 무엇을 구축해야 합니까?"
+options:
+  - { id: a, text: "자동화 규칙" }
+  - { id: b, text: "플레이북" }
+  - { id: c, text: "관심 목록(Watchlist)" }
+  - { id: d, text: "적합한 템플릿이 있는 경우 템플릿에서 시작하여 구축하는 통합 문서(Workbook)" }
+explanation:
+  correct: "통합 문서는 쿼리와 차트로 Sentinel 데이터를 시각화하며 템플릿은 미리 만들어진 대시보드를 제공합니다."
+  wrong:
+    a: "인시던트 처리를 자동화합니다."
+    b: "작업을 실행합니다."
+    c: "참조 데이터를 저장합니다."

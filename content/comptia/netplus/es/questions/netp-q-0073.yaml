@@ -1,0 +1,16 @@
+id: netp-q-0073
+exam: netplus
+lang: es
+scenario: "Una impresora siempre debe recibir la misma dirección IP desde DHCP."
+question: "¿Qué debe configurarse?"
+options:
+  - { id: a, text: "Una exclusión" }
+  - { id: b, text: "Una concesión más corta" }
+  - { id: c, text: "Una reserva basada en la dirección MAC de la impresora" }
+  - { id: d, text: "Un segundo ámbito" }
+explanation:
+  correct: "Una reserva vincula una dirección a un identificador del cliente, como la dirección MAC."
+  wrong:
+    a: "Quita direcciones del pool."
+    b: "No fija la dirección."
+    d: "No es necesario."

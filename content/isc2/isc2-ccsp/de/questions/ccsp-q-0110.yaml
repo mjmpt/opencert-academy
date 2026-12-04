@@ -1,0 +1,16 @@
+id: ccsp-q-0110
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Sicherheitsteam muss eine Webanwendung eines Drittanbieters im Staging testen. Es hat keinen Zugriff auf den Quellcode."
+question: "Welcher Testansatz passt?"
+options:
+  - { id: a, text: "Dynamic Application Security Testing gegen die laufende Anwendung" }
+  - { id: b, text: "Statische Analyse des Quellcodes" }
+  - { id: c, text: "Code-Review" }
+  - { id: d, text: "Unit-Tests" }
+explanation:
+  correct: "DAST testet eine laufende Anwendung von außen und benötigt keinen Quellcode."
+  wrong:
+    b: "Kein Quellcode verfügbar."
+    c: "Kein Quellcode verfügbar."
+    d: "Werden von den Entwicklern zusammen mit dem Code geschrieben."

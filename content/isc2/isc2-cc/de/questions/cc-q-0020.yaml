@@ -1,0 +1,16 @@
+id: cc-q-0020
+exam: isc2-cc
+lang: de
+scenario: "Ein Buchhalter erhält einen Anruf, der genau wie die Stimme des CEO klingt, und wird um eine dringende Überweisung an einen neuen Lieferanten gebeten."
+question: "Was sollte der Buchhalter zuerst tun?"
+options:
+  - { id: a, text: "Schnell zahlen, da die Stimme übereinstimmt" }
+  - { id: b, text: "Die Anfrage über einen bekannten, unabhängigen Kanal verifizieren" }
+  - { id: c, text: "Die Nummer zurückrufen, von der aus angerufen wurde" }
+  - { id: d, text: "Dem Anrufer eine Frage stellen, die nur der CEO beantworten kann" }
+explanation:
+  correct: "Zahlungsanweisungen und Änderungen von Bankverbindungen müssen über einen bereits hinterlegten Kanal bestätigt werden, nicht über den Kanal der Anfrage. Durch KI-Stimmklonen ist die Stimme allein nicht mehr verlässlich."
+  wrong:
+    a: "Stimmen können mithilfe von KI geklont werden."
+    c: "Der Angreifer könnte diese Nummer kontrollieren."
+    d: "Ein gut vorbereiteter Angreifer kennt möglicherweise die Antwort; nutzen Sie daher einen unabhängigen Kanal."

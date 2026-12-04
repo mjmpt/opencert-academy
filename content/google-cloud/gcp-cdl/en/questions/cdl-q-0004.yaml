@@ -1,0 +1,31 @@
+id: cdl-q-0004
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bank keeps its core banking system in its own datacenter and runs analytics on Google Cloud, with the two connected."
+question: "Which cloud architecture is this?"
+options:
+  - { id: a, text: "Private cloud only" }
+  - { id: b, text: "Multicloud" }
+  - { id: c, text: "Hybrid cloud" }
+  - { id: d, text: "SaaS" }
+answer: [c]
+explanation:
+  correct: "Hybrid cloud connects on-premises or private infrastructure with a public cloud."
+  wrong:
+    a: "Part of the workload runs in a public cloud."
+    b: "Multicloud means more than one public cloud provider; only one is named here."
+    d: "SaaS is a service model, not an architecture mixing locations."
+sources:
+  - url: https://cloud.google.com/learn/what-is-hybrid-cloud
+    title: "What is hybrid cloud? (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["hybrid cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

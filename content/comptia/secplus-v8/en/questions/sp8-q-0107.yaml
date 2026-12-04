@@ -1,0 +1,31 @@
+id: sp8-q-0107
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst copies a suspect laptop's disk for analysis and must prove later that the copy matches the original."
+question: "What should the analyst do?"
+options:
+  - { id: a, text: "Use a write blocker and record a hash of the original and the image" }
+  - { id: b, text: "Boot the laptop and copy the user folder" }
+  - { id: c, text: "Compress the disk to save space" }
+  - { id: d, text: "Email the image to Legal" }
+answer: [a]
+explanation:
+  correct: "A write blocker prevents changes, and matching hashes prove the image is identical to the original."
+  wrong:
+    b: "Booting changes the disk."
+    c: "It does not prove integrity."
+    d: "Transfer does not prove integrity and breaks custody controls."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-25
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

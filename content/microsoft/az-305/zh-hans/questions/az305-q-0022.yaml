@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: zh-hans
+scenario: "一个以 userId 为分区键的 Cosmos DB 容器出现热分区，因为少数企业用户产生了大部分写入。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "使用强一致性" }
+  - { id: b, text: "仅添加更多区域" }
+  - { id: c, text: "改用 Queue Storage" }
+  - { id: d, text: "选择基数更高的分区键，例如层次化键或合成键" }
+explanation:
+  correct: "要实现均匀分布，分区键需要具有大量不同的值，并且访问要均衡。"
+  wrong:
+    a: "它不能分散负载。"
+    b: "它不能解决热键问题。"
+    c: "这是另一种服务。"

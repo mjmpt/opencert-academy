@@ -1,0 +1,16 @@
+id: cissp-q-0087
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一名受信任的员工在不寻常的时段下载了大量客户数据，但没有任何规则被触发。"
+question: "哪种能力最有可能发现这一行为？"
+options:
+  - { id: a, text: "用户与实体行为分析（UEBA）" }
+  - { id: b, text: "基于特征码的杀毒软件" }
+  - { id: c, text: "无状态包过滤器" }
+  - { id: d, text: "Web 应用防火墙" }
+explanation:
+  correct: "UEBA 会建立正常行为的基线，并标记偏离情况，例如异常的数据量和时间。"
+  wrong:
+    b: "用户窃取数据的行为不存在恶意软件特征码。"
+    c: "它不进行行为分析。"
+    d: "它用于保护 Web 应用免受攻击。"

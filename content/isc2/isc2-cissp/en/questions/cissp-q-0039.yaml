@@ -1,0 +1,31 @@
+id: cissp-q-0039
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a classified system, a user cleared for Secret tries to save a summary into an Unclassified folder."
+question: "Which Bell-LaPadula rule blocks this?"
+options:
+  - { id: a, text: "Simple security property (no read up)" }
+  - { id: b, text: "Star property (no write down)" }
+  - { id: c, text: "Biba simple integrity" }
+  - { id: d, text: "Clark-Wilson separation of duties" }
+answer: [b]
+explanation:
+  correct: "The star property stops writing to a lower classification, preventing leaks."
+  wrong:
+    a: "That covers reading."
+    c: "Biba is about integrity."
+    d: "Different model."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_label
+    title: "Security label (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["label"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

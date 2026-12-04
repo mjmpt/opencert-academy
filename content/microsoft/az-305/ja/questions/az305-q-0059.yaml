@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: ja
+scenario: "ある Web サイトは 2 つのリージョンで稼働しており、数秒でフェイルオーバーし、エッジで WAF とキャッシュを使う必要があります。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "1 つのリージョンの Application Gateway" }
+explanation:
+  correct: "Front Door は、Anycast、高速なフェイルオーバー、キャッシュ、WAF を備えたグローバルなレイヤー 7 のサービスです。"
+  wrong:
+    a: "DNS ベースで、フェイルオーバーは TTL に依存します。また、WAF はありません。"
+    b: "リージョナルなレイヤー 4 のサービスです。"
+    d: "リージョナルなサービスだけです。"

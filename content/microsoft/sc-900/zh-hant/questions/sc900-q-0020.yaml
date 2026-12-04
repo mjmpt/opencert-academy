@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: zh-hant
+scenario: "在公開的程式碼儲存庫中發現了一組資料庫連接字串。"
+question: "像這樣的機密應該儲存在哪裡？"
+options:
+  - { id: a, text: "應用程式的設定檔中" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "網路安全群組" }
+explanation:
+  correct: "Key Vault 以存取控制與記錄功能儲存機密、金鑰與憑證。"
+  wrong:
+    a: "很容易外洩。"
+    c: "這是遠端存取服務。"
+    d: "這是網路篩選。"

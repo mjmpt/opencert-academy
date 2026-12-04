@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: es
+scenario: "Una investigación necesita los eventos de acceso al buzón (MailItemsAccessed) para delimitar qué leyó un atacante, y registros durante un año."
+question: "¿Qué solución de auditoría lo proporciona?"
+options:
+  - { id: a, text: "Audit (Standard) con la retención por defecto" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "Una retención de eDiscovery" }
+explanation:
+  correct: "Audit (Premium) añade una retención más larga y eventos importantes como MailItemsAccessed para las investigaciones forenses."
+  wrong:
+    a: "La retención por defecto es más corta y no incluye algunos eventos de alto valor."
+    b: "Se centra en el Active Directory local."
+    d: "Conserva el contenido, no los eventos de auditoría."

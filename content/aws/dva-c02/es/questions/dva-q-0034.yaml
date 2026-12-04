@@ -1,0 +1,16 @@
+id: dva-q-0034
+exam: dva-c02
+lang: es
+scenario: "El rol de una función de Lambda tiene kms:Decrypt en su política de IAM, pero el descifrado con una clave administrada por el cliente falla con AccessDenied."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "La política de clave no permite a la cuenta ni al rol usar la clave" }
+  - { id: b, text: "El tiempo de espera de la función es demasiado corto" }
+  - { id: c, text: "La clave tiene la rotación automática habilitada" }
+  - { id: d, text: "El texto cifrado se creó con una versión anterior de la clave" }
+explanation:
+  correct: "Las claves de KMS están protegidas por políticas de clave. Las políticas de IAM solo funcionan si la política de clave permite a la cuenta (o al rol) usarla."
+  wrong:
+    b: "Provocaría tiempos de espera, no AccessDenied."
+    c: "La rotación no bloquea el descifrado."
+    d: "KMS conserva el material antiguo de la clave para descifrar."

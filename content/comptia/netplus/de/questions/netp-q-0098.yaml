@@ -1,0 +1,16 @@
+id: netp-q-0098
+exam: netplus
+lang: de
+scenario: "Eine Behebung wurde durchgeführt und Benutzer bestätigen, dass der Dienst funktioniert."
+question: "Was bleibt noch zu tun, um die Methodik abzuschließen?"
+options:
+  - { id: a, text: "Falls zutreffend Präventivmaßnahmen umsetzen und anschließend Ergebnisse, Maßnahmen und Resultate dokumentieren" }
+  - { id: b, text: "Nichts" }
+  - { id: c, text: "Von Schritt eins neu beginnen" }
+  - { id: d, text: "An den Hersteller eskalieren" }
+explanation:
+  correct: "Überprüfen, ein erneutes Auftreten nach Möglichkeit verhindern und dokumentieren."
+  wrong:
+    b: "Dokumentation ist erforderlich."
+    c: "Nicht erforderlich."
+    d: "Nur wenn das Problem ungelöst bleibt."

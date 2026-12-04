@@ -1,0 +1,16 @@
+id: az305-q-0039
+exam: az-305
+lang: fr
+scenario: "Un serveur flexible PostgreSQL doit rester opérationnel automatiquement si sa zone tombe en panne, sans perte de données."
+question: "Quelle option convient ?"
+options:
+  - { id: a, text: "Un réplica en lecture dans la même zone" }
+  - { id: b, text: "Une sauvegarde géo-redondante uniquement" }
+  - { id: c, text: "Le niveau extensible (burstable)" }
+  - { id: d, text: "La haute disponibilité redondante par zone" }
+explanation:
+  correct: "La haute disponibilité redondante par zone conserve une instance de secours synchrone dans une autre zone, avec basculement automatique."
+  wrong:
+    a: "Asynchrone et dans la même zone."
+    b: "La restauration est lente."
+    c: "C'est un niveau de performance, pas de la haute disponibilité."

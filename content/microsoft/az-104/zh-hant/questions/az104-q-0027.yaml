@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: zh-hant
+scenario: "某個範本必須在多個環境中部署相同的儲存體帳戶，而且每次的名稱都不同。"
+question: "應該在哪裡定義這個名稱？"
+options:
+  - { id: a, text: "作為部署時提供的參數" }
+  - { id: b, text: "作為寫死在 resources 區段中的值" }
+  - { id: c, text: "作為輸出" }
+  - { id: d, text: "在 $schema 欄位中" }
+explanation:
+  correct: "參數用來提供每次部署都可能不同的值，通常來自參數檔案。"
+  wrong:
+    b: "這需要針對每個環境分別編輯。"
+    c: "輸出會在部署後回傳值。"
+    d: "這會定義範本的結構描述。"

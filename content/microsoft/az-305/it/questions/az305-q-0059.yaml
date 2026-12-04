@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: it
+scenario: "Un sito web gira in due regioni e deve passare al failover in pochi secondi, con WAF e cache al perimetro."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "Application Gateway in una sola regione" }
+explanation:
+  correct: "Front Door è un servizio globale di livello 7 con anycast, failover rapido, cache e WAF."
+  wrong:
+    a: "Basato su DNS; il failover dipende dal TTL e non include un WAF."
+    b: "Livello 4 regionale."
+    d: "Solo regionale."

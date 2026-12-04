@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: id
+scenario: "Sebuah bank di Eropa memerlukan pemrosesan model agar tetap berada di dalam Uni Eropa sambil tetap memanfaatkan kapasitas Microsoft di beberapa pusat data."
+question: "Jenis deployment manakah yang sesuai?"
+options:
+  - { id: a, text: "Deployment zona data untuk Uni Eropa" }
+  - { id: b, text: "Deployment standar global" }
+  - { id: c, text: "Deployment batch" }
+  - { id: d, text: "Deployment apa pun, karena prompt tidak pernah diproses" }
+explanation:
+  correct: "Deployment zona data menjaga pemrosesan tetap berada di dalam suatu wilayah geografis seperti Uni Eropa."
+  wrong:
+    b: "Global dapat memproses data di wilayah mana pun."
+    c: "Batch berkaitan dengan pekerjaan asinkron, bukan residensi."
+    d: "Prompt diproses oleh model."

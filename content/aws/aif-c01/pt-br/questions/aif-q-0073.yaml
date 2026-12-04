@@ -1,0 +1,16 @@
+id: aif-q-0073
+exam: aif-c01
+lang: pt-br
+scenario: "Uma financeira precisa informar a cada solicitante recusado quais fatores mais influenciaram a decisão tomada por um modelo de árvores com gradient boosting."
+question: "Qual técnica fornece explicações por decisão?"
+options:
+  - { id: a, text: "Atribuição de importância das características baseada em SHAP (valores de Shapley)" }
+  - { id: b, text: "Uma temperatura mais alta" }
+  - { id: c, text: "Pontuações BLEU" }
+  - { id: d, text: "Inferência em lote" }
+explanation:
+  correct: "O SHAP atribui a cada característica um valor de importância para uma previsão específica, o que dá explicações por decisão para modelos complexos."
+  wrong:
+    b: "A temperatura se aplica à amostragem generativa."
+    c: "O BLEU mede a sobreposição em tradução."
+    d: "A inferência em lote é um modo de processamento, não um método de explicação."

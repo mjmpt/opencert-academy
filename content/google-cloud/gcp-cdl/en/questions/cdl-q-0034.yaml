@@ -1,0 +1,31 @@
+id: cdl-q-0034
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security policy says no user or device is trusted because it is on the corporate network; every request is verified by identity and context."
+question: "What is this model called?"
+options:
+  - { id: a, text: "Perimeter security" }
+  - { id: b, text: "Defense by obscurity" }
+  - { id: c, text: "Least privilege" }
+  - { id: d, text: "Zero trust" }
+answer: [d]
+explanation:
+  correct: "Zero trust removes implicit trust based on network location and verifies every request."
+  wrong:
+    a: "Perimeter security trusts the inside of the network."
+    b: "Not a recognized model."
+    c: "Least privilege limits permissions but is not the network trust model."
+sources:
+  - url: https://cloud.google.com/learn/what-is-zero-trust
+    title: "What is zero trust security? (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

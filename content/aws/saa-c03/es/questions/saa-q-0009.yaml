@@ -1,0 +1,16 @@
+id: saa-q-0009
+exam: saa-c03
+lang: es
+scenario: "Una aplicación móvil necesita registro e inicio de sesión de usuarios con MFA y acceso con proveedores de identidad sociales."
+question: "¿Qué servicio encaja?"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "User pools de Amazon Cognito" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "Solo AWS STS" }
+explanation:
+  correct: "Los user pools de Cognito ofrecen identidad de clientes: registro, inicio de sesión, MFA y federación con proveedores sociales y empresariales."
+  wrong:
+    a: "Identity Center es para el acceso del personal a cuentas de AWS y aplicaciones de negocio."
+    c: "Ofrece Active Directory."
+    d: "STS emite credenciales; no ofrece un directorio de usuarios."

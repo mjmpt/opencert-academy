@@ -1,0 +1,31 @@
+id: ace-q-0027
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Objects in a bucket should move to Coldline after 90 days and be deleted after five years."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A retention policy" }
+  - { id: b, text: "Object Versioning" }
+  - { id: c, text: "Object Lifecycle Management rules" }
+  - { id: d, text: "A budget alert" }
+answer: [c]
+explanation:
+  correct: "Lifecycle rules change storage class and delete objects based on conditions such as age."
+  wrong:
+    a: "Retention prevents deletion; it does not move classes."
+    b: "Keeps old versions; does not move classes."
+    d: "Notifies about cost only."
+sources:
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object Lifecycle Management (Cloud Storage)"
+    checked: 2026-11-22
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

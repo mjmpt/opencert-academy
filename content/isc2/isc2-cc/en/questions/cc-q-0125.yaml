@@ -1,0 +1,31 @@
+id: cc-q-0125
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before a pen test starts, the tester and client sign a document listing systems in scope, dates and forbidden actions."
+question: "What is this document?"
+options:
+  - { id: a, text: "A business continuity plan" }
+  - { id: b, text: "A risk register" }
+  - { id: c, text: "A data classification policy" }
+  - { id: d, text: "Rules of engagement with written authorization" }
+answer: [d]
+explanation:
+  correct: "Rules of engagement define scope and authorize testing."
+  wrong:
+    a: "Recovery planning."
+    b: "Risk tracking."
+    c: "Data labels."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-24
+    expect: ["security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

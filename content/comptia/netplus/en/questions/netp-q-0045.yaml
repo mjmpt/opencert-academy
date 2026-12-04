@@ -1,0 +1,31 @@
+id: netp-q-0045
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An IP phone and a PC share one wall port, and their traffic must be in different VLANs."
+question: "What should be configured on the switch port?"
+options:
+  - { id: a, text: "A trunk to the PC" }
+  - { id: b, text: "Port mirroring" }
+  - { id: c, text: "An access VLAN for data and a voice VLAN for the phone" }
+  - { id: d, text: "Link aggregation" }
+answer: [c]
+explanation:
+  correct: "Voice VLAN lets the phone tag voice traffic while the PC uses the untagged access VLAN."
+  wrong:
+    a: "PCs do not normally use trunks."
+    b: "Copies traffic."
+    d: "Bundles links."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

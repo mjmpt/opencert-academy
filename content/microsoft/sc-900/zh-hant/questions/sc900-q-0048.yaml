@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: zh-hant
+scenario: "合規主管想追蹤資料保護要求、將行動指派給負責人，並以分數查看進度。"
+question: "哪一項工具適用？"
+options:
+  - { id: a, text: "Microsoft Defender 弱點管理" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Manager 使用評估、改善行動與合規分數。"
+  wrong:
+    a: "裝置弱點。"
+    b: "防火牆原則。"
+    d: "身分風險。"

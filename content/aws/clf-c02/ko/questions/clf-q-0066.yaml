@@ -1,0 +1,16 @@
+id: clf-q-0066
+exam: clf-c02
+lang: ko
+scenario: "한 회사는 이름이나 여권 번호 같은 개인 정보를 담고 있는 Amazon S3 버킷을 찾고자 합니다."
+question: "이 용도로 설계된 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+explanation:
+  correct: "Amazon Macie는 Amazon S3에서 민감한 데이터를 찾아내고, 버킷 보안 상태를 보고합니다."
+  wrong:
+    b: "Inspector는 컴퓨팅 리소스의 소프트웨어 취약점을 검사합니다."
+    c: "GuardDuty는 로그와 활동에서 위협을 탐지합니다."
+    d: "Shield는 DDoS 공격으로부터 보호합니다."

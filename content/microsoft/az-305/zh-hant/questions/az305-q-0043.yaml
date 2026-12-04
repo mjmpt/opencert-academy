@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: zh-hant
+scenario: "一項夜間轉譯作業包含 50,000 個彼此獨立的影格，成本必須盡可能低。"
+question: "您應該推薦什麼？"
+options:
+  - { id: a, text: "使用 Spot 節點與自動調整規模的 Azure Batch 集區" }
+  - { id: b, text: "以隨用隨付費率持續運作的 VM" }
+  - { id: c, text: "Azure Functions 消耗型方案" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch 會在自動調整規模的集區上排程大型平行作業，而 Spot 節點能降低可中斷任務的成本。"
+  wrong:
+    b: "閒置時間也會計費。"
+    c: "並非為長時間的 GPU 或 CPU 任務所設計。"
+    d: "用於網站託管。"

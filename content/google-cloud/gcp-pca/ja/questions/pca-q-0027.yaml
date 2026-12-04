@@ -1,0 +1,16 @@
+id: pca-q-0027
+exam: gcp-pca
+lang: ja
+scenario: "管理者は、踏み台のホストやパブリックIPを使わずに、内部のVMへSSHで接続する必要があり、そのアクセスはIDに基づくものでなければなりません。"
+question: "何を使うべきですか。"
+options:
+  - { id: a, text: "インターネットに対してポート22を開く" }
+  - { id: b, text: "共有のSSHキー" }
+  - { id: c, text: "OS Loginと組み合わせたIAPのTCP転送" }
+  - { id: d, text: "Cloud NAT" }
+explanation:
+  correct: "IAPのTCP転送はIAMで認証し、パブリックIPなしでSSHをトンネルします。"
+  wrong:
+    a: "安全ではありません。"
+    b: "個人の説明責任がありません。"
+    d: "送信のみの仕組みです。"

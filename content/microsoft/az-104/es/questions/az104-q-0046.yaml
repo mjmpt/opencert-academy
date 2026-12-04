@@ -1,0 +1,16 @@
+id: az104-q-0046
+exam: az-104
+lang: es
+scenario: "El equipo no quiere recibir notificaciones de alertas durante una ventana de mantenimiento planificada del domingo, sin editar cada regla de alerta."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Eliminar los grupos de acciones" }
+  - { id: b, text: "Deshabilitar las configuraciones de diagnóstico" }
+  - { id: c, text: "Una regla de procesamiento de alertas que suprima las notificaciones durante la ventana" }
+  - { id: d, text: "Un bloqueo de recurso" }
+explanation:
+  correct: "Las reglas de procesamiento de alertas pueden suprimir acciones de las alertas disparadas para un ámbito y una programación."
+  wrong:
+    a: "Elimina las notificaciones de forma permanente."
+    b: "Detiene la recopilación de datos."
+    d: "No tiene relación con las alertas."

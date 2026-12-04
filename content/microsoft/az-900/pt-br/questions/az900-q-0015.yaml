@@ -1,0 +1,23 @@
+id: az900-q-0015
+exam: az-900
+lang: pt-br
+scenario: >
+  A equipe de uma clínica entra em aplicações na nuvem com o Microsoft Entra ID.
+  Dentro da rede da clínica, a senha basta. De qualquer outro lugar, a clínica quer
+  que a equipe também conclua a autenticação multifator.
+question: >
+  Qual recurso aplica essa regra?
+options:
+  - { id: a, text: "Acesso Condicional do Microsoft Entra" }
+  - { id: b, text: "Controle de acesso baseado em função do Azure" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: >
+    O Acesso Condicional usa sinais como localização, dispositivo e usuário para
+    decidir o que acontece na entrada. Uma política pode exigir MFA em entradas feitas
+    fora de locais de rede confiáveis.
+  wrong:
+    b: "O RBAC decide o que um usuário já autenticado pode fazer com os recursos do Azure, não como ele entra."
+    c: "O Domain Services fornece recursos de domínio gerenciado, como Kerberos e LDAP. Ele não define condições de entrada."
+    d: "O Azure Policy governa propriedades de recursos, não a entrada de usuários."

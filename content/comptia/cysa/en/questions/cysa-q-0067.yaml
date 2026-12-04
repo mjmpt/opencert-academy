@@ -1,0 +1,31 @@
+id: cysa-q-0067
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts paste raw incident data, including customer names, into a public AI chatbot to get summaries."
+question: "What is the main concern?"
+options:
+  - { id: a, text: "The summaries will be too short" }
+  - { id: b, text: "The chatbot is slow" }
+  - { id: c, text: "Sensitive data may be disclosed to a third party outside approved controls" }
+  - { id: d, text: "The SIEM will stop working" }
+answer: [c]
+explanation:
+  correct: "Use approved AI tools with data protection terms for sensitive data."
+  wrong:
+    a: "Not the main concern."
+    b: "Not the main concern."
+    d: "Unrelated."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-24
+    expect: ["prompt injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: it
+scenario: "Ogni notte, i dati di SQL Server locale, di un CRM SaaS e di file CSV devono essere copiati e trasformati in un data lake."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory (o pipeline di Fabric)" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Le pipeline di Data Factory copiano e trasformano i dati secondo una pianificazione, con molti connettori e una self-hosted integration runtime per le origini locali."
+  wrong:
+    a: "Instradamento di eventi."
+    c: "Messaggistica."
+    d: "Accesso amministrativo."

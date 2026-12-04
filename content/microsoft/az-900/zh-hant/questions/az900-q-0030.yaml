@@ -1,0 +1,19 @@
+id: az900-q-0030
+exam: az-900
+lang: zh-hant
+scenario: >
+  在簽署合約之前，專案經理需要西歐 (West Europe)兩個 VM、一個儲存體帳戶與輸出流量的每月成本估算。目前尚未部署任何資源。
+question: >
+  專案經理應該使用哪一項工具？
+options:
+  - { id: a, text: "Azure 定價計算機" }
+  - { id: b, text: "Microsoft Cost Management 中的成本分析" }
+  - { id: c, text: "具有警示的預算" }
+  - { id: d, text: "Azure 建議 (Azure Advisor)" }
+explanation:
+  correct: >
+    定價計算機在資源部署之前，使用您輸入的區域、層級與使用情形來估算資源成本。
+  wrong:
+    b: 成本分析顯示已存在資源的花費。在未部署任何資源的情況下，沒有任何東西可供分析。
+    c: 預算針對已部署資源的實際或預測花費發出警示；它們不估算設計方案。
+    d: Advisor 提供關於您已執行的資源的建議事項。

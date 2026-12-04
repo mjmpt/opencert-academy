@@ -1,0 +1,16 @@
+id: dva-q-0055
+exam: dva-c02
+lang: zh-hans
+scenario: "使用 CodeDeploy 的 Lambda 部署必须在客户接收到流量之前，使用测试事件调用新版本，如果结果错误则停止部署。"
+question: "此检查应当在哪里运行？"
+options:
+  - { id: a, text: "在报告 Succeeded 或 Failed 的 BeforeAllowTraffic 钩子函数中" }
+  - { id: b, text: "在 AfterAllowTraffic 钩子中" }
+  - { id: c, text: "在 CodeBuild install 阶段中" }
+  - { id: d, text: "在 ApplicationStart 钩子中" }
+explanation:
+  correct: "BeforeAllowTraffic 在流量切换到新版本之前运行，且钩子必须调用 PutLifecycleEventHookExecutionStatus。"
+  wrong:
+    b: "在所有流量切换完成后运行。"
+    c: "在部署之前运行，此时还没有已部署的新版本。"
+    d: "该钩子用于 EC2 和本地部署。"

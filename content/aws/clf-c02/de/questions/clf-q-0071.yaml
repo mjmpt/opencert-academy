@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: de
+scenario: "Eine Webschicht muss bei hoher CPU-Auslastung Instanzen hinzufügen, sie bei sinkender Last entfernen und jede Instanz ersetzen, die eine Zustandsprüfung nicht besteht."
+question: "Welcher Service bietet dies?"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Eine Auto Scaling Group hält eine festgelegte Anzahl fehlerfreier Instanzen bereit und skaliert sie anhand von Richtlinien."
+  wrong:
+    a: "ELB verteilt Datenverkehr; es fügt keine Instanzen hinzu und ersetzt sie nicht."
+    b: "Lambda führt Funktionen aus, keine EC2-Flotten."
+    c: "Lightsail bietet einfache feste Pakete."

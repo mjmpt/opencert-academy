@@ -1,0 +1,16 @@
+id: clf-q-0015
+exam: clf-c02
+lang: zh-hant
+scenario: "稽核人員向一家銀行要求 AWS 最新的 SOC 2 報告與 ISO 27001 證書。"
+question: "銀行可以在哪裡下載這些文件？"
+options:
+  - { id: a, text: "AWS Security Hub" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Audit Manager" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Artifact 可隨需下載 AWS 的安全與合規文件，例如 SOC 報告與 ISO 認證。"
+  wrong:
+    a: "Security Hub 顯示您帳戶中的安全發現，而不是 AWS 自己的報告。"
+    c: "Audit Manager 為您的稽核蒐集關於您自身資源的證據。"
+    d: "Trusted Advisor 為您的環境提供最佳實務建議。"

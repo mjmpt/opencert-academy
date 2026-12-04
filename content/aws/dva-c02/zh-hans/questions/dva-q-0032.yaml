@@ -1,0 +1,17 @@
+id: dva-q-0032
+exam: dva-c02
+lang: zh-hans
+scenario: "应用程序必须使用 KMS 密钥加密 50 MB 的文件。Encrypt API 拒绝了该请求。"
+question: "正确的方法是什么？"
+options:
+  - { id: a, text: "将文件拆分为 4 KB 的块并为每个块调用 Encrypt" }
+  - { id: b, text: "使用信封加密 (envelope encryption)：GenerateDataKey，在本地使用数据密钥加密，并将加密的数据密钥与文件一起存储" }
+  - { id: c, text: "使用更大的 KMS 密钥大小" }
+  - { id: d, text: "在 S3 中存储未经加密的文件" }
+answer: [b]
+explanation:
+  correct: "KMS Encrypt 处理小型有效负载。信封加密使用由 KMS 生成和保护的数据密钥在本地加密数据。"
+  wrong:
+    a: "速度慢、成本高，且不是预期的模式。"
+    c: "密钥大小不会改变请求大小限制。"
+    d: "不满足要求。"

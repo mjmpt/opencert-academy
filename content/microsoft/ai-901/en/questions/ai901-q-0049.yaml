@@ -1,0 +1,31 @@
+id: ai901-q-0049
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly job sends 3,000 comments to Azure Language. Some results come back as errors."
+question: "How should the code handle this?"
+options:
+  - { id: a, text: "Check each document's result for errors and log or retry those documents" }
+  - { id: b, text: "Assume the batch failed and discard all results" }
+  - { id: c, text: "Ignore errors" }
+  - { id: d, text: "Send each comment ten times" }
+answer: [a]
+explanation:
+  correct: "Batch calls return per-document results that must be checked."
+  wrong:
+    b: "Wastes good results."
+    c: "Loses data silently."
+    d: "Wasteful."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+    title: "What is Azure Language? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

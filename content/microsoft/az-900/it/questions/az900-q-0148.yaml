@@ -1,0 +1,16 @@
+id: az900-q-0148
+exam: az-900
+lang: it
+scenario: "Le risorse devono essere create esclusivamente in due regioni dell'Unione Europea; qualsiasi altra regione deve essere bloccata."
+question: "Cosa dovrebbe essere utilizzato?"
+options:
+  - { id: a, text: "Un blocco CanNotDelete" }
+  - { id: b, text: "Un tag" }
+  - { id: c, text: "Azure Policy con la definizione delle posizioni consentite e l'effetto Deny" }
+  - { id: d, text: "Il ruolo Reader di Azure RBAC" }
+explanation:
+  correct: "Azure Policy può negare la creazione di risorse che violano regole come le posizioni consentite."
+  wrong:
+    a: "Impedisce solo l'eliminazione."
+    b: "Non blocca le risorse."
+    d: "Blocca tutte le modifiche, non solo le regioni."

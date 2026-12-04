@@ -1,0 +1,31 @@
+id: cissp-q-0079
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The CISO tracks \"number of internet-facing systems with unpatched critical flaws\" and reports when it rises."
+question: "What kind of measure is this?"
+options:
+  - { id: a, text: "Key risk indicator" }
+  - { id: b, text: "Service level agreement" }
+  - { id: c, text: "Recovery point objective" }
+  - { id: d, text: "Annualized rate of occurrence" }
+answer: [a]
+explanation:
+  correct: "KRIs warn that risk is rising; KPIs measure how well a process performs."
+  wrong:
+    b: "A contract term."
+    c: "A data loss target."
+    d: "A risk analysis input."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+    title: "Key risk indicator (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["risk indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

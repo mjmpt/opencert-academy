@@ -1,0 +1,16 @@
+id: az900-q-0095
+exam: az-900
+lang: es
+scenario: "Un arquitecto explica de qué está formada una zona de disponibilidad."
+question: "¿Qué afirmación es correcta?"
+options:
+  - { id: a, text: "Un rack en un centro de datos" }
+  - { id: b, text: "Uno o más centros de datos con energía, refrigeración y red independientes" }
+  - { id: c, text: "Dos regiones lejanas" }
+  - { id: d, text: "Una red virtual" }
+explanation:
+  correct: "Cada zona de disponibilidad está formada por uno o más centros de datos."
+  wrong:
+    a: "Demasiado pequeño."
+    c: "Eso es un par de regiones."
+    d: "Es una construcción lógica."

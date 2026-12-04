@@ -1,0 +1,31 @@
+id: sp8-q-0022
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Attackers add manipulated samples to the data used to retrain a spam filter so that their messages are labeled safe."
+question: "Which threat is this?"
+options:
+  - { id: a, text: "Jailbreaking" }
+  - { id: b, text: "Session hijacking" }
+  - { id: c, text: "Data poisoning" }
+  - { id: d, text: "Hallucination" }
+answer: [c]
+explanation:
+  correct: "Poisoning corrupts training data so the model learns the attacker's desired behavior."
+  wrong:
+    a: "Jailbreaking uses prompts to bypass rules at inference time."
+    b: "That steals an active session."
+    d: "That is false output, not deliberate tampering."
+sources:
+  - url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    title: "NIST AI 100-2 E2025, Adversarial Machine Learning"
+    checked: 2026-11-22
+    expect: ["adversarial machine learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

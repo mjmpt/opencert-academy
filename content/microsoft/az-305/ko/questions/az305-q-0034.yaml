@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: ko
+scenario: "감사를 위해 Azure SQL Database 백업을 10년 동안 보관해야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "10년 시점 복원 보존 기간" }
+  - { id: b, text: "장기 보존(LTR) 정책" }
+  - { id: c, text: "지역 복제" }
+  - { id: d, text: "BACPAC 파일을 매주 수동으로 내보내기" }
+explanation:
+  correct: "LTR은 주별, 월별 또는 연별 백업을 최대 10년 동안 보관합니다."
+  wrong:
+    a: "PITR 보존 기간은 짧은 구간으로 제한됩니다."
+    c: "복제는 백업 보존과 같지 않습니다."
+    d: "수동 작업이며 실수하기 쉽습니다."

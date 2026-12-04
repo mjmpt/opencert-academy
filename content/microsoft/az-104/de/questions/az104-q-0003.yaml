@@ -1,0 +1,16 @@
+id: az104-q-0003
+exam: az-104
+lang: de
+scenario: "Ein externer Prüfer benötigt mit seinem eigenen Unternehmenskonto Zugriff auf eine SharePoint-Website."
+question: "Was sollte der Administrator tun?"
+options:
+  - { id: a, text: "Den Prüfer als B2B-Gastbenutzer einladen" }
+  - { id: b, text: "Ein Mitgliedskonto mit einem neuen Kennwort erstellen" }
+  - { id: c, text: "Das Konto eines Mitarbeitenden teilen" }
+  - { id: d, text: "Einen neuen Mandanten für den Prüfer erstellen" }
+explanation:
+  correct: "Die B2B-Zusammenarbeit lädt externe Benutzer als Gäste ein, die sich mit ihrer eigenen Identität anmelden."
+  wrong:
+    b: "Erzeugt zu verwaltende Anmeldeinformationen und untergräbt die Nachvollziehbarkeit."
+    c: "Verstößt gegen Sicherheitsrichtlinien."
+    d: "Nicht erforderlich."

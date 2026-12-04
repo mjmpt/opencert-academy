@@ -1,0 +1,16 @@
+id: az900-q-0109
+exam: az-900
+lang: ja
+scenario: "企業が、組み込みの自動スケーリング、デプロイメントスロット、管理されたパッチ適用を備えた.NET Webアプリをホストしたいと考えています。"
+question: "どのホスティングオプションが適合しますか。"
+options:
+  - { id: a, text: "IISを実行するVM" }
+  - { id: b, text: "Azure App Service" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "App Serviceは、WebアプリおよびAPI向けの管理されたPaaSプラットフォームです。"
+  wrong:
+    a: "顧客がOSにパッチを適用する必要があります。"
+    c: "デスクトップ向けです。"
+    d: "データ転送向けです。"

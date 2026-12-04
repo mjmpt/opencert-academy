@@ -1,0 +1,16 @@
+id: az900-q-0114
+exam: az-900
+lang: fr
+scenario: "Les données doivent survivre à la perte d'un centre de données dans la région principale, sans copie dans une autre région."
+question: "Quelle option de redondance minimale répond à ce besoin ?"
+options:
+  - { id: a, text: "Stockage redondant interzone (ZRS)" }
+  - { id: b, text: "Stockage localement redondant (LRS)" }
+  - { id: c, text: "Stockage géo-redondant (GRS)" }
+  - { id: d, text: "Aucune redondance" }
+explanation:
+  correct: "ZRS conserve trois copies dans des zones de disponibilité d'une même région."
+  wrong:
+    b: "Toutes les copies dans un seul centre de données."
+    c: "Ajoute une seconde région, ce qui dépasse le besoin."
+    d: "Non proposé."

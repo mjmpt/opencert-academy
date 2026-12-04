@@ -1,0 +1,31 @@
+id: saa-q-0071
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bucket holds data with unpredictable access patterns, and the team cannot analyze them."
+question: "Which storage class minimizes cost without retrieval fees?"
+options:
+  - { id: a, text: "S3 Glacier Deep Archive" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 One Zone-IA" }
+  - { id: d, text: "S3 Standard only" }
+answer: [b]
+explanation:
+  correct: "Intelligent-Tiering moves objects between tiers automatically."
+  wrong:
+    a: "Hours to retrieve."
+    c: "Retrieval fees and less resilience."
+    d: "Highest storage price."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes"
+    checked: 2026-11-24
+    expect: ["intelligent-tiering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

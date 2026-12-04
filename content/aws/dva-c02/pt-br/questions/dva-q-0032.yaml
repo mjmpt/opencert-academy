@@ -1,0 +1,16 @@
+id: dva-q-0032
+exam: dva-c02
+lang: pt-br
+scenario: "Uma aplicação precisa criptografar arquivos de 50 MB com uma chave do KMS. A API Encrypt rejeita a requisição."
+question: "Qual é a abordagem correta?"
+options:
+  - { id: a, text: "Dividir o arquivo em partes de 4 KB e chamar Encrypt para cada uma" }
+  - { id: b, text: "Usar envelope encryption: GenerateDataKey, criptografar localmente com a chave de dados e guardar a chave de dados criptografada junto com o arquivo" }
+  - { id: c, text: "Usar um tamanho de chave KMS maior" }
+  - { id: d, text: "Guardar o arquivo no S3 sem criptografia" }
+explanation:
+  correct: "A API Encrypt do KMS atende a payloads pequenos. A envelope encryption criptografa os dados localmente com uma chave de dados que o KMS gera e protege."
+  wrong:
+    a: "É lento, caro e não é o padrão previsto."
+    c: "O tamanho da chave não muda o limite de tamanho da requisição."
+    d: "Não atende ao requisito."

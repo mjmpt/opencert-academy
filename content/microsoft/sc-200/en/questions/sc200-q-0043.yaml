@@ -1,0 +1,31 @@
+id: sc200-q-0043
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An incident tagged \"Attack Disruption\" shows a device contained automatically. The investigation confirms the device was clean and a false positive."
+question: "What should the analyst do?"
+options:
+  - { id: a, text: "Leave the device contained forever" }
+  - { id: b, text: "Reimage the device" }
+  - { id: c, text: "Release the device from containment and classify the incident as a false positive" }
+  - { id: d, text: "Delete the incident" }
+answer: [c]
+explanation:
+  correct: "Analysts can undo disruption actions, such as releasing a contained device, and classify the incident to improve tuning."
+  wrong:
+    a: "Blocks the user's work."
+    b: "Not needed for a confirmed false positive."
+    d: "Loses the record."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption
+    title: "Automatic attack disruption in Defender XDR (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["attack disruption", "contain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

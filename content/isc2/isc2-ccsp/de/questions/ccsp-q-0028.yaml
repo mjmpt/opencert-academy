@@ -1,0 +1,16 @@
+id: ccsp-q-0028
+exam: isc2-ccsp
+lang: de
+scenario: "Postfächer von Mitarbeitenden wurden trotz SMS-Codes durch Phishing kompromittiert."
+question: "Welche MFA-Methode widersteht Phishing am besten?"
+options:
+  - { id: a, text: "SMS-Codes" }
+  - { id: b, text: "FIDO2-Sicherheitsschlüssel oder Passkeys" }
+  - { id: c, text: "E-Mail-Codes" }
+  - { id: d, text: "Sicherheitsfragen" }
+explanation:
+  correct: "FIDO2 bindet die Authentifizierung an die legitime Website, sodass abgephishte Zugangsdaten scheitern."
+  wrong:
+    a: "Phishing-anfällig und anfällig für SIM-Swapping."
+    c: "Phishing-anfällig."
+    d: "Schwacher Wissensfaktor."

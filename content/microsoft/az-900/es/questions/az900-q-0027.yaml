@@ -1,0 +1,23 @@
+id: az900-q-0027
+exam: az-900
+lang: es
+scenario: >
+  Una firma de auditoría externa necesita acceder a un sitio de SharePoint durante
+  tres meses. Los auditores quieren iniciar sesión con las cuentas de su propia
+  empresa en lugar de con cuentas nuevas creadas para ellos.
+question: >
+  ¿Qué capacidad lo permite?
+options:
+  - { id: a, text: "Colaboración B2B de Microsoft Entra (External ID)" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Control de acceso basado en roles de Azure en la suscripción" }
+  - { id: d, text: "Una VPN de sitio a sitio" }
+explanation:
+  correct: >
+    La colaboración B2B permite que usuarios externos inicien sesión con sus propias
+    identidades y aparezcan como invitados en su directorio, con un acceso que usted
+    controla y puede retirar.
+  wrong:
+    b: "Domain Services ofrece unión a dominio, LDAP y Kerberos administrados. No sirve para invitar a usuarios externos."
+    c: "RBAC en una suscripción controla la gestión de recursos de Azure, no el acceso a un sitio de SharePoint, y no resuelve el inicio de sesión con cuentas externas."
+    d: "Una VPN conecta redes. No hace nada por las identidades de los auditores."

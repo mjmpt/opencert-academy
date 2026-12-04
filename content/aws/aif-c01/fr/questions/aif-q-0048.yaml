@@ -1,0 +1,16 @@
+id: aif-q-0048
+exam: aif-c01
+lang: fr
+scenario: "Un assistant de support doit trouver des passages de manuels qui ont le même sens que la question d'un utilisateur, même lorsqu'ils ne partagent aucun mot-clé."
+question: "Quel concept rend cela possible ?"
+options:
+  - { id: a, text: "La température" }
+  - { id: b, text: "La tokenisation" }
+  - { id: c, text: "Les séquences d'arrêt" }
+  - { id: d, text: "Les embeddings stockés sous forme de vecteurs et recherchés par similarité" }
+explanation:
+  correct: "Les embeddings représentent le sens sous forme de vecteurs ; des significations similaires produisent des vecteurs proches, de sorte qu'une recherche par similarité trouve des passages liés sans mots-clés communs."
+  wrong:
+    a: "La température contrôle le caractère aléatoire du texte généré, et non la recherche."
+    b: "Les tokens sont des unités de texte ; ils ne capturent pas la similarité sémantique par eux-mêmes."
+    c: "Les séquences d'arrêt terminent la génération."

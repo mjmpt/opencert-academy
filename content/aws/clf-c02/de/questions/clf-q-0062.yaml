@@ -1,0 +1,16 @@
+id: clf-q-0062
+exam: clf-c02
+lang: de
+scenario: "Ein Sicherheitsverantwortlicher wünscht eine kontinuierliche Aufzeichnung darüber, ob jedes EBS-Volume verschlüsselt ist, einschließlich eines Verlaufs, wann ein Volume seinen Zustand geändert hat."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Config protokolliert den Konfigurationsverlauf von Ressourcen und bewertet Ressourcen anhand von Regeln, wie etwa der Pflicht zu verschlüsselten Volumes."
+  wrong:
+    a: "CloudTrail protokolliert API-Aufrufe, nicht den daraus resultierenden Konfigurationszustand und die Regeleinhaltung."
+    b: "CloudWatch übernimmt Metriken, Protokolle und Alarme."
+    c: "Artifact stellt AWS-Compliance-Berichte bereit."

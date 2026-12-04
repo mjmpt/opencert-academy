@@ -1,0 +1,31 @@
+id: cissp-q-0130
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A document states that all Windows servers must have SMBv1 disabled, the firewall on, and a specific set of audit settings."
+question: "Which document type is this?"
+options:
+  - { id: a, text: "Policy" }
+  - { id: b, text: "Guideline" }
+  - { id: c, text: "Baseline" }
+  - { id: d, text: "Procedure" }
+answer: [c]
+explanation:
+  correct: "A baseline is the minimum mandatory configuration for a class of systems. Procedures then describe the steps to apply it."
+  wrong:
+    a: "Policies set high-level intent, not settings."
+    b: "Guidelines are optional advice."
+    d: "Procedures are step-by-step instructions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline_configuration
+    title: "Baseline configuration, glossary (NIST CSRC)"
+    checked: 2026-11-26
+    expect: ["baseline configuration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

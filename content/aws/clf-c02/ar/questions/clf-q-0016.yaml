@@ -1,0 +1,17 @@
+id: clf-q-0016
+exam: clf-c02
+lang: ar
+scenario: "تم حذف حاوية S3 إنتاجية يوم السبت. ويحتاج فريق الأمان إلى معرفة الهوية التي أجرت الاستدعاء ومن أي عنوان IP."
+question: "أي خدمة في AWS تسجل هذه المعلومات؟"
+options:
+  - { id: a, text: "مقاييس Amazon CloudWatch" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Inspector" }
+answer: [c]
+explanation:
+  correct: "تسجل CloudTrail استدعاءات API مع الهوية والوقت وعنوان IP المصدر والمعاملات، وهو ما يتطلبه التحقيق في عملية الحذف."
+  wrong:
+    a: "تقيس مقاييس CloudWatch الأداء، ولا تسجل من قام باستدعاء API."
+    b: "تسجل AWS Config سجل تهيئة الموارد والامتثال للقواعد."
+    d: "تفحص Inspector الثغرات الأمنية في البرمجيات."

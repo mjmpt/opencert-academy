@@ -1,0 +1,31 @@
+id: netp-q-0057
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Servers in a room overheat even though the air conditioner runs, because hot exhaust air is drawn back into the front of other racks."
+question: "What design fixes this?"
+options:
+  - { id: a, text: "More patch panels" }
+  - { id: b, text: "Removing blanking panels" }
+  - { id: c, text: "Facing all racks in random directions" }
+  - { id: d, text: "Hot aisle and cold aisle layout with blanking panels" }
+answer: [d]
+explanation:
+  correct: "Hot and cold aisles separate intake and exhaust air, and blanking panels stop recirculation."
+  wrong:
+    a: "Unrelated."
+    b: "Makes recirculation worse."
+    c: "Mixes hot and cold air."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

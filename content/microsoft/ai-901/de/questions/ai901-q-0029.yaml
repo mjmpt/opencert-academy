@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: de
+scenario: "Ein Unternehmen möchte jede Sprachnachricht von Kunden in ein Transkript, eine kurze Zusammenfassung und das Hauptanliegen des Anrufers umwandeln."
+question: "Welcher Ansatz passt dazu?"
+options:
+  - { id: a, text: "Azure Vision-Bildanalyse" }
+  - { id: b, text: "Content Understanding mit einem Audio-Analyzer, der Felder für Transkript, Zusammenfassung und Anliegen zurückgibt" }
+  - { id: c, text: "Ein Bildgenerierungsmodell" }
+  - { id: d, text: "Schlüsselbegriffsextraktion direkt auf der Audiodatei" }
+explanation:
+  correct: "Content Understanding kann Audio analysieren und Transkripte sowie benutzerdefinierte strukturierte Felder zurückgeben."
+  wrong:
+    a: "Für Bilder gedacht."
+    c: "Erstellt Bilder."
+    d: "Die Schlüsselbegriffsextraktion benötigt Text als Eingabe."

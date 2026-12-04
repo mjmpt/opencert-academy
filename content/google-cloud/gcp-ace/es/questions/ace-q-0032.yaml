@@ -1,0 +1,16 @@
+id: ace-q-0032
+exam: gcp-ace
+lang: es
+scenario: "Un socio incluye en su lista blanca la IP externa de una VM, que cambió después de detener e iniciar la VM."
+question: "¿Qué lo evita?"
+options:
+  - { id: a, text: "Reservar una dirección IP externa estática y asignarla a la VM" }
+  - { id: b, text: "Usar un tipo de máquina más grande" }
+  - { id: c, text: "Añadir una etiqueta de red" }
+  - { id: d, text: "Habilitar Private Google Access" }
+explanation:
+  correct: "Las IP externas efímeras pueden cambiar; las IP estáticas reservadas se mantienen."
+  wrong:
+    b: "No tiene relación con las direcciones IP."
+    c: "Las etiquetas sirven de destino a las reglas de firewall."
+    d: "Sirve para llegar a las API de Google de forma privada."

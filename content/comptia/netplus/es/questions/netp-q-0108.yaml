@@ -1,0 +1,16 @@
+id: netp-q-0108
+exam: netplus
+lang: es
+scenario: "Las videollamadas se congelan cada tarde, cuando un respaldo se ejecuta por el mismo enlace WAN."
+question: "¿Qué solución atiende ambas necesidades?"
+options:
+  - { id: a, text: "Desactivar el respaldo para siempre" }
+  - { id: b, text: "Bajar la potencia del Wi-Fi" }
+  - { id: c, text: "Usar un tiempo de concesión DHCP más largo" }
+  - { id: d, text: "Aplicar QoS para priorizar los medios en tiempo real, y limitar (shaping) o reprogramar el respaldo" }
+explanation:
+  correct: "QoS protege el tráfico en tiempo real, y el shaping o la programación reducen la congestión."
+  wrong:
+    a: "Se pierden los respaldos."
+    b: "No tiene relación con la congestión de la WAN."
+    c: "No tiene relación."

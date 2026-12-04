@@ -1,0 +1,31 @@
+id: az104-q-0009
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A production database must be protected from accidental deletion, but administrators must still be able to change its settings."
+question: "Which lock fits?"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "No lock, rely on Owner role only" }
+  - { id: d, text: "A tag named \"do-not-delete\"" }
+answer: [b]
+explanation:
+  correct: "A CanNotDelete lock allows reads and modifications but blocks deletion for everyone until removed."
+  wrong:
+    a: "Also blocks changes."
+    c: "Owners can still delete by mistake."
+    d: "Tags do not prevent deletion."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
+    title: "Lock your resources to protect your infrastructure (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["delete"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

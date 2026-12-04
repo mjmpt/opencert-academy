@@ -1,0 +1,16 @@
+id: aif-q-0045
+exam: aif-c01
+lang: ja
+scenario: "本番環境のモデルが1年間稼働しています。入力データの傾向が変化して精度が低下しましたが、ユーザーから苦情が来るまで誰も気付きませんでした。"
+question: "この問題をより早期に検知できたAWS機能はどれですか。"
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "SageMaker Model Monitorは、本番データと予測結果をベースラインと比較し、データ品質やモデル品質のドリフトを検知してアラートを発します。"
+  wrong:
+    b: "Ground Truthはトレーニング前にデータにラベル付けを行う機能であり、デプロイ済みモデルを監視するものではありません。"
+    c: "JumpStartはデプロイ可能な事前トレーニング済みモデルを提供する機能であり、本番監視用ではありません。"
+    d: "AWS ArtifactはAWSのコンプライアンスレポートを提供します。"

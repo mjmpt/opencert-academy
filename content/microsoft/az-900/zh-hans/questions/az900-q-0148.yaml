@@ -1,0 +1,16 @@
+id: az900-q-0148
+exam: az-900
+lang: zh-hans
+scenario: "只能在两个欧盟区域中创建资源；必须阻止任何其他区域。"
+question: "应该使用什么？"
+options:
+  - { id: a, text: "CanNotDelete 锁" }
+  - { id: b, text: "标记" }
+  - { id: c, text: "带有允许的位置定义和拒绝效果的 Azure Policy" }
+  - { id: d, text: "Azure RBAC Reader 角色" }
+explanation:
+  correct: "Azure Policy 可以拒绝违反允许位置等规则的资源。"
+  wrong:
+    a: "仅防止删除。"
+    b: "无法阻止。"
+    d: "会阻止所有更改，而不仅仅是区域。"

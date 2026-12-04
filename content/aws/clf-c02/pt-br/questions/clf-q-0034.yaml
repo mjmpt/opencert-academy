@@ -1,0 +1,20 @@
+id: clf-q-0034
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Uma página de catálogo de produtos roda a mesma consulta lenta ao banco milhares de vezes por minuto.
+question: >
+  Qual serviço pode guardar os resultados em memória para reduzir a carga no banco?
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: >
+    O ElastiCache é um cache em memória. Guardar ali os resultados frequentes reduz o tempo
+    de resposta e a carga no banco.
+  wrong:
+    b: "O EBS é armazenamento em bloco para o EC2, não uma camada de cache para resultados de consultas."
+    c: "O DMS migra bancos de dados."
+    d: "O Athena roda SQL em arquivos no S3."

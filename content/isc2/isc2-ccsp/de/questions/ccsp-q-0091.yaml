@@ -1,0 +1,16 @@
+id: ccsp-q-0091
+exam: isc2-ccsp
+lang: de
+scenario: "Beide Internetanbieter und beide Stromzuführungen eines Rechenzentrums verlaufen durch denselben Kabelkanal. Ein Bautrupp durchtrennt ihn."
+question: "Welches Designprinzip hat gefehlt?"
+options:
+  - { id: a, text: "Leitungen mit höherer Bandbreite" }
+  - { id: b, text: "Mehr Racks" }
+  - { id: c, text: "Physisch getrennte Trassen für Versorger und Carrier" }
+  - { id: d, text: "Allein eine größere USV" }
+explanation:
+  correct: "Redundanz hilft nur, wenn Zuführungen physisch getrennte Routen nehmen, sodass ein einzelnes Ereignis nicht alle unterbrechen kann."
+  wrong:
+    a: "Bandbreite hilft nicht bei einem durchtrennten Kabel."
+    b: "Nicht zutreffend."
+    d: "Deckt Strom kurzzeitig ab, nicht aber den Netzwerkausfall."

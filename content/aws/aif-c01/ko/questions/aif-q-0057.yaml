@@ -1,0 +1,16 @@
+id: aif-q-0057
+exam: aif-c01
+lang: ko
+scenario: "어시스턴트는 매달 바뀌는 내부 매뉴얼 9,000건을 기준으로 질문에 답해야 하며, 각 답변의 출처를 인용해야 합니다."
+question: "어떤 접근 방식이 가장 적합합니까?"
+options:
+  - { id: a, text: "Amazon Bedrock Knowledge Bases를 활용한 검색 증강 생성(RAG)" }
+  - { id: b, text: "매뉴얼로 새 파운데이션 모델을 사전 학습" }
+  - { id: c, text: "Temperature 올리기" }
+  - { id: d, text: "매뉴얼로 한 번 미세 조정" }
+explanation:
+  correct: "RAG는 요청 시점에 최신 단락을 검색하고 출처를 인용으로 돌려줄 수 있습니다. Bedrock Knowledge Bases가 이 파이프라인을 관리합니다."
+  wrong:
+    b: "비용이 지나치게 많이 들고, 매달 변경될 때마다 다시 학습해야 합니다."
+    c: "Temperature는 지식을 제공하지 않습니다."
+    d: "미세 조정은 특정 시점의 스냅샷을 모델에 고정시킵니다. 출처를 인용하지 않으며, 변경될 때마다 반복해야 합니다."

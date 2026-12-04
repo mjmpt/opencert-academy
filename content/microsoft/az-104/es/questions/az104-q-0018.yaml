@@ -1,0 +1,16 @@
+id: az104-q-0018
+exam: az-104
+lang: es
+scenario: "Los blobs de bloques nuevos de una cuenta de almacenamiento deben copiarse automáticamente a un contenedor de otra cuenta en otra región."
+question: "¿Qué se debe configurar y qué se requiere?"
+options:
+  - { id: a, text: "AzCopy programado cada minuto" }
+  - { id: b, text: "GRS" }
+  - { id: c, text: "Replicación de objetos, con control de versiones de blobs en ambas cuentas y registro de cambios en el origen" }
+  - { id: d, text: "Sincronización con Storage Explorer" }
+explanation:
+  correct: "La replicación de objetos copia de forma asíncrona blobs de bloques entre cuentas y necesita control de versiones y registro de cambios."
+  wrong:
+    a: "Es una herramienta manual, no una replicación administrada."
+    b: "Replica toda la cuenta a la región emparejada, no a una cuenta elegida."
+    d: "No es una función de replicación automática."

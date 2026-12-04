@@ -1,0 +1,16 @@
+id: az900-q-0128
+exam: az-900
+lang: zh-hans
+scenario: "员工应在早晨登录一次，即可访问电子邮件、HR 应用和工单系统，而无需再次提示。"
+question: "这是什么功能？"
+options:
+  - { id: a, text: "多重身份验证" }
+  - { id: b, text: "单一登录 (Single Sign-On)" }
+  - { id: c, text: "资源锁" }
+  - { id: d, text: "Azure 顾问" }
+explanation:
+  correct: "单一登录 (SSO) 允许通过一次登录即可访问许多应用程序。"
+  wrong:
+    a: "增加验证因素，而不是减少提示。"
+    c: "与此无关。"
+    d: "与此无关。"

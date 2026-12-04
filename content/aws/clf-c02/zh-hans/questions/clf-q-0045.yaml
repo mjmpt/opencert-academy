@@ -1,0 +1,16 @@
+id: clf-q-0045
+exam: clf-c02
+lang: zh-hans
+scenario: "位于另一个国家/地区的承包商需要带有公司应用程序的完整 Windows 桌面，而无需向他们发放公司笔记本电脑。"
+question: "哪项 AWS 服务提供此功能？"
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+explanation:
+  correct: "WorkSpaces 提供虚拟桌面，用户可以从自己的设备访问这些桌面。"
+  wrong:
+    a: "Amplify 用于构建和托管 Web 及移动应用程序。"
+    c: "Connect 是一项联络中心服务。"
+    d: "IoT Core 用于连接传感器等设备。"

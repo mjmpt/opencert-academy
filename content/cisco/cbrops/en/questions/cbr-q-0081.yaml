@@ -1,0 +1,31 @@
+id: cbr-q-0081
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An alert lists: PowerShell connected to 185.0.2.66:8443, requested /gate.php, user agent \"Mozilla/4.0 (compatible; MSIE 6.0)\", from host FIN-LT-22."
+question: "Which artifact set most strongly supports a true positive?"
+options:
+  - { id: a, text: "A script engine making web requests to an odd port with an outdated user agent to a panel-like path" }
+  - { id: b, text: "The host name alone" }
+  - { id: c, text: "The use of TCP" }
+  - { id: d, text: "The time of day alone" }
+answer: [a]
+explanation:
+  correct: "Several independent artifacts pointing the same way give a confident verdict: unusual process, port, path and user agent."
+  wrong:
+    b: "A host name does not show malicious activity."
+    c: "Almost all traffic uses TCP."
+    d: "Time alone proves nothing."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

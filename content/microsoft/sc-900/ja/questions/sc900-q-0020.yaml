@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: ja
+scenario: "パブリックコードリポジトリでデータベース接続文字列が見つかりました。"
+question: "このようなシークレットはどこに保存する必要がありますか？"
+options:
+  - { id: a, text: "アプリケーション設定ファイル内" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "ネットワークセキュリティグループ" }
+explanation:
+  correct: "Key Vaultは、アクセス制御とログ記録を備えた状態でシークレット、キー、証明書を保存します。"
+  wrong:
+    a: "容易に漏洩します。"
+    c: "リモートアクセスサービスです。"
+    d: "ネットワークフィルタリングです。"

@@ -1,0 +1,16 @@
+id: cissp-q-0025
+exam: isc2-cissp
+lang: zh-hans
+scenario: "新建了一个客户合同数据集。"
+question: "应由谁决定其分类？"
+options:
+  - { id: a, text: "数据所有者" }
+  - { id: b, text: "数据保管人" }
+  - { id: c, text: "服务台" }
+  - { id: d, text: "任何访问该数据的用户" }
+explanation:
+  correct: "数据所有者是对数据负有责任的业务角色，由其设定分类。"
+  wrong:
+    b: "保管人负责实施控制措施。"
+    c: "这不是他们的职责。"
+    d: "用户应遵循既定的分类。"

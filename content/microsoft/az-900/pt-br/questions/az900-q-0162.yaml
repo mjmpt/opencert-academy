@@ -1,0 +1,16 @@
+id: az900-q-0162
+exam: az-900
+lang: pt-br
+scenario: "A equipe de operações quer um alerta quando a Microsoft anunciar uma manutenção planejada para os serviços que ela usa nas suas regiões."
+question: "O que ela deve configurar?"
+options:
+  - { id: a, text: "Uma recomendação do Advisor" }
+  - { id: b, text: "Uma tag" }
+  - { id: c, text: "Uma consulta do Log Analytics nos logs do app" }
+  - { id: d, text: "Um alerta do Service Health" }
+explanation:
+  correct: "O Service Health cobre problemas de serviço, manutenção planejada e avisos, com alertas."
+  wrong:
+    a: "Não é um alerta de manutenção."
+    b: "Só rótulos."
+    c: "Telemetria do app, não anúncios do Azure."

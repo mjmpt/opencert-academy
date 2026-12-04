@@ -1,0 +1,31 @@
+id: sc900-q-0005
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-1.2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Employees of a partner company sign in to your SharePoint site using their own company accounts, without new credentials from you."
+question: "Which concept makes this possible?"
+options:
+  - { id: a, text: "Directory synchronization" }
+  - { id: b, text: "Password hash synchronization" }
+  - { id: c, text: "Federation" }
+  - { id: d, text: "Hashing" }
+answer: [c]
+explanation:
+  correct: "Federation establishes trust between identity providers so users authenticate with their home provider."
+  wrong:
+    a: "Sync copies accounts; here none are copied."
+    b: "That is for your own on-premises accounts."
+    d: "Not an access mechanism."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/hybrid/whatis-hybrid-identity
+    title: "What is hybrid identity with Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["hybrid identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise du secteur de la santé doit présenter à son auditeur des preuves pour des dizaines de contrôles chaque trimestre. Aujourd'hui, le personnel rassemble des captures d'écran à la main."
+question: "Quel service collecte les preuves en continu et les rattache à un référentiel de conformité ?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager automatise la collecte des preuves et les organise par contrôles d'un référentiel, pour les audits."
+  wrong:
+    b: "Artifact fournit les rapports propres à AWS, et non des preuves sur vos contrôles."
+    c: "Inspector détecte les vulnérabilités logicielles."
+    d: "Trusted Advisor fournit des recommandations de bonnes pratiques, et non des preuves d'audit."

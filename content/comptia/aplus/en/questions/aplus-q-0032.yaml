@@ -1,0 +1,31 @@
+id: aplus-q-0032
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user's smartwatch, earbuds and phone communicate around her body."
+question: "Which network type is this?"
+options:
+  - { id: a, text: "LAN" }
+  - { id: b, text: "WAN" }
+  - { id: c, text: "SAN" }
+  - { id: d, text: "PAN" }
+answer: [d]
+explanation:
+  correct: "A personal area network covers devices around one person."
+  wrong:
+    a: "Building scale."
+    b: "Wide area."
+    c: "Storage network."
+sources:
+  - url: https://www.bluetooth.com/learn-about-bluetooth/tech-overview/
+    title: "Bluetooth technology overview (Bluetooth SIG)"
+    checked: 2026-11-24
+    expect: ["bluetooth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

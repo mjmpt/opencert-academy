@@ -1,0 +1,16 @@
+id: ccna-q-0094
+exam: ccna-v2
+lang: ja
+scenario: "show ip ospf neighbor で、ある隣接機器が EXSTART のまま止まっています。両側のエリア、サブネット、タイマーは一致しています。"
+question: "最も可能性の高い原因は何ですか？"
+options:
+  - { id: a, text: "インターフェイス間の MTU の不一致" }
+  - { id: b, text: "エリア ID の重複" }
+  - { id: c, text: "デフォルト ルートの欠如" }
+  - { id: d, text: "OSPF プロセス ID の違い" }
+explanation:
+  correct: "Hello のチェックは通るものの、データベース記述子を交換できない隣接機器は、インターフェイスの MTU が一致していないことがよくあります。"
+  wrong:
+    b: "両方が同じエリアに属していることは必要です。"
+    c: "隣接関係の確立には必要ありません。"
+    d: "プロセス ID はローカルな値であり、一致させる必要はありません。"

@@ -1,0 +1,16 @@
+id: az900-q-0058
+exam: az-900
+lang: id
+scenario: "Tim operasi Linux menulis semua otomatisasinya sebagai skrip Bash. Tim tersebut menginginkan alat baris perintah untuk Azure yang berjalan di Linux, macOS, dan Windows serta pas secara alami ke dalam skrip tersebut."
+question: "Alat mana yang merupakan pilihan paling alami?"
+options:
+  - { id: a, text: "Azure CLI, dengan perintah yang diawali dengan az" }
+  - { id: b, text: "Portal Azure" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Azure CLI adalah alat baris perintah lintas platform. Perintah az-nya pas langsung ke dalam skrip Bash. Azure PowerShell dapat melakukan tugas yang sama, tetapi CLI adalah pilihan yang pas untuk tim Bash."
+  wrong:
+    b: "Portal adalah konsol web grafis, bukan alat pembuatan skrip."
+    c: "Azure Arc membawa server di luar Azure di bawah manajemen Azure. Ini bukan alat baris perintah."
+    d: "Purview mengatur data. Purview tidak digunakan untuk membuat skrip manajemen sumber daya."

@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: ko
+scenario: "규정 준수 담당자는 GDPR 요구 사항을 추적하고, 담당자에게 작업을 할당하고, 증거를 업로드하며, Microsoft가 맡는 통제 항목을 확인하려고 합니다."
+question: "어떤 도구가 적합합니까?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud의 Secure Score" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager는 평가, 통제 항목, 개선 작업을 사용해 규정 준수를 관리하며, Microsoft가 관리하는 통제와 고객 통제를 구분합니다."
+  wrong:
+    a: "Microsoft 문서만 제공합니다."
+    b: "보안 운영용입니다."
+    c: "클라우드 보안 상태용입니다."

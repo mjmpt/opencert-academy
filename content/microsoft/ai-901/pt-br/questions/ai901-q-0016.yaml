@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: pt-br
+scenario: "Um prompt classificador dá categorias inconsistentes para e-mails de suporte."
+question: "Qual melhoria no prompt tem mais chance de ajudar?"
+options:
+  - { id: a, text: "Aumentar a temperatura" }
+  - { id: b, text: "Remover a instrução de formato de saída" }
+  - { id: c, text: "Encurtar a instrução para uma palavra" }
+  - { id: d, text: "Adicionar alguns e-mails de exemplo já classificados e um formato de saída obrigatório" }
+explanation:
+  correct: "Exemplos few-shot e um formato claro mostram ao modelo exatamente o que se espera."
+  wrong:
+    a: "Aumenta a variação."
+    b: "Deixa as saídas menos consistentes."
+    c: "Menos orientação."

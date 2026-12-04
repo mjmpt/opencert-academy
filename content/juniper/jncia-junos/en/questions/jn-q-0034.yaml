@@ -1,0 +1,31 @@
+id: jn-q-0034
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A shop floor network uses two hubs and one switch. The team wants to know which device keeps every port in its own collision domain."
+question: "Which device does this?"
+options:
+  - { id: a, text: "A hub" }
+  - { id: b, text: "A repeater" }
+  - { id: c, text: "A switch" }
+  - { id: d, text: "A media converter" }
+answer: [c]
+explanation:
+  correct: "A switch gives each port its own collision domain; with full-duplex links there are no collisions at all."
+  wrong:
+    a: "A hub repeats every bit out of every port, so all its ports share one collision domain."
+    b: "A repeater is a Layer 1 device and extends a single collision domain."
+    d: "It changes media type only and does not separate collision domains."
+sources:
+  - url: https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=14354
+    title: "Junos, Associate (JNCIA-Junos) certification overview (Juniper)"
+    checked: 2026-11-24
+    expect: ["collision domains and broadcast domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0055
+exam: saa-c03
+lang: zh-hant
+scenario: "某個事件必須同時送達三個獨立的服務：電子郵件、分析與庫存。"
+question: "哪一種設計模式符合此需求？"
+options:
+  - { id: a, text: "由這三個服務共同讀取單一 SQS 佇列" }
+  - { id: b, text: "建立一個 SNS 主題，並為每個服務訂閱一個 SQS 佇列" }
+  - { id: c, text: "在 EC2 上設定排程工作" }
+  - { id: d, text: "直接輪詢資料庫" }
+explanation:
+  correct: "SNS 扇出（fan-out）架構會將每則訊息傳遞給每一個訂閱者。"
+  wrong:
+    a: "每則訊息只會被單一消費者讀取。"
+    c: "並非事件驅動。"
+    d: "效率低落。"

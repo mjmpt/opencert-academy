@@ -1,0 +1,16 @@
+id: clf-q-0012
+exam: clf-c02
+lang: it
+scenario: "Un'azienda gestisce il proprio database su Amazon RDS for PostgreSQL. Una nuova versione minore del motore del database corregge un problema di sicurezza."
+question: "Chi applica la patch al motore?"
+options:
+  - { id: a, text: "L'azienda, collegandosi all'host del database tramite SSH" }
+  - { id: b, text: "AWS, durante la finestra di manutenzione scelta dall'azienda" }
+  - { id: c, text: "La comunità open source di PostgreSQL" }
+  - { id: d, text: "L'azienda, ripristinando il database da un nuovo snapshot" }
+explanation:
+  correct: "Amazon RDS è un servizio gestito. AWS applica le patch all'host, al sistema operativo e al motore del database, all'interno della finestra di manutenzione che il cliente configura."
+  wrong:
+    a: "RDS non offre accesso SSH all'host del database."
+    c: "La comunità pubblica le release di PostgreSQL, ma non gestisce l'istanza RDS del cliente."
+    d: "Ripristinare uno snapshot non cambia la versione del motore."

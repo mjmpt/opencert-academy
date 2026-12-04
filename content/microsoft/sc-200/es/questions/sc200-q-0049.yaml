@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: es
+scenario: "Una búsqueda de auditoría no devuelve resultados para una actividad que ocurrió hace 15 minutos."
+question: "¿Cuál es la razón más probable?"
+options:
+  - { id: a, text: "Los eventos de auditoría pueden tardar en poder buscarse tras la actividad" }
+  - { id: b, text: "La auditoría está desactivada en todos los inquilinos por defecto" }
+  - { id: c, text: "El usuario fue eliminado" }
+  - { id: d, text: "La auditoría solo cubre los recursos de Azure" }
+explanation:
+  correct: "Los registros de auditoría no aparecen al instante; hay que esperar a que los eventos se muestren antes de concluir que faltan."
+  wrong:
+    b: "La auditoría está activada por defecto en la mayoría de las organizaciones."
+    c: "Los eventos permanecen."
+    d: "Cubre Microsoft 365."

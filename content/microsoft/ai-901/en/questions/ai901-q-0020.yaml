@@ -1,0 +1,31 @@
+id: ai901-q-0020
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An agent must answer questions from a set of warranty PDF documents."
+question: "Which built-in tool fits?"
+options:
+  - { id: a, text: "Code interpreter only" }
+  - { id: b, text: "Text to speech" }
+  - { id: c, text: "Image generation" }
+  - { id: d, text: "File search over the uploaded documents" }
+answer: [d]
+explanation:
+  correct: "File search lets the agent retrieve relevant passages from uploaded documents to ground its answers."
+  wrong:
+    a: "Runs code, not document search."
+    b: "Produces audio."
+    c: "Creates images."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+    title: "What is Microsoft Foundry Agent Service? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

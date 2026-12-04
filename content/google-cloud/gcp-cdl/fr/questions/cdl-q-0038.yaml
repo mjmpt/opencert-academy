@@ -1,0 +1,16 @@
+id: cdl-q-0038
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise veut qu'une politique de sécurité s'applique automatiquement à chaque projet de son service finance."
+question: "Où la politique doit-elle être définie ?"
+options:
+  - { id: a, text: "Sur le dossier qui contient les projets finance, pour qu'elle soit héritée" }
+  - { id: b, text: "Sur chaque VM séparément" }
+  - { id: c, text: "Dans un rapport Cloud Billing" }
+  - { id: d, text: "Sur un seul projet uniquement" }
+explanation:
+  correct: "Dans la hiérarchie des ressources, les politiques définies sur un dossier sont héritées par tous les projets et ressources qui se trouvent en dessous."
+  wrong:
+    b: "Cette approche ne passe pas à l'échelle et ne couvre pas les nouvelles ressources."
+    c: "Les rapports montrent les coûts ; ils n'appliquent pas de politique."
+    d: "Les autres projets finance ne recevraient pas cette politique."

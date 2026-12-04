@@ -1,0 +1,31 @@
+id: aplus-q-0037
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new 4K monitor at 60 Hz must connect to a PC with DisplayPort and VGA outputs."
+question: "Which connection should be used?"
+options:
+  - { id: a, text: "VGA" }
+  - { id: b, text: "DisplayPort" }
+  - { id: c, text: "Serial DB9" }
+  - { id: d, text: "USB 2.0" }
+answer: [b]
+explanation:
+  correct: "DisplayPort carries high-resolution digital video."
+  wrong:
+    a: "Analog, cannot carry 4K well."
+    c: "Not video."
+    d: "Not a direct video interface."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

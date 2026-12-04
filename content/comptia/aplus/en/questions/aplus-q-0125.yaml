@@ -1,0 +1,31 @@
+id: aplus-q-0125
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Files on a shared drive are being renamed with a new extension and a note demands payment."
+question: "What type of malware is this?"
+options:
+  - { id: a, text: "Adware" }
+  - { id: b, text: "Keylogger" }
+  - { id: c, text: "Ransomware" }
+  - { id: d, text: "Cryptominer" }
+answer: [c]
+explanation:
+  correct: "Ransomware encrypts files and demands payment."
+  wrong:
+    a: "Shows ads."
+    b: "Records keys."
+    d: "Uses CPU for mining."
+sources:
+  - url: https://www.cisa.gov/stopransomware
+    title: "StopRansomware (CISA)"
+    checked: 2026-11-24
+    expect: ["ransomware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

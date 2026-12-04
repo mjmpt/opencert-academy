@@ -1,0 +1,16 @@
+id: saa-q-0076
+exam: saa-c03
+lang: fr
+scenario: "Une base de données Aurora de développement n'est utilisée que quelques heures par jour avec une charge variable."
+question: "Quelle option réduit le coût ?"
+options:
+  - { id: a, text: "Instance provisionnée plus grande" }
+  - { id: b, text: "Multi-AZ avec deux réplicas" }
+  - { id: c, text: "Reserved Instances pour 3 ans" }
+  - { id: d, text: "Aurora Serverless v2 avec une capacité minimale faible" }
+explanation:
+  correct: "Aurora Serverless v2 ajuste la capacité selon la demande."
+  wrong:
+    a: "Coût plus élevé."
+    b: "Davantage de coûts."
+    c: "Pour un usage régulier."

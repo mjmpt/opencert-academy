@@ -1,0 +1,31 @@
+id: netp-q-0009
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users browse through a server that caches web content and enforces filtering rules."
+question: "What is this server?"
+options:
+  - { id: a, text: "Reverse proxy" }
+  - { id: b, text: "DNS server" }
+  - { id: c, text: "Forward proxy" }
+  - { id: d, text: "NAS" }
+answer: [c]
+explanation:
+  correct: "A forward proxy makes requests on behalf of clients and can cache and filter."
+  wrong:
+    a: "Sits in front of servers for inbound requests."
+    b: "Resolves names."
+    d: "Stores files."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/proxy_server
+    title: "Proxy server (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

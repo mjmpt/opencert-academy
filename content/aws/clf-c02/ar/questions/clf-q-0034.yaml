@@ -1,0 +1,17 @@
+id: clf-q-0034
+exam: clf-c02
+lang: ar
+scenario: "تنفذ صفحة كتالوج منتجات استعلام قاعدة البيانات البطيء نفسه آلاف المرات في الدقيقة."
+question: "أي خدمة يمكنها حفظ النتائج في الذاكرة لتقليل الحمل على قاعدة البيانات؟"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+answer: [a]
+explanation:
+  correct: "ElastiCache هي خدمة تخزين مؤقت في الذاكرة. وتخزين نتائج الاستعلامات المتكررة فيها يقلل زمن الاستجابة والحمل على قاعدة البيانات."
+  wrong:
+    b: "EBS هو تخزين كتل لمثيلات EC2 وليس طبقة تخزين مؤقت لنتائج الاستعلامات."
+    c: "تقوم DMS بترحيل قواعد البيانات."
+    d: "تنفذ Athena استعلامات SQL على الملفات في S3."

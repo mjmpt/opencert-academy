@@ -1,0 +1,16 @@
+id: cissp-q-0166
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen beauftragt ein externes Unternehmen mit der Prüfung seiner Kontrollen, damit die Ergebnisse mit Kunden und Aufsichtsbehörden geteilt werden können."
+question: "Um welche Art von Audit handelt es sich?"
+options:
+  - { id: a, text: "Externes Audit (Third-Party-Audit)" }
+  - { id: b, text: "Internes Audit" }
+  - { id: c, text: "Selbstbewertung (Self-Assessment)" }
+  - { id: d, text: "Code-Review" }
+explanation:
+  correct: "Third-Party-Audits werden von einem unabhängigen Unternehmen durchgeführt und bieten externen Parteien das höchste Maß an Sicherheit."
+  wrong:
+    b: "Wird durch eigenes Personal des Unternehmens durchgeführt."
+    c: "Die Option mit der geringsten Unabhängigkeit."
+    d: "Ein technischer Test, kein Audit."

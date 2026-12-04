@@ -1,0 +1,31 @@
+id: ccna-q-0041
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Eighty PCs with private addresses must share one public address on the ISP interface."
+question: "Which configuration fits?"
+options:
+  - { id: a, text: "Static NAT for each PC" }
+  - { id: b, text: "Dynamic NAT with a pool of one address" }
+  - { id: c, text: "PAT with ip nat inside source list 1 interface Gi0/0/0 overload" }
+  - { id: d, text: "No NAT, just a default route" }
+answer: [c]
+explanation:
+  correct: "PAT (overload) uses port numbers so many inside hosts share one public address."
+  wrong:
+    a: "That needs 80 public addresses."
+    b: "Only one PC could translate at a time."
+    d: "Private addresses are not routed on the internet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-11-22
+    expect: ["Network Address Port Translation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

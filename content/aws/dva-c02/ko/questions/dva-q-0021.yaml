@@ -1,0 +1,16 @@
+id: dva-q-0021
+exam: dva-c02
+lang: ko
+scenario: "읽기 위주의 DynamoDB 제품 테이블에 코드 변경을 최소화하면서 마이크로초 단위 읽기 지연 시간이 필요합니다."
+question: "어떤 옵션이 가장 적합합니까?"
+options:
+  - { id: a, text: "DynamoDB Accelerator(DAX)" }
+  - { id: b, text: "사용자 지정 캐싱 계층을 둔 ElastiCache" }
+  - { id: c, text: "글로벌 테이블" }
+  - { id: d, text: "강한 일관성 읽기" }
+explanation:
+  correct: "DAX는 DynamoDB 호환 클라이언트를 쓰는 DynamoDB용 인메모리 캐시이므로, 코드 변경이 적습니다."
+  wrong:
+    b: "동작은 하지만, DynamoDB 읽기에는 DAX보다 더 많은 코드가 필요합니다."
+    c: "리전 간에 복제하지만, 마이크로초 단위 읽기를 제공하지는 않습니다."
+    d: "최종 일관성 읽기보다 느리고 비용도 더 많이 듭니다."

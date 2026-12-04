@@ -1,0 +1,16 @@
+id: ace-q-0055
+exam: gcp-ace
+lang: ja
+scenario: "チームは、Terraform の構成を、状態を代わりに保存してくれるマネージドの Google Cloud サービスとしてデプロイしたいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Cloud Build のトリガーのみ" }
+  - { id: b, text: "Cloud Shell のエディタ" }
+  - { id: c, text: "Infrastructure Manager" }
+  - { id: d, text: "デプロイの予算" }
+explanation:
+  correct: "Infrastructure Manager は Terraform のデプロイを実行し、その状態を管理します。"
+  wrong:
+    a: "ビルドは行いますが、Terraform のデプロイをプロダクトとして管理するものではありません。"
+    b: "エディタです。"
+    d: "サービスではありません。"

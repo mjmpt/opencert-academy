@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: ko
+scenario: "채팅 클라이언트는 API 키를 저장하지 않고 Foundry 배포를 호출해야 합니다."
+question: "어떤 방식이 적합합니까?"
+options:
+  - { id: a, text: "소스 코드에 키를 하드코딩" }
+  - { id: b, text: "프로젝트 역할이 있는 관리 ID와 함께 DefaultAzureCredential 사용" }
+  - { id: c, text: "개발자에게 키를 이메일로 보내기" }
+  - { id: d, text: "공개 저장소에 키 저장" }
+explanation:
+  correct: "Entra ID와 관리 ID를 쓰면 키가 필요 없습니다."
+  wrong:
+    a: "안전하지 않습니다."
+    c: "안전하지 않습니다."
+    d: "안전하지 않습니다."

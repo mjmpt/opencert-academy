@@ -1,0 +1,16 @@
+id: ai901-q-0053
+exam: ai-901
+lang: id
+scenario: "Sebuah agen perjalanan menerbitkan ilustrasi buatan AI dalam buletinnya."
+question: "Praktik mana yang bertanggung jawab?"
+options:
+  - { id: a, text: "Tinjau setiap gambar, simpan metadata provenance, dan beri label sebagai buatan AI" }
+  - { id: b, text: "Sajikan gambar sebagai foto asli" }
+  - { id: c, text: "Minta karakter kartun terkenal" }
+  - { id: d, text: "Hapus kredensial konten dari file" }
+explanation:
+  correct: "Peninjauan, provenance, dan pelabelan mendukung penggunaan gambar yang bertanggung jawab."
+  wrong:
+    b: "Menyesatkan."
+    c: "Risiko hak cipta."
+    d: "Menghapus provenance."

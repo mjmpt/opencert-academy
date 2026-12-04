@@ -1,0 +1,35 @@
+id: clf-q-0015
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An auditor asks a bank for AWS's latest SOC 2 report and ISO 27001 certificate.
+question: >
+  Where can the bank download these documents?
+options:
+  - { id: a, text: "AWS Security Hub" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Audit Manager" }
+  - { id: d, text: "AWS Trusted Advisor" }
+answer: [b]
+explanation:
+  correct: >
+    AWS Artifact provides on-demand downloads of AWS security and compliance documents,
+    such as SOC reports and ISO certifications.
+  wrong:
+    a: Security Hub shows security findings in your accounts, not AWS's own reports.
+    c: Audit Manager collects evidence about your own resources for your audits.
+    d: Trusted Advisor gives best-practice recommendations for your environment.
+sources:
+  - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+    title: What is AWS Artifact? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["on-demand downloads of aws security and compliance documents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

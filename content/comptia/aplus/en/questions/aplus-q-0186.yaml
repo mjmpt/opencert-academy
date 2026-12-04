@@ -1,0 +1,31 @@
+id: aplus-q-0186
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An admin manages an internet-facing Linux server over SSH."
+question: "Which settings improve security?"
+options:
+  - { id: a, text: "Key-based authentication, no password logins and no direct root login" }
+  - { id: b, text: "Password logins for all users" }
+  - { id: c, text: "Telnet as a backup" }
+  - { id: d, text: "SSH open to all addresses with root login" }
+answer: [a]
+explanation:
+  correct: "SSH keys and restricted logins reduce attack surface."
+  wrong:
+    b: "Easier to brute force."
+    c: "Unencrypted."
+    d: "Highest risk."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251 The Secure Shell (SSH) Protocol Architecture"
+    checked: 2026-11-24
+    expect: ["secure shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

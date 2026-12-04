@@ -1,0 +1,31 @@
+id: sc200-q-0042
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During live response, an analyst must run an approved PowerShell script to collect a suspicious file's details."
+question: "What is required?"
+options:
+  - { id: a, text: "Upload the script to the live response library and run it with the run command; unsigned scripts require the advanced setting that allows them" }
+  - { id: b, text: "Email the script to the user" }
+  - { id: c, text: "Run it from a Sentinel workbook" }
+  - { id: d, text: "Use an ASR rule" }
+answer: [a]
+explanation:
+  correct: "Live response runs scripts from the library; running unsigned scripts must be enabled in advanced features."
+  wrong:
+    b: "Not a live response method."
+    c: "Workbooks cannot run scripts on devices."
+    d: "ASR rules do not run scripts."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/live-response
+    title: "Investigate entities using live response (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["live response", "library"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

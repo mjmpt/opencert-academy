@@ -1,0 +1,16 @@
+id: dva-q-0072
+exam: dva-c02
+lang: zh-hans
+scenario: "团队希望在控制台中按支付提供商过滤 X-Ray 追踪。"
+question: "提供商名称应该记录在哪里？"
+options:
+  - { id: a, text: "作为分段上的注解（annotation）" }
+  - { id: b, text: "作为分段上的元数据（metadata）" }
+  - { id: c, text: "在函数的环境变量中" }
+  - { id: d, text: "仅作为 CloudWatch 维度" }
+explanation:
+  correct: "注解是过滤表达式可以搜索的已索引键值对；元数据不会被索引。"
+  wrong:
+    b: "元数据不会针对过滤表达式进行索引。"
+    c: "不属于追踪的一部分。"
+    d: "不会过滤追踪。"

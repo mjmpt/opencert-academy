@@ -1,0 +1,31 @@
+id: cc-q-0106
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An infected student laptop reached the payroll server on a flat network."
+question: "Which design change best limits this?"
+options:
+  - { id: a, text: "Faster switches" }
+  - { id: b, text: "One larger subnet" }
+  - { id: c, text: "Segmentation with VLANs and firewall rules between zones" }
+  - { id: d, text: "Disabling DNS" }
+answer: [c]
+explanation:
+  correct: "Segmentation limits lateral movement."
+  wrong:
+    a: "No security effect."
+    b: "Still flat."
+    d: "Breaks the network."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

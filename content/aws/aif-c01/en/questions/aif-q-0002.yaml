@@ -1,0 +1,31 @@
+id: aif-q-0002
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team trains a model on past transactions that are already marked as fraud or legitimate."
+question: "Which type of learning is this?"
+options:
+  - { id: a, text: "Supervised learning" }
+  - { id: b, text: "Unsupervised learning" }
+  - { id: c, text: "Reinforcement learning" }
+  - { id: d, text: "Transfer learning only" }
+answer: [a]
+explanation:
+  correct: "Learning from labeled examples (fraud or legitimate) is supervised learning."
+  wrong:
+    b: "Unsupervised learning uses unlabeled data."
+    c: "Reinforcement learning learns from rewards through trial and error."
+    d: "Transfer learning reuses a trained model; the key fact here is labeled data."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-22
+    expect: ["agentic ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

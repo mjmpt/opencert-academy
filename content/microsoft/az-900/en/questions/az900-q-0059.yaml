@@ -1,0 +1,41 @@
+id: az900-q-0059
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  One engineer creates a storage account in the Azure portal, another with Azure
+  PowerShell, and a third with a Bicep file. All three requests are checked
+  against the same RBAC permissions and Azure Policy rules.
+question: >
+  Which Azure service receives and processes all three requests?
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Resource Manager is the deployment and management layer for Azure. The
+    portal, PowerShell, the CLI, REST APIs and templates all send their requests to
+    it, so results and access checks are consistent whatever tool is used.
+  wrong:
+    b: Azure Monitor collects metrics and logs. It does not process deployment requests.
+    c: Domain Services provides managed domain features, not resource deployment.
+    d: Service Health reports on Azure incidents. It does not handle requests.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+    title: What is Azure Resource Manager? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["consistent management layer"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

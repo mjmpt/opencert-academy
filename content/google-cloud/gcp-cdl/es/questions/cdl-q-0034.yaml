@@ -1,0 +1,16 @@
+id: cdl-q-0034
+exam: gcp-cdl
+lang: es
+scenario: "Una política de seguridad dice que ningún usuario ni dispositivo es de confianza por estar en la red corporativa; cada solicitud se verifica por identidad y contexto."
+question: "¿Cómo se llama este modelo?"
+options:
+  - { id: a, text: "Seguridad perimetral" }
+  - { id: b, text: "Defensa por oscuridad" }
+  - { id: c, text: "Mínimo privilegio" }
+  - { id: d, text: "Zero trust" }
+explanation:
+  correct: "Zero trust elimina la confianza implícita basada en la ubicación en la red y verifica cada solicitud."
+  wrong:
+    a: "La seguridad perimetral confía en el interior de la red."
+    b: "No es un modelo reconocido."
+    c: "Limita permisos, pero no es el modelo de confianza en la red."

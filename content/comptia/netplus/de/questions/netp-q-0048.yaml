@@ -1,0 +1,16 @@
+id: netp-q-0048
+exam: netplus
+lang: de
+scenario: "Speicherverkehr zwischen Hypervisoren und einem iSCSI-Array ist langsam, und große Frames werden auf einem Switch verworfen."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Jumbo Frames (größere MTU) sind auf den Hosts konfiguriert, aber nicht auf jedem Switch im Pfad" }
+  - { id: b, text: "Zu viele VLANs" }
+  - { id: c, text: "PoE-Budget" }
+  - { id: d, text: "DHCP-Lease-Dauer" }
+explanation:
+  correct: "Eine MTU-Abweichung führt dazu, dass große Frames verworfen werden; die MTU muss Ende-zu-Ende übereinstimmen."
+  wrong:
+    b: "Keine Ursache für das Verwerfen großer Frames."
+    c: "Ohne Zusammenhang."
+    d: "Ohne Zusammenhang."

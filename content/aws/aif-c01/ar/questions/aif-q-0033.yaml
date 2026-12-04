@@ -1,0 +1,17 @@
+id: aif-q-0033
+exam: aif-c01
+lang: ar
+scenario: "تريد شركة أن يتمكن تطبيقها الموجود في شبكة افتراضية خاصة (VPC) من الوصول إلى أمازون بيدروك (Amazon Bedrock) دون عبور حركة المرور عبر الإنترنت العام."
+question: "ما الذي يجب عليها استخدامه؟"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink (نقاط نهاية واجهة VPC)" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "إنتاجية مخصصة أعلى (Provisioned Throughput)" }
+answer: [b]
+explanation:
+  correct: "يوفر PrivateLink اتصالاً خاصاً من شبكة VPC إلى خدمات AWS المدعومة مثل Bedrock."
+  wrong:
+    a: "يكتشف Macie البيانات الحساسة."
+    c: "يوفر Artifact تقارير الامتثال."
+    d: "لا تغير السعة مسارات الشبكة."

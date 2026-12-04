@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: de
+scenario: "Angreifende führen Erkundungen und Lateral Movement gegen lokale Domänencontroller durch."
+question: "Welches Produkt ist darauf ausgelegt, dies zu erkennen?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Defender for Identity nutzt Signale aus dem lokalen Active Directory, um Erkundungen, kompromittierte Anmeldedaten und Lateral Movement zu erkennen."
+  wrong:
+    a: "Konzentriert sich auf SaaS-Apps."
+    b: "Konzentriert sich auf Cloud-Anmelderisiken."
+    c: "Sammlung rechtlicher Beweismittel."

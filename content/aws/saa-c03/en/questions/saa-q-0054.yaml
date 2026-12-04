@@ -1,0 +1,31 @@
+id: saa-q-0054
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An order service must not lose orders when the downstream billing service is slow or down."
+question: "Which design decouples them?"
+options:
+  - { id: a, text: "Synchronous HTTP calls with retries in the browser" }
+  - { id: b, text: "A larger EC2 instance for billing" }
+  - { id: c, text: "Put orders on an Amazon SQS queue that billing consumes" }
+  - { id: d, text: "Store orders in instance memory" }
+answer: [c]
+explanation:
+  correct: "Queues buffer messages until consumers can process them."
+  wrong:
+    a: "Fragile."
+    b: "Does not decouple."
+    d: "Lost on failure."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-11-24
+    expect: ["queue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

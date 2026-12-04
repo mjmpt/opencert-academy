@@ -1,0 +1,31 @@
+id: dva-q-0009
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Lambda function opens a database connection and creates SDK clients inside the handler on every invocation, and latency is high."
+question: "What change reduces latency for warm invocations?"
+options:
+  - { id: a, text: "Create the clients and connection outside the handler so execution environments reuse them" }
+  - { id: b, text: "Increase the function timeout" }
+  - { id: c, text: "Use reserved concurrency" }
+  - { id: d, text: "Store the connection in an environment variable" }
+answer: [a]
+explanation:
+  correct: "Code outside the handler runs once per execution environment and is reused by later invocations, so setup cost is paid only on cold starts."
+  wrong:
+    b: "Does not remove repeated setup work."
+    c: "Caps concurrency but does not reuse resources."
+    d: "Environment variables hold strings, not live connections."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions.html
+    title: "Lambda functions"
+    checked: 2026-11-24
+    expect: ["function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

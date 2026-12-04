@@ -1,0 +1,16 @@
+id: sc200-q-0035
+exam: sc-200
+lang: de
+scenario: "Ein Vorfall zeigt über mehrere Stunden hinweg eine Phishing-E-Mail, einen schädlichen Prozess auf einem Laptop, eine verdächtige Kerberos-Anfrage und eine neue Weiterleitungsregel im Postfach."
+question: "Wie sollte der Analyst vorgehen?"
+options:
+  - { id: a, text: "Jede Warnung einzeln schließen" }
+  - { id: b, text: "Nur den Laptop untersuchen" }
+  - { id: c, text: "Als mehrstufigen Angriff behandeln: Zeitleiste über E-Mail, Endgerät, Identität und Postfach erstellen, alle Entitäten im Umfang erfassen und dann eindämmen" }
+  - { id: d, text: "Auf weitere Warnungen warten" }
+explanation:
+  correct: "Defender XDR korreliert Warnungen über Domänen hinweg zu einem Vorfall. Analysten folgen der Angriffskette und dämmen alle betroffenen Entitäten ein."
+  wrong:
+    a: "Die Angriffsgeschichte geht verloren."
+    b: "E-Mail- und Identitätsschritte werden übersehen."
+    d: "Der Angreifer kann weitermachen."

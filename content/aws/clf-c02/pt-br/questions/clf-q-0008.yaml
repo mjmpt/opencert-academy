@@ -1,0 +1,20 @@
+id: clf-q-0008
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Durante um plano de adoção de nuvem, uma empresa se preocupa porque a equipe de operações
+  não tem habilidades de nuvem e os cargos vão mudar.
+question: >
+  Qual perspectiva do AWS Cloud Adoption Framework (AWS CAF) cobre essa preocupação?
+options:
+  - { id: a, text: "Governance" }
+  - { id: b, text: "People" }
+  - { id: c, text: "Platform" }
+  - { id: d, text: "Operations" }
+explanation:
+  correct: >
+    A perspectiva People cobre treinamento, novos papéis, mudança organizacional e cultura.
+  wrong:
+    a: "Governance cobre portfólio, orçamento, risco e conformidade."
+    c: "Platform cobre a base técnica, como a landing zone e a rede."
+    d: "Operations cobre como os serviços são operados e suportados, não as habilidades e os cargos da equipe."

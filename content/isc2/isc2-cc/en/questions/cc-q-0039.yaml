@@ -1,0 +1,31 @@
+id: cc-q-0039
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A startup rents virtual machines from a cloud provider and installs its own operating system and applications on them."
+question: "Which service model is this, and who patches the operating system?"
+options:
+  - { id: a, text: "IaaS; the customer patches the operating system" }
+  - { id: b, text: "SaaS; the provider patches everything" }
+  - { id: c, text: "PaaS; the provider patches the application" }
+  - { id: d, text: "IaaS; the provider patches the operating system" }
+answer: [a]
+explanation:
+  correct: "In IaaS the provider runs hardware and virtualization; the customer manages the guest operating system and above."
+  wrong:
+    b: "In SaaS the customer does not install an OS."
+    c: "In PaaS the customer writes the application."
+    d: "In IaaS the OS is the customer's job."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "SP 800-145, The NIST Definition of Cloud Computing (NIST)"
+    checked: 2026-11-22
+    expect: ["essential characteristics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

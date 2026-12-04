@@ -1,0 +1,31 @@
+id: cissp-q-0132
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A database administrator is being dismissed for misconduct. The meeting with HR is at 10:00."
+question: "When should their access be disabled?"
+options:
+  - { id: a, text: "At the end of their notice period" }
+  - { id: b, text: "The next business day" }
+  - { id: c, text: "After they return their badge" }
+  - { id: d, text: "During or immediately before the meeting" }
+answer: [d]
+explanation:
+  correct: "For an involuntary termination, access is removed at the time the person is told, so they cannot act on the news. Badge return and exit interviews follow."
+  wrong:
+    a: "Too late for a hostile termination."
+    b: "Leaves a dangerous window."
+    c: "Logical access is the bigger risk."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/insider_threat
+    title: "Insider threat, glossary (NIST CSRC)"
+    checked: 2026-11-26
+    expect: ["insider threat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

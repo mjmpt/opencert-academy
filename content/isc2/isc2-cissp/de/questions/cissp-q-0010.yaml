@@ -1,0 +1,16 @@
+id: cissp-q-0010
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen verklagt einen Lieferanten nach einem Datenleck wegen Vertragsbruchs."
+question: "Welcher Beweismaßstab gilt üblicherweise?"
+options:
+  - { id: a, text: "Überwiegende Wahrscheinlichkeit (Preponderance of the evidence)" }
+  - { id: b, text: "Jenseits begründeter Zweifel (Beyond a reasonable doubt)" }
+  - { id: c, text: "Absolute Gewissheit" }
+  - { id: d, text: "Es sind keine Beweise nötig" }
+explanation:
+  correct: "Zivilverfahren werden nach der überwiegenden Wahrscheinlichkeit entschieden: wahrscheinlicher als nicht. Strafverfahren erfordern den Nachweis jenseits begründeter Zweifel."
+  wrong:
+    b: "Das ist der strafrechtliche Maßstab."
+    c: "Kein rechtlicher Maßstab verlangt dies."
+    d: "Zivilverfahren erfordern Beweise."

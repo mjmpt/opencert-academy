@@ -1,0 +1,16 @@
+id: az900-q-0005
+exam: az-900
+lang: zh-hant
+scenario: "一家保險公司每天不定時收到幾百次掃描的理賠表單上傳。每次上傳必須觸發一個簡短的指令碼來提取理賠編號。團隊不希望為閒置等待的伺服器付費。"
+question: "請問應該使用哪一項 Azure 服務來執行該指令碼？"
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "全天候執行的虛擬機器" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: "Azure Functions 是一項無伺服器運算服務。程式碼會為了回應事件（例如新的 blob）而執行，且在消耗量方案中，您是依執行次數付費，而不是為閒置伺服器付費。"
+  wrong:
+    b: 全天候執行的虛擬機器即使在沒有表單到達時也會計算運算費用。
+    c: 規模集會新增與移除虛擬機器，但仍須支付至少一部虛擬機器的費用並進行管理。
+    d: "ExpressRoute 是一條私有網路連線，不是執行程式碼的地方。"

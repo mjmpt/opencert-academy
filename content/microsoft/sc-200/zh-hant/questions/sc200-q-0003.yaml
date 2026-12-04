@@ -1,0 +1,16 @@
+id: sc200-q-0003
+exam: sc-200
+lang: zh-hant
+scenario: "在強制執行封鎖 Office 應用程式建立子處理程序的受攻擊面減少規則前，團隊希望先了解該規則會中斷哪些業務巨集。"
+question: "他們應該先使用哪一種模式？"
+options:
+  - { id: a, text: "Audit（稽核）模式" }
+  - { id: b, text: "Block（封鎖）模式" }
+  - { id: c, text: "Disabled（已停用）" }
+  - { id: d, text: "未經檢視即對所有使用者啟用 Warn（警告）模式" }
+explanation:
+  correct: "Audit（稽核）模式會記錄規則原本會封鎖的項目，讓團隊能在實際封鎖前檢視影響並新增排除項目。"
+  wrong:
+    b: "會在了解影響前就先中斷處理程序。"
+    c: "不會記錄任何項目。"
+    d: "使用者可自行略過，且您仍缺乏影響範圍的檢視。"

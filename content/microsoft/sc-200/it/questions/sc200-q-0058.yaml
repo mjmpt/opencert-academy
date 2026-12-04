@@ -1,0 +1,16 @@
+id: sc200-q-0058
+exam: sc-200
+lang: it
+scenario: "Un hunt deve cercare in 18 mesi di log proxy conservati nel livello data lake, per un dominio, e salvare le righe corrispondenti perché gli analisti possano interrogarle rapidamente."
+question: "Quale approccio è adatto?"
+options:
+  - { id: a, text: "Una regola quasi in tempo reale" }
+  - { id: b, text: "Un job KQL sul data lake che scrive i risultati in una tabella del livello di analisi" }
+  - { id: c, text: "Un livestream" }
+  - { id: d, text: "Una regola di automazione" }
+explanation:
+  correct: "I job KQL sul data lake eseguono query su dati a lungo termine e possono promuovere i risultati in tabelle di analisi."
+  wrong:
+    a: "Interroga i dati recenti del livello di analisi."
+    c: "Osserva solo i nuovi eventi."
+    d: "Gestisce gli incidenti."

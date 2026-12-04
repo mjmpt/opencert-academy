@@ -1,0 +1,21 @@
+id: clf-q-0030
+exam: clf-c02
+lang: es
+scenario: >
+  Un equipo ejecuta contenedores en Amazon ECS. Quiere dejar de parchear y escalar las instancias
+  EC2 que alojan los contenedores.
+question: >
+  ¿Qué opción debe usar?
+options:
+  - { id: a, text: "AWS Fargate" }
+  - { id: b, text: "Amazon Lightsail" }
+  - { id: c, text: "EC2 Spot Instances" }
+  - { id: d, text: "AWS Elastic Beanstalk" }
+explanation:
+  correct: >
+    Fargate es un motor de cómputo serverless para ECS y EKS. Usted define los contenedores y AWS
+    los ejecuta sin instancias que administrar.
+  wrong:
+    b: "Lightsail ofrece servidores virtuales sencillos que sigue administrando usted."
+    c: "Spot baja el precio, pero siguen siendo instancias que parchear y escalar."
+    d: "Elastic Beanstalk administra una plataforma, pero sus entornos siguen funcionando sobre instancias EC2 de su cuenta."

@@ -1,0 +1,43 @@
+{{define "mainclass"}}full{{end}}
+{{define "content"}}
+<div class="auth">
+  <div class="feature auth-side">
+    <p class="eyebrow">{{.T "site.name"}}</p>
+    <h2>{{.T "profiles.side_h"}}</h2>
+    <p>{{.T "profiles.intro"}}</p>
+    <ul class="auth-list">
+      <li><span class="ico">{{template "icon" "shield"}}</span><div><b>{{.T "profiles.l1_h"}}</b><span>{{.T "profiles.l1"}}</span></div></li>
+      <li><span class="ico">{{template "icon" "user"}}</span><div><b>{{.T "profiles.l2_h"}}</b><span>{{.T "profiles.l2"}}</span></div></li>
+      <li><span class="ico">{{template "icon" "chart"}}</span><div><b>{{.T "profiles.l3_h"}}</b><span>{{.T "profiles.l3"}}</span></div></li>
+    </ul>
+    {{if .D.dataDir}}<p class="auth-quote">{{.T "profiles.where"}} <code class="profile-dir">{{.D.dataDir}}</code></p>{{end}}
+  </div>
+  <div class="auth-form">
+    <div class="auth-card">
+      <h1>{{.T "profiles.title"}}</h1>
+      {{if .D.profiles}}
+      <p class="sub">{{.T "profiles.pick"}}</p>
+      <ul class="profile-list">
+        {{range .D.profiles}}
+        <li><form method="post" action="{{$.L (print "/profiles/" .ID "/use/")}}">
+          <input type="hidden" name="csrf" value="{{$.CSRF}}">
+          <input type="hidden" name="next" value="{{$.D.next}}">
+          <button class="profile-btn"{{if and $.User (eq $.User.ID .ID)}} aria-current="true"{{end}}>{{template "icon" "user"}}<span>{{.Name}}</span>{{if and $.User (eq $.User.ID .ID)}}<span class="tag">{{$.T "profiles.current"}}</span>{{end}}{{template "icon" "arrow"}}</button>
+        </form></li>
+        {{end}}
+      </ul>
+      <h2 class="profile-new">{{.T "profiles.new"}}</h2>
+      {{else}}
+      <p class="sub">{{.T "profiles.none"}}</p>
+      {{end}}
+      <form method="post" action="{{.L "/profiles/"}}" class="stack">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <input type="hidden" name="next" value="{{.D.next}}">
+        <label>{{.T "profiles.name"}} <input type="text" name="name" required maxlength="80" autocomplete="off"{{if not .D.profiles}} autofocus{{end}}></label>
+        <p class="muted small">{{.T "profiles.name_hint"}}</p>
+        <button class="btn">{{.T "profiles.create"}} {{template "icon" "arrow"}}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{{end}}

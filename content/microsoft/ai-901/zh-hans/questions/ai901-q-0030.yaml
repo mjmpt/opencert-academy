@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: zh-hans
+scenario: "一个提取应用将结果直接发送到理赔系统。在模糊的扫描件上，一些理赔金额是错误的。"
+question: "应用应添加什么？"
+options:
+  - { id: a, text: "更高的 temperature" }
+  - { id: b, text: "删除架构说明" }
+  - { id: c, text: "验证规则，以及对低置信度结果的人工审核" }
+  - { id: d, text: "为每个结果进行文本转语音" }
+explanation:
+  correct: "提取可能出错；进行验证并把低置信度结果转给人工处理，可以防止错误数据进入业务系统。"
+  wrong:
+    a: "与提取准确性无关。"
+    b: "说明能提高提取效果。"
+    d: "无关。"

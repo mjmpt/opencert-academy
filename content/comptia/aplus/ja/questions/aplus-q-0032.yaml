@@ -1,0 +1,16 @@
+id: aplus-q-0032
+exam: aplus
+lang: ja
+scenario: "ユーザーのスマートウォッチ、イヤホン、スマートフォンが本人の身の回りで通信しています。"
+question: "これはどのネットワーク種別ですか。"
+options:
+  - { id: a, text: "LAN" }
+  - { id: b, text: "WAN" }
+  - { id: c, text: "SAN" }
+  - { id: d, text: "PAN" }
+explanation:
+  correct: "パーソナルエリアネットワーク (PAN) は、1 人の周囲にあるデバイス同士をカバーします。"
+  wrong:
+    a: "建物規模のネットワークです。"
+    b: "広域ネットワークです。"
+    c: "ストレージ用ネットワークです。"

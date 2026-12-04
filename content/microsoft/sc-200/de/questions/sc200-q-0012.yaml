@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: de
+scenario: "Die CISO möchte in Sentinel ein Dashboard, das Anmeldefehler nach Land und die Anzahl der Vorfälle nach Schweregrad für die letzten 30 Tage zeigt."
+question: "Was sollte der Analyst erstellen?"
+options:
+  - { id: a, text: "Eine Automatisierungsregel" }
+  - { id: b, text: "Ein Playbook" }
+  - { id: c, text: "Eine Watchlist" }
+  - { id: d, text: "Eine Arbeitsmappe, ausgehend von einer passenden Vorlage, falls es eine gibt" }
+explanation:
+  correct: "Arbeitsmappen visualisieren Sentinel-Daten mit Abfragen und Diagrammen. Vorlagen liefern fertige Dashboards."
+  wrong:
+    a: "Automatisiert die Bearbeitung von Vorfällen."
+    b: "Führt Aktionen aus."
+    c: "Speichert Referenzdaten."

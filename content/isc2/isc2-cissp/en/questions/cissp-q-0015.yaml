@@ -1,0 +1,31 @@
+id: cissp-q-0015
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A systems administrator gives notice and is known to be unhappy."
+question: "What is the BEST time to disable the administrator's access?"
+options:
+  - { id: a, text: "On their last working day at 17:00" }
+  - { id: b, text: "One week after they leave" }
+  - { id: c, text: "When the next access review happens" }
+  - { id: d, text: "At or before the moment they are informed or give notice, coordinated with HR" }
+answer: [d]
+explanation:
+  correct: "For high-risk departures, access is removed at the time of notice, in coordination with HR, to limit sabotage risk."
+  wrong:
+    a: "A disgruntled admin can cause harm before then."
+    b: "Far too late."
+    c: "Reviews are periodic, not event-driven."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["separation of duty"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

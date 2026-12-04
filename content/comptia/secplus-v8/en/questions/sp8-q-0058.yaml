@@ -1,0 +1,31 @@
+id: sp8-q-0058
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Litigation is expected over a supplier dispute. Normal retention rules would delete related emails next month."
+question: "What must the company apply?"
+options:
+  - { id: a, text: "Right to be forgotten" }
+  - { id: b, text: "Legal hold" }
+  - { id: c, text: "Opt-out processing" }
+  - { id: d, text: "Data masking" }
+answer: [b]
+explanation:
+  correct: "A legal hold preserves relevant information and overrides normal deletion while the matter is pending."
+  wrong:
+    a: "That is a privacy request to erase data."
+    c: "That concerns consent."
+    d: "That hides values but does not preserve data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of PII (NIST)"
+    checked: 2026-11-22
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

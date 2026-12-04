@@ -1,0 +1,31 @@
+id: sc200-q-0009
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst wants Defender XDR to investigate alerts automatically and propose remediation actions that appear in the Action center."
+question: "Which feature is this?"
+options:
+  - { id: a, text: "Advanced hunting" }
+  - { id: b, text: "Automated investigation and response (AIR)" }
+  - { id: c, text: "Threat analytics" }
+  - { id: d, text: "Secure Score" }
+answer: [b]
+explanation:
+  correct: "AIR investigates alerts, gathers evidence and recommends or takes remediation actions, which are reviewed in the Action center."
+  wrong:
+    a: "Manual query tool."
+    c: "Threat reports."
+    d: "Measures posture."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/m365d-autoir
+    title: "Automated investigation and response in Defender XDR (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["automated investigation", "remediation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

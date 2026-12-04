@@ -1,0 +1,31 @@
+id: cc-q-0052
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A penetration testing firm is ready to start testing a client's production network next week."
+question: "What must be in place before testing begins?"
+options:
+  - { id: a, text: "A verbal agreement with the IT help desk" }
+  - { id: b, text: "The client's firewall turned off" }
+  - { id: c, text: "A list of every vulnerability already known" }
+  - { id: d, text: "Written authorization with an agreed scope and rules of engagement" }
+answer: [d]
+explanation:
+  correct: "Testing needs written permission from someone with authority, plus scope, timing, methods and contacts. Without it, testing may be illegal."
+  wrong:
+    a: "Verbal approval from the wrong person is not enough."
+    b: "Tests should reflect real conditions unless agreed otherwise."
+    c: "Helpful, but not the precondition."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-22
+    expect: ["security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

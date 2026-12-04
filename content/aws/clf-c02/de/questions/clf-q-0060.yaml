@@ -1,0 +1,16 @@
+id: clf-q-0060
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen speichert Kundendateien in Amazon S3. Ein Prüfer fragt, wer dafür verantwortlich ist festzulegen, ob ein Bucket öffentlich lesbar sein darf."
+question: "Wer ist dafür verantwortlich?"
+options:
+  - { id: a, text: "AWS, da S3 ein verwalteter Service ist" }
+  - { id: b, text: "AWS und der Kunde zu gleichen Teilen" }
+  - { id: c, text: "Der Kunde" }
+  - { id: d, text: "Der Prüfer" }
+explanation:
+  correct: "Bucket-Richtlinien und Block Public Access-Einstellungen sind Kundenkonfigurationen. Daten und der Zugriff darauf bleiben immer in der Verantwortung des Kunden."
+  wrong:
+    a: "Auch bei verwalteten Services bleibt die Zugriffskonfiguration Aufgabe des Kunden."
+    b: "Der Zugriff auf Kundendaten ist eine Entscheidung des Kunden."
+    d: "Prüfer kontrollieren Maßnahmen; sie konfigurieren sie nicht."

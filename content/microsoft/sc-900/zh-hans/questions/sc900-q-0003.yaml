@@ -1,0 +1,16 @@
+id: sc900-q-0003
+exam: sc-900
+lang: zh-hans
+scenario: "一个系统存储从每个密码计算出的固定长度值，而不是密码本身。"
+question: "这是什么技术？"
+options:
+  - { id: a, text: "对称加密" }
+  - { id: b, text: "非对称加密" }
+  - { id: c, text: "联合身份验证（Federation）" }
+  - { id: d, text: "哈希（Hashing）" }
+explanation:
+  correct: "哈希会生成单向的固定长度值；密码以加盐哈希的形式存储。"
+  wrong:
+    a: "加密可以使用密钥进行反向解密。"
+    b: "同样可以使用私钥进行反向解密。"
+    c: "这是身份提供商之间的信任关系。"

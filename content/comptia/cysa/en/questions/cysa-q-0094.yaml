@@ -1,0 +1,31 @@
+id: cysa-q-0094
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Attackers used a service account across many servers. The team removed malware from one host and declared eradication complete."
+question: "What was missed?"
+options:
+  - { id: a, text: "Nothing; eradication is complete" }
+  - { id: b, text: "Resetting compromised credentials, removing attacker accounts and checking other hosts for persistence" }
+  - { id: c, text: "Running a vulnerability scan only" }
+  - { id: d, text: "Rebooting the domain controller" }
+answer: [b]
+explanation:
+  correct: "Eradication must remove every foothold, including credentials."
+  wrong:
+    a: "Footholds remain."
+    c: "Does not remove footholds."
+    d: "Does not remove access."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86 Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-24
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccsp-q-0042
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Four regional hospitals share one cloud platform that is governed by their common compliance and security requirements. No other customers use it."
+question: "Which deployment model is this?"
+options:
+  - { id: a, text: "Community cloud" }
+  - { id: b, text: "Public cloud" }
+  - { id: c, text: "Hybrid cloud" }
+  - { id: d, text: "Private cloud" }
+answer: [a]
+explanation:
+  correct: "NIST SP 800-145 defines a community cloud as one provisioned for a specific community of organizations with shared concerns."
+  wrong:
+    b: "A public cloud is open to the general public."
+    c: "Hybrid combines two or more distinct infrastructures."
+    d: "A private cloud serves a single organization."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

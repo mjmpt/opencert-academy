@@ -1,0 +1,31 @@
+id: cissp-q-0027
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A USB drive with no label is found in a secure area."
+question: "How should it be handled?"
+options:
+  - { id: a, text: "As public data, since it has no label" }
+  - { id: b, text: "At the highest classification of the area until reviewed" }
+  - { id: c, text: "Plugged into a workstation to check its contents" }
+  - { id: d, text: "Thrown in normal trash" }
+answer: [b]
+explanation:
+  correct: "Unmarked media is treated at the highest classification that could apply until it is reviewed."
+  wrong:
+    a: "Unlabeled media may hold sensitive data."
+    c: "That risks malware and exposure."
+    d: "Sensitive data could leak."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_label
+    title: "Security label (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["label"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az305-q-0009
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Legacy on-premises web apps use Kerberos and must be published to remote users with Entra ID sign-in and Conditional Access, without a VPN."
+question: "Which solution fits?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Front Door only" }
+  - { id: c, text: "A site-to-site VPN for each user" }
+  - { id: d, text: "Microsoft Entra application proxy (or Private Access) with Kerberos constrained delegation" }
+answer: [d]
+explanation:
+  correct: "Entra application proxy publishes on-premises apps with Entra authentication and can use Kerberos constrained delegation to sign users in to the app."
+  wrong:
+    a: "For RDP and SSH to VMs."
+    b: "Does not do Kerberos delegation to on-premises apps."
+    c: "Users would still need VPN."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy
+    title: "Microsoft Entra application proxy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["application proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

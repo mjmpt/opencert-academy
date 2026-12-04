@@ -1,0 +1,31 @@
+id: aplus-q-0045
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A user needs a removable drive that stores 8 GB video files and works on both Windows and macOS."
+question: "Which file system should it use?"
+options:
+  - { id: a, text: "FAT32" }
+  - { id: b, text: "exFAT" }
+  - { id: c, text: "ext4" }
+  - { id: d, text: "APFS" }
+answer: [b]
+explanation:
+  correct: "exFAT supports large files and is readable on both systems."
+  wrong:
+    a: "4 GB file size limit."
+    c: "Linux."
+    d: "macOS only by default."
+sources:
+  - url: https://www.man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk(8) Linux manual page"
+    checked: 2026-11-24
+    expect: ["lsblk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ccsp-q-0005
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS vendor offers an ISO/IEC 27001 certificate, but the scope excludes the data center that would host the customer's data."
+question: "What should the security manager do?"
+options:
+  - { id: a, text: "Accept the certificate as full evidence" }
+  - { id: b, text: "Request evidence covering the actual service and location, or treat it as a gap" }
+  - { id: c, text: "Ask for a FIPS 140 certificate instead" }
+  - { id: d, text: "Ignore certifications" }
+answer: [b]
+explanation:
+  correct: "Assurance is only relevant within its scope; check services, locations and dates."
+  wrong:
+    a: "The scope does not cover the service used."
+    c: "Covers cryptographic modules, not operations."
+    d: "Independent evidence is valuable."
+sources:
+  - url: https://www.iso.org/standard/27001
+    title: "ISO/IEC 27001"
+    checked: 2026-11-24
+    expect: ["27001"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

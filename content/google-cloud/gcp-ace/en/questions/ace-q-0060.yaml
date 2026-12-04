@@ -1,0 +1,31 @@
+id: ace-q-0060
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst wants to know how much data a BigQuery query will scan before running it."
+question: "What should be used?"
+options:
+  - { id: a, text: "Cloud Monitoring" }
+  - { id: b, text: "A budget" }
+  - { id: c, text: "Billing export" }
+  - { id: d, text: "A dry run" }
+answer: [d]
+explanation:
+  correct: "A dry run estimates the bytes processed without running the query."
+  wrong:
+    a: "Metrics after the fact."
+    b: "Alerts on spend."
+    c: "Historical costs."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/best-practices-costs
+    title: "Control costs in BigQuery (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["dry run"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

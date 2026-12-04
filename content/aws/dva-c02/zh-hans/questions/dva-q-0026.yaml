@@ -1,0 +1,16 @@
+id: dva-q-0026
+exam: dva-c02
+lang: zh-hans
+scenario: "身份策略允许对存储桶执行 s3:GetObject，但存储桶策略对同一主体有显式拒绝 (explicit Deny)。"
+question: "GetObject 请求的结果是什么？"
+options:
+  - { id: a, text: "被拒绝，因为显式拒绝会覆盖任何允许" }
+  - { id: b, text: "被允许，因为身份策略优先" }
+  - { id: c, text: "仅允许从控制台访问" }
+  - { id: d, text: "仅在对象加密时被拒绝" }
+explanation:
+  correct: "在 IAM 策略评估中，任何适用策略中的显式拒绝始终优于允许。"
+  wrong:
+    b: "没有任何策略类型可以覆盖显式拒绝。"
+    c: "所有访问方法的评估都是相同的。"
+    d: "加密不是这里的原因。"

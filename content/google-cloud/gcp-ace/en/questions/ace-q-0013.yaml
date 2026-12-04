@@ -1,0 +1,31 @@
+id: ace-q-0013
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payments system needs a relational database with strong consistency across regions on several continents and horizontal scaling."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+answer: [a]
+explanation:
+  correct: "Spanner is a globally distributed, strongly consistent relational database that scales horizontally."
+  wrong:
+    b: "Cloud SQL is regional and scales vertically."
+    c: "Not relational."
+    d: "A document database."
+sources:
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview"
+    checked: 2026-11-22
+    expect: ["spanner"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

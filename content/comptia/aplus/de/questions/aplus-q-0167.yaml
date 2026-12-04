@@ -1,0 +1,16 @@
+id: aplus-q-0167
+exam: aplus
+lang: de
+scenario: "Ransomware hat einen Dateiserver und dessen Backups auf einer eingebundenen NAS-Freigabe verschlüsselt."
+question: "Welche Praxis hätte die Backups geschützt?"
+options:
+  - { id: a, text: "Häufigere Backups auf dieselbe Freigabe" }
+  - { id: b, text: "Größere NAS-Laufwerke" }
+  - { id: c, text: "Eine Offline- oder unveränderliche externe Kopie (3-2-1-Regel)" }
+  - { id: d, text: "RAID 1 auf dem Server" }
+explanation:
+  correct: "Kopien, die Ransomware nicht erreichen kann, überstehen den Angriff."
+  wrong:
+    a: "Weiterhin erreichbar."
+    b: "Unrelevant."
+    d: "Kein Backup."

@@ -1,0 +1,36 @@
+id: clf-q-0051
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Resources are tagged with `department=marketing` or `department=sales`, but Cost
+  Explorer cannot group costs by department.
+question: >
+  What is the most likely missing step?
+options:
+  - { id: a, text: "The tags must be written in upper case" }
+  - { id: b, text: "The tag key must be activated as a cost allocation tag in the Billing console" }
+  - { id: c, text: "Each department needs its own AWS Region" }
+  - { id: d, text: "The company must buy a Savings Plan first" }
+answer: [b]
+explanation:
+  correct: >
+    User-defined tags appear in cost reports only after you activate them as cost
+    allocation tags in the Billing and Cost Management console.
+  wrong:
+    a: Tag case does not control whether tags appear in billing.
+    c: Regions are not needed to split costs by department.
+    d: Savings Plans are unrelated to tag reporting.
+sources:
+  - url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html
+    title: Organizing and tracking costs using AWS cost allocation tags (AWS documentation)
+    checked: 2026-11-22
+    expect: ["cost allocation tags"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

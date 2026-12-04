@@ -1,0 +1,16 @@
+id: az305-q-0038
+exam: az-305
+lang: it
+scenario: "Un'app globale deve accettare scritture in ogni regione anche durante un'interruzione regionale."
+question: "Quale configurazione di Cosmos DB è adatta?"
+options:
+  - { id: a, text: "Una sola regione di scrittura con coerenza forte" }
+  - { id: b, text: "Più regioni con scritture multi-regione abilitate" }
+  - { id: c, text: "Una regione con zone" }
+  - { id: d, text: "Coerenza forte con scritture multi-regione" }
+explanation:
+  correct: "Le scritture multi-regione permettono a ogni regione di accettare scritture, con la massima disponibilità in scrittura."
+  wrong:
+    a: "Le scritture si fermano nelle altre regioni se la regione di scrittura guasta."
+    c: "Non sopravvive a un'interruzione regionale."
+    d: "Non è una combinazione supportata."

@@ -1,0 +1,16 @@
+id: cc-q-0103
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名旅客连接了名为“Airport_Free_WiFi”的伪造无线接入点，该接入点会窃取其网络流量。"
+question: "这属于哪种攻击？"
+options:
+  - { id: a, text: "SYN 洪水攻击" }
+  - { id: b, text: "邪恶双胞胎攻击（路径中攻击）" }
+  - { id: c, text: "蠕虫" }
+  - { id: d, text: "SQL 注入" }
+explanation:
+  correct: "邪恶双胞胎是一种伪造的无线接入点，常用于实施中间人攻击。"
+  wrong:
+    a: "SYN 洪水属于拒绝服务攻击。"
+    c: "蠕虫是能够自我传播的恶意软件。"
+    d: "SQL 注入属于 Web 应用程序攻击。"

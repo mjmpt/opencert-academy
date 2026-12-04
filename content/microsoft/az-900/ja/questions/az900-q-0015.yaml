@@ -1,0 +1,16 @@
+id: az900-q-0015
+exam: az-900
+lang: ja
+scenario: "あるクリニックのスタッフが、Microsoft Entra IDを使用してクラウドアプリにサインインします。クリニックのネットワーク内では、パスワードだけで十分です。それ以外の場所からは、スタッフに多要素認証も完了してもらいたいと考えています。"
+question: "このルールを適用する機能はどれですか。"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Azureのロールベースのアクセス制御" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+explanation:
+  correct: "条件付きアクセスは、場所、デバイス、ユーザーなどのシグナルを使用して、サインイン時に何が起こるかを決定します。ポリシーにより、信頼されたネットワークの場所の外からのサインインに対してMFAを要求できます。"
+  wrong:
+    b: "RBACは、サインインしたユーザーがAzureリソースで何ができるかを決定するものであり、どのようにサインインするかを決定するものではありません。"
+    c: "Domain Servicesは、KerberosやLDAPなどの管理対象ドメイン機能を提供します。サインイン条件を設定するものではありません。"
+    d: "Azure Policyはリソースのプロパティを管理するものであり、ユーザーのサインインを管理するものではありません。"

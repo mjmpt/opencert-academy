@@ -1,0 +1,17 @@
+id: az900-q-0145
+exam: az-900
+lang: ko
+scenario: "리소스 그룹에 CostCenter=4410 태그가 설정되어 있지만 해당 VM에는 태그가 표시되지 않습니다."
+question: "그 이유가 무엇입니까?"
+options:
+  - { id: a, text: "태그는 리소스에 자동으로 상속되지 않습니다." }
+  - { id: b, text: "VM에는 태그를 지정할 수 없습니다." }
+  - { id: c, text: "태그는 구독에서만 작동합니다." }
+  - { id: d, text: "태그 값은 숫자가 아니라 텍스트여야 합니다." }
+answer: [a]
+explanation:
+  correct: "태그는 기본적으로 상속되지 않으며, Azure Policy를 사용하여 추가하거나 상속할 수 있습니다."
+  wrong:
+    b: "VM에도 태그를 지정할 수 있습니다."
+    c: "리소스와 그룹에서도 작동합니다."
+    d: "숫자도 허용됩니다."

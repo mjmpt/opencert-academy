@@ -1,0 +1,16 @@
+id: ace-q-0016
+exam: gcp-ace
+lang: es
+scenario: "VM en una subred privada sin IP externas deben descargar actualizaciones del sistema operativo desde internet."
+question: "¿Qué debe configurarse?"
+options:
+  - { id: a, text: "Una IP externa en cada VM" }
+  - { id: b, text: "VPC Network Peering" }
+  - { id: c, text: "Cloud NAT para la región de la subred" }
+  - { id: d, text: "Una zona DNS privada" }
+explanation:
+  correct: "Cloud NAT da salida a internet a las VM sin IP externa, sin permitir conexiones de entrada."
+  wrong:
+    a: "Expone todas las VM."
+    b: "El peering conecta VPC, no internet."
+    d: "El DNS no da salida a internet."

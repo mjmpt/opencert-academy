@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: zh-hans
+scenario: "一条自定义检测规则由于查询输出缺少必需的列而无法保存。"
+question: "自定义检测查询通常必须返回哪些列？"
+options:
+  - { id: a, text: "仅 Timestamp" }
+  - { id: b, text: "仅 AccountName" }
+  - { id: c, text: "只要查询能运行，任意列均可" }
+  - { id: d, text: "Timestamp 和 ReportId（或等效事件 ID），以及诸如 DeviceId 等实体列" }
+explanation:
+  correct: "自定义检测需要能够标识事件和受影响实体的列，以便创建警报并执行操作。"
+  wrong:
+    a: "不足以标识事件和实体。"
+    b: "缺少事件标识符。"
+    c: "规则需要特定的列。"

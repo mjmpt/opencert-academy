@@ -1,0 +1,16 @@
+id: saa-q-0062
+exam: saa-c03
+lang: fr
+scenario: "Une tâche HPC nécessite la latence réseau la plus faible possible entre les instances."
+question: "Quelle stratégie de placement convient ?"
+options:
+  - { id: a, text: "Spread (répartition)" }
+  - { id: b, text: "Partition" }
+  - { id: c, text: "Cluster" }
+  - { id: d, text: "Aucun groupe de placement" }
+explanation:
+  correct: "Les groupes de placement Cluster regroupent les instances à proximité les unes des autres dans une seule AZ."
+  wrong:
+    a: "Sépare les instances sur du matériel distinct."
+    b: "Regroupe sur plusieurs partitions pour les grands systèmes distribués."
+    d: "Aucune garantie de latence."

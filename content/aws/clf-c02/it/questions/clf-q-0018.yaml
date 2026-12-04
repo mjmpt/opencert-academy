@@ -1,0 +1,16 @@
+id: clf-q-0018
+exam: clf-c02
+lang: it
+scenario: "Un'applicazione su un'istanza EC2 deve leggere oggetti da un bucket S3. Uno sviluppatore propone di memorizzare una chiave di accesso nel file di configurazione dell'applicazione."
+question: "Qual è invece l'approccio raccomandato?"
+options:
+  - { id: a, text: "Usare la chiave di accesso dell'utente root, protetta con MFA" }
+  - { id: b, text: "Creare un utente IAM per l'app e inviare la sua chiave allo sviluppatore via e-mail" }
+  - { id: c, text: "Collegare all'istanza un ruolo IAM con accesso in lettura a quel bucket" }
+  - { id: d, text: "Rendere il bucket pubblico, così non servono credenziali" }
+explanation:
+  correct: "Un ruolo IAM dà all'istanza credenziali temporanee che si ruotano automaticamente. Concedere l'accesso in lettura a un solo bucket rispetta il privilegio minimo."
+  wrong:
+    a: "Le chiavi di accesso di root non dovrebbero esistere, e root ha molto più accesso di quanto serva all'app."
+    b: "Le chiavi a lungo termine nei file possono essere trafugate. Per i carichi di lavoro i ruoli sono il modo raccomandato."
+    d: "Un bucket pubblico espone i dati a chiunque."

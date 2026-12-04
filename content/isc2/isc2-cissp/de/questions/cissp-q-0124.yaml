@@ -1,0 +1,16 @@
+id: cissp-q-0124
+exam: isc2-cissp
+lang: de
+scenario: "Jeder API-Aufrufer kann die Kunden-ID in der URL ändern und die Bestellungen eines anderen Kunden lesen."
+question: "Welche Schwäche ist das?"
+options:
+  - { id: a, text: "Cross-Site Scripting" }
+  - { id: b, text: "Pufferüberlauf (Buffer Overflow)" }
+  - { id: c, text: "Fehlerhafte Autorisierung auf Objektebene (Broken Object Level Authorization)" }
+  - { id: d, text: "Schwache TLS-Konfiguration" }
+explanation:
+  correct: "APIs müssen prüfen, ob der Aufrufer auf jedes angeforderte Objekt zugreifen darf (OWASP API Security Top 10)."
+  wrong:
+    a: "Einschleusen von Skripten im Browser."
+    b: "Speicherkorruption."
+    d: "Transportproblem."

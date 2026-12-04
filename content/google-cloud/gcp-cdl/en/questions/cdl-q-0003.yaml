@@ -1,0 +1,30 @@
+id: cdl-q-0003
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer deploys an AI system that reads an incoming claim, checks the policy terms in another system, and drafts and sends a reply for a person to approve."
+question: "What kind of AI is this?"
+options:
+  - { id: a, text: "Agentic AI" }
+  - { id: b, text: "Business intelligence" }
+  - { id: c, text: "Rule-based automation" }
+  - { id: d, text: "Data warehousing" }
+answer: [a]
+explanation:
+  correct: "Agentic AI plans steps and takes actions with tools toward a goal, such as reading a claim, checking a policy and drafting a reply."
+  wrong:
+    b: "BI produces reports and dashboards; it does not plan and take actions."
+    c: "Fixed rules do not plan steps or use tools across systems toward a goal."
+    d: "A data warehouse stores data for analysis."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

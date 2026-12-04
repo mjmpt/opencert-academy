@@ -1,0 +1,31 @@
+id: az900-q-0110
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A storage account must be reachable only from a company virtual network, with no public internet path."
+question: "What should be used?"
+options:
+  - { id: a, text: "A public endpoint with a strong key" }
+  - { id: b, text: "A larger storage tier" }
+  - { id: c, text: "Azure DNS public zone" }
+  - { id: d, text: "A private endpoint" }
+answer: [d]
+explanation:
+  correct: "A private endpoint gives a service a private IP in your virtual network."
+  wrong:
+    a: "Still on the internet."
+    b: "Unrelated."
+    c: "Name resolution only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    title: "What is a private endpoint? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["private endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

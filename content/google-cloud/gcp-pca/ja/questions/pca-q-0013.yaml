@@ -1,0 +1,16 @@
+id: pca-q-0013
+exam: gcp-pca
+lang: ja
+scenario: "コネクテッドカーは、毎秒200,000件のテレメトリの書き込みを送り、車両と時間範囲で読み取られます。"
+question: "どのデータベースが最も適していますか。"
+options:
+  - { id: a, text: "Cloud SQL" }
+  - { id: b, text: "Firestore" }
+  - { id: c, text: "BigQueryだけ" }
+  - { id: d, text: "Bigtable" }
+explanation:
+  correct: "Bigtableは、非常に高いスループットのキーアクセスと範囲アクセスを扱い、時系列データに適しています。"
+  wrong:
+    a: "この書き込みスループットには対応するように作られていません。"
+    b: "アプリ向けのドキュメントデータベースであり、大規模な時系列データ向けではありません。"
+    c: "分析向けであり、低レイテンシのキー読み取り向けではありません。"

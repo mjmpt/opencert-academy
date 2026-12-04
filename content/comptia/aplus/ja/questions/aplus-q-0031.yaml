@@ -1,0 +1,16 @@
+id: aplus-q-0031
+exam: aplus
+lang: ja
+scenario: "地方の拠点には 100 Mbps の静止衛星回線がありますが、ビデオ通話に大きな遅延が発生しています。"
+question: "主な原因は何ですか。"
+options:
+  - { id: a, text: "静止衛星回線の高いレイテンシ" }
+  - { id: b, text: "ダウンロード帯域幅の不足" }
+  - { id: c, text: "誤った DNS サーバー" }
+  - { id: d, text: "Wi-Fi チャネルの重複" }
+explanation:
+  correct: "静止軌道 (GEO) 衛星の往復遅延は約 600 ms あり、リアルタイム通信に悪影響を与えます。"
+  wrong:
+    b: "100 Mbps あれば十分です。"
+    c: "名前解決に影響するものです。"
+    d: "ここでは主な原因ではありません。"

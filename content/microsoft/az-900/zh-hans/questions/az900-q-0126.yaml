@@ -1,0 +1,16 @@
+id: az900-q-0126
+exam: az-900
+lang: zh-hans
+scenario: "公司希望使用云服务来存储用户和组，并让他们登录 Microsoft 365 和 SaaS 应用。"
+question: "哪种服务最合适？"
+options:
+  - { id: a, text: "Microsoft Entra ID" }
+  - { id: b, text: "Azure 密钥保管库 (Key Vault)" }
+  - { id: c, text: "Azure 策略" }
+  - { id: d, text: "Azure DNS" }
+explanation:
+  correct: "Microsoft Entra ID 是微软的云身份和访问管理服务。"
+  wrong:
+    b: "用于存储机密。"
+    c: "用于资源规则。"
+    d: "用于名称解析。"

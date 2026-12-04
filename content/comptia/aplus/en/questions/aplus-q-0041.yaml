@@ -1,0 +1,31 @@
+id: aplus-q-0041
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A server must detect and correct single-bit memory errors."
+question: "Which memory feature is required?"
+options:
+  - { id: a, text: "XMP profile" }
+  - { id: b, text: "ECC" }
+  - { id: c, text: "SODIMM" }
+  - { id: d, text: "Dual-channel" }
+answer: [b]
+explanation:
+  correct: "Error-correcting code memory corrects single-bit errors."
+  wrong:
+    a: "Overclocking."
+    c: "Laptop form factor."
+    d: "Bandwidth, not correction."
+sources:
+  - url: https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/
+    title: "Introduction to Hyper-V on Windows (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hyper-v"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

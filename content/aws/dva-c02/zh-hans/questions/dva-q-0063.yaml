@@ -1,0 +1,16 @@
+id: dva-q-0063
+exam: dva-c02
+lang: zh-hans
+scenario: "拥有四个实例的 Elastic Beanstalk 环境必须在无停机且不降低容量、且额外成本最低的情况下进行部署。"
+question: "哪种部署策略适合？"
+options:
+  - { id: a, text: "Rolling with additional batch（带附加批次的滚动部署）" }
+  - { id: b, text: "All at once（一次性部署）" }
+  - { id: c, text: "Rolling（滚动部署）" }
+  - { id: d, text: "Immutable（不可变部署）" }
+explanation:
+  correct: "带附加批次的滚动部署会启动一个额外的批次，以便在滚动更新期间保持满容量可用。"
+  wrong:
+    b: "会导致停机。"
+    c: "在部署期间会减少容量。"
+    d: "保持容量但会启动完整的一组新实例，成本更高。"

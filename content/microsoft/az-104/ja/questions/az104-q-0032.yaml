@@ -1,0 +1,16 @@
+id: az104-q-0032
+exam: az-104
+lang: ja
+scenario: "あるレポートジョブは毎晩 20 分間コンテナー内で実行され、オーケストレーションや自動スケーリングは必要ありません。"
+question: "最もシンプルなサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Kubernetes Service" }
+  - { id: b, text: "Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure App Service プラン" }
+  - { id: d, text: "Azure Container Instances" }
+explanation:
+  correct: "Container Instances はサーバーを管理することなくオンデマンドでコンテナーを実行し、1 秒単位で課金されます。"
+  wrong:
+    a: "クラスターの管理が必要です。"
+    b: "VM の管理が必要です。"
+    c: "Web アプリ向けです。"

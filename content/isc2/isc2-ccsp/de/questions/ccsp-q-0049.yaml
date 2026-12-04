@@ -1,0 +1,16 @@
+id: ccsp-q-0049
+exam: isc2-ccsp
+lang: de
+scenario: "In einem Risiko-Workshop werden Bedrohungen aufgelistet, die spezifisch für mandantenfähige Virtualisierung sind."
+question: "Welche Bedrohung könnte dazu führen, dass ein Mandant andere Mandanten auf demselben Host beeinträchtigt?"
+options:
+  - { id: a, text: "Phishing von Mitarbeitenden des Mandanten" }
+  - { id: b, text: "Schwache Passwörter bei einem SaaS-Konto" }
+  - { id: c, text: "Abgelaufene TLS-Zertifikate" }
+  - { id: d, text: "Ein Virtual Machine Escape, der den Hypervisor kompromittiert" }
+explanation:
+  correct: "Bricht ein Angreifer aus einem Gastsystem in den Hypervisor aus, ist jedes Gastsystem auf diesem Host gefährdet; Härtung und Patchen des Hypervisors wirken dem entgegen."
+  wrong:
+    a: "Nicht spezifisch für Virtualisierung."
+    b: "Nicht spezifisch für gemeinsam genutzte Hosts."
+    c: "Verfügbarkeitsproblem, nicht mandantenübergreifend."

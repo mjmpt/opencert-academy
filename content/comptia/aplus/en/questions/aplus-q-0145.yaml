@@ -1,0 +1,31 @@
+id: aplus-q-0145
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A browser shows a certificate warning on the payroll login page."
+question: "What should the user do?"
+options:
+  - { id: a, text: "Click through to continue" }
+  - { id: b, text: "Clear the cache and continue" }
+  - { id: c, text: "Disable HTTPS" }
+  - { id: d, text: "Stop and report it; check the URL and the system date" }
+answer: [d]
+explanation:
+  correct: "Certificate warnings on login pages may mean interception or phishing."
+  wrong:
+    a: "Risk of credential theft."
+    b: "Does not fix trust."
+    c: "Not possible or safe."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446
+    title: "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3"
+    checked: 2026-11-24
+    expect: ["tls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

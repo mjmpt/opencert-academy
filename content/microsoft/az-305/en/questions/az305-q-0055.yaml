@@ -1,0 +1,31 @@
+id: az305-q-0055
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Department file shares must move to Azure while users keep working on them, with no single cutover weekend."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "A one-time copy with robocopy, then switch users" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync with Azure Files and the existing file servers" }
+  - { id: d, text: "Azure Backup" }
+answer: [c]
+explanation:
+  correct: "File Sync keeps on-premises servers and Azure file shares in sync, so users continue during the transition."
+  wrong:
+    a: "Changes during the copy are lost."
+    b: "Offline, not continuous."
+    d: "Protection, not migration."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction
+    title: "What is Azure File Sync? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["azure file sync"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

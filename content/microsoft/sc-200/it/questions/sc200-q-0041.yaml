@@ -1,0 +1,16 @@
+id: sc200-q-0041
+exam: sc-200
+lang: it
+scenario: "Un analista necessita di un set di dati forensi da un dispositivo, inclusi autorun, programmi installati, connessioni di rete e log degli eventi."
+question: "Quale azione fornisce tutto ciò in un solo passaggio?"
+options:
+  - { id: a, text: "Limitare l'esecuzione delle app" }
+  - { id: b, text: "Eseguire una scansione antivirus" }
+  - { id: c, text: "Avviare l'indagine automatica" }
+  - { id: d, text: "Raccogliere il pacchetto di indagine" }
+explanation:
+  correct: "Il pacchetto di indagine raccoglie i dati forensi dal dispositivo in un file scaricabile."
+  wrong:
+    a: "Blocca le app non firmate."
+    b: "Esegue la scansione dei file."
+    c: "Avvia AIR; non è un pacchetto di raccolta."

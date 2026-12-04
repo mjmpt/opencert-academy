@@ -1,0 +1,31 @@
+id: saa-q-0024
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical database on EC2 needs very high, consistent IOPS with the highest EBS durability."
+question: "Which EBS volume type fits?"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+answer: [d]
+explanation:
+  correct: "io2 Block Express provides the highest provisioned IOPS and durability for critical databases."
+  wrong:
+    a: "Throughput HDD is for sequential workloads."
+    b: "Cold HDD is for infrequent access."
+    c: "General purpose; good, but not the highest IOPS and durability tier."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-11-22
+    expect: ["io2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

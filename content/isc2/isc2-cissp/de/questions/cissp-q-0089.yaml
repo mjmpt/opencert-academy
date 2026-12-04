@@ -1,0 +1,16 @@
+id: cissp-q-0089
+exam: isc2-cissp
+lang: de
+scenario: "Dreißig Webserver, die identisch sein sollten, haben unterschiedliche TLS-Einstellungen."
+question: "Was würde dies am WIRKSAMSTEN verhindern?"
+options:
+  - { id: a, text: "Manuelle Prüfungen einmal pro Jahr" }
+  - { id: b, text: "Automatisiertes Konfigurationsmanagement, das eine Baseline anwendet und durchsetzt" }
+  - { id: c, text: "Jeden Administrator die Einstellungen selbst wählen lassen" }
+  - { id: d, text: "TLS deaktivieren" }
+explanation:
+  correct: "Automatisiertes Konfigurationsmanagement baut auf einer Baseline auf und erkennt sowie korrigiert Abweichungen."
+  wrong:
+    a: "Langsam und fehleranfällig."
+    c: "Verursacht die Abweichung."
+    d: "Entfernt den Schutz."

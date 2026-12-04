@@ -1,0 +1,16 @@
+id: cdl-q-0036
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa lanza un chatbot para clientes basado en un modelo de lenguaje grande y quiere filtrar prompts y respuestas frente a inyección de prompts y fugas de datos sensibles."
+question: "¿Qué producto está pensado para esto?"
+options:
+  - { id: a, text: "Cloud Armor" }
+  - { id: b, text: "Identity-Aware Proxy" }
+  - { id: c, text: "Model Armor" }
+  - { id: d, text: "Cloud Interconnect" }
+explanation:
+  correct: "Model Armor filtra prompts y respuestas de LLM frente a riesgos como la inyección de prompts, el contenido dañino y las fugas de datos."
+  wrong:
+    a: "Cloud Armor filtra tráfico web en el borde, no prompts y respuestas de LLM."
+    b: "IAP controla quién llega a una aplicación."
+    d: "Interconnect es conectividad de red."

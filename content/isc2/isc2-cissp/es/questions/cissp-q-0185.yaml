@@ -1,0 +1,16 @@
+id: cissp-q-0185
+exam: isc2-cissp
+lang: es
+scenario: "Se anuncia una nueva vulnerabilidad crítica en una biblioteca de registro muy extendida. El equipo de seguridad necesita saber con rapidez qué productos comprados la incluyen."
+question: "¿Qué ayudaría más?"
+options:
+  - { id: a, text: "Las páginas de marketing de los proveedores" }
+  - { id: b, text: "Las pruebas de penetración anuales" }
+  - { id: c, text: "La base de reglas del cortafuegos" }
+  - { id: d, text: "Las listas de materiales de software (SBOM) que suministran los proveedores" }
+explanation:
+  correct: "Una SBOM enumera los componentes de un producto, así que los compradores pueden buscar las versiones afectadas cuando aparece un fallo nuevo."
+  wrong:
+    a: "Rara vez listan los componentes."
+    b: "Son demasiado lentas."
+    c: "No enumera las partes de software."

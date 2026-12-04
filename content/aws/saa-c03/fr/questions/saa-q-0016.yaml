@@ -1,0 +1,16 @@
+id: saa-q-0016
+exam: saa-c03
+lang: fr
+scenario: "Les transactions bancaires de chaque compte doivent être traitées exactement une fois et dans l'ordre dans lequel elles ont été envoyées."
+question: "Quel type de file d'attente doit être utilisé?"
+options:
+  - { id: a, text: "File d'attente standard SQS" }
+  - { id: b, text: "Rubrique standard SNS" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "File d'attente SQS FIFO avec l'ID de compte comme ID de groupe de messages" }
+explanation:
+  correct: "Les files d'attente FIFO assurent un traitement exactement une fois et un ordonnancement strict au sein de chaque groupe de messages."
+  wrong:
+    a: "Les files d'attente standard garantissent au moins une livraison avec un ordonnancement au mieux."
+    b: "Les rubriques standard ne garantissent pas l'ordre."
+    c: "Firehose livre vers des destinations; ce n'est pas une file d'attente de travail ordonnée."

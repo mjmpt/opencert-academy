@@ -1,0 +1,31 @@
+id: cissp-q-0014
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A BIA finds that order processing causes severe harm after 8 hours of outage."
+question: "What must the recovery time objective be?"
+options:
+  - { id: a, text: "Exactly 8 hours" }
+  - { id: b, text: "More than 8 hours" }
+  - { id: c, text: "Less than 8 hours" }
+  - { id: d, text: "Unrelated to the 8 hours" }
+answer: [c]
+explanation:
+  correct: "The 8 hours is the maximum tolerable downtime. The RTO must be shorter so recovery finishes before unacceptable harm."
+  wrong:
+    a: "RTO must leave margin below the maximum tolerable downtime."
+    b: "That exceeds tolerable downtime."
+    d: "RTO is set from MTD."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["business impact analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

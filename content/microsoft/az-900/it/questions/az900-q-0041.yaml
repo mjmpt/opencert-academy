@@ -1,0 +1,16 @@
+id: az900-q-0041
+exam: az-900
+lang: it
+scenario: "Un architetto progetta il ripristino di emergenza (disaster recovery) per un'app in un'area di Azure europea. Vuole la copia secondaria in un'area che Azure collega a quella primaria, in modo che gli aggiornamenti di piattaforma pianificati non vengano applicati a entrambe le aree contemporaneamente."
+question: "Quale concetto di Azure sta utilizzando?"
+options:
+  - { id: a, text: "Region pairs" }
+  - { id: b, text: "Availability sets" }
+  - { id: c, text: "Sovereign regions" }
+  - { id: d, text: "Management groups" }
+explanation:
+  correct: "Molte aree di Azure sono abbinate a un'altra area nella stessa geografia. Gli aggiornamenti pianificati vengono distribuiti a un'area di una coppia alla volta e alcuni servizi utilizzano la coppia per la replicazione e il ripristino."
+  wrong:
+    b: I set di disponibilità distribuiscono le VM all'interno di un datacenter. Non collegano due aree.
+    c: Le aree sovrane sono istanze di Azure isolate per specifiche esigenze di conformità, come l'uso governativo.
+    d: "I management group organizzano le sottoscrizioni per la governance. Non hanno nulla a che fare con le aree fisiche."

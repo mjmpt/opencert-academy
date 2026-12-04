@@ -1,0 +1,16 @@
+id: cc-q-0077
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen darf nach einem Ausfall höchstens 15 Minuten an Bestelldaten verlieren."
+question: "Welcher Kennwert ist das?"
+options:
+  - { id: a, text: "Recovery Time Objective (RTO)" }
+  - { id: b, text: "Recovery Point Objective (RPO)" }
+  - { id: c, text: "Maximum Tolerable Downtime (MTD)" }
+  - { id: d, text: "Mean Time Between Failures" }
+explanation:
+  correct: "Das RPO beschreibt den maximal akzeptablen Datenverlust, gemessen in Zeit."
+  wrong:
+    a: "Das RTO beschreibt die maximale Wiederherstellungszeit."
+    c: "Die MTD bezeichnet die maximal tolerierbare Gesamtausfallzeit."
+    d: "Das ist eine Zuverlässigkeitskennzahl für Komponenten."

@@ -1,0 +1,16 @@
+id: aplus-q-0186
+exam: aplus
+lang: de
+scenario: "Ein Administrator verwaltet einen aus dem Internet erreichbaren Linux-Server über SSH."
+question: "Welche Einstellungen verbessern die Sicherheit?"
+options:
+  - { id: a, text: "Schlüsselbasierte Authentifizierung, keine Passwort-Anmeldungen und kein direkter Root-Login" }
+  - { id: b, text: "Passwort-Anmeldungen für alle Benutzer" }
+  - { id: c, text: "Telnet als Backup" }
+  - { id: d, text: "SSH für alle Adressen mit Root-Login offen" }
+explanation:
+  correct: "SSH-Schlüssel und eingeschränkte Anmeldungen reduzieren die Angriffsfläche."
+  wrong:
+    b: "Leichter per Brute-Force zu knacken."
+    c: "Unverschlüsselt."
+    d: "Höchstes Risiko."

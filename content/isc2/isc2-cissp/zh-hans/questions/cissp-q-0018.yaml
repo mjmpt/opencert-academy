@@ -1,0 +1,16 @@
+id: cissp-q-0018
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司购买网络安全保险，以覆盖数据泄露的相关成本。"
+question: "这属于哪一种风险应对方式？"
+options:
+  - { id: a, text: "缓解" }
+  - { id: b, text: "接受" }
+  - { id: c, text: "转移" }
+  - { id: d, text: "规避" }
+explanation:
+  correct: "保险将财务影响转移给了第三方。保护数据的责任仍由公司承担。"
+  wrong:
+    a: "保险并不能降低事件发生的可能性或影响程度。"
+    b: "公司采取了行动来转移财务影响，而不是接受它。"
+    d: "相关活动仍在继续。"

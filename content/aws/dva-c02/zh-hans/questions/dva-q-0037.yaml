@@ -1,0 +1,17 @@
+id: dva-q-0037
+exam: dva-c02
+lang: zh-hans
+scenario: "安全策略要求保护应用程序数据的 KMS 密钥每年更改其密钥材料，且无需更改代码。"
+question: "开发人员应该怎么做？"
+options:
+  - { id: a, text: "每年创建一个新密钥并手动重新加密所有内容" }
+  - { id: b, text: "每年更改密钥别名" }
+  - { id: c, text: "每年禁用密钥" }
+  - { id: d, text: "在客户托管密钥上启用自动密钥轮换 (automatic key rotation)" }
+answer: [d]
+explanation:
+  correct: "自动轮换按计划创建新的密钥材料，而密钥 ID 保持不变，并且旧材料保留用于解密。"
+  wrong:
+    a: "可行，但属于不必要的工作。"
+    b: "仅更改别名不会轮换材料。"
+    c: "会破坏解密。"

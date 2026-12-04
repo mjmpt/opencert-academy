@@ -1,0 +1,16 @@
+id: cissp-q-0029
+exam: isc2-cissp
+lang: es
+scenario: "Llegan portátiles nuevos de un distribuidor con software del fabricante y configuración por defecto."
+question: "¿Qué debe ocurrir antes de que los usuarios los reciban?"
+options:
+  - { id: a, text: "Nada, las imágenes del fabricante son seguras" }
+  - { id: b, text: "Que los usuarios los configuren ellos mismos" }
+  - { id: c, text: "Reconstruirlos desde la línea base endurecida aprobada e inscribirlos en la gestión" }
+  - { id: d, text: "Instalar juegos adicionales para la moral" }
+explanation:
+  correct: "Los activos entran en servicio desde una línea base segura, inscritos en la gestión y registrados en el inventario."
+  wrong:
+    a: "Las imágenes por defecto suelen incluir software innecesario y ajustes débiles."
+    b: "Eso lleva a configuraciones incoherentes y débiles."
+    d: "Eso añade riesgo."

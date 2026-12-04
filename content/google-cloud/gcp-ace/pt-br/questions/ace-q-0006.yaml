@@ -1,0 +1,16 @@
+id: ace-q-0006
+exam: gcp-ace
+lang: pt-br
+scenario: "Analistas querem consultar com SQL dados detalhados de custo por rótulo e serviço e montar painéis."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Exportação do Cloud Billing para o BigQuery" }
+  - { id: b, text: "Exportar logs de auditoria para o Cloud Storage" }
+  - { id: c, text: "Um painel do Cloud Monitoring com CPU" }
+  - { id: d, text: "Alertas de orçamento por e-mail" }
+explanation:
+  correct: "A exportação do faturamento para o BigQuery oferece dados de custo de uso padrão e detalhados para análise em SQL."
+  wrong:
+    b: "Logs de auditoria não contêm custos."
+    c: "CPU não é dado de custo."
+    d: "E-mails não são dados de custo consultáveis."

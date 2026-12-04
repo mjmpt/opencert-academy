@@ -1,0 +1,24 @@
+id: az900-q-0038
+exam: az-900
+lang: es
+scenario: >
+  Una distribuidora debe dejar su sala de servidores en seis semanas. Tiene 25
+  servidores con una mezcla de aplicaciones de negocio antiguas. No hay tiempo para
+  reescribir nada, así que los servidores deben pasar a Azure con los menos cambios
+  posibles.
+question: >
+  ¿Qué tipo de servicio en la nube encaja con esta migración?
+options:
+  - { id: a, text: "Infraestructura como servicio (IaaS)" }
+  - { id: b, text: "Plataforma como servicio (PaaS)" }
+  - { id: c, text: "Software como servicio (SaaS)" }
+  - { id: d, text: "Funciones sin servidor" }
+explanation:
+  correct: >
+    Trasladar servidores existentes a máquinas virtuales en la nube con pocos cambios
+    o ninguno es una migración lift-and-shift, un caso clásico de IaaS. La empresa
+    mantiene el control de los sistemas operativos y las aplicaciones, como en local.
+  wrong:
+    b: "PaaS exigiría adaptar las aplicaciones a una plataforma administrada, y no hay tiempo para eso."
+    c: "SaaS sustituye una aplicación por un producto terminado. Aquí se trata de las aplicaciones de la propia empresa."
+    d: "Las funciones sin servidor ejecutan pequeños fragmentos de código activados por eventos, no servidores completos."

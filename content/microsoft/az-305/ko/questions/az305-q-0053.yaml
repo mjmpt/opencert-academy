@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: ko
+scenario: "SQL Server 데이터 4TB를 몇 분의 다운타임만으로 Azure SQL Managed Instance로 옮겨야 합니다."
+question: "어떤 방법이 적합합니까?"
+options:
+  - { id: a, text: "주말 동안 오프라인 백업 및 복원" }
+  - { id: b, text: "BACPAC 내보내기" }
+  - { id: c, text: "MDF 파일의 AzCopy" }
+  - { id: d, text: "Azure Database Migration Service 또는 Managed Instance 링크를 사용한 온라인 마이그레이션" }
+explanation:
+  correct: "온라인 마이그레이션은 대상을 원본과 동기화한 상태로 유지하다가 최소한의 다운타임으로 전환합니다."
+  wrong:
+    a: "다운타임이 복사 시간과 같습니다."
+    b: "대용량 데이터베이스에는 너무 느립니다."
+    c: "지원되는 데이터베이스 마이그레이션 방법이 아닙니다."

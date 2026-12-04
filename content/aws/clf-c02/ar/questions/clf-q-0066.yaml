@@ -1,0 +1,17 @@
+id: clf-q-0066
+exam: clf-c02
+lang: ar
+scenario: "تريد شركة العثور على حاويات Amazon S3 التي تحتوي على بيانات شخصية مثل الأسماء وأرقام جوازات السفر."
+question: "أي خدمة مصممة لهذا الغرض؟"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+answer: [a]
+explanation:
+  correct: "تكتشف Amazon Macie البيانات الحساسة في Amazon S3 وتقدم تقارير حول أمان الحاويات."
+  wrong:
+    b: "تفحص Inspector موارد الحوسبة لاكتشاف الثغرات الأمنية في البرمجيات."
+    c: "تكتشف GuardDuty التهديدات من السجلات والنشاط."
+    d: "تحمي Shield من هجمات DDoS."

@@ -1,0 +1,23 @@
+id: az900-q-0043
+exam: az-900
+lang: pt-br
+scenario: >
+  A divisão de pesquisa e a divisão de vendas de uma empresa usam o Azure. Cada
+  divisão tem orçamento próprio e precisa receber a sua própria fatura. Cada uma
+  também quer os seus administradores, sem acesso aos recursos da outra divisão.
+question: >
+  Qual é a forma mais simples de separar cobrança e acesso entre as divisões?
+options:
+  - { id: a, text: "Criar uma assinatura separada para cada divisão" }
+  - { id: b, text: "Criar um grupo de recursos por divisão em uma assinatura compartilhada" }
+  - { id: c, text: "Implantar cada divisão em uma região diferente" }
+  - { id: d, text: "Aplicar uma marca diferente aos recursos de cada divisão" }
+explanation:
+  correct: >
+    Uma assinatura é ao mesmo tempo um limite de cobrança e um limite de controle de
+    acesso. Assinaturas separadas dão a cada divisão a sua fatura e os seus
+    administradores.
+  wrong:
+    b: "Grupos de recursos ajudam no acesso, mas os custos continuam na fatura de uma única assinatura."
+    c: "Regiões são locais físicos. Elas não criam faturas nem limites de acesso separados."
+    d: "Marcas podem separar relatórios de custo, mas não criam faturas separadas nem bloqueiam acesso."

@@ -1,0 +1,16 @@
+id: aif-q-0050
+exam: aif-c01
+lang: fr
+scenario: "Un assistant d'agence de voyages doit se souvenir, au fil de conversations distinctes espacées de plusieurs semaines, qu'un client préfère les sièges côté couloir."
+question: "Quelle capacité est nécessaire ?"
+options:
+  - { id: a, text: "La mémoire à court terme" }
+  - { id: b, text: "Une fenêtre de contexte plus grande uniquement" }
+  - { id: c, text: "La mémoire à long terme, telle que la mémoire à long terme d'AgentCore Memory" }
+  - { id: d, text: "L'inférence par lots (batch inference)" }
+explanation:
+  correct: "La mémoire à long terme extrait et conserve les faits clés et les préférences d'une session à l'autre ; AgentCore Memory fournit à la fois une mémoire à court terme et une mémoire à long terme."
+  wrong:
+    a: "La mémoire à court terme conserve le contexte au sein d'une même session."
+    b: "La fenêtre de contexte couvre une seule requête ; elle ne persiste pas entre les sessions."
+    d: "L'inférence par lots est un mode de tarification et de traitement, et non une mémoire."

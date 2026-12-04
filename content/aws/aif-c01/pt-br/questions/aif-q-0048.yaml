@@ -1,0 +1,16 @@
+id: aif-q-0048
+exam: aif-c01
+lang: pt-br
+scenario: "Um assistente de suporte precisa encontrar trechos do manual que significam o mesmo que a pergunta do usuário, mesmo quando não compartilham nenhuma palavra-chave."
+question: "Qual conceito torna isso possível?"
+options:
+  - { id: a, text: "Temperatura" }
+  - { id: b, text: "Tokenização" }
+  - { id: c, text: "Sequências de parada" }
+  - { id: d, text: "Embeddings guardados como vetores e pesquisados por similaridade" }
+explanation:
+  correct: "Embeddings representam o significado como vetores; significados parecidos geram vetores próximos, então uma busca por similaridade encontra trechos relacionados sem palavras-chave em comum."
+  wrong:
+    a: "A temperatura controla a aleatoriedade do texto gerado, não a busca."
+    b: "Tokens são unidades de texto; sozinhos, não capturam a similaridade de significado."
+    c: "Sequências de parada encerram a geração."

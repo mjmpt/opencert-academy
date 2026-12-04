@@ -1,0 +1,16 @@
+id: ace-q-0014
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma plataforma de IoT guarda bilhões de leituras de sensores, com vazão de escrita muito alta e consultas de baixa latência por dispositivo e horário."
+question: "Qual produto se encaixa?"
+options:
+  - { id: a, text: "Cloud SQL for MySQL" }
+  - { id: b, text: "Bigtable" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Cloud Storage Nearline" }
+explanation:
+  correct: "O Bigtable é um banco NoSQL de colunas largas feito para vazão massiva e dados de séries temporais."
+  wrong:
+    a: "Não escala para esse volume de escrita."
+    c: "É um cache, não um armazenamento durável para bilhões de linhas."
+    d: "Não serve para consultas de baixa latência."

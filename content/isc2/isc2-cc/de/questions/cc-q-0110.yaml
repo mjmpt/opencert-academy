@@ -1,0 +1,16 @@
+id: cc-q-0110
+exam: isc2-cc
+lang: de
+scenario: "Ein Cloud-Speicher-Bucket mit Kundendateien wurde öffentlich im Internet zugänglich gelassen."
+question: "Wer trägt im Modell der geteilten Verantwortung die Verantwortung?"
+options:
+  - { id: a, text: "Der Kunde, da Konfiguration und Daten immer in der Verantwortung des Kunden liegen" }
+  - { id: b, text: "Immer der Anbieter" }
+  - { id: c, text: "Niemand" }
+  - { id: d, text: "Der Internetdienstanbieter" }
+explanation:
+  correct: "Kunden sind stets für ihre eigenen Daten, Zugriffsrechte und Konfigurationen verantwortlich."
+  wrong:
+    b: "Der Anbieter sichert die Plattform, nicht jedoch die kundenspezifischen Einstellungen."
+    c: "Die Verantwortung ist geteilt, aber keineswegs aufgehoben."
+    d: "Der Internetdienstanbieter steht damit in keinem Zusammenhang."

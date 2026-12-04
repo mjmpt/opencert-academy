@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: fr
+scenario: "Les opérations de lecture et d'écriture d'un compte de stockage n'apparaissent pas dans l'espace de travail Log Analytics."
+question: "Qu'est-ce qui manque ?"
+options:
+  - { id: a, text: "Un paramètre de diagnostic qui envoie les journaux de ressources du stockage vers l'espace de travail" }
+  - { id: b, text: "Un espace de travail plus grand" }
+  - { id: c, text: "Un groupe d'actions" }
+  - { id: d, text: "Une alerte de métrique" }
+explanation:
+  correct: "Les journaux de ressources ne sont collectés que lorsqu'un paramètre de diagnostic les achemine."
+  wrong:
+    b: "La taille n'est pas en cause."
+    c: "Utilisé pour les notifications."
+    d: "Concerne les métriques, pas les journaux de ressources."

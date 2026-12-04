@@ -1,0 +1,16 @@
+id: aif-q-0077
+exam: aif-c01
+lang: zh-hant
+scenario: "一個 RAG 助理有時會加入在檢索到的文件中並不存在的劑量數字。團隊希望封鎖沒有來源段落支持的回應。"
+question: "哪一種控制最直接解決這個問題？"
+options:
+  - { id: a, text: "使用 Amazon Macie 掃描 S3 儲存貯體" }
+  - { id: b, text: "調高溫度" }
+  - { id: c, text: "AWS Trusted Advisor 檢查" }
+  - { id: d, text: "Amazon Bedrock Guardrails 中含有依據門檻的脈絡依據檢查" }
+explanation:
+  correct: "脈絡依據檢查會評估回應是否有來源支持，以及是否與查詢相關，並封鎖低於設定門檻的回應。"
+  wrong:
+    a: "Macie 找出敏感資料，不是找出沒有依據的答案。"
+    b: "這會增加變異性與風險。"
+    c: "Trusted Advisor 檢查帳戶的最佳實務。"

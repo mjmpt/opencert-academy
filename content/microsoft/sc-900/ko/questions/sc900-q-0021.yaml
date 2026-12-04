@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: ko
+scenario: "팀은 서브넷의 웹 VM에 HTTPS는 허용하고, 포트와 출발지 주소 기준 규칙을 사용해 그 밖의 모든 인바운드 트래픽은 거부해야 합니다."
+question: "가장 기본적으로 적합한 기능은 무엇입니까?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "네트워크 보안 그룹" }
+explanation:
+  correct: "NSG는 서브넷이나 네트워크 인터페이스에 대해 출발지, 대상, 포트, 프로토콜 기준의 허용 및 거부 규칙을 포함합니다."
+  wrong:
+    a: "웹 콘텐츠를 검사하며, 일반적인 포트 규칙용이 아닙니다."
+    b: "데이터 손실 방지입니다."
+    c: "Active Directory를 모니터링합니다."

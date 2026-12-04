@@ -1,0 +1,31 @@
+id: ccna-q-0002
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two buildings 2 km apart must be connected at 10 Gbps."
+question: "Which medium fits?"
+options:
+  - { id: a, text: "Cat 6A twisted pair" }
+  - { id: b, text: "Single-mode fiber" }
+  - { id: c, text: "Cat 5e twisted pair" }
+  - { id: d, text: "Coaxial cable" }
+answer: [b]
+explanation:
+  correct: "Single-mode fiber supports long distances at high speeds."
+  wrong:
+    a: "Copper Ethernet is limited to about 100 m."
+    c: "Limited to 100 m and lower speeds."
+    d: "Not used for modern Ethernet runs."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-22
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

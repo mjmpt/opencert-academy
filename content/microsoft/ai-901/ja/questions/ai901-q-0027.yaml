@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: ja
+scenario: "倉庫のアプリは、箱に貼られた印刷および手書きのラベルを読み取る必要があります。"
+question: "適切な Azure Vision の機能はどれですか。"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "画像キャプション生成" }
+  - { id: c, text: "顔検出" }
+  - { id: d, text: "テキスト読み上げ" }
+explanation:
+  correct: "OCR は画像から印刷および手書きのテキストを抽出します。"
+  wrong:
+    b: "場面を説明するもので、正確なテキストは返しません。"
+    c: "顔を検出します。"
+    d: "音声を生成します。"

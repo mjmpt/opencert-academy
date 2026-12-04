@@ -1,0 +1,16 @@
+id: cc-q-0024
+exam: isc2-cc
+lang: de
+scenario: "Eine Sicherheitsleitung benötigt eine Kennzahl, die zeigt, wie schnell das Team Bedrohungen nach ihrer Entdeckung eindämmt."
+question: "Welche Kennzahl passt zu dieser Anforderung?"
+options:
+  - { id: a, text: "Mean Time Between Failures" }
+  - { id: b, text: "Recovery Point Objective" }
+  - { id: c, text: "Anteil der geschulten Mitarbeitenden" }
+  - { id: d, text: "Mean Time to Respond (MTTR)" }
+explanation:
+  correct: "Die Mean Time to Respond misst die Zeitspanne von der Erkennung bis zur Eindämmung oder Behebung eines Vorfalls."
+  wrong:
+    a: "Dies ist eine Zuverlässigkeitskennzahl für Hardware."
+    b: "Das RPO beschreibt den maximal akzeptablen Datenverlust."
+    c: "Dies misst die Abdeckung von Sensibilisierungsmaßnahmen."

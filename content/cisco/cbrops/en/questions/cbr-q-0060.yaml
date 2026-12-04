@@ -1,0 +1,31 @@
+id: cbr-q-0060
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sandbox report lists a dropped DLL with its SHA-256, a DNS query for update-cdn.example, a connection to 198.51.100.40:443 and a new Run key."
+question: "What should the analyst do first with these items?"
+options:
+  - { id: a, text: "Delete the report" }
+  - { id: b, text: "Re-run the sample on a production host" }
+  - { id: c, text: "Publish them on social media" }
+  - { id: d, text: "Search the environment for them and block them" }
+answer: [d]
+explanation:
+  correct: "The report's file, network and registry artifacts are indicators. Hunt for them across EDR, DNS and proxy data, then block them."
+  wrong:
+    a: "It holds the indicators."
+    b: "Never run malware outside isolation."
+    c: "Share through trusted channels, not publicly."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-11-23
+    expect: ["malware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

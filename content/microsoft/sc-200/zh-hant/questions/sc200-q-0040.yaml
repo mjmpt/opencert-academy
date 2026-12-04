@@ -1,0 +1,16 @@
+id: sc200-q-0040
+exam: sc-200
+lang: zh-hant
+scenario: "某台裝置正在主動與命令與控制伺服器通訊，但分析師仍需要從該裝置收集證據。"
+question: "哪一項動作可以在保留 Defender 連線的同時阻止攻擊擴散？"
+options:
+  - { id: a, text: "關閉裝置電源" }
+  - { id: b, text: "隔離裝置" }
+  - { id: c, text: "刪除使用者帳號" }
+  - { id: d, text: "僅執行完整防毒掃描" }
+explanation:
+  correct: "隔離裝置會切斷除了與 Defender for Endpoint 服務通訊以外的所有網路連線，讓分析師仍可進行調查與回應。"
+  wrong:
+    a: "會破壞揮發性證據並中斷調查。"
+    c: "無法阻止該裝置的網路連線。"
+    d: "掃描期間該連線仍會持續。"

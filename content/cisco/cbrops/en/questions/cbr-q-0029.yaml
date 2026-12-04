@@ -1,0 +1,31 @@
+id: cbr-q-0029
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "To confirm a SQL injection alert, an analyst looks at the web server's record of the request URL, response status code and response size."
+question: "Which data type is this?"
+options:
+  - { id: a, text: "Session data" }
+  - { id: b, text: "Transaction data" }
+  - { id: c, text: "Statistical data" }
+  - { id: d, text: "Full packet capture" }
+answer: [b]
+explanation:
+  correct: "Transaction data records application exchanges such as HTTP requests and responses or DNS queries and answers."
+  wrong:
+    a: "Session data summarizes a conversation, without application detail."
+    c: "No aggregate figures are used."
+    d: "The analyst uses a log record, not packets."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-11-23
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

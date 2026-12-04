@@ -1,0 +1,16 @@
+id: aplus-q-0177
+exam: aplus
+lang: de
+scenario: "Eine Tabellenkalkulation mit Kreditkartennummern von Kunden wird auf einem gemeinsam genutzten Desktop gefunden."
+question: "Welcher Standard ist am relevantesten und wie lautet die erste Maßnahme?"
+options:
+  - { id: a, text: "DSGVO; sofort löschen" }
+  - { id: b, text: "ISO 9001; ignorieren" }
+  - { id: c, text: "HIPAA; per E-Mail an das Sicherheitsteam senden" }
+  - { id: d, text: "PCI DSS; dem Sicherheitsteam melden, ohne sie zu kopieren" }
+explanation:
+  correct: "Kartendaten fallen unter PCI DSS; melden und den Eigentümer bearbeiten lassen."
+  wrong:
+    a: "Zuerst melden, Anweisungen befolgen."
+    b: "Qualitätsstandard."
+    c: "Die Daten nicht verbreiten."

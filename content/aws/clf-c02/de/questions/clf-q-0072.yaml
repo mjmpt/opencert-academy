@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: de
+scenario: "Ein Entwicklerteam möchte den Code seiner Webanwendung hochladen und von AWS die Instanzen, den Load Balancer und die Skalierung bereitstellen lassen, während diese Ressourcen weiterhin sichtbar bleiben."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "Elastic Beanstalk stellt die Plattform für hochgeladenen Code bereit und verwaltet sie, einschließlich Kapazität, Load Balancing und Skalierung."
+  wrong:
+    a: "CloudTrail protokolliert API-Aktivitäten."
+    c: "EKS betreibt Kubernetes; das Team müsste die Cluster-Workloads selbst verwalten."
+    d: "Batch führt Stapelverarbeitungsaufträge aus."

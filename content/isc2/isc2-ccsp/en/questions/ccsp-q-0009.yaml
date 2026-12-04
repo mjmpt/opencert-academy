@@ -1,0 +1,31 @@
+id: ccsp-q-0009
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Auditors require proof that archived records were not altered and that the company cannot deny producing them."
+question: "Which control provides both?"
+options:
+  - { id: a, text: "Hashing the records only" }
+  - { id: b, text: "Hashing the records and signing the hashes with a protected private key" }
+  - { id: c, text: "Encrypting the records" }
+  - { id: d, text: "Storing records in two regions" }
+answer: [b]
+explanation:
+  correct: "Signatures over hashes give integrity and non-repudiation."
+  wrong:
+    a: "Anyone can recompute a hash; no non-repudiation."
+    c: "Confidentiality, not proof of origin."
+    d: "Availability."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/non_repudiation
+    title: "Non-repudiation (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["non-repudiation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

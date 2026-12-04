@@ -1,0 +1,31 @@
+id: cbr-q-0061
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A log line reads: GET http://dl.example.net/tool.zip 200 TCP_MISS user=akim category=File-Sharing."
+question: "Which technology produced it?"
+options:
+  - { id: a, text: "Web proxy" }
+  - { id: b, text: "NetFlow exporter" }
+  - { id: c, text: "Host antivirus" }
+  - { id: d, text: "Router ACL" }
+answer: [a]
+explanation:
+  correct: "Full URLs, HTTP status, cache result, user and category are typical web proxy log fields."
+  wrong:
+    b: "NetFlow has no URLs or users."
+    c: "Antivirus logs file detections."
+    d: "ACLs log addresses and ports only."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

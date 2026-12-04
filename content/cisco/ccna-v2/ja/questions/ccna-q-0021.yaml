@@ -1,0 +1,16 @@
+id: ccna-q-0021
+exam: ccna-v2
+lang: ja
+scenario: "エンジニアが、Cisco スイッチに接続されている複数のベンダーの隣接機器を特定する必要があります。"
+question: "どのプロトコルを使うべきですか。"
+options:
+  - { id: a, text: "CDP のみ" }
+  - { id: b, text: "STP" }
+  - { id: c, text: "VTP" }
+  - { id: d, text: "LLDP" }
+explanation:
+  correct: "LLDP (IEEE 802.1AB) は、ベンダーに依存しない隣接機器の検出プロトコルです。"
+  wrong:
+    a: "CDP は Cisco 独自のプロトコルです。"
+    b: "STP はループを防ぎます。"
+    c: "VTP は VLAN を配布します。"

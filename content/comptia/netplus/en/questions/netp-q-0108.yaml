@@ -1,0 +1,31 @@
+id: netp-q-0108
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Video calls freeze every afternoon when a backup runs over the same WAN link."
+question: "Which solution addresses both needs?"
+options:
+  - { id: a, text: "Disable the backup forever" }
+  - { id: b, text: "Lower the Wi-Fi power" }
+  - { id: c, text: "Use a longer DHCP lease" }
+  - { id: d, text: "Apply QoS to prioritize real-time media and shape or reschedule the backup" }
+answer: [d]
+explanation:
+  correct: "QoS protects real-time traffic, and shaping or scheduling reduces congestion."
+  wrong:
+    a: "Loses backups."
+    b: "Unrelated to WAN congestion."
+    c: "Unrelated."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474
+    title: "RFC 2474, Differentiated Services Field"
+    checked: 2026-11-24
+    expect: ["differentiated services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

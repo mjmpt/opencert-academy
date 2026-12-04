@@ -1,0 +1,16 @@
+id: ai901-q-0018
+exam: ai-901
+lang: it
+scenario: "Un semplice client di chat risponde bene a ogni domanda, ma dimentica ciò che l'utente ha detto nel messaggio precedente."
+question: "Qual è la causa più probabile?"
+options:
+  - { id: a, text: "La temperatura è troppo bassa" }
+  - { id: b, text: "Il modello non è multimodale" }
+  - { id: c, text: "Il client invia solo l'ultimo messaggio invece della cronologia della conversazione" }
+  - { id: d, text: "Il filtro sui contenuti elimina i messaggi precedenti" }
+explanation:
+  correct: "I modelli di chat non conservano memoria tra una richiesta e l'altra; il client deve inviare i messaggi precedenti per mantenere il contesto."
+  wrong:
+    a: "La temperatura non influisce sulla memoria."
+    b: "Non è collegato alla memoria."
+    d: "I filtri non eliminano la cronologia."

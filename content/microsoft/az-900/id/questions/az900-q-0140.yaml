@@ -1,0 +1,16 @@
+id: az900-q-0140
+exam: az-900
+lang: id
+scenario: "Sebuah perusahaan menjalankan beban kerja di Azure, AWS, dan datacenter sendiri serta menginginkan satu tampilan postur keamanan."
+question: "Manakah pernyataan yang benar tentang Defender for Cloud?"
+options:
+  - { id: a, text: "Layanan ini hanya bekerja di Azure" }
+  - { id: b, text: "Layanan ini dapat mencakup mesin Azure, AWS, Google Cloud, dan on-premises" }
+  - { id: c, text: "Layanan ini mengharuskan pemindahan semua beban kerja ke Azure" }
+  - { id: d, text: "Layanan ini hanya memantau biaya" }
+explanation:
+  correct: "Defender for Cloud mendukung sumber daya multicloud dan hibrid, termasuk melalui Azure Arc."
+  wrong:
+    a: "Layanan ini juga terhubung ke cloud lain."
+    c: "Tidak."
+    d: "Ini adalah layanan keamanan."

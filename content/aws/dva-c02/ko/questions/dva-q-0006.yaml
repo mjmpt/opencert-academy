@@ -1,0 +1,16 @@
+id: dva-q-0006
+exam: dva-c02
+lang: ko
+scenario: "팀은 여러 SaaS와 AWS 소스의 이벤트를 이벤트 내용에 따라 대상으로 라우팅하려고 합니다. 버그를 고친 뒤에는 지난주의 이벤트를 다시 재생하고 싶어 합니다."
+question: "팀은 어떤 기능을 사용해야 합니까?"
+options:
+  - { id: a, text: "이벤트 아카이브와 리플레이가 있는 Amazon EventBridge 규칙" }
+  - { id: b, text: "Amazon SQS 데드레터 큐" }
+  - { id: c, text: "SNS 메시지 필터링" }
+  - { id: d, text: "CloudWatch Logs 구독" }
+explanation:
+  correct: "EventBridge 규칙은 이벤트 패턴과 일치하는 이벤트를 대상으로 라우팅하고, 아카이브는 이벤트를 보관하므로 나중에 다시 재생할 수 있습니다."
+  wrong:
+    b: "DLQ는 실패한 메시지를 보관할 뿐, 모든 이벤트의 재생 가능한 기록을 보관하지 않습니다."
+    c: "전달을 필터링할 뿐, 재생할 기록은 남기지 않습니다."
+    d: "로그를 스트리밍할 뿐, 라우팅되는 애플리케이션 이벤트를 다루지 않습니다."

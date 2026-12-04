@@ -1,0 +1,31 @@
+id: sp8-q-0105
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cloud policy automatically blocks the creation of any storage account that allows public access."
+question: "What is this automation use case?"
+options:
+  - { id: a, text: "Ticket escalation" }
+  - { id: b, text: "Guard rail" }
+  - { id: c, text: "User provisioning" }
+  - { id: d, text: "Continuous integration testing" }
+answer: [b]
+explanation:
+  correct: "Guard rails stop unsafe configurations automatically when resources are created."
+  wrong:
+    a: "No ticket is involved."
+    c: "No user account is created."
+    d: "Not a code pipeline step."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-11-25
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

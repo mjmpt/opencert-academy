@@ -1,0 +1,16 @@
+id: dva-q-0047
+exam: dva-c02
+lang: es
+scenario: "Un equipo despliega imágenes de contenedor en Lambda y necesita tener la seguridad de que una etiqueta de versión siempre apunta a la misma imagen."
+question: "¿Qué ajuste de ECR ayuda?"
+options:
+  - { id: a, text: "Análisis de imágenes al subirlas" }
+  - { id: b, text: "Una política de ciclo de vida" }
+  - { id: c, text: "Inmutabilidad de etiquetas" }
+  - { id: d, text: "Replicación entre Regiones" }
+explanation:
+  correct: "Con la inmutabilidad de etiquetas, una etiqueta ya subida no se puede sobrescribir, así que la etiqueta siempre corresponde a una sola imagen."
+  wrong:
+    a: "Detecta vulnerabilidades; no protege las etiquetas."
+    b: "Elimina imágenes antiguas."
+    d: "Copia imágenes a otras Regiones."

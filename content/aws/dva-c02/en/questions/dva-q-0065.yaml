@@ -1,0 +1,31 @@
+id: dva-q-0065
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "API Gateway Latency and IntegrationLatency both rose sharply for a Lambda-backed API."
+question: "Where should the developer look first?"
+options:
+  - { id: a, text: "API Gateway mapping templates" }
+  - { id: b, text: "Client network settings" }
+  - { id: c, text: "The backend function and its downstream calls" }
+  - { id: d, text: "Route 53 DNS settings" }
+answer: [c]
+explanation:
+  correct: "IntegrationLatency is time spent in the backend. When it rises with Latency, the backend is the slow part."
+  wrong:
+    a: "If only Latency rose, the API layer would be the suspect."
+    b: "The rise is measured inside AWS."
+    d: "DNS does not affect integration latency."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html
+    title: "Invoking a Lambda function using API Gateway"
+    checked: 2026-11-24
+    expect: ["api gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

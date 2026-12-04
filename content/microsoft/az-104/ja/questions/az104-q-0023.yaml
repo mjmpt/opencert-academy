@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: ja
+scenario: "スクリプトが BLOB コンテナー内の数百枚の写真を上書きしてしまいました。"
+question: "事前に有効にしておけば以前の内容を復元できる機能はどれですか。"
+options:
+  - { id: a, text: "BLOB バージョン管理" }
+  - { id: b, text: "アーカイブ層" }
+  - { id: c, text: "ストレージ ファイアウォール" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "BLOB バージョン管理は、BLOB が上書きされたときに以前のバージョンを自動的に保持します。"
+  wrong:
+    b: "料金層です。"
+    c: "ネットワーク制御です。"
+    d: "ファイル共有向けです。"

@@ -1,0 +1,16 @@
+id: sc200-q-0014
+exam: sc-200
+lang: zh-hans
+scenario: "Sentinel 工作区中的一张表必须将数据保留两年。但交互式查询仅需要 90 天。"
+question: "应使用哪项设置？"
+options:
+  - { id: a, text: "工作簿时间范围" }
+  - { id: b, text: "分析规则回溯窗口" }
+  - { id: c, text: "表级保留期：交互式保留期加上总（长期）保留期" }
+  - { id: d, text: "数据收集规则转换" }
+explanation:
+  correct: "Log Analytics 表具有交互式保留期和总保留期；超出交互式保留期的数据会保存在长期保留存储中。"
+  wrong:
+    a: "仅影响显示内容。"
+    b: "影响规则所查询的数据范围。"
+    d: "用于在摄取时重塑数据。"

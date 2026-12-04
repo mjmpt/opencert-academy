@@ -1,0 +1,31 @@
+id: ccsp-q-0060
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A privacy officer must find every point where customer personal data moves between the app, a SaaS CRM, an analytics provider and an overseas support center."
+question: "Which artifact helps most?"
+options:
+  - { id: a, text: "A network IP address plan" }
+  - { id: b, text: "A data flow diagram showing systems, transfers and locations" }
+  - { id: c, text: "A list of firewall rules" }
+  - { id: d, text: "The CMDB hardware inventory" }
+answer: [b]
+explanation:
+  correct: "Data flow diagrams show where data is created, stored and sent, including cross-border transfers."
+  wrong:
+    a: "Shows addressing, not data movement."
+    c: "Shows allowed traffic, not data types."
+    d: "Shows assets, not flows of personal data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "NIST SP 800-122"
+    checked: 2026-11-24
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

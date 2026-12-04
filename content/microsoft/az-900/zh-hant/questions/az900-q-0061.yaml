@@ -1,0 +1,19 @@
+id: az900-q-0061
+exam: az-900
+lang: zh-hant
+scenario: >
+  安全性分析人員需要在過去 24 小時內尋找對伺服器群組的所有失敗登入，並依帳戶分組。此資料已收集在 Azure Monitor Logs 工作區中。
+question: >
+  分析人員應使用哪一項工具來撰寫此查詢？
+options:
+  - { id: a, text: "Log Analytics，搭配 Kusto 查詢語言 (KQL) 查詢" }
+  - { id: b, text: "Azure 價格計算機" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Log Analytics 是 Azure 入口網站中的工具，用於針對 Azure Monitor Logs 中的資料編輯和執行記錄查詢。查詢是以 KQL 撰寫。
+  wrong:
+    b: 價格計算機用於估算成本。它無法查詢記錄。
+    c: Service Health 會顯示 Azure 突發事件，而不是您自己的登入事件。
+    d: Storage Explorer 用於瀏覽儲存體帳戶。它不會執行記錄查詢。

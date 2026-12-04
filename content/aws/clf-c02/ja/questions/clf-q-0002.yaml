@@ -1,0 +1,16 @@
+id: clf-q-0002
+exam: clf-c02
+lang: ja
+scenario: "ある企業のCFOが、自社でサーバーを運用するよりもAWSの方がサーバー1時間あたりの料金を低く設定できる理由を尋ねています。"
+question: "これを説明するクラウドコンピューティングの利点はどれですか。"
+options:
+  - { id: a, text: "規模の経済による大きなメリットを享受 (Benefit from massive economies of scale)" }
+  - { id: b, text: "スピードとアジリティの向上 (Increase speed and agility)" }
+  - { id: c, text: "固定費を変動費に転換 (Trade fixed expense for variable expense)" }
+  - { id: d, text: "数分で世界中にデプロイ (Go global in minutes)" }
+explanation:
+  correct: "AWSは非常に多くの顧客からの利用量を集約しているため、規模の経済を達成し、1社単独で運用するよりも低い従量課金価格を実現できます。"
+  wrong:
+    b: "スピードとアジリティはどれだけ速く実験できるかに関するものであり、単価に関するものではありません。"
+    c: "変動費は支払いのタイミングや方式を変えるものであり、1時間あたりの単価が安くなる理由ではありません。"
+    d: "グローバル展開は配置場所に関するものであり、価格に関するものではありません。"

@@ -1,0 +1,16 @@
+id: cissp-q-0046
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某公用事业公司的可编程逻辑控制器（PLC）使用不带身份验证的协议，而且无法迅速打补丁。"
+question: "最佳的保护措施是什么？"
+options:
+  - { id: a, text: "在 PLC 上安装杀毒软件" }
+  - { id: b, text: "将其直接连接到互联网以便监控" }
+  - { id: c, text: "用严格的边界对 OT 网络进行分段，并对其进行监控" }
+  - { id: d, text: "下周全部更换" }
+explanation:
+  correct: "当设备无法加固时，隔离和监控是 OT 的核心控制措施（NIST SP 800-82 Rev. 3）。"
+  wrong:
+    a: "通常不受支持。"
+    b: "会提高暴露程度。"
+    d: "通常无法做到；安全性和连续运行至关重要。"

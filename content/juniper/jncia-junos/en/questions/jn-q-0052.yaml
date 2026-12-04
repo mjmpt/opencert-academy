@@ -1,0 +1,31 @@
+id: jn-q-0052
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A router port must carry VLAN 110 and VLAN 120 as separate Layer 3 subinterfaces."
+question: "What must be enabled on the physical interface?"
+options:
+  - { id: a, text: "vlan-tagging" }
+  - { id: b, text: "family ethernet-switching" }
+  - { id: c, text: "encapsulation ppp" }
+  - { id: d, text: "unit 0 only" }
+answer: [a]
+explanation:
+  correct: "vlan-tagging enables 802.1Q on the interface; each VLAN then gets a unit with a vlan-id and its own address."
+  wrong:
+    b: "That is for Layer 2 switching, not routed subinterfaces."
+    c: "PPP is not used on tagged Ethernet subinterfaces."
+    d: "Each VLAN needs its own unit with a vlan-id."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-fundamentals/topics/topic-map/logical-interfaces.html
+    title: "Logical interfaces (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["unit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

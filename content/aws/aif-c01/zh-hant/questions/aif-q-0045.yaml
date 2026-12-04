@@ -1,0 +1,16 @@
+id: aif-q-0045
+exam: aif-c01
+lang: zh-hant
+scenario: "一個正式環境中的模型已上線一年。它的輸入資料已經改變，準確率也隨之下降，但直到使用者抱怨時才有人察覺。"
+question: "哪一項 AWS 功能可以更早偵測到這個問題？"
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "SageMaker Model Monitor 會將正式環境的資料與預測結果和基準比較，並針對資料品質與模型品質的漂移發出警示。"
+  wrong:
+    b: "Ground Truth 在訓練前為資料加上標籤，不會監控已部署的模型。"
+    c: "JumpStart 提供可部署的預訓練模型，不提供正式環境監控。"
+    d: "Artifact 提供 AWS 合規報告。"

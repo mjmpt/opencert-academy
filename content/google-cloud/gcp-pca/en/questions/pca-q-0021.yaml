@@ -1,0 +1,31 @@
+id: pca-q-0021
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two years after a lift-and-shift, costs have stopped falling and VMs run on-premises style."
+question: "What should the architect propose?"
+options:
+  - { id: a, text: "Move everything back on-premises" }
+  - { id: b, text: "Buy more committed use discounts for all VMs" }
+  - { id: c, text: "Rewrite all applications at once" }
+  - { id: d, text: "A modernization roadmap ranked by business value and effort, starting with quick wins" }
+answer: [d]
+explanation:
+  correct: "Incremental modernization by value and effort reduces cost and risk."
+  wrong:
+    a: "Not justified."
+    b: "Locks in an unoptimized estate."
+    c: "High risk."
+sources:
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar"
+    checked: 2026-11-24
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

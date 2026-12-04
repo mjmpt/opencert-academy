@@ -1,0 +1,31 @@
+id: cbr-q-0047
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Only programs signed by approved publishers may run on the payroll workstations. An unsigned tool from a USB stick is blocked."
+question: "Which endpoint technology did this?"
+options:
+  - { id: a, text: "Signature-based antivirus" }
+  - { id: b, text: "Application allow listing" }
+  - { id: c, text: "Host-based firewall" }
+  - { id: d, text: "Systems-based sandboxing" }
+answer: [b]
+explanation:
+  correct: "An allow list lets only approved software run, identified by signature, hash or path, and blocks everything else."
+  wrong:
+    a: "Antivirus blocks known malware, not everything unapproved."
+    c: "It filters network traffic."
+    d: "A sandbox isolates programs; it does not block unapproved ones from starting."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/167/final
+    title: "SP 800-167, Guide to Application Whitelisting (NIST)"
+    checked: 2026-11-23
+    expect: ["application whitelisting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

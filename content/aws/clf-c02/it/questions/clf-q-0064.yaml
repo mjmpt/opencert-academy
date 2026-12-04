@@ -1,0 +1,16 @@
+id: clf-q-0064
+exam: clf-c02
+lang: it
+scenario: "Una policy IAM consente a un utente di eliminare oggetti in un bucket. Una seconda policy collegata allo stesso utente nega esplicitamente l'eliminazione di oggetti in quel bucket."
+question: "Cosa succede quando l'utente prova a eliminare un oggetto?"
+options:
+  - { id: a, text: "L'eliminazione riesce perché esiste un Allow" }
+  - { id: b, text: "L'eliminazione viene negata" }
+  - { id: c, text: "Vince la policy più recente" }
+  - { id: d, text: "AWS chiede all'utente root di decidere" }
+explanation:
+  correct: "In IAM le richieste sono negate per impostazione predefinita, un Allow concede l'accesso e un Deny esplicito sovrascrive sempre un Allow."
+  wrong:
+    a: "Un Deny esplicito sovrascrive qualsiasi Allow."
+    c: "L'anzianità della policy non conta."
+    d: "Non esiste una richiesta di questo tipo."

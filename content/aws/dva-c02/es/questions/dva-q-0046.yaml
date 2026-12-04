@@ -1,0 +1,16 @@
+id: dva-q-0046
+exam: dva-c02
+lang: es
+scenario: "Una plantilla de CloudFormation crea una tabla de DynamoDB y una función de Lambda. La función necesita el ARN del flujo de la tabla."
+question: "¿Qué función intrínseca lo devuelve?"
+options:
+  - { id: a, text: "Fn::GetAtt sobre la tabla con el atributo StreamArn" }
+  - { id: b, text: "Ref sobre la tabla" }
+  - { id: c, text: "Fn::ImportValue" }
+  - { id: d, text: "Fn::FindInMap" }
+explanation:
+  correct: "Fn::GetAtt devuelve atributos del recurso, como el StreamArn de una tabla; Ref devuelve el identificador principal."
+  wrong:
+    b: "Devuelve el nombre de la tabla."
+    c: "Importa exportaciones de otras pilas."
+    d: "Lee valores de una sección Mappings."

@@ -1,0 +1,16 @@
+id: cissp-q-0105
+exam: isc2-cissp
+lang: ja
+scenario: "あるEコマース企業では、注文データの損失は最大15分までしか許容できません。"
+question: "これはどの目標を定義していますか。"
+options:
+  - { id: a, text: "目標復旧時間（RTO）" }
+  - { id: b, text: "目標復旧時点（RPO）" }
+  - { id: c, text: "最大許容停止時間（MTD）" }
+  - { id: d, text: "平均故障間隔（MTBF）" }
+explanation:
+  correct: "RPOは時間で測定される許容可能な最大データ損失量です。"
+  wrong:
+    a: "それは復旧にかかる時間に関する目標です。"
+    c: "それは停止期間の長さに関する指標です。"
+    d: "信頼性の指標です。"

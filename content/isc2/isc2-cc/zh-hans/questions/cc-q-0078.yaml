@@ -1,0 +1,16 @@
+id: cc-q-0078
+exam: isc2-cc
+lang: zh-hans
+scenario: "一个恢复站点具备电力、制冷和网络连接，但未部署服务器，也未加载数据。"
+question: "这属于哪种类型的恢复站点？"
+options:
+  - { id: a, text: "热站" }
+  - { id: b, text: "温站" }
+  - { id: c, text: "冷站" }
+  - { id: d, text: "镜像站点" }
+explanation:
+  correct: "冷站仅提供场地空间和基础公用设施。"
+  wrong:
+    a: "热站具备完整设备和数据，可随时投入运行。"
+    b: "温站已预先配备部分服务器和网络设备。"
+    d: "镜像站点拥有与生产环境完全同步的副本。"

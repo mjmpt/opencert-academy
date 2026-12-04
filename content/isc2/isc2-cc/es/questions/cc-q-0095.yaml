@@ -1,0 +1,16 @@
+id: cc-q-0095
+exam: isc2-cc
+lang: es
+scenario: "Los permisos se otorgan a funciones de trabajo como \"Auxiliar de CxP\", y los usuarios se agregan a ellas."
+question: "¿Qué modelo es este?"
+options:
+  - { id: a, text: "DAC" }
+  - { id: b, text: "RBAC" }
+  - { id: c, text: "MAC" }
+  - { id: d, text: "ABAC" }
+explanation:
+  correct: "El RBAC asigna permisos a roles y usuarios a roles."
+  wrong:
+    a: "Basado en el propietario."
+    c: "Basado en etiquetas."
+    d: "Basado en atributos."

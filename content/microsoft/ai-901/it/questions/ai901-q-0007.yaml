@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: it
+scenario: "Una banca europea richiede che l'elaborazione dei modelli resti all'interno dell'UE e che possa comunque beneficiare della capacità di Microsoft distribuita su più data center."
+question: "Quale tipo di distribuzione è adatto?"
+options:
+  - { id: a, text: "Distribuzione data zone per l'UE" }
+  - { id: b, text: "Distribuzione global standard" }
+  - { id: c, text: "Distribuzione batch" }
+  - { id: d, text: "Qualsiasi distribuzione, perché i prompt non vengono mai elaborati" }
+explanation:
+  correct: "Le distribuzioni data zone mantengono l'elaborazione all'interno di un'area geografica, come l'UE."
+  wrong:
+    b: "La distribuzione globale può elaborare i dati in qualsiasi regione."
+    c: "Il batch riguarda job asincroni, non la residenza dei dati."
+    d: "I prompt vengono elaborati dal modello."

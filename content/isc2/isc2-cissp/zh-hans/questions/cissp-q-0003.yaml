@@ -1,0 +1,16 @@
+id: cissp-q-0003
+exam: isc2-cissp
+lang: zh-hans
+scenario: "采购订单系统必须证明某位经理批准了一笔付款，使该经理日后无法否认。"
+question: "需要哪一项安全概念？"
+options:
+  - { id: a, text: "机密性" }
+  - { id: b, text: "不可抵赖性" }
+  - { id: c, text: "可用性" }
+  - { id: d, text: "匿名性" }
+explanation:
+  correct: "不可抵赖性提供来源证明，使签署人无法否认其行为，通常依靠数字签名和日志来实现。"
+  wrong:
+    a: "隐藏批准记录无法证明是谁做出的批准。"
+    c: "系统正常运行时间无法证明来源。"
+    d: "这与所需的概念正好相反。"

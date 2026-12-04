@@ -1,0 +1,16 @@
+id: az104-q-0053
+exam: az-104
+lang: fr
+scenario: "Les VM d'un VNet doivent résoudre leurs noms respectifs dans la zone internal.contoso sans serveurs DNS personnalisés, et les nouvelles VM doivent s'enregistrer automatiquement."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Une zone DNS publique avec des enregistrements A" }
+  - { id: b, text: "Un fichier hosts sur chaque VM" }
+  - { id: c, text: "Un enregistrement CNAME au sommet de la zone" }
+  - { id: d, text: "Une zone DNS privée liée au VNet avec l'enregistrement automatique activé" }
+explanation:
+  correct: "Les zones DNS privées résolvent les noms dans les VNet liés ; l'enregistrement automatique ajoute les enregistrements des VM."
+  wrong:
+    a: "Zone publique."
+    b: "Méthode manuelle."
+    c: "Interdit et sans rapport."

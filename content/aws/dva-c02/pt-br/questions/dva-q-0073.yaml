@@ -1,0 +1,16 @@
+id: dva-q-0073
+exam: dva-c02
+lang: pt-br
+scenario: "Uma aplicação legada grava linhas \"ERROR\" em um log group. A equipe não pode mudar o código, mas quer um alarme para os erros."
+question: "O que ela deve criar?"
+options:
+  - { id: a, text: "Uma regra de amostragem do X-Ray" }
+  - { id: b, text: "Um formato de log EMF" }
+  - { id: c, text: "Uma consulta salva no Logs Insights" }
+  - { id: d, text: "Um metric filter no log group e, depois, um alarme na métrica" }
+explanation:
+  correct: "Metric filters transformam eventos de log correspondentes em uma métrica, sem mudanças no código, e os alarmes podem monitorar essa métrica."
+  wrong:
+    a: "Se aplica a traces, não a logs existentes."
+    b: "Exige mudanças no código."
+    c: "Roda sob demanda e não cria alarmes por conta própria."

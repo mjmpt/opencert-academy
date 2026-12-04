@@ -1,0 +1,16 @@
+id: dva-q-0022
+exam: dva-c02
+lang: pt-br
+scenario: "Usuários enviam arquivos de até 2 GB a partir de um navegador. Os envios pelo API Gateway e pelo Lambda falham por causa dos limites de tamanho do payload."
+question: "Qual é o desenho recomendado?"
+options:
+  - { id: a, text: "Aumentar o limite de payload do API Gateway" }
+  - { id: b, text: "Codificar o arquivo em Base64 na requisição" }
+  - { id: c, text: "Devolver uma URL pré-assinada do S3 e deixar o navegador enviar direto para o S3" }
+  - { id: d, text: "Guardar os arquivos no DynamoDB" }
+explanation:
+  correct: "Uma URL pré-assinada permite que um cliente envie um objeto diretamente ao S3 por tempo limitado, sem credenciais da AWS."
+  wrong:
+    a: "O limite não pode ser aumentado até esse tamanho."
+    b: "Deixa o payload ainda maior."
+    d: "O limite de tamanho de item é bem menor que 2 GB."

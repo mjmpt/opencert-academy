@@ -1,0 +1,16 @@
+id: netp-q-0042
+exam: netplus
+lang: de
+scenario: "Zwei Router teilen sich eine virtuelle IP-Adresse, damit Hosts bei Ausfall eines Routers dasselbe Standardgateway behalten."
+question: "Welche Technologie ist das?"
+options:
+  - { id: a, text: "NAT" }
+  - { id: b, text: "STP" }
+  - { id: c, text: "Ein First-Hop-Redundanzprotokoll wie VRRP" }
+  - { id: d, text: "DHCP-Relay" }
+explanation:
+  correct: "VRRP und ähnliche Protokolle bieten eine gemeinsame virtuelle Gateway-Adresse mit automatischem Failover."
+  wrong:
+    a: "Adressübersetzung."
+    b: "Schleifenverhinderung auf Schicht 2."
+    d: "Leitet DHCP-Anfragen weiter."

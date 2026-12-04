@@ -1,0 +1,16 @@
+id: cissp-q-0158
+exam: isc2-cissp
+lang: es
+scenario: "Los empleados inician sesión en una app SaaS con su cuenta corporativa. El proveedor de identidad de la empresa envía a la app una aserción firmada."
+question: "En términos de SAML, ¿qué es la app SaaS?"
+options:
+  - { id: a, text: "El proveedor de servicios (parte que confía)" }
+  - { id: b, text: "El proveedor de identidad" }
+  - { id: c, text: "El principal" }
+  - { id: d, text: "La autoridad de certificación" }
+explanation:
+  correct: "El proveedor de identidad autentica al usuario y emite la aserción; el proveedor de servicios confía en ella y concede el acceso."
+  wrong:
+    b: "Ese es el sistema de la empresa."
+    c: "El principal es el usuario."
+    d: "No es un rol de SAML."

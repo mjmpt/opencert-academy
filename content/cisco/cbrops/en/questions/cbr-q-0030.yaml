@@ -1,0 +1,31 @@
+id: cbr-q-0030
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An IPS reports \"ET EXPLOIT Struts OGNL injection, priority 1\"."
+question: "What does this alert data prove by itself?"
+options:
+  - { id: a, text: "That the server was compromised" }
+  - { id: b, text: "That the server runs Apache Struts" }
+  - { id: c, text: "That the attacker is a known group" }
+  - { id: d, text: "That some traffic matched a detection rule" }
+answer: [d]
+explanation:
+  correct: "Alert data shows that traffic matched a rule. Other data such as packets and logs confirm whether it was real and whether it worked."
+  wrong:
+    a: "An alert does not show the outcome."
+    b: "The rule matched traffic, not the server software."
+    c: "No attribution is in the alert."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc7011
+    title: "RFC 7011, IP Flow Information Export (IPFIX) protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ipfix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

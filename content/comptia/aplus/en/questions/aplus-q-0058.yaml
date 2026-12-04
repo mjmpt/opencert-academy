@@ -1,0 +1,31 @@
+id: aplus-q-0058
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company uses a hosted email service; the provider runs servers and software, and the company manages users and settings."
+question: "Which service model is this?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-premises" }
+answer: [a]
+explanation:
+  correct: "In SaaS the provider runs the full application."
+  wrong:
+    b: "Customer would manage the OS."
+    c: "Customer would deploy code."
+    d: "Not hosted."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145 The NIST Definition of Cloud Computing"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

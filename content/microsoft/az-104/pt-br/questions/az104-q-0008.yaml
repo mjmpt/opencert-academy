@@ -1,0 +1,16 @@
+id: az104-q-0008
+exam: az-104
+lang: pt-br
+scenario: "Recursos só podem ser criados em Oeste da Europa e Norte da Europa, em todas as assinaturas."
+question: "O que deve ser usado?"
+options:
+  - { id: a, text: "Bloqueios de recursos" }
+  - { id: b, text: "Tags" }
+  - { id: c, text: "Atribuições de função do RBAC" }
+  - { id: d, text: "Uma atribuição do Azure Policy com a política integrada Locais permitidos e efeito Deny em um grupo de gerenciamento" }
+explanation:
+  correct: "O Azure Policy com Deny bloqueia a criação de recursos não conformes em todo o escopo atribuído."
+  wrong:
+    a: "Impedem alterações ou exclusões; não são regras de localização."
+    b: "São rótulos; não bloqueiam a criação."
+    c: "Controlam quem age, não onde."

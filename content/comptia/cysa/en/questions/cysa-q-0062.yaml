@@ -1,0 +1,31 @@
+id: cysa-q-0062
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts spend 15 minutes per phishing report checking headers, URLs and sender reputation by hand."
+question: "What would improve efficiency most?"
+options:
+  - { id: a, text: "Hire more analysts only" }
+  - { id: b, text: "Automate enrichment and triage with a SOAR playbook" }
+  - { id: c, text: "Stop accepting user reports" }
+  - { id: d, text: "Turn off email filtering" }
+answer: [b]
+explanation:
+  correct: "SOAR automates repeatable steps so analysts focus on decisions."
+  wrong:
+    a: "Does not remove repetitive work."
+    c: "Loses detections."
+    d: "Increases phishing."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "Security orchestration, automation and response (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["orchestration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

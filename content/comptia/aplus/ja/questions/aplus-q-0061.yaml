@@ -1,0 +1,16 @@
+id: aplus-q-0061
+exam: aplus
+lang: ja
+scenario: "ヘルプデスクで、閉じると状態が破棄されるクリーンな環境で不審な添付ファイルを開きたいと考えています。"
+question: "どの Windows 機能が適していますか。"
+options:
+  - { id: a, text: "Hyper-V チェックポイント" }
+  - { id: b, text: "リモートデスクトップ" }
+  - { id: c, text: "システムの復元" }
+  - { id: d, text: "Windows Sandbox" }
+explanation:
+  correct: "Windows Sandbox はクリーンな状態で起動し、閉じるとすべてが破棄されます。"
+  wrong:
+    a: "状態を保持するため、既定では使い捨て環境ではありません。"
+    b: "別の PC に接続する機能です。"
+    c: "システムファイルを以前の状態に戻します。"

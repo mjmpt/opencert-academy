@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: de
+scenario: "Mehrere Benutzer haben auf einen Link in einer Phishing-E-Mail geklickt, die Microsoft 365 passiert hat. Der Analyst muss alle Empfänger finden und die Nachricht aus den Postfächern entfernen."
+question: "Welches Werkzeug sollte der Analyst in Defender for Office 365 verwenden?"
+options:
+  - { id: a, text: "Live Response von Defender for Endpoint" }
+  - { id: b, text: "Purview Insider Risk Management" }
+  - { id: c, text: "Threat Explorer (oder Echtzeiterkennungen) mit der Behebungsaktion weiches Löschen" }
+  - { id: d, text: "Eine Sentinel-Arbeitsmappe" }
+explanation:
+  correct: "Threat Explorer findet Nachrichten nach Absender, URL oder Betreff und kann Behebungsaktionen wie das weiche Löschen in allen Postfächern ausführen."
+  wrong:
+    a: "Arbeitet auf Geräten, nicht auf Postfächern."
+    b: "Für Fälle von Insider-Risiken."
+    d: "Visualisiert nur Daten."

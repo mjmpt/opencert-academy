@@ -1,0 +1,16 @@
+id: clf-q-0065
+exam: clf-c02
+lang: zh-hans
+scenario: "一个报告应用程序需要数据库密码。安全团队希望将密码从代码中移出，并每 30 天自动更换一次。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "Secrets Manager 存储机密信息，使用 IAM 控制对其的访问，并可自动轮换这些机密。"
+  wrong:
+    a: "KMS 管理加密密钥，而不是支持自动轮换的应用程序密码。"
+    b: "Artifact 提供合规性报告。"
+    d: "Cognito 处理应用程序用户的登录。"

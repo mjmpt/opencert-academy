@@ -1,0 +1,31 @@
+id: ccsp-q-0022
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An API returns another customer's data when a user changes the account ID in the URL."
+question: "Which OWASP API Security risk is this?"
+options:
+  - { id: a, text: "Security misconfiguration" }
+  - { id: b, text: "Unrestricted resource consumption" }
+  - { id: c, text: "Broken object level authorization" }
+  - { id: d, text: "Server-side request forgery" }
+answer: [c]
+explanation:
+  correct: "The API does not check that the caller may access the specific object."
+  wrong:
+    a: "Possible but not the specific risk."
+    b: "Abuse of resources."
+    d: "Different attack."
+sources:
+  - url: https://owasp.org/API-Security/
+    title: "OWASP API Security Project"
+    checked: 2026-11-24
+    expect: ["api security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

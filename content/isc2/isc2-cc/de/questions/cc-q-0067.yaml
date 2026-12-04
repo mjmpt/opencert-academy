@@ -1,0 +1,16 @@
+id: cc-q-0067
+exam: isc2-cc
+lang: de
+scenario: "Ein SIEM löst eine Warnmeldung aus, wenn sich ein Administratorkonto um 03:00 Uhr aus dem Ausland anmeldet."
+question: "Welche Funktion hat diese Kontrolle?"
+options:
+  - { id: a, text: "Präventiv" }
+  - { id: b, text: "Abschreckend" }
+  - { id: c, text: "Detektiv" }
+  - { id: d, text: "Kompensierend" }
+explanation:
+  correct: "Detektive Kontrollen erkennen Ereignisse während oder nach ihrem Auftreten."
+  wrong:
+    a: "Die Anmeldung wurde dadurch nicht verhindert."
+    b: "Die Kontrolle ist für den Angreifer nicht sichtbar."
+    d: "Sie dient nicht als Ersatz für eine andere Kontrolle."

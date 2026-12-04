@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: it
+scenario: "Un analista di livello 1 deve poter visualizzare gli incidenti e modificarne lo stato e l'assegnazione in Sentinel, ma non deve poter creare o modificare le regole di analisi."
+question: "Quale ruolo è adatto secondo il principio del privilegio minimo?"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "Owner sulla sottoscrizione" }
+explanation:
+  correct: "Responder aggiunge la gestione degli incidenti (stato, assegnazione, commenti) alle autorizzazioni di Reader, senza creazione di contenuti."
+  wrong:
+    a: "Può creare e modificare regole."
+    b: "Non può modificare gli incidenti."
+    d: "Molto più del necessario."

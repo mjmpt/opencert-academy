@@ -1,0 +1,16 @@
+id: az900-q-0064
+exam: az-900
+lang: it
+scenario: "Una startup necessita di 50 server per un test di lancio del prodotto della durata di due settimane e poi più nulla."
+question: "Quale caratteristica del cloud risulta più vantaggiosa in questo scenario?"
+options:
+  - { id: a, text: "Locazioni hardware fisse triennali" }
+  - { id: b, text: "Provisioning rapido e rilascio delle risorse su richiesta" }
+  - { id: c, text: "Accesso fisico obbligatorio al datacenter" }
+  - { id: d, text: "Pianificazione manuale della capacità con un anno di anticipo" }
+explanation:
+  correct: "Il cloud permette di effettuare il provisioning delle risorse in pochi minuti e di rilasciarle quando non sono più necessarie."
+  wrong:
+    a: "L'opposto dell'utilizzo a breve termine."
+    c: "Non è una caratteristica del cloud."
+    d: "Necessario in ambiente locale (on-premises), non nel cloud."

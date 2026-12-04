@@ -1,0 +1,16 @@
+id: netp-q-0070
+exam: netplus
+lang: pt-br
+scenario: "Dois firewalls passam tráfego e dividem a carga; se um falhar, o outro leva tudo."
+question: "Qual projeto é este?"
+options:
+  - { id: a, text: "Ativo-passivo" }
+  - { id: b, text: "Ativo-ativo" }
+  - { id: c, text: "Standby frio" }
+  - { id: d, text: "Ponto único de falha" }
+explanation:
+  correct: "Nós ativo-ativo tratam todo o tráfego, e cada um precisa ser dimensionado para a carga total."
+  wrong:
+    a: "Somente um passa tráfego."
+    c: "Não está em execução."
+    d: "É o oposto."

@@ -1,0 +1,31 @@
+id: ccsp-q-0077
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Legal expects a lawsuit about a product recall. The retention policy will delete related emails next week."
+question: "What should happen?"
+options:
+  - { id: a, text: "Apply a legal hold to the relevant data so it is preserved despite the schedule" }
+  - { id: b, text: "Let the scheduled deletion run" }
+  - { id: c, text: "Delete the emails now to reduce risk" }
+  - { id: d, text: "Move the emails to personal mailboxes" }
+answer: [a]
+explanation:
+  correct: "A legal hold suspends normal deletion for data relevant to expected litigation until legal releases it."
+  wrong:
+    b: "Destroying relevant evidence can bring sanctions."
+    c: "That is spoliation."
+    d: "Weakens control and custody."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/144/final
+    title: "NIST SP 800-144"
+    checked: 2026-11-24
+    expect: ["privacy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

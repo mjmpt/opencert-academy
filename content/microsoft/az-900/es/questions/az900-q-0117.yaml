@@ -1,0 +1,16 @@
+id: az900-q-0117
+exam: az-900
+lang: es
+scenario: "Un blob se mueve al nivel Cool y se borra después de 10 días."
+question: "¿Qué pasa con la facturación?"
+options:
+  - { id: a, text: "Nada adicional; Cool no tiene mínimo" }
+  - { id: b, text: "El blob se restaura automáticamente" }
+  - { id: c, text: "Se aplica un cargo por eliminación anticipada por los días restantes del mínimo de 30 días" }
+  - { id: d, text: "La cuenta se convierte a Hot" }
+explanation:
+  correct: "Los niveles Cool, Cold y Archive tienen periodos mínimos de 30, 90 y 180 días, con cargos por eliminación anticipada."
+  wrong:
+    a: "Cool tiene un mínimo."
+    b: "No es una regla de facturación."
+    d: "No es así como funcionan los niveles."

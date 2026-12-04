@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: ja
+scenario: "ショッピングアプリで、顧客がブランドページにてメールまたはソーシャルアカウントを使用してサインアップできるようにしたいと考えています。"
+question: "どの機能が適していますか。"
+options:
+  - { id: a, text: "External identities for customers (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "管理グループ" }
+explanation:
+  correct: "Entra External IDは、顧客向けのサインアップおよびサインイン機能を提供します。"
+  wrong:
+    b: "レガシードメイン機能向けです。"
+    c: "リソースアクセスを管理します。"
+    d: "サブスクリプションの整理を行います。"

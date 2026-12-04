@@ -1,0 +1,42 @@
+id: az900-q-0038
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.3.1, az900-1.3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A distribution company must leave its server room in six weeks. It has 25
+  servers running a mix of old line-of-business apps. There is no time to
+  rewrite anything, so the servers must move to Azure with as few changes as
+  possible.
+question: >
+  Which cloud service type fits this migration?
+options:
+  - { id: a, text: "Infrastructure as a service (IaaS)" }
+  - { id: b, text: "Platform as a service (PaaS)" }
+  - { id: c, text: "Software as a service (SaaS)" }
+  - { id: d, text: "Serverless functions" }
+answer: [a]
+explanation:
+  correct: >
+    Moving existing servers to cloud virtual machines with few or no changes is a
+    lift-and-shift migration, a classic IaaS use case. The company keeps control of
+    the operating systems and apps, as it had on premises.
+  wrong:
+    b: PaaS would require adapting the apps to a managed platform, which there is no time to do.
+    c: SaaS replaces an app with a finished product. These are the company's own apps.
+    d: Serverless functions run small pieces of event-driven code, not whole existing servers.
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/2-describe-infrastructure-service
+    title: "Describe cloud service types (Microsoft Learn training module)"
+    checked: 2026-11-21
+    expect: ["lift-and-shift"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

@@ -1,0 +1,16 @@
+id: sc200-q-0041
+exam: sc-200
+lang: es
+scenario: "Un analista necesita un conjunto forense de datos de un dispositivo, que incluya autoruns, programas instalados, conexiones de red y registros de eventos."
+question: "¿Qué acción lo proporciona en un solo paso?"
+options:
+  - { id: a, text: "Restringir la ejecución de aplicaciones" }
+  - { id: b, text: "Ejecutar un análisis antivirus" }
+  - { id: c, text: "Iniciar investigación automatizada" }
+  - { id: d, text: "Recopilar paquete de investigación" }
+explanation:
+  correct: "El paquete de investigación reúne datos forenses del dispositivo en un archivo descargable."
+  wrong:
+    a: "Bloquea las aplicaciones sin firmar."
+    b: "Analiza archivos."
+    c: "Ejecuta AIR; no es un paquete de recopilación."

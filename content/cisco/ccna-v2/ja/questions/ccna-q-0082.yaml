@@ -1,0 +1,16 @@
+id: ccna-q-0082
+exam: ccna-v2
+lang: ja
+scenario: "LACP ポート チャネルに 4 つのポートを追加しました。3 つはバンドルされましたが、1 つは中断 (suspended) のままです。その 1 つは VLAN 30 のアクセス ポートとして設定されており、ほかはトランクです。"
+question: "なぜそのポートは中断されているのですか？"
+options:
+  - { id: a, text: "LACP がサポートするメンバーは 3 つだけである" }
+  - { id: b, text: "ポートに mode passive が必要である" }
+  - { id: c, text: "ポートに PortFast が必要である" }
+  - { id: d, text: "メンバー ポートは mode や VLAN など、設定が一致していなければならない" }
+explanation:
+  correct: "EtherChannel のポートは、アクセス モードかトランク モードか、許可された VLAN、速度、デュプレックスを含め、互換性のある設定でなければなりません。一致しないポートは中断されます。"
+  wrong:
+    a: "LACP はもっと多くのメンバーをサポートします。"
+    b: "ここでは、モードは問題ではありません。"
+    c: "無関係です。"

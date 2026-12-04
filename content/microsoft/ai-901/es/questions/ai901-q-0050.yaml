@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: es
+scenario: "El quiosco de un museo debe responder rápido a preguntas habladas, con turnos naturales."
+question: "¿Qué opción encaja mejor?"
+options:
+  - { id: a, text: "OCR en fotos de los visitantes" }
+  - { id: b, text: "Modelo de generación de imágenes" }
+  - { id: c, text: "Un modelo multimodal que acepta audio, desplegado en Foundry" }
+  - { id: d, text: "Extracción de frases clave" }
+explanation:
+  correct: "Los modelos que aceptan audio reciben directamente los prompts hablados y reducen la latencia."
+  wrong:
+    a: "No tiene relación."
+    b: "No tiene relación."
+    d: "Solo texto."

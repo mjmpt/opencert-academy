@@ -1,0 +1,16 @@
+id: ai901-q-0018
+exam: ai-901
+lang: zh-hans
+scenario: "一个简单的聊天客户端能很好地回答每个问题，但会忘记用户在上一条消息中说过的话。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "temperature 太低" }
+  - { id: b, text: "模型不是多模态的" }
+  - { id: c, text: "客户端只发送最新消息，而不是对话历史" }
+  - { id: d, text: "内容筛选器删除了之前的消息" }
+explanation:
+  correct: "聊天模型的每个请求都是无状态的；客户端必须发送之前的消息才能保持上下文。"
+  wrong:
+    a: "temperature 不影响记忆。"
+    b: "与记忆无关。"
+    d: "筛选器不会删除历史记录。"

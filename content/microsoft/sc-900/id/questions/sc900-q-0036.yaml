@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: id
+scenario: "Petugas kepatuhan ingin melacak persyaratan GDPR, menetapkan tugas kepada pemilik, mengunggah bukti, dan melihat kontrol mana yang ditangani oleh Microsoft."
+question: "Alat manakah yang sesuai?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud secure score" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager menggunakan penilaian, kontrol, dan tindakan peningkatan untuk mengelola kepatuhan, memisahkan kontrol yang dikelola Microsoft dan pelanggan."
+  wrong:
+    a: "Hanya menyediakan dokumen Microsoft."
+    b: "Operasi keamanan."
+    c: "Postur keamanan cloud."

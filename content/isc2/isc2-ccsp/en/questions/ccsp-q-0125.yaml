@@ -1,0 +1,31 @@
+id: ccsp-q-0125
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Administrators connect to Linux VMs over SSH, which is open to the internet on all servers."
+question: "Which access design is better?"
+options:
+  - { id: a, text: "Close SSH to the internet and use a bastion or provider session service with just-in-time access and logging" }
+  - { id: b, text: "Move SSH to port 2222" }
+  - { id: c, text: "Use one shared key for all admins" }
+  - { id: d, text: "Allow password logins for convenience" }
+answer: [a]
+explanation:
+  correct: "Central, logged, time-limited admin access reduces exposure and keeps an audit trail."
+  wrong:
+    b: "Obscurity only."
+    c: "Breaks accountability."
+    d: "Weakens access control."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

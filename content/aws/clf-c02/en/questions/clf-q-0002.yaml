@@ -1,0 +1,36 @@
+id: clf-q-0002
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A CFO asks why AWS can charge less per server hour than the company pays to run
+  its own servers.
+question: >
+  Which advantage of cloud computing explains this?
+options:
+  - { id: a, text: "Benefit from massive economies of scale" }
+  - { id: b, text: "Increase speed and agility" }
+  - { id: c, text: "Trade fixed expense for variable expense" }
+  - { id: d, text: "Go global in minutes" }
+answer: [a]
+explanation:
+  correct: >
+    AWS aggregates usage from a very large number of customers, so it reaches
+    economies of scale and lower variable prices than one company can on its own.
+  wrong:
+    b: Speed and agility are about how fast you can experiment, not about the unit price.
+    c: Variable expense changes when you pay, not why the price per hour is lower.
+    d: Global reach is about locations, not price.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)
+    checked: 2026-11-22
+    expect: ["economies of scale"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

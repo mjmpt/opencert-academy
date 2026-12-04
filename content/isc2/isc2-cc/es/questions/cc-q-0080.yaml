@@ -1,0 +1,16 @@
+id: cc-q-0080
+exam: isc2-cc
+lang: es
+scenario: "El equipo apaga la producción y opera el negocio desde el sitio de recuperación durante un día."
+question: "¿Qué tipo de prueba es esta?"
+options:
+  - { id: a, text: "Ejercicio de mesa" }
+  - { id: b, text: "Revisión de lista de verificación" }
+  - { id: c, text: "Prueba paralela" }
+  - { id: d, text: "Prueba de interrupción total" }
+explanation:
+  correct: "Una prueba de interrupción total apaga el sitio principal."
+  wrong:
+    a: "Es solo una discusión."
+    b: "Es una revisión sobre papel."
+    c: "La producción sigue encendida."

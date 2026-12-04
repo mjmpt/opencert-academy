@@ -1,0 +1,43 @@
+id: az900-q-0016
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  During a cleanup, an engineer deleted the production virtual network of a
+  payments company, causing a two-hour outage. The company wants to block
+  deletion of production networking resources, while still allowing changes
+  such as adding a subnet.
+question: >
+  What should the company apply to the production network resource group?
+options:
+  - { id: a, text: "A CanNotDelete resource lock" }
+  - { id: b, text: "A ReadOnly resource lock" }
+  - { id: c, text: "A tag named environment=production" }
+  - { id: d, text: "An Azure Advisor recommendation" }
+answer: [a]
+explanation:
+  correct: >
+    A CanNotDelete lock lets authorized users read and modify a resource but not
+    delete it. A lock on a resource group is inherited by the resources in it.
+  wrong:
+    b: ReadOnly also blocks changes, so the team could not add a subnet.
+    c: A tag is a label for organizing and reporting. It does not block anything.
+    d: Advisor gives recommendations. It does not prevent deletion.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
+    title: Lock your resources to protect your infrastructure (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["CanNotDelete"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations:
+  pt-br: { status: machine, reviewed_by: "" }

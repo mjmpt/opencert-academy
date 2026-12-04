@@ -1,0 +1,16 @@
+id: aplus-q-0004
+exam: aplus
+lang: de
+scenario: "Eine Designerin beklagt, dass sich die Farben verschieben, wenn Sie von der Seite auf Ihren Laptop-Bildschirm schauen."
+question: "Welcher Panel-Typ ist höchstwahrscheinlich verbaut?"
+options:
+  - { id: a, text: "IPS" }
+  - { id: b, text: "OLED" }
+  - { id: c, text: "TN" }
+  - { id: d, text: "Mini-LED IPS" }
+explanation:
+  correct: "Twisted-Nematic-Panels sind schnell und günstig, verändern jedoch bei schrägen Blickwinkeln die Farben."
+  wrong:
+    a: "IPS bietet große Blickwinkel."
+    b: "OLED bietet große Blickwinkel."
+    d: "Ebenfalls große Blickwinkel."

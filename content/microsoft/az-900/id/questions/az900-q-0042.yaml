@@ -1,0 +1,19 @@
+id: az900-q-0042
+exam: az-900
+lang: id
+scenario: >
+  Sebuah badan federal Amerika Serikat ingin menggunakan Azure. Aturannya mewajibkan cloud yang terpisah secara fisik dan logis dari cloud komersial serta dioperasikan oleh personel AS yang telah melalui pemeriksaan latar belakang.
+question: >
+  Opsi mana yang memenuhi persyaratan tersebut?
+options:
+  - { id: a, text: "Azure Government, sebuah sovereign cloud" }
+  - { id: b, text: "Setiap region Azure publik di Amerika Serikat" }
+  - { id: c, text: "Dua availability zones di East US" }
+  - { id: d, text: "Langganan khusus (dedicated subscription) di cloud komersial" }
+explanation:
+  correct: >
+    Sovereign regions adalah instans Azure terpisah untuk kebutuhan kepatuhan tertentu. Azure Government diisolasi dari Azure komersial dan melayani badan pemerintah AS serta mitra mereka.
+  wrong:
+    b: Region komersial AS tidak terisolasi secara fisik dari bagian Azure global lainnya.
+    c: Availability zones meningkatkan ketahanan di dalam region komersial. Zona ini bukan cloud yang terpisah.
+    d: Langganan adalah batasan penagihan dan akses, bukan lingkungan cloud yang terisolasi.

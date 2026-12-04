@@ -1,0 +1,16 @@
+id: ai901-q-0033
+exam: ai-901
+lang: pt-br
+scenario: "Um assistente de suporte guarda logs de chat que incluem os telefones e os endereços dos clientes."
+question: "O que deve ser feito para respeitar a privacidade?"
+options:
+  - { id: a, text: "Detectar e mascarar os dados pessoais antes de guardar os logs e definir um período de retenção" }
+  - { id: b, text: "Guardar os logs para sempre para treinamento" }
+  - { id: c, text: "Compartilhar os logs com toda a equipe" }
+  - { id: d, text: "Desligar os filtros de conteúdo" }
+explanation:
+  correct: "O mascaramento de PII e a retenção limitada apoiam a privacidade."
+  wrong:
+    b: "Viola a minimização de dados."
+    c: "Aumenta a exposição."
+    d: "Não tem relação."

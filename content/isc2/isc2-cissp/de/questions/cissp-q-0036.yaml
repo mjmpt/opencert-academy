@@ -1,0 +1,16 @@
+id: cissp-q-0036
+exam: isc2-cissp
+lang: de
+scenario: "Sensible Dateien müssen geschützt bleiben, auch nachdem sie per E-Mail an Partner gesendet wurden: kein Drucken, und der Zugriff läuft nach 30 Tagen ab."
+question: "Welche Technologie passt dazu?"
+options:
+  - { id: a, text: "Vollständige Festplattenverschlüsselung" }
+  - { id: b, text: "TLS" }
+  - { id: c, text: "Eine Stateful Firewall" }
+  - { id: d, text: "Digital Rights Management (DRM)" }
+explanation:
+  correct: "DRM belässt Nutzungsrechte direkt an der Datei, wohin auch immer sie gelangt."
+  wrong:
+    a: "Schützt Daten nur auf dem jeweiligen Gerät."
+    b: "Schützt Daten nur während der Übertragung."
+    c: "Steuert nicht die Nutzung der Datei."

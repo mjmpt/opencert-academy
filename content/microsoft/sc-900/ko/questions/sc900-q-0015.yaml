@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: ko
+scenario: "5명이 전역 관리자 권한을 상시로 가지고 있습니다. 보안팀은 이 역할을 필요할 때만, 승인과 시간 제한을 두고 활성화하기를 원합니다."
+question: "어떤 기능이 맞습니까?"
+options:
+  - { id: a, text: "Microsoft Entra 권한 있는 ID 관리(PIM)" }
+  - { id: b, text: "액세스 검토만" }
+  - { id: c, text: "셀프 서비스 비밀번호 재설정" }
+  - { id: d, text: "Content explorer" }
+explanation:
+  correct: "PIM은 권한 있는 역할을 필요한 시점에, 시간이 제한되고 승인을 거쳐 활성화하도록 합니다."
+  wrong:
+    b: "검토는 액세스를 주기적으로 확인할 뿐, 필요한 시점에 활성화하는 기능은 없습니다."
+    c: "관련이 없습니다."
+    d: "Purview 도구입니다."

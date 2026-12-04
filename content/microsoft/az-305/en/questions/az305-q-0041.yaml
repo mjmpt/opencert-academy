@@ -1,0 +1,31 @@
+id: az305-q-0041
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Containerized microservices need scale to zero, HTTP and queue-based scaling and revisions, without managing Kubernetes."
+question: "Which service fits?"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+answer: [b]
+explanation:
+  correct: "Container Apps provides serverless containers with KEDA scaling, scale to zero and revisions."
+  wrong:
+    a: "Requires cluster operations."
+    c: "No scale rules or revisions."
+    d: "Batch jobs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/container-apps/overview
+    title: "Azure Container Apps overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["container apps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

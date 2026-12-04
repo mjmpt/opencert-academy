@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: fr
+scenario: "Cinq personnes disposent de droits Administrateur général permanents. La sécurité veut qu'elles n'activent ce rôle que lorsque c'est nécessaire, avec une approbation et une durée limitée."
+question: "Quelle fonctionnalité convient ?"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "Les revues d'accès seules" }
+  - { id: c, text: "La réinitialisation libre-service du mot de passe" }
+  - { id: d, text: "Explorateur de contenu" }
+explanation:
+  correct: "PIM fournit une activation juste à temps, limitée dans le temps et soumise à approbation, pour les rôles privilégiés."
+  wrong:
+    b: "Les revues vérifient les accès périodiquement ; elles n'assurent pas d'activation juste à temps."
+    c: "Sans rapport avec le besoin."
+    d: "Un outil de Purview."

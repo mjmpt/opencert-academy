@@ -1,0 +1,16 @@
+id: ccna-q-0031
+exam: ccna-v2
+lang: ja
+scenario: "エンジニアが、リンクローカルのネクストホップを使う IPv6 のスタティックルートを設定しました: ipv6 route ::/0 fe80::1。このルートは動きません。"
+question: "何が足りていませんか。"
+options:
+  - { id: a, text: "ネクストホップの /64 プレフィックス長" }
+  - { id: b, text: "ループバックでの ipv6 enable" }
+  - { id: c, text: "管理距離" }
+  - { id: d, text: "出力インターフェイス。たとえば ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1" }
+explanation:
+  correct: "リンクローカルアドレスはリンクごとにしか一意ではないため、ルートには出力インターフェイスを指定しなければなりません。"
+  wrong:
+    a: "ネクストホップにはプレフィックス長がありません。"
+    b: "必要ありません。"
+    c: "必要ありません。"

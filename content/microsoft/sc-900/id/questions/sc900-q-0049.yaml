@@ -1,0 +1,16 @@
+id: sc900-q-0049
+exam: sc-900
+lang: id
+scenario: "Perusahaan menggunakan layanan email SaaS."
+question: "Tanggung jawab manakah yang selalu ada pada pelanggan?"
+options:
+  - { id: a, text: "Keamanan pusat data fisik" }
+  - { id: b, text: "Akun, identitas, dan data yang disimpan dalam layanan" }
+  - { id: c, text: "Melakukan penambalan (patching) pada server email" }
+  - { id: d, text: "Kontrol jaringan di pusat data penyedia" }
+explanation:
+  correct: "Pelanggan selalu memiliki informasi, perangkat, dan identitas."
+  wrong:
+    a: "Tanggung jawab penyedia."
+    c: "Tanggung jawab penyedia dalam SaaS."
+    d: "Tanggung jawab penyedia."

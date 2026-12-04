@@ -1,0 +1,16 @@
+id: cissp-q-0111
+exam: isc2-cissp
+lang: de
+scenario: "Kameras überwachen den Eingang, aber niemand sieht sich die Bilder an, und Aufzeichnungen werden nach 48 Stunden gelöscht."
+question: "Was leisten Kameras in dieser Konstellation?"
+options:
+  - { id: a, text: "Abschreckung und nachträgliche Erkennung, aber keine Prävention" }
+  - { id: b, text: "Verhinderung des Zutritts" }
+  - { id: c, text: "Authentifizierung von Besuchern" }
+  - { id: d, text: "Brandbekämpfung" }
+explanation:
+  correct: "Videoüberwachung schreckt ab und unterstützt Erkennung und Aufklärung; Aufbewahrungsdauer und Überwachung bestimmen ihren Nutzen."
+  wrong:
+    b: "Kameras halten niemanden physisch vom Zutritt ab."
+    c: "Sie authentifizieren nicht."
+    d: "Steht in keinem Zusammenhang."

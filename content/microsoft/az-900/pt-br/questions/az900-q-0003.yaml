@@ -1,0 +1,22 @@
+id: az900-q-0003
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma startup precisa de servidores para o lançamento de um produto, mas tem pouco
+  caixa. O responsável financeiro não quer uma grande compra de hardware que fique
+  parada se o lançamento der errado.
+question: >
+  Qual característica da nuvem resolve a preocupação do responsável financeiro?
+options:
+  - { id: a, text: "O modelo baseado em consumo, que transforma gasto de capital antecipado em gasto operacional" }
+  - { id: b, text: "Pares de regiões, que reduzem pela metade o custo de um segundo datacenter" }
+  - { id: c, text: "Capacidade reservada comprada com três anos de antecedência" }
+  - { id: d, text: "Uma nuvem privada montada no escritório da startup" }
+explanation:
+  correct: >
+    No modelo baseado em consumo, você paga pelos recursos que usa, sem compra
+    antecipada de hardware. O gasto vira despesa operacional, que cai quando o uso cai.
+  wrong:
+    b: "Pares de regiões tratam de resiliência e da ordem das atualizações, não de evitar uma compra de hardware."
+    c: "Um compromisso de três anos é exatamente o tipo de obrigação antecipada que o responsável financeiro quer evitar."
+    d: "Uma nuvem privada no local exige a compra de hardware que a startup não pode pagar."

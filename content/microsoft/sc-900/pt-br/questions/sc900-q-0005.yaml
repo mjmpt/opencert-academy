@@ -1,0 +1,16 @@
+id: sc900-q-0005
+exam: sc-900
+lang: pt-br
+scenario: "Funcionários de uma empresa parceira entram no seu site do SharePoint com as contas da própria empresa, sem credenciais novas fornecidas por você."
+question: "Qual conceito torna isso possível?"
+options:
+  - { id: a, text: "Sincronização de diretório" }
+  - { id: b, text: "Sincronização de hash de senha" }
+  - { id: c, text: "Federação" }
+  - { id: d, text: "Hash" }
+explanation:
+  correct: "A federação estabelece confiança entre provedores de identidade, para que os usuários se autentiquem no seu provedor de origem."
+  wrong:
+    a: "A sincronização copia contas; aqui nenhuma é copiada."
+    b: "Serve para as suas próprias contas locais."
+    d: "Não é um mecanismo de acesso."

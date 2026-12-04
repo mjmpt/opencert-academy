@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: ko
+scenario: "컴플라이언스 분석가가 지난주에 USB 드라이브로 복사된 레이블 파일을 확인하려고 합니다."
+question: "어떤 도구가 이를 보여 줍니까?"
+options:
+  - { id: a, text: "콘텐츠 탐색기" }
+  - { id: b, text: "활동 탐색기" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Azure Firewall 로그" }
+explanation:
+  correct: "활동 탐색기는 이동식 미디어로 복사하는 것처럼, 레이블이 붙은 민감한 콘텐츠에 대해 수행된 작업을 보여 줍니다."
+  wrong:
+    a: "민감하거나 레이블이 붙은 항목이 저장된 위치를 보여 줍니다."
+    c: "Microsoft의 문서를 제공하는 포털입니다."
+    d: "네트워크 트래픽을 보여 줍니다."

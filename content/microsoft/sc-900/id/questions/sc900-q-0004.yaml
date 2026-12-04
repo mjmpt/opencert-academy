@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: id
+scenario: "Sebuah regulasi mewajibkan data pribadi yang dikumpulkan di suatu negara tunduk pada hukum negara tersebut, di mana pun data itu diproses."
+question: "Konsep manakah yang menggambarkan hal ini?"
+options:
+  - { id: a, text: "Residensi data" }
+  - { id: b, text: "Kedaulatan data" }
+  - { id: c, text: "Klasifikasi data" }
+  - { id: d, text: "Pertahanan berlapis" }
+explanation:
+  correct: "Kedaulatan data berarti data tunduk pada hukum negara tempat data tersebut dikumpulkan atau disimpan."
+  wrong:
+    a: "Residensi adalah tempat data disimpan secara fisik."
+    c: "Hal itu memberi label data berdasarkan tingkat sensitivitasnya."
+    d: "Pendekatan keamanan berlapis."

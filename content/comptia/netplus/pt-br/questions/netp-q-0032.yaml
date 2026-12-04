@@ -1,0 +1,16 @@
+id: netp-q-0032
+exam: netplus
+lang: pt-br
+scenario: "Uma rede interna precisa de endereços IPv4 privados que não são roteados na internet."
+question: "Qual faixa é privada?"
+options:
+  - { id: a, text: "172.32.0.0/16" }
+  - { id: b, text: "10.0.0.0/8" }
+  - { id: c, text: "100.100.0.0/16" }
+  - { id: d, text: "8.8.8.0/24" }
+explanation:
+  correct: "As faixas privadas da RFC 1918 são 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."
+  wrong:
+    a: "Fora de 172.16.0.0/12."
+    c: "O espaço de endereços compartilhado 100.64.0.0/10 é para operadoras."
+    d: "Pública."

@@ -1,0 +1,16 @@
+id: ace-q-0045
+exam: gcp-ace
+lang: es
+scenario: "Un proyecto nuevo debe usar la API de Cloud Run, que todavía no está disponible en él."
+question: "¿Qué se necesita primero?"
+options:
+  - { id: a, text: "Crear una cuenta de facturación nueva" }
+  - { id: b, text: "Crear una red VPC" }
+  - { id: c, text: "Conceder el rol de Propietario a todos los desarrolladores" }
+  - { id: d, text: "Habilitar la API en el proyecto" }
+explanation:
+  correct: "Las API deben habilitarse por proyecto antes de poder usarlas."
+  wrong:
+    a: "No es necesario para habilitar una API."
+    b: "No tiene relación con el problema."
+    c: "Es demasiado amplio."

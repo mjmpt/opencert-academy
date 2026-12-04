@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: de
+scenario: "Eine Compliance-Managerin möchte Datenschutzanforderungen verfolgen, Aktionen Verantwortlichen zuweisen und den Fortschritt als Bewertung sehen."
+question: "Welches Tool passt?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Manager verwendet Bewertungen, Verbesserungsaktionen und eine Compliance-Bewertung."
+  wrong:
+    a: "Geräteschwachstellen."
+    b: "Firewall-Richtlinien."
+    d: "Identitätsrisiko."

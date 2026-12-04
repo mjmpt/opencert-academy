@@ -1,0 +1,16 @@
+id: cissp-q-0064
+exam: isc2-cissp
+lang: zh-hans
+scenario: "财务系统上的每一项用户操作，都必须能够追溯到某一个具体的人。"
+question: "问责制需要满足什么条件？"
+options:
+  - { id: a, text: "共享的管理员账户" }
+  - { id: b, text: "匿名登录" }
+  - { id: c, text: "仅延长密码长度" }
+  - { id: d, text: "唯一身份加审计日志" }
+explanation:
+  correct: "问责需要唯一的身份标识，以及记录操作的日志。"
+  wrong:
+    a: "共享账户会妨碍将操作归属到个人。"
+    b: "与问责制背道而驰。"
+    c: "密码强度无法实现操作归属。"

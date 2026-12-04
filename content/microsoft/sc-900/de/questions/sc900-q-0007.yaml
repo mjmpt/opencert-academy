@@ -1,0 +1,16 @@
+id: sc900-q-0007
+exam: sc-900
+lang: de
+scenario: "Eine Azure-Web-App muss Geheimnisse aus Key Vault lesen, ohne Anmeldedaten im Code oder in der Konfiguration zu speichern."
+question: "Welche Identität sollte sie verwenden?"
+options:
+  - { id: a, text: "Eine verwaltete Identität" }
+  - { id: b, text: "Einen Gastbenutzer" }
+  - { id: c, text: "Ein gemeinsames Administratorkonto" }
+  - { id: d, text: "Eine Geräteidentität" }
+explanation:
+  correct: "Verwaltete Identitäten sind von Azure verwaltete Workload-Identitäten; die App erhält Token, ohne Geheimnisse zu speichern."
+  wrong:
+    b: "Für externe Personen."
+    c: "Unsicher und nicht für Apps gedacht."
+    d: "Für Geräte."

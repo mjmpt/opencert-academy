@@ -1,0 +1,16 @@
+id: sc900-q-0005
+exam: sc-900
+lang: zh-hans
+scenario: "合作伙伴公司的员工使用其自己公司的账户登录您的 SharePoint 网站，而无需您提供新凭证。"
+question: "哪个概念使这成为可能？"
+options:
+  - { id: a, text: "目录同步" }
+  - { id: b, text: "密码哈希同步" }
+  - { id: c, text: "联合身份验证（Federation）" }
+  - { id: d, text: "哈希" }
+explanation:
+  correct: "联合身份验证在身份提供商之间建立信任，使用户可以通过其主提供商进行身份验证。"
+  wrong:
+    a: "同步会复制账户，而这里并未复制任何账户。"
+    b: "这用于您自己的本地账户。"
+    d: "这不是一种访问机制。"

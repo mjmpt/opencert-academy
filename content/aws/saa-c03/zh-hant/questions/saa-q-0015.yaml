@@ -1,0 +1,16 @@
+id: saa-q-0015
+exam: saa-c03
+lang: zh-hant
+scenario: "當訂單建立時，庫存服務、出貨服務與分析服務都必須接收該事件並獨立進行處理。"
+question: "哪一種模式最合適？"
+options:
+  - { id: a, text: "由所有三個服務共同讀取單一 SQS 佇列" }
+  - { id: b, text: "依序呼叫各服務的 Step Functions 工作流程" }
+  - { id: c, text: "將 SNS 主題扇出（fan out）至每個服務各自的 SQS 佇列" }
+  - { id: d, text: "從訂單服務直接向每個服務發送 HTTP 呼叫" }
+explanation:
+  correct: "SNS 扇出至 SQS 佇列會將複本傳遞給每個服務，且每個佇列各自緩衝自己的工作。"
+  wrong:
+    a: "每則訊息只會被其中一個消費者處理。"
+    b: "這會將它們耦合在同一個流程中；任何失敗都會阻擋其他服務。"
+    d: "緊密耦合。"

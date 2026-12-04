@@ -1,0 +1,16 @@
+id: aplus-q-0031
+exam: aplus
+lang: de
+scenario: "Ein ländlicher Standort verfügt über eine geostationäre Satellitenverbindung mit 100 Mbit/s, aber Videoanrufe weisen starke Verzögerungen auf."
+question: "Was ist die Hauptursache?"
+options:
+  - { id: a, text: "Hohe Latenz geostationärer Satellitenverbindungen" }
+  - { id: b, text: "Zu geringe Download-Bandbreite" }
+  - { id: c, text: "Falscher DNS-Server" }
+  - { id: d, text: "WLAN-Kanalüberlappung" }
+explanation:
+  correct: "GEO-Satelliten-Laufzeiten betragen etwa 600 ms, was den Echtzeitverkehr beeinträchtigt."
+  wrong:
+    b: "100 Mbit/s sind völlig ausreichend."
+    c: "Würde Namensauflösungen betreffen."
+    d: "Hier nicht die Hauptursache."

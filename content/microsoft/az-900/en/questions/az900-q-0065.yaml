@@ -1,0 +1,31 @@
+id: az900-q-0065
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company moves its HR app from Azure VMs to a SaaS HR product."
+question: "Under the shared responsibility model, which responsibility always stays with the company?"
+options:
+  - { id: a, text: "Patching the operating system" }
+  - { id: b, text: "Physical security of the datacenter" }
+  - { id: c, text: "Maintaining the application code" }
+  - { id: d, text: "The data, devices, accounts and identities it uses" }
+answer: [d]
+explanation:
+  correct: "Information and data, devices, accounts and identities stay with the customer in every model."
+  wrong:
+    a: "The SaaS provider runs the OS."
+    b: "Always the provider's job."
+    c: "The SaaS provider maintains it."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Shared responsibility in the cloud (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["shared responsibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

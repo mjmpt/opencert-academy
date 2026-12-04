@@ -1,0 +1,16 @@
+id: aif-q-0047
+exam: aif-c01
+lang: es
+scenario: "Un equipo de ciencia de datos reentrena los modelos a mano desde cuadernos. Nadie sabe decir qué versión del modelo está en producción ni puede reproducir la ejecución de entrenamiento del trimestre pasado."
+question: "¿Qué combinación resuelve esto?"
+options:
+  - { id: a, text: "Amazon Polly y Amazon Lex" }
+  - { id: b, text: "SageMaker Pipelines para automatizar el entrenamiento y SageMaker Model Registry para versionar y aprobar los modelos" }
+  - { id: c, text: "Amazon Macie y AWS PrivateLink" }
+  - { id: d, text: "Rendimiento aprovisionado en Amazon Bedrock" }
+explanation:
+  correct: "MLOps exige flujos repetibles y modelos versionados y aprobados; SageMaker Pipelines automatiza el flujo de trabajo y Model Registry registra las versiones y las aprobaciones."
+  wrong:
+    a: "Estos servicios construyen interfaces de voz y de chat, no flujos de trabajo de ML."
+    c: "Estos servicios protegen los datos y el acceso a la red, no el control de versiones de modelos."
+    d: "El rendimiento aprovisionado compra capacidad de modelo; no versiona modelos."

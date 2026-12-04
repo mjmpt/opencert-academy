@@ -1,0 +1,16 @@
+id: aplus-q-0113
+exam: aplus
+lang: de
+scenario: "Das Startlaufwerk eines Firmen-Mac muss verschlüsselt werden, wobei der Wiederherstellungsschlüssel bei der IT hinterlegt sein muss."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Gatekeeper" }
+  - { id: b, text: "Schlüsselbund (Keychain)" }
+  - { id: c, text: "FileVault mit Hinterlegung des Wiederherstellungsschlüssels in MDM" }
+  - { id: d, text: "Mission Control" }
+explanation:
+  correct: "FileVault verschlüsselt die Festplatte; MDM kann den Schlüssel sicher hinterlegen (Escrow)."
+  wrong:
+    a: "Überprüfung von App-Signaturen."
+    b: "Passwortspeicher."
+    d: "Fensterverwaltung."

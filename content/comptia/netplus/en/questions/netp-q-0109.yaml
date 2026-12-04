@@ -1,0 +1,31 @@
+id: netp-q-0109
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Wi-Fi users far from the access point get low data rates while others are fine."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Weak signal and low SNR at that distance" }
+  - { id: b, text: "Wrong DNS server" }
+  - { id: c, text: "An expired certificate" }
+  - { id: d, text: "A routing loop" }
+answer: [a]
+explanation:
+  correct: "Data rates drop as signal weakens; add or move APs."
+  wrong:
+    b: "Would affect everyone."
+    c: "Different error."
+    d: "Would affect everyone."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi
+    title: "Discover Wi-Fi (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

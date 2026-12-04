@@ -1,0 +1,16 @@
+id: sc200-q-0042
+exam: sc-200
+lang: fr
+scenario: "Pendant une session de réponse en direct, un analyste doit exécuter un script PowerShell approuvé pour collecter les détails d'un fichier suspect."
+question: "Que faut-il faire ?"
+options:
+  - { id: a, text: "Téléverser le script dans la bibliothèque de réponse en direct et l'exécuter avec la commande run ; les scripts non signés nécessitent le paramètre avancé qui les autorise" }
+  - { id: b, text: "Envoyer le script par e-mail à l'utilisateur" }
+  - { id: c, text: "L'exécuter depuis un classeur Sentinel" }
+  - { id: d, text: "Utiliser une règle ASR" }
+explanation:
+  correct: "La réponse en direct exécute les scripts depuis la bibliothèque ; l'exécution de scripts non signés doit être activée dans les fonctionnalités avancées."
+  wrong:
+    b: "Ce n'est pas une méthode de réponse en direct."
+    c: "Les classeurs ne peuvent pas exécuter de scripts sur les appareils."
+    d: "Les règles ASR n'exécutent pas de scripts."

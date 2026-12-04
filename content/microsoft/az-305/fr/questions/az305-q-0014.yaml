@@ -1,0 +1,16 @@
+id: az305-q-0014
+exam: az-305
+lang: fr
+scenario: "Des invités venant de partenaires gardent l'accès bien après la fin des projets."
+question: "Quelle fonctionnalité de gouvernance des identités devez-vous recommander ?"
+options:
+  - { id: a, text: "Stratégies de localisation de l'accès conditionnel" }
+  - { id: b, text: "Protection des mots de passe" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Revues d'accès (et gestion des droits avec des access packages à expiration)" }
+explanation:
+  correct: "Les revues d'accès permettent aux propriétaires de confirmer ou de retirer l'accès régulièrement ; les access packages peuvent accorder un accès limité dans le temps."
+  wrong:
+    a: "Contrôle la connexion, pas le cycle de vie de l'accès."
+    b: "Sans rapport."
+    c: "Gouverne les ressources, pas les identités."

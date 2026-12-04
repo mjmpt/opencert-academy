@@ -1,0 +1,31 @@
+id: cc-q-0016
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A business impact analysis says the online booking system may lose at most 15 minutes of data."
+question: "Which value does this describe?"
+options:
+  - { id: a, text: "Recovery time objective" }
+  - { id: b, text: "Recovery point objective" }
+  - { id: c, text: "Maximum tolerable downtime" }
+  - { id: d, text: "Mean time between failures" }
+answer: [b]
+explanation:
+  correct: "RPO is the maximum acceptable data loss measured in time. It drives how often data is backed up or replicated."
+  wrong:
+    a: "RTO is about downtime, not data loss."
+    c: "That is about how long the business can survive without the function."
+    d: "MTBF is a reliability measure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-22
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aplus-q-0002
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician must add memory to a business laptop. The service manual shows one free slot."
+question: "Which module form factor is required?"
+options:
+  - { id: a, text: "DIMM" }
+  - { id: b, text: "M.2 2280" }
+  - { id: c, text: "mSATA" }
+  - { id: d, text: "SODIMM matching the installed DDR generation" }
+answer: [d]
+explanation:
+  correct: "Laptops use small outline DIMMs; the DDR generation must match the slot."
+  wrong:
+    a: "Desktop form factor."
+    b: "Storage form factor."
+    c: "Old SSD form factor."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements
+    title: "Windows 11 requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows 11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

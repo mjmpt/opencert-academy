@@ -1,0 +1,16 @@
+id: az305-q-0029
+exam: az-305
+lang: zh-hans
+scenario: "工程师需要在数秒内通过临时时间序列查询，探索数十亿行遥测数据。"
+question: "哪项分析服务最适合？"
+options:
+  - { id: a, text: "Azure SQL Database 基本层" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "配合 KQL 使用的 Azure Data Explorer（或 Fabric 中的实时分析引擎）" }
+explanation:
+  correct: "Azure Data Explorer 专为在大型日志和遥测数据集上快速执行临时查询而设计。"
+  wrong:
+    a: "不适用于这种数据量。"
+    b: "它不是分析引擎。"
+    c: "用于消息传递。"

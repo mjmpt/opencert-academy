@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: zh-hans
+scenario: "一个 Web 层必须在 CPU 使用率高时增加实例，在负载下降时移除实例，并替换任何未能通过运行状况检查的实例。"
+question: "哪项服务提供此功能？"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Auto Scaling 组会维护设定数量的健康实例，并根据策略对它们进行扩缩。"
+  wrong:
+    a: "ELB 用于分发流量，不会添加或替换实例。"
+    b: "Lambda 运行函数，而不是管理 EC2 实例集群。"
+    c: "Lightsail 提供简单的固定套餐。"

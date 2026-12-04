@@ -1,0 +1,16 @@
+id: aif-q-0044
+exam: aif-c01
+lang: fr
+scenario: "Un assureur reçoit des formulaires de sinistre numérisés contenant des champs imprimés et manuscrits ainsi que des tableaux, et souhaite enregistrer les valeurs des champs dans une base de données."
+question: "Quel service AWS convient ?"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract extrait le texte imprimé et manuscrit, les formulaires et les tableaux à partir de documents numérisés."
+  wrong:
+    a: "Rekognition analyse les images et les vidéos pour détecter des objets, des visages et des scènes, et non des champs de formulaire."
+    b: "Comprehend analyse du texte déjà existant ; il ne lit pas les documents numérisés."
+    c: "Polly convertit du texte en parole."

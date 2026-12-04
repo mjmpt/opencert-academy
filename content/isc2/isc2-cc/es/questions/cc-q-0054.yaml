@@ -1,0 +1,16 @@
+id: cc-q-0054
+exam: isc2-cc
+lang: es
+scenario: "Un atacante cambia el número de cuenta de una factura almacenada en una carpeta compartida."
+question: "¿Qué objetivo de seguridad se rompió?"
+options:
+  - { id: a, text: "Confidencialidad" }
+  - { id: b, text: "Integridad" }
+  - { id: c, text: "Disponibilidad" }
+  - { id: d, text: "Privacidad" }
+explanation:
+  correct: "La modificación no autorizada rompe la integridad."
+  wrong:
+    a: "No se divulgó nada."
+    c: "El archivo sigue siendo utilizable."
+    d: "No es un asunto del tratamiento de datos personales."

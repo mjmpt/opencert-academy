@@ -1,0 +1,16 @@
+id: saa-q-0063
+exam: saa-c03
+lang: zh-hans
+scenario: "一个 Auto Scaling 组需要将平均 CPU 利用率保持在 50% 左右。"
+question: "哪种扩缩策略最合适？"
+options:
+  - { id: a, text: "计划扩缩（Scheduled scaling）" }
+  - { id: b, text: "目标跟踪扩缩（Target tracking scaling）" }
+  - { id: c, text: "手动扩缩（Manual scaling）" }
+  - { id: d, text: "仅使用不带告警的步进扩缩" }
+explanation:
+  correct: "目标跟踪扩缩会自动调整容量，将指标维持在目标值附近。"
+  wrong:
+    a: "基于时间调度。"
+    c: "非自动执行。"
+    d: "需要配合告警。"

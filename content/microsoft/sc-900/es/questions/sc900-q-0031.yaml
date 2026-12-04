@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: es
+scenario: "TI descubre que el personal usa decenas de aplicaciones en la nube no aprobadas y quiere verlas, evaluar su riesgo y controlar las sesiones."
+question: "¿Qué producto encaja?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps es un cloud access security broker que descubre el shadow IT, evalúa el riesgo y controla las sesiones."
+  wrong:
+    b: "Protege dispositivos."
+    c: "Ataques de red."
+    d: "Seguimiento del cumplimiento."

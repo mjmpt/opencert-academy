@@ -1,0 +1,16 @@
+id: saa-q-0002
+exam: saa-c03
+lang: ko
+scenario: "한 회사가 AWS Organizations를 사용하고 있습니다. 보안 팀은 계정 관리자를 포함해 모든 멤버 계정의 누구도 CloudTrail 로깅을 중지할 수 없도록 보장하려 합니다."
+question: "아키텍트는 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "각 관리자에게 연결된 IAM 정책" }
+  - { id: b, text: "모든 역할에 대한 권한 경계" }
+  - { id: c, text: "조직 단위(OU)에 연결되어 cloudtrail:StopLogging을 거부하는 서비스 제어 정책(SCP)" }
+  - { id: d, text: "중지된 추적에 대해 알림을 보내는 AWS Config 규칙" }
+explanation:
+  correct: "SCP는 조직 내 계정의 최대 권한을 설정하며 명시적 거부는 해당 계정의 모든 보안 주체에 적용됩니다."
+  wrong:
+    a: "관리자가 해당 정책을 변경하거나 제거할 수 있습니다."
+    b: "권한 경계는 자격 증명별로 적용되므로 누락되기 쉽습니다."
+    d: "탐지는 하지만 차단하지는 못합니다."

@@ -1,0 +1,16 @@
+id: dva-q-0021
+exam: dva-c02
+lang: ja
+scenario: "読み取りが多いDynamoDBの商品テーブルで、コードの変更を最小限にしてマイクロ秒単位の読み取りレイテンシが必要です。"
+question: "どの選択肢が最も適していますか。"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "独自のキャッシュ層を備えたElastiCache" }
+  - { id: c, text: "グローバルテーブル" }
+  - { id: d, text: "強い整合性の読み取り" }
+explanation:
+  correct: "DAXはDynamoDB向けのインメモリキャッシュで、DynamoDB互換のクライアントを使うため、コードの変更は小さくて済みます。"
+  wrong:
+    b: "動作はしますが、DynamoDBの読み取りでは、DAXより多くのコードが必要です。"
+    c: "リージョンをまたいでレプリケーションしますが、マイクロ秒の読み取りは実現しません。"
+    d: "結果整合性の読み取りより遅く、コストも高くなります。"

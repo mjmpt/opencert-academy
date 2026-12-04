@@ -1,0 +1,16 @@
+id: aplus-q-0151
+exam: aplus
+lang: de
+scenario: "Kollegen erhalten Rechnungs-E-Mails von einem Benutzerkonto, die diese gar nicht verschickt hat. Eine Postfachregel leitet alle E-Mails extern weiter."
+question: "Was ist passiert?"
+options:
+  - { id: a, text: "Ein Drucker-Treiberproblem" }
+  - { id: b, text: "Ein DNS-Ausfall" }
+  - { id: c, text: "Das Benutzerkonto ist kompromittiert" }
+  - { id: d, text: "Eine volle Festplatte" }
+explanation:
+  correct: "Unerwartete gesendete E-Mails und Weiterleitungsregeln deuten auf eine Kompromittierung des Kontos hin."
+  wrong:
+    a: "Unzusammenhängend."
+    b: "Unzusammenhängend."
+    d: "Unzusammenhängend."

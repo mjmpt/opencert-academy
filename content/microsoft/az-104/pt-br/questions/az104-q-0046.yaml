@@ -1,0 +1,16 @@
+id: az104-q-0046
+exam: az-104
+lang: pt-br
+scenario: "A equipe não quer notificações de alerta durante uma janela de manutenção planejada, em um domingo, sem editar cada regra de alerta."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Excluir os grupos de ação" }
+  - { id: b, text: "Desabilitar as configurações de diagnóstico" }
+  - { id: c, text: "Uma regra de processamento de alertas que suprima as notificações durante a janela" }
+  - { id: d, text: "Um bloqueio de recurso" }
+explanation:
+  correct: "As regras de processamento de alertas podem suprimir ações de alertas disparados para um escopo e uma programação."
+  wrong:
+    a: "Remove as notificações de forma permanente."
+    b: "Interrompe a coleta de dados."
+    d: "Não tem relação com alertas."

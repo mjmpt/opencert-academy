@@ -1,0 +1,16 @@
+id: netp-q-0045
+exam: netplus
+lang: ja
+scenario: "IP 電話機と PC が 1 つの壁面ポートを共有しており、それぞれのトラフィックを異なる VLAN に分ける必要があります。"
+question: "スイッチポートには何を設定する必要がありますか。"
+options:
+  - { id: a, text: "PC 向けのトランク" }
+  - { id: b, text: "ポートミラーリング" }
+  - { id: c, text: "データ用のアクセス VLAN と電話機用の音声 VLAN" }
+  - { id: d, text: "リンクアグリゲーション" }
+explanation:
+  correct: "音声 VLAN を使用すると、電話機は音声トラフィックにタグを付け、PC はタグなしのアクセス VLAN を使用できます。"
+  wrong:
+    a: "通常、PC はトランクを使用しません。"
+    b: "トラフィックを複製する機能です。"
+    d: "リンクを束ねる機能です。"

@@ -1,0 +1,16 @@
+id: az900-q-0118
+exam: az-900
+lang: it
+scenario: "Un amministratore necessita di un account di archiviazione generale per BLOB, file, code e tabelle con tutte le opzioni di ridondanza."
+question: "Quale tipo di account è consigliato?"
+options:
+  - { id: a, text: "Standard per utilizzi generici di tipo v2" }
+  - { id: b, text: "Page blobs Premium" }
+  - { id: c, text: "Condivisioni di file Premium" }
+  - { id: d, text: "Block blobs Premium" }
+explanation:
+  correct: "Gli account per utilizzi generici v2 standard supportano tutti i servizi di archiviazione principali e rappresentano la scelta consueta."
+  wrong:
+    b: "Solo page blobs."
+    c: "Solo file."
+    d: "Solo block blobs."

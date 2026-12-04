@@ -1,0 +1,16 @@
+id: az900-q-0127
+exam: az-900
+lang: zh-hant
+scenario: "某個遷移至 Azure 虛擬機器的舊應用程式需要網域加入、LDAP 和 Kerberos，但團隊不想執行網域控制站。"
+question: "他們應該使用下列哪一項？"
+options:
+  - { id: a, text: "條件式存取 (Conditional Access)" }
+  - { id: b, text: "Entra B2B" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure RBAC" }
+explanation:
+  correct: "Entra Domain Services 提供具備傳統 AD 功能的受管理網域。"
+  wrong:
+    a: "用於登入原則。"
+    b: "用於外部使用者。"
+    d: "用於資源權限。"

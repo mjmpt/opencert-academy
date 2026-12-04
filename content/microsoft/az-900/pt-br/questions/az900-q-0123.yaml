@@ -1,0 +1,16 @@
+id: az900-q-0123
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa precisa levar 70 TB para o Azure a partir de um local com um link de internet lento."
+question: "Qual é a melhor opção?"
+options:
+  - { id: a, text: "AzCopy pelo link existente" }
+  - { id: b, text: "Envios pelo Storage Explorer" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "O Data Box envia um dispositivo físico para mover grandes volumes de dados offline."
+  wrong:
+    a: "Semanas ou mais."
+    b: "Mesmo link, mais lento."
+    c: "Continua usando a rede."

@@ -1,0 +1,16 @@
+id: ccsp-q-0117
+exam: isc2-ccsp
+lang: de
+scenario: "Mehrere Microservices stellen APIs für mobile Clients bereit. Jedes Team setzt Authentifizierung und Rate Limits unterschiedlich um."
+question: "Welche Komponente zentralisiert diese Kontrollen?"
+options:
+  - { id: a, text: "Ein DNS-Server" }
+  - { id: b, text: "Eine Nachrichtenwarteschlange" }
+  - { id: c, text: "Ein Objektspeicher" }
+  - { id: d, text: "Ein API Gateway" }
+explanation:
+  correct: "API Gateways setzen Authentifizierung, Drosselung und Protokollierung einheitlich vor den Diensten durch."
+  wrong:
+    a: "Löst Namen auf."
+    b: "Überträgt Nachrichten zwischen Diensten."
+    c: "Speichert Daten."

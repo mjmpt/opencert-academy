@@ -1,0 +1,31 @@
+id: aplus-q-0067
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PC powers on, fans spin, the screen is black and the board's DRAM LED stays lit."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "The monitor cable" }
+  - { id: b, text: "The hard drive" }
+  - { id: c, text: "Reseat the memory and test one module at a time" }
+  - { id: d, text: "Reinstall Windows" }
+answer: [c]
+explanation:
+  correct: "Diagnostic LEDs show the failing POST stage."
+  wrong:
+    a: "The LED points to memory."
+    b: "POST has not passed memory."
+    d: "The PC does not POST."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2
+    title: "Bug check code reference (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["bug check"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

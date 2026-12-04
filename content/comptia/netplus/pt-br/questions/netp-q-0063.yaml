@@ -1,0 +1,16 @@
+id: netp-q-0063
+exam: netplus
+lang: pt-br
+scenario: "Uma equipe precisa ler os contadores das interfaces dos switches com segurança, com autenticação e criptografia."
+question: "Qual versão do protocolo deve ser usada?"
+options:
+  - { id: a, text: "SNMPv1" }
+  - { id: b, text: "SNMPv2c" }
+  - { id: c, text: "SNMPv3" }
+  - { id: d, text: "Telnet" }
+explanation:
+  correct: "O SNMPv3 acrescenta autenticação e criptografia pelo modelo de segurança baseado em usuários."
+  wrong:
+    a: "Community strings em texto puro."
+    b: "Community strings em texto puro."
+    d: "Não é um protocolo de monitoramento e é inseguro."

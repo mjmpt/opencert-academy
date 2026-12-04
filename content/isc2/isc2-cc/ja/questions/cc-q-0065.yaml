@@ -1,0 +1,16 @@
+id: cc-q-0065
+exam: isc2-cc
+lang: ja
+scenario: "ある組織が、統治 (Govern)、特定 (Identify)、防御 (Protect)、検知 (Detect)、対応 (Respond)、復旧 (Recover) の下で成果を体系化する任意の枠組みを求めています。"
+question: "何を使用すべきですか。"
+options:
+  - { id: a, text: "規制" }
+  - { id: b, text: "NIST Cybersecurity Framework" }
+  - { id: c, text: "手順書" }
+  - { id: d, text: "アクセス制御リスト" }
+explanation:
+  correct: "NIST CSFは、サイバーセキュリティの成果を6つの機能に体系化しています。"
+  wrong:
+    a: "規制は強制力のある法律です。"
+    c: "手順書は作業の具体的な手順です。"
+    d: "アクセス制御リストはオブジェクトに対する権限です。"

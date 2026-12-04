@@ -1,0 +1,16 @@
+id: cc-q-0093
+exam: isc2-cc
+lang: es
+scenario: "Una sola persona puede crear un proveedor, registrar facturas y aprobar pagos."
+question: "¿Qué principio falta?"
+options:
+  - { id: a, text: "Separación de funciones" }
+  - { id: b, text: "Necesidad de conocer" }
+  - { id: c, text: "Defensa en profundidad" }
+  - { id: d, text: "Minimización de datos" }
+explanation:
+  correct: "La separación de funciones divide las tareas críticas para que el fraude requiera colusión."
+  wrong:
+    b: "Trata sobre el acceso a la información."
+    c: "Trata sobre controles en capas."
+    d: "Es un principio de privacidad."

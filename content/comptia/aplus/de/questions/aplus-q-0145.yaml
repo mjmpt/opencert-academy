@@ -1,0 +1,16 @@
+id: aplus-q-0145
+exam: aplus
+lang: de
+scenario: "Ein Browser zeigt eine Zertifikatswarnung auf der Anmeldeseite der Gehaltsabrechnung an."
+question: "Was sollten Sie tun?"
+options:
+  - { id: a, text: "Weiterklicken, um fortzufahren" }
+  - { id: b, text: "Den Cache leeren und fortfahren" }
+  - { id: c, text: "HTTPS deaktivieren" }
+  - { id: d, text: "Abbrechen und dies melden; die URL und das Systemdatum überprüfen" }
+explanation:
+  correct: "Zertifikatswarnungen auf Anmeldeseiten können auf Abfangen des Datenverkehrs oder Phishing hinweisen."
+  wrong:
+    a: "Risiko von Anmeldedatendiebstahl."
+    b: "Behebt das Vertrauensproblem nicht."
+    c: "Nicht möglich oder sicher."

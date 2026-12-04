@@ -1,0 +1,16 @@
+id: az900-q-0156
+exam: az-900
+lang: ar
+scenario: "يعتقد مدير أن Azure Arc ستقوم بنقل مجموعات Kubernetes الخاصة بـ AWS إلى داخل Azure."
+question: "ما هو الصحيح؟"
+options:
+  - { id: a, text: "تقوم Arc بترحيل المجموعات إلى AKS" }
+  - { id: b, text: "تعمل Arc محلياً فقط" }
+  - { id: c, text: "تدير Arc المجموعات في أماكن تشغيلها باستخدام أدوات Azure" }
+  - { id: d, text: "تدعم Arc خوادم Windows فقط" }
+explanation:
+  correct: "تقوم Arc بتمديد إدارة Azure لتشمل الموارد في السحب الأخرى وعلى الأجهزة المحلية دون نقلها."
+  wrong:
+    a: "لا تقوم بالترحيل."
+    b: "وهي تغطي السحب الأخرى أيضاً."
+    d: "وهي تدعم Linux وKubernetes أيضاً."

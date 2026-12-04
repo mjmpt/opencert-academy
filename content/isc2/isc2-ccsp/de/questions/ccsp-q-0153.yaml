@@ -1,0 +1,16 @@
+id: ccsp-q-0153
+exam: isc2-ccsp
+lang: de
+scenario: "Ein kleiner SaaS-Anbieter betreibt einen kritischen Geschäftsprozess für ein Unternehmen. Der Vorstand befürchtet, der Anbieter könnte insolvent werden."
+question: "Welche Vertrags- und Anbietermanagementmaßnahmen helfen am meisten?"
+options:
+  - { id: a, text: "Ein längerer Vertrag" }
+  - { id: b, text: "Vorauszahlung für drei Jahre" }
+  - { id: c, text: "Streichen von Exit-Klauseln" }
+  - { id: d, text: "Exit- und Übergangsregelungen, regelmäßige Datenexporte sowie gegebenenfalls Quellcode- oder Daten-Escrow" }
+explanation:
+  correct: "Die Vorsorge für einen Ausfall des Anbieters hält Daten und Dienst wiederherstellbar, falls der Anbieter den Geschäftsbetrieb einstellt."
+  wrong:
+    a: "Verhindert keine Insolvenz."
+    b: "Erhöht den Verlust im Falle eines Anbieterausfalls."
+    c: "Erhöht den Lock-in."

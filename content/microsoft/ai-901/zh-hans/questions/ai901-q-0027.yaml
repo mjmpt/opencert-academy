@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: zh-hans
+scenario: "一个仓库应用必须读取箱子上的打印标签和手写标签。"
+question: "哪项 Azure Vision 功能合适？"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "图像描述" }
+  - { id: c, text: "人脸检测" }
+  - { id: d, text: "文本转语音" }
+explanation:
+  correct: "OCR 从图像中提取打印文本和手写文本。"
+  wrong:
+    b: "描述场景，而不是准确的文本。"
+    c: "检测人脸。"
+    d: "生成音频。"

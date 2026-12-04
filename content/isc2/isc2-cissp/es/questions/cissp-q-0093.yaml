@@ -1,0 +1,16 @@
+id: cissp-q-0093
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa va a revender SSD de portátiles retirados."
+question: "¿Qué método de sanitización es adecuado?"
+options:
+  - { id: a, text: "Desmagnetización" }
+  - { id: b, text: "Formateo rápido" }
+  - { id: c, text: "Borrado criptográfico o el comando de sanitización del fabricante, verificado y documentado" }
+  - { id: d, text: "Borrar las carpetas de usuario" }
+explanation:
+  correct: "Los SSD necesitan métodos de purga adecuados a la memoria flash, como el borrado criptográfico o el borrado de bloques, según la NIST SP 800-88."
+  wrong:
+    a: "No funciona en los SSD."
+    b: "Deja los datos recuperables."
+    d: "Deja remanencia de datos."

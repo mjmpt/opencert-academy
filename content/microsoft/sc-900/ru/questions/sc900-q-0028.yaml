@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: ru
+scenario: "Данные безопасности из брандмауэров, AWS, Microsoft 365 и локальных серверов должны собираться в одном месте для корреляции и поиска угроз."
+question: "Какая возможность Microsoft Sentinel выполняет сбор данных?"
+options:
+  - { id: a, text: "Сценарии (Playbooks)" }
+  - { id: b, text: "Книги отчетов (Workbooks)" }
+  - { id: c, text: "Коннекторы данных (Data connectors)" }
+  - { id: d, text: "Политики хранения (Retention policies)" }
+explanation:
+  correct: "Коннекторы данных (Data connectors) передают данные из Microsoft и сторонних источников в Microsoft Sentinel."
+  wrong:
+    a: "Используются для реагирования на инциденты."
+    b: "Визуализируют данные."
+    d: "Управляют жизненным циклом данных в Microsoft Purview."

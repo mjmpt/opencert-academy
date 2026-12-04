@@ -1,0 +1,31 @@
+id: sp8-q-0102
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SIEM rule for failed logins fires 2,400 times a day. Almost every alert comes from a printer service account with an expired password."
+question: "What is the best action?"
+options:
+  - { id: a, text: "Delete the rule" }
+  - { id: b, text: "Hire more analysts" }
+  - { id: c, text: "Raise the threshold to 10,000 failures" }
+  - { id: d, text: "Fix the printer account, then tune the rule" }
+answer: [d]
+explanation:
+  correct: "Fixing the noise source and tuning the rule keeps detection while making alerts meaningful."
+  wrong:
+    a: "The rule still detects real attacks."
+    b: "That keeps the noise."
+    c: "That hides real attacks too."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-11-25
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

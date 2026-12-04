@@ -1,0 +1,31 @@
+id: cissp-q-0103
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Full backups run on Sunday and differential backups every other night. The server fails on Thursday."
+question: "Which backups are needed to restore?"
+options:
+  - { id: a, text: "Sunday's full and Wednesday's differential" }
+  - { id: b, text: "Sunday's full and all differentials since" }
+  - { id: c, text: "Wednesday's differential only" }
+  - { id: d, text: "All backups of the month" }
+answer: [a]
+explanation:
+  correct: "A differential holds all changes since the last full, so you need the full plus the latest differential."
+  wrong:
+    b: "Only the latest differential is needed."
+    c: "A full backup is required."
+    d: "Not necessary."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

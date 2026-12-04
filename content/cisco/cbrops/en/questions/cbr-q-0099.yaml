@@ -1,0 +1,31 @@
+id: cbr-q-0099
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop starts sending HTTPS requests every 60 seconds to an attacker server after malware installs itself."
+question: "Which Cyber Kill Chain phase does this event belong to?"
+options:
+  - { id: a, text: "Reconnaissance" }
+  - { id: b, text: "Delivery" }
+  - { id: c, text: "Command and control" }
+  - { id: d, text: "Weaponization" }
+answer: [c]
+explanation:
+  correct: "Regular callbacks from an implant to the attacker are the command and control phase."
+  wrong:
+    a: "That is research before the attack."
+    b: "That is when the payload reaches the target."
+    d: "That happens on the attacker's side before delivery."
+sources:
+  - url: https://attack.mitre.org/resources/faq/
+    title: "ATT&CK FAQ (MITRE ATT&CK)"
+    checked: 2026-11-23
+    expect: ["kill chain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

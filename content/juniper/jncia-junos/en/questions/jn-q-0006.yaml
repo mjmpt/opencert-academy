@@ -1,0 +1,31 @@
+id: jn-q-0006
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An SSH session from an administrator's laptop to the router's loopback address arrives on ge-0/0/1."
+question: "How is this traffic classified?"
+options:
+  - { id: a, text: "Transit traffic handled only by the PFE" }
+  - { id: b, text: "Multicast traffic" }
+  - { id: c, text: "Forwarding table traffic" }
+  - { id: d, text: "Exception traffic sent to the Routing Engine" }
+answer: [d]
+explanation:
+  correct: "Traffic destined to the device itself is exception traffic. The PFE passes it to the Routing Engine."
+  wrong:
+    a: "It is addressed to the device, not passing through."
+    b: "It is unicast SSH."
+    c: "That is not a traffic class."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-architecture.html
+    title: "Junos OS architecture overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["packet forwarding engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

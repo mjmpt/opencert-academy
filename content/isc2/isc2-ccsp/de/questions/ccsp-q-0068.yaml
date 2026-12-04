@@ -1,0 +1,16 @@
+id: ccsp-q-0068
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Dateifreigabe enthält Tausende von Dokumenten ohne Labels und mit irreführenden Dateinamen wie \"notes1.docx\"."
+question: "Welche Erkennungsmethode findet die sensiblen Dokumente?"
+options:
+  - { id: a, text: "Metadatenbasierte Erkennung anhand von Dateinamen" }
+  - { id: b, text: "Inhaltsbasierte Erkennung, die Text auf Muster wie Ausweisnummern untersucht" }
+  - { id: c, text: "Labelbasierte Erkennung" }
+  - { id: d, text: "Sortierung nach Dateigröße" }
+explanation:
+  correct: "Wenn Labels und Metadaten fehlen oder fehlerhaft sind, ist die Inhaltsprüfung der zuverlässige Ansatz, wenn auch mit höherem Verarbeitungsaufwand."
+  wrong:
+    a: "Die Dateinamen sind irreführend."
+    c: "Es gibt keine Labels."
+    d: "Die Größe sagt nichts über den Inhalt aus."

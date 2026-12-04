@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: zh-hant
+scenario: "專案經理希望在專案當月的預測支出超過其額度的 80% 時，收到一封電子郵件。"
+question: "哪一項服務會發送這個警示？"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgets 會在實際或預測的成本或用量超過您設定的門檻時發出警示。"
+  wrong:
+    a: "Pricing Calculator 用於在建置前估算成本；它不會監控實際支出。"
+    b: "成本與用量報告是傳送到 S3 的詳細帳單資料，本身沒有警示功能。"
+    c: "Trusted Advisor 提供建議，而不是預算警示。"

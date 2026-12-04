@@ -1,0 +1,31 @@
+id: cc-q-0002
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web portal asks users for a password and then for the name of their first pet before granting access."
+question: "Why is this not multi-factor authentication?"
+options:
+  - { id: a, text: "Because the pet's name is not secret enough" }
+  - { id: b, text: "Because MFA requires a hardware token" }
+  - { id: c, text: "Because both answers are something you know" }
+  - { id: d, text: "Because the second step happens after the password" }
+answer: [c]
+explanation:
+  correct: "MFA needs at least two different factor types: know, have, are. A password and a security answer are both knowledge factors."
+  wrong:
+    a: "Weakness is not the point; the factor type is."
+    b: "MFA can use apps, keys or biometrics, not only tokens."
+    d: "Order does not matter."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+    title: "Multi-factor authentication (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["multi-factor authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

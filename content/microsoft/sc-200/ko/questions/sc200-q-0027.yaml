@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: ko
+scenario: "경영진이 Microsoft Sentinel 규칙이 현재 어떤 공격자 기술을 다루고 있으며 사각지대가 어디인지 묻습니다."
+question: "분석가는 무엇을 사용해야 합니까?"
+options:
+  - { id: a, text: "SOC 최적화 비용 보기만 사용" }
+  - { id: b, text: "Microsoft Sentinel의 MITRE ATT&CK 적용 범위 보기" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "통합 문서 갤러리만 사용" }
+explanation:
+  correct: "Microsoft Sentinel의 MITRE ATT&CK 페이지는 활성 규칙과 사용 가능한 규칙을 전술 및 기술에 매핑하고 격차를 보여 줍니다."
+  wrong:
+    a: "데이터 가치에 초점을 맞춥니다."
+    c: "Microsoft 365 활동 검색 기능입니다."
+    d: "적용 범위 매트릭스가 아닙니다."

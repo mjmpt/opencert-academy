@@ -1,0 +1,16 @@
+id: cissp-q-0184
+exam: isc2-cissp
+lang: ja
+scenario: "銀行は、公開前にWebアプリケーションを検証するため、公開されていて検証可能なセキュリティ要件の一覧を求めています。"
+question: "最も適した標準はどれですか？"
+options:
+  - { id: a, text: "OWASP Top 10" }
+  - { id: b, text: "OWASP Application Security Verification Standard（ASVS）" }
+  - { id: c, text: "ISO 9001" }
+  - { id: d, text: "FIPS 199" }
+explanation:
+  correct: "ASVSは検証可能な要件を3つのレベルで示すため、テスターは満たされた要件を示すことができます。"
+  wrong:
+    a: "意識向上のための一覧であり、完全な検証標準ではありません。"
+    c: "品質管理の規格です。"
+    d: "分類のための標準であり、アプリケーションのテストには使いません。"

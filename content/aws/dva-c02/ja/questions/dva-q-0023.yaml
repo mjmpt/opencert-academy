@@ -1,0 +1,16 @@
+id: dva-q-0023
+exam: dva-c02
+lang: ja
+scenario: "同時に動く数百のLambda実行環境がAurora PostgreSQLクラスターに接続し、その接続数の上限を使い果たしています。"
+question: "開発者は何を使うべきですか。"
+options:
+  - { id: a, text: "Lambdaのメモリ設定を大きくする" }
+  - { id: b, text: "Amazon RDS Proxy" }
+  - { id: c, text: "Auroraの読み取りレプリカだけを使う" }
+  - { id: d, text: "DynamoDB Streams" }
+explanation:
+  correct: "RDS Proxyは、多数のクライアントの間でデータベースの接続をプールして共有し、接続が一気に集中することからデータベースを守ります。"
+  wrong:
+    a: "接続数は減りません。"
+    c: "読み取りには役立ちますが、各実行環境は依然として自分の接続を開きます。"
+    d: "リレーショナルデータベースの接続とは無関係です。"

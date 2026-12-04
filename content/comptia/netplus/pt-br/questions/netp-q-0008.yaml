@@ -1,0 +1,16 @@
+id: netp-q-0008
+exam: netplus
+lang: pt-br
+scenario: "As chamadas de voz ficam picotadas quando downloads grandes rodam no mesmo link."
+question: "Qual função de rede mais ajuda neste caso?"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "Qualidade de serviço com marcação DSCP e filas de prioridade" }
+  - { id: c, text: "Uma rede de distribuição de conteúdo" }
+  - { id: d, text: "Espelhamento de porta" }
+explanation:
+  correct: "A QoS marca e prioriza o tráfego em tempo real para que ele não fique atrasado atrás de dados em massa."
+  wrong:
+    a: "Sincronização de horário."
+    c: "Acelera o conteúdo web, mas não prioriza a voz no link."
+    d: "Copia o tráfego para análise."

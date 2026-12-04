@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: it
+scenario: "Quando un ordine viene spedito, un unico messaggio deve raggiungere contemporaneamente il cliente via email, un sistema antifrode tramite HTTPS e una coda per l'analisi."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Solo Amazon SQS" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Solo Amazon SES" }
+explanation:
+  correct: "Amazon SNS pubblica un messaggio su un topic e ne invia copie a tutti i sottoscrittori, come email, HTTPS e SQS."
+  wrong:
+    a: "Una coda consegna ogni messaggio a un solo consumatore."
+    c: "X-Ray traccia le richieste."
+    d: "SES invia email, ma non distribuisce i messaggi a endpoint HTTPS e code."

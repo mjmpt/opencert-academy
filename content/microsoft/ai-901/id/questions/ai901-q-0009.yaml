@@ -1,0 +1,16 @@
+id: ai901-q-0009
+exam: ai-901
+lang: id
+scenario: "Perusahaan ingin memiliki asisten yang dapat membuka tiket dukungan, memeriksa status pesanan di sistem lain, dan mengirim email ke pelanggan secara mandiri."
+question: "Beban kerja AI manakah ini?"
+options:
+  - { id: a, text: "Analisis teks" }
+  - { id: b, text: "AI agen" }
+  - { id: c, text: "Visi komputer" }
+  - { id: d, text: "Sintesis suara" }
+explanation:
+  correct: "AI agen merencanakan langkah-langkah dan menggunakan alat untuk mengambil tindakan guna mencapai suatu tujuan."
+  wrong:
+    a: "Hal itu mengekstrak makna dari teks."
+    c: "Hal itu bekerja dengan gambar."
+    d: "Hal itu menghasilkan audio lisan."

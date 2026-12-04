@@ -1,0 +1,16 @@
+id: cc-q-0066
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家办公室在服务器机房门上安装了门禁读卡器。"
+question: "这属于哪一类控制措施？"
+options:
+  - { id: a, text: "物理控制" }
+  - { id: b, text: "技术控制" }
+  - { id: c, text: "管理控制" }
+  - { id: d, text: "纠正控制" }
+explanation:
+  correct: "门锁和门禁读卡器用于保护物理访问。"
+  wrong:
+    b: "这不属于软件或逻辑访问控制。"
+    c: "这不属于策略或规程。"
+    d: "纠正属于控制功能，而非控制类别。"

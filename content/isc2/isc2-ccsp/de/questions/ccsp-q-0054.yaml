@@ -1,0 +1,16 @@
+id: ccsp-q-0054
+exam: isc2-ccsp
+lang: de
+scenario: "Eine US-Bundesbehörde verlangt, dass die von einem Cloud-Dienst verwendete Verschlüsselung in validierten kryptografischen Modulen ausgeführt wird."
+question: "Welchen Nachweis sollte die Behörde anfordern?"
+options:
+  - { id: a, text: "Zertifikate zur FIPS-140-Validierung aus dem Cryptographic Module Validation Program" }
+  - { id: b, text: "Einen SOC-2-Type-1-Bericht" }
+  - { id: c, text: "Das ISO-9001-Zertifikat des Anbieters" }
+  - { id: d, text: "Eine CSA-STAR-Selbstbewertung" }
+explanation:
+  correct: "Das CMVP von NIST validiert kryptografische Module gegen FIPS 140; Zertifikate werden öffentlich aufgeführt."
+  wrong:
+    b: "Deckt das Kontrolldesign ab, nicht die Modulvalidierung."
+    c: "Qualitätsmanagement, nicht Kryptografie."
+    d: "Selbstauskunft, keine Modulvalidierung."

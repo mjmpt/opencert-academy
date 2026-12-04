@@ -1,0 +1,17 @@
+id: sc900-q-0051
+exam: sc-900
+lang: ar
+scenario: "يجب على المسؤولين تنشيط دور المسؤول العام (Global Administrator) فقط عند الحاجة، مع الموافقة ولمدة محدودة."
+question: "ما هي الميزة المناسبة؟"
+options:
+  - { id: a, text: "Privileged Identity Management (PIM)" }
+  - { id: b, text: "إعادة تعيين كلمة المرور الذاتية" }
+  - { id: c, text: "حزم الوصول فقط" }
+  - { id: d, text: "Microsoft Secure Score" }
+answer: [a]
+explanation:
+  correct: "يوفر PIM تنشيط الأدوار في الوقت المناسب (just-in-time) والمعتمدة وذات الوقت المحدود."
+  wrong:
+    b: "إعادة تعيين كلمات المرور."
+    c: "لحزم الموارد."
+    d: "قياس الوضع الأمني."

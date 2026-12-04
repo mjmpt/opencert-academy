@@ -1,0 +1,16 @@
+id: ccsp-q-0027
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "面向互联网的应用程序需要过滤注入与跨站脚本攻击尝试以及恶意机器人流量。"
+question: "哪个组件最合适？"
+options:
+  - { id: a, text: "数据库活动监控" }
+  - { id: b, text: "XML 网关" }
+  - { id: c, text: "Web 应用防火墙（WAF）" }
+  - { id: d, text: "服务网格" }
+explanation:
+  correct: "WAF 检查 HTTP 流量以防范常见 Web 攻击，并与安全编码形成互补。"
+  wrong:
+    a: "用于监控数据库。"
+    b: "针对 XML 服务。"
+    d: "处理内部服务间流量。"

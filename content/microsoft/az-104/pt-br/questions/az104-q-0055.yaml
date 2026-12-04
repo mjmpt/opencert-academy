@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: pt-br
+scenario: "A tabela de rotas de uma sub-rede tem uma rota definida pelo usuário 0.0.0.0/0 para um firewall. Uma VM na sub-rede ainda alcança diretamente outra VM da mesma VNet."
+question: "Por quê?"
+options:
+  - { id: a, text: "Rotas definidas pelo usuário nunca se aplicam a VMs" }
+  - { id: b, text: "O firewall está fora do ar" }
+  - { id: c, text: "A rota do sistema para o espaço de endereços da VNet é mais específica que 0.0.0.0/0" }
+  - { id: d, text: "O peering substitui as rotas" }
+explanation:
+  correct: "O Azure usa a correspondência do prefixo mais longo; a rota da VNet vence para o tráfego local."
+  wrong:
+    a: "Elas se aplicam."
+    b: "O tráfego não tenta passar pelo firewall."
+    d: "Nenhum peering está envolvido."

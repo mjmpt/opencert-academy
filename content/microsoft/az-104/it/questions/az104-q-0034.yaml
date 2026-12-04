@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: it
+scenario: "Container Apps deve eseguire il pull delle immagini da un Azure Container Registry privato senza usare l'account amministratore del registro."
+question: "Che cosa è consigliato fare?"
+options:
+  - { id: a, text: "Abilitare l'utente amministratore e conservarne la password" }
+  - { id: b, text: "Rendere pubblico il registro" }
+  - { id: c, text: "Assegnare all'app un'identità gestita con il ruolo AcrPull sul registro" }
+  - { id: d, text: "Copiare le immagini in un account di archiviazione" }
+explanation:
+  correct: "Un'identità gestita con il ruolo AcrPull consente all'app di eseguire il pull delle immagini in sicurezza tramite l'autenticazione Entra ID."
+  wrong:
+    a: "Non consigliato."
+    b: "Espone le immagini."
+    d: "Non è un registro."

@@ -1,0 +1,16 @@
+id: ai901-q-0049
+exam: ai-901
+lang: pt-br
+scenario: "Um job noturno envia 3.000 comentários ao Azure Language. Alguns resultados voltam como erro."
+question: "Como o código deve tratar isso?"
+options:
+  - { id: a, text: "Verificar se há erro no resultado de cada documento e registrar ou reenviar esses documentos" }
+  - { id: b, text: "Presumir que o lote falhou e descartar todos os resultados" }
+  - { id: c, text: "Ignorar os erros" }
+  - { id: d, text: "Enviar cada comentário dez vezes" }
+explanation:
+  correct: "As chamadas em lote retornam resultados por documento, que precisam ser verificados."
+  wrong:
+    b: "Desperdiça os resultados bons."
+    c: "Perde dados sem aviso."
+    d: "Desperdício."

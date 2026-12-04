@@ -1,0 +1,16 @@
+id: aplus-q-0173
+exam: aplus
+lang: de
+scenario: "In einem Büro müssen alte Monitore, Batterien und leere Tonerkassetten entsorgt werden."
+question: "Wie lautet die richtige Vorgehensweise?"
+options:
+  - { id: a, text: "In den Restmüllcontainer geben" }
+  - { id: b, text: "Verbrennen" }
+  - { id: c, text: "Unbegrenzt im Lager aufbewahren" }
+  - { id: d, text: "Zertifizierte Elektroschrott-Recycler und Rücknahmeprogramme der Hersteller nutzen" }
+explanation:
+  correct: "Elektronik, Batterien und Verbrauchsmaterialien erfordern ein zugelassenes Recycling."
+  wrong:
+    a: "Für Elektroschrott nicht zulässig."
+    b: "Gefährlich."
+    c: "Brand- und Unordnungrisiko."

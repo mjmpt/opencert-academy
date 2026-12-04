@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: fr
+scenario: "Des VM web placées derrière un équilibreur de charge public Standard apparaissent comme non saines, bien que le site web fonctionne lorsqu'il est consulté directement sur chaque VM."
+question: "Quelle est la cause la plus probable ?"
+options:
+  - { id: a, text: "L'équilibreur de charge utilise le niveau Basic" }
+  - { id: b, text: "Une règle NSG refuse le trafic provenant de l'étiquette de service AzureLoadBalancer" }
+  - { id: c, text: "L'adresse IP publique est statique" }
+  - { id: d, text: "Les VM n'ont pas d'adresse IP publique" }
+explanation:
+  correct: "Les sondes d'intégrité proviennent de l'étiquette AzureLoadBalancer ; une règle de refus trop large peut les bloquer."
+  wrong:
+    a: "Le scénario indique le niveau Standard."
+    c: "Une adresse statique est attendue pour le niveau Standard."
+    d: "Inutile derrière un équilibreur de charge."

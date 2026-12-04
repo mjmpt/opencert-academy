@@ -1,0 +1,31 @@
+id: dva-q-0012
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Lambda function in a VPC private subnet must call a public third-party API and DynamoDB. Calls to both time out."
+question: "Which change fixes both calls with the least public exposure?"
+options:
+  - { id: a, text: "Assign a public IP to the function" }
+  - { id: b, text: "Move the function to a public subnet" }
+  - { id: c, text: "Add a security group rule allowing inbound 443" }
+  - { id: d, text: "Add a route to a NAT gateway for internet traffic and a DynamoDB gateway endpoint" }
+answer: [d]
+explanation:
+  correct: "A VPC function reaches the internet only through a NAT gateway; a gateway endpoint keeps DynamoDB traffic private and avoids NAT charges."
+  wrong:
+    a: "Lambda functions in a VPC cannot get public IPs."
+    b: "Lambda ENIs in a public subnet still have no public IP."
+    c: "Outbound calls need outbound paths, not inbound rules."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html
+    title: "Enable internet access for VPC-connected Lambda functions"
+    checked: 2026-11-24
+    expect: ["nat gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

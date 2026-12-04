@@ -1,0 +1,16 @@
+id: netp-q-0072
+exam: netplus
+lang: de
+scenario: "Clients in einem neuen VLAN erhalten 169.254.x.x-Adressen. Der DHCP-Server befindet sich in einem anderen Subnetz und verfügt über einen Scope für dieses VLAN."
+question: "Was fehlt?"
+options:
+  - { id: a, text: "Ein DHCP-Relay (IP-Helper) auf der Gateway-Schnittstelle des VLANs" }
+  - { id: b, text: "Ein DNS-A-Eintrag" }
+  - { id: c, text: "Ein NTP-Server" }
+  - { id: d, text: "Eine längere Lease-Dauer" }
+explanation:
+  correct: "DHCP-Broadcasts überschreiten keine Router; ein Relay leitet sie an den Server weiter."
+  wrong:
+    b: "Steht nicht im Zusammenhang mit der Adresszuweisung."
+    c: "Steht nicht im Zusammenhang."
+    d: "Clients erhalten überhaupt keine Lease."

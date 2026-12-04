@@ -1,0 +1,16 @@
+id: dva-q-0013
+exam: dva-c02
+lang: zh-hans
+scenario: "函数以每批 10 条消息的方式处理 SQS 队列。当一条消息失败时，其他九条消息会再次被处理。"
+question: "开发人员应该启用什么？"
+options:
+  - { id: a, text: "使用 ReportBatchItemFailures 的部分批次响应 (Partial batch responses)" }
+  - { id: b, text: "更大的批次大小" }
+  - { id: c, text: "FIFO 队列排序" }
+  - { id: d, text: "长轮询" }
+explanation:
+  correct: "通过 ReportBatchItemFailures，函数仅返回失败的消息 ID，因此成功的消息会被删除且不会被重试。"
+  wrong:
+    b: "每次失败时会重试更多消息。"
+    c: "排序不会停止整批重试。"
+    d: "影响接收行为，而不是重试。"

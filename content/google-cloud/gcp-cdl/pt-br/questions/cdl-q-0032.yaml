@@ -1,0 +1,16 @@
+id: cdl-q-0032
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa de saúde precisa manter os dados de pacientes criptografados mesmo enquanto são processados na memória."
+question: "Qual capacidade do Google Cloud atende a isso?"
+options:
+  - { id: a, text: "Criptografia padrão em repouso" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "TLS" }
+  - { id: d, text: "Cloud DNS" }
+explanation:
+  correct: "A Confidential Computing protege dados em uso, mantendo-os criptografados enquanto são processados."
+  wrong:
+    a: "Protege só os dados armazenados."
+    c: "O TLS protege dados em trânsito."
+    d: "Não é uma capacidade de criptografia."

@@ -1,0 +1,31 @@
+id: jn-q-0017
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer must create a user \"netadmin\" with full permissions and a password prompted at the CLI."
+question: "Which command does this?"
+options:
+  - { id: a, text: "set system services netadmin super-user" }
+  - { id: b, text: "set system root-authentication user netadmin" }
+  - { id: c, text: "set system login user netadmin class super-user authentication plain-text-password" }
+  - { id: d, text: "set interfaces netadmin class super-user" }
+answer: [c]
+explanation:
+  correct: "Users are defined under system login user with a class and an authentication method."
+  wrong:
+    a: "Services is for daemons like SSH."
+    b: "That sets the root password."
+    d: "Users are not interfaces."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-user-accounts.html
+    title: "User accounts (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["user account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: it
+scenario: "Le transazioni con carta devono essere valutate per il rilevamento di frodi entro pochi secondi da ogni pagamento, a partire da un flusso di migliaia di transazioni al secondo."
+question: "Quale servizio di acquisizione è adatto?"
+options:
+  - { id: a, text: "Una pipeline notturna di Data Factory" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "Azure Event Hubs collegato a un motore di elaborazione dei flussi" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Event Hubs acquisisce flussi di eventi ad alto volume, che i processori di flussi leggono quasi in tempo reale."
+  wrong:
+    a: "È un processo batch, non lavora in secondi."
+    b: "Non dispone di funzioni di analisi in streaming."
+    d: "È un servizio di archiviazione di file."

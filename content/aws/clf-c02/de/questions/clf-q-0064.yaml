@@ -1,0 +1,16 @@
+id: clf-q-0064
+exam: clf-c02
+lang: de
+scenario: "Eine IAM-Richtlinie erlaubt einem Benutzer, Objekte in einem Bucket zu löschen. Eine zweite Richtlinie, die demselben Benutzer zugewiesen ist, verweigert ausdrücklich das Löschen von Objekten in diesem Bucket."
+question: "Was geschieht, wenn der Benutzer versucht, ein Objekt zu löschen?"
+options:
+  - { id: a, text: "Das Löschen gelingt, da eine Allow-Regel existiert" }
+  - { id: b, text: "Das Löschen wird verweigert" }
+  - { id: c, text: "Die neueste Richtlinie gewinnt" }
+  - { id: d, text: "AWS bittet den Root-Benutzer um eine Entscheidung" }
+explanation:
+  correct: "In IAM werden Anfragen standardmäßig verweigert, ein Allow gewährt Zugriff, und ein explizites Deny setzt jedes Allow immer außer Kraft."
+  wrong:
+    a: "Ein explizites Deny überschreibt jedes Allow."
+    c: "Das Alter einer Richtlinie spielt keine Rolle."
+    d: "Eine solche Rückfrage existiert nicht."

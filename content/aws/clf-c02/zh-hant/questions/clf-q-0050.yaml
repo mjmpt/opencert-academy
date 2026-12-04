@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司有 12 個 AWS 帳戶，各自產生 12 份獨立帳單。財務部門希望只收到一份帳單，並能合併用量以取得數量定價的優惠。"
+question: "這家公司應該設定什麼？"
+options:
+  - { id: a, text: "具合併帳單功能的 AWS Organizations" }
+  - { id: b, text: "在每個帳戶中設定成本分配標籤" }
+  - { id: c, text: "為每個帳戶建立一個 AWS Budget" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "AWS Organizations 的合併帳單功能會為所有成員帳戶提供一份帳單，並合併它們的用量以套用數量定價層級。"
+  wrong:
+    b: "標籤有助於分攤成本，但無法合併帳單。"
+    c: "Budgets 針對支出發出警示；它無法合併帳單。"
+    d: "Identity Center 管理登入，而不是帳務。"

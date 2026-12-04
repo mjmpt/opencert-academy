@@ -1,0 +1,16 @@
+id: clf-q-0031
+exam: clf-c02
+lang: zh-hans
+scenario: "一个视频编码作业每晚运行数小时，且受限于 CPU 速度。"
+question: "哪种 EC2 实例系列最适合该作业？"
+options:
+  - { id: a, text: "内存优化型（Memory optimized）" }
+  - { id: b, text: "存储优化型（Storage optimized）" }
+  - { id: c, text: "通用型（General purpose）" }
+  - { id: d, text: "计算优化型（Compute optimized）" }
+explanation:
+  correct: "计算优化型实例配备高性能处理器，适合批处理和媒体编码等 CPU 密集型工作负载。"
+  wrong:
+    a: "内存优化型实例适合大型内存数据集。"
+    b: "存储优化型实例适合高本地磁盘 I/O。"
+    c: "通用型实例平衡了各类资源，不是 CPU 密集型作业的最佳选择。"

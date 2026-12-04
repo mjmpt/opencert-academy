@@ -1,0 +1,16 @@
+id: az900-q-0158
+exam: az-900
+lang: zh-hans
+scenario: "架构师列出了基础设施即代码的好处。"
+question: "以下哪项是一个好处？"
+options:
+  - { id: a, text: "它消除了对访问控制的需求" }
+  - { id: b, text: "它使每次部署都免费" }
+  - { id: c, text: "它阻止了策略的应用" }
+  - { id: d, text: "在版本控制下实现可重复且一致的部署" }
+explanation:
+  correct: "IaC 带来了可重复性、一致性和更改历史记录。"
+  wrong:
+    a: "ARM 仍然应用 RBAC。"
+    b: "资源仍然需要费用。"
+    c: "策略仍然适用。"

@@ -1,0 +1,31 @@
+id: a85-q-0042
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cut-over plan lists steps but nobody has agreed when to stop and revert."
+question: "What is missing?"
+options:
+  - { id: a, text: "A firmware version" }
+  - { id: b, text: "A naming convention" }
+  - { id: c, text: "Rollback triggers and a rollback procedure" }
+  - { id: d, text: "More SSIDs" }
+answer: [c]
+explanation:
+  correct: "Clear rollback triggers prevent teams from working past the window."
+  wrong:
+    a: "Different item."
+    b: "Different item."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

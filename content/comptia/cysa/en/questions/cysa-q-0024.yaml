@@ -1,0 +1,31 @@
+id: cysa-q-0024
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to find injection and cross-site scripting issues in a web application by sending crafted requests through an intercepting proxy."
+question: "Which tool fits this task?"
+options:
+  - { id: a, text: "OWASP ZAP or Burp Suite" }
+  - { id: b, text: "Nmap" }
+  - { id: c, text: "A cloud posture management tool" }
+  - { id: d, text: "A disk forensics suite" }
+answer: [a]
+explanation:
+  correct: "ZAP and Burp Suite act as intercepting proxies and web scanners, built to test web application input handling against risks such as those in the OWASP Top 10."
+  wrong:
+    b: "It maps ports and services, not web input flaws."
+    c: "It checks cloud settings."
+    d: "That analyzes evidence images."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10 (OWASP)"
+    checked: 2026-11-23
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

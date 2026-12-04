@@ -1,0 +1,16 @@
+id: cdl-q-0074
+exam: gcp-cdl
+lang: es
+scenario: "Durante un incidente, los ingenieros necesitan ver qué servicio de una cadena de microservicios agrega la mayor parte de la demora a las solicitudes de pago."
+question: "¿Qué herramienta encaja mejor?"
+options:
+  - { id: a, text: "Reportes de Cloud Billing" }
+  - { id: b, text: "Error Reporting" }
+  - { id: c, text: "Cloud Profiler" }
+  - { id: d, text: "Cloud Trace" }
+explanation:
+  correct: "Cloud Trace sigue las solicitudes a través de los servicios y muestra dónde ocurre la latencia."
+  wrong:
+    a: "Muestran costos, no demoras de las solicitudes."
+    b: "Agrupa errores, no tiempos entre servicios."
+    c: "Muestra el uso de CPU y memoria en el código, no los caminos de cada solicitud entre servicios."

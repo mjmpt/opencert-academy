@@ -1,0 +1,31 @@
+id: cysa-q-0089
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "NIST SP 800-61 Rev. 3 aligns incident response with a framework's six functions."
+question: "Which framework?"
+options:
+  - { id: a, text: "ISO 9001" }
+  - { id: b, text: "ITIL" }
+  - { id: c, text: "NIST Cybersecurity Framework 2.0" }
+  - { id: d, text: "OWASP Top 10" }
+answer: [c]
+explanation:
+  correct: "Rev. 3 maps IR to CSF 2.0 Govern, Identify, Protect, Detect, Respond and Recover."
+  wrong:
+    a: "Quality management."
+    b: "IT service management."
+    d: "Web risks."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

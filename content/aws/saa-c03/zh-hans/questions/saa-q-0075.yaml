@@ -1,0 +1,16 @@
+id: saa-q-0075
+exam: saa-c03
+lang: zh-hans
+scenario: "一个 DynamoDB 表全天候具有稳定且可预测的流量。"
+question: "哪种容量选择通常最便宜？"
+options:
+  - { id: a, text: "按需模式（On-demand mode）" }
+  - { id: b, text: "带 Auto Scaling 的预置容量，外加预留容量" }
+  - { id: c, text: "更大的表类别" }
+  - { id: d, text: "仅使用 DAX" }
+explanation:
+  correct: "对于可预测的负载，预置容量更便宜。"
+  wrong:
+    a: "更适合不可预测的流量。"
+    c: "不属于容量模式。"
+    d: "是缓存服务，而非容量模式。"

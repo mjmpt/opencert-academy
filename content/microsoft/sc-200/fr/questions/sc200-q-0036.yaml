@@ -1,0 +1,16 @@
+id: sc200-q-0036
+exam: sc-200
+lang: fr
+scenario: "Un analyste souhaite obtenir un résumé en langage naturel d'un incident complexe et une suggestion de requête KQL, directement dans le portail Defender."
+question: "Quelle fonctionnalité permet cela ?"
+options:
+  - { id: a, text: "Threat analytics" }
+  - { id: b, text: "Microsoft Security Copilot intégré dans Defender XDR" }
+  - { id: c, text: "Secure Score" }
+  - { id: d, text: "Un classeur" }
+explanation:
+  correct: "Security Copilot intégré dans Defender XDR peut résumer les incidents, guider la réponse et générer du KQL à partir du langage naturel."
+  wrong:
+    a: "Fournit des rapports sur les campagnes de menaces."
+    c: "Score de posture."
+    d: "Visualisations."

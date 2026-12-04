@@ -1,0 +1,16 @@
+id: netp-q-0085
+exam: netplus
+lang: de
+scenario: "Tausende kompromittierte IoT-Geräte überfluten eine Website mit Datenverkehr."
+question: "Um welchen Angriff handelt es sich?"
+options:
+  - { id: a, text: "Phishing" }
+  - { id: b, text: "ARP-Poisoning" }
+  - { id: c, text: "DDoS über ein Botnet" }
+  - { id: d, text: "VLAN-Hopping" }
+explanation:
+  correct: "Ein Distributed Denial of Service nutzt viele Quellen, häufig ein Botnet, um ein Ziel zu überlasten."
+  wrong:
+    a: "Social Engineering."
+    b: "On-Path-Angriff im LAN."
+    d: "Angriff auf einen Switch."

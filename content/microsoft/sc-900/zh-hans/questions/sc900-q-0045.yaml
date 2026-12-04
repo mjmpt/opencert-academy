@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: zh-hans
+scenario: "一位用户成功登录，但应用显示“您没有权限批准发票”。"
+question: "哪个过程拒绝了该操作？"
+options:
+  - { id: a, text: "身份验证（Authentication）" }
+  - { id: b, text: "授权（Authorization）" }
+  - { id: c, text: "联合身份验证（Federation）" }
+  - { id: d, text: "审计（Auditing）" }
+explanation:
+  correct: "授权决定已通过身份验证的用户可以执行哪些操作。"
+  wrong:
+    a: "证明身份已经成功。"
+    c: "属于组织之间的信任关系。"
+    d: "用于记录活动。"

@@ -1,0 +1,16 @@
+id: netp-q-0068
+exam: netplus
+lang: pt-br
+scenario: "A empresa aceita perder no máximo uma hora de dados de pedidos."
+question: "Que métrica é esta?"
+options:
+  - { id: a, text: "RPO" }
+  - { id: b, text: "RTO" }
+  - { id: c, text: "MTTR" }
+  - { id: d, text: "MTBF" }
+explanation:
+  correct: "O objetivo de ponto de recuperação (RPO) é a perda máxima de dados aceitável, medida em tempo."
+  wrong:
+    b: "Tempo para restaurar."
+    c: "Tempo médio de reparo."
+    d: "Tempo entre falhas."

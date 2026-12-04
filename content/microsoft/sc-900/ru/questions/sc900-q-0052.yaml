@@ -1,0 +1,16 @@
+id: sc900-q-0052
+exam: sc-900
+lang: ru
+scenario: "Публичный веб-сайт сталкивается с попытками SQL-инъекций и межсайтового скриптинга (XSS)."
+question: "Какой сервис Azure предназначен для блокирования этих угроз на уровне HTTP?"
+options:
+  - { id: a, text: "Azure DDoS Protection" }
+  - { id: b, text: "Группы безопасности сети (Network security groups)" }
+  - { id: c, text: "Web Application Firewall в Application Gateway или Front Door" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Брандмауэр веб-приложений (WAF) использует управляемые правила против распространенных веб-угроз."
+  wrong:
+    a: "Защищает от объемных и протокольных сетевых атак."
+    b: "Осуществляет фильтрацию на уровнях 3 и 4."
+    d: "Обеспечивает доступ администраторов."

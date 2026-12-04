@@ -1,0 +1,16 @@
+id: cc-q-0044
+exam: isc2-cc
+lang: es
+scenario: "Tras una brecha, los investigadores descubren que el atacante borró los registros del servidor comprometido."
+question: "¿Qué práctica habría conservado la evidencia?"
+options:
+  - { id: a, text: "Conservar los registros por menos tiempo" }
+  - { id: b, text: "Enviar los registros a un sistema central y protegido, como un SIEM" }
+  - { id: c, text: "Desactivar el registro para ahorrar espacio en disco" }
+  - { id: d, text: "Reiniciar los servidores a diario" }
+explanation:
+  correct: "La recolección centralizada y protegida de registros mantiene los datos fuera del alcance del atacante y permite correlacionarlos."
+  wrong:
+    a: "Eso pierde aún más evidencia."
+    c: "Eso elimina la evidencia por completo."
+    d: "Los reinicios no protegen los registros."

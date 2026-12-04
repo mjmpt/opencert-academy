@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: it
+scenario: "Un utente accede correttamente, ma l'app mostra \"You do not have permission to approve invoices.\""
+question: "Quale processo ha negato l'azione?"
+options:
+  - { id: a, text: "Autenticazione" }
+  - { id: b, text: "Autorizzazione" }
+  - { id: c, text: "Federazione" }
+  - { id: d, text: "Audit" }
+explanation:
+  correct: "L'autorizzazione decide che cosa un utente autenticato può fare."
+  wrong:
+    a: "La verifica dell'identità è riuscita."
+    c: "Fiducia tra organizzazioni."
+    d: "Registra le attività."

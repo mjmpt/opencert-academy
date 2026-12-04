@@ -1,0 +1,31 @@
+id: az305-q-0047
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function must run whenever a blob is created in a storage account, with filtering by path."
+question: "Which service should deliver the notification?"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Service Bus topics" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+answer: [c]
+explanation:
+  correct: "Event Grid delivers Blob Storage events to handlers with subject filtering."
+  wrong:
+    a: "Streams; not the native blob event router."
+    b: "Need a producer to send messages."
+    d: "DNS routing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/event-grid/overview
+    title: "What is Azure Event Grid? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["event grid"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

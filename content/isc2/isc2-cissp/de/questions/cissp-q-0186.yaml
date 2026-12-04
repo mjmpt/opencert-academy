@@ -1,0 +1,16 @@
+id: cissp-q-0186
+exam: isc2-cissp
+lang: de
+scenario: "Ein Anmeldeformular erstellt eine SQL-Abfrage, indem es Benutzereingaben in den Abfragestring einfügt."
+question: "Was ist die beste Korrektur?"
+options:
+  - { id: a, text: "Parametrisierte Abfragen verwenden" }
+  - { id: b, text: "Nur die Fehlermeldungen verbergen" }
+  - { id: c, text: "Einfache Anführungszeichen über eine Deny-Liste blockieren" }
+  - { id: d, text: "Die Datenbank auf einen anderen Server verschieben" }
+explanation:
+  correct: "Parametrisierte Abfragen trennen Daten vom SQL-Befehl, was Injection verhindert."
+  wrong:
+    b: "Verbirgt Symptome, nicht die Schwachstelle."
+    c: "Leicht zu umgehen."
+    d: "Behebt Injection nicht."

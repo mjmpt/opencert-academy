@@ -1,0 +1,16 @@
+id: clf-q-0009
+exam: clf-c02
+lang: zh-hans
+scenario: "一个团队希望对本地服务器进行持续复制到 AWS，以便在最终切换周末之前在 EC2 上对其进行测试。"
+question: "哪项 AWS 服务符合这一需求？"
+options:
+  - { id: a, text: "AWS Transform MGN（原 AWS Application Migration Service）" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS Transform MGN 会持续复制源服务器，允许您启动测试实例，然后执行切换。它是主要的 Rehost 工具。"
+  wrong:
+    b: "AWS DMS 用于迁移数据库，而不是整台服务器。"
+    c: "S3 File Gateway 为本地环境提供作为文件共享的 S3 访问。"
+    d: "AWS Backup 用于保护 AWS 资源，不负责迁移服务器。"

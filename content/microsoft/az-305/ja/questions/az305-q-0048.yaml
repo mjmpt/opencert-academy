@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: ja
+scenario: "パートナーは 40 個の API を呼び出します。会社は、レート制限、JWT の検証、バージョン管理、開発者ポータルを備えた単一のゲートウェイを必要としています。"
+question: "何を推奨すべきですか？"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "Application Gateway のみ" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management は、ポリシー、製品、サブスクリプション、バージョン、開発者ポータルを備えた API ゲートウェイを提供します。"
+  wrong:
+    a: "レイヤー 4 のみです。"
+    b: "レイヤー 7 のルーティングと WAF を提供しますが、API の製品やポータルは提供しません。"
+    c: "DNS ルーティングです。"

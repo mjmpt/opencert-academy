@@ -1,0 +1,16 @@
+id: aplus-q-0153
+exam: aplus
+lang: de
+scenario: "Ein Vollbild-Browser-Pop-up besagt, dass der PC infiziert ist, und fordert dazu auf, eine Telefonnummer anzurufen."
+question: "Worum handelt es sich hierbei?"
+options:
+  - { id: a, text: "Eine echte Windows-Warnung" }
+  - { id: b, text: "Ein Treiberfehler" }
+  - { id: c, text: "Ein DNS-Fehler" }
+  - { id: d, text: "Ein Tech-Support-Betrug" }
+explanation:
+  correct: "Schließen Sie den Browser und rufen Sie niemals die Nummer an."
+  wrong:
+    a: "Windows fordert Sie nicht zum Anrufen auf."
+    b: "Unzusammenhängend."
+    c: "Unzusammenhängend."

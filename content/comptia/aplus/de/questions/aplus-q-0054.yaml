@@ -1,0 +1,16 @@
+id: aplus-q-0054
+exam: aplus
+lang: de
+scenario: "Ein geleastes Multifunktionsgerät wird nächste Woche zurückgegeben."
+options:
+  - { id: a, text: "Führen Sie die sichere Löschung des internen Speichers durch den Hersteller aus und protokollieren Sie dies" }
+  - { id: b, text: "Entfernen Sie den Toner" }
+  - { id: c, text: "Setzen Sie nur die Netzwerkeinstellungen zurück" }
+  - { id: d, text: "Nichts; Leasinggesellschaften löschen Geräte" }
+question: "Was muss zuerst getan werden?"
+explanation:
+  correct: "Multifunktionsgeräte speichern gescannte und gedruckte Bilder im internen Speicher."
+  wrong:
+    b: "Kein Datenproblem."
+    c: "Daten bleiben erhalten."
+    d: "Verlassen Sie sich nicht darauf."

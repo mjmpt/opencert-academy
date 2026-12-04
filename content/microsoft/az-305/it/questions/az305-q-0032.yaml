@@ -1,0 +1,16 @@
+id: az305-q-0032
+exam: az-305
+lang: it
+scenario: "Le VM che eseguono un'app su tre livelli devono passare il failover in un'altra regione seguendo un ordine definito, con script tra un passaggio e l'altro."
+question: "Cosa si dovrebbe raccomandare?"
+options:
+  - { id: a, text: "Azure Site Recovery con un piano di ripristino" }
+  - { id: b, text: "Solo Azure Backup" }
+  - { id: c, text: "Zone di disponibilità" }
+  - { id: d, text: "Storage GRS solo per i dischi delle VM" }
+explanation:
+  correct: "Site Recovery replica le VM in un'altra regione, e i piani di ripristino ordinano il failover con script e passaggi manuali."
+  wrong:
+    b: "I ripristini richiedono più tempo e non offrono un failover orchestrato."
+    c: "Proteggono all'interno di una regione."
+    d: "Non è un failover orchestrato delle VM."

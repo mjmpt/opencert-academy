@@ -1,0 +1,31 @@
+id: ccna-q-0118
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team describes the desired VLANs per site in YAML files in Git. A pipeline applies them, and running it twice changes nothing the second time."
+question: "Which approach and property does this describe?"
+options:
+  - { id: a, text: "Device-based management, imperative" }
+  - { id: b, text: "Infrastructure as code, declarative and idempotent" }
+  - { id: c, text: "Cloud-based management, push only" }
+  - { id: d, text: "SNMP-based management" }
+answer: [b]
+explanation:
+  correct: "IaC stores desired state in version control; a declarative, idempotent tool changes only what differs."
+  wrong:
+    a: "No manual CLI is involved."
+    c: "No vendor dashboard is involved."
+    d: "SNMP is for monitoring."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241
+    title: "RFC 6241, Network Configuration Protocol (NETCONF)"
+    checked: 2026-11-25
+    expect: ["NETCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

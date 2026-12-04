@@ -1,0 +1,31 @@
+id: ccsp-q-0067
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Developers want a copy of the production customer database in the test environment to reproduce bugs."
+question: "What is the best approach?"
+options:
+  - { id: a, text: "Copy production as is and restrict test access" }
+  - { id: b, text: "Use an empty database" }
+  - { id: c, text: "Encrypt the copy with the same production key" }
+  - { id: d, text: "Static data masking that replaces personal values with realistic fake values before the copy" }
+answer: [d]
+explanation:
+  correct: "Static masking keeps data formats realistic while removing real personal values from non-production systems."
+  wrong:
+    a: "Real personal data still spreads to a weaker environment."
+    b: "Bugs may not reproduce."
+    c: "Developers would still read real data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "NIST SP 800-122"
+    checked: 2026-11-24
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

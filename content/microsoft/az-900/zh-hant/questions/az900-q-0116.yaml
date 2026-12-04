@@ -1,0 +1,16 @@
+id: az900-q-0116
+exam: az-900
+lang: zh-hant
+scenario: "稽核記錄必須保留七年且幾乎不會被讀取；當需要讀取時，允許數小時的延遲。"
+question: "哪一項存取層級的儲存成本最低？"
+options:
+  - { id: a, text: "熱區 (Hot)" }
+  - { id: b, text: "封存 (Archive)" }
+  - { id: c, text: "冷區 (Cool)" }
+  - { id: d, text: "進階 (Premium)" }
+explanation:
+  correct: "封存層的儲存成本最低，但它是離線的，需要進行重新水合 (rehydration)。"
+  wrong:
+    a: "儲存成本最高。"
+    c: "比熱區便宜，但不是最便宜的。"
+    d: "用於高效能需求。"

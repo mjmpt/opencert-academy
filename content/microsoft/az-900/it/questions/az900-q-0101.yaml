@@ -1,0 +1,16 @@
+id: az900-q-0101
+exam: az-900
+lang: it
+scenario: "Un architetto progetta una gerarchia complessa di gruppi di gestione."
+question: "Quanti livelli di profondità sono supportati, esclusi il livello radice e le sottoscrizioni?"
+options:
+  - { id: a, text: "Due" }
+  - { id: b, text: "Illimitati" }
+  - { id: c, text: "Sei" }
+  - { id: d, text: "Dodici" }
+explanation:
+  correct: "Un albero di gruppi di gestione supporta fino a sei livelli di profondità, esclusi i livelli radice e delle sottoscrizioni."
+  wrong:
+    a: "Numero troppo basso."
+    b: "Esiste un limite."
+    d: "Numero troppo alto."

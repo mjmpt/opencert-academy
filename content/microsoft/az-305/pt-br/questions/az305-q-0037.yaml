@@ -1,0 +1,16 @@
+id: az305-q-0037
+exam: az-305
+lang: pt-br
+scenario: "Um Azure SQL Database precisa fazer failover para outra região mantendo a mesma string de conexão."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Somente redundância de zona" }
+  - { id: b, text: "Exportações manuais de BACPAC" }
+  - { id: c, text: "Um grupo de failover com seu endpoint de listener" }
+  - { id: d, text: "Read scale-out" }
+explanation:
+  correct: "Os grupos de failover replicam para outra região e oferecem endpoints de listener que acompanham o primário após o failover."
+  wrong:
+    a: "Protege apenas dentro de uma região."
+    b: "Lento e manual."
+    d: "Serve para cargas de leitura na mesma região."

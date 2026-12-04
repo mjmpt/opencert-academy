@@ -1,0 +1,16 @@
+id: saa-q-0057
+exam: saa-c03
+lang: pt-br
+scenario: "Um banco RDS de produção precisa fazer failover automaticamente se a sua Zona de Disponibilidade falhar."
+question: "O que deve ser ativado?"
+options:
+  - { id: a, text: "Implantação Multi-AZ" }
+  - { id: b, text: "Uma réplica de leitura na mesma AZ" }
+  - { id: c, text: "Um tamanho de instância maior" }
+  - { id: d, text: "Somente snapshots manuais" }
+explanation:
+  correct: "O Multi-AZ mantém um standby em outra AZ, com failover automático."
+  wrong:
+    b: "Está no mesmo domínio de falha."
+    c: "Não é resiliência."
+    d: "Recuperação lenta."

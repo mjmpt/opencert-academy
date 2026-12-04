@@ -1,0 +1,31 @@
+id: sp8-q-0034
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security team creates a fake administrator credential that no real process uses and alerts on any attempt to use it."
+question: "What is this?"
+options:
+  - { id: a, text: "A honeytoken" }
+  - { id: b, text: "A canary deployment" }
+  - { id: c, text: "A captive portal" }
+  - { id: d, text: "An allow list" }
+answer: [a]
+explanation:
+  correct: "A honeytoken is a decoy credential or record; any use signals an intruder."
+  wrong:
+    b: "That is a release technique."
+    c: "That is a guest network login page."
+    d: "That defines approved items."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-11-22
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

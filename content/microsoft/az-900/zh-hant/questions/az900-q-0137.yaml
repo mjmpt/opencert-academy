@@ -1,0 +1,16 @@
+id: az900-q-0137
+exam: az-900
+lang: zh-hant
+scenario: "團隊新增網路安全性群組來限制子網路之間的流量。"
+question: "這是哪一個縱深防禦 (defense-in-depth) 層？"
+options:
+  - { id: a, text: "網路" }
+  - { id: b, text: "實體安全性" }
+  - { id: c, text: "資料" }
+  - { id: d, text: "應用程式" }
+explanation:
+  correct: "網路層會限制資源之間的通訊。"
+  wrong:
+    b: "資料中心建築物。"
+    c: "保護資料本身。"
+    d: "保護程式碼。"

@@ -1,0 +1,16 @@
+id: az900-q-0161
+exam: az-900
+lang: id
+scenario: "Advisor merekomendasikan untuk mematikan VM yang rata-rata penggunaan CPU-nya 2% selama dua minggu."
+question: "Kategori Advisor manakah ini?"
+options:
+  - { id: a, text: "Cost" }
+  - { id: b, text: "Reliability" }
+  - { id: c, text: "Security" }
+  - { id: d, text: "Operational excellence" }
+explanation:
+  correct: "Right-sizing atau mematikan sumber daya yang kurang digunakan adalah rekomendasi cost."
+  wrong:
+    b: "Tentang kontinuitas."
+    c: "Tentang ancaman."
+    d: "Tentang efisiensi proses."

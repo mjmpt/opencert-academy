@@ -1,0 +1,16 @@
+id: sc900-q-0040
+exam: sc-900
+lang: pt-br
+scenario: "Os contratos devem ser guardados por sete anos após a criação e depois excluídos, e os termos de consentimento assinados não podem ser editados."
+question: "Qual abordagem serve?"
+options:
+  - { id: a, text: "Rótulos de confidencialidade para ambos" }
+  - { id: b, text: "Políticas de DLP para ambos" }
+  - { id: c, text: "Excluir os contratos manualmente todo ano" }
+  - { id: d, text: "Rótulos de retenção de sete anos para os contratos e um rótulo que declara os termos de consentimento como registros" }
+explanation:
+  correct: "Rótulos de retenção controlam guarda e exclusão por item; declarar itens como registros restringe edição e exclusão."
+  wrong:
+    a: "Esses rótulos protegem conteúdo; não gerenciam retenção."
+    b: "A DLP impede compartilhamento."
+    c: "Sujeito a erros e sem garantia."

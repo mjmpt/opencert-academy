@@ -1,0 +1,16 @@
+id: az900-q-0052
+exam: az-900
+lang: it
+scenario: "Un architetto della sicurezza spiega il progetto dell'azienda al nuovo personale. \"Se un aggressore supera il nostro firewall, i network security groups limitano comunque il traffico tra le subnet. Se raggiunge una VM, questa è aggiornata con le patch ed esegue la protezione degli endpoint. Se raggiunge il database, i dati sono crittografati.\""
+question: "Quale approccio sta descrivendo l'architetto?"
+options:
+  - { id: a, text: "Defense in depth" }
+  - { id: b, text: "Il modello di responsabilità condivisa" }
+  - { id: c, text: "Il modello basato sui consumi" }
+  - { id: d, text: "Single sign-on" }
+explanation:
+  correct: "La difesa in profondità (defense in depth) utilizza diversi livelli di protezione, come il perimetro, la rete, il calcolo, l'applicazione e i dati, in modo che se un livello viene violato, quello successivo continui a proteggere i dati."
+  wrong:
+    b: Il modello di responsabilità condivisa suddivide i compiti tra Microsoft e il cliente. Non è un design di sicurezza multilivello.
+    c: Il modello basato sui consumi riguarda il pagamento di ciò che si usa.
+    d: "Il single sign-on è una funzionalità di identità, non un design multilivello."

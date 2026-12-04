@@ -1,0 +1,16 @@
+id: cissp-q-0068
+exam: isc2-cissp
+lang: de
+scenario: "Mitarbeiter melden sich über ihren Unternehmens-Identity-Provider bei einer SaaS-Anwendung an."
+question: "Welche Partei authentifiziert den Benutzer?"
+options:
+  - { id: a, text: "Die SaaS-Anwendung (Relying Party)" }
+  - { id: b, text: "Der Identity Provider" }
+  - { id: c, text: "Der Browser des Benutzers" }
+  - { id: d, text: "Die Zertifizierungsstelle (Certificate Authority)" }
+explanation:
+  correct: "Bei der Föderation authentifiziert der IdP und stellt eine Assertion aus, die die Relying Party akzeptiert."
+  wrong:
+    a: "Sie vertraut der Assertion."
+    c: "Er überträgt lediglich Nachrichten."
+    d: "Sie stellt Zertifikate aus, keine Anmeldungen."

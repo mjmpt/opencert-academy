@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: de
+scenario: "Das Team möchte Latenz und Paketverlust zwischen der Webebene und einem lokalen Zahlungsdienst im Zeitverlauf mit Warnungen verfolgen."
+question: "Welche Funktion passt?"
+options:
+  - { id: a, text: "Aktivitätsprotokoll" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP-Flussüberprüfung" }
+  - { id: d, text: "Verbindungsmonitor in Network Watcher" }
+explanation:
+  correct: "Der Verbindungsmonitor testet kontinuierlich Konnektivität, Latenz und Paketverlust zwischen Endpunkten und kann Warnungen auslösen."
+  wrong:
+    a: "Ereignisse auf Steuerungsebene."
+    b: "Empfehlungen."
+    c: "Eine einmalige NSG-Prüfung."

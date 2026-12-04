@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: de
+scenario: "Eine Aufsichtsbehörde verlangt, dass das Unternehmen die Schlüssel, mit denen seine ruhenden Speicherdaten verschlüsselt werden, selbst verwaltet und rotiert."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Vom Kunden verwaltete Schlüssel in Azure Key Vault" }
+  - { id: b, text: "Verschlüsselung deaktivieren" }
+  - { id: c, text: "SAS-Token" }
+  - { id: d, text: "Nur von Microsoft verwaltete Schlüssel" }
+explanation:
+  correct: "Vom Kunden verwaltete Schlüssel in Key Vault oder Managed HSM ermöglichen es dem Unternehmen, Verschlüsselungsschlüssel zu verwalten und zu rotieren."
+  wrong:
+    b: "Die Verschlüsselung ruhender Daten lässt sich nicht deaktivieren und würde gegen die Vorgabe verstoßen."
+    c: "Dient dem Zugriff, nicht der Verschlüsselung."
+    d: "Microsoft kontrolliert diese Schlüssel."

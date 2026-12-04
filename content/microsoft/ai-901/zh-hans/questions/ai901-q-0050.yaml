@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: zh-hans
+scenario: "博物馆的自助终端应快速回答口头提问，并支持自然的轮流对话。"
+question: "哪个选项最合适？"
+options:
+  - { id: a, text: "对访客照片进行 OCR" }
+  - { id: b, text: "图像生成模型" }
+  - { id: c, text: "部署在 Foundry 中、支持音频的多模态模型" }
+  - { id: d, text: "关键短语提取" }
+explanation:
+  correct: "支持音频的模型直接接收语音提示，可降低延迟。"
+  wrong:
+    a: "无关。"
+    b: "无关。"
+    d: "仅限文本。"

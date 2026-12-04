@@ -1,0 +1,31 @@
+id: dva-q-0070
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Lambda function must publish a custom business metric per request with no added API call latency."
+question: "Which method fits best?"
+options:
+  - { id: a, text: "PutMetricData on every invocation" }
+  - { id: b, text: "CloudWatch Embedded Metric Format log lines" }
+  - { id: c, text: "A metric filter counting every log line" }
+  - { id: d, text: "X-Ray metadata" }
+answer: [b]
+explanation:
+  correct: "EMF writes metrics inside structured log lines; CloudWatch extracts them asynchronously."
+  wrong:
+    a: "Adds a synchronous API call to each request."
+    c: "Counts lines but cannot easily publish arbitrary values per dimension."
+    d: "Not a CloudWatch metric."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html
+    title: "Embedded Metric Format"
+    checked: 2026-11-24
+    expect: ["embedded metric format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

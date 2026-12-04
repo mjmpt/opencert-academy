@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: id
+scenario: "Asisten layanan pelanggan memberikan pilihan kata yang sedikit berbeda setiap saat dan terkadang menambahkan detail kreatif yang tidak diinginkan oleh perusahaan."
+question: "Perubahan parameter manakah yang paling membantu?"
+options:
+  - { id: a, text: "Tingkatkan token maksimum" }
+  - { id: b, text: "Turunkan temperatur" }
+  - { id: c, text: "Tingkatkan penalti frekuensi saja" }
+  - { id: d, text: "Hapus pesan sistem" }
+explanation:
+  correct: "Temperatur yang lebih rendah membuat keluaran lebih terfokus dan konsisten."
+  wrong:
+    a: "Hal itu memungkinkan jawaban yang lebih panjang."
+    c: "Hal itu mengurangi pengulangan, bukan kreativitas."
+    d: "Hal itu menghapus aturan yang harus diikuti model."

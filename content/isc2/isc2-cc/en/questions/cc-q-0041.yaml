@@ -1,0 +1,31 @@
+id: cc-q-0041
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A law firm wants to donate old laptops. The IT assistant suggests deleting the client folders and emptying the recycle bin."
+question: "What should the firm do instead?"
+options:
+  - { id: a, text: "Format the drives quickly" }
+  - { id: b, text: "Keep a list of what was deleted" }
+  - { id: c, text: "Rename the folders" }
+  - { id: d, text: "Sanitize the drives (for example purge with cryptographic erase) or destroy them, and keep a certificate" }
+answer: [d]
+explanation:
+  correct: "Deleting or formatting does not remove data. NIST SP 800-88 describes clear, purge and destroy; media leaving the organization needs purge or destroy."
+  wrong:
+    a: "A quick format leaves data recoverable."
+    b: "Records do not remove data."
+    c: "Renaming changes nothing."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-11-22
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

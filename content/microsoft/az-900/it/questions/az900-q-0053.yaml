@@ -1,0 +1,16 @@
+id: az900-q-0053
+exam: az-900
+lang: it
+scenario: "Una società di video carica 5 TB di filmati grezzi in Azure ogni mese e consente ai clienti di scaricare 40 TB di video finiti da Azure ogni mese. Il CFO chiede quale parte di questo traffico probabilmente comparirà sulla bolletta."
+question: "Quale affermazione è corretta?"
+options:
+  - { id: a, text: "I dati in uscita da Azure vengono fatturati, mentre i dati in entrata in Azure sono generalmente gratuiti" }
+  - { id: b, text: "I dati in entrata in Azure vengono fatturati, mentre quelli in uscita sono gratuiti" }
+  - { id: c, text: "Tutto il traffico di rete è incluso nel prezzo dell'account di archiviazione" }
+  - { id: d, text: "Il traffico viene fatturato solo quando attraversa una zona di disponibilità" }
+explanation:
+  correct: "Il traffico di rete è uno dei fattori che influenzano i costi. Il trasferimento dati in ingresso (ingress) è generalmente gratuito, mentre il trasferimento dati in uscita (egress) da Azure viene fatturato. Qui i 40 TB di download generano il costo della larghezza di banda."
+  wrong:
+    b: È il contrario. L'ingresso è generalmente gratuito e l'uscita viene fatturata.
+    c: La capacità di archiviazione e il trasferimento dei dati vengono fatturati separatamente.
+    d: "Parte del traffico tra zone e aree viene fatturato, ma il traffico Internet in uscita è il costo principale in questo caso."

@@ -1,0 +1,16 @@
+id: a85-q-0048
+exam: hpe6-a85
+lang: ja
+scenario: "教職員がスタッフのSSIDに接続しますが、VLAN 1に入ってしまいます。RADIUSのログには、スタッフの役割が表示されていて、VLANの属性がありません。"
+question: "何を修正すべきですか。"
+options:
+  - { id: a, text: "RADIUSのポリシーがVLANの属性を返すようにする（または役割がVLANを設定する）" }
+  - { id: b, text: "APのチャネル幅" }
+  - { id: c, text: "PoEのクラス" }
+  - { id: d, text: "SSIDの名前" }
+explanation:
+  correct: "動的なVLANの割り当てには、RADIUSからの属性、または役割の対応付けが必要です。"
+  wrong:
+    b: "関係ありません。"
+    c: "関係ありません。"
+    d: "関係ありません。"

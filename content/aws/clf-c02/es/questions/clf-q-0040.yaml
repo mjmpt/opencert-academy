@@ -1,0 +1,21 @@
+id: clf-q-0040
+exam: clf-c02
+lang: es
+scenario: >
+  Un equipo de TI quiere un único lugar para definir horarios y retención de copias de volúmenes
+  EBS, bases de datos RDS y sistemas de archivos EFS en todas sus cuentas.
+question: >
+  ¿Qué servicio debe usar?
+options:
+  - { id: a, text: "Reglas de S3 Lifecycle" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: >
+    AWS Backup centraliza y automatiza las copias de muchos servicios de AWS, con planes de copia
+    y reglas de retención.
+  wrong:
+    a: "Las reglas de ciclo de vida mueven o caducan objetos de S3; no hacen copias de EBS o RDS."
+    b: "Storage Gateway conecta sistemas locales con el almacenamiento en la nube."
+    d: "Config registra la configuración; no hace copias de seguridad."

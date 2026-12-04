@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: de
+scenario: "Eine Webanwendung auf VMs soll automatisch Instanzen hinzufügen, wenn die durchschnittliche CPU-Auslastung hoch ist, und sie wieder entfernen, wenn die Last sinkt."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Verfügbarkeitsgruppen" }
+  - { id: b, text: "Virtual Machine Scale Sets mit Autoskalierungsregeln" }
+  - { id: c, text: "Ressourcensperren" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Skalierungsgruppen verwalten Gruppen identischer VMs und skalieren automatisch anhand von Metriken oder Zeitplänen."
+  wrong:
+    a: "Keine Autoskalierung."
+    c: "Verhindern Änderungen."
+    d: "Dient dem Fernzugriff."

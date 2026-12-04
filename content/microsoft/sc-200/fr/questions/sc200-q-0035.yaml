@@ -1,0 +1,16 @@
+id: sc200-q-0035
+exam: sc-200
+lang: fr
+scenario: "Un incident montre un e-mail d'hameçonnage, un processus malveillant sur un ordinateur portable, une requête Kerberos suspecte et une nouvelle règle de transfert de boîte aux lettres, sur plusieurs heures."
+question: "Comment l'analyste doit-il aborder cet incident ?"
+options:
+  - { id: a, text: "Fermer chaque alerte séparément" }
+  - { id: b, text: "Investiguer uniquement l'ordinateur portable" }
+  - { id: c, text: "Le traiter comme une attaque en plusieurs étapes : reconstituer la chronologie entre messagerie, point de terminaison, identité et boîte aux lettres, recenser toutes les entités, puis confiner" }
+  - { id: d, text: "Attendre d'autres alertes" }
+explanation:
+  correct: "Defender XDR corrèle les alertes entre les domaines dans un même incident ; les analystes suivent la chaîne d'attaque et confinent toutes les entités touchées."
+  wrong:
+    a: "Fait perdre le scénario global de l'attaque."
+    b: "Manque les étapes liées à l'identité et à la messagerie."
+    d: "Laisse l'attaquant poursuivre son action."

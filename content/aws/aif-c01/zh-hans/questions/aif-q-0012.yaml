@@ -1,0 +1,16 @@
+id: aif-q-0012
+exam: aif-c01
+lang: zh-hans
+scenario: "一位架构师希望来自不同团队的代理（agents）能够通过一种标准集成连接到相同的 CRM 和工单工具。"
+question: "哪个概念解决了这个问题？"
+options:
+  - { id: a, text: "思维链提示（Chain-of-thought prompting）" }
+  - { id: b, text: "持续预训练" }
+  - { id: c, text: "提示词缓存" }
+  - { id: d, text: "Model Context Protocol (MCP)" }
+explanation:
+  correct: "MCP 是一种开放协议，用于标准化代理连接到外部工具和数据源的方式。"
+  wrong:
+    a: "这是一种推理技术。"
+    b: "这是在领域数据上训练模型。"
+    c: "这是重用重复的提示词前缀。"

@@ -1,0 +1,16 @@
+id: sc200-q-0047
+exam: sc-200
+lang: zh-hant
+scenario: "在發生網路釣魚攻擊活動後，分析師必須找出所有仍留存著特定主旨與附件名稱郵件的信箱。"
+question: "哪一個工具最符合需求？"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Graph 活動記錄" }
+  - { id: c, text: "裝置時間軸" }
+  - { id: d, text: "Microsoft Purview eDiscovery 中搭配關鍵字查詢的內容搜尋 (Content search)" }
+explanation:
+  correct: "內容搜尋可依關鍵字與條件在信箱與網站中尋找項目，並支援匯出或清除工作流程。"
+  wrong:
+    a: "記錄操作動作，而非郵件內容。"
+    b: "記錄 Graph API 請求。"
+    c: "記錄裝置事件。"

@@ -1,0 +1,16 @@
+id: ai901-q-0027
+exam: ai-901
+lang: id
+scenario: "Aplikasi gudang harus membaca label cetak dan tulisan tangan pada kotak."
+question: "Kemampuan Azure Vision manakah yang sesuai?"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "Pembuatan takarir gambar" }
+  - { id: c, text: "Deteksi wajah" }
+  - { id: d, text: "Teks ke suara" }
+explanation:
+  correct: "OCR mengekstrak teks cetak dan tulisan tangan dari gambar."
+  wrong:
+    b: "Mendeskripsikan pemandangan, bukan teks persis."
+    c: "Mendeteksi wajah."
+    d: "Menghasilkan audio."

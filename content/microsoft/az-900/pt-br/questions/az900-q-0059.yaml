@@ -1,0 +1,25 @@
+id: az900-q-0059
+exam: az-900
+lang: pt-br
+scenario: >
+  Um engenheiro cria uma conta de armazenamento no portal do Azure, outro com o
+  Azure PowerShell e um terceiro com um arquivo Bicep. As três requisições são
+  verificadas contra as mesmas permissões de RBAC e as mesmas regras do Azure
+  Policy.
+question: >
+  Qual serviço do Azure recebe e processa as três requisições?
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    O Azure Resource Manager é a camada de implantação e gerenciamento do Azure. O
+    portal, o PowerShell, a CLI, as APIs REST e os modelos enviam as requisições a
+    ele, então os resultados e as verificações de acesso são os mesmos qualquer que
+    seja a ferramenta.
+  wrong:
+    b: "O Azure Monitor coleta métricas e logs. Ele não processa requisições de implantação."
+    c: "O Domain Services oferece recursos de domínio gerenciado, não implantação de recursos."
+    d: "O Service Health informa incidentes do Azure. Ele não trata requisições."

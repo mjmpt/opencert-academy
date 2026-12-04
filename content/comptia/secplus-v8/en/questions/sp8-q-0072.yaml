@@ -1,0 +1,31 @@
+id: sp8-q-0072
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scanner reports an old web server version on a load balancer. The vendor's advisory confirms the fix was backported and the version banner was not changed."
+question: "How should the finding be classified?"
+options:
+  - { id: a, text: "False positive" }
+  - { id: b, text: "False negative" }
+  - { id: c, text: "True positive" }
+  - { id: d, text: "Zero-day" }
+answer: [a]
+explanation:
+  correct: "The scanner reported a vulnerability that is not actually present, which is a false positive. Record the evidence."
+  wrong:
+    b: "A false negative is a real flaw the scanner missed."
+    c: "The flaw is not present."
+    d: "A zero-day has no fix; this one is fixed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-25
+    expect: ["testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

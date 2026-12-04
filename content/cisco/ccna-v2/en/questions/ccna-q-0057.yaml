@@ -1,0 +1,31 @@
+id: ccna-q-0057
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer manages store switches from a vendor's internet dashboard; new devices download their configuration automatically when connected."
+question: "Which management approach is this?"
+options:
+  - { id: a, text: "Device-based" }
+  - { id: b, text: "Cloud-based" }
+  - { id: c, text: "Air-gapped" }
+  - { id: d, text: "Out-of-band only" }
+answer: [b]
+explanation:
+  correct: "Cloud-based management uses a vendor-hosted dashboard with zero-touch provisioning."
+  wrong:
+    a: "That is box-by-box CLI."
+    c: "Not a management approach here."
+    d: "Not described."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

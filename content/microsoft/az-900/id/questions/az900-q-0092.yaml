@@ -1,0 +1,16 @@
+id: az900-q-0092
+exam: az-900
+lang: id
+scenario: "Seorang siswa bertanya berapa banyak availability zones yang dimiliki wilayah Azure yang mendukung zona."
+question: "Apa jawaban yang benar?"
+options:
+  - { id: a, text: "Minimal tiga" }
+  - { id: b, text: "Tepat satu" }
+  - { id: c, text: "Tepat dua" }
+  - { id: d, text: "Selalu sepuluh" }
+explanation:
+  correct: "Wilayah yang mendukung zona memiliki minimal tiga availability zones terpisah."
+  wrong:
+    b: "Maka tidak ada redundansi zona."
+    c: "Terlalu sedikit."
+    d: "Tidak ada aturan seperti itu."

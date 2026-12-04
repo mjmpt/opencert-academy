@@ -1,0 +1,31 @@
+id: a85-q-0038
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The HLD says \"802.1X for staff devices\" but does not say what happens if RADIUS is down."
+question: "What should the implementation engineer do?"
+options:
+  - { id: a, text: "Assume full access on failure" }
+  - { id: b, text: "Block all access on failure" }
+  - { id: c, text: "Raise it with the architect as a gap before work starts" }
+  - { id: d, text: "Ignore it until go-live" }
+answer: [c]
+explanation:
+  correct: "Gaps in the HLD are clarified with the architect before the LLD."
+  wrong:
+    a: "Unapproved security decision."
+    b: "Also an unapproved decision."
+    d: "Too late."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-25
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

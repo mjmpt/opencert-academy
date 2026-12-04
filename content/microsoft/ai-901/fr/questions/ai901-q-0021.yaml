@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: fr
+scenario: "Une équipe crée une application cliente pour son agent et veut éviter de stocker des clés d'API dans l'application."
+question: "Quelle approche d'authentification est recommandée ?"
+options:
+  - { id: a, text: "Écrire la clé en dur dans le code source" }
+  - { id: b, text: "Authentification Microsoft Entra ID avec un accès basé sur les rôles" }
+  - { id: c, text: "Partager une clé unique dans un dépôt public" }
+  - { id: d, text: "Désactiver l'authentification" }
+explanation:
+  correct: "L'authentification Entra ID avec RBAC évite les clés de longue durée et lie l'accès à des identités."
+  wrong:
+    a: "Approche non sécurisée."
+    c: "Approche non sécurisée."
+    d: "Non acceptable."

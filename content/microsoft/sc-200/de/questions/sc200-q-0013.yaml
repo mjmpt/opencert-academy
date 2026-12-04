@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: de
+scenario: "Ein Sentinel-Administrator möchte Empfehlungen, um die Aufnahmekosten zu senken und Lücken bei den Erkennungen zu schließen, basierend auf den tatsächlichen Daten und Regeln des Arbeitsbereichs."
+question: "Welche Funktion liefert das?"
+options:
+  - { id: a, text: "Content Hub" }
+  - { id: b, text: "SOC-Optimierung" }
+  - { id: c, text: "Nur das MITRE-ATT&CK-Blatt" }
+  - { id: d, text: "Watchlists" }
+explanation:
+  correct: "Die SOC-Optimierung liefert Empfehlungen zum Datenwert und zur bedrohungsbasierten Abdeckung, die auf die Umgebung zugeschnitten sind."
+  wrong:
+    a: "Installiert Lösungen, analysiert aber nicht Ihre Nutzung."
+    c: "Zeigt die Abdeckung, aber keine Kostenhinweise."
+    d: "Speichern Referenzdaten."

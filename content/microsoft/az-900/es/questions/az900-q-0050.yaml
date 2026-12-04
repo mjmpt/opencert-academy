@@ -1,0 +1,24 @@
+id: az900-q-0050
+exam: az-900
+lang: es
+scenario: >
+  Una empresa traslada una antigua aplicación de RR. HH. a una VM de Azure. La
+  aplicación autentica a los usuarios con Kerberos y necesita que el servidor esté
+  unido a un dominio con directiva de grupo. La empresa no quiere desplegar,
+  actualizar ni hacer copias de seguridad de controladores de dominio en Azure.
+question: >
+  ¿Qué servicio debe usar la empresa?
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Acceso condicional de Microsoft Entra" }
+  - { id: c, text: "Control de acceso basado en roles de Azure" }
+  - { id: d, text: "Colaboración B2B de Microsoft Entra" }
+explanation:
+  correct: >
+    Microsoft Entra Domain Services ofrece servicios de dominio administrados, como la
+    unión a dominio, la directiva de grupo, LDAP y la autenticación Kerberos o NTLM,
+    sin que tenga que operar sus propios controladores de dominio.
+  wrong:
+    b: "El acceso condicional fija condiciones de inicio de sesión. No ofrece un dominio ni Kerberos."
+    c: "Azure RBAC controla quién puede gestionar recursos de Azure. No es un servicio de dominio."
+    d: "La colaboración B2B invita a usuarios externos como invitados. No une servidores a un dominio."

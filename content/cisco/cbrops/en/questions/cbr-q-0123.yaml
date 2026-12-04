@@ -1,0 +1,31 @@
+id: cbr-q-0123
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A kiosk PC should only ever run three approved programs."
+question: "Which endpoint control fits best?"
+options:
+  - { id: a, text: "Application allow listing" }
+  - { id: b, text: "A deny list of known malware" }
+  - { id: c, text: "A host firewall alone" }
+  - { id: d, text: "Disk encryption" }
+answer: [a]
+explanation:
+  correct: "An allow list permits only approved executables, which blocks unknown programs by default."
+  wrong:
+    b: "New malware is not on the list."
+    c: "Controls traffic, not programs."
+    d: "Protects data at rest."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops"
+    checked: 2026-11-25
+    expect: ["malware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

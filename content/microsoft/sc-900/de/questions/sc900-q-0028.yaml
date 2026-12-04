@@ -1,0 +1,16 @@
+id: sc900-q-0028
+exam: sc-900
+lang: de
+scenario: "Sicherheitsdaten von Firewalls, AWS, Microsoft 365 und lokalen Servern müssen zur Korrelation und Suche an einem Ort gesammelt werden."
+question: "Welche Sentinel-Funktion bringt die Daten hinein?"
+options:
+  - { id: a, text: "Playbooks" }
+  - { id: b, text: "Arbeitsmappen (Workbooks)" }
+  - { id: c, text: "Datenconnectors (Data Connectors)" }
+  - { id: d, text: "Aufbewahrungsrichtlinien" }
+explanation:
+  correct: "Datenconnectors erfassen Daten aus Microsoft- und Drittanbieterquellen in Sentinel."
+  wrong:
+    a: "Reagieren auf Vorfälle."
+    b: "Visualisieren Daten."
+    d: "Purview-Datenlebenszyklus."

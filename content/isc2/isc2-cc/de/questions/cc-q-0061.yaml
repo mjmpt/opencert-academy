@@ -1,0 +1,16 @@
+id: cc-q-0061
+exam: isc2-cc
+lang: de
+scenario: "Nach dem Einspielen von Patches und der Einrichtung von Backups verbleibt ein gewisses Ransomware-Risiko, und die Geschäftsleitung bestätigt schriftlich, dass es innerhalb der Grenzwerte liegt."
+question: "Wie wird dieses verbleibende Risiko genannt?"
+options:
+  - { id: a, text: "Inhärentes Risiko" }
+  - { id: b, text: "Gesamtrisiko" }
+  - { id: c, text: "Bedrohung" }
+  - { id: d, text: "Restrisiko" }
+explanation:
+  correct: "Das Restrisiko verbleibt nach der Risikobehandlung und muss innerhalb der Risikotoleranz liegen."
+  wrong:
+    a: "Das ist das Risiko vor Anwendung von Kontrollen."
+    b: "Das ist nicht der passende Fachbegriff."
+    c: "Das bezeichnet eine Schadensquelle."

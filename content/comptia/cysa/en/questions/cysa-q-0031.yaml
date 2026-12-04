@@ -1,0 +1,31 @@
+id: cysa-q-0031
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After the monthly patch deployment, some servers still show the same vulnerabilities in the next scan. Nobody had checked whether the patches installed."
+question: "Which step was missing from the patch process?"
+options:
+  - { id: a, text: "Verification after deployment" }
+  - { id: b, text: "Asset discovery" }
+  - { id: c, text: "Risk transfer" }
+  - { id: d, text: "Threat hunting" }
+answer: [a]
+explanation:
+  correct: "Patch management includes verifying that patches were applied and the vulnerability is gone, often by rescanning. NIST SP 800-40 Rev. 4 treats patching as a full maintenance process."
+  wrong:
+    b: "The servers were known."
+    c: "Not related to patch success."
+    d: "Hunting looks for attackers, not patch results."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-23
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

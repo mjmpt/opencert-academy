@@ -1,0 +1,19 @@
+id: az900-q-0034
+exam: az-900
+lang: id
+scenario: >
+  Pengembang ingin melihat waktu respons, tingkat kegagalan (failure rates), dan panggilan database yang lambat dari aplikasi web pelanggan mereka, serta melacak halaman mana yang paling sering gagal.
+question: >
+  Fitur mana dari Azure Monitor yang paling sesuai?
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Resource Health" }
+explanation:
+  correct: >
+    Application Insights memantau kinerja aplikasi: tingkat permintaan, waktu respons, tingkat kegagalan, dependensi seperti panggilan database, dan pengecualian (exceptions).
+  wrong:
+    b: Service Health melaporkan insiden dan pemeliharaan platform Azure, bukan perilaku aplikasi Anda.
+    c: Advisor memberikan rekomendasi konfigurasi, bukan telemetri tingkat permintaan.
+    d: Resource Health menunjukkan apakah sumber daya Azure tersedia, bukan halaman mana dari aplikasi Anda yang gagal.

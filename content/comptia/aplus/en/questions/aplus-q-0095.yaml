@@ -1,0 +1,31 @@
+id: aplus-q-0095
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A laptop sleeps during long presentations while plugged in."
+question: "Which Control Panel applet changes this?"
+options:
+  - { id: a, text: "Internet Options" }
+  - { id: b, text: "Programs and Features" }
+  - { id: c, text: "Mail" }
+  - { id: d, text: "Power Options" }
+answer: [d]
+explanation:
+  correct: "Power Options sets sleep, display and lid actions."
+  wrong:
+    a: "Browser settings."
+    b: "Apps."
+    c: "Outlook profiles."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-2-v15/
+    title: "CompTIA A+ Core 2 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1202"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

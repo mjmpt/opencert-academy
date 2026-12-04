@@ -1,0 +1,16 @@
+id: ace-q-0048
+exam: gcp-ace
+lang: ja
+scenario: "バッチ ジョブが毎晩実行され、中断を許容でき、Compute Engine でのコストをできるだけ低く抑える必要があります。"
+question: "どの VM オプションが適していますか。"
+options:
+  - { id: a, text: "単一テナント ノード (Sole-tenant nodes)" }
+  - { id: b, text: "短いジョブに対する確約利用の標準 VM" }
+  - { id: c, text: "Shielded VM のみ" }
+  - { id: d, text: "Spot VM" }
+explanation:
+  correct: "Spot VM ははるかに安価ですが、プリエンプトされる可能性があります。"
+  wrong:
+    a: "専用ハードウェアであり、コストが高くなります。"
+    b: "確約利用割引は安定した継続利用に適しています。"
+    c: "コスト モデルではなくセキュリティ機能です。"

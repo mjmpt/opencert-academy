@@ -1,0 +1,31 @@
+id: cissp-q-0192
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch router uses static packet filters. To let replies to outbound web requests come back, the admin opened all inbound TCP ports above 1023 from any source."
+question: "Which component would let the branch drop that broad rule?"
+options:
+  - { id: a, text: "A stateful firewall that allows return traffic only for connections started from inside" }
+  - { id: b, text: "A second static packet filter in series" }
+  - { id: c, text: "A network hub" }
+  - { id: d, text: "A load balancer" }
+answer: [a]
+explanation:
+  correct: "A stateful firewall keeps a connection table. It admits inbound packets that belong to a session the inside host opened, so no broad inbound range is needed."
+  wrong:
+    b: "Static filters do not track sessions either, so the same broad rule would be needed."
+    c: "A hub repeats traffic and filters nothing."
+    d: "Spreads load across servers; it is not an access control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-02
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

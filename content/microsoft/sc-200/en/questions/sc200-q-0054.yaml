@@ -1,0 +1,31 @@
+id: sc200-q-0054
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a device is compromised, the analyst wants to see which other devices, accounts and resources an attacker could reach from it."
+question: "Which capability shows this?"
+options:
+  - { id: a, text: "A Sentinel watchlist" }
+  - { id: b, text: "Device timeline" }
+  - { id: c, text: "A hunting graph showing the blast radius" }
+  - { id: d, text: "Secure Score history" }
+answer: [c]
+explanation:
+  correct: "Hunting graphs visualize entity relationships and paths, including the blast radius from a compromised asset."
+  wrong:
+    a: "Reference data."
+    b: "Events on one device."
+    d: "Posture trend."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview
+    title: "Advanced hunting overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["advanced hunting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

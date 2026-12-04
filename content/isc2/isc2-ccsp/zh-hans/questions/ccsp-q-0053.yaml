@@ -1,0 +1,16 @@
+id: ccsp-q-0053
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一家云提供商展示了其 ISO/IEC 27001 证书。审计员希望查看该提供商应用了哪些附录 A 控制措施以及为何排除其他控制措施。"
+question: "审计员应当索取哪份文件？"
+options:
+  - { id: a, text: "渗透测试报告" }
+  - { id: b, text: "云提供商的营销白皮书" }
+  - { id: c, text: "云提供商的价格表" }
+  - { id: d, text: "适用性声明（Statement of Applicability）" }
+explanation:
+  correct: "适用性声明列出了所选定的控制措施、其实施状态以及排除某些控制措施的理由。"
+  wrong:
+    a: "列出的是发现的漏洞问题，而非控制措施的选择情况。"
+    b: "并非经过审计的证据。"
+    c: "与此无关。"

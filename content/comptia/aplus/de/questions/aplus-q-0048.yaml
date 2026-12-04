@@ -1,0 +1,16 @@
+id: aplus-q-0048
+exam: aplus
+lang: de
+scenario: "Ein PC verliert bei jedem Trennen vom Stromnetz Datum und Uhrzeit sowie einige Firmware-Einstellungen."
+options:
+  - { id: a, text: "Das Netzteil" }
+  - { id: b, text: "Die CPU" }
+  - { id: c, text: "Der RAM" }
+  - { id: d, text: "Die CMOS-Batterie" }
+question: "Was sollte ersetzt werden?"
+explanation:
+  correct: "Die Knopfzelle hält die Echtzeituhr und die Einstellungen aufrecht, wenn der PC keinen Strom hat."
+  wrong:
+    a: "Würde die Stromversorgung beeinträchtigen, nicht das Speichern von Einstellungen."
+    b: "Unerheblich."
+    c: "Unerheblich."

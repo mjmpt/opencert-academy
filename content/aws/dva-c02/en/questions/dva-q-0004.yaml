@@ -1,0 +1,31 @@
+id: dva-q-0004
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application calls DynamoDB through the AWS SDK. During a traffic spike, some calls fail with throttling errors."
+question: "What should the code do with these errors?"
+options:
+  - { id: a, text: "Retry immediately in a tight loop until success" }
+  - { id: b, text: "Treat them as permanent failures and drop the request" }
+  - { id: c, text: "Switch to a different AWS Region on every error" }
+  - { id: d, text: "Retry with exponential backoff and jitter, as the SDK retry modes do" }
+answer: [d]
+explanation:
+  correct: "Throttling errors are retryable. Exponential backoff with jitter spreads retries out, and the SDK standard and adaptive retry modes implement it."
+  wrong:
+    a: "Makes throttling worse by adding load."
+    b: "Throttling is transient; dropping loses work."
+    c: "Adds complexity and does not address the cause."
+sources:
+  - url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+    title: "Retry behavior (AWS SDKs and Tools)"
+    checked: 2026-11-24
+    expect: ["retry", "backoff"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

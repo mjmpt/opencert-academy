@@ -1,0 +1,31 @@
+id: saa-q-0005
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Web servers in a private subnet must accept traffic only from the Application Load Balancer."
+question: "How should the web servers' security group be configured?"
+options:
+  - { id: a, text: "Allow port 443 from 0.0.0.0/0" }
+  - { id: b, text: "Allow the application port from the load balancer's security group" }
+  - { id: c, text: "Use a network ACL deny rule for all other traffic only" }
+  - { id: d, text: "Allow all traffic from the VPC CIDR" }
+answer: [b]
+explanation:
+  correct: "Referencing the load balancer's security group lets only traffic from the ALB reach the instances, even as IPs change."
+  wrong:
+    a: "That allows the whole internet."
+    c: "NACLs are coarse and stateless; the security group should reference the ALB."
+    d: "Broader than needed."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Security groups (Amazon VPC)"
+    checked: 2026-11-22
+    expect: ["security group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

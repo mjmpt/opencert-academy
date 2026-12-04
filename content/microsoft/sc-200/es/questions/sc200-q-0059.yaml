@@ -1,0 +1,16 @@
+id: sc200-q-0059
+exam: sc-200
+lang: es
+scenario: "Las detecciones necesitan conteos por hora de registros de red de alto volumen, pero consultar la tabla detallada cada vez es lento y costoso."
+question: "¿Qué debe usar el equipo?"
+options:
+  - { id: a, text: "Un workspace más grande" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "Reglas de resumen que agregan los datos en una tabla de resumen según una programación" }
+  - { id: d, text: "Bookmarks" }
+explanation:
+  correct: "Las reglas de resumen agregan datos según una programación en tablas personalizadas _CL, que las consultas y reglas pueden usar a bajo costo."
+  wrong:
+    a: "Los workspaces no tienen tamaños para esto."
+    b: "Sirve para notificaciones durante las búsquedas."
+    d: "Guarda resultados individuales."

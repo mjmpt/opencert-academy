@@ -1,0 +1,16 @@
+id: az104-q-0013
+exam: az-104
+lang: fr
+scenario: "Un partenaire d'impression a besoin d'un accès en lecture seule à un conteneur Blob pendant sept jours, sans recevoir aucune clé de compte."
+question: "Que faut-il lui fournir ?"
+options:
+  - { id: a, text: "La clé d'accès du compte de stockage" }
+  - { id: b, text: "Un jeton SAS avec l'autorisation de lecture et une expiration à sept jours" }
+  - { id: c, text: "Le rôle Propriétaire sur l'abonnement" }
+  - { id: d, text: "Un accès anonyme public sur le compte" }
+explanation:
+  correct: "Une signature d'accès partagé accorde des autorisations limitées sur des ressources précises pour une durée définie."
+  wrong:
+    a: "Donne un accès complet au compte."
+    c: "Bien trop large."
+    d: "Expose les données à tout le monde."

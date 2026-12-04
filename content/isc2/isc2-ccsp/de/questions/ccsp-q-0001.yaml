@@ -1,0 +1,16 @@
+id: ccsp-q-0001
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen bezeichnet seinen Colocation-Vertrag, bei dem es Racks kauft und eigene Server betreibt, als \"Private Cloud\"."
+question: "Welches fehlende Merkmal zeigt, dass es sich um Hosting und nicht um Cloud Computing handelt?"
+options:
+  - { id: a, text: "Breiter Netzwerkzugriff (Broad Network Access)" }
+  - { id: b, text: "Bedarfsgerechter Self-Service mit gepoolten, gemessenen Ressourcen" }
+  - { id: c, text: "Verschlüsselung im Ruhezustand" }
+  - { id: d, text: "Einsatz von Virtualisierung" }
+explanation:
+  correct: "NIST SP 800-145 verlangt On-Demand Self-Service, Resource Pooling, Rapid Elasticity und Measured Service."
+  wrong:
+    a: "Colocation-Server können über das Netzwerk erreichbar sein."
+    c: "Kein definierendes Cloud-Merkmal."
+    d: "Virtualisierung allein macht noch keine Cloud."

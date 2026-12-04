@@ -1,0 +1,16 @@
+id: aplus-q-0070
+exam: aplus
+lang: de
+scenario: "Die Festplatte eines Laptops macht Klickgeräusche und S.M.A.R.T. meldet eine Warnung. Der Benutzer hat kein Backup."
+question: "Was sollte als Erstes getan werden?"
+options:
+  - { id: a, text: "chkdsk /r ausführen" }
+  - { id: b, text: "Das Laufwerk defragmentieren" }
+  - { id: c, text: "Windows neu installieren" }
+  - { id: d, text: "Die wichtigen Daten des Benutzers sofort vom Laufwerk kopieren" }
+explanation:
+  correct: "Schützen Sie bei einem ausfallenden Laufwerk zuerst die Daten."
+  wrong:
+    a: "Beansprucht ein beschädigtes Laufwerk zu stark."
+    b: "Beansprucht es weiter."
+    c: "Zerstört Daten."

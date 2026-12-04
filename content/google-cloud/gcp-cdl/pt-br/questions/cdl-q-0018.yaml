@@ -1,0 +1,16 @@
+id: cdl-q-0018
+exam: gcp-cdl
+lang: pt-br
+scenario: "Um conjunto de treinamento para um modelo de evasão de clientes tem o mesmo cliente três ou quatro vezes, em registros um pouco diferentes."
+question: "Qual dimensão de qualidade de dados é afetada?"
+options:
+  - { id: a, text: "Atualidade" }
+  - { id: b, text: "Unicidade" }
+  - { id: c, text: "Validade" }
+  - { id: d, text: "Completude" }
+explanation:
+  correct: "Registros duplicados são um problema de unicidade. Eles distorcem o que o modelo aprende."
+  wrong:
+    a: "Atualidade trata de quão recentes são os dados."
+    c: "Validade trata de formato e regras."
+    d: "Completude trata de valores ausentes."

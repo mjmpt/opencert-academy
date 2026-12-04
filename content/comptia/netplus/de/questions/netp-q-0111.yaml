@@ -1,0 +1,16 @@
+id: netp-q-0111
+exam: netplus
+lang: de
+scenario: "Ein Administrator möchte sehen, welche Prozesse auf einem Linux-Server auf welchen TCP- und UDP-Ports lauschen."
+question: "Welcher Befehl eignet sich dafür?"
+options:
+  - { id: a, text: "ip route" }
+  - { id: b, text: "ss -tulpn" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "dig" }
+explanation:
+  correct: "ss zeigt Sockets, lauschende Ports und die zugehörigen Prozesse an."
+  wrong:
+    a: "Routing-Tabelle."
+    c: "Erreichbarkeit."
+    d: "DNS-Abfragen."

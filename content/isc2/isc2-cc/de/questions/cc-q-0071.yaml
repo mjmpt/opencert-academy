@@ -1,0 +1,16 @@
+id: cc-q-0071
+exam: isc2-cc
+lang: de
+scenario: "Ein Studierender listet die ISC2-Kanons auf."
+question: "Welcher Kanon steht an erster Stelle?"
+options:
+  - { id: a, text: "Den Berufsstand fördern und schützen" }
+  - { id: b, text: "Auftraggebern sorgfältige und kompetente Dienste leisten" }
+  - { id: c, text: "Die Gesellschaft, das Gemeinwohl, das notwendige öffentliche Vertrauen und die Infrastruktur schützen" }
+  - { id: d, text: "Ehrenhaft, ehrlich, gerecht, verantwortungsbewusst und rechtmäßig handeln" }
+explanation:
+  correct: "Der Schutz der Gesellschaft ist der erste Kanon."
+  wrong:
+    a: "Das ist der vierte Kanon."
+    b: "Das ist der dritte Kanon."
+    d: "Das ist der zweite Kanon."

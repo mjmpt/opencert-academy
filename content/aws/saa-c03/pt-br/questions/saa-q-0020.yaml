@@ -1,0 +1,16 @@
+id: saa-q-0020
+exam: saa-c03
+lang: pt-br
+scenario: "Um site roda em duas Regiões. O tráfego deve ir para a Região primária e passar para a secundária só quando a primária falhar nos health checks."
+question: "Qual política de roteamento do Route 53 se encaixa?"
+options:
+  - { id: a, text: "Ponderada" }
+  - { id: b, text: "Latência" }
+  - { id: c, text: "Geolocalização" }
+  - { id: d, text: "Failover" }
+explanation:
+  correct: "O roteamento de failover manda o tráfego para a primária enquanto ela está saudável e para a secundária quando os health checks falham."
+  wrong:
+    a: "A ponderada divide o tráfego por porcentagem."
+    b: "A de latência manda os usuários para a Região mais rápida, não é ativo-passivo."
+    c: "Roteia pela localização do usuário."

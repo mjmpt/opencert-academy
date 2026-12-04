@@ -1,0 +1,16 @@
+id: cc-q-0033
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司的网站每天晚上都无法访问。日志显示大量请求来自全球数千个不同的 IP 地址。"
+question: "这最可能是哪种攻击？"
+options:
+  - { id: a, text: "中间人攻击" }
+  - { id: b, text: "网络钓鱼" }
+  - { id: c, text: "分布式拒绝服务（DDoS）" }
+  - { id: d, text: "SQL 注入" }
+explanation:
+  correct: "DDoS 通过大量来源（通常是僵尸网络）向服务发送海量请求，使其陷入不可用状态。"
+  wrong:
+    a: "中间人攻击用于拦截流量，而不会使服务器因流量泛滥而瘫痪。"
+    b: "网络钓鱼通过消息欺骗人员。"
+    d: "SQL 注入通过输入针对数据库进行攻击，而非通过请求流量规模。"

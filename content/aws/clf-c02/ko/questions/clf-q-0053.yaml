@@ -1,0 +1,16 @@
+id: clf-q-0053
+exam: clf-c02
+lang: ko
+scenario: "운영 엔지니어는 eu-west-1의 AWS 서비스 문제가 지금 회사의 EC2 인스턴스에 영향을 주고 있는지 알고 싶어 합니다."
+question: "엔지니어는 어디를 확인해야 합니까?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "AWS Pricing Calculator" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AWS Health Dashboard는 서비스 장애와 예정된 유지 관리처럼 여러분 계정의 리소스에 영향을 주는 AWS 이벤트를 보여 줍니다."
+  wrong:
+    a: "Trusted Advisor는 모범 사례 점검을 제공하며, 실시간 AWS 이벤트를 보여 주지 않습니다."
+    c: "Pricing Calculator는 비용을 추정합니다."
+    d: "Artifact는 규정 준수 문서를 제공합니다."

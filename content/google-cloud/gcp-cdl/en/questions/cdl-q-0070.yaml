@@ -1,0 +1,31 @@
+id: cdl-q-0070
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Claims adjusters working from home need access to an internal web app without a VPN, based on who they are and whether their device is managed."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Identity-Aware Proxy" }
+  - { id: b, text: "Cloud Interconnect" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Sensitive Data Protection" }
+answer: [a]
+explanation:
+  correct: "Identity-Aware Proxy controls access to applications by user identity and context, a zero-trust alternative to VPN access."
+  wrong:
+    b: "A private link between networks, not per-user access."
+    c: "The goal is to avoid a VPN."
+    d: "Finds and masks sensitive data."
+sources:
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Identity-Aware Proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

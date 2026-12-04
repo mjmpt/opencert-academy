@@ -1,0 +1,16 @@
+id: aplus-q-0116
+exam: aplus
+lang: ja
+scenario: "Linux管理者がUbuntu上にパッケージをインストールする必要があります。"
+question: "正しいコマンドの順序はどれですか。"
+options:
+  - { id: a, text: "dnf install package" }
+  - { id: b, text: "sudo apt update を実行してから sudo apt install package を実行する" }
+  - { id: c, text: "chmod 777 package" }
+  - { id: d, text: "systemctl install package" }
+explanation:
+  correct: "Debian系およびUbuntuでは apt でパッケージをインストールし、update でパッケージ一覧を更新します。"
+  wrong:
+    a: "Red Hat系ディストリビューション向けです。"
+    c: "インストールではなく権限変更のコマンドです。"
+    d: "有効なコマンドではありません。"

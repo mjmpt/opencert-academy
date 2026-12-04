@@ -1,0 +1,16 @@
+id: aif-q-0042
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe financeira quer \"usar IA\" para calcular os juros exatos por atraso devidos em cada fatura, que são definidos por uma fórmula fixa no contrato."
+question: "Qual é a melhor abordagem?"
+options:
+  - { id: a, text: "Treinar um modelo de regressão com faturas passadas" }
+  - { id: b, text: "Usar um modelo de fundação para calcular o valor" }
+  - { id: c, text: "Implementar a fórmula como uma regra em código, sem ML" }
+  - { id: d, text: "Agrupar as faturas por valor antes de tudo" }
+explanation:
+  correct: "Quando é preciso um resultado específico e exato e a regra é conhecida, um cálculo determinístico é a ferramenta certa; o ML acrescenta custo e erro sem benefício."
+  wrong:
+    a: "Um modelo entrega uma previsão, que pode ser diferente do valor exato previsto no contrato."
+    b: "Modelos de fundação não são determinísticos e podem cometer erros de aritmética; a fórmula é conhecida."
+    d: "O agrupamento não calcula um valor exato."

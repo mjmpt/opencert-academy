@@ -1,0 +1,16 @@
+id: ccna-q-0016
+exam: ccna-v2
+lang: ja
+scenario: "2 台のスイッチが、両側で channel-group 1 mode passive を設定した 2 本のリンクで接続されています。"
+question: "結果はどうなりますか。"
+options:
+  - { id: a, text: "LACP の EtherChannel が形成される" }
+  - { id: b, text: "EtherChannel は形成されない" }
+  - { id: c, text: "PAgP の EtherChannel が形成される" }
+  - { id: d, text: "リンクが直ちに err-disabled になる" }
+explanation:
+  correct: "LACP の passive は応答するだけです。両側が passive の場合、ネゴシエーションが始まらず、チャネルは形成されません。"
+  wrong:
+    a: "少なくとも片側は active である必要があります。"
+    c: "Passive は LACP のモードです。"
+    d: "単にバンドルされないだけです。"

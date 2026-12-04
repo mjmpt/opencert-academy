@@ -1,0 +1,16 @@
+id: cc-q-0056
+exam: isc2-cc
+lang: de
+scenario: "Eine Führungskraft bestreitet, eine Zahlung genehmigt zu haben, aber das System weist eine digitale Signatur mit ihrem privaten Schlüssel nach."
+question: "Welche Eigenschaft gewährleistet diese Signatur?"
+options:
+  - { id: a, text: "Nichtabstreitbarkeit" }
+  - { id: b, text: "Verfügbarkeit" }
+  - { id: c, text: "Anonymität" }
+  - { id: d, text: "Vertraulichkeit" }
+explanation:
+  correct: "Eine Signatur, die an den Schlüssel einer bestimmten Person gebunden ist, unterstützt in Verbindung mit einem manipulationssicheren Protokoll die Nichtabstreitbarkeit."
+  wrong:
+    b: "Verfügbarkeit betrifft den Zugriff bei Bedarf."
+    c: "Das Gegenteil ist der Fall."
+    d: "Eine Signatur verbirgt den Inhalt nicht."

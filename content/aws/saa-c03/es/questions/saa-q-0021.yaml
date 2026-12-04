@@ -1,0 +1,16 @@
+id: saa-q-0021
+exam: saa-c03
+lang: es
+scenario: "Una aplicación necesita una base de datos relacional en dos Regiones con replicación inferior a un segundo y la posibilidad de promover la Región secundaria durante una caída regional."
+question: "¿Qué solución encaja?"
+options:
+  - { id: a, text: "RDS Multi-AZ" }
+  - { id: b, text: "Amazon Aurora Global Database" }
+  - { id: c, text: "Tablas globales de DynamoDB" }
+  - { id: d, text: "Instantáneas nocturnas copiadas a otra Región" }
+explanation:
+  correct: "Aurora Global Database replica entre Regiones con un retraso normalmente inferior a un segundo y permite promover una Región secundaria."
+  wrong:
+    a: "Multi-AZ está dentro de una sola Región."
+    c: "Es NoSQL, no relacional."
+    d: "El RPO llegaría a un día."

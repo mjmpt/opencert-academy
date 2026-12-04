@@ -1,0 +1,16 @@
+id: sc200-q-0046
+exam: sc-200
+lang: zh-hant
+scenario: "一項調查需要信箱存取事件 (MailItemsAccessed) 來界定攻擊者讀取了哪些內容，並需要保留長達一年的記錄。"
+question: "哪一種稽核解決方案可提供這些功能？"
+options:
+  - { id: a, text: "採用預設保留期間的 Audit (Standard)" }
+  - { id: b, text: "Defender for Identity" }
+  - { id: c, text: "Audit (Premium)" }
+  - { id: d, text: "eDiscovery 保留" }
+explanation:
+  correct: "Audit (Premium) 增加了更長的保留期間，以及用於鑑識調查的重要事件（例如 MailItemsAccessed）。"
+  wrong:
+    a: "預設保留期間較短，且缺少部分進階智慧事件。"
+    b: "用於監控地端 Active Directory。"
+    d: "用於保留內容，而非提供稽核事件。"

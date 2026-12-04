@@ -1,0 +1,16 @@
+id: sc200-q-0016
+exam: sc-200
+lang: zh-hant
+scenario: "網域控制站必須僅傳送選定的安全性事件識別碼至 Sentinel，以有效控制成本。"
+question: "哪一種方法最為適合？"
+options:
+  - { id: a, text: "搭配所有事件的傳統 Log Analytics 代理程式" }
+  - { id: b, text: "透過 AMA 收集 Windows 安全性事件，並搭配使用 XPath 篩選事件識別碼的資料收集規則" }
+  - { id: c, text: "Azure 活動記錄連接器" }
+  - { id: d, text: "透過 AMA 收集 Syslog" }
+explanation:
+  correct: "AMA 連接器使用資料收集規則，該規則可透過 XPath 查詢選取特定事件。"
+  wrong:
+    a: "代理程式已淘汰且無法進行細微篩選。"
+    c: "用於收集 Azure 控制平面活動，而非 Windows 事件。"
+    d: "適用於 Linux Syslog。"

@@ -1,0 +1,16 @@
+id: netp-q-0012
+exam: netplus
+lang: de
+scenario: "Ein Unternehmen benötigt eine private, dedizierte Verbindung mit vorhersagbarer Latenz von seinem Rechenzentrum zu einem Cloud-Anbieter."
+question: "Welche Option passt?"
+options:
+  - { id: a, text: "Site-to-Site-VPN über das Internet" }
+  - { id: b, text: "Client-VPN" }
+  - { id: c, text: "Öffentliche IP-Adressen auf Cloud-VMs" }
+  - { id: d, text: "Ein Direktverbindungsdienst des Anbieters (zum Beispiel eine dedizierte Zusammenschaltung)" }
+explanation:
+  correct: "Direktverbindungsdienste bieten private Leitungen mit vorhersagbarer Leistung."
+  wrong:
+    a: "Teilt sich den Pfad über das Internet."
+    b: "Pro Gerät."
+    c: "Über das Internet."

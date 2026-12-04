@@ -1,0 +1,16 @@
+id: az104-q-0057
+exam: az-104
+lang: ko
+scenario: "관리자가 공용 IP 주소가 없는 VM에 RDP로 연결해야 합니다."
+question: "어떤 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Azure Load Balancer 인바운드 NAT" }
+  - { id: b, text: "서비스 엔드포인트" }
+  - { id: c, text: "VNet 피어링" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Azure Bastion은 VM 공용 IP 없이 TLS를 통해 RDP 및 SSH를 제공합니다."
+  wrong:
+    a: "여전히 RDP를 공용으로 노출합니다."
+    b: "PaaS 액세스용입니다."
+    c: "네트워크를 연결하는 기능입니다."

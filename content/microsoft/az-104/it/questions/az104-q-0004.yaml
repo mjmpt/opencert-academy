@@ -1,0 +1,16 @@
+id: az104-q-0004
+exam: az-104
+lang: it
+scenario: "Gli utenti devono poter reimpostare la propria password e le nuove password degli utenti ibridi devono applicarsi anche in locale."
+question: "Che cosa deve essere abilitato oltre a SSPR?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Licenze basate sui gruppi" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Writeback delle password in Microsoft Entra Connect" }
+explanation:
+  correct: "Il writeback delle password invia le modifiche di password effettuate nel cloud ad AD locale."
+  wrong:
+    a: "Controlla le condizioni di accesso."
+    b: "Assegna le licenze."
+    c: "Fornisce accesso remoto alle VM."

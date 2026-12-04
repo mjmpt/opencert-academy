@@ -1,0 +1,16 @@
+id: aplus-q-0049
+exam: aplus
+lang: de
+scenario: "Nach dem Hinzufügen einer leistungsstarken GPU schaltet sich ein PC unter Last ab, funktioniert aber im Leerlauf."
+options:
+  - { id: a, text: "Defekter RAM" }
+  - { id: b, text: "Das Netzteil ist unterdimensioniert oder hat keine passende GPU-Stromversorgung" }
+  - { id: c, text: "Falsches Display-Kabel" }
+  - { id: d, text: "Geringer Speicherplatz" }
+question: "Was ist die wahrscheinlichste Ursache?"
+explanation:
+  correct: "Durch Last ausgelöste Abschaltungen nach einem GPU-Upgrade deuten auf das Netzteil hin."
+  wrong:
+    a: "Würde typischerweise Fehler verursachen, keine lastbedingten Abschaltungen."
+    c: "Würde nur das Bild betreffen."
+    d: "Unerheblich."

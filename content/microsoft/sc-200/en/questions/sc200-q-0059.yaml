@@ -1,0 +1,31 @@
+id: sc200-q-0059
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Detections need hourly counts of high-volume network logs, but querying the raw verbose table each time is slow and costly."
+question: "What should the team use?"
+options:
+  - { id: a, text: "A larger workspace" }
+  - { id: b, text: "Livestream" }
+  - { id: c, text: "Summary rules that aggregate the data into a summary table on a schedule" }
+  - { id: d, text: "Bookmarks" }
+answer: [c]
+explanation:
+  correct: "Summary rules aggregate data on a schedule into custom _CL tables that queries and rules can use cheaply."
+  wrong:
+    a: "Workspaces do not have sizes for this."
+    b: "For notifications during hunts."
+    d: "Save individual results."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/summary-rules
+    title: "Aggregate Sentinel data with summary rules (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["summary rules", "_cl"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

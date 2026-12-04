@@ -1,0 +1,16 @@
+id: aif-q-0080
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa faz fine-tuning de um modelo de fundação com os seus próprios dados no Amazon Bedrock e constrói uma aplicação sobre ele. A equipe de governança usa a Generative AI Security Scoping Matrix para classificá-lo."
+question: "Qual escopo se aplica?"
+options:
+  - { id: a, text: "Aplicativo de consumo" }
+  - { id: b, text: "Modelos com fine-tuning" }
+  - { id: c, text: "Aplicativo corporativo" }
+  - { id: d, text: "Modelos treinados por você" }
+explanation:
+  correct: "Personalizar um FM existente com os seus próprios dados coloca a solução no escopo de modelos com fine-tuning, que acrescenta responsabilidade pelos dados de treinamento e pelo modelo personalizado."
+  wrong:
+    a: "Isso é usar um serviço público de IA generativa."
+    c: "Isso é um aplicativo de negócio de terceiros com recursos de IA generativa."
+    d: "Isso significa treinar um modelo do zero."

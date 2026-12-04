@@ -1,0 +1,30 @@
+id: cdl-q-0056
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bank's loan dataset has many records where the annual revenue field is empty."
+question: "Which data quality dimension is affected?"
+options:
+  - { id: a, text: "Completeness" }
+  - { id: b, text: "Uniqueness" }
+  - { id: c, text: "Timeliness" }
+  - { id: d, text: "Consistency" }
+answer: [a]
+explanation:
+  correct: "Completeness asks whether all required data is present. Missing fields reduce model quality."
+  wrong:
+    b: "Uniqueness is about duplicate records."
+    c: "Timeliness is about how current data is."
+    d: "Consistency is about agreement across systems."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

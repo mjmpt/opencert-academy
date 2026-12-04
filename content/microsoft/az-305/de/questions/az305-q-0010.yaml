@@ -1,0 +1,16 @@
+id: az305-q-0010
+exam: az-305
+lang: de
+scenario: "TLS-Zertifikate für 40 Webanwendungen laufen zu unterschiedlichen Zeitpunkten ab. Es kam zu Ausfällen, wenn Erneuerungen übersehen wurden."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Zertifikate in Azure Key Vault speichern, mit automatischer Erneuerung über eine integrierte Zertifizierungsstelle, und die Anwendungen darauf verweisen lassen" }
+  - { id: b, text: "E-Mail-Erinnerungen an die Administratoren" }
+  - { id: c, text: "Zertifikate auf einer Dateifreigabe speichern" }
+  - { id: d, text: "Selbstsignierte Zertifikate verwenden" }
+explanation:
+  correct: "Key Vault verwaltet den Lebenszyklus von Zertifikaten, einschließlich der automatischen Erneuerung über integrierte Zertifizierungsstellen, und Dienste wie App Service können sie nutzen."
+  wrong:
+    b: "Manuell und fehleranfällig."
+    c: "Keine Verwaltung des Lebenszyklus."
+    d: "Browser stufen sie nicht als vertrauenswürdig ein."

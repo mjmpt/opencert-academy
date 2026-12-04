@@ -1,0 +1,16 @@
+id: saa-q-0061
+exam: saa-c03
+lang: zh-hant
+scenario: "一個資料庫需要在區塊儲存體上提供極高且穩定的 IOPS 與亞毫秒級延遲。"
+question: "哪一種 EBS 類型最符合需求？"
+options:
+  - { id: a, text: "io2 Block Express" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "st1" }
+  - { id: d, text: "小容量的 gp2" }
+explanation:
+  correct: "Provisioned IOPS SSD 磁碟區可提供穩定且高水準的 IOPS。"
+  wrong:
+    b: "Cold HDD。"
+    c: "輸送量 HDD。"
+    d: "效能與容量大小綁定。"

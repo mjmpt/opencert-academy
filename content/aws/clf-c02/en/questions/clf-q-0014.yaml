@@ -1,0 +1,35 @@
+id: clf-q-0014
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company moves an image processing task from EC2 to AWS Lambda.
+question: >
+  Which responsibility moves from the company to AWS with this change?
+options:
+  - { id: a, text: "Deciding which IAM permissions the function has" }
+  - { id: b, text: "Protecting the customer images the function processes" }
+  - { id: c, text: "Writing secure function code" }
+  - { id: d, text: "Patching the operating system and runtime the code runs on" }
+answer: [d]
+explanation:
+  correct: >
+    With Lambda, AWS manages the servers, operating system and runtime patches. The
+    customer keeps the code, its permissions and the data.
+  wrong:
+    a: IAM permissions are always the customer's decision.
+    b: Customer data stays the customer's responsibility in every service.
+    c: The code is the customer's part of a serverless application.
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+    title: What is AWS Lambda? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["without provisioning or managing servers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

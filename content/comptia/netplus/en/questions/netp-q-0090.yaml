@@ -1,0 +1,31 @@
+id: netp-q-0090
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ACL has the lines: permit TCP any host 10.0.5.10 eq 443; deny IP any any. A user tries SSH to 10.0.5.10."
+question: "What happens?"
+options:
+  - { id: a, text: "SSH is denied" }
+  - { id: b, text: "SSH is permitted because the host is listed" }
+  - { id: c, text: "The ACL is ignored" }
+  - { id: d, text: "SSH is permitted because of an implicit permit" }
+answer: [a]
+explanation:
+  correct: "Only HTTPS to that host matches the permit; SSH falls to the deny."
+  wrong:
+    b: "Only port 443 is permitted."
+    c: "ACLs are applied in order."
+    d: "ACLs end with an implicit deny."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

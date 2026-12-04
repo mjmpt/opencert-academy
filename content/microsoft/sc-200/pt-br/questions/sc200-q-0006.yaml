@@ -1,0 +1,16 @@
+id: sc200-q-0006
+exam: sc-200
+lang: pt-br
+scenario: "Durante um ataque de ransomware operado por humanos, o Defender XDR detectou uma conta comprometida se movendo lateralmente e a desabilitou em minutos, sem intervenção de um analista."
+question: "Qual recurso fez isso?"
+options:
+  - { id: a, text: "Ajuste de alertas" }
+  - { id: b, text: "Uma regra de detecção personalizada" }
+  - { id: c, text: "Interrupção automática de ataques" }
+  - { id: d, text: "Threat analytics" }
+explanation:
+  correct: "A interrupção automática de ataques usa sinais de alta confiança para conter usuários e dispositivos comprometidos durante ataques ativos."
+  wrong:
+    a: "Oculta alertas."
+    b: "Possível, mas exige uma regra escrita antecipadamente."
+    d: "Gera relatórios sobre ameaças; não executa nenhuma ação."

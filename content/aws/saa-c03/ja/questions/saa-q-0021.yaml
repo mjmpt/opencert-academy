@@ -1,0 +1,16 @@
+id: saa-q-0021
+exam: saa-c03
+lang: ja
+scenario: "あるアプリケーションは、1秒未満のレプリケーションを備えた2つのリージョンにまたがるリレーショナルデータベースと、リージョン障害発生時にセカンダリリージョンを昇格できる機能を必要としています。"
+question: "どのソリューションが適していますか。"
+options:
+  - { id: a, text: "RDSマルチAZ" }
+  - { id: b, text: "Amazon Aurora Global Database" }
+  - { id: c, text: "DynamoDBグローバルテーブル" }
+  - { id: d, text: "別リージョンへコピーされる夜間スナップショット" }
+explanation:
+  correct: "Aurora Global Databaseは通常1秒未満の遅延でリージョン間レプリケーションを行い、セカンダリリージョンの昇格をサポートします。"
+  wrong:
+    a: "マルチAZは1つのリージョン内に限定されます。"
+    c: "これはNoSQLであり、リレーショナルデータベースではありません。"
+    d: "RPOが最大1日になってしまいます。"

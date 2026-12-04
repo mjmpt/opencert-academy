@@ -1,0 +1,16 @@
+id: cdl-q-0018
+exam: gcp-cdl
+lang: fr
+scenario: "Un jeu de données d'entraînement pour un modèle de résiliation contient le même client trois ou quatre fois, sous des enregistrements légèrement différents."
+question: "Quelle dimension de la qualité des données est touchée ?"
+options:
+  - { id: a, text: "Actualité" }
+  - { id: b, text: "Unicité" }
+  - { id: c, text: "Validité" }
+  - { id: d, text: "Complétude" }
+explanation:
+  correct: "Les enregistrements en double relèvent d'un problème d'unicité. Ils faussent ce que le modèle apprend."
+  wrong:
+    a: "L'actualité concerne le degré de fraîcheur des données."
+    c: "La validité concerne le format et les règles."
+    d: "La complétude concerne les valeurs manquantes."

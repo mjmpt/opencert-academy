@@ -1,0 +1,16 @@
+id: ai901-q-0050
+exam: ai-901
+lang: it
+scenario: "Un chiosco di un museo deve rispondere in modo rapido alle domande pronunciate a voce, con un'alternanza naturale dei turni."
+question: "Quale opzione è la più adatta?"
+options:
+  - { id: a, text: "OCR sulle foto dei visitatori" }
+  - { id: b, text: "Modello di generazione di immagini" }
+  - { id: c, text: "Un modello multimodale con supporto audio distribuito in Foundry" }
+  - { id: d, text: "Estrazione di frasi chiave" }
+explanation:
+  correct: "I modelli con supporto audio accettano direttamente richieste vocali e riducono la latenza."
+  wrong:
+    a: "Non pertinente."
+    b: "Non pertinente."
+    d: "Solo testo."

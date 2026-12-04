@@ -1,0 +1,16 @@
+id: aplus-q-0175
+exam: aplus
+lang: de
+scenario: "Beim Kopieren von Dateien findet ein Techniker Inhalte, die illegal zu sein scheinen."
+question: "Was sollte der Techniker tun?"
+options:
+  - { id: a, text: "Sie löschen" }
+  - { id: b, text: "Einem Kollegen zeigen, um es zu bestätigen" }
+  - { id: c, text: "Anhalten, unverändert sichern und über den offiziellen Weg melden" }
+  - { id: d, text: "Als Beweis auf einen USB-Stick kopieren" }
+explanation:
+  correct: "Identifizieren, melden, sichern und dokumentieren."
+  wrong:
+    a: "Vernichtet Beweise."
+    b: "Verbreitet es und bricht den Prozess."
+    d: "Verändert die Beweiskette."

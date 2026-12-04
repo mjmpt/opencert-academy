@@ -1,0 +1,17 @@
+id: aif-q-0038
+exam: aif-c01
+lang: ar
+scenario: "يحتاج فريق الأمان إلى سجل يوضح من قام باستدعاء أي نموذج ومن قام بتغيير تكوين الحاجز (guardrail)."
+question: "ما هي الخدمة التي تسجل استدعاءات واجهة برمجة التطبيقات (API) هذه؟"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "SageMaker JumpStart" }
+answer: [c]
+explanation:
+  correct: "يسجل AWS CloudTrail نشاط واجهة برمجة التطبيقات في الحساب، بما في ذلك استدعاءات واجهة برمجة تطبيقات Bedrock."
+  wrong:
+    a: "يعثر Macie على البيانات الحساسة."
+    b: "يحول Polly النص إلى كلام."
+    d: "يوفر JumpStart النماذج."

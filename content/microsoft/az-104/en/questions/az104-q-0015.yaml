@@ -1,0 +1,31 @@
+id: az104-q-0015
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator regenerates key1 of a storage account."
+question: "What happens to SAS tokens signed with key1?"
+options:
+  - { id: a, text: "They stop working" }
+  - { id: b, text: "They keep working until they expire" }
+  - { id: c, text: "They are automatically re-signed with key2" }
+  - { id: d, text: "Only write permissions are removed" }
+answer: [a]
+explanation:
+  correct: "SAS tokens signed with a key are invalidated when that key is regenerated."
+  wrong:
+    b: "Regenerating the signing key invalidates them."
+    c: "Not automatic."
+    d: "All access through them stops."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage
+    title: "Manage storage account access keys (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["access keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

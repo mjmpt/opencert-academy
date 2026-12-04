@@ -1,0 +1,16 @@
+id: dva-q-0047
+exam: dva-c02
+lang: pt-br
+scenario: "Uma equipe implanta imagens de contêiner no Lambda e precisa garantir que uma tag de release sempre aponte para a mesma imagem."
+question: "Qual configuração do ECR ajuda?"
+options:
+  - { id: a, text: "Verificação de imagens no envio (scan on push)" }
+  - { id: b, text: "Uma política de ciclo de vida" }
+  - { id: c, text: "Imutabilidade de tags" }
+  - { id: d, text: "Replicação entre Regiões" }
+explanation:
+  correct: "Com a imutabilidade de tags, uma tag enviada não pode ser sobrescrita, então a tag sempre corresponde a uma única imagem."
+  wrong:
+    a: "Encontra vulnerabilidades; não protege as tags."
+    b: "Apaga imagens antigas."
+    d: "Copia imagens para outras Regiões."

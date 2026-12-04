@@ -1,0 +1,19 @@
+id: az900-q-0024
+exam: az-900
+lang: zh-hant
+scenario: >
+  由 15 人組成的新業務團隊需要在下週擁有電子郵件、行事曆和視訊會議。該公司沒有 IT 人員來安裝或維護伺服器。
+question: >
+  哪一種雲端服務類型最適合？
+options:
+  - { id: a, text: "基礎設施即服務 (IaaS)" }
+  - { id: b, text: "平台即服務 (PaaS)" }
+  - { id: c, text: "軟體即服務 (SaaS)" }
+  - { id: d, text: "私有雲" }
+explanation:
+  correct: >
+    SaaS 提供使用者登入使用的現成應用程式，例如 Microsoft 365 電子郵件與會議。供應商負責執行其他所有事項。
+  wrong:
+    a: IaaS 意味著在 VM 上安裝和修補郵件伺服器，這是團隊無法做到的。
+    b: PaaS 是用於在受管理的平台上執行您自己的程式碼，而不是用來購買現成的電子郵件。
+    d: 私有雲是一種部署模型，而且它需要最多的內部管理。

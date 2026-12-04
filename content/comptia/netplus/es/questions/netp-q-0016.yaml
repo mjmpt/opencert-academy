@@ -1,0 +1,16 @@
+id: netp-q-0016
+exam: netplus
+lang: es
+scenario: "Los servidores de correo intercambian mensajes entre sí a través de internet."
+question: "¿Qué protocolo y puerto predeterminado usan?"
+options:
+  - { id: a, text: "IMAP en el 143" }
+  - { id: b, text: "POP3 en el 110" }
+  - { id: c, text: "SMTP en el 25" }
+  - { id: d, text: "HTTP en el 80" }
+explanation:
+  correct: "SMTP en TCP 25 transfiere correo entre servidores; el envío desde los clientes usa el 587."
+  wrong:
+    a: "Acceso al buzón del cliente."
+    b: "Descarga desde el cliente."
+    d: "Web."

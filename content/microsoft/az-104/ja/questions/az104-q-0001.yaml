@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: ja
+scenario: "管理者が新しいユーザーに Microsoft 365 ライセンスを割り当てようとしたところ、エラーが発生しました。"
+question: "ライセンスを割り当てる前に設定しておく必要があるユーザー プロパティはどれですか。"
+options:
+  - { id: a, text: "役職 (Job title)" }
+  - { id: b, text: "利用場所 (Usage location)" }
+  - { id: c, text: "上司 (Manager)" }
+  - { id: d, text: "部署 (Department)" }
+explanation:
+  correct: "ライセンスの提供可否は国によって異なるため、利用場所の設定が必須です。"
+  wrong:
+    a: "ライセンス割り当てには不要です。"
+    c: "ライセンス割り当てには不要です。"
+    d: "ライセンス割り当てには不要です。"

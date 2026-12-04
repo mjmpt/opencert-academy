@@ -1,0 +1,16 @@
+id: a85-q-0025
+exam: hpe6-a85
+lang: es
+scenario: "Un enlace de cobre gigabit negocia siempre a 100 Mbps."
+question: "¿Qué hay que sospechar primero?"
+options:
+  - { id: a, text: "Una VLAN incorrecta" }
+  - { id: b, text: "Un par del cable dañado" }
+  - { id: c, text: "Agotamiento de DHCP" }
+  - { id: d, text: "Fallo de RADIUS" }
+explanation:
+  correct: "Gigabit Ethernet usa los cuatro pares; un par roto suele forzar 100 Mbps."
+  wrong:
+    a: "Las VLAN no afectan a la velocidad."
+    c: "No tiene relación con la velocidad del enlace."
+    d: "No tiene relación con la velocidad del enlace."

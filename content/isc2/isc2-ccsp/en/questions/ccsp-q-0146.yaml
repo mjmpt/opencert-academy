@@ -1,0 +1,31 @@
+id: ccsp-q-0146
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A large public cloud provider refuses on-site audits by individual customers."
+question: "How can the customer still get audit assurance?"
+options:
+  - { id: a, text: "Cancel all cloud use" }
+  - { id: b, text: "Review independent third-party attestations and certifications and map them to its own requirements" }
+  - { id: c, text: "Trust the provider without evidence" }
+  - { id: d, text: "Break into the data center to check" }
+answer: [b]
+explanation:
+  correct: "Shared third-party audits such as STAR, ISO certifications and SOC reports replace individual audits at scale."
+  wrong:
+    a: "Overreaction."
+    c: "No assurance."
+    d: "Illegal."
+sources:
+  - url: https://cloudsecurityalliance.org/star
+    title: "CSA STAR"
+    checked: 2026-11-24
+    expect: ["star"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

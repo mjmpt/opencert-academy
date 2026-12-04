@@ -1,0 +1,19 @@
+id: az900-q-0048
+exam: az-900
+lang: ko
+scenario: >
+  엔지니어링 회사 직원이 Windows PC의 네트워크 드라이브 연결을 통해 프로젝트 폴더를 엽니다. 회사는 파일 서버를 은퇴시키고 패치할 서버 없이 동일한 드라이브 문자 경험을 유지하려고 합니다.
+question: >
+  어떤 Azure 스토리지 서비스가 가장 적합합니까?
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: >
+    Azure Files는 Windows의 매핑된 드라이브를 포함하여 파일 서버의 공유처럼 클라이언트가 SMB 또는 NFS를 통해 마운트하는 완전 관리형 파일 공유를 제공합니다.
+  wrong:
+    b: Queue Storage는 사용자 파일이 아니라 애플리케이션 부분 간의 메시지를 유지합니다.
+    c: Table Storage는 파일과 폴더가 아닌 NoSQL 키 및 속성 데이터를 유지합니다.
+    d: 관리 디스크는 단일 VM에 연결됩니다. 공유 드라이브에는 여전히 실행할 서버가 필요합니다.

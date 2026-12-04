@@ -1,0 +1,16 @@
+id: aplus-q-0040
+exam: aplus
+lang: de
+scenario: "Ein Desktop hat vier DIMM-Steckplätze und zwei 8-GB-DDR4-Module in den falschen Steckplätzen, wodurch sie im Single-Channel-Modus laufen."
+options:
+  - { id: a, text: "Ersetzen Sie sie durch DDR5" }
+  - { id: b, text: "Fügen Sie ein drittes Modul einer anderen Größe hinzu" }
+  - { id: c, text: "Aktivieren Sie den virtuellen Speicher" }
+  - { id: d, text: "Setzen Sie die Module in die im Handbuch angegebenen gepaarten Steckplätze ein" }
+question: "Was sollte der Techniker tun?"
+explanation:
+  correct: "Passende Paare in den korrekten Steckplätzen aktivieren den Dual-Channel-Modus."
+  wrong:
+    a: "Passt nicht in DDR4-Steckplätze."
+    b: "Behebt den Kanalmodus nicht."
+    c: "Unerheblich."

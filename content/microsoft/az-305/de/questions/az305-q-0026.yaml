@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: de
+scenario: "Nachts müssen Daten aus einer lokalen SQL-Server-Instanz, einem SaaS-CRM und CSV-Dateien kopiert und in einen Data Lake transformiert werden."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory (oder Fabric-Pipelines)" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Data-Factory-Pipelines kopieren und transformieren Daten nach Zeitplan, mit vielen Konnektoren und einer selbst gehosteten Integration Runtime für lokale Quellen."
+  wrong:
+    a: "Ereignisweiterleitung."
+    c: "Nachrichtenübermittlung."
+    d: "Administrativer Zugriff."

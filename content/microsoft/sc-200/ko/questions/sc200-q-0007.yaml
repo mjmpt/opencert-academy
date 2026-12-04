@@ -1,0 +1,16 @@
+id: sc200-q-0007
+exam: sc-200
+lang: ko
+scenario: "특정 분석 규칙에서 생성된 모든 새 Sentinel 인시던트는 코드 작성 없이 ID 팀에 할당되고 태그가 지정되어야 합니다."
+question: "분석가는 무엇을 만들어야 합니까?"
+options:
+  - { id: a, text: "인시던트가 생성될 때 트리거되는 자동화 규칙" }
+  - { id: b, text: "Logic Apps로 구축된 플레이북" }
+  - { id: c, text: "관심 목록(Watchlist)" }
+  - { id: d, text: "통합 문서(Workbook)" }
+explanation:
+  correct: "자동화 규칙은 인시던트 생성 시 소유자 할당, 상태 변경 및 태그 추가를 수행할 수 있으며, 더 복잡한 작업을 위해 플레이북을 호출할 수 있습니다."
+  wrong:
+    b: "작동하지만 자동화 규칙이 기본적으로 처리하는 작업에 Logic App을 필요로 합니다."
+    c: "참조 데이터를 보관합니다."
+    d: "데이터를 시각화합니다."

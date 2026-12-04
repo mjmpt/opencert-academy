@@ -1,0 +1,16 @@
+id: ccsp-q-0043
+exam: isc2-ccsp
+lang: ja
+scenario: "財務部門は、先月各事業部門が使用した正確なコンピュート時間とストレージ容量に応じて課金（チャージバック）したいと考えています。"
+question: "このチャージバックを可能にするクラウド特性はどれですか。"
+options:
+  - { id: a, text: "オンデマンド・セルフサービス（On-demand self-service）" }
+  - { id: b, text: "迅速な弾力性（Rapid elasticity）" }
+  - { id: c, text: "マルチテナンシー（Multi-tenancy）" }
+  - { id: d, text: "計測可能なサービス（Measured service）" }
+explanation:
+  correct: "計測可能なサービスとは、リソース使用量が監視、制御、報告されることを意味し、チャージバックやショーバックを支えます。"
+  wrong:
+    a: "人手を介さずにユーザーがプロビジョニングできる特性です。"
+    b: "キャパシティのスケーリングに関する特性です。"
+    c: "テナント間でのインフラ共有に関する特性です。"

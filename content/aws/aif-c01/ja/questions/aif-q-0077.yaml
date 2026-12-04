@@ -1,0 +1,16 @@
+id: aif-q-0077
+exam: aif-c01
+lang: ja
+scenario: "RAGアシスタントが、検索されたドキュメントに記載されていない投与量の数値を追加してしまうことがあります。チームは、参照元の箇所によって裏付けられていない応答をブロックしたいと考えています。"
+question: "この問題に最も直接的に対処する制御はどれですか。"
+options:
+  - { id: a, text: "Amazon MacieによるS3バケットのスキャン" }
+  - { id: b, text: "より高いTemperature" }
+  - { id: c, text: "AWS Trusted Advisorのチェック" }
+  - { id: d, text: "グラウンディングしきい値を設定したAmazon Bedrock Guardrailsのコンテキストグラウンディングチェック (Contextual grounding check)" }
+explanation:
+  correct: "コンテキストグラウンディングチェックは、応答が情報源に基づいているか、およびクエリに関連しているかをスコア化し、設定したしきい値を下回る応答をブロックします。"
+  wrong:
+    a: "Amazon Macieは機密データを検出するサービスであり、根拠のない回答をブロックするものではありません。"
+    b: "出力のばらつきとリスクが高まってしまいます。"
+    c: "Trusted Advisorはアカウントのベストプラクティスをチェックします。"

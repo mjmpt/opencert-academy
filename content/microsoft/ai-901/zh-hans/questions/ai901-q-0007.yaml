@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: zh-hans
+scenario: "一家欧洲银行需要让模型处理保留在欧盟境内，同时仍能利用 Microsoft 在多个数据中心的容量。"
+question: "哪种部署类型合适？"
+options:
+  - { id: a, text: "面向欧盟的 Data zone 部署" }
+  - { id: b, text: "Global standard 部署" }
+  - { id: c, text: "Batch 部署" }
+  - { id: d, text: "任何部署都可以，因为提示从不被处理" }
+explanation:
+  correct: "Data zone 部署将处理保留在欧盟等地理范围内。"
+  wrong:
+    b: "Global 可能在任何区域处理数据。"
+    c: "Batch 用于异步作业，与数据驻留无关。"
+    d: "提示会由模型处理。"

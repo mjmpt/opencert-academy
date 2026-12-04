@@ -1,0 +1,16 @@
+id: cdl-q-0056
+exam: gcp-cdl
+lang: es
+scenario: "El conjunto de datos de préstamos de un banco tiene muchos registros con el campo de ingresos anuales vacío."
+question: "¿Qué dimensión de la calidad de los datos se ve afectada?"
+options:
+  - { id: a, text: "Completitud" }
+  - { id: b, text: "Unicidad" }
+  - { id: c, text: "Oportunidad" }
+  - { id: d, text: "Consistencia" }
+explanation:
+  correct: "La completitud pregunta si están todos los datos necesarios. Los campos vacíos reducen la calidad del modelo."
+  wrong:
+    b: "La unicidad trata de los registros duplicados."
+    c: "La oportunidad trata de qué tan actuales son los datos."
+    d: "La consistencia trata de la coincidencia entre sistemas."

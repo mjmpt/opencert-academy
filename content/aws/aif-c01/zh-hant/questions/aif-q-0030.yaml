@@ -1,0 +1,16 @@
+id: aif-q-0030
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司希望其生成式 AI 助理封鎖仇恨內容、拒絕回答有關競爭對手的問題，並遮蔽客戶的電話號碼。"
+question: "哪一項 AWS 功能提供這些控制？"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "Bedrock Guardrails 提供內容過濾器、拒絕主題，以及可遮蔽內容的敏感資訊過濾器。"
+  wrong:
+    a: "Config 追蹤資源設定。"
+    b: "Inspector 掃描軟體弱點。"
+    d: "JumpStart 提供可部署的模型。"

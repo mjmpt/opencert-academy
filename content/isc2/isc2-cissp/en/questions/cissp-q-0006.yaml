@@ -1,0 +1,31 @@
+id: cissp-q-0006
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Senior management signs off on the security program, sets risk appetite and funds it."
+question: "Who holds final accountability for protecting the organization's assets?"
+options:
+  - { id: a, text: "The security analyst on duty" }
+  - { id: b, text: "The external auditor" }
+  - { id: c, text: "Senior management" }
+  - { id: d, text: "The IT help desk" }
+answer: [c]
+explanation:
+  correct: "Senior management is ultimately accountable for security; they can delegate tasks but not accountability."
+  wrong:
+    a: "Analysts are responsible for tasks, not accountable for the program."
+    b: "Auditors give assurance; they are not accountable."
+    d: "The help desk supports users."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-23
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

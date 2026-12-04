@@ -1,0 +1,16 @@
+id: aplus-q-0056
+exam: aplus
+lang: de
+scenario: "Ein Thermodirekt-Etikettendrucker druckt nach einem Rollenwechsel leere Etiketten."
+options:
+  - { id: a, text: "Leere Tintenpatrone" }
+  - { id: b, text: "Defekte Fixiereinheit" }
+  - { id: c, text: "Verschlissenes Farbband" }
+  - { id: d, text: "Die Etikettenrolle ist so eingelegt, dass die wärmeempfindliche Seite vom Kopf weg zeigt" }
+question: "Was ist die wahrscheinlichste Ursache?"
+explanation:
+  correct: "Thermodirekt-Medien müssen zum Druckkopf zeigen."
+  wrong:
+    a: "Thermodirekt verwendet keine Tinte."
+    b: "Laserdrucker-Komponente."
+    c: "Thermotransfer- und Nadeldrucker verwenden Farbbänder."

@@ -1,0 +1,9 @@
+Fonts served by OpenCert Academy (latin subset, variable weight, woff2).
+Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+
+inter-var.woff2       Inter, by Rasmus Andersson and contributors. https://github.com/rsms/inter
+jbmono-var.woff2      JetBrains Mono, by JetBrains. https://github.com/JetBrains/JetBrainsMono
+
+Files taken from the Fontsource packages @fontsource-variable/* 5.1.0 on cdn.jsdelivr.net (2026-11-21).
+Headings and lesson text use the reading serif that ships with each OS (no file served).
+Bricolage Grotesque was removed with the "field manual" redesign (2026-11-23).

@@ -1,0 +1,31 @@
+id: dva-q-0078
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team is unsure which memory size gives the best cost for a function and has two weeks of usage history."
+question: "Which service can recommend a memory size from that history?"
+options:
+  - { id: a, text: "AWS Trusted Advisor security checks" }
+  - { id: b, text: "AWS Compute Optimizer" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Inspector" }
+answer: [b]
+explanation:
+  correct: "Compute Optimizer analyzes Lambda utilization and recommends memory settings."
+  wrong:
+    a: "Security checks do not size Lambda memory."
+    c: "Records configuration."
+    d: "Scans for vulnerabilities."
+sources:
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-lambda-recommendations.html
+    title: "Viewing Lambda function recommendations"
+    checked: 2026-11-24
+    expect: ["lambda", "memory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

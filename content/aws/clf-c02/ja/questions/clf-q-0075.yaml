@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: ja
+scenario: "あるゲーム会社が2つのリージョンでUDPゲームサーバーを運用しています。プレイヤーがファイアウォールで許可するための2つの固定IPアドレスが必要であり、トラフィックはAWSネットワークを経由して最も近い正常なリージョンへルーティングしたいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53のレイテンシールーティング" }
+  - { id: d, text: "VPCピアリング" }
+explanation:
+  correct: "AWS Global Acceleratorは静的IPアドレスを提供し、TCPおよびUDPトラフィックをAWSグローバルネットワーク経由で最も近い正常なエンドポイントへルーティングします。"
+  wrong:
+    a: "Amazon CloudFrontはHTTPコンテンツをキャッシュするサービスであり、UDPゲームトラフィック用の静的エニーキャストIPは提供しません。"
+    c: "DNSルーティングは両方のリージョンの前面に立つ固定IPを提供しません。"
+    d: "VPCピアリングはVPC同士を接続する機能です。"

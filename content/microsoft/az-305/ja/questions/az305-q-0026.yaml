@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: ja
+scenario: "毎晩、オンプレミスの SQL Server、SaaS の CRM、CSV ファイルのデータを、data lake にコピーして変換する必要があります。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory（または Fabric パイプライン）" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Data Factory のパイプラインは、多数のコネクターと、オンプレミスのソース向けのセルフホステッド統合ランタイムを使い、スケジュールに従ってデータをコピーして変換します。"
+  wrong:
+    a: "イベントのルーティングです。"
+    c: "メッセージングです。"
+    d: "管理者向けのアクセスです。"

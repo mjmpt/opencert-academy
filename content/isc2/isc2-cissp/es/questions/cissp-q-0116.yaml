@@ -1,0 +1,16 @@
+id: cissp-q-0116
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa quiere medir y mejorar sus prácticas de seguridad del software a lo largo del tiempo."
+question: "¿Qué modelo está diseñado para esto?"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "OWASP SAMM" }
+  - { id: d, text: "CVSS" }
+explanation:
+  correct: "SAMM es un modelo de madurez para las prácticas de seguridad del software."
+  wrong:
+    a: "Es un modelo de control de acceso."
+    b: "Es una clasificación de amenazas."
+    d: "Es una puntuación de vulnerabilidades."

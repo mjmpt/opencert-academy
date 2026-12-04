@@ -1,0 +1,16 @@
+id: ace-q-0042
+exam: gcp-ace
+lang: ja
+scenario: "管理者が本番環境に対して Terraform を実行するために、サービス アカウント キー ファイルを共有しています。"
+question: "より良いアプローチは何ですか。"
+options:
+  - { id: a, text: "各管理者に専用のキーを発行する" }
+  - { id: b, text: "管理者に Terraform サービス アカウントの権限借用 (impersonation) を許可し、短命の認証情報を使用する" }
+  - { id: c, text: "各個人のアカウントに Owner ロールを恒久的に付与して Terraform を実行する" }
+  - { id: d, text: "Cloud Storage にキーを保存する" }
+explanation:
+  correct: "権限借用は有効期間の短いトークンを発行し監査も可能なため、キー ファイルが不要になります。"
+  wrong:
+    a: "キーが増えるほどリスクも増えます。"
+    c: "過剰な常時アクセス権になります。"
+    d: "依然として共有された長期有効なキーのままです。"

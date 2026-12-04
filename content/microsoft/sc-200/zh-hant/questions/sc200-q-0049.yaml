@@ -1,0 +1,16 @@
+id: sc200-q-0049
+exam: sc-200
+lang: zh-hant
+scenario: "稽核搜尋針對 15 分鐘前發生的活動未傳回任何結果。"
+question: "最可能的原因是什麼？"
+options:
+  - { id: a, text: "稽核事件在活動發生後可能需要一段時間才會可供搜尋" }
+  - { id: b, text: "所有租用戶預設皆已停用稽核功能" }
+  - { id: c, text: "該使用者已被刪除" }
+  - { id: d, text: "稽核僅涵蓋 Azure 資源" }
+explanation:
+  correct: "稽核記錄並非即時產生；在斷定事件遺失之前，請預留時間讓事件顯示。"
+  wrong:
+    b: "大多數組織預設皆已開啟稽核功能。"
+    c: "事件紀錄仍會保留。"
+    d: "稽核同時涵蓋 Microsoft 365。"

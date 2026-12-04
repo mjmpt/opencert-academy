@@ -1,0 +1,16 @@
+id: ace-q-0015
+exam: gcp-ace
+lang: ja
+scenario: "アナリストが、テラバイト規模の販売データに対して SQL を実行できるサーバーレス データ ウェアハウスを必要としています。"
+question: "どの製品が適していますか。"
+options:
+  - { id: a, text: "Firestore" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "BigQuery" }
+explanation:
+  correct: "BigQuery は SQL でクエリを実行するサーバーレスの分析データ ウェアハウスです。"
+  wrong:
+    a: "アプリ向けのドキュメント データベースです。"
+    b: "テラバイト規模の分析向けには設計されていません。"
+    c: "SQL ウェアハウスではなく NoSQL です。"

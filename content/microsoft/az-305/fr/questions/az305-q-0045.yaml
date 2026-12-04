@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: fr
+scenario: "Une fonction traite les téléversements de blobs, doit atteindre un compte de stockage par un point de terminaison privé et doit pouvoir passer à zéro."
+question: "Quel plan d'hébergement convient ?"
+options:
+  - { id: a, text: "Le plan Consumption" }
+  - { id: b, text: "Le plan Flex Consumption" }
+  - { id: c, text: "Un plan App Service dédié à la taille minimale" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption prend en charge l'intégration au réseau virtuel et une mise à l'échelle pilotée par événements, y compris la mise à zéro."
+  wrong:
+    a: "Pas d'intégration au réseau virtuel."
+    c: "Ne passe pas à zéro."
+    d: "Ce n'est pas un plan d'hébergement Functions."

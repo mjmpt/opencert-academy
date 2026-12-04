@@ -1,0 +1,23 @@
+id: az900-q-0045
+exam: az-900
+lang: es
+scenario: >
+  Un equipo de datos tiene una imagen de contenedor que convierte archivos una vez
+  por noche y tarda unos 20 minutos. Quiere ejecutarla en Azure sin gestionar
+  máquinas virtuales y sin montar un orquestador como Kubernetes.
+question: >
+  ¿Qué servicio encaja mejor?
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Kubernetes Service (AKS)" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Un conjunto de disponibilidad con dos VM" }
+explanation:
+  correct: >
+    Azure Container Instances ejecuta contenedores a demanda sin gestionar servidores
+    ni un orquestador. Encaja con contenedores y trabajos sencillos y aislados, y
+    paga mientras el contenedor se ejecuta.
+  wrong:
+    b: "AKS orquesta muchos contenedores en un clúster. Es más de lo que necesita este trabajo."
+    c: "Azure Virtual Desktop entrega escritorios y aplicaciones a los usuarios. No ejecuta contenedores por lotes."
+    d: "Las VM de un conjunto de disponibilidad habría que gestionarlas y pagarlas todo el día."

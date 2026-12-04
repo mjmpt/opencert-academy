@@ -1,0 +1,16 @@
+id: clf-q-0006
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen möchte den Energieverbrauch seiner Workloads reduzieren. Es verlagert Batch-Jobs auf verwaltete Services und erhöht die durchschnittliche Serverauslastung von 20 auf 60 Prozent."
+question: "Welche Säule des Well-Architected Framework konzentriert sich auf dieses Ziel?"
+options:
+  - { id: a, text: "Nachhaltigkeit" }
+  - { id: b, text: "Zuverlässigkeit" }
+  - { id: c, text: "Betriebliche Exzellenz" }
+  - { id: d, text: "Sicherheit" }
+explanation:
+  correct: "Die Säule Nachhaltigkeit konzentriert sich darauf, die Umweltauswirkungen von Workloads zu reduzieren, beispielsweise durch höhere Auslastung und die Nutzung verwalteter Services."
+  wrong:
+    b: "Zuverlässigkeit betrifft die Wiederherstellung nach Ausfällen und das Erfüllen der Nachfrage."
+    c: "Betriebliche Exzellenz betrifft den Betrieb und die kontinuierliche Verbesserung von Abläufen."
+    d: "Sicherheit betrifft den Schutz von Daten und Systemen."

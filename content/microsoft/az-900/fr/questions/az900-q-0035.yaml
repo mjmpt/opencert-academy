@@ -1,0 +1,19 @@
+id: az900-q-0035
+exam: az-900
+lang: fr
+scenario: >
+  Le propriétaire d'une chaîne de boulangeries apprend que le partenaire informatique souhaite « tout déplacer vers le cloud ». Elle demande ce que cela signifie concrètement pour les serveurs de l'arrière-boutique.
+question: >
+  Quelle affirmation décrit le mieux le cloud computing ?
+options:
+  - { id: a, text: "La fourniture de services informatiques, tels que des serveurs, du stockage et des bases de données, via Internet" }
+  - { id: b, text: "L'achat de serveurs plus récents et leur installation dans une baie louée" }
+  - { id: c, text: "Le remplacement de tous les serveurs par des ordinateurs portables qui synchronisent des fichiers entre eux" }
+  - { id: d, text: "L'exécution de chaque application dans un navigateur Web, sans aucun serveur nulle part" }
+explanation:
+  correct: >
+    Le cloud computing est la fourniture de services informatiques via Internet : serveurs, stockage, bases de données, réseau, logiciels et analytique. Le fournisseur possède et exploite le matériel, et vous l'utilisez à la demande.
+  wrong:
+    b: Louer de l'espace de rack pour des serveurs que vous achetez est de la colocation. Vous achetez et exploitez toujours le matériel.
+    c: Des ordinateurs portables qui synchronisent des fichiers ne fournissent ni serveurs, ni bases de données, ni les autres services offerts par le cloud.
+    d: Les services cloud fonctionnent toujours sur des serveurs. Vous ne les possédez tout simplement pas et ne les gérez pas.

@@ -1,0 +1,16 @@
+id: az900-q-0112
+exam: az-900
+lang: fr
+scenario: "Les PC d'ingénierie doivent mapper un lecteur réseau dans Azure à l'aide de SMB."
+question: "Quel service de stockage convient ?"
+options:
+  - { id: a, text: "Azure Blobs" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queues" }
+  - { id: d, text: "Azure Tables" }
+explanation:
+  correct: "Azure Files propose des partages de fichiers gérés sur SMB et NFS."
+  wrong:
+    a: "Stockage d'objets sur HTTPS."
+    c: "Messages."
+    d: "Enregistrements NoSQL."

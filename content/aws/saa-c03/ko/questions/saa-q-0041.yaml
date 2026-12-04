@@ -1,0 +1,16 @@
+id: saa-q-0041
+exam: saa-c03
+lang: ko
+scenario: "한 회사는 연중무휴(24/7)로 꾸준한 컴퓨팅 워크로드를 실행하고 있으며, 내년에 이 중 일부를 EC2에서 Fargate와 Lambda로 이전할 계획입니다."
+question: "이러한 유연성을 유지하면서 비용을 절감할 수 있는 약정 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "표준 예약 인스턴스(Standard Reserved Instances)" }
+  - { id: d, text: "스팟 인스턴스(Spot Instances)" }
+explanation:
+  correct: "Compute Savings Plans는 EC2 인스턴스 패밀리, 리전, Fargate 및 Lambda 전반에 걸쳐 적용됩니다."
+  wrong:
+    b: "단일 리전 내 하나의 인스턴스 패밀리로 제한됩니다."
+    c: "EC2 인스턴스 속성에 고정됩니다."
+    d: "약정 옵션이 아니며 중단될 수 있습니다."

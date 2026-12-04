@@ -1,0 +1,16 @@
+id: ccna-q-0083
+exam: ccna-v2
+lang: ja
+scenario: "ドキュメントでは、SW-A の Gi1/0/1 が SW-B の Gi1/0/24 に接続されていることになっています。SW-A で show cdp neighbors を実行すると、ローカル インターフェイス Gi1/0/1 上で、SW-B のポート ID が Gi1/0/23 と表示されます。"
+question: "これは何を示していますか？"
+options:
+  - { id: a, text: "ケーブルは SW-B の Gi1/0/23 に接続されており、ドキュメントまたは配線が誤っている" }
+  - { id: b, text: "CDP が誤った情報を報告している" }
+  - { id: c, text: "SW-B の 2 つのポートがバンドルされている" }
+  - { id: d, text: "ポート ID を確認するには LLDP を使う必要がある" }
+explanation:
+  correct: "Port ID 列は隣接機器のポートです。実際の接続を示しており、ドキュメントの内容と一致していません。"
+  wrong:
+    b: "CDP は、隣接機器が広告している内容を報告します。"
+    c: "バンドルであれば、両方のポートが表示されます。"
+    d: "CDP もポート ID を表示します。"

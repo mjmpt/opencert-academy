@@ -1,0 +1,16 @@
+id: ai901-q-0036
+exam: ai-901
+lang: zh-hans
+scenario: "用户报告了某个 AI 系统的错误，但没人知道应由哪个团队修复。"
+question: "实践中缺少哪项原则？"
+options:
+  - { id: a, text: "包容性" }
+  - { id: b, text: "透明度" }
+  - { id: c, text: "公平性" }
+  - { id: d, text: "问责制" }
+explanation:
+  correct: "问责制需要明确的负责人、治理机制和事件处理流程。"
+  wrong:
+    a: "所有人的可用性。"
+    b: "理解系统。"
+    c: "平等对待。"

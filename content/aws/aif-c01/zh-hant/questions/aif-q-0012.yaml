@@ -1,0 +1,16 @@
+id: aif-q-0012
+exam: aif-c01
+lang: zh-hant
+scenario: "一位架構師希望不同團隊的代理，都能透過同一套標準整合，連接到相同的 CRM 與工單工具。"
+question: "哪一個概念能解決這個問題？"
+options:
+  - { id: a, text: "思維鏈提示" }
+  - { id: b, text: "持續預訓練" }
+  - { id: c, text: "提示快取" }
+  - { id: d, text: "Model Context Protocol（MCP）" }
+explanation:
+  correct: "MCP 是一個開放協定，用來標準化代理連接外部工具與資料來源的方式。"
+  wrong:
+    a: "這是一種推理技巧。"
+    b: "這是以領域資料訓練模型。"
+    c: "這是重用重複的提示前綴。"

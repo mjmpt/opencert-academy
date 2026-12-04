@@ -1,0 +1,16 @@
+id: clf-q-0006
+exam: clf-c02
+lang: it
+scenario: "Un'azienda vuole ridurre l'energia dei carichi di lavoro. Sposta i job batch su servizi gestiti e porta l'utilizzo dei server dal 20 al 60 percento."
+question: "Quale pilastro punta a questo obiettivo?"
+options:
+  - { id: a, text: "Sostenibilità" }
+  - { id: b, text: "Affidabilità" }
+  - { id: c, text: "Eccellenza operativa" }
+  - { id: d, text: "Sicurezza" }
+explanation:
+  correct: "Il pilastro della sostenibilità riguarda la riduzione dell'impatto ambientale dei carichi di lavoro, per esempio aumentando l'utilizzo e usando servizi gestiti."
+  wrong:
+    b: "L'affidabilità riguarda il ripristino dopo un guasto e la capacità di soddisfare la domanda."
+    c: "L'eccellenza operativa riguarda la gestione e il miglioramento delle operazioni."
+    d: "La sicurezza riguarda la protezione dei dati e dei sistemi."

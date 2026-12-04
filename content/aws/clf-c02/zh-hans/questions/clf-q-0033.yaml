@@ -1,0 +1,16 @@
+id: clf-q-0033
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司在 EC2 上运行 SQL Server，每月都要花费数小时进行打补丁、备份和备用实例配置。该公司希望继续使用 SQL Server。"
+question: "哪项变更可以消除大部分此类工作？"
+options:
+  - { id: a, text: "迁移到具有更大存储空间的更大 EC2 实例" }
+  - { id: b, text: "将数据迁移到 Amazon DynamoDB" }
+  - { id: c, text: "迁移到启用 Multi-AZ 的 Amazon RDS for SQL Server" }
+  - { id: d, text: "将数据库文件迁移到 Amazon S3" }
+explanation:
+  correct: "RDS 是一项托管关系型数据库服务。AWS 负责打补丁、自动备份和 Multi-AZ 备用实例，且 SQL Server 是受支持的引擎。"
+  wrong:
+    a: "更大的 EC2 实例仍然保留了所有运维工作。"
+    b: "DynamoDB 是 NoSQL 数据库，这意味着需要重写应用程序。"
+    d: "S3 是对象存储，无法运行 SQL Server 数据库。"

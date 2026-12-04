@@ -1,0 +1,16 @@
+id: cdl-q-0069
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma equipe de segurança pequena quer um único serviço que encontre buckets públicos, concessões amplas demais no IAM e outras configurações incorretas em seus projetos do Google Cloud e as ordene."
+question: "Qual serviço serve?"
+options:
+  - { id: a, text: "Google Threat Intelligence" }
+  - { id: b, text: "Cloud Armor" }
+  - { id: c, text: "Certificate Manager" }
+  - { id: d, text: "Security Command Center" }
+explanation:
+  correct: "O Security Command Center descobre, prioriza e ajuda a corrigir riscos e configurações incorretas em todo o ambiente Google Cloud."
+  wrong:
+    a: "Dá visão sobre atacantes, não uma lista das suas configurações incorretas."
+    b: "Protege apps web na borda."
+    c: "Gerencia certificados TLS."

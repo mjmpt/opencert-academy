@@ -1,0 +1,16 @@
+id: clf-q-0057
+exam: clf-c02
+lang: ja
+scenario: "ある企業が自己管理のPostgreSQLサーバーをAmazon RDS for PostgreSQLへ移行します。アプリケーションコードはそのままで、接続文字列のみを変更します。"
+question: "これはどの移行戦略に該当しますか。"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Refactor" }
+  - { id: c, text: "Repurchase" }
+  - { id: d, text: "Replatform" }
+explanation:
+  correct: "Replatformは、アプリケーションを再設計せずに、データベースをAmazon RDSへ移行するなどマネージドサービスを活用するための小さな変更を加える移行戦略です。"
+  wrong:
+    a: "Rehostはマネージドサービスを使わず、サーバーをそのままAmazon EC2へ移行する戦略です。"
+    b: "Refactorはクラウドネイティブ機能を活用するためにアプリケーションを再設計する戦略です。"
+    c: "RepurchaseはアプリケーションをSaaS製品に置き換える戦略です。"

@@ -1,0 +1,16 @@
+id: aplus-q-0080
+exam: aplus
+lang: de
+scenario: "Ein Drucker druckt für einen Benutzer Seiten mit zufälligen Symbolen aus."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Niedriger Tonerstand" }
+  - { id: b, text: "Feuchtes Papier" }
+  - { id: c, text: "Falscher oder beschädigter Druckertreiber" }
+  - { id: d, text: "Verschmutzte Trommel" }
+explanation:
+  correct: "Unverständliche Ausgabe bedeutet, dass der Drucker die Daten nicht versteht."
+  wrong:
+    a: "Blasse Ausdrucke."
+    b: "Staus oder Falten."
+    d: "Linien und Flecken."

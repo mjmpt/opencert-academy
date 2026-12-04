@@ -1,0 +1,16 @@
+id: az900-q-0056
+exam: az-900
+lang: id
+scenario: "Penyedia layanan kesehatan harus menerapkan sekitar 20 definisi kebijakan terkait untuk sebuah regulasi: wilayah yang diizinkan, enkripsi wajib, tag wajib, dan lainnya. Tim kepatuhan ingin menetapkan dan melacaknya secara bersamaan sebagai satu unit."
+question: "Apa yang harus dibuat oleh tim tersebut?"
+options:
+  - { id: a, text: "Inisiatif Azure Policy" }
+  - { id: b, text: "Grup manajemen untuk setiap kebijakan" }
+  - { id: c, text: "Peran RBAC kustom" }
+  - { id: d, text: "Kunci CanNotDelete" }
+explanation:
+  correct: "Inisiatif adalah kumpulan definisi kebijakan yang dikelompokkan untuk satu tujuan. Anda menetapkannya sekali, dan tampilan kepatuhan melacak semua kebijakannya secara bersamaan."
+  wrong:
+    b: "Grup manajemen mengatur langganan. Satu per kebijakan justru akan menambah pekerjaan, bukan menguranginya."
+    c: "Peran kustom mengontrol apa yang boleh dilakukan orang, bukan aturan apa yang harus diikuti sumber daya."
+    d: "Kunci mencegah penghapusan. Kunci tidak mengevaluasi enkripsi, wilayah, atau tag."

@@ -1,0 +1,16 @@
+id: saa-q-0075
+exam: saa-c03
+lang: zh-hant
+scenario: "一個 DynamoDB 資料表全天候擁有穩定且可預測的流量。"
+question: "哪一種容量選擇通常最便宜？"
+options:
+  - { id: a, text: "隨需模式（On-demand mode）" }
+  - { id: b, text: "搭配自動擴展的佈建容量，再加上預留容量" }
+  - { id: c, text: "較大的資料表類別" }
+  - { id: d, text: "僅使用 DAX" }
+explanation:
+  correct: "對於可預測的負載，佈建容量較為便宜。"
+  wrong:
+    a: "較適合不可預測的流量。"
+    c: "並非容量模式。"
+    d: "是快取，而非容量。"

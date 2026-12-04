@@ -1,0 +1,16 @@
+id: az900-q-0095
+exam: az-900
+lang: zh-hant
+scenario: "某架構師解釋可用性區域是由什麼組成的。"
+question: "下列何者敘述正確？"
+options:
+  - { id: a, text: "資料中心中的一個機架" }
+  - { id: b, text: "具有獨立電力、冷卻與網路的一個或多個資料中心" }
+  - { id: c, text: "相距很遠的兩個區域" }
+  - { id: d, text: "虛擬網路" }
+explanation:
+  correct: "每個可用性區域都是由一個或多個資料中心所組成。"
+  wrong:
+    a: "範圍太小。"
+    c: "這是區域對。"
+    d: "這是邏輯建構。"

@@ -1,0 +1,16 @@
+id: az900-q-0019
+exam: az-900
+lang: ja
+scenario: "ある学区のAzureの請求額が四半期で30パーセント増加しました。ITマネージャーは、サイズが大きすぎる仮想マシンやアイドル状態の仮想マシンを疑っていますが、手作業で1つずつ確認する時間がありません。"
+question: "このコストを削減するためのパーソナライズされた推奨事項を提供するAzureサービスはどれですか。"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Azure Advisorは、リソースの構成と使用状況を分析し、サイズ変更や使用率の低い仮想マシンのシャットダウンなどのコストに関する推奨事項を含めて提供します。"
+  wrong:
+    b: "Service HealthはAzureのインシデントや計画メンテナンスを報告するものであり、コスト削減を報告するものではありません。"
+    c: "Azure Arcは、Azure管理をAzure外のリソースに拡張します。"
+    d: "Microsoft Purviewはデータガバナンスとコンプライアンスを処理するものであり、仮想マシンのサイジングを行うものではありません。"

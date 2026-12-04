@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: zh-hans
+scenario: "一个应用每秒从 SQL Database 读取同一批产品数据数千次，导致 DTU 使用率很高。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "仅升级到更大的 SQL 层级" }
+  - { id: b, text: "使用 cache-aside 模式的 Azure Cache for Redis" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "归档层存储" }
+explanation:
+  correct: "使用 Redis 的 cache-aside 模式会从内存中提供重复读取的数据，从而降低数据库负载。"
+  wrong:
+    a: "会增加成本，但不能减少重复读取。"
+    c: "它不是缓存。"
+    d: "检索速度慢。"

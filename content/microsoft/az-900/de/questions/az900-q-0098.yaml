@@ -1,0 +1,17 @@
+id: az900-q-0098
+exam: az-900
+lang: de
+scenario: "Ein Unternehmen moechte getrennte Abrechnungen fuer seine Einzelhandels- und Grosshandelssparten in Azure."
+question: "Was ist der einfachste Weg?"
+options:
+  - { id: a, text: "Getrennte Ressourcensperren" }
+  - { id: b, text: "Getrennte Abonnements fuer jede Sparte" }
+  - { id: c, text: "Getrennte Verfuegbarkeitszonen" }
+  - { id: d, text: "Getrennte Entra ID-Mandanten fuer jede VM" }
+answer: [b]
+explanation:
+  correct: "Abonnements stellen eine Abrechnungsgrenze dar; jedes erhaelt eine eigene Rechnung und eigene Kostenberichte."
+  wrong:
+    a: "Sperren haben keine Auswirkung auf die Abrechnung."
+    c: "Physikalische Ausfallsicherheit, keine Abrechnung."
+    d: "Unnoetig und falsche Ebene."

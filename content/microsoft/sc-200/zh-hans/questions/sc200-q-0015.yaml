@@ -1,0 +1,16 @@
+id: sc200-q-0015
+exam: sc-200
+lang: zh-hans
+scenario: "一家 MSSP 为处于不同租户中的多位客户管理 Sentinel，并希望分析人员能够从同一位置开展工作。"
+question: "推荐的方案是什么？"
+options:
+  - { id: a, text: "使用 Azure Lighthouse，并将工作区保留在各自客户的租户中" }
+  - { id: b, text: "将所有客户日志复制到一个 MSSP 工作区中" }
+  - { id: c, text: "为分析人员在每个租户中提供来宾 Owner 帐户" }
+  - { id: d, text: "所有租户共用一个密码" }
+explanation:
+  correct: "Azure Lighthouse 将对客户工作区的访问权限委派给 MSSP，使分析人员无需移动数据即可从 MSSP 租户进行管理。"
+  wrong:
+    b: "会将客户数据移出其租户，并带来成本和隐私问题。"
+    c: "权限过高。"
+    d: "存在严重安全隐患。"

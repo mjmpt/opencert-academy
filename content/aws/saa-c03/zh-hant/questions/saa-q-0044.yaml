@@ -1,0 +1,16 @@
+id: saa-q-0044
+exam: saa-c03
+lang: zh-hant
+scenario: "某個關聯式資料庫在營業時間非常忙碌，但在夜間與週末幾乎處於閒置狀態。"
+question: "哪一個選項能降低成本，同時隨負載自動擴展？"
+options:
+  - { id: a, text: "搭配 3 年期預留執行個體的較大型佈建執行個體" }
+  - { id: b, text: "RDS Multi-AZ" }
+  - { id: c, text: "Amazon Aurora Serverless v2" }
+  - { id: d, text: "在 Spot Instances 上執行資料庫" }
+explanation:
+  correct: "Aurora Serverless v2 會依據需求以小幅度階梯調整容量，在閒置期間降低成本。"
+  wrong:
+    a: "仍需為閒置容量付費。"
+    b: "會提高可用性，但同時增加成本。"
+    d: "中斷風險不適合用於主要資料庫。"

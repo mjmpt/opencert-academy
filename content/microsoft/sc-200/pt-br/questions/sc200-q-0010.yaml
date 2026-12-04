@@ -1,0 +1,16 @@
+id: sc200-q-0010
+exam: sc-200
+lang: pt-br
+scenario: "Um analista de nível 1 precisa visualizar incidentes e alterar o status e a atribuição deles no Sentinel, mas não pode criar nem editar regras de análise."
+question: "Qual função atende ao menor privilégio?"
+options:
+  - { id: a, text: "Microsoft Sentinel Contributor" }
+  - { id: b, text: "Microsoft Sentinel Reader" }
+  - { id: c, text: "Microsoft Sentinel Responder" }
+  - { id: d, text: "Proprietário na assinatura" }
+explanation:
+  correct: "A função Responder acrescenta a gestão de incidentes (status, atribuição, comentários) às permissões de Reader, sem permissão para criar conteúdo."
+  wrong:
+    a: "Pode criar e editar regras."
+    b: "Não pode alterar incidentes."
+    d: "Muito mais do que o necessário."

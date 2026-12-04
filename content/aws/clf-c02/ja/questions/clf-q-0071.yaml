@@ -1,0 +1,16 @@
+id: clf-q-0071
+exam: clf-c02
+lang: ja
+scenario: "あるWeb層では、CPU使用率が高いときにインスタンスを追加し、負荷が下がったときに削除し、ヘルスチェックに失敗したインスタンスを置き換える必要があります。"
+question: "これを提供するサービスはどれですか。"
+options:
+  - { id: a, text: "Elastic Load Balancing" }
+  - { id: b, text: "AWS Lambda" }
+  - { id: c, text: "Amazon Lightsail" }
+  - { id: d, text: "Amazon EC2 Auto Scaling" }
+explanation:
+  correct: "Amazon EC2 Auto ScalingのAuto Scalingグループは、指定した数の正常なインスタンスを維持し、ポリシーに基づいてスケールさせます。"
+  wrong:
+    a: "Elastic Load Balancing (ELB) はトラフィックを分散するサービスであり、インスタンスの追加や置換は行いません。"
+    b: "AWS Lambdaは関数を実行するサービスであり、EC2フリートを管理しません。"
+    c: "Amazon Lightsailはシンプルな固定バンドルを提供するサービスです。"

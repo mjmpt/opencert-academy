@@ -1,0 +1,31 @@
+id: aplus-q-0005
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a laptop screen replacement, Wi-Fi signal is much weaker than before."
+question: "What should the technician check first?"
+options:
+  - { id: a, text: "The router firmware" }
+  - { id: b, text: "The Wi-Fi antenna leads routed through the lid and hinge" }
+  - { id: c, text: "The display resolution" }
+  - { id: d, text: "The battery" }
+answer: [b]
+explanation:
+  correct: "Wi-Fi antennas usually run in the lid; pinched or loose leads weaken the signal."
+  wrong:
+    a: "The problem started with the repair."
+    c: "Unrelated to Wi-Fi."
+    d: "Unrelated to signal."
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0029
+exam: sc-900
+lang: zh-hant
+scenario: "某公司希望電子郵件中的惡意連結能被改寫，並在使用者點擊的當下進行檢查。"
+question: "哪一項產品提供這項功能？"
+options:
+  - { id: a, text: "Microsoft Defender for Identity" }
+  - { id: b, text: "Microsoft Defender for Office 365（Safe Links）" }
+  - { id: c, text: "Microsoft Defender Vulnerability Management" }
+  - { id: d, text: "Azure Firewall" }
+explanation:
+  correct: "Defender for Office 365 中的 Safe Links 會在點擊時檢查網址。"
+  wrong:
+    a: "監控 Active Directory。"
+    c: "找出軟體弱點。"
+    d: "網路篩選。"

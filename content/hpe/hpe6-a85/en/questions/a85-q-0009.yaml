@@ -1,0 +1,31 @@
+id: a85-q-0009
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch gets an IP address and resolves DNS but fails to connect to the cloud with a certificate error."
+question: "What should be checked?"
+options:
+  - { id: a, text: "The PoE budget" }
+  - { id: b, text: "The device time and NTP reachability" }
+  - { id: c, text: "The spanning tree root" }
+  - { id: d, text: "The SSID security" }
+answer: [b]
+explanation:
+  correct: "TLS certificate validation fails when the device clock is wrong."
+  wrong:
+    a: "Unrelated to certificates."
+    c: "Unrelated."
+    d: "Not used by switches."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905 (IETF)"
+    checked: 2026-11-22
+    expect: ["Network Time Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

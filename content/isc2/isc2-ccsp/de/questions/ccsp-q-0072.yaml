@@ -1,0 +1,16 @@
+id: ccsp-q-0072
+exam: isc2-ccsp
+lang: de
+scenario: "Zwei interne Datensätze, Ausweisprotokolle der Belegschaft und der Büro-Grundriss, sind jeweils als Internal klassifiziert. Zusammen zeigen sie, wann Führungskräfte allein in bestimmten Räumen sind."
+question: "Wie sollte der kombinierte Datensatz behandelt werden?"
+options:
+  - { id: a, text: "Internal beibehalten, weil beide Teile Internal sind" }
+  - { id: b, text: "Auf Public herabstufen" }
+  - { id: c, text: "Den Grundriss löschen" }
+  - { id: d, text: "Höher klassifizieren, weil Aggregation sensiblere Informationen erzeugt" }
+explanation:
+  correct: "Aggregation kann kombinierte Daten sensibler machen als ihre Einzelteile; die Klassifizierung muss das Ergebnis widerspiegeln."
+  wrong:
+    a: "Ignoriert das neue Risiko."
+    b: "Erhöht das Risiko."
+    c: "Keine Klassifizierungsentscheidung."

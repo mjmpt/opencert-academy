@@ -1,0 +1,31 @@
+id: aif-q-0012
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect wants agents from different teams to connect to the same CRM and ticketing tools through one standard integration."
+question: "Which concept addresses this?"
+options:
+  - { id: a, text: "Chain-of-thought prompting" }
+  - { id: b, text: "Continued pre-training" }
+  - { id: c, text: "Prompt caching" }
+  - { id: d, text: "Model Context Protocol (MCP)" }
+answer: [d]
+explanation:
+  correct: "MCP is an open protocol that standardizes how agents connect to external tools and data sources."
+  wrong:
+    a: "That is a reasoning technique."
+    b: "That trains a model on domain data."
+    c: "That reuses repeated prompt prefixes."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+    title: "AIF-C01 exam guide, Domain 2 (AWS)"
+    checked: 2026-11-22
+    expect: ["model context protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

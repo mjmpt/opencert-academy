@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: zh-hant
+scenario: "某個資源群組具有標籤 CostCenter=4410，但其資源在成本報表中沒有顯示該標籤。"
+question: "原因是什麼？"
+options:
+  - { id: a, text: "標籤只能用在訂用帳戶上" }
+  - { id: b, text: "成本報表會忽略所有標籤" }
+  - { id: c, text: "除非套用原則，否則標籤不會從資源群組繼承到資源上" }
+  - { id: d, text: "標籤值是數字" }
+explanation:
+  correct: "資源不會自動繼承標籤；請使用 Azure Policy（例如使用 Modify 繼承標籤），或直接為資源加上標籤。"
+  wrong:
+    a: "標籤也適用於資源。"
+    b: "成本報表支援標籤。"
+    d: "標籤值可以是數字。"

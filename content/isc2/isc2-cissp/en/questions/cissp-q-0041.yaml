@@ -1,0 +1,31 @@
+id: cissp-q-0041
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall product holds a Common Criteria EAL4 certificate."
+question: "What does this tell the buyer?"
+options:
+  - { id: a, text: "The product is secure in every environment" }
+  - { id: b, text: "The product is authorized to run in the buyer's network" }
+  - { id: c, text: "The product was evaluated to a defined level of assurance against its security target" }
+  - { id: d, text: "No vulnerabilities will ever be found" }
+answer: [c]
+explanation:
+  correct: "EAL shows how rigorously a product was evaluated. The organization still assesses and authorizes its own system."
+  wrong:
+    a: "Evaluation is against a specific target, not every use."
+    b: "Authorization is the buyer's decision."
+    d: "New flaws can appear."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/common_criteria
+    title: "Common Criteria (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["common criteria"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

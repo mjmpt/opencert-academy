@@ -1,0 +1,16 @@
+id: az305-q-0059
+exam: az-305
+lang: es
+scenario: "Un sitio web funciona en dos regiones y debe conmutar por error en segundos, con WAF y caché en el borde."
+question: "¿Qué servicio es el adecuado?"
+options:
+  - { id: a, text: "Traffic Manager" }
+  - { id: b, text: "Azure Load Balancer" }
+  - { id: c, text: "Azure Front Door" }
+  - { id: d, text: "Application Gateway en una sola región" }
+explanation:
+  correct: "Front Door es un servicio global de capa 7 con anycast, conmutación por error rápida, caché y WAF."
+  wrong:
+    a: "Se basa en DNS; la conmutación depende del TTL y no tiene WAF."
+    b: "Es de capa 4 y regional."
+    d: "Solo funciona en una región."

@@ -1,0 +1,31 @@
+id: pca-q-0048
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customers require that the company can make their data unreadable by revoking a key it controls."
+question: "What should be used?"
+options:
+  - { id: a, text: "Default Google-managed encryption only" }
+  - { id: b, text: "Client-side encryption with keys in code" }
+  - { id: c, text: "Secret Manager" }
+  - { id: d, text: "Customer-managed encryption keys in Cloud KMS" }
+answer: [d]
+explanation:
+  correct: "CMEK lets the customer disable or destroy keys, making protected data unreadable."
+  wrong:
+    a: "No customer key control."
+    b: "Insecure key handling."
+    c: "Stores secrets, not data encryption keys for services."
+sources:
+  - url: https://cloud.google.com/kms/docs/cmek
+    title: "Customer-managed encryption keys"
+    checked: 2026-11-24
+    expect: ["customer-managed encryption keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

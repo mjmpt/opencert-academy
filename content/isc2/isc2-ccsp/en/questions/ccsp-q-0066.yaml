@@ -1,0 +1,31 @@
+id: ccsp-q-0066
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Backup archives are copied to object storage each night. The team must prove later that no archive was altered."
+question: "Which technique supports this?"
+options:
+  - { id: a, text: "Compressing the archives" }
+  - { id: b, text: "Symmetric encryption alone" }
+  - { id: c, text: "Recording a cryptographic hash such as SHA-256 for each archive and comparing it later" }
+  - { id: d, text: "Renaming archives with dates" }
+answer: [c]
+explanation:
+  correct: "A matching hash shows the content is unchanged; storing the hashes separately protects them from the same attacker."
+  wrong:
+    a: "Saves space; does not prove integrity."
+    b: "Protects confidentiality, not proof of unchanged content."
+    d: "Names do not prove content."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

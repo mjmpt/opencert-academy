@@ -1,0 +1,31 @@
+id: az305-q-0022
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Cosmos DB container with userId as partition key shows hot partitions because a few enterprise users generate most writes."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Use strong consistency" }
+  - { id: b, text: "Add more regions only" }
+  - { id: c, text: "Switch to Queue Storage" }
+  - { id: d, text: "Choose a partition key with higher cardinality, such as a hierarchical or synthetic key" }
+answer: [d]
+explanation:
+  correct: "Even distribution needs a partition key with many distinct values and balanced access."
+  wrong:
+    a: "Does not spread load."
+    b: "Does not fix the hot key."
+    c: "Different service."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview
+    title: "Partitioning in Azure Cosmos DB (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["partition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

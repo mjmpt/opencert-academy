@@ -1,0 +1,16 @@
+id: cissp-q-0048
+exam: isc2-cissp
+lang: es
+scenario: "Un organismo público guarda datos que deben seguir siendo confidenciales durante 25 años."
+question: "¿Qué debe planificar desde ahora?"
+options:
+  - { id: a, text: "Claves más cortas para ganar velocidad" }
+  - { id: b, text: "Pasar solo al cifrado simétrico" }
+  - { id: c, text: "Quitar todo el cifrado de los archivos" }
+  - { id: d, text: "La migración a algoritmos resistentes a la computación cuántica, como ML-KEM" }
+explanation:
+  correct: "Los datos capturados hoy podrían descifrarse con futuros ordenadores cuánticos. Los estándares poscuánticos del NIST protegen los datos de larga duración."
+  wrong:
+    a: "Debilita la protección."
+    b: "El intercambio de claves sigue necesitando métodos de clave pública."
+    c: "Expone los datos."

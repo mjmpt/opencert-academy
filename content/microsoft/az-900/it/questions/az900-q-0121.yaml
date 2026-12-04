@@ -1,0 +1,16 @@
+id: az900-q-0121
+exam: az-900
+lang: it
+scenario: "Un amministratore desidera un'applicazione desktop gratuita per esplorare i contenitori di BLOB e caricare una cartella tramite un'interfaccia grafica."
+question: "Quale strumento è adatto?"
+options:
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Storage Explorer è uno strumento grafico per la gestione dei dati di archiviazione."
+  wrong:
+    a: "Interfaccia a riga di comando."
+    b: "Sincronizzazione di server."
+    d: "Migrazione di carichi di lavoro."

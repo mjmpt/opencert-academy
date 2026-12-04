@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: de
+scenario: "Ältere lokale Webanwendungen verwenden Kerberos und müssen für Remotenutzende mit Anmeldung über Entra ID und Conditional Access ohne VPN veröffentlicht werden."
+question: "Welche Lösung passt?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Nur Azure Front Door" }
+  - { id: c, text: "Ein Site-to-Site-VPN für jeden Benutzer" }
+  - { id: d, text: "Microsoft Entra Application Proxy (oder Private Access) mit eingeschränkter Kerberos-Delegierung" }
+explanation:
+  correct: "Entra Application Proxy veröffentlicht lokale Anwendungen mit Entra-Authentifizierung und kann eingeschränkte Kerberos-Delegierung nutzen, um Benutzer bei der Anwendung anzumelden."
+  wrong:
+    a: "Für RDP und SSH auf VMs."
+    b: "Unterstützt keine Kerberos-Delegierung zu lokalen Anwendungen."
+    c: "Benutzer bräuchten weiterhin ein VPN."

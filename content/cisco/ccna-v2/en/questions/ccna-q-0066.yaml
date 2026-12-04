@@ -1,0 +1,31 @@
+id: ccna-q-0066
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two switches in the same building are 150 meters apart. A Cat 6 copper cable between them links up and down and shows many errors."
+question: "What is the problem?"
+options:
+  - { id: a, text: "Cat 6 does not support Gigabit Ethernet" }
+  - { id: b, text: "The ports need half duplex for long cables" }
+  - { id: c, text: "The cable must be a crossover cable" }
+  - { id: d, text: "The run exceeds the 100 meter limit for twisted-pair Ethernet" }
+answer: [d]
+explanation:
+  correct: "Twisted-pair Ethernet is specified for up to 100 meters per segment. Longer runs need fiber or an intermediate switch."
+  wrong:
+    a: "It does."
+    b: "Duplex does not fix distance."
+    c: "Modern ports detect cable type automatically."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-25
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

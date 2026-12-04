@@ -1,0 +1,16 @@
+id: cdl-q-0033
+exam: gcp-cdl
+lang: es
+scenario: "Un usuario inicia sesión con una contraseña y un código de una aplicación del móvil, y luego IAM decide que ese usuario solo puede leer objetos de un bucket."
+question: "¿Qué dos conceptos aparecen, en ese orden?"
+options:
+  - { id: a, text: "Auditoría y después autenticación" }
+  - { id: b, text: "Autorización y después auditoría" }
+  - { id: c, text: "Autenticación con 2SV y después autorización" }
+  - { id: d, text: "Cifrado y después descifrado" }
+explanation:
+  correct: "Demostrar la identidad con contraseña y un segundo factor es autenticación con verificación en dos pasos. Decidir qué puede hacer el usuario es autorización."
+  wrong:
+    a: "La auditoría registra acciones; iniciar sesión es autenticación."
+    b: "El paso de inicio de sesión es autenticación."
+    d: "Protegen datos, no la identidad."

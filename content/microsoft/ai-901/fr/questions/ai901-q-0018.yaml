@@ -1,0 +1,16 @@
+id: ai901-q-0018
+exam: ai-901
+lang: fr
+scenario: "Un client de conversation simple répond bien à chaque question, mais oublie ce que l'utilisateur a dit dans le message précédent."
+question: "Quelle est la cause la plus probable ?"
+options:
+  - { id: a, text: "La température est trop basse" }
+  - { id: b, text: "Le modèle n'est pas multimodal" }
+  - { id: c, text: "Le client n'envoie que le dernier message au lieu de l'historique de la conversation" }
+  - { id: d, text: "Le filtre de contenu supprime les messages précédents" }
+explanation:
+  correct: "Les modèles de conversation ne conservent rien d'une requête à l'autre ; le client doit envoyer les messages précédents pour garder le contexte."
+  wrong:
+    a: "La température n'affecte pas la mémoire."
+    b: "Ce point n'a aucun lien avec la mémoire."
+    d: "Les filtres ne suppriment pas l'historique."

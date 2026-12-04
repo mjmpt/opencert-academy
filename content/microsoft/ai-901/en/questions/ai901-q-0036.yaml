@@ -1,0 +1,31 @@
+id: ai901-q-0036
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI system's errors are reported by users, but nobody knows which team should fix them."
+question: "Which principle is missing in practice?"
+options:
+  - { id: a, text: "Inclusiveness" }
+  - { id: b, text: "Transparency" }
+  - { id: c, text: "Fairness" }
+  - { id: d, text: "Accountability" }
+answer: [d]
+explanation:
+  correct: "Accountability needs named owners, governance and incident handling."
+  wrong:
+    a: "Usability for all."
+    b: "Understanding the system."
+    c: "Equal treatment."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+    title: "What is Responsible AI? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["responsible ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

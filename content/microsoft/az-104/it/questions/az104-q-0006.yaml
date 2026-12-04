@@ -1,0 +1,16 @@
+id: az104-q-0006
+exam: az-104
+lang: it
+scenario: "Un ruolo viene assegnato su un gruppo di gestione che contiene tre sottoscrizioni."
+question: "Dove si applica l'assegnazione?"
+options:
+  - { id: a, text: "Solo all'oggetto gruppo di gestione" }
+  - { id: b, text: "Solo alla prima sottoscrizione" }
+  - { id: c, text: "A tutte le sottoscrizioni, i gruppi di risorse e le risorse sotto quel gruppo di gestione" }
+  - { id: d, text: "Solo alle risorse create dopo l'assegnazione" }
+explanation:
+  correct: "Le assegnazioni di Azure RBAC vengono ereditate da tutti gli ambiti figlio."
+  wrong:
+    a: "Le assegnazioni vengono ereditate verso il basso."
+    b: "Non è così che funziona l'ereditarietà."
+    d: "Si applica sia alle risorse esistenti sia a quelle nuove."

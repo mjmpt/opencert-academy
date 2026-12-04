@@ -1,0 +1,16 @@
+id: saa-q-0072
+exam: saa-c03
+lang: zh-hans
+scenario: "EC2 卷使用的是预置了 10,000 IOPS 的 io1 卷，但 CloudWatch 显示峰值仅为 1,500 IOPS。"
+question: "哪项成本优化变更最合适？"
+options:
+  - { id: a, text: "提高预置 IOPS" }
+  - { id: b, text: "迁移到实例存储" }
+  - { id: c, text: "保留 io1 并增加快照" }
+  - { id: d, text: "更改为提供基准性能的 gp3" }
+explanation:
+  correct: "gp3 以更低的价格包含基准 IOPS 和吞吐量。"
+  wrong:
+    a: "造成更多浪费。"
+    b: "属于临时性存储。"
+    c: "无法节省成本。"

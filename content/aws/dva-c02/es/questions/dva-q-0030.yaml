@@ -1,0 +1,16 @@
+id: dva-q-0030
+exam: dva-c02
+lang: es
+scenario: "Un desarrollador llama a una API de AWS con solicitudes HTTP sencillas desde un lenguaje que no tiene SDK de AWS."
+question: "¿Qué debe incluir cada solicitud?"
+options:
+  - { id: a, text: "La contraseña del usuario raíz de la cuenta" }
+  - { id: b, text: "Una clave de API de API Gateway" }
+  - { id: c, text: "Una firma de Signature Version 4 generada con credenciales válidas" }
+  - { id: d, text: "Un token de ID de Cognito" }
+explanation:
+  correct: "Las API de AWS autentican las solicitudes firmadas con Signature Version 4 usando una clave de acceso y un secreto (y un token de sesión en el caso de credenciales temporales)."
+  wrong:
+    a: "Nunca se usa para llamadas a la API."
+    b: "No se usa en las API de los servicios de AWS."
+    d: "Las API de los servicios de AWS no lo aceptan directamente."

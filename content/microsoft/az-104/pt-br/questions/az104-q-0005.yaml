@@ -1,0 +1,16 @@
+id: az104-q-0005
+exam: az-104
+lang: pt-br
+scenario: "Um líder de equipe precisa criar e gerenciar todos os recursos de um grupo de recursos, mas não pode conceder acesso a mais ninguém."
+question: "Qual função integrada se encaixa?"
+options:
+  - { id: a, text: "Proprietário" }
+  - { id: b, text: "Colaborador" }
+  - { id: c, text: "Leitor" }
+  - { id: d, text: "Administrador de Acesso de Usuário" }
+explanation:
+  correct: "O Colaborador pode gerenciar todos os recursos, mas não pode atribuir funções."
+  wrong:
+    a: "O Proprietário também pode atribuir funções."
+    c: "Somente leitura."
+    d: "Gerencia apenas o acesso."

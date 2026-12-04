@@ -1,0 +1,19 @@
+id: aif-q-0069
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个聊天机器人必须拦截涉及投资建议的提问，并在回复中对客户的电话号码进行脱敏掩码处理。
+question: >
+  哪项 AWS 功能提供这些控制能力？
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails（拒绝主题和敏感信息过滤器）" }
+  - { id: b, text: "AWS Trusted Advisor" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Translate" }
+explanation:
+  correct: >
+    Amazon Bedrock Guardrails 支持通过拒绝主题（Denied topics）拦截特定话题，并通过敏感信息过滤器（Sensitive information filters）拦截或掩码处理个人身份信息（PII）。
+  wrong:
+    b: "AWS Trusted Advisor 用于检查账户最佳实践。"
+    c: "SageMaker Feature Store 用于存储机器学习特征。"
+    d: "Amazon Translate 用于语言翻译。"

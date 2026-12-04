@@ -1,0 +1,17 @@
+id: sc900-q-0019
+exam: sc-900
+lang: ar
+scenario: "يتصل المسؤولون بالأجهزة الظртуаية لـ Azure عبر بروتوكول RDP باستخدام عناوين IP عامة."
+question: "ما هي الخدمة التي تتيح لهم الاتصال من خلال مدخل Azure عبر بروتوكول TLS دون وجود عناوين IP عامة على الأجهزة الظртуаية؟"
+options:
+  - { id: a, text: "جدار حماية Azure (Azure Firewall)" }
+  - { id: b, text: "حماية Azure ضد هجمات حجب الخدمة (Azure DDoS Protection)" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+answer: [c]
+explanation:
+  correct: "يوفر Azure Bastion إمكانية الوصول عبر RDP و SSH من المدخل دون تعريض الأجهزة الظртуаية للإنترنت."
+  wrong:
+    a: "يُفلتر حركة المرور؛ وليس بوابة وصول عن بعد."
+    b: "يخفف من الهجمات."
+    d: "نظام SIEM."

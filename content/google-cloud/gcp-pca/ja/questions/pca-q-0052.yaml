@@ -1,0 +1,16 @@
+id: pca-q-0052
+exam: gcp-pca
+lang: ja
+scenario: "顧客向けのチャットボットは、プロンプトインジェクションから守られ、機密データを返さないようにしなければなりません。"
+question: "どの管理策が適切ですか。"
+options:
+  - { id: a, text: "より大きなモデル" }
+  - { id: b, text: "Cloud NAT" }
+  - { id: c, text: "ログの追加のみ" }
+  - { id: d, text: "プロンプトと回答を審査するModel Armor" }
+explanation:
+  correct: "Model Armorは、プロンプトインジェクション、ジェイルブレイク、機密データ、有害なコンテンツを審査します。"
+  wrong:
+    a: "審査を追加するものではありません。"
+    b: "ネットワークの送信に関するものです。"
+    c: "後から検出するもので、事前に審査はしません。"

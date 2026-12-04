@@ -1,0 +1,17 @@
+id: az900-q-0118
+exam: az-900
+lang: de
+scenario: "Ein Administrator benoetigt ein allgemeines Speicherkonto fuer Blobs, Dateien, Warteschlangen und Tabellen mit allen Redundanzoptionen."
+question: "Welcher Kontotyp wird empfohlen?"
+options:
+  - { id: a, text: "Standard-Universell v2" }
+  - { id: b, text: "Premium-Seitenblobs" }
+  - { id: c, text: "Premium-Dateifreigaben" }
+  - { id: d, text: "Premium-Blockblobs" }
+answer: [a]
+explanation:
+  correct: "Standard-Universell v2 unterstuetzt alle Kerndienste und ist die uebliche Wahl."
+  wrong:
+    b: "Nur Seitenblobs."
+    c: "Nur Dateien."
+    d: "Nur Blockblobs."

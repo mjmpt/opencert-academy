@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: zh-hans
+scenario: "一个函数处理 Blob 上传，必须通过专用终结点访问存储账户，并且应能缩减到零。"
+question: "哪种托管计划符合要求？"
+options:
+  - { id: a, text: "消耗计划" }
+  - { id: b, text: "Flex Consumption 计划" }
+  - { id: c, text: "最小规格的专用 App Service 计划" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption 支持 VNet 集成，并支持包括缩减到零在内的事件驱动扩展。"
+  wrong:
+    a: "不支持 VNet 集成。"
+    c: "无法缩减到零。"
+    d: "这不是 Functions 的托管计划。"

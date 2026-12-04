@@ -1,0 +1,31 @@
+id: jn-q-0070
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer configures set routing-options static route 10.90.0.0/16 next-hop 172.31.5.1, but 172.31.5.1 is not on any directly connected subnet."
+question: "What happens to the route by default?"
+options:
+  - { id: a, text: "It is not used and appears as a hidden route" }
+  - { id: b, text: "It becomes active and Junos finds a path to the next hop automatically" }
+  - { id: c, text: "The commit fails" }
+  - { id: d, text: "It is exported to OSPF instead" }
+answer: [a]
+explanation:
+  correct: "By default a static next hop must be on a directly connected subnet. Otherwise the route cannot resolve and is hidden."
+  wrong:
+    b: "That needs the resolve option."
+    c: "The commit succeeds; the route just cannot be used."
+    d: "Static routes are not exported without a policy."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring static routes (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["static route"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

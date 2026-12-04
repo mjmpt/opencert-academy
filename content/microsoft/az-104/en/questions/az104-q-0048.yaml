@@ -1,0 +1,31 @@
+id: az104-q-0048
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-5.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team wants to track latency and packet loss over time between the web tier and an on-premises payment service, with alerts."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "Activity log" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP flow verify" }
+  - { id: d, text: "Connection Monitor in Network Watcher" }
+answer: [d]
+explanation:
+  correct: "Connection Monitor continuously tests connectivity, latency and packet loss between endpoints and can alert."
+  wrong:
+    a: "Control-plane events."
+    b: "Recommendations."
+    c: "A one-time NSG check."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/network-watcher/connection-monitor-overview
+    title: "Connection Monitor overview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["connection monitor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

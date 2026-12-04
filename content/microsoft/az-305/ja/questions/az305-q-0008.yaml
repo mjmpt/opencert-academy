@@ -1,0 +1,16 @@
+id: az305-q-0008
+exam: az-305
+lang: ja
+scenario: "管理者は、本番のサブスクリプションに対する所有者 (Owner) の権限を、承認された場合にだけ、最長 4 時間、監査証跡を伴って必要とします。"
+question: "何を推奨すべきですか?"
+options:
+  - { id: a, text: "恒久的な所有者の割り当て" }
+  - { id: b, text: "適格と、期間が限定され承認を伴う有効化を使う Microsoft Entra Privileged Identity Management" }
+  - { id: c, text: "共有の管理者アカウント" }
+  - { id: d, text: "リソース ロック" }
+explanation:
+  correct: "PIM は、監査を伴う、ジャスト イン タイムで、承認に基づく期間限定のロールの有効化を提供します。"
+  wrong:
+    a: "常時のアクセスで、承認はありません。"
+    c: "個人の説明責任がありません。"
+    d: "変更を防ぐものであり、アクセスを与えるものではありません。"

@@ -1,0 +1,16 @@
+id: aif-q-0044
+exam: aif-c01
+lang: pt-br
+scenario: "Uma seguradora recebe formulários de sinistro digitalizados com campos impressos e manuscritos e tabelas, e quer os valores dos campos em um banco de dados."
+question: "Qual serviço da AWS se encaixa?"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "O Amazon Textract extrai texto impresso e manuscrito, formulários e tabelas de documentos digitalizados."
+  wrong:
+    a: "O Rekognition analisa imagens e vídeos para objetos, rostos e cenas, não campos de formulário."
+    b: "O Comprehend analisa textos que já existem; ele não lê documentos digitalizados."
+    c: "O Polly converte texto em fala."

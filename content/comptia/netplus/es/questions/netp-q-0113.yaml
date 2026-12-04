@@ -1,0 +1,16 @@
+id: netp-q-0113
+exam: netplus
+lang: es
+scenario: "Un técnico necesita saber a qué conmutador y puerto está conectado un dispositivo, usando la información que los dispositivos anuncian a sus vecinos."
+question: "¿Qué protocolo ayuda?"
+options:
+  - { id: a, text: "LLDP" }
+  - { id: b, text: "NTP" }
+  - { id: c, text: "SMTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "LLDP permite que los dispositivos anuncien su nombre y su puerto a los vecinos conectados directamente."
+  wrong:
+    b: "Se ocupa de la hora."
+    c: "Se ocupa del correo electrónico."
+    d: "Se ocupa de la transferencia de archivos."

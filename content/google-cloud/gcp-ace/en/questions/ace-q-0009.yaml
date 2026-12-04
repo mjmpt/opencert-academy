@@ -1,0 +1,31 @@
+id: ace-q-0009
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rendering batch job runs for hours, can resume from checkpoints, and must cost as little as possible."
+question: "Which Compute Engine option fits?"
+options:
+  - { id: a, text: "Sole-tenant nodes" }
+  - { id: b, text: "Committed use discounts for three years" }
+  - { id: c, text: "Spot VMs" }
+  - { id: d, text: "Memory-optimized machine types" }
+answer: [c]
+explanation:
+  correct: "Spot VMs offer deep discounts for workloads that tolerate preemption."
+  wrong:
+    a: "More expensive; for isolation needs."
+    b: "A commitment for intermittent jobs may waste money."
+    d: "Machine family does not address price for interruptible work."
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Compute Engine)"
+    checked: 2026-11-22
+    expect: ["spot vms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

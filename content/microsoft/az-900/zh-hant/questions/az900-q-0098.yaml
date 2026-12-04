@@ -1,0 +1,16 @@
+id: az900-q-0098
+exam: az-900
+lang: zh-hant
+scenario: "某公司希望在其 Azure 中的零售與批發部門有獨立的帳單。"
+question: "最簡單的方法是什麼？"
+options:
+  - { id: a, text: "獨立的資源鎖定" }
+  - { id: b, text: "為每個部門設立獨立的訂閱" }
+  - { id: c, text: "獨立的可用性區域" }
+  - { id: d, text: "為每個虛擬機器設立獨立的 Entra ID 租用戶" }
+explanation:
+  correct: "訂閱是計費界限，每個訂閱都會有自己的發票與成本報表。"
+  wrong:
+    a: "鎖定不會影響計費。"
+    c: "這是實體韌性，與計費無關。"
+    d: "不必要且層級錯誤。"

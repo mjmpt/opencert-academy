@@ -1,0 +1,16 @@
+id: sc200-q-0052
+exam: sc-200
+lang: de
+scenario: "Eine Hunting-Abfrage verbindet eine große Prozesstabelle mit einer großen Netzwerktabelle und läuft in ein Timeout."
+question: "Welche Optimierung ist die beste?"
+options:
+  - { id: a, text: "Den Zeitfilter entfernen" }
+  - { id: b, text: "search * verwenden" }
+  - { id: c, text: "Auf beiden Seiten mehr Spalten hinzufügen" }
+  - { id: d, text: "Beide Seiten nach Zeit und Bedingungen filtern und vor dem Join nur die benötigten Spalten projizieren" }
+explanation:
+  correct: "Wenn Sie vor einem Join Zeilen und Spalten reduzieren, werden Abfragen schneller und Grenzwerte werden nicht erreicht."
+  wrong:
+    a: "Die Abfrage durchsucht dadurch mehr Daten."
+    b: "Es werden alle Daten durchsucht."
+    c: "Der Join wird dadurch aufwendiger."

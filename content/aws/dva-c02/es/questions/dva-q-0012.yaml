@@ -1,0 +1,16 @@
+id: dva-q-0012
+exam: dva-c02
+lang: es
+scenario: "Una función de Lambda en una subred privada de una VPC debe llamar a una API pública de un tercero y a DynamoDB. Las llamadas a ambos servicios agotan el tiempo."
+question: "¿Qué cambio corrige ambas llamadas con la menor exposición pública?"
+options:
+  - { id: a, text: "Asignar una IP pública a la función" }
+  - { id: b, text: "Mover la función a una subred pública" }
+  - { id: c, text: "Añadir una regla de grupo de seguridad que permita el tráfico entrante por el puerto 443" }
+  - { id: d, text: "Añadir una ruta a una puerta de enlace NAT para el tráfico a internet y un endpoint de gateway para DynamoDB" }
+explanation:
+  correct: "Una función dentro de una VPC solo llega a internet a través de una puerta de enlace NAT; un endpoint de gateway mantiene privado el tráfico de DynamoDB y evita los cargos de NAT."
+  wrong:
+    a: "Las funciones de Lambda en una VPC no pueden obtener IP públicas."
+    b: "Las interfaces de red de Lambda en una subred pública tampoco tienen IP pública."
+    c: "Las llamadas salientes necesitan rutas de salida, no reglas de entrada."

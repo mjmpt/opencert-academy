@@ -1,0 +1,16 @@
+id: cissp-q-0183
+exam: isc2-cissp
+lang: es
+scenario: "Un pipeline de compilación comprueba cada biblioteca de terceros frente a bases de datos de vulnerabilidades conocidas y reglas de licencias antes de publicar."
+question: "¿De qué tipo de herramienta se trata?"
+options:
+  - { id: a, text: "Pruebas estáticas de seguridad de aplicaciones" }
+  - { id: b, text: "Pruebas dinámicas de seguridad de aplicaciones" }
+  - { id: c, text: "Análisis de composición de software" }
+  - { id: d, text: "Fuzzing" }
+explanation:
+  correct: "El análisis de composición de software (SCA) inventaría los componentes de código abierto y de terceros, y marca las vulnerabilidades conocidas y los problemas de licencia."
+  wrong:
+    a: "Analiza el código fuente propio."
+    b: "Prueba la aplicación en ejecución."
+    d: "Envía entradas malformadas."

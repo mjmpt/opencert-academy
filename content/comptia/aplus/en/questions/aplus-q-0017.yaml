@@ -1,0 +1,31 @@
+id: aplus-q-0017
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ceiling access points and IP phones must be powered without separate adapters."
+question: "What should the switch provide?"
+options:
+  - { id: a, text: "Link aggregation" }
+  - { id: b, text: "Power over Ethernet with enough total budget" }
+  - { id: c, text: "Spanning tree" }
+  - { id: d, text: "Port mirroring" }
+answer: [b]
+explanation:
+  correct: "PoE delivers power over the data cable within the switch's power budget."
+  wrong:
+    a: "Combines links."
+    c: "Prevents loops."
+    d: "Copies traffic."
+sources:
+  - url: https://www.ieee802.org/3/bt/
+    title: "IEEE 802.3bt DTE Power via MDI over 4-Pair Task Force"
+    checked: 2026-11-24
+    expect: ["power"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

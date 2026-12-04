@@ -1,0 +1,16 @@
+id: az900-q-0157
+exam: az-900
+lang: ja
+scenario: "チームは、ポータルでのクリック操作ではなく、git内のレビュー済みファイルからすべての環境が構築されるようにしたいと考えています。"
+question: "このプラクティスは何ですか。"
+options:
+  - { id: a, text: "Infrastructure as code (IaC)" }
+  - { id: b, text: "責任共有モデル" }
+  - { id: c, text: "サーバーレス" }
+  - { id: d, text: "多層防御" }
+explanation:
+  correct: "Infrastructure as codeは、ツールがデプロイするファイル内にインフラストラクチャを定義します。"
+  wrong:
+    b: "プロバイダーと顧客の義務に関するものです。"
+    c: "コンピュートモデルです。"
+    d: "セキュリティモデルです。"

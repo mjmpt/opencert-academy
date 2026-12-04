@@ -1,0 +1,16 @@
+id: az900-q-0070
+exam: az-900
+lang: zh-hans
+scenario: "财务总监询问 Azure 即用即付是如何计费的。"
+question: "以下哪项陈述是正确的？"
+options:
+  - { id: a, text: "每年支付固定费用，无论使用情况如何" }
+  - { id: b, text: "提前支付硬件费用" }
+  - { id: c, text: "按员工人数收费" }
+  - { id: d, text: "您只需为使用的资源付费，按使用时间付费" }
+explanation:
+  correct: "基于消耗的模型根据实际使用情况收费，没有前期成本。"
+  wrong:
+    a: "这是订阅许可模型。"
+    b: "这是本地资本支出。"
+    c: "这不是 Azure 资源的计费方式。"

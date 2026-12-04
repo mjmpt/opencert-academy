@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: zh-hans
+scenario: "董事会在 Compliance Manager 中看到合规分数为 78%。"
+question: "该分数意味着什么？"
+options:
+  - { id: a, text: "该组织已通过认证，符合该法规要求" }
+  - { id: b, text: "它衡量完成改进操作的进度" }
+  - { id: c, text: "78% 的用户已完成培训" }
+  - { id: d, text: "78% 的设备处于健康状态" }
+explanation:
+  correct: "合规分数反映按类型加权的改进操作完成进度；它并不保证法律合规。"
+  wrong:
+    a: "该分数不是合规认证。"
+    c: "不是它所衡量的内容。"
+    d: "那将是设备指标。"

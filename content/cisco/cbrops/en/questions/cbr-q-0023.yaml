@@ -1,0 +1,31 @@
+id: cbr-q-0023
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "For a pilot, the cloud team exposes RDP on five new VMs to the internet. The VMs are fully patched."
+question: "What changed?"
+options:
+  - { id: a, text: "The attack surface grew, although no new vulnerability was added" }
+  - { id: b, text: "The vulnerability count grew" }
+  - { id: c, text: "Nothing, because the VMs are patched" }
+  - { id: d, text: "The risk fell because patches are applied" }
+answer: [a]
+explanation:
+  correct: "The attack surface is every reachable entry point. New exposed services enlarge it even with no known flaw."
+  wrong:
+    b: "Fully patched VMs add no known flaw."
+    c: "New exposed services are new entry points."
+    d: "Exposure raises risk."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/attack_surface
+    title: "Attack surface (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["attack surface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

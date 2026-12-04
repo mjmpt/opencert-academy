@@ -1,0 +1,16 @@
+id: az305-q-0018
+exam: az-305
+lang: fr
+scenario: "Une base de développement n'est utilisée que quelques heures par jour et doit coûter presque rien au repos."
+question: "Quel niveau de calcul convient ?"
+options:
+  - { id: a, text: "Business Critical provisionné" }
+  - { id: b, text: "General Purpose provisionné avec un maximum de vCore" }
+  - { id: c, text: "SQL Server sur une VM laissée en marche" }
+  - { id: d, text: "Niveau de calcul serverless avec pause automatique" }
+explanation:
+  correct: "Le niveau serverless adapte le calcul à la demande et peut se mettre en pause automatiquement, en ne facturant que le stockage pendant la pause."
+  wrong:
+    a: "Toujours facturé, coût élevé."
+    b: "Toujours facturé."
+    c: "Toujours facturé."

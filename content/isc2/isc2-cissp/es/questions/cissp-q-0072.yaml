@@ -1,0 +1,16 @@
+id: cissp-q-0072
+exam: isc2-cissp
+lang: es
+scenario: "Los administradores necesitan derechos de administrador de dominio solo unas pocas veces al mes."
+question: "¿Cuál es el MEJOR enfoque?"
+options:
+  - { id: a, text: "Derechos permanentes de administrador de dominio para todos los administradores" }
+  - { id: b, text: "Elevación justo a tiempo mediante gestión de privilegios, con aprobación y registro" }
+  - { id: c, text: "Compartir una sola contraseña de administrador de dominio" }
+  - { id: d, text: "Usar la cuenta de administrador de dominio para el correo" }
+explanation:
+  correct: "El acceso justo a tiempo concede privilegios solo cuando hacen falta y registra su uso."
+  wrong:
+    a: "Demasiado privilegio permanente."
+    c: "Sin rendición de cuentas."
+    d: "Aumenta la exposición."

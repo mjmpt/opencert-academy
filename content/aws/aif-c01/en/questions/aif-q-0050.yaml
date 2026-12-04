@@ -1,0 +1,31 @@
+id: aif-q-0050
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A travel agent assistant should remember, across separate conversations weeks apart, that a customer prefers aisle seats."
+question: "Which capability is needed?"
+options:
+  - { id: a, text: "Short-term memory" }
+  - { id: b, text: "A larger context window only" }
+  - { id: c, text: "Long-term memory, such as AgentCore Memory long-term memory" }
+  - { id: d, text: "Batch inference" }
+answer: [c]
+explanation:
+  correct: "Long-term memory extracts and keeps key facts and preferences across sessions; AgentCore Memory provides both short-term and long-term memory."
+  wrong:
+    a: "Short-term memory holds context within a single session."
+    b: "The context window covers one request; it does not persist between sessions."
+    d: "Batch inference is a pricing and processing mode, not memory."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+    title: "Add memory to your Amazon Bedrock AgentCore agent"
+    checked: 2026-11-24
+    expect: ["long-term memory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

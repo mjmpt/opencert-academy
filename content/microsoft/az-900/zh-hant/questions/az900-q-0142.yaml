@@ -1,0 +1,16 @@
+id: az900-q-0142
+exam: az-900
+lang: zh-hant
+scenario: "團隊想要在部署之前，估算計畫中的 App Service 與 SQL Database 的每月成本。"
+options:
+  - { id: a, text: "成本分析 (Cost analysis)" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Service Health" }
+  - { id: d, text: "Azure 定價計算機 (Pricing calculator)" }
+question: "哪一項工具符合需求？"
+explanation:
+  correct: "定價計算機可估算您計畫使用的服務成本。"
+  wrong:
+    a: "顯示部署後的實際成本。"
+    b: "針對現有資源提供建議。"
+    c: "平台狀態。"

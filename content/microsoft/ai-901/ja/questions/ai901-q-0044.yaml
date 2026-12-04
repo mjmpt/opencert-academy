@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: ja
+scenario: "アプリは、撮影した店舗の看板に印刷されたテキストを読み取る必要があります。"
+question: "適切な機能はどれですか。"
+options:
+  - { id: a, text: "画像生成" }
+  - { id: b, text: "音声翻訳" }
+  - { id: c, text: "感情分析" }
+  - { id: d, text: "光学式文字認識 (OCR)" }
+explanation:
+  correct: "OCR は画像内の印刷および手書きのテキストを読み取ります。"
+  wrong:
+    a: "画像を作成します。"
+    b: "音声用です。"
+    c: "テキストの論調を扱います。"

@@ -1,0 +1,16 @@
+id: netp-q-0030
+exam: netplus
+lang: de
+scenario: "Ein Host hat die Adresse 192.168.10.77/28."
+question: "Wie lautet seine Netzwerkadresse?"
+options:
+  - { id: a, text: "192.168.10.64" }
+  - { id: b, text: "192.168.10.72" }
+  - { id: c, text: "192.168.10.0" }
+  - { id: d, text: "192.168.10.80" }
+explanation:
+  correct: "/28-Blöcke zählen in 16er-Schritten: .64 bis .79 enthält .77."
+  wrong:
+    b: "Keine /28-Grenze."
+    c: "Das ist das /24-Netzwerk."
+    d: "Nächstes Subnetz."

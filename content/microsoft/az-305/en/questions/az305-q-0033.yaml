@@ -1,0 +1,31 @@
+id: az305-q-0033
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a ransomware attack at another company, the board asks that nobody, including a compromised admin, can delete backups without a second person's approval."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Backup to a storage account with LRS" }
+  - { id: b, text: "Disable soft delete to save cost" }
+  - { id: c, text: "More frequent backups" }
+  - { id: d, text: "Multi-user authorization with a Resource Guard, plus soft delete and immutable vaults" }
+answer: [d]
+explanation:
+  correct: "Resource Guard requires approval from another tenant or team for critical operations, and soft delete and immutability protect recovery points."
+  wrong:
+    a: "No protection against deletion."
+    b: "Removes protection."
+    c: "Does not stop deletion."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization
+    title: "Multi-user authorization using Resource Guard (Azure Backup)"
+    checked: 2026-11-24
+    expect: ["resource guard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

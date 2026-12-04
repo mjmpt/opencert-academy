@@ -1,0 +1,11 @@
+{{define "content"}}
+<div class="narrow">
+<h1>{{.T "reset.title"}}</h1>
+<p>{{.T "reset.intro"}}</p>
+<form method="post" action="{{.L "/reset/"}}" class="stack">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label>{{.T "login.email"}} <input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  <button class="btn">{{.T "reset.submit"}}</button>
+</form>
+</div>
+{{end}}

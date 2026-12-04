@@ -1,0 +1,16 @@
+id: cissp-q-0027
+exam: isc2-cissp
+lang: es
+scenario: "Se encuentra una memoria USB sin etiqueta en una zona segura."
+question: "¿Cómo debe tratarse?"
+options:
+  - { id: a, text: "Como datos públicos, porque no tiene etiqueta" }
+  - { id: b, text: "Con la clasificación más alta de la zona hasta que se revise" }
+  - { id: c, text: "Conectada a una estación de trabajo para comprobar su contenido" }
+  - { id: d, text: "Tirada en la basura normal" }
+explanation:
+  correct: "Los soportes sin marcar se tratan con la clasificación más alta que podría aplicarse hasta que se revisen."
+  wrong:
+    a: "Los soportes sin etiqueta pueden contener datos sensibles."
+    c: "Eso arriesga la entrada de malware y la exposición de datos."
+    d: "Los datos sensibles podrían filtrarse."

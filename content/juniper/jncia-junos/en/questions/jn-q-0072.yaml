@@ -1,0 +1,31 @@
+id: jn-q-0072
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A static route 10.50.0.0/16 must stay configured as a backup but only be used if OSPF and BGP routes for the prefix disappear."
+question: "Which change does this?"
+options:
+  - { id: a, text: "set routing-options static route 10.50.0.0/16 preference 1" }
+  - { id: b, text: "set routing-options static route 10.50.0.0/16 preference 200" }
+  - { id: c, text: "set routing-options static route 10.50.0.0/16 no-readvertise" }
+  - { id: d, text: "deactivate routing-options static route 10.50.0.0/16" }
+answer: [b]
+explanation:
+  correct: "A preference higher than OSPF (10 or 150) and BGP (170) makes the static route float behind them."
+  wrong:
+    a: "A lower preference makes the static route win."
+    c: "This only affects export to protocols."
+    d: "An inactive route is ignored entirely and cannot act as a backup."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/bgp/topics/concept/routing-protocols-default-route-preference-values.html
+    title: "Default route preference values (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["170"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

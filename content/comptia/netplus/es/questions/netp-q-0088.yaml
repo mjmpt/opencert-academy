@@ -1,0 +1,16 @@
+id: netp-q-0088
+exam: netplus
+lang: es
+scenario: "Un atacante en un puerto de acceso envía tramas con dos etiquetas 802.1Q para llegar a una VLAN en la que no está."
+question: "¿Qué defensa lo evita?"
+options:
+  - { id: a, text: "Activar la negociación automática de DTP" }
+  - { id: b, text: "Usar una VLAN nativa sin uso, etiquetarla, y configurar los puertos de acceso de forma estática" }
+  - { id: c, text: "Activar tramas jumbo" }
+  - { id: d, text: "Aumentar el tamaño de la tabla MAC" }
+explanation:
+  correct: "El doble etiquetado abusa de la VLAN nativa; cambiarla, etiquetarla y desactivar la negociación de troncales bloquea el salto de VLAN."
+  wrong:
+    a: "Facilita el spoofing de conmutador."
+    c: "No tiene relación."
+    d: "No tiene relación."

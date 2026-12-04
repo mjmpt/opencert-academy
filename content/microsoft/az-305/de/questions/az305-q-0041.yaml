@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: de
+scenario: "Containerisierte Microservices benötigen Skalierung auf null, HTTP- und warteschlangenbasierte Skalierung sowie Revisionen, ohne dass Kubernetes verwaltet werden muss."
+question: "Welcher Dienst passt?"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "Container Apps bietet serverlose Container mit KEDA-Skalierung, Skalierung auf null und Revisionen."
+  wrong:
+    a: "Erfordert Clusterbetrieb."
+    c: "Keine Skalierungsregeln und keine Revisionen."
+    d: "Batch-Jobs."

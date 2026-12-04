@@ -1,0 +1,31 @@
+id: aplus-q-0134
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A USB stick inserted into a PC starts a program automatically."
+question: "Which setting prevents this?"
+options:
+  - { id: a, text: "Disable AutoPlay/AutoRun for removable media" }
+  - { id: b, text: "Enable Fast Startup" }
+  - { id: c, text: "Turn on Night light" }
+  - { id: d, text: "Enable SMB 1.0" }
+answer: [a]
+explanation:
+  correct: "Disabling AutoPlay stops media from launching content."
+  wrong:
+    b: "Unrelated."
+    c: "Unrelated."
+    d: "Unrelated and insecure."
+sources:
+  - url: https://www.cisa.gov/secure-our-world/use-strong-passwords
+    title: "Use strong passwords (CISA)"
+    checked: 2026-11-24
+    expect: ["password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

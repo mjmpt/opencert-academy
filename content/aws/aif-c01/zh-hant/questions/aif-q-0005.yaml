@@ -1,0 +1,16 @@
+id: aif-q-0005
+exam: aif-c01
+lang: zh-hant
+scenario: "一個客服中心想在不建置模型的情況下，偵測書面聊天紀錄中的客戶是否生氣。"
+question: "哪一項 AWS 服務最適合？"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Amazon Rekognition" }
+  - { id: c, text: "Amazon Comprehend" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Comprehend 是代管式 NLP 服務，能偵測文字中的情緒、實體與關鍵片語。"
+  wrong:
+    a: "Polly 把文字轉換為語音。"
+    b: "Rekognition 分析圖像與影片。"
+    d: "Textract 從文件中擷取文字。"

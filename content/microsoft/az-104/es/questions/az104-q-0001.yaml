@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: es
+scenario: "Un administrador intenta asignar una licencia de Microsoft 365 a un usuario nuevo y recibe un error."
+question: "¿Qué propiedad del usuario debe estar definida antes de poder asignar una licencia?"
+options:
+  - { id: a, text: "Cargo" }
+  - { id: b, text: "Ubicación de uso" }
+  - { id: c, text: "Responsable" }
+  - { id: d, text: "Departamento" }
+explanation:
+  correct: "Se necesita una ubicación de uso porque la disponibilidad de licencias depende del país."
+  wrong:
+    a: "No es necesaria para las licencias."
+    c: "No es necesaria para las licencias."
+    d: "No es necesaria para las licencias."

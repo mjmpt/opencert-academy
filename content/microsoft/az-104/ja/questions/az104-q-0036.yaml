@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: ja
+scenario: "Basic 価格レベルの App Service プランで、CPU に基づいて自動的にスケールアウトする必要があります。"
+question: "何を変更する必要がありますか。"
+options:
+  - { id: a, text: "デプロイスロットを追加する" }
+  - { id: b, text: "カスタムドメインを有効にする" }
+  - { id: c, text: "NSG を追加する" }
+  - { id: d, text: "プランを Standard 以上の価格レベルに移行し、自動スケールを構成する" }
+explanation:
+  correct: "自動スケールには Standard 以上の価格レベルが必要であり、Basic では手動スケールのみがサポートされます。"
+  wrong:
+    a: "Basic では利用できず、スケーリングとは無関係です。"
+    b: "無関係です。"
+    c: "無関係です。"

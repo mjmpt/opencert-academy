@@ -1,0 +1,16 @@
+id: sc900-q-0054
+exam: sc-900
+lang: id
+scenario: "Catatan uji klinis harus disimpan selama 25 tahun setelah uji coba ditutup dan tidak boleh diedit atau dihapus."
+question: "Apa yang harus digunakan?"
+options:
+  - { id: a, text: "Kebijakan DLP" }
+  - { id: b, text: "Kebijakan Conditional Access" }
+  - { id: c, text: "Label sensitivitas dengan tanda air saja" }
+  - { id: d, text: "Retention label yang mendeklarasikan item sebagai record dengan retensi berbasis peristiwa" }
+explanation:
+  correct: "Label record dengan retensi berbasis peristiwa mengunci dan menyimpan item untuk periode yang diperlukan."
+  wrong:
+    a: "Mencegah berbagi, bukan retensi."
+    b: "Mengontrol masuk log."
+    c: "Menandai konten, tanpa retensi."

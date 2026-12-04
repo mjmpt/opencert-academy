@@ -1,0 +1,31 @@
+id: az104-q-0039
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-4.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "All traffic leaving an application subnet must pass through a firewall appliance at 10.0.1.4."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A route table with a route to next hop type Virtual appliance at 10.0.1.4, associated with the subnet" }
+  - { id: b, text: "An NSG rule with destination 10.0.1.4" }
+  - { id: c, text: "A private DNS zone" }
+  - { id: d, text: "A public IP on the firewall only" }
+answer: [a]
+explanation:
+  correct: "User-defined routes override system routes; the virtual appliance next hop sends traffic through the firewall."
+  wrong:
+    b: "NSGs filter; they do not route."
+    c: "Name resolution only."
+    d: "Does not steer traffic."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+    title: "Virtual network traffic routing (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["user-defined"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

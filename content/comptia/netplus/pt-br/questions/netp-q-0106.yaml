@@ -1,0 +1,16 @@
+id: netp-q-0106
+exam: netplus
+lang: pt-br
+scenario: "Um traceroute mostra os mesmos dois saltos de roteador se repetindo até o TTL expirar."
+question: "O que isso indica?"
+options:
+  - { id: a, text: "Um loop de DNS" }
+  - { id: b, text: "Uma incompatibilidade de duplex" }
+  - { id: c, text: "Um loop de roteamento" }
+  - { id: d, text: "Um conflito de DHCP" }
+explanation:
+  correct: "Pacotes que ficam quicando entre roteadores até o TTL expirar indicam um loop de roteamento."
+  wrong:
+    a: "O DNS não afeta os saltos do traceroute dessa forma."
+    b: "Problemas das camadas 1 e 2."
+    d: "Problema de endereçamento."

@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: fr
+scenario: "Une équipe informatique veut un seul endroit pour définir les planifications de sauvegarde et les durées de conservation des volumes EBS, des bases RDS et des systèmes de fichiers EFS, dans l'ensemble de ses comptes."
+question: "Quel service doit-elle utiliser ?"
+options:
+  - { id: a, text: "Règles S3 Lifecycle" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backup centralise et automatise les sauvegardes de nombreux services AWS, avec des plans de sauvegarde et des règles de conservation."
+  wrong:
+    a: "Les règles Lifecycle déplacent ou expirent des objets S3 ; elles ne sauvegardent pas EBS ni RDS."
+    b: "Storage Gateway relie des systèmes sur site au stockage cloud."
+    d: "Config enregistre la configuration ; il ne réalise pas de sauvegardes."

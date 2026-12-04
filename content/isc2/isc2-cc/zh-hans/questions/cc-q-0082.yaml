@@ -1,0 +1,16 @@
+id: cc-q-0082
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名声音听起来像 CEO 的来电者要求财务部门立即支付一笔紧急保密款项。"
+question: "哪项控制措施最能有效防范此类攻击？"
+options:
+  - { id: a, text: "使用更强的密码" }
+  - { id: b, text: "部署 Web 过滤器" }
+  - { id: c, text: "建立通过已知号码回拨验证付款请求的规程" }
+  - { id: d, text: "实施全盘加密" }
+explanation:
+  correct: "带外验证可以有效识破语音钓鱼和语音克隆攻击。"
+  wrong:
+    a: "该攻击通过电话发起，密码强度无法阻止。"
+    b: "该攻击通过语音实施，Web 过滤器无法拦截。"
+    d: "全盘加密保护的是静态数据。"

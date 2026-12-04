@@ -1,0 +1,16 @@
+id: az104-q-0030
+exam: az-104
+lang: es
+scenario: "Una VM debe trasladarse de un grupo de recursos a otro, dentro de la misma suscripción y región."
+question: "¿Qué es cierto sobre este traslado?"
+options:
+  - { id: a, text: "La VM debe reconstruirse desde cero" }
+  - { id: b, text: "La VM pasa automáticamente a una nueva región" }
+  - { id: c, text: "Los recursos dependientes, como discos y NIC, se trasladan con ella, y los id. de recurso cambian" }
+  - { id: d, text: "Los traslados entre grupos de recursos no son compatibles con las VM" }
+explanation:
+  correct: "Trasladar recursos entre grupos o suscripciones conserva la región; los id. de recurso cambian y las dependencias deben moverse juntas."
+  wrong:
+    a: "Los recursos se pueden trasladar."
+    b: "La región no cambia."
+    d: "Sí son compatibles."

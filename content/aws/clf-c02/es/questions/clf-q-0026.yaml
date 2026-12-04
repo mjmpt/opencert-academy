@@ -1,0 +1,20 @@
+id: clf-q-0026
+exam: clf-c02
+lang: es
+scenario: >
+  Una aplicación web debe seguir funcionando si un centro de datos de su Región de AWS se queda sin energía.
+question: >
+  ¿Cuál es el diseño más sencillo que cumple este requisito?
+options:
+  - { id: a, text: "Ejecutar instancias en dos o más Availability Zones detrás de un balanceador de carga" }
+  - { id: b, text: "Ejecutar una sola instancia más grande, con más memoria" }
+  - { id: c, text: "Usar ubicaciones de borde de Amazon CloudFront para ejecutar el código de la aplicación" }
+  - { id: d, text: "Desplegar una copia en una segunda cuenta de AWS en la misma Availability Zone" }
+explanation:
+  correct: >
+    Las Availability Zones tienen energía y red independientes. Repartir instancias en dos o
+    más AZ mantiene la aplicación en marcha cuando una falla.
+  wrong:
+    b: "Una sola instancia en un solo lugar sigue siendo un punto único de fallo."
+    c: "CloudFront guarda contenido en caché; no sustituye a los servidores de aplicaciones."
+    d: "Una segunda cuenta en la misma AZ comparte el mismo dominio de fallo."

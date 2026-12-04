@@ -1,0 +1,31 @@
+id: cbr-q-0010
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a laptop was infected, the attacker could reach every server in the company because all systems share one flat network and users are local admins."
+question: "Which two principles would most limit this spread?"
+options:
+  - { id: a, text: "Encryption at rest and strong passwords" }
+  - { id: b, text: "Network segmentation and least privilege" }
+  - { id: c, text: "Antivirus and email filtering" }
+  - { id: d, text: "Backups and redundancy" }
+answer: [b]
+explanation:
+  correct: "Segmentation limits which systems an infected host can reach, and least privilege limits what a compromised account can do."
+  wrong:
+    a: "They do not stop movement across the network."
+    c: "They act before infection, not after."
+    d: "They help recovery, not containment of movement."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

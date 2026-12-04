@@ -1,0 +1,31 @@
+id: ace-q-0004
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance wants an email when a department's monthly spending reaches 50%, 90% and 100% of its expected amount."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A quota on the project" }
+  - { id: b, text: "A budget with alert thresholds, filtered to the department's projects" }
+  - { id: c, text: "A billing export to Cloud Storage" }
+  - { id: d, text: "An organization policy" }
+answer: [b]
+explanation:
+  correct: "Budgets with thresholds send notifications as actual or forecasted spend crosses each percentage."
+  wrong:
+    a: "Quotas limit resource usage, not spend notifications."
+    c: "Exports store data; they do not alert."
+    d: "Policies restrict configurations."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["budget"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

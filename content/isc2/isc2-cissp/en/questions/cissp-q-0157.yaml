@@ -1,0 +1,31 @@
+id: cissp-q-0157
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A biometric system is tuned so that it almost never accepts the wrong person, but legitimate users are often rejected."
+question: "What has happened to the error rates?"
+options:
+  - { id: a, text: "The false acceptance rate has risen" }
+  - { id: b, text: "The crossover error rate has fallen to zero" }
+  - { id: c, text: "Both error rates have fallen" }
+  - { id: d, text: "The false rejection rate has risen as the false acceptance rate fell" }
+answer: [d]
+explanation:
+  correct: "Raising sensitivity lowers false acceptance (type II) and raises false rejection (type I). The crossover error rate is where they are equal."
+  wrong:
+    a: "It has fallen."
+    b: "Not possible from tuning alone."
+    c: "They move in opposite directions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/biometrics
+    title: "Biometrics (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["biometric"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

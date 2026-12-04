@@ -1,0 +1,16 @@
+id: pca-q-0069
+exam: gcp-pca
+lang: ja
+scenario: "Cloud Run上のサービスは、ダウンロードしたキーを使ってGoogle APIを呼び出しています。"
+question: "代わりにどのように認証すべきですか。"
+options:
+  - { id: a, text: "サービスにアタッチされたサービスアカウントを使う Application Default Credentials" }
+  - { id: b, text: "キーをイメージに埋め込む" }
+  - { id: c, text: "開発者個人の認証情報を使う" }
+  - { id: d, text: "認証を無効にする" }
+explanation:
+  correct: "ADCはGoogle Cloud上でアタッチされたサービスアカウントを使い、キーは不要です。"
+  wrong:
+    b: "やはりキーです。"
+    c: "不適切です。"
+    d: "不可能であり、安全でもありません。"

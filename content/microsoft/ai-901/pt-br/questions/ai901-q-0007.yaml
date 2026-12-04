@@ -1,0 +1,16 @@
+id: ai901-q-0007
+exam: ai-901
+lang: pt-br
+scenario: "Um banco europeu precisa que o processamento do modelo fique dentro da UE, mas ainda quer aproveitar a capacidade da Microsoft em vários datacenters."
+question: "Qual tipo de implantação serve?"
+options:
+  - { id: a, text: "Implantação data zone para a UE" }
+  - { id: b, text: "Implantação global standard" }
+  - { id: c, text: "Implantação batch" }
+  - { id: d, text: "Qualquer implantação, porque os prompts nunca são processados" }
+explanation:
+  correct: "Implantações data zone mantêm o processamento dentro de uma geografia, como a UE."
+  wrong:
+    b: "A global pode processar dados em qualquer região."
+    c: "Batch trata de tarefas assíncronas, não de residência."
+    d: "Os prompts são processados pelo modelo."

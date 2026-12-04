@@ -1,0 +1,16 @@
+id: az900-q-0036
+exam: az-900
+lang: zh-hans
+scenario: "财务总监必须向董事会提交明年的 IT 预算。由于实体服务器、突发的硬件故障以及紧急采购导致支出难以预测。在 Azure 中，她计划使用定价计算器估算成本，并针对预算进行跟踪。"
+question: "她依仗的是哪项云优势？"
+options:
+  - { id: a, text: "成本可预测性" }
+  - { id: b, text: "弹性" }
+  - { id: c, text: "地域分布" }
+  - { id: d, text: "云中管理" }
+explanation:
+  correct: "云中的可预测性有两个方面：性能和成本。成本可预测性意味着您可以使用诸如 pricing calculator 之类的工具预测支出，并通过 Cost Management 和预算对其进行跟踪。"
+  wrong:
+    b: "Elasticity 是随需求进行自动缩放。它会更改容量，而不是预测预算的能力。"
+    c: "Geo-distribution 是指在靠近用户的多个区域中运行。"
+    d: "Management in the cloud 是指用于处理资源的工具，例如 portal 和 CLI。"

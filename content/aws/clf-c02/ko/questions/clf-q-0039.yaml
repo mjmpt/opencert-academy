@@ -1,0 +1,16 @@
+id: clf-q-0039
+exam: clf-c02
+lang: ko
+scenario: "서로 다른 가용 영역에 있는 Linux 웹 서버 열 대가 같은 파일 세트를 동시에 읽고 써야 합니다."
+question: "어떤 스토리지 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon EBS" }
+  - { id: b, text: "EC2 인스턴스 스토어" }
+  - { id: c, text: "Amazon S3 Glacier Flexible Retrieval" }
+  - { id: d, text: "Amazon EFS" }
+explanation:
+  correct: "Amazon EFS는 공유 파일 시스템(NFS)이며, 여러 AZ에 있는 많은 Linux 인스턴스가 동시에 마운트할 수 있습니다."
+  wrong:
+    a: "EBS 볼륨은 보통 한 AZ에서 한 인스턴스에 연결되는 블록 디스크입니다."
+    b: "인스턴스 스토어는 한 호스트에 로컬로 연결된 임시 디스크입니다."
+    c: "Glacier Flexible Retrieval은 아카이브 스토리지이며, 마운트되는 파일 시스템이 아닙니다."

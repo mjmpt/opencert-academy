@@ -1,0 +1,31 @@
+id: pca-q-0014
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global parts-ordering system needs strongly consistent transactions on stock across three continents and must survive a regional outage."
+question: "Which database fits?"
+options:
+  - { id: a, text: "Spanner multi-region" }
+  - { id: b, text: "Cloud SQL with read replicas" }
+  - { id: c, text: "Memorystore" }
+  - { id: d, text: "Cloud Storage" }
+answer: [a]
+explanation:
+  correct: "Spanner provides horizontally scalable, strongly consistent transactions across regions."
+  wrong:
+    b: "Writes in one region; replicas asynchronous."
+    c: "Cache."
+    d: "Objects, not transactions."
+sources:
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview"
+    checked: 2026-11-24
+    expect: ["spanner"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

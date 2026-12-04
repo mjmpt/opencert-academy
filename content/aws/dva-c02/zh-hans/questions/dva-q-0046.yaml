@@ -1,0 +1,16 @@
+id: dva-q-0046
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 CloudFormation 模板创建了一张 DynamoDB 表和一个 Lambda 函数。该函数需要该表的流 ARN。"
+question: "哪个内部函数会返回它？"
+options:
+  - { id: a, text: "对表使用 Fn::GetAtt 并指定 StreamArn 属性" }
+  - { id: b, text: "对表使用 Ref" }
+  - { id: c, text: "Fn::ImportValue" }
+  - { id: d, text: "Fn::FindInMap" }
+explanation:
+  correct: "Fn::GetAtt 返回资源属性（例如表的 StreamArn）；Ref 返回主标识符。"
+  wrong:
+    b: "返回表名。"
+    c: "从其他堆栈导入导出值。"
+    d: "从 Mappings 部分读取值。"

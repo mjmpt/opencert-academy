@@ -1,0 +1,31 @@
+id: sp8-q-0018
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Logs show 300 failed sign-ins in ten minutes, each against a different account, all using the password \"Winter2026!\"."
+question: "Which attack is this?"
+options:
+  - { id: a, text: "Brute force" }
+  - { id: b, text: "Replay" }
+  - { id: c, text: "Password spraying" }
+  - { id: d, text: "Pass the hash" }
+answer: [c]
+explanation:
+  correct: "Password spraying tries one or a few common passwords against many accounts to avoid lockouts."
+  wrong:
+    a: "Brute force tries many passwords against one account."
+    b: "Replay resends captured valid data."
+    d: "That reuses a captured hash, not a guessed password."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-11-22
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: id
+scenario: "Chatbot toko menjawab pertanyaan tentang pesaing dan menciptakan ketentuan garansi."
+question: "Perubahan pesan sistem mana yang paling banyak membantu?"
+options:
+  - { id: a, text: "\"Anda adalah asisten yang membantu.\"" }
+  - { id: b, text: "Hapus pesan sistem" }
+  - { id: c, text: "Batasi cakupan ke toko, berikan fakta garansi, dan katakan apa yang harus dijawab saat informasi tidak ada" }
+  - { id: d, text: "Tingkatkan token maksimum" }
+explanation:
+  correct: "Pesan sistem yang spesifik dengan cakupan, fakta, dan aturan fallback mengurangi kesalahan."
+  wrong:
+    a: "Terlalu generik."
+    b: "Kurang kontrol."
+    d: "Jawaban lebih panjang, masalah sama."

@@ -1,0 +1,31 @@
+id: cc-q-0044
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a breach, investigators find that the attacker deleted the logs on the compromised server."
+question: "Which practice would have preserved the evidence?"
+options:
+  - { id: a, text: "Keeping logs for a shorter period" }
+  - { id: b, text: "Sending logs to a central, protected system such as a SIEM" }
+  - { id: c, text: "Disabling logging to save disk space" }
+  - { id: d, text: "Rebooting servers daily" }
+answer: [b]
+explanation:
+  correct: "Centralized, protected log collection keeps records out of the attacker's reach and allows correlation."
+  wrong:
+    a: "That loses more evidence."
+    c: "That removes evidence entirely."
+    d: "Reboots do not protect logs."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+    title: "Security information and event management (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["security information and event management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

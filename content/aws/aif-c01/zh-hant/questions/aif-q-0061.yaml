@@ -1,0 +1,16 @@
+id: aif-q-0061
+exam: aif-c01
+lang: zh-hant
+scenario: "三位開發人員各自在程式碼中保存一份正式環境提示的副本。團隊希望只保留一份已儲存的提示，其中包含變數、已測試的變體，以及應用程式可以呼叫的編號版本。"
+question: "哪個 AWS 功能符合需求？"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Bedrock Provisioned Throughput" }
+explanation:
+  correct: "Prompt Management 可以儲存含有變數的可重複使用提示，讓您比較不同變體，並儲存版本供應用程式使用。"
+  wrong:
+    b: "CloudTrail 記錄 API 呼叫，並不儲存提示。"
+    c: "Feature Store 儲存的是機器學習特徵，不是提示。"
+    d: "Provisioned Throughput 是購買容量。"

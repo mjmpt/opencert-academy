@@ -1,0 +1,17 @@
+id: clf-q-0011
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise compare le coût total de possession de son centre de données avec une estimation AWS."
+question: "Quels deux coûts existent sur site sans apparaître comme des lignes séparées sur une facture AWS ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "L'électricité et le refroidissement de la salle serveur" }
+  - { id: b, text: "Le transfert de données sortant vers Internet" }
+  - { id: c, text: "Le renouvellement du matériel tous les quelques ans" }
+  - { id: d, text: "Le stockage utilisé par Go et par mois" }
+  - { id: e, text: "Le temps de calcul par seconde ou par heure" }
+explanation:
+  correct: "L'électricité, le refroidissement et les achats de matériel font partie du fonctionnement d'un centre de données. Sur AWS, ils sont inclus dans les prix des services ; une comparaison équitable du coût total de possession doit donc les compter côté sur site."
+  wrong:
+    b: "Le transfert de données sortant est l'un des trois principaux moteurs d'une facture AWS."
+    d: "Le stockage est facturé par Go et par mois sur AWS."
+    e: "Le temps de calcul est facturé sur AWS."

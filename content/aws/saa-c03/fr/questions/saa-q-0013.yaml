@@ -1,0 +1,16 @@
+id: saa-q-0013
+exam: saa-c03
+lang: fr
+scenario: "Une entreprise a besoin d'un emplacement unique pour définir les planifications et la conservation des sauvegardes pour EC2, EBS, RDS, DynamoDB et EFS, avec des copies vers une autre Région."
+question: "Quel service convient?"
+options:
+  - { id: a, text: "Amazon S3 Cross-Region Replication" }
+  - { id: b, text: "AWS Backup" }
+  - { id: c, text: "Amazon Data Lifecycle Manager uniquement" }
+  - { id: d, text: "AWS DataSync" }
+explanation:
+  correct: "AWS Backup centralise les plans de sauvegarde sur de nombreux services, y compris les copies inter-Régions et inter-comptes ainsi que la conservation."
+  wrong:
+    a: "Cela ne couvre que les objets S3."
+    c: "DLM couvre les instantanés EBS et les AMI, pas tous les services."
+    d: "DataSync transfère les données; ce n'est pas un gestionnaire de politiques de sauvegarde."

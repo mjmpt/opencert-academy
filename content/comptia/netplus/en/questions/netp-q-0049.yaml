@@ -1,0 +1,31 @@
+id: netp-q-0049
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Frames on a trunk are arriving in the wrong VLAN and both switches log errors about it."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Different spanning tree priorities" }
+  - { id: b, text: "Port security violations" }
+  - { id: c, text: "A native VLAN mismatch between the two trunk ends" }
+  - { id: d, text: "Duplex set to auto" }
+answer: [c]
+explanation:
+  correct: "Untagged frames are placed in each side's native VLAN; if they differ, traffic leaks between VLANs."
+  wrong:
+    a: "Changes the root, not VLAN membership."
+    b: "Different log message."
+    d: "Normal."
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

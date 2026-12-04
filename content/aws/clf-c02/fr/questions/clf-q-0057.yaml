@@ -1,0 +1,16 @@
+id: clf-q-0057
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise migre un serveur PostgreSQL auto-géré vers Amazon RDS for PostgreSQL. Le code de l'application reste le même, seule la chaîne de connexion change."
+question: "Quelle est cette stratégie de migration ?"
+options:
+  - { id: a, text: "Rehost" }
+  - { id: b, text: "Refactor" }
+  - { id: c, text: "Repurchase" }
+  - { id: d, text: "Replatform" }
+explanation:
+  correct: "Replatform apporte de petites modifications pour utiliser un service géré, comme le passage d'une base de données vers Amazon RDS, sans repenser l'application."
+  wrong:
+    a: "Rehost transfère le serveur tel quel vers EC2, sans utiliser de service géré."
+    b: "Refactor repense l'application pour exploiter des fonctions natives du cloud."
+    c: "Repurchase remplace l'application par un produit SaaS."

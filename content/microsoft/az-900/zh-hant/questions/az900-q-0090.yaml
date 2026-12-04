@@ -1,0 +1,16 @@
+id: az900-q-0090
+exam: az-900
+lang: zh-hant
+scenario: "某美國聯邦機構需要一個由經過安全審查的美籍人員營運且與公用雲隔離的 Azure 環境。"
+question: "該機構應該使用什麼？"
+options:
+  - { id: a, text: "美國境內的區域對 (Region pair)" }
+  - { id: b, text: "可用性區域 (Availability zone)" }
+  - { id: c, text: "由 21Vianet 營運的 Azure" }
+  - { id: d, text: "Azure Government" }
+explanation:
+  correct: "Azure Government 是專為美國政府機構及其合作夥伴打造的主權雲端。"
+  wrong:
+    a: "這仍然是公用 Azure。"
+    b: "位於公用區域內。"
+    c: "適用於中國。"

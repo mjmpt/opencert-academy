@@ -1,0 +1,16 @@
+id: az900-q-0132
+exam: az-900
+lang: id
+scenario: "Seorang trainer menjelaskan cara kerja Conditional Access."
+question: "Deskripsi manakah yang benar?"
+options:
+  - { id: a, text: "Fitur ini memindai penyimpanan untuk data sensitif" }
+  - { id: b, text: "Fitur ini mengevaluasi sinyal seperti pengguna, lokasi, perangkat, dan aplikasi, lalu mengizinkan, meminta verifikasi tambahan, atau memblokir" }
+  - { id: c, text: "Fitur ini menetapkan harga untuk sumber daya" }
+  - { id: d, text: "Fitur ini menggantikan kata sandi dengan tag" }
+explanation:
+  correct: "Kebijakan Conditional Access adalah aturan jika-maka (if-then) pada sinyal masuk."
+  wrong:
+    a: "Itu adalah Purview."
+    c: "Tidak terkait."
+    d: "Tidak masuk akal."

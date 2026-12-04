@@ -1,0 +1,16 @@
+id: saa-q-0031
+exam: saa-c03
+lang: es
+scenario: "Un catálogo de productos en RDS MySQL está saturado de consultas de lectura, mientras que las escrituras son pocas."
+question: "¿Cuál es la solución más directa?"
+options:
+  - { id: a, text: "Activar Multi-AZ" }
+  - { id: b, text: "Aumentar el almacenamiento" }
+  - { id: c, text: "Añadir read replicas y enviarles el tráfico de lectura" }
+  - { id: d, text: "Cambiar a almacenamiento Glacier" }
+explanation:
+  correct: "Las read replicas descargan el tráfico de lectura de la instancia principal."
+  wrong:
+    a: "El standby Multi-AZ de una sola instancia no atiende lecturas."
+    b: "El tamaño del almacenamiento no añade capacidad de lectura."
+    d: "No es una opción de base de datos."

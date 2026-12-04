@@ -1,0 +1,16 @@
+id: cc-q-0087
+exam: isc2-cc
+lang: de
+scenario: "Eine Kennzahl weist 37 offene Schwachstellen aus, enthält jedoch weder einen Zielwert noch frühere Vergleichswerte."
+question: "Was fehlt, damit sie aussagekräftig wird?"
+options:
+  - { id: a, text: "Eine Baseline und ein Zielwert" }
+  - { id: b, text: "Eine Firewall" }
+  - { id: c, text: "Die Unterzeichnung einer Richtlinie" }
+  - { id: d, text: "Mehr Nachkommastellen" }
+explanation:
+  correct: "Baselines und Zielwerte verleihen Kennzahlen Bedeutung und Bewertbarkeit."
+  wrong:
+    b: "Das steht in keinem Zusammenhang mit der Aussagekraft einer Kennzahl."
+    c: "Das steht in keinem Zusammenhang mit der Aussagekraft einer Kennzahl."
+    d: "Zusätzliche Nachkommastellen liefern keinen Erkenntnisgewinn."

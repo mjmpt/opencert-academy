@@ -1,0 +1,16 @@
+id: saa-q-0044
+exam: saa-c03
+lang: zh-hans
+scenario: "一个关系型数据库在工作时间繁忙，而在夜间和周末几乎处于空闲状态。"
+question: "哪项选项能在随负载自动扩展的同时降低成本？"
+options:
+  - { id: a, text: "带有 3 年期预留实例的更大预置规格实例" }
+  - { id: b, text: "RDS Multi-AZ" }
+  - { id: c, text: "Amazon Aurora Serverless v2" }
+  - { id: d, text: "在 Spot Instances 上运行数据库" }
+explanation:
+  correct: "Aurora Serverless v2 会随需求以小步长自动调整容量，从而降低空闲期间的成本。"
+  wrong:
+    a: "需要为空闲容量付费。"
+    b: "会提高可用性，但会增加成本。"
+    d: "中断特性不适用于主数据库。"

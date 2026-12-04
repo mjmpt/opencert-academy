@@ -1,0 +1,31 @@
+id: cissp-q-0189
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "To save money, a data center carries iSCSI storage traffic over the same switched network and VLAN as ordinary user traffic."
+question: "Which design change BEST reduces the risk of this converged protocol?"
+options:
+  - { id: a, text: "Move iSCSI to a dedicated, isolated storage network and require initiator authentication" }
+  - { id: b, text: "Raise the MTU on all user ports" }
+  - { id: c, text: "Convert the storage traffic to FTP" }
+  - { id: d, text: "Publish the iSCSI targets in public DNS so they are easier to manage" }
+answer: [a]
+explanation:
+  correct: "Converged protocols such as iSCSI carry storage over IP, so any host on the same segment can try to reach the targets. Isolating storage traffic and authenticating initiators (for example with CHAP) limits who can mount the volumes."
+  wrong:
+    b: "A performance setting with no access control effect."
+    c: "FTP sends data in clear text and is not a block storage protocol."
+    d: "Increases exposure of the storage targets."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/215/final
+    title: "SP 800-215, Guide to a Secure Enterprise Network Landscape (NIST)"
+    checked: 2026-12-02
+    expect: ["enterprise network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

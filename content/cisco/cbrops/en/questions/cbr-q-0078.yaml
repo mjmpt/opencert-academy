@@ -1,0 +1,31 @@
+id: cbr-q-0078
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two ARP replies arrive within a second: 192.168.1.1 is at 00:1a:2b:3c:4d:5e and 192.168.1.1 is at 08:00:27:aa:bb:cc. Nobody sent a request."
+question: "What do these header fields suggest?"
+options:
+  - { id: a, text: "A normal DHCP renewal" }
+  - { id: b, text: "An IPv6 transition" }
+  - { id: c, text: "ARP spoofing of the gateway address" }
+  - { id: d, text: "An ICMP redirect" }
+answer: [c]
+explanation:
+  correct: "Unsolicited replies that map one IP address to two MAC addresses are the sign of ARP spoofing."
+  wrong:
+    a: "DHCP does not send ARP replies for the gateway."
+    b: "Both are IPv4 ARP."
+    d: "That is an ICMP message, not ARP."
+sources:
+  - url: https://datatracker.ietf.org/doc/html/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["address resolution"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

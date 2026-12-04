@@ -1,0 +1,16 @@
+id: cissp-q-0127
+exam: isc2-cissp
+lang: de
+scenario: "Nach einem Sicherheitsvorfall stellen Aufsichtsbehörden fest, dass das Unternehmen zwar eine schriftliche Patch-Richtlinie hatte und seine Risiken bewertet hatte, aber ein Jahr lang niemand geprüft hatte, ob Patches tatsächlich eingespielt wurden."
+question: "Bei welchem Konzept war das Unternehmen am schwächsten?"
+options:
+  - { id: a, text: "Due Diligence, der fortlaufenden Überprüfung, ob Kontrollen funktionieren" }
+  - { id: b, text: "Due Care, da keine Richtlinie existierte" }
+  - { id: c, text: "Datensouveränität" }
+  - { id: d, text: "Funktionstrennung (Separation of Duties)" }
+explanation:
+  correct: "Due Care bedeutet, das zu tun, was eine vernünftige Organisation tun würde (die Richtlinie zu haben). Due Diligence ist die fortlaufende Untersuchung und Überprüfung, ob sie auch eingehalten wird."
+  wrong:
+    b: "Eine Richtlinie existierte tatsächlich."
+    c: "Kein Problem der Gerichtsbarkeit."
+    d: "Nicht die beschriebene Lücke."

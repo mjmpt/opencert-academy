@@ -1,0 +1,24 @@
+id: az900-q-0056
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma empresa de saúde precisa aplicar cerca de 20 definições de política
+  relacionadas a uma regulamentação: regiões permitidas, criptografia obrigatória,
+  marcas obrigatórias e outras. A equipe de conformidade quer atribuí-las e
+  acompanhá-las juntas, como uma unidade.
+question: >
+  O que a equipe deve criar?
+options:
+  - { id: a, text: "Uma iniciativa do Azure Policy" }
+  - { id: b, text: "Um grupo de gerenciamento para cada política" }
+  - { id: c, text: "Uma função RBAC personalizada" }
+  - { id: d, text: "Um bloqueio CanNotDelete" }
+explanation:
+  correct: >
+    Uma iniciativa é um conjunto de definições de política agrupadas para um mesmo
+    objetivo. Você a atribui uma vez, e a visão de conformidade acompanha todas as
+    políticas dela juntas.
+  wrong:
+    b: "Grupos de gerenciamento organizam assinaturas. Um por política aumentaria o trabalho, não o reduziria."
+    c: "Uma função personalizada controla o que as pessoas podem fazer, não quais regras os recursos devem seguir."
+    d: "Um bloqueio impede exclusão. Ele não avalia criptografia, regiões ou marcas."

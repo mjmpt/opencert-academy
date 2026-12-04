@@ -1,0 +1,16 @@
+id: aplus-q-0170
+exam: aplus
+lang: de
+scenario: "Drei USV-Einheiten mit jeweils 30 kg müssen in den zweiten Stock transportiert werden."
+question: "Wie lautet die sichere Vorgehensweise?"
+options:
+  - { id: a, text: "Einen Transportwagen und eine Hebehilfe verwenden sowie gemeinsam mit gebeugten Knien und geradem Rücken heben" }
+  - { id: b, text: "Sie alleine die Treppe hinauftragen" }
+  - { id: c, text: "Sie an den Kabeln ziehen" }
+  - { id: d, text: "Sie öffnen, um Gewicht zu reduzieren" }
+explanation:
+  correct: "Für schwere Gegenstände Hilfsmittel und Teamarbeit beim Heben nutzen."
+  wrong:
+    b: "Verletzungsrisiko."
+    c: "Beschädigt die Geräte."
+    d: "Unsicher."

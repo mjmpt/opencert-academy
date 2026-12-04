@@ -1,0 +1,16 @@
+id: cdl-q-0056
+exam: gcp-cdl
+lang: fr
+scenario: "Le jeu de données de prêts d'une banque contient de nombreux enregistrements dont le champ de chiffre d'affaires annuel est vide."
+question: "Quelle dimension de la qualité des données est touchée ?"
+options:
+  - { id: a, text: "Complétude" }
+  - { id: b, text: "Unicité" }
+  - { id: c, text: "Actualité" }
+  - { id: d, text: "Cohérence" }
+explanation:
+  correct: "La complétude vérifie que toutes les données requises sont présentes. Des champs manquants réduisent la qualité du modèle."
+  wrong:
+    b: "L'unicité concerne les enregistrements en double."
+    c: "L'actualité concerne le degré de fraîcheur des données."
+    d: "La cohérence concerne l'accord entre les systèmes."

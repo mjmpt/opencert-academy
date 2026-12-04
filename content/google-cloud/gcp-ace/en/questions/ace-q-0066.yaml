@@ -1,0 +1,31 @@
+id: ace-q-0066
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user says she cannot view a bucket even though \"IAM looks right\"."
+question: "Which tool explains why the permission is missing?"
+options:
+  - { id: a, text: "Cloud Shell" }
+  - { id: b, text: "Billing reports" }
+  - { id: c, text: "Policy Troubleshooter" }
+  - { id: d, text: "Cloud Monitoring" }
+answer: [c]
+explanation:
+  correct: "Policy Troubleshooter evaluates whether a principal has a permission and why."
+  wrong:
+    a: "A terminal."
+    b: "Costs."
+    d: "Metrics."
+sources:
+  - url: https://cloud.google.com/policy-intelligence/docs/troubleshoot-access
+    title: "Troubleshoot access (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["troubleshoot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0089
+exam: az-900
+lang: id
+scenario: "Tim pengembangan ingin fokus hanya pada kode untuk API web baru dan membuat penskalaan ditangani untuk mereka."
+question: "Jenis layanan mana yang paling cocok?"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "On-premises" }
+explanation:
+  correct: "PaaS cocok untuk pengembangan di mana platform dikelola oleh penyedia."
+  wrong:
+    a: "Mereka akan mengelola VM."
+    b: "Mereka sedang membangun aplikasi mereka sendiri."
+    d: "Paling banyak pekerjaan."

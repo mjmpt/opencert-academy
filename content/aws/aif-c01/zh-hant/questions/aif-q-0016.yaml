@@ -1,0 +1,16 @@
+id: aif-q-0016
+exam: aif-c01
+lang: zh-hant
+scenario: "一個資料科學團隊想選擇一個開放原始碼的預先訓練模型，並在數個步驟內把它部署到自己的帳戶中。"
+question: "哪一項 AWS 功能最適合？"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails" }
+  - { id: b, text: "SageMaker JumpStart" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "Amazon Quick" }
+explanation:
+  correct: "SageMaker JumpStart 提供預先訓練與開放原始碼的模型，可在 SageMaker AI 中部署與微調。"
+  wrong:
+    a: "Guardrails 過濾輸入與輸出。"
+    c: "Trusted Advisor 檢查最佳實務。"
+    d: "Quick 用於分析與儀表板。"

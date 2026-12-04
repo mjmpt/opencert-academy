@@ -1,0 +1,16 @@
+id: clf-q-0068
+exam: clf-c02
+lang: fr
+scenario: "Un administrateur sur un ordinateur portable prêté doit exécuter tout de suite quelques commandes AWS CLI et ne peut installer aucun logiciel."
+question: "Quelle option convient ?"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "Les ensembles de modifications AWS CloudFormation" }
+  - { id: d, text: "Un AWS SDK" }
+explanation:
+  correct: "AWS CloudShell est un terminal dans le navigateur, avec l'AWS CLI déjà disponible et connecté avec l'utilisateur de la console."
+  wrong:
+    a: "C'est une connexion réseau, et non une ligne de commande."
+    c: "Les ensembles de modifications prévisualisent les mises à jour de piles."
+    d: "Les SDK sont des bibliothèques destinées au code des applications."

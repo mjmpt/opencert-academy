@@ -1,0 +1,16 @@
+id: cdl-q-0039
+exam: gcp-cdl
+lang: ja
+scenario: "プロジェクトのオーナーは、毎月の金額の50%、90%、100%に支出が達したときにメールを受け取りたいと考えています。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "リソースのクォータ" }
+  - { id: b, text: "Spot VM" }
+  - { id: c, text: "Cloud Billing でしきい値のルールを設定した予算" }
+  - { id: d, text: "Cloud Trace" }
+explanation:
+  correct: "Cloud Billing の予算は、実際の支出または予測の支出が、設定したしきい値のルールを超えたときにアラートを送ります。"
+  wrong:
+    a: "クォータはリソースの使用量を制限するものであり、支出のアラートを送るものではありません。"
+    b: "Spot は料金モデルです。"
+    d: "Trace はレイテンシを測定します。"

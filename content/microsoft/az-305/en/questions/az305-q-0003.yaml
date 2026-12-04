@@ -1,0 +1,31 @@
+id: az305-q-0003
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Developers want request rates, failures, dependency calls and end-to-end transactions for a web app."
+question: "Which monitoring solution fits?"
+options:
+  - { id: a, text: "Application Insights" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Network Watcher" }
+answer: [a]
+explanation:
+  correct: "Application Insights, part of Azure Monitor, collects application telemetry such as requests, dependencies and exceptions."
+  wrong:
+    b: "Gives recommendations, not application telemetry."
+    c: "Governs resources."
+    d: "Network diagnostics."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
+    title: "Application Insights overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["application insights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

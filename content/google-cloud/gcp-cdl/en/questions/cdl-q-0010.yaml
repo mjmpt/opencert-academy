@@ -1,0 +1,31 @@
+id: cdl-q-0010
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global ticketing company needs a relational database that stays strongly consistent across continents and scales horizontally to very high transaction volumes."
+question: "Which product fits?"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+answer: [a]
+explanation:
+  correct: "Spanner is a relational database that scales horizontally with strong consistency, including across regions."
+  wrong:
+    b: "Cloud SQL fits standard relational workloads but not global horizontal scale."
+    c: "Bigtable is NoSQL wide-column, not relational with SQL transactions."
+    d: "Firestore is a NoSQL document database for app data."
+sources:
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview (Google Cloud documentation)"
+    checked: 2026-11-22
+    expect: ["Spanner"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

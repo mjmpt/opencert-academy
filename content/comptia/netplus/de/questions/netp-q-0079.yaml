@@ -1,0 +1,16 @@
+id: netp-q-0079
+exam: netplus
+lang: de
+scenario: "Administratoren müssen sich zuerst über MFA mit einem gehärteten, protokollierten Server verbinden, bevor sie Verwaltungsschnittstellen erreichen."
+question: "Was ist das für ein Server?"
+options:
+  - { id: a, text: "Proxy-Server" }
+  - { id: b, text: "DNS-Server" }
+  - { id: c, text: "Honeypot" }
+  - { id: d, text: "Jump-Host (Bastion-Host)" }
+explanation:
+  correct: "Ein Jump-Host bündelt und protokolliert den administrativen Zugriff."
+  wrong:
+    a: "Verarbeitet Webanfragen von Benutzern."
+    b: "Namensauflösung."
+    c: "Köder für Angreifer."

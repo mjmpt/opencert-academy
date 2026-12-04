@@ -1,0 +1,16 @@
+id: cdl-q-0035
+exam: gcp-cdl
+lang: fr
+scenario: "Une petite équipe de sécurité veut un seul service qui repère les mauvaises configurations, les vulnérabilités et les menaces dans l'ensemble de ses projets Google Cloud, et les classe par niveau de risque."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Security Command Center" }
+  - { id: b, text: "Cloud Logging" }
+  - { id: c, text: "Certificate Manager" }
+  - { id: d, text: "Cloud VPN" }
+explanation:
+  correct: "Security Command Center découvre, priorise et aide à corriger les risques de sécurité et les mauvaises configurations dans l'environnement Google Cloud."
+  wrong:
+    b: "Logging stocke les journaux ; il ne classe pas les risques."
+    c: "Il gère les certificats TLS."
+    d: "VPN relie des réseaux."

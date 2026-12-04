@@ -1,0 +1,16 @@
+id: netp-q-0055
+exam: netplus
+lang: es
+scenario: "Un rack tiene 42U y un técnico necesita instalar un conmutador de 2U."
+question: "¿Qué altura tiene el conmutador?"
+options:
+  - { id: a, text: "3.5 pulgadas (88.9 mm)" }
+  - { id: b, text: "1.75 pulgadas" }
+  - { id: c, text: "7 pulgadas" }
+  - { id: d, text: "19 pulgadas" }
+explanation:
+  correct: "Una unidad de rack mide 1.75 pulgadas, así que 2U son 3.5 pulgadas."
+  wrong:
+    b: "Eso es 1U."
+    c: "Eso es 4U."
+    d: "Es el ancho del rack, no la altura."

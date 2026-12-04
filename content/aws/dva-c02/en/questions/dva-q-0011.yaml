@@ -1,0 +1,31 @@
+id: dva-q-0011
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CPU-heavy image function runs for 3 seconds at 512 MB. The team wants it faster and no more expensive."
+question: "What should they try first?"
+options:
+  - { id: a, text: "Lower memory to 256 MB" }
+  - { id: b, text: "Raise the memory setting and measure duration and cost" }
+  - { id: c, text: "Add provisioned concurrency" }
+  - { id: d, text: "Increase the timeout" }
+answer: [b]
+explanation:
+  correct: "Lambda allocates CPU in proportion to memory. More memory often shortens CPU-bound work enough that cost stays flat or drops."
+  wrong:
+    a: "Halves CPU too, making the function slower."
+    c: "Removes cold starts but does not speed up CPU-bound work."
+    d: "Changes the limit, not speed."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+    title: "Configure Lambda function memory"
+    checked: 2026-11-24
+    expect: ["memory", "cpu"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

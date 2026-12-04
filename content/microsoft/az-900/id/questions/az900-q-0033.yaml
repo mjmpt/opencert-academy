@@ -1,0 +1,19 @@
+id: az900-q-0033
+exam: az-900
+lang: id
+scenario: >
+  Sebuah tim membangun lingkungan pengujian (test environment) secara manual setiap kuartal, dan setiap salinan keluar dengan sedikit perbedaan dari produksi. Mereka ingin mendeskripsikan lingkungan tersebut dalam file yang disimpan dalam kontrol versi dan menerapkannya dengan cara yang sama setiap saat.
+question: >
+  Apa yang harus mereka gunakan?
+options:
+  - { id: a, text: "ARM templates atau Bicep files (infrastructure as code)" }
+  - { id: b, text: "Resource locks" }
+  - { id: c, text: "Rekomendasi Azure Advisor" }
+  - { id: d, text: "Tag pada setiap sumber daya" }
+explanation:
+  correct: >
+    ARM templates dan Bicep mendeklarasikan sumber daya yang Anda inginkan dalam sebuah file. Azure Resource Manager menerapkannya dengan cara yang konsisten dan dapat diulang.
+  wrong:
+    b: Locks menghentikan penghapusan atau perubahan. Locks tidak membangun lingkungan.
+    c: Advisor menyarankan peningkatan untuk sumber daya yang sudah ada; Advisor tidak menyebarkan apa pun.
+    d: Tags memberi label pada sumber daya untuk biaya dan organisasi. Tags tidak mendeskripsikan atau menyebarkan infrastruktur.

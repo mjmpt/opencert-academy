@@ -1,0 +1,16 @@
+id: cissp-q-0051
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一处新办公场所利用景观和照明，引导访客进入唯一一个受监控的入口，并保持建筑周围视线畅通。"
+question: "这属于哪种方法？"
+options:
+  - { id: a, text: "通过隐蔽实现的防御" }
+  - { id: b, text: "通过环境设计预防犯罪（CPTED）" }
+  - { id: c, text: "强制访问控制" }
+  - { id: d, text: "零信任" }
+explanation:
+  correct: "CPTED 通过设计提供自然的访问控制、监视和领域强化。"
+  wrong:
+    a: "这里没有任何东西是隐藏的。"
+    c: "这是一种逻辑模型。"
+    d: "这是一种网络模型。"

@@ -1,0 +1,16 @@
+id: aplus-q-0005
+exam: aplus
+lang: de
+scenario: "Nach dem Austausch eines Laptop-Bildschirms ist das WLAN-Signal deutlich schwächer als zuvor."
+question: "Was sollten Sie als Erstes überprüfen?"
+options:
+  - { id: a, text: "Die Router-Firmware" }
+  - { id: b, text: "Die durch den Deckel und das Scharnier verlegten WLAN-Antennenkabel" }
+  - { id: c, text: "Die Bildschirmauflösung" }
+  - { id: d, text: "Den Akku" }
+explanation:
+  correct: "WLAN-Antennen verlaufen meist im Deckel; eingeklemmte oder lose Kabel schwächen das Signal."
+  wrong:
+    a: "Das Problem begann direkt nach der Reparatur."
+    c: "Steht in keinem Zusammenhang mit WLAN."
+    d: "Steht in keinem Zusammenhang mit der Signalstärke."

@@ -1,0 +1,16 @@
+id: clf-q-0067
+exam: clf-c02
+lang: pt-br
+scenario: "Um varejista espera muito tráfego nos dias de promoção e quer proteção contra grandes ataques DDoS, acesso a uma equipe de resposta da AWS durante um ataque e proteção contra cobranças de escalonamento causadas pelo ataque."
+question: "O que ele deve usar?"
+options:
+  - { id: a, text: "Apenas o Shield Standard" }
+  - { id: b, text: "Apenas o AWS WAF" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield Advanced" }
+explanation:
+  correct: "O Shield Advanced é o plano pago que acrescenta proteção DDoS reforçada, acesso à Shield Response Team e proteção de custos."
+  wrong:
+    a: "O Standard é automático, mas não tem a equipe de resposta nem a proteção de custos."
+    b: "O WAF filtra requisições; ele não oferece resposta a DDoS nem proteção de custos."
+    c: "O GuardDuty detecta ameaças; ele não mitiga DDoS."

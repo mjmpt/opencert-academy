@@ -1,0 +1,36 @@
+id: clf-q-0013
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A startup hosts its web app on Amazon EC2 instances.
+question: >
+  Which two tasks are the startup's responsibility under the AWS shared responsibility model? (Choose two.)
+options:
+  - { id: a, text: "Patching the guest operating system" }
+  - { id: b, text: "Replacing failed disks in the physical host" }
+  - { id: c, text: "Configuring security group rules" }
+  - { id: d, text: "Physical access control to the datacenter" }
+  - { id: e, text: "Maintaining the hypervisor" }
+answer: [a, c]
+explanation:
+  correct: >
+    With EC2 the customer manages the guest OS and its patches, and configures network
+    access with security groups. That is security in the cloud.
+  wrong:
+    b: Physical hardware is security of the cloud, which AWS handles.
+    d: Datacenter physical security is AWS's job.
+    e: The hypervisor belongs to AWS's side of the model.
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html
+    title: Shared responsibility model (AWS Risk and Compliance whitepaper)
+    checked: 2026-11-22
+    expect: ["security of the cloud", "security in the cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

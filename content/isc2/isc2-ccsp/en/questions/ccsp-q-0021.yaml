@@ -1,0 +1,31 @@
+id: ccsp-q-0021
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ransomware operators often delete backups using stolen administrator credentials."
+question: "Which design protects recovery capability best?"
+options:
+  - { id: a, text: "Backups in the same account with the same admins" }
+  - { id: b, text: "Immutable backups in a separate account with different administrators" }
+  - { id: c, text: "More frequent snapshots in the same project" }
+  - { id: d, text: "Backups on the production server" }
+answer: [b]
+explanation:
+  correct: "Separation and immutability keep backups available after an account compromise."
+  wrong:
+    a: "Deleted with production."
+    c: "Same exposure."
+    d: "Encrypted together."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

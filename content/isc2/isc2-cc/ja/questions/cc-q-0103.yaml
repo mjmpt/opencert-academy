@@ -1,0 +1,16 @@
+id: cc-q-0103
+exam: isc2-cc
+lang: ja
+scenario: "旅行者が、トラフィックを読み取る偽のアクセスポイントである「Airport_Free_WiFi」に接続しました。"
+question: "これはどの攻撃ですか。"
+options:
+  - { id: a, text: "SYNフラッド" }
+  - { id: b, text: "Evil twin (オンパス攻撃)" }
+  - { id: c, text: "ワーム" }
+  - { id: d, text: "SQLインジェクション" }
+explanation:
+  correct: "Evil twinは、中間者攻撃に使用される偽のアクセスポイントです。"
+  wrong:
+    a: "DoS攻撃の一種です。"
+    c: "自己拡散型のマルウェアです。"
+    d: "Webアプリケーション攻撃です。"

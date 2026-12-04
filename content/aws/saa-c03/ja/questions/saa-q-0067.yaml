@@ -1,0 +1,16 @@
+id: saa-q-0067
+exam: saa-c03
+lang: ja
+scenario: "TCPゲームサーバーのグローバルユーザーが、より低いレイテンシと固定のエントリーIPを必要としています。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 の加重ルーティングのみ" }
+  - { id: d, text: "Direct Connect" }
+explanation:
+  correct: "Global Acceleratorは固定エニーキャストIPを提供し、AWSネットワークを利用します。"
+  wrong:
+    a: "HTTPコンテンツのキャッシュ向けです。"
+    c: "DNSであり、ネットワーク経路の最適化はありません。"
+    d: "オンプレミスとのプライベート接続用です。"

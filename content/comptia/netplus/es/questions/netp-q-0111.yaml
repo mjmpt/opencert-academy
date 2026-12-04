@@ -1,0 +1,16 @@
+id: netp-q-0111
+exam: netplus
+lang: es
+scenario: "Un administrador quiere ver qué procesos escuchan en qué puertos TCP y UDP de un servidor Linux."
+question: "¿Qué comando encaja?"
+options:
+  - { id: a, text: "ip route" }
+  - { id: b, text: "ss -tulpn" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "dig" }
+explanation:
+  correct: "ss muestra los sockets, los puertos en escucha y los procesos propietarios."
+  wrong:
+    a: "Es la tabla de enrutamiento."
+    c: "Verifica el alcance."
+    d: "Hace consultas DNS."

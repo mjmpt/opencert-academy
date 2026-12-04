@@ -1,0 +1,31 @@
+id: ace-q-0067
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A CI pipeline running outside Google Cloud needs to deploy without storing a service account key."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Store a JSON key in the pipeline variables" }
+  - { id: b, text: "Workload Identity Federation with the CI provider's identity tokens" }
+  - { id: c, text: "Use a personal user account" }
+  - { id: d, text: "Grant allUsers the deployer role" }
+answer: [b]
+explanation:
+  correct: "Federation exchanges external tokens for short-lived Google credentials."
+  wrong:
+    a: "Long-lived secret."
+    c: "Not appropriate for automation."
+    d: "Public access."
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["workload identity federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

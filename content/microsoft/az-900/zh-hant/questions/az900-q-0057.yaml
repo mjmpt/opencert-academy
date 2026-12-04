@@ -1,0 +1,19 @@
+id: az900-q-0057
+exam: az-900
+lang: zh-hant
+scenario: >
+  管理員在客戶現場的一台借來的電腦上，且無法在其上安裝任何軟體。她需要立即執行幾個 Azure CLI 命令來重新啟動服務。
+question: >
+  執行命令的最快方法是什麼？
+options:
+  - { id: a, text: "瀏覽器中的 Azure Cloud Shell" }
+  - { id: b, text: "在借來的電腦上安裝 Azure CLI" }
+  - { id: c, text: "建立 ARM 範本並等待下一個部署視窗" }
+  - { id: d, text: "開啟 Azure Advisor" }
+explanation:
+  correct: >
+    Azure Cloud Shell 是以瀏覽器為基礎的 Shell，已經過驗證，並預先安裝了 Bash 或 PowerShell 以及 Azure CLI 和 Azure PowerShell。本機機器上不需要安裝任何東西。
+  wrong:
+    b: 情境指出她無法在該電腦上安裝軟體。
+    c: 範本用於部署資源，這不是執行一次性命令的快速方法。
+    d: Advisor 顯示建議，它不執行命令。

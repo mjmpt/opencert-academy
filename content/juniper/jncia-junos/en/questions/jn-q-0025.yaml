@@ -1,0 +1,31 @@
+id: jn-q-0025
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router must keep guest network routes completely separate from corporate routes."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "A firewall filter on lo0" }
+  - { id: b, text: "A routing instance such as a virtual-router" }
+  - { id: c, text: "A configuration group" }
+  - { id: d, text: "A login class" }
+answer: [b]
+explanation:
+  correct: "A routing instance has its own routing table and interfaces, keeping its routes separate from inet.0."
+  wrong:
+    a: "That protects the Routing Engine."
+    c: "Groups share configuration, not separate routing tables."
+    d: "That controls user permissions."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-instances-overview.html
+    title: "Routing instances overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["routing instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

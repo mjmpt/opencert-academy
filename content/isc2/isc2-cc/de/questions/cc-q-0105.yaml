@@ -1,0 +1,16 @@
+id: cc-q-0105
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen platziert seinen öffentlichen Webserver in einem separaten Netzwerk zwischen dem Internet und dem internen LAN."
+question: "Wie wird dieses Segment genannt?"
+options:
+  - { id: a, text: "Eine DMZ (Screened Subnet)" }
+  - { id: b, text: "Ein VLAN-Trunk" }
+  - { id: c, text: "Ein Air Gap" }
+  - { id: d, text: "Ein Honeynet" }
+explanation:
+  correct: "Eine DMZ beherbergt öffentlich erreichbare Dienste und trennt sie von internen Netzwerken."
+  wrong:
+    b: "Ein VLAN-Trunk ist eine Verbindung zwischen Switches."
+    c: "Ein Air Gap ist eine vollständige physische Trennung."
+    d: "Ein Honeynet ist ein Locknetzwerk."

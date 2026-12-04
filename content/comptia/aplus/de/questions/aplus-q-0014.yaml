@@ -1,0 +1,16 @@
+id: aplus-q-0014
+exam: aplus
+lang: de
+scenario: "Eine Video-Call-App läuft bei Paketverlusten mit kurzen Störungen weiter, anstatt zu pausieren, um sie erneut zu senden."
+question: "Welches Transportprotokoll wird höchstwahrscheinlich verwendet?"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "TCP" }
+  - { id: c, text: "ICMP" }
+  - { id: d, text: "SMB" }
+explanation:
+  correct: "Echtzeitmedien bevorzugen UDP, da keine erneute Übertragung stattfindet."
+  wrong:
+    b: "TCP überträgt verlorene Daten erneut und würde stocken."
+    c: "Wird für die Diagnose verwendet."
+    d: "Ein Dateifreigabeprotokoll."

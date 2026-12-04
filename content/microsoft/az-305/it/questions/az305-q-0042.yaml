@@ -1,0 +1,16 @@
+id: az305-q-0042
+exam: az-305
+lang: it
+scenario: "Un team ha bisogno di operator Kubernetes personalizzati e di un service mesh su 30 microservizi."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Container Apps" }
+  - { id: b, text: "App Service" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Kubernetes Service" }
+explanation:
+  correct: "AKS offre un control plane gestito con l'API Kubernetes completa per operator e mesh."
+  wrong:
+    a: "Non espone l'API Kubernetes per gli operator personalizzati."
+    b: "Non è un orchestratore di container."
+    c: "È codice guidato da eventi."

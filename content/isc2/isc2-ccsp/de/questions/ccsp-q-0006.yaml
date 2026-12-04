@@ -1,0 +1,16 @@
+id: ccsp-q-0006
+exam: isc2-ccsp
+lang: de
+scenario: "Ein KI-basiertes SOAR-Tool kann Konten automatisch deaktivieren, sobald es verdächtiges Verhalten erkennt."
+question: "Welche Kontrolle eignet sich am besten für den Produktivbetrieb?"
+options:
+  - { id: a, text: "Bei allen Alarmen ohne Prüfung handeln lassen" }
+  - { id: b, text: "Das Tool deaktivieren" }
+  - { id: c, text: "Menschliche Genehmigung für folgenreiche Aktionen verlangen und jede automatisierte Aktion protokollieren" }
+  - { id: d, text: "Es auf ungeprüften Daten trainieren" }
+explanation:
+  correct: "Ein Human-in-the-Loop bei folgenreichen Aktionen schafft ein Gleichgewicht zwischen Geschwindigkeit und Rechenschaftspflicht."
+  wrong:
+    a: "False Positives könnten Mitarbeitende aussperren."
+    b: "Der Nutzen geht verloren."
+    d: "Erhöht das Fehlerrisiko."

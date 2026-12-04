@@ -1,0 +1,16 @@
+id: clf-q-0074
+exam: clf-c02
+lang: zh-hant
+scenario: "資安團隊必須阻擋某個 IP 位址範圍，使其無法連到公用子網路中的任何執行個體。"
+question: "他們應該使用什麼？"
+options:
+  - { id: a, text: "子網路網路 ACL 中的拒絕規則" }
+  - { id: b, text: "安全群組中的拒絕規則" }
+  - { id: c, text: "NAT 閘道" }
+  - { id: d, text: "網際網路閘道的路由" }
+explanation:
+  correct: "網路 ACL 是無狀態的子網路層級規則，同時支援允許與拒絕，因此可以阻擋整個子網路的某個範圍。"
+  wrong:
+    b: "安全群組只支援允許規則。"
+    c: "NAT 閘道允許私有子網路發起對外連線。"
+    d: "路由不會依來源位址過濾流量。"

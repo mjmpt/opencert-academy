@@ -1,0 +1,16 @@
+id: az900-q-0091
+exam: az-900
+lang: de
+scenario: "Eine App muss den Ausfall eines Rechenzentrums in ihrer Region ohne Ausfallzeit überstehen."
+question: "Was sollte der Architekt verwenden?"
+options:
+  - { id: a, text: "Eine einzelne VM mit Premium-Datenträgern" }
+  - { id: b, text: "Instanzen, die über Verfügbarkeitszonen (Availability Zones) verteilt sind" }
+  - { id: c, text: "Eine Ressourcensperre (Resource Lock)" }
+  - { id: d, text: "Eine größere VM-Größe" }
+explanation:
+  correct: "Verfügbarkeitszonen sind separate Rechenzentren in einer Region mit unabhängiger Stromversorgung, Kühlung und Netzwerken."
+  wrong:
+    a: "Ein einziges Rechenzentrum."
+    c: "Verhindert das Löschen, keine Ausfälle."
+    d: "Weiterhin ein einzelner Standort."

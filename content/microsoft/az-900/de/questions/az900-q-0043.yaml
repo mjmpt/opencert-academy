@@ -1,0 +1,22 @@
+id: az900-q-0043
+exam: az-900
+lang: de
+scenario: >
+  Die Forschungsabteilung und die Vertriebsabteilung eines Unternehmens nutzen beide Azure. Jede Abteilung
+  hat ein eigenes Budget und muss eine eigene Rechnung erhalten. Jede möchte zudem eigene Administratoren
+  ohne Zugriff auf die Ressourcen der anderen Abteilung.
+question: >
+  Was ist der einfachste Weg, um Abrechnung und Zugriff zwischen den Abteilungen zu trennen?
+options:
+  - { id: a, text: "Erstellen eines separaten Abonnements für jede Abteilung" }
+  - { id: b, text: "Erstellen einer Ressourcengruppe pro Abteilung in einem gemeinsamen Abonnement" }
+  - { id: c, text: "Bereitstellen jeder Abteilung in einer anderen Region" }
+  - { id: d, text: "Anwenden eines unterschiedlichen Tags auf die Ressourcen jeder Abteilung" }
+explanation:
+  correct: >
+    Ein Abonnement ist sowohl eine Abrechnungsgrenze als auch eine Zugriffskontrollgrenze.
+    Separate Abonnements geben jeder Abteilung eine eigene Rechnung und eigene Administratoren.
+  wrong:
+    b: Ressourcengruppen helfen beim Zugriff, aber die Kosten landen dennoch auf einer Abonnementrechnung.
+    c: Regionen sind physische Standorte. Sie erzeugen keine separaten Rechnungen oder Zugriffsgrenzen.
+    d: Tags können Kostenberichte aufteilen, erzeugen jedoch keine separaten Rechnungen und blockieren keinen Zugriff.

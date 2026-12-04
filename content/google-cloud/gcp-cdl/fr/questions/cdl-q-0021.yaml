@@ -1,0 +1,16 @@
+id: cdl-q-0021
+exam: gcp-cdl
+lang: fr
+scenario: "Deux analystes de données qui connaissent le SQL veulent entraîner un modèle qui prédit les annulations de réservations, en utilisant des données déjà présentes dans BigQuery."
+question: "Quelle option leur permet de le faire avec le moins d'outils nouveaux ?"
+options:
+  - { id: a, text: "Cloud Vision API" }
+  - { id: b, text: "BigQuery ML" }
+  - { id: c, text: "Managed Service for Apache Spark" }
+  - { id: d, text: "Apigee" }
+explanation:
+  correct: "BigQuery ML crée et exécute des modèles dans BigQuery avec le SQL standard. Les données ne bougent donc pas, et les analystes utilisent les compétences qu'ils possèdent déjà."
+  wrong:
+    a: "Vision sert aux images."
+    c: "Spark exige un nouveau code et de nouveaux outils."
+    d: "Apigee gère les API."

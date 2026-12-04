@@ -1,0 +1,16 @@
+id: netp-q-0096
+exam: netplus
+lang: de
+scenario: "Ein Ticket lautet \"Das Internet ist langsam\". Der Techniker fragt, wer betroffen ist, seit wann das Problem besteht und ob etwas geändert wurde."
+question: "Um welchen Schritt handelt es sich?"
+options:
+  - { id: a, text: "Theorie überprüfen" }
+  - { id: b, text: "Lösung umsetzen" }
+  - { id: c, text: "Ergebnisse dokumentieren" }
+  - { id: d, text: "Problem identifizieren" }
+explanation:
+  correct: "Informationen sammeln, Benutzer befragen und Änderungen ermitteln gehören zur Identifizierung des Problems."
+  wrong:
+    a: "Kommt später."
+    b: "Kommt später."
+    c: "Letzter Schritt."

@@ -1,0 +1,16 @@
+id: az104-q-0009
+exam: az-104
+lang: ja
+scenario: "本番データベースを誤削除から保護する必要がありますが、管理者は設定を引き続き変更できなければなりません。"
+question: "どのロックが適していますか。"
+options:
+  - { id: a, text: "ReadOnly" }
+  - { id: b, text: "CanNotDelete" }
+  - { id: c, text: "ロックは設定せず、所有者 (Owner) ロールのみに頼る" }
+  - { id: d, text: "\"do-not-delete\" という名前のタグ" }
+explanation:
+  correct: "CanNotDelete ロックは読み取りと変更を許可しますが、解除されるまで全員の削除操作をブロックします。"
+  wrong:
+    a: "変更もブロックしてしまいます。"
+    c: "所有者であっても誤って削除してしまう可能性があります。"
+    d: "タグは削除を防ぎません。"

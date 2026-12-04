@@ -1,0 +1,31 @@
+id: cissp-q-0097
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company sets up a decoy server with fake data to detect attackers. Legal asks about risk."
+question: "Which practice is acceptable?"
+options:
+  - { id: a, text: "Actively persuading people to break in" }
+  - { id: b, text: "Making the decoy available and monitoring who attacks it" }
+  - { id: c, text: "Storing real customer data on it" }
+  - { id: d, text: "Hacking back attackers' systems" }
+answer: [b]
+explanation:
+  correct: "Honeypots that passively offer a target (enticement) are generally acceptable; inducing crime (entrapment) is not."
+  wrong:
+    a: "That is entrapment."
+    c: "Creates real exposure."
+    d: "Usually illegal."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/honeypot
+    title: "Honeypot (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["honeypot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0045
+exam: sc-900
+lang: id
+scenario: "Seorang pengguna berhasil masuk log, tetapi aplikasi menampilkan \"Anda tidak memiliki izin untuk menyetujui faktur.\""
+question: "Proses manakah yang menolak tindakan tersebut?"
+options:
+  - { id: a, text: "Authentication" }
+  - { id: b, text: "Authorization" }
+  - { id: c, text: "Federation" }
+  - { id: d, text: "Auditing" }
+explanation:
+  correct: "Authorization memutuskan apa yang boleh dilakukan oleh pengguna yang telah diautentikasi."
+  wrong:
+    a: "Pembuktian identitas berhasil."
+    c: "Kepercayaan antar-organisasi."
+    d: "Merekam aktivitas."

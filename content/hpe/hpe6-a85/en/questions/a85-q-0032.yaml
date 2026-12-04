@@ -1,0 +1,31 @@
+id: a85-q-0032
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access switch closet has a single uplink to one core member."
+question: "Which improvement removes the single point of failure?"
+options:
+  - { id: a, text: "A faster single uplink" }
+  - { id: b, text: "Two uplinks in an LACP link aggregation to two core members" }
+  - { id: c, text: "Disabling spanning tree" }
+  - { id: d, text: "Moving the root bridge to the access switch" }
+answer: [b]
+explanation:
+  correct: "A multi-chassis LAG across two core members keeps traffic flowing if one link or member fails."
+  wrong:
+    a: "Still a single point of failure."
+    c: "Increases loop risk."
+    d: "Wrong placement."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX"
+    checked: 2026-11-22
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0025
+exam: saa-c03
+lang: fr
+scenario: "Les utilisateurs de postes Windows ont besoin de dossiers partagés via SMB, intégrés à l'Active Directory de l'entreprise."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "Amazon FSx for Windows File Server" }
+  - { id: c, text: "Amazon S3 avec hébergement de site web statique" }
+  - { id: d, text: "Amazon FSx for Lustre" }
+explanation:
+  correct: "FSx for Windows File Server fournit des partages SMB avec intégration Active Directory."
+  wrong:
+    a: "EFS utilise NFS pour Linux."
+    c: "Ce n'est pas un partage de fichiers SMB."
+    d: "Lustre est destiné au calcul haute performance sur Linux."

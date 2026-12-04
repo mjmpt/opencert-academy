@@ -1,0 +1,31 @@
+id: a85-q-0056
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new firmware version fails on two switches during an upgrade wave."
+question: "What is the fastest safe rollback?"
+options:
+  - { id: a, text: "Boot the previous version from the secondary image" }
+  - { id: b, text: "Factory reset and reconfigure by hand" }
+  - { id: c, text: "Replace the switches" }
+  - { id: d, text: "Wait for the next release" }
+answer: [a]
+explanation:
+  correct: "Dual image support allows booting the prior version."
+  wrong:
+    b: "Slow."
+    c: "Unnecessary."
+    d: "Leaves them broken."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-25
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

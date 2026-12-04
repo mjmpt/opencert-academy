@@ -1,0 +1,16 @@
+id: dva-q-0023
+exam: dva-c02
+lang: zh-hans
+scenario: "数百个并发 Lambda 环境连接到 Aurora PostgreSQL 集群并耗尽了其连接限制。"
+question: "开发人员应该使用什么？"
+options:
+  - { id: a, text: "更大的 Lambda 内存设置" }
+  - { id: b, text: "Amazon RDS Proxy" }
+  - { id: c, text: "仅 Aurora 只读副本" }
+  - { id: d, text: "DynamoDB Streams" }
+explanation:
+  correct: "RDS Proxy 在多个客户端之间池化和共享数据库连接，保护数据库免受连接风暴的影响。"
+  wrong:
+    a: "不会减少连接数。"
+    c: "有助于读取，但每个环境仍然会打开自己的连接。"
+    d: "与关系连接无关。"

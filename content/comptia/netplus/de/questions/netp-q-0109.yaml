@@ -1,0 +1,16 @@
+id: netp-q-0109
+exam: netplus
+lang: de
+scenario: "WLAN-Benutzer, die weit vom Access Point entfernt sind, erhalten niedrige Datenraten, während andere keine Probleme haben."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Schwaches Signal und niedriges Signal-Rausch-Verhältnis (SNR) in dieser Entfernung" }
+  - { id: b, text: "Falscher DNS-Server" }
+  - { id: c, text: "Ein abgelaufenes Zertifikat" }
+  - { id: d, text: "Eine Routing-Schleife" }
+explanation:
+  correct: "Datenraten sinken, wenn das Signal schwächer wird; fügen Sie APs hinzu oder versetzen Sie diese."
+  wrong:
+    b: "Würde alle betreffen."
+    c: "Führt zu einem anderen Fehler."
+    d: "Würde alle betreffen."

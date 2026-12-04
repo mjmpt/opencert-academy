@@ -1,0 +1,31 @@
+id: az104-q-0035
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each release of a web app on App Service causes a short outage."
+question: "What should be used to deploy without downtime?"
+options:
+  - { id: a, text: "A staging deployment slot and a swap" }
+  - { id: b, text: "Scaling up the plan" }
+  - { id: c, text: "A resource lock" }
+  - { id: d, text: "A new App Service plan each release" }
+answer: [a]
+explanation:
+  correct: "Deploying to a staging slot, warming it, and swapping gives zero-downtime releases and easy rollback."
+  wrong:
+    b: "More capacity does not remove deployment downtime."
+    c: "Prevents changes."
+    d: "Unnecessary."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots
+    title: "Set up staging environments in Azure App Service (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["deployment slot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

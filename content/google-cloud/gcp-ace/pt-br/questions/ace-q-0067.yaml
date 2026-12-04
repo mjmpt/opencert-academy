@@ -1,0 +1,16 @@
+id: ace-q-0067
+exam: gcp-ace
+lang: pt-br
+scenario: "Um pipeline de CI que roda fora do Google Cloud precisa fazer implantações sem guardar uma chave de conta de serviço."
+question: "Qual abordagem se encaixa?"
+options:
+  - { id: a, text: "Guardar uma chave JSON nas variáveis do pipeline" }
+  - { id: b, text: "Workload Identity Federation com os tokens de identidade do provedor de CI" }
+  - { id: c, text: "Usar uma conta de usuário pessoal" }
+  - { id: d, text: "Conceder o papel de implantador a allUsers" }
+explanation:
+  correct: "A federação troca tokens externos por credenciais temporárias do Google."
+  wrong:
+    a: "Segredo de longa duração."
+    c: "Não é adequado para automação."
+    d: "Acesso público."

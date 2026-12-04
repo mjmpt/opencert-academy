@@ -1,0 +1,16 @@
+id: dva-q-0069
+exam: dva-c02
+lang: ja
+scenario: "Lambda のプロキシ統合が 502 Bad Gateway を返します。ログには、関数がエラーなく終了し、プレーンな文字列を返したことが示されています。"
+question: "原因は何ですか？"
+options:
+  - { id: a, text: "関数の応答が、statusCode、headers、body を含むプロキシの形式になっていない" }
+  - { id: b, text: "関数がタイムアウトした" }
+  - { id: c, text: "スロットリング" }
+  - { id: d, text: "呼び出しの権限が不足している" }
+explanation:
+  correct: "プロキシ統合では、API Gateway は statusCode と body を含む JSON オブジェクトを想定します。それ以外の形式では 502 が返されます。"
+  wrong:
+    b: "ログには、関数が終了したことが示されています。"
+    c: "その場合は 429 が返されます。"
+    d: "通常は、無効な権限というメッセージを伴う 500 を返します。"

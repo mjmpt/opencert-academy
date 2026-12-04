@@ -1,0 +1,16 @@
+id: ai901-q-0041
+exam: ai-901
+lang: fr
+scenario: "Un hôtel souhaite un assistant qui vérifie les disponibilités des tables et réserve une table en appelant l'API du restaurant."
+question: "De quelle charge de travail d'IA s'agit-il ?"
+options:
+  - { id: a, text: "IA agentique" }
+  - { id: b, text: "Analyse de texte" }
+  - { id: c, text: "Synthèse vocale" }
+  - { id: d, text: "Génération d'images" }
+explanation:
+  correct: "Les agents utilisent des modèles dotés d'outils pour effectuer des actions."
+  wrong:
+    b: "Extrait le sens, sans effectuer d'action."
+    c: "Génère de l'audio."
+    d: "Crée des images."

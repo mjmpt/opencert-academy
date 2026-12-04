@@ -1,0 +1,16 @@
+id: cissp-q-0154
+exam: isc2-cissp
+lang: es
+scenario: "Un hospital quiere impedir que dispositivos desconocidos conectados a las tomas de pared lleguen a la red clínica."
+question: "¿Qué control encaja mejor?"
+options:
+  - { id: a, text: "Control de acceso a la red con autenticación 802.1X" }
+  - { id: b, text: "Un cortafuegos perimetral más potente" }
+  - { id: c, text: "Un IDS solo en modo monitor" }
+  - { id: d, text: "Concesiones DHCP más largas" }
+explanation:
+  correct: "El NAC comprueba la identidad y el estado de un dispositivo antes de concederle acceso a la red, y puede colocar los dispositivos desconocidos en una VLAN de invitados o de cuarentena."
+  wrong:
+    b: "El problema son los puertos internos."
+    c: "Detecta pero no bloquea."
+    d: "No tiene relación."

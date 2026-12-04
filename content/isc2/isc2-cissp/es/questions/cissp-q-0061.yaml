@@ -1,0 +1,16 @@
+id: cissp-q-0061
+exam: isc2-cissp
+lang: es
+scenario: "Dos oficinas necesitan un túnel cifrado que proteja paquetes IP completos entre sus pasarelas."
+question: "¿Qué configuración de IPsec encaja?"
+options:
+  - { id: a, text: "ESP en modo túnel" }
+  - { id: b, text: "AH en modo transporte" }
+  - { id: c, text: "AH en modo túnel" }
+  - { id: d, text: "ESP solo en modo transporte entre dos portátiles" }
+explanation:
+  correct: "ESP proporciona confidencialidad e integridad; el modo túnel encapsula el paquete completo entre pasarelas."
+  wrong:
+    b: "AH no da confidencialidad."
+    c: "Sigue sin dar confidencialidad."
+    d: "El modo transporte protege la carga útil de host a host."

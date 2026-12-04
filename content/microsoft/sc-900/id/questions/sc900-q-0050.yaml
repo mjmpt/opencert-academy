@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: id
+scenario: "Penyerang mengirim banyak permintaan push MFA dengan harapan pengguna mengetuk Setujui (Approve)."
+question: "Fitur Authenticator manakah yang membantu mencegah hal ini?"
+options:
+  - { id: a, text: "Cadangan SMS" }
+  - { id: b, text: "Pertanyaan keamanan" }
+  - { id: c, text: "Kata sandi yang lebih panjang" }
+  - { id: d, text: "Number matching" }
+explanation:
+  correct: "Number matching mengharuskan pengguna memasukkan nomor yang ditampilkan saat masuk log."
+  wrong:
+    a: "Metode yang lebih lemah."
+    b: "Tidak terkait."
+    c: "Tidak terkait dengan kelelahan push."

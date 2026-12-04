@@ -1,0 +1,41 @@
+id: az900-q-0022
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A company runs a database server VM 24 hours a day, every day, and expects
+  to keep it for at least three more years. Finance wants the lowest price for
+  this VM without changing it.
+question: >
+  Which pricing option fits best?
+options:
+  - { id: a, text: "Pay-as-you-go" }
+  - { id: b, text: "A reservation with a three-year term" }
+  - { id: c, text: "Spot pricing" }
+  - { id: d, text: "A free account" }
+answer: [b]
+explanation:
+  correct: >
+    Reservations give a lower price in exchange for a one-year or three-year
+    commitment. A VM that runs all the time for years is the typical case.
+  wrong:
+    a: Pay-as-you-go has no commitment, which also means no commitment discount.
+    c: Spot capacity can be evicted at short notice, which does not suit a database that must stay up.
+    d: A free account gives limited credits and services for a short time, not long-term production use.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations
+    title: What are Azure Reservations? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["one-year or three-year"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

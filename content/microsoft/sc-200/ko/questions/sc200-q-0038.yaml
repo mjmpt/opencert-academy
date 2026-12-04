@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: ko
+scenario: "Microsoft Purview의 내부자 위험 관리(Insider Risk Management)에서 많은 민감한 파일을 다운로드한 퇴사 예정 직원에 대한 경고를 발생시켰습니다."
+question: "이 사안은 어디에서 조사합니까?"
+options:
+  - { id: a, text: "정책에 따라 인사팀 및 법무팀이 참여한 상태에서 활동 탐색기가 있는 내부자 위험 관리 사례에서 조사합니다" }
+  - { id: b, text: "Defender for Identity에서만 조사합니다" }
+  - { id: c, text: "Azure Policy에서 조사합니다" }
+  - { id: d, text: "라이브 응답 세션에서만 조사합니다" }
+explanation:
+  correct: "내부자 위험 경고는 Purview의 사례로 심사되며, 여기서 분석가는 사용자 활동을 검토하고 정책에 따라 에스컬레이션합니다."
+  wrong:
+    b: "AD 공격에 중점을 둡니다."
+    c: "리소스 거버넌스 도구입니다."
+    d: "사례 워크플로가 아닌 디바이스 작업입니다."

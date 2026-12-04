@@ -1,0 +1,16 @@
+id: cissp-q-0056
+exam: isc2-cissp
+lang: de
+scenario: "Tester bestätigen, dass das System seinen Spezifikationen entspricht. Benutzer bestätigen anschließend, dass es ihre geschäftlichen Anforderungen erfüllt."
+question: "Um welche beiden Aktivitäten handelt es sich?"
+options:
+  - { id: a, text: "Validierung, dann Verifizierung" }
+  - { id: b, text: "Zertifizierung, dann Akkreditierung" }
+  - { id: c, text: "Integration, dann Transition" }
+  - { id: d, text: "Verifizierung, dann Validierung" }
+explanation:
+  correct: "Verifizierung prüft, ob das System richtig gebaut wurde; Validierung prüft, ob es das richtige System ist."
+  wrong:
+    a: "Umgekehrte Reihenfolge."
+    b: "Andere Konzepte."
+    c: "Andere Phasen."

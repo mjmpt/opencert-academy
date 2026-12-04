@@ -1,0 +1,16 @@
+id: az104-q-0027
+exam: az-104
+lang: pt-br
+scenario: "Um modelo precisa implantar a mesma conta de armazenamento em vários ambientes, com um nome diferente em cada um."
+question: "Onde o nome deve ser definido?"
+options:
+  - { id: a, text: "Como um parâmetro informado na implantação" }
+  - { id: b, text: "Como um valor fixo na seção de recursos" }
+  - { id: c, text: "Como uma saída" }
+  - { id: d, text: "No campo $schema" }
+explanation:
+  correct: "Parâmetros fornecem valores que mudam a cada implantação, muitas vezes a partir de arquivos de parâmetros."
+  wrong:
+    b: "Exigiria editar o modelo em cada ambiente."
+    c: "Saídas devolvem valores depois da implantação."
+    d: "Define o esquema do modelo."

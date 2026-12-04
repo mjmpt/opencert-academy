@@ -1,0 +1,16 @@
+id: az900-q-0077
+exam: az-900
+lang: pt-br
+scenario: "Uma equipe financeira quer prever o gasto com nuvem do próximo ano e ter um desempenho consistente dos apps."
+question: "Qual benefício da nuvem cobre a previsão tanto do custo quanto do desempenho?"
+options:
+  - { id: a, text: "Previsibilidade" }
+  - { id: b, text: "Agilidade" }
+  - { id: c, text: "Distribuição geográfica" }
+  - { id: d, text: "Tolerância a falhas" }
+explanation:
+  correct: "A previsibilidade cobre tanto o desempenho previsível quanto o custo previsível."
+  wrong:
+    b: "Trata da velocidade de mudança."
+    c: "Trata da localização."
+    d: "Trata de sobreviver a falhas."

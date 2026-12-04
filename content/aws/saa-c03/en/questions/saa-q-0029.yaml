@@ -1,0 +1,31 @@
+id: saa-q-0029
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hundreds of concurrent Lambda functions open connections to an RDS PostgreSQL database during peaks and exhaust its connection limit."
+question: "What should be added?"
+options:
+  - { id: a, text: "A larger Lambda memory setting" }
+  - { id: b, text: "DynamoDB Accelerator (DAX)" }
+  - { id: c, text: "A read replica only" }
+  - { id: d, text: "Amazon RDS Proxy" }
+answer: [d]
+explanation:
+  correct: "RDS Proxy pools and shares database connections, protecting the database from connection storms."
+  wrong:
+    a: "Memory does not reduce connections."
+    b: "DAX is for DynamoDB."
+    c: "Replicas help reads, but connections from many functions still pile up."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-11-22
+    expect: ["rds proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

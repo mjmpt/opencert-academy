@@ -1,0 +1,31 @@
+id: cbr-q-0055
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a data theft case you have: a verified forensic image of the laptop, a DLP log of a USB copy, and a badge log placing the user in the building."
+question: "What kind of evidence is the badge log?"
+options:
+  - { id: a, text: "Best evidence" }
+  - { id: b, text: "Indirect evidence" }
+  - { id: c, text: "Direct evidence" }
+  - { id: d, text: "Tampered evidence" }
+answer: [b]
+explanation:
+  correct: "The badge log only places the person nearby; you must infer the link. That is indirect (circumstantial) evidence."
+  wrong:
+    a: "It does not show the copy itself."
+    c: "It needs inference to link the user to the copy."
+    d: "Nothing suggests tampering."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

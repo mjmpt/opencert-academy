@@ -1,0 +1,31 @@
+id: netp-q-0097
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technician starts by pinging a remote server; if it works, he checks upper layers, if not, lower layers."
+question: "Which approach is this?"
+options:
+  - { id: a, text: "Top-to-bottom" }
+  - { id: b, text: "Bottom-to-top" }
+  - { id: c, text: "Divide and conquer" }
+  - { id: d, text: "Escalation" }
+answer: [c]
+explanation:
+  correct: "Divide and conquer starts in the middle of the stack and moves up or down based on results."
+  wrong:
+    a: "Starts at layer 7."
+    b: "Starts at layer 1."
+    d: "Handing to another team."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

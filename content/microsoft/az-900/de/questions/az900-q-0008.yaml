@@ -1,0 +1,16 @@
+id: az900-q-0008
+exam: az-900
+lang: de
+scenario: "Ein universitäres Forschungsteam erstellt ein kurzes Projekt mit einem virtuellen Computer, einem Speicherkonto und einem virtuellen Netzwerk. Nach Ablauf des Stipendiums möchte das IT-Büro jede Ressource des Projekts in einem Schritt entfernen, ohne andere Projekte zu berühren."
+question: "Wie sollte das Team die Ressourcen von Anfang an organisieren?"
+options:
+  - { id: a, text: "Alle Projektressourcen in einer Ressourcengruppe zusammenfassen und anschließend die Ressourcengruppe löschen" }
+  - { id: b, text: "Die Ressourcen in derselben Region platzieren und anschließend die Region löschen" }
+  - { id: c, text: "Dasselbe Tag auf die Ressourcen anwenden und anschließend das Tag löschen" }
+  - { id: d, text: "Eine Verwaltungsgruppe für das Projekt erstellen und anschließend die Verwaltungsgruppe löschen" }
+explanation:
+  correct: "Eine Ressourcengruppe enthält Ressourcen, die denselben Lebenszyklus haben. Durch das Löschen einer Ressourcengruppe werden alle darin enthaltenen Ressourcen gelöscht."
+  wrong:
+    b: Sie können eine Azure-Region nicht löschen, und die Ressourcen anderer Kunden befinden sich ebenfalls dort.
+    c: Das Löschen eines Tags entfernt nur die Beschriftung. Die Ressourcen bleiben erhalten.
+    d: Verwaltungsgruppen enthalten Abonnements und keine einzelnen Ressourcen, und das Löschen einer Gruppe löscht keine Ressourcen.

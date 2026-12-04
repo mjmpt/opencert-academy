@@ -1,0 +1,16 @@
+id: cdl-q-0070
+exam: gcp-cdl
+lang: ja
+scenario: "在宅で働く損害査定人は、VPN を使わずに社内の Web アプリへアクセスする必要があります。アクセスは、その人の ID と、デバイスが管理されているかどうかに基づいて判断されます。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "Identity-Aware Proxy" }
+  - { id: b, text: "Cloud Interconnect" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Sensitive Data Protection" }
+explanation:
+  correct: "Identity-Aware Proxy は、ユーザーの ID とコンテキストに基づいてアプリケーションへのアクセスを制御します。VPN によるアクセスに代わる、ゼロトラストの方法です。"
+  wrong:
+    b: "ネットワーク同士をつなぐプライベートなリンクであり、ユーザーごとのアクセスではありません。"
+    c: "目的は VPN を避けることです。"
+    d: "機密データを見つけて、マスクします。"

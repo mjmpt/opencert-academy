@@ -1,0 +1,31 @@
+id: cysa-q-0100
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a ransomware incident, the team asks \"why\" five times to move from the encrypted servers to an unpatched VPN with no owner."
+question: "What technique is this?"
+options:
+  - { id: a, text: "Root cause analysis using the five whys" }
+  - { id: b, text: "Threat hunting" }
+  - { id: c, text: "Fuzzing" }
+  - { id: d, text: "Risk transfer" }
+answer: [a]
+explanation:
+  correct: "Root cause analysis looks for underlying causes."
+  wrong:
+    b: "Searches for threats."
+    c: "Testing inputs."
+    d: "Insurance."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "Root cause analysis (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["root cause"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0057
+exam: isc2-ccsp
+lang: ja
+scenario: "ある金融機関はローンの承認に機械学習モデルを使用しています。規制当局は、却下された申込者に対して主な理由を提示することを義務付けています。"
+question: "この設計がサポートしなければならないAIの特性はどれですか。"
+options:
+  - { id: a, text: "弾力性（Elasticity）" }
+  - { id: b, text: "低レイテンシ（Low latency）" }
+  - { id: c, text: "マルチテナンシー（Multi-tenancy）" }
+  - { id: d, text: "説明可能性（Explainability）" }
+explanation:
+  correct: "説明可能で解釈可能なAIは、NIST AI RMFにおける信頼性特性の1つです。"
+  wrong:
+    a: "AIではなくクラウドの特性です。"
+    b: "判断の根拠ではなく、性能に関する特性です。"
+    c: "無関係です。"

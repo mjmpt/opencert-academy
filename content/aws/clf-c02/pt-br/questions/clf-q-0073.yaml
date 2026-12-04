@@ -1,0 +1,16 @@
+id: clf-q-0073
+exam: clf-c02
+lang: pt-br
+scenario: "Um aplicativo social quer recomendar amigos encontrando pessoas que compartilham várias conexões, grupos e eventos."
+question: "Qual serviço de banco de dados foi feito para esse tipo de consulta de relacionamentos?"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+explanation:
+  correct: "O Amazon Neptune é um banco de grafos feito para dados altamente conectados, como redes sociais e grupos de fraude."
+  wrong:
+    a: "Acesso chave-valor por chave, não percurso de relacionamentos."
+    b: "Um cache em memória."
+    d: "Junções relacionais ficam lentas e complexas em consultas de relacionamentos profundos."

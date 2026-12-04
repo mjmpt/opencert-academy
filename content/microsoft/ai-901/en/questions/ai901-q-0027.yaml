@@ -1,0 +1,31 @@
+id: ai901-q-0027
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A warehouse app must read printed and handwritten labels on boxes."
+question: "Which Azure Vision capability fits?"
+options:
+  - { id: a, text: "OCR (Read)" }
+  - { id: b, text: "Image captioning" }
+  - { id: c, text: "Face detection" }
+  - { id: d, text: "Text to speech" }
+answer: [a]
+explanation:
+  correct: "OCR extracts printed and handwritten text from images."
+  wrong:
+    b: "Describes the scene, not the exact text."
+    c: "Detects faces."
+    d: "Produces audio."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-ocr
+    title: "OCR, Optical Character Recognition (Azure Vision)"
+    checked: 2026-11-22
+    expect: ["ocr"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

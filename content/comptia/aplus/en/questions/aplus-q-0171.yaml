@@ -1,0 +1,31 @@
+id: aplus-q-0171
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A large toner spill covers the inside of a printer."
+question: "How should it be cleaned?"
+options:
+  - { id: a, text: "With a household vacuum" }
+  - { id: b, text: "With hot water" }
+  - { id: c, text: "With a toner-rated vacuum, mask and gloves, following the SDS" }
+  - { id: d, text: "Leave it for the next service" }
+answer: [c]
+explanation:
+  correct: "Toner needs special vacuums and protective equipment."
+  wrong:
+    a: "Fine toner can damage it and become airborne."
+    b: "Can set the toner."
+    d: "Spreads toner."
+sources:
+  - url: https://environment.ec.europa.eu/topics/waste-and-recycling/batteries_en
+    title: "Batteries (European Commission)"
+    checked: 2026-11-24
+    expect: ["batteries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

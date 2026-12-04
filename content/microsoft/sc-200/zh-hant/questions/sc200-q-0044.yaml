@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: zh-hant
+scenario: "裝置上的自動化調查將一個可疑檔案列為證據，判定結果為 \"suspicious\"，且有一項待處理的動作。"
+question: "分析師應該在哪裡核准或拒絕該項補救措施？"
+options:
+  - { id: a, text: "在裝置的群組原則中" }
+  - { id: b, text: "在動作中心 (Action center) 中" }
+  - { id: c, text: "在 Purview Audit 中" }
+  - { id: d, text: "在活頁簿庫中" }
+explanation:
+  correct: "來自自動化調查的待處理補救動作，都是在動作中心內進行核准或拒絕。"
+  wrong:
+    a: "與此作業無關。"
+    c: "用於活動搜尋。"
+    d: "用於資料視覺化。"

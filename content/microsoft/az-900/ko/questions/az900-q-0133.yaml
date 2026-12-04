@@ -1,0 +1,17 @@
+id: az900-q-0133
+exam: az-900
+lang: ko
+scenario: "개발자는 하나의 리소스 그룹에서 리소스를 생성하고 관리해야 하지만 다른 사람에게 액세스 권한을 부여해서는 안 됩니다."
+question: "해당 리소스 그룹에 적합한 기본 제공 역할은 무엇입니까?"
+options:
+  - { id: a, text: "Contributor" }
+  - { id: b, text: "Owner" }
+  - { id: c, text: "Reader" }
+  - { id: d, text: "User Access Administrator" }
+answer: [a]
+explanation:
+  correct: "기여자(Contributor)는 리소스를 관리할 수 있지만 역할을 할당할 수는 없습니다."
+  wrong:
+    b: "액세스 권한을 부여할 수 있습니다."
+    c: "리소스를 변경할 수 없습니다."
+    d: "액세스만 관리합니다."

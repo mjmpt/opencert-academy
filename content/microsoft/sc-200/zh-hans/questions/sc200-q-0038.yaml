@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: zh-hans
+scenario: "Microsoft Purview 中的内部风险管理针对一名即将离职且下载了大量敏感文件的员工发出警报。"
+question: "该问题应在何处调查？"
+options:
+  - { id: a, text: "在内部风险管理案例中结合活动资源管理器进行调查，并根据策略要求让 HR 和法务部门参与" }
+  - { id: b, text: "仅在 Defender for Identity 中" }
+  - { id: c, text: "在 Azure Policy 中" }
+  - { id: d, text: "仅在实时响应会话中" }
+explanation:
+  correct: "内部风险警报会在 Purview 中分诊并进入案例，分析师在其中审查用户活动并根据策略进行升级。"
+  wrong:
+    b: "专注于 AD 攻击。"
+    c: "用于资源治理。"
+    d: "属于设备级操作，而非案例工作流。"

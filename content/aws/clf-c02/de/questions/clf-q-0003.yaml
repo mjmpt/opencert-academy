@@ -1,0 +1,16 @@
+id: clf-q-0003
+exam: clf-c02
+lang: de
+scenario: "Eine Nachrichtenseite fügt automatisch Webserver hinzu, wenn ein Artikel viral geht, und entfernt sie eine Stunde später wieder, sobald der Datenverkehr zurückgeht."
+question: "Welches Cloud-Konzept beschreibt dies?"
+options:
+  - { id: a, text: "Hochverfügbarkeit" }
+  - { id: b, text: "Elastizität" }
+  - { id: c, text: "Fehlerisolierung" }
+  - { id: d, text: "Datensouveränität" }
+explanation:
+  correct: "Elastizität bedeutet, dass Kapazitäten automatisch mit der Nachfrage wachsen und schrumpfen. Auf AWS wird dies üblicherweise mit EC2 Auto Scaling umgesetzt."
+  wrong:
+    a: "Hochverfügbarkeit bedeutet, dass ein System bei Ausfall einer Komponente weiterläuft, nicht dass es der Nachfrage folgt."
+    c: "Fehlerisolierung begrenzt den Wirkungsbereich eines Ausfalls. Sie fügt keine Server für Datenverkehr hinzu."
+    d: "Datensouveränität betrifft die gesetzlichen Vorgaben darüber, wo Daten gespeichert werden."

@@ -1,0 +1,17 @@
+id: clf-q-0013
+exam: clf-c02
+lang: it
+scenario: "Una startup ospita la propria app web su istanze Amazon EC2."
+question: "Quali due compiti sono di responsabilità della startup secondo il modello di responsabilità condivisa di AWS? (Selezionare due risposte.)"
+options:
+  - { id: a, text: "Applicare le patch al sistema operativo guest" }
+  - { id: b, text: "Sostituire i dischi guasti nell'host fisico" }
+  - { id: c, text: "Configurare le regole dei security group" }
+  - { id: d, text: "Controllo degli accessi fisici al data center" }
+  - { id: e, text: "Mantenere l'hypervisor" }
+explanation:
+  correct: "Con EC2 il cliente gestisce il sistema operativo guest e le sue patch, e configura l'accesso di rete con i security group. Questa è la sicurezza nel cloud."
+  wrong:
+    b: "L'hardware fisico appartiene alla sicurezza del cloud, di cui si occupa AWS."
+    d: "La sicurezza fisica del data center è compito di AWS."
+    e: "L'hypervisor appartiene al lato AWS del modello."

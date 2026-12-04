@@ -1,0 +1,16 @@
+id: az900-q-0005
+exam: az-900
+lang: it
+scenario: "Una compagnia assicurativa riceve moduli di richiesta scansionati alcune centinaia di volte al giorno, a ore casuali. Ogni caricamento deve attivare un breve script che estrae il numero di pratica. Il team non vuole pagare per un server che rimane inattivo."
+question: "Quale servizio di Azure dovrebbe eseguire lo script?"
+options:
+  - { id: a, text: "Azure Functions" }
+  - { id: b, text: "Una virtual machine eseguita tutto il giorno" }
+  - { id: c, text: "Azure Virtual Machine Scale Sets" }
+  - { id: d, text: "Azure ExpressRoute" }
+explanation:
+  correct: "Azure Functions è un servizio di calcolo serverless. Il codice viene eseguito in risposta a un evento, come un nuovo blob, e nel piano a consumo si pagano le esecuzioni anziché i server inattivi."
+  wrong:
+    b: Una VM eseguita tutto il giorno fattura il calcolo anche quando non arrivano moduli.
+    c: I set di scala aggiungono e rimuovono VM, ma c'è comunque almeno una VM da pagare e gestire.
+    d: ExpressRoute è una connessione di rete privata, non un luogo in cui eseguire codice.

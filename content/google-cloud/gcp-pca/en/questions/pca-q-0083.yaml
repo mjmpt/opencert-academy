@@ -1,0 +1,31 @@
+id: pca-q-0083
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Holiday traffic may reach three times last year's peak."
+question: "What should be done before the season?"
+options:
+  - { id: a, text: "Load test at last year's peak only" }
+  - { id: b, text: "Load test beyond the expected peak in a production-like environment, checking quotas" }
+  - { id: c, text: "Disable autoscaling" }
+  - { id: d, text: "Skip testing to save cost" }
+answer: [b]
+explanation:
+  correct: "Test beyond expected load to find limits before users do."
+  wrong:
+    a: "Too low."
+    c: "Reduces capacity."
+    d: "Risky."
+sources:
+  - url: https://cloud.google.com/architecture/framework/reliability
+    title: "Well-Architected Framework: reliability pillar"
+    checked: 2026-11-24
+    expect: ["reliability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

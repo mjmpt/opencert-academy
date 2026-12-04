@@ -1,0 +1,16 @@
+id: sc200-q-0045
+exam: sc-200
+lang: ko
+scenario: "분석가는 지난 화요일에 누가 SharePoint 사이트 라이브러리를 삭제했는지 알아내야 합니다."
+question: "분석가는 어떤 도구를 사용해야 합니까?"
+options:
+  - { id: a, text: "Microsoft Purview Audit 검색" }
+  - { id: b, text: "Defender for Endpoint 디바이스 타임라인" }
+  - { id: c, text: "Azure 활동 로그" }
+  - { id: d, text: "콘텐츠 검색" }
+explanation:
+  correct: "Purview Audit은 Microsoft 365 전반의 사용자 및 관리자 활동을 기록하며, 작업, 사용자 및 날짜별로 검색할 수 있습니다."
+  wrong:
+    b: "SharePoint 작업이 아닌 디바이스 이벤트입니다."
+    c: "Microsoft 365가 아닌 Azure 제어 평면 로그입니다."
+    d: "누가 작업을 수행했는지가 아니라 콘텐츠를 검색합니다."

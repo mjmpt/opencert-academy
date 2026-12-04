@@ -1,0 +1,31 @@
+id: ace-q-0052
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "VMs without external IP addresses must download OS updates from the internet."
+question: "What should be configured?"
+options:
+  - { id: a, text: "A static external IP on each VM" }
+  - { id: b, text: "An internal load balancer" }
+  - { id: c, text: "Cloud DNS" }
+  - { id: d, text: "Cloud NAT on the subnet's region" }
+answer: [d]
+explanation:
+  correct: "Cloud NAT gives outbound internet access to VMs without external IPs."
+  wrong:
+    a: "Adds exposure."
+    b: "Internal traffic only."
+    c: "Name resolution."
+sources:
+  - url: https://cloud.google.com/nat/docs/overview
+    title: "Cloud NAT overview (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["cloud nat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

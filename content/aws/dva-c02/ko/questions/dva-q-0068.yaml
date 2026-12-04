@@ -1,0 +1,16 @@
+id: dva-q-0068
+exam: dva-c02
+lang: ko
+scenario: "요청 하나가 API Gateway, Lambda 함수 두 개, DynamoDB, 외부 HTTP API를 거칩니다. 일부 요청은 8초가 걸리며, 팀은 어느 호출이 느린지 찾아야 합니다."
+question: "요청 하나에서 각 호출에 소요된 시간을 보여 주는 도구는 무엇입니까?"
+options:
+  - { id: a, text: "CloudWatch Logs 지표 필터" }
+  - { id: b, text: "AWS Config" }
+  - { id: c, text: "VPC Flow Logs" }
+  - { id: d, text: "세그먼트와 서브세그먼트가 있는 AWS X-Ray 트레이스" }
+explanation:
+  correct: "X-Ray 트레이스는 한 요청이 여러 서비스를 거치는 과정을 따라가며, 서브세그먼트는 각 하위 호출의 소요 시간을 보여 줍니다."
+  wrong:
+    a: "로그 패턴을 세며, 호출별 소요 시간은 보여 주지 않습니다."
+    b: "구성 변경을 추적합니다."
+    c: "네트워크 흐름을 보여 주며, 서비스별 요청 시간은 보여 주지 않습니다."

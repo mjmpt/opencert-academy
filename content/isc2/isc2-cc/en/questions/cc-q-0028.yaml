@@ -1,0 +1,31 @@
+id: cc-q-0028
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In a company, the same person can add a new supplier to the system and approve payments to that supplier."
+question: "Which principle is violated?"
+options:
+  - { id: a, text: "Least privilege" }
+  - { id: b, text: "Separation of duties" }
+  - { id: c, text: "Defense in depth" }
+  - { id: d, text: "Mandatory access control" }
+answer: [b]
+explanation:
+  correct: "Separation of duties splits critical tasks so one person cannot complete fraud alone."
+  wrong:
+    a: "Least privilege limits access; the issue here is one person completing a sensitive process alone."
+    c: "That is about layering controls."
+    d: "That is an access model, not a principle."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["separation of duty"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

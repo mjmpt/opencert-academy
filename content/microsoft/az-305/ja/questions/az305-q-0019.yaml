@@ -1,0 +1,16 @@
+id: az305-q-0019
+exam: az-305
+lang: ja
+scenario: "60 TB の OLTP データベースは増え続けており、ストレージと読み取り容量を高速にスケールする必要があります。"
+question: "どのサービス ティアが適していますか。"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "Hyperscale" }
+  - { id: c, text: "4 TB の上限がある General Purpose" }
+  - { id: d, text: "Standard DTU" }
+explanation:
+  correct: "Hyperscale は、高速なスケールと読み取りレプリカを備えた非常に大きなデータベースをサポートします。"
+  wrong:
+    a: "小さすぎます。"
+    c: "ストレージの上限が低すぎます。"
+    d: "このサイズ向けには設計されていません。"

@@ -1,0 +1,16 @@
+id: cissp-q-0133
+exam: isc2-cissp
+lang: de
+scenario: "Die Geschäftsleitung beschließt, eine Cyberversicherung abzuschließen, um Schäden durch ein Ransomware-Ereignis abzudecken."
+question: "Welche Risikoreaktion ist das?"
+options:
+  - { id: a, text: "Vermeidung (Avoidance)" }
+  - { id: b, text: "Übertragung (Transference)" }
+  - { id: c, text: "Minderung (Mitigation)" }
+  - { id: d, text: "Akzeptanz (Acceptance)" }
+explanation:
+  correct: "Eine Versicherung überträgt die finanziellen Auswirkungen auf einen Dritten. Die Organisation trägt weiterhin das Risiko für ihre Reputation und ihren Betrieb."
+  wrong:
+    a: "Die Aktivität wird fortgeführt."
+    c: "Eine Versicherung senkt die Eintrittswahrscheinlichkeit nicht."
+    d: "Das Risiko wird verlagert, nicht einfach akzeptiert."

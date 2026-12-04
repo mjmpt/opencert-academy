@@ -1,0 +1,16 @@
+id: cc-q-0066
+exam: isc2-cc
+lang: de
+scenario: "Ein Büro installiert Ausweislesegeräte an der Tür zum Serverraum."
+question: "Welche Kontrollkategorie ist das?"
+options:
+  - { id: a, text: "Physisch" }
+  - { id: b, text: "Technisch" }
+  - { id: c, text: "Administrativ" }
+  - { id: d, text: "Korrektiv" }
+explanation:
+  correct: "Schlösser und Ausweislesegeräte schützen den physischen Zutritt."
+  wrong:
+    b: "Es handelt sich nicht um Software oder logischen Zugriff."
+    c: "Es handelt sich nicht um eine Richtlinie oder Verfahrensanweisung."
+    d: "Korrektiv ist eine Kontrollfunktion, keine Kategorie."

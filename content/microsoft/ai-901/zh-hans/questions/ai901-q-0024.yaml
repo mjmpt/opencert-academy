@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: zh-hans
+scenario: "一个导航应用必须用自然的声音朗读路线指引，并控制停顿和街道名称的发音。"
+question: "哪种功能合适？"
+options:
+  - { id: a, text: "语音转文本" }
+  - { id: b, text: "情绪分析" }
+  - { id: c, text: "对象检测" }
+  - { id: d, text: "使用 SSML 的文本转语音" }
+explanation:
+  correct: "Azure Speech 文本转语音可生成神经网络语音，SSML 可控制停顿、语速和发音。"
+  wrong:
+    a: "将音频转换为文本。"
+    b: "分析观点。"
+    c: "在图像中查找对象。"

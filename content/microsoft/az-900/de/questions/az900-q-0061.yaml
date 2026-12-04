@@ -1,0 +1,21 @@
+id: az900-q-0061
+exam: az-900
+lang: de
+scenario: >
+  Ein Sicherheitsanalyst muss alle fehlgeschlagenen Anmeldungen bei einer Gruppe von Servern in den
+  letzten 24 Stunden finden, gruppiert nach Konto. Die Daten werden bereits in einem Azure Monitor Logs-Arbeitsbereich gesammelt.
+question: >
+  Welches Tool sollte der Analyst zum Schreiben dieser Abfrage verwenden?
+options:
+  - { id: a, text: "Log Analytics mit einer Kusto Query Language (KQL)-Abfrage" }
+  - { id: b, text: "Den Azure-Preisrechner" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Log Analytics ist das Tool im Azure-Portal zum Bearbeiten und Ausführen von Protokollabfragen
+    gegen Daten in Azure Monitor Logs. Abfragen werden in KQL geschrieben.
+  wrong:
+    b: Der Preisrechner schätzt Kosten. Er kann keine Protokolle abfragen.
+    c: Service Health zeigt Azure-Vorfälle an, nicht Ihre eigenen Anmeldeereignisse.
+    d: Storage Explorer durchsucht Speicherkonten. Er führt keine Protokollabfragen aus.

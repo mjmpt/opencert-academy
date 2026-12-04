@@ -1,0 +1,31 @@
+id: jn-q-0046
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer has a file that contains only a firewall filter and wants to add it to the candidate without touching anything else."
+question: "Which load option fits?"
+options:
+  - { id: a, text: "load override" }
+  - { id: b, text: "load merge" }
+  - { id: c, text: "load factory-default" }
+  - { id: d, text: "rollback rescue" }
+answer: [b]
+explanation:
+  correct: "load merge combines the file with the candidate, adding new statements and replacing only conflicting values."
+  wrong:
+    a: "Override replaces the whole candidate and would remove interfaces and routing."
+    c: "This loads the factory-default configuration."
+    d: "This loads the rescue configuration."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-config-files-loading.html
+    title: "Load configuration files (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["load merge", "load override"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

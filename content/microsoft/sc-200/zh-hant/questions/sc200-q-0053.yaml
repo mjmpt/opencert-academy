@@ -1,0 +1,16 @@
+id: sc200-q-0053
+exam: sc-200
+lang: zh-hant
+scenario: "新聞報導了一波新的勒索軟體攻擊活動。SOC 希望取得分析師報告、相關指標，以及了解哪些裝置處於暴露狀態。"
+question: "他們應該查看何處？"
+options:
+  - { id: a, text: "Defender XDR 中的威脅分析 (Threat analytics)" }
+  - { id: b, text: "Purview 稽核 (Audit)" }
+  - { id: c, text: "Azure Policy 合規性" }
+  - { id: d, text: "Sentinel 自動化規則" }
+explanation:
+  correct: "威脅分析提供針對各項威脅的分析師報告，包含受影響資產、暴露面與建議行動。"
+  wrong:
+    b: "用於搜尋活動記錄。"
+    c: "用於檢視資源原則合規狀態。"
+    d: "用於處理資安事件自動化。"

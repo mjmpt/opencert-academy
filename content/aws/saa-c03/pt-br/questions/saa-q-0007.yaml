@@ -1,0 +1,16 @@
+id: saa-q-0007
+exam: saa-c03
+lang: pt-br
+scenario: "Um aplicativo guarda a senha do banco RDS no código-fonte. A segurança exige rotação automática da senha sem mudar o código após cada rotação."
+question: "Qual solução se encaixa?"
+options:
+  - { id: a, text: "Guardar a credencial no AWS Secrets Manager com rotação ativada e lê-la em tempo de execução" }
+  - { id: b, text: "Criptografar a senha no código com o KMS" }
+  - { id: c, text: "Colocar a senha em uma variável de ambiente em cada instância" }
+  - { id: d, text: "Usar um usuário do IAM para o banco" }
+explanation:
+  correct: "O Secrets Manager guarda segredos com segurança e pode renovar automaticamente as credenciais do RDS; o aplicativo obtém o valor atual com sua função do IAM."
+  wrong:
+    b: "Continua no código; a rotação exigiria nova implantação."
+    c: "Sem rotação."
+    d: "As credenciais do banco ainda precisam ser gerenciadas; o Secrets Manager cuida da rotação."

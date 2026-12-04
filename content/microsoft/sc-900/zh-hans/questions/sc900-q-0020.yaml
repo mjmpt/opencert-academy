@@ -1,0 +1,16 @@
+id: sc900-q-0020
+exam: sc-900
+lang: zh-hans
+scenario: "在公共代码存储库中发现了一个数据库连接字符串。"
+question: "此类机密应存储在哪里？"
+options:
+  - { id: a, text: "在应用程序设置文件中" }
+  - { id: b, text: "Azure Key Vault" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "网络安全组（NSG）" }
+explanation:
+  correct: "Key Vault 存储机密、密钥和证书，并提供访问控制和日志记录。"
+  wrong:
+    a: "容易泄露。"
+    c: "属于远程访问服务。"
+    d: "用于网络过滤。"

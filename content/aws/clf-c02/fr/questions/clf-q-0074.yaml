@@ -1,0 +1,16 @@
+id: clf-q-0074
+exam: clf-c02
+lang: fr
+scenario: "L'équipe sécurité doit bloquer une plage d'adresses IP qui essaie d'atteindre n'importe quelle instance d'un sous-réseau public."
+question: "Que doit-elle utiliser ?"
+options:
+  - { id: a, text: "Une règle de refus dans la liste de contrôle d'accès réseau (ACL) du sous-réseau" }
+  - { id: b, text: "Une règle de refus dans un groupe de sécurité" }
+  - { id: c, text: "Une passerelle NAT" }
+  - { id: d, text: "Une route vers la passerelle internet" }
+explanation:
+  correct: "Les ACL réseau sont des règles sans état au niveau du sous-réseau, qui prennent en charge l'autorisation et le refus, elles peuvent donc bloquer une plage pour tout le sous-réseau."
+  wrong:
+    b: "Les groupes de sécurité ne prennent en charge que des règles d'autorisation."
+    c: "Les passerelles NAT permettent les connexions sortantes depuis les sous-réseaux privés."
+    d: "Les routes ne filtrent pas selon l'adresse source."

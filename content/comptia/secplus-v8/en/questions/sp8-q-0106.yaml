@@ -1,0 +1,31 @@
+id: sp8-q-0106
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Malware has been removed and the exploited flaw patched. The team now restores data from backups and watches the systems closely."
+question: "Which incident response phase is this?"
+options:
+  - { id: a, text: "Containment" }
+  - { id: b, text: "Eradication" }
+  - { id: c, text: "Lessons learned" }
+  - { id: d, text: "Recovery" }
+answer: [d]
+explanation:
+  correct: "Recovery returns systems to normal operation and monitors for signs of return."
+  wrong:
+    a: "Containment stops the spread."
+    b: "Eradication removed the malware and flaw."
+    c: "That is the review afterwards."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-25
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0062
+exam: saa-c03
+lang: es
+scenario: "Un trabajo de HPC necesita la menor latencia de red posible entre instancias."
+question: "¿Qué estrategia de ubicación encaja?"
+options:
+  - { id: a, text: "Spread" }
+  - { id: b, text: "Partition" }
+  - { id: c, text: "Cluster" }
+  - { id: d, text: "Sin grupo de ubicación" }
+explanation:
+  correct: "Los grupos de ubicación de tipo cluster agrupan las instancias muy cerca dentro de una zona de disponibilidad."
+  wrong:
+    a: "Separa las instancias en hardware distinto."
+    b: "Agrupa por particiones para sistemas distribuidos grandes."
+    d: "No garantiza ninguna latencia."

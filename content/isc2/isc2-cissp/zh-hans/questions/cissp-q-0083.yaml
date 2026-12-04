@@ -1,0 +1,16 @@
+id: cissp-q-0083
+exam: isc2-cissp
+lang: zh-hans
+scenario: "客户希望获得证据，证明服务提供商的安全控制措施在过去一年中确实有效运行，而不仅仅是设计合理。"
+question: "哪种报告最合适？"
+options:
+  - { id: a, text: "SOC 2 Type II" }
+  - { id: b, text: "SOC 2 Type I" }
+  - { id: c, text: "SOC 1 Type I" }
+  - { id: d, text: "仅有营销用途的 SOC 3 报告" }
+explanation:
+  correct: "Type II 报告用于测试某一期间内控制措施的运行有效性；SOC 2 涵盖安全准则。"
+  wrong:
+    b: "只反映某一时点的设计情况。"
+    c: "侧重财务报告，只反映某一时点。"
+    d: "这是摘要性报告，细节较少。"

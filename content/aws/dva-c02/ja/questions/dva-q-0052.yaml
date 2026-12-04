@@ -1,0 +1,16 @@
+id: dva-q-0052
+exam: dva-c02
+lang: ja
+scenario: "ステージ変数を使って prod ステージを prod エイリアスに向けたあと、API の呼び出しは「invalid permissions」というメッセージとともに 500 を返します。"
+question: "何が不足していますか。"
+options:
+  - { id: a, text: "エイリアスを削除して、作成し直す必要がある" }
+  - { id: b, text: "API Gateway にそのエイリアスの呼び出しを許可する、Lambda のリソースベースのアクセス許可" }
+  - { id: c, text: "Lambda 関数の新しいデプロイ" }
+  - { id: d, text: "Cognito のオーソライザー" }
+explanation:
+  correct: "エイリアスごとに apigateway.amazonaws.com への独自のアクセス許可が必要です。それがなければ、API Gateway は関数を呼び出せません。"
+  wrong:
+    a: "そのような操作は必要ありません。"
+    c: "コードは変わっていません。"
+    d: "オーソライザーは呼び出し元を扱うもので、呼び出しのアクセス許可ではありません。"

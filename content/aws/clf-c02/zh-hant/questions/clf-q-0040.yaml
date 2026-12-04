@@ -1,0 +1,16 @@
+id: clf-q-0040
+exam: clf-c02
+lang: zh-hant
+scenario: "一個 IT 團隊希望能在一個地方，為其各帳戶中的 EBS 磁碟區、RDS 資料庫與 EFS 檔案系統定義備份排程與保留期間。"
+question: "它應該使用哪一項服務？"
+options:
+  - { id: a, text: "S3 生命週期規則" }
+  - { id: b, text: "AWS Storage Gateway" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "AWS Config" }
+explanation:
+  correct: "AWS Backup 能集中並自動化跨多項 AWS 服務的備份，並提供備份計畫與保留規則。"
+  wrong:
+    a: "生命週期規則會移動或到期刪除 S3 物件；它們無法備份 EBS 或 RDS。"
+    b: "Storage Gateway 把地端系統連接到雲端儲存。"
+    d: "Config 記錄組態設定；它不會建立備份。"

@@ -1,0 +1,16 @@
+id: aplus-q-0052
+exam: aplus
+lang: de
+scenario: "Ein Multifunktionsgerät muss Dokumente in einen freigegebenen Ordner scannen."
+options:
+  - { id: a, text: "Ein Domänen-Admin-Konto" }
+  - { id: b, text: "Das persönliche Konto der Rezeptionistin" }
+  - { id: c, text: "Eine anonyme Gasteinrichtung" }
+  - { id: d, text: "Ein dediziertes Dienstkonto mit Schreibzugriff nur auf diesen Ordner" }
+question: "Welches Konto sollte es verwenden?"
+explanation:
+  correct: "Das Prinzip der geringsten Privilegien begrenzt den Schaden, falls der Drucker kompromittiert wird."
+  wrong:
+    a: "Zu viele Berechtigungen."
+    b: "Funktioniert nicht mehr, wenn das Passwort geändert wird."
+    c: "Keine Kontrolle."

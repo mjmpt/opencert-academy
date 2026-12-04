@@ -1,0 +1,16 @@
+id: cc-q-0054
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名攻击者篡改了存储在共享文件夹中发票上的收款账号。"
+question: "哪项安全目标遭到破坏？"
+options:
+  - { id: a, text: "机密性" }
+  - { id: b, text: "完整性" }
+  - { id: c, text: "可用性" }
+  - { id: d, text: "隐私" }
+explanation:
+  correct: "未经授权的修改破坏了数据的完整性。"
+  wrong:
+    a: "没有任何信息被泄露。"
+    c: "文件本身仍然可以使用。"
+    d: "这不涉及个人数据处理问题。"

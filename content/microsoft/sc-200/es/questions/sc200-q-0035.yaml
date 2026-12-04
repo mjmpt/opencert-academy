@@ -1,0 +1,16 @@
+id: sc200-q-0035
+exam: sc-200
+lang: es
+scenario: "Un incidente muestra, a lo largo de varias horas, un correo de phishing, un proceso malicioso en un portátil, una solicitud Kerberos sospechosa y una nueva regla de reenvío en un buzón."
+question: "¿Cómo debe abordarlo el analista?"
+options:
+  - { id: a, text: "Cerrar cada alerta por separado" }
+  - { id: b, text: "Investigar solo el portátil" }
+  - { id: c, text: "Tratarlo como un ataque de varias etapas: construir la cronología entre correo, endpoint, identidad y buzón, delimitar todas las entidades y después contener" }
+  - { id: d, text: "Esperar a más alertas" }
+explanation:
+  correct: "Defender XDR correlaciona las alertas de varios dominios en un único incidente; el analista sigue la cadena de eliminación y contiene todas las entidades afectadas."
+  wrong:
+    a: "Se pierde la historia del ataque."
+    b: "Se pasan por alto los pasos de identidad y de correo."
+    d: "Permite que el atacante siga avanzando."

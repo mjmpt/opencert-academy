@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: ko
+scenario: "두 VNet의 VM은 공용 DNS 없이 db01.corp.internal 같은 이름을 확인해야 합니다."
+question: "무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "Azure DNS의 공용 DNS 영역" }
+  - { id: b, text: "두 VNet에 모두 연결된 Azure 프라이빗 DNS 영역" }
+  - { id: c, text: "각 VM의 공용 IP" }
+  - { id: d, text: "서비스 엔드포인트" }
+explanation:
+  correct: "프라이빗 DNS 영역은 연결된 VNet 안에서 이름을 확인하며, 자동 등록으로 VM 레코드를 추가할 수 있습니다."
+  wrong:
+    a: "인터넷에 공개됩니다."
+    c: "프라이빗 이름 확인과 관련이 없습니다."
+    d: "PaaS 액세스를 위한 기능입니다."

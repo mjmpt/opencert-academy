@@ -1,0 +1,16 @@
+id: cissp-q-0077
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo quiere saber si una vulnerabilidad conocida puede realmente usarse para llegar a los datos de clientes."
+question: "¿Qué prueba responde a esto?"
+options:
+  - { id: a, text: "Escaneo de vulnerabilidades" }
+  - { id: b, text: "Prueba de penetración" }
+  - { id: c, text: "Revisión de registros" }
+  - { id: d, text: "Análisis de cobertura de código" }
+explanation:
+  correct: "La prueba de penetración explota las debilidades para demostrar el impacto real."
+  wrong:
+    a: "Identifica, pero no explota."
+    c: "Muestra eventos pasados."
+    d: "Mide el alcance de las pruebas."

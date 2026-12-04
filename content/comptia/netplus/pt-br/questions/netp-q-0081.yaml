@@ -1,0 +1,16 @@
+id: netp-q-0081
+exam: netplus
+lang: pt-br
+scenario: "Um login exige uma senha e um código de um aplicativo autenticador."
+question: "Quais fatores são usados?"
+options:
+  - { id: a, text: "Duas coisas que você sabe" }
+  - { id: b, text: "Algo que você é e algo que você sabe" }
+  - { id: c, text: "Algo que você sabe e algo que você tem" }
+  - { id: d, text: "Somente um fator" }
+explanation:
+  correct: "A senha é algo que você sabe; o aplicativo no celular comprova a posse do dispositivo."
+  wrong:
+    a: "O código do aplicativo é algo que você tem."
+    b: "Não há biometria aqui."
+    d: "São usados dois fatores diferentes."

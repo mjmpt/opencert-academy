@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: it
+scenario: "Un team vuole il numero di pratica, il numero di polizza e l'importo totale da moduli di richiesta di risarcimento scansionati, con impaginazioni diverse di più partner."
+question: "Che cosa va definito in Content Understanding?"
+options:
+  - { id: a, text: "Una voce di sintesi vocale" }
+  - { id: b, text: "Una distribuzione con una temperatura più alta" }
+  - { id: c, text: "Un indice di embedding" }
+  - { id: d, text: "Un analizzatore con uno schema che elenchi i campi e le loro descrizioni" }
+explanation:
+  correct: "Gli analizzatori di Content Understanding usano schemi di campi con nome, tipo e descrizione per estrarre dati strutturati."
+  wrong:
+    a: "Non pertinente."
+    b: "Non è un'impostazione di estrazione."
+    c: "Serve per la ricerca."

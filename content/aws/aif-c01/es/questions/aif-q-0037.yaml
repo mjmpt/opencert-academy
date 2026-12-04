@@ -1,0 +1,16 @@
+id: aif-q-0037
+exam: aif-c01
+lang: es
+scenario: "Una empresa entrena desde cero su propio modelo de fraude con datos de transacciones."
+question: "En la Generative AI Security Scoping Matrix, ¿dónde se ubica esto y qué significa para la empresa?"
+options:
+  - { id: a, text: "Alcance 1, aplicación de consumo; el proveedor se encarga de la mayor parte de la seguridad" }
+  - { id: b, text: "Alcance 5, modelos autoentrenados; la empresa lleva la mayor responsabilidad de seguridad y gobernanza" }
+  - { id: c, text: "Alcance 3, modelos preentrenados; la responsabilidad se reparte por igual" }
+  - { id: d, text: "La matriz no se aplica al entrenamiento" }
+explanation:
+  correct: "La matriz va de las aplicaciones de consumo (alcance 1) a los modelos autoentrenados (alcance 5); la responsabilidad del cliente crece con el alcance."
+  wrong:
+    a: "Ese alcance es usar un servicio público de GenAI."
+    c: "El alcance 3 se basa en un modelo existente."
+    d: "La matriz cubre los modelos autoentrenados."

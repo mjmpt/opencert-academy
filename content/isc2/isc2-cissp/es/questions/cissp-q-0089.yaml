@@ -1,0 +1,16 @@
+id: cissp-q-0089
+exam: isc2-cissp
+lang: es
+scenario: "Treinta servidores web que deberían ser idénticos tienen ajustes de TLS diferentes."
+question: "¿Qué lo prevendría MÁS eficazmente?"
+options:
+  - { id: a, text: "Comprobaciones manuales una vez al año" }
+  - { id: b, text: "Gestión de configuración automatizada que aplique y haga cumplir una línea base" }
+  - { id: c, text: "Dejar que cada administrador elija los ajustes" }
+  - { id: d, text: "Desactivar TLS" }
+explanation:
+  correct: "La gestión de configuración automatizada construye a partir de una línea base y detecta y corrige la deriva."
+  wrong:
+    a: "Es lenta y propensa a errores."
+    c: "Causa la deriva."
+    d: "Elimina la protección."

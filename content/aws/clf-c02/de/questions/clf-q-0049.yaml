@@ -1,0 +1,16 @@
+id: clf-q-0049
+exam: clf-c02
+lang: de
+scenario: "Ein Projektmanager möchte eine E-Mail erhalten, sobald die prognostizierten Monatsausgaben des Projekts 80 Prozent des Budgets überschreiten."
+question: "Welcher Service sendet diese Benachrichtigung?"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost and Usage Report" }
+  - { id: c, text: "AWS Trusted Advisor" }
+  - { id: d, text: "AWS Budgets" }
+explanation:
+  correct: "AWS Budgets sendet Benachrichtigungen, wenn tatsächliche oder prognostizierte Kosten oder Nutzungen einen von Ihnen festgelegten Schwellenwert überschreiten."
+  wrong:
+    a: "Der Pricing Calculator schätzt Kosten vor der Bereitstellung; er überwacht keine laufenden Ausgaben."
+    b: "Der Cost and Usage Report liefert detaillierte Abrechnungsdaten in S3, sendet aber keine Warnmeldungen."
+    c: "Trusted Advisor liefert Empfehlungen, keine Budgetwarnungen."

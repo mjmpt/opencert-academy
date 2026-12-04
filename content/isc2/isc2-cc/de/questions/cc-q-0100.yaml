@@ -1,0 +1,16 @@
+id: cc-q-0100
+exam: isc2-cc
+lang: de
+scenario: "Ein Protokoll baut Verbindungen mit SYN, SYN-ACK und ACK auf und sendet verlorene Daten erneut."
+question: "Um welches Protokoll handelt es sich?"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "ICMP" }
+  - { id: c, text: "ARP" }
+  - { id: d, text: "TCP" }
+explanation:
+  correct: "TCP verwendet einen Drei-Wege-Handshake und gewährleistet eine zuverlässige Übertragung."
+  wrong:
+    a: "UDP ist verbindungslos."
+    b: "ICMP dient der Diagnose und Fehlerbehandlung."
+    c: "ARP dient der Adressauflösung."

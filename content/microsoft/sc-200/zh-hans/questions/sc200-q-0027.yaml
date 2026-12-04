@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: zh-hans
+scenario: "管理层询问 Sentinel 规则当前覆盖了哪些对手技术，以及缺口在哪里。"
+question: "分析人员应使用什么功能？"
+options:
+  - { id: a, text: "仅使用 SOC 优化成本视图" }
+  - { id: b, text: "Sentinel 中的 MITRE ATT&CK 覆盖范围视图" }
+  - { id: c, text: "Purview 审核" }
+  - { id: d, text: "仅使用工作簿库" }
+explanation:
+  correct: "Sentinel 中的 MITRE ATT&CK 页面可将活动和可用规则映射到战术与技术，并显示缺口。"
+  wrong:
+    a: "侧重于数据价值。"
+    c: "这是 Microsoft 365 活动搜索。"
+    d: "并非覆盖范围矩阵。"

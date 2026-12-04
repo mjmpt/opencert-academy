@@ -1,0 +1,16 @@
+id: dva-q-0036
+exam: dva-c02
+lang: ja
+scenario: "公開のWebサイトには、Application Load Balancer用のTLS証明書が必要で、それは自動的に更新される必要があります。"
+question: "どのサービスがこれを提供しますか。"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Certificate Manager" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "ACMは、ロードバランサーやCloudFrontなどの統合されたサービス向けに公開のTLS証明書を発行し、自動的に更新します。"
+  wrong:
+    a: "暗号化キーを管理するもので、TLS証明書は管理しません。"
+    c: "シークレットを保存するもので、公開の証明書は発行しません。"
+    d: "アイデンティティのサービスです。"

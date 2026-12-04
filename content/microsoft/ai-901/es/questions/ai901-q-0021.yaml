@@ -1,0 +1,16 @@
+id: ai901-q-0021
+exam: ai-901
+lang: es
+scenario: "Un equipo crea la aplicación cliente de su agente y quiere evitar guardar claves de API en ella."
+question: "¿Cuál es el enfoque de autenticación recomendado?"
+options:
+  - { id: a, text: "Escribir la clave en el código fuente" }
+  - { id: b, text: "Autenticación con Microsoft Entra ID y control de acceso basado en roles" }
+  - { id: c, text: "Compartir una clave en un repositorio público" }
+  - { id: d, text: "Desactivar la autenticación" }
+explanation:
+  correct: "La autenticación con Entra ID y RBAC evita claves de larga duración y vincula el acceso a identidades."
+  wrong:
+    a: "Inseguro."
+    c: "Inseguro."
+    d: "Inaceptable."

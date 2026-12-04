@@ -1,0 +1,31 @@
+id: ccsp-q-0084
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A chatbot fine-tuned on old support tickets sometimes repeats a customer's home address in answers to other users."
+question: "What is the best preventive control?"
+options:
+  - { id: a, text: "Remove or pseudonymize personal data before training and filter outputs for sensitive data" }
+  - { id: b, text: "Raise the model temperature" }
+  - { id: c, text: "Add more tickets to training" }
+  - { id: d, text: "Restrict the chatbot to business hours" }
+answer: [a]
+explanation:
+  correct: "Data minimization before training and output filtering address sensitive information disclosure."
+  wrong:
+    b: "Changes randomness, not data exposure."
+    c: "Adds more personal data."
+    d: "Exposure continues during those hours."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-24
+    expect: ["llm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

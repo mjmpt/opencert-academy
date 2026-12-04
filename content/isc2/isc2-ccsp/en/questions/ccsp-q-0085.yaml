@@ -1,0 +1,31 @@
+id: ccsp-q-0085
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff paste contract text into a third-party AI assistant. Legal worries the provider keeps prompts and uses them to train future models."
+question: "What should the organization do first?"
+options:
+  - { id: a, text: "Ban all AI tools without review" }
+  - { id: b, text: "Trust the provider's marketing page" }
+  - { id: c, text: "Encrypt the prompts before sending" }
+  - { id: d, text: "Use an approved offering whose contract and settings exclude training on customer data and limit retention" }
+answer: [d]
+explanation:
+  correct: "Contract terms and configuration define how a provider may store and use prompt data."
+  wrong:
+    a: "Loses value and drives shadow use."
+    b: "Not a binding commitment."
+    c: "The service cannot process encrypted text."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "NIST AI RMF"
+    checked: 2026-11-24
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

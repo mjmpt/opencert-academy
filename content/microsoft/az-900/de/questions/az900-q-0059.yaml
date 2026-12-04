@@ -1,0 +1,23 @@
+id: az900-q-0059
+exam: az-900
+lang: de
+scenario: >
+  Ein Ingenieur erstellt ein Speicherkonto im Azure-Portal, ein anderer mit Azure PowerShell
+  und ein dritter mit einer Bicep-Datei. Alle drei Anforderungen werden gegen dieselben RBAC-Berechtigungen
+  und Azure Policy-Regeln geprüft.
+question: >
+  Welcher Azure-Dienst empfängt und verarbeitet alle drei Anforderungen?
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Resource Manager ist die Bereitstellungs- und Verwaltungsschicht für Azure. Das Portal,
+    PowerShell, die CLI, REST-APIs und Vorlagen senden alle ihre Anforderungen dorthin, sodass Ergebnisse
+    und Zugriffskontrollen unabhängig vom verwendeten Tool konsistent sind.
+  wrong:
+    b: Azure Monitor sammelt Metriken und Protokolle. Es verarbeitet keine Bereitstellungsanforderungen.
+    c: Domain Services bietet verwaltete Domänenfunktionen, keine Ressourcenbereitstellung.
+    d: Service Health berichtet über Azure-Vorfälle. Es verarbeitet keine Anforderungen.

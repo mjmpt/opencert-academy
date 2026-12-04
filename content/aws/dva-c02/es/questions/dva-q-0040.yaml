@@ -1,0 +1,16 @@
+id: dva-q-0040
+exam: dva-c02
+lang: es
+scenario: "Una función de Lambda llama a GetSecretValue en cada invocación, y el equipo observa más latencia y más coste."
+question: "¿Qué deben hacer?"
+options:
+  - { id: a, text: "Poner el valor del secreto en una variable de entorno" }
+  - { id: b, text: "Guardar el secreto en caché con la extensión de Lambda AWS Parameters and Secrets o con una caché del SDK" }
+  - { id: c, text: "Aumentar la memoria" }
+  - { id: d, text: "Usar un intervalo de rotación más largo" }
+explanation:
+  correct: "La extensión de Lambda o las bibliotecas de caché del SDK mantienen el secreto en memoria y lo renuevan, así que la mayoría de las invocaciones no hacen ninguna llamada a la API."
+  wrong:
+    a: "Expone el secreto en la configuración."
+    c: "No elimina la llamada a la API."
+    d: "No cambia las llamadas por invocación."

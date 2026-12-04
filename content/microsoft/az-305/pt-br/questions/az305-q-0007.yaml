@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: pt-br
+scenario: "Uma aplicação em VMs do Azure precisa ler segredos do Key Vault sem armazenar nenhuma credencial."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Um segredo de entidade de serviço em uma configuração do aplicativo" }
+  - { id: b, text: "Uma assinatura de acesso compartilhado (SAS)" }
+  - { id: c, text: "Uma identidade gerenciada com uma função RBAC no cofre" }
+  - { id: d, text: "A conta do administrador" }
+explanation:
+  correct: "As identidades gerenciadas dão aos recursos do Azure uma identidade no Entra ID, sem credenciais para armazenar; conceda a elas funções como Key Vault Secrets User."
+  wrong:
+    a: "É uma credencial armazenada."
+    b: "Não é usada para o Key Vault."
+    d: "Nunca use contas pessoais para aplicações."

@@ -1,0 +1,16 @@
+id: dva-q-0069
+exam: dva-c02
+lang: zh-hans
+scenario: "Lambda 代理集成返回 502 Bad Gateway。日志显示该函数无错误地完成并返回了一个纯字符串。"
+question: "原因是什么？"
+options:
+  - { id: a, text: "函数的响应不是带有 statusCode、headers 和 body 的代理格式" }
+  - { id: b, text: "函数超时" }
+  - { id: c, text: "节流（throttling）" }
+  - { id: d, text: "缺少调用权限" }
+explanation:
+  correct: "使用代理集成时，API Gateway 期望得到一个包含 statusCode 和 body 的 JSON 对象；任何其他格式都会返回 502。"
+  wrong:
+    b: "日志显示它已完成。"
+    c: "会返回 429。"
+    d: "通常会返回带有无效权限消息的 500。"

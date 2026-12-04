@@ -1,0 +1,31 @@
+id: sp8-q-0059
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A marketing agency processes customer data only on the instructions of a retailer, which decides the purposes of processing."
+question: "What are the retailer and the agency?"
+options:
+  - { id: a, text: "Processor and controller" }
+  - { id: b, text: "Custodian and steward" }
+  - { id: c, text: "Owner and subprocessor" }
+  - { id: d, text: "Controller and processor" }
+answer: [d]
+explanation:
+  correct: "The controller decides why and how data is processed; the processor acts on the controller's instructions."
+  wrong:
+    a: "The roles are reversed."
+    b: "These are internal data roles."
+    c: "The agency is not a subprocessor here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of PII (NIST)"
+    checked: 2026-11-22
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pca-q-0029
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global web app needs one IP worldwide, edge TLS, CDN caching and WAF protection."
+question: "Which load balancer fits?"
+options:
+  - { id: a, text: "Internal passthrough Network Load Balancer" }
+  - { id: b, text: "Regional internal Application Load Balancer" }
+  - { id: c, text: "External passthrough Network Load Balancer" }
+  - { id: d, text: "Global external Application Load Balancer with Cloud CDN and Cloud Armor" }
+answer: [d]
+explanation:
+  correct: "The global external Application Load Balancer provides anycast IP, edge TLS, CDN and Cloud Armor."
+  wrong:
+    a: "Internal layer 4."
+    b: "Internal only."
+    c: "Layer 4, no CDN or URL routing."
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview"
+    checked: 2026-11-24
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

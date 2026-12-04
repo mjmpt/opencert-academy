@@ -1,0 +1,16 @@
+id: cissp-q-0049
+exam: isc2-cissp
+lang: de
+scenario: "Angreifer nutzen vorberechnete Hash-Tabellen, um eine gestohlene Passwortdatenbank schnell zu knacken."
+question: "Was hätte dies verhindert?"
+options:
+  - { id: a, text: "Eindeutige Salts pro Passwort mit einer langsamen Hash-Funktion" }
+  - { id: b, text: "Verschlüsselung der Datenbank mit demselben Schlüssel für alle Zeilen" }
+  - { id: c, text: "Längere Benutzernamen" }
+  - { id: d, text: "Speicherung der Passwörter im Klartext" }
+explanation:
+  correct: "Salts machen vorberechnete Tabellen unbrauchbar, und langsame Funktionen erhöhen den Aufwand beim Erraten."
+  wrong:
+    b: "Hashes bleiben weiterhin das Ziel."
+    c: "Nicht relevant."
+    d: "Schlechter."

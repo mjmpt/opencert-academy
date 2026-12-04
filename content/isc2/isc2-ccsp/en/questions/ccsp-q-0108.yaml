@@ -1,0 +1,31 @@
+id: ccsp-q-0108
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Code builds SQL statements by joining user input into strings."
+question: "Which secure coding fix is best?"
+options:
+  - { id: a, text: "Hide error messages only" }
+  - { id: b, text: "Use parameterized queries" }
+  - { id: c, text: "Put the database behind a CDN" }
+  - { id: d, text: "Encrypt the database" }
+answer: [b]
+explanation:
+  correct: "Parameterized queries keep data separate from code, which prevents SQL injection."
+  wrong:
+    a: "The flaw remains."
+    c: "Unrelated."
+    d: "Does not stop injection."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10"
+    checked: 2026-11-24
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

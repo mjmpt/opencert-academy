@@ -1,0 +1,31 @@
+id: az104-q-0018
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "New block blobs in one storage account must be copied automatically to a container in another account in a different region."
+question: "What should be configured, and what is required?"
+options:
+  - { id: a, text: "AzCopy scheduled every minute" }
+  - { id: b, text: "GRS" }
+  - { id: c, text: "Object replication, with blob versioning on both accounts and change feed on the source" }
+  - { id: d, text: "Storage Explorer sync" }
+answer: [c]
+explanation:
+  correct: "Object replication asynchronously copies block blobs between accounts and needs versioning and change feed."
+  wrong:
+    a: "Manual tooling, not managed replication."
+    b: "Replicates the whole account to the paired region, not to a chosen account."
+    d: "Not an automatic replication feature."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview
+    title: "Object replication for block blobs (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["object replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

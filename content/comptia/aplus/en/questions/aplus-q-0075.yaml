@@ -1,0 +1,31 @@
+id: aplus-q-0075
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A 4K monitor runs at 1920 x 1080 and looks blurry. The adapter is HDMI 1.4."
+question: "What fixes it?"
+options:
+  - { id: a, text: "Lower the brightness" }
+  - { id: b, text: "Use a cable and port that support 4K at 60 Hz, then set native resolution" }
+  - { id: c, text: "Turn on night light" }
+  - { id: d, text: "Replace the monitor" }
+answer: [b]
+explanation:
+  correct: "Displays look best at native resolution with a link that supports it."
+  wrong:
+    a: "Unrelated."
+    c: "Changes colors only."
+    d: "It works at native resolution with the right link."
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-or-blue-screen-error-troubleshooting
+    title: "Advanced troubleshooting for stop or blue screen errors (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["stop error"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

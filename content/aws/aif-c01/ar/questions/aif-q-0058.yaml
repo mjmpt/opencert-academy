@@ -1,0 +1,17 @@
+id: aif-q-0058
+exam: aif-c01
+lang: ar
+scenario: "يحتاج الفريق إلى بحث المتجهات لتطبيق RAG ويحتاج أيضاً إلى الإجابة على أسئلة العلاقات مثل الأجزاء التي تشترك في مورد مع مكون معطل."
+question: "ما هي خدمة AWS المصممة لبيانات الرسم البياني مع بحث المتجهات؟"
+options:
+  - { id: a, text: "Amazon S3 Glacier" }
+  - { id: b, text: "Amazon Polly" }
+  - { id: c, text: "Amazon Neptune Analytics" }
+  - { id: d, text: "AWS Config" }
+answer: [c]
+explanation:
+  correct: "Neptune Analytics هو محرك تحليلات للرسوم البيانية يدعم فهرس البحث المتجه، ويمكن لقواعد بيانات المعرفة في Bedrock استخدامه لـ GraphRAG."
+  wrong:
+    a: "Glacier هو تخزين أرشيفي بدون بحث متجه."
+    b: "Polly مخصص لتحويل النص إلى كلام."
+    d: "يسجل Config تكوينات الموارد."

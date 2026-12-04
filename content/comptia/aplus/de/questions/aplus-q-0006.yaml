@@ -1,0 +1,17 @@
+id: aplus-q-0006
+exam: aplus
+lang: de
+scenario: "Ein Außendienstteam benötigt Touchscreens, die mit dicken Arbeitshandschuhen bedienbar sind."
+question: "Welche Touch-Technologie ist hierfür geeignet?"
+options:
+  - { id: a, text: "Kapazitiv" }
+  - { id: b, text: "Infrarotkamera" }
+  - { id: c, text: "Umgebungslichtsensor" }
+  - { id: d, text: "Resistiv" }
+answer: [d]
+explanation:
+  correct: "Resistive Bildschirme reagieren auf Druck von beliebigen Gegenständen."
+  wrong:
+    a: "Benötigt leitfähigen Kontakt."
+    b: "Wird für die Gesichtserkennung genutzt."
+    c: "Regelt die Helligkeit."

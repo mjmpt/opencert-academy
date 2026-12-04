@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: ja
+scenario: "クラウド導入計画の策定中に、ある企業は運用担当者にクラウドのスキルが不足していることや、職務内容が変化することを懸念しています。"
+question: "この懸念事項を扱うAWS Cloud Adoption Framework (AWS CAF) のパースペクティブはどれですか。"
+options:
+  - { id: a, text: "ガバナンス (Governance)" }
+  - { id: b, text: "人材 (People)" }
+  - { id: c, text: "プラットフォーム (Platform)" }
+  - { id: d, text: "運用 (Operations)" }
+explanation:
+  correct: "人材 (People) パースペクティブは、トレーニング、新しい役割、組織変更、企業文化を扱います。"
+  wrong:
+    a: "ガバナンス (Governance) は、ポートフォリオ、予算、リスク、コンプライアンスを扱います。"
+    c: "プラットフォーム (Platform) は、ランディングゾーンやネットワークなどの技術基盤を扱います。"
+    d: "運用 (Operations) は、サービスの運用とサポート方法を扱っており、スタッフのスキルや役割ではありません。"

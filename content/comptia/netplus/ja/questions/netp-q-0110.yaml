@@ -1,0 +1,16 @@
+id: netp-q-0110
+exam: netplus
+lang: ja
+scenario: "技術者は、リモートサーバーまでの経路上の各ホップと、どこで通信が途絶えているかを確認する必要があります。"
+question: "Windows でこの目的に適しているコマンドはどれですか。"
+options:
+  - { id: a, text: "ipconfig" }
+  - { id: b, text: "arp -a" }
+  - { id: c, text: "tracert" }
+  - { id: d, text: "hostname" }
+explanation:
+  correct: "tracert は、経路上の各ルーターホップを一覧表示します。"
+  wrong:
+    a: "ローカルの設定を表示します。"
+    b: "ローカルの IP と MAC の対応表を表示します。"
+    d: "コンピューター名を表示します。"

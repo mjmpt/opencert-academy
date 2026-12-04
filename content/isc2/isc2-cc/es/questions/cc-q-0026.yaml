@@ -1,0 +1,16 @@
+id: cc-q-0026
+exam: isc2-cc
+lang: es
+scenario: "Un empleado es despedido por mala conducta a las 10 a. m."
+question: "¿Cuándo debe deshabilitarse el acceso del empleado?"
+options:
+  - { id: a, text: "De inmediato, durante la reunión de despido o antes de ella" }
+  - { id: b, text: "Al final de la jornada laboral" }
+  - { id: c, text: "Después de respaldar los datos de la cuenta" }
+  - { id: d, text: "Cuando se ejecute la siguiente revisión de accesos" }
+explanation:
+  correct: "En los despidos no voluntarios, el acceso debe retirarse en el momento del despido para evitar daños. Deshabilitar (no borrar) conserva los datos y los registros disponibles."
+  wrong:
+    b: "Una persona despedida puede actuar con enojo antes de esa hora."
+    c: "Primero se deshabilita; los datos pueden conservarse con la cuenta deshabilitada."
+    d: "Las revisiones son periódicas y llegan demasiado tarde."

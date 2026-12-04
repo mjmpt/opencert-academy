@@ -1,0 +1,31 @@
+id: cissp-q-0046
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A utility's PLCs use protocols without authentication and cannot be patched quickly."
+question: "What is the BEST protection?"
+options:
+  - { id: a, text: "Install antivirus on the PLCs" }
+  - { id: b, text: "Connect them directly to the internet for monitoring" }
+  - { id: c, text: "Segment the OT network with strict boundaries and monitor it" }
+  - { id: d, text: "Replace them all next week" }
+answer: [c]
+explanation:
+  correct: "Isolation and monitoring are the core OT controls when devices cannot be hardened (NIST SP 800-82 Rev. 3)."
+  wrong:
+    a: "Usually not supported."
+    b: "Raises exposure."
+    d: "Usually impossible; safety and uptime matter."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    title: "SP 800-82 Rev. 3, Guide to OT Security (NIST)"
+    checked: 2026-11-23
+    expect: ["operational technology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

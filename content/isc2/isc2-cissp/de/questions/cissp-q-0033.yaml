@@ -1,0 +1,16 @@
+id: cissp-q-0033
+exam: isc2-cissp
+lang: de
+scenario: "Ein älteres Steuerungssystem läuft auf einem nicht mehr unterstützten Betriebssystem und kann 18 Monate lang nicht ersetzt werden."
+question: "Welches Vorgehen ist in der Zwischenzeit AM BESTEN?"
+options:
+  - { id: a, text: "Isolieren, kompensierende Kontrollen und Überwachung hinzufügen sowie die Risikoakzeptanz durch den Eigentümer dokumentieren" }
+  - { id: b, text: "Es im Büronetzwerk belassen und hoffen" }
+  - { id: c, text: "Alle Protokollierung entfernen, um Ressourcen zu sparen" }
+  - { id: d, text: "Für den Herstellersupport mit dem Internet verbinden" }
+explanation:
+  correct: "Nicht unterstützte Systeme erfordern Isolation und kompensierende Kontrollen sowie eine formale, zeitlich befristete Risikoakzeptanz."
+  wrong:
+    b: "Setzt es Angriffen aus."
+    c: "Verringert die Erkennungsfähigkeit."
+    d: "Erhöht die Risikoexposition."

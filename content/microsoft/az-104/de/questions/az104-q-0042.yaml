@@ -1,0 +1,16 @@
+id: az104-q-0042
+exam: az-104
+lang: de
+scenario: "Eine App muss eine Azure SQL-Datenbank über eine private IP in ihrem VNet erreichen, und der öffentliche Endpunkt der Datenbank muss deaktiviert werden."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Ein Dienstendpunkt" }
+  - { id: b, text: "VNet-Peering" }
+  - { id: c, text: "Ein privater Endpunkt mit einer privaten DNS-Zone" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Private Endpunkte geben dem Dienst eine private IP im VNet; privates DNS sorgt dafür, dass der Name in diese IP aufgelöst wird."
+  wrong:
+    a: "Der Datenverkehr nutzt das Backbone, aber der Dienst behält einen öffentlichen Endpunkt."
+    b: "Verbindet VNets, keine PaaS-Dienste."
+    d: "Remote-VM-Zugriff."

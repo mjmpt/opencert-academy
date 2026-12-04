@@ -1,0 +1,31 @@
+id: ccna-q-0063
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A log line reads %LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to down."
+question: "What is the severity level?"
+options:
+  - { id: a, text: "3, Error" }
+  - { id: b, text: "5, Notice" }
+  - { id: c, text: "0, Emergency" }
+  - { id: d, text: "7, Debug" }
+answer: [a]
+explanation:
+  correct: "The number between the facility and mnemonic is the severity: 3 means Error."
+  wrong:
+    b: "5 is the severity of LINEPROTO messages."
+    c: "The number in the message is 3."
+    d: "The number in the message is 3."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-22
+    expect: ["Emergency", "Debug"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

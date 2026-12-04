@@ -1,0 +1,16 @@
+id: ccsp-q-0074
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一份受 IRM 保护的工程图纸被发送给了供应商。合同已于上周结束。"
+question: "哪项 IRM 功能使公司能够阻止该供应商打开该文件？"
+options:
+  - { id: a, text: "水印" }
+  - { id: b, text: "公司文件服务器上的存储加密" }
+  - { id: c, text: "集中撤销使用权限" }
+  - { id: d, text: "从已发送文件夹中删除该邮件" }
+explanation:
+  correct: "IRM 会通过策略服务器核验权限，因此所有者可以撤销存储在任何位置的副本的访问权限。"
+  wrong:
+    a: "仅用于标识文件归属，无法阻止访问。"
+    b: "文件副本已经在供应商手中。"
+    d: "供应商手中仍然保有该文件。"

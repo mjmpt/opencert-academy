@@ -1,0 +1,16 @@
+id: netp-q-0031
+exam: netplus
+lang: es
+scenario: "Una PC muestra la dirección 169.254.12.5."
+question: "¿Qué indica esto?"
+options:
+  - { id: a, text: "Una dirección pública del ISP" }
+  - { id: b, text: "Una dirección estática configurada por un administrador" }
+  - { id: c, text: "Una dirección de loopback" }
+  - { id: d, text: "Una dirección de enlace local (APIPA) porque DHCP no respondió" }
+explanation:
+  correct: "Los hosts se asignan a sí mismos direcciones de 169.254.0.0/16 cuando ningún servidor DHCP responde."
+  wrong:
+    a: "No es un rango público."
+    b: "Es posible, pero inusual; ese rango está reservado."
+    c: "El loopback es 127.0.0.0/8."

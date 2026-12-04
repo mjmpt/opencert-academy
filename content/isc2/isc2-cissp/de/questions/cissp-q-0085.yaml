@@ -1,0 +1,16 @@
+id: cissp-q-0085
+exam: isc2-cissp
+lang: de
+scenario: "Ein Ermittler muss Beweise auf einem laufenden Server sichern, bei dem der Verdacht auf eine speicherresidente Backdoor besteht."
+question: "Was sollte ZUERST gesichert werden?"
+options:
+  - { id: a, text: "Das Abbild der Festplatte" }
+  - { id: b, text: "Inhalte des Arbeitsspeichers" }
+  - { id: c, text: "Archivierte Backups" }
+  - { id: d, text: "Gedruckte Berichte" }
+explanation:
+  correct: "Folgen Sie der Reihenfolge der Flüchtigkeit: Arbeitsspeicher und Netzwerkzustand vor der Festplatte."
+  wrong:
+    a: "Weniger flüchtig."
+    c: "Am wenigsten flüchtig."
+    d: "Nicht flüchtig."

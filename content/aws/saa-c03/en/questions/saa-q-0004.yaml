@@ -1,0 +1,31 @@
+id: saa-q-0004
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A user's identity-based policy allows s3:GetObject on a bucket. The bucket policy contains an explicit deny for that user."
+question: "What is the result of a GetObject request?"
+options:
+  - { id: a, text: "Allowed, because identity policies take priority" }
+  - { id: b, text: "Allowed, because the request is in the same account" }
+  - { id: c, text: "Depends on which policy was created last" }
+  - { id: d, text: "Denied, because an explicit deny always wins" }
+answer: [d]
+explanation:
+  correct: "In IAM policy evaluation, an explicit deny in any applicable policy overrides any allow."
+  wrong:
+    a: "No policy type overrides an explicit deny."
+    b: "Account does not override a deny."
+    c: "Order of creation does not matter."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "Policy evaluation logic (IAM)"
+    checked: 2026-11-22
+    expect: ["explicit deny"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

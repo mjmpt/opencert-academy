@@ -1,0 +1,31 @@
+id: pca-q-0049
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An insider with valid BigQuery read access copied a dataset to a personal project."
+question: "Which control prevents this?"
+options:
+  - { id: a, text: "VPC Service Controls service perimeter around the data projects" }
+  - { id: b, text: "More IAM roles" }
+  - { id: c, text: "Cloud NAT" }
+  - { id: d, text: "Uniform bucket-level access" }
+answer: [a]
+explanation:
+  correct: "Service perimeters block data movement to resources outside the perimeter, even with valid credentials."
+  wrong:
+    b: "The user already had valid access."
+    c: "Outbound VM traffic, not service-level copying."
+    d: "Applies to Cloud Storage access model only."
+sources:
+  - url: https://cloud.google.com/vpc-service-controls/docs/overview
+    title: "VPC Service Controls overview"
+    checked: 2026-11-24
+    expect: ["vpc service controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

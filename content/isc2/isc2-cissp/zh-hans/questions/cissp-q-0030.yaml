@@ -1,0 +1,16 @@
+id: cissp-q-0030
+exam: isc2-cissp
+lang: zh-hans
+scenario: "财务部门要求 IT 部门为一名新分析师授予薪资数据库的访问权限。"
+question: "应由谁批准该访问权限？"
+options:
+  - { id: a, text: "数据所有者，依据分析师的岗位和工作需要" }
+  - { id: b, text: "任何数据库管理员" }
+  - { id: c, text: "分析师本人" }
+  - { id: d, text: "数据库供应商" }
+explanation:
+  correct: "所有者批准对信息的访问，IT 部门负责实施。"
+  wrong:
+    b: "保管人负责实施，但无权决定。"
+    c: "自我批准会破坏控制机制。"
+    d: "这不是供应商的决定。"

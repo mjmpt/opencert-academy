@@ -1,0 +1,16 @@
+id: saa-q-0033
+exam: saa-c03
+lang: zh-hant
+scenario: "分屬多個帳戶的四十個 VPC 與兩個地端資料中心都需要彼此通訊，並需要集中式的路由控制。"
+question: "哪一種架構設計的擴展性最佳？"
+options:
+  - { id: a, text: "使用全網狀（Full mesh）VPC 對等互連" }
+  - { id: b, text: "所有 VPC 共用單一 NAT 閘道" }
+  - { id: c, text: "使用 AWS Transit Gateway 作為中樞（hub）" }
+  - { id: d, text: "在每個 VPC 中配置網際網路閘道" }
+explanation:
+  correct: "Transit Gateway 透過單一中樞與路由表連接眾多 VPC 與地端網路。"
+  wrong:
+    a: "需要建立數百條對等連線，且不支援可遞移路由（transitive routing）。"
+    b: "NAT 用於對外網際網路存取。"
+    d: "流量將會經過網際網路傳輸。"

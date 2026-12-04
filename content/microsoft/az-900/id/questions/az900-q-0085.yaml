@@ -1,0 +1,16 @@
+id: az900-q-0085
+exam: az-900
+lang: id
+scenario: "Sebuah tim menggunakan Azure SQL Database."
+question: "Tugas mana yang tetap berada di tangan tim?"
+options:
+  - { id: a, text: "Menginstal pembaruan mesin database" }
+  - { id: b, text: "Mengganti disk yang gagal" }
+  - { id: c, text: "Menambal OS server" }
+  - { id: d, text: "Merancang skema dan mengontrol siapa yang dapat mengakses data" }
+explanation:
+  correct: "Dalam PaaS, pelanggan tetap memiliki data, akses, dan desain aplikasi."
+  wrong:
+    a: "Dikelola oleh Azure dalam PaaS."
+    b: "Tugas penyedia."
+    c: "Tugas penyedia."

@@ -1,0 +1,16 @@
+id: clf-q-0072
+exam: clf-c02
+lang: ja
+scenario: "ある開発チームがWebアプリケーションのコードをアップロードするだけで、AWSにインスタンス、ロードバランサー、スケーリングのプロビジョニングを任せつつ、それらのリソース自体も確認できるようにしたいと考えています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "AWS Elastic Beanstalk" }
+  - { id: c, text: "Amazon EKS" }
+  - { id: d, text: "AWS Batch" }
+explanation:
+  correct: "AWS Elastic Beanstalkは、アップロードされたコードに対してキャパシティ、ロードバランシング、スケーリングを含むプラットフォームをデプロイおよび管理します。"
+  wrong:
+    a: "AWS CloudTrailはAPIアクティビティを記録するサービスです。"
+    c: "Amazon EKSはKubernetesを実行するサービスであり、チームがクラスター上のワークロードを管理する必要があります。"
+    d: "AWS Batchはバッチコンピューティングジョブを実行するサービスです。"

@@ -1,0 +1,16 @@
+id: clf-q-0080
+exam: clf-c02
+lang: ja
+scenario: "ある企業が、電話ハードウェアを購入することなく、従量課金で利用できる音声およびチャット対応のクラウドコンタクトセンターを求めています。"
+question: "どのサービスが適していますか。"
+options:
+  - { id: a, text: "Amazon WorkSpaces" }
+  - { id: b, text: "AWS IoT Core" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "Amazon EventBridge" }
+explanation:
+  correct: "Amazon Connectは、従量課金制の音声およびチャット対応クラウドコンタクトセンターです。"
+  wrong:
+    a: "Amazon WorkSpacesは仮想デスクトップを提供するサービスです。"
+    b: "AWS IoT Coreはデバイスを接続するサービスです。"
+    d: "Amazon EventBridgeはイベントをルーティングするサービスです。"

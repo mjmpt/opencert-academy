@@ -1,0 +1,16 @@
+id: ccsp-q-0118
+exam: isc2-ccsp
+lang: de
+scenario: "Microservices in einem Cluster rufen sich gegenseitig über unverschlüsseltes HTTP auf. Ein Angreifer auf einem Knoten könnte den Dienstverkehr mitlesen."
+question: "Welcher Ansatz sichert den Verkehr zwischen Diensten ab?"
+options:
+  - { id: a, text: "Mutual TLS zwischen Diensten, beispielsweise über ein Service Mesh" }
+  - { id: b, text: "Längere Dienstnamen" }
+  - { id: c, text: "Ein externes CDN" }
+  - { id: d, text: "Abschalten der Protokollierung" }
+explanation:
+  correct: "Mutual TLS verschlüsselt den Datenverkehr und authentifiziert beide Dienste."
+  wrong:
+    b: "Nicht relevant."
+    c: "Für öffentliche Inhalte."
+    d: "Nicht relevant."

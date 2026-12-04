@@ -1,0 +1,31 @@
+id: clf-q-0062
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security lead wants a continuous record of whether every EBS volume is encrypted, with a history showing when a volume changed state."
+question: "Which service fits?"
+options:
+  - { id: a, text: "AWS CloudTrail" }
+  - { id: b, text: "Amazon CloudWatch" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Config" }
+answer: [d]
+explanation:
+  correct: "AWS Config records resource configuration history and evaluates resources against rules, such as requiring encrypted volumes."
+  wrong:
+    a: "CloudTrail records API calls, not the resulting configuration state and rule compliance."
+    b: "CloudWatch handles metrics, logs and alarms."
+    c: "Artifact provides AWS compliance reports."
+sources:
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What Is AWS Config? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["configuration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

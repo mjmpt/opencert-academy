@@ -1,0 +1,31 @@
+id: netp-q-0016
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Mail servers exchange email with each other across the internet."
+question: "Which protocol and default port do they use?"
+options:
+  - { id: a, text: "IMAP on 143" }
+  - { id: b, text: "POP3 on 110" }
+  - { id: c, text: "SMTP on 25" }
+  - { id: d, text: "HTTP on 80" }
+answer: [c]
+explanation:
+  correct: "SMTP on TCP 25 transfers mail between servers; submission from clients uses 587."
+  wrong:
+    a: "Client mailbox access."
+    b: "Client download."
+    d: "Web."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5321
+    title: "RFC 5321, Simple Mail Transfer Protocol"
+    checked: 2026-11-24
+    expect: ["smtp"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

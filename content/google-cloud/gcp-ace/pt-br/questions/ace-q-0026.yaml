@@ -1,0 +1,16 @@
+id: ace-q-0026
+exam: gcp-ace
+lang: pt-br
+scenario: "Pods em um cluster GKE Standard ficam pendentes porque nenhum nó tem espaço."
+question: "Qual recurso acrescenta nós automaticamente?"
+options:
+  - { id: a, text: "Horizontal pod autoscaler" }
+  - { id: b, text: "Cluster autoscaler no node pool" }
+  - { id: c, text: "Vertical Pod Autoscaler" }
+  - { id: d, text: "Cloud NAT" }
+explanation:
+  correct: "O cluster autoscaler acrescenta nós quando os pods não podem ser alocados e remove nós subutilizados."
+  wrong:
+    a: "Ele acrescenta pods, não nós."
+    c: "Ele muda as solicitações dos pods, não a quantidade de nós."
+    d: "Não tem relação."

@@ -1,0 +1,16 @@
+id: aif-q-0035
+exam: aif-c01
+lang: ja
+scenario: "あるAIエージェントは内部APIを通じて保険金請求のステータスを更新できます。セキュリティチームは、エージェントが対応するユーザーの範囲に限定された権限のみで動作し、監査可能な認証情報を使用するようにしたいと考えています。"
+question: "エージェントのID管理とツールへのアクセスに対処するAWS機能はどれですか。"
+options:
+  - { id: a, text: "Amazon Bedrock AgentCore Identity" }
+  - { id: b, text: "Amazon Translate" }
+  - { id: c, text: "SageMakerバッチ変換" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "AgentCore Identityは、エージェントのIDと認証情報、およびツールやサービスへのアクセスを管理します。"
+  wrong:
+    b: "Amazon Translateは言語翻訳サービスです。"
+    c: "SageMakerバッチ変換はオフライン推論を実行します。"
+    d: "AWS Artifactはコンプライアンスドキュメントを提供します。"

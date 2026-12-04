@@ -1,0 +1,16 @@
+id: cc-q-0125
+exam: isc2-cc
+lang: de
+scenario: "Vor Beginn eines Penetrationstests unterzeichnen Tester und Kunde ein Dokument, das die zu prüfenden Systeme, Termine und unzulässigen Aktionen festlegt."
+question: "Um welches Dokument handelt es sich?"
+options:
+  - { id: a, text: "Einen Business Continuity Plan" }
+  - { id: b, text: "Ein Risikoregister" }
+  - { id: c, text: "Eine Datenklassifizierungsrichtlinie" }
+  - { id: d, text: "Rules of Engagement mit schriftlicher Genehmigung" }
+explanation:
+  correct: "Rules of Engagement definieren den Prüfumfang und autorisieren den Test rechtsverbindlich."
+  wrong:
+    a: "Ein Business Continuity Plan regelt die Aufrechterhaltung und Wiederherstellung des Geschäftsbetriebs."
+    b: "Ein Risikoregister dient der Erfassung und Verfolgung von Risiken."
+    c: "Eine Datenklassifizierungsrichtlinie legt Schutzstufen für Daten fest."

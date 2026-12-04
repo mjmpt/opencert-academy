@@ -1,0 +1,16 @@
+id: az305-q-0026
+exam: az-305
+lang: zh-hans
+scenario: "每晚都需要将本地 SQL Server、SaaS CRM 和 CSV 文件中的数据复制并转换到数据湖中。"
+question: "哪项服务适合？"
+options:
+  - { id: a, text: "Azure Event Grid" }
+  - { id: b, text: "Azure Data Factory（或 Fabric 管道）" }
+  - { id: c, text: "Azure Service Bus" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Data Factory 管道可以按计划复制和转换数据，支持大量连接器，并可通过自承载集成运行时访问本地数据源。"
+  wrong:
+    a: "用于事件路由。"
+    c: "用于消息传递。"
+    d: "用于管理访问。"

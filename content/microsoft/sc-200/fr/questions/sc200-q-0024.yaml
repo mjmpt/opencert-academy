@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: fr
+scenario: "Une règle de détection personnalisée ne parvient pas à être enregistrée, car le résultat de la requête ne contient pas les colonnes requises."
+question: "Quelles colonnes une requête de détection personnalisée doit-elle généralement renvoyer ?"
+options:
+  - { id: a, text: "Uniquement Timestamp" }
+  - { id: b, text: "Uniquement AccountName" }
+  - { id: c, text: "N'importe quelles colonnes, tant que la requête s'exécute" }
+  - { id: d, text: "Timestamp et ReportId (ou des identifiants d'événement équivalents), ainsi qu'une colonne d'entité comme DeviceId" }
+explanation:
+  correct: "Les détections personnalisées ont besoin de colonnes qui identifient l'événement et les entités concernées, afin que les alertes et les actions puissent être créées."
+  wrong:
+    a: "Insuffisant pour identifier l'événement et l'entité."
+    b: "Il manque les identifiants d'événement."
+    c: "La règle exige des colonnes précises."

@@ -1,0 +1,31 @@
+id: netp-q-0026
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Branch offices connect only to the head office, and all traffic between branches passes through it."
+question: "Which topology is this?"
+options:
+  - { id: a, text: "Full mesh" }
+  - { id: b, text: "Point-to-point between all branches" }
+  - { id: c, text: "Hub and spoke" }
+  - { id: d, text: "Bus" }
+answer: [c]
+explanation:
+  correct: "In hub and spoke, spokes connect to a central hub."
+  wrong:
+    a: "Every site connects to every other."
+    b: "Same as full mesh."
+    d: "Shared medium."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/wide_area_network
+    title: "Wide area network (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["wide area network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

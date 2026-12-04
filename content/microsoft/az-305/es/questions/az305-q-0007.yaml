@@ -1,0 +1,16 @@
+id: az305-q-0007
+exam: az-305
+lang: es
+scenario: "Una aplicación en máquinas virtuales de Azure debe leer secretos de Key Vault sin almacenar ninguna credencial."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Un secreto de entidad de servicio en una configuración de la aplicación" }
+  - { id: b, text: "Una firma de acceso compartido" }
+  - { id: c, text: "Una identidad administrada con un rol de RBAC sobre el almacén" }
+  - { id: d, text: "La cuenta del administrador" }
+explanation:
+  correct: "Las identidades administradas dan a los recursos de Azure una identidad en Entra ID sin credenciales que almacenar; asígneles roles como Key Vault Secrets User."
+  wrong:
+    a: "Es una credencial almacenada."
+    b: "No se usa para Key Vault."
+    d: "Las aplicaciones nunca deben usar cuentas personales."

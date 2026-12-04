@@ -1,0 +1,41 @@
+id: az900-q-0001
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-1.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+
+scenario: >
+  A logistics company moves its route planning app to an Azure virtual machine.
+  A security scan flags a missing operating system update on that VM.
+question: >
+  Who is responsible for installing the update?
+options:
+  - { id: a, text: "Microsoft, because the VM runs in an Azure datacenter" }
+  - { id: b, text: "The company, because the guest operating system of an IaaS VM is the customer's job" }
+  - { id: c, text: "Microsoft, because Azure patches every VM automatically by default" }
+  - { id: d, text: "The hardware vendor that supplied the physical host" }
+answer: [b]
+explanation:
+  correct: >
+    A virtual machine is infrastructure as a service. In IaaS, Microsoft runs the
+    physical hosts, network and datacenter, and the customer manages the guest
+    operating system, including updates.
+  wrong:
+    a: Microsoft owns the physical layer, not the operating system inside an IaaS VM.
+    c: Azure offers update tools, but patching the guest OS of a VM stays the customer's responsibility.
+    d: Customers have no relationship with hardware vendors in Azure. Microsoft owns the physical host.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: Shared responsibility in the cloud (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["shared responsibility"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

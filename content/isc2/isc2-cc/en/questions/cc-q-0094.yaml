@@ -1,0 +1,31 @@
+id: cc-q-0094
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A military system grants access by comparing user clearance with document classification labels; users cannot change permissions."
+question: "Which access control model is this?"
+options:
+  - { id: a, text: "Discretionary access control" }
+  - { id: b, text: "Role-based access control" }
+  - { id: c, text: "Mandatory access control" }
+  - { id: d, text: "Rule-based access control" }
+answer: [c]
+explanation:
+  correct: "MAC enforces access using labels set by the system."
+  wrong:
+    a: "Owners decide there."
+    b: "Based on job roles."
+    d: "System-wide rules like time limits."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/mandatory_access_control
+    title: "Mandatory access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["mandatory access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

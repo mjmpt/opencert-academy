@@ -1,0 +1,16 @@
+id: netp-q-0080
+exam: netplus
+lang: pt-br
+scenario: "Dois escritórios precisam ser conectados de forma permanente pela internet, com criptografia, sem software nos dispositivos dos usuários."
+question: "Qual solução atende a essa necessidade?"
+options:
+  - { id: a, text: "VPN SSL de cliente para site" }
+  - { id: b, text: "VPN IPsec site-to-site" }
+  - { id: c, text: "RDP para cada PC" }
+  - { id: d, text: "Túnel Telnet" }
+explanation:
+  correct: "VPNs site-to-site conectam redes por meio de gateways; os usuários não precisam de cliente."
+  wrong:
+    a: "Por dispositivo de usuário."
+    c: "Não é uma conexão de rede."
+    d: "Inseguro e não é uma VPN."

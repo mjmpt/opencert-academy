@@ -1,0 +1,16 @@
+id: ai901-q-0005
+exam: ai-901
+lang: fr
+scenario: "Un assistant de service client formule ses réponses légèrement différemment à chaque fois et ajoute parfois des détails créatifs que l'entreprise ne souhaite pas."
+question: "Quel changement de paramètre aide le plus ?"
+options:
+  - { id: a, text: "Augmenter le nombre maximal de jetons" }
+  - { id: b, text: "Abaisser la température" }
+  - { id: c, text: "Augmenter seulement la pénalité de fréquence" }
+  - { id: d, text: "Supprimer le message système" }
+explanation:
+  correct: "Une température plus basse rend les sorties plus ciblées et plus constantes."
+  wrong:
+    a: "Cela permet des réponses plus longues."
+    c: "Cela réduit la répétition, et non la créativité."
+    d: "Cela supprime les règles que le modèle doit suivre."

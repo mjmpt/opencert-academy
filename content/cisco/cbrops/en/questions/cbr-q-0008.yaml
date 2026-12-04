@@ -1,0 +1,31 @@
+id: cbr-q-0008
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Management asks the SOC to rank two findings: an internet-facing server with a critical flaw that ransomware groups exploit, and an isolated lab server with the same flaw."
+question: "Why should the first finding rank higher?"
+options:
+  - { id: a, text: "It has a higher number of vulnerabilities" }
+  - { id: b, text: "It has a different CVSS base score" }
+  - { id: c, text: "Lab servers cannot be attacked" }
+  - { id: d, text: "Its risk is higher because both likelihood and impact are greater" }
+answer: [d]
+explanation:
+  correct: "Risk combines the likelihood that a threat uses a vulnerability with the impact. Internet exposure and active exploitation raise likelihood."
+  wrong:
+    a: "Both have the same flaw."
+    b: "The base score of the same flaw is the same."
+    c: "Isolation lowers likelihood; it does not make attack impossible."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk
+    title: "Risk (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

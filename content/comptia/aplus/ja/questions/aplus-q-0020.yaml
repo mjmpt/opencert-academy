@@ -1,0 +1,16 @@
+id: aplus-q-0020
+exam: aplus
+lang: ja
+scenario: "ユーザーから、6 GHz 帯が追加されたのはどの Wi-Fi 世代かと質問されました。"
+question: "正しい答えは何ですか。"
+options:
+  - { id: a, text: "Wi-Fi 4" }
+  - { id: b, text: "Wi-Fi 5" }
+  - { id: c, text: "Wi-Fi 6" }
+  - { id: d, text: "Wi-Fi 6E" }
+explanation:
+  correct: "Wi-Fi 6E は 802.11ax を 6 GHz 帯に拡張したもので、Wi-Fi 7 もこの帯域を使用します。"
+  wrong:
+    a: "2.4 GHz と 5 GHz です。"
+    b: "5 GHz です。"
+    c: "2.4 GHz と 5 GHz です。"

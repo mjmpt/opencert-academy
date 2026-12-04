@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: de
+scenario: "Ein Chat-Client muss eine Foundry-Bereitstellung aufrufen, ohne API-Schlüssel zu speichern."
+question: "Welcher Ansatz passt dazu?"
+options:
+  - { id: a, text: "Den Schlüssel fest im Quellcode hinterlegen" }
+  - { id: b, text: "DefaultAzureCredential mit einer verwalteten Identität verwenden, die eine Projektrolle besitzt" }
+  - { id: c, text: "Den Schlüssel per E-Mail an Entwickler senden" }
+  - { id: d, text: "Den Schlüssel in einem öffentlichen Repository speichern" }
+explanation:
+  correct: "Entra ID mit verwalteten Identitäten macht API-Schlüssel überflüssig."
+  wrong:
+    a: "Unsicher."
+    c: "Unsicher."
+    d: "Unsicher."

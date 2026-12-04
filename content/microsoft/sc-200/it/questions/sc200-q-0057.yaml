@@ -1,0 +1,16 @@
+id: sc200-q-0057
+exam: sc-200
+lang: it
+scenario: "Un analista vuole essere avvisato non appena nuovi eventi corrispondono a una query di hunting durante un'indagine attiva, senza creare una regola."
+question: "Quale funzione è adatta?"
+options:
+  - { id: a, text: "Livestream" }
+  - { id: b, text: "Una regola di riepilogo" }
+  - { id: c, text: "Un workbook" }
+  - { id: d, text: "Job KQL sul data lake" }
+explanation:
+  correct: "Il livestream esegue una query di hunting in modo continuo e avvisa delle nuove corrispondenze durante un'indagine."
+  wrong:
+    b: "Aggrega i dati secondo una pianificazione."
+    c: "Visualizza i dati."
+    d: "Job batch sul lake."

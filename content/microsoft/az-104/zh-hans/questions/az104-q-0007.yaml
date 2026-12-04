@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: zh-hans
+scenario: "用户可以在门户中看到某台虚拟机，但无法启动它。"
+question: "最可能的原因是什么？"
+options:
+  - { id: a, text: "该用户在该作用域只拥有读者角色" }
+  - { id: b, text: "该虚拟机上有 CanNotDelete 锁" }
+  - { id: c, text: "该用户缺少 Microsoft 365 许可证" }
+  - { id: d, text: "该虚拟机位于可用性集中" }
+explanation:
+  correct: "读者角色只允许查看，不允许执行操作；启动虚拟机需要包含启动操作的角色。"
+  wrong:
+    b: "该锁阻止的是删除，而不是启动。"
+    c: "与 Azure 资源操作无关。"
+    d: "不影响权限。"

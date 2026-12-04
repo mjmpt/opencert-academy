@@ -1,0 +1,16 @@
+id: saa-q-0069
+exam: saa-c03
+lang: fr
+scenario: "Des événements de flux de clics doivent être ingérés en temps réel et traités par plusieurs consommateurs dans l'ordre par clé."
+question: "Quel service convient ?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "Téléversements par lots S3" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon SES" }
+explanation:
+  correct: "Kinesis Data Streams ingère des enregistrements ordonnés par shard pour plusieurs consommateurs."
+  wrong:
+    b: "Pas en temps réel."
+    c: "Transfert de fichiers en masse."
+    d: "E-mail."

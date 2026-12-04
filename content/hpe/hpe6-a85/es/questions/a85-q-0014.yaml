@@ -1,0 +1,16 @@
+id: a85-q-0014
+exam: hpe6-a85
+lang: es
+scenario: "El equipo quiere saber qué aplicaciones consumen más ancho de banda en un uplink."
+question: "¿Qué fuente de datos encaja?"
+options:
+  - { id: a, text: "Syslog" }
+  - { id: b, text: "Estado de spanning tree" }
+  - { id: c, text: "LLDP" }
+  - { id: d, text: "Datos de flujo como IPFIX o sFlow" }
+explanation:
+  correct: "Los datos de flujo muestran quién habla con quién y cuánto, por aplicación."
+  wrong:
+    a: "Syslog registra eventos."
+    b: "No muestra la composición del tráfico."
+    c: "Solo topología."

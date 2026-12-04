@@ -1,0 +1,16 @@
+id: saa-q-0023
+exam: saa-c03
+lang: ja
+scenario: "2つのAZにまたがる50台のLinuxレンダリングノードが、同じプロジェクトファイルを同時に読み書きする必要があります。"
+question: "どのストレージが適していますか。"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "すべてのノードにアタッチされた1つのEBS gp3ボリューム" }
+  - { id: c, text: "インスタンスストアボリューム" }
+  - { id: d, text: "Amazon FSx for Windows File Server" }
+explanation:
+  correct: "EFSはマネージドNFSファイルシステムであり、複数のAZにまたがる多数のLinuxインスタンスから同時にマウントできます。"
+  wrong:
+    b: "EBSボリュームは1つのAZ内のインスタンスにアタッチされ、マルチアタッチにも制限があります。"
+    c: "ローカルかつ一時的なストレージです。"
+    d: "これはWindowsクライアント向けのSMBです。"

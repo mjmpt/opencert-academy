@@ -1,0 +1,16 @@
+id: dva-q-0070
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função Lambda precisa publicar uma métrica de negócio personalizada por requisição, sem adicionar latência de chamada de API."
+question: "Qual método se encaixa melhor?"
+options:
+  - { id: a, text: "PutMetricData em cada invocação" }
+  - { id: b, text: "Linhas de log no Embedded Metric Format do CloudWatch" }
+  - { id: c, text: "Um filtro de métrica que conta cada linha de log" }
+  - { id: d, text: "Metadados do X-Ray" }
+explanation:
+  correct: "O EMF grava métricas dentro de linhas de log estruturadas, e o CloudWatch as extrai de forma assíncrona."
+  wrong:
+    a: "Adiciona uma chamada de API síncrona a cada requisição."
+    c: "Conta linhas, mas não consegue publicar valores arbitrários por dimensão com facilidade."
+    d: "Não é uma métrica do CloudWatch."

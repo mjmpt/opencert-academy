@@ -1,0 +1,31 @@
+id: saa-q-0041
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs steady compute 24/7 and plans to move part of it from EC2 to Fargate and Lambda next year."
+question: "Which commitment gives savings with that flexibility?"
+options:
+  - { id: a, text: "Compute Savings Plans" }
+  - { id: b, text: "EC2 Instance Savings Plans" }
+  - { id: c, text: "Standard Reserved Instances" }
+  - { id: d, text: "Spot Instances" }
+answer: [a]
+explanation:
+  correct: "Compute Savings Plans apply across EC2 instance families, Regions, Fargate and Lambda."
+  wrong:
+    b: "Limited to one instance family in one Region."
+    c: "Tied to EC2 instance attributes."
+    d: "Not a commitment and can be interrupted."
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+    title: "What are Savings Plans?"
+    checked: 2026-11-22
+    expect: ["savings plans"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dva-q-0027
+exam: dva-c02
+lang: ko
+scenario: "모바일 앱은 사용자가 가입하고 로그인한 뒤, 임시 AWS 자격 증명으로 사용자별 S3 접두사에 사진을 직접 업로드해야 합니다."
+question: "어떤 조합이 적합합니까?"
+options:
+  - { id: a, text: "앱 사용자마다 IAM 사용자 생성" }
+  - { id: b, text: "Cognito 사용자 풀만" }
+  - { id: c, text: "로그인에는 Cognito 사용자 풀을, 토큰을 임시 AWS 자격 증명으로 교환하는 데는 ID 풀을 사용" }
+  - { id: d, text: "API Gateway에서 사용자마다 API 키 하나" }
+explanation:
+  correct: "사용자 풀은 사용자를 인증하고 JWT를 발급하며, ID 풀은 그 토큰을 범위가 제한된 임시 AWS 자격 증명으로 교환합니다."
+  wrong:
+    a: "확장되지 않으며 장기 자격 증명을 만듭니다."
+    b: "토큰은 발급하지만 AWS 자격 증명은 발급하지 않습니다."
+    d: "API 키는 사용량 계획용이며, 사용자 ID용이 아닙니다."

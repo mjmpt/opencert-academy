@@ -1,0 +1,31 @@
+id: saa-q-0069
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clickstream events must be ingested in real time and processed by several consumers in order per key."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "S3 batch uploads" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon SES" }
+answer: [a]
+explanation:
+  correct: "Kinesis Data Streams ingests ordered records per shard for multiple consumers."
+  wrong:
+    b: "Not real time."
+    c: "Bulk file transfer."
+    d: "Email."
+sources:
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams?"
+    checked: 2026-11-24
+    expect: ["kinesis data streams"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

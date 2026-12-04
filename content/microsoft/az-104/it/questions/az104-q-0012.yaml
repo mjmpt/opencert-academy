@@ -1,0 +1,16 @@
+id: az104-q-0012
+exam: az-104
+lang: it
+scenario: "Un amministratore desidera ricevere raccomandazioni per arrestare o ridimensionare VM sottoutilizzate e acquistare prenotazioni."
+question: "Quale servizio le fornisce?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Microsoft Entra ID" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Azure Advisor fornisce raccomandazioni su costi, affidabilità, sicurezza, prestazioni ed eccellenza operativa."
+  wrong:
+    a: "Applica regole."
+    b: "Gestisce l'identità."
+    c: "Fornisce accesso remoto."

@@ -1,0 +1,22 @@
+id: az900-q-0003
+exam: az-900
+lang: es
+scenario: >
+  Una startup necesita servidores para el lanzamiento de un producto, pero tiene
+  poca liquidez. El responsable financiero no quiere una gran compra de hardware
+  que se quede parada si el lanzamiento fracasa.
+question: >
+  ¿Qué característica de la nube resuelve la preocupación del responsable financiero?
+options:
+  - { id: a, text: "El modelo basado en el consumo, que convierte el gasto de capital anticipado en gasto operativo" }
+  - { id: b, text: "Los pares de regiones, que reducen a la mitad el coste de un segundo centro de datos" }
+  - { id: c, text: "Capacidad reservada comprada con tres años de antelación" }
+  - { id: d, text: "Una nube privada montada en la oficina de la startup" }
+explanation:
+  correct: >
+    Con el modelo basado en el consumo paga los recursos que usa, sin compra
+    anticipada de hardware. El gasto pasa a ser operativo y baja cuando baja el uso.
+  wrong:
+    b: "Los pares de regiones tratan de la resiliencia y del orden de las actualizaciones, no de evitar una compra de hardware."
+    c: "Un compromiso de tres años es justo el tipo de obligación anticipada que el responsable financiero quiere evitar."
+    d: "Una nube privada en local exige la compra de hardware que la startup no puede pagar."

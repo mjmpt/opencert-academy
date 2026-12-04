@@ -1,0 +1,31 @@
+id: cdl-q-0001
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer replaces its nightly batch pricing with real-time pricing, opens an online channel and uses customer data to personalize offers, changing how the business serves customers."
+question: "Which term describes this change best?"
+options:
+  - { id: a, text: "Server virtualization" }
+  - { id: b, text: "Digital transformation" }
+  - { id: c, text: "Lift and shift" }
+  - { id: d, text: "Open standard" }
+answer: [b]
+explanation:
+  correct: "Digital transformation means using modern technology to change how a business operates and delivers value to customers, not only replacing systems."
+  wrong:
+    a: "Virtualization is a technology, not a change in how the business works and serves customers."
+    c: "Lift and shift moves workloads as they are; it does not change the business model."
+    d: "An open standard is a public specification, not a business change."
+sources:
+  - url: https://cloud.google.com/learn/what-is-digital-transformation
+    title: "What is digital transformation? (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["digital transformation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

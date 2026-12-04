@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: zh-hans
+scenario: "监管机构要求公司控制并轮换用于静态存储数据加密的密钥。"
+question: "应配置什么？"
+options:
+  - { id: a, text: "Azure Key Vault 中的客户托管密钥" }
+  - { id: b, text: "禁用加密" }
+  - { id: c, text: "SAS 令牌" }
+  - { id: d, text: "仅使用 Microsoft 管理的密钥" }
+explanation:
+  correct: "存储在 Key Vault 或托管 HSM 中的客户托管密钥，可让公司控制并轮换加密密钥。"
+  wrong:
+    b: "静态加密无法禁用，这将违反该要求。"
+    c: "这是访问控制，而不是加密。"
+    d: "这些密钥由 Microsoft 控制。"

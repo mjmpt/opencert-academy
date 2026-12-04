@@ -1,0 +1,31 @@
+id: netp-q-0081
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A login requires a password and a code from an authenticator app."
+question: "Which factors are used?"
+options:
+  - { id: a, text: "Two things you know" }
+  - { id: b, text: "Something you are and something you know" }
+  - { id: c, text: "Something you know and something you have" }
+  - { id: d, text: "One factor only" }
+answer: [c]
+explanation:
+  correct: "A password is knowledge; the phone app proves possession."
+  wrong:
+    a: "The app code is something you have."
+    b: "No biometric here."
+    d: "Two different factors are used."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+    title: "Multi-factor authentication (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

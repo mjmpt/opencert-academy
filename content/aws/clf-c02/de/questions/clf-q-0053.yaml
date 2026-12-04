@@ -1,0 +1,16 @@
+id: clf-q-0053
+exam: clf-c02
+lang: de
+scenario: "Ein Betriebsingenieur möchte wissen, ob ein AWS-Serviceproblem in eu-west-1 derzeit die eigenen EC2-Instanzen des Unternehmens beeinträchtigt."
+question: "Wo sollte der Ingenieur nachsehen?"
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "AWS Pricing Calculator" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Das AWS Health Dashboard zeigt Ereignisse von AWS an, die Ressourcen Ihres Kontos betreffen, wie Serviceprobleme und geplante Wartungen."
+  wrong:
+    a: "Trusted Advisor bietet Best-Practice-Prüfungen, keine aktuellen AWS-Ereignisse."
+    c: "Der Pricing Calculator schätzt Kosten."
+    d: "Artifact stellt Compliance-Dokumente bereit."

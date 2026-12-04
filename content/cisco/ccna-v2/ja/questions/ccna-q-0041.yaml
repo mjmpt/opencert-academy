@@ -1,0 +1,16 @@
+id: ccna-q-0041
+exam: ccna-v2
+lang: ja
+scenario: "プライベートアドレスを持つ 80 台の PC が、ISP 側のインターフェイスの 1 つのパブリックアドレスを共有しなければなりません。"
+question: "どの設定が適していますか。"
+options:
+  - { id: a, text: "各 PC への静的 NAT" }
+  - { id: b, text: "1 つのアドレスのプールを使う動的 NAT" }
+  - { id: c, text: "ip nat inside source list 1 interface Gi0/0/0 overload を使う PAT" }
+  - { id: d, text: "NAT なし、デフォルトルートだけ" }
+explanation:
+  correct: "PAT (overload) はポート番号を使うため、多くの内側のホストが 1 つのパブリックアドレスを共有できます。"
+  wrong:
+    a: "それには 80 個のパブリックアドレスが必要です。"
+    b: "一度に変換できるのは 1 台の PC だけです。"
+    d: "プライベートアドレスは、インターネット上でルーティングされません。"

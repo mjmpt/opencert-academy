@@ -1,0 +1,16 @@
+id: aplus-q-0127
+exam: aplus
+lang: de
+scenario: "Ein Anrufer, der vorgibt, von der IT-Abteilung zu sein, bittet einen Benutzer, den Code aus seiner Authenticator-App vorzulesen."
+question: "Um welchen Angriff handelt es sich hierbei?"
+options:
+  - { id: a, text: "Shoulder Surfing" }
+  - { id: b, text: "Dumpster Diving" }
+  - { id: c, text: "Tailgating" }
+  - { id: d, text: "Vishing" }
+explanation:
+  correct: "Voice Phishing (Vishing) verwendet Telefonanrufe, um Codes oder Anmeldedaten zu stehlen."
+  wrong:
+    a: "Jemandem beim Tippen zusehen."
+    b: "Durchsuchen des Mülls."
+    c: "Durch Türen folgen."

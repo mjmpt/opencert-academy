@@ -1,0 +1,16 @@
+id: ccna-q-0102
+exam: ccna-v2
+lang: ja
+scenario: "ダイナミック NAT が、overload なしで 5 つの公開アドレスのプールを使っています。朝、最初の 5 人のユーザーは問題なく閲覧できますが、ほかのすべてのユーザーは失敗します。"
+question: "すべてのユーザーが閲覧できるようにするには、設定をどのように変更すべきですか？"
+options:
+  - { id: a, text: "ユーザーごとにスタティック NAT エントリを追加する" }
+  - { id: b, text: "ip nat inside と ip nat outside を入れ替える" }
+  - { id: c, text: "ip nat inside source コマンドに overload を追加する" }
+  - { id: d, text: "ACL を削除する" }
+explanation:
+  correct: "overload がない場合、各インサイド ホストが自分専用のプール アドレスを必要とします。overload (PAT) を使うと、多数のホストがポートを使ってアドレスを共有できます。"
+  wrong:
+    a: "現実的ではなく、より多くのアドレスを使います。"
+    b: "最初の 5 人は動作しているため、役割の設定は正しいです。"
+    d: "ACL はインサイド ホストを選択するもので、必要です。"

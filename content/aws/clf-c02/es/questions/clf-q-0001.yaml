@@ -1,0 +1,21 @@
+id: clf-q-0001
+exam: clf-c02
+lang: es
+scenario: >
+  Un minorista compra servidores cada cuatro años para soportar su pico de fin de año.
+  Durante la mayor parte del año esos servidores funcionan al 15 % de carga.
+question: >
+  ¿Qué ventaja de la computación en la nube resuelve este desperdicio de forma más directa?
+options:
+  - { id: a, text: "Ser global en minutos" }
+  - { id: b, text: "Aprovechar enormes economías de escala" }
+  - { id: c, text: "Dejar de adivinar la capacidad" }
+  - { id: d, text: "Dejar de gastar en operar y mantener centros de datos" }
+explanation:
+  correct: >
+    Comprar para el pico y dejar capacidad inactiva es el problema que describe "dejar de
+    adivinar la capacidad". En AWS el minorista añade capacidad en fin de año y la quita después.
+  wrong:
+    a: "El alcance global trata de desplegar en más lugares, no de la capacidad inactiva."
+    b: "Las economías de escala bajan los precios unitarios de AWS. No evitan que el minorista compre de más."
+    d: "Esta ventaja trata del trabajo de mantener centros de datos, no de dimensionar para un pico."

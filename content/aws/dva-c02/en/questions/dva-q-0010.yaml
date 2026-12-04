@@ -1,0 +1,31 @@
+id: dva-q-0010
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function is invoked asynchronously by S3 events. Failed events must be sent, with their error details, to an SQS queue for later analysis."
+question: "What should the developer configure?"
+options:
+  - { id: a, text: "A dead-letter queue on the S3 bucket" }
+  - { id: b, text: "Synchronous invocation with retries in the client" }
+  - { id: c, text: "An on-failure destination for asynchronous invocation pointing at the SQS queue" }
+  - { id: d, text: "Reserved concurrency of zero" }
+answer: [c]
+explanation:
+  correct: "Lambda destinations for asynchronous invocations send records of failed events, including error details, to SQS, SNS, Lambda or EventBridge."
+  wrong:
+    a: "S3 buckets have no dead-letter queue setting."
+    b: "S3 always invokes Lambda asynchronously."
+    d: "Stops all invocations."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html
+    title: "Capturing records of Lambda asynchronous invocations"
+    checked: 2026-11-24
+    expect: ["destination"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aif-q-0026
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Human reviewers rank pairs of model answers. A reward model learns their preferences, and the FM is tuned toward preferred answers."
+question: "What is this technique?"
+options:
+  - { id: a, text: "Distillation" }
+  - { id: b, text: "Batch inference" }
+  - { id: c, text: "Unsupervised clustering" }
+  - { id: d, text: "Reinforcement learning from human feedback (RLHF)" }
+answer: [d]
+explanation:
+  correct: "RLHF uses human preference rankings to train a reward model that guides tuning of the FM."
+  wrong:
+    a: "Distillation trains a smaller model from a larger one."
+    b: "That runs predictions offline."
+    c: "Clustering groups unlabeled data."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+    title: "AIF-C01 exam guide, Domain 3 (AWS)"
+    checked: 2026-11-22
+    expect: ["retrieval augmented generation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aif-q-0017
+exam: aif-c01
+lang: es
+scenario: "Una empresa envía cada día un volumen alto y constante de solicitudes a un modelo y necesita un rendimiento predecible."
+question: "¿Qué opción de Amazon Bedrock encaja?"
+options:
+  - { id: a, text: "Solo precio bajo demanda" }
+  - { id: b, text: "Inferencia por lotes" }
+  - { id: c, text: "Una ventana de contexto más pequeña" }
+  - { id: d, text: "Provisioned Throughput" }
+explanation:
+  correct: "Provisioned Throughput reserva capacidad del modelo por un plazo, con rendimiento predecible para volumen alto y constante."
+  wrong:
+    a: "Bajo demanda sirve para volumen variable o bajo, sin compromiso."
+    b: "Los lotes sirven para trabajos sin conexión, no para solicitudes en vivo."
+    c: "Eso no reserva capacidad."

@@ -1,0 +1,16 @@
+id: dva-q-0036
+exam: dva-c02
+lang: es
+scenario: "Un sitio web público necesita un certificado TLS para un Application Load Balancer, renovado automáticamente."
+question: "¿Qué servicio lo proporciona?"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Certificate Manager" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "ACM emite certificados TLS públicos para servicios integrados, como los balanceadores de carga y CloudFront, y los renueva automáticamente."
+  wrong:
+    a: "Gestiona claves de cifrado, no certificados TLS."
+    c: "Guarda secretos, pero no emite certificados públicos."
+    d: "Es un servicio de identidad."

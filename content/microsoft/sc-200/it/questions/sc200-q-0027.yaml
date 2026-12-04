@@ -1,0 +1,16 @@
+id: sc200-q-0027
+exam: sc-200
+lang: it
+scenario: "La direzione chiede quali tecniche degli avversari siano attualmente coperte dalle regole di Sentinel e dove si trovino le lacune."
+question: "Cosa dovrebbe utilizzare l'analista?"
+options:
+  - { id: a, text: "Solo la vista dei costi di ottimizzazione SOC" }
+  - { id: b, text: "La vista di copertura MITRE ATT&CK in Sentinel" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "Solo la raccolta di workbook" }
+explanation:
+  correct: "La pagina MITRE ATT&CK in Sentinel mappa le regole attive e disponibili rispetto a tattiche e tecniche e mostra le lacune."
+  wrong:
+    a: "Si concentra sul valore dei dati."
+    c: "Ricerca delle attività di Microsoft 365."
+    d: "Non è la matrice di copertura."

@@ -1,0 +1,31 @@
+id: cc-q-0026
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An employee is dismissed for misconduct at 10 a.m."
+question: "When should the employee's access be disabled?"
+options:
+  - { id: a, text: "Immediately, during or before the termination meeting" }
+  - { id: b, text: "At the end of the working day" }
+  - { id: c, text: "After the account data has been backed up" }
+  - { id: d, text: "When the next access review runs" }
+answer: [a]
+explanation:
+  correct: "For involuntary terminations, access should be removed at the time of termination to prevent harm. Disabling (not deleting) keeps data and logs available."
+  wrong:
+    b: "A dismissed person may act in anger before then."
+    c: "Disable first; data can be kept with the account disabled."
+    d: "Reviews are periodic and too late."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/provisioning
+    title: "Provisioning (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["provisioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

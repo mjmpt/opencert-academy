@@ -1,0 +1,16 @@
+id: aif-q-0015
+exam: aif-c01
+lang: es
+scenario: "Un equipo de marketing quiere llamar a modelos fundacionales de varios proveedores mediante una única API serverless, sin administrar infraestructura."
+question: "¿Qué servicio de AWS encaja?"
+options:
+  - { id: a, text: "Trabajos de entrenamiento de Amazon SageMaker AI" }
+  - { id: b, text: "Amazon EC2 con GPU" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Bedrock ofrece acceso serverless a modelos fundacionales de varios proveedores mediante una única API."
+  wrong:
+    a: "Los trabajos de entrenamiento construyen modelos; no son una API de FM de varios proveedores."
+    b: "Eso exige administrar infraestructura."
+    d: "Artifact entrega informes de cumplimiento."

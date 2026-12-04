@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: ja
+scenario: "注文は顧客ごとに順序どおりに処理する必要があります。また、重複検出とデッドレターにも対応する必要があります。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "セッションを使う Azure Service Bus" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Service Bus のセッションは、キーごとの順序処理を提供します。重複検出とデッドレター キューにも対応します。"
+  wrong:
+    b: "キーごとの順序付きセッションを持たないイベント ルーティングです。"
+    c: "セッションや重複検出がありません。"
+    d: "ストリーミングであり、メッセージ単位のデッドレターはありません。"

@@ -1,0 +1,31 @@
+id: cysa-q-0053
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "On a Windows server, a scheduled task named after a system updater runs an encoded PowerShell command from a temp folder."
+question: "Which tactic does this most likely represent?"
+options:
+  - { id: a, text: "Reconnaissance" }
+  - { id: b, text: "Exfiltration" }
+  - { id: c, text: "Impact" }
+  - { id: d, text: "Persistence" }
+answer: [d]
+explanation:
+  correct: "Scheduled tasks that relaunch code are a common persistence method."
+  wrong:
+    a: "Pre-attack research."
+    b: "Data leaving."
+    c: "Destruction or encryption."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0011/
+    title: "Command and Control, tactic TA0011 (MITRE ATT&CK)"
+    checked: 2026-11-24
+    expect: ["command and control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

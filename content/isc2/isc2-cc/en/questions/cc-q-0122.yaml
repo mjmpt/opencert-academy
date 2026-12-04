@@ -1,0 +1,31 @@
+id: cc-q-0122
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An auditor asks how many laptops hold project data and where they are."
+question: "Which control answers this?"
+options:
+  - { id: a, text: "A firewall" }
+  - { id: b, text: "A guideline" }
+  - { id: c, text: "An accurate asset inventory with owners and locations" }
+  - { id: d, text: "A tabletop exercise" }
+answer: [c]
+explanation:
+  correct: "Asset inventory is the foundation of asset protection."
+  wrong:
+    a: "Network control."
+    b: "Advice."
+    d: "IR practice."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/asset
+    title: "Asset (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["asset"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cissp-q-0152
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A system is being retired. The project manager wants to switch it off this Friday."
+question: "What must happen before disposal?"
+options:
+  - { id: a, text: "Nothing; turn it off and recycle the hardware" }
+  - { id: b, text: "Migrate or archive data per retention rules, sanitize media and update the inventory and authorization records" }
+  - { id: c, text: "Only delete user accounts" }
+  - { id: d, text: "Keep it running unpatched in case it is needed" }
+answer: [b]
+explanation:
+  correct: "The disposal phase of the lifecycle covers data retention, sanitization, record updates and removal of connections."
+  wrong:
+    a: "Data and records would be at risk."
+    c: "Data remains."
+    d: "Creates risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+    title: "SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (NIST)"
+    checked: 2026-11-26
+    expect: ["systems security engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0078
+exam: clf-c02
+lang: fr
+scenario: "Des milliers de camions de livraison envoient des relevés de position toutes les quelques secondes. L'entreprise veut les traiter à mesure qu'ils arrivent et alerter les répartiteurs en quelques secondes."
+question: "Quel service est conçu pour collecter ces données ?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "Amazon Athena" }
+  - { id: c, text: "Amazon Redshift" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "Kinesis Data Streams collecte et traite les données en continu, en temps réel."
+  wrong:
+    b: "Athena interroge des données stockées, et non des flux en direct."
+    c: "Un entrepôt de données pour les requêtes analytiques."
+    d: "Glue catalogue et transforme les données, généralement par lots."

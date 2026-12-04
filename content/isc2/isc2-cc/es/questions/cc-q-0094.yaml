@@ -1,0 +1,16 @@
+id: cc-q-0094
+exam: isc2-cc
+lang: es
+scenario: "Un sistema militar concede acceso comparando la habilitación del usuario con las etiquetas de clasificación de los documentos; los usuarios no pueden cambiar los permisos."
+question: "¿Qué modelo de control de acceso es este?"
+options:
+  - { id: a, text: "Control de acceso discrecional" }
+  - { id: b, text: "Control de acceso basado en roles" }
+  - { id: c, text: "Control de acceso obligatorio" }
+  - { id: d, text: "Control de acceso basado en reglas" }
+explanation:
+  correct: "El MAC aplica el acceso mediante etiquetas fijadas por el sistema."
+  wrong:
+    a: "Allí deciden los propietarios."
+    b: "Se basa en los roles de trabajo."
+    d: "Son reglas de todo el sistema, como límites de horario."

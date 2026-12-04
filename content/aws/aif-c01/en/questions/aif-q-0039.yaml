@@ -1,0 +1,31 @@
+id: aif-q-0039
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team trains a model on 50,000 support tickets, each tagged with the correct department. The model then routes new tickets."
+question: "Which type of learning is this?"
+options:
+  - { id: a, text: "Unsupervised learning" }
+  - { id: b, text: "Supervised learning" }
+  - { id: c, text: "Reinforcement learning" }
+  - { id: d, text: "Clustering" }
+answer: [b]
+explanation:
+  correct: "Each training example has the correct answer (the department), so the model learns from labeled data, which is supervised learning."
+  wrong:
+    a: "Unsupervised learning works without labels; these tickets have the correct department attached."
+    c: "Reinforcement learning learns from rewards for actions, not from labeled examples."
+    d: "Clustering is an unsupervised technique that finds groups without labels."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+    title: "AIF-C01 exam guide, Domain 1 (AWS)"
+    checked: 2026-11-24
+    expect: ["supervised learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

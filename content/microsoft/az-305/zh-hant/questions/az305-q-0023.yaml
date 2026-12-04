@@ -1,0 +1,16 @@
+id: az305-q-0023
+exam: az-305
+lang: zh-hant
+scenario: "記錄只寫入一次，30 天後很少被讀取，並在 7 年後刪除。"
+question: "哪一種設計能兼顧成本？"
+options:
+  - { id: a, text: "永久使用熱層" }
+  - { id: b, text: "Blob 生命週期管理，將資料移到冷層，再移到封存層，並在 7 年後刪除" }
+  - { id: c, text: "Premium 區塊 Blob" }
+  - { id: d, text: "Azure Files Premium" }
+explanation:
+  correct: "生命週期規則會隨資料老化把 Blob 移到較便宜的層級，並在保留期結束時刪除。"
+  wrong:
+    a: "成本最高。"
+    c: "成本較高。"
+    d: "這是檔案共用的定價。"

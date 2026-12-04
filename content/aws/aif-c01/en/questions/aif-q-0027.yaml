@@ -1,0 +1,31 @@
+id: aif-q-0027
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A news agency wants an automatic metric to compare machine translations with reference translations."
+question: "Which metric is designed for translation?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "Recall" }
+  - { id: d, text: "Latency" }
+answer: [a]
+explanation:
+  correct: "BLEU compares n-grams in the output with reference translations and is a standard translation metric."
+  wrong:
+    b: "ROUGE is mainly for summarization."
+    c: "Recall is a classification metric."
+    d: "Latency is speed."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+    title: "AIF-C01 exam guide, Domain 3 (AWS)"
+    checked: 2026-11-22
+    expect: ["rouge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

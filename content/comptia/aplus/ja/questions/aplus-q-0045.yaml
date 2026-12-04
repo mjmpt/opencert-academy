@@ -1,0 +1,16 @@
+id: aplus-q-0045
+exam: aplus
+lang: ja
+scenario: "ユーザーが、8 GB の動画ファイルを保存でき、Windows と macOS の両方で使えるリムーバブルドライブを必要としています。"
+question: "どのファイルシステムを使用すべきですか。"
+options:
+  - { id: a, text: "FAT32" }
+  - { id: b, text: "exFAT" }
+  - { id: c, text: "ext4" }
+  - { id: d, text: "APFS" }
+explanation:
+  correct: "exFAT は大容量ファイルをサポートしており、両方のシステムで読み書きできます。"
+  wrong:
+    a: "1 ファイルあたり 4 GB の上限があります。"
+    c: "Linux 向けです。"
+    d: "標準では macOS のみに対応しています。"

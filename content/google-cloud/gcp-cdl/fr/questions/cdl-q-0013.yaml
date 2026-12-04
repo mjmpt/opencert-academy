@@ -1,0 +1,16 @@
+id: cdl-q-0013
+exam: gcp-cdl
+lang: fr
+scenario: "Une entreprise exécute MySQL sur ses propres serveurs et veut passer à un service géré utilisant le même moteur, avec une interruption minimale."
+question: "Quelle est l'approche la plus appropriée ?"
+options:
+  - { id: a, text: "Réécrire l'application pour Bigtable" }
+  - { id: b, text: "Exporter vers des fichiers CSV dans Cloud Storage" }
+  - { id: c, text: "Installer MySQL sur une VM Compute Engine et la gérer soi-même" }
+  - { id: d, text: "Migrer vers Cloud SQL pour MySQL avec Database Migration Service" }
+explanation:
+  correct: "Cloud SQL exécute MySQL comme service géré, et Database Migration Service déplace les données avec une interruption minimale."
+  wrong:
+    a: "Passer à du NoSQL est une réécriture, et non un déplacement à l'identique."
+    b: "Des fichiers dans un stockage d'objets ne constituent pas une base de données en fonctionnement."
+    c: "Cette option conserve tout le travail d'exploitation."

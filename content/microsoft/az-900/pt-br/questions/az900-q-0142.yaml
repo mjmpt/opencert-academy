@@ -1,0 +1,16 @@
+id: az900-q-0142
+exam: az-900
+lang: pt-br
+scenario: "Uma equipe quer estimar o custo mensal de um App Service e de um SQL Database planejados antes de implantá-los."
+question: "Qual ferramenta se encaixa?"
+options:
+  - { id: a, text: "Análise de custos" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Service Health" }
+  - { id: d, text: "A calculadora de preços do Azure" }
+explanation:
+  correct: "A calculadora de preços estima os custos dos serviços que você planeja usar."
+  wrong:
+    a: "Mostra os custos reais depois da implantação."
+    b: "Recomendações para recursos existentes."
+    c: "Estado da plataforma."

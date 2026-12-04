@@ -1,0 +1,16 @@
+id: az900-q-0077
+exam: az-900
+lang: id
+scenario: "Tim keuangan ingin memperkirakan pengeluaran awan tahun depan dan mendapatkan kinerja aplikasi yang konsisten."
+question: "Manfaat awan mana yang mencakup perkiraan biaya dan kinerja?"
+options:
+  - { id: a, text: "Prediktabilitas" }
+  - { id: b, text: "Ketangkasan (agility)" }
+  - { id: c, text: "Distribusi geografis" }
+  - { id: d, text: "Toleransi kesalahan (fault tolerance)" }
+explanation:
+  correct: "Prediktabilitas mencakup kinerja yang dapat diprediksi dan biaya yang dapat diprediksi."
+  wrong:
+    b: "Tentang kecepatan perubahan."
+    c: "Tentang lokasi."
+    d: "Tentang bertahan dari kegagalan."

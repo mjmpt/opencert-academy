@@ -1,0 +1,16 @@
+id: saa-q-0062
+exam: saa-c03
+lang: pt-br
+scenario: "Uma carga de HPC precisa da menor latência de rede possível entre as instâncias."
+question: "Qual estratégia de posicionamento se encaixa?"
+options:
+  - { id: a, text: "Spread" }
+  - { id: b, text: "Partition" }
+  - { id: c, text: "Cluster" }
+  - { id: d, text: "Sem grupo de posicionamento" }
+explanation:
+  correct: "Os grupos de posicionamento em cluster agrupam as instâncias próximas em uma mesma AZ."
+  wrong:
+    a: "Separa as instâncias em hardware diferente."
+    b: "Agrupa em partições, para grandes sistemas distribuídos."
+    d: "Não há garantia de latência."

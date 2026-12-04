@@ -1,0 +1,16 @@
+id: ccsp-q-0110
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "安全团队必须在预发布环境中测试一个第三方 Web 应用，但无法获取其源代码。"
+question: "哪种测试方法适用？"
+options:
+  - { id: a, text: "针对运行中应用的动态应用安全测试（DAST）" }
+  - { id: b, text: "对源代码进行静态分析" }
+  - { id: c, text: "代码审查" }
+  - { id: d, text: "单元测试" }
+explanation:
+  correct: "DAST 从外部测试正在运行的应用，不需要源代码。"
+  wrong:
+    b: "无法获取源代码。"
+    c: "无法获取源代码。"
+    d: "由开发人员结合代码编写。"

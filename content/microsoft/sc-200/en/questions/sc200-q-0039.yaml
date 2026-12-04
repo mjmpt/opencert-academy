@@ -1,0 +1,31 @@
+id: sc200-q-0039
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A device alert shows a suspicious PowerShell command. The analyst needs to see what happened on the device in the 30 minutes before it."
+question: "Which view should the analyst open?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Threat analytics" }
+  - { id: c, text: "The device timeline in Defender for Endpoint" }
+  - { id: d, text: "The SOC optimization page" }
+answer: [c]
+explanation:
+  correct: "The device timeline lists process, file, network and registry events in order, with filters by time and type."
+  wrong:
+    a: "Posture."
+    b: "Campaign reports."
+    d: "Workspace recommendations."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines
+    title: "Investigate devices in Defender for Endpoint (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["device", "timeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ace-q-0020
+exam: gcp-ace
+lang: pt-br
+scenario: "Uma nova rede VPC é criada para produção."
+question: "Qual modo de sub-rede é o recomendado, e por quê?"
+options:
+  - { id: a, text: "Modo automático, porque cria sub-redes em todas as regiões" }
+  - { id: b, text: "Modo legado, porque é mais simples" }
+  - { id: c, text: "Modo personalizado, para escolher regiões e faixas IP de forma deliberada" }
+  - { id: d, text: "Nenhuma sub-rede, porque as VPCs são globais" }
+explanation:
+  correct: "O modo personalizado permite planejar faixas e regiões, evitando sobreposição com redes locais e outras redes."
+  wrong:
+    a: "As faixas automáticas podem se sobrepor a outras redes e não são escolhidas por você."
+    b: "Redes legadas não são recomendadas."
+    d: "As VMs precisam de sub-redes."

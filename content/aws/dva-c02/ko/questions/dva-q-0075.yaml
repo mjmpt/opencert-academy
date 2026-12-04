@@ -1,0 +1,16 @@
+id: dva-q-0075
+exam: dva-c02
+lang: ko
+scenario: "REST API의 GET 엔드포인트가 같은 제품 데이터에 대한 동일한 요청을 분당 수천 건 받고, 데이터는 하루에 몇 번만 바뀝니다."
+question: "코드를 가장 적게 바꾸면서 백엔드 호출을 줄이는 변경은 무엇입니까?"
+options:
+  - { id: a, text: "Lambda 메모리 증가" }
+  - { id: b, text: "SQS 큐 추가" }
+  - { id: c, text: "적절한 TTL과 캐시 키로 API Gateway 스테이지 캐싱 활성화" }
+  - { id: d, text: "DynamoDB 강력 일관성 읽기 사용" }
+explanation:
+  correct: "스테이지 캐싱은 TTL 동안 반복되는 GET 응답을 캐시에서 제공합니다. 기본 TTL은 300초이고, 최대값은 3600초입니다."
+  wrong:
+    a: "더 빨라지지만, 모든 요청이 여전히 백엔드를 호출합니다."
+    b: "동기 읽기에는 적합하지 않습니다."
+    d: "비용만 늘고 호출 횟수는 같습니다."

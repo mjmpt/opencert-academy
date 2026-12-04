@@ -1,0 +1,16 @@
+id: az305-q-0019
+exam: az-305
+lang: pt-br
+scenario: "Um banco de dados OLTP de 60 TB continua crescendo e precisa de escala rápida de armazenamento e de capacidade de leitura."
+question: "Qual camada de serviço atende?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "Hyperscale" }
+  - { id: c, text: "General Purpose com limite de 4 TB" }
+  - { id: d, text: "Standard DTU" }
+explanation:
+  correct: "O Hyperscale oferece suporte a bancos de dados muito grandes, com escala rápida e réplicas de leitura."
+  wrong:
+    a: "Pequena demais."
+    c: "O limite de armazenamento é baixo demais."
+    d: "Não foi projetada para esse tamanho."

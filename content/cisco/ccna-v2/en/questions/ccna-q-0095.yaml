@@ -1,0 +1,31 @@
+id: ccna-q-0095
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HSRP version 1 group number 10 is configured on two routers."
+question: "Which virtual MAC address do hosts learn for the gateway?"
+options:
+  - { id: a, text: "0000.5e00.010a" }
+  - { id: b, text: "0000.0c9f.f00a" }
+  - { id: c, text: "0000.0c07.ac0a" }
+  - { id: d, text: "The active router's burned-in MAC" }
+answer: [c]
+explanation:
+  correct: "HSRPv1 uses 0000.0c07.acXX, where XX is the group number in hex. Group 10 is 0a."
+  wrong:
+    a: "That is a VRRP virtual MAC."
+    b: "That is the HSRP version 2 format."
+    d: "HSRP uses a virtual MAC."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2281
+    title: "RFC 2281, Cisco Hot Standby Router Protocol"
+    checked: 2026-11-25
+    expect: ["Hot Standby Router Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

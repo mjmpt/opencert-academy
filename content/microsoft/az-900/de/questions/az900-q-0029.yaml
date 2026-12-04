@@ -1,0 +1,16 @@
+id: az900-q-0029
+exam: az-900
+lang: de
+scenario: "Ein CISO wünscht sich einen einheitlichen Sicherheitswert (Secure Score) und eine priorisierte Liste von Sicherheitsempfehlungen für Azure-Abonnements, lokale Server und ein AWS-Konto."
+question: "Welcher Dienst bietet dies?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Defender for Cloud bewertet den Sicherheitsstatus, gibt einen Sicherheitswert mit Empfehlungen aus und schützt Workloads in Azure, vor Ort und in anderen Clouds wie AWS und Google Cloud."
+  wrong:
+    b: Advisor gibt Empfehlungen ab, darunter einige zur Sicherheit, deckt jedoch Azure-Ressourcen ab und bietet keinen multicloudübergreifenden Sicherheitswert.
+    c: Service Health meldet Azure-Vorfälle und Wartungsarbeiten, nicht Ihren Sicherheitsstatus.
+    d: Purview regelt und schützt Daten wie Klassifizierung und Verhinderung von Datenverlusten, nicht den Sicherheitsstatus von Workloads.

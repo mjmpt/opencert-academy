@@ -1,0 +1,16 @@
+id: az900-q-0080
+exam: az-900
+lang: pt-br
+scenario: "Um administrador quer implantar e gerenciar recursos pelo portal, pela CLI, por APIs ou por templates, e receber alertas sobre métricas."
+question: "Qual benefício da nuvem é esse?"
+options:
+  - { id: a, text: "Capacidade de gerenciamento" }
+  - { id: b, text: "Confiabilidade" }
+  - { id: c, text: "Previsibilidade" }
+  - { id: d, text: "Escalabilidade" }
+explanation:
+  correct: "A capacidade de gerenciamento cobre o gerenciamento da nuvem (escala, monitoramento, templates) e o gerenciamento na nuvem (portal, CLI, APIs)."
+  wrong:
+    b: "Trata da recuperação de falhas."
+    c: "Trata da previsão."
+    d: "Trata da capacidade."

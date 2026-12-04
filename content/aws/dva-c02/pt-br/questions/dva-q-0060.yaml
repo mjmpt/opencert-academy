@@ -1,0 +1,16 @@
+id: dva-q-0060
+exam: dva-c02
+lang: pt-br
+scenario: "Antes de uma atualização de stack em produção, os revisores precisam ver se algum recurso será substituído."
+question: "Qual recurso do CloudFormation se encaixa?"
+options:
+  - { id: a, text: "Outputs da stack" }
+  - { id: b, text: "Detecção de desvio (drift detection)" }
+  - { id: c, text: "Somente stack policies" }
+  - { id: d, text: "Change sets" }
+explanation:
+  correct: "Um change set lista as adições, modificações e substituições que uma atualização do modelo fará antes de ser executada."
+  wrong:
+    a: "Mostram valores depois da implantação."
+    b: "Comparam os recursos ativos com o modelo, não as mudanças planejadas."
+    c: "Protegem recursos, mas não mostram as mudanças."

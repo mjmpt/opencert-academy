@@ -1,0 +1,16 @@
+id: az104-q-0003
+exam: az-104
+lang: zh-hans
+scenario: "一名外部审计人员需要使用其所在公司的帐户访问一个 SharePoint 网站。"
+question: "管理员应该怎么做？"
+options:
+  - { id: a, text: "以 B2B 来宾用户身份邀请该审计人员" }
+  - { id: b, text: "创建一个带有新密码的成员帐户" }
+  - { id: c, text: "共享一名员工的帐户" }
+  - { id: d, text: "为该审计人员创建一个新租户" }
+explanation:
+  correct: "B2B 协作会以来宾身份邀请外部用户，他们使用自己的标识登录。"
+  wrong:
+    b: "会创建需要管理的凭据，并且破坏了问责制。"
+    c: "违反政策。"
+    d: "没有必要。"

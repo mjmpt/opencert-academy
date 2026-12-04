@@ -1,0 +1,16 @@
+id: aplus-q-0055
+exam: aplus
+lang: ja
+scenario: "レーザー印刷プロセスにおいて、熱と圧力を使ってトナーを用紙に定着させる工程はどれですか。"
+question: "該当する工程を選んでください。"
+options:
+  - { id: a, text: "帯電 (Charging)" }
+  - { id: b, text: "露光 (Exposing)" }
+  - { id: c, text: "定着 (Fusing)" }
+  - { id: d, text: "現像 (Developing)" }
+explanation:
+  correct: "フューザー (定着器) がトナーを溶かして用紙に定着させます。"
+  wrong:
+    a: "感光ドラムを帯電させます。"
+    b: "レーザーで画像を書き込みます。"
+    d: "トナーをドラムに付着させます。"

@@ -1,0 +1,16 @@
+id: aif-q-0024
+exam: aif-c01
+lang: zh-hant
+scenario: "一個團隊經常變更正式環境的提示，他們想知道哪個版本產生了哪些答案，並且能快速回復到先前的版本。"
+question: "哪一項 AWS 功能能提供協助？"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Macie" }
+  - { id: d, text: "SageMaker Model Monitor" }
+explanation:
+  correct: "Bedrock Prompt Management 以變數與版本儲存提示，讓團隊能測試、追蹤並回復。"
+  wrong:
+    b: "Artifact 提供合規報告。"
+    c: "Macie 找出敏感資料。"
+    d: "Model Monitor 追蹤模型與資料品質。"

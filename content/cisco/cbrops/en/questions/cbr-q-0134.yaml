@@ -1,0 +1,31 @@
+id: cbr-q-0134
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst needs a regex that matches a SHA-256 hash in log text."
+question: "Which pattern fits?"
+options:
+  - { id: a, text: "\\d{32}" }
+  - { id: b, text: "[a-z]+" }
+  - { id: c, text: "^$" }
+  - { id: d, text: "\\b[a-fA-F0-9]{64}\\b" }
+answer: [d]
+explanation:
+  correct: "A SHA-256 hash is 64 hexadecimal characters. Word boundaries stop matches inside longer strings."
+  wrong:
+    a: "Digits only, wrong length."
+    b: "Any letters."
+    c: "An empty line."
+sources:
+  - url: https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference
+    title: "Regular Expression Language, Quick Reference (Microsoft Learn)"
+    checked: 2026-11-25
+    expect: ["regular expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

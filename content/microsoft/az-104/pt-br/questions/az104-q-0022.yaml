@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: pt-br
+scenario: "Os blobs devem passar para a camada Frio 30 dias depois da última modificação, para a camada Arquivo depois de 180 dias, e ser excluídos após sete anos."
+question: "O que deve ser configurado?"
+options:
+  - { id: a, text: "Uma política de acesso armazenada" }
+  - { id: b, text: "Replicação de objetos" }
+  - { id: c, text: "Uma política de gerenciamento do ciclo de vida" }
+  - { id: d, text: "Um bloqueio de recurso" }
+explanation:
+  correct: "As regras de gerenciamento do ciclo de vida movem blobs entre camadas e os excluem com base na idade."
+  wrong:
+    a: "Controla SAS."
+    b: "Copia blobs."
+    d: "Impede alterações."

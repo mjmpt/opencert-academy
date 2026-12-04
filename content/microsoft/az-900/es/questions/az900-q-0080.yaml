@@ -1,0 +1,16 @@
+id: az900-q-0080
+exam: az-900
+lang: es
+scenario: "Un administrador quiere desplegar y administrar recursos desde el portal, la CLI, las APIs o las plantillas, y recibir alertas sobre las métricas."
+question: "¿Qué beneficio de la nube es este?"
+options:
+  - { id: a, text: "Capacidad de administración" }
+  - { id: b, text: "Confiabilidad" }
+  - { id: c, text: "Previsibilidad" }
+  - { id: d, text: "Escalabilidad" }
+explanation:
+  correct: "La capacidad de administración cubre la administración de la nube (escalado, monitoreo, plantillas) y la administración en la nube (portal, CLI, APIs)."
+  wrong:
+    b: "Trata de la recuperación ante fallas."
+    c: "Trata del pronóstico."
+    d: "Trata de la capacidad."

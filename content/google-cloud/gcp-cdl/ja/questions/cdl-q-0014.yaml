@@ -1,0 +1,16 @@
+id: cdl-q-0014
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は、ビジネスユーザーが自分でデータを探索し、ダッシュボードを作れるようにしたいと考えています。指標は一度だけ定義し、すべてのレポートが一致するようにしたいと考えています。"
+question: "どのプロダクトが適していますか。"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Dataflow" }
+  - { id: c, text: "Looker" }
+  - { id: d, text: "Cloud Storage" }
+explanation:
+  correct: "Looker は Google Cloud の BI プラットフォームです。そのセマンティックモデルは指標を一度だけ定義し、ユーザーは SQL を書かずにデータを探索し、ダッシュボードを作れます。"
+  wrong:
+    a: "Pub/Sub はイベントを取り込むものであり、ダッシュボードを提供するものではありません。"
+    b: "Dataflow はパイプラインでデータを処理します。"
+    d: "Cloud Storage はオブジェクトを保存します。"

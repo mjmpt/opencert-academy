@@ -1,0 +1,16 @@
+id: cissp-q-0139
+exam: isc2-cissp
+lang: de
+scenario: "Neue Laptops erreichen Mitarbeitende mit lokalen Administratorrechten, ohne Festplattenverschlüsselung und mit einer veralteten Browserversion."
+question: "Was ist die beste Behebung?"
+options:
+  - { id: a, text: "Benutzer bitten, ihre eigenen Laptops zu härten" }
+  - { id: b, text: "Laptops einmal im Jahr scannen" }
+  - { id: c, text: "Bereitstellung aus einem gehärteten, freigegebenen Baseline-Image mit automatisierter Registrierung" }
+  - { id: d, text: "Laptops verbieten" }
+explanation:
+  correct: "Eine sichere Bereitstellung startet jedes Asset auf Basis einer bekannten, sicheren Konfiguration und registriert es im Inventar, sodass es vom ersten Tag an verwaltet wird."
+  wrong:
+    a: "Inkonsistent und unzuverlässig."
+    b: "Erkennt Probleme zu spät."
+    d: "Nicht realistisch."

@@ -1,0 +1,31 @@
+id: ccsp-q-0004
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A second cloud region for claims intake costs 180,000 EUR per year; the BIA estimates 50,000 EUR loss per hour of downtime."
+question: "Which analysis supports the decision?"
+options:
+  - { id: a, text: "Penetration test" }
+  - { id: b, text: "Data classification" }
+  - { id: c, text: "Threat modeling" }
+  - { id: d, text: "Cost-benefit analysis based on the business impact analysis" }
+answer: [d]
+explanation:
+  correct: "CBA compares the cost of a control with the losses it prevents, using BIA impact figures."
+  wrong:
+    a: "Finds vulnerabilities, not cost justification."
+    b: "Labels data."
+    c: "Finds threats."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+    title: "Business impact analysis (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["business impact analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

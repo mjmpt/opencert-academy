@@ -1,0 +1,31 @@
+id: dva-q-0016
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A function needs a 3 GB shared machine learning model that several functions read and that changes weekly."
+question: "Which storage option fits best?"
+options:
+  - { id: a, text: "Environment variables" }
+  - { id: b, text: "The deployment package" }
+  - { id: c, text: "The /tmp directory only" }
+  - { id: d, text: "An Amazon EFS file system mounted by the functions" }
+answer: [d]
+explanation:
+  correct: "Lambda can mount Amazon EFS for large shared files that several functions read and that change without redeploying code."
+  wrong:
+    a: "Limited to small strings."
+    b: "Too large and duplicated per function."
+    c: "Ephemeral per environment and must be downloaded on each cold start."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html
+    title: "Configuring file system access for Lambda functions"
+    checked: 2026-11-24
+    expect: ["efs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

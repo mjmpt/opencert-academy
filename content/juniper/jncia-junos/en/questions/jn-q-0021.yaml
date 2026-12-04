@@ -1,0 +1,31 @@
+id: jn-q-0021
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before upgrading Junos during a maintenance window, the engineer wants a fallback configuration stored on the device."
+question: "Which command creates it?"
+options:
+  - { id: a, text: "request system software add" }
+  - { id: b, text: "show system commit" }
+  - { id: c, text: "request system configuration rescue save" }
+  - { id: d, text: "monitor start messages" }
+answer: [c]
+explanation:
+  correct: "Saving a rescue configuration gives a known-good fallback that can be restored with rollback rescue."
+  wrong:
+    a: "That installs software."
+    b: "That lists commit history."
+    d: "That shows log output."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-rescue-configuration.html
+    title: "Rescue configuration (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["rescue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

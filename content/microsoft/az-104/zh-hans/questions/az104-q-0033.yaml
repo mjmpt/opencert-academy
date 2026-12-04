@@ -1,0 +1,16 @@
+id: az104-q-0033
+exam: az-104
+lang: zh-hans
+scenario: "容器中运行的 HTTP API 必须随请求负载横向扩展，并在夜间缩减到零。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "使用 HTTP 扩展规则且最小副本数为 0 的 Azure Container Apps" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Container Apps 基于 KEDA 的规则进行扩展，包括 HTTP 并发规则，并且可以缩减到零。"
+  wrong:
+    a: "ACI 没有内置的自动缩放功能。"
+    c: "ACR 用于存储映像，不用于运行映像。"
+    d: "Azure Files 是存储服务。"

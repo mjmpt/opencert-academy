@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: es
+scenario: "Una alerta de dispositivo muestra un comando de PowerShell sospechoso. El analista necesita ver lo que ocurrió en el dispositivo en los 30 minutos anteriores."
+question: "¿Qué vista debe abrir el analista?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Análisis de amenazas" }
+  - { id: c, text: "La cronología del dispositivo en Defender for Endpoint" }
+  - { id: d, text: "La página de optimización del SOC" }
+explanation:
+  correct: "La cronología del dispositivo enumera en orden los eventos de procesos, archivos, red y registro, con filtros por tiempo y tipo."
+  wrong:
+    a: "Postura de seguridad."
+    b: "Informes de campañas."
+    d: "Recomendaciones del espacio de trabajo."

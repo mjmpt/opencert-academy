@@ -1,0 +1,16 @@
+id: az900-q-0103
+exam: az-900
+lang: es
+scenario: "Se asigna un rol Reader en una suscripción."
+question: "¿Dónde se aplica?"
+options:
+  - { id: a, text: "A la suscripción y a todos los grupos de recursos y recursos que contiene" }
+  - { id: b, text: "Solo al objeto de la suscripción" }
+  - { id: c, text: "Solo a los recursos nuevos" }
+  - { id: d, text: "Al grupo de administración superior" }
+explanation:
+  correct: "Las asignaciones de roles y de directivas bajan por la jerarquía a todos los ámbitos hijos."
+  wrong:
+    b: "Las asignaciones se heredan hacia abajo."
+    c: "También se aplica a los existentes."
+    d: "La herencia no sube."

@@ -1,0 +1,16 @@
+id: dva-q-0014
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função de API sensível à latência tem primeiras requisições lentas depois de cada implantação e no início do expediente."
+question: "Qual configuração elimina os cold starts para o tráfego previsto?"
+options:
+  - { id: a, text: "Concorrência reservada" }
+  - { id: b, text: "Um tempo limite maior" }
+  - { id: c, text: "Concorrência provisionada no alias da função" }
+  - { id: d, text: "Invocação assíncrona" }
+explanation:
+  correct: "A concorrência provisionada mantém um número de ambientes de execução inicializados prontos em uma versão ou alias."
+  wrong:
+    a: "Garante e limita a capacidade, mas não pré-inicializa os ambientes."
+    b: "Não afeta a inicialização."
+    d: "Muda a forma como a função é chamada, não os cold starts."

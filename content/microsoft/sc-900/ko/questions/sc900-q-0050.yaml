@@ -1,0 +1,16 @@
+id: sc900-q-0050
+exam: sc-900
+lang: ko
+scenario: "공격자가 사용자가 승인을 누르기를 기대하며 많은 MFA 푸시 요청을 보냅니다."
+question: "어떤 Authenticator 기능이 이를 막는 데 도움이 됩니까?"
+options:
+  - { id: a, text: "SMS 대체 방법" }
+  - { id: b, text: "보안 질문" }
+  - { id: c, text: "더 긴 암호" }
+  - { id: d, text: "숫자 일치" }
+explanation:
+  correct: "숫자 일치는 로그인 시 표시된 숫자를 입력하도록 요구합니다."
+  wrong:
+    a: "더 약한 방법입니다."
+    b: "관련이 없습니다."
+    c: "푸시 피로 공격과는 관련이 없습니다."

@@ -1,0 +1,16 @@
+id: saa-q-0072
+exam: saa-c03
+lang: pt-br
+scenario: "Os volumes EC2 são io1 com 10.000 IOPS provisionados, mas o CloudWatch mostra picos de 1.500 IOPS."
+question: "Qual mudança reduz o custo?"
+options:
+  - { id: a, text: "Aumentar o IOPS provisionado" }
+  - { id: b, text: "Migrar para instance store" }
+  - { id: c, text: "Manter io1 e acrescentar snapshots" }
+  - { id: d, text: "Mudar para gp3 com o desempenho de linha de base" }
+explanation:
+  correct: "O gp3 inclui IOPS e throughput de linha de base por um preço menor."
+  wrong:
+    a: "Gera mais desperdício."
+    b: "Os dados são efêmeros."
+    c: "Não gera economia."

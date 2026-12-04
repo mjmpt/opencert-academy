@@ -1,0 +1,16 @@
+id: az104-q-0037
+exam: az-104
+lang: zh-hans
+scenario: "一个 App Service 应用必须连接到 VNet 中仅具有专用 IP 的数据库。"
+question: "哪项功能允许应用对 VNet 进行出站访问？"
+options:
+  - { id: a, text: "应用上的专用终结点" }
+  - { id: b, text: "VNet 集成" }
+  - { id: c, text: "访问限制" }
+  - { id: d, text: "部署插槽" }
+explanation:
+  correct: "VNet 集成允许应用向虚拟网络发起出站调用。"
+  wrong:
+    a: "专用终结点用于对应用的入站访问。"
+    c: "用于过滤入站流量。"
+    d: "用于发布版本。"

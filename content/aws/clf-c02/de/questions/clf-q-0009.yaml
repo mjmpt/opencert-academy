@@ -1,0 +1,16 @@
+id: clf-q-0009
+exam: clf-c02
+lang: de
+scenario: "Ein Team benötigt eine kontinuierliche Replikation von On-Premises-Servern nach AWS, um diese vor einem finalen Umstellungswochenende auf EC2 testen zu können."
+question: "Welcher AWS-Service passt zu dieser Anforderung?"
+options:
+  - { id: a, text: "AWS Transform MGN (formerly AWS Application Migration Service)" }
+  - { id: b, text: "AWS Database Migration Service" }
+  - { id: c, text: "Amazon S3 File Gateway" }
+  - { id: d, text: "AWS Backup" }
+explanation:
+  correct: "AWS Transform MGN repliziert Quellserver kontinuierlich, ermöglicht den Start von Testinstanzen und führt anschließend die Umstellung durch. Es ist das zentrale Werkzeug für Rehost."
+  wrong:
+    b: "AWS DMS migriert Datenbanken, nicht ganze Server."
+    c: "S3 File Gateway ermöglicht den On-Premises-Zugriff auf S3 als Dateifreigabe."
+    d: "AWS Backup schützt AWS-Ressourcen. Es migriert keine Server."

@@ -1,0 +1,25 @@
+id: az900-q-0044
+exam: az-900
+lang: pt-br
+scenario: >
+  Um administrador júnior exclui uma VM de teste e espera que a conta mensal dela
+  vá a zero. A fatura seguinte ainda mostra cobranças ligadas a essa VM.
+question: >
+  Quais dois recursos, criados com a VM e cobrados separadamente, podem continuar
+  gerando cobranças? Escolha dois.
+options:
+  - { id: a, text: "O disco gerenciado do sistema operacional" }
+  - { id: b, text: "Um endereço IP público" }
+  - { id: c, text: "O tamanho da VM, que é cobrado mesmo depois da exclusão" }
+  - { id: d, text: "A região do Azure" }
+  - { id: e, text: "A própria assinatura, que tem uma taxa mensal fixa" }
+explanation:
+  correct: >
+    Uma VM depende de outros recursos: discos, uma interface de rede em uma rede
+    virtual e, muitas vezes, um IP público. Dependendo das opções escolhidas na
+    criação, excluir a VM pode deixar o disco e o IP público para trás, e os dois
+    continuam cobrando até serem excluídos também.
+  wrong:
+    c: "As cobranças de computação de um tamanho de VM param quando a VM é excluída ou desalocada."
+    d: "Uma região é um local, não um recurso cobrado."
+    e: "Assinaturas pay-as-you-go não têm taxa mensal fixa. Você paga pelos recursos dentro delas."

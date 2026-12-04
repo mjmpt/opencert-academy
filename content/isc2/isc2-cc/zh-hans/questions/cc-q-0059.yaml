@@ -1,0 +1,16 @@
+id: cc-q-0059
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司购买网络安全保险，以覆盖数据泄露造成的损失。"
+question: "这属于哪种风险处置方式？"
+options:
+  - { id: a, text: "规避" }
+  - { id: b, text: "接受" }
+  - { id: c, text: "转移" }
+  - { id: d, text: "缓解" }
+explanation:
+  correct: "保险将部分财务影响转移给了第三方。"
+  wrong:
+    a: "相关业务活动仍在继续。"
+    b: "公司已经采取了相应行动。"
+    d: "风险发生的可能性和原始影响并未改变。"

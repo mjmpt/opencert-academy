@@ -1,0 +1,16 @@
+id: az305-q-0044
+exam: az-305
+lang: fr
+scenario: "Une règle de licence exige qu'une VM s'exécute sur des serveurs physiques non partagés avec d'autres clients."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Des VM Spot" }
+  - { id: b, text: "Un groupe de placement par proximité" }
+  - { id: c, text: "Azure Dedicated Host" }
+  - { id: d, text: "Un groupe de disponibilité" }
+explanation:
+  correct: "Dedicated Host fournit des serveurs physiques réservés à une seule organisation."
+  wrong:
+    a: "Capacité partagée."
+    b: "Un placement, pas une isolation."
+    d: "Une répartition, pas une isolation."

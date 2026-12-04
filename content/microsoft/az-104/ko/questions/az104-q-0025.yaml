@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: ko
+scenario: "관리자가 전체(Complete) 모드로 리소스 그룹에 템플릿을 배포합니다. 이 그룹에는 템플릿에 포함되지 않은 스토리지 계정이 들어 있습니다."
+question: "스토리지 계정은 어떻게 됩니까?"
+options:
+  - { id: a, text: "유지됩니다" }
+  - { id: b, text: "삭제됩니다" }
+  - { id: c, text: "다른 그룹으로 이동됩니다" }
+  - { id: d, text: "잠깁니다" }
+explanation:
+  correct: "전체(Complete) 모드는 리소스 그룹 내에서 템플릿에 정의되지 않은 리소스를 삭제합니다."
+  wrong:
+    a: "증분(Incremental) 모드의 동작입니다."
+    c: "배포는 리소스를 이동하지 않습니다."
+    d: "템플릿에 정의하지 않는 한 잠금이 추가되지 않습니다."

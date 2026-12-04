@@ -1,0 +1,31 @@
+id: cc-q-0061
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After patching and backups, some ransomware risk remains, and the director signs that it is within limits."
+question: "What is this remaining risk called?"
+options:
+  - { id: a, text: "Inherent risk" }
+  - { id: b, text: "Total risk" }
+  - { id: c, text: "Threat" }
+  - { id: d, text: "Residual risk" }
+answer: [d]
+explanation:
+  correct: "Residual risk remains after treatment and must be within tolerance."
+  wrong:
+    a: "Risk before controls."
+    b: "Not the term."
+    c: "A source of harm."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_tolerance
+    title: "Risk tolerance (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["risk tolerance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

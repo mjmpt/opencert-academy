@@ -1,0 +1,31 @@
+id: cc-q-0051
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants a frequent, automated check of all its servers for known missing patches and misconfigurations."
+question: "Which activity fits?"
+options:
+  - { id: a, text: "Penetration test" }
+  - { id: b, text: "Vulnerability scan" }
+  - { id: c, text: "Compliance audit" }
+  - { id: d, text: "Tabletop exercise" }
+answer: [b]
+explanation:
+  correct: "Vulnerability scanning uses automated tools to find known weaknesses broadly and often."
+  wrong:
+    a: "A pen test is deeper, manual and less frequent."
+    c: "An audit checks controls against a standard."
+    d: "That rehearses incident plans."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+    title: "Vulnerability assessment (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["vulnerability assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

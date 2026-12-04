@@ -1,0 +1,16 @@
+id: cissp-q-0051
+exam: isc2-cissp
+lang: es
+scenario: "Una oficina nueva usa jardinería e iluminación para guiar a los visitantes hacia una única entrada vigilada, y mantiene despejadas las visuales alrededor del edificio."
+question: "¿Qué enfoque es este?"
+options:
+  - { id: a, text: "Seguridad por oscuridad" }
+  - { id: b, text: "Prevención del delito mediante el diseño del entorno (CPTED)" }
+  - { id: c, text: "Control de acceso obligatorio" }
+  - { id: d, text: "Confianza cero" }
+explanation:
+  correct: "CPTED usa el diseño para proporcionar control natural de accesos, vigilancia y refuerzo territorial."
+  wrong:
+    a: "Aquí no se oculta nada."
+    c: "Es un modelo lógico."
+    d: "Es un modelo de red."

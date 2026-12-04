@@ -1,0 +1,17 @@
+id: aif-q-0078
+exam: aif-c01
+lang: ar
+scenario: "يريد المدقق دليلاً على أن حاويات S3 التي تحوي بيانات تدريب الذكاء الاصطناعي ظلت مشفرة وخاصة خلال العام الماضي، وتنبيهها عند تغير أي منها."
+question: "ما هي خدمة AWS المناسبة لذلك؟"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Config" }
+  - { id: d, text: "Amazon Lex" }
+answer: [c]
+explanation:
+  correct: "يسجل AWS Config تكوينات الموارد بمرور الوقت ويقيمها مقابل القواعد، مما يشير إلى التغييرات غير المتوافقة."
+  wrong:
+    a: "يحلل Comprehend النصوص."
+    b: "يوفر Artifact تقارير الامتثال الخاصة بـ AWS وليس سجل الموارد الخاص بك."
+    d: "يبني Lex روبوتات المحادثة."

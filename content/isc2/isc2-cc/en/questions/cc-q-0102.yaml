@@ -1,0 +1,31 @@
+id: cc-q-0102
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A device sits inline at the network edge and blocks traffic that matches exploit signatures."
+question: "What is it?"
+options:
+  - { id: a, text: "An IDS" }
+  - { id: b, text: "A honeypot" }
+  - { id: c, text: "An IPS" }
+  - { id: d, text: "A proxy cache" }
+answer: [c]
+explanation:
+  correct: "An intrusion prevention system blocks malicious traffic inline."
+  wrong:
+    a: "Only alerts."
+    b: "A decoy."
+    d: "Speeds up web access."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+    title: "Intrusion detection system (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["intrusion detection system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

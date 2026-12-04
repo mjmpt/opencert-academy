@@ -1,0 +1,31 @@
+id: cbr-q-0145
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A leaked file contains user IDs and the answers to their account recovery questions."
+question: "Which data type is this?"
+options:
+  - { id: a, text: "Protected health information" }
+  - { id: b, text: "Personal security information" }
+  - { id: c, text: "Intellectual property" }
+  - { id: d, text: "Public data" }
+answer: [b]
+explanation:
+  correct: "PSI is data that secures a person's accounts, such as passwords, PINs and security answers. Exposure calls for immediate resets."
+  wrong:
+    a: "Not health data."
+    c: "Not business creations."
+    d: "Clearly not."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of Personally Identifiable Information (NIST)"
+    checked: 2026-11-25
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

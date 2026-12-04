@@ -1,0 +1,16 @@
+id: clf-q-0020
+exam: clf-c02
+lang: ja
+scenario: "ある企業は40個のAWSアカウントを保有しています。従業員はMicrosoft Entra IDアカウントでサインインし、各AWSアカウントで異なるアクセス許可を必要としています。"
+question: "この従業員アクセスに推奨されるサービスはどれですか。"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "すべてのアカウントに1人あたり1つのIAMユーザーを作成する" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+explanation:
+  correct: "IAM Identity Centerは外部IDプロバイダーと連携してシングルサインオンを提供し、アカウントごとに許可セットを割り当てることができます。"
+  wrong:
+    b: "Cognitoは顧客向けアプリケーションのユーザーサインインを扱うサービスであり、アカウントへの従業員アクセス用ではありません。"
+    c: "40個のアカウントに個別のIAMユーザーを作成すると、1人あたり40組の長期認証情報を管理することになります。"
+    d: "Simple ADは基本的なディレクトリサービスであり、複数のAWSアカウントにまたがってアクセス許可を割り当てる機能はありません。"

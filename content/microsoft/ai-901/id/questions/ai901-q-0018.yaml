@@ -1,0 +1,16 @@
+id: ai901-q-0018
+exam: ai-901
+lang: id
+scenario: "Klien obrolan sederhana menjawab setiap pertanyaan dengan baik tetapi lupa apa yang dikatakan pengguna pada pesan sebelumnya."
+question: "Apa penyebab yang paling mungkin?"
+options:
+  - { id: a, text: "Temperatur terlalu rendah" }
+  - { id: b, text: "Model tidak multimodal" }
+  - { id: c, text: "Klien hanya mengirim pesan terbaru alih-alih riwayat percakapan" }
+  - { id: d, text: "Filter konten menghapus pesan sebelumnya" }
+explanation:
+  correct: "Model obrolan bersifat nirkeadaan per permintaan; klien harus mengirim pesan sebelumnya untuk mempertahankan konteks."
+  wrong:
+    a: "Temperatur tidak memengaruhi memori."
+    b: "Tidak terkait dengan memori."
+    d: "Filter tidak menghapus riwayat."

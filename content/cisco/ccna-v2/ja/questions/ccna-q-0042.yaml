@@ -1,0 +1,16 @@
+id: ccna-q-0042
+exam: ccna-v2
+lang: ja
+scenario: "show ip nat translations の 1 行に、Inside global 203.0.113.5 と Inside local 192.168.1.25 が表示されています。"
+question: "192.168.1.25 は何ですか。"
+options:
+  - { id: a, text: "内側のホストのパブリックアドレス" }
+  - { id: b, text: "内側のホストの実際のプライベートアドレス" }
+  - { id: c, text: "外側のサーバのアドレス" }
+  - { id: d, text: "ISP のゲートウェイ" }
+explanation:
+  correct: "Inside local は、内側のホストに実際に設定されているアドレスです。"
+  wrong:
+    a: "それは Inside global のアドレスです。"
+    c: "それは outside global または outside local になります。"
+    d: "Inside local としては表示されません。"

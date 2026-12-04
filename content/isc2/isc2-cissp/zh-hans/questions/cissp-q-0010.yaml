@@ -1,0 +1,16 @@
+id: cissp-q-0010
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某公司在一次数据泄露后，以违约为由起诉其供应商。"
+question: "通常适用哪一种证明标准？"
+options:
+  - { id: a, text: "优势证据" }
+  - { id: b, text: "排除合理怀疑" }
+  - { id: c, text: "绝对确定" }
+  - { id: d, text: "无需任何证据" }
+explanation:
+  correct: "民事案件依据优势证据裁决，即事实更可能成立即可。刑事案件则需要达到排除合理怀疑的证明标准。"
+  wrong:
+    b: "这是刑事案件的标准。"
+    c: "没有任何法律标准要求达到绝对确定。"
+    d: "民事案件同样需要证据。"

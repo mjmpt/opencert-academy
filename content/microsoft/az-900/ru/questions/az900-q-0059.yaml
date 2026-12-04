@@ -1,0 +1,16 @@
+id: az900-q-0059
+exam: az-900
+lang: ru
+scenario: "Один инженер создает учетную запись хранения на портале Azure, второй с помощью Azure PowerShell, а третий с помощью файла Bicep. Все три запроса проверяются на соответствие одним и тем же разрешениям RBAC и правилам Azure Policy."
+question: "Какая служба Azure получает и обрабатывает все три запроса?"
+options:
+  - { id: a, text: "Azure Resource Manager" }
+  - { id: b, text: "Azure Monitor" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: "Azure Resource Manager является уровнем развертывания и управления для Azure. Портал, PowerShell, CLI, REST API и шаблоны направляют свои запросы к нему, поэтому результаты и проверки доступа остаются согласованными независимо от используемого инструмента."
+  wrong:
+    b: "Azure Monitor собирает метрики и журналы и не обрабатывает запросы на развертывание."
+    c: "Domain Services предоставляет управляемые функции домена, а не развертывание ресурсов."
+    d: "Service Health сообщает об инцидентах в Azure и не обрабатывает запросы."

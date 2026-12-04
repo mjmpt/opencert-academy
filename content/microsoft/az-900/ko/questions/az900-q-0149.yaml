@@ -1,0 +1,17 @@
+id: az900-q-0149
+exam: az-900
+lang: ko
+scenario: "엔지니어는 프로덕션 데이터베이스의 설정을 변경할 수 있어야 하지만 실수로 삭제해서는 절대 안 됩니다."
+question: "어떤 잠금이 적합합니까?"
+options:
+  - { id: a, text: "CanNotDelete" }
+  - { id: b, text: "ReadOnly" }
+  - { id: c, text: "잠금 없음, 태그 사용" }
+  - { id: d, text: "예산" }
+answer: [a]
+explanation:
+  correct: "CanNotDelete는 읽기 및 변경은 허용하지만 삭제는 차단합니다."
+  wrong:
+    b: "변경도 차단합니다."
+    c: "태그는 보호 기능을 제공하지 않습니다."
+    d: "비용 제어용입니다."

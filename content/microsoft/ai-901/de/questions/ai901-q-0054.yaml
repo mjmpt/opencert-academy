@@ -1,0 +1,16 @@
+id: ai901-q-0054
+exam: ai-901
+lang: de
+scenario: "Mieter laden Fotos von Zählern hoch. Das Unternehmen benötigt den Zählerstand und die Seriennummer des Zählers in seinem System."
+question: "Welcher Ansatz passt dazu?"
+options:
+  - { id: a, text: "Bildgenerierung" }
+  - { id: b, text: "Sprachsynthese" }
+  - { id: c, text: "Ein Content Understanding-Analyzer für Bilder mit Extraktionsfeldern für Zählerstand und Seriennummer" }
+  - { id: d, text: "Stimmungsanalyse" }
+explanation:
+  correct: "Content Understanding extrahiert strukturierte Felder aus Bildern."
+  wrong:
+    a: "Erstellt Bilder."
+    b: "Erzeugt Audio."
+    d: "Analysiert die Stimmung in Texten."

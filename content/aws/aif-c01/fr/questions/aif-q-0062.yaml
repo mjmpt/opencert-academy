@@ -1,0 +1,16 @@
+id: aif-q-0062
+exam: aif-c01
+lang: fr
+scenario: "Un attaquant dépose dans le dossier qui alimente la base de connaissances RAG d'une entreprise un document contenant de fausses instructions cachées. Les réponses se mettent alors à recommander un faux numéro de support."
+question: "Quel risque de l'ingénierie des prompts s'agit-il ?"
+options:
+  - { id: a, text: "Exposition (fuite de prompt)" }
+  - { id: b, text: "Jailbreaking" }
+  - { id: c, text: "Empoisonnement (poisoning)" }
+  - { id: d, text: "Sous-apprentissage (underfitting)" }
+explanation:
+  correct: "L'empoisonnement consiste à introduire un contenu malveillant ou faux dans les données qu'utilise le modèle, comme les données d'entraînement ou les documents récupérés, pour orienter ses réponses."
+  wrong:
+    a: "La fuite révèle le prompt système. Ici, de faux contenus orientent les réponses."
+    b: "Le jailbreaking est un prompt utilisateur conçu pour contourner les règles de sécurité."
+    d: "Le sous-apprentissage est un problème d'entraînement du modèle."

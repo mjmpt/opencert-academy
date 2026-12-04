@@ -1,0 +1,16 @@
+id: az305-q-0021
+exam: az-305
+lang: zh-hant
+scenario: "一個全球應用程式儲存產品目錄的 JSON 文件，並需要在多個區域中以個位數毫秒完成讀取。"
+question: "哪一種資料儲存適合？"
+options:
+  - { id: a, text: "具多個區域的 Azure Cosmos DB" }
+  - { id: b, text: "單一區域的 Azure SQL Database" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+explanation:
+  correct: "Cosmos DB 是全球分散式的 NoSQL 資料庫，在您新增的任何區域都能提供低延遲的讀寫。"
+  wrong:
+    b: "它不是為多區域低延遲文件讀取而設計的。"
+    c: "這是檔案共用。"
+    d: "這是訊息服務。"

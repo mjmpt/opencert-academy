@@ -1,0 +1,16 @@
+id: az900-q-0036
+exam: az-900
+lang: it
+scenario: "Un direttore finanziario deve presentare al consiglio di amministrazione il budget IT per l'anno prossimo. Con i server fisici, i guasti hardware imprevisti e gli acquisti di emergenza rendevano la spesa difficile da prevedere. In Azure, prevede di stimare i costi con il calcolatore dei prezzi e di monitorarli rispetto ai budget."
+question: "Su quale vantaggio del cloud sta facendo affidamento?"
+options:
+  - { id: a, text: "Cost predictability" }
+  - { id: b, text: "Elasticity" }
+  - { id: c, text: "Geo-distribution" }
+  - { id: d, text: "Management in the cloud" }
+explanation:
+  correct: "La prevedibilità nel cloud ha due lati: prestazioni e costi. La prevedibilità dei costi significa che è possibile prevedere la spesa con strumenti come il calcolatore dei prezzi e monitorarla con Cost Management e i budget."
+  wrong:
+    b: L'elasticità è il ridimensionamento automatico con la domanda. Modifica la capacità, non la capacità di prevedere un budget.
+    c: La geodistribuzione riguarda l'esecuzione in più aree vicine agli utenti.
+    d: "La gestione nel cloud riguarda gli strumenti utilizzati per lavorare con le risorse, come il portale e la CLI."

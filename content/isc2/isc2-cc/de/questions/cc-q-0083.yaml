@@ -1,0 +1,16 @@
+id: cc-q-0083
+exam: isc2-cc
+lang: de
+scenario: "Nach einem Jahr mit Phishing-Simulationen sucht ein Unternehmen das beste Anzeichen dafür, dass Mitarbeitende zu einer Erkennungsebene werden."
+question: "Welche Kennzahl ist am aussagekräftigsten?"
+options:
+  - { id: a, text: "Eine steigende Melderate" }
+  - { id: b, text: "Die Anzahl versendeter E-Mails" }
+  - { id: c, text: "Die Anzahl gedruckter Poster" }
+  - { id: d, text: "Die Anzahl der Firewall-Regeln" }
+explanation:
+  correct: "Meldungen zeigen, dass Mitarbeitende Bedrohungen erkennen und eskalieren."
+  wrong:
+    b: "Das misst lediglich die Aktivität, nicht das Ergebnis."
+    c: "Das misst lediglich die Aktivität."
+    d: "Das steht in keinem Zusammenhang damit."

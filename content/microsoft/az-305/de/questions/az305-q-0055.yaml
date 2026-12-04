@@ -1,0 +1,16 @@
+id: az305-q-0055
+exam: az-305
+lang: de
+scenario: "Abteilungs-Dateifreigaben müssen nach Azure umziehen, während die Nutzer weiter damit arbeiten, ohne ein einziges Umschaltwochenende."
+question: "Was sollten Sie empfehlen?"
+options:
+  - { id: a, text: "Eine einmalige Kopie mit robocopy, danach werden die Nutzer umgestellt" }
+  - { id: b, text: "Data Box" }
+  - { id: c, text: "Azure File Sync mit Azure Files und den vorhandenen Dateiservern" }
+  - { id: d, text: "Azure Backup" }
+explanation:
+  correct: "File Sync hält die lokalen Server und die Azure-Dateifreigaben synchron, sodass die Nutzer während des Übergangs weiterarbeiten können."
+  wrong:
+    a: "Änderungen während der Kopie gehen verloren."
+    b: "Offline, nicht fortlaufend."
+    d: "Schutz, keine Migration."

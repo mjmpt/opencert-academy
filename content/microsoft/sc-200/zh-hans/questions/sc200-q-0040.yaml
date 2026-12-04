@@ -1,0 +1,16 @@
+id: sc200-q-0040
+exam: sc-200
+lang: zh-hans
+scenario: "一台设备正在主动与命令与控制服务器通信，但分析师仍需要从该设备上收集证据。"
+question: "哪项操作既能阻止攻击扩散，又能保持与 Defender 的连接？"
+options:
+  - { id: a, text: "关闭设备电源" }
+  - { id: b, text: "隔离设备" }
+  - { id: c, text: "删除用户账户" }
+  - { id: d, text: "仅运行全盘防病毒扫描" }
+explanation:
+  correct: "设备隔离会切断除连接 Defender for Endpoint 服务之外的所有网络连接，因此分析师仍可继续调查和响应。"
+  wrong:
+    a: "会破坏易失性证据并中断调查。"
+    c: "无法阻止该设备的网络连接。"
+    d: "在扫描期间通信仍会继续。"

@@ -1,0 +1,16 @@
+id: cissp-q-0030
+exam: isc2-cissp
+lang: es
+scenario: "Finanzas pide a TI que conceda a un nuevo analista acceso a la base de datos de nóminas."
+question: "¿Quién debe aprobar el acceso?"
+options:
+  - { id: a, text: "El propietario de los datos, según el rol del analista y su necesidad de conocer" }
+  - { id: b, text: "Cualquier administrador de bases de datos" }
+  - { id: c, text: "El propio analista" }
+  - { id: d, text: "El proveedor de la base de datos" }
+explanation:
+  correct: "El propietario aprueba el acceso a la información; TI lo implementa."
+  wrong:
+    b: "Los custodios lo implementan, pero no deciden."
+    c: "La autoaprobación rompe el control."
+    d: "Esa decisión no les corresponde."

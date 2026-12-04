@@ -1,0 +1,16 @@
+id: netp-q-0044
+exam: netplus
+lang: es
+scenario: "Los usuarios de la VLAN 20 en un conmutador de acceso no pueden alcanzar su puerta de enlace en el conmutador núcleo. Las demás VLAN funcionan."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "La VLAN 20 no está permitida en el troncal entre los conmutadores" }
+  - { id: b, text: "Spanning tree está en modo rápido" }
+  - { id: c, text: "Los puertos de acceso están en full duplex" }
+  - { id: d, text: "PoE está desactivado" }
+explanation:
+  correct: "Si una VLAN falta en la lista permitida del troncal, su tráfico no puede cruzar el troncal."
+  wrong:
+    b: "No es una causa."
+    c: "Es lo normal."
+    d: "No tiene relación con el alcance de la VLAN."

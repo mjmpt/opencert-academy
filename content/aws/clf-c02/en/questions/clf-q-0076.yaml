@@ -1,0 +1,31 @@
+id: clf-q-0076
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EC2 instance uses instance store for a cache and an EBS volume for its database. The instance is stopped for maintenance and started again."
+question: "What happens to the data?"
+options:
+  - { id: a, text: "Both keep their data" }
+  - { id: b, text: "Both lose their data" }
+  - { id: c, text: "The EBS data remains; the instance store data is lost" }
+  - { id: d, text: "The instance store data is copied to S3 automatically" }
+answer: [c]
+explanation:
+  correct: "Instance store is temporary storage on the host. EBS volumes keep their data when the instance stops."
+  wrong:
+    a: "Instance store data is lost when the instance stops."
+    b: "EBS volumes persist independently of the instance."
+    d: "No automatic copy happens."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
+    title: "What is Amazon EBS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["block storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

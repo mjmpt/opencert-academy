@@ -1,0 +1,31 @@
+id: aplus-q-0013
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A firewall must allow secure remote command-line access to a Linux server."
+question: "Which port?"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+answer: [b]
+explanation:
+  correct: "SSH uses TCP 22."
+  wrong:
+    a: "Telnet, unencrypted."
+    c: "RDP."
+    d: "SNMP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251 The Secure Shell (SSH) Protocol Architecture"
+    checked: 2026-11-24
+    expect: ["secure shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aif-q-0015
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A marketing team wants to call foundation models from several providers through one serverless API, without managing infrastructure."
+question: "Which AWS service fits?"
+options:
+  - { id: a, text: "Amazon SageMaker AI training jobs" }
+  - { id: b, text: "Amazon EC2 with GPUs" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Artifact" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock offers serverless access to foundation models from multiple providers through a single API."
+  wrong:
+    a: "Training jobs build models; they are not a multi-provider FM API."
+    b: "That requires managing infrastructure."
+    d: "Artifact provides compliance reports."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "What is Amazon Bedrock?"
+    checked: 2026-11-22
+    expect: ["amazon bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

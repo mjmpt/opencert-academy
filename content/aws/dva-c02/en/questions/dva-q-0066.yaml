@@ -1,0 +1,31 @@
+id: dva-q-0066
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Clients of a REST API suddenly receive 429 responses during a marketing campaign."
+question: "What do the responses indicate?"
+options:
+  - { id: a, text: "Requests exceed throttling limits for the account, stage, method or usage plan" }
+  - { id: b, text: "The Lambda function threw an exception" }
+  - { id: c, text: "The caller lacks IAM permission" }
+  - { id: d, text: "The path does not exist" }
+answer: [a]
+explanation:
+  correct: "API Gateway returns 429 Too Many Requests when request rate or burst limits are exceeded."
+  wrong:
+    b: "That usually returns 5xx."
+    c: "That returns 403."
+    d: "That returns 404 or 403."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+    title: "Throttle requests to your REST APIs"
+    checked: 2026-11-24
+    expect: ["throttl", "429"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: es
+scenario: "Las copias de seguridad de Azure SQL Database deben conservarse durante 10 años para una auditoría."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Retención de restauración a un punto en el tiempo de 10 años" }
+  - { id: b, text: "Directiva de retención a largo plazo (LTR)" }
+  - { id: c, text: "Replicación geográfica" }
+  - { id: d, text: "Exportar un BACPAC cada semana a mano" }
+explanation:
+  correct: "LTR conserva copias de seguridad semanales, mensuales o anuales durante hasta 10 años."
+  wrong:
+    a: "La retención de PITR está limitada a un periodo corto."
+    c: "La replicación no es retención de copias de seguridad."
+    d: "Es manual y propenso a errores."

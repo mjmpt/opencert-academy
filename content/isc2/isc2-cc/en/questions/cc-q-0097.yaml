@@ -1,0 +1,31 @@
+id: cc-q-0097
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A help desk agent can reset passwords but not change firewall rules."
+question: "Which principle is applied?"
+options:
+  - { id: a, text: "Least privilege" }
+  - { id: b, text: "Dual control" }
+  - { id: c, text: "Job rotation" }
+  - { id: d, text: "Availability" }
+answer: [a]
+explanation:
+  correct: "Least privilege gives only the rights needed for the task."
+  wrong:
+    b: "Needs two people."
+    c: "Moving duties."
+    d: "A security goal."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

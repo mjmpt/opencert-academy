@@ -1,0 +1,31 @@
+id: aif-q-0013
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A travel assistant confidently states a visa rule that does not exist."
+question: "What is this limitation called?"
+options:
+  - { id: a, text: "Overfitting" }
+  - { id: b, text: "Hallucination" }
+  - { id: c, text: "Latency" }
+  - { id: d, text: "Tokenization" }
+answer: [b]
+explanation:
+  correct: "A hallucination is a fluent, confident output that is false or not supported by the sources."
+  wrong:
+    a: "Overfitting is a training problem with new data."
+    c: "Latency is response time."
+    d: "Tokenization splits text into tokens."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+    title: "Generative AI Lens (AWS Well-Architected)"
+    checked: 2026-11-22
+    expect: ["generative ai lens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

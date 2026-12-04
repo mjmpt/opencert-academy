@@ -1,0 +1,16 @@
+id: clf-q-0083
+exam: clf-c02
+lang: it
+scenario: "Una startup ha bisogno di assistenza tecnica 24x7 da parte degli ingegneri AWS per il proprio carico di lavoro di produzione, ma non ha bisogno di un technical account manager. Vuole il piano attuale più economico che soddisfi questa esigenza."
+question: "Quale piano di supporto dovrebbe scegliere?"
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS Unified Operations" }
+explanation:
+  correct: "Business Support+ è il piano attuale che aggiunge assistenza tecnica 24x7 con accesso agli ingegneri AWS. Un TAM designato è incluso a partire da Enterprise Support."
+  wrong:
+    a: "Basic non include i casi di assistenza tecnica."
+    c: "Include un TAM, più di quanto serve."
+    d: "È il livello più alto, molto più di quanto serve."

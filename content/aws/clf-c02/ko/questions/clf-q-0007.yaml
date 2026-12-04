@@ -1,0 +1,16 @@
+id: clf-q-0007
+exam: clf-c02
+lang: ko
+scenario: "회사는 6개월 안에 데이터 센터를 떠나야 합니다. 애플리케이션을 바꾸지 않고 Linux 서버 80대를 Amazon EC2로 옮길 계획입니다."
+question: "이것은 어떤 마이그레이션 전략입니까?"
+options:
+  - { id: a, text: "Refactor" }
+  - { id: b, text: "Repurchase" }
+  - { id: c, text: "Replatform" }
+  - { id: d, text: "Rehost" }
+explanation:
+  correct: "서버를 있는 그대로 EC2로 옮기는 것이 Rehost이며, lift and shift라고도 합니다. 기한이 이동을 이끌 때 가장 빠른 경로입니다."
+  wrong:
+    a: "Refactor는 애플리케이션을 다시 설계하는 것이며, 시간이 더 오래 걸립니다."
+    b: "Repurchase는 애플리케이션을 다른 제품, 보통 SaaS로 대체하는 것입니다."
+    c: "Replatform에는 데이터베이스를 관리형 서비스로 옮기는 것처럼 작은 변경이 포함됩니다."

@@ -1,0 +1,16 @@
+id: a85-q-0016
+exam: hpe6-a85
+lang: es
+scenario: "Un par de switches de núcleo redundante necesita actualizar el firmware."
+question: "¿Cuál es el enfoque seguro?"
+options:
+  - { id: a, text: "Actualizar ambos miembros a la vez" }
+  - { id: b, text: "Saltarse el núcleo y actualizar solo el acceso" }
+  - { id: c, text: "Actualizar un miembro cada vez y verificar antes del segundo" }
+  - { id: d, text: "Actualizar en horas punta para probar la carga" }
+explanation:
+  correct: "Actualizar los miembros redundantes de uno en uno mantiene la red disponible."
+  wrong:
+    a: "Provoca una caída."
+    b: "Deja el núcleo vulnerable."
+    d: "Aumenta el riesgo."

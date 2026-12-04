@@ -1,0 +1,16 @@
+id: ccsp-q-0058
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Support-Team sendet Kundentickets an die gehostete API eines Large Language Model eines Anbieters, um Antworten zu entwerfen."
+question: "Was bleibt im Rahmen der geteilten Verantwortung Aufgabe des Kunden?"
+options:
+  - { id: a, text: "Entscheiden, welche Daten gesendet werden, wer die API aufrufen darf und wie Ausgaben vor der Verwendung geprüft werden" }
+  - { id: b, text: "Patchen der GPU-Server" }
+  - { id: c, text: "Trainieren des Basismodells" }
+  - { id: d, text: "Nichts, der Anbieter ist für jedes KI-Risiko verantwortlich" }
+explanation:
+  correct: "Der Kunde behält die Verantwortung für seine Daten, Identitäten und die Nutzung der Modellausgaben, einschließlich Prüfungen auf unsichere Ausgaben."
+  wrong:
+    b: "Der Anbieter betreibt die Infrastruktur."
+    c: "Der Anbieter trainiert das Basismodell."
+    d: "Daten und Nutzung verbleiben beim Kunden."

@@ -1,0 +1,16 @@
+id: clf-q-0048
+exam: clf-c02
+lang: it
+scenario: "Un team esamina i costi di trasferimento dei dati su AWS."
+question: "Quale affermazione è vera nella maggior parte dei casi?"
+options:
+  - { id: a, text: "I dati in arrivo da internet sono gratuiti, i dati in uscita verso internet sono addebitati" }
+  - { id: b, text: "I dati in uscita verso internet sono gratuiti, i dati in arrivo sono addebitati" }
+  - { id: c, text: "Tutti i trasferimenti di dati sono gratuiti dentro e fuori da AWS" }
+  - { id: d, text: "Il trasferimento dei dati è addebitato allo stesso modo in entrambe le direzioni" }
+explanation:
+  correct: "AWS in genere non addebita il trasferimento dei dati in ingresso. Il trasferimento in uscita verso internet è addebitato per GB ed è uno dei principali fattori di costo."
+  wrong:
+    b: "Le direzioni sono invertite."
+    c: "Il trasferimento in uscita e quello tra Regioni sono addebitati."
+    d: "Il traffico in ingresso è normalmente gratuito, quindi le due direzioni non hanno lo stesso prezzo."

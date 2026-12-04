@@ -1,0 +1,16 @@
+id: saa-q-0073
+exam: saa-c03
+lang: ja
+scenario: "安定したワークロードがEC2とFargateで稼働しており、インスタンスファミリーやリージョン間を移動する可能性があります。"
+question: "最も高い柔軟性を提供するコミットメントはどれですか？"
+options:
+  - { id: a, text: "Compute Savings Plan" }
+  - { id: b, text: "スタンダードリザーブドインスタンス" }
+  - { id: c, text: "EC2 Instance Savings Plan" }
+  - { id: d, text: "Dedicated Hosts" }
+explanation:
+  correct: "Compute Savings Plansはファミリー、リージョン、Fargate、Lambdaをまたいで適用されます。"
+  wrong:
+    b: "インスタンス属性に紐づきます。"
+    c: "ファミリーとリージョンに紐づきます。"
+    d: "割引モデルではありません。"

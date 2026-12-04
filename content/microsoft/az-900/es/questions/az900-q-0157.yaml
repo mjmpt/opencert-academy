@@ -1,0 +1,16 @@
+id: az900-q-0157
+exam: az-900
+lang: es
+scenario: "Un equipo quiere que cada entorno se construya a partir de archivos revisados en git en lugar de clics en el portal."
+question: "¿Qué práctica es esta?"
+options:
+  - { id: a, text: "Infraestructura como código" }
+  - { id: b, text: "Responsabilidad compartida" }
+  - { id: c, text: "Serverless" }
+  - { id: d, text: "Defensa en profundidad" }
+explanation:
+  correct: "La infraestructura como código define la infraestructura en archivos que las herramientas despliegan."
+  wrong:
+    b: "Trata de las obligaciones del proveedor y del cliente."
+    c: "Es un modelo de cómputo."
+    d: "Es un modelo de seguridad."

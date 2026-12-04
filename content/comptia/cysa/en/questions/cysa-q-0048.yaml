@@ -1,0 +1,31 @@
+id: cysa-q-0048
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Logs from firewalls, servers and cloud services use different time zones and formats, making correlation slow."
+question: "What should the SOC improve first?"
+options:
+  - { id: a, text: "Buy more storage" }
+  - { id: b, text: "Delete old logs" }
+  - { id: c, text: "Disable cloud logging" }
+  - { id: d, text: "Centralize logs with time synchronization and normalization" }
+answer: [d]
+explanation:
+  correct: "Log management needs consistent time and formats for analysis."
+  wrong:
+    a: "Does not fix correlation."
+    b: "Loses evidence."
+    c: "Loses visibility."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+    title: "SP 800-92 Rev. 1 Cybersecurity Log Management Planning Guide (NIST)"
+    checked: 2026-11-24
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

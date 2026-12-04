@@ -1,0 +1,29 @@
+# Banned phrases for OpenCert Academy text. One case-insensitive regular expression per line.
+# Lines starting with # are comments. Shared by lint.ps1 now and the Go linter later.
+\bunlock(s|ed|ing)?\b
+\bdive (into|deep)\b
+\bdeep[- ]dive\b
+\bseamless(ly)?\b
+\belevate(s|d)?\b
+\bempower(s|ed|ing|ment)?\b
+\bjourney\b
+\bgame[- ]chang(er|ing)\b
+\bcutting[- ]edge\b
+\brobust solution\b
+\bharness(ing)? the power\b
+\bfast[- ]paced world\b
+\bwhether you'?re\b
+\bit'?s not just\b
+\blook no further\b
+\bembark(s|ed|ing)?\b
+\bdelve\b
+\btapestry\b
+\bin the realm of\b
+\bever[- ]evolving\b
+\blandscape of\b
+\bnavigat(e|ing) the complexities\b
+\bsupercharge\b
+\blet'?s explore\b
+\bin conclusion\b
+\bplays a (crucial|pivotal|vital) role\b
+\bit is (important|worth) (to note|noting)\b

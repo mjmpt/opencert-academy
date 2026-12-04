@@ -1,0 +1,31 @@
+id: cbr-q-0094
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A server may be running a memory-only backdoor. The admin wants to reboot it immediately."
+question: "What does NIST SP 800-86 suggest?"
+options:
+  - { id: a, text: "Reboot first, then image the disk" }
+  - { id: b, text: "Collect volatile data such as memory before shutting down" }
+  - { id: c, text: "Format the disk to remove the backdoor" }
+  - { id: d, text: "Only collect remote logs" }
+answer: [b]
+explanation:
+  correct: "The order of volatility puts memory and network state before disk, so collect them first."
+  wrong:
+    a: "A reboot destroys memory evidence."
+    c: "That destroys evidence."
+    d: "Local volatile data would be lost."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0034
+exam: sc-900
+lang: ru
+scenario: "Аудитор запрашивает у компании отчет SOC 2 компании Microsoft для Microsoft 365."
+question: "Где команда по обеспечению соответствия требованиям может его получить?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "На портале Service Trust Portal публикуются аудиторские отчеты, сертификаты и документы о соответствии требованиям компании Microsoft."
+  wrong:
+    b: "Отслеживает Ваши собственные действия по обеспечению соответствия."
+    c: "Является системой SIEM."
+    d: "Обеспечивает удаленный доступ."

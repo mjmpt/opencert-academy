@@ -1,0 +1,21 @@
+id: clf-q-0013
+exam: clf-c02
+lang: es
+scenario: >
+  Una startup aloja su aplicación web en instancias de Amazon EC2.
+question: >
+  ¿Qué dos tareas son responsabilidad de la startup según el modelo de responsabilidad compartida de AWS? (Elija dos.)
+options:
+  - { id: a, text: "Aplicar parches al sistema operativo invitado" }
+  - { id: b, text: "Sustituir discos averiados del host físico" }
+  - { id: c, text: "Configurar las reglas del security group" }
+  - { id: d, text: "Control de acceso físico al centro de datos" }
+  - { id: e, text: "Mantener el hipervisor" }
+explanation:
+  correct: >
+    Con EC2 el cliente administra el sistema operativo invitado y sus parches, y configura el
+    acceso de red con security groups. Eso es seguridad en la nube.
+  wrong:
+    b: "El hardware físico es seguridad de la nube, de la que se encarga AWS."
+    d: "La seguridad física del centro de datos es trabajo de AWS."
+    e: "El hipervisor pertenece al lado de AWS del modelo."

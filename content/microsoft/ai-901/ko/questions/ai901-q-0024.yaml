@@ -1,0 +1,16 @@
+id: ai901-q-0024
+exam: ai-901
+lang: ko
+scenario: "내비게이션 앱은 자연스러운 음성으로 길 안내를 읽어 주어야 하며, 쉼 지점과 도로 이름의 발음을 제어해야 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "음성-텍스트 변환" }
+  - { id: b, text: "감정 분석" }
+  - { id: c, text: "객체 감지" }
+  - { id: d, text: "SSML을 사용한 텍스트-음성 변환" }
+explanation:
+  correct: "Azure Speech의 텍스트-음성 변환은 신경망 음성을 만들고, SSML은 쉼 지점, 속도, 발음을 제어합니다."
+  wrong:
+    a: "오디오를 텍스트로 바꿉니다."
+    b: "의견을 분석합니다."
+    c: "이미지에서 객체를 찾습니다."

@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: pt-br
+scenario: "Uma empresa quer exigir MFA só quando os usuários entram de fora da rede do escritório e bloquear o acesso ao aplicativo de folha de pagamento a partir de dispositivos fora de conformidade."
+question: "Qual recurso serve?"
+options:
+  - { id: a, text: "Padrões de segurança" }
+  - { id: b, text: "Acesso Condicional do Microsoft Entra" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Proteção de Senha" }
+explanation:
+  correct: "As políticas de Acesso Condicional usam sinais como local, conformidade do dispositivo e aplicativo para conceder ou bloquear, com exigências como MFA."
+  wrong:
+    a: "Aplicam uma base única; não conseguem mirar locais e aplicativos dessa forma."
+    c: "Filtra tráfego de rede."
+    d: "Controla a força das senhas."

@@ -1,0 +1,16 @@
+id: netp-q-0035
+exam: netplus
+lang: ja
+scenario: "ある企業では、コントロールプレーンとデータプレーンを分離した中央コントローラからネットワークデバイスを設定したいと考えています。"
+question: "これはどの概念ですか。"
+options:
+  - { id: a, text: "ポートミラーリング" }
+  - { id: b, text: "SDN (Software-Defined Networking)" }
+  - { id: c, text: "スパニングツリー" }
+  - { id: d, text: "リンクアグリゲーション" }
+explanation:
+  correct: "SDN は、転送デバイスをプログラムするコントローラに制御ロジックを集約します。"
+  wrong:
+    a: "トラフィックを複製する機能です。"
+    c: "ループを防止する機能です。"
+    d: "リンクを束ねる機能です。"

@@ -1,0 +1,31 @@
+id: cissp-q-0093
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company will resell SSDs from retired laptops."
+question: "Which sanitization method is appropriate?"
+options:
+  - { id: a, text: "Degaussing" }
+  - { id: b, text: "Quick format" }
+  - { id: c, text: "Cryptographic erase or the vendor's sanitize command, verified and documented" }
+  - { id: d, text: "Deleting user folders" }
+answer: [c]
+explanation:
+  correct: "SSDs need purge methods suited to flash, such as cryptographic erase or block erase, per NIST SP 800-88."
+  wrong:
+    a: "Does not work on SSDs."
+    b: "Leaves data recoverable."
+    d: "Leaves remanence."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cryptographic_erase
+    title: "Cryptographic erase (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["cryptographic erase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0144
+exam: az-900
+lang: zh-hans
+scenario: "财务部门希望按部门拆分 Azure 账单。"
+question: "应对资源应用什么？"
+options:
+  - { id: a, text: "资源锁" }
+  - { id: b, text: "诸如 Department=Sales 之类的标记" }
+  - { id: c, text: "可用性区域" }
+  - { id: d, text: "专用终结点" }
+explanation:
+  correct: "标记是名称和值对，成本分析可以按其进行分组。"
+  wrong:
+    a: "对报告无影响。"
+    c: "提供弹性。"
+    d: "属于网络功能。"

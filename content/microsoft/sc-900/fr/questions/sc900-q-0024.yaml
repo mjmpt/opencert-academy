@@ -1,0 +1,16 @@
+id: sc900-q-0024
+exam: sc-900
+lang: fr
+scenario: "Une entreprise souhaite une détection des menaces pour ses serveurs, ses comptes de stockage et ses bases de données SQL dans Azure et AWS."
+question: "Que faut-il activer dans Microsoft Defender for Cloud ?"
+options:
+  - { id: a, text: "Uniquement le CSPM de base" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Les plans Defender pour ces charges de travail (protection des charges de travail cloud)" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Les plans Defender ajoutent une protection des charges de travail, avec détection des menaces et alertes pour les serveurs, le stockage, les bases de données et d'autres ressources."
+  wrong:
+    a: "Repère les mauvaises configurations, mais ne détecte pas les attaques contre les charges de travail."
+    b: "Enregistre l'activité de Microsoft 365."
+    d: "Accès d'administration."

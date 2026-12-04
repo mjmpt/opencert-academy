@@ -1,0 +1,16 @@
+id: cc-q-0123
+exam: isc2-cc
+lang: es
+scenario: "Una prueba demuestra que un atacante podría encadenar un panel de administración expuesto y una regla débil de la API para llegar a la base de datos."
+question: "¿Qué tipo de prueba muestra esto?"
+options:
+  - { id: a, text: "Una prueba de penetración" }
+  - { id: b, text: "Solo un escaneo de vulnerabilidades" }
+  - { id: c, text: "Una revisión de políticas" }
+  - { id: d, text: "Un análisis de impacto en el negocio" }
+explanation:
+  correct: "Las pruebas de penetración explotan y encadenan debilidades para demostrar el impacto."
+  wrong:
+    b: "Encuentra problemas, pero no los explota ni los encadena."
+    c: "Solo documenta."
+    d: "Trata sobre el impacto de una caída."

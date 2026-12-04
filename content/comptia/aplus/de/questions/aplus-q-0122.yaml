@@ -1,0 +1,16 @@
+id: aplus-q-0122
+exam: aplus
+lang: de
+scenario: "Netzwerkadministratoren benötigen eine befehlsbezogene Autorisierung und vollständige Verschlüsselung der Nutzdaten bei der Anmeldung an Switches."
+question: "Welches AAA-Protokoll erfüllt diese Anforderungen?"
+options:
+  - { id: a, text: "TACACS+" }
+  - { id: b, text: "RADIUS" }
+  - { id: c, text: "Kerberos" }
+  - { id: d, text: "WPS" }
+explanation:
+  correct: "TACACS+ verwendet TCP, verschlüsselt die Nutzlast vollständig und trennt die AAA-Funktionen."
+  wrong:
+    b: "Verschlüsselt nur das Passwort und kombiniert Authentifizierung und Autorisierung."
+    c: "Domänenanmeldung."
+    d: "WLAN-Kopplung."

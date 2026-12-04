@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: de
+scenario: "Eine Einzelhandelskette betreibt ihre Kassensysteme in jeder Filiale vor Ort und ihre Bestellanwendung auf AWS, verbunden über ein VPN."
+question: "Um welches Bereitstellungsmodell handelt es sich?"
+options:
+  - { id: a, text: "Cloud" }
+  - { id: b, text: "On-Premises" }
+  - { id: c, text: "Hybrid" }
+  - { id: d, text: "Software as a Service" }
+explanation:
+  correct: "Eine hybride Bereitstellung verbindet Cloud-Ressourcen mit bestehenden Systemen, die On-Premises verbleiben."
+  wrong:
+    a: "Bei einer Cloud-Bereitstellung laufen alle Komponenten in der Cloud."
+    b: "On-Premises hält alles im eigenen Rechenzentrum des Unternehmens."
+    d: "SaaS ist ein Servicemodell, kein Bereitstellungsmodell."

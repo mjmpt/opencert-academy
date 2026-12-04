@@ -1,0 +1,31 @@
+id: az305-q-0042
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs custom Kubernetes operators and a service mesh across 30 microservices."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Container Apps" }
+  - { id: b, text: "App Service" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "Azure Kubernetes Service" }
+answer: [d]
+explanation:
+  correct: "AKS gives a managed control plane with the full Kubernetes API for operators and meshes."
+  wrong:
+    a: "Does not expose the Kubernetes API for custom operators."
+    b: "Not a container orchestrator."
+    c: "Event-driven code."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/aks/what-is-aks
+    title: "What is AKS? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["kubernetes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

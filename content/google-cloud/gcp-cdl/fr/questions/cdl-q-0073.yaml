@@ -1,0 +1,16 @@
+id: cdl-q-0073
+exam: gcp-cdl
+lang: fr
+scenario: "Une équipe fixe un objectif selon lequel 99,9 % des demandes de commande réussissent en moins de 500 ms sur 30 jours."
+question: "Comment s'appelle cette cible ?"
+options:
+  - { id: a, text: "Un objectif de niveau de service (SLO)" }
+  - { id: b, text: "Un accord de niveau de service (SLA)" }
+  - { id: c, text: "Un indicateur de niveau de service (SLI)" }
+  - { id: d, text: "Un rapport d'erreurs" }
+explanation:
+  correct: "Un SLO est la valeur cible d'un SLI sur une période ; l'écart en dessous de 100 % constitue le budget d'erreur."
+  wrong:
+    b: "Un SLA est un contrat assorti de conséquences pour les clients."
+    c: "Le SLI est la mesure elle-même, et non la cible."
+    d: "Error Reporting regroupe les erreurs d'application."

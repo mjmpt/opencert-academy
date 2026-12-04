@@ -1,0 +1,36 @@
+id: clf-q-0050
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company has 12 AWS accounts with 12 separate bills. Finance wants one invoice and
+  the benefit of combined usage for volume pricing.
+question: >
+  What should the company set up?
+options:
+  - { id: a, text: "AWS Organizations with consolidated billing" }
+  - { id: b, text: "Cost allocation tags in each account" }
+  - { id: c, text: "An AWS Budget per account" }
+  - { id: d, text: "IAM Identity Center" }
+answer: [a]
+explanation:
+  correct: >
+    Consolidated billing in AWS Organizations gives one bill for all member accounts and
+    combines their usage for volume pricing tiers.
+  wrong:
+    b: Tags help split costs but do not merge bills.
+    c: Budgets alert on spend; they do not merge bills.
+    d: Identity Center manages sign-in, not billing.
+sources:
+  - url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html
+    title: Consolidated billing for AWS Organizations (AWS documentation)
+    checked: 2026-11-22
+    expect: ["consolidated billing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

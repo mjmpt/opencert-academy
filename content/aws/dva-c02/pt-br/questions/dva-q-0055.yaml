@@ -1,0 +1,16 @@
+id: dva-q-0055
+exam: dva-c02
+lang: pt-br
+scenario: "Uma implantação de Lambda com o CodeDeploy precisa invocar a nova versão com um evento de teste e interromper a implantação se o resultado estiver errado, antes que os clientes recebam tráfego."
+question: "Onde essa verificação deve rodar?"
+options:
+  - { id: a, text: "Em uma função de hook BeforeAllowTraffic que informa Succeeded ou Failed" }
+  - { id: b, text: "Em um hook AfterAllowTraffic" }
+  - { id: c, text: "Na fase install do CodeBuild" }
+  - { id: d, text: "Em um hook ApplicationStart" }
+explanation:
+  correct: "O BeforeAllowTraffic roda antes de o tráfego ser movido para a nova versão, e o hook precisa chamar PutLifecycleEventHookExecutionStatus."
+  wrong:
+    b: "Roda depois que todo o tráfego foi movido."
+    c: "Roda antes da implantação, sem nenhuma versão implantada."
+    d: "Esse hook é para implantações em EC2 e on-premises."

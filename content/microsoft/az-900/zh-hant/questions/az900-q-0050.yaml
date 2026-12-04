@@ -1,0 +1,19 @@
+id: az900-q-0050
+exam: az-900
+lang: zh-hant
+scenario: >
+  某公司將舊有的 HR 應用程式遷移至 Azure VM。該應用程式使用 Kerberos 對使用者進行身分驗證，並需要將伺服器加入具有群組原則的網域。公司不想在 Azure 中部署、修補或備份網域控制站。
+question: >
+  公司應該使用哪一項服務？
+options:
+  - { id: a, text: "Microsoft Entra Domain Services" }
+  - { id: b, text: "Microsoft Entra 條件式存取" }
+  - { id: c, text: "Azure 角色型存取控制" }
+  - { id: d, text: "Microsoft Entra B2B 協同合作" }
+explanation:
+  correct: >
+    Microsoft Entra Domain Services 提供受管理的網域服務，例如網域加入、群組原則、LDAP 以及 Kerberos 或 NTLM 身分驗證，而不需要執行您自己的網域控制站。
+  wrong:
+    b: 條件式存取設定登入條件，它不提供網域或 Kerberos。
+    c: Azure RBAC 控制誰可以管理 Azure 資源，它不是網域服務。
+    d: B2B 協同合作將外部使用者邀請為客體，它不會將伺服器加入網域。

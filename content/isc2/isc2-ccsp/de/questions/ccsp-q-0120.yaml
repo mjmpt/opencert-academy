@@ -1,0 +1,16 @@
+id: ccsp-q-0120
+exam: isc2-ccsp
+lang: de
+scenario: "Das Datenbankpasswort einer Anwendung liegt in einer Konfigurationsdatei im Code-Repository und wurde seit drei Jahren nicht geändert."
+question: "Welche IAM-Verbesserung ist am besten?"
+options:
+  - { id: a, text: "Das Passwort in Base64 kodieren" }
+  - { id: b, text: "Es in einem Secrets Manager mit Zugriff per Workload-Identität und automatischer Rotation speichern" }
+  - { id: c, text: "Es per E-Mail an das Team senden" }
+  - { id: d, text: "Es verlängern und in der Datei belassen" }
+explanation:
+  correct: "Secrets Manager halten Zugangsdaten aus dem Code fern, steuern den Zugriff und rotieren sie."
+  wrong:
+    a: "Kodierung ist kein Schutz."
+    c: "Verbreitet das Geheimnis weiter."
+    d: "Weiterhin im Repository offengelegt."

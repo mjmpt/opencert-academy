@@ -1,0 +1,16 @@
+id: az900-q-0139
+exam: az-900
+lang: ru
+scenario: "Директор по информационной безопасности хочет получить оценку состояния безопасности Azure с приоритетными рекомендациями."
+question: "Какая служба предоставляет это?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Оповещения Azure Monitor" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Defender for Cloud показывает оценку безопасности (secure score) и рекомендации по безопасности."
+  wrong:
+    a: "Состояние платформы."
+    b: "Оповещения по метрикам и логам."
+    d: "Миграция."

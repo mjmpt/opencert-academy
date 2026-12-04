@@ -1,0 +1,31 @@
+id: cbr-q-0118
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Thousands of compromised IoT devices send traffic to a company's website at the same time, taking it offline."
+question: "What kind of attack is this?"
+options:
+  - { id: a, text: "Man-in-the-middle" }
+  - { id: b, text: "ARP spoofing" }
+  - { id: c, text: "SQL injection" }
+  - { id: d, text: "Distributed denial of service" }
+answer: [d]
+explanation:
+  correct: "A DDoS uses many sources, often a botnet, to overwhelm a target's resources."
+  wrong:
+    a: "Intercepts traffic."
+    b: "Local network attack."
+    c: "Application attack."
+sources:
+  - url: https://attack.mitre.org/techniques/T1498/
+    title: "Network Denial of Service, technique T1498 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["denial of service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

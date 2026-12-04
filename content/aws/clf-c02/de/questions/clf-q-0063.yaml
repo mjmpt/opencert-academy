@@ -1,0 +1,16 @@
+id: clf-q-0063
+exam: clf-c02
+lang: de
+scenario: "Ein Gesundheitsunternehmen muss seinem Prüfer jedes Quartal Nachweise für Dutzende Kontrollen vorlegen. Derzeit sammeln Mitarbeitende Screenshots manuell."
+question: "Welcher Service sammelt Nachweise kontinuierlich und ordnet sie einem Compliance-Framework zu?"
+options:
+  - { id: a, text: "AWS Audit Manager" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "Amazon Inspector" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Audit Manager automatisiert die Nachweiserfassung und ordnet sie für Audits nach Framework-Kontrollen."
+  wrong:
+    b: "Artifact stellt die eigenen Berichte von AWS bereit, keine Nachweise über Ihre Kontrollen."
+    c: "Inspector findet Sicherheitslücken in Software."
+    d: "Trusted Advisor liefert Best-Practice-Empfehlungen, keine Audit-Nachweise."

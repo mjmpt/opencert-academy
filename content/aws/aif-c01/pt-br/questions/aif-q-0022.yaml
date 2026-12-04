@@ -1,0 +1,16 @@
+id: aif-q-0022
+exam: aif-c01
+lang: pt-br
+scenario: "Uma equipe de suporte acrescenta a um prompt de classificação cinco e-mails de exemplo, cada um com a categoria correta."
+question: "Que técnica é essa?"
+options:
+  - { id: a, text: "Prompt zero-shot" }
+  - { id: b, text: "Prompt few-shot" }
+  - { id: c, text: "Ajuste fino" }
+  - { id: d, text: "Prompt com cadeia de raciocínio" }
+explanation:
+  correct: "Incluir vários exemplos no prompt é prompt few-shot."
+  wrong:
+    a: "O zero-shot não tem exemplos."
+    c: "O ajuste fino muda os pesos do modelo por treinamento."
+    d: "A cadeia de raciocínio pede raciocínio passo a passo."

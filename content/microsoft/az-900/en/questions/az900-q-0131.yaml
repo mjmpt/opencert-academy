@@ -1,0 +1,31 @@
+id: az900-q-0131
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sign-ins from outside the office network must require MFA, but not sign-ins from inside."
+question: "Which feature makes this decision?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Resource Health" }
+  - { id: c, text: "Conditional Access" }
+  - { id: d, text: "Storage firewall" }
+answer: [c]
+explanation:
+  correct: "Conditional Access uses signals such as location to require MFA or block."
+  wrong:
+    a: "Governs resources."
+    b: "Resource status."
+    d: "Protects storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    title: "What is Conditional Access? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Conditional Access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

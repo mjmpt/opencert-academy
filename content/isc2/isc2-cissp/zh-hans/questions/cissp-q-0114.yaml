@@ -1,0 +1,16 @@
+id: cissp-q-0114
+exam: isc2-cissp
+lang: zh-hans
+scenario: "高管前往一个高风险国家进行谈判。"
+question: "最佳的设备使用做法是什么？"
+options:
+  - { id: a, text: "携带平时使用的、存有全部文件的笔记本电脑" }
+  - { id: b, text: "使用酒店商务中心的电脑" }
+  - { id: c, text: "为通过边境检查而关闭加密" }
+  - { id: d, text: "配发干净的借用设备，只存放所需数据，返回后进行检查或擦除" }
+explanation:
+  correct: "借用设备可以限制在境外可能丢失或遭入侵的数据范围。"
+  wrong:
+    a: "暴露面最大。"
+    b: "不可信。"
+    c: "会削弱保护。"

@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: ko
+scenario: "고객은 AI가 작성하고 직원이 검토한 편지를 받습니다."
+question: "어떤 관행이 투명성을 뒷받침합니까?"
+options:
+  - { id: a, text: "AI에 관한 언급을 모두 삭제하기" }
+  - { id: b, text: "AI가 작성을 도왔고 사람이 편지를 검토했다고 고객에게 알리기" }
+  - { id: c, text: "더 큰 모델 사용하기" }
+  - { id: d, text: "로깅 끄기" }
+explanation:
+  correct: "AI 사용 사실을 밝히면 사람들이 AI가 어떻게 쓰이는지 이해하는 데 도움이 됩니다."
+  wrong:
+    a: "AI 사용을 숨깁니다."
+    c: "관련이 없습니다."
+    d: "책임성을 떨어뜨립니다."

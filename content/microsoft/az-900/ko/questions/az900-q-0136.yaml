@@ -1,0 +1,17 @@
+id: az900-q-0136
+exam: az-900
+lang: ko
+scenario: "관리자는 변경 작업을 위해 필요한 1시간 동안만 관리자 권한을 부여받습니다."
+question: "적용된 제로 트러스트 원칙은 무엇입니까?"
+options:
+  - { id: a, text: "명시적 검증" }
+  - { id: b, text: "최소 권한 액세스 사용" }
+  - { id: c, text: "침해 가정" }
+  - { id: d, text: "소비 기반 모델" }
+answer: [b]
+explanation:
+  correct: "최소 권한에는 적시(just-in-time) 및 필요 최소한의(just-enough) 액세스가 포함됩니다."
+  wrong:
+    a: "모든 신호로 인증하는 것과 관련됩니다."
+    c: "영향 범위를 제한하고 위협을 감지하는 것과 관련됩니다."
+    d: "가격 책정 모델입니다."

@@ -1,0 +1,16 @@
+id: dva-q-0031
+exam: dva-c02
+lang: ja
+scenario: "開発者のノートPCには既定のプロファイルと、ロールを引き受けるauditという名前のプロファイルがあります。スクリプトはauditロールを使わなければなりません。"
+question: "スクリプトは、AWS CLIでどのようにそれを選択すべきですか。"
+options:
+  - { id: a, text: "--profile auditを渡すか、AWS_PROFILE=auditを設定する" }
+  - { id: b, text: "ロールのキーを既定のプロファイルにコピーする" }
+  - { id: c, text: "AWS_REGION=auditを設定する" }
+  - { id: d, text: "ノートPCを許可するようにロールの信頼ポリシーを編集する" }
+explanation:
+  correct: "CLIの設定ファイルの名前付きプロファイルは、role_arnとsource_profileを使えます。--profileまたはAWS_PROFILEでそれらを選択します。"
+  wrong:
+    b: "ロールには長期的なキーがありません。"
+    c: "リージョンは認証情報の設定ではありません。"
+    d: "信頼ポリシーは、マシンではなくプリンシパルを指定します。"

@@ -1,0 +1,31 @@
+id: cc-q-0024
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security lead wants a metric showing how fast the team contains threats after they are noticed."
+question: "Which metric fits?"
+options:
+  - { id: a, text: "Mean time between failures" }
+  - { id: b, text: "Recovery point objective" }
+  - { id: c, text: "Percentage of staff trained" }
+  - { id: d, text: "Mean time to respond (MTTR)" }
+answer: [d]
+explanation:
+  correct: "Mean time to respond measures how long it takes from detection to containment or resolution."
+  wrong:
+    a: "That is a reliability measure for hardware."
+    b: "RPO is about acceptable data loss."
+    c: "That measures awareness coverage."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/metrics
+    title: "Metrics (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

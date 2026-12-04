@@ -1,0 +1,16 @@
+id: aif-q-0051
+exam: aif-c01
+lang: es
+scenario: "Un chatbot cita con total seguridad una cláusula de devolución que no existe en las políticas de la empresa."
+question: "¿Cómo se llama esta limitación?"
+options:
+  - { id: a, text: "No determinismo" }
+  - { id: b, text: "Alucinación" }
+  - { id: c, text: "Subajuste" }
+  - { id: d, text: "Latencia" }
+explanation:
+  correct: "Una alucinación es una salida fluida y segura de sí misma que no está respaldada por hechos ni por fuentes."
+  wrong:
+    a: "El no determinismo es la variación entre ejecuciones; aquí el problema es el contenido inventado."
+    c: "El subajuste es un problema de entrenamiento de modelos demasiado simples."
+    d: "La latencia es el tiempo de respuesta."

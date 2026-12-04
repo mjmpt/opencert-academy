@@ -1,0 +1,31 @@
+id: sc200-q-0018
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A firewall appliance can only send CEF messages over syslog. It cannot run an agent."
+question: "How should it be connected to Sentinel?"
+options:
+  - { id: a, text: "Send CEF to a Linux log forwarder that runs AMA, configured by the CEF via AMA connector and a data collection rule" }
+  - { id: b, text: "Install AMA on the firewall" }
+  - { id: c, text: "Use the Windows Security Events connector" }
+  - { id: d, text: "Upload CSV files weekly" }
+answer: [a]
+explanation:
+  correct: "CEF via AMA uses a Linux forwarder with the Azure Monitor Agent that receives syslog and CEF and sends it to the workspace."
+  wrong:
+    b: "The appliance cannot run an agent."
+    c: "For Windows events."
+    d: "Not near real time."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama
+    title: "Ingest syslog and CEF messages with AMA (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["syslog", "common event format", "log forwarder"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

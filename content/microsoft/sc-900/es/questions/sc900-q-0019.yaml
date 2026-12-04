@@ -1,0 +1,16 @@
+id: sc900-q-0019
+exam: sc-900
+lang: es
+scenario: "Los administradores se conectan a máquinas virtuales de Azure por RDP usando direcciones IP públicas."
+question: "¿Qué servicio les permite conectarse desde Azure Portal sobre TLS sin IP públicas en las máquinas?"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+explanation:
+  correct: "Azure Bastion ofrece acceso RDP y SSH desde el portal sin exponer las máquinas virtuales."
+  wrong:
+    a: "Filtra tráfico; no es una puerta de acceso remoto."
+    b: "Mitiga ataques."
+    d: "Es un SIEM."

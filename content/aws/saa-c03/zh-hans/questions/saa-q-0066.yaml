@@ -1,0 +1,16 @@
+id: saa-q-0066
+exam: saa-c03
+lang: zh-hans
+scenario: "五十个 VPC 和两个本地站点必须实现互联，而不能使用网状对等连接链路。"
+question: "哪项服务最合适？"
+options:
+  - { id: a, text: "在所有 VPC 之间两两建立对等连接" }
+  - { id: b, text: "互联网网关" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "NAT 网关" }
+explanation:
+  correct: "Transit Gateway 是一个连接众多 VPC 和本地网络的枢纽。"
+  wrong:
+    a: "无法扩展，且不支持传递路由。"
+    b: "用于公网访问。"
+    d: "仅支持出站互联网访问。"

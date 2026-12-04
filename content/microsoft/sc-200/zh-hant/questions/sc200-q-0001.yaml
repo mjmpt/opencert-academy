@@ -1,0 +1,16 @@
+id: sc200-q-0001
+exam: sc-200
+lang: zh-hant
+scenario: "SOC 主管希望每當 Microsoft Defender XDR 中建立高嚴重性事件時，便寄送電子郵件至值班信箱。"
+question: "分析師應該設定哪一個項目？"
+options:
+  - { id: a, text: "Microsoft Sentinel 活頁簿" }
+  - { id: b, text: "Defender 入口網站設定中的事件電子郵件通知規則" }
+  - { id: c, text: "受攻擊面減少規則" }
+  - { id: d, text: "裝置群組" }
+explanation:
+  correct: "Defender XDR 電子郵件通知規則會針對符合嚴重性及其他條件的新事件傳送電子郵件。"
+  wrong:
+    a: "活頁簿用於資料視覺化，不會傳送事件電子郵件。"
+    c: "ASR 規則用於封鎖端點上的行為。"
+    d: "裝置群組用於限定權限與自動化範圍。"

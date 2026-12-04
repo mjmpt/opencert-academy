@@ -1,0 +1,16 @@
+id: aif-q-0030
+exam: aif-c01
+lang: ko
+scenario: "회사는 생성형 AI 어시스턴트가 혐오 표현을 차단하고, 경쟁사에 관한 질문을 거부하며, 고객의 전화번호를 가리기를 원합니다."
+question: "어떤 AWS 기능이 이런 통제를 제공합니까?"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon Bedrock Guardrails" }
+  - { id: d, text: "SageMaker JumpStart" }
+explanation:
+  correct: "Bedrock Guardrails는 콘텐츠 필터, 거부 주제, 가리기 기능이 있는 민감 정보 필터를 제공합니다."
+  wrong:
+    a: "Config는 리소스 구성을 추적합니다."
+    b: "Inspector는 소프트웨어 취약성을 스캔합니다."
+    d: "JumpStart는 배포할 모델을 제공합니다."

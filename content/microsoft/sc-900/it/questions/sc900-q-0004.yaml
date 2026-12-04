@@ -1,0 +1,16 @@
+id: sc900-q-0004
+exam: sc-900
+lang: it
+scenario: "Un regolamento prevede che i dati personali raccolti in un paese siano soggetti alle leggi di quel paese, ovunque vengano elaborati."
+question: "A quale concetto corrisponde questa descrizione?"
+options:
+  - { id: a, text: "Residenza dei dati" }
+  - { id: b, text: "Sovranità dei dati" }
+  - { id: c, text: "Classificazione dei dati" }
+  - { id: d, text: "Difesa in profondità" }
+explanation:
+  correct: "La sovranità dei dati significa che i dati sono soggetti alle leggi del paese in cui vengono raccolti o conservati."
+  wrong:
+    a: "La residenza indica dove i dati sono conservati fisicamente."
+    c: "Questo etichetta i dati in base alla sensibilità."
+    d: "Un approccio di sicurezza a più livelli."

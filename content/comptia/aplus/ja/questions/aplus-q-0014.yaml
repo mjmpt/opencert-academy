@@ -1,0 +1,16 @@
+id: aplus-q-0014
+exam: aplus
+lang: ja
+scenario: "ビデオ通話アプリでパケットが失われたとき、再送のために一時停止するのではなく、短い乱れを伴いながら動作し続けています。"
+question: "どのトランスポートプロトコルを使用している可能性が最も高いですか。"
+options:
+  - { id: a, text: "UDP" }
+  - { id: b, text: "TCP" }
+  - { id: c, text: "ICMP" }
+  - { id: d, text: "SMB" }
+explanation:
+  correct: "リアルタイムメディアは再送を行わない UDP を好みます。"
+  wrong:
+    b: "TCP は失われたデータを再送するため、映像や音声が停止してしまいます。"
+    c: "診断に使用されます。"
+    d: "ファイル共有プロトコルです。"

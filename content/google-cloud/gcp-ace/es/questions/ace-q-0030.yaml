@@ -1,0 +1,16 @@
+id: ace-q-0030
+exam: gcp-ace
+lang: es
+scenario: "Una base de datos de Cloud SQL debe poder restaurarse a su estado de ayer a las 14:32, antes de una actualización por lotes defectuosa."
+question: "¿Qué función lo hace posible?"
+options:
+  - { id: a, text: "Réplicas de lectura" }
+  - { id: b, text: "Recuperación a un momento determinado" }
+  - { id: c, text: "Reglas de ciclo de vida de Cloud Storage" }
+  - { id: d, text: "Ventanas de mantenimiento" }
+explanation:
+  correct: "La recuperación a un momento determinado usa copias de seguridad y registros para restaurar un instante concreto."
+  wrong:
+    a: "Las réplicas también copian la actualización defectuosa."
+    c: "No tienen relación con las bases de datos."
+    d: "Controlan el momento de las actualizaciones."

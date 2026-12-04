@@ -1,0 +1,16 @@
+id: sc200-q-0003
+exam: sc-200
+lang: it
+scenario: "Prima di applicare una regola di riduzione della superficie di attacco che blocca le app Office dal creare processi figli, il team vuole sapere quali macro aziendali potrebbe interrompere."
+question: "Quale modalità devono usare per prima?"
+options:
+  - { id: a, text: "Modalità Audit" }
+  - { id: b, text: "Modalità Block" }
+  - { id: c, text: "Disabilitata" }
+  - { id: d, text: "Modalità Warn per tutti gli utenti senza verifica" }
+explanation:
+  correct: "La modalità Audit registra ciò che la regola avrebbe bloccato, così il team può verificare l'impatto e aggiungere esclusioni prima di bloccare."
+  wrong:
+    b: "Interromperebbe i processi prima di conoscere l'impatto."
+    c: "Non registra nulla."
+    d: "Gli utenti possono aggirarla, e manca comunque una verifica dell'impatto."

@@ -1,0 +1,31 @@
+id: az305-q-0024
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Documents must survive a full region outage, and the app must be able to read them even before a failover."
+question: "Which redundancy option fits best?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "GRS without read access" }
+answer: [c]
+explanation:
+  correct: "RA-GZRS replicates across zones and to a secondary region, and allows reads from the secondary endpoint at any time."
+  wrong:
+    a: "One datacenter."
+    b: "Zones in one region only."
+    d: "Secondary not readable before failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+    title: "Azure Storage redundancy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["zone-redundant"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

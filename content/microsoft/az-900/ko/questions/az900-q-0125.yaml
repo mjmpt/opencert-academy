@@ -1,0 +1,16 @@
+id: az900-q-0125
+exam: az-900
+lang: ko
+scenario: "회사가 Azure에서 대량의 데이터를 자체 데이터센터로 내보내야 합니다."
+question: "물리적으로 이 작업을 수행할 수 있는 옵션은 무엇입니까?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "아카이브 계층" }
+explanation:
+  correct: "Data Box는 Azure로의 가져오기와 Azure로부터의 내보내기를 모두 지원합니다."
+  wrong:
+    a: "워크로드를 Azure로 이동합니다."
+    b: "네트워크를 통한 동기화입니다."
+    d: "스토리지 계층입니다."

@@ -1,0 +1,19 @@
+id: az900-q-0019
+exam: az-900
+lang: fr
+scenario: >
+  La facture Azure d'un district scolaire a augmenté de 30 pour cent en un trimestre. Le responsable informatique soupçonne la présence de machines virtuelles surdimensionnées et inactives, mais n'a pas le temps de les examiner une par une manuellement.
+question: >
+  Quel service Azure fournit des recommandations personnalisées pour réduire ce coût ?
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure Service Health" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: >
+    Azure Advisor analyse la configuration et l'utilisation de vos ressources et formule des recommandations, y compris des recommandations de coûts telles que le redimensionnement ou l'arrêt des machines virtuelles sous-utilisées.
+  wrong:
+    b: Service Health signale les incidents Azure et la maintenance planifiée, et non les économies de coûts.
+    c: Azure Arc étend la gestion Azure aux ressources situées en dehors d'Azure.
+    d: Microsoft Purview gère la gouvernance et la conformité des données, et non le dimensionnement des machines virtuelles.

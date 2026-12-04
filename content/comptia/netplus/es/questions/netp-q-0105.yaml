@@ -1,0 +1,16 @@
+id: netp-q-0105
+exam: netplus
+lang: es
+scenario: "Un host puede hacer ping a otros hosts de su subred, pero no a nada más allá de ella."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "Una puerta de enlace predeterminada incorrecta o faltante" }
+  - { id: b, text: "Un cable en mal estado" }
+  - { id: c, text: "Falla de DNS" }
+  - { id: d, text: "Full duplex" }
+explanation:
+  correct: "Sin una puerta de enlace correcta, el tráfico no puede salir de la subred local."
+  wrong:
+    b: "Los pings locales también fallarían."
+    c: "Los pings a direcciones IP seguirían funcionando."
+    d: "Es lo normal."

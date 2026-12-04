@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: es
+scenario: "Una empresa mantiene sus servidores de desarrollo en AWS funcionando toda la noche y todos los fines de semana, aunque los desarrolladores solo trabajan de 8 a. m. a 6 p. m. entre semana."
+question: "¿Qué cambio reduce el costo de forma más directa?"
+options:
+  - { id: a, text: "Comprar una instancia reservada de tres años para cada servidor" }
+  - { id: b, text: "Programar que los servidores se detengan fuera del horario laboral" }
+  - { id: c, text: "Pasar los servidores a Dedicated Hosts" }
+  - { id: d, text: "Activar AWS Shield Advanced" }
+explanation:
+  correct: "Con el pago por uso, detener las instancias cuando nadie las usa elimina la mayor parte de su costo de cómputo. La automatización es una parte central de la economía de la nube."
+  wrong:
+    a: "Un compromiso descuenta horas que quizá no necesita en absoluto."
+    c: "Los Dedicated Hosts sirven para licencias y cumplimiento, y cuestan más."
+    d: "Shield Advanced es protección contra DDoS, no un ahorro de costos."

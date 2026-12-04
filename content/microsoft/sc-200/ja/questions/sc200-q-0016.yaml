@@ -1,0 +1,16 @@
+id: sc200-q-0016
+exam: sc-200
+lang: ja
+scenario: "コストを抑えるため、ドメイン コントローラーは選択したセキュリティ イベント ID のみを Sentinel に送信する必要があります。"
+question: "どの方式が適合しますか？"
+options:
+  - { id: a, text: "すべてのイベントを対象としたレガシの Log Analytics エージェント" }
+  - { id: b, text: "XPath でイベント ID をフィルターするデータ収集ルールを使用した Windows Security Events via AMA" }
+  - { id: c, text: "Azure アクティビティ ログ コネクタ" }
+  - { id: d, text: "Syslog via AMA" }
+explanation:
+  correct: "AMA コネクタはデータ収集ルールを使用し、XPath クエリで特定のイベントを選択できます。"
+  wrong:
+    a: "廃止されたエージェントであり、詳細なフィルタリングができません。"
+    c: "Windows イベントではなく、Azure コントロール プレーンのアクティビティを収集します。"
+    d: "Linux の syslog 用です。"

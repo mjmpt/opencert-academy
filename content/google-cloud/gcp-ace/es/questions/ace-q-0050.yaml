@@ -1,0 +1,16 @@
+id: ace-q-0050
+exam: gcp-ace
+lang: es
+scenario: "Una empresa debe conservar archivos de cumplimiento durante 7 años y prevé leerlos menos de una vez al año."
+question: "¿Qué clase de Cloud Storage es la más rentable?"
+options:
+  - { id: a, text: "Archive" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Nearline" }
+  - { id: d, text: "Coldline" }
+explanation:
+  correct: "El almacenamiento Archive tiene el coste de almacenamiento más bajo para datos a los que se accede menos de una vez al año."
+  wrong:
+    b: "Es el coste de almacenamiento más alto."
+    c: "Para un acceso aproximadamente mensual."
+    d: "Para un acceso aproximadamente trimestral."

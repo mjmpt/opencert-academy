@@ -1,0 +1,36 @@
+id: clf-q-0025
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A factory needs a private connection to its VPC with consistent latency for large
+  daily data transfers. Traffic must not cross the public internet.
+question: >
+  Which option meets these needs?
+options:
+  - { id: a, text: "AWS Site-to-Site VPN" }
+  - { id: b, text: "AWS Client VPN" }
+  - { id: c, text: "AWS Direct Connect" }
+  - { id: d, text: "An internet gateway with a public IP" }
+answer: [c]
+explanation:
+  correct: >
+    Direct Connect is a dedicated private network connection to AWS, with steady
+    bandwidth and latency, and it does not use the public internet.
+  wrong:
+    a: Site-to-Site VPN is encrypted but runs over the internet, so performance varies.
+    b: Client VPN is for individual users on their devices.
+    d: An internet gateway uses the public internet.
+sources:
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+    title: What is AWS Direct Connect? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["dedicated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

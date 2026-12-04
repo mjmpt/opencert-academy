@@ -1,0 +1,16 @@
+id: aplus-q-0104
+exam: aplus
+lang: ja
+scenario: "ベンダーからソフトウェアがISOファイルとして送られてきました。"
+question: "ディスクに書き込まずにWindows上で開くにはどうすればよいですか。"
+options:
+  - { id: a, text: "拡張子を .zip に変更する" }
+  - { id: b, text: "エクスプローラーでISOをマウントする" }
+  - { id: c, text: "メモ帳で開く" }
+  - { id: d, text: "diskpart で変換する" }
+explanation:
+  correct: "WindowsはISOファイルを仮想ドライブとしてマウントできます。"
+  wrong:
+    a: "確実な方法ではありません。"
+    c: "意味のある内容として開けません。"
+    d: "diskpart の用途ではありません。"

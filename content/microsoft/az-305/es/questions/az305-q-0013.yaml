@@ -1,0 +1,16 @@
+id: az305-q-0013
+exam: az-305
+lang: es
+scenario: "Los auditores quieren una vista continua del cumplimiento de los controles de ISO 27001 en todas las suscripciones."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "El panel de cumplimiento normativo de Microsoft Defender for Cloud con el estándar correspondiente asignado" }
+  - { id: b, text: "Las recomendaciones de coste de Azure Advisor" }
+  - { id: c, text: "Una hoja de cálculo mensual" }
+  - { id: d, text: "Bloqueos de recursos" }
+explanation:
+  correct: "Defender for Cloud asigna estándares integrados o personalizados a evaluaciones de Azure Policy y muestra el cumplimiento de cada control."
+  wrong:
+    b: "Se refiere a costes, no a cumplimiento."
+    c: "No es continuo."
+    d: "No guarda relación con la evaluación de cumplimiento."

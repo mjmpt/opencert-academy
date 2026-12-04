@@ -1,0 +1,16 @@
+id: aif-q-0075
+exam: aif-c01
+lang: zh-hant
+scenario: "政策規定，從 VPC 內應用程式呼叫 Amazon Bedrock 的流量不得經過公共網際網路。"
+question: "團隊應該使用什麼？"
+options:
+  - { id: a, text: "Amazon Inspector" }
+  - { id: b, text: "搭配 AWS PrivateLink 的介面 VPC 端點" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Amazon Polly" }
+explanation:
+  correct: "AWS PrivateLink 介面端點可讓 VPC 以私有方式連線至 Amazon Bedrock，不必使用公共網際網路。"
+  wrong:
+    a: "Inspector 找出軟體弱點。"
+    c: "Artifact 提供合規報告。"
+    d: "Polly 是文字轉語音服務。"

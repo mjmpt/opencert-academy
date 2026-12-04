@@ -1,0 +1,16 @@
+id: dva-q-0014
+exam: dva-c02
+lang: zh-hans
+scenario: "对延迟敏感的 API 函数在每次部署后以及营业日开始时，首次请求响应很慢。"
+question: "哪项设置可以消除预期流量的冷启动？"
+options:
+  - { id: a, text: "预留并发 (Reserved concurrency)" }
+  - { id: b, text: "更长的超时时间" }
+  - { id: c, text: "在函数别名上使用预置并发 (Provisioned concurrency)" }
+  - { id: d, text: "异步调用" }
+explanation:
+  correct: "预置并发在版本或别名上使一定数量的已初始化执行环境保持就绪状态。"
+  wrong:
+    a: "保证并限制容量，但不预初始化环境。"
+    b: "不影响初始化。"
+    d: "更改调用函数的方式，而不是冷启动。"

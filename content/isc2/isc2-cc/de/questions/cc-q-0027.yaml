@@ -1,0 +1,16 @@
+id: cc-q-0027
+exam: isc2-cc
+lang: de
+scenario: "Ein Auditor entdeckt ein \"scanner\"-Konto, das von mehreren Mitarbeitenden gemeinsam genutzt wird und dessen Passwort seit fünf Jahren unverändert ist."
+question: "Was ist das hauptsächliche Sicherheitsbedenken?"
+options:
+  - { id: a, text: "Das Konto verbraucht zu viel Speicherplatz" }
+  - { id: b, text: "Scanner benötigen keine Konten" }
+  - { id: c, text: "Das Passwort ist zu kurz" }
+  - { id: d, text: "Aktionen lassen sich nicht einer einzelnen Person zuordnen" }
+explanation:
+  correct: "Geteilte Konten untergraben die Nachvollziehbarkeit und Zurechenbarkeit. Sie sollten durch individuelle Konten oder durch ein in einem Tresor verwaltetes Konto mit Auscheck-Protokollierung ersetzt werden."
+  wrong:
+    a: "Speicherplatz ist hier kein Sicherheitsbedenken."
+    b: "Geräte benötigen häufig Konten; das Problem ist die gemeinsame Nutzung."
+    c: "Die Passwortlänge ist nicht bekannt; das genannte Problem ist die gemeinsame Nutzung."

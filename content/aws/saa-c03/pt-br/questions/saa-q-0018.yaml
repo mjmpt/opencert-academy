@@ -1,0 +1,16 @@
+id: saa-q-0018
+exam: saa-c03
+lang: pt-br
+scenario: "Um banco RDS de produção precisa sobreviver à falha de uma zona de disponibilidade com failover automático e sem perda de dados."
+question: "O que deve ser ativado?"
+options:
+  - { id: a, text: "Uma read replica na mesma AZ" }
+  - { id: b, text: "Apenas backups automáticos" }
+  - { id: c, text: "Implantação RDS Multi-AZ" }
+  - { id: d, text: "Uma classe de instância maior" }
+explanation:
+  correct: "O Multi-AZ mantém um standby síncrono em outra AZ e faz failover automático."
+  wrong:
+    a: "A mesma AZ não protege contra a falha da AZ."
+    b: "Restaurar leva tempo e perde dados recentes."
+    d: "O tamanho não acrescenta redundância."

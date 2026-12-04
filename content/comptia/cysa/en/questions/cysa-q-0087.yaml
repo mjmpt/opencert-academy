@@ -1,0 +1,31 @@
+id: cysa-q-0087
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A detection engineer wants a common ID to label a rule that catches encoded PowerShell commands."
+question: "Which reference fits?"
+options:
+  - { id: a, text: "A CVE ID" }
+  - { id: b, text: "An ATT&CK technique ID such as T1059.001" }
+  - { id: c, text: "A CVSS vector" }
+  - { id: d, text: "A port number" }
+answer: [b]
+explanation:
+  correct: "ATT&CK IDs label adversary techniques consistently."
+  wrong:
+    a: "Identifies vulnerabilities."
+    c: "Scores vulnerabilities."
+    d: "Network service."
+sources:
+  - url: https://attack.mitre.org/techniques/T1059/001/
+    title: "Command and Scripting Interpreter: PowerShell, technique T1059.001 (MITRE ATT&CK)"
+    checked: 2026-11-24
+    expect: ["powershell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: it
+scenario: "Un menu telefonico deve pronunciare chiaramente i codici prodotto e fare una pausa tra le opzioni."
+question: "Cosa va usato?"
+options:
+  - { id: a, text: "Speech to text con diarization" }
+  - { id: b, text: "Text to speech con SSML" }
+  - { id: c, text: "Estrazione di frasi chiave" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML controlla la pronuncia, le pause e lo stile di lettura."
+  wrong:
+    a: "Trascrizione."
+    c: "Analisi del testo."
+    d: "Legge le immagini."

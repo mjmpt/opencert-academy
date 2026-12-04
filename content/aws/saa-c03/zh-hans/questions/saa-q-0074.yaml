@@ -1,0 +1,16 @@
+id: saa-q-0074
+exam: saa-c03
+lang: zh-hans
+scenario: "一个渲染农场可以容忍中断，且必须以最低成本运行。"
+question: "哪个选项最合适？"
+options:
+  - { id: a, text: "按需实例（On-Demand Instances）" }
+  - { id: b, text: "专用实例（Dedicated Instances）" }
+  - { id: c, text: "跨多种实例类型使用 Spot 实例" }
+  - { id: d, text: "3 年期预留实例" }
+explanation:
+  correct: "Spot 为可中断的工作提供大幅折扣；请分散使用多种实例类型。"
+  wrong:
+    a: "无折扣。"
+    b: "存在溢价。"
+    d: "适用于稳定工作负载。"

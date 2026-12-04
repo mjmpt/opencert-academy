@@ -1,0 +1,16 @@
+id: netp-q-0075
+exam: netplus
+lang: ja
+scenario: "IPv6 ホストは、ルーターのプレフィックスから自身のアドレスを生成し、サーバーから DNS サーバー情報を取得する必要があります。"
+question: "これはどの方式ですか。"
+options:
+  - { id: a, text: "ステートフル DHCPv6 のみ" }
+  - { id: b, text: "SLAAC とステートレス DHCPv6 の組み合わせ" }
+  - { id: c, text: "APIPA" }
+  - { id: d, text: "静的アドレッシング" }
+explanation:
+  correct: "SLAAC はルーター広告からアドレスを生成し、ステートレス DHCPv6 は DNS などのオプションを提供します。"
+  wrong:
+    a: "サーバーがアドレスを割り当てます。"
+    c: "IPv4 リンクローカルアドレスの仕組みです。"
+    d: "手動での設定です。"

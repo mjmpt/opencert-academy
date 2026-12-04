@@ -1,0 +1,16 @@
+id: cissp-q-0005
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一位新任 CISO 发现，安全部门向 IT 总监汇报，而 IT 总监同时掌管系统安全审计的预算。"
+question: "最佳的治理改进是什么？"
+options:
+  - { id: a, text: "让安全部门向独立于 IT 运营的层级汇报，例如 CEO 或风险委员会" }
+  - { id: b, text: "购买更多安全工具" }
+  - { id: c, text: "让 IT 批准所有安全发现" }
+  - { id: d, text: "在预算改善之前暂停审计" }
+explanation:
+  correct: "治理需要独立性，使安全部门能够提出风险，而不必与其所审查的团队发生利益冲突。"
+  wrong:
+    b: "工具无法解决利益冲突。"
+    c: "这会让利益冲突继续存在。"
+    d: "这会取消监督。"

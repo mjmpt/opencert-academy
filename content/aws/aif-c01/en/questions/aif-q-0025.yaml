@@ -1,0 +1,31 @@
+id: aif-q-0025
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A law firm has 2,000 prompts paired with ideal clauses written in its house style and wants a model to imitate that style."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Continued pre-training on unlabeled contracts" }
+  - { id: b, text: "Fine-tuning with the labeled prompt and clause pairs" }
+  - { id: c, text: "Increasing temperature" }
+  - { id: d, text: "RAG over the clauses only" }
+answer: [b]
+explanation:
+  correct: "Fine-tuning trains on labeled input and output pairs to teach a task or style."
+  wrong:
+    a: "That teaches vocabulary, not a style from labeled pairs."
+    c: "That adds randomness."
+    d: "RAG adds facts at query time; consistent style is better taught by fine-tuning."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["fine-tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cbr-q-0073
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PCAP holds an HTTP download of invoice.exe. The analyst needs the file for the sandbox, quickly."
+question: "Which Wireshark feature is fastest?"
+options:
+  - { id: a, text: "File > Export Objects > HTTP" }
+  - { id: b, text: "Statistics > Protocol Hierarchy" }
+  - { id: c, text: "Edit > Preferences > Name Resolution" }
+  - { id: d, text: "Capture > Options" }
+answer: [a]
+explanation:
+  correct: "Export Objects lists files Wireshark reassembled from HTTP and other protocols and saves them directly."
+  wrong:
+    b: "It shows protocol shares, not files."
+    c: "It changes name display."
+    d: "That starts a new capture."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+    title: "Exporting data (Wireshark User's Guide)"
+    checked: 2026-11-23
+    expect: ["export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cc-q-0120
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During ransomware response, the team isolates infected PCs from the network."
+question: "Which incident response phase is this?"
+options:
+  - { id: a, text: "Preparation" }
+  - { id: b, text: "Lessons learned" }
+  - { id: c, text: "Recovery" }
+  - { id: d, text: "Containment" }
+answer: [d]
+explanation:
+  correct: "Containment stops damage from spreading."
+  wrong:
+    a: "Before incidents."
+    b: "After recovery."
+    c: "Restoring operations."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

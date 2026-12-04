@@ -1,0 +1,16 @@
+id: cissp-q-0079
+exam: isc2-cissp
+lang: de
+scenario: "Der CISO verfolgt die Kennzahl \"Anzahl der aus dem Internet erreichbaren Systeme mit ungepatchten kritischen Schwachstellen\" und berichtet, wenn sie steigt."
+question: "Welche Art von Kennzahl ist das?"
+options:
+  - { id: a, text: "Key Risk Indicator" }
+  - { id: b, text: "Service Level Agreement" }
+  - { id: c, text: "Recovery Point Objective" }
+  - { id: d, text: "Annualized Rate of Occurrence" }
+explanation:
+  correct: "KRIs warnen vor steigendem Risiko; KPIs messen, wie gut ein Prozess funktioniert."
+  wrong:
+    b: "Eine Vertragsbedingung."
+    c: "Ein Zielwert für Datenverlust."
+    d: "Eine Eingangsgröße der Risikoanalyse."

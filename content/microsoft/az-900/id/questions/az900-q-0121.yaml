@@ -1,0 +1,16 @@
+id: az900-q-0121
+exam: az-900
+lang: id
+scenario: "Seorang admin menginginkan aplikasi desktop gratis untuk menelusuri container blob dan mengunggah folder menggunakan GUI."
+question: "Alat manakah yang sesuai?"
+options:
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure Migrate" }
+explanation:
+  correct: "Storage Explorer adalah alat grafis untuk mengelola data penyimpanan."
+  wrong:
+    a: "Baris perintah (command line)."
+    b: "Sinkronisasi server."
+    d: "Migrasi beban kerja."

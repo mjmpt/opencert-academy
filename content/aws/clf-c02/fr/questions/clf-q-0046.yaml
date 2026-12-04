@@ -1,0 +1,16 @@
+id: clf-q-0046
+exam: clf-c02
+lang: fr
+scenario: "Une tâche de rendu traite des images par petits morceaux et peut relancer tout morceau interrompu. Le studio veut le coût de calcul le plus bas."
+question: "Quelle option d'achat EC2 convient ?"
+options:
+  - { id: a, text: "Instances Spot" }
+  - { id: b, text: "Instances à la demande" }
+  - { id: c, text: "Instances dédiées" }
+  - { id: d, text: "Réservations de capacité à la demande" }
+explanation:
+  correct: "Les instances Spot utilisent la capacité excédentaire avec une forte remise. AWS peut les récupérer, ce qui convient à un travail qui tolère les interruptions."
+  wrong:
+    b: "Le mode à la demande fonctionne, mais coûte plus cher que Spot pour un travail interruptible."
+    c: "Les instances dédiées ajoutent de l'isolation et coûtent plus cher."
+    d: "Les réservations de capacité garantissent la capacité aux tarifs à la demande."

@@ -1,0 +1,16 @@
+id: sc200-q-0056
+exam: sc-200
+lang: it
+scenario: "Un analista trova tre eventi di accesso sospetti in Sentinel e vuole conservarli come prove, con le entità, per un incidente successivo."
+question: "Che cosa dovrebbe fare l'analista?"
+options:
+  - { id: a, text: "Fare screenshot" }
+  - { id: b, text: "Creare subito una regola di analisi" }
+  - { id: c, text: "Esportare i risultati solo in CSV" }
+  - { id: d, text: "Aggiungere i risultati come segnalibri, mappando le entità" }
+explanation:
+  correct: "I segnalibri salvano i risultati delle query con entità e note, e possono essere aggiunti a incidenti."
+  wrong:
+    a: "Non collegati ai dati."
+    b: "La logica di rilevamento non è pronta."
+    c: "Perde il collegamento con Sentinel."

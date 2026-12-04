@@ -1,0 +1,31 @@
+id: ace-q-0006
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts want to query detailed cost data by label and service with SQL and build dashboards."
+question: "What should be set up?"
+options:
+  - { id: a, text: "Cloud Billing export to BigQuery" }
+  - { id: b, text: "Export audit logs to Cloud Storage" }
+  - { id: c, text: "A Cloud Monitoring dashboard of CPU" }
+  - { id: d, text: "Budget alerts by email" }
+answer: [a]
+explanation:
+  correct: "Billing export to BigQuery provides standard and detailed usage cost data for SQL analysis."
+  wrong:
+    b: "Audit logs do not contain costs."
+    c: "CPU is not cost data."
+    d: "Emails are not queryable cost data."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/export-data-bigquery
+    title: "Export Cloud Billing data to BigQuery (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az305-q-0006
+exam: az-305
+lang: zh-hant
+scenario: "使用者登入 Microsoft 365 與 Azure 應用程式。資安團隊希望所有使用者都進行 MFA，但只在偵測到風險或存取系統管理入口網站時才要求。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "搭配風險與應用程式條件的 Microsoft Entra 條件式存取原則" }
+  - { id: b, text: "對所有人全程啟用每位使用者的 MFA" }
+  - { id: c, text: "每 30 天強制密碼到期" }
+  - { id: d, text: "僅使用安全性預設值" }
+explanation:
+  correct: "條件式存取會根據登入風險、應用程式與位置等條件套用 MFA 等控制措施。"
+  wrong:
+    b: "雖然可行，但忽略了以條件為基礎的需求。"
+    c: "無法提供 MFA。"
+    d: "無法依條件進行設定。"

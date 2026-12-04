@@ -1,0 +1,16 @@
+id: sc200-q-0045
+exam: sc-200
+lang: de
+scenario: "Ein Analyst muss herausfinden, wer am vergangenen Dienstag eine SharePoint-Websitebibliothek gelöscht hat."
+question: "Welches Werkzeug sollte der Analyst verwenden?"
+options:
+  - { id: a, text: "Suche in Microsoft Purview Audit" }
+  - { id: b, text: "Gerätezeitachse von Defender for Endpoint" }
+  - { id: c, text: "Azure-Aktivitätsprotokolle" }
+  - { id: d, text: "Inhaltssuche" }
+explanation:
+  correct: "Purview Audit zeichnet Benutzer- und Administratoraktivitäten in Microsoft 365 auf, durchsuchbar nach Aktivität, Benutzer und Datum."
+  wrong:
+    b: "Geräteereignisse, keine SharePoint-Aktionen."
+    c: "Azure-Steuerungsebene, nicht Microsoft 365."
+    d: "Durchsucht Inhalte, nicht wer Aktionen ausgeführt hat."

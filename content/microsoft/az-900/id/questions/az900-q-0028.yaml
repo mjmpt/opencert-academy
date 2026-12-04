@@ -1,0 +1,18 @@
+id: az900-q-0028
+exam: az-900
+lang: id
+scenario: >
+  Seorang pimpinan keamanan menjelaskan kepada dewan direksi mengapa perusahaan beralih ke model Zero Trust.
+question: >
+  Dua pernyataan manakah yang merupakan prinsip panduan dari Zero Trust?
+options:
+  - { id: a, text: "Verifikasi secara eksplisit, menggunakan semua sinyal yang tersedia" }
+  - { id: b, text: "Percayai permintaan yang berasal dari jaringan perusahaan" }
+  - { id: c, text: "Asumsikan telah terjadi pembobolan (assume breach)" }
+  - { id: d, text: "Berikan administrator akses Owner permanen untuk menghindari keterlambatan" }
+explanation:
+  correct: >
+    Zero Trust didasarkan pada tiga prinsip: verifikasi secara eksplisit, gunakan akses hak istimewa terendah (least privilege), dan asumsikan terjadi pembobolan (assume breach).
+  wrong:
+    b: Mempercayai jaringan perusahaan secara default adalah model perimeter lama yang digantikan oleh Zero Trust.
+    d: Akses luas permanen melanggar prinsip hak istimewa terendah.

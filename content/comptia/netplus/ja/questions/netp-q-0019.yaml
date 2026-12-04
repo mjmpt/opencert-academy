@@ -1,0 +1,16 @@
+id: netp-q-0019
+exam: netplus
+lang: ja
+scenario: "ファイルサーバーが Windows クライアントとフォルダを共有しており、ファイアウォールルールでこれを許可する必要があります。"
+question: "どのポートが使用されますか。"
+options:
+  - { id: a, text: "TCP 21" }
+  - { id: b, text: "TCP 389" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "TCP 1433" }
+explanation:
+  correct: "SMB ファイル共有では TCP 445 が使用されます。"
+  wrong:
+    a: "FTP の制御用ポートです。"
+    b: "LDAP 用のポートです。"
+    d: "SQL Server 用のポートです。"

@@ -1,0 +1,16 @@
+id: aif-q-0022
+exam: aif-c01
+lang: fr
+scenario: "Une équipe support ajoute cinq e-mails d'exemple étiquetés, chacun avec sa catégorie correcte, à un prompt de classification."
+question: "De quelle technique s'agit-il ?"
+options:
+  - { id: a, text: "Prompting zero-shot" }
+  - { id: b, text: "Prompting à quelques exemples (few-shot)" }
+  - { id: c, text: "Réglage fin" }
+  - { id: d, text: "Prompting en chaîne de pensée" }
+explanation:
+  correct: "Inclure plusieurs exemples dans le prompt relève du prompting à quelques exemples (few-shot)."
+  wrong:
+    a: "Le prompting zero-shot ne comporte aucun exemple."
+    c: "Le réglage fin modifie les poids du modèle par un entraînement."
+    d: "La chaîne de pensée demande un raisonnement étape par étape."

@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: it
+scenario: "Gli utenti di una condivisione file di Azure desiderano ripristinare la versione di ieri di un documento tramite \"Versioni precedenti\" di Windows."
+question: "Che cosa deve essere configurato?"
+options:
+  - { id: a, text: "Controllo delle versioni dei blob" }
+  - { id: b, text: "Gestione del ciclo di vita" }
+  - { id: c, text: "Token SAS" }
+  - { id: d, text: "Snapshot della condivisione per la condivisione file di Azure" }
+explanation:
+  correct: "Gli snapshot della condivisione forniscono copie temporali di sola lettura che gli utenti possono esplorare tramite Versioni precedenti."
+  wrong:
+    a: "Si applica ai blob."
+    b: "Sposta o elimina i dati."
+    c: "Controllo degli accessi."

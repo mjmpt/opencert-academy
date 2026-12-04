@@ -1,0 +1,31 @@
+id: cissp-q-0131
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A business impact analysis finds that the order system can be down for at most 8 hours before the company suffers severe harm. Restoring from the current backup design takes 12 hours."
+question: "What does this finding mean?"
+options:
+  - { id: a, text: "The recovery time is longer than the maximum tolerable downtime, so the recovery strategy must change" }
+  - { id: b, text: "The RPO must be increased to 12 hours" }
+  - { id: c, text: "The MTD should be raised to match the restore time" }
+  - { id: d, text: "Nothing, because RTO is always longer than MTD" }
+answer: [a]
+explanation:
+  correct: "The RTO must fit inside the MTD. A 12-hour restore against an 8-hour MTD means the company needs a faster recovery option."
+  wrong:
+    b: "RPO is about data loss, not restore time."
+    c: "MTD comes from business harm, not from IT capability."
+    d: "RTO must be shorter than MTD."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime
+    title: "Maximum tolerable downtime, glossary (NIST CSRC)"
+    checked: 2026-11-26
+    expect: ["maximum tolerable downtime"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

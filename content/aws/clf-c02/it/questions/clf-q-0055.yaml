@@ -1,0 +1,16 @@
+id: clf-q-0055
+exam: clf-c02
+lang: it
+scenario: "Un negozio online usa un server in ciascuna di due Availability Zone, dietro un load balancer. Quando una zona ha avuto un problema di alimentazione, i clienti hanno continuato a fare acquisti senza accorgersene."
+question: "Quale vantaggio del cloud mostra questa architettura?"
+options:
+  - { id: a, text: "Elasticità" }
+  - { id: b, text: "Economie di scala" }
+  - { id: c, text: "Alta disponibilità" }
+  - { id: d, text: "Agilità" }
+explanation:
+  correct: "Eseguire copie in più di una Availability Zone mantiene il carico di lavoro attivo quando un componente o una zona si guasta, ed è questo l'alta disponibilità."
+  wrong:
+    a: "L'elasticità consiste nell'adattare la capacità alla domanda, non nel sopravvivere a un guasto."
+    b: "Riguarda i prezzi unitari più bassi di AWS."
+    d: "L'agilità è il tempo ridotto che passa dall'idea a un esperimento in funzione."

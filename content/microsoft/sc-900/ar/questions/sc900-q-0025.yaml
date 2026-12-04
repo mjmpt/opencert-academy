@@ -1,0 +1,17 @@
+id: sc900-q-0025
+exam: sc-900
+lang: ar
+scenario: "تريد مؤسسة معرفة مدى قياس موارد Azure الخاصة بها مقابل ضوابط ISO 27001."
+question: "أين يمكن تتبع ذلك في Defender for Cloud؟"
+options:
+  - { id: a, text: "بوابة ثقة الخدمة (Service Trust Portal)" }
+  - { id: b, text: "لوحة تحكم الامتثال التنظيمي (Regulatory compliance dashboard) مع تعيين معيار ISO 27001" }
+  - { id: c, text: "مصنفات Microsoft Sentinel وحدها (Workbooks)" }
+  - { id: d, text: "مراجعات الوصول (Access reviews)" }
+answer: [b]
+explanation:
+  correct: "يعرض تعيين المعايير الأمنية في Defender for Cloud حالة كل ضابط على حدة في لوحة تحكم الامتثال التنظيمي."
+  wrong:
+    a: "يحتوي على تقارير Microsoft الخاصة."
+    c: "ليس عرض الوضع الأمني مقابل المعيار."
+    d: "إدارة الهويات."

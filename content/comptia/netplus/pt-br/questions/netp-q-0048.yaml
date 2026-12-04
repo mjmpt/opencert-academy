@@ -1,0 +1,16 @@
+id: netp-q-0048
+exam: netplus
+lang: pt-br
+scenario: "O tráfego de armazenamento entre hypervisors e um array iSCSI está lento, e quadros grandes estão sendo descartados em um switch."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "Quadros jumbo (MTU maior) configurados nos hosts, mas não em todos os switches do caminho" }
+  - { id: b, text: "VLANs demais" }
+  - { id: c, text: "Orçamento de PoE" }
+  - { id: d, text: "Tempo de concessão do DHCP" }
+explanation:
+  correct: "Divergência de MTU faz quadros grandes serem descartados; o MTU precisa ser igual de ponta a ponta."
+  wrong:
+    b: "Não causa descarte de quadros grandes."
+    c: "Não tem relação com o caso."
+    d: "Não tem relação com o caso."

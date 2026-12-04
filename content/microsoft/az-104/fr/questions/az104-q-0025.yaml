@@ -1,0 +1,16 @@
+id: az104-q-0025
+exam: az-104
+lang: fr
+scenario: "Un administrateur déploie un modèle dans un groupe de ressources en mode Complete. Le groupe contient un compte de stockage qui ne figure pas dans le modèle."
+question: "Qu'advient-il du compte de stockage ?"
+options:
+  - { id: a, text: "Il est conservé" }
+  - { id: b, text: "Il est supprimé" }
+  - { id: c, text: "Il est déplacé vers un autre groupe" }
+  - { id: d, text: "Il est verrouillé" }
+explanation:
+  correct: "Le mode Complete supprime les ressources du groupe de ressources qui ne sont pas définies dans le modèle."
+  wrong:
+    a: "C'est le comportement du mode Incremental."
+    c: "Les déploiements ne déplacent pas les ressources."
+    d: "Les modèles n'ajoutent pas de verrous sauf s'ils y sont définis."

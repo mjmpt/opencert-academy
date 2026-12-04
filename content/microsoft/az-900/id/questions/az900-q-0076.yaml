@@ -1,0 +1,16 @@
+id: az900-q-0076
+exam: az-900
+lang: id
+scenario: "Perusahaan asuransi ingin aplikasi klaimnya pulih secara otomatis jika pusat data mengalami kegagalan, menggunakan wilayah kedua."
+question: "Manfaat awan manakah yang dideskripsikan oleh hal ini?"
+options:
+  - { id: a, text: "Elastisitas" }
+  - { id: b, text: "Keandalan (reliability)" }
+  - { id: c, text: "Penetapan harga berbasis konsumsi" }
+  - { id: d, text: "Kemampuan pengelolaan" }
+explanation:
+  correct: "Keandalan adalah kemampuan suatu sistem untuk pulih dari kegagalan dan tetap berfungsi."
+  wrong:
+    a: "Tentang menyesuaikan dengan beban."
+    c: "Model biaya."
+    d: "Tentang alat manajemen."

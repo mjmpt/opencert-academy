@@ -1,0 +1,16 @@
+id: az900-q-0070
+exam: az-900
+lang: de
+scenario: "Ein Finanzdirektor fragt, wie die Abrechnung bei Azure Pay-As-You-Go erfolgt."
+question: "Welche Aussage ist korrekt?"
+options:
+  - { id: a, text: "Eine feste Gebühr pro Jahr unabhängig von der Nutzung" }
+  - { id: b, text: "Eine Vorauszahlung für Hardware" }
+  - { id: c, text: "Eine Gebühr pro Mitarbeiter" }
+  - { id: d, text: "Sie zahlen für die Ressourcen, die Sie nutzen, wenn Sie sie nutzen" }
+explanation:
+  correct: "Das verbrauchsbasierte Modell berechnet die tatsächliche Nutzung ohne anfängliche Kosten."
+  wrong:
+    a: "Dies ist ein Abonnement-Lizenzmodell."
+    b: "Dies sind lokale Kapitalinvestitionen."
+    c: "So werden Azure-Ressourcen nicht abgerechnet."

@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: zh-hant
+scenario: "子網路上的路由表有一條使用者定義路由 0.0.0.0/0 指向防火牆。子網路中的 VM 仍然可以直接連到同一個 VNet 中的另一部 VM。"
+question: "為什麼？"
+options:
+  - { id: a, text: "使用者定義路由從不套用到 VM" }
+  - { id: b, text: "防火牆已停止運作" }
+  - { id: c, text: "VNet 位址空間的系統路由比 0.0.0.0/0 更具體" }
+  - { id: d, text: "對等互連會覆寫路由" }
+explanation:
+  correct: "Azure 採用最長前綴比對；本地流量會使用 VNet 路由。"
+  wrong:
+    a: "確實會套用。"
+    b: "流量不會嘗試經過防火牆。"
+    d: "這裡沒有涉及對等互連。"

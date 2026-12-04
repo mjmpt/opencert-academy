@@ -1,0 +1,31 @@
+id: saa-q-0011
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Financial records in S3 must not be changed or deleted by anyone, including administrators, for seven years."
+question: "Which feature meets this?"
+options:
+  - { id: a, text: "S3 Object Lock in compliance mode with a seven-year retention period" }
+  - { id: b, text: "S3 Versioning alone" }
+  - { id: c, text: "S3 Lifecycle rules" }
+  - { id: d, text: "SSE-KMS encryption" }
+answer: [a]
+explanation:
+  correct: "Object Lock in compliance mode makes objects WORM; no user can delete or overwrite them until retention ends."
+  wrong:
+    b: "Versions can still be deleted by authorized users."
+    c: "Lifecycle moves or deletes objects; it does not prevent deletion."
+    d: "Encryption does not prevent deletion."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+    title: "Protecting data with encryption (Amazon S3)"
+    checked: 2026-11-22
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ccsp-q-0098
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Datenbank wird alle vier Stunden gesichert. Sie fällt kurz vor der nächsten Sicherung aus."
+question: "Wie groß ist der maximale Datenverlust, und um welche Kennzahl handelt es sich?"
+options:
+  - { id: a, text: "Null; RTO" }
+  - { id: b, text: "Acht Stunden; MTD" }
+  - { id: c, text: "Vier Stunden; MTBF" }
+  - { id: d, text: "Etwa vier Stunden; Recovery Point Objective" }
+explanation:
+  correct: "Das RPO ist der maximal akzeptable Datenverlust gemessen in Zeit; die Sicherungshäufigkeit bestimmt es."
+  wrong:
+    a: "RTO beschreibt die Zeit bis zur Wiederherstellung."
+    b: "Falscher Wert und falsche Kennzahl."
+    c: "MTBF bezieht sich auf Zuverlässigkeit."

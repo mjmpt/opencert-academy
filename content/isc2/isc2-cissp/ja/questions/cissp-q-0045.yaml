@@ -1,0 +1,16 @@
+id: cissp-q-0045
+exam: isc2-cissp
+lang: ja
+scenario: "店舗ごとの個別の売上数値は公開されていますが、それらを組み合わせると未発表の店舗閉鎖計画が明らかになってしまいます。"
+question: "これはデータベースにおけるどのリスクですか。"
+options:
+  - { id: a, text: "集約（Aggregation）" }
+  - { id: b, text: "SQLインジェクション" }
+  - { id: c, text: "デッドロック" }
+  - { id: d, text: "多相化（Polyinstantiation）" }
+explanation:
+  correct: "集約は、機密性の低い複数の項目を組み合わせて機密情報にしてしまうリスクです。"
+  wrong:
+    b: "クエリが操作されているわけではありません。"
+    c: "これは同時実行制御の問題です。"
+    d: "これは対抗策の一つです。"

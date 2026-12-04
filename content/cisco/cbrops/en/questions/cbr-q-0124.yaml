@@ -1,0 +1,31 @@
+id: cbr-q-0124
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an investigation, the analyst notes that an account is running reconnaissance commands right now, before any data is taken."
+question: "What is this kind of evidence called?"
+options:
+  - { id: a, text: "Indicator of compromise only" }
+  - { id: b, text: "Best evidence" }
+  - { id: c, text: "Indicator of attack" }
+  - { id: d, text: "Chain of custody" }
+answer: [c]
+explanation:
+  correct: "Indicators of attack focus on attacker behaviour in progress; indicators of compromise are artifacts showing a compromise has occurred."
+  wrong:
+    a: "IoCs show a past compromise."
+    b: "A legal term for originals."
+    d: "Evidence handling record."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: netp-q-0088
+exam: netplus
+lang: pt-br
+scenario: "Um atacante em uma porta de acesso envia quadros com duas tags 802.1Q para alcançar uma VLAN da qual não faz parte."
+question: "Qual defesa impede isso?"
+options:
+  - { id: a, text: "Ativar a negociação automática DTP" }
+  - { id: b, text: "Usar uma VLAN nativa não utilizada, marcada, e configurar as portas de acesso de forma estática" }
+  - { id: c, text: "Ativar quadros jumbo" }
+  - { id: d, text: "Aumentar o tamanho da tabela MAC" }
+explanation:
+  correct: "A dupla marcação abusa da VLAN nativa; mudar e marcar a VLAN nativa e desativar a negociação de trunk bloqueia o VLAN hopping."
+  wrong:
+    a: "Facilita o switch spoofing."
+    c: "Não tem relação com o caso."
+    d: "Não tem relação com o caso."

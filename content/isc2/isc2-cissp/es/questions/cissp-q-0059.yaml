@@ -1,0 +1,16 @@
+id: cissp-q-0059
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa quiere que solo se unan a la red cableada los dispositivos conformes y autenticados, y que los demás vayan a una VLAN de remediación."
+question: "¿Qué tecnología encaja?"
+options:
+  - { id: a, text: "Un cortafuegos de aplicaciones web" }
+  - { id: b, text: "Control de acceso a la red con 802.1X" }
+  - { id: c, text: "Una red de distribución de contenidos" }
+  - { id: d, text: "Un honeypot" }
+explanation:
+  correct: "El NAC autentica los dispositivos y comprueba su postura antes de conceder acceso."
+  wrong:
+    a: "Protege aplicaciones web."
+    c: "Distribuye contenidos."
+    d: "Es un señuelo."

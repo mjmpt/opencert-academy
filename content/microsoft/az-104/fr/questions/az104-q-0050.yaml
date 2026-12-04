@@ -1,0 +1,16 @@
+id: az104-q-0050
+exam: az-104
+lang: fr
+scenario: "Une entreprise souhaite répéter un basculement régional de ses VM répliquées sans affecter la production."
+question: "Que doit-elle exécuter ?"
+options:
+  - { id: a, text: "Un basculement complet" }
+  - { id: b, text: "Une tâche de sauvegarde" }
+  - { id: c, text: "Un basculement de test dans Site Recovery vers un réseau isolé" }
+  - { id: d, text: "Un redimensionnement de VM" }
+explanation:
+  correct: "Le basculement de test dans Site Recovery démarre les réplicas dans un réseau isolé sans perturber la réplication de production."
+  wrong:
+    a: "Affecte la production."
+    b: "Ce n'est pas une répétition de basculement."
+    d: "Sans rapport."

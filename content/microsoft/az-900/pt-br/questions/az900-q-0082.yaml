@@ -1,0 +1,16 @@
+id: az900-q-0082
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa leva para o Azure, sem mudanças, uma aplicação antiga e sua VM com Windows Server, e continua aplicando os patches do sistema operacional ela mesma."
+question: "Qual é o tipo de serviço?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless" }
+explanation:
+  correct: "O IaaS dá o maior controle: o cliente gerencia o sistema operacional, o runtime e os apps sobre uma infraestrutura virtual."
+  wrong:
+    a: "O provedor operaria o app."
+    c: "O provedor gerenciaria o sistema operacional."
+    d: "Não há VMs para gerenciar."

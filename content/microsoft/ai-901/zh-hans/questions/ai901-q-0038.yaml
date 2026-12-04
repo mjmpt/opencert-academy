@@ -1,0 +1,16 @@
+id: ai901-q-0038
+exam: ai-901
+lang: zh-hans
+scenario: "一家公司需要对 50,000 份内部文档进行语义搜索，为聊天助手提供信息。"
+question: "为文档建立索引需要哪种模型类型？"
+options:
+  - { id: a, text: "图像生成模型" }
+  - { id: b, text: "语音模型" }
+  - { id: c, text: "嵌入模型" }
+  - { id: d, text: "仅推理模型" }
+explanation:
+  correct: "嵌入模型为语义搜索和检索创建向量。"
+  wrong:
+    a: "创建图像。"
+    b: "用于音频。"
+    d: "生成答案，而不是向量。"

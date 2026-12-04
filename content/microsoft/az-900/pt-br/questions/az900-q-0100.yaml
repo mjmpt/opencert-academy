@@ -1,0 +1,16 @@
+id: az900-q-0100
+exam: az-900
+lang: pt-br
+scenario: "Uma empresa com 30 assinaturas quer aplicar uma política a todas de uma vez."
+question: "Onde a política deve ser atribuída?"
+options:
+  - { id: a, text: "Num grupo de gerenciamento que contenha as assinaturas" }
+  - { id: b, text: "Em cada recurso separadamente" }
+  - { id: c, text: "Num grupo de recursos" }
+  - { id: d, text: "Numa zona de disponibilidade" }
+explanation:
+  correct: "As políticas e funções num grupo de gerenciamento são herdadas por todas as assinaturas abaixo dele."
+  wrong:
+    b: "Trabalho demais."
+    c: "Cobre só um grupo."
+    d: "Não é um escopo de gerenciamento."

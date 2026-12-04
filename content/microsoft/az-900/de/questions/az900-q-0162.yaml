@@ -1,0 +1,16 @@
+id: az900-q-0162
+exam: az-900
+lang: de
+scenario: "Das Betriebsteam möchte eine Warnung erhalten, wenn Microsoft geplante Wartungsarbeiten für Dienste ankündigt, die sie in ihren Regionen nutzen."
+question: "Was sollten sie konfigurieren?"
+options:
+  - { id: a, text: "Eine Advisor-Empfehlung" }
+  - { id: b, text: "Ein Tag" }
+  - { id: c, text: "Eine Log Analytics-Abfrage für App-Protokolle" }
+  - { id: d, text: "Eine Service Health-Warnung" }
+explanation:
+  correct: "Service Health deckt Dienstprobleme, geplante Wartungsarbeiten und Hinweise mit Warnungen ab."
+  wrong:
+    a: "Keine Warnung für Wartung."
+    b: "Nur Labels."
+    c: "App-Telemetrie, keine Azure-Ankündigungen."

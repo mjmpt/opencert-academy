@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: fr
+scenario: "Des machines virtuelles d'un sous-réseau doivent atteindre une API partenaire qui n'autorise que quelques adresses IP fixes."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Des adresses IP publiques sur chaque machine virtuelle" }
+  - { id: b, text: "L'accès sortant par défaut" }
+  - { id: c, text: "Un point de terminaison privé" }
+  - { id: d, text: "Une NAT Gateway avec un préfixe d'adresses IP publiques sur le sous-réseau" }
+explanation:
+  correct: "NAT Gateway donne aux sous-réseaux un accès sortant par des adresses IP publiques statiques ou par un préfixe."
+  wrong:
+    a: "Beaucoup d'adresses, plus d'exposition."
+    b: "Pas d'adresse fixe, et en cours de retrait."
+    c: "Pour l'accès entrant aux services PaaS."

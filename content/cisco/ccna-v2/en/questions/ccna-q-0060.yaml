@@ -1,0 +1,31 @@
+id: ccna-q-0060
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An audit requires SNMP with authentication and encryption."
+question: "Which version and security level fit?"
+options:
+  - { id: a, text: "SNMPv3 with authPriv" }
+  - { id: b, text: "SNMPv2c with a long community string" }
+  - { id: c, text: "SNMPv1" }
+  - { id: d, text: "SNMPv3 noAuthNoPriv" }
+answer: [a]
+explanation:
+  correct: "SNMPv3 authPriv provides both authentication and encryption."
+  wrong:
+    b: "Communities are sent in clear text."
+    c: "No encryption."
+    d: "No authentication or encryption."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-11-22
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

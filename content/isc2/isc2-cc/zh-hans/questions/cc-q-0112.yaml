@@ -1,0 +1,16 @@
+id: cc-q-0112
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家公司希望在任何云资源开启公开访问或禁用日志记录时，每天都能收到告警。"
+question: "哪种工具符合这一需求？"
+options:
+  - { id: a, text: "价格计算器" }
+  - { id: b, text: "热站" }
+  - { id: c, text: "VLAN" }
+  - { id: d, text: "云安全态势管理（CSPM）" }
+explanation:
+  correct: "CSPM 工具能够持续检测云环境中的错误配置。"
+  wrong:
+    a: "价格计算器用于估算云资源费用。"
+    b: "热站属于灾难恢复站点。"
+    c: "VLAN 用于划分网络分段。"

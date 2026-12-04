@@ -1,0 +1,31 @@
+id: az104-q-0001
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator tries to assign a Microsoft 365 license to a new user and receives an error."
+question: "Which user property must be set before a license can be assigned?"
+options:
+  - { id: a, text: "Job title" }
+  - { id: b, text: "Usage location" }
+  - { id: c, text: "Manager" }
+  - { id: d, text: "Department" }
+answer: [b]
+explanation:
+  correct: "A usage location is required because license availability depends on the country."
+  wrong:
+    a: "Not required for licensing."
+    c: "Not required for licensing."
+    d: "Not required for licensing."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign
+    title: "Assign licenses to a group (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["license"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

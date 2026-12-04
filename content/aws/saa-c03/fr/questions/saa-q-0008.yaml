@@ -1,0 +1,16 @@
+id: saa-q-0008
+exam: saa-c03
+lang: fr
+scenario: "Une équipe doit bloquer le trafic provenant d'une plage d'adresses IP malveillantes précise au niveau du sous-réseau."
+question: "Quel contrôle permet de le faire?"
+options:
+  - { id: a, text: "Une règle de refus d'un groupe de sécurité" }
+  - { id: b, text: "Une politique IAM" }
+  - { id: c, text: "Amazon Cognito" }
+  - { id: d, text: "Une règle de refus d'ACL réseau" }
+explanation:
+  correct: "Les ACL réseau prennent en charge les règles de refus explicite au niveau du sous-réseau, évaluées dans l'ordre numérique des règles."
+  wrong:
+    a: "Les groupes de sécurité prennent uniquement en charge les règles d'autorisation."
+    b: "IAM contrôle l'accès aux API, pas les paquets réseau."
+    c: "Cognito gère la connexion des utilisateurs."

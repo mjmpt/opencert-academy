@@ -1,0 +1,17 @@
+id: az900-q-0063
+exam: az-900
+lang: de
+scenario: "Ein Manager bittet um eine einzeilige Definition von Cloud Computing für eine Vorstandspräsentation."
+question: "Welche Definition ist am genaustens?"
+options:
+  - { id: a, text: "Hosting von Servern in einem gemieteten Colocation-Rack" }
+  - { id: b, text: "Jede Software, die als Jahreslizenz verkauft wird" }
+  - { id: c, text: "Bereitstellung von Computerdiensten wie Servern, Speicher, Datenbanken und Netzwerken über das Internet, bezahlt nach Verbrauch" }
+  - { id: d, text: "Ausführen virtueller Maschinen auf Ihrem eigenen Hypervisor" }
+answer: [c]
+explanation:
+  correct: "Cloud Computing ist die Bereitstellung von Computerdiensten über das Internet, normalerweise mit verbrauchsbasierter Preisgestaltung."
+  wrong:
+    a: "Der Kunde kauft und betreibt die Hardware weiterhin."
+    b: "Lizenzierungsmodell, keine Bereitstellung von Computing."
+    d: "Das ist lokale Virtualisierung."

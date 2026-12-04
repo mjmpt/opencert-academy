@@ -1,0 +1,16 @@
+id: saa-q-0074
+exam: saa-c03
+lang: es
+scenario: "Una granja de renderizado puede tolerar interrupciones y debe funcionar al coste más bajo."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "Instancias bajo demanda" }
+  - { id: b, text: "Instancias dedicadas" }
+  - { id: c, text: "Instancias Spot en varios tipos de instancia" }
+  - { id: d, text: "Instancias reservadas a 3 años" }
+explanation:
+  correct: "Spot ofrece grandes descuentos para trabajos interrumpibles; diversifica los tipos."
+  wrong:
+    a: "Sin descuento."
+    b: "Opción premium."
+    d: "Para cargas de trabajo estables."

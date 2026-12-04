@@ -1,0 +1,31 @@
+id: ccsp-q-0062
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer saved logs on an instance's local disk. After the instance stopped and started on new hardware, the logs were gone."
+question: "Which storage type was used?"
+options:
+  - { id: a, text: "Object storage" }
+  - { id: b, text: "Block volume" }
+  - { id: c, text: "File share" }
+  - { id: d, text: "Ephemeral instance storage" }
+answer: [d]
+explanation:
+  correct: "Ephemeral storage is tied to the host and is lost when the instance moves or stops."
+  wrong:
+    a: "Durable and independent of instances."
+    b: "Persists independently of the instance."
+    c: "Persists independently of the instance."
+sources:
+  - url: https://attack.mitre.org/matrices/enterprise/cloud/
+    title: "MITRE ATT&CK Cloud Matrix"
+    checked: 2026-11-24
+    expect: ["cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

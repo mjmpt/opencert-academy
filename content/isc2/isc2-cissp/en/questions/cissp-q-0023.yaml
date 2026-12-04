@@ -1,0 +1,31 @@
+id: cissp-q-0023
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.12]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Click rates on phishing tests stay at 25 percent after a yearly one-hour lecture."
+question: "What is the BEST improvement?"
+options:
+  - { id: a, text: "Stop training, since it does not work" }
+  - { id: b, text: "Punish every click with dismissal" }
+  - { id: c, text: "Only buy a better email filter" }
+  - { id: d, text: "Short, frequent, role-based training with simulations and easy reporting, measured over time" }
+answer: [d]
+explanation:
+  correct: "Effective programs are continuous, relevant and measured, and they reward reporting."
+  wrong:
+    a: "Training works when designed well."
+    b: "Fear reduces reporting."
+    c: "Filters help but people remain a target."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-23
+    expect: ["learning program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

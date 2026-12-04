@@ -1,0 +1,17 @@
+id: az900-q-0115
+exam: az-900
+lang: de
+scenario: "Eine App muss ihre Daten weiterhin aus einer zweiten Region lesen koennen, waehrend die Primaerregion ausgefallen ist, ohne auf ein Failover zu warten."
+question: "Welche Option passt?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "GRS" }
+  - { id: d, text: "RA-GRS oder RA-GZRS" }
+answer: [d]
+explanation:
+  correct: "Georedundante Optionen mit Lesezugriff ermoeglichen jederzeit Lesevorgenge aus der sekundaeren Region."
+  wrong:
+    a: "Ein Rechenzentrum."
+    b: "Eine Region."
+    c: "Sekundaerbereich bis zum Failover nicht lesbar."

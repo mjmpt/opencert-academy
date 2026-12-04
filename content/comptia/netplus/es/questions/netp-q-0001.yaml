@@ -1,0 +1,16 @@
+id: netp-q-0001
+exam: netplus
+lang: es
+scenario: "Un técnico confirma que una PC tiene luz de enlace y una dirección IP correcta, pero una aplicación web no carga porque el servicio del servidor está detenido."
+question: "¿En qué capa OSI está el problema?"
+options:
+  - { id: a, text: "Capa 1" }
+  - { id: b, text: "Capa 3" }
+  - { id: c, text: "Capa 7" }
+  - { id: d, text: "Capa 2" }
+explanation:
+  correct: "El propio servicio de la aplicación está caído, y eso corresponde a la capa de aplicación."
+  wrong:
+    a: "La luz de enlace muestra que la capa física funciona."
+    b: "El direccionamiento es correcto."
+    d: "Las tramas llegan al switch."

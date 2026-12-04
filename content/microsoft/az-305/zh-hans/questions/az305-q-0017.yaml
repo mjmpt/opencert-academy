@@ -1,0 +1,16 @@
+id: az305-q-0017
+exam: az-305
+lang: zh-hans
+scenario: "一家 SaaS 供应商托管 200 个小型租户数据库，它们的使用高峰不可预测，且彼此不重叠。"
+question: "哪个选项可以使成本最低？"
+options:
+  - { id: a, text: "Azure SQL Database 弹性池" }
+  - { id: b, text: "200 个按峰值规模配置的单一数据库" }
+  - { id: c, text: "每个租户一台运行 SQL Server 的虚拟机" }
+  - { id: d, text: "为每个租户使用超大规模" }
+explanation:
+  correct: "弹性池会在使用量各不相同的数据库之间共享资源，从而降低成本。"
+  wrong:
+    b: "按峰值为 200 个数据库付费。"
+    c: "成本高，运维负担也大。"
+    d: "它是为大型数据库设计的。"

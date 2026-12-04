@@ -1,0 +1,16 @@
+id: aif-q-0040
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo de processamento de documentos leva até 8 minutos por arquivo digitalizado grande. As solicitações chegam ao longo do dia, e quem chama pode pegar os resultados depois no Amazon S3."
+question: "Qual opção de inferência do SageMaker AI se encaixa melhor?"
+options:
+  - { id: a, text: "Inferência em tempo real" }
+  - { id: b, text: "Transformação em lote" }
+  - { id: c, text: "Inferência sem servidor" }
+  - { id: d, text: "Inferência assíncrona" }
+explanation:
+  correct: "A inferência assíncrona coloca as solicitações em fila, lida com cargas grandes e processamento longo, e grava os resultados no Amazon S3 para retirada posterior."
+  wrong:
+    a: "Endpoints em tempo real servem para respostas de baixa latência, não para solicitações que levam minutos."
+    b: "A transformação em lote pontua um conjunto de dados inteiro em um único job, não solicitações individuais que chegam ao longo do dia."
+    c: "A inferência sem servidor serve para solicitações curtas e intermitentes; processamento longo e cargas grandes se encaixam melhor na inferência assíncrona."

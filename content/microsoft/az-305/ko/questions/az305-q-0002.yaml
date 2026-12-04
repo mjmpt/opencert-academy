@@ -1,0 +1,16 @@
+id: az305-q-0002
+exam: az-305
+lang: ko
+scenario: "리소스 로그는 Kafka 호환 스트림에서 데이터를 가져오는 타사 SIEM으로 보내야 하며, 30일 동안의 문제 해결을 위해 Azure에도 보내야 합니다."
+question: "진단 설정은 어떤 목적지를 사용해야 합니까?"
+options:
+  - { id: a, text: "Log Analytics 작업 영역만 사용" }
+  - { id: b, text: "스토리지 계정만 사용" }
+  - { id: c, text: "Azure Monitor 메트릭" }
+  - { id: d, text: "SIEM용 이벤트 허브와 문제 해결용 Log Analytics 작업 영역" }
+explanation:
+  correct: "진단 설정은 같은 로그를 여러 목적지로 보낼 수 있으며, 이벤트 허브는 로그를 외부 도구로 스트리밍합니다."
+  wrong:
+    a: "SIEM은 스트림을 받을 수 없습니다."
+    b: "SIEM으로 스트리밍되지 않습니다."
+    c: "로그는 메트릭으로 보낼 수 없습니다."

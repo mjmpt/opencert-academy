@@ -1,0 +1,16 @@
+id: cissp-q-0032
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa sale de un proveedor IaaS y debe asegurarse de que sus datos en los discos del proveedor no puedan recuperarse."
+question: "¿Cuál es el método MÁS práctico?"
+options:
+  - { id: a, text: "Desmagnetizar los discos del proveedor" }
+  - { id: b, text: "Borrar los archivos" }
+  - { id: c, text: "Triturar los discos" }
+  - { id: d, text: "Borrado criptográfico destruyendo las claves de cifrado" }
+explanation:
+  correct: "Cuando los datos están cifrados, destruir las claves los hace ilegibles; es el método de purga estándar en la nube."
+  wrong:
+    a: "El cliente no tiene acceso físico, y la desmagnetización no funciona en los SSD."
+    b: "El borrado deja remanencia de datos."
+    c: "No es posible para el cliente."

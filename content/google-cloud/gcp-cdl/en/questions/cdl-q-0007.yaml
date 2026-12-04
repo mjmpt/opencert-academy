@@ -1,0 +1,31 @@
+id: cdl-q-0007
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants to keep raw clickstream logs, images and CSV files in their original formats at large scale for future exploration and ML."
+question: "Which kind of store fits?"
+options:
+  - { id: a, text: "A data lake" }
+  - { id: b, text: "A transactional database" }
+  - { id: c, text: "A spreadsheet" }
+  - { id: d, text: "A cache" }
+answer: [a]
+explanation:
+  correct: "A data lake stores raw data of any type in its original format, at scale, for later analysis."
+  wrong:
+    b: "Transactional databases handle current operational records, not raw files at scale."
+    c: "Spreadsheets cannot hold data at this scale or of these types."
+    d: "A cache keeps temporary copies to speed up reads."
+sources:
+  - url: https://cloud.google.com/learn/what-is-a-data-lake
+    title: "What is a data lake? (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["data lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

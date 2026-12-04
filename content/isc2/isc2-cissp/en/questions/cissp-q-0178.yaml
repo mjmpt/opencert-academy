@@ -1,0 +1,31 @@
+id: cissp-q-0178
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.12]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The DR team wants to test its plan by bringing up systems at the alternate site while production keeps running."
+question: "Which test type is this?"
+options:
+  - { id: a, text: "Parallel test" }
+  - { id: b, text: "Full interruption test" }
+  - { id: c, text: "Read-through" }
+  - { id: d, text: "Tabletop exercise" }
+answer: [a]
+explanation:
+  correct: "A parallel test runs the recovery systems alongside production, which tests real recovery without risking operations."
+  wrong:
+    b: "Production is shut down."
+    c: "Paper review only."
+    d: "Discussion based."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/84/final
+    title: "SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (NIST)"
+    checked: 2026-11-26
+    expect: ["exercise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

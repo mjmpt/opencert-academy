@@ -1,0 +1,31 @@
+id: pca-q-0047
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Nobody except a platform group may delete production projects, even if other users have broad roles."
+question: "What enforces this regardless of allow policies?"
+options:
+  - { id: a, text: "Labels" }
+  - { id: b, text: "An IAM deny policy" }
+  - { id: c, text: "A budget alert" }
+  - { id: d, text: "A Cloud Armor rule" }
+answer: [b]
+explanation:
+  correct: "Deny policies block specific permissions even when allow policies grant them."
+  wrong:
+    a: "Not enforcement."
+    c: "Cost notification."
+    d: "Edge protection."
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview"
+    checked: 2026-11-24
+    expect: ["iam"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

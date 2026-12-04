@@ -1,0 +1,16 @@
+id: cissp-q-0119
+exam: isc2-cissp
+lang: es
+scenario: "Un desarrollador desactivó una comprobación de autorización para corregir un fallo, y nadie se dio cuenta durante meses."
+question: "¿Qué lo habría detectado con más probabilidad?"
+options:
+  - { id: a, text: "Cambios de código registrados y revisados, con pruebas de seguridad en el pipeline" }
+  - { id: b, text: "Solo una prueba de penetración anual" }
+  - { id: c, text: "Más ancho de banda de red" }
+  - { id: d, text: "Contraseñas más largas" }
+explanation:
+  correct: "La revisión continua de los cambios y las pruebas de seguridad automatizadas detectan las regresiones con rapidez."
+  wrong:
+    b: "Con demasiada poca frecuencia."
+    c: "No tiene relación."
+    d: "No tiene relación."

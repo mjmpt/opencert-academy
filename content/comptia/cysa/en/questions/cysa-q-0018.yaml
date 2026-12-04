@@ -1,0 +1,31 @@
+id: cysa-q-0018
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to let an AI agent close tickets, disable accounts and send emails on its own to speed up the SOC."
+question: "Which risk should the security lead raise first?"
+options:
+  - { id: a, text: "Hallucinated query syntax" }
+  - { id: b, text: "Data poisoning of public models" }
+  - { id: c, text: "Excessive agency from giving the agent broad permissions without human approval" }
+  - { id: d, text: "Slow response time of the model" }
+answer: [c]
+explanation:
+  correct: "An agent with broad write permissions can cause damage through errors or manipulation. Apply least privilege and require human approval for high-impact actions."
+  wrong:
+    a: "A real concern, but the larger risk is the actions it can take."
+    b: "Possible, but not the main issue in this design."
+    d: "Performance is not the security concern."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications (OWASP GenAI Security Project)"
+    checked: 2026-11-23
+    expect: ["prompt injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

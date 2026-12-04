@@ -1,0 +1,16 @@
+id: az305-q-0028
+exam: az-305
+lang: zh-hans
+scenario: "业务分析师需要基于经过整理的销售数据创建交互式仪表板。"
+question: "该解决方案应包括什么？"
+options:
+  - { id: a, text: "带语义模型和 Power BI 报表的数据仓库或湖仓" }
+  - { id: b, text: "每周通过电子邮件发送的原始 CSV 文件" }
+  - { id: c, text: "Event Grid 订阅" }
+  - { id: d, text: "API 管理产品" }
+explanation:
+  correct: "经过整理的数据存放在带语义模型的数据仓库或湖仓中，可以支持交互式 BI。"
+  wrong:
+    b: "没有交互性。"
+    c: "用于事件路由。"
+    d: "用于发布 API。"

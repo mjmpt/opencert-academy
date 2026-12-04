@@ -1,0 +1,31 @@
+id: sc200-q-0030
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several users clicked a link in a phishing email that passed through Microsoft 365. The analyst must find all recipients and remove the message from mailboxes."
+question: "Which tool should the analyst use in Defender for Office 365?"
+options:
+  - { id: a, text: "Defender for Endpoint live response" }
+  - { id: b, text: "Purview Insider Risk Management" }
+  - { id: c, text: "Threat Explorer (or real-time detections) with a soft delete remediation action" }
+  - { id: d, text: "A Sentinel workbook" }
+answer: [c]
+explanation:
+  correct: "Threat Explorer finds messages by sender, URL or subject and can take remediation actions such as soft delete across mailboxes."
+  wrong:
+    a: "Works on devices, not mailboxes."
+    b: "For insider risk cases."
+    d: "Visualizes data only."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-real-time-detections-about
+    title: "About Threat Explorer and Real-time detections (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["threat explorer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

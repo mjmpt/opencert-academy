@@ -1,0 +1,16 @@
+id: ace-q-0029
+exam: gcp-ace
+lang: pt-br
+scenario: "Um analista quer saber quantos bytes uma consulta do BigQuery vai processar antes de rodá-la."
+question: "O que o analista deve usar?"
+options:
+  - { id: a, text: "LIMIT 10 na consulta" }
+  - { id: b, text: "Alertas do Cloud Monitoring" }
+  - { id: c, text: "Exportação de faturamento" }
+  - { id: d, text: "Uma dry run" }
+explanation:
+  correct: "Uma dry run valida a consulta e informa os bytes que ela processaria, sem executá-la."
+  wrong:
+    a: "O LIMIT não reduz os bytes lidos."
+    b: "Os alertas acontecem depois do uso."
+    c: "Mostra os custos depois."

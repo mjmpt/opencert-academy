@@ -1,0 +1,16 @@
+id: sc900-q-0021
+exam: sc-900
+lang: fr
+scenario: "Une équipe doit autoriser HTTPS vers les VM web d'un sous-réseau et refuser tout autre trafic entrant, à l'aide de règles fondées sur le port et l'adresse source."
+question: "Quelle fonctionnalité convient de manière fondamentale ?"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "Microsoft Purview DLP" }
+  - { id: c, text: "Microsoft Defender for Identity" }
+  - { id: d, text: "Groupes de sécurité réseau" }
+explanation:
+  correct: "Les NSG contiennent des règles d'autorisation et de refus fondées sur la source, la destination, le port et le protocole, pour les sous-réseaux ou les interfaces réseau."
+  wrong:
+    a: "Inspecte le contenu web, et non les règles de port générales."
+    b: "Prévention de la perte de données."
+    c: "Surveille Active Directory."

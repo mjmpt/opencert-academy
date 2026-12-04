@@ -1,0 +1,31 @@
+id: ccna-q-0019
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A desk port connects an IP phone with a PC plugged into the phone."
+question: "Which configuration fits?"
+options:
+  - { id: a, text: "switchport mode trunk with all VLANs" }
+  - { id: b, text: "Only switchport access vlan 10" }
+  - { id: c, text: "switchport access vlan 10 and switchport voice vlan 110" }
+  - { id: d, text: "no switchport" }
+answer: [c]
+explanation:
+  correct: "The PC uses the untagged access VLAN and the phone tags its traffic in the voice VLAN, both on one access port."
+  wrong:
+    a: "Not needed for a phone and PC."
+    b: "The phone needs a voice VLAN."
+    d: "That makes a routed port."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/concept/interfaces-802-1q-vlans-overview.html
+    title: "802.1Q VLANs overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["802.1Q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

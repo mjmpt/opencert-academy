@@ -1,0 +1,16 @@
+id: sc200-q-0020
+exam: sc-200
+lang: de
+scenario: "Eine Plattform für Bedrohungsinformationen muss STIX-Indikatoren automatisch nach Sentinel übertragen."
+question: "Welche Methode passt?"
+options:
+  - { id: a, text: "Indikatoren manuell in eine Watchlist eintippen" }
+  - { id: b, text: "Den Connector für die Upload-API für Bedrohungsinformationen" }
+  - { id: c, text: "Den Connector Windows Security Events" }
+  - { id: d, text: "Eine Arbeitsmappe" }
+explanation:
+  correct: "Die Upload-API erlaubt es TI-Plattformen, STIX-Objekte wie Indikatoren an Sentinel zu senden."
+  wrong:
+    a: "Manuell und nicht der vorgesehene Indikatorspeicher."
+    c: "Hat keinen Bezug."
+    d: "Erfasst keine Daten."

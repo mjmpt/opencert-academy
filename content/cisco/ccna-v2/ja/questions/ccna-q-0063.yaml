@@ -1,0 +1,16 @@
+id: ccna-q-0063
+exam: ccna-v2
+lang: ja
+scenario: "ログの 1 行に、%LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to down と書かれています。"
+question: "重大度のレベルはいくつですか。"
+options:
+  - { id: a, text: "3、エラー" }
+  - { id: b, text: "5、通知" }
+  - { id: c, text: "0、緊急" }
+  - { id: d, text: "7、デバッグ" }
+explanation:
+  correct: "ファシリティとニーモニックの間の数字が重大度です。3 はエラーを意味します。"
+  wrong:
+    b: "5 は LINEPROTO のメッセージの重大度です。"
+    c: "メッセージの中の数字は 3 です。"
+    d: "メッセージの中の数字は 3 です。"

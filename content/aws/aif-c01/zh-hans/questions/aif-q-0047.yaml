@@ -1,0 +1,19 @@
+id: aif-q-0047
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  某数据科学团队一直从笔记本手动重新训练模型。没有人说得清当前生产环境中运行的是哪个模型版本，也无法复现上个季度的训练过程。
+question: >
+  哪种服务组合可以解决这一问题？
+options:
+  - { id: a, text: "Amazon Polly 和 Amazon Lex" }
+  - { id: b, text: "使用 SageMaker Pipelines 自动化训练流程，并使用 SageMaker Model Registry 进行模型版本管理与审批" }
+  - { id: c, text: "Amazon Macie 和 AWS PrivateLink" }
+  - { id: d, text: "Amazon Bedrock 中的 Provisioned Throughput" }
+explanation:
+  correct: >
+    MLOps 需要可重复执行的流水线以及经过版本管理和审批的模型。SageMaker Pipelines 可自动化训练工作流，而 Model Registry 负责跟踪模型版本和审批状态。
+  wrong:
+    a: "这两项服务用于构建语音和对话界面，而非管理 ML 工作流。"
+    c: "这两项服务用于保护数据安全和网络访问，不提供模型版本管理。"
+    d: "Provisioned Throughput 用于购买预置推理吞吐容量，不负责模型版本管理。"

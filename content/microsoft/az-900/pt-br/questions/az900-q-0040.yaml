@@ -1,0 +1,24 @@
+id: az900-q-0040
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma empresa de pagamentos compara dois desenhos no Azure para a API de checkout.
+  O contrato com o maior cliente exige um compromisso por escrito do provedor de
+  nuvem sobre o tempo no ar, expresso em percentual.
+question: >
+  O que a Microsoft publica para declarar esse compromisso em cada serviço?
+options:
+  - { id: a, text: "Um acordo de nível de serviço (SLA)" }
+  - { id: b, text: "Uma recomendação do Azure Advisor" }
+  - { id: c, text: "Um bloqueio de recurso" }
+  - { id: d, text: "Uma estimativa da calculadora de preços" }
+explanation:
+  correct: >
+    Um acordo de nível de serviço declara o tempo no ar com que a Microsoft se
+    compromete para um serviço, como 99,9 por cento ou mais, e os créditos de serviço
+    se ele não for cumprido. Os desenhos de alta disponibilidade buscam atingi-lo ou
+    superá-lo.
+  wrong:
+    b: "O Advisor dá recomendações sobre os seus recursos. Não é um compromisso contratual."
+    c: "Um bloqueio de recurso impede exclusão ou alteração. Ele não diz nada sobre tempo no ar."
+    d: "A calculadora de preços estima custos, não disponibilidade."

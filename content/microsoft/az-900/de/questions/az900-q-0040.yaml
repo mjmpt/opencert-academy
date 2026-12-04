@@ -1,0 +1,22 @@
+id: az900-q-0040
+exam: az-900
+lang: de
+scenario: >
+  Ein Zahlungsunternehmen vergleicht zwei Azure-Designs für seine Checkout-API. Der Vertrag mit dem
+  größten Kunden erfordert eine schriftliche Betriebszeitverpflichtung des Cloud-Anbieters, ausgedrückt als Prozentsatz.
+question: >
+  Was veröffentlicht Microsoft, um diese Verpflichtung für jeden Dienst festzuhalten?
+options:
+  - { id: a, text: "Eine Vereinbarung zum Servicelevel (SLA)" }
+  - { id: b, text: "Eine Azure Advisor-Empfehlung" }
+  - { id: c, text: "Eine Ressourcensperre" }
+  - { id: d, text: "Eine Schätzung des Preisrechners" }
+explanation:
+  correct: >
+    Eine Vereinbarung zum Servicelevel (SLA) legt die Betriebszeit fest, zu deren Bereitstellung Microsoft
+    für einen Dienst verpflichtet ist, wie 99,9 Prozent oder höher, sowie die Dienstgutschriften bei Unterschreitung.
+    Designs für hohe Verfügbarkeit zielen darauf ab, diese einzuhalten oder zu übertreffen.
+  wrong:
+    b: Advisor gibt Empfehlungen zu Ihren Ressourcen ab. Es ist keine vertragliche Verpflichtung.
+    c: Eine Ressourcensperre verhindert das Löschen oder Ändern. Sie sagt nichts über die Betriebszeit aus.
+    d: Der Preisrechner schätzt Kosten, nicht die Verfügbarkeit.

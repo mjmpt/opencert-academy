@@ -1,0 +1,31 @@
+id: aplus-q-0170
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three 30 kg UPS units must be moved to the second floor."
+question: "What is the safe approach?"
+options:
+  - { id: a, text: "Use a cart and lift, and team lift with bent knees and a straight back" }
+  - { id: b, text: "Carry them alone up the stairs" }
+  - { id: c, text: "Drag them by the cables" }
+  - { id: d, text: "Open them to remove weight" }
+answer: [a]
+explanation:
+  correct: "Use equipment and team lifts for heavy items."
+  wrong:
+    b: "Injury risk."
+    c: "Damages equipment."
+    d: "Unsafe."
+sources:
+  - url: https://osha.europa.eu/en/themes/musculoskeletal-disorders
+    title: "Musculoskeletal disorders (EU-OSHA)"
+    checked: 2026-11-24
+    expect: ["musculoskeletal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

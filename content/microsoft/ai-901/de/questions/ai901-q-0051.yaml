@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: de
+scenario: "Kommissionierer im Lager sprechen Gangcodes, die häufig falsch erkannt werden."
+question: "Was ist die schnellste Verbesserung in der Azure Speech-App?"
+options:
+  - { id: a, text: "Zur Bildanalyse wechseln" }
+  - { id: b, text: "Eine Phrasenliste (Phrase List) mit den Codes und Fachbegriffen hinzufügen" }
+  - { id: c, text: "Die Lautstärke verringern" }
+  - { id: d, text: "Text to Speech verwenden" }
+explanation:
+  correct: "Phrasenlisten verbessern die Erkennung bestimmter Wörter und Begriffe."
+  wrong:
+    a: "Falsche Modalität."
+    c: "Verschlechtert das Ergebnis."
+    d: "Ausgabe statt Eingabe."

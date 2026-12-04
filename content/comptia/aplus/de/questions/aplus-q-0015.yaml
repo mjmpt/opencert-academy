@@ -1,0 +1,16 @@
+id: aplus-q-0015
+exam: aplus
+lang: de
+scenario: "Benutzer möchten, dass E-Mail-Ordner auf ihrem Smartphone, Laptop und Webmail synchron bleiben."
+question: "Welches Protokoll sollte der E-Mail-Client zum Abrufen von E-Mails verwenden?"
+options:
+  - { id: a, text: "POP3" }
+  - { id: b, text: "SMTP" }
+  - { id: c, text: "IMAP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "IMAP belässt E-Mails und Ordner auf dem Server und synchronisiert alle Clients."
+  wrong:
+    a: "Lädt E-Mails normalerweise auf ein Gerät herunter."
+    b: "Sendet E-Mails."
+    d: "Geräteüberwachung."

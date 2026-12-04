@@ -1,0 +1,16 @@
+id: aif-q-0033
+exam: aif-c01
+lang: pt-br
+scenario: "Uma empresa quer que seu aplicativo em uma VPC alcance o Amazon Bedrock sem que o tráfego passe pela internet pública."
+question: "O que ela deve usar?"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "AWS PrivateLink (endpoints de interface de VPC)" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "Um Provisioned Throughput maior" }
+explanation:
+  correct: "O PrivateLink oferece conectividade privada de uma VPC para serviços da AWS compatíveis, como o Bedrock."
+  wrong:
+    a: "O Macie descobre dados sensíveis."
+    c: "O Artifact fornece relatórios de conformidade."
+    d: "Capacidade não muda o caminho de rede."

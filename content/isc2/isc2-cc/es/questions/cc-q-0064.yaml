@@ -1,0 +1,16 @@
+id: cc-q-0064
+exam: isc2-cc
+lang: es
+scenario: "Un equipo lee en la intranet \"consejos para crear frases de contraseña fáciles de recordar\"."
+question: "¿Qué afirmación es verdadera sobre este documento?"
+options:
+  - { id: a, text: "Es un estándar obligatorio" }
+  - { id: b, text: "Es una ley" }
+  - { id: c, text: "Reemplaza la política de contraseñas" }
+  - { id: d, text: "Es una guía y no es obligatoria" }
+explanation:
+  correct: "Las guías son prácticas recomendadas, no reglas obligatorias."
+  wrong:
+    a: "Los consejos son orientación."
+    b: "No proviene del gobierno."
+    c: "Respalda la política, no la reemplaza."

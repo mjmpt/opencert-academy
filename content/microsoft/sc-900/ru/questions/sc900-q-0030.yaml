@@ -1,0 +1,16 @@
+id: sc900-q-0030
+exam: sc-900
+lang: ru
+scenario: "Злоумышленники выполняют разведку и латеральное перемещение (lateral movement) против локальных контроллеров домена."
+question: "Какой продукт разработан для обнаружения этой активности?"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Entra ID Protection" }
+  - { id: c, text: "Microsoft Purview eDiscovery" }
+  - { id: d, text: "Microsoft Defender for Identity" }
+explanation:
+  correct: "Microsoft Defender for Identity использует сигналы из локальной службы Active Directory для обнаружения разведки, скомпрометированных учетных данных и латерального перемещения."
+  wrong:
+    a: "Фокусируется на облачных приложениях SaaS."
+    b: "Фокусируется на рисках входа в облако."
+    c: "Предназначен для сбора юридических доказательств."

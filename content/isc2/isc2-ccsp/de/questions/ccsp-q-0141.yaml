@@ -1,0 +1,16 @@
+id: ccsp-q-0141
+exam: isc2-ccsp
+lang: de
+scenario: "Es entsteht ein Streitfall mit einem Anbieter. Der Vertrag regelt nicht, die Gerichte welches Landes zuständig sind."
+question: "Welche Klausel fehlte?"
+options:
+  - { id: a, text: "Die Klausel zu Servicegutschriften" }
+  - { id: b, text: "Die Klausel zur Datenportabilität" }
+  - { id: c, text: "Die Klausel zur zulässigen Nutzung (Acceptable Use)" }
+  - { id: d, text: "Anwendbares Recht und Gerichtsstand" }
+explanation:
+  correct: "Klauseln zu anwendbarem Recht und Gerichtsstand legen fest, welche Rechtsordnung und welche Gerichte für Streitigkeiten zuständig sind."
+  wrong:
+    a: "Regelt SLA-Verstöße."
+    b: "Regelt den Ausstieg."
+    c: "Regelt das Verhalten des Kunden."

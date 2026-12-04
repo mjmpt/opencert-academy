@@ -1,0 +1,16 @@
+id: sc900-q-0012
+exam: sc-900
+lang: zh-hans
+scenario: "一家公司希望仅在用户从办公网络外部登录时要求 MFA，并阻止从不合规设备访问薪资应用。"
+question: "哪项功能最合适？"
+options:
+  - { id: a, text: "安全默认值（Security defaults）" }
+  - { id: b, text: "Microsoft Entra Conditional Access" }
+  - { id: c, text: "Azure Firewall" }
+  - { id: d, text: "Password Protection" }
+explanation:
+  correct: "Conditional Access 策略使用位置、设备合规性和应用程序等信号来决定授予或阻止访问，并可附加 MFA 等要求。"
+  wrong:
+    a: "安全默认值仅应用单一基线，无法按这种方式针对特定位置和应用。"
+    c: "用于过滤网络流量。"
+    d: "用于控制密码强度。"

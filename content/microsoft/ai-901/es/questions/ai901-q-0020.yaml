@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: es
+scenario: "Un agente debe responder preguntas a partir de un conjunto de documentos PDF de garantía."
+question: "¿Qué herramienta integrada encaja?"
+options:
+  - { id: a, text: "Solo el intérprete de código" }
+  - { id: b, text: "Texto a voz" }
+  - { id: c, text: "Generación de imágenes" }
+  - { id: d, text: "Búsqueda de archivos (file search) en los documentos subidos" }
+explanation:
+  correct: "La búsqueda de archivos permite al agente recuperar pasajes relevantes de los documentos subidos para fundamentar sus respuestas."
+  wrong:
+    a: "Ejecuta código, no busca en documentos."
+    b: "Produce audio."
+    c: "Crea imágenes."

@@ -1,0 +1,16 @@
+id: ccsp-q-0046
+exam: isc2-ccsp
+lang: de
+scenario: "Entwickler laden Anwendungscode in eine verwaltete Laufzeitumgebung hoch. Der Anbieter übernimmt Betriebssystem, Skalierung und Laufzeit-Patches."
+question: "Um welche Dienstkategorie handelt es sich?"
+options:
+  - { id: a, text: "Platform as a Service" }
+  - { id: b, text: "Infrastructure as a Service" }
+  - { id: c, text: "Software as a Service" }
+  - { id: d, text: "Desktop as a Service" }
+explanation:
+  correct: "Bei PaaS steuert der Kunde die bereitgestellte Anwendung und Teile der Konfiguration; der Anbieter verwaltet die darunterliegende Plattform."
+  wrong:
+    b: "Bei IaaS verwaltet der Kunde das Betriebssystem."
+    c: "Bei SaaS nutzt der Kunde eine fertige Anwendung und stellt keinen Code bereit."
+    d: "Stellt virtuelle Desktops bereit."

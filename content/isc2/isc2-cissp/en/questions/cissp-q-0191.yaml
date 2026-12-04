@@ -1,0 +1,31 @@
+id: cissp-q-0191
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Users of a bank's branch network were sent to a fake login page. The investigation shows that the internal recursive resolver cached forged answers for the bank's own domain."
+question: "Which control MOST directly prevents the resolver from accepting forged answers?"
+options:
+  - { id: a, text: "TLS certificates on the web servers" }
+  - { id: b, text: "DNSSEC signing of the zone and validation on the resolver" }
+  - { id: c, text: "A longer TTL on all DNS records" }
+  - { id: d, text: "Moving DNS from UDP to TCP only" }
+answer: [b]
+explanation:
+  correct: "DNSSEC adds digital signatures to DNS data. A validating resolver checks them and rejects answers that were not signed by the zone owner, which defeats cache poisoning."
+  wrong:
+    a: "Helps users spot a fake site, but the resolver still caches and serves the forged record."
+    c: "A long TTL keeps a poisoned record in the cache longer."
+    d: "Makes spoofing harder but does not prove where the data came from."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/81/2/final
+    title: "SP 800-81-2, Secure Domain Name System (DNS) Deployment Guide (NIST)"
+    checked: 2026-12-02
+    expect: ["dns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

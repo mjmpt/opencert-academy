@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: zh-hans
+scenario: "法务团队希望自动找出合同中的人名、公司名、日期和金额。"
+question: "哪种技术合适？"
+options:
+  - { id: a, text: "命名实体识别" }
+  - { id: b, text: "摘要" }
+  - { id: c, text: "情绪分析" }
+  - { id: d, text: "语音合成" }
+explanation:
+  correct: "命名实体识别会检测并分类人员、组织、日期和金额等实体。"
+  wrong:
+    b: "生成更短的文本，而不是带标签的条目。"
+    c: "衡量观点。"
+    d: "生成音频。"

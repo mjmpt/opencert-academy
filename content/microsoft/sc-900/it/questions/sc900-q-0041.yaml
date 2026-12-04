@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: it
+scenario: "Un analista della conformità vuole vedere quali file etichettati sono stati copiati su chiavette USB la settimana scorsa."
+question: "Quale strumento lo mostra?"
+options:
+  - { id: a, text: "Content explorer" }
+  - { id: b, text: "Activity explorer" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Log di Azure Firewall" }
+explanation:
+  correct: "Activity explorer mostra le azioni compiute su contenuti etichettati e sensibili, come le copie su supporti rimovibili."
+  wrong:
+    a: "Mostra dove si trovano gli elementi sensibili ed etichettati."
+    c: "Sono documenti di Microsoft."
+    d: "Traffico di rete."

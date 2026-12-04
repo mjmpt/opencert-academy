@@ -1,0 +1,16 @@
+id: saa-q-0052
+exam: saa-c03
+lang: zh-hant
+scenario: "某公司必須確保帳戶中沒有任何儲存貯體會因人為疏失而變為公開。"
+question: "應該啟用哪一項功能？"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "版本控制（Versioning）" }
+  - { id: d, text: "在帳戶層級啟用 S3 封鎖公開存取（Block Public Access）" }
+explanation:
+  correct: "封鎖公開存取（Block Public Access）會覆寫公開的儲存貯體政策與 ACL。"
+  wrong:
+    a: "用於提升上傳速度。"
+    b: "用於最佳化儲存成本。"
+    c: "用於保留舊版本物件。"

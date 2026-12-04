@@ -1,0 +1,16 @@
+id: az104-q-0029
+exam: az-104
+lang: ja
+scenario: "VM 上の Web アプリケーションは、平均 CPU 使用率が高いときにインスタンスを自動的に追加し、負荷が下がったときに削除する必要があります。"
+question: "何を使用すべきですか。"
+options:
+  - { id: a, text: "可用性セット" }
+  - { id: b, text: "自動スケールルールを備えた Virtual Machine Scale Sets" }
+  - { id: c, text: "リソースロック" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "スケールセットは同一の VM のグループを管理し、メトリックまたはスケジュールに基づいて自動スケールします。"
+  wrong:
+    a: "自動スケーリング機能がありません。"
+    c: "変更を防止する機能です。"
+    d: "リモートアクセス用のサービスです。"

@@ -1,0 +1,16 @@
+id: az900-q-0073
+exam: az-900
+lang: zh-hans
+scenario: "开发人员编写了每次有文件存入存储时就会调整图像大小的代码，且不想管理任何服务器。"
+question: "哪种计算模型合适？"
+options:
+  - { id: a, text: "无服务器，例如 Azure Functions" }
+  - { id: b, text: "专用物理服务器" }
+  - { id: c, text: "虚拟机可用性集" }
+  - { id: d, text: "私有云集群" }
+explanation:
+  correct: "无服务器在事件发生时运行代码，无需管理服务器，并按执行次数计费。"
+  wrong:
+    b: "闲置时仍需管理和付费。"
+    c: "仍需管理虚拟机。"
+    d: "笨重且基于服务器。"

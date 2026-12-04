@@ -1,0 +1,31 @@
+id: ccsp-q-0105
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company sets up a process to receive reports from external researchers, triage them and release fixes."
+question: "Which SSDF practice group covers this?"
+options:
+  - { id: a, text: "Prepare the Organization" }
+  - { id: b, text: "Protect the Software" }
+  - { id: c, text: "Produce Well-Secured Software" }
+  - { id: d, text: "Respond to Vulnerabilities" }
+answer: [d]
+explanation:
+  correct: "The SSDF Respond to Vulnerabilities group covers identifying, analyzing and fixing vulnerabilities after release."
+  wrong:
+    a: "Covers roles, tools and requirements."
+    b: "Covers protecting code and releases from tampering."
+    c: "Covers design, coding and testing."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218"
+    checked: 2026-11-24
+    expect: ["secure software development framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

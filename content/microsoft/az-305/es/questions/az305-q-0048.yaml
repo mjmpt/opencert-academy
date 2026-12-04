@@ -1,0 +1,16 @@
+id: az305-q-0048
+exam: az-305
+lang: es
+scenario: "Los socios llaman a 40 API. La empresa necesita una única puerta de enlace con límites de tasa, validación de JWT, versiones y un portal para desarrolladores."
+question: "¿Qué debe recomendar?"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "Solo Application Gateway" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+explanation:
+  correct: "API Management ofrece una puerta de enlace de API con directivas, productos, suscripciones, versiones y un portal para desarrolladores."
+  wrong:
+    a: "Solo opera en la capa 4."
+    b: "Enrutamiento de capa 7 y WAF, pero no productos ni portales de API."
+    c: "Es enrutamiento DNS."

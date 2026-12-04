@@ -1,0 +1,16 @@
+id: cc-q-0109
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen mietet virtuelle Maschinen und patcht deren Betriebssysteme selbst."
+question: "Welches Cloud-Servicemodell ist das?"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Community Cloud" }
+explanation:
+  correct: "Bei IaaS verwaltet der Kunde das Betriebssystem und alle darüber liegenden Schichten."
+  wrong:
+    a: "Bei SaaS betreibt der Anbieter die gesamte Anwendung."
+    c: "Bei PaaS betreibt der Anbieter das Betriebssystem."
+    d: "Community Cloud ist ein Bereitstellungsmodell, kein Servicemodell."

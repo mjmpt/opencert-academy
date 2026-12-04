@@ -1,0 +1,16 @@
+id: aif-q-0060
+exam: aif-c01
+lang: pt-br
+scenario: "Um prompt pede ao modelo que classifique um e-mail e inclui cinco e-mails de exemplo com as suas categorias corretas."
+question: "Qual técnica é esta?"
+options:
+  - { id: a, text: "Prompting zero-shot" }
+  - { id: b, text: "Prompting one-shot" }
+  - { id: c, text: "Prompting com cadeia de raciocínio" }
+  - { id: d, text: "Prompting few-shot" }
+explanation:
+  correct: "Incluir vários exemplos de entrada e saída no prompt é o prompting few-shot."
+  wrong:
+    a: "O zero-shot não traz exemplos."
+    b: "O one-shot traz exatamente um exemplo."
+    c: "A cadeia de raciocínio pede raciocínio passo a passo."

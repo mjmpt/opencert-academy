@@ -1,0 +1,23 @@
+id: az900-q-0061
+exam: az-900
+lang: es
+scenario: >
+  Una analista de seguridad necesita encontrar todos los inicios de sesión fallidos
+  en un grupo de servidores en las últimas 24 horas, agrupados por cuenta. Los datos
+  ya se recopilan en un área de trabajo de Azure Monitor Logs.
+question: >
+  ¿Qué herramienta debe usar la analista para escribir esta consulta?
+options:
+  - { id: a, text: "Log Analytics, con una consulta en Kusto Query Language (KQL)" }
+  - { id: b, text: "La calculadora de precios de Azure" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Log Analytics es la herramienta del portal de Azure para editar y ejecutar
+    consultas de registros sobre los datos de Azure Monitor Logs. Las consultas se
+    escriben en KQL.
+  wrong:
+    b: "La calculadora de precios estima costes. No consulta registros."
+    c: "Service Health muestra incidencias de Azure, no sus propios eventos de inicio de sesión."
+    d: "Storage Explorer explora cuentas de almacenamiento. No ejecuta consultas de registros."

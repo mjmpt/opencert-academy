@@ -1,0 +1,16 @@
+id: az305-q-0035
+exam: az-305
+lang: es
+scenario: "Los usuarios a veces sobrescriben o eliminan blobs por error, y necesitan restaurarlos en un plazo de 14 días."
+question: "¿Qué funciones debe recomendar?"
+options:
+  - { id: a, text: "Nivel de archivo" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "Eliminación temporal de blobs y control de versiones, o copia de seguridad operativa de blobs" }
+  - { id: d, text: "Una CDN" }
+explanation:
+  correct: "La eliminación temporal y el control de versiones conservan los datos eliminados o sobrescritos durante un periodo de retención; la copia de seguridad operativa se basa en ellos."
+  wrong:
+    a: "Es un nivel de coste, no de protección."
+    b: "Protege frente a fallos de zona, no frente a errores de los usuarios."
+    d: "Es distribución de contenido."

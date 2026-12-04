@@ -1,0 +1,16 @@
+id: ace-q-0052
+exam: gcp-ace
+lang: ja
+scenario: "外部 IP アドレスを持たない VM が、インターネットから OS の更新をダウンロードする必要があります。"
+question: "何を設定すべきですか。"
+options:
+  - { id: a, text: "各 VM に静的な外部 IP を付与する" }
+  - { id: b, text: "内部ロードバランサー" }
+  - { id: c, text: "Cloud DNS" }
+  - { id: d, text: "サブネットのリージョンに Cloud NAT を設定する" }
+explanation:
+  correct: "Cloud NAT は、外部 IP を持たない VM に、インターネットへの送信アクセスを提供します。"
+  wrong:
+    a: "公開範囲が広がってしまいます。"
+    b: "内部のトラフィックのみを扱います。"
+    c: "名前解決のためのものです。"

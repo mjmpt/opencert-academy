@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: fr
+scenario: "Des VM dans deux VNets doivent résoudre des noms comme db01.corp.internal sans DNS public."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Une zone DNS publique dans Azure DNS" }
+  - { id: b, text: "Une zone DNS privée Azure liée aux deux VNets" }
+  - { id: c, text: "Une IP publique pour chaque VM" }
+  - { id: d, text: "Des points de terminaison de service" }
+explanation:
+  correct: "Les zones DNS privées assurent la résolution au sein des VNets liés ; l'enregistrement automatique peut ajouter les enregistrements des VM."
+  wrong:
+    a: "Visible sur Internet."
+    c: "Sans rapport avec la résolution de noms privée."
+    d: "Sert à l'accès PaaS."

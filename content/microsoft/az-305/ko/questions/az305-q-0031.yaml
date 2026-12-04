@@ -1,0 +1,16 @@
+id: az305-q-0031
+exam: az-305
+lang: ko
+scenario: "한 사업부는 리전 장애 후 주문 시스템이 최대 15분의 데이터만 잃을 수 있고, 2시간 이내에 다시 실행되어야 한다고 말합니다."
+question: "이 숫자들은 무엇을 정의합니까?"
+options:
+  - { id: a, text: "SLA와 SLO" }
+  - { id: b, text: "MTBF와 MTTR" }
+  - { id: c, text: "15분의 RPO와 2시간의 RTO" }
+  - { id: d, text: "백업 빈도와 보존 기간" }
+explanation:
+  correct: "RPO는 허용되는 최대 데이터 손실이고, RTO는 서비스를 복원하는 데 허용되는 최대 시간입니다."
+  wrong:
+    a: "서비스 수준이며, 복구 목표가 아닙니다."
+    b: "신뢰성 지표이며, 명시된 목표가 아닙니다."
+    d: "보존 기간은 이 숫자들과 관련이 없습니다."

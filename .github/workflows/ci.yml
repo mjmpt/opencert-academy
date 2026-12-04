@@ -1,0 +1,40 @@
+# OpenCert Academy CI: secret scan and the same checks as app/scan.sh.
+# Actions are pinned to full commit SHAs (docs/security/launch-checklist.md, A9 & S8).
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly, so new advisories show up without a push
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Secret scan
+        run: |
+          set -euo pipefail
+          patterns='-----BEGIN (RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{36,}|github_pat_[A-Za-z0-9_]{22,}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[0-9A-Za-z-]{10,}|sk_live_[0-9A-Za-z]{24,}|^(OCA_SECRET|OCA_SMTP_PASS|LITESTREAM_SECRET_ACCESS_KEY)=.+'
+          if git grep -nI -E "$patterns" -- . ':(exclude).github/workflows/ci.yml' ':(exclude)*.example'; then
+            echo "ERROR: Potential secret detected in tracked files."
+            exit 1
+          fi
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: app/go.sum
+      - name: Install scanners
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
+      - name: Checks
+        run: sh app/scan.sh
+      - name: Source links (weekly only)
+        if: github.event_name == 'schedule'
+        working-directory: app
+        run: go run ./cmd/oca check -links

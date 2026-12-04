@@ -1,0 +1,16 @@
+id: saa-q-0004
+exam: saa-c03
+lang: zh-hant
+scenario: "使用者的身分型原則允許對某個儲存貯體執行 s3:GetObject。該儲存貯體原則包含對該使用者的明確拒絕。"
+question: "GetObject 請求的結果為何？"
+options:
+  - { id: a, text: "允許，因為身分原則優先" }
+  - { id: b, text: "允許，因為請求位於同一帳戶內" }
+  - { id: c, text: "視哪一個原則最後建立而定" }
+  - { id: d, text: "拒絕，因為明確拒絕永遠優先" }
+explanation:
+  correct: "在 IAM 原則評估中，任何適用原則中的明確拒絕都會覆寫任何允許。"
+  wrong:
+    a: "沒有任何原則類型可以覆寫明確拒絕。"
+    b: "同一帳戶不會覆寫拒絕。"
+    c: "建立順序沒有影響。"

@@ -1,0 +1,31 @@
+id: netp-q-0086
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users on one VLAN see their traffic routed through a laptop that claims the gateway's IP address with its own MAC."
+question: "What attack is this, and which switch feature stops it?"
+options:
+  - { id: a, text: "ARP poisoning; dynamic ARP inspection" }
+  - { id: b, text: "MAC flooding; jumbo frames" }
+  - { id: c, text: "DNS poisoning; port mirroring" }
+  - { id: d, text: "DDoS; spanning tree" }
+answer: [a]
+explanation:
+  correct: "Fake ARP replies redirect traffic; DAI checks ARP against DHCP snooping bindings."
+  wrong:
+    b: "Wrong attack and feature."
+    c: "Wrong attack and feature."
+    d: "Wrong attack and feature."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-24
+    expect: ["address resolution protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

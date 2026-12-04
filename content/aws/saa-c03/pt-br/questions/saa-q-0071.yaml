@@ -1,0 +1,16 @@
+id: saa-q-0071
+exam: saa-c03
+lang: pt-br
+scenario: "Um bucket guarda dados com padrões de acesso imprevisíveis, e a equipe não consegue analisá-los."
+question: "Qual classe de armazenamento minimiza o custo sem taxas de recuperação?"
+options:
+  - { id: a, text: "S3 Glacier Deep Archive" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 One Zone-IA" }
+  - { id: d, text: "Somente S3 Standard" }
+explanation:
+  correct: "O Intelligent-Tiering move os objetos entre níveis automaticamente."
+  wrong:
+    a: "Leva horas para recuperar."
+    c: "Tem taxas de recuperação e menos resiliência."
+    d: "Tem o preço de armazenamento mais alto."

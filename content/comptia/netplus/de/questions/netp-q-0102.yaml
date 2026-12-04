@@ -1,0 +1,16 @@
+id: netp-q-0102
+exam: netplus
+lang: de
+scenario: "Ein Techniker muss die Entfernung bis zu einer Unterbrechung in einem langen Kupferkabel innerhalb einer Wand bestimmen."
+question: "Welches Werkzeug eignet sich dafür?"
+options:
+  - { id: a, text: "Leitungssucher (Toner Probe)" }
+  - { id: b, text: "Loopback-Stecker" }
+  - { id: c, text: "Zeitbereichsreflektometer (TDR)" }
+  - { id: d, text: "WLAN-Analyzer" }
+explanation:
+  correct: "Ein TDR sendet ein Signal und misst Reflexionen, um Fehler zu lokalisieren."
+  wrong:
+    a: "Verfolgt Kabel, misst aber keine Entfernung bis zu Fehlern."
+    b: "Testet einen Port."
+    d: "Für drahtlose Netze."

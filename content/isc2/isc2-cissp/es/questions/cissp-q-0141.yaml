@@ -1,0 +1,16 @@
+id: cissp-q-0141
+exam: isc2-cissp
+lang: es
+scenario: "Una clínica sigue usando una estación de imagen con un sistema operativo que ya no recibe actualizaciones de seguridad. El fabricante del equipo no da soporte a un sistema más nuevo."
+question: "¿Cuál es la mejor medida provisional?"
+options:
+  - { id: a, text: "Dejarlo como está, porque el fabricante lo aprueba" }
+  - { id: b, text: "Aislarlo en un segmento de red restringido, registrar la aceptación del riesgo y planificar la sustitución" }
+  - { id: c, text: "Instalar el sistema operativo más nuevo sin la aprobación del fabricante" }
+  - { id: d, text: "Desactivar el registro para mejorar el rendimiento" }
+explanation:
+  correct: "Los activos sin soporte necesitan controles compensatorios, una decisión de riesgo documentada con un responsable y un plan de sustitución."
+  wrong:
+    a: "Los sistemas sin parchear conllevan riesgo en cualquier caso."
+    c: "Puede romper un dispositivo médico."
+    d: "Elimina la visibilidad."

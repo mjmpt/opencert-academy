@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: zh-hant
+scenario: "管理員必須證明 VM 可以在次要區域執行，且不影響正式環境。"
+question: "哪一項 Site Recovery 動作適合？"
+options:
+  - { id: a, text: "計畫性容錯移轉" }
+  - { id: b, text: "測試容錯移轉到隔離的虛擬網路" }
+  - { id: c, text: "重新保護" }
+  - { id: d, text: "認可" }
+explanation:
+  correct: "測試容錯移轉會在隔離網路中，從還原點建立 VM。"
+  wrong:
+    a: "會移動正式環境。"
+    c: "會啟動反向複寫。"
+    d: "用來完成容錯移轉。"

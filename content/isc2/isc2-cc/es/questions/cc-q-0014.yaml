@@ -1,0 +1,16 @@
+id: cc-q-0014
+exam: isc2-cc
+lang: es
+scenario: "Una tienda en línea aprobó su auditoría de cumplimiento de datos de tarjetas, pero una semana después sufrió una brecha a través de un servidor de pruebas sin monitorear."
+question: "¿Qué afirmación explica mejor esto?"
+options:
+  - { id: a, text: "El cumplimiento establece un mínimo y no garantiza la seguridad" }
+  - { id: b, text: "La auditoría debió de ser fraudulenta" }
+  - { id: c, text: "El cumplimiento y la gestión de riesgos son lo mismo" }
+  - { id: d, text: "Los servidores de pruebas están fuera de todo programa de seguridad" }
+explanation:
+  correct: "El cumplimiento demuestra que existen los controles exigidos. La gestión de riesgos aún debe encontrar y tratar los riesgos que el estándar no cubrió."
+  wrong:
+    b: "Las auditorías revisan muestras de controles frente a un estándar; pueden quedar brechas."
+    c: "Están relacionados, pero son distintos."
+    d: "Todo activo debería estar dentro del alcance."

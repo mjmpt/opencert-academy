@@ -1,0 +1,31 @@
+id: az305-q-0016
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company migrates SQL Server databases that use SQL Agent jobs, cross-database queries and linked servers, and wants PaaS."
+question: "Which target fits best?"
+options:
+  - { id: a, text: "Azure SQL Database single databases" }
+  - { id: b, text: "Azure Cosmos DB" }
+  - { id: c, text: "Azure SQL Managed Instance" }
+  - { id: d, text: "Azure Database for MySQL" }
+answer: [c]
+explanation:
+  correct: "SQL Managed Instance offers near full SQL Server compatibility as a managed service, including SQL Agent and cross-database queries."
+  wrong:
+    a: "Lacks SQL Agent and cross-database queries."
+    b: "Not relational SQL Server."
+    d: "Different engine."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview
+    title: "What is Azure SQL Managed Instance? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["managed instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

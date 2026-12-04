@@ -1,0 +1,16 @@
+id: a85-q-0065
+exam: hpe6-a85
+lang: es
+scenario: "Un PC gigabit se conecta a 100 Mbps; un diagnóstico de cable muestra un par abierto."
+question: "¿Cuál es la causa?"
+options:
+  - { id: a, text: "VLAN incorrecta" }
+  - { id: b, text: "Un par de cable dañado; gigabit necesita los cuatro pares" }
+  - { id: c, text: "Agotamiento de DHCP" }
+  - { id: d, text: "Spanning tree" }
+explanation:
+  correct: "Un par roto obliga a bajar a 100 Mbps."
+  wrong:
+    a: "No es un problema de velocidad."
+    c: "No tiene relación."
+    d: "No tiene relación."

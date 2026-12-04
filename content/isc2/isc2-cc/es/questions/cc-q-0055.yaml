@@ -1,0 +1,16 @@
+id: cc-q-0055
+exam: isc2-cc
+lang: es
+scenario: "Un usuario inicia sesión con una contraseña y un código de un token de hardware."
+question: "¿Por qué esto es autenticación multifactor?"
+options:
+  - { id: a, text: "Usa dos contraseñas" }
+  - { id: b, text: "Usa dos dispositivos" }
+  - { id: c, text: "Usa cifrado" }
+  - { id: d, text: "Combina algo que sabe con algo que tiene" }
+explanation:
+  correct: "La MFA necesita al menos dos tipos de factor distintos."
+  wrong:
+    a: "Es el mismo tipo de factor."
+    b: "Esa no es la regla."
+    c: "No tiene relación."

@@ -1,0 +1,31 @@
+id: saa-q-0067
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Global users of a TCP game server need lower latency and static entry IPs."
+question: "Which service fits?"
+options:
+  - { id: a, text: "CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 weighted routing only" }
+  - { id: d, text: "Direct Connect" }
+answer: [b]
+explanation:
+  correct: "Global Accelerator provides static anycast IPs and uses the AWS network."
+  wrong:
+    a: "For HTTP content caching."
+    c: "DNS, no network path optimization."
+    d: "Private on-premises links."
+sources:
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator?"
+    checked: 2026-11-24
+    expect: ["global accelerator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

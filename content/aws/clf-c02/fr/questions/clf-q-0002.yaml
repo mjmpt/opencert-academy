@@ -1,0 +1,16 @@
+id: clf-q-0002
+exam: clf-c02
+lang: fr
+scenario: "Une directrice financière demande pourquoi AWS peut facturer moins cher par heure de serveur que ce que l'entreprise paie pour faire tourner ses propres serveurs."
+question: "Quel avantage du cloud computing explique cela ?"
+options:
+  - { id: a, text: "Profiter des économies d'échelle massives" }
+  - { id: b, text: "Gagner en rapidité et en agilité" }
+  - { id: c, text: "Remplacer une dépense fixe par une dépense variable" }
+  - { id: d, text: "Être mondial en quelques minutes" }
+explanation:
+  correct: "AWS regroupe l'usage d'un très grand nombre de clients. Il atteint donc des économies d'échelle et des prix variables plus bas qu'une seule entreprise ne peut en obtenir seule."
+  wrong:
+    b: "La rapidité et l'agilité concernent la vitesse à laquelle vous pouvez expérimenter, et non le prix unitaire."
+    c: "La dépense variable concerne le moment où vous payez, et non la raison pour laquelle le prix par heure est plus bas."
+    d: "La portée mondiale concerne les lieux, et non le prix."

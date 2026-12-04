@@ -1,0 +1,16 @@
+id: clf-q-0034
+exam: clf-c02
+lang: zh-hans
+scenario: "一个产品目录页面每分钟运行数千次相同的慢速数据库查询。"
+question: "哪项服务可以将结果保存在内存中，以减轻数据库负载？"
+options:
+  - { id: a, text: "Amazon ElastiCache" }
+  - { id: b, text: "Amazon EBS" }
+  - { id: c, text: "AWS Database Migration Service" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "ElastiCache 是一种内存缓存服务。将频繁查询的结果存储在其中可以缩短响应时间并降低数据库负载。"
+  wrong:
+    b: "EBS 是用于 EC2 的块存储磁盘，而不是用于查询结果的缓存层。"
+    c: "DMS 用于迁移数据库。"
+    d: "Athena 用于对 S3 中的文件运行 SQL 查询。"

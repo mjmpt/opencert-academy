@@ -1,0 +1,16 @@
+id: aplus-q-0181
+exam: aplus
+lang: de
+scenario: "Ein Techniker schreibt ein Skript zur Automatisierung von Aufgaben auf Linux-Servern."
+question: "Welche Dateiendung ist typisch?"
+options:
+  - { id: a, text: ".bat" }
+  - { id: b, text: ".ps1" }
+  - { id: c, text: ".vbs" }
+  - { id: d, text: ".sh" }
+explanation:
+  correct: "Shell-Skripte für Bash verwenden normalerweise .sh."
+  wrong:
+    a: "Windows-Batch."
+    b: "PowerShell."
+    c: "VBScript."

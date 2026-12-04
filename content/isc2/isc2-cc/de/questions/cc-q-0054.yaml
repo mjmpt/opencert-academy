@@ -1,0 +1,16 @@
+id: cc-q-0054
+exam: isc2-cc
+lang: de
+scenario: "Ein Angreifer ändert die Kontonummer auf einer Rechnung, die in einem freigegebenen Ordner gespeichert ist."
+question: "Welches Sicherheitsziel wurde verletzt?"
+options:
+  - { id: a, text: "Vertraulichkeit" }
+  - { id: b, text: "Integrität" }
+  - { id: c, text: "Verfügbarkeit" }
+  - { id: d, text: "Datenschutz" }
+explanation:
+  correct: "Unbefugte Änderungen verletzen die Integrität."
+  wrong:
+    a: "Es wurden keine Daten offengelegt."
+    c: "Die Datei ist weiterhin nutzbar."
+    d: "Hier geht es nicht um den Umgang mit personenbezogenen Daten."

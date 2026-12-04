@@ -1,0 +1,16 @@
+id: dva-q-0013
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função processa uma fila do SQS em lotes de 10 mensagens. Quando uma mensagem falha, as outras nove são processadas de novo."
+question: "O que o desenvolvedor deve ativar?"
+options:
+  - { id: a, text: "Respostas de lote parcial com ReportBatchItemFailures" }
+  - { id: b, text: "Um tamanho de lote maior" }
+  - { id: c, text: "Ordenação de fila FIFO" }
+  - { id: d, text: "Long polling" }
+explanation:
+  correct: "Com ReportBatchItemFailures, a função devolve apenas os IDs das mensagens que falharam, então as mensagens bem-sucedidas são apagadas e não são reprocessadas."
+  wrong:
+    b: "Mais mensagens seriam reprocessadas a cada falha."
+    c: "A ordenação não impede novas tentativas do lote inteiro."
+    d: "Afeta o comportamento de recebimento, não as novas tentativas."

@@ -1,0 +1,16 @@
+id: netp-q-0109
+exam: netplus
+lang: pt-br
+scenario: "Usuários de Wi-Fi longe do ponto de acesso recebem taxas de dados baixas, enquanto os outros estão bem."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "Sinal fraco e SNR baixa naquela distância" }
+  - { id: b, text: "Servidor DNS errado" }
+  - { id: c, text: "Um certificado vencido" }
+  - { id: d, text: "Um loop de roteamento" }
+explanation:
+  correct: "As taxas de dados caem à medida que o sinal enfraquece; adicione ou mova APs."
+  wrong:
+    b: "Afetaria todos os usuários."
+    c: "Erro diferente."
+    d: "Afetaria todos os usuários."

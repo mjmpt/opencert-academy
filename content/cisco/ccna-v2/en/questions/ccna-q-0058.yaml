@@ -1,0 +1,31 @@
+id: ccna-q-0058
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A controller communicates with switches using NETCONF and with an IT service tool using a REST API."
+question: "Which interfaces are these?"
+options:
+  - { id: a, text: "Both northbound" }
+  - { id: b, text: "Both southbound" }
+  - { id: c, text: "NETCONF southbound, REST API northbound" }
+  - { id: d, text: "NETCONF northbound, REST API southbound" }
+answer: [c]
+explanation:
+  correct: "Southbound APIs connect the controller to devices; northbound APIs connect applications to the controller."
+  wrong:
+    a: "Device-facing is southbound."
+    b: "Application-facing is northbound."
+    d: "Reversed."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241
+    title: "RFC 6241, Network Configuration Protocol (NETCONF) (IETF)"
+    checked: 2026-11-22
+    expect: ["NETCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

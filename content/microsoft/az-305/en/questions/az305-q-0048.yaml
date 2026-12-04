@@ -1,0 +1,31 @@
+id: az305-q-0048
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Partners call 40 APIs. The company needs one gateway with rate limits, JWT validation, versions and a developer portal."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "Azure Load Balancer" }
+  - { id: b, text: "Application Gateway alone" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure API Management" }
+answer: [d]
+explanation:
+  correct: "API Management provides an API gateway with policies, products, subscriptions, versions and a developer portal."
+  wrong:
+    a: "Layer 4 only."
+    b: "Layer 7 routing and WAF, not API products and portals."
+    c: "DNS routing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+    title: "About Azure API Management (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["api management", "policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

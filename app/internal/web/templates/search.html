@@ -1,0 +1,30 @@
+{{define "content"}}
+<div class="wide-ish">
+<header class="simhead"><h1>{{.T "search.title"}}</h1></header>
+<form class="searchbar big" method="get" action="{{.L "/search/"}}" role="search">
+  <label for="sq" class="sr-only">{{.T "nav.search"}}</label>
+  <input id="sq" type="search" name="q" value="{{.D.q}}" maxlength="80" placeholder="{{.T "search.placeholder"}}" autocomplete="off" autofocus>
+  <button class="btn">{{template "icon" "search"}}{{.T "nav.search"}}</button>
+</form>
+<p class="muted small">{{.T "search.hint"}}</p>
+
+{{if .D.q}}
+  {{if .D.hits}}
+  <h2 class="hits-h">{{.TN "search.results" (len .D.hits)}}</h2>
+  <ol class="index">{{range .D.hits}}{{template "hit" (dict2 $ .)}}{{end}}</ol>
+  {{else}}
+  <p class="notice">{{.T "search.none" .D.q}}</p>
+  {{end}}
+{{end}}
+
+<h2 class="hits-h">{{.T "search.all"}}</h2>
+<ol class="index">{{range .D.all}}{{template "hit" (dict2 $ .)}}{{end}}</ol>
+</div>
+{{end}}
+
+{{define "hit"}}{{$p := .P}}{{$h := .X}}<li><a href="{{$p.L (print "/exams/" $h.Exam.ID "/")}}">
+  <span class="ix-code">{{if known $h.Exam.Code}}{{$h.Exam.Code}}{{else}}{{upper $h.Exam.ID}}{{end}}</span>
+  <span class="ix-main"><b>{{$h.Exam.Name}}</b><small>{{$h.Exam.Vendor}} · {{$h.Info.Level}}</small>{{if $h.Info.Summary}}<span class="ix-sum"{{if ne $h.Info.Lang $p.Lang}} lang="{{htmllang $h.Info.Lang}}" dir="{{langdir $h.Info.Lang}}"{{end}}>{{$h.Info.Summary}}</span>{{end}}</span>
+  <span class="ix-facts"></span>
+  <span class="ix-go">{{template "icon" "arrow"}}</span>
+</a></li>{{end}}

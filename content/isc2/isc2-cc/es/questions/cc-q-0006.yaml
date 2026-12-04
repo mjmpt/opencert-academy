@@ -1,0 +1,16 @@
+id: cc-q-0006
+exam: isc2-cc
+lang: es
+scenario: "Un equipo califica un riesgo como bajo porque el servidor casi nunca es objetivo de ataques. No hacen nada y no registran nada."
+question: "¿Qué está mal en cómo se gestionó este riesgo?"
+options:
+  - { id: a, text: "Los riesgos bajos siempre deben mitigarse" }
+  - { id: b, text: "El equipo debió haberlo transferido" }
+  - { id: c, text: "La aceptación debe ser una decisión documentada de alguien con autoridad" }
+  - { id: d, text: "Los riesgos solo pueden calificarse con métodos cuantitativos" }
+explanation:
+  correct: "Aceptar un riesgo es una decisión formal, registrada por un responsable autorizado y contrastada con la tolerancia al riesgo. El silencio no es aceptación."
+  wrong:
+    a: "Los riesgos bajos pueden aceptarse."
+    b: "Transferir es una opción, no un requisito."
+    d: "Las calificaciones cualitativas son válidas."

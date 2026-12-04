@@ -1,0 +1,16 @@
+id: cissp-q-0137
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某系统保存着公开的产品数据（影响低）、客户地址（影响中）和支付记录（保密性影响高）。"
+question: "按照 FIPS 199 的高水位原则，该系统在保密性方面应如何分类？"
+options:
+  - { id: a, text: "低" }
+  - { id: b, text: "高" }
+  - { id: c, text: "中" }
+  - { id: d, text: "在所有数据迁移完成之前无法分类" }
+explanation:
+  correct: "系统取其所保存的任何信息类型中的最高影响级别，因此保密性为高。"
+  wrong:
+    a: "最低级别不决定系统级别。"
+    c: "取最高级别。"
+    d: "分类是针对系统当前的状态进行的。"

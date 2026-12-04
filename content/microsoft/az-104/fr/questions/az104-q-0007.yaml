@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: fr
+scenario: "Un utilisateur voit une machine virtuelle dans le portail mais ne peut pas la démarrer."
+question: "Quelle est la cause la plus probable ?"
+options:
+  - { id: a, text: "L'utilisateur dispose uniquement du rôle Reader à cette étendue" }
+  - { id: b, text: "La VM possède un verrou CanNotDelete" }
+  - { id: c, text: "L'utilisateur ne dispose pas d'une licence Microsoft 365" }
+  - { id: d, text: "La VM se trouve dans un groupe à haute disponibilité" }
+explanation:
+  correct: "Reader permet la consultation mais aucune action ; démarrer une VM nécessite un rôle incluant l'action de démarrage."
+  wrong:
+    b: "Ce verrou bloque la suppression, pas le démarrage."
+    c: "Sans rapport avec les actions sur les ressources Azure."
+    d: "N'affecte pas les autorisations."

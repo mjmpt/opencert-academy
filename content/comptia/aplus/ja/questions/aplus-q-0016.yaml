@@ -1,0 +1,16 @@
+id: aplus-q-0016
+exam: aplus
+lang: ja
+scenario: "オフィスで同じフロアの 20 台の PC を接続し、各フレームを宛先デバイスのポートのみに送信したいと考えています。"
+question: "どのデバイスがこれを行いますか。"
+options:
+  - { id: a, text: "ハブ" }
+  - { id: b, text: "モデム" }
+  - { id: c, text: "パッチパネル" }
+  - { id: d, text: "スイッチ" }
+explanation:
+  correct: "スイッチは MAC アドレスを学習し、適切なポートへフレームを転送します。"
+  wrong:
+    a: "すべてのポートに信号を繰り返します。"
+    b: "ISP に接続します。"
+    c: "受動的な終端装置です。"

@@ -1,0 +1,21 @@
+id: clf-q-0003
+exam: clf-c02
+lang: es
+scenario: >
+  Un sitio de noticias añade servidores web automáticamente cuando un artículo se hace viral
+  y los quita una hora después, cuando baja el tráfico.
+question: >
+  ¿Qué concepto de la nube describe esto?
+options:
+  - { id: a, text: "Alta disponibilidad" }
+  - { id: b, text: "Elasticidad" }
+  - { id: c, text: "Aislamiento de fallos" }
+  - { id: d, text: "Soberanía de datos" }
+explanation:
+  correct: >
+    Elasticidad significa que la capacidad crece y se reduce con la demanda de forma
+    automática. En AWS se suele hacer con EC2 Auto Scaling.
+  wrong:
+    a: "La alta disponibilidad trata de seguir funcionando cuando falla un componente, no de seguir la demanda."
+    c: "El aislamiento de fallos limita el alcance de un fallo. No añade servidores por el tráfico."
+    d: "La soberanía de datos trata de dónde se guardan los datos por ley."

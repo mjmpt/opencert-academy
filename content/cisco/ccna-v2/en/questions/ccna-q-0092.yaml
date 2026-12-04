@@ -1,0 +1,31 @@
+id: ccna-q-0092
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer needs an IPv4 static route to a single monitoring server, 10.9.9.9, via 10.1.1.2."
+question: "Which command is correct?"
+options:
+  - { id: a, text: "ip route 10.9.9.0 255.255.255.0 10.1.1.2" }
+  - { id: b, text: "ip route 10.9.9.9 0.0.0.0 10.1.1.2" }
+  - { id: c, text: "ip route 0.0.0.0 0.0.0.0 10.9.9.9" }
+  - { id: d, text: "ip route 10.9.9.9 255.255.255.255 10.1.1.2" }
+answer: [d]
+explanation:
+  correct: "A host route uses a /32 mask, 255.255.255.255."
+  wrong:
+    a: "Covers the whole /24."
+    b: "That mask is invalid for a host route."
+    c: "A default route toward the server."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR)"
+    checked: 2026-11-25
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

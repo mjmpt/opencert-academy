@@ -1,0 +1,16 @@
+id: az900-q-0027
+exam: az-900
+lang: ja
+scenario: "外部の監査法人が、3か月間1つのSharePointサイトへのアクセスを必要としています。監査員は、自分用に新しく作成されたアカウントではなく、自社の会社アカウントでサインインすることを望んでいます。"
+question: "どの機能がこれをサポートしますか。"
+options:
+  - { id: a, text: "Microsoft Entra B2Bコラボレーション (External ID)" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "サブスクリプション上のAzureのロールベースのアクセス制御" }
+  - { id: d, text: "サイト間VPN" }
+explanation:
+  correct: "B2Bコラボレーションにより、外部ユーザーは自身のIDを使用してサインインし、ディレクトリ内のゲストとして表示され、制御および削除可能なアクセス権を持つことができます。"
+  wrong:
+    b: "Domain Servicesは、管理されたドメインに参加する機能、LDAP、Kerberosを提供します。外部ユーザーを招待するためのものではありません。"
+    c: "サブスクリプション上のRBACはAzureリソースの管理を制御するものであり、SharePointサイトへのアクセスを制御するものではなく、外部アカウントでのサインインも解決しません。"
+    d: "VPNはネットワークを接続するものであり、監査員のアイデンティティについては何も行いません。"

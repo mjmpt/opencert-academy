@@ -1,0 +1,16 @@
+id: ace-q-0018
+exam: gcp-ace
+lang: ja
+scenario: "ある企業は、コロケーション データ センターから Google Cloud へのプライベートかつ高帯域幅 (10 Gbps 以上) の接続を必要としています。"
+question: "どのオプションが適していますか。"
+options:
+  - { id: a, text: "HA VPN" }
+  - { id: b, text: "Cloud NAT" }
+  - { id: c, text: "Cloud CDN" }
+  - { id: d, text: "Dedicated Interconnect" }
+explanation:
+  correct: "Dedicated Interconnect は、コロケーション施設で 10 Gbps または 100 Gbps の物理接続を提供します。"
+  wrong:
+    a: "インターネット経由で動作し、トンネルあたりの帯域幅が低くなります。"
+    b: "VM からの送信インターネット アクセス用です。"
+    c: "ユーザー向けのコンテンツ配信用です。"

@@ -1,0 +1,16 @@
+id: az305-q-0001
+exam: az-305
+lang: zh-hant
+scenario: "一家公司有 30 個訂閱。資安團隊希望將所有 VM、防火牆與 Entra ID 登入記錄集中在一處，以便使用 KQL 查詢與設定警示，並保留一年。"
+question: "您應該建議什麼？"
+options:
+  - { id: a, text: "每個訂閱一個儲存體帳戶" }
+  - { id: b, text: "一個集中的 Log Analytics 工作區，並以診斷設定與資料收集規則將記錄傳送到該工作區" }
+  - { id: c, text: "每個資源一個事件中樞" }
+  - { id: d, text: "僅使用 Azure Monitor 指標" }
+explanation:
+  correct: "集中的 Log Analytics 工作區可提供單一位置，以 KQL 進行查詢與設定警示，而且可以依資料表設定保留期限。"
+  wrong:
+    a: "儲存體很便宜，但無法使用 KQL 進行查詢或設定警示。"
+    c: "事件中樞用於串流資料，不會為了查詢而儲存資料。"
+    d: "指標不包含記錄事件。"

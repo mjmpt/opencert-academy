@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: de
+scenario: "Eine Geräte-Warnung zeigt einen verdächtigen PowerShell-Befehl. Der Analyst muss sehen, was auf dem Gerät in den 30 Minuten davor geschehen ist."
+question: "Welche Ansicht sollte der Analyst öffnen?"
+options:
+  - { id: a, text: "Secure Score" }
+  - { id: b, text: "Bedrohungsanalysen" }
+  - { id: c, text: "Die Gerätezeitleiste in Defender for Endpoint" }
+  - { id: d, text: "Die Seite zur SOC-Optimierung" }
+explanation:
+  correct: "Die Gerätezeitleiste listet Prozess-, Datei-, Netzwerk- und Registrierungsereignisse in der Reihenfolge ihres Auftretens auf, mit Filtern nach Zeit und Typ."
+  wrong:
+    a: "Haltung."
+    b: "Kampagnenberichte."
+    d: "Empfehlungen für den Arbeitsbereich."

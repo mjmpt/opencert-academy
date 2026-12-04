@@ -1,0 +1,16 @@
+id: aplus-q-0171
+exam: aplus
+lang: de
+scenario: "Ein großer Tonerauslauf bedeckt das Innere eines Druckers."
+question: "Wie sollte er gereinigt werden?"
+options:
+  - { id: a, text: "Mit einem Haushaltsstaubsauger" }
+  - { id: b, text: "Mit heißem Wasser" }
+  - { id: c, text: "Mit einem Staubsauger für Toner, Maske und Handschuhen gemäß Sicherheitsdatenblatt (SDS)" }
+  - { id: d, text: "Für den nächsten Kundendienst so belassen" }
+explanation:
+  correct: "Toner erfordert spezielle Staubsauger und Schutzausrüstung."
+  wrong:
+    a: "Feiner Toner kann den Drucker beschädigen und in die Luft gelangen."
+    b: "Kann den Toner einbrennen."
+    d: "Verteilt den Toner weiter."

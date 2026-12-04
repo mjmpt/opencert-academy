@@ -1,0 +1,16 @@
+id: cc-q-0074
+exam: isc2-cc
+lang: es
+scenario: "Un auditor pide a una empresa demostrar que sus revisiones de acceso del trimestre pasado realmente se hicieron."
+question: "¿Qué necesita la empresa?"
+options:
+  - { id: a, text: "Una nueva política" }
+  - { id: b, text: "Una declaración de apetito de riesgo" }
+  - { id: c, text: "Evidencias, como registros de revisión firmados" }
+  - { id: d, text: "Una licencia de marco" }
+explanation:
+  correct: "El cumplimiento debe demostrarse con evidencias de que los controles operaron."
+  wrong:
+    a: "Una política nueva no prueba una actividad pasada."
+    b: "No es evidencia de que el control funcionó."
+    d: "Los marcos no son evidencia."

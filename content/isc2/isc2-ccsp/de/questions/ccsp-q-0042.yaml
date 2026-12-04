@@ -1,0 +1,16 @@
+id: ccsp-q-0042
+exam: isc2-ccsp
+lang: de
+scenario: "Vier regionale Krankenhäuser teilen sich eine Cloud-Plattform, die durch ihre gemeinsamen Compliance- und Sicherheitsanforderungen gesteuert wird. Keine anderen Kunden nutzen sie."
+question: "Welches Bereitstellungsmodell ist das?"
+options:
+  - { id: a, text: "Community Cloud" }
+  - { id: b, text: "Public Cloud" }
+  - { id: c, text: "Hybrid Cloud" }
+  - { id: d, text: "Private Cloud" }
+explanation:
+  correct: "NIST SP 800-145 definiert eine Community Cloud als eine Plattform, die für eine bestimmte Gemeinschaft von Organisationen mit gemeinsamen Anliegen bereitgestellt wird."
+  wrong:
+    b: "Eine Public Cloud steht der allgemeinen Öffentlichkeit offen."
+    c: "Hybrid kombiniert zwei oder mehr eigenständige Infrastrukturen."
+    d: "Eine Private Cloud dient einer einzelnen Organisation."

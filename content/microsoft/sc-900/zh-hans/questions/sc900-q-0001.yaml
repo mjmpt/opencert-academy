@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: zh-hans
+scenario: "一家公司将其电子邮件迁移到 SaaS 服务 Microsoft 365。"
+question: "在责任共担模型下，哪项责任始终由客户承担？"
+options:
+  - { id: a, text: "物理数据中心安全" }
+  - { id: b, text: "邮件服务器的操作系统修补" }
+  - { id: c, text: "账户、身份及其存储的数据" }
+  - { id: d, text: "物理网络" }
+explanation:
+  correct: "在每一种服务模型中，客户都保留对信息和数据、设备以及账户和身份的责任。"
+  wrong:
+    a: "始终由提供商负责。"
+    b: "在 SaaS 中由提供商处理。"
+    d: "始终由提供商负责。"

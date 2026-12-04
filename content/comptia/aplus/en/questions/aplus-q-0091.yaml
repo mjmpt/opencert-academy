@@ -1,0 +1,31 @@
+id: aplus-q-0091
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scanner stopped working after an update; Device Manager shows a warning icon."
+question: "What should be tried first?"
+options:
+  - { id: a, text: "Format the disk" }
+  - { id: b, text: "Disable the device" }
+  - { id: c, text: "Reset the PC" }
+  - { id: d, text: "Roll back the driver" }
+answer: [d]
+explanation:
+  correct: "Roll Back Driver restores the previously working version."
+  wrong:
+    a: "Unrelated."
+    b: "Does not fix it."
+    c: "Too drastic."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/eventlog/event-logging
+    title: "Event Logging (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["event logging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

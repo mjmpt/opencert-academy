@@ -1,0 +1,16 @@
+id: saa-q-0007
+exam: saa-c03
+lang: fr
+scenario: "Une application stocke son mot de passe de base de données RDS dans le code source. La sécurité exige une rotation automatique du mot de passe sans modification de code après chaque rotation."
+question: "Quelle solution convient?"
+options:
+  - { id: a, text: "Stocker l'identifiant dans AWS Secrets Manager avec la rotation activée et le lire à l'exécution" }
+  - { id: b, text: "Chiffrer le mot de passe dans le code avec KMS" }
+  - { id: c, text: "Placer le mot de passe dans une variable d'environnement sur chaque instance" }
+  - { id: d, text: "Utiliser un utilisateur IAM pour la base de données" }
+explanation:
+  correct: "Secrets Manager stocke les secrets en toute sécurité et peut faire tourner automatiquement les identifiants RDS; l'application récupère la valeur actuelle via son rôle IAM."
+  wrong:
+    b: "Toujours dans le code; la rotation nécessiterait un redéploiement."
+    c: "Pas de rotation."
+    d: "Les identifiants de base de données doivent toujours être gérés; Secrets Manager gère la rotation."

@@ -1,0 +1,41 @@
+id: az900-q-0045
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.2.4, az900-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A data team has a container image that converts files once a night and runs
+  for about 20 minutes. They want to run it in Azure without managing virtual
+  machines and without setting up an orchestrator such as Kubernetes.
+question: >
+  Which service fits best?
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Kubernetes Service (AKS)" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "An availability set with two VMs" }
+answer: [a]
+explanation:
+  correct: >
+    Azure Container Instances runs containers on demand without managing servers
+    or an orchestrator. It suits simple, isolated containers and jobs, and you pay
+    while the container runs.
+  wrong:
+    b: AKS orchestrates many containers across a cluster. It is more than this one job needs.
+    c: Azure Virtual Desktop delivers desktops and apps to users. It does not run batch containers.
+    d: VMs in an availability set would have to be managed and paid for all day.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
+    title: What is Azure Container Instances? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["Container Instances"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

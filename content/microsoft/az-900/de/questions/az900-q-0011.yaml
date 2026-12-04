@@ -1,0 +1,16 @@
+id: az900-q-0011
+exam: az-900
+lang: de
+scenario: "Eine Nachrichtenseite betreibt ihre API auf identischen Windows-VMs hinter einem Lastenausgleich. Bei Eilmeldungen erreicht die CPU auf den VMs 90 Prozent. Das Team möchte, dass Azure bei hoher CPU-Auslastung automatisch VMs hinzufügt und bei sinkender Auslastung wieder entfernt."
+question: "Welche Option sollte das Team verwenden?"
+options:
+  - { id: a, text: "Eine Verfügbarkeitsgruppe" }
+  - { id: b, text: "Azure Virtual Machine Scale Sets" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Eine größere VM-Größe für jede bestehende VM" }
+explanation:
+  correct: "Virtual Machine Scale Sets verwalten eine Gruppe von VMs mit Lastenausgleich und können die Anzahl der Instanzen basierend auf der Nachfrage oder einem Zeitplan automatisch erhöhen oder verringern."
+  wrong:
+    a: Eine Verfügbarkeitsgruppe verteilt VMs auf Fehler- und Upgradedomänen, fügt jedoch keine VMs hinzu oder entfernt sie.
+    c: Azure Virtual Desktop stellt Desktops und Apps für Benutzer bereit. Es skaliert keine API-Ebene.
+    d: Eine Größenänderung macht jede VM größer. Sie fügt keine Instanzen hinzu und erfordert einen Neustart.

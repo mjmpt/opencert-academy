@@ -1,0 +1,16 @@
+id: sc900-q-0038
+exam: sc-900
+lang: id
+scenario: "Dokumen yang diberi label Highly Confidential harus tetap terenkripsi dan menampilkan tanda air (watermark), bahkan ketika dikirim melalui email ke luar perusahaan."
+question: "Fitur manakah yang menerapkan perlindungan ini?"
+options:
+  - { id: a, text: "Sensitivity labels" }
+  - { id: b, text: "Retention labels" }
+  - { id: c, text: "Access reviews" }
+  - { id: d, text: "Network security groups" }
+explanation:
+  correct: "Sensitivity labels mengklasifikasikan konten serta dapat menerapkan enkripsi dan tanda air yang menyertai file tersebut."
+  wrong:
+    b: "Mengontrol penyimpanan dan penghapusan."
+    c: "Tata kelola identitas."
+    d: "Penyaringan jaringan."

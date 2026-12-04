@@ -1,0 +1,16 @@
+id: cc-q-0023
+exam: isc2-cc
+lang: de
+scenario: "Das Sicherheitsteam meldet dem Vorstand: \"In diesem Monat wurden 1,2 Millionen Angriffe von der Firewall blockiert.\""
+question: "Warum ist dies eine schwache Kennzahl für die Wirksamkeit?"
+options:
+  - { id: a, text: "Firewalls protokollieren keinen blockierten Datenverkehr" }
+  - { id: b, text: "Sie zählt lediglich Aktivitäten, zeigt aber nicht, ob Kontrollen ihr Ziel erreichen" }
+  - { id: c, text: "Vorstände bevorzugen technische Details" }
+  - { id: d, text: "Monatliche Berichte sind zu häufig" }
+explanation:
+  correct: "Wirksamkeitskennzahlen zeigen, ob eine Kontrolle ein Ziel erreicht, etwa den fristgerechten Einsatz kritischer Patches. Reine Blockierungszahlen können aus vielen Gründen steigen oder fallen."
+  wrong:
+    a: "Firewalls protokollieren blockierten Datenverkehr sehr wohl."
+    c: "Vorstände benötigen geschäftlich relevante Aussagen."
+    d: "Die Häufigkeit der Berichterstattung ist hier nicht das Problem."

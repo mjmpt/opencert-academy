@@ -1,0 +1,16 @@
+id: az305-q-0024
+exam: az-305
+lang: de
+scenario: "Dokumente müssen den vollständigen Ausfall einer Region überstehen, und die Anwendung muss sie auch vor einem Failover lesen können."
+question: "Welche Redundanzoption passt am besten?"
+options:
+  - { id: a, text: "LRS" }
+  - { id: b, text: "ZRS" }
+  - { id: c, text: "RA-GZRS" }
+  - { id: d, text: "GRS ohne Lesezugriff" }
+explanation:
+  correct: "RA-GZRS repliziert über Zonen und in eine sekundäre Region und erlaubt jederzeit Lesezugriffe auf den sekundären Endpunkt."
+  wrong:
+    a: "Ein einziges Rechenzentrum."
+    b: "Nur Zonen in einer Region."
+    d: "Der sekundäre Standort ist vor dem Failover nicht lesbar."

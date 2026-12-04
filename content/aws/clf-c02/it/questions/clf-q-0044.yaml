@@ -1,0 +1,16 @@
+id: clf-q-0044
+exam: clf-c02
+lang: it
+scenario: "Un servizio di ordini invia ogni ordine a un servizio di fatturazione. Quando la fatturazione è lenta, gli ordini vanno persi. Il team vuole che gli ordini attendano in sicurezza finché la fatturazione non può elaborarli."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "Amazon SES" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Amazon SQS" }
+explanation:
+  correct: "SQS è una coda di messaggi. Gli ordini attendono in coda finché il servizio di fatturazione non li preleva, separando i due servizi."
+  wrong:
+    a: "SNS invia subito i messaggi ai sottoscrittori e non li trattiene per un consumatore lento."
+    b: "SES invia email."
+    c: "X-Ray traccia le richieste per trovare componenti lenti; non trattiene messaggi."

@@ -1,0 +1,16 @@
+id: az104-q-0054
+exam: az-104
+lang: fr
+scenario: "Le spoke A et le spoke B sont chacun appairés à un VNet hub. Les VM du spoke A ne peuvent pas joindre les VM du spoke B."
+question: "Pourquoi ?"
+options:
+  - { id: a, text: "L'appairage n'est pas transitif" }
+  - { id: b, text: "L'appairage nécessite des adresses IP publiques" }
+  - { id: c, text: "Les spokes doivent être dans des régions différentes" }
+  - { id: d, text: "Les NSG bloquent par défaut tout le trafic appairé" }
+explanation:
+  correct: "Le trafic entre spokes nécessite un appairage direct ou un routage via une appliance dans le hub."
+  wrong:
+    b: "Il utilise des adresses IP privées."
+    c: "Non requis."
+    d: "AllowVnetInBound inclut les VNet appairés."

@@ -1,0 +1,16 @@
+id: saa-q-0044
+exam: saa-c03
+lang: pt-br
+scenario: "Um banco relacional tem muito movimento no horário comercial e fica quase ocioso à noite e nos fins de semana."
+question: "Qual opção reduz o custo e escala automaticamente com a carga?"
+options:
+  - { id: a, text: "Uma instância provisionada maior com reserva de 3 anos" }
+  - { id: b, text: "RDS Multi-AZ" }
+  - { id: c, text: "Amazon Aurora Serverless v2" }
+  - { id: d, text: "Rodar o banco em instâncias Spot" }
+explanation:
+  correct: "O Aurora Serverless v2 ajusta a capacidade em pequenos incrementos conforme a demanda, reduzindo o custo nos períodos ociosos."
+  wrong:
+    a: "Paga pela capacidade ociosa."
+    b: "Acrescenta disponibilidade e aumenta o custo."
+    d: "Interrupções não servem para um banco primário."

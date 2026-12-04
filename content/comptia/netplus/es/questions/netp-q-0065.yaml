@@ -1,0 +1,16 @@
+id: netp-q-0065
+exam: netplus
+lang: es
+scenario: "Un analista debe capturar todo el tráfico de un puerto de servidor para resolver un problema."
+question: "¿Qué función del conmutador permite que la laptop de captura lo vea?"
+options:
+  - { id: a, text: "Seguridad de puertos" }
+  - { id: b, text: "Spanning tree" }
+  - { id: c, text: "Agregación de enlaces" }
+  - { id: d, text: "Espejo de puertos (SPAN)" }
+explanation:
+  correct: "El espejo de puertos copia el tráfico de un puerto o VLAN a un puerto de monitoreo."
+  wrong:
+    a: "Limita las direcciones MAC."
+    b: "Es prevención de bucles."
+    c: "Agrupa enlaces."

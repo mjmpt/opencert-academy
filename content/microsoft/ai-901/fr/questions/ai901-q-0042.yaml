@@ -1,0 +1,16 @@
+id: ai901-q-0042
+exam: ai-901
+lang: fr
+scenario: "Un avis dit : « La chambre était charmante mais le petit-déjeuner était froid. » L'hôtel souhaite connaître le sentiment pour la chambre et pour le petit-déjeuner séparément."
+question: "Quelle technique convient ?"
+options:
+  - { id: a, text: "Détection de la langue" }
+  - { id: b, text: "Extraction de phrases clés uniquement" }
+  - { id: c, text: "Fouille d'opinions (analyse de sentiment par aspect)" }
+  - { id: d, text: "Traduction" }
+explanation:
+  correct: "La fouille d'opinions relie le sentiment à des aspects précis."
+  wrong:
+    a: "Identifie la langue."
+    b: "Des sujets sans sentiment."
+    d: "Change la langue."

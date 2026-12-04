@@ -1,0 +1,16 @@
+id: ccsp-q-0151
+exam: isc2-ccsp
+lang: ja
+scenario: "あるSLAは、30日の月において月間99.9%の可用性を約束しています。"
+question: "このSLAが許容する月間のダウンタイムはおおよそどれくらいですか。"
+options:
+  - { id: a, text: "約4分" }
+  - { id: b, text: "約7時間" }
+  - { id: c, text: "約43分" }
+  - { id: d, text: "約3日" }
+explanation:
+  correct: "30日間の43,200分の0.1%は約43分です。"
+  wrong:
+    a: "これは99.99%に近い値です。"
+    b: "これは99%に近い値です。"
+    d: "多すぎます。"

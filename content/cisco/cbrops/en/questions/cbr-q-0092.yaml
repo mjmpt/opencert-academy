@@ -1,0 +1,31 @@
+id: cbr-q-0092
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an incident at a defense contractor, a server holding controlled unclassified information for a government contract is breached."
+question: "Which external stakeholder must be informed under the contract rules?"
+options:
+  - { id: a, text: "The government customer, within the required reporting time" }
+  - { id: b, text: "Only the company's marketing team" }
+  - { id: c, text: "No one, until the investigation ends" }
+  - { id: d, text: "The attacker's hosting provider only" }
+answer: [a]
+explanation:
+  correct: "Contractors under CMMC and related rules must report cyber incidents affecting covered information to the government within set time limits."
+  wrong:
+    b: "Marketing is internal and does not meet the duty."
+    c: "Contract rules set reporting time limits."
+    d: "That may help, but it does not meet the reporting duty."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

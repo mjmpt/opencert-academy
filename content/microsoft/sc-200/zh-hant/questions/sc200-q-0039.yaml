@@ -1,0 +1,16 @@
+id: sc200-q-0039
+exam: sc-200
+lang: zh-hant
+scenario: "某筆裝置警示顯示可疑的 PowerShell 命令。分析師需要檢視該警示發生前 30 分鐘內該裝置上發生了什麼事。"
+question: "分析師應該開啟哪一個檢視？"
+options:
+  - { id: a, text: "安全分數 (Secure Score)" }
+  - { id: b, text: "威脅分析 (Threat analytics)" }
+  - { id: c, text: "Defender for Endpoint 中的裝置時間軸" }
+  - { id: d, text: "SOC 最佳化頁面" }
+explanation:
+  correct: "裝置時間軸會依序列出處理程序、檔案、網路與登錄事件，並支援依時間與類型篩選。"
+  wrong:
+    a: "顯示安全性態勢。"
+    b: "顯示威脅攻擊活動報告。"
+    d: "顯示工作區建議事項。"

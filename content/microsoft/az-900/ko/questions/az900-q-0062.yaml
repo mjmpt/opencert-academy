@@ -1,0 +1,19 @@
+id: az900-q-0062
+exam: az-900
+lang: ko
+scenario: >
+  급여 시스템의 특정 VM 하나가 어젯밤 20분 동안 액세스할 수 없는 상태가 되었습니다. Azure 상태에는 인시던트가 표시되지 않습니다. 관리자는 플랫폼이 해당 특정 VM에 대한 문제를 보고했는지, 그리고 언제 보고했는지 알고 싶어 합니다.
+question: >
+  관리자는 어디를 확인해야 합니까?
+options:
+  - { id: a, text: "해당 VM에 대한 Resource Health" }
+  - { id: b, text: "퍼블릭 Azure 상태 페이지" }
+  - { id: c, text: "Azure Advisor 비용 권장 사항" }
+  - { id: d, text: "Microsoft Purview 데이터 맵" }
+explanation:
+  correct: >
+    Azure Service Health의 일부인 Resource Health는 플랫폼으로 인해 발생한 이벤트를 포함하여 개별 VM과 같은 개별 리소스의 현재 및 과거 상태를 보여줍니다.
+  wrong:
+    b: 상태 페이지는 VM 중 하나의 상태가 아니라 지역 전체의 광범위한 인시던트를 보여줍니다.
+    c: 비용 권장 사항은 가용성 이벤트가 아니라 지출에 관한 것입니다.
+    d: Purview 데이터 맵은 VM 상태가 아니라 데이터 소스 및 해당 분류를 설명합니다.

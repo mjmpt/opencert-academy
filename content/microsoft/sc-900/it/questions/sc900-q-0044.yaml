@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: it
+scenario: "Il reparto IT deve scoprire chi ha aperto e scaricato file da un sito SharePoint sensibile il mese scorso."
+question: "Quale soluzione fornisce questa registrazione?"
+options:
+  - { id: a, text: "Punteggio di conformità" }
+  - { id: b, text: "Etichette di riservatezza" }
+  - { id: c, text: "Accesso condizionale" }
+  - { id: d, text: "Microsoft Purview Audit" }
+explanation:
+  correct: "Audit registra le attività di utenti e amministratori, come l'accesso ai file e i download, nel registro di controllo unificato."
+  wrong:
+    a: "È una misura dell'avanzamento."
+    b: "Classificano i contenuti."
+    c: "Decisioni di accesso al momento dell'accesso."

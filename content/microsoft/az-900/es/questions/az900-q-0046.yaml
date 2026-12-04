@@ -1,0 +1,23 @@
+id: az900-q-0046
+exam: az-900
+lang: es
+scenario: >
+  Una empresa tiene una red virtual en West Europe para su capa web y otra en North
+  Europe para sus bases de datos. Las VM web deben llegar a las bases de datos por
+  dirección IP privada, y el tráfico no debe pasar por la internet pública.
+question: >
+  ¿Qué debe configurar la empresa?
+options:
+  - { id: a, text: "Emparejamiento global (global peering) entre las dos VNet" }
+  - { id: b, text: "Zonas de Azure DNS en las dos regiones" }
+  - { id: c, text: "Una dirección IP pública en cada VM de base de datos" }
+  - { id: d, text: "Un grupo de administración que contenga las dos VNet" }
+explanation:
+  correct: >
+    El emparejamiento de redes virtuales conecta dos VNet para que sus recursos se
+    comuniquen por IP privada. El emparejamiento entre regiones se llama peering
+    global, y el tráfico viaja por la red troncal de Microsoft.
+  wrong:
+    b: "Azure DNS resuelve nombres. No conecta dos redes."
+    c: "Las IP públicas enviarían el tráfico por internet, que es lo que la empresa quiere evitar."
+    d: "Los grupos de administración contienen suscripciones para la gobernanza. No conectan redes."

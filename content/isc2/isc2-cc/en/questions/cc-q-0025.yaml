@@ -1,0 +1,31 @@
+id: cc-q-0025
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An employee moved from the claims department to marketing six months ago and still has access to claims data."
+question: "What is this problem called?"
+options:
+  - { id: a, text: "Separation of duties" }
+  - { id: b, text: "Identity proofing" }
+  - { id: c, text: "Privilege creep" }
+  - { id: d, text: "Need to know" }
+answer: [c]
+explanation:
+  correct: "Privilege creep happens when people keep old access as they change roles. The mover step must remove access no longer needed."
+  wrong:
+    a: "SoD splits tasks; this is excess access."
+    b: "Proofing happens before account creation."
+    d: "Need to know is the principle that was violated, not the name of the problem."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/provisioning
+    title: "Provisioning (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["provisioning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

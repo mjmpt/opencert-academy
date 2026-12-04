@@ -1,0 +1,16 @@
+id: aif-q-0009
+exam: aif-c01
+lang: zh-hant
+scenario: "在新產品推出後，客戶的行為改變了，導致模型的預測在六個月內變得更差。"
+question: "哪一種 MLOps 做法能解決這個問題？"
+options:
+  - { id: a, text: "增加模型大小" }
+  - { id: b, text: "降低推論成本" }
+  - { id: c, text: "監控資料漂移，並在出現時重新訓練" }
+  - { id: d, text: "刪除舊的訓練資料" }
+explanation:
+  correct: "MLOps 包含正式環境的監控（例如 SageMaker Model Monitor），並在資料或品質出現漂移時重新訓練。"
+  wrong:
+    a: "模型大小無法追上不斷變化的資料。"
+    b: "問題不在成本。"
+    d: "單靠刪除舊資料無法偵測或修正漂移。"

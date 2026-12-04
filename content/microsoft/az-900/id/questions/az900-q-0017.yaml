@@ -1,0 +1,19 @@
+id: az900-q-0017
+exam: az-900
+lang: id
+scenario: >
+  Sebuah perusahaan perangkat lunak harus menyimpan semua sumber daya Azure-nya di region Uni Eropa (EU). Seorang pengembang baru-baru ini membuat tiga VM di region US untuk keperluan demo. Manajemen ingin Azure menolak setiap sumber daya baru di luar EU mulai sekarang.
+question: >
+  Layanan mana yang harus menegakkan hal ini?
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Defender for Cloud" }
+  - { id: d, text: "Azure Service Health" }
+explanation:
+  correct: >
+    Azure Policy mengevaluasi sumber daya terhadap aturan. Kebijakan lokasi dengan efek deny menolak permintaan pembuatan di region yang tidak diizinkan, dan tampilan kepatuhan (compliance) mencantumkan sumber daya yang ada yang melanggar aturan.
+  wrong:
+    b: RBAC mengontrol siapa yang dapat bertindak atas sumber daya, bukan region mana yang boleh digunakan oleh sumber daya.
+    c: Defender for Cloud menilai postur keamanan dan ancaman. Ini bukan alat untuk aturan region.
+    d: Service Health melaporkan insiden dan pemeliharaan Azure. Ini tidak menegakkan apa pun.

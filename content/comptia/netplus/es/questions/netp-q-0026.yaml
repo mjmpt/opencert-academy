@@ -1,0 +1,16 @@
+id: netp-q-0026
+exam: netplus
+lang: es
+scenario: "Las sucursales se conectan solo con la oficina central, y todo el tráfico entre sucursales pasa por ella."
+question: "¿Qué topología es esta?"
+options:
+  - { id: a, text: "Malla completa" }
+  - { id: b, text: "Punto a punto entre todas las sucursales" }
+  - { id: c, text: "Concentrador y radios (hub and spoke)" }
+  - { id: d, text: "Bus" }
+explanation:
+  correct: "En hub and spoke, los radios se conectan a un concentrador central."
+  wrong:
+    a: "Cada sitio se conecta con todos los demás."
+    b: "Es igual que la malla completa."
+    d: "Es un medio compartido."

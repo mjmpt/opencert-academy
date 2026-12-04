@@ -1,0 +1,16 @@
+id: a85-q-0010
+exam: hpe6-a85
+lang: es
+scenario: "Doce switches necesitan la misma configuración, pero cada uno tiene su propio nombre y su IP de gestión."
+question: "¿Qué enfoque encaja?"
+options:
+  - { id: a, text: "Configurar cada switch a mano por CLI" }
+  - { id: b, text: "Copiar la misma configuración en todos sin cambios" }
+  - { id: c, text: "Usar un grupo distinto para cada switch" }
+  - { id: d, text: "Una plantilla de grupo con variables por equipo" }
+explanation:
+  correct: "Las plantillas con variables dan configuración común más valores propios de cada equipo."
+  wrong:
+    a: "Provoca desviaciones y errores."
+    b: "Nombres e IP entrarían en conflicto."
+    c: "Se pierde la coherencia."

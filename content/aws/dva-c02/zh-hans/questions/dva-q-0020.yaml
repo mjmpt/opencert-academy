@@ -1,0 +1,16 @@
+id: dva-q-0020
+exam: dva-c02
+lang: zh-hans
+scenario: "DynamoDB 中的会话记录应在创建后 24 小时自动删除，且不产生额外的写入成本。"
+question: "开发人员应该使用哪项功能？"
+options:
+  - { id: a, text: "夜间运行的 Scan 和 DeleteItem 作业" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "按时间点恢复 (PITR)" }
+  - { id: d, text: "带有过期时间戳属性的生存时间 (TTL)" }
+explanation:
+  correct: "TTL 会在所选属性中的 epoch 时间戳之后删除项目，且不消耗写入容量。"
+  wrong:
+    a: "消耗读写成本并需要编写代码。"
+    b: "记录更改；不删除项目。"
+    c: "备份功能。"

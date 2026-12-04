@@ -1,0 +1,16 @@
+id: ai901-q-0008
+exam: ai-901
+lang: it
+scenario: "Un tirocinante chiede come un modello linguistico di grandi dimensioni produce una risposta."
+question: "Quale descrizione è più accurata?"
+options:
+  - { id: a, text: "Cerca su internet ogni risposta" }
+  - { id: b, text: "Cerca una risposta memorizzata per ogni possibile domanda" }
+  - { id: c, text: "Esegue regole fisse scritte dagli sviluppatori" }
+  - { id: d, text: "Prevede ripetutamente il token successivo, in base ai modelli appresi durante l'addestramento" }
+explanation:
+  correct: "I modelli linguistici generativi producono il testo token per token, prevedendo ciò che è più probabile che segua, dato il contesto."
+  wrong:
+    a: "I modelli generano testo; la ricerca è uno strumento separato."
+    b: "I modelli non memorizzano una risposta per ogni domanda."
+    c: "Questa descrive un sistema basato su regole."

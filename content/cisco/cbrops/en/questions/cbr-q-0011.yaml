@@ -1,0 +1,31 @@
+id: cbr-q-0011
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access policy allows nurses to read patient records only on managed devices, inside the hospital network, during their shift."
+question: "Which access control model is this?"
+options:
+  - { id: a, text: "Discretionary access control" }
+  - { id: b, text: "Mandatory access control" }
+  - { id: c, text: "Role-based access control only" }
+  - { id: d, text: "Attribute-based access control" }
+answer: [d]
+explanation:
+  correct: "ABAC decides using attributes of the user, resource and environment, such as role, device state, location and time."
+  wrong:
+    a: "The owner does not decide here."
+    b: "There are no security labels and clearances."
+    c: "Role is only one of several conditions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+    title: "SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-11-23
+    expect: ["attribute based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

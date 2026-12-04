@@ -1,0 +1,31 @@
+id: netp-q-0069
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs a recovery site with equipment installed but data restored from backups, available within a day."
+question: "Which site type fits?"
+options:
+  - { id: a, text: "Cold site" }
+  - { id: b, text: "Hot site" }
+  - { id: c, text: "Warm site" }
+  - { id: d, text: "No site" }
+answer: [c]
+explanation:
+  correct: "A warm site has equipment ready and needs data restored before use."
+  wrong:
+    a: "No equipment."
+    b: "Current data and ready in minutes; more than needed."
+    d: "Does not meet the requirement."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/warm_site
+    title: "Warm site (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["warm site"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

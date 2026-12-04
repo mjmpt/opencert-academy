@@ -1,0 +1,24 @@
+id: az900-q-0056
+exam: az-900
+lang: es
+scenario: >
+  Una empresa sanitaria debe aplicar unas 20 definiciones de directiva relacionadas
+  con una normativa: regiones permitidas, cifrado obligatorio, etiquetas
+  obligatorias y más. El equipo de cumplimiento quiere asignarlas y seguirlas juntas,
+  como una unidad.
+question: >
+  ¿Qué debe crear el equipo?
+options:
+  - { id: a, text: "Una iniciativa de Azure Policy" }
+  - { id: b, text: "Un grupo de administración para cada directiva" }
+  - { id: c, text: "Un rol de RBAC personalizado" }
+  - { id: d, text: "Un bloqueo CanNotDelete" }
+explanation:
+  correct: >
+    Una iniciativa es un conjunto de definiciones de directiva agrupadas con un mismo
+    objetivo. La asigna una vez, y la vista de cumplimiento sigue todas sus
+    directivas juntas.
+  wrong:
+    b: "Los grupos de administración organizan suscripciones. Uno por directiva añadiría trabajo en lugar de reducirlo."
+    c: "Un rol personalizado controla qué pueden hacer las personas, no qué reglas deben cumplir los recursos."
+    d: "Un bloqueo impide eliminar. No evalúa el cifrado, las regiones ni las etiquetas."

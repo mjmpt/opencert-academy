@@ -1,0 +1,16 @@
+id: cissp-q-0068
+exam: isc2-cissp
+lang: es
+scenario: "Los empleados inician sesión en una aplicación SaaS con la identidad corporativa de su proveedor de identidad."
+question: "¿Qué parte autentica al usuario?"
+options:
+  - { id: a, text: "La aplicación SaaS (parte que confía)" }
+  - { id: b, text: "El proveedor de identidad" }
+  - { id: c, text: "El navegador del usuario" }
+  - { id: d, text: "La autoridad de certificación" }
+explanation:
+  correct: "En la federación, el proveedor de identidad autentica al usuario y emite una afirmación que la parte que confía acepta."
+  wrong:
+    a: "Confía en la afirmación, no la emite."
+    c: "Solo transporta mensajes."
+    d: "Emite certificados, no inicios de sesión."

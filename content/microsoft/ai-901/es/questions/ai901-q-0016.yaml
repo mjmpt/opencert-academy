@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: es
+scenario: "Un prompt clasificador da categorías incoherentes para los correos de soporte."
+question: "¿Qué mejora del prompt tiene más probabilidades de ayudar?"
+options:
+  - { id: a, text: "Subir la temperatura" }
+  - { id: b, text: "Quitar la instrucción de formato de salida" }
+  - { id: c, text: "Reducir la instrucción a una palabra" }
+  - { id: d, text: "Añadir algunos correos de ejemplo ya clasificados y un formato de salida obligatorio" }
+explanation:
+  correct: "Los ejemplos few-shot y un formato claro muestran al modelo exactamente lo que se espera."
+  wrong:
+    a: "Añade variación."
+    b: "Hace las salidas menos coherentes."
+    c: "Menos orientación."

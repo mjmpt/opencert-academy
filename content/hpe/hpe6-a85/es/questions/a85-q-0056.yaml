@@ -1,0 +1,16 @@
+id: a85-q-0056
+exam: hpe6-a85
+lang: es
+scenario: "Una nueva versión de firmware falla en dos switches durante una oleada de actualización."
+question: "¿Cuál es la vuelta atrás segura más rápida?"
+options:
+  - { id: a, text: "Arrancar la versión anterior desde la imagen secundaria" }
+  - { id: b, text: "Restaurar de fábrica y configurar a mano" }
+  - { id: c, text: "Reemplazar los switches" }
+  - { id: d, text: "Esperar a la siguiente versión" }
+explanation:
+  correct: "El soporte de doble imagen permite arrancar la versión anterior."
+  wrong:
+    b: "Es lento."
+    c: "No es necesario."
+    d: "Los deja averiados."

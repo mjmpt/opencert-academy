@@ -1,0 +1,16 @@
+id: saa-q-0064
+exam: saa-c03
+lang: zh-hans
+scenario: "Lambda 函数打开了数千个短生命周期的数据库连接，耗尽了 RDS 连接数上限。"
+question: "应当添加什么组件？"
+options:
+  - { id: a, text: "更大的 S3 存储桶" }
+  - { id: b, text: "CloudFront" }
+  - { id: c, text: "更多 Lambda 内存" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy 负责池化并共享数据库连接。"
+  wrong:
+    a: "与问题无关。"
+    b: "与问题无关。"
+    c: "无法对连接进行池化。"

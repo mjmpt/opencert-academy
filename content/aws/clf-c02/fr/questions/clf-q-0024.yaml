@@ -1,0 +1,16 @@
+id: clf-q-0024
+exam: clf-c02
+lang: fr
+scenario: "Une équipe reconstruit le même réseau, le même équilibreur de charge et la même base de données pour chaque nouveau client, et souhaite que chaque build soit identique et vérifiable comme du code."
+question: "Quelle approche convient le mieux ?"
+options:
+  - { id: a, text: "Créer les ressources à la main dans la console de gestion AWS à chaque fois" }
+  - { id: b, text: "Décrire les ressources dans un modèle AWS CloudFormation et déployer une pile par client" }
+  - { id: c, text: "Copier des captures d'écran des réglages de la console dans un runbook" }
+  - { id: d, text: "Créer une AMI d'une instance EC2 et la partager" }
+explanation:
+  correct: "CloudFormation est de l'infrastructure as code. Un seul modèle construit des piles identiques, et le modèle peut être vérifié et versionné comme n'importe quel code."
+  wrong:
+    a: "Le travail manuel dans la console est lent et diverge d'un build à l'autre."
+    c: "Un runbook repose toujours sur des étapes manuelles."
+    d: "Une AMI capture un seul serveur, et non le réseau, l'équilibreur de charge et la base de données."

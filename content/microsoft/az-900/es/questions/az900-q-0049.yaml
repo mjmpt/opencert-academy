@@ -1,0 +1,25 @@
+id: az900-q-0049
+exam: az-900
+lang: es
+scenario: >
+  Un colegio tiene un servidor de archivos Windows en cada uno de sus tres campus.
+  Quiere guardar todos los archivos de forma central en Azure, y que cada servidor
+  conserve en local solo los archivos más usados, por rapidez. Los profesores deben
+  seguir abriendo los archivos desde el mismo servidor de hoy.
+question: >
+  ¿Qué servicio cumple estas necesidades?
+options:
+  - { id: a, text: "Azure File Sync con nube por niveles (cloud tiering)" }
+  - { id: b, text: "AzCopy ejecutado una vez en cada campus" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: >
+    Azure File Sync mantiene los servidores de archivos Windows sincronizados con un
+    recurso compartido de Azure Files. La nube por niveles deja los archivos más
+    usados en el servidor local y el resto solo en Azure, mientras los usuarios
+    siguen con su servidor de siempre.
+  wrong:
+    b: "AzCopy copia datos, pero una copia única no mantiene sincronizados tres servidores."
+    c: "Data Box envía los datos sin conexión una sola vez. No mantiene los servidores sincronizados después."
+    d: "Storage Explorer es una herramienta gráfica para gestionar el almacenamiento. No sincroniza servidores de archivos."

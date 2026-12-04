@@ -1,0 +1,16 @@
+id: a85-q-0075
+exam: hpe6-a85
+lang: es
+scenario: "Un usuario conectó un switch no administrado a dos puertos de pared, creando un bucle que BPDU guard no detectó."
+question: "¿Qué función lo detecta?"
+options:
+  - { id: a, text: "Loop protection" }
+  - { id: b, text: "LLDP-MED" }
+  - { id: c, text: "Prioridad de PoE" }
+  - { id: d, text: "Descripciones de puerto" }
+explanation:
+  correct: "Loop protection envía sus propias tramas y detecta bucles a través de dispositivos que no envían BPDU."
+  wrong:
+    b: "Es para teléfonos."
+    c: "Es para la alimentación eléctrica."
+    d: "Es documentación."

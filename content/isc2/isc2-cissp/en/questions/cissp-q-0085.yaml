@@ -1,0 +1,31 @@
+id: cissp-q-0085
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigator must collect evidence from a running server suspected of a memory-resident backdoor."
+question: "What should be collected FIRST?"
+options:
+  - { id: a, text: "The hard disk image" }
+  - { id: b, text: "Memory contents" }
+  - { id: c, text: "Archived backups" }
+  - { id: d, text: "Printed reports" }
+answer: [b]
+explanation:
+  correct: "Follow the order of volatility: memory and network state before disk."
+  wrong:
+    a: "Less volatile."
+    c: "Least volatile."
+    d: "Not volatile."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-23
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pca-q-0077
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A feature must launch city by city, with a quick off switch during incidents."
+question: "What should the team use?"
+options:
+  - { id: a, text: "Feature flags" }
+  - { id: b, text: "Separate deployments per city" }
+  - { id: c, text: "A new project per city" }
+  - { id: d, text: "Manual code edits" }
+answer: [a]
+explanation:
+  correct: "Feature flags separate release from deployment and allow targeted rollout."
+  wrong:
+    b: "Complex and slow."
+    c: "Unnecessary."
+    d: "Slow and risky."
+sources:
+  - url: https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+    title: "Rollbacks, gradual rollouts and traffic migration (Cloud Run)"
+    checked: 2026-11-24
+    expect: ["traffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

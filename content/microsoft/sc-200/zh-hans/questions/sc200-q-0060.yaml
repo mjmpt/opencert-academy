@@ -1,0 +1,16 @@
+id: sc200-q-0060
+exam: sc-200
+lang: zh-hans
+scenario: "一名搜寻人员希望使用 Python 库对登录数据进行聚类分析并丰富 IP 信息，这超出了单独使用 KQL 的能力范围。"
+question: "哪项 Sentinel 功能符合需求？"
+options:
+  - { id: a, text: "工作簿" }
+  - { id: b, text: "自动化规则" }
+  - { id: c, text: "观察列表" }
+  - { id: d, text: "Jupyter 笔记本" }
+explanation:
+  correct: "Sentinel 笔记本可以使用 MSTICPy 等 Python 库对 Sentinel 数据执行高级搜寻与分析。"
+  wrong:
+    a: "工作簿用于基于 KQL 进行可视化。"
+    b: "自动化规则用于事件处理。"
+    c: "观察列表用于存储参考数据。"

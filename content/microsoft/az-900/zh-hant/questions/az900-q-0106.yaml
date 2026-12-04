@@ -1,0 +1,16 @@
+id: az900-q-0106
+exam: az-900
+lang: zh-hant
+scenario: "200 名客服人員需要能從家中存取的 Windows 桌面，且許多使用者會共用同一部虛擬機器。"
+question: "哪一項服務適合？"
+options:
+  - { id: a, text: "虛擬機器擴展集 (Virtual Machine Scale Sets)" }
+  - { id: b, text: "可用性設定集 (Availability sets)" }
+  - { id: c, text: "Azure Functions" }
+  - { id: d, text: "搭配 Windows 多工作階段 (multi-session) 的 Azure Virtual Desktop" }
+explanation:
+  correct: "Azure Virtual Desktop 提供虛擬桌面與應用程式，包含 Windows 多工作階段功能。"
+  wrong:
+    a: "適用於伺服器工作負載。"
+    b: "提供虛擬機器的韌性。"
+    c: "無伺服器程式碼。"

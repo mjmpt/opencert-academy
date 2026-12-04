@@ -1,0 +1,16 @@
+id: sc900-q-0006
+exam: sc-900
+lang: ko
+scenario: "사용자는 로그인에 성공했지만, 급여 폴더를 열도록 허용되지 않았습니다."
+question: "어떤 과정이 접근을 거부했습니까?"
+options:
+  - { id: a, text: "인증" }
+  - { id: b, text: "권한 부여" }
+  - { id: c, text: "페더레이션" }
+  - { id: d, text: "해싱" }
+explanation:
+  correct: "권한 부여는 인증된 ID가 무엇에 접근할 수 있는지 결정합니다."
+  wrong:
+    a: "인증은 성공했습니다."
+    c: "이 과정은 관련이 없습니다."
+    d: "접근 결정이 아닙니다."

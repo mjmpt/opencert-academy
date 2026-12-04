@@ -1,0 +1,31 @@
+id: saa-q-0015
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When an order is placed, an inventory service, a shipping service and an analytics service must each receive the event and process it independently."
+question: "Which pattern fits best?"
+options:
+  - { id: a, text: "One SQS queue read by all three services" }
+  - { id: b, text: "A Step Functions workflow calling services in sequence" }
+  - { id: c, text: "An SNS topic that fans out to one SQS queue per service" }
+  - { id: d, text: "Direct HTTP calls from the order service to each service" }
+answer: [c]
+explanation:
+  correct: "SNS fan-out to SQS queues delivers a copy to each service, and each queue buffers its own work."
+  wrong:
+    a: "Each message would be processed by only one consumer."
+    b: "That couples them in one flow; any failure blocks the others."
+    d: "Tight coupling."
+sources:
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS?"
+    checked: 2026-11-22
+    expect: ["amazon sns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

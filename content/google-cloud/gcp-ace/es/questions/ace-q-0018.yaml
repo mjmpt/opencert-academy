@@ -1,0 +1,16 @@
+id: ace-q-0018
+exam: gcp-ace
+lang: es
+scenario: "Una empresa necesita una conexión privada de gran ancho de banda (10 Gbps o más) desde su centro de datos en colocation hasta Google Cloud."
+question: "¿Qué opción encaja?"
+options:
+  - { id: a, text: "HA VPN" }
+  - { id: b, text: "Cloud NAT" }
+  - { id: c, text: "Cloud CDN" }
+  - { id: d, text: "Dedicated Interconnect" }
+explanation:
+  correct: "Dedicated Interconnect ofrece conexiones físicas de 10 o 100 Gbps en instalaciones de colocation."
+  wrong:
+    a: "Funciona por internet, con menos ancho de banda por túnel."
+    b: "Es para la salida a internet desde las VM."
+    c: "Entrega de contenido a los usuarios."

@@ -1,0 +1,16 @@
+id: az305-q-0033
+exam: az-305
+lang: fr
+scenario: "Après une attaque par rançongiciel subie par une autre entreprise, le conseil d'administration demande que personne, y compris un administrateur compromis, ne puisse supprimer les sauvegardes sans l'approbation d'une seconde personne."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Sauvegarde vers un compte de stockage en LRS" }
+  - { id: b, text: "Désactiver la suppression réversible pour économiser" }
+  - { id: c, text: "Des sauvegardes plus fréquentes" }
+  - { id: d, text: "L'autorisation multi-utilisateurs avec un Resource Guard, ainsi que la suppression réversible et les coffres immuables" }
+explanation:
+  correct: "Le Resource Guard exige l'approbation d'un autre locataire ou d'une autre équipe pour les opérations critiques, et la suppression réversible ainsi que l'immuabilité protègent les points de reprise."
+  wrong:
+    a: "Aucune protection contre la suppression."
+    b: "Cela supprime une protection."
+    c: "Cela n'empêche pas la suppression."

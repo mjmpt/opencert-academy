@@ -1,0 +1,16 @@
+id: ccsp-q-0067
+exam: isc2-ccsp
+lang: de
+scenario: "Entwickler möchten eine Kopie der Produktions-Kundendatenbank in der Testumgebung, um Fehler zu reproduzieren."
+question: "Was ist der beste Ansatz?"
+options:
+  - { id: a, text: "Die Produktion unverändert kopieren und den Testzugriff einschränken" }
+  - { id: b, text: "Eine leere Datenbank verwenden" }
+  - { id: c, text: "Die Kopie mit demselben Produktionsschlüssel verschlüsseln" }
+  - { id: d, text: "Statisches Data Masking, das personenbezogene Werte vor dem Kopieren durch realistische fiktive Werte ersetzt" }
+explanation:
+  correct: "Statisches Masking erhält realistische Datenformate und entfernt gleichzeitig echte personenbezogene Werte aus Nicht-Produktionssystemen."
+  wrong:
+    a: "Echte personenbezogene Daten gelangen dennoch in eine schwächer geschützte Umgebung."
+    b: "Fehler lassen sich möglicherweise nicht reproduzieren."
+    c: "Entwickler würden weiterhin echte Daten lesen."

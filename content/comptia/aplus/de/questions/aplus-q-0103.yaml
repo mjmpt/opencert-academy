@@ -1,0 +1,16 @@
+id: aplus-q-0103
+exam: aplus
+lang: de
+scenario: "Eine Videobearbeitungssuite erfordert 16 GB RAM und eine dedizierte GPU. Zwei von sechs Laptops haben nur 8 GB RAM und eine integrierte Grafikkarte."
+question: "Was sollten Sie vor der Installation tun?"
+options:
+  - { id: a, text: "Die Software trotzdem auf allen sechs Geräten installieren" }
+  - { id: b, text: "Den Benutzern Administratorrechte für die Installation geben" }
+  - { id: c, text: "Die 32-Bit-Version installieren" }
+  - { id: d, text: "Die Abweichung melden und Hardware-Upgrades oder andere Geräte einplanen" }
+explanation:
+  correct: "Überprüfen Sie vor der Bereitstellung immer die Systemvoraussetzungen."
+  wrong:
+    a: "Führt zu schlechter Leistung und Support-Tickets."
+    b: "Unzusammenhängend."
+    c: "Verschlechtert die Speichersituation nicht."

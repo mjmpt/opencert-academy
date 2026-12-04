@@ -1,0 +1,31 @@
+id: cissp-q-0069
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer's RBAC has grown to more roles than employees because every exception created a role."
+question: "What is the BEST improvement?"
+options:
+  - { id: a, text: "Give everyone admin rights" }
+  - { id: b, text: "Switch to discretionary access control" }
+  - { id: c, text: "Use attribute-based rules for context and exceptions, keeping a smaller role set" }
+  - { id: d, text: "Stop access reviews" }
+answer: [c]
+explanation:
+  correct: "ABAC handles fine-grained and contextual decisions without role explosion."
+  wrong:
+    a: "Violates least privilege."
+    b: "Harder to manage centrally."
+    d: "Removes oversight."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+    title: "SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-11-23
+    expect: ["attribute based access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

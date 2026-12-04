@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: ja
+scenario: "ユーザーはポータルで VM を表示できますが、起動することができません。"
+question: "最も可能性の高い原因は何ですか。"
+options:
+  - { id: a, text: "そのスコープでユーザーに閲覧者 (Reader) ロールのみが割り当てられている" }
+  - { id: b, text: "VM に CanNotDelete ロックが設定されている" }
+  - { id: c, text: "ユーザーに Microsoft 365 ライセンスがない" }
+  - { id: d, text: "VM が可用性セット内に配置されている" }
+explanation:
+  correct: "閲覧者 (Reader) は表示を許可しますが操作は一切許可しません。VM を起動するには start アクションを含むロールが必要です。"
+  wrong:
+    b: "そのロックがブロックするのは削除であり、起動ではありません。"
+    c: "Azure リソースの操作とは無関係です。"
+    d: "アクセス許可には影響しません。"

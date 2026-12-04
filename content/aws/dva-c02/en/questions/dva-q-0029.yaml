@@ -1,0 +1,31 @@
+id: dva-q-0029
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Lambda function in account A must write to a DynamoDB table in account B."
+question: "What is the standard way to grant this access?"
+options:
+  - { id: a, text: "Share an IAM user's keys from account B" }
+  - { id: b, text: "Create a role in account B that trusts account A's function role, and have the function call sts:AssumeRole" }
+  - { id: c, text: "Add account A to the table's resource policy as root" }
+  - { id: d, text: "Copy the table into account A" }
+answer: [b]
+explanation:
+  correct: "A cross-account role in account B, with a trust policy for the caller and a permissions policy for the table, gives temporary credentials through AssumeRole."
+  wrong:
+    a: "Long-term keys shared across accounts."
+    c: "Grants more than needed and is not the standard role pattern."
+    d: "Does not meet the requirement."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html
+    title: "Access for an IAM user in another AWS account you own"
+    checked: 2026-11-24
+    expect: ["cross-account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

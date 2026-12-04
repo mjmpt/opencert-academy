@@ -1,0 +1,16 @@
+id: sc200-q-0017
+exam: sc-200
+lang: de
+scenario: "2.000 Arbeitsstationen können keinen Agenten erhalten, doch das Unternehmen nutzt bereits Gruppenrichtlinien, und Sicherheitsereignisse müssen Sentinel erreichen."
+question: "Was sollte das Team planen?"
+options:
+  - { id: a, text: "AMA trotzdem auf jeder Arbeitsstation installieren" }
+  - { id: b, text: "Syslog via AMA verwenden" }
+  - { id: c, text: "Arbeitsstationen von einem Notebook aus abfragen" }
+  - { id: d, text: "Windows Event Forwarding an Collector-Server, auf denen AMA läuft" }
+explanation:
+  correct: "WEF leitet Ereignisse über Subscriptions von vielen Clients an Collectors weiter. AMA auf den Collectors sendet die weitergeleiteten Ereignisse an Sentinel."
+  wrong:
+    a: "In diesem Szenario nicht zulässig."
+    b: "Windows sendet Syslog nicht nativ."
+    c: "Keine Erfassungsmethode."

@@ -1,0 +1,31 @@
+id: netp-q-0050
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An office has many 2.4 GHz access points close together."
+question: "Which channel plan reduces interference?"
+options:
+  - { id: a, text: "Channels 1, 2 and 3" }
+  - { id: b, text: "Channels 1, 6 and 11 at 20 MHz" }
+  - { id: c, text: "All APs on channel 6 at 40 MHz" }
+  - { id: d, text: "Channels 3, 7 and 12 at 40 MHz" }
+answer: [b]
+explanation:
+  correct: "In 2.4 GHz, only 1, 6 and 11 do not overlap at 20 MHz width in most regions."
+  wrong:
+    a: "They overlap."
+    c: "Maximum overlap."
+    d: "Overlapping and wide."
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

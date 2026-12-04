@@ -1,0 +1,16 @@
+id: dva-q-0053
+exam: dva-c02
+lang: ja
+scenario: "開発者が sam local start-api で API をローカルでテストしたところ、すべてのテストに合格しました。しかし AWS 上では、関数が DynamoDB から AccessDenied を受け取ります。"
+question: "ローカルのテストでこの問題を見逃したのはなぜですか。"
+options:
+  - { id: a, text: "ローカルの実行は、関数の実行ロールではなく、開発者自身の認証情報を使うため" }
+  - { id: b, text: "SAM のローカル実行は DynamoDB の呼び出しをサポートしていないため" }
+  - { id: c, text: "ローカルのサーバーは、既定で別のリージョンを使うため" }
+  - { id: d, text: "DynamoDB がローカルからのトラフィックをブロックするため" }
+explanation:
+  correct: "ローカルのエミュレーションは、実行ロールの権限をテストしません。IAM を検証するには、テストステージにデプロイしてください。"
+  wrong:
+    b: "実際の AWS のサービスを呼び出せます。"
+    c: "ここでの AccessDenied の原因はリージョンではありません。"
+    d: "それは正しくありません。"

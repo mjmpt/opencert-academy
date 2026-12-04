@@ -1,0 +1,16 @@
+id: saa-q-0077
+exam: saa-c03
+lang: zh-hans
+scenario: "私有实例每天通过 NAT 网关向 S3 发送数 TB 的数据。"
+question: "什么措施最能降低成本？"
+options:
+  - { id: a, text: "添加 S3 网关 VPC 终端节点并将私有子网路由通过它转发" }
+  - { id: b, text: "增加更多 NAT 网关" }
+  - { id: c, text: "将实例迁移到公有子网" }
+  - { id: d, text: "启用 Transfer Acceleration" }
+explanation:
+  correct: "S3 网关终端节点可避免产生 NAT 数据处理费用。"
+  wrong:
+    b: "增加更多成本。"
+    c: "增加公网暴露风险。"
+    d: "增加额外成本。"

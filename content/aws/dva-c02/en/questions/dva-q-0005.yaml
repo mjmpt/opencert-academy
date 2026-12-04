@@ -1,0 +1,31 @@
+id: dva-q-0005
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workflow must charge a card, reserve stock and send a confirmation, with retries per step and a compensating refund if stock reservation fails. The team wants to see each execution's state."
+question: "Which service fits best?"
+options:
+  - { id: a, text: "Amazon SNS" }
+  - { id: b, text: "AWS Step Functions" }
+  - { id: c, text: "Amazon Kinesis Data Streams" }
+  - { id: d, text: "A single Lambda function with sleep calls" }
+answer: [b]
+explanation:
+  correct: "Step Functions state machines model steps, retries, error catching and compensation, and show each execution's history."
+  wrong:
+    a: "Delivers messages but does not track multi-step state or compensation."
+    c: "Built for ordered data streams, not orchestration."
+    d: "Hits timeouts, pays for idle time and hides state."
+sources:
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+    title: "What is Step Functions?"
+    checked: 2026-11-24
+    expect: ["state machine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

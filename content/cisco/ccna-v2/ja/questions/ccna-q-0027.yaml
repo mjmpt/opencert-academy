@@ -1,0 +1,16 @@
+id: ccna-q-0027
+exam: ccna-v2
+lang: ja
+scenario: "MAC アドレスの小さい古いアクセススイッチが、複数の VLAN でルートになり続けています。"
+question: "ディストリビューションのダウンリンクのどの機能が、これを防ぎますか。"
+options:
+  - { id: a, text: "PortFast" }
+  - { id: b, text: "ストームコントロール" }
+  - { id: c, text: "ルートガード" }
+  - { id: d, text: "DHCP スヌーピング" }
+explanation:
+  correct: "ルートガードは、上位の BPDU が届くとポートを root-inconsistent の状態にするため、アクセススイッチはルートになれません。"
+  wrong:
+    a: "PortFast はホストのポート向けです。"
+    b: "ストームコントロールは、ブロードキャストのトラフィックを制限します。"
+    d: "DHCP スヌーピングは、DHCP のメッセージをフィルタします。"

@@ -1,0 +1,31 @@
+id: sc200-q-0013
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Sentinel administrator wants recommendations to reduce ingestion cost and close detection gaps based on the workspace's actual data and rules."
+question: "Which feature provides this?"
+options:
+  - { id: a, text: "Content hub" }
+  - { id: b, text: "SOC optimization" }
+  - { id: c, text: "MITRE ATT&CK blade only" }
+  - { id: d, text: "Watchlists" }
+answer: [b]
+explanation:
+  correct: "SOC optimization gives data value and threat-based coverage recommendations tailored to the environment."
+  wrong:
+    a: "Installs solutions; does not analyze your usage."
+    c: "Shows coverage, not cost advice."
+    d: "Store reference data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-access
+    title: "SOC optimization (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["soc optimization", "recommendations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

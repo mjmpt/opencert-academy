@@ -1,0 +1,16 @@
+id: cissp-q-0067
+exam: isc2-cissp
+lang: de
+scenario: "Eine mobile App benötigt die Berechtigung, den Kalender eines Benutzers bei einem Cloud-Anbieter auszulesen, ohne das Passwort des Benutzers zu erhalten."
+question: "Welches Protokoll ist dafür vorgesehen?"
+options:
+  - { id: a, text: "SAML" }
+  - { id: b, text: "Kerberos" }
+  - { id: c, text: "RADIUS" }
+  - { id: d, text: "OAuth 2.0" }
+explanation:
+  correct: "OAuth 2.0 delegiert Autorisierung mithilfe von Access Tokens, sodass die App das Passwort niemals zu sehen bekommt."
+  wrong:
+    a: "Hauptsächlich für Browser-SSO-Assertions."
+    b: "Ticket-basierte Authentifizierung im Unternehmen."
+    c: "AAA für Netzwerkzugriff."

@@ -1,0 +1,16 @@
+id: cissp-q-0157
+exam: isc2-cissp
+lang: de
+scenario: "Ein biometrisches System ist so eingestellt, dass es fast nie die falsche Person akzeptiert, berechtigte Benutzer jedoch häufig abgewiesen werden."
+question: "Was ist mit den Fehlerraten geschehen?"
+options:
+  - { id: a, text: "Die Falschakzeptanzrate (FAR) ist gestiegen" }
+  - { id: b, text: "Die Crossover Error Rate (CER) ist auf null gesunken" }
+  - { id: c, text: "Beide Fehlerraten sind gesunken" }
+  - { id: d, text: "Die Falschrückweisungsrate (FRR) ist gestiegen, während die Falschakzeptanzrate gesunken ist" }
+explanation:
+  correct: "Eine Erhöhung der Empfindlichkeit senkt die Falschakzeptanz (Fehler 2. Art) und erhöht die Falschrückweisung (Fehler 1. Art). Die Crossover Error Rate liegt dort, wo beide gleich sind."
+  wrong:
+    a: "Sie ist gesunken."
+    b: "Durch bloßes Anpassen der Schwelle nicht möglich."
+    c: "Sie bewegen sich in entgegengesetzte Richtungen."

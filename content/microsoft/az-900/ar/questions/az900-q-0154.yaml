@@ -1,0 +1,16 @@
+id: az900-q-0154
+exam: az-900
+lang: ar
+scenario: "مسؤول لديه العديد من نصوص Windows PowerShell البرمجية الحالية ويريد إدارة Azure بنفس النمط."
+question: "ما هي الأداة المناسبة؟"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "المدخل (The portal)" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "وحدة Azure PowerShell (حزمة Az)" }
+explanation:
+  correct: "توفر Azure PowerShell أوامر (cmdlets) بصيغة الفعل-الاسم (verb-noun) لإدارة Azure."
+  wrong:
+    a: "تعمل، ولكنها تستخدم أوامر az وليست أوامر (cmdlets)."
+    b: "ليست عبر البرمجة النصية."
+    c: "توصيات."

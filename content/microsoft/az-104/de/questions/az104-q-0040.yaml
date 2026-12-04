@@ -1,0 +1,16 @@
+id: az104-q-0040
+exam: az-104
+lang: de
+scenario: "Eine VM kann sich nicht über Port 443 mit einer anderen VM verbinden, und der Administrator möchte wissen, welche NSG-Regel die Verbindung blockiert."
+question: "Welches Tool beantwortet dies direkt?"
+options:
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Kostenanalyse" }
+  - { id: c, text: "Aktivitätsprotokoll" }
+  - { id: d, text: "Network Watcher IP-Flussüberprüfung" }
+explanation:
+  correct: "Die IP-Flussüberprüfung prüft, ob ein Paket zugelassen oder verweigert wird, und nennt die verantwortliche Regel."
+  wrong:
+    a: "Empfehlungen."
+    b: "Kosten."
+    c: "Ereignisse auf Steuerungsebene."

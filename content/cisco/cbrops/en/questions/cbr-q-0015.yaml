@@ -1,0 +1,31 @@
+id: cbr-q-0015
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC sees the destination IP, port, timing and volume of a user's web sessions, but not the requested pages or downloaded files."
+question: "What most likely limits visibility?"
+options:
+  - { id: a, text: "The traffic is encrypted with TLS" }
+  - { id: b, text: "NetFlow is sampling every packet" }
+  - { id: c, text: "The firewall uses stateful inspection" }
+  - { id: d, text: "The host clock is wrong" }
+answer: [a]
+explanation:
+  correct: "Encryption hides payloads such as URLs and files while metadata like addresses, ports, timing and volume stays visible."
+  wrong:
+    b: "Full flow data still has no payload, but encryption explains the missing content here."
+    c: "Stateful inspection does not hide content from other tools."
+    d: "Wrong time affects ordering, not content."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+    title: "SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)"
+    checked: 2026-11-23
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cbr-q-0087
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company writes a document that defines incidents, severity levels, the team's authority and reporting duties, and a separate step-by-step guide for phishing cases."
+question: "What is the step-by-step guide?"
+options:
+  - { id: a, text: "The incident response policy" }
+  - { id: b, text: "The mission statement" }
+  - { id: c, text: "A procedure or playbook" }
+  - { id: d, text: "A metrics report" }
+answer: [c]
+explanation:
+  correct: "Policy sets definitions, roles and authority; procedures and playbooks give the steps for a type of incident."
+  wrong:
+    a: "The policy defines what and who."
+    b: "That explains why the capability exists."
+    d: "Metrics measure performance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)"
+    checked: 2026-11-23
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

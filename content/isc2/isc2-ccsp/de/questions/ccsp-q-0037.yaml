@@ -1,0 +1,16 @@
+id: ccsp-q-0037
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Cloud-Anbieter verarbeitet personenbezogene Daten im Auftrag eines App-Unternehmens."
+question: "Welche Rolle hat der Anbieter?"
+options:
+  - { id: a, text: "Verantwortlicher (Data Controller)" }
+  - { id: b, text: "Betroffene Person (Data Subject)" }
+  - { id: c, text: "Aufsichtsbehörde" }
+  - { id: d, text: "Auftragsverarbeiter (Data Processor)" }
+explanation:
+  correct: "Auftragsverarbeiter handeln auf Weisung des Verantwortlichen auf Grundlage eines Auftragsverarbeitungsvertrags."
+  wrong:
+    a: "Entscheidet über Zwecke und Mittel."
+    b: "Die Person, auf die sich die Daten beziehen."
+    c: "Setzt Gesetze durch."

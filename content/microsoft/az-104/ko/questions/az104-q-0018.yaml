@@ -1,0 +1,16 @@
+id: az104-q-0018
+exam: az-104
+lang: ko
+scenario: "한 스토리지 계정에 새로 만든 블록 blob을 다른 리전에 있는 다른 계정의 컨테이너로 자동 복사해야 합니다."
+question: "무엇을 구성해야 하며, 무엇이 필요합니까?"
+options:
+  - { id: a, text: "1분마다 예약된 AzCopy" }
+  - { id: b, text: "GRS" }
+  - { id: c, text: "개체 복제 구성, 두 계정 모두 blob 버전 관리 사용, 원본 계정에 변경 피드 사용" }
+  - { id: d, text: "Storage Explorer 동기화" }
+explanation:
+  correct: "개체 복제는 블록 blob을 계정 간에 비동기적으로 복사하며, 버전 관리와 변경 피드가 필요합니다."
+  wrong:
+    a: "관리형 복제가 아니라 수동 도구입니다."
+    b: "선택한 계정이 아니라 계정 전체를 페어링된 리전으로 복제합니다."
+    d: "자동 복제 기능이 아닙니다."

@@ -1,0 +1,16 @@
+id: cissp-q-0040
+exam: isc2-cissp
+lang: ja
+scenario: "A銀行の合併ファイルを閲覧したコンサルタントは、B銀行のファイルへのアクセスが自動的にブロックされます。"
+question: "これはどのモデルですか。"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Biba" }
+  - { id: c, text: "Take-Grant" }
+  - { id: d, text: "Brewer-Nash（チャイニーズウォール）" }
+explanation:
+  correct: "Brewer-Nashモデルは利益相反を防ぐためにアクセス権を動的に変更します。"
+  wrong:
+    a: "固定された機密レベルを用い、利益相反は扱いません。"
+    b: "完全性レベルを保護するモデルです。"
+    c: "権限の委譲・移転をモデル化したものです。"

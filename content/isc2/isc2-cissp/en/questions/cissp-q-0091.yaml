@@ -1,0 +1,31 @@
+id: cissp-q-0091
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One person can create vendors and approve payments to them."
+question: "Which principle is missing?"
+options:
+  - { id: a, text: "Separation of duties" }
+  - { id: b, text: "Need to know" }
+  - { id: c, text: "Job rotation" }
+  - { id: d, text: "Defense in depth" }
+answer: [a]
+explanation:
+  correct: "Separation of duties splits critical tasks so one person cannot commit and conceal fraud."
+  wrong:
+    b: "Concerns information access."
+    c: "Detects fraud, does not prevent this combination."
+    d: "Layered controls in general."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["separation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

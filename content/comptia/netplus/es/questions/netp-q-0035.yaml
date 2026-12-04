@@ -1,0 +1,16 @@
+id: netp-q-0035
+exam: netplus
+lang: es
+scenario: "Una empresa quiere configurar los dispositivos de red desde un controlador central que separa el plano de control del plano de datos."
+question: "¿Qué concepto es este?"
+options:
+  - { id: a, text: "Espejo de puertos (port mirroring)" }
+  - { id: b, text: "Redes definidas por software (SDN)" }
+  - { id: c, text: "Spanning tree" }
+  - { id: d, text: "Agregación de enlaces" }
+explanation:
+  correct: "SDN centraliza la lógica de control en un controlador que programa los dispositivos de reenvío."
+  wrong:
+    a: "Es la copia de tráfico."
+    c: "Es la prevención de bucles."
+    d: "Es la agrupación de enlaces."

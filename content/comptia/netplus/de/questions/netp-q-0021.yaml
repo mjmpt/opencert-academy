@@ -1,0 +1,16 @@
+id: netp-q-0021
+exam: netplus
+lang: de
+scenario: "Zwei 2 km voneinander entfernte Gebäude benötigen eine 10-Gbps-Verbindung ohne elektrische Störungen."
+question: "Welches Medium passt?"
+options:
+  - { id: a, text: "Cat-6A-Kupferkabel" }
+  - { id: b, text: "Koaxialkabel" }
+  - { id: c, text: "Multimode-Glasfaser OM3" }
+  - { id: d, text: "Singlemode-Glasfaser" }
+explanation:
+  correct: "Singlemode-Glasfaser überbrückt Kilometer bei hohen Geschwindigkeiten und ist unempfindlich gegenüber elektrischen Störungen."
+  wrong:
+    a: "Auf 100 m begrenzt."
+    b: "Nicht geeignet für 10-Gbps-Ethernet über 2 km."
+    c: "Die Reichweite für 10 Gbps beträgt nur wenige hundert Meter."

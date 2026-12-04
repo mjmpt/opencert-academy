@@ -1,0 +1,16 @@
+id: az104-q-0060
+exam: az-104
+lang: zh-hans
+scenario: "管理员必须证明 VM 可以在辅助区域运行，同时不影响生产环境。"
+question: "哪项 Site Recovery 操作符合要求？"
+options:
+  - { id: a, text: "计划内故障转移" }
+  - { id: b, text: "到隔离虚拟网络的测试故障转移" }
+  - { id: c, text: "重新保护" }
+  - { id: d, text: "提交" }
+explanation:
+  correct: "测试故障转移会在隔离网络中从恢复点创建 VM。"
+  wrong:
+    a: "计划内故障转移会迁移生产环境。"
+    c: "重新保护会启动反向复制。"
+    d: "提交用于完成故障转移。"

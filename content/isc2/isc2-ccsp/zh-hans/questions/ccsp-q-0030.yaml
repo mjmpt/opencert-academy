@@ -1,0 +1,16 @@
+id: ccsp-q-0030
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某银行正在建设私有云服务器，并希望检测遭到篡改的引导加载程序。"
+question: "哪项硬件特性有助于实现这一目标？"
+options:
+  - { id: a, text: "支持安全启动与度量启动的 TPM" }
+  - { id: b, text: "RAID 控制器" }
+  - { id: c, text: "更大的 CPU 缓存" }
+  - { id: d, text: "双电源" }
+explanation:
+  correct: "TPM 对引导链进行度量并支持安全启动。"
+  wrong:
+    b: "提供存储冗余。"
+    c: "提升性能。"
+    d: "提升可用性。"

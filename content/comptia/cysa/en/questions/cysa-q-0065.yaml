@@ -1,0 +1,31 @@
+id: cysa-q-0065
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC uses a large language model assistant to summarize alerts. An attacker plants text in a log message telling the model to ignore malicious activity."
+question: "What risk is this?"
+options:
+  - { id: a, text: "Model drift" }
+  - { id: b, text: "Data poisoning of training data" }
+  - { id: c, text: "Hallucination only" }
+  - { id: d, text: "Prompt injection" }
+answer: [d]
+explanation:
+  correct: "Untrusted input that alters model instructions is prompt injection."
+  wrong:
+    a: "Performance change over time."
+    b: "Not training data here."
+    c: "Not the attacker's input."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications"
+    checked: 2026-11-24
+    expect: ["prompt injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

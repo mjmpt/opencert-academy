@@ -1,0 +1,31 @@
+id: cissp-q-0121
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital considers buying software from a small vendor."
+question: "What should it request to understand third-party components inside the product?"
+options:
+  - { id: a, text: "A marketing video" }
+  - { id: b, text: "A software bill of materials" }
+  - { id: c, text: "The vendor's office floor plan" }
+  - { id: d, text: "The vendor's stock price" }
+answer: [b]
+explanation:
+  correct: "An SBOM lists components and versions, so the buyer can track vulnerabilities."
+  wrong:
+    a: "Not technical."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.cisa.gov/sbom
+    title: "Software Bill of Materials (CISA)"
+    checked: 2026-11-23
+    expect: ["software bill of materials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc900-q-0036
+exam: sc-900
+lang: ru
+scenario: "Сотрудник по комплаенсу хочет отслеживать требования GDPR, назначать задачи ответственным, выгружать доказательства и видеть, какими элементами управления управляет Microsoft."
+question: "Какой инструмент подходит для этой задачи?"
+options:
+  - { id: a, text: "Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud secure score" }
+  - { id: d, text: "Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Microsoft Purview Compliance Manager использует оценки, элементы управления и действия по улучшению для управления соответствием требованиям, разделяя зоны ответственности Microsoft и клиента."
+  wrong:
+    a: "Предоставляет только документы Microsoft."
+    b: "Предназначен для операций безопасности."
+    c: "Оценивает уровень безопасности в облаке."

@@ -1,0 +1,16 @@
+id: cissp-q-0047
+exam: isc2-cissp
+lang: de
+scenario: "Alice möchte Bob eine Nachricht senden, die nur Bob lesen kann."
+question: "Welchen Schlüssel verwendet Alice zur Verschlüsselung?"
+options:
+  - { id: a, text: "Alices privaten Schlüssel" }
+  - { id: b, text: "Bobs öffentlichen Schlüssel" }
+  - { id: c, text: "Bobs privaten Schlüssel" }
+  - { id: d, text: "Alices öffentlichen Schlüssel" }
+explanation:
+  correct: "Die Verschlüsselung mit dem öffentlichen Schlüssel des Empfängers bedeutet, dass nur der passende private Schlüssel im Besitz von Bob entschlüsseln kann."
+  wrong:
+    a: "Das würde eine Signatur erzeugen, die für jeden lesbar ist."
+    c: "Alice besitzt diesen nicht."
+    d: "Nur Alice könnte entschlüsseln."

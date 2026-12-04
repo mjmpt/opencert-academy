@@ -1,0 +1,16 @@
+id: netp-q-0001
+exam: netplus
+lang: pt-br
+scenario: "Um técnico confirma que o PC tem luz de link e um endereço IP correto, mas um aplicativo web não carrega porque o serviço do servidor está parado."
+question: "Em qual camada do modelo OSI está o problema?"
+options:
+  - { id: a, text: "Camada 1" }
+  - { id: b, text: "Camada 3" }
+  - { id: c, text: "Camada 7" }
+  - { id: d, text: "Camada 2" }
+explanation:
+  correct: "O próprio serviço de aplicação está parado, que é a camada de aplicação."
+  wrong:
+    a: "A luz de link mostra que a camada física funciona."
+    b: "O endereçamento está correto."
+    d: "Os quadros chegam ao switch."

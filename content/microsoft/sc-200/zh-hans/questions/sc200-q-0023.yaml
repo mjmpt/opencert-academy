@@ -1,0 +1,16 @@
+id: sc200-q-0023
+exam: sc-200
+lang: zh-hans
+scenario: "Defender XDR 中的高级搜寻查询发现了运行重命名远程管理工具副本的设备。SOC 希望定期运行该查询、触发警报并隔离设备。"
+question: "分析人员应创建什么？"
+options:
+  - { id: a, text: "Sentinel 工作簿" }
+  - { id: b, text: "基于该查询创建自定义检测规则，并配置隔离设备的响应操作" }
+  - { id: c, text: "ASR 规则" }
+  - { id: d, text: "设备组" }
+explanation:
+  correct: "自定义检测规则会按计划运行高级搜寻查询、创建警报并可采取诸如隔离之类的响应操作。"
+  wrong:
+    a: "仅用于可视化数据。"
+    c: "ASR 规则针对固定行为，而非自定义查询。"
+    d: "用于划分设备范围，不负责检测。"

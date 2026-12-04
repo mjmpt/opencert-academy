@@ -1,0 +1,16 @@
+id: clf-q-0012
+exam: clf-c02
+lang: de
+scenario: "Ein Unternehmen betreibt seine Datenbank auf Amazon RDS for PostgreSQL. Eine neue Nebenversion der Datenbank-Engine behebt eine Sicherheitslücke."
+question: "Wer spielt das Engine-Patch ein?"
+options:
+  - { id: a, text: "Das Unternehmen, indem es sich per SSH mit dem Datenbank-Host verbindet" }
+  - { id: b, text: "AWS, während des vom Unternehmen gewählten Wartungsfensters" }
+  - { id: c, text: "Die Open-Source-Community von PostgreSQL" }
+  - { id: d, text: "Das Unternehmen, indem es die Datenbank aus einem neuen Snapshot wiederherstellt" }
+explanation:
+  correct: "Amazon RDS ist ein verwalteter Service. AWS patcht den Host, das Betriebssystem und die Datenbank-Engine innerhalb des von Ihnen konfigurierten Wartungsfensters."
+  wrong:
+    a: "RDS bietet Ihnen keinen SSH-Zugriff auf den Datenbank-Host."
+    c: "Die Community veröffentlicht PostgreSQL-Versionen, betreibt aber nicht Ihre RDS-Instanz."
+    d: "Das Wiederherstellen eines Snapshots ändert die Engine-Version nicht."

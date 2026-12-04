@@ -1,0 +1,31 @@
+id: cissp-q-0185
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new critical vulnerability is announced in a widely used logging library. The security team needs to know quickly which purchased products include it."
+question: "What would help most?"
+options:
+  - { id: a, text: "The vendors' marketing pages" }
+  - { id: b, text: "Annual penetration tests" }
+  - { id: c, text: "The firewall rule base" }
+  - { id: d, text: "Software bills of materials supplied by vendors" }
+answer: [d]
+explanation:
+  correct: "An SBOM lists the components in a product, so buyers can search for affected versions when a new flaw appears."
+  wrong:
+    a: "Rarely list components."
+    b: "Too slow."
+    c: "Does not list software parts."
+sources:
+  - url: https://www.cisa.gov/sbom
+    title: "Software Bill of Materials (CISA)"
+    checked: 2026-11-26
+    expect: ["software bill of materials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

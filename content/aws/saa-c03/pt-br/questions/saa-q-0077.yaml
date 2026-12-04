@@ -1,0 +1,16 @@
+id: saa-q-0077
+exam: saa-c03
+lang: pt-br
+scenario: "Instâncias privadas enviam terabytes por dia ao S3 pelos gateways NAT."
+question: "O que mais reduz o custo?"
+options:
+  - { id: a, text: "Acrescentar um endpoint de gateway da VPC para o S3 e rotear as sub-redes privadas por ele" }
+  - { id: b, text: "Acrescentar mais gateways NAT" }
+  - { id: c, text: "Mover as instâncias para sub-redes públicas" }
+  - { id: d, text: "Ativar o Transfer Acceleration" }
+explanation:
+  correct: "Os endpoints de gateway para o S3 evitam as cobranças de processamento do NAT."
+  wrong:
+    b: "Custo maior."
+    c: "Aumenta a exposição."
+    d: "Aumenta o custo."

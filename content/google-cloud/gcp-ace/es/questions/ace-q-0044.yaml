@@ -1,0 +1,16 @@
+id: ace-q-0044
+exam: gcp-ace
+lang: es
+scenario: "Una empresa quiere impedir que cualquier proyecto de su organización cree direcciones IP externas en las VM."
+question: "¿Qué debe usar el administrador?"
+options:
+  - { id: a, text: "Una regla de cortafuegos en cada proyecto" }
+  - { id: b, text: "Una restricción de política de organización aplicada en el nodo de la organización" }
+  - { id: c, text: "Un presupuesto de facturación" }
+  - { id: d, text: "Un rol personalizado de IAM" }
+explanation:
+  correct: "Las restricciones de política de organización limitan la configuración de los recursos en toda la jerarquía."
+  wrong:
+    a: "Es por proyecto y no impide la creación de IP."
+    c: "Controla las alertas de gasto, no los recursos."
+    d: "Los roles conceden permisos; no imponen una prohibición a los propietarios."

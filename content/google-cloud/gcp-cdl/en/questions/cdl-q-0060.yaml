@@ -1,0 +1,31 @@
+id: cdl-q-0060
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Discovery shows a reporting server nobody has used in a year."
+question: "Which migration approach fits this workload?"
+options:
+  - { id: a, text: "Retire" }
+  - { id: b, text: "Rehost" }
+  - { id: c, text: "Refactor" }
+  - { id: d, text: "Reimagine" }
+answer: [a]
+explanation:
+  correct: "Retire means switching off workloads that are no longer needed, which saves cost at once."
+  wrong:
+    b: "Moving unused software wastes money."
+    c: "Rewriting an unused tool brings no value."
+    d: "Redesign is for important processes, not unused tools."
+sources:
+  - url: https://cloud.google.com/migration-center/docs/migration-center-overview
+    title: "Migration Center overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Migration Center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

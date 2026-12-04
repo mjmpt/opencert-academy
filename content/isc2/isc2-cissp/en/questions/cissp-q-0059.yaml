@@ -1,0 +1,31 @@
+id: cissp-q-0059
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants only compliant, authenticated devices to join the wired network, with others sent to a remediation VLAN."
+question: "Which technology fits?"
+options:
+  - { id: a, text: "A web application firewall" }
+  - { id: b, text: "Network access control with 802.1X" }
+  - { id: c, text: "A content delivery network" }
+  - { id: d, text: "A honeypot" }
+answer: [b]
+explanation:
+  correct: "NAC authenticates devices and checks posture before granting access."
+  wrong:
+    a: "Protects web apps."
+    c: "Distributes content."
+    d: "A decoy."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/network_access_control
+    title: "Network access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["network access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

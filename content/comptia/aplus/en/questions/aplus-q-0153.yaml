@@ -1,0 +1,31 @@
+id: aplus-q-0153
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A full-screen browser pop-up says the PC is infected and to call a phone number."
+question: "What is this?"
+options:
+  - { id: a, text: "A real Windows alert" }
+  - { id: b, text: "A driver error" }
+  - { id: c, text: "A DNS failure" }
+  - { id: d, text: "A tech support scam" }
+answer: [d]
+explanation:
+  correct: "Close the browser and never call the number."
+  wrong:
+    a: "Windows does not ask you to call."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+    title: "Microsoft Defender SmartScreen (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smartscreen"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: clf-q-0050
+exam: clf-c02
+lang: it
+scenario: "Un'azienda ha 12 account AWS con 12 fatture separate. La finanza vuole un'unica fattura e il vantaggio dell'utilizzo combinato per i prezzi a volume."
+question: "Cosa dovrebbe configurare l'azienda?"
+options:
+  - { id: a, text: "AWS Organizations con la fatturazione consolidata" }
+  - { id: b, text: "Tag di allocazione dei costi in ogni account" }
+  - { id: c, text: "Un AWS Budget per ogni account" }
+  - { id: d, text: "IAM Identity Center" }
+explanation:
+  correct: "La fatturazione consolidata di AWS Organizations offre un'unica fattura per tutti gli account membri e combina il loro utilizzo per gli scaglioni di prezzo a volume."
+  wrong:
+    b: "I tag aiutano a ripartire i costi, ma non uniscono le fatture."
+    c: "I Budget avvisano sulla spesa; non uniscono le fatture."
+    d: "Identity Center gestisce l'accesso, non la fatturazione."

@@ -1,0 +1,16 @@
+id: ai901-q-0052
+exam: ai-901
+lang: pt-br
+scenario: "Os inspetores enviam fotos com um checklist a um modelo multimodal. Às vezes o modelo chuta quando a iluminação é ruim."
+question: "Qual mudança no prompt ajuda?"
+options:
+  - { id: a, text: "Remover o checklist" }
+  - { id: b, text: "Aumentar a temperatura" }
+  - { id: c, text: "Pedir respostas mais longas" }
+  - { id: d, text: "Permitir um valor \"unclear\" e instruir o modelo a usá-lo quando não conseguir avaliar" }
+explanation:
+  correct: "Opções \"unclear\" explícitas reduzem os chutes forçados."
+  wrong:
+    a: "Menos orientação."
+    b: "Mais aleatoriedade."
+    c: "Não impede os chutes."

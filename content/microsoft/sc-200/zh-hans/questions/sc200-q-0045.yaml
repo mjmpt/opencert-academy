@@ -1,0 +1,16 @@
+id: sc200-q-0045
+exam: sc-200
+lang: zh-hans
+scenario: "一名分析师必须查明上周二是谁删除了一个 SharePoint 网站文档库。"
+question: "分析师应使用哪个工具？"
+options:
+  - { id: a, text: "Microsoft Purview Audit 搜索" }
+  - { id: b, text: "Defender for Endpoint 设备时间线" }
+  - { id: c, text: "Azure 活动日志" }
+  - { id: d, text: "内容搜索（Content search）" }
+explanation:
+  correct: "Purview Audit 记录跨 Microsoft 365 的用户和管理员活动，可按活动、用户和日期进行搜索。"
+  wrong:
+    b: "记录设备事件，而非 SharePoint 操作。"
+    c: "记录 Azure 控制平面事件，而非 Microsoft 365。"
+    d: "用于搜索内容本身，而非谁执行了操作。"

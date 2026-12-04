@@ -1,0 +1,16 @@
+id: cissp-q-0172
+exam: isc2-cissp
+lang: zh-hans
+scenario: "勒索软件正从一台被感染的文件服务器扩散到其他服务器。"
+question: "事件响应团队应首先做什么？"
+options:
+  - { id: a, text: "立即从备份恢复所有服务器" }
+  - { id: b, text: "隔离受感染的系统，遏制扩散" }
+  - { id: c, text: "召开经验教训会议" }
+  - { id: d, text: "支付赎金" }
+explanation:
+  correct: "遏制可以阻止进一步的损害。之后再进行根除和恢复，最后总结经验教训。"
+  wrong:
+    a: "在扩散仍在继续的情况下，备份可能再次被感染。"
+    c: "应放在最后进行。"
+    d: "不是第一步，也不建议这样做。"

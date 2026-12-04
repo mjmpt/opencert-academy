@@ -1,0 +1,16 @@
+id: clf-q-0079
+exam: clf-c02
+lang: de
+scenario: "Wenn eine Bestellung versandt wird, muss eine Nachricht gleichzeitig den Kunden per E-Mail, ein Betrugserkennungssystem per HTTPS und eine Analyse-Warteschlange erreichen."
+question: "Welcher Service passt dazu?"
+options:
+  - { id: a, text: "Nur Amazon SQS" }
+  - { id: b, text: "Amazon SNS" }
+  - { id: c, text: "AWS X-Ray" }
+  - { id: d, text: "Nur Amazon SES" }
+explanation:
+  correct: "Amazon SNS veröffentlicht eine Nachricht an ein Topic und sendet Kopien an alle Abonnenten wie E-Mail, HTTPS und SQS."
+  wrong:
+    a: "Eine Warteschlange stellt jede Nachricht nur einem einzelnen Empfänger zu."
+    c: "X-Ray verfolgt Anfragen."
+    d: "SES versendet E-Mails, verteilt aber nicht per Fan-out an HTTPS und Warteschlangen."

@@ -1,0 +1,16 @@
+id: az104-q-0010
+exam: az-104
+lang: pt-br
+scenario: "Um grupo de recursos tem a tag CostCenter=4410, mas os recursos dele não mostram a tag nos relatórios de custo."
+question: "Por quê?"
+options:
+  - { id: a, text: "Tags funcionam somente em assinaturas" }
+  - { id: b, text: "Os relatórios de custo ignoram todas as tags" }
+  - { id: c, text: "As tags não são herdadas do grupo de recursos, a não ser que uma política as aplique" }
+  - { id: d, text: "O valor da tag é numérico" }
+explanation:
+  correct: "Os recursos não herdam tags automaticamente; use o Azure Policy (por exemplo, Modify para herdar uma tag) ou marque os recursos diretamente."
+  wrong:
+    a: "As tags também se aplicam aos recursos."
+    b: "Eles oferecem suporte a tags."
+    d: "Os valores podem ser números."

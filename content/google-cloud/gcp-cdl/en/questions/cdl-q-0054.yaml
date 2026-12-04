@@ -1,0 +1,31 @@
+id: cdl-q-0054
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ride-sharing app must count ride requests per district every minute, from events sent by millions of phones."
+question: "Which pair of products forms the core of this streaming pipeline?"
+options:
+  - { id: a, text: "Cloud Storage Archive and Looker" }
+  - { id: b, text: "Pub/Sub to ingest events and Dataflow to process them" }
+  - { id: c, text: "Cloud SQL and Certificate Manager" }
+  - { id: d, text: "Compute Engine snapshots and BigQuery Omni" }
+answer: [b]
+explanation:
+  correct: "Pub/Sub receives event messages at scale and Dataflow processes them in streaming mode before writing results to a store such as BigQuery."
+  wrong:
+    a: "Archive is for rarely read data, not live events."
+    c: "Neither ingests or processes streams."
+    d: "Snapshots back up disks; Omni queries other clouds."
+sources:
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Dataflow overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["streaming"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

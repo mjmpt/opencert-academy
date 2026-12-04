@@ -1,0 +1,16 @@
+id: cc-q-0117
+exam: isc2-cc
+lang: de
+scenario: "Eine kritische Schwachstelle in einer über das Internet erreichbaren VPN-Appliance wird aktiv ausgenutzt."
+question: "Wie sollte der Patch behandelt werden?"
+options:
+  - { id: a, text: "Im nächsten Quartalszyklus einspielen" }
+  - { id: b, text: "Als Notfalländerung (Emergency Change) innerhalb von Tagen oder Stunden einspielen und anschließend dokumentieren" }
+  - { id: c, text: "Niemals einspielen, um Ausfallzeiten zu vermeiden" }
+  - { id: d, text: "Erst nach einem vollständigen Audit einspielen" }
+explanation:
+  correct: "Aktiv ausgenutzte Schwachstellen in Systemen mit Internetzugang erfordern ein sofortiges Patchen über den Notfalländerungsprozess."
+  wrong:
+    a: "Das dauert viel zu lange."
+    c: "Dadurch bleibt die akute Gefährdung bestehen."
+    d: "Das verzögert die Behebung zu stark."

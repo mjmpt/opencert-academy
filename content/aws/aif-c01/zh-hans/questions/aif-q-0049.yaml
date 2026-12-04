@@ -1,0 +1,19 @@
+id: aif-q-0049
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  一个智能体需要调用工单系统、CRM 和日历。团队希望每项集成只需编写一次，并且可被任何兼容的智能体框架复用。
+question: >
+  他们应该使用什么？
+options:
+  - { id: a, text: "使用 Model Context Protocol (MCP) 将各系统封装为工具对外暴露" }
+  - { id: b, text: "调高 Temperature 参数设置" }
+  - { id: c, text: "基于 API 文档进行持续预训练" }
+  - { id: d, text: "使用扩散模型（Diffusion model）" }
+explanation:
+  correct: >
+    MCP 是一种开放协议，标准化了智能体连接外部工具和数据源的方式，因此一个 MCP 服务器可以同时服务于多个兼容 MCP 的智能体。
+  wrong:
+    b: "推理参数无法将智能体连接到外部系统。"
+    c: "训练模型不会让智能体获得与实时系统的实际连接能力。"
+    d: "扩散模型用于生成图像。"

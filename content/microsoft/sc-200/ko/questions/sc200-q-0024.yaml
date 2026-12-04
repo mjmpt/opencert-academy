@@ -1,0 +1,16 @@
+id: sc200-q-0024
+exam: sc-200
+lang: ko
+scenario: "쿼리 출력에 필요한 열이 없어 사용자 지정 탐지 규칙을 저장하지 못했습니다."
+question: "사용자 지정 탐지 쿼리는 일반적으로 어떤 열을 반환해야 합니까?"
+options:
+  - { id: a, text: "Timestamp만 반환" }
+  - { id: b, text: "AccountName만 반환" }
+  - { id: c, text: "쿼리가 실행되기만 하면 임의의 열 반환" }
+  - { id: d, text: "Timestamp 및 ReportId(또는 동등한 이벤트 ID)와 DeviceId 같은 엔터티 열" }
+explanation:
+  correct: "사용자 지정 탐지에는 경고와 작업을 생성할 수 있도록 이벤트 및 영향을 받는 엔터티를 식별하는 열이 필요합니다."
+  wrong:
+    a: "이벤트와 엔터티를 식별하기에 충분하지 않습니다."
+    b: "이벤트 식별자가 누락되었습니다."
+    c: "규칙에는 특정 열이 필요합니다."

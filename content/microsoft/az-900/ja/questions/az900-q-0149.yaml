@@ -1,0 +1,16 @@
+id: az900-q-0149
+exam: az-900
+lang: ja
+scenario: "エンジニアは本番データベースの設定を変更できるようにする必要がありますが、誤って削除することは絶対に避ける必要があります。"
+question: "どのロックが適していますか。"
+options:
+  - { id: a, text: "CanNotDelete" }
+  - { id: b, text: "ReadOnly" }
+  - { id: c, text: "ロックなしでタグを使用する" }
+  - { id: d, text: "予算（Budget）" }
+explanation:
+  correct: "CanNotDeleteは、読み取りと変更を許可しますが、削除をブロックします。"
+  wrong:
+    b: "変更もブロックされます。"
+    c: "タグには保護機能はありません。"
+    d: "コスト管理用です。"

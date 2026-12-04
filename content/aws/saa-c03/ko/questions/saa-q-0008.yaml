@@ -1,0 +1,16 @@
+id: saa-q-0008
+exam: saa-c03
+lang: ko
+scenario: "한 팀이 서브넷 수준에서 특정 악성 IP 범위의 트래픽을 차단해야 합니다."
+question: "어떤 제어가 이 작업을 수행할 수 있습니까?"
+options:
+  - { id: a, text: "보안 그룹 거부 규칙" }
+  - { id: b, text: "IAM 정책" }
+  - { id: c, text: "Amazon Cognito" }
+  - { id: d, text: "네트워크 ACL 거부 규칙" }
+explanation:
+  correct: "네트워크 ACL은 서브넷 수준에서 명시적 거부 규칙을 지원하며 규칙 번호 순서대로 평가됩니다."
+  wrong:
+    a: "보안 그룹은 허용 규칙만 지원합니다."
+    b: "IAM은 네트워크 패킷이 아니라 API 액세스를 제어합니다."
+    c: "Cognito는 사용자 로그인을 처리합니다."

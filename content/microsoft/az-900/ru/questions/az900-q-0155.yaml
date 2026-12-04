@@ -1,0 +1,16 @@
+id: az900-q-0155
+exam: az-900
+lang: ru
+scenario: "Компания хочет применять Azure Policy и Azure Monitor к физическим серверам в своих филиалах."
+question: "Какая служба делает это возможным?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Azure Data Box" }
+explanation:
+  correct: "Azure Arc проецирует серверы за пределами Azure внутрь Azure для управления ими."
+  wrong:
+    a: "Переносит серверы в Azure."
+    c: "Рабочие столы."
+    d: "Передача данных."

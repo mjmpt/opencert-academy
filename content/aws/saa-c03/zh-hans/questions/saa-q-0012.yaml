@@ -1,0 +1,16 @@
+id: saa-q-0012
+exam: saa-c03
+lang: zh-hans
+scenario: "一家公司希望防止任何人意外将其账户中的任何 S3 存储桶设为公开。"
+question: "应该启用什么？"
+options:
+  - { id: a, text: "S3 传输加速" }
+  - { id: b, text: "S3 智能分层" }
+  - { id: c, text: "跨区域复制" }
+  - { id: d, text: "账户级别的 S3 阻止公共访问（Block Public Access）" }
+explanation:
+  correct: "账户级别的阻止公共访问设置会覆盖可能授予公共访问权限的存储桶策略和 ACL。"
+  wrong:
+    a: "这用于加快传输速度。"
+    b: "这用于优化存储成本。"
+    c: "这用于复制数据。"

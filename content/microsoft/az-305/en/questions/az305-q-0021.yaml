@@ -1,0 +1,31 @@
+id: az305-q-0021
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global app stores product catalog JSON documents and needs single-digit millisecond reads in several regions."
+question: "Which data store fits?"
+options:
+  - { id: a, text: "Azure Cosmos DB with multiple regions" }
+  - { id: b, text: "Azure SQL Database single region" }
+  - { id: c, text: "Azure Files" }
+  - { id: d, text: "Queue Storage" }
+answer: [a]
+explanation:
+  correct: "Cosmos DB is a globally distributed NoSQL database with low-latency reads and writes in any region you add."
+  wrong:
+    b: "Not built for multi-region low-latency document reads."
+    c: "File shares."
+    d: "Messaging."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/introduction
+    title: "Azure Cosmos DB overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["cosmos db"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

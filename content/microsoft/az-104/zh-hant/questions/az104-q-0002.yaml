@@ -1,0 +1,16 @@
+id: az104-q-0002
+exam: az-104
+lang: zh-hant
+scenario: "每位部門屬性為「Warehouse」的員工，都必須自動加入某個群組；當部門變更時，則必須自動移出該群組。"
+question: "應該設定什麼？"
+options:
+  - { id: a, text: "每週更新一次的指派安全性群組" }
+  - { id: b, text: "由擁有者管理成員的 Microsoft 365 群組" }
+  - { id: c, text: "以部門屬性為基礎、具有動態成員資格的安全性群組" }
+  - { id: d, text: "系統管理單位" }
+explanation:
+  correct: "動態成員資格規則會根據屬性自動新增與移除使用者，而這需要 Microsoft Entra ID P1。"
+  wrong:
+    a: "需要手動作業，而且容易出錯。"
+    b: "仍然需要手動作業。"
+    d: "用於管理範圍，而不是管理成員資格。"

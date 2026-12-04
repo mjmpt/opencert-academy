@@ -1,0 +1,31 @@
+id: pca-q-0056
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor asks whether Google Cloud's SOC 2 report makes the customer's application compliant."
+question: "What is the correct answer?"
+options:
+  - { id: a, text: "Yes, completely" }
+  - { id: b, text: "No, provider reports are irrelevant" }
+  - { id: c, text: "Only for SaaS products" }
+  - { id: d, text: "No; it covers the provider's controls, and the customer must show its own configuration and process controls" }
+answer: [d]
+explanation:
+  correct: "Under shared responsibility, provider reports cover infrastructure; customers evidence their own controls."
+  wrong:
+    a: "Customer controls are not covered."
+    b: "They cover inherited controls."
+    c: "Not the point."
+sources:
+  - url: https://cloud.google.com/security/compliance
+    title: "Google Cloud compliance resource center"
+    checked: 2026-11-24
+    expect: ["compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

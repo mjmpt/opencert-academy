@@ -1,0 +1,16 @@
+id: cissp-q-0058
+exam: isc2-cissp
+lang: es
+scenario: "Un ataque de inyección SQL se dirige a un formulario web."
+question: "¿En qué capa del modelo OSI opera?"
+options:
+  - { id: a, text: "Capa 2" }
+  - { id: b, text: "Capa 3" }
+  - { id: c, text: "Capa 7" }
+  - { id: d, text: "Capa 4" }
+explanation:
+  correct: "Los ataques de inyección se dirigen a la capa de aplicación."
+  wrong:
+    a: "Los ataques de enlace de datos incluyen la suplantación ARP."
+    b: "Los ataques de red incluyen la suplantación de IP."
+    d: "Los ataques de transporte incluyen las inundaciones SYN."

@@ -1,0 +1,16 @@
+id: cissp-q-0167
+exam: isc2-cissp
+lang: zh-hans
+scenario: "在调查过程中，分析人员必须从一台怀疑在内存中驻留恶意软件的运行中服务器上提取证据。"
+question: "应当首先收集什么？"
+options:
+  - { id: a, text: "关机后的硬盘镜像" }
+  - { id: b, text: "日志的打印件" }
+  - { id: c, text: "内存内容，并遵循易失性顺序" }
+  - { id: d, text: "上个月的备份磁带" }
+explanation:
+  correct: "证据应按照从最易失到最不易失的顺序收集，因此内存应当排在硬盘之前。"
+  wrong:
+    a: "关机时内存中的数据会丢失。"
+    b: "这一项的优先级较低。"
+    d: "这是最不易失的证据。"

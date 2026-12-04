@@ -1,0 +1,31 @@
+id: cbr-q-0004
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Each time a phishing alert fires, an analyst checks the sender reputation, searches mailboxes for the same message, deletes copies and opens a ticket. It takes 25 minutes per alert."
+question: "Which technology would automate these steps?"
+options:
+  - { id: a, text: "SOAR" }
+  - { id: b, text: "Log management" }
+  - { id: c, text: "Packet capture" }
+  - { id: d, text: "Host-based firewall" }
+answer: [a]
+explanation:
+  correct: "SOAR platforms run playbooks that enrich alerts and take actions such as deleting emails and opening tickets."
+  wrong:
+    b: "It stores and searches logs; it does not run response workflows."
+    c: "It records traffic; it does not automate tasks."
+    d: "It filters traffic on one host."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "Security orchestration, automation and response (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["orchestration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

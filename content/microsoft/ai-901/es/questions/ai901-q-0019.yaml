@@ -1,0 +1,16 @@
+id: ai901-q-0019
+exam: ai-901
+lang: es
+scenario: "Un asistente debe consultar el estado de la reparación en el sistema de la tienda antes de responder a los clientes."
+question: "¿Qué debe crear el desarrollador en Foundry?"
+options:
+  - { id: a, text: "Un prompt agent en Foundry Agent Service con una herramienta que llama a la API de estado de reparaciones" }
+  - { id: b, text: "Una implementación de chat con un mensaje del sistema más largo" }
+  - { id: c, text: "Un modelo de embeddings" }
+  - { id: d, text: "Una implementación batch" }
+explanation:
+  correct: "Los agentes usan herramientas como funciones personalizadas, OpenAPI o MCP para actuar y obtener datos."
+  wrong:
+    b: "El texto por sí solo no consulta el sistema."
+    c: "Los embeddings no llaman a API."
+    d: "Batch es para trabajos sin conexión."

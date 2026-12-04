@@ -1,0 +1,16 @@
+id: cissp-q-0052
+exam: isc2-cissp
+lang: zh-hans
+scenario: "设计团队必须决定，在火警响起时，服务器机房的门是保持锁定还是打开，而此时人员可能被困在里面。"
+question: "哪一项具有优先权？"
+options:
+  - { id: a, text: "资产保护" }
+  - { id: b, text: "成本" }
+  - { id: c, text: "审计发现的问题" }
+  - { id: d, text: "生命安全" }
+explanation:
+  correct: "在设施设计中，人身安全始终是首要优先事项。"
+  wrong:
+    a: "资产保护不能优先于人的生命。"
+    b: "成本不能优先于人的生命。"
+    c: "审计发现的问题不能优先于人的生命。"

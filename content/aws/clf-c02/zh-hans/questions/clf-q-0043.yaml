@@ -1,0 +1,16 @@
+id: clf-q-0043
+exam: clf-c02
+lang: zh-hans
+scenario: "一个数据科学团队希望使用一项托管服务，基于公司数据构建、训练和部署自己的机器学习模型。"
+question: "应该使用哪项服务？"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "Amazon SageMaker AI" }
+  - { id: c, text: "Amazon Quick" }
+  - { id: d, text: "AWS Glue" }
+explanation:
+  correct: "SageMaker AI 是一项完全托管的服务，用于构建、训练和部署自定义机器学习模型。"
+  wrong:
+    a: "Comprehend 是现成的自然语言处理服务，而不是用于构建自定义模型的平台。"
+    c: "Amazon Quick 用于商业智能仪表板和分析。"
+    d: "Glue 用于准备和编目数据。"

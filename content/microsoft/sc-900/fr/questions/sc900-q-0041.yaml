@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: fr
+scenario: "Un analyste conformité veut voir quels fichiers étiquetés ont été copiés sur des clés USB la semaine dernière."
+question: "Quel outil l'affiche ?"
+options:
+  - { id: a, text: "L'explorateur de contenu" }
+  - { id: b, text: "L'explorateur d'activité" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Les journaux d'Azure Firewall" }
+explanation:
+  correct: "L'explorateur d'activité affiche les actions effectuées sur le contenu étiqueté et sensible, comme les copies vers des supports amovibles."
+  wrong:
+    a: "Il indique où sont stockés les éléments sensibles et étiquetés."
+    c: "Ce sont les documents de Microsoft."
+    d: "Ce sont des flux réseau."

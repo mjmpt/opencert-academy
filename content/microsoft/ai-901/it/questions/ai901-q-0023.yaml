@@ -1,0 +1,16 @@
+id: ai901-q-0023
+exam: ai-901
+lang: it
+scenario: "Una linea telefonica deve consentire ai chiamanti di porre domande ad alta voce e di ascoltare risposte vocali naturali, con il modello che comprende direttamente l'audio."
+question: "Quale soluzione è la più adatta?"
+options:
+  - { id: a, text: "Un modello multimodale distribuito che accetta input audio e restituisce output audio" }
+  - { id: b, text: "Estrazione delle frasi chiave" }
+  - { id: c, text: "Un modello di generazione di immagini" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "I modelli multimodali con supporto audio possono ricevere prompt parlati e rispondere con la voce, per conversazioni naturali."
+  wrong:
+    b: "Funziona solo con il testo."
+    c: "Produce immagini."
+    d: "Legge il testo dalle immagini."

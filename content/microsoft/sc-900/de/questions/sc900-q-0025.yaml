@@ -1,0 +1,16 @@
+id: sc900-q-0025
+exam: sc-900
+lang: de
+scenario: "Eine Organisation möchte sehen, wie ihre Azure-Ressourcen im Vergleich zu ISO 27001-Kontrollen abschneiden."
+question: "Wo in Defender for Cloud kann dies verfolgt werden?"
+options:
+  - { id: a, text: "Im Service Trust Portal" }
+  - { id: b, text: "Im Dashboard für gesetzliche Compliance mit zugewiesenem ISO 27001-Standard" }
+  - { id: c, text: "Nur in Microsoft Sentinel-Arbeitsmappen" }
+  - { id: d, text: "In Zugriffsüberprüfungen" }
+explanation:
+  correct: "Das Zuweisen von Sicherheitsstandards in Defender for Cloud zeigt den Status Kontrolle für Kontrolle im Dashboard für gesetzliche Compliance."
+  wrong:
+    a: "Enthält Microsofts eigene Berichte."
+    c: "Nicht die Ansicht der Sicherheitslage gegen einen Standard."
+    d: "Identitätsgovernance."

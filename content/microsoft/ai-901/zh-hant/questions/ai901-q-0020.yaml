@@ -1,0 +1,16 @@
+id: ai901-q-0020
+exam: ai-901
+lang: zh-hant
+scenario: "代理程式必須根據一組保固 PDF 文件回答問題。"
+question: "哪一項內建工具適合？"
+options:
+  - { id: a, text: "僅限程式碼解譯器" }
+  - { id: b, text: "文字轉語音" }
+  - { id: c, text: "影像生成" }
+  - { id: d, text: "對已上傳文件進行檔案搜尋" }
+explanation:
+  correct: "檔案搜尋可讓代理程式從已上傳的文件中擷取相關段落，作為回答的依據。"
+  wrong:
+    a: "程式碼解譯器用於執行程式碼，而非搜尋文件。"
+    b: "文字轉語音會產生音訊。"
+    c: "影像生成會建立圖片。"

@@ -1,0 +1,31 @@
+id: netp-q-0088
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An attacker on an access port sends frames with two 802.1Q tags to reach a VLAN they are not in."
+question: "Which defense prevents this?"
+options:
+  - { id: a, text: "Enable DTP auto negotiation" }
+  - { id: b, text: "Use an unused native VLAN, tag it, and set access ports statically" }
+  - { id: c, text: "Enable jumbo frames" }
+  - { id: d, text: "Increase the MAC table size" }
+answer: [b]
+explanation:
+  correct: "Double tagging abuses the native VLAN; changing and tagging it and disabling trunk negotiation blocks VLAN hopping."
+  wrong:
+    a: "Makes switch spoofing easier."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/spoofing
+    title: "Spoofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["spoofing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

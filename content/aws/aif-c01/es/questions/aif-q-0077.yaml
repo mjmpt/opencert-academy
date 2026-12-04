@@ -1,0 +1,16 @@
+id: aif-q-0077
+exam: aif-c01
+lang: es
+scenario: "Un asistente RAG a veces añade cifras de dosis que no aparecen en los documentos recuperados. El equipo quiere bloquear las respuestas que no estén respaldadas por los pasajes fuente."
+question: "¿Qué control aborda esto de forma más directa?"
+options:
+  - { id: a, text: "Escaneo del bucket de S3 con Amazon Macie" }
+  - { id: b, text: "Una temperatura más alta" }
+  - { id: c, text: "Comprobaciones de AWS Trusted Advisor" }
+  - { id: d, text: "Comprobación de fundamentación contextual en Amazon Bedrock Guardrails con un umbral de fundamentación" }
+explanation:
+  correct: "Las comprobaciones de fundamentación contextual puntúan si una respuesta está fundamentada en la fuente y es relevante para la consulta, y bloquean las respuestas por debajo de los umbrales configurados."
+  wrong:
+    a: "Macie encuentra datos sensibles, no respuestas sin respaldo."
+    b: "Eso aumentaría la variación y el riesgo."
+    c: "Trusted Advisor comprueba las buenas prácticas de la cuenta."

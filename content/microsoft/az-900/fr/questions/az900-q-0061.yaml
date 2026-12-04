@@ -1,0 +1,16 @@
+id: az900-q-0061
+exam: az-900
+lang: fr
+scenario: "Un analyste de sécurité doit trouver toutes les connexions échouées à un groupe de serveurs au cours des dernières 24 heures, regroupées par compte. Les données sont déjà collectées dans un espace de travail Azure Monitor Logs."
+question: "Quel outil l'analyste doit-il utiliser pour rédiger cette requête ?"
+options:
+  - { id: a, text: "Log Analytics, avec une requête Kusto Query Language (KQL)" }
+  - { id: b, text: "La calculatrice de prix Azure" }
+  - { id: c, text: "Azure Service Health" }
+  - { id: d, text: "Azure Storage Explorer" }
+explanation:
+  correct: "Log Analytics est l'outil du portail Azure permettant d'éditer et d'exécuter des requêtes de journal par rapport aux données d'Azure Monitor Logs. Les requêtes sont rédigées en KQL."
+  wrong:
+    b: "La calculatrice de prix estime les coûts, elle ne peut pas interroger les journaux."
+    c: "Service Health affiche les incidents Azure, et non vos propres événements de connexion."
+    d: "Storage Explorer permet de parcourir les comptes de stockage, il n'exécute pas de requêtes de journal."

@@ -1,0 +1,16 @@
+id: sc900-q-0037
+exam: sc-900
+lang: it
+scenario: "Un consiglio di amministrazione vede un punteggio di conformità del 78% in Compliance Manager."
+question: "Che cosa significa il punteggio?"
+options:
+  - { id: a, text: "L'organizzazione è certificata conforme alla normativa" }
+  - { id: b, text: "Misura l'avanzamento nel completamento delle azioni di miglioramento" }
+  - { id: c, text: "Il 78% degli utenti ha completato la formazione" }
+  - { id: d, text: "Il 78% dei dispositivi è in buono stato" }
+explanation:
+  correct: "Il punteggio di conformità riflette l'avanzamento delle azioni di miglioramento, ponderato per tipo; non garantisce la conformità legale."
+  wrong:
+    a: "Il punteggio non è una certificazione."
+    c: "Non è ciò che misura."
+    d: "Sarebbe una metrica dei dispositivi."

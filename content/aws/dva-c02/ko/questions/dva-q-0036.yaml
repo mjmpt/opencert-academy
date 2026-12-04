@@ -1,0 +1,16 @@
+id: dva-q-0036
+exam: dva-c02
+lang: ko
+scenario: "공개 웹사이트에 Application Load Balancer용 TLS 인증서가 필요하며, 자동으로 갱신되어야 합니다."
+question: "어떤 서비스가 이를 제공합니까?"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Certificate Manager" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+explanation:
+  correct: "ACM은 로드 밸런서나 CloudFront 같은 통합 서비스를 위해 공개 TLS 인증서를 발급하고 자동으로 갱신합니다."
+  wrong:
+    a: "TLS 인증서가 아니라 암호화 키를 관리합니다."
+    c: "비밀 값을 저장하며, 공개 인증서를 발급하지 않습니다."
+    d: "ID 서비스입니다."

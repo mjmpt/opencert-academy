@@ -1,0 +1,16 @@
+id: saa-q-0043
+exam: saa-c03
+lang: fr
+scenario: "Une table DynamoDB ne reçoit presque aucun trafic la majeure partie de l'année, mais subit d'énormes pics imprévisibles pendant les semaines d'examen."
+question: "Quel mode de capacité est le plus rentable et le plus simple ?"
+options:
+  - { id: a, text: "Capacité provisionnée dimensionnée pour le pic" }
+  - { id: b, text: "Capacité à la demande (On-demand)" }
+  - { id: c, text: "Capacité provisionnée dimensionnée pour la charge moyenne" }
+  - { id: d, text: "Passer à RDS" }
+explanation:
+  correct: "La capacité à la demande facture par requête et absorbe les pics imprévisibles sans planification de capacité."
+  wrong:
+    a: "Fait payer la capacité de pointe toute l'année."
+    c: "Limite le débit lors des pics."
+    d: "Ne répond pas au schéma de charge et modifie le modèle de données."

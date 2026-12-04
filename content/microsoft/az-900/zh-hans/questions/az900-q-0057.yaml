@@ -1,0 +1,16 @@
+id: az900-q-0057
+exam: az-900
+lang: zh-hans
+scenario: "某管理员在客户现场的一台借用计算机上，无法在其上安装任何软件。她需要立即运行几个 Azure CLI 命令来重新启动服务。"
+question: "运行这些命令的最快方法是什么？"
+options:
+  - { id: a, text: "浏览器中的 Azure Cloud Shell" }
+  - { id: b, text: "在借用的计算机上安装 Azure CLI" }
+  - { id: c, text: "创建 ARM 模板并等待下一个部署窗口" }
+  - { id: d, text: "打开 Azure Advisor" }
+explanation:
+  correct: "Azure Cloud Shell 是一个基于浏览器的 Shell，已经过身份验证，并预安装了 Bash 或 PowerShell 以及 Azure CLI 和 Azure PowerShell。本地计算机上未安装任何内容。"
+  wrong:
+    b: "场景称她无法在该计算机上安装软件。"
+    c: "模板部署资源。这不是运行一次性命令的快速方法。"
+    d: "Advisor 显示建议。它不运行命令。"

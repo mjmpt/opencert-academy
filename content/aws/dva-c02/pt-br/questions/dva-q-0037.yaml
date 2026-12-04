@@ -1,0 +1,16 @@
+id: dva-q-0037
+exam: dva-c02
+lang: pt-br
+scenario: "Uma política de segurança exige que a chave do KMS que protege os dados da aplicação troque o seu material de chave todos os anos, sem mudanças no código."
+question: "O que o desenvolvedor deve fazer?"
+options:
+  - { id: a, text: "Criar uma nova chave todo ano e recriptografar tudo manualmente" }
+  - { id: b, text: "Trocar o alias da chave todo ano" }
+  - { id: c, text: "Desativar a chave todo ano" }
+  - { id: d, text: "Ativar a rotação automática de chaves na chave gerenciada pelo cliente" }
+explanation:
+  correct: "A rotação automática cria novo material de chave em um cronograma, enquanto o ID da chave permanece o mesmo, e o material antigo continua disponível para descriptografia."
+  wrong:
+    a: "Funciona, mas é trabalho desnecessário."
+    b: "Trocar o alias sozinho não rotaciona o material da chave."
+    c: "Quebra a descriptografia."

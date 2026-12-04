@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: es
+scenario: "Varios usuarios hicieron clic en un enlace de un correo de phishing que pasó por Microsoft 365. El analista debe encontrar a todos los destinatarios y eliminar el mensaje de los buzones."
+question: "¿Qué herramienta debe usar el analista en Defender for Office 365?"
+options:
+  - { id: a, text: "Live response de Defender for Endpoint" }
+  - { id: b, text: "Purview Insider Risk Management" }
+  - { id: c, text: "Threat Explorer (o detecciones en tiempo real) con una acción de remediación de eliminación temporal (soft delete)" }
+  - { id: d, text: "Un libro de trabajo de Sentinel" }
+explanation:
+  correct: "Threat Explorer encuentra mensajes por remitente, URL o asunto, y puede ejecutar acciones de remediación como la eliminación temporal en todos los buzones."
+  wrong:
+    a: "Actúa sobre dispositivos, no sobre buzones."
+    b: "Es para casos de riesgo interno."
+    d: "Solo visualiza datos."

@@ -1,0 +1,16 @@
+id: ai901-q-0001
+exam: ai-901
+lang: it
+scenario: "Un modello di approvazione dei prestiti approva i richiedenti di un distretto postale molto meno spesso dei richiedenti simili di altre zone."
+question: "Quale principio dell'AI responsabile è più a rischio?"
+options:
+  - { id: a, text: "Trasparenza" }
+  - { id: b, text: "Equità" }
+  - { id: c, text: "Inclusività" }
+  - { id: d, text: "Affidabilità e sicurezza" }
+explanation:
+  correct: "Equità significa trattare in modo simile persone simili e non svantaggiare gruppi senza una ragione."
+  wrong:
+    a: "La trasparenza riguarda la comprensione del sistema; il problema sono esiti disuguali."
+    c: "L'inclusività riguarda l'accesso per persone di ogni capacità e provenienza."
+    d: "Il modello funziona come è stato costruito; l'esito è disuguale."

@@ -1,0 +1,16 @@
+id: az900-q-0143
+exam: az-900
+lang: fr
+scenario: "Une équipe financière souhaite recevoir un e-mail lorsqu'un abonnement atteint 80 % de sa limite de dépenses mensuelles."
+question: "Que doivent-ils configurer ?"
+options:
+  - { id: a, text: "Un verrou de ressource" }
+  - { id: b, text: "Une balise" }
+  - { id: c, text: "Un budget avec un seuil d'alerte dans Cost Management" }
+  - { id: d, text: "Azure Arc" }
+explanation:
+  correct: "Les budgets dans Cost Management déclenchent des alertes aux seuils que vous définissez."
+  wrong:
+    a: "Empêche la suppression."
+    b: "Étiquette les ressources."
+    d: "Gestion hybride."

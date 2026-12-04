@@ -1,0 +1,16 @@
+id: ai901-q-0010
+exam: ai-901
+lang: id
+scenario: "Sebuah hotel ingin mengetahui apakah ulasan online bersifat positif, negatif, atau campuran."
+question: "Teknik analisis teks manakah yang sesuai?"
+options:
+  - { id: a, text: "Deteksi entitas" }
+  - { id: b, text: "Ekstraksi frasa kunci" }
+  - { id: c, text: "Analisis sentimen" }
+  - { id: d, text: "Deteksi bahasa" }
+explanation:
+  correct: "Analisis sentimen mengklasifikasikan teks sebagai positif, negatif, netral, atau campuran."
+  wrong:
+    a: "Menemukan nama, tempat, dan tanggal."
+    b: "Menemukan topik utama."
+    d: "Mengidentifikasi bahasa."

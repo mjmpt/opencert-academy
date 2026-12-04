@@ -1,0 +1,16 @@
+id: dva-q-0064
+exam: dva-c02
+lang: es
+scenario: "Un servicio de ECS detrás de un Application Load Balancer necesita releases que puedan revertirse en segundos."
+question: "¿Qué enfoque de despliegue encaja mejor?"
+options:
+  - { id: a, text: "Actualización rolling en el sitio, sin tareas adicionales" }
+  - { id: b, text: "Blue/green de CodeDeploy con dos target groups" }
+  - { id: c, text: "Todo a la vez en EC2" }
+  - { id: d, text: "Reemplazo manual de tareas" }
+explanation:
+  correct: "El blue/green de ECS mantiene el conjunto original de tareas detrás de su target group, así que la reversión es solo un cambio de tráfico."
+  wrong:
+    a: "La reversión requiere otra actualización rolling."
+    c: "No es una estrategia de ECS y provoca tiempo de inactividad."
+    d: "Es lento y propenso a errores."

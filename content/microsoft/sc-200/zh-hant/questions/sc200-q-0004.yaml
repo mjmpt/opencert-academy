@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: zh-hant
+scenario: "分析師必須能夠在裝置上執行即時回應工作階段，但裝置頁面中並未顯示該選項。"
+question: "必須開啟哪一項功能？"
+options:
+  - { id: a, text: "竄改防護" }
+  - { id: b, text: "ASR 規則" }
+  - { id: c, text: "Sentinel 劇本" }
+  - { id: d, text: "Defender for Endpoint 進階功能中的即時回應" }
+explanation:
+  correct: "即時回應是在 Settings > Endpoints > Advanced features 中啟用；未簽署指令碼執行則是另一項獨立設定。"
+  wrong:
+    a: "僅保護設定不被修改，不會啟用即時回應。"
+    b: "與此無關。"
+    c: "劇本在 Sentinel 中執行，而非直接於裝置上。"

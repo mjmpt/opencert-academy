@@ -1,0 +1,16 @@
+id: aif-q-0029
+exam: aif-c01
+lang: pt-br
+scenario: "Um modelo de contratação classifica mulheres abaixo em vagas de engenharia. Os dados de treino eram dez anos de decisões de contratação passadas."
+question: "Qual é a causa mais provável?"
+options:
+  - { id: a, text: "A temperatura do modelo está alta demais" }
+  - { id: b, text: "Os dados de treino refletem um viés histórico" }
+  - { id: c, text: "O modelo usa poucos tokens" }
+  - { id: d, text: "O endpoint não é serverless" }
+explanation:
+  correct: "Os modelos aprendem os padrões dos dados. Decisões históricas enviesadas produzem previsões enviesadas, a menos que os dados e os resultados sejam verificados e corrigidos."
+  wrong:
+    a: "A temperatura se aplica à geração, não a esse modelo de ordenação."
+    c: "Tokens dizem respeito a modelos de linguagem."
+    d: "O tipo de hospedagem não causa viés."

@@ -1,0 +1,31 @@
+id: cc-q-0034
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team must choose between a device that alerts on suspicious traffic and one that sits inline and can block it."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "An IPS sits inline and can block; an IDS detects and alerts" }
+  - { id: b, text: "An IDS sits inline and blocks; an IPS only alerts" }
+  - { id: c, text: "Both only alert" }
+  - { id: d, text: "Both must be installed on every laptop" }
+answer: [a]
+explanation:
+  correct: "An intrusion detection system monitors and alerts. An intrusion prevention system is placed in the traffic path and can stop malicious traffic."
+  wrong:
+    b: "This reverses the roles."
+    c: "An IPS can block."
+    d: "They are usually network devices; host versions exist but are not required everywhere."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+    title: "Intrusion detection system (NIST CSRC glossary)"
+    checked: 2026-11-22
+    expect: ["intrusion detection system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

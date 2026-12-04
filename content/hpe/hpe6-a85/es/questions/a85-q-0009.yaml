@@ -1,0 +1,16 @@
+id: a85-q-0009
+exam: hpe6-a85
+lang: es
+scenario: "Un switch obtiene dirección IP y resuelve DNS, pero no conecta con la nube por un error de certificado."
+question: "¿Qué hay que comprobar?"
+options:
+  - { id: a, text: "El presupuesto PoE" }
+  - { id: b, text: "La hora del equipo y el acceso a NTP" }
+  - { id: c, text: "La raíz de spanning tree" }
+  - { id: d, text: "La seguridad del SSID" }
+explanation:
+  correct: "La validación de certificados TLS falla cuando el reloj del equipo es incorrecto."
+  wrong:
+    a: "No afecta a los certificados."
+    c: "No tiene relación."
+    d: "Los switches no la usan."

@@ -1,0 +1,16 @@
+id: sc200-q-0061
+exam: sc-200
+lang: ko
+scenario: "한 헌터가 Sentinel 헌팅 세션을 시작하면서 가설, 쿼리 및 발견 사항을 한곳에서 추적하고자 합니다."
+question: "어떤 기능이 도움이 됩니까?"
+options:
+  - { id: a, text: "Sentinel 헌팅 환경의 헌트(Hunts)" }
+  - { id: b, text: "분석 규칙 템플릿" }
+  - { id: c, text: "데이터 커넥터" }
+  - { id: d, text: "플레이북" }
+explanation:
+  correct: "헌트(Hunts) 환경을 통해 분석가는 가설이 포함된 헌트를 생성하고 쿼리와 북마크를 연결하며 발견 사항을 기록할 수 있습니다."
+  wrong:
+    b: "헌트 추적이 아니라 탐지 규칙입니다."
+    c: "데이터를 수집하는 기능입니다."
+    d: "작업을 실행하는 기능입니다."

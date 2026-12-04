@@ -1,0 +1,31 @@
+id: sp8-q-0103
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile app needs to read a user's calendar from another service without ever learning the user's password."
+question: "Which standard fits?"
+options:
+  - { id: a, text: "LDAP" }
+  - { id: b, text: "SAML 2.0" }
+  - { id: c, text: "OAuth 2.0" }
+  - { id: d, text: "RADIUS" }
+answer: [c]
+explanation:
+  correct: "OAuth 2.0 lets an application get a limited access token on the user's behalf."
+  wrong:
+    a: "LDAP queries directories."
+    b: "SAML gives web SSO assertions, not delegated API access."
+    d: "RADIUS handles network access AAA."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6749
+    title: "RFC 6749, The OAuth 2.0 Authorization Framework (IETF)"
+    checked: 2026-11-25
+    expect: ["OAuth 2.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

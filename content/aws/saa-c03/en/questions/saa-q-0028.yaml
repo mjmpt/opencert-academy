@@ -1,0 +1,31 @@
+id: saa-q-0028
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Traffic to a portal jumps every weekday at exactly 7 a.m., and new instances need several minutes to be ready."
+question: "Which approach avoids slow responses at 7 a.m.?"
+options:
+  - { id: a, text: "Target tracking only" }
+  - { id: b, text: "Scheduled or predictive scaling to add capacity before 7 a.m." }
+  - { id: c, text: "Use smaller instances" }
+  - { id: d, text: "Disable health checks" }
+answer: [b]
+explanation:
+  correct: "Scheduled scaling (or predictive scaling, which learns daily patterns) adds capacity ahead of a known peak."
+  wrong:
+    a: "It reacts after load rises, so new capacity arrives late."
+    c: "Smaller instances do not help readiness."
+    d: "That hides failures."
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling?"
+    checked: 2026-11-22
+    expect: ["auto scaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0168
+exam: isc2-cissp
+lang: es
+scenario: "El SIEM muestra que un usuario descarga a las 03:00 diez veces su volumen habitual de archivos desde un país nuevo."
+question: "¿Qué capacidad encaja mejor para detectar este patrón?"
+options:
+  - { id: a, text: "Una regla estática del cortafuegos" }
+  - { id: b, text: "Análisis del comportamiento de usuarios y entidades (UEBA)" }
+  - { id: c, text: "Un monitor de integridad de archivos" }
+  - { id: d, text: "Duplicación de puertos (port mirroring)" }
+explanation:
+  correct: "UEBA construye líneas base de la actividad normal y marca desviaciones como una hora, un volumen o una ubicación inusuales."
+  wrong:
+    a: "No puede juzgar el comportamiento normal."
+    c: "Detecta cambios, no patrones de acceso."
+    d: "Recoge tráfico, pero no lo analiza."

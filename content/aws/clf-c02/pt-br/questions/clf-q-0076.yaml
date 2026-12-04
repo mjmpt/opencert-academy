@@ -1,0 +1,16 @@
+id: clf-q-0076
+exam: clf-c02
+lang: pt-br
+scenario: "Uma instância EC2 usa instance store para um cache e um volume EBS para o seu banco de dados. A instância é parada para manutenção e depois iniciada novamente."
+question: "O que acontece com os dados?"
+options:
+  - { id: a, text: "Os dois mantêm seus dados" }
+  - { id: b, text: "Os dois perdem seus dados" }
+  - { id: c, text: "Os dados do EBS permanecem; os dados do instance store são perdidos" }
+  - { id: d, text: "Os dados do instance store são copiados automaticamente para o S3" }
+explanation:
+  correct: "O instance store é armazenamento temporário no host. Os volumes EBS mantêm seus dados quando a instância para."
+  wrong:
+    a: "Os dados do instance store são perdidos quando a instância para."
+    b: "Os volumes EBS persistem independentemente da instância."
+    d: "Nenhuma cópia automática acontece."

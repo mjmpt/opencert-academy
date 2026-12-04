@@ -1,0 +1,16 @@
+id: az900-q-0160
+exam: az-900
+lang: ru
+scenario: "Команда хочет получать персонализированные рекомендации по надежности, безопасности, производительности, стоимости и операционной эффективности."
+question: "Какая служба предоставляет это?"
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Advisor дает рекомендации в пяти категориях."
+  wrong:
+    a: "Проблемы с платформой."
+    b: "Правила."
+    d: "Управление данными."

@@ -1,0 +1,16 @@
+id: aif-q-0043
+exam: aif-c01
+lang: es
+scenario: "Un banco debe explicar cada decisión de crédito al regulador y procesar 2 millones de solicitudes al año con datos tabulares, con resultados que sean los mismos para la misma entrada."
+question: "¿Qué enfoque encaja mejor?"
+options:
+  - { id: a, text: "Pedir a un modelo fundacional grande que valore el riesgo de crédito" }
+  - { id: b, text: "Un modelo de ML tradicional entrenado con datos de solicitudes etiquetados, con atribuciones de características" }
+  - { id: c, text: "Un modelo de agrupamiento no supervisado" }
+  - { id: d, text: "Un servicio de texto a voz" }
+explanation:
+  correct: "Las necesidades regulatorias y de explicabilidad, los datos estructurados y el alto volumen apuntan a un modelo supervisado de ML tradicional que da puntuaciones estables y explicables."
+  wrong:
+    a: "La salida de un FM puede variar entre ejecuciones, es difícil de explicar y cuesta más por decisión con este volumen."
+    c: "El agrupamiento no predice un resultado etiquetado como el impago."
+    d: "Amazon Polly convierte texto en voz; no puntúa solicitudes."

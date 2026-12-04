@@ -1,0 +1,16 @@
+id: az900-q-0025
+exam: az-900
+lang: it
+scenario: "Le VM in una rete virtuale devono raggiungere un database Azure SQL. La sicurezza richiede che il traffico non utilizzi mai un indirizzo IP pubblico e che l'accesso pubblico al database possa essere disattivato."
+question: "Cosa dovrebbe aggiungere il team?"
+options:
+  - { id: a, text: "Un private endpoint per il database nella rete virtuale" }
+  - { id: b, text: "Un indirizzo IP pubblico su ciascuna VM" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Una seconda rete virtuale con peering" }
+explanation:
+  correct: "Un private endpoint assegna al database un indirizzo IP privato all'interno della VNet tramite Azure Private Link. Il traffico rimane sulla rete Microsoft e l'accesso pubblico può essere disabilitato."
+  wrong:
+    b: Gli indirizzi IP pubblici sulle VM aggiungerebbero esposizione a Internet, l'opposto del requisito.
+    c: Azure DNS ospita zone DNS; non crea un percorso privato verso il database.
+    d: Il peering collega due reti virtuali. Non assegna un indirizzo privato a un database PaaS.

@@ -1,0 +1,16 @@
+id: cissp-q-0142
+exam: isc2-cissp
+lang: de
+scenario: "Eine Organisation übernimmt eine Kontroll-Baseline, entfernt jedoch Kontrollen, die auf ihre reine Cloud-Umgebung nicht zutreffen, und fügt zwei Kontrollen für ihre Branche hinzu."
+question: "Wie heißt dieser Prozess?"
+options:
+  - { id: a, text: "Tailoring" }
+  - { id: b, text: "Nur Scoping" }
+  - { id: c, text: "Tokenisierung" }
+  - { id: d, text: "Akkreditierung" }
+explanation:
+  correct: "Tailoring passt eine Baseline an die Organisation an: Nicht Zutreffendes wird ausgeklammert (Scoping), Parameter werden festgelegt und kompensierende oder zusätzliche Kontrollen ergänzt."
+  wrong:
+    b: "Scoping entfernt nur, Tailoring passt zusätzlich an und ergänzt."
+    c: "Eine Methode zum Datenschutz."
+    d: "Ein formeller Freigabeschritt."

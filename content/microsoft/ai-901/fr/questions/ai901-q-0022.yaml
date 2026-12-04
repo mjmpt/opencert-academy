@@ -1,0 +1,16 @@
+id: ai901-q-0022
+exam: ai-901
+lang: fr
+scenario: "Les analystes doivent voir les tendances de sentiment des e-mails clients, sans les noms, numéros de téléphone ni numéros de compte."
+question: "Quelle fonction Azure Language doit s'exécuter en premier ?"
+options:
+  - { id: a, text: "Détection de la langue" }
+  - { id: b, text: "Extraction des expressions clés" }
+  - { id: c, text: "Détection de données personnelles avec caviardage" }
+  - { id: d, text: "Synthèse" }
+explanation:
+  correct: "La détection de données personnelles trouve et caviarde les informations personnelles avant que le texte ne soit partagé."
+  wrong:
+    a: "Ne supprime aucune donnée."
+    b: "Ne caviarde pas."
+    d: "Peut encore contenir des données personnelles."

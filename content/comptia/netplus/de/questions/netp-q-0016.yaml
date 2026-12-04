@@ -1,0 +1,16 @@
+id: netp-q-0016
+exam: netplus
+lang: de
+scenario: "Mailserver tauschen untereinander E-Mails über das Internet aus."
+question: "Welches Protokoll und welchen Standardport verwenden sie?"
+options:
+  - { id: a, text: "IMAP auf 143" }
+  - { id: b, text: "POP3 auf 110" }
+  - { id: c, text: "SMTP auf 25" }
+  - { id: d, text: "HTTP auf 80" }
+explanation:
+  correct: "SMTP auf TCP 25 überträgt E-Mails zwischen Servern; die Einlieferung von Clients verwendet Port 587."
+  wrong:
+    a: "Postfachzugriff für Clients."
+    b: "Herunterladen für Clients."
+    d: "Web."

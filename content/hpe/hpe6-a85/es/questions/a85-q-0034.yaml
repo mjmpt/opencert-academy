@@ -1,0 +1,16 @@
+id: a85-q-0034
+exam: hpe6-a85
+lang: es
+scenario: "Tras una optimización, el equipo compara resultados medidos en semana de exámenes con una línea base tomada en semanas normales de clase."
+question: "¿Qué falla en esta comparación?"
+options:
+  - { id: a, text: "Nada, cualquier periodo sirve" }
+  - { id: b, text: "La semana de exámenes siempre tiene más tráfico" }
+  - { id: c, text: "Las líneas base no se pueden comparar" }
+  - { id: d, text: "Las condiciones son distintas, así que los resultados no son comparables; hay que medir en periodos similares" }
+explanation:
+  correct: "Las comparaciones necesitan las mismas métricas, herramientas y condiciones parecidas a las de la línea base."
+  wrong:
+    a: "Las condiciones difieren."
+    b: "No necesariamente, pero las condiciones difieren."
+    c: "Existen para eso."

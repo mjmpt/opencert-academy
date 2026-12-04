@@ -1,0 +1,16 @@
+id: az305-q-0030
+exam: az-305
+lang: ja
+scenario: "データサイエンスチームは、解約予測モデルを学習させるために、data lake のデータに対して Spark ノートブックを使いたいと考えています。"
+question: "どの機能が適していますか？"
+options:
+  - { id: a, text: "Logic Apps" }
+  - { id: b, text: "Azure Databricks や Fabric ノートブックなどの Spark ベースの分析サービス" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Spark ノートブックは、lake のデータに対して、大規模なデータ準備と機械学習を実行します。"
+  wrong:
+    a: "統合のワークフローです。"
+    c: "DNS のルーティングです。"
+    d: "管理者向けのアクセスです。"

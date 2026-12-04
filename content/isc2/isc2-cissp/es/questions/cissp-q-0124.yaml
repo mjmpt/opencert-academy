@@ -1,0 +1,16 @@
+id: cissp-q-0124
+exam: isc2-cissp
+lang: es
+scenario: "Cualquier llamante de la API puede cambiar el ID del cliente en la URL y leer los pedidos de otro cliente."
+question: "¿Qué debilidad es esta?"
+options:
+  - { id: a, text: "Cross-site scripting" }
+  - { id: b, text: "Desbordamiento de búfer" }
+  - { id: c, text: "Autorización rota a nivel de objeto" }
+  - { id: d, text: "Configuración TLS débil" }
+explanation:
+  correct: "Las API deben comprobar que quien llama puede acceder a cada objeto solicitado (OWASP API Security Top 10)."
+  wrong:
+    a: "Inyección de script en el navegador."
+    b: "Corrupción de memoria."
+    d: "Es un problema de transporte."

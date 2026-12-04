@@ -1,0 +1,16 @@
+id: aplus-q-0085
+exam: aplus
+lang: de
+scenario: "Fünf neue Laptops mit Windows 11 Home können der Unternehmensdomäne nicht beitreten."
+question: "Wie lautet die Lösung?"
+options:
+  - { id: a, text: "Mehr Arbeitsspeicher installieren" }
+  - { id: b, text: "Wi-Fi 6 aktivieren" }
+  - { id: c, text: "Auf Windows 11 Pro upgraden" }
+  - { id: d, text: "Ein lokales Konto verwenden" }
+explanation:
+  correct: "Der Domänenbeitritt erfordert Pro, Enterprise oder Education."
+  wrong:
+    a: "Steht in keinem Zusammenhang."
+    b: "Steht in keinem Zusammenhang."
+    d: "Ermöglicht keinen Domänenbeitritt."

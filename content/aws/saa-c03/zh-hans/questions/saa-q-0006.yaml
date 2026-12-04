@@ -1,0 +1,16 @@
+id: saa-q-0006
+exam: saa-c03
+lang: zh-hans
+scenario: "部署在 Application Load Balancer 后的一个电子商务网站在促销期间遭到 SQL 注入尝试和恶意机器人的攻击。"
+question: "应该添加哪项服务？"
+options:
+  - { id: a, text: "Amazon GuardDuty" }
+  - { id: b, text: "为每个攻击者 IP 配置拒绝规则的网络 ACL" }
+  - { id: c, text: "在 ALB 上启用带有托管规则组和基于速率的规则的 AWS WAF" }
+  - { id: d, text: "仅使用 AWS Shield Standard" }
+explanation:
+  correct: "AWS WAF 检查 HTTP 请求；托管规则可拦截 SQL 注入，基于速率的规则可限制机器人。"
+  wrong:
+    a: "GuardDuty 用于检测威胁，而不会过滤 Web 请求。"
+    b: "对于不断变化的机器人难以管理，且无法检查 SQL 注入。"
+    d: "Shield Standard 应对网络层 DDoS，而非应用层注入。"

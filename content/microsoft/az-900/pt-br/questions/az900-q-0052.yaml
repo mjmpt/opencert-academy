@@ -1,0 +1,24 @@
+id: az900-q-0052
+exam: az-900
+lang: pt-br
+scenario: >
+  Um arquiteto de segurança explica o desenho da empresa para a equipe nova. "Se um
+  atacante passar pelo firewall, os grupos de segurança de rede ainda limitam o
+  tráfego entre sub-redes. Se ele chegar a uma VM, ela está atualizada e tem
+  proteção de endpoint. Se chegar ao banco de dados, os dados estão criptografados."
+question: >
+  Qual abordagem o arquiteto está descrevendo?
+options:
+  - { id: a, text: "Defesa em profundidade" }
+  - { id: b, text: "O modelo de responsabilidade compartilhada" }
+  - { id: c, text: "O modelo baseado em consumo" }
+  - { id: d, text: "Logon único" }
+explanation:
+  correct: >
+    A defesa em profundidade usa várias camadas de proteção, como perímetro, rede,
+    computação, aplicação e dados, para que, se uma camada for violada, a próxima
+    ainda proteja os dados.
+  wrong:
+    b: "O modelo de responsabilidade compartilhada divide tarefas entre a Microsoft e o cliente. Não é um desenho de segurança em camadas."
+    c: "O modelo baseado em consumo trata de pagar pelo que você usa."
+    d: "O logon único é um recurso de identidade, não um desenho em camadas."

@@ -1,0 +1,16 @@
+id: dva-q-0029
+exam: dva-c02
+lang: ko
+scenario: "계정 A에 있는 Lambda 함수가 계정 B의 DynamoDB 테이블에 쓰기 작업을 수행해야 합니다."
+question: "이러한 접근 권한을 부여하는 표준 방법은 무엇입니까?"
+options:
+  - { id: a, text: "계정 B의 IAM 사용자 키를 공유합니다" }
+  - { id: b, text: "계정 B에 역할을 만들고 계정 A 함수의 역할을 신뢰하게 한 뒤, 함수가 sts:AssumeRole을 호출하게 합니다" }
+  - { id: c, text: "계정 A를 루트로 테이블의 리소스 정책에 추가합니다" }
+  - { id: d, text: "테이블을 계정 A로 복사합니다" }
+explanation:
+  correct: "계정 B의 교차 계정 역할에 호출자를 위한 신뢰 정책과 테이블을 위한 권한 정책을 두면, AssumeRole을 통해 임시 자격 증명을 얻습니다."
+  wrong:
+    a: "계정 사이에 공유되는 장기 키입니다."
+    c: "필요한 것보다 많이 허용하며, 표준 역할 패턴이 아닙니다."
+    d: "요구 사항을 충족하지 못합니다."

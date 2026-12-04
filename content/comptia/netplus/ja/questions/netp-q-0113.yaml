@@ -1,0 +1,16 @@
+id: netp-q-0113
+exam: netplus
+lang: ja
+scenario: "技術者は、デバイスが隣接機器へアドバタイズする情報を使用して、あるデバイスがどのスイッチのどのポートに接続されているかを知る必要があります。"
+question: "役立つプロトコルはどれですか。"
+options:
+  - { id: a, text: "LLDP" }
+  - { id: b, text: "NTP" }
+  - { id: c, text: "SMTP" }
+  - { id: d, text: "TFTP" }
+explanation:
+  correct: "LLDP を使用すると、デバイスは直接接続された隣接機器に自身の名前とポートをアドバタイズできます。"
+  wrong:
+    b: "時刻同期に使用します。"
+    c: "電子メールに使用します。"
+    d: "ファイル転送に使用します。"

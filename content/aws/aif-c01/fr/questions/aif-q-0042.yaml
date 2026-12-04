@@ -1,0 +1,16 @@
+id: aif-q-0042
+exam: aif-c01
+lang: fr
+scenario: "Une équipe financière souhaite \"utiliser l'IA\" pour calculer les intérêts de retard exacts dus sur chaque facture, définis par une formule fixe dans le contrat."
+question: "Quelle est la meilleure approche ?"
+options:
+  - { id: a, text: "Entraîner un modèle de régression sur les factures passées" }
+  - { id: b, text: "Utiliser un modèle de fondation pour calculer le montant" }
+  - { id: c, text: "Implémenter la formule sous forme de règle dans le code, sans ML" }
+  - { id: d, text: "Regrouper d'abord les factures par montant (clustering)" }
+explanation:
+  correct: "Lorsqu'un résultat précis et exact est requis et que la règle est connue, un calcul déterministe est l'outil approprié ; le ML ajoute des coûts et des erreurs sans avantage."
+  wrong:
+    a: "Un modèle fournit une prédiction, qui peut différer du montant contractuel exact."
+    b: "Les modèles de fondation sont non déterministes et peuvent commettre des erreurs arithmétiques ; la formule est connue."
+    d: "Le clustering ne calcule pas de montant exact."

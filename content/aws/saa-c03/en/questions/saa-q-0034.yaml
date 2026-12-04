@@ -1,0 +1,31 @@
+id: saa-q-0034
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A head office sends several terabytes to AWS daily and needs consistent bandwidth and latency. Encryption in transit is also required."
+question: "Which design fits?"
+options:
+  - { id: a, text: "AWS Direct Connect with a Site-to-Site VPN over it" }
+  - { id: b, text: "Site-to-Site VPN over the internet only" }
+  - { id: c, text: "VPC peering" }
+  - { id: d, text: "CloudFront" }
+answer: [a]
+explanation:
+  correct: "Direct Connect gives a dedicated, consistent link; running IPsec VPN over it adds encryption."
+  wrong:
+    b: "Performance varies with internet conditions."
+    c: "Peering connects VPCs, not on-premises sites."
+    d: "CloudFront delivers content to users."
+sources:
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+    title: "What is AWS Direct Connect?"
+    checked: 2026-11-22
+    expect: ["direct connect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

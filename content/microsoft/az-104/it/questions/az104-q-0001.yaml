@@ -1,0 +1,16 @@
+id: az104-q-0001
+exam: az-104
+lang: it
+scenario: "Un amministratore prova ad assegnare una licenza Microsoft 365 a un nuovo utente e riceve un errore."
+question: "Quale proprietà dell'utente deve essere impostata prima di poter assegnare una licenza?"
+options:
+  - { id: a, text: "Qualifica professionale (Job title)" }
+  - { id: b, text: "Località di utilizzo (Usage location)" }
+  - { id: c, text: "Responsabile (Manager)" }
+  - { id: d, text: "Reparto (Department)" }
+explanation:
+  correct: "La località di utilizzo è obbligatoria perché la disponibilità delle licenze dipende dal paese."
+  wrong:
+    a: "Non è richiesta per l'assegnazione delle licenze."
+    c: "Non è richiesta per l'assegnazione delle licenze."
+    d: "Non è richiesta per l'assegnazione delle licenze."

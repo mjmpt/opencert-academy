@@ -1,0 +1,19 @@
+id: az900-q-0020
+exam: az-900
+lang: fr
+scenario: >
+  Les utilisateurs d'une application de réservation de voyages signalent des erreurs un lundi matin. L'équipe des opérations souhaite savoir rapidement si un incident Azure affecte les services et les régions utilisés par ses propres abonnements.
+question: >
+  Où l'équipe doit-elle regarder en premier ?
+options:
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Le calculateur de prix Azure" }
+  - { id: d, text: "La conformité Azure Policy" }
+explanation:
+  correct: >
+    Azure Service Health offre une vue personnalisée des incidents de service, de la maintenance planifiée et des avis de santé pour les services et les régions que vous utilisez, et peut envoyer des alertes.
+  wrong:
+    b: Advisor fournit des recommandations de bonnes pratiques, et non le statut des incidents en direct.
+    c: Le calculateur de prix estime les coûts. Il ne contient aucune information sur la santé des services.
+    d: La conformité des stratégies montre quelles ressources enfreignent vos règles, et non les pannes d'Azure.

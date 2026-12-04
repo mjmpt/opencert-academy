@@ -1,0 +1,16 @@
+id: ccna-q-0058
+exam: ccna-v2
+lang: ja
+scenario: "コントローラは NETCONF を使ってスイッチと通信し、IT のサービスツールとは REST API を使って通信しています。"
+question: "これらはどのインターフェイスですか。"
+options:
+  - { id: a, text: "両方ともノースバウンド" }
+  - { id: b, text: "両方ともサウスバウンド" }
+  - { id: c, text: "NETCONF はサウスバウンド、REST API はノースバウンド" }
+  - { id: d, text: "NETCONF はノースバウンド、REST API はサウスバウンド" }
+explanation:
+  correct: "サウスバウンドの API はコントローラを機器に接続し、ノースバウンドの API はアプリケーションをコントローラに接続します。"
+  wrong:
+    a: "機器に面したものはサウスバウンドです。"
+    b: "アプリケーションに面したものはノースバウンドです。"
+    d: "向きが逆です。"

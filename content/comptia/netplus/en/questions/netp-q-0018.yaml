@@ -1,0 +1,31 @@
+id: netp-q-0018
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring server must receive alerts sent by switches when an interface goes down."
+question: "Which port must be open on the monitoring server?"
+options:
+  - { id: a, text: "UDP 162 for SNMP traps" }
+  - { id: b, text: "UDP 161" }
+  - { id: c, text: "TCP 445" }
+  - { id: d, text: "UDP 123" }
+answer: [a]
+explanation:
+  correct: "SNMP managers receive traps on UDP 162; agents answer queries on UDP 161."
+  wrong:
+    b: "Agents listen on 161 for queries."
+    c: "SMB."
+    d: "NTP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, SNMP architecture"
+    checked: 2026-11-24
+    expect: ["snmp"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: aplus-q-0041
+exam: aplus
+lang: ja
+scenario: "サーバーが 1 ビットのメモリエラーを検出して訂正できる必要があります。"
+question: "どのメモリ機能が必要ですか。"
+options:
+  - { id: a, text: "XMP プロファイル" }
+  - { id: b, text: "ECC" }
+  - { id: c, text: "SODIMM" }
+  - { id: d, text: "デュアルチャネル" }
+explanation:
+  correct: "ECC (Error-Correcting Code) メモリは 1 ビットエラーを訂正します。"
+  wrong:
+    a: "オーバークロック用の機能です。"
+    c: "ノート PC 用のフォームファクタです。"
+    d: "帯域幅を向上させるものであり、エラー訂正機能ではありません。"

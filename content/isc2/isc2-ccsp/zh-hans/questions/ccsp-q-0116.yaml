@@ -1,0 +1,16 @@
+id: ccsp-q-0116
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一个面向公众的 Web 应用持续面临注入攻击和跨站脚本攻击尝试。"
+question: "哪种补充控制措施能在 HTTP 层过滤这些攻击？"
+options:
+  - { id: a, text: "仅网络层防火墙" }
+  - { id: b, text: "Web 应用防火墙（WAF）" }
+  - { id: c, text: "VPN 集中器" }
+  - { id: d, text: "文件完整性监控器" }
+explanation:
+  correct: "WAF 检查 HTTP 请求并拦截常见的攻击模式；它是安全编码的补充，不能替代安全编码。"
+  wrong:
+    a: "不检查 HTTP 内容。"
+    c: "用于远程访问。"
+    d: "用于检测文件变更。"

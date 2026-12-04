@@ -1,0 +1,16 @@
+id: cdl-q-0007
+exam: gcp-cdl
+lang: es
+scenario: "Una empresa quiere guardar registros de clics sin procesar, imágenes y archivos CSV en sus formatos originales, a gran escala, para explorarlos en el futuro y para ML."
+question: "¿Qué tipo de almacén encaja?"
+options:
+  - { id: a, text: "Un lago de datos" }
+  - { id: b, text: "Una base de datos transaccional" }
+  - { id: c, text: "Una hoja de cálculo" }
+  - { id: d, text: "Una caché" }
+explanation:
+  correct: "Un lago de datos guarda datos sin procesar de cualquier tipo en su formato original, a escala, para analizarlos después."
+  wrong:
+    b: "Las bases de datos transaccionales manejan registros operativos actuales, no archivos sin procesar a escala."
+    c: "Las hojas de cálculo no admiten datos de esta escala ni de estos tipos."
+    d: "Una caché guarda copias temporales para acelerar las lecturas."

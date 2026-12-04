@@ -1,0 +1,31 @@
+id: ccsp-q-0137
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Vulnerability scans of cloud workloads run once a year. New instances appear every day."
+question: "What should the SOC change?"
+options:
+  - { id: a, text: "Continuous or frequent scanning that includes new assets as they are created" }
+  - { id: b, text: "Scan less often to save money" }
+  - { id: c, text: "Scan only on-premises systems" }
+  - { id: d, text: "Rely on the provider to scan customer VMs" }
+answer: [a]
+explanation:
+  correct: "Dynamic environments need continuous asset discovery and vulnerability assessment."
+  wrong:
+    b: "Increases exposure."
+    c: "Misses cloud assets."
+    d: "Guest OS scanning is the customer's job in IaaS."
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

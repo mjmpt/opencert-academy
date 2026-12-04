@@ -1,0 +1,16 @@
+id: ccsp-q-0140
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen erhält eine eDiscovery-Anfrage für Dokumente, die in mehreren SaaS-Anwendungen gespeichert sind."
+question: "Was hätte das Unternehmen im Voraus sicherstellen müssen?"
+options:
+  - { id: a, text: "Dass die Anwendungen und Verträge Suche, Sicherung (Legal Hold) und Export von Daten samt Metadaten unterstützen" }
+  - { id: b, text: "Dass alles nach 30 Tagen gelöscht wird" }
+  - { id: c, text: "Dass nur Papierkopien aufbewahrt werden" }
+  - { id: d, text: "Dass der Anbieter rechtliche Anfragen allein bearbeitet" }
+explanation:
+  correct: "eDiscovery in der Cloud hängt von Werkzeugen und Vertragsbedingungen ab, die es dem Kunden ermöglichen, Daten zu finden, zu sichern und zu exportieren."
+  wrong:
+    b: "Kann gegen gesetzliche Aufbewahrungspflichten verstoßen."
+    c: "Unpraktikabel."
+    d: "Der Kunde bleibt die verantwortliche Partei."

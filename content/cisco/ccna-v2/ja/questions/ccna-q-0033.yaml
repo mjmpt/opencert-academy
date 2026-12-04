@@ -1,0 +1,16 @@
+id: ccna-q-0033
+exam: ccna-v2
+lang: ja
+scenario: "共有の Ethernet セグメント上で、本社のルータが、支店のルータに DR の役割を奪われてはなりません。"
+question: "支店のルータのセグメント側のインターフェイスに、何を設定すべきですか。"
+options:
+  - { id: a, text: "ip ospf priority 255" }
+  - { id: b, text: "ip ospf priority 0" }
+  - { id: c, text: "ip ospf network broadcast" }
+  - { id: d, text: "router-id 0.0.0.0" }
+explanation:
+  correct: "プライオリティ 0 にすると、そのルータは DR にも BDR にもなれなくなります。"
+  wrong:
+    a: "それは、DR として優先されるようにします。"
+    c: "ブロードキャストはすでに既定で、DR を選出します。"
+    d: "これは、DR の選出に影響を与える有効な方法ではありません。"

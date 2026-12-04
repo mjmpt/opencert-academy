@@ -1,0 +1,16 @@
+id: aif-q-0027
+exam: aif-c01
+lang: zh-hant
+scenario: "一家新聞社希望有一套自動化指標，能將機器翻譯與參考譯文進行比較。"
+question: "哪一個指標是為翻譯而設計的？"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "召回率" }
+  - { id: d, text: "延遲" }
+explanation:
+  correct: "BLEU 將輸出中的 n-gram 與參考譯文比較，是標準的翻譯指標。"
+  wrong:
+    b: "ROUGE 主要用於摘要。"
+    c: "召回率是分類指標。"
+    d: "延遲衡量的是速度。"

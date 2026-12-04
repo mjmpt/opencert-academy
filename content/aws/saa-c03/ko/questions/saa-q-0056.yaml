@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: ko
+scenario: "한 팀은 EC2 인스턴스를 관리하지 않고 ECS에서 컨테이너를 실행하려 합니다."
+question: "어떤 시작 유형이 적합합니까?"
+options:
+  - { id: a, text: "EC2 시작 유형" }
+  - { id: b, text: "전용 호스트(Dedicated Hosts)" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "Fargate는 서버를 프로비저닝하지 않고 컨테이너를 실행합니다."
+  wrong:
+    a: "인스턴스를 직접 관리해야 합니다."
+    b: "물리적 서버입니다."
+    c: "다른 서비스입니다."

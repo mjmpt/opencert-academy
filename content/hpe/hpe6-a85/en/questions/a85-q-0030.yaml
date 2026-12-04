@@ -1,0 +1,31 @@
+id: a85-q-0030
+exam: hpe6-a85
+exam_version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+objective_ids: [a85-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dense lecture hall shows high channel utilization with six SSIDs and 80 MHz channels on 5 GHz."
+question: "Which change helps most?"
+options:
+  - { id: a, text: "Reduce the number of SSIDs and use narrower channels" }
+  - { id: b, text: "Add more SSIDs for each department" }
+  - { id: c, text: "Raise transmit power to maximum" }
+  - { id: d, text: "Disable 5 GHz" }
+answer: [a]
+explanation:
+  correct: "Fewer SSIDs reduce beacon overhead and narrower channels allow more non-overlapping channels in dense areas."
+  wrong:
+    b: "Increases overhead."
+    c: "Increases co-channel interference."
+    d: "Removes the best band for capacity."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11"
+    checked: 2026-11-22
+    expect: ["Wireless LAN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

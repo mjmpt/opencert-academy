@@ -1,0 +1,16 @@
+id: az900-q-0130
+exam: az-900
+lang: de
+scenario: "Eine Shopping-App moechte, dass Kunden sich ueber E-Mail oder ein Social-Media-Konto auf einer gebrandeten Seite registrieren."
+question: "Welche Funktion ist hierfuer geeignet?"
+options:
+  - { id: a, text: "Externe Identitaeten fuer Kunden (Entra External ID)" }
+  - { id: b, text: "Entra Domain Services" }
+  - { id: c, text: "Azure RBAC" }
+  - { id: d, text: "Verwaltungsgruppen" }
+explanation:
+  correct: "External ID fuer Kunden ermoeglicht kundenorientierte Registrierung und Anmeldung."
+  wrong:
+    b: "Fuer herkoemmliche Domanenfunktionen."
+    c: "Ressourcenzugriff."
+    d: "Abonnementorganisation."

@@ -1,0 +1,31 @@
+id: aplus-q-0012
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician needs to share a phone's data with a laptop at a desk while keeping the phone charged."
+question: "Which method fits best?"
+options:
+  - { id: a, text: "Bluetooth tethering" }
+  - { id: b, text: "Wi-Fi hotspot" }
+  - { id: c, text: "USB tethering" }
+  - { id: d, text: "NFC" }
+answer: [c]
+explanation:
+  correct: "USB tethering shares data over the cable and charges the phone."
+  wrong:
+    a: "Slow and does not charge."
+    b: "Drains the battery."
+    d: "Not for internet sharing."
+sources:
+  - url: https://support.google.com/android/answer/9059108
+    title: "Share a mobile connection by hotspot or tethering on Android (Google)"
+    checked: 2026-11-24
+    expect: ["hotspot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

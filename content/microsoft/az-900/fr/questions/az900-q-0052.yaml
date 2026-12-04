@@ -1,0 +1,19 @@
+id: az900-q-0052
+exam: az-900
+lang: fr
+scenario: >
+  Un architecte de sécurité explique la conception de l'entreprise aux nouveaux employés. « Si un attaquant franchit notre pare-feu, les groupes de sécurité réseau limitent toujours le trafic entre les sous-réseaux. S'il atteint une machine virtuelle, celle-ci est corrigée et exécute une protection des points de terminaison. S'il atteint la base de données, les données sont chiffrées. »
+question: >
+  Quelle approche l'architecte décrit-il ?
+options:
+  - { id: a, text: "La défense en profondeur (Defense in depth)" }
+  - { id: b, text: "Le modèle de responsabilité partagée" }
+  - { id: c, text: "Le modèle basé sur la consommation" }
+  - { id: d, text: "L'authentification unique (Single sign-on)" }
+explanation:
+  correct: >
+    La défense en profondeur utilise plusieurs couches de protection (périmètre, réseau, calcul, application et données), de sorte que si une couche est compromise, la suivante continue de protéger les données.
+  wrong:
+    b: Le modèle de responsabilité partagée répartit les tâches entre Microsoft et le client. Ce n'est pas une conception de sécurité multicouche.
+    c: Le modèle basé sur la consommation concerne le paiement à l'utilisation.
+    d: L'authentification unique est une fonctionnalité d'identité, et non une conception multicouche.

@@ -1,0 +1,31 @@
+id: pca-q-0064
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Steady baseline usage has been stable for six months; peaks vary."
+question: "How should the company reduce compute cost?"
+options:
+  - { id: a, text: "Commit to peak capacity" }
+  - { id: b, text: "Move all to Spot VMs" }
+  - { id: c, text: "Do nothing" }
+  - { id: d, text: "Buy committed use discounts for the baseline and keep peaks on demand" }
+answer: [d]
+explanation:
+  correct: "Commit to steady usage and keep variable usage flexible."
+  wrong:
+    a: "Pays for unused capacity."
+    b: "Not suitable for critical workloads."
+    c: "Misses savings."
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/committed-use-discounts-overview
+    title: "Committed use discounts overview"
+    checked: 2026-11-24
+    expect: ["committed use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

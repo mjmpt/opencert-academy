@@ -1,0 +1,16 @@
+id: cc-q-0095
+exam: isc2-cc
+lang: zh-hans
+scenario: "权限被分配给“应付账款文员”等岗位职能，随后将用户添加到对应的职能中。"
+question: "这属于哪种模型？"
+options:
+  - { id: a, text: "DAC" }
+  - { id: b, text: "RBAC" }
+  - { id: c, text: "MAC" }
+  - { id: d, text: "ABAC" }
+explanation:
+  correct: "RBAC（基于角色的访问控制）将权限分配给角色，再将用户关联到角色。"
+  wrong:
+    a: "DAC 基于资源所有者进行授权。"
+    c: "MAC 基于系统设定的安全标签进行授权。"
+    d: "ABAC 基于主体、客体和环境的属性进行授权。"

@@ -1,0 +1,16 @@
+id: cc-q-0075
+exam: isc2-cc
+lang: es
+scenario: "Un analista de GRC compara el estado actual de cada control requerido con el objetivo."
+question: "¿Cómo se llama esta actividad?"
+options:
+  - { id: a, text: "Evaluación de brechas" }
+  - { id: b, text: "Prueba de penetración" }
+  - { id: c, text: "Análisis de impacto en el negocio" }
+  - { id: d, text: "Gestión de cambios" }
+explanation:
+  correct: "Una evaluación de brechas muestra los controles que faltan, están parciales o están implementados."
+  wrong:
+    b: "Prueba la explotación."
+    c: "Trata sobre el impacto de una caída."
+    d: "Controla los cambios."

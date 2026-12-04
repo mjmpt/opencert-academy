@@ -1,0 +1,21 @@
+id: clf-q-0002
+exam: clf-c02
+lang: es
+scenario: >
+  Un CFO pregunta por qué AWS puede cobrar menos por hora de servidor de lo que la empresa
+  paga por operar sus propios servidores.
+question: >
+  ¿Qué ventaja de la computación en la nube lo explica?
+options:
+  - { id: a, text: "Aprovechar enormes economías de escala" }
+  - { id: b, text: "Aumentar la velocidad y la agilidad" }
+  - { id: c, text: "Cambiar gasto fijo por gasto variable" }
+  - { id: d, text: "Ser global en minutos" }
+explanation:
+  correct: >
+    AWS suma el uso de un número muy grande de clientes, así que alcanza economías de escala
+    y precios variables más bajos de lo que una empresa sola puede lograr.
+  wrong:
+    b: "La velocidad y la agilidad tratan de lo rápido que experimenta, no del precio unitario."
+    c: "El gasto variable cambia cuándo paga, no por qué el precio por hora es menor."
+    d: "El alcance global trata de ubicaciones, no de precio."

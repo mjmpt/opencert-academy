@@ -1,0 +1,16 @@
+id: cdl-q-0064
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa de meteorologia quer que os parceiros recebam previsões dentro dos próprios apps e paguem pelo uso."
+question: "O que a empresa deve expor?"
+options:
+  - { id: a, text: "Uma planilha compartilhada" }
+  - { id: b, text: "Credenciais diretas do banco de dados para cada parceiro" }
+  - { id: c, text: "Uma API pública com monetização" }
+  - { id: d, text: "Um e-mail noturno com arquivos" }
+explanation:
+  correct: "Uma API permite que o software do parceiro peça dados, e a monetização cobra os parceiros pelo uso."
+  wrong:
+    a: "Não é uma interface programática e medida."
+    b: "Inseguro e difícil de medir."
+    d: "Não é ao vivo nem baseado em uso."

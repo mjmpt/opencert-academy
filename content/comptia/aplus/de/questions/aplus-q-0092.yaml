@@ -1,0 +1,16 @@
+id: aplus-q-0092
+exam: aplus
+lang: de
+scenario: "Ein PC wird jeden Tag um 15:00 Uhr langsam, wenn ein altes Backup-Tool ausgeführt wird."
+question: "Welches Tool zeigt den geplanten Auftrag an und deaktiviert ihn?"
+options:
+  - { id: a, text: "Datenträgerverwaltung" }
+  - { id: b, text: "Aufgabenplanung (Task Scheduler)" }
+  - { id: c, text: "Geräte-Manager" }
+  - { id: d, text: "Zertifikatsverwaltung" }
+explanation:
+  correct: "Die Aufgabenplanung listet geplante Aufgaben auf und steuert sie."
+  wrong:
+    a: "Datenträger und Volumes."
+    c: "Hardware."
+    d: "Zertifikate."

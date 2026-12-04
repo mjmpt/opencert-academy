@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: fr
+scenario: "Une entreprise doit être certaine que 20 instances d'un type précis sont disponibles dans une zone de disponibilité pendant un événement de lancement de deux jours. Elle ne veut pas d'engagement d'un an."
+question: "Quelle option convient ?"
+options:
+  - { id: a, text: "Instances Spot" }
+  - { id: b, text: "Une instance réservée de trois ans" }
+  - { id: c, text: "Hôtes dédiés" }
+  - { id: d, text: "Réservations de capacité On-Demand" }
+explanation:
+  correct: "Les réservations de capacité On-Demand réservent de la capacité dans une zone de disponibilité précise pour la durée souhaitée, facturée au tarif On-Demand, et peuvent être annulées."
+  wrong:
+    a: "La capacité Spot peut être reprise."
+    b: "C'est un engagement long."
+    c: "Ils servent aux licences et à l'isolation, et non à une capacité de courte durée."

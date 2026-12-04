@@ -1,0 +1,16 @@
+id: netp-q-0057
+exam: netplus
+lang: de
+scenario: "Server in einem Raum überhitzen trotz laufender Klimaanlage, weil heiße Abluft wieder in die Vorderseite anderer Racks gesaugt wird."
+question: "Welches Design behebt dies?"
+options:
+  - { id: a, text: "Mehr Patchfelder" }
+  - { id: b, text: "Entfernen von Blindblenden" }
+  - { id: c, text: "Ausrichten aller Racks in zufällige Richtungen" }
+  - { id: d, text: "Warmgang- und Kaltgang-Anordnung mit Blindblenden" }
+explanation:
+  correct: "Warm- und Kaltgänge trennen Zuluft und Abluft, und Blindblenden verhindern die Rückströmung."
+  wrong:
+    a: "Ohne Zusammenhang."
+    b: "Verschlimmert die Rückströmung."
+    c: "Vermischt warme und kalte Luft."

@@ -1,0 +1,16 @@
+id: az104-q-0041
+exam: az-104
+lang: de
+scenario: "Webserver müssen Datenbankserver auf Port 1433 erreichen, und es kommen häufig neue Server hinzu. Das Team wünscht Regeln ohne IP-Adressen."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Dienstendpunkte" }
+  - { id: b, text: "Anwendungssicherheitsgruppen, auf die in NSG-Regeln verwiesen wird" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Ein öffentlicher Load Balancer" }
+explanation:
+  correct: "ASGs gruppieren NICs nach Rolle, sodass NSG-Regeln auf Rollen statt auf IP-Adressen verweisen können."
+  wrong:
+    a: "Für PaaS-Zugriff."
+    c: "Namensauflösung."
+    d: "Verteilt Datenverkehr."

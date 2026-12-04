@@ -1,0 +1,31 @@
+id: ccna-q-0016
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two switches are connected with two links configured with channel-group 1 mode passive on both sides."
+question: "What is the result?"
+options:
+  - { id: a, text: "An LACP EtherChannel forms" }
+  - { id: b, text: "No EtherChannel forms" }
+  - { id: c, text: "A PAgP EtherChannel forms" }
+  - { id: d, text: "The links are err-disabled immediately" }
+answer: [b]
+explanation:
+  correct: "LACP passive only responds. With both sides passive, no negotiation starts and the channel does not form."
+  wrong:
+    a: "At least one side must be active."
+    c: "Passive is an LACP mode."
+    d: "They simply do not bundle."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation"
+    checked: 2026-11-22
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

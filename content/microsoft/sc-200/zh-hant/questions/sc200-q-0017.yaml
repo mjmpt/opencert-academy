@@ -1,0 +1,16 @@
+id: sc200-q-0017
+exam: sc-200
+lang: zh-hant
+scenario: "有 2,000 台工作站無法安裝代理程式，但公司已經使用群組原則，且安全性事件必須送達 Sentinel。"
+question: "團隊應該規劃哪項方案？"
+options:
+  - { id: a, text: "無論如何都在每台工作站上安裝 AMA" }
+  - { id: b, text: "使用 Syslog via AMA" }
+  - { id: c, text: "從筆記本查詢工作站" }
+  - { id: d, text: "透過 Windows Event Forwarding 將事件轉送至執行 AMA 的收集器伺服器" }
+explanation:
+  correct: "WEF 會透過訂閱將事件從多個用戶端轉送至收集器；收集器上的 AMA 再將轉送的事件傳送至 Sentinel。"
+  wrong:
+    a: "在此情境中不允許。"
+    b: "Windows 原生不支援傳送 syslog。"
+    c: "這不是收集方法。"

@@ -1,0 +1,31 @@
+id: az305-q-0054
+exam: az-305
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az305-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "400 TB of archive data must reach Azure Blob Storage, but the internet link is 500 Mbps and busy."
+question: "What should you recommend?"
+options:
+  - { id: a, text: "AzCopy over the internet" }
+  - { id: b, text: "Azure Data Box devices" }
+  - { id: c, text: "Azure File Sync" }
+  - { id: d, text: "Site-to-site VPN" }
+answer: [b]
+explanation:
+  correct: "Data Box ships encrypted devices for large offline transfers when the network is too slow."
+  wrong:
+    a: "Would take months."
+    c: "Syncs shares, not a bulk offline transfer."
+    d: "Same bandwidth limit."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/databox/data-box-overview
+    title: "What is Azure Data Box? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["data box"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

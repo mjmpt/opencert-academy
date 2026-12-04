@@ -1,0 +1,31 @@
+id: ccna-q-0076
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Windows user cannot reach servers by name. The technician needs to see the DNS servers, the default gateway and whether DHCP assigned the address."
+question: "Which command shows all of these?"
+options:
+  - { id: a, text: "ipconfig /all" }
+  - { id: b, text: "ipconfig /flushdns" }
+  - { id: c, text: "ping 127.0.0.1" }
+  - { id: d, text: "arp -d" }
+answer: [a]
+explanation:
+  correct: "ipconfig /all shows addresses, gateway, DNS servers, DHCP status and lease details for each adapter."
+  wrong:
+    b: "Clears the DNS cache only."
+    c: "Tests the local IP stack."
+    d: "Clears the ARP cache."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "Microsoft Learn, ipconfig"
+    checked: 2026-11-25
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

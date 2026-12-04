@@ -1,0 +1,16 @@
+id: cissp-q-0161
+exam: isc2-cissp
+lang: es
+scenario: "En un dominio Kerberos, un usuario se autenticó por la mañana y ahora abre un servidor de archivos sin escribir ninguna contraseña."
+question: "¿Qué presenta el cliente al servidor de archivos?"
+options:
+  - { id: a, text: "El hash de la contraseña del usuario" }
+  - { id: b, text: "El ticket de concesión de tickets (TGT)" }
+  - { id: c, text: "Un access-accept de RADIUS" }
+  - { id: d, text: "Un ticket de servicio emitido por el servicio de concesión de tickets" }
+explanation:
+  correct: "El cliente usa su TGT para pedir al TGS un ticket de servicio y, después, presenta ese ticket de servicio al servidor de archivos."
+  wrong:
+    a: "Nunca se envía a los servicios."
+    b: "Ese ticket va al TGS, no al servicio."
+    c: "Es otro protocolo."

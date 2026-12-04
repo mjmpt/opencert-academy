@@ -1,0 +1,31 @@
+id: sp8-q-0062
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An accounts payable clerk receives an email from the \"CEO\" asking for an urgent transfer to a new bank account."
+question: "Which awareness topic addresses this most directly?"
+options:
+  - { id: a, text: "Removable media and cables" }
+  - { id: b, text: "Business email compromise and payment verification procedures" }
+  - { id: c, text: "Clean desk" }
+  - { id: d, text: "Remote work Wi-Fi security" }
+answer: [b]
+explanation:
+  correct: "BEC training teaches staff to verify payment requests through a known channel before acting."
+  wrong:
+    a: "Not related to email payment fraud."
+    c: "That concerns physical documents."
+    d: "Not related to this fraud."
+sources:
+  - url: https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one
+    title: "Phishing Guidance: Stopping the Attack Cycle at Phase One (CISA)"
+    checked: 2026-11-22
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0082
+exam: az-900
+lang: zh-hans
+scenario: "一家公司将旧应用程序及其 Windows Server 虚拟机原封不动地迁移到 Azure，并继续自行修补操作系统。"
+question: "这是哪种服务类型？"
+options:
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "IaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "Serverless" }
+explanation:
+  correct: "IaaS 提供了最大的控制权：客户在虚拟基础设施上管理操作系统、运行时和应用程序。"
+  wrong:
+    a: "提供商将运行该应用程序。"
+    c: "提供商将管理操作系统。"
+    d: "无需管理虚拟机。"

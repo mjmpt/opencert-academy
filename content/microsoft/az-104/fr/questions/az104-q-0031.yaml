@@ -1,0 +1,16 @@
+id: az104-q-0031
+exam: az-104
+lang: fr
+scenario: "La politique de l'entreprise exige que les disques managés soient chiffrés avec des clés contrôlées par l'entreprise dans Key Vault."
+question: "Que faut-il configurer ?"
+options:
+  - { id: a, text: "Le chiffrement côté serveur avec des clés gérées par le client via un disk encryption set" }
+  - { id: b, text: "Des clés gérées par la plateforme uniquement" }
+  - { id: c, text: "Un NSG sur le sous-réseau" }
+  - { id: d, text: "Un verrou ReadOnly" }
+explanation:
+  correct: "Un disk encryption set relie des disques managés à une clé gérée par le client dans Key Vault."
+  wrong:
+    b: "Microsoft les contrôle."
+    c: "Filtrage réseau."
+    d: "Empêche les modifications."

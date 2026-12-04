@@ -1,0 +1,16 @@
+id: cissp-q-0106
+exam: isc2-cissp
+lang: es
+scenario: "Tras un desastre, las operaciones funcionaron en el sitio alternativo durante dos semanas. El sitio principal ya está reparado."
+question: "¿Qué sistemas deben volver PRIMERO?"
+options:
+  - { id: a, text: "Los sistemas más críticos" }
+  - { id: b, text: "Todos los sistemas a la vez" }
+  - { id: c, text: "Sistemas elegidos al azar" }
+  - { id: d, text: "Los sistemas menos críticos" }
+explanation:
+  correct: "Devolver primero los sistemas menos críticos prueba el sitio principal sin arriesgar las funciones críticas."
+  wrong:
+    a: "Se quedan en el sitio que funciona hasta que se demuestre que el principal es fiable."
+    b: "Es arriesgado."
+    c: "No."

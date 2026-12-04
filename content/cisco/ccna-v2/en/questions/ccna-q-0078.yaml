@@ -1,0 +1,31 @@
+id: ccna-q-0078
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "New laptops in a VLAN get no address, while existing ones keep working. show ip dhcp pool shows 254 total addresses and 254 leased."
+question: "What is the cause?"
+options:
+  - { id: a, text: "The relay agent is missing" }
+  - { id: b, text: "The pool is exhausted" }
+  - { id: c, text: "Option 82 is blocked" }
+  - { id: d, text: "The lease time is too long for renewals" }
+answer: [b]
+explanation:
+  correct: "With every address leased, new clients receive no offer. Shorter leases, a larger subnet or cleanup of stale bindings fix it."
+  wrong:
+    a: "Existing clients still renew, so the path works."
+    c: "Not indicated by the counters."
+    d: "Long leases do not stop renewals."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-25
+    expect: ["DHCPDISCOVER"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

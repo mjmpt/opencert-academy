@@ -1,0 +1,16 @@
+id: netp-q-0059
+exam: netplus
+lang: pt-br
+scenario: "Um engenheiro quer alterar a configuração de roteamento de um roteador de núcleo durante o horário comercial para corrigir um problema pequeno."
+question: "O que deve acontecer primeiro?"
+options:
+  - { id: a, text: "Abrir uma solicitação de mudança com plano de reversão e agendá-la em uma janela de manutenção" }
+  - { id: b, text: "Fazer a mudança e avisar a equipe depois" }
+  - { id: c, text: "Reiniciar o roteador para testar" }
+  - { id: d, text: "Apagar o backup antigo da configuração" }
+explanation:
+  correct: "O gerenciamento de mudanças exige planejamento, aprovação, uma janela e um plano de reversão."
+  wrong:
+    b: "Risco de mudança sem planejamento."
+    c: "Causa uma interrupção."
+    d: "Elimina o caminho de reversão."

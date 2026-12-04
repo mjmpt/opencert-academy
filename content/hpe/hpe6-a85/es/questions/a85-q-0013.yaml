@@ -1,0 +1,16 @@
+id: a85-q-0013
+exam: hpe6-a85
+lang: es
+scenario: "Para validar la redundancia tras el despliegue, ¿qué debe hacer el ingeniero?"
+question: "Elija la mejor prueba."
+options:
+  - { id: a, text: "Comprobar solo que ambos uplinks están en verde en el panel" }
+  - { id: b, text: "Desconectar un uplink en una ventana planificada y confirmar que el tráfico continúa" }
+  - { id: c, text: "Reiniciar todos los switches a la vez" }
+  - { id: d, text: "Preguntar a los usuarios si la red funciona" }
+explanation:
+  correct: "Las pruebas de conmutación planificadas demuestran que la redundancia funciona según el diseño."
+  wrong:
+    a: "No demuestra la conmutación."
+    c: "No prueba nada útil y provoca una caída."
+    d: "No es evidencia suficiente."

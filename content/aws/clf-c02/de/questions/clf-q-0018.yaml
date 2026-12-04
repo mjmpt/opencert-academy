@@ -1,0 +1,16 @@
+id: clf-q-0018
+exam: clf-c02
+lang: de
+scenario: "Eine Anwendung auf einer EC2-Instanz muss Objekte aus einem bestimmten S3-Bucket lesen. Ein Entwickler schlägt vor, einen Zugriffsschlüssel in der Konfigurationsdatei der Anwendung zu speichern."
+question: "Welcher Ansatz wird stattdessen empfohlen?"
+options:
+  - { id: a, text: "Den Zugriffsschlüssel des Root-Benutzers verwenden, geschützt durch MFA" }
+  - { id: b, text: "Einen IAM-Benutzer für die App erstellen und dessen Schlüssel per E-Mail an den Entwickler senden" }
+  - { id: c, text: "Eine IAM-Rolle mit Lesezugriff auf diesen Bucket an die Instanz anhängen" }
+  - { id: d, text: "Den Bucket öffentlich zugänglich machen, sodass keine Anmeldeinformationen erforderlich sind" }
+explanation:
+  correct: "Eine IAM-Rolle versorgt die Instanz mit temporären Anmeldeinformationen, die automatisch rotiert werden. Lesezugriff nur auf einen Bucket zu gewähren folgt dem Prinzip der geringsten Rechte."
+  wrong:
+    a: "Root-Zugriffsschlüssel sollten nicht existieren, und der Root-Benutzer hat weitaus mehr Rechte, als die App benötigt."
+    b: "Langfristige Schlüssel in Dateien können kompromittiert werden. Rollen sind der empfohlene Weg für Workloads."
+    d: "Ein öffentlicher Bucket legt die Daten für jedermann offen."

@@ -1,0 +1,16 @@
+id: az305-q-0050
+exam: az-305
+lang: pt-br
+scenario: "Doze instâncias da aplicação precisam de configurações compartilhadas e de feature flags que possam mudar sem reimplantação, e os segredos devem ficar no Key Vault."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Azure App Configuration com referências ao Key Vault" }
+  - { id: b, text: "appsettings.json em cada implantação" }
+  - { id: c, text: "Somente variáveis de ambiente" }
+  - { id: d, text: "Uma tabela em uma conta de armazenamento" }
+explanation:
+  correct: "O App Configuration centraliza configurações e feature flags, e pode referenciar segredos do Key Vault."
+  wrong:
+    b: "Qualquer mudança exige nova implantação."
+    c: "Não são compartilhadas nem gerenciadas de forma centralizada."
+    d: "Não oferece suporte a feature flags."

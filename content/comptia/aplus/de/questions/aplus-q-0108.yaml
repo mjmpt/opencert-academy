@@ -1,0 +1,16 @@
+id: aplus-q-0108
+exam: aplus
+lang: de
+scenario: "Ein Linux-Server verwendet ein Dateisystem, das bei vielen Distributionen als Standard üblich ist."
+question: "Um welches handelt es sich?"
+options:
+  - { id: a, text: "NTFS" }
+  - { id: b, text: "ext4" }
+  - { id: c, text: "APFS" }
+  - { id: d, text: "FAT32" }
+explanation:
+  correct: "ext4 ist ein häufiger Linux-Standard (auch XFS ist auf Servern verbreitet)."
+  wrong:
+    a: "Windows."
+    c: "macOS."
+    d: "Wechselmedien."

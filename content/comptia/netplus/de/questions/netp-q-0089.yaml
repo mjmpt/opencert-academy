@@ -1,0 +1,16 @@
+id: netp-q-0089
+exam: netplus
+lang: de
+scenario: "Eine Mitarbeiterin erhält einen Anruf von jemandem, der sich als IT-Support ausgibt und nach ihrem Passwort fragt."
+question: "Um welchen Angriff handelt es sich?"
+options:
+  - { id: a, text: "Phishing" }
+  - { id: b, text: "Shoulder Surfing" }
+  - { id: c, text: "Vishing" }
+  - { id: d, text: "Brute Force" }
+explanation:
+  correct: "Vishing ist Social Engineering über Sprachanrufe."
+  wrong:
+    a: "E-Mail-basiert."
+    b: "Beobachten beim Eintippen."
+    d: "Automatisiertes Erraten."

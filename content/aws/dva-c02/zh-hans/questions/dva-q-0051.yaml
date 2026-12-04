@@ -1,0 +1,16 @@
+id: dva-q-0051
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 REST API 具有 dev 和 prod 两个阶段。每个阶段都必须在不创建两套 API 定义的情况下调用对应的 Lambda 别名。"
+question: "开发人员应当使用什么？"
+options:
+  - { id: a, text: "两个独立的 API" }
+  - { id: b, text: "每个阶段一个使用计划" }
+  - { id: c, text: "映射模板" }
+  - { id: d, text: "在集成的函数 ARN 中使用阶段变量" }
+explanation:
+  correct: "阶段变量的作用类似于阶段的环境变量；ARN 中的 ${stageVariables.alias} 会按阶段选择对应的别名。"
+  wrong:
+    a: "可行，但会导致定义重复。"
+    b: "用于控制配额，而不是选择集成目标。"
+    c: "用于转换载荷，而不是选择目标函数。"

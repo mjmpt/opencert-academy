@@ -1,0 +1,16 @@
+id: az305-q-0052
+exam: az-305
+lang: zh-hans
+scenario: "没有人知道哪些本地服务器之间存在通信，而团队必须将它们分成迁移批次。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "使用依赖关系分析的 Azure Migrate 发现功能" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "本地 Network Watcher" }
+  - { id: d, text: "根据服务器名称猜测" }
+explanation:
+  correct: "Azure Migrate 可以发现服务器并绘制依赖关系图，使相关服务器能够一起迁移。"
+  wrong:
+    b: "它针对 Azure 资源工作。"
+    c: "Network Watcher 只在 Azure 中工作。"
+    d: "这种方法不可靠。"

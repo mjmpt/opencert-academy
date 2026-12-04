@@ -1,0 +1,16 @@
+id: ai901-q-0002
+exam: ai-901
+lang: id
+scenario: "Chatbot dewan kota memberi tahu penduduk pada awal setiap percakapan bahwa mereka sedang berbicara dengan AI dan menjelaskan data apa yang digunakannya."
+question: "Prinsip manakah yang didukung oleh hal ini?"
+options:
+  - { id: a, text: "Akuntabilitas" }
+  - { id: b, text: "Privasi dan keamanan" }
+  - { id: c, text: "Transparansi" }
+  - { id: d, text: "Keadilan" }
+explanation:
+  correct: "Transparansi berarti orang memahami bahwa AI digunakan, apa yang dilakukannya, dan batasannya."
+  wrong:
+    a: "Akuntabilitas berkaitan dengan pihak yang bertanggung jawab atas hasil."
+    b: "Perlindungan data terkait, tetapi memberi tahu pengguna tentang cara kerja sistem adalah transparansi."
+    d: "Keadilan menyangkut perlakuan yang setara."

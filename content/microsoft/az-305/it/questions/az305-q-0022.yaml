@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: it
+scenario: "Un container Cosmos DB con userId come chiave di partizione mostra partizioni calde, perché pochi utenti aziendali generano la maggior parte delle scritture."
+question: "Cosa dovrebbe consigliare?"
+options:
+  - { id: a, text: "Usare la coerenza forte" }
+  - { id: b, text: "Aggiungere solo altre regioni" }
+  - { id: c, text: "Passare a Queue Storage" }
+  - { id: d, text: "Scegliere una chiave di partizione con cardinalità più alta, ad esempio una chiave gerarchica o sintetica" }
+explanation:
+  correct: "La distribuzione uniforme richiede una chiave di partizione con molti valori distinti e accessi bilanciati."
+  wrong:
+    a: "Non distribuisce il carico."
+    b: "Non risolve la chiave calda."
+    c: "È un servizio diverso."

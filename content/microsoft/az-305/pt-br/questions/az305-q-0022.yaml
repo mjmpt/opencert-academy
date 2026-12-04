@@ -1,0 +1,16 @@
+id: az305-q-0022
+exam: az-305
+lang: pt-br
+scenario: "Um contêiner do Cosmos DB usa userId como chave de partição e apresenta partições quentes, porque poucos usuários corporativos geram a maior parte das gravações."
+question: "O que você deve recomendar?"
+options:
+  - { id: a, text: "Usar consistência forte" }
+  - { id: b, text: "Adicionar apenas mais regiões" }
+  - { id: c, text: "Trocar para o Queue Storage" }
+  - { id: d, text: "Escolher uma chave de partição com maior cardinalidade, como uma chave hierárquica ou sintética" }
+explanation:
+  correct: "A distribuição uniforme exige uma chave de partição com muitos valores distintos e acesso equilibrado."
+  wrong:
+    a: "Não distribui a carga."
+    b: "Não resolve a chave quente."
+    c: "É outro serviço."

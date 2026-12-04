@@ -1,0 +1,31 @@
+id: cysa-q-0014
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each analyst handles malware alerts differently: some isolate hosts, some only open tickets, and closure codes vary. The manager wants to automate the response."
+question: "What should be done first?"
+options:
+  - { id: a, text: "Buy a new SIEM" }
+  - { id: b, text: "Automate the steps the fastest analyst uses" }
+  - { id: c, text: "Agree and document a standard playbook with shared severity and closure codes" }
+  - { id: d, text: "Turn off low-severity alerts" }
+answer: [c]
+explanation:
+  correct: "Standardize, then automate. A documented playbook gives a consistent process that can be measured and then automated safely."
+  wrong:
+    a: "A new tool does not fix inconsistent work."
+    b: "That automates one person's habits, not an agreed process."
+    d: "That reduces volume but not inconsistency."
+sources:
+  - url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+    title: "Federal Government Cybersecurity Incident and Vulnerability Response Playbooks (CISA)"
+    checked: 2026-11-23
+    expect: ["playbooks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

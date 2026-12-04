@@ -1,0 +1,16 @@
+id: cc-q-0003
+exam: isc2-cc
+lang: es
+scenario: "Una gerente aprueba un reembolso grande en el sistema financiero y luego afirma que nunca lo hizo. El sistema usa cuentas compartidas y no guarda registros por usuario."
+question: "¿Qué propiedad de seguridad falta para resolver la disputa?"
+options:
+  - { id: a, text: "No repudio" }
+  - { id: b, text: "Disponibilidad" }
+  - { id: c, text: "Confidencialidad" }
+  - { id: d, text: "Privacidad" }
+explanation:
+  correct: "El no repudio significa que una persona no puede negar de forma creíble una acción. Necesita autenticación individual y un registro que no pueda alterarse."
+  wrong:
+    b: "El sistema estaba disponible; el problema es demostrar quién actuó."
+    c: "No se divulgó nada."
+    d: "La privacidad se refiere al uso de datos personales, no a la prueba de acciones."

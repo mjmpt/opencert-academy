@@ -1,0 +1,31 @@
+id: ccsp-q-0018
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center has two network carriers whose cables enter through the same conduit."
+question: "What is the risk?"
+options:
+  - { id: a, text: "Higher latency" }
+  - { id: b, text: "Licensing problems" }
+  - { id: c, text: "A single physical cut can isolate the site despite two carriers" }
+  - { id: d, text: "Lower bandwidth" }
+answer: [c]
+explanation:
+  correct: "Resilient design requires diverse physical pathways for each carrier."
+  wrong:
+    a: "Not the main issue."
+    b: "Unrelated."
+    d: "Not the main issue."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

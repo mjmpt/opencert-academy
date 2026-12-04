@@ -1,0 +1,17 @@
+id: dva-q-0031
+exam: dva-c02
+lang: zh-hans
+scenario: "开发人员的笔记本电脑有一个默认配置文件和一个名为 audit 的假定角色的配置文件。脚本必须使用 audit 角色。"
+question: "脚本应如何使用 AWS CLI 选择它？"
+options:
+  - { id: a, text: "传递 --profile audit 或设置 AWS_PROFILE=audit" }
+  - { id: b, text: "将角色的密钥复制到默认配置文件中" }
+  - { id: c, text: "设置 AWS_REGION=audit" }
+  - { id: d, text: "编辑角色的信任策略以允许笔记本电脑" }
+answer: [a]
+explanation:
+  correct: "CLI 配置中的命名配置文件可以使用 role_arn 和 source_profile；--profile 或 AWS_PROFILE 可以选择它们。"
+  wrong:
+    b: "角色没有长期密钥。"
+    c: "区域不是凭证设置。"
+    d: "信任策略命名主体，而不是机器。"

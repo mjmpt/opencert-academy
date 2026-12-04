@@ -1,0 +1,16 @@
+id: netp-q-0104
+exam: netplus
+lang: es
+scenario: "Los clientes de una sala de conferencias reciben direcciones 192.168.0.x, que no es una subred de la empresa."
+question: "¿Cuál es la causa probable?"
+options:
+  - { id: a, text: "Configuración incorrecta de DNS" }
+  - { id: b, text: "Bucle de spanning tree" }
+  - { id: c, text: "Deriva de NTP" }
+  - { id: d, text: "Un servidor DHCP no autorizado en la red" }
+explanation:
+  correct: "Un servidor DHCP no autorizado entrega direcciones incorrectas; DHCP snooping lo evita."
+  wrong:
+    a: "No entregaría direcciones."
+    b: "Presenta síntomas distintos."
+    c: "No tiene relación."

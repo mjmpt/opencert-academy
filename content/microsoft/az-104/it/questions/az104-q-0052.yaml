@@ -1,0 +1,16 @@
+id: az104-q-0052
+exam: az-104
+lang: it
+scenario: "Le VM web dietro un load balancer pubblico Standard risultano non integre, anche se il sito web funziona quando viene aperto direttamente su ciascuna VM."
+question: "Qual è la causa più probabile?"
+options:
+  - { id: a, text: "Il load balancer utilizza lo SKU Basic" }
+  - { id: b, text: "Una regola NSG nega il traffico dal service tag AzureLoadBalancer" }
+  - { id: c, text: "L'IP pubblico è statico" }
+  - { id: d, text: "Le VM non hanno indirizzi IP pubblici" }
+explanation:
+  correct: "I probe di integrità provengono dal tag AzureLoadBalancer; una regola deny ampia può bloccarli."
+  wrong:
+    a: "Lo scenario indica Standard."
+    c: "L'IP statico è previsto per Standard."
+    d: "Non sono necessari dietro un load balancer."

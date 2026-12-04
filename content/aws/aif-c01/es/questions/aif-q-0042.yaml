@@ -1,0 +1,16 @@
+id: aif-q-0042
+exam: aif-c01
+lang: es
+scenario: "Un equipo de finanzas quiere \"usar IA\" para calcular el interés exacto por pago atrasado que se debe en cada factura, que está definido por una fórmula fija en el contrato."
+question: "¿Cuál es el mejor enfoque?"
+options:
+  - { id: a, text: "Entrenar un modelo de regresión con facturas anteriores" }
+  - { id: b, text: "Usar un modelo fundacional para calcular el importe" }
+  - { id: c, text: "Implementar la fórmula como una regla en código, sin ML" }
+  - { id: d, text: "Agrupar primero las facturas por importe" }
+explanation:
+  correct: "Cuando se requiere un resultado concreto y exacto y la regla es conocida, un cálculo determinista es la herramienta adecuada; el ML añade costo y error sin beneficio."
+  wrong:
+    a: "Un modelo da una predicción, que puede diferir del importe contractual exacto."
+    b: "Los FM no son deterministas y pueden cometer errores aritméticos; la fórmula es conocida."
+    d: "El agrupamiento no calcula un importe exacto."

@@ -1,0 +1,31 @@
+id: aplus-q-0158
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "MDM reports that a corporate Android phone is rooted."
+question: "What is the correct response?"
+options:
+  - { id: a, text: "Keep it blocked from company data, wipe it and re-enroll with official firmware" }
+  - { id: b, text: "Approve an exception" }
+  - { id: c, text: "Ignore it" }
+  - { id: d, text: "Install more apps" }
+answer: [a]
+explanation:
+  correct: "Rooted devices break the security model and fail compliance."
+  wrong:
+    b: "Rooting breaks protections."
+    c: "Risky."
+    d: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+    title: "What is Microsoft Intune (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["intune"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

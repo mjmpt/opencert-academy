@@ -1,0 +1,16 @@
+id: az900-q-0151
+exam: az-900
+lang: id
+scenario: "Admin baru menginginkan cara grafis berbasis browser untuk membuat sumber daya dan membangun dashboard."
+question: "Alat manakah yang sesuai?"
+options:
+  - { id: a, text: "Azure CLI" }
+  - { id: b, text: "Azure portal" }
+  - { id: c, text: "ARM template JSON" }
+  - { id: d, text: "AzCopy" }
+explanation:
+  correct: "Azure portal adalah konsol grafis berbasis web dengan dashboard."
+  wrong:
+    a: "Baris perintah."
+    c: "Kode."
+    d: "Penyalinan data."

@@ -1,0 +1,31 @@
+id: cbr-q-0083
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An analyst wants log lines whose URL ends in .exe or .ps1."
+question: "Which pattern matches that?"
+options:
+  - { id: a, text: ".exe|.ps1" }
+  - { id: b, text: "\\.(exe|ps1)$" }
+  - { id: c, text: "^exe|ps1" }
+  - { id: d, text: "[exe|ps1]" }
+answer: [b]
+explanation:
+  correct: "\\. is a literal dot, the group allows either extension, and $ anchors the match to the end of the line."
+  wrong:
+    a: "Unescaped dots match any character, and there is no end anchor."
+    c: "This matches exe at the start or ps1 anywhere."
+    d: "A bracket is a set of single characters."
+sources:
+  - url: https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference
+    title: "Regular Expression Language, Quick Reference (Microsoft Learn)"
+    checked: 2026-11-23
+    expect: ["regular expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: saa-q-0065
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DynamoDB-backed app needs microsecond read latency for hot items."
+question: "Which service fits?"
+options:
+  - { id: a, text: "DynamoDB Accelerator (DAX)" }
+  - { id: b, text: "Aurora Replicas" }
+  - { id: c, text: "S3 Select" }
+  - { id: d, text: "Athena" }
+answer: [a]
+explanation:
+  correct: "DAX is an in-memory cache for DynamoDB."
+  wrong:
+    b: "Relational."
+    c: "Object queries."
+    d: "Analytics."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html
+    title: "In-memory acceleration with DynamoDB Accelerator (DAX)"
+    checked: 2026-11-24
+    expect: ["dax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

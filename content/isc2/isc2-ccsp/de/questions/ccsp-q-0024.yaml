@@ -1,0 +1,16 @@
+id: ccsp-q-0024
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Team möchte Bedrohungen pro Komponente systematisch nach Kategorien finden: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service und Elevation of Privilege."
+question: "Welche Methode ist dies?"
+options:
+  - { id: a, text: "DREAD" }
+  - { id: b, text: "STRIDE" }
+  - { id: c, text: "PASTA" }
+  - { id: d, text: "CVSS" }
+explanation:
+  correct: "STRIDE kategorisiert Bedrohungen für jedes Element und jeden Datenfluss."
+  wrong:
+    a: "Ein Bewertungsmodell."
+    c: "Ein siebenstufiger risikozentrierter Prozess."
+    d: "Bewertung von Schwachstellen."

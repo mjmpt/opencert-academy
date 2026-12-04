@@ -1,0 +1,16 @@
+id: az305-q-0011
+exam: az-305
+lang: it
+scenario: "Un'azienda vuole applicare policy e RBAC a tutte le subscription di produzione in un'unica operazione, e un insieme diverso alle subscription sandbox."
+question: "Quale struttura si dovrebbe consigliare?"
+options:
+  - { id: a, text: "Un resource group per ogni ambiente" }
+  - { id: b, text: "Management group per produzione e sandbox, con policy e ruoli assegnati a ciascun management group" }
+  - { id: c, text: "Solo tag" }
+  - { id: d, text: "Un'unica subscription per tutto" }
+explanation:
+  correct: "I management group organizzano le subscription. Le policy e le assegnazioni di ruolo a un management group vengono ereditate da tutte le subscription che si trovano sotto di esso."
+  wrong:
+    a: "I gruppi non possono estendersi su più subscription."
+    c: "I tag non applicano policy né concedono accessi."
+    d: "Mescola gli ambienti e limita la gestione."

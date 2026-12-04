@@ -1,0 +1,30 @@
+id: cdl-q-0018
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A training data set for a churn model contains the same customer three or four times under slightly different records."
+question: "Which data quality dimension is affected?"
+options:
+  - { id: a, text: "Timeliness" }
+  - { id: b, text: "Uniqueness" }
+  - { id: c, text: "Validity" }
+  - { id: d, text: "Completeness" }
+answer: [b]
+explanation:
+  correct: "Duplicate records are a uniqueness problem. They bias what the model learns."
+  wrong:
+    a: "Timeliness is about how current the data is."
+    c: "Validity is about format and rules."
+    d: "Completeness is about missing values."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

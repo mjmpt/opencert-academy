@@ -1,0 +1,16 @@
+id: ccsp-q-0097
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某应用通过托管数据库的公共端点访问该数据库，且仅受密码保护。"
+question: "哪种网络控制措施能最大程度减少暴露面？"
+options:
+  - { id: a, text: "使用私有端点，使数据库仅能从虚拟网络内部访问" }
+  - { id: b, text: "仅设置更长的数据库密码" }
+  - { id: c, text: "在数据库前方部署 CDN" }
+  - { id: d, text: "更改数据库端口" }
+explanation:
+  correct: "私有连接消除了 PaaS 服务的公共攻击面。"
+  wrong:
+    b: "依然暴露在互联网上。"
+    c: "CDN 用于服务 Web 内容。"
+    d: "只是隐蔽式安全。"

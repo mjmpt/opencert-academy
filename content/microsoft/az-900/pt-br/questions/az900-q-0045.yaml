@@ -1,0 +1,23 @@
+id: az900-q-0045
+exam: az-900
+lang: pt-br
+scenario: >
+  Uma equipe de dados tem uma imagem de contêiner que converte arquivos uma vez por
+  noite e roda por cerca de 20 minutos. Ela quer rodá-la no Azure sem gerenciar
+  máquinas virtuais e sem montar um orquestrador como o Kubernetes.
+question: >
+  Qual serviço se encaixa melhor?
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Kubernetes Service (AKS)" }
+  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: d, text: "Um availability set com duas VMs" }
+explanation:
+  correct: >
+    O Azure Container Instances roda contêineres sob demanda, sem gerenciar
+    servidores nem um orquestrador. Ele serve para contêineres e jobs simples e
+    isolados, e você paga enquanto o contêiner roda.
+  wrong:
+    b: "O AKS orquestra muitos contêineres em um cluster. É mais do que este job precisa."
+    c: "O Azure Virtual Desktop entrega desktops e aplicações a usuários. Ele não roda contêineres em lote."
+    d: "VMs em um availability set teriam de ser gerenciadas e pagas o dia inteiro."

@@ -1,0 +1,16 @@
+id: aplus-q-0085
+exam: aplus
+lang: ja
+scenario: "Windows 11 Homeが稼働している5台の新しいノートPCを会社のドメインに参加させることができません。"
+question: "解決策は何ですか。"
+options:
+  - { id: a, text: "RAMを増設する" }
+  - { id: b, text: "Wi-Fi 6を有効にする" }
+  - { id: c, text: "Windows 11 Proへアップグレードする" }
+  - { id: d, text: "ローカルアカウントを使用する" }
+explanation:
+  correct: "ドメイン参加には、Pro、Enterprise、またはEducationエディションが必要です。"
+  wrong:
+    a: "無関係です。"
+    b: "無関係です。"
+    d: "ドメイン参加はできるようになりません。"

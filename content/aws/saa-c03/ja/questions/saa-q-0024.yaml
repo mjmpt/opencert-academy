@@ -1,0 +1,16 @@
+id: saa-q-0024
+exam: saa-c03
+lang: ja
+scenario: "EC2上の重要なデータベースは、非常に高く一貫したIOPSと最高のEBS耐久性を必要としています。"
+question: "どのEBSボリュームタイプが適していますか。"
+options:
+  - { id: a, text: "st1" }
+  - { id: b, text: "sc1" }
+  - { id: c, text: "gp3" }
+  - { id: d, text: "io2 Block Express" }
+explanation:
+  correct: "io2 Block Expressは、重要なデータベース向けに最高のプロビジョンドIOPSと耐久性を提供します。"
+  wrong:
+    a: "スループット最適化HDDはシーケンシャルワークロード向けです。"
+    b: "Cold HDDは低頻度アクセス向けです。"
+    c: "汎用SSDは優れていますが、最高のIOPSと耐久性の層ではありません。"

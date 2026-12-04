@@ -1,0 +1,16 @@
+id: cissp-q-0135
+exam: isc2-cissp
+lang: es
+scenario: "Un fabricante recibe conmutadores de red de un nuevo distribuidor a un precio muy inferior al de mercado."
+question: "¿Qué riesgo de la cadena de suministro es el más relevante?"
+options:
+  - { id: a, text: "Hardware falsificado o manipulado" }
+  - { id: b, text: "Remanencia de datos" }
+  - { id: c, text: "TI en la sombra" }
+  - { id: d, text: "Solo el cumplimiento de licencias" }
+explanation:
+  correct: "Los distribuidores no autorizados son una fuente habitual de piezas falsificadas. Comprar por canales autorizados y verificar la autenticidad reduce este riesgo."
+  wrong:
+    b: "No trata de equipos nuevos."
+    c: "No es la preocupación aquí."
+    d: "La integridad del hardware es un problema mayor."

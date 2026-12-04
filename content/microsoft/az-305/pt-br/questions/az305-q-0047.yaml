@@ -1,0 +1,16 @@
+id: az305-q-0047
+exam: az-305
+lang: pt-br
+scenario: "Uma função precisa ser executada sempre que um blob for criado em uma conta de armazenamento, com filtro por caminho."
+question: "Qual serviço deve entregar a notificação?"
+options:
+  - { id: a, text: "Event Hubs" }
+  - { id: b, text: "Tópicos do Service Bus" }
+  - { id: c, text: "Azure Event Grid" }
+  - { id: d, text: "Traffic Manager" }
+explanation:
+  correct: "O Event Grid entrega os eventos do Blob Storage aos manipuladores, com filtro por assunto."
+  wrong:
+    a: "É um serviço de streaming, não o roteador nativo de eventos de blob."
+    b: "Exige um produtor que envie as mensagens."
+    d: "Roteamento de DNS."

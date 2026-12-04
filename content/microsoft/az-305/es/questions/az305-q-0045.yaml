@@ -1,0 +1,16 @@
+id: az305-q-0045
+exam: az-305
+lang: es
+scenario: "Una función procesa las cargas de blobs, debe llegar a una cuenta de almacenamiento a través de un punto de conexión privado y debería escalar a cero."
+question: "¿Qué plan de hospedaje es el adecuado?"
+options:
+  - { id: a, text: "Plan Consumption" }
+  - { id: b, text: "Plan Flex Consumption" }
+  - { id: c, text: "Un plan dedicado de App Service en el tamaño mínimo" }
+  - { id: d, text: "Container Instances" }
+explanation:
+  correct: "Flex Consumption admite la integración con VNet y un escalado dirigido por eventos, incluido el escalado a cero."
+  wrong:
+    a: "No tiene integración con VNet."
+    c: "No escala a cero."
+    d: "No es un plan de hospedaje de Functions."

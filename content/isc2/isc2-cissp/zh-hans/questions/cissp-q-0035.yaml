@@ -1,0 +1,16 @@
+id: cissp-q-0035
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司采用了一套控制基线，并删除了其并不拥有的无线网络相关的控制措施。"
+question: "这一步骤叫作什么？"
+options:
+  - { id: a, text: "定制化" }
+  - { id: b, text: "范围界定" }
+  - { id: c, text: "加固" }
+  - { id: d, text: "授权认可" }
+explanation:
+  correct: "范围界定决定哪些基线控制措施适用；之后的定制化再调整其余的控制措施。"
+  wrong:
+    a: "定制化是调整适用的控制措施。"
+    c: "加固是对系统进行配置。"
+    d: "授权认可是正式的风险接受。"

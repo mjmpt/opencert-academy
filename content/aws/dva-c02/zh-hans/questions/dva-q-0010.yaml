@@ -1,0 +1,16 @@
+id: dva-q-0010
+exam: dva-c02
+lang: zh-hans
+scenario: "函数由 S3 事件异步调用。失败的事件必须连同其错误详情一起发送到 SQS 队列，以便进行后续分析。"
+question: "开发人员应配置什么？"
+options:
+  - { id: a, text: "S3 存储桶上的死信队列" }
+  - { id: b, text: "在客户端中带有重试机制的同步调用" }
+  - { id: c, text: "指向 SQS 队列的异步调用失败时目标 (on-failure destination)" }
+  - { id: d, text: "零预留并发" }
+explanation:
+  correct: "异步调用的 Lambda 目标将失败事件的记录（包括错误详情）发送到 SQS、SNS、Lambda 或 EventBridge。"
+  wrong:
+    a: "S3 存储桶没有死信队列设置。"
+    b: "S3 总是异步调用 Lambda。"
+    d: "停止所有调用。"

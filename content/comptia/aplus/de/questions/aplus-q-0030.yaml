@@ -1,0 +1,16 @@
+id: aplus-q-0030
+exam: aplus
+lang: de
+scenario: "Clients im Subnetz einer neuen Etage können keine DHCP-Adressen von einem Server in einem anderen Subnetz beziehen."
+question: "Was fehlt?"
+options:
+  - { id: a, text: "Ein CNAME-Eintrag" }
+  - { id: b, text: "Eine statische Route auf den Clients" }
+  - { id: c, text: "Ein DHCP-Relay (IP Helper) auf dem Router" }
+  - { id: d, text: "Ein MX-Eintrag" }
+explanation:
+  correct: "DHCP-Broadcasts überschreiten Router nicht, es sei denn, sie werden weitergeleitet (Relay)."
+  wrong:
+    a: "DNS-Alias."
+    b: "Nicht erforderlich."
+    d: "E-Mail."

@@ -1,0 +1,16 @@
+id: cdl-q-0066
+exam: gcp-cdl
+lang: es
+scenario: "A un gerente de producto le piden que defina una API en una frase para el consejo."
+question: "¿Qué definición es correcta?"
+options:
+  - { id: a, text: "Una forma definida en que un software pide datos o acciones a otro" }
+  - { id: b, text: "Un tipo de base de datos para guardar documentos" }
+  - { id: c, text: "Un firewall que bloquea ataques web" }
+  - { id: d, text: "Un dashboard para usuarios de negocio" }
+explanation:
+  correct: "Una API es un contrato que indica cómo un software puede pedir datos o acciones a otro sistema y qué recibe a cambio."
+  wrong:
+    b: "Eso describe una base de datos de documentos."
+    c: "Eso describe un firewall de aplicaciones web."
+    d: "Eso describe las herramientas de BI."

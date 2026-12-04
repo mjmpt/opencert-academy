@@ -1,0 +1,16 @@
+id: saa-q-0066
+exam: saa-c03
+lang: ja
+scenario: "50個のVPCと2つのオンプレミス拠点を、ピアリングリンクのメッシュなしで接続する必要があります。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "すべてのペア間でのVPCピアリング" }
+  - { id: b, text: "インターネットゲートウェイ" }
+  - { id: c, text: "AWS Transit Gateway" }
+  - { id: d, text: "NATゲートウェイ" }
+explanation:
+  correct: "Transit Gatewayは多数のVPCとオンプレミスネットワークを接続するハブです。"
+  wrong:
+    a: "スケールせず、推移的ルーティングもありません。"
+    b: "パブリックインターネットアクセス用です。"
+    d: "アウトバウンドのインターネット通信専用です。"

@@ -1,0 +1,31 @@
+id: ccna-q-0011
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company replaces a shared WPA2 passphrase on its home-office SSIDs and wants protection against offline password guessing."
+question: "Which option provides this in Personal mode?"
+options:
+  - { id: a, text: "WPA3-Personal with SAE" }
+  - { id: b, text: "WEP with a longer key" }
+  - { id: c, text: "WPA with TKIP" }
+  - { id: d, text: "Open network with captive portal" }
+answer: [a]
+explanation:
+  correct: "WPA3-Personal uses Simultaneous Authentication of Equals (SAE), which resists offline dictionary attacks."
+  wrong:
+    b: "WEP is broken."
+    c: "TKIP is deprecated."
+    d: "That provides no encryption."
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-22
+    expect: ["WPA3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

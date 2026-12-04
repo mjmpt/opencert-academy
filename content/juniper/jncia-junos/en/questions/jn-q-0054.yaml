@@ -1,0 +1,31 @@
+id: jn-q-0054
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new branch router must send log messages of severity notice and higher, from all facilities, to the server 10.0.0.20."
+question: "Which command does this?"
+options:
+  - { id: a, text: "set system ntp server 10.0.0.20" }
+  - { id: b, text: "set snmp trap-group LOGS targets 10.0.0.20" }
+  - { id: c, text: "set system syslog file 10.0.0.20 any notice" }
+  - { id: d, text: "set system syslog host 10.0.0.20 any notice" }
+answer: [d]
+explanation:
+  correct: "system syslog host sends messages to a remote server, filtered here by facility any and severity notice."
+  wrong:
+    a: "That configures a time server."
+    b: "That sends SNMP traps, not syslog."
+    c: "file writes to a local log file name."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/task/routing-engine-single-initial-configuration.html
+    title: "Initial configuration on a device with a single Routing Engine (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["host-name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

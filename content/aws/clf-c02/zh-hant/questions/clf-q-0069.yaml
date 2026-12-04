@@ -1,0 +1,16 @@
+id: clf-q-0069
+exam: clf-c02
+lang: zh-hant
+scenario: "一家零售連鎖店將銷售點系統放在每家門市內，並將其訂購應用程式放在 AWS 上，兩者透過 VPN 連線。"
+question: "這是哪一種部署模式？"
+options:
+  - { id: a, text: "雲端" }
+  - { id: b, text: "地端" }
+  - { id: c, text: "混合" }
+  - { id: d, text: "軟體即服務" }
+explanation:
+  correct: "混合部署會將雲端資源連接到仍保留在地端的既有系統。"
+  wrong:
+    a: "在雲端部署中，所有部分都在雲端執行。"
+    b: "地端部署會把所有項目都保留在公司自有的資料中心。"
+    d: "SaaS 是服務模式，不是部署模式。"

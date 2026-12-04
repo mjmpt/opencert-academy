@@ -1,0 +1,16 @@
+id: aif-q-0067
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司希望使用第二個 LLM 為 2,000 個模型回答評分正確性與實用性，並為每個分數提供說明，同時不必為所有回答聘請審查人員。"
+question: "哪種 Amazon Bedrock 評估方法最合適？"
+options:
+  - { id: a, text: "對全部 2,000 個回答執行人工評估工作" }
+  - { id: b, text: "使用評審模型的模型評估工作" }
+  - { id: c, text: "BLEU 評分" }
+  - { id: d, text: "AWS Config 規則" }
+explanation:
+  correct: "Bedrock 的評審模型評估會使用第二個 LLM 為回應評分並說明每個分數，在不需全面人工審查的情況下擴大評分規模。"
+  wrong:
+    a: "這需要為每個回答安排人工，而公司希望避免這種做法。"
+    c: "BLEU 只計算與參考答案的重疊程度，無法提供說明。"
+    d: "Config 用來評估資源設定。"

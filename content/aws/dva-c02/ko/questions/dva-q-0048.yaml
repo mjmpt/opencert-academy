@@ -1,0 +1,16 @@
+id: dva-q-0048
+exam: dva-c02
+lang: ko
+scenario: "SAM 템플릿이 AWS::Serverless::Function 리소스를 사용합니다."
+question: "템플릿의 Transform 줄은 어떤 역할을 합니까?"
+options:
+  - { id: a, text: "템플릿을 YAML에서 JSON으로 변환합니다." }
+  - { id: b, text: "CloudFormation이 SAM 리소스 유형을 표준 CloudFormation 리소스로 확장하도록 지시합니다." }
+  - { id: c, text: "템플릿을 암호화합니다." }
+  - { id: d, text: "배포 전에 단위 테스트를 실행합니다." }
+explanation:
+  correct: "Transform AWS::Serverless-2016-10-31은 CloudFormation이 SAM으로 템플릿을 처리하여 축약된 서버리스 유형을 확장하도록 만듭니다."
+  wrong:
+    a: "형식 변환은 그 목적이 아닙니다."
+    c: "관련이 없습니다."
+    d: "SAM은 배포 시 테스트를 실행하지 않습니다."

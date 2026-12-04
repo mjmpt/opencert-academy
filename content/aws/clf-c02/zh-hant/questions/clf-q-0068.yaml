@@ -1,0 +1,16 @@
+id: clf-q-0068
+exam: clf-c02
+lang: zh-hant
+scenario: "一位管理員使用借來的筆記型電腦，需要立即執行幾個 AWS CLI 指令，而且無法安裝軟體。"
+question: "哪一個選項符合需求？"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "AWS CloudFormation 變更集" }
+  - { id: d, text: "AWS SDK" }
+explanation:
+  correct: "AWS CloudShell 是以瀏覽器為基礎的殼層，已內建 AWS CLI，並以主控台使用者的身分登入。"
+  wrong:
+    a: "這是網路連線，不是命令列工具。"
+    c: "變更集用來預覽堆疊更新。"
+    d: "SDK 是供應用程式程式碼使用的程式庫。"

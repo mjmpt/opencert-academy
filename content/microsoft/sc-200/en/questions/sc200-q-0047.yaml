@@ -1,0 +1,31 @@
+id: sc200-q-0047
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a phishing campaign, the analyst must find every mailbox that still holds a message with a specific subject and attachment name."
+question: "Which tool fits?"
+options:
+  - { id: a, text: "Purview Audit" }
+  - { id: b, text: "Graph activity logs" }
+  - { id: c, text: "Device timeline" }
+  - { id: d, text: "Content search in Microsoft Purview eDiscovery with a keyword query" }
+answer: [d]
+explanation:
+  correct: "Content search finds items in mailboxes and sites by keywords and conditions, and supports export or purge workflows."
+  wrong:
+    a: "Records actions, not message contents."
+    b: "Record Graph API requests."
+    c: "Device events."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/ediscovery-content-search
+    title: "Content search (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["content search", "keyword"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

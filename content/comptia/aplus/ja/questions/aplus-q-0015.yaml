@@ -1,0 +1,16 @@
+id: aplus-q-0015
+exam: aplus
+lang: ja
+scenario: "ユーザーがスマートフォン、ノート PC、Web メールの間でメールフォルダーを同期させたままにしたいと考えています。"
+question: "メールクライアントはメールの受信にどのプロトコルを使用すべきですか。"
+options:
+  - { id: a, text: "POP3" }
+  - { id: b, text: "SMTP" }
+  - { id: c, text: "IMAP" }
+  - { id: d, text: "SNMP" }
+explanation:
+  correct: "IMAP はメールとフォルダーをサーバー上に保持し、すべてのクライアント間で同期します。"
+  wrong:
+    a: "通常は 1 台のデバイスにメールをダウンロードします。"
+    b: "メールを送信するプロトコルです。"
+    d: "デバイス監視用のプロトコルです。"

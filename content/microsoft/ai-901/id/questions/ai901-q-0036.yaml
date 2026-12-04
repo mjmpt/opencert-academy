@@ -1,0 +1,16 @@
+id: ai901-q-0036
+exam: ai-901
+lang: id
+scenario: "Kesalahan sistem AI dilaporkan oleh pengguna, tetapi tidak ada yang tahu tim mana yang harus memperbaikinya."
+question: "Prinsip mana yang hilang dalam praktik?"
+options:
+  - { id: a, text: "Inklusivitas" }
+  - { id: b, text: "Transparansi" }
+  - { id: c, text: "Keadilan" }
+  - { id: d, text: "Akuntabilitas" }
+explanation:
+  correct: "Akuntabilitas membutuhkan pemilik yang ditentukan, tata kelola, dan penanganan insiden."
+  wrong:
+    a: "Kegunaan untuk semua."
+    b: "Memahami sistem."
+    c: "Perlakuan yang sama."

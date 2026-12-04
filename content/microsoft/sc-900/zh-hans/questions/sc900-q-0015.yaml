@@ -1,0 +1,16 @@
+id: sc900-q-0015
+exam: sc-900
+lang: zh-hans
+scenario: "五个人拥有永久的 Global Administrator 权限。安全团队希望他们仅在需要时激活该角色，并需要经过审批且有时间限制。"
+question: "哪项功能最合适？"
+options:
+  - { id: a, text: "Microsoft Entra Privileged Identity Management" }
+  - { id: b, text: "仅使用访问评审（Access reviews）" }
+  - { id: c, text: "自助密码重置" }
+  - { id: d, text: "内容资源管理器" }
+explanation:
+  correct: "PIM 提供即时、限时且基于审批的特权角色激活。"
+  wrong:
+    b: "访问评审用于定期检查访问权限，但不提供即时激活。"
+    c: "与此无关。"
+    d: "属于 Purview 工具。"

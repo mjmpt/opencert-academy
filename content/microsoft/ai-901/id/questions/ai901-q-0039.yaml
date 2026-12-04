@@ -1,0 +1,16 @@
+id: ai901-q-0039
+exam: ai-901
+lang: id
+scenario: "Jawaban dari model obrolan yang di-deploy sering berhenti di tengah kalimat."
+question: "Parameter mana yang harus diperiksa?"
+options:
+  - { id: a, text: "Temperatur" }
+  - { id: b, text: "Token output maksimum" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+explanation:
+  correct: "Pembuatan berhenti ketika batas token maksimum tercapai."
+  wrong:
+    a: "Mengontrol keacakan."
+    c: "Mengurangi pengulangan."
+    d: "Mengontrol pemilihan token."

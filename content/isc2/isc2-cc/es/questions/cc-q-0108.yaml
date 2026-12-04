@@ -1,0 +1,16 @@
+id: cc-q-0108
+exam: isc2-cc
+lang: es
+scenario: "Un dispositivo que se conecta a la red no supera una verificación de estado y se coloca en una VLAN de cuarentena."
+question: "¿Qué tecnología hace esto?"
+options:
+  - { id: a, text: "DLP" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "Control de acceso a la red (NAC)" }
+explanation:
+  correct: "El NAC verifica los dispositivos antes de conceder acceso a la red."
+  wrong:
+    a: "Datos que salen."
+    b: "Correlación de registros."
+    c: "Túnel cifrado."

@@ -1,0 +1,16 @@
+id: cc-q-0111
+exam: isc2-cc
+lang: de
+scenario: "Ressourcen skalieren an Tagen mit hoher Auslastung automatisch nach oben und danach wieder zurück."
+question: "Welches NIST-Cloud-Merkmal ist das?"
+options:
+  - { id: a, text: "Measured Service" }
+  - { id: b, text: "Broad Network Access" }
+  - { id: c, text: "Rapid Elasticity" }
+  - { id: d, text: "Resource Pooling" }
+explanation:
+  correct: "Rapid Elasticity ermöglicht es, Kapazitäten schnell zu erweitern und wieder zu reduzieren."
+  wrong:
+    a: "Measured Service bezieht sich auf die verbrauchsabhängige Messung."
+    b: "Broad Network Access bezieht sich auf die breite Netzwerkerreichbarkeit."
+    d: "Resource Pooling bezieht sich auf die gemeinsame Nutzung von Ressourcen durch mehrere Mandanten."

@@ -1,0 +1,31 @@
+id: aif-q-0066
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team needs to score AI-generated summaries against editor-written reference summaries, using a standard metric based on overlapping words."
+question: "Which metric fits?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "F1 score for classification" }
+  - { id: c, text: "ROUGE" }
+  - { id: d, text: "Cost per interaction" }
+answer: [c]
+explanation:
+  correct: "ROUGE measures overlap of words and word sequences between a generated summary and a reference, and is commonly used for summarization."
+  wrong:
+    a: "BLEU is designed for machine translation."
+    b: "F1 measures classification results, not summary overlap."
+    d: "That is a business metric."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+    title: "AIF-C01 exam guide, Domain 3 (AWS)"
+    checked: 2026-11-24
+    expect: ["rouge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

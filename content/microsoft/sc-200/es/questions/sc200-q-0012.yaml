@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: es
+scenario: "El CISO quiere un panel que muestre los fallos de inicio de sesión por país y los recuentos de incidentes por gravedad de los últimos 30 días en Sentinel."
+question: "¿Qué debe crear el analista?"
+options:
+  - { id: a, text: "Una regla de automatización" }
+  - { id: b, text: "Un playbook" }
+  - { id: c, text: "Una watchlist" }
+  - { id: d, text: "Un libro de trabajo, partiendo de una plantilla si hay una que encaje" }
+explanation:
+  correct: "Los libros de trabajo visualizan datos de Sentinel con consultas y gráficos, y las plantillas ofrecen paneles ya preparados."
+  wrong:
+    a: "Automatiza la gestión de incidentes."
+    b: "Ejecuta acciones."
+    c: "Guarda datos de referencia."

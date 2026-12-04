@@ -1,0 +1,16 @@
+id: az305-q-0011
+exam: az-305
+lang: pt-br
+scenario: "Uma empresa quer aplicar políticas e RBAC a todas as assinaturas de produção de uma vez, e um conjunto diferente de políticas para as assinaturas de sandbox."
+question: "Qual estrutura você deve recomendar?"
+options:
+  - { id: a, text: "Um grupo de recursos por ambiente" }
+  - { id: b, text: "Grupos de gerenciamento para produção e sandbox, com políticas e funções atribuídas em cada grupo de gerenciamento" }
+  - { id: c, text: "Somente tags" }
+  - { id: d, text: "Uma única assinatura para tudo" }
+explanation:
+  correct: "Os grupos de gerenciamento organizam as assinaturas. As políticas e atribuições de função feitas em um grupo de gerenciamento são herdadas por todas as assinaturas abaixo dele."
+  wrong:
+    a: "Grupos de recursos não podem abranger várias assinaturas."
+    c: "As tags não aplicam políticas nem concedem acesso."
+    d: "Mistura os ambientes e limita o controle."

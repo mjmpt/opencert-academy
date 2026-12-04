@@ -1,0 +1,16 @@
+id: ai901-q-0043
+exam: ai-901
+lang: zh-hant
+scenario: "電話語音選單必須清楚唸出產品代碼，並在各選項之間停頓。"
+question: "應該使用什麼？"
+options:
+  - { id: a, text: "含說話者分離的語音轉文字" }
+  - { id: b, text: "搭配 SSML 的文字轉語音" }
+  - { id: c, text: "關鍵片語擷取" }
+  - { id: d, text: "OCR" }
+explanation:
+  correct: "SSML 可以控制發音、停頓與說話風格。"
+  wrong:
+    a: "用於轉錄。"
+    c: "用於文字分析。"
+    d: "用於讀取圖片。"

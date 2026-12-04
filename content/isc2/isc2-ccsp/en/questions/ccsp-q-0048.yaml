@@ -1,0 +1,31 @@
+id: ccsp-q-0048
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker who compromised one web server in a virtual network could reach the database servers and the HR application on any port."
+question: "Which control best limits this east-west movement?"
+options:
+  - { id: a, text: "A stronger perimeter firewall at the internet edge" }
+  - { id: b, text: "Microsegmentation with per-workload security groups that allow only required flows" }
+  - { id: c, text: "More frequent password changes" }
+  - { id: d, text: "A content delivery network" }
+answer: [b]
+explanation:
+  correct: "Microsegmentation applies allow-list rules between workloads so one compromise does not open the whole network."
+  wrong:
+    a: "Does not filter traffic inside the network."
+    c: "Does not stop network reachability."
+    d: "Serves content to external users."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

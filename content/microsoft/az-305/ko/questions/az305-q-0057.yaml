@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: ko
+scenario: "서브넷의 VM들이 고정 IP 주소 몇 개만 허용 목록에 넣은 파트너 API에 접근해야 합니다."
+question: "무엇을 권장해야 합니까?"
+options:
+  - { id: a, text: "각 VM에 공용 IP" }
+  - { id: b, text: "기본 아웃바운드 접근" }
+  - { id: c, text: "프라이빗 엔드포인트" }
+  - { id: d, text: "서브넷에 공용 IP 접두사를 둔 NAT Gateway" }
+explanation:
+  correct: "NAT Gateway는 고정 공용 IP나 접두사를 통해 서브넷에 아웃바운드 접근을 제공합니다."
+  wrong:
+    a: "주소가 많아지고 노출이 늘어납니다."
+    b: "고정 IP가 없고 단계적으로 폐지되고 있습니다."
+    c: "PaaS 서비스로의 인바운드 접근용입니다."

@@ -1,0 +1,31 @@
+id: cc-q-0012
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security professional discovers that her employer's product leaks customers' personal data. Her manager tells her to say nothing to protect a sales deal."
+question: "According to the order of the ISC2 Code of Ethics canons, what comes first?"
+options:
+  - { id: a, text: "Serving the employer diligently" }
+  - { id: b, text: "Protecting society and the public good" }
+  - { id: c, text: "Advancing the profession" }
+  - { id: d, text: "Keeping all employer information confidential in all cases" }
+answer: [b]
+explanation:
+  correct: "The first canon is to protect society. When duties conflict, the earlier canon generally takes priority. She should report through proper channels."
+  wrong:
+    a: "That canon ranks below protecting society."
+    c: "That canon is last."
+    d: "Confidentiality does not override duty to society."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-11-22
+    expect: ["code of ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

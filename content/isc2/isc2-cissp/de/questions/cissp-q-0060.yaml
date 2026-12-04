@@ -1,0 +1,16 @@
+id: cissp-q-0060
+exam: isc2-cissp
+lang: de
+scenario: "Eine Verbindung zwischen zwei Gebäuden verläuft in der Nähe schwerer Maschinen und muss gegen Abhören geschützt sein."
+question: "Welches Medium ist AM BESTEN geeignet?"
+options:
+  - { id: a, text: "Ungeschirmtes Twisted-Pair-Kabel (UTP)" }
+  - { id: b, text: "Koaxialkabel" }
+  - { id: c, text: "WLAN (Wi-Fi)" }
+  - { id: d, text: "Glasfaserkabel" }
+explanation:
+  correct: "Glasfaser ist immun gegen elektromagnetische Störungen und schwer abzuhören."
+  wrong:
+    a: "Anfällig für Störungen und Abhören."
+    b: "Ebenfalls elektrisch."
+    c: "Funkübertragung und leicht abzufangen."

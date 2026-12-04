@@ -1,0 +1,31 @@
+id: ccna-q-0109
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A named extended ACL has lines 10 deny and 20 permit. A new permit must be checked between them."
+question: "How can it be added without rewriting the ACL?"
+options:
+  - { id: a, text: "It cannot; ACLs must be rebuilt" }
+  - { id: b, text: "Add it with no number; it goes first" }
+  - { id: c, text: "Use access-class" }
+  - { id: d, text: "Enter the ACL and add the line with sequence number 15" }
+answer: [d]
+explanation:
+  correct: "Named ACL entries have sequence numbers, so a line numbered 15 is inserted between 10 and 20."
+  wrong:
+    a: "Named ACLs support sequence numbers."
+    b: "New lines without a number go at the end."
+    c: "That applies an ACL to VTY lines."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol"
+    checked: 2026-11-25
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

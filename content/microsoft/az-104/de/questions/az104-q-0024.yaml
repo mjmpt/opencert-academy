@@ -1,0 +1,16 @@
+id: az104-q-0024
+exam: az-104
+lang: de
+scenario: "Benutzer einer Azure-Dateifreigabe möchten die gestrige Version eines Dokuments über Windows-\"Vorgängerversionen\" wiederherstellen."
+question: "Was muss vorhanden sein?"
+options:
+  - { id: a, text: "Blob-Versionierung" }
+  - { id: b, text: "Lebenszyklusverwaltung" }
+  - { id: c, text: "SAS-Token" }
+  - { id: d, text: "Freigabemomentaufnahmen für die Azure-Dateifreigabe" }
+explanation:
+  correct: "Freigabemomentaufnahmen bieten schreibgeschützte Zeitpunktkopien, die Benutzer über Vorgängerversionen durchsuchen können."
+  wrong:
+    a: "Gilt für Blobs."
+    b: "Verschiebt oder löscht Daten."
+    c: "Zugriffssteuerung."

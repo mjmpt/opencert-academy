@@ -1,0 +1,16 @@
+id: ccna-q-0061
+exam: ccna-v2
+lang: ja
+scenario: "あるチームが、Ansible を使って 150 台の Cisco スイッチのバージョンを確認しています。"
+question: "Ansible について正しい記述はどれですか。"
+options:
+  - { id: a, text: "各スイッチにエージェントをインストールする必要がある" }
+  - { id: b, text: "SSH で接続し、YAML の Playbook に定義されたタスクを実行する" }
+  - { id: c, text: "クラウド管理の機器でのみ動作する" }
+  - { id: d, text: "SNMP のトラップを使って設定を適用する" }
+explanation:
+  correct: "Ansible はエージェントレスです。ネットワーク機器に対しては、SSH (network_cli) または API と、YAML の Playbook を使います。"
+  wrong:
+    a: "Ansible はエージェントレスです。"
+    c: "CLI の機器でも動作します。"
+    d: "Ansible の動作方法ではありません。"

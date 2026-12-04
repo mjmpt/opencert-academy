@@ -1,0 +1,31 @@
+id: aplus-q-0073
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A presenter connects to a meeting room display and sees \"No signal\"."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "The display's input source and the laptop's projection mode (Win + P)" }
+  - { id: b, text: "Replace the display" }
+  - { id: c, text: "Update the BIOS" }
+  - { id: d, text: "Change the Wi-Fi channel" }
+answer: [a]
+explanation:
+  correct: "Input selection and projection mode solve most \"no signal\" cases."
+  wrong:
+    b: "Too early."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://www.usb.org/usb4
+    title: "USB4 (USB-IF)"
+    checked: 2026-11-24
+    expect: ["usb4"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

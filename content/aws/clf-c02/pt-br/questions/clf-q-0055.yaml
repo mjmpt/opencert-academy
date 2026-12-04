@@ -1,0 +1,16 @@
+id: clf-q-0055
+exam: clf-c02
+lang: pt-br
+scenario: "Uma loja virtual roda um servidor em cada uma de duas Zonas de Disponibilidade, atrás de um balanceador de carga. Quando uma zona teve um problema de energia, os clientes continuaram comprando sem perceber."
+question: "Qual benefício da nuvem este projeto demonstra?"
+options:
+  - { id: a, text: "Elasticidade" }
+  - { id: b, text: "Economia de escala" }
+  - { id: c, text: "Alta disponibilidade" }
+  - { id: d, text: "Agilidade" }
+explanation:
+  correct: "Manter cópias em mais de uma Zona de Disponibilidade mantém a carga em funcionamento quando um componente ou uma zona falha, o que é alta disponibilidade."
+  wrong:
+    a: "Elasticidade é a capacidade acompanhar a demanda, não sobreviver a uma falha."
+    b: "Isso se refere aos preços unitários menores da AWS."
+    d: "Agilidade é o tempo curto entre a ideia e um experimento em execução."

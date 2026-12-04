@@ -1,0 +1,16 @@
+id: aplus-q-0181
+exam: aplus
+lang: ja
+scenario: "技術者がLinuxサーバー上の作業を自動化するためにスクリプトを作成しています。"
+question: "一般的なファイル拡張子はどれですか。"
+options:
+  - { id: a, text: ".bat" }
+  - { id: b, text: ".ps1" }
+  - { id: c, text: ".vbs" }
+  - { id: d, text: ".sh" }
+explanation:
+  correct: "Bashなどのシェルスクリプトでは通常 .sh が使われます。"
+  wrong:
+    a: "Windowsバッチファイルの拡張子です。"
+    b: "PowerShellスクリプトの拡張子です。"
+    c: "VBScriptの拡張子です。"

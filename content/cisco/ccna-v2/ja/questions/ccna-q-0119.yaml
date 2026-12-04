@@ -1,0 +1,16 @@
+id: ccna-q-0119
+exam: ccna-v2
+lang: ja
+scenario: "スクリプトが、YANG でモデル化された URL を使い、HTTPS 経由で、JSON 形式のインターフェイス データをルーターから読み取ります。"
+question: "それはどのプロトコルを使っていますか？"
+options:
+  - { id: a, text: "NETCONF" }
+  - { id: b, text: "SNMP" }
+  - { id: c, text: "RESTCONF" }
+  - { id: d, text: "Syslog" }
+explanation:
+  correct: "RESTCONF は、JSON または XML のエンコードを使い、HTTPS 経由で YANG で定義されたデータへの REST スタイルのアクセスを提供します。"
+  wrong:
+    a: "SSH と XML を使います。"
+    b: "UDP と MIB を使います。"
+    d: "ログ メッセージを送ります。"

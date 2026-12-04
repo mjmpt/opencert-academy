@@ -1,0 +1,16 @@
+id: clf-q-0082
+exam: clf-c02
+lang: ko
+scenario: "프로젝트가 승인되기 전에, 관리자는 아직 존재하지 않는 아키텍처에 대한 월간 비용 추정치가 필요합니다."
+question: "어떤 도구가 맞습니까?"
+options:
+  - { id: a, text: "AWS Pricing Calculator" }
+  - { id: b, text: "AWS Cost Explorer" }
+  - { id: c, text: "AWS Cost and Usage Report" }
+  - { id: d, text: "AWS Trusted Advisor" }
+explanation:
+  correct: "AWS Pricing Calculator는 리소스를 만들기 전에 계획된 아키텍처에 대한 추정치를 만듭니다."
+  wrong:
+    b: "Cost Explorer는 이미 발생한 비용을 분석합니다."
+    c: "Cost and Usage Report는 실제 사용량의 항목별 데이터를 제공합니다."
+    d: "Trusted Advisor는 기존 리소스에 대한 권장 사항을 제공합니다."

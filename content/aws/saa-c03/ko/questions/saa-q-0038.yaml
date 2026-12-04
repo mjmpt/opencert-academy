@@ -1,0 +1,16 @@
+id: saa-q-0038
+exam: saa-c03
+lang: ko
+scenario: "로그 파일은 30일 동안은 자주 읽히고, 그다음 1년 동안은 드물게 읽히며, 이후 7년 동안은 거의 읽히지 않지만 보관해야 하고, 48시간 이내의 검색 시간은 허용됩니다."
+question: "가장 비용 효율적인 접근 방식은 무엇입니까?"
+options:
+  - { id: a, text: "수명 주기 규칙: Standard, 30일 후 Standard-IA, 1년 후 Glacier Deep Archive로 전환하고 8년 후 만료" }
+  - { id: b, text: "모든 파일을 S3 Standard에 보관" }
+  - { id: c, text: "첫날부터 모든 파일을 Glacier Deep Archive에 저장" }
+  - { id: d, text: "아카이브에 EBS 볼륨 사용" }
+explanation:
+  correct: "수명 주기 전환은 액세스가 감소함에 따라 데이터를 더 저렴한 클래스로 이동시키며, 몇 시간의 검색 시간이 허용될 때 Deep Archive가 가장 저렴한 클래스입니다."
+  wrong:
+    b: "콜드 데이터에 대해 가장 높은 스토리지 비용이 발생합니다."
+    c: "첫 달 동안의 빈번한 읽기가 느리고 비용이 많이 듭니다."
+    d: "S3 아카이브 클래스보다 훨씬 비쌉니다."

@@ -1,0 +1,16 @@
+id: saa-q-0059
+exam: saa-c03
+lang: zh-hans
+scenario: "流量应路由至主站点，且仅在健康检查失败时才切换至备用站点。"
+question: "哪种 Route 53 路由策略适用？"
+options:
+  - { id: a, text: "加权（Weighted）" }
+  - { id: b, text: "故障转移（Failover）" }
+  - { id: c, text: "地理位置（Geolocation）" }
+  - { id: d, text: "多值应答（Multivalue answer）" }
+explanation:
+  correct: "故障转移路由会在主站点不健康时将流量发送至次要站点。"
+  wrong:
+    a: "按权重分配流量。"
+    c: "根据用户地理位置进行路由。"
+    d: "返回多条健康记录。"

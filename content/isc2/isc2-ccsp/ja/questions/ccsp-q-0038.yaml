@@ -1,0 +1,16 @@
+id: ccsp-q-0038
+exam: isc2-ccsp
+lang: ja
+scenario: "財務諸表監査人が、財務報告に関連するプロバイダーの統制に対する保証を必要としています。"
+question: "どの報告書が適合しますか。"
+options:
+  - { id: a, text: "SOC 1 Type II" }
+  - { id: b, text: "SOC 3" }
+  - { id: c, text: "ISO/IEC 27018 認証" }
+  - { id: d, text: "CSA STAR 自己評価" }
+explanation:
+  correct: "SOC 1報告書は財務報告に関連する統制を対象としており、Type IIは一定期間にわたる運用有効性を検証します。"
+  wrong:
+    b: "一般公開用の短い要約報告書です。"
+    c: "パブリッククラウドにおけるプライバシー保護の認証です。"
+    d: "自己申告に基づく評価です。"

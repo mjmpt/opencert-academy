@@ -1,0 +1,31 @@
+id: saa-q-0033
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Forty VPCs in several accounts and two on-premises data centers all need to communicate, with central routing control."
+question: "Which design scales best?"
+options:
+  - { id: a, text: "Full mesh of VPC peering connections" }
+  - { id: b, text: "One NAT gateway shared by all VPCs" }
+  - { id: c, text: "AWS Transit Gateway as a hub" }
+  - { id: d, text: "Internet gateways in each VPC" }
+answer: [c]
+explanation:
+  correct: "Transit Gateway connects many VPCs and on-premises networks through one hub with route tables."
+  wrong:
+    a: "Hundreds of peerings and no transitive routing."
+    b: "NAT is for outbound internet access."
+    d: "Traffic would go over the internet."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+    title: "What is a transit gateway?"
+    checked: 2026-11-22
+    expect: ["transit gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc200-q-0040
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A device is actively talking to a command-and-control server, but analysts still need to collect evidence from it."
+question: "Which action stops the attack spreading while keeping Defender connectivity?"
+options:
+  - { id: a, text: "Turn the device off" }
+  - { id: b, text: "Isolate the device" }
+  - { id: c, text: "Delete the user account" }
+  - { id: d, text: "Run a full antivirus scan only" }
+answer: [b]
+explanation:
+  correct: "Device isolation cuts network connections except to the Defender for Endpoint service, so analysts can still investigate and respond."
+  wrong:
+    a: "Destroys volatile evidence and stops investigation."
+    c: "Does not stop the device's connections."
+    d: "The connection continues during the scan."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts
+    title: "Take response actions on a device (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["isolate device", "investigation package"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

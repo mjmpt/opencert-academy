@@ -1,0 +1,31 @@
+id: saa-q-0035
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "GPS events from thousands of vehicles must be processed by a fraud detection application within seconds, in order per vehicle, with the ability to replay the last day."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Amazon Data Firehose" }
+  - { id: b, text: "Amazon SQS standard queue" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Kinesis Data Streams" }
+answer: [d]
+explanation:
+  correct: "Kinesis Data Streams provides ordered records per shard, real-time consumers and configurable retention for replay."
+  wrong:
+    a: "Firehose delivers to destinations; it does not support custom ordered consumers with replay."
+    b: "No ordering guarantee and no replay."
+    c: "DataSync transfers files."
+sources:
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams?"
+    checked: 2026-11-22
+    expect: ["kinesis data streams"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

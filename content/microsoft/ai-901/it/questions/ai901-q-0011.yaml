@@ -1,0 +1,16 @@
+id: ai901-q-0011
+exam: ai-901
+lang: it
+scenario: "Un team legale vuole trovare automaticamente nei contratti i nomi di persone e aziende, le date e gli importi."
+question: "Quale tecnica è adatta?"
+options:
+  - { id: a, text: "Riconoscimento di entità denominate" }
+  - { id: b, text: "Riassunto" }
+  - { id: c, text: "Analisi del sentiment" }
+  - { id: d, text: "Sintesi vocale" }
+explanation:
+  correct: "Il riconoscimento di entità denominate individua e categorizza entità come persone, organizzazioni, date e importi."
+  wrong:
+    b: "Produce un testo più breve, non elementi etichettati."
+    c: "Misura l'opinione."
+    d: "Produce audio."

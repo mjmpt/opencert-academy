@@ -1,0 +1,16 @@
+id: ai901-q-0004
+exam: ai-901
+lang: de
+scenario: "Ein rein sprachbasierter Assistent funktioniert für die meisten Nutzer gut, kann aber von gehörlosen Kunden nicht genutzt werden."
+question: "Welches Prinzip sollte das Designteam berücksichtigen?"
+options:
+  - { id: a, text: "Fairness" }
+  - { id: b, text: "Transparenz" }
+  - { id: c, text: "Datenschutz und Sicherheit" }
+  - { id: d, text: "Inklusivität" }
+explanation:
+  correct: "Inklusivität bedeutet, Systeme so zu gestalten, dass Menschen mit unterschiedlichen Fähigkeiten sie nutzen können, beispielsweise durch Textalternativen."
+  wrong:
+    a: "Fairness betrifft ungleiche Ergebnisse für vergleichbare Personen."
+    b: "Betrifft das Verständnis des Systems."
+    c: "Betrifft den Schutz von Daten."

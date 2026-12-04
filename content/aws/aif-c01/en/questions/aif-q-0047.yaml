@@ -1,0 +1,31 @@
+id: aif-q-0047
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data science team retrains models by hand from notebooks. Nobody can say which model version is in production or reproduce last quarter's training run."
+question: "Which combination addresses this?"
+options:
+  - { id: a, text: "Amazon Polly and Amazon Lex" }
+  - { id: b, text: "SageMaker Pipelines to automate training and SageMaker Model Registry to version and approve models" }
+  - { id: c, text: "Amazon Macie and AWS PrivateLink" }
+  - { id: d, text: "Provisioned Throughput in Amazon Bedrock" }
+answer: [b]
+explanation:
+  correct: "MLOps calls for repeatable pipelines and versioned, approved models; SageMaker Pipelines automates the workflow and Model Registry tracks versions and approvals."
+  wrong:
+    a: "These build voice and chat interfaces, not ML workflows."
+    c: "These protect data and network access, not model versioning."
+    d: "Provisioned Throughput buys model capacity; it does not version models."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+    title: "Model Registry (Amazon SageMaker AI)"
+    checked: 2026-11-24
+    expect: ["model registry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

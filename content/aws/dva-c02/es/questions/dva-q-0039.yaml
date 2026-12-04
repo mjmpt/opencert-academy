@@ -1,0 +1,16 @@
+id: dva-q-0039
+exam: dva-c02
+lang: es
+scenario: "Una aplicación lee un parámetro SecureString, pero recibe texto cifrado en lugar del valor en claro."
+question: "¿Qué falta?"
+options:
+  - { id: a, text: "El parámetro debe estar en el nivel Avanzado" }
+  - { id: b, text: "La aplicación debe usar Secrets Manager en su lugar" }
+  - { id: c, text: "La opción WithDecryption en GetParameter, además del permiso kms:Decrypt" }
+  - { id: d, text: "Una política de recursos sobre el parámetro" }
+explanation:
+  correct: "Los valores SecureString se devuelven descifrados solo cuando la solicitud define WithDecryption y el llamador puede descifrar con la clave de KMS."
+  wrong:
+    a: "El nivel no controla el descifrado."
+    b: "Parameter Store también puede devolver valores descifrados."
+    d: "Los parámetros usan permisos de IAM."

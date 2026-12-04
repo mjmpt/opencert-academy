@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: pt-br
+scenario: "Os usuários insistem em escolher senhas que contêm o nome da empresa."
+question: "Qual recurso pode bloquear essas senhas?"
+options:
+  - { id: a, text: "Acesso Condicional" }
+  - { id: b, text: "Revisões de acesso" }
+  - { id: c, text: "Proteção de Senha do Microsoft Entra com lista personalizada de senhas proibidas" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "A Proteção de Senha bloqueia senhas fracas usando uma lista global mais uma lista personalizada de termos."
+  wrong:
+    a: "Controla decisões de acesso, não a escolha de senhas."
+    b: "Revisam acessos, não senhas."
+    d: "Acesso remoto a VMs."

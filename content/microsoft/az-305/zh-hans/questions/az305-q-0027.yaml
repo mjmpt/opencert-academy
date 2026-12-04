@@ -1,0 +1,16 @@
+id: az305-q-0027
+exam: az-305
+lang: zh-hans
+scenario: "每笔银行卡支付完成后，都必须在数秒内完成欺诈评分，所处理的数据流每秒可达数千条。"
+question: "哪项摄取服务适合？"
+options:
+  - { id: a, text: "每晚运行的 Data Factory 管道" }
+  - { id: b, text: "Queue Storage" }
+  - { id: c, text: "将数据提供给流处理引擎的 Azure Event Hubs" }
+  - { id: d, text: "Azure Files" }
+explanation:
+  correct: "Event Hubs 可摄取高容量事件流，流处理器能够近实时地读取这些事件。"
+  wrong:
+    a: "这是批处理，无法在数秒内完成。"
+    b: "它没有流式分析功能。"
+    d: "这是文件存储。"

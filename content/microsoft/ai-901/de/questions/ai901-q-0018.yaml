@@ -1,0 +1,16 @@
+id: ai901-q-0018
+exam: ai-901
+lang: de
+scenario: "Ein einfacher Chat-Client beantwortet jede Frage gut, vergisst aber, was der Benutzer in der vorherigen Nachricht gesagt hat."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Die Temperature ist zu niedrig" }
+  - { id: b, text: "Das Modell ist nicht multimodal" }
+  - { id: c, text: "Der Client sendet nur die neueste Nachricht anstelle des Gesprächsverlaufs" }
+  - { id: d, text: "Der Inhaltsfilter entfernt frühere Nachrichten" }
+explanation:
+  correct: "Chat-Modelle sind pro Anfrage zustandslos; der Client muss frühere Nachrichten mitsenden, um den Kontext zu erhalten."
+  wrong:
+    a: "Die Temperature beeinflusst das Gedächtnis nicht."
+    b: "Hat nichts mit dem Gesprächsverlauf zu tun."
+    d: "Filter entfernen keinen Verlauf."

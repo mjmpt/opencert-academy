@@ -1,0 +1,16 @@
+id: saa-q-0028
+exam: saa-c03
+lang: es
+scenario: "El tráfico de un portal salta cada día laborable exactamente a las 7 de la mañana, y las instancias nuevas tardan varios minutos en estar listas."
+question: "¿Qué enfoque evita respuestas lentas a las 7 de la mañana?"
+options:
+  - { id: a, text: "Solo target tracking" }
+  - { id: b, text: "Scheduled o predictive scaling para añadir capacidad antes de las 7 de la mañana" }
+  - { id: c, text: "Usar instancias más pequeñas" }
+  - { id: d, text: "Desactivar las comprobaciones de estado" }
+explanation:
+  correct: "Scheduled scaling (o predictive scaling, que aprende patrones diarios) añade capacidad antes de un pico conocido."
+  wrong:
+    a: "Reacciona después de que sube la carga, así que la nueva capacidad llega tarde."
+    c: "Las instancias más pequeñas no están listas antes."
+    d: "Eso oculta las fallas."

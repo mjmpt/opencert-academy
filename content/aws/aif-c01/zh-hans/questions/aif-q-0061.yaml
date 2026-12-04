@@ -1,0 +1,19 @@
+id: aif-q-0061
+exam: aif-c01
+lang: zh-hans
+scenario: >
+  三名开发人员各自在代码中维护着一份生产提示词副本。团队希望集中存储一份带变量的提示词，能够测试不同变体并保存带编号的版本供应用程序调用。
+question: >
+  哪项 AWS 功能最合适？
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Bedrock Provisioned Throughput" }
+explanation:
+  correct: >
+    Amazon Bedrock Prompt Management 可集中存储带变量的可复用提示词，支持对比测试不同变体，并保存可供应用程序调用的固定版本。
+  wrong:
+    b: "AWS CloudTrail 用于记录 API 调用日志，不用于存储提示词。"
+    c: "SageMaker Feature Store 用于存储机器学习特征，而非提示词。"
+    d: "Provisioned Throughput 用于购买专用模型吞吐容量。"

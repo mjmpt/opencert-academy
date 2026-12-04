@@ -1,0 +1,16 @@
+id: netp-q-0042
+exam: netplus
+lang: es
+scenario: "Dos routers comparten una dirección IP virtual para que los hosts mantengan la misma puerta de enlace predeterminada si uno de ellos falla."
+question: "¿Qué tecnología es esta?"
+options:
+  - { id: a, text: "NAT" }
+  - { id: b, text: "STP" }
+  - { id: c, text: "Un protocolo de redundancia del primer salto, como VRRP" }
+  - { id: d, text: "Relay de DHCP" }
+explanation:
+  correct: "VRRP y protocolos similares ofrecen una dirección de puerta de enlace virtual compartida con conmutación automática."
+  wrong:
+    a: "Es traducción de direcciones."
+    b: "Es prevención de bucles en la capa 2."
+    d: "Reenvía las solicitudes de DHCP."

@@ -1,0 +1,16 @@
+id: cc-q-0039
+exam: isc2-cc
+lang: es
+scenario: "Una startup alquila máquinas virtuales a un proveedor de nube e instala en ellas su propio sistema operativo y sus aplicaciones."
+question: "¿Qué modelo de servicio es este, y quién aplica los parches del sistema operativo?"
+options:
+  - { id: a, text: "IaaS; el cliente aplica los parches del sistema operativo" }
+  - { id: b, text: "SaaS; el proveedor aplica todos los parches" }
+  - { id: c, text: "PaaS; el proveedor aplica los parches de la aplicación" }
+  - { id: d, text: "IaaS; el proveedor aplica los parches del sistema operativo" }
+explanation:
+  correct: "En IaaS el proveedor opera el hardware y la virtualización; el cliente administra el sistema operativo invitado y todo lo que está por encima."
+  wrong:
+    b: "En SaaS el cliente no instala ningún sistema operativo."
+    c: "En PaaS el cliente escribe la aplicación."
+    d: "En IaaS el sistema operativo es responsabilidad del cliente."

@@ -1,0 +1,16 @@
+id: az900-q-0114
+exam: az-900
+lang: zh-hant
+scenario: "資料必須能夠承受主要區域中一個資料中心的損壞，且在另一個區域中不需要保留複本。"
+question: "下列哪一項備援選項是符合此要求的最低標準？"
+options:
+  - { id: a, text: "區域備援儲存體 (ZRS)" }
+  - { id: b, text: "本地備援儲存體 (LRS)" }
+  - { id: c, text: "異地備援儲存體 (GRS)" }
+  - { id: d, text: "無備援" }
+explanation:
+  correct: "ZRS 在單一區域中的多個可用性區域之間保留三個複本。"
+  wrong:
+    b: "所有複本都在同一個資料中心。"
+    c: "增加了第二個區域，超出需求。"
+    d: "未提供此選項。"

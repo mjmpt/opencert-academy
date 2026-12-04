@@ -1,0 +1,111 @@
+---
+id: cissp-l-8.1
+exam: isc2-cissp
+lang: de
+title: "Sicherheit in den Software Development Life Cycle integrieren"
+summary: "Sicherheit in jede SDLC-Phase und Methodik (Wasserfall, Spiral, Agil, DevOps und DevSecOps) einbauen, mithilfe von Reifegradmodellen wie CMMI und OWASP SAMM, dem NIST SSDF sowie sicherem Betrieb, Change Management und integrierten Produktteams."
+---
+
+## Szenario
+
+Ein Fintech-Unternehmen liefert jede Woche neue Funktionen über eine automatisierte Pipeline aus. Die Sicherheit ist ein separates Team, das zweimal im Jahr einen Penetrationstest durchführt. Der letzte Test fand eine Autorisierungslücke, durch die jeder angemeldete Kunde die Kontoauszüge anderer Kunden einsehen konnte. Sie befand sich seit fünf Monaten in der Produktion, eingeführt in einem Sprint, in dem das Team eine Neugestaltung überstürzt hat. CTO und CISO sind sich einig, dass halbjährliche Tests mit wöchentlichen Releases nicht mithalten können. Sie beschließen, Sicherheit direkt in den Entwicklungslebenszyklus einzubauen, ihren Reifegrad zu messen und jedem Produktteam die Fähigkeiten und Werkzeuge zu geben, Probleme vor der Veröffentlichung zu erkennen.
+
+## Was Sie wissen müssen
+
+### Warum Sicherheit in den SDLC integrieren
+
+Fehler in den Anforderungen und im Design zu beheben kostet weitaus weniger als in der Produktion. Sicherheit, die erst am Ende hinzugefügt wird, wird zu einem Gate, das Releases verlangsamt und Probleme zu spät findet. Integration bedeutet, dass jede Phase Sicherheitsaktivitäten enthält, die von den Menschen verantwortet werden, die die Arbeit erledigen, mit Sicherheitsspezialisten als Coaches und Prüfern.
+
+### Sicherheitsaktivitäten nach Phase
+
+| Phase | Sicherheitsaktivitäten |
+|---|---|
+| Anforderungen (Requirements) | Sicherheits- und Datenschutzanforderungen, Missbrauchsfälle (Abuse Cases), Compliance-Vorgaben, Datenklassifizierung |
+| Design | Threat Modeling, Prinzipien für sicheres Design, Sicherheitsarchitektur-Review |
+| Implementierung | Richtlinien für sichere Programmierung, Peer Review, statische Analyse, Abhängigkeitsprüfung, Secrets Management |
+| Testen | Sicherheitstestfälle, dynamisches Testen, Fuzzing, Penetrationstests für Änderungen mit hohem Risiko |
+| Bereitstellung (Deployment) | Gehärtete Konfiguration, signierte Artefakte, sicherer Release-Prozess |
+| Betrieb und Wartung | Überwachung, Schwachstellenreaktion, Patchen von Komponenten, Vorfallsbehandlung |
+| Außerbetriebnahme (Disposal) | Datenaufbewahrung und Löschung, Stilllegung von Diensten und Schlüsseln |
+
+### Entwicklungsmethodiken
+
+- **Wasserfall (Waterfall)**: sequenzielle Phasen, die jeweils vor der nächsten abgeschlossen werden. Sicherheit passt natürlich an Phasen-Gates, aber die späte Entdeckung von Fehlern ist kostspielig.
+- **Spiralmodell (Spiral)**: iterative Zyklen mit expliziter **Risikoanalyse** in jeder Schleife. Sicherheitsrisiken können in jeder Iteration überprüft werden.
+- **Agil** (zum Beispiel Scrum): kurze Iterationen und kontinuierliches Feedback. Sicherheit funktioniert über Security Stories, Akzeptanzkriterien, eine sicherheitsbewusste Definition of Done und Security Champions in jedem Team.
+- **DevOps**: Entwicklung und Betrieb arbeiten mit Automatisierung und Continuous Delivery zusammen.
+- **DevSecOps**: DevOps mit Sicherheit, die durchgehend in die Pipeline integriert und automatisiert ist: automatisierte Tests, Richtlinienprüfungen und schnelles Feedback an Entwickler.
+
+Prototyping und Rapid Application Development existieren ebenfalls; das Prinzip bleibt gleich: Je schneller der Zyklus, desto mehr muss Sicherheit automatisiert und in die Routine des Teams eingebaut sein.
+
+### Reifegradmodelle
+
+Reifegradmodelle helfen einer Organisation einzuschätzen, wo sie steht, und Verbesserungen zu planen.
+
+- **CMMI (Capability Maturity Model Integration)** beschreibt fünf Stufen: Initial (ad hoc), Managed, Defined, Quantitatively Managed und Optimizing.
+- **OWASP SAMM (Software Assurance Maturity Model)** ist ein offenes Modell für Softwaresicherheit. Es gliedert Praktiken in Geschäftsfunktionen wie Governance, Design, Implementierung, Verifizierung und Betrieb, jeweils mit Reifegradstufen, sodass Teams Schritt für Schritt messen und sich verbessern können.
+- **BSIMM** beschreibt beobachtete Praktiken in vielen Organisationen und dient dem Vergleich.
+
+### Das NIST Secure Software Development Framework
+
+NIST SP 800-218, das **SSDF**, gruppiert sichere Entwicklungspraktiken in vier Bereiche: Organisation vorbereiten, Software schützen, gut gesicherte Software produzieren und auf Schwachstellen reagieren. Es ist ergebnisorientiert, lässt sich also auf jede Methodik anwenden, und wird häufig genutzt, um Erwartungen an Softwarelieferanten zu beschreiben.
+
+### Betrieb, Wartung und Change Management
+
+Softwaresicherheit geht nach der Veröffentlichung weiter. Änderungen am Produktionscode durchlaufen das **Change Management**: geprüft, getestet und genehmigt, mit der Möglichkeit zum Rollback. Schwachstellen, die nach der Veröffentlichung durch Tests, Kunden oder Forscher gemeldet werden, werden über einen definierten Schwachstellen-Reaktionsprozess triagiert und behoben. Zur Wartung gehört die Aktualisierung von Drittanbieterkomponenten, was selbst dann Änderungen erfordern kann, wenn sich der Anwendungscode nicht ändert.
+
+### Integrierte Produktteams
+
+Ein **integriertes Produktteam (IPT)** vereint die für ein Produkt erforderlichen Disziplinen wie Entwicklung, Test, Betrieb, Sicherheit, Produktverantwortliche und manchmal Recht in einem Team mit gemeinsamen Zielen. Sicherheit als Teammitglied statt als externes Gate erkennt Probleme früher und verbreitet Wissen. Viele Organisationen setzen **Security Champions** ein: Entwickler mit zusätzlicher Sicherheitsschulung, die als erste Anlaufstelle in ihrem Team dienen.
+
+### Sicherheitsanforderungen und Akzeptanzkriterien
+
+Sicherheitsarbeit lässt sich am einfachsten steuern, wenn sie am selben Ort wie die übrige Arbeit festgehalten wird. Eine User Story für eine Passwort-Zurücksetzen-Funktion kann Akzeptanzkriterien enthalten wie "der Reset-Link läuft nach 30 Minuten ab", "der Link funktioniert nur einmal" und "die Antwort verrät nicht, ob die E-Mail-Adresse existiert". Tester können jedes Kriterium prüfen, und der Product Owner kann die Story nicht als erledigt markieren, solange eines fehlschlägt. Missbrauchsfälle (Abuse Cases), aus Sicht des Angreifers geschrieben ("als Angreifer fordere ich Resets für viele Konten an, um gültige E-Mail-Adressen zu finden"), helfen Teams, an die Kontrollen zu denken, bevor der Code existiert. Anforderungen, die zu Tests nachverfolgt werden, liefern Auditoren zudem eine saubere Spur vom Risiko über die Kontrolle bis zum Nachweis.
+
+## So funktioniert es in der Praxis
+
+### Der Integrationsplan des Fintechs
+
+```text
+Anforderungen: jede User Story mit Kundendaten hat Autorisierungs-Akzeptanzkriterien
+               ("Benutzer sieht nur eigene Kontoauszüge")
+Design:        Threat Model für jede neue Funktion, die Datenflüsse ändert;
+               30-minütige Sitzung mit dem Security Champion
+Code:          Richtlinie für sichere Programmierung; Peer Review Pflicht; SAST und
+               Abhängigkeitsscan bei jedem Pull Request; Secrets-Scan blockiert Commits mit Schlüsseln
+Test:          automatisierte Autorisierungstests (Benutzer A kann Daten von Benutzer B nicht lesen);
+               nächtlicher DAST auf Staging
+Release:       signierte Build-Artefakte; Pipeline blockiert kritische Befunde ohne Genehmigung
+Betrieb:       Laufzeitüberwachung; SLA für Schwachstellenreaktion; Bug-Bounty-Programm
+Messung:       jährliche SAMM-Selbstbewertung; Ziel eine Stufe höher bei Verifizierung
+```
+
+### Wo die ursprüngliche Lücke entdeckt worden wäre
+
+Die Autorisierungslücke wäre an den Autorisierungs-Akzeptanzkriterien, den automatisierten benutzerübergreifenden Tests und wahrscheinlich am Threat Model für die Neugestaltung gescheitert. Drei unabhängige Prüfungen, alle vor der Veröffentlichung.
+
+## Häufige Fehler
+
+- **Sicherheit erst am Ende testen.** Späte Befunde sind teuer und verzögern Releases.
+- **Agil einführen, ohne Sicherheit anzupassen.** Sicherheit muss durch Stories, Kriterien und Automatisierung zu Sprints passen.
+- **DevSecOps als Tool-Kauf behandeln.** Es ist eine Arbeitsweise, unterstützt durch Werkzeuge.
+- **Reifegrad einmal messen und das Ergebnis abheften.** Nutzen Sie Modelle, um Verbesserungen zu planen und zu verfolgen.
+- **Arbeit nach der Veröffentlichung vergessen.** Schwachstellenreaktion und Komponenten-Updates gehören zum SDLC.
+- **Sicherheit nur als externes Gate.** Integrierte Teams und Champions erkennen Probleme früher.
+
+## Prüfungsschwerpunkt
+
+- Sicherheitsaktivitäten jeder SDLC-Phase zuordnen.
+- Wasserfall, Spiralmodell, Agil, DevOps und DevSecOps aus Sicherheitssicht vergleichen.
+- CMMI-Stufen, OWASP SAMM und den Zweck von Reifegradmodellen beschreiben.
+- Die Praxisbereiche des NIST SSDF beschreiben.
+- Die Rolle von Change Management und integrierten Produktteams bei der sicheren Entwicklung erklären.
+
+## Zusammenfassung
+
+- Sicherheit ist am günstigsten und wirksamsten, wenn sie in jede SDLC-Phase eingebaut wird.
+- Wasserfall nutzt Phasen-Gates; das Spiralmodell analysiert Risiken in jeder Schleife; Agil und DevSecOps automatisieren und integrieren.
+- CMMI, SAMM und BSIMM helfen, den Reifegrad zu messen und zu verbessern.
+- Das NIST SSDF gruppiert Praktiken in Vorbereiten, Schützen, Produzieren und Reagieren.
+- Change Management und Schwachstellenreaktion setzen Sicherheit nach der Veröffentlichung fort.
+- Integrierte Produktteams und Security Champions machen Sicherheit zum Teil der täglichen Arbeit.

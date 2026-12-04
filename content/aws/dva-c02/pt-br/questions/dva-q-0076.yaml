@@ -1,0 +1,16 @@
+id: dva-q-0076
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função grava em um banco de dados que aguenta apenas 50 conexões simultâneas. Durante picos, o Lambda escala muito além disso."
+question: "Qual configuração protege o banco de dados?"
+options:
+  - { id: a, text: "Reserved concurrency de 50 na função" }
+  - { id: b, text: "Provisioned concurrency de 50" }
+  - { id: c, text: "Um timeout maior" }
+  - { id: d, text: "Mais memória" }
+explanation:
+  correct: "A reserved concurrency limita as execuções simultâneas da função, o que restringe as conexões paralelas ao banco de dados."
+  wrong:
+    b: "Pré-inicializa ambientes, mas não limita a escala acima de 50."
+    c: "Aumenta o tempo que cada conexão fica aberta."
+    d: "Não limita a concorrência."

@@ -1,0 +1,16 @@
+id: sc200-q-0044
+exam: sc-200
+lang: ja
+scenario: "デバイス上の自動調査で、不審なファイルが「suspicious」の判定と保留中のアクションとともに証拠として一覧表示されています。"
+question: "アナリストはどこで修復を承認または拒否しますか？"
+options:
+  - { id: a, text: "デバイスのグループポリシー" }
+  - { id: b, text: "アクションセンター（Action center）" }
+  - { id: c, text: "Purview Audit" }
+  - { id: d, text: "ブックギャラリー" }
+explanation:
+  correct: "自動調査からの保留中の修復アクションは、アクションセンターで承認または拒否されます。"
+  wrong:
+    a: "関連ありません。"
+    c: "アクティビティ検索です。"
+    d: "視覚化ツールです。"

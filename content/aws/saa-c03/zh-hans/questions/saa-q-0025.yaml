@@ -1,0 +1,16 @@
+id: saa-q-0025
+exam: saa-c03
+lang: zh-hans
+scenario: "Windows 桌面用户需要通过 SMB 访问共享文件夹，并与公司的 Active Directory 集成。"
+question: "哪种服务符合要求？"
+options:
+  - { id: a, text: "Amazon EFS" }
+  - { id: b, text: "Amazon FSx for Windows File Server" }
+  - { id: c, text: "启用静态网站托管的 Amazon S3" }
+  - { id: d, text: "Amazon FSx for Lustre" }
+explanation:
+  correct: "FSx for Windows File Server 提供与 Active Directory 集成的 SMB 共享。"
+  wrong:
+    a: "EFS 是面向 Linux 的 NFS 文件系统。"
+    c: "不是 SMB 文件共享服务。"
+    d: "Lustre 用于 Linux 上的高性能计算。"

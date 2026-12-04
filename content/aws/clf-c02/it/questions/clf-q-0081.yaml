@@ -1,0 +1,16 @@
+id: clf-q-0081
+exam: clf-c02
+lang: it
+scenario: "Un'azienda deve avere la certezza che 20 istanze di un tipo specifico siano disponibili in una Availability Zone durante un evento di lancio di due giorni. Non vuole un impegno di un anno."
+question: "Quale opzione è adatta?"
+options:
+  - { id: a, text: "Spot Instances" }
+  - { id: b, text: "Una Reserved Instance di tre anni" }
+  - { id: c, text: "Dedicated Hosts" }
+  - { id: d, text: "On-Demand Capacity Reservations" }
+explanation:
+  correct: "On-Demand Capacity Reservations riservano capacità in una specifica Availability Zone per la durata desiderata, con addebito alle tariffe On-Demand, e si possono annullare."
+  wrong:
+    a: "La capacità Spot può essere ripresa da AWS."
+    b: "È un impegno lungo."
+    c: "Servono per le licenze e l'isolamento, non per la capacità di breve periodo."

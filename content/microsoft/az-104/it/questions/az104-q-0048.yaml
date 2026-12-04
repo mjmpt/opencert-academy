@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: it
+scenario: "Il team vuole monitorare nel tempo la latenza e la perdita di pacchetti tra il livello Web e un servizio di pagamento locale, con avvisi."
+question: "Quale funzionalità è adatta?"
+options:
+  - { id: a, text: "Registro attività" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP flow verify" }
+  - { id: d, text: "Monitoraggio connessione in Network Watcher" }
+explanation:
+  correct: "Monitoraggio connessione testa continuamente connettività, latenza e perdita di pacchetti tra gli endpoint e può generare avvisi."
+  wrong:
+    a: "Registra gli eventi del piano di controllo."
+    b: "Fornisce raccomandazioni."
+    c: "È una verifica NSG singola."

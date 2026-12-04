@@ -1,0 +1,16 @@
+id: ccsp-q-0113
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "软件成分分析扫描在构建产物中发现了一个包含已知严重 CVE 漏洞的库。"
+question: "应当如何处理？"
+options:
+  - { id: a, text: "忽略它，因为库是供应商的问题" }
+  - { id: b, text: "禁用扫描器" }
+  - { id: c, text: "删除 SBOM" }
+  - { id: d, text: "升级或替换该库并记录决策" }
+explanation:
+  correct: "第三方组件需要与自研代码同等的漏洞管理。"
+  wrong:
+    a: "对外交付的代码由公司自身承担责任。"
+    b: "掩盖了风险。"
+    c: "丧失了可视性。"

@@ -1,0 +1,21 @@
+id: az900-q-0004
+exam: az-900
+lang: zh-hans
+scenario: >
+  一家营销机构的开发人员希望发布一个用 .NET 编写的客户门户网站。
+  他们不希望安装、修补或备份任何操作系统。
+question: >
+  哪种服务类型符合此要求？
+options:
+  - { id: a, text: "基础设施即服务，使用 Windows 虚拟机" }
+  - { id: b, text: "平台即服务，使用 Azure App Service" }
+  - { id: c, text: "在机构办公室的服务器上进行本地托管" }
+  - { id: d, text: "基础设施即服务，使用 Azure Virtual Desktop" }
+explanation:
+  correct: >
+    平台即服务为您运行操作系统和运行时。Azure App Service 托管 Web 应用，
+    而客户无需管理底层操作系统。
+  wrong:
+    a: 虚拟机是 IaaS，因此开发人员需要安装和修补操作系统。
+    c: 本地托管将每一层（包括操作系统）都留给机构。
+    d: Azure Virtual Desktop 向用户交付桌面。它不是托管 Web 应用的方式。

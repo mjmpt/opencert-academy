@@ -1,0 +1,16 @@
+id: clf-q-0058
+exam: clf-c02
+lang: it
+scenario: "Un'azienda lascia in esecuzione su AWS i server di sviluppo per tutta la notte e ogni fine settimana, anche se gli sviluppatori lavorano solo dalle 8 alle 18 nei giorni feriali."
+question: "Quale modifica riduce più direttamente i costi?"
+options:
+  - { id: a, text: "Acquistare una Reserved Instance di tre anni per ogni server" }
+  - { id: b, text: "Pianificare l'arresto dei server al di fuori dell'orario di lavoro" }
+  - { id: c, text: "Spostare i server su Dedicated Hosts" }
+  - { id: d, text: "Attivare AWS Shield Advanced" }
+explanation:
+  correct: "Con il modello pay-as-you-go, arrestare le istanze quando nessuno le usa elimina gran parte del loro costo di calcolo. L'automazione è una parte centrale dell'economia del cloud."
+  wrong:
+    a: "Un impegno scontato le ore che potresti non usare affatto."
+    c: "I Dedicated Hosts servono per le licenze e la conformità e costano di più."
+    d: "Shield Advanced è una protezione da attacchi DDoS, non un risparmio sui costi."

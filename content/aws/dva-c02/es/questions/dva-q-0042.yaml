@@ -1,0 +1,16 @@
+id: dva-q-0042
+exam: dva-c02
+lang: es
+scenario: "Un desarrollador encuentra una clave de API que se subió a un repositorio Git el año pasado y que se borró en un commit posterior."
+question: "¿Qué debe ocurrir primero?"
+options:
+  - { id: a, text: "Rotar o revocar la clave, porque sigue en el historial del repositorio" }
+  - { id: b, text: "Nada, porque un commit posterior la borró" }
+  - { id: c, text: "Hacer privado el repositorio" }
+  - { id: d, text: "Cifrar el repositorio" }
+explanation:
+  correct: "Un secreto filtrado debe tratarse como comprometido y hay que rotarlo; después, trasladarlo a un almacén de secretos."
+  wrong:
+    b: "La clave sigue en el historial y puede copiarse."
+    c: "No deshace la exposición pasada."
+    d: "No revoca una clave filtrada."

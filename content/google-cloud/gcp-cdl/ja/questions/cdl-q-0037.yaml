@@ -1,0 +1,16 @@
+id: cdl-q-0037
+exam: gcp-cdl
+lang: ja
+scenario: "CISO が、Google Threat Intelligence は攻撃者に関するインサイトをどこから得ているのかを尋ねています。"
+question: "情報源の組み合わせとして正しいものはどれですか。"
+options:
+  - { id: a, text: "顧客の請求データとサポートチケット" }
+  - { id: b, text: "Google のグローバルな可視性、Mandiant のインシデント対応の専門知識、VirusTotal のクラウドソースのデータ" }
+  - { id: c, text: "公開されたソーシャルメディアの投稿のみ" }
+  - { id: d, text: "各顧客のプライベートな VM のデータ" }
+explanation:
+  correct: "Google Threat Intelligence は、Google のグローバルな可視性、Mandiant の最前線でのインシデント対応、VirusTotal のクラウドソースの脅威データを組み合わせています。"
+  wrong:
+    a: "これらは脅威インテリジェンスの情報源ではありません。"
+    c: "範囲が狭すぎ、挙げられている情報源でもありません。"
+    d: "Google は、インテリジェンスを作るために顧客の VM を読み取ることはありません。"

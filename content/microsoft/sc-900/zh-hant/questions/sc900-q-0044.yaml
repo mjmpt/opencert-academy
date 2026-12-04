@@ -1,0 +1,16 @@
+id: sc900-q-0044
+exam: sc-900
+lang: zh-hant
+scenario: "IT 必須查明上個月是誰開啟並下載了某個敏感 SharePoint 網站中的檔案。"
+question: "哪一項解決方案能提供這項記錄？"
+options:
+  - { id: a, text: "合規分數" }
+  - { id: b, text: "敏感度標籤" }
+  - { id: c, text: "條件式存取" }
+  - { id: d, text: "Microsoft Purview 稽核" }
+explanation:
+  correct: "稽核會將使用者與管理員的活動（例如檔案存取與下載）記錄在統一稽核記錄中。"
+  wrong:
+    a: "進度衡量指標。"
+    b: "分類內容。"
+    c: "登入時的存取決策。"

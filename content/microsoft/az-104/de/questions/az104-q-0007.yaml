@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: de
+scenario: "Ein Benutzer sieht eine VM im Portal, kann sie aber nicht starten."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Der Benutzer besitzt in diesem Bereich nur die Rolle Leser" }
+  - { id: b, text: "Die VM besitzt eine CanNotDelete-Sperre" }
+  - { id: c, text: "Dem Benutzer fehlt eine Microsoft 365-Lizenz" }
+  - { id: d, text: "Die VM befindet sich in einer Verfügbarkeitsgruppe" }
+explanation:
+  correct: "Leser erlaubt das Anzeigen, aber keine Aktionen; zum Starten einer VM ist eine Rolle mit der Startaktion erforderlich."
+  wrong:
+    b: "Diese Sperre blockiert das Löschen, nicht das Starten."
+    c: "Steht in keinem Zusammenhang mit Azure-Ressourcenaktionen."
+    d: "Beeinflusst Berechtigungen nicht."

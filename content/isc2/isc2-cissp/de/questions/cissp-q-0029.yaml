@@ -1,0 +1,16 @@
+id: cissp-q-0029
+exam: isc2-cissp
+lang: de
+scenario: "Neue Laptops treffen von einem Händler mit Herstellersoftware und Standardeinstellungen ein."
+question: "Was sollte geschehen, bevor Nutzende sie erhalten?"
+options:
+  - { id: a, text: "Nichts, Hersteller-Images sind sicher" }
+  - { id: b, text: "Die Nutzenden konfigurieren sie selbst" }
+  - { id: c, text: "Neuaufbau auf Basis der genehmigten gehärteten Baseline und Einbindung ins Management" }
+  - { id: d, text: "Zusätzliche Spiele für die Motivation installieren" }
+explanation:
+  correct: "Assets gehen auf Basis einer sicheren Baseline, eingebunden in das Management und erfasst im Inventar, in den Betrieb."
+  wrong:
+    a: "Standard-Images enthalten oft unnötige Software und schwache Einstellungen."
+    b: "Das führt zu uneinheitlichen und schwachen Konfigurationen."
+    d: "Das erhöht das Risiko."

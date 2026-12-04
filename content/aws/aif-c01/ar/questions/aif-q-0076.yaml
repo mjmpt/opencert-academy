@@ -1,0 +1,17 @@
+id: aif-q-0076
+exam: aif-c01
+lang: ar
+scenario: "يمكن لوكيل ذكاء اصطناعي استدعاء أداة ترجع تفاصيل الاتصال بالمريض. يحتاج الفريق إلى قواعد حتمية، خارج كود الوكيل، تسمح بالاستدعاء فقط للمرضى الموجودين في جدول المتصل نفسه."
+question: "ما هي إمكانيات AWS المناسبة لذلك؟"
+options:
+  - { id: a, text: "السياسة في Amazon Bedrock AgentCore مع AgentCore Gateway" }
+  - { id: b, text: "موجه نظام أقوى" }
+  - { id: c, text: "استدلال الدفعات في Amazon Bedrock" }
+  - { id: d, text: "Amazon SageMaker Model Monitor" }
+answer: [a]
+explanation:
+  correct: "تقوم السياسات في AgentCore باعتراض استدعاءات أدوات الوكيل من خلال AgentCore Gateway وتقييمها مقابل سياسات Cedar قبل السماح بالوصول."
+  wrong:
+    b: "توجه الموجهات النموذج ولكنها ليست إنفاذًا حتميًا."
+    c: "استدلال الدفعات هو وضع معالجة."
+    d: "يراقب Model Monitor جودة البيانات والنموذج."

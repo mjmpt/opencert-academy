@@ -1,0 +1,16 @@
+id: dva-q-0060
+exam: dva-c02
+lang: zh-hans
+scenario: "在更新生产堆栈之前，审阅人员必须查看是否有任何资源将被替换。"
+question: "哪项 CloudFormation 功能适合此需求？"
+options:
+  - { id: a, text: "堆栈输出" }
+  - { id: b, text: "偏移检测" }
+  - { id: c, text: "仅使用堆栈策略" }
+  - { id: d, text: "变更集" }
+explanation:
+  correct: "变更集会在模板更新实际运行之前列出其将执行的新增、修改和替换操作。"
+  wrong:
+    a: "在部署完成后显示值。"
+    b: "将线上资源与模板进行对比，而不是展示计划中的变更。"
+    c: "用于保护资源，但不会展示变更内容。"

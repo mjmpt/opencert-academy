@@ -1,0 +1,16 @@
+id: cc-q-0055
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名用户使用密码和硬件令牌生成的一次性验证码登录系统。"
+question: "为什么这属于多因素身份验证（MFA）？"
+options:
+  - { id: a, text: "它使用了两个密码" }
+  - { id: b, text: "它使用了两台设备" }
+  - { id: c, text: "它使用了加密技术" }
+  - { id: d, text: "它将“您所知道的信息”与“您所拥有的物品”结合了起来" }
+explanation:
+  correct: "MFA 需要至少两种不同类型的身份验证因素。"
+  wrong:
+    a: "两个密码属于同一种因素类型。"
+    b: "这并不是判定 MFA 的规则。"
+    c: "这与因素类型无关。"

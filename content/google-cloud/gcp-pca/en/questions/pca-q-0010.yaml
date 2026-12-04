@@ -1,0 +1,31 @@
+id: pca-q-0010
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An RTO of 4 hours and an RPO of 15 minutes must be met for a regional disaster at moderate cost."
+question: "Which DR pattern fits best?"
+options:
+  - { id: a, text: "Warm: replicated data in the DR region and infrastructure created from code when needed" }
+  - { id: b, text: "Cold with weekly backups only" }
+  - { id: c, text: "Hot active-active in two regions" }
+  - { id: d, text: "No DR" }
+answer: [a]
+explanation:
+  correct: "A warm pattern with continuous data replication and fast infrastructure creation meets moderate RTO and RPO."
+  wrong:
+    b: "RPO too large."
+    c: "Meets it but costs more than needed."
+    d: "Fails requirements."
+sources:
+  - url: https://cloud.google.com/architecture/dr-scenarios-planning-guide
+    title: "Disaster recovery planning guide"
+    checked: 2026-11-24
+    expect: ["recovery time objective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

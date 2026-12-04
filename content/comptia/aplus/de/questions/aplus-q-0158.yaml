@@ -1,0 +1,16 @@
+id: aplus-q-0158
+exam: aplus
+lang: de
+scenario: "MDM meldet, dass ein Firmen-Android-Smartphone gerootet ist."
+question: "Wie lautet die richtige Reaktion?"
+options:
+  - { id: a, text: "Den Zugriff auf Firmendaten sperren, das Gerät zurücksetzen und mit offizieller Firmware neu registrieren" }
+  - { id: b, text: "Eine Ausnahme genehmigen" }
+  - { id: c, text: "Es ignorieren" }
+  - { id: d, text: "Weitere Apps installieren" }
+explanation:
+  correct: "Gerootete Geräte verletzen das Sicherheitsmodell und bestehen die Compliance-Prüfung nicht."
+  wrong:
+    b: "Rooting hebt Schutzmechanismen auf."
+    c: "Risikoreich."
+    d: "Unrelevant."

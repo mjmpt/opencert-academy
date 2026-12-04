@@ -1,0 +1,16 @@
+id: sc900-q-0048
+exam: sc-900
+lang: ko
+scenario: "규정 준수 관리자는 데이터 보호 요구 사항을 추적하고, 작업을 담당자에게 할당하며, 점수로 진행 상황을 확인하려고 합니다."
+question: "어떤 도구가 적합합니까?"
+options:
+  - { id: a, text: "Microsoft Defender Vulnerability Management" }
+  - { id: b, text: "Azure Firewall Manager" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Entra ID Protection" }
+explanation:
+  correct: "Compliance Manager는 평가, 개선 작업, 규정 준수 점수를 사용합니다."
+  wrong:
+    a: "장치 취약점을 관리합니다."
+    b: "방화벽 정책을 관리합니다."
+    d: "ID 위험을 관리합니다."

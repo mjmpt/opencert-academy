@@ -1,0 +1,31 @@
+id: pca-q-0062
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Store managers resist a new inventory system designed without them."
+question: "What should the architect recommend?"
+options:
+  - { id: a, text: "Force adoption by deadline" }
+  - { id: b, text: "Remove the old system immediately" }
+  - { id: c, text: "Involve users, appoint champions, pilot in one region and train before rollout" }
+  - { id: d, text: "Ignore feedback" }
+answer: [c]
+explanation:
+  correct: "Organizational change management drives adoption through involvement and training."
+  wrong:
+    a: "Increases resistance."
+    b: "Disrupts operations."
+    d: "Leads to failure."
+sources:
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar"
+    checked: 2026-11-24
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

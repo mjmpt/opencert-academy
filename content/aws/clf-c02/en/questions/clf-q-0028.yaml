@@ -1,0 +1,36 @@
+id: clf-q-0028
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A video platform hosted in one AWS Region in Europe has slow load times for users in
+  Australia.
+question: >
+  Which service reduces latency by caching the content closer to those users?
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+answer: [b]
+explanation:
+  correct: >
+    CloudFront is a content delivery network that caches content at edge locations
+    around the world, close to viewers.
+  wrong:
+    a: Direct Connect links your own network to AWS.
+    c: Outposts puts AWS racks in your own datacenter.
+    d: Route 53 Resolver answers DNS queries inside VPCs; it does not cache video.
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: What is Amazon CloudFront? (AWS documentation)
+    checked: 2026-11-22
+    expect: ["edge locations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

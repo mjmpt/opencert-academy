@@ -1,0 +1,21 @@
+id: clf-q-0052
+exam: clf-c02
+lang: es
+scenario: >
+  Un banco quiere un technical account manager (TAM) asignado que conozca su entorno y participe
+  en las revisiones de arquitectura.
+question: >
+  ¿Qué plan de AWS Support incluye un TAM asignado?
+options:
+  - { id: a, text: "Basic" }
+  - { id: b, text: "AWS Business Support+" }
+  - { id: c, text: "AWS Enterprise Support" }
+  - { id: d, text: "AWS re:Post" }
+explanation:
+  correct: >
+    AWS Enterprise Support incluye un technical account manager asignado, igual que el nivel
+    superior AWS Unified Operations.
+  wrong:
+    a: "Basic cubre ayuda con la cuenta y la facturación y documentación."
+    b: "Business Support+ da soporte técnico 24x7 pero sin TAM asignado."
+    d: "re:Post es un sitio de preguntas y respuestas de la comunidad, no un plan de soporte."

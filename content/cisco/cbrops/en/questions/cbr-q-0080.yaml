@@ -1,0 +1,31 @@
+id: cbr-q-0080
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst has the SHA-256 hash of a malicious attachment from one mailbox."
+question: "What is the most useful next step with this artifact?"
+options:
+  - { id: a, text: "Change the hash to match a clean file" }
+  - { id: b, text: "Delete the hash from the report" }
+  - { id: c, text: "Assume no other host is affected" }
+  - { id: d, text: "Search EDR and email logs for the same hash on other systems" }
+answer: [d]
+explanation:
+  correct: "A file hash identifies the exact file. Searching for it shows the scope of the incident."
+  wrong:
+    a: "A hash cannot be changed to fit."
+    b: "It is a key indicator."
+    c: "That must be checked."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hash_function
+    title: "Hash function (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["hash"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

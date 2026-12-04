@@ -1,0 +1,31 @@
+id: jn-q-0049
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring vendor needs an account that can run show commands, ping and traceroute, and clear interface counters, but must not change the configuration."
+question: "Which predefined login class fits best?"
+options:
+  - { id: a, text: "super-user" }
+  - { id: b, text: "read-only" }
+  - { id: c, text: "unauthorized" }
+  - { id: d, text: "operator" }
+answer: [d]
+explanation:
+  correct: "The operator class allows monitoring and basic operational actions such as clear and network commands, without configuration rights."
+  wrong:
+    a: "This allows configuration changes."
+    b: "Read-only can view but not clear counters."
+    c: "This allows almost nothing."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-login-class-overview.html
+    title: "Login classes overview (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

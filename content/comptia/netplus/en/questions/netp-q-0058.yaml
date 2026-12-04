@@ -1,0 +1,31 @@
+id: netp-q-0058
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A building has a main room with core switches and smaller wiring closets on each floor."
+question: "What are the floor closets called?"
+options:
+  - { id: a, text: "MDF" }
+  - { id: b, text: "IDF" }
+  - { id: c, text: "Demarc" }
+  - { id: d, text: "SAN" }
+answer: [b]
+explanation:
+  correct: "Intermediate distribution frames serve floors and connect to the MDF."
+  wrong:
+    a: "The main distribution frame."
+    c: "Provider handoff point."
+    d: "Storage network."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

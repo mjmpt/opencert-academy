@@ -1,0 +1,72 @@
+# CompTIA Network+, exam N10-009 (V9). Facts read on the CompTIA certification page on 2026-11-23.
+# Domain names, weights, question maximum, duration, passing score and scale come from that page.
+# Objective titles: the exam objectives PDF is behind a login form, so the numbered objective titles
+# are `to confirm` against the PDF. Titles only; CompTIA bullets are never copied.
+checked: 2026-11-23
+
+exams:
+  - id: netplus
+    vendor: CompTIA
+    name: "CompTIA Network+"
+    code: N10-009
+    version: "V9 (N10-009), launched 2024-06-20"
+    target_for_content: true
+    exam_languages: [en, de, ja, pt, es]
+    language_notes: "English, German, Japanese, Portuguese and Spanish, read on the CompTIA page in the browser on 2026-11-24."
+    question_count: "maximum of 90 (multiple choice and performance-based)"
+    duration_minutes: 90
+    passing_score: "720 (scale 100-900)"
+    aliases: ["Network+", "Network Plus", "N10-009", "N10009", "CompTIA Network Plus"]
+    practice: { questions: 90, minutes: 90, scale_min: 100, scale_max: 900, pass: 720, note: "CompTIA lists a maximum of 90 questions, including performance-based items, in 90 minutes. Passing score 720 on a scale of 100 to 900." }
+    price_usd: "not stated on the certification page"
+    retirement: "usually three years after launch; CompTIA estimates 2027 (page read 2026-11-24)"
+    renewal: "Valid for three years; renew through CompTIA Continuing Education (page read 2026-11-24)"
+    sources:
+      - https://www.comptia.org/en-us/certifications/network/
+      - https://www.comptia.org/en-us/certifications/continuing-education/
+    domains:
+      - id: netp-1
+        name: Networking Concepts
+        weight: "23%"
+        objectives:
+          - { id: netp-1.1, name: "Explain concepts related to the Open Systems Interconnection (OSI) reference model" }
+          - { id: netp-1.2, name: "Compare and contrast networking appliances, applications, and functions" }
+          - { id: netp-1.3, name: "Summarize cloud concepts and connectivity options" }
+          - { id: netp-1.4, name: "Explain common networking ports, protocols, services, and traffic types" }
+          - { id: netp-1.5, name: "Compare and contrast transmission media and transceivers" }
+          - { id: netp-1.6, name: "Compare and contrast network topologies, architectures, and types" }
+          - { id: netp-1.7, name: "Given a scenario, use appropriate IPv4 network addressing" }
+          - { id: netp-1.8, name: "Summarize evolving use cases for modern network environments" }
+      - id: netp-2
+        name: Network Implementation
+        weight: "20%"
+        objectives:
+          - { id: netp-2.1, name: "Explain characteristics of routing technologies" }
+          - { id: netp-2.2, name: "Given a scenario, configure switching technologies and features" }
+          - { id: netp-2.3, name: "Given a scenario, select and configure wireless devices and technologies" }
+          - { id: netp-2.4, name: "Explain important factors of physical installations" }
+      - id: netp-3
+        name: Network Operations
+        weight: "19%"
+        objectives:
+          - { id: netp-3.1, name: "Explain the purpose of organizational processes and procedures" }
+          - { id: netp-3.2, name: "Given a scenario, use network monitoring technologies" }
+          - { id: netp-3.3, name: "Explain disaster recovery (DR) concepts" }
+          - { id: netp-3.4, name: "Given a scenario, implement IPv4 and IPv6 network services" }
+          - { id: netp-3.5, name: "Compare and contrast network access and management methods" }
+      - id: netp-4
+        name: Network Security
+        weight: "14%"
+        objectives:
+          - { id: netp-4.1, name: "Explain the importance of basic network security concepts" }
+          - { id: netp-4.2, name: "Summarize various types of attacks and their impact to the network" }
+          - { id: netp-4.3, name: "Given a scenario, apply network security features, defense techniques, and solutions" }
+      - id: netp-5
+        name: Network Troubleshooting
+        weight: "24%"
+        objectives:
+          - { id: netp-5.1, name: "Explain the troubleshooting methodology" }
+          - { id: netp-5.2, name: "Given a scenario, troubleshoot common cabling and physical interface issues" }
+          - { id: netp-5.3, name: "Given a scenario, troubleshoot common issues with network services" }
+          - { id: netp-5.4, name: "Given a scenario, troubleshoot common performance issues" }
+          - { id: netp-5.5, name: "Given a scenario, use the appropriate tool or protocol to solve networking issues" }

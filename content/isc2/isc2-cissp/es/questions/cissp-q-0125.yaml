@@ -1,0 +1,16 @@
+id: cissp-q-0125
+exam: isc2-cissp
+lang: es
+scenario: "Un consultor se entera de que un antiguo cliente tiene un sistema sin parchear expuesto a Internet. El cliente le pide que no diga nada para que el problema no aparezca en una próxima auditoría."
+question: "Según el Código de Ética de ISC2, ¿qué debe guiar primero al consultor?"
+options:
+  - { id: a, text: "La lealtad al cliente que paga los honorarios" }
+  - { id: b, text: "Avanzar en la profesión publicando la falla" }
+  - { id: c, text: "Proteger la sociedad, el bien común y la infraestructura" }
+  - { id: d, text: "Evitar cualquier acción que pueda costar negocio futuro" }
+explanation:
+  correct: "El primer canon es proteger la sociedad, el bien común, la confianza pública necesaria y la infraestructura. Los conflictos entre cánones se resuelven según su orden."
+  wrong:
+    a: "Los cánones ponen primero a la sociedad, no al cliente."
+    b: "Aquí la divulgación pública no es el primer deber."
+    d: "El interés comercial no es un canon."

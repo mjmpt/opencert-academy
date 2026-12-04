@@ -1,0 +1,16 @@
+id: cissp-q-0118
+exam: isc2-cissp
+lang: de
+scenario: "Angreifer haben über ein gestohlenes Repository-Token ein Build-Skript verändert, und die Pipeline hat ein Release mit Backdoor ausgeliefert."
+question: "Welche Kontrollen hätten dies am BESTEN verhindert?"
+options:
+  - { id: a, text: "Eine stärkere Web Application Firewall" }
+  - { id: b, text: "Mehr Antivirus-Software auf Benutzer-Laptops" }
+  - { id: c, text: "Längere Release-Zyklen" }
+  - { id: d, text: "MFA und Least Privilege für Repositories, geschützte Branches mit Review sowie signierte Builds" }
+explanation:
+  correct: "Die CI/CD-Pipeline und Repositories gehören zur Angriffsfläche (NIST SP 800-204D)."
+  wrong:
+    a: "Der Angriff erfolgte in der Build-Kette."
+    b: "Nicht der Angriffspfad."
+    c: "Sichert die Pipeline nicht ab."

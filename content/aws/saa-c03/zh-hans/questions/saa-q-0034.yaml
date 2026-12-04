@@ -1,0 +1,16 @@
+id: saa-q-0034
+exam: saa-c03
+lang: zh-hans
+scenario: "总部每天向 AWS 发送数 TB 数据，需要稳定的带宽和延迟，同时要求传输中加密。"
+question: "哪种设计符合要求？"
+options:
+  - { id: a, text: "AWS Direct Connect 并在其上运行站点到站点 VPN" }
+  - { id: b, text: "仅通过互联网运行站点到站点 VPN" }
+  - { id: c, text: "VPC 对等连接" }
+  - { id: d, text: "CloudFront" }
+explanation:
+  correct: "Direct Connect 提供专用且稳定的链路，在其上运行 IPsec VPN 可增加加密。"
+  wrong:
+    b: "性能会随互联网状况而波动。"
+    c: "对等连接用于连接 VPC，而非本地站点。"
+    d: "CloudFront 用于向用户分发内容。"

@@ -1,0 +1,16 @@
+id: clf-q-0037
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司希望注册域名、托管其 DNS 记录，并在主站点未能通过运行状况检查时将用户引导至备用站点。"
+question: "哪项 AWS 服务可以同时完成这三项任务？"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53" }
+  - { id: d, text: "Elastic Load Balancing" }
+explanation:
+  correct: "Route 53 提供域名注册、DNS 路由和运行状况检查功能，包括向备用端点的故障转移路由。"
+  wrong:
+    a: "CloudFront 是 CDN，不提供域名注册。"
+    b: "Global Accelerator 提供静态 IP 并通过 AWS 网络路由流量，但不托管 DNS 或注册域名。"
+    d: "负载均衡器在区域内分发流量，不提供域名注册。"

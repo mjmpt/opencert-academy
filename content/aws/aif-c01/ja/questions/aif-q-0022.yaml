@@ -1,0 +1,16 @@
+id: aif-q-0022
+exam: aif-c01
+lang: ja
+scenario: "あるサポートチームは、それぞれに正しいカテゴリを付与した5件のラベル付きメール例を分類プロンプトに追加しています。"
+question: "これはどの手法ですか。"
+options:
+  - { id: a, text: "Zero-shotプロンプティング" }
+  - { id: b, text: "Few-shotプロンプティング" }
+  - { id: c, text: "ファインチューニング" }
+  - { id: d, text: "Chain-of-thoughtプロンプティング" }
+explanation:
+  correct: "プロンプトに複数の例を含める手法はFew-shotプロンプティングです。"
+  wrong:
+    a: "Zero-shotプロンプティングには例が含まれません。"
+    c: "ファインチューニングはトレーニングを通じてモデルの重みを変更します。"
+    d: "Chain-of-thoughtプロンプティングは段階的な推論を求めます。"

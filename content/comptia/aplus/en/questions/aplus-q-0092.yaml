@@ -1,0 +1,31 @@
+id: aplus-q-0092
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A PC slows down every day at 15:00 when an old backup tool runs."
+question: "Which tool shows and disables the scheduled job?"
+options:
+  - { id: a, text: "Disk Management" }
+  - { id: b, text: "Task Scheduler" }
+  - { id: c, text: "Device Manager" }
+  - { id: d, text: "Certificate Manager" }
+answer: [b]
+explanation:
+  correct: "Task Scheduler lists and controls scheduled tasks."
+  wrong:
+    a: "Disks and volumes."
+    c: "Hardware."
+    d: "Certificates."
+sources:
+  - url: https://learn.microsoft.com/en-us/sysinternals/
+    title: "Sysinternals (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["sysinternals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

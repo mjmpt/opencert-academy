@@ -1,0 +1,31 @@
+id: sp8-q-0047
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An investigator records each person who handled a seized laptop, when, and why."
+question: "What is this record called?"
+options:
+  - { id: a, text: "Legal hold" }
+  - { id: b, text: "Chain of custody" }
+  - { id: c, text: "Root cause analysis" }
+  - { id: d, text: "Playbook" }
+answer: [b]
+explanation:
+  correct: "Chain of custody documents evidence handling so it remains admissible."
+  wrong:
+    a: "That preserves data for litigation."
+    c: "That explains how an incident happened."
+    d: "That describes response steps."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-22
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

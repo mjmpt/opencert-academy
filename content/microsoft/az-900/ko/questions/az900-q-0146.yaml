@@ -1,0 +1,17 @@
+id: az900-q-0146
+exam: az-900
+lang: ko
+scenario: "규제 기관이 Azure SQL, SharePoint 및 S3 버킷에 걸쳐 고객의 개인 데이터가 어디에 저장되어 있는지 묻습니다."
+question: "해당 데이터를 검색하고 분류하는 데 도움이 되는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+answer: [d]
+explanation:
+  correct: "Purview는 Azure, Microsoft 365, 온프레미스 및 기타 클라우드 전반의 데이터를 스캔하고 분류합니다."
+  wrong:
+    a: "데이터 내용이 아니라 리소스 설정을 다룹니다."
+    b: "구성 조언을 제공합니다."
+    c: "원격 분석 데이터를 수집합니다."

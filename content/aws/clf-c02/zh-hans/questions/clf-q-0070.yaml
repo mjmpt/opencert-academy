@@ -1,0 +1,16 @@
+id: clf-q-0070
+exam: clf-c02
+lang: zh-hans
+scenario: "洛杉矶的一家媒体公司需要为其使用 AWS 计算资源的视频编辑工作站提供个位数毫秒级延迟，且计算资源需靠近其办公室。"
+question: "哪种基础设施选项符合要求？"
+options:
+  - { id: a, text: "AWS Local Zones" }
+  - { id: b, text: "AWS Outposts" }
+  - { id: c, text: "在较远区域中增加一个可用区" }
+  - { id: d, text: "仅使用 Amazon CloudFront 边缘缓存" }
+explanation:
+  correct: "Local Zones 将 AWS 计算和存储部署在靠近用户的大型都市区，以实现极低的延迟。"
+  wrong:
+    b: "Outposts 将 AWS 硬件安装在您自己的数据中心内。"
+    c: "较远的区域会增加延迟。"
+    d: "CloudFront 用于缓存内容，不能运行视频编辑所需的计算负载。"

@@ -1,0 +1,31 @@
+id: cissp-q-0123
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-8.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Code builds an SQL query by joining user input into a string."
+question: "What is the BEST fix?"
+options:
+  - { id: a, text: "Parameterized queries" }
+  - { id: b, text: "Hiding error messages only" }
+  - { id: c, text: "Client-side validation only" }
+  - { id: d, text: "Encrypting the database" }
+answer: [a]
+explanation:
+  correct: "Parameterized queries keep data separate from code, preventing SQL injection."
+  wrong:
+    b: "Does not stop injection."
+    c: "Can be bypassed."
+    d: "Does not stop injection."
+sources:
+  - url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+    title: "Input Validation Cheat Sheet (OWASP)"
+    checked: 2026-11-23
+    expect: ["input validation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

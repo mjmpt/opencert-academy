@@ -1,0 +1,16 @@
+id: a85-q-0043
+exam: hpe6-a85
+lang: es
+scenario: "Switches del mismo modelo llegan con tres versiones de firmware diferentes."
+question: "¿Qué debe ocurrir durante la preparación previa?"
+options:
+  - { id: a, text: "Dejarlos así; las versiones no importan" }
+  - { id: b, text: "Alinearlos a una única versión de firmware aprobada" }
+  - { id: c, text: "Usar la versión más antigua" }
+  - { id: d, text: "Restaurar todos solo a los valores de fábrica" }
+explanation:
+  correct: "La preparación previa alinea el firmware para que el comportamiento sea uniforme y cuente con soporte."
+  wrong:
+    a: "Las versiones mixtas provocan un comportamiento inconsistente."
+    c: "No es una regla de selección."
+    d: "No alinea las versiones."

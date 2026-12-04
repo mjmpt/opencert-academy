@@ -1,0 +1,31 @@
+id: ccna-q-0050
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rogue home router plugged into a dorm port hands out wrong IP addresses."
+question: "Which feature prevents this?"
+options:
+  - { id: a, text: "Storm control" }
+  - { id: b, text: "DHCP snooping with only uplinks trusted" }
+  - { id: c, text: "PortFast" }
+  - { id: d, text: "LLDP" }
+answer: [b]
+explanation:
+  correct: "DHCP snooping drops DHCP server messages arriving on untrusted ports."
+  wrong:
+    a: "It limits broadcast volume."
+    c: "It speeds up port forwarding."
+    d: "It discovers neighbors."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/concept/port-security-dhcp-snooping.html
+    title: "DHCP snooping (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["DHCP snooping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

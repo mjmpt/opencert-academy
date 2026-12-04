@@ -1,0 +1,16 @@
+id: aplus-q-0074
+exam: aplus
+lang: de
+scenario: "Ein Beamer schaltet sich nach 20 Minuten von selbst ab; sein Menü zeigt eine Temperaturwarnung."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Falsche Auflösung" }
+  - { id: b, text: "Fehler im HDMI-Kabel" }
+  - { id: c, text: "Alter Grafiktreiber" }
+  - { id: d, text: "Verstopfter Luftfilter oder blockierte Lüftungsöffnungen" }
+explanation:
+  correct: "Lampenbeamer überhitzen, wenn der Luftstrom blockiert ist."
+  wrong:
+    a: "Würde nicht zu Abschaltungen führen."
+    b: "Würde zu Signalverlust führen."
+    c: "Steht in keinem Zusammenhang mit der Temperatur."

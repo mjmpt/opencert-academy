@@ -1,0 +1,16 @@
+id: sc200-q-0019
+exam: sc-200
+lang: es
+scenario: "Los registros de actividad de Azure de 40 suscripciones deben llegar al espacio de trabajo de Sentinel, incluidas las suscripciones creadas más adelante."
+question: "¿Cuál es el mejor método?"
+options:
+  - { id: a, text: "Configurar cada suscripción a mano" }
+  - { id: b, text: "Usar un libro de trabajo" }
+  - { id: c, text: "Asignar una directiva de Azure que despliegue una configuración de diagnóstico para enviar los registros de actividad al espacio de trabajo" }
+  - { id: d, text: "Instalar AMA en una VM" }
+explanation:
+  correct: "La configuración de diagnóstico envía los registros de actividad al espacio de trabajo, y Azure Policy la aplica a gran escala, incluso a las suscripciones nuevas."
+  wrong:
+    a: "No cubre las suscripciones nuevas."
+    b: "No recopila datos."
+    d: "Los registros de actividad no los recopila un agente."

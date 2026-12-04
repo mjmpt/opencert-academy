@@ -1,0 +1,16 @@
+id: saa-q-0037
+exam: saa-c03
+lang: zh-hant
+scenario: "一家公司希望透過現有網路將 400 TB 資料從地端 NAS 移至 Amazon S3，並要求具備排程與資料驗證功能。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams" }
+  - { id: b, text: "AWS Transfer Family" }
+  - { id: c, text: "AWS DataSync" }
+  - { id: d, text: "Amazon Athena" }
+explanation:
+  correct: "DataSync 可自動化從 NFS、SMB 與其他儲存系統到 AWS 的線上傳輸，並具備排程與完整性檢查功能。"
+  wrong:
+    a: "該服務用於串流資料記錄。"
+    b: "該服務為合作夥伴提供 SFTP 端點。"
+    d: "該服務用於查詢資料。"

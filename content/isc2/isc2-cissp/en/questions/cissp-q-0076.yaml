@@ -1,0 +1,31 @@
+id: cissp-q-0076
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team plans a penetration test of production systems."
+question: "What must be in place BEFORE testing starts?"
+options:
+  - { id: a, text: "Written authorization with scope and rules of engagement" }
+  - { id: b, text: "A finished remediation plan" }
+  - { id: c, text: "Press release" }
+  - { id: d, text: "New firewall hardware" }
+answer: [a]
+explanation:
+  correct: "Testing without written permission and agreed scope can be illegal and dangerous."
+  wrong:
+    b: "That follows the test."
+    c: "Not needed."
+    d: "Not a prerequisite."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-23
+    expect: ["information security testing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

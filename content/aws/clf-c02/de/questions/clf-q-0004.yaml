@@ -1,0 +1,16 @@
+id: clf-q-0004
+exam: clf-c02
+lang: de
+scenario: "Nach einer Überprüfung beschließt ein Team, mehrmals täglich kleine Änderungen über eine automatisierte Pipeline bereitzustellen, mit einer schnellen Möglichkeit, jede Änderung zurückzurollen."
+question: "Zu welcher Säule des AWS Well-Architected Framework gehört diese Praxis?"
+options:
+  - { id: a, text: "Leistungseffizienz" }
+  - { id: b, text: "Nachhaltigkeit" }
+  - { id: c, text: "Kostenoptimierung" }
+  - { id: d, text: "Betriebliche Exzellenz" }
+explanation:
+  correct: "Kleine, häufige, umkehrbare Änderungen und automatisierte Abläufe sind Kernpraktiken der Säule Betriebliche Exzellenz."
+  wrong:
+    a: "Leistungseffizienz betrifft die Auswahl und effiziente Nutzung von Ressourcen bei sich ändernder Nachfrage."
+    b: "Nachhaltigkeit betrifft die Verringerung der Umweltauswirkungen."
+    c: "Kostenoptimierung betrifft die Vermeidung unnötiger Ausgaben."

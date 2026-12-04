@@ -1,0 +1,16 @@
+id: cc-q-0097
+exam: isc2-cc
+lang: de
+scenario: "Ein Helpdesk-Mitarbeiter kann Passwörter zurücksetzen, aber keine Firewall-Regeln ändern."
+question: "Welches Prinzip wird hier angewendet?"
+options:
+  - { id: a, text: "Prinzip der geringsten Rechte (Least Privilege)" }
+  - { id: b, text: "Vier-Augen-Prinzip (Dual Control)" }
+  - { id: c, text: "Jobrotation" }
+  - { id: d, text: "Verfügbarkeit" }
+explanation:
+  correct: "Das Prinzip der geringsten Rechte gewährt nur die Berechtigungen, die für die jeweilige Aufgabe erforderlich sind."
+  wrong:
+    b: "Dual Control erfordert die gleichzeitige Mitwirkung zweier Personen."
+    c: "Jobrotation bezeichnet den regelmäßigen Wechsel von Aufgabenbereichen."
+    d: "Verfügbarkeit ist ein allgemeines Schutzziel."

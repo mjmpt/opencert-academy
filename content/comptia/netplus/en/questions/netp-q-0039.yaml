@@ -1,0 +1,31 @@
+id: netp-q-0039
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router learns the same network from OSPF and from a static route."
+question: "Which value decides which route is installed?"
+options:
+  - { id: a, text: "Hop count" }
+  - { id: b, text: "Administrative distance" }
+  - { id: c, text: "MAC address" }
+  - { id: d, text: "TTL" }
+answer: [b]
+explanation:
+  correct: "Administrative distance ranks route sources; the lower value wins, and static routes usually beat OSPF."
+  wrong:
+    a: "A RIP metric, not used to compare different sources."
+    c: "Layer 2."
+    d: "Packet lifetime."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2"
+    checked: 2026-11-24
+    expect: ["link-state"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

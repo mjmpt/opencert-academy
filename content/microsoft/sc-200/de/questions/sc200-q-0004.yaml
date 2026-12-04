@@ -1,0 +1,16 @@
+id: sc200-q-0004
+exam: sc-200
+lang: de
+scenario: "Analysten müssen Live-Response-Sitzungen auf Geräten ausführen können, aber die Option ist auf der Geräteseite nicht verfügbar."
+question: "Was muss eingeschaltet werden?"
+options:
+  - { id: a, text: "Manipulationsschutz" }
+  - { id: b, text: "Eine ASR-Regel" }
+  - { id: c, text: "Ein Sentinel-Playbook" }
+  - { id: d, text: "Live Response in den erweiterten Funktionen von Defender for Endpoint" }
+explanation:
+  correct: "Live Response wird unter Settings > Endpoints > Advanced features aktiviert. Die Ausführung nicht signierter Skripte ist eine eigene Einstellung."
+  wrong:
+    a: "Schützt die Einstellungen, aktiviert aber keine Live Response."
+    b: "Hat damit nichts zu tun."
+    c: "Läuft in Sentinel, nicht auf den Geräten."

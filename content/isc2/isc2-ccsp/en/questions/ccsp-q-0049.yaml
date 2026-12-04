@@ -1,0 +1,31 @@
+id: ccsp-q-0049
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk workshop is listing threats that are specific to multi-tenant virtualization."
+question: "Which threat could let one tenant affect others on the same host?"
+options:
+  - { id: a, text: "Phishing of the tenant's staff" }
+  - { id: b, text: "Weak passwords on a SaaS account" }
+  - { id: c, text: "Expired TLS certificates" }
+  - { id: d, text: "A virtual machine escape that compromises the hypervisor" }
+answer: [d]
+explanation:
+  correct: "If an attacker breaks out of a guest into the hypervisor, every guest on that host is exposed; hypervisor hardening and patching address this."
+  wrong:
+    a: "Not specific to virtualization."
+    b: "Not specific to shared hosts."
+    c: "Availability issue, not cross-tenant."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,23 @@
+id: az900-q-0012
+exam: az-900
+lang: es
+scenario: >
+  Un servicio meteorológico guarda imágenes de radar en Azure Storage. Los datos
+  deben sobrevivir a una caída regional completa, y una herramienta de informes en
+  otra región debe poder leer las imágenes en cualquier momento, sin esperar a una
+  conmutación por error.
+question: >
+  ¿Qué opción de redundancia cumple las dos necesidades?
+options:
+  - { id: a, text: "Almacenamiento con redundancia local (LRS)" }
+  - { id: b, text: "Almacenamiento con redundancia de zona (ZRS)" }
+  - { id: c, text: "Almacenamiento con redundancia geográfica (GRS)" }
+  - { id: d, text: "Almacenamiento con redundancia geográfica con acceso de lectura (RA-GRS)" }
+explanation:
+  correct: >
+    RA-GRS copia los datos a una región secundaria, así que sobrevive a una caída
+    regional, y permite leer desde la región secundaria en cualquier momento.
+  wrong:
+    a: "LRS guarda todas las copias en un único centro de datos, así que una caída regional se las lleva todas."
+    b: "ZRS reparte las copias entre las zonas de una sola región."
+    c: "GRS replica a una región secundaria, pero esta solo se puede leer después de una conmutación por error."

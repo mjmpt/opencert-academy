@@ -1,0 +1,31 @@
+id: ccsp-q-0037
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud provider processes personal data on behalf of an app company."
+question: "What is the provider's role?"
+options:
+  - { id: a, text: "Data controller" }
+  - { id: b, text: "Data subject" }
+  - { id: c, text: "Regulator" }
+  - { id: d, text: "Data processor" }
+answer: [d]
+explanation:
+  correct: "Processors act on the controller's instructions under a processing agreement."
+  wrong:
+    a: "Decides purposes and means."
+    b: "The person the data is about."
+    c: "Enforces law."
+sources:
+  - url: https://www.iso.org/standard/27018
+    title: "ISO/IEC 27018:2025, Guidelines for protection of PII in public clouds acting as PII processors"
+    checked: 2026-11-27
+    expect: ["27018"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pca-q-0034
+exam: gcp-pca
+lang: ja
+scenario: "Dataflowのパイプラインは、Editorロールを持つ既定のCompute Engineのサービスアカウントで実行されています。"
+question: "アーキテクトは何を変更すべきですか。"
+options:
+  - { id: a, text: "パイプラインに必要なロールだけを持つ専用のサービスアカウントを使う" }
+  - { id: b, text: "既定のアカウントにOwnerを与える" }
+  - { id: c, text: "利用者の個人アカウントを使う" }
+  - { id: d, text: "何もしない" }
+explanation:
+  correct: "各作業負荷は、最小権限の専用のサービスアカウントで実行すべきです。"
+  wrong:
+    b: "権限が増えてしまいます。"
+    c: "適切ではありません。"
+    d: "最小権限の原則に違反します。"

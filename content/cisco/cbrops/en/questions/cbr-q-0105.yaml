@@ -1,0 +1,31 @@
+id: cbr-q-0105
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Without any alert, an analyst forms the idea that attackers may be using scheduled tasks for persistence, then searches all endpoints for unusual tasks."
+question: "What activity is this?"
+options:
+  - { id: a, text: "Malware analysis" }
+  - { id: b, text: "Vulnerability scanning" }
+  - { id: c, text: "Incident triage" }
+  - { id: d, text: "Threat hunting" }
+answer: [d]
+explanation:
+  correct: "Threat hunting is proactive and hypothesis-driven: analysts search for threats that have evaded existing detections."
+  wrong:
+    a: "That examines a sample."
+    b: "Finds weaknesses, not attackers."
+    c: "Starts from an alert."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["threat intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

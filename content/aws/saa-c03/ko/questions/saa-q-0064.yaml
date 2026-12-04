@@ -1,0 +1,16 @@
+id: saa-q-0064
+exam: saa-c03
+lang: ko
+scenario: "Lambda 함수가 수천 개의 짧은 데이터베이스 연결을 열어 RDS 연결 한도를 소진하고 있습니다."
+question: "무엇을 추가해야 합니까?"
+options:
+  - { id: a, text: "더 큰 S3 버킷" }
+  - { id: b, text: "CloudFront" }
+  - { id: c, text: "더 많은 Lambda 메모리" }
+  - { id: d, text: "Amazon RDS Proxy" }
+explanation:
+  correct: "RDS Proxy는 데이터베이스 연결을 풀링하고 공유합니다."
+  wrong:
+    a: "관련이 없습니다."
+    b: "관련이 없습니다."
+    c: "연결을 풀링하지 않습니다."

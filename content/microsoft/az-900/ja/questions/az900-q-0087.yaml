@@ -1,0 +1,16 @@
+id: az900-q-0087
+exam: az-900
+lang: ja
+scenario: "企業がCRMのためにIaaS、PaaS、およびSaaSを比較しています。"
+question: "最小限の管理労力と最小限の制御を提供するオプションはどれですか。"
+options:
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "SaaS" }
+  - { id: c, text: "PaaS" }
+  - { id: d, text: "オンプレミス" }
+explanation:
+  correct: "SaaSは顧客による管理が最も少なく、柔軟性も最も低くなります。"
+  wrong:
+    a: "最大の制御と最大の労力が必要です。"
+    c: "中間的な位置づけです。"
+    d: "すべてのうちで最も労力がかかります。"

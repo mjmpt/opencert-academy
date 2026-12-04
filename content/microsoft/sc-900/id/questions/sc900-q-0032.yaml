@@ -1,0 +1,16 @@
+id: sc900-q-0032
+exam: sc-900
+lang: id
+scenario: "Laptop yang terinfeksi harus diisolasi dari jaringan sementara penyelidik mempertahankan akses jarak jauh ke laptop tersebut."
+question: "Produk manakah yang menyediakan isolasi perangkat serta deteksi dan respons endpoint?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365" }
+  - { id: b, text: "Microsoft Purview Audit" }
+  - { id: c, text: "Microsoft Defender for Endpoint" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "Defender for Endpoint menyediakan EDR dan tindakan respons seperti mengisolasi perangkat."
+  wrong:
+    a: "Email dan kolaborasi."
+    b: "Log aktivitas."
+    d: "Penyimpanan rahasia."

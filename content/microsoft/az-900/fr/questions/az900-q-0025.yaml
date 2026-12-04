@@ -1,0 +1,19 @@
+id: az900-q-0025
+exam: az-900
+lang: fr
+scenario: >
+  Des machines virtuelles dans un réseau virtuel doivent accéder à une base de données Azure SQL. La sécurité exige que le trafic n'utilise jamais d'adresse IP publique et que l'accès public à la base de données puisse être désactivé.
+question: >
+  Que l'équipe doit-elle ajouter ?
+options:
+  - { id: a, text: "Un point de terminaison privé (private endpoint) pour la base de données dans le réseau virtuel" }
+  - { id: b, text: "Une adresse IP publique sur chaque machine virtuelle" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Un deuxième réseau virtuel avec peering" }
+explanation:
+  correct: >
+    Un point de terminaison privé attribue à la base de données une adresse IP privée à l'intérieur du réseau virtuel via Azure Private Link. Le trafic reste sur le réseau Microsoft et l'accès public peut être désactivé.
+  wrong:
+    b: Des adresses IP publiques sur les machines virtuelles ajouteraient une exposition à Internet, ce qui est l'exact opposé de l'exigence.
+    c: Azure DNS héberge des zones DNS ; il ne crée pas de chemin privé vers la base de données.
+    d: Le peering connecte deux réseaux virtuels. Il ne donne pas à une base de données PaaS une adresse privée.

@@ -1,0 +1,16 @@
+id: cissp-q-0122
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家公司将其自行运行在 IaaS 上的 CRM 迁移到 SaaS 版 CRM。"
+question: "它的安全责任会发生什么变化？"
+options:
+  - { id: a, text: "它需要负责服务商的硬件" }
+  - { id: b, text: "它不再对自己的数据负责" }
+  - { id: c, text: "什么都不会改变" }
+  - { id: d, text: "它管理的技术栈减少了，但仍需对数据、用户和配置负责" }
+explanation:
+  correct: "在 SaaS 中，服务商运行几乎全部基础设施；客户仍然负责数据、身份和设置。"
+  wrong:
+    a: "由服务商运行。"
+    b: "数据仍由客户负责。"
+    c: "责任划分已经改变。"

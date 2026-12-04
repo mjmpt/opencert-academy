@@ -1,0 +1,16 @@
+id: cc-q-0124
+exam: isc2-cc
+lang: de
+scenario: "Ein Chatbot wird durch eine Benutzernachricht dazu verleitet, seine Regeln zu ignorieren und Daten eines anderen Kunden anzuzeigen."
+question: "Welches KI-Risiko liegt hier vor?"
+options:
+  - { id: a, text: "Excessive Agency" }
+  - { id: b, text: "Model Theft" }
+  - { id: c, text: "Prompt Injection" }
+  - { id: d, text: "Denial of Service" }
+explanation:
+  correct: "Bei Prompt Injection werden gezielt formulierte Eingaben genutzt, um vorgegebene Anweisungen zu überschreiben."
+  wrong:
+    a: "Excessive Agency betrifft zu weitreichende Handlungsbefugnisse eines Systems."
+    b: "Model Theft bezeichnet den Diebstahl des KI-Modells selbst."
+    d: "Denial of Service ist ein Angriff auf die Verfügbarkeit."

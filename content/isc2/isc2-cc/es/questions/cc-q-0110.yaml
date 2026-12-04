@@ -1,0 +1,16 @@
+id: cc-q-0110
+exam: isc2-cc
+lang: es
+scenario: "Un contenedor de almacenamiento en la nube con archivos de clientes quedó abierto a internet."
+question: "Según la responsabilidad compartida, ¿quién es responsable?"
+options:
+  - { id: a, text: "El cliente, porque la configuración y los datos siempre son del cliente" }
+  - { id: b, text: "El proveedor, siempre" }
+  - { id: c, text: "Nadie" }
+  - { id: d, text: "El proveedor de internet" }
+explanation:
+  correct: "Los clientes siempre son dueños de sus datos, sus accesos y su configuración."
+  wrong:
+    b: "El proveedor protege la plataforma, no la configuración del cliente."
+    c: "La responsabilidad es compartida, no inexistente."
+    d: "No tiene relación."

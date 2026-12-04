@@ -1,0 +1,31 @@
+id: ace-q-0003
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants separate dev and prod environments for each of three departments, with department-wide IAM grants applied once."
+question: "Which structure fits best?"
+options:
+  - { id: a, text: "One project with labels for department and environment" }
+  - { id: b, text: "One organization per department" }
+  - { id: c, text: "Separate billing accounts only" }
+  - { id: d, text: "A folder per department containing dev and prod projects, with roles granted at the folder level" }
+answer: [d]
+explanation:
+  correct: "Folders group projects so IAM and organization policies applied to a folder are inherited by its projects."
+  wrong:
+    a: "Labels do not separate IAM boundaries well."
+    b: "Overly complex; organizations map to a domain."
+    c: "Billing does not structure access."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Google Cloud)"
+    checked: 2026-11-22
+    expect: ["folders"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

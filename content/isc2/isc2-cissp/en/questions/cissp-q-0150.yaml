@@ -1,0 +1,31 @@
+id: cissp-q-0150
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new data center design places the building behind landscaping and low walls with a single visible entrance, and good lighting along the paths."
+question: "Which approach is the designer applying?"
+options:
+  - { id: a, text: "Crime prevention through environmental design" }
+  - { id: b, text: "Tempest shielding" }
+  - { id: c, text: "Hot and cold aisles" }
+  - { id: d, text: "Fail secure design" }
+answer: [a]
+explanation:
+  correct: "CPTED uses natural surveillance, natural access control and territorial reinforcement to discourage intruders."
+  wrong:
+    b: "About emanations."
+    c: "About cooling."
+    d: "About doors on power loss."
+sources:
+  - url: https://www.cisa.gov/topics/physical-security
+    title: "Physical Security (CISA)"
+    checked: 2026-11-26
+    expect: ["physical security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

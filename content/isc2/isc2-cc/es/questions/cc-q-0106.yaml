@@ -1,0 +1,16 @@
+id: cc-q-0106
+exam: isc2-cc
+lang: es
+scenario: "La laptop infectada de un estudiante llegó al servidor de nóminas en una red plana."
+question: "¿Qué cambio de diseño limita mejor esto?"
+options:
+  - { id: a, text: "Conmutadores más rápidos" }
+  - { id: b, text: "Una sola subred más grande" }
+  - { id: c, text: "Segmentación con VLAN y reglas de cortafuegos entre zonas" }
+  - { id: d, text: "Desactivar DNS" }
+explanation:
+  correct: "La segmentación limita el movimiento lateral."
+  wrong:
+    a: "No tiene efecto en la seguridad."
+    b: "Seguiría siendo plana."
+    d: "Rompe la red."

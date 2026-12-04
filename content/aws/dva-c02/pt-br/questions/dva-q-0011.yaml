@@ -1,0 +1,16 @@
+id: dva-q-0011
+exam: dva-c02
+lang: pt-br
+scenario: "Uma função de processamento de imagens intensiva em CPU roda por 3 segundos com 512 MB. A equipe quer que ela fique mais rápida sem ficar mais cara."
+question: "O que eles devem tentar primeiro?"
+options:
+  - { id: a, text: "Reduzir a memória para 256 MB" }
+  - { id: b, text: "Aumentar a configuração de memória e medir a duração e o custo" }
+  - { id: c, text: "Adicionar concorrência provisionada" }
+  - { id: d, text: "Aumentar o tempo limite" }
+explanation:
+  correct: "O Lambda aloca CPU proporcionalmente à memória. Mais memória muitas vezes encurta o trabalho limitado por CPU o suficiente para que o custo fique estável ou caia."
+  wrong:
+    a: "Reduz a CPU pela metade também, deixando a função mais lenta."
+    c: "Elimina cold starts, mas não acelera trabalho limitado por CPU."
+    d: "Muda o limite, não a velocidade."

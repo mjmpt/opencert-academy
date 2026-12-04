@@ -1,0 +1,31 @@
+id: netp-q-0023
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch has an empty SFP+ slot and needs a 10 Gbps short-range connection over multimode fiber."
+question: "Which transceiver fits?"
+options:
+  - { id: a, text: "10GBASE-LR" }
+  - { id: b, text: "10GBASE-SR" }
+  - { id: c, text: "1000BASE-T" }
+  - { id: d, text: "100BASE-FX" }
+answer: [b]
+explanation:
+  correct: "10GBASE-SR uses multimode fiber for short distances."
+  wrong:
+    a: "Long range on single-mode fiber."
+    c: "Copper, 1 Gbps."
+    d: "100 Mbps."
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

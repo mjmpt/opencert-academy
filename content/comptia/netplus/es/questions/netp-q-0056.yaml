@@ -1,0 +1,16 @@
+id: netp-q-0056
+exam: netplus
+lang: es
+scenario: "Los conmutadores de un armario se apagan durante cortes de energía breves."
+question: "¿Qué debe agregarse?"
+options:
+  - { id: a, text: "Solo una PDU administrada" }
+  - { id: b, text: "Un cable de parcheo más largo" }
+  - { id: c, text: "Una UPS dimensionada para la carga y el tiempo de autonomía necesarios" }
+  - { id: d, text: "Solo un protector contra sobretensiones" }
+explanation:
+  correct: "Una UPS suministra energía de batería durante los cortes y permite apagados ordenados."
+  wrong:
+    a: "Distribuye la energía, pero no cubre los cortes."
+    b: "No tiene relación."
+    d: "No suministra energía durante los cortes."

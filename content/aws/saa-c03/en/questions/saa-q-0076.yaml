@@ -1,0 +1,31 @@
+id: saa-q-0076
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A development Aurora database is used only a few hours a day with variable load."
+question: "Which option lowers cost?"
+options:
+  - { id: a, text: "Larger provisioned instance" }
+  - { id: b, text: "Multi-AZ with two replicas" }
+  - { id: c, text: "Reserved Instances for 3 years" }
+  - { id: d, text: "Aurora Serverless v2 with a low minimum capacity" }
+answer: [d]
+explanation:
+  correct: "Aurora Serverless v2 scales capacity with demand."
+  wrong:
+    a: "Higher cost."
+    b: "More cost."
+    c: "For steady use."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html
+    title: "Using Aurora Serverless v2"
+    checked: 2026-11-24
+    expect: ["aurora serverless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

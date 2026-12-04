@@ -1,0 +1,17 @@
+id: clf-q-0065
+exam: clf-c02
+lang: ar
+scenario: "يحتاج تطبيق تقارير إلى كلمة مرور لقاعدة البيانات. ويريد فريق الأمان إخراج كلمة المرور من الشيفرة وتغييرها تلقائيا كل 30 يوما."
+question: "أي خدمة تناسب هذا المتطلب؟"
+options:
+  - { id: a, text: "AWS KMS" }
+  - { id: b, text: "AWS Artifact" }
+  - { id: c, text: "AWS Secrets Manager" }
+  - { id: d, text: "Amazon Cognito" }
+answer: [c]
+explanation:
+  correct: "تخزن Secrets Manager الأسرار وتتحكم في الوصول إليها باستخدام IAM ويمكنها تدويرها تلقائيا."
+  wrong:
+    a: "تدير KMS مفاتيح التشفير وليس كلمات مرور التطبيقات مع تدويرها."
+    b: "توفر Artifact تقارير الامتثال."
+    d: "تتولى Cognito تسجيل دخول مستخدمي التطبيقات."

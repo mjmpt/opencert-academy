@@ -1,0 +1,16 @@
+id: ccsp-q-0025
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "一个广泛使用的开源库刚刚披露了一项严重漏洞。"
+question: "哪种测试方法能够最快找出受影响的应用程序？"
+options:
+  - { id: a, text: "DAST" }
+  - { id: b, text: "黑盒测试" }
+  - { id: c, text: "滥用案例测试" }
+  - { id: d, text: "软件成分分析（SCA）" }
+explanation:
+  correct: "SCA 盘点软件组件并将其与已知漏洞进行匹配。"
+  wrong:
+    a: "测试运行中应用的行为，而非组件清单。"
+    b: "视角受限。"
+    c: "关注功能滥用。"

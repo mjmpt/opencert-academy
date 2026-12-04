@@ -1,0 +1,16 @@
+id: dva-q-0058
+exam: dva-c02
+lang: ko
+scenario: "REST API 팀은 prod 스테이지 트래픽의 5퍼센트가 새 API 배포를 사용하도록 하고 전체 릴리스 전에 메트릭을 비교하고자 합니다."
+question: "어떤 기능이 적합합니까?"
+options:
+  - { id: a, text: "prod2라는 이름의 두 번째 스테이지" }
+  - { id: b, text: "스스로틀링 설정" }
+  - { id: c, text: "prod 스테이지의 카나리아 릴리스(canary release)" }
+  - { id: d, text: "요청 유효성 검사" }
+explanation:
+  correct: "스테이지 카나리아는 해당 스테이지 트래픽의 일정 비율을 별도의 메트릭이 있는 새 배포로 보낸 후 승격하거나 삭제할 수 있게 합니다."
+  wrong:
+    a: "클라이언트가 새 URL을 필요로 하게 됩니다."
+    b: "트래픽을 분할하는 것이 아니라 제한합니다."
+    d: "입력을 검증합니다."

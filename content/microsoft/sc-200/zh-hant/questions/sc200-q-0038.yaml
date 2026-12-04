@@ -1,0 +1,16 @@
+id: sc200-q-0038
+exam: sc-200
+lang: zh-hant
+scenario: "Microsoft Purview 中的內部風險管理 (Insider Risk Management) 針對一名即將離職並下載了大量敏感檔案的員工發出警示。"
+question: "這應該在哪裡進行調查？"
+options:
+  - { id: a, text: "在包含活動總管的內部風險管理案件中進行調查，並依原則要求納入人資與法務部門" }
+  - { id: b, text: "僅在 Defender for Identity 中調查" }
+  - { id: c, text: "在 Azure Policy 中調查" }
+  - { id: d, text: "僅在即時回應工作階段中調查" }
+explanation:
+  correct: "內部風險警示會在 Purview 中分級為案件，分析師可在該處檢閱使用者活動並依原則升級處理。"
+  wrong:
+    b: "著重於 Active Directory 攻擊。"
+    c: "用於資源治理。"
+    d: "屬於裝置端動作，而非案件工作流程。"

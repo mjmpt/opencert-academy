@@ -1,0 +1,16 @@
+id: aif-q-0015
+exam: aif-c01
+lang: ko
+scenario: "마케팅 팀은 인프라를 관리하지 않고, 서버리스 API 하나로 여러 제공자의 파운데이션 모델을 호출하기를 원합니다."
+question: "어떤 AWS 서비스가 적합합니까?"
+options:
+  - { id: a, text: "Amazon SageMaker AI 학습 작업" }
+  - { id: b, text: "GPU가 있는 Amazon EC2" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Bedrock은 하나의 API를 통해 여러 제공자의 파운데이션 모델에 서버리스로 접근할 수 있게 합니다."
+  wrong:
+    a: "학습 작업은 모델을 만들며, 여러 제공자의 FM API가 아닙니다."
+    b: "이것은 인프라를 직접 관리해야 합니다."
+    d: "Artifact는 규정 준수 보고서를 제공합니다."

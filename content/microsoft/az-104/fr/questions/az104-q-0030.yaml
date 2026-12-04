@@ -1,0 +1,16 @@
+id: az104-q-0030
+exam: az-104
+lang: fr
+scenario: "Une VM doit être déplacée d'un groupe de ressources vers un autre dans le même abonnement et la même région."
+question: "Quelle affirmation est vraie au sujet de ce déplacement ?"
+options:
+  - { id: a, text: "La VM doit être reconstruite de zéro" }
+  - { id: b, text: "La VM est automatiquement déplacée vers une nouvelle région" }
+  - { id: c, text: "Les ressources dépendantes telles que les disques et les cartes réseau sont déplacées avec elle et les ID de ressources changent" }
+  - { id: d, text: "Les déplacements entre groupes de ressources ne sont pas pris en charge pour les VM" }
+explanation:
+  correct: "Le déplacement de ressources entre groupes ou abonnements conserve la région ; les ID de ressources changent et les dépendances doivent être déplacées ensemble."
+  wrong:
+    a: "Les ressources peuvent être déplacées."
+    b: "La région ne change pas."
+    d: "Ils sont pris en charge."

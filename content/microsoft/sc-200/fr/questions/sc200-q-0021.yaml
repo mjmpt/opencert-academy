@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: fr
+scenario: "Une application interne envoie des événements JSON via l'API d'ingestion de journaux, et les données doivent disposer de leur propre table dans l'espace de travail."
+question: "Quel est le format du nom de la table ?"
+options:
+  - { id: a, text: "Le nom doit commencer par Microsoft" }
+  - { id: b, text: "N'importe quel nom sans suffixe" }
+  - { id: c, text: "Le nom doit se terminer par _LOG" }
+  - { id: d, text: "Une table personnalisée dont le nom se termine par _CL" }
+explanation:
+  correct: "Les tables de journaux personnalisées d'un espace de travail Log Analytics utilisent le suffixe _CL."
+  wrong:
+    a: "Réservé aux tables intégrées."
+    b: "Les tables personnalisées ont besoin d'un suffixe."
+    c: "Ce n'est pas la convention."

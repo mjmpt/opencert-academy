@@ -1,0 +1,16 @@
+id: saa-q-0039
+exam: saa-c03
+lang: ko
+scenario: "데이터 레이크에 액세스 패턴을 예측할 수 없는 객체가 있습니다. 팀은 패턴을 분석하거나 검색 요금을 지불하고 싶지 않습니다."
+question: "어떤 스토리지 클래스가 적합합니까?"
+options:
+  - { id: a, text: "S3 Standard-IA" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "S3 Glacier Deep Archive" }
+  - { id: d, text: "S3 One Zone-IA" }
+explanation:
+  correct: "Intelligent-Tiering은 소액의 모니터링 비용으로 검색 요금 없이 액세스 계층 간에 객체를 자동으로 이동합니다."
+  wrong:
+    a: "검색 요금이 있으며 액세스 빈도가 낮은 것으로 알려진 데이터에 적합합니다."
+    c: "검색에 몇 시간이 걸립니다."
+    d: "단일 AZ이며 검색 요금이 있습니다."

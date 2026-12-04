@@ -1,0 +1,24 @@
+id: az900-q-0053
+exam: az-900
+lang: de
+scenario: >
+  Ein Videounternehmen lädt jeden Monat 5 TB an Rohmaterial nach Azure hoch und lässt Kunden jeden
+  Monat 40 TB an fertigen Videos aus Azure herunterladen. Der Finanzvorstand fragt, welcher Teil
+  dieses Datenverkehrs voraussichtlich auf der Rechnung erscheint.
+question: >
+  Welche Aussage ist korrekt?
+options:
+  - { id: a, text: "Aus Azure ausgehender Datenverkehr wird abgerechnet, während nach Azure eingehender Datenverkehr im Allgemeinen kostenlos ist" }
+  - { id: b, text: "Nach Azure eingehender Datenverkehr wird abgerechnet, während ausgehender Datenverkehr kostenlos ist"  }
+  - { id: c, text: "Der gesamte Netzwerkdatenverkehr ist im Preis des Speicherkontos enthalten" }
+  - { id: d, text: "Datenverkehr wird nur dann abgerechnet, wenn er eine Verfügbarkeitszone kreuzt" }
+answer: [a]
+explanation:
+  correct: >
+    Netzwerkdatenverkehr ist einer der Faktoren, die sich auf die Kosten auswirken. Eingehende Datenübertragung
+    ist im Allgemeinen kostenlos, während ausgehende Datenübertragung aus Azure abgerechnet wird. Hier treiben
+    die 40 TB Downloads die Bandbreitenkosten an.
+  wrong:
+    b: Es ist umgekehrt. Ingress ist im Allgemeinen kostenlos und Egress wird abgerechnet.
+    c: Speicherkapazität und Datenübertragung werden separat abgerechnet.
+    d: Ein Teil des Datenverkehrs zwischen Zonen und Regionen wird abgerechnet, aber ausgebender Internetverkehr ist hier die Hauptgebühr.

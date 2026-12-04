@@ -1,0 +1,16 @@
+id: saa-q-0046
+exam: saa-c03
+lang: zh-hans
+scenario: "全球各地的客户直接从 S3 存储桶下载报表，导致数据传出费用高昂，且远离该 Region 的用户下载速度很慢。"
+question: "架构师应当添加什么？"
+options:
+  - { id: a, text: "向每个 Region 启用 S3 Cross-Region Replication" }
+  - { id: b, text: "更大规格的 NAT 网关" }
+  - { id: c, text: "与客户网络建立 VPC 对等连接" }
+  - { id: d, text: "在存储桶前端部署 Amazon CloudFront" }
+explanation:
+  correct: "CloudFront 在边缘站点缓存内容；从 S3 到 CloudFront 的数据传输免费，且能为远距离用户提供更快的分发速度。"
+  wrong:
+    a: "会使存储成本成倍增加。"
+    b: "与公网下载无关。"
+    c: "既不现实也不相关。"

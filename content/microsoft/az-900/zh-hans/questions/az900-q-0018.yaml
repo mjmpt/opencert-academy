@@ -1,0 +1,20 @@
+id: az900-q-0018
+exam: az-900
+lang: zh-hans
+scenario: >
+  一家媒体公司为其销售、编辑和人力资源部门运行资源。
+  每个部门的资源分布在几个资源组中。财务部门希望获得按部门细分的每月成本报告。
+question: >
+  使这成为可能的最简单方法是什么？
+options:
+  - { id: a, text: "为每个资源应用诸如 department=sales 之类的标签" }
+  - { id: b, text: "将每个资源移动到一个资源组中" }
+  - { id: c, text: "为每个部门创建一个单独的 Azure 区域" }
+  - { id: d, text: "按部门应用 ReadOnly 锁" }
+explanation:
+  correct: >
+    标签是资源上的名称和值对。Cost Management 可以跨资源组和订阅按标签对成本进行分组和筛选。
+  wrong:
+    b: 一个资源组将所有部门混合在一起，这使得细分变得更加困难。
+    c: 客户无法创建 Azure 区域。
+    d: 锁可防止更改。它们在成本报告中不起作用。

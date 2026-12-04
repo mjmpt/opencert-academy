@@ -1,0 +1,16 @@
+id: cc-q-0031
+exam: isc2-cc
+lang: zh-hans
+scenario: "一名用户使用密码和身份验证器应用登录后，尝试打开薪酬文件夹但遭到拒绝。"
+question: "是哪一个步骤拒绝了访问？"
+options:
+  - { id: a, text: "标识" }
+  - { id: b, text: "身份验证" }
+  - { id: c, text: "可问责性" }
+  - { id: d, text: "授权" }
+explanation:
+  correct: "授权决定已通过身份验证的身份可以执行哪些操作。证明身份并不意味着授予所有权限。"
+  wrong:
+    a: "标识是指声明用户名。"
+    b: "身份验证已经成功完成。"
+    c: "可问责性是指记录操作行为的日志。"

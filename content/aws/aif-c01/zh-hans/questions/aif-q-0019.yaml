@@ -1,0 +1,16 @@
+id: aif-q-0019
+exam: aif-c01
+lang: zh-hans
+scenario: "一个法律助手应当给出一致、聚焦的答案，在多次运行之间变化很小。"
+question: "调整哪个推理参数最有帮助？"
+options:
+  - { id: a, text: "提高温度（temperature）" }
+  - { id: b, text: "增加最大输出长度" }
+  - { id: c, text: "降低温度（temperature）" }
+  - { id: d, text: "移除停止序列" }
+explanation:
+  correct: "降低温度会使模型选择概率更高的令牌，从而生成更聚焦、可重复的答案。"
+  wrong:
+    a: "这会增加输出的多样性。"
+    b: "这会改变输出长度，而非一致性。"
+    d: "停止序列控制输出在何处结束。"

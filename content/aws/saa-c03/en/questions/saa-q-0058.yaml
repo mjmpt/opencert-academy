@@ -1,0 +1,31 @@
+id: saa-q-0058
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A business needs recovery in another Region within minutes with a scaled-down copy of production always running."
+question: "Which DR strategy is this?"
+options:
+  - { id: a, text: "Backup and restore" }
+  - { id: b, text: "Pilot light" }
+  - { id: c, text: "Warm standby" }
+  - { id: d, text: "Multi-site active/active" }
+answer: [c]
+explanation:
+  correct: "Warm standby runs a smaller, functional copy that scales up on failover."
+  wrong:
+    a: "Recovery takes hours."
+    b: "Core data only; more setup at failover."
+    d: "Full capacity in both Regions."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+    title: "Disaster recovery options in the cloud (AWS whitepaper)"
+    checked: 2026-11-24
+    expect: ["warm standby"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

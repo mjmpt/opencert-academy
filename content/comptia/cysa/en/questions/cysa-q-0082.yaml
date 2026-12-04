@@ -1,0 +1,31 @@
+id: cysa-q-0082
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Patches are deployed to all servers at once without testing, and a critical application breaks."
+question: "What practice was missing?"
+options:
+  - { id: a, text: "Risk transfer" }
+  - { id: b, text: "Threat hunting" }
+  - { id: c, text: "Vulnerability scanning" }
+  - { id: d, text: "Testing and staged deployment as part of patch management" }
+answer: [d]
+explanation:
+  correct: "Test patches and deploy in stages with rollback plans."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Already found the issue."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4 Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-24
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

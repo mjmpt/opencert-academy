@@ -1,0 +1,16 @@
+id: sc900-q-0047
+exam: sc-900
+lang: zh-hant
+scenario: "採購團隊需要取得微軟針對 Microsoft 365 發布的最新 SOC 2 報告，才能核准該服務的供應商資格。"
+question: "他們應該到哪裡查看？"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Microsoft Sentinel" }
+  - { id: c, text: "Defender for Cloud Apps" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Service Trust Portal 會發布微軟的稽核報告與認證。"
+  wrong:
+    b: "資安事件與事件管理系統（SIEM）。"
+    c: "雲端存取安全代理（CASB）。"
+    d: "安全的虛擬機器存取。"

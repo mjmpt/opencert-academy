@@ -1,0 +1,16 @@
+id: cissp-q-0002
+exam: isc2-cissp
+lang: zh-hans
+scenario: "ISC2 道德准则按固定顺序列出了四项准则。"
+question: "哪一项准则排在首位？"
+options:
+  - { id: a, text: "保护社会、公共利益、必要的公众信任和基础设施" }
+  - { id: b, text: "为委托人提供勤勉且称职的服务" }
+  - { id: c, text: "促进并保护本行业" }
+  - { id: d, text: "诚实、正直、公正、负责任并守法地行事" }
+explanation:
+  correct: "第一项准则是保护社会和基础设施。当准则发生冲突时，编号较小的准则优先。"
+  wrong:
+    b: "这是第三项准则。"
+    c: "这是第四项准则。"
+    d: "这是第二项准则。"

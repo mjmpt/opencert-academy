@@ -1,0 +1,16 @@
+id: aplus-q-0013
+exam: aplus
+lang: de
+scenario: "Eine Firewall muss sicheren Remote-Befehlszeilenzugriff auf einen Linux-Server erlauben."
+question: "Welcher Port?"
+options:
+  - { id: a, text: "TCP 23" }
+  - { id: b, text: "TCP 22" }
+  - { id: c, text: "TCP 3389" }
+  - { id: d, text: "UDP 161" }
+explanation:
+  correct: "SSH verwendet TCP 22."
+  wrong:
+    a: "Telnet, unverschlüsselt."
+    c: "RDP."
+    d: "SNMP."

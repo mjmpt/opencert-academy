@@ -1,0 +1,31 @@
+id: sc200-q-0058
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hunt needs to search 18 months of proxy logs kept in the data lake tier for one domain, and save matching rows for analysts to query quickly."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "A near-real-time rule" }
+  - { id: b, text: "A KQL job on the data lake that writes results to a table in the analytics tier" }
+  - { id: c, text: "A livestream" }
+  - { id: d, text: "An automation rule" }
+answer: [b]
+explanation:
+  correct: "Data lake KQL jobs run queries over long-term data and can promote results to analytics tables."
+  wrong:
+    a: "Queries recent analytics tier data."
+    c: "Watches new events only."
+    d: "Handles incidents."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-lake-overview
+    title: "Microsoft Sentinel data lake overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["kql", "jobs", "data lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az104-q-0003
+exam: az-104
+lang: pt-br
+scenario: "Um auditor externo precisa de acesso a um site do SharePoint usando a conta da empresa dele."
+question: "O que o administrador deve fazer?"
+options:
+  - { id: a, text: "Convidar o auditor como usuário convidado B2B" }
+  - { id: b, text: "Criar uma conta de membro com uma nova senha" }
+  - { id: c, text: "Compartilhar a conta de um funcionário" }
+  - { id: d, text: "Criar um novo locatário para o auditor" }
+explanation:
+  correct: "A colaboração B2B convida usuários externos como convidados, que entram com a própria identidade."
+  wrong:
+    b: "Cria credenciais para gerenciar e quebra a rastreabilidade."
+    c: "Viola a política."
+    d: "Desnecessário."

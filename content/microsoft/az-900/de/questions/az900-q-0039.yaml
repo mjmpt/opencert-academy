@@ -1,0 +1,23 @@
+id: az900-q-0039
+exam: az-900
+lang: de
+scenario: >
+  Ein Forschungslabor rendert über Nacht 3D-Modelle. Die Aufträge speichern ihren Fortschritt häufig,
+  sodass sie angehalten und neu gestartet werden können, ohne Arbeit zu verlieren. Das Labor wünscht
+  sich den niedrigstmöglichen Computerpreis und hat nichts dagegen, wenn eine VM kurzfristig entzogen wird.
+question: >
+  Welche Preisoption passt am besten?
+options:
+  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: b, text: "Eine dreijährige Reservierung" }
+  - { id: c, text: "Pay-as-you-go-VMs ohne Rabatt" }
+  - { id: d, text: "Azure Hybrid Benefit" }
+explanation:
+  correct: >
+    Spot-VMs nutzen freie Azure-Kapazität mit einem großen Rabatt. Azure kann sie evizieren, wenn
+    die Kapazität wieder benötigt wird, weshalb sie sich für unterbrechbare Arbeiten wie Batch- und
+    Rendering-Aufträge eignen, die neu gestartet werden können.
+  wrong:
+    b: Eine Reservierung eignet sich für VMs, die jahrelang durchgehend laufen, nicht für Nachtaufträge.
+    c: Pay-as-you-go funktioniert, kostet aber mehr als Spot für Arbeit, die unterbrochen werden kann.
+    d: Azure Hybrid Benefit nutzt vorhandene Windows Server- oder SQL Server-Lizenzen wieder. Nichts im Szenario erwähnt Lizenzen.

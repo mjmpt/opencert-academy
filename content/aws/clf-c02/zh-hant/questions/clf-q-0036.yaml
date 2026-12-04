@@ -1,0 +1,16 @@
+id: clf-q-0036
+exam: clf-c02
+lang: zh-hant
+scenario: "私有子網路中的應用程式伺服器需要從網際網路下載作業系統更新，但不能接受來自網際網路的連線。"
+question: "應該在 VPC 中新增什麼？"
+options:
+  - { id: a, text: "公有子網路中的 NAT 閘道，並從私有子網路建立路由" }
+  - { id: b, text: "在應用程式伺服器上設定公有 IP 位址" }
+  - { id: c, text: "AWS Direct Connect 連線" }
+  - { id: d, text: "VPC 對等互連" }
+explanation:
+  correct: "NAT 閘道讓私有子網路中的執行個體可以主動發起對外連線，同時維持無法從網際網路連入的狀態。"
+  wrong:
+    b: "公有 IP 會讓伺服器可以從網際網路連到。"
+    c: "Direct Connect 連接的是您自己的網路，而不是網際網路。"
+    d: "對等互連連接的是兩個 VPC，而不是 VPC 與網際網路。"

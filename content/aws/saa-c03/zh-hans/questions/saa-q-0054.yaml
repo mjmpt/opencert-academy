@@ -1,0 +1,16 @@
+id: saa-q-0054
+exam: saa-c03
+lang: zh-hans
+scenario: "订单服务在下游计费服务变慢或宕机时绝不能丢失订单。"
+question: "哪种设计能够将二者解耦？"
+options:
+  - { id: a, text: "在浏览器中进行带重试的同步 HTTP 调用" }
+  - { id: b, text: "为计费服务使用更大规格的 EC2 实例" }
+  - { id: c, text: "将订单放入 Amazon SQS 队列，由计费服务消费" }
+  - { id: d, text: "将订单存储在实例内存中" }
+explanation:
+  correct: "队列会缓冲消息，直到消费者能够处理它们为止。"
+  wrong:
+    a: "十分脆弱。"
+    b: "并未实现解耦。"
+    d: "发生故障时会丢失数据。"

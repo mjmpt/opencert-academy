@@ -1,0 +1,31 @@
+id: sp8-q-0067
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Posters with a QR code appear in a company car park, claiming staff must re-register their parking permits. The code opens a page asking for company email credentials."
+question: "Which threat vector is being used?"
+options:
+  - { id: a, text: "Watering hole" }
+  - { id: b, text: "Image-based phishing using a QR code" }
+  - { id: c, text: "Vishing" }
+  - { id: d, text: "Removable media" }
+answer: [b]
+explanation:
+  correct: "The malicious link is hidden in an image, a QR code, which bypasses email link scanning and leads to a credential page."
+  wrong:
+    a: "A watering hole compromises a website the victims already visit."
+    c: "Vishing uses voice calls."
+    d: "No device is plugged in."
+sources:
+  - url: https://attack.mitre.org/techniques/T1566/
+    title: "Phishing, Technique T1566 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["Phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0020
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一个产品团队希望以最低成本发现安全问题。"
+question: "何时应当进行威胁建模？"
+options:
+  - { id: a, text: "在设计早期进行，并随系统变化而更新" }
+  - { id: b, text: "只在发生数据泄露之后" }
+  - { id: c, text: "只在系统退役之前" }
+  - { id: d, text: "如果进行了渗透测试，就无需进行" }
+explanation:
+  correct: "威胁建模在设计阶段最为有效，因为此时变更的成本最低。"
+  wrong:
+    b: "这时已经太晚，代价高昂。"
+    c: "这时已经无法影响设计。"
+    d: "测试会更晚才发现问题，而且修复成本更高。"

@@ -1,0 +1,31 @@
+id: cbr-q-0114
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company exposes RDP, an old VPN, a test web server and a forgotten FTP service to the internet."
+question: "What does closing the unused services reduce?"
+options:
+  - { id: a, text: "The number of users" }
+  - { id: b, text: "The CVSS score of each flaw" }
+  - { id: c, text: "Log volume only" }
+  - { id: d, text: "The attack surface" }
+answer: [d]
+explanation:
+  correct: "The attack surface is the set of points where an attacker can try to enter or extract data. Fewer exposed services mean fewer entry points."
+  wrong:
+    a: "Unrelated."
+    b: "Scores do not change."
+    c: "A side effect."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/attack_surface
+    title: "Attack surface (NIST CSRC glossary)"
+    checked: 2026-11-25
+    expect: ["attack surface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0042
+exam: az-900
+lang: it
+scenario: "Un'agenzia federale degli Stati Uniti vuole utilizzare Azure. Le sue regole richiedono un cloud fisicamente e logicamente separato dal cloud commerciale e gestito da personale statunitense autorizzato."
+question: "Quale opzione soddisfa questi requisiti?"
+options:
+  - { id: a, text: "Azure Government, un cloud sovrano" }
+  - { id: b, text: "Qualsiasi area di Azure pubblica negli Stati Uniti" }
+  - { id: c, text: "Due zone di disponibilità in East US" }
+  - { id: d, text: "Una sottoscrizione dedicata nel cloud commerciale" }
+explanation:
+  correct: "Le aree sovrane sono istanze separate di Azure per specifiche esigenze di conformità. Azure Government è isolato da Azure commerciale e serve le agenzie governative statunitensi e i loro partner."
+  wrong:
+    b: Le aree commerciali statunitensi non sono fisicamente separate dal resto del cloud globale.
+    c: Le zone di disponibilità migliorano la resilienza all'interno di un'area commerciale. Non sono un cloud separato.
+    d: "Una sottoscrizione è un limite di fatturazione e accesso, non un ambiente cloud isolato."

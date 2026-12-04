@@ -1,0 +1,16 @@
+id: az104-q-0011
+exam: az-104
+lang: it
+scenario: "Il reparto finanziario desidera ricevere un'email quando la spesa mensile di una sottoscrizione raggiunge l'80% dell'importo previsto."
+question: "Che cosa occorre creare?"
+options:
+  - { id: a, text: "Un budget con una soglia di avviso in Cost Management" }
+  - { id: b, text: "Una Azure Policy" }
+  - { id: c, text: "Un blocco delle risorse" }
+  - { id: d, text: "Una regola NSG" }
+explanation:
+  correct: "I budget in Cost Management inviano avvisi al raggiungimento di soglie effettive o previste."
+  wrong:
+    b: "Le policy controllano la configurazione delle risorse."
+    c: "Impedisce le modifiche."
+    d: "Esegue il filtraggio del traffico di rete."

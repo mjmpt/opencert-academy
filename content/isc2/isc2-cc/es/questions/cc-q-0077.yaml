@@ -1,0 +1,16 @@
+id: cc-q-0077
+exam: isc2-cc
+lang: es
+scenario: "Un negocio puede perder como máximo 15 minutos de datos de pedidos tras una falla."
+question: "¿Qué valor es este?"
+options:
+  - { id: a, text: "Objetivo de tiempo de recuperación (RTO)" }
+  - { id: b, text: "Objetivo de punto de recuperación (RPO)" }
+  - { id: c, text: "Tiempo máximo tolerable de inactividad (MTD)" }
+  - { id: d, text: "Tiempo medio entre fallos" }
+explanation:
+  correct: "El RPO es la pérdida máxima aceptable de datos, medida en tiempo."
+  wrong:
+    a: "Trata sobre el tiempo de restauración."
+    c: "Trata sobre el límite total de la caída."
+    d: "Es una métrica de confiabilidad."

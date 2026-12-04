@@ -1,0 +1,42 @@
+id: az900-q-0013
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  An accounting firm must keep closed audit files for seven years. Nobody reads
+  them unless a tax authority asks, and the firm has several days to answer such
+  a request. The firm wants the lowest storage cost.
+question: >
+  Which blob access tier fits?
+options:
+  - { id: a, text: "Hot" }
+  - { id: b, text: "Cool" }
+  - { id: c, text: "Cold" }
+  - { id: d, text: "Archive" }
+answer: [d]
+explanation:
+  correct: >
+    The archive tier has the lowest storage cost and suits data kept for a long
+    time and read rarely. Reading an archived blob requires rehydration, which can
+    take hours, and the firm can wait days.
+  wrong:
+    a: Hot has the highest storage cost and suits data read often.
+    b: Cool is cheaper than hot but costs more to store than archive. It suits data read occasionally.
+    c: Cold costs more to store than archive. It fits rarely read data that must stay online.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+    title: Access tiers for blob data (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["archive tier"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

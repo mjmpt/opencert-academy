@@ -1,0 +1,16 @@
+id: cc-q-0063
+exam: isc2-cc
+lang: zh-hans
+scenario: "一份文档列出了用于禁用离职员工账户的编号步骤。"
+question: "这是什么文档？"
+options:
+  - { id: a, text: "规程" }
+  - { id: b, text: "策略" }
+  - { id: c, text: "指南" }
+  - { id: d, text: "法规" }
+explanation:
+  correct: "规程提供强制性的分步操作说明。"
+  wrong:
+    b: "策略不会包含如此具体的操作细节。"
+    c: "此处的步骤属于强制执行的操作。"
+    d: "法规属于外部法律要求。"

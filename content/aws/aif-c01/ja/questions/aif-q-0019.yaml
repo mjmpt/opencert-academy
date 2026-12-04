@@ -1,0 +1,16 @@
+id: aif-q-0019
+exam: aif-c01
+lang: ja
+scenario: "法務アシスタントは、実行ごとのばらつきが少なく、一貫性があり焦点の定まった回答を返す必要があります。"
+question: "最も効果的な推論パラメータの変更はどれですか。"
+options:
+  - { id: a, text: "Temperatureを上げる" }
+  - { id: b, text: "最大出力長を増やす" }
+  - { id: c, text: "Temperatureを下げる" }
+  - { id: d, text: "ストップシーケンスを削除する" }
+explanation:
+  correct: "Temperatureを下げるとモデルが確率の高いトークンを選択するようになり、より焦点の定まった再現性の高い回答が得られます。"
+  wrong:
+    a: "Temperatureを上げると多様性が増します。"
+    b: "最大出力長は長さを変えるものであり、一貫性には影響しません。"
+    d: "ストップシーケンスは出力が終了する位置を制御します。"

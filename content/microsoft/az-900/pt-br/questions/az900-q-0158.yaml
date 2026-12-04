@@ -1,0 +1,16 @@
+id: az900-q-0158
+exam: az-900
+lang: pt-br
+scenario: "Um arquiteto lista os benefícios da infraestrutura como código."
+question: "Qual é um benefício?"
+options:
+  - { id: a, text: "Ela elimina a necessidade de controle de acesso" }
+  - { id: b, text: "Ela torna toda implantação gratuita" }
+  - { id: c, text: "Ela impede que as políticas sejam aplicadas" }
+  - { id: d, text: "Implantações repetíveis e consistentes, sob controle de versão" }
+explanation:
+  correct: "A IaC dá repetibilidade, consistência e histórico de mudanças."
+  wrong:
+    a: "O ARM continua aplicando o RBAC."
+    b: "Os recursos continuam custando dinheiro."
+    c: "As políticas continuam valendo."

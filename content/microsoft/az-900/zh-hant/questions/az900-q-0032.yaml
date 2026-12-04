@@ -1,0 +1,19 @@
+id: az900-q-0032
+exam: az-900
+lang: zh-hant
+scenario: >
+  某個零售連鎖店在其門市中執行 60 台 Linux 伺服器，位於 Azure 外部。團隊希望在 Azure 入口網站中看到它們、為其加上標籤，並像 Azure 資源一樣對其套用 Azure 原則。
+question: >
+  團隊應該使用哪一項服務？
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure 虛擬桌面 (Azure Virtual Desktop)" }
+  - { id: c, text: "Azure 移轉 (Azure Migrate)" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: >
+    Azure Arc 將 Azure 管理延伸至 Azure 外部的伺服器、Kubernetes 叢集與 SQL Server 執行個體，讓它們能夠像 Azure 資源一樣進行組織、管轄與監控。
+  wrong:
+    b: Azure 虛擬桌面從 Azure 提供 Windows 桌面。它不管理門市伺服器。
+    c: Azure 移轉將伺服器搬遷至 Azure 中；此處的伺服器仍留在門市中。
+    d: Cloud Shell 是用於執行命令的基於瀏覽器的 Shell，而不是將伺服器投影至 Azure 的方式。

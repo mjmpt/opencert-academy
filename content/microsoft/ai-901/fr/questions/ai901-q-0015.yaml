@@ -1,0 +1,16 @@
+id: ai901-q-0015
+exam: ai-901
+lang: fr
+scenario: "L'assistant de conversation d'une boutique doit rester poli, ne répondre que sur la boutique, et donner le numéro de téléphone lorsqu'il ne sait pas."
+question: "Où ces règles doivent-elles être placées ?"
+options:
+  - { id: a, text: "Dans le message système" }
+  - { id: b, text: "Dans l'invite utilisateur de chaque client" }
+  - { id: c, text: "Dans le nom du déploiement" }
+  - { id: d, text: "Uniquement dans la configuration du filtre de contenu" }
+explanation:
+  correct: "Le message système définit le rôle, le ton, le périmètre et les règles de l'assistant pour toute la conversation."
+  wrong:
+    b: "Les clients n'ont pas à rédiger les règles."
+    c: "Un nom ne modifie pas le comportement."
+    d: "Les filtres bloquent les contenus nuisibles ; ils ne définissent pas le périmètre ni le ton."

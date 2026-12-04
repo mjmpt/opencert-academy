@@ -1,0 +1,31 @@
+id: netp-q-0052
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A warehouse needs Wi-Fi coverage along a long, narrow aisle between metal racks."
+question: "Which antenna type fits best?"
+options:
+  - { id: a, text: "Directional antenna aimed down the aisle" }
+  - { id: b, text: "Omnidirectional antenna in the office" }
+  - { id: c, text: "No antenna" }
+  - { id: d, text: "A Bluetooth beacon" }
+answer: [a]
+explanation:
+  correct: "Directional antennas focus signal in one direction, suitable for long aisles or corridors."
+  wrong:
+    b: "Spreads signal in all directions."
+    c: "Not possible."
+    d: "Not Wi-Fi coverage."
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

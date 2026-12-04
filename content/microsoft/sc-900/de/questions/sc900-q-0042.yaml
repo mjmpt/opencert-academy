@@ -1,0 +1,16 @@
+id: sc900-q-0042
+exam: sc-900
+lang: de
+scenario: "Die Personalabteilung meldet, dass eine technische Fachkraft gekündigt hat. Das Unternehmen möchte erkennen, ob sie vor dem Ausscheiden große Mengen vertraulicher Dateien herunterlädt oder kopiert."
+question: "Welche Purview-Lösung passt?"
+options:
+  - { id: a, text: "eDiscovery" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Insider-Risikomanagement mit einer Richtlinie für Datendiebstahl durch ausscheidende Benutzende" }
+  - { id: d, text: "Vertraulichkeitsbezeichnungen" }
+explanation:
+  correct: "Das Insider-Risikomanagement erkennt riskante Aktivitäten wie Datendiebstahl durch ausscheidende Benutzende, mit Datenschutzmaßnahmen wie Pseudonymisierung."
+  wrong:
+    a: "Sammelt Beweismittel für Fälle; es erkennt kein Verhalten."
+    b: "Verfolgt Compliance-Aktionen."
+    d: "Klassifizieren Inhalte."

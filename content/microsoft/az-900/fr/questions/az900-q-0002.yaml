@@ -1,0 +1,20 @@
+id: az900-q-0002
+exam: az-900
+lang: fr
+scenario: >
+  Un cabinet d'avocats remplace son serveur de messagerie local par Microsoft 365, une offre de logiciel en tant que service (SaaS). L'associé gérant demande quelles sont les responsabilités qui incombent au cabinet après ce changement.
+question: >
+  Quelles sont les deux responsabilités qui restent à la charge du cabinet d'avocats ? Choisissez deux réponses.
+options:
+  - { id: a, text: "La sécurité physique du centre de données" }
+  - { id: b, text: "Les informations et les données stockées dans le service" }
+  - { id: c, text: "Les comptes d'utilisateurs et les identités" }
+  - { id: d, text: "L'application des correctifs sur le système d'exploitation du serveur de messagerie" }
+  - { id: e, text: "La maintenance des commutateurs réseau" }
+explanation:
+  correct: >
+    Quel que soit le type de service, le client conserve toujours la responsabilité de ses informations et de ses données, de ses appareils, ainsi que de ses comptes et identités.
+  wrong:
+    a: La sécurité physique du centre de données relève toujours de la responsabilité de Microsoft.
+    d: Dans le modèle SaaS, le fournisseur exécute et corrige le système d'exploitation.
+    e: Le matériel réseau du centre de données appartient au fournisseur.

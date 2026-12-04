@@ -1,0 +1,16 @@
+id: aif-q-0051
+exam: aif-c01
+lang: ko
+scenario: "챗봇이 회사 정책에는 없는 반품 조항을 자신 있게 인용합니다."
+question: "이러한 한계를 무엇이라고 합니까?"
+options:
+  - { id: a, text: "비결정성(Nondeterminism)" }
+  - { id: b, text: "환각(Hallucination)" }
+  - { id: c, text: "과소적합(Underfitting)" }
+  - { id: d, text: "지연 시간(Latency)" }
+explanation:
+  correct: "환각은 사실이나 출처로 뒷받침되지 않는, 매끄럽고 확신에 찬 출력입니다."
+  wrong:
+    a: "비결정성은 실행마다 생기는 차이입니다. 여기서 문제는 지어낸 내용입니다."
+    c: "과소적합은 너무 단순한 모델이 겪는 학습 문제입니다."
+    d: "지연 시간은 응답 시간입니다."

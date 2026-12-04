@@ -1,0 +1,31 @@
+id: jn-q-0022
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During troubleshooting an engineer enabled detailed protocol debugging that writes to a trace file."
+question: "What should be done after the problem is found?"
+options:
+  - { id: a, text: "Leave it enabled permanently" }
+  - { id: b, text: "Remove the traceoptions configuration" }
+  - { id: c, text: "Reboot the router" }
+  - { id: d, text: "Save a rescue configuration with traceoptions" }
+answer: [b]
+explanation:
+  correct: "Traceoptions are for short-term troubleshooting. Remove them afterwards so they do not fill storage or load the system."
+  wrong:
+    a: "Trace files can grow and use resources."
+    c: "Rebooting does not remove the configuration."
+    d: "The rescue should be clean and minimal."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-tracing-logging-operations-overview.html
+    title: "Tracing and logging operations overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["traceoptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

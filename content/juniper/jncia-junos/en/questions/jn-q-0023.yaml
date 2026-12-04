@@ -1,0 +1,31 @@
+id: jn-q-0023
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A router has a static route and an OSPF internal route to the same prefix, both with default settings."
+question: "Which becomes active, and why?"
+options:
+  - { id: a, text: "The static route, because its preference (5) is lower than OSPF internal (10)" }
+  - { id: b, text: "The OSPF route, because dynamic routes always win" }
+  - { id: c, text: "The OSPF route, because 10 is higher than 5" }
+  - { id: d, text: "Both, load-balanced" }
+answer: [a]
+explanation:
+  correct: "Junos chooses the route with the lowest preference. Static is 5 and OSPF internal is 10."
+  wrong:
+    b: "Preference decides, not route type."
+    c: "Lower preference wins."
+    d: "Different preferences do not load balance."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/bgp/topics/concept/routing-protocols-default-route-preference-values.html
+    title: "Default route preference values (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["static"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

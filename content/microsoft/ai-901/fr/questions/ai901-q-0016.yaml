@@ -1,0 +1,16 @@
+id: ai901-q-0016
+exam: ai-901
+lang: fr
+scenario: "Une invite de classification donne des catégories incohérentes pour des courriels de support."
+question: "Quelle amélioration de l'invite est la plus susceptible d'aider ?"
+options:
+  - { id: a, text: "Augmenter la température" }
+  - { id: b, text: "Supprimer l'instruction sur le format de sortie" }
+  - { id: c, text: "Réduire l'instruction à un seul mot" }
+  - { id: d, text: "Ajouter quelques exemples de courriels étiquetés et un format de sortie obligatoire" }
+explanation:
+  correct: "Quelques exemples et un format clair montrent exactement au modèle ce qui est attendu."
+  wrong:
+    a: "Cela ajoute de la variabilité."
+    b: "Cela rend les sorties moins constantes."
+    c: "Cela donne moins de consignes."

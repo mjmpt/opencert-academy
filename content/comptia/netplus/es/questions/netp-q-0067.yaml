@@ -1,0 +1,16 @@
+id: netp-q-0067
+exam: netplus
+lang: es
+scenario: "Las llamadas de voz se cortan. El monitoreo muestra que la latencia promedio es estable, pero varía entre 5 y 90 ms de un paquete a otro."
+question: "¿Qué métrica explica el problema?"
+options:
+  - { id: a, text: "Rendimiento" }
+  - { id: b, text: "Disponibilidad" }
+  - { id: c, text: "Jitter" }
+  - { id: d, text: "MTBF" }
+explanation:
+  correct: "El jitter es la variación del retardo; un jitter alto perjudica la voz en tiempo real."
+  wrong:
+    a: "Mide la cantidad entregada."
+    b: "Mide si el servicio está arriba o abajo."
+    d: "Mide la confiabilidad del hardware."

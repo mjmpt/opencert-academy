@@ -1,0 +1,16 @@
+id: ai901-q-0032
+exam: ai-901
+lang: pt-br
+scenario: "Um chatbot às vezes inventa políticas da empresa que não existem."
+question: "Qual mitigação melhora mais a confiabilidade?"
+options:
+  - { id: a, text: "Aumentar a temperatura" }
+  - { id: b, text: "Remover a mensagem de sistema" }
+  - { id: c, text: "Esconder que o bot usa IA" }
+  - { id: d, text: "Fundamentar as respostas em documentos de política aprovados e instruir o modelo a dizer quando não sabe" }
+explanation:
+  correct: "A fundamentação e regras explícitas para quando não houver resposta reduzem a fabricação."
+  wrong:
+    a: "Aumenta a aleatoriedade."
+    b: "Remove a orientação."
+    c: "É um problema de transparência."

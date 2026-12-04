@@ -1,0 +1,16 @@
+id: ai901-q-0051
+exam: ai-901
+lang: es
+scenario: "Los preparadores de un almacén dicen códigos de pasillo que a menudo se reconocen mal."
+question: "¿Cuál es la mejora más rápida en la aplicación de Azure Speech?"
+options:
+  - { id: a, text: "Cambiar a análisis de imágenes" }
+  - { id: b, text: "Agregar una lista de frases con los códigos y términos" }
+  - { id: c, text: "Bajar el volumen" }
+  - { id: d, text: "Usar texto a voz" }
+explanation:
+  correct: "Las listas de frases mejoran el reconocimiento de palabras concretas."
+  wrong:
+    a: "Modalidad equivocada."
+    c: "Empeora."
+    d: "Es salida, no entrada."

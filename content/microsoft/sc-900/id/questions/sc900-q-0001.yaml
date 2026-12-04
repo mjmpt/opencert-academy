@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: id
+scenario: "Sebuah perusahaan memindahkan emailnya ke Microsoft 365, sebuah layanan SaaS."
+question: "Berdasarkan model tanggung jawab bersama (shared responsibility), tanggung jawab mana yang selalu berada di pihak pelanggan?"
+options:
+  - { id: a, text: "Keamanan pusat data fisik" }
+  - { id: b, text: "Penambalan sistem operasi pada server surat" }
+  - { id: c, text: "Akun, identitas, dan data yang disimpannya" }
+  - { id: d, text: "Jaringan fisik" }
+explanation:
+  correct: "Dalam setiap model layanan, pelanggan tetap bertanggung jawab atas informasi dan data, perangkat, serta akun dan identitas."
+  wrong:
+    a: "Selalu menjadi tanggung jawab penyedia layanan."
+    b: "Penyedia layanan menangani hal ini dalam SaaS."
+    d: "Selalu menjadi tanggung jawab penyedia layanan."

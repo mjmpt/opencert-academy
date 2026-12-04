@@ -1,0 +1,16 @@
+id: ccsp-q-0123
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某虚拟机模板启用了虚拟 USB、共享剪贴板以及与管理控制台之间的拖放功能。"
+question: "加固标准对此应作出何种规定？"
+options:
+  - { id: a, text: "为图便利予以保留" }
+  - { id: b, text: "启用更多虚拟设备" }
+  - { id: c, text: "仅在周五禁用它们" }
+  - { id: d, text: "禁用未使用的虚拟设备以及宿主机与客户机之间的共享功能" }
+explanation:
+  correct: "移除不必要的虚拟硬件可减少客户机与宿主机之间的交互路径。"
+  wrong:
+    a: "会增大攻击面。"
+    b: "会进一步扩大攻击面。"
+    c: "并非有效的控制措施。"

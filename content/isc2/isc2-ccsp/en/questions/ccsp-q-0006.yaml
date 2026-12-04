@@ -1,0 +1,31 @@
+id: ccsp-q-0006
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI-based SOAR tool can disable accounts automatically when it detects suspicious behavior."
+question: "What is the best control for production use?"
+options:
+  - { id: a, text: "Let it act on all alerts without review" }
+  - { id: b, text: "Disable the tool" }
+  - { id: c, text: "Require human approval for high-impact actions and log every automated action" }
+  - { id: d, text: "Train it on unvalidated data" }
+answer: [c]
+explanation:
+  correct: "Human-in-the-loop for high-impact actions balances speed with accountability."
+  wrong:
+    a: "False positives could lock out staff."
+    b: "Loses its benefit."
+    d: "Increases error risk."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "NIST AI RMF"
+    checked: 2026-11-24
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

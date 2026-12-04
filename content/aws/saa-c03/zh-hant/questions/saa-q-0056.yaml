@@ -1,0 +1,16 @@
+id: saa-q-0056
+exam: saa-c03
+lang: zh-hant
+scenario: "某團隊希望在 ECS 上執行容器，同時無須管理 EC2 執行個體。"
+question: "哪一種啟動類型符合此需求？"
+options:
+  - { id: a, text: "EC2 啟動類型" }
+  - { id: b, text: "Dedicated Hosts" }
+  - { id: c, text: "Lightsail" }
+  - { id: d, text: "AWS Fargate" }
+explanation:
+  correct: "Fargate 無須佈建伺服器即可執行容器。"
+  wrong:
+    a: "您必須自行管理執行個體。"
+    b: "屬於實體伺服器。"
+    c: "屬於不同的服務。"

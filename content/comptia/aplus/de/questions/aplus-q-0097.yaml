@@ -1,0 +1,16 @@
+id: aplus-q-0097
+exam: aplus
+lang: de
+scenario: "Windows startet während Besprechungen unerwartet neu, um Updates zu installieren."
+question: "Welche Einstellung hilft dagegen?"
+options:
+  - { id: a, text: "Speicheroptimierung (Storage Sense)" }
+  - { id: b, text: "Standard-Apps" }
+  - { id: c, text: "Nutzungszeit in Windows Update" }
+  - { id: d, text: "Bildschirmleuchte (Night light)" }
+explanation:
+  correct: "Die Nutzungszeit verhindert automatische Neustarts während festgelegter Arbeitszeiten."
+  wrong:
+    a: "Bereinigung von temporären Dateien."
+    b: "Dateizuordnungen."
+    d: "Anzeigefarbe."

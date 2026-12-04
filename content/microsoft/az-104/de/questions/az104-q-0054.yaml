@@ -1,0 +1,16 @@
+id: az104-q-0054
+exam: az-104
+lang: de
+scenario: "Spoke A und Spoke B sind jeweils per Peering mit einem Hub-VNet verbunden. VMs in Spoke A können VMs in Spoke B nicht erreichen."
+question: "Warum?"
+options:
+  - { id: a, text: "Peering ist nicht transitiv" }
+  - { id: b, text: "Peering erfordert öffentliche IP-Adressen" }
+  - { id: c, text: "Spokes müssen sich in verschiedenen Regionen befinden" }
+  - { id: d, text: "NSGs blockieren standardmäßig den gesamten Peering-Datenverkehr" }
+explanation:
+  correct: "Datenverkehr zwischen Spokes erfordert direktes Peering oder Routing über ein Hub-Gerät."
+  wrong:
+    b: "Es nutzt private IP-Adressen."
+    c: "Nicht erforderlich."
+    d: "AllowVnetInBound schließt per Peering verbundene VNets ein."

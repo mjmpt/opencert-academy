@@ -1,0 +1,16 @@
+id: sc900-q-0010
+exam: sc-900
+lang: es
+scenario: "Los usuarios siguen eligiendo contraseñas que incluyen el nombre de la empresa."
+question: "¿Qué función puede bloquear esas contraseñas?"
+options:
+  - { id: a, text: "Acceso condicional" }
+  - { id: b, text: "Revisiones de acceso" }
+  - { id: c, text: "Microsoft Entra Password Protection con una lista personalizada de contraseñas prohibidas" }
+  - { id: d, text: "Azure Bastion" }
+explanation:
+  correct: "Password Protection bloquea contraseñas débiles con una lista global más una lista personalizada de términos."
+  wrong:
+    a: "Controla decisiones de acceso, no la elección de contraseñas."
+    b: "Revisan accesos, no contraseñas."
+    d: "Acceso remoto a máquinas virtuales."

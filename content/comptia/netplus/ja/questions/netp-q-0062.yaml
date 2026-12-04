@@ -1,0 +1,16 @@
+id: netp-q-0062
+exam: netplus
+lang: ja
+scenario: "あるプロバイダーは、月間可用性 99.9 パーセントと、重大障害に対する 4 時間以内の対応を約束しています。"
+question: "これらの約束事項はどこに記載されていますか。"
+options:
+  - { id: a, text: "NDA" }
+  - { id: b, text: "サービスレベル契約 (SLA)" }
+  - { id: c, text: "利用規定 (AUP)" }
+  - { id: d, text: "変更要求" }
+explanation:
+  correct: "SLA は、測定可能なサービスの約束事項を定義します。"
+  wrong:
+    a: "秘密保持に関する契約です。"
+    c: "利用者の行動規範を定めます。"
+    d: "単一の変更作業を対象とします。"

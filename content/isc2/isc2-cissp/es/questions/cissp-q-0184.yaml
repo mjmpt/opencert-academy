@@ -1,0 +1,16 @@
+id: cissp-q-0184
+exam: isc2-cissp
+lang: es
+scenario: "Un banco quiere una lista publicada y comprobable de requisitos de seguridad para verificar una aplicación web antes del lanzamiento."
+question: "¿Qué estándar encaja mejor?"
+options:
+  - { id: a, text: "OWASP Top 10" }
+  - { id: b, text: "OWASP Application Security Verification Standard (ASVS)" }
+  - { id: c, text: "ISO 9001" }
+  - { id: d, text: "FIPS 199" }
+explanation:
+  correct: "ASVS enumera requisitos verificables en tres niveles, así que los evaluadores pueden demostrar cuáles se cumplen."
+  wrong:
+    a: "Es una lista de concienciación, no un estándar completo de verificación."
+    c: "Es una norma de gestión de la calidad."
+    d: "Es de categorización, no de pruebas de aplicaciones."

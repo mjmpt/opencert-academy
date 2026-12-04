@@ -1,0 +1,31 @@
+id: cissp-q-0033
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legacy control system runs an unsupported operating system and cannot be replaced for 18 months."
+question: "What is the BEST approach meanwhile?"
+options:
+  - { id: a, text: "Isolate it, add compensating controls and monitoring, and document risk acceptance by the owner" }
+  - { id: b, text: "Keep it on the office network and hope" }
+  - { id: c, text: "Remove all logging to save resources" }
+  - { id: d, text: "Connect it to the internet for vendor support" }
+answer: [a]
+explanation:
+  correct: "Unsupported systems need isolation and compensating controls, with formal, time-limited risk acceptance."
+  wrong:
+    b: "Exposes it to attacks."
+    c: "Reduces detection."
+    d: "Raises exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-23
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

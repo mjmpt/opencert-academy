@@ -1,0 +1,16 @@
+id: saa-q-0012
+exam: saa-c03
+lang: ko
+scenario: "한 회사가 누구도 실수로 계정의 어떤 S3 버킷도 퍼블릭으로 만들지 못하게 방지하려 합니다."
+question: "무엇을 활성화해야 합니까?"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "교차 리전 복제" }
+  - { id: d, text: "계정 수준의 S3 퍼블릭 액세스 차단" }
+explanation:
+  correct: "계정 수준의 퍼블릭 액세스 차단 설정은 퍼블릭 액세스를 허용하려는 버킷 정책과 ACL을 재정의합니다."
+  wrong:
+    a: "전송 속도를 높이는 기능입니다."
+    b: "스토리지 비용을 최적화하는 기능입니다."
+    c: "데이터를 복사하는 기능입니다."

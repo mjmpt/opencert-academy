@@ -1,0 +1,31 @@
+id: aif-q-0057
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An assistant must answer questions from 9,000 internal manuals that change monthly, and cite the source of each answer."
+question: "Which approach fits best?"
+options:
+  - { id: a, text: "Retrieval Augmented Generation with Amazon Bedrock Knowledge Bases" }
+  - { id: b, text: "Pre-training a new foundation model on the manuals" }
+  - { id: c, text: "Raising the temperature" }
+  - { id: d, text: "Fine-tuning once on the manuals" }
+answer: [a]
+explanation:
+  correct: "RAG retrieves current passages at request time and can return citations; Bedrock Knowledge Bases manages the pipeline."
+  wrong:
+    b: "Far too costly, and every monthly change would need retraining."
+    c: "Temperature does not supply knowledge."
+    d: "Fine-tuning bakes in a snapshot, does not cite sources and must be repeated on each change."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Amazon Bedrock Knowledge Bases"
+    checked: 2026-11-24
+    expect: ["retrieval augmented generation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

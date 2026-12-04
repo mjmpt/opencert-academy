@@ -1,0 +1,31 @@
+id: ace-q-0057
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web tier on Compute Engine must replace unhealthy VMs automatically and scale with load."
+question: "What should be used?"
+options:
+  - { id: a, text: "Individual VMs with snapshots" }
+  - { id: b, text: "A managed instance group with autohealing and autoscaling" }
+  - { id: c, text: "An unmanaged instance group" }
+  - { id: d, text: "Sole-tenant nodes" }
+answer: [b]
+explanation:
+  correct: "MIGs recreate failed instances and scale from a template."
+  wrong:
+    a: "No automatic healing or scaling."
+    c: "No autoscaling."
+    d: "Hardware isolation."
+sources:
+  - url: https://cloud.google.com/compute/docs/instance-groups
+    title: "Instance groups (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["managed instance groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

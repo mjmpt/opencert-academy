@@ -1,0 +1,16 @@
+id: sc900-q-0035
+exam: sc-900
+lang: zh-hant
+scenario: "資料保護長詢問 Microsoft 是否會使用公司電子郵件的內容來投放廣告。"
+question: "哪一項 Microsoft 隱私權原則回答了這個問題？"
+options:
+  - { id: a, text: "透明度" }
+  - { id: b, text: "對您的效益" }
+  - { id: c, text: "不依內容投放廣告" }
+  - { id: d, text: "強而有力的法律保障" }
+explanation:
+  correct: "Microsoft 的「不依內容投放廣告」原則表示，不會將電子郵件或聊天等客戶內容用於廣告。"
+  wrong:
+    a: "說明對資料用途的清楚揭露。"
+    b: "說明資料的使用對客戶有益。"
+    d: "說明尊重隱私法規。"

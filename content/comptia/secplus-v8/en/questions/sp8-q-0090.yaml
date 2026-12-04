@@ -1,0 +1,31 @@
+id: sp8-q-0090
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The identity team sees failed logins for 1,800 different accounts in one hour, with one or two attempts each, all using the same few common passwords."
+question: "Which attack is this?"
+options:
+  - { id: a, text: "Brute force against one account" }
+  - { id: b, text: "Password spraying" }
+  - { id: c, text: "Credential replay" }
+  - { id: d, text: "Birthday attack" }
+answer: [b]
+explanation:
+  correct: "Spraying tries a few common passwords across many accounts to stay under lockout thresholds."
+  wrong:
+    a: "Brute force targets one account with many guesses."
+    c: "Replay reuses captured authentication data."
+    d: "That is a hash collision attack."
+sources:
+  - url: https://attack.mitre.org/techniques/T1110/
+    title: "Brute Force, Technique T1110 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["Brute Force"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

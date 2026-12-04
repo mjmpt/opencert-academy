@@ -1,0 +1,31 @@
+id: az104-q-0024
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-2.3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users of an Azure file share want to restore yesterday's version of a document through Windows \"Previous Versions\"."
+question: "What must be in place?"
+options:
+  - { id: a, text: "Blob versioning" }
+  - { id: b, text: "Lifecycle management" }
+  - { id: c, text: "SAS tokens" }
+  - { id: d, text: "Share snapshots for the Azure file share" }
+answer: [d]
+explanation:
+  correct: "Share snapshots provide point-in-time read-only copies that users can browse with Previous Versions."
+  wrong:
+    a: "Applies to blobs."
+    b: "Moves or deletes data."
+    c: "Access control."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files
+    title: "Use share snapshots with Azure Files (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["snapshot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

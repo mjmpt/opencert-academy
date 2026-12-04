@@ -1,0 +1,16 @@
+id: cdl-q-0027
+exam: gcp-cdl
+lang: ja
+scenario: "ライセンスを持つ資産運用会社は、特定の Windows Server の構成と、OS の完全な制御を必要としています。"
+question: "どの Google Cloud のプロダクトが適していますか。"
+options:
+  - { id: a, text: "Compute Engine" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Firestore" }
+  - { id: d, text: "Looker" }
+explanation:
+  correct: "Compute Engine は仮想マシンを実行し、OS とソフトウェアを完全に制御できます。"
+  wrong:
+    b: "Cloud Run は、OS の制御なしにコンテナを実行します。"
+    c: "Firestore はデータベースです。"
+    d: "Looker は BI です。"

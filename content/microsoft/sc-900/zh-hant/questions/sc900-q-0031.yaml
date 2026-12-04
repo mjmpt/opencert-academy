@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: zh-hant
+scenario: "IT 發現員工使用了數十種未經核准的雲端應用程式，希望能看見這些應用程式、評估其風險並控管工作階段。"
+question: "哪一項產品符合這項需求？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps 是雲端存取安全代理，能探索影子 IT、評估風險並控管工作階段。"
+  wrong:
+    b: "用於保護裝置。"
+    c: "用於防禦網路攻擊。"
+    d: "用於追蹤法規遵循。"

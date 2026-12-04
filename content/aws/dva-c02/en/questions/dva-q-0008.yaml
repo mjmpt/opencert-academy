@@ -1,0 +1,31 @@
+id: dva-q-0008
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Clickstream records from thousands of devices must be processed in order per device, with several consumer applications reading the same data and replay for 24 hours."
+question: "Which service fits best?"
+options:
+  - { id: a, text: "Amazon SQS standard queue" }
+  - { id: b, text: "Amazon Kinesis Data Streams with the device ID as partition key" }
+  - { id: c, text: "Amazon SNS standard topic" }
+  - { id: d, text: "Amazon S3 event notifications" }
+answer: [b]
+explanation:
+  correct: "Kinesis keeps records ordered per shard (by partition key), retains them for replay and lets multiple consumers read the same stream."
+  wrong:
+    a: "No ordering guarantee and each message goes to one consumer."
+    c: "No ordering or replay."
+    d: "Events per object, not ordered streams."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
+    title: "Using Lambda with Kinesis"
+    checked: 2026-11-24
+    expect: ["shard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

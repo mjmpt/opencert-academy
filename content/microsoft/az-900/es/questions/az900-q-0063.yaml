@@ -1,0 +1,16 @@
+id: az900-q-0063
+exam: az-900
+lang: es
+scenario: "Un gerente pide una definición de computación en la nube en una línea para una diapositiva del consejo."
+question: "¿Qué definición es la más precisa?"
+options:
+  - { id: a, text: "Alojar servidores en un rack alquilado de colocation" }
+  - { id: b, text: "Cualquier software que se vende como licencia anual" }
+  - { id: c, text: "Entregar servicios de cómputo como servidores, almacenamiento, bases de datos y redes por internet, pagados según el uso" }
+  - { id: d, text: "Ejecutar máquinas virtuales en su propio hipervisor" }
+explanation:
+  correct: "La computación en la nube es la entrega de servicios de cómputo por internet, normalmente con precios basados en el consumo."
+  wrong:
+    a: "El cliente todavía compra y opera el hardware."
+    b: "Es un modelo de licencias, no la entrega de cómputo."
+    d: "Eso es virtualización local."

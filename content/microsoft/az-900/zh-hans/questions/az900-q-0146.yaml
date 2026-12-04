@@ -1,0 +1,16 @@
+id: az900-q-0146
+exam: az-900
+lang: zh-hans
+scenario: "监管机构询问客户的个人数据存储在 Azure SQL、SharePoint 以及 S3 存储桶中的什么位置。"
+question: "哪项服务有助于发现和分类这些数据？"
+options:
+  - { id: a, text: "Azure Policy" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
+explanation:
+  correct: "Purview 跨 Azure、Microsoft 365、本地和其他云扫描和分类数据。"
+  wrong:
+    a: "用于资源设置，而非数据内容。"
+    b: "提供配置建议。"
+    c: "提供遥测数据。"

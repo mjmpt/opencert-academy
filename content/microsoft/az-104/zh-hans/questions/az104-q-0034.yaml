@@ -1,0 +1,16 @@
+id: az104-q-0034
+exam: az-104
+lang: zh-hans
+scenario: "Container Apps 必须从私有 Azure Container Registry 拉取映像，且不能使用注册表的管理员帐户。"
+question: "建议采用哪种方式？"
+options:
+  - { id: a, text: "启用管理员用户并存储其密码" }
+  - { id: b, text: "将注册表设为公共" }
+  - { id: c, text: "为应用分配托管标识，并在注册表上授予 AcrPull 角色" }
+  - { id: d, text: "将映像复制到存储帐户中" }
+explanation:
+  correct: "具有 AcrPull 角色的托管标识允许应用使用 Entra ID 身份验证安全地拉取映像。"
+  wrong:
+    a: "不推荐这种做法。"
+    b: "这会暴露映像。"
+    d: "存储帐户不是注册表。"

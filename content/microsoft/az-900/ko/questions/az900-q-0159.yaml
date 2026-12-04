@@ -1,0 +1,17 @@
+id: az900-q-0159
+exam: az-900
+lang: ko
+scenario: "변경 사항 없이 동일한 ARM 템플릿이 동일한 리소스 그룹에 두 번 배포됩니다."
+question: "어떤 일이 발생합니까?"
+options:
+  - { id: a, text: "중복 리소스가 생성됩니다." }
+  - { id: b, text: "리소스가 동일한 상태로 끝나며 중복되지 않습니다." }
+  - { id: c, text: "두 번째 배포는 항상 실패합니다." }
+  - { id: d, text: "모든 리소스가 삭제 후 다시 생성됩니다." }
+answer: [b]
+explanation:
+  correct: "ARM 템플릿은 선언적이며 멱등성(idempotent)을 가집니다."
+  wrong:
+    a: "템플릿은 멱등성이 있습니다."
+    c: "성공합니다."
+    d: "필요하지 않습니다."

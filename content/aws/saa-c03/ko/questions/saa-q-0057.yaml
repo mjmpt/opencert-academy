@@ -1,0 +1,16 @@
+id: saa-q-0057
+exam: saa-c03
+lang: ko
+scenario: "프로덕션 RDS 데이터베이스는 해당 가용 영역에 장애가 발생할 경우 자동으로 페일오버되어야 합니다."
+question: "무엇을 활성화해야 합니까?"
+options:
+  - { id: a, text: "Multi-AZ 배포" }
+  - { id: b, text: "동일한 AZ 내의 읽기 전용 복제본" }
+  - { id: c, text: "더 큰 인스턴스 크기" }
+  - { id: d, text: "수동 스냅샷만 사용" }
+explanation:
+  correct: "Multi-AZ는 다른 AZ에 대기 인스턴스를 유지하고 자동 페일오버를 제공합니다."
+  wrong:
+    b: "동일한 장애 도메인에 속합니다."
+    c: "복원력을 제공하지 않습니다."
+    d: "복구 속도가 느립니다."

@@ -1,0 +1,16 @@
+id: a85-q-0001
+exam: hpe6-a85
+lang: es
+scenario: "Antes de sustituir los switches de un instituto, el ingeniero no tiene un diagrama actualizado."
+question: "¿Cuál es la forma más rápida y fiable de reconstruir la topología física?"
+options:
+  - { id: a, text: "Adivinarla por el color de los cables" }
+  - { id: b, text: "Recoger la información de vecinos LLDP de los switches existentes" }
+  - { id: c, text: "Leer la tabla de concesiones DHCP" }
+  - { id: d, text: "Revisar las reglas del firewall" }
+explanation:
+  correct: "Las tablas de vecinos LLDP muestran qué equipo y qué puerto están conectados a cada puerto local."
+  wrong:
+    a: "No es fiable."
+    c: "Muestra clientes, no enlaces entre switches."
+    d: "No muestran las conexiones entre switches."

@@ -1,0 +1,16 @@
+id: sc200-q-0016
+exam: sc-200
+lang: de
+scenario: "Domänencontroller dürfen nur ausgewählte Sicherheitsereignis-IDs an Sentinel senden, um die Kosten zu steuern."
+question: "Welche Methode passt?"
+options:
+  - { id: a, text: "Den veralteten Log-Analytics-Agenten mit allen Ereignissen" }
+  - { id: b, text: "Windows Security Events über AMA mit einer Datensammlungsregel, die Ereignis-IDs per XPath filtert" }
+  - { id: c, text: "Konnektor für Azure-Aktivitätsprotokolle" }
+  - { id: d, text: "Syslog über AMA" }
+explanation:
+  correct: "Der AMA-Konnektor nutzt Datensammlungsregeln, die bestimmte Ereignisse mit XPath-Abfragen auswählen können."
+  wrong:
+    a: "Abgekündigter Agent ohne feine Filterung."
+    c: "Erfasst die Kontrollebenen-Aktivität in Azure, nicht Windows-Ereignisse."
+    d: "Für Linux-Syslog."

@@ -1,0 +1,16 @@
+id: sc200-q-0015
+exam: sc-200
+lang: es
+scenario: "Un MSSP gestiona Sentinel para varios clientes en inquilinos separados y quiere que los analistas trabajen desde un único lugar."
+question: "¿Cuál es el enfoque recomendado?"
+options:
+  - { id: a, text: "Usar Azure Lighthouse con los espacios de trabajo alojados en el inquilino de cada cliente" }
+  - { id: b, text: "Copiar todos los registros de los clientes en un único espacio de trabajo del MSSP" }
+  - { id: c, text: "Dar a los analistas cuentas de invitado con rol de propietario en cada inquilino" }
+  - { id: d, text: "Usar una contraseña compartida para todos los inquilinos" }
+explanation:
+  correct: "Azure Lighthouse delega el acceso a los espacios de trabajo de los clientes, de modo que los analistas pueden gestionarlos desde el inquilino del MSSP sin mover datos."
+  wrong:
+    b: "Saca los datos del cliente de su inquilino y genera problemas de coste y de privacidad."
+    c: "Privilegios excesivos."
+    d: "Es inseguro."

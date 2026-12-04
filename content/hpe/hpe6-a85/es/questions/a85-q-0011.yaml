@@ -1,0 +1,16 @@
+id: a85-q-0011
+exam: hpe6-a85
+lang: es
+scenario: "Durante el cambio definitivo, ¿qué se debe levantar y verificar primero?"
+question: "Elija el primer paso."
+options:
+  - { id: a, text: "Los uplinks al núcleo y la accesibilidad de gestión de los equipos" }
+  - { id: b, text: "El SSID de invitados" }
+  - { id: c, text: "Los puertos de impresoras" }
+  - { id: d, text: "Los informes mensuales" }
+explanation:
+  correct: "Sin uplinks y gestión funcionando no se puede configurar ni probar nada más."
+  wrong:
+    b: "Depende de los uplinks y la gestión."
+    c: "Dependen de los uplinks."
+    d: "No forman parte del cambio."

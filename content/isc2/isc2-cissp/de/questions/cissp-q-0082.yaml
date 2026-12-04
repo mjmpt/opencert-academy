@@ -1,0 +1,16 @@
+id: cissp-q-0082
+exam: isc2-cissp
+lang: de
+scenario: "Während eines autorisierten Tests findet ein Tester eine Schwachstelle in einem kommerziellen Produkt, das von vielen Unternehmen genutzt wird."
+question: "Was ist der ethisch korrekte nächste Schritt?"
+options:
+  - { id: a, text: "Exploit-Code sofort veröffentlichen" }
+  - { id: b, text: "Die Schwachstelle verkaufen" }
+  - { id: c, text: "Sie vertraulich an den Hersteller melden und einen Zeitplan für die Offenlegung vereinbaren" }
+  - { id: d, text: "Sie ignorieren" }
+explanation:
+  correct: "Koordinierte Offenlegung gibt dem Hersteller Zeit zur Behebung, bevor Details öffentlich werden."
+  wrong:
+    a: "Setzt alle Benutzer einem Risiko aus, bevor es eine Korrektur gibt."
+    b: "Unethisch."
+    d: "Lässt Benutzer ungeschützt."

@@ -1,0 +1,16 @@
+id: ai901-q-0048
+exam: ai-901
+lang: zh-hans
+scenario: "一个智能体必须根据商店上传的 40 页服务手册回答问题。"
+question: "应为智能体添加哪个工具？"
+options:
+  - { id: a, text: "Code interpreter" }
+  - { id: b, text: "图像生成" }
+  - { id: c, text: "语音转文本" }
+  - { id: d, text: "File search" }
+explanation:
+  correct: "File search 让智能体的回答以上传的文档为依据。"
+  wrong:
+    a: "运行代码。"
+    b: "创建图像。"
+    c: "用于音频。"

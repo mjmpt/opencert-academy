@@ -1,0 +1,31 @@
+id: pca-q-0050
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A GitHub Actions pipeline deploys with a service account key stored as a repository secret."
+question: "What should replace the key?"
+options:
+  - { id: a, text: "A longer key" }
+  - { id: b, text: "A user's password" }
+  - { id: c, text: "Workload Identity Federation with conditions on repository and branch" }
+  - { id: d, text: "Public deployment permissions" }
+answer: [c]
+explanation:
+  correct: "Federation exchanges the CI system's OIDC token for short-lived credentials without stored keys."
+  wrong:
+    a: "Still a key."
+    b: "Worse."
+    d: "Insecure."
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation"
+    checked: 2026-11-24
+    expect: ["workload identity federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

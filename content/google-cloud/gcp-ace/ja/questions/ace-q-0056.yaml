@@ -1,0 +1,16 @@
+id: ace-q-0056
+exam: gcp-ace
+lang: ja
+scenario: "開発者は、スクリプト化する前に、gcloud コマンドが構成に与える影響を確認したいと考えています。CLI がすでにインストールされた、ブラウザベースのシェルを使います。"
+question: "利用できるツールはどれですか。"
+options:
+  - { id: a, text: "Cloud Monitoring" }
+  - { id: b, text: "Cloud Storage FUSE" }
+  - { id: c, text: "Cloud Interconnect" }
+  - { id: d, text: "Cloud Shell" }
+explanation:
+  correct: "Cloud Shell は、gcloud があらかじめインストールされたブラウザのターミナルを提供します。"
+  wrong:
+    a: "メトリクスのためのものです。"
+    b: "ファイルへのアクセスのためのものです。"
+    c: "ネットワーク接続です。"

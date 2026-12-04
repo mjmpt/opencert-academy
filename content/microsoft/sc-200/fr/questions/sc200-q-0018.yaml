@@ -1,0 +1,16 @@
+id: sc200-q-0018
+exam: sc-200
+lang: fr
+scenario: "Un pare-feu ne peut envoyer que des messages CEF via syslog. Il ne peut pas exécuter d'agent."
+question: "Comment doit-il être connecté à Sentinel ?"
+options:
+  - { id: a, text: "Envoyer le CEF à un transitaire Linux qui exécute AMA, configuré par le connecteur CEF via AMA et une règle de collecte de données" }
+  - { id: b, text: "Installer AMA sur le pare-feu" }
+  - { id: c, text: "Utiliser le connecteur Windows Security Events" }
+  - { id: d, text: "Importer des fichiers CSV chaque semaine" }
+explanation:
+  correct: "CEF via AMA utilise un transitaire Linux avec l'Azure Monitor Agent, qui reçoit le syslog et le CEF et les envoie à l'espace de travail."
+  wrong:
+    b: "L'appareil ne peut pas exécuter d'agent."
+    c: "Pour les événements Windows."
+    d: "Pas en quasi temps réel."

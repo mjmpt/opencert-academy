@@ -1,0 +1,16 @@
+id: cissp-q-0120
+exam: isc2-cissp
+lang: de
+scenario: "Ein Unternehmen sucht ein standardisiertes Set an Sicherheitsanforderungen, gegen das es seine Webanwendungen risikobasiert skaliert prüfen kann."
+question: "Welche Ressource passt dazu?"
+options:
+  - { id: a, text: "Nur die OWASP Top 10" }
+  - { id: b, text: "ISO 9001" }
+  - { id: c, text: "OWASP ASVS" }
+  - { id: d, text: "RAID-Level" }
+explanation:
+  correct: "ASVS definiert überprüfbare Anforderungen in Stufen, die auf das Anwendungsrisiko abgestimmt sind."
+  wrong:
+    a: "Eine Awareness-Liste von Risiken."
+    b: "Qualitätsmanagement."
+    d: "Speichertechnik."

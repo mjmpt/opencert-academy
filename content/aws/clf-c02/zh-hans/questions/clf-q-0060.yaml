@@ -1,0 +1,16 @@
+id: clf-q-0060
+exam: clf-c02
+lang: zh-hans
+scenario: "一家公司在 Amazon S3 中存储客户文件。一位审计人员询问谁负责决定存储桶是否可以被公众读取。"
+question: "谁对此负责？"
+options:
+  - { id: a, text: "AWS，因为 S3 是一项托管服务" }
+  - { id: b, text: "AWS 和客户共同同等负责" }
+  - { id: c, text: "客户" }
+  - { id: d, text: "审计人员" }
+explanation:
+  correct: "存储桶策略和阻止公共访问（Block Public Access）设置属于客户配置。数据及其访问权限始终由客户负责。"
+  wrong:
+    a: "托管服务仍然将访问配置交由客户负责。"
+    b: "对客户数据的访问权限由客户决定。"
+    d: "审计人员负责审查控制措施，而不负责配置它们。"

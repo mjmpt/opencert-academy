@@ -1,0 +1,16 @@
+id: cissp-q-0049
+exam: isc2-cissp
+lang: es
+scenario: "Los atacantes usan tablas hash precalculadas para descifrar rápidamente una base de datos de contraseñas robada."
+question: "¿Qué lo habría impedido?"
+options:
+  - { id: a, text: "Sales únicas por contraseña con una función de hash lenta" }
+  - { id: b, text: "Cifrar la base de datos con la misma clave para todas las filas" }
+  - { id: c, text: "Nombres de usuario más largos" }
+  - { id: d, text: "Guardar las contraseñas en texto plano" }
+explanation:
+  correct: "Las sales hacen inútiles las tablas precalculadas, y las funciones lentas elevan el coste de adivinar."
+  wrong:
+    b: "Los hashes siguen siendo el objetivo."
+    c: "No tiene relación."
+    d: "Es peor."

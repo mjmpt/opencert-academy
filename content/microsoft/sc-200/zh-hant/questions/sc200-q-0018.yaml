@@ -1,0 +1,16 @@
+id: sc200-q-0018
+exam: sc-200
+lang: zh-hant
+scenario: "某台防火牆設備只能透過 syslog 傳送 CEF 訊息，且無法執行代理程式。"
+question: "應如何將它連線至 Sentinel？"
+options:
+  - { id: a, text: "將 CEF 傳送至執行 AMA 的 Linux 記錄轉送器，並透過 CEF via AMA 連接器與資料收集規則進行設定" }
+  - { id: b, text: "在防火牆上安裝 AMA" }
+  - { id: c, text: "使用 Windows Security Events 連接器" }
+  - { id: d, text: "每週上傳 CSV 檔案" }
+explanation:
+  correct: "CEF via AMA 使用安裝了 Azure Monitor Agent 的 Linux 轉送器來接收 syslog 與 CEF，並將其傳送至工作區。"
+  wrong:
+    b: "該設備無法執行代理程式。"
+    c: "僅適用於 Windows 事件。"
+    d: "非近乎即時的收集方式。"

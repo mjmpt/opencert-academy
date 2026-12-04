@@ -1,0 +1,31 @@
+id: pca-q-0020
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During migration, Google Cloud applications must resolve names of servers still on-premises."
+question: "What should be configured?"
+options:
+  - { id: a, text: "Hard-coded IPs in applications" }
+  - { id: b, text: "A Cloud DNS forwarding zone to on-premises DNS servers" }
+  - { id: c, text: "Public DNS records for internal servers" }
+  - { id: d, text: "Cloud CDN" }
+answer: [b]
+explanation:
+  correct: "Forwarding zones send queries for on-premises domains to on-premises resolvers."
+  wrong:
+    a: "Breaks as servers move."
+    c: "Exposes internal names."
+    d: "Content caching."
+sources:
+  - url: https://cloud.google.com/dns/docs/zones/forwarding-zones
+    title: "Create a forwarding zone (Cloud DNS)"
+    checked: 2026-11-24
+    expect: ["forwarding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

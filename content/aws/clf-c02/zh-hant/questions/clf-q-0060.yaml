@@ -1,0 +1,16 @@
+id: clf-q-0060
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司將客戶檔案儲存在 Amazon S3。稽核人員詢問，由誰負責決定某個儲存貯體是否可以被公開讀取。"
+question: "由誰負責？"
+options:
+  - { id: a, text: "AWS，因為 S3 是受管理服務" }
+  - { id: b, text: "AWS 與客戶各負一半" }
+  - { id: c, text: "客戶" }
+  - { id: d, text: "稽核人員" }
+explanation:
+  correct: "儲存貯體政策與封鎖公開存取設定，都屬於客戶的設定。資料及其存取權限，永遠由客戶負責。"
+  wrong:
+    a: "即使是受管理服務，存取設定仍由客戶負責。"
+    b: "是否允許存取客戶資料，是客戶的決定。"
+    d: "稽核人員檢視控制措施，但不負責設定它們。"

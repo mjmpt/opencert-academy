@@ -1,0 +1,16 @@
+id: az104-q-0026
+exam: az-104
+lang: es
+scenario: "Un equipo tiene una plantilla ARM en JSON que funciona y quiere mantenerla en Bicep."
+question: "¿Qué comando la convierte?"
+options:
+  - { id: a, text: "az bicep build" }
+  - { id: b, text: "az deployment group what-if" }
+  - { id: c, text: "az bicep decompile" }
+  - { id: d, text: "az group export" }
+explanation:
+  correct: "La descompilación convierte JSON de ARM en un archivo Bicep como punto de partida."
+  wrong:
+    a: "Convierte Bicep en JSON."
+    b: "Previsualiza los cambios."
+    d: "Exporta recursos existentes."

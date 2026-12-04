@@ -1,0 +1,16 @@
+id: a85-q-0024
+exam: hpe6-a85
+lang: es
+scenario: "Un AP nuevo se reinicia bajo carga. Su puerto es PoE+ (802.3at)."
+question: "¿Cuál es la causa probable?"
+options:
+  - { id: a, text: "Nombre de SSID incorrecto" }
+  - { id: b, text: "Fallo de DNS" }
+  - { id: c, text: "El AP necesita más potencia de la que PoE+ puede dar bajo carga" }
+  - { id: d, text: "La VLAN no está permitida en el uplink" }
+explanation:
+  correct: "Los AP más nuevos pueden necesitar potencia 802.3bt; un PoE insuficiente provoca reinicios o funciones reducidas."
+  wrong:
+    a: "No provocaría reinicios."
+    b: "No provocaría reinicios."
+    d: "No provocaría reinicios."

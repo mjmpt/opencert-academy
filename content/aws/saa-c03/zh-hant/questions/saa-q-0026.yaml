@@ -1,0 +1,16 @@
+id: saa-q-0026
+exam: saa-c03
+lang: zh-hant
+scenario: "一項高效能運算（HPC）模擬作業需要在執行個體之間達成最低的網路延遲與最高的輸送量。"
+question: "應該如何放置這些執行個體？"
+options:
+  - { id: a, text: "跨可用區域的分散置放群組（Spread placement group）" }
+  - { id: b, text: "磁碟分割置放群組（Partition placement group）" }
+  - { id: c, text: "單一可用區域中的叢集置放群組（Cluster placement group）" }
+  - { id: d, text: "在多個區域中採用預設放置方式" }
+explanation:
+  correct: "叢集置放群組會將執行個體緊密放置於單一可用區域中，以實現低延遲與高輸送量。"
+  wrong:
+    a: "分散置放群組是為了最大化隔離度，而非降低延遲。"
+    b: "磁碟分割置放群組是為分散式系統隔離不同的機架。"
+    d: "跨區域的網路延遲很高。"

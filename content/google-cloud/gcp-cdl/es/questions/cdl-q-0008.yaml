@@ -1,0 +1,16 @@
+id: cdl-q-0008
+exam: gcp-cdl
+lang: es
+scenario: "Un supermercado usa los datos de compras recogidos con su propio programa de tarjeta de fidelización."
+question: "¿Qué tipo de datos son?"
+options:
+  - { id: a, text: "Datos de terceros" }
+  - { id: b, text: "Datos de segunda parte" }
+  - { id: c, text: "Datos propios (first-party)" }
+  - { id: d, text: "Datos no estructurados" }
+explanation:
+  correct: "Los datos propios los recoge directamente la organización de sus propios clientes."
+  wrong:
+    a: "Los datos de terceros vienen de fuentes externas sin relación directa."
+    b: "Son los datos propios de otra empresa compartidos con usted."
+    d: "Los registros de compras en tablas son estructurados."

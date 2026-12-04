@@ -1,0 +1,17 @@
+id: dva-q-0038
+exam: dva-c02
+lang: zh-hans
+scenario: "RDS 的数据库密码必须每 30 天自动轮换一次，并且应用程序必须始终读取当前值。"
+question: "哪个服务最合适？"
+options:
+  - { id: a, text: "带有轮换功能的 AWS Secrets Manager" }
+  - { id: b, text: "Parameter Store 字符串参数" }
+  - { id: c, text: "Lambda 环境变量" }
+  - { id: d, text: "S3 对象" }
+answer: [a]
+explanation:
+  correct: "Secrets Manager 使用 Lambda 轮换函数或托管轮换来轮换密文，客户端读取 AWSCURRENT 版本。"
+  wrong:
+    b: "无轮换且未加密。"
+    c: "无轮换且对任何能读取配置的人可见。"
+    d: "无轮换，额外的访问控制工作。"

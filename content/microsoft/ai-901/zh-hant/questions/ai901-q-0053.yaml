@@ -1,0 +1,16 @@
+id: ai901-q-0053
+exam: ai-901
+lang: zh-hant
+scenario: "一家旅行社在電子報中刊登 AI 生成的插圖。"
+question: "哪一種做法是負責任的？"
+options:
+  - { id: a, text: "審查每張圖片，保留來源中繼資料，並標示為 AI 生成" }
+  - { id: b, text: "把圖片呈現為真實照片" }
+  - { id: c, text: "要求生成知名卡通角色" }
+  - { id: d, text: "移除檔案中的內容憑證" }
+explanation:
+  correct: "審查、來源標示與標示說明，有助於負責任地使用圖片。"
+  wrong:
+    b: "會造成誤導。"
+    c: "有著作權風險。"
+    d: "移除了來源資訊。"

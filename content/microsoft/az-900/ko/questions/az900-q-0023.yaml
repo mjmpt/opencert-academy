@@ -1,0 +1,16 @@
+id: az900-q-0023
+exam: az-900
+lang: ko
+scenario: "관리자가 팀이 Azure와 함께 작동하는 방식을 나열합니다. 웹 포털, Azure CLI 스크립트, Azure PowerShell 및 REST API 호출입니다."
+question: "이러한 도구가 설명하는 클라우드 이점은 무엇입니까?"
+options:
+  - { id: a, text: "클라우드에서의 관리(Management in the cloud)" }
+  - { id: b, text: "클라우드 관리(Management of the cloud)" }
+  - { id: c, text: "탄력성" }
+  - { id: d, text: "지역 분산" }
+explanation:
+  correct: "클라우드에서의 관리는 웹 포털, 명령줄, API 및 PowerShell과 같은 클라우드 리소스와 상호 작용하는 방법에 관한 것입니다."
+  wrong:
+    b: "클라우드 관리는 자동 크기 조정, 템플릿, 상태 모니터링과 같은 리소스 자체 관리에 관한 것입니다."
+    c: "탄력성은 관리 도구 세트가 아니라 수요에 따른 자동 크기 조정입니다."
+    d: "지역 분산은 사용되는 도구가 아니라 여러 지역에 배포하는 것에 관한 것입니다."

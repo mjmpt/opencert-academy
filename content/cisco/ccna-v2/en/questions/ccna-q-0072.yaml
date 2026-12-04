@@ -1,0 +1,31 @@
+id: ccna-q-0072
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company receives a /48 IPv6 prefix and plans to use /64 subnets everywhere."
+question: "How many /64 subnets can it create?"
+options:
+  - { id: a, text: "256" }
+  - { id: b, text: "4,096" }
+  - { id: c, text: "1,024" }
+  - { id: d, text: "65,536" }
+answer: [d]
+explanation:
+  correct: "From /48 to /64 there are 16 subnet bits, which gives 2 to the power of 16, or 65,536 subnets."
+  wrong:
+    a: "That is the number of /56 subnets in a /48."
+    b: "Not a power of two that matches 16 bits."
+    c: "Too few."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291, IP Version 6 Addressing Architecture"
+    checked: 2026-11-25
+    expect: ["Modified EUI-64"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

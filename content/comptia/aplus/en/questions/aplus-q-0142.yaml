@@ -1,0 +1,31 @@
+id: aplus-q-0142
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOHO router has a port forward to an old webcam and UPnP turned on."
+question: "What should be done?"
+options:
+  - { id: a, text: "Remove the port forward, turn off UPnP and isolate or replace the webcam" }
+  - { id: b, text: "Add more port forwards for other devices" }
+  - { id: c, text: "Put the webcam in the DMZ" }
+  - { id: d, text: "Hide the SSID" }
+answer: [a]
+explanation:
+  correct: "Port forwards and UPnP expose inside devices."
+  wrong:
+    b: "More exposure."
+    c: "Full exposure."
+    d: "Unrelated."
+sources:
+  - url: https://www.nist.gov/itl/smallbusinesscyber
+    title: "Small Business Cybersecurity Corner (NIST)"
+    checked: 2026-11-24
+    expect: ["small business"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

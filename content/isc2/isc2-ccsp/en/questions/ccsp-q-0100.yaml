@@ -1,0 +1,31 @@
+id: ccsp-q-0100
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a regional outage, failover to the secondary region failed because the account could not start enough instances there."
+question: "What lesson should go into the DR plan?"
+options:
+  - { id: a, text: "Disable DR because it does not work" }
+  - { id: b, text: "Check and reserve capacity and quotas in the recovery region, and test failover regularly" }
+  - { id: c, text: "Use a bigger instance type in the primary region" }
+  - { id: d, text: "Move backups to the same region" }
+answer: [b]
+explanation:
+  correct: "Recovery regions need enough quota and capacity; regular failover tests reveal these gaps before a real event."
+  wrong:
+    a: "Removes recovery capability."
+    c: "Primary is down."
+    d: "Same failure domain."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

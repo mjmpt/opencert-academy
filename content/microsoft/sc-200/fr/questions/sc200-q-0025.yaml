@@ -1,0 +1,16 @@
+id: sc200-q-0025
+exam: sc-200
+lang: fr
+scenario: "Une détection Sentinel pour une action d'administration à haut risque doit se déclencher environ une minute après l'événement."
+question: "Quel type de règle d'analyse convient le mieux ?"
+options:
+  - { id: a, text: "Règle quasi temps réel (NRT)" }
+  - { id: b, text: "Règle planifiée s'exécutant chaque jour" }
+  - { id: c, text: "Fusion uniquement" }
+  - { id: d, text: "Règle de sécurité Microsoft qui crée des incidents" }
+explanation:
+  correct: "Les règles NRT s'exécutent chaque minute sur les données les plus récentes, ce qui donne les détections personnalisées les plus rapides."
+  wrong:
+    b: "Trop lent."
+    c: "Corrèle les attaques en plusieurs étapes ; ce n'est pas une règle personnalisée d'une minute."
+    d: "Crée des incidents à partir des alertes d'autres produits Microsoft."

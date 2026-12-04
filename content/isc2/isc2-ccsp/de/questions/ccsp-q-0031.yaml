@@ -1,0 +1,16 @@
+id: ccsp-q-0031
+exam: isc2-ccsp
+lang: de
+scenario: "Temporäre Firewall-Regeln für Dienstleister bleiben monatelang geöffnet."
+question: "Welche Prozessänderung verhindert dies?"
+options:
+  - { id: a, text: "Alle Regeln monatlich löschen" }
+  - { id: b, text: "Sämtlichen Dienstleisterverkehr erlauben" }
+  - { id: c, text: "Ein Ausnahmenregister mit Verantwortlichen und automatischem Ablauf" }
+  - { id: d, text: "Regeln nur per E-Mail dokumentieren" }
+explanation:
+  correct: "Ausnahmen benötigen Verantwortliche und Ablaufdaten, durchgesetzt per Prozess oder Automatisierung."
+  wrong:
+    a: "Unterbricht Dienste."
+    b: "Unsicher."
+    d: "Nicht durchgesetzt."

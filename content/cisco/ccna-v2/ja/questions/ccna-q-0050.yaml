@@ -1,0 +1,16 @@
+id: ccna-q-0050
+exam: ccna-v2
+lang: ja
+scenario: "寮のポートに接続された不正な家庭用ルータが、誤った IP アドレスを配布しています。"
+question: "どの機能がこれを防ぎますか。"
+options:
+  - { id: a, text: "ストームコントロール" }
+  - { id: b, text: "アップリンクだけを信頼するように設定した DHCP スヌーピング" }
+  - { id: c, text: "PortFast" }
+  - { id: d, text: "LLDP" }
+explanation:
+  correct: "DHCP スヌーピングは、信頼されていないポートに届いた DHCP サーバのメッセージを破棄します。"
+  wrong:
+    a: "ブロードキャストの量を制限します。"
+    c: "ポートの転送を速くします。"
+    d: "隣接機器を検出します。"

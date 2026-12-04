@@ -1,0 +1,16 @@
+id: clf-q-0066
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司想找出 Amazon S3 中包含個人資料（例如姓名與護照號碼）的儲存貯體。"
+question: "哪一項服務專為此用途設計？"
+options:
+  - { id: a, text: "Amazon Macie" }
+  - { id: b, text: "Amazon Inspector" }
+  - { id: c, text: "Amazon GuardDuty" }
+  - { id: d, text: "AWS Shield" }
+explanation:
+  correct: "Amazon Macie 會在 Amazon S3 中探索敏感資料，並提供儲存貯體安全性的報告。"
+  wrong:
+    b: "Inspector 掃描運算資源，找出軟體漏洞。"
+    c: "GuardDuty 從日誌與活動中偵測威脅。"
+    d: "Shield 防禦 DDoS 攻擊。"

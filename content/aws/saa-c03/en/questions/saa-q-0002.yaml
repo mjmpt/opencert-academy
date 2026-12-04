@@ -1,0 +1,31 @@
+id: saa-q-0002
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company uses AWS Organizations. Security wants to make sure nobody in any member account, including account administrators, can stop CloudTrail logging."
+question: "What should the architect use?"
+options:
+  - { id: a, text: "An IAM policy attached to each administrator" }
+  - { id: b, text: "A permissions boundary on every role" }
+  - { id: c, text: "A service control policy that denies cloudtrail:StopLogging, attached to the organizational units" }
+  - { id: d, text: "AWS Config rule that alerts on stopped trails" }
+answer: [c]
+explanation:
+  correct: "SCPs set the maximum permissions for accounts in the organization and an explicit deny applies to every principal in those accounts."
+  wrong:
+    a: "Administrators could change or remove it."
+    b: "Boundaries are per identity and easy to miss."
+    d: "That detects but does not prevent."
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "Service control policies (AWS Organizations)"
+    checked: 2026-11-22
+    expect: ["service control policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

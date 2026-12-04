@@ -1,0 +1,16 @@
+id: cc-q-0001
+exam: isc2-cc
+lang: es
+scenario: "Una recepcionista envía por correo electrónico una hoja de cálculo con nombres y teléfonos de pacientes a una dirección externa equivocada."
+question: "¿Qué objetivo de seguridad falló?"
+options:
+  - { id: a, text: "Integridad" }
+  - { id: b, text: "Confidencialidad" }
+  - { id: c, text: "Disponibilidad" }
+  - { id: d, text: "No repudio" }
+explanation:
+  correct: "La confidencialidad significa que solo las personas autorizadas pueden leer la información. Enviarla al destinatario equivocado la expuso."
+  wrong:
+    a: "Los datos no se modificaron; se divulgaron."
+    c: "Los datos siguieron disponibles para la clínica."
+    d: "Nadie niega haber enviado el correo; el problema es quién pudo leerlo."

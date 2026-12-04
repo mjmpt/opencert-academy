@@ -1,0 +1,16 @@
+id: ai901-q-0028
+exam: ai-901
+lang: fr
+scenario: "Une équipe veut extraire le numéro de sinistre, le numéro de police et le montant total de formulaires de sinistre numérisés, aux mises en page variées selon plusieurs partenaires."
+question: "Que faut-il définir dans Content Understanding ?"
+options:
+  - { id: a, text: "Une voix de synthèse vocale" }
+  - { id: b, text: "Un déploiement avec une température plus élevée" }
+  - { id: c, text: "Un index d'embeddings" }
+  - { id: d, text: "Un analyseur avec un schéma qui liste les champs et leurs descriptions" }
+explanation:
+  correct: "Les analyseurs Content Understanding utilisent des schémas de champs nommés, typés et décrits pour extraire des données structurées."
+  wrong:
+    a: "Sans rapport."
+    b: "Ce n'est pas un paramètre d'extraction."
+    c: "Sert à la recherche."

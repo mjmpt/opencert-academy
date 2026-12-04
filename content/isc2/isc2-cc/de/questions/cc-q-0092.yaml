@@ -1,0 +1,16 @@
+id: cc-q-0092
+exam: isc2-cc
+lang: de
+scenario: "Jedes Quartal bestätigen Führungskräfte, ob jedes Teammitglied seinen Systemzugriff noch benötigt."
+question: "Wie nennt man diesen Prozess?"
+options:
+  - { id: a, text: "Identitätsprüfung" }
+  - { id: b, text: "Zugriffsüberprüfung (Rezertifizierung)" }
+  - { id: c, text: "Penetrationstest" }
+  - { id: d, text: "Patch-Management" }
+explanation:
+  correct: "Regelmäßige Zugriffsüberprüfungen decken nicht mehr benötigte Berechtigungen auf."
+  wrong:
+    a: "Die Identitätsprüfung erfolgt beim Eintritt."
+    c: "Ein Penetrationstest simuliert Angriffe."
+    d: "Patch-Management betrifft Softwareupdates."

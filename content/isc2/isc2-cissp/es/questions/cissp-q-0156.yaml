@@ -1,0 +1,16 @@
+id: cissp-q-0156
+exam: isc2-cissp
+lang: es
+scenario: "Un visitante entra detrás de un empleado por una puerta con credencial, sin pasar su propia credencial."
+question: "¿Qué control lo evita mejor?"
+options:
+  - { id: a, text: "Grabación con CCTV" }
+  - { id: b, text: "Una esclusa o un torniquete que deja pasar a una persona por credencial" }
+  - { id: c, text: "Contraseñas más largas" }
+  - { id: d, text: "Credenciales de visitante con fotografía" }
+explanation:
+  correct: "Las esclusas y los torniquetes imponen físicamente una persona por cada autenticación."
+  wrong:
+    a: "Detecta pero no lo impide."
+    c: "Es un control lógico."
+    d: "Ayuda a identificar, pero no impide el tailgating."

@@ -1,0 +1,31 @@
+id: clf-q-0073
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A social app wants to recommend friends by finding people who share several connections, groups and events."
+question: "Which database service is built for this kind of relationship query?"
+options:
+  - { id: a, text: "Amazon DynamoDB" }
+  - { id: b, text: "Amazon ElastiCache" }
+  - { id: c, text: "Amazon Neptune" }
+  - { id: d, text: "Amazon RDS for MySQL" }
+answer: [c]
+explanation:
+  correct: "Amazon Neptune is a graph database designed for highly connected data such as social networks and fraud rings."
+  wrong:
+    a: "Key-value access by key, not relationship traversal."
+    b: "An in-memory cache."
+    d: "Relational joins become slow and complex for deep relationship queries."
+sources:
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

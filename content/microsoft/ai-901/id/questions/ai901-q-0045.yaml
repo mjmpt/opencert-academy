@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: id
+scenario: "Perusahaan asuransi ingin total tagihan, nomor klaim, dan tanggal ditarik dari PDF yang diunggah ke dalam sistemnya."
+question: "Beban kerja apakah ini?"
+options:
+  - { id: a, text: "Ekstraksi informasi" }
+  - { id: b, text: "Pembuatan gambar" }
+  - { id: c, text: "Sintesis ucapan" }
+  - { id: d, text: "Agentic AI saja" }
+explanation:
+  correct: "Ekstraksi mengubah dokumen tidak terstruktur menjadi kolom terstruktur."
+  wrong:
+    b: "Membuat gambar."
+    c: "Menghasilkan audio."
+    d: "Tidak diperlukan untuk ekstraksi."

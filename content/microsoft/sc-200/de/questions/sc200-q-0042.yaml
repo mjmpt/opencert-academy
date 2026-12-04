@@ -1,0 +1,16 @@
+id: sc200-q-0042
+exam: sc-200
+lang: de
+scenario: "Während einer Live-Response-Sitzung muss ein Analyst ein freigegebenes PowerShell-Skript ausführen, um Details zu einer verdächtigen Datei zu sammeln."
+question: "Was ist dafür erforderlich?"
+options:
+  - { id: a, text: "Das Skript in die Live-Response-Bibliothek hochladen und mit dem Befehl run ausführen; unsignierte Skripte erfordern die erweiterte Einstellung, die sie erlaubt" }
+  - { id: b, text: "Das Skript per E-Mail an den Benutzer senden" }
+  - { id: c, text: "Es aus einer Sentinel-Arbeitsmappe heraus ausführen" }
+  - { id: d, text: "Eine ASR-Regel verwenden" }
+explanation:
+  correct: "Live Response führt Skripte aus der Bibliothek aus; das Ausführen unsignierter Skripte muss in den erweiterten Features aktiviert werden."
+  wrong:
+    b: "Keine Methode für Live Response."
+    c: "Arbeitsmappen können keine Skripte auf Geräten ausführen."
+    d: "ASR-Regeln führen keine Skripte aus."

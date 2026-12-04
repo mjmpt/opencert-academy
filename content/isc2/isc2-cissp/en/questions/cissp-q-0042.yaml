@@ -1,0 +1,31 @@
+id: cissp-q-0042
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An assessor finished testing a new system's controls and found three moderate issues."
+question: "Who decides whether the system may go live with these risks?"
+options:
+  - { id: a, text: "The authorizing official" }
+  - { id: b, text: "The assessor" }
+  - { id: c, text: "The developer" }
+  - { id: d, text: "The help desk" }
+answer: [a]
+explanation:
+  correct: "The authorizing official formally accepts residual risk and grants authorization to operate."
+  wrong:
+    b: "The assessor reports findings."
+    c: "Not their decision."
+    d: "Not their role."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/authorization_to_operate
+    title: "Authorization to operate (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["authorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

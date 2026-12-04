@@ -1,0 +1,31 @@
+id: az104-q-0033
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HTTP API in containers must scale out with request load and scale to zero at night."
+question: "Which service fits?"
+options:
+  - { id: a, text: "Azure Container Instances" }
+  - { id: b, text: "Azure Container Apps with HTTP scaling rules and min replicas 0" }
+  - { id: c, text: "Azure Container Registry" }
+  - { id: d, text: "Azure Files" }
+answer: [b]
+explanation:
+  correct: "Container Apps scales with KEDA-based rules, including HTTP concurrency, and can scale to zero."
+  wrong:
+    a: "No built-in autoscaling."
+    c: "Stores images; does not run them."
+    d: "Storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/container-apps/scale-app
+    title: "Set scaling rules in Azure Container Apps (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["scale"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

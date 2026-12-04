@@ -1,0 +1,16 @@
+id: cc-q-0107
+exam: isc2-cc
+lang: de
+scenario: "Ein Architekt entwirft ein Zugriffsmodell, das bei jeder Anfrage unabhängig vom Netzwerkstandort die Identität und den Gerätezustand prüft."
+question: "Welches Modell ist das?"
+options:
+  - { id: a, text: "Perimetersicherheit" }
+  - { id: b, text: "Zero Trust" }
+  - { id: c, text: "Discretionary Access Control" }
+  - { id: d, text: "Air Gap" }
+explanation:
+  correct: "Zero Trust beseitigt implizites Vertrauen auf Basis des Netzwerkstandorts."
+  wrong:
+    a: "Perimetersicherheit vertraut dem internen Netzwerk."
+    c: "Discretionary Access Control bezeichnet eigentümerbasierte Berechtigungen."
+    d: "Ein Air Gap ist eine vollständige physische Isolation."

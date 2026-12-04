@@ -1,0 +1,16 @@
+id: sc200-q-0020
+exam: sc-200
+lang: es
+scenario: "Una plataforma de inteligencia de amenazas debe enviar indicadores STIX a Sentinel de forma automática."
+question: "¿Qué método encaja?"
+options:
+  - { id: a, text: "Escribir los indicadores en una watchlist" }
+  - { id: b, text: "El conector de la API de carga de inteligencia de amenazas" }
+  - { id: c, text: "El conector de eventos de seguridad de Windows" }
+  - { id: d, text: "Un libro de trabajo" }
+explanation:
+  correct: "La API de carga permite a las plataformas de inteligencia de amenazas enviar a Sentinel objetos STIX, como los indicadores."
+  wrong:
+    a: "Es manual y no es el almacén previsto para los indicadores."
+    c: "No tiene relación."
+    d: "No ingiere datos."

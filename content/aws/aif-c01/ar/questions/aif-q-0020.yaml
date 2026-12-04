@@ -1,0 +1,17 @@
+id: aif-q-0020
+exam: aif-c01
+lang: ar
+scenario: "يحتاج الفريق إلى تخزين التضمينات لتطبيق RAG وهو يشغل بالفعل قاعدة بيانات Aurora PostgreSQL."
+question: "ما هو الخيار الذي يتيح لهم الاحتفاظ بالمتجهات في قاعدة بياناتهم الحالية؟"
+options:
+  - { id: a, text: "Amazon Polly" }
+  - { id: b, text: "Aurora PostgreSQL مع امتداد pgvector" }
+  - { id: c, text: "AWS CloudTrail" }
+  - { id: d, text: "Amazon Translate" }
+answer: [b]
+explanation:
+  correct: "تدعم Aurora PostgreSQL تخزين المتجهات والبحث عن التشابه باستخدام امتداد pgvector، ويمكن أن تكون بمثابة مخزن للمتجهات."
+  wrong:
+    a: "Polly يحول النص إلى كلام."
+    c: "يسجل CloudTrail مكالمات واجهة برمجة التطبيقات."
+    d: "يترجم Translate اللغات."

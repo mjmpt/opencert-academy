@@ -1,0 +1,16 @@
+id: az900-q-0129
+exam: az-900
+lang: fr
+scenario: "Des prestataires d'une entreprise partenaire ont besoin d'accéder à un site SharePoint en utilisant leurs propres comptes professionnels."
+question: "Que faut-il utiliser ?"
+options:
+  - { id: a, text: "Un compte générique partagé" }
+  - { id: b, text: "De nouveaux comptes d'employés complets" }
+  - { id: c, text: "Azure Arc" }
+  - { id: d, text: "La collaboration B2B avec des utilisateurs invités" }
+explanation:
+  correct: "La collaboration B2B par identités externes permet aux partenaires de se connecter avec leurs propres identifiants."
+  wrong:
+    a: "Non sécurisé et non traçable."
+    b: "Surcharge inutile."
+    c: "Pour les serveurs."

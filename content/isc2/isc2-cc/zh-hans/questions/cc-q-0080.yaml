@@ -1,0 +1,16 @@
+id: cc-q-0080
+exam: isc2-cc
+lang: zh-hans
+scenario: "团队关闭了生产环境，并在恢复站点运行业务一天。"
+question: "这属于哪种演练测试类型？"
+options:
+  - { id: a, text: "桌面演练" }
+  - { id: b, text: "检查清单审查" }
+  - { id: c, text: "并行测试" }
+  - { id: d, text: "完全中断测试" }
+explanation:
+  correct: "完全中断测试会关闭主生产站点，并将业务完全切换至恢复站点。"
+  wrong:
+    a: "桌面演练仅通过口头讨论进行。"
+    b: "检查清单审查仅涉及文档和清单核对。"
+    c: "在并行测试中，主生产站点会继续保持运行。"

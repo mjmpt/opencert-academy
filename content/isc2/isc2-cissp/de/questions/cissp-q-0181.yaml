@@ -1,0 +1,16 @@
+id: cissp-q-0181
+exam: isc2-cissp
+lang: de
+scenario: "Mitarbeitende werden für ein Projekt in eine Region mit hoher Kriminalität und politischen Unruhen reisen."
+question: "Welche Maßnahme ist am angemessensten?"
+options:
+  - { id: a, text: "Ihnen Admin-Rechte für das Offline-Arbeiten geben" }
+  - { id: b, text: "Alle Sicherheitsschulungen für die Reise streichen" }
+  - { id: c, text: "Jeden Reisenden selbst entscheiden lassen" }
+  - { id: d, text: "Eine Reisesicherheitseinweisung, Leihgeräte und einen Notfallkontaktplan bereitstellen" }
+explanation:
+  correct: "Die Personensicherheit umfasst Reisen: Einweisungen, saubere Leihgeräte, Meldeverfahren und Notfallunterstützung."
+  wrong:
+    a: "Erhöht das Risiko."
+    b: "Das Gegenteil ist erforderlich."
+    c: "Keine Fürsorgepflicht."

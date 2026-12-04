@@ -1,0 +1,16 @@
+id: sc900-q-0041
+exam: sc-900
+lang: es
+scenario: "Un analista de cumplimiento quiere ver qué archivos etiquetados se copiaron a unidades USB la semana pasada."
+question: "¿Qué herramienta lo muestra?"
+options:
+  - { id: a, text: "Explorador de contenido" }
+  - { id: b, text: "Explorador de actividad" }
+  - { id: c, text: "Service Trust Portal" }
+  - { id: d, text: "Registros de Azure Firewall" }
+explanation:
+  correct: "El explorador de actividad muestra las acciones realizadas sobre contenido etiquetado y sensible, como las copias a medios extraíbles."
+  wrong:
+    a: "Muestra dónde se guardan los elementos sensibles y etiquetados."
+    c: "Documentos de Microsoft."
+    d: "Tráfico de red."

@@ -1,0 +1,16 @@
+id: sc900-q-0018
+exam: sc-900
+lang: zh-hans
+scenario: "托管在 Azure Application Gateway 后面的 Web 应用收到了 SQL 注入攻击尝试。"
+question: "哪项服务可以抵御此类攻击？"
+options:
+  - { id: a, text: "Azure Web Application Firewall" }
+  - { id: b, text: "网络安全组（NSG）" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Azure Key Vault" }
+explanation:
+  correct: "WAF 会检查 HTTP 流量并阻止 SQL 注入和跨站脚本等常见漏洞利用。"
+  wrong:
+    b: "仅按 IP、端口和协议进行过滤。"
+    c: "用于管理员访问虚拟机。"
+    d: "用于存储机密。"

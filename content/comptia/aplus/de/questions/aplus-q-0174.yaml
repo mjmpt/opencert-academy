@@ -1,0 +1,16 @@
+id: aplus-q-0174
+exam: aplus
+lang: de
+scenario: "Sehr trockene Luft in einem Labor führt zu häufigen statischen Entladungen."
+question: "Welches Risiko besteht für die Geräte?"
+options:
+  - { id: a, text: "Höheres Risiko von Schäden durch elektrostatische Entladung" }
+  - { id: b, text: "Schnelleres WLAN" }
+  - { id: c, text: "Kondensation" }
+  - { id: d, text: "Geringerer Stromverbrauch" }
+explanation:
+  correct: "Niedrige Luftfeuchtigkeit verstärkt den Aufbau statischer Aufladung."
+  wrong:
+    b: "Unrelevant."
+    c: "Das entsteht bei hoher Luftfeuchtigkeit."
+    d: "Unrelevant."

@@ -1,0 +1,461 @@
+// OpenCert Academy: the only script on the site. Everything works without it;
+// it adds the simulation countdown, a confirm step before submitting, a
+// disabled "Create account" button until the agreement is accepted, live
+// password rule ticks, and a few comforts: the course outline scrolls to the current lesson, and open
+// menus close on an outside click or Escape.
+(function () {
+  "use strict";
+
+  var outline = document.querySelector(".outline");
+  var current = outline && outline.querySelector('[aria-current="page"]');
+  // On narrow screens the outline sits above the lesson: start it closed.
+  if (outline && window.matchMedia("(max-width: 1000px)").matches) outline.open = false;
+  if (current && outline.open && outline.scrollHeight > outline.clientHeight) {
+    outline.scrollTop = current.offsetTop - outline.clientHeight / 3;
+  }
+
+  // Certification paths: redraw the map as soon as a choice changes (the
+  // "Show path" button does the same without JavaScript).
+  document.querySelectorAll("form[data-autosubmit] select").forEach(function (s) {
+    s.addEventListener("change", function () { s.form.submit(); });
+  });
+
+  var menus = document.querySelectorAll("details.langmenu");
+  document.addEventListener("click", function (ev) {
+    menus.forEach(function (d) { if (d.open && !d.contains(ev.target)) d.open = false; });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") menus.forEach(function (d) { d.open = false; });
+  });
+
+  // Consent forms (sign-up, re-acceptance): the submit button stays disabled
+  // until every agreement box is ticked. Without JavaScript the button works
+  // and the server refuses a form without acceptance.
+  document.querySelectorAll("form[data-consent]").forEach(function (cf) {
+    var boxes = cf.querySelectorAll("input[data-consent-box]");
+    var btn = cf.querySelector("[data-consent-submit]");
+    if (!btn || !boxes.length) return;
+    var sync = function () {
+      var ok = true;
+      boxes.forEach(function (b) { if (!b.checked) ok = false; });
+      btn.disabled = !ok;
+    };
+    boxes.forEach(function (b) { b.addEventListener("change", sync); });
+    sync();
+  });
+
+  // Password rules: tick each rule as it is met while the user types. The
+  // server applies the same rules (auth.FailedRules); this is only guidance.
+  var pwTests = {
+    length: function (v) { return Array.from(v).length >= 12; },
+    letter: function (v) { return /\p{L}/u.test(v); },
+    digit: function (v) { return /\p{Nd}/u.test(v); },
+    symbol: function (v) { return /[\p{P}\p{S}\p{Zs}]/u.test(v); }
+  };
+  document.querySelectorAll("input[data-pwcheck]").forEach(function (inp) {
+    var list = document.getElementById(inp.getAttribute("aria-describedby"));
+    if (!list) return;
+    var update = function () {
+      var v = inp.value;
+      list.querySelectorAll("li[data-rule]").forEach(function (li) {
+        var t = pwTests[li.getAttribute("data-rule")];
+        var ok = t ? t(v) : true;
+        li.classList.toggle("ok", ok);
+        li.classList.toggle("bad", !ok && v.length > 0);
+      });
+    };
+    inp.addEventListener("input", update);
+    update();
+  });
+
+  // ---------- one question per screen ----------
+  // Simulations (a form) and checkpoint quizzes (no form) carry data-pager.
+  // Each question is a [data-qitem]; the pager shows one at a time with
+  // Previous/Next, a thin strip with one cell per question, a question map,
+  // keyboard keys and, where answers are known on the page (learning mode,
+  // checkpoint quizzes), a "Check answer" step that opens the explanation at
+  // the bottom of the question and locks the choice. A simulation keeps its
+  // answers, flags and position in localStorage, so a reload loses nothing.
+  // Saved in localStorage so a closed tab or a browser restart loses nothing;
+  // cleared on submit, and entries older than two days are dropped.
+  var storePrefix = "oca:";
+  var store = null;
+  try { store = window.localStorage; } catch (e) { store = null; }
+  if (store) {
+    try {
+      for (var si = store.length - 1; si >= 0; si--) {
+        var sk = store.key(si);
+        if (sk && sk.indexOf(storePrefix + "sim:") === 0) {
+          var sv = null;
+          try { sv = JSON.parse(store.getItem(sk)); } catch (e) { sv = null; }
+          if (!sv || !sv.t || Date.now() - sv.t > 2 * 864e5) store.removeItem(sk);
+        }
+      }
+    } catch (e) { /* storage off */ }
+  }
+  var fmt = function (s, a, b) {
+    var v = [a, b], i = 0;
+    return s.replace(/%d/g, function () { return String(v[i++]); });
+  };
+  var clearStore = function (el) {
+    var k = el && el.getAttribute("data-store");
+    if (k && store) { try { store.removeItem(storePrefix + k); } catch (e) { /* storage off */ } }
+  };
+  var pagers = [];
+
+  document.querySelectorAll("[data-pager]").forEach(function (root) {
+    var items = Array.prototype.slice.call(root.querySelectorAll("[data-qitem]"));
+    if (!items.length) return;
+    var q = function (sel) { return root.querySelector(sel); };
+    var mode = root.getAttribute("data-mode");
+    var checks = mode !== "exam";
+    var key = root.getAttribute("data-store");
+    key = key ? storePrefix + key : null;
+    var ctl = q("[data-qctl]"), nav = q("[data-qnav]"), grid = q("[data-qgrid]"), strip = q("[data-qstrip]");
+    var count = q("[data-qcount]"), pos = q("[data-qpos]"), doneOut = q("[data-qdone]");
+    var prev = q("[data-prev]"), next = q("[data-next]"), check = q("[data-check]"), flag = q("[data-flag]");
+    var finish = q("[data-finish]"), fallback = q("[data-qsubmit]");
+    var tqn = root.getAttribute("data-t-qn") || "%d / %d";
+    var tRight = root.getAttribute("data-t-right") || "", tWrong = root.getAttribute("data-t-wrong") || "";
+    var rtl = document.documentElement.dir === "rtl";
+    var ids = items.map(function (it, n) { return it.id || "q" + n; });
+    var flags = {}, shown = {}, cur = 0, restoring = false;
+    var cells = [], btns = [];
+
+    root.classList.add("paged");
+    [ctl, nav, count, strip].forEach(function (el) { if (el) el.hidden = false; });
+    if (fallback) fallback.hidden = true;
+
+    items.forEach(function (it, n) {
+      it.setAttribute("tabindex", "-1");
+      if (strip) { var c = document.createElement("i"); strip.appendChild(c); cells.push(c); }
+      if (grid) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(n + 1);
+        b.setAttribute("aria-label", fmt(tqn, n + 1, items.length));
+        b.addEventListener("click", function () { if (nav) nav.open = false; go(n, true); });
+        grid.appendChild(b);
+        btns.push(b);
+      }
+    });
+
+    var options = function (it) { return it.querySelectorAll("input[type=radio], input[type=checkbox]"); };
+    var answered = function (it) { return !!it.querySelector("input:checked"); };
+    // true, false, or null when nothing was picked. The right options carry
+    // class "right" only where the page already shows the answer.
+    var verdict = function (it) {
+      var ok = true, any = false;
+      options(it).forEach(function (inp) {
+        var right = !!(inp.closest("label") && inp.closest("label").classList.contains("right"));
+        if (inp.checked) any = true;
+        if (right !== inp.checked) ok = false;
+      });
+      return any ? ok : null;
+    };
+
+    var save = function () {
+      if (!key || !store || restoring) return;
+      var a = {};
+      items.forEach(function (it, k) {
+        var v = [];
+        it.querySelectorAll("input:checked").forEach(function (x) { v.push(x.value); });
+        if (v.length) a[ids[k]] = v;
+      });
+      try { store.setItem(key, JSON.stringify({ t: Date.now(), i: cur, a: a, f: flags, r: shown })); } catch (e) { /* storage off */ }
+    };
+
+    var paint = function () {
+      var n = 0;
+      items.forEach(function (it, k) {
+        var a = answered(it);
+        if (a) n++;
+        var st = shown[ids[k]] ? (it.classList.contains("is-right") ? "ok" : it.classList.contains("is-wrong") ? "bad" : "seen") : (a ? "ans" : "");
+        var cls = [st, flags[ids[k]] ? "flag" : "", k === cur ? "cur" : ""].join(" ").trim();
+        if (cells[k]) cells[k].className = cls;
+        if (btns[k]) {
+          btns[k].className = cls;
+          if (k === cur) btns[k].setAttribute("aria-current", "step"); else btns[k].removeAttribute("aria-current");
+        }
+      });
+      if (doneOut) doneOut.textContent = n + " / " + items.length;
+    };
+
+    var reveal = function (k) {
+      var it = items[k], d = it.querySelector("[data-reveal]");
+      shown[ids[k]] = 1;
+      if (d) d.open = true;
+      it.classList.add("checked");
+      var v = verdict(it), line = it.querySelector("[data-verdict]");
+      it.classList.toggle("is-right", v === true);
+      it.classList.toggle("is-wrong", v === false);
+      if (line) {
+        line.hidden = v === null;
+        line.textContent = v ? tRight : tWrong;
+        line.className = "verdict-line " + (v ? "ok" : "bad");
+      }
+      if (k === cur) go(k, false);
+      paint();
+      save();
+    };
+
+    var go = function (n, focus) {
+      if (n < 0 || n >= items.length) return;
+      cur = n;
+      items.forEach(function (it, k) { it.classList.toggle("is-current", k === n); });
+      if (pos) pos.textContent = String(n + 1);
+      var last = n === items.length - 1, done = !!shown[ids[n]];
+      if (prev) prev.disabled = n === 0;
+      if (check) check.hidden = done;
+      if (next) {
+        next.hidden = last;
+        next.classList.toggle("ghost", !!check && !done);
+      }
+      if (finish) finish.hidden = !last;
+      if (flag) flag.setAttribute("aria-pressed", flags[ids[n]] ? "true" : "false");
+      paint();
+      save();
+      if (focus) {
+        var top = root.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.6) root.scrollIntoView({ block: "start" });
+        items[n].focus({ preventScroll: true });
+      }
+    };
+
+    var forward = function () {
+      if (checks && check && !shown[ids[cur]]) { reveal(cur); return; }
+      if (cur < items.length - 1) go(cur + 1, true);
+      else if (finish) finish.click();
+    };
+
+    if (prev) prev.addEventListener("click", function () { go(cur - 1, true); });
+    if (next) next.addEventListener("click", function () { go(cur + 1, true); });
+    if (check) check.addEventListener("click", function () { reveal(cur); });
+    if (flag) flag.addEventListener("click", function () {
+      if (flags[ids[cur]]) delete flags[ids[cur]]; else flags[ids[cur]] = 1;
+      go(cur, false);
+    });
+    root.addEventListener("change", function () { paint(); save(); });
+    // A checked question keeps its answer: clicks on its options do nothing.
+    root.addEventListener("click", function (ev) {
+      var it = ev.target.closest && ev.target.closest("[data-qitem]");
+      if (it && shown[ids[items.indexOf(it)]] && ev.target.closest("label")) ev.preventDefault();
+    });
+    // Each question's own "show answer" summary works too (it is hidden in
+    // the pager, but stays usable for anyone who reaches it).
+    items.forEach(function (it, k) {
+      var d = it.querySelector("[data-reveal]");
+      if (d) d.addEventListener("toggle", function () { if (d.open && !shown[ids[k]]) reveal(k); });
+    });
+
+    // Restore a saved simulation.
+    if (key && store) {
+      var s = null;
+      try { s = JSON.parse(store.getItem(key) || "null"); } catch (e) { s = null; }
+      if (s) {
+        restoring = true;
+        items.forEach(function (it, k) {
+          var v = (s.a || {})[ids[k]];
+          if (v) options(it).forEach(function (x) { x.checked = v.indexOf(x.value) >= 0; });
+        });
+        flags = s.f || {};
+        cur = Math.min(Math.max(0, parseInt(s.i, 10) || 0), items.length - 1);
+        Object.keys(s.r || {}).forEach(function (id) { var k = ids.indexOf(id); if (k >= 0) reveal(k); });
+        restoring = false;
+      }
+    }
+    go(cur, false);
+
+    pagers.push({
+      root: root,
+      onScreen: function () {
+        var r = root.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      },
+      key: function (ev) {
+        var k = ev.key, t = ev.target, tag = t && t.tagName;
+        var choice = tag === "INPUT" && (t.type === "radio" || t.type === "checkbox");
+        if (k === "Enter") {
+          if (tag === "BUTTON" || tag === "A" || tag === "SUMMARY") return false;
+          forward();
+          return true;
+        }
+        if (k === "ArrowRight" || k === "ArrowLeft") {
+          var fwd = (k === "ArrowRight") !== rtl;
+          go(cur + (fwd ? 1 : -1), true);
+          return true;
+        }
+        if (choice && (k === "ArrowUp" || k === "ArrowDown")) return false;
+        var opts = options(items[cur]), idx = -1;
+        if (/^[1-9]$/.test(k)) idx = parseInt(k, 10) - 1;
+        else if (/^[a-z]$/i.test(k)) idx = k.toLowerCase().charCodeAt(0) - 97;
+        if (flag && (k === "f" || k === "F") && opts.length < 6) { flag.click(); return true; }
+        if (idx >= 0 && idx < opts.length) {
+          if (!shown[ids[cur]]) {
+            var o = opts[idx];
+            o.checked = o.type === "radio" ? true : !o.checked;
+            o.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          return true;
+        }
+        return false;
+      }
+    });
+  });
+
+  if (pagers.length) {
+    document.addEventListener("keydown", function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
+      var t = ev.target, tag = t && t.tagName;
+      if (tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      if (tag === "INPUT" && t.type !== "radio" && t.type !== "checkbox") return;
+      for (var i = 0; i < pagers.length; i++) {
+        if (pagers[i].onScreen() && pagers[i].key(ev)) { ev.preventDefault(); return; }
+      }
+    });
+  }
+
+  // ---------- lesson: section list and reading progress ----------
+  var prose = document.querySelector(".lesson .prose");
+  var toc = document.querySelector("[data-ltoc]");
+  if (prose && toc) {
+    var heads = prose.querySelectorAll(":scope > h2");
+    var links = [];
+    if (heads.length > 2) {
+      var tocList = toc.querySelector("ol");
+      heads.forEach(function (h, n) {
+        if (!h.id) h.id = "s" + (n + 1);
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        tocList.appendChild(li);
+        links.push(a);
+      });
+      toc.hidden = false;
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var n = Array.prototype.indexOf.call(heads, en.target);
+            links.forEach(function (a, k) { if (k === n) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+          });
+        }, { rootMargin: "-15% 0px -70% 0px" });
+        heads.forEach(function (h) { io.observe(h); });
+      }
+    }
+  }
+  // The bar follows the lesson text itself, not the quiz and links below it.
+  var readbar = document.querySelector("[data-readbar]");
+  var article = prose || document.querySelector("article.lesson");
+  if (readbar && article) {
+    readbar.hidden = false;
+    var readUpd = function () {
+      var r = article.getBoundingClientRect(), total = r.height - window.innerHeight;
+      var v = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      readbar.value = Math.round(v * 1000);
+    };
+    window.addEventListener("scroll", readUpd, { passive: true });
+    window.addEventListener("resize", readUpd);
+    readUpd();
+  }
+
+  // ---------- simulation: confirm, countdown ----------
+  var form = document.getElementById("simform");
+  var timer = document.getElementById("timer");
+  var submitted = false;
+
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      if (submitted) return;
+      var msg = form.getAttribute("data-confirm");
+      var total = form.querySelectorAll("fieldset.q").length;
+      var answered = 0;
+      form.querySelectorAll("fieldset.q").forEach(function (fs) {
+        if (fs.querySelector("input:checked")) answered++;
+      });
+      if (answered < total && msg && !window.confirm(msg)) {
+        ev.preventDefault();
+        return;
+      }
+      submitted = true;
+      clearStore(form);
+    });
+  }
+
+  if (timer && form) {
+    var deadline = parseInt(timer.getAttribute("data-deadline"), 10);
+    var out = timer.querySelector("strong");
+    var tick = function () {
+      var left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      var h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
+      out.textContent = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+      timer.classList.toggle("low", left <= 300);
+      if (left === 0 && !submitted) {
+        submitted = true;
+        clearStore(form);
+        form.submit();
+        return;
+      }
+      window.setTimeout(tick, 1000);
+    };
+    tick();
+  }
+
+  // ---------- support reminder ----------
+  // A small card in the corner, never a blocking dialog. It counts only time
+  // the page is visible, across reading pages (the server renders the card
+  // only on those, never during a simulation). After 4 minutes of reading it
+  // appears; "Maybe later" waits 7 days, closing it 30 days, following the
+  // link 120 days. The state lives in this browser only ("oca:support"), and
+  // "?support=1" shows the card at once for testing.
+  var sup = document.querySelector("[data-support]");
+  if (sup) {
+    var supKey = storePrefix + "support", day = 864e5, need = 4 * 60e3;
+    var supGet = function () {
+      var v = null;
+      try { v = JSON.parse((store && store.getItem(supKey)) || "null"); } catch (e) { v = null; }
+      return v && typeof v === "object" ? v : { seen: 0, until: 0 };
+    };
+    var supPut = function (v) { try { if (store) store.setItem(supKey, JSON.stringify(v)); } catch (e) { /* storage off */ } };
+    var supSnooze = function (days) { supPut({ seen: 0, until: Date.now() + days * day }); sup.hidden = true; };
+    var supShow = function () { sup.hidden = false; };
+    var st0 = supGet();
+    if (/[?&]support=1\b/.test(location.search)) supShow();
+    else if (store && Date.now() >= (st0.until || 0)) {
+      var last = Date.now();
+      var supTick = window.setInterval(function () {
+        var now = Date.now(), v = supGet();
+        if (document.visibilityState === "visible") v.seen = (v.seen || 0) + Math.min(now - last, 2000);
+        last = now;
+        supPut(v);
+        if (v.seen >= need) { window.clearInterval(supTick); supShow(); }
+      }, 1000);
+    }
+    var on = function (sel, fn) { var b = sup.querySelector(sel); if (b) b.addEventListener("click", fn); };
+    on("[data-support-close]", function () { supSnooze(30); });
+    on("[data-support-later]", function () { supSnooze(7); });
+    on("[data-support-go]", function () { supSnooze(120); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !sup.hidden && sup.contains(document.activeElement)) supSnooze(30);
+    });
+  }
+
+  // ---------- account: clear what this site keeps in the browser ----------
+  var dev = document.querySelector("[data-device]");
+  var clr = dev && dev.querySelector("[data-clear-local]");
+  if (dev && clr && store) {
+    dev.hidden = false;
+    var outEl = dev.querySelector("[data-clear-out]");
+    clr.addEventListener("click", function () {
+      var n = 0;
+      try {
+        for (var ci = store.length - 1; ci >= 0; ci--) {
+          var ck = store.key(ci);
+          if (ck && ck.indexOf(storePrefix) === 0) { store.removeItem(ck); n++; }
+        }
+      } catch (e) { /* storage off */ }
+      if (outEl) outEl.textContent = n ? fmt(clr.getAttribute("data-t-done") || "%d", n) : (clr.getAttribute("data-t-empty") || "");
+    });
+  }
+})();

@@ -1,0 +1,16 @@
+id: netp-q-0002
+exam: netplus
+lang: pt-br
+scenario: "Um switch encaminha quadros com base nos endereços de destino que aprendeu em cada porta."
+question: "Qual endereço ele usa e em qual camada ele trabalha?"
+options:
+  - { id: a, text: "Endereço MAC, camada 2" }
+  - { id: b, text: "Endereço IP, camada 3" }
+  - { id: c, text: "Número de porta, camada 4" }
+  - { id: d, text: "Nome de host, camada 7" }
+explanation:
+  correct: "Switches aprendem e encaminham por endereço MAC, uma função da camada de enlace de dados."
+  wrong:
+    b: "Roteadores usam endereços IP."
+    c: "Camada de transporte."
+    d: "Camada de aplicação."

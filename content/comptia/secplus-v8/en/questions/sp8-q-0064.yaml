@@ -1,0 +1,31 @@
+id: sp8-q-0064
+exam: secplus-v8
+exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
+objective_ids: [sp8-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer plans to change TLS settings on a public load balancer. The change request lists the steps and the window, but nobody has checked which partner systems connect to the load balancer."
+question: "Which part of the change process is missing?"
+options:
+  - { id: a, text: "Backout plan" }
+  - { id: b, text: "Maintenance window" }
+  - { id: c, text: "Impact analysis including dependencies" }
+  - { id: d, text: "Version control" }
+answer: [c]
+explanation:
+  correct: "Impact analysis identifies what could break, including dependent systems such as partners that call the service."
+  wrong:
+    a: "A backout plan undoes the change; the gap here is not knowing what the change affects."
+    b: "The window is already in the request."
+    d: "Version control records the change but does not identify affected systems."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-11-25
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cissp-q-0141
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A clinic still runs an imaging workstation on an operating system that no longer receives security updates. The device vendor will not support a newer OS."
+question: "What is the best interim action?"
+options:
+  - { id: a, text: "Leave it as it is because the vendor approves" }
+  - { id: b, text: "Isolate it on a restricted network segment, record the risk acceptance and plan replacement" }
+  - { id: c, text: "Install the newest OS without vendor approval" }
+  - { id: d, text: "Disable logging to improve performance" }
+answer: [b]
+explanation:
+  correct: "End-of-support assets need compensating controls, a documented risk decision with an owner, and a replacement plan."
+  wrong:
+    a: "Unpatched systems carry risk regardless."
+    c: "May break a medical device."
+    d: "Removes visibility."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-11-26
+    expect: ["patch management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

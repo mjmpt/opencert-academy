@@ -1,0 +1,31 @@
+id: aplus-q-0084
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch log shows a port going up and down repeatedly for one PC."
+question: "What is the first fix to try?"
+options:
+  - { id: a, text: "Change the PC's IP address" }
+  - { id: b, text: "Reinstall the OS" }
+  - { id: c, text: "Replace the patch cable and test the cable run" }
+  - { id: d, text: "Increase the DHCP lease" }
+answer: [c]
+explanation:
+  correct: "Port flapping usually means cabling or NIC faults."
+  wrong:
+    a: "Not a layer 3 problem."
+    b: "Too drastic."
+    d: "Unrelated."
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

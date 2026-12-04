@@ -1,0 +1,16 @@
+id: cdl-q-0019
+exam: gcp-cdl
+lang: pt-br
+scenario: "O regulador de uma financeira exige que ela diga aos solicitantes quais fatores levaram um modelo de IA a recusar o empréstimo."
+question: "Qual conceito atende a essa exigência?"
+options:
+  - { id: a, text: "IA explicável" }
+  - { id: b, text: "IA generativa" }
+  - { id: c, text: "Ativação de dados" }
+  - { id: d, text: "Escalonamento automático" }
+explanation:
+  correct: "A IA explicável mostra quais fatores levaram a uma previsão, o que reguladores e clientes podem exigir."
+  wrong:
+    b: "A IA generativa cria conteúdo; não trata de explicações."
+    c: "A ativação usa dados em ações."
+    d: "Ajusta capacidade."

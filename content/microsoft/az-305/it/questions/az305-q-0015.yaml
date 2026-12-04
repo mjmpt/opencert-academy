@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: it
+scenario: "Un nuovo ambiente Azure deve partire con identità, rete, policy e logging configurati nello stesso modo per ogni futuro carico di lavoro."
+question: "Cosa dovrebbe consigliare?"
+options:
+  - { id: a, text: "Configurare a mano ogni sottoscrizione di carico" }
+  - { id: b, text: "Una landing zone di Azure basata sull'architettura di riferimento del Cloud Adoption Framework" }
+  - { id: c, text: "Un'unica VNet per tutti i carichi di lavoro" }
+  - { id: d, text: "Attendere l'arrivo dei carichi di lavoro" }
+explanation:
+  correct: "Le landing zone offrono un ambiente preparato e governato, con gruppi di gestione, policy, rete e monitoraggio per i carichi di lavoro."
+  wrong:
+    a: "Non è uniforme."
+    c: "Non è una base di governance."
+    d: "Adattare un ambiente in un secondo momento è più difficile."

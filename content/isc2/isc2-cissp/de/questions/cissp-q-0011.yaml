@@ -1,0 +1,16 @@
+id: cissp-q-0011
+exam: isc2-cissp
+lang: de
+scenario: "Ein Dokument besagt: „Alle Laptops müssen eine vollständige Festplattenverschlüsselung nutzen.“ Ein anderes besagt: „Nutzen Sie AES-256 mit TPM und PIN über das Endpoint-Werkzeug.“"
+question: "Um welche beiden Dokumente handelt es sich?"
+options:
+  - { id: a, text: "Eine Leitlinie (Guideline) und eine Prozedur (Procedure)" }
+  - { id: b, text: "Eine Prozedur und eine Richtlinie (Policy)" }
+  - { id: c, text: "Eine Baseline und eine Leitlinie" }
+  - { id: d, text: "Eine Richtlinienaussage (Policy) und ein Standard" }
+explanation:
+  correct: "Eine Richtlinie (Policy) formuliert eine übergeordnete verbindliche Vorgabe; ein Standard legt konkrete verbindliche Technologien oder Einstellungen zu deren Umsetzung fest."
+  wrong:
+    a: "Das erste Dokument ist verbindlich, also keine Leitlinie."
+    b: "Die Reihenfolge ist vertauscht."
+    c: "Beides trifft nicht zu."

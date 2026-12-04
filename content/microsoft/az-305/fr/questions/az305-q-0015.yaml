@@ -1,0 +1,16 @@
+id: az305-q-0015
+exam: az-305
+lang: fr
+scenario: "Un nouvel environnement Azure doit démarrer avec l'identité, la mise en réseau, les stratégies et la journalisation configurées de la même manière pour chaque future charge de travail."
+question: "Que devez-vous recommander ?"
+options:
+  - { id: a, text: "Construire chaque abonnement de charge de travail à la main" }
+  - { id: b, text: "Une landing zone Azure fondée sur l'architecture de référence du Cloud Adoption Framework" }
+  - { id: c, text: "Un seul VNet pour toutes les charges de travail" }
+  - { id: d, text: "Attendre l'arrivée des charges de travail" }
+explanation:
+  correct: "Les landing zones fournissent un environnement préparé et gouverné, avec des groupes de gestion, des stratégies, de la mise en réseau et de la supervision pour les charges de travail."
+  wrong:
+    a: "Incohérent."
+    c: "Ce n'est pas une base de gouvernance."
+    d: "Une adaptation a posteriori est plus difficile."

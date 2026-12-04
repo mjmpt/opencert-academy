@@ -1,0 +1,16 @@
+id: clf-q-0035
+exam: clf-c02
+lang: de
+scenario: "Ein Datenbankserver darf Verbindungen auf Port 5432 nur von den Webservern akzeptieren. Rückverkehr soll automatisch zugelassen werden."
+question: "Welche Kontrolle ist dafür vorgesehen?"
+options:
+  - { id: a, text: "Eine Network ACL im Datenbank-Subnetz" }
+  - { id: b, text: "Ein Eintrag in einer Routing-Tabelle" }
+  - { id: c, text: "Ein Internet Gateway" }
+  - { id: d, text: "Eine Security Group auf dem Datenbankserver" }
+explanation:
+  correct: "Security Groups sind zustandsbehaftet (stateful) und werden an Instanzen gebunden. Eine Regel kann Port 5432 aus der Security Group der Webserver zulassen, und Antworten werden automatisch erlaubt."
+  wrong:
+    a: "Network ACLs sind zustandslos (stateless), sodass für Rückverkehr eigene Regeln nötig sind, und sie gelten für das gesamte Subnetz."
+    b: "Routing-Tabellen legen fest, wohin der Datenverkehr geleitet wird, nicht welche Ports erlaubt sind."
+    c: "Ein Internet Gateway verbindet eine VPC mit dem Internet."

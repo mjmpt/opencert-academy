@@ -1,0 +1,16 @@
+id: az900-q-0118
+exam: az-900
+lang: pt-br
+scenario: "Um administrador precisa de uma conta de armazenamento geral para blobs, arquivos, filas e tabelas, com todas as opções de redundância."
+question: "Qual tipo de conta é recomendado?"
+options:
+  - { id: a, text: "Standard general-purpose v2" }
+  - { id: b, text: "Premium page blobs" }
+  - { id: c, text: "Premium file shares" }
+  - { id: d, text: "Premium block blobs" }
+explanation:
+  correct: "O Standard general-purpose v2 suporta todos os serviços de armazenamento principais e é a escolha usual."
+  wrong:
+    b: "Só page blobs."
+    c: "Só arquivos."
+    d: "Só block blobs."

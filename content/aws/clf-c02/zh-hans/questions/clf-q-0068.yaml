@@ -1,0 +1,16 @@
+id: clf-q-0068
+exam: clf-c02
+lang: zh-hans
+scenario: "一名使用借来笔记本电脑的管理员需要立即运行几条 AWS CLI 命令，且无法在电脑上安装软件。"
+question: "哪个选项符合要求？"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "AWS CloudShell" }
+  - { id: c, text: "AWS CloudFormation 变更集（change sets）" }
+  - { id: d, text: "AWS SDK" }
+explanation:
+  correct: "AWS CloudShell 是一个基于浏览器的 Shell，已预装 AWS CLI，并以控制台用户的身份登录。"
+  wrong:
+    a: "这是一种网络连接，而不是命令行。"
+    c: "变更集用于预览堆栈更新。"
+    d: "SDK 是用于应用程序代码的开发库。"

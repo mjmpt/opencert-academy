@@ -1,0 +1,31 @@
+id: sc900-q-0034
+exam: sc-900
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc900-4.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An auditor asks for Microsoft's SOC 2 report for Microsoft 365."
+question: "Where can the compliance team obtain it?"
+options:
+  - { id: a, text: "Microsoft Service Trust Portal" }
+  - { id: b, text: "Compliance Manager" }
+  - { id: c, text: "Microsoft Sentinel" }
+  - { id: d, text: "Azure Bastion" }
+answer: [a]
+explanation:
+  correct: "The Service Trust Portal publishes Microsoft's audit reports, certifications and compliance documents."
+  wrong:
+    b: "Tracks your own compliance actions."
+    c: "A SIEM."
+    d: "Remote access."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/get-started-with-service-trust-portal
+    title: "Get started with the Microsoft Service Trust Portal (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["service trust portal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

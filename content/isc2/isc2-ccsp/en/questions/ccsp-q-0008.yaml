@@ -1,0 +1,31 @@
+id: ccsp-q-0008
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A posture scan finds object storage buckets readable by anyone on the internet."
+question: "What is the strongest preventive control?"
+options:
+  - { id: a, text: "Rename the buckets" }
+  - { id: b, text: "Encrypt the objects with provider keys" }
+  - { id: c, text: "Weekly manual reviews" }
+  - { id: d, text: "Block public access at the organization level with approved exceptions only" }
+answer: [d]
+explanation:
+  correct: "Organization-level policies prevent misconfiguration across all accounts."
+  wrong:
+    a: "Obscurity."
+    b: "Public readers still get decrypted data via the service."
+    c: "Detects late."
+sources:
+  - url: https://attack.mitre.org/matrices/enterprise/cloud/
+    title: "MITRE ATT&CK Cloud Matrix"
+    checked: 2026-11-24
+    expect: ["cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cissp-q-0145
+exam: isc2-cissp
+lang: de
+scenario: "Eine Regierungsbehörde benötigt eine formelle Entscheidung eines leitenden Verantwortlichen, dass das Restrisiko eines neuen Systems vor der Inbetriebnahme akzeptabel ist."
+question: "Wie wird diese Entscheidung bezeichnet?"
+options:
+  - { id: a, text: "Zertifizierung (Certification)" }
+  - { id: b, text: "Common-Criteria-Evaluierung" }
+  - { id: c, text: "Akkreditierungs-Baseline" }
+  - { id: d, text: "Betriebserlaubnis (Authorization to Operate)" }
+explanation:
+  correct: "Ein Authorizing Official erteilt nach Prüfung der Bewertungsergebnisse und des Restrisikos eine Betriebserlaubnis (Authorization to Operate)."
+  wrong:
+    a: "Die Zertifizierung ist die technische Bewertung."
+    b: "Produktevaluierung, keine Systemfreigabe."
+    c: "Kein formeller Begriff für diese Entscheidung."

@@ -1,0 +1,31 @@
+id: sc200-q-0052
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hunting query joins a large process table with a large network table and times out."
+question: "What is the best optimization?"
+options:
+  - { id: a, text: "Remove the time filter" }
+  - { id: b, text: "Use search *" }
+  - { id: c, text: "Add more columns to both sides" }
+  - { id: d, text: "Filter both sides by time and conditions and project needed columns before the join" }
+answer: [d]
+explanation:
+  correct: "Reducing rows and columns before a join makes queries faster and avoids limits."
+  wrong:
+    a: "Makes the query scan more."
+    b: "Scans everything."
+    c: "Makes the join heavier."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language
+    title: "Learn the advanced hunting query language (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["summarize", "join"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

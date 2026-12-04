@@ -1,0 +1,16 @@
+id: clf-q-0074
+exam: clf-c02
+lang: it
+scenario: "Il team di sicurezza deve bloccare un intervallo di indirizzi IP che raggiunge qualsiasi istanza in una subnet pubblica."
+question: "Cosa dovrebbe usare?"
+options:
+  - { id: a, text: "Una regola di deny nella network ACL della subnet" }
+  - { id: b, text: "Una regola di deny in un security group" }
+  - { id: c, text: "Un NAT gateway" }
+  - { id: d, text: "Una route verso l'internet gateway" }
+explanation:
+  correct: "Le network ACL sono regole stateless a livello di subnet che supportano sia allow sia deny, quindi possono bloccare un intervallo per l'intera subnet."
+  wrong:
+    b: "I security group supportano solo regole di allow."
+    c: "I NAT gateway consentono connessioni in uscita dalle subnet private."
+    d: "Le route non filtrano per indirizzo di origine."

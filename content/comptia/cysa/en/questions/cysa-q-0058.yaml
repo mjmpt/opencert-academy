@@ -1,0 +1,31 @@
+id: cysa-q-0058
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC receives a feed of IP addresses and domains linked to a ransomware group."
+question: "What type of threat intelligence is this?"
+options:
+  - { id: a, text: "Strategic" }
+  - { id: b, text: "Operational only" }
+  - { id: c, text: "Tactical / technical indicators" }
+  - { id: d, text: "Open policy" }
+answer: [c]
+explanation:
+  correct: "Indicators such as IPs and domains are technical, tactical intelligence."
+  wrong:
+    a: "High-level trends for executives."
+    b: "Campaign details and context."
+    d: "Not an intelligence type."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["threat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

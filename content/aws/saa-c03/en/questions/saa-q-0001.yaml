@@ -1,0 +1,31 @@
+id: saa-q-0001
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application on EC2 reads objects from an S3 bucket. Today the access key and secret key are stored in a configuration file on the instance."
+question: "What is the most secure way to give the application access?"
+options:
+  - { id: a, text: "Store the keys in the instance user data" }
+  - { id: b, text: "Attach an IAM role to the instance through an instance profile" }
+  - { id: c, text: "Make the bucket public and restrict by IP" }
+  - { id: d, text: "Create an IAM user per instance" }
+answer: [b]
+explanation:
+  correct: "An instance role gives the application temporary credentials that rotate automatically, with no keys stored on the instance."
+  wrong:
+    a: "User data is readable and still a long-lived key."
+    c: "Public buckets are unnecessary and risky."
+    d: "Still long-lived keys to manage."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+    title: "IAM roles"
+    checked: 2026-11-22
+    expect: ["role"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

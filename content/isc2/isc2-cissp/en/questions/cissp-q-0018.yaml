@@ -1,0 +1,31 @@
+id: cissp-q-0018
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company buys cyber insurance to cover breach costs."
+question: "Which risk response is this?"
+options:
+  - { id: a, text: "Mitigation" }
+  - { id: b, text: "Acceptance" }
+  - { id: c, text: "Transference" }
+  - { id: d, text: "Avoidance" }
+answer: [c]
+explanation:
+  correct: "Insurance transfers financial impact to a third party. Responsibility for protecting data stays with the company."
+  wrong:
+    a: "Insurance does not reduce likelihood or impact."
+    b: "The company acted to shift financial impact."
+    d: "The activity continues."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-23
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

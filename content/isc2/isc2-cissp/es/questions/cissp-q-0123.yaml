@@ -1,0 +1,16 @@
+id: cissp-q-0123
+exam: isc2-cissp
+lang: es
+scenario: "El código construye una consulta SQL uniendo la entrada del usuario en una cadena de texto."
+question: "¿Cuál es la MEJOR solución?"
+options:
+  - { id: a, text: "Consultas parametrizadas" }
+  - { id: b, text: "Solo ocultar los mensajes de error" }
+  - { id: c, text: "Solo validación en el cliente" }
+  - { id: d, text: "Cifrar la base de datos" }
+explanation:
+  correct: "Las consultas parametrizadas separan los datos del código e impiden la inyección SQL."
+  wrong:
+    b: "No detiene la inyección."
+    c: "Se puede saltar."
+    d: "No detiene la inyección."

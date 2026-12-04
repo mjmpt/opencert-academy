@@ -1,0 +1,16 @@
+id: netp-q-0037
+exam: netplus
+lang: de
+scenario: "Netzwerkänderungen müssen in versionskontrollierten Dateien definiert und automatisch auf viele Geräte angewendet werden."
+question: "Welche Praxis ist das?"
+options:
+  - { id: a, text: "Infrastructure as Code" }
+  - { id: b, text: "Nur manuelle Wartungsfenster" }
+  - { id: c, text: "Port-Sicherheit" }
+  - { id: d, text: "Out-of-Band-Verwaltung" }
+explanation:
+  correct: "Infrastructure as Code definiert Konfigurationen als Dateien, die Werkzeuge konsistent anwenden."
+  wrong:
+    b: "Nicht automatisiert."
+    c: "Zugriffskontrolle an Ports."
+    d: "Separater Verwaltungspfad."

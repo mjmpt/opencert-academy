@@ -1,0 +1,16 @@
+id: aplus-q-0078
+exam: aplus
+lang: ja
+scenario: "USB-C充電器を接続したノートPCで、負荷の高いソフトウェアを実行しているときに「電源に接続済み、充電していません」と表示されます。"
+question: "考えられる原因は何ですか。"
+options:
+  - { id: a, text: "キーボードレイアウトの誤り" }
+  - { id: b, text: "Wi-Fiの干渉" }
+  - { id: c, text: "ディスプレイケーブルの損傷" }
+  - { id: d, text: "充電器のワット数が負荷に対して不足している" }
+explanation:
+  correct: "USB PD充電器は、ノートPCの負荷に対して十分な電力を供給できる必要があります。"
+  wrong:
+    a: "無関係です。"
+    b: "無関係です。"
+    c: "無関係です。"

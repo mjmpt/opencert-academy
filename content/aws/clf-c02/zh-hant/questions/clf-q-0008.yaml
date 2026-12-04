@@ -1,0 +1,16 @@
+id: clf-q-0008
+exam: clf-c02
+lang: zh-hant
+scenario: "在雲端採用計畫中，一家公司擔心其維運人員缺乏雲端技能，且工作角色將會改變。"
+question: "AWS 雲端採用框架（AWS CAF）的哪一個觀點涵蓋這項顧慮？"
+options:
+  - { id: a, text: "治理" }
+  - { id: b, text: "人員" }
+  - { id: c, text: "平台" }
+  - { id: d, text: "營運" }
+explanation:
+  correct: "人員觀點涵蓋訓練、新角色、組織變革與文化。"
+  wrong:
+    a: "治理涵蓋投資組合、預算、風險與合規。"
+    c: "平台涵蓋技術基礎，例如登陸區域與網路。"
+    d: "營運涵蓋服務如何運行與支援，而不是員工的技能與角色。"

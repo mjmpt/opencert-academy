@@ -1,0 +1,16 @@
+id: dva-q-0062
+exam: dva-c02
+lang: es
+scenario: "Una nueva versión de Lambda debe recibir el 10 por ciento del tráfico durante 5 minutos y, después, todo el tráfico si no se dispara ninguna alarma."
+question: "¿Qué tipo de DeploymentPreference de SAM corresponde?"
+options:
+  - { id: a, text: "Linear10PercentEvery1Minute" }
+  - { id: b, text: "AllAtOnce" }
+  - { id: c, text: "Canary10Percent5Minutes" }
+  - { id: d, text: "Linear10PercentEvery10Minutes" }
+explanation:
+  correct: "Los tipos canary desplazan primero una pequeña parte del tráfico y el resto después del intervalo. Canary10Percent5Minutes es el 10 por ciento durante 5 minutos."
+  wrong:
+    a: "Mueve el 10 por ciento cada minuto, en diez pasos."
+    b: "Mueve todo el tráfico de una vez."
+    d: "Tarda mucho más, en muchos pasos."

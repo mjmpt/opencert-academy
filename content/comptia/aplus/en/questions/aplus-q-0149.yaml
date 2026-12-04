@@ -1,0 +1,31 @@
+id: aplus-q-0149
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A user signs in and sees an empty desktop with a message about a temporary profile."
+question: "What is the likely cause?"
+options:
+  - { id: a, text: "Low toner" }
+  - { id: b, text: "Wrong time zone" }
+  - { id: c, text: "Wi-Fi password change" }
+  - { id: d, text: "The user profile failed to load" }
+answer: [d]
+explanation:
+  correct: "Windows loads a temporary profile when the real one cannot load."
+  wrong:
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference
+    title: "Windows Recovery Environment technical reference (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows re"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

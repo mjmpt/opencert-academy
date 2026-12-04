@@ -1,0 +1,16 @@
+id: netp-q-0022
+exam: netplus
+lang: ja
+scenario: "85 m の配線区間で、10 Gbps の銅線 Ethernet を伝送する必要があります。"
+question: "どのケーブルカテゴリが必要ですか。"
+options:
+  - { id: a, text: "Cat 6A" }
+  - { id: b, text: "Cat 5e" }
+  - { id: c, text: "Cat 6" }
+  - { id: d, text: "Cat 3" }
+explanation:
+  correct: "Cat 6A は最大 100 m まで 10GBASE-T に対応します。"
+  wrong:
+    b: "1 Gbps までに対応します。"
+    c: "10 Gbps は約 55 m までに制限されます。"
+    d: "音声用のケーブルです。"

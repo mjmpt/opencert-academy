@@ -1,0 +1,16 @@
+id: az104-q-0015
+exam: az-104
+lang: pt-br
+scenario: "Um administrador regenera a key1 de uma conta de armazenamento."
+question: "O que acontece com os tokens SAS assinados com a key1?"
+options:
+  - { id: a, text: "Deixam de funcionar" }
+  - { id: b, text: "Continuam funcionando até expirar" }
+  - { id: c, text: "São reassinados automaticamente com a key2" }
+  - { id: d, text: "Somente as permissões de gravação são removidas" }
+explanation:
+  correct: "Tokens SAS assinados com uma chave são invalidados quando essa chave é regenerada."
+  wrong:
+    b: "Regenerar a chave de assinatura os invalida."
+    c: "Não é automático."
+    d: "Todo o acesso por meio deles é interrompido."

@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: es
+scenario: "Un regulador exige a la empresa controlar y rotar las claves que cifran sus datos de almacenamiento en reposo."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Claves administradas por el cliente en Azure Key Vault" }
+  - { id: b, text: "Deshabilitar el cifrado" }
+  - { id: c, text: "Tokens SAS" }
+  - { id: d, text: "Solo claves administradas por Microsoft" }
+explanation:
+  correct: "Las claves administradas por el cliente almacenadas en Key Vault o en Managed HSM permiten a la empresa controlar y rotar las claves de cifrado."
+  wrong:
+    b: "El cifrado en reposo no puede deshabilitarse y eso incumpliría el requisito."
+    c: "Controlan el acceso, no el cifrado."
+    d: "Microsoft controla esas claves."

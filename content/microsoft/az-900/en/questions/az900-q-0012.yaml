@@ -1,0 +1,42 @@
+id: az900-q-0012
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A weather service stores radar images in Azure Storage. The data must survive
+  a full regional outage, and a reporting tool in another region must be able to
+  read the images at any time, without waiting for a failover.
+question: >
+  Which redundancy option meets both needs?
+options:
+  - { id: a, text: "Locally redundant storage (LRS)" }
+  - { id: b, text: "Zone-redundant storage (ZRS)" }
+  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: d, text: "Read-access geo-redundant storage (RA-GRS)" }
+answer: [d]
+explanation:
+  correct: >
+    RA-GRS copies data to a secondary region, so it survives a regional outage, and
+    allows reads from the secondary region at any time.
+  wrong:
+    a: LRS keeps all copies in one datacenter, so a regional outage takes them all.
+    b: ZRS spreads copies across zones of one region only.
+    c: GRS replicates to a secondary region, but the secondary can be read only after a failover.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+    title: Azure Storage redundancy (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["read-access geo-redundant storage"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations:
+  pt-br: { status: machine, reviewed_by: "" }

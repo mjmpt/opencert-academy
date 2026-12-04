@@ -1,0 +1,16 @@
+id: az104-q-0007
+exam: az-104
+lang: ko
+scenario: "사용자가 포털에서 VM을 볼 수는 있지만 시작할 수는 없습니다."
+question: "가장 가능성이 높은 원인은 무엇입니까?"
+options:
+  - { id: a, text: "사용자가 해당 범위에서 읽기 권한자(Reader) 역할만 가지고 있습니다" }
+  - { id: b, text: "VM에 CanNotDelete 잠금이 설정되어 있습니다" }
+  - { id: c, text: "사용자에게 Microsoft 365 라이선스가 없습니다" }
+  - { id: d, text: "VM이 가용성 집합에 있습니다" }
+explanation:
+  correct: "읽기 권한자(Reader)는 보기는 허용하지만 작업은 허용하지 않습니다. VM을 시작하려면 시작 작업이 포함된 역할이 필요합니다."
+  wrong:
+    b: "해당 잠금은 시작이 아니라 삭제를 차단합니다."
+    c: "Azure 리소스 작업과는 무관합니다."
+    d: "권한에 영향을 주지 않습니다."

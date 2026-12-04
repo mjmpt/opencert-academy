@@ -1,0 +1,16 @@
+id: sc200-q-0021
+exam: sc-200
+lang: es
+scenario: "Una aplicación interna envía eventos JSON mediante la API de ingesta de registros (Logs Ingestion API), y los datos necesitan su propia tabla en el espacio de trabajo."
+question: "¿Cuál es el formato del nombre de la tabla?"
+options:
+  - { id: a, text: "El nombre debe empezar por Microsoft" }
+  - { id: b, text: "Cualquier nombre sin sufijo" }
+  - { id: c, text: "El nombre debe terminar en _LOG" }
+  - { id: d, text: "Una tabla personalizada cuyo nombre termine en _CL" }
+explanation:
+  correct: "Las tablas de registros personalizadas de un espacio de trabajo de Log Analytics usan el sufijo _CL."
+  wrong:
+    a: "Reservado para las tablas integradas."
+    b: "Las tablas personalizadas necesitan un sufijo."
+    c: "No es la convención."

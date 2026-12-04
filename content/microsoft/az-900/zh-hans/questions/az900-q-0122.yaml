@@ -1,0 +1,16 @@
+id: az900-q-0122
+exam: az-900
+lang: zh-hans
+scenario: "分支机构的文件服务器需要保留本地缓存，而共享的主副本位于 Azure 中，并进行双向同步。"
+question: "哪种工具符合要求？"
+options:
+  - { id: a, text: "Azure 文件同步 (Azure File Sync)" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure 数据盒 (Data Box)" }
+  - { id: d, text: "存储资源管理器" }
+explanation:
+  correct: "Azure 文件同步将 Windows Server 与 Azure 文件共享进行同步，并可将冷文件分层到云端。"
+  wrong:
+    b: "每次运行进行单向复制。"
+    c: "离线传输。"
+    d: "手动图形界面工具。"

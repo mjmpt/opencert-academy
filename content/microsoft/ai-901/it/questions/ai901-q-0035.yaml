@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: it
+scenario: "I clienti ricevono lettere redatte dall'IA e revisionate dal personale."
+question: "Quale pratica favorisce la trasparenza?"
+options:
+  - { id: a, text: "Eliminare ogni riferimento all'IA" }
+  - { id: b, text: "Comunicare ai clienti che l'IA ha assistito e che una persona ha revisionato la lettera" }
+  - { id: c, text: "Usare un modello più grande" }
+  - { id: d, text: "Disattivare la registrazione dei log" }
+explanation:
+  correct: "La comunicazione esplicita aiuta le persone a capire come viene usata l'IA."
+  wrong:
+    a: "Nasconde l'uso dell'IA."
+    c: "Non pertinente."
+    d: "Riduce la responsabilità."

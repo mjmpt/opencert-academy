@@ -1,0 +1,31 @@
+id: aif-q-0074
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "For a regulated decision, a transparent logistic regression model scores AUC 0.78 and an opaque deep model scores AUC 0.79. Both have been tested for fairness."
+question: "Which statement reflects the interpretability versus performance tradeoff?"
+options:
+  - { id: a, text: "Always pick the higher AUC model" }
+  - { id: b, text: "Transparent models are always more accurate" }
+  - { id: c, text: "The small gain may not justify losing transparency, so the transparent model may be the better choice" }
+  - { id: d, text: "AUC cannot be compared between models" }
+answer: [c]
+explanation:
+  correct: "Measure both interpretability and performance; when the gain from an opaque model is small, a transparent model can better serve regulated, explainable decisions."
+  wrong:
+    a: "Ignores explainability needs in regulated decisions."
+    b: "Transparent models are often less accurate on complex data."
+    d: "AUC is a standard way to compare classifiers."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+    title: "AIF-C01 exam guide, Domain 4 (AWS)"
+    checked: 2026-11-24
+    expect: ["interpretability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

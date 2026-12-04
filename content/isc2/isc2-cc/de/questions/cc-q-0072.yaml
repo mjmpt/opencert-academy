@@ -1,0 +1,16 @@
+id: cc-q-0072
+exam: isc2-cc
+lang: de
+scenario: "Ein Analyst soll zwischen mehreren Lieferanten auswählen, von denen einer seinem Ehepartner gehört."
+question: "Was ist die ethisch korrekte Handlung?"
+options:
+  - { id: a, text: "Das Unternehmen des Ehepartners wählen, wenn es am günstigsten ist" }
+  - { id: b, text: "Stillschweigend das andere Unternehmen wählen" }
+  - { id: c, text: "Den Ehepartner um einen Rabatt bitten" }
+  - { id: d, text: "Den Interessenkonflikt offenlegen und sich aus der Entscheidung zurückziehen" }
+explanation:
+  correct: "Interessenkonflikte müssen offengelegt werden, um ehrenhaft zu handeln."
+  wrong:
+    a: "Es bleibt ein verdeckter Interessenkonflikt."
+    b: "Der Interessenkonflikt bleibt weiterhin ungenannt."
+    c: "Das verschärft den Interessenkonflikt noch weiter."

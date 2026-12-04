@@ -1,0 +1,16 @@
+id: az900-q-0128
+exam: az-900
+lang: it
+scenario: "Il personale deve effettuare l'accesso una sola volta al mattino e accedere alla posta elettronica, all'app delle risorse umane e al sistema di ticketing senza ulteriori richieste."
+question: "A quale funzionalità corrisponde?"
+options:
+  - { id: a, text: "Autenticazione a più fattori" }
+  - { id: b, text: "Single sign-on" }
+  - { id: c, text: "Blocchi delle risorse" }
+  - { id: d, text: "Azure Advisor" }
+explanation:
+  correct: "Il single sign-on consente a un unico accesso di autorizzare l'utilizzo di molteplici applicazioni."
+  wrong:
+    a: "Aggiunge fattori di autenticazione, non riduce le richieste."
+    c: "Non correlato."
+    d: "Non correlato."

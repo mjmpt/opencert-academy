@@ -1,0 +1,16 @@
+id: cissp-q-0161
+exam: isc2-cissp
+lang: ja
+scenario: "Kerberos のレルムで、ある利用者は午前中に認証を受けています。今は、パスワードを入力せずにファイルサーバーを開きます。"
+question: "クライアントはファイルサーバーに何を提示しますか。"
+options:
+  - { id: a, text: "利用者のパスワードのハッシュ" }
+  - { id: b, text: "チケット発行チケット (TGT)" }
+  - { id: c, text: "RADIUS の access-accept" }
+  - { id: d, text: "チケット発行サービス (TGS) が発行したサービスチケット" }
+explanation:
+  correct: "クライアントは TGT を使って TGS にサービスチケットを要求します。その後、そのサービスチケットをファイルサーバーに提示します。"
+  wrong:
+    a: "サービスには決して送られません。"
+    b: "TGT は TGS に送られるもので、サービスには送られません。"
+    c: "別のプロトコルです。"

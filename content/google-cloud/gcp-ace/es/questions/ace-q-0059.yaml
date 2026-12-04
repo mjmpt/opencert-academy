@@ -1,0 +1,16 @@
+id: ace-q-0059
+exam: gcp-ace
+lang: es
+scenario: "Los objetos de un bucket deben pasar a Coldline a los 90 días y eliminarse a los 3 años."
+question: "¿Qué se debe configurar?"
+options:
+  - { id: a, text: "Un trabajo cron en una VM" }
+  - { id: b, text: "Solo control de versiones de objetos" }
+  - { id: c, text: "Reglas de Object Lifecycle Management" }
+  - { id: d, text: "Solo una política de retención" }
+explanation:
+  correct: "Las reglas de ciclo de vida cambian la clase de almacenamiento y eliminan objetos según su antigüedad."
+  wrong:
+    a: "Funciona, pero requiere mantenimiento manual."
+    b: "Conserva versiones, pero no mueve ni elimina objetos."
+    d: "Impide el borrado, pero no cambia la clase."

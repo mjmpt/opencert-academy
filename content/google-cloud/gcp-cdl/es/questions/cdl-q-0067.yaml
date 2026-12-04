@@ -1,0 +1,16 @@
+id: cdl-q-0067
+exam: gcp-cdl
+lang: es
+scenario: "Un trabajo de analítica debe procesar datos de salud de modo que sigan cifrados incluso mientras están en memoria."
+question: "¿Qué capacidad de Google Cloud encaja?"
+options:
+  - { id: a, text: "El cifrado en reposo por defecto" }
+  - { id: b, text: "Confidential Computing" }
+  - { id: c, text: "Cloud VPN" }
+  - { id: d, text: "Cloud CDN" }
+explanation:
+  correct: "Confidential Computing protege los datos en uso manteniéndolos cifrados mientras se procesan."
+  wrong:
+    a: "Protege los datos guardados, no los que se están procesando."
+    c: "Protege los datos en tránsito entre redes."
+    d: "Guarda contenido en caché; no es un control de cifrado."

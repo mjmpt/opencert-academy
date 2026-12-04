@@ -1,0 +1,31 @@
+id: ccsp-q-0075
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company rolls out IRM to protect board papers shared with external directors who use personal tablets."
+question: "What is the most likely deployment challenge?"
+options:
+  - { id: a, text: "IRM cannot encrypt files" }
+  - { id: b, text: "External users need supported client apps and an identity the IRM service can verify" }
+  - { id: c, text: "IRM only works on paper documents" }
+  - { id: d, text: "IRM removes the need for classification" }
+answer: [b]
+explanation:
+  correct: "IRM depends on client support and identity, so external users and unmanaged devices need planning."
+  wrong:
+    a: "IRM uses encryption."
+    c: "IRM is for digital files."
+    d: "Policies still depend on classification."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/digital_rights_management
+    title: "Digital rights management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

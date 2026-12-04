@@ -1,0 +1,16 @@
+id: netp-q-0043
+exam: netplus
+lang: es
+scenario: "Una sucursal pequeña tiene una sola ruta hacia la oficina central y el administrador no quiere la carga de un protocolo de enrutamiento."
+question: "¿Qué opción encaja mejor?"
+options:
+  - { id: a, text: "BGP" }
+  - { id: b, text: "Una ruta predeterminada estática" }
+  - { id: c, text: "OSPF con varias áreas" }
+  - { id: d, text: "RIP con split horizon" }
+explanation:
+  correct: "Una sola ruta predeterminada estática es simple y suficiente para una única ruta."
+  wrong:
+    a: "Es excesivo para una sola ruta."
+    c: "Es una complejidad innecesaria."
+    d: "Sigue siendo un protocolo que hay que operar."

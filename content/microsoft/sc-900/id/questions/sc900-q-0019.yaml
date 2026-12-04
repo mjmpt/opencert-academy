@@ -1,0 +1,16 @@
+id: sc900-q-0019
+exam: sc-900
+lang: id
+scenario: "Administrator terhubung ke Azure VM melalui RDP menggunakan alamat IP publik."
+question: "Layanan manakah yang memungkinkan mereka terhubung melalui portal Azure menggunakan TLS tanpa IP publik pada VM tersebut?"
+options:
+  - { id: a, text: "Azure Firewall" }
+  - { id: b, text: "Azure DDoS Protection" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Sentinel" }
+explanation:
+  correct: "Azure Bastion menyediakan akses RDP dan SSH dari portal tanpa mengekspos VM."
+  wrong:
+    a: "Memfilter lalu lintas; bukan gateway akses jarak jauh."
+    b: "Mitigasi serangan."
+    d: "Sebuah SIEM."

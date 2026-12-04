@@ -1,0 +1,16 @@
+id: sc900-q-0013
+exam: sc-900
+lang: de
+scenario: "Eine administrativ tätige Person möchte die Auswirkung einer neuen Richtlinie für bedingten Zugriff auf echte Anmeldungen sehen, bevor sie erzwungen wird."
+question: "Was sollte verwendet werden?"
+options:
+  - { id: a, text: "Die Richtlinie deaktivieren und abwarten" }
+  - { id: b, text: "Sie sofort auf alle Benutzenden anwenden" }
+  - { id: c, text: "Azure Bastion verwenden" }
+  - { id: d, text: "Nur-Berichtsmodus (Report-only mode)" }
+explanation:
+  correct: "Der Nur-Berichtsmodus wertet Richtlinien aus und protokolliert die Ergebnisse, ohne sie zu erzwingen."
+  wrong:
+    a: "Liefert keine Informationen."
+    b: "Riskant."
+    c: "Nicht relevant."

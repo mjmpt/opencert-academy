@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: pt-br
+scenario: "O CISO quer um painel mostrando falhas de login por país e o número de incidentes por gravidade nos últimos 30 dias no Sentinel."
+question: "O que o analista deve criar?"
+options:
+  - { id: a, text: "Uma regra de automação" }
+  - { id: b, text: "Um playbook" }
+  - { id: c, text: "Uma watchlist" }
+  - { id: d, text: "Uma pasta de trabalho, começando por um modelo, se algum se encaixar" }
+explanation:
+  correct: "As pastas de trabalho visualizam dados do Sentinel com consultas e gráficos, e os modelos oferecem painéis prontos."
+  wrong:
+    a: "Automatiza a gestão de incidentes."
+    b: "Executa ações."
+    c: "Guarda dados de referência."

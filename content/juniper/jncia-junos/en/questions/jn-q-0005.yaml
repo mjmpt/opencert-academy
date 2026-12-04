@@ -1,0 +1,31 @@
+id: jn-q-0005
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "On a Junos router, which component runs routing protocols, the CLI and management services?"
+question: "Choose the component."
+options:
+  - { id: a, text: "Packet Forwarding Engine" }
+  - { id: b, text: "Routing Engine" }
+  - { id: c, text: "The forwarding table" }
+  - { id: d, text: "The physical interface card" }
+answer: [b]
+explanation:
+  correct: "The Routing Engine runs Junos OS processes, routing protocols, the CLI and management services."
+  wrong:
+    a: "The PFE forwards packets in hardware."
+    c: "That is a data structure, not a component that runs processes."
+    d: "Interfaces carry traffic; they do not run protocols."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-architecture.html
+    title: "Junos OS architecture overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["routing engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

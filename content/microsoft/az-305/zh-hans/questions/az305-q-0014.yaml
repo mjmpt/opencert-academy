@@ -1,0 +1,16 @@
+id: az305-q-0014
+exam: az-305
+lang: zh-hans
+scenario: "来自合作伙伴的来宾用户在项目结束很久之后仍保留访问权限。"
+question: "您应该推荐哪项身份治理功能？"
+options:
+  - { id: a, text: "条件访问位置策略" }
+  - { id: b, text: "密码保护" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "访问评审（以及带有到期访问包的权利管理）" }
+explanation:
+  correct: "访问评审可让所有者定期确认或删除访问权限；访问包可以授予有时间限制的访问权限。"
+  wrong:
+    a: "它控制的是登录，而不是访问生命周期。"
+    b: "与此无关。"
+    c: "它管理的是资源，而不是身份。"

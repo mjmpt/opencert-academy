@@ -1,0 +1,16 @@
+id: aif-q-0017
+exam: aif-c01
+lang: zh-hans
+scenario: "一家公司每天向模型发送稳定、高并发的请求，并且需要可预测的性能。"
+question: "哪个 Amazon Bedrock 选项最合适？"
+options:
+  - { id: a, text: "仅按需定价" }
+  - { id: b, text: "批量推理" }
+  - { id: c, text: "更小的上下文窗口" }
+  - { id: d, text: "预置吞吐量（Provisioned Throughput）" }
+explanation:
+  correct: "预置吞吐量在指定期限内预留模型容量，为稳定的高并发请求提供可预测的性能。"
+  wrong:
+    a: "按需定价适合无承诺的可变或低容量场景。"
+    b: "批量推理适合离线作业，而非实时请求。"
+    c: "这不会预留容量。"

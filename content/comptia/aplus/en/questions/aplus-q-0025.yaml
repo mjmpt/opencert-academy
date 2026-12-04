@@ -1,0 +1,31 @@
+id: aplus-q-0025
+exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small office wants remote access to its NAS from home."
+question: "Which option is most secure?"
+options:
+  - { id: a, text: "Forward TCP 443 from the router to the NAS" }
+  - { id: b, text: "Use a VPN into the office network with MFA" }
+  - { id: c, text: "Put the NAS in the router's DMZ" }
+  - { id: d, text: "Turn on UPnP" }
+answer: [b]
+explanation:
+  correct: "A VPN avoids exposing the NAS directly."
+  wrong:
+    a: "Exposes the NAS to the internet."
+    c: "Exposes all ports."
+    d: "Lets devices open ports themselves."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022 Traditional IP Network Address Translator (NAT)"
+    checked: 2026-11-24
+    expect: ["nat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

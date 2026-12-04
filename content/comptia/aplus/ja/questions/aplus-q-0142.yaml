@@ -1,0 +1,16 @@
+id: aplus-q-0142
+exam: aplus
+lang: ja
+scenario: "SOHOルーターで古いWebカメラへのポートフォワーディングが設定されており、UPnPも有効になっています。"
+question: "どのように対処すべきですか。"
+options:
+  - { id: a, text: "ポートフォワーディングを削除し、UPnPを無効にしたうえで、Webカメラを隔離または交換する" }
+  - { id: b, text: "他の機器向けにもポートフォワーディングを追加する" }
+  - { id: c, text: "WebカメラをDMZに配置する" }
+  - { id: d, text: "SSIDを非表示にする" }
+explanation:
+  correct: "ポートフォワーディングとUPnPは内部の機器を外部に露出させます。"
+  wrong:
+    b: "露出箇所が増えてしまいます。"
+    c: "完全に外部へ露出してしまいます。"
+    d: "無関係です。"

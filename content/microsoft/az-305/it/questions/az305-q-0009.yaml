@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: it
+scenario: "Le app web legacy locali usano Kerberos e devono essere pubblicate agli utenti remoti con accesso Entra ID e Conditional Access, senza VPN."
+question: "Quale soluzione è adatta?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Solo Azure Front Door" }
+  - { id: c, text: "Una VPN site-to-site per ogni utente" }
+  - { id: d, text: "Microsoft Entra application proxy (o Private Access) con Kerberos constrained delegation" }
+explanation:
+  correct: "Entra application proxy pubblica le app locali con l'autenticazione Entra e può usare Kerberos constrained delegation per accedere all'app con l'identità dell'utente."
+  wrong:
+    a: "Serve per RDP e SSH verso le VM."
+    b: "Non esegue la delegazione Kerberos verso le app locali."
+    c: "Gli utenti avrebbero comunque bisogno della VPN."

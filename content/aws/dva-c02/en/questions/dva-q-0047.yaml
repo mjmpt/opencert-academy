@@ -1,0 +1,31 @@
+id: dva-q-0047
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team deploys container images to Lambda and needs to be sure that a release tag always points to the same image."
+question: "Which ECR setting helps?"
+options:
+  - { id: a, text: "Image scanning on push" }
+  - { id: b, text: "A lifecycle policy" }
+  - { id: c, text: "Tag immutability" }
+  - { id: d, text: "Cross-Region replication" }
+answer: [c]
+explanation:
+  correct: "With tag immutability, a pushed tag cannot be overwritten, so the tag always maps to one image."
+  wrong:
+    a: "Finds vulnerabilities; does not protect tags."
+    b: "Deletes old images."
+    d: "Copies images to other Regions."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+    title: "What is Amazon ECR?"
+    checked: 2026-11-24
+    expect: ["repository"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

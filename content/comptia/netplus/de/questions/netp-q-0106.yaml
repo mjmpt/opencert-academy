@@ -1,0 +1,16 @@
+id: netp-q-0106
+exam: netplus
+lang: de
+scenario: "Ein Traceroute zeigt dieselben beiden Router-Hops wiederholt an, bis die TTL abläuft."
+question: "Worauf weist dies hin?"
+options:
+  - { id: a, text: "Auf eine DNS-Schleife" }
+  - { id: b, text: "Auf ein Duplex-Mismatch" }
+  - { id: c, text: "Auf eine Routing-Schleife" }
+  - { id: d, text: "Auf einen DHCP-Konflikt" }
+explanation:
+  correct: "Pakete, die zwischen Routern hin- und hergesendet werden, bis die TTL abläuft, weisen auf eine Routing-Schleife hin."
+  wrong:
+    a: "DNS beeinflusst Traceroute-Hops nicht auf diese Weise."
+    b: "Schicht 1 und 2."
+    d: "Adressierung."

@@ -1,0 +1,31 @@
+id: ace-q-0047
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Analysts need detailed daily cost data to build their own reports."
+question: "Which option fits?"
+options:
+  - { id: a, text: "Download PDF invoices each month" }
+  - { id: b, text: "Read the Billing overview page" }
+  - { id: c, text: "Export Cloud Billing data to BigQuery" }
+  - { id: d, text: "Create a budget" }
+answer: [c]
+explanation:
+  correct: "Billing export to BigQuery gives detailed usage and cost data for queries."
+  wrong:
+    a: "Not detailed or daily."
+    b: "Not suitable for custom analysis."
+    d: "Alerts only."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/export-data-bigquery
+    title: "Export Cloud Billing data to BigQuery (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: az900-q-0107
+exam: az-900
+lang: id
+scenario: "Seorang admin membuat VM di portal."
+question: "Sumber daya apa yang biasanya dibuat bersamaan dengan VM tersebut?"
+options:
+  - { id: a, text: "Disk, antarmuka jaringan (NIC), dan virtual network (dengan subnet), serta sering kali public IP dan NSG" }
+  - { id: b, text: "Hanya VM, tidak ada yang lain" }
+  - { id: c, text: "Grup manajemen" }
+  - { id: d, text: "Tenant Entra ID baru" }
+explanation:
+  correct: "VM memerlukan penyimpanan (disk) dan jaringan (NIC, virtual network, subnet), ditambah opsional public IP dan NSG."
+  wrong:
+    b: "VM memerlukan sumber daya pendukung."
+    c: "Tidak dibuat per VM."
+    d: "Tidak dibuat per VM."

@@ -1,0 +1,16 @@
+id: a85-q-0076
+exam: hpe6-a85
+lang: ja
+scenario: "実験室のPCが、そのVLANのクライアントに誤ったIPアドレスを配り始めます。"
+question: "どのスイッチの機能がこれを遮断しますか。"
+options:
+  - { id: a, text: "ストームコントロール" }
+  - { id: b, text: "スパニングツリー" }
+  - { id: c, text: "LACP" }
+  - { id: d, text: "信頼されたアップリンクだけを使うDHCPスヌーピング" }
+explanation:
+  correct: "DHCPスヌーピングは、信頼されていないポートのサーバーの応答を破棄します。"
+  wrong:
+    a: "レート制限だけです。"
+    b: "ループの防止です。"
+    c: "リンクアグリゲーションです。"

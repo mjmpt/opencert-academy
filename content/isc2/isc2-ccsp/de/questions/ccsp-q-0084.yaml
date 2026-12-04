@@ -1,0 +1,16 @@
+id: ccsp-q-0084
+exam: isc2-ccsp
+lang: de
+scenario: "Ein auf alten Support-Tickets feinabgestimmter Chatbot gibt in Antworten an andere Benutzer manchmal die Privatadresse eines Kunden aus."
+question: "Was ist die beste präventive Kontrolle?"
+options:
+  - { id: a, text: "Personenbezogene Daten vor dem Training entfernen oder pseudonymisieren und Ausgaben auf sensible Daten filtern" }
+  - { id: b, text: "Die Modelltemperatur erhöhen" }
+  - { id: c, text: "Mehr Tickets ins Training aufnehmen" }
+  - { id: d, text: "Den Chatbot auf die Geschäftszeiten beschränken" }
+explanation:
+  correct: "Datenminimierung vor dem Training und Ausgabefilterung wirken der Offenlegung sensibler Informationen entgegen."
+  wrong:
+    b: "Verändert die Zufälligkeit, nicht die Datenexposition."
+    c: "Fügt noch mehr personenbezogene Daten hinzu."
+    d: "Die Exposition besteht während dieser Zeiten weiterhin."

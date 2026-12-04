@@ -1,0 +1,16 @@
+id: az900-q-0083
+exam: az-900
+lang: es
+scenario: "En IaaS, el sistema operativo de una VM necesita un parche de seguridad."
+question: "¿Quién lo aplica?"
+options:
+  - { id: a, text: "Microsoft" }
+  - { id: b, text: "El fabricante del hardware" }
+  - { id: c, text: "El cliente" }
+  - { id: d, text: "Nadie, los parches son automáticos para todas las VMs" }
+explanation:
+  correct: "En IaaS, el cliente es responsable del sistema operativo invitado."
+  wrong:
+    a: "En IaaS, Microsoft administra el hardware, no el sistema operativo invitado."
+    b: "No interviene."
+    d: "No por defecto en IaaS."

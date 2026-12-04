@@ -1,0 +1,16 @@
+id: netp-q-0104
+exam: netplus
+lang: ja
+scenario: "会議室のクライアントが、自社のサブネットではない 192.168.0.x のアドレスを取得しています。"
+question: "考えられる原因は何ですか。"
+options:
+  - { id: a, text: "DNS の設定誤り" }
+  - { id: b, text: "スパニングツリーのループ" }
+  - { id: c, text: "NTP の時刻ずれ" }
+  - { id: d, text: "ネットワーク上の不正な DHCP サーバー" }
+explanation:
+  correct: "許可されていない DHCP サーバーが誤ったアドレスを配布しています。DHCP スヌーピングでこれを防げます。"
+  wrong:
+    a: "アドレスを配布することはありません。"
+    b: "異なる症状が現れます。"
+    c: "無関係です。"

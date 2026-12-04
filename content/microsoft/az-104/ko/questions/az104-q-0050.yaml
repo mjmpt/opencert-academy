@@ -1,0 +1,16 @@
+id: az104-q-0050
+exam: az-104
+lang: ko
+scenario: "한 회사가 프로덕션에 영향을 주지 않고 복제된 VM의 지역 장애 조치를 예행 연습하려고 합니다."
+question: "무엇을 실행해야 합니까?"
+options:
+  - { id: a, text: "전체 장애 조치" }
+  - { id: b, text: "백업 작업" }
+  - { id: c, text: "격리된 네트워크에서 Site Recovery 테스트 장애 조치" }
+  - { id: d, text: "VM 크기 조정" }
+explanation:
+  correct: "Site Recovery의 테스트 장애 조치는 프로덕션 복제에 영향을 주지 않고 격리된 네트워크에 복제본을 시작합니다."
+  wrong:
+    a: "프로덕션에 영향을 줍니다."
+    b: "장애 조치 예행 연습이 아닙니다."
+    d: "관련이 없습니다."

@@ -1,0 +1,16 @@
+id: cc-q-0051
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen wünscht eine häufige, automatisierte Überprüfung aller Server auf bekannte fehlende Patches und Fehlkonfigurationen."
+question: "Welche Aktivität passt zu dieser Anforderung?"
+options:
+  - { id: a, text: "Penetrationstest" }
+  - { id: b, text: "Schwachstellenscan" }
+  - { id: c, text: "Compliance-Audit" }
+  - { id: d, text: "Tabletop-Übung" }
+explanation:
+  correct: "Beim Schwachstellenscan werden automatisierte Werkzeuge eingesetzt, um bekannte Schwächen breitflächig und regelmäßig zu erkennen."
+  wrong:
+    a: "Ein Penetrationstest geht tiefer, erfolgt weitgehend manuell und findet seltener statt."
+    c: "Ein Audit prüft Kontrollen anhand eines Standards."
+    d: "Eine Tabletop-Übung probt Notfall- und Vorfallpläne."

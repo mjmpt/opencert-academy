@@ -1,0 +1,31 @@
+id: netp-q-0074
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A domain needs to tell other mail servers which hosts receive its email."
+question: "Which DNS record type is used?"
+options:
+  - { id: a, text: "CNAME" }
+  - { id: b, text: "PTR" }
+  - { id: c, text: "AAAA" }
+  - { id: d, text: "MX" }
+answer: [d]
+explanation:
+  correct: "MX records name the mail servers for a domain."
+  wrong:
+    a: "Alias."
+    b: "Reverse lookup."
+    c: "IPv6 address."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain names: implementation and specification"
+    checked: 2026-11-24
+    expect: ["domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

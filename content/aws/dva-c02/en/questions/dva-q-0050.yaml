@@ -1,0 +1,31 @@
+id: dva-q-0050
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Event sources currently call a function's $LATEST. A deployment changed production behavior before testing finished."
+question: "What should the team do?"
+options:
+  - { id: a, text: "Stop publishing versions" }
+  - { id: b, text: "Use reserved concurrency" }
+  - { id: c, text: "Point event sources at an alias that references a published version" }
+  - { id: d, text: "Use a container image" }
+answer: [c]
+explanation:
+  correct: "An alias points to an immutable version; production changes only when the alias is updated."
+  wrong:
+    a: "Versions are what make releases safe."
+    b: "Unrelated to which code runs."
+    d: "Package type does not change which code is invoked."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html
+    title: "Manage Lambda function versions"
+    checked: 2026-11-24
+    expect: ["$latest", "version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

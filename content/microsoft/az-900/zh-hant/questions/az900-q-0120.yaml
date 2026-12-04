@@ -1,0 +1,16 @@
+id: az900-q-0120
+exam: az-900
+lang: zh-hant
+scenario: "某個團隊想為進階區塊 Blob 帳戶設定異地備援儲存體。"
+question: "下列哪一項敘述是正確的？"
+options:
+  - { id: a, text: "進階帳戶支援所有備援選項" }
+  - { id: b, text: "進階帳戶僅支援 LRS 和 ZRS，不支援異地備援" }
+  - { id: c, text: "進階帳戶僅支援 GRS" }
+  - { id: d, text: "備援設定無法在帳戶層級進行設定" }
+explanation:
+  correct: "進階儲存體帳戶類型僅支援本地備援和區域備援選項。"
+  wrong:
+    a: "它們不支援所有選項。"
+    c: "錯誤。"
+    d: "這是帳戶的設定項目。"

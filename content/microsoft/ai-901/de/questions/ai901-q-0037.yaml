@@ -1,0 +1,16 @@
+id: ai901-q-0037
+exam: ai-901
+lang: de
+scenario: "Ein Benutzer fügt ein sehr langes Dokument in einen Chat ein und das Modell ignoriert die ersten Kapitel."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Die Eingabe hat das Kontextfenster des Modells überschritten, sodass der frühe Text abgeschnitten wurde" }
+  - { id: b, text: "Das Modell war offline" }
+  - { id: c, text: "Die Temperature war auf null gesetzt" }
+  - { id: d, text: "Das Modell verfügt über keine Embeddings" }
+explanation:
+  correct: "Kontextfenster begrenzen, wie viele Tokens das Modell gleichzeitig berücksichtigen kann."
+  wrong:
+    b: "Es hat geantwortet."
+    c: "Führt nicht dazu, dass Text verworfen wird."
+    d: "Alle Modelle verwenden sie intern."

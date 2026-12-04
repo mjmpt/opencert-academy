@@ -1,0 +1,16 @@
+id: cc-q-0008
+exam: isc2-cc
+lang: zh-hans
+scenario: "一位安全经理正在选择一个框架来组织安全项目。管理层希望明确体现问责制与监督。"
+question: "哪项 NIST Cybersecurity Framework 2.0 功能最直接地解决了这一需求？"
+options:
+  - { id: a, text: "识别（Identify）" }
+  - { id: b, text: "保护（Protect）" }
+  - { id: c, text: "响应（Respond）" }
+  - { id: d, text: "治理（Govern）" }
+explanation:
+  correct: "CSF 2.0 新增了治理（Govern）功能，涵盖战略、角色、策略和监督。"
+  wrong:
+    a: "识别（Identify）涵盖对资产和风险的理解。"
+    b: "保护（Protect）涵盖安全防护措施。"
+    c: "响应（Respond）涵盖事件处置行动。"

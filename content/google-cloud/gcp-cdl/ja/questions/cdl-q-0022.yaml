@@ -1,0 +1,16 @@
+id: cdl-q-0022
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は、Gemini やほかのモデルにアクセスし、社内データに基づくエージェントを構築および評価し、本番環境のモデルを管理できる1つのプラットフォームを求めています。"
+question: "どの Google Cloud のサービスが適していますか。"
+options:
+  - { id: a, text: "Looker" }
+  - { id: b, text: "Cloud Run" }
+  - { id: c, text: "Cloud Translation API" }
+  - { id: d, text: "Gemini Enterprise Agent Platform" }
+explanation:
+  correct: "Gemini Enterprise Agent Platform は、生成AIのアプリ、エージェント、ML モデルを構築、デプロイ、管理するための統合プラットフォームです。"
+  wrong:
+    a: "Looker は BI のためのものです。"
+    b: "Cloud Run はコンテナをホストしますが、AI のプラットフォームではありません。"
+    c: "これは、単一の事前学習済み API です。"

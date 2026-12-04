@@ -1,0 +1,31 @@
+id: jn-q-0028
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer must control which routes OSPF advertises to neighbors."
+question: "Which tool and direction apply?"
+options:
+  - { id: a, text: "A firewall filter applied as input" }
+  - { id: b, text: "An export routing policy" }
+  - { id: c, text: "An import routing policy" }
+  - { id: d, text: "A login class" }
+answer: [b]
+explanation:
+  correct: "Export policies control which routes from the routing table a protocol advertises."
+  wrong:
+    a: "Filters act on packets, not route advertisements."
+    c: "Import controls what enters the routing table."
+    d: "Not related to routing."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/policy-routing-policies-overview.html
+    title: "Routing policies overview (Juniper documentation)"
+    checked: 2026-11-22
+    expect: ["export"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

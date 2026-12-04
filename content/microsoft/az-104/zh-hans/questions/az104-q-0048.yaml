@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: zh-hans
+scenario: "团队希望长期跟踪 Web 层与本地支付服务之间的延迟和丢包情况，并能够触发警报。"
+question: "哪项功能符合这一需求？"
+options:
+  - { id: a, text: "活动日志" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "IP flow verify" }
+  - { id: d, text: "Network Watcher 中的 Connection Monitor" }
+explanation:
+  correct: "Connection Monitor 会持续测试终结点之间的连接性、延迟和丢包情况，并且可以发出警报。"
+  wrong:
+    a: "这是控制平面事件。"
+    b: "这是建议功能。"
+    c: "这是一次性的 NSG 检查。"

@@ -1,0 +1,16 @@
+id: aif-q-0007
+exam: aif-c01
+lang: zh-hant
+scenario: "一家公司需要從數千份掃描的 PDF 發票中擷取發票號碼、總額與明細項目。"
+question: "哪一項 AWS 服務專為此用途而設計？"
+options:
+  - { id: a, text: "Amazon Translate" }
+  - { id: b, text: "Amazon Lex" }
+  - { id: c, text: "Amazon Personalize" }
+  - { id: d, text: "Amazon Textract" }
+explanation:
+  correct: "Amazon Textract 從掃描的文件中擷取文字、表單與表格。"
+  wrong:
+    a: "Translate 在不同語言之間轉換文字。"
+    b: "Lex 建置對話式機器人。"
+    c: "Personalize 產生推薦。"

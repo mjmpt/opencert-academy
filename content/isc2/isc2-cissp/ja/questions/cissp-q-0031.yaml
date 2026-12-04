@@ -1,0 +1,16 @@
+id: cissp-q-0031
+exam: isc2-cissp
+lang: ja
+scenario: "ある小売業者が顧客データを処理する目的と手段を決定し、クラウドメールプロバイダーがその指示に従ってニュースレターを送信しています。"
+question: "GDPRの用語において、このクラウドメールプロバイダーは何に該当しますか。"
+options:
+  - { id: a, text: "データ管理者（Data controller）" }
+  - { id: b, text: "データ処理者（Data processor）" }
+  - { id: c, text: "データ主体（Data subject）" }
+  - { id: d, text: "データオーナー（Data owner）" }
+explanation:
+  correct: "データ処理者は、データ管理者に代わって、管理者の指示のもとで個人データを取り扱います。"
+  wrong:
+    a: "目的と手段を決定するのは小売業者です。"
+    c: "データ主体は顧客です。"
+    d: "小売業者内部の業務上の役割です。"

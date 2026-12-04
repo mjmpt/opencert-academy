@@ -1,0 +1,31 @@
+id: cc-q-0053
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank adds an AI chat assistant to its app. The security team wants to know whether a user could trick it into revealing another customer's data."
+question: "Which testing activity addresses this best?"
+options:
+  - { id: a, text: "AI red teaming that tries prompt injection and data extraction" }
+  - { id: b, text: "A non-credentialed network scan" }
+  - { id: c, text: "Reviewing the firewall rules" }
+  - { id: d, text: "A disaster recovery test" }
+answer: [a]
+explanation:
+  correct: "Red teaming AI features tests prompt injection, jailbreaks and sensitive information disclosure, risks listed in the OWASP Top 10 for LLM applications."
+  wrong:
+    b: "A network scan cannot test model behavior."
+    c: "Firewall rules do not control what the model says."
+    d: "DR tests restore services, not model security."
+sources:
+  - url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    title: "OWASP Top 10 for Large Language Model Applications"
+    checked: 2026-11-22
+    expect: ["large language model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

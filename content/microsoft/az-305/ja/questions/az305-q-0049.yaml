@@ -1,0 +1,16 @@
+id: az305-q-0049
+exam: az-305
+lang: ja
+scenario: "あるアプリが、同じ製品データを SQL Database から毎秒数千回読み取っており、DTU の使用量が高くなっています。"
+question: "何を推奨すべきですか。"
+options:
+  - { id: a, text: "SQL のレベルを上げるだけ" }
+  - { id: b, text: "cache-aside パターンを使った Azure Cache for Redis" }
+  - { id: c, text: "Event Grid" }
+  - { id: d, text: "アーカイブ層のストレージ" }
+explanation:
+  correct: "Redis を使った cache-aside は、繰り返し行われる読み取りをメモリから返し、データベースの負荷を減らします。"
+  wrong:
+    a: "繰り返し読み取りを減らさずにコストだけが増えます。"
+    c: "キャッシュではありません。"
+    d: "取得が遅くなります。"

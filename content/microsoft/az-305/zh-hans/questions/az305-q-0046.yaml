@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: zh-hans
+scenario: "订单必须按客户顺序处理，并且需要重复检测和死信处理。"
+question: "哪项服务符合要求？"
+options:
+  - { id: a, text: "带会话的 Azure Service Bus" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Service Bus 会话可按键提供有序处理，并支持重复检测和死信队列。"
+  wrong:
+    b: "这是事件路由，不提供按键有序的会话。"
+    c: "不支持会话和重复检测。"
+    d: "这是流式处理服务，不支持逐条消息的死信处理。"

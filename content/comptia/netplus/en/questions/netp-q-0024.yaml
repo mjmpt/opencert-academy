@@ -1,0 +1,31 @@
+id: netp-q-0024
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician terminates both ends of a patch cable with the same wiring standard."
+question: "What is the result?"
+options:
+  - { id: a, text: "A crossover cable" }
+  - { id: b, text: "A rollover cable" }
+  - { id: c, text: "A straight-through cable" }
+  - { id: d, text: "A loopback plug" }
+answer: [c]
+explanation:
+  correct: "Using T568A or T568B at both ends creates a straight-through cable."
+  wrong:
+    a: "Needs different standards at each end."
+    b: "Console cable with reversed pins."
+    d: "Single connector test device."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

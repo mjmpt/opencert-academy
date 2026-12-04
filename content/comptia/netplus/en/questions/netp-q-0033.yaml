@@ -1,0 +1,31 @@
+id: netp-q-0033
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router translates 200 internal addresses to one public address using different source ports."
+question: "What is this?"
+options:
+  - { id: a, text: "Static NAT" }
+  - { id: b, text: "Dynamic NAT with a pool" }
+  - { id: c, text: "Port address translation (PAT, NAT overload)" }
+  - { id: d, text: "IPv6 SLAAC" }
+answer: [c]
+explanation:
+  correct: "PAT maps many private addresses to one public address by tracking ports."
+  wrong:
+    a: "One to one."
+    b: "Many to many from a pool."
+    d: "Address autoconfiguration."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator"
+    checked: 2026-11-24
+    expect: ["network address translator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: az900-q-0051
+exam: az-900
+lang: it
+scenario: "Dopo diversi incidenti di phishing, una banca vuole che il personale smetta completamente di digitare le password quando accede a Microsoft Entra ID."
+question: "Quali due opzioni sono metodi di accesso senza password (passwordless)? Scegli due opzioni."
+options:
+  - { id: a, text: "Windows Hello for Business" }
+  - { id: b, text: "FIDO2 security keys" }
+  - { id: c, text: "Una password più lunga che cambia ogni 30 giorni" }
+  - { id: d, text: "Self-service password reset" }
+  - { id: e, text: "Domande di sicurezza" }
+explanation:
+  correct: "I metodi senza password (passwordless) sostituiscono la password con qualcosa che l'utente possiede, come un dispositivo o una chiave di sicurezza, combinati con la biometrica o un PIN. Windows Hello for Business e le chiavi di sicurezza FIDO2 sono entrambe opzioni passwordless in Microsoft Entra ID."
+  wrong:
+    c: Una password più lunga è comunque una password e può comunque subire attacchi di phishing.
+    d: Il reset della password self-service aiuta gli utenti a modificare una password. Non la rimuove.
+    e: "Le domande di sicurezza sono un fattore di conoscenza debole, non un metodo di accesso senza password."

@@ -1,0 +1,16 @@
+id: a85-q-0065
+exam: hpe6-a85
+lang: ja
+scenario: "ギガビットのPCが100 Mbpsでリンクしています。ケーブル診断で、1つのペアが開放と表示されています。"
+question: "原因は何ですか。"
+options:
+  - { id: a, text: "誤ったVLAN" }
+  - { id: b, text: "損傷したケーブルのペア。ギガビットは4つのペアすべてが必要" }
+  - { id: c, text: "DHCPの枯渇" }
+  - { id: d, text: "スパニングツリー" }
+explanation:
+  correct: "1つのペアが壊れていると、100 Mbpsへのフォールバックが起きます。"
+  wrong:
+    a: "速度の問題ではありません。"
+    c: "関係ありません。"
+    d: "関係ありません。"

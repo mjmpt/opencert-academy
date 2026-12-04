@@ -1,0 +1,16 @@
+id: saa-q-0052
+exam: saa-c03
+lang: ja
+scenario: "ある企業は、アカウント内のどのバケットも誤ってパブリックに公開されないようにする必要があります。"
+question: "何を有効にすべきですか。"
+options:
+  - { id: a, text: "S3 Transfer Acceleration" }
+  - { id: b, text: "S3 Intelligent-Tiering" }
+  - { id: c, text: "バージョニング" }
+  - { id: d, text: "アカウントレベルのS3ブロックパブリックアクセス" }
+explanation:
+  correct: "ブロックパブリックアクセスは、パブリックなバケットポリシーおよびACLを上書きして拒否します。"
+  wrong:
+    a: "アップロード速度を向上させる機能です。"
+    b: "ストレージコストを最適化する機能です。"
+    c: "古いバージョンを保持する機能です。"

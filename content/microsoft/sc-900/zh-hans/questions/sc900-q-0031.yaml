@@ -1,0 +1,16 @@
+id: sc900-q-0031
+exam: sc-900
+lang: zh-hans
+scenario: "IT 部门发现员工使用了数十个未经批准的云应用，希望查看这些应用、评估其风险并控制会话。"
+question: "哪款产品最合适？"
+options:
+  - { id: a, text: "Microsoft Defender for Cloud Apps" }
+  - { id: b, text: "Microsoft Defender for Endpoint" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Compliance Manager" }
+explanation:
+  correct: "Defender for Cloud Apps 是一款云访问安全代理，可发现影子 IT、评估风险并控制会话。"
+  wrong:
+    b: "用于保护设备。"
+    c: "用于抵御网络攻击。"
+    d: "用于跟踪合规性。"

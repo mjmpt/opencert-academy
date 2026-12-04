@@ -1,0 +1,31 @@
+id: cc-q-0108
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A device joining the network fails a health check and is placed in a quarantine VLAN."
+question: "Which technology does this?"
+options:
+  - { id: a, text: "DLP" }
+  - { id: b, text: "SIEM" }
+  - { id: c, text: "VPN" }
+  - { id: d, text: "Network access control (NAC)" }
+answer: [d]
+explanation:
+  correct: "NAC checks devices before granting network access."
+  wrong:
+    a: "Data leaving."
+    b: "Log correlation."
+    c: "Encrypted tunnel."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

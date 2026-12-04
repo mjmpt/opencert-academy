@@ -1,0 +1,31 @@
+id: dva-q-0075
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A REST API GET endpoint returns the same product data for thousands of identical requests per minute, and data changes a few times a day."
+question: "Which change reduces backend calls with the least code?"
+options:
+  - { id: a, text: "Increase Lambda memory" }
+  - { id: b, text: "Add an SQS queue" }
+  - { id: c, text: "Enable API Gateway stage caching with a suitable TTL and cache key" }
+  - { id: d, text: "Use DynamoDB strongly consistent reads" }
+answer: [c]
+explanation:
+  correct: "Stage caching serves repeated GET responses from the cache for the TTL (default 300 seconds, maximum 3600)."
+  wrong:
+    a: "Faster, but every request still calls the backend."
+    b: "Not for synchronous reads."
+    d: "More cost, same number of calls."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+    title: "Cache settings for REST APIs in API Gateway"
+    checked: 2026-11-24
+    expect: ["cache", "ttl"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

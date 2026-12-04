@@ -1,0 +1,16 @@
+id: az104-q-0017
+exam: az-104
+lang: zh-hant
+scenario: "資料必須能承受整個區域的中斷，而且在中斷期間，應用程式必須能從次要區域讀取資料。"
+question: "哪一種備援選項符合需求？"
+options:
+  - { id: a, text: "ZRS" }
+  - { id: b, text: "RA-GRS 或 RA-GZRS" }
+  - { id: c, text: "LRS" }
+  - { id: d, text: "沒有讀取存取的 GRS" }
+explanation:
+  correct: "具有讀取存取的異地備援選項會複寫到配對區域，並允許從次要區域讀取。"
+  wrong:
+    a: "只有單一區域。"
+    c: "只有單一資料中心。"
+    d: "次要區域在容錯移轉前無法讀取。"

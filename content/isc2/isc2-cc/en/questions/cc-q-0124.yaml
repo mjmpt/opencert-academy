@@ -1,0 +1,31 @@
+id: cc-q-0124
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A chatbot is tricked by a user message into ignoring its rules and showing another customer's data."
+question: "Which AI risk is this?"
+options:
+  - { id: a, text: "Excessive agency" }
+  - { id: b, text: "Model theft" }
+  - { id: c, text: "Prompt injection" }
+  - { id: d, text: "Denial of service" }
+answer: [c]
+explanation:
+  correct: "Prompt injection uses crafted input to override instructions."
+  wrong:
+    a: "About too many permissions to act."
+    b: "Stealing the model."
+    d: "Availability attack."
+sources:
+  - url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    title: "OWASP Top 10 for Large Language Model Applications"
+    checked: 2026-11-24
+    expect: ["large language model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

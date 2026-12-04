@@ -1,0 +1,16 @@
+id: clf-q-0054
+exam: clf-c02
+lang: zh-hant
+scenario: "一家公司發現另一位客戶帳戶中的 EC2 執行個體，正在把垃圾郵件寄到它的郵件伺服器。"
+question: "這家公司應該向誰回報？"
+options:
+  - { id: a, text: "AWS Trust and Safety 團隊" }
+  - { id: b, text: "它自己的技術客戶經理" }
+  - { id: c, text: "AWS Marketplace 賣家" }
+  - { id: d, text: "AWS Partner Network" }
+explanation:
+  correct: "AWS Trust and Safety 團隊負責處理 AWS 資源遭濫用的回報，例如垃圾郵件或攻擊。"
+  wrong:
+    b: "技術客戶經理負責支援您自己的帳戶；濫用回報會送交 Trust and Safety。"
+    c: "Marketplace 賣家提供軟體；他們不處理濫用事件。"
+    d: "APN 是合作夥伴計畫，而不是濫用回報的管道。"

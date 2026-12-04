@@ -1,0 +1,31 @@
+id: az900-q-0156
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-3.3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manager thinks Azure Arc will move their AWS Kubernetes clusters into Azure."
+question: "What is correct?"
+options:
+  - { id: a, text: "Arc migrates clusters to AKS" }
+  - { id: b, text: "Arc works only on-premises" }
+  - { id: c, text: "Arc manages the clusters where they run, using Azure tools" }
+  - { id: d, text: "Arc only supports Windows servers" }
+answer: [c]
+explanation:
+  correct: "Arc extends Azure management to resources in other clouds and on-premises without moving them."
+  wrong:
+    a: "It does not migrate."
+    b: "It also covers other clouds."
+    d: "It supports Linux and Kubernetes too."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview
+    title: "Azure Arc overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Azure Arc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

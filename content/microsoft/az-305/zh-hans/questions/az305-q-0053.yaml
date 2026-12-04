@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: zh-hans
+scenario: "4 TB 的 SQL Server 数据需要迁移到 Azure SQL Managed Instance，而且停机时间只能有几分钟。"
+question: "哪种方法适合？"
+options:
+  - { id: a, text: "周末进行离线备份和还原" }
+  - { id: b, text: "BACPAC 导出" }
+  - { id: c, text: "使用 AzCopy 复制 MDF 文件" }
+  - { id: d, text: "使用 Azure Database Migration Service 或 Managed Instance link 进行在线迁移" }
+explanation:
+  correct: "在线迁移会保持目标端与源端同步，并以最短的停机时间完成切换。"
+  wrong:
+    a: "停机时间等于复制时间。"
+    b: "对于大型数据库来说速度很慢。"
+    c: "这不是受支持的数据库迁移方式。"

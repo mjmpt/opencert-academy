@@ -1,0 +1,16 @@
+id: aif-q-0003
+exam: aif-c01
+lang: zh-hans
+scenario: "一个模型在训练数据上的得分为 99%，但在新数据上只有 70%。"
+question: "最可能的问题是什么？"
+options:
+  - { id: a, text: "欠拟合" }
+  - { id: b, text: "生产环境中的数据漂移" }
+  - { id: c, text: "温度（temperature）过低" }
+  - { id: d, text: "过拟合" }
+explanation:
+  correct: "训练数据与新数据表现之间存在巨大差距，意味着模型记住了训练数据中的噪声，即过拟合。"
+  wrong:
+    a: "欠拟合在训练数据上的表现同样很差。"
+    b: "漂移是在部署后随时间推移发生的，而这里的差距是立即出现的。"
+    c: "温度参数适用于生成式采样。"

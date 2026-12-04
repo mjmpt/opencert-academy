@@ -1,0 +1,16 @@
+id: az305-q-0041
+exam: az-305
+lang: it
+scenario: "Microservizi containerizzati richiedono scala a zero, scalabilità basata su HTTP e su code, revisioni, senza gestire Kubernetes."
+question: "Quale servizio è adatto?"
+options:
+  - { id: a, text: "AKS" }
+  - { id: b, text: "Azure Container Apps" }
+  - { id: c, text: "Azure Container Instances" }
+  - { id: d, text: "Azure Batch" }
+explanation:
+  correct: "Container Apps offre container serverless con scalabilità KEDA, scala a zero e revisioni."
+  wrong:
+    a: "Richiede operazioni di gestione del cluster."
+    c: "Nessuna regola di scala e nessuna revisione."
+    d: "Pensato per i job batch."

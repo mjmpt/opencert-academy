@@ -1,0 +1,16 @@
+id: az900-q-0032
+exam: az-900
+lang: ru
+scenario: "Розничная сеть управляет 60 серверами Linux в своих магазинах, за пределами Azure. Команда хочет видеть их на портале Azure, помечать тегами и применять к ним Azure Policy точно так же, как к ресурсам Azure."
+question: "Какой службой должна воспользоваться команда?"
+options:
+  - { id: a, text: "Azure Arc" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Cloud Shell" }
+explanation:
+  correct: "Azure Arc расширяет управление Azure на серверы, кластеры Kubernetes и экземпляры SQL Server за пределами Azure, позволяя организовывать их, управлять ими и отслеживать их как ресурсы Azure."
+  wrong:
+    b: "Azure Virtual Desktop доставляет виртуальные рабочие столы Windows из Azure и не управляет серверами магазинов."
+    c: "Azure Migrate переносит серверы в Azure, а серверы в данном сценарии остаются в магазинах."
+    d: "Cloud Shell: браузерная оболочка для выполнения команд, а не способ проецирования серверов в Azure."

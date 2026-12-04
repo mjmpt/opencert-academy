@@ -1,0 +1,16 @@
+id: ccsp-q-0109
+exam: isc2-ccsp
+lang: de
+scenario: "Infrastruktur wird in Vorlagen definiert. Eine kürzliche Vorlagenänderung öffnete einen Administrationsport ins Internet."
+question: "Welche Praxis hätte dies rechtzeitig abgefangen?"
+options:
+  - { id: a, text: "Stattdessen manuelle Änderungen in der Konsole" }
+  - { id: b, text: "Vorlagen ohne Versionskontrolle bereitstellen" }
+  - { id: c, text: "Tests ausschließlich in der Produktion" }
+  - { id: d, text: "Peer-Review und automatisiertes Richtlinien-Scanning der Vorlagen vor der Bereitstellung" }
+explanation:
+  correct: "Infrastructure as Code lässt sich vor dem Produktiveinsatz wie Anwendungscode prüfen und scannen."
+  wrong:
+    a: "Weniger nachvollziehbar."
+    b: "Verliert die Änderungshistorie."
+    c: "Zu spät."

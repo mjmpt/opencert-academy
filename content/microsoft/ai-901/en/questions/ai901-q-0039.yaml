@@ -1,0 +1,31 @@
+id: ai901-q-0039
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Answers from a deployed chat model often stop mid-sentence."
+question: "Which parameter should be checked?"
+options:
+  - { id: a, text: "Temperature" }
+  - { id: b, text: "Maximum output tokens" }
+  - { id: c, text: "Frequency penalty" }
+  - { id: d, text: "Top_p" }
+answer: [b]
+explanation:
+  correct: "Generation stops when the max token limit is reached."
+  wrong:
+    a: "Controls randomness."
+    c: "Reduces repetition."
+    d: "Controls token selection."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview
+    title: "Deploy models in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

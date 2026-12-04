@@ -1,0 +1,16 @@
+id: az305-q-0060
+exam: az-305
+lang: zh-hans
+scenario: "某个区域内的内部 TCP 缓存层需要将流量分配到具备可用性区域冗余的实例上，并且延迟要非常低。"
+question: "哪项服务适合？"
+options:
+  - { id: a, text: "内部 Standard Azure Load Balancer" }
+  - { id: b, text: "Azure Front Door" }
+  - { id: c, text: "Traffic Manager" }
+  - { id: d, text: "API Management" }
+explanation:
+  correct: "内部 Standard Load Balancer 可在区域内分配 TCP 流量，并支持可用性区域冗余。"
+  wrong:
+    b: "它是全球 HTTP 服务。"
+    c: "它使用 DNS 路由。"
+    d: "它是用于 HTTP 的 API 网关。"

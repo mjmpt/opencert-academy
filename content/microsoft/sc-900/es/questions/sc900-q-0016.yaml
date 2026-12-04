@@ -1,0 +1,16 @@
+id: sc900-q-0016
+exam: sc-900
+lang: es
+scenario: "Antiguos contratistas siguen en grupos de proyecto meses después de terminar su trabajo."
+question: "¿Qué función ayuda a los propietarios a confirmar periódicamente y retirar el acceso que ya no se necesita?"
+options:
+  - { id: a, text: "ID Protection" }
+  - { id: b, text: "Revisiones de acceso" }
+  - { id: c, text: "Azure DDoS Protection" }
+  - { id: d, text: "Etiquetas de confidencialidad" }
+explanation:
+  correct: "Las revisiones de acceso permiten recertificar pertenencias y retirar automáticamente el acceso denegado o no revisado."
+  wrong:
+    a: "Detecta inicios de sesión de riesgo."
+    c: "Protección de red."
+    d: "Clasifican contenido."

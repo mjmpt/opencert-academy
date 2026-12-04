@@ -1,0 +1,31 @@
+id: az900-q-0132
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainer describes how Conditional Access works."
+question: "Which description is right?"
+options:
+  - { id: a, text: "It scans storage for sensitive data" }
+  - { id: b, text: "It evaluates signals like user, location, device and app, then allows, requires more, or blocks" }
+  - { id: c, text: "It sets prices for resources" }
+  - { id: d, text: "It replaces passwords with tags" }
+answer: [b]
+explanation:
+  correct: "Conditional Access policies are if-then rules on sign-in signals."
+  wrong:
+    a: "That is Purview."
+    c: "Unrelated."
+    d: "Nonsense."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    title: "What is Conditional Access? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["Conditional Access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

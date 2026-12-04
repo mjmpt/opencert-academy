@@ -1,0 +1,16 @@
+id: clf-q-0028
+exam: clf-c02
+lang: ko
+scenario: "유럽의 AWS 리전 하나에서 호스팅되는 동영상 플랫폼은 호주의 사용자에게 로딩이 느립니다."
+question: "콘텐츠를 그 사용자들과 가까운 곳에 캐시해 지연 시간을 줄이는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Direct Connect" }
+  - { id: b, text: "Amazon CloudFront" }
+  - { id: c, text: "AWS Outposts" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "CloudFront는 전 세계 엣지 로케이션에서 시청자와 가까운 곳에 콘텐츠를 캐시하는 콘텐츠 전송 네트워크입니다."
+  wrong:
+    a: "Direct Connect는 여러분의 네트워크를 AWS에 연결합니다."
+    c: "Outposts는 여러분의 데이터 센터에 AWS 랙을 설치합니다."
+    d: "Route 53 Resolver는 VPC 안의 DNS 질의에 응답합니다. 동영상을 캐시하지 않습니다."

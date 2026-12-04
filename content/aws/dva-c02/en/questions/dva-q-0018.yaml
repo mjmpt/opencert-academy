@@ -1,0 +1,31 @@
+id: dva-q-0018
+exam: dva-c02
+exam_version: "exam guide version 2.1 (2024-12-12)"
+objective_ids: [dva-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A table's partition key is orderId. The app now needs to find orders by status, such as all PENDING orders."
+question: "What should the developer add?"
+options:
+  - { id: a, text: "A local secondary index on status" }
+  - { id: b, text: "A larger read capacity" }
+  - { id: c, text: "A global secondary index with status as its partition key" }
+  - { id: d, text: "A filter expression on GetItem" }
+answer: [c]
+explanation:
+  correct: "A GSI can use a different partition key, so the app can query by status across all orders."
+  wrong:
+    a: "An LSI shares the base partition key, so it cannot query across orderIds by status."
+    b: "Capacity does not create a new access pattern."
+    d: "GetItem returns one item by key."
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
+    title: "Using global secondary indexes in DynamoDB"
+    checked: 2026-11-24
+    expect: ["global secondary index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

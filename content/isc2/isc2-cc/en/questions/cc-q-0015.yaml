@@ -1,0 +1,31 @@
+id: cc-q-0015
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security manager is building a GRC program and keeps discovering that the same control (MFA) is required by a customer contract, a card-data standard and the cyber insurance policy."
+question: "What is the most efficient approach?"
+options:
+  - { id: a, text: "Implement a separate MFA solution for each obligation" }
+  - { id: b, text: "Ignore the contract because it is not a law" }
+  - { id: c, text: "Wait for an auditor to decide" }
+  - { id: d, text: "Map each obligation to shared controls and keep one set of evidence" }
+answer: [d]
+explanation:
+  correct: "An obligations register mapped to controls lets one control and its evidence satisfy several requirements."
+  wrong:
+    a: "Duplication adds cost without benefit."
+    b: "Contracts are obligations too."
+    c: "The company owns its compliance."
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-22
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

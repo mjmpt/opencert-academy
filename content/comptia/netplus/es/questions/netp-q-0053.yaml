@@ -1,0 +1,16 @@
+id: netp-q-0053
+exam: netplus
+lang: es
+scenario: "Una empresa despliega Wi-Fi 6E para usar la banda de 6 GHz."
+question: "¿Qué requisito de seguridad aplica en 6 GHz?"
+options:
+  - { id: a, text: "WEP está permitido" }
+  - { id: b, text: "Solo WPA2-Personal" }
+  - { id: c, text: "Se requiere WPA3 (o Enhanced Open)" }
+  - { id: d, text: "No se permite ninguna seguridad" }
+explanation:
+  correct: "La Wi-Fi Alliance exige WPA3 o Enhanced Open para operar en 6 GHz."
+  wrong:
+    a: "Nunca."
+    b: "No basta en 6 GHz."
+    d: "No es cierto."

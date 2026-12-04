@@ -1,0 +1,16 @@
+id: cc-q-0039
+exam: isc2-cc
+lang: zh-hans
+scenario: "一家初创公司从云提供商租用虚拟机，并在上面安装自己的操作系统和应用程序。"
+question: "这属于哪种服务模型，由谁负责修补操作系统？"
+options:
+  - { id: a, text: "IaaS；由客户修补操作系统" }
+  - { id: b, text: "SaaS；由提供商修补所有组件" }
+  - { id: c, text: "PaaS；由提供商修补应用程序" }
+  - { id: d, text: "IaaS；由提供商修补操作系统" }
+explanation:
+  correct: "在 IaaS 中，提供商负责硬件和虚拟化层，客户负责管理来宾操作系统及其上层组件。"
+  wrong:
+    b: "在 SaaS 中，客户无需安装操作系统。"
+    c: "在 PaaS 中，客户负责编写应用程序。"
+    d: "在 IaaS 中，操作系统由客户负责管理。"

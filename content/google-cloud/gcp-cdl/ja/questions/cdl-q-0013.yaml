@@ -1,0 +1,16 @@
+id: cdl-q-0013
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は MySQL を自社のサーバーで運用しており、同じエンジンのマネージドサービスへ、ダウンタイムを最小限にして移行したいと考えています。"
+question: "最も適したアプローチはどれですか。"
+options:
+  - { id: a, text: "Bigtable 向けにアプリを書き直す" }
+  - { id: b, text: "Cloud Storage に CSV ファイルとしてエクスポートする" }
+  - { id: c, text: "Compute Engine の VM に MySQL をインストールして、自分で管理する" }
+  - { id: d, text: "Database Migration Service を使って Cloud SQL for MySQL に移行する" }
+explanation:
+  correct: "Cloud SQL は MySQL をマネージドサービスとして実行します。Database Migration Service は、ダウンタイムを最小限にしてデータを移行します。"
+  wrong:
+    a: "NoSQL に変更することは、同じものへの移行ではなく、書き直しです。"
+    b: "オブジェクトストレージにあるファイルは、稼働中のデータベースではありません。"
+    c: "これでは、すべての管理作業が残ります。"

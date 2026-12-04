@@ -1,0 +1,16 @@
+id: ccsp-q-0022
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "当用户在 URL 中更改账户 ID 时，某 API 会返回另一位客户的数据。"
+question: "这属于哪一项 OWASP API Security 风险？"
+options:
+  - { id: a, text: "安全配置错误" }
+  - { id: b, text: "无限制资源消耗" }
+  - { id: c, text: "失效的对象级授权" }
+  - { id: d, text: "服务端请求伪造" }
+explanation:
+  correct: "该 API 未核查调用方是否有权访问该特定对象。"
+  wrong:
+    a: "可能存在但并非该特定风险。"
+    b: "属于资源滥用。"
+    d: "属于不同类型的攻击。"

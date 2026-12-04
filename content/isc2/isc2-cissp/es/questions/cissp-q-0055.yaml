@@ -1,0 +1,16 @@
+id: cissp-q-0055
+exam: isc2-cissp
+lang: es
+scenario: "Un sistema se está retirando."
+question: "¿Qué conjunto de tareas corresponde a esta fase?"
+options:
+  - { id: a, text: "Escribir requisitos y diseñar controles" }
+  - { id: b, text: "Archivar o migrar datos, revocar cuentas y certificados, sanitizar soportes, actualizar el inventario" }
+  - { id: c, text: "Pruebas de penetración para el lanzamiento" }
+  - { id: d, text: "Reclutar un equipo de proyecto" }
+explanation:
+  correct: "La retirada abarca los datos, el acceso y los soportes, no solo apagar el hardware."
+  wrong:
+    a: "Esas tareas van primero."
+    c: "Eso es antes del despliegue."
+    d: "Es la fase de planificación."

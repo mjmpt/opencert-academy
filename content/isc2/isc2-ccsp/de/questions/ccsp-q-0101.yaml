@@ -1,0 +1,16 @@
+id: ccsp-q-0101
+exam: isc2-ccsp
+lang: de
+scenario: "Secret Scanning findet in einem Quartal dreimal Cloud-Zugriffsschlüssel im Code-Repository, eingebracht von verschiedenen Entwicklern."
+question: "Was ist die beste Reaktion?"
+options:
+  - { id: a, text: "Gezielte Schulung zum Umgang mit Geheimnissen sowie Pre-Commit-Secret-Scanning in der Pipeline" }
+  - { id: b, text: "Die Entwickler entlassen" }
+  - { id: c, text: "Das Repository auf privat stellen und die Schlüssel ignorieren" }
+  - { id: d, text: "Keine Versionskontrolle mehr verwenden" }
+explanation:
+  correct: "Sensibilisierung wirkt am besten in Kombination mit Werkzeugen, die den Fehler blockieren."
+  wrong:
+    b: "Behebt den Prozess nicht."
+    c: "Schlüssel in der Historie bleiben kompromittiert."
+    d: "Nicht praktikabel."

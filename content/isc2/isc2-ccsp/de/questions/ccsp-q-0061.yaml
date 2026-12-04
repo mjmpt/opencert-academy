@@ -1,0 +1,16 @@
+id: ccsp-q-0061
+exam: isc2-ccsp
+lang: de
+scenario: "Daten sind at rest und in transit verschlüsselt. Eine Risikoprüfung stellt fest, dass die Daten im Arbeitsspeicher im Klartext vorliegen, während die VM sie verarbeitet, und der Host vom Anbieter betrieben wird."
+question: "Welche Technologie adressiert Data in Use?"
+options:
+  - { id: a, text: "Confidential Computing mit hardwarebasierten Trusted Execution Environments" }
+  - { id: b, text: "TLS 1.3" }
+  - { id: c, text: "Datenträgerverschlüsselung mit anbieterverwalteten Schlüsseln" }
+  - { id: d, text: "Objektversionierung" }
+explanation:
+  correct: "Trusted Execution Environments halten Daten im Arbeitsspeicher verschlüsselt und vom Host-Betreiber isoliert."
+  wrong:
+    b: "Schützt nur Data in Transit."
+    c: "Schützt nur Data at Rest."
+    d: "Schützt vor Löschung, nicht vor Offenlegung."

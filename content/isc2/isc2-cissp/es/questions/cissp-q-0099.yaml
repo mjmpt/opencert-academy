@@ -1,0 +1,16 @@
+id: cissp-q-0099
+exam: isc2-cissp
+lang: es
+scenario: "Un proveedor publica una corrección para un fallo que se explota activamente en servidores expuestos a internet."
+question: "¿Cuál es el MEJOR enfoque?"
+options:
+  - { id: a, text: "Usar la vía de cambio de emergencia: pruebas rápidas, despliegue por fases y después verificación" }
+  - { id: b, text: "Esperar a la ventana mensual normal" }
+  - { id: c, text: "Desplegar en todos los servidores sin ninguna prueba" }
+  - { id: d, text: "Ignorarlo si el cortafuegos está activado" }
+explanation:
+  correct: "El parcheo de emergencia mantiene las pruebas esenciales, el despliegue por fases y la verificación, mientras se avanza con rapidez."
+  wrong:
+    b: "Es demasiado lento ante una explotación activa."
+    c: "Arriesga caídas sin un plan de reversión."
+    d: "El servicio está expuesto."

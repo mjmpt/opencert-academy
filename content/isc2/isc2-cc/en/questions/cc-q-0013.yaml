@@ -1,0 +1,31 @@
+id: cc-q-0013
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new analyst wants to practice scanning skills on a partner company's public servers over the weekend, without telling anyone."
+question: "What is the most appropriate response?"
+options:
+  - { id: a, text: "It is fine if no damage is done" }
+  - { id: b, text: "It is fine because the servers are public" }
+  - { id: c, text: "Do not scan without written authorization from the system owner" }
+  - { id: d, text: "Scan only during business hours" }
+answer: [c]
+explanation:
+  correct: "Testing systems without authorization is unethical and often illegal. Work only within your authorization."
+  wrong:
+    a: "Intent and outcome do not replace authorization."
+    b: "Being reachable is not permission."
+    d: "Timing does not make it authorized."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-11-22
+    expect: ["code of ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

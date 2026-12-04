@@ -1,0 +1,16 @@
+id: sc200-q-0030
+exam: sc-200
+lang: fr
+scenario: "Plusieurs utilisateurs ont cliqué sur un lien d'un e-mail d'hameçonnage qui a traversé Microsoft 365. L'analyste doit trouver tous les destinataires et retirer le message des boîtes aux lettres."
+question: "Quel outil l'analyste doit-il utiliser dans Defender for Office 365 ?"
+options:
+  - { id: a, text: "Live response de Defender for Endpoint" }
+  - { id: b, text: "Purview Insider Risk Management" }
+  - { id: c, text: "Threat Explorer (ou Real-time detections) avec l'action de remédiation de suppression réversible" }
+  - { id: d, text: "Un workbook Sentinel" }
+explanation:
+  correct: "Threat Explorer retrouve les messages par expéditeur, URL ou objet, et peut appliquer des actions de remédiation comme la suppression réversible dans toutes les boîtes aux lettres."
+  wrong:
+    a: "Agit sur les appareils, et non sur les boîtes aux lettres."
+    b: "Pour les dossiers de risque d'initié."
+    d: "Ne fait que visualiser des données."

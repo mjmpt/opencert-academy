@@ -1,0 +1,16 @@
+id: sc200-q-0013
+exam: sc-200
+lang: zh-hans
+scenario: "一名 Sentinel 管理员希望根据工作区的实际数据和规则获得建议，以降低摄取成本并弥补检测缺口。"
+question: "哪项功能可以提供此类建议？"
+options:
+  - { id: a, text: "内容中心 (Content hub)" }
+  - { id: b, text: "SOC 优化 (SOC optimization)" }
+  - { id: c, text: "仅 MITRE ATT&CK 边栏选项卡" }
+  - { id: d, text: "监视列表 (Watchlists)" }
+explanation:
+  correct: "SOC 优化会根据环境情况提供量身定制的数据价值建议和基于威胁的覆盖率建议。"
+  wrong:
+    a: "用于安装解决方案；不会分析您的使用情况。"
+    c: "仅显示覆盖率，不提供成本建议。"
+    d: "用于存储参考数据。"

@@ -1,0 +1,31 @@
+id: cbr-q-0111
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workstation that normally uploads under 50 MB a day sends 6 GB to a cloud storage site at 02:00."
+question: "What should the analyst suspect first?"
+options:
+  - { id: a, text: "Possible data exfiltration" }
+  - { id: b, text: "A normal software update" }
+  - { id: c, text: "A DNS misconfiguration" }
+  - { id: d, text: "A printer fault" }
+answer: [a]
+explanation:
+  correct: "A large deviation in outbound volume, at an odd time, to a storage service is a classic sign of data loss."
+  wrong:
+    b: "Updates download, not upload."
+    c: "Unrelated."
+    d: "Unrelated."
+sources:
+  - url: https://attack.mitre.org/tactics/TA0010/
+    title: "Exfiltration, tactic TA0010 (MITRE ATT&CK)"
+    checked: 2026-11-25
+    expect: ["exfiltration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

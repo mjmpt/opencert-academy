@@ -1,0 +1,16 @@
+id: az104-q-0058
+exam: az-104
+lang: ko
+scenario: "스토리지 계정의 읽기 및 쓰기 작업이 Log Analytics 작업 영역에 나타나지 않습니다."
+question: "누락된 것은 무엇입니까?"
+options:
+  - { id: a, text: "스토리지 리소스 로그를 작업 영역으로 보내는 진단 설정" }
+  - { id: b, text: "더 큰 작업 영역" }
+  - { id: c, text: "작업 그룹" }
+  - { id: d, text: "메트릭 경고" }
+explanation:
+  correct: "리소스 로그는 진단 설정이 로그를 라우팅할 때만 수집됩니다."
+  wrong:
+    b: "크기는 문제가 아닙니다."
+    c: "알림에 사용됩니다."
+    d: "리소스 로그가 아니라 메트릭에 관한 기능입니다."

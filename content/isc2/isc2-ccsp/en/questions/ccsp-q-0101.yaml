@@ -1,0 +1,31 @@
+id: ccsp-q-0101
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Secret scanning finds cloud access keys committed to the code repository three times in one quarter, by different developers."
+question: "What is the best response?"
+options:
+  - { id: a, text: "Targeted training on secrets handling plus pre-commit secret scanning in the pipeline" }
+  - { id: b, text: "Fire the developers" }
+  - { id: c, text: "Make the repository private and ignore the keys" }
+  - { id: d, text: "Stop using version control" }
+answer: [a]
+explanation:
+  correct: "Awareness works best when paired with tooling that blocks the mistake."
+  wrong:
+    b: "Does not fix the process."
+    c: "Keys in history are still exposed."
+    d: "Unworkable."
+sources:
+  - url: https://owasp.org/www-project-top-ten/
+    title: "OWASP Top 10"
+    checked: 2026-11-24
+    expect: ["web application security risks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

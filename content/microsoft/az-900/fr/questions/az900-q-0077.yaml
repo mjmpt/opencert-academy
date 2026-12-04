@@ -1,0 +1,16 @@
+id: az900-q-0077
+exam: az-900
+lang: fr
+scenario: "Une équipe financière souhaite prévoir les dépenses cloud de l'année prochaine et obtenir des performances d'application cohérentes."
+question: "Quel avantage du cloud couvre à la fois la prévision des coûts et des performances ?"
+options:
+  - { id: a, text: "Prévisibilité" }
+  - { id: b, text: "Agilité" }
+  - { id: c, text: "Distribution géographique" }
+  - { id: d, text: "Tolérance aux pannes" }
+explanation:
+  correct: "La prévisibilité couvre à la fois des performances prévisibles et des coûts prévisibles."
+  wrong:
+    b: "Concerne la rapidité du changement."
+    c: "Concerne l'emplacement."
+    d: "Concerne la résistance aux pannes."

@@ -1,0 +1,16 @@
+id: a85-q-0068
+exam: hpe6-a85
+lang: ja
+scenario: "新しいVLANにある新しい実験機器が169.254.x.xのアドレスを取得します。DHCPサーバーはデータセンターにあります。"
+question: "最も可能性が高く欠けているものは何ですか。"
+options:
+  - { id: a, text: "ポートの説明" }
+  - { id: b, text: "SSID" }
+  - { id: c, text: "LLDP-MED" }
+  - { id: d, text: "VLANのゲートウェイのインターフェースにあるDHCPリレー" }
+explanation:
+  correct: "リモートのDHCPサーバーには、各VLANのゲートウェイにリレーが必要です。"
+  wrong:
+    a: "見た目の問題です。"
+    b: "有線の機器です。"
+    c: "電話機向けです。"

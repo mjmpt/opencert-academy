@@ -1,0 +1,16 @@
+id: sc900-q-0001
+exam: sc-900
+lang: de
+scenario: "Ein Unternehmen verlagert seine E-Mails zu Microsoft 365, einem SaaS-Dienst."
+question: "Welche Verantwortung verbleibt gemäß dem Modell der gemeinsamen Verantwortung immer beim Kunden?"
+options:
+  - { id: a, text: "Physische Sicherheit des Rechenzentrums" }
+  - { id: b, text: "Patching des Betriebssystems der Mailserver" }
+  - { id: c, text: "Konten, Identitäten und die darin gespeicherten Daten" }
+  - { id: d, text: "Physisches Netzwerk" }
+explanation:
+  correct: "In jedem Dienstmodell behält der Kunde die Verantwortung für Informationen und Daten, Geräte sowie Konten und Identitäten."
+  wrong:
+    a: "Liegt immer beim Anbieter."
+    b: "Übernimmt bei SaaS der Anbieter."
+    d: "Liegt immer beim Anbieter."

@@ -1,0 +1,16 @@
+id: cc-q-0025
+exam: isc2-cc
+lang: ja
+scenario: "ある従業員は 6 か月前に保険金請求部門からマーケティング部門へ異動しましたが、現在も保険金請求データへのアクセス権を持っています。"
+question: "この問題は何と呼ばれますか。"
+options:
+  - { id: a, text: "職務分離 (Separation of duties)" }
+  - { id: b, text: "身元確認 (Identity proofing)" }
+  - { id: c, text: "権限の肥大化 (Privilege creep)" }
+  - { id: d, text: "知る必要性 (Need to know)" }
+explanation:
+  correct: "権限の肥大化は、役割が変わっても古いアクセス権を保持し続けることで発生します。異動 (mover) の手順で、不要になったアクセス権を削除する必要があります。"
+  wrong:
+    a: "職務分離はタスクを分割する原則であり、この事例は過剰なアクセス権の問題です。"
+    b: "身元確認はアカウント作成前に行われます。"
+    d: "知る必要性は違反された原則であり、問題自体の名称ではありません。"

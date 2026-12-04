@@ -1,0 +1,16 @@
+id: clf-q-0075
+exam: clf-c02
+lang: zh-hant
+scenario: "一家遊戲公司在兩個區域執行 UDP 遊戲伺服器。玩家需要兩個固定 IP 位址加入防火牆允許清單，而流量應透過 AWS 網路，連到最近的正常區域。"
+question: "哪一項服務符合需求？"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Amazon Route 53 延遲路由" }
+  - { id: d, text: "VPC 對等連線" }
+explanation:
+  correct: "Global Accelerator 提供靜態 IP 位址，並透過 AWS 全球網路，將 TCP 與 UDP 流量路由到最近的正常端點。"
+  wrong:
+    a: "CloudFront 快取 HTTP 內容，無法為 UDP 遊戲流量提供靜態 anycast IP。"
+    c: "DNS 路由無法提供同時對應兩個區域的固定 IP。"
+    d: "對等連線只把 VPC 彼此連接起來。"

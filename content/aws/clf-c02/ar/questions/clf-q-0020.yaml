@@ -1,0 +1,17 @@
+id: clf-q-0020
+exam: clf-c02
+lang: ar
+scenario: "تمتلك شركة 40 حساب AWS. ويسجل الموظفون الدخول باستخدام حسابات Microsoft Entra ID ويحتاجون إلى أذونات مختلفة في كل حساب AWS."
+question: "ما الخدمة الموصى بها لإدارة وصول القوى العاملة هذا؟"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito" }
+  - { id: c, text: "مستخدم IAM واحد لكل شخص في كل حساب" }
+  - { id: d, text: "AWS Directory Service Simple AD" }
+answer: [a]
+explanation:
+  correct: "تتصل IAM Identity Center بمزود هوية خارجي، وتوفر تسجيل الدخول الموحد وتعين مجموعات الأذونات لكل حساب."
+  wrong:
+    b: "تتولى Cognito تسجيل دخول عملاء تطبيقاتك، وليس وصول الموظفين إلى الحسابات."
+    c: "إنشاء مستخدمي IAM منفصلين في 40 حسابا يعني 40 مجموعة من بيانات الاعتماد طويلة الأمد لكل شخص."
+    d: "Simple AD دليل أساسي ولا يعين الأذونات عبر حسابات AWS."

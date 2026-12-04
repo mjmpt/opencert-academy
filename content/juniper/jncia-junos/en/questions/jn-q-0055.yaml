@@ -1,0 +1,31 @@
+id: jn-q-0055
+exam: jncia-junos
+exam_version: "Junos OS 21.2"
+objective_ids: [jn-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a remote build, the engineer runs commit confirmed 10, tests SSH successfully, and then goes for lunch without doing anything else."
+question: "What happens?"
+options:
+  - { id: a, text: "The configuration stays, because SSH was tested" }
+  - { id: b, text: "The device rolls back to the previous configuration after 10 minutes" }
+  - { id: c, text: "The device reboots after 10 minutes" }
+  - { id: d, text: "The candidate is locked until the engineer returns" }
+answer: [b]
+explanation:
+  correct: "A commit confirmed must be confirmed with another commit inside the window, or Junos restores the previous configuration automatically."
+  wrong:
+    a: "Testing does not confirm the commit."
+    c: "commit confirmed does not reboot the device."
+    d: "There is no lock from commit confirmed."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html
+    title: "Commit a configuration (Juniper documentation)"
+    checked: 2026-11-24
+    expect: ["commit confirmed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0009
+exam: sc-200
+lang: zh-hant
+scenario: "分析師希望 Defender XDR 自動調查警示，並提出顯示於動作中心的補救動作。"
+question: "這是哪一項功能？"
+options:
+  - { id: a, text: "進階搜捕" }
+  - { id: b, text: "自動調查與回應（AIR）" }
+  - { id: c, text: "威脅分析" }
+  - { id: d, text: "安全分數（Secure Score）" }
+explanation:
+  correct: "AIR 會調查警示、收集證據，並建議或執行補救動作，這些動作會在動作中心進行檢視。"
+  wrong:
+    a: "屬於手動查詢工具。"
+    c: "屬於威脅報告。"
+    d: "用於衡量安全性態勢。"

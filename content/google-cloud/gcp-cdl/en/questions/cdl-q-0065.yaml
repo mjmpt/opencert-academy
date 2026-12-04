@@ -1,0 +1,31 @@
+id: cdl-q-0065
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After opening its API, a company sees one partner app sending bursts of thousands of calls a second that slow the back end."
+question: "Which Apigee capability addresses this most directly?"
+options:
+  - { id: a, text: "Developer portal" }
+  - { id: b, text: "Monetization rate plans" }
+  - { id: c, text: "Analytics dashboards" }
+  - { id: d, text: "Traffic management such as quotas and spike arrest" }
+answer: [d]
+explanation:
+  correct: "Apigee traffic management policies limit calls per app and smooth spikes so the back end is protected."
+  wrong:
+    a: "Helps partners find docs and keys, not limit traffic."
+    b: "Bills usage but does not stop bursts by itself."
+    c: "Show the problem but do not prevent it."
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee? (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Apigee"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

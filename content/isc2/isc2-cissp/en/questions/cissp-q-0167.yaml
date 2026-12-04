@@ -1,0 +1,31 @@
+id: cissp-q-0167
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an investigation, an analyst must capture evidence from a running server suspected of holding malware in memory."
+question: "What should be collected first?"
+options:
+  - { id: a, text: "The hard disk image after shutdown" }
+  - { id: b, text: "Printed copies of the logs" }
+  - { id: c, text: "The contents of memory, following the order of volatility" }
+  - { id: d, text: "Backup tapes from last month" }
+answer: [c]
+explanation:
+  correct: "Evidence is collected from most volatile to least volatile, so memory comes before disk."
+  wrong:
+    a: "Memory is lost at shutdown."
+    b: "Low priority."
+    d: "Least volatile."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-11-26
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

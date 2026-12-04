@@ -1,0 +1,16 @@
+id: cdl-q-0024
+exam: gcp-cdl
+lang: ja
+scenario: "ある企業は、Web アプリをクラウドに移し、同じ作業の中で、自前で運用しているデータベースをマネージドのデータベースサービスに切り替えます。アプリのコードは変更されません。"
+question: "これはどの移行アプローチですか。"
+options:
+  - { id: a, text: "Rehost（そのまま移行）" }
+  - { id: b, text: "Replatform（移行しつつ改善する）" }
+  - { id: c, text: "Retire（廃止）" }
+  - { id: d, text: "Reimagine（再設計）" }
+explanation:
+  correct: "Replatform は、マネージドサービスを使った小さな変更を加えながら、ワークロードを移行します。"
+  wrong:
+    a: "Rehost は、変更を加えずに移行します。"
+    c: "Retire はアプリを停止させます。"
+    d: "Reimagine はソリューションを設計し直します。"

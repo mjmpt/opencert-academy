@@ -1,0 +1,16 @@
+id: dva-q-0077
+exam: dva-c02
+lang: pt-br
+scenario: "O cache do CloudFront para uma API mostra uma taxa de acerto quase zero. A cache policy inclui todos os headers, cookies e query strings na chave de cache."
+question: "O que o desenvolvedor deve mudar?"
+options:
+  - { id: a, text: "Reduzir o TTL" }
+  - { id: b, text: "Desativar a compressão" }
+  - { id: c, text: "Adicionar mais origens" }
+  - { id: d, text: "Incluir na chave de cache apenas os headers, cookies e query strings que alteram a resposta" }
+explanation:
+  correct: "Cada valor na chave de cache cria entradas de cache separadas. Uma chave menor faz requisições idênticas compartilharem as mesmas entradas."
+  wrong:
+    a: "Torna os acertos ainda mais raros."
+    b: "Não tem relação com a chave de cache."
+    c: "Não altera o cache."

@@ -1,0 +1,31 @@
+id: cbr-q-0075
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-4.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PCAP shows: an external host sends SYNs to 1,000 ports on a server; port 8080 answers; an exploit request goes to 8080; seconds later the server opens a connection to the external host on port 4444."
+question: "What does the last connection most likely show?"
+options:
+  - { id: a, text: "A failed exploit" }
+  - { id: b, text: "A reverse shell after a successful exploit" }
+  - { id: c, text: "A normal software update" }
+  - { id: d, text: "A DNS lookup" }
+answer: [b]
+explanation:
+  correct: "Scan, exploit, then the victim connecting back to the attacker is a typical successful compromise with a reverse shell."
+  wrong:
+    a: "A new outbound connection after the exploit suggests success."
+    c: "Updates do not go to the scanner's address on 4444."
+    d: "Port 4444 is not DNS."
+sources:
+  - url: https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+    title: "Building display filter expressions (Wireshark User's Guide)"
+    checked: 2026-11-23
+    expect: ["display filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

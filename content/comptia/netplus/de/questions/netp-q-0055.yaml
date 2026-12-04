@@ -1,0 +1,16 @@
+id: netp-q-0055
+exam: netplus
+lang: de
+scenario: "Ein Rack hat 42 HE (42U) und ein Techniker muss einen 2U-Switch einbauen."
+question: "Wie hoch ist der Switch?"
+options:
+  - { id: a, text: "3,5 Zoll (88,9 mm)" }
+  - { id: b, text: "1,75 Zoll" }
+  - { id: c, text: "7 Zoll" }
+  - { id: d, text: "19 Zoll" }
+explanation:
+  correct: "Eine Höheneinheit beträgt 1,75 Zoll, daher sind 2U gleich 3,5 Zoll."
+  wrong:
+    b: "Das ist 1U."
+    c: "4U."
+    d: "Rack-Breite, nicht Höhe."

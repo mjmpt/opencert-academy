@@ -1,0 +1,42 @@
+id: az900-q-0015
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.4, az900-2.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  A clinic's staff sign in to cloud apps with Microsoft Entra ID. Inside the
+  clinic network, a password is enough. From anywhere else, the clinic wants
+  staff to also complete multifactor authentication.
+question: >
+  Which feature applies this rule?
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access" }
+  - { id: b, text: "Azure role-based access control" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Azure Policy" }
+answer: [a]
+explanation:
+  correct: >
+    Conditional Access uses signals such as location, device and user to decide
+    what happens at sign-in. A policy can require MFA for sign-ins from outside
+    trusted network locations.
+  wrong:
+    b: RBAC decides what a signed-in user can do with Azure resources, not how they sign in.
+    c: Domain Services provides managed domain features such as Kerberos and LDAP. It does not set sign-in conditions.
+    d: Azure Policy governs resource properties, not user sign-ins.
+
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    title: What is Conditional Access? (Microsoft Learn)
+    checked: 2026-11-21
+    expect: ["conditional access"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+translations: {}

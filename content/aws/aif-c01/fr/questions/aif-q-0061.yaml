@@ -1,0 +1,16 @@
+id: aif-q-0061
+exam: aif-c01
+lang: fr
+scenario: "Trois développeurs conservent chacun leur propre copie d'un prompt de production dans le code. L'équipe veut un seul prompt stocké, avec des variables, des variantes testées et des versions numérotées que l'application peut appeler."
+question: "Quelle fonctionnalité AWS convient ?"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "AWS CloudTrail" }
+  - { id: c, text: "Amazon SageMaker Feature Store" }
+  - { id: d, text: "Amazon Bedrock Provisioned Throughput" }
+explanation:
+  correct: "Prompt Management stocke des prompts réutilisables avec des variables, permet de comparer des variantes et enregistre des versions que les applications peuvent utiliser."
+  wrong:
+    b: "CloudTrail journalise les appels d'API. Il ne stocke pas de prompts."
+    c: "Feature Store stocke des caractéristiques (features) de ML, pas des prompts."
+    d: "Provisioned Throughput achète de la capacité de traitement."

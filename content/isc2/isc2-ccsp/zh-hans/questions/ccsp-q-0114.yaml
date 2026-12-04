@@ -1,0 +1,16 @@
+id: ccsp-q-0114
+exam: isc2-ccsp
+lang: zh-hans
+scenario: "某应用通过调用在网络抓包中发现的一个未公开文档的 API 端点来与合作伙伴集成。"
+question: "最主要的担忧是什么？"
+options:
+  - { id: a, text: "未公开文档的 API 可能缺乏身份认证、速率限制和支持，并且可能在未通知的情况下发生变更" }
+  - { id: b, text: "有文档说明的 API 总是更慢" }
+  - { id: c, text: "未公开文档的 API 是免费的" }
+  - { id: d, text: "这会缩小攻击面" }
+explanation:
+  correct: "应使用经过批准、有文档说明且具备已知安全控制措施的 API，这在 OWASP API Security 项目中已有阐述。"
+  wrong:
+    b: "并非事实。"
+    c: "成本不是关注的重点。"
+    d: "效果恰恰相反。"

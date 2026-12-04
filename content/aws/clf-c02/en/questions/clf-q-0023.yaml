@@ -1,0 +1,37 @@
+id: clf-q-0023
+exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A small company on the Basic Support plan wants automated recommendations about open
+  security group ports, idle resources and service limits.
+question: >
+  Which AWS service provides these checks?
+options:
+  - { id: a, text: "AWS Trusted Advisor" }
+  - { id: b, text: "AWS Health Dashboard" }
+  - { id: c, text: "Amazon Detective" }
+  - { id: d, text: "AWS Marketplace" }
+answer: [a]
+explanation:
+  correct: >
+    Trusted Advisor inspects your environment and recommends ways to save money, improve
+    availability and performance, and close security gaps. Basic Support gets service
+    limit checks and some security checks; higher plans get all checks.
+  wrong:
+    b: The Health Dashboard shows AWS events that affect your resources.
+    c: Detective helps investigate the root cause of security findings.
+    d: Marketplace sells third-party software.
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: AWS Trusted Advisor (AWS Support User Guide)
+    checked: 2026-11-22
+    expect: ["close security gaps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

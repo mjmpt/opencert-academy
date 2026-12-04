@@ -1,0 +1,16 @@
+id: cdl-q-0007
+exam: gcp-cdl
+lang: pt-br
+scenario: "Uma empresa quer guardar logs brutos de cliques, imagens e arquivos CSV nos formatos originais, em grande escala, para exploração futura e ML."
+question: "Que tipo de armazenamento serve?"
+options:
+  - { id: a, text: "Um data lake" }
+  - { id: b, text: "Um banco de dados transacional" }
+  - { id: c, text: "Uma planilha" }
+  - { id: d, text: "Um cache" }
+explanation:
+  correct: "Um data lake guarda dados brutos de qualquer tipo no formato original, em escala, para análise posterior."
+  wrong:
+    b: "Bancos transacionais tratam registros operacionais atuais, não arquivos brutos em escala."
+    c: "Planilhas não comportam dados nessa escala nem desses tipos."
+    d: "Um cache guarda cópias temporárias para acelerar leituras."

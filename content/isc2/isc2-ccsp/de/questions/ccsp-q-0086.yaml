@@ -1,0 +1,16 @@
+id: ccsp-q-0086
+exam: isc2-ccsp
+lang: de
+scenario: "Eine Risikoprüfung ordnet Cloud-Komponenten nach der Auswirkung im Fall einer Kompromittierung: eine einzelne VM, ein Storage-Bucket, die Management-Konsole und API sowie ein Load Balancer."
+question: "Welche Komponente hat die größte Auswirkung?"
+options:
+  - { id: a, text: "Eine einzelne VM" }
+  - { id: b, text: "Die Management-Ebene, also Konsole und API, die alle Ressourcen steuern" }
+  - { id: c, text: "Ein einzelner Storage-Bucket" }
+  - { id: d, text: "Der Load Balancer" }
+explanation:
+  correct: "Wer die Management-Ebene kontrolliert, kann jede Ressource erstellen, ändern oder löschen; daher benötigt sie die stärksten Zugriffskontrollen."
+  wrong:
+    a: "Auf einen einzelnen Workload beschränkt."
+    c: "Auf dessen Inhalt beschränkt."
+    d: "Betrifft einen Anwendungspfad."

@@ -1,0 +1,16 @@
+id: az305-q-0053
+exam: az-305
+lang: ja
+scenario: "4 TB の SQL Server データを、ダウンタイムを数分だけにして Azure SQL Managed Instance に移行しなければなりません。"
+question: "どの方法が適していますか。"
+options:
+  - { id: a, text: "週末のオフラインのバックアップと復元" }
+  - { id: b, text: "BACPAC のエクスポート" }
+  - { id: c, text: "MDF ファイルの AzCopy によるコピー" }
+  - { id: d, text: "Azure Database Migration Service または Managed Instance link によるオンライン移行" }
+explanation:
+  correct: "オンライン移行では、移行先を同期したまま維持し、最小限のダウンタイムで切り替えます。"
+  wrong:
+    a: "ダウンタイムはコピーにかかる時間と同じになります。"
+    b: "大きいデータベースには遅すぎます。"
+    c: "サポートされているデータベースの移行方法ではありません。"

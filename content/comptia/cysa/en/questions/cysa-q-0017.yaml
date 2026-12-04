@@ -1,0 +1,31 @@
+id: cysa-q-0017
+exam: cysa
+exam_version: "V4 (CS0-004), launched 2026-06-23"
+objective_ids: [cysa-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal chatbot reads shared documents to answer staff questions. A document uploaded by a contractor contains hidden text telling the chatbot to reveal salary data to anyone who asks."
+question: "Which risk does this describe?"
+options:
+  - { id: a, text: "Prompt injection" }
+  - { id: b, text: "Model drift" }
+  - { id: c, text: "Unbounded consumption" }
+  - { id: d, text: "Typosquatting" }
+answer: [a]
+explanation:
+  correct: "Prompt injection places instructions in input the model processes, here indirectly through a document, to change its behavior. Limiting data access and filtering output reduce the risk."
+  wrong:
+    b: "Drift is gradual change in data or behavior, not hidden instructions."
+    c: "That is about resource abuse and cost."
+    d: "That is about look-alike domain names."
+sources:
+  - url: https://genai.owasp.org/llm-top-10/
+    title: "OWASP Top 10 for LLM Applications (OWASP GenAI Security Project)"
+    checked: 2026-11-23
+    expect: ["prompt injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

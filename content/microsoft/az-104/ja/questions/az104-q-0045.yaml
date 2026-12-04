@@ -1,0 +1,16 @@
+id: az104-q-0045
+exam: az-104
+lang: ja
+scenario: "2 つの VNet 内の VM が、パブリック DNS を使用せずに db01.corp.internal のような名前を解決する必要があります。"
+question: "何を構成する必要がありますか。"
+options:
+  - { id: a, text: "Azure DNS 内のパブリック DNS ゾーン" }
+  - { id: b, text: "両方の VNet にリンクされた Azure プライベート DNS ゾーン" }
+  - { id: c, text: "各 VM のパブリック IP" }
+  - { id: d, text: "サービス エンドポイント" }
+explanation:
+  correct: "プライベート DNS ゾーンはリンクされた VNet 内で名前を解決し、自動登録により VM レコードを追加できます。"
+  wrong:
+    a: "インターネット上で公開されます。"
+    c: "プライベート名前解決とは無関係です。"
+    d: "PaaS アクセス用です。"

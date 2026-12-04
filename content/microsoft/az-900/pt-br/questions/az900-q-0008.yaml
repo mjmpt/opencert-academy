@@ -1,0 +1,23 @@
+id: az900-q-0008
+exam: az-900
+lang: pt-br
+scenario: >
+  A equipe de pesquisa de uma universidade cria um projeto curto com uma VM, uma
+  conta de armazenamento e uma rede virtual. Quando a bolsa acabar, o setor de TI
+  quer remover todos os recursos do projeto em um passo, sem mexer em outros
+  projetos.
+question: >
+  Como a equipe deve organizar os recursos desde o início?
+options:
+  - { id: a, text: "Colocar todos os recursos do projeto em um grupo de recursos e depois excluir o grupo" }
+  - { id: b, text: "Colocar os recursos na mesma região e depois excluir a região" }
+  - { id: c, text: "Aplicar a mesma marca aos recursos e depois excluir a marca" }
+  - { id: d, text: "Criar um grupo de gerenciamento para o projeto e depois excluir o grupo de gerenciamento" }
+explanation:
+  correct: >
+    Um grupo de recursos reúne recursos com o mesmo ciclo de vida. Excluir um grupo
+    de recursos exclui todos os recursos dentro dele.
+  wrong:
+    b: "Não é possível excluir uma região do Azure, e recursos de outros clientes estão nela."
+    c: "Excluir uma marca remove só o rótulo. Os recursos continuam."
+    d: "Grupos de gerenciamento contêm assinaturas, não recursos individuais, e excluir um não exclui recursos."

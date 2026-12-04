@@ -1,0 +1,31 @@
+id: ccna-q-0046
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Which IPsec protocol provides encryption of the payload?"
+question: "Choose one."
+options:
+  - { id: a, text: "AH" }
+  - { id: b, text: "ESP" }
+  - { id: c, text: "IKE" }
+  - { id: d, text: "GRE" }
+answer: [b]
+explanation:
+  correct: "ESP (IP protocol 50) encrypts and authenticates the payload."
+  wrong:
+    a: "AH provides authentication and integrity but no encryption."
+    c: "IKE negotiates keys and security associations."
+    d: "GRE encapsulates but does not encrypt."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4303
+    title: "RFC 4303, IP Encapsulating Security Payload (IETF)"
+    checked: 2026-11-22
+    expect: ["Encapsulating Security Payload"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

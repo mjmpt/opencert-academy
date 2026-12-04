@@ -1,0 +1,16 @@
+id: cc-q-0006
+exam: isc2-cc
+lang: de
+scenario: "Ein Team stuft ein Risiko als gering ein, da der Server selten angegriffen wird. Es unternimmt nichts und dokumentiert nichts."
+question: "Was ist an diesem Umgang mit dem Risiko falsch?"
+options:
+  - { id: a, text: "Geringe Risiken müssen immer gemindert werden" }
+  - { id: b, text: "Das Team hätte das Risiko übertragen müssen" }
+  - { id: c, text: "Die Risikoakzeptanz muss eine dokumentierte Entscheidung einer befugten Person sein" }
+  - { id: d, text: "Risiken dürfen nur mit quantitativen Methoden bewertet werden" }
+explanation:
+  correct: "Das Akzeptieren eines Risikos ist eine formale Entscheidung, die von einem befugten Verantwortlichen dokumentiert und anhand der Risikotoleranz geprüft wird. Untätigkeit ohne Dokumentation ist keine Akzeptanz."
+  wrong:
+    a: "Geringe Risiken können durchaus akzeptiert werden."
+    b: "Die Risikoübertragung ist eine Option, aber keine Pflicht."
+    d: "Qualitative Bewertungen sind zulässig."

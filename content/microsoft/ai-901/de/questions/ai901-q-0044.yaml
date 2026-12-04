@@ -1,0 +1,16 @@
+id: ai901-q-0044
+exam: ai-901
+lang: de
+scenario: "Eine App muss den gedruckten Text auf fotografierten Ladenschildern auslesen."
+question: "Welche Funktion passt dazu?"
+options:
+  - { id: a, text: "Bildgenerierung" }
+  - { id: b, text: "Sprachübersetzung" }
+  - { id: c, text: "Stimmungsanalyse" }
+  - { id: d, text: "Optische Zeichenerkennung (OCR)" }
+explanation:
+  correct: "OCR liest gedruckten und handgeschriebenen Text in Bildern."
+  wrong:
+    a: "Erstellt Bilder."
+    b: "Verarbeitet Audio."
+    c: "Analysiert die Stimmung in Texten."

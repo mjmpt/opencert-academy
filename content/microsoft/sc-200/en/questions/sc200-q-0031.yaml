@@ -1,0 +1,31 @@
+id: sc200-q-0031
+exam: sc-200
+exam_version: "skills measured as of 2026-10-21"
+objective_ids: [sc200-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Microsoft Entra ID Protection marks a user as high risk because of leaked credentials and sign-ins from an anonymous IP."
+question: "What is the best first remediation?"
+options:
+  - { id: a, text: "Require a secure password change and revoke sessions, then confirm or dismiss the risk" }
+  - { id: b, text: "Ignore it because MFA is enabled" }
+  - { id: c, text: "Delete the user" }
+  - { id: d, text: "Add the IP to a workbook" }
+answer: [a]
+explanation:
+  correct: "For a compromised identity, reset the password, revoke refresh tokens and review the risk detections and sign-ins."
+  wrong:
+    b: "Leaked credentials still need a password change."
+    c: "Too drastic and breaks investigation."
+    d: "Does not remediate."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection
+    title: "What is Microsoft Entra ID Protection? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["risky users", "risk detections"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

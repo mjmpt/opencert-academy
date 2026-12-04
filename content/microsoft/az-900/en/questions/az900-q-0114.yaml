@@ -1,0 +1,31 @@
+id: az900-q-0114
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Data must survive the loss of one datacenter in the primary region, with no copy in another region."
+question: "Which redundancy option is the minimum that meets this?"
+options:
+  - { id: a, text: "Zone-redundant storage (ZRS)" }
+  - { id: b, text: "Locally redundant storage (LRS)" }
+  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: d, text: "No redundancy" }
+answer: [a]
+explanation:
+  correct: "ZRS keeps three copies across availability zones in one region."
+  wrong:
+    b: "All copies in one datacenter."
+    c: "Adds a second region, more than required."
+    d: "Not offered."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+    title: "Azure Storage redundancy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["zone-redundant storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

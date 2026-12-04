@@ -1,0 +1,16 @@
+id: cc-q-0125
+exam: isc2-cc
+lang: ja
+scenario: "ペネトレーションテストを開始する前に、テスターとクライアントは対象システム、実施日程、禁止事項を記載した文書に署名します。"
+question: "この文書は何ですか。"
+options:
+  - { id: a, text: "事業継続計画" }
+  - { id: b, text: "リスク登録簿" }
+  - { id: c, text: "データ分類ポリシー" }
+  - { id: d, text: "書面による許可を伴う交戦規定 (Rules of engagement)" }
+explanation:
+  correct: "交戦規定 (Rules of engagement) は、範囲を定義し、テストの実施を許可します。"
+  wrong:
+    a: "復旧計画です。"
+    b: "リスク管理の記録です。"
+    c: "データのラベル付けに関する方針です。"

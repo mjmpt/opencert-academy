@@ -1,0 +1,31 @@
+id: saa-q-0008
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team must block traffic from a specific malicious IP range at the subnet level."
+question: "Which control can do this?"
+options:
+  - { id: a, text: "A security group deny rule" }
+  - { id: b, text: "An IAM policy" }
+  - { id: c, text: "Amazon Cognito" }
+  - { id: d, text: "A network ACL deny rule" }
+answer: [d]
+explanation:
+  correct: "Network ACLs support explicit deny rules at the subnet level, evaluated in rule-number order."
+  wrong:
+    a: "Security groups support allow rules only."
+    b: "IAM controls API access, not network packets."
+    c: "Cognito handles user sign-in."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Network ACLs (Amazon VPC)"
+    checked: 2026-11-22
+    expect: ["network acl"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

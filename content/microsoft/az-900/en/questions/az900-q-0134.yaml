@@ -1,0 +1,31 @@
+id: az900-q-0134
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainer lists the three parts of an Azure role assignment."
+question: "Which set is correct?"
+options:
+  - { id: a, text: "Region, zone and datacenter" }
+  - { id: b, text: "Tag, lock and policy" }
+  - { id: c, text: "Budget, alert and forecast" }
+  - { id: d, text: "Security principal, role definition and scope" }
+answer: [d]
+explanation:
+  correct: "A role assignment ties who (principal) to what (role) at where (scope)."
+  wrong:
+    a: "Physical infrastructure."
+    b: "Governance tools."
+    c: "Cost tools."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+    title: "What is Azure role-based access control (Azure RBAC)? (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["role assignment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

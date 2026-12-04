@@ -1,0 +1,16 @@
+id: sc900-q-0009
+exam: sc-900
+lang: de
+scenario: "Eine Bank möchte Anmeldemethoden, die gegen Phishing resistent sind und Passwörter für Mitarbeitende abschaffen."
+question: "Welche Option passt am besten?"
+options:
+  - { id: a, text: "SMS-Codes" }
+  - { id: b, text: "Passkeys (FIDO2) oder Windows Hello for Business" }
+  - { id: c, text: "Sicherheitsfragen" }
+  - { id: d, text: "Längere Passwörter" }
+explanation:
+  correct: "Passkeys und Windows Hello for Business sind passwortlos und phishingresistent."
+  wrong:
+    a: "Anfällig für SIM-Swapping und Phishing."
+    c: "Wissensbasiert und anfällig für Phishing."
+    d: "Weiterhin anfällig für Phishing."

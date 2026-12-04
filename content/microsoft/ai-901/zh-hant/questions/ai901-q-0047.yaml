@@ -1,0 +1,16 @@
+id: ai901-q-0047
+exam: ai-901
+lang: zh-hant
+scenario: "聊天用戶端必須在不儲存 API 金鑰的情況下，呼叫 Foundry 部署。"
+question: "哪一種做法適合？"
+options:
+  - { id: a, text: "把金鑰寫死在原始碼中" }
+  - { id: b, text: "使用 DefaultAzureCredential 搭配具備專案角色的受控識別" }
+  - { id: c, text: "用電子郵件把金鑰寄給開發人員" }
+  - { id: d, text: "把金鑰存放在公開的儲存庫中" }
+explanation:
+  correct: "搭配受控識別的 Entra ID 無須使用金鑰。"
+  wrong:
+    a: "不安全。"
+    c: "不安全。"
+    d: "不安全。"

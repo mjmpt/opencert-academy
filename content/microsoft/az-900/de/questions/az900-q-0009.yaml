@@ -1,0 +1,16 @@
+id: az900-q-0009
+exam: az-900
+lang: de
+scenario: "Eine Unternehmensgruppe betreibt 40 Azure-Abonnements, eines pro Werk. Die Sicherheitsabteilung möchte dieselben Zugriffsregeln und Richtlinien für jedes Abonnement festlegen, einschließlich der im nächsten Jahr erstellten, ohne diese 40 Mal zu vergeben."
+question: "Wo sollten die Regeln zugewiesen werden?"
+options:
+  - { id: a, text: "Auf jeder Ressourcengruppe in jedem Abonnement" }
+  - { id: b, text: "Auf einer Verwaltungsgruppe, die alle Werksabonnements enthält" }
+  - { id: c, text: "Auf den Speicherkonten jedes Werks" }
+  - { id: d, text: "Auf einem einzigen Abonnement, das diese dann auf die anderen 39 anwendet" }
+explanation:
+  correct: "Verwaltungsgruppen befinden sich oberhalb von Abonnements. Zugriff und Richtlinien, die einer Verwaltungsgruppe zugewiesen werden, werden von jedem darin enthaltenen Abonnement vererbt, einschließlich später hinzugefügter Abonnements."
+  wrong:
+    a: Die Zuweisung für jede Ressourcengruppe ist die wiederholte Arbeit, die die Sicherheitsabteilung vermeiden möchte.
+    c: Speicherkonten sind einzelne Ressourcen. Regeln dort wirken sich auf nichts anderes aus.
+    d: Abonnements übertragen keine Zuweisungen an andere Abonnements. Die Vererbung fließt ausschließlich nach unten.

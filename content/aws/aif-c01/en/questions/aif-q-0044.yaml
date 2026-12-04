@@ -1,0 +1,31 @@
+id: aif-q-0044
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An insurer receives scanned claim forms with printed and handwritten fields and tables, and wants the field values in a database."
+question: "Which AWS service fits?"
+options:
+  - { id: a, text: "Amazon Rekognition" }
+  - { id: b, text: "Amazon Comprehend" }
+  - { id: c, text: "Amazon Polly" }
+  - { id: d, text: "Amazon Textract" }
+answer: [d]
+explanation:
+  correct: "Amazon Textract extracts printed and handwritten text, forms and tables from scanned documents."
+  wrong:
+    a: "Rekognition analyzes images and video for objects, faces and scenes, not form fields."
+    b: "Comprehend analyzes text that already exists; it does not read scanned documents."
+    c: "Polly converts text to speech."
+sources:
+  - url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+    title: "What is Amazon Textract?"
+    checked: 2026-11-24
+    expect: ["textract"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

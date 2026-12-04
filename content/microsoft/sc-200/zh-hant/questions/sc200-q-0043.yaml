@@ -1,0 +1,16 @@
+id: sc200-q-0043
+exam: sc-200
+lang: zh-hant
+scenario: "某筆標記為 \"Attack Disruption\" 的事件顯示一台裝置遭到自動遏止。調查結果確認該裝置安全無虞，屬於誤報。"
+question: "分析師應該怎麼做？"
+options:
+  - { id: a, text: "讓該裝置永遠保持遏止狀態" }
+  - { id: b, text: "重新映射該裝置" }
+  - { id: c, text: "解除裝置的遏止狀態，並將該事件分類為誤報 (false positive)" }
+  - { id: d, text: "刪除該事件" }
+explanation:
+  correct: "分析師可以復原攻擊中斷動作（例如解除遭遏止裝置的隔離），並分類該事件以協助改善偵測微調。"
+  wrong:
+    a: "會阻礙使用者的日常作業。"
+    b: "確認為誤報時並不需要這麼做。"
+    d: "會遺失處理紀錄。"

@@ -1,0 +1,16 @@
+id: cc-q-0122
+exam: isc2-cc
+lang: de
+scenario: "Ein Prüfer fragt, wie viele Laptops Projektdaten enthalten und wo sie sich befinden."
+question: "Welche Kontrolle beantwortet diese Frage?"
+options:
+  - { id: a, text: "Eine Firewall" }
+  - { id: b, text: "Eine Leitlinie" }
+  - { id: c, text: "Ein aktuelles Asset-Inventar mit Eigentümern und Standorten" }
+  - { id: d, text: "Eine Tabletop-Übung" }
+explanation:
+  correct: "Ein präzises Asset-Inventar bildet die Grundlage für den wirksamen Schutz von Vermögenswerten."
+  wrong:
+    a: "Eine Firewall ist eine Netzwerkkontrolle."
+    b: "Eine Leitlinie enthält allgemeine Empfehlungen."
+    d: "Eine Tabletop-Übung dient der Vorbereitung auf Sicherheitsvorfälle."

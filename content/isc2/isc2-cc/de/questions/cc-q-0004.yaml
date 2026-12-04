@@ -1,0 +1,16 @@
+id: cc-q-0004
+exam: isc2-cc
+lang: de
+scenario: "Ein Unternehmen schließt eine Cyberversicherung ab, um die Kosten einer möglichen Datenschutzverletzung abzudecken."
+question: "Um welche Form der Risikobehandlung handelt es sich dabei?"
+options:
+  - { id: a, text: "Risikominderung" }
+  - { id: b, text: "Risikovermeidung" }
+  - { id: c, text: "Risikoakzeptanz" }
+  - { id: d, text: "Risikoübertragung" }
+explanation:
+  correct: "Eine Versicherung überträgt einen Teil der finanziellen Auswirkungen auf eine andere Partei. Die Gesamtverantwortung bleibt jedoch beim Unternehmen."
+  wrong:
+    a: "Bei der Risikominderung werden Kontrollen eingeführt, um die Eintrittswahrscheinlichkeit oder die Auswirkungen zu verringern."
+    b: "Bei der Risikovermeidung wird die riskante Aktivität eingestellt."
+    c: "Bei der Risikoakzeptanz wird das Risiko ohne Gegenmaßnahmen getragen."

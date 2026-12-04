@@ -1,0 +1,16 @@
+id: cissp-q-0084
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一份 SOC 2 报告列出了互补用户实体控制（CUEC）。"
+question: "这对客户意味着什么？"
+options:
+  - { id: a, text: "由服务提供商执行这些控制" }
+  - { id: b, text: "只是可选的建议" }
+  - { id: c, text: "可以替代审计" }
+  - { id: d, text: "客户必须自行实施这些控制，才能满足整体控制目标" }
+explanation:
+  correct: "该报告假定客户会执行这些控制，例如管理其自身的用户。"
+  wrong:
+    a: "情况恰恰相反。"
+    b: "这些控制对于整体控制发挥作用是必需的。"
+    c: "并非如此。"

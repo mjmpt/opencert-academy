@@ -1,0 +1,16 @@
+id: cissp-q-0178
+exam: isc2-cissp
+lang: de
+scenario: "Das DR-Team möchte seinen Plan testen, indem es Systeme am Ausweichstandort hochfährt, während die Produktion weiterläuft."
+question: "Um welche Testart handelt es sich?"
+options:
+  - { id: a, text: "Paralleltest (Parallel Test)" }
+  - { id: b, text: "Vollunterbrechungstest (Full Interruption Test)" }
+  - { id: c, text: "Read-through-Test" }
+  - { id: d, text: "Tabletop-Übung" }
+explanation:
+  correct: "Ein Paralleltest betreibt die Wiederherstellungssysteme parallel zur Produktion, was die echte Wiederherstellung testet, ohne den Betrieb zu gefährden."
+  wrong:
+    b: "Die Produktion wird heruntergefahren."
+    c: "Nur eine Prüfung auf dem Papier."
+    d: "Diskussionsbasiert."

@@ -1,0 +1,31 @@
+id: cissp-q-0142
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization adopts a control baseline but removes controls that do not apply to its cloud-only environment and adds two for its industry."
+question: "What is this process called?"
+options:
+  - { id: a, text: "Tailoring" }
+  - { id: b, text: "Scoping only" }
+  - { id: c, text: "Tokenization" }
+  - { id: d, text: "Accreditation" }
+answer: [a]
+explanation:
+  correct: "Tailoring modifies a baseline to fit the organization: scoping out what does not apply, setting parameters and adding compensating or extra controls."
+  wrong:
+    b: "Scoping removes, tailoring also adjusts and adds."
+    c: "A data protection method."
+    d: "A formal approval step."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/tailoring
+    title: "Tailoring (NIST CSRC glossary)"
+    checked: 2026-11-26
+    expect: ["tailoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

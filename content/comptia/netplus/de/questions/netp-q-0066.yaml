@@ -1,0 +1,16 @@
+id: netp-q-0066
+exam: netplus
+lang: de
+scenario: "Protokolle von 200 Geräten müssen zentral gesammelt werden und auch nach Geräteneustarts erhalten bleiben."
+question: "Welches Protokoll verwenden die Geräte zum Senden dieser Protokolle?"
+options:
+  - { id: a, text: "NTP" }
+  - { id: b, text: "Syslog" }
+  - { id: c, text: "DHCP" }
+  - { id: d, text: "SMTP" }
+explanation:
+  correct: "Syslog sendet Protokollmeldungen mit Facility und Schweregrad an einen zentralen Server."
+  wrong:
+    a: "Uhrzeit."
+    c: "Adressierung."
+    d: "E-Mail."

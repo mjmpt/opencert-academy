@@ -1,0 +1,19 @@
+id: az900-q-0041
+exam: az-900
+lang: fr
+scenario: >
+  Un architecte conçoit la reprise après sinistre pour une application dans une région Azure européenne. Elle souhaite que la copie secondaire se trouve dans une région qu'Azure associe à la première, de sorte que les mises à jour planifiées de la plateforme ne soient pas appliquées aux deux régions en même temps.
+question: >
+  Quel concept Azure utilise-t-elle ?
+options:
+  - { id: a, text: "Les paires de régions (Region pairs)" }
+  - { id: b, text: "Les groupes de disponibilité" }
+  - { id: c, text: "Les régions souveraines" }
+  - { id: d, text: "Les groupes d'administration" }
+explanation:
+  correct: >
+    De nombreuses régions Azure sont associées à une autre région de la même zone géographique. Les mises à jour planifiées sont déployées sur une seule région d'une paire à la fois, et certains services utilisent la paire pour la réplication et la récupération.
+  wrong:
+    b: Les groupes de disponibilité répartissent les machines virtuelles à l'intérieur d'un centre de données. Ils ne relient pas deux régions.
+    c: Les régions souveraines sont des instances Azure isolées pour des besoins de conformité spécifiques, tels que l'utilisation gouvernementale.
+    d: Les groupes d'administration organisent les abonnements pour la gouvernance. Ils n'ont rien à voir avec les régions physiques.

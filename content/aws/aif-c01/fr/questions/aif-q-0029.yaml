@@ -1,0 +1,16 @@
+id: aif-q-0029
+exam: aif-c01
+lang: fr
+scenario: "Un modèle de recrutement classe les candidates moins bien pour les postes d'ingénieur. Les données d'entraînement sont dix ans de décisions de recrutement passées."
+question: "Quelle est la cause la plus probable ?"
+options:
+  - { id: a, text: "La température du modèle est trop élevée" }
+  - { id: b, text: "Les données d'entraînement reflètent un biais historique" }
+  - { id: c, text: "Le modèle utilise trop peu de jetons" }
+  - { id: d, text: "Le point de terminaison n'est pas sans serveur" }
+explanation:
+  correct: "Les modèles apprennent les régularités de leurs données. Des décisions historiques biaisées produisent des prédictions biaisées, sauf si les données et les résultats sont vérifiés et corrigés."
+  wrong:
+    a: "La température concerne la génération de texte, pas ce modèle de classement."
+    c: "Les jetons concernent les modèles de langage."
+    d: "Le type d'hébergement ne cause pas de biais."

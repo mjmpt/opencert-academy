@@ -1,0 +1,16 @@
+id: netp-q-0108
+exam: netplus
+lang: de
+scenario: "Videoanrufe frieren jeden Nachmittag ein, wenn ein Backup über dieselbe WAN-Leitung läuft."
+question: "Welche Lösung erfüllt beide Anforderungen?"
+options:
+  - { id: a, text: "Das Backup dauerhaft deaktivieren" }
+  - { id: b, text: "Die WLAN-Sendeleistung verringern" }
+  - { id: c, text: "Eine längere DHCP-Lease verwenden" }
+  - { id: d, text: "QoS anwenden, um Echtzeitmedien zu priorisieren, und das Backup drosseln (Traffic Shaping) oder zeitlich verschieben" }
+explanation:
+  correct: "QoS schützt Echtzeit-Datenverkehr, und Traffic Shaping oder eine andere Zeitplanung verringert Überlastungen."
+  wrong:
+    a: "Führt zum Verlust von Backups."
+    b: "Steht nicht im Zusammenhang mit einer WAN-Überlastung."
+    c: "Nicht relevant."

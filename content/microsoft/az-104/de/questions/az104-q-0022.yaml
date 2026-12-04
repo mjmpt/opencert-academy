@@ -1,0 +1,16 @@
+id: az104-q-0022
+exam: az-104
+lang: de
+scenario: "Blobs sollen 30 Tage nach der letzten Änderung nach Cool, nach 180 Tagen nach Archive verschoben und nach sieben Jahren gelöscht werden."
+question: "Was sollte konfiguriert werden?"
+options:
+  - { id: a, text: "Eine gespeicherte Zugriffsrichtlinie" }
+  - { id: b, text: "Objektreplikation" }
+  - { id: c, text: "Eine Lebenszyklusverwaltungsrichtlinie" }
+  - { id: d, text: "Eine Ressourcensperre" }
+explanation:
+  correct: "Lebenszyklusverwaltungsregeln verschieben Blobs zwischen Ebenen und löschen sie altersabhängig."
+  wrong:
+    a: "Steuert SAS."
+    b: "Kopiert Blobs."
+    d: "Verhindert Änderungen."

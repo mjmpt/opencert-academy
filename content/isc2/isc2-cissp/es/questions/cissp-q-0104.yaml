@@ -1,0 +1,16 @@
+id: cissp-q-0104
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa necesita volver a funcionar en pocos minutos tras la pérdida de una sede."
+question: "¿Qué sitio de recuperación encaja?"
+options:
+  - { id: a, text: "Sitio frío" }
+  - { id: b, text: "Sitio templado" }
+  - { id: c, text: "Sitio caliente" }
+  - { id: d, text: "Acuerdo recíproco" }
+explanation:
+  correct: "Un sitio caliente está totalmente equipado con datos actuales, lo que permite una recuperación muy corta."
+  wrong:
+    a: "Tarda días o semanas."
+    b: "Tarda horas o días."
+    d: "Es difícil de exigir y rara vez es inmediato."

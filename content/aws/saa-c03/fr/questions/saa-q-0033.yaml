@@ -1,0 +1,16 @@
+id: saa-q-0033
+exam: saa-c03
+lang: fr
+scenario: "Quarante VPC répartis dans plusieurs comptes et deux centres de données sur site doivent tous communiquer entre eux, avec un contrôle centralisé du routage."
+question: "Quelle architecture évolue le mieux ?"
+options:
+  - { id: a, text: "Maillage complet de connexions d'appairage VPC" }
+  - { id: b, text: "Une passerelle NAT partagée par tous les VPC" }
+  - { id: c, text: "AWS Transit Gateway en tant que hub" }
+  - { id: d, text: "Des passerelles Internet dans chaque VPC" }
+explanation:
+  correct: "Transit Gateway relie de nombreux VPC et réseaux sur site via un hub unique doté de tables de routage."
+  wrong:
+    a: "Des centaines d'appairages et aucun routage transitif."
+    b: "NAT sert à l'accès Internet sortant."
+    d: "Le trafic passerait par Internet."

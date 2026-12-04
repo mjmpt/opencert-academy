@@ -1,0 +1,31 @@
+id: netp-q-0100
+exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new fiber link does not come up. Both SFP modules show light on transmit, but no receive light at either end."
+question: "What should the technician check first?"
+options:
+  - { id: a, text: "The DHCP server" }
+  - { id: b, text: "The DNS records" }
+  - { id: c, text: "The VLAN database" }
+  - { id: d, text: "That the TX and RX strands are not crossed incorrectly and connectors are clean" }
+answer: [d]
+explanation:
+  correct: "Swapped strands and dirty connectors are common causes of a dark fiber link."
+  wrong:
+    a: "Not relevant to link up."
+    b: "Not relevant."
+    c: "Not relevant."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sc200-q-0012
+exam: sc-200
+lang: zh-hans
+scenario: "CISO 希望在 Sentinel 中构建一个仪表板，展示过去 30 天按国家/地区统计的登录失败次数以及按严重性统计的事件数量。"
+question: "分析人员应构建什么？"
+options:
+  - { id: a, text: "自动化规则" }
+  - { id: b, text: "剧本" }
+  - { id: c, text: "监视列表 (Watchlist)" }
+  - { id: d, text: "工作簿（如果有合适的模板，可从模板开始）" }
+explanation:
+  correct: "工作簿使用查询和图表来可视化 Sentinel 数据，而模板提供了现成的仪表板。"
+  wrong:
+    a: "用于自动化事件处理。"
+    b: "用于运行响应操作。"
+    c: "用于存储参考数据。"

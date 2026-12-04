@@ -1,0 +1,16 @@
+id: netp-q-0090
+exam: netplus
+lang: pt-br
+scenario: "Uma ACL tem as linhas: permit TCP any host 10.0.5.10 eq 443; deny IP any any. Um usuário tenta SSH para 10.0.5.10."
+question: "O que acontece?"
+options:
+  - { id: a, text: "O SSH é negado" }
+  - { id: b, text: "O SSH é permitido porque o host está na lista" }
+  - { id: c, text: "A ACL é ignorada" }
+  - { id: d, text: "O SSH é permitido por causa de um permit implícito" }
+explanation:
+  correct: "Somente HTTPS para esse host corresponde ao permit; o SSH cai no deny."
+  wrong:
+    b: "Somente a porta 443 é permitida."
+    c: "As ACLs são aplicadas em ordem."
+    d: "As ACLs terminam com um deny implícito."

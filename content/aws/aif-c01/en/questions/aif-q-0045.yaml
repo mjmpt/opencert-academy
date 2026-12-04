@@ -1,0 +1,31 @@
+id: aif-q-0045
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model in production has been live for a year. Its input data has shifted and its accuracy has fallen, but nobody noticed until users complained."
+question: "Which AWS capability would have detected this earlier?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Monitor" }
+  - { id: b, text: "Amazon SageMaker Ground Truth" }
+  - { id: c, text: "SageMaker JumpStart" }
+  - { id: d, text: "AWS Artifact" }
+answer: [a]
+explanation:
+  correct: "SageMaker Model Monitor compares production data and predictions against a baseline and alerts on data quality and model quality drift."
+  wrong:
+    b: "Ground Truth labels data before training; it does not watch deployed models."
+    c: "JumpStart provides pre-trained models to deploy, not production monitoring."
+    d: "Artifact provides AWS compliance reports."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+    title: "Data and model quality monitoring with Amazon SageMaker Model Monitor"
+    checked: 2026-11-24
+    expect: ["model monitor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: clf-q-0043
+exam: clf-c02
+lang: ar
+scenario: "يريد فريق علوم البيانات خدمة مدارة لبناء وتدريب ونشر نماذج التعلم الآلي الخاصة به على بيانات الشركة."
+question: "أي خدمة يجب عليه استخدامها؟"
+options:
+  - { id: a, text: "Amazon Comprehend" }
+  - { id: b, text: "Amazon SageMaker AI" }
+  - { id: c, text: "Amazon Quick" }
+  - { id: d, text: "AWS Glue" }
+answer: [b]
+explanation:
+  correct: "SageMaker AI هي خدمة مدارة بالكامل لبناء وتدريب ونشر نماذج تعلم آلي مخصصة."
+  wrong:
+    a: "Comprehend خدمة جاهزة لمعالجة اللغة الطبيعية وليست منصة لبناء نماذجك الخاصة."
+    c: "Amazon Quick مخصصة للوحات معلومات ذكاء الأعمال والتحليل."
+    d: "تقوم Glue بتجهيز البيانات وفهرستها."

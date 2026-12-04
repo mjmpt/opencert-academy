@@ -1,0 +1,31 @@
+id: az104-q-0004
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-1.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users must be able to reset their own passwords, and hybrid users' new passwords must also apply on-premises."
+question: "What must be enabled in addition to SSPR?"
+options:
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Group-based licensing" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Password writeback in Microsoft Entra Connect" }
+answer: [d]
+explanation:
+  correct: "Password writeback sends password changes made in the cloud back to on-premises AD."
+  wrong:
+    a: "Controls sign-in conditions."
+    b: "Assigns licenses."
+    c: "Remote access to VMs."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr
+    title: "Enable self-service password reset (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["self-service password reset"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

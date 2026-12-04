@@ -1,0 +1,16 @@
+id: ai901-q-0030
+exam: ai-901
+lang: de
+scenario: "Eine Extraktions-App sendet Ergebnisse direkt an das Schadenssystem. Bei unscharfen Scans sind manche Schadensbeträge fehlerhaft."
+question: "Was sollte die App ergänzen?"
+options:
+  - { id: a, text: "Eine höhere Temperature" }
+  - { id: b, text: "Das Entfernen der Schemabeschreibungen" }
+  - { id: c, text: "Validierungsregeln und menschliche Prüfung für Ergebnisse mit geringer Konfidenz" }
+  - { id: d, text: "Text to Speech für jedes Ergebnis" }
+explanation:
+  correct: "Extraktionen können fehlerhaft sein; Validierung und die Weiterleitung von Ergebnissen mit geringer Konfidenz an Menschen halten fehlerhafte Daten aus Geschäftssystemen fern."
+  wrong:
+    a: "Nicht relevant für die Extraktionsgenauigkeit."
+    b: "Beschreibungen verbessern die Extraktion."
+    d: "Nicht relevant."

@@ -1,0 +1,16 @@
+id: az900-q-0147
+exam: az-900
+lang: ja
+scenario: "アナリストは、ソースデータベースからパイプラインを経由してダッシュボードに至るまでのデータの流れを確認したいと考えています。"
+question: "これを示すPurviewの機能はどれですか。"
+options:
+  - { id: a, text: "リソースロック" }
+  - { id: b, text: "データリネージ（Data lineage）" }
+  - { id: c, text: "セキュアスコア" }
+  - { id: d, text: "価格計算ツール" }
+explanation:
+  correct: "Purviewのリネージは、データの出所と移動経路を示します。"
+  wrong:
+    a: "関係ありません。"
+    c: "Defender for Cloudの機能です。"
+    d: "コスト見積もりです。"

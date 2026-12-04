@@ -1,0 +1,16 @@
+id: az305-q-0043
+exam: az-305
+lang: zh-hans
+scenario: "一项包含 50,000 个相互独立帧的渲染作业每晚运行，并且成本必须尽可能低。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "使用 Spot 节点池并启用自动缩放的 Azure Batch" }
+  - { id: b, text: "按即用即付价格持续运行的 VM" }
+  - { id: c, text: "Azure Functions 消耗计划" }
+  - { id: d, text: "App Service" }
+explanation:
+  correct: "Batch 在可自动缩放的池上调度大规模并行作业，Spot 节点可降低可中断任务的成本。"
+  wrong:
+    b: "会为闲置时间付费。"
+    c: "并非为长时间运行的 GPU 或 CPU 任务而设计。"
+    d: "这是 Web 托管服务。"

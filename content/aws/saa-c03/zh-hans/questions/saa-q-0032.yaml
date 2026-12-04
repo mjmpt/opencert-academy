@@ -1,0 +1,16 @@
+id: saa-q-0032
+exam: saa-c03
+lang: zh-hans
+scenario: "一款多人游戏使用 UDP 并在两个区域中运行。玩家需要静态 IP 地址以及向健康区域的自动故障转移。"
+question: "哪种服务符合要求？"
+options:
+  - { id: a, text: "Amazon CloudFront" }
+  - { id: b, text: "AWS Global Accelerator" }
+  - { id: c, text: "Route 53 简单路由" }
+  - { id: d, text: "VPC 对等连接" }
+explanation:
+  correct: "Global Accelerator 提供静态任播 IP，并通过 AWS 网络将 TCP 和 UDP 流量路由到健康端点。"
+  wrong:
+    a: "CloudFront 用于 HTTP 内容分发和缓存。"
+    c: "不提供基于健康检查的故障转移，也不提供静态任播 IP。"
+    d: "对等连接用于连接 VPC，而非连接用户。"

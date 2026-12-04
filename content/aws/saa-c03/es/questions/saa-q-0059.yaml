@@ -1,0 +1,16 @@
+id: saa-q-0059
+exam: saa-c03
+lang: es
+scenario: "El tráfico debe ir a un sitio principal y pasar a un sitio de reserva solo cuando fallen las comprobaciones de estado."
+question: "¿Qué política de enrutamiento de Route 53 encaja?"
+options:
+  - { id: a, text: "Ponderada" }
+  - { id: b, text: "De conmutación por error (failover)" }
+  - { id: c, text: "Por geolocalización" }
+  - { id: d, text: "Respuesta multivalor" }
+explanation:
+  correct: "El enrutamiento de conmutación por error envía el tráfico al secundario cuando el principal no está sano."
+  wrong:
+    a: "Reparte el tráfico por peso."
+    c: "Enruta según la ubicación del usuario."
+    d: "Devuelve varios registros sanos."

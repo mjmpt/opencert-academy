@@ -1,0 +1,16 @@
+id: az104-q-0023
+exam: az-104
+lang: de
+scenario: "Ein Skript hat Hunderte von Fotos in einem Blob-Container überschrieben."
+question: "Welche Funktion ermöglicht bei vorheriger Aktivierung die Wiederherstellung des vorherigen Inhalts?"
+options:
+  - { id: a, text: "Blob-Versionierung" }
+  - { id: b, text: "Ebene Archive" }
+  - { id: c, text: "Speicherfirewall" }
+  - { id: d, text: "Azure File Sync" }
+explanation:
+  correct: "Die Blob-Versionierung behält beim Überschreiben von Blobs automatisch frühere Versionen bei."
+  wrong:
+    b: "Eine Preisebene."
+    c: "Netzwerksteuerung."
+    d: "Für Dateifreigaben."

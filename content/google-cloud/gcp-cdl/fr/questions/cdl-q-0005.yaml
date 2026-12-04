@@ -1,0 +1,16 @@
+id: cdl-q-0005
+exam: gcp-cdl
+lang: fr
+scenario: "Une application doit rester disponible même si une zone Google Cloud tombe en panne."
+question: "Quelle est la conception la plus simple qui répond à ce besoin ?"
+options:
+  - { id: a, text: "Exécuter l'application sur une VM plus grosse dans une seule zone" }
+  - { id: b, text: "Stocker les sauvegardes dans la même zone" }
+  - { id: c, text: "Utiliser un seul point de présence en périphérie" }
+  - { id: d, text: "Exécuter des instances dans plusieurs zones de la région, derrière un équilibreur de charge" }
+explanation:
+  correct: "Les zones sont des espaces de déploiement distincts au sein d'une région. Répartir les instances entre les zones permet à l'application de continuer à fonctionner si une zone tombe en panne."
+  wrong:
+    a: "Une seule zone reste un point de défaillance unique."
+    b: "Les sauvegardes situées dans la zone en panne sont aussi indisponibles."
+    c: "Les points de présence en périphérie mettent en cache du contenu ; ils n'exécutent pas l'application."

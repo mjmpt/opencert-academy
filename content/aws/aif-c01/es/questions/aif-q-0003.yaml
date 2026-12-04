@@ -1,0 +1,16 @@
+id: aif-q-0003
+exam: aif-c01
+lang: es
+scenario: "Un modelo obtiene 99% en los datos de entrenamiento, pero solo 70% en datos nuevos."
+question: "¿Cuál es el problema más probable?"
+options:
+  - { id: a, text: "Subajuste (underfitting)" }
+  - { id: b, text: "Deriva de datos (drift) en producción" }
+  - { id: c, text: "Temperatura demasiado baja" }
+  - { id: d, text: "Sobreajuste (overfitting)" }
+explanation:
+  correct: "Una gran diferencia entre el rendimiento en entrenamiento y en datos nuevos significa que el modelo memorizó el ruido de los datos de entrenamiento: sobreajuste."
+  wrong:
+    a: "El subajuste también rinde mal en los datos de entrenamiento."
+    b: "La deriva ocurre con el tiempo, después de la implementación; esta diferencia aparece enseguida."
+    c: "La temperatura se aplica al muestreo generativo."

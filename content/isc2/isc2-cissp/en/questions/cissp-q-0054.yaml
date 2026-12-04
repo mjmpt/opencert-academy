@@ -1,0 +1,31 @@
+id: cissp-q-0054
+exam: isc2-cissp
+exam_version: "Exam outline effective 2024-04-15"
+objective_ids: [cissp-3.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "People follow authorized staff through the data center door without badging."
+question: "Which control best stops this?"
+options:
+  - { id: a, text: "More signs" }
+  - { id: b, text: "CCTV only" }
+  - { id: c, text: "A mantrap (access control vestibule)" }
+  - { id: d, text: "A longer door timer" }
+answer: [c]
+explanation:
+  correct: "Mantraps let one person through at a time after authentication, stopping tailgating."
+  wrong:
+    a: "They deter but do not prevent."
+    b: "Detects but does not prevent."
+    d: "Makes it worse."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/physical_access_control
+    title: "Physical access control (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["physical access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

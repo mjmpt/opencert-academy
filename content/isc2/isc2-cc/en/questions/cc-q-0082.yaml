@@ -1,0 +1,31 @@
+id: cc-q-0082
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A caller who sounds like the CEO asks finance for an urgent secret payment."
+question: "Which control best protects against this?"
+options:
+  - { id: a, text: "Stronger passwords" }
+  - { id: b, text: "A web filter" }
+  - { id: c, text: "A procedure to verify payment requests by calling back on a known number" }
+  - { id: d, text: "Full-disk encryption" }
+answer: [c]
+explanation:
+  correct: "Out-of-band verification defeats vishing and voice clones."
+  wrong:
+    a: "The attack uses a phone."
+    b: "The attack is by voice."
+    d: "Protects data at rest."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

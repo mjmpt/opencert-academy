@@ -1,0 +1,16 @@
+id: saa-q-0058
+exam: saa-c03
+lang: zh-hant
+scenario: "某企業需要在數分鐘內於另一個區域完成復原，並持續執行一個縮小規模的生產環境複本。"
+question: "這是哪一種災難復原策略？"
+options:
+  - { id: a, text: "備份與還原（Backup and restore）" }
+  - { id: b, text: "指示燈（Pilot light）" }
+  - { id: c, text: "暖待命（Warm standby）" }
+  - { id: d, text: "多站點主動/主動（Multi-site active/active）" }
+explanation:
+  correct: "暖待命會持續執行一個較小但具備完整功能的複本，並在容錯移轉時擴展規模。"
+  wrong:
+    a: "復原需要數小時。"
+    b: "僅執行核心資料服務；容錯移轉時需要更多設定作業。"
+    d: "在兩個區域皆維持完整容量。"

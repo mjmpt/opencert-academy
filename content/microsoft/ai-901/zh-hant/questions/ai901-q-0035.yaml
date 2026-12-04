@@ -1,0 +1,16 @@
+id: ai901-q-0035
+exam: ai-901
+lang: zh-hant
+scenario: "客戶收到由 AI 起草、並經員工審閱的信件。"
+question: "哪一種做法有助於透明性？"
+options:
+  - { id: a, text: "移除所有提及 AI 的內容" }
+  - { id: b, text: "告知客戶 AI 曾協助撰寫，並且由人員審閱過該信件" }
+  - { id: c, text: "使用更大的模型" }
+  - { id: d, text: "停用記錄功能" }
+explanation:
+  correct: "揭露使用情況有助於人們了解 AI 是如何被運用的。"
+  wrong:
+    a: "這會隱藏 AI 的使用。"
+    c: "這與此無關。"
+    d: "這會降低問責性。"

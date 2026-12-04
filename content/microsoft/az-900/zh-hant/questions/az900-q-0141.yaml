@@ -1,0 +1,16 @@
+id: az900-q-0141
+exam: az-900
+lang: zh-hant
+scenario: "兩個相同的虛擬機器在不同的 Azure 區域中執行，且成本金額不同。"
+question: "哪一項成本因素說明了此現象？"
+options:
+  - { id: a, text: "地理位置 (區域)" }
+  - { id: b, text: "標籤 (Tags)" }
+  - { id: c, text: "資源鎖定" }
+  - { id: d, text: "管理群組" }
+explanation:
+  correct: "由於當地成本和其他因素，價格會因區域而異。"
+  wrong:
+    b: "標籤不會改變價格。"
+    c: "對成本沒有影響。"
+    d: "僅用於組織架構。"

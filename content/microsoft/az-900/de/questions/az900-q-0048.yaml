@@ -1,0 +1,22 @@
+id: az900-q-0048
+exam: az-900
+lang: de
+scenario: >
+  Die Mitarbeiter eines Ingenieurbüros öffnen Projektordner über ein zugeordnetes Netzlaufwerk auf
+  ihren Windows-PCs. Das Büro möchte seinen Dateiserver außer Betrieb nehmen und dieselbe Laufwerksbuchstaben-Erfahrung
+  beibehalten, ohne einen zu patchenden Server.
+question: >
+  Welcher Azure-Speicherdienst passt am besten?
+options:
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queue Storage" }
+  - { id: c, text: "Azure Table Storage" }
+  - { id: d, text: "Azure Disk Storage" }
+explanation:
+  correct: >
+    Azure Files bietet vollständig verwaltete Dateifreigaben, die Clients über SMB oder NFS einbinden,
+    genau wie eine Freigabe auf einem Dateiserver, einschließlich als zugeordnetes Laufwerk unter Windows.
+  wrong:
+    b: Queue Storage hält Nachrichten zwischen Teilen einer Anwendung, keine Benutzerdateien.
+    c: Table Storage hält NoSQL-Schlüssel- und Attributdaten, keine Dateien und Ordner.
+    d: Verwaltete Datenträger werden an eine einzelne VM angeschlossen. Ein freigegebenes Laufwerk würde dennoch einen Server benötigen.

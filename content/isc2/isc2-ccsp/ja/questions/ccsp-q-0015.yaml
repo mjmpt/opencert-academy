@@ -1,0 +1,16 @@
+id: ccsp-q-0015
+exam: isc2-ccsp
+lang: ja
+scenario: "調査担当者は、エクスポートされたログが収集後に改ざんされていないことを法廷で証明する必要があります。"
+question: "何が必要ですか。"
+options:
+  - { id: a, text: "収集時のハッシュ値と文書化された保管の連鎖（chain of custody）" }
+  - { id: b, text: "コンソールのスクリーンショット" }
+  - { id: c, text: "ログ保持期間の延長のみ" }
+  - { id: d, text: "重複データの削除" }
+explanation:
+  correct: "ハッシュ値は完全性を証明し、保管の連鎖（chain of custody）の記録はすべての取り扱い手順を示します。"
+  wrong:
+    b: "証拠能力が弱く不完全です。"
+    c: "完全性を証明しません。"
+    d: "証拠を変更してしまいます。"

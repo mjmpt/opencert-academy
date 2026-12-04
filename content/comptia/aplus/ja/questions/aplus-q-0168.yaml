@@ -1,0 +1,16 @@
+id: aplus-q-0168
+exam: aplus
+lang: ja
+scenario: "Windowsユーザーが個人用フォルダーのコピーを外付けドライブへ自動的に保存したいと考えています。"
+question: "どの標準機能が適していますか。"
+options:
+  - { id: a, text: "Time Machine" }
+  - { id: b, text: "ファイル履歴 (File History)" }
+  - { id: c, text: "BitLocker" }
+  - { id: d, text: "ディスク クリーンアップ" }
+explanation:
+  correct: "ファイル履歴 (File History) はユーザーフォルダーを別のドライブへバックアップします。"
+  wrong:
+    a: "macOSの機能です。"
+    c: "暗号化機能です。"
+    d: "空き容量を増やす機能です。"

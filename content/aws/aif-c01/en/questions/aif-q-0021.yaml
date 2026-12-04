@@ -1,0 +1,31 @@
+id: aif-q-0021
+exam: aif-c01
+exam_version: "exam guide revision 1.2 (2026-10-29)"
+objective_ids: [aif-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company wants cheaper and faster inference for one narrow task. It is happy with the quality of a large model but not its cost."
+question: "Which customization approach targets this?"
+options:
+  - { id: a, text: "Pre-training from scratch" }
+  - { id: b, text: "Raising Provisioned Throughput" }
+  - { id: c, text: "Few-shot prompting with longer prompts" }
+  - { id: d, text: "Model distillation" }
+answer: [d]
+explanation:
+  correct: "Distillation trains a smaller student model on a larger teacher's outputs, keeping task quality with cheaper, faster inference."
+  wrong:
+    a: "Highest cost, not aimed at this need."
+    b: "That adds capacity, not a cheaper model."
+    c: "Longer prompts raise cost."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+    title: "Model distillation (Amazon Bedrock)"
+    checked: 2026-11-22
+    expect: ["distillation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: saa-q-0040
+exam: saa-c03
+lang: zh-hans
+scenario: "一个夜间批处理作业可以随时停止并从检查点重新启动。该公司希望获得最低的计算成本。"
+question: "哪种购买选项符合要求？"
+options:
+  - { id: a, text: "按需实例" }
+  - { id: b, text: "专用宿主机" }
+  - { id: c, text: "竞价型实例 (Spot Instances)" }
+  - { id: d, text: "按峰值容量购买三年期预留实例" }
+explanation:
+  correct: "Spot Instances 为可中断、灵活的工作负载提供大幅折扣；检查点机制可以应对中断。"
+  wrong:
+    a: "没有折扣。"
+    b: "成本最高，适用于许可证合规需求。"
+    d: "为仅在夜间运行的作业做出长期承诺会浪费资金。"

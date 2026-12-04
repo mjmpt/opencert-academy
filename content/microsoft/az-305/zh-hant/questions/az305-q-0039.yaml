@@ -1,0 +1,16 @@
+id: az305-q-0039
+exam: az-305
+lang: zh-hant
+scenario: "PostgreSQL 彈性伺服器在其可用性區域故障時，必須自動持續運作，且不能遺失資料。"
+question: "哪一個選項符合需求？"
+options:
+  - { id: a, text: "同一區域中的唯讀複本" }
+  - { id: b, text: "僅有異地冗餘備份" }
+  - { id: c, text: "可突發效能層級" }
+  - { id: d, text: "區域備援高可用性" }
+explanation:
+  correct: "區域備援 HA 會在另一個區域保留同步待命複本，並自動容錯移轉。"
+  wrong:
+    a: "非同步複寫，且位於同一區域。"
+    b: "還原速度慢。"
+    c: "這是效能層級，不是高可用性。"

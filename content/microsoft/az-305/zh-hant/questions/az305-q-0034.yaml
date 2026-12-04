@@ -1,0 +1,16 @@
+id: az305-q-0034
+exam: az-305
+lang: zh-hant
+scenario: "稽核要求 Azure SQL Database 的備份必須保留 10 年。"
+question: "您應該建議什麼方案？"
+options:
+  - { id: a, text: "保留期間為 10 年的時間點還原" }
+  - { id: b, text: "長期保留（LTR）原則" }
+  - { id: c, text: "異地複寫" }
+  - { id: d, text: "每週手動匯出一次 BACPAC" }
+explanation:
+  correct: "LTR 最多可保留十年的每週、每月或每年備份。"
+  wrong:
+    a: "PITR 的保留期間僅限於較短的時間視窗。"
+    c: "複寫不是備份保留。"
+    d: "這需要手動操作，而且容易出錯。"

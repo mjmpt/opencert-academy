@@ -1,0 +1,16 @@
+id: sc200-q-0002
+exam: sc-200
+lang: fr
+scenario: "Une application métier déclenche chaque jour une alerte connue comme bénigne sur 300 appareils, et les analystes perdent du temps à la fermer."
+question: "Quelle est la meilleure façon de réduire ce bruit sans perdre les autres alertes ?"
+options:
+  - { id: a, text: "Désactiver Microsoft Defender for Endpoint sur ces appareils" }
+  - { id: b, text: "Supprimer les incidents chaque matin" }
+  - { id: c, text: "Créer une règle de réglage (suppression) des alertes limitée à cette alerte et au fichier ou au chemin de l'application" }
+  - { id: d, text: "Abaisser la gravité de toutes les alertes" }
+explanation:
+  correct: "Les règles de réglage des alertes masquent ou résolvent les alertes correspondantes selon des conditions précises, et laissent intactes les autres détections."
+  wrong:
+    a: "Cela supprime la protection."
+    b: "Le bruit continue de revenir."
+    d: "Cela masque aussi les vraies menaces."

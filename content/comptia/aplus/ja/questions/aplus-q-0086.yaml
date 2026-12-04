@@ -1,0 +1,16 @@
+id: aplus-q-0086
+exam: aplus
+lang: ja
+scenario: "IT部門が修理のためにRemote Desktopを使用してWindows 11 HomeのPCへ接続する必要があります。"
+question: "なぜ接続に失敗するのですか。"
+options:
+  - { id: a, text: "HomeエディションはRemote Desktopセッションのホストになれないため" }
+  - { id: b, text: "HomeエディションではRDPクライアントを実行できないため" }
+  - { id: c, text: "RDPにはLinuxが必要なため" }
+  - { id: d, text: "PCに静的パブリックIPが必要なため" }
+explanation:
+  correct: "着信のRDP接続を受け付けられるのはPro以上のエディションのみです。"
+  wrong:
+    b: "クライアントとして外部へ接続することは可能です。"
+    c: "事実ではありません。"
+    d: "原因ではありません。"

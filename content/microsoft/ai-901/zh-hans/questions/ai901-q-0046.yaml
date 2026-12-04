@@ -1,0 +1,16 @@
+id: ai901-q-0046
+exam: ai-901
+lang: zh-hans
+scenario: "一个商店聊天机器人会回答有关竞争对手的问题，还会编造保修条款。"
+question: "哪种系统消息修改最有帮助？"
+options:
+  - { id: a, text: "“你是一个乐于助人的助手。”" }
+  - { id: b, text: "删除系统消息" }
+  - { id: c, text: "将范围限定在本店，提供保修事实，并说明缺少信息时应如何回复" }
+  - { id: d, text: "增大 max tokens" }
+explanation:
+  correct: "包含范围、事实和后备规则的具体系统消息可以减少错误。"
+  wrong:
+    a: "过于笼统。"
+    b: "控制更少。"
+    d: "回答更长，问题依旧。"

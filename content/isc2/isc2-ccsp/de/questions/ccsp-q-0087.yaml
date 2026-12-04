@@ -1,0 +1,16 @@
+id: ccsp-q-0087
+exam: isc2-ccsp
+lang: de
+scenario: "Eine lernende Person fragt, welchen Hypervisor-Typ große Cloud-Provider direkt auf Server-Hardware betreiben."
+question: "Was ist die Antwort?"
+options:
+  - { id: a, text: "Typ 1, Bare-Metal-Hypervisoren" }
+  - { id: b, text: "Typ 2, gehostete Hypervisoren" }
+  - { id: c, text: "Nur Emulatoren" }
+  - { id: d, text: "Container-Runtimes" }
+explanation:
+  correct: "Typ-1-Hypervisoren laufen direkt auf der Hardware, mit kleinerer Angriffsfläche und besserer Leistung als gehostete Hypervisoren."
+  wrong:
+    b: "Diese laufen auf einem Host-Betriebssystem."
+    c: "Zu langsam für den Produktivbetrieb."
+    d: "Container sind keine Hypervisoren."

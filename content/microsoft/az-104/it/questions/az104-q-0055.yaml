@@ -1,0 +1,16 @@
+id: az104-q-0055
+exam: az-104
+lang: it
+scenario: "Una tabella di route su una subnet contiene una route definita dall'utente 0.0.0.0/0 verso un firewall. Una VM nella subnet raggiunge comunque direttamente un'altra VM nella stessa VNet."
+question: "Perché?"
+options:
+  - { id: a, text: "Le route definite dall'utente non si applicano mai alle VM" }
+  - { id: b, text: "Il firewall è inattivo" }
+  - { id: c, text: "La route di sistema per lo spazio di indirizzi della VNet è più specifica di 0.0.0.0/0" }
+  - { id: d, text: "Il peering sostituisce le route" }
+explanation:
+  correct: "Azure utilizza la corrispondenza con il prefisso più lungo; la route della VNet prevale per il traffico locale."
+  wrong:
+    a: "Si applicano."
+    b: "Il traffico non prova nemmeno a passare dal firewall."
+    d: "Non è coinvolto alcun peering."

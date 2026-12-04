@@ -1,0 +1,17 @@
+id: clf-q-0022
+exam: clf-c02
+lang: ar
+scenario: "يريد فريق الأمان خدمة تحلل أحداث CloudTrail وسجلات تدفق VPC وسجلات DNS وتصدر تنبيها عندما يتواصل أحد المثيلات مع عنوان IP ضار معروف."
+question: "أي خدمة يجب تفعيلها؟"
+options:
+  - { id: a, text: "AWS Config" }
+  - { id: b, text: "Amazon GuardDuty" }
+  - { id: c, text: "AWS Artifact" }
+  - { id: d, text: "AWS Firewall Manager" }
+answer: [b]
+explanation:
+  correct: "GuardDuty هي خدمة لاكتشاف التهديدات تحلل مصادر السجلات هذه وترفع نتائج أمنية عند رصد نشاط مشبوه."
+  wrong:
+    a: "تتبع Config تغييرات التهيئة والامتثال للقواعد."
+    c: "توفر Artifact مستندات الامتثال."
+    d: "تدير Firewall Manager قواعد جدران الحماية عبر الحسابات، لكنها لا تحلل السجلات لاكتشاف التهديدات."

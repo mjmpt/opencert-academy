@@ -1,0 +1,16 @@
+id: saa-q-0038
+exam: saa-c03
+lang: es
+scenario: "Los archivos de registro se leen a menudo durante 30 días, rara vez el año siguiente y luego deben conservarse siete años más, casi sin leerse, con una recuperación en 48 horas aceptable."
+question: "¿Cuál es el enfoque más rentable?"
+options:
+  - { id: a, text: "Reglas de ciclo de vida: Standard, luego Standard-IA a los 30 días, luego Glacier Deep Archive al año, vencer a los ocho años" }
+  - { id: b, text: "Mantener todo en S3 Standard" }
+  - { id: c, text: "Guardar todo en Glacier Deep Archive desde el primer día" }
+  - { id: d, text: "Usar volúmenes EBS para los archivos" }
+explanation:
+  correct: "Las transiciones de ciclo de vida mueven los datos a clases más baratas a medida que baja el acceso; Deep Archive es la clase de menor costo cuando se aceptan horas de recuperación."
+  wrong:
+    b: "El mayor costo de almacenamiento para datos fríos."
+    c: "Las lecturas frecuentes del primer mes serían lentas y caras."
+    d: "Mucho más caro que las clases de archivo de S3."

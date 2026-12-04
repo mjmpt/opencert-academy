@@ -1,0 +1,16 @@
+id: saa-q-0003
+exam: saa-c03
+lang: fr
+scenario: "Le compte AWS d'une entreprise partenaire a besoin d'un accès en lecture à un compartiment S3 dans votre compte."
+question: "Quelle est l'approche recommandée?"
+options:
+  - { id: a, text: "Créer dans votre compte un rôle que le compte partenaire peut assumer, avec un ID externe et des permissions de moindre privilège" }
+  - { id: b, text: "Créer un utilisateur IAM et envoyer les clés d'accès par e-mail au partenaire" }
+  - { id: c, text: "Rendre le compartiment public pendant une semaine" }
+  - { id: d, text: "Ajouter les utilisateurs du partenaire à vos groupes IAM" }
+explanation:
+  correct: "L'accès inter-comptes utilise un rôle doté d'une politique d'approbation pour l'autre compte; un ID externe protège contre le problème du député confus pour les tiers."
+  wrong:
+    b: "Les clés partagées à longue durée de vie sont risquées et difficiles à renouveler par rotation."
+    c: "Expose les données à tout le monde."
+    d: "Les utilisateurs d'un autre compte ne peuvent pas être ajoutés à vos groupes."

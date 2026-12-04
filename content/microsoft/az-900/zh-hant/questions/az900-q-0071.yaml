@@ -1,0 +1,16 @@
+id: az900-q-0071
+exam: az-900
+lang: zh-hant
+scenario: "CFO 希望停止每五年購買一次伺服器，並將支出轉移到每月營運成本中。"
+question: "雲端以使用量為基礎的模型主要使用哪一種費用類型？"
+options:
+  - { id: a, text: "資本支出 (CapEx)" }
+  - { id: b, text: "自有硬體的折舊" }
+  - { id: c, text: "營運支出 (OpEx)" }
+  - { id: d, text: "遞延維護" }
+explanation:
+  correct: "以使用量為基礎的雲端服務屬於營運支出，隨用隨付。"
+  wrong:
+    a: "對實體資產的預先支出。"
+    b: "適用於已購買的資產。"
+    d: "這不是費用模型。"

@@ -1,0 +1,16 @@
+id: ai901-q-0045
+exam: ai-901
+lang: ko
+scenario: "보험사는 업로드된 PDF에서 청구서 합계, 보험금 청구 번호, 날짜를 가져와 시스템에 넣기를 원합니다."
+question: "이것은 어떤 워크로드입니까?"
+options:
+  - { id: a, text: "정보 추출" }
+  - { id: b, text: "이미지 생성" }
+  - { id: c, text: "음성 합성" }
+  - { id: d, text: "에이전트형 AI만" }
+explanation:
+  correct: "추출은 비정형 문서를 구조화된 필드로 바꿉니다."
+  wrong:
+    b: "이미지를 만듭니다."
+    c: "오디오를 생성합니다."
+    d: "추출에는 필요하지 않습니다."

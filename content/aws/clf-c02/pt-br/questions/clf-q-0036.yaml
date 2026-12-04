@@ -1,0 +1,21 @@
+id: clf-q-0036
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Servidores de aplicação numa sub-rede privada precisam baixar atualizações do sistema
+  operacional da internet, mas não podem aceitar conexões vindas dela.
+question: >
+  O que deve ser adicionado à VPC?
+options:
+  - { id: a, text: "Um NAT gateway numa sub-rede pública, com rota a partir da sub-rede privada" }
+  - { id: b, text: "Endereços IP públicos nos servidores de aplicação" }
+  - { id: c, text: "Uma conexão AWS Direct Connect" }
+  - { id: d, text: "Uma conexão de VPC peering" }
+explanation:
+  correct: >
+    Um NAT gateway permite que instâncias em sub-redes privadas abram conexões de saída e
+    continuem inacessíveis a partir da internet.
+  wrong:
+    b: "IPs públicos deixariam os servidores acessíveis pela internet."
+    c: "O Direct Connect liga a sua própria rede, não a internet."
+    d: "Peering conecta duas VPCs, não uma VPC à internet."

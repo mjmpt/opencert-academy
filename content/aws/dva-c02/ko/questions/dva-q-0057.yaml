@@ -1,0 +1,16 @@
+id: dva-q-0057
+exam: dva-c02
+lang: ko
+scenario: "팀은 트래픽 전환 중에 오류율이 증가할 경우 새 Lambda 버전 배포가 자동으로 이전(rollback)되기를 원합니다."
+question: "이를 위해 팀은 무엇을 구성해야 합니까?"
+options:
+  - { id: a, text: "더 긴 카나리아 간격만 설정" }
+  - { id: b, text: "SAM DeploymentPreference 또는 CodeDeploy 배포 그룹의 CloudWatch 경보" }
+  - { id: c, text: "배달 못한 편지 큐(DLQ)" }
+  - { id: d, text: "예약 동시성" }
+explanation:
+  correct: "CodeDeploy는 배포 중에 나열된 경보를 모니터링하다가 하나가 ALARM 상태로 들어가면 이전합니다."
+  wrong:
+    a: "시간은 더 주지만 자동 결정 기능은 없습니다."
+    c: "실패한 비동기 이벤트를 캡처하며 배포를 이전하지 않습니다."
+    d: "이전과는 무관합니다."

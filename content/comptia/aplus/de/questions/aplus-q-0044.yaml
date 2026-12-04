@@ -1,0 +1,16 @@
+id: aplus-q-0044
+exam: aplus
+lang: de
+scenario: "Eine NVMe-SSD wird in einem M.2-Steckplatz installiert, aber nicht erkannt. Das Mainboard-Handbuch besagt, dass dieser Steckplatz nur SATA unterstützt."
+options:
+  - { id: a, text: "Das Laufwerk muss zuerst formatiert werden" }
+  - { id: b, text: "Die SSD ist zu schnell" }
+  - { id: c, text: "Das Gehäuse ist zu klein" }
+  - { id: d, text: "Der Steckplatz unterstützt das NVMe-Protokoll nicht" }
+question: "Was ist das Problem?"
+explanation:
+  correct: "M.2 ist ein Formfaktor; Steckplätze können SATA, NVMe oder beides unterstützen."
+  wrong:
+    a: "Sie würde trotzdem erkannt werden."
+    b: "So funktioniert das nicht."
+    c: "Unerheblich."

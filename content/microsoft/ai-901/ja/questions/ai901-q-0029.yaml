@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: ja
+scenario: "ある企業は、顧客からの留守番電話の各メッセージを、文字起こし、短い要約、発信者の主な要望に変換したいと考えています。"
+question: "適切な方法はどれですか。"
+options:
+  - { id: a, text: "Azure Vision の画像分析" }
+  - { id: b, text: "文字起こし、要約、意図のフィールドを返す音声アナライザーを使った Content Understanding" }
+  - { id: c, text: "画像生成モデル" }
+  - { id: d, text: "音声ファイルに直接キー フレーズ抽出を実行する" }
+explanation:
+  correct: "Content Understanding は音声を分析し、文字起こしと、定義した構造化フィールドを返せます。"
+  wrong:
+    a: "画像用です。"
+    c: "画像を作成します。"
+    d: "キー フレーズ抽出にはテキストの入力が必要です。"

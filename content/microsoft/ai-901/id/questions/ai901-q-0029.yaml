@@ -1,0 +1,16 @@
+id: ai901-q-0029
+exam: ai-901
+lang: id
+scenario: "Sebuah perusahaan ingin setiap pesan suara pelanggan diubah menjadi transkrip, ringkasan singkat, dan permintaan utama penelepon."
+question: "Pendekatan mana yang sesuai?"
+options:
+  - { id: a, text: "Analisis gambar Azure Vision" }
+  - { id: b, text: "Content Understanding dengan analyzer audio yang menghasilkan kolom transkrip, ringkasan, dan intent" }
+  - { id: c, text: "Model pembuat gambar" }
+  - { id: d, text: "Ekstraksi frasa kunci langsung pada file audio" }
+explanation:
+  correct: "Content Understanding dapat menganalisis audio serta mengembalikan transkrip dan kolom terstruktur yang Anda tentukan."
+  wrong:
+    a: "Untuk gambar."
+    c: "Membuat gambar."
+    d: "Ekstraksi frasa kunci memerlukan input teks."

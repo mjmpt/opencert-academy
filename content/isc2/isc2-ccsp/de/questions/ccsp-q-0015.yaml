@@ -1,0 +1,16 @@
+id: ccsp-q-0015
+exam: isc2-ccsp
+lang: de
+scenario: "Ermittler müssen vor Gericht nachweisen, dass Protokollexporte nach der Sicherung nicht verändert wurden."
+question: "Was ist erforderlich?"
+options:
+  - { id: a, text: "Hashes bei der Sicherung und eine dokumentierte Beweismittelkette (Chain of Custody)" }
+  - { id: b, text: "Screenshots der Konsole" }
+  - { id: c, text: "Nur eine längere Protokollaufbewahrung" }
+  - { id: d, text: "Löschen von Duplikaten" }
+explanation:
+  correct: "Hashes belegen die Integrität und Aufzeichnungen zur Chain of Custody dokumentieren jeden Bearbeitungsschritt."
+  wrong:
+    b: "Schwach und unvollständig."
+    c: "Belegt keine Integrität."
+    d: "Verändert Beweismittel."

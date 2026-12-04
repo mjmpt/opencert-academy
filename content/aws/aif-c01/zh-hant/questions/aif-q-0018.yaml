@@ -1,0 +1,16 @@
+id: aif-q-0018
+exam: aif-c01
+lang: zh-hant
+scenario: "內部程序每個月都會變動。員工需要一個助理，能根據目前的版本回答，並標示引用來源。"
+question: "哪一種做法最適合？"
+options:
+  - { id: a, text: "搭配知識庫的檢索增強生成（RAG）" }
+  - { id: b, text: "每個月微調模型" }
+  - { id: c, text: "預訓練一個新模型" }
+  - { id: d, text: "提高溫度" }
+explanation:
+  correct: "RAG 會在提問時檢索目前的文件，因此答案能保持最新，並可以引用來源。Amazon Bedrock Knowledge Bases 可以管理這項功能。"
+  wrong:
+    b: "微調的成本高，而且不擅長讓事實保持最新。"
+    c: "對於這項需求來說，成本過高。"
+    d: "這會增加隨機性，而不是提高資訊的時效性。"

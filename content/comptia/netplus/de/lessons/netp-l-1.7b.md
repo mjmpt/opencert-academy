@@ -1,0 +1,147 @@
+---
+id: netp-l-1.7b
+exam: netplus
+lang: de
+title: "IPv4 in der Praxis: NAT, Subnetzplanung und IPv6-Adressierung"
+summary: "Praktische Adressplanung mit NAT und Routenzusammenfassung sowie IPv6-Adresstypen, Notation und Autokonfiguration für die Prüfung."
+---
+
+## Szenario
+
+Das Unternehmen aus der vorherigen Lektion wurde darüber informiert, dass sein ISP nun IPv6 anbietet und ein Partner ausschließlich über IPv6 kommunizieren wird. Die Netzwerktechnik muss zusätzlich zum bestehenden IPv4-Design einen IPv6-Plan erstellen, erklären, warum die IPv4-Hosts mit privaten Adressen weiterhin das Internet erreichen, und festlegen, wie Hosts ihre IPv6-Adressen erhalten. Dabei fragt eine Kollegin, warum zwei Zweigstellen nicht direkt verbunden werden können: Beide nutzen `192.168.1.0/24`.
+
+## Was Sie wissen müssen
+
+### NAT und PAT
+
+Network Address Translation (RFC 3022) schreibt Adressen in Paket-Headern um, wenn sie ein Grenzgerät passieren, sodass private Hosts eine kleinere Anzahl öffentlicher Adressen nutzen können.
+
+| Typ | Zuordnung | Verwendung |
+|---|---|---|
+| Statisches NAT | Eine private zu einer öffentlichen Adresse, dauerhaft | Bereitstellung eines internen Servers |
+| Dynamisches NAT | Private Adressen zu einem Pool öffentlicher Adressen | Heute selten |
+| PAT (NAT Overload) | Viele private zu einer öffentlichen Adresse, getrennt durch Port | Nahezu alle Heim- und Büro-Internetzugänge |
+| Portweiterleitung | Öffentlicher Port zu einem internen Host und Port | Veröffentlichung eines Dienstes hinter PAT |
+
+Eine PAT-Übersetzungstabelle kann wie folgt aussehen:
+
+```
+Router# show ip nat translations
+Pro  Inside global         Inside local          Outside global
+tcp  203.0.113.5:40001     192.168.10.37:51514   93.184.216.34:443
+tcp  203.0.113.5:40002     192.168.10.40:49722   93.184.216.34:443
+```
+
+Beide internen Hosts erscheinen als `203.0.113.5`, jedoch mit unterschiedlichen Quellports. NAT unterbricht echte Ende-zu-Ende-Adressierung und verkompliziert Protokolle, die Adressen in Nutzdaten einbetten, verbirgt aber zugleich die interne Struktur. Für sich allein ist es keine Sicherheitskontrolle.
+
+### Planung und Routenzusammenfassung
+
+- Überlappende private Bereiche zwischen Standorten oder fusionierten Unternehmen erfordern eine Umnummerierung oder NAT dazwischen. Wählen Sie von Beginn an unterschiedliche Teile des RFC-1918-Adressraums für jeden Standort, zum Beispiel `10.1.0.0/16` für Standort 1 und `10.2.0.0/16` für Standort 2.
+- **Routenzusammenfassung** (Supernetting) stellt mehrere zusammenhängende Subnetze durch ein einziges Präfix dar. Die vier Netze `192.168.4.0/24` bis `192.168.7.0/24` lassen sich zu `192.168.4.0/22` zusammenfassen, da die ersten 22 Bits übereinstimmen. Zusammenfassungen verkleinern Routing-Tabellen und verbergen Instabilitäten.
+- Ein **/31** ist auf Punkt-zu-Punkt-Verbindungen zulässig (RFC 3021), und ein **/32** identifiziert einen einzelnen Host wie ein Loopback-Interface.
+- **Dokumentationsbereiche** für Beispiele sind `192.0.2.0/24`, `198.51.100.0/24` und `203.0.113.0/24`.
+
+### IPv6-Grundlagen
+
+IPv6 verwendet 128-Bit-Adressen, geschrieben als acht Gruppen zu je vier Hexadezimalziffern, zum Beispiel `2001:0db8:0000:0000:0000:ff00:0042:8329`. Zwei Kürzungsregeln gelten:
+
+1. Führende Nullen innerhalb einer Gruppe dürfen entfallen: `2001:db8:0:0:0:ff00:42:8329`.
+2. Eine einzige Folge aufeinanderfolgender Null-Gruppen darf durch `::` ersetzt werden, und zwar nur einmal: `2001:db8::ff00:42:8329`.
+
+Eine IPv6-Präfixlänge funktioniert wie CIDR, zum Beispiel `2001:db8:1::/48`. Ein normales LAN-Subnetz ist ein `/64`: 64 Bits Netzpräfix und 64 Bits Interface Identifier. Es gibt keinen Broadcast und keine Notwendigkeit, innerhalb eines Subnetzes Adressen zu sparen.
+
+### IPv6-Adresstypen
+
+| Typ | Präfix | Zweck |
+|---|---|---|
+| Global Unicast | `2000::/3` | Im Internet routbar |
+| Unique Local (ULA) | `fc00::/7` (genutzt als `fd00::/8`) | Privat, ähnlich wie RFC 1918 |
+| Link-Local | `fe80::/10` | Nur auf einem Link gültig, immer vorhanden, genutzt für Neighbor Discovery und Next Hops von Routing-Protokollen |
+| Loopback | `::1/128` | Der lokale Host |
+| Unspecified | `::/128` | Noch keine Adresse |
+| Multicast | `ff00::/8` | Eins-zu-viele, zum Beispiel `ff02::1` alle Knoten |
+| Anycast | Aus Unicast-Raum zugewiesen | Nächstgelegenes von mehreren Zielen |
+
+Das Dokumentationspräfix lautet `2001:db8::/32`.
+
+### Wie Hosts IPv6-Adressen erhalten
+
+- **SLAAC** (Stateless Address Autoconfiguration, RFC 4862): Ein Router sendet ein Router Advertisement mit einem Präfix, und der Host bildet seinen eigenen Interface Identifier, entweder aus der MAC-Adresse (EUI-64) oder zufällig für den Datenschutz.
+- **DHCPv6 Stateful**: Ein Server weist Adressen und Optionen zu.
+- **DHCPv6 Stateless**: SLAAC für die Adresse, DHCPv6 für Optionen wie DNS.
+- **Statische** Konfiguration für Server und Router.
+
+Neighbor Discovery (über ICMPv6) ersetzt ARP: Eine Neighbor Solicitation fragt "Wer hat diese Adresse?", und ein Neighbor Advertisement antwortet.
+
+### Koexistenzmechanismen
+
+| Mechanismus | Prinzip |
+|---|---|
+| Dual Stack | Hosts betreiben IPv4 und IPv6 gleichzeitig |
+| Tunneling | IPv6-Pakete werden für einen reinen IPv4-Pfad in IPv4 gekapselt |
+| NAT64 / DNS64 | Reine IPv6-Clients erreichen reine IPv4-Server |
+
+## So funktioniert es in der Praxis
+
+**Lösung der Überschneidung.** Beide Zweigstellen nutzen `192.168.1.0/24`. Die dauerhafte Lösung besteht darin, eine Zweigstelle auf `192.168.2.0/24` umzunummerieren. Wenn eine Umnummerierung nicht möglich ist, kann die Zentrale NAT zwischen beiden ausführen, sodass Zweigstelle B für Zweigstelle A als `10.99.2.0/24` erscheint. Die Technik entscheidet sich für die Umnummerierung und plant ein Wartungsfenster.
+
+**Anzeige von IPv6 auf einem Client.** Nachdem der ISP `2001:db8:a100::/48` delegiert hat, weist die Technik `2001:db8:a100:10::/64` dem Mitarbeiter-VLAN zu. Ein Host in diesem VLAN zeigt:
+
+```
+C:\> ipconfig
+Ethernet adapter Ethernet:
+   IPv6 Address. . . . . . . . . . . : 2001:db8:a100:10:5c3f:1b2a:9e44:7d10
+   Temporary IPv6 Address. . . . . . : 2001:db8:a100:10:a1b2:c3d4:e5f6:0718
+   Link-local IPv6 Address . . . . . : fe80::5c3f:1b2a:9e44:7d10%7
+   Default Gateway . . . . . . . . . : fe80::1%7
+```
+
+Beobachtungen: Die globale Adresse teilt dasselbe `/64`-Präfix. Die temporäre Adresse ist eine Privacy-Adresse, die wechselt und für ausgehende Verbindungen verwendet wird. Die Link-Local-Adresse beginnt mit `fe80`, und die Zone `%7` identifiziert die Schnittstelle. Das Standard-Gateway ist eine Link-Local-Adresse, was normal ist.
+
+Unter Linux:
+
+```
+$ ip -6 addr show dev eth0
+inet6 2001:db8:a100:10:5c3f:1b2a:9e44:7d10/64 scope global dynamic mngtmpaddr
+inet6 fe80::5c3f:1b2a:9e44:7d10/64 scope link
+$ ping -6 -c 2 2001:db8:a100:10::1
+```
+
+**Prüfung der Zusammenfassung.** Die Subnetze `10.1.0.0/24`, `10.1.1.0/24`, `10.1.2.0/24` und `10.1.3.0/24` ergeben zusammengefasst `10.1.0.0/22`, weil 4 Subnetze zu je 256 Adressen 1024 Adressen bilden und 1024 genau 10 Host-Bits entsprechen, sodass 32 minus 10 gleich /22 ist. Der Zweigstellen-Router kündigt eine Route statt vier an.
+
+### IPv4 und IPv6 im Vergleich
+
+| Merkmal | IPv4 | IPv6 |
+|---|---|---|
+| Adresslänge | 32 Bits | 128 Bits |
+| Notation | Dezimal mit Punkten | Hexadezimal, durch Doppelpunkte getrennt |
+| Broadcast | Ja | Nein, stattdessen Multicast |
+| Auflösung | ARP | Neighbor Discovery |
+| Konfiguration | DHCP, statisch | SLAAC, DHCPv6, statisch |
+| Header | Variabel, mit Prüfsumme | Fest 40 Bytes, ohne Prüfsumme |
+| Bedarf an NAT | Hoch | Nicht erforderlich |
+
+## Häufige Fehler
+
+- **`::` zweimal verwenden.** Es darf in einer Adresse nur einmal vorkommen.
+- **Ein anderes Präfix als /64 im LAN nutzen.** SLAAC erfordert /64.
+- **NAT für eine Firewall halten.** Setzen Sie auch bei IPv6 eine Stateful Firewall ein, da Hosts globale Adressen erhalten.
+- **Vergessen, dass Link-Local-Adressen eine Zone benötigen.** Geben Sie auf einem Host mit mehreren Schnittstellen das Interface an (`%7`, `%eth0`).
+- **IPv6 deaktivieren, um ein Problem zu "beheben".** Dies kann Funktionen beschädigen und verdeckt die eigentliche Ursache. Beheben Sie den Fehler gezielt.
+- **Überlappende Zweigstellen-Bereiche.** Führen Sie ein IP-Adressmanagement-Register (IPAM) über jedes zugewiesene Präfix.
+
+## Prüfungsschwerpunkt
+
+- Identifizieren eines IPv6-Adresstyps anhand seines Präfixes.
+- Korrektes Kürzen und Ausschreiben einer IPv6-Adresse.
+- Erklären von SLAAC, DHCPv6 und der Rolle von Router Advertisements.
+- Unterscheiden von statischem NAT, dynamischem NAT und PAT.
+- Zusammenfassen zusammenhängender Subnetze sowie Erkennen von Dual Stack, Tunneling und NAT64.
+
+## Zusammenfassung
+
+- PAT lässt viele private Hosts eine öffentliche Adresse über unterschiedliche Quellports gemeinsam nutzen.
+- Das Zusammenfassen angrenzender Subnetze verkleinert Routing-Tabellen.
+- IPv6 hat 128-Bit-Adressen, keinen Broadcast und nutzt /64 als Standard-Subnetz.
+- Link-Local, Unique Local und Global Unicast sind die zentralen Adresstypen.
+- Hosts konfigurieren sich per SLAAC oder DHCPv6, und Neighbor Discovery ersetzt ARP.

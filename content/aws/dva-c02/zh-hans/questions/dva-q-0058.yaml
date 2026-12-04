@@ -1,0 +1,16 @@
+id: dva-q-0058
+exam: dva-c02
+lang: zh-hans
+scenario: "一个 REST API 团队希望让 prod 阶段 5% 的流量使用新的 API 部署，并在全面发布前对比其指标。"
+question: "哪项功能适合此场景？"
+options:
+  - { id: a, text: "创建名为 prod2 的第二个阶段" }
+  - { id: b, text: "限流设置" }
+  - { id: c, text: "在 prod 阶段上使用金丝雀发布" }
+  - { id: d, text: "请求验证" }
+explanation:
+  correct: "阶段金丝雀会将该阶段一定比例的流量发送到新部署并生成独立指标，随后您可以将其提升为正式部署或删除。"
+  wrong:
+    a: "客户端将需要使用新的 URL。"
+    b: "用于限制流量，而不是分流流量。"
+    d: "用于验证输入。"

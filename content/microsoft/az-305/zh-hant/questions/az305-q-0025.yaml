@@ -1,0 +1,16 @@
+id: az305-q-0025
+exam: az-305
+lang: zh-hant
+scenario: "Blob 儲存體中的財務紀錄在七年內不得被修改或刪除，即使是管理員也不行。"
+question: "您應該建議什麼方案？"
+options:
+  - { id: a, text: "具有鎖定以時間為基礎保留原則的不可變儲存體" }
+  - { id: b, text: "保留 7 天的軟刪除" }
+  - { id: c, text: "資源鎖定" }
+  - { id: d, text: "為所有人指派 RBAC Reader 角色" }
+explanation:
+  correct: "鎖定的以時間為基礎保留原則，會讓 Blob 在保留期間內符合一次寫入、多次讀取的要求。"
+  wrong:
+    b: "保留期間很短，而且管理員仍然可以刪除。"
+    c: "資源鎖定保護的是帳戶資源，而不是 Blob 內容。"
+    d: "管理員仍然可以變更資料。"

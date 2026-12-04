@@ -1,0 +1,31 @@
+id: ace-q-0041
+exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A GitHub Actions pipeline deploys to Google Cloud using a downloaded service account key stored as a secret."
+question: "What is the recommended keyless alternative?"
+options:
+  - { id: a, text: "Store the key in a private repository" }
+  - { id: b, text: "Use a user account's password" }
+  - { id: c, text: "Rotate the key monthly" }
+  - { id: d, text: "Workload Identity Federation with the GitHub OIDC provider" }
+answer: [d]
+explanation:
+  correct: "Workload Identity Federation lets external workloads exchange their own tokens for short-lived Google Cloud credentials."
+  wrong:
+    a: "Still a long-lived key."
+    b: "People's credentials should not run pipelines."
+    c: "Reduces but does not remove the risk."
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation (Google Cloud IAM)"
+    checked: 2026-11-22
+    expect: ["workload identity federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

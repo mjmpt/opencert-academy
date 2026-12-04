@@ -1,0 +1,31 @@
+id: ai901-q-0006
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-1.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app must answer questions about photos customers upload."
+question: "Which type of model should be deployed?"
+options:
+  - { id: a, text: "An embedding model" }
+  - { id: b, text: "A text-only small language model" }
+  - { id: c, text: "A multimodal, vision-capable model" }
+  - { id: d, text: "A text-to-speech model" }
+answer: [c]
+explanation:
+  correct: "Multimodal models accept images in prompts and can answer questions about them."
+  wrong:
+    a: "Embeddings represent meaning for search, not image Q&A."
+    b: "Cannot read images."
+    d: "Produces audio from text."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/foundry-models-overview
+    title: "Foundry Models overview (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

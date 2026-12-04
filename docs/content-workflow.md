@@ -1,0 +1,58 @@
+# Content workflow (for any writer, human or AI)
+
+Read `CLAUDE.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.md` first.
+
+## Where things go
+- Exam facts: `data/exam-registry.yaml` (original 7 exams) or **one file per exam in `data/exams/<exam-id>.yaml`** with the same shape:
+  ```yaml
+  exams:
+    - id: az-104
+      vendor: Microsoft
+      name: "..."
+      code: AZ-104
+      version: "skills measured as of YYYY-MM-DD"   # lessons/questions must copy this string exactly into exam_version
+      target_for_content: true
+      exam_languages: [en, ...]
+      question_count: not stated
+      duration_minutes: 100
+      passing_score: "700 (scaled)"
+      price_usd: "..."
+      retirement: not stated
+      sources: [https://vendor-page-you-read]
+      domains:
+        - id: az104-1
+          name: "<vendor wording>"
+          weight: "20-25%"
+          objectives:
+            - id: az104-1.1
+              name: "<vendor wording>"
+  ```
+  Copy every value from the vendor's own page (fetch it). Unknown stays `not stated` or `to confirm`. Look at the existing entries in `data/exam-registry.yaml` for real examples. CompTIA and ISC2 forbid reproducing their objective bullets: use domain and objective titles only.
+- Lessons: `content/<vendor>/<exam>/<lang>/lessons/<prefix>-l-<d>.<o>.md`. Questions: `content/<vendor>/<exam>/<lang>/questions/<prefix>-q-0001.yaml`.
+  Examples to copy the shape from: `content/comptia/secplus-v8/en/` (English), `content/aws/clf-c02/pt-br/` (translation files).
+- Course introduction: `content/<vendor>/<exam>/<lang>/intro.md`, front matter `exam`, `lang`, `level`, `summary` (one or two sentences, shown on catalog tiles and search), `audience`, `goal`, `topics` (list of 4 to 6), `origin`, `status`, `sources` (the vendor's exam or training page), then a short "what to expect" body. Our own words; the English file needs at least one source. A translation needs only the translated fields.
+- Registry `aliases:` (other names people search for) and `practice:` (questions, minutes, scale_min/scale_max or percent, pass, `estimated:` list for values the vendor does not publish, note) are set per exam; see the existing entries.
+- One lesson per registry objective (lessons attach to the objective of their first `objective_ids` entry). About 2 to 3 questions per objective, scenario-based, four options, explanation for the right answer and for each wrong one.
+- Every lesson and question: `origin: ai-draft`, `status: draft`, `review:` block with empty names, at least one source URL on an allowed domain (`app/internal/content/check.go` `AllowedSourceDomains`) with `checked: <today>` and one or more `expect` phrases that really occur on the page (lower-case match on the page text).
+- Translation files carry only `id`, `exam`, `lang`, and the translated text (title, summary, body; or scenario, question, options with the **same option ids**, explanation). Everything else is inherited from the English file. Product names and CLI stay in English; give a localized concept name with the English term in parentheses on first use. pt-br uses "fabricante" for vendor.
+
+## Helpers
+- `tools/content/qgen.ps1`: question YAML from a compact spec (see the header of the script). `-Lang pt-br` writes translation files.
+- `tools/content/split.ps1`: split a bundle file (lines `@@@ relative/path`) into many files. Write the bundle in the scratchpad.
+- `tools/content/srccheck.go`: fetch URLs and test expect phrases before writing (build/run it in WSL from its own folder).
+
+## Checks (run in WSL; Smart App Control blocks Windows binaries)
+```
+cd app && go run ./cmd/oca check -links
+cd app && go run ./cmd/oca lint content/<vendor>/<exam>
+```
+The lint path is relative to the project root (`content/...`); `../content/...` silently checks 0 files.
+Pre-check sources before writing: put lines `url | phrase | phrase` in a scratch file, then in WSL copy `tools/content/srccheck.go` to `/root/srccheck/main.go`, `go mod init srccheck`, `go build -o sc .`, `./sc < file`.
+NIST CSRC glossary pages (`csrc.nist.gov/glossary/term/<term_with_underscores>`) and NIST SP landing pages are reliable, fetchable sources for security topics; some glossary slugs 404 (governance, compliance, redundancy, network_segmentation, data_classification, security_awareness).
+Other writers may be working at the same time: problems in folders that are not yours are not yours to fix.
+
+## Writing rules that the lint enforces
+No em dashes, no spaced hyphens as dashes, nothing from `tools/style/banned.txt`. Short sentences, real admin scenarios (a ticket, a change window, an outage). Never copy vendor text beyond a short quote (Microsoft Learn is CC BY 4.0; others: explain in your own words). No exam dumps or recalled questions.
+
+## Do not write
+No notes in lesson or question text saying the content awaits expert or human review or validation. The review state lives only in the `review:` and `status:` metadata.

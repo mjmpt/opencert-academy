@@ -1,0 +1,31 @@
+id: saa-q-0016
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Bank transactions for each account must be processed exactly once and in the order they were sent."
+question: "Which queue type should be used?"
+options:
+  - { id: a, text: "SQS standard queue" }
+  - { id: b, text: "SNS standard topic" }
+  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: d, text: "SQS FIFO queue with the account ID as message group ID" }
+answer: [d]
+explanation:
+  correct: "FIFO queues provide exactly-once processing and strict ordering within each message group."
+  wrong:
+    a: "Standard queues are at-least-once with best-effort ordering."
+    b: "Standard topics do not guarantee order."
+    c: "Firehose delivers to destinations; it is not an ordered work queue."
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-11-22
+    expect: ["queue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

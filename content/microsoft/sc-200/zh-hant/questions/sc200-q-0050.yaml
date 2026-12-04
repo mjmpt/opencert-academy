@@ -1,0 +1,16 @@
+id: sc200-q-0050
+exam: sc-200
+lang: zh-hant
+scenario: "一名搜捕人員想要找出從裝置連線至可疑 IP 位址的對外連線。"
+question: "查詢應使用哪個進階搜捕資料表？"
+options:
+  - { id: a, text: "EmailEvents" }
+  - { id: b, text: "IdentityLogonEvents" }
+  - { id: c, text: "DeviceNetworkEvents" }
+  - { id: d, text: "CloudAppEvents" }
+explanation:
+  correct: "DeviceNetworkEvents 保存來自 Defender for Endpoint 裝置的網路連線資訊，其中包含遠端 IP 與連接埠。"
+  wrong:
+    a: "電子郵件傳遞資料。"
+    b: "身分識別登入事件。"
+    d: "雲端應用程式活動。"

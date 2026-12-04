@@ -1,0 +1,16 @@
+id: cdl-q-0015
+exam: gcp-cdl
+lang: fr
+scenario: "Des camions de livraison envoient des événements GPS toutes les quelques secondes. L'entreprise doit les ingérer depuis des milliers de véhicules et les transmettre aux services de traitement."
+question: "Quel produit doit recevoir les événements ?"
+options:
+  - { id: a, text: "Pub/Sub" }
+  - { id: b, text: "Looker" }
+  - { id: c, text: "Cloud SQL" }
+  - { id: d, text: "Stockage d'archive" }
+explanation:
+  correct: "Pub/Sub est un service de messagerie mondial qui ingère des événements de nombreuses sources et les livre aux abonnés."
+  wrong:
+    b: "Looker sert à la BI sur des données déjà stockées."
+    c: "Une base relationnelle n'est pas un service d'ingestion d'événements."
+    d: "Le stockage d'archive est destiné aux données rarement lues."

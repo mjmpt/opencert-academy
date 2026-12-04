@@ -1,0 +1,31 @@
+id: ccsp-q-0088
+exam: isc2-ccsp
+exam_version: "Exam outline effective 2026-08-01"
+objective_ids: [ccsp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team moves from virtual machines to containers on shared hosts. A kernel vulnerability is announced."
+question: "Why does it matter more for containers than for VMs?"
+options:
+  - { id: a, text: "Containers do not use networking" }
+  - { id: b, text: "Containers cannot be patched" }
+  - { id: c, text: "Containers share the host kernel, so a kernel flaw can break isolation between them" }
+  - { id: d, text: "Containers always run as root" }
+answer: [c]
+explanation:
+  correct: "NIST SP 800-190 notes that containers share the host OS kernel, so kernel hardening and patching matter."
+  wrong:
+    a: "They do."
+    b: "Images and hosts can be patched."
+    d: "Not required, and not the main reason."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/190/final
+    title: "NIST SP 800-190"
+    checked: 2026-11-24
+    expect: ["container"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pca-q-0042
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company must extract dates and rents from 20,000 scanned leases without training models."
+question: "Which option fits first?"
+options:
+  - { id: a, text: "Custom training on GPUs" }
+  - { id: b, text: "Speech-to-Text" }
+  - { id: c, text: "A prebuilt document processing API" }
+  - { id: d, text: "Bigtable" }
+answer: [c]
+explanation:
+  correct: "Prebuilt document processing extracts structured data from documents without ML training."
+  wrong:
+    a: "Unneeded."
+    b: "Audio."
+    d: "Database."
+sources:
+  - url: https://cloud.google.com/document-ai/docs/overview
+    title: "Document AI overview"
+    checked: 2026-11-24
+    expect: ["document ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

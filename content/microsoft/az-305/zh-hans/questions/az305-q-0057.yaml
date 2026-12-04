@@ -1,0 +1,16 @@
+id: az305-q-0057
+exam: az-305
+lang: zh-hans
+scenario: "子网中的 VM 必须访问一个合作伙伴 API，而该 API 只允许少数固定 IP 地址访问。"
+question: "您应该推荐什么？"
+options:
+  - { id: a, text: "为每台 VM 分配公共 IP" }
+  - { id: b, text: "默认出站访问" }
+  - { id: c, text: "专用终结点" }
+  - { id: d, text: "在子网上配置带公共 IP 前缀的 NAT Gateway" }
+explanation:
+  correct: "NAT Gateway 通过静态公共 IP 或前缀为子网提供出站访问。"
+  wrong:
+    a: "地址数量多，暴露面也更大。"
+    b: "没有固定 IP，而且正在逐步停用。"
+    c: "它用于访问 PaaS 服务的入站流量。"

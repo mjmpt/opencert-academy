@@ -1,0 +1,16 @@
+id: az305-q-0031
+exam: az-305
+lang: fr
+scenario: "Une entreprise indique que son système de commandes peut perdre au maximum 15 minutes de données, et doit fonctionner à nouveau dans les 2 heures suivant une panne régionale."
+question: "Que définissent ces chiffres ?"
+options:
+  - { id: a, text: "SLA et SLO" }
+  - { id: b, text: "MTBF et MTTR" }
+  - { id: c, text: "Un RPO de 15 minutes et un RTO de 2 heures" }
+  - { id: d, text: "La fréquence des sauvegardes et la rétention" }
+explanation:
+  correct: "Le RPO correspond à la perte de données maximale acceptable, et le RTO au temps maximal acceptable pour rétablir le service."
+  wrong:
+    a: "Ce sont des niveaux de service, et non des objectifs de reprise."
+    b: "Ce sont des indicateurs de fiabilité, et non les cibles déclarées."
+    d: "La rétention n'a aucun lien avec ces chiffres."

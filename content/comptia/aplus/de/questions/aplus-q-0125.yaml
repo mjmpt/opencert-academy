@@ -1,0 +1,16 @@
+id: aplus-q-0125
+exam: aplus
+lang: de
+scenario: "Dateien auf einem Netzlaufwerk werden mit einer neuen Dateiendung umbenannt und eine Notiz fordert Geld."
+question: "Um welche Art von Malware handelt es sich hierbei?"
+options:
+  - { id: a, text: "Adware" }
+  - { id: b, text: "Keylogger" }
+  - { id: c, text: "Ransomware" }
+  - { id: d, text: "Cryptominer" }
+explanation:
+  correct: "Ransomware verschlüsselt Dateien und fordert Lösegeld."
+  wrong:
+    a: "Zeigt Werbung an."
+    b: "Zeichnet Tastatureingaben auf."
+    d: "Nutzt die CPU zum Schürfen."

@@ -1,0 +1,31 @@
+id: az104-q-0025
+exam: az-104
+exam_version: "skills measured as of 2026-04-17"
+objective_ids: [az104-3.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator deploys a template to a resource group in Complete mode. The group contains a storage account that is not in the template."
+question: "What happens to the storage account?"
+options:
+  - { id: a, text: "It is kept" }
+  - { id: b, text: "It is deleted" }
+  - { id: c, text: "It is moved to another group" }
+  - { id: d, text: "It is locked" }
+answer: [b]
+explanation:
+  correct: "Complete mode deletes resources in the resource group that are not defined in the template."
+  wrong:
+    a: "That is Incremental mode behavior."
+    c: "Deployments do not move resources."
+    d: "Templates do not add locks unless defined."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: "What are ARM templates? (Microsoft Learn)"
+    checked: 2026-11-22
+    expect: ["arm template"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

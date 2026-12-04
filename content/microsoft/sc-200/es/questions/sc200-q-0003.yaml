@@ -1,0 +1,16 @@
+id: sc200-q-0003
+exam: sc-200
+lang: es
+scenario: "Antes de aplicar una regla de reducción de la superficie de ataque que impide a las aplicaciones de Office crear procesos hijo, el equipo quiere saber qué macros de negocio dejaría de funcionar."
+question: "¿Qué modo deben usar primero?"
+options:
+  - { id: a, text: "Modo de auditoría" }
+  - { id: b, text: "Modo de bloqueo" }
+  - { id: c, text: "Desactivado" }
+  - { id: d, text: "Modo de advertencia para todos los usuarios sin revisión" }
+explanation:
+  correct: "El modo de auditoría registra lo que la regla habría bloqueado, para que el equipo revise el impacto y añada exclusiones antes de bloquear."
+  wrong:
+    b: "Interrumpiría procesos antes de conocer el impacto."
+    c: "No registra nada."
+    d: "Los usuarios pueden saltárselo, y todavía no hay una revisión del impacto."

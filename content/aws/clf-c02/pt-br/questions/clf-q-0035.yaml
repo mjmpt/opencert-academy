@@ -1,0 +1,21 @@
+id: clf-q-0035
+exam: clf-c02
+lang: pt-br
+scenario: >
+  Um servidor de banco deve aceitar conexões na porta 5432 apenas dos servidores web.
+  O tráfego de retorno deve ser liberado automaticamente.
+question: >
+  Qual controle foi feito para isso?
+options:
+  - { id: a, text: "Uma network ACL na sub-rede do banco" }
+  - { id: b, text: "Uma entrada na tabela de rotas" }
+  - { id: c, text: "Um internet gateway" }
+  - { id: d, text: "Um security group no servidor de banco" }
+explanation:
+  correct: >
+    Security groups têm estado e se aplicam a instâncias. Uma regra pode liberar a porta 5432
+    vinda do security group dos servidores web, e as respostas são liberadas automaticamente.
+  wrong:
+    a: "Network ACLs não têm estado, então o retorno precisa de regras separadas, e elas valem para a sub-rede inteira."
+    b: "Tabelas de rotas decidem para onde vai o tráfego, não quais portas são liberadas."
+    c: "Um internet gateway liga a VPC à internet."

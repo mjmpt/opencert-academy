@@ -1,0 +1,31 @@
+id: az900-q-0125
+exam: az-900
+exam_version: "skills measured as of 2026-07-20"
+objective_ids: [az900-2.3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs to export a large amount of data out of Azure to its own datacenter."
+question: "Which option can do this physically?"
+options:
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Archive tier" }
+answer: [c]
+explanation:
+  correct: "Data Box supports both import to and export from Azure."
+  wrong:
+    a: "Moves workloads into Azure."
+    b: "Sync, over the network."
+    d: "A storage tier."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/
+    title: "Describe Azure storage services (Microsoft Learn training module)"
+    checked: 2026-11-24
+    expect: ["migration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

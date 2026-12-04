@@ -1,0 +1,16 @@
+id: az305-q-0009
+exam: az-305
+lang: ja
+scenario: "レガシーなオンプレミスの Web アプリは Kerberos を使っており、VPN を使わずに、Entra ID のサインインと条件付きアクセスを伴って、リモート ユーザーに公開する必要があります。"
+question: "どのソリューションが適していますか?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "Azure Front Door のみ" }
+  - { id: c, text: "利用者ごとのサイト間 VPN" }
+  - { id: d, text: "Kerberos の制約付き委任を使う Microsoft Entra アプリケーション プロキシ (または Private Access)" }
+explanation:
+  correct: "Entra アプリケーション プロキシは、Entra の認証を伴ってオンプレミスのアプリを公開します。Kerberos の制約付き委任を使い、利用者をアプリへシングル サインオンさせられます。"
+  wrong:
+    a: "VM への RDP と SSH のためのものです。"
+    b: "オンプレミスのアプリへの Kerberos の委任はできません。"
+    c: "利用者にはまだ VPN が必要になります。"

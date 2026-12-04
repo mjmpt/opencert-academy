@@ -1,0 +1,16 @@
+id: cissp-q-0149
+exam: isc2-cissp
+lang: es
+scenario: "Un atacante mide cuánto tarda una tarjeta inteligente en realizar cada operación de firma y recupera la clave privada a partir de las diferencias de tiempo."
+question: "¿Qué tipo de ataque es este?"
+options:
+  - { id: a, text: "Fuerza bruta" }
+  - { id: b, text: "Ataque de cumpleaños" }
+  - { id: c, text: "Ataque de repetición" }
+  - { id: d, text: "Ataque de canal lateral" }
+explanation:
+  correct: "Los ataques de canal lateral usan efectos físicos como el tiempo, el consumo de energía o la radiación, no debilidades de las matemáticas del algoritmo."
+  wrong:
+    a: "No consiste en probar todas las claves."
+    b: "Es un ataque de colisión de hash."
+    c: "Reutiliza mensajes capturados."

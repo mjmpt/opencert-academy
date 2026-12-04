@@ -1,0 +1,16 @@
+id: cdl-q-0052
+exam: gcp-cdl
+lang: ja
+scenario: "ある法律事務所は、終了した案件のファイルを7年間保管しています。3年より古いファイルは、ほとんど読み取られることがありません。"
+question: "これらの古いファイルに対して、ストレージ料金が最も安い Cloud Storage のクラスはどれですか。"
+options:
+  - { id: a, text: "Standard" }
+  - { id: b, text: "Nearline" }
+  - { id: c, text: "Coldline" }
+  - { id: d, text: "Archive" }
+explanation:
+  correct: "Archive は、年に1回未満しか読み取られないデータ向けに、最も安いストレージ料金と365日の最低保存期間を提供します。"
+  wrong:
+    a: "頻繁なアクセス向けであり、ストレージ料金は最も高くなります。"
+    b: "月に1回程度読み取られるデータ向けです。"
+    c: "四半期に1回程度読み取られるデータ向けです。それでも、保存料金は Archive より高くなります。"

@@ -1,0 +1,31 @@
+id: saa-q-0073
+exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A steady workload runs on EC2 and Fargate and may move between instance families and Regions."
+question: "Which commitment offers the most flexibility?"
+options:
+  - { id: a, text: "Compute Savings Plan" }
+  - { id: b, text: "Standard Reserved Instances" }
+  - { id: c, text: "EC2 Instance Savings Plan" }
+  - { id: d, text: "Dedicated Hosts" }
+answer: [a]
+explanation:
+  correct: "Compute Savings Plans apply across families, Regions, Fargate and Lambda."
+  wrong:
+    b: "Tied to instance attributes."
+    c: "Tied to a family and Region."
+    d: "Not a discount model."
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+    title: "What are Savings Plans?"
+    checked: 2026-11-24
+    expect: ["savings plans"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

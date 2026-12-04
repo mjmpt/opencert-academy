@@ -1,0 +1,16 @@
+id: cissp-q-0144
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家咨询公司必须阻止一名已接触过某银行机密计划的分析师访问另一家竞争银行的文件。"
+question: "哪种安全模型适合这一需求？"
+options:
+  - { id: a, text: "Bell-LaPadula" }
+  - { id: b, text: "Brewer-Nash（又称 Chinese Wall）" }
+  - { id: c, text: "Biba" }
+  - { id: d, text: "Take-Grant" }
+explanation:
+  correct: "Brewer-Nash 会根据用户已经访问过的内容动态改变访问权限，以防止利益冲突。"
+  wrong:
+    a: "侧重于安全许可级别。"
+    c: "侧重于完整性级别。"
+    d: "与权限转移有关。"

@@ -1,0 +1,30 @@
+id: cdl-q-0009
+exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each department keeps its own copy of customer data, with different definitions and access rules, and nobody trusts the totals."
+question: "What addresses the root of this problem?"
+options:
+  - { id: a, text: "Buying more storage" }
+  - { id: b, text: "Running reports more often" }
+  - { id: c, text: "Moving each copy to a faster disk" }
+  - { id: d, text: "Data governance with clear ownership, access rules and quality standards, on open, interoperable platforms" }
+answer: [d]
+explanation:
+  correct: "Data governance defines ownership, access and quality. With open, interoperable platforms it breaks down silos so everyone works from trusted data."
+  wrong:
+    a: "More storage creates more copies, not trusted data."
+    b: "Frequency does not fix inconsistent definitions."
+    c: "Speed does not fix ownership or quality."
+sources:
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud)"
+    checked: 2026-11-22
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

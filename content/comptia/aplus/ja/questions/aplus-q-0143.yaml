@@ -1,0 +1,16 @@
+id: aplus-q-0143
+exam: aplus
+lang: ja
+scenario: "保険会社のセキュリティスキャンにより、SOHOルーターの管理画面がインターネットから到達可能であると指摘されました。"
+question: "どの設定を変更すべきですか。"
+options:
+  - { id: a, text: "DHCPリース時間" }
+  - { id: b, text: "Wi-Fiチャンネル" }
+  - { id: c, text: "リモート (WAN) 管理を無効にする" }
+  - { id: d, text: "WPSを有効にする" }
+explanation:
+  correct: "リモート管理はルーターの管理インターフェースをインターネットに露出させます。"
+  wrong:
+    a: "無関係です。"
+    b: "無関係です。"
+    d: "無関係であり、脆弱です。"

@@ -1,0 +1,16 @@
+id: az104-q-0037
+exam: az-104
+lang: ko
+scenario: "App Service 앱이 VNet 안에서 프라이빗 IP만 가진 데이터베이스에 연결해야 합니다."
+question: "앱에서 VNet 안으로 나가는 아웃바운드 액세스를 허용하는 기능은 무엇입니까?"
+options:
+  - { id: a, text: "앱의 프라이빗 엔드포인트" }
+  - { id: b, text: "VNet 통합" }
+  - { id: c, text: "액세스 제한" }
+  - { id: d, text: "배포 슬롯" }
+explanation:
+  correct: "VNet 통합을 사용하면 앱이 가상 네트워크 안으로 아웃바운드 호출을 할 수 있습니다."
+  wrong:
+    a: "프라이빗 엔드포인트는 앱으로 들어오는 인바운드 액세스를 위한 기능입니다."
+    c: "인바운드 트래픽을 필터링하는 기능입니다."
+    d: "릴리스를 위한 기능입니다."

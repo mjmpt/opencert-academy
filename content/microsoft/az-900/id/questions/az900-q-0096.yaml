@@ -1,0 +1,16 @@
+id: az900-q-0096
+exam: az-900
+lang: id
+scenario: "VM, disk, dan jaringan lingkungan pengujian semuanya harus dihapus secara bersamaan pada akhir proyek."
+question: "Bagaimana seharusnya sumber daya tersebut diatur?"
+options:
+  - { id: a, text: "Dalam satu resource group yang dapat dihapus sekaligus" }
+  - { id: b, text: "Dalam tiga langganan (subscription)" }
+  - { id: c, text: "Dalam grup manajemen" }
+  - { id: d, text: "Dengan kunci ReadOnly" }
+explanation:
+  correct: "Sumber daya dengan siklus hidup yang sama berada dalam satu resource group; menghapus grup akan menghapus semuanya."
+  wrong:
+    b: "Terlalu rumit."
+    c: "Berisi langganan, bukan sumber daya."
+    d: "Mencegah penghapusan."

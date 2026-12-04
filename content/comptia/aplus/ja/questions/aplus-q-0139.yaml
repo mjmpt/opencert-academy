@@ -1,0 +1,16 @@
+id: aplus-q-0139
+exam: aplus
+lang: ja
+scenario: "患者データが含まれていた古いSSDについて、PCを寄付する前にデータをサニタイズ (抹消) する必要があります。"
+question: "適切な方法はどれですか。"
+options:
+  - { id: a, text: "クイックフォーマット" }
+  - { id: b, text: "消磁 (Degaussing)" }
+  - { id: c, text: "ドライブのSecure Eraseまたは暗号消去 (Cryptographic erase)" }
+  - { id: d, text: "ファイルの削除" }
+explanation:
+  correct: "組織外へ出すメディアには、パージ (Purge) レベルの抹消手法が適しています。"
+  wrong:
+    a: "データを復元できてしまいます。"
+    b: "フラッシュメモリには効果がありません。"
+    d: "データを復元できてしまいます。"

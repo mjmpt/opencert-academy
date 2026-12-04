@@ -1,0 +1,16 @@
+id: netp-q-0080
+exam: netplus
+lang: de
+scenario: "Zwei Standorte müssen dauerhaft und verschlüsselt über das Internet verbunden werden, ohne dass Software auf Endgeräten installiert wird."
+question: "Welche Lösung eignet sich dafür?"
+options:
+  - { id: a, text: "Client-to-Site-SSL-VPN" }
+  - { id: b, text: "Site-to-Site-IPsec-VPN" }
+  - { id: c, text: "RDP zu jedem PC" }
+  - { id: d, text: "Telnet-Tunnel" }
+explanation:
+  correct: "Site-to-Site-VPNs verbinden Netzwerke über Gateways; Benutzer benötigen keinen Client."
+  wrong:
+    a: "Pro Endgerät."
+    c: "Keine Netzwerkverbindung."
+    d: "Unsicher und kein VPN."

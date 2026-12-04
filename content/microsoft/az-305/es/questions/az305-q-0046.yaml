@@ -1,0 +1,16 @@
+id: az305-q-0046
+exam: az-305
+lang: es
+scenario: "Los pedidos deben procesarse en secuencia por cliente, con detección de duplicados y envío a cola de mensajes fallidos."
+question: "¿Qué servicio es el adecuado?"
+options:
+  - { id: a, text: "Azure Service Bus con sesiones" }
+  - { id: b, text: "Azure Event Grid" }
+  - { id: c, text: "Queue Storage" }
+  - { id: d, text: "Event Hubs" }
+explanation:
+  correct: "Las sesiones de Service Bus permiten un procesamiento ordenado por clave, con detección de duplicados y colas de mensajes fallidos."
+  wrong:
+    b: "Enrutamiento de eventos sin sesiones ordenadas por clave."
+    c: "No tiene sesiones ni detección de duplicados."
+    d: "Es de streaming; no tiene envío individual de mensajes fallidos."

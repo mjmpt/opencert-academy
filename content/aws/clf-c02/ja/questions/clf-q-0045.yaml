@@ -1,0 +1,16 @@
+id: clf-q-0045
+exam: clf-c02
+lang: ja
+scenario: "海外にいる業務委託担当者が、会社支給のノートPCを受け取らずに、社内アプリを備えた完全なWindowsデスクトップを必要としています。"
+question: "これを提供するAWSサービスはどれですか。"
+options:
+  - { id: a, text: "AWS Amplify" }
+  - { id: b, text: "Amazon WorkSpaces" }
+  - { id: c, text: "Amazon Connect" }
+  - { id: d, text: "AWS IoT Core" }
+explanation:
+  correct: "Amazon WorkSpacesは、ユーザーが自分のデバイスからアクセスできる仮想デスクトップを提供します。"
+  wrong:
+    a: "AWS AmplifyはWebアプリやモバイルアプリを構築およびホストするサービスです。"
+    c: "Amazon Connectはコンタクトセンターサービスです。"
+    d: "AWS IoT Coreはセンサーなどのデバイスを接続するサービスです。"

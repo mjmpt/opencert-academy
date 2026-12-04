@@ -1,0 +1,16 @@
+id: ace-q-0013
+exam: gcp-ace
+lang: ja
+scenario: "決済システムには、複数の大陸のリージョンにまたがる強い整合性と水平スケーリングを備えたリレーショナル データベースが必要です。"
+question: "どの製品が適していますか。"
+options:
+  - { id: a, text: "Spanner" }
+  - { id: b, text: "Cloud SQL" }
+  - { id: c, text: "Bigtable" }
+  - { id: d, text: "Firestore" }
+explanation:
+  correct: "Spanner は、グローバルに分散し、強い整合性を備え、水平方向にスケールするリレーショナル データベースです。"
+  wrong:
+    b: "Cloud SQL はリージョナルであり、垂直方向にスケールします。"
+    c: "リレーショナル データベースではありません。"
+    d: "ドキュメント データベースです。"

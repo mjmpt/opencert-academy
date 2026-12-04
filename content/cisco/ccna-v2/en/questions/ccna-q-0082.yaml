@@ -1,0 +1,31 @@
+id: ccna-q-0082
+exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Four ports are added to an LACP port channel. Three bundle, but one stays suspended. That port is configured as an access port in VLAN 30, while the others are trunks."
+question: "Why is it suspended?"
+options:
+  - { id: a, text: "LACP supports only three members" }
+  - { id: b, text: "The port needs mode passive" }
+  - { id: c, text: "The port needs PortFast" }
+  - { id: d, text: "Member ports must have matching settings, such as mode and VLANs" }
+answer: [d]
+explanation:
+  correct: "Ports in an EtherChannel must have compatible configuration, including access or trunk mode, allowed VLANs, speed and duplex. A mismatched port is suspended."
+  wrong:
+    a: "It supports more."
+    b: "Mode is not the issue here."
+    c: "Unrelated."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation"
+    checked: 2026-11-25
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

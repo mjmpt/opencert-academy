@@ -1,0 +1,16 @@
+id: aif-q-0015
+exam: aif-c01
+lang: zh-hans
+scenario: "一个营销团队希望通过单一的无服务器 API 调用来自多家提供商的基础模型，而无需管理基础设施。"
+question: "哪项 AWS 服务最合适？"
+options:
+  - { id: a, text: "Amazon SageMaker AI 训练作业" }
+  - { id: b, text: "配备 GPU 的 Amazon EC2" }
+  - { id: c, text: "Amazon Bedrock" }
+  - { id: d, text: "AWS Artifact" }
+explanation:
+  correct: "Amazon Bedrock 通过单一 API 提供对多家提供商基础模型的无服务器访问。"
+  wrong:
+    a: "训练作业用于构建模型，并非多提供商的基础模型 API。"
+    b: "这需要自行管理基础设施。"
+    d: "Artifact 用于提供合规性报告。"

@@ -1,0 +1,16 @@
+id: cissp-q-0091
+exam: isc2-cissp
+lang: es
+scenario: "Una persona puede crear proveedores y aprobar pagos a esos mismos proveedores."
+question: "¿Qué principio falta?"
+options:
+  - { id: a, text: "Separación de funciones" }
+  - { id: b, text: "Necesidad de conocer" }
+  - { id: c, text: "Rotación de puestos" }
+  - { id: d, text: "Defensa en profundidad" }
+explanation:
+  correct: "La separación de funciones divide las tareas críticas para que una sola persona no pueda cometer y ocultar un fraude."
+  wrong:
+    b: "Se refiere al acceso a la información."
+    c: "Detecta el fraude, pero no impide esta combinación."
+    d: "Se refiere a controles por capas en general."

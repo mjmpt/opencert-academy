@@ -1,0 +1,16 @@
+id: cissp-q-0174
+exam: isc2-cissp
+lang: de
+scenario: "Ein Hersteller veröffentlicht einen Notfall-Patch für eine Lücke, die auf mit dem Internet verbundenen VPN-Gateways aktiv ausgenutzt wird."
+question: "Was ist das beste Vorgehen?"
+options:
+  - { id: a, text: "Den Notfall-Änderungsprozess nutzen: schnell testen, bereitstellen und bis zum Patch Gegenmaßnahmen anwenden" }
+  - { id: b, text: "Auf das nächste vierteljährliche Patch-Fenster warten" }
+  - { id: c, text: "Ohne Change-Datensatz patchen" }
+  - { id: d, text: "Ignorieren, weil die Gateways eine Firewall haben" }
+explanation:
+  correct: "Aktiv ausgenutzte Schwachstellen auf exponierten Systemen rechtfertigen eine Notfalländerung mit schnellem Test, schneller Bereitstellung und Dokumentation."
+  wrong:
+    b: "Zu langsam bei aktiver Ausnutzung."
+    c: "Umgeht die Kontrolle."
+    d: "Gateways sind das exponierte Ziel."

@@ -1,0 +1,31 @@
+id: cbr-q-0148
+exam: cbrops
+exam_version: "v1.2 (200-201 CCNACBR)"
+objective_ids: [cbr-5.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Last year high-severity incidents took a median of 11 hours to contain; this year 3 hours. The number of hosts affected per incident also fell."
+question: "What does this relationship show?"
+options:
+  - { id: a, text: "Metrics are unrelated to scope" }
+  - { id: b, text: "Containment time matters only for audits" }
+  - { id: c, text: "Faster containment limits how far an attacker can spread, so scope shrinks" }
+  - { id: d, text: "The SOC should stop measuring time" }
+answer: [c]
+explanation:
+  correct: "Time to contain and incident scope are linked: the less time an attacker has, the fewer systems they reach."
+  wrong:
+    a: "The data shows a link."
+    b: "It drives damage."
+    d: "The opposite."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+    title: "SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)"
+    checked: 2026-11-25
+    expect: ["measurement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

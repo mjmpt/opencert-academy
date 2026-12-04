@@ -1,0 +1,16 @@
+id: az900-q-0145
+exam: az-900
+lang: pt-br
+scenario: "Uma tag CostCenter=4410 é definida num grupo de recursos, mas as VMs dele não mostram a tag."
+question: "Por quê?"
+options:
+  - { id: a, text: "As tags não são herdadas pelos recursos automaticamente" }
+  - { id: b, text: "As VMs não podem ter tags" }
+  - { id: c, text: "As tags só funcionam em assinaturas" }
+  - { id: d, text: "O valor da tag precisa ser texto, não números" }
+explanation:
+  correct: "As tags não são herdadas por padrão; o Azure Policy pode adicioná-las ou fazê-las ser herdadas."
+  wrong:
+    b: "Podem, sim."
+    c: "Também funcionam em recursos e grupos."
+    d: "Números não têm problema."

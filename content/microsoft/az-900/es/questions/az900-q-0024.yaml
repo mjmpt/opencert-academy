@@ -1,0 +1,23 @@
+id: az900-q-0024
+exam: az-900
+lang: es
+scenario: >
+  Un nuevo equipo de ventas de 15 personas necesita correo, calendarios y reuniones
+  por vídeo la semana que viene. La empresa no tiene personal de TI para instalar o
+  mantener servidores.
+question: >
+  ¿Qué tipo de servicio en la nube encaja mejor?
+options:
+  - { id: a, text: "Infraestructura como servicio (IaaS)" }
+  - { id: b, text: "Plataforma como servicio (PaaS)" }
+  - { id: c, text: "Software como servicio (SaaS)" }
+  - { id: d, text: "Una nube privada" }
+explanation:
+  correct: >
+    SaaS entrega una aplicación terminada, como el correo y las reuniones de Microsoft
+    365, en la que los usuarios inician sesión. El proveedor se encarga de todo lo
+    demás.
+  wrong:
+    a: "IaaS supondría instalar y actualizar servidores de correo en VM, algo que el equipo no puede hacer."
+    b: "PaaS sirve para ejecutar su propio código en una plataforma administrada, no para contratar correo terminado."
+    d: "Una nube privada es un modelo de implementación y exigiría la mayor gestión interna."

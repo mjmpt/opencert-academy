@@ -1,0 +1,16 @@
+id: cissp-q-0053
+exam: isc2-cissp
+lang: zh-hans
+scenario: "一家数据中心希望安装自动喷淋系统，但担心误触发造成水害。"
+question: "哪种系统最合适？"
+options:
+  - { id: a, text: "预动作系统" }
+  - { id: b, text: "湿式系统" }
+  - { id: c, text: "雨淋系统" }
+  - { id: d, text: "不需要，火灾探测已足够" }
+explanation:
+  correct: "预动作系统需要两个事件同时发生后才会放水，从而减少误喷。"
+  wrong:
+    b: "管道中始终充满水，误动作造成损害的风险最高。"
+    c: "所有喷头同时释放大量水。"
+    d: "仍然需要灭火系统。"

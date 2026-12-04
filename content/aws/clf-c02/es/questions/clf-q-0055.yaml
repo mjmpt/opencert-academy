@@ -1,0 +1,16 @@
+id: clf-q-0055
+exam: clf-c02
+lang: es
+scenario: "Una tienda en línea ejecuta un servidor en cada una de dos zonas de disponibilidad detrás de un balanceador de carga. Cuando una zona tuvo un problema de energía, los clientes siguieron comprando sin darse cuenta."
+question: "¿Qué beneficio de la nube muestra este diseño?"
+options:
+  - { id: a, text: "Elasticidad" }
+  - { id: b, text: "Economías de escala" }
+  - { id: c, text: "Alta disponibilidad" }
+  - { id: d, text: "Agilidad" }
+explanation:
+  correct: "Ejecutar copias en más de una zona de disponibilidad mantiene la carga de trabajo en marcha cuando falla un componente o una zona, y eso es alta disponibilidad."
+  wrong:
+    a: "La elasticidad es que la capacidad siga a la demanda, no sobrevivir a un fallo."
+    b: "Eso se refiere a los precios unitarios más bajos de AWS."
+    d: "La agilidad es el tiempo corto entre la idea y un experimento en marcha."

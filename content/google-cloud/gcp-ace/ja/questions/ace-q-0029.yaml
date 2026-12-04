@@ -1,0 +1,16 @@
+id: ace-q-0029
+exam: gcp-ace
+lang: ja
+scenario: "アナリストが、BigQuery クエリを実行する前に処理されるバイト数を知りたいと考えています。"
+question: "アナリストは何を使うべきですか。"
+options:
+  - { id: a, text: "クエリ内の LIMIT 10" }
+  - { id: b, text: "Cloud Monitoring アラート" }
+  - { id: c, text: "請求エクスポート" }
+  - { id: d, text: "ドライ ラン (dry run)" }
+explanation:
+  correct: "ドライ ランはクエリを検証し、実際には実行せずに処理されるバイト数を報告します。"
+  wrong:
+    a: "LIMIT はスキャンされるバイト数を減らしません。"
+    b: "アラートは使用後に発生します。"
+    c: "事後のコストを表示するものです。"

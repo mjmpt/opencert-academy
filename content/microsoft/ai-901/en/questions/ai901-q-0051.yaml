@@ -1,0 +1,31 @@
+id: ai901-q-0051
+exam: ai-901
+exam_version: "skills measured as of 2026-04-15"
+objective_ids: [ai901-2.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Warehouse pickers say aisle codes that are often misrecognized."
+question: "What is the quickest improvement in the Azure Speech app?"
+options:
+  - { id: a, text: "Switch to image analysis" }
+  - { id: b, text: "Add a phrase list with the codes and terms" }
+  - { id: c, text: "Lower the volume" }
+  - { id: d, text: "Use text to speech" }
+answer: [b]
+explanation:
+  correct: "Phrase lists boost recognition of specific words."
+  wrong:
+    a: "Wrong modality."
+    c: "Worse."
+    d: "Output, not input."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text
+    title: "Speech to text overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["speech to text"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

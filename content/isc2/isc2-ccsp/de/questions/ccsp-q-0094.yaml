@@ -1,0 +1,16 @@
+id: ccsp-q-0094
+exam: isc2-ccsp
+lang: de
+scenario: "Eine nationale Aufsichtsbehörde stellt fest, dass die meisten Banken des Landes kritische Dienste in derselben Region eines einzigen Anbieters betreiben."
+question: "Welches Risiko beschreibt die Aufsichtsbehörde?"
+options:
+  - { id: a, text: "Anbieterbindung für eine einzelne Bank" }
+  - { id: b, text: "Innentäterbedrohung" }
+  - { id: c, text: "Datenremanenz" }
+  - { id: d, text: "Konzentrationsrisiko, bei dem der Ausfall eines Anbieters viele Institute zugleich trifft" }
+explanation:
+  correct: "Konzentrationsrisiko wächst, wenn viele Organisationen von demselben Anbieter oder derselben Region abhängen."
+  wrong:
+    a: "Betrifft den Ausstieg eines einzelnen Kunden."
+    b: "Steht nicht im Zusammenhang mit gemeinsamer Abhängigkeit."
+    c: "Verbleibende Datenreste auf Datenträgern."

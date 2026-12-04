@@ -1,0 +1,16 @@
+id: cissp-q-0129
+exam: isc2-cissp
+lang: de
+scenario: "Das Sicherheitsteam untersucht einen Mitarbeiter, der einen Unternehmenslaptop genutzt hat, um einen privaten Kryptowährungs-Miner auszuführen. Es scheint kein Gesetz verletzt zu sein, und HR wird über disziplinarische Maßnahmen entscheiden."
+question: "Um welche Ermittlungsart handelt es sich?"
+options:
+  - { id: a, text: "Strafrechtlich" }
+  - { id: b, text: "Administrativ" }
+  - { id: c, text: "Zivilrechtlich" }
+  - { id: d, text: "Aufsichtsrechtlich" }
+explanation:
+  correct: "Administrative Ermittlungen befassen sich mit internen Richtlinienverstößen und führen zu internen Ergebnissen. Das Beweismaß legt die Organisation fest, doch die Beweisbehandlung sollte dennoch sorgfältig erfolgen, falls der Fall eskaliert."
+  wrong:
+    a: "Es wird keine Straftat vorgeworfen."
+    c: "Kein Rechtsstreit zwischen Parteien."
+    d: "Keine Aufsichtsbehörde beteiligt."

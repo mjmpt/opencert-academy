@@ -1,0 +1,16 @@
+id: az900-q-0065
+exam: az-900
+lang: fr
+scenario: "Une entreprise déplace son application RH des machines virtuelles Azure vers un produit RH SaaS."
+question: "Dans le cadre du modèle de responsabilité partagée, quelle responsabilité incombe toujours à l'entreprise ?"
+options:
+  - { id: a, text: "L'application de correctifs au système d'exploitation" }
+  - { id: b, text: "La sécurité physique du centre de données" }
+  - { id: c, text: "La maintenance du code de l'application" }
+  - { id: d, text: "Les données, les appareils, les comptes et les identités qu'elle utilise" }
+explanation:
+  correct: "Les informations, les données, les appareils, les comptes et les identités restent de la responsabilité du client dans tous les modèles."
+  wrong:
+    a: "Le fournisseur SaaS gère le système d'exploitation."
+    b: "Toujours la tâche du fournisseur."
+    c: "Le fournisseur SaaS s'en charge."

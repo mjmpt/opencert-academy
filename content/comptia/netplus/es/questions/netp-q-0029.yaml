@@ -1,0 +1,16 @@
+id: netp-q-0029
+exam: netplus
+lang: es
+scenario: "Una subred debe alojar 50 hosts con el bloque más pequeño posible."
+question: "¿Qué prefijo debe usarse?"
+options:
+  - { id: a, text: "/27" }
+  - { id: b, text: "/25" }
+  - { id: c, text: "/26" }
+  - { id: d, text: "/28" }
+explanation:
+  correct: "Un /26 tiene 64 direcciones y 62 hosts utilizables, el bloque más pequeño para 50."
+  wrong:
+    a: "Tiene 30 hosts utilizables."
+    b: "Tiene 126 hosts utilizables, más de lo necesario."
+    d: "Tiene 14 hosts utilizables."

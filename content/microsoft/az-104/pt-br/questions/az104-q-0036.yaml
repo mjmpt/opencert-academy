@@ -1,0 +1,16 @@
+id: az104-q-0036
+exam: az-104
+lang: pt-br
+scenario: "Um plano do App Service na camada Básica precisa escalar para fora automaticamente com base na CPU."
+question: "O que deve mudar?"
+options:
+  - { id: a, text: "Adicionar um slot de implantação" }
+  - { id: b, text: "Habilitar um domínio personalizado" }
+  - { id: c, text: "Adicionar um NSG" }
+  - { id: d, text: "Mudar o plano para a camada Standard ou superior e configurar o escalonamento automático" }
+explanation:
+  correct: "O escalonamento automático exige a camada Standard ou superior; a Básica suporta apenas escala manual."
+  wrong:
+    a: "Não é possível na Básica e não tem relação com escalonamento."
+    b: "Não tem relação."
+    c: "Não tem relação."

@@ -1,0 +1,16 @@
+id: a85-q-0046
+exam: hpe6-a85
+lang: es
+scenario: "Un ingeniero quiere que todos los switches de acceso compartan VLANs, perfiles de puerto y configuración de gestión."
+question: "¿Qué construcción de la plataforma contiene la configuración compartida?"
+options:
+  - { id: a, text: "Un sitio" }
+  - { id: b, text: "Un grupo" }
+  - { id: c, text: "Una etiqueta" }
+  - { id: d, text: "Un plano de planta" }
+explanation:
+  correct: "Los grupos contienen la configuración; los sitios describen la ubicación."
+  wrong:
+    a: "Es ubicación, no configuración."
+    c: "No es un contenedor de configuración."
+    d: "Vista de ubicación."

@@ -1,0 +1,16 @@
+id: ccsp-q-0044
+exam: isc2-ccsp
+lang: de
+scenario: "Ein Unternehmen handelt Verträge mit drei Cloud-Anbietern aus und bietet seinen Kunden einen integrierten Katalog an. Es betreibt selbst keine eigene Infrastruktur."
+question: "Was ist dieses Unternehmen im Rollenmodell von ISO/IEC 22123-1 (ehemals 17788)?"
+options:
+  - { id: a, text: "Ein Cloud Service Customer" }
+  - { id: b, text: "Ein Cloud Service Partner in der Rolle als Broker" }
+  - { id: c, text: "Ein Cloud Service User" }
+  - { id: d, text: "Ausschließlich ein Cloud Auditor" }
+explanation:
+  correct: "ISO/IEC 22123-1 (ehemals 17788) ordnet Broker und Auditoren der Rolle des Cloud Service Partner zu, die Anbieter oder Kunden unterstützt."
+  wrong:
+    a: "Der Customer konsumiert Dienste."
+    c: "Ein User ist eine Person oder Entität, die für einen Customer handelt."
+    d: "Auditoren bewerten Dienste; sie verkaufen sie nicht weiter."

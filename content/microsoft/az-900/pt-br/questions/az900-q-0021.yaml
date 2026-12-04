@@ -1,0 +1,22 @@
+id: az900-q-0021
+exam: az-900
+lang: pt-br
+scenario: >
+  Um grupo hospitalar precisa manter o sistema de prontuários no próprio datacenter
+  por causa de um regulador. Ele quer rodar um novo site público de agendamento no
+  Azure, conectado ao sistema de prontuários.
+question: >
+  Qual modelo de nuvem o grupo hospitalar usa?
+options:
+  - { id: a, text: "Nuvem pública" }
+  - { id: b, text: "Nuvem privada" }
+  - { id: c, text: "Nuvem híbrida" }
+  - { id: d, text: "Nuvem comunitária" }
+explanation:
+  correct: >
+    Uma nuvem híbrida combina um ambiente privado, aqui o datacenter do próprio
+    hospital, com a nuvem pública, conectados para que as cargas trabalhem juntas.
+  wrong:
+    a: "Parte da carga fica no datacenter do hospital, então não é só nuvem pública."
+    b: "O site de agendamento roda no Azure, uma nuvem pública, então não é só nuvem privada."
+    d: "Nuvem comunitária não está entre os modelos do guia de habilidades do AZ-900, e nada no cenário descreve um ambiente comunitário compartilhado."

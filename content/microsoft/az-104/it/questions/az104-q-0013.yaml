@@ -1,0 +1,16 @@
+id: az104-q-0013
+exam: az-104
+lang: it
+scenario: "Un partner di stampa necessita dell'accesso in sola lettura a un contenitore blob per sette giorni, senza ricevere alcuna chiave dell'account."
+question: "Che cosa occorre fornire?"
+options:
+  - { id: a, text: "Chiave di accesso dell'account di archiviazione" }
+  - { id: b, text: "Un token SAS con autorizzazione di lettura e scadenza a sette giorni" }
+  - { id: c, text: "Ruolo Owner sulla sottoscrizione" }
+  - { id: d, text: "Accesso anonimo pubblico sull'account" }
+explanation:
+  correct: "Una firma di accesso condiviso concede autorizzazioni limitate su risorse specifiche per un periodo definito."
+  wrong:
+    a: "Concede l'accesso completo all'account."
+    c: "Decisamente troppo ampio."
+    d: "Espone i dati a chiunque."

@@ -1,0 +1,16 @@
+id: cissp-q-0038
+exam: isc2-cissp
+lang: ja
+scenario: "あるアーキテクチャでは、社内ネットワークの内部からのリクエストであればIDを確認することなくすべて信頼します。"
+question: "この暗黙の信頼を取り除くモデルはどれですか。"
+options:
+  - { id: a, text: "境界のみのセキュリティ" }
+  - { id: b, text: "隠蔽によるセキュリティ（Security through obscurity）" }
+  - { id: c, text: "ゼロトラスト（Zero trust）" }
+  - { id: d, text: "オープンアクセス" }
+explanation:
+  correct: "ゼロトラストは、ネットワーク上の位置にかかわらず、すべてのリクエストを認証および認可します。"
+  wrong:
+    a: "それこそが現在の問題です。"
+    b: "設計を隠してもリクエストを検証することにはなりません。"
+    d: "正反対の考え方です。"

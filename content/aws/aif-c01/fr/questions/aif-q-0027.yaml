@@ -1,0 +1,16 @@
+id: aif-q-0027
+exam: aif-c01
+lang: fr
+scenario: "Une agence de presse souhaite une métrique automatique pour comparer des traductions automatiques à des traductions de référence."
+question: "Quelle métrique est conçue pour la traduction ?"
+options:
+  - { id: a, text: "BLEU" }
+  - { id: b, text: "ROUGE" }
+  - { id: c, text: "Rappel (recall)" }
+  - { id: d, text: "Latence" }
+explanation:
+  correct: "BLEU compare les n-grammes de la sortie avec des traductions de référence. C'est une métrique standard pour la traduction."
+  wrong:
+    b: "ROUGE sert surtout à évaluer les résumés."
+    c: "Le rappel est une métrique de classification."
+    d: "La latence mesure la vitesse."

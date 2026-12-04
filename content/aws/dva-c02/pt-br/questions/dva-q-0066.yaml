@@ -1,0 +1,16 @@
+id: dva-q-0066
+exam: dva-c02
+lang: pt-br
+scenario: "Clientes de uma REST API passam a receber respostas 429 de repente durante uma campanha de marketing."
+question: "O que as respostas indicam?"
+options:
+  - { id: a, text: "As requisições excedem os limites de throttling da conta, do stage, do método ou do plano de uso" }
+  - { id: b, text: "A função Lambda gerou uma exceção" }
+  - { id: c, text: "O chamador não tem permissão do IAM" }
+  - { id: d, text: "O caminho não existe" }
+explanation:
+  correct: "O API Gateway retorna 429 Too Many Requests quando a taxa de requisições ou os limites de rajada são excedidos."
+  wrong:
+    b: "Isso geralmente retorna 5xx."
+    c: "Isso retorna 403."
+    d: "Isso retorna 404 ou 403."

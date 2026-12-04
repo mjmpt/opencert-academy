@@ -1,0 +1,16 @@
+id: saa-q-0047
+exam: saa-c03
+lang: es
+scenario: "Una aplicación en EC2 necesita leer objetos de un bucket de S3."
+question: "¿Cuál es la forma más segura de conceder acceso?"
+options:
+  - { id: a, text: "Guardar en la instancia las claves de acceso de un usuario de IAM" }
+  - { id: b, text: "Asociar un rol de IAM con una política que permita leer ese bucket" }
+  - { id: c, text: "Hacer público el bucket" }
+  - { id: d, text: "Usar las claves de la cuenta raíz" }
+explanation:
+  correct: "Los roles de instancia proporcionan credenciales temporales limitadas por política."
+  wrong:
+    a: "Credenciales de larga duración en disco."
+    c: "Expone los datos."
+    d: "Nunca para aplicaciones."

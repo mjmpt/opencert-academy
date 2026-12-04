@@ -1,0 +1,16 @@
+id: aplus-q-0071
+exam: aplus
+lang: de
+scenario: "Ein NAS meldet sein RAID-5-Array als beeinträchtigt (degraded) mit einem ausgefallenen Laufwerk."
+question: "Was ist die richtige Maßnahme?"
+options:
+  - { id: a, text: "Ein weiteres Laufwerk entfernen, um es zu testen" }
+  - { id: b, text: "Backups bestätigen, das defekte Laufwerk durch ein kompatibles ersetzen und den Wiederaufbau überwachen" }
+  - { id: c, text: "Ignorieren; RAID 5 funktioniert weiterhin" }
+  - { id: d, text: "Das Array neu formatieren" }
+explanation:
+  correct: "Beeinträchtigte Arrays erfordern einen schnellen Austausch und einen sorgfältigen Wiederaufbau."
+  wrong:
+    a: "Könnte zum Ausfall des Arrays führen."
+    c: "Ein weiterer Ausfall führt zum Datenverlust."
+    d: "Zerstört Daten."

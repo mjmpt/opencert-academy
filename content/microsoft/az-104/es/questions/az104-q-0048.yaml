@@ -1,0 +1,16 @@
+id: az104-q-0048
+exam: az-104
+lang: es
+scenario: "El equipo quiere seguir la latencia y la pérdida de paquetes a lo largo del tiempo entre la capa web y un servicio de pagos local, con alertas."
+question: "¿Qué función se ajusta?"
+options:
+  - { id: a, text: "Registro de actividad" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Verificación de flujo IP" }
+  - { id: d, text: "Connection Monitor de Network Watcher" }
+explanation:
+  correct: "Connection Monitor prueba de forma continua la conectividad, la latencia y la pérdida de paquetes entre puntos finales, y puede generar alertas."
+  wrong:
+    a: "Son eventos del plano de control."
+    b: "Son recomendaciones."
+    c: "Es una comprobación puntual de NSG."

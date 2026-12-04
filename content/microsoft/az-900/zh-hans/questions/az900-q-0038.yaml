@@ -1,0 +1,16 @@
+id: az900-q-0038
+exam: az-900
+lang: zh-hans
+scenario: "一家分销公司必须在六周内腾出其服务器机房。它拥有 25 台运行各种旧业务应用程序的服务器。由于没有时间重写任何内容，这些服务器必须以尽可能少的更改迁移到 Azure。"
+question: "哪种云服务类型适合此迁移？"
+options:
+  - { id: a, text: "基础设施即服务 (IaaS)" }
+  - { id: b, text: "平台即服务 (PaaS)" }
+  - { id: c, text: "软件即服务 (SaaS)" }
+  - { id: d, text: "无服务器函数" }
+explanation:
+  correct: "将现有服务器迁移到几乎没有或没有更改的云虚拟机是直接迁移（lift-and-shift），这是典型的 IaaS 用例。公司保留对操作系统和应用程序的控制权，就像在本地部署时一样。"
+  wrong:
+    b: "PaaS 需要将应用程序适配到托管平台，目前没有时间这样做。"
+    c: "SaaS 用成品替换应用程序。这些是公司自己的应用程序。"
+    d: "Serverless functions 运行事件驱动的小段代码，而不是整个现有服务器。"

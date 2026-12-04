@@ -1,0 +1,16 @@
+id: saa-q-0009
+exam: saa-c03
+lang: ja
+scenario: "あるモバイルアプリでは、MFA 付きのユーザーサインアップおよびサインインと、ソーシャル ID プロバイダーによるログインが必要です。"
+question: "どのサービスが適していますか？"
+options:
+  - { id: a, text: "AWS IAM Identity Center" }
+  - { id: b, text: "Amazon Cognito ユーザープール" }
+  - { id: c, text: "AWS Directory Service" }
+  - { id: d, text: "AWS STS 単体" }
+explanation:
+  correct: "Cognito ユーザープールは、サインアップ、サインイン、MFA、およびソーシャルやエンタープライズプロバイダーとのフェデレーションといった顧客向けアイデンティティ機能を提供します。"
+  wrong:
+    a: "Identity Center は従業員が AWS アカウントや業務アプリにアクセスするためのサービスです。"
+    c: "これは Active Directory を提供するサービスです。"
+    d: "STS は認証情報を発行しますが、ユーザーディレクトリは提供しません。"

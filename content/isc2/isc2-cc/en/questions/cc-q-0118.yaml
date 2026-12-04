@@ -1,0 +1,31 @@
+id: cc-q-0118
+exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tool reports that a server's settings no longer match its approved baseline."
+question: "Which practice is this part of?"
+options:
+  - { id: a, text: "Incident recovery" }
+  - { id: b, text: "Identity proofing" }
+  - { id: c, text: "Configuration management (drift detection)" }
+  - { id: d, text: "Data classification" }
+answer: [c]
+explanation:
+  correct: "Configuration management keeps systems at approved baselines."
+  wrong:
+    a: "After an incident."
+    b: "About people."
+    d: "About data sensitivity."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

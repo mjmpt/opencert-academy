@@ -1,0 +1,16 @@
+id: az104-q-0019
+exam: az-104
+lang: it
+scenario: "Un'autorità di regolamentazione richiede che l'azienda controlli e ruoti le chiavi che crittografano i dati di archiviazione inattivi."
+question: "Che cosa occorre configurare?"
+options:
+  - { id: a, text: "Chiavi gestite dal cliente in Azure Key Vault" }
+  - { id: b, text: "Disabilitare la crittografia" }
+  - { id: c, text: "Token SAS" }
+  - { id: d, text: "Solo chiavi gestite da Microsoft" }
+explanation:
+  correct: "Le chiavi gestite dal cliente archiviate in Key Vault o Managed HSM consentono all'azienda di controllare e ruotare le chiavi di crittografia."
+  wrong:
+    b: "La crittografia dei dati inattivi non può essere disabilitata e violerebbe il requisito."
+    c: "Accesso, non crittografia."
+    d: "Microsoft controlla tali chiavi."

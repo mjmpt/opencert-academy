@@ -1,0 +1,16 @@
+id: az900-q-0118
+exam: az-900
+lang: zh-hans
+scenario: "管理员需要一个通用的存储账户来支持 Blob、文件、队列和表，并具备所有冗余选项。"
+question: "推荐使用哪种账户类型？"
+options:
+  - { id: a, text: "标准通用 v2 (Standard general-purpose v2)" }
+  - { id: b, text: "高级页面 Blob" }
+  - { id: c, text: "高级文件共享" }
+  - { id: d, text: "高级块 Blob" }
+explanation:
+  correct: "标准通用 v2 账户支持所有核心存储服务，是通常的选择。"
+  wrong:
+    b: "仅支持页面 Blob。"
+    c: "仅支持文件。"
+    d: "仅支持块 Blob。"
