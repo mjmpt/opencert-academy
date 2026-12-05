@@ -1,6 +1,6 @@
 # Termos de Uso: edição para navegador
 
-Versão 2026-12-04. Estes termos cobrem a edição para navegador do OpenCert Academy, a versão do site que funciona no seu navegador, guarda o seu progresso no seu próprio dispositivo e não tem contas.
+Versão 2026-12-05. Estes termos cobrem a edição para navegador do OpenCert Academy, a versão do site que funciona no seu navegador, guarda o seu progresso no seu próprio dispositivo e não tem contas.
 
 > **A versão curta.**
 >
@@ -126,6 +126,6 @@ Se um tribunal considerar inválida alguma parte destes termos, o resto continua
 - Perguntas sobre estes termos ou sobre o conteúdo: abra um issue no repositório do projeto no GitHub (o link "Relatar um problema" no final de cada página). Os issues são públicos, então não inclua dados pessoais.
 - Problemas de segurança: o informe privado de vulnerabilidades do GitHub para o repositório.
 
-O nome legal e o endereço postal do operador serão publicados nesta página antes do lançamento público.
+O OpenCert Academy é um projeto gratuito e de código aberto, sem nenhuma empresa por trás. O repositório público no GitHub é o ponto de contato para tudo o que estes termos cobrem.
 
 *Se as versões destes termos em diferentes idiomas diferirem, aplica-se a versão no idioma do site que você usa.*

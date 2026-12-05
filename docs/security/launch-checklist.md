@@ -40,6 +40,26 @@ Baselines: CIS Debian/Ubuntu Level 1 for the server, OWASP ASVS 4.0 Level 2 for 
 | V5 | Verify | Independent penetration test of auth (and payments, before premium opens) | | | |
 | L1 | Legal | Terms of service, privacy policy, DMCA contact, vendor disclaimer footer live | | | |
 
+## Browser edition (GitHub Pages)
+
+The table above is the gate for the hosted edition (own VM, accounts, email). It stays open until that edition goes live.
+
+The browser edition has no server, no accounts, no database and no email: it is a set of static files served by GitHub Pages, and progress stays in the visitor's browser. Items S1 to S9, A2 to A8, A10, E1 to E3, D1, D2, D4, D5, V3 and V5 have nothing to apply to. Its own gate:
+
+| # | Check | Result | Date | Evidence |
+|---|---|---|---|---|
+| B1 | Meta CSP on every static page, no unsafe-inline, nothing loaded from other domains (`StaticCSP` in `app/internal/web/static.go`) | PASS | 2026-12-05 | `TestStaticPages`; `evidence/2026-12-05-browser-edition.md` |
+| B2 | No analytics, ads, cookies or third-party scripts | PASS | 2026-12-05 | Privacy Notice section 6; static build grep in the evidence file |
+| B3 | Templates auto-escape; lesson Markdown drops raw HTML (same code as A2) | PASS | 2026-12-05 | `go test ./...` in CI |
+| B4 | govulncheck, gosec and tests clean; CI and Pages Actions pinned by commit SHA (A9) | PASS | 2026-12-05 | `app/scan.sh` on 2026-12-05, `.github/workflows/*.yml` |
+| B5 | No secrets in the repository; GitHub secret scanning and push protection on, 0 alerts (S8) | PASS | 2026-12-05 | GitHub API, evidence file |
+| B6 | HTTPS enforced by GitHub Pages | PASS | 2026-12-05 | GitHub API `https_enforced: true` |
+| B7 | Private vulnerability reporting on; `SECURITY.md` explains how to report | PASS | 2026-12-05 | GitHub API, `SECURITY.md` |
+| B8 | Browser-edition Terms of Use and Privacy Notice in 16 languages, vendor disclaimer footer on every page (L1); lawyer review done | PASS | 2026-12-05 | `legal/<lang>/terms-browser.md`, `privacy-browser.md` |
+| B9 | Site built in CI with 0 missing internal links; deploy started by a person (workflow_dispatch only) | PASS | 2026-12-05 | `pages` workflow run |
+
+GitHub Pages cannot send HTTP headers (HSTS, X-Frame-Options), so V2 does not apply in full; the meta CSP covers scripts, styles and connections.
+
 ## Implementation status (not a PASS)
 
 Code for these items exists in `app/` as of 2026-11-21. None is marked PASS: evidence has to come from the production VM and be saved here.

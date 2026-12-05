@@ -1,6 +1,6 @@
 # Terms of Use: browser edition
 
-Version 2026-12-04. These terms cover the browser edition of OpenCert Academy, the version of the site that runs in your browser, keeps your progress on your own device and has no accounts.
+Version 2026-12-05. These terms cover the browser edition of OpenCert Academy, the version of the site that runs in your browser, keeps your progress on your own device and has no accounts.
 
 > **The short version.**
 >
@@ -126,6 +126,6 @@ If a court finds part of these terms invalid, the rest stays in force.
 - Questions about these terms or about the content: open an issue in the project repository on GitHub (the "Report a problem" link at the bottom of every page). Issues are public, so do not include personal details.
 - Security problems: GitHub's private vulnerability reporting for the repository.
 
-The operator's legal name and postal address will be published on this page before the public launch.
+OpenCert Academy is a free, open-source project with no company behind it. The public repository on GitHub is its contact point for everything these terms cover.
 
 *If the versions of these terms in different languages differ, the version in the language of the site you use applies.*

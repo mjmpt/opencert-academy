@@ -1,6 +1,6 @@
 # Ketentuan Penggunaan: edisi browser
 
-Versi 2026-12-04. Ketentuan ini berlaku untuk edisi browser OpenCert Academy, yaitu versi situs yang berjalan di browser Anda, menyimpan kemajuan belajar di perangkat Anda, dan tidak memiliki akun.
+Versi 2026-12-05. Ketentuan ini berlaku untuk edisi browser OpenCert Academy, yaitu versi situs yang berjalan di browser Anda, menyimpan kemajuan belajar di perangkat Anda, dan tidak memiliki akun.
 
 > **Ringkasannya.**
 >
@@ -126,6 +126,6 @@ Jika pengadilan menyatakan sebagian ketentuan ini tidak sah, bagian lainnya teta
 - Pertanyaan tentang ketentuan ini atau tentang konten: buka isu di repositori proyek di GitHub (tautan "Laporkan masalah" di bagian bawah setiap halaman). Isu bersifat publik, jadi jangan sertakan data pribadi.
 - Masalah keamanan: pelaporan kerentanan privat GitHub untuk repositori ini.
 
-Nama hukum dan alamat pos operator akan dipublikasikan di halaman ini sebelum peluncuran publik.
+OpenCert Academy adalah proyek gratis dan sumber terbuka tanpa perusahaan di belakangnya. Repositori publik di GitHub adalah titik kontak untuk semua hal yang diatur oleh ketentuan ini.
 
 *Jika versi ketentuan dalam bahasa yang berbeda tidak sama, versi dalam bahasa situs yang Anda gunakan yang berlaku.*

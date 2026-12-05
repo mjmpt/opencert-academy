@@ -1,6 +1,6 @@
 # Nutzungsbedingungen: Browser-Ausgabe
 
-Version 2026-12-04. Diese Bedingungen gelten für die Browser-Ausgabe von OpenCert Academy, also die Version der Website, die in Ihrem Browser läuft, Ihren Fortschritt auf Ihrem eigenen Gerät speichert und keine Konten hat.
+Version 2026-12-05. Diese Bedingungen gelten für die Browser-Ausgabe von OpenCert Academy, also die Version der Website, die in Ihrem Browser läuft, Ihren Fortschritt auf Ihrem eigenen Gerät speichert und keine Konten hat.
 
 > **Kurzfassung.**
 >
@@ -126,6 +126,6 @@ Wenn ein Gericht einen Teil dieser Bedingungen für unwirksam hält, bleibt der 
 - Fragen zu diesen Bedingungen oder zu den Inhalten: öffnen Sie ein Issue im Projektrepository auf GitHub (der Link "Problem melden" am Ende jeder Seite). Issues sind öffentlich, enthalten Sie also keine persönlichen Daten.
 - Sicherheitsprobleme: die private Schwachstellenmeldung (private vulnerability reporting) auf GitHub für das Repository.
 
-Der rechtliche Name und die Postanschrift des Betreibers werden auf dieser Seite vor der öffentlichen Veröffentlichung bekannt gegeben.
+OpenCert Academy ist ein kostenloses Open-Source-Projekt, hinter dem kein Unternehmen steht. Das öffentliche Repository auf GitHub ist die Anlaufstelle für alles, was diese Bedingungen regeln.
 
 *Wenn die Fassungen dieser Bedingungen in verschiedenen Sprachen abweichen, gilt die Fassung in der Sprache der Website, die Sie nutzen.*

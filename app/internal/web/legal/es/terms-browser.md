@@ -1,6 +1,6 @@
 # Condiciones de uso: edición para navegador
 
-Versión 2026-12-04. Estas condiciones cubren la edición para navegador de OpenCert Academy, la versión del sitio que funciona en su navegador, guarda su progreso en su propio dispositivo y no tiene cuentas.
+Versión 2026-12-05. Estas condiciones cubren la edición para navegador de OpenCert Academy, la versión del sitio que funciona en su navegador, guarda su progreso en su propio dispositivo y no tiene cuentas.
 
 > **La versión corta.**
 >
@@ -126,6 +126,6 @@ Si un tribunal declara inválida alguna parte de estas condiciones, el resto sig
 - Preguntas sobre estas condiciones o sobre el contenido: abra un issue en el repositorio del proyecto en GitHub (el enlace "Informar de un problema" al final de cada página). Los issues son públicos, así que no incluya datos personales.
 - Problemas de seguridad: el informe privado de vulnerabilidades de GitHub para el repositorio.
 
-El nombre legal y la dirección postal del operador se publicarán en esta página antes del lanzamiento público.
+OpenCert Academy es un proyecto gratuito y de código abierto, sin ninguna empresa detrás. El repositorio público en GitHub es el punto de contacto para todo lo que cubren estos términos.
 
 *Si las versiones de estas condiciones en diferentes idiomas difieren, se aplica la versión en el idioma del sitio que usted usa.*
