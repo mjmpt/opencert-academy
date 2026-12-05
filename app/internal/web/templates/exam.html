@@ -100,7 +100,7 @@
       <h2>{{template "icon" "timer"}} {{.T "exam.practice"}}</h2>
       {{if .D.pool}}
         {{$sf := .D.sim}}
-        <p>{{.T "exam.pool" .D.pool}} {{.T "exam.sim_note"}}</p>
+        <p>{{.T "exam.pool" .D.pool}} {{if .Static}}{{.T "static.sim_note"}}{{else}}{{.T "exam.sim_note"}}{{end}}</p>
         <dl class="facts simfacts">
           <dt>{{.T "exam.sim_questions"}}</dt><dd>{{$sf.Questions}}{{if has $sf.Estimated "questions"}} <span class="est">({{.T "result.estimate"}})</span>{{end}}</dd>
           <dt>{{.T "exam.sim_time"}}</dt><dd>{{.T "exam.minutes" $sf.Minutes}}{{if has $sf.Estimated "minutes"}} <span class="est">({{.T "result.estimate"}})</span>{{end}}</dd>

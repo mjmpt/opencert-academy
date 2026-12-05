@@ -183,6 +183,7 @@
   "exam.facts_note": "Copied from the vendor's pages. Check them before you book, since vendors change exams often.",
   "exam.practice": "Practice simulation",
   "exam.sim_note": "Questions follow the domain weights of the official skills outline. Answers are scored on the server when you submit.",
+  "static.sim_note": "Questions follow the domain weights of the official skills outline. Answers are scored in your browser when you submit.",
   "exam.login_to_start": "Sign in to start a simulation and keep your results.",
   "exam.pool": "%d questions in the pool.",
   "exam.short_pool": "The pool is still small, so this is a shorter practice set with the same time per question as the real exam.",

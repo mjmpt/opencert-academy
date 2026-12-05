@@ -183,6 +183,7 @@
   "exam.facts_note": "Repris des pages de l'éditeur. Vérifiez-les avant de vous inscrire, car les éditeurs modifient souvent leurs examens.",
   "exam.practice": "Simulation d'entraînement",
   "exam.sim_note": "Les questions respectent les pondérations des domaines du programme officiel. Les réponses sont notées sur le serveur à l'envoi.",
+  "static.sim_note": "Les questions respectent les pondérations des domaines du programme officiel. Les réponses sont notées dans votre navigateur à l'envoi.",
   "exam.login_to_start": "Connectez-vous pour lancer une simulation et conserver vos résultats.",
   "exam.pool": "%d questions dans la banque.",
   "exam.short_pool": "La banque de questions est encore petite : cette série est donc plus courte, avec le même temps par question que l'examen réel.",

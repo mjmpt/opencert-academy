@@ -183,6 +183,7 @@
   "exam.facts_note": "Copiado de las páginas del fabricante. Compruébelo antes de reservar, porque los exámenes cambian a menudo.",
   "exam.practice": "Simulacro",
   "exam.sim_note": "Las preguntas siguen los pesos de los dominios del temario oficial. Las respuestas se corrigen en el servidor cuando las envía.",
+  "static.sim_note": "Las preguntas siguen los pesos de los dominios del temario oficial. Las respuestas se corrigen en su navegador cuando las envía.",
   "exam.login_to_start": "Inicie sesión para hacer un simulacro y guardar sus resultados.",
   "exam.pool": "%d preguntas en el banco.",
   "exam.short_pool": "El banco todavía es pequeño, así que este es un simulacro más corto, con el mismo tiempo por pregunta que el examen real.",

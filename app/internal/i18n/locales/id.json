@@ -183,6 +183,7 @@
   "exam.facts_note": "Disalin dari halaman resmi vendor. Periksa kembali sebelum mendaftar karena vendor sering memperbarui ujian.",
   "exam.practice": "Simulasi latihan",
   "exam.sim_note": "Soal mengikuti bobot domain pada silabus keterampilan resmi. Jawaban dinilai di server saat Anda mengirimkannya.",
+  "static.sim_note": "Soal mengikuti bobot domain pada silabus keterampilan resmi. Jawaban dinilai di browser Anda saat Anda mengirimkannya.",
   "exam.login_to_start": "Masuk untuk memulai simulasi dan menyimpan hasil Anda.",
   "exam.pool": "%d soal tersedia di bank soal.",
   "exam.short_pool": "Bank soal masih kecil, sehingga ini adalah paket latihan yang lebih singkat dengan waktu per soal yang sama seperti ujian asli.",

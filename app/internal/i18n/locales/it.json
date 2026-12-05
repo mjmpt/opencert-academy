@@ -183,6 +183,7 @@
   "exam.facts_note": "Dati ripresi dalle pagine del fornitore. Li verifichi prima di prenotare, poiché i fornitori aggiornano frequentemente gli esami.",
   "exam.practice": "Simulazione d'esame",
   "exam.sim_note": "Le domande seguono i pesi dei domini del programma ufficiale delle competenze. Le risposte vengono valutate sul server al momento dell'invio.",
+  "static.sim_note": "Le domande seguono i pesi dei domini del programma ufficiale delle competenze. Le risposte vengono valutate nel Suo browser al momento dell'invio.",
   "exam.login_to_start": "Acceda per avviare una simulazione e conservare i risultati.",
   "exam.pool": "%d domande disponibili nel repertorio.",
   "exam.short_pool": "Il repertorio è ancora ridotto, quindi si tratta di una serie di pratica più breve con lo stesso tempo per domanda dell'esame reale.",

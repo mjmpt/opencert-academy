@@ -183,6 +183,7 @@
   "exam.facts_note": "Copiado das páginas do fabricante. Confira antes de agendar, porque os exames mudam com frequência.",
   "exam.practice": "Simulado",
   "exam.sim_note": "As questões seguem os pesos dos domínios do roteiro oficial. As respostas são corrigidas no servidor quando você envia.",
+  "static.sim_note": "As questões seguem os pesos dos domínios do roteiro oficial. As respostas são corrigidas no seu navegador quando você envia.",
   "exam.login_to_start": "Entre para fazer um simulado e guardar seus resultados.",
   "exam.pool": "%d questões no banco.",
   "exam.short_pool": "O banco ainda é pequeno, então este é um simulado mais curto, com o mesmo tempo por questão do exame real.",

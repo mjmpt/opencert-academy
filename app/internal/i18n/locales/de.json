@@ -183,6 +183,7 @@
   "exam.facts_note": "Von den Seiten des Herstellers übernommen. Prüfen Sie diese Angaben vor der Buchung, da Hersteller Prüfungen regelmäßig ändern.",
   "exam.practice": "Prüfungssimulation",
   "exam.sim_note": "Die Fragen folgen der Domänengewichtung des offiziellen Prüfungsleitfadens. Die Antworten werden nach dem Absenden auf dem Server ausgewertet.",
+  "static.sim_note": "Die Fragen folgen der Domänengewichtung des offiziellen Prüfungsleitfadens. Die Antworten werden nach dem Absenden in Ihrem Browser ausgewertet.",
   "exam.login_to_start": "Melden Sie sich an, um eine Simulation zu starten und Ihre Ergebnisse zu speichern.",
   "exam.pool": "%d Fragen im Fragenpool.",
   "exam.short_pool": "Der Fragenpool ist noch klein, daher handelt es sich um eine kürzere Übungseinheit mit derselben Zeit pro Frage wie in der echten Prüfung.",
