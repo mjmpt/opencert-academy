@@ -2,7 +2,7 @@
 id: cc-l-5.5
 exam: isc2-cc
 lang: es
-title: "\"Pruebas de seguridad: escaneos de vulnerabilidades, pruebas de penetración, auditorías y red teaming de IA\""
+title: "Pruebas de seguridad: escaneos de vulnerabilidades, pruebas de penetración, auditorías y red teaming de IA"
 summary: "Cómo comprueban las organizaciones que sus controles funcionan: evaluación y escaneo de vulnerabilidades, pruebas de penetración y sus reglas de compromiso, auditorías y evaluaciones, revisiones de código y configuración, y red teaming de sistemas de IA frente a riesgos como la inyección de instrucciones."
 ---
 

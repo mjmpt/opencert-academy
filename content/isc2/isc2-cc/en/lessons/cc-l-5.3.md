@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-5.3]
 lang: en
-title: "\"Incident response: preparation, detection, containment, recovery and lessons learned\""
+title: "Incident response: preparation, detection, containment, recovery and lessons learned"
 summary: "What a security incident is, the incident response life cycle from preparation through detection and analysis, containment, eradication and recovery to post-incident review, plus the roles, communication and evidence handling that make it work."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-2.1]
 lang: en
-title: "\"Planning governance, risk and compliance (GRC)\""
+title: "Planning governance, risk and compliance (GRC)"
 summary: "How an organization plans governance, risk and compliance as one program: setting roles and scope, choosing a framework, mapping legal and contractual requirements to controls, assessing gaps, and tracking evidence for audits."
 origin: ai-draft
 sources:

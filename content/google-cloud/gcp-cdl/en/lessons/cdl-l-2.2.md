@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-2.2]
 lang: en
-title: "\"Choosing a Google Cloud data product: Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, BigQuery and Cloud Storage\""
+title: "Choosing a Google Cloud data product: Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, BigQuery and Cloud Storage"
 summary: "Relational and non-relational data, SQL and NoSQL, object storage, and which Google Cloud data product fits each business use case."
 origin: ai-draft
 sources:

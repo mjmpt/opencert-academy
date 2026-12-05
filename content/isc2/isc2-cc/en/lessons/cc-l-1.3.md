@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-1.3]
 lang: en
-title: "\"Governance: policies, standards, procedures, guidelines, regulations and frameworks\""
+title: "Governance: policies, standards, procedures, guidelines, regulations and frameworks"
 summary: "How governance documents fit together (policies, standards, procedures, guidelines), where laws, regulations and contracts come in, and how frameworks such as the NIST Cybersecurity Framework give a structure for the whole program."
 origin: ai-draft
 sources:

@@ -2,7 +2,7 @@
 id: cc-l-5.4
 exam: isc2-cc
 lang: es
-title: "\"Protección de activos: inventario, propiedad, seguridad física y manejo seguro\""
+title: "Protección de activos: inventario, propiedad, seguridad física y manejo seguro"
 summary: "Cómo una organización protege sus activos: construir y mantener un inventario, asignar responsables, valorar y clasificar los activos, protegerlos físicamente (instalaciones, salas, dispositivos) y manejarlos de forma segura desde la compra hasta la baja."
 ---
 

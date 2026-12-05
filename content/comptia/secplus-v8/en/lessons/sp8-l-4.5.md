@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.5]
 lang: en
-title: "\"Identity and access management: provisioning, identity proofing, federation, SSO and MFA\""
+title: "Identity and access management: provisioning, identity proofing, federation, SSO and MFA"
 summary: "The account life cycle, identity proofing and attestation, how SAML, OAuth, OpenID Connect and LDAP fit together, and how MFA factors and methods compare."
 origin: ai-draft
 sources:

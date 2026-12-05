@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-2.5]
 lang: en
-title: "\"Indicators of malicious activity: malware, physical attacks and indicators of compromise\""
+title: "Indicators of malicious activity: malware, physical attacks and indicators of compromise"
 summary: "How malware families and physical attacks show up on systems, and the account, resource and logging indicators that point to compromise."
 origin: ai-draft
 sources:

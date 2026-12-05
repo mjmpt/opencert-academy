@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-5.2]
 lang: en
-title: "\"Risk management: identification, assessment, analysis, register, treatment, BIA and SLE/ALE\""
+title: "Risk management: identification, assessment, analysis, register, treatment, BIA and SLE/ALE"
 summary: "How organizations find, measure, record and treat risk, including the quantitative formulas and the business decisions around risk appetite."
 origin: ai-draft
 sources:

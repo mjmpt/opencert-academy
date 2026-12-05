@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.4]
 lang: en
-title: "\"Using data types in security monitoring: full packet, session, transaction, statistical, metadata, alert\""
+title: "Using data types in security monitoring: full packet, session, transaction, statistical, metadata, alert"
 summary: "The six data types used in network security monitoring (full packet capture, session data, transaction data, statistical data, metadata and alert data), what each contains, its cost and retention, and how analysts move between them during an investigation."
 origin: ai-draft
 sources:

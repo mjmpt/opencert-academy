@@ -2,7 +2,7 @@
 id: cc-l-2.3
 exam: isc2-cc
 lang: es
-title: "\"Concienciación en seguridad: enseñar a las personas a detectar y reportar amenazas\""
+title: "Concienciación en seguridad: enseñar a las personas a detectar y reportar amenazas"
 summary: "Por qué las personas son a la vez un objetivo y una defensa, las técnicas de ingeniería social que usan los atacantes (phishing, vishing, pretexting, tailgating y falsificaciones hechas con IA), y cómo construir un programa de concienciación que cambie el comportamiento y lo mida."
 ---
 

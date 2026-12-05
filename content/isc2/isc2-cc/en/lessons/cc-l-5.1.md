@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-5.1]
 lang: en
-title: "\"Data security: classification, encryption, hashing, retention and disposal\""
+title: "Data security: classification, encryption, hashing, retention and disposal"
 summary: "How data is protected across its life cycle: classification and labelling, data states, symmetric and asymmetric encryption, hashing and digital signatures, data loss prevention, retention and secure disposal of media."
 origin: ai-draft
 sources:

@@ -24,7 +24,17 @@ self.addEventListener("fetch", function (ev) {
     ev.respondWith(caches.open(ASSETS).then(function (c) {
       return c.match(req).then(function (hit) {
         return hit || fetch(req).then(function (res) {
-          if (res.ok) c.put(req, res.clone());
+          if (res.ok) {
+            c.put(req, res.clone());
+            // A new version of an asset replaces the old ones (?v= changes
+            // with every release), so the cache does not grow per release.
+            c.keys().then(function (ks) {
+              ks.forEach(function (k) {
+                var u = new URL(k.url);
+                if (u.pathname === url.pathname && u.search !== url.search) c.delete(k);
+              });
+            });
+          }
           return res;
         });
       });

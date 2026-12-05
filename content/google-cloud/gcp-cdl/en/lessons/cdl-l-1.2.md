@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-1.2]
 lang: en
-title: "\"Cloud models and service models: private, hybrid, multicloud, IaaS, PaaS and SaaS\""
+title: "Cloud models and service models: private, hybrid, multicloud, IaaS, PaaS and SaaS"
 summary: "When an organization picks private cloud, hybrid cloud or multicloud, and how IaaS, PaaS and SaaS split the work between customer and provider."
 origin: ai-draft
 sources:

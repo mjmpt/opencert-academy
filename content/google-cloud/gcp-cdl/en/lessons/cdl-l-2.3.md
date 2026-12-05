@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-2.3]
 lang: en
-title: "\"Smart analytics and streaming: Looker, BigQuery, Pub/Sub, Dataflow and Managed Service for Apache Spark\""
+title: "Smart analytics and streaming: Looker, BigQuery, Pub/Sub, Dataflow and Managed Service for Apache Spark"
 summary: "How Looker brings governed data to every team, why real-time streaming analytics matters, and which Google Cloud products build modern data pipelines."
 origin: ai-draft
 sources:

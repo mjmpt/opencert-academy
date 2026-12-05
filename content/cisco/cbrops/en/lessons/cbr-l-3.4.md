@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-3.4]
 lang: en
-title: "\"Evidence types: best, corroborative and indirect evidence, and disk images\""
+title: "Evidence types: best, corroborative and indirect evidence, and disk images"
 summary: "How to classify evidence from logs and artifacts as best evidence, corroborative evidence or indirect (circumstantial) evidence, how altered and original disk images relate to best evidence, and how hashing proves an image is unchanged."
 origin: ai-draft
 sources:

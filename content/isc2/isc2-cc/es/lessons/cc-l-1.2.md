@@ -2,7 +2,7 @@
 id: cc-l-1.2
 exam: isc2-cc
 lang: es
-title: "\"Gestión de riesgos: activos, amenazas, vulnerabilidades, probabilidad, impacto y tratamiento\""
+title: "Gestión de riesgos: activos, amenazas, vulnerabilidades, probabilidad, impacto y tratamiento"
 summary: "El vocabulario del riesgo (activo, amenaza, vulnerabilidad, probabilidad, impacto), cómo funciona una evaluación de riesgos cualitativa y sencilla, las cuatro formas de tratar un riesgo, y cómo el apetito y la tolerancia al riesgo guían la elección."
 ---
 

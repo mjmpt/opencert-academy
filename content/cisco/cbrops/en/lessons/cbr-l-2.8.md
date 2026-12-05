@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.8]
 lang: en
-title: "\"Endpoint attacks: buffer overflows, command and control, malware and ransomware\""
+title: "Endpoint attacks: buffer overflows, command and control, malware and ransomware"
 summary: "How buffer overflows let attackers run code, how command and control (C2) channels work and are detected, the main malware types, and how ransomware attacks unfold, with endpoint and network signs for each."
 origin: ai-draft
 sources:

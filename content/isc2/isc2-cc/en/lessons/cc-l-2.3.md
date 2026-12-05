@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-2.3]
 lang: en
-title: "\"Security awareness: training people to spot and report threats\""
+title: "Security awareness: training people to spot and report threats"
 summary: "Why people are both a target and a defense, the social engineering techniques attackers use (phishing, vishing, pretexting, tailgating and AI-made fakes), and how to build an awareness program that changes behaviour and measures it."
 origin: ai-draft
 sources:

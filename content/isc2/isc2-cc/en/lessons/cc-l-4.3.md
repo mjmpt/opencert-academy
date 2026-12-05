@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-4.3]
 lang: en
-title: "\"Cloud security: service and deployment models, shared responsibility and common risks\""
+title: "Cloud security: service and deployment models, shared responsibility and common risks"
 summary: "The NIST definition of cloud computing (essential characteristics, service and deployment models), who secures what under the shared responsibility model, and the common cloud risks (misconfiguration, weak identity, data exposure, AI services) with their controls."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-5.2]
 lang: en
-title: "\"Security operations: hardening, patching, configuration and change management, and logging\""
+title: "Security operations: hardening, patching, configuration and change management, and logging"
 summary: "The daily work that keeps systems secure: hardening with secure baselines, patch management, configuration and change management, and collecting, protecting and reviewing logs, with a SIEM bringing them together."
 origin: ai-draft
 sources:

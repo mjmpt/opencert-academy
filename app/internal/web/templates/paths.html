@@ -1,74 +1,63 @@
-{{define "content"}}{{$g := .D.graph}}{{$role := .D.role}}
-<header class="simhead"><div><p class="eyebrow">{{.T "paths.eyebrow"}}</p><h1>{{.T "paths.h"}}</h1></div></header>
-<p class="paths-lead">{{.T "paths.lead"}}</p>
+{{define "content"}}{{$role := .D.role}}
+<header class="paths-head">
+  <p class="eyebrow">{{.T "paths.eyebrow"}}</p>
+  <h1>{{.T "paths.h"}}</h1>
+  <p class="paths-lead">{{.T "paths.lead"}}</p>
+</header>
 
-{{if .Static}}
-{{/* The static site has one page per role and per vendor: static.js opens
-     the page of the option picked. */}}
-<form class="pathform" data-static-paths>
-  <label><span>{{.T "paths.role"}}</span>
-    <select name="role"><option value="" data-href="{{.L "/paths/"}}">{{.T "paths.role_any"}}</option>{{range .D.roles}}<option value="{{.ID}}" data-href="{{$.PathsHref .ID ""}}"{{if $role}}{{if eq $role.ID .ID}} selected{{end}}{{end}}>{{$.T (print "role." .ID)}}</option>{{end}}</select>
-  </label>
-  <label><span>{{.T "paths.vendor"}}</span>
-    <select name="vendor"><option value="" data-href="{{.L "/paths/"}}">{{.T "paths.vendor_all"}}</option>{{range .D.vendors}}<option value="{{.}}" data-href="{{$.PathsHref "" .}}"{{if eq $.D.vendor .}} selected{{end}}>{{.}}</option>{{end}}</select>
-  </label>
-</form>
-{{else}}
-<form class="pathform" method="get" action="{{.L "/paths/"}}" data-autosubmit>
-  <label><span>{{.T "paths.role"}}</span>
-    <select name="role"><option value="">{{.T "paths.role_any"}}</option>{{range .D.roles}}<option value="{{.ID}}"{{if $role}}{{if eq $role.ID .ID}} selected{{end}}{{end}}>{{$.T (print "role." .ID)}}</option>{{end}}</select>
-  </label>
-  <label><span>{{.T "paths.vendor"}}</span>
-    <select name="vendor"><option value="">{{.T "paths.vendor_all"}}</option>{{range .D.vendors}}<option value="{{.}}"{{if eq $.D.vendor .}} selected{{end}}>{{.}}</option>{{end}}</select>
-  </label>
-  <label><span>{{.T "paths.goal"}}</span>
-    <select name="goal">{{range .D.levels}}<option value="{{.}}"{{if eq $.D.goal .}} selected{{end}}>{{$.T (print "level." .)}}</option>{{end}}</select>
-  </label>
-  <button class="btn">{{.T "paths.show"}}</button>
-</form>
-{{end}}
+{{/* Role and vendor choices are plain links: they work without JavaScript
+     and map to one static page per choice. */}}
+<nav class="pchoose" aria-labelledby="pc-role">
+  <h2 class="pc-h" id="pc-role">{{.T "paths.pick_role"}}</h2>
+  <ul class="proles">
+    {{range .D.roles}}<li><a class="prole{{if .Selected}} sel{{end}}" href="{{.Href}}"{{if .Selected}} aria-current="page"{{end}}>
+      <b>{{if .ID}}{{$.T (print "role." .ID)}}{{else}}{{$.T "paths.role_any"}}{{end}}</b>
+      <span class="pr-doms">{{if .ID}}{{range $i, $d := .Domains}}{{if $i}} · {{end}}{{$.T (print "domain." $d)}}{{end}}{{else}}{{$.T "paths.all_doms"}}{{end}}</span>
+    </a></li>{{end}}
+  </ul>
+  <h2 class="pc-h" id="pc-vendor">{{.T "paths.pick_vendor"}}</h2>
+  <ul class="pvendors" aria-labelledby="pc-vendor">
+    {{range .D.vendors}}<li><a class="pchip{{if .Selected}} sel{{end}}" href="{{.Href}}"{{if .Selected}} aria-current="page"{{end}}>{{.ID}}{{if .Courses}} <span class="pchip-n" title="{{$.T "home.courses_n" .Courses}}">{{.Courses}}</span>{{end}}</a></li>{{end}}
+  </ul>
+</nav>
+
 {{with $role}}<p class="roleblurb">{{$.T (print "role." .ID "_p")}}</p>{{end}}
 
-<figure class="pathgraph" dir="ltr">
-  <div class="pg-scroll" tabindex="0" aria-describedby="pg-hint">
-  <svg viewBox="0 0 {{$g.W}} {{$g.H}}" width="{{$g.W}}" height="{{$g.H}}" role="img" aria-labelledby="pg-t">
-    <title id="pg-t">{{.T "paths.graph_title"}}</title>
-    <defs><marker id="pg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="pg-arrowhead"/></marker></defs>
-    {{range $g.Cols}}<text class="pg-col" x="{{.Mid}}" y="22" text-anchor="middle">{{$.T (print "level." .Level)}}</text><line class="pg-colline" x1="{{.X}}" y1="30" x2="{{.X}}" y2="{{$g.H}}"/>{{end}}
-    {{range $g.Lanes}}{{if .Separate}}<line class="pg-lane" x1="0" y1="{{.Y}}" x2="{{$g.W}}" y2="{{.Y}}"/>{{end}}<text class="pg-vendor" x="4" y="{{.TextY}}">{{.Name}}</text>{{end}}
-    {{range $g.Edges}}<path class="pg-edge {{.State}}" d="{{.D}}" marker-end="url(#pg-arrow)"/>{{end}}
-    {{range $g.Nodes}}<a href="{{.Href}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}} class="pg-node {{.State}}"><title>{{.Tip}}</title><rect x="{{.X}}" y="{{.Y}}" width="190" height="30" rx="2"/><text x="{{add .X 10}}" y="{{add .Y 19}}">{{.C.Label}}</text>{{if .Course}}<circle class="pg-led" cx="{{add .X 178}}" cy="{{add .Y 15}}" r="4"/>{{end}}</a>{{end}}
-  </svg>
-  </div>
-  <figcaption>
-    <ul class="pg-legend">
-      <li><span class="sw on"></span>{{if $role}}{{.T "paths.legend_on"}}{{else}}{{.T "paths.legend_all"}}{{end}}</li>
-      {{if $role}}<li><span class="sw adj"></span>{{.T "paths.legend_adj"}}</li>{{end}}
-      <li><span class="sw off"></span>{{.T "paths.legend_off"}}</li>
-      <li><span class="sw led"></span>{{.T "paths.legend_course"}}</li>
-    </ul>
-    <p id="pg-hint" class="muted small">{{.T "paths.legend_arrow"}} <span class="pg-scrollhint">{{.T "paths.scroll"}}</span></p>
-  </figcaption>
-</figure>
+<div class="stats pstats">
+  <div><strong>{{.D.total}}</strong><span>{{.T "paths.stat_certs"}}</span></div>
+  <div><strong>{{.D.courses}}</strong><span>{{.T "paths.stat_courses"}}</span></div>
+  <div><strong>{{.D.vendorCount}}</strong><span>{{.T "paths.stat_vendors"}}</span></div>
+</div>
 
-<section class="paths-sec">
-  <h2>{{.T "paths.ladders_h"}}</h2>
+<section class="paths-sec" aria-labelledby="tracks-h">
+  <h2 id="tracks-h">{{.T "paths.ladders_h"}}</h2>
   <p class="muted">{{.T "paths.ladders_p"}}</p>
-  <div class="ladders">
-  {{range .D.ladders}}
-    <div class="ladder">
-      <h3>{{.Vendor}}</h3>
-      <ol>{{range .Steps}}
-        <li class="{{if .Beyond}}beyond{{end}}">
-          <span class="lvl">{{$.T (print "level." .C.Level)}}</span>
-          <span class="st-main"><a href="{{.Href}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>{{.C.Name}}</a>{{if .C.Code}} <code>{{.C.Code}}</code>{{end}}
-          {{if .Course}}<span class="tag ok">{{$.T "paths.course"}}</span>{{else}}<span class="tag">{{$.T "paths.vendor_page"}}</span>{{end}}
-          {{with .C.Prereq}}<small lang="en" dir="ltr">{{.}}</small>{{end}}</span>
-        </li>{{end}}
-      </ol>
-    </div>
+  <ul class="pkey">
+    <li><span class="tag ok">{{.T "paths.course"}}</span>{{.T "paths.legend_course"}}</li>
+    <li><span class="tag">{{.T "paths.vendor_page"}} <span aria-hidden="true">&#8599;</span></span>{{.T "paths.legend_vendor"}}</li>
+    {{if $role}}<li><span class="pkey-adj" aria-hidden="true"></span>{{.T "paths.legend_adj"}}</li>{{end}}
+  </ul>
+  {{range .D.tracks}}
+  <section class="ptrack" id="{{.Slug}}" aria-labelledby="{{.Slug}}-h">
+    <h3 class="vg-h" id="{{.Slug}}-h"><span>{{.Vendor}}</span><small>{{$.T "paths.track_n" .Total .Courses}}</small></h3>
+    <ol class="plevels">
+      {{range .Levels}}<li class="plevel{{if not .Tiles}} empty{{end}}">
+        <p class="pl-h"><span class="pl-n">{{printf "%02d" .Level}}</span>{{$.T (print "level." .Level)}}</p>
+        {{if .Tiles}}<ul class="ptiles">{{range .Tiles}}
+          <li><a class="ptile pt-{{.State}}{{if .Course}} course{{end}}{{if .Start}} start{{end}}" href="{{.Href}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>
+            {{if .Start}}<span class="pt-start">{{$.T "paths.start"}}</span>{{end}}
+            <span class="pt-code">{{.C.Label}}</span>
+            {{if ne .C.Label .C.Name}}<span class="pt-name">{{.C.Name}}</span>{{end}}
+            <span class="pt-foot">{{if .Course}}<span class="tag ok">{{$.T "paths.course"}}</span>{{else}}<span class="tag">{{$.T "paths.vendor_page"}} <span aria-hidden="true">&#8599;</span></span>{{end}}{{if eq .State "adj"}}<span class="tag tag-adj">{{$.T "paths.legend_adj"}}</span>{{end}}</span>
+            {{with .C.Prereq}}<span class="pt-pre" lang="en" dir="ltr">{{.}}</span>{{end}}
+            {{with .Next}}<span class="pt-next">{{$.T "paths.then"}} {{range $i, $n := .}}{{if $i}}, {{end}}<b>{{$n.Label}}</b>{{end}}</span>{{end}}
+          </a></li>{{end}}
+        </ul>{{else}}<p class="pl-none" aria-hidden="true">&middot;</p>{{end}}
+      </li>{{end}}
+    </ol>
+  </section>
   {{else}}<p class="notice">{{.T "paths.none"}}</p>{{end}}
-  </div>
+  <p class="muted small">{{.T "paths.legend_arrow"}}</p>
 </section>
 
 {{with .D.adjacent}}

@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-2.3]
 lang: en
-title: "\"Threat vectors and sources: messages, files, browsers, networks, supply chain, people and devices\""
+title: "Threat vectors and sources: messages, files, browsers, networks, supply chain, people and devices"
 summary: "The paths attackers use to get in, from phishing texts and QR codes to managed service providers, USB drives, IoT devices and building access."
 origin: ai-draft
 sources:

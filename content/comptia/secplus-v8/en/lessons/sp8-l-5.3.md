@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-5.3]
 lang: en
-title: "\"Third-party risk: vendor selection, agreements, monitoring and rules of engagement\""
+title: "Third-party risk: vendor selection, agreements, monitoring and rules of engagement"
 summary: "How to choose suppliers safely, which contract types define obligations, how to keep watching vendors, and the limits you work within."
 origin: ai-draft
 sources:

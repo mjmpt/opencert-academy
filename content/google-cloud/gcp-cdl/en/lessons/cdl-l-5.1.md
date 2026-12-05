@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-5.1]
 lang: en
-title: "\"Cloud security fundamentals: threats, cloud versus on-premises security, the CIA triad and encryption\""
+title: "Cloud security fundamentals: threats, cloud versus on-premises security, the CIA triad and encryption"
 summary: "Common threats and their business impact, how security responsibilities change in the cloud, control, compliance, confidentiality, integrity and availability, key security terms, and encryption at rest, in transit and in use."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-3.3]
 lang: en
-title: "\"Attribution in an investigation: assets, threat actors, IoC, IoA and chain of custody\""
+title: "Attribution in an investigation: assets, threat actors, IoC, IoA and chain of custody"
 summary: "The role of attribution in an investigation: identifying affected assets, linking activity to threat actors, the difference between indicators of compromise and indicators of attack, confidence levels, and why chain of custody matters for evidence."
 origin: ai-draft
 sources:

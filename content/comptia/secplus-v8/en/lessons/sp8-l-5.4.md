@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-5.4]
 lang: en
-title: "\"Effective security compliance: training, monitoring, consequences, privacy rights and legal holds\""
+title: "Effective security compliance: training, monitoring, consequences, privacy rights and legal holds"
 summary: "How organizations prove and maintain compliance, what happens when they do not, and the privacy and legal concepts that drive data handling."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.4]
 lang: en
-title: "\"Alerting and monitoring: SIEM, log aggregation, alert tuning, NetFlow, SNMP, syslog and SCAP\""
+title: "Alerting and monitoring: SIEM, log aggregation, alert tuning, NetFlow, SNMP, syslog and SCAP"
 summary: "What to monitor, how logs become alerts, which tools and protocols carry the data, and how to keep alert volume useful."
 origin: ai-draft
 sources:

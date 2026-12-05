@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-3.2]
 lang: en
-title: "\"Securing the infrastructure: zones, Zero Trust, secure access, SSE and identity hygiene\""
+title: "Securing the infrastructure: zones, Zero Trust, secure access, SSE and identity hygiene"
 summary: "Where to place devices, how Zero Trust decides access, how to give secure remote and administrative access, and how to manage service accounts and privilege creep."
 origin: ai-draft
 sources:

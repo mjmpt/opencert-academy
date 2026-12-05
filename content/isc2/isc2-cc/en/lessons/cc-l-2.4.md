@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-2.4]
 lang: en
-title: "\"Measuring cybersecurity effectiveness: metrics, KPIs and reporting\""
+title: "Measuring cybersecurity effectiveness: metrics, KPIs and reporting"
 summary: "How to tell whether security controls work: choosing useful metrics, the difference between measures, KPIs and KRIs, sources of data, setting targets and baselines, and reporting results to leadership in business terms."
 origin: ai-draft
 sources:

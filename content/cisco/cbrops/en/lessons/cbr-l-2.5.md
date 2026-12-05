@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.5]
 lang: en
-title: "\"Network attacks: protocol-based, DoS, DDoS and man-in-the-middle\""
+title: "Network attacks: protocol-based, DoS, DDoS and man-in-the-middle"
 summary: "How protocol-based attacks (ARP spoofing, DNS poisoning, TCP SYN floods, IP spoofing), denial of service, distributed denial of service and man-in-the-middle (adversary-in-the-middle) attacks work, what they look like in logs and traffic, and how they are mitigated."
 origin: ai-draft
 sources:

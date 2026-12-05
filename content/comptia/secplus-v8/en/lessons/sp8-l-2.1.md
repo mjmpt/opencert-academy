@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-2.1]
 lang: en
-title: "\"Threats and vulnerabilities: threat intelligence, likelihood and impact, CVE and CVSS\""
+title: "Threats and vulnerabilities: threat intelligence, likelihood and impact, CVE and CVSS"
 summary: "How threats are tracked and rated, how vulnerabilities are named and scored, and how to prioritize what to fix first."
 origin: ai-draft
 sources:

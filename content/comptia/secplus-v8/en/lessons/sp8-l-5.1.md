@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-5.1]
 lang: en
-title: "\"Governance, risk and compliance artifacts: policies, standards, procedures, guidelines and plans\""
+title: "Governance, risk and compliance artifacts: policies, standards, procedures, guidelines and plans"
 summary: "The documents that run a security program, how they differ in authority and detail, and the policies the exam expects you to know."
 origin: ai-draft
 sources:

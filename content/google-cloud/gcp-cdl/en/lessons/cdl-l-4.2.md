@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-4.2]
 lang: en
-title: "\"Google Cloud compute: Compute Engine, GKE, Cloud Run and Cloud Run functions\""
+title: "Google Cloud compute: Compute Engine, GKE, Cloud Run and Cloud Run functions"
 summary: "The business value of running virtual machines on Compute Engine, containers on GKE, and serverless code on Cloud Run and Cloud Run functions, and how to choose between them."
 origin: ai-draft
 sources:

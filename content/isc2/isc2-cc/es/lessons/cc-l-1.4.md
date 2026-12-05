@@ -2,7 +2,7 @@
 id: cc-l-1.4
 exam: isc2-cc
 lang: es
-title: "\"Controles de seguridad: técnicos, administrativos y físicos, y qué hace cada uno\""
+title: "Controles de seguridad: técnicos, administrativos y físicos, y qué hace cada uno"
 summary: "Cómo clasificar cualquier control de seguridad por categoría (técnico, administrativo, físico) y por función (preventivo, detectivo, correctivo, disuasivo, compensatorio, de recuperación), y cómo combinar controles para la defensa en profundidad."
 ---
 

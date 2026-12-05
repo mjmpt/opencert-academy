@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-2.2]
 lang: en
-title: "\"Cloud Storage classes, Autoclass and moving databases to Google Cloud\""
+title: "Cloud Storage classes, Autoclass and moving databases to Google Cloud"
 summary: "How Standard, Nearline, Coldline and Archive trade storage price against access, what Autoclass does, and the ways to migrate or modernize an existing database."
 origin: ai-draft
 sources:

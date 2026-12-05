@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-3.2]
 lang: en
-title: "\"Building with your own data: Gemini Enterprise Agent Platform, Agent Studio, AutoML and BigQuery ML\""
+title: "Building with your own data: Gemini Enterprise Agent Platform, Agent Studio, AutoML and BigQuery ML"
 summary: "What Gemini Enterprise Agent Platform does, how Agent Studio and AutoML let teams build models and agents on their own data, and how BigQuery ML runs machine learning with SQL."
 origin: ai-draft
 sources:

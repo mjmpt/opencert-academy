@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.6]
 lang: en
-title: "\"Automation, orchestration and AI in security operations\""
+title: "Automation, orchestration and AI in security operations"
 summary: "What to automate, what can go wrong, how AI fits into SecOps, and the outcomes that justify the effort."
 origin: ai-draft
 sources:

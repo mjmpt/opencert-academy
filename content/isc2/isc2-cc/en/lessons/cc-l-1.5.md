@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-1.5]
 lang: en
-title: "\"Professional and ethical conduct: the ISC2 Code of Ethics in practice\""
+title: "Professional and ethical conduct: the ISC2 Code of Ethics in practice"
 summary: "The ISC2 Code of Ethics preamble and its four canons in priority order, how to apply them to real dilemmas at work, and how a professional reports a possible violation."
 origin: ai-draft
 sources:

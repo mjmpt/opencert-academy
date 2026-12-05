@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-3.1]
 lang: en
-title: "\"Endpoint technologies: HIDS, antimalware, host firewall, allow lists and sandboxing\""
+title: "Endpoint technologies: HIDS, antimalware, host firewall, allow lists and sandboxing"
 summary: "How host-based intrusion detection, antimalware and antivirus, host-based firewalls, application allow and block listing, and system-based sandboxing work on the endpoint, how they use rules, signatures and predictive AI, and what each contributes to security monitoring."
 origin: ai-draft
 sources:

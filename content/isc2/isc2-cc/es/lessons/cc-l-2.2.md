@@ -2,7 +2,7 @@
 id: cc-l-2.2
 exam: isc2-cc
 lang: es
-title: "\"Redundancia, continuidad del negocio y recuperación ante desastres\""
+title: "Redundancia, continuidad del negocio y recuperación ante desastres"
 summary: "Cómo la redundancia y la alta disponibilidad mantienen los sistemas en funcionamiento ante fallas de componentes, y cómo el análisis de impacto en el negocio, el RTO, el RPO, las copias de seguridad, los sitios de recuperación y los planes probados mantienen el negocio en marcha ante interrupciones mayores."
 ---
 

@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-1.2]
 lang: en
-title: "\"Risk management: assets, threats, vulnerabilities, likelihood, impact and treatment\""
+title: "Risk management: assets, threats, vulnerabilities, likelihood, impact and treatment"
 summary: "The vocabulary of risk (asset, threat, vulnerability, likelihood, impact), how a simple qualitative risk assessment works, the four ways to treat a risk, and how risk appetite and tolerance guide the choice."
 origin: ai-draft
 sources:

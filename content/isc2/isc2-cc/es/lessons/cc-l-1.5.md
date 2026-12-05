@@ -2,7 +2,7 @@
 id: cc-l-1.5
 exam: isc2-cc
 lang: es
-title: "\"Conducta profesional y ética: el Código de Ética de ISC2 en la práctica\""
+title: "Conducta profesional y ética: el Código de Ética de ISC2 en la práctica"
 summary: "El preámbulo del Código de Ética de ISC2 y sus cuatro cánones en orden de prioridad, cómo aplicarlos a dilemas reales del trabajo, y cómo un profesional reporta una posible infracción."
 ---
 

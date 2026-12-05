@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-4.1]
 lang: en
-title: "\"Network threats and defenses: DDoS, man-in-the-middle, malware, IDS and IPS\""
+title: "Network threats and defenses: DDoS, man-in-the-middle, malware, IDS and IPS"
 summary: "The common attacks against networks and the hosts on them (denial of service, man-in-the-middle, spoofing, malware and side-channel tricks), and the defenses that detect or stop them: IDS, IPS, antimalware, filtering and monitoring."
 origin: ai-draft
 sources:

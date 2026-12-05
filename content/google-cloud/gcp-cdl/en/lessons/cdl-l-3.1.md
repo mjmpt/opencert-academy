@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-3.1]
 lang: en
-title: "\"AI and ML fundamentals: definitions, agentic AI, business value, data quality and responsible AI\""
+title: "AI and ML fundamentals: definitions, agentic AI, business value, data quality and responsible AI"
 summary: "How AI, ML, generative AI, data analytics and business intelligence differ, where agentic AI changes work, which problems ML solves, why data quality decides success, and why explainable and responsible AI matter."
 origin: ai-draft
 sources:

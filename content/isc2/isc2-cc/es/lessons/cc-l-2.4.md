@@ -2,7 +2,7 @@
 id: cc-l-2.4
 exam: isc2-cc
 lang: es
-title: "\"Medir la efectividad de la ciberseguridad: métricas, KPI e informes\""
+title: "Medir la efectividad de la ciberseguridad: métricas, KPI e informes"
 summary: "Cómo saber si los controles de seguridad funcionan: elegir métricas útiles, la diferencia entre medidas, KPI y KRI, las fuentes de datos, fijar metas y líneas base, e informar los resultados a la dirección en términos de negocio."
 ---
 

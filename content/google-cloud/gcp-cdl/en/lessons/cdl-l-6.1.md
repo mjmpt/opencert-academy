@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-6.1]
 lang: en
-title: "\"Controlling cloud costs: CapEx to OpEx, financial governance, the resource hierarchy and consumption controls\""
+title: "Controlling cloud costs: CapEx to OpEx, financial governance, the resource hierarchy and consumption controls"
 summary: "How the move to cloud shifts CapEx to OpEx and changes TCO, who should manage cloud costs, how people, process and technology keep spend in check, how the resource hierarchy helps, and which tools control consumption."
 origin: ai-draft
 sources:

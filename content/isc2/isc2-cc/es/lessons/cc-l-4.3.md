@@ -2,7 +2,7 @@
 id: cc-l-4.3
 exam: isc2-cc
 lang: es
-title: "\"Seguridad en la nube: modelos de servicio y de despliegue, responsabilidad compartida y riesgos comunes\""
+title: "Seguridad en la nube: modelos de servicio y de despliegue, responsabilidad compartida y riesgos comunes"
 summary: "La definición de computación en la nube de NIST (características esenciales, modelos de servicio y de despliegue), quién protege qué según el modelo de responsabilidad compartida, y los riesgos comunes de la nube (configuración incorrecta, identidad débil, exposición de datos, servicios de IA) con sus controles."
 ---
 

@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.5]
 lang: en
-title: "\"Access control models, privileged access management and password practice\""
+title: "Access control models, privileged access management and password practice"
 summary: "How mandatory, discretionary, role-based, rule-based and attribute-based access control differ, how PAM tools limit admin rights, and what current guidance says about passwords and passwordless sign-in."
 origin: ai-draft
 sources:

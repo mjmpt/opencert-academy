@@ -153,6 +153,10 @@ func (lib *Library) Check() []Problem {
 		if strings.TrimSpace(l.Title) == "" {
 			add(l.Path, "missing title")
 		}
+		// A title quoted twice in YAML ("\"...\"") shows its quote marks on the site.
+		if strings.HasPrefix(l.Title, `"`) && strings.HasSuffix(l.Title, `"`) {
+			add(l.Path, "title is wrapped in literal quote marks")
+		}
 	}
 
 	for _, q := range lib.Questions {

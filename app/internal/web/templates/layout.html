@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{if .Title}}{{.Title}} · {{.T "site.name"}}{{else}}{{.T "site.name"}} · {{.T "site.title_tail"}}{{end}}</title>
+<title>{{if .Title}}{{.T "site.name"}} · {{.Title}}{{else}}{{.T "site.name"}} · {{.T "site.title_tail"}}{{end}}</title>
 <meta name="description" content="{{.T "site.tagline"}}">
+<meta property="og:site_name" content="{{.T "site.name"}}"><meta property="og:type" content="website"><meta property="og:title" content="{{if .Title}}{{.Title}}{{else}}{{.T "site.name"}}{{end}}"><meta property="og:description" content="{{.T "site.tagline"}}">
 {{if eq .Theme "light"}}<meta name="color-scheme" content="light"><meta name="theme-color" content="#F5F3EE">{{else if eq .Theme "dark"}}<meta name="color-scheme" content="dark"><meta name="theme-color" content="#121416">{{else}}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">{{end}}
 {{if .Static}}<meta http-equiv="Content-Security-Policy" content="{{.StaticCSP}}">
 <link rel="manifest" href="/manifest.webmanifest">

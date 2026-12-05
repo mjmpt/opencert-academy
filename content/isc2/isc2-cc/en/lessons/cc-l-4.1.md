@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-4.1]
 lang: en
-title: "\"Networking basics for security: models, addressing, ports and protocols\""
+title: "Networking basics for security: models, addressing, ports and protocols"
 summary: "The networking knowledge a security practitioner needs: the OSI and TCP/IP models, IPv4 and IPv6 addressing, common ports and their secure alternatives, and Wi-Fi security, with how firewalls and VPNs fit in."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-4.2]
 lang: en
-title: "\"Modern application development and hybrid or multicloud products\""
+title: "Modern application development and hybrid or multicloud products"
 summary: "Why microservices and managed services speed up delivery and cut cost, and which Google Cloud products run across hybrid and multicloud environments (GKE Enterprise, AlloyDB Omni, BigQuery Omni, Cloud SQL, Looker)."
 origin: ai-draft
 sources:

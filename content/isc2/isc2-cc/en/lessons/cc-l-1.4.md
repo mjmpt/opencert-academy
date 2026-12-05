@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-1.4]
 lang: en
-title: "\"Security controls: technical, administrative and physical, and what each one does\""
+title: "Security controls: technical, administrative and physical, and what each one does"
 summary: "How to classify any security control by category (technical, administrative, physical) and by function (preventive, detective, corrective, deterrent, compensating, recovery), and how to layer controls for defense in depth."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.1]
 lang: en
-title: "\"Mitigating controls: secure baselines, hardening, wireless, firewalls, IDS/IPS, filtering and NAC\""
+title: "Mitigating controls: secure baselines, hardening, wireless, firewalls, IDS/IPS, filtering and NAC"
 summary: "How to build and keep secure baselines, harden each kind of device, secure wireless networks, and tune firewalls, intrusion detection, web and DNS filtering and network access control."
 origin: ai-draft
 sources:

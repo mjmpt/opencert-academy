@@ -2,7 +2,7 @@
 id: cc-l-5.1
 exam: isc2-cc
 lang: es
-title: "\"Seguridad de los datos: clasificación, cifrado, hash, retención y eliminación\""
+title: "Seguridad de los datos: clasificación, cifrado, hash, retención y eliminación"
 summary: "Cómo se protegen los datos a lo largo de su ciclo de vida: clasificación y etiquetado, estados de los datos, cifrado simétrico y asimétrico, hash y firmas digitales, prevención de pérdida de datos, retención y eliminación segura de los medios."
 ---
 

@@ -2,7 +2,7 @@
 id: cc-l-3.1
 exam: isc2-cc
 lang: es
-title: "\"Ciclo de vida de las identidades: altas, cambios de puesto, bajas y revisiones de acceso\""
+title: "Ciclo de vida de las identidades: altas, cambios de puesto, bajas y revisiones de acceso"
 summary: "Cómo se crea, verifica, aprovisiona, modifica y elimina una identidad a lo largo de su vida (alta, cambio de puesto, baja), cómo se gestionan las cuentas privilegiadas y de servicio, y por qué las revisiones periódicas de acceso detectan los accesos que los procesos dejan pasar."
 ---
 

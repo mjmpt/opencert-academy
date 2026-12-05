@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-4.2]
 lang: en
-title: "\"Network security architecture: segmentation, DMZ, VLANs, zero trust and secure remote access\""
+title: "Network security architecture: segmentation, DMZ, VLANs, zero trust and secure remote access"
 summary: "How to design networks that limit damage: segmentation with subnets and VLANs, a DMZ for public services, micro-segmentation, network access control, zero trust principles and secure remote access, plus where IoT and OT devices belong."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-1.3]
 lang: en
-title: "\"Security terms: threat intelligence, threat hunting, malware analysis and more\""
+title: "Security terms: threat intelligence, threat hunting, malware analysis and more"
 summary: "The security terms the exam lists (threat intelligence and TIPs, threat hunting, malware analysis, threat actor, run book automation, reverse engineering, sliding window anomaly detection, least privilege, zero trust) and how they appear in daily SOC work."
 origin: ai-draft
 sources:

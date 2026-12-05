@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-1.1]
 lang: en
-title: "\"Cybersecurity concepts: the CIA triad, authentication, non-repudiation and privacy\""
+title: "Cybersecurity concepts: the CIA triad, authentication, non-repudiation and privacy"
 summary: "The goals every security control serves (confidentiality, integrity, availability), how authentication and non-repudiation tie actions to people, and how privacy limits what personal data an organization should hold."
 origin: ai-draft
 sources:

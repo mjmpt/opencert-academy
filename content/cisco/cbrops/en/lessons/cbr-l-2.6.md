@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.6]
 lang: en
-title: "\"Web application attacks: SQL injection, command injection and cross-site scripting\""
+title: "Web application attacks: SQL injection, command injection and cross-site scripting"
 summary: "How SQL injection, OS command injection and cross-site scripting (reflected, stored and DOM-based) work, what they look like in web and WAF logs, and the defenses that stop them."
 origin: ai-draft
 sources:

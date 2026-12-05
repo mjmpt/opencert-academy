@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-5.4]
 lang: en
-title: "\"Asset protection: inventory, ownership, physical security and secure handling\""
+title: "Asset protection: inventory, ownership, physical security and secure handling"
 summary: "How an organization protects its assets: building and maintaining an inventory, assigning owners, valuing and classifying assets, protecting them physically (sites, rooms, devices), and handling them securely from purchase to disposal."
 origin: ai-draft
 sources:

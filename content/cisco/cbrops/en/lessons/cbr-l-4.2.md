@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-4.2]
 lang: en
-title: "\"Impact or no impact: true and false positives and negatives, benign events\""
+title: "Impact or no impact: true and false positives and negatives, benign events"
 summary: "How to classify alerts as true positive, false positive, true negative or false negative, what a benign (true positive but harmless) event is, how to judge whether an attack had impact, and how these outcomes drive tuning."
 origin: ai-draft
 sources:

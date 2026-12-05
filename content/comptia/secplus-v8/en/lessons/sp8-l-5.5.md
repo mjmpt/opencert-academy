@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-5.5]
 lang: en
-title: "\"Audits and assessments: data gathering, engagement types, penetration testing and frameworks\""
+title: "Audits and assessments: data gathering, engagement types, penetration testing and frameworks"
 summary: "How audits are scoped and run, internal versus external assessments, penetration test types and reconnaissance, and reference models such as MITRE ATT&CK."
 origin: ai-draft
 sources:

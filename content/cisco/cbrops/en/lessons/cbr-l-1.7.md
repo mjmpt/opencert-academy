@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-1.7]
 lang: en
-title: "\"CVSS terms: attack vector, complexity, privileges, scope and impact\""
+title: "CVSS terms: attack vector, complexity, privileges, scope and impact"
 summary: "How the Common Vulnerability Scoring System describes a vulnerability (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact), how CVSS v3.1 and v4.0 differ, and how to read a vector string."
 origin: ai-draft
 sources:

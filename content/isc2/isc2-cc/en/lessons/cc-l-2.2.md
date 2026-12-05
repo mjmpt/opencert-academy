@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-2.2]
 lang: en
-title: "\"Redundancy, business continuity and disaster recovery\""
+title: "Redundancy, business continuity and disaster recovery"
 summary: "How redundancy and high availability keep systems running through component failures, and how business impact analysis, RTO, RPO, backups, recovery sites and tested plans keep the business running through larger disruptions."
 origin: ai-draft
 sources:

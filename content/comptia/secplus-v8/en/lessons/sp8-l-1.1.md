@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-1.1]
 lang: en
-title: "\"Security concepts and controls: CIA, AAA, Zero Trust, and control categories and types\""
+title: "Security concepts and controls: CIA, AAA, Zero Trust, and control categories and types"
 summary: "The core ideas every later objective builds on, and how to classify a control by category and by what it does."
 origin: ai-draft
 sources:

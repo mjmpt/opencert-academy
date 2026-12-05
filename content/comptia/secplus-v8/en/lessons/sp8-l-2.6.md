@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-2.6]
 lang: en
-title: "\"AI threats and vulnerabilities: poisoning, prompt injection, jailbreaking, data loss and hallucinations\""
+title: "AI threats and vulnerabilities: poisoning, prompt injection, jailbreaking, data loss and hallucinations"
 summary: "How AI systems are attacked and how they fail, from manipulated training data to chatbots that leak data or run code."
 origin: ai-draft
 sources:

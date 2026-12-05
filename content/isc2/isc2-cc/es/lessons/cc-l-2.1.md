@@ -2,7 +2,7 @@
 id: cc-l-2.1
 exam: isc2-cc
 lang: es
-title: "\"Planificación de gobierno, riesgo y cumplimiento (GRC)\""
+title: "Planificación de gobierno, riesgo y cumplimiento (GRC)"
 summary: "Cómo una organización planifica el gobierno, el riesgo y el cumplimiento como un solo programa: definir roles y alcance, elegir un marco, relacionar los requisitos legales y contractuales con los controles, evaluar las brechas y registrar las evidencias para las auditorías."
 ---
 

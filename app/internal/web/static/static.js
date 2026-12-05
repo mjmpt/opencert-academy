@@ -112,27 +112,40 @@
   // either place stay done, practice exams from both are kept.
   var importData = function (data) {
     if (!data || data.app !== "opencert-academy" || data.kind !== "progress" || !data.progress || typeof data.progress !== "object") return null;
+    // A backup file is untrusted input: keep only well-formed ids (never the
+    // names that reach Object.prototype) and copy known fields only.
     var src = data.progress, n = 0, m = 0, ok = /^[A-Za-z0-9._-]{1,80}$/;
+    var good = function (s) { if (typeof s !== "string" && typeof s !== "number") return false; s = String(s); return ok.test(s) && ["__proto__", "constructor", "prototype"].indexOf(s) < 0; };
+    var num = function (x) { x = Number(x); return isFinite(x) && x > 0 ? x : 0; };
+    var ids = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string" && good(x); }).slice(0, 500) : []; };
+    var lists = function (o) {
+      var r = {};
+      if (o && typeof o === "object") Object.keys(o).forEach(function (k) { if (good(k)) r[k] = ids(o[k]); });
+      return r;
+    };
     Object.keys(src.done || {}).forEach(function (e) {
       var d = src.done[e];
-      if (!ok.test(e) || !d || typeof d !== "object") return;
+      if (!good(e) || !d || typeof d !== "object") return;
       P.done[e] = P.done[e] || {};
       Object.keys(d).forEach(function (l) {
-        if (!ok.test(l) || P.done[e][l]) return;
-        P.done[e][l] = Number(d[l]) || Date.now();
+        if (!good(l) || P.done[e][l]) return;
+        P.done[e][l] = num(d[l]) || Date.now();
         n++;
       });
     });
     var have = {};
     P.att.forEach(function (a) { have[a.id] = true; });
     (Array.isArray(src.att) ? src.att : []).forEach(function (a) {
-      if (!a || !ok.test(String(a.id)) || !ok.test(String(a.e)) || !Array.isArray(a.ids) || have[a.id]) return;
-      P.att.push(a);
+      if (!a || typeof a !== "object" || !good(a.id) || !good(a.e) || !Array.isArray(a.ids) || have[a.id]) return;
+      P.att.push({
+        id: String(a.id), e: String(a.e), m: a.m === "learn" ? "learn" : "exam", ql: typeof a.ql === "string" && good(a.ql) ? a.ql : "en",
+        s: num(a.s), dl: num(a.dl), min: num(a.min), ids: ids(a.ids), ord: lists(a.ord), ans: lists(a.ans), c: num(a.c), fin: num(a.fin)
+      });
       have[a.id] = true;
       m++;
     });
     trim();
-    if (src.last && ok.test(String(src.last.e)) && (!P.last || (src.last.ts || 0) > (P.last.ts || 0))) P.last = src.last;
+    if (src.last && good(src.last.e) && (!P.last || num(src.last.ts) > (P.last.ts || 0))) P.last = { e: String(src.last.e), ts: num(src.last.ts) };
     save();
     return [n, m];
   };
@@ -521,14 +534,6 @@
     if (q0) { sinput.value = q0.slice(0, 80); filter(); }
   }
 
-  // ---------- certification paths ----------
-  doc.querySelectorAll("form[data-static-paths] select").forEach(function (s) {
-    s.addEventListener("change", function () {
-      var o = s.options[s.selectedIndex];
-      if (o && o.getAttribute("data-href")) location.href = o.getAttribute("data-href");
-    });
-  });
-
   // ---------- practice exams ----------
   var prac = doc.querySelector("[data-practice]");
   if (prac) practice(prac);
@@ -653,6 +658,13 @@
       body.appendChild(el("p", "notice", text));
     };
     var qs = new URLSearchParams(location.search);
+    // Only the mode buttons start an attempt. A bare link (a bookmark, the
+    // language menu) goes back to the mode choice instead of starting a new
+    // attempt each time, which would push older results out of the list.
+    if (!qs.get("a") && qs.get("mode") !== "exam" && qs.get("mode") !== "learn") {
+      location.replace(root.getAttribute("data-href") + "#practice");
+      return;
+    }
     var src = root.getAttribute("data-src"), ql = src.split("/").slice(-2)[0];
     fetch(src).then(function (r) {
       if (!r.ok) throw new Error("questions");
@@ -672,6 +684,10 @@
         save();
         history.replaceState(null, "", location.pathname + "?a=" + A.id);
       }
+      // The language menu keeps this attempt open in the other language.
+      doc.querySelectorAll(".langlist a[href*='/practice/']").forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").split("?")[0] + "?a=" + encodeURIComponent(A.id));
+      });
       if (A.fin) showResult(F, byId, A); else showSim(F, byId, A);
     }).catch(function () { msg(t("static.load_fail")); });
 

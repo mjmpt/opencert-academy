@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-5.5]
 lang: en
-title: "\"Security testing: vulnerability scans, penetration tests, audits and AI red teaming\""
+title: "Security testing: vulnerability scans, penetration tests, audits and AI red teaming"
 summary: "How organizations check that controls work: vulnerability assessments and scanning, penetration testing and its rules of engagement, audits and assessments, code and configuration reviews, and red teaming of AI systems against risks such as prompt injection."
 origin: ai-draft
 sources:

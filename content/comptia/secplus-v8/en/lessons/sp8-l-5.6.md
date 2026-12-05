@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-5.6]
 lang: en
-title: "\"Security awareness: training types, delivery, measuring effectiveness and common topics\""
+title: "Security awareness: training types, delivery, measuring effectiveness and common topics"
 summary: "How to build an awareness program that changes behavior, from onboarding and targeted training to metrics and business email compromise."
 origin: ai-draft
 sources:

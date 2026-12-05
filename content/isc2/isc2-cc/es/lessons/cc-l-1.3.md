@@ -2,7 +2,7 @@
 id: cc-l-1.3
 exam: isc2-cc
 lang: es
-title: "\"Gobierno: políticas, estándares, procedimientos, guías, regulaciones y marcos\""
+title: "Gobierno: políticas, estándares, procedimientos, guías, regulaciones y marcos"
 summary: "Cómo encajan entre sí los documentos de gobierno (políticas, estándares, procedimientos, guías), dónde entran las leyes, regulaciones y contratos, y cómo los marcos como el Marco de Ciberseguridad de NIST dan una estructura a todo el programa."
 ---
 

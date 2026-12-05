@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.1]
 lang: en
-title: "\"Mitigating controls: endpoint protection, email security and application security\""
+title: "Mitigating controls: endpoint protection, email security and application security"
 summary: "How EDR, XDR and host protections defend devices, how SPF, DKIM and DMARC protect email, and which secure coding and runtime controls protect applications."
 origin: ai-draft
 sources:

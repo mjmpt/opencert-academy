@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-5.2]
 lang: en
-title: "\"Google as part of your security team: defense in depth, threat intelligence and AI security\""
+title: "Google as part of your security team: defense in depth, threat intelligence and AI security"
 summary: "How Google Cloud secures every layer of the AI stack, what Google Threat Intelligence, Security Command Center and Google Security Operations add, the value of secure-by-design infrastructure, and AI security tools such as Gemini in Google Security Operations, AI Protection and Model Armor."
 origin: ai-draft
 sources:

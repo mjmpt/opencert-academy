@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-3.2]
 lang: en
-title: "\"Choosing Google Cloud AI: strategic considerations, pre-trained APIs, Gemini and AI Hypercomputer\""
+title: "Choosing Google Cloud AI: strategic considerations, pre-trained APIs, Gemini and AI Hypercomputer"
 summary: "How to weigh speed, effort, differentiation, skills and flexibility when choosing an AI approach, which pre-trained API or model fits a use case, and what AI Hypercomputer provides."
 origin: ai-draft
 sources:

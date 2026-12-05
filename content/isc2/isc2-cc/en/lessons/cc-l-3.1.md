@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-3.1]
 lang: en
-title: "\"Identity life cycle: joiners, movers, leavers and access reviews\""
+title: "Identity life cycle: joiners, movers, leavers and access reviews"
 summary: "How an identity is created, proofed, provisioned, changed and removed across its life (joiner, mover, leaver), how privileged and service accounts are handled, and why periodic access reviews catch the access that processes miss."
 origin: ai-draft
 sources:

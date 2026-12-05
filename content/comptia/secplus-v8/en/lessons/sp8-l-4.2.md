@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.2]
 lang: en
-title: "\"Asset management: from planning and procurement to tracking and secure disposal\""
+title: "Asset management: from planning and procurement to tracking and secure disposal"
 summary: "Why you cannot protect what you do not know you have, and the security steps at each stage of an asset's life."
 origin: ai-draft
 sources:

@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.8]
 lang: en
-title: "\"Supporting an investigation: log types, data sources, integrity, system images and stakeholders\""
+title: "Supporting an investigation: log types, data sources, integrity, system images and stakeholders"
 summary: "Which logs and artifacts answer which questions, how to keep them trustworthy, and who outside IT joins an investigation."
 origin: ai-draft
 sources:

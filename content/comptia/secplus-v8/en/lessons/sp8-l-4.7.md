@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.7]
 lang: en
-title: "\"Incident response: preparation, identification, investigation, containment, recovery and lessons learned\""
+title: "Incident response: preparation, identification, investigation, containment, recovery and lessons learned"
 summary: "The incident response activities in order, the forensic duties during investigation, and the reporting obligations that follow."
 origin: ai-draft
 sources:

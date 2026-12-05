@@ -2,7 +2,7 @@
 id: cc-l-1.1
 exam: isc2-cc
 lang: es
-title: "\"Conceptos de ciberseguridad: la tríada CIA, autenticación, no repudio y privacidad\""
+title: "Conceptos de ciberseguridad: la tríada CIA, autenticación, no repudio y privacidad"
 summary: "Los objetivos que cumple cada control de seguridad (confidencialidad, integridad y disponibilidad), cómo la autenticación y el no repudio vinculan las acciones con las personas, y cómo la privacidad limita los datos personales que una organización debe conservar."
 ---
 

@@ -2,7 +2,7 @@
 id: cc-l-5.3
 exam: isc2-cc
 lang: es
-title: "\"Respuesta a incidentes: preparación, detección, contención, recuperación y lecciones aprendidas\""
+title: "Respuesta a incidentes: preparación, detección, contención, recuperación y lecciones aprendidas"
 summary: "Qué es un incidente de seguridad, el ciclo de vida de la respuesta a incidentes desde la preparación hasta la detección y el análisis, la contención, la erradicación y la recuperación, y la revisión posterior, además de los roles, la comunicación y el manejo de evidencias que hacen que funcione."
 ---
 

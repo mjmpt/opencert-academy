@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.2]
 lang: en
-title: "\"Data types from security technologies: tcpdump, NetFlow, firewalls, filtering\""
+title: "Data types from security technologies: tcpdump, NetFlow, firewalls, filtering"
 summary: "What data each technology provides (tcpdump packet captures, NetFlow records, next-generation and traditional stateful firewalls, application visibility and control, web content filtering and email content filtering) and what questions each type of data can answer."
 origin: ai-draft
 sources:

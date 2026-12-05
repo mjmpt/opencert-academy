@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-1.2]
 lang: en
-title: "\"Google's global network: IP addresses, DNS, latency, bandwidth, regions, zones and edge locations\""
+title: "Google's global network: IP addresses, DNS, latency, bandwidth, regions, zones and edge locations"
 summary: "The networking words the exam uses, and how Google Cloud regions, zones and edge locations work together to give speed and availability."
 origin: ai-draft
 sources:

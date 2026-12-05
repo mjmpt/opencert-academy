@@ -2,7 +2,7 @@
 id: cc-l-5.2
 exam: isc2-cc
 lang: es
-title: "\"Operaciones de seguridad: endurecimiento, parches, gestión de configuración y de cambios, y registro\""
+title: "Operaciones de seguridad: endurecimiento, parches, gestión de configuración y de cambios, y registro"
 summary: "El trabajo diario que mantiene los sistemas seguros: endurecimiento con líneas base seguras, gestión de parches, gestión de configuración y de cambios, y la recolección, protección y revisión de registros, con un SIEM que los reúne."
 ---
 

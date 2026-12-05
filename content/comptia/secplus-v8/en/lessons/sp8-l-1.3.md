@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-1.3]
 lang: en
-title: "\"Cryptographic solutions: PKI, certificates, encryption levels, hashing, salting and signatures\""
+title: "Cryptographic solutions: PKI, certificates, encryption levels, hashing, salting and signatures"
 summary: "Symmetric and asymmetric encryption, how certificates and revocation work, where to encrypt, and what hashing, salting, signatures and obfuscation each protect."
 origin: ai-draft
 sources:

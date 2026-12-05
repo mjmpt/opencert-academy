@@ -2,7 +2,7 @@
 id: cc-l-4.2
 exam: isc2-cc
 lang: es
-title: "\"Arquitectura de seguridad de red: segmentación, DMZ, VLAN, confianza cero y acceso remoto seguro\""
+title: "Arquitectura de seguridad de red: segmentación, DMZ, VLAN, confianza cero y acceso remoto seguro"
 summary: "Cómo diseñar redes que limiten el daño: segmentación con subredes y VLAN, una DMZ para los servicios públicos, microsegmentación, control de acceso a la red, principios de confianza cero y acceso remoto seguro, además de dónde deben ubicarse los dispositivos IoT y OT."
 ---
 

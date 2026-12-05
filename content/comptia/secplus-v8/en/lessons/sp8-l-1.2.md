@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-1.2]
 lang: en
-title: "\"Change management and security: CAB, impact analysis, backout plans and version control\""
+title: "Change management and security: CAB, impact analysis, backout plans and version control"
 summary: "Why uncontrolled change causes outages and breaches, the steps of a sound change process and the technical side effects to plan for."
 origin: ai-draft
 sources:

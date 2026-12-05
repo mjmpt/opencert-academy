@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.9]
 lang: en
-title: "\"Evasion and obfuscation: tunneling, encryption, proxies and encoding\""
+title: "Evasion and obfuscation: tunneling, encryption, proxies and encoding"
 summary: "How attackers evade detection with protocol tunneling, encryption, proxies and anonymizers, encoding and obfuscation of scripts and files, and living-off-the-land techniques, and the signs that still give them away."
 origin: ai-draft
 sources:

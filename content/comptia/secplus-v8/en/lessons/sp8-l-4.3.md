@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-4.3]
 lang: en
-title: "\"Vulnerability management: identify, prioritize, remediate, verify and report\""
+title: "Vulnerability management: identify, prioritize, remediate, verify and report"
 summary: "Scanning, IPAM, CSPM and code review to find weaknesses, then a repeatable cycle to fix them, prove the fix and handle outside reports."
 origin: ai-draft
 sources:

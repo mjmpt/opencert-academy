@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-5.1]
 lang: en
-title: "\"Identity and security operations: authentication, authorization, auditing, IAM and SecOps terms\""
+title: "Identity and security operations: authentication, authorization, auditing, IAM and SecOps terms"
 summary: "How authentication, authorization and auditing differ, how multi-factor authentication and 2-step verification work, how IAM grants least privilege, and the security operations words posture, threat intelligence and threat response."
 origin: ai-draft
 sources:

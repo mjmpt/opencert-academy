@@ -2,7 +2,7 @@
 id: cc-l-3.2
 exam: isc2-cc
 lang: es
-title: "\"Controles de acceso lógico: mínimo privilegio, separación de funciones, DAC, MAC y RBAC\""
+title: "Controles de acceso lógico: mínimo privilegio, separación de funciones, DAC, MAC y RBAC"
 summary: "Los principios que limitan lo que puede hacer un usuario autenticado (necesidad de conocer, mínimo privilegio, separación de funciones) y los principales modelos de control de acceso (discrecional, obligatorio, basado en roles y basado en atributos), con cuándo conviene cada uno."
 ---
 

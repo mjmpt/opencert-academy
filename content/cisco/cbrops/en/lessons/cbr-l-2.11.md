@@ -4,7 +4,7 @@ exam: cbrops
 exam_version: "v1.2 (200-201 CCNACBR)"
 objective_ids: [cbr-2.11]
 lang: en
-title: "\"Certificate components: subject, issuer, validity, key, signature, SAN\""
+title: "Certificate components: subject, issuer, validity, key, signature, SAN"
 summary: "The fields of an X.509 certificate (version, serial number, signature algorithm, issuer, validity, subject, subject public key info, extensions such as SAN, key usage and basic constraints) and how to read them in a scenario to spot a misissued, expired or malicious certificate."
 origin: ai-draft
 sources:

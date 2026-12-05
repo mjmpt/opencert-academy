@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-6.2]
 lang: en
-title: "\"Modern operations: observability, reliability, resilience, golden signals and SRE\""
+title: "Modern operations: observability, reliability, resilience, golden signals and SRE"
 summary: "Google Cloud Observability tools, operational excellence, reliability and high availability, how to design resilient infrastructure and processes, the four golden signals, and SLIs, SLOs and SLAs."
 origin: ai-draft
 sources:

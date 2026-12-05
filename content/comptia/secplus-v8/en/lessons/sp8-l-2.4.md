@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-2.4]
 lang: en
-title: "\"Vulnerability types and attack surfaces: from unpatched systems to shadow IT and LLMs\""
+title: "Vulnerability types and attack surfaces: from unpatched systems to shadow IT and LLMs"
 summary: "The weaknesses attackers look for in systems, code, credentials, devices, cloud storage and new AI services."
 origin: ai-draft
 sources:

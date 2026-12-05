@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-3.3]
 lang: en
-title: "\"Protecting data: states, classifications, protection methods, roles, handling and life cycle\""
+title: "Protecting data: states, classifications, protection methods, roles, handling and life cycle"
 summary: "How to classify data, which method protects it in each state, who is responsible for it, and how compliance shapes handling and disposal."
 origin: ai-draft
 sources:

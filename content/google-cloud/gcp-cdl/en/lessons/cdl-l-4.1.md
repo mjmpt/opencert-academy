@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-4.1]
 lang: en
-title: "\"Moving to the cloud: migration terms and compute basics\""
+title: "Moving to the cloud: migration terms and compute basics"
 summary: "Workloads, discovery and assessment, the migration approaches from retire to reimagine, and the compute terms (VMs, containers, microservices, serverless, Spot VMs, Kubernetes, autoscaling, load balancing, managed services)."
 origin: ai-draft
 sources:

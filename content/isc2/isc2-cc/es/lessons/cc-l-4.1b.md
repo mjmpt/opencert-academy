@@ -2,7 +2,7 @@
 id: cc-l-4.1b
 exam: isc2-cc
 lang: es
-title: "\"Amenazas y defensas de red: DDoS, hombre en el medio, malware, IDS e IPS\""
+title: "Amenazas y defensas de red: DDoS, hombre en el medio, malware, IDS e IPS"
 summary: "Los ataques comunes contra las redes y los equipos conectados a ellas (denegación de servicio, hombre en el medio, suplantación, malware y trucos de canal lateral), y las defensas que los detectan o los detienen: IDS, IPS, antimalware, filtrado y monitorización."
 ---
 

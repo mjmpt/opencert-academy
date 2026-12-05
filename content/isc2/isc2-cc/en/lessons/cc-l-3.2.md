@@ -4,7 +4,7 @@ exam: isc2-cc
 exam_version: "exam outline effective 2026-09-01"
 objective_ids: [cc-3.2]
 lang: en
-title: "\"Logical access controls: least privilege, separation of duties, DAC, MAC and RBAC\""
+title: "Logical access controls: least privilege, separation of duties, DAC, MAC and RBAC"
 summary: "The principles that limit what an authenticated user can do (need to know, least privilege, separation of duties) and the main access control models (discretionary, mandatory, role-based and attribute-based), with when each one fits."
 origin: ai-draft
 sources:

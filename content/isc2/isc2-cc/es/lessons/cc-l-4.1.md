@@ -2,7 +2,7 @@
 id: cc-l-4.1
 exam: isc2-cc
 lang: es
-title: "\"Fundamentos de redes para la seguridad: modelos, direccionamiento, puertos y protocolos\""
+title: "Fundamentos de redes para la seguridad: modelos, direccionamiento, puertos y protocolos"
 summary: "Los conocimientos de redes que necesita un profesional de seguridad: los modelos OSI y TCP/IP, el direccionamiento IPv4 e IPv6, los puertos comunes y sus alternativas seguras, y la seguridad Wi-Fi, con el lugar que ocupan los cortafuegos y las VPN."
 ---
 

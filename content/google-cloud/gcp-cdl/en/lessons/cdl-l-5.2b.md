@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-5.2]
 lang: en
-title: "\"Network and data protection products, and how Google Cloud earns trust\""
+title: "Network and data protection products, and how Google Cloud earns trust"
 summary: "What Cloud VPC, firewalls, Cloud VPN, Cloud Interconnect, Cloud Armor, Identity-Aware Proxy, Certificate Manager, Cloud Logging, IAM, Sensitive Data Protection and Confidential Computing do, and how transparency, audits, sovereignty and data residency build trust."
 origin: ai-draft
 sources:

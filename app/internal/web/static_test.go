@@ -28,7 +28,7 @@ func TestStaticPages(t *testing.T) {
 		"/en/exams/clf-c02/practice/": `data-practice="clf-c02"`,
 		"/en/progress/":               `data-progress-page`,
 		"/en/my/":                     `data-my`,
-		"/en/paths/vendor-cisco/":     `data-static-paths`,
+		"/en/paths/vendor-cisco/":     `class="pchip sel" href="/en/paths/vendor-cisco/" aria-current="page"`,
 		"/en/exams/clf-c02/":          `data-offline`,
 		"/en/":                        `data-resume`,
 	} {

@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-3.4]
 lang: en
-title: "\"Resilience and recovery: sites, redundancy, power, backups, testing and RTO/RPO\""
+title: "Resilience and recovery: sites, redundancy, power, backups, testing and RTO/RPO"
 summary: "How to keep services running and recover them, from hot sites and UPS to immutable backups, failover tests and recovery metrics."
 origin: ai-draft
 sources:

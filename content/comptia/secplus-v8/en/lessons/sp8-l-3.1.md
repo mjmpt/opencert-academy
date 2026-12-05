@@ -4,7 +4,7 @@ exam: secplus-v8
 exam_version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
 objective_ids: [sp8-3.1]
 lang: en
-title: "\"Architecture models and their security implications: cloud, on-premises, OT, air gaps, microservices and segmentation\""
+title: "Architecture models and their security implications: cloud, on-premises, OT, air gaps, microservices and segmentation"
 summary: "How the choice of architecture changes responsibility, attack surface and recovery, and the technical and business factors to weigh."
 origin: ai-draft
 sources:

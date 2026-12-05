@@ -4,7 +4,7 @@ exam: gcp-cdl
 exam_version: "exam guide launched 2026-08-12"
 objective_ids: [cdl-2.1]
 lang: en
-title: "\"The role of data: databases, warehouses, lakes, data types, the data supply chain and governance\""
+title: "The role of data: databases, warehouses, lakes, data types, the data supply chain and governance"
 summary: "Why data matters, how databases, data warehouses and data lakes differ, which kinds of data exist, how data moves from creation to action, and why governance and openness prevent silos."
 origin: ai-draft
 sources:
