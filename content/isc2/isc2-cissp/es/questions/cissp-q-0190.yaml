@@ -1,0 +1,16 @@
+id: cissp-q-0190
+exam: isc2-cissp
+lang: es
+scenario: "El Wi-Fi corporativo usa WPA2 con una clave precompartida impresa en una tarjeta en la sala de descanso. Un contratista que se marchó el año pasado todavía conoce la clave."
+question: "¿Qué cambio corrige MEJOR la debilidad de fondo?"
+options:
+  - { id: a, text: "Ocultar el SSID" }
+  - { id: b, text: "Cambiar la clave precompartida cada trimestre" }
+  - { id: c, text: "Usar WPA3-Enterprise con 802.1X para que cada usuario o dispositivo se autentique con sus propias credenciales" }
+  - { id: d, text: "Filtrar clientes por dirección MAC" }
+explanation:
+  correct: "El modo Enterprise vincula el acceso a identidades individuales mediante un servidor RADIUS, por lo que se puede revocar una cuenta sin cambiar nada para los demás. WPA3 también añade una protección más fuerte para el handshake."
+  wrong:
+    a: "Los SSID ocultos siguen siendo visibles en el tráfico de sondeo (probe)."
+    b: "Sigue siendo un secreto compartido, y se vuelve a filtrar con cada salida."
+    d: "Las direcciones MAC son fáciles de suplantar."

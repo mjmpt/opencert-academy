@@ -1,0 +1,16 @@
+id: cissp-q-0189
+exam: isc2-cissp
+lang: es
+scenario: "Para ahorrar dinero, un centro de datos transporta el tráfico de almacenamiento iSCSI por la misma red conmutada y la misma VLAN que el tráfico normal de los usuarios."
+question: "¿Qué cambio de diseño reduce MEJOR el riesgo de este protocolo convergido?"
+options:
+  - { id: a, text: "Mover iSCSI a una red de almacenamiento dedicada y aislada, y exigir autenticación del iniciador" }
+  - { id: b, text: "Aumentar la MTU en todos los puertos de usuario" }
+  - { id: c, text: "Convertir el tráfico de almacenamiento a FTP" }
+  - { id: d, text: "Publicar los destinos iSCSI en el DNS público para que sean más fáciles de administrar" }
+explanation:
+  correct: "Los protocolos convergidos como iSCSI transportan almacenamiento sobre IP, por lo que cualquier host del mismo segmento puede intentar alcanzar los destinos. Aislar el tráfico de almacenamiento y autenticar a los iniciadores (por ejemplo con CHAP) limita quién puede montar los volúmenes."
+  wrong:
+    b: "Es un ajuste de rendimiento sin efecto sobre el control de acceso."
+    c: "FTP envía datos en texto claro y no es un protocolo de almacenamiento en bloque."
+    d: "Aumenta la exposición de los destinos de almacenamiento."

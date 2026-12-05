@@ -1,0 +1,16 @@
+id: cissp-q-0195
+exam: isc2-cissp
+lang: de
+scenario: "Der Anbieter der Kern-Router kündigt nächstes Quartal das Ende des Supports an: keine weiteren Firmware- oder Sicherheitsupdates. Das Budget für den Ersatz ist erst nächstes Jahr genehmigt."
+question: "Was sollte der Sicherheitsmanager zuerst tun?"
+options:
+  - { id: a, text: "Nichts tun, bis das Budget da ist, da die Router noch funktionieren" }
+  - { id: b, text: "Das Logging auf den Routern ausschalten, um ihre Lebensdauer zu verlängern" }
+  - { id: c, text: "Gebrauchte Router desselben Modells als Ersatz kaufen" }
+  - { id: d, text: "Das Risiko dokumentieren, das Management es annehmen oder finanzieren lassen und bis zum Ersatz kompensierende Kontrollen ergänzen" }
+explanation:
+  correct: "Nicht mehr unterstützte Netzwerk-Hardware kann nicht gepatcht werden, daher muss das Risiko dokumentiert und dem Management zugeordnet werden. Kompensierende Kontrollen wie strikterer Zugriff auf die Management-Ebene und engmaschigere Überwachung verringern die Exposition, bis die Router ersetzt sind."
+  wrong:
+    a: "Lässt ein unbearbeitetes und wachsendes Risiko zu."
+    b: "Entfernt gerade dann die Sichtbarkeit, wenn sie am meisten gebraucht wird."
+    c: "Ersatzgeräte eines nicht unterstützten Modells haben dasselbe Problem."

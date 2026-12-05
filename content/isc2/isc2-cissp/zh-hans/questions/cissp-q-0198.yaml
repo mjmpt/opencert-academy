@@ -1,0 +1,16 @@
+id: cissp-q-0198
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某公司将其办公电话迁移到 VoIP。语音数据包与用户共享同一 VLAN，测试表明，该 VLAN 上的一台笔记本电脑可以捕获并重放通话。"
+question: "哪种组合最能保护语音流量？"
+options:
+  - { id: a, text: "独立的语音 VLAN，加上加密的信令以及用于媒体的 SRTP" }
+  - { id: b, text: "为语音数据包设置更高的 QoS 优先级" }
+  - { id: c, text: "更长的分机号码" }
+  - { id: d, text: "将呼叫服务器迁移到访客 Wi-Fi" }
+explanation:
+  correct: "语音 VLAN 使普通用户设备与通话流量隔离，而对信令（例如基于 TLS 的 SIP）和媒体（SRTP）进行加密，可以防止窃听和重放。"
+  wrong:
+    b: "改善的是通话质量，而非机密性。"
+    c: "对窃听没有任何作用。"
+    d: "使呼叫服务器暴露于不可信用户。"

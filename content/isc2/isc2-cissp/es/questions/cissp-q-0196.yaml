@@ -1,0 +1,16 @@
+id: cissp-q-0196
+exam: isc2-cissp
+lang: es
+scenario: "Un sensor conectado a un puerto SPAN alertó sobre un exploit contra el servidor de pagos, pero el ataque igualmente tuvo éxito. La dirección quiere que los ataques conocidos se detengan en tránsito, no que solo se reporten."
+question: "¿Qué cambio cumple el requisito?"
+options:
+  - { id: a, text: "Agregar un segundo sensor IDS pasivo" }
+  - { id: b, text: "Desplegar un IPS en línea delante del servidor de pagos" }
+  - { id: c, text: "Enviar las alertas del IDS por correo electrónico además de al SIEM" }
+  - { id: d, text: "Duplicar (mirror) más puertos del switch al sensor existente" }
+explanation:
+  correct: "Un IPS se ubica en la ruta del tráfico, por lo que puede descartar paquetes maliciosos antes de que lleguen al objetivo. Un sensor en un puerto SPAN solo ve copias del tráfico. La colocación en línea requiere un plan para fallos (abrir o cerrar al fallar) y un ajuste cuidadoso para no bloquear pagos legítimos."
+  wrong:
+    a: "Sigue siendo pasivo, así que solo detecta."
+    c: "Aviso más rápido, pero no se bloquea nada."
+    d: "Más visibilidad sin prevención."

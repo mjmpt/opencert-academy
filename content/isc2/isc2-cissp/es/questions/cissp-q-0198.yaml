@@ -1,0 +1,16 @@
+id: cissp-q-0198
+exam: isc2-cissp
+lang: es
+scenario: "Una empresa pasa sus teléfonos de escritorio a VoIP. Los paquetes de voz comparten la VLAN de los usuarios, y una prueba mostró que una laptop en esa VLAN puede capturar y reproducir llamadas."
+question: "¿Qué combinación protege mejor el tráfico de voz?"
+options:
+  - { id: a, text: "Una VLAN de voz separada, más señalización cifrada y SRTP para los medios" }
+  - { id: b, text: "Mayor prioridad de QoS para los paquetes de voz" }
+  - { id: c, text: "Números de extensión más largos" }
+  - { id: d, text: "Mover el servidor de llamadas a la red Wi-Fi de invitados" }
+explanation:
+  correct: "Una VLAN de voz mantiene los dispositivos de usuario comunes alejados del tráfico de llamadas, y cifrar la señalización (por ejemplo, SIP sobre TLS) y los medios (SRTP) evita la escucha y la reproducción."
+  wrong:
+    b: "Mejora la calidad de la llamada, no la confidencialidad."
+    c: "No tiene efecto sobre la interceptación."
+    d: "Expone el servidor de llamadas a usuarios no confiables."

@@ -1,0 +1,16 @@
+id: cissp-q-0201
+exam: isc2-cissp
+lang: de
+scenario: "Remote-Mitarbeiter verbinden sich über ein VPN mit Split Tunneling: Firmentraffic läuft durch den Tunnel, alles andere direkt ins Internet. Ein Laptop infizierte sich während der Verbindung über eine Website mit Schadsoftware und erreichte anschließend interne Freigaben."
+question: "Welche Änderung schließt diesen Pfad am besten, unter Inkaufnahme mehr Last auf dem VPN?"
+options:
+  - { id: a, text: "Einen Full Tunnel erzwingen, sodass der gesamte Traffic durch die Web-Filterung und -Inspektion der Firma läuft" }
+  - { id: b, text: "Das VPN-Sitzungs-Timeout auf eine Stunde verkürzen" }
+  - { id: c, text: "Nur IPv4 durch den Tunnel zulassen" }
+  - { id: d, text: "Den Benutzern überlassen, ob sie Split- oder Full-Tunnel wählen" }
+explanation:
+  correct: "Bei Split Tunneling ist der Laptop gleichzeitig im Internet und im internen Netz, außerhalb der Kontrolle der Firma. Ein Full Tunnel sendet den gesamten Traffic durch die unternehmenseigenen Kontrollen. Der Nachteil ist höhere Bandbreitenlast, die die Frage in Kauf nimmt."
+  wrong:
+    b: "Die Schadsoftware kann bei jeder Sitzungslänge handeln."
+    c: "Ändert nicht, was den Laptop aus dem Internet erreicht."
+    d: "Lässt das Risiko dem Ermessen jedes Benutzers."

@@ -1,0 +1,16 @@
+id: cissp-q-0196
+exam: isc2-cissp
+lang: de
+scenario: "Ein Sensor an einem SPAN-Port meldete einen Exploit gegen den Zahlungsserver, aber der Angriff war trotzdem erfolgreich. Das Management möchte, dass bekannte Angriffe im Transit gestoppt werden und nicht nur gemeldet werden."
+question: "Welche Änderung erfüllt die Anforderung?"
+options:
+  - { id: a, text: "Einen zweiten passiven IDS-Sensor hinzufügen" }
+  - { id: b, text: "Einen IPS inline vor dem Zahlungsserver einsetzen" }
+  - { id: c, text: "IDS-Meldungen per E-Mail senden und zusätzlich an das SIEM" }
+  - { id: d, text: "Mehr Switch-Ports zum vorhandenen Sensor spiegeln" }
+explanation:
+  correct: "Ein IPS liegt im Traffic-Pfad und kann schädliche Pakete verwerfen, bevor sie das Ziel erreichen. Ein Sensor an einem SPAN-Port sieht nur Kopien des Traffics. Die Inline-Positionierung erfordert einen Plan für den Ausfall (fail open oder fail closed) und sorgfältiges Tuning, um legitime Zahlungen nicht zu blockieren."
+  wrong:
+    a: "Weiter passiv, also weiterhin nur Erkennung."
+    c: "Schnellere Benachrichtigung, aber nichts wird blockiert."
+    d: "Mehr Sichtbarkeit ohne Prävention."

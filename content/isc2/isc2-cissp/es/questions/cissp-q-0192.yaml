@@ -1,0 +1,16 @@
+id: cissp-q-0192
+exam: isc2-cissp
+lang: es
+scenario: "Un router de sucursal usa filtros estáticos de paquetes. Para permitir que las respuestas a las solicitudes web salientes regresen, el administrador abrió todos los puertos TCP de entrada por encima de 1023 desde cualquier origen."
+question: "¿Qué componente permitiría a la sucursal eliminar esa regla tan amplia?"
+options:
+  - { id: a, text: "Un firewall con estado que permite el tráfico de retorno solo para conexiones iniciadas desde el interior" }
+  - { id: b, text: "Un segundo filtro estático de paquetes en serie" }
+  - { id: c, text: "Un hub de red" }
+  - { id: d, text: "Un balanceador de carga" }
+explanation:
+  correct: "Un firewall con estado mantiene una tabla de conexiones. Admite los paquetes entrantes que pertenecen a una sesión que abrió el host interno, por lo que no se necesita ningún rango amplio de entrada."
+  wrong:
+    b: "Los filtros estáticos tampoco rastrean sesiones, así que se necesitaría la misma regla amplia."
+    c: "Un hub repite el tráfico y no filtra nada."
+    d: "Reparte la carga entre servidores; no es un control de acceso."

@@ -1,0 +1,16 @@
+id: cissp-q-0197
+exam: isc2-cissp
+lang: es
+scenario: "Un escaneo de los servidores web públicos muestra que TLS 1.0 y TLS 1.1 siguen habilitados, además de suites de cifrado sin secreto hacia adelante (forward secrecy). Algunas integraciones antiguas con socios las usan."
+question: "¿Cuál es la MEJOR acción?"
+options:
+  - { id: a, text: "Mantener la configuración para que ningún socio se vea afectado" }
+  - { id: b, text: "Reemplazar TLS por HTTP sin cifrar para los socios" }
+  - { id: c, text: "Ocultar el banner con la versión del servidor" }
+  - { id: d, text: "Permitir solo TLS 1.2 y 1.3 con suites de cifrado con secreto hacia adelante, y acordar una fecha de cambio con los socios afectados" }
+explanation:
+  correct: "La guía federal vigente exige TLS 1.2 como mínimo, admite TLS 1.3 y prefiere el intercambio de claves efímeras. Planificar el cambio con los socios evita una interrupción inesperada mientras se cierran los protocolos débiles."
+  wrong:
+    a: "Deja los protocolos obsoletos expuestos a todos los clientes."
+    b: "Elimina el cifrado por completo."
+    c: "Oculta información, pero no cambia los protocolos que ofrece."

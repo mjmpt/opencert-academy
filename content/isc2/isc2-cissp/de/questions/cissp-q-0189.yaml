@@ -1,0 +1,16 @@
+id: cissp-q-0189
+exam: isc2-cissp
+lang: de
+scenario: "Um Kosten zu sparen, betreibt ein Rechenzentrum iSCSI-Speichertraffic über dasselbe geswitchte Netzwerk und dieselbe VLAN wie den normalen Benutzer-Traffic."
+question: "Welche Designänderung verringert das Risiko dieses konvergenten Protokolls am besten?"
+options:
+  - { id: a, text: "iSCSI in ein dediziertes, isoliertes Speicher-Netzwerk verlegen und Initiator-Authentifizierung verlangen" }
+  - { id: b, text: "Die MTU auf allen Benutzerports erhöhen" }
+  - { id: c, text: "Den Speichertraffic in FTP umwandeln" }
+  - { id: d, text: "Die iSCSI-Targets im öffentlichen DNS veröffentlichen, damit sie leichter zu verwalten sind" }
+explanation:
+  correct: "Konvergente Protokolle wie iSCSI tragen Speicher über IP, sodass jeder Host im selben Segment versuchen kann, die Targets zu erreichen. Die Isolierung des Speichers und die Authentifizierung der Initiators (zum Beispiel mit CHAP) begrenzt, wer die Volumes mounten kann."
+  wrong:
+    b: "Eine Performance-Einstellung ohne Auswirkung auf die Zugriffssteuerung."
+    c: "FTP sendet Daten im Klartext und ist kein Block-Storage-Protokoll."
+    d: "Erhöht die Erreichbarkeit der Speicher-Targets."

@@ -1,0 +1,16 @@
+id: cissp-q-0190
+exam: isc2-cissp
+lang: de
+scenario: "Das Firmen-WLAN nutzt WPA2 mit einem Pre-Shared-Key, der auf einer Karte im Pausenraum ausgedruckt ist. Ein Auftragnehmer, der letztes Jahr das Unternehmen verließ, kennt den Schlüssel noch."
+question: "Welche Änderung behebt die zugrunde liegende Schwäche am besten?"
+options:
+  - { id: a, text: "Die SSID verstecken" }
+  - { id: b, text: "Den Pre-Shared-Key jedes Quartal ändern" }
+  - { id: c, text: "WPA3-Enterprise mit 802.1X verwenden, damit sich jeder Benutzer oder jedes Gerät mit eigenen Zugangsdaten authentifiziert" }
+  - { id: d, text: "Clients nach MAC-Adresse filtern" }
+explanation:
+  correct: "Der Enterprise-Modus bindet den Zugriff über einen RADIUS-Server an einzelne Identitäten, sodass ein Konto widerrufen werden kann, ohne dass für alle anderen etwas geändert werden muss. WPA3 bietet zudem stärkeren Schutz für den Handshake."
+  wrong:
+    a: "Versteckte SSIDs sind im Probe-Traffic weiterhin sichtbar."
+    b: "Immer noch ein gemeinsames Geheimnis, und es leckt bei jedem Austritt wieder."
+    d: "MAC-Adressen sind leicht zu fälschen."

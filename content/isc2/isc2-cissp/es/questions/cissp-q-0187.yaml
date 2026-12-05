@@ -1,0 +1,16 @@
+id: cissp-q-0187
+exam: isc2-cissp
+lang: es
+scenario: "Después de una filtración de datos, la revisión descubre que un atacante pasó de un servidor web comprometido a la base de datos de Recursos Humanos porque ambos se encontraban en la misma zona interna de confianza. El CISO quiere un diseño en el que estar dentro de la red no otorgue nada por sí solo."
+question: "¿Qué enfoque cumple este objetivo de la manera MÁS directa?"
+options:
+  - { id: a, text: "Agregar un segundo firewall de perímetro de un proveedor diferente" }
+  - { id: b, text: "Zero Trust: autenticar y autorizar cada sesión hacia cada recurso, con micro-segmentación entre cargas de trabajo" }
+  - { id: c, text: "Mover la base de datos de Recursos Humanos a una DMZ" }
+  - { id: d, text: "Aumentar la longitud de las contraseñas de los administradores" }
+explanation:
+  correct: "Zero Trust elimina la confianza implícita basada en la ubicación de la red. Un punto de decisión de política evalúa cada solicitud, y la micro-segmentación impide que una carga de trabajo comprometida alcance a otras con las que no debe comunicarse."
+  wrong:
+    a: "Refuerza el borde, pero deja intacto el interior plano de confianza que usó el atacante."
+    c: "Una DMZ es para sistemas expuestos a usuarios externos, lo que hace que la base de datos sea más accesible, no menos."
+    d: "Es una higiene útil, pero el movimiento lateral no dependía de la longitud de la contraseña."

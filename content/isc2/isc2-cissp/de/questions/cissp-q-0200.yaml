@@ -1,0 +1,16 @@
+id: cissp-q-0200
+exam: isc2-cissp
+lang: de
+scenario: "Ein Krankenhaus möchte sein Netzwerk mit einem Laborpartner verbinden, damit Laboraufträge und Ergebnisse zwischen den beiden Systemen fließen. Die Netzwerkteams haben die Firewall-Regeln bereits per E-Mail abgestimmt."
+question: "Was sollte vor der Inbetriebnahme der Verbindung vorhanden sein?"
+options:
+  - { id: a, text: "Nur das Change-Ticket für die Firewall" }
+  - { id: b, text: "Eine schriftliche Vereinbarung, die die ausgetauschten Daten, Sicherheitskontrollen, Ansprechpartner, Incident-Reporting und die Beendigung der Verbindung definiert" }
+  - { id: c, text: "Ein gemeinsames Administratorkonto auf beiden Seiten" }
+  - { id: d, text: "Eine Pressemitteilung zur Ankündigung der Partnerschaft" }
+explanation:
+  correct: "Drittverbindungen erfordern eine formelle Vereinbarung (zum Beispiel ein Interconnection Security Agreement oder ein Memorandum of Understanding), die die Pflichten beider Seiten für den Schutz des Austauschs, die Meldung von Vorfällen und die Trennung der Verbindung festlegt."
+  wrong:
+    a: "Ein technischer Nachweis legt keine Verantwortungen zwischen Organisationen fest."
+    c: "Nicht nachvollziehbar und widerspricht dem Prinzip der minimalen Rechte."
+    d: "Sagt nichts über Sicherheitsverpflichtungen aus."

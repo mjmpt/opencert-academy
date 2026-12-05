@@ -1,0 +1,16 @@
+id: cissp-q-0201
+exam: isc2-cissp
+lang: es
+scenario: "El personal remoto se conecta por VPN con tunelización dividida (split tunneling): el tráfico de la empresa pasa por el túnel y el resto va directo a internet. Una laptop recogió malware de un sitio web mientras estaba conectada y después accedió a carpetas compartidas internas."
+question: "¿Qué cambio cierra MEJOR esta vía, aceptando más carga en la VPN?"
+options:
+  - { id: a, text: "Forzar un túnel completo para que todo el tráfico pase por el filtrado web y la inspección de la empresa" }
+  - { id: b, text: "Reducir el tiempo de espera de la sesión VPN a una hora" }
+  - { id: c, text: "Permitir solo IPv4 a través del túnel" }
+  - { id: d, text: "Dejar que cada usuario elija el túnel dividido o el completo" }
+explanation:
+  correct: "Con tunelización dividida, la laptop está conectada a internet y a la red interna al mismo tiempo, fuera de la inspección de la empresa. Un túnel completo envía todo el tráfico por los controles corporativos. El costo es el ancho de banda, que la pregunta acepta."
+  wrong:
+    b: "El malware puede actuar dentro de cualquier duración de sesión."
+    c: "No cambia lo que llega a la laptop desde internet."
+    d: "Deja el riesgo al criterio de cada usuario."

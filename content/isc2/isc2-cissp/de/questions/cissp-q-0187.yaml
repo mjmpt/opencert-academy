@@ -1,0 +1,16 @@
+id: cissp-q-0187
+exam: isc2-cissp
+lang: de
+scenario: "Nach einem Verstoß stellt die Untersuchung fest, dass ein Angreifer von einem kompromittierten Webserver zur HR-Datenbank wechselte, da sich beide in derselben vertrauenswürdigen internen Zone befanden. Der CISO möchte ein Design, bei dem ein Aufenthalt im Netzwerk an sich nichts gewährt."
+question: "Welcher Ansatz erreicht dieses Ziel am direktsten?"
+options:
+  - { id: a, text: "Eine zweite Perimeter-Firewall eines anderen Anbieters hinzufügen" }
+  - { id: b, text: "Zero Trust: jede Sitzung zu jeder Ressource authentifizieren und autorisieren, mit Mikro-Segmentierung zwischen den Workloads" }
+  - { id: c, text: "Die HR-Datenbank in eine DMZ verschieben" }
+  - { id: d, text: "Die Länge der Administrator-Passwörter erhöhen" }
+explanation:
+  correct: "Zero Trust entfernt implizites Vertrauen, das auf der Netzwerkposition beruht. Ein Policy Decision Point bewertet jede Anfrage, und die Mikro-Segmentierung verhindert, dass ein kompromittierter Workload andere Systeme erreicht, mit denen er nichts zu tun hat."
+  wrong:
+    a: "Stärkt den Rand, lässt aber das flache vertrauenswürdige Innere unverändert, das der Angreifer nutzte."
+    c: "Eine DMZ ist für Systeme, die Benutzern von außen ausgesetzt sind; dadurch wird die Datenbank eher erreichbarer, nicht weniger."
+    d: "Nützliche Hygiene, aber die laterale Bewegung hing nicht von der Passwortlänge ab."

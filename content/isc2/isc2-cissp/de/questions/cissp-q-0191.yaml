@@ -1,0 +1,16 @@
+id: cissp-q-0191
+exam: isc2-cissp
+lang: de
+scenario: "Benutzer eines Filialnetzwerks einer Bank wurden auf eine gefälschte Login-Seite geleitet. Die Untersuchung zeigt, dass der interne rekursive Resolver gefälschte Antworten für die eigene Domain der Bank zwischengespeichert hat."
+question: "Welche Kontrolle verhindert am direktsten, dass der Resolver gefälschte Antworten akzeptiert?"
+options:
+  - { id: a, text: "TLS-Zertifikate auf den Webservern" }
+  - { id: b, text: "DNSSEC-Signierung der Zone und Validierung auf dem Resolver" }
+  - { id: c, text: "Eine längere TTL für alle DNS-Einträge" }
+  - { id: d, text: "DNS von UDP ausschließlich auf TCP umstellen" }
+explanation:
+  correct: "DNSSEC fügt DNS-Daten digitale Signaturen hinzu. Ein validierender Resolver prüft diese und verwirft Antworten, die nicht vom Zoneninhaber signiert wurden; dadurch wird Cache-Poisoning vereitelt."
+  wrong:
+    a: "Hilft Benutzern, eine gefälschte Seite zu erkennen, aber der Resolver speichert und liefert den gefälschten Eintrag weiterhin aus."
+    c: "Eine lange TTL hält einen vergifteten Eintrag länger im Cache."
+    d: "Macht das Spoofen schwerer, beweist aber nicht, woher die Daten stammen."

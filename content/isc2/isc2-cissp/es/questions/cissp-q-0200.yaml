@@ -1,0 +1,16 @@
+id: cissp-q-0200
+exam: isc2-cissp
+lang: es
+scenario: "Un hospital conectará su red con un laboratorio asociado para que los pedidos y resultados de pruebas fluyan entre los dos sistemas. Los equipos de red ya acordaron las reglas del cortafuegos por correo electrónico."
+question: "¿Qué debe existir ANTES de que la conexión entre en servicio?"
+options:
+  - { id: a, text: "Solo el ticket de cambio del cortafuegos" }
+  - { id: b, text: "Un acuerdo por escrito que defina los datos intercambiados, los controles de seguridad, los contactos, la notificación de incidentes y cómo se cierra el enlace" }
+  - { id: c, text: "Una cuenta de administrador compartida en ambos lados" }
+  - { id: d, text: "Un comunicado de prensa que anuncie la alianza" }
+explanation:
+  correct: "Las conexiones con terceros necesitan un acuerdo formal (por ejemplo, un acuerdo de seguridad de interconexión o un memorando de entendimiento) que fije las obligaciones de cada parte para proteger el intercambio, informar incidentes y desconectar el enlace."
+  wrong:
+    a: "Un registro técnico no fija responsabilidades entre organizaciones."
+    c: "No tiene responsables identificables y va contra el mínimo privilegio."
+    d: "No dice nada sobre las obligaciones de seguridad."

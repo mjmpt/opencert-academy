@@ -1,0 +1,16 @@
+id: cissp-q-0188
+exam: isc2-cissp
+lang: zh-hans
+scenario: "网络团队声称公司仅运行 IPv4。但威胁狩猎发现，有主机通过 IPv6 链路本地地址相互通信，而防火墙和 IDS 规则仅覆盖 IPv4。"
+question: "最佳应对措施是什么？"
+options:
+  - { id: a, text: "忽略它，因为链路本地流量无法离开子网" }
+  - { id: b, text: "在所有主机上封禁 UDP 端口 53" }
+  - { id: c, text: "用较新型号更换 IDS" }
+  - { id: d, text: "在不使用 IPv6 的地方将其禁用，或使 IPv6 受到与 IPv4 相同的过滤和监控" }
+explanation:
+  correct: "现代操作系统默认启用 IPv6。安全工具未检查的流量是盲点，因此必须通过策略关闭 IPv6，或对其施加与 IPv4 同等水平的控制。"
+  wrong:
+    a: "攻击者会利用链路本地 IPv6 在子网内进行横向移动，并发送恶意路由器公告。"
+    b: "这会破坏 DNS，且无助于解决 IPv6 的可见性问题。"
+    c: "问题出在策略和规则上，而不在于设备的新旧。"

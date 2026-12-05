@@ -1,0 +1,16 @@
+id: cissp-q-0191
+exam: isc2-cissp
+lang: es
+scenario: "A los usuarios de la red de sucursales de un banco se les dirigió a una página de inicio de sesión falsa. La investigación muestra que el resolvedor recursivo interno almacenó en caché respuestas forjadas del dominio del propio banco."
+question: "¿Qué control impide de la manera MÁS directa que el resolvedor acepte respuestas forjadas?"
+options:
+  - { id: a, text: "Certificados TLS en los servidores web" }
+  - { id: b, text: "Firma DNSSEC de la zona y validación en el resolvedor" }
+  - { id: c, text: "Un TTL más largo en todos los registros DNS" }
+  - { id: d, text: "Mover DNS de UDP a TCP exclusivamente" }
+explanation:
+  correct: "DNSSEC añade firmas digitales a los datos de DNS. Un resolvedor validador las comprueba y rechaza las respuestas que no fueron firmadas por el propietario de la zona, lo que impide el envenenamiento de caché."
+  wrong:
+    a: "Ayuda a los usuarios a detectar un sitio falso, pero el resolvedor sigue almacenando en caché y sirviendo el registro forjado."
+    c: "Un TTL largo mantiene un registro envenenado en la caché durante más tiempo."
+    d: "Dificulta la suplantación, pero no prueba de dónde vinieron los datos."

@@ -1,0 +1,16 @@
+id: cissp-q-0190
+exam: isc2-cissp
+lang: zh-hans
+scenario: "公司 Wi-Fi 使用 WPA2，并将一个预共享密钥印在休息室的一张卡片上。去年离职的一名承包商仍然知道该密钥。"
+question: "哪项变更最能从根本上修复这一弱点？"
+options:
+  - { id: a, text: "隐藏 SSID" }
+  - { id: b, text: "每季度更换预共享密钥" }
+  - { id: c, text: "使用 WPA3-Enterprise 与 802.1X，使每个用户或设备使用各自的凭据进行身份验证" }
+  - { id: d, text: "按 MAC 地址过滤客户端" }
+explanation:
+  correct: "企业模式通过 RADIUS 服务器将访问权限与个人身份绑定，因此可以吊销某个账户而不影响其他任何人。WPA3 还为握手过程提供了更强的保护。"
+  wrong:
+    a: "隐藏的 SSID 仍然会出现在探测流量中。"
+    b: "这仍然是共享秘密，且每次有人离职时都会再次泄露。"
+    d: "MAC 地址很容易被伪造。"

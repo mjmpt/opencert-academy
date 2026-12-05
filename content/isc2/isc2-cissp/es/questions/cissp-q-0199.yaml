@@ -1,0 +1,16 @@
+id: cissp-q-0199
+exam: isc2-cissp
+lang: es
+scenario: "Los clientes reciben facturas que parecen venir del dominio propio de la empresa, pero se enviaron desde servidores que la empresa no controla. El equipo de correo no tiene publicada ninguna política para su dominio."
+question: "¿Qué conjunto de controles permite a los servidores receptores detectar y rechazar estos mensajes?"
+options:
+  - { id: a, text: "S/MIME solo en el correo interno" }
+  - { id: b, text: "Un límite de tamaño de adjunto más grande" }
+  - { id: c, text: "SPF, DKIM y una política DMARC publicada en el DNS" }
+  - { id: d, text: "Un relé abierto para los socios" }
+explanation:
+  correct: "SPF enumera los servidores autorizados a enviar por el dominio, DKIM firma los mensajes y DMARC indica a los receptores qué hacer cuando un mensaje no supera esas verificaciones. En conjunto, permiten que otros sistemas de correo rechacen el correo falsificado del dominio."
+  wrong:
+    a: "Protege los mensajes que la empresa firma, pero no informa a los receptores externos sobre las falsificaciones."
+    b: "No tiene relación con la autenticación del remitente."
+    d: "Facilita la suplantación y el spam."

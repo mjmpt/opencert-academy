@@ -1,0 +1,16 @@
+id: cissp-q-0188
+exam: isc2-cissp
+lang: es
+scenario: "Un equipo de red afirma que la empresa opera solo con IPv4. Una búsqueda de amenazas encuentra hosts que se comunican entre sí mediante direcciones link-local de IPv6, y las reglas del firewall y del IDS cubren solo IPv4."
+question: "¿Cuál es la MEJOR respuesta?"
+options:
+  - { id: a, text: "Ignorarlo, porque el tráfico link-local no puede salir de la subred" }
+  - { id: b, text: "Bloquear el puerto UDP 53 en todos los hosts" }
+  - { id: c, text: "Reemplazar el IDS por un modelo más nuevo" }
+  - { id: d, text: "Desactivar IPv6 donde no se necesite, o ponerlo bajo el mismo filtrado y la misma supervisión que IPv4" }
+explanation:
+  correct: "Los sistemas operativos modernos activan IPv6 de forma predeterminada. El tráfico que las herramientas de seguridad no inspeccionan es un punto ciego, por lo que IPv6 debe desactivarse por política o gestionarse con controles equivalentes."
+  wrong:
+    a: "Los atacantes usan IPv6 link-local para el movimiento lateral y los anuncios de router no autorizados dentro de la subred."
+    b: "Eso interrumpe DNS y no aborda la visibilidad de IPv6."
+    c: "La brecha está en la política y en las reglas, no en la antigüedad del dispositivo."

@@ -1,0 +1,16 @@
+id: cissp-q-0193
+exam: isc2-cissp
+lang: es
+scenario: "Una auditoría de la base de reglas de un firewall encuentra 400 reglas de permiso y, al final, una regla final que permite cualquier tráfico que no coincida con las anteriores."
+question: "¿Cuál debería ser la última regla?"
+options:
+  - { id: a, text: "Permitir de cualquier origen a cualquier destino, con registro" }
+  - { id: b, text: "Permitir desde cualquier origen solo hacia la DMZ" }
+  - { id: c, text: "Denegar de cualquier origen a cualquier destino, con registro" }
+  - { id: d, text: "Sin regla final, para que se aplique el valor predeterminado del proveedor" }
+explanation:
+  correct: "Denegar por defecto significa que todo lo que no esté permitido explícitamente queda bloqueado. Registrar la regla final muestra lo que se rechaza, lo que ayuda al ajuste y a la detección."
+  wrong:
+    a: "Permitir por defecto hace que las otras 400 reglas sean casi inútiles."
+    b: "Sigue siendo un permiso por defecto amplio."
+    d: "Los valores predeterminados del proveedor varían y no deben dejarse al azar."

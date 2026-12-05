@@ -1,0 +1,16 @@
+id: cissp-q-0189
+exam: isc2-cissp
+lang: zh-hans
+scenario: "为了节省成本，某数据中心将 iSCSI 存储流量与普通用户流量承载在同一个交换网络和同一个 VLAN 上。"
+question: "哪项设计变更最能降低这种融合协议的风险？"
+options:
+  - { id: a, text: "将 iSCSI 迁移到专用的隔离存储网络，并要求启动器进行身份验证" }
+  - { id: b, text: "提高所有用户端口的 MTU" }
+  - { id: c, text: "将存储流量转换为 FTP" }
+  - { id: d, text: "在公共 DNS 中发布 iSCSI 目标器，以便于管理" }
+explanation:
+  correct: "iSCSI 等融合协议通过 IP 承载存储，因此同一网段上的任何主机都可能尝试访问存储目标器。隔离存储流量并对启动器进行身份验证（例如使用 CHAP），可以限制谁能够挂载卷。"
+  wrong:
+    b: "这只是性能设置，对访问控制没有任何作用。"
+    c: "FTP 以明文发送数据，且不是块存储协议。"
+    d: "会增加存储目标器的暴露面。"

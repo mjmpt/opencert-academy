@@ -1,0 +1,16 @@
+id: cissp-q-0193
+exam: isc2-cissp
+lang: de
+scenario: "Eine Prüfung einer Firewall-Regelbasis findet 400 Allow-Regeln und ganz unten eine letzte Regel, die gesamten Traffic erlaubt, der oben nicht gematcht wurde."
+question: "Wie sollte die letzte Regel lauten?"
+options:
+  - { id: a, text: "Any zu Any erlauben, protokolliert" }
+  - { id: b, text: "Nur in die DMZ erlauben" }
+  - { id: c, text: "Jeden Traffic verweigern, protokolliert" }
+  - { id: d, text: "Keine letzte Regel, damit die Vorgabe des Anbieters gilt" }
+explanation:
+  correct: "Default Deny bedeutet, dass alles, was nicht ausdrücklich erlaubt ist, blockiert wird. Die Protokollierung der letzten Regel zeigt, was abgelehnt wird, und hilft beim Tuning und bei der Erkennung."
+  wrong:
+    a: "Default Allow macht die anderen 400 Regeln fast bedeutungslos."
+    b: "Weiter eine breite Default-Allow-Regel."
+    d: "Hersteller-Vorgaben unterscheiden sich und sollten nicht dem Zufall überlassen werden."

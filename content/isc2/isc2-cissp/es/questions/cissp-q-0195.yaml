@@ -1,0 +1,16 @@
+id: cissp-q-0195
+exam: isc2-cissp
+lang: es
+scenario: "El proveedor de los routers principales anuncia el fin de soporte el próximo trimestre: ya no habrá actualizaciones de firmware ni de seguridad. El presupuesto para su reemplazo no se aprueba hasta el año próximo."
+question: "¿Qué debería hacer el responsable de seguridad PRIMERO?"
+options:
+  - { id: a, text: "No hacer nada hasta que llegue el presupuesto, ya que los routers siguen funcionando" }
+  - { id: b, text: "Desactivar el registro (logging) en los routers para extender su vida" }
+  - { id: c, text: "Comprar routers usados del mismo modelo como repuestos" }
+  - { id: d, text: "Registrar el riesgo, lograr que la dirección lo acepte o lo financie, y añadir controles compensatorios hasta el reemplazo" }
+explanation:
+  correct: "El hardware de red sin soporte no se puede parchear, así que el riesgo debe documentarse y quedar a cargo de la dirección. Controles compensatorios, como un acceso más estricto al plano de administración y una supervisión más cercana, reducen la exposición hasta que los routers sean reemplazados."
+  wrong:
+    a: "Deja un riesgo sin gestionar y en aumento."
+    b: "Elimina la visibilidad justo cuando más se necesita."
+    c: "Los repuestos de un modelo sin soporte comparten el mismo problema."

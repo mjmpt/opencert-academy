@@ -1,0 +1,16 @@
+id: cissp-q-0197
+exam: isc2-cissp
+lang: de
+scenario: "Ein Scan öffentlicher Webserver zeigt, dass TLS 1.0 und TLS 1.1 weiterhin aktiviert sind, außerdem Cipher-Suiten ohne Forward Secrecy. Einige alte Partnerintegrationen nutzen diese."
+question: "Was ist die beste Vorgehensweise?"
+options:
+  - { id: a, text: "Die Einstellungen beibehalten, damit kein Partner betroffen ist" }
+  - { id: b, text: "TLS für die Partner durch unverschlüsseltes HTTP ersetzen" }
+  - { id: c, text: "Das Versionsbanner des Servers verbergen" }
+  - { id: d, text: "Nur TLS 1.2 und 1.3 mit Cipher-Suiten mit Forward Secrecy zulassen und mit den betroffenen Partnern einen Umstellungstermin vereinbaren" }
+explanation:
+  correct: "Aktuelle behördliche Vorgaben verlangen mindestens TLS 1.2, unterstützen TLS 1.3 und ziehen ephemeren Schlüsselaustausch vor. Die Änderung mit den Partnern zu planen vermeidet einen unerwarteten Ausfall und schließt gleichzeitig die schwachen Protokolle."
+  wrong:
+    a: "Lässt abgekündigte Protokolle für jeden Client offen."
+    b: "Entfernt die Verschlüsselung vollständig."
+    c: "Verbirgt Informationen, ändert aber nichts an den angebotenen Protokollen."

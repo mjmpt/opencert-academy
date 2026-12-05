@@ -1,0 +1,16 @@
+id: cissp-q-0199
+exam: isc2-cissp
+lang: de
+scenario: "Kunden erhalten Rechnungen, die scheinbar von der eigenen Domain der Firma stammen, aber von Servern gesendet wurden, die die Firma nicht kontrolliert. Das Mail-Team hat keine veröffentlichte Richtlinie für seine Domain."
+question: "Welche Kombination aus Kontrollen lässt empfangende Server diese Nachrichten erkennen und abweisen?"
+options:
+  - { id: a, text: "S/MIME nur für interne Mail" }
+  - { id: b, text: "Ein höheres Limit für Anhangsgröße" }
+  - { id: c, text: "SPF, DKIM und eine DMARC-Richtlinie, die in DNS veröffentlicht wird" }
+  - { id: d, text: "Ein offener Relay für Partner" }
+explanation:
+  correct: "SPF listet die Server auf, die für die Domain senden dürfen, DKIM signiert Nachrichten und DMARC teilt den Empfängern mit, was zu tun ist, wenn eine Nachricht diese Prüfungen nicht besteht. Gemeinsam erlauben sie anderen Mail-Systemen, gefälschte Nachrichten aus der Domain abzuweisen."
+  wrong:
+    a: "Schützt nur die von der Firma signierten Nachrichten, sagt externen Empfängern aber nichts über Fälschungen."
+    b: "Hat nichts mit der Absenderauthentifizierung zu tun."
+    d: "Erleichtert Spoofing und Spam."

@@ -1,0 +1,16 @@
+id: cissp-q-0191
+exam: isc2-cissp
+lang: zh-hans
+scenario: "某银行分行网络的用户被引导至一个伪造的登录页面。调查发现，内部递归解析器缓存了针对该银行自身域名的伪造应答。"
+question: "哪项控制措施最能直接防止解析器接受伪造应答？"
+options:
+  - { id: a, text: "在 Web 服务器上部署 TLS 证书" }
+  - { id: b, text: "对区域进行 DNSSEC 签名，并在解析器上进行验证" }
+  - { id: c, text: "为所有 DNS 记录设置更长的 TTL" }
+  - { id: d, text: "将 DNS 从 UDP 迁移为仅使用 TCP" }
+explanation:
+  correct: "DNSSEC 为 DNS 数据添加数字签名。进行验证的解析器会检查这些签名，并拒绝并非由区域所有者签名的应答，从而挫败缓存投毒。"
+  wrong:
+    a: "这有助于用户识别假冒网站，但解析器仍会缓存并提供伪造的记录。"
+    c: "较长的 TTL 会使被投毒的记录在缓存中留存更久。"
+    d: "这会增加欺骗难度，但无法证明数据的来源。"

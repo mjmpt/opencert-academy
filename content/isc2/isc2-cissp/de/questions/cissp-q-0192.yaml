@@ -1,0 +1,16 @@
+id: cissp-q-0192
+exam: isc2-cissp
+lang: de
+scenario: "Ein Filialrouter verwendet statische Paketfilter. Damit Antworten auf ausgehende Web-Anfragen zurückkommen können, hat der Administrator alle eingehenden TCP-Ports über 1023 aus beliebigen Quellen geöffnet."
+question: "Welche Komponente würde es der Filiale ermöglichen, diese breite Regel zu entfernen?"
+options:
+  - { id: a, text: "Eine Stateful-Firewall, die Rücktraffic nur für Verbindungen zulässt, die von innen gestartet wurden" }
+  - { id: b, text: "Ein zweiter statischer Paketfilter in Serie" }
+  - { id: c, text: "Ein Netzwerk-Hub" }
+  - { id: d, text: "Ein Load Balancer" }
+explanation:
+  correct: "Eine Stateful-Firewall führt eine Verbindungstabelle. Sie lässt eingehende Pakete durch, die zu einer Sitzung gehören, die der Host im Inneren geöffnet hat, sodass kein breiter eingehender Bereich mehr nötig ist."
+  wrong:
+    b: "Statische Filter verfolgen ebenfalls keine Sitzungen, daher wäre dieselbe breite Regel nötig."
+    c: "Ein Hub wiederholt Traffic und filtert nichts."
+    d: "Verteilt die Last auf mehrere Server; er ist keine Zugriffssteuerung."

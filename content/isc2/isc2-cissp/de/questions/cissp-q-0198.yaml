@@ -1,0 +1,16 @@
+id: cissp-q-0198
+exam: isc2-cissp
+lang: de
+scenario: "Eine Firma stellt ihre Tischtelefone auf VoIP um. Sprachpakete teilen sich das Benutzer-VLAN, und ein Test zeigt, dass ein Laptop in diesem VLAN Anrufe mitschneiden und wiedergeben kann."
+question: "Welche Kombination schützt den Sprachtraffic am besten?"
+options:
+  - { id: a, text: "Ein separates Voice-VLAN plus verschlüsselte Signalisierung und SRTP für den Medienstrom" }
+  - { id: b, text: "Höhere QoS-Priorität für Sprachpakete" }
+  - { id: c, text: "Längere Nebenstellennummern" }
+  - { id: d, text: "Den Call-Server ins Gast-WLAN verschieben" }
+explanation:
+  correct: "Ein Voice-VLAN hält normale Benutzergeräte vom Anruftraffic fern, und die Verschlüsselung der Signalisierung (zum Beispiel SIP über TLS) und der Medienströme (SRTP) verhindert Abhören und Replay."
+  wrong:
+    b: "Verbessert die Anrufqualität, nicht die Vertraulichkeit."
+    c: "Hat keine Auswirkung auf das Abhören."
+    d: "Setzt den Call-Server nicht vertrauenswürdigen Benutzern aus."

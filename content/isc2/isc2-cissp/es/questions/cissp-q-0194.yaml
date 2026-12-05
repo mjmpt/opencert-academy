@@ -1,0 +1,16 @@
+id: cissp-q-0194
+exam: isc2-cissp
+lang: es
+scenario: "El personal de ventas pasa la mayor parte de la semana en redes Wi-Fi de hoteles y de clientes. Sus laptops están protegidas por el firewall de perímetro de la oficina solo cuando están en la oficina."
+question: "¿Qué control protege las laptops donde sea que se conecten?"
+options:
+  - { id: a, text: "Un firewall de perímetro más grande en la sede central" }
+  - { id: b, text: "Un firewall en el host y un agente de detección y respuesta en el endpoint gestionado de forma centralizada" }
+  - { id: c, text: "Un tiempo de espera más largo para el bloqueo de pantalla" }
+  - { id: d, text: "Una VLAN de invitados en la oficina" }
+explanation:
+  correct: "Los controles de endpoint acompañan al dispositivo. Un firewall en el host limita la exposición de entrada en redes no confiables, y el EDR detecta y contiene la actividad maliciosa, con la política aplicada desde la consola central."
+  wrong:
+    a: "No hace nada por una laptop en el Wi-Fi de un hotel."
+    c: "Debilita la protección física y no tiene efecto en la red."
+    d: "Se aplica solo dentro de la oficina."
