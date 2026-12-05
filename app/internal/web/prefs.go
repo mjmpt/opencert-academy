@@ -119,9 +119,10 @@ func (s *Server) loadLegal() error {
 	s.legalSHA = map[string]string{}
 	md := goldmark.New(goldmark.WithExtensions(extension.Table), goldmark.WithParserOptions(parser.WithAutoHeadingID()))
 	for _, l := range i18n.Supported {
-		// privacy-browser is the notice of the static browser edition (no
-		// accounts, progress only in the browser); it is not part of consent.
-		for _, name := range []string{"terms", "privacy", "privacy-browser"} {
+		// privacy-browser and terms-browser are the documents of the static
+		// browser edition (no accounts, progress only in the browser); they
+		// are not part of consent.
+		for _, name := range []string{"terms", "privacy", "privacy-browser", "terms-browser"} {
 			raw, err := legalFS.ReadFile("legal/" + l + "/" + name + ".md")
 			if err != nil {
 				continue

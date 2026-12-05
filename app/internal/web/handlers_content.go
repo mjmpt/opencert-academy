@@ -148,8 +148,10 @@ func (s *Server) textPage(name string) http.HandlerFunc {
 			p.Flash = i18n.T(p.Lang, "profiles.legal_note")
 		}
 		doc := name
-		if s.cfg.Static && name == "privacy" {
-			doc = "privacy-browser"
+		if s.cfg.Static && (name == "privacy" || name == "terms") {
+			// The browser edition has its own privacy notice and terms of
+			// use: no accounts, no consent record, files on GitHub Pages.
+			doc = name + "-browser"
 		}
 		if doc, ok := s.legalDoc(doc, p.Lang); ok {
 			p.D["doc"] = doc

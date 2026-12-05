@@ -99,6 +99,30 @@ func TestBrowserPrivacy(t *testing.T) {
 	}
 }
 
+// TestBrowserTerms checks that the static site shows the browser-edition
+// terms in every interface language, and the hosted site keeps its own.
+func TestBrowserTerms(t *testing.T) {
+	e := staticEnv(t)
+	c := e.client()
+	for _, l := range i18n.Supported {
+		if _, err := legalFS.ReadFile("legal/" + l + "/terms-browser.md"); err != nil {
+			t.Errorf("%s: no terms-browser.md", l)
+			continue
+		}
+		_, body := c.get("/" + l + "/terms/")
+		if !strings.Contains(body, "GitHub Pages") || !strings.Contains(body, "CC BY-SA") {
+			t.Errorf("/%s/terms/: not the browser-edition terms", l)
+		}
+		if strings.Contains(body, "Create account") {
+			t.Errorf("/%s/terms/: shows the hosted-service terms", l)
+		}
+	}
+	_, body := newEnv(t, false).client().get("/en/terms/")
+	if strings.Contains(body, "GitHub Pages") || !strings.Contains(body, "Create account") {
+		t.Error("hosted /en/terms/ lost its own terms")
+	}
+}
+
 func TestPathsHref(t *testing.T) {
 	p := &Page{Lang: "en", Static: true}
 	if got := p.PathsHref("", "HPE Aruba Networking"); got != "/en/paths/vendor-hpe-aruba-networking/" {
