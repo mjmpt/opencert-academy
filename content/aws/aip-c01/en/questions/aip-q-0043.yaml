@@ -1,0 +1,31 @@
+id: aip-q-0043
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data pipeline calls GetModelInvocationJob and GetModelCustomizationJob every five seconds from an AWS Lambda loop, wasting compute and triggering API rate-limit errors."
+question: "Which AWS service eliminates polling by delivering Bedrock job state changes in near real time at no charge for AWS service events?"
+options:
+  - { id: a, text: "VPC Flow Logs attached to the Bedrock interface VPC endpoint" }
+  - { id: b, text: "AWS X-Ray active tracing enabled on Amazon API Gateway" }
+  - { id: c, text: "Amazon OpenSearch Serverless attached as a Bedrock Knowledge Base vector store" }
+  - { id: d, text: "Amazon EventBridge rules matching Bedrock job state-change events" }
+answer: [d]
+explanation:
+  correct: "Amazon Bedrock emits model customization and batch inference job state changes to Amazon EventBridge in near real time at no cost for AWS service events, removing polling loops."
+  wrong:
+    a: "VPC Flow Logs record IP network traffic metadata, not Bedrock batch or customization job state transitions."
+    b: "AWS X-Ray traces synchronous request latency across hops rather than emitting Bedrock job completion events."
+    c: "OpenSearch Serverless stores and searches vector embeddings rather than routing asynchronous job state events."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+    title: "Monitor Amazon Bedrock job state changes using Amazon EventBridge"
+    checked: 2026-12-06
+    expect: ["GetModelCustomizationJob"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

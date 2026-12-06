@@ -1,0 +1,31 @@
+id: aip-q-0042
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Private AWS Lambda functions inside an isolated VPC with no internet gateway or NAT gateway must call both bedrock-runtime and bedrock-agent-runtime using standard Regional endpoints with zero code changes, while Bedrock VPC batch jobs still resolve standard Amazon S3 URLs."
+question: "How should the network engineer configure the VPC and PrivateLink endpoints?"
+options:
+  - { id: a, text: "Create interface VPC endpoints for bedrock-runtime and bedrock-agent-runtime with Enable Private DNS Name checked, and retain default VPC route-table DNS settings" }
+  - { id: b, text: "Create only a bedrock-runtime interface endpoint with Private DNS disabled, and replace VPC route-table DNS settings with a custom forwarder" }
+  - { id: c, text: "Route all Bedrock traffic through a NAT Gateway and add a bedrock control-plane interface endpoint" }
+  - { id: d, text: "Create a bedrock-mantle interface endpoint and point endpoint_url to the public Regional hostname" }
+answer: [a]
+explanation:
+  correct: "Checking Enable Private DNS Name routes standard Regional Bedrock hostnames privately without code changes, separate endpoints cover runtime and agent-runtime, and default route-table DNS preserves Amazon S3 resolution."
+  wrong:
+    b: "Omitting bedrock-agent-runtime breaks agent and KB runtime calls, disabling Private DNS requires endpoint_url changes, and altering default DNS breaks S3 resolution."
+    c: "Using a NAT Gateway keeps egress charges and leaves runtime traffic off PrivateLink; the bedrock endpoint covers control-plane APIs only."
+    d: "Public Regional hostnames fail in an isolated VPC without Private DNS, and bedrock-runtime and bedrock-agent-runtime require their own endpoints."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+    title: "Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["Enable Private DNS Name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0005
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cloud architecture board wants every team building on Amazon Bedrock to pass a standardized readiness review in AWS Well-Architected Tool using the Generative AI Lens alongside the Well-Architected Framework Lens and internal compliance checks."
+question: "How should the architecture team configure the Generative AI Lens in AWS Well-Architected Tool?"
+options:
+  - { id: a, text: "Enable the Generative AI Lens directly from the built-in Lens Catalog without importing any files" }
+  - { id: b, text: "Replace the default AWS Well-Architected Framework Lens with the Generative AI Lens so only one lens applies" }
+  - { id: c, text: "Download the Generative AI Lens from the public AWS Well-Architected custom lens GitHub repository and import it, staying within the maximum of 20 lenses per workload" }
+  - { id: d, text: "Attach 25 organizational custom lenses alongside the Generative AI Lens to cover every business unit" }
+answer: [c]
+explanation:
+  correct: "Because the Generative AI Lens is a custom lens, you download it from the AWS Well-Architected custom lens GitHub repository and import it into AWS WA Tool, keeping total lenses per workload at 20 or fewer."
+  wrong:
+    a: "The Generative AI Lens is delivered as a custom lens rather than a built-in Lens Catalog lens."
+    b: "Every defined workload automatically receives the Well-Architected Framework Lens and supports up to 20 lenses."
+    d: "AWS WA Tool enforces a maximum of 20 lenses applied to a single workload and adds up to five at a time."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses.html
+    title: "Using lenses in AWS WA Tool"
+    checked: 2026-12-06
+    expect: ["maximum of 20 lenses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0083
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Knowledge Bases RAG assistant retrieves 20 text chunks to avoid missing answers, which drives up generator foundation model latency and input token costs while leaving off-topic chunks near the top."
+question: "How does attaching an Amazon Bedrock reranker model improve this textual retrieval pipeline?"
+options:
+  - { id: a, text: "It reorders text chunks by relevance so fewer passages reach the generator, reducing cost and latency" }
+  - { id: b, text: "It compresses image and text chunks into smaller binary embeddings so OpenSearch bypasses k-NN graph memory" }
+  - { id: c, text: "It replaces the generator model entirely by emitting the final answer directly from `Rerank`" }
+  - { id: d, text: "It eliminates all reranking invocation charges whenever used inside `RetrieveAndGenerate`" }
+answer: [a]
+explanation:
+  correct: "A Bedrock reranker model calculates relevance scores between the query and candidate textual documents and reorders them. Passing fewer, more relevant passages into the generator FM prompt decreases generation cost and latency while improving accuracy."
+  wrong:
+    b: "Bedrock reranking supports textual data only and reorders candidate documents rather than compressing images or bypassing k-NN."
+    c: "`Rerank` returns scored and reordered documents, not a generated natural-language answer."
+    d: "Reranker models incur their own invocation charges, justified when generator token savings outweigh the reranker cost."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+    title: "Improve the relevance of query responses with a reranker model in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["decrease cost and latency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

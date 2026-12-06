@@ -1,0 +1,31 @@
+id: aip-q-0006
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A software-as-a-service team notices that its production foundation model on Amazon Bedrock entered the Legacy state in the modelLifecycle field. Another team also asks whether it can start a new fine-tuning job on that same base model version."
+question: "What happens during the Legacy lifecycle state?"
+options:
+  - { id: a, text: "Existing endpoints continue serving unless the account hits 15 days of inactivity, while new fine-tuning jobs and new Provisioned Throughput endpoints are blocked" }
+  - { id: b, text: "Amazon Bedrock automatically migrates active workloads to the next model version before End-of-Life so no code updates are needed" }
+  - { id: c, text: "Only the model provider's external deprecation date determines when Amazon Bedrock disables the model in AWS Regions" }
+  - { id: d, text: "All on-demand API calls stop immediately when Legacy begins unless the account purchased Provisioned Throughput before launch" }
+answer: [a]
+explanation:
+  correct: "Once a model enters Legacy, new customers cannot adopt it, existing customers may lose access after 15 days of inactivity, and new Provisioned Throughput or fine-tuning jobs are blocked until End-of-Life removes it."
+  wrong:
+    b: "Migration does not happen automatically, and requests fail after End-of-Life unless you update your workload."
+    c: "Bedrock lifecycle dates are specific to AWS and only the dates on the Amazon Bedrock model card govern Bedrock usage."
+    d: "Legacy models remain usable for existing customers until End-of-Life, subject to the 15-day inactivity rule."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html
+    title: "Model lifecycle"
+    checked: 2026-12-06
+    expect: ["15 days of inactivity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

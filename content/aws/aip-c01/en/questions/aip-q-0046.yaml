@@ -1,0 +1,31 @@
+id: aip-q-0046
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants to switch between foundation model families without rewriting request serializers, while still reading a provider-specific response field such as Anthropic Claude's stop_sequence."
+question: "Which API and parameter enable portable calls while surfacing native provider response fields?"
+options:
+  - { id: a, text: "Call Converse and pass RFC 6901 JSON Pointer paths in additionalModelResponseFieldPaths" }
+  - { id: b, text: "Call InvokeModel with a Prompt management ARN and pass custom parsing rules in body" }
+  - { id: c, text: "Call ConverseStream from the AWS CLI and set additionalModelRequestFields" }
+  - { id: d, text: "Call CountTokens with an invokeModel.body payload to inspect native response keys" }
+answer: [a]
+explanation:
+  correct: "The Converse API normalizes payloads across models and surfaces provider-specific response attributes in additionalModelResponseFields when you pass JSON Pointer paths in additionalModelResponseFieldPaths."
+  wrong:
+    b: "InvokeModel uses provider-specific payloads, and any body passed with a Prompt management ARN is ignored."
+    c: "The AWS CLI does not support streaming operations, and additionalModelRequestFields sends request settings rather than extracting response fields."
+    d: "CountTokens only returns input token counts before inference and does not run the model or return stop_sequence."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+    title: "Inference using Converse API"
+    checked: 2026-12-06
+    expect: ["JSON Pointer paths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

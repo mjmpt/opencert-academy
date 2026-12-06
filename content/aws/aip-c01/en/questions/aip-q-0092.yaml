@@ -1,0 +1,30 @@
+id: aip-q-0092
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial advisory team deploys a new fine-tuned model (`Variant2`) alongside `Variant1` on an Amazon SageMaker AI multi-variant endpoint with equal `initial_weight` values. QA must test `Variant2` directly before exposing users, and then shift live traffic from 50/50 to 25/75 without endpoint downtime."
+question: "Select the TWO SageMaker operations that fulfill both steps."
+options:
+  - { id: a, text: "Pass `TargetVariant=\"Variant2\"` in QA `InvokeEndpoint` requests to override random weighted routing" }
+  - { id: b, text: "Recreate the endpoint configuration with `initial_weight` set to `25` and `75` before invoking `TargetVariant`" }
+  - { id: c, text: "Call `UpdateEndpointWeightsAndCapacities` with `DesiredWeight` `25` for `Variant1` and `75` for `Variant2` to shift traffic live without interruption" }
+  - { id: d, text: "Disable `Variant1` via `DeleteEndpointConfig` so all requests automatically fail over to `Variant2`" }
+answer: [a, c]
+explanation:
+  correct: "Passing `TargetVariant` in `InvokeEndpoint` overrides the endpoint's weighted split so QA requests hit `Variant2` directly. Once validated, `UpdateEndpointWeightsAndCapacities` adjusts live traffic percentages (such as 50/50 to 25/75) without recreating or interrupting the endpoint."
+  wrong:
+    b: "Recreating or replacing the endpoint config disrupts or replaces configuration instead of shifting live weights cleanly."
+    d: "Deleting an endpoint config does not perform a controlled live 25/75 traffic shift between active production variants."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html
+    title: "Testing models with production variants"
+    checked: 2026-12-06
+    expect: ["TargetVariant parameter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

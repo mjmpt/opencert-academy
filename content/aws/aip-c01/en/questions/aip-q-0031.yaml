@@ -1,0 +1,31 @@
+id: aip-q-0031
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hospitality team maintains an Amazon Bedrock Agents Classic assistant for hotel reservations. When a guest omits a check-in date, the foundation model invents a date and invokes the booking Lambda function anyway."
+question: "How should the team prevent the agent from guessing missing required parameters?"
+options:
+  - { id: a, text: "Enable post-processing and customize its prompt to warn guests about guessed defaults" }
+  - { id: b, text: "Add the builtin User input ActionGroup and mark the fields required in the schema" }
+  - { id: c, text: "Change action group fulfillment from an AWS Lambda executor to return of control" }
+  - { id: d, text: "Disable pre-processing so raw guest messages pass directly into orchestration" }
+answer: [b]
+explanation:
+  correct: "Enabling the builtin User input ActionGroup lets the agent detect missing required parameters during orchestration and prompt the user instead of hallucinating values."
+  wrong:
+    a: "Post-processing only formats the final answer after the action group has already executed."
+    c: "Return of control delegates execution to the caller, but the model can still guess missing parameters if User input is disabled."
+    d: "Disabling pre-processing removes input validation and does not ask users for missing parameters."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-user-input.html
+    title: "Configure agent to request information from user to increase accuracy of function prediction"
+    checked: 2026-12-06
+    expect: ["builtin ActionGroup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

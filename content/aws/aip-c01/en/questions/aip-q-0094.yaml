@@ -1,0 +1,31 @@
+id: aip-q-0094
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Knowledge Base ingestion pipeline calling an Amazon Bedrock embedding model fails with HTTP 429 `ThrottlingException`, so the team requests a tokens-per-minute (TPM) quota increase that fails to resolve the error."
+question: "Why did the TPM increase not fix the throttling, and which quota should the team inspect?"
+options:
+  - { id: a, text: "Embedding models share quotas across `bedrock-runtime` and `bedrock-mantle`; switch endpoints for double quota" }
+  - { id: b, text: "Embedding models are throttled by requests per minute (RPM) rather than tokens per minute (TPM); verify and request an increase on the RPM quota" }
+  - { id: c, text: "HTTP 429 on embeddings indicates a transient `ServiceUnavailable` capacity event rather than an account quota" }
+  - { id: d, text: "Embedding quotas increase automatically once `EstimatedTPMQuotaUsage` exceeds 80 percent" }
+answer: [b]
+explanation:
+  correct: "Unlike text generation models governed by token quotas, Amazon Bedrock embedding models are throttled by requests per minute (RPM). Teams must check effective Service Quotas and request an RPM increase while using exponential backoff with jitter."
+  wrong:
+    a: "`bedrock-runtime` and `bedrock-mantle` keep separate per-model quotas, but embedding throttling is governed by RPM rather than TPM."
+    c: "HTTP 503 (`ServiceUnavailable`) and HTTP 529 (`overloaded_error`) are transient capacity errors, whereas HTTP 429 (`ThrottlingException`) reflects account quotas."
+    d: "Quota increases are never granted automatically; verify effective limits in Service Quotas and request RPM increases when needed."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+    title: "Quotas for Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["throttled by requests per minute"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

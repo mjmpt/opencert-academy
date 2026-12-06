@@ -1,0 +1,31 @@
+id: aip-q-0079
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A compliance team runs overnight document summarization and model evaluation jobs on `bedrock-runtime` that can tolerate longer processing times in exchange for lower token pricing without upfront capacity commitments."
+question: "Which `service_tier` option minimizes cost for these workloads?"
+options:
+  - { id: a, text: "`reserved`" }
+  - { id: b, text: "`priority`" }
+  - { id: c, text: "`flex`" }
+  - { id: d, text: "`default`" }
+answer: [c]
+explanation:
+  correct: "The `flex` service tier offers discounted per-token pricing with no upfront commitment for workloads tolerant of longer processing times, such as document summarization, model evaluations, and asynchronous agent workflows."
+  wrong:
+    a: "Reserved Tier carries a monthly per-1K-TPM commitment over 1 or 3 months for mission-critical zero-throttling workloads."
+    b: "Priority Tier charges a price premium over standard on-demand for the fastest response times."
+    d: "Standard Tier (`default`) provides everyday performance at standard pricing rather than a latency-tolerant discount."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+    title: "Service tiers for optimizing performance and cost"
+    checked: 2026-12-06
+    expect: ["Reserved Tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

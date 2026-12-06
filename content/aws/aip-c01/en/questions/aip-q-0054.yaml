@@ -1,0 +1,31 @@
+id: aip-q-0054
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer fine-tuned an image generation model in Amazon Bedrock and purchased Provisioned Throughput for it, but cannot find the custom model inside the Bedrock console playground."
+question: "Why is the custom model missing from the console playground, and how must the developer invoke it?"
+options:
+  - { id: a, text: "Console playgrounds support only bedrock-mantle endpoints; call CreateCustomModelDeployment first" }
+  - { id: b, text: "Console playgrounds do not support custom models; invoke the model programmatically through the Bedrock API using an AWS SDK or CLI" }
+  - { id: c, text: "Console playgrounds require an AWS Builder ID sign-in before displaying Provisioned Throughput models" }
+  - { id: d, text: "Custom models appear in playgrounds only after attaching aws-marketplace:Subscribe IAM permissions" }
+answer: [b]
+explanation:
+  correct: "Console playgrounds do not support custom models; once you customize a model and purchase Provisioned Throughput, you must test and invoke it programmatically via the Bedrock API."
+  wrong:
+    a: "Custom models are excluded from console playgrounds regardless of endpoint, and CreateCustomModelDeployment supports only specific Nova and Llama 3.3 70B models."
+    c: "AWS Builder ID provides free sign-in to Amazon Q Developer, not access to custom models in Bedrock playgrounds."
+    d: "Marketplace permissions govern subscribing to third-party models rather than displaying custom models in console playgrounds."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+    title: "Generate responses in the console using playgrounds"
+    checked: 2026-12-06
+    expect: ["console playgrounds"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

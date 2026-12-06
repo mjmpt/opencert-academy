@@ -1,0 +1,31 @@
+id: aip-q-0037
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A support chatbot needs the fastest possible response times during unpredictable daytime spikes without committing to a 1-month or 3-month capacity reservation, while an overnight evaluation job needs discounted pricing and tolerates longer processing times."
+question: "Which service_tier values should the application specify for the chatbot and the evaluation job?"
+options:
+  - { id: a, text: "reserved for the chatbot and default for the evaluation job" }
+  - { id: b, text: "priority for the chatbot and flex for the evaluation job" }
+  - { id: c, text: "default for the chatbot and reserved for the evaluation job" }
+  - { id: d, text: "priority for the chatbot and default for the evaluation job" }
+answer: [b]
+explanation:
+  correct: "Priority tier requests are processed ahead of Standard and Flex requests without a reservation, while Flex tier provides discounted pricing for workloads that tolerate longer processing times."
+  wrong:
+    a: "Reserved tier requires a 1-month or 3-month commitment, and Standard (default) does not provide the Flex discount."
+    c: "Standard (default) does not prioritize requests ahead of other tiers, and Reserved is designed for steady mission-critical TPM commitments."
+    d: "Standard (default) bills at normal rates rather than offering discounted pricing for latency-tolerant batch evaluations."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+    title: "Service tiers for optimizing performance and cost"
+    checked: 2026-12-06
+    expect: ["Reserved, Priority, Standard, and Flex"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

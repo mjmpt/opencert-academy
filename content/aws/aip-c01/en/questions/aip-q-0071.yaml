@@ -1,0 +1,31 @@
+id: aip-q-0071
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An ML engineer configures an Amazon SageMaker Clarify processing job to compute post-training bias metrics and Shapley values for a credit-risk model, passing a registered model name rather than a deployed endpoint name."
+question: "How does the SageMaker Clarify container obtain model predictions during the processing job?"
+options:
+  - { id: a, text: "It reads pre-computed predictions directly from the S3 dataset because model names do not trigger inference" }
+  - { id: b, text: "It creates an ephemeral shadow endpoint, queries it for dataset predictions, and deletes it before writing S3 outputs" }
+  - { id: c, text: "It deploys a permanent multi-variant SageMaker endpoint that remains active until deleted by the engineer" }
+  - { id: d, text: "It forwards the S3 dataset to Amazon A2I so human workers label predictions before bias metrics are calculated" }
+answer: [b]
+explanation:
+  correct: "When a Clarify post-training job receives a model name instead of an existing endpoint, the container creates an ephemeral shadow endpoint, queries it to generate predictions for the dataset, computes bias and attribution metrics, and deletes the shadow endpoint before writing outputs to S3."
+  wrong:
+    a: "Pre-training jobs use only the S3 dataset, whereas post-training bias and Shapley jobs run model predictions using the model or endpoint name."
+    c: "The shadow endpoint is ephemeral and is deleted automatically by the Clarify container once predictions complete."
+    d: "Amazon A2I handles human review workflows for low-confidence predictions rather than generating Clarify model predictions."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+    title: "Fairness, model explainability and bias detection with SageMaker Clarify"
+    checked: 2026-12-06
+    expect: ["shadow endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0080
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application calling a model on the `bedrock-mantle` endpoint hits HTTP 429 rate-limit errors during concurrent bursts even though average input and output tokens per minute appear well below published TPM limits."
+question: "What causes premature throttling on `bedrock-mantle`, and how should the team remediate it?"
+options:
+  - { id: a, text: "`bedrock-mantle` enforces strict RPM quotas alongside combined TPM; add a client RPM limiter only" }
+  - { id: b, text: "It reserves input tokens plus full `max_tokens` on admission; tighten `max_tokens` and add token-aware limiting" }
+  - { id: c, text: "`bedrock-mantle` counts cached read tokens twice against output TPM; disable prompt caching on `bedrock-mantle`" }
+  - { id: d, text: "`bedrock-mantle` requires `performanceConfig: {\"latency\": \"optimized\"}` to enable full TPM concurrency" }
+answer: [b]
+explanation:
+  correct: "On admission, `bedrock-mantle` counts actual input tokens plus the entire requested `max_tokens` against input capacity, replenishing unused tokens only after completion. Setting `max_tokens` tightly and using token-aware rate limiters prevents unnecessary throttling."
+  wrong:
+    a: "`bedrock-mantle` enforces no RPM quotas and uses separate input-TPM and output-TPM quotas; RPM-only limiters ignore token volume."
+    c: "Cached read tokens do not count against rate limits on Anthropic and OpenAI caching models; the issue is `max_tokens` admission reservation."
+    d: "Latency-optimized inference targets response speed on select `bedrock-runtime` CRIS models and has its own smaller quota."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
+    title: "Scaling and throughput best practices"
+    checked: 2026-12-06
+    expect: ["bedrock-mantle endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

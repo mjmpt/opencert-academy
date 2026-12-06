@@ -1,0 +1,31 @@
+id: aip-q-0052
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operations team updated an Amazon Bedrock Flow that links a Prompt management template, a knowledge base, and a Lambda email node. They need safe upgrades and instant rollbacks without redeploying application code."
+question: "Which deployment workflow meets this requirement?"
+options:
+  - { id: a, text: "Prepare the working draft for testing, publish an immutable version, and point an alias used by InvokeFlow to that version" }
+  - { id: b, text: "Configure production InvokeFlow callers to target the working draft directly" }
+  - { id: c, text: "Export the flow to Step Functions and call EndSession after every workflow execution" }
+  - { id: d, text: "Test the updated flow in the Bedrock console playground and attach Provisioned Throughput" }
+answer: [a]
+explanation:
+  correct: "Bedrock Flows follow a three-stage lifecycle: prepare the working draft for testing, publish an immutable version snapshot, and route InvokeFlow calls through an alias that can switch versions without code changes."
+  wrong:
+    b: "Invoking the working draft in production prevents immutable snapshotting and instant alias rollbacks."
+    c: "EndSession belongs to Bedrock session management APIs, not Bedrock Flows deployment or rollback."
+    d: "Console playgrounds test individual models rather than deploying Flows, and Provisioned Throughput manages model capacity."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+    title: "Build an end-to-end generative AI workflow with Amazon Bedrock Flows"
+    checked: 2026-12-06
+    expect: ["immutable workflows"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

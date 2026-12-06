@@ -1,0 +1,30 @@
+id: aip-q-0008
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A European financial platform needs cross-Region inference throughput on Amazon Bedrock while keeping prompt processing strictly inside EU data residency boundaries. Security auditors also require logs showing which AWS Region actually ran each inference request."
+question: "Select the TWO architecture and governance choices that meet these requirements."
+options:
+  - { id: a, text: "Use a Global cross-Region inference profile to save about 10% across all supported AWS commercial Regions" }
+  - { id: b, text: "Use an EU Geographic cross-Region inference profile and permit destination Regions or add a bedrock:InferenceProfileArn exception in Region-deny SCPs" }
+  - { id: c, text: "Manually enable every candidate destination Region in the account and attach Provisioned Throughput to the cross-Region inference profile" }
+  - { id: d, text: "Review AWS CloudTrail events in the source Region and check additionalEventData.inferenceRegion to verify where processing occurred" }
+answer: [b, d]
+explanation:
+  correct: "Geographic cross-Region inference enforces Regional boundaries when IAM and SCP rules permit destination Regions or exempt bedrock:InferenceProfileArn, and CloudTrail logs the source request with additionalEventData.inferenceRegion."
+  wrong:
+    a: "Global cross-Region inference routes requests to any supported commercial Region worldwide, violating EU data residency."
+    c: "Cross-Region inference does not require manual Region enablement, and inference profiles do not support Provisioned Throughput."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html
+    title: "Geographic cross-Region inference"
+    checked: 2026-12-06
+    expect: ["bedrock:InferenceProfileArn"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

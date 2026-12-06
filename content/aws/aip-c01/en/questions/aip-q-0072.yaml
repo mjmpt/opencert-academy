@@ -1,0 +1,31 @@
+id: aip-q-0072
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial compliance team uses Anthropic models subject to automated abuse review on Amazon Bedrock. Policy mandates that any flagged prompts and outputs be reviewed solely by the company's own security team inside its own KMS-encrypted S3 bucket, never by AWS human reviewers."
+question: "Which configuration meets this requirement while keeping those Anthropic models accessible?"
+options:
+  - { id: a, text: "Set `data_retention_mode` to `none` via `UpdateProject` and attach an SCP denying `aws_review`" }
+  - { id: b, text: "Keep default AWS human review active because AWS reviewers receive only case metadata without transcripts" }
+  - { id: c, text: "Enroll the account in OpenAI Private Safety Processing (PSP) so transcripts remain in an S3 bucket without review" }
+  - { id: d, text: "Enroll the account in Anthropic Enterprise Frontier Safeguards (EFS) so flagged cases write directly to your KMS-encrypted S3 bucket for self-review" }
+answer: [d]
+explanation:
+  correct: "Enrolling in Anthropic Enterprise Frontier Safeguards (EFS) configures Bedrock to write flagged cases and transcripts directly to your own KMS-encrypted Amazon S3 bucket so your internal team performs the review and responds before the review window closes."
+  wrong:
+    a: "Denying `aws_review` disables models whose provider requires usage review as a condition of access."
+    b: "Under default AWS human review, scoped AWS reviewers inspect flagged transcripts; providers receive only case metadata."
+    c: "Private Safety Processing applies to OpenAI models (automated review only) rather than Anthropic models."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html
+    title: "Automated review and human review in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["Enterprise Frontier Safeguards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

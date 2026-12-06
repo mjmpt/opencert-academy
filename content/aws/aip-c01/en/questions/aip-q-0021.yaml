@@ -1,0 +1,31 @@
+id: aip-q-0021
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Amazon S3 data source for a Knowledge Base holds 35,000 text-only PDFs and 5,000 PDFs containing financial charts and diagrams. Before enabling an advanced parser to extract the charts, the team reviews cost implications."
+question: "What cost behavior applies when you configure Bedrock Data Automation or a foundation model as the Knowledge Base parser?"
+options:
+  - { id: a, text: "The selected advanced parser processes all 40,000 PDFs in the data source, incurring per-page or token charges even on the 35,000 text-only PDFs" }
+  - { id: b, text: "Only PDFs containing detected images are routed to Bedrock Data Automation, while text-only PDFs automatically fall back to the free default parser" }
+  - { id: c, text: "The default parser extracts figures and charts from PDFs at no usage charge, so an advanced parser is needed only for JPEG files" }
+  - { id: d, text: "Selecting a foundation model parser removes any total file size limit on the data source in exchange for token billing" }
+answer: [a]
+explanation:
+  correct: "Selecting Bedrock Data Automation or a foundation model parser applies that parser to every PDF in the data source, billing per page/image or per token across text-only PDFs as well."
+  wrong:
+    b: "When you select Bedrock Data Automation or a foundation model parser, Bedrock runs it across every PDF file in the data source."
+    c: "The default parser extracts text only and misses charts, figures, and diagrams."
+    d: "The foundation model parser enforces a 100 GB total file size limit across all files in the data source."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html
+    title: "Parsing options for your data source"
+    checked: 2026-12-06
+    expect: ["Bedrock Data Automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

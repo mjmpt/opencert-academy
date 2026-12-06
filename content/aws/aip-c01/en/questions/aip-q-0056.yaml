@@ -1,0 +1,31 @@
+id: aip-q-0056
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail bank runs a customer mortgage assistant on Amazon Bedrock and finds that blocked policy prompts still appear on its monthly foundation model invoice."
+question: "How does Amazon Bedrock Guardrails bill and handle an inference request when an input policy blocks the prompt?"
+options:
+  - { id: a, text: "It runs the foundation model first, discards the completion, and bills both inference and guardrail output evaluation" }
+  - { id: b, text: "It evaluates each input policy sequentially, runs a truncated model call, and bills only output tokens" }
+  - { id: c, text: "It evaluates input policies in parallel, discards foundation model inference, returns `blockedInputMessaging`, and charges only for guardrail evaluation" }
+  - { id: d, text: "It forwards the prompt to the model with a refusal instruction and bills standard input token rates" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock Guardrails evaluates input policies in parallel before calling the foundation model. When an input triggers a `BLOCK` intervention, Bedrock skips model inference, returns `blockedInputMessaging`, and charges only for the guardrail evaluation."
+  wrong:
+    a: "Bedrock evaluates inputs before calling the model, so blocked inputs never run model inference."
+    b: "Input policies run in parallel, and no foundation model inference runs when an input is blocked."
+    d: "Guardrails intercept unsafe inputs at the guardrail stage rather than asking the model to refuse."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html
+    title: "How Amazon Bedrock Guardrails works"
+    checked: 2026-12-06
+    expect: ["evaluated in parallel"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

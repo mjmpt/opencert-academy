@@ -1,0 +1,31 @@
+id: aip-q-0013
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurance platform receives scanned PDF claim forms, vehicle damage photos, and recorded phone calls. The team wants one managed API workflow that extracts specific schema fields with visual grounding and confidence scores instead of chaining custom OCR scripts."
+question: "Which AWS service and configuration meets this requirement?"
+options:
+  - { id: a, text: "Create an Amazon Bedrock Data Automation project with custom output blueprints covering documents, images, audio, and video" }
+  - { id: b, text: "Create an Amazon Bedrock Data Automation project with custom output blueprints for the forms, photos, and audio, and invoke InvokeDataAutomationAsync" }
+  - { id: c, text: "Send raw scanned PDF bytes directly to Amazon Comprehend DetectEntities to obtain visual grounding and structured JSON fields" }
+  - { id: d, text: "Call StartAsyncInvoke on the Amazon Bedrock Converse API to extract custom blueprint fields from scanned PDFs and photos" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock Data Automation transforms unstructured documents, images, and audio into structured custom blueprint outputs with visual grounding and confidence scores through InvokeDataAutomationAsync."
+  wrong:
+    a: "Custom output in Bedrock Data Automation supports documents, audio, and images only, not video."
+    c: "Comprehend DetectEntities analyzes text entities and does not perform multimodal PDF visual grounding."
+    d: "StartAsyncInvoke is part of the Invoke API for asynchronous video generation, not BDA blueprint extraction."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda-how-it-works.html
+    title: "How Bedrock Data Automation works"
+    checked: 2026-12-06
+    expect: ["InvokeDataAutomationAsync"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

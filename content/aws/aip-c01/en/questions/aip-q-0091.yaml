@@ -1,0 +1,31 @@
+id: aip-q-0091
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automated regression script invokes a versioned Amazon Bedrock Prompt management template via `Converse` by passing the prompt ARN in `modelId` and values in `promptVariables`, alongside `inferenceConfig` and `system`, and receives a validation error."
+question: "What must the script change to invoke the managed prompt version cleanly via `Converse`?"
+options:
+  - { id: a, text: "Omit `inferenceConfig`, `system`, `toolConfig`, and `additionalModelRequestFields` from the `Converse` call" }
+  - { id: b, text: "Replace the versioned prompt ARN with the `DRAFT` ARN because immutable prompt versions do not accept `promptVariables`" }
+  - { id: c, text: "Move `promptVariables` inside `requestMetadata` because `Converse` rejects `promptVariables` on versioned ARNs" }
+  - { id: d, text: "Call `InvokeAgent` from the AWS CLI instead of `Converse` because only Agents execute managed prompts" }
+answer: [a]
+explanation:
+  correct: "When `modelId` in `Converse` or `ConverseStream` is a Prompt management ARN, Bedrock rejects `additionalModelRequestFields`, `inferenceConfig`, `system`, and `toolConfig`. Supply only `promptVariables` (and optional extra `messages` appended to the prompt)."
+  wrong:
+    b: "Immutable prompt versions support `promptVariables`; the error occurs because forbidden override fields were included."
+    c: "`requestMetadata` is for logging tags, whereas `promptVariables` passes template variables to the managed prompt ARN."
+    d: "The AWS CLI does not support `InvokeAgent`, and `Converse` directly supports managed prompt ARNs when forbidden fields are omitted."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+    title: "Test a prompt using Prompt management"
+    checked: 2026-12-06
+    expect: ["promptVariables field"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

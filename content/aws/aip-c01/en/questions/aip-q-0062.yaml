@@ -1,0 +1,31 @@
+id: aip-q-0062
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital workload runs in private VPC subnets with no internet gateway or NAT gateway. Security requires Bedrock runtime traffic to stay off the public internet, avoid SDK code changes, and restrict endpoint callers to `bedrock:InvokeModel`."
+question: "Which AWS PrivateLink configuration satisfies all three requirements?"
+options:
+  - { id: a, text: "Create a `com.amazonaws.<region>.bedrock` endpoint with Private DNS disabled and pass `endpoint_url` in `boto3`" }
+  - { id: b, text: "Deploy an internet gateway with a security group restricting egress to Bedrock public IP ranges" }
+  - { id: c, text: "Create a `com.amazonaws.<region>.bedrock-runtime` interface VPC endpoint with Enable Private DNS Name enabled and attach a scoped VPC endpoint policy" }
+  - { id: d, text: "Route traffic through a NAT gateway into a `bedrock-agent-runtime` endpoint using default endpoint permissions" }
+answer: [c]
+explanation:
+  correct: "An AWS PrivateLink interface VPC endpoint for `com.amazonaws.<region>.bedrock-runtime` with Enable Private DNS Name resolves standard Regional SDK hostnames privately with no code changes. Attaching a custom VPC endpoint policy limits allowed actions through the endpoint to `bedrock:InvokeModel`."
+  wrong:
+    a: "The `bedrock` endpoint serves control-plane APIs rather than runtime inference, and disabling Private DNS requires code changes."
+    b: "Routing over an internet gateway sends packets across the public internet rather than through PrivateLink."
+    d: "A NAT gateway requires internet routing, `bedrock-agent-runtime` targets Agents, and default endpoint policies allow full access."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+    title: "Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["Enable Private DNS Name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

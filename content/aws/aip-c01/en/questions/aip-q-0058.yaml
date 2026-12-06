@@ -1,0 +1,31 @@
+id: aip-q-0058
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mortgage chatbot must block references to two competitor brands, including both singular and plural forms, while keeping denied topics focused on off-domain themes like cryptocurrency."
+question: "Which guardrail configuration meets this requirement with the least false-positive risk?"
+options:
+  - { id: a, text: "Add one denied topic per competitor using negative definitions such as \"All mortgage brands except our bank\"" }
+  - { id: b, text: "Add one denied topic starting with the instruction \"Block all mentions of competitor names\"" }
+  - { id: c, text: "Upload a `.txt` list of competitor names through the `CreateGuardrail` API payload" }
+  - { id: d, text: "Configure `wordPolicyConfig.wordsConfig` with both singular and plural forms of each competitor name" }
+answer: [d]
+explanation:
+  correct: "Custom word filters (`wordsConfig`) match up to 10,000 exact case-insensitive, whole-word and whole-phrase items of up to three words. Because `competitor` does not match `competitors`, include both singular and plural variants explicitly."
+  wrong:
+    a: "Denied topics forbid negative definitions and perform poorly on individual entity names."
+    b: "Denied topic definitions must never contain instructions and are meant for thematic subjects, not specific words."
+    c: "The API accepts text arrays in `wordsConfig` directly rather than uploading `.txt` or `.csv` files."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html
+    title: "Remove a specific list of words and phrases from conversations with word filters"
+    checked: 2026-12-06
+    expect: ["whole-word and whole-phrase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

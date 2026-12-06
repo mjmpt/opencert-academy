@@ -1,0 +1,30 @@
+id: aip-q-0040
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineering team runs an overnight Amazon Bedrock batch inference job that supplies tool definitions in every record, alongside a CPU-only SageMaker Serverless Inference endpoint experiencing cold-start latency during predictable 9:00 AM traffic bursts."
+question: "Select the TWO actions that resolve the batch tool-calling failure and the serverless cold-start spikes."
+options:
+  - { id: a, text: "Configure the Bedrock batch job with the Converse invocation type so toolConfig is accepted" }
+  - { id: b, text: "Configure the Bedrock batch job with the InvokeModel invocation type and native modelInput payloads" }
+  - { id: c, text: "Convert the serverless endpoint to a real-time endpoint each morning and revert it to serverless at night" }
+  - { id: d, text: "Enable Provisioned Concurrency on the SageMaker Serverless Inference endpoint up to its maximum concurrency" }
+answer: [b, d]
+explanation:
+  correct: "Bedrock batch jobs requiring tool definitions must use the InvokeModel invocation type rather than Converse. Enabling Provisioned Concurrency keeps serverless resources initialized to eliminate cold-start OverheadLatency during predictable bursts."
+  wrong:
+    a: "Bedrock batch jobs using the Converse format fail with a 400 error if any record includes toolConfig."
+    c: "Converting serverless to real-time is one-way; converting a real-time endpoint back to serverless fails with ValidationError."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+    title: "Deploy models with Amazon SageMaker Serverless Inference"
+    checked: 2026-12-06
+    expect: ["Provisioned Concurrency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

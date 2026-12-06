@@ -1,0 +1,30 @@
+id: aip-q-0059
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A banking RAG assistant using `ApplyGuardrail` returned an accurate domestic transfer fee when the customer asked about international wire fees, and legal terms in retrieved fee schedules tripped a word filter."
+question: "Select the TWO changes that catch off-topic grounded answers and stop retrieved chunks from tripping word filters."
+options:
+  - { id: a, text: "Set both the grounding threshold and relevance threshold to `1.0` in `contextualGroundingPolicyConfig`" }
+  - { id: b, text: "Tune the `relevance` threshold between `0` and `0.99` in `contextualGroundingPolicyConfig` to reject answers that do not address the user query" }
+  - { id: c, text: "Pass `[\"grounding_source\", \"guard_content\"]` qualifiers on every retrieved passage block in `ApplyGuardrail`" }
+  - { id: d, text: "Tag retrieved passages with `qualifiers: [\"grounding_source\"]` only and omit `guard_content` on those reference blocks" }
+answer: [b, d]
+explanation:
+  correct: "Contextual grounding checks separate factual support (`grounding`) from whether the response answers the query (`relevance`), using thresholds between `0` and `0.99`. Blocks with only `grounding_source` or `query` qualifiers are evaluated solely by contextual grounding checks and skipped by word filters."
+  wrong:
+    a: "Setting a threshold to `1` is invalid because it blocks all content; valid thresholds range from `0` to `0.99`."
+    c: "Adding `guard_content` causes content, topic, and word filters to evaluate the retrieved passage as well."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+    title: "Use contextual grounding check to filter hallucinations in responses"
+    checked: 2026-12-06
+    expect: ["grounding threshold and relevance threshold"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

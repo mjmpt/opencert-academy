@@ -1,0 +1,31 @@
+id: aip-q-0023
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A batch indexing pipeline calling amazon.titan-embed-text-v2:0 hits throttling errors and consumes too much vector memory in OpenSearch Service. Benchmarks show smaller vectors still meet retrieval accuracy targets."
+question: "Which two actions cut vector memory in half and target the right Bedrock service quota?"
+options:
+  - { id: a, text: "Set output dimensions to 512 and request a Tokens Per Minute (TPM) quota increase" }
+  - { id: b, text: "Set output dimensions to 512 instead of the 1,024 default and request a Requests Per Minute (RPM) quota increase" }
+  - { id: c, text: "Pass maxTokenCount set to 512 and topP set to 0.5 in the embedding request body" }
+  - { id: d, text: "Switch to 1,536-dimensional embeddings and move batch indexing to a latency-optimized endpoint" }
+answer: [b]
+explanation:
+  correct: "Amazon Titan Text Embeddings V2 defaults to 1,024 dimensions and supports 512 or 256 to reduce vector memory, and Bedrock embedding models are throttled by Requests Per Minute (RPM)."
+  wrong:
+    a: "Bedrock embedding models are throttled by Requests Per Minute (RPM), not Tokens Per Minute (TPM)."
+    c: "Titan Text Embeddings V2 does not accept text-generation inference parameters such as maxTokenCount or topP."
+    d: "1,536 dimensions increase storage over 1,024, and throughput-optimized batch jobs fit bulk indexing better."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+    title: "Amazon Titan Text Embeddings models"
+    checked: 2026-12-06
+    expect: ["Requests Per Minute"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

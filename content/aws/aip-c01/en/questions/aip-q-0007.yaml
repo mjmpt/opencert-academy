@@ -1,0 +1,31 @@
+id: aip-q-0007
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An English-language ticket triage pipeline sends both simple routing requests and complex analysis requests to one expensive flagship model, doubling monthly inference costs. The team wants dynamic per-request cost optimization with minimal operational overhead."
+question: "Which Amazon Bedrock capability satisfies this requirement?"
+options:
+  - { id: a, text: "Configure a prompt router via CreatePromptRouter that pairs an Amazon Nova fallback model with an Anthropic Claude flagship model" }
+  - { id: b, text: "Run an LLM-as-a-judge evaluation job before every live user request to decide which model should generate the final response" }
+  - { id: c, text: "Create an intelligent prompt router via CreatePromptRouter pairing two models from the same family and tune the response quality difference threshold" }
+  - { id: d, text: "Create an application inference profile that distributes English requests across two different model families in one Region" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock intelligent prompt routing predicts response quality per English request and dynamically routes between two models in the same family based on the response quality difference threshold."
+  wrong:
+    a: "A configured prompt router requires exactly two models within the same model family."
+    b: "Evaluation jobs benchmark candidate models offline rather than routing live production requests."
+    d: "An application inference profile wraps one model or cross-Region profile for cost tracking and does not route between models."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+    title: "Understanding intelligent prompt routing in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["response quality difference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

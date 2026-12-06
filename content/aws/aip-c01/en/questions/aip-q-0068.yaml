@@ -1,0 +1,31 @@
+id: aip-q-0068
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team attaches two `BEDROCK_POLICY` guardrail enforcement documents in AWS Organizations: one at the organization root and another at the Finance OU. A compliance engineer assumes both guardrails execute on Finance accounts."
+question: "How do multiple `BEDROCK_POLICY` attachments resolve within AWS Organizations, and how should the team verify the active guardrail?"
+options:
+  - { id: a, text: "Both `BEDROCK_POLICY` attachments execute in a union; verify by listing `ListEnforcedGuardrailsConfiguration` from the management account" }
+  - { id: b, text: "`BEDROCK_POLICY` uses logical intersection like an SCP; verify by attaching `DescribeEffectivePolicy` as an IAM condition" }
+  - { id: c, text: "The root `BEDROCK_POLICY` always overrides OU policies unless an Automated Reasoning policy is attached to the OU guardrail" }
+  - { id: d, text: "Declarative inheritance resolves them to one effective org policy; call `DescribeEffectivePolicy` from a member account" }
+answer: [d]
+explanation:
+  correct: "Unlike cross-tier combinations, multiple `BEDROCK_POLICY` attachments in AWS Organizations resolve through declarative inheritance operators (such as `@@assign`) into one effective organization policy per account. Calling `DescribeEffectivePolicy` verifies the winning guardrail configuration."
+  wrong:
+    a: "Cross-tier org, account, and request guardrails form a union, whereas multiple `BEDROCK_POLICY` attachments resolve via inheritance into one policy."
+    b: "`DescribeEffectivePolicy` is an API call rather than an IAM condition key, and `BEDROCK_POLICY` is a declarative policy using inheritance."
+    c: "Child policies can override via declarative inheritance operators, and Automated Reasoning policies are unsupported in enforced guardrails."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html
+    title: "Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements"
+    checked: 2026-12-06
+    expect: ["call DescribeEffectivePolicy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

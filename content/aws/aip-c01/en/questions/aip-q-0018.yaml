@@ -1,0 +1,31 @@
+id: aip-q-0018
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reliability team stores thousands of incident post-mortems in Amazon S3. Flat vector search misses root causes when answers require following cross-referenced service dependencies spread across multiple reports."
+question: "Which Amazon Bedrock Knowledge Bases backend best solves this multi-hop reasoning problem?"
+options:
+  - { id: a, text: "Connect an Amazon Kendra GenAI index to Amazon S3 so Bedrock reuses existing enterprise search connectors" }
+  - { id: b, text: "Configure a structured data store Knowledge Base and invoke GenerateQuery to translate incident questions into SQL" }
+  - { id: c, text: "Build a Knowledge Base backed by Amazon Neptune Analytics GraphRAG over the Amazon S3 data source" }
+  - { id: d, text: "Use a customer-managed OpenSearch Serverless index with SharePoint connectors and document-level ACLs" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock GraphRAG pairs initial vector search with Amazon Neptune Analytics graph traversal to pull connected entities across S3 documents for multi-hop reasoning."
+  wrong:
+    a: "Kendra GenAI index reuses existing Kendra enterprise indexes but does not perform graph traversal across document entities."
+    b: "Incident post-mortems are unstructured S3 documents rather than relational tables queried via SQL."
+    d: "Third-party connectors and document-level ACLs are unavailable in customer-managed Knowledge Bases, and plain vectors lack graph traversal."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html
+    title: "Build a knowledge base with Amazon Neptune Analytics graphs"
+    checked: 2026-12-06
+    expect: ["Amazon Neptune Analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

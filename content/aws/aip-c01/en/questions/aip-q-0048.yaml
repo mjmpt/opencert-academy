@@ -1,0 +1,31 @@
+id: aip-q-0048
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A preflight cost estimator calls count_tokens on bedrock-runtime for an Anthropic Claude model offered on bedrock-runtime exclusively through cross-Region inference (CRIS), and the SDK raises a validation error."
+question: "How should the team count input tokens before inference for this CRIS-only Claude model?"
+options:
+  - { id: a, text: "Add bedrock:InvokeModelWithResponseStream permission and send a ConverseStream payload to count_tokens" }
+  - { id: b, text: "Call Converse with additionalModelResponseFieldPaths set to inspect token usage without billing" }
+  - { id: c, text: "Call InvokeModel on bedrock-runtime with maxTokens set to 0 to measure input tokens" }
+  - { id: d, text: "Send a SigV4 or API-key POST request to the bedrock-mantle count_tokens endpoint with bedrock-mantle:CountTokens permission" }
+answer: [d]
+explanation:
+  correct: "Anthropic Claude models offered on bedrock-runtime solely via cross-Region inference fail count_tokens validation there; callers must target the bedrock-mantle count_tokens endpoint authorized by bedrock-mantle:CountTokens."
+  wrong:
+    a: "CountTokens requires bedrock:CountTokens and bedrock:InvokeModel, and CRIS-only Claude models lack a regional bedrock-runtime CountTokens endpoint."
+    b: "Calling Converse runs model inference and incurs token charges rather than performing a free preflight count."
+    c: "InvokeModel is an inference operation rather than a token-counting API and does not bypass the CRIS endpoint restriction."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+    title: "Monitor your token usage by counting tokens before running inference"
+    checked: 2026-12-06
+    expect: ["bedrock-mantle endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: aip-q-0055
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.5]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering lead is writing an onboarding guide covering IDE tooling, AWS SDK features, and IAM credential hygiene for new Amazon Bedrock developers."
+question: "Select the TWO statements from AWS documentation that are accurate."
+options:
+  - { id: a, text: "Developers with AmazonBedrockFullAccess can subscribe to third-party Marketplace models without aws-marketplace IAM permissions" }
+  - { id: b, text: "AWS SDKs require developers to implement custom SigV4 cryptographic signing logic before calling Converse" }
+  - { id: c, text: "Developers should authenticate using IAM Identity Center or IAM roles instead of embedding IAM user access keys or using root credentials" }
+  - { id: d, text: "Individual developers can sign in free to Amazon Q Developer in supported IDEs with an AWS Builder ID for inline code completions and security scans" }
+answer: [c, d]
+explanation:
+  correct: "AWS recommends temporary credentials via IAM roles or IAM Identity Center instead of static access keys or root credentials, and individual developers can use AWS Builder ID to sign in free to Amazon Q Developer in supported IDEs."
+  wrong:
+    a: "Even with AmazonBedrockFullAccess, subscribing to third-party models requires aws-marketplace:ViewSubscriptions, Subscribe, and Unsubscribe permissions."
+    b: "AWS SDKs automatically handle cryptographic signing (SigV4), retries, and language-native error handling."
+sources:
+  - url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html
+    title: "What is Amazon Q Developer?"
+    checked: 2026-12-06
+    expect: ["AWS Builder ID"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

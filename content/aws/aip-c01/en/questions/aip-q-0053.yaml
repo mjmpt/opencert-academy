@@ -1,0 +1,31 @@
+id: aip-q-0053
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A LangGraph workflow needs managed checkpoint persistence across human-in-the-loop pauses without running a custom database. After a workflow finishes, auditors must still be able to read stored steps while any new writes are blocked."
+question: "Which implementation and lifecycle operation satisfy these requirements?"
+options:
+  - { id: a, text: "Use Bedrock Agents InvokeAgent sessionId and review saved steps in the AWS Management Console Sessions tab" }
+  - { id: b, text: "Use BedrockSessionSaver to persist steps and call DeleteSession when the workflow completes" }
+  - { id: c, text: "Use BedrockSessionSaver to persist invocation steps and call EndSession when the workflow completes" }
+  - { id: d, text: "Use Step Functions CreateModelCustomizationJob.sync to freeze writes while retaining up to 5,000 steps" }
+answer: [c]
+explanation:
+  correct: "BedrockSessionSaver implements LangGraph CheckpointSaver on top of Amazon Bedrock session management APIs, and EndSession freezes new writes while keeping stored session history readable."
+  wrong:
+    a: "Agents sessionId does not implement LangGraph CheckpointSaver, and session management APIs have no console interface."
+    b: "DeleteSession removes the session and all stored data, preventing auditors from reading it afterward."
+    d: "CreateModelCustomizationJob.sync runs fine-tuning jobs, and Bedrock sessions allow at most 1,000 invocation steps."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html
+    title: "Store and retrieve conversation history and context with session management APIs"
+    checked: 2026-12-06
+    expect: ["BedrockSessionSaver class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

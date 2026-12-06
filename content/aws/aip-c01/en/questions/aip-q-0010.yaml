@@ -1,0 +1,31 @@
+id: aip-q-0010
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare software provider runs a large teacher model in production for clinical JSON extraction, with Amazon CloudWatch and S3 invocation logging enabled. The team wants to compress that accuracy into a smaller, faster student model without paying teacher inference charges to regenerate answers."
+question: "Which customization workflow meets this requirement at the lowest cost?"
+options:
+  - { id: a, text: "Run Amazon Bedrock model distillation using a prompt-only JSONL file with synthetic data generation enabled up to 15,000 pairs" }
+  - { id: b, text: "Run Amazon Bedrock reinforcement fine-tuning over the production prompts using an AWS Lambda reward function instead of logged responses" }
+  - { id: c, text: "Export the teacher model weights using a custom model import job and fine-tune them in Amazon SageMaker JumpStart" }
+  - { id: d, text: "Tag production Converse or InvokeModel calls with requestMetadata and run an Amazon Bedrock model distillation job that reuses recorded prompt-response pairs from the matching teacher model logs" }
+answer: [d]
+explanation:
+  correct: "When invocation logging is enabled and requests carry requestMetadata, Amazon Bedrock model distillation can filter and reuse recorded prompt-response pairs directly without regenerating teacher outputs, provided the teacher model matches the log."
+  wrong:
+    a: "Prompt-only synthesis calls the teacher model and bills teacher on-demand rates for generating synthetic data."
+    b: "Reinforcement fine-tuning requires running iterative training with Lambda reward evaluations rather than reusing logged teacher outputs."
+    c: "Custom model import brings external open-source weights into Bedrock rather than compressing a hosted flagship model."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+    title: "Customize a model with distillation in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["requestMetadata"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

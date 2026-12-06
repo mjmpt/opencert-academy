@@ -1,0 +1,31 @@
+id: aip-q-0063
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Auditors discovered raw Social Security numbers inside Amazon CloudWatch model invocation logs even though the application's Bedrock guardrail has `US_SOCIAL_SECURITY_NUMBER` set to `ANONYMIZE`."
+question: "Why did raw PII appear in the logs, and how should the team remediate it?"
+options:
+  - { id: a, text: "`ANONYMIZE` skips numeric identifiers unless a custom regex lookaround rule is added; rewrite the regex using lookaheads" }
+  - { id: b, text: "CloudWatch Logs records unmasked inputs only when `outputAction` is set to `NONE`; switch `outputAction` to `BLOCK`" }
+  - { id: c, text: "Guardrail masking applies only on `InvokeModel` and not on `Converse`; migrate all callers to `InvokeModel`" }
+  - { id: d, text: "Model invocation logging records the original unmodified request; enable Amazon CloudWatch log data protection on the log group to mask sensitive log data" }
+answer: [d]
+explanation:
+  correct: "When model invocation logging is enabled, Bedrock writes the original unmodified request to CloudWatch Logs or S3 regardless of guardrail masking. Enabling Amazon CloudWatch log data protection masks sensitive values inside the log group."
+  wrong:
+    a: "Guardrail custom regex filters do not support lookaround syntax, and invocation logs still capture unmodified inputs."
+    b: "Invocation logs always store the original unmodified input regardless of `ANONYMIZE` or `BLOCK` output settings."
+    c: "Sensitive information filters work on `Converse` as well, but invocation logs still write the unmodified request."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
+    title: "Remove PII from conversations by using sensitive information filters"
+    checked: 2026-12-06
+    expect: ["Amazon CloudWatch log data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

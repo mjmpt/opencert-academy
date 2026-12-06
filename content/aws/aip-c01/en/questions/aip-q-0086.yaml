@@ -1,0 +1,30 @@
+id: aip-q-0086
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IT service desk agent experiences intermittent slow responses, and engineers find no `AWS/Bedrock/Agents` metrics in CloudWatch."
+question: "Select the TWO actions that restore agent CloudWatch metrics and isolate whether latency originates in the foundation model or in agent orchestration."
+options:
+  - { id: a, text: "Enable `PutModelInvocationLoggingConfiguration` because `AWS/Bedrock/Agents` metrics depend on invocation log delivery" }
+  - { id: b, text: "Grant the agent's IAM service role `cloudwatch:PutMetricData` conditioned on `cloudwatch:namespace` equal to `AWS/Bedrock/Agents`" }
+  - { id: c, text: "Compare `TTFT` against `InvocationCount` because `TotalTime` measures only foundation model network latency" }
+  - { id: d, text: "Compare `TotalTime` against `ModelLatency` in `AWS/Bedrock/Agents` to separate overall agent processing from underlying FM latency" }
+answer: [b, d]
+explanation:
+  correct: "`AWS/Bedrock/Agents` metrics fail to appear if the agent service role lacks `cloudwatch:PutMetricData` restricted to the `AWS/Bedrock/Agents` namespace. Comparing `TotalTime` with `ModelLatency` reveals whether delays occur in the foundation model or in orchestration, action groups, and knowledge bases."
+  wrong:
+    a: "Invocation logging records prompt and response JSON bodies but does not populate `AWS/Bedrock/Agents` runtime metrics."
+    c: "`TotalTime` measures overall agent server processing time; comparing `TotalTime` against `ModelLatency` isolates orchestration overhead."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-agents-cw-metrics.html
+    title: "Monitor Amazon Bedrock Agents using CloudWatch Metrics"
+    checked: 2026-12-06
+    expect: ["Amazon Bedrock Agents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

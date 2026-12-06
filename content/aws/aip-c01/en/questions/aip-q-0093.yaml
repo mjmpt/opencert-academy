@@ -1,0 +1,30 @@
+id: aip-q-0093
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Pods running on Amazon EKS behind a NAT Gateway call Amazon Bedrock smoothly during busy hours, but the first call after an idle spell hangs for over 70 seconds before resetting because the NAT Gateway enforces a 350-second fixed idle connection timeout."
+question: "Select the TWO configuration changes that must be applied together to eliminate these idle stalls."
+options:
+  - { id: a, text: "Enable `Config(tcp_keepalive=True)` in `botocore` alone while keeping Linux default kernel timers" }
+  - { id: b, text: "Enable `Config(tcp_keepalive=True)` in the `botocore` client configuration for `bedrock-runtime`" }
+  - { id: c, text: "Increase `read_timeout` in `botocore` to `600` seconds so the SDK waits longer on half-open sockets" }
+  - { id: d, text: "Lower the Linux kernel `net.ipv4.tcp_keepalive_time` parameter below 350 seconds (such as `45`) via `sysctl` in the pod or node" }
+answer: [b, d]
+explanation:
+  correct: "NAT Gateways, interface VPC endpoints, and Network Load Balancers silently drop idle TCP connections after 350 seconds. Enabling `Config(tcp_keepalive=True)` in `botocore` and lowering Linux `net.ipv4.tcp_keepalive_time` below 350 seconds (for example, `45`) keeps pooled sockets alive."
+  wrong:
+    a: "The Linux default `net.ipv4.tcp_keepalive_time` is 7,200 seconds, so `tcp_keepalive=True` alone never probes before the 350-second NAT drop."
+    c: "Raising `read_timeout` makes the caller wait even longer on a silently dropped NAT socket rather than keeping it alive."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+    title: "Troubleshooting Amazon Bedrock API Error Codes"
+    checked: 2026-12-06
+    expect: ["fixed idle connection timeout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

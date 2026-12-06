@@ -1,0 +1,31 @@
+id: aip-q-0065
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A compliance team enforced `store=false` in OpenAI Responses API calls and attached an SCP restricting `PutAccountDataRetention` to `none`, yet a developer created a project that still retained traffic under `aws_review`."
+question: "Why did retention occur, and what closes the governance gap?"
+options:
+  - { id: a, text: "Account settings override project settings, so `PutAccountDataRetention` must also be applied per AWS Region in the console" }
+  - { id: b, text: "`store=false` does not enforce zero data retention and project mode overrides account mode; set `data_retention_mode` to `none` and extend the SCP to cover `CreateProject` and `UpdateProject`" }
+  - { id: c, text: "Setting `data_retention_mode` to `none` silently defaults to `aws_review` for any model unless `provider_data_share` is explicitly denied" }
+  - { id: d, text: "`UpdateProject` accepts `inherit` as zero data retention, so the SCP only needs to block `bedrock-mantle:DataRetentionMode` equal to `default`" }
+answer: [b]
+explanation:
+  correct: "Effective retention resolves in the order `project -> account -> model default`, and passing `store=false` on the Responses API alone does not guarantee zero data retention. Organizations must set `data_retention_mode` to `none` and include `CreateProject` and `UpdateProject` alongside `PutAccountDataRetention` in their SCPs."
+  wrong:
+    a: "There is no console UI for data retention, and project settings override account settings rather than the reverse."
+    c: "`none` is the strictest mode (`none < default < aws_review`) and rejects incompatible models with `ValidationException` rather than upgrading."
+    d: "`inherit` falls back to the account or model default rather than enforcing `none`, and SCPs must enforce `none` across both condition keys."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+    title: "Data retention"
+    checked: 2026-12-06
+    expect: ["set data_retention_mode to none"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

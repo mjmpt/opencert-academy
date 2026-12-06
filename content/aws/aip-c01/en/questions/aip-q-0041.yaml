@@ -1,0 +1,31 @@
+id: aip-q-0041
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A fintech team is building an interactive, stateful full-duplex chat application backed by AWS Lambda and Amazon Bedrock. Users must authenticate with existing Amazon Cognito user pools and requests must be inspected for web exploits."
+question: "Which Amazon API Gateway configuration satisfies these requirements?"
+options:
+  - { id: a, text: "An HTTP API with no authorizers routed through a NAT Gateway" }
+  - { id: b, text: "A REST API connected solely to PrivateLink endpoints without Cognito" }
+  - { id: c, text: "A WebSocket API integrated with AWS WAF and Amazon Cognito user pools" }
+  - { id: d, text: "An Amazon EventBridge rule forwarding chat frames directly to InvokeModel" }
+answer: [c]
+explanation:
+  correct: "API Gateway WebSocket APIs provide stateful full-duplex communication for interactive chat, and API Gateway integrates natively with Amazon Cognito user pools and AWS WAF."
+  wrong:
+    a: "HTTP APIs use stateless client-server communication rather than stateful full-duplex connections and lack Cognito and WAF protection here."
+    b: "REST APIs provide stateless HTTP communication rather than stateful full-duplex messaging."
+    d: "EventBridge routes asynchronous AWS service state-change events, not stateful full-duplex client connections."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+    title: "What is Amazon API Gateway?"
+    checked: 2026-12-06
+    expect: ["Amazon Cognito user pools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

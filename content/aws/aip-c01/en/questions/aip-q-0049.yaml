@@ -1,0 +1,31 @@
+id: aip-q-0049
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A multi-tenant ECS worker behind a NAT Gateway sees occasional HTTP 429 ThrottlingException errors on one tenant plus 70-second stalls and connection resets on idle pooled connections. An engineer proposes switching to adaptive retry mode and setting tcp_keepalive=True in Boto3 alone."
+question: "Which configuration avoids cross-tenant slowdowns and prevents the 350-second NAT Gateway idle drops?"
+options:
+  - { id: a, text: "Switch to legacy retry mode, set max_attempts to 5, and raise connect_timeout to 400 seconds in Boto3 Config" }
+  - { id: b, text: "Keep standard retry mode, set tcp_keepalive=True, and lower net.ipv4.tcp_keepalive_time below 350 seconds" }
+  - { id: c, text: "Switch to adaptive retry mode, set tcp_keepalive=True, and route traffic to bedrock-mantle endpoints" }
+  - { id: d, text: "Keep standard retry mode, set max_attempts to 1, and rely on tcp_keepalive=True without OS sysctl changes" }
+answer: [b]
+explanation:
+  correct: "Adaptive mode delays initial requests across every tenant sharing an SDK client when one tenant throttles, so multi-tenant services should stay on standard mode. Preventing 350-second NAT Gateway idle drops requires both tcp_keepalive=True and lowering Linux net.ipv4.tcp_keepalive_time below 350 seconds."
+  wrong:
+    a: "legacy mode lacks a standardized retry quota, and connect_timeout does not prevent 350-second NAT Gateway idle drops."
+    c: "adaptive mode slows initial requests for all tenants sharing the client, and Linux's 7200-second keepalive misses 350-second NAT drops."
+    d: "max_attempts=1 disables retries for ThrottlingException, and tcp_keepalive=True alone relies on Linux's 7200-second default."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+    title: "Troubleshooting Amazon Bedrock API Error Codes"
+    checked: 2026-12-06
+    expect: ["idle connection timeout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

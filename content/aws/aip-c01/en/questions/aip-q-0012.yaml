@@ -1,0 +1,31 @@
+id: aip-q-0012
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An AWS Lambda validator checks incoming webhook payloads and publishes defect score metrics to Amazon CloudWatch. The engineering team needs CloudWatch percentile alarms on the defect scores while keeping metric behavior accurate."
+question: "What must the Lambda function do when publishing metrics via PutMetricData?"
+options:
+  - { id: a, text: "Publish raw metric data points rather than multi-sample statistic sets, and publish 0 during idle periods if missing-data alarms are configured" }
+  - { id: b, text: "Aggregate multiple observations into --statistic-values sets with SampleCount greater than 1 so CloudWatch calculates p99 percentiles at lower API cost" }
+  - { id: c, text: "Switch all metrics to 1-second high-resolution metrics so PutMetricData API calls are no longer billed per call" }
+  - { id: d, text: "Omit PutMetricData calls whenever zero defects occur so alarms automatically distinguish clean runs from failed Lambda jobs" }
+answer: [a]
+explanation:
+  correct: "CloudWatch cannot calculate percentiles from aggregated statistic sets unless SampleCount is 1 or Minimum equals Maximum, and publishing explicit 0 values keeps periodic alarms accurate."
+  wrong:
+    b: "CloudWatch requires raw data points to compute percentiles unless SampleCount is 1 or Minimum equals Maximum."
+    c: "High-resolution metrics and alarms still bill per PutMetricData call and increase cost."
+    d: "Publishing 0 during idle intervals helps alarms tell healthy zero-defect periods apart from broken jobs."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html
+    title: "Publish custom metrics (PutMetricData / EMF)"
+    checked: 2026-12-06
+    expect: ["PutMetricData API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

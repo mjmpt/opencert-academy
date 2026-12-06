@@ -1,0 +1,30 @@
+id: aip-q-0004
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retail engineering team is moving a two-week Amazon Bedrock proof of concept from console playgrounds to Python scripts on developer laptops and Amazon SageMaker AI notebooks, including testing third-party models. Security reviewers want strong credential governance and minimal manual signing code."
+question: "Select the TWO practices that meet AWS security and SDK guidance."
+options:
+  - { id: a, text: "Use IAM roles or AWS IAM Identity Center to obtain temporary credentials and call Bedrock through an AWS SDK" }
+  - { id: b, text: "Store IAM user access keys in a shared AWS credentials file inside the Git repository for automated notebook runs" }
+  - { id: c, text: "Attach an inline policy granting aws-marketplace:ViewSubscriptions, aws-marketplace:Subscribe, and aws-marketplace:Unsubscribe when principals subscribe to third-party models" }
+  - { id: d, text: "Retain AmazonBedrockFullAccess and unexpiring IAM user keys in production so future Bedrock model additions work automatically" }
+answer: [a, c]
+explanation:
+  correct: "IAM roles and IAM Identity Center issue temporary credentials while AWS SDKs handle request signing, retries, and errors automatically, and third-party model subscriptions require explicit aws-marketplace subscription permissions."
+  wrong:
+    b: "Shared credentials files store keys in plaintext, and literal keys must never be placed inside project files."
+    d: "AWS recommends replacing AmazonBedrockFullAccess with least-privilege permissions and deleting temporary PoC IAM users after validation."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html
+    title: "Get started with the API"
+    checked: 2026-12-06
+    expect: ["temporary credentials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

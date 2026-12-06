@@ -1,0 +1,31 @@
+id: aip-q-0036
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer needs to run asynchronous long-running OpenAI-compatible Responses API requests using background=true, server-side tools, and Projects and Workspaces for per-application cost attribution."
+question: "Which Amazon Bedrock inference endpoint supports all of these capabilities?"
+options:
+  - { id: a, text: "bedrock-runtime configured with an application inference profile ARN" }
+  - { id: b, text: "bedrock-runtime configured with cross-Region inference and Guardrails" }
+  - { id: c, text: "Amazon SageMaker AI real-time endpoints with adapter inference components" }
+  - { id: d, text: "bedrock-mantle authorized with the bedrock-mantle:CreateInference action" }
+answer: [d]
+explanation:
+  correct: "Both endpoints share the underlying Mantle inference engine and per-token pricing, but bedrock-mantle supports background=true async Responses calls, server-side tools, and Projects and Workspaces."
+  wrong:
+    a: "bedrock-runtime rejects background=true and application inference profile ARNs on Responses API calls with a 400 error."
+    b: "bedrock-runtime runs Responses API calls synchronously and does not support Projects, Workspaces, or server-side tools."
+    c: "SageMaker real-time endpoints host custom containers rather than Bedrock's managed Responses API with Projects and Workspaces."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html
+    title: "Inference endpoints supported by Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["underlying Mantle inference engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

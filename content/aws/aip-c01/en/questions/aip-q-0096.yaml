@@ -1,0 +1,31 @@
+id: aip-q-0096
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Knowledge Base configured with hierarchical chunking and an Amazon S3 vector bucket returns fewer chunks than `numberOfResults` on retrieval queries and fails ingestion on large chunks."
+question: "What explains both symptoms in hierarchical chunking?"
+options:
+  - { id: a, text: "Hierarchical chunking drops chunks smaller than `Breakpoint percentile threshold` and omits `x-amz-bedrock-kb-document-page-number`" }
+  - { id: b, text: "Hierarchical chunking requires `AgenticRetrieveStream` and splits audio at 5-second boundaries" }
+  - { id: c, text: "Hierarchical chunking sets `post_filter` after `size` so documents with tables larger than 10,000 characters are discarded" }
+  - { id: d, text: "Child chunks sharing a parent collapse into one result, and over 8,000 combined tokens hits S3 vector limits" }
+answer: [d]
+explanation:
+  correct: "Hierarchical chunking retrieves precise child chunks and replaces them with their broader parent chunks, merging children that share a parent so fewer than `numberOfResults` items return. On S3 vector buckets, avoid hierarchical chunks exceeding 8,000 combined tokens and mark `AMAZON_BEDROCK_TEXT` and `AMAZON_BEDROCK_METADATA` as non-filterable."
+  wrong:
+    a: "`Breakpoint percentile threshold` belongs to semantic chunking, and missing page numbers occur with `no chunking`."
+    b: "`AgenticRetrieveStream` is an agentic retrieval operation, and 5-second boundaries apply to Nova multimodal embeddings."
+    c: "`post_filter` is an OpenSearch query clause, and tables over 10,000 characters return the matched chunk without broader context."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+    title: "How content chunking works for knowledge bases"
+    checked: 2026-12-06
+    expect: ["child and parent chunks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

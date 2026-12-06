@@ -1,0 +1,31 @@
+id: aip-q-0017
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering team already operates an Amazon Aurora PostgreSQL 16 cluster for application data and wants to use it as a customer-managed vector store for Amazon Bedrock Knowledge Bases without adding another database engine."
+question: "Which prerequisites and index setup are required on Aurora PostgreSQL?"
+options:
+  - { id: a, text: "Enable the RDS Data API, store credentials in AWS Secrets Manager, install the vector extension, and create the bedrock_integration table with an HNSW vector_cosine_ops index" }
+  - { id: b, text: "Disable the RDS Data API in favor of IAM database authentication and create only a B-tree index on the vector column" }
+  - { id: c, text: "Connect Bedrock to Aurora as a structured data store using GenerateQuery so the vector extension is not needed" }
+  - { id: d, text: "Create a table with only id and embedding columns and omit chunks and metadata so Bedrock generates schemas dynamically" }
+answer: [a]
+explanation:
+  correct: "Aurora PostgreSQL Knowledge Base integration requires pgvector 0.5.0+, the RDS Data API, AWS Secrets Manager credentials, and a table in bedrock_integration with an HNSW index using vector_cosine_ops."
+  wrong:
+    b: "Bedrock requires the RDS Data API and Secrets Manager credentials, plus an HNSW vector_cosine_ops index for vector search."
+    c: "Structured data stores translate natural language to SQL rather than storing vector embeddings in pgvector."
+    d: "Bedrock requires id, embedding, chunks, and metadata columns (plus optional custom_metadata jsonb) in the registered table."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+    title: "Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["vector_cosine_ops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: aip-q-0014
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team updates an application calling the Amazon Bedrock Converse API with PDF document blocks and outputConfig.textFormat JSON Schema structured outputs. Calls fail with 400 ValidationException errors on non-Nova models and read timeouts on the first call with a new schema."
+question: "Select the TWO actions required to resolve both errors."
+options:
+  - { id: a, text: "Pass s3Location inside the document block for all Bedrock foundation model families to avoid base64 encoding" }
+  - { id: b, text: "Remove additionalProperties from nested JSON schema objects so models can include extra explanatory fields" }
+  - { id: c, text: "Include the document format alongside an accompanying text block, and pass raw document bytes when calling non-Nova models" }
+  - { id: d, text: "Set \"additionalProperties\": false on every schema object and configure a client read timeout of at least 120 seconds for initial grammar compilation" }
+answer: [c, d]
+explanation:
+  correct: "Non-Nova models require raw bytes and explicit format plus text blocks in document ContentBlocks, while structured outputs require \"additionalProperties\": false on all objects and up to 90 seconds for first-time grammar compilation."
+  wrong:
+    a: "Only Amazon Nova models accept s3Location in document blocks; other models reject s3Location with a validation error."
+    b: "Every object in a Bedrock structured output schema must set \"additionalProperties\": false or Bedrock throws a 400 ValidationException."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+    title: "Get validated JSON results from models"
+    checked: 2026-12-06
+    expect: ["outputConfig.textFormat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

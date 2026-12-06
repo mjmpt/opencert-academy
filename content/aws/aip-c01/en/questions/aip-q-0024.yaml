@@ -1,0 +1,30 @@
+id: aip-q-0024
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During pilot testing of a Managed Knowledge Base, support engineers find that multi-part troubleshooting questions miss key paragraphs, while large candidate sets include topically similar but unhelpful text passages that inflate prompt tokens and latency."
+question: "Select the TWO features that address both problems."
+options:
+  - { id: a, text: "Use AgenticRetrieveStream to decompose complex queries into sub-queries and stream deduplicated source chunks" }
+  - { id: b, text: "Apply an Amazon Bedrock reranker model to reorder textual candidate chunks by relevance so fewer chunks are sent to the generation model" }
+  - { id: c, text: "Send raw equipment diagram images through the Rerank API to boost visual grounding scores before generation" }
+  - { id: d, text: "Replace Retrieve with GenerateQuery so unstructured product manuals are queried with generated SQL" }
+answer: [a, b]
+explanation:
+  correct: "AgenticRetrieveStream decomposes multi-part questions on Managed Knowledge Bases into sub-queries, while a reranker model scores textual candidates by relevance so smaller, cleaner prompts reach the FM."
+  wrong:
+    c: "Reranker models in Amazon Bedrock work only on textual data, not raw images."
+    d: "GenerateQuery converts natural language into queries for structured data stores, not unstructured manuals."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+    title: "Improve the relevance of query responses with a reranker model in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["reranker model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

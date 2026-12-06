@@ -1,0 +1,31 @@
+id: aip-q-0011
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail analytics pipeline ingests daily partner product files containing nested JSON fields and occasional missing prices. The data engineering team wants to isolate individual bad records before they enter curated storage while supporting auto scaling with minimal custom code."
+question: "Which validation approach satisfies these requirements?"
+options:
+  - { id: a, text: "Configure AWS Glue Data Quality on the AWS Glue Data Catalog directly on the raw nested JSON files" }
+  - { id: b, text: "Use Amazon SageMaker Data Wrangler interactively on each daily batch to export clean rows manually" }
+  - { id: c, text: "Flatten nested structures inside an AWS Glue ETL job and run AWS Glue Data Quality DQDL rules in the ETL job to quarantine failing rows" }
+  - { id: d, text: "Enable AWS Glue Flex on an AWS Glue Data Catalog Data Quality ruleset to isolate malformed rows automatically" }
+answer: [c]
+explanation:
+  correct: "Running AWS Glue Data Quality inside an AWS Glue ETL job supports auto scaling, Glue Flex, and row-level failure identification after nested fields are flattened so DQDL rules can evaluate them."
+  wrong:
+    a: "Data Catalog checks cannot evaluate nested structures directly and cannot identify individual failing records."
+    b: "Data Wrangler is designed for interactive exploration and feature prep rather than automated daily batch quarantine."
+    d: "Data Quality for the AWS Glue Data Catalog does not support AWS Glue Flex, auto scaling, or row-level failure identification."
+sources:
+  - url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+    title: "AWS Glue Data Quality"
+    checked: 2026-12-06
+    expect: ["Data Quality Definition Language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0027
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A microservice invokes a published Prompt management version ARN in modelId on the Converse API, passing promptVariables, guardrailConfig, and inferenceConfig in the request, and Amazon Bedrock rejects the call."
+question: "Why does the request fail and how should the developer fix it?"
+options:
+  - { id: a, text: "Managed prompt version ARNs are read-only, so pass the mutable draft ARN in modelId instead" }
+  - { id: b, text: "Guardrails cannot be passed with managed prompts, so remove guardrailConfig from the Converse request" }
+  - { id: c, text: "Remove inferenceConfig from the Converse request because system, inferenceConfig, toolConfig, and additionalModelRequestFields are governed by the managed prompt" }
+  - { id: d, text: "Remove promptVariables from Converse because Prompt management variables are persisted inside the saved prompt" }
+answer: [c]
+explanation:
+  correct: "When modelId references a Prompt management prompt, Converse disallows system, inferenceConfig, toolConfig, and additionalModelRequestFields in the runtime call because the saved prompt version defines them."
+  wrong:
+    a: "Production workloads should target immutable version ARNs; the error is caused by disallowed runtime override fields."
+    b: "Converse accepts guardrailConfig (or guardContent blocks) alongside managed prompts."
+    d: "Console test variable values are temporary; runtime calls must supply values in promptVariables."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+    title: "Test a prompt using Prompt management"
+    checked: 2026-12-06
+    expect: ["promptVariables field"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

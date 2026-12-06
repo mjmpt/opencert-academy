@@ -1,0 +1,31 @@
+id: aip-q-0087
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An orchestration Lambda hits API rate limits because it polls `GetModelInvocationJob` and `GetModelCustomizationJob` every five seconds to detect nightly job completion."
+question: "What eliminates polling overhead and rate-limit errors at zero event cost?"
+options:
+  - { id: a, text: "Create Amazon EventBridge rules matching Amazon Bedrock batch inference and model customization job state change events" }
+  - { id: b, text: "Switch to `DescribeEffectivePolicy` polling on a 1-second interval because declarative policy calls have unlimited quota" }
+  - { id: c, text: "Query `AWS/Bedrock/Guardrails` `Invocations` every minute to infer when batch jobs complete" }
+  - { id: d, text: "Enable `ANOMALY_DETECTION_BAND` on `Invocations` to trigger an alarm when nightly batch inference ends" }
+answer: [a]
+explanation:
+  correct: "Amazon Bedrock emits near real-time state-change events for model customization jobs and batch inference jobs to Amazon EventBridge at no event charge, replacing `Get*` polling loops and preventing API rate-limit throttling."
+  wrong:
+    b: "`DescribeEffectivePolicy` inspects `BEDROCK_POLICY` guardrail inheritance, not batch or customization job states."
+    c: "Guardrail metrics track `ApplyGuardrail` traffic rather than asynchronous batch inference or customization job states."
+    d: "Anomaly detection alerts on unexpected metric shifts rather than emitting deterministic job completion state events."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+    title: "Monitor Amazon Bedrock job state changes using Amazon EventBridge"
+    checked: 2026-12-06
+    expect: ["Batch inference jobs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

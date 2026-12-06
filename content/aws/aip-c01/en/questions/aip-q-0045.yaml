@@ -1,0 +1,30 @@
+id: aip-q-0045
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise is unifying its generative AI architecture. It wants to reuse an existing Amazon Kendra GenAI index for legacy HR files, launch a new greenfield support corpus with managed retrieval, and deploy everything across multiple AWS accounts and Regions using AWS CloudFormation."
+question: "Select the TWO design choices that follow AWS guidance."
+options:
+  - { id: a, text: "Attach the existing Amazon Kendra GenAI index as a knowledge base source and build the new corpus with Amazon Bedrock Managed Knowledge Base" }
+  - { id: b, text: "Create a second Amazon Kendra GenAI index for the greenfield customer-support corpus" }
+  - { id: c, text: "Define all bedrock-mantle projects under the AWS::Bedrock CloudFormation namespace" }
+  - { id: d, text: "Define agents, knowledge bases, flows, guardrails, and prompts under AWS::Bedrock and Mantle projects under AWS::BedrockMantle" }
+answer: [a, d]
+explanation:
+  correct: "Attaching an existing Amazon Kendra GenAI index avoids re-ingesting legacy documents while Amazon Bedrock Managed Knowledge Base fits new builds. CloudFormation templates organize control-plane resources under AWS::Bedrock and Mantle projects under AWS::BedrockMantle."
+  wrong:
+    b: "For new deployments where optimized retrieval and a managed experience are needed, AWS recommends Amazon Bedrock Managed Knowledge Base."
+    c: "Projects on bedrock-mantle belong under the AWS::BedrockMantle CloudFormation namespace rather than AWS::Bedrock."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+    title: "Create Amazon Bedrock resources with AWS CloudFormation"
+    checked: 2026-12-06
+    expect: ["CloudFormation namespaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0085
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several compliance PDFs fail to appear in Amazon Bedrock Knowledge Base answers, and operations needs document-level statuses such as `RESOURCE_IGNORED` and `EMBEDDING_FAILED` in CloudWatch Logs."
+question: "Which API sequence enables Knowledge Base ingestion logging?"
+options:
+  - { id: a, text: "Call `PutModelInvocationLoggingConfiguration` specifying the Knowledge Base ARN and a CloudWatch log group" }
+  - { id: b, text: "Call CloudWatch `PutDeliverySource` (`APPLICATION_LOGS`), `PutDeliveryDestination`, and `CreateDelivery`" }
+  - { id: c, text: "Enable `PutEnforcedGuardrailConfiguration` with `outputScope` set to `FULL` on the Knowledge Base data source" }
+  - { id: d, text: "Configure an Amazon EventBridge rule for `StartIngestionJob` payloads because CloudWatch Logs does not receive Knowledge Base logs" }
+answer: [b]
+explanation:
+  correct: "Knowledge Base ingestion logs (`APPLICATION_LOGS`) use CloudWatch vended log APIs (`PutDeliverySource`, `PutDeliveryDestination`, and `CreateDelivery`) with `bedrock:AllowVendedLogDeliveryForResource` permission, emitting job-level and document-level status reasons such as `RESOURCE_IGNORED` and `EMBEDDING_FAILED`."
+  wrong:
+    a: "`PutModelInvocationLoggingConfiguration` logs `bedrock-runtime` model requests and responses, not Knowledge Base ingestion events."
+    c: "Guardrail enforcement and `outputScope` inspect model text rather than Knowledge Base ingestion job events."
+    d: "Knowledge Bases deliver `APPLICATION_LOGS` to CloudWatch Logs, S3, or Firehose via vended log delivery APIs."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html
+    title: "Monitor knowledge bases using CloudWatch Logs"
+    checked: 2026-12-06
+    expect: ["PutDeliverySource API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

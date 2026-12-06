@@ -1,0 +1,31 @@
+id: aip-q-0070
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before enabling centralized guardrail enforcement across 18 accounts, security engineering wants to guarantee that future edits in the console cannot silently alter the enforced baseline policy."
+question: "Which step locks the guardrail configuration before enforcement?"
+options:
+  - { id: a, text: "Reference the guardrail ID with version `DRAFT` in `BEDROCK_POLICY` because enforcements freeze `DRAFT` automatically" }
+  - { id: b, text: "Attach a tag `immutable=true` using `TagResource` on the guardrail ARN" }
+  - { id: c, text: "Call `CreateGuardrailVersion` to publish an immutable numeric version and reference that version ARN in the enforcement" }
+  - { id: d, text: "Export the guardrail configuration to Amazon S3 with Object Lock and pass the S3 URI as `guardrailIdentifier`" }
+answer: [c]
+explanation:
+  correct: "Calling `CreateGuardrailVersion` captures an immutable numeric snapshot (such as `1` or `2`) from the mutable Working draft (`DRAFT`). Referencing that numeric version prevents subsequent draft edits from changing enforced production behavior."
+  wrong:
+    a: "`DRAFT` remains a mutable working draft; edits to `DRAFT` do not affect live traffic only when applications reference a published numeric version."
+    b: "Resource tags are metadata for cost allocation and ABAC policies and do not create an immutable guardrail snapshot."
+    d: "Enforcements require a published Bedrock guardrail ARN and version rather than an S3 JSON URI."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-versions-create.html
+    title: "Create a version of a guardrail"
+    checked: 2026-12-06
+    expect: ["CreateGuardrailVersion request"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

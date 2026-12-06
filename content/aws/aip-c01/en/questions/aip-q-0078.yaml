@@ -1,0 +1,30 @@
+id: aip-q-0078
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise platform team wants accurate per-team Bedrock chargeback in AWS Cost Explorer and CUR 2.0, per-request token debugging by trace ID, and strict avoidance of PII exposure in billing reports."
+question: "Select the TWO cost-attribution practices that meet these goals cleanly."
+options:
+  - { id: a, text: "Create application inference profiles tagged with low-cardinality keys such as `team`, `application`, and `costCenter` for `InvokeModel` and `Converse`, and activate those cost allocation tags" }
+  - { id: b, text: "Inject high-cardinality `trace_id` values and hashed internal user IDs inside `requestMetadata` through a shared client wrapper enforced by IAM or SCPs" }
+  - { id: c, text: "Pass an application inference profile ARN to OpenAI `Responses` and `Chat Completions` calls for unified billing across endpoints" }
+  - { id: d, text: "Store user email addresses and `trace_id` values inside IAM session tags so Cost Explorer displays per-user costs immediately" }
+answer: [a, b]
+explanation:
+  correct: "Application inference profiles with low-cardinality cost allocation tags report daily billed dollars to Cost Explorer and CUR 2.0, while a shared wrapper stamping `requestMetadata` with trace IDs and hashed user IDs gives per-prompt token visibility in invocation logs without polluting billing tags or leaking PII."
+  wrong:
+    c: "Both `Responses` and `Chat Completions` reject application inference profiles with HTTP 400; use Projects on `bedrock-mantle` instead."
+    d: "Session tags surface in CUR 2.0, leaking PII, and high-cardinality tags bloat billing space; tag activation also takes up to 24 hours."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-best-practices.html
+    title: "Best practices for cost attribution"
+    checked: 2026-12-06
+    expect: ["low-cardinality keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
