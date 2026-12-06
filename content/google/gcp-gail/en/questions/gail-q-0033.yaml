@@ -1,0 +1,31 @@
+id: gail-q-0033
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A consumer electronics retailer wants its website support widget to answer warranty and return policy questions strictly from its own PDF manuals and support web pages, with clickable inline citations."
+question: "Which grounding service on Google Cloud is built for this proprietary content requirement?"
+options:
+  - { id: a, text: "Grounding with Google Search without any internal data stores" }
+  - { id: b, text: "Grounding with Agent Search connected to Cloud Storage documents and website data stores" }
+  - { id: c, text: "Lyria 3 audio generation in Agent Platform Media Studio" }
+  - { id: d, text: "Unsupervised clustering over raw call center audio files" }
+answer: [b]
+explanation:
+  correct: "Grounding with Agent Search connects Gemini models to up to 10 proprietary website or Cloud Storage document data stores and returns groundingMetadata so apps can render verifiable inline citations."
+  wrong:
+    a: "Grounding with Google Search queries the public web rather than private Cloud Storage PDF manuals."
+    c: "Lyria creates music tracks and does not ground warranty answers in company documents."
+    d: "Clustering groups unlabeled data rather than serving cited RAG answers from warranty documents."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-vertex-ai-search
+    title: "Grounding with Agent Search"
+    checked: 2026-12-06
+    expect: ["Grounding with Agent Search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

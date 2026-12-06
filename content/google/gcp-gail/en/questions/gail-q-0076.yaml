@@ -1,0 +1,31 @@
+id: gail-q-0076
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare support center wants to summarize call transcripts with Gemini without exposing patient phone numbers or national IDs in model logs or final summaries."
+question: "Which service should the team apply to both inputs and outputs to redact or mask these identifiers?"
+options:
+  - { id: a, text: "Grounding with Google Search" }
+  - { id: b, text: "Model Cards documentation" }
+  - { id: c, text: "Continuous Online Monitors" }
+  - { id: d, text: "Sensitive Data Protection" }
+answer: [d]
+explanation:
+  correct: "Sensitive Data Protection (the DLP API) scans both prompts and generated outputs using infoType detectors to redact, mask, or tokenize PII before data reaches logs or end users."
+  wrong:
+    a: "Web search adds public web context and does not scan or mask private patient identifiers."
+    b: "Model Cards document model capabilities and evaluation metrics; they do not de-identify live transcripts."
+    c: "Online Monitors sample traces for quality drift after execution rather than masking PII inline."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+    title: "Safety (Responsible AI)"
+    checked: 2026-12-06
+    expect: ["Sensitive Data Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

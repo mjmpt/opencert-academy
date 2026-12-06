@@ -1,0 +1,31 @@
+id: gail-q-0027
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An IT security review finds employees pasting confidential supplier contracts into the free public consumer Gemini website (`gemini.google.com`)."
+question: "Why must the company migrate these employees to Gemini Enterprise instead of using consumer Gemini?"
+options:
+  - { id: a, text: "Gemini Enterprise enforces Workforce Identity Federation (SSO), source ACLs, CMEK, VPC Service Controls, and guarantees customer data does not train foundation models" }
+  - { id: b, text: "Consumer Gemini requires every employee to configure Terraform and Kubernetes clusters manually" }
+  - { id: c, text: "Gemini Enterprise lets employees share personal @gmail.com credentials across departments" }
+  - { id: d, text: "Consumer Gemini runs exclusively offline without connecting to Google Search" }
+answer: [a]
+explanation:
+  correct: "Unlike consumer Gemini, Gemini Enterprise protects organizational data under enterprise privacy terms, enforces SSO and source-system ACLs, and adds controls such as CMEK, VPC Service Controls, and Cloud Audit Logs."
+  wrong:
+    b: "Consumer Gemini is a personal web app that requires no Terraform or Kubernetes setup."
+    c: "Gemini Enterprise uses enterprise IAM and SSO rather than shared personal consumer accounts."
+    d: "Consumer Gemini connects to Google Search and personal extensions online; it lacks enterprise compliance controls."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+    title: "Compare editions of Gemini Enterprise"
+    checked: 2026-12-06
+    expect: ["Workforce Identity Federation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

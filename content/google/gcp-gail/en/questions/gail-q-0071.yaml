@@ -1,0 +1,31 @@
+id: gail-q-0071
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a security review, auditors find five procurement and HR agents sharing one long-lived service account key, making it impossible to tell which agent or user triggered a database call."
+question: "How does Agent Identity resolve this exposure?"
+options:
+  - { id: a, text: "By storing shared API keys inside each agent's systemInstruction" }
+  - { id: b, text: "By disabling audit logs for delegated user requests" }
+  - { id: c, text: "By issuing each agent a unique SPIFFE identity with short-lived certificates and dual user-agent audit logs" }
+  - { id: d, text: "By granting basic Owner roles to every agent across the organization" }
+answer: [c]
+explanation:
+  correct: "Agent Identity assigns every agent a unique cryptographic SPIFFE identity backed by 24-hour X.509 certificates, mTLS or DPoP protection, and audit logs capturing both the agent and initiating user."
+  wrong:
+    a: "Putting credentials inside prompts or system instructions exposes secrets and prevents per-agent attribution."
+    b: "Agent Identity enhances auditability by recording both the agent and delegating user, rather than disabling logs."
+    d: "Basic roles violate least privilege and widen blast radius across unrelated resources."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview
+    title: "Agent Identity overview"
+    checked: 2026-12-06
+    expect: ["SPIFFE standard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

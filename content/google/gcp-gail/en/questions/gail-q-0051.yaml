@@ -1,0 +1,31 @@
+id: gail-q-0051
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail company deploys an internal HR chatbot that cites outdated parental leave rules from two years ago and invents benefit figures."
+question: "Which approach addresses these outdated and invented answers without retraining the base model?"
+options:
+  - { id: a, text: "Increasing the maximum output token limit" }
+  - { id: b, text: "Connecting the model to company documents through grounding and RAG" }
+  - { id: c, text: "Replacing system instructions with longer role descriptions" }
+  - { id: d, text: "Raising the temperature parameter for more varied wording" }
+answer: [b]
+explanation:
+  correct: "Grounding with retrieval-augmented generation (RAG) retrieves current enterprise excerpts at query time, which reduces model hallucinations and fixes knowledge cutoff gaps without retraining weights."
+  wrong:
+    a: "Token limits control response length and safety coverage, not factual accuracy or current policy knowledge."
+    c: "System instructions guide tone and format, but they cannot supply dynamic policy records at scale."
+    d: "Higher temperature increases randomness and can worsen hallucinations rather than anchoring facts."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview
+    title: "Grounding overview"
+    checked: 2026-12-06
+    expect: ["Reduces model hallucinations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

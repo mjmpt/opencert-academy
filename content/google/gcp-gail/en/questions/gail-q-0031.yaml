@@ -1,0 +1,31 @@
+id: gail-q-0031
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Six months after rolling out Gemini Enterprise, the IT director needs to prove to executive sponsors whether Finance and Legal employees are actively engaging with the tool and whether search quality is improving."
+question: "Which built-in Gemini Enterprise capability provides these adoption and search quality metrics?"
+options:
+  - { id: a, text: "Analytics, which delivers an interactive console dashboard powered by Looker" }
+  - { id: b, text: "Workflow Builder, which lets employees create multi-step chat automations" }
+  - { id: c, text: "Agent Identity Auth Manager, which handles OAuth 2.0 delegated tool access" }
+  - { id: d, text: "Blended search, which merges results across multiple connected data stores" }
+answer: [a]
+explanation:
+  correct: "Gemini Enterprise Analytics provides a Looker-powered console dashboard showing usage trends, search quality, and end-user engagement, complementing Observability traces and usage audit logs."
+  wrong:
+    b: "Workflow Builder creates custom agents rather than reporting company-wide adoption dashboards."
+    c: "Auth Manager secures tool credentials rather than visualizing search quality and user engagement trends."
+    d: "Blended search returns unified answers to users rather than giving admins adoption metrics."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/concepts
+    title: "Gemini Enterprise concepts"
+    checked: 2026-12-06
+    expect: ["dashboard experience powered by Looker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

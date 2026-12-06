@@ -1,0 +1,30 @@
+id: gail-q-0032
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A financial firm enables third-party partner models and Google Cloud Marketplace agents inside Gemini Enterprise and wants to avoid unexpected monthly bill overages or unapproved tool installs."
+question: "Select the TWO accurate governance rules for partner models and Marketplace agents in Gemini Enterprise."
+options:
+  - { id: a, text: "Included monthly seat credits in Standard and Plus editions cover all third-party partner model usage" }
+  - { id: b, text: "Any App user can deploy third-party Marketplace agents immediately without administrator approval" }
+  - { id: c, text: "Partner model usage in AI developer tools is billed as pay-as-you-go usage and remains bounded by the project's monthly spend limit" }
+  - { id: d, text: "Users browsing Marketplace agents in Agent Gallery must submit an access request for administrator review before those agents appear for the organization" }
+answer: [c, d]
+explanation:
+  correct: "Seat credits cover only first-party Gemini models, so partner model usage bills on pay-as-you-go up to the project monthly spend limit, while Marketplace agents require administrator approval via Request access."
+  wrong:
+    a: "Included monthly seat credits apply strictly to first-party Gemini models, not third-party partner models."
+    b: "Users must click Request access for an administrator to review and approve Marketplace agents first."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+    title: "Compare editions of Gemini Enterprise"
+    checked: 2026-12-06
+    expect: ["VPC Service Controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

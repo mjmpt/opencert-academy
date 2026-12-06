@@ -1,0 +1,30 @@
+id: gail-q-0073
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SecOps team needs centralized cloud risk monitoring across its Gemini Enterprise Agent Platform environment to spot misconfigurations, posture drift, and runtime agent threats."
+question: "Select the TWO capabilities provided by Security Command Center for this environment."
+options:
+  - { id: a, text: "Automatic parameter-efficient model tuning when response tone drifts" }
+  - { id: b, text: "Vulnerability detection for misconfigurations, leaked credentials, and compliance benchmarks" }
+  - { id: c, text: "Threat detection and mitigation alongside posture drift monitoring and Agent Anomaly Detection" }
+  - { id: d, text: "Replacing IAM Principal Access Boundary policies with open public buckets" }
+answer: [b, c]
+explanation:
+  correct: "Security Command Center centralizes vulnerability detection across misconfigurations and compliance standards while delivering threat detection, posture drift alerts, and Agent Anomaly Detection for runtime agents."
+  wrong:
+    a: "Security Command Center monitors cloud security posture and threats; it does not retrain model weights."
+    d: "Security Command Center enforces and audits security controls rather than weakening resource boundaries."
+sources:
+  - url: https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview
+    title: "Security Command Center overview"
+    checked: 2026-12-06
+    expect: ["Threat detection and mitigation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0054
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A customer support agent passed pre-launch tests, but resolution quality declined over three months as customer slang and product lines shifted."
+question: "Which Gemini Enterprise Agent Platform capability continuously detects this production quality drift?"
+options:
+  - { id: a, text: "Online Monitors" }
+  - { id: b, text: "Parameter-efficient tuning" }
+  - { id: c, text: "Agent Platform Feature Store" }
+  - { id: d, text: "C2PA Content Credentials" }
+answer: [a]
+explanation:
+  correct: "Online Monitors run on a scheduled loop, typically every 10 minutes, to sample live OpenTelemetry traces, score metrics like response quality and hallucinations, and report drift to Cloud Monitoring."
+  wrong:
+    b: "Tuning adapts model weights offline from training data; it does not monitor live traffic for drift."
+    c: "Feature Store serves low-latency vector similarity search for RAG rather than scoring live conversation quality."
+    d: "Content Credentials embed provenance metadata in generated images rather than tracking text agent quality over time."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online
+    title: "Continuous evaluation with online monitors"
+    checked: 2026-12-06
+    expect: ["Online Monitors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

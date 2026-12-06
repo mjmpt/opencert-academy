@@ -1,0 +1,31 @@
+id: gail-q-0052
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team has 1,500 labeled shipping notices and needs a Gemini model to extract carrier codes in a strict custom syntax after prompt engineering fell short."
+question: "Which tuning method on Gemini Enterprise Agent Platform best fits this requirement?"
+options:
+  - { id: a, text: "Preference tuning" }
+  - { id: b, text: "Grounding with Google Search" }
+  - { id: c, text: "Zero-shot prompting" }
+  - { id: d, text: "Supervised fine-tuning" }
+answer: [d]
+explanation:
+  correct: "Supervised fine-tuning (SFT) trains on hundreds to thousands of labeled input-output examples to teach strict formatting, classification, or entity extraction."
+  wrong:
+    a: "Preference tuning uses pairwise chosen-versus-rejected examples to align subjective tone rather than strict extraction from labeled records."
+    b: "Web search supplies public world facts, not custom output syntax learned from labeled datasets."
+    c: "Zero-shot prompting includes no examples and already failed to enforce the strict custom syntax."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+    title: "Introduction to tuning"
+    checked: 2026-12-06
+    expect: ["Supervised fine-tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

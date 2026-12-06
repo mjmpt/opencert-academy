@@ -1,0 +1,31 @@
+id: gail-q-0065
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security reviewer inspects a newly deployed gemini-3.5-flash customer chat app that uses default settings and expects configurable content filters to block abusive user prompts automatically."
+question: "What gap exists in this assumption?"
+options:
+  - { id: a, text: "Configurable content filters evaluate generated responses rather than user prompts and default to OFF on gemini-3.5-flash" }
+  - { id: b, text: "Configurable content filters block CSAM and SPII automatically only when temperature is set to 0.0" }
+  - { id: c, text: "Configurable content filters screen user prompts first and default to BLOCK_LOW_AND_ABOVE on all models" }
+  - { id: d, text: "Configurable content filters replace systemInstruction for setting brand voice and JSON formatting" }
+answer: [a]
+explanation:
+  correct: "Configurable content filters inspect model responses across four harm categories rather than incoming user prompts, and starting with gemini-3.5-flash they default to OFF unless explicitly configured."
+  wrong:
+    b: "Non-configurable filters handle CSAM and SPII regardless of temperature, not configurable filters."
+    c: "They evaluate model responses rather than prompts, and default to OFF starting with gemini-3.5-flash."
+    d: "Safety filters block harms; they do not steer tone or structured formats like system instructions do."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters
+    title: "Safety and content filters"
+    checked: 2026-12-06
+    expect: ["Configurable content filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

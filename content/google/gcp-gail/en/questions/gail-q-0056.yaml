@@ -1,0 +1,31 @@
+id: gail-q-0056
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst uses a zero-shot prompt to classify support tickets, but the model keeps changing JSON field names and phrasing across runs."
+question: "Which prompting change best enforces a consistent output format and phrasing?"
+options:
+  - { id: a, text: "Add few-shot XML-delimited input and output examples alongside clear instructions" }
+  - { id: b, text: "Remove all instructions so the model chooses its own structure freely" }
+  - { id: c, text: "Store the desired JSON field names inside a secret key management vault" }
+  - { id: d, text: "Increase temperature to 2.0 so every ticket receives a creative layout" }
+answer: [a]
+explanation:
+  correct: "Few-shot prompts supply multiple consistent input-output examples, often separated with XML-like markup such as <EXAMPLE>, to anchor output formatting, phrasing, and tone."
+  wrong:
+    b: "Removing instructions increases inconsistency instead of standardizing output fields."
+    c: "Secret vaults protect credentials; they do not guide how a language model formats text."
+    d: "Higher temperature increases randomness and makes formatting less predictable."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples
+    title: "Include few-shot examples"
+    checked: 2026-12-06
+    expect: ["few-shot prompts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

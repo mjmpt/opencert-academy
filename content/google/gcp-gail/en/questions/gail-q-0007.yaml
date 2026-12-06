@@ -1,0 +1,31 @@
+id: gail-q-0007
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An e-commerce search team needs its catalog engine to understand natural-language phrases like \"warm waterproof jacket\" while also matching exact alphanumeric part codes such as \"JK-409B\"."
+question: "Which Vector Search retrieval approach combines semantic meaning with exact syntax matching?"
+options:
+  - { id: a, text: "Dense embeddings alone, because mostly non-zero arrays prioritize exact SKU spelling" }
+  - { id: b, text: "Hybrid search, which combines dense embeddings for semantic intent with sparse embeddings for keyword syntax" }
+  - { id: c, text: "Outlier Detection, which removes items that contain alphanumeric model numbers" }
+  - { id: d, text: "Sparse embeddings alone, because they represent broad conceptual similarity across images" }
+answer: [b]
+explanation:
+  correct: "Hybrid search on Vector Search merges dense semantic embeddings with sparse syntactic embeddings so both natural-language intent and exact product codes match accurately."
+  wrong:
+    a: "Dense embeddings capture semantic meaning well but can miss exact alphanumeric codes or rare terms."
+    c: "Outlier Detection identifies records least related to a dataset rather than pairing semantic and keyword search."
+    d: "Sparse embeddings represent keyword syntax with few non-zero values and do not capture broad semantic similarity."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview
+    title: "Vector Search"
+    checked: 2026-12-06
+    expect: ["Hybrid search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

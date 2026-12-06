@@ -1,0 +1,31 @@
+id: gail-q-0064
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team switches an FAQ generator to a Gemini thinking model with maxOutputTokens set to 250 and starts receiving empty responses with finishReason equal to MAX_TOKENS."
+question: "Why are the responses empty, and how should the team fix the issue?"
+options:
+  - { id: a, text: "Thinking tokens never count toward maxOutputTokens, so lower topP" }
+  - { id: b, text: "maxOutputTokens includes internal thinking and visible output, so lower the thinking budget or raise maxOutputTokens" }
+  - { id: c, text: "MAX_TOKENS indicates a safety filter block, so change responseMimeType to application/json" }
+  - { id: d, text: "Stop sequences truncated the reply before the first word, so set temperature to 2.0" }
+answer: [b]
+explanation:
+  correct: "Because maxOutputTokens covers both internal thinking tokens and visible answer tokens on thinking models, exhausting the budget triggers MAX_TOKENS; lowering the thinking level or raising the token limit restores visible output."
+  wrong:
+    a: "On thinking models, thinking tokens do count toward maxOutputTokens, and topP does not expand the token budget."
+    c: "Safety blocks report SAFETY, and responseMimeType enforces output format rather than increasing token room."
+    d: "The MAX_TOKENS finish reason means the token cap was hit, not a stop sequence or low temperature."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values
+    title: "Experiment with parameter values"
+    checked: 2026-12-06
+    expect: ["Maximum number of tokens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

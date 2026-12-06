@@ -1,0 +1,31 @@
+id: gail-q-0046
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer support agent remembers messages within an active chat, but every time a returning policyholder opens a new conversation next week, the agent forgets their preferred contact channel and past ticket context."
+question: "Which service should the engineering team add alongside Agent Platform Sessions?"
+options:
+  - { id: a, text: "Agent Platform Memory Bank, which dynamically extracts and consolidates long-term memories across multiple sessions" }
+  - { id: b, text: "A static RAG corpus built only from public company press releases" }
+  - { id: c, text: "Grounding with Google Search with geographic latitude and longitude" }
+  - { id: d, text: "Increasing the single-session chat log retention without cross-session extraction" }
+answer: [a]
+explanation:
+  correct: "Agent Platform Sessions tracks events inside one conversation, whereas Agent Platform Memory Bank dynamically extracts and consolidates cross-session facts and user preferences without bloating prompts."
+  wrong:
+    b: "Public press releases do not capture evolving per-user preferences across past support conversations."
+    c: "Public web search cannot store or recall private policyholder preferences across sessions."
+    d: "Keeping raw single-session transcripts bloats context windows rather than consolidating identity-scoped long-term memories."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
+    title: "Agent Platform Memory Bank"
+    checked: 2026-12-06
+    expect: ["long-term memories"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

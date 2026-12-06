@@ -1,0 +1,31 @@
+id: gail-q-0029
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A 120-person marketing agency wants an enterprise AI search and assistant web app without managing Google Cloud console projects or project-level IAM roles, while a 2,000-person retailer wants restricted seats for store clerks who only run IT-approved agents."
+question: "Which Gemini Enterprise editions match the agency and the store clerks respectively?"
+options:
+  - { id: a, text: "Gemini Enterprise Frontline for the agency, and Gemini Enterprise Business for the store clerks" }
+  - { id: b, text: "Gemini Enterprise Business for the agency, and Gemini Enterprise Frontline (paired with 150+ Standard or Plus seats) for the store clerks" }
+  - { id: c, text: "Consumer Gemini for the agency, and Gemini Enterprise Pay-as-you-go for the store clerks" }
+  - { id: d, text: "Gemini Enterprise Plus for the agency to avoid Cloud console access, and Consumer Gemini for the store clerks" }
+answer: [b]
+explanation:
+  correct: "Gemini Enterprise Business serves 1 to 500 users as a SaaS app at business.gemini.google with no Cloud console or IAM setup, while Frontline equips workers in organizations with 150+ Standard or Plus seats to run admin-provisioned agents without creating custom skills."
+  wrong:
+    a: "Frontline requires 150 or more Standard or Plus users, while Business suits 1 to 500 users without Cloud IAM overhead."
+    c: "Consumer Gemini lacks enterprise privacy, and Frontline specifically restricts store clerks to admin-provisioned agents."
+    d: "Plus includes Google Cloud console access and developer tools, whereas Business removes Cloud console administration."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+    title: "Compare editions of Gemini Enterprise"
+    checked: 2026-12-06
+    expect: ["Consumer Gemini"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

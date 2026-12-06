@@ -1,0 +1,31 @@
+id: gail-q-0021
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An insurer's information security lead worries that product teams might deploy unvetted third-party models from public repositories into company Google Cloud projects."
+question: "Which Model Garden capability lets administrators allow only approved models across an organization, folder, or project?"
+options:
+  - { id: a, text: "Cloud Observability trace sampling" }
+  - { id: b, text: "Grounding with Google Search exclude_domains" }
+  - { id: c, text: "A Model Garden organization policy" }
+  - { id: d, text: "Adaptive rubric scoring in the Gen AI evaluation service" }
+answer: [c]
+explanation:
+  correct: "Administrators can configure a Model Garden organization policy at the organization, folder, or project level to control access to specific models and deny unvetted deployments."
+  wrong:
+    a: "Observability monitors runtime latency and execution traces rather than blocking model deployments."
+    b: "Exclude_domains filters web search results, not which models teams can deploy in Model Garden."
+    d: "Evaluation rubrics measure output quality after deployment rather than enforcing deployment allowlists."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+    title: "Overview of Model Garden"
+    checked: 2026-12-06
+    expect: ["Control access to specific models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

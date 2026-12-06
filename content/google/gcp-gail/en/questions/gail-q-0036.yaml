@@ -1,0 +1,31 @@
+id: gail-q-0036
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An online retailer finds that its keyword storefront search bar returns poor matches for multi-part shopper queries like \"lightweight running shoes for flat feet under 120 dollars\"."
+question: "Which Gemini for customer experience offering replaces basic keyword bars with commerce-tuned intent understanding and AI summaries?"
+options:
+  - { id: a, text: "AI Commerce Search" }
+  - { id: b, text: "Customer Experience Insights" }
+  - { id: c, text: "Food Ordering agent" }
+  - { id: d, text: "Agent Assist AI Trainer" }
+answer: [a]
+explanation:
+  correct: "AI Commerce Search uses commerce-tuned LLMs to understand shopper intent, deliver personalized recommendations, and generate AI-powered summaries and multi-turn answers to boost conversion."
+  wrong:
+    b: "Customer Experience Insights analyzes post-interaction service trends for supervisors rather than powering storefront product search."
+    c: "Food Ordering agent handles restaurant menu orders across kiosks, web, and telephony rather than retail storefront search."
+    d: "AI Trainer simulates training scenarios for human support representatives rather than answering shopper search queries."
+sources:
+  - url: https://cloud.google.com/gemini/customer-experience
+    title: "Gemini for customer experience"
+    checked: 2026-12-06
+    expect: ["AI Commerce Search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

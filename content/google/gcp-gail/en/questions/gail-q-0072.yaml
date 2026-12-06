@@ -1,0 +1,31 @@
+id: gail-q-0072
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform architect wants one central control point to block prompt injection on user messages and inspect external Model Context Protocol (MCP) tool payloads without duplicating filter code inside every agent."
+question: "Which deployment pattern meets this requirement?"
+options:
+  - { id: a, text: "Embedding regex rules inside every individual agent's user prompt" }
+  - { id: b, text: "Configuring Model Armor policies on Agent Gateway for ingress and egress traffic" }
+  - { id: c, text: "Setting temperature to 0.0 on all external MCP servers" }
+  - { id: d, text: "Relying solely on INSPECT_ONLY mode to redact live user payloads" }
+answer: [b]
+explanation:
+  correct: "Deploying Model Armor on Agent Gateway harmonizes Client-to-Agent ingress and Agent-to-Anywhere egress inspection, catching prompt injection, jailbreaks, and MCP payload risks in one place."
+  wrong:
+    a: "Per-agent prompt rules duplicate effort and are easily bypassed by injection attacks."
+    c: "Sampling temperature controls model token randomness and does not inspect gateway traffic for injections."
+    d: "INSPECT_ONLY redacts logs only; live traffic redaction requires INSPECT_AND_BLOCK with a de-identify template."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/configure-model-armor
+    title: "Configure Model Armor on a gateway"
+    checked: 2026-12-06
+    expect: ["prompt injection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

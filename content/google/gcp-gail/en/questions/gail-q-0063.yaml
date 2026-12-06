@@ -1,0 +1,31 @@
+id: gail-q-0063
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An audit team reviews an internal policy assistant powered by Grounding with Agent Search and asks how the application tracks which document snippets back each generated claim."
+question: "Which response field provides the retrieved source items and segment links for auditability?"
+options:
+  - { id: a, text: "promptFeedback.blockReason indicating why an input prompt was filtered" }
+  - { id: b, text: "renderedContent returning HTML chips for Google Search Suggestions" }
+  - { id: c, text: "maxOutputTokens specifying the total generated token budget" }
+  - { id: d, text: "groundingMetadata containing groundingChunks and groundingSupport" }
+answer: [d]
+explanation:
+  correct: "Successful Grounding with Agent Search calls return groundingMetadata, which pairs retrieved groundingChunks with response segments in groundingSupport for auditability."
+  wrong:
+    a: "That field reports why an input prompt was blocked by safety rules, not source citations."
+    b: "renderedContent provides HTML and CSS chips required for Google Search grounding, not Agent Search document chunks."
+    c: "That parameter caps generated token count and does not return source references."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-vertex-ai-search
+    title: "Grounding with Agent Search"
+    checked: 2026-12-06
+    expect: ["responses include grounding metadata"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0037
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Shoppers on an e-commerce site get frustrated when the 24/7 support chatbot asks them to repeat what items were in their cart and what promotions they tried to apply during checkout."
+question: "How does Gemini for customer experience solve this disconnected handoff?"
+options:
+  - { id: a, text: "By forcing shoppers to email PDF screenshots of their cart to contact center supervisors" }
+  - { id: b, text: "By connecting support agents built in Customer Experience Agent Studio directly with the Shopping agent so historical shopping context is retained" }
+  - { id: c, text: "By replacing the support bot with Grounding with Google Search on public web pages" }
+  - { id: d, text: "By disabling conversational support and reverting strictly to static FAQ pages" }
+answer: [b]
+explanation:
+  correct: "Support agents created with Customer Experience Agent Studio's drag-and-drop canvas connect directly with the Shopping agent so service interactions preserve historical shopping context."
+  wrong:
+    a: "Emailing screenshots creates manual friction instead of sharing structured session context."
+    c: "Public web search does not know an individual customer's private cart or checkout history."
+    d: "Static FAQ pages cannot inspect active customer shopping history or resolve personalized issues."
+sources:
+  - url: https://cloud.google.com/gemini/customer-experience
+    title: "Gemini for customer experience"
+    checked: 2026-12-06
+    expect: ["Customer Experience Agent Studio"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

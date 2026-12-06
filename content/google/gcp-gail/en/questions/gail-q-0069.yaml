@@ -1,0 +1,31 @@
+id: gail-q-0069
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Before deploying a customer order agent, an engineering lead wants to test both its final responses and its intermediate tool calls, including how it handles mocked HTTP 503 API failures."
+question: "Which practice in Gemini Enterprise Agent Platform covers this pre-deployment check?"
+options:
+  - { id: a, text: "Enabling candidateCount to return four output variations in production" }
+  - { id: b, text: "Defining eval cases and running agent evaluation with environment simulation on traces" }
+  - { id: c, text: "Switching from SFT to preference tuning on customer support chat logs" }
+  - { id: d, text: "Raising topK to include less probable vocabulary tokens during tool calls" }
+answer: [b]
+explanation:
+  correct: "Defining eval cases and running agent evaluation captures full execution traces, including tool calls, and uses environment simulation to verify resilience against mocked HTTP 503 errors before launch."
+  wrong:
+    a: "Returning multiple text candidates does not simulate API outages or inspect intermediate tool call traces."
+    c: "Preference tuning adjusts conversational tone; it does not test API fault resilience."
+    d: "Increasing sampling randomness harms tool call reliability rather than testing failure handling."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
+    title: "Agent evaluation"
+    checked: 2026-12-06
+    expect: ["Define eval cases"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

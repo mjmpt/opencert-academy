@@ -1,0 +1,30 @@
+id: gail-q-0060
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A warehouse prompt analyzing shelf photos stored in Cloud Storage (gs://) produces incorrect item counts and intermittent access failures."
+question: "Select the TWO troubleshooting steps recommended for multimodal prompts in Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Place the final count before any reasoning steps in few-shot examples" }
+  - { id: b, text: "Ask the model to describe the image first and then explain why, separating perception from reasoning" }
+  - { id: c, text: "Enable Grounding with Google Search alongside all Cloud Storage media inputs" }
+  - { id: d, text: "Grant roles/storage.objectViewer for gs:// access and lower temperature toward 0 if hallucinations occur" }
+answer: [b, d]
+explanation:
+  correct: "Diagnostic prompting separates image misreads from faulty logic by checking description before reasoning, while Cloud Storage media inputs require roles/storage.objectViewer and lower temperature reduces visual hallucinations."
+  wrong:
+    a: "Putting answers before reasoning is an anti-pattern that reduces reasoning accuracy."
+    c: "Grounding with Google Search must be disabled when processing Cloud Storage media inputs."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+    title: "Design multimodal prompts"
+    checked: 2026-12-06
+    expect: ["Troubleshoot a multimodal prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0077
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A public-facing customer support agent occasionally recommends a competitor's product after prompt edits, even though standard harm filters stay quiet."
+question: "Which additional safety layer uses a fast secondary model to check outputs against custom brand-safety policies?"
+options:
+  - { id: a, text: "Gemini as a Filter" }
+  - { id: b, text: "Standard model lifecycle tracking" }
+  - { id: c, text: "Maximum output token truncation" }
+  - { id: d, text: "Curly-brace prompt templates" }
+answer: [a]
+explanation:
+  correct: "Gemini as a Filter invokes a fast secondary model such as Gemini Flash or Flash-Lite to evaluate responses against custom organizational policies for nuanced brand safety and alignment risks."
+  wrong:
+    b: "Model lifecycle timelines govern endpoint support duration, not brand-safety policy enforcement."
+    c: "Truncating token length cuts off text mid-sentence instead of evaluating policy alignment."
+    d: "Prompt templates substitute input variables for batch testing; they do not classify brand safety on responses."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+    title: "Safety (Responsible AI)"
+    checked: 2026-12-06
+    expect: ["Gemini as a Filter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

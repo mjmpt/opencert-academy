@@ -1,0 +1,31 @@
+id: gail-q-0047
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Security architects review a proposal to enable persistent cross-session memories in Agent Platform Memory Bank and warn about memory poisoning attacks where malicious inputs corrupt future user sessions."
+question: "Which set of defenses protects Memory Bank against memory poisoning and unauthorized access?"
+options:
+  - { id: a, text: "Store all memories in one shared global bucket with no user scoping or expiration" }
+  - { id: b, text: "Turn off Model Armor and allow unverified tool writes directly into long-term memory" }
+  - { id: c, text: "Move the workload to Google AI Studio's free tier with personal API keys" }
+  - { id: d, text: "Apply Model Armor inspection, red teaming, sandbox execution for critical actions, identity scoping, TTL expiration, CMEK, and VPC Service Controls" }
+answer: [d]
+explanation:
+  correct: "Guarding against memory poisoning requires identity-scoped retrieval, automatic TTL expiration, Model Armor inspection, red teaming, sandboxed critical actions, CMEK, regional residency, and VPC-SC."
+  wrong:
+    a: "Sharing memories across users without scoping or TTL amplifies poisoning and violates privacy."
+    b: "Disabling Model Armor removes prompt and content inspection needed to catch malicious memory payloads."
+    c: "Google AI Studio's free tier lacks enterprise Memory Bank governance, CMEK, and VPC Service Controls."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
+    title: "Agent Platform Memory Bank"
+    checked: 2026-12-06
+    expect: ["Memory poisoning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0018
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A digital marketing team is generating campaign videos in Agent Platform Media Studio and needs to reproduce the exact same video output during client revision cycles."
+question: "Which capability supports reproducible video generation on Gemini Enterprise Agent Platform?"
+options:
+  - { id: a, text: "Switching from Veo 3.1 to Embeddings for Text before rendering" }
+  - { id: b, text: "Setting top-P to 0.0 on Cloud Speech-to-Text requests" }
+  - { id: c, text: "Configuring generation_config.seed on video generation requests" }
+  - { id: d, text: "Using Agent Gateway to cache every frame in BigQuery" }
+answer: [c]
+explanation:
+  correct: "Agent Platform video generation APIs support generation_config.seed to produce reproducible video outputs alongside features such as text-to-video and first-and-last-frame transitions."
+  wrong:
+    a: "Embeddings generate vector arrays for search, not reproducible video clips."
+    b: "Cloud Speech-to-Text transcribes audio to text and does not control video generation reproducibility."
+    d: "Agent Gateway governs tool traffic and Model Armor policies rather than seeding video synthesis."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/overview
+    title: "Generate videos with Agent Platform"
+    checked: 2026-12-06
+    expect: ["reproducible video outputs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

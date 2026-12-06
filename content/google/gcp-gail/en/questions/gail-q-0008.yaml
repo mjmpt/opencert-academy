@@ -1,0 +1,31 @@
+id: gail-q-0008
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A European bank runs a supervised fine-tuning job for Gemini on the global endpoint, and its security auditor flags that Customer-Managed Encryption Keys (CMEK) and Data Residency Zones (DRZ) were not enforced."
+question: "What must the team change to enforce CMEK and data residency for supervised fine-tuning?"
+options:
+  - { id: a, text: "Run the supervised fine-tuning job on a supported us or eu multi-region endpoint instead of the global endpoint" }
+  - { id: b, text: "Increase the JSONL training file size above 1GB to trigger automatic encryption" }
+  - { id: c, text: "Enable controlled generation constraints during inference on the global tuned adapter" }
+  - { id: d, text: "Switch the dataset format from JSONL to unlabeled BigQuery views" }
+answer: [a]
+explanation:
+  correct: "Supervised fine-tuning jobs on Agent Platform run on us and eu multi-region endpoints, and the global region does not support CMEK or Data Residency Zones."
+  wrong:
+    b: "Supervised fine-tuning enforces a 1GB maximum for JSONL files, and file size does not enable CMEK or DRZ."
+    c: "Controlled generation affects output formatting and causes misalignment on tuned models rather than enabling encryption."
+    d: "Supervised fine-tuning requires labeled JSONL files, and format does not resolve global endpoint residency limits."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning
+    title: "About supervised fine-tuning for Gemini models"
+    checked: 2026-12-06
+    expect: ["us and eu multi-region endpoints"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

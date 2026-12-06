@@ -1,0 +1,31 @@
+id: gail-q-0034
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer passes both `googleSearch` and a custom `get_order_status` function calling declaration inside a single `generateContent` API request, and the Gemini API rejects the call."
+question: "Why did the Gemini API reject this request, and how should the team fix it?"
+options:
+  - { id: a, text: "Grounding with Google Search cannot be called from any API and works only in Consumer Gemini" }
+  - { id: b, text: "Grounding with Google Search requires disabling IAM permissions before calling functions" }
+  - { id: c, text: "The Gemini API prohibits mixing search tools with non-search tools in the same generateContent request, so function calling must run in a separate request or orchestration step" }
+  - { id: d, text: "The request exceeded the default limit of 10 daily Grounding Prompts" }
+answer: [c]
+explanation:
+  correct: "The Gemini API only permits multiple tools in one generateContent request when all tools are search tools; mixing googleSearch with function calling or RAG Engine requires separate orchestration steps."
+  wrong:
+    a: "Grounding with Google Search is available in the Gemini API; the issue is mixing tool types in one request."
+    b: "Permissions do not cause tool-mixing errors in the generateContent payload."
+    d: "The default daily limit for Grounding with Google Search is one million Grounding Prompts per day, not 10."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+    title: "Grounding with Google Search"
+    checked: 2026-12-06
+    expect: ["Grounding with Google Search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

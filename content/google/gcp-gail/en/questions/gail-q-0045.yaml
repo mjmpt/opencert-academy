@@ -1,0 +1,31 @@
+id: gail-q-0045
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During a security review of a claims agent, a compliance lead asks whether the Gemini model directly executes SQL or API code on company servers during function calling."
+question: "How does function calling execute external tools safely?"
+options:
+  - { id: a, text: "The model compiles and executes arbitrary Python scripts inside the user's browser" }
+  - { id: b, text: "The model bypasses IAM and writes directly to BigQuery over public HTTP" }
+  - { id: c, text: "The model returns structured data naming the function and arguments in OpenAPI schema format, and the application runtime executes the tool and returns a functionResponse" }
+  - { id: d, text: "The model disables tool schemas and guesses database results from pretraining weights" }
+answer: [c]
+explanation:
+  correct: "With function calling, the model selects a tool and outputs structured arguments based on OpenAPI schemas, while the application or agent runtime executes the call and sends back a functionResponse."
+  wrong:
+    a: "The model does not compile or execute code directly on client browsers or company databases."
+    b: "Outbound agent calls stay governed by application execution, IAM, and Agent Gateway rather than bypassing security."
+    d: "Function calling relies on explicit OpenAPI schema definitions to invoke external systems rather than guessing."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+    title: "Introduction to function calling"
+    checked: 2026-12-06
+    expect: ["OpenAPI schema format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

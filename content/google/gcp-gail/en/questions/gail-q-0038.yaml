@@ -1,0 +1,30 @@
+id: gail-q-0038
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A contact center director wants two improvements: automated natural-language analysis to learn why refunds spiked in one region, and live coaching plus training simulations for human representatives."
+question: "Select the TWO Gemini for customer experience offerings that deliver these capabilities."
+options:
+  - { id: a, text: "Customer Experience Insights, which analyzes conversations across operations in natural language to surface service trends" }
+  - { id: b, text: "Veo 3.1 Fast, which generates promotional product videos from text prompts" }
+  - { id: c, text: "Agent Assist, which gives human representatives real-time coaching and personalized training via AI Coach and AI Trainer" }
+  - { id: d, text: "Grounding with Google Image Search, which supplies public images for creative generation" }
+answer: [a, c]
+explanation:
+  correct: "Customer Experience Insights uncovers service trends from conversations for quality assurance, while Agent Assist supports live human agents with in-the-moment AI Coach guidance and AI Trainer simulations."
+  wrong:
+    b: "Veo 3.1 generates marketing video assets rather than analyzing contact center trends or coaching reps."
+    d: "Google Image Search supplies visual context for image generation rather than contact center coaching or QA analytics."
+sources:
+  - url: https://cloud.google.com/gemini/customer-experience
+    title: "Gemini for customer experience"
+    checked: 2026-12-06
+    expect: ["Customer Experience Insights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

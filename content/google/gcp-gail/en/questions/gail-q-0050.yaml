@@ -1,0 +1,30 @@
+id: gail-q-0050
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A delivery team wants to accelerate an agent rollout using prebuilt RAG templates while ensuring the model picks the right tools reliably under enterprise governance."
+question: "Select the TWO recommended practices when using Agent Garden and enterprise agent tools on Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Bind all 150 enterprise APIs into the active prompt simultaneously so the model never misses an option" }
+  - { id: b, text: "Start from ready-to-use samples in Agent Garden and deploy production workflows through Application Design Center templates for FinOps, compliance, and CI/CD" }
+  - { id: c, text: "Skip parameter descriptions and enums in OpenAPI schemas so the model infers argument types freely" }
+  - { id: d, text: "Keep the active tool set focused around 10 to 20 relevant functions and govern outbound tool calls through Agent Registry and Agent Gateway" }
+answer: [b, d]
+explanation:
+  correct: "Agent Garden provides ready-to-use RAG and support samples with Application Design Center enterprise templates, while keeping active tools focused and governing calls via Agent Registry and Agent Gateway preserves accuracy and security."
+  wrong:
+    a: "Supplying dozens of overlapping functions degrades tool selection accuracy; keep active tools focused around 10 to 20."
+    c: "Models rely on clear schema descriptions and strong parameter types like enums and integers to supply valid inputs."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
+    title: "Agent Garden"
+    checked: 2026-12-06
+    expect: ["Ready-to-use samples"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0075
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A marketing team generates campaign visuals using supported Gemini image models and wants external partners to verify that each image has an authentic AI origin history."
+question: "Which capability on Gemini Enterprise Agent Platform provides this verifiable media provenance?"
+options:
+  - { id: a, text: "Grounding with Google Maps" }
+  - { id: b, text: "Agent Platform Feature Store" }
+  - { id: c, text: "C2PA Content Credentials" }
+  - { id: d, text: "Stop sequences configuration" }
+answer: [c]
+explanation:
+  correct: "Supported image models automatically embed cryptographically signed C2PA Content Credentials, giving recipients a verifiable origin history confirming the media was AI-generated."
+  wrong:
+    a: "Google Maps grounding supplies location context for text answers, not cryptographic image provenance."
+    b: "Feature Store serves vector embeddings for text RAG rather than signing generated images."
+    d: "Stop sequences halt text generation on exact strings and play no role in image provenance."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+    title: "Safety (Responsible AI)"
+    checked: 2026-12-06
+    expect: ["C2PA Content Credentials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
