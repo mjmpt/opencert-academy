@@ -1,0 +1,15 @@
+id: jse-q-0019
+exam: jse
+lang: es
+scenario: "Un cuadro de búsqueda trata el valor 0 como «ausente», y el equipo quiere corregir la condición."
+question: "Seleccione los DOS valores que son falsy en una condición."
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "\"0\"" }
+  - { id: c, text: "[]" }
+  - { id: d, text: "\"\"" }
+explanation:
+  correct: "Los ocho valores falsy son false, 0, -0, 0n, \"\", null, undefined y NaN. El texto \"0\" y el array vacío [] son truthy."
+  wrong:
+    b: "Es una cadena no vacía, así que es truthy."
+    c: "Un array vacío es truthy; solo los ocho valores indicados son falsy."

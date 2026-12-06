@@ -1,0 +1,16 @@
+id: jse-q-0010
+exam: jse
+lang: es
+scenario: "Un ticket indica que una variable no existe «aunque se declara unas líneas más abajo»."
+question: "El código lee una variable let antes de la línea que la declara. ¿Qué ocurre?"
+options:
+  - { id: a, text: "Se lanza un ReferenceError, porque el nombre está en la zona muerta temporal" }
+  - { id: b, text: "Se imprime `undefined`, porque el nombre se eleva sin valor" }
+  - { id: c, text: "La declaración se ejecuta primero y se imprime el valor" }
+  - { id: d, text: "Un SyntaxError detiene el archivo antes de que se ejecute" }
+explanation:
+  correct: "Desde el inicio del bloque hasta que se ejecuta la línea de declaración, un nombre let o const está en la zona muerta temporal, y leerlo lanza un ReferenceError."
+  wrong:
+    b: "Eso es lo que hace var; un nombre let en la zona muerta lanza un error."
+    c: "La línea de declaración todavía no se ha ejecutado cuando ocurre la lectura."
+    d: "El código se analiza sin problemas; el error ocurre cuando se ejecuta la lectura."

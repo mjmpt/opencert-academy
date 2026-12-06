@@ -1,0 +1,15 @@
+id: jse-q-0016
+exam: jse
+lang: es
+scenario: "Tomás ordena una lista de tipos antes de escribir una función auxiliar de validación."
+question: "Seleccione los DOS valores que son tipos primitivos."
+options:
+  - { id: a, text: "array" }
+  - { id: b, text: "string" }
+  - { id: c, text: "object" }
+  - { id: d, text: "bigint" }
+explanation:
+  correct: "Los primitivos incluyen string, number, bigint, boolean, undefined, symbol y null. Los arrays y los objetos no son primitivos."
+  wrong:
+    a: "Un array es un objeto, no un primitivo."
+    c: "Un object no es un primitivo; los primitivos son los valores que no son objetos."

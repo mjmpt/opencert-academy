@@ -1,0 +1,16 @@
+id: jse-q-0013
+exam: jse
+lang: es
+scenario: "Una herramienta de soporte muestra el tipo de cada campo del formulario, y un campo muestra object aunque su valor sea null."
+question: "El operador typeof devuelve la cadena ____ para el valor null."
+options:
+  - { id: a, text: "object" }
+  - { id: b, text: "null" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "string" }
+explanation:
+  correct: "typeof null devuelve \"object\", una peculiaridad histórica bien conocida, aunque null es un primitivo."
+  wrong:
+    b: "typeof null es una peculiaridad famosa; no devuelve null."
+    c: "Ese es el resultado de un valor que nunca se asignó."
+    d: "null no es un texto, así que no devuelve string."

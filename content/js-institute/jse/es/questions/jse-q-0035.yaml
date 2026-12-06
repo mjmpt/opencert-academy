@@ -1,0 +1,16 @@
+id: jse-q-0035
+exam: jse
+lang: es
+scenario: "Tomás enruta el valor de un formulario de soporte a un buzón de equipo, y un valor que llega como texto cae en el buzón equivocado."
+question: "¿Con qué regla compara un `switch` su valor con una etiqueta case?"
+options:
+  - { id: a, text: "Igualdad débil, así que el texto `\"1\"` coincide con el número `1`" }
+  - { id: b, text: "Igualdad estricta, así que el texto `\"1\"` no coincide con el número `1`" }
+  - { id: c, text: "Una regla que depende del tipo del valor" }
+  - { id: d, text: "Igualdad de texto, así que solo las etiquetas de cadena pueden coincidir" }
+explanation:
+  correct: "Un switch compara con igualdad estricta, la misma regla que `===`, así que el texto `\"1\"` no coincide con una etiqueta `case 1`."
+  wrong:
+    a: "Dentro de un switch no se produce ninguna conversión de tipo."
+    c: "Todas las comparaciones dentro de un switch son estrictas."
+    d: "Una etiqueta numérica puede coincidir con un valor numérico."

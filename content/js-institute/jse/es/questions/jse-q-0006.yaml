@@ -1,0 +1,16 @@
+id: jse-q-0006
+exam: jse
+lang: es
+scenario: "Tomás comprueba qué imprime una línea de depuración antes de publicar el código."
+question: "¿Qué imprime `console.log(\"Total:\", 3 * 4)`?"
+options:
+  - { id: a, text: "`Total: 12`" }
+  - { id: b, text: "`Total:12`" }
+  - { id: c, text: "`Total: 34`" }
+  - { id: d, text: "`Total: undefined`" }
+explanation:
+  correct: "console.log imprime sus argumentos separados por espacios, y primero calcula la expresión 3 * 4, que da 12."
+  wrong:
+    b: "console.log separa sus argumentos con un espacio."
+    c: "La expresión `3 * 4` se calcula primero y da 12."
+    d: "Ambos argumentos tienen valor, así que nada se imprime como undefined."

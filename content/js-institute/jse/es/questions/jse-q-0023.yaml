@@ -1,0 +1,16 @@
+id: jse-q-0023
+exam: jse
+lang: es
+scenario: "Un mensaje mostró un número incorrecto porque un contador se usó dentro de una expresión más amplia."
+question: "El código ejecuta `let a = 5; const b = a++; console.log(a, b);`. ¿Qué imprime?"
+options:
+  - { id: a, text: "6 6" }
+  - { id: b, text: "5 5" }
+  - { id: c, text: "6 5" }
+  - { id: d, text: "5 6" }
+explanation:
+  correct: "La forma posfija a++ devuelve el valor anterior y después cambia la variable, así que b es 5 y a es 6. La forma prefija ++a devolvería 6."
+  wrong:
+    a: "Eso es lo que da ++a; la forma posfija devuelve el valor anterior."
+    b: "La variable cambia en cualquier caso, así que no se queda en 5."
+    d: "La forma posfija devuelve el valor anterior 5, y la variable termina en 6."

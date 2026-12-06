@@ -1,0 +1,16 @@
+id: jse-q-0025
+exam: jse
+lang: es
+scenario: "Tomás protege una lectura de propiedad con `user && user.name` para que un usuario ausente no haga fallar la página."
+question: "¿Por qué esa protección no lanza un error cuando user es undefined?"
+options:
+  - { id: a, text: "El motor convierte undefined primero en una cadena vacía" }
+  - { id: b, text: "El && se detiene en el lado izquierdo falsy y nunca evalúa el lado derecho" }
+  - { id: c, text: "undefined tiene una propiedad name vacía" }
+  - { id: d, text: "La protección solo funciona cuando user es null" }
+explanation:
+  correct: "El operador && usa evaluación de cortocircuito: cuando el lado izquierdo es falsy, lo devuelve y no evalúa el lado derecho, así que user.name nunca se lee."
+  wrong:
+    a: "Aquí no hay ninguna conversión; el lado derecho simplemente no se ejecuta."
+    c: "undefined no tiene ninguna propiedad."
+    d: "Funciona con cualquier lado izquierdo falsy, incluidos undefined, 0 y \"\"."

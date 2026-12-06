@@ -1,0 +1,16 @@
+id: jse-q-0056
+exam: jse
+lang: es
+scenario: "El auxiliar de la lista de asientos añade un elemento y quien lo llama lo ve, algo que sorprende al nuevo empleado."
+question: "El código ejecuta `function addSeat(list) { list.push(\"new\"); } const arr = [\"old\"]; addSeat(arr); console.log(arr);`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`[ 'old' ]`" }
+  - { id: b, text: "`[ 'new' ]`" }
+  - { id: c, text: "`[ 'old', 'new' ]`" }
+  - { id: d, text: "Un `TypeError`, porque `arr` es un `const`" }
+explanation:
+  correct: "El argumento contiene una referencia al mismo array, así que `push` cambia el array que también tiene quien llama, y se imprime `[ 'old', 'new' ]`."
+  wrong:
+    a: "El push cambia el array que se recibió, así que quien llama ve el elemento nuevo."
+    b: "El push añade al array que recibe; no lo reemplaza."
+    d: "`const` impide reasignar el nombre; no impide que el contenido cambie."

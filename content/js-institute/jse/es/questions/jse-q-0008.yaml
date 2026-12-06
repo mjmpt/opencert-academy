@@ -1,0 +1,16 @@
+id: jse-q-0008
+exam: jse
+lang: es
+scenario: "En una revisión de código, un compañero lee el contador de un bucle después de que termina el bucle y espera un error."
+question: "Un bucle for usa un contador con var: `for (var i = 0; i < 3; i++)` con un cuerpo vacío. ¿Qué imprime `console.log(i)` después del bucle?"
+options:
+  - { id: a, text: "`undefined`" }
+  - { id: b, text: "`3`" }
+  - { id: c, text: "`2`" }
+  - { id: d, text: "Un ReferenceError" }
+explanation:
+  correct: "var tiene ámbito de función, por lo que el contador sigue existiendo después del bucle y conserva el último valor, 3. Con let, el nombre no existiría fuera del bucle."
+  wrong:
+    a: "El nombre existe después del bucle, y el bucle dejó en él el valor 3."
+    c: "El contador realiza una comprobación más antes de que el bucle se detenga, por lo que termina en 3."
+    d: "El nombre declarado con var existe en toda la función, así que leerlo no lanza ningún error."

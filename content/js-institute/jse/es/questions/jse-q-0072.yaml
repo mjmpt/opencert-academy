@@ -1,0 +1,15 @@
+id: jse-q-0072
+exam: jse
+lang: es
+scenario: "Una revisión de código del cargador de asientos pregunta qué sabe el equipo sobre `try`, `catch` y `finally`."
+question: "Seleccione las DOS afirmaciones sobre `try`, `catch` y `finally` que son verdaderas."
+options:
+  - { id: a, text: "El bloque `finally` se ejecuta solo cuando el bloque `try` lanza un error" }
+  - { id: b, text: "Un bloque `catch` puede escribirse sin parámetro" }
+  - { id: c, text: "`finally` cancela un error que `catch` vuelve a lanzar" }
+  - { id: d, text: "`TypeError`, `ReferenceError` y `RangeError` llegan todos al mismo bloque `catch`" }
+explanation:
+  correct: "Un bloque `catch` puede escribirse sin parámetro, y cualquier error lanzado en el bloque `try` llega a ese mismo bloque."
+  wrong:
+    a: "Se ejecuta en ambos casos, y también cuando el bloque `try` hace un `return`."
+    c: "Un error vuelto a lanzar sigue llegando a quien llama."

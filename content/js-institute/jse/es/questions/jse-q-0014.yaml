@@ -1,0 +1,16 @@
+id: jse-q-0014
+exam: jse
+lang: es
+scenario: "Tomás lee una lista de carrito en una línea de depuración y no está seguro de qué devuelve una posición que no existe."
+question: "¿Qué imprime `console.log(cart[2])` cuando `cart` es `[\"pen\", \"notebook\"]`?"
+options:
+  - { id: a, text: "pen" }
+  - { id: b, text: "notebook" }
+  - { id: c, text: "Un error, porque el índice está fuera de rango" }
+  - { id: d, text: "undefined" }
+explanation:
+  correct: "Los índices de los arrays comienzan en 0, y la lista solo tiene dos elementos, así que el índice 2 no existe. Leer un índice inexistente da undefined, no un error."
+  wrong:
+    a: "Ese es el elemento del índice 0."
+    b: "Ese es el elemento del índice 1."
+    c: "Leer un índice inexistente da undefined en lugar de un error."

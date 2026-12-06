@@ -1,0 +1,16 @@
+id: jse-q-0048
+exam: jse
+lang: es
+scenario: "La línea de horario de apertura de la página de entradas muestra una de dos palabras."
+question: "El código ejecuta `const hour = 18; const status = hour >= 9 && hour < 17 ? \"Open\" : \"Closed\"; console.log(status);`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`Open`" }
+  - { id: b, text: "`undefined`" }
+  - { id: c, text: "`Closed`" }
+  - { id: d, text: "`true`" }
+explanation:
+  correct: "A las 18 la condición `hour < 17` es falsa, así que toda la condición es falsa y se usa el segundo valor, `Closed`."
+  wrong:
+    a: "La condición es falsa a las 18, así que se usa el segundo valor."
+    b: "El operador condicional siempre da uno de sus dos valores."
+    d: "La condición solo se evalúa; el valor impreso es una de las dos opciones."

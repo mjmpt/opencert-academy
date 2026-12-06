@@ -1,0 +1,15 @@
+id: jse-q-0066
+exam: jse
+lang: es
+scenario: "El equipo enumera líneas de código que pueden lanzar errores, y dos de ellas lanzan un `RangeError`."
+question: "Seleccione las DOS líneas que lanzan un `RangeError`."
+options:
+  - { id: a, text: "`new Array(-1)`" }
+  - { id: b, text: "`console.log(missingName)`" }
+  - { id: c, text: "`(2).toFixed(101)`" }
+  - { id: d, text: "`null.id`" }
+explanation:
+  correct: "Un `RangeError` significa un valor fuera de su rango permitido, y ambas líneas piden una longitud o una precisión que no está permitida."
+  wrong:
+    b: "Un nombre que no existe lanza un `ReferenceError`."
+    d: "Leer una propiedad de null lanza un `TypeError`."

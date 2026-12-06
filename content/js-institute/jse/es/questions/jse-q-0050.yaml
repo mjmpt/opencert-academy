@@ -1,0 +1,15 @@
+id: jse-q-0050
+exam: jse
+lang: es
+scenario: "El texto del ticket confunde los nombres de una declaración de función con los valores que se pasan en la llamada."
+question: "Seleccione las DOS afirmaciones sobre parámetros y argumentos que son verdaderas."
+options:
+  - { id: a, text: "Los parámetros son los valores que se pasan en la llamada" }
+  - { id: b, text: "Cada argumento se asocia con el parámetro que ocupa la misma posición" }
+  - { id: c, text: "Un argumento sin parámetro que lo reciba produce un error" }
+  - { id: d, text: "Un argumento que falta llega como `undefined`" }
+explanation:
+  correct: "Los parámetros son los nombres de la declaración, cada argumento se asocia por posición, y un argumento que falta llega como `undefined`."
+  wrong:
+    a: "Los valores que se pasan son los argumentos; los nombres de la declaración son los parámetros."
+    c: "Los argumentos sobrantes se ignoran."

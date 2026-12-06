@@ -1,0 +1,16 @@
+id: jse-q-0031
+exam: jse
+lang: es
+scenario: "Un recuento de asientos resultó ser el texto 11 en lugar del número 2."
+question: "El código ejecuta `const answer = prompt(\"How many seats?\", \"1\");` y el usuario pulsa Aceptar. ¿Qué devuelve `answer + 1`?"
+options:
+  - { id: a, text: "\"11\"" }
+  - { id: b, text: "2" }
+  - { id: c, text: "\"1+1\"" }
+  - { id: d, text: "NaN" }
+explanation:
+  correct: "El resultado de prompt es siempre una cadena, incluso cuando el usuario escribe dígitos, así que answer + 1 une el texto \"1\" y el número 1 en \"11\". Convierta primero con Number."
+  wrong:
+    b: "Ese es el resultado después de convertir primero el texto con Number."
+    c: "El operador más no construye texto a partir del propio código."
+    d: "Texto y número no dan NaN con el operador más; los une como texto."

@@ -1,0 +1,16 @@
+id: jse-q-0063
+exam: jse
+lang: es
+scenario: "La función auxiliar del factorial se llama a sí misma, y el ticket pregunta qué parte detiene las llamadas."
+question: "La parte de una función recursiva que devuelve un valor sin volver a llamar a la función es el caso ____."
+options:
+  - { id: a, text: "stop" }
+  - { id: b, text: "base" }
+  - { id: c, text: "start" }
+  - { id: d, text: "exit" }
+explanation:
+  correct: "Una función recursiva necesita un caso base, que devuelve un valor sin volver a llamar a la función, así que las llamadas se detienen."
+  wrong:
+    a: "Esa palabra no se usa para esta parte de una función recursiva."
+    c: "La llamada que inicia la cadena es la primera llamada, no una parte con nombre."
+    d: "Ese no es el término que usa la documentación."

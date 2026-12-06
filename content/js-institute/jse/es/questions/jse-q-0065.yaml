@@ -1,0 +1,16 @@
+id: jse-q-0065
+exam: jse
+lang: es
+scenario: "Un archivo tiene una llave de cierre que falta, y un compañero envuelve todo el archivo en `try` y `catch` para gestionarlo."
+question: "¿Qué ocurre cuando un archivo con un `SyntaxError` se envuelve en `try` y `catch`?"
+options:
+  - { id: a, text: "El bloque `catch` se ejecuta y el resto del archivo se ejecuta" }
+  - { id: b, text: "Las líneas anteriores al error se ejecutan, y luego se lanza el error" }
+  - { id: c, text: "El error se notifica como un `TypeError`" }
+  - { id: d, text: "Se lanza un `SyntaxError` antes de que se ejecute código alguno, y ningún bloque `catch` puede gestionarlo" }
+explanation:
+  correct: "El motor analiza el archivo completo antes de ejecutar cualquiera de sus partes, así que un error de sintaxis detiene el archivo y un bloque `try` no puede capturarlo."
+  wrong:
+    a: "El motor analiza el archivo completo antes de ejecutar cualquiera de sus partes."
+    b: "No se ejecuta nada, porque el archivo completo se analiza primero."
+    c: "Un error de sintaxis tiene su propio tipo, y un bloque `try` no lo cambia."

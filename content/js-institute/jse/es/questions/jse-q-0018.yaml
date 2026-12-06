@@ -1,0 +1,16 @@
+id: jse-q-0018
+exam: jse
+lang: es
+scenario: "La wiki del equipo indica que cada llamada a parseInt debe incluir el segundo argumento."
+question: "El segundo argumento de parseInt, que establece la base numérica, se llama ____."
+options:
+  - { id: a, text: "format" }
+  - { id: b, text: "offset" }
+  - { id: c, text: "radix" }
+  - { id: d, text: "index" }
+explanation:
+  correct: "El segundo argumento de parseInt es el radix, la base numérica. MDN recomienda pasarlo siempre, normalmente 10, para que la intención quede clara."
+  wrong:
+    a: "parseInt no tiene ningún argumento con ese nombre."
+    b: "Un offset no es lo que establece el segundo argumento; establece la base."
+    d: "Un index señala una posición dentro de un texto, no una base numérica."

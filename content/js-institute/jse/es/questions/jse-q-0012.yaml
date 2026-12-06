@@ -1,0 +1,16 @@
+id: jse-q-0012
+exam: jse
+lang: es
+scenario: "Tomás enumera los tipos de datos del sitio de reservas para un nuevo empleado."
+question: "¿Qué valor NO es un tipo primitivo en JavaScript?"
+options:
+  - { id: a, text: "string" }
+  - { id: b, text: "bigint" }
+  - { id: c, text: "array" }
+  - { id: d, text: "null" }
+explanation:
+  correct: "Los tipos primitivos incluyen string, number, bigint, boolean, undefined, symbol y null. Un array es un objeto, no un primitivo."
+  wrong:
+    a: "Ese es un tipo primitivo para texto."
+    b: "Ese es un tipo primitivo para enteros grandes."
+    d: "Ese es un primitivo que significa «vacío a propósito»."

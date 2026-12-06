@@ -1,0 +1,16 @@
+id: jse-q-0022
+exam: jse
+lang: es
+scenario: "Tomás actualiza un contador de visitas con una asignación compuesta."
+question: "El código ejecuta `let x = 10; x += 5;`. ¿Qué valor contiene x después de las dos líneas?"
+options:
+  - { id: a, text: "5" }
+  - { id: b, text: "15" }
+  - { id: c, text: "10" }
+  - { id: d, text: "105" }
+explanation:
+  correct: "El operador += suma el lado derecho a la variable y guarda el resultado, así que x pasa a ser 15."
+  wrong:
+    a: "Ese es solo el lado derecho; la asignación compuesta lo suma a x."
+    c: "La línea con += cambia x, así que el valor anterior se pierde."
+    d: "Eso ocurriría si los valores se unieran como texto; aquí += suma números."

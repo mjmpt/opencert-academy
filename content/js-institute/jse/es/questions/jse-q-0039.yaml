@@ -1,0 +1,16 @@
+id: jse-q-0039
+exam: jse
+lang: es
+scenario: "El aviso de asiento debe preguntar al menos una vez, incluso cuando la primera respuesta ya es válida."
+question: "¿En qué se diferencia un bucle `do...while` de un bucle `while`?"
+options:
+  - { id: a, text: "Comprueba la condición antes del bloque" }
+  - { id: b, text: "Ejecuta primero el bloque y comprueba la condición después" }
+  - { id: c, text: "Solo puede ejecutarse una vez" }
+  - { id: d, text: "No necesita condición" }
+explanation:
+  correct: "Un bucle `do...while` ejecuta primero su bloque y prueba la condición después, así que el bloque siempre se ejecuta al menos una vez."
+  wrong:
+    a: "Eso es lo que hace el bucle `while`."
+    c: "Se vuelve a ejecutar mientras la condición sea verdadera."
+    d: "Termina con una condición y un punto y coma."

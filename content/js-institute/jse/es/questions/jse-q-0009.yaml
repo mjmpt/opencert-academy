@@ -1,0 +1,16 @@
+id: jse-q-0009
+exam: jse
+lang: es
+scenario: "Tomás sigue la regla del equipo para el código nuevo: elegir la palabra clave que se ajuste a la tarea."
+question: "La palabra clave con ámbito de bloque para una variable cuyo valor cambiará es ____."
+options:
+  - { id: a, text: "const" }
+  - { id: b, text: "var" }
+  - { id: c, text: "static" }
+  - { id: d, text: "let" }
+explanation:
+  correct: "let declara una variable con ámbito de bloque que se puede reasignar. const también tiene ámbito de bloque, pero no puede cambiar, y var no tiene ámbito de bloque."
+  wrong:
+    a: "Una const no puede reasignarse, por lo que no sirve para valores que cambian."
+    b: "var puede cambiar, pero tiene ámbito de función, no de bloque."
+    c: "Esa no es una palabra clave de JavaScript para declarar variables."

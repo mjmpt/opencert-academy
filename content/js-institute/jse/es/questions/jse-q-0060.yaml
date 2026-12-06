@@ -1,0 +1,16 @@
+id: jse-q-0060
+exam: jse
+lang: es
+scenario: "La página falla con un `TypeError` en la línea `names.forEach(report())`, donde `report` es una función auxiliar."
+question: "¿Cuál es el error en esa línea?"
+options:
+  - { id: a, text: "La función de callback debe ser una función flecha" }
+  - { id: b, text: "El array debe copiarse antes de pasarlo" }
+  - { id: c, text: "Los paréntesis llamaron a `report` de inmediato, así que `forEach` recibió `undefined`" }
+  - { id: d, text: "`forEach` necesita un segundo argumento" }
+explanation:
+  correct: "Escribir `report()` ejecuta la función de inmediato y da `undefined`, así que `forEach` no recibe ninguna función y lanza un `TypeError`."
+  wrong:
+    a: "Cualquier función sirve como callback, en cualquier forma."
+    b: "`forEach` lee el array que recibe; no necesita una copia."
+    d: "Su segundo argumento es opcional."

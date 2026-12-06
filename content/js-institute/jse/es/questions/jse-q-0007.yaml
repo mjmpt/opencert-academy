@@ -1,0 +1,16 @@
+id: jse-q-0007
+exam: jse
+lang: es
+scenario: "Un revisor pregunta a Tomás qué ocurre si un compañero intenta cambiar un valor almacenado en una const."
+question: "¿Qué ocurre cuando el código asigna un nuevo valor a una const?"
+options:
+  - { id: a, text: "El nuevo valor se almacena y se imprime una advertencia" }
+  - { id: b, text: "La declaración se ignora y el valor anterior se mantiene" }
+  - { id: c, text: "Se lanza un TypeError en la asignación" }
+  - { id: d, text: "Un SyntaxError detiene el archivo antes de que se ejecute" }
+explanation:
+  correct: "Una const no puede reasignarse después de su primer valor, por lo que la asignación lanza un TypeError cuando se ejecuta."
+  wrong:
+    a: "No se almacena nada y no hay advertencia; se lanza un error."
+    b: "La línea sí se ejecuta, pero lanza un error en lugar de completarse."
+    d: "El código se analiza sin problemas; el error ocurre cuando se ejecuta la asignación."

@@ -1,0 +1,16 @@
+id: jse-q-0020
+exam: jse
+lang: es
+scenario: "Una página mostró un total de precio más impuesto como 1015 en lugar de 25."
+question: "El código ejecuta `const price = \"10\"; console.log(price + 15);`. ¿Qué imprime?"
+options:
+  - { id: a, text: "25" }
+  - { id: b, text: "NaN" }
+  - { id: c, text: "1015" }
+  - { id: d, text: "Un TypeError" }
+explanation:
+  correct: "El operador más une como texto cuando uno de los operandos es una cadena, así que \"10\" y 15 se convierten en el texto \"1015\". Convertir primero con Number(price) daría 25."
+  wrong:
+    a: "Ese es el resultado después de convertir primero el texto en número."
+    b: "El operador más no da NaN con tipos mixtos; los une como texto."
+    d: "El operador más no lanza ningún error con tipos mixtos."

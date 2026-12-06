@@ -1,0 +1,15 @@
+id: jse-q-0011
+exam: jse
+lang: es
+scenario: "Una revisión de código señala todos los usos de var en un archivo nuevo."
+question: "Seleccione las DOS afirmaciones sobre var que son verdaderas."
+options:
+  - { id: a, text: "Una var declarada dentro de un bloque if es visible después del bloque" }
+  - { id: b, text: "Declarar dos veces el mismo nombre var en un mismo ámbito lanza un SyntaxError" }
+  - { id: c, text: "Una var leída antes de su línea de declaración contiene `undefined`" }
+  - { id: d, text: "var tiene ámbito de bloque, como let y const" }
+explanation:
+  correct: "var tiene ámbito de función, así que una var dentro de un bloque sigue existiendo después de él, y la elevación le da el valor undefined antes de que se ejecute su línea de declaración."
+  wrong:
+    b: "var permite la redeclaración en el mismo ámbito."
+    d: "var tiene ámbito de función y no tiene en cuenta los bloques."

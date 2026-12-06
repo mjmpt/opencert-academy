@@ -1,0 +1,16 @@
+id: jse-q-0059
+exam: jse
+lang: es
+scenario: "Tomás convierte un método del carrito en una función flecha, y `this.items` dentro de ella ya no es el carrito."
+question: "El código ejecuta `const cart = { items: 2, plain: function () { return \"plain: \" + this.items; }, arrow: () => \"arrow: \" + this.items }; console.log(cart.plain()); console.log(cart.arrow());`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`plain: 2` y `arrow: 2`" }
+  - { id: b, text: "`plain: 2` y `arrow: undefined`" }
+  - { id: c, text: "Las dos llamadas lanzan un `TypeError`" }
+  - { id: d, text: "`plain: undefined` y `arrow: 2`" }
+explanation:
+  correct: "Un método escrito con `function` toma `this` del objeto que lo llama, mientras que una flecha toma `this` del ámbito que la rodea, donde no hay `items`."
+  wrong:
+    a: "Una flecha toma su `this` del ámbito que la rodea, así que no ve el objeto."
+    c: "Leer una propiedad que no existe da undefined, no un error."
+    d: "El método toma su `this` del objeto que lo llama."

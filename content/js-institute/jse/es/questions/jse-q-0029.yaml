@@ -1,0 +1,16 @@
+id: jse-q-0029
+exam: jse
+lang: es
+scenario: "Tomás guarda en una variable el resultado de un alert para comprobar qué devuelve."
+question: "¿Qué devuelve `alert(\"Booking saved\")`?"
+options:
+  - { id: a, text: "true" }
+  - { id: b, text: "El texto del mensaje" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "null" }
+explanation:
+  correct: "El cuadro de diálogo alert muestra un mensaje con un botón Aceptar y devuelve undefined, porque el usuario solo puede cerrarlo."
+  wrong:
+    a: "Eso corresponde a confirm, que tiene un botón Aceptar."
+    b: "El mensaje se muestra, no se devuelve."
+    d: "Eso es lo que devuelve prompt al pulsar Cancelar, no lo que devuelve alert."

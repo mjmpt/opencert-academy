@@ -1,0 +1,16 @@
+id: jse-q-0046
+exam: jse
+lang: es
+scenario: "La comprobación de entrada gratuita da siempre el mismo resultado, y la consola no muestra ningún error."
+question: "El código ejecuta `let price = 20; if (price = 0) { console.log(\"free\"); } else { console.log(\"paid\"); }`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`free`" }
+  - { id: b, text: "Se lanza un `SyntaxError`" }
+  - { id: c, text: "Se lanza un `TypeError`" }
+  - { id: d, text: "`paid`" }
+explanation:
+  correct: "El signo `=` simple es una asignación, así que `price` pasa a valer 0, y 0 se evalúa como falso, así que se ejecuta el bloque `else`. Una comparación necesitaría `===`."
+  wrong:
+    a: "La asignación da 0, que se evalúa como falso, así que se ejecuta el bloque `else`."
+    b: "La línea es código válido, así que la asignación simplemente se ejecuta."
+    c: "Se puede asignar un número a una variable, así que no ocurre ningún error."

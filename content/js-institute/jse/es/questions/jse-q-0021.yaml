@@ -1,0 +1,16 @@
+id: jse-q-0021
+exam: jse
+lang: es
+scenario: "Tomás escribe una comprobación de números pares en el plan de asientos."
+question: "El operador que devuelve el resto de una división es ____."
+options:
+  - { id: a, text: "%" }
+  - { id: b, text: "/" }
+  - { id: c, text: "**" }
+  - { id: d, text: "^" }
+explanation:
+  correct: "El operador % devuelve lo que sobra después de la división, y es la forma habitual de comprobar si un número es par o impar."
+  wrong:
+    b: "Ese operador divide y da un resultado decimal."
+    c: "Ese operador eleva un número a una potencia."
+    d: "En JavaScript, ^ es el operador XOR a nivel de bits, no el resto."

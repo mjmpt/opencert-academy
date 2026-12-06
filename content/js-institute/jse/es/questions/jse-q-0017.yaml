@@ -1,0 +1,16 @@
+id: jse-q-0017
+exam: jse
+lang: es
+scenario: "Un campo de formulario contiene el texto «12px», y el código debe convertirlo en un número."
+question: "¿Qué imprime `console.log(Number(\"12px\"))`?"
+options:
+  - { id: a, text: "NaN" }
+  - { id: b, text: "12" }
+  - { id: c, text: "0" }
+  - { id: d, text: "\"12px\"" }
+explanation:
+  correct: "Number convierte todo el texto y da NaN cuando alguna parte no puede leerse como número. El texto \"12px\" tiene letras al final, así que el resultado es NaN."
+  wrong:
+    b: "Ese es el resultado de parseInt, que lee el número inicial y se detiene en la p."
+    c: "Ese es el resultado de Number para una cadena vacía, no para un texto con letras."
+    d: "Number no devuelve el texto sin cambios; intenta convertirlo."

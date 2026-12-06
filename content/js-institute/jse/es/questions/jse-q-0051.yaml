@@ -1,0 +1,16 @@
+id: jse-q-0051
+exam: jse
+lang: es
+scenario: "El auxiliar del recibo mostró el precio en la página, pero quien lo llamó no mostró nada."
+question: "El código ejecuta `function printDouble(n) { console.log(n * 2); } const a = printDouble(4); console.log(a);`. ¿Qué imprime el segundo `console.log`?"
+options:
+  - { id: a, text: "`undefined`" }
+  - { id: b, text: "8" }
+  - { id: c, text: "`null`" }
+  - { id: d, text: "`NaN`" }
+explanation:
+  correct: "Una función sin `return` da `undefined`, así que `a` contiene `undefined` y el segundo log imprime `undefined`."
+  wrong:
+    b: "La función imprimió 8, pero la llamada en sí no da ningún valor."
+    c: "Una función sin `return` da undefined, no null."
+    d: "Todas las líneas de la función se ejecutaron sin error, así que no aparece ningún NaN."
