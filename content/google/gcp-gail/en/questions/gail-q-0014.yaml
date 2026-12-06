@@ -1,0 +1,31 @@
+id: gail-q-0014
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security architects reject a proposal to deploy five internal ERP agents using one shared service account because audit logs cannot distinguish which agent invoked sensitive tools."
+question: "Which governance pattern on Gemini Enterprise Agent Platform resolves this issue?"
+options:
+  - { id: a, text: "Move all five agents into a single unauthenticated public endpoint outside IAM" }
+  - { id: b, text: "Disable Cloud Observability traces so sensitive tool calls are not written to logs" }
+  - { id: c, text: "Register agents in Agent Registry, assign each a unique Agent Identity in IAM, and route outbound calls through Agent Gateway" }
+  - { id: d, text: "Replace all five custom agents with static PDF files stored in Cloud Storage" }
+answer: [c]
+explanation:
+  correct: "Agent Platform assigns each deployed agent a unique SPIFFE-formatted Agent Identity in IAM, catalogs agents and tools in Agent Registry, and routes calls through Agent Gateway for policy and Model Armor inspection."
+  wrong:
+    a: "Removing authentication violates enterprise security and still prevents per-agent accountability."
+    b: "Hiding logs removes visibility rather than establishing per-agent identity and policy enforcement."
+    d: "Static files cannot execute multi-step ERP workflows or API tool calls."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+    title: "Gemini Enterprise Agent Platform"
+    checked: 2026-12-06
+    expect: ["Agent Gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

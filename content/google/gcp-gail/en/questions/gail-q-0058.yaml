@@ -1,0 +1,31 @@
+id: gail-q-0058
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A single prompt that extracts issues from customer transcripts, classifies them into JSON categories, and writes action items is dropping categories."
+question: "How should the team redesign this dependent multi-step workflow?"
+options:
+  - { id: a, text: "Combine all rules into a longer single paragraph without delimiters" }
+  - { id: b, text: "Replace all instructions with twenty unlabelled examples" }
+  - { id: c, text: "Split the workflow into sequential chain prompts where each step feeds the next prompt" }
+  - { id: d, text: "Set candidateCount to 4 and pick one response at random" }
+answer: [c]
+explanation:
+  correct: "Chaining prompts breaks a dependent multi-stage workflow into smaller sequential prompts so each step focuses on one task and passes clean output to the next stage."
+  wrong:
+    a: "Longer unstructured prompts overload the model and worsen dropped steps."
+    b: "Adding many examples without explicit instructions causes overfitting and misses workflow stages."
+    d: "Generating multiple candidates for the same overloaded prompt does not fix sequential task errors."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts
+    title: "Break down complex tasks into simpler prompts"
+    checked: 2026-12-06
+    expect: ["Chain prompts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

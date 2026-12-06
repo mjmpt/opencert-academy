@@ -1,0 +1,30 @@
+id: gail-q-0019
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A media and enterprise services company is evaluating Google's specialized model families for complex legal analysis and original brand soundtrack production."
+question: "Select the TWO accurate statements about Google's first-party models on Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Gemini 4 Argon and Gemini 4 Carbon excel at deep work in complex legal, finance, and coding tasks with long-output generation up to 1 million tokens" }
+  - { id: b, text: "Gemini 3 Pro Image is limited to a single reference photo and cannot render legible text inside images" }
+  - { id: c, text: "Gemma 3 is a proprietary cloud-only API model that never exposes weights for local hosting" }
+  - { id: d, text: "Lyria 3 Pro generates full-length music tracks from text and image prompts" }
+answer: [a, d]
+explanation:
+  correct: "Gemini 4 Argon and Gemini 4 Carbon handle deep complex reasoning with configurable thinking and up to 1 million token outputs, while Lyria 3 Pro creates full-length music tracks from text and image prompts."
+  wrong:
+    b: "Gemini 3 Pro Image supports character consistency across up to 14 reference inputs and legible text rendering."
+    c: "Gemma is Google's open-weight family designed for flexible cloud or local deployment."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
+    title: "Google models"
+    checked: 2026-12-06
+    expect: ["deep work in complex"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

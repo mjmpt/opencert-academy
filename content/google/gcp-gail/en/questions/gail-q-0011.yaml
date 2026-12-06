@@ -1,0 +1,31 @@
+id: gail-q-0011
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Human resources wants employees to search internal policies across SharePoint, Jira, and Confluence within one month without waiting for custom software development."
+question: "Which layer of Google Cloud's generative AI landscape directly meets this need?"
+options:
+  - { id: a, text: "The application layer using Gemini Enterprise with prebuilt SaaS connectors and permissions-aware access" }
+  - { id: b, text: "The infrastructure layer by provisioning raw Cloud TPU slices on Compute Engine" }
+  - { id: c, text: "The agent framework layer by writing a custom multi-agent orchestrator in ADK from scratch" }
+  - { id: d, text: "The model layer by fine-tuning an open-weights model on HR policy documents" }
+answer: [a]
+explanation:
+  correct: "Gemini Enterprise sits at the application layer and provides immediate intranet search, an AI assistant, prebuilt SaaS connectors, SSO, and permissions-aware access without custom code."
+  wrong:
+    b: "Provisioning raw TPUs requires months of engineering and does not provide out-of-the-box SaaS search."
+    c: "Custom ADK code is unnecessary when an out-of-the-box application already offers SaaS search and SSO."
+    d: "Fine-tuning does not provide intranet connectors, permissions-aware search, or a ready-made user interface."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs
+    title: "What is Gemini Enterprise?"
+    checked: 2026-12-06
+    expect: ["intranet search, AI assistant"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

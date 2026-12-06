@@ -1,0 +1,31 @@
+id: gail-q-0057
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product team builds a multi-turn customer support assistant that must always respond as a polite billing specialist in concise Markdown tables."
+question: "Where should the team define this persistent persona and formatting rule?"
+options:
+  - { id: a, text: "Inside the stopSequences parameter" }
+  - { id: b, text: "Inside each user's live query text at runtime" }
+  - { id: c, text: "Inside a Cloud Storage bucket IAM policy" }
+  - { id: d, text: "Inside the systemInstruction parameter" }
+answer: [d]
+explanation:
+  correct: "System instructions are processed before user input and persist across conversation turns, making systemInstruction the right place to define a consistent persona or role, tone, and format."
+  wrong:
+    a: "Stop sequences halt text generation at exact strings; they do not define a persona or table format."
+    b: "Repeating directives inside user messages does not enforce persistent system-level boundaries across turns."
+    c: "IAM policies control resource permissions rather than conversational tone or output layout."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions
+    title: "Use system instructions"
+    checked: 2026-12-06
+    expect: ["persona or role"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

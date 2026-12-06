@@ -1,0 +1,31 @@
+id: gail-q-0040
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurance engineering team builds a claims-triage assistant using RAG Engine, but compliance reviewers require each generated response to be checked against the retrieved policy passages before end users see it."
+question: "Which mix-and-match RAG component API verifies generated output against retrieved facts?"
+options:
+  - { id: a, text: "Embeddings API dimensionality reduction" }
+  - { id: b, text: "Agents CLI Terraform scaffolding" }
+  - { id: c, text: "Agent Platform Memory Bank TTL expiration" }
+  - { id: d, text: "Check grounding API" }
+answer: [d]
+explanation:
+  correct: "The Check grounding API compares generated RAG output against retrieved source passages before returning answers to end users, complementing Document layout parser and Vector Search."
+  wrong:
+    a: "Dimensionality configures vector length during indexing rather than verifying generated claims after retrieval."
+    b: "Agents CLI automates deployment infrastructure rather than fact-checking generated answers."
+    c: "Memory Bank TTL manages user memory retention rather than verifying RAG answers against retrieved chunks."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+    title: "Ground responses using RAG"
+    checked: 2026-12-06
+    expect: ["Check grounding API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

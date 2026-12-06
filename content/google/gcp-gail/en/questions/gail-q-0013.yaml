@@ -1,0 +1,31 @@
+id: gail-q-0013
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A deep learning team notices poor utilization after moving a PyTorch model with frequent conditional branching, dynamic tensor shapes, and custom CPU-fallback operations onto a Cloud TPU slice."
+question: "Why does this workload fit GPUs better than Cloud TPUs?"
+options:
+  - { id: a, text: "Cloud TPUs lack on-chip high-bandwidth memory and cannot run matrix multiplications" }
+  - { id: b, text: "The XLA compiler optimizes static matrix graphs for the 128x128 systolic array, so dynamic shapes and custom ops in the main training loop reduce TPU efficiency" }
+  - { id: c, text: "Cloud TPUs only support inference workloads and cannot run multi-step training loops" }
+  - { id: d, text: "GPUs automatically convert PyTorch branching logic into Gemini Enterprise Agent Platform prompts" }
+answer: [b]
+explanation:
+  correct: "Because XLA compiles static graphs for the TPU's 128x128 systolic array matrix unit and pads misaligned dimensions, workloads with dynamic tensor shapes, frequent branching, or custom ops run more efficiently on GPUs."
+  wrong:
+    a: "Cloud TPUs include on-chip HBM and specialize in matrix multiplications via their 128x128 systolic array."
+    c: "Cloud TPUs are heavily used for multi-week and multi-month training runs when workloads match static matrix math."
+    d: "GPUs execute custom PyTorch and JAX operations natively rather than converting code into prompts."
+sources:
+  - url: https://docs.cloud.google.com/tpu/docs/intro-to-tpu
+    title: "Introduction to Cloud TPU"
+    checked: 2026-12-06
+    expect: ["128x128 systolic array"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

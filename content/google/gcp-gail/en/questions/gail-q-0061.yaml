@@ -1,0 +1,31 @@
+id: gail-q-0061
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A financial news briefing app needs Gemini to summarize central bank announcements and market events from the past 24 hours."
+question: "Which grounding option is built for public world knowledge and current web events?"
+options:
+  - { id: a, text: "Grounding with Agent Search" }
+  - { id: b, text: "Model Armor on Agent Gateway" }
+  - { id: c, text: "Grounding with Google Search" }
+  - { id: d, text: "Supervised fine-tuning on past news" }
+answer: [c]
+explanation:
+  correct: "Grounding with Google Search connects Gemini models to Google's web index for up-to-date public web information and world knowledge."
+  wrong:
+    a: "Agent Search grounds responses on private company websites and documents rather than open-web news."
+    b: "Model Armor screens prompts and responses for safety threats; it does not fetch current public news."
+    d: "Fine-tuning adapts style and format on static past data and cannot supply events from the last 24 hours."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+    title: "Grounding with Google Search"
+    checked: 2026-12-06
+    expect: ["world knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

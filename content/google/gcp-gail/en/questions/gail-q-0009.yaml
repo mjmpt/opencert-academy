@@ -1,0 +1,31 @@
+id: gail-q-0009
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A media company builds a book recommendation chatbot using text embeddings, but two unrelated books with similar short titles keep appearing next to each other in search results."
+question: "Which data quality adjustment best improves the semantic accuracy of the embeddings?"
+options:
+  - { id: a, text: "Reduce the vector dimensionality to a single number so titles match faster" }
+  - { id: b, text: "Strip all punctuation from the book titles before generating embeddings" }
+  - { id: c, text: "Improve data completeness by indexing book summaries and genres alongside titles" }
+  - { id: d, text: "Duplicate the book title field ten times inside each embedding request" }
+answer: [c]
+explanation:
+  correct: "Data completeness directly governs embedding quality; adding summaries and genres gives the embedding model enough context to separate items whose titles look similar."
+  wrong:
+    a: "Reducing dimensionality removes semantic nuance rather than adding missing context."
+    b: "Punctuation removal does not add plot or genre context to distinguish two similar titles."
+    d: "Repeating the same short title does not introduce new semantic meaning about the book content."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings
+    title: "Embeddings APIs overview"
+    checked: 2026-12-06
+    expect: ["capture the meaning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

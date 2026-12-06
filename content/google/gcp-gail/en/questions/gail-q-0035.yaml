@@ -1,0 +1,31 @@
+id: gail-q-0035
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile app team integrates Grounding with Google Search to answer live product availability questions, and the API returns `Google Search Suggestions` metadata in the response."
+question: "What must the production app do when `Google Search Suggestions` are returned and no exemption applies?"
+options:
+  - { id: a, text: "Delete the suggestion chips from the UI and replace them with internal ads" }
+  - { id: b, text: "Force users through a two-screen confirmation modal before opening Search results" }
+  - { id: c, text: "Rewrite the HTML and CSS to hide dark mode styling and shrink chip width" }
+  - { id: d, text: "Render the Search Suggestion chips using the provided HTML and CSS, matching response width and linking directly to the Search results page" }
+answer: [d]
+explanation:
+  correct: "When Google Search Suggestions are included in a grounded response, applications must display the provided renderedContent chips at matching width with light/dark mode support and direct navigation to Search results."
+  wrong:
+    a: "Stripping required Search Suggestions violates display requirements unless an exemption applies."
+    b: "Tapping a chip must take users directly to the Search results page without intermediate screens."
+    c: "Chips must render using the provided renderedContent HTML and CSS, match response width, and support light and dark modes."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+    title: "Grounding with Google Search"
+    checked: 2026-12-06
+    expect: ["Google Search Suggestions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

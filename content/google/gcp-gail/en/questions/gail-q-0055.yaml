@@ -1,0 +1,31 @@
+id: gail-q-0055
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Engineering receives notice that the Gemini model version powering its billing agent will reach its retirement date next quarter."
+question: "What should the team do to prevent a production outage?"
+options:
+  - { id: a, text: "Leave the existing model ID pinned in configuration because GA endpoints stay active indefinitely" }
+  - { id: b, text: "Raise maxOutputTokens on the retiring endpoint to extend its lifecycle window" }
+  - { id: c, text: "Update configurations to the recommended upgrade model ID and run regression tests in staging" }
+  - { id: d, text: "Switch the agent to BLOCK_NONE safety settings until a replacement model releases" }
+answer: [c]
+explanation:
+  correct: "Gemini Enterprise Agent Platform publishes retirement dates and recommended replacement model IDs, so teams should migrate configurations early and run regression tests across critical prompts before cutover."
+  wrong:
+    a: "GA endpoints have scheduled retirement dates and stop serving after those dates pass."
+    b: "Token limits control generation length and have no effect on model retirement timelines."
+    d: "Safety filter thresholds do not keep a retired model endpoint available."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+    title: "Model versions and lifecycle"
+    checked: 2026-12-06
+    expect: ["recommended upgrades"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

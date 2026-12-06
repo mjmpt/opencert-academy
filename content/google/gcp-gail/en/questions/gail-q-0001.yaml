@@ -1,0 +1,31 @@
+id: gail-q-0001
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bank steering committee is reviewing three AI proposals and disagrees on what counts as generative AI versus traditional analytics."
+question: "Which description accurately defines generative AI on Google Cloud?"
+options:
+  - { id: a, text: "A rule-based system that follows hand-coded logic trees to score credit risk" }
+  - { id: b, text: "A field of machine learning that uses models to generate novel outputs such as text, code, images, audio, or video" }
+  - { id: c, text: "A database indexing method that only assigns fixed numeric labels to existing records" }
+  - { id: d, text: "A hardware accelerator layer that replaces software APIs during model inference" }
+answer: [b]
+explanation:
+  correct: "Generative AI is a field of machine learning that builds and uses models to generate new content across text, code, images, audio, and video rather than only predicting labels from existing records."
+  wrong:
+    a: "Hand-coded rule systems do not learn patterns from data or create new content."
+    c: "Traditional predictive models assign labels or scores, whereas generative models produce new content."
+    d: "Hardware such as Cloud TPUs executes models, while generative AI is the ML field that creates content."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide
+    title: "Generative AI beginner's guide"
+    checked: 2026-12-06
+    expect: ["field of machine learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

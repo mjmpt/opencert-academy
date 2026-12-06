@@ -1,0 +1,31 @@
+id: gail-q-0067
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global company wants employees across HR, finance, and support to search across Google Workspace and third-party SaaS tools while automating multi-step ticket workflows."
+question: "Which prebuilt offering is designed for both enterprise-wide SaaS search and workflow agent automation?"
+options:
+  - { id: a, text: "Gemini Notebook for business" }
+  - { id: b, text: "Model Armor on Agent Gateway" }
+  - { id: c, text: "Gemini Enterprise" }
+  - { id: d, text: "Agent Platform Feature Store" }
+answer: [c]
+explanation:
+  correct: "Gemini Enterprise connects Google and third-party SaaS repositories for company-wide search and supports building and running AI agents that automate multi-step workflows."
+  wrong:
+    a: "Notebooks confine answers to manually curated sources rather than searching across enterprise SaaS apps or running workflow agents."
+    b: "Model Armor enforces security screening on traffic; it is not an enterprise search and workflow automation suite."
+    d: "Feature Store serves vector embeddings for custom RAG pipelines rather than offering prebuilt SaaS connectors and employee chat."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/use-cases/example-use-cases
+    title: "Example use cases"
+    checked: 2026-12-06
+    expect: ["building AI agents and automating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

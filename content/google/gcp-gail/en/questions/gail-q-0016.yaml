@@ -1,0 +1,31 @@
+id: gail-q-0016
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A field engineering group works in disconnected warehouses and needs a compact AI assistant that runs locally on rugged laptops without internet access."
+question: "Which Google model family is built for lightweight open-weight deployment on local laptops and edge devices?"
+options:
+  - { id: a, text: "Veo 3.1, because it streams cloud-rendered video to offline browsers" }
+  - { id: b, text: "Lyria 3, because it runs exclusively inside Agent Platform Media Studio" }
+  - { id: c, text: "Gemini 4 Carbon, because frontier reasoning models require multi-host cloud endpoints" }
+  - { id: d, text: "Gemma, because its open-weight models come in compact sizes runnable locally on laptops and mobile devices" }
+answer: [d]
+explanation:
+  correct: "Gemma offers lightweight open-weight models in compact variants such as E2B and E4B that teams can run locally on laptops, desktops, and mobile devices using tools like Ollama or llama.cpp."
+  wrong:
+    a: "Veo is a managed cloud video generation family rather than an offline local laptop text model."
+    b: "Lyria is a managed music generation family and does not run offline as an open-weight laptop assistant."
+    c: "Gemini models run as managed cloud APIs rather than downloadable local weights."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma
+    title: "Use Gemma open models"
+    checked: 2026-12-06
+    expect: ["Mobile devices and laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

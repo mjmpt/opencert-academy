@@ -1,0 +1,31 @@
+id: gail-q-0044
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare engineering team needs fine-grained control over every stage of its RAG pipeline, including specialized parsing for complex multi-column tables and custom vector indexing before final answer verification."
+question: "Which approach on Gemini Enterprise Agent Platform best fits this requirement?"
+options:
+  - { id: a, text: "Use Consumer Gemini with manual copy-and-paste prompts" }
+  - { id: b, text: "Restrict the project exclusively to Agent Search with default website crawling" }
+  - { id: c, text: "Disable grounding and increase temperature to 1.0 on a base model" }
+  - { id: d, text: "Assemble mix-and-match RAG component APIs such as Document layout parser, Vector Search, Grounding generation API, and Check grounding API" }
+answer: [d]
+explanation:
+  correct: "When teams need granular control over parsing, retrieval, and verification, Agent Platform lets them combine Document layout parser, Vector Search, Grounding generation API, and Check grounding API."
+  wrong:
+    a: "Consumer Gemini lacks enterprise RAG pipelines, VPC controls, and composable parsing APIs."
+    b: "Prebuilt Agent Search minimizes setup but offers less granular component control than composable RAG APIs."
+    c: "Raising temperature without RAG increases hallucinations instead of enforcing strict document parsing and verification."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+    title: "Ground responses using RAG"
+    checked: 2026-12-06
+    expect: ["Document layout parser"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

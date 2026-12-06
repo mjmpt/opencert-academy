@@ -1,0 +1,31 @@
+id: gail-q-0012
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ML research group needs to train an ultra-large embedding model for a recommendation system over several weeks using massive batch sizes dominated by dense matrix operations."
+question: "Which compute option on Google Cloud is specifically engineered for this workload?"
+options:
+  - { id: a, text: "Standard CPUs on Compute Engine, because small batch sizes maximize matrix throughput" }
+  - { id: b, text: "Local edge accelerators, because recommendation training requires zero network slicing" }
+  - { id: c, text: "Cloud Run serverless containers without accelerators, because matrix math scales linearly on host I/O" }
+  - { id: d, text: "Cloud TPUs, which are custom ASICs featuring on-chip high-bandwidth memory and connected slices" }
+answer: [d]
+explanation:
+  correct: "Cloud TPUs are Google's custom ASICs built for large matrix operations, providing on-chip HBM and scalable connected slices that excel at multi-week training and ultra-large embeddings."
+  wrong:
+    a: "CPUs fit small prototypes and I/O-bound tasks rather than multi-week large-batch matrix training."
+    b: "Multi-week massive embedding training requires connected cloud accelerator slices rather than local edge devices."
+    c: "Serverless CPU containers lack the high-bandwidth memory and systolic arrays needed for massive training."
+sources:
+  - url: https://docs.cloud.google.com/tpu/docs/intro-to-tpu
+    title: "Introduction to Cloud TPU"
+    checked: 2026-12-06
+    expect: ["on-chip high-bandwidth memory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

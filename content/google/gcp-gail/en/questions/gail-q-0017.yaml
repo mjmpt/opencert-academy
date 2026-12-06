@@ -1,0 +1,31 @@
+id: gail-q-0017
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team sends product label photos to Gemini to extract net weights and allergen lists, but the responses come back as unpredictable prose paragraphs with occasional invented fields."
+question: "Which two multimodal prompt adjustments best enforce accurate, deterministic structured extraction?"
+options:
+  - { id: a, text: "Specify JSON output format with step-by-step instructions and lower temperature toward 0 to reduce randomness" }
+  - { id: b, text: "Raise temperature above 1.0 and remove output format instructions so the model writes freely" }
+  - { id: c, text: "Send only the image without a text task instruction so the model infers the schema" }
+  - { id: d, text: "Grant storage.admin permissions instead of storage.objectViewer and omit few-shot examples" }
+answer: [a]
+explanation:
+  correct: "Google's multimodal prompting guidance recommends clear instructions, explicit JSON or Markdown output formats, step-by-step decomposition, and lowering temperature toward 0 to curb hallucinations."
+  wrong:
+    b: "Raising temperature increases randomness and hallucination risk, and omitting format rules produces prose."
+    c: "Multimodal prompts need clear, detailed instructions rather than relying on the model to guess requirements."
+    d: "The service agent only needs roles/storage.objectViewer for gs:// files, and few-shot examples improve formatting."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+    title: "Design multimodal prompts"
+    checked: 2026-12-06
+    expect: ["degree of randomness"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

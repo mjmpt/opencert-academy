@@ -1,0 +1,31 @@
+id: gail-q-0022
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a security audit of Model Garden, a compliance officer asks how Google Cloud handles HuggingFace Hub models that contain malware versus those flagged for potential remote code execution."
+question: "How does Model Garden security scanning treat unsafe versus suspicious third-party HuggingFace models?"
+options:
+  - { id: a, text: "Both unsafe and suspicious models are deployed automatically without warnings" }
+  - { id: b, text: "Both unsafe and suspicious models are permanently deleted from Google Cloud Storage" }
+  - { id: c, text: "Unsafe models run inside a free Google AI Studio sandbox while suspicious models are blocked" }
+  - { id: d, text: "Unsafe models are blocked from deployment, while suspicious or remote-code-execution-capable models are flagged for manual security review" }
+answer: [d]
+explanation:
+  correct: "Model Garden scans HuggingFace Hub models for malware, pickle files, Keras Lambda layers, and secrets, blocking unsafe models and flagging suspicious models for review before deployment."
+  wrong:
+    a: "Model Garden actively scans HuggingFace checkpoints and never silently ignores unsafe artifacts."
+    b: "Model Garden enforces deployment gates and flags rather than deleting external repositories."
+    c: "Google AI Studio does not serve as a quarantine sandbox for Model Garden checkpoints."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+    title: "Overview of Model Garden"
+    checked: 2026-12-06
+    expect: ["Model security scanning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

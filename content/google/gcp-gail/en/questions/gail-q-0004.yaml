@@ -1,0 +1,31 @@
+id: gail-q-0004
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logistics firm needs to extract structured JSON fields from 10,000 incoming PDF invoices per hour with low latency and the lowest possible per-request cost."
+question: "Which Google model tier on Gemini Enterprise Agent Platform best fits this high-volume workload?"
+options:
+  - { id: a, text: "Gemini 3.1 Flash-Lite, Google's most cost-efficient model for low-latency traffic" }
+  - { id: b, text: "Gemini 4 Argon, a frontier model designed for deep multi-step legal and scientific reasoning" }
+  - { id: c, text: "Lyria 3, a generative model built for creating full-length music tracks" }
+  - { id: d, text: "Veo 3.1, a video generation model managed through Media Studio" }
+answer: [a]
+explanation:
+  correct: "Gemini 3.1 Flash-Lite is built specifically for high-volume, latency-sensitive workloads, giving teams multimodal input handling at the lowest cost tier."
+  wrong:
+    b: "Frontier reasoning models add unnecessary cost and latency for high-volume extraction tasks."
+    c: "Lyria generates music and audio clips rather than extracting structured text from PDF invoices."
+    d: "Veo creates and edits video assets and does not process high-throughput invoice extraction."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
+    title: "Google models"
+    checked: 2026-12-06
+    expect: ["most cost-efficient model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

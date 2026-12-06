@@ -76,7 +76,7 @@ certs:
 
   # Google Cloud (foundational, associate, professional)
   - { id: g-cdl, vendor: Google Cloud, name: "Cloud Digital Leader", level: 1, domains: [cloud], exam: gcp-cdl, next: [g-ace], url: "https://cloud.google.com/learn/certification" }
-  - { id: g-genai, short: "Generative AI Leader", vendor: Google Cloud, name: "Generative AI Leader", level: 1, domains: [ai], next: [g-data], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-genai, short: "Generative AI Leader", vendor: Google Cloud, name: "Generative AI Leader", level: 1, domains: [ai], exam: gcp-gail, next: [g-data], url: "https://cloud.google.com/learn/certification" }
   - { id: g-ace, short: "Associate Cloud Engineer", vendor: Google Cloud, name: "Associate Cloud Engineer", level: 2, domains: [cloud], exam: gcp-ace, next: [g-arch, g-devops, g-sec, g-net], url: "https://cloud.google.com/learn/certification" }
   - { id: g-data, short: "Data Practitioner", vendor: Google Cloud, name: "Associate Data Practitioner", level: 2, domains: [ai], next: [g-de, g-mle], url: "https://cloud.google.com/learn/certification" }
   - { id: g-arch, short: "Cloud Architect", vendor: Google Cloud, name: "Professional Cloud Architect", level: 3, domains: [cloud], exam: gcp-pca, url: "https://cloud.google.com/learn/certification" }

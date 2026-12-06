@@ -1,0 +1,31 @@
+id: gail-q-0062
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail bank already retrieves internal policy chunks using RAG, but compliance officers want an automated verification pass to confirm every generated sentence matches the retrieved source text."
+question: "Which modular RAG capability performs this factual verification check before output reaches the user?"
+options:
+  - { id: a, text: "Check grounding API" }
+  - { id: b, text: "Document layout parser" }
+  - { id: c, text: "Google Search Suggestions" }
+  - { id: d, text: "Stop sequences" }
+answer: [a]
+explanation:
+  correct: "The Check grounding API evaluates a generated RAG response against the retrieved source passages to verify whether statements are supported before showing them to users."
+  wrong:
+    b: "The Document layout parser extracts structure from complex documents during ingestion rather than verifying generated claims."
+    c: "Search Suggestions render web query chips alongside Google Search grounded responses rather than verifying RAG claims."
+    d: "Stop sequences halt generation at exact text strings and do not compare answers against retrieved facts."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+    title: "Ground responses using RAG"
+    checked: 2026-12-06
+    expect: ["Check grounding API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

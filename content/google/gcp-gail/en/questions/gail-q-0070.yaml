@@ -1,0 +1,31 @@
+id: gail-q-0070
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CISO asks the AI platform team for a lifecycle security framework to guide controls from training data ingestion through runtime agent operations."
+question: "Which statement accurately describes Google's Secure AI Framework (SAIF)?"
+options:
+  - { id: a, text: "It organizes lifecycle AI defenses around six core elements without requiring strict chronological order" }
+  - { id: b, text: "It is a hardware encryption chip required before deploying models on Cloud Run" }
+  - { id: c, text: "It replaces IAM policies and Model Armor with a single static firewall rule" }
+  - { id: d, text: "It applies only after an AI model is retired from production" }
+answer: [a]
+explanation:
+  correct: "SAIF is Google's conceptual framework for building secure-by-default AI systems across the full lifecycle, organized into six core elements that teams can apply flexibly rather than strictly sequentially."
+  wrong:
+    b: "SAIF is a conceptual security framework, not a physical hardware component."
+    c: "SAIF guides layered controls across access, detection, and automation rather than replacing IAM or Model Armor."
+    d: "SAIF spans the entire AI lifecycle from design and data ingestion through runtime operations."
+sources:
+  - url: https://safety.google/safety/saif/
+    title: "Google's Secure AI Framework (SAIF)"
+    checked: 2026-12-06
+    expect: ["Six core elements of SAIF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

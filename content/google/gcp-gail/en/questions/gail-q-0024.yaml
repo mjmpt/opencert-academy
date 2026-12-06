@@ -1,0 +1,31 @@
+id: gail-q-0024
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail enterprise wants to evaluate Anthropic Claude and Mistral models alongside Gemini without rewriting its governance, evaluation, and deployment workflows for multiple cloud vendors."
+question: "How does Model Garden support this multi-model strategy?"
+options:
+  - { id: a, text: "By requiring teams to export Gemini weights and run them on third-party clouds" }
+  - { id: b, text: "By offering curated Partner models such as Claude, Grok, and Mistral as managed APIs alongside Google and open models with a consistent deployment pattern" }
+  - { id: c, text: "By automatically translating Claude API calls into Gemma local weights" }
+  - { id: d, text: "By limiting Model Garden exclusively to Google first-party models unless custom VMs are built" }
+answer: [b]
+explanation:
+  correct: "Model Garden supports an open approach by centralizing Google first-party models, curated Partner models (such as Claude, Grok, and Mistral), and open models under one consistent deployment pattern."
+  wrong:
+    a: "Gemini weights are proprietary first-party models managed on Google Cloud, not exported to other clouds."
+    c: "Model Garden serves curated partner models as managed APIs rather than converting them into Gemma weights."
+    d: "Model Garden includes Google, curated partner, and open models in a single unified library."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+    title: "Gemini Enterprise Agent Platform"
+    checked: 2026-12-06
+    expect: ["Partner models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

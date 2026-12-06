@@ -1,0 +1,30 @@
+id: gail-q-0026
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VP of Engineering is summarizing how Google Cloud supports high-performance AI infrastructure and governed data science collaboration for enterprise ML teams."
+question: "Select the TWO Google Cloud capabilities designed for AI-optimized compute architecture and managed enterprise notebooks."
+options:
+  - { id: a, text: "Consumer Gemini at gemini.google.com for distributed multi-week TPU slice training" }
+  - { id: b, text: "AI Hypercomputer, a supercomputer architecture using systems-level codesign across AI training, tuning, and serving" }
+  - { id: c, text: "Colab Enterprise, providing managed notebooks with built-in Google Cloud security and compliance" }
+  - { id: d, text: "Agent Gallery Marketplace filters for compiling custom C++ TensorFlow operations" }
+answer: [b, c]
+explanation:
+  correct: "AI Hypercomputer optimizes efficiency across training, tuning, and serving at the systems level, while Colab Enterprise gives ML engineers managed notebooks inside Google Cloud's security perimeter."
+  wrong:
+    a: "Consumer Gemini is an individual web chat app and does not run distributed TPU training jobs."
+    d: "Agent Gallery browses prebuilt business agents rather than compiling C++ TensorFlow ops."
+sources:
+  - url: https://docs.cloud.google.com/docs/ai-ml
+    title: "AI and ML"
+    checked: 2026-12-06
+    expect: ["AI Hypercomputer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

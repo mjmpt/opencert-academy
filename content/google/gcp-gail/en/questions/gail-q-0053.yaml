@@ -1,0 +1,30 @@
+id: gail-q-0053
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global insurer plans to deploy an automated claims assistant across multiple countries and specialized medical policy categories."
+question: "Select the TWO foundation model limitations the team must account for before rollout."
+options:
+  - { id: a, text: "Fairness benchmarks focus heavily on English, so quality can vary across other languages and dialects" }
+  - { id: b, text: "Foundation models automatically apply human-in-the-loop review whenever a case is unusual" }
+  - { id: c, text: "Rare edge cases and specialized domains can cause overconfidence or superficial answers" }
+  - { id: d, text: "Exceeding a model's maximum token limit automatically triggers stricter safety classifiers" }
+answer: [a, c]
+explanation:
+  correct: "Because published fairness evaluations skew toward English, non-English dialects need targeted testing, and rare edge cases or specialized fields require domain grounding and human oversight to avoid overconfident mistakes."
+  wrong:
+    b: "Human review requires an explicit escalation workflow; models do not add human oversight on their own."
+    d: "Exceeding token limits can prevent safety classifiers from applying as intended."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+    title: "Responsible AI"
+    checked: 2026-12-06
+    expect: ["Limited domain expertise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

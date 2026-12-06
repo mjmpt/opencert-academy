@@ -1,0 +1,31 @@
+id: gail-q-0005
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an architecture review, a product manager asks whether a customer-facing application with strict uptime commitments can rely on a Preview Gemini model without a fallback plan."
+question: "What lifecycle rule governs Preview and generally available (GA) models on Gemini Enterprise Agent Platform?"
+options:
+  - { id: a, text: "Preview models carry the same 12-month minimum availability guarantee as standard GA models" }
+  - { id: b, text: "Standard GA models can be retired with 24 hours of notice and no migration window" }
+  - { id: c, text: "Models with shorter availability periods provide at least 45 days to migrate after a retirement date is announced, whereas Preview models lack GA retirement guarantees" }
+  - { id: d, text: "All GA models stay online indefinitely without ever requiring version upgrades" }
+answer: [c]
+explanation:
+  correct: "Standard GA Gemini models remain available for at least 12 months, and shorter-availability GA models provide at least 45 days of migration notice, while Preview models have no GA guarantees."
+  wrong:
+    a: "Preview models are excluded from GA retirement guarantees and can change or retire without GA stability commitments."
+    b: "Standard GA models remain available for at least 12 months after release before retirement."
+    d: "GA models have defined retirement schedules, such as 12-month standard tracks, so teams must plan upgrades."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+    title: "Model versions and lifecycle"
+    checked: 2026-12-06
+    expect: ["45 days to migrate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

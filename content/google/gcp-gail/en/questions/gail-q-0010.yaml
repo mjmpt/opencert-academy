@@ -1,0 +1,30 @@
+id: gail-q-0010
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data engineering team plans to use Agent Platform Feature Store as the vector database for a high-scale RAG Engine application."
+question: "Select the TWO accurate requirements or behaviors when connecting Feature Store to RAG Engine."
+options:
+  - { id: a, text: "RAG Engine requires unstructured raw PDFs to be stored directly inside FeatureOnlineStore without chunking" }
+  - { id: b, text: "The source chunks and FLOAT64 embeddings are stored in a BigQuery table or view with non-null corpus_id, file_id, and chunk_id fields" }
+  - { id: c, text: "The integration replaces approximate nearest neighbor search with full manual SQL table scans on every prompt" }
+  - { id: d, text: "Developers link a FeatureView configured with DOT_PRODUCT_DISTANCE for approximate nearest neighbors and register it through the CreateRagCorpus API" }
+answer: [b, d]
+explanation:
+  correct: "Feature Store RAG schemas read chunks and ARRAY<FLOAT64> embeddings from a BigQuery table or view with required non-null IDs, and use DOT_PRODUCT_DISTANCE for approximate nearest neighbors linked via CreateRagCorpus."
+  wrong:
+    a: "Feature Store stores prepared chunks and ARRAY<FLOAT64> embeddings sourced from BigQuery rather than raw unchunked PDFs."
+    c: "A linked FeatureView uses DOT_PRODUCT_DISTANCE for fast approximate nearest neighbors search."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
+    title: "Use Agent Platform Feature Store in RAG Engine"
+    checked: 2026-12-06
+    expect: ["approximate nearest neighbors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0059
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations lead wants analysts to reuse a prompt template across 30 product lines, including product photos and dynamic system instructions."
+question: "Which limitation of prompt templates on Gemini Enterprise Agent Platform affects this plan?"
+options:
+  - { id: a, text: "Variable names must contain spaces inside curly braces to be recognized" }
+  - { id: b, text: "Prompt templates do not support multimodal prompts or system instructions as replaceable variables" }
+  - { id: c, text: "Prompt templates can only run with temperature fixed at 2.0" }
+  - { id: d, text: "Prompt templates require full fine-tuning before any variable can be substituted" }
+answer: [b]
+explanation:
+  correct: "Prompt templates let teams substitute {variable_name} placeholders systematically, but they do not support multimodal prompts and cannot parameterize system instructions."
+  wrong:
+    a: "Variable names inside curly braces must not contain spaces, such as {product_name}."
+    c: "Templates do not force temperature to 2.0; sampling settings depend on the target model."
+    d: "Templates work with standard prompting and do not require model tuning."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates
+    title: "Use prompt templates"
+    checked: 2026-12-06
+    expect: ["replaceable variables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

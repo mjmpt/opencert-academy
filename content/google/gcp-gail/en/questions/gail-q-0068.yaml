@@ -1,0 +1,30 @@
+id: gail-q-0068
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architecture board reviews a proposal to replace a 2,000-token few-shot extraction prompt with a parameter-efficient tuned model on Agent Platform."
+question: "Select the TWO valid reasons to adopt parameter-efficient tuning in this scenario."
+options:
+  - { id: a, text: "Replacing long few-shot instructions shortens prompts, lowering inference latency and cost" }
+  - { id: b, text: "Tuning eliminates the need for grounding when company policies change every week" }
+  - { id: c, text: "Parameter-efficient tuning retrains every weight in the base foundation model from scratch" }
+  - { id: d, text: "Tuning improves consistency on specialized syntax and domain rules when labeled examples exist" }
+answer: [a, d]
+explanation:
+  correct: "Parameter-efficient tuning updates a small parameter subset to improve specialized syntax consistency and remove long few-shot instructions from every call, cutting latency and inference cost."
+  wrong:
+    b: "Tuning adapts behavior and format, whereas rapidly changing facts still belong in grounding or RAG."
+    c: "Updating all parameters is full fine-tuning; parameter-efficient tuning updates only a small subset of parameters."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+    title: "Introduction to tuning"
+    checked: 2026-12-06
+    expect: ["Parameter-efficient tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: gail-q-0043
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineering organization already has agents built in LangGraph and CrewAI and wants to know how each framework deploys onto Agent Runtime."
+question: "How do LangGraph and CrewAI map to Agent Runtime's documented framework support levels?"
+options:
+  - { id: a, text: "Both frameworks require rewriting every agent into ADK before deployment is allowed" }
+  - { id: b, text: "LangGraph uses managed Agent Platform SDK integration templates, while CrewAI uses a custom container template adapted to the Agent Runtime contract" }
+  - { id: c, text: "CrewAI has full native CLI integration via adkgo, while LangGraph is unsupported on Agent Runtime" }
+  - { id: d, text: "Both frameworks deploy only inside Google AI Studio rather than Agent Runtime" }
+answer: [b]
+explanation:
+  correct: "Agent Runtime offers full integration for ADK, managed SDK templates for LangChain, LangGraph, AG2, and LlamaIndex, and custom container templates for CrewAI and proprietary frameworks."
+  wrong:
+    a: "Agent Runtime supports non-ADK frameworks through SDK integrations and custom container templates."
+    c: "ADK has full integration via adk and adkgo, whereas LangGraph uses SDK templates and CrewAI uses custom templates."
+    d: "Google AI Studio is a prompt playground for the Gemini API and does not host Agent Runtime containers."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime
+    title: "Agent Runtime"
+    checked: 2026-12-06
+    expect: ["Agent Runtime"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

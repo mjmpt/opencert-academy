@@ -1,0 +1,31 @@
+id: gail-q-0039
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before writing production backend code, a product engineering team wants one visual workspace to compare prompts side by side, toggle grounding sources, adjust safety filters, and view live code previews."
+question: "Which tool on Gemini Enterprise Agent Platform provides this prototyping environment?"
+options:
+  - { id: a, text: "Agent Registry" }
+  - { id: b, text: "Cloud Trace" }
+  - { id: c, text: "Agent Studio with its Interactive canvas view" }
+  - { id: d, text: "Vector Search index sharding" }
+answer: [c]
+explanation:
+  correct: "Agent Studio offers an Interactive canvas view pairing visual prompt design with live code previews, side-by-side comparison, summarized history minimaps, and direct grounding toggles."
+  wrong:
+    a: "Agent Registry catalogs deployed agents and MCP tools rather than providing a dual-pane prompt prototyping canvas."
+    b: "Cloud Trace inspects runtime latency spans rather than editing prompts side by side."
+    d: "Vector Search manages vector indexing rather than prompt editing and safety filter prototyping."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio
+    title: "Agent Studio overview"
+    checked: 2026-12-06
+    expect: ["Interactive canvas view"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

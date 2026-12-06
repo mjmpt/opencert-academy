@@ -1,0 +1,31 @@
+id: gail-q-0028
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legal compliance team wants an AI workspace where researchers ask questions and generate FAQs, study guides, and audio summaries strictly confined to thirty approved compliance PDFs without pulling answers from other company systems."
+question: "Which product best meets this requirement?"
+options:
+  - { id: a, text: "Gemini Code Assist inside an IDE" }
+  - { id: b, text: "Consumer Gemini with personal Google Search extensions" }
+  - { id: c, text: "Gemini Notebook for business" }
+  - { id: d, text: "Gemini Cloud Assist in the Google Cloud console" }
+answer: [c]
+explanation:
+  correct: "Gemini Notebook for business confines Q&A strictly to hand-selected sources and generates one-click artifacts such as FAQs, timelines, study guides, and interactive audio podcasts."
+  wrong:
+    a: "Gemini Code Assist helps developers write and debug code rather than analyzing curated PDF policy sets."
+    b: "Consumer Gemini grounds on public web search and lacks strictly source-confined compliance workspaces."
+    d: "Gemini Cloud Assist helps design and operate cloud infrastructure rather than generating study guides from compliance PDFs."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/choose-product
+    title: "Gemini Notebook for business, Gemini Enterprise, or both?"
+    checked: 2026-12-06
+    expect: ["Gemini Notebook for business"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: gail-q-0003
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An AI engineering team wants to customize a Gemini model on Agent Platform for two goals: multi-step SQL generation with verifiable correctness and a warmer customer service tone."
+question: "Select the TWO statements that accurately match Gemini Enterprise Agent Platform tuning methods to these goals."
+options:
+  - { id: a, text: "Reinforcement learning fine-tuning uses reward functions to score candidate reasoning traces and excels at verifiable tasks such as code or SQL generation" }
+  - { id: b, text: "Preference tuning requires only a single unlabeled document corpus to generate SQL verification rewards" }
+  - { id: c, text: "Preference tuning builds on supervised fine-tuning by optimizing pairwise chosen versus rejected responses for subjective tone and helpfulness" }
+  - { id: d, text: "Reinforcement learning fine-tuning updates all model parameters using full fine-tuning rather than parameter-efficient adapters" }
+answer: [a, c]
+explanation:
+  correct: "RLFT scores candidate reasoning traces on a [-1, 1] scale using programmatic or autorater reward functions for multi-step verifiable tasks, while preference tuning uses chosen versus rejected pairs to align conversational style and helpfulness."
+  wrong:
+    b: "Preference tuning optimizes pairwise chosen versus rejected human preferences, not unlabeled corpora or SQL rewards."
+    d: "On Agent Platform, RLFT updates a parameter-efficient LoRA adapter rather than running full fine-tuning."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+    title: "Introduction to tuning"
+    checked: 2026-12-06
+    expect: ["Reinforcement learning fine-tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

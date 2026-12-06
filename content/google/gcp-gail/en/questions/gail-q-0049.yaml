@@ -1,0 +1,31 @@
+id: gail-q-0049
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A startup built an early insurance prototype in Google AI Studio using a personal API key, and now needs HIPAA and SOC2 compliance, enterprise SLAs, dedicated capacity, and a guarantee that prompts will not improve Google products."
+question: "What migration path meets these production requirements?"
+options:
+  - { id: a, text: "Stay on Google AI Studio's free tier and add a confidentiality notice to each prompt" }
+  - { id: b, text: "Deploy the prototype to Consumer Gemini at gemini.google.com" }
+  - { id: c, text: "Migrate to Agent Studio on Gemini Enterprise Agent Platform with IAM, VPC controls, CMEK, and Provisioned Throughput" }
+  - { id: d, text: "Export the personal API key into a public GitHub repository for team sharing" }
+answer: [c]
+explanation:
+  correct: "Moving from Google AI Studio to Agent Studio on Gemini Enterprise Agent Platform provides enterprise SLAs, HIPAA and SOC2 compliance, IAM and VPC security, Provisioned Throughput, and non-training data guarantees."
+  wrong:
+    a: "Prompt disclaimers do not add HIPAA/SOC2 compliance, SLAs, or enterprise data privacy commitments."
+    b: "Consumer Gemini uses consumer terms and lacks HIPAA/SOC2 compliance, CMEK, and enterprise SLAs."
+    d: "Sharing a personal API key weakens security and does not grant Google Cloud SLAs or compliance certifications."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai
+    title: "Migrate from Google AI Studio to Gemini Enterprise Agent Platform"
+    checked: 2026-12-06
+    expect: ["Provisioned Throughput"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

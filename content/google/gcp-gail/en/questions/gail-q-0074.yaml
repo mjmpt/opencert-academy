@@ -1,0 +1,31 @@
+id: gail-q-0074
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A steering committee drafts an internal AI charter based on Google's AI Principles and wants to reflect the pillar covering lifecycle oversight, bias testing, and privacy safeguards."
+question: "Which pillar of Google's AI Principles directly captures these lifecycle governance practices?"
+options:
+  - { id: a, text: "Unconstrained rapid deployment without testing" }
+  - { id: b, text: "Responsible development and deployment" }
+  - { id: c, text: "Zero human oversight after initial launch" }
+  - { id: d, text: "Exclusive reliance on English-only benchmarks" }
+answer: [b]
+explanation:
+  correct: "The Responsible development and deployment pillar applies oversight across the full AI lifecycle, spanning human supervision, unfair bias testing, and strong privacy and security protections."
+  wrong:
+    a: "Google's AI Principles explicitly emphasize scientific rigor and rigorous testing across the lifecycle."
+    c: "Responsible deployment requires ongoing lifecycle oversight and human supervision where impact is material."
+    d: "Evaluating only in English leaves gaps across other languages and does not reflect inclusive bias testing."
+sources:
+  - url: https://ai.google/principles/
+    title: "Our AI Principles"
+    checked: 2026-12-06
+    expect: ["Responsible development and deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

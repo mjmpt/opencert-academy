@@ -1,0 +1,31 @@
+id: gail-q-0023
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial advisory firm wants its customer-facing generative AI API to block offensive responses according to its own risk tolerance rather than relying solely on uncalibrated defaults."
+question: "Which Responsible AI capability in Agent Platform supports adjustable risk thresholds?"
+options:
+  - { id: a, text: "Built-in content filtering and safety attribute scoring on generative AI APIs, paired with use-case testing" }
+  - { id: b, text: "Removing all safety filters and relying only on user prompt disclaimers" }
+  - { id: c, text: "Switching every API call to an unvetted pretrained base model" }
+  - { id: d, text: "Disabling Cloud Audit Logs so blocked prompts do not trigger alerts" }
+answer: [a]
+explanation:
+  correct: "Agent Platform generative AI APIs provide built-in content filtering and safety attribute scoring so teams can test thresholds against their risk tolerance alongside human oversight for high-impact decisions."
+  wrong:
+    b: "Disabling filters leaves applications exposed to harmful inputs and outputs."
+    c: "Pretrained base models lack conversational alignment and safety configuration."
+    d: "Disabling audit logs reduces governance visibility and does not adjust safety thresholds."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+    title: "Responsible AI"
+    checked: 2026-12-06
+    expect: ["safety attribute scoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

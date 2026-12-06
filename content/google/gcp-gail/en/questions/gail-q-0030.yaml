@@ -1,0 +1,31 @@
+id: gail-q-0030
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Data analysts at a retail group want embedded AI help to generate SQL queries, write Python data preparation scripts, and explore insights directly inside their analytical data warehouse."
+question: "Which Gemini for Google Cloud offering is built for this workflow?"
+options:
+  - { id: a, text: "Gemini Enterprise Agent Gallery Marketplace" }
+  - { id: b, text: "Gemini Notebook for business audio podcasts" }
+  - { id: c, text: "Gemini Enterprise Actions for Google Calendar" }
+  - { id: d, text: "Gemini in BigQuery" }
+answer: [d]
+explanation:
+  correct: "Gemini in BigQuery embeds generative AI directly inside BigQuery to support data preparation, data canvas exploration, data insights, and SQL or Python code generation."
+  wrong:
+    a: "Agent Gallery surfaces prebuilt workspace agents rather than embedding SQL and Python data canvas tools inside BigQuery."
+    b: "Notebook creates audio summaries of uploaded documents rather than warehouse SQL and Python transformations."
+    c: "Calendar Actions modify scheduling events and do not assist with data warehouse preparation."
+sources:
+  - url: https://docs.cloud.google.com/gemini/docs/overview
+    title: "Google Cloud with Gemini overview"
+    checked: 2026-12-06
+    expect: ["Gemini in BigQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

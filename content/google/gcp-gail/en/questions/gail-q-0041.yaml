@@ -1,0 +1,31 @@
+id: gail-q-0041
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Backend developers want an open-source, model-agnostic framework in Python or Go to build a team of specialized underwriting agents that combine predictable workflow steps with dynamic routing."
+question: "Which Google Cloud framework is designed for this custom software development workflow?"
+options:
+  - { id: a, text: "Agent Development Kit (ADK)" }
+  - { id: b, text: "Gemini Notebook for business" }
+  - { id: c, text: "Document AI Form Parser" }
+  - { id: d, text: "AI Commerce Search" }
+answer: [a]
+explanation:
+  correct: "Agent Development Kit (ADK) is an open-source, modular, model-agnostic framework available in Python, TypeScript, Go, and Java for building predictable workflow agents, dynamic routing, and multi-agent architectures."
+  wrong:
+    b: "Gemini Notebook is an end-user research app for curated documents, not a Python or Go multi-agent coding framework."
+    c: "Form Parser extracts structured fields from documents rather than orchestrating multi-agent software workflows."
+    d: "AI Commerce Search powers retail storefront discovery rather than backend multi-agent orchestration."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk
+    title: "ADK"
+    checked: 2026-12-06
+    expect: ["multi-agent architectures"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

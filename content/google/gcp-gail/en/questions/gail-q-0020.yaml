@@ -1,0 +1,31 @@
+id: gail-q-0020
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A research team deploys a pretrained base variant of Gemma directly behind an internal chat interface, and users report that the model completes sentences instead of answering questions."
+question: "Why did the chat interface behave this way, and how should the team fix it?"
+options:
+  - { id: a, text: "Pretrained Gemma models only accept audio inputs, so the team must convert text to WAV files" }
+  - { id: b, text: "Pretrained base Gemma variants are not trained to follow conversational prompts, so the team should switch to an instruction-tuned variant or fine-tune the base model" }
+  - { id: c, text: "Gemma models do not support conversational Q&A at all and must be replaced by Veo 3.1" }
+  - { id: d, text: "The team must set temperature to 2.0 to force the pretrained base weights into chat mode" }
+answer: [b]
+explanation:
+  correct: "Gemma ships in pretrained base, instruction-tuned, and mix fine-tuned versions; pretrained base models require tuning and are not ready for conversational prompts out of the box."
+  wrong:
+    a: "General Gemma models accept text inputs; the issue is missing instruction tuning rather than modality."
+    c: "Instruction-tuned Gemma models support conversational Q&A, whereas Veo 3.1 generates video."
+    d: "Raising temperature increases randomness and does not teach a base model to follow chat instructions."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma
+    title: "Use Gemma open models"
+    checked: 2026-12-06
+    expect: ["available in several sizes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

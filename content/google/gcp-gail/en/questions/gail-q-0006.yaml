@@ -1,0 +1,31 @@
+id: gail-q-0006
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An apparel retailer finds that shoppers searching for \"Black summer dress\" miss relevant sleeveless products because item titles contain only internal brand codes."
+question: "How do embeddings on Gemini Enterprise Agent Platform solve this discovery gap?"
+options:
+  - { id: a, text: "They enforce strict alphabetical sorting on short product title columns in BigQuery" }
+  - { id: b, text: "They train a custom supervised classifier to rename every product SKU daily" }
+  - { id: c, text: "They compress product photos into smaller JPEG files to speed up keyword SQL queries" }
+  - { id: d, text: "They convert product photos and descriptions into numerical vector arrays that capture semantic meaning and visual similarity" }
+answer: [d]
+explanation:
+  correct: "Text and multimodal embedding models turn unstructured descriptions and images into vector arrays so search systems can match shopper intent and visual style without exact keyword overlap."
+  wrong:
+    a: "Sorting titles alphabetically does not capture visual style or descriptive meaning."
+    b: "Supervised classification assigns fixed tags rather than indexing rich visual and text semantics for open search."
+    c: "Image compression shrinks file size without creating searchable semantic representations."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings
+    title: "Embeddings APIs overview"
+    checked: 2026-12-06
+    expect: ["text and multimodal embedding models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

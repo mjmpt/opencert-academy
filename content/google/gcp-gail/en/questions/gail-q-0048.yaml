@@ -1,0 +1,31 @@
+id: gail-q-0048
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An insurance claims pipeline receives thousands of scanned repair estimates and structured tax forms and must extract exact line items, tables, and key-value pairs into BigQuery."
+question: "Which prebuilt Google Cloud service is purpose-built to convert these documents into structured data?"
+options:
+  - { id: a, text: "Cloud Speech-to-Text" }
+  - { id: b, text: "Document AI, using processors such as Form Parser and Enterprise Document OCR" }
+  - { id: c, text: "Cloud Natural Language API syntax analysis" }
+  - { id: d, text: "Lyria 3 Clip" }
+answer: [b]
+explanation:
+  correct: "Document AI turns unstructured documents into structured fields, tables, and key-value pairs using processors like Form Parser and Enterprise Document OCR, integrating directly with BigQuery and Cloud Storage."
+  wrong:
+    a: "Cloud Speech-to-Text transcribes spoken audio recordings into text rather than parsing PDF forms and tables."
+    c: "Natural Language API analyzes sentiment, entities, and syntax in plain text rather than extracting layout tables from scanned forms."
+    d: "Lyria generates short audio music clips and does not extract structured fields from PDFs."
+sources:
+  - url: https://docs.cloud.google.com/document-ai/docs/overview
+    title: "Document AI overview"
+    checked: 2026-12-06
+    expect: ["Form Parser"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

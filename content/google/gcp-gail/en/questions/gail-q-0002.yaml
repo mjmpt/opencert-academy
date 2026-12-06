@@ -1,0 +1,31 @@
+id: gail-q-0002
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A call center team uses a long prompt with eight few-shot examples in Agent Studio to classify support tickets into JSON, but formatting still fails on 16% of tickets and input token costs are rising."
+question: "Which next step best resolves the formatting inconsistency while reducing prompt token latency and cost?"
+options:
+  - { id: a, text: "Switch to unsupervised learning to cluster the incoming tickets without target labels" }
+  - { id: b, text: "Rewrite the prompt into a longer narrative with twenty additional inline examples" }
+  - { id: c, text: "Replace the foundation model with a diffusion model for text classification" }
+  - { id: d, text: "Collect verified labeled examples and run supervised fine-tuning on Gemini Enterprise Agent Platform" }
+answer: [d]
+explanation:
+  correct: "When prompts grow very long or still miss strict output formatting, supervised fine-tuning adapts a model on labeled input-output pairs so it follows schemas reliably without long instructions."
+  wrong:
+    a: "Unsupervised learning finds hidden groupings without predefined labels and does not enforce strict JSON schemas."
+    b: "Adding even more inline examples increases input token counts, latency, and inference cost further."
+    c: "Diffusion models are used for iterative media creation such as images, not structured text classification."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+    title: "Introduction to tuning"
+    checked: 2026-12-06
+    expect: ["Supervised fine-tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

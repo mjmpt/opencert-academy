@@ -1,0 +1,31 @@
+id: gail-q-0025
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Operations analysts complain that every small workflow automation request waits months for a Python engineering sprint."
+question: "Which Agent Platform tool lets non-specialist builders design reasoning loops and refine prompts visually?"
+options:
+  - { id: a, text: "Hex-LLM serving containers on Cloud TPUs" }
+  - { id: b, text: "The XLA linear algebra compiler" }
+  - { id: c, text: "Google Kubernetes Engine node pools" }
+  - { id: d, text: "Agent Studio's low-code canvas" }
+answer: [d]
+explanation:
+  correct: "Agent Studio provides a low-code canvas where analysts and product builders can test models, refine prompts, and design multi-agent workflows visually without writing full backend code."
+  wrong:
+    a: "Hex-LLM is a high-performance TPU serving container for infrastructure engineers, not a visual prompt tool."
+    b: "XLA compiles tensor operations for TPUs and does not provide a low-code workflow UI."
+    c: "GKE manages container clusters rather than offering visual prompt and agent design."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+    title: "Gemini Enterprise Agent Platform"
+    checked: 2026-12-06
+    expect: ["Low-code canvas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

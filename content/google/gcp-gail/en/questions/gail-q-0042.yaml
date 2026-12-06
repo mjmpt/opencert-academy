@@ -1,0 +1,30 @@
+id: gail-q-0042
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-2.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team is preparing to deploy custom ADK agents into production with automated CI/CD, infrastructure-as-code, observability, and strict VPC Service Controls."
+question: "Select the TWO accurate capabilities of Agent Runtime and the Agents CLI on Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Agent Runtime supports VPC-SC compliance, IAM authentication, and the Agent2Agent (A2A) open protocol for cross-framework agent interoperability" }
+  - { id: b, text: "The Agents CLI provides prebuilt templates along with automated Terraform infrastructure, Cloud Build CI/CD pipelines, and Cloud Trace and Cloud Logging observability" }
+  - { id: c, text: "Deploying to Agent Runtime requires engineers to provision and patch raw Compute Engine VMs manually" }
+  - { id: d, text: "Agent Runtime blocks all third-party frameworks and only accepts models written in Java" }
+answer: [a, b]
+explanation:
+  correct: "Agent Runtime delivers managed execution with VPC-SC, IAM, and A2A support, while the unified Agents CLI scaffolds production deployments using Terraform, Cloud Build, Cloud Trace, and Cloud Logging."
+  wrong:
+    c: "Agent Runtime is a fully managed runtime that abstracts underlying VM infrastructure."
+    d: "Agent Runtime supports containerized agents across Python, TypeScript, Go, Java, LangChain, LangGraph, LlamaIndex, and custom containers."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime
+    title: "Agent Runtime"
+    checked: 2026-12-06
+    expect: ["Agents CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

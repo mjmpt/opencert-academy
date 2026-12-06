@@ -1,0 +1,31 @@
+id: gail-q-0066
+exam: gcp-gail
+exam_version: "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)"
+objective_ids: [gail-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legal compliance team wants a prebuilt workspace where analysts upload 35 approved regulatory manuals and get answers strictly confined to those documents without building custom code."
+question: "Which Google Cloud solution best matches this requirement?"
+options:
+  - { id: a, text: "Full fine-tuning on Agent Platform" }
+  - { id: b, text: "Grounding with Google Search" }
+  - { id: c, text: "Reinforcement learning fine-tuning" }
+  - { id: d, text: "Gemini Notebook for business" }
+answer: [d]
+explanation:
+  correct: "Gemini Notebook for business is a prebuilt assistant designed for individuals and small teams who need answers grounded strictly in uploaded documents and curated sources."
+  wrong:
+    a: "Full fine-tuning requires large training datasets and custom engineering rather than providing an instant document-confined workspace."
+    b: "Public web search pulls outside web results instead of confining answers to uploaded internal manuals."
+    c: "RLFT optimizes multi-step reasoning with reward functions and does not provide a ready-made document workspace."
+sources:
+  - url: https://docs.cloud.google.com/gemini/enterprise/docs/choose-product
+    title: "Gemini Notebook for business, Gemini Enterprise, or both?"
+    checked: 2026-12-06
+    expect: ["Gemini Notebook for business"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
