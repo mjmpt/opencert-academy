@@ -1,0 +1,31 @@
+id: jse-q-0045
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The customer summary loop was changed from `for...in` to `for...of`, and the page now stops with an error."
+question: "Code runs `const customer = { name: \"Ada\" }; for (const key of customer) { console.log(key); }`. What happens?"
+options:
+  - { id: a, text: "A `TypeError` is thrown, because the object is not iterable" }
+  - { id: b, text: "`name` is printed" }
+  - { id: c, text: "The loop runs once and prints `undefined`" }
+  - { id: d, text: "The loop prints the whole object" }
+answer: [a]
+explanation:
+  correct: "`for...of` needs an iterable, and a plain object is not one, so the engine throws a `TypeError` before the first pass."
+  wrong:
+    b: "That is the key of the object, which `for...in` visits."
+    c: "There is no value for the loop to visit."
+    d: "The loop visits one item per pass, and it never reaches a pass."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
+    title: "for...of (MDN)"
+    checked: 2026-12-06
+    expect: ["iterable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

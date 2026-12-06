@@ -1,0 +1,31 @@
+id: jse-q-0062
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The confirmation message is scheduled with a timer, and the team asks what the last line on the page is."
+question: "Code runs `console.log(\"start\"); setTimeout(() => console.log(\"later\"), 0); console.log(\"end\");`. The last line printed is ____."
+options:
+  - { id: a, text: "end" }
+  - { id: b, text: "start" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "later" }
+answer: [d]
+explanation:
+  correct: "The lines around the timer run first, and the callback runs after them, so `later` is printed last."
+  wrong:
+    a: "That line runs before the timer callback."
+    b: "That is the first line, not the last."
+    c: "The callback prints the text `later`."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+    title: "Window.setTimeout() (MDN)"
+    checked: 2026-12-06
+    expect: ["delay"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

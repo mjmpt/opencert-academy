@@ -1,0 +1,31 @@
+id: pcep-q-0004
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Languages such as C and Go translate the whole program into low-level code once, before it is run."
+question: "The program that does this translation is called a ____."
+options:
+  - { id: a, text: "compiler" }
+  - { id: b, text: "interpreter" }
+  - { id: c, text: "debugger" }
+  - { id: d, text: "editor" }
+answer: [a]
+explanation:
+  correct: "A compiler translates the whole program ahead of time, and an interpreter executes it while reading."
+  wrong:
+    b: "An interpreter carries out the program while reading it."
+    c: "A debugger helps find errors, it does not translate."
+    d: "An editor only changes text."
+sources:
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-05
+    expect: ["interpreted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

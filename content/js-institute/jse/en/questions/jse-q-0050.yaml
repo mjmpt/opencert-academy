@@ -1,0 +1,30 @@
+id: jse-q-0050
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The ticket wording confuses the names in a function declaration with the values passed in the call."
+question: "Select the TWO statements about parameters and arguments that are true."
+options:
+  - { id: a, text: "Parameters are the values you pass in the call" }
+  - { id: b, text: "Each argument is matched with the parameter in the same position" }
+  - { id: c, text: "An argument with no parameter to receive it raises an error" }
+  - { id: d, text: "An argument that is missing arrives as `undefined`" }
+answer: [b, d]
+explanation:
+  correct: "The parameters are the names in the declaration, each argument is matched by position, and a missing argument arrives as `undefined`."
+  wrong:
+    a: "The values you pass are the arguments; the names in the declaration are the parameters."
+    c: "Extra arguments are ignored."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    title: "Functions (MDN)"
+    checked: 2026-12-06
+    expect: ["function declaration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

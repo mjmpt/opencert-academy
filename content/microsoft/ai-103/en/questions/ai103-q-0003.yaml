@@ -1,0 +1,30 @@
+id: ai103-q-0003
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "You are reviewing the routing modes of a model router deployment."
+question: "Select the TWO items that are routing modes."
+options:
+  - { id: a, text: "Balanced" }
+  - { id: b, text: "Quality" }
+  - { id: c, text: "Random" }
+  - { id: d, text: "Offline" }
+answer: [a, b]
+explanation:
+  correct: "The model router modes are Balanced, Quality and Cost. Balanced is the default."
+  wrong:
+    c: "Random is not a routing mode."
+    d: "Offline is not a routing mode."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router
+    title: "What is model router?"
+    checked: 2026-12-06
+    expect: ["Balanced"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

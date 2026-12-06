@@ -1,0 +1,31 @@
+id: pcep-q-0140
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs import math and then print(sqrt(4))."
+question: "What happens?"
+options:
+  - { id: a, text: "It prints 2.0" }
+  - { id: b, text: "A NameError" }
+  - { id: c, text: "A ModuleNotFoundError" }
+  - { id: d, text: "It prints 4" }
+answer: [b]
+explanation:
+  correct: "After import math, the function must be called as math.sqrt(4)."
+  wrong:
+    a: "The name sqrt is not defined."
+    c: "The module exists."
+    d: "sqrt is not defined here."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "Modules (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["import"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai103-q-0069
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An extraction pipeline sends every value to people, which is slow. Leaders want only uncertain values reviewed."
+question: "What supports this design?"
+options:
+  - { id: a, text: "Randomly pick values to review" }
+  - { id: b, text: "Remove the review step" }
+  - { id: c, text: "Review only the first page" }
+  - { id: d, text: "Use confidence and source grounding to route low-confidence values to a reviewer" }
+answer: [d]
+explanation:
+  correct: "Content Understanding provides confidence scoring and grounded extraction, so reviewers see where a value came from."
+  wrong:
+    a: "This ignores risk."
+    b: "This is unsafe for costly decisions."
+    c: "This ignores the other pages."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview
+    title: "Content Understanding document solutions"
+    checked: 2026-12-06
+    expect: ["Grounded data extraction", "human-in-the-loop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

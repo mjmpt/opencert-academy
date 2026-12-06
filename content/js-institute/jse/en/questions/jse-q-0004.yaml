@@ -1,0 +1,31 @@
+id: jse-q-0004
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas adds an external script to the head of a page, and the script cannot find the page's elements."
+question: "Which attribute makes the script run after the whole HTML document has been parsed?"
+options:
+  - { id: a, text: "async" }
+  - { id: b, text: "src" }
+  - { id: c, text: "defer" }
+  - { id: d, text: "media" }
+answer: [c]
+explanation:
+  correct: "A deferred script is downloaded while the HTML is parsed and runs after the whole document has been parsed, in order."
+  wrong:
+    a: "It runs the script as soon as it is downloaded, which may be before parsing ends."
+    b: "It names the file; it has nothing to do with timing."
+    d: "It applies a media query; it does not delay the script."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script
+    title: "The script element (MDN)"
+    checked: 2026-12-06
+    expect: ["defer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

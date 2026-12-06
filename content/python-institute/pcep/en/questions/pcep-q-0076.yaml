@@ -1,0 +1,31 @@
+id: pcep-q-0076
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs t = (1, 2, 3) and then t[0] = 9."
+question: "What happens?"
+options:
+  - { id: a, text: "t becomes (9, 2, 3)" }
+  - { id: b, text: "t becomes (9,)" }
+  - { id: c, text: "A ValueError is raised" }
+  - { id: d, text: "A TypeError is raised" }
+answer: [d]
+explanation:
+  correct: "A tuple does not support item assignment. Build a new tuple instead."
+  wrong:
+    a: "Tuples are immutable."
+    b: "The assignment does not replace the tuple."
+    c: "The error type is different."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["Sequence Types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

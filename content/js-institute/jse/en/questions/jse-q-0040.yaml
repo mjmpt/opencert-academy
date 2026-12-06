@@ -1,0 +1,31 @@
+id: jse-q-0040
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The average of a price list printed `NaN` on the page, and no error appeared."
+question: "Code runs `const list = [10, 20, 30]; let total = 0; for (let i = 0; i <= list.length; i++) { total += list[i]; }`. What does `total` hold at the end?"
+options:
+  - { id: a, text: "60" }
+  - { id: b, text: "undefined" }
+  - { id: c, text: "30" }
+  - { id: d, text: "NaN" }
+answer: [d]
+explanation:
+  correct: "The condition `i <= list.length` lets the loop run one pass too many, and the last pass reads `list[3]`, which does not exist. Adding `undefined` to a number gives `NaN`."
+  wrong:
+    a: "That is the result with the condition `i < list.length`."
+    b: "Reading a missing index gives undefined, but adding it to a number gives NaN."
+    c: "The loop adds every item and then one more pass."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for
+    title: "for (MDN)"
+    checked: 2026-12-06
+    expect: ["for"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

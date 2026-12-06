@@ -1,0 +1,31 @@
+id: pcep-q-0067
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A list is items = [1, 2, 3] and the script runs items.insert(1, 9)."
+question: "print(items) displays ____."
+options:
+  - { id: a, text: "[1, 9, 2, 3]" }
+  - { id: b, text: "[1, 2, 9, 3]" }
+  - { id: c, text: "[9, 1, 2, 3]" }
+  - { id: d, text: "[1, 2, 3, 9]" }
+answer: [a]
+explanation:
+  correct: "insert(1, 9) puts 9 before the element at index 1."
+  wrong:
+    b: "insert places the value before the given index."
+    c: "The index is 1, not 0."
+    d: "That is what append does."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["insert"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

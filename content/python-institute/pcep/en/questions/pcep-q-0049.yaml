@@ -1,0 +1,31 @@
+id: pcep-q-0049
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs: for n in [1, 2, 3]: pass, and then print(n)."
+question: "What is printed?"
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "An error, because n is gone" }
+  - { id: c, text: "3" }
+  - { id: d, text: "[1, 2, 3]" }
+answer: [c]
+explanation:
+  correct: "After the loop, the loop variable keeps the last value it had."
+  wrong:
+    a: "The variable keeps the last value."
+    b: "The loop variable still exists."
+    d: "n is one element."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["for Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

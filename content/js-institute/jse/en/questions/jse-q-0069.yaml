@@ -1,0 +1,31 @@
+id: jse-q-0069
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A helper logs an error and then runs `throw err` inside its `catch`, and the team asks what the caller sees."
+question: "What does the caller of that helper see?"
+options:
+  - { id: a, text: "Nothing, because the `catch` block handled the error" }
+  - { id: b, text: "Only the logged message" }
+  - { id: c, text: "A new `Error` with a different name" }
+  - { id: d, text: "The same error object, so the caller can handle it" }
+answer: [d]
+explanation:
+  correct: "`throw err` inside a `catch` sends the error you caught on to the caller, who can then handle it or log it again."
+  wrong:
+    a: "A rethrow sends the error on to the caller."
+    b: "The log prints a message, and the rethrow also passes the error object on."
+    c: "Rethrowing passes the error you caught; it does not build a new one."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw
+    title: "throw (MDN)"
+    checked: 2026-12-06
+    expect: ["throw"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

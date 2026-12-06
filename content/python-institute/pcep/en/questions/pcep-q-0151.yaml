@@ -1,0 +1,31 @@
+id: pcep-q-0151
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs mixed = random.shuffle(cases) and then print(mixed)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "The shuffled list" }
+  - { id: b, text: "None" }
+  - { id: c, text: "The original list" }
+  - { id: d, text: "A TypeError" }
+answer: [b]
+explanation:
+  correct: "shuffle returns None and reorders the list itself. Use cases for the shuffled order."
+  wrong:
+    a: "shuffle changes the list in place."
+    c: "The list itself is changed."
+    d: "The call is valid."
+sources:
+  - url: https://docs.python.org/3/library/random.html
+    title: "random module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["shuffle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

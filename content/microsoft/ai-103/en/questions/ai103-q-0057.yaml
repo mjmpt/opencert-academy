@@ -1,0 +1,31 @@
+id: ai103-q-0057
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A voice agent hears its own spoken replies and responds to them."
+question: "Which Voice Live capability addresses this?"
+options:
+  - { id: a, text: "A phrase list" }
+  - { id: b, text: "Echo cancellation, configured in session.update" }
+  - { id: c, text: "A larger completion model" }
+  - { id: d, text: "Avatar output" }
+answer: [b]
+explanation:
+  correct: "Echo cancellation prevents the agent from picking up its own output. It is configured separately from noise suppression."
+  wrong:
+    a: "It improves vocabulary recognition."
+    c: "Model size does not stop echo."
+    d: "An avatar adds visuals."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to
+    title: "Voice Live API how-to"
+    checked: 2026-12-06
+    expect: ["session.update", "azure_semantic_vad"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

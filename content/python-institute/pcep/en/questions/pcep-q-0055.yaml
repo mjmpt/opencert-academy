@@ -1,0 +1,31 @@
+id: pcep-q-0055
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script prints a triangle: for size in range(1, 4), an inner loop prints one star for each of size passes, with end empty, followed by an empty print."
+question: "How many stars are printed in total?"
+options:
+  - { id: a, text: "3" }
+  - { id: b, text: "6" }
+  - { id: c, text: "9" }
+  - { id: d, text: "4" }
+answer: [b]
+explanation:
+  correct: "The rows hold 1, 2 and 3 stars, which makes 6."
+  wrong:
+    a: "Each row has more than one star except the first."
+    c: "The rows have 1, 2 and 3 stars."
+    d: "The sum is not 4."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["for Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

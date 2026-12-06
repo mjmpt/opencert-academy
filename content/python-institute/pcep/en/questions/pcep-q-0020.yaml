@@ -1,0 +1,31 @@
+id: pcep-q-0020
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script builds a separator line."
+question: "What does print(\"ab\" * 3 + \"c\") display?"
+options:
+  - { id: a, text: "ababc" }
+  - { id: b, text: "abababc" }
+  - { id: c, text: "ab3c" }
+  - { id: d, text: "A TypeError" }
+answer: [b]
+explanation:
+  correct: "* repeats the string three times, then + joins the result with c."
+  wrong:
+    a: "The string is repeated three times before the join."
+    c: "Python does not insert the number."
+    d: "String repetition and joining are both valid."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["Sequence Types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

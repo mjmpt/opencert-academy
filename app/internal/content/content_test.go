@@ -246,6 +246,28 @@ func TestIsCorrect(t *testing.T) {
 	}
 }
 
+func TestMatchFill(t *testing.T) {
+	q := &Question{Type: "fill", Answer: []string{"b"}, Accept: []string{"list.append"},
+		Options: []Option{{ID: "a", Text: "extend"}, {ID: "b", Text: "append"}, {ID: "c", Text: "insert"}}}
+	cases := map[string]string{"append": "b", "  append ": "b", "Append": "", "list.append": "b", "extend": "a", "": "", "pop": ""}
+	for in, want := range cases {
+		if got := q.MatchFill(in); got != want {
+			t.Errorf("MatchFill(%q) = %q, want %q", in, got, want)
+		}
+	}
+	q.FoldCase = true
+	if q.MatchFill("APPEND") != "b" || q.MatchFill("List.Append") != "b" {
+		t.Error("fold_case match failed")
+	}
+	if !q.Fill() || q.Multi() {
+		t.Error("Fill/Multi wrong")
+	}
+	q2 := &Question{Type: "fill", Answer: []string{"a"}, Options: []Option{{ID: "a", Text: "print(x)"}, {ID: "b", Text: "print( x )"}}}
+	if q2.MatchFill("print(x)") != "a" || q2.MatchFill("print   ( x )") != "" {
+		t.Error("inner spaces must only collapse, not vanish")
+	}
+}
+
 func TestNormalize(t *testing.T) {
 	if normalize("  Read-Access&nbsp;Geo\n Redundant  ") != "read-access geo redundant" {
 		t.Errorf("normalize: %q", normalize("  Read-Access&nbsp;Geo\n Redundant  "))

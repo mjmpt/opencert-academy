@@ -1,0 +1,31 @@
+id: pcep-q-0150
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script calls random.choice([]) with an empty list."
+question: "The exception raised is ____."
+options:
+  - { id: a, text: "IndexError" }
+  - { id: b, text: "KeyError" }
+  - { id: c, text: "ValueError" }
+  - { id: d, text: "ZeroDivisionError" }
+answer: [a]
+explanation:
+  correct: "choice needs a non-empty sequence and raises IndexError otherwise."
+  wrong:
+    b: "That is for dictionaries."
+    c: "That is raised by sample for a too large k."
+    d: "No division occurs."
+sources:
+  - url: https://docs.python.org/3/library/random.html
+    title: "random module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["choice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

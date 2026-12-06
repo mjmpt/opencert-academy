@@ -1,0 +1,31 @@
+id: pcep-q-0057
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs: for n in range(10): if n == 3: break, and then print(n)."
+question: "What is printed for the values that pass the test?"
+options:
+  - { id: a, text: "0 1 2 3" }
+  - { id: b, text: "1 2 3" }
+  - { id: c, text: "0, 1, 2, each on its own line" }
+  - { id: d, text: "Nothing" }
+answer: [c]
+explanation:
+  correct: "break leaves the loop as soon as n is 3, before the print runs."
+  wrong:
+    a: "The loop stops before the print for 3."
+    b: "The loop starts at 0."
+    d: "The loop prints before it reaches 3."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["break and continue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

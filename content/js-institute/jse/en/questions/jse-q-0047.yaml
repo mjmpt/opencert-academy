@@ -1,0 +1,31 @@
+id: jse-q-0047
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The ticket total counts only every second item of the list."
+question: "Code runs `let total = 0; for (let i = 1; i <= 4; i += 2) { total += i; } console.log(total)`. The number printed is ____."
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "4" }
+  - { id: c, text: "6" }
+  - { id: d, text: "1" }
+answer: [b]
+explanation:
+  correct: "The update `i += 2` makes the loop visit 1 and 3, and 1 plus 3 is 4."
+  wrong:
+    a: "That is the total when the loop adds every number from 1 to 4."
+    c: "That would be the total of 2 and 4, which the loop never visits."
+    d: "The loop runs twice, once for 1 and once for 3."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+    title: "Loops and iteration (MDN)"
+    checked: 2026-12-06
+    expect: ["for statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

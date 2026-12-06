@@ -165,6 +165,12 @@ func (lib *Library) inheritTranslations() {
 		if len(q.Answer) == 0 {
 			q.Answer = b.Answer
 		}
+		if len(q.Accept) == 0 {
+			q.Accept = b.Accept
+		}
+		if q.Type == "fill" {
+			q.FoldCase = b.FoldCase
+		}
 		if len(q.Sources) == 0 {
 			q.Sources = b.Sources
 		}

@@ -1,0 +1,31 @@
+id: ai103-q-0034
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A call takes 40 seconds. Its prompt is short, but it generates a very long answer."
+question: "What does the latency relation TTLT = TTFT + TBT x tokens generated tell you to check first?"
+options:
+  - { id: a, text: "The size of the prompt only" }
+  - { id: b, text: "The number of generated output tokens" }
+  - { id: c, text: "The name of the deployment" }
+  - { id: d, text: "The color of the response" }
+answer: [b]
+explanation:
+  correct: "Output length dominates total time because each generated token adds time between tokens."
+  wrong:
+    a: "Prompt tokens cost far less than generated tokens."
+    c: "The name has no effect on latency."
+    d: "This is not a latency factor."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/latency
+    title: "Performance and latency"
+    checked: 2026-12-06
+    expect: ["TTLT", "TTFT"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

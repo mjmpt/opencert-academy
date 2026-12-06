@@ -1,0 +1,31 @@
+id: ai103-q-0028
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tool can issue refunds. A person must approve each call before it runs."
+question: "Which approval mode setting does Agent Framework document for this?"
+options:
+  - { id: a, text: "always_require" }
+  - { id: b, text: "never_require" }
+  - { id: c, text: "auto_approve" }
+  - { id: d, text: "log_only" }
+answer: [a]
+explanation:
+  correct: "Setting approval_mode to always_require pauses the call until a person responds."
+  wrong:
+    b: "This runs the tool without a pause."
+    c: "This is not the documented setting for pausing."
+    d: "Logging does not pause the tool."
+sources:
+  - url: https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval
+    title: "Tool approval"
+    checked: 2026-12-06
+    expect: ["always_require"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

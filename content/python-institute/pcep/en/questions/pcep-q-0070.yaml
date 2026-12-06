@@ -1,0 +1,30 @@
+id: pcep-q-0070
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer needs a reordered or copied list while the original list x must stay unchanged."
+question: "Which TWO expressions leave x unchanged and return a new list?"
+options:
+  - { id: a, text: "sorted(x)" }
+  - { id: b, text: "x.sort()" }
+  - { id: c, text: "x[:]" }
+  - { id: d, text: "x.reverse()" }
+answer: [a, c]
+explanation:
+  correct: "sorted() and a full slice return new lists. sort() and reverse() change the original and return None."
+  wrong:
+    b: "It sorts x in place."
+    d: "It reverses x in place."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["More on Lists", "reverse"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

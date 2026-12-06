@@ -65,7 +65,14 @@
         <fieldset{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>
           <legend><span class="n">{{.N}}/{{len $.D.checks}}</span>{{$q.Question}}</legend>
           {{if $q.Scenario}}<p class="scen">{{$q.Scenario}}</p>{{end}}
-          {{range .Options}}<label class="{{if has $q.Answer .ID}}right{{end}}"><input type="{{if $q.Multi}}checkbox{{else}}radio{{end}}" name="kc_{{$q.ID}}" value="{{.ID}}"><span>{{.Text}}</span></label>{{end}}
+          {{if $q.Fill}}<p class="muted small">{{$.T "quiz.fill_hint"}}</p>
+          <div class="fillbox" data-fill{{if $q.FoldCase}} data-fold{{end}}>
+            <input type="text" class="fillin" list="kl_{{$q.ID}}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" dir="ltr" aria-label="{{$.T "quiz.fill_label"}}">
+            <datalist id="kl_{{$q.ID}}">{{range .Options}}<option value="{{.Text}}"></option>{{end}}</datalist>
+            {{range $q.Accept}}<data value="{{.}}" data-acc hidden></data>{{end}}
+            <div class="fillopts" hidden>{{range .Options}}<label class="{{if has $q.Answer .ID}}right{{end}}"><input type="radio" name="kc_{{$q.ID}}" value="{{.ID}}" data-text="{{.Text}}" tabindex="-1"><span>{{.Text}}</span></label>{{end}}</div>
+          </div>
+          {{else}}{{range .Options}}<label class="{{if has $q.Answer .ID}}right{{end}}"><input type="{{if $q.Multi}}checkbox{{else}}radio{{end}}" name="kc_{{$q.ID}}" value="{{.ID}}"><span>{{.Text}}</span></label>{{end}}{{end}}
         </fieldset>
         <details data-reveal>
           <summary>{{template "icon" "spark"}}{{$.T "lesson.kc_reveal"}}</summary>

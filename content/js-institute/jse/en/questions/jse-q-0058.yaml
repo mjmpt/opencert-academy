@@ -1,0 +1,31 @@
+id: jse-q-0058
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The style guide asks the team to write short helpers as arrow functions."
+question: "What does `const double = (n) => n * 2; double(4)` give?"
+options:
+  - { id: a, text: "`undefined`" }
+  - { id: b, text: "A `SyntaxError`, because `return` is missing" }
+  - { id: c, text: "`\"n * 2\"`" }
+  - { id: d, text: "8" }
+answer: [d]
+explanation:
+  correct: "A concise body returns its value without the `return` word, so the call gives 8."
+  wrong:
+    a: "A concise body gives its value back, so the call gives 8."
+    b: "No `return` is needed; writing one in a concise body would be the error."
+    c: "The body runs and gives a number, not text."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    title: "Functions (MDN)"
+    checked: 2026-12-06
+    expect: ["arrow function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

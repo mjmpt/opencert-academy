@@ -1,0 +1,31 @@
+id: ai103-q-0024
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A RAG app sometimes states facts that are not in the retrieved passages."
+question: "Which evaluator measures this problem?"
+options:
+  - { id: a, text: "Fluency" }
+  - { id: b, text: "Groundedness" }
+  - { id: c, text: "Coherence" }
+  - { id: d, text: "Violence" }
+answer: [b]
+explanation:
+  correct: "The groundedness evaluator checks whether the answer is supported by the provided context."
+  wrong:
+    a: "Fluency measures language quality."
+    c: "Coherence measures logical flow."
+    d: "This is a safety evaluator."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators
+    title: "Retrieval-augmented generation evaluators"
+    checked: 2026-12-06
+    expect: ["Groundedness", "Relevance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

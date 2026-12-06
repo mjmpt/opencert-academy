@@ -1,0 +1,31 @@
+id: jse-q-0009
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas follows the team rule for new code: pick the keyword that fits the job."
+question: "The block-scoped keyword for a variable whose value will change is ____."
+options:
+  - { id: a, text: "const" }
+  - { id: b, text: "var" }
+  - { id: c, text: "static" }
+  - { id: d, text: "let" }
+answer: [d]
+explanation:
+  correct: "let declares a block-scoped variable that you can reassign. const is block scoped but cannot change, and var is not block scoped."
+  wrong:
+    a: "A const cannot be reassigned, so it is not for values that change."
+    b: "var can change, but it is function scoped, not block scoped."
+    c: "That is not a JavaScript keyword for declaring variables."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
+    title: "let (MDN)"
+    checked: 2026-12-06
+    expect: ["block-scoped"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

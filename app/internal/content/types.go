@@ -211,22 +211,27 @@ type Explanation struct {
 
 // Question is one practice item in one language.
 type Question struct {
-	ID               string      `yaml:"id"`
-	Exam             string      `yaml:"exam"`
-	ExamVersion      string      `yaml:"exam_version"`
-	ObjectiveIDs     []string    `yaml:"objective_ids"`
-	Type             string      `yaml:"type"`
-	DifficultyTarget string      `yaml:"difficulty_target"`
-	Origin           string      `yaml:"origin"`
-	Lang             string      `yaml:"lang"`
-	Scenario         string      `yaml:"scenario"`
-	Question         string      `yaml:"question"`
-	Options          []Option    `yaml:"options"`
-	Answer           []string    `yaml:"answer"`
-	Explanation      Explanation `yaml:"explanation"`
-	Sources          []Source    `yaml:"sources"`
-	Review           Review      `yaml:"review"`
-	Status           string      `yaml:"status"`
+	ID               string   `yaml:"id"`
+	Exam             string   `yaml:"exam"`
+	ExamVersion      string   `yaml:"exam_version"`
+	ObjectiveIDs     []string `yaml:"objective_ids"`
+	Type             string   `yaml:"type"`
+	DifficultyTarget string   `yaml:"difficulty_target"`
+	Origin           string   `yaml:"origin"`
+	Lang             string   `yaml:"lang"`
+	Scenario         string   `yaml:"scenario"`
+	Question         string   `yaml:"question"`
+	Options          []Option `yaml:"options"`
+	Answer           []string `yaml:"answer"`
+	// Accept lists other spellings that count as the right answer of a
+	// "fill" item (the right option's text always counts). FoldCase makes
+	// the match ignore letter case; code answers keep it off.
+	Accept      []string    `yaml:"accept"`
+	FoldCase    bool        `yaml:"fold_case"`
+	Explanation Explanation `yaml:"explanation"`
+	Sources     []Source    `yaml:"sources"`
+	Review      Review      `yaml:"review"`
+	Status      string      `yaml:"status"`
 	// Translations records review state per language, e.g.
 	// pt-br: { status: machine, reviewed_by: "" }.
 	Translations map[string]TranslationState `yaml:"translations"`
@@ -259,3 +264,38 @@ func (q *Question) IsCorrect(picked []string) bool {
 
 // Multi reports whether more than one option can be picked.
 func (q *Question) Multi() bool { return q.Type == "multi" }
+
+// Fill reports whether the learner types the answer. The options then serve
+// as the autocomplete list, and exactly one of them is the answer.
+func (q *Question) Fill() bool { return q.Type == "fill" }
+
+// FillNorm trims the text and collapses inner white space, and folds case
+// when the item asks for it. Pages and the static site use the same rule.
+func (q *Question) FillNorm(s string) string {
+	s = strings.Join(strings.Fields(s), " ")
+	if q.FoldCase {
+		s = strings.ToLower(s)
+	}
+	return s
+}
+
+// MatchFill maps typed text to an option ID: an option whose text matches,
+// or the answer when the text matches one of the accepted spellings. It
+// returns "" when nothing matches (the answer then counts as wrong).
+func (q *Question) MatchFill(typed string) string {
+	t := q.FillNorm(typed)
+	if t == "" {
+		return ""
+	}
+	for _, o := range q.Options {
+		if q.FillNorm(o.Text) == t {
+			return o.ID
+		}
+	}
+	for _, a := range q.Accept {
+		if q.FillNorm(a) == t && len(q.Answer) == 1 {
+			return q.Answer[0]
+		}
+	}
+	return ""
+}

@@ -30,12 +30,21 @@
     <legend><span class="qn">{{$.T "sim.question" .N $.D.total}}</span></legend>
     {{if $q.Scenario}}<p class="scenario"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Scenario}}</p>{{end}}
     <p class="stem"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}>{{$q.Question}}</p>
-    <p class="muted small pick">{{if $q.Multi}}{{$.T "sim.pick_many" .Picks}}{{else}}{{$.T "sim.pick_one"}}{{end}}</p>
+    <p class="muted small pick">{{if $q.Fill}}{{$.T "quiz.fill_hint"}}{{else if $q.Multi}}{{$.T "sim.pick_many" .Picks}}{{else}}{{$.T "sim.pick_one"}}{{end}}</p>
+    {{if $q.Fill}}
+    <div class="fillbox" data-fill{{if $q.FoldCase}} data-fold{{end}}>
+      <input type="text" class="fillin" name="t_{{$q.ID}}" list="dl_{{$q.ID}}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" dir="ltr" aria-label="{{$.T "quiz.fill_label"}}">
+      <datalist id="dl_{{$q.ID}}">{{range .Options}}<option value="{{.Text}}"></option>{{end}}</datalist>
+      {{if $learn}}{{range $q.Accept}}<data value="{{.}}" data-acc hidden></data>{{end}}{{end}}
+      <div class="opts-in fillopts" hidden>{{range .Options}}<label class="opt{{if and $learn (has $q.Answer .ID)}} right{{end}}"><input type="radio" name="q_{{$q.ID}}" value="{{.ID}}" data-text="{{.Text}}" tabindex="-1"> <span>{{.Text}}</span></label>{{end}}</div>
+    </div>
+    {{else}}
     <div class="opts-in">
     {{range .Options}}
     <label class="opt{{if and $learn (has $q.Answer .ID)}} right{{end}}"{{if ne $q.Lang $.Lang}} lang="{{htmllang $q.Lang}}" dir="{{langdir $q.Lang}}"{{end}}><input type="{{if $q.Multi}}checkbox{{else}}radio{{end}}" name="q_{{$q.ID}}" value="{{.ID}}"> <span>{{.Text}}</span></label>
     {{end}}
     </div>
+    {{end}}
     {{if $learn}}
     <details class="reveal" data-reveal>
       <summary>{{$.T "sim.show_answer"}}</summary>

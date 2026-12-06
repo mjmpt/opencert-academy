@@ -1,0 +1,31 @@
+id: ai103-q-0036
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A designer wants to change only the sky in a photo."
+question: "How do you mark the area to change when you call the edit operation?"
+options:
+  - { id: a, text: "Provide a PNG mask with transparent pixels where the edit should happen" }
+  - { id: b, text: "Provide a JPEG with a red box" }
+  - { id: c, text: "Describe the area in the prompt only" }
+  - { id: d, text: "Delete the sky from the file first" }
+answer: [a]
+explanation:
+  correct: "A PNG mask with transparent pixels marks the area the model may change in an image edit."
+  wrong:
+    b: "The mask must be a PNG."
+    c: "A mask defines the area precisely."
+    d: "This is not the documented method."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+    title: "Image generation"
+    checked: 2026-12-06
+    expect: ["mask", "input_fidelity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

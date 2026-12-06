@@ -1,0 +1,31 @@
+id: jse-q-0059
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Tomas turns a cart method into an arrow function, and `this.items` inside it is no longer the cart."
+question: "Code runs `const cart = { items: 2, plain: function () { return \"plain: \" + this.items; }, arrow: () => \"arrow: \" + this.items }; console.log(cart.plain()); console.log(cart.arrow());`. What is printed?"
+options:
+  - { id: a, text: "`plain: 2` and `arrow: 2`" }
+  - { id: b, text: "`plain: 2` and `arrow: undefined`" }
+  - { id: c, text: "Both calls throw a `TypeError`" }
+  - { id: d, text: "`plain: undefined` and `arrow: 2`" }
+answer: [b]
+explanation:
+  correct: "A method written with `function` gets `this` from the object that calls it, while an arrow takes `this` from the scope around it, where there is no `items`."
+  wrong:
+    a: "An arrow takes its `this` from the scope around it, so it does not see the object."
+    c: "Reading a property that is not there gives undefined, not an error."
+    d: "The shorthand method gets its `this` from the object that calls it."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+    title: "Arrow functions (MDN)"
+    checked: 2026-12-06
+    expect: ["this"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

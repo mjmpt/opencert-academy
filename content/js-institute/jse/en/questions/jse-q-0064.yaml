@@ -1,0 +1,31 @@
+id: jse-q-0064
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The ticket page stopped at the line `seat.id`, where `seat` holds `null`."
+question: "Which error type does the engine raise?"
+options:
+  - { id: a, text: "`TypeError`" }
+  - { id: b, text: "`ReferenceError`" }
+  - { id: c, text: "`RangeError`" }
+  - { id: d, text: "`SyntaxError`" }
+answer: [a]
+explanation:
+  correct: "Reading a property of `null` is a type mistake, so the engine raises a `TypeError`."
+  wrong:
+    b: "That is for a name that does not exist; here the name exists and holds null."
+    c: "That is for a value outside its allowed range."
+    d: "That is for code the engine cannot parse."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError
+    title: "TypeError (MDN)"
+    checked: 2026-12-06
+    expect: ["TypeError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

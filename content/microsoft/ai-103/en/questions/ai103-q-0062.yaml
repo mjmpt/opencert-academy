@@ -1,0 +1,31 @@
+id: ai103-q-0062
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs index updates more often than every few minutes from a database."
+question: "What does the indexer documentation say about schedules?"
+options:
+  - { id: a, text: "Indexers can run every second" }
+  - { id: b, text: "Indexers can run as often as every five minutes, and more frequent updates need a push model" }
+  - { id: c, text: "Indexers cannot be scheduled" }
+  - { id: d, text: "Indexers run only once" }
+answer: [b]
+explanation:
+  correct: "Scheduled indexer runs can be as frequent as every five minutes. More frequent updates need a push model."
+  wrong:
+    a: "The shortest schedule is five minutes."
+    c: "They can be scheduled."
+    d: "They can run repeatedly."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/search-indexer-overview
+    title: "Indexer overview"
+    checked: 2026-12-06
+    expect: ["pull model", "every five minutes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

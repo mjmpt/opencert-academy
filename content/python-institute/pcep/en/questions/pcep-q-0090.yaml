@@ -1,0 +1,31 @@
+id: pcep-q-0090
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script reverses a word with a slice."
+question: "print(\"abc\"[::-1]) displays ____."
+options:
+  - { id: a, text: "abc" }
+  - { id: b, text: "cb" }
+  - { id: c, text: "bca" }
+  - { id: d, text: "cba" }
+answer: [d]
+explanation:
+  correct: "The step -1 walks from the end to the start."
+  wrong:
+    a: "A negative step reverses the order."
+    b: "The slice covers the whole string."
+    c: "Not a rotation."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Strings", "slice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

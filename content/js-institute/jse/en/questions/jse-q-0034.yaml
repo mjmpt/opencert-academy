@@ -1,0 +1,30 @@
+id: jse-q-0034
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new hire reads the ticket price code and asks how the chain of checks decides which price to show."
+question: "Select the TWO statements about an `if` / `else if` / `else` chain that are true."
+options:
+  - { id: a, text: "The engine tests the conditions from top to bottom" }
+  - { id: b, text: "Every condition that is true runs its block" }
+  - { id: c, text: "The first true condition decides which block runs" }
+  - { id: d, text: "An `else` block runs when its condition is truthy" }
+answer: [a, c]
+explanation:
+  correct: "The engine tests the conditions from the top and runs the block of the first one that is true, then skips the rest of the chain."
+  wrong:
+    b: "Only the first true branch runs, and the rest of the chain is skipped."
+    d: "An `else` runs when the condition before it is falsy."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else
+    title: "if...else (MDN)"
+    checked: 2026-12-06
+    expect: ["if"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

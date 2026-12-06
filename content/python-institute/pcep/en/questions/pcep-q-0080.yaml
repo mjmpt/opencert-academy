@@ -1,0 +1,31 @@
+id: pcep-q-0080
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes x = {} and expects an empty set."
+question: "What does print(type(x)) display?"
+options:
+  - { id: a, text: "<class 'dict'>" }
+  - { id: b, text: "<class 'set'>" }
+  - { id: c, text: "<class 'list'>" }
+  - { id: d, text: "<class 'tuple'>" }
+answer: [a]
+explanation:
+  correct: "Empty curly brackets create an empty dictionary. Use set() for an empty set."
+  wrong:
+    b: "An empty set is written set()."
+    c: "Curly brackets do not make a list."
+    d: "Curly brackets do not make a tuple."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Sets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

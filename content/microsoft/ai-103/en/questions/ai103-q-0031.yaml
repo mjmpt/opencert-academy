@@ -1,0 +1,31 @@
+id: ai103-q-0031
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Many requests share a long set of rules and examples, followed by a different contract each time. You want cache hits."
+question: "How should you structure the prompt?"
+options:
+  - { id: a, text: "Put the identical static content first and the variable content last, with a prefix of at least 1,024 tokens" }
+  - { id: b, text: "Put the variable content first" }
+  - { id: c, text: "Shuffle the examples on each call" }
+  - { id: d, text: "Keep the prefix under 100 tokens" }
+answer: [a]
+explanation:
+  correct: "Prompt caching reuses an identical prefix of at least 1,024 tokens, so static content must come first."
+  wrong:
+    b: "A variable prefix prevents reuse."
+    c: "Changing the prefix breaks caching."
+    d: "The prefix must be at least 1,024 tokens to be cacheable."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching
+    title: "Prompt caching"
+    checked: 2026-12-06
+    expect: ["1,024 tokens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

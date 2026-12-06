@@ -1,0 +1,31 @@
+id: pcep-q-0141
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs from math import sqrt and then print(math.sqrt(4))."
+question: "What happens?"
+options:
+  - { id: a, text: "It prints 2.0" }
+  - { id: b, text: "A SyntaxError" }
+  - { id: c, text: "A NameError, because only sqrt was imported" }
+  - { id: d, text: "It prints 4" }
+answer: [c]
+explanation:
+  correct: "from math import sqrt adds only the name sqrt. The name math does not exist."
+  wrong:
+    a: "The name math was not imported."
+    b: "The code is valid."
+    d: "The call fails."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "Modules (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["from"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

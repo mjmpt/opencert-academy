@@ -1,0 +1,31 @@
+id: pcep-q-0139
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer opens a CSV file to read it with the csv module and wants the recommended call."
+question: "Which call is recommended?"
+options:
+  - { id: a, text: "open(\"data.csv\", \"rb\")" }
+  - { id: b, text: "open(\"data.csv\", \"w\")" }
+  - { id: c, text: "open(\"data.csv\").read().split(\",\")" }
+  - { id: d, text: "open(\"data.csv\", newline=\"\")" }
+answer: [d]
+explanation:
+  correct: "The csv documentation says to open files with newline set to an empty string."
+  wrong:
+    a: "Binary mode is for bytes."
+    b: "It erases the file."
+    c: "It breaks on quoted commas."
+sources:
+  - url: https://docs.python.org/3/library/csv.html
+    title: "csv module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["newline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

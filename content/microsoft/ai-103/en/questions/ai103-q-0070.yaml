@@ -1,0 +1,31 @@
+id: ai103-q-0070
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Python call analyzes a document with begin_analyze_document and a model ID."
+question: "The model ID that extracts text, tables and selection marks is ____."
+options:
+  - { id: a, text: "prebuilt-layout" }
+  - { id: b, text: "prebuilt-text" }
+  - { id: c, text: "prebuilt-table" }
+  - { id: d, text: "prebuilt-forms" }
+answer: [a]
+explanation:
+  correct: "prebuilt-layout is the Document Intelligence layout model ID."
+  wrong:
+    b: "prebuilt-text is not a Document Intelligence model ID. The text-only model is prebuilt-read."
+    c: "prebuilt-table is not a Document Intelligence model ID."
+    d: "prebuilt-forms is not a Document Intelligence model ID."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout
+    title: "Document Intelligence layout model"
+    checked: 2026-12-06
+    expect: ["selection marks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

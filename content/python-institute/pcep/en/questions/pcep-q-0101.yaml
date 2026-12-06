@@ -1,0 +1,31 @@
+id: pcep-q-0101
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ticket number must always show five digits, padded with zeros."
+question: "print(f\"{42:05d}\") displays ____."
+options:
+  - { id: a, text: "00042" }
+  - { id: b, text: "42000" }
+  - { id: c, text: "00420" }
+  - { id: d, text: "42" }
+answer: [a]
+explanation:
+  correct: "The specifier 05d means width 5, padded with zeros, as an integer."
+  wrong:
+    b: "Zeros are added on the left."
+    c: "The number is not shifted."
+    d: "A width of 5 was requested."
+sources:
+  - url: https://docs.python.org/3/library/string.html
+    title: "string module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["Format Specification Mini-Language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

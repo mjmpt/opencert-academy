@@ -1,0 +1,31 @@
+id: jse-q-0056
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The seat list helper adds an item and the caller sees it, which the new hire finds odd."
+question: "Code runs `function addSeat(list) { list.push(\"new\"); } const arr = [\"old\"]; addSeat(arr); console.log(arr);`. What is printed?"
+options:
+  - { id: a, text: "`[ 'old' ]`" }
+  - { id: b, text: "`[ 'new' ]`" }
+  - { id: c, text: "`[ 'old', 'new' ]`" }
+  - { id: d, text: "A `TypeError`, because `arr` is a `const`" }
+answer: [c]
+explanation:
+  correct: "The argument holds a reference to the same array, so `push` changes the array the caller also holds, and it prints `[ 'old', 'new' ]`."
+  wrong:
+    a: "The push changes the array that was passed in, so the caller sees the new item."
+    b: "The push adds to the array it receives; it does not replace it."
+    d: "`const` stops the name from being reassigned; it does not stop the contents from changing."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function
+    title: "function declaration (MDN)"
+    checked: 2026-12-06
+    expect: ["function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

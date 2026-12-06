@@ -1,0 +1,31 @@
+id: pcep-q-0025
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A student reads the expression a + -b."
+question: "Which statement about its operators is correct?"
+options:
+  - { id: a, text: "Both the plus sign and the minus sign are binary operators" }
+  - { id: b, text: "The plus sign is binary and the minus sign in front of b is a unary operator" }
+  - { id: c, text: "Both the plus sign and the minus sign are unary operators" }
+  - { id: d, text: "The plus sign is unary and the minus sign is binary" }
+answer: [b]
+explanation:
+  correct: "A binary operator has two operands. The minus sign in front of b negates one value, so it is unary."
+  wrong:
+    a: "The minus before b has one operand."
+    c: "+ has two operands here."
+    d: "The roles are reversed."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["unary", "binary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai103-q-0010
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two teams share one subscription and both deploy the same model in the same region. One team's deployment uses most of the available capacity."
+question: "How is quota organized?"
+options:
+  - { id: a, text: "Each deployment has an unlimited quota" }
+  - { id: b, text: "Quota is set per user account" }
+  - { id: c, text: "Quota is set per resource group only" }
+  - { id: d, text: "Quota is a pool per subscription, model and region, and deployments take a share" }
+answer: [d]
+explanation:
+  correct: "Tokens-per-minute quota is a pool for each subscription, model and region. Each deployment takes a share of it."
+  wrong:
+    a: "Quota is limited."
+    b: "Quota is not per user."
+    c: "It is not set per resource group."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota
+    title: "Manage Azure OpenAI deployment quotas"
+    checked: 2026-12-06
+    expect: ["tokens-per-minute", "Requests-Per-Minute"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

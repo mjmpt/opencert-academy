@@ -1,0 +1,31 @@
+id: jse-q-0015
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two screens share one cart object, and a change on one screen shows on the other."
+question: "Code runs `const a = [1, 2]; const b = a; b.push(3);`. What does `console.log(a)` print?"
+options:
+  - { id: a, text: "`[ 1, 2 ]`" }
+  - { id: b, text: "`[ 1, 2, 3 ]`" }
+  - { id: c, text: "`[ 3 ]`" }
+  - { id: d, text: "A TypeError, because a is a const" }
+answer: [b]
+explanation:
+  correct: "Arrays are stored by reference, so b and a point to the same list. The push added 3 to that list, and a shows [ 1, 2, 3 ]."
+  wrong:
+    a: "The push changed the shared list, so a shows all three elements."
+    c: "The push added one element to the shared list; the original two are still there."
+    d: "const blocks reassigning the name, not changing the contents of the array."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+    title: "Array (MDN)"
+    checked: 2026-12-06
+    expect: ["push"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

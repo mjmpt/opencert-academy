@@ -1,0 +1,31 @@
+id: pcep-q-0100
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An older script uses the percent operator to format text."
+question: "What does print(\"%s=%d\" % (\"cpu\", 7)) display?"
+options:
+  - { id: a, text: "%s=%d" }
+  - { id: b, text: "cpu=7" }
+  - { id: c, text: "(\"cpu\", 7)" }
+  - { id: d, text: "A TypeError" }
+answer: [b]
+explanation:
+  correct: "%s takes the first value as text and %d takes the second as an integer."
+  wrong:
+    a: "The operator fills the codes."
+    c: "The tuple supplies the values."
+    d: "The tuple has the right number of values."
+sources:
+  - url: https://docs.python.org/3/library/string.html
+    title: "string module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["Format String Syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

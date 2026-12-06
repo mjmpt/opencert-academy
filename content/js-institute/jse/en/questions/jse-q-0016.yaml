@@ -1,0 +1,30 @@
+id: jse-q-0016
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas sorts a list of types before writing a validation helper."
+question: "Select the TWO values that are primitive types."
+options:
+  - { id: a, text: "array" }
+  - { id: b, text: "string" }
+  - { id: c, text: "object" }
+  - { id: d, text: "bigint" }
+answer: [b, d]
+explanation:
+  correct: "The primitives include string, number, bigint, boolean, undefined, symbol and null. Arrays and objects are not primitives."
+  wrong:
+    a: "An array is an object, not a primitive."
+    c: "An object is not a primitive; primitives are the values that are not objects."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Primitive
+    title: "Primitive (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["BigInt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

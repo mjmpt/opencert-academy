@@ -1,0 +1,31 @@
+id: ai103-q-0067
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A records team wants scanned PDFs to become searchable PDFs with embedded text."
+question: "Which model supports the searchable PDF feature?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "prebuilt-invoice" }
+  - { id: d, text: "prebuilt-receipt" }
+answer: [a]
+explanation:
+  correct: "Only the Read OCR model, prebuilt-read, supports the searchable PDF capability."
+  wrong:
+    b: "Only the Read model supports this feature."
+    c: "Only the Read model supports this feature."
+    d: "Only the Read model supports this feature."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/read
+    title: "Document Intelligence read model"
+    checked: 2026-12-06
+    expect: ["prebuilt-read", "searchable PDF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0011
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.3.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script contains the literal 7.0."
+question: "The type of the literal 7.0 is ____."
+options:
+  - { id: a, text: "int" }
+  - { id: b, text: "float" }
+  - { id: c, text: "str" }
+  - { id: d, text: "bool" }
+answer: [b]
+explanation:
+  correct: "A numeric literal with a decimal point is a float, even if the fraction is zero."
+  wrong:
+    a: "The decimal point makes it a float."
+    c: "There are no quotes."
+    d: "Not a Boolean literal."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Numbers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

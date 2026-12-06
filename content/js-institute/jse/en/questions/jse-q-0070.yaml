@@ -1,0 +1,31 @@
+id: jse-q-0070
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate puts a statement in the file to pause the code, and reports that nothing stops."
+question: "The statement that tells the engine to pause the code at that point is ____."
+options:
+  - { id: a, text: "debugger" }
+  - { id: b, text: "pause" }
+  - { id: c, text: "break" }
+  - { id: d, text: "stop" }
+answer: [a]
+explanation:
+  correct: "The `debugger` statement pauses the code when the developer tools are open, and it does nothing when they are closed."
+  wrong:
+    b: "That is not a JavaScript statement."
+    c: "That statement ends a loop or a switch; it does not pause for the tools."
+    d: "That is not a JavaScript statement."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger
+    title: "debugger (MDN)"
+    checked: 2026-12-06
+    expect: ["debugger"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

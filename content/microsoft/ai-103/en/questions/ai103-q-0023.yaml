@@ -1,0 +1,31 @@
+id: ai103-q-0023
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service must always get an object with fixed fields from the model, with enum values and no extra text."
+question: "Which approach fits?"
+options:
+  - { id: a, text: "Structured outputs with responses.parse and a text_format class" }
+  - { id: b, text: "A longer system message asking for JSON" }
+  - { id: c, text: "Lower the temperature to 0" }
+  - { id: d, text: "Parse the answer with a regular expression" }
+answer: [a]
+explanation:
+  correct: "Structured outputs make the model follow your schema, and responses.parse returns a typed object."
+  wrong:
+    b: "A prompt request does not guarantee a schema."
+    c: "Low temperature does not enforce a schema."
+    d: "This is fragile."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
+    title: "Structured outputs"
+    checked: 2026-12-06
+    expect: ["responses.parse", "text_format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

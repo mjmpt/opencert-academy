@@ -1,0 +1,31 @@
+id: ai103-q-0050
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A chat app must redact personal data in each message before it is logged, within the request. A separate nightly job redacts stored PDF files."
+question: "Which PII features match?"
+options:
+  - { id: a, text: "Document PII for messages, Text PII for PDFs" }
+  - { id: b, text: "Text PII for messages, Document PII for PDFs" }
+  - { id: c, text: "Conversation PII for both" }
+  - { id: d, text: "Text PII for both" }
+answer: [b]
+explanation:
+  correct: "Text PII returns synchronous results for strings. Document PII handles PDF, DOCX and TXT files asynchronously from storage."
+  wrong:
+    a: "The pairing is reversed."
+    c: "It is for conversations and transcripts."
+    d: "Text PII handles strings, not native files."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/overview
+    title: "PII detection overview"
+    checked: 2026-12-06
+    expect: ["Text PII processes string-based payloads", "confidence-scored detections"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

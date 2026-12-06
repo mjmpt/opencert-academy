@@ -1,0 +1,31 @@
+id: pcep-q-0038
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "x = 15. The script has two separate if statements: if x > 10 prints A, and if x > 5 prints B."
+question: "What is printed?"
+options:
+  - { id: a, text: "A only" }
+  - { id: b, text: "B only" }
+  - { id: c, text: "Nothing" }
+  - { id: d, text: "A, then B" }
+answer: [d]
+explanation:
+  correct: "Separate if statements are all evaluated. With elif for the second test, only A would print."
+  wrong:
+    a: "Both conditions are checked."
+    b: "Both conditions are checked."
+    c: "Both conditions are true."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["if Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

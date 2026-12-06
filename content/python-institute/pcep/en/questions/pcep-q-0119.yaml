@@ -1,0 +1,31 @@
+id: pcep-q-0119
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.5]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function must change a variable that lives at the top level of the file."
+question: "The keyword that declares this inside the function is ____."
+options:
+  - { id: a, text: "global" }
+  - { id: b, text: "nonlocal" }
+  - { id: c, text: "static" }
+  - { id: d, text: "extern" }
+answer: [a]
+explanation:
+  correct: "global tells Python that assignments to the name refer to the global variable."
+  wrong:
+    b: "It is for enclosing functions."
+    c: "Not a Python keyword."
+    d: "Not a Python keyword."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["global"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

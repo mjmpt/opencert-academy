@@ -1,0 +1,31 @@
+id: jse-q-0055
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A page shows the wrong counter value, and the reviewer points at two variables with the same name."
+question: "Code runs `let counter = 100; function show() { const counter = 5; console.log(counter); } show(); console.log(counter);`. What do the two `console.log` calls print?"
+options:
+  - { id: a, text: "100 and then 100" }
+  - { id: b, text: "5 and then 100" }
+  - { id: c, text: "5 and then 5" }
+  - { id: d, text: "`undefined` and then 100" }
+answer: [b]
+explanation:
+  correct: "Inside the function the local `counter` hides the outer one, so the call prints 5, and the outer variable is unchanged, so the last line prints 100."
+  wrong:
+    a: "The inner declaration does not change the outer one, but the call prints the inner value."
+    c: "The outer variable keeps its own value, so the last line prints 100."
+    d: "The inner `counter` is given its value before it is printed."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Scope
+    title: "Scope (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

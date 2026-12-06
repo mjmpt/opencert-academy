@@ -1,0 +1,30 @@
+id: jse-q-0019
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A search box treats the value 0 as \"missing\", and the team wants to fix the condition."
+question: "Select the TWO values that are falsy in a condition."
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "\"0\"" }
+  - { id: c, text: "[]" }
+  - { id: d, text: "\"\"" }
+answer: [a, d]
+explanation:
+  correct: "The eight falsy values are false, 0, -0, 0n, \"\", null, undefined and NaN. The text \"0\" and the empty array [] are truthy."
+  wrong:
+    b: "That is a non-empty string, so it is truthy."
+    c: "An empty array is truthy; only the eight listed values are falsy."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Falsy
+    title: "Falsy (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["falsy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

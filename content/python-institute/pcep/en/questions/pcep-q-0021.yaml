@@ -1,0 +1,31 @@
+id: pcep-q-0021
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer evaluates a mixed expression."
+question: "What does print(10 / 4 * 2) display?"
+options:
+  - { id: a, text: "1.25" }
+  - { id: b, text: "5" }
+  - { id: c, text: "4.0" }
+  - { id: d, text: "5.0" }
+answer: [d]
+explanation:
+  correct: "/ and * have the same precedence and go left to right: 10 / 4 is 2.5, and 2.5 * 2 is 5.0."
+  wrong:
+    a: "That would be 10 / (4 * 2)."
+    b: "/ always returns a float."
+    c: "Not the result of this order."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

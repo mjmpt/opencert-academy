@@ -1,0 +1,31 @@
+id: pcep-q-0005
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer wants to name a variable that holds a course category."
+question: "Which name is NOT allowed because it is a keyword?"
+options:
+  - { id: a, text: "category" }
+  - { id: b, text: "class" }
+  - { id: c, text: "Class" }
+  - { id: d, text: "klass" }
+answer: [b]
+explanation:
+  correct: "class is reserved by Python and cannot be used as an identifier. Capitalized Class is a different, legal name."
+  wrong:
+    a: "An ordinary identifier."
+    c: "Names are case sensitive, and Class is not a keyword."
+    d: "An ordinary identifier."
+sources:
+  - url: https://docs.python.org/3/reference/lexical_analysis.html
+    title: "Lexical analysis (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Identifiers and keywords"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

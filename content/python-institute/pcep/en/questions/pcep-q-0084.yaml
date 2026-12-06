@@ -1,0 +1,31 @@
+id: pcep-q-0084
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs print(\"ana\" in {\"user\": \"ana\"})."
+question: "What is displayed?"
+options:
+  - { id: a, text: "True" }
+  - { id: b, text: "False" }
+  - { id: c, text: "ana" }
+  - { id: d, text: "A TypeError" }
+answer: [b]
+explanation:
+  correct: "The in operator tests keys. The only key here is \"user\"."
+  wrong:
+    a: "in checks keys, not values."
+    c: "in gives a Boolean."
+    d: "The test is valid for dictionaries."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Dictionaries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

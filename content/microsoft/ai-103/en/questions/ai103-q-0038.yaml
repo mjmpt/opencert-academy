@@ -1,0 +1,31 @@
+id: ai103-q-0038
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Python app edits an existing image with a mask."
+question: "Call client.images.____ to modify the given image."
+options:
+  - { id: a, text: "generate" }
+  - { id: b, text: "edit" }
+  - { id: c, text: "variation" }
+  - { id: d, text: "mask" }
+answer: [b]
+explanation:
+  correct: "images.generate creates a new image, and images.edit modifies provided images, with an optional mask."
+  wrong:
+    a: "images.generate creates a new image from a prompt. It does not modify a given image."
+    c: "variation is not the call for editing an image with a mask."
+    d: "The mask is a parameter of the edit call, not a method."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+    title: "Image generation"
+    checked: 2026-12-06
+    expect: ["gpt-image", "mask"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

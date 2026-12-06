@@ -1,0 +1,31 @@
+id: pcep-q-0098
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script rounds a number for display with a format specifier."
+question: "print(f\"{3.14159:.2f}\") displays ____."
+options:
+  - { id: a, text: "3.1" }
+  - { id: b, text: "3.142" }
+  - { id: c, text: "3.15" }
+  - { id: d, text: "3.14" }
+answer: [d]
+explanation:
+  correct: "The specifier .2f means fixed-point with two decimals."
+  wrong:
+    a: "Two decimals are requested."
+    b: "Three decimals would need .3f."
+    c: "The value rounds down at the third decimal."
+sources:
+  - url: https://docs.python.org/3/library/string.html
+    title: "string module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["Format Specification Mini-Language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

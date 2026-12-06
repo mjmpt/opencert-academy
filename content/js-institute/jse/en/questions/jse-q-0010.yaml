@@ -1,0 +1,31 @@
+id: jse-q-0010
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A ticket says a variable is not there \"even though it is declared a few lines below\"."
+question: "Code reads a let variable before the line that declares it. What happens?"
+options:
+  - { id: a, text: "A ReferenceError is raised, because the name is in the temporal dead zone" }
+  - { id: b, text: "`undefined` is printed, because the name is hoisted without a value" }
+  - { id: c, text: "The declaration runs first, and the value is printed" }
+  - { id: d, text: "A SyntaxError stops the file before it runs" }
+answer: [a]
+explanation:
+  correct: "From the start of the block until the declaration line runs, a let or const name is in the temporal dead zone, and reading it raises a ReferenceError."
+  wrong:
+    b: "That is what var does; a let name in the dead zone raises an error."
+    c: "The declaration line has not run yet when the read happens."
+    d: "The code parses fine; the error happens when the read runs."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
+    title: "let (MDN)"
+    checked: 2026-12-06
+    expect: ["temporal dead zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0134
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script reads a file line by line and runs print(line) for each line, but the output shows a blank line after every line."
+question: "What is the cause?"
+options:
+  - { id: a, text: "The file was opened in the wrong mode" }
+  - { id: b, text: "print always adds two new lines" }
+  - { id: c, text: "Each line read from the file ends with a new line character that print does not remove" }
+  - { id: d, text: "The file contains empty lines between all rows" }
+answer: [c]
+explanation:
+  correct: "Strip the line, for example with line.strip(), before printing."
+  wrong:
+    a: "The mode does not add lines."
+    b: "It adds one."
+    d: "The lines are consecutive in the file."
+sources:
+  - url: https://docs.python.org/3/tutorial/inputoutput.html
+    title: "Input and Output (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Reading and Writing Files"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

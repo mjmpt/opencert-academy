@@ -1,0 +1,31 @@
+id: jse-q-0039
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The seat prompt must ask at least once, even when the first answer is already valid."
+question: "How does a `do...while` loop differ from a `while` loop?"
+options:
+  - { id: a, text: "It checks the condition before the body" }
+  - { id: b, text: "It runs the body first and checks the condition after" }
+  - { id: c, text: "It can only run once" }
+  - { id: d, text: "It needs no condition" }
+answer: [b]
+explanation:
+  correct: "A `do...while` loop runs its body first and tests the condition after, so the body always runs at least once."
+  wrong:
+    a: "That is the `while` loop."
+    c: "It runs again as long as the condition is true."
+    d: "It ends with a condition and a semicolon."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while
+    title: "do...while (MDN)"
+    checked: 2026-12-06
+    expect: ["do...while"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: ai103-q-0015
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team adds a guardrail for an agent that calls tools."
+question: "Select the TWO intervention points that apply to agents but not to a plain model call."
+options:
+  - { id: a, text: "User input" }
+  - { id: b, text: "Tool call" }
+  - { id: c, text: "Output" }
+  - { id: d, text: "Tool response" }
+answer: [b, d]
+explanation:
+  correct: "Model calls use user input and output. Agents add tool call and tool response intervention points."
+  wrong:
+    a: "This point applies to model calls too."
+    c: "This point applies to model calls too."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/guardrails/intervention-points
+    title: "Intervention points and controls"
+    checked: 2026-12-06
+    expect: ["Tool call", "Tool response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0106
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function is def f(): return 1, and the next line inside the function body is print(\"x\")."
+question: "What does calling f() display and return?"
+options:
+  - { id: a, text: "It prints x, then returns 1" }
+  - { id: b, text: "It prints x and returns None" }
+  - { id: c, text: "It prints nothing and returns 1" }
+  - { id: d, text: "A SyntaxError" }
+answer: [c]
+explanation:
+  correct: "return terminates the call, so the print after it never runs."
+  wrong:
+    a: "return ends the call at once."
+    b: "The return runs first."
+    d: "Code after return is legal, it just never runs."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["return"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

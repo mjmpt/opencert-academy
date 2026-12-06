@@ -1,0 +1,31 @@
+id: jse-q-0035
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas routes a support form value to a team mailbox, and a value that arrives as text lands in the wrong one."
+question: "A `switch` compares its value with a case label using which rule?"
+options:
+  - { id: a, text: "Loose equality, so the text `\"1\"` matches the number `1`" }
+  - { id: b, text: "Strict equality, so the text `\"1\"` does not match the number `1`" }
+  - { id: c, text: "A rule that depends on the type of the value" }
+  - { id: d, text: "Text equality, so only string labels can ever match" }
+answer: [b]
+explanation:
+  correct: "A switch compares with strict equality, the same rule as `===`, so the text `\"1\"` does not match a `case 1` label."
+  wrong:
+    a: "No type conversion takes place inside a switch."
+    c: "Every comparison inside a switch is strict."
+    d: "A number label can match a number value."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch
+    title: "switch (MDN)"
+    checked: 2026-12-06
+    expect: ["switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

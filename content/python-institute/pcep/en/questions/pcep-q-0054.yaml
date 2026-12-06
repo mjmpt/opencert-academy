@@ -1,0 +1,31 @@
+id: pcep-q-0054
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script counts passes: for i in range(3): for j in range(2): count += 1, with count starting at 0."
+question: "What is count at the end?"
+options:
+  - { id: a, text: "2" }
+  - { id: b, text: "3" }
+  - { id: c, text: "5" }
+  - { id: d, text: "6" }
+answer: [d]
+explanation:
+  correct: "The inner loop runs 2 times for each of the 3 outer passes."
+  wrong:
+    a: "The inner loop restarts for every outer pass."
+    b: "The inner loop runs more than once per pass."
+    c: "The loops multiply, they do not add."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["for Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

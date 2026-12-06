@@ -1,0 +1,31 @@
+id: pcep-q-0017
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The exponent operator is right-associative."
+question: "print(2 ** 3 ** 2) displays ____."
+options:
+  - { id: a, text: "64" }
+  - { id: b, text: "512" }
+  - { id: c, text: "36" }
+  - { id: d, text: "256" }
+answer: [b]
+explanation:
+  correct: "3 ** 2 is evaluated first and gives 9. Then 2 ** 9 is 512."
+  wrong:
+    a: "That would be (2 ** 3) ** 2."
+    c: "Not a power result."
+    d: "That is 2 ** 8."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

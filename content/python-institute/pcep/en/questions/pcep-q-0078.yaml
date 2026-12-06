@@ -1,0 +1,31 @@
+id: pcep-q-0078
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs: record = (\"web1\", [80]), then record[1].append(443), then print(record)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "A TypeError, because tuples are immutable" }
+  - { id: b, text: "('web1', [80])" }
+  - { id: c, text: "('web1', [80, 443])" }
+  - { id: d, text: "('web1', 80, 443)" }
+answer: [c]
+explanation:
+  correct: "A tuple keeps referring to the same objects, and a list object inside it can still change."
+  wrong:
+    a: "The tuple itself is not changed, only the list inside it."
+    b: "The list inside the tuple was changed."
+    d: "The list stays a list."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Tuples and Sequences"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

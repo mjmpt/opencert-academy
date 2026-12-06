@@ -1,0 +1,29 @@
+id: ai103-q-0042
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team analyzes training videos with the prebuilt video search analyzer."
+question: "Select the THREE parts that the output includes."
+options:
+  - { id: a, text: "A transcript in WEBVTT format" }
+  - { id: b, text: "Key frames" }
+  - { id: c, text: "A trained custom model" }
+  - { id: d, text: "Automatic scene segmentation" }
+answer: [a, b, d]
+explanation:
+  correct: "The prebuilt-videoSearch output includes a WEBVTT transcript, key frames, segment descriptions and automatic scene segmentation."
+  wrong:
+    c: "The analyzer does not return a trained model."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview
+    title: "Content Understanding video solutions"
+    checked: 2026-12-06
+    expect: ["prebuilt-videoSearch", "Automatic scene segmentation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

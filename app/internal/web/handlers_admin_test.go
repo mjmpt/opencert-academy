@@ -116,7 +116,7 @@ explanation:
 	}
 	ts := httptest.NewServer(srv.Handler())
 	t.Cleanup(ts.Close)
-	return &env{t, ts, mm, st}
+	return &env{t, ts, mm, st, lib}
 }
 
 func TestAdminReportsLoadsReportedLanguage(t *testing.T) {

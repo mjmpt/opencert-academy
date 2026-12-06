@@ -1,0 +1,31 @@
+id: pcep-q-0052
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script needs the size of a numeric range."
+question: "What does print(len(range(1, 6))) display?"
+options:
+  - { id: a, text: "6" }
+  - { id: b, text: "4" }
+  - { id: c, text: "5" }
+  - { id: d, text: "1" }
+answer: [c]
+explanation:
+  correct: "range(1, 6) holds 1, 2, 3, 4 and 5."
+  wrong:
+    a: "The stop value is excluded."
+    b: "The start value is included."
+    d: "len counts the values."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["range"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

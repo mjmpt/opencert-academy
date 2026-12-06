@@ -1,0 +1,31 @@
+id: jse-q-0002
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate asks which environment lets the team's code read files, listen for network requests and talk to databases."
+question: "Which environment runs server-side JavaScript?"
+options:
+  - { id: a, text: "The visitor's browser, through the document object" }
+  - { id: b, text: "The DOM, because it stores all page data" }
+  - { id: c, text: "The V8 compiler, which builds the machine code first" }
+  - { id: d, text: "Node.js, which runs outside any browser" }
+answer: [d]
+explanation:
+  correct: "Server-side JavaScript runs on a server, and the popular environment for it is Node.js. It has no document object because there is no page."
+  wrong:
+    a: "That is client-side code, which runs on the visitor's own device."
+    b: "The DOM belongs to the browser; it is not a place where code runs."
+    c: "V8 is an engine, and compiling is not a step you run yourself."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction
+    title: "JavaScript Guide: Introduction (MDN)"
+    checked: 2026-12-06
+    expect: ["Node.js"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

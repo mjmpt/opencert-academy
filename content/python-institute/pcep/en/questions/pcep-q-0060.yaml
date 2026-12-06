@@ -1,0 +1,31 @@
+id: pcep-q-0060
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs: for n in [1, 3, 5]: if n % 2 == 0: break, with an else clause on the for loop that prints none."
+question: "What is printed?"
+options:
+  - { id: a, text: "Nothing" }
+  - { id: b, text: "1" }
+  - { id: c, text: "An error, because for cannot have else" }
+  - { id: d, text: "none" }
+answer: [d]
+explanation:
+  correct: "The loop else runs when the loop finishes without a break. No number is even, so break never runs."
+  wrong:
+    a: "The loop ends normally."
+    b: "Nothing in the loop prints the value."
+    c: "A loop may have an else clause."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["break and continue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

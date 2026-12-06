@@ -1,0 +1,31 @@
+id: ai103-q-0029
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team plans five specialist agents for a simple FAQ bot."
+question: "What does the guidance recommend?"
+options:
+  - { id: a, text: "Always use five agents for clarity" }
+  - { id: b, text: "Use a separate agent for every sentence" }
+  - { id: c, text: "Prefer one agent with the right tools and split only for clear reasons" }
+  - { id: d, text: "Avoid tools and rely on the model alone" }
+answer: [c]
+explanation:
+  correct: "A single agent with tools is simpler to build, test and trace. Split only when roles, permissions or scale require it."
+  wrong:
+    a: "More agents add cost and failure points."
+    b: "This is excessive."
+    d: "Tools are how agents act and retrieve data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+    title: "Foundry Agent Service overview"
+    checked: 2026-12-06
+    expect: ["agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

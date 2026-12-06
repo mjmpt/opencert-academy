@@ -1,0 +1,31 @@
+id: pcep-q-0095
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs word = \"disk\", then word.upper() on its own line, then print(word)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "DISK" }
+  - { id: b, text: "Disk" }
+  - { id: c, text: "An error, because the result is unused" }
+  - { id: d, text: "disk" }
+answer: [d]
+explanation:
+  correct: "String methods return new strings and never change the original. The result must be assigned."
+  wrong:
+    a: "The result of upper() was not stored."
+    b: "upper does not capitalize only the first letter."
+    c: "Unused results are legal."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["str.upper"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

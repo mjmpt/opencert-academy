@@ -1,0 +1,31 @@
+id: pcep-q-0027
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script joins values without any separator."
+question: "print(\"a\", \"b\", sep=\"\") displays ____."
+options:
+  - { id: a, text: "ab" }
+  - { id: b, text: "a b" }
+  - { id: c, text: "a,b" }
+  - { id: d, text: "ba" }
+answer: [a]
+explanation:
+  correct: "sep sets the text between values. An empty string joins them directly."
+  wrong:
+    b: "The default separator is a space, but sep is empty here."
+    c: "No comma is added."
+    d: "The order is kept."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["print", "sep"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

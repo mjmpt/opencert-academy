@@ -1,0 +1,31 @@
+id: jse-q-0032
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The team picks a dialog for a yes or no question in the staff tool."
+question: "The dialog that returns true for OK and false for Cancel is ____."
+options:
+  - { id: a, text: "alert" }
+  - { id: b, text: "prompt" }
+  - { id: c, text: "window" }
+  - { id: d, text: "confirm" }
+answer: [d]
+explanation:
+  correct: "The confirm dialog shows a message with OK and Cancel buttons and returns true for OK and false for Cancel."
+  wrong:
+    a: "The alert has only an OK button and returns undefined."
+    b: "The prompt has a text field and returns text or null."
+    c: "window is the object the dialogs belong to, not a dialog itself."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
+    title: "Window: confirm() method (MDN)"
+    checked: 2026-12-06
+    expect: ["confirm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

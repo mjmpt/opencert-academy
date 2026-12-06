@@ -1,0 +1,31 @@
+id: ai103-q-0044
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A moderation service calls the Content Safety image analysis API."
+question: "Which severity values can an image result return?"
+options:
+  - { id: a, text: "0 to 10 in steps of one" }
+  - { id: b, text: "0, 2, 4 or 6" }
+  - { id: c, text: "Only safe or unsafe" }
+  - { id: d, text: "1 to 5" }
+answer: [b]
+explanation:
+  correct: "The image moderation API supports only the FourSeverityLevels output, so values are 0, 2, 4 and 6."
+  wrong:
+    a: "The image API does not use this scale."
+    c: "The API returns four severity levels."
+    d: "The image API does not use this scale."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image
+    title: "Content Safety image quickstart"
+    checked: 2026-12-06
+    expect: ["FourSeverityLevels"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

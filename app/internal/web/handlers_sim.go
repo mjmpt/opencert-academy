@@ -181,6 +181,16 @@ func (s *Server) simSubmit(w http.ResponseWriter, r *http.Request) {
 		if !q.Multi() && len(picked) > 1 {
 			picked = picked[:1]
 		}
+		// A typed answer: app.js ticks the matching (hidden) option while
+		// the learner types; without JavaScript, or for an accepted spelling
+		// that is not an option text, the server matches the text itself.
+		if q.Fill() && len(picked) == 0 {
+			if v := r.PostFormValue("t_" + id); len(v) <= 200 {
+				if m := q.MatchFill(v); m != "" {
+					picked = []string{m}
+				}
+			}
+		}
 		if len(picked) > 0 {
 			answers[id] = picked
 		}

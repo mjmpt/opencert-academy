@@ -1,0 +1,31 @@
+id: jse-q-0006
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas checks what a debug line prints before he ships it."
+question: "What does `console.log(\"Total:\", 3 * 4)` print?"
+options:
+  - { id: a, text: "`Total: 12`" }
+  - { id: b, text: "`Total:12`" }
+  - { id: c, text: "`Total: 34`" }
+  - { id: d, text: "`Total: undefined`" }
+answer: [a]
+explanation:
+  correct: "console.log prints its arguments separated by spaces, and it calculates the expression 3 * 4 first, which gives 12."
+  wrong:
+    b: "console.log separates its arguments with a space."
+    c: "The expression `3 * 4` is calculated first and gives 12."
+    d: "Both arguments have values, so nothing prints as undefined."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/console/log_static
+    title: "console: log() static method (MDN)"
+    checked: 2026-12-06
+    expect: ["log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

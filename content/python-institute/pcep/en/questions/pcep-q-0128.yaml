@@ -1,0 +1,31 @@
+id: pcep-q-0128
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A try block prints a, then calls int(\"x\"), then prints b. The branch except ValueError prints c."
+question: "What is displayed?"
+options:
+  - { id: a, text: "a, b, c" }
+  - { id: b, text: "a, b" }
+  - { id: c, text: "a, then c" }
+  - { id: d, text: "c only" }
+answer: [c]
+explanation:
+  correct: "The statements before the failure run, the rest of the try block is skipped, and the handler runs."
+  wrong:
+    a: "The line after the failure is skipped."
+    b: "The except branch also runs."
+    d: "The first line runs before the failure."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["try", "except"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

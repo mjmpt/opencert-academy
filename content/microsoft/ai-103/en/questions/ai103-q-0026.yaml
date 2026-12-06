@@ -1,0 +1,31 @@
+id: ai103-q-0026
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A shopping agent uses a memory store. One user's preferences must never appear for another user."
+question: "What isolates memories per user?"
+options:
+  - { id: a, text: "The model deployment name" }
+  - { id: b, text: "The scope value on the memory store calls" }
+  - { id: c, text: "The agent version number" }
+  - { id: d, text: "The temperature setting" }
+answer: [b]
+explanation:
+  correct: "Memory is isolated by scope, for example a user ID, so one user's memories are not returned for another."
+  wrong:
+    a: "The deployment name does not isolate memory."
+    c: "Versions do not isolate users."
+    d: "Temperature affects randomness only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage
+    title: "Create and use memory"
+    checked: 2026-12-06
+    expect: ["scope", "MemorySearchPreviewTool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

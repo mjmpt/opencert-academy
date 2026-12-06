@@ -1,0 +1,31 @@
+id: pcep-q-0006
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script contains these lines, with the indentation shown by the words in brackets. Line 1: temperature = 31. Line 2: if temperature > 30:. Line 3 (indented, four spaces): print(\"High\"). Line 4 (not indented): print(\"Done\")."
+question: "What does the script print?"
+options:
+  - { id: a, text: "Only High" }
+  - { id: b, text: "Only Done" }
+  - { id: c, text: "High, then Done on the next line" }
+  - { id: d, text: "Nothing, because of an indentation error" }
+answer: [c]
+explanation:
+  correct: "The condition is true, so the indented block runs. The last line is outside the block and always runs."
+  wrong:
+    a: "Line 4 is outside the if block and always runs."
+    b: "The condition is true, so line 3 runs too."
+    d: "The indentation is consistent."
+sources:
+  - url: https://docs.python.org/3/reference/lexical_analysis.html
+    title: "Lexical analysis (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Indentation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

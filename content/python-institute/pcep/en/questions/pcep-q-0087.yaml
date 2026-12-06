@@ -1,0 +1,31 @@
+id: pcep-q-0087
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs d = {\"a\": 1} and then print(d[\"b\"])."
+question: "What happens?"
+options:
+  - { id: a, text: "A KeyError is raised" }
+  - { id: b, text: "It prints None" }
+  - { id: c, text: "It prints 0" }
+  - { id: d, text: "It adds the key b" }
+answer: [a]
+explanation:
+  correct: "Square brackets raise KeyError for a missing key."
+  wrong:
+    b: "Only get returns None."
+    c: "No default exists."
+    d: "Reading never adds keys."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["KeyError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

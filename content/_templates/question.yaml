@@ -5,7 +5,12 @@ id: az900-q-0000
 exam: az-900                       # id from data/exam-registry.yaml
 exam_version: "skills measured as of 2026-07-20"
 objective_ids: [az900-2.3]         # at least one, must exist in the registry
-type: single                       # single | multi | order | match | case-study
+type: single                       # single | multi | fill (order | match | case-study not built yet)
+# fill: the learner types the answer. The options are the autocomplete list
+# (exact code, command or name text, one of them right, kept in English in
+# translations). Optional for fill only:
+#   accept: ["other spelling"]       # also counts as right
+#   fold_case: true                  # ignore letter case (never for case-sensitive code)
 difficulty_target: medium          # easy | medium | hard
 origin: human                      # human | ai-draft
 lang: en

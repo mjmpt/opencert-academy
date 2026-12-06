@@ -1,0 +1,31 @@
+id: pcep-q-0053
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer runs for i in range(5, 0): print(i)."
+question: "What happens?"
+options:
+  - { id: a, text: "Nothing is printed, because the range is empty" }
+  - { id: b, text: "5, 4, 3, 2, 1 are printed" }
+  - { id: c, text: "A ValueError is raised" }
+  - { id: d, text: "An infinite loop starts" }
+answer: [a]
+explanation:
+  correct: "The default step is 1, so the sequence cannot move from 5 to 0, and it holds no values."
+  wrong:
+    b: "A positive step cannot count down."
+    c: "An empty range is valid."
+    d: "The range is finite."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["The range() Function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

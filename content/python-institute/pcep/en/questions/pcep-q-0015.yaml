@@ -1,0 +1,31 @@
+id: pcep-q-0015
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A style guide review asks which variable name follows PEP 8."
+question: "Which name is the PEP 8 recommendation for an ordinary variable that holds a retry limit?"
+options:
+  - { id: a, text: "MaxRetries" }
+  - { id: b, text: "maxRetries" }
+  - { id: c, text: "MAX-RETRIES" }
+  - { id: d, text: "max_retries" }
+answer: [d]
+explanation:
+  correct: "PEP 8 recommends lowercase words separated by underscores for variable names."
+  wrong:
+    a: "Capitalized words are for class names."
+    b: "Mixed case is not the PEP 8 style for variables."
+    c: "Hyphens are not valid in names."
+sources:
+  - url: https://peps.python.org/pep-0008/
+    title: "PEP 8, Style Guide for Python Code"
+    checked: 2026-12-05
+    expect: ["Naming Conventions", "lowercase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

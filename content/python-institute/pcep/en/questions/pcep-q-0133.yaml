@@ -1,0 +1,31 @@
+id: pcep-q-0133
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script must replace the whole content of a file with a new text, creating the file if it is missing."
+question: "The mode string for this is ____."
+options:
+  - { id: a, text: "w" }
+  - { id: b, text: "r" }
+  - { id: c, text: "a" }
+  - { id: d, text: "rw" }
+answer: [a]
+explanation:
+  correct: "Mode w truncates the file when it opens it."
+  wrong:
+    b: "It needs an existing file and only reads."
+    c: "It keeps the old content."
+    d: "Not a valid mode string."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["open"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

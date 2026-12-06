@@ -1,0 +1,31 @@
+id: ai103-q-0058
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A conference needs speech-to-speech translation where speakers switch languages and the input language is not known in advance."
+question: "Which feature fits?"
+options:
+  - { id: a, text: "Standard speech translation with a fixed source language" }
+  - { id: b, text: "Batch transcription" }
+  - { id: c, text: "Live Interpreter" }
+  - { id: d, text: "Text to speech only" }
+answer: [c]
+explanation:
+  correct: "Live Interpreter identifies the spoken language continuously and supports language switching in one session."
+  wrong:
+    a: "The source language must be set."
+    b: "It is asynchronous and not interpretation."
+    d: "It does not translate."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-translation
+    title: "Speech translation"
+    checked: 2026-12-06
+    expect: ["Live Interpreter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

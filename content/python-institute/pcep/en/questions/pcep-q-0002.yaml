@@ -1,0 +1,31 @@
+id: pcep-q-0002
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script that totals disk sizes runs to the end without any message, but the total is ten times too large because the sizes were entered in tens of gigabytes."
+question: "Which kind of error is this?"
+options:
+  - { id: a, text: "A syntax error found by the compiler" }
+  - { id: b, text: "A semantic (logic) error that Python cannot detect" }
+  - { id: c, text: "A lexical error caused by an invalid symbol" }
+  - { id: d, text: "A ZeroDivisionError raised at run time" }
+answer: [b]
+explanation:
+  correct: "The program does what was written, but what was written does not solve the problem. Only a person or a test with a known result finds this."
+  wrong:
+    a: "The code is grammatically valid, so it compiles."
+    c: "All symbols in the script are valid."
+    d: "No exception was raised."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

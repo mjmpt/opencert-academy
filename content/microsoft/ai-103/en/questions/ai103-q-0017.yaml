@@ -1,0 +1,31 @@
+id: ai103-q-0017
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A model deployment uses a strict guardrail. An agent built on that deployment has its own, looser guardrail."
+question: "Which guardrail applies to the agent?"
+options:
+  - { id: a, text: "The stricter of the two" }
+  - { id: b, text: "Both, applied one after the other" }
+  - { id: c, text: "The model guardrail only" }
+  - { id: d, text: "The agent guardrail only, which fully overrides the model guardrail" }
+answer: [d]
+explanation:
+  correct: "An agent guardrail replaces the guardrail of its model for that agent, so review it carefully."
+  wrong:
+    a: "The documentation does not describe merging by strictness."
+    b: "They are not stacked."
+    c: "The agent guardrail takes priority for the agent."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview
+    title: "Guardrails and controls overview"
+    checked: 2026-12-06
+    expect: ["intervention points", "Blocking levels"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

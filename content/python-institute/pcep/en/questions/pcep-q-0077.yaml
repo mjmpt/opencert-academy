@@ -1,0 +1,31 @@
+id: pcep-q-0077
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tuple with one element is created."
+question: "print(len((7,))) displays ____."
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "1" }
+  - { id: c, text: "7" }
+  - { id: d, text: "2" }
+answer: [b]
+explanation:
+  correct: "The trailing comma makes a tuple with one element, so its length is 1."
+  wrong:
+    a: "The tuple holds one element."
+    c: "len counts elements, not values."
+    d: "There is no second element after the comma."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Tuples and Sequences"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

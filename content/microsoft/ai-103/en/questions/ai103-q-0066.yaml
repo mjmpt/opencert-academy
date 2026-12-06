@@ -1,0 +1,31 @@
+id: ai103-q-0066
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs text, tables and check boxes from scanned forms, with Markdown output for chunking."
+question: "Which Document Intelligence model fits?"
+options:
+  - { id: a, text: "prebuilt-read" }
+  - { id: b, text: "prebuilt-layout" }
+  - { id: c, text: "A custom image generator" }
+  - { id: d, text: "Language detection" }
+answer: [b]
+explanation:
+  correct: "The layout model extracts text, tables, selection marks and structure, and it can output Markdown."
+  wrong:
+    a: "Read returns text and not the structure of tables and check boxes."
+    c: "This is not a document extraction model."
+    d: "It detects language only."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout
+    title: "Document Intelligence layout model"
+    checked: 2026-12-06
+    expect: ["Geometric roles", "selection marks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

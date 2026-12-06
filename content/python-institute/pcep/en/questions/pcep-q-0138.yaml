@@ -1,0 +1,31 @@
+id: pcep-q-0138
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script holds writer = csv.writer(f) and wants to write the list [\"web1\", 35] as one row."
+question: "The method call is writer.____(row)."
+options:
+  - { id: a, text: "write" }
+  - { id: b, text: "writerows" }
+  - { id: c, text: "writerow" }
+  - { id: d, text: "append" }
+answer: [c]
+explanation:
+  correct: "writerow writes one row, and writerows writes many."
+  wrong:
+    a: "csv writers do not have this method."
+    b: "It writes a list of rows."
+    d: "Not a writer method."
+sources:
+  - url: https://docs.python.org/3/library/csv.html
+    title: "csv module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["writer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

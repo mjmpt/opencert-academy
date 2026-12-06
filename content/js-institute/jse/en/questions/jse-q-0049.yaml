@@ -1,0 +1,31 @@
+id: jse-q-0049
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new hire asks what happens when the code writes the name of a function without brackets."
+question: "What is the difference between `greet` and `greet()` when `greet` is a declared function?"
+options:
+  - { id: a, text: "`greet` runs the function, and `greet()` stores its name" }
+  - { id: b, text: "Both run the function" }
+  - { id: c, text: "`greet` is the function itself, and `greet()` runs it" }
+  - { id: d, text: "Both give the function itself" }
+answer: [c]
+explanation:
+  correct: "The name alone refers to the function, and the brackets call it, so the body runs and the call gives the return value."
+  wrong:
+    a: "The brackets are what run the call."
+    b: "Writing the name alone only refers to the function."
+    d: "The brackets run the function and give its return value."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function
+    title: "function declaration (MDN)"
+    checked: 2026-12-06
+    expect: ["function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

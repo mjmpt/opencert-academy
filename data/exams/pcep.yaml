@@ -1,0 +1,79 @@
+# Python Institute (OpenEDG), exam PCEP-30-03. Facts read on 2026-12-05 from pythoninstitute.org/pcep and pythoninstitute.org/pcep-exam-syllabus.
+exams:
+  - id: pcep
+    vendor: Python Institute (OpenEDG)
+    name: "PCEP: Certified Entry-Level Python Programmer"
+    code: PCEP-30-03
+    version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "Not listed on the certification page. The site is offered in English and Japanese; exam languages to confirm."
+    question_count: "35"
+    question_types: [single-select, multiple-select, interactive, scenario-based]
+    duration_minutes: 50
+    passing_score: "70%"
+    aliases: ["PCEP", "PCEP-30-03", "Certified Entry-Level Python Programmer"]
+    practice: { questions: 35, minutes: 50, percent: true, pass: 70 }
+    price_usd: "to confirm (voucher sold in the OpenEDG store, pricing depends on product and currency)"
+    retirement: "not stated for PCEP-30-03. Credential validity 5 years."
+    level: fundamentals
+    checked: 2026-12-05
+    sources:
+      - https://pythoninstitute.org/pcep
+      - https://pythoninstitute.org/pcep-exam-syllabus
+    domains:
+      - id: pcep-1
+        name: Computer Programming and Python Fundamentals
+        weight: "17%"
+        objectives:
+          - { id: pcep-1.1.1, name: Explain the fundamental concepts of programming language structure and code execution }
+          - { id: pcep-1.2.1, name: Apply the fundamental structural rules of Python programs }
+          - { id: pcep-1.3.1, name: Represent data using Python literals }
+          - { id: pcep-1.3.2, name: Create and manage variables according to Python naming conventions }
+          - { id: pcep-1.4.1, name: Use operators and expressions }
+          - { id: pcep-1.4.2, name: Perform console I/O operations and type conversions }
+      - id: pcep-2
+        name: "Control Flow: Conditional Blocks and Loops"
+        weight: "23%"
+        objectives:
+          - { id: pcep-2.1.1, name: Control program flow using if and if-else statements }
+          - { id: pcep-2.1.2, name: Select among multiple execution paths using if-elif-else statements }
+          - { id: pcep-2.1.3, name: Construct compound and nested conditional structures }
+          - { id: pcep-2.2.1, name: Create condition-controlled loops using while }
+          - { id: pcep-2.2.2, name: Iterate through sequences and iterable objects using for and in }
+          - { id: pcep-2.2.3, name: Generate numeric iterations using range() }
+          - { id: pcep-2.2.4, name: Construct nested loops and combined control structures }
+          - { id: pcep-2.2.5, name: Control loop execution using break, continue, and pass }
+      - id: pcep-3
+        name: "Data Collections: Lists, Tuples, Sets, Dictionaries, and Strings"
+        weight: "26%"
+        objectives:
+          - { id: pcep-3.1.1, name: Construct lists and access their elements }
+          - { id: pcep-3.1.2, name: "Modify, search, sort, and iterate through lists" }
+          - { id: pcep-3.1.3, name: "Create, access, and modify multidimensional lists" }
+          - { id: pcep-3.2.1, name: "Construct, access, and use tuples effectively" }
+          - { id: pcep-3.3.1, name: Collect and process unique values using sets }
+          - { id: pcep-3.4.1, name: "Construct, modify, and process dictionary data" }
+          - { id: pcep-3.5.1, name: Construct strings and access their contents }
+          - { id: pcep-3.5.2, name: Process and transform strings }
+          - { id: pcep-3.5.3, name: Format values as strings }
+      - id: pcep-4
+        name: Functions and Exceptions
+        weight: "20%"
+        objectives:
+          - { id: pcep-4.1.1, name: Define and invoke user-defined functions }
+          - { id: pcep-4.1.2, name: Return values from functions }
+          - { id: pcep-4.1.3, name: Define parameters and pass arguments to functions }
+          - { id: pcep-4.1.4, name: Accept variable numbers of arguments }
+          - { id: pcep-4.1.5, name: Manage variable scope }
+          - { id: pcep-4.2.1, name: Explain and recognize basic Python exceptions }
+          - { id: pcep-4.2.2, name: Handle runtime exceptions with try and except }
+      - id: pcep-5
+        name: File Handling and Module Imports
+        weight: "14%"
+        objectives:
+          - { id: pcep-5.1.1, name: Work with text files }
+          - { id: pcep-5.1.2, name: Work with CSV files }
+          - { id: pcep-5.2.1, name: Import and use modules }
+          - { id: pcep-5.2.2, name: Perform mathematical evaluations using the math module }
+          - { id: pcep-5.2.3, name: Generate and select pseudorandom values using the random module }

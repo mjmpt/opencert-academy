@@ -1,0 +1,31 @@
+id: jse-q-0028
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A calculation of a compounding value gave a surprising result in testing."
+question: "What does `console.log(2 ** 3 ** 2)` print?"
+options:
+  - { id: a, text: "64" }
+  - { id: b, text: "8" }
+  - { id: c, text: "12" }
+  - { id: d, text: "512" }
+answer: [d]
+explanation:
+  correct: "The ** operator groups from the right, so 2 ** 3 ** 2 is 2 ** (3 ** 2), which is 2 ** 9, that is 512."
+  wrong:
+    a: "That is the result of (2 ** 3) ** 2; the exponent groups from the right, so this is not it."
+    b: "That is 2 ** 3 alone; the second ** 2 still applies."
+    c: "That would be plain multiplication; ** raises to a power instead."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation
+    title: "Exponentiation (**) (MDN)"
+    checked: 2026-12-06
+    expect: ["exponent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

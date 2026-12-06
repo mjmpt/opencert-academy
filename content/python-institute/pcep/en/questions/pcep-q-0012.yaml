@@ -1,0 +1,31 @@
+id: pcep-q-0012
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer needs a variable name for the second server in a script."
+question: "Which name is a valid Python identifier?"
+options:
+  - { id: a, text: "2nd_server" }
+  - { id: b, text: "second-server" }
+  - { id: c, text: "second_server" }
+  - { id: d, text: "second server" }
+answer: [c]
+explanation:
+  correct: "Identifiers use letters, digits and underscores and do not start with a digit."
+  wrong:
+    a: "A name cannot start with a digit."
+    b: "The hyphen is the minus operator."
+    d: "Spaces are not allowed."
+sources:
+  - url: https://docs.python.org/3/reference/lexical_analysis.html
+    title: "Lexical analysis (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Identifiers and keywords"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

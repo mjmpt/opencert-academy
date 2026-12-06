@@ -1,0 +1,31 @@
+id: pcep-q-0089
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs print(len(\"a\\nb\"))."
+question: "What is displayed?"
+options:
+  - { id: a, text: "4" }
+  - { id: b, text: "3" }
+  - { id: c, text: "2" }
+  - { id: d, text: "1" }
+answer: [b]
+explanation:
+  correct: "The string holds a, the new line character and b."
+  wrong:
+    a: "The escape sequence is one character."
+    c: "The new line character counts too."
+    d: "There are three characters."
+sources:
+  - url: https://docs.python.org/3/reference/lexical_analysis.html
+    title: "Lexical analysis (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["escape sequence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

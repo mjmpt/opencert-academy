@@ -1,0 +1,31 @@
+id: pcep-q-0036
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer writes the line if x = 5: followed by an indented print call."
+question: "What happens?"
+options:
+  - { id: a, text: "It prints when x is 5" }
+  - { id: b, text: "It assigns 5 to x, then prints" }
+  - { id: c, text: "A SyntaxError, because = is assignment and == is needed for comparison" }
+  - { id: d, text: "A TypeError at run time" }
+answer: [c]
+explanation:
+  correct: "Python rejects = in an if condition. Use == to compare."
+  wrong:
+    a: "The line is not valid."
+    b: "Assignment is not allowed in a condition this way."
+    d: "The error appears before the program runs."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["if Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

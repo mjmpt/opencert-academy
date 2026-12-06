@@ -1,0 +1,31 @@
+id: ai103-q-0002
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance team compares two ways to run an open model from the catalog. One bills by tokens used, the other bills by the hours a virtual machine runs."
+question: "Which pairing is correct?"
+options:
+  - { id: a, text: "Managed compute bills by tokens, serverless bills by VM hours" }
+  - { id: b, text: "Serverless bills by tokens, managed compute bills by VM hours" }
+  - { id: c, text: "Both bill only by storage used" }
+  - { id: d, text: "Both bill by a flat monthly fee" }
+answer: [b]
+explanation:
+  correct: "Serverless deployments bill by tokens. Managed compute deployments run on virtual machines and bill by VM hours."
+  wrong:
+    a: "The pairing is reversed."
+    c: "Neither option bills only by storage."
+    d: "Neither uses a flat monthly fee as described in the overview."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+    title: "Microsoft Foundry Models overview"
+    checked: 2026-12-06
+    expect: ["managed compute", "serverless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

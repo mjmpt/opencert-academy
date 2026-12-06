@@ -121,6 +121,7 @@ func (p *Page) StaticI18n() string { return p.JSONT(staticKeys...) }
 var practiceKeys = []string{
 	"sim.mode_learn", "sim.mode_exam", "sim.title", "sim.learn_title", "sim.learn_p", "sim.ends",
 	"sim.time_left", "sim.question", "sim.pick_many", "sim.pick_one", "sim.show_answer", "sim.answer_is",
+	"quiz.fill_hint", "quiz.fill_label",
 	"sim.confirm", "sim.submit", "sim.learn_submit", "sim.start_exam", "sim.start_learn",
 	"result.title", "result.right", "result.wrong", "result.scale_pct", "result.scale", "result.pass",
 	"result.fail", "result.pass_mark_pct", "result.pass_mark", "result.estimate", "result.score",
@@ -218,6 +219,9 @@ type staticQuestion struct {
 	Obj      string            `json:"o"`
 	OIDs     []string          `json:"oids"`
 	Multi    bool              `json:"m,omitempty"`
+	Fill     bool              `json:"f,omitempty"`
+	FoldCase bool              `json:"fc,omitempty"`
+	Accept   []string          `json:"acc,omitempty"`
 	Lang     string            `json:"lang"`
 	Scenario string            `json:"s,omitempty"`
 	Question string            `json:"q"`
@@ -415,7 +419,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				if lq == nil {
 					continue
 				}
-				sq := staticQuestion{ID: q.ID, OIDs: q.ObjectiveIDs, Multi: q.Multi(), Lang: lq.Lang,
+				sq := staticQuestion{ID: q.ID, OIDs: q.ObjectiveIDs, Multi: q.Multi(), Fill: q.Fill(), FoldCase: q.FoldCase, Accept: q.Accept, Lang: lq.Lang,
 					Scenario: lq.Scenario, Question: lq.Question, Answer: q.Answer,
 					Correct: lq.Explanation.Correct, Wrong: lq.Explanation.Wrong}
 				if len(q.ObjectiveIDs) > 0 {

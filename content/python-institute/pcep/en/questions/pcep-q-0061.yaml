@@ -1,0 +1,31 @@
+id: pcep-q-0061
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer says \"this pass should be continue\" about a line inside a loop body that is followed by more statements."
+question: "Why is the reviewer right?"
+options:
+  - { id: a, text: "pass ends the loop" }
+  - { id: b, text: "pass does nothing, so the following statements still run, while continue skips them" }
+  - { id: c, text: "pass is not allowed in loops" }
+  - { id: d, text: "pass restarts the loop from the first item" }
+answer: [b]
+explanation:
+  correct: "pass is only a placeholder. continue changes the flow."
+  wrong:
+    a: "pass does not end anything."
+    c: "It is allowed anywhere a statement is needed."
+    d: "It has no effect on the loop."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["pass Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

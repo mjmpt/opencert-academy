@@ -1,0 +1,31 @@
+id: ai103-q-0053
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Python app transcribes one spoken utterance of up to 30 seconds from the default microphone."
+question: "Call recognizer.____().get() to recognize a single utterance."
+options:
+  - { id: a, text: "recognize_continuous_async" }
+  - { id: b, text: "recognize_once_async" }
+  - { id: c, text: "start_listening" }
+  - { id: d, text: "transcribe_file" }
+answer: [b]
+explanation:
+  correct: "recognize_once_async transcribes one utterance of up to 30 seconds or until silence. Continuous recognition handles longer audio."
+  wrong:
+    a: "Continuous recognition is for longer audio, not a single utterance."
+    c: "start_listening is not a recognizer method in the Speech SDK."
+    d: "transcribe_file is not a recognizer method in the Speech SDK."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text
+    title: "Speech to text quickstart"
+    checked: 2026-12-06
+    expect: ["recognize_once_async", "speech_recognition_language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

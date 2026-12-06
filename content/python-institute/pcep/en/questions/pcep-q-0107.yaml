@@ -1,0 +1,31 @@
+id: pcep-q-0107
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function is def lo_hi(): return 1, 9. The script runs a, b = lo_hi()."
+question: "print(b) displays ____."
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "(1, 9)" }
+  - { id: c, text: "None" }
+  - { id: d, text: "9" }
+answer: [d]
+explanation:
+  correct: "Several returned values come back as a tuple, which unpacks into a and b."
+  wrong:
+    a: "That is the first value."
+    b: "The values were unpacked."
+    c: "The function returns two values."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["return"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

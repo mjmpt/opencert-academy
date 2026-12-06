@@ -1,0 +1,31 @@
+id: ai103-q-0039
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A marketing team likes a generated video but wants to change one part of it."
+question: "Which feature changes part of a generated video without starting over?"
+options:
+  - { id: a, text: "Spillover" }
+  - { id: b, text: "Prompt caching" }
+  - { id: c, text: "Remix" }
+  - { id: d, text: "Model router" }
+answer: [c]
+explanation:
+  correct: "Remix lets you change part of a generated video without regenerating it from scratch."
+  wrong:
+    a: "Spillover handles overflow traffic."
+    b: "Prompt caching reduces cost."
+    d: "Model router selects models."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/video-generation
+    title: "Video generation with Sora 2"
+    checked: 2026-12-06
+    expect: ["Remix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

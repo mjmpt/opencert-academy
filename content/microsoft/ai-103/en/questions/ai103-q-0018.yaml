@@ -1,0 +1,31 @@
+id: ai103-q-0018
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An agent connects to a remote MCP server that offers read and delete tools. The agent only needs the read tool, and deletions need a person's approval if ever used."
+question: "Which settings reduce the risk?"
+options:
+  - { id: a, text: "Limit allowed_tools to the read tool and set require_approval for risky calls" }
+  - { id: b, text: "Allow every tool and rely on the system message" }
+  - { id: c, text: "Give the agent a key with full access" }
+  - { id: d, text: "Disable tracing" }
+answer: [a]
+explanation:
+  correct: "allowed_tools limits which tools the agent can call, and require_approval makes calls wait for a decision."
+  wrong:
+    b: "A system message is not an enforced control."
+    c: "This increases risk."
+    d: "Tracing supports audit and does not reduce risk."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol
+    title: "Connect to an MCP server"
+    checked: 2026-12-06
+    expect: ["require_approval", "allowed_tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

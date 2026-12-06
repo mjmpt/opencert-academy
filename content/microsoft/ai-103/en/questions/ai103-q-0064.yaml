@@ -1,0 +1,31 @@
+id: ai103-q-0064
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An agent connects to a Foundry IQ knowledge base through MCP."
+question: "Which tool does the knowledge base expose for Foundry Agent Service?"
+options:
+  - { id: a, text: "search_documents" }
+  - { id: b, text: "kb_query" }
+  - { id: c, text: "knowledge_base_retrieve" }
+  - { id: d, text: "index_lookup" }
+answer: [c]
+explanation:
+  correct: "knowledge_base_retrieve is the only knowledge base tool currently supported for use with Foundry Agent Service."
+  wrong:
+    a: "This is not the documented tool."
+    b: "This is not the documented tool."
+    d: "This is not the documented tool."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect
+    title: "Connect Foundry IQ to an agent"
+    checked: 2026-12-06
+    expect: ["RemoteTool", "knowledge_base_retrieve"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

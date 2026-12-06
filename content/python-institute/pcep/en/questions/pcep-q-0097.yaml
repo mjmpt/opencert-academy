@@ -1,0 +1,31 @@
+id: pcep-q-0097
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script has name = \"Ana\" and age = 30."
+question: "What does print(f\"{name} is {age}\") display?"
+options:
+  - { id: a, text: "Ana is 30" }
+  - { id: b, text: "{name} is {age}" }
+  - { id: c, text: "name is age" }
+  - { id: d, text: "A NameError" }
+answer: [a]
+explanation:
+  correct: "An f-string evaluates the expressions in braces and inserts their text."
+  wrong:
+    b: "The f prefix makes the braces replacement fields."
+    c: "Values are inserted, not names."
+    d: "Both names exist."
+sources:
+  - url: https://docs.python.org/3/tutorial/inputoutput.html
+    title: "Input and Output (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Formatted String Literals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

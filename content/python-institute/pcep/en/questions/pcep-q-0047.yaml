@@ -1,0 +1,31 @@
+id: pcep-q-0047
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A reviewer sees while (line := input()) != \"quit\": in a script."
+question: "What does the := operator do here?"
+options:
+  - { id: a, text: "Compares two values for equality" }
+  - { id: b, text: "Declares the type of line" }
+  - { id: c, text: "Assigns only after the loop ends" }
+  - { id: d, text: "Assigns the input to line and also gives the value to the comparison" }
+answer: [d]
+explanation:
+  correct: ":= is an assignment expression. It stores the value and returns it, so the loop needs no separate read before it."
+  wrong:
+    a: "That is ==."
+    b: "Python has no type declarations."
+    c: "It assigns on each evaluation."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Assignment expressions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

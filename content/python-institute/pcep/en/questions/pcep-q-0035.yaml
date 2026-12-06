@@ -1,0 +1,31 @@
+id: pcep-q-0035
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An if statement must also handle the case where its condition is false."
+question: "The keyword for the branch that runs when the condition is false is ____."
+options:
+  - { id: a, text: "else" }
+  - { id: b, text: "elif" }
+  - { id: c, text: "then" }
+  - { id: d, text: "otherwise" }
+answer: [a]
+explanation:
+  correct: "else has no condition and runs when every earlier test was false."
+  wrong:
+    b: "elif needs its own condition."
+    c: "Python has no then keyword."
+    d: "Not a Python keyword."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["else"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0067
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The seat loader logs a cleanup line in `finally`, and the team asks what the console shows."
+question: "Code runs `function load() { try { throw new Error(\"bad\"); } catch (e) { console.log(\"caught\"); return 0; } finally { console.log(\"cleanup ran\"); } } console.log(\"caller got \" + load());`. What is printed?"
+options:
+  - { id: a, text: "`cleanup ran` and then `caught`" }
+  - { id: b, text: "`caught`, then `cleanup ran`, then `caller got 0`" }
+  - { id: c, text: "`caught` only" }
+  - { id: d, text: "`cleanup ran` only" }
+answer: [b]
+explanation:
+  correct: "The `catch` block runs and its `return` waits, the `finally` block runs before the function gives the value back, and then the caller prints its line."
+  wrong:
+    a: "The `catch` block runs before the `finally` block."
+    c: "The `finally` block runs in both cases, so it prints its line too."
+    d: "The `catch` block runs and prints its line before the `finally` block."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch
+    title: "try...catch (MDN)"
+    checked: 2026-12-06
+    expect: ["finally"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0053
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The cart helper must total a list of any length, whatever the caller passes."
+question: "The parameter written with three dots before its name, which collects the remaining arguments, is called a ____ parameter."
+options:
+  - { id: a, text: "rest" }
+  - { id: b, text: "spread" }
+  - { id: c, text: "optional" }
+  - { id: d, text: "varargs" }
+answer: [a]
+explanation:
+  correct: "A rest parameter is written with three dots before its name and collects the remaining arguments into a real array."
+  wrong:
+    b: "Spread is the same dots used in a call, to expand an array."
+    c: "An optional parameter is one with a default value."
+    d: "That is not the JavaScript term for it."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters
+    title: "Rest parameters (MDN)"
+    checked: 2026-12-06
+    expect: ["rest"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

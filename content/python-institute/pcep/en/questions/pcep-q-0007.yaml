@@ -1,0 +1,31 @@
+id: pcep-q-0007
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.2.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A teammate wants an if block that does nothing yet, but the block cannot be left empty."
+question: "Which keyword is a placeholder for an empty block: ____"
+options:
+  - { id: a, text: "skip" }
+  - { id: b, text: "continue" }
+  - { id: c, text: "break" }
+  - { id: d, text: "pass" }
+answer: [d]
+explanation:
+  correct: "pass is a statement that does nothing and keeps a block syntactically valid."
+  wrong:
+    a: "Not a Python keyword."
+    b: "It skips to the next loop iteration and is only valid inside loops."
+    c: "It leaves a loop and is only valid inside loops."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["pass"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

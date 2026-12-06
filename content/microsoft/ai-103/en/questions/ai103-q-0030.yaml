@@ -1,0 +1,31 @@
+id: ai103-q-0030
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reasoning model returns an empty visible answer, and the response ends because it hit the token cap."
+question: "What is the likely cause?"
+options:
+  - { id: a, text: "Reasoning tokens do not count against the cap" }
+  - { id: b, text: "The cap covers reasoning tokens and visible tokens together, and it was too small" }
+  - { id: c, text: "Temperature was set above 1" }
+  - { id: d, text: "The system message was too short" }
+answer: [b]
+explanation:
+  correct: "max_output_tokens includes reasoning tokens. If it is too small, the answer can be cut off before it appears."
+  wrong:
+    a: "They do count."
+    c: "Temperature does not cause this."
+    d: "Message length is not the cause."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+    title: "Reasoning models"
+    checked: 2026-12-06
+    expect: ["max_output_tokens", "Reasoning tokens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: jse-q-0033
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas writes a short summary of the three dialogs for the team wiki."
+question: "Select the TWO statements about alert, confirm and prompt that are true."
+options:
+  - { id: a, text: "All three dialogs also work in Node.js" }
+  - { id: b, text: "confirm returns the text the user typed" }
+  - { id: c, text: "alert returns undefined" }
+  - { id: d, text: "All three dialogs block the page until the user closes them" }
+answer: [c, d]
+explanation:
+  correct: "The alert returns undefined, and all three dialogs are modal and blocking, so the page cannot be used while one is open."
+  wrong:
+    a: "They are browser methods; Node.js raises a ReferenceError for them."
+    b: "confirm returns true or false; the text comes from prompt."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
+    title: "Window: confirm() method (MDN)"
+    checked: 2026-12-06
+    expect: ["confirm"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

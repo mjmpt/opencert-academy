@@ -1,0 +1,31 @@
+id: ai103-q-0032
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer changes temperature and top_p in the same experiment and cannot tell which helped."
+question: "What is the recommended practice?"
+options:
+  - { id: a, text: "Change both and compare" }
+  - { id: b, text: "Always set both to 1" }
+  - { id: c, text: "Remove the system message" }
+  - { id: d, text: "Change one sampling parameter at a time" }
+answer: [d]
+explanation:
+  correct: "Change one of temperature or top_p at a time so you can see what each does."
+  wrong:
+    a: "You cannot separate their effects."
+    b: "This is not a recommendation."
+    c: "This is unrelated."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+    title: "Prompt engineering techniques"
+    checked: 2026-12-06
+    expect: ["Temperature", "Few-shot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

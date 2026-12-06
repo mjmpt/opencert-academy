@@ -1,0 +1,31 @@
+id: pcep-q-0143
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer saves her own helper code as random.py in the same folder as her script, and then the script runs import random."
+question: "What is the likely result?"
+options:
+  - { id: a, text: "The standard module is always used" }
+  - { id: b, text: "Python merges both modules" }
+  - { id: c, text: "A SyntaxError" }
+  - { id: d, text: "Her own file is imported instead of the standard module, and the standard functions are missing" }
+answer: [d]
+explanation:
+  correct: "A local file with the name of a standard module hides it. Choose other file names."
+  wrong:
+    a: "The script folder is searched first."
+    b: "It does not merge modules."
+    c: "The import is valid."
+sources:
+  - url: https://docs.python.org/3/tutorial/modules.html
+    title: "Modules (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Modules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

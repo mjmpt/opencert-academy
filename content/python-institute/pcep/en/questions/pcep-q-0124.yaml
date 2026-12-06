@@ -1,0 +1,31 @@
+id: pcep-q-0124
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script divides by a counter that is zero: print(10 / 0)."
+question: "The exception raised is ____."
+options:
+  - { id: a, text: "ValueError" }
+  - { id: b, text: "ZeroDivisionError" }
+  - { id: c, text: "ArithmeticOverflow" }
+  - { id: d, text: "DivideError" }
+answer: [b]
+explanation:
+  correct: "Division or modulo by zero raises ZeroDivisionError."
+  wrong:
+    a: "The values are numbers."
+    c: "Not a Python exception."
+    d: "Not a Python exception."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["ZeroDivisionError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

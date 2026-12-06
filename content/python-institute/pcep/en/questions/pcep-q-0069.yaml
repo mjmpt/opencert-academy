@@ -1,0 +1,31 @@
+id: pcep-q-0069
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs nums = [10, 20, 30, 40, 50], then del nums[1:3], then print(nums)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "[10, 40, 50, 20]" }
+  - { id: b, text: "[10, 30, 40, 50]" }
+  - { id: c, text: "[10, 20, 50]" }
+  - { id: d, text: "[10, 40, 50]" }
+answer: [d]
+explanation:
+  correct: "The slice 1:3 holds 20 and 30, and del removes both."
+  wrong:
+    a: "del does not move elements to the end."
+    b: "The slice 1:3 holds two elements."
+    c: "The slice starts at index 1."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["del"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
