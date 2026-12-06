@@ -1,0 +1,30 @@
+id: jf-q-0087
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A build script hangs during testing, and the team checks four `for` loop headers to find which ones never terminate on their own."
+question: "Select the TWO `for` loop headers that produce an infinite loop unless stopped by `break` or `return`."
+options:
+  - { id: a, text: "`for ( ; ; )`" }
+  - { id: b, text: "`for (int i = 10; i > 0; i -= 2)`" }
+  - { id: c, text: "`for (int i = 0; i < 5; )`" }
+  - { id: d, text: "`for (int i = 0; i < 5; i += 2)`" }
+answer: [a, c]
+explanation:
+  correct: "Omitting all three header expressions defaults the termination condition to true, and omitting the increment expression leaves i at 0 so i < 5 stays true forever."
+  wrong:
+    b: "Subtracting 2 on each pass moves i down to 0, making i > 0 false after five passes."
+    d: "Adding 2 on each pass reaches 6, making i < 5 false after three passes."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
+    title: "The for Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["iterate over a range"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

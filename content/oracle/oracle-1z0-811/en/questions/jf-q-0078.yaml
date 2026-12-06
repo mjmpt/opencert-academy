@@ -1,0 +1,31 @@
+id: jf-q-0078
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A package router executes `switch (zone)` with a `default:` branch when `String zone = null;`."
+question: "What happens at runtime when `String zone = null;` is passed to `switch (zone)`?"
+options:
+  - { id: a, text: "Execution jumps to the default section" }
+  - { id: b, text: "A NullPointerException is thrown" }
+  - { id: c, text: "All case labels are skipped and the switch finishes quietly" }
+  - { id: d, text: "A compile-time error prevents null from reaching switch" }
+answer: [b]
+explanation:
+  correct: "The default section handles all non-matching values, but switching on a null String, enum, or wrapper throws NullPointerException at runtime."
+  wrong:
+    a: "Switching on a null reference throws an exception before any case or default branch runs."
+    c: "Passing null to switch fails immediately with NullPointerException."
+    d: "Java compiles switch on a String variable and fails only at runtime if its value is null."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
+    title: "The switch Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["default section handles all values"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

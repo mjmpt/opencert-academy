@@ -1,0 +1,31 @@
+id: jf-q-0065
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An order utility calls `String.format` with `Locale.US` to build a fixed-decimal receipt line."
+question: "What does `String.format(Locale.US, \"%d %s $%.2f\", 3, \"Pen\", 4.5)` return?"
+options:
+  - { id: a, text: "3 Pen $4.50" }
+  - { id: b, text: "3 Pen $4.5" }
+  - { id: c, text: "3 Pen $4.500000" }
+  - { id: d, text: "3.00 Pen $4.50" }
+answer: [a]
+explanation:
+  correct: "%d formats 3 as a decimal integer, %s formats \"Pen\" as a string, and %.2f formats 4.5 to two decimal places as 4.50."
+  wrong:
+    b: "%.2f always prints two digits after the decimal point."
+    c: "Six decimal digits is the default for %f, whereas %.2f sets precision to 2."
+    d: "%d formats an integer without a decimal point."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html
+    title: "Formatter (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["formatted as a decimal number"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

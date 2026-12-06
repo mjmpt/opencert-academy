@@ -1,0 +1,31 @@
+id: jf-q-0036
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team lead wants to make sure a class-level configuration field cannot be reassigned after initialization."
+question: "A class field whose value cannot change is declared with `static` and ____."
+options:
+  - { id: a, text: "const" }
+  - { id: b, text: "fixed" }
+  - { id: c, text: "readonly" }
+  - { id: d, text: "final" }
+answer: [d]
+explanation:
+  correct: "Combining static and final creates a class constant whose value cannot be changed after initialization."
+  wrong:
+    a: "const is an unused reserved keyword in Java and cannot be used to declare constants."
+    b: "fixed is not a Java keyword."
+    c: "readonly is not a Java keyword."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Understanding Class Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["value of this field cannot change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0069
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A simulator reads a configuration setting `int binCount = 0;` and passes it to `rng.nextInt(binCount)`."
+question: "What happens at runtime when `rng.nextInt(0)` is called?"
+options:
+  - { id: a, text: "It throws IllegalArgumentException" }
+  - { id: b, text: "It always returns 0" }
+  - { id: c, text: "It returns any positive int" }
+  - { id: d, text: "It throws ArithmeticException" }
+answer: [a]
+explanation:
+  correct: "Random.nextInt(int bound) throws an IllegalArgumentException if bound is not positive (zero or negative)."
+  wrong:
+    b: "nextInt requires a strictly positive bound and rejects 0."
+    c: "Passing 0 does not switch to unbounded generation; use nextInt() with no arguments for that."
+    d: "Random validates the bound before generating and throws IllegalArgumentException."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/util/Random.html
+    title: "Random (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["if bound is not positive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

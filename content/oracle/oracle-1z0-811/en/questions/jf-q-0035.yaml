@@ -1,0 +1,31 @@
+id: jf-q-0035
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Rui tries to store `8900000000` and `0.75` into variables and hits compiler errors on missing literal suffixes."
+question: "Which pair of variable declarations compiles without error in Java?"
+options:
+  - { id: a, text: "`long pop = 8_900_000_000; float r = 0.75;`" }
+  - { id: b, text: "`long pop = 8_900_000_000L; float r = 0.75f;`" }
+  - { id: c, text: "`long pop = 8_900_000_000_L; float r = 0.75f;`" }
+  - { id: d, text: "`long pop = 8_900_000_000L; float r = 0.75_;`" }
+answer: [b]
+explanation:
+  correct: "Integer literals are int unless suffixed with L, floating-point literals are double unless suffixed with f or F, and underscores are only valid between digits."
+  wrong:
+    a: "Without L, 8_900_000_000 is an int literal too large for int; without f, 0.75 is a double."
+    c: "Underscores cannot appear immediately before an L or F suffix."
+    d: "Underscores cannot appear at the end of a numeric literal."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
+    title: "Primitive Data Types (Oracle)"
+    checked: 2026-12-06
+    expect: ["all variables must first be declared"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0144
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.6]
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Carlos fixes the shadowing bug in a parameterized constructor during a pull-request review."
+question: "Inside `public Tag(String code)`, when the parameter shadows the field `code`, the expression that accesses the current object's field is ____."
+options:
+  - { id: a, text: "Tag.code" }
+  - { id: b, text: "super.code" }
+  - { id: c, text: "self.code" }
+  - { id: d, text: "this.code" }
+answer: [d]
+explanation:
+  correct: "Inside an instance method or constructor, this is a reference to the current object, so this.code accesses the shadowed instance field."
+  wrong:
+    a: "Tag.code is valid only if code is a static field, not an instance field."
+    b: "super refers to a parent class, not the current class's instance field."
+    c: "Java uses this, not self, to refer to the current object."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html
+    title: "Using the this Keyword (Oracle)"
+    checked: 2026-12-06
+    expect: ["reference to the current object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

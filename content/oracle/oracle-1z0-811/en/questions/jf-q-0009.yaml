@@ -1,0 +1,31 @@
+id: jf-q-0009
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "On a fresh Windows machine, Tomas runs `javac Main.java` and sees `'javac' is not recognized as an internal or external command, operable program or batch file`."
+question: "What does this error tell Tomas about his environment?"
+options:
+  - { id: a, text: "Windows cannot find the compiler because the JDK bin directory is not on PATH" }
+  - { id: b, text: "The JRE failed to start because Main.java has a syntax error" }
+  - { id: c, text: "Main.class is missing from the current working directory" }
+  - { id: d, text: "Main.java lacks a public static void main method" }
+answer: [a]
+explanation:
+  correct: "When Windows reports that javac is not recognized, the operating system cannot find the compiler because the JDK bin directory is missing from PATH."
+  wrong:
+    b: "A syntax error prints the filename and line number from javac; here javac itself could not be found."
+    c: "That causes a NoClassDefFoundError from the java launcher, not a missing javac command."
+    d: "A missing main method causes a launcher error at runtime, whereas this message happens before javac runs."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/problems/index.html
+    title: "Common Problems (and Their Solutions) (Oracle)"
+    checked: 2026-12-06
+    expect: ["Windows cannot find the compiler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

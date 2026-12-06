@@ -1,0 +1,31 @@
+id: jf-q-0010
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Priya explains to a teammate why a `Bicycle` class prevents invalid gear values by hiding its internal fields."
+question: "What is the OOP principle of hiding internal state and requiring all interaction through an object's methods?"
+options:
+  - { id: a, text: "Inheritance" }
+  - { id: b, text: "Namespace grouping" }
+  - { id: c, text: "Data encapsulation" }
+  - { id: d, text: "Build-time enforcement" }
+answer: [c]
+explanation:
+  correct: "Hiding an object's internal state in fields and requiring callers to go through its methods is known as data encapsulation."
+  wrong:
+    a: "Inheritance lets a subclass reuse state and behavior from a superclass."
+    b: "Packages provide namespaces to organize related classes and interfaces."
+    d: "Build-time enforcement describes how the compiler checks an interface contract."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+    title: "What Is an Object? (Oracle)"
+    checked: 2026-12-06
+    expect: ["known as data encapsulation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

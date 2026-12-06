@@ -1,0 +1,31 @@
+id: jf-q-0020
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer writes a class constant `static final int maxWidth = 999;` and the reviewer flags its casing."
+question: "According to Java naming conventions, the constant `maxWidth` should be written as ____."
+options:
+  - { id: a, text: "MaxWidth" }
+  - { id: b, text: "max_width" }
+  - { id: c, text: "MAX_WIDTH" }
+  - { id: d, text: "_MAXWIDTH" }
+answer: [c]
+explanation:
+  correct: "Class constants should be all uppercase with words separated by underscores, so maxWidth becomes MAX_WIDTH."
+  wrong:
+    a: "Mixed case with a capital first letter is the convention for class and interface names, not constants."
+    b: "Lowercase with underscores does not follow the Java constant convention; constants use uppercase letters."
+    d: "Variable and constant names should not begin with an underscore, and words in a constant are separated by underscores."
+sources:
+  - url: https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html
+    title: "Code Conventions for the Java Programming Language: 9. Naming Conventions (Oracle)"
+    checked: 2026-12-06
+    expect: ["should be all uppercase"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0056
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report generator guards a division check with `boolean ok = (count > 0) && (total / count >= 20);`."
+question: "What happens when that line executes with `int count = 0; int total = 100;`?"
+options:
+  - { id: a, text: "It throws ArithmeticException from dividing by zero" }
+  - { id: b, text: "It evaluates to false without evaluating total / count" }
+  - { id: c, text: "It evaluates to true because total is positive" }
+  - { id: d, text: "It fails to compile because count is zero" }
+answer: [b]
+explanation:
+  correct: "With &&, when the left operand is false, the whole expression must be false, so the second operand is not evaluated and no division by zero occurs."
+  wrong:
+    a: "Short-circuiting skips the right operand because count > 0 is false."
+    c: "Because left is false, && evaluates to false without checking the right side."
+    d: "Division by zero is a runtime exception, and short-circuiting prevents it here."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["second operand is evaluated only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

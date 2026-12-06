@@ -1,0 +1,31 @@
+id: jf-q-0051
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer tries to check whether `int x = 5;` falls within a range using `if (1 <= x <= 10)`."
+question: "Why does `if (1 <= x <= 10)` fail to compile in Java?"
+options:
+  - { id: a, text: "The <= operator can appear only once in an if statement" }
+  - { id: b, text: "Relational operators associate from right to left" }
+  - { id: c, text: "Literals like 1 and 10 must be cast to boolean first" }
+  - { id: d, text: "1 <= x yields a boolean, which cannot be compared to 10 with <=" }
+answer: [d]
+explanation:
+  correct: "Java evaluates 1 <= x first to produce a boolean, and a boolean cannot be an operand of <= 10; write (1 <= x) && (x <= 10) instead."
+  wrong:
+    a: "Multiple <= comparisons compile when joined with &&, as in (1 <= x) && (x <= 10)."
+    b: "Relational operators evaluate from left to right, starting with 1 <= x."
+    c: "Numeric literals cannot be cast to boolean; they must be compared separately."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["equality and relational operators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

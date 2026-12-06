@@ -1,0 +1,31 @@
+id: jf-q-0063
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A batch job throws `StringIndexOutOfBoundsException` while slicing SKU labels."
+question: "Given `String s = \"Java8\";`, which call throws `StringIndexOutOfBoundsException`?"
+options:
+  - { id: a, text: "s.substring(s.length())" }
+  - { id: b, text: "s.indexOf(\"9\")" }
+  - { id: c, text: "s.charAt(s.length())" }
+  - { id: d, text: "s.substring(2, 2)" }
+answer: [c]
+explanation:
+  correct: "Valid indices for charAt run from 0 to length()-1, so calling charAt(s.length()) throws a StringIndexOutOfBoundsException."
+  wrong:
+    a: "substring(s.length()) is valid and returns an empty string \"\"."
+    b: "indexOf returns -1 when a substring is not found; it does not throw."
+    d: "When beginIndex equals endIndex within 0 to length(), substring returns \"\"."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/manipstrings.html
+    title: "Manipulating Characters in a String (Oracle)"
+    checked: 2026-12-06
+    expect: ["throws a StringIndexOutOfBoundsException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

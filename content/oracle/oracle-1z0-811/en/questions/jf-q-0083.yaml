@@ -1,0 +1,31 @@
+id: jf-q-0083
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A login form passes `String input = null;` to a helper that calls `\"admin\".equals(input)`."
+question: "What happens when `String input = null; System.out.println(\"admin\".equals(input));` executes?"
+options:
+  - { id: a, text: "It throws NullPointerException" }
+  - { id: b, text: "It prints true" }
+  - { id: c, text: "It prints false" }
+  - { id: d, text: "It fails to compile" }
+answer: [c]
+explanation:
+  correct: "String.equals returns true if and only if the argument is not null and represents the same sequence of characters, so passing null prints false."
+  wrong:
+    a: "Calling equals on the non-null literal \"admin\" with a null argument safely returns false."
+    b: "\"admin\" does not represent the same character sequence as null."
+    d: "Calling equals on a String literal with a null String variable is valid Java."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
+    title: "String (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["same sequence of characters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

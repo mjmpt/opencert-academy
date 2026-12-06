@@ -1,0 +1,31 @@
+id: jf-q-0133
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Carlos gets a compile error in `Main.main` after writing `System.out.println(currency);` to read a field of `BankAccount`."
+question: "Why does `currency` fail to compile inside `Main.main`, and how should Carlos access an object's `public` field?"
+options:
+  - { id: a, text: "Static fields cannot be printed; make `currency` `private`" }
+  - { id: b, text: "Field names must be capitalized outside their class" }
+  - { id: c, text: "Instance fields belong to a specific object, so `Main` must access it via an object reference and the dot operator, such as `primary.currency`" }
+  - { id: d, text: "`Main` must declare a copy of `currency` inside `main`" }
+answer: [c]
+explanation:
+  correct: "Outside the declaring class, code must use an object reference (or new expression) followed by the dot (.) operator and member name to access an accessible instance member."
+  wrong:
+    a: "Making currency private would block Main from reading it altogether."
+    b: "Java is case-sensitive and requires the exact field name."
+    d: "A local variable in main would be separate from any BankAccount object's state."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html
+    title: "Using Objects (Oracle)"
+    checked: 2026-12-06
+    expect: ["object reference or expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

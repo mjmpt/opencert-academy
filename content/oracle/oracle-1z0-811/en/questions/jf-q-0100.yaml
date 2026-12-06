@@ -1,0 +1,31 @@
+id: jf-q-0100
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.6]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A filter loop scans sensor readings and skips negative numbers without stopping the rest of the loop."
+question: "The branching statement that skips the rest of the current loop iteration and advances to the next check is ____."
+options:
+  - { id: a, text: "break" }
+  - { id: b, text: "continue" }
+  - { id: c, text: "return" }
+  - { id: d, text: "goto" }
+answer: [b]
+explanation:
+  correct: "The continue statement skips the remaining statements in the current iteration of a loop and jumps to the next iteration check."
+  wrong:
+    a: "break exits the innermost loop or switch completely instead of advancing to the next iteration."
+    c: "return exits the entire enclosing method immediately."
+    d: "goto is an unused reserved keyword in Java and cannot be used."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html
+    title: "Branching Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["skips the current iteration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0134
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Priya checks how updating an aliased reference affects two `Meter` objects in a telemetry module."
+question: "Code runs `Meter a = new Meter(); a.ticks = 5; Meter b = new Meter(); b.ticks = 10; Meter c = a; c.ticks = 20; System.out.println(a.ticks + \" \" + b.ticks);`. What does it print?"
+options:
+  - { id: a, text: "`20 10`" }
+  - { id: b, text: "`5 10`" }
+  - { id: c, text: "`20 20`" }
+  - { id: d, text: "`5 20`" }
+answer: [a]
+explanation:
+  correct: "Each Meter created with new has its own ticks field, and c = a copies the reference to a's object, so c.ticks = 20 changes a.ticks to 20 while b.ticks stays 10."
+  wrong:
+    b: "Because c and a refer to the same object, c.ticks = 20 updates a.ticks as well."
+    c: "Variable b holds a separate Meter instance whose ticks field remains 10."
+    d: "Variable c was assigned a, not b."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html
+    title: "Using Objects (Oracle)"
+    checked: 2026-12-06
+    expect: ["object reference or expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

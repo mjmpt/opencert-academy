@@ -1,0 +1,31 @@
+id: jf-q-0049
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new teammate checks what result type a comparison like `items >= limit` produces."
+question: "What type does a relational expression such as `items >= limit` evaluate to?"
+options:
+  - { id: a, text: "int" }
+  - { id: b, text: "boolean" }
+  - { id: c, text: "char" }
+  - { id: d, text: "double" }
+answer: [b]
+explanation:
+  correct: "Equality and relational operators test how two operands relate and evaluate to a boolean value of true or false."
+  wrong:
+    a: "Relational operators return true or false, not a numeric int value."
+    c: "char is a character type, whereas relational comparisons yield a boolean."
+    d: "Relational comparisons do not return a floating-point number."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["equality and relational operators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

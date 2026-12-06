@@ -1,0 +1,31 @@
+id: jf-q-0092
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A queue poller runs `int items = 0; while (items > 0) { items--; System.out.print(\"run\"); } System.out.println(items);`."
+question: "What does this code print?"
+options:
+  - { id: a, text: "`run0`" }
+  - { id: b, text: "`run-1`" }
+  - { id: c, text: "`0`" }
+  - { id: d, text: "`1`" }
+answer: [c]
+explanation:
+  correct: "A while loop checks its condition before each pass; since items > 0 is false when items starts at 0, the body runs zero times and 0 prints."
+  wrong:
+    a: "Because items > 0 is false on the first check, the loop body executes zero times."
+    b: "The body never runs, so items-- never decrements items below 0."
+    d: "Nothing increments items, and the while body is skipped completely."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["must return a boolean value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

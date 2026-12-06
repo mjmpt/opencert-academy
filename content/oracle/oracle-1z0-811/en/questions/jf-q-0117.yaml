@@ -1,0 +1,30 @@
+id: jf-q-0117
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Nadia reviews a new teammate's notes on array rules before the team writes unit tests for a buffer helper."
+question: "Select the TWO statements about one-dimensional Java arrays that are true."
+options:
+  - { id: a, text: "`int[] empty = new int[0];` compiles cleanly and has `empty.length` equal to `0`" }
+  - { id: b, text: "`int[4] counts;` compiles and allocates space for four integers" }
+  - { id: c, text: "Reading `arr[arr.length]` compiles and throws `ArrayIndexOutOfBoundsException` at runtime" }
+  - { id: d, text: "Assigning `int[] copy = orig;` creates a separate array with its own elements" }
+answer: [a, c]
+explanation:
+  correct: "Zero-length arrays are legal with length 0, and arr[arr.length] compiles because the index is an int before throwing ArrayIndexOutOfBoundsException at runtime."
+  wrong:
+    b: "Putting a size inside the brackets on declaration is a syntax error."
+    d: "Reference assignment copies the pointer so both variables share one array."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
+    title: "Arrays (Oracle)"
+    checked: 2026-12-06
+    expect: ["built-in length property"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

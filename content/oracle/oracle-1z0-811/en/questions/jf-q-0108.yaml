@@ -1,0 +1,30 @@
+id: jf-q-0108
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a design review, a team classifies Java's three exceptional condition categories to decide which ones need `throws` declarations."
+question: "Select the TWO categories that Java groups together as unchecked exceptions."
+options:
+  - { id: a, text: "`RuntimeException` and its subclasses" }
+  - { id: b, text: "`FileNotFoundException` and its subclasses" }
+  - { id: c, text: "Direct subclasses of `Exception` other than `RuntimeException`" }
+  - { id: d, text: "`Error` and its subclasses" }
+answer: [a, d]
+explanation:
+  correct: "Java classifies Error and RuntimeException (along with their subclasses) as unchecked exceptions, neither of which is subject to the Catch or Specify Requirement."
+  wrong:
+    b: "FileNotFoundException is a checked exception subject to the Catch or Specify Requirement."
+    c: "Exceptions other than RuntimeException and Error are checked exceptions."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html
+    title: "The Catch or Specify Requirement (Oracle)"
+    checked: 2026-12-06
+    expect: ["known as unchecked exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

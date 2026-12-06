@@ -1,0 +1,31 @@
+id: jf-q-0039
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In a bug review, a `byte` variable receives `(byte) 255` and prints `-1` instead of `255`."
+question: "Why does `(byte) 255` evaluate to `-1` in Java?"
+options:
+  - { id: a, text: "Narrowing throws an overflow error that defaults to `-1`" }
+  - { id: b, text: "Narrowing keeps only the 8 lowest order bits, whose sign bit is set" }
+  - { id: c, text: "Java automatically rounds values above 127 down to `-1`" }
+  - { id: d, text: "Widening converts 255 into a negative float first" }
+answer: [b]
+explanation:
+  correct: "Narrowing a signed integer to an integral type discards all but the n lowest order bits; keeping the lowest 8 bits of 255 yields 11111111, which is -1 in signed two's complement."
+  wrong:
+    a: "Narrowing integer conversions do not throw an exception; they truncate bits."
+    c: "It keeps the 8 lowest order bits (11111111 in binary), which in signed two's complement represents -1."
+    d: "This is a narrowing conversion from int to byte, not a widening conversion."
+sources:
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html
+    title: "Chapter 5. Conversions and Contexts (Oracle)"
+    checked: 2026-12-06
+    expect: ["the n lowest order bits"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

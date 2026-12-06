@@ -1,0 +1,31 @@
+id: jf-q-0067
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A QA engineer writes a warehouse simulator that calls `rng.nextInt(6)` on a `java.util.Random` object."
+question: "Which range of `int` values can `rng.nextInt(6)` return?"
+options:
+  - { id: a, text: "1 through 6" }
+  - { id: b, text: "1 through 5" }
+  - { id: c, text: "0 through 6" }
+  - { id: d, text: "0 through 5" }
+answer: [d]
+explanation:
+  correct: "Random.nextInt(int bound) generates a pseudorandom int from 0 (inclusive) to bound (exclusive), so nextInt(6) returns 0 through 5."
+  wrong:
+    a: "nextInt(6) starts at 0, not 1; you must add 1 to get 1 through 6."
+    b: "nextInt(6) includes 0 as a possible return value."
+    c: "The bound 6 is exclusive, so 6 is never returned."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/util/Random.html
+    title: "Random (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["generate a stream of"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

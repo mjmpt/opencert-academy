@@ -1,0 +1,31 @@
+id: jf-q-0098
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A background worker drains items while `queueHasItems()` returns `true`, and the queue may already be empty when the worker starts."
+question: "Which loop construct best expresses polling a queue when zero iterations is a valid outcome?"
+options:
+  - { id: a, text: "`do-while`" }
+  - { id: b, text: "`while`" }
+  - { id: c, text: "Enhanced `for`" }
+  - { id: d, text: "`for ( ; ; )`" }
+answer: [b]
+explanation:
+  correct: "A while loop fits best when you do not know the iteration count ahead of time and zero iterations is a valid outcome."
+  wrong:
+    a: "A do-while loop runs its body at least once even if the queue starts empty."
+    c: "An enhanced for loop traverses an array or collection rather than polling a boolean method condition."
+    d: "An empty infinite for header hides the loop condition instead of testing queueHasItems() directly."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["must return a boolean value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0159
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sofia checks how a `static` helper method can safely read an instance field alongside a `static` counter."
+question: "Given `class Desk { private String name; private static int total = 0; Desk(String name) { this.name = name; total++; } static String summary(Desk d) { return d.name + \":\" + total; } }`, what does `Desk d1 = new Desk(\"North\"); Desk d2 = new Desk(\"South\"); System.out.println(Desk.summary(d1));` print?"
+options:
+  - { id: a, text: "A compile-time error because `summary` reads `d.name`" }
+  - { id: b, text: "`North:2`" }
+  - { id: c, text: "`South:2`" }
+  - { id: d, text: "`North:1`" }
+answer: [b]
+explanation:
+  correct: "Static methods can access static fields like total directly and can read instance fields through an explicit object reference like d.name, printing North:2."
+  wrong:
+    a: "A static method can read instance fields through an explicit object reference parameter such as d."
+    c: "The call passes d1 whose name is \"North\", while total reflects both constructions."
+    d: "Static field total is shared across all instances and incremented twice to 2."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Understanding Class Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["access static fields"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

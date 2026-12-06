@@ -1,0 +1,31 @@
+id: jf-q-0158
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Kenji writes `public static String getName() { return this.deskName; }` inside `TicketOffice` and gets a compile error."
+question: "Why does `getName()` fail to compile?"
+options:
+  - { id: a, text: "A `static` method has no current object instance, so it cannot use `this` or access instance fields directly" }
+  - { id: b, text: "`String` values cannot be returned from `static` methods" }
+  - { id: c, text: "`this` can only be used inside constructors, never inside methods" }
+  - { id: d, text: "`static` methods must always be declared `private`" }
+answer: [a]
+explanation:
+  correct: "Static methods belong to the class rather than an instance, so they have no current object, cannot use the this keyword, and cannot directly access instance fields."
+  wrong:
+    b: "Static methods can return any type, including String."
+    c: "Instance methods can use this; only static methods cannot."
+    d: "Static methods commonly use public visibility so callers can invoke them via the class name."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Understanding Class Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["cannot use the this keyword"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

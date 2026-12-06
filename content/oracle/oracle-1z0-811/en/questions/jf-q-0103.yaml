@@ -1,0 +1,31 @@
+id: jf-q-0103
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A billing method compiles cleanly with `javac` and exits with no crash, yet returns `500.0` instead of `400.0` because it divides `20 / 100` using integers."
+question: "Which kind of error does this integer division bug represent?"
+options:
+  - { id: a, text: "A syntax error" }
+  - { id: b, text: "A runtime error" }
+  - { id: c, text: "A logic error" }
+  - { id: d, text: "A semantic compiler error" }
+answer: [c]
+explanation:
+  correct: "A logic error compiles cleanly and runs to completion without throwing an exception, yet computes the wrong result because of a flawed formula or condition."
+  wrong:
+    a: "Syntax errors violate Java grammar and prevent javac from producing a .class file."
+    b: "Runtime errors throw exceptions that disrupt execution, whereas this program finishes normally."
+    d: "Semantic errors such as reading an uninitialized local variable are caught by javac at compile time."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/problems/index.html
+    title: "Common Problems and Their Solutions (Oracle)"
+    checked: 2026-12-06
+    expect: ["did not successfully compile"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

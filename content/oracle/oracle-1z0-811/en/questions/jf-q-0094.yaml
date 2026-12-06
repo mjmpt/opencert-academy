@@ -1,0 +1,31 @@
+id: jf-q-0094
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer inspects a `do-while` retry loop whose condition evaluates to `false` before the loop begins."
+question: "How many times does the body of a `do-while` loop run if its condition is `false` on the very first test?"
+options:
+  - { id: a, text: "Zero times, because Java tests the condition before entering the block" }
+  - { id: b, text: "One time, because the condition is tested after the block runs" }
+  - { id: c, text: "Two times, because Java checks once at entry and once at exit" }
+  - { id: d, text: "Zero times, because the compiler marks the block unreachable" }
+answer: [b]
+explanation:
+  correct: "A do-while statement evaluates its boolean expression at the bottom of the loop, so the statements inside the do block are always executed at least once."
+  wrong:
+    a: "That describes while and for loops; do-while checks its condition at the bottom."
+    c: "Once the bottom test returns false after the first pass, the loop exits immediately."
+    d: "The do block executes before the condition test, so it is reachable code."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["always executed at least once"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

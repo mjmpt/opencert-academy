@@ -1,0 +1,31 @@
+id: jf-q-0146
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Kenji traces overloaded constructors that delegate setup work with `this(...)`."
+question: "Given `class Rect { int w, h; Rect() { this(4); } Rect(int size) { this(size, size); } Rect(int w, int h) { this.w = w; this.h = h; } }`, what does `Rect r = new Rect(); System.out.println(r.w + \"x\" + r.h);` print?"
+options:
+  - { id: a, text: "`0x0`" }
+  - { id: b, text: "`4x0`" }
+  - { id: c, text: "`4x4`" }
+  - { id: d, text: "A compile-time error" }
+answer: [c]
+explanation:
+  correct: "Calling new Rect() invokes Rect(), which calls Rect(4) via this(4), which in turn calls Rect(4, 4) via this(size, size) to set both w and h to 4."
+  wrong:
+    a: "Rect() chains to Rect(int), which chains to Rect(int, int) with 4 and 4."
+    b: "Rect(int size) passes size for both width and height."
+    d: "Chaining through multiple constructors in one class is valid as long as there is no cycle."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+    title: "Providing Constructors for Your Classes (Oracle)"
+    checked: 2026-12-06
+    expect: ["number and type of arguments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0042
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A teammate needs to declare a long message in a `.java` source file and tries splitting one `\"...\"` literal across two lines without `+`."
+question: "What happens when a string literal spans two lines in a Java source file without closing quotes and `+`?"
+options:
+  - { id: a, text: "The compiler joins the two lines with a space" }
+  - { id: b, text: "The compiler inserts `\\n` automatically at the line break" }
+  - { id: c, text: "A compile-time error occurs because literal strings cannot span lines" }
+  - { id: d, text: "It compiles only when created with `new String(...)`" }
+answer: [c]
+explanation:
+  correct: "Java does not permit literal strings to span lines in source files, so multi-line strings must be broken across lines with + at the end of each segment."
+  wrong:
+    a: "Java does not permit a string literal to span lines in a source file."
+    b: "Line breaks inside a string literal require explicit \\n escape sequences or concatenation."
+    d: "The syntax rule for string literals forbids spanning lines regardless of how they are used."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/strings.html
+    title: "Strings (Oracle)"
+    checked: 2026-12-06
+    expect: ["literal strings to span lines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

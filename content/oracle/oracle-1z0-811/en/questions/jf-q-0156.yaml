@@ -1,0 +1,31 @@
+id: jf-q-0156
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Carlos tests three overloaded `tag` methods in a `Main` class before shipping a label formatter."
+question: "Given `static String tag(int n) { return \"N\" + n; }`, `static String tag(double d) { return \"D\" + d; }`, and `static String tag(int n, double d) { return \"ND\" + n; }`, what does `System.out.println(tag(4) + \" \" + tag(4, 2.5));` print?"
+options:
+  - { id: a, text: "`D4.0 ND4`" }
+  - { id: b, text: "`N4 N4`" }
+  - { id: c, text: "`N4 ND4`" }
+  - { id: d, text: "A compile-time error due to ambiguous calls" }
+answer: [c]
+explanation:
+  correct: "The compiler matches tag(4) to tag(int) (\"N4\") and tag(4, 2.5) to tag(int, double) (\"ND4\")."
+  wrong:
+    a: "Passing an int literal 4 matches tag(int) rather than widening to double."
+    b: "The second call passes two arguments and selects tag(int, double)."
+    d: "Each call matches a single overload by argument count and types."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle)"
+    checked: 2026-12-06
+    expect: ["Overloaded methods are differentiated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

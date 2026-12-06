@@ -1,0 +1,31 @@
+id: jf-q-0027
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In a code review, a developer placed a `/** ... */` doc comment inside a method body right above a local variable."
+question: "Why do Oracle Code Conventions warn against placing doc comments inside a method body?"
+options:
+  - { id: a, text: "The compiler rejects `/** */` syntax inside curly braces" }
+  - { id: b, text: "Doc comments inside methods cause a runtime NullPointerException" }
+  - { id: c, text: "The `javadoc` tool turns local variables into public fields" }
+  - { id: d, text: "Java associates doc comments with the first declaration after the comment" }
+answer: [d]
+explanation:
+  correct: "Oracle Code Conventions state that doc comments should not appear inside a method or constructor block because Java associates them with the first declaration after the comment."
+  wrong:
+    a: "The compiler ignores all comments anywhere in the file, so it still compiles."
+    b: "Comments are ignored at compile time and have no effect at runtime."
+    c: "javadoc does not document local variables inside methods."
+sources:
+  - url: https://www.oracle.com/java/technologies/javase/codeconventions-comments.html
+    title: "Code Conventions for the Java Programming Language: 5. Comments (Oracle)"
+    checked: 2026-12-06
+    expect: ["two kinds of comments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

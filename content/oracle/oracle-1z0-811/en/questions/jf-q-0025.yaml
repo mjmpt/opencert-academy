@@ -1,0 +1,31 @@
+id: jf-q-0025
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A contractor asks whether adding long comments inside a class will slow down the compiled `.class` file."
+question: "How does the Java compiler handle comments when building a `.class` file?"
+options:
+  - { id: a, text: "It stores implementation comments inside bytecode for debugging" }
+  - { id: b, text: "It ignores all three kinds of comments" }
+  - { id: c, text: "It compiles `//` comments but keeps `/** */` comments in memory" }
+  - { id: d, text: "It turns block comments into String literals" }
+answer: [b]
+explanation:
+  correct: "All three comment forms are ignored by the Java compiler, though the javadoc tool reads doc comments from source files."
+  wrong:
+    a: "Comments are stripped during compilation and do not enter bytecode."
+    c: "The compiler ignores all comment forms; javadoc separately reads doc comments from source files."
+    d: "Comments are never compiled into runtime String objects."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/application/index.html
+    title: "A Closer Look at the Hello World Application (Oracle)"
+    checked: 2026-12-06
+    expect: ["Comments are ignored by the compiler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

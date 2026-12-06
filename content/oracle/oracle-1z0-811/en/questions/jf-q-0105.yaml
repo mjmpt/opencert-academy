@@ -1,0 +1,31 @@
+id: jf-q-0105
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer runs `javac -Xlint Main.java` while reviewing a utility class for subtle issues."
+question: "What does passing the `-Xlint` option to `javac` do?"
+options:
+  - { id: a, text: "Halts compilation on the first code warning" }
+  - { id: b, text: "Prints every local variable value during execution" }
+  - { id: c, text: "Inserts missing semicolons into the source file automatically" }
+  - { id: d, text: "Enables all recommended compiler warnings" }
+answer: [d]
+explanation:
+  correct: "Passing -Xlint to javac enables all recommended warnings, helping you catch subtle problems even when the program compiles."
+  wrong:
+    a: "-Xlint turns on warning messages; warnings alone do not block compilation unless compile errors exist."
+    b: "Printing runtime variable values requires System.out.println statements or a debugger, not -Xlint."
+    c: "The javac compiler reports syntax errors rather than editing source code."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javac.html
+    title: "javac (Oracle)"
+    checked: 2026-12-06
+    expect: ["Enables all recommended warnings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

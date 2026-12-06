@@ -1,0 +1,30 @@
+id: jf-q-0076
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer checks which variable types are legal in a Java 8 `switch` expression before refactoring a router."
+question: "Select the TWO variable types that can be used as the expression in a Java 8 `switch` statement."
+options:
+  - { id: a, text: "String" }
+  - { id: b, text: "double" }
+  - { id: c, text: "char" }
+  - { id: d, text: "boolean" }
+answer: [a, c]
+explanation:
+  correct: "In Java 8, switch supports byte, short, char, int, their wrappers, enum types, and String, while double, float, long, and boolean do not compile."
+  wrong:
+    b: "Floating-point types such as float and double are not allowed in switch."
+    d: "boolean expressions are not allowed in switch; use if-else instead."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
+    title: "The switch Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["possible execution paths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

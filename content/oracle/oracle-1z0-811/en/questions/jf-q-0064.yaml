@@ -1,0 +1,31 @@
+id: jf-q-0064
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-6.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer formats console receipts with `System.out.printf` and needs a portable line break at the end of each line."
+question: "Inside a `printf` format string, the specifier that inserts the platform-specific line separator is ____."
+options:
+  - { id: a, text: "\\n" }
+  - { id: b, text: "%s" }
+  - { id: c, text: "%n" }
+  - { id: d, text: "%d" }
+answer: [c]
+explanation:
+  correct: "Format specifiers begin with %, and %n outputs the platform-specific line separator without consuming an argument."
+  wrong:
+    a: "\\n inserts a literal line-feed character rather than the platform-specific line separator specifier."
+    b: "%s formats an argument as a string rather than inserting a newline."
+    d: "%d formats an integer argument as a decimal integer."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/numberformat.html
+    title: "Formatting Numeric Print Output (Oracle)"
+    checked: 2026-12-06
+    expect: ["Format specifiers begin with"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

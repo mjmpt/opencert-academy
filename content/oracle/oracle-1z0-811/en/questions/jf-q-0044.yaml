@@ -1,0 +1,31 @@
+id: jf-q-0044
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a code review, Lena spots a bug where an average calculation divides two `int` variables with `/`."
+question: "What does `System.out.println(7 / 2);` print?"
+options:
+  - { id: a, text: "3.5" }
+  - { id: b, text: "4" }
+  - { id: c, text: "1" }
+  - { id: d, text: "3" }
+answer: [d]
+explanation:
+  correct: "When both operands of / are int values, Java performs integer division and drops the remainder, so 7 / 2 evaluates to 3."
+  wrong:
+    a: "Dividing two int values discards the fractional part instead of returning a floating-point result."
+    b: "Java truncates integer division toward zero rather than rounding up."
+    c: "1 is the remainder returned by 7 % 2, not the result of 7 / 2."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
+    title: "Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["special symbols that perform specific operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

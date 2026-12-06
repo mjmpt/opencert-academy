@@ -1,0 +1,31 @@
+id: jf-q-0050
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a code review on an order checkout service, a developer spots `if (isActive = true)` instead of `==`."
+question: "What happens when `boolean isActive = false; if (isActive = true) { System.out.println(\"On\"); }` runs?"
+options:
+  - { id: a, text: "It compiles, sets isActive to true, and prints On" }
+  - { id: b, text: "It fails to compile because = cannot appear inside an if condition" }
+  - { id: c, text: "It compiles, leaves isActive false, and prints nothing" }
+  - { id: d, text: "It throws a runtime exception when assigning inside if" }
+answer: [a]
+explanation:
+  correct: "Writing = instead of == on a boolean variable compiles cleanly, overwrites isActive with true, and evaluates the condition as true so On prints."
+  wrong:
+    b: "An assignment to a boolean variable evaluates to a boolean, so the condition compiles."
+    c: "The single = operator assigns true to isActive rather than comparing values."
+    d: "Java executes the boolean assignment normally without throwing an exception."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["equality and relational operators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0132
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Nadia inspects `AuditReport` in package `billing.reports`, which extends `Account` in package `billing.core`. `Account` declares `public String id`, `protected double limit`, package-private `String region`, and `private int pin`."
+question: "Which fields of `Account` can `AuditReport` access directly?"
+options:
+  - { id: a, text: "`id`, `limit`, and `region`" }
+  - { id: b, text: "`id` only" }
+  - { id: c, text: "All four fields" }
+  - { id: d, text: "`id` and `limit` only" }
+answer: [d]
+explanation:
+  correct: "A subclass in a different package can access public (id) and protected (limit) members, but cannot access package-private (region) or private (pin) members."
+  wrong:
+    a: "Package-private members like region are not visible to a subclass in a different package."
+    b: "A subclass in another package can also access protected members."
+    c: "Subclasses never inherit direct access to private fields, and region is package-private."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+    title: "Controlling Access to Members of a Class (Oracle)"
+    checked: 2026-12-06
+    expect: ["most restrictive access level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

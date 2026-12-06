@@ -1,0 +1,31 @@
+id: jf-q-0091
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer migrating from C writes `while (count)` where `count` is an `int`, and `javac` rejects the file."
+question: "In Java, the expression inside `while (expression)` must return a ____ value."
+options:
+  - { id: a, text: "int" }
+  - { id: b, text: "String" }
+  - { id: c, text: "char" }
+  - { id: d, text: "boolean" }
+answer: [d]
+explanation:
+  correct: "The while statement evaluates a condition expression that must return a boolean value; using an int causes a compile error."
+  wrong:
+    a: "Java does not allow integers such as 0 or 1 as loop conditions."
+    b: "Strings cannot be evaluated directly as boolean conditions in while."
+    c: "Character primitives are numeric types, not valid conditions for while."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["must return a boolean value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0110
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a CSV importer, `String raw = null;` runs through `int len = raw.length(); int qty = Integer.parseInt(raw);`."
+question: "Which exception is thrown when these two lines execute?"
+options:
+  - { id: a, text: "`NumberFormatException` because `null` is not a digit string" }
+  - { id: b, text: "`NullPointerException` when `raw.length()` is called on `null`" }
+  - { id: c, text: "`ArrayIndexOutOfBoundsException` because `raw` has zero characters" }
+  - { id: d, text: "`ArithmeticException` because `len` becomes zero" }
+answer: [b]
+explanation:
+  correct: "Calling raw.length() on a null reference immediately throws NullPointerException before execution ever reaches Integer.parseInt(raw)."
+  wrong:
+    a: "Execution never reaches Integer.parseInt(raw) because raw.length() fails on the line before it."
+    c: "Calling a method on a null reference throws NullPointerException, not an array index exception."
+    d: "No division occurs here, and raw.length() throws before assigning len."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html
+    title: "Unchecked Exceptions (Oracle)"
+    checked: 2026-12-06
+    expect: ["result of a programming problem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

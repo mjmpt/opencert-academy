@@ -1,0 +1,31 @@
+id: jf-q-0155
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Maya explains to an intern why adding `public double compute(int x)` next to `public int compute(int x)` fails to compile."
+question: "Why does Java forbid overloading methods by changing only the return type?"
+options:
+  - { id: a, text: "Overloaded methods must always return `void`" }
+  - { id: b, text: "The compiler ignores return type when resolving calls because callers may ignore a method's return value" }
+  - { id: c, text: "All methods in the same class must share one return type" }
+  - { id: d, text: "Parameter names must match the return type name" }
+answer: [b]
+explanation:
+  correct: "Java does not consider return type when differentiating overloaded methods, because a standalone call such as obj.compute(5); discards the return value and would be ambiguous."
+  wrong:
+    a: "Overloaded methods may have different return types if their parameter lists also differ."
+    c: "A class can declare methods with any mix of return types."
+    d: "Parameter names are never part of method overload checks."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle)"
+    checked: 2026-12-06
+    expect: ["does not consider return type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

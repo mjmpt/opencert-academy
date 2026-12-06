@@ -1,0 +1,31 @@
+id: jf-q-0014
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code review spots an application class whose `main` method returns an `int` instead of `void`."
+question: "Which method signature is required for the entry point of a Java application?"
+options:
+  - { id: a, text: "`public int main(String[] args)`" }
+  - { id: b, text: "`private static void main(String[] args)`" }
+  - { id: c, text: "`public void main(String[] args)`" }
+  - { id: d, text: "`public static void main(String[] args)`" }
+answer: [d]
+explanation:
+  correct: "Every Java application needs an entry point with the signature public static void main(String[] args), though public and static may appear in either order."
+  wrong:
+    a: "The main method must not return a value; its return type must be void."
+    b: "The main method must be public so the launcher can call it."
+    c: "The main method must be static so the runtime can call it without creating an instance."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/application/index.html
+    title: "A Closer Look at the Hello World Application (Oracle)"
+    checked: 2026-12-06
+    expect: ["the entry point for your application"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

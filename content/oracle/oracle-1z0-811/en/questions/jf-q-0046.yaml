@@ -1,0 +1,30 @@
+id: jf-q-0046
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.2]
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In a code review, a colleague asks why `++result` and `result++` behave differently inside a print statement."
+question: "Select the TWO statements about `++result` and `result++` that are true."
+options:
+  - { id: a, text: "Only ++result increases the variable by one" }
+  - { id: b, text: "++result evaluates to the incremented value" }
+  - { id: c, text: "result++ leaves the variable unchanged after the statement" }
+  - { id: d, text: "result++ evaluates to the original value" }
+answer: [b, d]
+explanation:
+  correct: "Both forms increment result by one, but the prefix form ++result evaluates to the incremented value while the postfix form result++ evaluates to the original value."
+  wrong:
+    a: "Both prefix and postfix increment add one to result."
+    c: "result++ still adds one to result; only its expression value differs."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
+    title: "Assignment, Arithmetic, and Unary Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["evaluates to the original value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

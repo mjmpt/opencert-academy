@@ -1,0 +1,31 @@
+id: jf-q-0071
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ceiling-height calculation calls `Math.floor(-4.2)` and `Math.ceil(-4.2)` on a negative measurement."
+question: "What does `System.out.println(Math.floor(-4.2) + \" \" + Math.ceil(-4.2));` print?"
+options:
+  - { id: a, text: "-4.0 -5.0" }
+  - { id: b, text: "-4.0 -4.0" }
+  - { id: c, text: "-5.0 -5.0" }
+  - { id: d, text: "-5.0 -4.0" }
+answer: [d]
+explanation:
+  correct: "For negative numbers, Math.floor(-4.2) rounds down to -5.0 while Math.ceil(-4.2) rounds up toward zero to -4.0."
+  wrong:
+    a: "floor moves toward negative infinity (-5.0), and ceil moves toward positive infinity (-4.0)."
+    b: "floor(-4.2) is -5.0 because -5.0 is less than or equal to -4.2."
+    c: "ceil(-4.2) is -4.0 because -4.0 is greater than or equal to -4.2."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/beyondmath.html
+    title: "Beyond Basic Arithmetic (Oracle)"
+    checked: 2026-12-06
+    expect: ["methods in the Math class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

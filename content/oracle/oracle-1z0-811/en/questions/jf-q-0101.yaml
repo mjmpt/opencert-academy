@@ -1,0 +1,31 @@
+id: jf-q-0101
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer traces a labeled nested loop: `int count = 0; outer: for (int r = 0; r < 3; r++) { for (int c = 0; c < 3; c++) { if (r == 1 && c == 1) { break outer; } count++; } }`."
+question: "What value does `count` hold after the nested loops finish?"
+options:
+  - { id: a, text: "`3`" }
+  - { id: b, text: "`5`" }
+  - { id: c, text: "`8`" }
+  - { id: d, text: "`4`" }
+answer: [d]
+explanation:
+  correct: "Row 0 adds 3 (c = 0, 1, 2) and row 1 c = 0 adds 1 (count = 4); at r = 1 and c = 1, break outer terminates the outer loop immediately."
+  wrong:
+    a: "Row 0 increments count 3 times, and row 1 col 0 increments it once more before r == 1 && c == 1."
+    b: "When r == 1 and c == 1, break outer runs before count++, so the 5th increment never occurs."
+    c: "An unlabeled break would exit only the inner loop and reach 8, whereas break outer exits both loops."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html
+    title: "Branching Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["terminates an outer statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

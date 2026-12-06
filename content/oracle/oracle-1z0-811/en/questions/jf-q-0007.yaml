@@ -1,0 +1,31 @@
+id: jf-q-0007
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new hire sets up a workstation to write and compile her first Java program and asks which package to download."
+question: "Which package does the Oracle tutorial say you must install to develop and compile Java programs?"
+options:
+  - { id: a, text: "Only the JVM standalone engine" }
+  - { id: b, text: "The JRE without development tools" }
+  - { id: c, text: "Only the java launcher executable" }
+  - { id: d, text: "The Java SE Development Kit (JDK)" }
+answer: [d]
+explanation:
+  correct: "The Oracle tutorial tells developers to download the JDK, not just the JRE, because the JDK includes development tools such as javac."
+  wrong:
+    a: "The JVM runs inside the runtime environment and is not distributed alone with the compiler."
+    b: "The JRE runs compiled applications, but it lacks the tools needed to compile source files."
+    c: "The java launcher runs compiled classes; it does not compile .java files into .class files."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/cupojava/win32.html
+    title: "Hello World tutorial for Microsoft Windows (Oracle)"
+    checked: 2026-12-06
+    expect: ["Make sure you download the JDK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

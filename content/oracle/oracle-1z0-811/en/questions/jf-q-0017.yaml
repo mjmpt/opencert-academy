@@ -1,0 +1,31 @@
+id: jf-q-0017
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After compiling `HelloWorldApp.java`, a teammate types `java HelloWorldApp.class` and sees `Could not find or load main class HelloWorldApp.class`."
+question: "Why did the `java` launcher reject `HelloWorldApp.class`?"
+options:
+  - { id: a, text: "The compiler failed to create a .class file" }
+  - { id: b, text: "The launcher expects the class name without the .class suffix" }
+  - { id: c, text: "The class file must be compiled with the -d flag first" }
+  - { id: d, text: "The main method must be declared private" }
+answer: [b]
+explanation:
+  correct: "The java command takes the class name as its argument, not the filename, so you run java HelloWorldApp rather than java HelloWorldApp.class."
+  wrong:
+    a: "A .class file was created, but the launcher treats \".class\" as part of the class name."
+    c: "By default javac writes the .class file in the same directory; -d is optional."
+    d: "The main method must be declared public and static; the error here is the .class suffix."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html
+    title: "java (Oracle)"
+    checked: 2026-12-06
+    expect: ["loading the specified class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

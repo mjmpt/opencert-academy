@@ -1,0 +1,30 @@
+id: jf-q-0099
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A senior developer reviews an onboarding comparison table covering `for`, `while`, and `do-while` loops in Java."
+question: "Select the TWO true statements comparing Java's loop constructs."
+options:
+  - { id: a, text: "Both `while` and `do-while` require a trailing semicolon after the condition" }
+  - { id: b, text: "Both `for` and `while` test their condition at the top before each pass" }
+  - { id: c, text: "Any `for` loop executes at least once even if its termination test starts `false`" }
+  - { id: d, text: "Any counting loop written with `for` can be rewritten using a `while` loop" }
+answer: [b, d]
+explanation:
+  correct: "Both for and while evaluate their boolean condition before each iteration (allowing zero passes), and any counting for loop can be written as a while loop."
+  wrong:
+    a: "Only do-while requires a trailing semicolon; placing one after while creates an empty loop body."
+    c: "If the termination expression evaluates to false on the first check, a for loop runs zero times."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
+    title: "The for Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["termination expression evaluates to false"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

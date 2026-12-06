@@ -1,0 +1,31 @@
+id: jf-q-0028
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Priya wants to use `graphics.Rectangle` once in a file without writing an `import` statement."
+question: "How can she refer to `Rectangle` without importing it?"
+options:
+  - { id: a, text: "Write `Rectangle` alone and let the compiler search all packages" }
+  - { id: b, text: "Write `import graphics.R*;` at the top of the file" }
+  - { id: c, text: "Write the fully qualified name `graphics.Rectangle`" }
+  - { id: d, text: "Put `using graphics.Rectangle;` inside the main method" }
+answer: [c]
+explanation:
+  correct: "You can use any public package member without an import statement by writing its fully qualified name, such as graphics.Rectangle."
+  wrong:
+    a: "The compiler only searches java.lang and the current package automatically."
+    b: "Partial wildcard prefixes like R* do not work and cause a compiler error."
+    d: "using is not a Java keyword for importing packages."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html
+    title: "Using Package Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["fully qualified name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

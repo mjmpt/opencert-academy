@@ -1,0 +1,31 @@
+id: jf-q-0139
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Hannah reviews a starter class written by a new intern who is writing her first constructor."
+question: "Which two rules must every valid Java constructor declaration follow?"
+options:
+  - { id: a, text: "It must have the exact same name as its class and have no return type, not even `void`" }
+  - { id: b, text: "It must be named `constructor` and return `void`" }
+  - { id: c, text: "It must be marked `static` and match the class name" }
+  - { id: d, text: "It must return an instance of the class explicitly with `return this;`" }
+answer: [a]
+explanation:
+  correct: "A constructor declaration shares the exact name of its class and specifies no return type, not even void."
+  wrong:
+    b: "A constructor uses the class name and has no return type."
+    c: "Constructors cannot be declared static because they initialize new instances."
+    d: "Constructors have no return type and do not return a value with return this;."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+    title: "Providing Constructors for Your Classes (Oracle)"
+    checked: 2026-12-06
+    expect: ["have no return type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

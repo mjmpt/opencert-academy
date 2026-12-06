@@ -1,0 +1,31 @@
+id: jf-q-0034
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Rui writes a method that declares `int total;` and immediately prints `total` without assigning a value first."
+question: "What happens when you compile a method that reads an uninitialized local variable?"
+options:
+  - { id: a, text: "It prints `0`, the default integer value" }
+  - { id: b, text: "It prints `null` at runtime" }
+  - { id: c, text: "A compile-time error occurs because local variables get no default value" }
+  - { id: d, text: "A runtime exception is thrown when `main` starts" }
+answer: [c]
+explanation:
+  correct: "The compiler assigns defaults to fields, but it never assigns a default value to a local variable, so reading it before assignment causes a compile-time error."
+  wrong:
+    a: "Only uninitialized fields get default values; local variables never do."
+    b: "Primitive int variables cannot hold null, and the code does not even compile."
+    d: "Java catches uninitialized local variable reads at compile time, not runtime."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
+    title: "Primitive Data Types (Oracle)"
+    checked: 2026-12-06
+    expect: ["never assigns a default value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

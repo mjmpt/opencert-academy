@@ -1,0 +1,31 @@
+id: jf-q-0136
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Sofia fixes a build failure where `String status;` is declared inside an `if` block and read after an `else` block without being initialized on all paths."
+question: "Which kind of variable never receives a default value in Java and must be initialized before being read?"
+options:
+  - { id: a, text: "A `static` class variable" }
+  - { id: b, text: "An instance variable" }
+  - { id: c, text: "A `public static final` field" }
+  - { id: d, text: "A local variable declared inside a method or block" }
+answer: [d]
+explanation:
+  correct: "Local variables declared inside a method, constructor, or block receive no default value from Java, so reading one before guaranteed assignment causes a compile error."
+  wrong:
+    a: "Class variables automatically receive default values such as 0, false, or null."
+    b: "Non-static fields inside a class body automatically receive default values."
+    c: "Constants are explicitly initialized when declared."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html
+    title: "Declaring Member Variables (Oracle)"
+    checked: 2026-12-06
+    expect: ["called local variables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0081
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code reviewer checks `String s1 = \"ok\"; String s2 = \"ok\"; String s3 = new String(\"ok\");`."
+question: "What does `System.out.println((s1 == s2) + \" \" + (s1 == s3));` print?"
+options:
+  - { id: a, text: "true false" }
+  - { id: b, text: "false false" }
+  - { id: c, text: "true true" }
+  - { id: d, text: "false true" }
+answer: [a]
+explanation:
+  correct: "String literals are interned so s1 and s2 refer to the same string from the pool (true), whereas new String creates a separate object so s1 == s3 is false."
+  wrong:
+    b: "Identical string literals share the same interned String from the pool, so s1 == s2 is true."
+    c: "new String(\"ok\") allocates a distinct String object, so s1 == s3 is false."
+    d: "s1 and s2 share the pooled literal (true), while s1 and s3 are different objects (false)."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
+    title: "String (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["string from the pool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0084
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A sorting helper inspects the exact `int` values returned by `compareTo` instead of only checking `< 0`."
+question: "What does `System.out.println(\"cat\".compareTo(\"catalog\") + \",\" + \"Alpha\".compareTo(\"alpha\"));` print?"
+options:
+  - { id: a, text: "-4,-32" }
+  - { id: b, text: "-1,-1" }
+  - { id: c, text: "-4,32" }
+  - { id: d, text: "4,-32" }
+answer: [a]
+explanation:
+  correct: "When one string is a prefix, compareTo returns the length difference (3 minus 7 is -4), and at a differing character it returns the Unicode difference ('A' minus 'a' is -32)."
+  wrong:
+    b: "compareTo returns length or Unicode differences such as -4 and -32, not always -1, 0, or 1."
+    c: "'A' (65) minus 'a' (97) is negative (-32), not positive 32."
+    d: "\"cat\" precedes \"catalog\", so its length difference 3 minus 7 is -4."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/comparestrings.html
+    title: "Comparing Strings and Portions of Strings (Oracle)"
+    checked: 2026-12-06
+    expect: ["Compares two strings lexicographically"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

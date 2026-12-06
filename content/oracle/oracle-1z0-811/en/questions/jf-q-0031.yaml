@@ -1,0 +1,31 @@
+id: jf-q-0031
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Priya notices her new file compiles with `String`, `Math`, and `System` even though she wrote zero `import` statements."
+question: "Which two packages does the Java compiler automatically import for every source file?"
+options:
+  - { id: a, text: "`java.util` and `java.io`" }
+  - { id: b, text: "`java.lang` and `java.awt`" }
+  - { id: c, text: "`java.math` and `java.lang`" }
+  - { id: d, text: "`java.lang` and the current package" }
+answer: [d]
+explanation:
+  correct: "For convenience, the compiler automatically imports both the java.lang package and the current package containing the source file."
+  wrong:
+    a: "Both java.util and java.io must be explicitly imported when used."
+    b: "java.awt is not imported automatically; only java.lang and the current package are."
+    c: "java.math must be imported explicitly; Math itself is in java.lang."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html
+    title: "Using Package Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["automatically imports two entire packages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

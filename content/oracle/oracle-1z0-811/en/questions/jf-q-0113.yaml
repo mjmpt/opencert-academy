@@ -1,0 +1,31 @@
+id: jf-q-0113
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A junior developer places `catch (Exception e)` before `catch (NumberFormatException e)` on the same `try` block."
+question: "What happens when `javac` compiles this `try-catch` statement?"
+options:
+  - { id: a, text: "Compilation fails because `NumberFormatException` is already caught by `Exception`" }
+  - { id: b, text: "It compiles, and Java picks the narrower `NumberFormatException` handler at runtime" }
+  - { id: c, text: "It compiles, and both `catch` blocks execute when `NumberFormatException` occurs" }
+  - { id: d, text: "It compiles, and `Exception` runs only if `NumberFormatException` rethrows" }
+answer: [a]
+explanation:
+  correct: "Because Java evaluates catch blocks from top to bottom, putting Exception before its subclass NumberFormatException makes the second handler unreachable and fails compilation."
+  wrong:
+    b: "Java tests catch clauses top to bottom and rejects unreachable catch blocks at compile time."
+    c: "At most one matching catch block executes for a single thrown exception."
+    d: "Putting a superclass catch before a subclass catch is a compile error, not a fallback order."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html
+    title: "The catch Blocks (Oracle)"
+    checked: 2026-12-06
+    expect: ["one or more catch blocks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

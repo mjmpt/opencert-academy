@@ -1,0 +1,31 @@
+id: jf-q-0157
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.4]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Priya refactors a shared counter helper in `TicketOffice` so callers can invoke `TicketOffice.getTotalIssued()` before creating any objects."
+question: "To declare a method that belongs to the class itself and runs without creating an object instance, add the modifier ____."
+options:
+  - { id: a, text: "public" }
+  - { id: b, text: "final" }
+  - { id: c, text: "void" }
+  - { id: d, text: "static" }
+answer: [d]
+explanation:
+  correct: "Adding the static modifier creates a class method that belongs to the class as a whole and should be invoked with ClassName.methodName()."
+  wrong:
+    a: "public controls visibility rather than attaching a method to the class."
+    b: "final prevents overriding, not instance ownership."
+    c: "void indicates no return value rather than class membership."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Understanding Class Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["invoked with the class name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

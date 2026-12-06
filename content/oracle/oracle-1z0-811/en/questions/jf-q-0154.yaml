@@ -1,0 +1,30 @@
+id: jf-q-0154
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tariq consolidates logging helpers inside a `Logger` class that already defines `public void log(int code)`."
+question: "Select the TWO method declarations in `Logger` that are valid overloads of `public void log(int code)`."
+options:
+  - { id: a, text: "`public void log(String code)`" }
+  - { id: b, text: "`public int log(int code, boolean urgent)`" }
+  - { id: c, text: "`public int log(int code)`" }
+  - { id: d, text: "`private void log(int errorCode)`" }
+answer: [a, b]
+explanation:
+  correct: "Overloaded methods must have different parameter lists by count or types; log(String) differs in type and log(int, boolean) differs in parameter count."
+  wrong:
+    c: "Changing only the return type keeps the same signature and fails to compile."
+    d: "Changing only the modifier and parameter name does not overload the method."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle)"
+    checked: 2026-12-06
+    expect: ["different parameter lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

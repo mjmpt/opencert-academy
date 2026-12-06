@@ -1,0 +1,31 @@
+id: jf-q-0137
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A QA ticket reports that every `Ticket` object created gets the exact same ID instead of incrementing `101`, `102`, `103`."
+question: "Given `class Ticket { int nextId = 100; int id; Ticket() { nextId++; id = nextId; } }`, what does creating `Ticket t1 = new Ticket(); Ticket t2 = new Ticket();` and printing `t1.id + \" \" + t2.id` output?"
+options:
+  - { id: a, text: "`101 102`" }
+  - { id: b, text: "`101 101`" }
+  - { id: c, text: "`100 100`" }
+  - { id: d, text: "`100 101`" }
+answer: [b]
+explanation:
+  correct: "Because nextId has no static modifier, it is an instance variable, so t1 and t2 each get a distinct copy starting at 100 and both increment their own copy to 101."
+  wrong:
+    a: "That would happen only if nextId were declared static."
+    c: "The constructor increments nextId before assigning id, so each ticket gets 101."
+    d: "Each instance starts with its own nextId copy equal to 100."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Understanding Class Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["distinct copies of instance variables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

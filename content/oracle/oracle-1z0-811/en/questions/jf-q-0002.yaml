@@ -1,0 +1,31 @@
+id: jf-q-0002
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a design meeting, a developer claims that Java code stays portable no matter which external libraries the team calls."
+question: "Which factor can break the portability of a Java program across platforms?"
+options:
+  - { id: a, text: "Compiling the source file with javac on Windows" }
+  - { id: b, text: "Grouping classes into API packages" }
+  - { id: c, text: "Running the program on a HotSpot JVM" }
+  - { id: d, text: "Calling libraries written in other languages" }
+answer: [d]
+explanation:
+  correct: "Java stays portable by avoiding libraries written in other languages; linking against native libraries ties the program to a specific platform."
+  wrong:
+    a: "The javac compiler creates machine-independent bytecodes that run on any JVM, regardless of where they were built."
+    b: "Grouping classes into packages is standard Java organization and does not tie code to one system."
+    c: "HotSpot optimizes frequently used code at runtime while keeping the .class files portable across platforms."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/changemylife.html
+    title: "How Will Java Technology Change My Life? (Oracle)"
+    checked: 2026-12-06
+    expect: ["compiled into machine-independent bytecodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

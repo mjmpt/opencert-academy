@@ -1,0 +1,31 @@
+id: jf-q-0153
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Nadia reviews a pull request where a developer wrote `if (t < 10) { return false; }` inside `public void setTargetTemp(int t)`."
+question: "What happens when the project compiles?"
+options:
+  - { id: a, text: "Compilation fails because a `void` method cannot return a value" }
+  - { id: b, text: "Compilation succeeds and callers can ignore the `false` value" }
+  - { id: c, text: "Compilation fails only if the caller tries to read the returned value" }
+  - { id: d, text: "Compilation succeeds because `false` converts to `void`" }
+answer: [a]
+explanation:
+  correct: "A method declared void does not return a value, so writing return false; causes a compile-time error; non-void methods must return a value compatible with their declared return type."
+  wrong:
+    b: "Returning any value from a void method is a compile-time error."
+    c: "The compiler rejects return false; inside the void method body itself."
+    d: "Boolean values cannot convert to void; only a bare return; is permitted."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/returnvalue.html
+    title: "Returning a Value from a Method (Oracle)"
+    checked: 2026-12-06
+    expect: ["declared return type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

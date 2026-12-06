@@ -1,0 +1,31 @@
+id: jf-q-0019
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During a code review, a teammate asks how to name a new class and a new method according to Oracle's Java code conventions."
+question: "Which pair follows Oracle's naming conventions for a class and a method?"
+options:
+  - { id: a, text: "Class `InvoiceReport` and method `calculateTax`" }
+  - { id: b, text: "Class `calculateTax` and method `InvoiceReport`" }
+  - { id: c, text: "Class `invoice_report` and method `CALCULATE_TAX`" }
+  - { id: d, text: "Class `CalculateTax` and method `invoiceReport`" }
+answer: [a]
+explanation:
+  correct: "Oracle conventions state that class names should be nouns in mixed case with each word capitalized, and methods should be verbs starting with a lowercase letter."
+  wrong:
+    b: "Class names should be capitalized nouns, and method names should be verbs starting with a lowercase letter."
+    c: "All uppercase with underscores belongs to constants, not methods, and class names use mixed case."
+    d: "A class name should be a noun, while a method name should be a verb."
+sources:
+  - url: https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html
+    title: "Code Conventions for the Java Programming Language: 9. Naming Conventions (Oracle)"
+    checked: 2026-12-06
+    expect: ["Class names should be nouns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0131
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Liam locks down internal fields in a `UserProfile` class according to Oracle's access control guideline."
+question: "To restrict a field so only code inside its own class can access it, declare the field with the modifier ____."
+options:
+  - { id: a, text: "private" }
+  - { id: b, text: "protected" }
+  - { id: c, text: "public" }
+  - { id: d, text: "static" }
+answer: [a]
+explanation:
+  correct: "The private modifier is the most restrictive access level and allows access only within the declaring class itself."
+  wrong:
+    b: "Protected also allows access from the same package and subclasses in other packages."
+    c: "Public grants access to all classes everywhere."
+    d: "Static makes a field shared at the class level rather than restricting access."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+    title: "Controlling Access to Members of a Class (Oracle)"
+    checked: 2026-12-06
+    expect: ["most restrictive access level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

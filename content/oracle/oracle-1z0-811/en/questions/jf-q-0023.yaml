@@ -1,0 +1,30 @@
+id: jf-q-0023
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate cleans up a file where several variable names failed to compile because of reserved words."
+question: "Select the TWO identifiers that are valid and will compile as Java variable names."
+options:
+  - { id: a, text: "`theClass`" }
+  - { id: b, text: "`goto`" }
+  - { id: c, text: "`null`" }
+  - { id: d, text: "`Class`" }
+answer: [a, d]
+explanation:
+  correct: "Java keywords use lowercase ASCII letters and identifiers are case-sensitive, so theClass and Class compile, whereas goto and null are forbidden."
+  wrong:
+    b: "goto is a reserved keyword even though it is not used, so it cannot be an identifier."
+    c: "null is the null literal; an identifier cannot share its spelling."
+sources:
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html
+    title: "Chapter 3. Lexical Structure (Oracle)"
+    checked: 2026-12-06
+    expect: ["cannot have the same spelling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

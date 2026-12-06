@@ -1,0 +1,31 @@
+id: jf-q-0102
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A teammate traces `int sum = 0; for (int i = 0; i < 5; i++) { if (i % 2 == 0) { continue; } sum += i; }` and wonders whether `continue` skips `i++`."
+question: "What does `sum` equal after the loop ends, and why does the loop not stall at `i = 0`?"
+options:
+  - { id: a, text: "`4`, because `continue` in a `for` loop still executes `i++` before checking `i < 5`" }
+  - { id: b, text: "`6`, because `continue` skips only `i == 0` on the first pass" }
+  - { id: c, text: "`10`, because `continue` jumps straight to `sum += i`" }
+  - { id: d, text: "The loop runs forever because `continue` skips the `i++` update" }
+answer: [a]
+explanation:
+  correct: "In a for loop, continue skips the rest of the body, executes the increment expression i++, and then checks i < 5; thus sum adds 1 + 3 = 4."
+  wrong:
+    b: "The condition i % 2 == 0 matches 0, 2, and 4, leaving only odd numbers 1 and 3."
+    c: "continue skips the remainder of the loop body, including sum += i."
+    d: "Unlike a manual update below continue in a while loop, a for increment always runs on continue."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html
+    title: "Branching Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["skips the current iteration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0085
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new developer writes `for (int i = 0; i < 4; i++)` and asks when the middle expression `i < 4` is evaluated."
+question: "When does Java evaluate the termination expression in a standard `for` loop?"
+options:
+  - { id: a, text: "Only once when the loop starts" }
+  - { id: b, text: "Before each iteration of the loop body" }
+  - { id: c, text: "Only after the increment expression updates the counter" }
+  - { id: d, text: "Only after the body completes at least one pass" }
+answer: [b]
+explanation:
+  correct: "Java evaluates the termination boolean expression before each iteration; while it is true, the loop body executes, and when it becomes false, the loop terminates immediately."
+  wrong:
+    a: "Initialization runs once at the start, whereas the termination expression is checked before every iteration."
+    c: "Java checks the termination expression before the very first pass as well, before any increment runs."
+    d: "A standard for loop tests its condition at the top, so zero passes occur if the condition starts false."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
+    title: "The for Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["iterate over a range"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

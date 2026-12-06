@@ -1,0 +1,31 @@
+id: jf-q-0073
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logistics dispatcher maps a numeric score to a letter grade using an `else if` chain."
+question: "Given `int score = 84;`, which branch executes in `if (score >= 90) { grade = 'A'; } else if (score >= 80) { grade = 'B'; } else if (score >= 70) { grade = 'C'; } else { grade = 'F'; }`?"
+options:
+  - { id: a, text: "Only the else if (score >= 80) branch, setting grade to 'B'" }
+  - { id: b, text: "Both score >= 80 and score >= 70 run, leaving grade as 'C'" }
+  - { id: c, text: "Only the else branch runs because score is under 90" }
+  - { id: d, text: "All four branches run in order from top to bottom" }
+answer: [a]
+explanation:
+  correct: "Java evaluates an else if chain from top to bottom and executes only the first matching branch, so score 84 sets grade to 'B' and skips the rest."
+  wrong:
+    b: "Once an else if condition is true, all remaining branches in the chain are skipped."
+    c: "The chain tests score >= 80 and score >= 70 before reaching else."
+    d: "Only the first matching branch runs in an if-else-if chain."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html
+    title: "The if-then and if-then-else Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["secondary path of execution"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
