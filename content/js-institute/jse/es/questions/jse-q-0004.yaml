@@ -1,0 +1,16 @@
+id: jse-q-0004
+exam: jse
+lang: es
+scenario: "Tomás añade un script externo al head de una página, y el script no encuentra los elementos de la página."
+question: "¿Qué atributo hace que el script se ejecute después de que se haya analizado todo el documento HTML?"
+options:
+  - { id: a, text: "async" }
+  - { id: b, text: "src" }
+  - { id: c, text: "defer" }
+  - { id: d, text: "media" }
+explanation:
+  correct: "Un script con defer se descarga mientras se analiza el HTML y se ejecuta después de que se haya analizado todo el documento, en orden."
+  wrong:
+    a: "Ejecuta el script en cuanto se descarga, lo que puede ocurrir antes de que termine el análisis."
+    b: "Indica el archivo; no tiene nada que ver con el momento de la ejecución."
+    d: "Aplica una consulta de medios; no retrasa el script."

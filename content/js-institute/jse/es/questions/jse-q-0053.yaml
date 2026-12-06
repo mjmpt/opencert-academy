@@ -1,0 +1,16 @@
+id: jse-q-0053
+exam: jse
+lang: es
+scenario: "La función de carrito debe sumar una lista de cualquier longitud, sea cual sea lo que pase quien la llama."
+question: "El parámetro escrito con tres puntos antes de su nombre, que recoge los argumentos restantes, se llama parámetro ____."
+options:
+  - { id: a, text: "rest" }
+  - { id: b, text: "spread" }
+  - { id: c, text: "optional" }
+  - { id: d, text: "varargs" }
+explanation:
+  correct: "Un parámetro rest se escribe con tres puntos delante de su nombre y recoge los argumentos restantes en un array real."
+  wrong:
+    b: "Spread son los mismos puntos que se usan en una llamada, para expandir un array."
+    c: "Un parámetro opcional es aquel que tiene un valor por defecto."
+    d: "Ese no es el término de JavaScript para ello."

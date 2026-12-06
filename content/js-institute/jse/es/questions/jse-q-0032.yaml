@@ -1,0 +1,16 @@
+id: jse-q-0032
+exam: jse
+lang: es
+scenario: "El equipo elige un cuadro de diálogo para una pregunta de sí o no en la herramienta del personal."
+question: "El cuadro de diálogo que devuelve true al pulsar Aceptar y false al pulsar Cancelar es ____."
+options:
+  - { id: a, text: "alert" }
+  - { id: b, text: "prompt" }
+  - { id: c, text: "window" }
+  - { id: d, text: "confirm" }
+explanation:
+  correct: "El cuadro de diálogo confirm muestra un mensaje con los botones Aceptar y Cancelar, y devuelve true al pulsar Aceptar y false al pulsar Cancelar."
+  wrong:
+    a: "alert solo tiene un botón Aceptar y devuelve undefined."
+    b: "prompt tiene un campo de texto y devuelve texto o null."
+    c: "window es el objeto al que pertenecen los cuadros de diálogo, no un cuadro de diálogo en sí."

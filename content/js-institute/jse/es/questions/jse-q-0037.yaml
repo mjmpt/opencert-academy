@@ -1,0 +1,16 @@
+id: jse-q-0037
+exam: jse
+lang: es
+scenario: "El caso de tarifa de fin de semana apila dos etiquetas case sin código entre ellas."
+question: "El código ejecuta un `switch` sobre `\"Sun\"` donde `case \"Sat\":` va seguido directamente de `case \"Sun\":`, y ambos comparten un `console.log(\"weekend rate\")` con un `break`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`weekend rate`" }
+  - { id: b, text: "`unknown day`" }
+  - { id: c, text: "No se imprime nada" }
+  - { id: d, text: "`weekday rate`" }
+explanation:
+  correct: "Las etiquetas case apiladas comparten un mismo bloque de código, así que `\"Sun\"` ejecuta el `console.log` compartido y se detiene en el `break`."
+  wrong:
+    b: "La etiqueta `\"Sun\"` coincide con el case apilado, así que el default no se ejecuta."
+    c: "Una etiqueta que coincide siempre ejecuta el código que tiene debajo."
+    d: "Ese código pertenece a otro case, que no coincide."

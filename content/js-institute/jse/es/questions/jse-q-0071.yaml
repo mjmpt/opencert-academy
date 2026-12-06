@@ -1,0 +1,16 @@
+id: jse-q-0071
+exam: jse
+lang: es
+scenario: "Un ticket dice que el total es muy pequeño, la consola está vacía y no aparece ningún mensaje de error."
+question: "¿Qué tipo de problema es?"
+options:
+  - { id: a, text: "Un error de sintaxis" }
+  - { id: b, text: "Un error lógico, porque el código se ejecuta hasta el final y da un resultado incorrecto" }
+  - { id: c, text: "Un `ReferenceError`" }
+  - { id: d, text: "Un `RangeError`" }
+explanation:
+  correct: "El código se ejecuta hasta el final sin error y da un resultado incorrecto, lo que es un error lógico que solo encuentra la lectura del código o de los valores."
+  wrong:
+    a: "Un error de sintaxis detiene el archivo, y el motor lo notifica."
+    c: "Un nombre que falta se notificaría en la consola."
+    d: "Un error de rango también se notificaría en la consola."

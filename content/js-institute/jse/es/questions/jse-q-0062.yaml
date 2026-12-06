@@ -1,0 +1,16 @@
+id: jse-q-0062
+exam: jse
+lang: es
+scenario: "El mensaje de confirmación se programa con un temporizador, y el equipo pregunta cuál es la última línea de la página."
+question: "El código ejecuta `console.log(\"start\"); setTimeout(() => console.log(\"later\"), 0); console.log(\"end\");`. La última línea impresa es ____."
+options:
+  - { id: a, text: "end" }
+  - { id: b, text: "start" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "later" }
+explanation:
+  correct: "Las líneas que rodean al temporizador se ejecutan primero, y el callback se ejecuta después de ellas, así que `later` se imprime al final."
+  wrong:
+    a: "Esa línea se ejecuta antes que el callback del temporizador."
+    b: "Esa es la primera línea, no la última."
+    c: "El callback imprime el texto `later`."

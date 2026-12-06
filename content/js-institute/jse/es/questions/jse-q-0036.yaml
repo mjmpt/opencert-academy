@@ -1,0 +1,16 @@
+id: jse-q-0036
+exam: jse
+lang: es
+scenario: "Un ticket indica que un tema de soporte envía correo a dos equipos al mismo tiempo."
+question: "El código ejecuta `let t = \"\"; switch (2) { case 1: t += \"A\"; case 2: t += \"B\"; case 3: t += \"C\"; break; }` y después `console.log(t)`. El texto impreso es ____."
+options:
+  - { id: a, text: "B" }
+  - { id: b, text: "C" }
+  - { id: c, text: "ABC" }
+  - { id: d, text: "BC" }
+explanation:
+  correct: "El caso 2 coincide y no tiene `break`, así que el código continúa en el caso 3 y añade `C` antes de llegar al `break`. El texto es `BC`."
+  wrong:
+    a: "El código también continúa en el caso 3, así que `C` también se añade."
+    b: "El caso que coincide es el 2, así que primero se añade `B`."
+    c: "El caso 1 no coincide, así que la línea de ese caso no se ejecuta."

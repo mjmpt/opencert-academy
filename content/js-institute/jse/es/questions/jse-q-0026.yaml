@@ -1,0 +1,16 @@
+id: jse-q-0026
+exam: jse
+lang: es
+scenario: "Una cantidad predeterminada de cero fue sustituida por un valor predeterminado, y la página mostró un número de asientos incorrecto."
+question: "¿Qué imprime `console.log(0 ?? 10)`?"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "10" }
+  - { id: c, text: "null" }
+  - { id: d, text: "undefined" }
+explanation:
+  correct: "El operador ?? solo sustituye null y undefined, así que se conserva el número 0. El operador || lo habría sustituido, porque 0 es falsy."
+  wrong:
+    b: "Eso es lo que da 0 || 10, porque || sustituye todo valor falsy."
+    c: "Ningún lado es null aquí, y ?? solo busca null y undefined."
+    d: "El lado derecho se ejecuta solo cuando el lado izquierdo es null o undefined."

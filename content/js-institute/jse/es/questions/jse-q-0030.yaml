@@ -1,0 +1,16 @@
+id: jse-q-0030
+exam: jse
+lang: es
+scenario: "La herramienta del personal falló cuando un usuario canceló el cuadro de diálogo del nombre."
+question: "El cuadro de diálogo prompt devuelve ____ cuando el usuario pulsa Cancelar o lo cierra."
+options:
+  - { id: a, text: "undefined" }
+  - { id: b, text: "null" }
+  - { id: c, text: "false" }
+  - { id: d, text: "0" }
+explanation:
+  correct: "prompt devuelve el texto escrito si se pulsa Aceptar, una cadena vacía si se pulsa Aceptar sin escribir nada, y null si se pulsa Cancelar o se cierra el cuadro."
+  wrong:
+    a: "Eso es lo que devuelve alert; prompt da null al cancelar."
+    c: "Eso es lo que devuelve confirm al cancelar; prompt no devuelve un booleano."
+    d: "Ningún cuadro de diálogo devuelve un número al cancelar."

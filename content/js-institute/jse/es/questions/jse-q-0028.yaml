@@ -1,0 +1,16 @@
+id: jse-q-0028
+exam: jse
+lang: es
+scenario: "Un cálculo de un valor con interés compuesto dio un resultado sorprendente en las pruebas."
+question: "¿Qué imprime `console.log(2 ** 3 ** 2)`?"
+options:
+  - { id: a, text: "64" }
+  - { id: b, text: "8" }
+  - { id: c, text: "12" }
+  - { id: d, text: "512" }
+explanation:
+  correct: "El operador ** agrupa de derecha a izquierda, así que 2 ** 3 ** 2 es 2 ** (3 ** 2), que es 2 ** 9, es decir, 512."
+  wrong:
+    a: "Ese es el resultado de (2 ** 3) ** 2; el exponente agrupa de derecha a izquierda, así que no es este."
+    b: "Ese es solo 2 ** 3; el segundo ** 2 sigue aplicándose."
+    c: "Eso sería una multiplicación simple; ** eleva a una potencia."

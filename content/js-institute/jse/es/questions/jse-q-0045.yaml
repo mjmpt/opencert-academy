@@ -1,0 +1,16 @@
+id: jse-q-0045
+exam: jse
+lang: es
+scenario: "El bucle de resumen de clientes se cambió de `for...in` a `for...of`, y la página ahora se detiene con un error."
+question: "El código ejecuta `const customer = { name: \"Ada\" }; for (const key of customer) { console.log(key); }`. ¿Qué ocurre?"
+options:
+  - { id: a, text: "Se lanza un `TypeError`, porque el objeto no es iterable" }
+  - { id: b, text: "Se imprime `name`" }
+  - { id: c, text: "El bucle se ejecuta una vez e imprime `undefined`" }
+  - { id: d, text: "El bucle imprime el objeto completo" }
+explanation:
+  correct: "`for...of` necesita un iterable, y un objeto simple no lo es, así que el motor lanza un `TypeError` antes de la primera pasada."
+  wrong:
+    b: "Esa es la clave del objeto, que `for...in` recorre."
+    c: "No hay ningún valor que el bucle pueda recorrer."
+    d: "El bucle recorre un elemento por pasada, y nunca llega a ejecutar una pasada."

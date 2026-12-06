@@ -1,0 +1,16 @@
+id: jse-q-0058
+exam: jse
+lang: es
+scenario: "La guía de estilo pide al equipo escribir las funciones auxiliares cortas como funciones flecha."
+question: "¿Qué da `const double = (n) => n * 2; double(4)`?"
+options:
+  - { id: a, text: "`undefined`" }
+  - { id: b, text: "Un `SyntaxError`, porque falta `return`" }
+  - { id: c, text: "`\"n * 2\"`" }
+  - { id: d, text: "8" }
+explanation:
+  correct: "Un cuerpo conciso devuelve su valor sin la palabra `return`, así que la llamada da 8."
+  wrong:
+    a: "Un cuerpo conciso devuelve su valor, así que la llamada da 8."
+    b: "No hace falta `return`; escribirlo en un cuerpo conciso sería el error."
+    c: "El cuerpo se ejecuta y da un número, no un texto."

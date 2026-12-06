@@ -1,0 +1,16 @@
+id: jse-q-0069
+exam: jse
+lang: es
+scenario: "Un auxiliar registra un error y luego ejecuta `throw err` dentro de su `catch`, y el equipo pregunta qué ve quien lo llama."
+question: "¿Qué ve quien llama a ese auxiliar?"
+options:
+  - { id: a, text: "Nada, porque el bloque `catch` gestionó el error" }
+  - { id: b, text: "Solo el mensaje registrado" }
+  - { id: c, text: "Un `Error` nuevo con otro nombre" }
+  - { id: d, text: "El mismo objeto de error, para que quien llama pueda gestionarlo" }
+explanation:
+  correct: "`throw err` dentro de un `catch` envía el error capturado a quien llama, que puede gestionarlo o volver a registrarlo."
+  wrong:
+    a: "Volver a lanzar el error lo envía a quien llama."
+    b: "El registro imprime un mensaje, y el re-lanzamiento también pasa el objeto de error."
+    c: "Volver a lanzar pasa el error capturado; no crea uno nuevo."

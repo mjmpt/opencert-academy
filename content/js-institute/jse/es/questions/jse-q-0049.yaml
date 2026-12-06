@@ -1,0 +1,16 @@
+id: jse-q-0049
+exam: jse
+lang: es
+scenario: "Un nuevo empleado pregunta qué ocurre cuando el código escribe el nombre de una función sin paréntesis."
+question: "¿Cuál es la diferencia entre `greet` y `greet()` cuando `greet` es una función declarada?"
+options:
+  - { id: a, text: "`greet` ejecuta la función, y `greet()` guarda su nombre" }
+  - { id: b, text: "Ambas ejecutan la función" }
+  - { id: c, text: "`greet` es la función en sí, y `greet()` la ejecuta" }
+  - { id: d, text: "Ambas dan la función en sí" }
+explanation:
+  correct: "El nombre solo hace referencia a la función, y los paréntesis la llaman, así que se ejecuta el cuerpo y la llamada da el valor de retorno."
+  wrong:
+    a: "Los paréntesis son los que ejecutan la llamada."
+    b: "Escribir solo el nombre únicamente hace referencia a la función."
+    d: "Los paréntesis ejecutan la función y dan su valor de retorno."

@@ -1,0 +1,16 @@
+id: jse-q-0047
+exam: jse
+lang: es
+scenario: "El total de las entradas cuenta solo uno de cada dos elementos de la lista."
+question: "El código ejecuta `let total = 0; for (let i = 1; i <= 4; i += 2) { total += i; } console.log(total)`. El número impreso es ____."
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "4" }
+  - { id: c, text: "6" }
+  - { id: d, text: "1" }
+explanation:
+  correct: "La actualización `i += 2` hace que el bucle visite 1 y 3, y 1 más 3 es 4."
+  wrong:
+    a: "Ese es el total cuando el bucle suma todos los números del 1 al 4."
+    c: "Ese sería el total de 2 y 4, que el bucle nunca visita."
+    d: "El bucle se ejecuta dos veces, una para 1 y otra para 3."

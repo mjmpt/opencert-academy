@@ -1,0 +1,15 @@
+id: jse-q-0033
+exam: jse
+lang: es
+scenario: "Tomás escribe un breve resumen de los tres cuadros de diálogo para la wiki del equipo."
+question: "Seleccione las DOS afirmaciones sobre alert, confirm y prompt que son verdaderas."
+options:
+  - { id: a, text: "Los tres cuadros de diálogo también funcionan en Node.js" }
+  - { id: b, text: "confirm devuelve el texto que escribió el usuario" }
+  - { id: c, text: "alert devuelve undefined" }
+  - { id: d, text: "Los tres cuadros de diálogo bloquean la página hasta que el usuario los cierra" }
+explanation:
+  correct: "alert devuelve undefined, y los tres cuadros de diálogo son modales y bloqueantes, así que no se puede usar la página mientras uno está abierto."
+  wrong:
+    a: "Son métodos del navegador; Node.js lanza un ReferenceError al usarlos."
+    b: "confirm devuelve true o false; el texto procede de prompt."

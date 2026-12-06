@@ -1,0 +1,16 @@
+id: jse-q-0044
+exam: jse
+lang: es
+scenario: "La lista de asientos debe imprimirse con un elemento por línea."
+question: "El código ejecuta `const seats = [\"A1\", \"A2\"]; for (const seat of seats) { console.log(seat); }`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`0` y luego `1`" }
+  - { id: b, text: "`[\"A1\", \"A2\"]`" }
+  - { id: c, text: "Nada" }
+  - { id: d, text: "`A1` y luego `A2`" }
+explanation:
+  correct: "`for...of` recorre los valores de un iterable, así que el bucle imprime un elemento por pasada."
+  wrong:
+    a: "Esas son las claves del array, que `for...in` recorre."
+    b: "El bucle se ejecuta una vez por elemento, así que imprime un elemento por línea."
+    c: "Un array es iterable, así que el bucle se ejecuta."

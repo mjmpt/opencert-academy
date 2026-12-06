@@ -1,0 +1,16 @@
+id: jse-q-0001
+exam: jse
+lang: es
+scenario: "Un nuevo empleado pregunta cómo se ejecuta JavaScript en el sitio del equipo: «¿Debo compilar el archivo antes de que el navegador lo ejecute?»"
+question: "¿Cómo se describe mejor la ejecución de JavaScript?"
+options:
+  - { id: a, text: "Compilado, porque un archivo de código máquina debe generarse antes de ejecutar el script" }
+  - { id: b, text: "Interpretado, y los motores modernos usan compilación just-in-time para ejecutarse más rápido" }
+  - { id: c, text: "Compilado de antemano por el navegador cuando se guarda la página" }
+  - { id: d, text: "Interpretado, y ninguna parte del código se compila nunca" }
+explanation:
+  correct: "MDN describe JavaScript como un lenguaje interpretado y ligero, y señala que la mayoría de los motores modernos usan compilación just-in-time para mejorar el rendimiento."
+  wrong:
+    a: "Los motores pueden compilar internamente, pero ningún paso de construcción forma parte de su flujo de trabajo."
+    c: "El navegador lee el código fuente cuando se carga la página, no cuando se guarda."
+    d: "Los motores sí compilan partes del código por detrás para ganar velocidad."

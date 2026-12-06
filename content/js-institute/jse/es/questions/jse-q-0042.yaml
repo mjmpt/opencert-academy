@@ -1,0 +1,15 @@
+id: jse-q-0042
+exam: jse
+lang: es
+scenario: "Una revisión de código del bucle de búsqueda de asientos plantea dos preguntas sobre `break` y `continue`."
+question: "Seleccione las DOS afirmaciones sobre `break` y `continue` que son verdaderas."
+options:
+  - { id: a, text: "`continue` termina de inmediato el bucle más cercano" }
+  - { id: b, text: "En un bucle `for`, `continue` omite la parte de actualización" }
+  - { id: c, text: "`break` termina solo el bucle más cercano, no uno externo" }
+  - { id: d, text: "`continue` omite el resto de la pasada actual y continúa con la siguiente" }
+explanation:
+  correct: "`break` sale del bucle en el que está escrito, y `continue` omite el resto de la pasada actual mientras el bucle sigue avanzando."
+  wrong:
+    a: "Eso es lo que hace `break`."
+    b: "La parte de actualización sigue ejecutándose después de un `continue`."

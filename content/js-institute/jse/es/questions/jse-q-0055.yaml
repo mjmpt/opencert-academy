@@ -1,0 +1,16 @@
+id: jse-q-0055
+exam: jse
+lang: es
+scenario: "Una página muestra el valor incorrecto del contador, y el revisor señala dos variables con el mismo nombre."
+question: "El código ejecuta `let counter = 100; function show() { const counter = 5; console.log(counter); } show(); console.log(counter);`. ¿Qué imprimen las dos llamadas a `console.log`?"
+options:
+  - { id: a, text: "100 y luego 100" }
+  - { id: b, text: "5 y luego 100" }
+  - { id: c, text: "5 y luego 5" }
+  - { id: d, text: "`undefined` y luego 100" }
+explanation:
+  correct: "Dentro de la función, la `counter` local oculta a la externa, así que la llamada imprime 5, y la variable externa no cambia, así que la última línea imprime 100."
+  wrong:
+    a: "La declaración interna no cambia la externa, pero la llamada imprime el valor interno."
+    c: "La variable externa conserva su propio valor, así que la última línea imprime 100."
+    d: "A la `counter` interna se le asigna su valor antes de imprimirla."

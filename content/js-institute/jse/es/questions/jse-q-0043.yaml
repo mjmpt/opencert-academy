@@ -1,0 +1,16 @@
+id: jse-q-0043
+exam: jse
+lang: es
+scenario: "Ada suma los números de una lista de precios con un bucle `for...in`, y la página muestra `01`."
+question: "El código ejecuta `const nums = [7, 8]; let out = \"\"; for (const i in nums) { out += i; } console.log(out);`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`01`" }
+  - { id: b, text: "`15`" }
+  - { id: c, text: "`78`" }
+  - { id: d, text: "Un `TypeError`, porque un array no tiene propiedades" }
+explanation:
+  correct: "`for...in` recorre las claves, y las claves de un array son sus índices como cadenas, así que el bucle añade `\"0\"` y `\"1\"` al texto e imprime `01`."
+  wrong:
+    b: "Esa es la suma de los valores, pero la variable del bucle contiene el índice como cadena."
+    c: "`for...in` recorre las claves de un array, no sus valores."
+    d: "Un array sí tiene claves de índice, y el bucle las recorre."

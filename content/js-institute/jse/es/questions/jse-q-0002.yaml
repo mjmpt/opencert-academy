@@ -1,0 +1,16 @@
+id: jse-q-0002
+exam: jse
+lang: es
+scenario: "Un compañero pregunta qué entorno permite que el código del equipo lea archivos, escuche solicitudes de red y se comunique con bases de datos."
+question: "¿Qué entorno ejecuta JavaScript del lado del servidor?"
+options:
+  - { id: a, text: "El navegador del visitante, a través del objeto document" }
+  - { id: b, text: "El DOM, porque almacena todos los datos de la página" }
+  - { id: c, text: "El compilador V8, que primero genera el código máquina" }
+  - { id: d, text: "Node.js, que se ejecuta fuera de cualquier navegador" }
+explanation:
+  correct: "El JavaScript del lado del servidor se ejecuta en un servidor, y el entorno más popular para ello es Node.js. No tiene objeto document porque no hay ninguna página."
+  wrong:
+    a: "Ese es código del lado del cliente, que se ejecuta en el propio dispositivo del visitante."
+    b: "El DOM pertenece al navegador; no es un lugar donde se ejecute código."
+    c: "V8 es un motor, y la compilación no es un paso que usted ejecute por su cuenta."

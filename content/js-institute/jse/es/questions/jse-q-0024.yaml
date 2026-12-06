@@ -1,0 +1,16 @@
+id: jse-q-0024
+exam: jse
+lang: es
+scenario: "Un comentario de revisión de código indica que el equipo debe dejar de usar el operador de igualdad débil."
+question: "¿Qué hace el operador == cuando sus dos operandos tienen tipos diferentes?"
+options:
+  - { id: a, text: "Los compara sin convertirlos" }
+  - { id: b, text: "Siempre devuelve false" }
+  - { id: c, text: "Lanza un TypeError" }
+  - { id: d, text: "Los convierte a un tipo común antes de comparar" }
+explanation:
+  correct: "La igualdad débil convierte los operandos a un tipo común cuando sus tipos son distintos. La igualdad estricta === compara sin convertir, y por eso los equipos la prefieren."
+  wrong:
+    a: "Eso es lo que hace ===; == convierte primero."
+    b: "Puede devolver true; por ejemplo, 5 == \"5\" es true."
+    c: "No se lanza ningún error; el motor convierte y compara."

@@ -1,0 +1,16 @@
+id: jse-q-0068
+exam: jse
+lang: es
+scenario: "Un auxiliar debe reaccionar de forma distinta según el error, y el revisor señala la propiedad equivocada."
+question: "La propiedad de un objeto de error capturado que contiene su tipo, como `TypeError`, es ____."
+options:
+  - { id: a, text: "message" }
+  - { id: b, text: "stack" }
+  - { id: c, text: "name" }
+  - { id: d, text: "type" }
+explanation:
+  correct: "La propiedad `name` contiene el tipo de error, como `TypeError`, así que el código puede comprobarla para decidir qué hacer."
+  wrong:
+    a: "Contiene la descripción, y su redacción varía según el motor."
+    b: "Contiene la lista de llamadas que llevaron al error."
+    d: "Un objeto de error no tiene ninguna propiedad con ese nombre."

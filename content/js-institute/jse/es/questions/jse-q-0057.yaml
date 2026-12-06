@@ -1,0 +1,16 @@
+id: jse-q-0057
+exam: jse
+lang: es
+scenario: "Tomás mueve una llamada por encima de la línea que guarda un auxiliar en un `const`, y la página se detiene."
+question: "¿Qué ocurre cuando el código llama a una expresión de función antes de la línea que la crea?"
+options:
+  - { id: a, text: "Se lanza un `ReferenceError`, porque el nombre todavía no se puede usar" }
+  - { id: b, text: "La función se ejecuta, porque las declaraciones se elevan (hoisting)" }
+  - { id: c, text: "Se imprime `undefined`" }
+  - { id: d, text: "Un `TypeError`, porque el valor no es una función" }
+explanation:
+  correct: "Una expresión de función se crea cuando se ejecuta su línea, así que el nombre no se puede usar antes de esa línea y la llamada lanza un `ReferenceError`."
+  wrong:
+    b: "Eso es válido para una declaración, no para una expresión guardada en una variable."
+    c: "El nombre está en su zona muerta, así que la llamada lanza un error en lugar de dar un valor."
+    d: "Eso es lo que ocurre con `var`; con `const` la llamada lanza un `ReferenceError`."

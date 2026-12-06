@@ -1,0 +1,16 @@
+id: jse-q-0005
+exam: jse
+lang: es
+scenario: "Un nuevo empleado quiere que la página cargue su código desde un archivo separado llamado app.js."
+question: "El atributo del elemento script que apunta a un archivo externo es ____."
+options:
+  - { id: a, text: "href" }
+  - { id: b, text: "src" }
+  - { id: c, text: "link" }
+  - { id: d, text: "path" }
+explanation:
+  correct: "El atributo src del elemento script apunta al navegador hacia el archivo .js externo. Un elemento con src no debe contener además código en línea."
+  wrong:
+    a: "Ese atributo pertenece a los enlaces, no al elemento script."
+    c: "Ese es un elemento para hojas de estilo, no un atributo de script."
+    d: "Ese no es un atributo del elemento script."

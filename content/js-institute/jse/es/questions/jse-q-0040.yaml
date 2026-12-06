@@ -1,0 +1,16 @@
+id: jse-q-0040
+exam: jse
+lang: es
+scenario: "El promedio de una lista de precios mostró `NaN` en la página, y no apareció ningún error."
+question: "El código ejecuta `const list = [10, 20, 30]; let total = 0; for (let i = 0; i <= list.length; i++) { total += list[i]; }`. ¿Qué valor tiene `total` al final?"
+options:
+  - { id: a, text: "60" }
+  - { id: b, text: "undefined" }
+  - { id: c, text: "30" }
+  - { id: d, text: "NaN" }
+explanation:
+  correct: "La condición `i <= list.length` hace que el bucle dé una pasada de más, y la última pasada lee `list[3]`, que no existe. Sumar `undefined` a un número da `NaN`."
+  wrong:
+    a: "Ese es el resultado con la condición `i < list.length`."
+    b: "Leer un índice inexistente da undefined, pero sumarlo a un número da NaN."
+    c: "El bucle suma cada elemento y luego una pasada más."

@@ -1,0 +1,15 @@
+id: jse-q-0027
+exam: jse
+lang: es
+scenario: "Tomás consulta la tabla de operadores de la documentación para corregir un error de agrupación."
+question: "Seleccione los DOS operadores que agrupan de derecha a izquierda."
+options:
+  - { id: a, text: "+" }
+  - { id: b, text: "**" }
+  - { id: c, text: "=" }
+  - { id: d, text: "%" }
+explanation:
+  correct: "Los operadores ** y de asignación agrupan de derecha a izquierda; la mayoría de los demás operadores, como + y %, agrupan de izquierda a derecha."
+  wrong:
+    a: "La suma agrupa de izquierda a derecha, como la mayoría de los operadores."
+    d: "El operador de resto agrupa de izquierda a derecha."

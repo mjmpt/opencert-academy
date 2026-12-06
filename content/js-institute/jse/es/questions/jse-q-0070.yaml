@@ -1,0 +1,16 @@
+id: jse-q-0070
+exam: jse
+lang: es
+scenario: "Un compañero pone una sentencia en el archivo para pausar el código, y informa de que no se detiene nada."
+question: "La sentencia que indica al motor que pause el código en ese punto es ____."
+options:
+  - { id: a, text: "debugger" }
+  - { id: b, text: "pause" }
+  - { id: c, text: "break" }
+  - { id: d, text: "stop" }
+explanation:
+  correct: "La sentencia `debugger` pausa el código cuando las herramientas de desarrollo están abiertas, y no hace nada cuando están cerradas."
+  wrong:
+    b: "Esa no es una sentencia de JavaScript."
+    c: "Esa sentencia termina un bucle o un switch; no pausa para las herramientas."
+    d: "Esa no es una sentencia de JavaScript."

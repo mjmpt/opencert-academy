@@ -1,0 +1,16 @@
+id: jse-q-0067
+exam: jse
+lang: es
+scenario: "El cargador de asientos registra una línea de limpieza en `finally`, y el equipo pregunta qué muestra la consola."
+question: "El código ejecuta `function load() { try { throw new Error(\"bad\"); } catch (e) { console.log(\"caught\"); return 0; } finally { console.log(\"cleanup ran\"); } } console.log(\"caller got \" + load());`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`cleanup ran` y luego `caught`" }
+  - { id: b, text: "`caught`, luego `cleanup ran` y luego `caller got 0`" }
+  - { id: c, text: "Solo `caught`" }
+  - { id: d, text: "Solo `cleanup ran`" }
+explanation:
+  correct: "El bloque `catch` se ejecuta y su `return` queda pendiente, el bloque `finally` se ejecuta antes de que la función devuelva el valor, y luego quien llamó imprime su línea."
+  wrong:
+    a: "El bloque `catch` se ejecuta antes que el bloque `finally`."
+    c: "El bloque `finally` se ejecuta en ambos casos, así que también imprime su línea."
+    d: "El bloque `catch` se ejecuta e imprime su línea antes que el bloque `finally`."

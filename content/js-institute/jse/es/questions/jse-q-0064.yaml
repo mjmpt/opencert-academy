@@ -1,0 +1,16 @@
+id: jse-q-0064
+exam: jse
+lang: es
+scenario: "La página de entradas se detuvo en la línea `seat.id`, donde `seat` contiene `null`."
+question: "¿Qué tipo de error lanza el motor?"
+options:
+  - { id: a, text: "`TypeError`" }
+  - { id: b, text: "`ReferenceError`" }
+  - { id: c, text: "`RangeError`" }
+  - { id: d, text: "`SyntaxError`" }
+explanation:
+  correct: "Leer una propiedad de `null` es un error de tipo, así que el motor lanza un `TypeError`."
+  wrong:
+    b: "Ese error es para un nombre que no existe; aquí el nombre existe y contiene null."
+    c: "Ese es para un valor fuera de su rango permitido."
+    d: "Ese es para código que el motor no puede analizar."

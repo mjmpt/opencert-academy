@@ -1,0 +1,16 @@
+id: jse-q-0041
+exam: jse
+lang: es
+scenario: "El código del plano de asientos imprime una línea por cada fila de la sala."
+question: "El código ejecuta `for (let row = 1; row <= 2; row++) { let line = \"\"; for (let col = 1; col <= 3; col++) { line += row * col + \" \"; } console.log(line.trim()); }`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`1 2 3` y luego `2 4 6`" }
+  - { id: b, text: "`1 2 3` solamente" }
+  - { id: c, text: "`2 4 6` solamente" }
+  - { id: d, text: "`1 2 3 2 4 6` en una sola línea" }
+explanation:
+  correct: "El bucle interno completa su ciclo en cada pasada del bucle externo, y el bucle externo imprime una línea por pasada, así que las dos líneas son `1 2 3` y `2 4 6`."
+  wrong:
+    b: "El bucle externo tiene dos pasadas, así que la línea se imprime dos veces."
+    c: "El bucle externo empieza en 1, así que la primera línea es `1 2 3`."
+    d: "El `console.log` está dentro del bucle externo, así que se ejecuta una vez por fila."

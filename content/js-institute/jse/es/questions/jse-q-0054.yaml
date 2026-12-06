@@ -1,0 +1,16 @@
+id: jse-q-0054
+exam: jse
+lang: es
+scenario: "La taquilla conserva su propio número entre llamadas, y el equipo pregunta por qué dos taquillas no lo comparten."
+question: "El código ejecuta `function makeCounter() { let last = 1000; return () => { last = last + 1; return last; }; } const a = makeCounter(); const b = makeCounter(); console.log(a(), a(), b());`. ¿Qué se imprime?"
+options:
+  - { id: a, text: "`1001 1002 1002`" }
+  - { id: b, text: "`1001 1001 1001`" }
+  - { id: c, text: "`1002 1002 1002`" }
+  - { id: d, text: "`1001 1002 1001`" }
+explanation:
+  correct: "Cada llamada a `makeCounter` crea su propia `last`, así que `a` da 1001 y luego 1002, mientras que `b` tiene su propia `last` y da 1001."
+  wrong:
+    a: "Eso significaría que los dos contadores comparten una misma variable."
+    b: "La segunda llamada a `a` conserva su propio valor, así que da 1002."
+    c: "Cada llamada a la fábrica inicia un contador nuevo en 1000."

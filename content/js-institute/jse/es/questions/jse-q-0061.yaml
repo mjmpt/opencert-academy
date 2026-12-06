@@ -1,0 +1,15 @@
+id: jse-q-0061
+exam: jse
+lang: es
+scenario: "Una revisión de código de los auxiliares de la lista de precios pregunta qué devuelve cada método de array."
+question: "Seleccione las DOS afirmaciones sobre `map`, `filter` y `sort` que son verdaderas."
+options:
+  - { id: a, text: "`map` devuelve `undefined` e imprime los valores" }
+  - { id: b, text: "`filter` devuelve un array nuevo con los elementos que pasan la prueba" }
+  - { id: c, text: "`sort` compara los elementos como texto cuando no recibe ninguna función de comparación" }
+  - { id: d, text: "`forEach` devuelve un array nuevo con los resultados del callback" }
+explanation:
+  correct: "`filter` devuelve un array nuevo con los elementos que pasan la prueba, y `sort` sin función de comparación convierte los elementos en texto y los compara como texto."
+  wrong:
+    a: "`map` reúne los resultados del callback en un array nuevo."
+    d: "`forEach` devuelve undefined; eso es lo que hace `map`."

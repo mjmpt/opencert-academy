@@ -1,0 +1,16 @@
+id: jse-q-0003
+exam: jse
+lang: es
+scenario: "Un informe de error indica que un script imprimió dos líneas y luego se detuvo con un error en la tercera línea."
+question: "¿Qué tipo de error fue, si las líneas anteriores ya se habían ejecutado?"
+options:
+  - { id: a, text: "Un error de ejecución, detectado cuando la ejecución llegó a esa línea" }
+  - { id: b, text: "Un error de sintaxis, detectado mientras se analizaba el archivo" }
+  - { id: c, text: "Un error de compilación, detectado antes de que se ejecute el script" }
+  - { id: d, text: "Un error de análisis, detectado cuando se guarda la página" }
+explanation:
+  correct: "Un error de ejecución solo se detecta cuando la ejecución llega a esa línea, por lo que las líneas anteriores ya se han ejecutado. Un error de sintaxis se detecta mientras se analiza el archivo, antes de que se ejecute nada."
+  wrong:
+    b: "Un error de sintaxis detiene el script antes de que se ejecute cualquier línea."
+    c: "Usted nunca ejecuta un compilador por su cuenta con JavaScript; los motores pueden compilar internamente."
+    d: "El análisis ocurre cuando se carga el archivo, no cuando se guarda la página."

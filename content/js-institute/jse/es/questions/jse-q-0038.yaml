@@ -1,0 +1,16 @@
+id: jse-q-0038
+exam: jse
+lang: es
+scenario: "Un bucle del código del calendario nunca termina y congela la pestaña del navegador."
+question: "Un bucle `while` sigue ejecutándose para siempre. ¿Cuál es la causa habitual?"
+options:
+  - { id: a, text: "La condición se comprueba después del bloque" }
+  - { id: b, text: "El bloque no tiene llaves" }
+  - { id: c, text: "Nada dentro del bloque cambia aquello de lo que depende la condición" }
+  - { id: d, text: "El bucle no tiene una etiqueta `default`" }
+explanation:
+  correct: "Un bucle `while` comprueba su condición antes de cada pasada, así que termina solo cuando algo dentro del bloque hace que esa condición sea falsa."
+  wrong:
+    a: "Eso es lo que hace un bucle `do...while`."
+    b: "Un bloque sin llaves sigue ejecutándose, y también termina si la condición cambia."
+    d: "Una etiqueta `default` pertenece a un `switch`, no a un bucle `while`."

@@ -1,0 +1,15 @@
+id: jse-q-0034
+exam: jse
+lang: es
+scenario: "Un nuevo empleado lee el código de precios de entradas y pregunta cómo decide la cadena de comprobaciones qué precio mostrar."
+question: "Seleccione las DOS afirmaciones sobre una cadena `if` / `else if` / `else` que son verdaderas."
+options:
+  - { id: a, text: "El motor evalúa las condiciones de arriba abajo" }
+  - { id: b, text: "Cada condición verdadera ejecuta su bloque" }
+  - { id: c, text: "La primera condición verdadera decide qué bloque se ejecuta" }
+  - { id: d, text: "Un bloque `else` se ejecuta cuando su condición es truthy" }
+explanation:
+  correct: "El motor evalúa las condiciones desde arriba y ejecuta el bloque de la primera que sea verdadera, y luego omite el resto de la cadena."
+  wrong:
+    b: "Solo se ejecuta la primera rama verdadera, y se omite el resto de la cadena."
+    d: "Un `else` se ejecuta cuando la condición anterior es falsy."

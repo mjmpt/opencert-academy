@@ -1,0 +1,16 @@
+id: jse-q-0015
+exam: jse
+lang: es
+scenario: "Dos pantallas comparten un mismo objeto carrito, y un cambio en una de ellas se muestra en la otra."
+question: "El código ejecuta `const a = [1, 2]; const b = a; b.push(3);`. ¿Qué imprime `console.log(a)`?"
+options:
+  - { id: a, text: "`[ 1, 2 ]`" }
+  - { id: b, text: "`[ 1, 2, 3 ]`" }
+  - { id: c, text: "`[ 3 ]`" }
+  - { id: d, text: "Un TypeError, porque a es una const" }
+explanation:
+  correct: "Los arrays se almacenan por referencia, así que b y a apuntan a la misma lista. El push añadió 3 a esa lista, y a muestra [ 1, 2, 3 ]."
+  wrong:
+    a: "El push cambió la lista compartida, así que a muestra los tres elementos."
+    c: "El push añadió un elemento a la lista compartida; los dos originales siguen ahí."
+    d: "const impide reasignar el nombre, pero no cambiar el contenido del array."
