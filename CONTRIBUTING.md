@@ -42,6 +42,17 @@ go run ./cmd/oca check           # content rules
 sh scan.sh                       # everything CI runs
 ```
 
+## Publishing the site after content changes
+
+The browser edition on GitHub Pages is built from `main` by the `pages` workflow. The workflow runs only when someone starts it by hand, so a push alone does not update the site. For every commit that adds or changes lessons, questions, intros or templates:
+
+1. Run the checks above, plus `go run ./cmd/oca check -links` when the network is available.
+2. Push to `main`.
+3. Start the **pages** workflow from the Actions tab (Run workflow, branch `main`). Wait for it to finish with a green check.
+4. Open one new lesson page on the live site (`/<lang>/exams/<exam>/lessons/<id>/`) and confirm the text changed.
+
+Record the run number and commit in the commit message or the pull request.
+
 ## Licenses
 
 By contributing you agree that code is licensed under the AGPL-3.0 (`LICENSE`) and content under CC BY-SA 4.0 (`content/LICENSE`).
