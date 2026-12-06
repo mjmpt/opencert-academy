@@ -3,6 +3,7 @@ exam: pcep
 exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
 objective_ids: [pcep-1.1.1]
 type: fill
+fold_case: true
 difficulty_target: easy
 origin: ai-draft
 lang: en
