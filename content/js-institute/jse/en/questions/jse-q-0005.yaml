@@ -3,6 +3,7 @@ exam: jse
 exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
 objective_ids: [jse-1.2]
 type: fill
+fold_case: true
 difficulty_target: easy
 origin: ai-draft
 lang: en
