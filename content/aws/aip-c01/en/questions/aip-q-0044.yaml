@@ -1,0 +1,31 @@
+id: aip-q-0044
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Financial analysts want an assistant that translates natural-language questions about quarterly revenue tables in Amazon Redshift into SQL, but governance policy requires inspecting and logging the generated SQL before executing it downstream."
+question: "How should the team connect the data and which Knowledge Base runtime API returns the SQL without running retrieval?"
+options:
+  - { id: a, text: "Chunk and embed Redshift rows into Amazon S3 Vectors and invoke Retrieve" }
+  - { id: b, text: "Connect Redshift as a structured data store via the Amazon Redshift query engine and invoke GenerateQuery" }
+  - { id: c, text: "Connect Redshift as a structured data store and invoke RetrieveAndGenerate" }
+  - { id: d, text: "Export the tables into an Amazon Kendra GenAI index and invoke Retrieve" }
+answer: [b]
+explanation:
+  correct: "Structured data stores connect to Amazon Redshift through the Amazon Redshift query engine without vector embeddings, and the GenerateQuery API operation translates prompts into SQL independently without executing retrieval."
+  wrong:
+    a: "Vectorizing structured tables loses relational precision, and Retrieve executes retrieval rather than returning standalone SQL."
+    c: "RetrieveAndGenerate executes the query and returns a generated answer instead of returning the standalone SQL statement."
+    d: "Kendra GenAI indexes serve unstructured documents rather than translating natural language into inspectable SQL via Redshift."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html
+    title: "Build a knowledge base by connecting to a structured data store"
+    checked: 2026-12-06
+    expect: ["GenerateQuery API operation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

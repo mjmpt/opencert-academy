@@ -1,0 +1,31 @@
+id: aip-q-0038
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team fine-tuned an Amazon Nova Pro model in us-east-1 after July 16, 2025 for an internal ticket classifier that sees bursty daytime traffic and zero traffic overnight. Leadership wants the lowest cost with no fixed hourly compute fees."
+question: "How should the team deploy and invoke this fine-tuned model?"
+options:
+  - { id: a, text: "Call CreateCustomModelDeployment and pass the returned customModelDeploymentArn as modelId" }
+  - { id: b, text: "Purchase Provisioned Throughput with 1 Model Unit and a 6-month commitment term" }
+  - { id: c, text: "Submit Bedrock batch inference jobs targeting the model's Provisioned Throughput ARN" }
+  - { id: d, text: "Export the fine-tuned Nova weights to a SageMaker Serverless Inference GPU endpoint" }
+answer: [a]
+explanation:
+  correct: "Eligible custom Amazon Nova models in us-east-1 can be deployed on demand using CreateCustomModelDeployment so you pay per token without hourly Provisioned Throughput charges."
+  wrong:
+    b: "Provisioned Throughput bills fixed hourly Model Unit rates even when idle overnight and cannot be deleted early."
+    c: "Batch inference is not supported on Provisioned Throughput models and runs offline from Amazon S3 rather than interactive daytime bursts."
+    d: "SageMaker Serverless Inference does not support GPUs, and Nova custom models are hosted on Bedrock."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    title: "Deploy a custom model for on-demand inference"
+    checked: 2026-12-06
+    expect: ["CreateCustomModelDeployment API operation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

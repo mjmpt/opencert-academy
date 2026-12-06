@@ -1,0 +1,31 @@
+id: aip-q-0089
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Stakeholders report inaccurate answers from a RAG policy assistant, and engineers need to verify whether the Knowledge Base retriever returns the right passages after tuning chunk size and reranking before evaluating generator synthesis."
+question: "Which Amazon Bedrock evaluation workflow isolates retrieval quality from foundation model generation?"
+options:
+  - { id: a, text: "Run a RAG evaluation in `Retrieve and generate` mode without ground truth texts" }
+  - { id: b, text: "Run a RAG evaluation in `Retrieve only` mode with a dataset containing user queries and expected retrieved texts" }
+  - { id: c, text: "Run a programmatic automatic evaluation job measuring semantic robustness on the generator model" }
+  - { id: d, text: "Run a human-based evaluation job without a Knowledge Base to compare two foundation models" }
+answer: [b]
+explanation:
+  correct: "Bedrock RAG evaluation in `Retrieve only` mode evaluates solely the passages returned by your Knowledge Base or external retriever against ground truth expected retrieved texts, isolating chunking, embeddings, k-NN, and reranking from FM generation."
+  wrong:
+    a: "`Retrieve and generate` evaluates both retrieval and generation together and requires ground truth expected texts and responses."
+    c: "Programmatic model evaluation benchmarks the FM on prompts rather than measuring Knowledge Base chunk retrieval alignment."
+    d: "Human evaluation scores model outputs rather than isolating vector chunk retrieval metrics."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+    title: "Evaluate the performance of RAG sources using Amazon Bedrock evaluations"
+    checked: 2026-12-06
+    expect: ["Retrieve only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

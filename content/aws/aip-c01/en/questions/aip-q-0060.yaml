@@ -1,0 +1,31 @@
+id: aip-q-0060
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A financial compliance team wants formal mathematical verification of eligibility rules in plaintext English (US) loan responses, with auditable rule citations and unstated assumptions surfaced to their application code."
+question: "Which design consideration applies when adopting Amazon Bedrock Automated Reasoning checks for this workload?"
+options:
+  - { id: a, text: "Automated Reasoning checks automatically block contradicting responses on `ConverseStream` before chunks reach callers" }
+  - { id: b, text: "Automated Reasoning checks operate in detect mode only, returning structured findings that your application inspects to decide whether to serve, rewrite, or clarify" }
+  - { id: c, text: "Automated Reasoning checks replace content filters and denied topics by blocking prompt injections and Base64 obfuscation" }
+  - { id: d, text: "Automated Reasoning checks require manual configuration of `crossRegionConfig` before policy build workflows can run" }
+answer: [b]
+explanation:
+  correct: "Automated Reasoning checks use formal logic against extracted policy rules and operate in detect mode only, returning structured findings, rule citations, and unstated assumptions. They support English (US) plaintext without streaming and must be paired with content filters and topic policies."
+  wrong:
+    a: "Automated Reasoning checks do not support streaming APIs and do not block content automatically."
+    c: "Automated Reasoning provides no prompt injection or off-topic protection and may skip Base64 or hex-encoded payloads."
+    d: "Automated Reasoning build, test, and validation operations handle cross-Region inference within geographic boundaries automatically."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+    title: "What are Automated Reasoning checks in Amazon Bedrock Guardrails?"
+    checked: 2026-12-06
+    expect: ["operate in detect mode only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0026
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A financial triage prompt on Anthropic Claude places instructions at the top before long emails, uses Human: and Assistant: inside demonstration examples, and omits output indicators. As a result, the model emits conversational prose and drifts from category names."
+question: "Which prompt redesign follows Amazon Bedrock prompt engineering guidelines?"
+options:
+  - { id: a, text: "Move the instruction and named categories to the end after the email, wrap examples in <example></example> tags with H: and A:, and add XML output indicators" }
+  - { id: b, text: "Keep instructions at the top before the email and raise temperature to 0.9 so the model explores valid category labels" }
+  - { id: c, text: "Remove all demonstration examples and omit the trailing Assistant: turn so the model relies on prior stateless API memory" }
+  - { id: d, text: "Replace explicit category names with a general request to classify the email in prose before parsing with regex" }
+answer: [a]
+explanation:
+  correct: "Placing instructions and choices at the end keeps focus after long context, <example> tags with H:/A: avoid delimiter confusion in Claude few-shot prompting, and XML output indicators constrain output format."
+  wrong:
+    b: "Placing instructions before long text weakens focus, and higher temperature adds randomness to classification."
+    c: "Bedrock API calls are stateless and need prior turns or examples in the current prompt, ending with Assistant: for Claude."
+    d: "Omitting explicit category names and output indicators causes models to emit inconsistent prose or invented labels."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+    title: "Prompt engineering concepts"
+    checked: 2026-12-06
+    expect: ["few-shot prompting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

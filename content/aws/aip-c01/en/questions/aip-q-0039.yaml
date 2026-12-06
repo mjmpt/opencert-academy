@@ -1,0 +1,31 @@
+id: aip-q-0039
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare pipeline runs a custom GPU-accelerated container on 450 MB multimodal PDF bundles, with each job taking up to 25 minutes. The architect wants instances to scale down to zero when the request queue is empty."
+question: "Which hosting option meets the payload size, GPU, runtime, and idle-scaling requirements?"
+options:
+  - { id: a, text: "Amazon SageMaker Serverless Inference with 6144 MB RAM and Provisioned Concurrency" }
+  - { id: b, text: "Amazon SageMaker AI real-time endpoints with enhanced metrics enabled" }
+  - { id: c, text: "Amazon SageMaker Asynchronous Inference using AsyncInferenceConfig and InvokeEndpointAsync" }
+  - { id: d, text: "Amazon Bedrock batch inference configured with the Converse invocation format" }
+answer: [c]
+explanation:
+  correct: "SageMaker Asynchronous Inference supports payloads up to 1 GB and processing times up to 1 hour on GPU or CPU instances while allowing autoscaling to zero instances when the queue is empty."
+  wrong:
+    a: "Serverless Inference supports only CPU containers and cannot handle 450 MB payloads or 25-minute runtimes."
+    b: "Real-time endpoints serve interactive low-latency traffic and time out on 25-minute requests or 450 MB synchronous payloads."
+    d: "Bedrock batch inference runs managed Bedrock foundation models rather than custom GPU containers."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+    title: "Asynchronous inference"
+    checked: 2026-12-06
+    expect: ["AsyncInferenceConfig object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

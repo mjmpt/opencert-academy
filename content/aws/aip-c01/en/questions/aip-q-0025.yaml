@@ -1,0 +1,31 @@
+id: aip-q-0025
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An assistant team wants the foundation model to decide when a Knowledge Base lookup is needed and run a registered AWS Lambda function or AgentCore Gateway directly through Amazon Bedrock without orchestrating tool calls in client application code."
+question: "Which tool use pattern on Amazon Bedrock satisfies this requirement?"
+options:
+  - { id: a, text: "Configure client-side tool use on the Converse API so the application intercepts tool requests and runs Lambda locally" }
+  - { id: b, text: "Use Anthropic Claude bash_* tool types on InvokeModel so Bedrock executes arbitrary shell commands on the client host" }
+  - { id: c, text: "Hardcode a RetrieveAndGenerate call before every user prompt regardless of whether retrieval is needed" }
+  - { id: d, text: "Configure server-side tool use on the Responses API so Amazon Bedrock invokes the registered AWS Lambda function or AgentCore Gateway" }
+answer: [d]
+explanation:
+  correct: "Server-side tool use on the Amazon Bedrock Responses API lets Bedrock execute registered AWS Lambda functions or AgentCore Gateways on the model's behalf without client-side tool orchestration."
+  wrong:
+    a: "Client-side tool use requires your application code to execute the tool and send the result back."
+    b: "Anthropic tool types handle specialized Messages API capabilities rather than centralized server-side Lambda or AgentCore Gateway execution."
+    c: "Hardcoding RetrieveAndGenerate runs a lookup on every turn and does not let the model invoke tools dynamically."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+    title: "Use a tool to complete an Amazon Bedrock model response"
+    checked: 2026-12-06
+    expect: ["Server-side tool use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

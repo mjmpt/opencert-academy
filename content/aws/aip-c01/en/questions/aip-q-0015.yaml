@@ -1,0 +1,31 @@
+id: aip-q-0015
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer using the Amazon Bedrock Converse API wants deterministic classification outputs and needs the model to stop generating immediately as soon as it prints a closing delimiter string."
+question: "Which inferenceConfig settings accomplish this?"
+options:
+  - { id: a, text: "Set temperature near 1.0 and specify the closing delimiter in additionalModelRequestFields" }
+  - { id: b, text: "Set topK inside inferenceConfig to 1 and leave stopSequences empty" }
+  - { id: c, text: "Set topP to 1.0 and omit maxTokens so the model stops naturally after classification" }
+  - { id: d, text: "Set temperature to a low value near 0 and include the closing delimiter in stopSequences inside inferenceConfig" }
+answer: [d]
+explanation:
+  correct: "Lower temperature steepens the next-token probability distribution for deterministic answers, and stopSequences halts generation immediately after matching characters appear."
+  wrong:
+    a: "Higher temperature increases randomness instead of determinism, and stopSequences is a standard inferenceConfig field."
+    b: "Top K is provider-specific and belongs in additionalModelRequestFields or native body, not inferenceConfig."
+    c: "Top P at 1.0 does not restrict the token pool for determinism or halt at a specific delimiter."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+    title: "Influence response generation with inference parameters"
+    checked: 2026-12-06
+    expect: ["Stop sequences"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

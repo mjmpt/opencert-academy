@@ -1,0 +1,31 @@
+id: aip-q-0073
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A compliance lead wants generated text from supported OpenAI GPT-6 models on Amazon Bedrock to carry an imperceptible watermark signal, while calls continue through standard commercial Regions."
+question: "How should the application configure its Responses API requests?"
+options:
+  - { id: a, text: "Send requests to the `bedrock-runtime` endpoint with the exact HTTP header `x-openai-watermark: true`" }
+  - { id: b, text: "Send requests to the `bedrock-mantle` endpoint with `x-openai-watermark` set to `1`" }
+  - { id: c, text: "Enable `x-openai-watermark: True` in the Ultrafast `service_tier` on any AWS GovCloud (US) Region" }
+  - { id: d, text: "Rely on default behavior because all OpenAI GPT models embed text watermarks automatically without headers" }
+answer: [a]
+explanation:
+  correct: "Supported OpenAI GPT-5.6 and GPT-6 models have watermarking disabled by default. Applications opt in by calling the Responses API on `bedrock-runtime` in commercial Regions with the lowercase HTTP header `x-openai-watermark: true`."
+  wrong:
+    b: "OpenAI watermarking is unavailable on `bedrock-mantle`, and invalid header values like `1` or `True` return HTTP 400."
+    c: "Capitalized `True` fails with HTTP 400, GovCloud (US) is unsupported, and excluded Ultrafast models reject watermarking."
+    d: "Unlike Nova Sonic speech and supported Claude models, OpenAI GPT-5.6 and GPT-6 models have watermarking off by default."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html
+    title: "Watermarking in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["x-openai-watermark header to true"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

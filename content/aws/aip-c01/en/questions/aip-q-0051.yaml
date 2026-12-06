@@ -1,0 +1,31 @@
+id: aip-q-0051
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Step Functions state machine invokes a Bedrock foundation model with a 2 MB prompt stored in Amazon S3 and must keep the large response out of the state execution history."
+question: "How should the arn:aws:states:::bedrock:invokeModel Task state be configured?"
+options:
+  - { id: a, text: "Supply the 2 MB payload in Body alongside Input.S3Uri for schema validation" }
+  - { id: b, text: "Wrap InvokeModel in an AWS Lambda function because optimized integrations cover only CreateModelCustomizationJob" }
+  - { id: c, text: "Set Input.S3Uri only and omit Output.S3Uri so Step Functions compresses the inline state output" }
+  - { id: d, text: "Omit Body and specify both Input.S3Uri and Output.S3Uri pointing to Amazon S3" }
+answer: [d]
+explanation:
+  correct: "When payloads exceed 256 KiB, Step Functions bedrock:invokeModel requires omitting Body and passing Input.S3Uri, while setting Output.S3Uri writes the response to S3 and stores only a reference in state history."
+  wrong:
+    a: "Supplying both Body and Input is invalid, Body is limited to 256 KiB, and Step Functions does not validate Body contents."
+    b: "Step Functions provides optimized integrations for both InvokeModel and CreateModelCustomizationJob."
+    c: "Omitting Output.S3Uri places the full model response inline in the state output, risking Step Functions payload limits."
+sources:
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+    title: "Invoke and customize Amazon Bedrock models with Step Functions"
+    checked: 2026-12-06
+    expect: ["optimized integration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

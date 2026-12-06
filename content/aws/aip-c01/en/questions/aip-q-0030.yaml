@@ -1,0 +1,31 @@
+id: aip-q-0030
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An existing AWS Step Functions batch pipeline needs to call Amazon Bedrock InvokeModel with JSON payloads exceeding 256 KiB and persist large model outputs cleanly without exceeding Step Functions state payload limits."
+question: "Which Step Functions configuration meets these requirements?"
+options:
+  - { id: a, text: "Pass the 400 KiB JSON payload in the Step Functions InvokeModel Body parameter so Step Functions forwards it without validation" }
+  - { id: b, text: "Checkpoint the 400 KiB prompt using PutInvocationStep in Amazon Bedrock Session Management APIs before invoking InvokeFlow" }
+  - { id: c, text: "Configure Amazon Bedrock Session Management in the AWS Management Console to offload Step Functions state outputs automatically" }
+  - { id: d, text: "Use the Step Functions Amazon Bedrock optimized integration Task state with Input and Output S3Uri fields instead of inline Body" }
+answer: [d]
+explanation:
+  correct: "The Step Functions Amazon Bedrock optimized integration supports Input and Output S3Uri fields for InvokeModel payloads exceeding the 256 KiB Body limit and writes large responses directly to Amazon S3."
+  wrong:
+    a: "The optimized InvokeModel Body parameter caps payloads at 256 KiB."
+    b: "Session Management APIs persist multi-turn LangGraph or LlamaIndex checkpoints with a 1-hour idle timeout rather than solving Step Functions InvokeModel payloads."
+    c: "Session Management APIs are API and SDK only and are not managed in the AWS Management Console."
+sources:
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+    title: "Invoke and customize Amazon Bedrock models with Step Functions"
+    checked: 2026-12-06
+    expect: ["Amazon Bedrock optimized integration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

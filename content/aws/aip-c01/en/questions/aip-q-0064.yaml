@@ -1,0 +1,30 @@
+id: aip-q-0064
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A health insurer must redact PII from 50,000 historical English claim files stored in Amazon S3 before Knowledge Base ingestion and also needs continuous discovery of unencrypted buckets and newly uploaded PII across its S3 estate."
+question: "Select the TWO AWS services and modes that address both requirements."
+options:
+  - { id: a, text: "Run an Amazon Comprehend asynchronous batch job (`Redact` PII entities) on the 50,000 S3 documents to replace PII characters with asterisks" }
+  - { id: b, text: "Call the Amazon Comprehend real-time `Locate` PII API on the entire 50,000-file archive in a single synchronous request" }
+  - { id: c, text: "Enable Amazon Macie Automated sensitive data discovery to inventory S3 buckets for access/encryption risks and continually sample objects for sensitive data" }
+  - { id: d, text: "Attach an Amazon Bedrock Guardrail sensitive information filter directly to the S3 bucket to redact stored files at rest" }
+answer: [a, c]
+explanation:
+  correct: "Amazon Comprehend's asynchronous batch PII redaction job processes collections of English or Spanish documents in S3 and outputs redacted copies masked with asterisks (`*`). Amazon Macie monitors S3 bucket security posture and uses Automated sensitive data discovery to sample and alert on sensitive objects continuously."
+  wrong:
+    b: "Real-time `Locate` handles one UTF-8 document up to 100 KB per synchronous call rather than 50,000 S3 files at once."
+    d: "Bedrock sensitive information filters evaluate FM prompts and responses rather than scanning or redacting S3 objects at rest."
+sources:
+  - url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+    title: "Detecting PII entities"
+    checked: 2026-12-06
+    expect: ["asynchronous batch job"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: aip-q-0069
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise enforces a corporate baseline guardrail across member accounts using AWS Organizations `BEDROCK_POLICY` alongside Service Control Policies (SCPs) to lock down Bedrock governance settings."
+question: "Select the TWO statements that accurately describe how layered guardrails and SCPs behave."
+options:
+  - { id: a, text: "When an organization-enforced guardrail, an account-enforced guardrail, and a request-supplied guardrail apply to one call, all three run as a union with the most restrictive control winning" }
+  - { id: b, text: "An SCP attached to the organization root prevents users and roles in the management account from calling `DeleteModelInvocationLoggingConfiguration`" }
+  - { id: c, text: "Attaching an SCP with an explicit `Allow` list grants member account IAM principals permission to call `bedrock:ApplyGuardrail` without identity policies" }
+  - { id: d, text: "Effective IAM permissions in a member account equal the logical intersection of SCPs, resource control policies, permissions boundaries, and identity or resource policies" }
+answer: [a, d]
+explanation:
+  correct: "Across enforcement tiers (organization, account, and request), all present guardrails execute as a union where the strictest rule wins. In member accounts, SCPs act as permission guardrails that never grant permissions and compute effective permissions through logical intersection."
+  wrong:
+    b: "SCPs never restrict users or roles in the management account, and they also do not restrict service-linked roles."
+    c: "An SCP is a permission guardrail that never grants permissions; effective permissions are the logical intersection of SCPs and IAM policies."
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "Service control policies (SCPs)"
+    checked: 2026-12-06
+    expect: ["logical intersection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

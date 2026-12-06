@@ -1,0 +1,30 @@
+id: aip-q-0050
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect is planning Bedrock Service Quotas for an embedding pipeline and standardizing bearer-token authentication for a production microservice."
+question: "Select the TWO statements that accurately describe Bedrock quotas and API keys."
+options:
+  - { id: a, text: "Embedding models are throttled strictly by tokens per minute, and bedrock-runtime and bedrock-mantle share a single quota" }
+  - { id: b, text: "Embedding models are throttled by requests per minute, and bedrock-runtime and bedrock-mantle enforce separate per-model quotas" }
+  - { id: c, text: "Short-term Bedrock API keys expire in at most 12 hours, stay scoped to one Region, and can auto-refresh via aws-bedrock-token-generator" }
+  - { id: d, text: "Long-term Bedrock API keys created via iam:CreateServiceSpecificCredential are recommended for production microservices" }
+answer: [b, c]
+explanation:
+  correct: "Bedrock embedding models are throttled by requests per minute (RPM), and bedrock-runtime and bedrock-mantle track quotas independently. Short-term API keys last at most 12 hours per Region and auto-refresh via aws-bedrock-token-generator."
+  wrong:
+    a: "Embedding models are throttled by RPM rather than TPM, and bedrock-runtime and bedrock-mantle enforce separate quotas."
+    d: "Long-term API keys are recommended strictly for exploration, not production workloads."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+    title: "Quotas for Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["requests per minute"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

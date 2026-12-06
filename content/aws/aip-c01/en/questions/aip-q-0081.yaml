@@ -1,0 +1,31 @@
+id: aip-q-0081
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A global SaaS team has no regional data-residency restriction and wants maximum cross-Region throughput plus roughly 10 percent lower inference pricing across commercial Regions."
+question: "Which cross-Region inference setup and SCP configuration delivers these benefits?"
+options:
+  - { id: a, text: "Configure a Geographic Cross-Region Inference profile and restrict SCP `aws:RequestedRegion` to `us-east-1` only" }
+  - { id: b, text: "Purchase Provisioned Throughput and attach it to a Global Cross-Region Inference profile ARN" }
+  - { id: c, text: "Configure a Geographic Cross-Region Inference profile and allow `\"aws:RequestedRegion\": \"unspecified\"` in SCPs" }
+  - { id: d, text: "Configure a Global Cross-Region Inference profile and allow `\"aws:RequestedRegion\": \"unspecified\"` in the organization's SCPs" }
+answer: [d]
+explanation:
+  correct: "Global Cross-Region Inference routes requests across supported commercial Regions worldwide for higher capacity and roughly 10 percent cost savings, and requires SCPs to permit `\"aws:RequestedRegion\": \"unspecified\"`."
+  wrong:
+    a: "Geographic CRIS incurs standard Regional pricing and requires allowing all destination Regions in the profile."
+    b: "Inference profiles do not support Provisioned Throughput."
+    c: "Geographic CRIS keeps traffic within one geography at standard pricing; Global CRIS delivers ~10% cost savings."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+    title: "Route model inference requests across AWS Regions with cross-Region inference"
+    checked: 2026-12-06
+    expect: ["Global Cross-Region Inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0097
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During an automated streaming test of a guardrail on `InvokeModelWithResponseStream`, a developer checks the first few streamed chunks for `amazon-bedrock-trace` to see why a prompt triggered `INTERVENED` and finds no trace data."
+question: "What explains the missing trace on early chunks, and what request parameters are required to receive the guardrail trace?"
+options:
+  - { id: a, text: "Traces appear only on the last chunk, requiring `X-Amzn-Bedrock-Trace: ENABLED` and `amazon-bedrock-guardrailConfig`" }
+  - { id: b, text: "`InvokeModelWithResponseStream` emits guardrail traces only when `streamProcessingMode` is set to `ASYNCHRONOUS` and `Content-Type` is `text/plain`" }
+  - { id: c, text: "Guardrail traces on `InvokeModelWithResponseStream` appear only when `amazon-bedrock-guardrailConfig` is omitted from the JSON body" }
+  - { id: d, text: "`amazon-bedrock-trace` is disabled for streaming APIs and is written exclusively to `ModelInvocationLog` in CloudWatch Logs" }
+answer: [a]
+explanation:
+  correct: "On `InvokeModelWithResponseStream`, `amazon-bedrock-trace` is returned only on the last chunk. To receive it, set `X-Amzn-Bedrock-Trace` to `ENABLED` along with the guardrail ID and version headers and include `amazon-bedrock-guardrailConfig` in the `application/json` body."
+  wrong:
+    b: "Non-`application/json` content types are rejected, and traces always appear on the final chunk rather than early chunks."
+    c: "Omitting `amazon-bedrock-guardrailConfig` when guardrail headers are enabled triggers a validation error."
+    d: "Streaming responses return `amazon-bedrock-trace` on the final chunk; `ModelInvocationLog` captures request and response bodies rather than guardrail trace breakdowns."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+    title: "Test your guardrail"
+    checked: 2026-12-06
+    expect: ["returned only for the last chunk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

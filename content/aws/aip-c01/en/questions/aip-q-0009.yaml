@@ -1,0 +1,31 @@
+id: aip-q-0009
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A post-incident review finds that hardcoded model IDs blocked emergency model swaps without a full CI/CD redeploy, and synchronized Lambda retries overwhelmed a throttled Bedrock endpoint before crashing an AWS Step Functions workflow."
+question: "Which design resolves both weaknesses?"
+options:
+  - { id: a, text: "Store model IDs in Lambda environment variables and add a Step Functions Catch rule for States.ALL to handle States.Runtime errors" }
+  - { id: b, text: "Store model IDs in an AWS AppConfig AI model invocation configuration with CloudWatch alarm rollback, and configure Step Functions Retry with JitterStrategy FULL before a Catch fallback state" }
+  - { id: c, text: "Query AWS AppConfig GetLatestConfiguration on every build step and configure Step Functions Retry with JitterStrategy NONE" }
+  - { id: d, text: "Route failures straight to a Step Functions Catch block for States.TaskFailed without Retry so timeouts trigger fallback immediately" }
+answer: [b]
+explanation:
+  correct: "AWS AppConfig AI model invocation configurations let applications swap models dynamically with alarm-based rollback, while Step Functions Retry with JitterStrategy set to FULL spreads retries before Catch falls back cleanly."
+  wrong:
+    a: "Environment variables still require Lambda configuration updates, and States.ALL never catches States.Runtime."
+    c: "AppConfig should be fetched at runtime via the local Agent or StartConfigurationSession, and NONE leaves retries synchronized."
+    d: "States.TaskFailed excludes States.Timeout, and omitting bounded retries prevents recovering from brief throttling."
+sources:
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-06
+    expect: ["JitterStrategy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

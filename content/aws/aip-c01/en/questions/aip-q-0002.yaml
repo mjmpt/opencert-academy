@@ -1,0 +1,31 @@
+id: aip-q-0002
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal assistant must answer employee questions from compliance manuals that change every week. During early prototyping, the team wants to keep costs low and avoid premature capacity commitments."
+question: "Which architecture best fits these requirements?"
+options:
+  - { id: a, text: "Fine-tune an Amazon Bedrock base model every week with the updated manuals and purchase Provisioned Throughput immediately" }
+  - { id: b, text: "Use direct foundation model inference with no external data source and purchase Provisioned Throughput for prototyping" }
+  - { id: c, text: "Train a customer-managed model on Amazon SageMaker AI with custom serving containers to embed the weekly policies" }
+  - { id: d, text: "Implement retrieval augmented generation (RAG) over the compliance manuals using standard on-demand Amazon Bedrock calls" }
+answer: [d]
+explanation:
+  correct: "RAG retrieves current compliance passages at query time and augments the prompt without retraining weights, while standard on-demand Bedrock calls avoid locking into Provisioned Throughput during early prototyping."
+  wrong:
+    a: "Fine-tuning adapts task behavior rather than fast-changing facts, and Provisioned Throughput should wait until traffic sizing is confirmed."
+    b: "A base model has no access to private compliance manuals without retrieval, and early prototypes should use standard shared capacity."
+    c: "Custom SageMaker AI hosting adds container and serving maintenance when managed Bedrock fits standard workloads."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html
+    title: "Key terminology"
+    checked: 2026-12-06
+    expect: ["Retrieval augmented generation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0022
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Knowledge Base team wants tight vector matching on short passages while returning broader surrounding context to the generation model. They also need page-number citation filters to keep working and want no extra foundation model charges during chunking."
+question: "Which chunking strategy meets all of these constraints?"
+options:
+  - { id: a, text: "Enable semantic chunking with a large buffer size and a high breakpoint percentile threshold" }
+  - { id: b, text: "Select no chunking so entire documents remain intact with full surrounding context" }
+  - { id: c, text: "Configure hierarchical chunking with child and parent max token limits and overlap tokens, avoiding S3 vector buckets if combined tokens exceed 8,000" }
+  - { id: d, text: "Use default chunking at 300 tokens so each returned chunk automatically expands to include its parent section" }
+answer: [c]
+explanation:
+  correct: "Hierarchical chunking searches precise child chunks and returns broader parent chunks without extra chunking FM costs while preserving page citations, though S3 vector buckets risk metadata limits above 8,000 tokens."
+  wrong:
+    a: "Semantic chunking uses a foundation model during ingestion and adds FM usage costs based on data volume."
+    b: "Selecting no chunking disables page numbers in citations and prevents filtering on x-amz-bedrock-kb-document-page-number."
+    d: "Default chunking splits text into flat roughly 300-token chunks without a two-level parent-child structure."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+    title: "How content chunking works for knowledge bases"
+    checked: 2026-12-06
+    expect: ["Hierarchical chunking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

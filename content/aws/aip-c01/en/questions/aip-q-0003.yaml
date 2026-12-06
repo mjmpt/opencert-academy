@@ -1,0 +1,31 @@
+id: aip-q-0003
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a two-week proof of concept, a developer fine-tunes a custom image generation model in Amazon Bedrock and wants team members to evaluate it. When opening the Amazon Bedrock console playgrounds, the custom model is not usable there."
+question: "How should the developer run tests against this custom model?"
+options:
+  - { id: a, text: "Invoke the custom model programmatically through the Amazon Bedrock API using provisioned throughput" }
+  - { id: b, text: "Grant the IAM user AmazonBedrockFullAccess so the console playground enables custom image generation models" }
+  - { id: c, text: "Import the custom model into AWS Well-Architected Tool to execute interactive prompt tests" }
+  - { id: d, text: "Generate a 30-day Amazon Bedrock API key and paste it into the console playground configuration pane" }
+answer: [a]
+explanation:
+  correct: "Console playgrounds support base models for interactive testing, whereas custom models require programmatic API invocation with provisioned throughput."
+  wrong:
+    b: "Console playgrounds do not support custom models regardless of IAM permissions."
+    c: "AWS WA Tool reviews workload architecture against best practices and does not run model inference."
+    d: "A 30-day API key is for initial programmatic API calls and does not enable custom models in playgrounds."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+    title: "Generate responses in the console using playgrounds"
+    checked: 2026-12-06
+    expect: ["provisioned throughput"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

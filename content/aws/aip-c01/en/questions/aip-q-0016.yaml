@@ -1,0 +1,31 @@
+id: aip-q-0016
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workload using Amazon OpenSearch Service k-NN on 32 GiB RAM data nodes experiences query latency spikes as graph memory grows. In addition, k-NN queries with k set to 10 return 40 or 50 hits instead of 10 total hits."
+question: "What explains both issues and how should the team resolve them?"
+options:
+  - { id: a, text: "Increase Java heap above 32 GiB per node and remove the post_filter from k-NN queries" }
+  - { id: b, text: "Monitor KNNGraphMemoryUsage against the 8 GiB default graph budget on 32 GiB nodes and specify a top-level size parameter alongside k in each knn query" }
+  - { id: c, text: "Disable index.knn on the index and run the warmup API on UltraWarm storage indices to keep graphs in S3" }
+  - { id: d, text: "Omit size and set k to 2 so each shard returns fewer candidates before combining results" }
+answer: [b]
+explanation:
+  correct: "On a 32 GiB node, Java heap takes 16 GiB and k-NN uses up to 50% of remaining RAM (8 GiB), monitored via KNNGraphMemoryUsage, while top-level size prevents k-NN queries from returning k hits per shard."
+  wrong:
+    a: "OpenSearch Service caps Java heap at 32 GiB (half of node RAM), and post_filter reduces hits rather than multiplying them."
+    c: "Disabling index.knn removes vector search, and warmup APIs are blocked on warm k-NN indices."
+    d: "Omitting size still returns k hits per shard and segment instead of k hits total."
+sources:
+  - url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+    title: "k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service"
+    checked: 2026-12-06
+    expect: ["KNNGraphMemoryUsage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

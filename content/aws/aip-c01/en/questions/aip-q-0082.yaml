@@ -1,0 +1,30 @@
+id: aip-q-0082
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An OpenSearch Service domain with 32 GiB RAM data nodes exhibits latency spikes during k-NN searches, and vector queries return far more hits than `k` across a multi-shard index."
+question: "Select the TWO findings and fixes that resolve both symptoms."
+options:
+  - { id: a, text: "Set `knn.memory.circuit_breaker.enabled` to `false` in `_cluster/settings` so k-NN graphs can use all 32 GiB of node RAM" }
+  - { id: b, text: "Omit `size` in `_search` and rely solely on `k` inside the `knn` clause so OpenSearch returns `k` hits globally" }
+  - { id: c, text: "Monitor `KNNGraphMemoryUsage` against `knn.memory.circuit_breaker.limit` because only 50 percent of the 16 GiB non-heap RAM (8 GiB) is budgeted for k-NN graphs" }
+  - { id: d, text: "Add an explicit top-level `size` field in the `_search` request so OpenSearch caps total hits across all shards and segments" }
+answer: [c, d]
+explanation:
+  correct: "On a 32 GiB node, 16 GiB goes to Java heap and default k-NN settings allocate 50 percent of the remaining 16 GiB (8 GiB) for graphs, monitored via `KNNGraphMemoryUsage` and `knn.memory.circuit_breaker.limit`. Setting top-level `size` prevents `knn` queries from returning `k` results per shard and segment."
+  wrong:
+    a: "Managed OpenSearch Service does not allow modifying `knn.memory.circuit_breaker.enabled`, and 16 GiB is reserved for the Java heap."
+    b: "Omitting `size` causes OpenSearch to return `k` hits per shard and per segment rather than `k` total hits."
+sources:
+  - url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+    title: "k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service"
+    checked: 2026-12-06
+    expect: ["KNNGraphMemoryUsage metric on each data node"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

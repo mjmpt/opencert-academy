@@ -1,0 +1,31 @@
+id: aip-q-0001
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A wealth management team wants an internal assistant that summarizes pasted client meeting notes with minimal operational overhead and easy model portability if the team later switches foundation model providers."
+question: "Which design meets these requirements?"
+options:
+  - { id: a, text: "Host an open-weight foundation model on Amazon EC2 GPU instances and build a custom REST inference server" }
+  - { id: b, text: "Call the Converse API on the Amazon Bedrock bedrock-runtime endpoint" }
+  - { id: c, text: "Build an Amazon Bedrock Knowledge Base retrieval pipeline to index the pasted meeting notes before every summary" }
+  - { id: d, text: "Deploy an Amazon Bedrock Agent to run cyclical orchestration across enterprise APIs for each meeting note" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock is a fully managed service that removes GPU server management, and the Converse API on the bedrock-runtime endpoint provides a unified request schema across providers for self-contained prompts."
+  wrong:
+    a: "Self-hosting GPUs and inference software adds infrastructure management and unnecessary operational overhead."
+    c: "Direct FM inference handles self-contained prompts without adding retrieval latency or vector storage overhead."
+    d: "Single-turn summarization does not need cyclical agent orchestration, which adds latency and token cost."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "Overview"
+    checked: 2026-12-06
+    expect: ["bedrock-runtime endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

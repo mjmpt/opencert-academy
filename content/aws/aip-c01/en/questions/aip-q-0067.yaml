@@ -1,0 +1,31 @@
+id: aip-q-0067
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security analyst queries AWS CloudTrail logs in S3 to count `ConverseStream` calls and check whether SCPs blocked any requests, but the count is exactly double the expected API volume."
+question: "What explains the doubled count, and how should the analyst filter the CloudTrail query?"
+options:
+  - { id: a, text: "`ConverseStream` emits one management event and one data event per call; filter on `eventCategory = \"Management\"`" }
+  - { id: b, text: "Streaming calls emit a second `AwsServiceEvent` stream-completion event carrying token counts; filter queries on `eventType = \"AwsApiCall\"`" }
+  - { id: c, text: "Cross-Region inference logs every `ConverseStream` call in both source and destination Regions; filter by `awsRegion`" }
+  - { id: d, text: "Model invocation logging writes duplicate entries into CloudTrail when S3 delivery is enabled; disable S3 invocation logging" }
+answer: [b]
+explanation:
+  correct: "Every `ConverseStream` or `InvokeModelWithResponseStream` call generates a follow-up stream-completion event with `eventType` equal to `AwsServiceEvent` holding token metrics. Because it is not an API authorization event, filter CloudTrail counts and IAM/SCP audits on `eventType = \"AwsApiCall\"`."
+  wrong:
+    a: "`ConverseStream` is logged as a management event by default and does not emit a duplicate data event."
+    c: "Cross-Region inference logs events in your source Region with `inferenceRegion` recorded inside `additionalEventData`."
+    d: "Model invocation logging delivers `ModelInvocationLog` records to CloudWatch or S3 independently of CloudTrail API events."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+    title: "Monitor Amazon Bedrock API calls using CloudTrail"
+    checked: 2026-12-06
+    expect: ["stream-completion event"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

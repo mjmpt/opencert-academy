@@ -1,0 +1,30 @@
+id: aip-q-0035
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team operates a multi-agent Amazon Bedrock Agents Classic assistant that routes requests from a supervisor agent to specialist collaborator agents and retains each employee's context across daily sessions."
+question: "Select the TWO statements that accurately describe how this architecture behaves."
+options:
+  - { id: a, text: "The supervisor agent must be saved before enabling multi-agent collaboration and attaching collaborator agents" }
+  - { id: b, text: "Cross-session memory merges all users automatically unless each employee is assigned a separate agent alias" }
+  - { id: c, text: "Passing a consistent per-user memoryId binds closed sessions to asynchronous memory summarization for 1 to 365 days" }
+  - { id: d, text: "Memory summarization executes synchronously inside InvokeAgent before the final response returns to the caller" }
+answer: [a, c]
+explanation:
+  correct: "In multi-agent collaboration, you save the supervisor agent before attaching collaborators. For cross-session memory, passing a per-user memoryId retains asynchronous session summaries for 1 to 365 days."
+  wrong:
+    b: "Cross-session memory separates user contexts with a consistent per-user memoryId, not separate aliases."
+    d: "Memory summarization runs asynchronously after a session closes via endSession or idleSessionTimeout."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html
+    title: "Retain conversational context across multiple sessions using memory"
+    checked: 2026-12-06
+    expect: ["unique memory identifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

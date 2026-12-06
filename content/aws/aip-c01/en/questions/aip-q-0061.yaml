@@ -1,0 +1,31 @@
+id: aip-q-0061
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Legal counsel for a healthcare provider requires documented assurance that third-party foundation model providers cannot read patient prompts, completions, or Amazon Bedrock diagnostic logs."
+question: "Which Amazon Bedrock architectural control prevents model providers from accessing customer inference payloads and logs?"
+options:
+  - { id: a, text: "Amazon Bedrock runs provider inference and training software inside isolated Model Deployment Accounts owned and operated by the Bedrock service team" }
+  - { id: b, text: "Amazon Bedrock strips all text payloads in `Converse` before forwarding tokenized requests to the model provider's own AWS account" }
+  - { id: c, text: "Amazon Bedrock encrypts prompts with a provider-managed KMS key that only the provider can decrypt during inference" }
+  - { id: d, text: "Amazon Bedrock requires every account to enable `ApplyGuardrail` anonymization before prompts leave the caller's VPC" }
+answer: [a]
+explanation:
+  correct: "In each Region, the Amazon Bedrock team owns and operates an isolated Model Deployment Account per provider, copying the provider's software into that account. Model providers have no access to Model Deployment Accounts and cannot view prompts, completions, or logs."
+  wrong:
+    b: "Model providers do not host customer inference in their own accounts; Bedrock deep-copies software into Bedrock-owned accounts."
+    c: "Model providers have no access to the Model Deployment Accounts where inference runs."
+    d: "Guardrail anonymization masks PII in text, whereas provider isolation comes from Model Deployment Accounts."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
+    title: "Data protection"
+    checked: 2026-12-06
+    expect: ["Model Deployment Account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

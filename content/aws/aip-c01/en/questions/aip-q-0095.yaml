@@ -1,0 +1,31 @@
+id: aip-q-0095
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer updates an Amazon Bedrock Agent's instructions and action group in the working draft (`DRAFT`), then runs an automated test calling `InvokeAgent` against `TSTALIASID` and observes the previous behavior."
+question: "Why did the test execute the old configuration, and how should the developer verify the fix?"
+options:
+  - { id: a, text: "`TSTALIASID` points to published version `1`; run `aws bedrock-agent invoke-agent` against `DRAFT` instead" }
+  - { id: b, text: "Agent drafts take 15 minutes to propagate; wait and check CloudWatch `InvocationCount`" }
+  - { id: c, text: "Call `PrepareAgent`, verify `preparedAt` with `GetAgent`, and invoke `TSTALIASID` via SDK with `enableTrace=True`" }
+  - { id: d, text: "Action groups use `ReturnControlPayload` by default and ignore `DRAFT` instruction edits until deleted" }
+answer: [c]
+explanation:
+  correct: "Edits saved to an agent's working draft do not take effect in `TSTALIASID` until packaged with `PrepareAgent`. Verify the updated `preparedAt` timestamp using `GetAgent`, then invoke `TSTALIASID` via an AWS SDK with `enableTrace=True` to inspect step-by-step reasoning."
+  wrong:
+    a: "`TSTALIASID` targets `DRAFT`, and the AWS CLI does not support `InvokeAgent`."
+    b: "Draft edits do not auto-propagate over time; they require packaging via `PrepareAgent`."
+    d: "`ReturnControlPayload` applies only when an action group uses return of control instead of Lambda and does not ignore `DRAFT` updates."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html
+    title: "Test and troubleshoot agent behavior"
+    checked: 2026-12-06
+    expect: ["PrepareAgent request"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: aip-q-0084
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team relies solely on the `EstimatedTPMQuotaUsage` CloudWatch metric on `bedrock-runtime` for capacity alarms, yet peak traffic still triggers unexpected `InvocationThrottles` errors."
+question: "Why did `EstimatedTPMQuotaUsage` fail to predict the throttling?"
+options:
+  - { id: a, text: "`EstimatedTPMQuotaUsage` tracks only `InvokeModel` calls and excludes `Converse` and `ConverseStream` traffic" }
+  - { id: b, text: "`EstimatedTPMQuotaUsage` omits `CacheWriteInputTokenCount`, whereas throttling counts only cache reads" }
+  - { id: c, text: "`EstimatedTPMQuotaUsage` is only an approximation, whereas throttling enforces an upfront reservation of input tokens plus `max_tokens`" }
+  - { id: d, text: "`EstimatedTPMQuotaUsage` reports `InvocationClientErrors` instead of system-level throttles" }
+answer: [c]
+explanation:
+  correct: "`EstimatedTPMQuotaUsage` is an approximation and should not be the sole capacity planning signal. Actual throttling decisions rely on an upfront reservation of input tokens plus requested `max_tokens`."
+  wrong:
+    a: "Runtime metrics under `AWS/Bedrock` cover both `InvokeModel` and `Converse` APIs on `bedrock-runtime`."
+    b: "`CacheWriteInputTokenCount` counts toward TPM quota, whereas `CacheReadInputTokenCount` does not count toward TPM quota."
+    d: "Quota rejections appear in `InvocationClientErrors` or `InvocationThrottles`, whereas `EstimatedTPMQuotaUsage` approximates token quota usage."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html
+    title: "Monitor bedrock-runtime inference using CloudWatch metrics"
+    checked: 2026-12-06
+    expect: ["upfront reservation of input tokens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

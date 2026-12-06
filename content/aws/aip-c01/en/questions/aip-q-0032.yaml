@@ -1,0 +1,31 @@
+id: aip-q-0032
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated financial application uses an existing Amazon Bedrock Agents Classic deployment. Security rules forbid giving the agent's Lambda execution role write access to the payment service, so the calling web backend must authorize and run the final payment API call."
+question: "Which action group configuration meets this security requirement while still letting the agent extract parameters?"
+options:
+  - { id: a, text: "Define a function detail schema paired with a cross-Region AWS Lambda executor" }
+  - { id: b, text: "Turn on post-processing with a custom Lambda output parser to submit the payment" }
+  - { id: c, text: "Configure the action group fulfillment option to use return of control" }
+  - { id: d, text: "Store the payment API specification inside an associated knowledge base" }
+answer: [c]
+explanation:
+  correct: "Return of control extracts and validates parameters during orchestration, then returns the identified operation and parameters in the InvokeAgent response so the calling backend runs the action."
+  wrong:
+    a: "Using an AWS Lambda executor in any Region still lets the agent invoke Lambda directly rather than handing control back."
+    b: "Post-processing formats the final reply and is not an action group fulfillment mechanism for API execution."
+    d: "Knowledge bases retrieve data for grounding and cannot execute transactional write operations."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html
+    title: "How Amazon Bedrock Agents works"
+    checked: 2026-12-06
+    expect: ["returns control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

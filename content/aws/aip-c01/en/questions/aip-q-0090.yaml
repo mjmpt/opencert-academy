@@ -1,0 +1,31 @@
+id: aip-q-0090
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer opens the metrics summary card in the Amazon Bedrock console for a completed 500-prompt LLM-as-a-judge evaluation job and sees score explanations for only the first five prompts."
+question: "Where can the engineer inspect the full explanations and metrics for all 500 prompts?"
+options:
+  - { id: a, text: "Re-run the evaluation job with `outputScope` set to `FULL` so the console renders all 500 explanations" }
+  - { id: b, text: "Call `InvokeAgent` with `enableTrace=True` on the evaluator model ID" }
+  - { id: c, text: "Download the complete evaluation report files from the Amazon S3 bucket specified when the job was created" }
+  - { id: d, text: "Switch the job from built-in metrics to custom metrics, which displays all 500 explanations in the console summary card" }
+answer: [c]
+explanation:
+  correct: "On the Model evaluation home page, the console metrics summary card displays a score histogram and explanations for only the first five prompts. Once job status becomes `Ready`, the complete evaluation report is available in the configured Amazon S3 bucket."
+  wrong:
+    a: "`outputScope=\"FULL\"` is an `ApplyGuardrail` parameter and does not expand console evaluation summary cards."
+    b: "`InvokeAgent` traces agent orchestration steps rather than reading completed model evaluation job artifacts."
+    d: "The console metrics summary card shows a histogram and explanations only for the first five prompts regardless of metric type."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report.html
+    title: "Review model evaluation job reports and metrics in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["Amazon S3 bucket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

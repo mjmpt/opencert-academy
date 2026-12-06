@@ -1,0 +1,30 @@
+id: aip-q-0028
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.6]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Security auditors need AWS CloudTrail records showing every managed prompt render, guardrail evaluation, and accurate streaming invocation counts with input and output token totals for ConverseStream calls."
+question: "Select the TWO CloudTrail configurations and query practices required."
+options:
+  - { id: a, text: "Rely on default CloudTrail management events because RenderPrompt and ApplyGuardrail are recorded automatically without selectors" }
+  - { id: b, text: "Enable advanced event selectors with eventCategory set to Data for AWS::Bedrock::Prompt and AWS::Bedrock::Guardrail" }
+  - { id: c, text: "Filter queries by eventType = \"AwsApiCall\" for invocation counts and join AwsServiceEvent stream-completion records via serviceEventDetails.parentRequestId for token totals" }
+  - { id: d, text: "Count both AwsApiCall and AwsServiceEvent entries as separate authorized API invocations when reporting total ConverseStream traffic" }
+answer: [b, c]
+explanation:
+  correct: "Enabling data event selectors captures RenderPrompt and ApplyGuardrail, while filtering eventType = \"AwsApiCall\" avoids double-counting streaming calls and joining AwsServiceEvent on parentRequestId retrieves token metrics."
+  wrong:
+    a: "RenderPrompt and ApplyGuardrail are data events and are not logged by CloudTrail unless advanced data event selectors are enabled."
+    d: "Counting both AwsApiCall and AwsServiceEvent double-counts streaming invocations because AwsServiceEvent is a post-stream completion record."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+    title: "Monitor Amazon Bedrock API calls using CloudTrail"
+    checked: 2026-12-06
+    expect: ["advanced event selectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

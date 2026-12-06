@@ -1,0 +1,31 @@
+id: aip-q-0033
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer calls the Amazon Bedrock Converse API with tool definitions in toolConfig and sets toolChoice to any across several models. The team plans to route some requests to a model that supports only the auto setting."
+question: "What happens when a request sends an unsupported toolChoice value, and how must the application reply when stopReason is tool_use?"
+options:
+  - { id: a, text: "Bedrock falls back to auto automatically, and the app returns a toolResult block matching only the tool name" }
+  - { id: b, text: "Bedrock ignores toolConfig and stops with end_turn, so no toolResult block is required" }
+  - { id: c, text: "Bedrock executes the tool server-side automatically and returns the output inside metadata" }
+  - { id: d, text: "Bedrock raises a ValidationException, and for valid tool calls the app returns a toolResult block matching toolUseId" }
+answer: [d]
+explanation:
+  correct: "Models that do not support any or tool fail with a ValidationException instead of falling back to auto. When a valid call stops with tool_use, the app executes the tool and sends a user message with a matching toolUseId in toolResult."
+  wrong:
+    a: "Bedrock fails unsupported toolChoice settings rather than falling back, and toolResult must match toolUseId."
+    b: "Sending an unsupported toolChoice fails the request instead of silently dropping toolConfig."
+    c: "Server-side tool execution is available on the Responses API, not as an automatic Converse fallback."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html
+    title: "Client-side tool use"
+    checked: 2026-12-06
+    expect: ["corresponding toolResult block"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

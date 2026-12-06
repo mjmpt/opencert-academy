@@ -1,0 +1,31 @@
+id: aip-q-0047
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer adds outputConfig.textFormat with a JSON Schema containing 15 optional properties to a Converse call. Initial requests fail immediately with HTTP 400 ValidationException, and after reducing the schema, the first request times out at 30 seconds."
+question: "What caused both failures and how should the engineer resolve them?"
+options:
+  - { id: a, text: "Structured outputs forbid enum values and cache grammars for 10 minutes; switch to InvokeModel with regex parsing" }
+  - { id: b, text: "Structured outputs require additionalProperties set to true and maxTokens below 512; lower maxTokens" }
+  - { id: c, text: "Schemas allow at most 12 optional properties with additionalProperties set to false, and initial grammar compilation takes up to 90 seconds so raise the SDK read timeout to at least 120 seconds" }
+  - { id: d, text: "Structured outputs are unsupported on Converse; pass the schema in additionalModelRequestFields with adaptive retries" }
+answer: [c]
+explanation:
+  correct: "Structured outputs enforce additionalProperties set to false and a limit of 12 optional properties across nested objects. First-time grammar compilation can take up to 90 seconds before caching for 24 hours, requiring an SDK read timeout of at least 120 seconds."
+  wrong:
+    a: "Structured outputs support enum and cache grammars for 24 hours, while regex parsing reintroduces schema errors."
+    b: "Every object must set additionalProperties to false, and setting maxTokens too low truncates JSON responses."
+    d: "Converse supports structured outputs via outputConfig.textFormat, and retries do not fix a 30-second read timeout during 90-second compilation."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+    title: "Get validated JSON results from models"
+    checked: 2026-12-06
+    expect: ["12 optional properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

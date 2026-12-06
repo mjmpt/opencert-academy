@@ -1,0 +1,31 @@
+id: aip-q-0075
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A medical-policy retrieval portal stores policies and diagrams in Amazon S3 and needs a single managed Amazon Bedrock Knowledge Bases API call that returns a synthesized answer with citations to both text chunks and visual elements."
+question: "Which Knowledge Bases operation meets this requirement?"
+options:
+  - { id: a, text: "`Retrieve`" }
+  - { id: b, text: "`GenerateQuery`" }
+  - { id: c, text: "`RetrieveAndGenerate`" }
+  - { id: d, text: "`AgenticRetrieveStream`" }
+answer: [c]
+explanation:
+  correct: "`RetrieveAndGenerate` combines retrieval and foundation model generation in a single managed call, returning a natural-language response with citations pointing to the supporting source chunks and visual elements."
+  wrong:
+    a: "`Retrieve` returns raw source chunks or images without calling a foundation model to generate an answer."
+    b: "`GenerateQuery` translates natural-language questions into structured queries for structured data stores."
+    d: "`AgenticRetrieveStream` decomposes queries and streams deduplicated chunks and traces rather than the final generated answer."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+    title: "Retrieving information from data sources using Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-06
+    expect: ["The RetrieveAndGenerate operation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

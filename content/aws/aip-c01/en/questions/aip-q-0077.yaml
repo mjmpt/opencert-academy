@@ -1,0 +1,31 @@
+id: aip-q-0077
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An overnight pipeline submits a batch inference job of 200,000 support tickets containing `toolConfig` function definitions formatted as `Converse` JSONL records, and the job fails with HTTP 400."
+question: "What caused the failure, and how should the team fix the batch job?"
+options:
+  - { id: a, text: "`Converse` batch inference rejects `toolConfig`; reformat the JSONL records using the `InvokeModel` format instead" }
+  - { id: b, text: "Batch inference requires a Provisioned Throughput model ARN when `toolConfig` is present; purchase Model Units and resubmit" }
+  - { id: c, text: "`Converse` batch jobs reject `toolConfig` unless Explicit Prompt Caching checkpoints are added ahead of `tools`" }
+  - { id: d, text: "`Converse` batch jobs support `toolConfig` only when the JSONL input file is split into chunks under 100 KB" }
+answer: [a]
+explanation:
+  correct: "Amazon Bedrock batch inference supports structured outputs in both formats, but `Converse` batch records reject `toolConfig` with HTTP 400. To use tool calling in a batch job, format records using the `InvokeModel` invocation type with model-native payloads."
+  wrong:
+    b: "Batch inference is not supported for provisioned models at all."
+    c: "Prompt caching works only on on-demand endpoints and is unsupported with batch inference."
+    d: "The failure stems from `Converse` batch format rejecting `toolConfig`, not file size."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+    title: "Process multiple prompts with batch inference"
+    checked: 2026-12-06
+    expect: ["InvokeModel or Converse API format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

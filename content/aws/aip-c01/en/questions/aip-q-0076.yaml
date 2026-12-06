@@ -1,0 +1,31 @@
+id: aip-q-0076
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer enables Explicit Prompt Caching in `Converse` with a 4,000-token system prompt and a tool catalog, using a supported Claude model with a 1-hour cache checkpoint (`\"ttl\": \"1h\"`) and a 5-minute checkpoint on conversation history."
+question: "Which implementation detail prevents cache misses or `ValidationException` errors?"
+options:
+  - { id: a, text: "Place the 5-minute checkpoint inside `messages` before the 1-hour checkpoint inside `system`" }
+  - { id: b, text: "Update `tools` dynamically on each turn because `system` and `messages` caches remain valid independently" }
+  - { id: c, text: "Read `usage[\"inputTokens\"]` alone as total input consumption because it sums cached and uncached tokens" }
+  - { id: d, text: "Keep static `tools` first, followed by `system` with the `\"1h\"` checkpoint, and place the shorter-TTL checkpoint last in `messages`" }
+answer: [d]
+explanation:
+  correct: "Explicit Prompt Caching evaluates prefixes in the order `tools`, `system`, and `messages`, and requires longer-TTL entries to precede shorter-TTL entries. Keeping stable `tools` and `system` ahead of dynamic `messages` preserves cache hits."
+  wrong:
+    a: "Longer-TTL checkpoints must always precede shorter-TTL checkpoints, and `system` evaluates before `messages`."
+    b: "Checkpoints evaluate in the order `tools`, then `system`, then `messages`; changing `tools` invalidates downstream caches."
+    c: "In `Converse`, `inputTokens` reports only non-cached tokens; total input equals `inputTokens + cacheReadInputTokens + cacheWriteInputTokens`."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+    title: "Prompt caching for faster model inference"
+    checked: 2026-12-06
+    expect: ["Explicit Prompt Caching"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

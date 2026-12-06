@@ -1,0 +1,30 @@
+id: aip-q-0074
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Product compliance drafts an internal policy explaining what Amazon Bedrock text and speech watermarks can and cannot prove during misinformation audits."
+question: "Select the TWO statements about Amazon Bedrock watermarking that are accurate."
+options:
+  - { id: a, text: "Amazon Nova 2 Sonic embeds an inaudible watermark in both generated speech audio and the returned text transcript" }
+  - { id: b, text: "Watermark detection is probabilistic and can be weakened or stripped by editing, paraphrasing, translating, or short output length" }
+  - { id: c, text: "A missing watermark does not prove human authorship, and a detected watermark does not prove factual accuracy or who generated the text" }
+  - { id: d, text: "On Anthropic Claude 4.5 and 4.6 models, customizing `temperature`, `top_p`, and `top_k` strengthens the embedded watermark signal" }
+answer: [b, c]
+explanation:
+  correct: "Amazon Bedrock watermarks are imperceptible statistical or audio signals rather than visible labels. Detection is probabilistic and vulnerable to editing or short text, so neither the presence nor absence of a watermark proves authorship or factual correctness."
+  wrong:
+    a: "Nova 2 Sonic and 2.5 Sonic embed a watermark in generated speech by default, but returned text transcripts are not watermarked."
+    d: "Setting `temperature`, `top_p`, or `top_k` to non-default values prevents reliable watermarking on Claude 4.5 and 4.6 models."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html
+    title: "Watermarking in Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["statistical pattern"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

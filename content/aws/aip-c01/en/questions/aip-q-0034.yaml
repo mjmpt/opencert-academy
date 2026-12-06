@@ -1,0 +1,31 @@
+id: aip-q-0034
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team is migrating an internal assistant to Amazon Bedrock AgentCore. The current prototype stuffs dozens of OpenAPI specs into its system prompt and embeds downstream OAuth tokens inside application prompts, increasing token latency and security risk."
+question: "Which AgentCore Gateway capabilities convert APIs to MCP tools, reduce prompt bloat, and keep downstream tokens out of prompts?"
+options:
+  - { id: a, text: "MCP target conversion with Semantic Tool Selection and Secure Credential Exchange" }
+  - { id: b, text: "AgentCore Harness isolated microVMs with ConverseStream and toolChoice set to tool" }
+  - { id: c, text: "Hierarchical multi-agent collaboration with a supervisor agent and idleSessionTimeout" }
+  - { id: d, text: "Bedrock Agents Classic builtin User input ActionGroup tested against TSTALIASID" }
+answer: [a]
+explanation:
+  correct: "AgentCore Gateway converts OpenAPI, Smithy, and Lambda targets into MCP tools, uses Semantic Tool Selection to inject only task-relevant tools, and applies Secure Credential Exchange so downstream credentials never sit in prompts."
+  wrong:
+    b: "Harness runs isolated agent loops in microVMs, rather than indexing large tool catalogs or managing downstream OAuth token exchange."
+    c: "Multi-agent collaboration splits domain instructions across agents instead of filtering tools semantically or injecting OAuth credentials."
+    d: "Agents Classic is closed to new sign-ups and User input elicits missing parameters rather than handling OAuth credentials."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+    title: "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models"
+    checked: 2026-12-06
+    expect: ["Semantic Tool Selection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

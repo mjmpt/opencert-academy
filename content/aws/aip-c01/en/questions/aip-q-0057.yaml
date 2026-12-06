@@ -1,0 +1,31 @@
+id: aip-q-0057
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer calls `InvokeModel` with a guardrail that enables `PROMPT_ATTACK`, yet adversarial instructions in user prompts pass unfiltered while system instructions trigger false positives."
+question: "What must the developer change so `InvokeModel` evaluates untrusted user text for prompt attacks without flagging the system prompt?"
+options:
+  - { id: a, text: "Wrap only the untrusted user text inside `<amazon-bedrock-guardrails-guardContent_xyz>` tags matching the request `tagSuffix`" }
+  - { id: b, text: "Move the system prompt into a `toolSpec` block because content filters skip tool specifications" }
+  - { id: c, text: "Set `outputStrength` to `HIGH` on `PROMPT_ATTACK` so Bedrock inspects the prompt after model generation" }
+  - { id: d, text: "Switch `tierConfig` from `STANDARD` to `CLASSIC` so prompt leakage detection inspects raw prompt strings" }
+answer: [a]
+explanation:
+  correct: "On `InvokeModel` and `InvokeModelWithResponseStream`, the `PROMPT_ATTACK` filter does not evaluate prompt attacks unless untrusted user text is wrapped in `<amazon-bedrock-guardrails-guardContent_xyz>` tags. Isolating user text also prevents system instructions from triggering false positives."
+  wrong:
+    b: "`InvokeModel` uses XML input tags with `tagSuffix`, and failing to tag user input disables prompt attack filtering."
+    c: "Prompt attacks target inputs, and without input tags on `InvokeModel` the prompt attack filter does not run at all."
+    d: "`CLASSIC` tier lacks Prompt Leakage detection, and omitting input tags still prevents prompt attack filtering on `InvokeModel`."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html
+    title: "Detect prompt attacks with Amazon Bedrock Guardrails"
+    checked: 2026-12-06
+    expect: ["input tags"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

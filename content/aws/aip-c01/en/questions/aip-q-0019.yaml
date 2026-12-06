@@ -1,0 +1,30 @@
+id: aip-q-0019
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A real estate portal uses RECORD_BASED_STRUCTURE_METADATA in a CSV metadata file for property listings and also attaches a POST_CHUNKING custom transformation AWS Lambda function for PDF neighborhood guides. During testing, numeric filters on CSV columns fail and Lambda metadata changes clash with file-level metadata."
+question: "Select the TWO documented Knowledge Base behaviors that explain these issues."
+options:
+  - { id: a, text: "CSV metadata columns extracted with RECORD_BASED_STRUCTURE_METADATA are stored as STRING values, and placing the same column in both fieldsToInclude and fieldsToExclude causes a validation exception" }
+  - { id: b, text: "RECORD_BASED_STRUCTURE_METADATA automatically stores integer columns as NUMBER and lets you embed multiple contentFields columns per CSV" }
+  - { id: c, text: "File-level fileMetadata in sidecar files takes precedence over and overwrites colliding keys produced by a POST_CHUNKING Lambda function" }
+  - { id: d, text: "Inside a POST_CHUNKING custom transformation Lambda function, chunk-level contentMetadata takes precedence over and overwrites colliding keys in file-level fileMetadata" }
+answer: [a, d]
+explanation:
+  correct: "CSV column metadata under RECORD_BASED_STRUCTURE_METADATA is always stored as STRING (and fieldsToInclude/fieldsToExclude cannot overlap), while chunk-level contentMetadata from a POST_CHUNKING Lambda overrides fileMetadata."
+  wrong:
+    b: "Bedrock supports only one content column per CSV and stores all extracted CSV column metadata as STRING values."
+    c: "When keys collide during a custom transformation, chunk-level metadata overwrites file-level metadata rather than the reverse."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
+    title: "Include metadata in a data source to improve knowledge base query"
+    checked: 2026-12-06
+    expect: ["RECORD_BASED_STRUCTURE_METADATA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

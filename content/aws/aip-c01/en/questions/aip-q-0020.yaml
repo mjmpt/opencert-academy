@@ -1,0 +1,31 @@
+id: aip-q-0020
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A media team wants to attach 500 KB UTF-8 AI classification summaries to existing Amazon S3 objects without copying or re-uploading the objects, and update only a few changed documents in an Amazon Bedrock Knowledge Base without triggering a full data source sync."
+question: "Which combination of S3 and Knowledge Base features meets these requirements?"
+options:
+  - { id: a, text: "Store the 500 KB summaries in x-amz-meta- user-defined metadata headers and run a full data source sync after each upload" }
+  - { id: b, text: "Store the 500 KB summaries in S3 object tags and update the vector index automatically whenever S3 objects change" }
+  - { id: c, text: "Save the summaries in S3 Metadata Iceberg tables and use Athena queries to overwrite vectors in OpenSearch" }
+  - { id: d, text: "Attach the 500 KB payloads using Amazon S3 annotations and update individual documents in the Knowledge Base using direct ingestion or deletion" }
+answer: [d]
+explanation:
+  correct: "Amazon S3 annotations store up to 1 MB of mutable UTF-8 text per object without copying the object, and Bedrock Knowledge Bases direct ingestion updates or deletes individual files without a full sync."
+  wrong:
+    a: "User-defined metadata is limited to 2 KB and cannot be modified after upload without copying the object."
+    b: "S3 supports up to 10 short object tags, and modifying S3 objects does not update Bedrock vector stores without syncing or direct ingestion."
+    c: "S3 Metadata tables are read-only inventory tables for analytics queries and do not accept arbitrary 500 KB mutable payloads or update Bedrock vectors."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html
+    title: "Working with object metadata"
+    checked: 2026-12-06
+    expect: ["user-defined metadata"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

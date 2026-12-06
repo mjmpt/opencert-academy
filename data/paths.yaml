@@ -70,7 +70,7 @@ certs:
   - { id: aws-mla, short: "ML Engineer", vendor: AWS, name: "Machine Learning Engineer Associate", level: 2, domains: [ai], next: [aws-genai], url: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/" }
   - { id: aws-sap, short: "Solutions Architect Pro", vendor: AWS, name: "Solutions Architect Professional", level: 3, domains: [cloud], url: "https://aws.amazon.com/certification/certified-solutions-architect-professional/" }
   - { id: aws-dop, short: "DevOps Engineer Pro", vendor: AWS, name: "DevOps Engineer Professional", level: 3, domains: [cloud], url: "https://aws.amazon.com/certification/certified-devops-engineer-professional/" }
-  - { id: aws-genai, short: "GenAI Developer Pro", vendor: AWS, name: "Generative AI Developer Professional", level: 3, domains: [ai], url: "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/" }
+  - { id: aws-genai, short: "GenAI Developer Pro", vendor: AWS, code: AIP-C01, name: "Generative AI Developer Professional", level: 3, domains: [ai], exam: aip-c01, url: "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/" }
   - { id: aws-scs, short: "Security Specialty", vendor: AWS, name: "Security Specialty", level: 3, domains: [security, cloud], url: "https://aws.amazon.com/certification/certified-security-specialty/" }
   - { id: aws-ans, short: "Advanced Networking", vendor: AWS, name: "Advanced Networking Specialty", level: 3, domains: [networking, cloud], url: "https://aws.amazon.com/certification/certified-advanced-networking-specialty/" }
 

@@ -1,0 +1,31 @@
+id: aip-q-0029
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A travel team built an Amazon Bedrock Flow that chains a prompt node, a knowledge base node, and an AWS Lambda email node. They need safe version rollouts and instant rollbacks without changing client application code."
+question: "How should the team deploy and update this flow?"
+options:
+  - { id: a, text: "Point client applications directly at the working draft of the flow and test edits live" }
+  - { id: b, text: "Publish an immutable version of the flow, point an alias to that version for InvokeFlow, and update the routing configuration of the alias to upgrade or roll back" }
+  - { id: c, text: "Recreate a brand-new flow with a new identifier for every prompt edit and redeploy client code with the updated flow ID" }
+  - { id: d, text: "Replace the flow with a Step Functions CreateModelCustomizationJob.sync state machine before every prompt rollout" }
+answer: [b]
+explanation:
+  correct: "Publishing immutable flow versions and pointing clients at an alias lets you upgrade or roll back by changing only the routing configuration of the alias."
+  wrong:
+    a: "Production applications should invoke a stable alias rather than a mutable working draft."
+    c: "Recreating flows and redeploying client code adds unnecessary churn when alias routing handles upgrades without client changes."
+    d: "CreateModelCustomizationJob.sync runs model fine-tuning jobs rather than managing prompt flow versions and aliases."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+    title: "Build an end-to-end generative AI workflow with Amazon Bedrock Flows"
+    checked: 2026-12-06
+    expect: ["routing configuration of the alias"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

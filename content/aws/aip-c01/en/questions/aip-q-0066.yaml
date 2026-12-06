@@ -1,0 +1,31 @@
+id: aip-q-0066
+exam: aip-c01
+exam_version: "exam guide AIP-C01 (no version number or date shown on the guide pages read)"
+objective_ids: [aip-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "External auditors ask an engineering team for third-party SOC and ISO compliance audit reports covering Amazon Bedrock before approving a regulated healthcare portal."
+question: "Where can the team obtain third-party compliance audit reports for Amazon Bedrock?"
+options:
+  - { id: a, text: "Run `GetModelInvocationLoggingConfiguration` and export the compliance summary from CloudWatch Logs Insights" }
+  - { id: b, text: "Generate a PDF export from Amazon SageMaker Model Cards inside the Bedrock console" }
+  - { id: c, text: "Enable AWS CloudTrail advanced event selectors for `AWS::Bedrock::Guardrail` data events" }
+  - { id: d, text: "Download the third-party audit reports from AWS Artifact and verify coverage in AWS Services in Scope by Compliance Program" }
+answer: [d]
+explanation:
+  correct: "AWS Artifact provides on-demand access to third-party compliance reports (such as SOC and ISO) for AWS services, paired with AWS Services in Scope by Compliance Program to confirm Amazon Bedrock coverage."
+  wrong:
+    a: "Invocation logging captures prompt and response payloads rather than AWS third-party compliance attestations."
+    b: "SageMaker Model Cards document custom model intended uses and risk ratings, not AWS service audit reports."
+    c: "CloudTrail records customer API activity rather than third-party SOC or ISO audit reports for Bedrock."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html
+    title: "Compliance validation for Amazon Bedrock"
+    checked: 2026-12-06
+    expect: ["AWS Artifact"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
