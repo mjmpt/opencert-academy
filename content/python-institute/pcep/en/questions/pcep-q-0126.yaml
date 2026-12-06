@@ -1,0 +1,31 @@
+id: pcep-q-0126
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs \"5\" + 3."
+question: "Which exception is raised, and why?"
+options:
+  - { id: a, text: "ValueError, because 5 is not a valid number" }
+  - { id: b, text: "TypeError, because text and a number cannot be added" }
+  - { id: c, text: "ZeroDivisionError" }
+  - { id: d, text: "NameError, because 3 is not defined" }
+answer: [b]
+explanation:
+  correct: "The operation is applied to the wrong combination of types, which is a TypeError."
+  wrong:
+    a: "Text and numbers cannot be combined at all."
+    c: "No division occurs."
+    d: "3 is a literal."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["TypeError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

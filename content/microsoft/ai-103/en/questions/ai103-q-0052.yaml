@@ -1,0 +1,31 @@
+id: ai103-q-0052
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants tone control and reference translations for marketing copy."
+question: "What does Translator 2026-06-06 require for LLM-based translation?"
+options:
+  - { id: a, text: "A Microsoft Foundry resource" }
+  - { id: b, text: "A private virtual network only" }
+  - { id: c, text: "A custom speech model" }
+  - { id: d, text: "Nothing, NMT supports tone controls" }
+answer: [a]
+explanation:
+  correct: "LLM translation needs a Foundry resource. It supports tone and gender controls and up to five reference translations."
+  wrong:
+    b: "A network is not the requirement."
+    c: "Speech models are unrelated."
+    d: "Tone and gender controls apply to LLM-based translation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/overview
+    title: "Text translation overview"
+    checked: 2026-12-06
+    expect: ["Model choice (NMT or LLM)", "Tone and gender controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0122
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs int(\"abc\")."
+question: "Which exception is raised?"
+options:
+  - { id: a, text: "ValueError" }
+  - { id: b, text: "TypeError" }
+  - { id: c, text: "NameError" }
+  - { id: d, text: "IndexError" }
+answer: [a]
+explanation:
+  correct: "The type is right but the content cannot be a number, so Python raises ValueError."
+  wrong:
+    b: "The argument is a string, which int accepts as a kind."
+    c: "All names exist."
+    d: "No sequence index is used."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["ValueError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

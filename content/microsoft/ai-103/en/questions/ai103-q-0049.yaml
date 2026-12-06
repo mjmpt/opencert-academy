@@ -1,0 +1,31 @@
+id: ai103-q-0049
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit team needs a summary that cannot add facts that are not in the source text."
+question: "Which style fits?"
+options:
+  - { id: a, text: "Abstractive summarization" }
+  - { id: b, text: "Image captioning" }
+  - { id: c, text: "Extractive summarization" }
+  - { id: d, text: "Free-form chat" }
+answer: [c]
+explanation:
+  correct: "Extractive summarization selects high-scoring sentences from the source, so it does not invent new sentences."
+  wrong:
+    a: "It writes new sentences and can add errors."
+    b: "This is not text summarization."
+    d: "It can add facts."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview
+    title: "Summarization overview"
+    checked: 2026-12-06
+    expect: ["Extractive summarization", "Abstractive summarization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

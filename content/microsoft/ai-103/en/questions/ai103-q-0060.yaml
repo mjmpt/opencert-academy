@@ -1,0 +1,30 @@
+id: ai103-q-0060
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team enables the semantic ranker on a hybrid query."
+question: "Select the TWO capabilities the semantic ranker provides."
+options:
+  - { id: a, text: "Creating embeddings for each document" }
+  - { id: b, text: "L2 reranking of the results" }
+  - { id: c, text: "Semantic captions and highlights" }
+  - { id: d, text: "Replacing the index with a database" }
+answer: [b, c]
+explanation:
+  correct: "Semantic ranker reranks results with language models and returns captions and answers. It is a premium feature billed by usage."
+  wrong:
+    a: "Embedding is done by an embedding model or skill."
+    d: "It does not replace the index."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
+    title: "Semantic ranker overview"
+    checked: 2026-12-06
+    expect: ["L2 ranking", "premium feature"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

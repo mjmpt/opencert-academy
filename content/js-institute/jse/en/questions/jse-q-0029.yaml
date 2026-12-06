@@ -1,0 +1,31 @@
+id: jse-q-0029
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas stores the result of an alert in a variable to test what it gives back."
+question: "What does `alert(\"Booking saved\")` return?"
+options:
+  - { id: a, text: "true" }
+  - { id: b, text: "The message text" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "null" }
+answer: [c]
+explanation:
+  correct: "The alert dialog shows a message with an OK button and returns undefined, because the user can only close it."
+  wrong:
+    a: "That belongs to confirm, which has an OK button."
+    b: "The message is shown, not returned."
+    d: "That is what prompt returns on Cancel, not what alert returns."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/alert
+    title: "Window: alert() method (MDN)"
+    checked: 2026-12-06
+    expect: ["alert"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

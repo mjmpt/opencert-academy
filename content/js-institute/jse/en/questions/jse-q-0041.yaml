@@ -1,0 +1,31 @@
+id: jse-q-0041
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The seating chart code prints one line for each row of the hall."
+question: "Code runs `for (let row = 1; row <= 2; row++) { let line = \"\"; for (let col = 1; col <= 3; col++) { line += row * col + \" \"; } console.log(line.trim()); }`. What is printed?"
+options:
+  - { id: a, text: "`1 2 3` and then `2 4 6`" }
+  - { id: b, text: "`1 2 3` only" }
+  - { id: c, text: "`2 4 6` only" }
+  - { id: d, text: "`1 2 3 2 4 6` on one line" }
+answer: [a]
+explanation:
+  correct: "The inner loop runs its full cycle for each pass of the outer loop, and the outer loop prints one line per pass, so the two lines are `1 2 3` and `2 4 6`."
+  wrong:
+    b: "The outer loop has two passes, so the line is printed twice."
+    c: "The outer loop starts at 1, so the first line is `1 2 3`."
+    d: "The `console.log` sits inside the outer loop, so it runs once per row."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+    title: "Loops and iteration (MDN)"
+    checked: 2026-12-06
+    expect: ["for statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

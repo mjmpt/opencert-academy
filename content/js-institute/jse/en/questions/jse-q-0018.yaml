@@ -1,0 +1,31 @@
+id: jse-q-0018
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team wiki says every call of parseInt must pass the second argument."
+question: "The second argument of parseInt, which sets the number base, is called the ____."
+options:
+  - { id: a, text: "format" }
+  - { id: b, text: "offset" }
+  - { id: c, text: "radix" }
+  - { id: d, text: "index" }
+answer: [c]
+explanation:
+  correct: "The second argument of parseInt is the radix, the number base. MDN advises passing it every time, usually 10, so the intention is clear."
+  wrong:
+    a: "parseInt has no argument with that name."
+    b: "An offset is not what the second argument sets; it sets the base."
+    d: "An index points at a position in text, not at a number base."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt
+    title: "parseInt() (MDN)"
+    checked: 2026-12-06
+    expect: ["radix"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

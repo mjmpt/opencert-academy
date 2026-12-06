@@ -1,0 +1,31 @@
+id: ai103-q-0004
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs to read fields from thousands of invoices every day. The layout is common and the fields are fixed."
+question: "What should you choose first?"
+options:
+  - { id: a, text: "Train a new foundation model" }
+  - { id: b, text: "Build a multi-agent workflow" }
+  - { id: c, text: "Fine-tune a chat model on invoice text" }
+  - { id: d, text: "A prebuilt Foundry Tool for documents" }
+answer: [d]
+explanation:
+  correct: "When the task is common and fixed, a prebuilt Foundry Tool is simpler, cheaper and more predictable than a general model."
+  wrong:
+    a: "This is slow and costly for a common, fixed task."
+    b: "Orchestration adds complexity the task does not need."
+    c: "Fine-tuning is not the first choice when a prebuilt tool exists."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/concepts/capabilities
+    title: "Microsoft Foundry product and capability map"
+    checked: 2026-12-06
+    expect: ["Foundry Models", "Evaluations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

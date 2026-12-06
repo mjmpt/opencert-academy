@@ -1,0 +1,31 @@
+id: pcep-q-0083
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A dictionary is d = {\"a\": 1, \"b\": 2}."
+question: "What does print(d.get(\"z\", 0)) display?"
+options:
+  - { id: a, text: "None" }
+  - { id: b, text: "A KeyError" }
+  - { id: c, text: "z" }
+  - { id: d, text: "0" }
+answer: [d]
+explanation:
+  correct: "get returns the second argument when the key is missing."
+  wrong:
+    a: "A default value was given."
+    b: "get never raises KeyError."
+    c: "get returns a value."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Dictionaries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

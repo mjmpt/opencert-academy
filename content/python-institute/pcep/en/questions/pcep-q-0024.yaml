@@ -1,0 +1,31 @@
+id: pcep-q-0024
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The remainder operator is used in a test."
+question: "print(7 % 3 == 1) displays ____."
+options:
+  - { id: a, text: "True" }
+  - { id: b, text: "False" }
+  - { id: c, text: "1" }
+  - { id: d, text: "None" }
+answer: [a]
+explanation:
+  correct: "7 % 3 is 1, and 1 == 1 is True."
+  wrong:
+    b: "7 % 3 is 1."
+    c: "A comparison gives a Boolean."
+    d: "A comparison never gives None."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Comparisons"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

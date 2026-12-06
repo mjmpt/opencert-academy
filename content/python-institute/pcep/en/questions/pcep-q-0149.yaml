@@ -1,0 +1,31 @@
+id: pcep-q-0149
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tester runs random.seed(7), makes five rolls, then runs random.seed(7) again and makes five more rolls."
+question: "How do the two sets of rolls compare?"
+options:
+  - { id: a, text: "They are identical" }
+  - { id: b, text: "They differ every time" }
+  - { id: c, text: "They are identical only on Mondays" }
+  - { id: d, text: "The second set is the reverse of the first" }
+answer: [a]
+explanation:
+  correct: "The same seed gives the same sequence, which makes tests repeatable."
+  wrong:
+    b: "The same seed restarts the sequence."
+    c: "The seed has no date."
+    d: "The same sequence repeats in order."
+sources:
+  - url: https://docs.python.org/3/library/random.html
+    title: "random module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["seed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

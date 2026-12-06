@@ -1,0 +1,31 @@
+id: ai103-q-0012
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A support portal calls published agents on behalf of employees. The calling identity must be able to use agents but not create or change them."
+question: "Which role is intended for this?"
+options:
+  - { id: a, text: "Foundry Project Manager" }
+  - { id: b, text: "Foundry Account Owner" }
+  - { id: c, text: "Foundry Agent Consumer" }
+  - { id: d, text: "Foundry Owner" }
+answer: [c]
+explanation:
+  correct: "Foundry Agent Consumer lets an identity call agents without building or administering them."
+  wrong:
+    a: "This role can manage projects and connections, which is more than calling agents."
+    b: "This role administers the account."
+    d: "This role grants broad control."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry
+    title: "Role-based access control for Microsoft Foundry"
+    checked: 2026-12-06
+    expect: ["Foundry Agent Consumer", "Foundry Project Manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

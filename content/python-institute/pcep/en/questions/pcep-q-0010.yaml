@@ -1,0 +1,31 @@
+id: pcep-q-0010
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer checks the expression 0.1 + 0.2 == 0.3 and gets an unexpected result."
+question: "What does it evaluate to, and why?"
+options:
+  - { id: a, text: "True, because the decimal sum is exact" }
+  - { id: b, text: "False, because floats are stored in binary and the sum is slightly different from 0.3" }
+  - { id: c, text: "A TypeError, because floats cannot be compared" }
+  - { id: d, text: "True on some systems and False on others" }
+answer: [b]
+explanation:
+  correct: "Many decimal fractions have no exact binary form, so 0.1 + 0.2 is 0.30000000000000004."
+  wrong:
+    a: "Binary floats cannot store 0.1 exactly."
+    c: "Floats can be compared."
+    d: "The result is the same on every system that uses IEEE floats."
+sources:
+  - url: https://docs.python.org/3/tutorial/floatingpoint.html
+    title: "Floating-Point Arithmetic (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["binary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

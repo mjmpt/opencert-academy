@@ -21,6 +21,7 @@ var AllowedSourceDomains = []string{
 	"learn.microsoft.com", "azure.microsoft.com", "microsoft.com",
 	"aws.amazon.com", "docs.aws.amazon.com",
 	"cloud.google.com", "services.google.com", "support.google.com",
+	"safety.google", "ai.google", "gemma.ai",
 	"cisco.com",
 	"juniper.net",
 	"hpe.com", "arubanetworks.com",
@@ -42,6 +43,16 @@ var AllowedSourceDomains = []string{
 	// and cloud security frameworks for ISC2 CCSP.
 	"support.apple.com", "ubuntu.com", "kernel.org", "android.com", "usb.org", "bluetooth.com",
 	"cloudsecurityalliance.org", "iso.org",
+	// Developer track: language references and the certifying bodies (Python
+	// Institute / OpenEDG, JS Institute, C++ Institute, Oracle), standards
+	// (ECMAScript, ISO C++ working papers) and freeCodeCamp for Foundational C#.
+	"python.org", "pythoninstitute.org", "openedg.org", "jsinstitute.org", "cppinstitute.org",
+	"developer.mozilla.org", "tc39.es", "ecma-international.org", "nodejs.org",
+	"oracle.com", "dev.java", "openjdk.org", "isocpp.org", "open-std.org", "freecodecamp.org",
+	// AI providers' own docs (NVIDIA, Databricks, Juniper Mist).
+	"nvidia.com", "databricks.com", "mist.com",
+	// Linux+ and PenTest+ tool documentation.
+	"gnu.org", "freedesktop.org", "systemd.io", "nmap.org", "kali.org", "metasploit.com",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course
@@ -59,7 +70,7 @@ var ContentLanguages = map[string]bool{
 var LangOrder = []string{"en", "zh-hans", "zh-hant", "hi", "es", "ar", "fr", "bn", "pt-br", "ru", "ur", "ja", "ko", "de", "id", "it"}
 
 var validStatus = map[string]bool{"draft": true, "in-review": true, "published": true, "needs-recheck": true, "retired": true}
-var validTypes = map[string]bool{"single": true, "multi": true}
+var validTypes = map[string]bool{"single": true, "multi": true, "fill": true}
 
 // Problem is one rule broken by one file.
 type Problem struct {
@@ -162,7 +173,7 @@ func (lib *Library) Check() []Problem {
 	for _, q := range lib.Questions {
 		common(q.Path, "question", q.ID, q.Exam, q.ExamVersion, q.Lang, q.Status, q.Origin, q.ObjectiveIDs, q.Sources, q.Review)
 		if !validTypes[q.Type] {
-			add(q.Path, "type %q is not supported yet (single, multi)", q.Type)
+			add(q.Path, "type %q is not supported yet (single, multi, fill)", q.Type)
 		}
 		if q.Question == "" {
 			add(q.Path, "missing question text")
@@ -188,6 +199,32 @@ func (lib *Library) Check() []Problem {
 		}
 		if q.Type == "multi" && len(q.Answer) < 2 {
 			add(q.Path, "multi-answer item needs two or more answers")
+		}
+		if q.Fill() {
+			// The typed answer is matched against option texts, so two options
+			// must never read the same once normalized, and an accepted
+			// spelling must not be the text of a wrong option.
+			if len(q.Answer) != 1 {
+				add(q.Path, "fill item has %d answers (needs one)", len(q.Answer))
+			}
+			seen := map[string]string{}
+			for _, o := range q.Options {
+				n := q.FillNorm(o.Text)
+				if prev, dup := seen[n]; dup {
+					add(q.Path, "fill options %q and %q read the same", prev, o.ID)
+				}
+				seen[n] = o.ID
+				if len([]rune(n)) > 80 {
+					add(q.Path, "fill option %q is longer than 80 characters", o.ID)
+				}
+			}
+			for _, a := range q.Accept {
+				if id, ok := seen[q.FillNorm(a)]; ok && len(q.Answer) == 1 && id != q.Answer[0] {
+					add(q.Path, "accepted spelling %q is the text of wrong option %q", a, id)
+				}
+			}
+		} else if len(q.Accept) > 0 {
+			add(q.Path, "accept is only used by fill items")
 		}
 		correct := map[string]bool{}
 		for _, a := range q.Answer {
@@ -218,6 +255,19 @@ func (lib *Library) Check() []Problem {
 		}
 		if !sameIDs(optionIDs(q.Options), optionIDs(base.Options)) || !sameIDs(q.Answer, base.Answer) {
 			add(q.Path, "translation options or answer differ from %s", base.Path)
+		}
+		// Fill answers are code, commands or names: the typed text is scored
+		// against the English item, so a translation keeps every option text.
+		if base.Fill() {
+			bt := map[string]string{}
+			for _, o := range base.Options {
+				bt[o.ID] = o.Text
+			}
+			for _, o := range q.Options {
+				if t, ok := bt[o.ID]; ok && t != o.Text {
+					add(q.Path, "fill option %q must keep the English text %q", o.ID, t)
+				}
+			}
 		}
 	}
 	for _, l := range lib.Lessons {

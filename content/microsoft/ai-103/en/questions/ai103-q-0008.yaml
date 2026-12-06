@@ -1,0 +1,31 @@
+id: ai103-q-0008
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A GitHub Actions workflow deploys a hosted agent to Azure. The team does not want to store a long-lived secret in the repository."
+question: "Which sign-in method should the workflow use?"
+options:
+  - { id: a, text: "A shared account password" }
+  - { id: b, text: "OpenID Connect" }
+  - { id: c, text: "A storage account key" }
+  - { id: d, text: "An API key committed to the repository" }
+answer: [b]
+explanation:
+  correct: "The CI/CD template uses OpenID Connect so the workflow can sign in to Azure without a stored secret."
+  wrong:
+    a: "A shared password is a secret and is not recommended."
+    c: "A key is a long-lived secret."
+    d: "Committing a key to a repository exposes it."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/set-up-cicd-hosted-agent
+    title: "Hosted agent CI/CD templates"
+    checked: 2026-12-06
+    expect: ["GitHub Actions", "OpenID Connect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

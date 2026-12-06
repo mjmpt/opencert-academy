@@ -1,0 +1,31 @@
+id: pcep-q-0114
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function is def f(**kw): print(kw). It is called as f(a=1, b=2)."
+question: "The call displays ____."
+options:
+  - { id: a, text: "(1, 2)" }
+  - { id: b, text: "['a', 'b']" }
+  - { id: c, text: "{'a': 1, 'b': 2}" }
+  - { id: d, text: "a=1, b=2" }
+answer: [c]
+explanation:
+  correct: "**kwargs collects extra keyword arguments into a dictionary."
+  wrong:
+    a: "That would be *args."
+    b: "kw is a dictionary."
+    d: "Python prints the dictionary form."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Arbitrary Argument Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

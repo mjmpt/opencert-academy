@@ -1,0 +1,31 @@
+id: pcep-q-0145
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script computes math.floor(-2.5)."
+question: "What is the result?"
+options:
+  - { id: a, text: "-2" }
+  - { id: b, text: "-2.5" }
+  - { id: c, text: "-3" }
+  - { id: d, text: "2" }
+answer: [c]
+explanation:
+  correct: "floor returns the largest integer that is not above the value."
+  wrong:
+    a: "floor rounds toward minus infinity."
+    b: "floor returns an integer."
+    d: "The sign is kept."
+sources:
+  - url: https://docs.python.org/3/library/math.html
+    title: "math module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["floor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

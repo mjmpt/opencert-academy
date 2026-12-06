@@ -1,0 +1,31 @@
+id: pcep-q-0092
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs print(\"  hi  \".strip())."
+question: "What is displayed?"
+options:
+  - { id: a, text: "hi with two spaces on each side" }
+  - { id: b, text: "hi" }
+  - { id: c, text: "h i" }
+  - { id: d, text: "An empty line" }
+answer: [b]
+explanation:
+  correct: "strip removes white space from both ends of the string."
+  wrong:
+    a: "strip removes the outer spaces."
+    c: "strip does not touch letters."
+    d: "The letters stay."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["str.strip"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai103-q-0021
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team stores an API key in application settings and wants to remove it."
+question: "Which credential approach replaces keys in the Foundry SDK samples?"
+options:
+  - { id: a, text: "A shared password" }
+  - { id: b, text: "A hard-coded token" }
+  - { id: c, text: "DefaultAzureCredential with Microsoft Entra ID" }
+  - { id: d, text: "An anonymous connection" }
+answer: [c]
+explanation:
+  correct: "The SDK samples use DefaultAzureCredential, which signs in with Microsoft Entra ID or a managed identity."
+  wrong:
+    a: "A password is a secret like a key."
+    b: "A hard-coded token is a secret in code."
+    d: "Foundry does not allow anonymous calls."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview
+    title: "Microsoft Foundry SDKs and endpoints"
+    checked: 2026-12-06
+    expect: ["project endpoint", "DefaultAzureCredential"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

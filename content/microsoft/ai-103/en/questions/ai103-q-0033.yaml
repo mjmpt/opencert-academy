@@ -1,0 +1,31 @@
+id: ai103-q-0033
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reasoning model is used for simple lookups and costs too much because it thinks at length."
+question: "Lower the parameter ____ to reduce how much the model thinks."
+options:
+  - { id: a, text: "temperature" }
+  - { id: b, text: "top_p" }
+  - { id: c, text: "reasoning_effort" }
+  - { id: d, text: "max_tokens" }
+answer: [c]
+explanation:
+  correct: "reasoning_effort controls how much a reasoning model thinks. Lower values reduce reasoning tokens, cost and latency."
+  wrong:
+    a: "temperature changes randomness, not how long a reasoning model thinks."
+    b: "top_p changes token sampling, not the amount of reasoning."
+    d: "max_tokens caps output length. It does not tell the model to reason less."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+    title: "Reasoning models"
+    checked: 2026-12-06
+    expect: ["reasoning_effort"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

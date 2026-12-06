@@ -1,0 +1,31 @@
+id: pcep-q-0117
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script sets level = \"global\". A function runs level = \"local\" and prints level. After the call, the script prints level."
+question: "What is displayed overall?"
+options:
+  - { id: a, text: "local, then local" }
+  - { id: b, text: "global, then global" }
+  - { id: c, text: "global, then local" }
+  - { id: d, text: "local, then global" }
+answer: [d]
+explanation:
+  correct: "The assignment in the function creates a local variable that shadows the global one."
+  wrong:
+    a: "The global variable is not changed."
+    b: "The function prints its own variable."
+    c: "The order is reversed."
+sources:
+  - url: https://docs.python.org/3/reference/executionmodel.html
+    title: "Execution model (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Naming and binding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

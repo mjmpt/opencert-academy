@@ -1,0 +1,31 @@
+id: jse-q-0030
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The staff tool crashed when a user cancelled the name dialog."
+question: "The prompt dialog returns ____ when the user presses Cancel or closes it."
+options:
+  - { id: a, text: "undefined" }
+  - { id: b, text: "null" }
+  - { id: c, text: "false" }
+  - { id: d, text: "0" }
+answer: [b]
+explanation:
+  correct: "prompt returns the typed string for OK, an empty string for OK with nothing typed, and null for Cancel or closing the dialog."
+  wrong:
+    a: "That is what alert returns; prompt gives null on Cancel."
+    c: "That is what confirm returns for Cancel; prompt does not return a boolean."
+    d: "No dialog returns a number for Cancel."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt
+    title: "Window: prompt() method (MDN)"
+    checked: 2026-12-06
+    expect: ["null"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

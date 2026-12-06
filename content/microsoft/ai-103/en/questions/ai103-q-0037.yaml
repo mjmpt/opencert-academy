@@ -1,0 +1,31 @@
+id: ai103-q-0037
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An app starts a Sora 2 video job and wants the finished file."
+question: "How do you get the result?"
+options:
+  - { id: a, text: "The request returns the video immediately" }
+  - { id: b, text: "A webhook is the only option" }
+  - { id: c, text: "Call the image API" }
+  - { id: d, text: "Poll the job until it succeeds, then download the content" }
+answer: [d]
+explanation:
+  correct: "Video generation is an asynchronous job. Poll for succeeded, failed or cancelled, then download the video."
+  wrong:
+    a: "Video generation is asynchronous."
+    b: "The documented flow is to poll the job."
+    c: "This is for images."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/video-generation
+    title: "Video generation with Sora 2"
+    checked: 2026-12-06
+    expect: ["asynchronous", "Sora 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

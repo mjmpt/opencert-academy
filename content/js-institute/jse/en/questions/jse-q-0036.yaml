@@ -1,0 +1,31 @@
+id: jse-q-0036
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bug ticket says one support topic sends mail to two teams at the same time."
+question: "Code runs `let t = \"\"; switch (2) { case 1: t += \"A\"; case 2: t += \"B\"; case 3: t += \"C\"; break; }` and then `console.log(t)`. The text printed is ____."
+options:
+  - { id: a, text: "B" }
+  - { id: b, text: "C" }
+  - { id: c, text: "ABC" }
+  - { id: d, text: "BC" }
+answer: [d]
+explanation:
+  correct: "Case 2 matches and has no `break`, so the code falls through into case 3 and adds `C` before it reaches the `break`. The text is `BC`."
+  wrong:
+    a: "The code falls into case 3 as well, so `C` is added too."
+    b: "The matching case is 2, so `B` is added first."
+    c: "Case 1 does not match, so the line of that case does not run."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch
+    title: "switch (MDN)"
+    checked: 2026-12-06
+    expect: ["break"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

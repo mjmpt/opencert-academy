@@ -1,0 +1,31 @@
+id: jse-q-0012
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas lists the data types of the booking site for a new hire."
+question: "Which value is NOT a primitive type in JavaScript?"
+options:
+  - { id: a, text: "string" }
+  - { id: b, text: "bigint" }
+  - { id: c, text: "array" }
+  - { id: d, text: "null" }
+answer: [c]
+explanation:
+  correct: "The primitive types include string, number, bigint, boolean, undefined, symbol and null. An array is an object, not a primitive."
+  wrong:
+    a: "That is a primitive type for text."
+    b: "That is a primitive type for large integers."
+    d: "That is a primitive that means \"empty on purpose\"."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Primitive
+    title: "Primitive (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["primitive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

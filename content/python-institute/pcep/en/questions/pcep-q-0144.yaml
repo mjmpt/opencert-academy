@@ -1,0 +1,31 @@
+id: pcep-q-0144
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A planner needs the number of 1,000 GB disks for 1,008 GB of data, rounded up."
+question: "What does math.ceil(1008 / 1000) return?"
+options:
+  - { id: a, text: "2" }
+  - { id: b, text: "1" }
+  - { id: c, text: "1.008" }
+  - { id: d, text: "1.0" }
+answer: [a]
+explanation:
+  correct: "ceil rounds up to the next whole number."
+  wrong:
+    b: "That would be floor."
+    c: "ceil returns an integer."
+    d: "ceil returns an integer."
+sources:
+  - url: https://docs.python.org/3/library/math.html
+    title: "math module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["ceil"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

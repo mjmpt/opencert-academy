@@ -1,0 +1,60 @@
+# JS Institute (OpenEDG), exam JSE-40-01. Facts read on 2026-12-05 from jsinstitute.org/jse-certification and jsinstitute.org/jse-exam-syllabus.
+exams:
+  - id: jse
+    vendor: JS Institute (OpenEDG)
+    name: "JSE: Certified Entry-Level JavaScript Programmer"
+    code: JSE-40-01
+    version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+    target_for_content: true
+    exam_languages: [en, es]
+    language_notes: "Languages as listed on the certification page on 2026-12-05: English, Spanish."
+    question_count: "30"
+    question_types: [single-select, multiple-select]
+    duration_minutes: 45
+    passing_score: "70% cumulative average across all exam blocks (each item worth max 10 points, raw score normalized to a percentage)"
+    aliases: ["JSE", "JSE-40-01", "Certified Entry-Level JavaScript Programmer"]
+    practice: { questions: 30, minutes: 45, percent: true, pass: 70 }
+    price_usd: "from 69 (exam only); from 86 with retake; from 95 with retake and practice test"
+    retirement: not stated
+    level: fundamentals
+    checked: 2026-12-05
+    sources:
+      - https://jsinstitute.org/jse-certification
+      - https://jsinstitute.org/jse-exam-syllabus
+    notes: "45 minutes = 5 minutes tutorial/NDA plus 40 minutes exam. The vendor syllabus gives each block as 'Minimum Coverage' statements, shown below as objectives."
+    domains:
+      - id: jse-1
+        name: Basics of JavaScript and Computer Programming
+        weight: "8%"
+        objectives:
+          - { id: jse-1.1, name: Explain interpreting vs. compilation and client- vs. server-side contexts }
+          - { id: jse-1.2, name: Set up a simple environment and run scripts in a page or console }
+      - id: jse-2
+        name: "Variables, Data Types, and Type Casting"
+        weight: "20%"
+        objectives:
+          - { id: jse-2.1, name: Declare variables/constants, understand scope and shadowing }
+          - { id: jse-2.2, name: "Use primitives (boolean, number, bigint, string, null, undefined) and arrays/objects" }
+          - { id: jse-2.3, name: Perform explicit and basic implicit conversions }
+      - id: jse-3
+        name: Operators and User Interaction
+        weight: "18%"
+        objectives:
+          - { id: jse-3.1, name: "Apply arithmetic, assignment, comparison, and logical operators with correct precedence" }
+          - { id: jse-3.2, name: Use alert, confirm, and prompt to gather input and act on it }
+      - id: jse-4
+        name: Control Flow, Conditional Execution and Loops
+        weight: "21%"
+        objectives:
+          - { id: jse-4.1, name: "Write decisions with if/switch and iterate with while, do...while, for, for...in, for...of" }
+      - id: jse-5
+        name: Functions
+        weight: "21%"
+        objectives:
+          - { id: jse-5.1, name: "Define/call functions, pass arguments, return values, and use scope correctly" }
+          - { id: jse-5.2, name: "Use function expressions, arrow functions, simple recursion, and callbacks" }
+      - id: jse-6
+        name: "Errors, Exceptions, Debugging, and Troubleshooting"
+        weight: "12%"
+        objectives:
+          - { id: jse-6.1, name: "Identify error types, handle exceptions with try...catch...finally, throw errors, and debug with basic tools" }

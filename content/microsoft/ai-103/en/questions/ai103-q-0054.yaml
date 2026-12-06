@@ -1,0 +1,31 @@
+id: ai103-q-0054
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company must transcribe 20,000 archived call recordings overnight. No one waits for the results."
+question: "Which mode fits best?"
+options:
+  - { id: a, text: "Real-time transcription" }
+  - { id: b, text: "Fast transcription" }
+  - { id: c, text: "Batch transcription" }
+  - { id: d, text: "Voice Live API" }
+answer: [c]
+explanation:
+  correct: "Batch transcription processes large volumes of prerecorded audio asynchronously."
+  wrong:
+    a: "It is for live audio."
+    b: "It suits a file you want now, not a large archive."
+    d: "It is for live voice agents."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text
+    title: "Speech to text overview"
+    checked: 2026-12-06
+    expect: ["Real-time transcription", "Batch transcription"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

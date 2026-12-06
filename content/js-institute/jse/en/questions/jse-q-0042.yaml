@@ -1,0 +1,30 @@
+id: jse-q-0042
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code review of the seat search loop raises two questions about `break` and `continue`."
+question: "Select the TWO statements about `break` and `continue` that are true."
+options:
+  - { id: a, text: "`continue` ends the nearest loop at once" }
+  - { id: b, text: "In a `for` loop, `continue` skips the update part" }
+  - { id: c, text: "`break` ends only the nearest loop, not an outer one" }
+  - { id: d, text: "`continue` skips the rest of the current pass and goes on with the next one" }
+answer: [c, d]
+explanation:
+  correct: "`break` leaves the loop it is written in, and `continue` skips the rest of the current pass while the loop keeps going."
+  wrong:
+    a: "That is what `break` does."
+    b: "The update part still runs after a `continue`."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/break
+    title: "break (MDN)"
+    checked: 2026-12-06
+    expect: ["break"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

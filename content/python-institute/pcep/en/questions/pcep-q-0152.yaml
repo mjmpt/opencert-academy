@@ -1,0 +1,31 @@
+id: pcep-q-0152
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tester needs three different servers out of a list of six, with no repeats."
+question: "Which call fits?"
+options:
+  - { id: a, text: "random.choice(servers, 3)" }
+  - { id: b, text: "random.randint(servers, 3)" }
+  - { id: c, text: "random.random(servers)" }
+  - { id: d, text: "random.sample(servers, 3)" }
+answer: [d]
+explanation:
+  correct: "sample returns k different elements. Asking for more elements than exist raises ValueError."
+  wrong:
+    a: "choice takes one argument and returns one element."
+    b: "randint takes two numbers."
+    c: "random takes no argument."
+sources:
+  - url: https://docs.python.org/3/library/random.html
+    title: "random module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["sample"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai103-q-0055
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Nurses dictate drug names that the base model often gets wrong. The team wants a quick improvement without training."
+question: "What should they try first?"
+options:
+  - { id: a, text: "A phrase list" }
+  - { id: b, text: "A custom voice" }
+  - { id: c, text: "Batch transcription" }
+  - { id: d, text: "A larger audio file" }
+answer: [a]
+explanation:
+  correct: "A phrase list gives the model likely words and needs no training. Custom speech is the next step if the error rate stays high."
+  wrong:
+    b: "This is for output speech."
+    c: "It does not improve recognition by itself."
+    d: "File size does not fix vocabulary errors."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text
+    title: "Speech to text overview"
+    checked: 2026-12-06
+    expect: ["Phrase lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

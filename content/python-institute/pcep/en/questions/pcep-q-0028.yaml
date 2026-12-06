@@ -1,0 +1,31 @@
+id: pcep-q-0028
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script converts values before use."
+question: "What does print(int(3.9), int(\"12\")) display?"
+options:
+  - { id: a, text: "4 12" }
+  - { id: b, text: "3.9 12" }
+  - { id: c, text: "3 1" }
+  - { id: d, text: "3 12" }
+answer: [d]
+explanation:
+  correct: "int(3.9) cuts the fraction and gives 3, and int(\"12\") gives 12."
+  wrong:
+    a: "int truncates, it does not round."
+    b: "int returns whole numbers."
+    c: "The whole string is converted."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["int"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

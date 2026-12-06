@@ -1,0 +1,31 @@
+id: pcep-q-0018
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer tests floor division with a negative number."
+question: "What is the value of -7 // 2?"
+options:
+  - { id: a, text: "-3" }
+  - { id: b, text: "-3.5" }
+  - { id: c, text: "-4" }
+  - { id: d, text: "3" }
+answer: [c]
+explanation:
+  correct: "Floor division rounds toward minus infinity, so -3.5 becomes -4."
+  wrong:
+    a: "Floor division rounds down, toward minus infinity."
+    b: "// does not return the fraction."
+    d: "The sign is kept."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["binary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

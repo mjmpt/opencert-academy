@@ -1,0 +1,31 @@
+id: pcep-q-0137
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script reads the row ['web1', '35'] and runs row[1] + 1."
+question: "What happens?"
+options:
+  - { id: a, text: "A TypeError, because the field is text" }
+  - { id: b, text: "It returns 36" }
+  - { id: c, text: "It returns 351" }
+  - { id: d, text: "A ValueError" }
+answer: [a]
+explanation:
+  correct: "CSV fields are strings. Convert with int(row[1]) before calculating."
+  wrong:
+    b: "The field was never converted."
+    c: "Text and numbers cannot be joined with +."
+    d: "The error type is different."
+sources:
+  - url: https://docs.python.org/3/library/csv.html
+    title: "csv module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["reader"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai103-q-0022
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A model returns a tool call named get_order_status with an order ID."
+question: "What happens next in function calling?"
+options:
+  - { id: a, text: "The model runs the function on its own" }
+  - { id: b, text: "The service runs the function in Foundry" }
+  - { id: c, text: "The call is ignored until the next prompt" }
+  - { id: d, text: "Your code runs the function and returns the result using the tool call ID" }
+answer: [d]
+explanation:
+  correct: "The model only requests the call. Your application runs the function and sends the output back with the matching tool_call_id."
+  wrong:
+    a: "The model never runs your code."
+    b: "Foundry does not run your custom function."
+    c: "The call must be handled."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/function-calling
+    title: "Function calling"
+    checked: 2026-12-06
+    expect: ["tool_choice", "tool_call_id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

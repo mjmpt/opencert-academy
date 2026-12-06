@@ -1,0 +1,31 @@
+id: pcep-q-0042
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring rule alerts when cpu is at least 90, or when mem is above 80 and the host is not in maintenance."
+question: "Which condition is written in the way Python groups it?"
+options:
+  - { id: a, text: "(cpu >= 90 or mem > 80) and not maint" }
+  - { id: b, text: "cpu >= 90 and (mem > 80 or not maint)" }
+  - { id: c, text: "not (cpu >= 90 or mem > 80 and maint)" }
+  - { id: d, text: "cpu >= 90 or (mem > 80 and not maint)" }
+answer: [d]
+explanation:
+  correct: "and binds before or, so a or b and c means a or (b and c)."
+  wrong:
+    a: "That changes the rule so maintenance blocks every alert."
+    b: "Wrong operators."
+    c: "That is a different rule."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Boolean operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

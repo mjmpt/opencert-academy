@@ -1,0 +1,31 @@
+id: pcep-q-0091
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs s = \"disk\" and then s[0] = \"D\"."
+question: "What happens?"
+options:
+  - { id: a, text: "A TypeError, because strings are immutable" }
+  - { id: b, text: "s becomes Disk" }
+  - { id: c, text: "s becomes Ddisk" }
+  - { id: d, text: "An IndexError" }
+answer: [a]
+explanation:
+  correct: "Strings do not support item assignment. Build a new string, such as \"D\" + s[1:]."
+  wrong:
+    b: "Strings cannot be changed in place."
+    c: "There is no insertion by assignment."
+    d: "The index 0 is valid."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

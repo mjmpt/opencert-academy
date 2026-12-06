@@ -1,0 +1,31 @@
+id: ai103-q-0013
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to query Azure AI Search request logs with KQL in Log Analytics. No logs appear."
+question: "What must be configured on the search service?"
+options:
+  - { id: a, text: "A semantic configuration" }
+  - { id: b, text: "A diagnostic setting that sends logs to Log Analytics" }
+  - { id: c, text: "A second indexer" }
+  - { id: d, text: "A vector profile" }
+answer: [b]
+explanation:
+  correct: "Resource logs are kept only when a diagnostic setting sends them to a destination such as a Log Analytics workspace."
+  wrong:
+    a: "This changes ranking, not logging."
+    c: "An indexer does not create resource logs."
+    d: "A vector profile configures vector search, not logging."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/monitor-azure-cognitive-search
+    title: "Monitor Azure AI Search"
+    checked: 2026-12-06
+    expect: ["diagnostic settings", "Log Analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

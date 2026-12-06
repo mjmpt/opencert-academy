@@ -1,0 +1,31 @@
+id: pcep-q-0093
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script splits a line of comma-separated names."
+question: "print(\"cpu,mem,disk\".split(\",\")[1]) displays ____."
+options:
+  - { id: a, text: "cpu" }
+  - { id: b, text: "disk" }
+  - { id: c, text: "mem" }
+  - { id: d, text: "," }
+answer: [c]
+explanation:
+  correct: "split gives [\"cpu\", \"mem\", \"disk\"], and index 1 is mem."
+  wrong:
+    a: "That is index 0."
+    b: "That is index 2."
+    d: "The separator is not kept."
+sources:
+  - url: https://docs.python.org/3/library/stdtypes.html
+    title: "Built-in Types (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["str.split"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

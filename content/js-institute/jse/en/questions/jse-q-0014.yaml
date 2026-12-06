@@ -1,0 +1,31 @@
+id: jse-q-0014
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas reads a cart list in a debug line and is not sure what a missing position gives."
+question: "What does `console.log(cart[2])` print when `cart` is `[\"pen\", \"notebook\"]`?"
+options:
+  - { id: a, text: "pen" }
+  - { id: b, text: "notebook" }
+  - { id: c, text: "An error, because the index is out of range" }
+  - { id: d, text: "undefined" }
+answer: [d]
+explanation:
+  correct: "Array indexes start at 0, and the list has only two elements, so index 2 does not exist. Reading a missing index gives undefined, not an error."
+  wrong:
+    a: "That is the element at index 0."
+    b: "That is the element at index 1."
+    c: "Reading a missing index gives undefined instead of an error."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+    title: "Array (MDN)"
+    checked: 2026-12-06
+    expect: ["zero-indexed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: pcep-q-0121
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team discusses global variables in functions."
+question: "Which TWO statements are true?"
+options:
+  - { id: a, text: "A function can read a global variable without any declaration" }
+  - { id: b, text: "Assigning to a name inside a function creates a local variable unless global is declared" }
+  - { id: c, text: "A variable created inside a function stays visible after the call" }
+  - { id: d, text: "Using many globals makes functions easier to test" }
+answer: [a, b]
+explanation:
+  correct: "Reading needs no declaration, and assignment is local by default. Locals vanish after the call."
+  wrong:
+    c: "Local names disappear when the call ends."
+    d: "It makes functions depend on hidden state."
+sources:
+  - url: https://docs.python.org/3/reference/executionmodel.html
+    title: "Execution model (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["global"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

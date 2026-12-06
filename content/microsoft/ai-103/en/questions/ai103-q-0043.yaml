@@ -1,0 +1,31 @@
+id: ai103-q-0043
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team wants Content Understanding pro mode to compare an invoice, a purchase order and a contract, and later to analyze video."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "Pro mode is generally available for all content types" }
+  - { id: b, text: "Pro mode supports only one input file" }
+  - { id: c, text: "Pro mode removes the need for model deployments" }
+  - { id: d, text: "Pro mode is a preview that is limited to documents and adds reasoning, multiple inputs and an external knowledge base" }
+answer: [d]
+explanation:
+  correct: "Pro mode is a preview limited to document inputs. It adds reasoning, multiple input documents and an external knowledge base."
+  wrong:
+    a: "It is a preview."
+    b: "Pro mode adds support for multiple inputs."
+    c: "Analyzers still use models in your resource."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/whats-new
+    title: "What's new in Content Understanding"
+    checked: 2026-12-06
+    expect: ["limited to documents as inputs", "external knowledge base"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

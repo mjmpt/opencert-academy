@@ -1,0 +1,31 @@
+id: jse-q-0044
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The seat list must be printed one item per line."
+question: "Code runs `const seats = [\"A1\", \"A2\"]; for (const seat of seats) { console.log(seat); }`. What is printed?"
+options:
+  - { id: a, text: "`0` and then `1`" }
+  - { id: b, text: "`[\"A1\", \"A2\"]`" }
+  - { id: c, text: "Nothing" }
+  - { id: d, text: "`A1` and then `A2`" }
+answer: [d]
+explanation:
+  correct: "`for...of` visits the values of an iterable, so the loop prints one item per pass."
+  wrong:
+    a: "Those are the keys of the array, which `for...in` visits."
+    b: "The loop runs once per item, so it prints one item per line."
+    c: "An array is iterable, so the loop runs."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
+    title: "for...of (MDN)"
+    checked: 2026-12-06
+    expect: ["for...of"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

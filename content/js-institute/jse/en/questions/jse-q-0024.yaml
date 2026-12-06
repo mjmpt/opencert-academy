@@ -1,0 +1,31 @@
+id: jse-q-0024
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code review comment says the team should stop using the loose equality operator."
+question: "What does the == operator do when its two operands have different types?"
+options:
+  - { id: a, text: "It compares them without converting" }
+  - { id: b, text: "It always returns false" }
+  - { id: c, text: "It raises a TypeError" }
+  - { id: d, text: "It converts them to a common type before comparing" }
+answer: [d]
+explanation:
+  correct: "Loose equality converts the operands to a common type when their types differ. Strict equality === compares without converting, which is why teams prefer it."
+  wrong:
+    a: "That is what === does; == converts first."
+    b: "It can return true, for example 5 == \"5\" is true."
+    c: "No error is raised; the engine converts and compares."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality
+    title: "Equality (==) (MDN)"
+    checked: 2026-12-06
+    expect: ["=="]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

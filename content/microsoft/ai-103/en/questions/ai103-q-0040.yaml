@@ -1,0 +1,31 @@
+id: ai103-q-0040
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A request must send a photo and a text question to a multimodal model with the Responses API."
+question: "Which input part types carry the image and the text?"
+options:
+  - { id: a, text: "image_file and text_block" }
+  - { id: b, text: "input_image and input_text" }
+  - { id: c, text: "media and message" }
+  - { id: d, text: "attachment and prompt" }
+answer: [b]
+explanation:
+  correct: "In the Responses API, content parts use the types input_text and input_image."
+  wrong:
+    a: "These are not the documented types."
+    c: "These are not the documented types."
+    d: "These are not the documented types."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+    title: "Responses API"
+    checked: 2026-12-06
+    expect: ["input_image", "input_text"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

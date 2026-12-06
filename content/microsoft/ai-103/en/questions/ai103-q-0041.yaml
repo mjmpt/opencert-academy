@@ -1,0 +1,31 @@
+id: ai103-q-0041
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants fields from scanned receipts and tries an image analyzer in Content Understanding. The main task is reading text."
+question: "What does the documentation advise?"
+options:
+  - { id: a, text: "Use a document field extraction schema instead" }
+  - { id: b, text: "Use a video analyzer" }
+  - { id: c, text: "Use pro mode for images" }
+  - { id: d, text: "Use image generation" }
+answer: [a]
+explanation:
+  correct: "Image analyzers are not optimized for text-first work. A document field extraction schema suits that goal."
+  wrong:
+    b: "A video analyzer is for video."
+    c: "Pro mode is limited to documents."
+    d: "This creates images and does not read text."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/image/overview
+    title: "Content Understanding image solutions"
+    checked: 2026-12-06
+    expect: ["document field extraction schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0043
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Ada totals the numbers of a price list with a `for...in` loop, and the page shows `01`."
+question: "Code runs `const nums = [7, 8]; let out = \"\"; for (const i in nums) { out += i; } console.log(out);`. What is printed?"
+options:
+  - { id: a, text: "`01`" }
+  - { id: b, text: "`15`" }
+  - { id: c, text: "`78`" }
+  - { id: d, text: "A `TypeError`, because an array has no properties" }
+answer: [a]
+explanation:
+  correct: "`for...in` visits the keys, and the keys of an array are its indexes as strings, so the loop adds `\"0\"` and `\"1\"` to the text and prints `01`."
+  wrong:
+    b: "That is the sum of the values, but the loop variable holds the index as a string."
+    c: "`for...in` visits the keys of an array, not its values."
+    d: "An array does have index keys, and the loop visits them."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in
+    title: "for...in (MDN)"
+    checked: 2026-12-06
+    expect: ["for...in"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

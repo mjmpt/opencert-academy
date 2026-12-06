@@ -1,0 +1,31 @@
+id: ai103-q-0005
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated company must keep prompt processing inside a defined data zone, such as the EU."
+question: "Which deployment type fits?"
+options:
+  - { id: a, text: "DataZoneStandard" }
+  - { id: b, text: "GlobalStandard" }
+  - { id: c, text: "GlobalBatch" }
+  - { id: d, text: "GlobalProvisionedManaged" }
+answer: [a]
+explanation:
+  correct: "Data Zone deployment types keep processing inside the zone. Global types can process anywhere."
+  wrong:
+    b: "Global deployment types can process prompts in any supported location."
+    c: "A global batch deployment is for delayed jobs and can process anywhere."
+    d: "Global provisioned deployments reserve throughput but are not limited to a data zone."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    title: "Understanding deployment types in Microsoft Foundry Models"
+    checked: 2026-12-06
+    expect: ["Data Zone", "GlobalStandard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

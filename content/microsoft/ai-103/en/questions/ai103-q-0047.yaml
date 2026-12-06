@@ -1,0 +1,31 @@
+id: ai103-q-0047
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Uploads fail when an image is sent to the Analyze image API."
+question: "Which input limit applies?"
+options:
+  - { id: a, text: "At most 100 x 100 pixels" }
+  - { id: b, text: "At most 10 MB with no pixel limit" }
+  - { id: c, text: "Only blob URLs are allowed" }
+  - { id: d, text: "At most 7,200 x 7,200 pixels and 4 MB, and at least 50 x 50 pixels" }
+answer: [d]
+explanation:
+  correct: "The quickstart gives a maximum of 7,200 x 7,200 pixels and 4 MB, and a minimum of 50 x 50 pixels."
+  wrong:
+    a: "This is far too small."
+    b: "The limit is 4 MB."
+    c: "Base64 content or a blob URL can be used."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image
+    title: "Content Safety image quickstart"
+    checked: 2026-12-06
+    expect: ["7,200 x 7,200 pixels"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

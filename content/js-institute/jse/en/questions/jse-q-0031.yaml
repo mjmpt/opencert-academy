@@ -1,0 +1,31 @@
+id: jse-q-0031
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A seat count came out as the text 11 instead of the number 2."
+question: "Code runs `const answer = prompt(\"How many seats?\", \"1\");` and the user presses OK. What does `answer + 1` give?"
+options:
+  - { id: a, text: "\"11\"" }
+  - { id: b, text: "2" }
+  - { id: c, text: "\"1+1\"" }
+  - { id: d, text: "NaN" }
+answer: [a]
+explanation:
+  correct: "The prompt result is always a string, even when the user types digits, so answer + 1 joins the text \"1\" and the number 1 into \"11\". Convert with Number first."
+  wrong:
+    b: "That is the result after converting the text with Number first."
+    c: "The plus operator does not build text from the code itself."
+    d: "Text and a number do not give NaN under plus; it joins them as text."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt
+    title: "Window: prompt() method (MDN)"
+    checked: 2026-12-06
+    expect: ["prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

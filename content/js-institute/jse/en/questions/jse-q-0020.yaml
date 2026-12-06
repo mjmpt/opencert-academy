@@ -1,0 +1,31 @@
+id: jse-q-0020
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A page printed a price plus tax total as 1015 instead of 25."
+question: "The code runs `const price = \"10\"; console.log(price + 15);`. What does it print?"
+options:
+  - { id: a, text: "25" }
+  - { id: b, text: "NaN" }
+  - { id: c, text: "1015" }
+  - { id: d, text: "A TypeError" }
+answer: [c]
+explanation:
+  correct: "The plus operator joins as text when either operand is a string, so \"10\" and 15 become the text \"1015\". Converting first with Number(price) would give 25."
+  wrong:
+    a: "That is the result after converting the text to a number first."
+    b: "Plus does not give NaN for mixed types; it joins them as text."
+    d: "The plus operator does not raise an error on mixed types."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition
+    title: "Addition (+) (MDN)"
+    checked: 2026-12-06
+    expect: ["concatenat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

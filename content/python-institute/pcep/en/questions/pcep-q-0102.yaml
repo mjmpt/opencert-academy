@@ -1,0 +1,31 @@
+id: pcep-q-0102
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script contains only a def line for show() whose body is print(\"hi\"). There is no other line."
+question: "What does the script print when it runs?"
+options:
+  - { id: a, text: "hi" }
+  - { id: b, text: "Nothing" }
+  - { id: c, text: "show" }
+  - { id: d, text: "A NameError" }
+answer: [b]
+explanation:
+  correct: "A def statement only creates the function. The body runs when the function is called."
+  wrong:
+    a: "The function is never called."
+    c: "Defining does not print the name."
+    d: "The definition itself is valid."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Defining Functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

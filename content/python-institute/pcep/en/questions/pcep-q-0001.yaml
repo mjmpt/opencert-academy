@@ -1,0 +1,31 @@
+id: pcep-q-0001
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior developer saves a script whose first line is print(\"Backup started\" with the closing parenthesis missing. She runs it."
+question: "What kind of problem is this, and when does Python report it?"
+options:
+  - { id: a, text: "A semantic error, reported after the first line runs" }
+  - { id: b, text: "A logic error, reported only at the end of the run" }
+  - { id: c, text: "A syntactic error, reported before any line of the script runs" }
+  - { id: d, text: "A lexical error, reported only when the line is reached" }
+answer: [c]
+explanation:
+  correct: "Broken grammar is reported as a SyntaxError while the file is compiled, before the program starts."
+  wrong:
+    a: "A semantic error needs valid grammar, and here the grammar is broken."
+    b: "Logic errors give no message at all."
+    d: "Python checks the whole file before it runs, not line by line."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Syntax Errors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

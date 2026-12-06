@@ -771,20 +771,48 @@
         fs.appendChild(lg);
         if (q.s) fs.appendChild(tagLang(el("p", "scenario", q.s), q.lang));
         fs.appendChild(tagLang(el("p", "stem", q.q), q.lang));
-        fs.appendChild(el("p", "muted small pick", q.m ? fmt(t("sim.pick_many"), q.a.length) : t("sim.pick_one")));
-        var opts = el("div", "opts-in");
+        fs.appendChild(el("p", "muted small pick", q.f ? t("quiz.fill_hint") : q.m ? fmt(t("sim.pick_many"), q.a.length) : t("sim.pick_one")));
+        var opts = el("div", q.f ? "opts-in fillopts" : "opts-in");
         (A.ord[id] || q.opts.map(function (o) { return o[0]; })).forEach(function (oid) {
           var lab = tagLang(el("label", "opt" + (learn && q.a.indexOf(oid) >= 0 ? " right" : "")), q.lang);
           var inp = el("input");
           inp.type = q.m ? "checkbox" : "radio";
           inp.name = "q_" + id;
           inp.value = oid;
+          if (q.f) { inp.setAttribute("data-text", optText(q, oid)); inp.tabIndex = -1; }
           lab.appendChild(inp);
           lab.appendChild(doc.createTextNode(" "));
           lab.appendChild(el("span", null, optText(q, oid)));
           opts.appendChild(lab);
         });
-        fs.appendChild(opts);
+        if (q.f) {
+          // Typed answer: a text box with the options as autocomplete list;
+          // app.js ticks the hidden option the text matches.
+          var box = el("div", "fillbox"), fin = el("input", "fillin"), dl = el("datalist");
+          box.setAttribute("data-fill", "");
+          if (q.fc) box.setAttribute("data-fold", "");
+          fin.type = "text";
+          fin.name = "t_" + id;
+          fin.maxLength = 200;
+          fin.dir = "ltr";
+          fin.autocomplete = "off";
+          fin.spellcheck = false;
+          fin.setAttribute("autocapitalize", "off");
+          fin.setAttribute("aria-label", t("quiz.fill_label"));
+          dl.id = "dl_" + id;
+          fin.setAttribute("list", dl.id);
+          (A.ord[id] || q.opts.map(function (o) { return o[0]; })).forEach(function (oid) {
+            var op = el("option");
+            op.value = optText(q, oid);
+            dl.appendChild(op);
+          });
+          box.appendChild(fin);
+          box.appendChild(dl);
+          if (learn) (q.acc || []).forEach(function (a) { var d = el("data"); d.value = a; d.setAttribute("data-acc", ""); d.hidden = true; box.appendChild(d); });
+          opts.hidden = true;
+          box.appendChild(opts);
+          fs.appendChild(box);
+        } else fs.appendChild(opts);
         if (learn) {
           var det = el("details", "reveal");
           det.setAttribute("data-reveal", "");
@@ -831,6 +859,13 @@
         A.ids.forEach(function (id) {
           var v = [];
           form.querySelectorAll('input[name="q_' + id + '"]:checked').forEach(function (x) { v.push(x.value); });
+          var ti = form.querySelector('input[name="t_' + id + '"]');
+          if (!v.length && ti && byId[id].f) {
+            // Accepted spellings that are not option texts (same rule as the server).
+            var q = byId[id], norm = function (s) { s = String(s).trim().split(/\s+/).join(" "); return q.fc ? s.toLowerCase() : s; };
+            var tv = norm(ti.value);
+            if (tv && (q.acc || []).some(function (a) { return norm(a) === tv; })) v = q.a.slice(0, 1);
+          }
           if (v.length) ans[id] = v;
           if (sameSet(v, byId[id].a)) c++;
         });

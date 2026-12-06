@@ -1,0 +1,31 @@
+id: pcep-q-0019
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A counter starts at 5 and is updated with an augmented assignment."
+question: "After x = 5 and x *= 3, print(x) displays ____."
+options:
+  - { id: a, text: "8" }
+  - { id: b, text: "53" }
+  - { id: c, text: "15" }
+  - { id: d, text: "125" }
+answer: [c]
+explanation:
+  correct: "x *= 3 means x = x * 3, so the value becomes 15."
+  wrong:
+    a: "That would be x += 3."
+    b: "Numbers are not joined as text."
+    d: "Not a result of this statement."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Numbers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0075
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs t = (5) and then print(type(t))."
+question: "What is displayed?"
+options:
+  - { id: a, text: "<class 'int'>" }
+  - { id: b, text: "<class 'tuple'>" }
+  - { id: c, text: "<class 'list'>" }
+  - { id: d, text: "<class 'str'>" }
+answer: [a]
+explanation:
+  correct: "The brackets only group the number. Write (5,) to create a one-element tuple."
+  wrong:
+    b: "A single value needs a trailing comma to make a tuple."
+    c: "Round brackets do not make a list."
+    d: "There are no quotes."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Tuples and Sequences"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

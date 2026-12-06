@@ -1,0 +1,31 @@
+id: ai103-q-0061
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An index stores vectors made with text-embedding-3-small. At query time, text is converted to a vector."
+question: "What must be true about the vectorizer?"
+options:
+  - { id: a, text: "It can use any embedding model" }
+  - { id: b, text: "It must use a speech model" }
+  - { id: c, text: "It is optional and has no effect" }
+  - { id: d, text: "It must match the embedding model used to encode the content" }
+answer: [d]
+explanation:
+  correct: "A vectorizer in the index schema embeds text queries and must match the embedding model used for the content."
+  wrong:
+    a: "Mismatched models give meaningless comparisons."
+    b: "This is unrelated."
+    c: "It converts text queries to vectors."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization
+    title: "Integrated vectorization"
+    checked: 2026-12-06
+    expect: ["vectorizer", "Integrated vectorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

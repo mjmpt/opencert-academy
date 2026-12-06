@@ -1,0 +1,31 @@
+id: pcep-q-0063
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A list is nums = [10, 20, 30, 40, 50, 60]."
+question: "What does print(nums[1:4]) display?"
+options:
+  - { id: a, text: "[10, 20, 30, 40]" }
+  - { id: b, text: "[20, 30, 40, 50]" }
+  - { id: c, text: "[10, 20, 30]" }
+  - { id: d, text: "[20, 30, 40]" }
+answer: [d]
+explanation:
+  correct: "A slice starts at the start index and stops before the stop index."
+  wrong:
+    a: "The slice starts at index 1."
+    b: "The stop index 4 is excluded."
+    c: "That would be nums[:3]."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["slice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

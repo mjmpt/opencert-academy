@@ -1,0 +1,31 @@
+id: jse-q-0052
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The fee helper has a default value, and the team asks when that default is used."
+question: "A default parameter value is used when the argument is missing or when it is ____."
+options:
+  - { id: a, text: "null" }
+  - { id: b, text: "0" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "false" }
+answer: [c]
+explanation:
+  correct: "A default parameter is used only when the argument is missing or when it is `undefined`. Other values, including `null` and 0, are kept as they are."
+  wrong:
+    a: "Only `undefined` brings in a default; `null` is kept as the argument."
+    b: "The number 0 is a value, so it is passed as the argument."
+    d: "That is a value too, so it is passed as the argument."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters
+    title: "Default parameters (MDN)"
+    checked: 2026-12-06
+    expect: ["default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

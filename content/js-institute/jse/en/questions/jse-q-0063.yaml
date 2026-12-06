@@ -1,0 +1,31 @@
+id: jse-q-0063
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The factorial helper calls itself, and the ticket asks which part stops the calls."
+question: "The part of a recursive function that gives a value without calling the function again is the ____ case."
+options:
+  - { id: a, text: "stop" }
+  - { id: b, text: "base" }
+  - { id: c, text: "start" }
+  - { id: d, text: "exit" }
+answer: [b]
+explanation:
+  correct: "A recursive function needs a base case, which gives a value without calling the function again, so the calls stop."
+  wrong:
+    a: "That word is not used for this part of a recursive function."
+    c: "The call that starts the chain is the first call, not a named part."
+    d: "That is not the term used in the documentation."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Recursion
+    title: "Recursion (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["base case"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

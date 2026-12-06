@@ -1,0 +1,31 @@
+id: pcep-q-0105
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A function is def f(x): print(x * 2). The script runs y = f(3) and then print(y)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "6, then None" }
+  - { id: b, text: "6 only" }
+  - { id: c, text: "None only" }
+  - { id: d, text: "6, then 6" }
+answer: [a]
+explanation:
+  correct: "The function prints 6 but has no return, so y is None."
+  wrong:
+    b: "The second print shows the value of y."
+    c: "The function also prints 6."
+    d: "The function returns nothing."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["return"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

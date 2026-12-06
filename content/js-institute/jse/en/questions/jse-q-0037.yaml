@@ -1,0 +1,31 @@
+id: jse-q-0037
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The weekend rate code stacks two case labels with no code between them."
+question: "Code runs a `switch` on `\"Sun\"` where `case \"Sat\":` is followed directly by `case \"Sun\":`, and both share one `console.log(\"weekend rate\")` with a `break`. What is printed?"
+options:
+  - { id: a, text: "`weekend rate`" }
+  - { id: b, text: "`unknown day`" }
+  - { id: c, text: "`Nothing is printed`" }
+  - { id: d, text: "`weekday rate`" }
+answer: [a]
+explanation:
+  correct: "Stacked case labels share one block of code, so `\"Sun\"` runs the shared `console.log` and stops at the `break`."
+  wrong:
+    b: "The label `\"Sun\"` matches the stacked case, so the default does not run."
+    c: "A matching label always runs the code under it."
+    d: "That code belongs to another case, which does not match."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch
+    title: "switch (MDN)"
+    checked: 2026-12-06
+    expect: ["switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0001
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new hire asks how JavaScript runs on the team's site: \"Do I compile the file before the browser runs it?\""
+question: "How is JavaScript execution best described?"
+options:
+  - { id: a, text: "Compiled, because a machine code file must be built before the script runs" }
+  - { id: b, text: "Interpreted, and modern engines use just-in-time compiling to run faster" }
+  - { id: c, text: "Compiled ahead of time by the browser when the page is saved" }
+  - { id: d, text: "Interpreted, and no part of the code is ever compiled" }
+answer: [b]
+explanation:
+  correct: "MDN describes JavaScript as a lightweight interpreted language, and notes that most modern engines use just-in-time compiling to improve performance."
+  wrong:
+    a: "Engines may compile internally, but no build step is part of your workflow."
+    c: "The browser reads the source when the page loads, not when it is saved."
+    d: "Engines do compile parts of the code behind the scenes for speed."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript
+    title: "What is JavaScript? (MDN)"
+    checked: 2026-12-06
+    expect: ["interpreted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

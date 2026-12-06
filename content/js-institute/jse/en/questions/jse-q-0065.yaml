@@ -1,0 +1,31 @@
+id: jse-q-0065
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A file has a missing closing brace, and a teammate wraps the whole file in `try` and `catch` to handle it."
+question: "What happens when a file with a `SyntaxError` is wrapped in `try` and `catch`?"
+options:
+  - { id: a, text: "The `catch` block runs and the rest of the file runs" }
+  - { id: b, text: "The lines above the mistake run, and then the error is thrown" }
+  - { id: c, text: "The error is reported as a `TypeError`" }
+  - { id: d, text: "A `SyntaxError` is raised before any code runs, and no `catch` block can handle it" }
+answer: [d]
+explanation:
+  correct: "The engine parses the whole file before it runs any of it, so a syntax error stops the file and a `try` block cannot catch it."
+  wrong:
+    a: "The engine parses the whole file before it runs any of it."
+    b: "Nothing runs, because the whole file is parsed first."
+    c: "A syntax error has its own type, and a `try` block does not change it."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError
+    title: "SyntaxError (MDN)"
+    checked: 2026-12-06
+    expect: ["SyntaxError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

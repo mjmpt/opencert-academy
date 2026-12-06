@@ -1,0 +1,31 @@
+id: jse-q-0023
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A message printed the wrong number because a counter was used inside a bigger expression."
+question: "Code runs `let a = 5; const b = a++; console.log(a, b);`. What does it print?"
+options:
+  - { id: a, text: "6 6" }
+  - { id: b, text: "5 5" }
+  - { id: c, text: "6 5" }
+  - { id: d, text: "5 6" }
+answer: [c]
+explanation:
+  correct: "The postfix form a++ returns the old value and then changes the variable, so b is 5 and a is 6. The prefix form ++a would return 6."
+  wrong:
+    a: "That is what ++a gives; the postfix form returns the old value."
+    b: "The variable changes either way, so it does not stay at 5."
+    d: "The postfix form returns the old value 5, and the variable ends at 6."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment
+    title: "Increment (++) (MDN)"
+    checked: 2026-12-06
+    expect: ["increment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

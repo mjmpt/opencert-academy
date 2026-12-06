@@ -1,0 +1,31 @@
+id: ai103-q-0065
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A knowledge base is set to minimal retrieval effort."
+question: "What happens during query planning?"
+options:
+  - { id: a, text: "A model plans five subqueries" }
+  - { id: b, text: "The request is rejected" }
+  - { id: c, text: "Only one source is chosen at random" }
+  - { id: d, text: "Model-based planning is skipped and all candidate sources are searched" }
+answer: [d]
+explanation:
+  correct: "At minimal effort, model-based planning is bypassed and all candidate sources are searched. Set effort explicitly."
+  wrong:
+    a: "Model-based planning is used at low and medium effort."
+    b: "It is not rejected."
+    c: "Candidate sources are searched."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview
+    title: "Agentic retrieval overview"
+    checked: 2026-12-06
+    expect: ["Query planning", "knowledge source"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai103-q-0027
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pipeline needs an agent to draft text, a second agent to review it and a third to format it, always in that order."
+question: "Which orchestration pattern fits?"
+options:
+  - { id: a, text: "Concurrent" }
+  - { id: b, text: "Group chat" }
+  - { id: c, text: "Handoff" }
+  - { id: d, text: "Sequential" }
+answer: [d]
+explanation:
+  correct: "Sequential orchestration passes the work from one agent to the next in a fixed order."
+  wrong:
+    a: "Concurrent runs agents in parallel."
+    b: "Group chat has agents discuss in a shared conversation."
+    c: "Handoff transfers control based on the conversation."
+sources:
+  - url: https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential
+    title: "Sequential orchestration"
+    checked: 2026-12-06
+    expect: ["SequentialBuilder"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

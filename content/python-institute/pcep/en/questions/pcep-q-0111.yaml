@@ -1,0 +1,31 @@
+id: pcep-q-0111
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script prints three values with a custom separator."
+question: "print(\"a\", \"b\", \"c\", sep=\"/\") displays ____."
+options:
+  - { id: a, text: "a b c" }
+  - { id: b, text: "a/b/c" }
+  - { id: c, text: "a/b/c/" }
+  - { id: d, text: "abc" }
+answer: [b]
+explanation:
+  correct: "sep is the text placed between the values."
+  wrong:
+    a: "The separator is a slash."
+    c: "The separator goes only between values."
+    d: "sep was given."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["print", "sep"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

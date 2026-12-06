@@ -1,0 +1,31 @@
+id: jse-q-0054
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The ticket counter keeps its own number between calls, and the team asks why two counters do not share it."
+question: "Code runs `function makeCounter() { let last = 1000; return () => { last = last + 1; return last; }; } const a = makeCounter(); const b = makeCounter(); console.log(a(), a(), b());`. What is printed?"
+options:
+  - { id: a, text: "`1001 1002 1002`" }
+  - { id: b, text: "`1001 1001 1001`" }
+  - { id: c, text: "`1002 1002 1002`" }
+  - { id: d, text: "`1001 1002 1001`" }
+answer: [d]
+explanation:
+  correct: "Each call to `makeCounter` creates its own `last`, so `a` gives 1001 and then 1002, while `b` has its own `last` and gives 1001."
+  wrong:
+    a: "That would mean the two counters share one variable."
+    b: "The second call to `a` keeps its own value, so it gives 1002."
+    c: "Each call to the factory starts a new counter at 1000."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Scope
+    title: "Scope (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

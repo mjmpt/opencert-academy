@@ -1,0 +1,31 @@
+id: pcep-q-0013
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs: a = 10, then b = a, then a = 99, then print(b)."
+question: "What is printed?"
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "99" }
+  - { id: c, text: "109" }
+  - { id: d, text: "An error, because b cannot copy a" }
+answer: [a]
+explanation:
+  correct: "b = a makes b refer to the same integer as a. Re-assigning a afterwards does not change b."
+  wrong:
+    b: "Re-assigning a moves only the name a."
+    c: "Names do not add values."
+    d: "Assigning one name to another is legal."
+sources:
+  - url: https://docs.python.org/3/reference/executionmodel.html
+    title: "Execution model (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Naming and binding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

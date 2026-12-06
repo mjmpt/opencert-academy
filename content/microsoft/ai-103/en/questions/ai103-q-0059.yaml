@@ -1,0 +1,31 @@
+id: ai103-q-0059
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A search query includes both a text query and a vector query."
+question: "How are the two result sets combined?"
+options:
+  - { id: a, text: "Reciprocal Rank Fusion (RRF)" }
+  - { id: b, text: "Only the text results are kept" }
+  - { id: c, text: "A random merge" }
+  - { id: d, text: "The vector results are discarded after sorting" }
+answer: [a]
+explanation:
+  correct: "Hybrid search runs full-text and vector queries in parallel and merges them with Reciprocal Rank Fusion."
+  wrong:
+    b: "Both result sets are merged."
+    c: "The merge is not random."
+    d: "They are part of the merged ranking."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview
+    title: "Hybrid search overview"
+    checked: 2026-12-06
+    expect: ["Reciprocal Rank Fusion", "BM25"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

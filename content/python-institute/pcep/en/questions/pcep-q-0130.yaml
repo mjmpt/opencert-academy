@@ -1,0 +1,31 @@
+id: pcep-q-0130
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A try block calls int(\"x\"), and its only handler is except ZeroDivisionError."
+question: "What happens?"
+options:
+  - { id: a, text: "The handler runs" }
+  - { id: b, text: "The ValueError is not caught and the script stops with a traceback" }
+  - { id: c, text: "Python converts the error to a ZeroDivisionError" }
+  - { id: d, text: "The error is ignored" }
+answer: [b]
+explanation:
+  correct: "A handler catches only the exception type it names."
+  wrong:
+    a: "The exception type does not match."
+    c: "It never converts exceptions."
+    d: "Unhandled exceptions are not ignored."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Handling Exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

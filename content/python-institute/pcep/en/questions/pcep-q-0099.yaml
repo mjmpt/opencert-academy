@@ -1,0 +1,31 @@
+id: pcep-q-0099
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs print(\"{} has {} disks\".format(\"web1\", 4))."
+question: "What is displayed?"
+options:
+  - { id: a, text: "{} has {} disks" }
+  - { id: b, text: "4 has web1 disks" }
+  - { id: c, text: "web1 has 4 disks" }
+  - { id: d, text: "A TypeError" }
+answer: [c]
+explanation:
+  correct: "format fills each {} with the next argument."
+  wrong:
+    a: "The method fills the placeholders."
+    b: "Arguments fill placeholders in order."
+    d: "The call is valid."
+sources:
+  - url: https://docs.python.org/3/tutorial/inputoutput.html
+    title: "Input and Output (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["str.format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

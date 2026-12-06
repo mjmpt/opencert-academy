@@ -1,0 +1,30 @@
+id: jse-q-0027
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Tomas reads the operator table in the documentation to fix a grouping bug."
+question: "Select the TWO operators that group from the right."
+options:
+  - { id: a, text: "+" }
+  - { id: b, text: "**" }
+  - { id: c, text: "=" }
+  - { id: d, text: "%" }
+answer: [b, c]
+explanation:
+  correct: "The ** operator and the assignment operators group from the right; most other operators, such as + and %, group from the left."
+  wrong:
+    a: "Addition groups from the left, like most operators."
+    d: "The remainder operator groups from the left."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence
+    title: "Operator precedence (MDN)"
+    checked: 2026-12-06
+    expect: ["associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

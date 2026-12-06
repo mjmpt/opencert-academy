@@ -1,0 +1,31 @@
+id: pcep-q-0022
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A condition is written as not True or True and False."
+question: "What does print(not True or True and False) display?"
+options:
+  - { id: a, text: "False" }
+  - { id: b, text: "True" }
+  - { id: c, text: "None" }
+  - { id: d, text: "A SyntaxError" }
+answer: [a]
+explanation:
+  correct: "not True is False and True and False is False, so the result is False or False, which is False."
+  wrong:
+    b: "not binds tightest and and binds before or, giving False or False."
+    c: "Boolean operators return True or False here."
+    d: "The expression is valid."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Boolean operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

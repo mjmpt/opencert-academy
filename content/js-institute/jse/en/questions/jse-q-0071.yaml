@@ -1,0 +1,31 @@
+id: jse-q-0071
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ticket says the total is far too small, the console is empty, and no error message appears."
+question: "What kind of problem is it?"
+options:
+  - { id: a, text: "A syntax error" }
+  - { id: b, text: "A logic error, because the code runs to the end and gives a wrong result" }
+  - { id: c, text: "A `ReferenceError`" }
+  - { id: d, text: "A `RangeError`" }
+answer: [b]
+explanation:
+  correct: "The code runs to the end without an error and gives a wrong result, which is a logic error that only reading the code or the values finds."
+  wrong:
+    a: "A syntax error stops the file, and the engine reports it."
+    c: "A missing name would be reported in the console."
+    d: "A range mistake would be reported in the console as well."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong
+    title: "What went wrong? (MDN)"
+    checked: 2026-12-06
+    expect: ["logic error"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

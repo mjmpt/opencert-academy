@@ -1,0 +1,31 @@
+id: jse-q-0057
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas moves a call above the line that stores a helper in a `const`, and the page stops."
+question: "What happens when code calls a function expression before the line that creates it?"
+options:
+  - { id: a, text: "A `ReferenceError` is thrown, because the name is not usable yet" }
+  - { id: b, text: "The function runs, because declarations are hoisted" }
+  - { id: c, text: "`undefined` is printed" }
+  - { id: d, text: "A `TypeError`, because the value is not a function" }
+answer: [a]
+explanation:
+  correct: "A function expression is created when its line runs, so the name is not usable above that line and the call throws a `ReferenceError`."
+  wrong:
+    b: "That is true of a declaration, not of an expression stored in a variable."
+    c: "The name is in its dead zone, so the call throws instead of giving a value."
+    d: "That is what happens with `var`; with `const` the call throws a `ReferenceError`."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function
+    title: "function expression (MDN)"
+    checked: 2026-12-06
+    expect: ["hoisted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

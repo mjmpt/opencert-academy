@@ -1,0 +1,31 @@
+id: jse-q-0048
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The opening hours line on the ticket page shows one of two words."
+question: "Code runs `const hour = 18; const status = hour >= 9 && hour < 17 ? \"Open\" : \"Closed\"; console.log(status);`. What is printed?"
+options:
+  - { id: a, text: "`Open`" }
+  - { id: b, text: "`undefined`" }
+  - { id: c, text: "`Closed`" }
+  - { id: d, text: "`true`" }
+answer: [c]
+explanation:
+  correct: "At 18 the condition `hour < 17` is false, so the whole condition is false and the second value `Closed` is used."
+  wrong:
+    a: "The condition is false at 18, so the second value is used."
+    b: "A conditional operator always gives one of its two values."
+    d: "The condition is only tested; the printed value is one of the two options."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+    title: "Conditional operator (MDN)"
+    checked: 2026-12-06
+    expect: ["condition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: ai103-q-0046
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company publishes AI-generated posters and wants viewers and partners to verify their origin."
+question: "Select the TWO technologies Microsoft uses to mark AI-generated content in Foundry."
+options:
+  - { id: a, text: "Content Credentials (C2PA)" }
+  - { id: b, text: "A public score on every image" }
+  - { id: c, text: "Invisible watermarks" }
+  - { id: d, text: "A hidden prompt in the file name" }
+answer: [a, c]
+explanation:
+  correct: "Foundry uses Content Credentials based on C2PA, which are signed metadata, and invisible watermarks."
+  wrong:
+    b: "This is not a provenance technology."
+    d: "This is not a provenance technology."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/content-safety/provenance-disclosure
+    title: "Content provenance in Foundry"
+    checked: 2026-12-06
+    expect: ["Content Credentials (C2PA)", "Invisible watermarks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

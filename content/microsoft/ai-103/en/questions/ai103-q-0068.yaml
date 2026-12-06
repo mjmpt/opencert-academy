@@ -1,0 +1,31 @@
+id: ai103-q-0068
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer defines a custom Content Understanding analyzer for contracts."
+question: "Which statement about the analyzer definition is correct?"
+options:
+  - { id: a, text: "baseAnalyzerId must always be prebuilt-video" }
+  - { id: b, text: "The models property takes deployment names" }
+  - { id: c, text: "baseAnalyzerId can be prebuilt-document, and the fieldSchema lists the fields to extract" }
+  - { id: d, text: "fieldSchema is not allowed in custom analyzers" }
+answer: [c]
+explanation:
+  correct: "A document analyzer inherits from prebuilt-document. The models property uses model names, not deployment names."
+  wrong:
+    a: "Document analyzers use prebuilt-document."
+    b: "It takes Foundry model names."
+    d: "It defines the extracted fields."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference
+    title: "Analyzer reference"
+    checked: 2026-12-06
+    expect: ["baseAnalyzerId", "estimateFieldSourceAndConfidence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

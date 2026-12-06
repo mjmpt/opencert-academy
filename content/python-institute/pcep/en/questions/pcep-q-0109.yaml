@@ -1,0 +1,31 @@
+id: pcep-q-0109
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A function is def power(base, exp): return base ** exp."
+question: "What does print(power(exp=3, base=2)) display?"
+options:
+  - { id: a, text: "9" }
+  - { id: b, text: "6" }
+  - { id: c, text: "8" }
+  - { id: d, text: "A TypeError" }
+answer: [c]
+explanation:
+  correct: "Keyword arguments match by name, so base is 2 and exp is 3."
+  wrong:
+    a: "That would be 3 squared."
+    b: "** is power, not multiplication."
+    d: "Keyword arguments may come in any order."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Keyword Arguments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -144,7 +144,9 @@
     });
 
     var options = function (it) { return it.querySelectorAll("input[type=radio], input[type=checkbox]"); };
-    var answered = function (it) { return !!it.querySelector("input:checked"); };
+    var fillIn = function (it) { return it.querySelector("input.fillin"); };
+    var typed = function (it) { var f = fillIn(it); return f ? f.value.trim() : ""; };
+    var answered = function (it) { return !!it.querySelector("input:checked") || typed(it) !== ""; };
     // true, false, or null when nothing was picked. The right options carry
     // class "right" only where the page already shows the answer.
     var verdict = function (it) {
@@ -154,18 +156,48 @@
         if (inp.checked) any = true;
         if (right !== inp.checked) ok = false;
       });
+      if (!any && typed(it) !== "") return false; // typed text that matches nothing
       return any ? ok : null;
     };
+    // Typed answers: the text box ticks the hidden option it matches (same
+    // rule as the server: trimmed, inner spaces collapsed, case kept unless
+    // the item folds case). Accepted spellings tick the right option.
+    items.forEach(function (it) {
+      var box = it.querySelector("[data-fill]"), f = fillIn(it);
+      if (!box || !f) return;
+      var fold = box.hasAttribute("data-fold");
+      var norm = function (s) { s = String(s).trim().split(/\s+/).join(" "); return fold ? s.toLowerCase() : s; };
+      var sync = function () {
+        var t = norm(f.value), hit = null;
+        options(it).forEach(function (o) { if (t && norm(o.getAttribute("data-text") || "") === t) hit = o; });
+        if (!hit && t) {
+          box.querySelectorAll("[data-acc]").forEach(function (d) {
+            if (norm(d.getAttribute("value") || "") === t) hit = box.querySelector("label.right input");
+          });
+        }
+        options(it).forEach(function (o) { o.checked = o === hit; });
+      };
+      f.addEventListener("input", function () { sync(); paint(); save(); });
+      f.addEventListener("change", sync);
+      f.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" || ev.isComposing) return;
+        ev.preventDefault(); // never submit the whole form from a text box
+        sync();
+        forward();
+      });
+      it._fillSync = sync;
+    });
 
     var save = function () {
       if (!key || !store || restoring) return;
-      var a = {};
+      var a = {}, tx = {};
       items.forEach(function (it, k) {
         var v = [];
         it.querySelectorAll("input:checked").forEach(function (x) { v.push(x.value); });
         if (v.length) a[ids[k]] = v;
+        if (typed(it)) tx[ids[k]] = fillIn(it).value.slice(0, 200);
       });
-      try { store.setItem(key, JSON.stringify({ t: Date.now(), i: cur, a: a, f: flags, r: shown })); } catch (e) { /* storage off */ }
+      try { store.setItem(key, JSON.stringify({ t: Date.now(), i: cur, a: a, x: tx, f: flags, r: shown })); } catch (e) { /* storage off */ }
     };
 
     var paint = function () {
@@ -189,6 +221,7 @@
       shown[ids[k]] = 1;
       if (d) d.open = true;
       it.classList.add("checked");
+      if (fillIn(it)) fillIn(it).readOnly = true;
       var v = verdict(it), line = it.querySelector("[data-verdict]");
       it.classList.toggle("is-right", v === true);
       it.classList.toggle("is-wrong", v === false);
@@ -260,6 +293,8 @@
         items.forEach(function (it, k) {
           var v = (s.a || {})[ids[k]];
           if (v) options(it).forEach(function (x) { x.checked = v.indexOf(x.value) >= 0; });
+          var tv = (s.x || {})[ids[k]];
+          if (tv && fillIn(it)) { fillIn(it).value = String(tv).slice(0, 200); if (it._fillSync) it._fillSync(); }
         });
         flags = s.f || {};
         cur = Math.min(Math.max(0, parseInt(s.i, 10) || 0), items.length - 1);
@@ -293,6 +328,11 @@
         if (/^[1-9]$/.test(k)) idx = parseInt(k, 10) - 1;
         else if (/^[a-z]$/i.test(k)) idx = k.toLowerCase().charCodeAt(0) - 97;
         if (flag && (k === "f" || k === "F") && opts.length < 6) { flag.click(); return true; }
+        if (fillIn(items[cur])) {
+          // Typed items take no letter keys: any key starts typing instead.
+          if (k.length === 1 && !shown[ids[cur]]) fillIn(items[cur]).focus();
+          return false;
+        }
         if (idx >= 0 && idx < opts.length) {
           if (!shown[ids[cur]]) {
             var o = opts[idx];
@@ -375,7 +415,8 @@
       var total = form.querySelectorAll("fieldset.q").length;
       var answered = 0;
       form.querySelectorAll("fieldset.q").forEach(function (fs) {
-        if (fs.querySelector("input:checked")) answered++;
+        var ft = fs.querySelector("input.fillin");
+        if (fs.querySelector("input:checked") || (ft && ft.value.trim())) answered++;
       });
       if (answered < total && msg && !window.confirm(msg)) {
         ev.preventDefault();

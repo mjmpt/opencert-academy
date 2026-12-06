@@ -1,0 +1,31 @@
+id: pcep-q-0110
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function is def connect(host, port=22): return host + \":\" + str(port)."
+question: "What does print(connect(\"web1\")) display?"
+options:
+  - { id: a, text: "web1:22" }
+  - { id: b, text: "web1:" }
+  - { id: c, text: "A TypeError for the missing port" }
+  - { id: d, text: "web1:port" }
+answer: [a]
+explanation:
+  correct: "When an argument is left out, the default value is used."
+  wrong:
+    b: "The default value is used."
+    c: "port has a default."
+    d: "The value is converted, not the name."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Defining Functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

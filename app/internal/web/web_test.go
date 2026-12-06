@@ -53,6 +53,7 @@ type env struct {
 	ts   *httptest.Server
 	mail *memMail
 	st   *store.Store
+	lib  *content.Library
 }
 
 func newEnv(t *testing.T, private bool) *env {
@@ -90,7 +91,7 @@ func newEnvWith(t *testing.T, private bool, tweak func(*Config)) *env {
 	}
 	ts := httptest.NewServer(srv.Handler())
 	t.Cleanup(ts.Close)
-	return &env{t, ts, mm, st}
+	return &env{t, ts, mm, st, lib}
 }
 
 type client struct {

@@ -1,0 +1,31 @@
+id: pcep-q-0050
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer lists a numeric sequence."
+question: "print(list(range(2, 10, 3))) displays ____."
+options:
+  - { id: a, text: "[2, 5, 8, 10]" }
+  - { id: b, text: "[2, 5, 8, 11]" }
+  - { id: c, text: "[2, 3, 4]" }
+  - { id: d, text: "[2, 5, 8]" }
+answer: [d]
+explanation:
+  correct: "range starts at 2 and adds 3 while the value is below 10."
+  wrong:
+    a: "The stop value is never reached."
+    b: "11 is beyond the stop."
+    c: "The step is 3."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["The range() Function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

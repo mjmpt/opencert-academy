@@ -1,0 +1,30 @@
+id: jse-q-0066
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team lists lines of code that may throw, and two of them raise a `RangeError`."
+question: "Select the TWO lines that raise a `RangeError`."
+options:
+  - { id: a, text: "`new Array(-1)`" }
+  - { id: b, text: "`console.log(missingName)`" }
+  - { id: c, text: "`(2).toFixed(101)`" }
+  - { id: d, text: "`null.id`" }
+answer: [a, c]
+explanation:
+  correct: "A `RangeError` means a value outside its allowed range, and both lines ask for a length or a precision that is not allowed."
+  wrong:
+    b: "A name that does not exist raises a `ReferenceError`."
+    d: "Reading a property of null raises a `TypeError`."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError
+    title: "RangeError (MDN)"
+    checked: 2026-12-06
+    expect: ["RangeError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

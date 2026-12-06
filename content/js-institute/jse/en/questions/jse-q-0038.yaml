@@ -1,0 +1,31 @@
+id: jse-q-0038
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A loop in the calendar code never ends and freezes the browser tab."
+question: "A `while` loop keeps running forever. What is the usual cause?"
+options:
+  - { id: a, text: "The condition is checked after the body" }
+  - { id: b, text: "The body has no braces" }
+  - { id: c, text: "Nothing inside the body changes what the condition depends on" }
+  - { id: d, text: "The loop has no `default` label" }
+answer: [c]
+explanation:
+  correct: "A `while` loop checks its condition before each pass, so it ends only when something in the body makes that condition false."
+  wrong:
+    a: "That is what a `do...while` loop does."
+    b: "A body without braces still runs, and it still ends if the condition changes."
+    d: "A `default` label belongs to a `switch`, not to a `while` loop."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while
+    title: "while (MDN)"
+    checked: 2026-12-06
+    expect: ["while"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

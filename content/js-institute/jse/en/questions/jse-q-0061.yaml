@@ -1,0 +1,30 @@
+id: jse-q-0061
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code review of the price list helpers asks what each array method gives back."
+question: "Select the TWO statements about `map`, `filter` and `sort` that are true."
+options:
+  - { id: a, text: "`map` returns `undefined` and prints the values" }
+  - { id: b, text: "`filter` returns a new array with the elements that pass the test" }
+  - { id: c, text: "`sort` compares the elements as text when you give it no compare function" }
+  - { id: d, text: "`forEach` returns a new array of the callback results" }
+answer: [b, c]
+explanation:
+  correct: "`filter` gives a new array of the elements that pass the test, and `sort` with no compare function converts the elements to text and compares them as text."
+  wrong:
+    a: "`map` collects the callback results into a new array."
+    d: "`forEach` returns undefined; `map` does that."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+    title: "Array.prototype.map() (MDN)"
+    checked: 2026-12-06
+    expect: ["map"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

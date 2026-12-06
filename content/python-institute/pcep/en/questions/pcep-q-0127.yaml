@@ -1,0 +1,31 @@
+id: pcep-q-0127
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script has a try block with int(\"x\"). The matching except ValueError branch prints bad."
+question: "What is displayed?"
+options:
+  - { id: a, text: "bad" }
+  - { id: b, text: "x" }
+  - { id: c, text: "Nothing, the error stops the script" }
+  - { id: d, text: "A traceback" }
+answer: [a]
+explanation:
+  correct: "int(\"x\") raises ValueError, and the matching except branch runs."
+  wrong:
+    b: "The text is not printed."
+    c: "The exception is handled."
+    d: "The exception is caught."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Handling Exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

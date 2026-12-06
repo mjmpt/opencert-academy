@@ -1,0 +1,31 @@
+id: jse-q-0017
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A form field holds the text \"12px\", and the code must turn it into a number."
+question: "What does `console.log(Number(\"12px\"))` print?"
+options:
+  - { id: a, text: "NaN" }
+  - { id: b, text: "12" }
+  - { id: c, text: "0" }
+  - { id: d, text: "\"12px\"" }
+answer: [a]
+explanation:
+  correct: "Number converts the whole text and gives NaN when any part cannot be read as a number. The text \"12px\" has letters at the end, so the result is NaN."
+  wrong:
+    b: "That is the result of parseInt, which reads the leading number and stops at the p."
+    c: "That is what Number gives for an empty string, not for text with letters."
+    d: "Number does not return the text unchanged; it tries to convert it."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
+    title: "Number (MDN)"
+    checked: 2026-12-06
+    expect: ["NaN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

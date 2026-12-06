@@ -1,0 +1,31 @@
+id: pcep-q-0108
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A function is def log(m): print(m). The script runs r = log(\"a\") and then print(r is None)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "a only" }
+  - { id: b, text: "a, then True" }
+  - { id: c, text: "a, then False" }
+  - { id: d, text: "True only" }
+answer: [b]
+explanation:
+  correct: "A function without return gives back None, so r is None."
+  wrong:
+    a: "The second print shows a Boolean."
+    c: "The function has no return statement."
+    d: "The function prints a first."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["return"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0131
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A try statement has an except Exception branch first and an except ValueError branch second."
+question: "What is the effect of this order?"
+options:
+  - { id: a, text: "ValueError is handled by the second branch" }
+  - { id: b, text: "Both branches run for a ValueError" }
+  - { id: c, text: "A SyntaxError" }
+  - { id: d, text: "The second branch can never run, because the first one matches every ValueError" }
+answer: [d]
+explanation:
+  correct: "Branches are checked in order, and ValueError is a kind of Exception. Put specific handlers first."
+  wrong:
+    a: "The first matching branch wins."
+    b: "Only one branch runs."
+    c: "The order is legal."
+sources:
+  - url: https://docs.python.org/3/tutorial/errors.html
+    title: "Errors and Exceptions (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Handling Exceptions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

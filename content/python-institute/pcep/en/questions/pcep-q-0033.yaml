@@ -1,0 +1,31 @@
+id: pcep-q-0033
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script has x = 5, then if x > 3: print(\"A\") else: print(\"B\"), then a last line print(\"C\") that is not indented."
+question: "What does it print?"
+options:
+  - { id: a, text: "A only" }
+  - { id: b, text: "A, then C on the next line" }
+  - { id: c, text: "B, then C" }
+  - { id: d, text: "A, B, then C" }
+answer: [b]
+explanation:
+  correct: "The condition is true, so the if block runs and the else block is skipped. The last line always runs."
+  wrong:
+    a: "The last print is outside the if statement."
+    c: "The condition is true."
+    d: "Only one branch of if-else runs."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["if Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

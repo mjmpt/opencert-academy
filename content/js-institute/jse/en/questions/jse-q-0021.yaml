@@ -1,0 +1,31 @@
+id: jse-q-0021
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas writes a check for even numbers in the seating plan."
+question: "The operator that gives the remainder of a division is ____."
+options:
+  - { id: a, text: "%" }
+  - { id: b, text: "/" }
+  - { id: c, text: "**" }
+  - { id: d, text: "^" }
+answer: [a]
+explanation:
+  correct: "The % operator returns what is left after the division, and it is the usual way to test even and odd numbers."
+  wrong:
+    b: "That operator divides and gives a decimal result."
+    c: "That operator raises a number to a power."
+    d: "In JavaScript, ^ is the bitwise XOR operator, not the remainder."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder
+    title: "Remainder (%) (MDN)"
+    checked: 2026-12-06
+    expect: ["remainder"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

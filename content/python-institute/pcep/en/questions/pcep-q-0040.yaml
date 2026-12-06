@@ -1,0 +1,31 @@
+id: pcep-q-0040
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A chain tests if n > 0, then elif n > 10, then else."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "The elif runs for n equal to 20" }
+  - { id: b, text: "The else runs for n equal to 5" }
+  - { id: c, text: "The elif branch can never run" }
+  - { id: d, text: "The else runs for every positive n" }
+answer: [c]
+explanation:
+  correct: "Every n greater than 10 is also greater than 0, so the first branch always catches it. The elif is unreachable."
+  wrong:
+    a: "The first test already caught it."
+    b: "5 is greater than 0."
+    d: "Positive numbers match the first test."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["elif"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

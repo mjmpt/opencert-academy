@@ -1,0 +1,31 @@
+id: pcep-q-0123
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs items = [1, 2, 3] and then print(items[5])."
+question: "Which exception is raised?"
+options:
+  - { id: a, text: "KeyError" }
+  - { id: b, text: "ValueError" }
+  - { id: c, text: "NameError" }
+  - { id: d, text: "IndexError" }
+answer: [d]
+explanation:
+  correct: "A position outside the list raises IndexError."
+  wrong:
+    a: "That is for dictionaries."
+    b: "The value type is fine."
+    c: "items exists."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["IndexError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

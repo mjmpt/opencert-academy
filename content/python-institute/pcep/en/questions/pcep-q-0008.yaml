@@ -1,0 +1,31 @@
+id: pcep-q-0008
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script has the line if ready: followed by a print call that starts at the same indentation as the if line."
+question: "What happens when Python compiles the file?"
+options:
+  - { id: a, text: "An IndentationError, because the block after the colon is missing" }
+  - { id: b, text: "The print call becomes part of the if block automatically" }
+  - { id: c, text: "A NameError for the variable ready" }
+  - { id: d, text: "The if line is ignored and the rest runs" }
+answer: [a]
+explanation:
+  correct: "A line that ends with a colon needs an indented block under it. Without one, Python reports an IndentationError before running."
+  wrong:
+    b: "Python never guesses block membership."
+    c: "A NameError needs a run, and the file does not even compile."
+    d: "Python does not ignore an invalid statement."
+sources:
+  - url: https://docs.python.org/3/reference/lexical_analysis.html
+    title: "Lexical analysis (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Indentation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

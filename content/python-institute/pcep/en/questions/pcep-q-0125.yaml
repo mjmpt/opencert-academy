@@ -1,0 +1,31 @@
+id: pcep-q-0125
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script sets total = 5 and then prints totl by mistake."
+question: "Which exception is raised?"
+options:
+  - { id: a, text: "ValueError" }
+  - { id: b, text: "KeyError" }
+  - { id: c, text: "NameError" }
+  - { id: d, text: "TypeError" }
+answer: [c]
+explanation:
+  correct: "A name that was never defined raises NameError."
+  wrong:
+    a: "No conversion is involved."
+    b: "No dictionary is used."
+    d: "No operation is applied."
+sources:
+  - url: https://docs.python.org/3/library/exceptions.html
+    title: "Built-in Exceptions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["NameError"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

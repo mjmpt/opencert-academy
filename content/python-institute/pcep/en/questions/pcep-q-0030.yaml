@@ -1,0 +1,31 @@
+id: pcep-q-0030
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script calls four conversions."
+question: "Which call raises a ValueError?"
+options:
+  - { id: a, text: "int(\"3.5\")" }
+  - { id: b, text: "float(\"3.5\")" }
+  - { id: c, text: "int(3.5)" }
+  - { id: d, text: "str(3.5)" }
+answer: [a]
+explanation:
+  correct: "int() accepts only strings that look like whole numbers. Use int(float(\"3.5\")) for this case."
+  wrong:
+    b: "A valid decimal string converts."
+    c: "A float converts by truncation."
+    d: "Anything can be converted to text."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["int", "float"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0116
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A function is def show(a, b=2, *args, **kwargs): print(args). The call is show(1, 9, 8, 7, x=5)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "(9, 8, 7)" }
+  - { id: b, text: "(1, 9, 8, 7)" }
+  - { id: c, text: "(8, 7)" }
+  - { id: d, text: "{'x': 5}" }
+answer: [c]
+explanation:
+  correct: "The values 1 and 9 fill a and b. The rest, 8 and 7, are collected in the tuple args."
+  wrong:
+    a: "9 goes to b."
+    b: "1 goes to a and 9 goes to b."
+    d: "That is kwargs."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Arbitrary Argument Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

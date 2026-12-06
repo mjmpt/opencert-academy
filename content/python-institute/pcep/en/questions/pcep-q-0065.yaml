@@ -1,0 +1,31 @@
+id: pcep-q-0065
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs: a = [1, 2, 3], then b = a, then b.append(4), then print(a)."
+question: "What is displayed?"
+options:
+  - { id: a, text: "[1, 2, 3, 4]" }
+  - { id: b, text: "[1, 2, 3]" }
+  - { id: c, text: "[4]" }
+  - { id: d, text: "An error, because lists cannot be shared" }
+answer: [a]
+explanation:
+  correct: "Both names refer to one list, so a change through b is visible through a. Use a[:] for an independent copy."
+  wrong:
+    b: "b = a gives the same list a second name."
+    c: "append adds to the existing list."
+    d: "Several names may refer to one list."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["More on Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

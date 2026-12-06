@@ -1,0 +1,31 @@
+id: ai103-q-0048
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team plans a new project that uses Azure Language sentiment analysis."
+question: "What does the documentation say?"
+options:
+  - { id: a, text: "Sentiment analysis retires from Azure Language on March 31, 2029, so new projects should use Foundry models" }
+  - { id: b, text: "Sentiment analysis is recommended for all new development" }
+  - { id: c, text: "Sentiment analysis moved to Content Safety" }
+  - { id: d, text: "Sentiment analysis retires in 2026" }
+answer: [a]
+explanation:
+  correct: "Sentiment analysis, opinion mining and summarization retire from Azure Language on March 31, 2029."
+  wrong:
+    b: "It is scheduled to retire."
+    c: "It did not move."
+    d: "The date is March 31, 2029."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/overview
+    title: "Sentiment analysis overview"
+    checked: 2026-12-06
+    expect: ["retire from Azure Language on March 31, 2029"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

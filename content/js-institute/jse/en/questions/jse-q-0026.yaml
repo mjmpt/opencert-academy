@@ -1,0 +1,31 @@
+id: jse-q-0026
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A default quantity of zero was replaced by a default value, and the page showed the wrong seat count."
+question: "What does `console.log(0 ?? 10)` print?"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "10" }
+  - { id: c, text: "null" }
+  - { id: d, text: "undefined" }
+answer: [a]
+explanation:
+  correct: "The ?? operator replaces only null and undefined, so the number 0 is kept. The || operator would have replaced it, because 0 is falsy."
+  wrong:
+    b: "That is what 0 || 10 gives, because || replaces every falsy value."
+    c: "Neither side is null here, and ?? only looks for null and undefined."
+    d: "The right side runs only when the left side is null or undefined."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing
+    title: "Nullish coalescing operator (??) (MDN)"
+    checked: 2026-12-06
+    expect: ["??"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

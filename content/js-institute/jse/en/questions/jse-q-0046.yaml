@@ -1,0 +1,31 @@
+id: jse-q-0046
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The free ticket check gives the same result every time, and the console shows no error."
+question: "Code runs `let price = 20; if (price = 0) { console.log(\"free\"); } else { console.log(\"paid\"); }`. What is printed?"
+options:
+  - { id: a, text: "`free`" }
+  - { id: b, text: "A `SyntaxError` is thrown" }
+  - { id: c, text: "A `TypeError` is thrown" }
+  - { id: d, text: "`paid`" }
+answer: [d]
+explanation:
+  correct: "The single `=` is an assignment, so `price` becomes 0, and 0 is falsy, so the `else` block runs. A test would need `===`."
+  wrong:
+    a: "The assignment gives 0, which is falsy, so the `else` block runs."
+    b: "The line is valid code, so the assignment simply runs."
+    c: "A number can be assigned to a variable, so no error occurs."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else
+    title: "if...else (MDN)"
+    checked: 2026-12-06
+    expect: ["if"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

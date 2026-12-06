@@ -1,0 +1,31 @@
+id: pcep-q-0045
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Four loops are proposed in a code review."
+question: "Which one is an infinite loop?"
+options:
+  - { id: a, text: "n = 0, then while n < 5: n += 1" }
+  - { id: b, text: "n = 5, then while n > 0: n -= 1" }
+  - { id: c, text: "n = 0, then while n < 5: print(n) with no update" }
+  - { id: d, text: "n = 9, then while n < 5: n += 1" }
+answer: [c]
+explanation:
+  correct: "Without an update, the condition never changes and the loop never ends."
+  wrong:
+    a: "The control variable grows to 5."
+    b: "The control variable falls to 0."
+    d: "The condition is false at the start, so the loop never runs."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["while"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

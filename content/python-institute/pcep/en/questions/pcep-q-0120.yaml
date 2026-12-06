@@ -1,0 +1,31 @@
+id: pcep-q-0120
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script sets limit = 10. A function contains only the lines limit += 1 and return limit. It is called."
+question: "What happens?"
+options:
+  - { id: a, text: "It returns 11" }
+  - { id: b, text: "It returns 1" }
+  - { id: c, text: "An UnboundLocalError is raised" }
+  - { id: d, text: "A SyntaxError" }
+answer: [c]
+explanation:
+  correct: "limit += 1 makes limit local, and the local has no value yet when the addition starts."
+  wrong:
+    a: "The assignment makes limit local."
+    b: "A local variable would not start at 0."
+    d: "The code is valid."
+sources:
+  - url: https://docs.python.org/3/reference/executionmodel.html
+    title: "Execution model (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

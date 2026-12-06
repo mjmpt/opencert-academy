@@ -21,14 +21,17 @@ sources:
   ISC2: https://www.isc2.org/certifications
   Juniper Networks (HPE Juniper Networking): https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html
   HPE Aruba Networking: https://certification-learning.hpe.com/tr/certifications
+  Python Institute (OpenEDG): https://pythoninstitute.org/pcep
+  JS Institute (OpenEDG): https://jsinstitute.org/jse-certification
 
-# Domains: cloud, networking, security, ai.
+# Domains: cloud, networking, security, ai, development.
 roles:
   - { id: cloud, domains: [cloud], adjacent: [security, networking] }
   - { id: network, domains: [networking], adjacent: [security, cloud] }
   - { id: soc, domains: [security], adjacent: [networking, cloud] }
   - { id: secarch, domains: [security], adjacent: [cloud, ai] }
   - { id: ai, domains: [ai], adjacent: [cloud, security] }
+  - { id: dev, domains: [development], adjacent: [cloud, ai] }
 
 # Adjacent skills: why a second area helps, and good first certifications in it.
 adjacent:
@@ -41,6 +44,8 @@ adjacent:
   - { from: security, to: ai, certs: [aws-aif, ms-ai901, g-genai] }
   - { from: ai, to: cloud, certs: [aws-clf, ms-az900, g-ace] }
   - { from: ai, to: security, certs: [ms-sc900, ct-sec, isc2-cc] }
+  - { from: development, to: cloud, certs: [ms-az900, aws-clf, g-cdl, aws-dev] }
+  - { from: development, to: ai, certs: [ms-ai901, aws-aif, ms-ai103] }
 
 certs:
   # Microsoft (role-based: fundamentals, associate, expert)
@@ -51,7 +56,8 @@ certs:
   - { id: ms-sc200, vendor: Microsoft, code: SC-200, name: "Security Operations Analyst Associate", level: 2, domains: [security], exam: sc-200, next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" }
   - { id: ms-sc300, vendor: Microsoft, code: SC-300, name: "Identity and Access Administrator Associate", level: 2, domains: [security], next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/" }
   - { id: ms-sc100, vendor: Microsoft, code: SC-100, name: "Cybersecurity Architect Expert", level: 4, domains: [security], url: "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/" }
-  - { id: ms-ai901, vendor: Microsoft, code: AI-901, name: "Azure AI Fundamentals", level: 1, domains: [ai], exam: ai-901, url: "https://learn.microsoft.com/en-us/credentials/browse/" }
+  - { id: ms-ai901, vendor: Microsoft, code: AI-901, name: "Azure AI Fundamentals", level: 1, domains: [ai], exam: ai-901, next: [ms-ai103], url: "https://learn.microsoft.com/en-us/credentials/browse/" }
+  - { id: ms-ai103, short: "AI Apps and Agents Developer", vendor: Microsoft, code: AI-103, name: "Azure AI Apps and Agents Developer Associate", level: 2, domains: [ai, development], exam: ai-103, url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/" }
 
   # AWS (foundational, associate, professional, specialty)
   - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
@@ -120,3 +126,7 @@ certs:
   - { id: h-aca-ns, short: "ACA Network Security", vendor: HPE Aruba Networking, name: "Certified Associate, Network Security", level: 2, domains: [security, networking], next: [h-acp-ns], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACA-NS" }
   - { id: h-acp-ns, short: "ACP Network Security", vendor: HPE Aruba Networking, name: "Certified Professional, Network Security", level: 3, domains: [security, networking], next: [h-acx-ns], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACP-NS" }
   - { id: h-acx-ns, short: "ACX Network Security", vendor: HPE Aruba Networking, name: "Certified Expert, Network Security", level: 4, domains: [security, networking], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACX-NS" }
+
+  # Programming languages (OpenEDG institutes: entry, associate, professional)
+  - { id: py-pcep, vendor: "Python Institute (OpenEDG)", code: PCEP-30-03, name: "PCEP: Certified Entry-Level Python Programmer", level: 1, domains: [development], exam: pcep, url: "https://pythoninstitute.org/pcep" }
+  - { id: js-jse, vendor: "JS Institute (OpenEDG)", code: JSE-40-01, name: "JSE: Certified Entry-Level JavaScript Programmer", level: 1, domains: [development], exam: jse, url: "https://jsinstitute.org/jse-certification" }

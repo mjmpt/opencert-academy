@@ -1,0 +1,31 @@
+id: pcep-q-0064
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A list is nums = [10, 20, 30, 40, 50, 60]."
+question: "print(nums[::2]) displays ____."
+options:
+  - { id: a, text: "[20, 40, 60]" }
+  - { id: b, text: "[10, 20]" }
+  - { id: c, text: "[10, 30, 50]" }
+  - { id: d, text: "[60, 40, 20]" }
+answer: [c]
+explanation:
+  correct: "The step 2 takes every second element starting from the first."
+  wrong:
+    a: "The slice starts at index 0."
+    b: "The step is 2, not the stop."
+    d: "A negative step would be needed."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["slice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: jse-q-0011
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A code review flags every use of var in a new file."
+question: "Select the TWO statements about var that are true."
+options:
+  - { id: a, text: "A var declared inside an if block is visible after the block" }
+  - { id: b, text: "Declaring the same var name twice in one scope raises a SyntaxError" }
+  - { id: c, text: "A var read before its declaration line holds `undefined`" }
+  - { id: d, text: "var is block scoped, like let and const" }
+answer: [a, c]
+explanation:
+  correct: "var is function scoped, so a var in a block lives on after the block, and hoisting gives it the value undefined before its declaration line runs."
+  wrong:
+    b: "var allows redeclaration in the same scope."
+    d: "var is function scoped and ignores blocks."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
+    title: "var (MDN)"
+    checked: 2026-12-06
+    expect: ["hoist"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

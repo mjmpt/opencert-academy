@@ -1,0 +1,31 @@
+id: pcep-q-0104
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer starts a new function named greet."
+question: "The keyword that begins a function definition is ____."
+options:
+  - { id: a, text: "function" }
+  - { id: b, text: "fun" }
+  - { id: c, text: "def" }
+  - { id: d, text: "define" }
+answer: [c]
+explanation:
+  correct: "Functions are defined with the def keyword, a name, parentheses and a colon."
+  wrong:
+    a: "Not a Python keyword."
+    b: "Not a Python keyword."
+    d: "Not a Python keyword."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["def"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

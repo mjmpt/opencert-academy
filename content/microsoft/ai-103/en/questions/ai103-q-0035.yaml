@@ -1,0 +1,31 @@
+id: ai103-q-0035
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A project still calls a dall-e-3 deployment, and requests fail."
+question: "What is the reason and the fix?"
+options:
+  - { id: a, text: "DALL-E 3 now needs a mask" }
+  - { id: b, text: "Images must be smaller than 50 pixels" }
+  - { id: c, text: "dall-e-3 is retired, so use a gpt-image deployment" }
+  - { id: d, text: "The Responses API cannot create images" }
+answer: [c]
+explanation:
+  correct: "dall-e-3 was retired, and image generation uses gpt-image models."
+  wrong:
+    a: "A mask is for editing, not for the retirement."
+    b: "This is not the cause."
+    d: "This is not the cause."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+    title: "Image generation"
+    checked: 2026-12-06
+    expect: ["gpt-image", "mask"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

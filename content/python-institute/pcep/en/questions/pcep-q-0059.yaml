@@ -1,0 +1,31 @@
+id: pcep-q-0059
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.5]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Inside a loop, a line must be ignored and the next item processed."
+question: "The keyword that skips the rest of the current iteration is ____."
+options:
+  - { id: a, text: "break" }
+  - { id: b, text: "continue" }
+  - { id: c, text: "pass" }
+  - { id: d, text: "next" }
+answer: [b]
+explanation:
+  correct: "continue jumps to the next iteration."
+  wrong:
+    a: "It ends the whole loop."
+    c: "It does nothing and the rest of the block still runs."
+    d: "Not a Python keyword."
+sources:
+  - url: https://docs.python.org/3/reference/simple_stmts.html
+    title: "Simple statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["continue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0115
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer checks four function headers."
+question: "Which header is valid?"
+options:
+  - { id: a, text: "def f(**kwargs, *args, a):" }
+  - { id: b, text: "def f(a, b=2, *args, **kwargs):" }
+  - { id: c, text: "def f(b=2, a, *args):" }
+  - { id: d, text: "def f(*args, a, **kwargs, b):" }
+answer: [b]
+explanation:
+  correct: "The order is required parameters, defaults, *args, then **kwargs."
+  wrong:
+    a: "The order is wrong."
+    c: "A required parameter cannot follow a default."
+    d: "**kwargs must be last."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Arbitrary Argument Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

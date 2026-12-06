@@ -1,0 +1,30 @@
+id: pcep-q-0023
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer checks four comparisons."
+question: "Which TWO expressions evaluate to True?"
+options:
+  - { id: a, text: "1 < 2 < 3" }
+  - { id: b, text: "\"a\" < \"b\"" }
+  - { id: c, text: "5 != 5" }
+  - { id: d, text: "not (3 > 2)" }
+answer: [a, b]
+explanation:
+  correct: "Chained comparisons work like and, and strings compare by character code."
+  wrong:
+    c: "Equal values make != False."
+    d: "3 > 2 is True, so not gives False."
+sources:
+  - url: https://docs.python.org/3/reference/expressions.html
+    title: "Expressions (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["Comparisons"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

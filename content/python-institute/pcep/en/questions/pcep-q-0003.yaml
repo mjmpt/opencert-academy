@@ -1,0 +1,31 @@
+id: pcep-q-0003
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainee asks how CPython runs a file named report.py."
+question: "Which description is correct?"
+options:
+  - { id: a, text: "The source is translated once into machine code for the processor, then discarded" }
+  - { id: b, text: "Each character is executed directly by the processor" }
+  - { id: c, text: "The source is first converted to a spreadsheet of tokens, then printed" }
+  - { id: d, text: "The source is compiled to bytecode, and the interpreter then runs the bytecode" }
+answer: [d]
+explanation:
+  correct: "CPython compiles the source to bytecode, and a virtual machine interprets that bytecode."
+  wrong:
+    a: "CPython does not produce native machine code for the whole program."
+    b: "The processor cannot read Python source."
+    c: "Not a step of execution."
+sources:
+  - url: https://docs.python.org/3/glossary.html
+    title: "Glossary (Python documentation)"
+    checked: 2026-12-05
+    expect: ["bytecode", "interpreted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

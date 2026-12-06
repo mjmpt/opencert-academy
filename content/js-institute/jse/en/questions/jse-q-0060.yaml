@@ -1,0 +1,31 @@
+id: jse-q-0060
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The page breaks with a `TypeError` on the line `names.forEach(report())`, where `report` is a helper function."
+question: "What is the mistake in that line?"
+options:
+  - { id: a, text: "The callback must be an arrow function" }
+  - { id: b, text: "The array must be copied before it is passed" }
+  - { id: c, text: "The brackets called `report` at once, so `forEach` received `undefined`" }
+  - { id: d, text: "`forEach` needs a second argument" }
+answer: [c]
+explanation:
+  correct: "Writing `report()` runs the function at once and gives `undefined`, so `forEach` receives no function and throws a `TypeError`."
+  wrong:
+    a: "Any function works as a callback, in any form."
+    b: "`forEach` reads the array it is given; it does not need a copy."
+    d: "Its second argument is optional."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach
+    title: "Array.prototype.forEach() (MDN)"
+    checked: 2026-12-06
+    expect: ["forEach"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

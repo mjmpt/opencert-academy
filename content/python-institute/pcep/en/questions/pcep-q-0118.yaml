@@ -1,0 +1,31 @@
+id: pcep-q-0118
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-4.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script sets count = 0, defines def process(): count = 1, calls process() three times, and prints count."
+question: "What is displayed?"
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "0" }
+  - { id: c, text: "3" }
+  - { id: d, text: "An UnboundLocalError" }
+answer: [b]
+explanation:
+  correct: "Assigning inside a function creates a local variable. The global count is untouched."
+  wrong:
+    a: "The assignment is local."
+    c: "Nothing adds up."
+    d: "The function never reads count before assigning."
+sources:
+  - url: https://docs.python.org/3/tutorial/classes.html
+    title: "Classes (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Python Scopes and Namespaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0148
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A simulation rolls a die with random.randint(1, 6)."
+question: "Which values can it return?"
+options:
+  - { id: a, text: "Only 2 to 5" }
+  - { id: b, text: "1 to 5" }
+  - { id: c, text: "1 to 6, both ends included" }
+  - { id: d, text: "0 to 6" }
+answer: [c]
+explanation:
+  correct: "randint includes both limits."
+  wrong:
+    a: "Both ends are included."
+    b: "The upper limit is included."
+    d: "The lower limit is 1."
+sources:
+  - url: https://docs.python.org/3/library/random.html
+    title: "random module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["randint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

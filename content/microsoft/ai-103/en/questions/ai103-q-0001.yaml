@@ -1,0 +1,31 @@
+id: ai103-q-0001
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team wants one deployment that sends easy prompts to a small model and hard prompts to a larger one, without writing routing code."
+question: "Which Foundry feature does this?"
+options:
+  - { id: a, text: "Fine-tuning" }
+  - { id: b, text: "A content filter" }
+  - { id: c, text: "Model router" }
+  - { id: d, text: "A provisioned deployment" }
+answer: [c]
+explanation:
+  correct: "Model router is a deployment that selects an underlying model for each prompt. Balanced is its default mode."
+  wrong:
+    a: "Fine-tuning changes a model with your data. It does not choose a model per prompt."
+    b: "A content filter screens harmful content. It does not select models."
+    d: "A provisioned deployment reserves throughput for one model."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router
+    title: "What is model router?"
+    checked: 2026-12-06
+    expect: ["model router", "Balanced"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

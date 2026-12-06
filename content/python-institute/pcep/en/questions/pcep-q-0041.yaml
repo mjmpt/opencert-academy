@@ -1,0 +1,31 @@
+id: pcep-q-0041
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script has age = 20 and member = False. It runs: if age >= 18, then inside it: if member, price = 8, else price = 12. Otherwise (outer else) price = 5."
+question: "What is price at the end?"
+options:
+  - { id: a, text: "8" }
+  - { id: b, text: "12" }
+  - { id: c, text: "5" }
+  - { id: d, text: "Undefined" }
+answer: [b]
+explanation:
+  correct: "The outer test passes, and the inner else runs because member is False."
+  wrong:
+    a: "member is False."
+    c: "The outer condition is true."
+    d: "The inner else assigns a value."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["if Statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

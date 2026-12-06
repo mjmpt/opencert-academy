@@ -1,0 +1,31 @@
+id: jse-q-0022
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas updates a visit counter with a compound assignment."
+question: "Code runs `let x = 10; x += 5;`. What does x hold after the two lines?"
+options:
+  - { id: a, text: "5" }
+  - { id: b, text: "15" }
+  - { id: c, text: "10" }
+  - { id: d, text: "105" }
+answer: [b]
+explanation:
+  correct: "The += operator adds the right side to the variable and stores the result, so x becomes 15."
+  wrong:
+    a: "That is the right side alone; the compound assignment adds it to x."
+    c: "The += line changes x, so the old value is gone."
+    d: "That would happen if the values were joined as text; += adds numbers here."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Assignment
+    title: "Assignment (=) (MDN)"
+    checked: 2026-12-06
+    expect: ["assignment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

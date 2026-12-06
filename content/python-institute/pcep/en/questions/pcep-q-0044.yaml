@@ -1,0 +1,31 @@
+id: pcep-q-0044
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs: count = 3, then while count > 0: print(count) and count -= 1."
+question: "What is printed?"
+options:
+  - { id: a, text: "3, 2, 1, each on its own line" }
+  - { id: b, text: "3, 2, 1, 0" }
+  - { id: c, text: "0, 1, 2" }
+  - { id: d, text: "Nothing" }
+answer: [a]
+explanation:
+  correct: "The condition is checked before each pass. At 0 it is false and the loop ends."
+  wrong:
+    b: "The loop stops when count reaches 0."
+    c: "The loop counts down from 3."
+    d: "The condition is true at the start."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["while"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

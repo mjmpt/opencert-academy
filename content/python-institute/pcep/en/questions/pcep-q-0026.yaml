@@ -1,0 +1,31 @@
+id: pcep-q-0026
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-1.4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script runs n = input() and the user types 5."
+question: "What does print(type(n)) display?"
+options:
+  - { id: a, text: "<class 'int'>" }
+  - { id: b, text: "<class 'float'>" }
+  - { id: c, text: "<class 'str'>" }
+  - { id: d, text: "<class 'bool'>" }
+answer: [c]
+explanation:
+  correct: "input() always returns a string, whatever the user types."
+  wrong:
+    a: "input never converts."
+    b: "input never converts."
+    d: "Not a Boolean."
+sources:
+  - url: https://docs.python.org/3/library/functions.html
+    title: "Built-in Functions (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["input"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

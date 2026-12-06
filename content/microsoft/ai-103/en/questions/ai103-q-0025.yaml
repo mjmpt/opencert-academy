@@ -1,0 +1,31 @@
+id: ai103-q-0025
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An HR agent must search a large, permissioned set of policy documents that is updated daily."
+question: "Which retrieval tool is the better fit?"
+options:
+  - { id: a, text: "A single uploaded file in a vector store" }
+  - { id: b, text: "The code interpreter" }
+  - { id: c, text: "The Azure AI Search tool (Foundry IQ)" }
+  - { id: d, text: "A memory store" }
+answer: [c]
+explanation:
+  correct: "File search suits small file sets. Azure AI Search suits large, permissioned and frequently updated content."
+  wrong:
+    a: "This suits a small set of files."
+    b: "It runs code and is not a retrieval index."
+    d: "Memory keeps user context and is not a document index."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search
+    title: "Foundry IQ tool (Azure AI Search)"
+    checked: 2026-12-06
+    expect: ["top_k", "project_connection_id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

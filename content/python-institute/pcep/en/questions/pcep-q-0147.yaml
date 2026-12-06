@@ -1,0 +1,31 @@
+id: pcep-q-0147
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script runs print(math.sqrt(16))."
+question: "What is displayed?"
+options:
+  - { id: a, text: "4" }
+  - { id: b, text: "8" }
+  - { id: c, text: "256" }
+  - { id: d, text: "4.0" }
+answer: [d]
+explanation:
+  correct: "math.sqrt always returns a float, even for perfect squares."
+  wrong:
+    a: "sqrt always returns a float."
+    b: "That would be half of 16."
+    c: "That is 16 squared."
+sources:
+  - url: https://docs.python.org/3/library/math.html
+    title: "math module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["sqrt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

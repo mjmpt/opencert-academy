@@ -1,0 +1,31 @@
+id: pcep-q-0146
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-5.2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A script removes the fractional part of a negative number."
+question: "print(math.trunc(-2.5)) displays ____."
+options:
+  - { id: a, text: "-3" }
+  - { id: b, text: "-2" }
+  - { id: c, text: "-2.5" }
+  - { id: d, text: "2" }
+answer: [b]
+explanation:
+  correct: "trunc cuts off the fraction and rounds toward zero."
+  wrong:
+    a: "That is floor."
+    c: "trunc returns an integer."
+    d: "The sign is kept."
+sources:
+  - url: https://docs.python.org/3/library/math.html
+    title: "math module (Python Library Reference)"
+    checked: 2026-12-05
+    expect: ["trunc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

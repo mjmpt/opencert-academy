@@ -1,0 +1,31 @@
+id: pcep-q-0066
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer writes ordered = [3, 1, 2].sort() and then prints ordered."
+question: "What is displayed?"
+options:
+  - { id: a, text: "[1, 2, 3]" }
+  - { id: b, text: "[3, 1, 2]" }
+  - { id: c, text: "None" }
+  - { id: d, text: "A TypeError" }
+answer: [c]
+explanation:
+  correct: "list.sort() sorts in place and returns None. Use sorted() to get a new list."
+  wrong:
+    a: "sort changes the list in place and returns nothing useful."
+    b: "The assignment stores the return value."
+    d: "The call is valid."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["More on Lists", "sort"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0082
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A script runs s = {1, 2, 3} and then print(s[0])."
+question: "What happens?"
+options:
+  - { id: a, text: "It prints 1" }
+  - { id: b, text: "It prints the smallest element" }
+  - { id: c, text: "A TypeError is raised" }
+  - { id: d, text: "A KeyError is raised" }
+answer: [c]
+explanation:
+  correct: "A set does not support indexing, because its elements have no positions."
+  wrong:
+    a: "Sets have no order and no positions."
+    b: "There is no indexing at all."
+    d: "The error is about subscripting."
+sources:
+  - url: https://docs.python.org/3/tutorial/datastructures.html
+    title: "Data Structures (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Sets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0025
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tomas guards a property read with `user && user.name` so a missing user does not crash the page."
+question: "Why does that guard not raise an error when user is undefined?"
+options:
+  - { id: a, text: "The engine converts undefined to an empty string first" }
+  - { id: b, text: "The && stops at the falsy left side and never evaluates the right side" }
+  - { id: c, text: "undefined has a name property that is empty" }
+  - { id: d, text: "The guard only works when user is null" }
+answer: [b]
+explanation:
+  correct: "The && operator uses short-circuit evaluation: when the left side is falsy, it returns it and does not evaluate the right side, so user.name is never read."
+  wrong:
+    a: "No conversion happens here; the right side is simply never run."
+    c: "undefined has no properties at all."
+    d: "It works for any falsy left side, including undefined, 0 and \"\"."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND
+    title: "Logical AND (&&) (MDN)"
+    checked: 2026-12-06
+    expect: ["&&"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

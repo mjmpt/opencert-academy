@@ -1,0 +1,31 @@
+id: jse-q-0008
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In a code review, a teammate reads a loop counter after the loop ends and expects an error."
+question: "A for loop uses a var counter: `for (var i = 0; i < 3; i++)` with an empty body. What does `console.log(i)` print after the loop?"
+options:
+  - { id: a, text: "`undefined`" }
+  - { id: b, text: "`3`" }
+  - { id: c, text: "`2`" }
+  - { id: d, text: "A ReferenceError" }
+answer: [b]
+explanation:
+  correct: "var is function scoped, so the counter is still alive after the loop and holds the last value, 3. With let, the name would not exist outside the loop."
+  wrong:
+    a: "The name exists after the loop, and the loop left the value 3 in it."
+    c: "The counter runs one extra test before the loop stops, so it ends at 3."
+    d: "The var name exists in the whole function, so reading it does not raise an error."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
+    title: "var (MDN)"
+    checked: 2026-12-06
+    expect: ["function-scoped"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

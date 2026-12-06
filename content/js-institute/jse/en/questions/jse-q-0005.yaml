@@ -1,0 +1,31 @@
+id: jse-q-0005
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new hire wants the page to load its code from a separate file named app.js."
+question: "The attribute of the script element that points to an external file is ____."
+options:
+  - { id: a, text: "href" }
+  - { id: b, text: "src" }
+  - { id: c, text: "link" }
+  - { id: d, text: "path" }
+answer: [b]
+explanation:
+  correct: "The src attribute of the script element points the browser at the external .js file. An element with src should not also hold inline code."
+  wrong:
+    a: "That attribute belongs to links, not to the script element."
+    c: "That is an element for stylesheets, not an attribute of script."
+    d: "That is not an attribute of the script element."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script
+    title: "The script element (MDN)"
+    checked: 2026-12-06
+    expect: ["src"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

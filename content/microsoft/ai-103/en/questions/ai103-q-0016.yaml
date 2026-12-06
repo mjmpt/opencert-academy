@@ -1,0 +1,31 @@
+id: ai103-q-0016
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An assistant reads web pages and emails that may hide instructions meant to hijack it."
+question: "What is the default state of document attack detection in Prompt Shields?"
+options:
+  - { id: a, text: "On for every deployment" }
+  - { id: b, text: "Always on and cannot be changed" }
+  - { id: c, text: "Off until you enable it" }
+  - { id: d, text: "Removed from Foundry" }
+answer: [c]
+explanation:
+  correct: "User prompt attack detection is on by default. Document attack detection is off by default and must be enabled."
+  wrong:
+    a: "User prompt attack detection is on by default, not document attack detection."
+    b: "It is not forced on."
+    d: "It is still a documented control."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields
+    title: "Prompt Shields"
+    checked: 2026-12-06
+    expect: ["User prompt attacks", "Document attacks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0007
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer asks Tomas what happens if a teammate tries to change a value stored in a const."
+question: "What happens when code assigns a new value to a const?"
+options:
+  - { id: a, text: "The new value is stored, and a warning is printed" }
+  - { id: b, text: "The declaration is ignored, and the old value stays" }
+  - { id: c, text: "A TypeError is raised at the assignment" }
+  - { id: d, text: "A SyntaxError stops the file before it runs" }
+answer: [c]
+explanation:
+  correct: "A const cannot be reassigned after its first value, so the assignment raises a TypeError when it runs."
+  wrong:
+    a: "Nothing is stored, and there is no warning; an error is raised."
+    b: "The line does run, but it raises an error instead of succeeding."
+    d: "The code parses fine; the error happens when the assignment runs."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const
+    title: "const (MDN)"
+    checked: 2026-12-06
+    expect: ["reassign"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

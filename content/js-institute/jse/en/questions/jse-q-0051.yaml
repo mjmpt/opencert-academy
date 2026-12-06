@@ -1,0 +1,31 @@
+id: jse-q-0051
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The receipt helper printed the price on the page, but the caller showed nothing."
+question: "Code runs `function printDouble(n) { console.log(n * 2); } const a = printDouble(4); console.log(a);`. What does the second `console.log` print?"
+options:
+  - { id: a, text: "`undefined`" }
+  - { id: b, text: "8" }
+  - { id: c, text: "`null`" }
+  - { id: d, text: "`NaN`" }
+answer: [a]
+explanation:
+  correct: "A function with no `return` gives `undefined`, so `a` holds `undefined` and the second log prints `undefined`."
+  wrong:
+    b: "The function printed 8, but the call itself gives no value."
+    c: "A function with no `return` gives undefined, not null."
+    d: "Every line of the function ran without an error, so no NaN appears."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    title: "Functions (MDN)"
+    checked: 2026-12-06
+    expect: ["return"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

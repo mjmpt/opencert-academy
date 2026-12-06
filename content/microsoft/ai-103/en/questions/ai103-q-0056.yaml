@@ -1,0 +1,31 @@
+id: ai103-q-0056
+exam: ai-103
+exam_version: "skills measured as of April 16, 2026"
+objective_ids: [ai103-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team has a custom speech model that it will use only for batch transcription."
+question: "What is true about hosting?"
+options:
+  - { id: a, text: "A hosted endpoint is always required" }
+  - { id: b, text: "The model cannot be used for batch transcription" }
+  - { id: c, text: "Training is free for every model" }
+  - { id: d, text: "A hosted deployment endpoint is not required, which can save resources" }
+answer: [d]
+explanation:
+  correct: "Except for batch transcription, a custom speech model must be deployed to a custom endpoint. Batch transcription can use it without one."
+  wrong:
+    a: "A hosted endpoint is not required for batch transcription."
+    b: "It can."
+    c: "Training can be charged for newer base models."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/custom-speech-overview
+    title: "Custom speech overview"
+    checked: 2026-12-06
+    expect: ["word error rate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jse-q-0068
+exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A helper must react differently to different errors, and the reviewer points at the wrong property."
+question: "The property of a caught error object that holds its type, such as `TypeError`, is ____."
+options:
+  - { id: a, text: "message" }
+  - { id: b, text: "stack" }
+  - { id: c, text: "name" }
+  - { id: d, text: "type" }
+answer: [c]
+explanation:
+  correct: "The `name` property holds the error type, such as `TypeError`, so the code can test it to decide what to do."
+  wrong:
+    a: "It holds the description, and its wording differs between engines."
+    b: "It holds the list of calls that led to the error."
+    d: "An error object has no property with that name."
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
+    title: "Error (MDN)"
+    checked: 2026-12-06
+    expect: ["name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

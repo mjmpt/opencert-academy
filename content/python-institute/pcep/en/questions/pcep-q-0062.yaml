@@ -1,0 +1,31 @@
+id: pcep-q-0062
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-3.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sysadmin keeps hosts = [\"web1\", \"web2\", \"db1\", \"db2\", \"cache1\"] in a script."
+question: "What does print(hosts[-2]) display?"
+options:
+  - { id: a, text: "cache1" }
+  - { id: b, text: "db2" }
+  - { id: c, text: "db1" }
+  - { id: d, text: "An IndexError" }
+answer: [b]
+explanation:
+  correct: "Negative indexes count from the end, so -1 is the last item and -2 is the one before it."
+  wrong:
+    a: "That is hosts[-1]."
+    c: "That is hosts[-3]."
+    d: "Index -2 is valid for a list of five items."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python Tutorial)"
+    checked: 2026-12-05
+    expect: ["Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pcep-q-0046
+exam: pcep
+exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+objective_ids: [pcep-2.2.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A loop doubles a value until it reaches the limit."
+question: "After n = 1 and while n < 20: n *= 2, print(n) displays ____."
+options:
+  - { id: a, text: "16" }
+  - { id: b, text: "32" }
+  - { id: c, text: "20" }
+  - { id: d, text: "31" }
+answer: [b]
+explanation:
+  correct: "n takes the values 1, 2, 4, 8, 16 and 32. At 32 the condition is false."
+  wrong:
+    a: "16 is below 20, so the loop doubles once more."
+    c: "The values are 1, 2, 4, 8, 16, 32."
+    d: "Doubling does not give this value."
+sources:
+  - url: https://docs.python.org/3/reference/compound_stmts.html
+    title: "Compound statements (Python Language Reference)"
+    checked: 2026-12-05
+    expect: ["while"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
