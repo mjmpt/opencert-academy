@@ -1,0 +1,31 @@
+id: jf-q-0024
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A teammate reads the Java Language Keywords page and asks why `true`, `false`, and `null` appear in a separate note."
+question: "How does Oracle classify `true`, `false`, and `null` in the Java language?"
+options:
+  - { id: a, text: "Unused reserved keywords like `const` and `goto`" }
+  - { id: b, text: "Valid variable names for boolean and reference fields" }
+  - { id: c, text: "Literals rather than keywords, yet still forbidden as identifiers" }
+  - { id: d, text: "Method names defined in the `java.lang.Object` class" }
+answer: [c]
+explanation:
+  correct: "Oracle notes that true, false, and null might look like keywords, but they are actually literals and still cannot be used as identifiers."
+  wrong:
+    a: "Only const and goto are unused reserved keywords; true, false, and null are literals."
+    b: "An identifier cannot have the same spelling as a boolean literal or the null literal."
+    d: "They are built-in literals in the language grammar, not methods on Object."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html
+    title: "Java Language Keywords (Oracle)"
+    checked: 2026-12-06
+    expect: ["but they are actually literals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0022
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer migrating from C++ writes `const int LIMIT = 10;` in a Java file and the compiler rejects it."
+question: "Why does `const int LIMIT = 10;` fail to compile in Java?"
+options:
+  - { id: a, text: "Constants in Java can only be declared as Strings" }
+  - { id: b, text: "`const` is a reserved keyword in Java even though it is not used" }
+  - { id: c, text: "`const` is a boolean literal like `true` and `false`" }
+  - { id: d, text: "`LIMIT` is a reserved keyword in Java" }
+answer: [b]
+explanation:
+  correct: "Java reserves both const and goto as keywords even though they are not currently used, so you cannot use const as a modifier or identifier."
+  wrong:
+    a: "Constants can be any primitive or reference type, declared using final rather than const."
+    c: "Only true, false, and null are literals; const and goto are reserved keywords."
+    d: "LIMIT is a valid identifier; the rejected token is const."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html
+    title: "Java Language Keywords (Oracle)"
+    checked: 2026-12-06
+    expect: ["const and goto are reserved"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

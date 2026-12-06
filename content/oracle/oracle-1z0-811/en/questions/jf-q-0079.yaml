@@ -1,0 +1,31 @@
+id: jf-q-0079
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer checks how `==` behaves when comparing two `char` variables initialized in different forms."
+question: "Given `char letter = 'A'; char code = 65; System.out.println(letter == code);`, what is printed?"
+options:
+  - { id: a, text: "false" }
+  - { id: b, text: "65" }
+  - { id: c, text: "true" }
+  - { id: d, text: "A compile error occurs" }
+answer: [c]
+explanation:
+  correct: "On primitive types such as char, == tests whether two primitive values are equal, and 'A' and 65 both hold the value 65, printing true."
+  wrong:
+    a: "Both variables are primitives holding the numeric value 65, so == compares their values as equal."
+    b: "The == operator evaluates to a boolean, not the numeric value of the operands."
+    d: "Assigning 65 to a char and comparing two char values with == are both valid in Java."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["two primitive values are equal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0089
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a grading script, a developer runs `int[] scores = {70, 82, 91}; for (int s : scores) { s += 5; }` and inspects `scores[0]`."
+question: "What does `scores[0]` equal after the enhanced `for` loop finishes?"
+options:
+  - { id: a, text: "`75` because `s += 5` updates the first slot in place" }
+  - { id: b, text: "`0` because `s` goes out of scope after the loop" }
+  - { id: c, text: "`70` because `s` holds only a copy of each array element" }
+  - { id: d, text: "Compilation fails because enhanced `for` variables are `final`" }
+answer: [c]
+explanation:
+  correct: "In an enhanced for loop, the loop variable receives a copy of each array value, so s += 5 updates only the local variable and leaves scores[0] at 70."
+  wrong:
+    a: "The loop variable s holds a copy of each value, not a reference to the array slot."
+    b: "Reassigning the local loop variable never clears or alters elements inside the array."
+    d: "Java lets you reassign the enhanced for variable locally without a compile error."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
+    title: "The for Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["enhanced for statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

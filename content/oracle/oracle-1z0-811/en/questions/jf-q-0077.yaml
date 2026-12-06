@@ -1,0 +1,31 @@
+id: jf-q-0077
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dispatcher ticket reports unexpected output when a `switch` statement omits a `break` after `case 'B':`."
+question: "Given `char g = 'B'; switch (g) { case 'A': case 'B': System.out.print(\"Pass \"); case 'C': System.out.print(\"Ok\"); break; default: System.out.print(\"No\"); }`, what is printed?"
+options:
+  - { id: a, text: "Pass" }
+  - { id: b, text: "Ok" }
+  - { id: c, text: "Pass OkNo" }
+  - { id: d, text: "Pass Ok" }
+answer: [d]
+explanation:
+  correct: "Statements in switch blocks fall through after matching case 'B', printing \"Pass \", continuing into case 'C' to print \"Ok\", and stopping at break."
+  wrong:
+    a: "Without a break after case 'B', execution falls through into case 'C'."
+    b: "Execution starts at the matching case 'B' and prints \"Pass \" first."
+    c: "The break at the end of case 'C' stops execution before default runs."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
+    title: "The switch Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["statements in switch blocks fall through"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

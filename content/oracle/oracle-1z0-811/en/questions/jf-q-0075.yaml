@@ -1,0 +1,31 @@
+id: jf-q-0075
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A grading helper checks `if (score >= 60) grade = 'D'; else if (score >= 90) grade = 'A'; else grade = 'F';`."
+question: "What value is assigned to `grade` when `int score = 95;`?"
+options:
+  - { id: a, text: "'A'" }
+  - { id: b, text: "'D'" }
+  - { id: c, text: "'F'" }
+  - { id: d, text: "Both 'D' and 'A'" }
+answer: [b]
+explanation:
+  correct: "Because 95 >= 60 is true first, Java runs the first branch, assigns 'D', and skips the remaining else if and else branches."
+  wrong:
+    a: "The first branch score >= 60 matches 95 before score >= 90 is ever tested."
+    c: "else runs only when every earlier condition is false."
+    d: "Only one branch of an if-else-if chain executes."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html
+    title: "The if-then and if-then-else Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["secondary path of execution"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

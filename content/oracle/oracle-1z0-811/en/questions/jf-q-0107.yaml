@@ -1,0 +1,31 @@
+id: jf-q-0107
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer calls a method that declares `throws FileNotFoundException` without wrapping the call in `try-catch` or declaring `throws` on the caller."
+question: "Why does `javac` reject this code at compile time?"
+options:
+  - { id: a, text: "`FileNotFoundException` extends `Error`, so callers must exit immediately" }
+  - { id: b, text: "`FileNotFoundException` is a `RuntimeException` and requires a `finally` block" }
+  - { id: c, text: "`FileNotFoundException` is a checked exception subject to the Catch or Specify Requirement" }
+  - { id: d, text: "Only `main` may invoke methods that declare checked exceptions" }
+answer: [c]
+explanation:
+  correct: "Checked exceptions are subject to the Catch or Specify Requirement, so code calling a method that throws FileNotFoundException must catch it or declare it with throws."
+  wrong:
+    a: "Errors are unchecked and are not subject to the Catch or Specify Requirement."
+    b: "RuntimeException subclasses are unchecked and do not require try-catch or throws."
+    d: "Any method may call code that throws a checked exception if it catches it or declares throws."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html
+    title: "The Catch or Specify Requirement (Oracle)"
+    checked: 2026-12-06
+    expect: ["Catch or Specify Requirement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

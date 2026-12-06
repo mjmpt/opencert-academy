@@ -1,0 +1,31 @@
+id: jf-q-0090
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Maya traces a backward loop over an array: `int[] nums = {10, 20, 30, 40, 50}; int sum = 0; for (int i = 4; i >= 1; i -= 2) { sum += nums[i]; }`."
+question: "What value does `sum` hold after the loop finishes?"
+options:
+  - { id: a, text: "`90`" }
+  - { id: b, text: "`80`" }
+  - { id: c, text: "`60`" }
+  - { id: d, text: "`150`" }
+answer: [b]
+explanation:
+  correct: "Starting at index 4 (50) and stepping with i -= 2 visits index 4 and index 2 (30), then stops when i reaches 0, giving 50 + 30 = 80."
+  wrong:
+    a: "Adding indices 4, 2, and 0 would give 90, but index 0 fails the i >= 1 condition."
+    c: "Indices 3 and 1 hold 40 and 20, whereas the loop starts at index 4 and steps down by 2."
+    d: "The loop uses i -= 2 to skip elements instead of summing all five slots."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
+    title: "Arrays (Oracle)"
+    checked: 2026-12-06
+    expect: ["accessed by its numerical index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

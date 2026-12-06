@@ -1,0 +1,31 @@
+id: jf-q-0074
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a code review, a developer inspects an `if` statement that omits curly braces `{}`."
+question: "Executing `int x = 2; if (x > 5) System.out.print(\"A\"); System.out.print(\"B\");` prints ____."
+options:
+  - { id: a, text: "AB" }
+  - { id: b, text: "A" }
+  - { id: c, text: "B" }
+  - { id: d, text: "nothing" }
+answer: [c]
+explanation:
+  correct: "Without braces, only System.out.print(\"A\") is inside the if-then statement, so System.out.print(\"B\") runs unconditionally and prints B."
+  wrong:
+    a: "Since x > 5 is false, the first print statement does not run."
+    b: "System.out.print(\"A\") belongs to the false if condition and is skipped."
+    d: "Only the first statement after an unbraced if is controlled by the condition; the second always runs."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html
+    title: "The if-then and if-then-else Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["most basic of all"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

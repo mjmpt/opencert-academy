@@ -1,0 +1,31 @@
+id: jf-q-0104
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainee edits `Billing.java`, runs `javac Billing.java`, sees `error: ';' expected`, and runs `java Billing` anyway."
+question: "What happens when `javac` reports compilation errors on `Billing.java`?"
+options:
+  - { id: a, text: "`javac` writes a partial `.class` file up to the failing line" }
+  - { id: b, text: "No new `.class` file is created, so `java Billing` either fails or runs an older `.class` file" }
+  - { id: c, text: "The JVM inserts the missing semicolon automatically at runtime" }
+  - { id: d, text: "`javac` compiles the valid methods and skips only the failing method" }
+answer: [b]
+explanation:
+  correct: "When javac prints compiler errors, the program did not successfully compile and no .class file is produced; running java afterward executes only an old .class file if one exists."
+  wrong:
+    a: "Whenever javac detects errors, the file did not compile and no new .class file is generated."
+    c: "The JVM executes compiled bytecode and never repairs source syntax."
+    d: "Any compilation error stops javac from emitting a new .class file for that class."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/problems/index.html
+    title: "Common Problems and Their Solutions (Oracle)"
+    checked: 2026-12-06
+    expect: ["compiler may issue a syntax error"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

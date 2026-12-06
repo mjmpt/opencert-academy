@@ -1,0 +1,130 @@
+# Oracle University, exam 1Z0-811. Facts read on 2026-12-05 from the Oracle MyLearn exam page (exam topics expanded) and dev.java/learn/java-cert-overview.
+exams:
+  - id: oracle-1z0-811
+    vendor: Oracle
+    name: "Java Foundations"
+    code: 1Z0-811
+    version: "not stated on the page (dev.java notes it uses Java 8)"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "to confirm: the MyLearn exam page does not list exam languages."
+    question_count: "60"
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "65%"
+    aliases: ["Oracle Certified Foundations Associate, Java", "Java Foundations", "1Z0811"]
+    practice: { questions: 60, minutes: 120, percent: true, pass: 65 }
+    price_usd: "to confirm (not on the MyLearn exam page)"
+    retirement: not stated
+    level: fundamentals
+    checked: 2026-12-05
+    sources:
+      - https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389
+      - https://dev.java/learn/java-cert-overview/
+    notes: "Proctored online. Credential: Oracle Certified Foundations Associate, Java. Topic weights not stated by the vendor."
+    domains:
+      - id: j8f-1
+        name: What Is Java?
+        weight: "not stated"
+        objectives:
+          - { id: j8f-1.1, name: Describe the features of Java }
+          - { id: j8f-1.2, name: Describe the real-world applications of Java }
+      - id: j8f-2
+        name: Java Basics
+        weight: "not stated"
+        objectives:
+          - { id: j8f-2.1, name: Describe the Java Development Kit (JDK) and the Java Runtime Environment (JRE) }
+          - { id: j8f-2.2, name: Describe the components of object-oriented programming }
+          - { id: j8f-2.3, name: Describe the components of a basic Java program }
+          - { id: j8f-2.4, name: Compile and execute a Java program }
+      - id: j8f-3
+        name: Basic Java Elements
+        weight: "not stated"
+        objectives:
+          - { id: j8f-3.1, name: Identify the conventions to be followed in a Java program }
+          - { id: j8f-3.2, name: Use Java reserved words }
+          - { id: j8f-3.3, name: Use single-line and multi-line comments in Java programs }
+          - { id: j8f-3.4, name: Import other Java packages to make them accessible in your code }
+          - { id: j8f-3.5, name: Describe the java.lang package }
+      - id: j8f-4
+        name: Working with Java Data Types
+        weight: "not stated"
+        objectives:
+          - { id: j8f-4.1, name: Declare and initialize variables including a variable using final }
+          - { id: j8f-4.2, name: Cast a value from one data type to another including automatic and manual promotion }
+          - { id: j8f-4.3, name: Declare and initialize a String variable }
+      - id: j8f-5
+        name: Working with Java Operators
+        weight: "not stated"
+        objectives:
+          - { id: j8f-5.1, name: "Use basic arithmetic operators to manipulate data including +, -, *, /, and %" }
+          - { id: j8f-5.2, name: Use the increment and decrement operators }
+          - { id: j8f-5.3, name: "Use relational operators including ==, !=, >, >=, <, and <=" }
+          - { id: j8f-5.4, name: Use arithmetic assignment operators }
+          - { id: j8f-5.5, name: "Use conditional operators including &&, ||, and ?" }
+          - { id: j8f-5.6, name: Describe the operator precedence and use of parenthesis }
+      - id: j8f-6
+        name: Working with the String Class
+        weight: "not stated"
+        objectives:
+          - { id: j8f-6.1, name: Develop code that uses methods from the String class }
+          - { id: j8f-6.2, name: "Format Strings using escape sequences including %d, %n, and %s" }
+      - id: j8f-7
+        name: Working with the Random and Math Classes
+        weight: "not stated"
+        objectives:
+          - { id: j8f-7.1, name: Use the Random class }
+          - { id: j8f-7.2, name: Use the Math class }
+      - id: j8f-8
+        name: Using Decision Statements
+        weight: "not stated"
+        objectives:
+          - { id: j8f-8.1, name: Use the decision making statement (if-then and if-then-else) }
+          - { id: j8f-8.2, name: Use the switch statement }
+          - { id: j8f-8.3, name: Compare how == differs between primitives and objects }
+          - { id: j8f-8.4, name: Compare two String objects by using the compareTo and equals methods }
+      - id: j8f-9
+        name: Using Looping Statements
+        weight: "not stated"
+        objectives:
+          - { id: j8f-9.1, name: Describe looping statements }
+          - { id: j8f-9.2, name: Use a for loop including an enhanced for loop }
+          - { id: j8f-9.3, name: Use a while loop }
+          - { id: j8f-9.4, name: Use a do-while loop }
+          - { id: j8f-9.5, name: "Compare and contrast the for, while, and do-while loops" }
+          - { id: j8f-9.6, name: Develop code that uses break and continue statements }
+      - id: j8f-10
+        name: Debugging and Exception Handling
+        weight: "not stated"
+        objectives:
+          - { id: j8f-10.1, name: Identify syntax and logic errors }
+          - { id: j8f-10.2, name: Use exception handling }
+          - { id: j8f-10.3, name: Handle common exceptions thrown }
+          - { id: j8f-10.4, name: Use try and catch blocks }
+      - id: j8f-11
+        name: Arrays and ArrayLists
+        weight: "not stated"
+        objectives:
+          - { id: j8f-11.1, name: Use a one-dimensional array }
+          - { id: j8f-11.2, name: Create and manipulate an ArrayList }
+          - { id: j8f-11.3, name: Traverse the elements of an ArrayList by using iterators and loops including the enhanced for loop }
+          - { id: j8f-11.4, name: Compare an array and an ArrayList }
+      - id: j8f-12
+        name: Classes and Constructors
+        weight: "not stated"
+        objectives:
+          - { id: j8f-12.1, name: Create a new class including a main method }
+          - { id: j8f-12.2, name: Use the private modifier }
+          - { id: j8f-12.3, name: Describe the relationship between an object and its members }
+          - { id: j8f-12.4, name: "Describe the difference between a class variable, an instance variable, and a local variable" }
+          - { id: j8f-12.5, name: "Develop code that creates an object's default constructor and modifies the object's fields" }
+          - { id: j8f-12.6, name: Use constructors with and without parameters }
+          - { id: j8f-12.7, name: Develop code that overloads constructors }
+      - id: j8f-13
+        name: Java Methods
+        weight: "not stated"
+        objectives:
+          - { id: j8f-13.1, name: Describe and create a method }
+          - { id: j8f-13.2, name: Create and use accessor and mutator methods }
+          - { id: j8f-13.3, name: Create overloaded methods }
+          - { id: j8f-13.4, name: Describe a static method and demonstrate its use within a program }

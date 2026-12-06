@@ -1,0 +1,31 @@
+id: jf-q-0016
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tomas saves `Main.java` and wants to compile it on the command line before running it."
+question: "Which command correctly compiles the `Main.java` source file?"
+options:
+  - { id: a, text: "`javac Main`" }
+  - { id: b, text: "`java Main.java`" }
+  - { id: c, text: "`javac Main.java`" }
+  - { id: d, text: "`javac Main.class`" }
+answer: [c]
+explanation:
+  correct: "The javac compiler requires the .java suffix on the source file name, so you run javac Main.java to produce Main.class."
+  wrong:
+    a: "Source code file names passed to javac must include the .java suffix."
+    b: "java is the launcher, not the compiler; standard compilation uses javac on the .java file."
+    d: "javac compiles .java source files, not .class bytecode files."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javac.html
+    title: "javac (Oracle)"
+    checked: 2026-12-06
+    expect: ["must have .java suffixes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

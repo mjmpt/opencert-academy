@@ -23,6 +23,7 @@ sources:
   HPE Aruba Networking: https://certification-learning.hpe.com/tr/certifications
   Python Institute (OpenEDG): https://pythoninstitute.org/pcep
   JS Institute (OpenEDG): https://jsinstitute.org/jse-certification
+  Oracle: https://dev.java/learn/java-cert-overview/
 
 # Domains: cloud, networking, security, ai, development.
 roles:
@@ -127,6 +128,7 @@ certs:
   - { id: h-acp-ns, short: "ACP Network Security", vendor: HPE Aruba Networking, name: "Certified Professional, Network Security", level: 3, domains: [security, networking], next: [h-acx-ns], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACP-NS" }
   - { id: h-acx-ns, short: "ACX Network Security", vendor: HPE Aruba Networking, name: "Certified Expert, Network Security", level: 4, domains: [security, networking], url: "https://certification-learning.hpe.com/tr/datacard/certification/ACX-NS" }
 
-  # Programming languages (OpenEDG institutes: entry, associate, professional)
+  # Programming languages (OpenEDG institutes and Oracle: entry, associate, professional)
   - { id: py-pcep, vendor: "Python Institute (OpenEDG)", code: PCEP-30-03, name: "PCEP: Certified Entry-Level Python Programmer", level: 1, domains: [development], exam: pcep, url: "https://pythoninstitute.org/pcep" }
   - { id: js-jse, vendor: "JS Institute (OpenEDG)", code: JSE-40-01, name: "JSE: Certified Entry-Level JavaScript Programmer", level: 1, domains: [development], exam: jse, url: "https://jsinstitute.org/jse-certification" }
+  - { id: ora-java, vendor: Oracle, code: 1Z0-811, name: "Java Foundations", level: 1, domains: [development], exam: oracle-1z0-811, url: "https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389" }

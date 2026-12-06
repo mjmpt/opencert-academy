@@ -1,0 +1,31 @@
+id: jf-q-0112
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.4]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A warehouse importer needs cleanup output to print whether a row succeeds or throws an exception."
+question: "The block placed after `try` or `catch` that always executes when the `try` block exits is ____."
+options:
+  - { id: a, text: "finally" }
+  - { id: b, text: "default" }
+  - { id: c, text: "throws" }
+  - { id: d, text: "catch" }
+answer: [a]
+explanation:
+  correct: "The finally block always executes when its try block exits, whether normally or via an exception, making it the right place for cleanup."
+  wrong:
+    b: "default is a branch label used inside switch statements, not try statements."
+    c: "throws appears in a method header to declare exceptions, not after a try block."
+    d: "A catch block runs only when an exception matching its parameter type is thrown."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html
+    title: "The finally Block (Oracle)"
+    checked: 2026-12-06
+    expect: ["The finally block always executes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

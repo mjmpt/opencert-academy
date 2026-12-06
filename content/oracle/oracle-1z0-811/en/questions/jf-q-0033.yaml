@@ -1,0 +1,30 @@
+id: jf-q-0033
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.5]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior developer checks which classes belong to `java.lang` so she knows what needs no `import`."
+question: "Select the TWO classes that belong to the `java.lang` package."
+options:
+  - { id: a, text: "`File`" }
+  - { id: b, text: "`String`" }
+  - { id: c, text: "`Integer`" }
+  - { id: d, text: "`Socket`" }
+answer: [b, c]
+explanation:
+  correct: "String and the primitive wrapper classes such as Integer belong to java.lang, whereas File and Socket live in other packages."
+  wrong:
+    a: "File belongs to java.io and requires an import or qualified name."
+    d: "Socket belongs to java.net and requires an import or qualified name."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/package-summary.html
+    title: "Package java.lang (Oracle)"
+    checked: 2026-12-06
+    expect: ["fundamental to the design"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

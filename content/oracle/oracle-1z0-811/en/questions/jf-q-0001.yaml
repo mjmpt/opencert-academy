@@ -1,0 +1,31 @@
+id: jf-q-0001
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new teammate reads the team wiki and asks whether Java is only a programming language like C++ or something broader."
+question: "How does Oracle define Java technology?"
+options:
+  - { id: a, text: "A compiler tool that builds native machine binaries" }
+  - { id: b, text: "Both a programming language and a software-only platform" }
+  - { id: c, text: "An operating system kernel that replaces Windows or Linux" }
+  - { id: d, text: "A browser plug-in used only for web page animations" }
+answer: [b]
+explanation:
+  correct: "Oracle defines Java technology as both a programming language and a software-only platform that runs on top of hardware-based platforms."
+  wrong:
+    a: "The javac compiler outputs bytecode for the JVM, not native processor binaries, and Java includes both a language and a platform."
+    c: "Java is a software-only platform that runs on top of other hardware-based platforms."
+    d: "Java applications run on laptops, servers, and small devices through the JVM, not only inside a browser."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html
+    title: "About the Java Technology (Oracle)"
+    checked: 2026-12-06
+    expect: ["a programming language and a platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

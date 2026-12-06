@@ -1,0 +1,30 @@
+id: jf-q-0003
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A junior developer compares Java with C++ before choosing tools for a new service."
+question: "Select the TWO advantages that Oracle attributes to Java technology."
+options:
+  - { id: a, text: "Automatic garbage collection helps avoid memory leaks" }
+  - { id: b, text: "Bytecode always runs faster than compiled native code" }
+  - { id: c, text: "Machine-independent bytecodes let compiled code run on any Java platform" }
+  - { id: d, text: "Source files compile directly to processor instructions without a VM" }
+answer: [a, c]
+explanation:
+  correct: "Oracle notes that automatic garbage collection helps avoid memory leaks and that machine-independent bytecodes let programs run consistently on any Java platform."
+  wrong:
+    b: "A platform-independent environment can be a bit slower than native code, even with virtual machine advances."
+    d: "javac compiles source files into .class files holding bytecodes for the JVM, not native processor instructions."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/changemylife.html
+    title: "How Will Java Technology Change My Life? (Oracle)"
+    checked: 2026-12-06
+    expect: ["helps you avoid memory leaks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0111
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A parser reads `\"two\"` from a CSV quantity cell and executes `int qty = Integer.parseInt(\"two\");` inside a `try` block with several `catch` handlers."
+question: "Which `catch` parameter type matches the exception thrown by `Integer.parseInt(\"two\")`?"
+options:
+  - { id: a, text: "`ArithmeticException`" }
+  - { id: b, text: "`ArrayIndexOutOfBoundsException`" }
+  - { id: c, text: "`NullPointerException`" }
+  - { id: d, text: "`NumberFormatException`" }
+answer: [d]
+explanation:
+  correct: "Parsing methods such as Integer.parseInt throw NumberFormatException when the supplied string does not contain a valid integer."
+  wrong:
+    a: "Integer.parseInt does not perform division; it throws a parsing exception."
+    b: "No array is indexed when parsing the string \"two\"."
+    c: "The literal \"two\" is a non-null String object, not null."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html
+    title: "Unchecked Exceptions (Oracle)"
+    checked: 2026-12-06
+    expect: ["result of a programming problem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

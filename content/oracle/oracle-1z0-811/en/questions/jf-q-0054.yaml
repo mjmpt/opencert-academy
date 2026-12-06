@@ -1,0 +1,31 @@
+id: jf-q-0054
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In a code review, a teammate asks how Java evaluates chained assignment operators such as `a += b *= 2;`."
+question: "Given `int a = 2; int b = 3; a += b *= 2;`, what are the final values of `a` and `b`?"
+options:
+  - { id: a, text: "a is 8 and b is 6" }
+  - { id: b, text: "a is 10 and b is 6" }
+  - { id: c, text: "a is 5 and b is 10" }
+  - { id: d, text: "a is 8 and b is 3" }
+answer: [a]
+explanation:
+  correct: "Assignment operators are evaluated from right to left, so b *= 2 first sets b to 6, and then a += 6 updates a from 2 to 8."
+  wrong:
+    b: "Assignment operators evaluate right to left, so b *= 2 runs first to produce 6, and then 2 + 6 assigns 8 to a."
+    c: "The += operator does not modify b; b *= 2 doubles b to 6."
+    d: "b *= 2 updates b in place to 6 before returning 6 to a +=."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
+    title: "Assignment, Arithmetic, and Unary Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["create compound assignments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

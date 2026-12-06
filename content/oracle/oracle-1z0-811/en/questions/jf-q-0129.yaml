@@ -1,0 +1,31 @@
+id: jf-q-0129
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a design walkthrough, Maya explains the three parts of `Ledger log = new Ledger();` to an intern."
+question: "What is the role of the `new` operator in `Ledger log = new Ledger();`?"
+options:
+  - { id: a, text: "It declares the variable `log` and binds its type to `Ledger`" }
+  - { id: b, text: "It sets the class blueprint for all future `Ledger` objects" }
+  - { id: c, text: "It allocates memory for a new `Ledger` object and returns a reference to it" }
+  - { id: d, text: "It marks the previous `Ledger` object for immediate deletion" }
+answer: [c]
+explanation:
+  correct: "In object creation, declaration names the variable, the new operator instantiates the class by allocating memory and returning a reference, and the constructor initializes the object."
+  wrong:
+    a: "Declaration is handled by Ledger log, not by the new operator."
+    b: "The class definition itself provides the blueprint."
+    d: "Garbage collection happens later when no references remain."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html
+    title: "Creating Objects (Oracle)"
+    checked: 2026-12-06
+    expect: ["class provides the blueprint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

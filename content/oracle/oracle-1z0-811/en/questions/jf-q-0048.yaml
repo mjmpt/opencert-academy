@@ -1,0 +1,31 @@
+id: jf-q-0048
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer traces a counter loop that applies prefix decrement before multiplying."
+question: "Given `int x = 5; int y = --x * 2; System.out.println(y);`, the printed output is ____."
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "9" }
+  - { id: c, text: "4" }
+  - { id: d, text: "8" }
+answer: [d]
+explanation:
+  correct: "Prefix --x reduces x from 5 to 4 and evaluates to 4, so 4 * 2 assigns 8 to y."
+  wrong:
+    a: "Prefix --x decrements x to 4 before multiplying by 2."
+    b: "--x subtracts 1 from x and multiplies 4 by 2, yielding 8."
+    c: "The expression multiplies the decremented value 4 by 2."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
+    title: "Assignment, Arithmetic, and Unary Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["require only one operand"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

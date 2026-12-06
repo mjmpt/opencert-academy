@@ -1,0 +1,31 @@
+id: jf-q-0082
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.4]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sign-in helper needs `\"Admin\"` and `\"admin\"` to match regardless of capitalization."
+question: "To test whether `role` has the same characters as `\"admin\"` regardless of case, call `role.____(\"admin\")`."
+options:
+  - { id: a, text: "equals" }
+  - { id: b, text: "equalsIgnoreCase" }
+  - { id: c, text: "compareTo" }
+  - { id: d, text: "contains" }
+answer: [b]
+explanation:
+  correct: "equalsIgnoreCase compares two strings ignoring differences in case and returns true when their lengths and folded characters match."
+  wrong:
+    a: "equals is case-sensitive and returns false for \"Admin\".equals(\"admin\")."
+    c: "compareTo is case-sensitive and returns an int rather than a boolean."
+    d: "contains is case-sensitive and only checks for a substring rather than full equality."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/comparestrings.html
+    title: "Comparing Strings and Portions of Strings (Oracle)"
+    checked: 2026-12-06
+    expect: ["ignoring differences in case"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

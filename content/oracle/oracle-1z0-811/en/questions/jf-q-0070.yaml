@@ -1,0 +1,31 @@
+id: jf-q-0070
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer computes a rack diagonal using `Math.sqrt(81.0)`."
+question: "What does `System.out.println(Math.sqrt(81.0));` print?"
+options:
+  - { id: a, text: "81.0" }
+  - { id: b, text: "9" }
+  - { id: c, text: "9.0" }
+  - { id: d, text: "NaN" }
+answer: [c]
+explanation:
+  correct: "Math.sqrt(double a) returns the correctly rounded positive square root as a double, so Math.sqrt(81.0) prints 9.0."
+  wrong:
+    a: "sqrt computes the square root of 81.0, which is 9.0."
+    b: "Math.sqrt returns a double, so println prints 9.0 rather than 9."
+    d: "Math.sqrt returns NaN only when the argument is negative or NaN."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html
+    title: "Math (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["correctly rounded positive square root"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

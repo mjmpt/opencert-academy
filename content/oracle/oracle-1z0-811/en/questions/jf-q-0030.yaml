@@ -1,0 +1,31 @@
+id: jf-q-0030
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Priya simplifies repeated calls to `Math.PI` by using a static import for that member."
+question: "To statically import `PI` from `Math`, the keyword after `import` is ____."
+options:
+  - { id: a, text: "final" }
+  - { id: b, text: "static" }
+  - { id: c, text: "public" }
+  - { id: d, text: "class" }
+answer: [b]
+explanation:
+  correct: "A static import uses import static to bring static fields and methods into scope without qualifying them with the class name, though Oracle advises using it sparingly."
+  wrong:
+    a: "final is not valid in an import statement."
+    c: "public is an access modifier for types and members, not for imports."
+    d: "class is not used inside an import declaration."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html
+    title: "Using Package Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["Use static import very sparingly"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

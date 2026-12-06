@@ -1,0 +1,31 @@
+id: jf-q-0130
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A code review flags an `Invoice` class because external callers can write `inv.balance = -500.0;` directly."
+question: "Which change prevents external classes from modifying `balance` directly while keeping validation inside `Invoice`?"
+options:
+  - { id: a, text: "Mark `balance` with no access modifier" }
+  - { id: b, text: "Mark `balance` `private` and provide a validating `public` method to update it" }
+  - { id: c, text: "Mark `balance` `protected`" }
+  - { id: d, text: "Mark `balance` `public` and add a comment warning callers" }
+answer: [b]
+explanation:
+  correct: "Marking balance private restricts access to inside the Invoice class alone, so callers must go through controlled public methods."
+  wrong:
+    a: "Package-private fields can still be modified directly by any class in the same package."
+    c: "Protected fields remain accessible to classes in the same package and subclasses anywhere."
+    d: "Comments do not stop external code from assigning invalid values."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+    title: "Controlling Access to Members of a Class (Oracle)"
+    checked: 2026-12-06
+    expect: ["accessed in its own class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

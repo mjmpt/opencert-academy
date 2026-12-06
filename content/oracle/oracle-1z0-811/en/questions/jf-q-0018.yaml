@@ -1,0 +1,31 @@
+id: jf-q-0018
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate compiles `Main.java`, which defines a non-public class `Greeter` and `public class Main` in the same file."
+question: "What files does `javac Main.java` write into the current directory?"
+options:
+  - { id: a, text: "Only `Main.class`, with `Greeter` merged inside it" }
+  - { id: b, text: "A single `Main.exe` file for the local operating system" }
+  - { id: c, text: "Nothing, because a `.java` file may contain only one class" }
+  - { id: d, text: "Both `Main.class` and `Greeter.class`" }
+answer: [d]
+explanation:
+  correct: "The javac compiler generates a separate .class bytecode file for every class definition in Main.java, creating both Main.class and Greeter.class."
+  wrong:
+    a: "The compiler writes a separate .class file for each class defined in the source file."
+    b: "javac outputs JVM bytecode in .class files, never native .exe binaries."
+    c: "A .java file may hold several classes; only the public class name must match the file name."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javac.html
+    title: "javac (Oracle)"
+    checked: 2026-12-06
+    expect: ["Reads Java class and interface definitions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

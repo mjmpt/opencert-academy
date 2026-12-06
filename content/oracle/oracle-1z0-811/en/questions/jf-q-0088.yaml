@@ -1,0 +1,31 @@
+id: jf-q-0088
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior developer fixes an `ArrayIndexOutOfBoundsException` in a `for` loop that scans `int[] scores`."
+question: "In `for (int i = 0; i < scores.length; i++)`, the array property that gives the element count is ____."
+options:
+  - { id: a, text: "length" }
+  - { id: b, text: "length()" }
+  - { id: c, text: "size()" }
+  - { id: d, text: "count" }
+answer: [a]
+explanation:
+  correct: "Every Java array has a built-in length property that holds the number of elements in the array, so valid indices run from 0 through length-1."
+  wrong:
+    b: "length() is a method on String, whereas Java arrays expose a length field without parentheses."
+    c: "size() is a method on collections such as ArrayList, not on Java arrays."
+    d: "Java arrays do not have a count property."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
+    title: "Arrays (Oracle)"
+    checked: 2026-12-06
+    expect: ["length of an array"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

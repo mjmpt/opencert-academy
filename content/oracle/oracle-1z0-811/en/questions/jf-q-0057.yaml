@@ -1,0 +1,31 @@
+id: jf-q-0057
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer traces a conditional expression that places a prefix increment on the right side of `||`."
+question: "Given `int n = 4; boolean ready = (n > 2) || (++n > 4); System.out.println(ready + \" \" + n);`, what is printed?"
+options:
+  - { id: a, text: "true 5" }
+  - { id: b, text: "false 4" }
+  - { id: c, text: "false 5" }
+  - { id: d, text: "true 4" }
+answer: [d]
+explanation:
+  correct: "Because n > 2 evaluates to true, || short-circuits and skips (++n > 4), so ready is true and n remains 4."
+  wrong:
+    a: "Because n > 2 is true, conditional-OR short-circuits and never runs ++n."
+    b: "n > 2 is true for n = 4, so ready is true."
+    c: "Neither ready is false nor does ++n execute."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["second operand is evaluated only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

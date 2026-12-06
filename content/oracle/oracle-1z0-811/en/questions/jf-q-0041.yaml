@@ -1,0 +1,31 @@
+id: jf-q-0041
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ken needs to convert `int tickets = 4;` directly into a `String` using a static method on `String`."
+question: "To convert `int tickets = 4;` to a `String`, the static method name on `String` is ____."
+options:
+  - { id: a, text: "valueOf" }
+  - { id: b, text: "parseInt" }
+  - { id: c, text: "toString" }
+  - { id: d, text: "concat" }
+answer: [a]
+explanation:
+  correct: "String.valueOf converts a primitive value or object into a String, whereas parseInt converts text into an int."
+  wrong:
+    b: "Integer.parseInt converts a String into a primitive int, the opposite direction."
+    c: "String has no static toString(int) method; Integer.toString(int) is on Integer."
+    d: "concat appends another String onto an existing String object."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/converting.html
+    title: "Converting Between Numbers and Strings (Oracle)"
+    checked: 2026-12-06
+    expect: ["primitive type to a string"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

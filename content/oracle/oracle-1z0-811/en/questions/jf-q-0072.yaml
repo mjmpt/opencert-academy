@@ -1,0 +1,31 @@
+id: jf-q-0072
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-7.2]
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer writes `int rounded = Math.round(3.6);` and sees a compiler error about possible lossy conversion."
+question: "Calling `Math.round(double a)` returns a value of primitive type ____."
+options:
+  - { id: a, text: "int" }
+  - { id: b, text: "long" }
+  - { id: c, text: "double" }
+  - { id: d, text: "float" }
+answer: [b]
+explanation:
+  correct: "Math.round(double a) returns the closest long to the argument, so storing it in an int requires an explicit cast."
+  wrong:
+    a: "Math.round(float) returns int, whereas Math.round(double) returns long."
+    c: "Math.floor and Math.ceil return double, while Math.round returns an integer type."
+    d: "Math.round returns the closest long to a double argument, not a float."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html
+    title: "Math (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["closest long to the argument"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

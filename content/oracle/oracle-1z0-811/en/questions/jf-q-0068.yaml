@@ -1,0 +1,31 @@
+id: jf-q-0068
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A test suite fails intermittently until the team replaces `new Random()` with `new Random(42L)`."
+question: "What happens when two `Random` instances are created with `new Random(42L)` and receive the same sequence of `nextInt(10)` calls?"
+options:
+  - { id: a, text: "They produce different numbers because each object uses the system clock" }
+  - { id: b, text: "They produce identical sequences of numbers" }
+  - { id: c, text: "The second constructor call throws IllegalStateException" }
+  - { id: d, text: "The first call returns 42 on both instances" }
+answer: [b]
+explanation:
+  correct: "Two Random instances created with the same seed and given the same sequence of method calls generate identical sequences of numbers."
+  wrong:
+    a: "Passing an explicit seed overrides the default time-based seed."
+    c: "Multiple Random instances can be constructed with the same seed without error."
+    d: "The seed initializes internal state; nextInt(10) still returns values from 0 to 9."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/util/Random.html
+    title: "Random (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["identical sequences of numbers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

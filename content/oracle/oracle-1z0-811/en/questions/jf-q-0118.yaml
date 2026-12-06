@@ -1,0 +1,31 @@
+id: jf-q-0118
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior developer opens a ticket because `ArrayList<int> ids = new ArrayList<>();` fails to compile."
+question: "Which declaration fixes the compile error for storing whole numbers in an ArrayList?"
+options:
+  - { id: a, text: "`ArrayList<int[]> ids = new ArrayList<>();`" }
+  - { id: b, text: "`ArrayList<num> ids = new ArrayList<>();`" }
+  - { id: c, text: "`ArrayList<Int> ids = new ArrayList<>();`" }
+  - { id: d, text: "`ArrayList<Integer> ids = new ArrayList<>();`" }
+answer: [d]
+explanation:
+  correct: "Generic type arguments in Java require reference types rather than primitives, so you must use the wrapper class Integer for whole numbers."
+  wrong:
+    a: "That creates a list of int arrays rather than a list of single integers."
+    b: "There is no built-in num type or wrapper class in Java."
+    c: "Java's wrapper class is spelled Integer, not Int."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
+    title: "ArrayList (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["implementation of the List interface"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

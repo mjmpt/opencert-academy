@@ -1,0 +1,31 @@
+id: jf-q-0008
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During onboarding, the lead developer explains what happens the moment you run the `java` command."
+question: "How do the JRE and JVM relate when the `java` launcher starts an application?"
+options:
+  - { id: a, text: "The JVM installs the JDK tools before calling main" }
+  - { id: b, text: "The launcher starts the JRE, and the JVM inside it reads and executes bytecode" }
+  - { id: c, text: "The JRE compiles .java source files while the JVM writes .class files" }
+  - { id: d, text: "The JRE and JVM are two names for the javac compiler" }
+answer: [b]
+explanation:
+  correct: "Running the java command starts the Java Runtime Environment (JRE), loads the specified class, and hands bytecode to the JVM inside the JRE to execute."
+  wrong:
+    a: "The JDK is for development; the launcher starts the JRE, not the JDK."
+    c: "javac handles compilation before runtime; the JRE and JVM execute compiled bytecode."
+    d: "javac is the compiler; the JRE is the runtime environment and the JVM is the execution engine inside it."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html
+    title: "java (Oracle)"
+    checked: 2026-12-06
+    expect: ["Launches a Java application"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

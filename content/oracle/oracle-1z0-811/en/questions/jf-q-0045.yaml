@@ -1,0 +1,31 @@
+id: jf-q-0045
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate checks a log line that combines a `String` label and two `int` literals using the `+` operator."
+question: "Executing `System.out.println(\"Total: \" + 1 + 2);` prints ____."
+options:
+  - { id: a, text: "Total: 3" }
+  - { id: b, text: "3" }
+  - { id: c, text: "Total: 12" }
+  - { id: d, text: "Total:12" }
+answer: [c]
+explanation:
+  correct: "Because binary + evaluates from left to right, \"Total: \" + 1 produces \"Total: 1\", and adding 2 concatenates it to \"Total: 12\"."
+  wrong:
+    a: "+ evaluates left to right, so \"Total: \" + 1 produces a String before + 2 runs."
+    b: "The leading String literal triggers string concatenation rather than numeric addition."
+    d: "The String literal includes a trailing space after the colon."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
+    title: "Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["evaluated from left to right"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

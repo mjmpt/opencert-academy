@@ -1,0 +1,31 @@
+id: jf-q-0058
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A teammate inspects an arithmetic expression `10 + 4 * 3` that has no parentheses."
+question: "What is the value of `10 + 4 * 3` in Java?"
+options:
+  - { id: a, text: "22" }
+  - { id: b, text: "42" }
+  - { id: c, text: "17" }
+  - { id: d, text: "24" }
+answer: [a]
+explanation:
+  correct: "Multiplicative operators have higher precedence than additive operators, so 4 * 3 evaluates to 12 first, and 10 + 12 equals 22."
+  wrong:
+    b: "Multiplication has higher precedence than addition, so 4 * 3 runs before adding 10."
+    c: "10 + 4 * 3 multiplies 4 by 3 first to get 12, then adds 10."
+    d: "Neither 10 + 4 nor 4 * 3 equals 24 here."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
+    title: "Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["higher precedence are evaluated before"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

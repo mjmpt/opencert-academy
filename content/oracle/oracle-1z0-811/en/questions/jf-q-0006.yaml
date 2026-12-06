@@ -1,0 +1,31 @@
+id: jf-q-0006
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-1.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ines updates the team wiki to name the tool that produces `.class` bytecode files from source files."
+question: "The command that compiles `.java` source files into `.class` bytecode files is ____."
+options:
+  - { id: a, text: "java" }
+  - { id: b, text: "javac" }
+  - { id: c, text: "javadoc" }
+  - { id: d, text: "jvm" }
+answer: [b]
+explanation:
+  correct: "The javac compiler reads plain text .java source files and compiles them into .class files containing bytecodes for the JVM."
+  wrong:
+    a: "java is the launcher that starts a JVM and runs a compiled class."
+    c: "javadoc generates documentation from doc comments rather than bytecode."
+    d: "jvm is the name of the virtual machine, not the compiler command."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/cando.html
+    title: "What Can Java Technology Do? (Oracle)"
+    checked: 2026-12-06
+    expect: ["the javac compiler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

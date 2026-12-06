@@ -1,0 +1,31 @@
+id: jf-q-0059
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a checkout review, a bug appears in `isVip || hasPass && !isBlocked` when `isVip` is `true`, `hasPass` is `false`, and `isBlocked` is `true`."
+question: "What does `isVip || hasPass && !isBlocked` evaluate to with those values, and why?"
+options:
+  - { id: a, text: "false, because conditional operators evaluate from right to left" }
+  - { id: b, text: "false, because conditional-OR has higher precedence than conditional-AND" }
+  - { id: c, text: "true, because !isBlocked evaluates to true" }
+  - { id: d, text: "true, because conditional-AND has higher precedence than conditional-OR" }
+answer: [d]
+explanation:
+  correct: "Without balanced parentheses, conditional-AND binds tighter than conditional-OR, so isVip || (hasPass && !isBlocked) evaluates to true because isVip is true."
+  wrong:
+    a: "Binary conditional operators evaluate left to right, and conditional-AND has higher precedence."
+    b: "Conditional-AND has higher precedence than conditional-OR, so hasPass && !isBlocked groups first."
+    c: "Because isBlocked is true, !isBlocked evaluates to false."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
+    title: "Expressions, Statements, and Blocks (Oracle)"
+    checked: 2026-12-06
+    expect: ["balanced parenthesis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0013
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new contractor asks which three primary parts make up a basic Java application such as Hello World."
+question: "According to the Oracle tutorial, what are the three primary components of a basic Java application?"
+options:
+  - { id: a, text: "Packages, imports, and constructors" }
+  - { id: b, text: "Source code comments, the class definition, and the main method" }
+  - { id: c, text: "Interfaces, subclasses, and fields" }
+  - { id: d, text: "Expressions, loops, and exception handlers" }
+answer: [b]
+explanation:
+  correct: "Oracle describes a basic Java application as having three primary components: source code comments, the class definition, and the main method."
+  wrong:
+    a: "A basic application does not require packages, imports, or explicit constructors to run."
+    c: "Those are optional OOP building blocks rather than the three primary components of a basic program."
+    d: "Those are constructs inside methods, not the three primary structural components."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/application/index.html
+    title: "A Closer Look at the Hello World Application (Oracle)"
+    checked: 2026-12-06
+    expect: ["three primary components"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

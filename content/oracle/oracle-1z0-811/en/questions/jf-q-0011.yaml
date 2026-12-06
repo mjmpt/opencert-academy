@@ -1,0 +1,31 @@
+id: jf-q-0011
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Priya writes a `MountainBike` class that reuses the fields and methods of `Bicycle`."
+question: "A subclass declares its direct superclass by using the ____ keyword."
+options:
+  - { id: a, text: "extends" }
+  - { id: b, text: "implements" }
+  - { id: c, text: "super" }
+  - { id: d, text: "inherits" }
+answer: [a]
+explanation:
+  correct: "A Java class inherits from one direct superclass by writing the extends keyword in its declaration, as in class MountainBike extends Bicycle."
+  wrong:
+    b: "implements is used when a class adopts the contract of an interface, not a superclass."
+    c: "super refers to the superclass inside code, not in the class declaration header."
+    d: "inherits is not a Java keyword."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/concepts/inheritance.html
+    title: "What Is Inheritance? (Oracle)"
+    checked: 2026-12-06
+    expect: ["use the extends keyword"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

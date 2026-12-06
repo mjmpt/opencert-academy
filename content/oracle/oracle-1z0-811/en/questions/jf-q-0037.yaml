@@ -1,0 +1,31 @@
+id: jf-q-0037
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ana writes `byte a = 5; byte b = 7;` and checks what type `a + b` produces before any assignment."
+question: "Why does `byte sum = a + b;` fail to compile while `int sum = a + b;` succeeds?"
+options:
+  - { id: a, text: "Binary numeric promotion converts both `byte` operands to `int`" }
+  - { id: b, text: "`byte` variables cannot be used with the `+` operator" }
+  - { id: c, text: "Narrowing an `int` to a `byte` throws an exception at compile time" }
+  - { id: d, text: "`a + b` promotes both operands to `long`" }
+answer: [a]
+explanation:
+  correct: "Before addition runs, binary numeric promotion converts both byte operands to int, so a + b produces an int and cannot be assigned to a byte without a cast."
+  wrong:
+    b: "byte variables work with +, but they are promoted to int first."
+    c: "Compilation fails because assignment does not allow implicit narrowing of a non-constant int expression."
+    d: "Operands narrower than int are promoted to int, not long, unless one operand is long, float, or double."
+sources:
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html
+    title: "Chapter 5. Conversions and Contexts (Oracle)"
+    checked: 2026-12-06
+    expect: ["operands are converted to type int"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0143
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tariq writes a constructor `ShadowTag(String label) { label = label; }` without `this.` and tests what gets stored."
+question: "Given `class ShadowTag { String label; ShadowTag(String label) { label = label; } }`, what does `new ShadowTag(\"VIP\").label` evaluate to?"
+options:
+  - { id: a, text: "`null`" }
+  - { id: b, text: "`\"VIP\"`" }
+  - { id: c, text: "`\"\"`" }
+  - { id: d, text: "A compile-time error" }
+answer: [a]
+explanation:
+  correct: "Inside the constructor, the parameter label shadows the field label, so label = label assigns the parameter to itself and leaves the instance field at null."
+  wrong:
+    b: "Without this., both sides of label = label refer to the parameter, leaving the field null."
+    c: "String fields default to null, not an empty string."
+    d: "Assigning a parameter to itself compiles cleanly, even though it has a logic bug."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html
+    title: "Using the this Keyword (Oracle)"
+    checked: 2026-12-06
+    expect: ["field is shadowed by"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

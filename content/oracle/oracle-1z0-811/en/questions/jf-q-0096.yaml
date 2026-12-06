@@ -1,0 +1,31 @@
+id: jf-q-0096
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A unit test checks the result of `int n = 10; do { n += 2; } while (n < 10); System.out.println(n);`."
+question: "Executing `int n = 10; do { n += 2; } while (n < 10); System.out.println(n);` prints ____."
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "11" }
+  - { id: c, text: "12" }
+  - { id: d, text: "14" }
+answer: [c]
+explanation:
+  correct: "The do block runs once first, changing n from 10 to 12; then n < 10 evaluates to false at the bottom, so the loop exits and prints 12."
+  wrong:
+    a: "The do block runs once before testing n < 10, so n increases by 2."
+    b: "The statement n += 2 adds 2 to n, not 1."
+    d: "After the first pass sets n to 12, n < 10 is false, so no second pass runs."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["always executed at least once"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

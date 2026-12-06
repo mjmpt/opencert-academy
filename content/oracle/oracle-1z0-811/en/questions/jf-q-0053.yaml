@@ -1,0 +1,31 @@
+id: jf-q-0053
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer traces a running total through three compound assignment statements in a billing class."
+question: "Given `int total = 10; total += 5; total -= 3; total %= 5;`, what is the final value of `total`?"
+options:
+  - { id: a, text: "12" }
+  - { id: b, text: "0" }
+  - { id: c, text: "2" }
+  - { id: d, text: "7" }
+answer: [c]
+explanation:
+  correct: "After total += 5 gives 15 and total -= 3 gives 12, total %= 5 assigns the remainder of 12 / 5, which is 2."
+  wrong:
+    a: "total %= 5 still needs to compute the remainder of 12 divided by 5."
+    b: "12 divided by 5 leaves a remainder of 2, not 0."
+    d: "total -= 3 subtracts 3 from 15 to give 12 before %= 5 runs."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
+    title: "Assignment, Arithmetic, and Unary Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["create compound assignments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

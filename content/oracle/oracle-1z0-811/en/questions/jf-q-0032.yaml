@@ -1,0 +1,31 @@
+id: jf-q-0032
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A teammate reviews the `java.lang` API summary to identify the base class of all Java classes."
+question: "Which class in `java.lang` is the root of the Java class hierarchy?"
+options:
+  - { id: a, text: "`Object`" }
+  - { id: b, text: "`Class`" }
+  - { id: c, text: "`System`" }
+  - { id: d, text: "`Runtime`" }
+answer: [a]
+explanation:
+  correct: "The java.lang.Object class is the root of the class hierarchy in Java."
+  wrong:
+    b: "Class represents classes and interfaces in a running application, not the root superclass."
+    c: "System provides standard input, output, error, and system fields and methods."
+    d: "Runtime lets an application interface with its environment; it is not the hierarchy root."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/package-summary.html
+    title: "Package java.lang (Oracle)"
+    checked: 2026-12-06
+    expect: ["root of the class hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

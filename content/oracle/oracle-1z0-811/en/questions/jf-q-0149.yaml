@@ -1,0 +1,31 @@
+id: jf-q-0149
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Liam writes a quick test to prove to an intern how Java passes both primitives and object references to methods."
+question: "Given `static void swap(Box b, int n) { b.val = 9; b = new Box(5); n = 9; }`, code runs `Box x = new Box(1); int k = 1; swap(x, k); System.out.println(x.val + \" \" + k);`. What does it print?"
+options:
+  - { id: a, text: "`5 9`" }
+  - { id: b, text: "`9 1`" }
+  - { id: c, text: "`5 1`" }
+  - { id: d, text: "`1 1`" }
+answer: [b]
+explanation:
+  correct: "Java passes all arguments by value: b.val = 9 mutates x's shared object via the copied reference, while reassigning b and updating primitive n stay local to swap."
+  wrong:
+    a: "Reassigning b and changing n affect only the local parameters inside swap."
+    c: "Reassigning b to new Box(5) changes only the local parameter, after b.val = 9 already updated x's object."
+    d: "Mutating b.val before reassigning b updates the caller's shared Box object."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html
+    title: "Passing Information to a Method or a Constructor (Oracle)"
+    checked: 2026-12-06
+    expect: ["passed into methods by value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

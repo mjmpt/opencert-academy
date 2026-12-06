@@ -1,0 +1,31 @@
+id: jf-q-0029
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A file writes `import java.awt.*;` and then tries to reference a class from `java.awt.color` by its short name, but compilation fails."
+question: "Why did `import java.awt.*;` fail to import classes from `java.awt.color`?"
+options:
+  - { id: a, text: "Wildcard imports do not include subpackages because dot prefixes do not imply inclusion" }
+  - { id: b, text: "Only classes in `java.lang` can be imported with an asterisk wildcard" }
+  - { id: c, text: "`java.awt.color` classes can only be accessed via `static import`" }
+  - { id: d, text: "The asterisk `*` only imports interfaces, not classes" }
+answer: [a]
+explanation:
+  correct: "Package names do not form a hierarchy of inclusion, so importing java.awt.* imports only types directly in java.awt and not those in java.awt.color."
+  wrong:
+    b: "Wildcards work on any package, and java.lang is already imported automatically."
+    c: "Static imports are for static fields and methods, not for package classes."
+    d: "An asterisk imports every public class and interface directly inside that single package."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html
+    title: "Using Package Members (Oracle)"
+    checked: 2026-12-06
+    expect: ["package members"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

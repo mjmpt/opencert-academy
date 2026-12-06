@@ -1,0 +1,31 @@
+id: jf-q-0145
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Priya wants to add multiple constructors to a `Box` class that already has `public Box(int width, int height)`."
+question: "Which second constructor declared in `Box` causes a compile-time error?"
+options:
+  - { id: a, text: "`public Box(int side)`" }
+  - { id: b, text: "`public Box(int rows, int cols)`" }
+  - { id: c, text: "`public Box(double width, int height)`" }
+  - { id: d, text: "`public Box()`" }
+answer: [b]
+explanation:
+  correct: "Overloaded constructors must have different parameter lists; changing only parameter names from (int width, int height) to (int rows, int cols) produces the same signature and fails to compile."
+  wrong:
+    a: "A single int parameter has a different parameter count and compiles cleanly."
+    c: "Changing the first parameter type to double creates a distinct signature."
+    d: "A no-argument constructor has a distinct parameter count."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html
+    title: "Creating Objects (Oracle)"
+    checked: 2026-12-06
+    expect: ["must have different signatures"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

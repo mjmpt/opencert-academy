@@ -1,0 +1,31 @@
+id: jf-q-0047
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Lena traces a billing loop counter across two consecutive print statements."
+question: "Given `int i = 3; System.out.print(i++); System.out.print(\" \" + ++i);`, what is printed?"
+options:
+  - { id: a, text: "3 4" }
+  - { id: b, text: "4 5" }
+  - { id: c, text: "3 5" }
+  - { id: d, text: "4 4" }
+answer: [c]
+explanation:
+  correct: "Postfix i++ prints 3 and leaves i at 4, and then prefix ++i increments i to 5 and evaluates to 5, printing 3 5."
+  wrong:
+    a: "i++ updates i to 4, and then ++i increments i again to 5 before printing."
+    b: "Postfix i++ evaluates to the original value 3 before updating i."
+    d: "i++ evaluates to 3 while ++i increments i to 5 and evaluates to 5."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
+    title: "Assignment, Arithmetic, and Unary Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["evaluates to the incremented value"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

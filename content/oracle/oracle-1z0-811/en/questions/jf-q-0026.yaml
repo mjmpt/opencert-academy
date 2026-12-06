@@ -1,0 +1,31 @@
+id: jf-q-0026
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer wants to write a comment that the `javadoc` tool can extract into HTML API documentation."
+question: "A documentation comment in Java begins with the characters ____."
+options:
+  - { id: a, text: "/**" }
+  - { id: b, text: "/*" }
+  - { id: c, text: "//" }
+  - { id: d, text: "///" }
+answer: [a]
+explanation:
+  correct: "Java documentation comments are delimited by /** and */ and are extracted into HTML documentation by the javadoc tool."
+  wrong:
+    b: "/* starts a standard implementation block comment, which javadoc does not treat as a doc comment."
+    c: "// starts a single-line implementation comment to the end of the line."
+    d: "/// is treated as a single-line comment starting with //, not a Java doc comment."
+sources:
+  - url: https://www.oracle.com/java/technologies/javase/codeconventions-comments.html
+    title: "Code Conventions for the Java Programming Language: 5. Comments (Oracle)"
+    checked: 2026-12-06
+    expect: ["Doc comments describe Java classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

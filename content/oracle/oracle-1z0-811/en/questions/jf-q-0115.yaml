@@ -1,0 +1,31 @@
+id: jf-q-0115
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During a code review, Maya checks what values an unpopulated string array holds right after allocation."
+question: "Code runs `String[] tags = new String[3]; System.out.println(tags[1]);`. What does it print?"
+options:
+  - { id: a, text: "An empty string" }
+  - { id: b, text: "`0`" }
+  - { id: c, text: "`null`" }
+  - { id: d, text: "An ArrayIndexOutOfBoundsException" }
+answer: [c]
+explanation:
+  correct: "When you create an array with new, Java fills object reference slots such as String with null. Valid indices for length 3 are 0, 1, and 2."
+  wrong:
+    a: "Java does not initialize String array slots to \"\"."
+    b: "Zero is the default for numeric primitives, not object references."
+    d: "Index 1 is valid in an array of length 3."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
+    title: "Primitive Data Types (Oracle)"
+    checked: 2026-12-06
+    expect: ["zero or null"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0086
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a code review, a trainee tries to print `i` on the line right after `for (int i = 0; i < 3; i++) { }`."
+question: "What happens when code reads `i` after the closing brace of a `for` loop that declared `int i = 0` in its header?"
+options:
+  - { id: a, text: "It prints `3` because the increment ran one last time" }
+  - { id: b, text: "It prints `2` because that was the final pass value" }
+  - { id: c, text: "It throws a runtime exception when reading the variable" }
+  - { id: d, text: "Compilation fails because `i` is out of scope" }
+answer: [d]
+explanation:
+  correct: "When a variable is declared inside the initialization expression of a for loop, its scope ends with the for statement, so reading it after the loop fails to compile."
+  wrong:
+    a: "A variable declared in the for initialization expression is not visible outside the loop statement."
+    b: "The loop variable goes out of scope at the closing brace of the for block."
+    c: "Variable scope rules are enforced at compile time by javac rather than at runtime."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
+    title: "The for Statement (Oracle)"
+    checked: 2026-12-06
+    expect: ["iterate over a range"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

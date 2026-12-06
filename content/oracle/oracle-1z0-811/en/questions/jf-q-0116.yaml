@@ -1,0 +1,31 @@
+id: jf-q-0116
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Liam needs a two-element slice from a sensor array and tests `Arrays.copyOfRange` in a scratch class."
+question: "Given `int[] vals = {10, 20, 30, 40};` and `int[] part = Arrays.copyOfRange(vals, 1, 3);`, `System.out.println(Arrays.toString(part))` prints ____."
+options:
+  - { id: a, text: "[10, 20, 30]" }
+  - { id: b, text: "[20, 30]" }
+  - { id: c, text: "[20, 30, 40]" }
+  - { id: d, text: "[10, 20]" }
+answer: [b]
+explanation:
+  correct: "Arrays.copyOfRange(vals, 1, 3) copies from index 1 (inclusive) up to index 3 (exclusive), which yields elements 20 and 30."
+  wrong:
+    a: "Copying starts at index 1, not index 0."
+    c: "The end index 3 is exclusive, so index 3 is not copied."
+    d: "Index 1 is inclusive and index 3 is exclusive, giving indices 1 and 2."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
+    title: "Arrays (Oracle)"
+    checked: 2026-12-06
+    expect: ["copy data from one array"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

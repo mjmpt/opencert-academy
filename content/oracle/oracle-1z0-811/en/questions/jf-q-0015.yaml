@@ -1,0 +1,31 @@
+id: jf-q-0015
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A contractor omits braces around two lines in an `if` branch and asks what Java calls the construct inside `{ }`."
+question: "How does the Java tutorial define a block?"
+options:
+  - { id: a, text: "A group of zero or more statements between balanced braces" }
+  - { id: b, text: "Any expression followed by a semicolon" }
+  - { id: c, text: "A construct of variables and operators that evaluates to one value" }
+  - { id: d, text: "A class header that contains at least two methods" }
+answer: [a]
+explanation:
+  correct: "A block is a group of zero or more statements between balanced braces and can be used anywhere a single statement is allowed."
+  wrong:
+    b: "An expression terminated by a semicolon is an expression statement, not a block."
+    c: "That is the definition of an expression, not a block."
+    d: "A class header defines a type; a block is any group of zero or more statements inside balanced braces."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
+    title: "Expressions, Statements, and Blocks (Oracle)"
+    checked: 2026-12-06
+    expect: ["between balanced braces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

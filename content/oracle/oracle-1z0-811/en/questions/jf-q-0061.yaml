@@ -1,0 +1,31 @@
+id: jf-q-0061
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior developer files a bug ticket after calling `raw.trim();` without assigning the result."
+question: "Given `String raw = \"  sku  \"; raw.trim(); System.out.println(raw.length());`, what is printed?"
+options:
+  - { id: a, text: "3" }
+  - { id: b, text: "7" }
+  - { id: c, text: "5" }
+  - { id: d, text: "0" }
+answer: [b]
+explanation:
+  correct: "Because the String class is immutable, raw.trim() creates and returns a new String and leaves raw unchanged with length 7."
+  wrong:
+    a: "raw.trim() returns a new String of length 3, but raw still points to the original 7-character String."
+    c: "trim() removes both leading and trailing spaces, and here raw was never reassigned."
+    d: "Calling trim() does not clear the original String object."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/strings.html
+    title: "Strings (Oracle)"
+    checked: 2026-12-06
+    expect: ["String class is immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0119
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Carlos traces a deployment checklist builder that inserts and replaces steps in a `List<String>`."
+question: "Code runs `List<String> steps = new ArrayList<>(); steps.add(\"Lint\"); steps.add(\"Deploy\"); steps.add(1, \"Test\"); String old = steps.set(2, \"Release\"); System.out.println(old + \" \" + steps);`. What does it print?"
+options:
+  - { id: a, text: "`Deploy [Lint, Test, Release]`" }
+  - { id: b, text: "`Test [Lint, Release, Deploy]`" }
+  - { id: c, text: "`Release [Lint, Test, Release]`" }
+  - { id: d, text: "`Deploy [Lint, Release, Deploy]`" }
+answer: [a]
+explanation:
+  correct: "Inserting \"Test\" at index 1 shifts \"Deploy\" to index 2, and set(2, \"Release\") replaces \"Deploy\" while returning the old value \"Deploy\"."
+  wrong:
+    b: "Inserting at index 1 shifts Deploy to index 2 before set replaces index 2."
+    c: "The set method returns the previous element at that index, not the new value."
+    d: "The set method replaces the element at index 2 rather than inserting a duplicate."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html
+    title: "The List Interface (Oracle)"
+    checked: 2026-12-06
+    expect: ["numerical position in the list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

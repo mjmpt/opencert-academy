@@ -1,0 +1,31 @@
+id: jf-q-0080
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-8.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An authentication helper compares a pooled literal with a `new String` object using `==`."
+question: "Executing `String a = \"guest\"; String b = new String(\"guest\"); System.out.println(a == b);` prints ____."
+options:
+  - { id: a, text: "guest" }
+  - { id: b, text: "null" }
+  - { id: c, text: "true" }
+  - { id: d, text: "false" }
+answer: [d]
+explanation:
+  correct: "On object references, == checks whether both variables point to the same object, and new String creates a separate instance from the pooled literal."
+  wrong:
+    a: "== returns a boolean result rather than the String text."
+    b: "Neither a nor b is null; == compares their object references."
+    c: "new String(\"guest\") creates a distinct object outside the literal pool, so a and b refer to different objects."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
+    title: "String (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["string from the pool"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

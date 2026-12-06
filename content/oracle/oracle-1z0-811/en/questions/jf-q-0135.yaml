@@ -1,0 +1,30 @@
+id: jf-q-0135
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Kenji traces object lifetimes in a memory review for `Tag t1 = new Tag(\"A\"); Tag t2 = t1; t1 = new Tag(\"B\"); t2 = null;`."
+question: "Select the TWO statements about garbage collection eligibility for the `\"A\"` object that are true."
+options:
+  - { id: a, text: "Right after `t1 = new Tag(\"B\");`, the `\"A\"` object is not eligible for garbage collection because `t2` still points to it" }
+  - { id: b, text: "Right after `t2 = t1;`, the `\"A\"` object becomes eligible for garbage collection" }
+  - { id: c, text: "Right after `t1 = new Tag(\"B\");`, the `\"A\"` object becomes eligible for garbage collection" }
+  - { id: d, text: "Right after `t2 = null;`, the `\"A\"` object has no remaining references and becomes eligible for garbage collection" }
+answer: [a, d]
+explanation:
+  correct: "An object becomes eligible for garbage collection only after all references to it are dropped; reassigning t1 leaves t2 pointing to \"A\", and setting t2 = null removes the last reference."
+  wrong:
+    b: "Two variables point to it at that moment, so it is still reachable."
+    c: "Dropping only one of two references leaves the object reachable through t2."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html
+    title: "Using Objects (Oracle)"
+    checked: 2026-12-06
+    expect: ["eligible for garbage collection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

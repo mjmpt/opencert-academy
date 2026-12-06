@@ -1,0 +1,31 @@
+id: jf-q-0151
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Sam adds accessor methods for a `Thermostat` class that stores `private boolean ecoMode;`."
+question: "Which method signature follows standard Java convention for an accessor that reads `ecoMode`?"
+options:
+  - { id: a, text: "`public void isEcoMode()`" }
+  - { id: b, text: "`private boolean setEcoMode()`" }
+  - { id: c, text: "`public boolean isEcoMode()`" }
+  - { id: d, text: "`public String getEcoMode()`" }
+answer: [c]
+explanation:
+  correct: "An accessor (getter) reads a private field without changing it, returns the field's type, takes no parameters, and uses an is prefix for boolean fields."
+  wrong:
+    a: "An accessor must return the field's boolean value rather than void."
+    b: "Accessors read fields and are normally public with a get or is prefix."
+    d: "The return type should match the field's boolean type."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle)"
+    checked: 2026-12-06
+    expect: ["six components"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

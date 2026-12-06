@@ -1,0 +1,31 @@
+id: jf-q-0150
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hannah adds a helper method `printBanner` that writes text to the console and sends no value back to the caller."
+question: "A method that performs an action without returning any value to its caller must declare its return type as ____."
+options:
+  - { id: a, text: "void" }
+  - { id: b, text: "null" }
+  - { id: c, text: "empty" }
+  - { id: d, text: "none" }
+answer: [a]
+explanation:
+  correct: "A method that does not return a value is declared with the void return type and does not need a return statement at the end."
+  wrong:
+    b: "null is a literal value for reference types, not a method return type."
+    c: "empty is not a Java keyword or return type."
+    d: "none is not a valid Java return type."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/returnvalue.html
+    title: "Returning a Value from a Method (Oracle)"
+    checked: 2026-12-06
+    expect: ["method declared void"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

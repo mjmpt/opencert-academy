@@ -1,0 +1,31 @@
+id: jf-q-0055
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A checkout service picks a shipping fee using the ternary operator `?:`."
+question: "What value is assigned to `fee` by `int orderTotal = 120; int fee = (orderTotal >= 100) ? 0 : 15;`?"
+options:
+  - { id: a, text: "15" }
+  - { id: b, text: "100" }
+  - { id: c, text: "0" }
+  - { id: d, text: "120" }
+answer: [c]
+explanation:
+  correct: "Because orderTotal >= 100 is true, the ternary operator ?: evaluates to the first branch value, 0."
+  wrong:
+    a: "15 is the false branch, which runs only when orderTotal >= 100 is false."
+    b: "100 is part of the condition, not either result branch."
+    d: "The ternary expression returns one of the two branch values, 0 or 15."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+    title: "Equality, Relational, and Conditional Operators (Oracle)"
+    checked: 2026-12-06
+    expect: ["ternary operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0021
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior developer names a local variable `$temp` and asks whether it compiles and follows Java style conventions."
+question: "What does the Java tutorial say about starting a variable name with `_` or `$`?"
+options:
+  - { id: a, text: "It causes a compile-time error in Java 8" }
+  - { id: b, text: "It is required for constants and temporary variables" }
+  - { id: c, text: "It is allowed only for static class fields" }
+  - { id: d, text: "It compiles, though convention says to start names with a letter" }
+answer: [d]
+explanation:
+  correct: "While Java identifiers may legally start with a letter, underscore, or dollar sign, convention says to start with a letter and never use the dollar sign at all."
+  wrong:
+    a: "A legal identifier may begin with a letter, dollar sign, or underscore, so it compiles."
+    b: "Constants use uppercase letters; temporary variables usually use letters such as i, j, or k."
+    c: "Any variable identifier can legally begin with _ or $, regardless of whether it is static or local."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
+    title: "Variables (Oracle)"
+    checked: 2026-12-06
+    expect: ["Variable names are case-sensitive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

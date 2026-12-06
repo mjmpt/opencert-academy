@@ -1,0 +1,31 @@
+id: jf-q-0106
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A helper method `parseRow` called by `importFile`, which was called by `main`, throws an exception that `parseRow` does not catch."
+question: "In what order does the Java runtime system search the call stack for a matching exception handler?"
+options:
+  - { id: a, text: "Backward in reverse call order: `parseRow`, then `importFile`, then `main`" }
+  - { id: b, text: "Forward from the entry point: `main`, then `importFile`, then `parseRow`" }
+  - { id: c, text: "Only inside `parseRow`, terminating immediately if no handler exists there" }
+  - { id: d, text: "Alphabetically across all loaded classes in the application" }
+answer: [a]
+explanation:
+  correct: "When an exception is thrown, the runtime system searches backward through the call stack in reverse call order until a matching handler catches it or the program terminates."
+  wrong:
+    b: "The search starts where the error occurred and moves backward through the call stack."
+    c: "When the throwing method lacks a handler, the runtime system searches its callers on the stack."
+    d: "Handler lookup follows the active call stack in reverse call order, not class names."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html
+    title: "What Is an Exception? (Oracle)"
+    checked: 2026-12-06
+    expect: ["known as the call stack"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jf-q-0040
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Ken writes `String label = \"total\"; label.toUpperCase(); System.out.println(label);` and checks the console output."
+question: "What does Ken's code print?"
+options:
+  - { id: a, text: "`TOTAL`" }
+  - { id: b, text: "`Total`" }
+  - { id: c, text: "`null`" }
+  - { id: d, text: "`total`" }
+answer: [d]
+explanation:
+  correct: "String objects are immutable, so label.toUpperCase() returns a new String and leaves label pointing to \"total\"."
+  wrong:
+    a: "toUpperCase() creates and returns a new String; it does not modify label in place."
+    b: "toUpperCase() uppercases all characters in the returned string, and leaves the original unchanged."
+    c: "label still refers to the original String object \"total\"."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/strings.html
+    title: "Strings (Oracle)"
+    checked: 2026-12-06
+    expect: ["The String class is immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

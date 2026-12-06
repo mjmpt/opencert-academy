@@ -1,0 +1,31 @@
+id: jf-q-0109
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-10.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A warehouse batch job executes `int perBatch = 100 / qty;` when `qty` happens to be `0`."
+question: "Evaluating `100 / 0` in Java throws ____."
+options:
+  - { id: a, text: "NullPointerException" }
+  - { id: b, text: "NumberFormatException" }
+  - { id: c, text: "ArithmeticException" }
+  - { id: d, text: "ArrayIndexOutOfBoundsException" }
+answer: [c]
+explanation:
+  correct: "Integer division by zero (100 / 0) is an illegal arithmetic condition in Java and throws an ArithmeticException at runtime."
+  wrong:
+    a: "NullPointerException is thrown when accessing a field or method on a null reference."
+    b: "NumberFormatException is thrown when parsing an invalid string into a number."
+    d: "ArrayIndexOutOfBoundsException is thrown when indexing an array outside 0 through length-1."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html
+    title: "Unchecked Exceptions (Oracle)"
+    checked: 2026-12-06
+    expect: ["result of a programming problem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

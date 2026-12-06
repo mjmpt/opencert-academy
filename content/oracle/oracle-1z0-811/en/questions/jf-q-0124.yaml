@@ -1,0 +1,31 @@
+id: jf-q-0124
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Mateo is deciding between `int[]` and `ArrayList<Integer>` during a design meeting for a dynamic queue."
+question: "When is an `ArrayList` a better choice than a standard array?"
+options:
+  - { id: a, text: "When you need to store primitive `int` values without wrapper objects" }
+  - { id: b, text: "When the collection length is fixed at creation and never changes" }
+  - { id: c, text: "When elements will be added and removed dynamically at runtime" }
+  - { id: d, text: "When you want to read elements with `arr[i]` bracket syntax" }
+answer: [c]
+explanation:
+  correct: "An ArrayList automatically grows and shrinks as elements are added or removed, whereas an array's length is fixed when created."
+  wrong:
+    a: "Arrays store primitives directly, whereas ArrayList requires wrapper objects such as Integer."
+    b: "Fixed-size storage is the strength of a plain array."
+    d: "Bracket indexing works only on arrays; ArrayList uses get(i) and set(i, val)."
+sources:
+  - url: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
+    title: "ArrayList (Java Platform SE 8) (Oracle)"
+    checked: 2026-12-06
+    expect: ["capacity grows automatically"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

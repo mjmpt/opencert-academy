@@ -1,0 +1,31 @@
+id: jf-q-0141
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Elena wonders why `new FakeBox()` leaves `width` at `1` instead of setting it to `5`."
+question: "Given `class FakeBox { int width = 1; public void FakeBox() { width = 5; } }`, what does `FakeBox fb = new FakeBox(); System.out.println(fb.width);` print?"
+options:
+  - { id: a, text: "`5`" }
+  - { id: b, text: "`1`" }
+  - { id: c, text: "`0`" }
+  - { id: d, text: "A compile-time error occurs because `FakeBox` has `void`" }
+answer: [b]
+explanation:
+  correct: "Adding void makes public void FakeBox() a regular method rather than a constructor, so the compiler still generates a default constructor and width stays 1."
+  wrong:
+    a: "Writing void turns FakeBox() into an ordinary method, so new FakeBox() does not call it."
+    c: "The field initializer sets width to 1 during default construction."
+    d: "Java allows a regular method to share the class name without a compile error."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+    title: "Providing Constructors for Your Classes (Oracle)"
+    checked: 2026-12-06
+    expect: ["invoked to create objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

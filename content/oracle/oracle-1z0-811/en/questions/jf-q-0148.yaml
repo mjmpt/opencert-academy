@@ -1,0 +1,31 @@
+id: jf-q-0148
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-13.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Mateo reviews method declarations in a shared utility class to check which parts define a method's signature."
+question: "Which two components comprise a method's signature in Java?"
+options:
+  - { id: a, text: "The return type and the method name" }
+  - { id: b, text: "The access modifier and the parameter names" }
+  - { id: c, text: "The return type and the parameter list" }
+  - { id: d, text: "The method name and the parameter types" }
+answer: [d]
+explanation:
+  correct: "Java defines a method signature strictly as the method name and the parameter types; modifiers, return type, and parameter names are not included."
+  wrong:
+    a: "Return type is part of the declaration but not part of the signature."
+    b: "Modifiers and parameter names are excluded from the method signature."
+    c: "The signature omits the return type and uses only the name and parameter types."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle)"
+    checked: 2026-12-06
+    expect: ["comprise the method signature"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

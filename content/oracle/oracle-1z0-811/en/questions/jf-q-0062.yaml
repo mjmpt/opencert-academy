@@ -1,0 +1,31 @@
+id: jf-q-0062
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-6.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A parser extracts a three-character substring from a product label using `substring(int beginIndex, int endIndex)`."
+question: "Executing `System.out.println(\"JavaSE8\".substring(1, 4));` prints ____."
+options:
+  - { id: a, text: "ava" }
+  - { id: b, text: "avaS" }
+  - { id: c, text: "Jav" }
+  - { id: d, text: "Java" }
+answer: [a]
+explanation:
+  correct: "String indices begin at 0, and substring(1, 4) includes indices 1, 2, and 3 while excluding index 4, producing \"ava\"."
+  wrong:
+    b: "endIndex 4 is exclusive, so index 4 ('S') is not included."
+    c: "Indices begin at 0, so index 1 starts at 'a', not 'J'."
+    d: "Index 0 ('J') is before beginIndex 1, and index 4 ('S') is excluded."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/data/manipstrings.html
+    title: "Manipulating Characters in a String (Oracle)"
+    checked: 2026-12-06
+    expect: ["Indices begin at 0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

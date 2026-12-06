@@ -1,0 +1,31 @@
+id: jf-q-0097
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A command-line tool must display a menu prompt at least once and repeat until the user enters a valid option."
+question: "Which loop construct best fits a task with an unknown iteration count whose body must execute at least once?"
+options:
+  - { id: a, text: "Standard `for`" }
+  - { id: b, text: "Enhanced `for`" }
+  - { id: c, text: "`while`" }
+  - { id: d, text: "`do-while`" }
+answer: [d]
+explanation:
+  correct: "A do-while loop executes its body first and tests its condition at the bottom, making it the right fit when at least one pass is mandatory."
+  wrong:
+    a: "A standard for loop fits a known count or range and can execute zero times."
+    b: "An enhanced for loop iterates over an existing array or collection rather than an interactive retry prompt."
+    c: "A while loop checks its condition at the top and skips the body when the condition starts false."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["always executed at least once"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

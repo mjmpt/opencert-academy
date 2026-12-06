@@ -1,0 +1,31 @@
+id: jf-q-0004
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support analyst needs to explain which two core parts make up the Java platform itself."
+question: "Which two components form the Java platform?"
+options:
+  - { id: a, text: "The javac compiler and the javadoc tool" }
+  - { id: b, text: "The source file and the .class bytecode file" }
+  - { id: c, text: "The Java Virtual Machine and the Java API" }
+  - { id: d, text: "The operating system and the hardware processor" }
+answer: [c]
+explanation:
+  correct: "The Java platform consists of the Java Virtual Machine (JVM) as its base and the Java Application Programming Interface (API) of ready-made components."
+  wrong:
+    a: "Those are development tools in a full implementation, not the two components of the platform."
+    b: "Those are build files of an application rather than the Java platform components."
+    d: "Most platforms combine an OS and hardware, whereas the Java platform is software-only on top of them."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html
+    title: "About the Java Technology (Oracle)"
+    checked: 2026-12-06
+    expect: ["ready-made software components"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

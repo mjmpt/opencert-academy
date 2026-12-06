@@ -1,0 +1,31 @@
+id: jf-q-0123
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.3]
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sofia replaces an unsafe enhanced `for` loop with an explicit `Iterator` in a log-pruning helper."
+question: "On an Iterator variable named `it`, the method called to safely delete the last element returned by `next()` is ____."
+options:
+  - { id: a, text: "remove()" }
+  - { id: b, text: "delete()" }
+  - { id: c, text: "erase()" }
+  - { id: d, text: "clear()" }
+answer: [a]
+explanation:
+  correct: "Calling it.remove() deletes the last element returned by it.next() and may be called at most once per next() call."
+  wrong:
+    b: "Iterator defines remove(), not delete()."
+    c: "There is no erase() method on java.util.Iterator."
+    d: "Iterator has no clear() method, and clearing would not target one element."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/collections/interfaces/collection.html
+    title: "The Collection Interface (Oracle)"
+    checked: 2026-12-06
+    expect: ["only safe way to modify"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

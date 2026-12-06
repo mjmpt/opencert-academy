@@ -1,0 +1,31 @@
+id: jf-q-0128
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-12.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Tariq writes `BankAccount primary;` inside `main` and immediately calls `primary.getBalance();` on the next line."
+question: "What happens when you compile that code?"
+options:
+  - { id: a, text: "A compile-time error occurs because `primary` has not been initialized with an object" }
+  - { id: b, text: "Java creates an empty `BankAccount` automatically and returns `0.0`" }
+  - { id: c, text: "The code compiles and throws `NullPointerException` at runtime" }
+  - { id: d, text: "The code compiles and prints the class name" }
+answer: [a]
+explanation:
+  correct: "Declaring BankAccount primary; only creates a reference variable; you must instantiate an object with new before using it, or the compiler rejects the uninitialized local variable."
+  wrong:
+    b: "Declaring a reference variable does not allocate an object."
+    c: "Local variables do not default to null and cannot be read before assignment."
+    d: "A reference variable must be assigned an object before calling a method on it."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html
+    title: "Creating Objects (Oracle)"
+    checked: 2026-12-06
+    expect: ["allocating memory for a new object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

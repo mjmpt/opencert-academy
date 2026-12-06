@@ -1,0 +1,31 @@
+id: jf-q-0095
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-9.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trainee writes a `do-while` loop and `javac` rejects the closing line `do { retry = check(); } while (retry)`."
+question: "Why does this `do-while` statement fail to compile?"
+options:
+  - { id: a, text: "A `do-while` statement requires a trailing semicolon after `(retry)`" }
+  - { id: b, text: "The `do` keyword requires parentheses before its opening brace" }
+  - { id: c, text: "The `while` clause cannot appear at the bottom of a block" }
+  - { id: d, text: "A `boolean` variable cannot be used without comparing to `true`" }
+answer: [a]
+explanation:
+  correct: "Unlike a standard while loop, a do-while statement must end with a semicolon immediately after while (expression);."
+  wrong:
+    b: "The do keyword takes a block directly with no parentheses."
+    c: "The do-while syntax places while (expression); at the bottom of the do block."
+    d: "A boolean variable already evaluates to a boolean value and needs no == true check."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
+    title: "The while and do-while Statements (Oracle)"
+    checked: 2026-12-06
+    expect: ["always executed at least once"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

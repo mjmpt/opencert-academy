@@ -1,0 +1,31 @@
+id: jf-q-0126
+exam: oracle-1z0-811
+exam_version: "not stated on the page (dev.java notes it uses Java 8)"
+objective_ids: [j8f-11.4]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Sam fixes a compile error after migrating a helper from `String[]` to `ArrayList<String>`."
+question: "Unlike an array that reads `arr.length`, an ArrayList returns its current element count via the method ____."
+options:
+  - { id: a, text: "length()" }
+  - { id: b, text: "count()" }
+  - { id: c, text: "capacity()" }
+  - { id: d, text: "size()" }
+answer: [d]
+explanation:
+  correct: "Arrays use the length field without parentheses, whereas ArrayList returns the number of stored elements from its size() method."
+  wrong:
+    a: "length() belongs to String, not ArrayList."
+    b: "ArrayList has no count() method."
+    c: "ArrayList exposes size() for its element count, not capacity()."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html
+    title: "The List Interface (Oracle)"
+    checked: 2026-12-06
+    expect: ["numerical position in the list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
