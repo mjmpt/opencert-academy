@@ -1,0 +1,16 @@
+id: aip-q-0052
+exam: aip-c01
+lang: zh-hans
+scenario: "一个运维团队更新了一个 Amazon Bedrock Flow，该 Flow 关联了 Prompt management 模板、一个知识库和一个 Lambda 邮件节点。团队需要在不重新部署应用代码的情况下安全地升级，并能够即时回滚。"
+question: "哪种部署工作流能满足此要求？"
+options:
+  - { id: a, text: "为测试准备工作草稿，发布一个不可变版本，并将 InvokeFlow 所使用的别名指向该版本" }
+  - { id: b, text: "将生产环境的 InvokeFlow 调用方直接指向工作草稿" }
+  - { id: c, text: "将 Flow 导出到 Step Functions，并在每次工作流执行后调用 EndSession" }
+  - { id: d, text: "在 Bedrock 控制台 Playground 中测试更新后的 Flow，并附加 Provisioned Throughput" }
+explanation:
+  correct: "Bedrock Flows 遵循三阶段生命周期：为测试准备工作草稿，发布不可变的版本快照，并通过别名路由 InvokeFlow 调用，使其无需更改代码即可切换版本。"
+  wrong:
+    b: "在生产环境中调用工作草稿，会阻止不可变快照的生成，也无法即时回滚别名。"
+    c: "EndSession 属于 Bedrock 会话管理 API，与 Bedrock Flows 的部署或回滚无关。"
+    d: "控制台 Playground 用于测试单个模型，而非部署 Flow；Provisioned Throughput 用于管理模型容量。"

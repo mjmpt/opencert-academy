@@ -1,0 +1,16 @@
+id: aip-q-0001
+exam: aip-c01
+lang: zh-hans
+scenario: "一个财富管理团队希望搭建一个内部助手，用于汇总粘贴进来的客户会议记录。该团队要求运维负担尽量小，并且如果日后更换基础模型提供商，模型应易于迁移。"
+question: "哪种设计满足这些要求？"
+options:
+  - { id: a, text: "在 Amazon EC2 GPU 实例上托管开放权重基础模型，并构建自定义 REST 推理服务器" }
+  - { id: b, text: "调用 Amazon Bedrock bedrock-runtime 端点上的 Converse API" }
+  - { id: c, text: "构建 Amazon Bedrock Knowledge Base 检索流水线，在每次汇总前对粘贴的会议记录建立索引" }
+  - { id: d, text: "部署 Amazon Bedrock Agent，为每条会议记录跨企业 API 执行循环式编排" }
+explanation:
+  correct: "Amazon Bedrock 是完全托管的服务，无需管理 GPU 服务器；bedrock-runtime 端点上的 Converse API 为自包含提示词提供跨提供商的统一请求结构。"
+  wrong:
+    a: "自行托管 GPU 和推理软件会增加基础设施管理负担，带来不必要的运维开销。"
+    c: "直接调用基础模型即可处理自包含提示词，无需增加检索延迟或向量存储开销。"
+    d: "单轮汇总不需要循环式代理编排，这会增加延迟和令牌成本。"

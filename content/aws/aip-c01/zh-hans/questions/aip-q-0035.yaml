@@ -1,0 +1,15 @@
+id: aip-q-0035
+exam: aip-c01
+lang: zh-hans
+scenario: "一个团队运营着一个多代理的 Amazon Bedrock Agents Classic 助手，它将请求从监督代理路由到专业的协作代理，并在每日会话之间保留每位员工的上下文。"
+question: "选择两项准确描述此架构行为的陈述。"
+options:
+  - { id: a, text: "在启用多代理协作并附加协作代理之前，必须先保存监督代理" }
+  - { id: b, text: "除非为每位员工分配单独的代理别名，否则跨会话记忆会自动合并所有用户的数据" }
+  - { id: c, text: "传递一致的按用户 memoryId 后，已关闭的会话会进行异步记忆摘要，且摘要保留 1 至 365 天" }
+  - { id: d, text: "记忆摘要在 InvokeAgent 中同步执行，然后才将最终响应返回给调用方" }
+explanation:
+  correct: "在多代理协作中，必须先保存监督代理，再附加协作代理。对于跨会话记忆，传递按用户的 memoryId 可保留异步生成的会话摘要 1 至 365 天。"
+  wrong:
+    b: "跨会话记忆通过一致的按用户 memoryId 来区分各用户的上下文，而不是通过单独的别名。"
+    d: "记忆摘要会在会话通过 endSession 或 idleSessionTimeout 关闭之后异步运行。"

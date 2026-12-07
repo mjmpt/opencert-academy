@@ -1,0 +1,16 @@
+id: aip-q-0091
+exam: aip-c01
+lang: zh-hans
+scenario: "一个自动化回归脚本通过 `Converse` 调用带版本号的 Amazon Bedrock Prompt management 模板：它将提示词 ARN 放在 `modelId` 中，并将变量值放在 `promptVariables` 中，同时还传入了 `inferenceConfig` 和 `system`，结果收到了验证错误。"
+question: "脚本必须如何修改，才能通过 `Converse` 干净地调用该托管提示词版本？"
+options:
+  - { id: a, text: "从 `Converse` 调用中省略 `inferenceConfig`、`system`、`toolConfig` 和 `additionalModelRequestFields`" }
+  - { id: b, text: "将带版本的提示词 ARN 替换为 `DRAFT` ARN，因为不可变的提示词版本不接受 `promptVariables`" }
+  - { id: c, text: "将 `promptVariables` 移入 `requestMetadata`，因为 `Converse` 在带版本的 ARN 上会拒绝 `promptVariables`" }
+  - { id: d, text: "使用 AWS CLI 调用 `InvokeAgent` 而不是 `Converse`，因为只有智能体才能执行托管提示词" }
+explanation:
+  correct: "当 `Converse` 或 `ConverseStream` 中的 `modelId` 是 Prompt management ARN 时，Bedrock 会拒绝 `additionalModelRequestFields`、`inferenceConfig`、`system` 和 `toolConfig`。只需提供 `promptVariables`（以及可选的、追加到提示词之后的额外 `messages`）。"
+  wrong:
+    b: "不可变的提示词版本支持 `promptVariables`；错误是因为包含了被禁止的覆盖字段而产生的。"
+    c: "`requestMetadata` 用于日志标签，而 `promptVariables` 则将模板变量传递给托管提示词 ARN。"
+    d: "AWS CLI 不支持 `InvokeAgent`，并且在去掉被禁止的字段后，`Converse` 可直接支持托管提示词 ARN。"

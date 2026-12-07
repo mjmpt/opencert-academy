@@ -1,0 +1,16 @@
+id: aip-q-0016
+exam: aip-c01
+lang: zh-hans
+scenario: "一个在 32 GiB 内存数据节点上使用 Amazon OpenSearch Service k-NN 的工作负载，随着图内存增长，查询延迟出现峰值。此外，当 k 设为 10 时，k-NN 查询返回 40 或 50 条命中结果，而不是总共 10 条。"
+question: "什么原因导致这两个问题，团队应如何解决？"
+options:
+  - { id: a, text: "将 Java 堆内存增加到每个节点 32 GiB 以上，并从 k-NN 查询中删除 post_filter" }
+  - { id: b, text: "在 32 GiB 节点上，监控 KNNGraphMemoryUsage 是否超出 8 GiB 的默认图内存预算，并在每个 knn 查询中于 k 旁边指定顶层 size 参数" }
+  - { id: c, text: "在索引上禁用 index.knn，并对 UltraWarm 存储上的索引运行 warmup API，以便将图保存在 S3 中" }
+  - { id: d, text: "省略 size 并将 k 设为 2，使每个分片在合并结果之前返回更少的候选结果" }
+explanation:
+  correct: "在 32 GiB 节点上，Java 堆占用 16 GiB，k-NN 最多使用剩余内存的 50%（即 8 GiB），可通过 KNNGraphMemoryUsage 进行监控；顶层 size 参数可防止 k-NN 查询在每个分片返回 k 条命中结果。"
+  wrong:
+    a: "OpenSearch Service 将 Java 堆上限设为 32 GiB（即节点内存的一半），而 post_filter 会减少命中结果，而不是成倍增加。"
+    c: "禁用 index.knn 会移除向量搜索，而且 warmup API 无法用于温 k-NN 索引。"
+    d: "省略 size 仍会在每个分片和每个段返回 k 条命中结果，而不是总共返回 k 条。"

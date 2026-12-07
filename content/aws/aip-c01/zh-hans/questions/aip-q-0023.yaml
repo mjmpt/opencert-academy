@@ -1,0 +1,16 @@
+id: aip-q-0023
+exam: aip-c01
+lang: zh-hans
+scenario: "一条调用 amazon.titan-embed-text-v2:0 的批量索引流水线遇到限流错误，并在 OpenSearch Service 中占用过多向量内存。基准测试表明，较小的向量仍能满足检索准确率目标。"
+question: "哪两项操作能将向量内存减半，并针对正确的 Bedrock 服务配额？"
+options:
+  - { id: a, text: "将输出维度设为 512，并申请提高每分钟令牌数（TPM）配额" }
+  - { id: b, text: "将输出维度设为 512（而非默认的 1,024），并申请提高每分钟请求数（RPM）配额" }
+  - { id: c, text: "在嵌入请求体中传递 maxTokenCount 为 512，且 topP 为 0.5" }
+  - { id: d, text: "切换为 1,536 维嵌入，并将批量索引迁移到延迟优化端点" }
+explanation:
+  correct: "Amazon Titan Text Embeddings V2 默认使用 1,024 维，并支持 512 或 256 维以减少向量内存；Bedrock 嵌入模型受每分钟请求数（RPM）限制。"
+  wrong:
+    a: "Bedrock 嵌入模型受每分钟请求数（RPM）限制，而不是每分钟令牌数（TPM）限制。"
+    c: "Titan Text Embeddings V2 不接受 maxTokenCount 或 topP 等文本生成推理参数。"
+    d: "1,536 维比 1,024 维占用更多存储，而吞吐量优化的批量作业更适合大批量索引。"

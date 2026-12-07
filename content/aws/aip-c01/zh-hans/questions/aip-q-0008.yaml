@@ -1,0 +1,15 @@
+id: aip-q-0008
+exam: aip-c01
+lang: zh-hans
+scenario: "一家欧洲金融平台需要在 Amazon Bedrock 上使用跨区域推理吞吐量，同时将提示词处理严格限制在欧盟数据驻留边界之内。安全审计人员还要求提供日志，以显示实际运行每个推理请求的 AWS 区域。"
+question: "选择两项满足这些要求的架构与治理方案。"
+options:
+  - { id: a, text: "使用 Global 跨区域推理配置文件，在所有受支持的 AWS 商业区域中节省约 10% 的费用" }
+  - { id: b, text: "使用 EU Geographic 跨区域推理配置文件，并允许目标区域，或在区域拒绝类 SCP 中为 bedrock:InferenceProfileArn 添加例外" }
+  - { id: c, text: "在账户中手动启用所有候选目标区域，并为跨区域推理配置文件附加 Provisioned Throughput" }
+  - { id: d, text: "在源区域查看 AWS CloudTrail 事件，并检查 additionalEventData.inferenceRegion，以验证处理发生的位置" }
+explanation:
+  correct: "当 IAM 和 SCP 规则允许目标区域，或豁免 bedrock:InferenceProfileArn 时，地理跨区域推理会强制执行区域边界；CloudTrail 会在源请求中记录 additionalEventData.inferenceRegion。"
+  wrong:
+    a: "Global 跨区域推理会将请求路由到全球任何受支持的商业区域，从而违反欧盟数据驻留要求。"
+    c: "跨区域推理不需要手动启用区域，并且推理配置文件不支持 Provisioned Throughput。"

@@ -1,0 +1,16 @@
+id: aip-q-0073
+exam: aip-c01
+lang: zh-hans
+scenario: "一位合规负责人希望 Amazon Bedrock 上受支持的 OpenAI GPT-6 模型生成的文本带有不可察觉的水印信号，同时调用继续通过标准商业区域进行。"
+question: "应用程序应如何配置其 Responses API 请求？"
+options:
+  - { id: a, text: "使用精确的 HTTP 标头 `x-openai-watermark: true`，将请求发送到 `bedrock-runtime` 端点" }
+  - { id: b, text: "将请求发送到 `bedrock-mantle` 端点，并将 `x-openai-watermark` 设置为 `1`" }
+  - { id: c, text: "在任意 AWS GovCloud (US) 区域的 Ultrafast `service_tier` 中启用 `x-openai-watermark: True`" }
+  - { id: d, text: "依赖默认行为，因为所有 OpenAI GPT 模型都会在无需标头的情况下自动嵌入文本水印" }
+explanation:
+  correct: "受支持的 OpenAI GPT-5.6 和 GPT-6 模型默认禁用水印。应用程序需在商业区域中调用 `bedrock-runtime` 上的 Responses API，并使用小写的 HTTP 标头 `x-openai-watermark: true` 主动启用水印。"
+  wrong:
+    b: "`bedrock-mantle` 上不提供 OpenAI 水印功能，而且无效的标头值（如 `1` 或 `True`）会返回 HTTP 400。"
+    c: "大写的 `True` 会返回 HTTP 400，GovCloud (US) 不受支持，且被排除的 Ultrafast 模型会拒绝水印。"
+    d: "与 Nova Sonic 语音和受支持的 Claude 模型不同，OpenAI GPT-5.6 和 GPT-6 模型默认关闭水印。"

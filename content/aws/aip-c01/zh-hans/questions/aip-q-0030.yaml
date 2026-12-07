@@ -1,0 +1,16 @@
+id: aip-q-0030
+exam: aip-c01
+lang: zh-hans
+scenario: "一条现有的 AWS Step Functions 批处理流水线需要调用 Amazon Bedrock InvokeModel，其 JSON 负载超过 256 KiB，并且需要妥善保存较大的模型输出，同时不超过 Step Functions 状态负载的限制。"
+question: "哪种 Step Functions 配置能满足这些要求？"
+options:
+  - { id: a, text: "在 Step Functions 的 InvokeModel Body 参数中传递 400 KiB 的 JSON 负载，让 Step Functions 在不做验证的情况下直接转发" }
+  - { id: b, text: "在调用 InvokeFlow 之前，使用 Amazon Bedrock Session Management API 中的 PutInvocationStep 为 400 KiB 的提示词设置检查点" }
+  - { id: c, text: "在 AWS 管理控制台中配置 Amazon Bedrock Session Management，以自动卸载 Step Functions 的状态输出" }
+  - { id: d, text: "使用 Step Functions 的 Amazon Bedrock 优化集成 Task 状态，以 Input 和 Output S3Uri 字段代替内联的 Body" }
+explanation:
+  correct: "Step Functions 的 Amazon Bedrock 优化集成支持为超过 256 KiB Body 限制的 InvokeModel 负载使用 Input 和 Output S3Uri 字段，并将较大的响应直接写入 Amazon S3。"
+  wrong:
+    a: "优化集成中的 InvokeModel Body 参数将负载上限限制为 256 KiB。"
+    b: "Session Management API 用于持久化具有 1 小时空闲超时的多轮 LangGraph 或 LlamaIndex 检查点，它并不解决 Step Functions 中 InvokeModel 的负载问题。"
+    c: "Session Management API 仅通过 API 和 SDK 提供，不在 AWS 管理控制台中管理。"

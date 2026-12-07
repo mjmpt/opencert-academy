@@ -1,0 +1,16 @@
+id: aip-q-0075
+exam: aip-c01
+lang: zh-hans
+scenario: "一个医疗政策检索门户将政策和图表存储在 Amazon S3 中，需要通过一次托管的 Amazon Bedrock Knowledge Bases API 调用，返回一个综合答案，并附带对文本块和视觉元素的引用。"
+question: "哪种 Knowledge Bases 操作能满足此要求？"
+options:
+  - { id: a, text: "`Retrieve`" }
+  - { id: b, text: "`GenerateQuery`" }
+  - { id: c, text: "`RetrieveAndGenerate`" }
+  - { id: d, text: "`AgenticRetrieveStream`" }
+explanation:
+  correct: "`RetrieveAndGenerate` 在一次托管调用中结合了检索与基础模型生成，返回自然语言回答，并附带指向支撑来源文本块和视觉元素的引用。"
+  wrong:
+    a: "`Retrieve` 返回原始来源文本块或图像，而不调用基础模型生成答案。"
+    b: "`GenerateQuery` 将自然语言问题转换为面向结构化数据存储的结构化查询。"
+    d: "`AgenticRetrieveStream` 会分解查询，并流式返回去重后的文本块和追踪信息，而不是最终生成的答案。"

@@ -1,0 +1,16 @@
+id: aip-q-0010
+exam: aip-c01
+lang: zh-hans
+scenario: "一家医疗软件提供商在生产环境中运行一个大型教师模型，用于临床 JSON 抽取，并已启用 Amazon CloudWatch 和 S3 调用日志记录。团队希望将该模型的准确性压缩到一个更小、更快的学生模型中，同时不为重新生成答案而支付教师模型的推理费用。"
+question: "哪种定制工作流能以最低成本满足此需求？"
+options:
+  - { id: a, text: "使用仅含提示词的 JSONL 文件运行 Amazon Bedrock 模型蒸馏作业，并启用合成数据生成，最多 15,000 组" }
+  - { id: b, text: "使用 AWS Lambda 奖励函数，对生产提示词运行 Amazon Bedrock 强化微调，而不使用已记录的响应" }
+  - { id: c, text: "导出教师模型权重，使用自定义模型导入作业，并在 Amazon SageMaker JumpStart 中对其进行微调" }
+  - { id: d, text: "为 Converse 或 InvokeModel 调用添加 requestMetadata 标签，并运行 Amazon Bedrock 模型蒸馏作业，复用与对应教师模型日志匹配的已记录提示词-响应对" }
+explanation:
+  correct: "当启用调用日志记录且请求携带 requestMetadata 时，Amazon Bedrock 模型蒸馏可以直接筛选并复用已记录的提示词-响应对，无需重新生成教师模型的输出，前提是教师模型与日志一致。"
+  wrong:
+    a: "仅基于提示词的合成会调用教师模型，并按教师模型的按需费率计费以生成合成数据。"
+    b: "强化微调需要运行带有 Lambda 奖励评估的迭代训练，而不是复用已记录的教师输出。"
+    c: "自定义模型导入是将外部开源权重引入 Bedrock，而不是压缩托管的旗舰模型。"

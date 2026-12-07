@@ -1,0 +1,16 @@
+id: aip-q-0068
+exam: aip-c01
+lang: zh-hans
+scenario: "一个平台团队在 AWS Organizations 中附加了两个 `BEDROCK_POLICY` 护栏强制执行文档：一个附加在组织根节点，另一个附加在 Finance OU。一名合规工程师假设这两个护栏都会在 Finance 账户上执行。"
+question: "在 AWS Organizations 中，多个 `BEDROCK_POLICY` 附加项如何解析？团队应如何核实当前生效的护栏？"
+options:
+  - { id: a, text: "两个 `BEDROCK_POLICY` 附加项以并集方式执行；可从管理账户列出 `ListEnforcedGuardrailsConfiguration` 进行核实" }
+  - { id: b, text: "`BEDROCK_POLICY` 像 SCP 一样使用逻辑交集；可将 `DescribeEffectivePolicy` 作为 IAM 条件附加来核实" }
+  - { id: c, text: "除非在 OU 护栏上附加了 Automated Reasoning 策略，否则根节点上的 `BEDROCK_POLICY` 始终覆盖 OU 策略" }
+  - { id: d, text: "声明式继承会将它们解析为一个有效的组织策略；可从成员账户调用 `DescribeEffectivePolicy` 进行核实" }
+explanation:
+  correct: "与跨层组合不同，AWS Organizations 中的多个 `BEDROCK_POLICY` 附加项会通过声明式继承运算符（如 `@@assign`）解析为每个账户一个有效的组织策略。调用 `DescribeEffectivePolicy` 可以核实最终生效的护栏配置。"
+  wrong:
+    a: "组织、账户和请求级护栏的跨层组合构成并集，而多个 `BEDROCK_POLICY` 附加项则通过继承解析为一个策略。"
+    b: "`DescribeEffectivePolicy` 是一个 API 调用，而不是 IAM 条件键；`BEDROCK_POLICY` 是使用继承的声明式策略。"
+    c: "子策略可以通过声明式继承运算符进行覆盖，而且强制执行的护栏不支持 Automated Reasoning 策略。"

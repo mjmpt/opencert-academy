@@ -1,0 +1,16 @@
+id: aip-q-0042
+exam: aip-c01
+lang: zh-hans
+scenario: "位于隔离 VPC 中、没有互联网网关或 NAT 网关的私有 AWS Lambda 函数，必须使用标准区域端点调用 bedrock-runtime 和 bedrock-agent-runtime，且无需修改任何代码；同时，Bedrock VPC 批量作业仍需解析标准 Amazon S3 URL。"
+question: "网络工程师应如何配置 VPC 和 PrivateLink 端点？"
+options:
+  - { id: a, text: "为 bedrock-runtime 和 bedrock-agent-runtime 创建接口 VPC 端点，勾选 Enable Private DNS Name，并保留 VPC 路由表的默认 DNS 设置" }
+  - { id: b, text: "仅创建一个禁用 Private DNS 的 bedrock-runtime 接口端点，并用自定义转发器替换 VPC 路由表的 DNS 设置" }
+  - { id: c, text: "通过 NAT 网关路由所有 Bedrock 流量，并添加一个 bedrock 控制平面接口端点" }
+  - { id: d, text: "创建一个 bedrock-mantle 接口端点，并将 endpoint_url 指向公共的区域主机名" }
+explanation:
+  correct: "勾选 Enable Private DNS Name 后，标准的区域 Bedrock 主机名可通过私有网络解析，无需修改代码；运行时与代理运行时分别需要独立的端点；默认的路由表 DNS 设置则可保证 Amazon S3 的正常解析。"
+  wrong:
+    b: "省略 bedrock-agent-runtime 会导致代理和知识库运行时调用失败；禁用 Private DNS 需要修改 endpoint_url；更改默认 DNS 会破坏 S3 的解析。"
+    c: "通过 NAT 网关会产生出站流量费用，并且运行时流量无法经过 PrivateLink；bedrock 端点仅覆盖控制平面 API。"
+    d: "在没有 Private DNS 的隔离 VPC 中，公共区域主机名无法访问；bedrock-runtime 和 bedrock-agent-runtime 各自需要独立的端点。"

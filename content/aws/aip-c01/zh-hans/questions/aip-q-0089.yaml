@@ -1,0 +1,16 @@
+id: aip-q-0089
+exam: aip-c01
+lang: zh-hans
+scenario: "利益相关方反映某 RAG 政策助手的回答不准确。在调整分块大小和重排序之后，工程师需要先验证知识库检索器是否返回了正确的段落，然后再评估生成器的合成效果。"
+question: "哪种 Amazon Bedrock 评估工作流可以将检索质量与基础模型生成隔离开来？"
+options:
+  - { id: a, text: "以 `Retrieve and generate` 模式运行 RAG 评估，且不提供真实文本（ground truth）" }
+  - { id: b, text: "以 `Retrieve only` 模式运行 RAG 评估，数据集包含用户查询和预期检索到的文本" }
+  - { id: c, text: "运行程序化自动评估作业，衡量生成器模型的语义稳健性" }
+  - { id: d, text: "运行不使用知识库的人工评估作业，比较两个基础模型" }
+explanation:
+  correct: "Bedrock RAG 评估的 `Retrieve only` 模式仅根据预期检索文本（ground truth）评估知识库或外部检索器返回的段落，从而将分块、嵌入、k-NN 和重排序与基础模型生成隔离开来。"
+  wrong:
+    a: "`Retrieve and generate` 会同时评估检索和生成，并且需要预期检索文本和预期回答作为真实值。"
+    c: "程序化模型评估是基于提示词对基础模型进行基准测试，而不是衡量知识库分块的检索匹配度。"
+    d: "人工评估对模型输出进行打分，而不是隔离向量分块的检索指标。"

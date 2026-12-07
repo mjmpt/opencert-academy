@@ -1,0 +1,16 @@
+id: aip-q-0012
+exam: aip-c01
+lang: zh-hans
+scenario: "一个 AWS Lambda 验证器检查传入的 Webhook 负载，并将缺陷评分指标发布到 Amazon CloudWatch。工程团队需要对缺陷评分设置 CloudWatch 百分位告警，同时确保指标行为准确。"
+question: "Lambda 函数通过 PutMetricData 发布指标时必须做什么？"
+options:
+  - { id: a, text: "发布原始指标数据点，而不是多样本统计数据集；若配置了缺失数据告警，则在空闲期发布 0" }
+  - { id: b, text: "将多个观测值聚合为 --statistic-values 数据集，并使 SampleCount 大于 1，使 CloudWatch 计算 p99 百分位，以降低 API 成本" }
+  - { id: c, text: "将所有指标切换为 1 秒高分辨率指标，使 PutMetricData API 调用不再按次计费" }
+  - { id: d, text: "每当没有缺陷出现时省略 PutMetricData 调用，使告警能够自动区分正常运行与失败的 Lambda 作业" }
+explanation:
+  correct: "除非 SampleCount 为 1 或 Minimum 等于 Maximum，否则 CloudWatch 无法从聚合统计数据集计算百分位；发布显式的 0 值，可使周期性告警保持准确。"
+  wrong:
+    b: "除非 SampleCount 为 1 或 Minimum 等于 Maximum，否则 CloudWatch 需要原始数据点才能计算百分位。"
+    c: "高分辨率指标和告警仍按每次 PutMetricData 调用计费，并会增加成本。"
+    d: "在空闲间隔期间发布 0，有助于告警区分健康的零缺陷时段与故障作业。"

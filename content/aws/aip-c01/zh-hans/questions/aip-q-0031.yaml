@@ -1,0 +1,16 @@
+id: aip-q-0031
+exam: aip-c01
+lang: zh-hans
+scenario: "一个酒店团队维护着一个用于酒店预订的 Amazon Bedrock Agents Classic 助手。当客人未提供入住日期时，基础模型会自行编造一个日期，并仍然调用预订用的 Lambda 函数。"
+question: "团队应如何防止代理猜测缺失的必填参数？"
+options:
+  - { id: a, text: "启用后处理，并自定义其提示词，提醒客人注意猜测出的默认值" }
+  - { id: b, text: "添加内置的 User input ActionGroup，并在架构中将这些字段标记为必填" }
+  - { id: c, text: "将操作组的履行方式从 AWS Lambda 执行器改为 return of control" }
+  - { id: d, text: "禁用预处理，使原始的客人消息直接进入编排环节" }
+explanation:
+  correct: "启用内置的 User input ActionGroup 后，代理可以在编排过程中检测缺失的必填参数，并提示用户提供，而不是编造数值。"
+  wrong:
+    a: "后处理只会在操作组已经执行之后格式化最终回答。"
+    c: "return of control 会把执行交给调用方，但如果未启用 User input，模型仍可能猜测缺失的参数。"
+    d: "禁用预处理会移除输入验证，也不会向用户询问缺失的参数。"

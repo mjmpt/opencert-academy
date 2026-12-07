@@ -1,0 +1,16 @@
+id: aip-q-0058
+exam: aip-c01
+lang: zh-hans
+scenario: "一个抵押贷款聊天机器人必须阻止提及两个竞争品牌（包括单数和复数形式），同时让禁止主题聚焦于加密货币等领域外话题。"
+question: "哪种护栏配置能满足此要求，且误报风险最低？"
+options:
+  - { id: a, text: "为每个竞争对手添加一个禁止主题，使用诸如“All mortgage brands except our bank”之类的否定式定义" }
+  - { id: b, text: "添加一个禁止主题，其指令以“Block all mentions of competitor names”开头" }
+  - { id: c, text: "通过 `CreateGuardrail` API 负载上传竞争对手名称的 `.txt` 列表" }
+  - { id: d, text: "在 `wordPolicyConfig.wordsConfig` 中同时配置每个竞争对手名称的单数和复数形式" }
+explanation:
+  correct: "自定义词语过滤器（`wordsConfig`）最多可匹配 10,000 个项目，每个项目最多三个单词，匹配时不区分大小写，且为全词和完整短语匹配。由于 `competitor` 无法匹配 `competitors`，因此需要明确包含单数和复数两种变体。"
+  wrong:
+    a: "禁止主题不允许使用否定式定义，而且对单个实体名称的效果很差。"
+    b: "禁止主题的定义绝不能包含指令，它们用于主题性内容，而不是特定词语。"
+    c: "API 可以直接在 `wordsConfig` 中接受文本数组，而无需上传 `.txt` 或 `.csv` 文件。"

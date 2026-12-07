@@ -1,0 +1,15 @@
+id: aip-q-0086
+exam: aip-c01
+lang: zh-hans
+scenario: "一名 IT 服务台智能体偶尔出现响应缓慢的情况，工程师在 CloudWatch 中找不到 `AWS/Bedrock/Agents` 指标。"
+question: "选择两项操作，既能恢复智能体的 CloudWatch 指标，又能判断延迟来自基础模型还是智能体编排。"
+options:
+  - { id: a, text: "启用 `PutModelInvocationLoggingConfiguration`，因为 `AWS/Bedrock/Agents` 指标依赖于调用日志投递" }
+  - { id: b, text: "为智能体的 IAM 服务角色授予 `cloudwatch:PutMetricData` 权限，并以 `cloudwatch:namespace` 等于 `AWS/Bedrock/Agents` 作为条件" }
+  - { id: c, text: "将 `TTFT` 与 `InvocationCount` 进行比较，因为 `TotalTime` 仅衡量基础模型的网络延迟" }
+  - { id: d, text: "将 `TotalTime` 与 `AWS/Bedrock/Agents` 中的 `ModelLatency` 进行比较，以区分智能体的整体处理与底层基础模型延迟" }
+explanation:
+  correct: "如果智能体服务角色缺少限定为 `AWS/Bedrock/Agents` 命名空间的 `cloudwatch:PutMetricData` 权限，`AWS/Bedrock/Agents` 指标就不会出现。将 `TotalTime` 与 `ModelLatency` 进行比较，可以判断延迟发生在基础模型中，还是发生在编排、操作组和知识库中。"
+  wrong:
+    a: "调用日志记录的是提示词和响应的 JSON 正文，但不会填充 `AWS/Bedrock/Agents` 运行时指标。"
+    c: "`TotalTime` 衡量智能体服务端的整体处理时间；将 `TotalTime` 与 `ModelLatency` 比较可以隔离编排开销。"

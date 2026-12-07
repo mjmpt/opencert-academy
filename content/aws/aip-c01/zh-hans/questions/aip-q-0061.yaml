@@ -1,0 +1,16 @@
+id: aip-q-0061
+exam: aip-c01
+lang: zh-hans
+scenario: "一家医疗服务提供商的法律顾问要求提供书面保证，证明第三方基础模型提供商无法读取患者的提示词、补全内容或 Amazon Bedrock 诊断日志。"
+question: "哪种 Amazon Bedrock 架构控制措施能防止模型提供商访问客户的推理负载和日志？"
+options:
+  - { id: a, text: "Amazon Bedrock 在由 Bedrock 服务团队拥有和运营的隔离 Model Deployment Account 中运行提供商的推理和训练软件" }
+  - { id: b, text: "Amazon Bedrock 在将标记化请求转发给模型提供商自己的 AWS 账户之前，会去除 `Converse` 中的所有文本负载" }
+  - { id: c, text: "Amazon Bedrock 使用提供商管理的 KMS 密钥加密提示词，且推理期间只有提供商能够解密" }
+  - { id: d, text: "Amazon Bedrock 要求每个账户在提示词离开调用方 VPC 之前启用 `ApplyGuardrail` 匿名化" }
+explanation:
+  correct: "在每个区域中，Amazon Bedrock 团队都会为每个提供商拥有和运营一个隔离的 Model Deployment Account，并将提供商的软件复制到该账户中。模型提供商无法访问 Model Deployment Account，因此无法查看提示词、补全内容或日志。"
+  wrong:
+    b: "模型提供商并不在自己的账户中托管客户推理；Bedrock 会将软件深度复制到 Bedrock 拥有的账户中。"
+    c: "模型提供商无法访问运行推理的 Model Deployment Account。"
+    d: "护栏匿名化用于屏蔽文本中的 PII，而提供商隔离来自 Model Deployment Account。"

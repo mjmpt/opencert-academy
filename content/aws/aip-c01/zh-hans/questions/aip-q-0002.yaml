@@ -1,0 +1,16 @@
+id: aip-q-0002
+exam: aip-c01
+lang: zh-hans
+scenario: "一个内部助手必须根据每周都会更新的合规手册回答员工问题。在早期原型阶段，团队希望控制成本，并避免过早承诺容量。"
+question: "哪种架构最符合这些要求？"
+options:
+  - { id: a, text: "每周使用更新后的手册微调 Amazon Bedrock 基础模型，并立即购买 Provisioned Throughput" }
+  - { id: b, text: "使用不带外部数据源的直接基础模型推理，并为原型购买 Provisioned Throughput" }
+  - { id: c, text: "在 Amazon SageMaker AI 上使用自定义服务容器训练客户管理的模型，以嵌入每周更新的政策" }
+  - { id: d, text: "使用标准按需 Amazon Bedrock 调用，在合规手册上实现检索增强生成（RAG）" }
+explanation:
+  correct: "RAG 在查询时检索最新的合规段落并增强提示词，无需重新训练权重；标准按需 Bedrock 调用则避免了在早期原型阶段锁定 Provisioned Throughput。"
+  wrong:
+    a: "微调用于调整任务行为，而非快速变化的事实；Provisioned Throughput 应等到流量规模确认后再购买。"
+    b: "若没有检索，基础模型无法访问私有合规手册；早期原型应使用标准共享容量。"
+    c: "当标准工作负载适合使用托管的 Bedrock 时，自定义 SageMaker AI 托管会增加容器和服务的维护负担。"

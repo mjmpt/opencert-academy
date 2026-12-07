@@ -1,0 +1,16 @@
+id: aip-q-0011
+exam: aip-c01
+lang: zh-hans
+scenario: "一条零售分析流水线每天接收合作伙伴提供的产品文件，文件中包含嵌套 JSON 字段，偶尔缺少价格。数据工程团队希望在不良记录进入精选存储之前将其单独隔离，同时支持自动伸缩，并尽量减少自定义代码。"
+question: "哪种验证方法能满足这些要求？"
+options:
+  - { id: a, text: "直接在原始嵌套 JSON 文件上，于 AWS Glue Data Catalog 中配置 AWS Glue Data Quality" }
+  - { id: b, text: "每天交互式地在每个批次上使用 Amazon SageMaker Data Wrangler，手动导出干净的行" }
+  - { id: c, text: "在 AWS Glue ETL 作业中展平嵌套结构，并在该 ETL 作业中运行 AWS Glue Data Quality DQDL 规则，将不合格的行隔离" }
+  - { id: d, text: "在 AWS Glue Data Catalog Data Quality 规则集上启用 AWS Glue Flex，以自动隔离格式错误的行" }
+explanation:
+  correct: "在 AWS Glue ETL 作业中运行 AWS Glue Data Quality，可在展平嵌套字段之后，支持自动伸缩、AWS Glue Flex 和行级失败识别，使 DQDL 规则能够对这些字段进行评估。"
+  wrong:
+    a: "Data Catalog 检查无法直接评估嵌套结构，也无法识别单个失败记录。"
+    b: "Data Wrangler 专为交互式探索和特征准备设计，而非用于自动化的每日批次隔离。"
+    d: "AWS Glue Data Catalog 的数据质量功能不支持 AWS Glue Flex、自动伸缩或行级失败识别。"

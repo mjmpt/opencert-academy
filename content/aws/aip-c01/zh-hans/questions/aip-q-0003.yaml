@@ -1,0 +1,16 @@
+id: aip-q-0003
+exam: aip-c01
+lang: zh-hans
+scenario: "在为期两周的概念验证中，开发人员在 Amazon Bedrock 中微调了一个自定义图像生成模型，并希望团队成员对其进行评估。打开 Amazon Bedrock 控制台 playground 时，该自定义模型不可用。"
+question: "开发人员应如何对该自定义模型运行测试？"
+options:
+  - { id: a, text: "通过 Amazon Bedrock API，使用 Provisioned Throughput 以编程方式调用该自定义模型" }
+  - { id: b, text: "为 IAM 用户授予 AmazonBedrockFullAccess，使控制台 playground 启用自定义图像生成模型" }
+  - { id: c, text: "将自定义模型导入 AWS Well-Architected Tool，以执行交互式提示词测试" }
+  - { id: d, text: "生成一个 30 天有效的 Amazon Bedrock API 密钥，并将其粘贴到控制台 playground 的配置窗格中" }
+explanation:
+  correct: "控制台 playground 支持基础模型的交互式测试，而自定义模型需要通过带有 Provisioned Throughput 的 API 以编程方式调用。"
+  wrong:
+    b: "无论 IAM 权限如何，控制台 playground 都不支持自定义模型。"
+    c: "AWS WA Tool 依据最佳实践审查工作负载架构，并不执行模型推理。"
+    d: "30 天 API 密钥用于初始的编程 API 调用，并不能让 playground 支持自定义模型。"

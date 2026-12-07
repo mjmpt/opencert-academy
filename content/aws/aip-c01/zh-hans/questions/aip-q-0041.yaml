@@ -1,0 +1,16 @@
+id: aip-q-0041
+exam: aip-c01
+lang: zh-hans
+scenario: "一个金融科技团队正在构建一个交互式、有状态的全双工聊天应用，由 AWS Lambda 和 Amazon Bedrock 提供支持。用户必须使用现有的 Amazon Cognito 用户池进行身份验证，并且需要检查请求是否存在 Web 攻击。"
+question: "哪种 Amazon API Gateway 配置能满足这些要求？"
+options:
+  - { id: a, text: "不带授权方、通过 NAT 网关路由的 HTTP API" }
+  - { id: b, text: "仅连接到 PrivateLink 端点、不使用 Cognito 的 REST API" }
+  - { id: c, text: "与 AWS WAF 和 Amazon Cognito 用户池集成的 WebSocket API" }
+  - { id: d, text: "将聊天帧直接转发到 InvokeModel 的 Amazon EventBridge 规则" }
+explanation:
+  correct: "API Gateway 的 WebSocket API 为交互式聊天提供有状态的全双工通信，并且 API Gateway 原生集成了 Amazon Cognito 用户池和 AWS WAF。"
+  wrong:
+    a: "HTTP API 使用无状态的 HTTP 通信，而不是有状态的全双工连接，并且在此场景中不提供 Cognito 和 WAF 保护。"
+    b: "REST API 提供无状态的 HTTP 通信，而非有状态的全双工消息传递。"
+    d: "EventBridge 路由的是异步的 AWS 服务状态变更事件，而不是有状态的全双工客户端连接。"

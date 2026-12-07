@@ -1,0 +1,16 @@
+id: aip-q-0026
+exam: aip-c01
+lang: zh-hans
+scenario: "在 Anthropic Claude 上运行的金融分诊提示词把指令放在长邮件之前，在示例中使用 Human: 和 Assistant:，并且省略了输出指示符。结果模型输出闲聊式的文字，并且偏离了类别名称。"
+question: "下列哪种提示词重新设计符合 Amazon Bedrock 提示词工程指南？"
+options:
+  - { id: a, text: "将指令和命名类别移到邮件之后的末尾，用带有 H: 和 A: 的 <example></example> 标签包裹示例，并添加 XML 输出指示符" }
+  - { id: b, text: "将指令保留在邮件之前，并把 temperature 提高到 0.9，让模型探索有效的类别标签" }
+  - { id: c, text: "删除所有示例并省略末尾的 Assistant: 轮次，让模型依赖先前无状态 API 的记忆" }
+  - { id: d, text: "用通用请求替换明确的类别名称，要求模型以散文形式对邮件分类，然后再用正则表达式解析" }
+explanation:
+  correct: "将指令和选项放在末尾，可以在长上下文之后保持注意力；使用带 H:/A: 的 <example> 标签，可以避免 Claude 少样本提示中的分隔符混淆；XML 输出指示符则约束输出格式。"
+  wrong:
+    b: "将指令放在长文本之前会削弱注意力，而较高的 temperature 会为分类增加随机性。"
+    c: "Bedrock API 调用是无状态的，需要在当前提示词中包含先前的轮次或示例，并以 Assistant: 结尾（针对 Claude）。"
+    d: "省略明确的类别名称和输出指示符，会使模型输出不一致的散文或编造的标签。"

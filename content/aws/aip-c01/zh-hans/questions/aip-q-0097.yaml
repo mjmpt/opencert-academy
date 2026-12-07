@@ -1,0 +1,16 @@
+id: aip-q-0097
+exam: aip-c01
+lang: zh-hans
+scenario: "在对 `InvokeModelWithResponseStream` 进行护栏的自动化流式测试时，开发人员检查前几个流式分块中的 `amazon-bedrock-trace`，以弄清为何某个提示词触发了 `INTERVENED`，结果没有找到任何跟踪数据。"
+question: "前几个分块中缺少跟踪数据是什么原因？要接收护栏跟踪，需要哪些请求参数？"
+options:
+  - { id: a, text: "跟踪数据仅出现在最后一个分块中，需要设置 `X-Amzn-Bedrock-Trace: ENABLED` 和 `amazon-bedrock-guardrailConfig`" }
+  - { id: b, text: "只有当 `streamProcessingMode` 设为 `ASYNCHRONOUS` 且 `Content-Type` 为 `text/plain` 时，`InvokeModelWithResponseStream` 才会输出护栏跟踪数据" }
+  - { id: c, text: "只有在 JSON 请求体中省略 `amazon-bedrock-guardrailConfig` 时，`InvokeModelWithResponseStream` 才会输出护栏跟踪数据" }
+  - { id: d, text: "流式 API 禁用了 `amazon-bedrock-trace`，并且它只会写入 CloudWatch Logs 中的 `ModelInvocationLog`" }
+explanation:
+  correct: "在 `InvokeModelWithResponseStream` 中，`amazon-bedrock-trace` 仅在最后一个分块中返回。要接收它，需将 `X-Amzn-Bedrock-Trace` 设为 `ENABLED`，同时设置护栏 ID 和版本标头，并在 `application/json` 请求体中包含 `amazon-bedrock-guardrailConfig`。"
+  wrong:
+    b: "系统会拒绝非 `application/json` 的内容类型，而且跟踪数据总是出现在最后一个分块中，而不是前面的分块中。"
+    c: "启用护栏标头时，省略 `amazon-bedrock-guardrailConfig` 会触发验证错误。"
+    d: "流式响应在最后一个分块中返回 `amazon-bedrock-trace`；`ModelInvocationLog` 记录的是请求和响应正文，而不是护栏跟踪明细。"

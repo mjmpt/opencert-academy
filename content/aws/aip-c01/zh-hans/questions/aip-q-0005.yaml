@@ -1,0 +1,16 @@
+id: aip-q-0005
+exam: aip-c01
+lang: zh-hans
+scenario: "云架构委员会要求所有基于 Amazon Bedrock 构建的团队，都要在 AWS Well-Architected Tool 中通过标准化的就绪性评审。评审需同时使用 Generative AI Lens、AWS Well-Architected Framework Lens 以及内部合规检查。"
+question: "架构团队应如何在 AWS Well-Architected Tool 中配置 Generative AI Lens？"
+options:
+  - { id: a, text: "直接从内置 Lens Catalog 启用 Generative AI Lens，无需导入任何文件" }
+  - { id: b, text: "用 Generative AI Lens 替换默认的 AWS Well-Architected Framework Lens，使仅有一个 Lens 生效" }
+  - { id: c, text: "从公开的 AWS Well-Architected 自定义 Lens GitHub 仓库下载 Generative AI Lens 并导入，同时确保每个工作负载的 Lens 总数不超过 20 个" }
+  - { id: d, text: "附加 25 个组织自定义 Lens 与 Generative AI Lens 一起使用，以覆盖每个业务部门" }
+explanation:
+  correct: "由于 Generative AI Lens 是自定义 Lens，需要从 AWS Well-Architected 自定义 Lens GitHub 仓库下载并导入 AWS WA Tool，并使每个工作负载的 Lens 总数保持在 20 个或以内。"
+  wrong:
+    a: "Generative AI Lens 以自定义 Lens 的形式提供，而不是内置 Lens Catalog 中的 Lens。"
+    b: "每个已定义的工作负载都会自动获得 Well-Architected Framework Lens，并且最多支持 20 个 Lens。"
+    d: "AWS WA Tool 对单个工作负载最多应用 20 个 Lens，且每次最多只能添加 5 个。"

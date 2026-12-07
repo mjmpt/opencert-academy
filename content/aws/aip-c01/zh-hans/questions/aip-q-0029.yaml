@@ -1,0 +1,16 @@
+id: aip-q-0029
+exam: aip-c01
+lang: zh-hans
+scenario: "一个差旅团队构建了一个 Amazon Bedrock Flow，将提示词节点、知识库节点和 AWS Lambda 邮件节点串联起来。他们需要安全的版本发布，并且能够在不更改客户端应用代码的情况下即时回滚。"
+question: "团队应如何部署和更新此 Flow？"
+options:
+  - { id: a, text: "让客户端应用直接指向 Flow 的工作草稿，并在线测试编辑内容" }
+  - { id: b, text: "发布 Flow 的不可变版本，将别名指向该版本以用于 InvokeFlow，并通过更新别名的路由配置来升级或回滚" }
+  - { id: c, text: "每次修改提示词时都创建一个带有新标识符的全新 Flow，并使用更新后的 Flow ID 重新部署客户端代码" }
+  - { id: d, text: "在每次提示词发布之前，将 Flow 替换为 Step Functions 的 CreateModelCustomizationJob.sync 状态机" }
+explanation:
+  correct: "发布不可变的 Flow 版本并让客户端指向别名，这样只需更改别名的路由配置即可完成升级或回滚。"
+  wrong:
+    a: "生产应用应调用稳定的别名，而不是可变的工作草稿。"
+    c: "当别名路由就能在不修改客户端的情况下完成升级时，重新创建 Flow 并重新部署客户端代码只会增加不必要的变动。"
+    d: "CreateModelCustomizationJob.sync 用于运行模型微调作业，而不是管理提示词 Flow 的版本和别名。"

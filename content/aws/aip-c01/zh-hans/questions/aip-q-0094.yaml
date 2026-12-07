@@ -1,0 +1,16 @@
+id: aip-q-0094
+exam: aip-c01
+lang: zh-hans
+scenario: "一个知识库摄取流水线在调用 Amazon Bedrock 嵌入模型时返回 HTTP 429 `ThrottlingException`，因此团队申请提高每分钟令牌数（TPM）配额，但这并未解决该错误。"
+question: "为什么提高 TPM 配额没有解决限流问题？团队应检查哪个配额？"
+options:
+  - { id: a, text: "嵌入模型在 `bedrock-runtime` 和 `bedrock-mantle` 之间共享配额；切换端点即可获得双倍配额" }
+  - { id: b, text: "嵌入模型按每分钟请求数（RPM）而非每分钟令牌数（TPM）进行限流；应核实并申请提高 RPM 配额" }
+  - { id: c, text: "嵌入时返回 HTTP 429 表示暂时性的 `ServiceUnavailable` 容量事件，而不是账户配额问题" }
+  - { id: d, text: "一旦 `EstimatedTPMQuotaUsage` 超过 80%，嵌入配额就会自动提高" }
+explanation:
+  correct: "与受令牌配额约束的文本生成模型不同，Amazon Bedrock 嵌入模型按每分钟请求数（RPM）进行限流。团队必须检查生效的 Service Quotas，并在使用带抖动的指数退避的同时申请提高 RPM 配额。"
+  wrong:
+    a: "`bedrock-runtime` 和 `bedrock-mantle` 各自为每个模型保留独立的配额，但嵌入模型的限流由 RPM 而非 TPM 控制。"
+    c: "HTTP 503（`ServiceUnavailable`）和 HTTP 529（`overloaded_error`）是暂时性的容量错误，而 HTTP 429（`ThrottlingException`）反映的是账户配额。"
+    d: "配额提高从不会自动发生；应在 Service Quotas 中核实生效的限制，并在需要时申请提高 RPM 配额。"

@@ -1,0 +1,15 @@
+id: aip-q-0078
+exam: aip-c01
+lang: zh-hans
+scenario: "一个企业平台团队希望在 AWS Cost Explorer 和 CUR 2.0 中实现准确的按团队 Bedrock 成本分摊（chargeback），按追踪 ID 调试每次请求的令牌消耗，并严格避免个人身份信息（PII）出现在账单报告中。"
+question: "选择两项能够干净地实现这些目标的成本归因做法。"
+options:
+  - { id: a, text: "为 `InvokeModel` 和 `Converse` 创建应用推理配置文件，并使用低基数键（例如 `team`、`application` 和 `costCenter`）为其加标签，然后激活这些成本分配标签" }
+  - { id: b, text: "通过由 IAM 或 SCP 强制执行的共享客户端封装器，在 `requestMetadata` 中注入高基数的 `trace_id` 值和经哈希处理的内部用户 ID" }
+  - { id: c, text: "将应用推理配置文件 ARN 传递给 OpenAI `Responses` 和 `Chat Completions` 调用，以实现跨端点的统一计费" }
+  - { id: d, text: "将用户电子邮件地址和 `trace_id` 值存储在 IAM 会话标签中，使 Cost Explorer 立即显示每个用户的成本" }
+explanation:
+  correct: "带有低基数成本分配标签的应用推理配置文件会将每日计费金额报告给 Cost Explorer 和 CUR 2.0。共享封装器在 `requestMetadata` 中写入追踪 ID 和经哈希处理的用户 ID，可在调用日志中提供每个提示词的令牌可见性，同时不会污染计费标签或泄露个人身份信息。"
+  wrong:
+    c: "`Responses` 和 `Chat Completions` 都会以 HTTP 400 拒绝应用推理配置文件；请改用 `bedrock-mantle` 上的项目（Projects）。"
+    d: "会话标签会出现在 CUR 2.0 中，从而泄露个人身份信息；高基数标签还会占用大量计费空间；标签激活最多需要 24 小时。"

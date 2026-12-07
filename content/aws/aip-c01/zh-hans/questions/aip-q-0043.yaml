@@ -1,0 +1,16 @@
+id: aip-q-0043
+exam: aip-c01
+lang: zh-hans
+scenario: "一个数据流水线在 AWS Lambda 循环中每五秒调用一次 GetModelInvocationJob 和 GetModelCustomizationJob，既浪费计算资源，又触发了 API 速率限制错误。"
+question: "哪项 AWS 服务能够消除轮询，近乎实时地传递 Bedrock 作业状态变更，并且对 AWS 服务事件免费？"
+options:
+  - { id: a, text: "附加在 Bedrock 接口 VPC 端点上的 VPC Flow Logs" }
+  - { id: b, text: "在 Amazon API Gateway 上启用的 AWS X-Ray 主动跟踪" }
+  - { id: c, text: "作为 Bedrock 知识库向量存储附加的 Amazon OpenSearch Serverless" }
+  - { id: d, text: "匹配 Bedrock 作业状态变更事件的 Amazon EventBridge 规则" }
+explanation:
+  correct: "Amazon Bedrock 会将模型定制作业和批量推理作业的状态变更以近乎实时的方式发送到 Amazon EventBridge，对 AWS 服务事件免费，从而消除轮询循环。"
+  wrong:
+    a: "VPC Flow Logs 记录的是 IP 网络流量元数据，而非 Bedrock 批量或定制作业的状态转换。"
+    b: "AWS X-Ray 跟踪的是跨多个节点的同步请求延迟，而不是发出 Bedrock 作业完成事件。"
+    c: "OpenSearch Serverless 用于存储和搜索向量嵌入，而不是路由异步作业状态事件。"

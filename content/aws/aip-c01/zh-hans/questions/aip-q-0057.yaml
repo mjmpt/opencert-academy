@@ -1,0 +1,16 @@
+id: aip-q-0057
+exam: aip-c01
+lang: zh-hans
+scenario: "开发人员调用 `InvokeModel` 时使用了启用 `PROMPT_ATTACK` 的护栏，但用户提示词中的对抗性指令未被过滤，而系统指令却触发了误报。"
+question: "开发人员需要做出什么改动，才能让 `InvokeModel` 评估不可信的用户文本是否存在提示词攻击，同时不会将系统提示词标记为攻击？"
+options:
+  - { id: a, text: "只将不可信的用户文本包裹在与请求 `tagSuffix` 匹配的 `<amazon-bedrock-guardrails-guardContent_xyz>` 标签中" }
+  - { id: b, text: "将系统提示词移入 `toolSpec` 块，因为内容过滤器会跳过工具规范" }
+  - { id: c, text: "在 `PROMPT_ATTACK` 上将 `outputStrength` 设置为 `HIGH`，使 Bedrock 在模型生成之后检查提示词" }
+  - { id: d, text: "将 `tierConfig` 从 `STANDARD` 切换为 `CLASSIC`，使提示词泄露检测检查原始提示词字符串" }
+explanation:
+  correct: "在 `InvokeModel` 和 `InvokeModelWithResponseStream` 上，除非不可信的用户文本被包裹在 `<amazon-bedrock-guardrails-guardContent_xyz>` 标签中，否则 `PROMPT_ATTACK` 过滤器不会评估提示词攻击。隔离用户文本还能防止系统指令触发误报。"
+  wrong:
+    b: "`InvokeModel` 使用带有 `tagSuffix` 的 XML 输入标签，未对用户输入加标签会禁用提示词攻击过滤。"
+    c: "提示词攻击针对的是输入，而在 `InvokeModel` 上若没有输入标签，提示词攻击过滤器根本不会运行。"
+    d: "`CLASSIC` 层级缺少提示词泄露检测，而且省略输入标签仍会阻止 `InvokeModel` 上的提示词攻击过滤。"

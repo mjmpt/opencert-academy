@@ -1,0 +1,16 @@
+id: aip-q-0027
+exam: aip-c01
+lang: zh-hans
+scenario: "一个微服务在 Converse API 的 modelId 中调用已发布的 Prompt management 版本 ARN，并在请求中传递 promptVariables、guardrailConfig 和 inferenceConfig，Amazon Bedrock 拒绝了该调用。"
+question: "为什么请求会失败？开发人员应如何修复？"
+options:
+  - { id: a, text: "托管提示词版本 ARN 是只读的，因此应在 modelId 中改为传递可变的草稿 ARN" }
+  - { id: b, text: "托管提示词不能与护栏一起传递，因此应从 Converse 请求中删除 guardrailConfig" }
+  - { id: c, text: "从 Converse 请求中删除 inferenceConfig，因为 system、inferenceConfig、toolConfig 和 additionalModelRequestFields 由托管提示词控制" }
+  - { id: d, text: "从 Converse 中删除 promptVariables，因为 Prompt management 的变量保存在已保存的提示词中" }
+explanation:
+  correct: "当 modelId 引用 Prompt management 提示词时，Converse 不允许在运行时调用中包含 system、inferenceConfig、toolConfig 和 additionalModelRequestFields，因为已保存的提示词版本已经定义了这些字段。"
+  wrong:
+    a: "生产工作负载应指向不可变的版本 ARN；该错误是由不允许的运行时覆盖字段引起的。"
+    b: "Converse 可以在托管提示词中同时接受 guardrailConfig（或 guardContent 块）。"
+    d: "控制台测试中的变量值是临时的；运行时调用必须在 promptVariables 中提供值。"

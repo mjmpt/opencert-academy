@@ -1,0 +1,16 @@
+id: aip-q-0025
+exam: aip-c01
+lang: zh-hans
+scenario: "一个助手团队希望由基础模型决定何时需要进行 Knowledge Base 查询，并通过 Amazon Bedrock 直接运行已注册的 AWS Lambda 函数或 AgentCore Gateway，而无需在客户端应用代码中编排工具调用。"
+question: "哪种 Amazon Bedrock 工具使用模式能满足此需求？"
+options:
+  - { id: a, text: "在 Converse API 上配置客户端工具使用，使应用拦截工具请求并在本地运行 Lambda" }
+  - { id: b, text: "在 InvokeModel 上使用 Anthropic Claude bash_* 工具类型，使 Bedrock 在客户端主机上执行任意 shell 命令" }
+  - { id: c, text: "在每个用户提示词之前硬编码 RetrieveAndGenerate 调用，无论是否需要检索" }
+  - { id: d, text: "在 Responses API 上配置服务端工具使用，使 Amazon Bedrock 调用已注册的 AWS Lambda 函数或 AgentCore Gateway" }
+explanation:
+  correct: "Amazon Bedrock Responses API 上的服务端工具使用，可由 Bedrock 代表模型执行已注册的 AWS Lambda 函数或 AgentCore Gateway，无需客户端编排工具。"
+  wrong:
+    a: "客户端工具使用要求您的应用代码执行工具，并将结果回传。"
+    b: "Anthropic 工具类型处理的是 Messages API 的专门能力，而非集中式的服务端 Lambda 或 AgentCore Gateway 执行。"
+    c: "硬编码 RetrieveAndGenerate 会在每一轮都运行查询，并且不允许模型动态调用工具。"

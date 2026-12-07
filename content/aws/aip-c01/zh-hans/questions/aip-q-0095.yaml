@@ -1,0 +1,16 @@
+id: aip-q-0095
+exam: aip-c01
+lang: zh-hans
+scenario: "一名开发人员在 Amazon Bedrock 智能体的工作草稿（`DRAFT`）中更新了指令和操作组，然后运行自动化测试，对 `TSTALIASID` 调用 `InvokeAgent`，结果观察到的仍是之前的行为。"
+question: "为什么测试执行的是旧配置？开发人员应如何验证修复结果？"
+options:
+  - { id: a, text: "`TSTALIASID` 指向已发布的版本 `1`；应改为对 `DRAFT` 运行 `aws bedrock-agent invoke-agent`" }
+  - { id: b, text: "智能体草稿需要 15 分钟才能生效；请等待并检查 CloudWatch 的 `InvocationCount`" }
+  - { id: c, text: "调用 `PrepareAgent`，通过 `GetAgent` 核实 `preparedAt`，然后通过 SDK 调用 `TSTALIASID` 并设置 `enableTrace=True`" }
+  - { id: d, text: "操作组默认使用 `ReturnControlPayload`，并会忽略 `DRAFT` 中的指令修改，直到被删除为止" }
+explanation:
+  correct: "保存到智能体工作草稿中的编辑，在通过 `PrepareAgent` 打包之前不会在 `TSTALIASID` 中生效。应使用 `GetAgent` 核实更新后的 `preparedAt` 时间戳，然后通过 AWS SDK 调用 `TSTALIASID` 并设置 `enableTrace=True`，以查看逐步的推理过程。"
+  wrong:
+    a: "`TSTALIASID` 指向 `DRAFT`，并且 AWS CLI 不支持 `InvokeAgent`。"
+    b: "草稿编辑不会随时间自动生效；需要通过 `PrepareAgent` 进行打包。"
+    d: "`ReturnControlPayload` 仅适用于操作组使用返回控制（return of control）而非 Lambda 的情况，它不会忽略 `DRAFT` 的更新。"

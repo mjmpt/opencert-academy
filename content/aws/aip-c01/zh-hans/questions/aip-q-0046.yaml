@@ -1,0 +1,16 @@
+id: aip-q-0046
+exam: aip-c01
+lang: zh-hans
+scenario: "一个团队希望在不重写请求序列化代码的情况下切换不同的基础模型系列，同时仍能读取特定于提供商的响应字段，例如 Anthropic Claude 的 stop_sequence。"
+question: "哪个 API 和参数能够实现可移植的调用，同时输出特定于提供商的原生响应字段？"
+options:
+  - { id: a, text: "调用 Converse，并在 additionalModelResponseFieldPaths 中传递 RFC 6901 JSON Pointer 路径" }
+  - { id: b, text: "使用 Prompt management ARN 调用 InvokeModel，并在 body 中传递自定义解析规则" }
+  - { id: c, text: "通过 AWS CLI 调用 ConverseStream，并设置 additionalModelRequestFields" }
+  - { id: d, text: "使用 invokeModel.body 负载调用 CountTokens，以检查原生响应键" }
+explanation:
+  correct: "Converse API 会在不同模型之间统一负载格式；当您在 additionalModelResponseFieldPaths 中传递 JSON Pointer 路径时，它会在 additionalModelResponseFields 中输出特定于提供商的响应属性。"
+  wrong:
+    b: "InvokeModel 使用特定于提供商的负载格式，并且在使用 Prompt management ARN 时，传入的任何 body 都会被忽略。"
+    c: "AWS CLI 不支持流式操作，而 additionalModelRequestFields 用于发送请求设置，而非提取响应字段。"
+    d: "CountTokens 仅在推理之前返回输入令牌数，它不运行模型，也不返回 stop_sequence。"

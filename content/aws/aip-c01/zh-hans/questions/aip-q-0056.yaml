@@ -1,0 +1,16 @@
+id: aip-q-0056
+exam: aip-c01
+lang: zh-hans
+scenario: "一家零售银行在 Amazon Bedrock 上运行客户抵押贷款助手，发现被拦截的政策提示词仍然出现在其每月的基础模型账单中。"
+question: "当输入策略拦截提示词时，Amazon Bedrock Guardrails 如何对推理请求计费并进行处理？"
+options:
+  - { id: a, text: "它先运行基础模型，丢弃输出结果，并同时对推理和护栏输出评估计费" }
+  - { id: b, text: "它依次评估每个输入策略，运行一次截断的模型调用，且只对输出令牌计费" }
+  - { id: c, text: "它并行评估输入策略，丢弃基础模型推理，返回 `blockedInputMessaging`，且只对护栏评估收费" }
+  - { id: d, text: "它将提示词连同拒绝指令转发给模型，并按标准输入令牌费率计费" }
+explanation:
+  correct: "Amazon Bedrock Guardrails 会在调用基础模型之前并行评估输入策略。当输入触发 `BLOCK` 干预时，Bedrock 会跳过模型推理，返回 `blockedInputMessaging`，且只对护栏评估收费。"
+  wrong:
+    a: "Bedrock 在调用模型之前评估输入，因此被拦截的输入永远不会运行模型推理。"
+    b: "输入策略并行运行，当输入被拦截时不会运行任何基础模型推理。"
+    d: "护栏在护栏阶段拦截不安全的输入，而不是要求模型自行拒绝。"

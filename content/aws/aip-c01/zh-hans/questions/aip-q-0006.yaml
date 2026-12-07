@@ -1,0 +1,16 @@
+id: aip-q-0006
+exam: aip-c01
+lang: zh-hans
+scenario: "一个软件即服务团队发现，其在 Amazon Bedrock 上的生产基础模型的 modelLifecycle 字段已进入 Legacy 状态。另一个团队还询问，能否基于同一基础模型版本启动新的微调作业。"
+question: "在 Legacy 生命周期状态下会发生什么？"
+options:
+  - { id: a, text: "现有端点继续提供服务，除非账户出现 15 天不活动；新的微调作业和新的 Provisioned Throughput 端点则被阻止" }
+  - { id: b, text: "Amazon Bedrock 会在 End-of-Life 之前自动将活跃工作负载迁移到下一版本，因此无需更新代码" }
+  - { id: c, text: "只有模型提供商的外部弃用日期决定 Amazon Bedrock 何时在 AWS 区域中禁用该模型" }
+  - { id: d, text: "若账户未在模型上线前购买 Provisioned Throughput，则进入 Legacy 后所有按需 API 调用立即停止" }
+explanation:
+  correct: "模型进入 Legacy 后，新客户无法采用该模型；现有客户在 15 天不活动后可能失去访问权限；在 End-of-Life 将其移除之前，新的 Provisioned Throughput 或微调作业均被阻止。"
+  wrong:
+    b: "迁移不会自动发生；在 End-of-Life 之后，除非您更新工作负载，否则请求会失败。"
+    c: "Bedrock 生命周期日期是 AWS 专属的，只有 Amazon Bedrock 模型卡上的日期才决定 Bedrock 的使用情况。"
+    d: "只要符合 15 天不活动规则，Legacy 模型对现有客户在 End-of-Life 之前仍可使用。"

@@ -1,0 +1,16 @@
+id: aip-q-0079
+exam: aip-c01
+lang: zh-hans
+scenario: "合规团队在 `bedrock-runtime` 上运行夜间文档摘要和模型评估作业。这些作业可以接受较长的处理时间，以换取更低的令牌价格，且无需预先承诺容量。"
+question: "哪个 `service_tier` 选项能使这些工作负载的成本最低？"
+options:
+  - { id: a, text: "`reserved`" }
+  - { id: b, text: "`priority`" }
+  - { id: c, text: "`flex`" }
+  - { id: d, text: "`default`" }
+explanation:
+  correct: "`flex` 服务层级为可容忍较长处理时间的工作负载提供折扣的按令牌定价，且无需预先承诺，例如文档摘要、模型评估和异步智能体工作流。"
+  wrong:
+    a: "预留层级（Reserved Tier）要求为关键任务、零限流工作负载承诺 1 个月或 3 个月的按每 1K TPM 每月计费，无法随时调整。"
+    b: "优先层级（Priority Tier）相较于标准按需价格收取溢价，以获得最快的响应时间。"
+    d: "标准层级（`default`）以标准价格提供日常性能，而不是针对延迟容忍型工作负载的折扣。"

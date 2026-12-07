@@ -1,0 +1,15 @@
+id: aip-q-0040
+exam: aip-c01
+lang: zh-hans
+scenario: "一个工程团队运行一个夜间 Amazon Bedrock 批量推理作业，每条记录中都提供了工具定义；同时，一个仅支持 CPU 的 SageMaker Serverless Inference 终端节点在可预测的上午 9:00 流量突增期间出现冷启动延迟。"
+question: "选择两项操作，以同时解决批量工具调用失败和无服务器冷启动峰值的问题。"
+options:
+  - { id: a, text: "将 Bedrock 批量作业配置为 Converse 调用类型，以便接受 toolConfig" }
+  - { id: b, text: "将 Bedrock 批量作业配置为 InvokeModel 调用类型，并使用原生的 modelInput 负载" }
+  - { id: c, text: "每天早上将无服务器终端节点转换为实时终端节点，晚上再改回无服务器" }
+  - { id: d, text: "在 SageMaker Serverless Inference 终端节点上启用预配并发，并设置为其最大并发数" }
+explanation:
+  correct: "需要工具定义的 Bedrock 批量作业必须使用 InvokeModel 调用类型，而不是 Converse。启用预配并发可使无服务器资源保持初始化状态，从而在可预测的突增期间消除冷启动的 OverheadLatency。"
+  wrong:
+    a: "如果任何记录包含 toolConfig，使用 Converse 格式的 Bedrock 批量作业会返回 400 错误。"
+    c: "将无服务器转换为实时是单向的；将实时终端节点改回无服务器会因 ValidationError 而失败。"

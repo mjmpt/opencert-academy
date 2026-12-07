@@ -1,0 +1,16 @@
+id: aip-q-0032
+exam: aip-c01
+lang: zh-hans
+scenario: "一个受监管的金融应用使用现有的 Amazon Bedrock Agents Classic 部署。安全规定禁止授予代理的 Lambda 执行角色对支付服务的写入权限，因此调用方的 Web 后端必须完成授权，并执行最终的支付 API 调用。"
+question: "哪种操作组配置既能满足此安全要求，又允许代理提取参数？"
+options:
+  - { id: a, text: "定义函数详细信息架构，并搭配跨区域的 AWS Lambda 执行器" }
+  - { id: b, text: "开启后处理，并使用自定义 Lambda 输出解析器来提交支付" }
+  - { id: c, text: "将操作组的履行选项配置为使用 return of control" }
+  - { id: d, text: "将支付 API 规范存储在关联的知识库中" }
+explanation:
+  correct: "return of control 在编排过程中提取并验证参数，然后在 InvokeAgent 响应中返回已识别的操作及其参数，由调用方后端执行该操作。"
+  wrong:
+    a: "无论在哪个区域使用 AWS Lambda 执行器，代理仍会直接调用 Lambda，而不是把控制权交还。"
+    b: "后处理用于格式化最终回复，并不是用于执行 API 的操作组履行机制。"
+    d: "知识库用于检索数据以提供依据，无法执行交易性的写入操作。"

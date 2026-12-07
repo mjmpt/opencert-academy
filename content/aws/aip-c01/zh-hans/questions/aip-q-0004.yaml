@@ -1,0 +1,15 @@
+id: aip-q-0004
+exam: aip-c01
+lang: zh-hans
+scenario: "某零售工程团队正将为期两周的 Amazon Bedrock 概念验证，从控制台 playground 迁移到开发人员笔记本电脑上的 Python 脚本以及 Amazon SageMaker AI notebook 中，并将测试第三方模型。安全审查人员要求严格的凭证治理，并尽量减少手动签名代码。"
+question: "选择符合 AWS 安全和 SDK 指南的两项做法。"
+options:
+  - { id: a, text: "使用 IAM 角色或 AWS IAM Identity Center 获取临时凭证，并通过 AWS SDK 调用 Bedrock" }
+  - { id: b, text: "将 IAM 用户访问密钥存放在 Git 仓库内的共享 AWS 凭证文件中，以便自动运行 notebook" }
+  - { id: c, text: "当主体订阅第三方模型时，附加一个内联策略，授予 aws-marketplace:ViewSubscriptions、aws-marketplace:Subscribe 和 aws-marketplace:Unsubscribe 权限" }
+  - { id: d, text: "在生产环境中保留 AmazonBedrockFullAccess 和永不过期的 IAM 用户密钥，以便将来新增 Bedrock 模型时自动生效" }
+explanation:
+  correct: "IAM 角色和 IAM Identity Center 会签发临时凭证，AWS SDK 会自动处理请求签名、重试和错误；订阅第三方模型则需要明确的 aws-marketplace 订阅权限。"
+  wrong:
+    b: "共享凭证文件以明文形式存储密钥，且绝不能将明文密钥放入项目文件中。"
+    d: "AWS 建议以最小权限替代 AmazonBedrockFullAccess，并在验证完成后删除用于概念验证的临时 IAM 用户。"

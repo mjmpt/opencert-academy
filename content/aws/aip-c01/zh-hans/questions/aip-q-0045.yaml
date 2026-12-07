@@ -1,0 +1,15 @@
+id: aip-q-0045
+exam: aip-c01
+lang: zh-hans
+scenario: "一家企业正在统一其生成式 AI 架构。该企业希望为历史人力资源文件复用现有的 Amazon Kendra GenAI 索引，为新的从零开始的客户支持语料库启用托管检索，并使用 AWS CloudFormation 在多个 AWS 账户和区域中部署所有内容。"
+question: "选择两项符合 AWS 指南的设计方案。"
+options:
+  - { id: a, text: "将现有的 Amazon Kendra GenAI 索引作为知识库来源附加，并使用 Amazon Bedrock Managed Knowledge Base 构建新语料库" }
+  - { id: b, text: "为新的客户支持语料库创建第二个 Amazon Kendra GenAI 索引" }
+  - { id: c, text: "在 AWS::Bedrock CloudFormation 命名空间下定义所有 bedrock-mantle 项目" }
+  - { id: d, text: "在 AWS::Bedrock 下定义代理、知识库、Flow、护栏和提示词，并在 AWS::BedrockMantle 下定义 Mantle 项目" }
+explanation:
+  correct: "附加现有的 Amazon Kendra GenAI 索引可避免重新导入历史文档，而 Amazon Bedrock Managed Knowledge Base 适用于新建的部署。CloudFormation 模板将控制平面资源组织在 AWS::Bedrock 下，将 Mantle 项目组织在 AWS::BedrockMantle 下。"
+  wrong:
+    b: "对于需要优化检索和托管体验的新部署，AWS 推荐使用 Amazon Bedrock Managed Knowledge Base。"
+    c: "bedrock-mantle 上的项目应归属于 AWS::BedrockMantle CloudFormation 命名空间，而非 AWS::Bedrock。"

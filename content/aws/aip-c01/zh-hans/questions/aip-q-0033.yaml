@@ -1,0 +1,16 @@
+id: aip-q-0033
+exam: aip-c01
+lang: zh-hans
+scenario: "工程师在 Converse API 的 toolConfig 中定义工具，并在多个模型上将 toolChoice 设置为 any。团队计划将部分请求路由到仅支持 auto 设置的模型。"
+question: "当请求发送了不受支持的 toolChoice 值时会发生什么？当 stopReason 为 tool_use 时，应用应如何回复？"
+options:
+  - { id: a, text: "Bedrock 会自动回退到 auto，应用返回仅与工具名称匹配的 toolResult 块" }
+  - { id: b, text: "Bedrock 忽略 toolConfig 并以 end_turn 停止，因此不需要 toolResult 块" }
+  - { id: c, text: "Bedrock 在服务端自动执行工具，并将输出返回在 metadata 中" }
+  - { id: d, text: "Bedrock 抛出 ValidationException；对于有效的工具调用，应用返回与 toolUseId 匹配的 toolResult 块" }
+explanation:
+  correct: "不支持 any 或 tool 的模型会因 ValidationException 而失败，而不是回退到 auto。当有效调用以 tool_use 停止时，应用执行工具，并发送一条包含与 toolUseId 匹配的 toolResult 的用户消息。"
+  wrong:
+    a: "Bedrock 对不受支持的 toolChoice 设置会直接失败而不是回退，且 toolResult 必须与 toolUseId 匹配。"
+    b: "发送不受支持的 toolChoice 会导致请求失败，而不是悄悄丢弃 toolConfig。"
+    c: "服务端工具执行可在 Responses API 中使用，而不是 Converse 的自动回退机制。"

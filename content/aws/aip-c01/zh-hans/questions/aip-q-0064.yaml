@@ -1,0 +1,15 @@
+id: aip-q-0064
+exam: aip-c01
+lang: zh-hans
+scenario: "一家医疗保险公司必须在知识库摄取之前，对存储在 Amazon S3 中的 50,000 份历史英文理赔文件进行 PII 脱敏，同时还需要持续发现未加密的 S3 存储桶，以及整个 S3 资产中新上传的 PII。"
+question: "选出两项能同时满足这两项要求的 AWS 服务和模式。"
+options:
+  - { id: a, text: "对 50,000 个 S3 文档运行 Amazon Comprehend 异步批处理作业（`Redact` PII 实体），用星号替换 PII 字符" }
+  - { id: b, text: "在一次同步请求中，对整个 50,000 个文件的存档调用 Amazon Comprehend 实时 `Locate` PII API" }
+  - { id: c, text: "启用 Amazon Macie 自动敏感数据发现，以清点 S3 存储桶的访问和加密风险，并持续抽样检查对象中的敏感数据" }
+  - { id: d, text: "将 Amazon Bedrock 护栏的敏感信息过滤器直接附加到 S3 存储桶，以对静态文件进行脱敏" }
+explanation:
+  correct: "Amazon Comprehend 的异步批量 PII 脱敏作业可处理 S3 中的英文或西班牙文文档集合，并输出以星号（`*`）遮盖的脱敏副本。Amazon Macie 监控 S3 存储桶的安全态势，并通过自动敏感数据发现持续抽样，对敏感对象进行告警。"
+  wrong:
+    b: "实时 `Locate` 每次同步调用只能处理一个最大 100 KB 的 UTF-8 文档，无法一次处理 50,000 个 S3 文件。"
+    d: "Bedrock 敏感信息过滤器评估的是基础模型（FM）的提示词和响应，而不是扫描或脱敏静态的 S3 对象。"
